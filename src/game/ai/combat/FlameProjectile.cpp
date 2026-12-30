@@ -14,6 +14,7 @@
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "IKeywordFormBase.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140fb6d60
 namespace ns_FlameProjectile_lambda_3917b636_operator_call {
@@ -103,7 +104,6 @@ namespace ns_FlameProjectile_ctor_ProjectileLaunchData {
 // src: RTTI (FlameProjectile vtables: TESForm, BSHandleRefObject, event sinks, IAnimationGraphManagerHolder,
 // IKeywordFormBase, ActorValueOwner)
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 struct BGSInventoryListEvent { struct Event; };
 
 class TESForm

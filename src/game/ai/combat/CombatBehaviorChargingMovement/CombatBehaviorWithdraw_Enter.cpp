@@ -14,6 +14,7 @@
 #include "shared/BGSSaveGameBuffer.h"
 #include "shared/CombatBehaviorAction.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/CombatActorHitEvent.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -425,7 +426,6 @@ public:
 
 class CombatTargetLocation;
 class CombatTargetSelectorPreferred;
-class CombatActorHitEvent;
 class CombatMeleeAttackEvent;
 class CombatNonSupportContactEvent;
 

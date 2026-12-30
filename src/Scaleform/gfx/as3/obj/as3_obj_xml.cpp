@@ -16,6 +16,8 @@
 #include "shared/ObjectSlot.h"
 #include "shared/TableType.h"
 #include "shared/ThunkInfo.h"
+#include "shared/ASStringNode.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x142156460
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_int_toStringProto {
@@ -13538,10 +13540,6 @@ struct ASStringNode {
     uint32_t refCount;
 };
 
-struct ASStringManager {
-    uint8_t unk00[0x40];
-    ASStringNode node;
-};
 
 struct TraitsContext {
     uint8_t unk00[0x208];
@@ -15435,7 +15433,6 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_Namespace_ctor_NamespaceInstanceFact
 struct VM;
 struct Namespace;
 struct ASString;
-struct ASStringNode;
 struct Value;
 
 struct VM
@@ -15467,11 +15464,6 @@ struct ASString
     ASStringNode* m0;
 };
 
-struct ASStringNode
-{
-    uint8_t pad0[0x18];
-    int RefCount;
-};
 
 struct Value
 {
@@ -17055,11 +17047,6 @@ struct Table
     void* data;
 };
 
-struct ASStringNode
-{
-    uint8_t unk00[0x18];
-    long RefCount;
-};
 
 struct XML
 {
@@ -17788,11 +17775,6 @@ namespace ns_Scaleform_ArrayDataBase_dtor_Triple {
 struct Manager;
 struct RefCountedItem;
 
-struct ASStringNode
-{
-    uint8_t unk00[0x18];
-    int32_t RefCount;
-};
 
 struct ScrapItemManager
 {
@@ -20169,11 +20151,6 @@ UnboxArgV1_169f80::~UnboxArgV1_169f80()
 
 // @f4 0x14216a0c0
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_ASString {
-struct ASStringNode
-{
-    uint8_t unk00[0x18];
-    int32_t RefCount;
-};
 
 struct VM
 {
@@ -20215,11 +20192,6 @@ struct VM
     uint8_t unknown0a8;
 };
 
-struct ASStringNode
-{
-    uint8_t unknown000[0x18];
-    uint32_t RefCount;
-};
 
 struct Object
 {
@@ -20285,12 +20257,7 @@ void Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_ASString_long_dtor(Object* objec
 
 // @f4 0x14216a1b0
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_bool_Scaleform_GFx_ASString_dtor {
-struct RefCounted;
 
-struct ASStringNode {
-    uint8_t unk00[0x18];
-    uint32_t RefCount;
-};
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 
 struct VM {

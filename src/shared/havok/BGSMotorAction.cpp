@@ -24,6 +24,8 @@
 #include "types/ExtraInitActions.h"
 #include "types/hknpUnaryAction.h"
 #include "types/hknpActionManager.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x1400599c0
 namespace ns_BGSMotorAction_Add {
@@ -150,7 +152,6 @@ struct LockHolder;
 struct Record;
 struct Handle;
 struct TESObjectREFR;
-class BSExtraData;
 struct BaseExtraList
 {
     BSExtraData* pHead;
@@ -1314,10 +1315,6 @@ namespace ns_BSTDerivedCreator_BGSMotorAction_FanMotor_InitActionI_Destroy {
 
 #ifndef InitActionI_DESTRUCTOR_DECLARED
 #define InitActionI_DESTRUCTOR_DECLARED
-class InitActionI {
-public:
-    virtual ~InitActionI();
-};
 #endif
 
 void BSTDerivedCreator_BGSMotorAction_FanMotor_InitActionI_Destroy(void*, InitActionI* product)
@@ -1405,44 +1402,11 @@ int BGSMotorAction_FanMotor_GetType(void* self) { return 1; }
 
 // @f4 0x14005ac10
 namespace ns_BGSMotorAction_FanMotor_LoadGame {
-// src: symbol map (BGSLoadGameBuffer)
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    void LoadStringA(BSFixedString& string);     // loads a pooled string
-
-    uint8_t pad00[0x28];
-};
-
-// src: PC_PDB_2019 (BGSLoadFormBuffer)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-public:
-    uint8_t pad28[0x50 - 0x28];
-};
 
 
-class ExtraInitActions;
 
-// src: RTTI (InitActionI)
-class InitActionI
-{
-public:
-    virtual ~InitActionI();
-    virtual void OnInit();
-    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, ExtraInitActions& arActions);   // slot 2
 
-    uint8_t pad08[0x10 - 0x08];
-};
 
-// src: PC_PDB_2019 (ExtraInitActions)
-class ExtraInitActions
-{
-public:
-    uint8_t pad00[0x18];
-    InitActionI* upHead;    // 18
-};
 
 namespace BGSMotorAction
 {
@@ -1992,20 +1956,12 @@ unsigned int hknpWorld::isBodyValid(hknpBodyId bodyId) const
 }   // namespace ns_hknpWorld_isBodyValid
 
 // @f4 0x14005b660
-namespace ns_hknpAction_onActionAdded {
-class hknpActionManager;
 
-class hknpAction
-{
-public:
-    virtual void onActionAdded(hknpActionManager* manager);
-};
 
 // src: PC_PDB_2019 0x14005b660
 void hknpAction::onActionAdded(hknpActionManager* manager)
 {
 }
-}   // namespace ns_hknpAction_onActionAdded
 
 // @f4 0x14005b670
 
@@ -2014,20 +1970,13 @@ void hknpAction::onActionAdded(hknpActionManager* manager)
 void __stdcall hknpAction::onActionRemoved(hknpActionManager* manager) {}
 
 // @f4 0x14005b680
-namespace ns_hknpAction_onWorldShifted {
 class hkVector4f;
 
-class hknpAction
-{
-public:
-    virtual void onWorldShifted(hkVector4f const& offset);
-};
 
 // src: PC_PDB_2019 0x14005b680
 void hknpAction::onWorldShifted(hkVector4f const& offset)
 {
 }
-}   // namespace ns_hknpAction_onWorldShifted
 
 // @f4 0x14005b690
 
@@ -2038,34 +1987,13 @@ void hknpAction::removeBody(hknpBodyId bodyId)
 }
 
 // @f4 0x14005b6a0
-namespace ns_hknpUnaryAction_removeBody {
 // src: PC_PDB_2019 0x14005b6a0
 
 // The Havok physics action classes are not part of the shared headers, so the pieces this
 // override needs are declared here.
 
 
-// The base action: its virtual table and the world it was registered with.
-class hknpAction
-{
-public:
-    virtual void Unk_00();
-    virtual void Unk_08();
-    virtual void getClassType();
 
-    void* m_pWorld;           // 0x08
-    unsigned int m_flags;     // 0x10
-    unsigned int m_type;      // 0x14
-};
-
-// An action that drives exactly one body.
-class hknpUnaryAction : public hknpAction
-{
-public:
-    virtual void removeBody(hknpBodyId bodyId);
-
-    hknpBodyId m_bodyId;      // 0x18
-};
 
 // Forgets the driven body when the action is asked to remove it.
 void hknpUnaryAction::removeBody(hknpBodyId bodyId)
@@ -2073,7 +2001,6 @@ void hknpUnaryAction::removeBody(hknpBodyId bodyId)
     if (m_bodyId == bodyId)
         m_bodyId.m_value = 0x7fffffffu;
 }
-}   // namespace ns_hknpUnaryAction_removeBody
 
 // @f4 0x14005b6b0
 void hkVector4f_setAbs(void* dst, const void* src)

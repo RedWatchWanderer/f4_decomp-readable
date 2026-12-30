@@ -16,7 +16,6 @@
 #include "types/BSAudioManager.h"
 
 // @f4 0x1404bea90
-namespace ns_BGSSoundDescriptorForm_ctor {
 // A form that describes a sound; only the fields this constructor writes.
 // src: RTTI (??_7BGSSoundDescriptorForm@@6B@)
 class BGSSoundDescriptor;
@@ -47,7 +46,6 @@ BGSSoundDescriptorForm::BGSSoundDescriptorForm()
     this->pImpl = 0;
     this->cFormType = 0x84;
 }
-}   // namespace ns_BGSSoundDescriptorForm_ctor
 
 // @f4 0x1404bead0
 namespace ns_BGSSoundDescriptorForm_dtor {

@@ -257,7 +257,6 @@ BitFieldMerge* BitFieldMerge::Merge(unsigned short value, unsigned short clear, 
 }
 
 // @f4 0x140e91c90
-namespace ns_NiTimeController_SetField {
 struct NiTimeController {
     char unk00[0x10];
     unsigned short m_uFlags;  // 10
@@ -270,7 +269,6 @@ NiTimeController* NiTimeController::SetField(unsigned short value, unsigned shor
     m_uFlags = (value << shift) | (m_uFlags & ~mask);
     return this;
 }
-}   // namespace ns_NiTimeController_SetField
 
 // @f4 0x142aa9650
 extern "C" {

@@ -1,5 +1,6 @@
 #include <vector>
-class MemoryManager;
+#include "types/MemoryManager.h"
+#include "types/FutBinaryFileC.h"
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -19,18 +20,6 @@ struct CoordMatrix {
     cols = 1;
     data.resize(count);
   }
-};
-class FutBinaryFileC {
-public:
-  virtual ~FutBinaryFileC();
-  virtual void open();
-  virtual void close();
-  virtual void seek();
-  virtual void tell();
-  virtual void length();
-  virtual void flush();
-  virtual void write();
-  virtual bool read(void *, unsigned, unsigned);
 };
 // src: PC_PDB_2019 0x142931720
 bool readCoordData(FutBinaryFileC &bfile, unsigned &egmKey, unsigned &egtKey,

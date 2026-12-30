@@ -35,6 +35,7 @@
 #include "types/BGSEquipType.h"
 #include "types/BGSPropertySheet.h"
 #include "types/BGSKeywordForm.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x14031f9d0
 namespace ns_TESLight_lambda_3917b636_operator_call {
@@ -459,11 +460,6 @@ void TESObjectLIGH_HandleOpenStart(void* unused, void* object)
 namespace ns_TESObjectLIGH_HandleCloseStart {
 extern "C" void TESObjectREFR_AddLight(void* object);
 
-// src: reasoned name
-struct TESObjectREFR
-{
-    void** m_pVtable;  // 0x00
-};
 
 // src: reasoned name
 typedef void* (*VFunc)(void* self);

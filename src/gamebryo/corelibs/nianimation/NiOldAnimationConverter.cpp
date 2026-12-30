@@ -4,6 +4,8 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "NiRefObject.h"
+#include "types/NiFloatKey.h"
+#include "types/NiPosKey.h"
 
 // @f4 0x141c30190
 // Same code as 0x140043a30 (matched). Original name unknown.
@@ -196,7 +198,6 @@ RefCell42a* NiPointer_NiTransformController_operator_assign_NiOldAnimationConver
 
 // @f4 0x141c30f30
 namespace ns_NiFloatInterpolator_SetKeys {
-class NiFloatKey;
 struct NiFloatInterpolator;
 struct Object2;
 struct NiFloatData;
@@ -296,7 +297,6 @@ void NiFloatInterpolator::SetKeys(NiFloatKey* apArg2, unsigned int apArg3, int a
 
 // @f4 0x141c31050
 namespace ns_NiPoint3Interpolator_SetKeys {
-class NiPosKey;
 struct NiPoint3Interpolator;
 struct Object2;
 struct NiPosData;

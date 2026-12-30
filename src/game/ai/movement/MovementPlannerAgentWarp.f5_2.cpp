@@ -20,6 +20,7 @@
 #include "types/BSPathingNode.h"
 #include "types/BSPathingRequest.h"
 #include "types/BSActorPathingMessageQueue.h"
+#include "types/BSVirtualPathingNode.h"
 
 // @f4 0x140f3cf00
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -110,11 +111,6 @@ struct PathLoc : BSPathingLocation {
 extern bool BSPathingNode_GetActionAtNode(const BSPathingNode* self, RefPtr<MovementMessage>& aspRetAction);
 extern unsigned MovementMessageJump_GetClassType();
 
-class BSVirtualPathingNode {
-public:
-    BSPathingLocation Location;
-    MovementMessage* spActionAtNode;
-};
 
 struct VirtualNodeStorage {
     unsigned int capacityAndFlags;

@@ -13,6 +13,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "types/hkMeshVertexBuffer.h"
+#include "types/hkMeshBoneIndexMapping.h"
+#include "types/hkMeshShape.h"
 
 // @f4 0x141ac2640
 namespace ns_hkAllocateStack_hkMeshVertexBuffer {
@@ -689,7 +691,6 @@ struct hkMemoryMeshBody
     hkIndexedTransformSet* m_transformSet_m_pntr; // +0x50
 };
 
-class hkMeshBoneIndexMapping;
 struct hkIndexedTransformSet
 {
     uint8_t pad0[0x50];
@@ -968,19 +969,12 @@ namespace ns_hkMemoryMeshBody_getVertexBuffer {
 
 class hkMeshVertexBuffer;
 class hkIndexedTransformSet;
-class hkMeshShape;
 
 struct hkMatrix4f
 {
     float m_values[16];
 };
 
-template <class T>
-class hkRefPtr
-{
-private:
-    T* m_p;
-};
 
 
 

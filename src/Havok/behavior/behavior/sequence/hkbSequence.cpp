@@ -14,6 +14,7 @@
 #include "shared/hkbEventBase.h"
 #include "fields/hkbSequence.h"
 #include "types/hkbIntVariableSequencedData.h"
+#include "types/hkbSymbolIdMap.h"
 
 // @f4 0x1419cd0c0
 namespace ns_hkbSequence_ctor {
@@ -235,16 +236,6 @@ void hkbSequence::activate(const hkbContext& context)
 namespace ns_hkbSequence_handleEvent {
 // src: PC_PDB_2019 0x1419cdcd0
 
-class hkbSymbolIdMap
-{
-public:
-    virtual ~hkbSymbolIdMap();
-    virtual void __first_virtual_table_function__();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual int getExternal(int) const;
-    virtual int getInternal(int) const;
-};
 
 
 class hkbNode;
@@ -394,7 +385,6 @@ struct hkArray
     }
 };
 
-struct hkbSymbolIdMap;
 
 template <typename T>
 struct hkRefPtr
@@ -540,13 +530,6 @@ hkbModifier::hkbModifier(hkbNodeType nodeType)
 namespace ns_hkArray_hkbBoolVariableSequencedData_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419ce3e0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -578,13 +561,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkbEventSequencedData_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419ce440)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -616,13 +592,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkbIntVariableSequencedData_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419ce4a0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -654,13 +623,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkbRealVariableSequencedData_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419ce500)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1162,13 +1124,6 @@ template void hkArrayBase<hkbRealVariableSequencedData*>::_pushBack(hkMemoryAllo
 namespace ns_hkArray_clearAndDeallocate_hkbBoolVariableSequencedData_hkContainerHeapAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419ceb20)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1200,13 +1155,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_hkbEventSequencedData_hkContainerHeapAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419ceb80)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

@@ -18,6 +18,7 @@
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "NiAVObject.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/GridCell.h"
 
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
@@ -130,10 +131,6 @@ public:
     BSSpinLock kSpinLock; // 0xc0
 };
 
-// src: PC_PDB_2019 GridCell (0x8 bytes)
-struct GridCell {
-    TESObjectCELL* pCell; // 0x0
-};
 
 // src: PC_PDB_2019 GridCellArray (0x68 bytes)
 class GridCellArray {

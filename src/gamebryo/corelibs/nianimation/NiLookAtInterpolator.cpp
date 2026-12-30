@@ -29,6 +29,8 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/NiStream.h"
 #include "types/NiControllerManager.h"
+#include "types/NiQuatTransform.h"
+#include "types/NiObjectGroup.h"
 
 // @f4 0x141c3e0b0
 namespace ns_NiLookAtInterpolator_CopyMembers {
@@ -77,9 +79,6 @@ union Flags {
         unsigned short rest : 13;
     } f;
     void SetBit(bool b, unsigned short m) { if (b) w |= m; else w &= ~m; }
-};
-struct NiQuatTransform {
-    unsigned field00, field04, field08, field0c, field10, field14, field18, field1c;
 };
 class NiLookAtInterpolator {
 public:
@@ -465,14 +464,10 @@ namespace ns_NiLookAtInterpolator_Collapse {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
 class NiSwitchNode;
 class NiTriStrips;
 class NiTriBasedGeom;
 class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
@@ -639,7 +634,6 @@ public:
     virtual void* GetAVObject(void* name);
 };
 
-class NiAVObject;
 struct NiLookAtInterpolator {
     char unk00[0x20];
     void* m_pkLookAt;    // 20
@@ -668,14 +662,10 @@ namespace ns_NiLookAtInterpolator_GuaranteeTimeRange {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
 class NiSwitchNode;
 class NiTriStrips;
 class NiTriBasedGeom;
 class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
@@ -683,7 +673,6 @@ class bhkRigidBody;
 class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 class NiStream;
-class NiObjectGroup;
 
 
 // src: RTTI (NiInterpolator); slots after NiObject's by their vtable offset

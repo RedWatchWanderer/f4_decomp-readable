@@ -12,6 +12,8 @@
 #include "shared/ArrayData.h"
 #include "shared/StringView.h"
 #include "MemoryManager.h"
+#include "shared/WeakProxy.h"
+#include "shared/ASStringNode.h"
 
 // @f4 0x1420bc880
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
@@ -12831,10 +12833,6 @@ void Scaleform_GFx_AS3_STPtr_Release(uint64_t* handle)
 // @f4 0x1420c6630
 namespace ns_Scaleform_GFx_AS3_Value_Release {
 
-struct WeakProxy
-{
-    int32_t refCount;
-};
 
 struct Value
 {
@@ -25402,13 +25400,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 namespace ns_Scaleform_GFx_MovieImpl_ReturnValueHolder_ResizeStringArray {
 struct Object;
 
-struct ASStringNode
-{
-    uint64_t pData;
-    uint64_t pManager;
-    uint64_t pLower;
-    int32_t RefCount;
-};
 
 struct ValueArray
 {

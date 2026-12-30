@@ -13,6 +13,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingDoor.h"
 #include "types/MovementMessage.h"
+#include "types/MovementPathManagerUpdateData.h"
 
 // @f4 0x14254b9a0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -358,15 +359,6 @@ namespace MovementPathManagerAgentReturnData
     };
 }
 
-struct MovementPathManagerUpdateData
-{
-    enum UPDATE_TYPE
-    {
-    };
-
-    float fTimeDelta;
-    UPDATE_TYPE eUpdateType;
-};
 
 class MovementAgent
 {

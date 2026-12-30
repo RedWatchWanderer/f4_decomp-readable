@@ -9,6 +9,8 @@
 #include "types/ExtraLightDataStruct.h"
 #include "BSExtraData.h"
 #include "types/ExtraLightData.h"
+#include "NiPoint3.h"
+#include "types/BaseExtraList.h"
 
 // @f4 0x140086ec0
 namespace ns_ExtraDataList_SetHealthPerc {
@@ -927,10 +929,6 @@ extern float NiPoint3_ZERO_z;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
-struct NiPoint3
-{
-    float x, y, z;
-};
 
 class Node_ExtraWaterCurrentZoneData_ctor
 {
@@ -1128,9 +1126,6 @@ extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" char ExtraProjectedDecalData_vftable[];
 
-struct BSIntrusiveRefCounted {
-    void* refCount;
-};
 
 struct BSExtraData {
     void* volatile vftable;
@@ -1149,10 +1144,6 @@ struct ExtraProjectedDecalData : BSExtraData {
 };
 
 
-struct BaseExtraList {
-    void* UnlinkExtra(unsigned char type);
-    unsigned char pad[0x18];
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
@@ -1241,7 +1232,6 @@ bool NiPoint3_operator_ne(const Vec3Cmp* a, const Vec3Cmp* b)
 }
 
 // @f4 0x1400b32e0
-namespace ns_BGSAwakeSoundData_IsDefault {
 struct BGSAwakeSoundData {
     int32_t hSound_iSoundID;
     uint32_t unk004;
@@ -1254,7 +1244,6 @@ struct BGSAwakeSoundData {
 extern float real_3f800000;
 
 bool BGSAwakeSoundData::IsDefault() { return hSound_iSoundID == -1 && real_3f800000 == fVolume && eState == 0; }
-}   // namespace ns_BGSAwakeSoundData_IsDefault
 
 // @f4 0x1400b3300
 namespace ns_ExtraLightData_IsDefault {

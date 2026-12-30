@@ -12,6 +12,7 @@
 #include "types/hkTask.h"
 #include "types/hknpConstraint.h"
 #include "types/hkTaskGraph.h"
+#include "types/hknpBuildConstraintJacobiansTask.h"
 
 // @f4 0x1418fd440
 namespace ns_hknpPrepareConstraintsTask_ctor {
@@ -436,12 +437,6 @@ void hknpBuildConstraintJacobiansTask::process() {
 
 // @f4 0x1418fda30
 namespace ns_hknpBuildConstraintJacobiansTask_getName {
-struct hknpBuildConstraintJacobiansTask
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    int m_inputType;
-};
 
 void hkStringBuf_operator_assign_char(void* task, const char* name);
 

@@ -10,6 +10,7 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/BGSEquipIndex.h"
 #include "types/BGSEquipSlot.h"
+#include "types/BipedAnim.h"
 
 // @f4 0x140dba280
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -364,7 +365,6 @@ namespace ns_Actor_lambda_31ff2ca6_operator_call {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 class HandleManager;
-class BipedAnim;
 class ExtraDataList;
 class TESBoundObject;
 

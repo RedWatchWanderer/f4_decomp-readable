@@ -40,6 +40,9 @@
 #include "types/CombatBlackboard.h"
 #include "types/CombatBehaviorController.h"
 #include "types/Projectile.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatGroup.h"
 
 // @f4 0x140fef110
 namespace ns_CombatAimController_ctor {
@@ -126,7 +129,6 @@ public:
 void CombatController_AddAimController(void* owner, void* self);
 
 // src: RTTI (vtable ??_7CombatAimController@@6B@)
-class CombatController;
 class CombatAimController : public NiRefObject
 {
 public:
@@ -1465,7 +1467,6 @@ public:
 };
 
 // The weapon form: its enchantment at 0xd0
-class BGSMaterialSwap;
 class TESObjectWEAP : public TESForm
 {
 public:
@@ -2263,7 +2264,6 @@ namespace ns_CombatProjectileAimController_CheckAim_NiPoint3_CombatAimController
 // ActorStance, BSTHashMap and its scatter table; exe vftable of CombatProjectileAimController (slot 11 = CheckExactAim).
 
 class HandleManager;
-class BGSLoadGameBuffer;
 class CombatObjectSaveLoadManager;
 class CombatGroup;
 class CombatState;
@@ -3183,7 +3183,6 @@ public:
     T* pPointer;             // +08
 };
 
-class CombatGroup;
 class TESCombatStyle;
 
 class CombatController

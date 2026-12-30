@@ -26,6 +26,8 @@
 #include "types/BGSListForm.h"
 #include "types/BGSLocation.h"
 #include "types/IUIMessageData.h"
+#include "types/HUDModeType.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140c00ab0
 namespace ns_Workshop_CaravanMenu_ctor {
@@ -95,7 +97,6 @@ public:
                    Scaleform::GFx::Movie::ScaleModeType, float);
 };
 namespace InterfaceStrings { const BSFixedString& QWorkshop_CaravanMenu(); }
-class HUDModeType;
 namespace HUDMode { const HUDModeType& QWorkshopCaravanMode(); }
 extern void SendHUDMessage_PushHudMode(const HUDModeType& mode); // SendHUDMessage::PopHudMode
 
@@ -1267,13 +1268,6 @@ public:
 
 
 
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    // src: PC_PDB_2019 0x14040eff0
-    BGSLocation* GetCurrentLocation() const;
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -1315,11 +1309,6 @@ private:
     BSScopedHandleRef& operator=(const BSScopedHandleRef&);
 };
 
-// src: PC_PDB_2019 (BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)
 // src: modding-community layout (the two values)

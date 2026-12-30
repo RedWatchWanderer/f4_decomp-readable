@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <cmath>
 #include <math.h>
+#include "types/NiBSplineBasisData.h"
 
 // @f4 0x141c397d0
 struct NiPoint3
@@ -36,7 +37,6 @@ struct NiBSplineData
 {
     void NiBSplineData_GetValueDegree3(float, float*, unsigned, void*, unsigned);
 };
-class NiBSplineBasisData;
 struct NiBSplineTransformInterpolator
 {
     unsigned char prefix[0x10];

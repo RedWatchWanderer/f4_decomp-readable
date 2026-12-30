@@ -100,6 +100,12 @@
 #include "AITimer.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/CombatObjectSaveLoadManager.h"
+#include "types/AutoSetCurrentCombatBehaviorThread.h"
+#include "types/CombatRayCastPath.h"
+#include "types/CombatNavmeshSearchNode.h"
+#include "types/CombatGroup.h"
+#include "types/CombatController.h"
+#include "types/CombatDelegateBase.h"
 
 // @f4 0x1410dfef0
 namespace ns_CombatBehaviorAvoidThreat_lambda_3763db3e_ctor {
@@ -2925,23 +2931,8 @@ struct CombatPath
 	MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyAvoidThreat* vtbl;
 };
 
-struct CombatGroup
-{
-	uint8_t pad00[0x30];
-	uint32_t MemberArray_iSize; // 0x30
-};
 
-struct CombatController
-{
-	uint8_t pad00[0x40];
-	CombatGroup* pCombatGroup; // 0x40
-};
 
-struct Actor
-{
-	uint8_t pad00[0x328];
-	CombatController* pCombatController; // 0x328
-};
 
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyAvoidThreat flags);
 bool CombatPathUtilities_CheckUseSharedPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyAvoidThreat flags);
@@ -3097,17 +3088,8 @@ struct Counted {
 };
 
 class CombatNavmeshSearch;
-struct CombatPathingGoalPolicyAvoidThreat {
-    CombatNavmeshSearch* pSearch;
-    void* second;
-};
 
 class CombatPathingRequest;
-struct CombatPathingSearchPolicyStandard {
-    CombatNavmeshSearch* pSearch;
-    CombatPathingRequest* pRequest;
-    void* third;
-};
 
 struct Request {
     Counted* handle;
@@ -3634,18 +3616,11 @@ void CombatBehaviorStack::CombatBehaviorStack_Deallocate_CombatNewThreatEvent()
 
 // @f4 0x1410e68c0
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAvoidThreat {
-struct CombatBehaviorStack;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct CombatBehaviorStack
-{
-    void* pBuffer; // +0x0
-    uint8_t pad8[0x4];
-    int uiSize; // +0xc
-};
 
 struct Object2
 {
@@ -3787,18 +3762,11 @@ void CombatBehaviorStack::Deallocate()
 
 // @f4 0x1410e69e0
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorDodgeThreat {
-struct CombatBehaviorStack;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct CombatBehaviorStack
-{
-    void* pBuffer; // +0x0
-    uint8_t pad8[0x4];
-    int uiSize; // +0xc
-};
 
 struct Object2
 {
@@ -3861,18 +3829,11 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorDodgeThreat(CombatBehaviorStac
 
 // @f4 0x1410e6a60
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorEvadeThreat {
-struct CombatBehaviorStack;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct CombatBehaviorStack
-{
-    void* pBuffer; // +0x0
-    uint8_t pad8[0x4];
-    int uiSize; // +0xc
-};
 
 struct Object2
 {
@@ -5358,11 +5319,6 @@ struct Context {
     Manager* manager;
 };
 
-struct CombatDelegateBase {
-    void* pObjectPtr_pPointer;
-    void* field_08;
-    void* pFunction;
-};
 
 extern __declspec(thread) Context* CombatBehaviorController_pCurrentThread;
 extern int CombatEventT_CombatNewThreatEvent_uiEventID;
@@ -6262,9 +6218,6 @@ template CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGo
 namespace ns_CombatPathT_ctor_CombatBehaviorAvoidThreat_6 {
 // src: PDB 1.10.155
 
-// Supporting types named by the target's vtable symbol.  src: PDB 1.10.155
-class CombatPathingGoalPolicyAvoidThreat {};
-class CombatPathingSearchPolicyStandard {};
 
 
 // The request base holds the path request state.  Its inline constructor is
@@ -9535,10 +9488,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct CombatRayCastPath
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -12206,11 +12155,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAvoidThreat>::Ente
 namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatNewThreatEvent {
 struct BehaviorContext;
 
-// Saves the thread's current behavior context and installs another one.
-struct AutoSetCurrentCombatBehaviorThread
-{
-    BehaviorContext* pPreviousThread;
-};
 
 AutoSetCurrentCombatBehaviorThread* AutoSetCurrentCombatBehaviorThread_ctor(AutoSetCurrentCombatBehaviorThread* scope, BehaviorContext* context);
 void AutoSetCurrentCombatBehaviorThread_dtor(AutoSetCurrentCombatBehaviorThread* scope);
@@ -14213,11 +14157,6 @@ bool CombatPathingGoalPolicyAvoidThreat::IsGoal(CombatNavmeshSearchNode* __restr
 
 // @f4 0x1410ef020
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel {
-// AStarNode holds navigation data for one A* search node.
-struct CombatNavmeshSearchNode
-{
-    uint64_t reserved[4];
-};
 
 struct AStarNode
 {
@@ -14262,10 +14201,6 @@ bool CombatNavmeshSearchT::IsGoalNode(const AStarNode* apNode)
 
 // @f4 0x1410ef090
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyStandard {
-struct CombatNavmeshSearchNode
-{
-    uint8_t unk00[8];
-};
 
 struct SearchNode
 {
@@ -15722,10 +15657,6 @@ struct Member174_Object
 	char data[0x4];
 };
 
-struct CombatPathingSearchPolicyStandard
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -16686,15 +16617,7 @@ void CombatPathT_SaveGame_CombatPathingGoalPolicyAvoidThreat_CombatPathDestinati
 namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyAvoidThreat {
 struct Object;
 
-struct CombatPathingGoalPolicyAvoidThreat
-{
-	char data[0x10];
-};
 
-struct CombatPathingSearchPolicyStandard
-{
-	char data[0x8];
-};
 
 struct Object
 {

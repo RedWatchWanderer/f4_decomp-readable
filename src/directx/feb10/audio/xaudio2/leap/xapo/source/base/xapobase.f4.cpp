@@ -1,19 +1,10 @@
 // Functions of directx/feb10/audio/xaudio2/leap/xapo/source/base/xapobase in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/XAPO_REGISTRATION_PROPERTIES.h"
+#include "types/CXAPOBase.h"
 
 // @f4 0x141b00fbc
-struct XAPO_REGISTRATION_PROPERTIES;
 
-struct CXAPOBase {
-    void* pVtable;
-    const XAPO_REGISTRATION_PROPERTIES* m_pRegistrationProperties;
-    void* m_pfnMatrixMixFunction;
-    float* m_pfl32MatrixCoefficients;
-    unsigned int m_nSrcFormatType;
-    int m_fIsScalarMatrix;
-    int m_fIsLocked;
-    long m_lReferenceCount;
-};
 
 extern "C" { extern void (*imp_CoTaskMemFree)(void*); }
 

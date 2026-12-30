@@ -961,9 +961,6 @@ NiTArray_NiPointer_NiGeometry* ConstructNiTArray_NiPointer_NiGeometry(NiTArray_N
 }   // namespace ns_NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry_ctor
 
 // @f4 0x141c5b0f0
-namespace ns_NiTObjectArray_NiPointer_BSTriShape_ctor {
-// src: RTTI (the vftable names the element type as NiPointer<BSTriShape>)
-class BSTriShape {};
 
 // Allocates and zero-fills the element block for the requested capacity.
 void* NiTNewInterface_NiPointer_BSTriShape_Allocate(uint32_t count);
@@ -1003,7 +1000,6 @@ NiTArray<T, Alloc>::NiTArray(uint16_t count, uint16_t growBy)
 }
 
 template class NiTObjectArray<NiPointer<BSTriShape> >;
-}   // namespace ns_NiTObjectArray_NiPointer_BSTriShape_ctor
 
 // @f4 0x141c5b150
 namespace ns_NiTObjectArray_NiPointer_NiGeometry_ctor {

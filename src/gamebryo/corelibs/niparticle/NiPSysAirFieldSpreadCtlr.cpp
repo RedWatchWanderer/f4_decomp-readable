@@ -9,10 +9,10 @@
 #include "types/NiPSysModifier.h"
 #include "types/NiRTTI.h"
 #include "types/NiPSysAirFieldSpreadCtlr.h"
+#include "types/NiPSysFieldModifier.h"
 
 // @f4 0x141c69b00
 namespace ns_NiPSysAirFieldSpreadCtlr_CreateClone {
-class NiCloningProcess;
 // NiPSysAirFieldSpreadCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
 
@@ -299,15 +299,6 @@ namespace ns_NiPSysAirFieldSpreadCtlr_GetTargetFloatValue {
 
 
 
-// src: RTTI (NiPSysFieldModifier); the field as the NIF format names it (src: nif.xml (NifTools), Max Distance), with
-// its square after it (our own words).
-class NiPSysFieldModifier : public NiPSysModifier
-{
-public:
-    unsigned char unknown030[0x14];
-    float maxDistance;          // 044
-    float maxDistanceSquared;   // 048
-};
 
 // src: RTTI (NiPSysAirFieldModifier); the fields as the NIF format names them (src: nif.xml (NifTools), Air Friction,
 // Inherit Velocity, Spread).

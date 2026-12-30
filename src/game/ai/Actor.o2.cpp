@@ -90,6 +90,34 @@
 #include "types/PackageLocation.h"
 #include "types/PackageTarget.h"
 #include "types/BGSIdleCollection.h"
+#include "types/ScrapHeap.h"
+#include "types/INSTANCE_FILTER.h"
+#include "types/TESActorBaseData.h"
+#include "types/TaskQueueInterface.h"
+#include "types/DetectionListener.h"
+#include "types/AiFormulas.h"
+#include "types/TESAIForm.h"
+#include "types/BSPathingSolution.h"
+#include "types/BGSKeyword.h"
+#include "types/TESFaction.h"
+#include "types/TESRace.h"
+#include "types/MiddleLowProcessData.h"
+#include "types/BipedAnim.h"
+#include "types/BGSMovementType.h"
+#include "types/BSAnimationGraphVariableCache.h"
+#include "types/RACE_DATA.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ExtraDataList.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ActorPackageData.h"
+#include "types/MiddleHighProcessData.h"
+#include "types/HighProcessData.h"
+#include "types/ActorCause.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSScene.h"
+#include "types/BGSMaterialType.h"
+#include "types/MovementMessageActorCollision.h"
 
 // @f4 0x140da6680
 namespace ns_Actor_HasPerkEntries {
@@ -296,7 +324,6 @@ void Actor::DoRemovePerk(BGSPerk* arg, bool flag)
 
 // @f4 0x140da68e0
 namespace ns_Actor_BlockHit {
-class Actor;
 // Registers a transient action-data record with the process-wide action table.
 // src: RTTI (TESActionData / BGSActionData vtables)
 extern "C" {
@@ -462,7 +489,6 @@ extern const float real_41a00000; // Search radius in world units.
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -552,7 +578,6 @@ extern "C" {
     void ExtraDataList_SetRunOnceExtraPackage(void* param1);
 }
 
-class ExtraDataList;
 struct Actor {
     void* vtable;
     uint64_t SourceFiles;
@@ -649,11 +674,6 @@ void Actor_AddFollower(uint64_t self, uint64_t apFollower, float afIntendedDista
 
 // @f4 0x140da6eb0
 namespace ns_Actor_HasFollower {
-struct Actor
-{
-    char pad00[0x28];
-    uint32_t m_uiRefCount;              // 0x28
-};
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -1064,10 +1084,6 @@ void Actor_SetCanDoFavor(char* self, bool abCanDoFavor)
 // @f4 0x140da75a0
 namespace ns_Actor_IsImmobile {
 class TESRace;
-struct Actor {
-    uint8_t unk00[0x418];
-    TESRace* pRace;
-};
 
 struct Actor_IsImmobile_Data {
     uint8_t unk00[0x1a0];
@@ -1290,11 +1306,6 @@ extern "C" void* AIProcess_GetCharController(void* self);
 extern "C" int hknpCharacterContext_getState(void* self);
 extern "C" void* hknpCharacterStateManager_getState(void* self, uint32_t id);
 
-class AIProcess;
-struct Actor {
-    uint8_t unk00[0x300];
-    AIProcess* pCurrentProcess;
-};
 
 struct Cls_inner {
     uint8_t unk00[0x2a0];
@@ -1412,13 +1423,6 @@ extern "C" void* AIProcess_GetSoundHandle(void* self, uint32_t index);
 extern "C" bool BSSoundHandle_IsValid(void* self);
 extern "C" void BSSoundHandle_Pause(void* self);
 
-class AIProcess;
-struct Actor {
-    uint8_t unk00[0x300];
-    AIProcess* pCurrentProcess;
-    uint8_t unk308[0x84];
-    float fVoiceTimer;
-};
 
 extern "C" void Actor_PauseCurrentDialogue(Actor* self)
 {
@@ -1444,13 +1448,6 @@ extern "C" void* AIProcess_GetSoundHandle(void* self, uint32_t index);
 extern "C" bool BSSoundHandle_IsValid(void* self);
 extern "C" void BSSoundHandle_Play(void* self);
 
-class AIProcess;
-struct Actor {
-    uint8_t unk00[0x300];
-    AIProcess* pCurrentProcess;
-    uint8_t unk308[0x84];
-    float fVoiceTimer;
-};
 
 extern "C" void Actor_ResumeCurrentDialogue(Actor* self)
 {
@@ -1480,10 +1477,6 @@ void Actor_AddChangeFlagsForPackage()
 
 // @f4 0x140da9650
 namespace ns_Actor_PlayASound {
-class ActorCause;
-class BGSLoadFormBuffer;
-class BGSSaveFormBuffer;
-class BGSScene;
 class BSFaceGenNiNode;
 class DialogueResponse;
 class MagicCaster;
@@ -2182,9 +2175,7 @@ void Actor::RememberPackageStartLocation()
 namespace ns_Actor_UpdatePackageStartLocation {
 struct Actor;
 
-class TESObjectCELL;
 class ExtraDataList;
-class AIProcess;
 struct Actor
 {
     uint8_t pad0[0xb8];
@@ -2261,107 +2252,6 @@ int Actor::Actor_GetActorKnowledge()
 
 // @f4 0x140daa2e0
 namespace ns_Actor_CreateActorKnowledge {
-class AIProcess;
-struct Actor
-{
-    uint64_t unk_field_1;
-    uint64_t SourceFiles;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
-    uint64_t unk_field_5;
-    uint64_t unk_field_6;
-    uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    uint64_t unk_field_9;
-    uint64_t unk_field_10;
-    uint64_t unk_field_11;
-    uint64_t unk_field_12;
-    uint64_t unk_field_13;
-    uint64_t unk_field_14;
-    uint64_t unk_field_15;
-    uint64_t unk_field_16;
-    uint64_t unk_field_17;
-    uint64_t unk_field_18;
-    uint64_t unk_field_19;
-    uint64_t unk_field_20;
-    uint64_t unk_field_21;
-    uint64_t unk_field_22;
-    uint64_t unk_field_23;
-    uint64_t pParentCell;
-    uint64_t unk_field_25;
-    uint64_t unk_field_26;
-    uint64_t unk_field_27;
-    uint64_t unk_field_28;
-    uint64_t data_pObjectReference;
-    uint64_t unk_field_30;
-    uint64_t pLoadedData;
-    uint64_t pInventoryList;
-    uint64_t spExtraList;
-    uint64_t unk_field_34;
-    uint64_t unk_field_35;
-    uint64_t pPostUpdateDispelList;
-    uint64_t unk_field_37;
-    uint64_t unk_field_38;
-    uint64_t unk_field_39;
-    uint64_t unk_field_40;
-    uint64_t unk_field_41;
-    uint64_t unk_field_42;
-    uint64_t unk_field_43;
-    uint64_t unk_field_44;
-    uint64_t unk_field_45;
-    uint64_t unk_field_46;
-    uint64_t unk_field_47;
-    uint64_t unk_field_48;
-    uint64_t unk_field_49;
-    uint64_t unk_field_50;
-    uint64_t unk_field_51;
-    uint64_t unk_field_52;
-    uint64_t unk_field_53;
-    uint64_t unk_field_54;
-    uint64_t unk_field_55;
-    uint64_t unk_field_56;
-    uint64_t unk_field_57;
-    uint64_t unk_field_58;
-    uint64_t unk_field_59;
-    uint64_t unk_field_60;
-    uint64_t unk_field_61;
-    uint64_t unk_field_62;
-    uint64_t unk_field_63;
-    uint64_t unk_field_64;
-    uint64_t unk_field_65;
-    uint64_t unk_field_66;
-    uint64_t unk_field_67;
-    uint64_t unk_field_68;
-    uint64_t unk_field_69;
-    uint64_t unk_field_70;
-    uint64_t unk_field_71;
-    uint64_t unk_field_72;
-    uint64_t unk_field_73;
-    uint64_t unk_field_74;
-    uint64_t unk_field_75;
-    uint64_t unk_field_76;
-    uint64_t unk_field_77;
-    uint64_t unk_field_78;
-    uint64_t unk_field_79;
-    uint64_t mLock;
-    uint64_t pSinksA_pBuffer;
-    uint64_t unk_field_82;
-    uint64_t unk_field_83;
-    uint64_t pPendingRegistersA_pBuffer;
-    uint64_t unk_field_85;
-    uint64_t unk_field_86;
-    uint64_t pPendingUnregistersA_pBuffer;
-    uint64_t unk_field_88;
-    uint64_t unk_field_89;
-    uint64_t unk_field_90;
-    uint64_t unk_field_91;
-    uint64_t unk_field_92;
-    uint64_t unk_field_93;
-    uint64_t unk_field_94;
-    uint64_t pEditorLocForm;
-    uint64_t pEditorLocation;
-    AIProcess* pCurrentProcess;
-};
 
 extern "C" void AIProcess_CreateActorKnowledge(void* rcx, Actor* rdx, void* r8);
 
@@ -2452,15 +2342,9 @@ DetectionState* Actor::RequestDetectionState(Actor* target, DETECTION_PRIORITY p
 
 // @f4 0x140daa3a0
 namespace ns_Actor_AddDetectionListener {
-class DetectionListener;
 extern "C" void* AIProcess_CreateActorKnowledge(void* self, void* a, void* b);
 extern "C" void ActorKnowledge_AddDetectionListener(void* self, void* a, uint32_t b);
 
-class AIProcess;
-struct Actor {
-    uint8_t unk00[0x300];
-    AIProcess* pCurrentProcess;
-};
 
 extern "C" bool Actor_AddDetectionListener(Actor* self, Actor* a, DetectionListener* b, uint32_t c)
 {
@@ -2499,12 +2383,6 @@ void Actor_RemoveDetectionListener(char* self, char* apTarget, char* apListener)
 
 // @f4 0x140daa460
 namespace ns_Actor_RequestLOS {
-// Owner of the data looked up here; the flag at +0xdf marks a disallowed mode.
-// src: reasoned name
-struct AIProcess {
-    uint8_t pad000[0xdf];
-    uint8_t ucProcessLevel;      // 0x0df
-};
 
 struct Actor {
     uint8_t pad000[0x300];
@@ -3273,19 +3151,7 @@ bool Actor::CalculateLOS(TESObjectREFR* apTarget, float afFOV)
 }   // namespace ns_Actor_CalculateLOS_TESObjectREFR
 
 // @f4 0x140daab90
-namespace ns_Actor_CalculateLOS_TESObjectREFR_NiPoint3 {
-class TESObjectREFR
-{
-public:
-    static TESObjectREFR* FindReferenceFor3D(NiAVObject* object);
-};
 
-class Actor : public TESObjectREFR
-{
-public:
-    NiAVObject* CalculateLOS(const NiPoint3& targetPosition, NiPoint3& hitPosition, float range);
-    bool CalculateLOS(TESObjectREFR* target, const NiPoint3& targetPosition, float range);
-};
 
 // src: PC_PDB_2019 0x140daab90
 bool Actor::CalculateLOS(TESObjectREFR* target, const NiPoint3& targetPosition, float range)
@@ -3298,7 +3164,6 @@ bool Actor::CalculateLOS(TESObjectREFR* target, const NiPoint3& targetPosition, 
     }
     return visible;
 }
-}   // namespace ns_Actor_CalculateLOS_TESObjectREFR_NiPoint3
 
 // @f4 0x140dab110
 namespace ns_Actor_CalculateLOS_NiPoint3 {
@@ -3665,9 +3530,7 @@ bool Actor_IsPointInHeadingCone(void* pObject, void* pPoint, float fLimit)
 }   // namespace ns_Actor_IsPointInHeadingCone
 
 // @f4 0x140dac090
-namespace ns_Actor_CalculateDetectionRange {
 // src: PC_PDB_2019 0x140dac090
-class Actor;
 
 struct DetectionFormulaData
 {
@@ -3681,21 +3544,7 @@ struct DetectionFormulaData
 
 bool GatherDetectionFormulaData(Actor& arActor, Actor& arTarget, DetectionFormulaData& arData, int aiFlag); // GatherDetectionFormulaData
 
-class AiFormulas
-{
-public:
-    static void CalculateDetectionFormula(Actor& arActor, Actor& arTarget, DetectionFormulaData& arData);
-    static float CalculateDetectionRange(const DetectionFormulaData& arData, float afDetectionLevel);
-};
 
-class AIProcess;
-class Actor
-{
-public:
-    char pad[0x300];
-    AIProcess* pCurrentProcess; // +0x300
-    float CalculateDetectionRange(Actor& arTarget, float afDetectionLevel);
-};
 
 float Actor::CalculateDetectionRange(Actor& arTarget, float afDetectionLevel)
 {
@@ -3711,7 +3560,6 @@ float Actor::CalculateDetectionRange(Actor& arTarget, float afDetectionLevel)
     }
     return fRange;
 }
-}   // namespace ns_Actor_CalculateDetectionRange
 
 // @f4 0x140dac140
 namespace ns_Actor_CalculateVisualDetectionRange {
@@ -3911,12 +3759,6 @@ float GetConvertedNumericProperty(void *object) {
 
 // @f4 0x140dac410
 namespace ns_Actor_IsTargetInAggroRadius {
-class TESPackage;
-class TESAIForm {
-public:
-    bool HasAnAggroRadius() const;
-    unsigned int GetAggroRadius(unsigned int radius) const;
-};
 
 class TESNPC {
     unsigned char beforeAIData[0xf8];
@@ -5929,107 +5771,6 @@ void Actor::MakeMovementParametersRun(BSTSmartPointer<IMovementParameters, BSTSm
 
 // @f4 0x140daf770
 namespace ns_Actor_GetCachedPathingLocation {
-class AIProcess;
-struct Actor
-{
-    uint64_t unk_field_1;
-    uint64_t SourceFiles;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
-    uint64_t unk_field_5;
-    uint64_t unk_field_6;
-    uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    uint64_t unk_field_9;
-    uint64_t unk_field_10;
-    uint64_t unk_field_11;
-    uint64_t unk_field_12;
-    uint64_t unk_field_13;
-    uint64_t unk_field_14;
-    uint64_t unk_field_15;
-    uint64_t unk_field_16;
-    uint64_t unk_field_17;
-    uint64_t unk_field_18;
-    uint64_t unk_field_19;
-    uint64_t unk_field_20;
-    uint64_t unk_field_21;
-    uint64_t unk_field_22;
-    uint64_t unk_field_23;
-    uint64_t pParentCell;
-    uint64_t unk_field_25;
-    uint64_t unk_field_26;
-    uint64_t unk_field_27;
-    uint64_t unk_field_28;
-    uint64_t data_pObjectReference;
-    uint64_t unk_field_30;
-    uint64_t pLoadedData;
-    uint64_t pInventoryList;
-    uint64_t spExtraList;
-    uint64_t unk_field_34;
-    uint64_t unk_field_35;
-    uint64_t pPostUpdateDispelList;
-    uint64_t unk_field_37;
-    uint64_t unk_field_38;
-    uint64_t unk_field_39;
-    uint64_t unk_field_40;
-    uint64_t unk_field_41;
-    uint64_t unk_field_42;
-    uint64_t unk_field_43;
-    uint64_t unk_field_44;
-    uint64_t unk_field_45;
-    uint64_t unk_field_46;
-    uint64_t unk_field_47;
-    uint64_t unk_field_48;
-    uint64_t unk_field_49;
-    uint64_t unk_field_50;
-    uint64_t unk_field_51;
-    uint64_t unk_field_52;
-    uint64_t unk_field_53;
-    uint64_t unk_field_54;
-    uint64_t unk_field_55;
-    uint64_t unk_field_56;
-    uint64_t unk_field_57;
-    uint64_t unk_field_58;
-    uint64_t unk_field_59;
-    uint64_t unk_field_60;
-    uint64_t unk_field_61;
-    uint64_t unk_field_62;
-    uint64_t unk_field_63;
-    uint64_t unk_field_64;
-    uint64_t unk_field_65;
-    uint64_t unk_field_66;
-    uint64_t unk_field_67;
-    uint64_t unk_field_68;
-    uint64_t unk_field_69;
-    uint64_t unk_field_70;
-    uint64_t unk_field_71;
-    uint64_t unk_field_72;
-    uint64_t unk_field_73;
-    uint64_t unk_field_74;
-    uint64_t unk_field_75;
-    uint64_t unk_field_76;
-    uint64_t unk_field_77;
-    uint64_t unk_field_78;
-    uint64_t unk_field_79;
-    uint64_t mLock;
-    uint64_t pSinksA_pBuffer;
-    uint64_t unk_field_82;
-    uint64_t unk_field_83;
-    uint64_t pPendingRegistersA_pBuffer;
-    uint64_t unk_field_85;
-    uint64_t unk_field_86;
-    uint64_t pPendingUnregistersA_pBuffer;
-    uint64_t unk_field_88;
-    uint64_t unk_field_89;
-    uint64_t unk_field_90;
-    uint64_t unk_field_91;
-    uint64_t unk_field_92;
-    uint64_t unk_field_93;
-    uint64_t unk_field_94;
-    uint64_t pEditorLocForm;
-    uint64_t pEditorLocation;
-    AIProcess* pCurrentProcess;
-};
 
 extern "C" void AIProcess_GetCachedPathingLocation(void* rcx, Actor* rdx, void* r8);
 
@@ -7022,49 +6763,18 @@ void Actor::SetSpeakingAnimArchType(BGSKeyword* value) {
 
 // @f4 0x140db0a90
 namespace ns_Actor_CalculateCachedRadius {
-class BGSKeyword;
-class TBO_InstanceData;
 class TESBoundObject;
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
-class TESObjectCELL;
 class BGSInventoryList;
-class LOADED_REF_DATA;
-class TESObjectREFR : public TESForm, public BSHandleRefObject,
-    public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-    public BSTEventSink<BSAnimationGraphEvent>,
-    public BSTEventSink<BGSInventoryListEvent::Event>,
-    public IAnimationGraphManagerHolder, public IKeywordFormBase,
-    public ActorValueOwner,
-    public BSTEventSource<ActorValueEvents::ActorValueChangedEvent> {
-public:
-    TESObjectCELL* pParentCell;
-    OBJ_REFR data;
-    LOADED_REF_DATA* pLoadedData;
-    BGSInventoryList* pInventoryList;
-    float GetScale() const;
-    ExtraDataList* spExtraList;
-    unsigned __int64 unk108;
-};
 
 class AIProcess;
 
-struct BSMovementDataChangedEvent;
 struct BSTransformDeltaEvent;
-struct BSSubGraphActivationUpdate;
-struct bhkCharacterMoveFinishEvent;
 struct bhkNonSupportContactEvent;
-struct bhkCharacterStateChangeEvent;
-struct MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { struct PerkValueChangedEvent; struct PerkEntryUpdatedEvent; }
 struct ActorCPMEvent;
-class BGSLocation;
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState,
     public BSTEventSink<BSMovementDataChangedEvent>,
     public BSTEventSink<BSTransformDeltaEvent>,
@@ -7086,8 +6796,6 @@ public:
     AIProcess* pCurrentProcess;
     float CalculateCachedRadius() const;
 };
-class TESPackage;
-class ActorPackageData;
 class CachedValues {
 public:
     float fCachedRadius, fCachedWidth, fCachedLength, fCachedForwardLength;
@@ -7095,9 +6803,6 @@ public:
     float fCachedJogSpeed, fCachedFastWalkSpeed;
     unsigned int uiBooleanValues, iFlags;
 };
-class MiddleLowProcessData;
-class MiddleHighProcessData;
-class HighProcessData;
 class AIProcess {
 public:
     MiddleLowProcessData* pMiddleLow;
@@ -7407,11 +7112,6 @@ void Actor_MessageMapKillSDM()
 
 // @f4 0x140db14b0
 namespace ns_Actor_OnMovementBlocked {
-// src: PC_PDB_2019 0x140db14b0
-struct AIProcess {
-    uint8_t unknown_00[0xdf];
-    uint8_t ucProcessLevel;
-};
 struct Actor {
     uint8_t unknown_00[0x300];
     AIProcess* state;
@@ -7663,7 +7363,6 @@ struct Actor {
 };
 
 class BSPathingRequest;
-class BSPathingSolution;
 struct MovementMessagePathFailed {
     uint8_t unk00[0x10];
     BSPathingRequest* spRequest;
@@ -8746,7 +8445,6 @@ bool Actor_QSupportsMountDirectControl(FlagOwner* owner)
 // @f4 0x140db4f20
 namespace ns_Actor_QMountCanEnterCombat {
 // src: PDB 1.10.155
-struct BGSKeyword;
 
 // src: PDB 1.10.155
 struct TESRace {
@@ -9721,7 +9419,6 @@ bool Actor::Actor_CanUseMount()
 
 // @f4 0x140db6210
 namespace ns_Actor_CalculateGuard {
-class TESFaction;
 class BGSDefaultObjectManager { public: char pad[0x58]; void* pGuardObject; };
 
 class Actor {
@@ -10265,15 +9962,9 @@ void Actor_InitValues(char* self)
 namespace ns_Actor_SwitchRace {
 struct Actor;
 struct Object2;
-struct TESRace;
 struct Object4;
-struct AIProcess;
 struct Object6;
 
-struct TESRace
-{
-    void* m0;
-};
 
 struct Object4
 {
@@ -10572,11 +10263,6 @@ struct Object2
     TESRace* m268;
 };
 
-class MiddleLowProcessData;
-struct AIProcess
-{
-    MiddleLowProcessData* pMiddleLow;
-};
 
 extern "C"
 {
@@ -11264,7 +10950,6 @@ fail:
 // @f4 0x140db75d0
 namespace ns_Actor_GetActualAimLooking {
 // src: PDB 1.10.155
-class BipedAnim;
 struct BSTSmartPointerIntrusiveRefCount {};
 class Actor;
 struct AIProcess;
@@ -11967,7 +11652,6 @@ struct Params {
     float maxValue;
 };
 
-class TESRace;
 struct Actor {
     uint8_t unk000[0x418];
     TESRace* pRace;
@@ -12025,12 +11709,6 @@ struct TESRace
     uint32_t flags;              // +0x1d8
 };
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct StateSource
 {
@@ -12086,7 +11764,6 @@ public:
     uint64_t    unkd0[11];
 };
 
-class AIProcess;
 class Actor : public StateFront, public StateBase
 {
 public:
@@ -12493,12 +12170,6 @@ float Actor::GetDirection()
 
 // @f4 0x140db8880
 namespace ns_Actor_GetPitch {
-// class key unknown (no RTTI)
-class AIProcess {
-public:
-    // AIProcess::GetPitch (reasoned: same member as its siblings)  // src: modding community (Buffout 4 PDB)
-    float GetPitch();
-};
 
 // src: RTTI
 class Actor {
@@ -12543,12 +12214,6 @@ float Actor::GetRoll()
 
 // @f4 0x140db88c0
 namespace ns_Actor_GetPitchSpeed {
-// class key unknown (no RTTI)
-class AIProcess {
-public:
-    // AIProcess::GetPitchRotationSpeed(void)  // src: modding community (Buffout 4 PDB)
-    float GetPitchRotationSpeed();
-};
 
 // src: RTTI
 class Actor {
@@ -13192,7 +12857,6 @@ void Actor::ResetHavokPhysics()
 
 // @f4 0x140db9ce0
 namespace ns_Actor_OnCrippleLimb {
-class BGSMaterialType;
 class BGSBodyPart;
 class BGSExplosion;
 class TESObjectCELL;
@@ -13878,13 +13542,10 @@ void Actor::FindMissedPackages(BSScrapArray<TESPackage *> &arInput,
 
 // @f4 0x140dba8b0
 namespace ns_Actor_HasKeywordHelper {
-class BGSKeyword;
-class TBO_InstanceData;
 extern "C" void* ExtraDataList_GetInstanceData(void* self);
 extern "C" bool TESObjectREFR_HasKeywordHelper(void* self, void* a, void* b);
 
 class ExtraDataList;
-class TESRace;
 struct Actor {
     uint8_t unk00[0x100];
     ExtraDataList* spExtraList;
@@ -14337,13 +13998,10 @@ namespace ns_Actor_SetupAnimEventSinks {
 // Actor::SetupAnimEventSinks: registers the actor's event sinks with a newly attached animation graph.
 
 // src: PC_PDB_2019 (class name)
-struct BSAnimationGraphEvent;
 // src: PC_PDB_2019 (class name)
 struct BSActiveGraphIfInactiveEvent;
 // src: PC_PDB_2019 (class name)
-struct BSMovementDataChangedEvent;
 // src: PC_PDB_2019 (class name)
-struct BSSubGraphActivationUpdate;
 // src: PC_PDB_2019 (class name)
 class BSTransformDeltaEvent;
 // src: PC_PDB_2019 (class name)
@@ -14909,11 +14567,6 @@ void Actor_EventSuccessfullyProcessed(Actor* object)
 
 // @f4 0x140dbc9a0
 namespace ns_Actor_GetAnimationCanBeInterpolated {
-class TESObjectCELL {
-public:
-  unsigned char pad_0000[0x44];
-  unsigned char cCellState;
-};
 
 class BGSSaveLoadGame {
 public:
@@ -15821,12 +15474,6 @@ extern bool bFeedbackToGraphFromCharacterControllerS_uValue_str;
 
 extern bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(void* object);
 
-class AIProcess;
-struct Actor
-{
-    uint8_t unknown000[0x300];
-    AIProcess* pCurrentProcess;
-};
 
 bool Actor_ComputeMotionFeedbackSpeedAndDirection(Actor* object)
 {
@@ -16103,7 +15750,6 @@ public:
     unsigned short childCount;
 };
 
-class BipedAnim;
 template <class T, class P> class BSTSmartPointer;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class P> class BSTSmartPointer { public: T* pPtr; };
@@ -16522,12 +16168,7 @@ extern "C" {
     extern float fAIMaxHeadTrackDistance_uValue_str;
 }
 
-class TBO_InstanceData;
 
-struct ExtraDataList
-{
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 struct HeadTrackerVtbl
 {
@@ -16636,7 +16277,6 @@ void Actor_DestroyActorMover(char* self)
 
 // @f4 0x140dc2850
 namespace ns_Actor_ShouldRespondToActorCollision {
-class MovementMessageActorCollision;
 class Actor;
 class TESRace;
 
@@ -16993,12 +16633,6 @@ namespace ns_Actor_DoGetRotationSpeed {
 // Actor_DoGetRotationSpeed: Actor, virtual function slot 8: fills a_angles with the default angles, then,
 // when the actor has a movement controller, with its current x, y and z angles.
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 
@@ -17661,8 +17295,6 @@ namespace Movement
     };
 }
 
-class BGSMovementType;
-class TESRace;
 
 extern "C" bool AIProcess_GetCachedMovementType(const AIProcess* apProcess, Movement::TypeData& arData);
 extern "C" const BGSMovementType* Actor_GetMovementType(const Actor* apActor);
@@ -18237,10 +17869,8 @@ bool Actor::GetGraphVariableImpl(const QueryInput* input, QueryResult* result)
 
 // @f4 0x140dc42e0
 namespace ns_Actor_GetGraphVariableImpl_BSFixedString_float {
-class BSFixedString;
 // src: PDB 1.10.155
 
-class BSAnimationGraphVariableCache;
 
 extern BSAnimationGraphVariableCache* AIProcess_GetVariableCache(AIProcess* process);
 extern bool BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_float(BSAnimationGraphVariableCache* cache, const BSFixedString* variable, float* outValue);
@@ -19548,17 +19178,7 @@ enum hknpCharacterStateType : __int32
 }
 
 
-// src: PDB 1.10.155
-struct RACE_DATA
-{
-    unsigned char pad000[0x1D8];
-    unsigned int uiFlags2; // 0x1D8
-};
 
-struct TESRace
-{
-    RACE_DATA Data;
-};
 
 // src: PDB 1.10.155
 struct Actor
@@ -20353,7 +19973,6 @@ bool ContainerItemExtra_IsDefault(const ContainerItemExtra* extra);             
 void ContainerItemExtra_AddToExtraDataList(const ContainerItemExtra* extra, ExtraListPointer list, TESBoundObject* object);  // ContainerItemExtra::AddToExtraDataList
 void ContainerItemExtra_dtor(ContainerItemExtra* extra);                                                       // ContainerItemExtra::~ContainerItemExtra
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;    // 00
@@ -20366,7 +19985,6 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 void BSTArrayBase_dtor(BSTArrayBase* base);                                                                  // BSTArrayBase::~BSTArrayBase
 void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* allocator);                                                    // BSScrapArrayAllocator::Deallocate
 
-struct INSTANCE_FILTER;
 
 struct ExtraScrapArray {
     BSScrapArrayAllocator allocator;  // 00
@@ -20421,8 +20039,6 @@ struct CalcedObjectArray {
     CALCED_OBJECT& operator[](uint32_t index) { CALCED_OBJECT* items = static_cast<CALCED_OBJECT*>(allocator.data); return items[index]; }
 };
 
-class TESActorBaseData {
-};
 
 uint16_t TESActorBaseData_GetLevel(const TESActorBaseData* data);  // TESActorBaseData::GetLevel
 
@@ -21613,7 +21229,6 @@ bool Actor_lambda_af75cfe1_operator_call(void** source, void* target)
 namespace ns_Actor_lambda_419dc0a2_operator_call {
 class Actor;
 class BipedAnim;
-class TESObjectCELL;
 struct ActorVTable;
 
 class BipedAnim
@@ -22149,11 +21764,6 @@ uint32_t Actor_lambda_f6b56162_operator_call(char* self, char* aspGraph)
 
 // @f4 0x140dc8fe0
 namespace ns_Actor_lambda_f19ded63_operator_call {
-class TaskQueueInterface
-{
-public:
-  void QueueReparentWeapon(Actor *,const TESObjectWEAP *,BGSEquipIndex,bool);
-};
 
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
 

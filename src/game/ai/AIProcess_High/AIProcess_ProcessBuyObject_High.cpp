@@ -8,6 +8,8 @@
 #include <intrin.h>
 #include "shared/HandleManager.h"
 #include "types/DoorTeleportData.h"
+#include "types/TBO_InstanceData.h"
+#include "types/MiddleLowProcessData.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -82,7 +84,6 @@ static __forceinline bool ResolveActor(const ActorHandle& arHandle, NiPointer<Ac
     return ActorHandleManager::GetSmartPointer(arHandle, arOut);
 }
 
-class TBO_InstanceData;
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
 class TESBoundObject : public TESForm {};
@@ -245,7 +246,6 @@ static inline ObjectRefHandle RemoveItemVirtual(Actor* apActor, const RemoveItem
     return hOut;
 }
 
-class MiddleLowProcessData;
 class MiddleHighProcessData;
 class HighProcessData;
 class AIProcess

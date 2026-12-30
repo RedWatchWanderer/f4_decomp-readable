@@ -40,6 +40,10 @@
 #include "types/BGSKeyword.h"
 #include "types/CombatController.h"
 #include "types/TESFaction.h"
+#include "types/TESRace.h"
+#include "types/TESPackage.h"
+#include "types/bhkCharacterMoveFinishEvent.h"
+#include "types/bhkCharacterStateChangeEvent.h"
 
 // @f4 0x140df6270
 namespace ns_Actor_RestoreHealth {
@@ -400,7 +404,6 @@ void Actor::HandleActorValueModified(ActorValueInfo const& arInfo, float afOrigi
 
 // @f4 0x140df76c0
 namespace ns_Actor_GetMobilityCrippled {
-class TESRace;
 class Actor;
 
 
@@ -1301,7 +1304,6 @@ namespace ns_Actor_AlterActorValue_ModBaseActorValueFunctor {
 
 class Actor;
 class ActorValueInfo;
-class TESPackage;
 
 class TESFileArray;
 
@@ -1403,9 +1405,7 @@ public:
 
 
 
-class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
-class bhkCharacterStateChangeEvent;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
 class MovementControllerNPC;

@@ -17,16 +17,14 @@
 #include "types/TESTopicInfo.h"
 #include "types/TESTopic.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/DialogueResponse.h"
 
 // @f4 0x140ca07d0
 namespace ns_DialogueItem_ctor {
 // Default constructor of a query object: it initialises the two sub-objects,
 // marks the index invalid and clears the four stored pointers and the trailing
 // small fields.  src: reasoned name
-class TESTopicInfo;
-class TESTopic;
 class TESQuest;
-class TESObjectREFR;
 struct DialogueItem
 {
     void* lResponses_pBuffer;          // 0x00
@@ -67,9 +65,6 @@ struct DialogueItem;
 struct Object3;
 
 class TESQuest;
-class TESTopicInfo;
-class TESTopic;
-class TESObjectREFR;
 struct DialogueItem
 {
     void* data;
@@ -399,8 +394,6 @@ struct TESObjectREFR
     uint32_t m_uiRefCount;
 };
 
-class TESTopicInfo;
-class TESTopic;
 class TESQuest;
 struct DialogueItem
 {
@@ -503,8 +496,6 @@ void DialogueItem_SetCurrentResponse(SearchArray* array, void* target)
 }
 
 // @f4 0x140ca0d90
-namespace ns_DialogueItem_GetDialogueResponseIndex {
-class DialogueResponse;
 struct DialogueItem {
     void** lResponses_pBuffer;
     void* reserved;
@@ -522,7 +513,6 @@ int DialogueItem::GetDialogueResponseIndex(DialogueResponse* target) {
     }
     return found == -1 ? 0 : found;
 }
-}   // namespace ns_DialogueItem_GetDialogueResponseIndex
 
 // @f4 0x140ca0e00
 struct TargetStruct

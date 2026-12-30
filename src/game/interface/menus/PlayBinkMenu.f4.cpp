@@ -17,6 +17,7 @@
 #include "types/HUDModeType.h"
 #include "types/IUIMessageData.h"
 #include "types/ControlMap.h"
+#include "types/UIMessage.h"
 
 // @f4 0x140ba11a0
 namespace ns_nsPlayBinkMenu_PlayBink {
@@ -741,9 +742,6 @@ public:
     };
 };
 
-struct UIMessage {
-    virtual ~UIMessage();
-};
 
 struct SmallArray {
     BSTSmallArrayHeapAllocator<512> allocator;

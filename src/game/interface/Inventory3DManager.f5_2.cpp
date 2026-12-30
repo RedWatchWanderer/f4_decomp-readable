@@ -26,6 +26,7 @@
 #include "NiAVObject.h"
 #include "types/BGSMaterialSwap.h"
 #include "types/BGSModelMaterialSwap.h"
+#include "types/NiParticleSystem.h"
 
 // @f4 0x14128b8b0
 namespace ns_Inventory3DManager_HandleEvent_ThumbstickEvent {
@@ -262,7 +263,6 @@ void Inventory3DManager::HandleEvent(const ButtonEvent* apEvent)
 // @f4 0x14128d6b0
 namespace ns_Inventory3DManager_FinishItemLoadTask {
 class NiLight;
-class NiParticleSystem;
 class NiParticles;
 class NiRTTI;
 class NiStream;

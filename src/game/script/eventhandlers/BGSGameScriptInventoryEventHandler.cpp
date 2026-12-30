@@ -44,12 +44,12 @@
 #include "types/HolotapeChatterEvent.h"
 #include "types/TESContainerChangedEvent.h"
 #include "types/TBO_InstanceData.h"
+#include "types/HolotapePlayEvent.h"
 
 // @f4 0x141326980
 namespace ns_GameScript_InventoryEventHandler_ctor {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-struct HolotapePlayEvent;
 struct TESEquipEvent;
 
 template <class Event>
@@ -781,11 +781,6 @@ struct FilterEntry
     FilterEntry* next;
 };
 
-struct TESForm
-{
-    uint8_t unk00[0x14];
-    uint32_t iFormID;
-};
 
 struct InventoryFilter
 {

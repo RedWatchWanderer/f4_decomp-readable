@@ -26,6 +26,7 @@
 #include "shared/BGSSaveGameBuffer.h"
 #include "shared/CombatState.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x14114f0c0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -229,7 +230,6 @@ public:
     float fTargetTime;
 };
 
-class BSNavmeshInfo;
 
 // src: PC_PDB_2019 BSPathingLocation  (bspathfinding/bspathinglocation.h)
 class BSPathingLocation

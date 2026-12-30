@@ -17,6 +17,7 @@
 #include "types/BSTriShape.h"
 #include "types/ScrapHeap.h"
 #include "types/BSGeometry.h"
+#include "types/BSDistantObjectInstanceRenderer.h"
 
 // @f4 0x14282fb00
 namespace ns_BSDistantObjectInstanceRenderer_ctor {
@@ -44,7 +45,6 @@ struct ScopedMemoryContext {
     uint32_t saved;
 };
 
-class BSLightingShaderMaterial;
 class BSDistantObjectInstanceRenderer {
 public:
     BSDistantObjectInstanceRenderer();
@@ -722,7 +722,6 @@ struct NiTransform {
   float scale;
 };
 class BSShaderProperty;
-class BSLightingShaderMaterial;
 namespace BSGraphics {
 class TriShape;
 class StructuredBuffer;
@@ -823,7 +822,6 @@ void BSDistantObjectInstanceRenderer::Render() {
 
 // @f4 0x142830940
 namespace ns_BSDistantObjectInstanceRenderer_CreateTransformBuffer {
-class BSDistantObjectInstanceRenderer;
 extern char BSGraphics_gRenderer[];
 struct BSDistantObjectInstanceDataBlock {
     char pad00[0x10];
@@ -905,7 +903,6 @@ extern "C" void* BSRenderPass_ctor(void* ptr);
 extern "C" void* BSShaderManager_St_spClipVolumeGeom_m_pObject;
 extern "C" void* BSDFPrePassShader_pInstance;
 
-class BSRenderPass;
 struct BSDistantObjectInstanceRenderer {
     uint8_t unk00[0x20];
     void* pPass;

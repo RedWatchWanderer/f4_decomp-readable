@@ -50,6 +50,9 @@
 #include "types/NiProperty.h"
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
+#include "types/NiTriStrips.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
 
 // @f4 0x1403ac5d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -866,9 +869,6 @@ class NiAVObject;
 class NiNode;
 class BSFadeNode;
 class BSGeometry;
-class NiTriStrips;
-class NiTriBasedGeom;
-class NiTriShape;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;

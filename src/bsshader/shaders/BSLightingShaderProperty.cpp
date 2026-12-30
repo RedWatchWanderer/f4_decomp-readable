@@ -917,7 +917,6 @@ public:
 class NiAVObject;
 class NiNode;
 class BSGeometry;
-class BSMultiBoundNode;
 class NiSwitchNode;
 class NiCollisionObject;
 class NiTimeController;
@@ -2021,7 +2020,6 @@ uint32_t BSShaderAccumulator_QDepthPassIndex(const void *object) {
 }
 
 // @f4 0x1427d0220
-namespace ns_BSLightingShaderMaterialEnvmap_QEnvTexture {
 class NiTexture;
 struct BSLightingShaderMaterialEnvmap {
     char m_pad_0x0[0xc0];
@@ -2030,7 +2028,6 @@ struct BSLightingShaderMaterialEnvmap {
 };
 
 NiTexture* BSLightingShaderMaterialEnvmap::QEnvTexture() { return spEnvTexture; }
-}   // namespace ns_BSLightingShaderMaterialEnvmap_QEnvTexture
 
 // @f4 0x1427d0230
 // Stand-in for the object whose byte at +0x7e is read.
@@ -2144,7 +2141,6 @@ uint32_t BSEffectShaderData_QLighting(const void* self)
 }
 
 // @f4 0x1427d0280
-namespace ns_BSShadowLight_QMapCount {
 struct BSShadowLight {
     char m_pad_0x0[0x190];
     int uiShadowMapCount;
@@ -2152,7 +2148,6 @@ struct BSShadowLight {
 };
 
 int BSShadowLight::QMapCount() { return uiShadowMapCount; }
-}   // namespace ns_BSShadowLight_QMapCount
 
 // @f4 0x1427d0290
 namespace ns_BSLightingShaderProperty_QMaterialAlpha {

@@ -13,6 +13,7 @@
 #include "shared/TESDataHandler.h"
 #include "types/BSPathingGoal.h"
 #include "types/ActorMover.h"
+#include "types/IMovementParameters.h"
 
 class BSPathingAvoidNodeArray;
 class TESBoundObject : public TESForm {};
@@ -108,7 +109,6 @@ struct BSPathingStart {
 
 
 
-class IMovementParameters;
 class __declspec(novtable) BSPathingRequest {
   public:
     virtual ~BSPathingRequest();

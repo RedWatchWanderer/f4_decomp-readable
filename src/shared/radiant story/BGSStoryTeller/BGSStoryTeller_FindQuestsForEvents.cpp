@@ -7,6 +7,7 @@
 #include "BSTSingletonSDM.h"
 #include <new>
 #include "types/BGSKeyword.h"
+#include "types/TESQuestStageItemDoneEvent.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -161,7 +162,6 @@ namespace TESObjectREFR_Events {
 void SendQuestStartStop(unsigned, bool, bool);
 void SendEventProcessed(unsigned, bool);
 } // namespace TESObjectREFR_Events
-struct TESQuestStageItemDoneEvent;
 class BGSStoryTeller : public BSTSingletonSDM<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer>,
                        public BSTEventSink<TESQuestStageItemDoneEvent> {
 public:

@@ -578,23 +578,6 @@ void MovementStateTweener_DoGetCurrentSpeed(char* self)
 
 // @f4 0x14254dfd0
 namespace ns_MovementStateTweener_DoGetRotationSpeed {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 
 class MovementState
 {
@@ -867,9 +850,6 @@ namespace ns_AutoRegisterFactory_ctor_MovementStateTweener {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_MovementStateTweener[];
 
-struct BSFixedString {
-    const void* pData;
-};
 
 struct FactoryManager {
     void* vftable;       // 00

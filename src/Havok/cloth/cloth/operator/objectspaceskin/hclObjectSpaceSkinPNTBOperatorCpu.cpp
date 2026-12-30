@@ -2513,13 +2513,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNTB_Packed
 // src: PC_PDB_2019 0x141ea0c60
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {
@@ -2740,13 +2733,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNTB_Packed
 // src: PC_PDB_2019 0x141ea0f70
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {
@@ -5586,13 +5572,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNT
 // src: PC_PDB_2019 0x141ea2fe0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {
@@ -5811,13 +5790,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNT
 // src: PC_PDB_2019 0x141ea3390
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {
@@ -6041,13 +6013,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockUnpackedPNT
 // src: PC_PDB_2019 0x141ea36e0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {
@@ -6266,13 +6231,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockUnpackedPNT
 // src: PC_PDB_2019 0x141ea39d0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {
@@ -6492,13 +6450,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNT
 // src: PC_PDB_2019 0x141ea3d50
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {
@@ -6723,13 +6674,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockUnpackedPNT
 // src: PC_PDB_2019 0x141ea4070
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {
@@ -6949,13 +6893,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNT
 // src: PC_PDB_2019 0x141ea4320
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {
@@ -7191,13 +7128,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNT
 // src: PC_PDB_2019 0x141ea46a0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {
@@ -7437,13 +7367,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNT
 // src: PC_PDB_2019 0x141ea49c0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {
@@ -7680,13 +7603,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNT
 // src: PC_PDB_2019 0x141ea4c80
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {
@@ -7922,13 +7838,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNT
 // src: PC_PDB_2019 0x141ea5010
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {
@@ -8168,13 +8077,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNT
 // src: PC_PDB_2019 0x141ea5340
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {
@@ -8411,13 +8313,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNT
 // src: PC_PDB_2019 0x141ea5610
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {
@@ -8655,13 +8550,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNT
 // src: PC_PDB_2019 0x141ea59b0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {

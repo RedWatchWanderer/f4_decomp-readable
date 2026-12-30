@@ -567,7 +567,6 @@ void hkaAnimationControl::getExtractedMotionDeltaReferenceFrameInternal(
 }   // namespace ns_hkaAnimationControl_getExtractedMotionDeltaReferenceFrameInternal
 
 // @f4 0x1419abcd0
-namespace ns_hkaAnimationControl_initWeights {
 // src: PC_PDB_2019 0x1419abcd0
 
 class hkaAnimationBinding;
@@ -615,7 +614,6 @@ void hkaAnimationControl::initWeights()
         m_floatTrackWeights.setSize(m_binding->m_animation->m_numFloatTracks, (unsigned char)0xff);
     }
 }
-}   // namespace ns_hkaAnimationControl_initWeights
 
 // @f4 0x1419abf20
 namespace ns_hkArray_hkaAnimationControlListener_hkContainerHeapAllocator_dtor {

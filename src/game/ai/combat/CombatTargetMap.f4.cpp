@@ -40,6 +40,7 @@
 #include "types/BSFastNavmeshTriLocation.h"
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/CombatPathManager.h"
+#include "types/BSPathingSolution.h"
 
 // @f4 0x1410922d0
 namespace ns_CombatTargetLocation_SaveGame {
@@ -693,7 +694,6 @@ public:
 };
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class P> class BSTSmartPointer { public: T* pObject; T& operator*() const { return *pObject; } T* operator->() const { return pObject; } };
-class NiPoint3 { public: float x,y,z; NiPoint3() {} NiPoint3(const NiPoint3& p):x(p.x),y(p.y),z(p.z) {} };
 extern NiPoint3 NiPoint3_ZERO;
 template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {
 public: struct Page; Page* pHead; Page** ppTail; Page* pCurr; Page* pAvail; char* pCurrAddPos;char* pCurrHeadPos;unsigned int Size;
@@ -741,10 +741,6 @@ public:
 };
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy { public: BSFastNavmeshTriLocation Goal; };
 class CombatPathingGoalPolicyStandard : public CombatPathingGoalPolicyLocation {};
-class NiRefObject {
-public: virtual ~NiRefObject();virtual void DeleteThis();long m_uiRefCount;
- void DecRefCount() { unsigned int newRefCount=_InterlockedDecrement(&m_uiRefCount);if(newRefCount==0) DeleteThis(); }
-};
 class CombatObject : public NiRefObject {};
 class CombatTargetLocationSearch : public CombatObject {};
 template<class T> class NiPointer {
@@ -823,10 +819,6 @@ struct SharedRef {
     Shared* object;
 };
 
-// The 0xB0-byte request object, reference counted at 0x00.
-struct BSPathingSolution {
-    uint32_t uiRefCount;                 // 0x00  reference count
-};
 
 BSPathingSolution* BSPathingSolution_ctor(void* memory);         // constructs the request in memory
 void BSPathingSolution_dtor(BSPathingSolution* request);         // destroys the request
@@ -1266,7 +1258,6 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindTargetLocation(RefPtr
 
 // @f4 0x1410a04b0
 namespace ns_CombatPathT_LoadGame_CombatTargetMap {
-class BGSLoadGameBuffer;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -1406,7 +1397,6 @@ public:
   void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) throw();
   char pad[0x18];
 };
-class CombatPathingGoalPolicyFindTargetLocation;
 
 template <class G, class S> class CombatPathingRequestGeneric;
 template <class T> class CombatPathRequest {
@@ -1455,7 +1445,6 @@ void CombatPathT<CombatSharedPathT<CombatCoveredPath>,
 
 // @f4 0x1410a0670
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
-class BGSLoadGameBuffer;
 class BSPathingSolution;
 class CombatPathingSearchPolicyStandard;
 
@@ -1763,11 +1752,6 @@ public:
   char pad[0x40];
 };
 
-class CombatPathingSearchPolicyStandard {
-public:
-  void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) throw();
-  char pad[0x18];
-};
 
 template <class G, class S> class CombatPathingRequestGeneric;
 template <class T> class CombatPathRequest {

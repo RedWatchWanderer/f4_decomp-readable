@@ -5647,7 +5647,6 @@ void Projectile_Relaunch(ArrowProjectile* object)
 namespace ns_Projectile_DropRef {
 struct Tag {};
 struct Projectile;
-struct TESObjectREFR;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -5665,13 +5664,6 @@ struct Projectile
     void DropRef(Tag);
 };
 
-struct TESObjectREFR
-{
-    uint8_t pad0[0x10];
-    int iFormFlags; // +0x10
-    uint8_t pad14[0xc];
-    unsigned char m20; // +0x20
-};
 
 struct Object3
 {

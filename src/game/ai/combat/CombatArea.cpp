@@ -48,6 +48,9 @@
 #include "types/CombatController.h"
 #include "shared/CombatPtr.h"
 #include "types/CombatSuppressiveFireRequest.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatGroup.h"
 
 // @f4 0x140ffb2d0
 namespace ns_CombatArea_lambda_3917b636_operator_call {
@@ -154,8 +157,6 @@ void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buffer, const void* dat
 void AITimer_SaveGame(void* value, BGSSaveGameBuffer* buffer);  // saves the member at +0x20
 
 // src: RTTI (.?AVCombatArea@@, a CombatObject); fields from this function
-class CombatController;
-class TESForm;
 struct CombatArea {
     void* vtable;
     void* unk08;
@@ -944,7 +945,6 @@ void CombatMathUtilities_Save_Shape(BGSSaveGameBuffer* buffer, void* value);    
 void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, void* form, int unk);  // writes a form reference
 
 // src: RTTI (.?AVCombatAreaStandard@@, a CombatArea); fields from this function
-class TESForm;
 struct CombatAreaStandard {
     uint8_t unk00[0x30];
     uint8_t unk30[0xa0];  // 30
@@ -1757,11 +1757,6 @@ void* CombatMathUtilities_GenericShape_operator_assign_Sphere(void* destination,
 
 // @f4 0x140ffe300
 namespace ns_CombatBlackboard_Add_TESObjectREFR {
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-    long uiLock;
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock);
@@ -2046,12 +2041,6 @@ struct LocalCombatAreaHoldPosition
     int activeAreaIndex;                  // +0x108
 };
 
-class CombatBlackboard;
-struct CombatGroup
-{
-    unsigned char pad[0x78];
-    CombatBlackboard* pCombatBlackboard;    // +0x78
-};
 
 // src: PDB 1.10.155  CombatGroupMergedEvent
 struct CombatGroupMergedEvent
@@ -5550,7 +5539,6 @@ public:
     virtual ~CombatObjectBase();
 };
 
-class CombatObjectSaveLoadManager;
 template<class T, class Manager, class Save, class Load>
 class CombatObjectT : public CombatObjectBase {};
 class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {};

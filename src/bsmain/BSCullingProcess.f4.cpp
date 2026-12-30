@@ -23,12 +23,12 @@
 #include "types/BSCompoundFrustum.h"
 #include "types/NiPlane.h"
 #include "types/BSCuller.h"
+#include "types/NiAccumulator.h"
 
 // @f4 0x141cce200
 namespace ns_BSCullingProcess_Process_NiCamera {
 class NiCullingProcess;
 class NiVisibleArray;
-class NiAccumulator;
 class NiNode;
 
 
@@ -75,51 +75,6 @@ public:
 };
 
 
-// A refcounted accumulator that receives the visible set.
-class NiAccumulator : public NiRefObject
-{
-public:
-    virtual void GetRTTI();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-
-    virtual void StartAccumulating(const NiCamera* apCamera);  // slot 0x28
-};
 
 // The culling state shared by every culling process.
 class NiCullingProcess

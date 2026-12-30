@@ -31,6 +31,7 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "types/PlayerRegionState.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140128760
 namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BShkbHkxDB {
@@ -4612,9 +4613,6 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct TESObjectREFR {
-    uint8_t unk00[0x100];
-};
 
 struct RefCounted {
     volatile long refCount;

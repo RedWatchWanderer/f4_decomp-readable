@@ -21,6 +21,7 @@
 #include "types/BSTempEffect.h"
 #include "types/TESObjectCELL.h"
 #include "types/BSTriShape.h"
+#include "types/SkinnedDecalCSData.h"
 
 // @f4 0x14018a5d0
 namespace ns_BGSDecalNode_CreateClone {
@@ -692,7 +693,6 @@ namespace ns_RemoveFromDecalsListsWithFunctor_RemoveTempDecalFunctor {
 
 
 
-class SkinnedDecalCSData;
 class BSTempEffectGeometryDecal : public BSTempEffect
 {
 public:

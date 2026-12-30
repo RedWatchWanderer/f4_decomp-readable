@@ -27,6 +27,7 @@
 #include "types/BGSForcedLocRefType.h"
 #include "types/BGSNativeTerminalForm.h"
 #include "types/TESDescription.h"
+#include "types/DestructibleObjectData.h"
 
 // @f4 0x14069b100
 namespace ns_ActorValue_dtor {
@@ -281,7 +282,6 @@ public:
     BGSLocalizedString fullName;   // +08
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
-class DestructibleObjectData;
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
 // A form's terminal.  src: PC_PDB_2019 (class name)
 class BGSTerminal;

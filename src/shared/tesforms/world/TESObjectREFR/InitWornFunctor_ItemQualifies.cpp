@@ -14,7 +14,6 @@ public:
 };
 
 // One 0x58-byte biped object; only its item (reasoned).
-class TESForm;
 struct BIPOBJECT {
     TESForm* Parent_pObject;                          // 0x00
     char acUnknown08[0x50];

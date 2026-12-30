@@ -2,17 +2,12 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "types/NiCamera.h"
+#include "types/LoadingMenu.h"
 
 // @f4 0x14129aef0
 extern float fLoadingModel_MaxScreenThresholdY_uValue_str;
 
 
-struct LoadingMenu
-{
-    uint8_t unk00[0x1bc];
-    float VerticalBound;
-    float VerticalBoundOffset;
-};
 
 struct SceneNode
 {

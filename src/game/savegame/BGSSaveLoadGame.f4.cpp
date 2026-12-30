@@ -46,6 +46,7 @@
 #include "types/BGSSaveLoadHistory.h"
 #include "types/BGSSaveLoadFile.h"
 #include "types/ScrapHeap.h"
+#include "types/BGSSaveGameBuffer.h"
 
 // @f4 0x140cdc280
 namespace ns_BGSSaveLoadGame_InitForms {
@@ -462,15 +463,6 @@ public:
     BGSUnloadedFormBuffer Buffer;
 };
 
-class BGSSaveGameBuffer
-{
-public:
-    virtual ~BGSSaveGameBuffer();
-
-    void* pBuffer;
-    uint32_t uiSize;
-    uint32_t uiPosition;
-};
 
 #pragma pack(push, 1)
 struct BGSSaveLoadFormHeader
@@ -732,7 +724,6 @@ struct BSTScatterTableEntry : Storage<Key, Value>
 };
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,
           unsigned int N>

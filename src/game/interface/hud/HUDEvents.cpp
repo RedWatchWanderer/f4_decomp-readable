@@ -10,6 +10,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a2df00
 extern "C" void BSFixedString_ctor_char(void* self, const char* str);
@@ -34,10 +35,6 @@ extern "C" Cls* ShowHUDMessageEvent_ctor_char(Cls* self, const char* a, const ch
 
 // @f4 0x140a2df60
 namespace ns_ThrottleMessageData_ctor_BSFixedString {
-// src: modding community (BSFixedString: one pooled string handle).
-struct BSFixedString {
-    void* pData;  // 00
-};
 
 void BSFixedString_ctor_2(BSFixedString* string, const char* text);  // BSFixedString's constructor from text
 extern uint32_t uHUDMessageThrottleTimeMS_uValue_str;  // the current tick count, in milliseconds

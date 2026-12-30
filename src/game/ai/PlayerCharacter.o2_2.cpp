@@ -3662,7 +3662,6 @@ void* CombatManager::CombatManager_GetCombatGroupByIndex(uint32_t a_index)
 }   // namespace ns_CombatManager_GetCombatGroupByIndex
 
 // @f4 0x140ee3010
-namespace ns_CombatManager_GetCombatGroupCount {
 struct CombatManager {
     uint64_t unk00;
     uint64_t unk08;
@@ -3675,7 +3674,6 @@ struct CombatManager {
 unsigned int CombatManager::GetCombatGroupCount() {
     return CombatGroups_m_usSize;
 }
-}   // namespace ns_CombatManager_GetCombatGroupCount
 
 // @f4 0x140ee3020
 namespace ns_BSTInterpolator_GetCurrent_NiPoint2 {
@@ -12578,7 +12576,6 @@ Handle PlayerCharacter::PlayerCharacter_QLastRiddenMount()
 }   // namespace ns_PlayerCharacter_QLastRiddenMount
 
 // @f4 0x140eed9d0
-namespace ns_PlayerRegionState_QLastTestInBorderRegion {
 struct PlayerRegionState {
     uint64_t unk00;
     uint64_t unk08;
@@ -12600,10 +12597,8 @@ struct PlayerRegionState {
 unsigned int PlayerRegionState::QLastTestInBorderRegion() {
     return MyData_bLastTestInBorderRegion;
 }
-}   // namespace ns_PlayerRegionState_QLastTestInBorderRegion
 
 // @f4 0x140eed9e0
-namespace ns_PlayerControls_QMoveInputVec {
 struct PlayerControls {
     uint64_t unk00;
     uint64_t unk08;
@@ -12621,7 +12616,6 @@ struct PlayerControls {
 void* PlayerControls::QMoveInputVec() {
     return &unk44;
 }
-}   // namespace ns_PlayerControls_QMoveInputVec
 
 // @f4 0x140eed9f0
 // Reads the 32-bit value held at offset 0x50 of the object.
@@ -12692,7 +12686,6 @@ void* DialogueCameraState_QPrimary(void* self)
 }
 
 // @f4 0x140eeda60
-namespace ns_MenuTopicManager_QReady3rdPersonCamera {
 struct MenuTopicManager {
     uint64_t unk00;
     uint64_t unk08;
@@ -12713,7 +12706,6 @@ struct MenuTopicManager {
 unsigned int MenuTopicManager::QReady3rdPersonCamera() {
     return b3rdPersonCameraReady;
 }
-}   // namespace ns_MenuTopicManager_QReady3rdPersonCamera
 
 // @f4 0x140eeda70
 // Reads the leading 32-bit field of the object.
@@ -12974,7 +12966,6 @@ bool PlayerCharacter::QSprinting() const
 }   // namespace ns_PlayerCharacter_QSprinting
 
 // @f4 0x140eedbb0
-namespace ns_bhkCharacterController_QSupportCount {
 struct bhkCharacterController {
     char m_pad[0x388];
     int iSupportCount;
@@ -12982,7 +12973,6 @@ struct bhkCharacterController {
 };
 
 int bhkCharacterController::QSupportCount() { return iSupportCount; }
-}   // namespace ns_bhkCharacterController_QSupportCount
 
 // @f4 0x140eedbc0
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_SayOnceTimeStampStruct {

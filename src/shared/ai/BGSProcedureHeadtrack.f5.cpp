@@ -11,6 +11,7 @@
 #include "shared/BGSPackageDataList.h"
 #include "shared/BGSTypedItem.h"
 #include "shared/HandleManager.h"
+#include "types/BGSPackageFlagOverrides.h"
 
 // @f4 0x14000f4c0
 // BGSProcedureHeadtrack::Process  // src: PC_PDB_2019 0x14000f4c0
@@ -555,7 +556,6 @@ public:
     bool bSuccessCompletesPackage;
 };
 
-class BGSPackageFlagOverrides;
 class BGSProcedureBase : public IProcedure
 {
 public:

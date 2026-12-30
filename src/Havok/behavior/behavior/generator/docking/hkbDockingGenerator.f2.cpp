@@ -3,6 +3,7 @@
 #include "fields/hkbDockingGenerator.h"
 #include "types/hkbClipGenerator.h"
 #include "types/hkbNode.h"
+#include "types/hkbBehaviorGraph.h"
 
 // @f4 0x141ecfa50
 extern float HK_INTERVAL_UNINITALIZED;
@@ -22,13 +23,8 @@ void hkbDockingGenerator_update(int64_t self,uint64_t context,float timestep)
 
 // @f4 0x141ed0150
 namespace ns_hkbDockingGenerator_intializeDockingInterval {
-class hkbBehaviorGraph;
 class hkbContext;
 class hkbDockingGenerator;
-class hkbBehaviorGraph {
-public:
-    hkbNode * getNodeClone(hkbNode *) const;
-};
 class hkbDockingGenerator {
 protected:
     void intializeDockingInterval(hkbContext const & context);

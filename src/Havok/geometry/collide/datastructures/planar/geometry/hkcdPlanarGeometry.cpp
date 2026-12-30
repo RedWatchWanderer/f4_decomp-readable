@@ -1854,10 +1854,6 @@ namespace ns_hkLocalBuffer_hkcdPlanarGeometryPredicates_Orientation_dtor {
 extern "C" __declspec(dllimport) void* TlsGetValue(uint32_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class hkcdPlanarGeometryPredicates {
-public:
-    enum Orientation : int;
-};
 
 class hkLifoAllocator {
 public:
@@ -1873,12 +1869,6 @@ protected:
     void slowBlockFree(void* block, int size);
 };
 
-template <class T>
-class hkFixedArray {
-public:
-    T* m_data;
-    int m_size;
-};
 
 template <class T>
 class hkLocalBuffer : public hkFixedArray<T> {
@@ -3189,22 +3179,6 @@ struct Elem {
     uint32_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_VertexIdDiscriminant

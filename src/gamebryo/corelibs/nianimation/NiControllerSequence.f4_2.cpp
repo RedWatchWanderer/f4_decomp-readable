@@ -140,8 +140,6 @@ inline void NiStreamLoadBinary(NiStream& kStream, T& kValue)
 
 class NiInterpolator : public NiObject {
 };
-class NiBlendInterpolator : public NiInterpolator {
-};
 class NiInterpController : public NiObject {
 };
 class NiTextKeyExtraData : public NiObject {

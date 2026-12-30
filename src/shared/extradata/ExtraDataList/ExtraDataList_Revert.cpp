@@ -14,6 +14,7 @@
 #include "types/ExtraActivateRefChildren.h"
 #include "types/ExtraGroupConstraint.h"
 #include "types/ExtraActorValueStorage.h"
+#include "types/ExtraLinkedRef.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 template <class T> class NiPointer {
@@ -140,10 +141,6 @@ class BoneArray : public BSTArray<BoneEntry, BSTArrayHeapAllocator> {
 };
 struct ExtraCulledBone : BSExtraData {
     BoneArray CulledBoneA;
-};
-struct ExtraLinkedRef : BSExtraData {
-    struct LinkedRef;
-    BSTArray<LinkedRef, BSTSmallArrayHeapAllocator<16>> LinkedRefsA;
 };
 // The two ForEach calls pass their captures by address.
 struct LinkedRefVisitor {

@@ -16,6 +16,10 @@
 #include "shared/hkbSpatialQueryInterface.h"
 #include "shared/hkbProjectData.h"
 #include "fields/hkbCharacter.h"
+#include "hkbContext.h"
+#include "types/hkbAnimationBindingSet.h"
+#include "types/hkbRagdollInterface.h"
+#include "types/hkbDockingTarget.h"
 
 // @f4 0x14187e160
 struct Owner
@@ -367,7 +371,6 @@ void hkbCharacter::activate() throw()
 namespace ns_hkbCharacter_deactivate {
 class hkbCharacter;
 class hkbCharacterControllerDriver;
-class hkbContext;
 class hkbFootIkDriver;
 class hkbHandIkDriver;
 class hkbRagdollDriver;
@@ -706,9 +709,6 @@ typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
 
-class hkbAnimationBindingSet : public hkReferencedObject
-{
-};
 
 class hkbCharacter : public hkReferencedObject
 {
@@ -746,7 +746,6 @@ namespace ns_hkbCharacter_setRagdollInterface {
 struct hkbCharacter;
 
 class hkbRagdollDriver;
-class hkbRagdollInterface;
 struct hkbCharacter
 {
     uint8_t pad0[0x40];
@@ -901,7 +900,6 @@ namespace ns_hkbCharacter_ensureDriversSupportCapabilities {
 #define g_vectorfConstants g_vectorfConstants_2
 
 class hkbCharacter;
-class hkbRagdollInterface;
 
 class hkbRagdollDriver : public hkReferencedObject {
 public:
@@ -1931,7 +1929,6 @@ hkRefPtr::~hkRefPtr() {
 namespace ns_hkbDockingDriver_dtor {
 struct hkbDockingDriver;
 
-class hkbDockingTarget;
 struct hkbDockingDriver
 {
     void* m0; // +0x0

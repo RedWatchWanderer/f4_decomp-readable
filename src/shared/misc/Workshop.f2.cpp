@@ -39,6 +39,9 @@
 #include "types/TESValueForm.h"
 #include "Actor.h"
 #include "types/NiCamera.h"
+#include "NiMatrix3.h"
+#include "types/bhkWorld.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1401ee770
 extern uint32_t Workshop_Budget_TriangleCount;
@@ -1021,7 +1024,6 @@ struct ReferenceTable
     NiAVObject* (*Get3D)(const TESObjectREFR*);
 };
 
-class bhkWorld;
 struct SnapPoint
 {
     char objectHeader[0x10];
@@ -1538,10 +1540,6 @@ public:
 };
 
 
-struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(unsigned int auiSize) const;
-};
 
 template <class KeyType, class StoredType, class EntryType, class NodeAllocator, unsigned int PageBytes, unsigned int Option>
 class BSTBTreePolicy : protected NodeAllocator
@@ -2425,7 +2423,6 @@ enum ForEachResult {
 }
 
 class ActorValueInfo;
-class Actor;
 
 enum ACTOR_VALUE_MODIFIER {
     kAVMod_Permanent = 0,
@@ -2466,10 +2463,6 @@ public:
     }
 };
 
-class Actor : public TESObjectREFR {
-public:
-    bool IsImmobile() const;
-};
 
 namespace Workshop {
 bool IsMannequin(const TESObjectREFR* apRef);
@@ -2630,12 +2623,6 @@ class Base
 };
 
 class ActorValueInfo;
-class ActorValue : public Base
-{
-public:
-    char pad[0x400];
-    ActorValueInfo* pWORKSHOP_POWER_CONNECTION;
-};
 
 
 class SubObj
@@ -3569,35 +3556,8 @@ struct ParentPointer
 extern "C" const ParentPointer* BSTSmartPointer_operator_assign_Workshop(ParentPointer* self, const ParentPointer* other) throw();
 
 
-struct NiPoint4
-{
-    float x, y, z, w;
 
-    void Set(float fX, float fY, float fZ, float fW)
-    {
-        x = fX;
-        y = fY;
-        z = fZ;
-        w = fW;
-    }
-    NiPoint4& operator=(const NiPoint4& pt)
-    {
-        Set(pt.x, pt.y, pt.z, pt.w);
-        return *this;
-    }
-};
 
-struct NiMatrix3
-{
-    NiPoint4 m_pEntry[3];
-};
-
-struct NiTransform
-{
-    NiMatrix3 m_Rotate;    // 00
-    Point3 m_Translate;  // 30
-    float m_fScale;                // 3C
-};
 
 struct MatchingConnectPoint
 {

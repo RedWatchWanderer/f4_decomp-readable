@@ -24,6 +24,7 @@
 #include "BSTEventSource.h"
 #include "MemoryManager.h"
 #include "BSTEventSink.h"
+#include "types/HUDSubtitleDisplayData.h"
 
 // @f4 0x140ad5aa0
 extern "C" void BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(void* self, int a, float b);
@@ -1386,10 +1387,6 @@ void BSTValueEventSink_BSTEventValueData_dtor_HUDSubtitleDisplayEvent(char* self
 
 // @f4 0x140ad7190
 namespace ns_HUDSubtitleDisplayData_dtor {
-struct HUDSubtitleDisplayData {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
 
 void BSFixedStringCS_dtor(HUDSubtitleDisplayData* obj);
 

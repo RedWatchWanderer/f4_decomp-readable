@@ -18,6 +18,8 @@
 #include "BSScrapArray.h"
 #include "fields/BGSAutoWeaponSoundDef.h"
 #include "types/BGSSoundCategory.h"
+#include "shared/BSISoundDescriptor.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x1402cb2f0
 namespace ns_BGSAutoWeaponSoundDef_ctor {
@@ -143,10 +145,6 @@ struct WeaponInstanceView
 
 struct SoundDescriptorDispatch;
 
-struct BSISoundDescriptor
-{
-    const SoundDescriptorDispatch* dispatch;
-};
 
 struct BGSSoundDescriptorForm
 {
@@ -2052,12 +2050,6 @@ void Array::BSTArray_SetAllocSize_BGSAutoWeaponSoundDef(uint32_t count)
 
 // @f4 0x1402ccfb0
 namespace ns_BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

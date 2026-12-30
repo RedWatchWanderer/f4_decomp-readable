@@ -29,6 +29,8 @@
 #include "types/BGSInventoryItem.h"
 #include "types/ExtraDataList.h"
 #include "types/IMenu.h"
+#include "types/TESConditionItem.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x140b10ce0
 namespace ns_CookingMenu_dtor {
@@ -1207,7 +1209,6 @@ struct Unknown_Functor {
 
 class TESBoundObject;
 class ButtonHintBar;
-class ExtraDataList;
 
 namespace BGSMod {
 namespace Attachment {
@@ -1242,22 +1243,6 @@ struct Unknown_HeapArray {
 
 
 
-// The base of every menu.  src: PC_PDB_2019 IMenu (layout)
-class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
-public:
-    Scaleform::GFx::Value MenuObj;
-    Scaleform::GFx::Movie* pUIMovie;
-    const char* CustomRendererName;
-    const char* MenuName;
-    uint32_t uiMenuFlags;
-    uint32_t AdvanceWithoutRenderCount;
-    bool bPassesTopMenuTest;
-    bool bMenuCanBeVisible;
-    bool bHasQuadsForCumstomRenderer;
-    bool bHasDoneFirstAdvanceMovie;
-    uint8_t ucDepthPriority;
-    uint32_t eInputContext;
-};
 
 // An optional HUD mode.  src: PC_PDB_2019 BSTOptional<HUDModeType> (layout)
 struct Unknown_HUDMode {
@@ -1540,17 +1525,7 @@ public:
     void Get(BSString* text, TESForm* owner);
 };
 
-class TESConditionItem;
-struct TESCondition
-{
-    TESConditionItem* pHead;                      // 0x00
-};
 
-struct BGSConstructibleObject
-{
-    uint8_t unk00[0x58];
-    TESCondition Conditions; // 0x58
-};
 
 struct ModChoiceData
 {

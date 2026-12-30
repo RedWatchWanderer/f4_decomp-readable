@@ -81,6 +81,7 @@
 #include "types/ContainerItemExtra.h"
 #include "types/MuzzleFlash.h"
 #include "types/SayOnceTimeStampStruct.h"
+#include "shared/Visitor.h"
 
 // @f4 0x140ebf760
 namespace ns_PlayerCharacter_ConstructAnimationGraph {
@@ -207,13 +208,6 @@ bool GetEventSourcePointerFromGraph(const ManagerPtr& manager, unsigned int grap
 extern ActorMediator* BSTSingletonSDMBase_pinstanceS_ActorMediator;
 
 class TESFileArray;
-class TESForm : public BaseFormComponent {
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent {
 struct Event;
@@ -7915,9 +7909,6 @@ void BSTArray<MagicItem *, BSTSmallArrayHeapAllocator<32>>::ConditionalRemove<
 
 // @f4 0x140ecab10
 namespace ns_BSTArray_ConditionalRemove_lambda_f7a89a05 {
-struct BGSInstancedQuestObjective {
-    uint64_t words[2];
-};
 
 extern "C" bool BGSInstancedQuestObjective_IsValid(BGSInstancedQuestObjective* item);
 
@@ -10152,12 +10143,6 @@ namespace BSContainer
     };
 }
 
-// The base object of an equipped item; only the form type byte is read here.
-struct TESForm
-{
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;
-};
 
 // One entry of the equipped item list (40 bytes).
 struct EquippedItem
@@ -11076,11 +11061,6 @@ namespace ns_GridCellArray_ForEachAttachedCell_lambda_09d1b657 {
 // before it are passed over). Returns the last answer, 1 when the grid is empty. The grid, its occupants and the
 // visitor are private stand-ins in own words.
 
-struct TESObjectCELL
-{
-    uint8_t unknown000[0x44];
-    uint8_t cCellState;
-};
 
 struct GridCellArray
 {
@@ -11088,7 +11068,6 @@ struct GridCellArray
     uint32_t iDimension;
 };
 
-class Visitor;
 
 TESObjectCELL** GridCellArray_Get(GridCellArray* grid, uint32_t column, uint32_t row);
 uint32_t PlayerCharacter_lambda_09d1b657_operator_call(Visitor* visitor, TESObjectCELL* occupant);
@@ -11898,10 +11877,6 @@ namespace ns_AIProcess_ForEachEquippedItem_lambda_f601dcb3 {
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
 
-struct TESForm {
-    uint8_t unknown00[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedItem {
     TESForm* pInfo;

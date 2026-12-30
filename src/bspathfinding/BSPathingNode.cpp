@@ -9,6 +9,9 @@
 #include <string.h>
 #include "shared/RefObject.h"
 #include "shared/RefCounted.h"
+#include "types/MovementMessage.h"
+#include "BSPathingLocation.h"
+#include "types/BSPathingDoor.h"
 
 // @f4 0x1424cac60
 namespace ns_BSPathingNode_ctor {
@@ -71,7 +74,6 @@ struct NiPoint3 {
     uint32_t z;
 };
 
-class MovementMessage;
 struct BSPathingNode {
     uint8_t unk00[0x2B];
     uint8_t Location_uiClientData;
@@ -99,15 +101,7 @@ extern "C" BSPathingNode* BSPathingNode_ctor_BSPathingLocation_NiPoint3(BSPathin
 
 // @f4 0x1424cad30
 namespace ns_BSPathingNode_ctor_BSPathingDoor {
-struct BSPathingLocation {
-    uint8_t field00[0x30];
-};
 
-struct BSPathingDoor {
-    virtual void unk00();
-    virtual void GetType();
-    uint32_t uiRefCount;
-};
 
 struct RefCountedPtr {
     BSPathingDoor* object;

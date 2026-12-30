@@ -15,6 +15,7 @@
 #include "Actor.h"
 #include "TESForm.h"
 #include "BSTSingletonImplicit.h"
+#include "types/EffectItem.h"
 
 // @f4 0x140c846c0
 namespace ns_StimpakEffect_lambda_3917b636_operator_call {
@@ -456,8 +457,6 @@ uint64_t ReadSharedQwordSlotD8() {
 
 // @f4 0x140c84cf0
 namespace ns_StimpakEffect_Instantiate {
-class Actor;
-class EffectItem;
 class MagicItem;
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;

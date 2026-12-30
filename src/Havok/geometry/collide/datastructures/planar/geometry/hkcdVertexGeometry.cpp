@@ -123,7 +123,6 @@ class hkArray : public hkArrayBase<T>
 
 
 
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPlanesCollection;
 
 

@@ -1922,7 +1922,6 @@ void RotateTreeRightWithParentTagAt18(uintptr_t* root, uintptr_t* node) {
 
 // @f4 0x141b498a0
 namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_BSSystemFileStreamer {
-struct BSFixedString { void* pData; };
 extern "C" void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
 
 struct ScatterEntry;

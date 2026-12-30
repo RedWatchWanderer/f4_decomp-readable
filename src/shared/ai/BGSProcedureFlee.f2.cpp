@@ -20,6 +20,7 @@
 #include "shared/HandleManager.h"
 #include "types/BGSAIOperationsMeter.h"
 #include "types/BGSProcedureTravelExecState.h"
+#include "types/TESPackage.h"
 
 // @f4 0x1406d5660
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -662,7 +663,6 @@ public:
     virtual float GetHeadingTolerance() const throw();         // slot 15
 };
 
-class TESPackage;
 extern int TESPackage_QMaxSpeed(const TESPackage*) throw();   // TESPackage::QMaxSpeed: the enum comes back as int (mov edx, eax feeds the unsigned char parameter)
 class Actor;
 class AIProcess {

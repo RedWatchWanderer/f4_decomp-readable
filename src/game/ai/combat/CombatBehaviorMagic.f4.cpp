@@ -45,6 +45,10 @@
 #include "types/CombatBehaviorRepeat.h"
 #include "types/CombatBehaviorContextMagic.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLocation.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatObjectSharedSaveLoadManager.h"
+#include "shared/CombatBehaviorStack.h"
 
 // @f4 0x14115e800
 namespace ns_CombatBehaviorContextMagic_ctor_CombatInventoryItem {
@@ -267,7 +271,6 @@ public:
 
 int Actor_GetMagicCastingSource_BGSEquipSlot(Actor* apActor, void* apSlot);  // Actor::GetMagicCastingSource
 
-class HandleManager;
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
@@ -1733,7 +1736,6 @@ public:
 class CombatGroup;
 class CombatState;
 class CombatInventory;
-class CombatBlackboard;
 class TESCombatStyle;
 class CombatAimController;
 class CombatViewController;
@@ -2492,7 +2494,6 @@ class HandleManager;
 class BaseFormComponent;
 class TESFile;
 class BGSSaveFormBuffer;
-class BGSLocation;
 class NiPoint3;
 class DialogueResponse;
 struct FORM;
@@ -3853,12 +3854,9 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>::Enter(Comb
 
 // @f4 0x141164030
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_LoadGame {
-class CombatBehaviorTreeNode;
 
 
 
-class CombatObjectSaveLoadManager;
-class CombatObjectSharedSaveLoadManager;
 
 class CombatRefBase {
 public:
@@ -3909,14 +3907,6 @@ public:
     void LoadGame(BGSLoadFormBuffer* apBuffer);
 };
 
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-
-    void CheckBuffer(uint32_t auiNewSize);
-};
 
 class CombatBehaviorThread {
 public:

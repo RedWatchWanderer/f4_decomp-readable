@@ -573,22 +573,6 @@ namespace ns_BGSReverbParameters_DoGetReflectionDelay {
 
 
 
-// src: CommonLibF4 FormComponents.h (slots 00-0A)
-class BSIReverbType
-{
-public:
-    virtual int32_t DoGetRoomLevel() const = 0;
-    virtual int32_t DoGetRoomHFLevel() const = 0;
-    virtual float DoGetDecayTime() const = 0;
-    virtual float DoGetDecayHFRatio() const = 0;
-    virtual int32_t DoGetReflectionLevel() const = 0;
-    virtual float DoGetReflectionDelay() const = 0;
-    virtual int32_t DoGetReverbLevel() const = 0;
-    virtual float DoGetReverbDelay() const = 0;
-    virtual float DoGetDiffusion() const = 0;
-    virtual float DoGetDensity() const = 0;
-    virtual float DoGetHFReference() const = 0;
-};
 
 // src: RTTI (BGSReverbParameters; BSIReverbType at +0x20); the fields are named after the getters that read them.
 class BGSReverbParameters : public TESForm, public BSIReverbType
@@ -635,22 +619,6 @@ namespace ns_BGSReverbParameters_DoGetReverbDelay {
 
 
 
-// src: CommonLibF4 FormComponents.h (slots 00-0A)
-class BSIReverbType
-{
-public:
-    virtual int32_t DoGetRoomLevel() const = 0;
-    virtual int32_t DoGetRoomHFLevel() const = 0;
-    virtual float DoGetDecayTime() const = 0;
-    virtual float DoGetDecayHFRatio() const = 0;
-    virtual int32_t DoGetReflectionLevel() const = 0;
-    virtual float DoGetReflectionDelay() const = 0;
-    virtual int32_t DoGetReverbLevel() const = 0;
-    virtual float DoGetReverbDelay() const = 0;
-    virtual float DoGetDiffusion() const = 0;
-    virtual float DoGetDensity() const = 0;
-    virtual float DoGetHFReference() const = 0;
-};
 
 // src: RTTI (BGSReverbParameters; BSIReverbType at +0x20); the fields are named after the getters that read them.
 class BGSReverbParameters : public TESForm, public BSIReverbType
@@ -681,22 +649,6 @@ namespace ns_BGSReverbParameters_DoGetDiffusion {
 
 
 
-// src: CommonLibF4 FormComponents.h (slots 00-0A)
-class BSIReverbType
-{
-public:
-    virtual int32_t DoGetRoomLevel() const = 0;
-    virtual int32_t DoGetRoomHFLevel() const = 0;
-    virtual float DoGetDecayTime() const = 0;
-    virtual float DoGetDecayHFRatio() const = 0;
-    virtual int32_t DoGetReflectionLevel() const = 0;
-    virtual float DoGetReflectionDelay() const = 0;
-    virtual int32_t DoGetReverbLevel() const = 0;
-    virtual float DoGetReverbDelay() const = 0;
-    virtual float DoGetDiffusion() const = 0;
-    virtual float DoGetDensity() const = 0;
-    virtual float DoGetHFReference() const = 0;
-};
 
 // src: RTTI (BGSReverbParameters; BSIReverbType at +0x20); the fields are named after the getters that read them.
 class BGSReverbParameters : public TESForm, public BSIReverbType
@@ -727,22 +679,6 @@ namespace ns_BGSReverbParameters_DoGetDensity {
 
 
 
-// src: CommonLibF4 FormComponents.h (slots 00-0A)
-class BSIReverbType
-{
-public:
-    virtual int32_t DoGetRoomLevel() const = 0;
-    virtual int32_t DoGetRoomHFLevel() const = 0;
-    virtual float DoGetDecayTime() const = 0;
-    virtual float DoGetDecayHFRatio() const = 0;
-    virtual int32_t DoGetReflectionLevel() const = 0;
-    virtual float DoGetReflectionDelay() const = 0;
-    virtual int32_t DoGetReverbLevel() const = 0;
-    virtual float DoGetReverbDelay() const = 0;
-    virtual float DoGetDiffusion() const = 0;
-    virtual float DoGetDensity() const = 0;
-    virtual float DoGetHFReference() const = 0;
-};
 
 // src: RTTI (BGSReverbParameters; BSIReverbType at +0x20); the fields are named after the getters that read them.
 class BGSReverbParameters : public TESForm, public BSIReverbType

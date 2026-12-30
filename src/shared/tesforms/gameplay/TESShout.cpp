@@ -23,6 +23,8 @@
 #include "types/BGSMenuDisplayObject.h"
 #include "types/BGSEquipType.h"
 #include "types/TESDescription.h"
+#include "shared/BGSLocalizedString.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x1405583c0
 struct MaskResponder14b5 {
@@ -292,7 +294,6 @@ public:
 };
 
 class TESBoundObject;
-class BGSEquipSlot;
 class SpellItem;
 
 class BGSMenuDisplayObject
@@ -675,52 +676,7 @@ bool GetKnown(TESShout* self)
 
 // @f4 0x140558a80
 namespace ns_TESShout_BuildWordDisplayString {
-class BGSLocalizedString
-{
-public:
-    // src: PC_PDB_2019 0x1401b2e10
-    const char* QString() const;
 
-    uint64_t data;
-};
-
-class TESForm
-{
-public:
-    virtual void Unk00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual bool GetKnown();
-
-    uint64_t SourceFiles_pArray;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint64_t unk18;
-};
 
 class TESWordOfPower : public TESForm
 {
@@ -965,12 +921,6 @@ void TESShout::Rumble(VariationID aeVariation)
 
 // @f4 0x140558d90
 namespace ns_TESShout_GetWordText {
-// A reference-counted localized string (the word text storage).
-// src: PC_PDB_2019 (BSFixedStringCS / detail::BSFixedString<char,0>)
-class BSFixedStringCS {
-public:
-    const char* m_pData;   // +0x00
-};
 
 // One localized shout word.  src: reasoned layout (the text at +0x30)
 struct TESWordOfPower {

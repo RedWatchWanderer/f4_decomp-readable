@@ -10,6 +10,7 @@
 #include "NiObject.h"
 #include "Setting.h"
 #include "types/NiRTTI.h"
+#include "types/NiStream.h"
 
 // @f4 0x141bcfea0
 namespace ns_NiBinaryExtraData_CopyMembers {
@@ -54,16 +55,9 @@ void NiBinaryExtraData::CopyMembers(Arg1* apArg1)
 }   // namespace ns_NiBinaryExtraData_CopyMembers
 
 // @f4 0x141bcff10
-namespace ns_NiBinaryExtraData_LoadBinary {
-struct NiStream;
 struct NiBinaryStream;
 struct NiBinaryExtraData;
 
-struct NiStream
-{
-    uint8_t unknown000[0x398];
-    NiBinaryStream* m_pkIstr;
-};
 
 struct NiBinaryStream
 {
@@ -109,7 +103,6 @@ void NiBinaryExtraData::LoadBinary(NiStream& stream)
         entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
     }
 }
-}   // namespace ns_NiBinaryExtraData_LoadBinary
 
 // @f4 0x141bcffa0
 void NiExtraData_LinkObject();

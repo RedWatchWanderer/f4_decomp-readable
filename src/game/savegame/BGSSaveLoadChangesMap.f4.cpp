@@ -7,6 +7,7 @@
 #include <new>
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "shared/TESDataHandler.h"
+#include "types/BGSFormChanges.h"
 
 // @f4 0x140cd7fe0
 namespace ns_BGSSaveLoadChangesMap_RemoveAllChanges {
@@ -77,12 +78,6 @@ void BGSSaveLoadChangesMap::RemoveAllChanges() {
 
 // @f4 0x140cd80c0
 namespace ns_BGSSaveLoadChangesMap_HasChanges {
-// The two words a slot stores.
-struct BGSFormChanges {
-    uint32_t iChangeFlags;     // 0x00
-    uint32_t unk04;
-    uint64_t UnloadedFormBuffer;    // 0x08
-};
 
 // One 32-byte bucket of the table; also the node of a collision chain.
 struct Slot {
@@ -150,12 +145,6 @@ bool BGSSaveLoadChangesMap::HasChanges(uint32_t key)
 
 // @f4 0x140cd8160
 namespace ns_BGSSaveLoadChangesMap_GetChanges {
-// The two words a slot stores.
-struct BGSFormChanges {
-    uint32_t iChangeFlags;     // 0x00
-    uint32_t unk04;
-    uint64_t UnloadedFormBuffer;    // 0x08
-};
 
 struct BGSSaveLoadChangesMap {
     uint8_t unk00[8];

@@ -1,6 +1,7 @@
 #include "hkbContext.h"
 #include "havok_base.h"
 #include "types/hkbEventPayload.h"
+#include "types/hkbSymbolIdMap.h"
 
 class hkbCharacterSetup;
 
@@ -35,10 +36,6 @@ public:
   hkbCharacterSetup *m_setup;
 };
 
-struct hkbSymbolIdMap : hkReferencedObject {
-  virtual int getExternal(int internal) const;
-  virtual int getInternal(int external) const;
-};
 
 class hkbNode : public hkReferencedObject {
 public:

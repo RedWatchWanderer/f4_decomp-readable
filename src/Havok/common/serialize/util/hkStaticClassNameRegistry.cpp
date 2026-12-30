@@ -49,7 +49,6 @@ uint64_t hkStaticClassNameRegistry_getName(Scaleform_ArrayDataBase_GetCapacity_B
 
 // @f4 0x1417fb440
 namespace ns_hkStaticClassNameRegistry_getClassByName {
-struct hkClass;
 
 class hkStaticClassNameRegistry
 {

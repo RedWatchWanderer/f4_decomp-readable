@@ -2,12 +2,12 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "types/hkClass.h"
+#include "shared/hkTypeInfo.h"
 
 // src: Havok 2013.2 hkBaseDefs.h
 #define HK_NULL 0
 #define hkSizeOf(A) int(sizeof(A))
 
-class hkTypeInfo;
 class hkClassMember;
 class hkRelocationInfo;
 template<typename T, typename A> class hkStorageStringMap;

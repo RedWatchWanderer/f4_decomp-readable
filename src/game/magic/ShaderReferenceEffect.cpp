@@ -25,6 +25,7 @@
 #include "NiPointer.h"
 #include "fields/ShaderReferenceEffect.h"
 #include "types/BSEffectShaderData.h"
+#include "types/TESEffectShader.h"
 
 // @f4 0x140c7ff10
 namespace ns_ShaderReferenceEffect_lambda_3917b636_operator_call {
@@ -979,7 +980,7 @@ void ShaderReferenceEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 namespace ns_ShaderReferenceEffect_LoadGame {
 // src: checked FO4 Buffer serialization reference; target fields, calls and TESForm downcasts reconstructed from assembly and RTTI.
 struct BGSLoadGameBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID(unsigned*);};
-class TESBoundObject:public TESForm{};class TESEffectShader:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);
+class TESBoundObject:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);
 struct ShaderReferenceEffect{void* unk00;void* unk08;void* unk10;void* unk18;void* unk20;void* unk28;void* unk30;void* unk38;void* unk40;void* unk48;void* unk50;void* unk58;void* unk60;void* unk68;void* unk70;void* unk78;void* unk80;void* unk88;void* unk90;void* unk98;void* unka0;void* unka8;void* unkb0;void* unkb8;void* unkc0;void* unkc8;void* unkd0;void* unkd8;void* unke0;TESBoundObject* fieldE8;TESEffectShader* fieldF0;void* unkF8;void* unk100;unsigned field108,field10c,field110,field114,field118,field11c;void ShaderReferenceEffect_ClearTextureRequests();void ReferenceEffect_LoadGame(BGSLoadGameBuffer*);void ShaderReferenceEffect_LoadGame(BGSLoadGameBuffer*);};
 void ShaderReferenceEffect::ShaderReferenceEffect_LoadGame(BGSLoadGameBuffer* buffer){ShaderReferenceEffect_ClearTextureRequests();ReferenceEffect_LoadGame(buffer);buffer->BGSLoadGameBuffer_LoadDataEndian(&field108,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&field10c,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&field110,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&field114,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&field118,4,4);field118&=~0x18u;{unsigned id=0;buffer->BGSLoadGameBuffer_LoadFormID(&id);fieldE8=dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(id));id=0;buffer->BGSLoadGameBuffer_LoadFormID(&id);fieldF0=dynamic_cast<TESEffectShader*>(TESForm_GetFormByNumericID(id));}buffer->BGSLoadGameBuffer_LoadDataEndian(&field11c,4,4);}
 }   // namespace ns_ShaderReferenceEffect_LoadGame
@@ -1585,7 +1586,6 @@ struct NiNode;
 struct NiTexture;
 
 struct RootNode;
-struct BSEffectShaderData;
 
 struct TargetPointer {
     TESObjectREFR* ptr;
@@ -1676,10 +1676,6 @@ struct GlobalObj {
 
 extern GlobalObj* pPlayer_2;
 
-struct BSEffectShaderData {
-    void* unk00;
-    void* pNodeFilterFunction;
-};
 
 struct TESEffectShader {
     uint8_t unk00[0xe8];

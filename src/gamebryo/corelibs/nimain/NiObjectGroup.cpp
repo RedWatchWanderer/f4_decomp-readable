@@ -2,17 +2,11 @@
 #include "f4_common.h"
 #include <new>
 #include "MemoryManager.h"
+#include "types/NiObjectGroup.h"
 
 // @f4 0x141bc9a10
 extern "C" void* NiMalloc_uint64(uint32_t size);
 
-struct NiObjectGroup {
-    uint32_t m_uiSize;
-    uint32_t pad04;
-    void* m_pvBuffer;
-    void* m_pvFree;
-    uint32_t m_uiRefCount;
-};
 
 extern "C" NiObjectGroup* NiObjectGroup_ctor(NiObjectGroup* self, uint32_t size)
 {

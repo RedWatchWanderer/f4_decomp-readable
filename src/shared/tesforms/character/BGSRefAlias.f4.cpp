@@ -828,7 +828,6 @@ void BGSRefAlias::ApplyToRef(RefHandle ahRef, bool abRecalc) const {
 #pragma push_macro("AllSpellArraysMap")
 namespace ns_BGSRefAlias_RemoveFromRef {
 class TESQuest : public TESForm {};
-class TESFaction;
 class SpellItem;
 class TESBoundObject;
 class BGSRefAlias;
@@ -841,11 +840,6 @@ struct BSReadLockGuard {
     if (pLock)
       pLock->UnlockRead();
   }
-};
-class BaseExtraList {
-public:
-  bool HasExtra(unsigned char) const;
-  char entries[24];
 };
 class ExtraDataList {
 public:

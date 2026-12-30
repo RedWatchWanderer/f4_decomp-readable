@@ -26,14 +26,8 @@ void* hkMemoryAllocator_dtor(hkMemoryAllocator* apArg1)
 
 // @f4 0x14174c9a0
 namespace ns_hkMemoryAllocator_bufAlloc {
-struct hkMemoryAllocator;
 struct Object2;
 
-struct hkMemoryAllocator
-{
-    virtual void vf0();
-    virtual void blockAlloc(int);
-};
 
 struct Object2
 {

@@ -365,7 +365,6 @@ uint32_t PipboyMenu_ProcessMessage(PipboyMenu* menu, Message* message)
 }   // namespace ns_PipboyMenu_ProcessMessage
 
 // @f4 0x140b95ed0
-namespace ns_PipboyMenu_SetMapTab {
 namespace Scaleform {
 namespace GFx {
 
@@ -483,7 +482,6 @@ void PipboyMenu::SetMapTab(bool isMap)
     StoredTabs_3 = !isMap;
     mapObj.SetMember("CurrentTab", Scaleform::GFx::Value(StoredTabs_3));
 }
-}   // namespace ns_PipboyMenu_SetMapTab
 
 // @f4 0x140b979d0
 namespace ns_TMenuFactory_PipboyMenu_g_pPipboyMenuNameA_CreateMenu {

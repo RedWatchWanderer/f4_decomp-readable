@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/character/BGSEquipIndex in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x1402abb20
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t newCapacity);
@@ -26,7 +27,6 @@ extern "C" void BGSEquipIndex_SaveGame(uint32_t* value, BGSSaveGameBuffer* buffe
 }
 
 // @f4 0x1402abb70
-class BGSLoadGameBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* destination, uint32_t byteCount, uint32_t elementSize);
 
 // src: save-game callers pass a four-byte field to the buffer's LoadDataEndian routine.

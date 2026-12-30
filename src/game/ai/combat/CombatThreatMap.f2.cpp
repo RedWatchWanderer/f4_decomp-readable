@@ -11,6 +11,8 @@
 #include "BSPointerHandle.h"
 #include "BSTArray.h"
 #include "types/ScrapHeap.h"
+#include "types/TESObjectCELL.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1410a6580
 extern "C" float sinf_2(float x);
@@ -230,17 +232,7 @@ bool CombatThreat::CreateCollisionShape(float afStartTime, float afEndTime,
 namespace ns_CombatThreat_CheckValid {
 extern float AITimer_fTimer;
 
-struct TESObjectCELL
-{
-    uint8_t unknown000[0x44];
-    uint8_t cCellState;
-};
 
-struct TESObjectREFR
-{
-    uint8_t unknown000[0xb8];
-    TESObjectCELL* pParentCell;
-};
 
 struct CombatThreat
 {
@@ -332,14 +324,6 @@ struct Sub
 };
 
 // The candidate object.  src: reasoned name
-class TESObjectCELL;
-struct TESObjectREFR
-{
-    char pad000[0x1a];
-    unsigned char cFormType;  // 0x1a
-    char pad01b[0x9d];
-    TESObjectCELL* pParentCell;          // 0xb8
-};
 
 // Reports whether the object qualifies.
 // src: reasoned name

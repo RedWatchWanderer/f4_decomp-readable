@@ -7,6 +7,11 @@
 #include <intrin.h>
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSSaveFormBuffer.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/NiControllerManager.h"
+#include "types/NiNode.h"
+#include "types/ExtraDataList.h"
+#include "types/ModelReferenceEffect.h"
 
 
 class IAnimationStreamWrite {
@@ -30,10 +35,6 @@ public:
   BGSSaveGameBuffer *apSaveGameBuffer;
 };
 
-class BSAnimationGraphManager : public BSIntrusiveRefCounted {
-public:
-  virtual ~BSAnimationGraphManager();
-};
 template <class T> class GraphPointer {
 public:
   T *p;
@@ -50,11 +51,7 @@ struct GraphHolderMethods {
   bool (*GetAnimationGraphManager)(IAnimationGraphManagerHolder *, GraphPointer<BSAnimationGraphManager> &);
 };
 
-class NiControllerManager;
-class NiNode;
-class ExtraDataList;
 enum BIPED_OBJECT { kFirst, kLast = 43 };
-class ModelReferenceEffect;
 struct BIPOBJECT {
   char equipment[0x40];
   IAnimationGraphManagerHolder *spObjectGraphManager;

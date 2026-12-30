@@ -48,6 +48,7 @@
 #include "types/hknpContactSolverTemp.h"
 #include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
 #include "types/hknpSolverIdDiscriminant.h"
+#include "types/hknpMxContactSolver.h"
 
 // @f4 0x1417a9120
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -216,7 +217,6 @@ void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateInverseDirectionH_hknpM
 
 // @f4 0x1417aad20
 namespace ns_hknpMxContactSolver_createInjectors {
-class hknpMxContactSolver;
 struct AllocatorVtable {
     void* slot0;
     void* slot1;
@@ -244,7 +244,6 @@ void hknpMxContactSolver_createInjectors(hknpMxContactSolver* unused, int count,
 
 // @f4 0x1417aad90
 namespace ns_hknpMxContactSolver_destroyInjectors {
-class hknpMxContactSolver;
 struct Object;
 
 struct AllocatorVtable {
@@ -550,10 +549,6 @@ public:
     hknpCsContactJacRange* m_entries;
 };
 
-class hknpContactConstraintSolver {
-public:
-    virtual ~hknpContactConstraintSolver() {}
-};
 
 class hknpMxContactSolver : public hknpContactConstraintSolver {
 public:

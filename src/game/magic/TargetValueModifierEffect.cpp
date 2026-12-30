@@ -19,6 +19,9 @@
 #include "MagicTarget.h"
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "AIProcess.h"
+#include "types/CombatController.h"
+#include "types/FrenzyEffect.h"
 
 // @f4 0x140c87da0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -449,7 +452,6 @@ float CalmEffect_GetTargetValue()
 
 // @f4 0x140c882f0
 namespace ns_CalmEffect_Start {
-class MagicTarget;
 class CombatManagerLike;
 
 // src: reasoned layout from this function: the object AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2 gives (a kind byte at +0x24; 0x16 is the kind)
@@ -459,8 +461,6 @@ struct TESPackage {
 };
 
 // src: RTTI (.?AVActor@@); fields from this function; slot 256 is called when +0x328 is set
-class AIProcess;
-class CombatController;
 class Actor {
 public:
     virtual void v000();
@@ -777,11 +777,6 @@ namespace ns_FrenzyEffect_Start {
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
 extern "C" void TargetValueModifierEffect_Start(void* self);
 
-class MagicTarget;
-struct FrenzyEffect {
-    uint8_t unk00[0x58];
-    MagicTarget* pTarget;
-};
 
 extern "C" void FrenzyEffect_Start(FrenzyEffect* self)
 {

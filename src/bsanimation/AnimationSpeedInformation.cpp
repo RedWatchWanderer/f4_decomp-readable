@@ -674,10 +674,6 @@ Unknown_ScrapArray::Unknown_ScrapArray(const Unknown_Array& copy)
 
 // @f4 0x1416ec670
 namespace ns_BSTObjectArena_Add_AnimationSpeedInformationTypes_int {
-struct BSFixedString
-{
-    void* pData;
-};
 
 struct ObjectEntry
 {
@@ -1561,9 +1557,6 @@ extern "C" void SaveStringHelper_BSFixedString(Cls* self, void* arg)
 
 // @f4 0x1416ed230
 namespace ns_BSTScatterTableKernel_SetAt_AnimationSpeedInformation {
-struct BSFixedString {
-    const void* pData;
-};
 
 extern "C" void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
 

@@ -13,6 +13,9 @@
 #include "fields/ActorPackage.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/ActorPackageLoadFormBuffer.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "types/TESPackage.h"
+#include "types/ActorPackageData.h"
 
 // @f4 0x140e21680
 namespace ns_ActorPackage_lambda_3917b636_operator_call {
@@ -620,10 +623,8 @@ void ActorPackage_ApplyFlagOverrides(FlagTarget* target, FlagSource* source)
 
 // @f4 0x140e22430
 namespace ns_ActorPackage_SetPackage {
-class IProcedureTreeExecState;
 extern "C" void ActorPackage_ClearPackage(void* self);
 
-class TESPackage;
 struct ActorPackage {
     uint64_t PackageLock;
     void* pPackage;
@@ -699,7 +700,6 @@ void ActorPackage::ActorPackage_ClearPackage(IProcedureTreeExecState* owner, voi
 namespace ns_ActorPackage_SetPackageData {
 extern "C" void BSSpinLock_Lock(BSSpinLock* self, uint32_t flag);
 
-class ActorPackageData;
 struct ActorPackage {
     uint32_t PackageLock_OwningThread;
     volatile long refCount;

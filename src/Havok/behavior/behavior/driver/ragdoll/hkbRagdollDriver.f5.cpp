@@ -6,6 +6,7 @@
 #include "shared/hkbSpatialQueryInterface.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "types/hkCriticalSection.h"
+#include "types/hkLocalFrame.h"
 
 // @f4 0x1416fde80
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -36,7 +37,6 @@ class hkbSyncVariableSetup;
 class hkbWorld;
 class hkbAttachmentManager;
 class hkaMirroredSkeleton;
-class hkLocalFrame;
 
 struct hkbPoweredRagdollControlData
 {

@@ -1199,10 +1199,6 @@ public:
     uint32_t flags;
 };
 
-struct InitActionI
-{
-    virtual ~InitActionI() throw();
-};
 
 struct OwnedInitActions
 {

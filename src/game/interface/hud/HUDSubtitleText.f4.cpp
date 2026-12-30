@@ -18,6 +18,9 @@
 #include "types/HUDModeInitParams.h"
 #include "types/BSGFxFunctionBase.h"
 #include "types/BSGFxShaderFXTarget.h"
+#include "types/ApplyColorUpdateEvent.h"
+#include "types/HUDSubtitleDisplayEvent.h"
+#include "types/HUDComponentBase.h"
 
 // @f4 0x140ad5170
 namespace ns_HUDSubtitleText_ctor {
@@ -68,7 +71,6 @@ public:
   virtual ~BSGFxDisplayObject();
   char displayState[16];
 };
-struct ApplyColorUpdateEvent;
 class BSGFxShaderFXTarget;
 struct Targets {
   BSTArrayHeapAllocator shaderAllocator;
@@ -718,7 +720,6 @@ void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
 
 // src: modding community (Buffout 4 PDB)
-class HUDSubtitleDisplayEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -847,11 +848,6 @@ public:
         bool EventReceived;
     } EventDataStruct;
     BSSpinLock DataLock;
-};
-class HUDComponentBase : public BSGFxShaderFXTarget {
-public:
-    virtual ~HUDComponentBase();
-    unsigned char componentState[72];
 };
 class __declspec(novtable) HUDSubtitleText : public HUDComponentBase {
 public:

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "shared/DispatchObject.h"
+#include "types/NiPSysGravityModifier.h"
 
 // @f4 0x141c73510
 namespace ns_NiPSysGravityStrengthCtlr_CreateClone {
@@ -286,19 +287,12 @@ float NiPSysGravityModifier::GetStrength()
 }   // namespace ns_NiPSysGravityModifier_GetStrength
 
 // @f4 0x141c738b0
-namespace ns_NiPSysGravityModifier_SetStrength {
-struct NiPSysGravityModifier {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040;
-    float m_fStrength;
-    void SetStrength(float value);
-};
 
 // src: reasoned - float accessor at offset 0x48
 void NiPSysGravityModifier::SetStrength(float value)
 {
     m_fStrength = value;
 }
-}   // namespace ns_NiPSysGravityModifier_SetStrength
 
 // @f4 0x142af3780
 struct TypeRegistration;

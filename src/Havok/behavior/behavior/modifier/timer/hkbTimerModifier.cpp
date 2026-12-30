@@ -8,6 +8,7 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141ef5fb0
 namespace ns_hkbTimerModifier_ctor {
@@ -78,7 +79,6 @@ public:
   hkBool m_stateOrTransitionChanged;
   hkbNode *getNodeTemplate(const hkbNode *) const;
 };
-class hkbEventPayload : public hkReferencedObject {};
 class hkbEvent {
 public:
   int m_id;

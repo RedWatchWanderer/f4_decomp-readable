@@ -19,6 +19,8 @@
 #include "shared/BSPathingSearchParameters.h"
 #include "shared/BSPathingActorAttributes.h"
 #include "types/BSPathingGoal.h"
+#include "types/BSPathingSearchAreaRestrictions.h"
+#include "types/BSPathingRestrictions.h"
 
 // A handle to an Actor: the untyped pointer handle the engine stores.
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -95,18 +97,8 @@ struct BSPathingStart
 };
 
 
-struct BSPathingSearchAreaRestrictions
-{
-    NiPoint3 Center;
-    float fRadius;
-};
 
 class BSPathingAvoidNodeArray;
-struct BSPathingRestrictions
-{
-    BSPathingAvoidNodeArray* spAvoidNodeArray;
-    BSPathingSearchAreaRestrictions AreaRestrictions;
-};
 
 
 

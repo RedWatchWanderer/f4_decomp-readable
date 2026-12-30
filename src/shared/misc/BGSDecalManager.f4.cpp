@@ -40,6 +40,8 @@
 #include "NiObject.h"
 #include "types/BSMultiBound.h"
 #include "types/BSTempEffect.h"
+#include "types/BGSImpactData.h"
+#include "types/BSTempEffectParticle.h"
 
 // @f4 0x140180860
 namespace ns_BGSDecalManager_AddDecal {
@@ -1486,7 +1488,6 @@ BSContainer::ForEachResult DecalRemoveFunctor::BGSDecalManager_lambda_b048149b_o
 
 // @f4 0x140184280
 namespace ns_BSTArray_ConditionalRemove_BGSDecalNode {
-class BSTempEffect;
 
 namespace BSContainer
 {
@@ -2527,8 +2528,6 @@ public:
     static MemoryManager& GetSingleton(){if(MemoryManager_Instance_uiinitFence!=2)UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer;}
     void Deallocate(void*,bool);
 };
-class BGSImpactData;
-class BSTempEffectParticle : public NiRefObject {};
 class BGSDecalEmitter {
 public:
     int iDecalsToEmit;bool bFinished;BGSImpactData* pDecalImpactData;NiPointer<BSTempEffectParticle> spParticleData;

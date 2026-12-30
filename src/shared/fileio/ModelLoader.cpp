@@ -6564,10 +6564,6 @@ WindowsEvent::WindowsEvent(bool manualReset, bool initialState, const char* name
 
 // @f4 0x1400e9b10
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSTextureDB_ModelLoader {
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -11799,13 +11795,8 @@ BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedReferenceEnt
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_QueuedReference
 
 // @f4 0x1400eeeb0
-namespace ns_TESRace_GetTESModel_ModelLoader {
 struct TextStorage;
 
-struct BSFixedString
-{
-    TextStorage* pData;
-};
 
 struct TESRace
 {
@@ -11826,7 +11817,6 @@ TESRace* TESRace::GetTESModel(int32_t index, bool alternate)
     TESRace* entry = this + (alternate ? entryIndex + 6 : entryIndex + 4);
     return !BSFixedString_QLength(&entry->SourceFiles) ? this + 4 : entry;
 }
-}   // namespace ns_TESRace_GetTESModel_ModelLoader
 
 // @f4 0x1400ef000
 namespace ns_BSTScatterTableDefaultHashPolicy_Hash_BSPointerHandle_TESObjectREFR {
@@ -15708,7 +15698,6 @@ uint8_t* Pool::BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve()
 }   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve
 
 // @f4 0x1400f3080
-namespace ns_BSPrecisionTimer_Reset {
 struct BSPrecisionTimer;
 
 struct BSPrecisionTimer
@@ -15730,7 +15719,6 @@ void BSPrecisionTimer::Reset(float afArg1)
 	float v2 = BSPrecisionTimer_fFrequencyMS * afArg1;
 	iTargetTime = v1;
 }
-}   // namespace ns_BSPrecisionTimer_Reset
 
 // @f4 0x1400f30c0
 // Does nothing (an empty override or callback).

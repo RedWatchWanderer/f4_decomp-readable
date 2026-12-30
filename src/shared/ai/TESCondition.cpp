@@ -80,8 +80,6 @@ uint8_t* InitializeFields0And8And10And18And20And28And30And64And38And40And48And50
 
 // @f4 0x14072a770
 namespace ns_ConditionCheckParams_ctor_TESForm {
-class TESForm;
-class TESObjectREFR;
 struct ConditionCheckParams {
     void* pActionRef;
     void* pTargetRef;
@@ -660,10 +658,6 @@ void TESCondition_Copy(void** out, Node** source, TESForm* arg)
 
 // @f4 0x14072acd0
 namespace ns_TESCondition_Compare {
-struct TESConditionItem
-{
-    TESConditionItem* pNext;
-};
 
 extern bool TESConditionItem_Compare(TESConditionItem* object, TESConditionItem* target);
 
@@ -726,10 +720,6 @@ void TESCondition_RemoveConditionItem_TESConditionItem(ListNode* head, ListNode*
 
 // @f4 0x14072ae10
 namespace ns_TESCondition_MoveConditionItem {
-class TESConditionItem {
-public:
-    TESConditionItem* pNext;
-};
 
 class TESCondition {
 public:
@@ -913,10 +903,6 @@ struct ConditionCheckParams
     uint8_t  lastResult;     // result byte the check writes back to the parameters
 };
 
-// A "the condition item is true" test: the item itself carries no data, only its type matters.
-struct ConditionItemIsTrue
-{
-};
 
 class TESCondition
 {
@@ -1047,10 +1033,6 @@ bool TESCondition::IsTrueForAllButFunction(ConditionCheckParams& params, uint32_
 
 // @f4 0x14072b0d0
 namespace ns_TESCondition_GetConditionItem {
-struct TESConditionItem
-{
-    TESConditionItem* pNext;
-};
 
 struct TESCondition
 {
@@ -1418,7 +1400,6 @@ int TESCondition_lambda_0c7fb8cc_operator_call(TypeMatcher* matcher, Form** slot
 // @f4 0x14072b6b0
 namespace ns_TESCondition_IsTrue_ConditionItemIsTrue {
 class TESQuest;
-class BGSStoryEvent;
 
 // src: PC_PDB_2019
 struct ConditionCheckParams {

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "shared/FindTriangleForLocationFilter.h"
+#include "types/BSPathingCell.h"
 
 // @f4 0x142489490
 namespace ns_BSPathingLocation_GetNavMeshZRange {
@@ -33,7 +34,6 @@ struct NavMeshInfo {
     unsigned char infoData[64];
     const BSNavmesh* mesh;
 };
-class BSPathingCell;
 struct BSPathingLocation {
     NiPoint3 Location;
     const NavMeshInfo* pNavMesh;

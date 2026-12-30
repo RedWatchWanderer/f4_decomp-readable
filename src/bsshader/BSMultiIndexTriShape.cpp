@@ -3,6 +3,7 @@
 #include <string.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "types/BSFadeNode.h"
 
 // @f4 0x1428bde10
 namespace ns_BSMultiIndexTriShape_CopyMembers {
@@ -388,7 +389,6 @@ void BSMultiIndexTriShape::BSMultiIndexTriShape_SetAdditionalShaderProperty(BSSh
 // @f4 0x1428be330
 namespace ns_BSMultiIndexTriShape_SetFadeNode {
 // The part's setting at +0x48.  src: reasoned name
-class BSFadeNode;
 struct BSShaderProperty {
     char unknown000[0x48];
     void* setting;

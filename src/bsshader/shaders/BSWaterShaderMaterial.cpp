@@ -358,9 +358,6 @@ unsigned int BSWaterShaderMaterial_GetType(const BSWaterShaderMaterial*)
 namespace ns_BSWaterShaderMaterial_CreateDefault {
 extern void* BSWaterShaderMaterial_pWaterDefault;
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
-struct BSShaderMaterial {
-    char data[0xb8];
-};
 struct BSWaterShaderMaterial {
     char data[0x168];
 };
@@ -425,10 +422,6 @@ uint32_t BSCRC32_CRC_BSWaterShaderMaterial(const void* object, uint32_t seed, vo
 namespace ns_BSWaterShaderMaterial_ComputeCRC32_Databuffer_ctor {
 struct Databuffer;
 
-struct NiPlane
-{
-	char data[0x8];
-};
 
 struct Databuffer
 {

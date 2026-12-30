@@ -7,6 +7,7 @@
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
 #include "types/ActorPackageData.h"
+#include "types/CachedValues.h"
 
 // @f4 0x140e30650
 class ObjectstoAcquire;
@@ -203,7 +204,6 @@ TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess* apProc
 class MiddleLowProcessData;
 class MiddleHighProcessData;
 class HighProcessData;
-class CachedValues;
 class AIProcess
 {
 public:

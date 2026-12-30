@@ -196,7 +196,6 @@ public:
     NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
 };
 
-class BSMultiBoundShape;
 class BGSPrimitive {
 public:
     virtual ~BGSPrimitive();
@@ -266,7 +265,6 @@ public:
     NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
 };
 
-class BSFadeNode;
 class BGSPrimitive {
 public:
     virtual ~BGSPrimitive();

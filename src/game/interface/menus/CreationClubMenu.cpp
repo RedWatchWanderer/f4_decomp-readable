@@ -569,18 +569,6 @@ inline MemoryManager& GetMemoryManager() {
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: reasoned (stb_image zbuf layout)
-struct stbi__zbuf {
-    unsigned char* zbuffer;
-    unsigned char* zbuffer_end;
-    int num_bits;
-    unsigned int code_buffer;
-    char* zout;
-    char* zout_start;
-    char* zout_end;
-    int z_expandable;
-    char huff[0x1000 - 0x38];
-};
 
 int stbi_parse_zlib_CreationClubMenu(stbi__zbuf* a, int parse_header);
 
@@ -3802,25 +3790,6 @@ public:
 
 int BSsprintf(char* apBuffer, unsigned __int64 auiSize, const char* apFormat, ...) throw();
 
-class BSGameDataSystemUtility
-{
-public:
-    static BSGameDataSystemUtility& QInstance() throw();
-
-    void* pVftable;
-    bool bBootCheck;
-    bool bIsActive;
-    bool bNewGameData;
-    int eGameDataStatus;
-    char cGameDataDir[1055];
-    unsigned int uiTotalModSpaceKB;
-    unsigned int uiErrNeedSizeKB;
-    const char** pcCacheDrivePartitionPrefixesA;
-    unsigned int uiNumCacheDrivePartitions;
-    unsigned int uiAppType;
-    unsigned int uiAttributes;
-    char cModsStagingDirectory[260];
-};
 
 class BSSystemFile
 {

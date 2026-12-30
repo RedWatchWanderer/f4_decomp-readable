@@ -60,6 +60,7 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "types/bhkTrapListener.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x141d6c650
 namespace ns_hclBSWorld_RemoveClothInstances {
@@ -564,7 +565,6 @@ void hknpBSWorld::setBodyLinearVelocity(hknpBodyId bodyId, const hkVector4f& lin
 // @f4 0x141d6d120
 namespace ns_hknpBSWorld_setBodyAngularVelocity {
 struct hknpBSWorld;
-struct hknpBodyId { int32_t index; };
 extern const __m128 g_vectorfConstants_2_m128_f32_0;
 extern const __m128 g_vectorfConstants_35_m128_f32_0;
 
@@ -590,10 +590,6 @@ void hknpBSWorld::hknpBSWorld_setBodyAngularVelocity(hknpBodyId body, const __m1
 
 // @f4 0x141d6d180
 namespace ns_hknpBSWorld_applyBodyLinearImpulse {
-// A 4-byte value passed by value.
-struct hknpBodyId {
-    int m_value;
-};
 void hknpWorld_applyBodyLinearImpulse(void* object);
 void hknpBSWorld_deferActivationForPendingBody(void* object, hknpBodyId value);
 
@@ -606,10 +602,6 @@ void hknpBSWorld_applyBodyLinearImpulse(void* object, hknpBodyId value)
 
 // @f4 0x141d6d1b0
 namespace ns_hknpBSWorld_applyBodyAngularImpulse {
-// A 4-byte value passed by value.
-struct hknpBodyId {
-    int m_value;
-};
 void hknpWorld_applyBodyAngularImpulse(void* object);
 void hknpBSWorld_deferActivationForPendingBody(void* object, hknpBodyId value);
 
@@ -622,10 +614,6 @@ void hknpBSWorld_applyBodyAngularImpulse(void* object, hknpBodyId value)
 
 // @f4 0x141d6d1e0
 namespace ns_hknpBSWorld_applyBodyImpulseAt {
-// A 4-byte value passed by value.
-struct hknpBodyId {
-    int m_value;
-};
 void hknpWorld_applyBodyImpulseAt(void* object);
 void hknpBSWorld_deferActivationForPendingBody(void* object, hknpBodyId value);
 
@@ -934,7 +922,6 @@ class hknpShapeSignals {
 public:
     hkSignal1<unsigned char> uiUnknown00; // meaning unknown
 };
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
     virtual void deleteThisReferencedObject() const;
@@ -2838,7 +2825,6 @@ void WalkTree(Node* node, WalkArg* arg, WalkCallback callback)
 
 // @f4 0x141d71de0
 namespace ns_bhkWorld_RemoveObject {
-class NiAVObject;
 class bhkNPCollisionObject {
 public:
     virtual void Slot00();
@@ -2946,11 +2932,6 @@ void bhkWorld_DismemberedLimbObject(Node* node, const ObjectRecData* source)
 
 // @f4 0x141d71e40
 namespace ns_bhkWorld_KillHavokOnObject {
-class NiAVObject;
-struct bhkNPCollisionObject {
-    uint8_t unk00[0x10];
-    NiAVObject* m_pkSceneObject;
-};
 
 struct Ref {
     void* vtable;
@@ -4872,10 +4853,6 @@ uint32_t bhkWorld_lambda_dfcf8f7c_operator_call(void* visitor, char* object)
 
 // @f4 0x141d74700
 namespace ns_bhkWorld_lambda_dfcf8f7c_helper_func_cdecl {
-struct BSReadWriteLock
-{
-	char data[0x8];
-};
 
 struct hknpBSWorld
 {
@@ -14788,7 +14765,6 @@ void* hclClothData::hclClothData_getClothState(int32_t index) const
 }   // namespace ns_hclClothData_getClothState
 
 // @f4 0x141d7d870
-namespace ns_hclClothInstance_getCurrentState {
 struct hclClothInstance
 {
     int unk00;
@@ -14804,7 +14780,6 @@ int hclClothInstance::getCurrentState() const
 {
     return m_currentState;
 }
-}   // namespace ns_hclClothInstance_getCurrentState
 
 // @f4 0x141d7d880
 namespace ns_bhkBlockStreamAllocator_2048_getMaxBytesUsed {

@@ -15,6 +15,7 @@
 #include "types/hkLocalFrame.h"
 #include "types/hkLocalFrameCollector.h"
 #include "types/hkbEventPayload.h"
+#include "types/hkbEventQueue.h"
 
 // @f4 0x141ef3700
 namespace ns_hkbSenseHandleModifier_activate {
@@ -82,7 +83,6 @@ struct hkbSenseHandleModifier
     int m_rangeIndexForEventToSendNextUpdate;
 };
 
-class hkbEventQueue;
 struct hkbContext
 {
     hkbCharacter* m_character;
@@ -680,7 +680,6 @@ public:
     int m_size;
     int m_capacityAndFlags;
 };
-class hkbEventPayload : public hkReferencedObject {};
 class hkbEventBase {
 public:
     int m_id;                               // 00
@@ -1149,7 +1148,6 @@ void hkArrayBase<hkbSenseHandleModifier::Range>::copy(hkbSenseHandleModifier::Ra
 
 // @f4 0x141ef5c70
 namespace ns_hkbSenseHandleModifier_senseInRigidBody {
-class hkReferencedObject;
 class hkbSenseHandleModifier;
 struct hkVector4f {
     uint64_t unk00;

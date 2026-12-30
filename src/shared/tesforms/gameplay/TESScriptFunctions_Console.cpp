@@ -71,6 +71,15 @@
 #include "types/QuestTargetArray.h"
 #include "types/NiCamera.h"
 #include "types/ShadowSceneNode.h"
+#include "types/BSFlattenedBoneTree.h"
+#include "types/BSFlattenedBoneRef.h"
+#include "shared/ScriptParameter.h"
+#include "types/Console.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/TESWaterSystem.h"
+#include "types/BGSCameraPath.h"
+#include "types/VATS.h"
 
 // @f4 0x1405179d0
 namespace ns_TESScriptFunctions_Console_lambda_3917b636_operator_call {
@@ -829,8 +838,6 @@ class NiViewerStringsArray;
 class NiUpdateData;
 class NiCullingProcess;
 class NiAVObject;
-class BSFlattenedBoneTree;
-class BSFlattenedBoneRef;
 
 
 
@@ -2327,7 +2334,6 @@ bool Cmd_SetSSRIntensity_Execute(const SCRIPT_PARAMETER* parameters, const char*
 
 // @f4 0x14051b230
 namespace ns_Script_SetSSRBlendingPower {
-class Script;
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
@@ -2529,7 +2535,6 @@ bool Cmd_SetSSRVerticalBlurPower_Execute(const SCRIPT_PARAMETER* parameters, con
 
 // @f4 0x14051b4b0
 namespace ns_Script_SetSSRVerticalAlignmentPower {
-class Script;
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
@@ -3185,7 +3190,6 @@ class NiNode : public NiAVObject {};
 
 template<class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -4121,10 +4125,6 @@ bool Script_SetForceWetness(const SCRIPT_PARAMETER* parameters, const char* comp
 
 // @f4 0x14051d400
 namespace ns_Script_SetWorldWetnessLevel {
-struct SCRIPT_PARAMETER;
-class Script;
-class ScriptLocals;
-class TESObjectREFR;
 
 // stand-in: Sky (only the debug weather overrides are used here)
 struct Sky {
@@ -4702,7 +4702,6 @@ bool Cmd_ToggleAiSchedules_Execute(const SCRIPT_PARAMETER* paramInfo, const char
 // @f4 0x14051e1a0
 namespace ns_Script_SpeakSoundFunction {
 class SCRIPT_PARAMETER;
-class TESObjectREFR;
 
 
 // src: PDB 1.10.155
@@ -6681,9 +6680,6 @@ bool Script_ExportPerfTrackingData()
 
 // @f4 0x140521410
 namespace ns_Script_GetActorValueInfoFunction {
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 // GetValueInfo console command: prints how an actor value of the selected reference is made up (current and base
 // value, base value components, modifiers and, for the player, the level-up value).
 
@@ -8217,42 +8213,10 @@ bool Script_ExportGameComment()
 
 // @f4 0x140522e90
 namespace ns_Script_ToggleCellNode {
-class Script;
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
-// src: reasoned name (public modding-community class name). The water system; only its enabled flag is
-// needed here.
-class TESWaterSystem {
-public:
-    bool TESWaterSystem_EnableWaterSystem();                              // turns the water system on
-    bool TESWaterSystem_DisableWaterSystem(bool unk1, bool unk2);  // turns the water system off
-    void DisplayWater(bool displayed, bool unk1, bool unk2);  // shows or culls the water nodes
-
-    uint64_t unk00;
-    uint64_t pTag;
-    uint64_t unk10;
-    uint64_t WaterObjects_pBuffer;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t WaterReflections_pBuffer;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t WaterNormals_pBuffer;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t WaterDisplacements_pBuffer;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t spWaterRoot_m_pObject;
-    uint64_t pCurrentWaterType;
-    uint64_t unk98;
-    uint64_t pCustomWorldSpace;
-    bool enabled;  // A8
-};
 
 extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;  // the water system
 
@@ -9279,7 +9243,6 @@ bool Script_ResetForceEnabledPlayerControls(void* context, void* const& item)
 namespace ns_Script_PlayVATSCamerasFunction {
 // src: PC_PDB_2019 0x140524f30
 
-class BGSCameraPath;
 
 
 class Script {
@@ -9292,10 +9255,6 @@ public:
                                         ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
 };
 
-class VATS {
-public:
-    void SetForceCameraPath(BGSCameraPath* apPath);
-};
 
 class ConsoleLog {
 public:
@@ -10277,7 +10236,6 @@ bool Script::SetInChargenFunction(const SCRIPT_PARAMETER* apParameters, const ch
 
 // @f4 0x1405257d0
 namespace ns_Script_ToggleWaterSystem {
-class Script;
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
@@ -10797,17 +10755,7 @@ bool Script::DebugCombatFunction(const SCRIPT_PARAMETER* a_paramInfo, const char
 }   // namespace ns_Script_DebugCombatFunction
 
 // @f4 0x140525fe0
-namespace ns_Script_ToggleCombatDebugFunction {
-struct SCRIPT_PARAMETER;
-class TESObjectREFR;
-class ScriptLocals;
 
-// A script.  src: PC_PDB_2019 Script, f4decomp_symbols.json
-class Script {
-public:
-    static bool ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, uint32_t& auiOffset, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, ...);
-    static bool ToggleCombatDebugFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset);
-};
 
 // An empty string.
 extern const char str_empty[];
@@ -10840,7 +10788,6 @@ bool Script::ToggleCombatDebugFunction(const SCRIPT_PARAMETER* apParameters, con
     Unknown_CombatDebug* pdebug = Unknown_CombatDebug::GetSingleton();
     return true;
 }
-}   // namespace ns_Script_ToggleCombatDebugFunction
 
 // @f4 0x140526260
 // Always true (a trivial override).
@@ -13487,7 +13434,6 @@ bool Cmd_ShowHighMaxHeights_Execute(const SCRIPT_PARAMETER* parameters, const ch
 
 // @f4 0x1405297d0
 namespace ns_Script_EnableStoryManagerLoggingFunction {
-class Script;
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
@@ -14566,18 +14512,11 @@ bool Cmd_ShowMods_Execute(const SCRIPT_PARAMETER* parameters, const char* compil
 
 // @f4 0x14052a520
 namespace ns_Script_ResetInputEnableLayer {
-struct ScriptParameter;
 struct ObjectReference;
-struct Script;
 struct ScriptEventList;
 struct InputLayerManager;
-struct Console;
 struct MemoryManager;
 
-struct BSInputEnableLayer
-{
-    int32_t uiLayerID;
-};
 
 extern InputLayerManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern Console* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -15307,11 +15246,6 @@ bool Cmd_PassTime_Execute(const SCRIPT_PARAMETER* parameters, const char* compil
 
 // @f4 0x14052ab00
 namespace ns_Script_LinkLocations {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-class BGSKeyword;
 
 class BGSLocation {
 public:
@@ -16570,10 +16504,6 @@ bool ForceKillSound(void* apParameters, void* apCompiledParams, void* apRefObjec
 
 // @f4 0x14052c650
 namespace ns_Script_DisableDistanceReferencesFunction {
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-struct TESObjectREFR;
 struct TESObjectCELL;
 struct GridCellArray;
 struct TES;
@@ -16876,13 +16806,10 @@ bool Cmd_PushSoundCategorySnapshot_Execute(const SCRIPT_PARAMETER* parameters, c
 
 // @f4 0x14052ca10
 namespace ns_Script_RemoveSoundCategorySnapshot {
-class Script;
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
-class BGSSoundCategorySnapshot : public TESForm {
-};
 
 void TESAudio_PushCategorySnapshot(BGSSoundCategorySnapshot* snapshot, float seconds);  // pushes a sound category snapshot
 void TESAudio_RemoveCategorySnapshot(BGSSoundCategorySnapshot* snapshot);                 // removes a sound category snapshot

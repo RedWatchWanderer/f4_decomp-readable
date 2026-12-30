@@ -21,6 +21,7 @@
 #include "shared/TESCamera.h"
 #include "types/BGSCameraPath.h"
 #include "AIProcess.h"
+#include "types/BGSSynchronizedAnimationManager.h"
 
 // Names and layouts: src: PC_PDB_2019
 
@@ -195,7 +196,6 @@ public:
     bhkWorld* GetbhkWorld() const;
 };
 
-class BGSSynchronizedAnimationManager;
 
 class IMovementMotionDrivenControl
 {

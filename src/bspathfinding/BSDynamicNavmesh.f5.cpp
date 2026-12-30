@@ -59,6 +59,7 @@
 #include "types/BSNavmeshWaypoint.h"
 #include "types/BSNavmeshGrid.h"
 #include "types/ScrapHeap.h"
+#include "types/BSPathingCell.h"
 
 // @f4 0x1424d6c20
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -582,7 +583,6 @@ class NavMesh : public NavMeshFormPart, public NavMeshCellPart, public BSNavmesh
 {
 };
 
-class bhkNPCollisionObject;
 
 // src: PC_PDB_2019 (BSNavmeshObstacleData, 336 bytes): the members used here
 class BSNavmeshObstacleData : public NiRefObject
@@ -1383,8 +1383,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-class BSPathingCell;
-class TESObjectCELL;
 
 // src: PDB 1.10.155 (the members at their offsets, the size, 0x18)
 struct BSNavmeshTriangle
@@ -1830,7 +1828,6 @@ namespace ns_SnapPositionToWorld {
 
 
 class bhkWorld;
-class TESObjectREFR;
 class BGSDefaultObject;
 
 extern hkVector4f vHk2BSScaleSC_BSDynamicNavmesh;
@@ -1840,10 +1837,6 @@ extern unsigned __int64 customDecalLayerCollision_BSDynamicNavmesh; // customDec
 extern int S10_BSDynamicNavmesh;             // the guard bit of that static
 
 
-// src: PDB 1.10.155 (base class)
-class TESObjectREFR : public TESForm
-{
-};
 
 // src: PDB 1.10.155 (the scoped accessor and its reference member; access zero is the read access)
 class hknpThreadSafetyCheck

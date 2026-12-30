@@ -919,28 +919,7 @@ void BSTransformSet::ScaleSkinBones(
 // @f4 0x141dada00
 namespace ns_BSClothUtils_BSTransformSet_TransformUnparentedBones {
 struct TransformSource;
-struct Visitor;
 
-// 4x4 transform built from a rotation and translation; the last element starts at one.
-struct NiTransform
-{
-    float m00;
-    float m01;
-    float m02;
-    float m03;
-    float m10;
-    float m11;
-    float m12;
-    float m13;
-    float m20;
-    float m21;
-    float m22;
-    float m23;
-    float m_Translate_x;
-    float m_Translate_y;
-    float m_Translate_z;
-    float m_fScale;
-};
 
 NiTransform* HK2NINS_NiTransform(NiTransform* out, const TransformSource* source);
 int BSVisit_TraverseScenegraphNodes_lambda_2fc68331(Visitor* target, NiTransform** transform);
@@ -3232,7 +3211,6 @@ void* BSTObjectArena_ctor_BSClothUtils(void* apArg1)
 // @f4 0x141db1640
 namespace ns_BSClothUtils_BSTriShapeBuffer_ctor {
 struct BSTriShapeBuffer;
-struct BSTriShape;
 struct Object3;
 struct Object4;
 struct hclBufferDefinition;
@@ -3262,11 +3240,6 @@ struct BSTriShapeBuffer
     void* m130;
 };
 
-struct BSTriShape
-{
-    uint8_t pad0[0x8];
-    int m_uiRefCount;
-};
 
 struct Object3
 {
@@ -3372,7 +3345,6 @@ Mesh* BSClothUtils_BSInstantiationUtil_Mesh_ctor(Mesh* apThis)
 
 // @f4 0x141db1bd0
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hclTransformSetUsage_ctor {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdPlanarGeometryPredicates
 
 struct hclTransformSetUsage
@@ -3408,7 +3380,6 @@ hclTransformSetUsage::hclTransformSetUsage() throw()
     }
     m_perComponentTransformTrackers.setSize(2);
 }
-}   // namespace ns_hclTransformSetUsage_ctor
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x141db1d50

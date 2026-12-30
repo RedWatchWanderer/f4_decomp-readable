@@ -11,6 +11,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSEncounterZone.h"
 #include "types/BGSLocAlias.h"
+#include "types/TBO_InstanceData.h"
 
 // Names and layouts: src: PDB 1.10.155 unless noted.
 
@@ -23,7 +24,6 @@ namespace BSContainer
     };
 }
 
-class TBO_InstanceData;
 class TESQuest;
 class ExtraDataList;
 

@@ -25,6 +25,7 @@
 #include "types/hkThreadLocalBlockStreamAllocator.h"
 #include "types/hkTaskGraph.h"
 #include "types/hknpBroadPhaseConfig.h"
+#include "types/hknpHBPUpdateTreeTask.h"
 
 // @f4 0x14191aa90
 #pragma push_macro("HK_FORCE_INLINE")
@@ -243,7 +244,6 @@ struct hknpHBPUpdateDirtyBodiesTask
 };
 
 class hknpHybridBroadPhase;
-class hknpBody;
 class hknpBodyManager;
 struct hknpHybridBroadPhaseTaskContext
 {
@@ -709,7 +709,6 @@ struct Monitor {
   }
 };
 
-class hkThreadLocalBlockStreamAllocator;
 struct Stream;
 extern void hkBlockStreamBase_Stream_append(Stream *, hkThreadLocalBlockStreamAllocator *,
                           Stream *);
@@ -1651,13 +1650,7 @@ void hknpHBPUpdateDirtyBodiesTask_getName(void* apArg1, void* apArg2)
 
 // @f4 0x14191cae0
 namespace ns_hknpHBPUpdateTreeTask_getName {
-struct hknpHBPUpdateTreeTask;
 
-struct hknpHBPUpdateTreeTask
-{
-    uint8_t pad0[0x18];
-    int m_treeIndex; // +0x18
-};
 
 void hkStringBuf_printf(void*, const char*, int);
 

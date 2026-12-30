@@ -22,6 +22,9 @@
 #include "fields/BSLightingShaderMaterialFace.h"
 #include "fields/BSLightingShaderMaterialMultiLayerParallax.h"
 #include "types/NiStream.h"
+#include "types/BSLightingShaderMaterialParallaxOcc.h"
+#include "types/BSLightingShaderMaterialEnvmap.h"
+#include "types/BSLightingShaderMaterialSkinTint.h"
 
 // @f4 0x142825a00
 namespace ns_BSLightingShaderMaterialBase_ctor {
@@ -1353,12 +1356,6 @@ struct NiStream {
     NiBinaryStream* m_pkOstr;
 };
 
-struct BSLightingShaderMaterialEnvmap {
-    uint8_t unk00[0xd0];
-    uint32_t fEnvmapScale;
-    bool bUseScreenSpaceReflections;
-    bool bWetnessControl_UseScreenSpaceReflections;
-};
 
 void BSLightingShaderMaterialBase_SaveBinary(BSLightingShaderMaterialEnvmap* object, NiStream* context);
 
@@ -1403,13 +1400,6 @@ inline void EnvmapLoadBinary(NiStream& stream, T& value)
     input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
-// src: RTTI (.?AVBSLightingShaderMaterialEnvmap@@); the fields this function loads
-struct BSLightingShaderMaterialEnvmap {
-    uint8_t unk00[0xd0];
-    float fEnvmapScale;      // D0
-    bool bUseScreenSpaceReflections;             // D4
-    bool bWetnessControl_UseScreenSpaceReflections;             // D5
-};
 
 void BSLightingShaderMaterialBase_LoadBinary(BSLightingShaderMaterialEnvmap* material, NiStream& stream);   // the base material's load
 
@@ -2348,12 +2338,6 @@ inline void PairSaveBinary(NiStream& stream, const T& value)
     output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
-// src: modding community (NiPoint3)
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 // src: RTTI (.?AVBSLightingShaderMaterialEye@@, a BSLightingShaderMaterialBase); fields from these functions, names
 // from the modding community
@@ -2443,12 +2427,6 @@ inline void PairSaveBinary(NiStream& stream, const T& value)
     output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
-// src: modding community (NiPoint3)
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 // src: RTTI (.?AVBSLightingShaderMaterialEye@@, a BSLightingShaderMaterialBase); fields from these functions, names
 // from the modding community
@@ -5270,35 +5248,6 @@ inline void PairSaveBinary(NiStream& stream, const T& value)
 // src: RTTI (.?AVBSLightingShaderMaterialParallaxOcc@@); the fields this function streams
 class NiTexture;
 class BSTextureSet;
-struct BSLightingShaderMaterialParallaxOcc {
-    void* vtable;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    NiTexture* spDiffuseTexture;
-    NiTexture* spNormalTexture;
-    NiTexture* spRimSoftLightingTexture;
-    NiTexture* spSmoothnessSpecMaskTexture;
-    NiTexture* spLookupTexture;
-    void* unk70;
-    BSTextureSet* spTextureSet;
-    void* unk80;
-    void* unk88;
-    void* unk90;
-    void* unk98;
-    void* unkA0;
-    void* unkA8;
-    void* unkB0;
-    void* unkB8;
-    NiTexture* spHeightTexture;
-    uint32_t fParallaxOccMaxPasses;  // C8
-    uint32_t fParallaxOccScale;  // CC
-};
 
 void BSLightingShaderMaterialBase_SaveBinary(BSLightingShaderMaterialParallaxOcc* object, NiStream& stream);  // the base material's SaveBinary
 
@@ -5353,35 +5302,6 @@ inline void PairSaveBinary(NiStream& stream, const T& value)
 // src: RTTI (.?AVBSLightingShaderMaterialParallaxOcc@@); the fields this function streams
 class NiTexture;
 class BSTextureSet;
-struct BSLightingShaderMaterialParallaxOcc {
-    void* vtable;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    NiTexture* spDiffuseTexture;
-    NiTexture* spNormalTexture;
-    NiTexture* spRimSoftLightingTexture;
-    NiTexture* spSmoothnessSpecMaskTexture;
-    NiTexture* spLookupTexture;
-    void* unk70;
-    BSTextureSet* spTextureSet;
-    void* unk80;
-    void* unk88;
-    void* unk90;
-    void* unk98;
-    void* unkA0;
-    void* unkA8;
-    void* unkB0;
-    void* unkB8;
-    NiTexture* spHeightTexture;
-    uint32_t fParallaxOccMaxPasses;  // C8
-    uint32_t fParallaxOccScale;  // CC
-};
 
 void BSLightingShaderMaterialBase_LoadBinary(BSLightingShaderMaterialParallaxOcc* object, NiStream& stream);  // the base material's LoadBinary
 
@@ -7518,12 +7438,6 @@ BSLightingShaderMaterialSkinTint* BSLightingShaderMaterialSkinTint_Create()
 
 // @f4 0x1428298d0
 namespace ns_BSLightingShaderMaterialSkinTint_CopyMembers {
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct BSLightingShaderMaterialSkinTint {
     char unknown[0xc0];
@@ -7565,13 +7479,7 @@ int BSLightingShaderMaterialSkinTint_GetFeature(void* self) { return 5; }
 
 // @f4 0x142829980
 namespace ns_BSLightingShaderMaterialSkinTint_SaveBinary {
-struct NiStream;
-struct NiColorA { float red, green, blue; };
 
-struct BSLightingShaderMaterialSkinTint {
-    char base[0xC0];
-    NiColorA kTintColor;
-};
 
 void BSLightingShaderMaterialBase_SaveBinary(BSLightingShaderMaterialSkinTint* material, NiStream* stream);
 void NiColorA_SaveBinary(const NiColorA* tint, NiStream* stream);
@@ -7584,13 +7492,7 @@ void BSLightingShaderMaterialSkinTint_SaveBinary(BSLightingShaderMaterialSkinTin
 
 // @f4 0x1428299c0
 namespace ns_BSLightingShaderMaterialSkinTint_LoadBinary {
-struct NiStream;
 
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-};
 
 struct BSLightingShaderMaterialSkinTint {
     char base[0xc0];
@@ -7879,9 +7781,6 @@ struct TextureRef {
 };
 extern TextureRef BSGraphics_gState_pDefaultTextureNormalMap_m_pObject, BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
 extern float BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_SpecScale, BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_SpecPowerScale, BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_SpecMin, BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_EnvMapScale, BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_FresnelPower, BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_Metalness;
-struct NiColorA {
-    float r, g, b, a;
-};
 extern NiColorA NiColorA_WHITE;
 
 struct __declspec(novtable) BSShaderMaterial {
@@ -8995,11 +8894,6 @@ int BSLightingShaderMaterialSnow_GetFeature(void* self) { return 14; }
 namespace ns_BSLightingShaderMaterialSnow_SaveBinary {
 class NiStream;
 
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-};
 
 // src: RTTI and SaveBinary symbol
 class BSLightingShaderMaterial {
@@ -9022,15 +8916,8 @@ void BSLightingShaderMaterialSnow_SaveBinary(BSLightingShaderMaterialSnow* mater
 }   // namespace ns_BSLightingShaderMaterialSnow_SaveBinary
 
 // @f4 0x14282aae0
-namespace ns_BSLightingShaderMaterialSnow_LoadBinary {
 struct SnowMaterialStream;
 
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct BSLightingShaderMaterialSnow {
     char unknown[0xc0];
@@ -9047,7 +8934,6 @@ void BSLightingShaderMaterialSnow::LoadBinary(SnowMaterialStream* stream)
     BSLightingShaderMaterialBase_LoadBinary(this, stream);
     NiColorA_LoadBinary(&color, stream);
 }
-}   // namespace ns_BSLightingShaderMaterialSnow_LoadBinary
 
 // @f4 0x14282ab20
 namespace ns_BSLightingShaderMaterialMultiLayerParallax_ctor {

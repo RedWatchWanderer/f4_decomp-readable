@@ -61,6 +61,7 @@
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/CombatObjectSharedSaveLoadManager.h"
 #include "types/CombatBehaviorContextAvoidThreat.h"
+#include "types/TESCombatStyle.h"
 
 // @f4 0x1410e0190
 namespace ns_CombatBehaviorContextAvoidThreat_CheckShouldEvade {
@@ -1090,17 +1091,6 @@ extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 
 // src: modding community form layout
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileArray* pSourceFiles;
-    unsigned int uiFormFlags;
-    unsigned int uiFormID;
-    unsigned short usInGameFormFlags;
-    unsigned char ucFormType;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -1230,7 +1220,6 @@ public:
 };
 
 class CombatBehaviorController;
-class TESCombatStyle;
 
 // src: PC_PDB_2019 CombatController  (game/ai/combat/combatcontroller.h)
 class CombatController

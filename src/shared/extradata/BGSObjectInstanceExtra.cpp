@@ -51,6 +51,8 @@
 #include "types/TESFullName.h"
 #include "types/EquippedItem.h"
 #include "types/BSGeometrySegmentData.h"
+#include "types/BSGeometry.h"
+#include "types/LOADED_REF_DATA.h"
 
 // @f4 0x14003b520
 namespace ns_BGSObjectInstanceExtra_lambda_3917b636_operator_call {
@@ -452,10 +454,6 @@ extern __declspec(thread) int etMemContextS;
 void* MemoryManager_Allocate(void* aPool, unsigned aSize, unsigned aAlign, bool aClear);
 void MemoryManager_UpdateInitState(void* aBuffer, void* aFence);
 
-struct BSExtraData {
-    uint8_t pad_00[0x12];
-    uint8_t cEtype;
-};
 
 void* BGSObjectInstanceExtra_ctor(void* aMemory, BSExtraData* aForm);
 
@@ -3996,7 +3994,6 @@ public:
 };
 
 
-class BSGeometry;
 
 class NiObjectNET
 {
@@ -4056,24 +4053,6 @@ public:
     virtual void SetAppCulled(bool abCulled);   // 168
 };
 
-class BSGeometry : public NiAVObject
-{
-public:
-    virtual void GetObjectByName();
-    virtual void SetSelectiveUpdateFlags();
-    virtual void UpdateDownwardPass();
-    virtual void UpdateSelectedDownwardPass();
-    virtual void UpdateRigidDownwardPass();
-    virtual void UpdateWorldBound();
-    virtual void UpdateWorldData();
-    virtual void UpdateTransformAndBounds();
-    virtual void UpdateTransforms();
-    virtual void PreAttachUpdate();
-    virtual void PostAttachUpdate();
-    virtual void OnVisible();
-    virtual void UpdatePropertyControllers();
-    virtual BSGeometrySegmentData* GetSegmentData() const;  // 1d8
-};
 
 template <class T>
 class NiPointer
@@ -8755,7 +8734,6 @@ void* NiAVObject::GetWorldTransform() {
 
 // @f4 0x140043880
 namespace ns_TESObjectREFR_Has3D {
-class LOADED_REF_DATA;
 struct TESObjectREFR {
     char m_pad_0x0[0xf0];
     LOADED_REF_DATA* pLoadedData;
@@ -9098,7 +9076,6 @@ void* FlattenedGeometryData::QGeometry() {
 }   // namespace ns_BSFadeNode_FlattenedGeometryData_QGeometry
 
 // @f4 0x140043ba0
-namespace ns_BGSBodyPart_QGoreObjectName {
 struct BGSBodyPart {
     uint64_t NodeName;
     uint64_t TargetName;
@@ -9116,7 +9093,6 @@ struct BGSBodyPart {
 void* BGSBodyPart::QGoreObjectName() {
     return &unk48;
 }
-}   // namespace ns_BGSBodyPart_QGoreObjectName
 
 // @f4 0x140043bb0
 namespace ns_BSTDataBuffer_Block_QID_1 {
@@ -9705,7 +9681,6 @@ void BGSSaveGameBuffer::SaveData(void* apData, uint32_t type, uint32_t aiUnusued
 }   // namespace ns_BGSSaveGameBuffer_SaveData_ushort
 
 // @f4 0x140043fe0
-namespace ns_BGSSaveGameBuffer_SaveData_BGSObjectInstanceExtra {
     struct BGSSaveGameBuffer { char pad[8]; char* data; uint32_t cap; uint32_t pos;
     void SaveData(void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg);
 };
@@ -9726,7 +9701,6 @@ void BGSSaveGameBuffer::SaveData(void* apData, uint32_t type, uint32_t aiUnusued
         BGSSaveGameBuffer_SaveDataEndian(this, apData, type, 4, aiUnusuedMetaDataArg);
     }
 }
-}   // namespace ns_BGSSaveGameBuffer_SaveData_BGSObjectInstanceExtra
 
 // @f4 0x140044040
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_Set {

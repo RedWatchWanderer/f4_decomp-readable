@@ -33,6 +33,7 @@
 #include "fields/TrapEntry.h"
 #include "types/hknpEvent.h"
 #include "types/MemoryManager.h"
+#include "types/hknpEventHandlerInput.h"
 
 // @f4 0x1406407f0
 namespace ns_TESTrapListener_lambda_3917b636_operator_call {
@@ -744,7 +745,6 @@ struct hknpBodyId
     int m_serialAndIndex;
 };
 
-struct hknpEventHandlerInput;
 
 namespace hknpEventType
 {
@@ -3109,7 +3109,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
-struct hknpBodyId { uint32_t value; };
 
 struct Handle {
     uint32_t value;
@@ -3205,7 +3204,6 @@ void BSTArray<TrapTriggerInfo, BSTArrayHeapAllocator>::DestructItems(unsigned ai
 }   // namespace ns_BSTArray_DestructItems_ActiveTriggers
 
 // @f4 0x140643fd0
-namespace ns_BSPrecisionTimeStamp_ElapsedTime {
 // src: reasoned name — seconds-per-tick scale factor.
 extern "C" float BSPrecisionTimer_fFrequencyMSRecip;
 
@@ -3224,7 +3222,6 @@ float BSPrecisionTimeStamp::ElapsedTime()
     int64_t now = BSPrecisionTimer_GetTimer();
     return (float)(now - iTimeStamp) * scale;
 }
-}   // namespace ns_BSPrecisionTimeStamp_ElapsedTime
 
 // @f4 0x1406440d0
 namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_InitialReserve {

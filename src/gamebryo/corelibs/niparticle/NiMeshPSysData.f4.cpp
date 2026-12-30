@@ -14,6 +14,7 @@
 #include "shared/NiTPrimitiveArray.h"
 #include "types/NiNode.h"
 #include "shared/NiColorA.h"
+#include "types/NiParticleInfo.h"
 
 // @f4 0x141c66800
 namespace ns_NiMeshPSysData_ctor_ushort {
@@ -361,18 +362,6 @@ unsigned int NiTArray<T, A>::Add(const T& element)
 }
 
 
-struct NiParticleInfo
-{
-    unsigned int m_kVelocity_x;
-    unsigned int m_kVelocity_y;
-    unsigned int m_kVelocity_z;
-    unsigned int m_fAge;
-    unsigned int m_fLifeSpan;
-    unsigned int m_fLastUpdate;
-    unsigned short m_usGeneration; // 0x18
-    unsigned short m_usCode;       // 0x1a
-    unsigned int unk1c;
-};
 
 class NiQuaternion;
 class NiPoint3;

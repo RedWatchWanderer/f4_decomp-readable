@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "types/BGSKeywordForm.h"
 #include "types/NiNode.h"
+#include "types/EffectItem.h"
 
 // @f4 0x140077740
 namespace ns_MagicItem_dtor {
@@ -128,7 +129,6 @@ public:
 
 
 
-class EffectItem;
 
 // src: PC_PDB_2019 (layout)
 class MagicItem : public TESBoundObject, public TESFullName, public BGSKeywordForm {

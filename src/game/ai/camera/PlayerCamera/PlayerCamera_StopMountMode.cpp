@@ -4,11 +4,13 @@
 #include <intrin.h>
 #include "shared/HandleManager.h"
 #include "types/BSInputEventReceiver.h"
+#include "types/UserEventEnabledEvent.h"
+#include "types/OtherEventEnabledEvent.h"
+#include "types/NiNode.h"
+#include "types/BaseExtraList.h"
 
 
 struct IdleInputEvent;
-class UserEventEnabledEvent;
-class OtherEventEnabledEvent;
 
 template <class T, template <class> class Op>
 class BSTSingletonSDMBase {
@@ -23,7 +25,6 @@ class BSTSingletonSDM : public BSTSingletonSDMBase<T, Op> {
 };
 
 class TESCameraState;
-class NiNode;
 
 template <>
 class BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount> {
@@ -163,11 +164,6 @@ private:
     BSReadWriteLock* pLock;
 };
 
-class BaseExtraList {
-public:
-    bool HasExtra(uint8_t type) const;
-    uint64_t pad[3];
-};
 
 class ExtraDataList {
 public:

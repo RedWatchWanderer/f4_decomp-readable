@@ -7,6 +7,8 @@
 #include <new>
 #include "TESForm.h"
 #include "shared/ArrayEqualFunctor.h"
+#include "types/ExteriorCellLoader.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140ec5440
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -29,14 +31,6 @@ public:
     uint8_t unknown000[0x138];
 };
 
-// src: PDB 1.10.155 (class, member, the method called)
-class ExteriorCellLoader
-{
-public:
-    void TryCancelInterior(unsigned int auiFormID);
-
-    uint8_t unknown000[0x38];
-};
 
 // a .data global with no name in the shared map: the game world (tes, src: PDB 1.10.155)
 extern TES* tes_2;
@@ -56,8 +50,6 @@ public:
 };
 
 
-template <class T, class TAllocator>
-class BSTArray;
 
 // src: PDB 1.10.155 (class template over the kit's allocator and base: operator[] and Add)
 template <class T>

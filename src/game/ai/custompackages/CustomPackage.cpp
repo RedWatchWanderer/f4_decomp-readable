@@ -14,6 +14,9 @@
 #include "shared/Form.h"
 #include "shared/ManagedObject.h"
 #include "fields/CustomActorPackageData.h"
+#include "shared/BGSPackageDataList.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "types/CustomActorPackageData.h"
 
 // @f4 0x140f51e40
 namespace ns_CustomPackage_lambda_3917b636_operator_call {
@@ -98,10 +101,6 @@ CustomActorPackageData* CustomActorPackageData::CustomActorPackageData_ctor(Cust
 
 // @f4 0x140f51f50
 namespace ns_CustomActorPackageData_dtor {
-struct BGSPackageDataList
-{
-	char data[0x8];
-};
 
 struct CustomActorPackageData
 {
@@ -341,14 +340,6 @@ void CustomActorPackageData_ResetPackData(uint64_t self, uint64_t apPack)
 
 // @f4 0x140f52360
 namespace ns_CustomActorPackageData_GetProcedureExecState {
-class IProcedureTreeExecState;
-struct CustomActorPackageData {
-    uint64_t unk00;
-    uint64_t PackageData_pDataA;
-    uint64_t PackageData_pUIDsA;
-    uint64_t unk18;
-    IProcedureTreeExecState* pProcedureExecState;
-};
 
 IProcedureTreeExecState* CustomActorPackageData_GetProcedureExecState(CustomActorPackageData* self) {
     return self->pProcedureExecState;
@@ -357,7 +348,6 @@ IProcedureTreeExecState* CustomActorPackageData_GetProcedureExecState(CustomActo
 
 // @f4 0x140f52370
 namespace ns_CustomActorPackageData_SetProcedureExecState {
-class IProcedureTreeExecState;
 struct CustomActorPackageData {
     uint64_t unk00;
     uint64_t PackageData_pDataA;
@@ -593,10 +583,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct BGSPackageDataList
-{
-	char data[0x8];
-};
 
 struct CustomActorPackageData
 {
@@ -635,7 +621,6 @@ unsigned int CustomActorPackageData_GetPackageType(const CustomActorPackageData*
 }   // namespace ns_CustomActorPackageData_GetPackageType
 
 // @f4 0x140f52810
-namespace ns_TESCustomPackageData_QVersion {
 struct TESCustomPackageData {
     uint64_t unk00;
     uint64_t Data_pDataA;
@@ -651,7 +636,6 @@ struct TESCustomPackageData {
 unsigned int TESCustomPackageData::QVersion() {
     return iVersion;
 }
-}   // namespace ns_TESCustomPackageData_QVersion
 
 // @f4 0x142ab1920
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CustomPackage {

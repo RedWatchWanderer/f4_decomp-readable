@@ -64,7 +64,6 @@ void BSSocket::Disconnect()
 }   // namespace ns_BSSocket_Disconnect
 
 // @f4 0x141b67140
-namespace ns_BSSocket_Close {
 extern "C" __declspec(dllimport) int __stdcall closesocket(unsigned long long socket);
 
 class BSSocket {
@@ -85,7 +84,6 @@ void BSSocket::Close()
     socket = (unsigned long long)-1;
     DoClose();
 }
-}   // namespace ns_BSSocket_Close
 
 // @f4 0x141b67170
 namespace ns_BSSocket_Send {

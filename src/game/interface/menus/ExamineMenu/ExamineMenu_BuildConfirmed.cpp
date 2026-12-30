@@ -9,11 +9,11 @@
 #include "types/BGSObjectInstanceExtra.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/ExtraDataList.h"
+#include "types/TESContainer.h"
 
 class ActorEquipManager;
 class BGSInventoryInterface;
 class TBO_InstanceData;
-class TESContainer;
 class TESFurniture;
 class TESObjectMISC;
 namespace BGSMod { namespace Attachment { class Mod; } }

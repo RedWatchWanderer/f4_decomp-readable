@@ -2698,15 +2698,6 @@ void CreateContextNode_Bow_SyncThreadSlot() { CombatBehaviorController_pCurrentT
 
 // @f4 0x14118b000
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBow_Validate {
-// CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBow_Validate: whether the given object's 32-bit value at +0x20 is 1 (this object is not used).
-// src: reasoned (name unknown)
-struct CombatBehaviorTreeNode {
-    uint64_t unk00;  // 00
-    uint64_t Name;  // 08
-    uint64_t pParent;  // 10
-    uint64_t pChildArray;  // 18
-    uint32_t uiChildCount;  // 20
-};
 
 struct Object {
     uint64_t unk00;  // 00

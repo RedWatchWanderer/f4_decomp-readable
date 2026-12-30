@@ -3,6 +3,9 @@
 #include <math.h>
 #include "shared/BSAudioManager.h"
 #include "types/BSGameSound.h"
+#include "types/BSAudioDataSrcBase.h"
+#include "shared/BSISoundCategory.h"
+#include "shared/BSIAudioEffectChain.h"
 
 // @f4 0x141aeecc0
 namespace ns_BSGameSound_CalcEffectiveDistance {
@@ -27,10 +30,7 @@ const NiPoint3* BSAudioManager_GetListenerPosition(BSAudioManager* apManager);  
 const NiPoint3* BSAudioManager_GetListenerFront(BSAudioManager* apManager);   // BSAudioManager::GetListenerFront (second listener vector)
 
 class BSSoundMessage;
-class BSAudioDataSrcBase;
-class BSISoundCategory;
 class BSISoundOutputModel;
-class BSIAudioEffectChain;
 class BSGameSound
 {
 public:

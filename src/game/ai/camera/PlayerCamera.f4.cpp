@@ -2421,10 +2421,6 @@ public:
   void acquireReadAccess() throw();
   void releaseReadAccess() throw();
 };
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdTag> {
-  hknpBodyId() {}
-  explicit hknpBodyId(int v) : hkHandle(v) {}
-};
 struct hknpBodyCinfo;
 struct hknpMotionId;
 struct hknpMotionCinfo;

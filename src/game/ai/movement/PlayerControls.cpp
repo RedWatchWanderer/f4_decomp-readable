@@ -44,6 +44,8 @@
 #include "types/BGSEquipSlot.h"
 #include "types/EquippedItemData.h"
 #include "types/EquippedItem.h"
+#include "BSFixedString.h"
+#include "shared/BGSDefaultObjectManager.h"
 
 // @f4 0x140f421e0
 namespace ns_PlayerControls_lambda_3917b636_operator_call {
@@ -658,11 +660,6 @@ public:
     ~BSFixedString() throw();
 };
 
-class BGSDefaultObjectManager {
-public:
-    char header[0x20];
-    BGSAction* objects[1];
-};
 
 
 class ActionInput {
@@ -1713,7 +1710,6 @@ namespace ns_PlayerControls_lambda_165fdcca_helper_func_cdecl {
 extern "C" void* pPlayer_2;
 extern "C" bool Actor_IsAttacking(void* self, uint32_t value);
 
-class TESForm;
 struct EquippedWeapon {
     TESForm* Item_pObject;
     uint8_t unk08[0x10];
@@ -4347,10 +4343,6 @@ struct HeldStateHandler
     uint8_t pad00[0x28];
 };
 
-struct BSFixedString
-{
-    uint8_t pad00[8];
-};
 
 enum POWER_ATTACK_STATE : uint32_t
 {
@@ -5689,7 +5681,6 @@ void PlayerInputHandler::SetInQuickContainer(bool value)
 }   // namespace ns_PlayerInputHandler_SetInQuickContainer
 
 // @f4 0x140f4c5c0
-namespace ns_BSInputEventUser_SetInputEventHandlingEnabled {
 struct BSInputEventUser
 {
     int unk00;
@@ -5701,7 +5692,6 @@ void BSInputEventUser::SetInputEventHandlingEnabled(bool value)
 {
     InputEventHandlingEnabled = value;
 }
-}   // namespace ns_BSInputEventUser_SetInputEventHandlingEnabled
 
 // @f4 0x140f4c5d0
 // src: reasoned - copy int from arg2 into 0xa5c

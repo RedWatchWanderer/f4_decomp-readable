@@ -23,6 +23,11 @@
 #include "fields/PlayerCharacter.h"
 #include "types/IDLE_REPLAY_DELAY.h"
 #include "types/ScrapHeap.h"
+#include "types/ExtraDismemberedLimbs.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "types/bhkCharacterControllerCinfo.h"
+#include "types/bhkWorld.h"
+#include "types/bhkCharacterStateChangeEvent.h"
 
 // @f4 0x140deabc0
 namespace ns_BSTScatterTableBase_GetAtImpl_BSTFreeListElem {
@@ -905,7 +910,6 @@ Handle FleePackage::FleePackage_GetRefFleeTo()
 }   // namespace ns_FleePackage_GetRefFleeTo
 
 // @f4 0x140deb760
-namespace ns_Crime_GetReportedflag {
 struct Crime {
     uint64_t unk00;
     uint64_t unk08;
@@ -916,7 +920,6 @@ struct Crime {
 unsigned int Crime::GetReportedflag() {
     return breported;
 }
-}   // namespace ns_Crime_GetReportedflag
 
 // @f4 0x140deb770
 namespace ns_Actor_GetResetAI {
@@ -1489,7 +1492,6 @@ uint32_t bhkCharacterController_GetUseCharRB()
 }
 
 // @f4 0x140deb880
-namespace ns_DialogueResponse_GetUseEmotion {
 struct DialogueResponse {
     uint64_t cText;
     uint64_t pAnimFaceArchType;
@@ -1505,7 +1507,6 @@ struct DialogueResponse {
 unsigned int DialogueResponse::GetUseEmotion() {
     return bUseEmotion;
 }
-}   // namespace ns_DialogueResponse_GetUseEmotion
 
 // @f4 0x140deb890
 namespace ns_Actor_GetUsesAttackPercents {
@@ -2104,42 +2105,10 @@ bool Actor_MagicTargetIsActor(const Actor*)
 }   // namespace ns_Actor_MagicTargetIsActor
 
 // @f4 0x140dec040
-namespace ns_bhkCharacterControllerCinfo_MarkFlag {
-struct bhkCharacterControllerCinfo
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int iColFilter;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int fAcrobatics;
-    int fGravity;
-    int eStartState;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int fStepHeight;
-    int fScale;
-    int eShapeType;
-    int iPriority;
-    int fCenter;
-    int fHeight;
-    int fRadius;
-    int fDestRadius;
-    int fActorHeight;
-    int uiFlags;
-    void MarkFlag(unsigned int value);
-};
 void bhkCharacterControllerCinfo::MarkFlag(unsigned int value)
 {
     uiFlags |= value;
 }
-}   // namespace ns_bhkCharacterControllerCinfo_MarkFlag
 
 // @f4 0x140dec050
 namespace ns_FleePackage_ModFleeTimer {
@@ -5190,7 +5159,6 @@ unsigned int CreatureSounds::QStopLoopWhenUnconscious() {
 }   // namespace ns_CreatureSounds_QStopLoopWhenUnconscious
 
 // @f4 0x140df02f0
-namespace ns_TESTopicInfo_QSubtitlePriority {
 struct TESTopicInfo {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -5208,7 +5176,6 @@ struct TESTopicInfo {
 unsigned int TESTopicInfo::QSubtitlePriority() {
     return ucSubtitlePriority;
 }
-}   // namespace ns_TESTopicInfo_QSubtitlePriority
 
 // @f4 0x140df0300
 namespace ns_DialogueItem_QSubtitleShown {
@@ -5479,18 +5446,10 @@ float BGSBodyPart_QTessellationFactor(const void* self)
 }
 
 // @f4 0x140df03e0
-namespace ns_bhkCharacterStateChangeEvent_QTo {
-struct bhkCharacterStateChangeEvent
-{
-    int eFromState;
-    int eToState;
-    int QTo() const;
-};
 int bhkCharacterStateChangeEvent::QTo() const
 {
     return eToState;
 }
-}   // namespace ns_bhkCharacterStateChangeEvent_QTo
 
 // @f4 0x140df03f0
 namespace ns_CalcEquippedWeightFunctor_QTotal {
@@ -5666,7 +5625,6 @@ bool FlagMaskObject::TESForm_QUsedAsMovingPlatform() const
 }
 
 // @f4 0x140df04a0
-namespace ns_TESRace_QUsesLargeActorPathing {
 struct TESRace {
     char m_pad_0x0[0x1d8];
     unsigned Data_uiFlags2;
@@ -5674,7 +5632,6 @@ struct TESRace {
 };
 
 unsigned TESRace::QUsesLargeActorPathing() { return (Data_uiFlags2 >> 11) & 1; }
-}   // namespace ns_TESRace_QUsesLargeActorPathing
 
 // @f4 0x140df04b0
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSTFreeListElem {
@@ -8563,24 +8520,10 @@ void SetDwordBitAt2D0Mask10000(uint32_t* fields, bool enabled) {
 }
 
 // @f4 0x140df32f0
-namespace ns_ExtraDismemberedLimbs_SetEaten {
-struct ExtraDismemberedLimbs
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    unsigned char bEaten;
-    void SetEaten(bool value);
-};
 void ExtraDismemberedLimbs::SetEaten(bool value)
 {
     bEaten = value;
 }
-}   // namespace ns_ExtraDismemberedLimbs_SetEaten
 
 // @f4 0x140df3300
 namespace ns_BSSimpleScaleController_SetEndScale {
@@ -8917,20 +8860,11 @@ void FleePackage::SetFleeSucceeded(bool v) { bFleeSucceeded = v; }
 }   // namespace ns_FleePackage_SetFleeSucceeded
 
 // @f4 0x140df34e0
-namespace ns_BSPathingActorAttributes_SetFloatHeight {
-// The object whose float at 8 is written.
-struct BSPathingActorAttributes
-{
-    uint64_t unk00;
-    float fFloatHeight;
-    void SetFloatHeight(float value);
-};
 
 void BSPathingActorAttributes::SetFloatHeight(float value)
 {
     fFloatHeight = value;
 }
-}   // namespace ns_BSPathingActorAttributes_SetFloatHeight
 
 // @f4 0x140df34f0
 namespace ns_TESPackage_SetFlyProceduralCrashLand {
@@ -9389,20 +9323,10 @@ void SetDwordBitAt2D0Mask200000(uint32_t* fields, bool enabled) {
 }
 
 // @f4 0x140df3fb0
-namespace ns_bhkCharacterControllerCinfo_SetWorld {
-class bhkWorld;
-struct bhkCharacterControllerCinfo {
-    uint64_t unk00;
-    uint64_t pObject;
-    uint64_t unk10;
-    void* pWorld;
-    void SetWorld(bhkWorld* value);
-};
 
 void bhkCharacterControllerCinfo::SetWorld(bhkWorld* value) {
     pWorld = value;
 }
-}   // namespace ns_bhkCharacterControllerCinfo_SetWorld
 
 // @f4 0x140df3fc0
 namespace ns_FindTriangleForLocationFilterCheckDeltaZ_Setup {

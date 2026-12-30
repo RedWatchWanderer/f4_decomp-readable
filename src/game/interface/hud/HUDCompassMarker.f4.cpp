@@ -8,6 +8,7 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "types/HUDComponentBase.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 // @f4 0x140a21620
 namespace ns_HUDCompassMarker_ctor {
@@ -137,7 +138,6 @@ public:
     uint8_t pad40[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 enum BSEventNotifyControl {
     kContinue = 0,
 };

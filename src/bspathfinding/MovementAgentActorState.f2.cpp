@@ -14,7 +14,6 @@
 namespace ns_MovementAgentActorState_CanIgnoreFaceTarget {
 extern float real_40490fdb,real_c0490fdb,real_40c90fdb,fBackPedalAngle_uValue_str,DEG_TO_RAD_MovementAgentActorState;
 extern unsigned char IMovementQueryPathFollowing_TypeString;
-class BSPathingFaceTarget { public: char target[28]; void ComputeTargetAngle(const IMovementState&,NiPoint3&) const; bool HasFaceTarget() const; };
 class MovementPlannerAgent { public: virtual ~MovementPlannerAgent(); void* controller; IMovementState* state; void* path; };
 class IMovementQueryState { public: virtual ~IMovementQueryState(); virtual const BSPathingFaceTarget& GetFaceTarget() const=0; virtual bool CanIgnoreFaceTarget() const=0; };
 class PathQuery;

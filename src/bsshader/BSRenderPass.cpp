@@ -160,7 +160,6 @@ void BSRenderPass_dtor(uint8_t* self)
 }   // namespace ns_BSRenderPass_dtor
 
 // @f4 0x14287d430
-namespace ns_BSRenderPass_Set {
 
 struct BSRenderPass
 {
@@ -191,7 +190,6 @@ void BSRenderPass::Set(uint64_t source, uint64_t value, uint64_t data, uint32_t 
     ucLODMode = 3;
     bFirstPerson = 0;
 }
-}   // namespace ns_BSRenderPass_Set
 
 // @f4 0x14287d480
 namespace ns_BSRenderPass_SetLights {

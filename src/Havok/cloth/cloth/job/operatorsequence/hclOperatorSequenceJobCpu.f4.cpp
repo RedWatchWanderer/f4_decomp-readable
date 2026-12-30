@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hclOperator.h"
+#include "types/hclClothInstance.h"
 
 // @f4 0x141e20360
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -51,7 +52,6 @@ struct hkJob
 };
 
 class hclWorld;
-class hclClothInstance;
 
 // src: PDB 1.10.155 (member layout)
 class hclOperatorExecutionData
@@ -176,13 +176,6 @@ public:
     void* _getNextAvailableBuffer();
 };
 
-// src: PDB 1.10.155 (methods)
-class hclClothInstance
-{
-public:
-    void _preExecuteCloth(hclOperatorExecutionData& data);
-    void _postExecuteCloth(hclOperatorExecutionData& data);
-};
 
 // src: PDB 1.10.155 (method)
 class hclOperatorDispatcher

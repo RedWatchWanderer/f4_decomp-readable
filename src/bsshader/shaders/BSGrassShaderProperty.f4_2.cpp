@@ -3,6 +3,7 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "types/BSRenderPass.h"
+#include "types/BSShaderMaterial.h"
 
 // @f4 0x1428256b0
 // src: PC_PDB_2019 0x1428256b0
@@ -21,7 +22,6 @@ struct MemoryContextScope
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-class BSShaderMaterial;
 
 // src: PC_PDB_2019 (BSFixedString)
 class BSFixedString {

@@ -14,6 +14,9 @@
 #include "types/BSAudioManager.h"
 #include "types/HUDModeType.h"
 #include "types/NiCamera.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "types/VATS.h"
 
 // @f4 0x1412423e0
 namespace ns_BleedoutCameraState_lambda_3917b636_operator_call {
@@ -80,29 +83,7 @@ struct __declspec(align(16)) NiMatrix3 {
   }
 };
 extern const NiMatrix3 NiMatrix3_IDENTITY;
-struct NiRefObject {
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long references;
-};
 class NiAVObject : public NiRefObject {};
-template <class T> struct NiPointer {
-  T *ptr;
-  NiPointer &operator=(T *p) {
-    T *old = ptr;
-    if (old != p) {
-      if (p)
-        _InterlockedIncrement(&p->references);
-      ptr = p;
-      if (old) {
-        unsigned int uiCount = _InterlockedDecrement(&old->references);
-        if (uiCount == 0)
-          old->DeleteThis();
-      }
-    }
-    return *this;
-  }
-};
 
 extern BSAudioManager *BSAudioManager_QInstance() throw();
 extern const char *sDeathCameraEffect_uValue_str;
@@ -126,10 +107,6 @@ const HUDModeType &QVATSPlayback() throw();
 }
 extern void SendHUDMessage_PushHudMode(const HUDModeType &arHUDMode) throw();
 
-class VATS {
-public:
-  void SetMagicTimeSlowdown(float afTimeMult, float afPlayerMult) throw();
-};
 extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
 
 namespace BSRandom {

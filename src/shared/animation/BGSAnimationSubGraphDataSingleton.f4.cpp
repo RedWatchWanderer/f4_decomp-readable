@@ -765,9 +765,6 @@ struct Slot {
     Slot* next;
 };
 
-struct RaceSubGraphData {
-    uint8_t unk00[0x200];
-};
 
 struct BGSAnimationSubGraphDataSingleton {
     uint8_t unk00[0x14];

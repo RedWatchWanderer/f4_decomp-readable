@@ -3635,11 +3635,6 @@ uint32_t InstalledIntersectionTests::AddIntersectionTest(void* const& entry)
 
 // @f4 0x141bdf340
 namespace ns_NiPick_Results_AddNew {
-struct NiAVObject
-{
-    uint8_t pad0[0x8];
-    int m_uiRefCount;
-};
 
 struct Object4
 {

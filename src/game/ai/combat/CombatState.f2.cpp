@@ -1,15 +1,9 @@
 // Functions of game/ai/combat/CombatState in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/BGSWorldLocation.h"
 
 // @f4 0x14108e0e0
 struct Cell;
-struct BGSWorldLocation
-{
-    float Point_x;
-    float Point_y;
-    float Point_z;
-    Cell* pSpace;
-};
 
 struct TimedPoint
 {

@@ -29,6 +29,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSLocationRefType.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 class Actor;
 struct BSActiveGraphIfInactiveEvent;
@@ -294,10 +295,6 @@ public:
 };
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(unsigned int auiSize) const;
-};
 
 template <class K, class V, class E, class A, int iNodeSize, int iFlag> class BSTBTreePolicy : public A
 {

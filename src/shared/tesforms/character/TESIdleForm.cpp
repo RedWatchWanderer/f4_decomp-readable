@@ -16,6 +16,7 @@
 #include "fields/TESIdleForm.h"
 #include "shared/TESCondition.h"
 #include "types/IDLE_DATA.h"
+#include "BSFixedString.h"
 
 // @f4 0x1405a83a0
 namespace ns_TESIdleForm_ctor {
@@ -24,10 +25,6 @@ struct TESCondition
 	char data[0x10];
 };
 
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct Member50
 {

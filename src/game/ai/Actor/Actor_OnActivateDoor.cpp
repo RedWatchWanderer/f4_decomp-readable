@@ -22,6 +22,7 @@
 #include "BSTEventSource.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/ActorMover.h"
+#include "types/BSMovementDataChangedEvent.h"
 
 // src: PC_PDB_2019 0x140db1240 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts and
@@ -37,7 +38,6 @@ namespace ActorValueEvents
 {
     struct ActorValueChangedEvent;
 }
-struct BSMovementDataChangedEvent;
 struct BSTransformDeltaEvent;
 struct BSSubGraphActivationUpdate;
 struct bhkCharacterMoveFinishEvent;

@@ -10,6 +10,7 @@
 #include <new>
 #include "shared/BSIntToType.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 extern "C"
 {
@@ -200,10 +201,6 @@ struct BSTScatterTableEntry : protected TKVStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class TLookup, class TStored, template <class, class> class TKVStorage, class THashPolicy, class TAllocator, unsigned int uiMinSize>
 struct BSTScatterTableTraits

@@ -34,6 +34,12 @@
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BSMovementDataChangedEvent.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshTriHandle.h"
+#include "types/BSNavmeshEdgeHandle.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "BSTEventSource.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -54,7 +60,6 @@ class IMovementSetSprinting;
 class MovementControllerAI;
 class MovementControllerNPC;
 class NiAVObject;
-class BSNavmeshInfo;
 class CombatCoverLocation;
 class CombatCoverSearchData;
 class CombatPath;
@@ -232,41 +237,7 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the constructors, parameter names, members at their offsets, the size, 0x10)
-struct BSNavmeshTriHandle
-{
-    BSNavmeshTriHandle(const BSFastNavmeshTriHandle& aFastTriHandle);
-    BSNavmeshTriHandle(const BSNavmeshTriHandle& aTriHandle) : pNavMeshInfo(aTriHandle.pNavMeshInfo), usTriangle(aTriHandle.usTriangle) {}
-    BSNavmeshTriHandle(BSNavmeshInfo* apInfo, unsigned short ausTriangle) : pNavMeshInfo(apInfo), usTriangle(ausTriangle) {}
-    BSNavmeshTriHandle() : pNavMeshInfo(0), usTriangle(0) {}
-    BSNavmeshTriHandle& operator=(const BSNavmeshTriHandle& aTriHandle)
-    {
-        pNavMeshInfo = aTriHandle.pNavMeshInfo;
-        usTriangle = aTriHandle.usTriangle;
-        return *this;
-    }
 
-    BSNavmeshInfo* pNavMeshInfo;
-    unsigned short usTriangle;
-    uint8_t unknown00a[0x6];
-};
-
-// src: PDB 1.10.155 (base, the constructors, the copy assignment, parameter names, the size, 0x18, gaps named by their offset)
-struct BSNavmeshEdgeHandle : public BSNavmeshTriHandle
-{
-    BSNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle& aFastEdgeHandle);
-    BSNavmeshEdgeHandle(const BSNavmeshEdgeHandle& aNavMeshEdgeHandle) : BSNavmeshTriHandle(aNavMeshEdgeHandle), iEdgeIndex(aNavMeshEdgeHandle.iEdgeIndex) {}
-    BSNavmeshEdgeHandle(BSNavmeshInfo* apInfo, unsigned short ausTriangle, int aiEdgeIndex);
-    BSNavmeshEdgeHandle();
-    BSNavmeshEdgeHandle& operator=(const BSNavmeshEdgeHandle& aNavMeshEdgeHandle)
-    {
-        BSNavmeshTriHandle::operator=(aNavMeshEdgeHandle);
-        iEdgeIndex = aNavMeshEdgeHandle.iEdgeIndex;
-        return *this;
-    }
-
-    int iEdgeIndex;
-};
 
 
 // src: PDB 1.10.155 (the constructors, parameter names, members at their offsets, the size, 0x58)
@@ -441,8 +412,6 @@ struct LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
 struct BSActiveGraphIfInactiveEvent;
-struct BSTransformDeltaEvent;
-struct BSSubGraphActivationUpdate;
 struct bhkCharacterMoveFinishEvent;
 struct bhkNonSupportContactEvent;
 struct bhkCharacterStateChangeEvent;
@@ -462,17 +431,6 @@ namespace PerkValueEvents
     struct PerkEntryUpdatedEvent;
 }
 
-// src: PDB 1.10.155 (members, the size, 0x58)
-template <class TEvent>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pSinksA;
-    BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pPendingRegistersA;
-    BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 // src: PDB 1.10.155 (class with its bases and the distance method with its parameters; its virtual slots 74 to 191
 // by their offset, the Get3D overload pair in descending slot order, and IsDead at its slot; the size, 0x110)

@@ -8,6 +8,7 @@
 #include "types/BGSSaveFormBuffer.h"
 #include "types/AITargetContext.h"
 #include "types/BGSPackageDataNameMap.h"
+#include "types/BGSPackageDataValidationContext.h"
 
 // src: PC_PDB_2019 0x1407207b0 (function name and the parameters)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -15,7 +16,6 @@
 
 class Actor;
 class BGSPackageDataList;
-class BGSPackageDataValidationContext;
 class IAIWorldLocation;
 class PACK_TARG_FILE;
 class PACK_TARG_FILE_ALT;

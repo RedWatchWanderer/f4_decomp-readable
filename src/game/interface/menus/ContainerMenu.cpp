@@ -27,6 +27,7 @@
 #include "types/ExtraDataList.h"
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
+#include "types/InventoryUserUIInterfaceEntry.h"
 
 // @f4 0x1412635a0
 namespace ns_ContainerMenu_lambda_3917b636_operator_call {
@@ -407,20 +408,11 @@ void ContainerMenu::ContainerMenu_RemoveTempItems()
 }   // namespace ns_ContainerMenu_RemoveTempItems
 
 // @f4 0x141265e70
-namespace ns_ContainerMenu_GetIsItemEquipped {
-struct InventoryUserUIInterfaceEntry;
 extern InventoryUserUIInterfaceEntry InventoryUserUIInterface_INVALID_ENTRY;
 extern void* pPlayer_2;
 void* TESObjectREFR_GetHandle(void* source, void* scratch);
 int InventoryUserUIInterfaceEntry_GetEquipState(InventoryUserUIInterfaceEntry* item, void* owner, uint8_t flag);
 
-struct InventoryUserUIInterfaceEntry
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t usStackIndexA_ExtendedBuffer_Core_Buffer;
-    uint64_t unk18;
-};
 
 // src: RTTI
 struct ContainerMenu
@@ -490,7 +482,6 @@ bool ContainerMenu::GetIsItemEquipped(int index, bool fromContainer)
     }
     return false;
 }
-}   // namespace ns_ContainerMenu_GetIsItemEquipped
 
 // @f4 0x141266820
 namespace ns_ContainerMenu_IsPlantedExplosiveWeapon {

@@ -68,6 +68,9 @@
 #include "types/CombatBehaviorContextSearch.h"
 #include "types/CombatBehaviorThread.h"
 #include "types/CombatController.h"
+#include "types/CombatBehaviorController.h"
+#include "types/CombatRayCastPath.h"
+#include "types/CombatPathingGoalPolicyInvestigateLocation.h"
 
 // @f4 0x1411a6ed0
 namespace ns_CombatBehaviorTreeCreateContextNode_scalar_deleting_dtor_CombatBehaviorContextSearch {
@@ -948,13 +951,6 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
-struct CombatRayCastPath {
-    uint8_t searchState[0x70];
-    void* PathNodeArray_pBuffer;
-    uint32_t PathNodeArray_iAllocSize;
-    uint32_t allocatorState;
-    uint32_t PathNodeArray_iSize;
-};
 struct CombatPathBuilder {
     uint8_t builderState[0x80];
 };
@@ -3003,10 +2999,6 @@ namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyInvestiga
 struct Object;
 struct Arg1;
 
-struct CombatPathingGoalPolicyInvestigateLocation
-{
-	char data[0x40];
-};
 
 struct Object
 {
@@ -3616,7 +3608,6 @@ public:
 };
 
 class CombatPathingRequest;
-class BSPathingLOSGridMap;
 class BSPathingLOSMap;
 class CombatPathingGoalPolicySearchWander {
     CombatPathingRequest* pRequest;
@@ -4821,10 +4812,6 @@ struct Cls {
     uint8_t unk30;
 };
 
-struct CombatBehaviorThread {
-    uint8_t unk00[0x148];
-    uint32_t eStatus;
-};
 
 extern "C" void CombatBehaviorTreeConditionalNode_Enter_Actor_ActorState(Cls* self, CombatBehaviorThread* arg)
 {
@@ -5344,11 +5331,6 @@ public:
 
 
 
-// What a behavior thread belongs to.  src: reasoned (the combat controller at +0x68)
-struct CombatBehaviorController {
-    uint8_t pad000[0x68];
-    CombatController* pCombatController;
-};
 
 // One running behavior tree.  src: RTTI
 class CombatBehaviorThread {
@@ -5671,10 +5653,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchInvestigateDoor>::Exit
 
 // @f4 0x1411ae380
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorSearchInvestigateFromCover {
-struct CombatBehaviorController {
-    unsigned char behaviorData[0x68];
-    CombatController* pCombatController;
-};
 
 struct CombatBehaviorThread {
     unsigned char* stack;
@@ -5747,10 +5725,6 @@ void NodeBase_1411ae3e0::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLo
 
 // @f4 0x1411ae410
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchTakeCover_Exit {
-struct CombatBehaviorController {
-    unsigned char behaviorData[0x68];
-    CombatController* pCombatController;
-};
 
 struct CombatBehaviorThread {
     unsigned char* stack;
@@ -10063,10 +10037,6 @@ struct CombatPathingGoalPolicySearch
 	char data[0x50];
 };
 
-struct CombatPathingSearchPolicyStandard
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -13320,10 +13290,6 @@ struct CombatPathingGoalPolicySearch
 	char data[0x50];
 };
 
-struct CombatPathingSearchPolicyStandard
-{
-	char data[0x8];
-};
 
 struct Object
 {

@@ -10,6 +10,7 @@
 #include "types/BaseExtraList.h"
 #include "types/CombatController.h"
 #include "types/CastPowerItem.h"
+#include "types/TESFaction.h"
 
 // @f4 0x140da0660
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -58,7 +59,6 @@ public:
 };
 
 class TESFurniture;
-class TESFaction;
 struct TESNPC {
     uint8_t pad00[0x68];
     uint8_t actorBaseData[0x08];

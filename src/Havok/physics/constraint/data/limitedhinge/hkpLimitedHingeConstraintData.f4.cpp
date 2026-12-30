@@ -15,6 +15,7 @@
 #include "types/hkpAngFrictionConstraintAtom.h"
 #include "types/hkpAngLimitConstraintAtom.h"
 #include "types/hkp2dAngConstraintAtom.h"
+#include "types/hkpConstraintMotor.h"
 
 // @f4 0x14192a700
 #pragma push_macro("HK_FORCE_INLINE")
@@ -191,18 +192,6 @@ public:
     HK_FORCE_INLINE hkpConstraintData() : m_userData(0) {}
     unsigned __int64 m_userData;    // +10
 };
-// The start of every constraint atom: its type.  src: modding community (Havok headers)
-struct hkpConstraintAtom {
-    // The atom types used here.  src: modding community (Havok headers)
-    enum AtomType {
-        TYPE_SET_LOCAL_ROTATIONS = 4,
-        TYPE_2D_ANG = 12,
-        TYPE_ANG_LIMIT = 14
-    };
-    HK_FORCE_INLINE hkpConstraintAtom(AtomType type) : m_type(type) {}
-    hkEnum<AtomType, unsigned short> m_type;
-};
-class hkpConstraintMotor;
 // A hinge with a limited angle range, friction and an optional motor.  src: PC_PDB_2019 0x14192a700 (class, field)
 class hkpLimitedHingeConstraintData : public hkpConstraintData {
 public:
@@ -343,12 +332,6 @@ extern const __m128 g_vectorfConstants_30_m128_f32_0;
 extern const __m128 g_vectorfConstants_31_m128_f32_0;
 
 
-// The constraint atoms used here.  src: modding community (Havok headers); offsets src: reasoned (from the stores)
-// A motor that drives a constraint toward a target.  src: modding community (Buffout 4 PDB)
-class hkpConstraintMotor : public hkReferencedObject {
-public:
-    unsigned char m_type;    // +10
-};
 
 // The byte offset of a member, computed as Havok does.  src: modding community (Havok headers)
 #define HK_OFFSET_OF(CLASS, MEMBER) int(reinterpret_cast<unsigned __int64>(&(reinterpret_cast<CLASS*>(16)->MEMBER)) - 16)

@@ -1625,7 +1625,6 @@ void BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_RemoveFast_uint(void
 }
 
 // @f4 0x1405fcf00
-namespace ns_BSPathingRequest_SetDestination {
 struct BSPathingRequest;
 
 struct BSPathingLocation
@@ -1650,7 +1649,6 @@ void BSPathingRequest::SetDestination()
 	unsigned __int64 v1 = k582;
 	Goal_Location_uiClientData = (unsigned char)u832;
 }
-}   // namespace ns_BSPathingRequest_SetDestination
 
 // @f4 0x1405fcf50
 namespace ns_BSPathingGoal_SetLocation {

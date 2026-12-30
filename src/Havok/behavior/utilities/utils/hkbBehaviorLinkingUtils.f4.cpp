@@ -8,6 +8,7 @@
 #include "types/hkbSymbolIdMap.h"
 #include "types/hkbSymbolLinker.h"
 #include "types/hkClass.h"
+#include "types/hkbBehaviorGraphStringData.h"
 
 // @f4 0x1418b1e20
 namespace ns_hkbBehaviorLinkingUtils_allocateBehaviorDataAndStringData {
@@ -88,7 +89,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(hkMemoryAllocator* allocator, void* array, int32_t elementSize);
 
 
-class hkbBehaviorGraphStringData;
 struct hkbBehaviorGraphData {
     uint8_t unk00[0x68];
     hkbBehaviorGraphStringData* bodies;

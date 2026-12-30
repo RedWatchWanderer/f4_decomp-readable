@@ -15,6 +15,7 @@
 #include "Actor.h"
 #include "TESForm.h"
 #include "types/TESConditionItem.h"
+#include "types/NiNode.h"
 
 // @f4 0x140c4e230
 namespace ns_ActiveEffectFactory_CheckTargetLevelMagnitude {
@@ -121,7 +122,6 @@ namespace ns_ActiveEffect_ctor {
 class ActiveEffect;
 class ActorValueInfo;
 class EffectSetting;
-class NiNode;
 class ReferenceEffect;
 class TESConditionItem;
 class TESFile;

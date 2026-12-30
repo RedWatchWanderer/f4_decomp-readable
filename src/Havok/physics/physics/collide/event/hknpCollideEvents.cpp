@@ -974,7 +974,6 @@ void hknpManifoldProcessedEvent::printCommand(hknpWorld* world, hkOstream& out) 
 }
 
 // @f4 0x141739e80
-namespace ns_hknpTriggerEvent_printCommand {
 class hknpWorld;
 extern char str_empty_14[];
 extern char str_TriggerEvent_bodyIds[];
@@ -1007,4 +1006,3 @@ void hknpTriggerEvent::printCommand(hknpWorld* unused, void* stream)
     else
         hkOstream_operator_shl_char_2(stream, str_Status_Exited);
 }
-}   // namespace ns_hknpTriggerEvent_printCommand

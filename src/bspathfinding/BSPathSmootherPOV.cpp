@@ -33,6 +33,10 @@
 #include "types/BSPathSmootherPOVNode.h"
 #include "types/BSPathSmootherPOV.h"
 #include "types/BSFastNavmeshEdgeLocation.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/IPathSmootherRayCast.h"
+#include "types/ISmoothingRayValidator.h"
 
 // @f4 0x1424cc740
 namespace ns_BSPathSmootherPOVSearch_ctor {
@@ -542,19 +546,11 @@ struct AngleSinCosArc {
     ANGLE_DIRECTION Dir;
 };
 
-class BSNavmesh;
 
 
-struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-    NiPoint3 Location;
-};
 
 
-struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
-    NiPoint3 Location;
-};
 
-struct BSPathSmootherPOV;
 
 struct BSPathSmootherPOVNode {
     const BSPathSmootherPOV& uiUnknown00;  // meaning unknown
@@ -655,8 +651,6 @@ public:
     virtual ~AStarSearch();
 };
 
-struct IPathSmootherRayCast;
-struct ISmoothingRayValidator;
 
 class BSPathSmootherPOVSearch : public AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12> {
     void CreatePathingNodes(const BSScrapArray<BSPathSmootherPOVNode>& arNodes,
@@ -2341,13 +2335,6 @@ namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_ctor {
 // src: PC_PDB_2019 0x1424d3030 (function name)
 // src: PDB 1.10.155 (class, base, member, method and parameter names, layouts)
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types and its default constructor)
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-};
 
 // src: PDB 1.10.155 (members, Initialize with the body of the game's own copy 0x14000e110); the buffer union is not
 // used here
@@ -2401,11 +2388,6 @@ class AStarSearchBase : public BSIntrusiveRefCounted
 {
 };
 
-// src: PDB 1.10.155 (Allocate and its parameter)
-struct BSTObjectArenaHeapAlloc
-{
-    void* Allocate(unsigned int auiSize) const;
-};
 
 // src: PDB 1.10.155 (base, members, the page type, the constructor with the body of the game's own copy 0x1424d3880)
 template <class T, class PageAllocator, unsigned int PageItems>

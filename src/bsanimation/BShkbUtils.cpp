@@ -63,6 +63,9 @@
 #include "types/hkbAnimationBindingSet.h"
 #include "types/LoadedBehavior.h"
 #include "types/BSBoneLODSetting.h"
+#include "types/BSBoneLODTuple.h"
+#include "hkbContext.h"
+#include "shared/hkPseudoRandomGenerator.h"
 
 // @f4 0x141702da0
 namespace ns_BShkbUtils_LoadBehaviorProject {
@@ -675,7 +678,6 @@ void* BShkbUtils_LinkBehaviorReferences(void* a, void* b)
 // @f4 0x141703c00
 namespace ns_BShkbUtils_CloneRootGraph {
 struct hkbBehaviorGraph;
-struct hkPseudoRandomGenerator;
 
 struct hkbBehaviorGraph
 {
@@ -685,11 +687,6 @@ struct hkbBehaviorGraph
 	hkPseudoRandomGenerator* m_pseudoRandomGenerator;
 };
 
-struct hkPseudoRandomGenerator
-{
-	unsigned int m_seed;
-	unsigned int m_current;
-};
 
 extern unsigned char bRandomizeGraphSeedS_uValue_str;
 hkbBehaviorGraph* hkbBehaviorGraph_cloneShallow(unsigned __int64, unsigned int);
@@ -3685,7 +3682,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 };
 
 // src: PC_PDB_2019 0x141635740 and 0x1416351a0 (traverser member types)
-struct BSTObjectArenaScrapAlloc;
 
 template <class T>
 class BSTScrapSet
@@ -5871,11 +5867,6 @@ struct Trailer
 };
 
 class hkbBehaviorGraph;
-struct hkbContext
-{
-    uint8_t unk00[0x10];
-    hkbBehaviorGraph* m_behavior;
-};
 
 struct CapView
 {
@@ -7025,9 +7016,6 @@ extern "C" void BSTScatterTableKernel_ConstructEntry_BSFixedString_int(LocalBSFi
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTScatterTableScrapAllocator {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* pData;
-};
 
 struct BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTScatterTableScrapAllocator_Struct {
     BSFixedString str0;
@@ -7557,10 +7545,6 @@ uint32_t BSTArray_QAllocSize_BSResource(const Object* object)
 
 // @f4 0x14170e3f0
 namespace ns_BSBoneLODExtraData_QBoneLOD {
-struct BSBoneLODTuple
-{
-    uint8_t unk00[0x10];
-};
 
 struct BSBoneLODExtraData
 {

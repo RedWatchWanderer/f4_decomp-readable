@@ -21,6 +21,8 @@
 #include "types/hkbRagdollInterface.h"
 #include "types/hkQsTransformf.h"
 #include "types/hkbPhysicsInterface.h"
+#include "types/hknpRagdollData.h"
+#include "types/hkbnpSerializedRagdollInterface.h"
 
 // @f4 0x141734a60
 namespace ns_hkbnpSerializedRagdollInterfaceClass_ctor {
@@ -46,7 +48,6 @@ void* hkbnpSerializedRagdollInterface_getClassType()
 namespace ns_hkbnpSerializedRagdollInterface_ctor {
 struct hkbnpSerializedRagdollInterface;
 
-class hknpRagdollData;
 struct hkbnpSerializedRagdollInterface
 {
     void* m0; // +0x0
@@ -193,21 +194,12 @@ void hkBaseObject::__vtable_slot_15__()
 }   // namespace ns_hkbnpSerializedRagdollInterface_removeFromWorld
 
 // @f4 0x141734cc0
-namespace ns_hkbnpSerializedRagdollInterface_setRigidBodyDisabled {
 
 
-class hknpRagdollData;
-class hkbnpSerializedRagdollInterface : public hkbRagdollInterface {
-public:
-    // src: PC_PDB_2019 0x141734cc0
-    virtual void setRigidBodyDisabled(hkReferencedObject* object, bool disabled);
-    hknpRagdollData* pRagdollData;
-};
 
 void hkbnpSerializedRagdollInterface::setRigidBodyDisabled(hkReferencedObject*, bool)
 {
 }
-}   // namespace ns_hkbnpSerializedRagdollInterface_setRigidBodyDisabled
 
 // @f4 0x141734cd0
 // src: PC_PDB_2019 0x141734cd0

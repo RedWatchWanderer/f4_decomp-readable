@@ -21,6 +21,9 @@
 #include "BSPointerHandle.h"
 #include "Setting.h"
 #include "types/BGSQuestObjective.h"
+#include "types/EaseOutInterpolator.h"
+#include "types/StolenItemValueStruct.h"
+#include "types/BGSInstancedQuestObjective.h"
 
 // @f4 0x140eee710
 namespace ns_BSTEventSource_DaysJailed_Event_RegisterSink {
@@ -5889,11 +5892,6 @@ void BSTScatterTableBase_SetAtImpl_TESFaction_FriendshipFactionsStruct_BSTScatte
 namespace ns_BSTScatterTableBase_SetAtImpl_TESFaction_StolenItemValueStruct_BSTScatterTableHeapAllocator {
 struct TableKey;
 
-struct StolenItemValueStruct
-{
-    uint32_t iStolenItemValueNoCrime;
-    uint32_t iStolenItemValueCrime;
-};
 
 
 struct PointerTable
@@ -6085,19 +6083,10 @@ void PlayerCharacter_SetIdleChatter(void *object, bool value) {
 }   // namespace ns_PlayerCharacter_SetIdleChatter
 
 // @f4 0x140ef5540
-namespace ns_BGSInstancedQuestObjective_SetInstanceID {
-struct BGSInstancedQuestObjective
-{
-    int unk00;
-    int unk04;
-    int uiInstanceID;
-    void SetInstanceID(unsigned int value);
-};
 void BGSInstancedQuestObjective::SetInstanceID(unsigned int value)
 {
     uiInstanceID = value;
 }
-}   // namespace ns_BGSInstancedQuestObjective_SetInstanceID
 
 // @f4 0x140ef5550
 namespace ns_PlayerCharacter_SetLastRiddenMount {
@@ -6676,9 +6665,6 @@ namespace ns_BSTInterpolator_StartInterpolation_PlayerCharacter {
 extern uint64_t appTimer_uiLastTime;
 
 
-struct EaseOutInterpolator
-{
-};
 
 struct GetCurrentPositionFunctor
 {

@@ -8,6 +8,7 @@
 #include "types/hkBlockStreamAllocator.h"
 #include "types/hkPrimaryCommandDispatcher.h"
 #include "types/hkSecondaryCommandDispatcher.h"
+#include "types/hknpActionManager.h"
 
 template <class PTYPE, class ITYPE = unsigned int, ITYPE MASK = 3>
 class hkPtrAndInt
@@ -123,7 +124,6 @@ class hknpInternalCommandProcessor;
 class hknpPostCollideTask;
 class hknpPostSolveTask;
 class hknpSimulationContext;
-class hknpActionManager;
 
 class hknpBody
 {

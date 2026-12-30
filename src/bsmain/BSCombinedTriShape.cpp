@@ -26,6 +26,7 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "types/BSTriShape.h"
+#include "BSFixedString.h"
 
 // @f4 0x141cff910
 namespace ns_BSCombinedTriShape_TextureArrayDescription_Initialize {
@@ -416,10 +417,6 @@ CombinedTriShape* CombinedTriShape::Ctor() {
 
 // @f4 0x141d004f0
 namespace ns_BSCombinedTriShape_SetTextureFileName {
-struct BSFixedString
-{
-    void* pData;
-};
 
 struct Bucket
 {

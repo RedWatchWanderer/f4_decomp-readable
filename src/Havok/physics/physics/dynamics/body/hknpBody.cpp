@@ -18,6 +18,8 @@
 #include "types/hkBlockStreamAllocator.h"
 #include "types/hkGeometry.h"
 #include "types/hkRefCountedProperties.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
+#include "types/hknpBodyQualityIdBaseDiscriminant.h"
 
 // @f4 0x1414dab00
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -199,7 +201,6 @@ namespace ns_hknpBody_setBodyToMotionTranslation {
 
 class hkRefCountedProperties;
 struct hknpBodyQualityIdBaseDiscriminant;
-struct hknpMaterialIdBaseDiscriminant;
 struct hknpMotionIdBaseDiscriminant;
 // havok/source/common/base/types/properties/hkrefcountedproperties.h:19  (size 0x10)
 class hkRefCountedProperties
@@ -210,10 +211,6 @@ public:
 };
 // havok/source/physics/physics/dynamics/motion/hknpmotionid.h:17  (size 0x1)
 struct hknpMotionIdBaseDiscriminant
-{
-};
-// havok/source/physics/physics/dynamics/material/hknpmaterialid.h:17  (size 0x1)
-struct hknpMaterialIdBaseDiscriminant
 {
 };
 // havok/source/physics/physics/dynamics/body/hknpbodyqualityid.h:17  (size 0x1)
@@ -258,8 +255,6 @@ namespace hkcdGsk {
 }
 struct hknpAabbQuery;
 class hknpBody;
-struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyQualityIdBaseDiscriminant;
 class hknpCollisionQueryCollector;
 struct hknpMaterialIdBaseDiscriminant;
 struct hknpMotionIdBaseDiscriminant;
@@ -315,16 +310,10 @@ template<class T0> class hkBlockStream : public hkBlockStreamBase::Stream
 public:
 	class Writer;
 };
-struct hknpBodyIdBaseDiscriminant
-{
-};
 struct hknpMotionIdBaseDiscriminant
 {
 };
 struct hknpMaterialIdBaseDiscriminant
-{
-};
-struct hknpBodyQualityIdBaseDiscriminant
 {
 };
 struct hknpMotionPropertiesIdBaseDiscriminant

@@ -19,6 +19,9 @@
 #include "TESForm.h"
 #include "BSTSingletonImplicit.h"
 #include "types/IMenu.h"
+#include "types/BSInputDeviceManager.h"
+#include "types/StartMenuBase.h"
+#include "shared/Form.h"
 
 // @f4 0x140b7e5c0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -904,7 +907,6 @@ public:
 };
 } }
 
-class BSInputDeviceManager;
 extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 bool BSInputDeviceManager_IsGamepadConnected(BSInputDeviceManager* mgr);
 
@@ -934,7 +936,6 @@ public:
 };
 
 
-class StartMenuBase { public: char pad[552]; };
 
 class PauseMenu : public StartMenuBase {
 protected:
@@ -962,9 +963,7 @@ void PauseMenu::GetHelpTitle(uint32_t auiIndex, Scaleform::GFx::Value* apReturnV
 }   // namespace ns_PauseMenu_GetHelpTitle
 
 // @f4 0x140b803f0
-namespace ns_PauseMenu_GetHelpText {
 struct Movie;
-struct Form;
 struct ListForm;
 
 struct DefaultObjects
@@ -1009,7 +1008,6 @@ void PauseMenu::GetHelpText(unsigned int auiIndex, void* apReturnVal)
         }
     }
 }
-}   // namespace ns_PauseMenu_GetHelpText
 
 // @f4 0x140b804a0
 namespace ns_SetToSurvivalConfirm {

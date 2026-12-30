@@ -16,6 +16,9 @@
 #include "NiPoint3.h"
 #include "shared/NiColorA.h"
 #include "types/NiParticleInfo.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x141c66140
 namespace ns_NiMeshPSysData_CreateClone {
@@ -594,9 +597,6 @@ bool NiMeshPSysData_IsEqual(const MeshParticleData* data, const MeshParticleData
 namespace ns_NiMeshPSysData_ResolveAddedParticles {
 
 // src: reasoned layout. The node holding the particle meshes (its child array storage at +0x128, NiNode's).
-class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 struct NiNode {
     void* unk000;
     void* unk008;

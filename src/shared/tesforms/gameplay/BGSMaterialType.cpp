@@ -1744,7 +1744,6 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int_BGSMaterialType_QKey(void* se
 void* BSTScatterTableEntry_QKey_uint_BGSMaterialType(void* self) { return self; }
 
 // @f4 0x1404b4350
-namespace ns_BGSMaterialType_QMaterialColor {
 struct BGSMaterialType {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -1767,7 +1766,6 @@ struct BGSMaterialType {
 void* BGSMaterialType::QMaterialColor() {
     return &unk6C;
 }
-}   // namespace ns_BGSMaterialType_QMaterialColor
 
 // @f4 0x1404b4360
 // src: reasoned name

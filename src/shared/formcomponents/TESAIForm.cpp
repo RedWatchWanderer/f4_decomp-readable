@@ -904,7 +904,6 @@ void TESAIForm::MovePackage()
 }   // namespace ns_TESAIForm_MovePackage
 
 // @f4 0x14014cf60
-namespace ns_TESAIForm_InsertPackageAt {
 struct TESAIForm;
 
 struct TESAIForm
@@ -920,7 +919,6 @@ void TESAIForm::InsertPackageAt()
 {
     PackageList_InsertPackageAt(&m18);
 }
-}   // namespace ns_TESAIForm_InsertPackageAt
 
 // @f4 0x14014cf70
 namespace ns_TESAIForm_DeletePackage {

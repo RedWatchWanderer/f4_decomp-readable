@@ -570,7 +570,6 @@ void* ScalarDeletingDestructor(BSTaskletManagerCallback* object, unsigned int fl
 }   // namespace ns_BSTaskletManagerCallback_scalar_deleting_dtor
 
 // @f4 0x141b6cc70
-namespace ns_BSCountedSemaphore_Signal {
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* semaphore, long count, long* previous);
 
 struct BSCountedSemaphore {
@@ -586,4 +585,3 @@ void BSCountedSemaphore::Signal()
         _InterlockedIncrement(&count);
     }
 }
-}   // namespace ns_BSCountedSemaphore_Signal

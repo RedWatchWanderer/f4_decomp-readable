@@ -23,17 +23,12 @@
 #include "types/NiNode.h"
 #include "types/NiCollisionObject.h"
 #include "types/IRendererResourceManager.h"
+#include "types/BSMultiStreamInstanceTriShape.h"
 
 // @f4 0x141cc2f80
 namespace ns_BSMultiStreamInstanceTriShape_CopyMembers {
 extern "C" void BSTriShape_CopyMembers(void* self, void* other);
 
-struct BSMultiStreamInstanceTriShape {
-    uint8_t unk00[0x188];
-    uint32_t uiNumTrianglesPerInstance;
-    uint32_t uiMaxInstancesPerGroup;
-    uint32_t fMaxFar;
-};
 
 extern "C" void BSMultiStreamInstanceTriShape_CopyMembers(BSMultiStreamInstanceTriShape* self, BSMultiStreamInstanceTriShape* other)
 {

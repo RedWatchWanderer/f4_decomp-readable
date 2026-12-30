@@ -13,6 +13,7 @@
 #include "shared/BSPathingStreamRead.h"
 #include "shared/BSPathingRequest.h"
 #include "types/BSPathingStreamWrite.h"
+#include "types/BSPathingSolution.h"
 
 // @f4 0x14078ef20
 namespace ns_PathingRequestClosestGoal_ctor {
@@ -1247,54 +1248,6 @@ void BSPathingLocationArray::ConstructDefaultItems(uint32_t start, uint32_t coun
 
 // @f4 0x140790760
 namespace ns_BSTArray_BSPathingSolution_BSScrapArrayAllocator_ConstructDefaultItems {
-// One element of the array (0xB0 bytes). Its constructor clears a word at the start, stores
-// 0x80000000 at +0x08, builds two empty sub-arrays and ends with a -1 float and a zero word.
-struct BSPathingSolution {
-    uint32_t uiRefCount;    // +0x00
-    uint32_t unk04;    // +0x04
-    uint32_t unk08;    // +0x08
-    uint32_t unk0C;    // +0x0C
-    uint32_t unk10;    // +0x10
-    uint32_t unk14;    // +0x14
-    uint32_t unk18;    // +0x18
-    uint32_t unk1C;    // +0x1C
-    uint32_t unk20;    // +0x20
-    uint32_t unk24;    // +0x24
-    uint32_t unk28;    // +0x28
-    uint32_t unk2C;    // +0x2C
-    uint32_t unk30;    // +0x30
-    uint32_t unk34;    // +0x34
-    uint32_t unk38;    // +0x38
-    uint32_t unk3C;    // +0x3C
-    uint32_t unk40;    // +0x40
-    uint32_t unk44;    // +0x44
-    uint32_t unk48;    // +0x48
-    uint32_t unk4C;    // +0x4C
-    uint32_t unk50;    // +0x50
-    uint32_t unk54;    // +0x54
-    uint32_t unk58;    // +0x58
-    uint32_t unk5C;    // +0x5C
-    uint32_t unk60;    // +0x60
-    uint32_t unk64;    // +0x64
-    uint32_t unk68;    // +0x68
-    uint32_t unk6C;    // +0x6C
-    uint32_t unk70;    // +0x70
-    uint32_t unk74;    // +0x74
-    uint32_t unk78;    // +0x78
-    uint32_t unk7C;    // +0x7C
-    uint32_t VirtualPathingNodes_iSize;    // +0x80
-    uint32_t unk84;    // +0x84
-    uint32_t iFirstLoadedVirtualNodeIndex;    // +0x88
-    uint32_t iLastLoadedVirtualNodeIndex;    // +0x8C
-    uint32_t unk90;    // +0x90
-    uint32_t unk94;    // +0x94
-    uint32_t CurrentPathingNodes_iAllocSize;    // +0x98
-    uint32_t unk9C;    // +0x9C
-    uint32_t CurrentPathingNodes_iSize;    // +0xA0
-    uint32_t unkA4;    // +0xA4
-    uint32_t fGoalRadius;    // +0xA8
-    uint32_t unkAC;    // +0xAC
-};
 
 // The dynamic array of elements: the heap allocator owns the block, the base holds the count.
 // src: reasoned name (shared BSTArray heap allocator followed by the shared element count)

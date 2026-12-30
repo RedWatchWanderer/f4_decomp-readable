@@ -19,6 +19,7 @@
 #include "types/BGSPrimitiveSphere.h"
 #include "types/NiRTTI.h"
 #include "types/BSMultiBoundSphere.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x1401bbb90
 namespace ns_BGSPrimitive_Copy {
@@ -81,11 +82,6 @@ void BGSPrimitive_Copy(const BGSPrimitive* apThis)
 namespace ns_BGSPrimitive_CreateAbstract {
 // src: PC_PDB_2019 0x1401bbc00
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 
 
@@ -146,7 +142,6 @@ void MemoryManager_UpdateInitState(MemoryManager* apManager, uint32_t* apState);
 extern __declspec(thread) uint32_t etMemContextS;
 
 
-class BSFadeNode;
 class BGSPrimitivePlane;
 
 class BGSPrimitive {
@@ -1078,8 +1073,6 @@ const NiRTTI* BSMultiBoundSphere::GetRTTI() const
 }
 
 // @f4 0x1401bd430
-namespace ns_BSPortal_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSPortal_ms_RTTI;
 
 class BSPortal {
@@ -1092,7 +1085,6 @@ const NiRTTI* BSPortal::GetRTTI() const
 {
     return &BSPortal_ms_RTTI;
 }
-}   // namespace ns_BSPortal_GetRTTI
 
 // @f4 0x1401bd440
 class BGSPrimitive;

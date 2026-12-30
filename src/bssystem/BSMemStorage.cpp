@@ -2534,77 +2534,10 @@ int ZEXPORT inflateEnd(z_streamp strm)
 // @f4 0x141b58700
 namespace ns_inflateGetHeader {
 // zlib 1.2.7 zlib.h / inftrees.h / inflate.h: the stream, the gzip header and the inflate state.
-struct internal_state;
 
-struct z_stream_s {
-    unsigned char* next_in;
-    unsigned avail_in;
-    unsigned long total_in;
-    unsigned char* next_out;
-    unsigned avail_out;
-    unsigned long total_out;
-    char* msg;
-    internal_state* state;
-};
 
-struct gz_header_s {
-    int text;
-    unsigned long time;
-    int xflags;
-    int os;
-    unsigned char* extra;
-    unsigned extra_len;
-    unsigned extra_max;
-    unsigned char* name;
-    unsigned name_max;
-    unsigned char* comment;
-    unsigned comm_max;
-    int hcrc;
-    int done;
-};
 
-struct code {
-    unsigned char op;
-    unsigned char bits;
-    unsigned short val;
-};
 
-struct inflate_state {
-    int mode;
-    int last;
-    int wrap;
-    int havedict;
-    int flags;
-    unsigned dmax;
-    unsigned long check;
-    unsigned long total;
-    gz_header_s* head;
-    unsigned wbits;
-    unsigned wsize;
-    unsigned whave;
-    unsigned wnext;
-    unsigned char* window;
-    unsigned long hold;
-    unsigned bits;
-    unsigned length;
-    unsigned offset;
-    unsigned extra;
-    code const* lencode;
-    code const* distcode;
-    unsigned lenbits;
-    unsigned distbits;
-    unsigned ncode;
-    unsigned nlen;
-    unsigned ndist;
-    unsigned have;
-    code* next;
-    unsigned short lens[320];
-    unsigned short work[288];
-    code codes[1444];
-    int sane;
-    int back;
-    unsigned was;
-};
 
 // src: zlib 1.2.7 inflate.c, inflateGetHeader (only a gzip stream, wrap & 2, takes a header to fill)
 int inflateGetHeader(z_stream_s* strm, gz_header_s* head)
@@ -8060,77 +7993,10 @@ int inflateSyncPoint(z_stream_s* strm)
 // @f4 0x141b58d00
 namespace ns_inflateUndermine {
 // zlib 1.2.7 zlib.h / inftrees.h / inflate.h: the stream, the gzip header and the inflate state.
-struct internal_state;
 
-struct z_stream_s {
-    unsigned char* next_in;
-    unsigned avail_in;
-    unsigned long total_in;
-    unsigned char* next_out;
-    unsigned avail_out;
-    unsigned long total_out;
-    char* msg;
-    internal_state* state;
-};
 
-struct gz_header_s {
-    int text;
-    unsigned long time;
-    int xflags;
-    int os;
-    unsigned char* extra;
-    unsigned extra_len;
-    unsigned extra_max;
-    unsigned char* name;
-    unsigned name_max;
-    unsigned char* comment;
-    unsigned comm_max;
-    int hcrc;
-    int done;
-};
 
-struct code {
-    unsigned char op;
-    unsigned char bits;
-    unsigned short val;
-};
 
-struct inflate_state {
-    int mode;
-    int last;
-    int wrap;
-    int havedict;
-    int flags;
-    unsigned dmax;
-    unsigned long check;
-    unsigned long total;
-    gz_header_s* head;
-    unsigned wbits;
-    unsigned wsize;
-    unsigned whave;
-    unsigned wnext;
-    unsigned char* window;
-    unsigned long hold;
-    unsigned bits;
-    unsigned length;
-    unsigned offset;
-    unsigned extra;
-    code const* lencode;
-    code const* distcode;
-    unsigned lenbits;
-    unsigned distbits;
-    unsigned ncode;
-    unsigned nlen;
-    unsigned ndist;
-    unsigned have;
-    code* next;
-    unsigned short lens[320];
-    unsigned short work[288];
-    code codes[1444];
-    int sane;
-    int back;
-    unsigned was;
-};
 
 // src: zlib 1.2.7 inflate.c, inflateUndermine (built without invalid-distance support: always sane, Z_DATA_ERROR)
 int inflateUndermine(z_stream_s* strm, int subvert)

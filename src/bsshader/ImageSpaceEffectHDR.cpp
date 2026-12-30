@@ -6,6 +6,9 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/ImageSpaceEffectParam.h"
+#include "types/MemoryManager.h"
+#include "types/BSTriShape.h"
+#include "types/ImageSpaceTexture.h"
 
 // @f4 0x1428689f0
 namespace ns_ImageSpaceEffectHDR_ctor {
@@ -77,7 +80,6 @@ extern "C" void ImageSpaceEffectHDR_dtor(ImageSpaceEffectHDR* self)
 
 // @f4 0x142868af0
 namespace ns_ImageSpaceEffectHDR_Setup {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int* state);
@@ -231,10 +233,8 @@ void ImageSpaceEffectHDR_ClearAdaptedLight()
 
 // @f4 0x142869a60
 namespace ns_ImageSpaceEffectHDR_UpdateParams {
-class BSTriShape;
 class ImageSpaceManager;
 struct EffectDesc;
-class ImageSpaceTexture;
 
 // src: CommonLibF4 ImageSpaceEffect interface and array layout.
 template<class T>
@@ -438,14 +438,6 @@ extern "C" void BSGraphics_RenderTargetManager_ReleaseRenderTarget(void* self, i
 extern "C" void BSGraphics_RenderTargetManager_ReleaseDepthStencil(void* self, int value);
 extern "C" char BSGraphics_gRenderTargetManager;
 
-struct ImageSpaceTexture {
-    uint8_t unk00[0x10];
-    int32_t iRenderTarget;
-    int32_t iDepthBuffer;
-    int32_t iStencilBuffer;
-    uint8_t unk1c[0x8];
-    uint8_t AcquiredTarget;
-};
 
 extern "C" void ImageSpaceTexture_ReleaseTarget(ImageSpaceTexture* self)
 {

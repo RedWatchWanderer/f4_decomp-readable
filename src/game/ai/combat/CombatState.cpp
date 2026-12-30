@@ -26,6 +26,7 @@
 #include "types/CombatDialogueManager.h"
 #include "types/CombatUnreachableTarget.h"
 #include "types/DoorTeleportData.h"
+#include "types/UnreachableLocation.h"
 
 // @f4 0x14108c3d0
 namespace ns_CombatState_lambda_3917b636_operator_call {
@@ -189,7 +190,6 @@ extern SettingT<GameSettingCollection> fCombatConfidenceModifierMax;
 
 enum ACTOR_LOS_LOCATION { ACTOR_LOS_LOCATION_NONE = 0 };
 class CombatThreat;
-class UnreachableLocation;
 
 class CombatState {
 public:
@@ -1059,7 +1059,6 @@ private:
 };
 
 class CombatThreat;
-class UnreachableLocation;
 
 
 class AITimeStamp {
@@ -1935,12 +1934,10 @@ float CombatState_GetUnreachableTargetTime(const CombatState* unused1, Actor* un
 
 // @f4 0x14108ec60
 namespace ns_CombatState_SaveGame {
-struct NiPoint3 { float x, y, z; };
 struct Position { NiPoint3 location; unsigned cellId; void* cell; };
 struct TimedPosition { Position position; float time; };
 struct Observation { void* target; Position position; float priority, time; };
 struct Array { BSTArrayHeapAllocator heap; BSTArrayBase base; };
-class CombatController;
 struct CombatState {
     Array UnreachableTargetArray;
     CombatController* pCombatController;

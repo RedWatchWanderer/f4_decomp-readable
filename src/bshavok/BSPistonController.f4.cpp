@@ -8,6 +8,7 @@
 #include "shared/NiTNewInterface.h"
 #include "NiTransform.h"
 #include "types/NiCollisionObject.h"
+#include "types/NiExtraDataContainer.h"
 
 // @f4 0x141dcebb0
 namespace ns_BSPistonController_AttachPiston {
@@ -23,7 +24,6 @@ public:
 };
 
 class NiTimeController;
-class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:

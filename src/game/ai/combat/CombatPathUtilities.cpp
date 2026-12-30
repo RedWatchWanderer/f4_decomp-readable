@@ -88,6 +88,9 @@
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatPathingRequestBuilder.h"
+#include "types/MemoryManager.h"
+#include "types/BSPathingSolution.h"
+#include "types/CombatPathingSolution.h"
 
 // @f4 0x1411f7700
 namespace ns_CombatPathUtilities_lambda_3917b636_operator_call {
@@ -227,12 +230,6 @@ struct CombatFlagsT
     T Flags;
 };
 
-// src: PDB 1.10.155
-struct BGSWorldLocation
-{
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 // src: PDB 1.10.155
 struct CombatPathDestinationLocation
@@ -1827,7 +1824,6 @@ float CombatPathUtilities_CalculateFollowDistance(void* first, void* second, flo
 
 // @f4 0x1411f91a0
 namespace ns_CombatPathUtilities_GetCurrentPath {
-struct MemoryManager;
 
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1873,11 +1869,6 @@ struct Wrapper {
     Inner* inner;
 };
 
-class BSPathingSolution;
-struct CombatPathingSolution {
-    BSPathingSolution* spPath;
-    float fPosition;
-};
 
 struct StoredValue {
     Request* request;
@@ -2680,7 +2671,6 @@ struct ObjectSlot {
 };
 
 // The holder: the current form id, a cached value and a managed slot.  src: reasoned name
-class BSPathingSolution;
 struct CombatPathingGoalPolicyFollow {
     char pad28[0x28];
     uint32_t hTarget;      // +0x28
@@ -4108,7 +4098,6 @@ struct BSTTuple {
     B second;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 protected:
     ScrapHeap* pScrapHeap;

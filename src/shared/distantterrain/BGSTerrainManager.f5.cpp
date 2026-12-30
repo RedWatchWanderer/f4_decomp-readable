@@ -9,6 +9,9 @@
 #include "BSFixedString.h"
 #include "types/ExtraDataList.h"
 #include "types/BGSTerrainUpdateManager.h"
+#include "types/PlayerCamera.h"
+#include "types/UI.h"
+#include "types/NiUpdateData.h"
 
 // @f4 0x1407c1800
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -64,10 +67,7 @@ struct TES {
     void InitDistantTextureBlending();
 };
 
-struct PlayerCamera { bool QCameraEquals(uint32_t id) const; };
 struct PlayerCharacter { uint8_t pad_00[0xb8]; TESObjectCELL* parentCell; };
-struct UI { bool GetMenuOpen(const BSFixedString& name); };
-class NiUpdateData { public: float fTime; struct NiCamera* pCamera; uint32_t Flags, RenderObjects, FadeNodeDepth; };
 struct DbObj { virtual void s0(); virtual void s1(); virtual void fn(); };
 
 class NiAVObject { public:

@@ -21,6 +21,8 @@
 #include "shared/RefCounted.h"
 #include "NiAVObject.h"
 #include "Setting.h"
+#include "NiPoint3.h"
+#include "types/RunAnimationsParams.h"
 
 // @f4 0x140cbc160
 namespace ns_JobListManager_lambda_3917b636_operator_call {
@@ -442,11 +444,6 @@ void JobListManager_Trees()
 
 // @f4 0x140cbd450
 namespace ns_JobListManager_MainRenderAEnd {
-struct NiPoint3 {
-  float x;
-  float y;
-  float z;
-};
 struct ContextData {
   NiPoint3 LookPos;
   NiPoint3 LookDir;
@@ -502,13 +499,6 @@ void JobListManager_AsyncCollisionQuery()
 
 // @f4 0x140cbd4f0
 namespace ns_JobListManager_TESAnimations {
-// The four-field block passed to the two exchange routines.  src: reasoned name
-struct RunAnimationsParams {
-    float fDeltaTime;      // +0x00
-    float fElapsedTime;      // +0x04
-    void* pAnimJobList;     // +0x08
-    void* pPostRenderJobList;     // +0x10
-};
 
 extern "C" float Main_fFrameAnimTime;
 extern "C" float fCellAppTime;

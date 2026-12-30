@@ -28,6 +28,10 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSAIOperationsMeter.h"
 #include "types/BGSLoadedReferenceCollection.h"
+#include "BSPointerHandle.h"
+#include "types/BSPathingGoal.h"
+#include "types/PackageTarget.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1406f3170
 namespace ns_SandBoxTarget_ctor {
@@ -624,10 +628,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -1572,12 +1572,6 @@ public:
   virtual void GetRadius(); virtual void IsMobile();
   virtual bool GetPathingShouldOrientAtEnd() const;
 };
-struct BSPathingGoal {
-  NiPoint3 TargetPoint;
-  float fTargetAngleTolerance;
-  BSPathingLocation Location;
-  float fZDelta, fGoalRadius, fNormalizedSpeedAtGoal;
-};
 class BSPathingRequest {
 public:
   virtual ~BSPathingRequest();
@@ -1627,7 +1621,6 @@ extern bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor *self,
 template<class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
 struct SandBoxTarget;
 struct SandboxFurnitureInfo;
-class PackageTarget;
 extern const float BSPathingRequest_fDefaultActorRadiusC;
 class BGSProcedureSandboxExecState {
 public:
@@ -2975,11 +2968,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 }
 
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    bool SetMarkerReserved(unsigned int auiMarkerIndex, Actor* apActor, bool abReserved, bool abSkipReservationCheck);
-};
 
 extern BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull; // the null reference handle
 

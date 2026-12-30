@@ -19,6 +19,7 @@
 #include "shared/BGSTypedItem.h"
 #include "BSPointerHandle.h"
 #include "types/BGSPrimitive.h"
+#include "types/BGSWorldLocation.h"
 
 // @f4 0x1400089f0
 namespace ns_BGSAIWorldLocationPrimitive_ctor {
@@ -267,13 +268,7 @@ struct Obj {
     Counter counter;
 };
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
-class TESForm;
 struct BGSWorldLocation {
     NiPoint3 Point;
     uint8_t padc[0x4];
@@ -378,7 +373,6 @@ class TESObjectREFR;
 class TESObjectCELL;
 class TESWorldSpace;
 class NiPoint3;
-class BGSWorldLocation;
 
 // Interface prefix through IsValid. The unnamed accessors are identified by
 // their implementations in the two reference-backed location classes.

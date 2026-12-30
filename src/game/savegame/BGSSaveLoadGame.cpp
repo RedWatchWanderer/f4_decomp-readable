@@ -50,6 +50,11 @@
 #include "types/BGSSaveLoadInitialData.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BGSUnloadedFormBuffer.h"
+#include "types/BGSFormChanges.h"
+#include "types/BGSSaveLoadGame.h"
+#include "types/BGSConstructedForms.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x140cdb8f0
 namespace ns_BGSSaveLoadGame_lambda_3917b636_operator_call {
@@ -255,8 +260,6 @@ void BGSSaveLoadGame_Destroy()
 
 // @f4 0x140cdc660
 namespace ns_BGSSaveLoadGame_LoadForm {
-class BGSSaveLoadGame;
-class TESForm;
 extern "C" {
 void BGSLoadGameBuffer_ctor(void* obj);
 void BGSLoadFormData_ctor(void* obj);
@@ -712,10 +715,6 @@ namespace ns_BGSSaveLoadGame_LoadCell {
 struct SaveForm;
 struct LoadContext;
 
-struct BGSConstructedForms
-{
-    std::aligned_storage<0x48, 8>::type formLists;
-};
 
 struct BGSReconstructFormsInAllFilesMap
 {
@@ -2538,8 +2537,6 @@ struct BGSFormChanges {
 };
 
 class TESFile;
-class BGSSaveFormBuffer;
-class BGSLoadFormBuffer;
 template <class Key, class Value, class Table> class BSTHashMap;
 struct BSTDefaultScatterTable;
 
@@ -4564,13 +4561,6 @@ namespace BSContainer
 }
 
 
-class BGSFormChanges
-{
-public:
-    uint32_t iChangeFlags;                                // 0x00
-    uint32_t unk04;                                       // 0x04
-    BGSUnloadedFormBuffer UnloadedFormBuffer;   // 0x08
-};
 
 template <class T1, class T2>
 struct BSTTuple

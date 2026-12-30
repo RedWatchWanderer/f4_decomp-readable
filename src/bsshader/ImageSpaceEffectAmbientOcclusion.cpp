@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "shared/HandleOwner.h"
+#include "types/MemoryManager.h"
 
 // @f4 0x142869ef0
 // Stand-in for ImageSpaceEffect (src: RTTI); its constructor is ImageSpaceEffect_ctor.
@@ -85,7 +86,6 @@ void DestroyImageSpaceEffectAmbientOcclusion(ImageSpaceEffectAmbientOcclusion_Ob
 
 // @f4 0x142869f90
 namespace ns_ImageSpaceEffectAmbientOcclusion_Setup {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int* state);

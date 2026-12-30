@@ -20,6 +20,7 @@
 #include "types/BSPathingDoor.h"
 #include "types/BSNavmesh.h"
 #include "types/BSCompressedNavmeshBounds.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x14074ee50
 namespace ns_NavMeshInfoMap_GetAllNavMeshInfo {
@@ -1242,8 +1243,6 @@ unsigned int AddUnique(BSTArray<T, Allocator>& arArray, const T& arItem)
     return index;
 }
 
-class TESObjectCELL : public TESForm {
-};
 
 class TESWorldSpace : public TESForm {
 };

@@ -32,6 +32,8 @@
 #include "types/BGSStoryManagerBranchNode.h"
 #include "types/BGSStoryManagerNodeBase.h"
 #include "types/BGSStoryManagerEventNode.h"
+#include "types/BGSStoryManagerQuestNode.h"
+#include "types/BGSStoryManagerQuestFinder.h"
 
 // @f4 0x1407ee510
 namespace ns_BGSStoryManager_lambda_3917b636_operator_call {
@@ -129,7 +131,6 @@ void BGSStoryManager_dtor(BGSStoryManager* apThis)
 namespace ns_BGSStoryManager_GetQuestsForEvent {
 
 class BGSStoryManagerBranchNode;
-class BGSStoryManagerQuestNode;
 class TESQuest;
 class PeriodicUpdateTimer;
 class BGSStoryManagerNodeBase;
@@ -467,7 +468,6 @@ uint64_t BGSStoryManager_Revert(uint64_t self)
 // @f4 0x1407ef070
 namespace ns_BGSStoryManager_AddEventNode {
 class BGSRegisteredStoryEvent;
-class BGSStoryManagerQuestFinder;
 class BSLog;
 struct TESConditionItem;
 
@@ -483,15 +483,6 @@ class BGSStoryManagerTreeForm : public TESForm
     unsigned int uiLastVisitorID;
 };
 
-class BGSStoryManagerNodeBase : public BGSStoryManagerTreeForm
-{
-    BGSStoryManagerBranchNode* pParent;
-    BGSStoryManagerNodeBase* pPrevSibling;
-    TESConditionItem* pConditions;
-    unsigned short usFlags;
-    unsigned short usMaxQuests;
-    unsigned int uiNumQuests;
-};
 
 
 class BGSStoryManagerEventNode : public BGSStoryManagerBranchNode
@@ -893,14 +884,12 @@ unsigned __int64 BGSStoryManager::GetNodeForEvent(unsigned __int64 auiArg1)
 }   // namespace ns_BGSStoryManager_GetNodeForEvent
 
 // @f4 0x1407ef300
-namespace ns_BGSStoryManager_ClearData {
 struct SetEntry {
     void* key;
     void* value;
     SetEntry* next;
 };
 
-class BGSStoryManagerBranchNode;
 struct BGSStoryManager {
     uint8_t unk00[0x10];
     void* pRoot;
@@ -938,7 +927,6 @@ void BGSStoryManager::ClearData()
     (&EventBranchMap_uiLastFree)[0] = EventBranchMap_uiSize;
     pRoot = zero;
 }
-}   // namespace ns_BGSStoryManager_ClearData
 
 // @f4 0x1407ef380
 namespace ns_BGSStoryManager_lambda_91f50bad_operator_call {

@@ -2527,10 +2527,6 @@ void TESObjectREFR::ForEachEquippedItem(const FillEquippedDamageTypesFunctor& ar
 // @f4 0x140af61d0
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_446b67ed {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -2589,10 +2585,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 // @f4 0x140af6260
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_0c8daead {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -2651,10 +2643,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 // @f4 0x140af62f0
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_aca54ab5 {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

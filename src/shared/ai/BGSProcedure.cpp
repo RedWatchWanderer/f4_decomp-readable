@@ -26,6 +26,9 @@
 #include "shared/IProcedureTreeExecState.h"
 #include "shared/IPackageData.h"
 #include "BSFixedString.h"
+#include "types/BGSPackageFlagOverrides.h"
+#include "shared/BGSPackageDataList.h"
+#include "types/BGSProcessParams.h"
 
 // @f4 0x1406c0290
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -166,13 +169,6 @@ class TESFile;
 extern "C" void TESFile_GetChunkData_uint(void* self, void* out, uint32_t size);
 extern "C" void TESFile_NextChunk(void* self);
 
-struct BGSPackageFlagOverrides {
-    uint32_t iPackageFlagsOverrideToTrue;
-    uint32_t iPackageFlagsOverrideToFalse;
-    uint16_t iInterruptFlagsOverrideToTrue;
-    uint16_t iInterruptFlagsOverrideToFalse;
-    uint8_t ucPreferredSpeed;
-};
 
 struct Src {
     uint32_t unk00;
@@ -534,10 +530,6 @@ class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public 
 public:
 };
 
-struct BGSPackageDataList
-{
-    IPackageData* GetByUID(uint8_t uid) const;
-};
 
 
 class BGSProcedureBase : public IProcedure
@@ -1615,7 +1607,6 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureDoneParamTypes(void* apAr
 }   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureDoneParamTypes
 
 // @f4 0x1406c1680
-namespace ns_BSTDerivedCreator_BGSProcedureDone_IProcedure_scalar_deleting_dtor {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1645,7 +1636,6 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureDone_ScalarDeletingDestru
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureDone_IProcedure_scalar_deleting_dtor
 
 // @f4 0x1406c16d0
 namespace ns_BGSProcedureDone_scalar_deleting_dtor {
@@ -1886,25 +1876,11 @@ void BGSProcessContext::SetPackageDone(bool value)
 }   // namespace ns_BGSProcessContext_SetPackageDone
 
 // @f4 0x1406c18f0
-namespace ns_BGSProcessParams_SetPackageDone {
-// An object with a byte flag at 0x30.  src: reasoned from the field write
-struct BGSProcessParams
-{
-    uint64_t rProcessingActor;   // 00
-    uint64_t pQuest;   // 08
-    uint64_t PackageData;   // 10
-    uint64_t rActorPackage;   // 18
-    uint64_t rVisitor;   // 20
-    uint64_t unk28;   // 28
-    uint8_t bPackageDone;   // 30
-    void SetPackageDone(bool value);
-};
 
 void BGSProcessParams::SetPackageDone(bool value)
 {
     bPackageDone = value;
 }
-}   // namespace ns_BGSProcessParams_SetPackageDone
 
 // @f4 0x1406c1900
 namespace ns_BSTArray_SetSize_BGSProcedureBase {

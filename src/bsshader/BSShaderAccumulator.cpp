@@ -19,6 +19,13 @@
 #include "types/BSGeometry.h"
 #include "types/BSShaderProperty.h"
 #include "types/NiCamera.h"
+#include "types/BSShaderPropertyLightData.h"
+#include "types/NiAlphaProperty.h"
+#include "types/BSGeometrySegmentData.h"
+#include "types/BSMergeInstancedTriShape.h"
+#include "types/BSFadeNode.h"
+#include "types/SunOcclusionTest.h"
+#include "types/BSRenderPass.h"
 
 // @f4 0x14282cdd0
 namespace ns_BSShaderAccumulator_dtor {
@@ -281,10 +288,7 @@ void BSShaderAccumulator_FinishAccumulating(BSShaderAccumulator* object)
 // @f4 0x14282d000
 namespace ns_BSShaderAccumulator_RegisterObject_Standard {
 class NiRTTI;
-class NiAlphaProperty;
 class BSGeometry;
-class BSGeometrySegmentData;
-class BSMergeInstancedTriShape;
 class BSMultiIndexTriShape;
 class BSRenderPass;
 class BSShaderAccumulator;
@@ -342,18 +346,7 @@ public:
     unsigned int eTextureClampMode;
 };
 
-class BSShaderPropertyLightData {
-public:
-    unsigned int uiLightListFence;
-    unsigned int uiShadowAccumFlags;
-    unsigned int uiLightListChanged;
-};
 
-class BSFadeNode {
-public:
-    unsigned char nodeData[0x140];
-    BSShaderPropertyLightData kLightData;
-};
 
 class BSShaderProperty : public NiRefObject {
 public:
@@ -2073,7 +2066,6 @@ struct BSBatchRenderer
     uint32_t idB;               // 0x330
 };
 
-class NiCamera;
 struct BSShaderAccumulator
 {
     uint8_t pad00[0x10];
@@ -2454,14 +2446,6 @@ extern int BSGraphics_gRenderer;
 
 void BSGraphics_Renderer_DestroyOcclusionQuery(void* manager, void* handle);
 
-struct SunOcclusionTest {
-    void* pOcclusionQuery;
-    uint64_t unk08;
-    uint32_t uiFrameCount;
-    uint8_t bWaiting;
-    uint8_t unk15;
-    uint16_t unk16;
-};
 
 struct BSShaderAccumulator {
     uint8_t unk00[0x68];
@@ -3089,10 +3073,6 @@ struct BSShaderAccumulator {
     uint32_t eRenderMode;
 };
 
-struct BSRenderPass {
-    uint8_t unk00[0x48];
-    uint32_t uiPassEnum;
-};
 
 struct Wrapper {
     BSRenderPass* pass;
@@ -3618,7 +3598,6 @@ BSTriShape* ImageSpaceManager::QPartialScreenTriShape() {
 }   // namespace ns_ImageSpaceManager_QPartialScreenTriShape
 
 // @f4 0x14282fab0
-namespace ns_BSBatchRenderer_RenderGeometryGroup {
 struct BSBatchRenderer {
     char pad00[0x358];
     void* entries[1];  // 358
@@ -3631,7 +3610,6 @@ void BSBatchRenderer::RenderGeometryGroup(int32_t index, bool flag)
 {
     BSBatchRenderer_GeometryGroup_Render(entries[index], flag);
 }
-}   // namespace ns_BSBatchRenderer_RenderGeometryGroup
 
 // @f4 0x14282fad0
 namespace ns_ImageSpaceEffectRefraction_SetActive {
@@ -3668,17 +3646,10 @@ void BSShaderProperty::SetLastAccumTime(unsigned int value) {
 }   // namespace ns_BSShaderProperty_SetLastAccumTime
 
 // @f4 0x14282faf0
-namespace ns_BSShaderPropertyLightData_SetLightListChanged {
-struct BSShaderPropertyLightData {
-    uint64_t unk00;
-    int uiLightListChanged;
-    void SetLightListChanged(unsigned int value);
-};
 
 void BSShaderPropertyLightData::SetLightListChanged(unsigned int value) {
     uiLightListChanged = value;
 }
-}   // namespace ns_BSShaderPropertyLightData_SetLightListChanged
 
 // @f4 0x142b4bbb0
 struct TypeRegistration;

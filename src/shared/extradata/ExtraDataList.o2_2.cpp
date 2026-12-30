@@ -26,6 +26,10 @@
 #include "shared/ListNode.h"
 #include "fields/ExtraMissingRefIDs.h"
 #include "types/BGSKeyword.h"
+#include "types/BGSGodRays.h"
+#include "types/ActorCause.h"
+#include "types/PackageSchedule.h"
+#include "types/BGSMessage.h"
 
 // @f4 0x1400ad5b0
 namespace ns_BSTArrayIterator_operator_mul_RefrInteraction {
@@ -236,7 +240,6 @@ bool KeyCmp::ArrayEqualFunctor_operator_call_ExtraLinkedRefChildren(const Key16*
 
 // @f4 0x1400ad700
 namespace ns_TESForm_DefaultFormIDResolver_BGSGodRays_operator_call {
-class BGSGodRays : public TESForm {};
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: RTTI for TESForm and BGSGodRays; looks up a form and checks the requested type.
@@ -1061,7 +1064,6 @@ BSExtraData* ExtraActivateText_scalar_deleting_dtor(BSExtraData* object, unsigne
 namespace ns_ExtraActorCause_scalar_deleting_dtor {
 struct ExtraActorCause;
 
-class ActorCause;
 struct ExtraActorCause
 {
     void* m0; // +0x0
@@ -7170,7 +7172,6 @@ void* BSSimpleList_GetItem(void* self) { return self; }
 }   // namespace ns_BSSimpleList_GetItem
 
 // @f4 0x1400b3070
-namespace ns_BGSLoadFormData_GetLoadingPackageFromExtraData {
 struct BGSLoadFormData
 {
 	char pad00[0x20];
@@ -7183,7 +7184,6 @@ bool BGSLoadFormData::GetLoadingPackageFromExtraData() const
 {
 	return ucField;
 }
-}   // namespace ns_BGSLoadFormData_GetLoadingPackageFromExtraData
 
 // @f4 0x1400b3080
 namespace ns_BGSSaveLoadGame_GetLoadingSaveData {
@@ -7318,8 +7318,6 @@ int TESPackage::GetPackType() {
 }   // namespace ns_TESPackage_GetPackType
 
 // @f4 0x1400b3180
-namespace ns_TESPackage_GetPackageSchedule {
-class PackageSchedule;
 struct TESPackage {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -7338,7 +7336,6 @@ struct TESPackage {
 void* TESPackage::GetPackageSchedule() {
     return &packSched_PSData_eMonth;
 }
-}   // namespace ns_TESPackage_GetPackageSchedule
 
 // @f4 0x1400b3190
 namespace ns_BSTSmartPointer_GetPtr_BGSWaterUpdateI {
@@ -8019,7 +8016,6 @@ Handle RefrInteraction::RefrInteraction_QActorHandle()
 }   // namespace ns_RefrInteraction_QActorHandle
 
 // @f4 0x1400b3820
-namespace ns_ExtraAliasInstanceArray_QAliasArray {
 struct ExtraAliasInstanceArray {
     uint64_t unk00;
     uint64_t pNext;
@@ -8031,7 +8027,6 @@ struct ExtraAliasInstanceArray {
 void* ExtraAliasInstanceArray::QAliasArray() {
     return &unk18;
 }
-}   // namespace ns_ExtraAliasInstanceArray_QAliasArray
 
 // @f4 0x1400b3830
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_QAllocSize {
@@ -8216,8 +8211,6 @@ void* Cls::BSTSmallArrayHeapAllocator_112_QBuffer_ExtraDataList_2()
 }   // namespace ns_BSTSmallArrayHeapAllocator_112_QBuffer_ExtraDataList_2
 
 // @f4 0x1400b3930
-namespace ns_ExtraTextDisplayData_QCanHaveCustomName {
-class BGSMessage;
 class TESQuest;
 struct ExtraTextDisplayData {
     unsigned char unk00[0x20];
@@ -8230,7 +8223,6 @@ bool ExtraTextDisplayData::QCanHaveCustomName()
 {
     return pDisplayNameText == nullptr && pOwnerQuest == nullptr;
 }
-}   // namespace ns_ExtraTextDisplayData_QCanHaveCustomName
 
 // @f4 0x1400b3950
 namespace ns_ExtraReferenceHandles_QContainerReference {
@@ -9528,7 +9520,6 @@ void ExtraFollower_FollowerInfoArray::BSTArray_ExtraFollower_FollowerInfo_BSTArr
 
 // @f4 0x1400b5240
 namespace ns_BSTArray_RemoveFast_ExtraLinkedRefChildren_LinkedRefChild_BSTSmallArrayHeapAllocator_16_BSTArrayIterator {
-class BGSKeyword;
 class ExtraLinkedRefChildren {
 public:
     struct LinkedRefChild {

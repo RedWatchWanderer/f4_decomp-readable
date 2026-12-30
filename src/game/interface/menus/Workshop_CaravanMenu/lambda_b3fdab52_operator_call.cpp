@@ -17,6 +17,7 @@
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
 #include "types/BGSKeyword.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // src: PC_PDB_2019 0x140c02260 (function name, parameter and locals)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, enumerator, member, method, virtual function and template
@@ -33,7 +34,6 @@ class TESObjectREFR;
 class ActorValueInfo;
 class TBO_InstanceData;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 
 namespace BGSInventoryListEvent
 {

@@ -67,6 +67,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hknpMaterialIdBaseDiscriminant.h"
+#include "types/TESOpenCloseEvent.h"
 
 // @f4 0x140235c90
 namespace ns_BSTScatterTableBase_ConstIterator_ctor_BSTSet {
@@ -7591,7 +7592,6 @@ BSTEventSink<TESDestructionStageChangedEvent>::BSTEventSink_TESDestructionStageC
 
 // @f4 0x14023d770
 namespace ns_BSTEventSink_TESOpenCloseEvent_scalar_deleting_dtor {
-struct TESOpenCloseEvent;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -8617,7 +8617,6 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-struct TESOpenCloseEvent;
 struct TESDestructionStageChangedEvent;
 namespace TESHarvestEvent { struct ItemHarvested; }
 namespace LocationLinked { struct Event; }
@@ -8890,7 +8889,6 @@ struct hknpShapeInstance;
 struct Object2;
 struct Object3;
 
-class hknpShape;
 struct hknpShapeInstance
 {
     uint8_t pad0[0x50];
@@ -9734,7 +9732,6 @@ void PowerUtils_PowerGrid_AddEdge_uint(LinkTable* table, uint32_t first, uint32_
 namespace ns_PowerUtils_PowerGrid_AddEdge_TESObjectREFR {
 struct Arg3;
 struct Arg2;
-struct TESObjectREFR;
 
 struct Arg3
 {
@@ -9748,11 +9745,6 @@ struct Arg2
 	unsigned int u14;
 };
 
-struct TESObjectREFR
-{
-	char pad00[0x14];
-	unsigned int iFormID;
-};
 
 void PowerUtils_PowerGrid_AddEdgeToNode(unsigned __int64, unsigned int, unsigned int, unsigned int);
 

@@ -12,6 +12,7 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 #include "types/hkSecondaryCommandDispatcher.h"
+#include "types/hkCommand.h"
 
 // @f4 0x1417696d0
 namespace ns_hkBlockStreamCommandWriter_ctor {
@@ -43,15 +44,10 @@ hkBlockStreamCommandWriter::hkBlockStreamCommandWriter()
 
 // @f4 0x141769700
 namespace ns_hkBlockStreamCommandWriter_exec {
-struct hkCommand;
 struct hkBlockStreamCommandWriter;
 struct Object3;
 struct Object4;
 
-struct hkCommand
-{
-    unsigned short m_sizePaddedTo16;
-};
 
 struct hkBlockStreamCommandWriter
 {
@@ -111,15 +107,10 @@ void hkBlockStreamCommandWriter_exec(hkBlockStreamCommandWriter* apThis, hkComma
 
 // @f4 0x141769780
 namespace ns_hkBlockStreamCommandWriter_append {
-struct hkCommand;
 struct hkBlockStreamCommandWriter;
 struct Object3;
 struct Object4;
 
-struct hkCommand
-{
-    unsigned short m_sizePaddedTo16;
-};
 
 struct hkBlockStreamCommandWriter
 {

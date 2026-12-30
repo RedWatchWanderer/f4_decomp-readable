@@ -338,7 +338,6 @@ void LockpickingMenu::CreateSweetSpot() {
 }   // namespace ns_LockpickingMenu_CreateSweetSpot
 
 // @f4 0x14129e830
-namespace ns_LockpickingMenu_RotateLock {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
 namespace Scaleform {
@@ -508,4 +507,3 @@ void LockpickingMenu::RotateLock(float afAngleDelta)
         menuObj.Invoke("UpdateLockAngle", 0, &param, 1);
     }
 }
-}   // namespace ns_LockpickingMenu_RotateLock

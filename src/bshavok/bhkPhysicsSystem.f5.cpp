@@ -6,6 +6,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hkLocalFrame.h"
 #include "types/NiCloningProcess.h"
+#include "types/hknpConstraintCinfo.h"
 
 // @f4 0x141d851d0
 
@@ -120,7 +121,6 @@ public:
 
 class hknpMotionCinfo;
 class hknpBodyCinfo;
-class hknpConstraintCinfo;
 
 // src: Havok 2014.1.0 SDK, hknpPhysicsSystemData.h (member layout)
 class hknpPhysicsSystemData : public hkReferencedObject

@@ -9,6 +9,7 @@
 #include "shared/BSTValueEventSink.h"
 #include "shared/ShowingWideSubtitleEvent.h"
 #include "shared/BSTValueRequestEvent.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 // @f4 0x140a033f0
 #pragma push_macro("SF_INLINE")
@@ -198,7 +199,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-struct ApplyColorUpdateEvent;
 
 // A movie object the game holds.  src: PC_PDB_2019 (class name, bases and size)
 class BSGFxObject : public Scaleform::GFx::Value, public UsesBSGFXFunctionHandler {

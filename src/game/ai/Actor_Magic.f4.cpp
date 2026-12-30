@@ -36,6 +36,7 @@
 #include "types/BGSEquipSlot.h"
 #include "types/EquippedItemData.h"
 #include "types/ExtraDataList.h"
+#include "types/BGSAnimationSequencer.h"
 
 // @f4 0x140e10e50
 #pragma push_macro("ENGINE_LOCKS_H")
@@ -2056,7 +2057,6 @@ namespace ns_DrinkPotionSuccessCallback {
 // src: PDB 1.10.155 (class, struct, member, method and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
 class ActorValueInfo;
-class BGSAnimationSequencer;
 class BGSDialogueBranch;
 class BGSInventoryItem;
 class BGSInventoryList;
@@ -3011,10 +3011,6 @@ template void TESObjectREFR::ForEachEquippedItem<UnloadWornItemEnchantsVisitor>(
 // @f4 0x140e18ad0
 namespace ns_TESObjectREFR_ForEachInventoryItem_FindEquippedExtraFunctor {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

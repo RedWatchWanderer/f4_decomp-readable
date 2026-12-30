@@ -14,6 +14,8 @@
 #include "shared/hkbEvent.h"
 #include "hkbContext.h"
 #include "shared/hkbEventBase.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkbStateListener.h"
 
 // @f4 0x14171c540
 namespace ns_BSiStateTaggingGenerator_ctor_hkFinishLoadedObjectFlag {
@@ -339,10 +341,6 @@ namespace ns_BSiStateTaggingGenerator_ctor_2 {
 struct BSiStateTaggingGenerator;
 struct Arg1;
 
-struct hkbGeneratorPartitionInfo
-{
-	char data[0x28];
-};
 
 struct BSiStateTaggingGenerator
 {
@@ -657,10 +655,6 @@ hkbGenerator* hkbGenerator_ctor_BSiStateTaggingGenerator(hkbGenerator* apThis)
 
 // @f4 0x14171cbc0
 namespace ns_hkbGenerator_ctor_hkFinishLoadedObjectFlag {
-struct hkbGeneratorPartitionInfo
-{
-	char data[0x8];
-};
 
 struct hkbGenerator
 {
@@ -1253,7 +1247,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 namespace ns_IiStateTaggingListenerSingleton_OnStateListenerEnter {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-class hkbContext;
 class hkbStateMachine;
 
 class IiStateTaggingListenerSingleton
@@ -1637,21 +1630,13 @@ void hkbStateListener::onEnterImplementation(const hkbContext& context, hkbState
 }   // namespace ns_hkbStateListener_onEnterImplementation
 
 // @f4 0x14171d5c0
-namespace ns_hkbStateListener_onExitImplementation {
-class hkbContext;
 class hkbStateMachine;
 
-class hkbStateListener
-{
-public:
-    virtual void onExitImplementation(hkbContext const& context, hkbStateMachine& sm);
-};
 
 // src: PC_PDB_2019 0x14171d5c0
 void hkbStateListener::onExitImplementation(hkbContext const& context, hkbStateMachine& sm)
 {
 }
-}   // namespace ns_hkbStateListener_onExitImplementation
 
 // @f4 0x14171d5d0
 namespace ns_hkbStateListener_onUpdateImplementation {
@@ -1672,8 +1657,6 @@ void hkbStateListener::onUpdateImplementation(const hkbContext& context, float t
 }   // namespace ns_hkbStateListener_onUpdateImplementation
 
 // @f4 0x14171d5e0
-namespace ns_hkbGenerator_preUpdate {
-class hkbContext;
 
 class hkbGenerator
 {
@@ -1685,7 +1668,6 @@ public:
 void hkbGenerator::preUpdate(hkbContext const& context, float timestep)
 {
 }
-}   // namespace ns_hkbGenerator_preUpdate
 
 // @f4 0x14171d5f0
 namespace ns_hkbNode_precompute {

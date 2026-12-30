@@ -19,6 +19,8 @@
 #include "types/BGSLocationRefType.h"
 #include "types/BGSForcedLocRefType.h"
 #include "types/BGSNativeTerminalForm.h"
+#include "types/DestructibleObjectData.h"
+#include "types/NiColorInterpolator.h"
 
 // @f4 0x14039a090
 namespace ns_TESImageSpaceModifier_ctor {
@@ -59,7 +61,6 @@ public:
     BGSLocalizedString fullName;   // +08
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
-class DestructibleObjectData;
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
 // A form's terminal.  src: PC_PDB_2019 (class name)
 class BGSTerminal;
@@ -80,7 +81,6 @@ struct NiPoint2 {
     float x, y;
 };
 class NiFloatInterpolator;
-class NiColorInterpolator;
 // A counted reference to a NetImmerse object.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4)
 template <class T>

@@ -81,7 +81,6 @@ void BSResourceReloadManager::BSResourceReloadManager_dtor() {
 }   // namespace ns_BSResourceReloadManager_dtor
 
 // @f4 0x14289a9b0
-namespace ns_BSResourceReloadManager_Shutdown {
 struct BSResourceReloadManager;
 
 struct BSResourceReloadManager
@@ -99,7 +98,6 @@ void BSResourceReloadManager::Shutdown()
 	BSDirectoryMonitor_StopMonitoring(&k18);
 	BSDirectoryMonitor_StopMonitoring(&k20);
 }
-}   // namespace ns_BSResourceReloadManager_Shutdown
 
 // @f4 0x14289a9e0
 // Does nothing (an empty override or callback).

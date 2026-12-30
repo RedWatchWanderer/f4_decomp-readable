@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "shared/BSTArrayIteratorBase.h"
+#include "types/EffectItem.h"
 
 // @f4 0x140c5c180
 class ActiveEffect;
@@ -98,10 +99,6 @@ public:
 struct EffectSetting {
     char effectData[0xf4];
     unsigned delivery;
-};
-struct EffectItem {
-    char data[16];
-    EffectSetting *pEffectSetting;
 };
 class ActiveEffect {
 public:

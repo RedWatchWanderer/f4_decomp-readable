@@ -12,6 +12,8 @@
 #include "shared/TraversalNode.h"
 #include "shared/NiColorA.h"
 #include "types/BSRenderPass.h"
+#include "types/ScrapHeap.h"
+#include "types/BSShaderMaterial.h"
 
 // @f4 0x1427ca350
 namespace ns_BSEffectShaderProperty_CreateClone {
@@ -92,16 +94,7 @@ void BSEffectShaderProperty_CopyMembers(const SceneObject* source, SceneObject* 
 namespace ns_BSEffectShaderProperty_LoadBinary {
 struct Object;
 
-struct BSFixedString {
-    void* pData;
-};
 
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct NiBinaryStream {
     virtual void unk00();
@@ -255,7 +248,6 @@ extern "C" void BSShaderProperty_SetMaterial(void* self, void* material, bool fl
 extern "C" int BSFixedString_QLength(void* value);
 extern "C" void BSEffectShaderMaterial_LoadTextures(void* material, bool flag);
 
-class ScrapHeap;
 
 // The engine heap, whose per-thread scrap heap serves the material blocks.
 // src: symbol (?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@XZ)
@@ -265,7 +257,6 @@ public:
     ScrapHeap* GetThreadScrapHeap();
 } MemoryManager;
 
-struct BSShaderMaterial;
 
 // The property that owns the render material.  src: reasoned name
 struct BSEffectShaderProperty
@@ -283,10 +274,6 @@ struct NiStream
     uint8_t m_uiFlags;     // 0x3d6
 };
 
-struct BSShaderMaterial
-{
-    virtual ~BSShaderMaterial();
-};
 
 // src: reasoned name — rebuilds the property's material and sets it up.
 void BSEffectShaderProperty_LinkObject(BSEffectShaderProperty* self, NiStream& state)
@@ -325,10 +312,6 @@ void BSEffectShaderProperty_RegisterStreamables(void)
 
 // @f4 0x1427ca810
 namespace ns_BSEffectShaderProperty_SaveBinary {
-struct BSFixedString
-{
-    const char* pData;
-};
 
 struct NiBinaryStream
 {
@@ -1400,7 +1383,6 @@ void* BSEffectShaderProperty::BSEffectShaderProperty_GetBaseTexture() const
 }   // namespace ns_BSEffectShaderProperty_GetBaseTexture
 
 // @f4 0x1427cbff0
-namespace ns_BSShaderProperty_GetFadeAlpha {
 struct BSShaderProperty {
     char m_pad_0x0[0x48];
     char* pFadeNode;
@@ -1408,10 +1390,8 @@ struct BSShaderProperty {
 };
 
 float BSShaderProperty::GetFadeAlpha() { return *(float*)(pFadeNode + 0x1a0); }
-}   // namespace ns_BSShaderProperty_GetFadeAlpha
 
 // @f4 0x1427cc000
-namespace ns_BSEffectShaderMaterial_GetLightingInfluence {
 extern float real_3b808081;
 struct BSEffectShaderMaterial {
     char pad00[0xb5];
@@ -1424,7 +1404,6 @@ float BSEffectShaderMaterial::GetLightingInfluence()
 {
     return static_cast<float>(ucLightingInfluence) * real_3b808081;
 }
-}   // namespace ns_BSEffectShaderMaterial_GetLightingInfluence
 
 // @f4 0x1427cc020
 class BSEffectShaderProperty;
@@ -1728,7 +1707,6 @@ float BSEffectShaderProperty::QSoftFalloffDepth()
 }   // namespace ns_BSEffectShaderProperty_QSoftFalloffDepth
 
 // @f4 0x1427cc140
-namespace ns_BSParticleShaderEmitter_QType {
 struct BSParticleShaderEmitter {
     uint64_t unk00;
     uint64_t unk08;
@@ -1740,7 +1718,6 @@ struct BSParticleShaderEmitter {
 unsigned int BSParticleShaderEmitter::QType() {
     return uiEmitterType;
 }
-}   // namespace ns_BSParticleShaderEmitter_QType
 
 // @f4 0x1427cc170
 // src: REASONED returns the field with the observed unsigned shift or mask applied.

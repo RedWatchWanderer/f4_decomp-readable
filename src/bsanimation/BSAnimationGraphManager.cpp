@@ -34,6 +34,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSAnimationGraphLoadScrapper.h"
 #include "BSTSingletonImplicit.h"
+#include "shared/RefObject.h"
 
 // @f4 0x141607a50
 namespace ns_BSAnimationGraphManager_ctor {
@@ -2322,7 +2323,6 @@ uint32_t Unknown_Array::Push(const Unknown_Item& item)
 namespace ns_BSTArray_Add_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* allocator;
@@ -3682,12 +3682,6 @@ void BSTSmartPointerBShkbAnimationGraphBSTSmartPointerIntrusiveRefCountArraySmal
 
 // @f4 0x14160dc80
 namespace ns_BSTArray_SetSize_BShkbAnimationGraph {
-class RefObject {
-public:
-    virtual ~RefObject();
-
-    uint32_t refCount;
-};
 
 // An array of reference-counted pointers whose storage is either inline or on the heap.
 struct RefObjectArray {

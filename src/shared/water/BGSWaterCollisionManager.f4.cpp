@@ -29,6 +29,9 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hknpMotionIdBaseDiscriminant.h"
 #include "types/TESWaterSystem.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/hknpEventSignal.h"
 
 // @f4 0x1407d7ee0
 namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_ResetAllWaterRefData {
@@ -52,7 +55,6 @@ public:
 class TESObjectCELL;
 class TESBoundObject;
 class BGSInventoryList;
-struct LOADED_REF_DATA;
 
 // A NiPoint3 aligned to 16 bytes.  src: PC_PDB_2019 NiPoint3A
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
@@ -234,16 +236,6 @@ public:
 
 class TESWaterForm;
 
-// What a loaded reference keeps of its 3D.  src: PC_PDB_2019 LOADED_REF_DATA
-struct LOADED_REF_DATA {
-    void* HandleList;
-    NiPointer<NiAVObject> m_spData3D;
-    TESWaterForm* pCurrentWaterType;
-    float fRelevantWaterHeight;
-    float fCachedRadius;
-    unsigned short iFlags;
-    short iUnderwaterCount;
-};
 
 
 // A BSTSmallArray<hknpBodyId,1>: one body id inline, more on the heap.  src: PC_PDB_2019 (BSTSmallArray layout)
@@ -306,7 +298,6 @@ namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_Add {
 
 class TESWaterForm;
 class TESObjectREFR;
-class bhkNPCollisionObject;
 namespace BSCurrent {
     class ActionArray;
 }
@@ -358,7 +349,6 @@ public:
     ObjectRefHandle GetHandle();
 };
 
-struct hknpBodyIdBaseDiscriminant;
 
 
 // One physics body (0x90 bytes); only the members used here.
@@ -812,7 +802,6 @@ public:
     char objectState[0x24];
 };
 
-struct hknpEventSignal;
 extern hknpEventSignal& hknpWorld_getEventSignal_hknpBodyId(hknpBSWorld*, int, hknpBodyId);
 
 namespace BGSWaterCollisionManager { class BGSWaterUpdateI; }

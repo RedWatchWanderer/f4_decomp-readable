@@ -760,7 +760,6 @@ public:
 };
 
 
-class NiNode;
 class MagicItem;
 class TESBoundObject;
 class ReferenceEffect;

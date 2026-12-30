@@ -34,6 +34,8 @@
 #include "types/NiNode.h"
 #include "types/NiRTTI.h"
 #include "types/NiCollisionObject.h"
+#include "types/NiUpdateData.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x141ba13a0
 namespace ns_BSFlattenedBoneTree_GetBoneByTransform {
@@ -165,18 +167,8 @@ bool BSFlattenedBoneTree::GetBoneByName(NiAVObject* apRoot, const BSFixedString&
 
 // @f4 0x141ba1510
 namespace ns_BSFlattenedBoneTree_RemoveAVObjectFromScenegraph {
-struct NiAVObject;
 
-struct BSFixedString
-{
-	char data[0x8];
-};
 
-struct NiAVObject
-{
-	char pad00[0x10];
-	BSFixedString m_kName;
-};
 
 unsigned __int64 BSFlattenedBoneTree_Find_2(unsigned __int64, unsigned int);
 unsigned int BSFlattenedBoneTree_GetBoneIndex(unsigned __int64, void*);
@@ -664,13 +656,7 @@ void BSFlattenedBoneTree_UpdateDownwardPass(void* apArg1, void* apArg2, int apAr
 
 // @f4 0x141ba1d60
 namespace ns_BSFlattenedBoneTree_UpdateSelectedDownwardPass {
-struct NiUpdateData;
 
-struct NiUpdateData
-{
-	char pad00[0x10];
-	unsigned int Flags;
-};
 
 void BSFlattenedBoneTree_AttachDeferredNodes();
 void NiNode_UpdateSelectedDownwardPass(unsigned __int64, NiUpdateData*, unsigned int);
@@ -2080,7 +2066,6 @@ uint32_t Anonymous_namespace_ChildBoneAccumArrayScrap::AddUninitialized()
 // @f4 0x141ba33b0
 namespace ns_CanBeCollapsed {
 class NiNode;
-class NiTimeController;
 
 // src: RTTI for the object classes. Field names are reasoned from their roles.
 template <class T>
@@ -2118,12 +2103,6 @@ public:
 };
 
 
-class NiTransform {
-public:
-    NiMatrix3 rotation;
-    NiPoint3 translation;
-    float scale;
-};
 
 
 class NiAVObject : public NiObjectNET {

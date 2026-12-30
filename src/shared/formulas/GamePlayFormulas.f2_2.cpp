@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include "BSTSingletonImplicit.h"
 #include "Actor.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x1406650e0
 extern "C" void* ExtraHealth_HealthPrefixData;
@@ -40,7 +41,6 @@ extern "C" float GamePlayFormulas_CalculateItemHealthDamageBonus(float xmm0)
 
 // @f4 0x140665150
 namespace ns_GamePlayFormulas_CalculateItemHealthArmorBonus {
-class TBO_InstanceData;
 struct TESGlobal
 {
 	uint64_t unk00;  // 00

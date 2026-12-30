@@ -5483,7 +5483,6 @@ void* BSTScatterTableEntry_QKey_TESIdleForm(void* self) { return self; }
 void* BSTScatterTableEntry_QKey_TESResponse_bool(void* self) { return self; }
 
 // @f4 0x140617300
-namespace ns_TESResponse_QNext {
 struct TESResponse {
     uint64_t ResponseText;
     TESResponse* pNext;
@@ -5493,7 +5492,6 @@ struct TESResponse {
 TESResponse* TESResponse::QNext() {
     return pNext;
 }
-}   // namespace ns_TESResponse_QNext
 
 // @f4 0x140617310
 extern uint8_t BSTScatterTableKernel_deadbeef_TESResponse_uint[];

@@ -11,6 +11,8 @@
 #include "TESFileContainer.h"
 #include "OBJ_REFR.h"
 #include "types/DoorTeleportData.h"
+#include "types/INTERIOR_DATA.h"
+#include "types/NavMeshArray.h"
 
 
 class ScrapHeap
@@ -169,9 +171,7 @@ public:
 };
 
 class ExtraDataList;
-class INTERIOR_DATA;
 class TESObjectLAND;
-class NavMeshArray;
 class TESObjectCELL : public TESForm, public TESFullName
 {
 public:

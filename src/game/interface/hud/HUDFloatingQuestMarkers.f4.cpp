@@ -19,6 +19,8 @@
 #include "types/BSInputEventReceiver.h"
 #include "shared/BSGFxDisplayObject.h"
 #include "types/BSGFxShaderFXTarget.h"
+#include "types/ApplyColorUpdateEvent.h"
+#include "NiPoint2.h"
 
 // @f4 0x140a36e10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -481,7 +483,6 @@ private:
     unsigned char unknown38[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 
 // src: PDB 1.10.155 (bases, the destructor, ShaderFXObjectsA, size)
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent>
@@ -794,9 +795,6 @@ struct NiPoint3 {
     }
 };
 
-struct NiPoint2 {
-    float x, y;
-};
 
 class HUDMarkerData {
 public:

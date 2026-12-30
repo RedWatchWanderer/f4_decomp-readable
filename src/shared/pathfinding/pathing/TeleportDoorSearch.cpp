@@ -22,13 +22,10 @@
 #include "types/WORLD_MAP_DATA.h"
 #include "types/ParentSpaceNode.h"
 #include "types/TeleportLink.h"
+#include "BSPathingLocation.h"
 
 // @f4 0x14077c8a0
 namespace ns_TeleportDoorSearch_ctor {
-struct BSPathingLocation
-{
-	char data[0x8];
-};
 
 struct TeleportDoorSearch
 {
@@ -51,10 +48,6 @@ TeleportDoorSearch* TeleportDoorSearch_ctor(TeleportDoorSearch* apThis)
 
 // @f4 0x14077c8e0
 namespace ns_TeleportDoorSearch_dtor {
-struct BSPathingLocation
-{
-	char data[0x8];
-};
 
 struct TeleportDoorSearch
 {
@@ -354,22 +347,7 @@ struct NodeBlockPool;
 void* BSTObjectArena_Reserve_ParentSpaceNode(NodeBlockPool* pool);
 
 class TESWorldSpace;
-class TESObjectCELL;
-struct ParentSpaceNode
-{
-    void* first;
-    TESWorldSpace* pWorldSpace;
-    TESObjectCELL* pInteriorCell;
-};
 
-class TESObjectREFR;
-struct TeleportLink
-{
-    TeleportLink() {}
-    TESObjectREFR* pDoor;
-    void* sibling;
-    void* child;
-};
 
 struct PooledListNode
 {

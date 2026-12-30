@@ -217,7 +217,6 @@ struct hkbCharacterControllerSetup;
 struct Object2;
 struct Object3;
 
-class hkReferencedObject;
 struct hkbCharacterControllerSetup
 {
     uint8_t pad0[0x10];

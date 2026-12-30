@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <cstdint>
+#include "BSFixedString.h"
+#include "types/ButtonEvent.h"
 
 // @f4 0x140ba90c0
 struct LockGuard {
@@ -68,7 +70,6 @@ void PromptMenu::AdvanceMovie(float dt, uint64_t flags) {
 
 // @f4 0x140ba9360
 namespace ns_PromptMenu_HandleEvent {
-class BSFixedString;
 
 // src: modding community (UIMessageQueue; UIMessageQueue_AddMessage is AddMessage)
 class UIMessageQueue {
@@ -78,14 +79,6 @@ public:
 
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;  // the UI message queue (modding community: UIMessageQueue::GetSingleton)
 
-// src: modding community (ButtonEvent: the value at +0x38, the held time at +0x3C; +0x24 marks it handled)
-struct ButtonEvent {
-    uint8_t unk00[0x24];
-    uint32_t eHandled;   // 24
-    uint8_t unk28[0x10];
-    float fValue;        // 38
-    float fHeldDownSecs;     // 3C
-};
 
 // src: reasoned layout from this function: the prompt's callback (slot 1 answers it; +0x24 waits for a release)
 class PromptCallback {

@@ -33,6 +33,8 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiInterpolator.h"
+#include "types/NiBoolKey.h"
+#include "types/NiFloatKey.h"
 
 // @f4 0x141c5d0f0
 // NiPSysEmitterCtlr::LoadBinary (vtable slot 27): loads the base modifier-controller data, then reads
@@ -322,7 +324,6 @@ void NiPSysEmitterCtlr::Stop()
 // @f4 0x141c5deb0
 namespace ns_NiPSysEmitterCtlr_GuaranteeTimeRange {
 struct NiPSysEmitterCtlr;
-class NiInterpolator;
 
 struct NiPSysEmitterCtlr
 {
@@ -330,65 +331,6 @@ struct NiPSysEmitterCtlr
 	NiInterpolator* m_spEmitterActiveInterpolator;
 };
 
-class NiInterpolator
-{
-
-public:
-	virtual void V0();
-	virtual void DeleteThis();
-	virtual void GetRTTI();
-	virtual void V3();
-	virtual void V4();
-	virtual void IsSwitchNode();
-	virtual void IsFadeNode();
-	virtual void IsMultiBoundNode();
-	virtual void IsGeometry();
-	virtual void IsTriStrips();
-	virtual void IsTriShape();
-	virtual void IsDynamicTriShape();
-	virtual void IsSegmentedTriShape();
-	virtual void IsSubIndexTriShape();
-	virtual void IsNiGeometry();
-	virtual void IsNiTriBasedGeom();
-	virtual void IsNiTriShape();
-	virtual void IsParticlesGeom();
-	virtual void IsParticleSystem();
-	virtual void IsLinesGeom();
-	virtual void IsLight();
-	virtual void IsBhkNiCollisionObject();
-	virtual void IsBhkBlendCollisionObject();
-	virtual void IsBhkRigidBody();
-	virtual void IsBhkLimitedHingeConstraint();
-	virtual void IsbhkNPCollisionObject();
-	virtual void CreateClone();
-	virtual void LoadBinary();
-	virtual void LinkObject();
-	virtual void RegisterStreamables();
-	virtual void SaveBinary();
-	virtual void IsEqual();
-	virtual void ProcessClone();
-	virtual void PostLinkObject();
-	virtual void StreamCanSkip();
-	virtual void GetStreamableRTTI();
-	virtual void GetBlockAllocationSize();
-	virtual void GetGroup();
-	virtual void SetGroup();
-	virtual void IsNiControllerManager();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual void IsBoolValueSupported();
-	virtual void IsFloatValueSupported();
-	virtual void IsQuaternionValueSupported();
-	virtual void IsPoint3ValueSupported();
-	virtual void IsColorAValueSupported();
-	virtual void IsTransformValueSupported();
-	virtual void Collapse();
-	virtual void GuaranteeTimeRange(float, float);
-};
 
 void NiSingleInterpController_GuaranteeTimeRange();
 
@@ -1627,7 +1569,6 @@ void Object::NiPointer_NiPSysEmitterCtlrData_Release(NiPSysEmitterCtlrData* a_ob
 
 // @f4 0x141c5ebf0
 namespace ns_NiBoolInterpolator_ReplaceKeys {
-class NiBoolKey;
 struct NiBoolInterpolator;
 struct Object2;
 struct NiBoolData;
@@ -1726,7 +1667,6 @@ void NiBoolInterpolator::ReplaceKeys(NiBoolKey* apArg2, int apArg3, unsigned int
 
 // @f4 0x141c5ed10
 namespace ns_NiFloatInterpolator_ReplaceKeys {
-class NiFloatKey;
 struct NiFloatInterpolator;
 struct Object2;
 struct NiFloatData;

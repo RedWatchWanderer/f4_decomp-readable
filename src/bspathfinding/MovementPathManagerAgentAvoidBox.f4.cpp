@@ -22,10 +22,10 @@
 #include "types/BSPathingCell.h"
 #include "types/BSPathingDoor.h"
 #include "types/MovementAvoidBoxManager.h"
+#include "shared/IMovementControllerRegisterInterface.h"
 
 // @f4 0x14254b210
 namespace ns_MovementPathManagerAgentAvoidBox_ctor {
-class IMovementControllerRegisterInterface;
 
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount)
 template <class T>

@@ -328,11 +328,6 @@ namespace ns_EscortActorPackageData_LoadGame {
 class EscortPackageBuffer;
 
 
-// src: modding community (TESObjectREFR: its BSHandleRefObject count, low 10 bits, at +0x28)
-struct Actor {
-    uint8_t unk00[0x28];
-    uint32_t m_uiRefCount;   // 28
-};
 
 // src: modding community (ObjectRefHandle: a 32-bit handle; a reference with no handle count gets the null handle)
 struct EscortRefHandle {
@@ -352,7 +347,6 @@ void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(EscortRefH
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;                                                           // the null reference handle
 
 // src: RTTI (.?AVEscortActorPackageData@@); fields from this function
-class TESEscortPackageData;
 struct EscortActorPackageData {
     void* vtable;
     uint32_t hActor;         // 08

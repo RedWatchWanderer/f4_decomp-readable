@@ -1542,11 +1542,6 @@ long** AcquireSleepLock(long** guard, long* lock)
 
 // @f4 0x140002b00
 namespace ns_BShkbHkxDB_DBTraits_ArgsType_ctor_BGSAIWorldLocation {
-// Slot filled from a shared text body.
-struct BSFixedString
-{
-    void* pData;   // +0x00
-};
 
 // Object whose text slot sits at +0x08.
 struct ArgsType
@@ -1569,11 +1564,6 @@ ArgsType* BShkbHkxDB_DBTraits_ArgsType_ctor_BGSAIWorldLocation(ArgsType* self)
 
 // @f4 0x140002b50
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSStaticTriShapeDB_BGSAIWorldLocation {
-// Shared string body: the constructor points this at the interned text.
-struct BSFixedString
-{
-    void* pData;   // +0x00
-};
 
 // Object whose name is the shared text at +0x18.
 struct NamedTextOwner
@@ -1930,11 +1920,6 @@ void BSResource_RHandleType_dtor_BSAnimationDBData(BlockLink* link) {
 
 // @f4 0x140003060
 namespace ns_BSResource_EntryDBTraits_CArgs_dtor_BShkbHkxDB {
-// Reference slot released by the shared ref-counted release routine.
-struct BSFixedString
-{
-    void* pData;   // +0x00
-};
 
 // Object holding two released slots at +0x08 and +0x10.
 struct RefSlotHolder

@@ -93,13 +93,6 @@ hclBoneSpaceMeshMeshDeformPNTBOperator::hclBoneSpaceMeshMeshDeformPNTBOperator()
 
 // @f4 0x141df6bf0
 namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockPNTB {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {

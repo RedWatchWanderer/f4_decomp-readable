@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
+#include "types/WindUpdateData.h"
 
 // @f4 0x141d6ea00
 namespace ns_bhkWorld_SetDeltaTime {
@@ -110,13 +111,6 @@ public:
     __m128 m_quad;
 };
 
-struct WindUpdateData {
-    float fWindDirectionX;
-    float fWindDirectionY;
-    float fWindMinSpeed;
-    float fWindMaxSpeed;
-    float fWindFrequency;
-};
 
 struct Unknown_Entry {
     uint64_t unk00;

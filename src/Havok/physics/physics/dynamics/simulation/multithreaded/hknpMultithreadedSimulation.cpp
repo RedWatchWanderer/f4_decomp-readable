@@ -25,6 +25,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hknpSimulationContext.h"
 #include "types/hknpCollisionCacheManager.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
 
 // @f4 0x141778ef0
 namespace ns_hknpMultithreadedSimulation_ctor {
@@ -327,7 +328,6 @@ struct Object2
     unsigned char m18; // +0x18
 };
 
-class hkThreadLocalBlockStreamAllocator;
 struct hknpSimulationThreadContext
 {
     hknpWorld* m_world; // +0x0
@@ -1363,13 +1363,6 @@ hkRefPtr<hknpSolverTask>::~hkRefPtr() {
 namespace ns_hknpConstraintAtomSolverSetup_ConstraintGroups_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x14177cab0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

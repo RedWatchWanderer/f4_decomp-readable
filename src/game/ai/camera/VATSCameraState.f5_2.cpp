@@ -22,6 +22,7 @@
 #include "types/NiTimeController.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/TESObjectCELL.h"
+#include "types/CameraCollisionRig.h"
 
 // @f4 0x1412565e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -338,13 +339,6 @@ public:
 
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;   // VATS::pinstanceS
 
-class CameraCollisionRig {
-public:
-    void Reset();
-    void SetCollisionGroup(unsigned int auiGroup);
-    NiPoint2 CalculateAdjustment();
-    void SamplePoints(const NiPoint3& arTarget, const NiPoint3& arCamera);
-};
 
 namespace MovementUtils {
     float ComputeHeadingFromVector(const NiPoint3& arVector);

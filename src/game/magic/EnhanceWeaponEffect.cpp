@@ -19,6 +19,7 @@
 #include "shared/BGSEquipIndex.h"
 #include "BSTEventSink.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "types/EnhanceWeaponEffect.h"
 
 // @f4 0x140d22510
 namespace ns_EnhanceWeaponEffect_lambda_3917b636_operator_call {
@@ -105,11 +106,6 @@ namespace ns_EnhanceWeaponEffect_lambda_1214fe9e_operator_call {
 // src: PC_PDB_2019 0x140d22690
 // src: public symbol name, PC_PDB_2019 0x140d22690
 
-// BGSEquipIndex
-struct BGSEquipIndex
-{
-    uint32_t uiIndex;
-};
 
 struct EnchantmentItem;
 struct MagicItem;
@@ -1766,15 +1762,10 @@ void EnhanceWeaponEffect::Finish()
 
 // @f4 0x140d23be0
 namespace ns_EnhanceWeaponEffect_FinishLoadGame {
-class BGSLoadFormBuffer;
 extern "C" bool EnhanceWeaponEffect_SetWeaponEnchantment(void* self);
 extern "C" void ActiveEffect_Dispel(void* self, bool flag);
 extern "C" void ActiveEffect_FinishLoadGame(void* self, void* arg);
 
-struct EnhanceWeaponEffect {
-    uint8_t unk00[0x84];
-    uint32_t uiFlags;
-};
 
 extern "C" void EnhanceWeaponEffect_FinishLoadGame(EnhanceWeaponEffect* self, BGSLoadFormBuffer* arg)
 {

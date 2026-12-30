@@ -31,6 +31,7 @@
 #include "types/BGSStoryEvent.h"
 #include "types/PeriodicUpdateTimer.h"
 #include "types/BGSSaveLoadGame.h"
+#include "types/TESQuestStageItemDoneEvent.h"
 
 // @f4 0x1407f88e0
 namespace ns_BGSStoryTeller_lambda_3917b636_operator_call {
@@ -179,12 +180,6 @@ BGSStoryTeller* BGSStoryTeller_ctor(BGSStoryTeller* teller)
 namespace ns_BGSStoryTeller_ProcessEvent {
 struct Object;
 
-// A packed key.  src: reasoned name
-struct TESQuestStageItemDoneEvent {
-    uint32_t uiQuestFormID;
-    uint16_t usStageID;
-    uint8_t ucItemID;
-};
 
 void BGSStoryTeller_RemoveWaitingStageForQuest(Object* object, uint32_t id, uint16_t index, uint8_t kind);
 

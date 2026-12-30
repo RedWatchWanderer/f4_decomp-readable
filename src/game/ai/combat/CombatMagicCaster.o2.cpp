@@ -41,6 +41,12 @@
 #include "types/CombatController.h"
 #include "types/ActiveEffect.h"
 #include "types/BGSLocation.h"
+#include "types/BGSEquipSlot.h"
+#include "shared/CombatRange.h"
+#include "shared/BGSObjectInstance.h"
+#include "types/EffectItem.h"
+#include "types/TESObjectCELL.h"
+#include "types/CheckForHostileCasterFunctor.h"
 
 // @f4 0x141059010
 namespace ns_CombatMagicCasterReanimate_NotifyStopCast {
@@ -455,7 +461,6 @@ uint32_t CombatMagicCasterParalyze_GetObjectType() {
 
 // @f4 0x141059a10
 namespace ns_CombatMagicCasterScript_CheckShouldEquip {
-class TESObjectCELL;
 
 
 class BSHandleRefObject {
@@ -2909,7 +2914,6 @@ namespace ns_Actor_ForEachMagicCaster_CheckForHostileCasterFunctor {
 struct Actor;
 struct Object2;
 struct Object3;
-struct CheckForHostileCasterFunctor;
 struct Object5;
 struct Object6;
 
@@ -2932,12 +2936,6 @@ struct Object3
     int m30; // +0x30
 };
 
-struct CheckForHostileCasterFunctor
-{
-    float fDistanceSquared; // +0x0
-    unsigned char bCheckCharge; // +0x4
-    unsigned char bHostileCaster; // +0x5
-};
 
 struct Object5
 {
@@ -10819,8 +10817,6 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMa
 namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-template <class T0, class T1>
-class CombatInventoryItemMagicT;
 class CombatInventoryItemStaff;
 class CombatMagicCasterInvisibility;
 class CombatObjectBase;
@@ -18136,7 +18132,6 @@ struct MagicItem;
 struct InventoryRecord;
 struct InventoryExtraData;
 
-class BGSEquipSlot;
 struct CombatInventoryItem
 {
     const void* vtable;
@@ -18149,11 +18144,6 @@ struct CombatInventoryItem
     uint64_t instanceState;
 };
 
-struct CombatRange
-{
-    uint32_t fMinRange;
-    uint32_t fMaxRange;
-};
 
 struct CombatInventoryItemMagic
 {
@@ -20016,11 +20006,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagi
 struct ItemForm;
 struct ItemInstanceData;
 
-struct BGSObjectInstance
-{
-    ItemForm* pObject;
-    ItemInstanceData* spInstanceData;
-};
 
 struct CloakTiming
 {
@@ -20272,14 +20257,8 @@ public:
     char pad08[0x38 - 0x8];
 };
 
-struct CombatRange
-{
-    uint32_t fMinRange;
-    uint32_t fMaxRange;
-};
 
 // src: RTTI (vtable ??_7CombatInventoryItemMagic@@6B@)
-class EffectItem;
 class CombatInventoryItemMagic : public CombatInventoryItem_ctor_
 {
 public:

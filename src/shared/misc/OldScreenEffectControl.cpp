@@ -1,11 +1,9 @@
 // Functions of shared/misc/OldScreenEffectControl in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "NiPoint2.h"
 
 // @f4 0x1401e2570
-struct NiPoint2 {
-    float x, y;
-};
 struct OldScreenEffectControl {
     NiPoint2 UVOffset;
     float impulseOutput, scale, phase, phaseRate, waveAmplitude, waveFrequency;

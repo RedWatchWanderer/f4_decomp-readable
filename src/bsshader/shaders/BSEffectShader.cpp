@@ -8,6 +8,8 @@
 #include "BSTArray.h"
 #include "types/BSShaderMaterial.h"
 #include "types/NiAlphaProperty.h"
+#include "types/BSShaderProperty.h"
+#include "types/BSRenderPass.h"
 
 // @f4 0x142885410
 namespace ns_BSEffectShader_ctor {
@@ -182,17 +184,7 @@ struct BSEffectShader {
     unsigned int flags;
 };
 
-struct BSShaderProperty {
-    unsigned char materialData[0x30];
-    unsigned __int64 ulFlags;
-};
 
-struct BSRenderPass {
-    unsigned char passData[0x10];
-    BSShaderProperty* pShaderProperty;
-    unsigned char geometryData[0x34];
-    unsigned char eAccumulationHint;
-};
 
 void BSEffectShader_RestoreGeometry(BSEffectShader* shader, BSRenderPass* pass)
 {

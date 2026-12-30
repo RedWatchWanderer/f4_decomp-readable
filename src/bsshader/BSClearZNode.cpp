@@ -12,7 +12,6 @@ BSClearZNode* BSClearZNode::BSClearZNode_CreateClone(Clone& clone){if(MemoryMana
 }   // namespace ns_BSClearZNode_CreateClone
 
 // @f4 0x14289a540
-namespace ns_BSClearZNode_ctor {
 // Layout stand-in for the NiNode base subobject; its real members are supplied by the engine headers.
 class NiNode {
 public:
@@ -77,7 +76,6 @@ BSClearZNode::BSClearZNode() : NiNode(0) {
     clearZNear = 100.0f;
     clearZFar = 283840.0f;
 }
-}   // namespace ns_BSClearZNode_ctor
 
 // @f4 0x14289a5c0
 namespace ns_BSClearZNode_scalar_deleting_dtor {

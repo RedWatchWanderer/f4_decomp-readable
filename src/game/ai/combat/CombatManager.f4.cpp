@@ -144,9 +144,6 @@ CombatManager::CombatManager()
 namespace ns_CombatManager_Update {
 struct Child;
 
-struct BSReadWriteLock {
-    char state;
-};
 
 struct CombatManager {
     char pad[0x10];
@@ -1550,7 +1547,6 @@ public:
     static void CalculateAnticipatedLocation(TESObjectREFR* apRef, float afTime, NiPoint3& arLocation);
 };
 
-class CombatBlackboard;
 class CombatManager
 {
 public:
@@ -1985,7 +1981,6 @@ void CombatManager::FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer) {
 }   // namespace ns_CombatManager_FinishLoadGame
 
 // @f4 0x141086e90
-namespace ns_CombatManager_GetCombatGroup {
 
 template<class T>
 struct BSAutoReadLockPolicy {
@@ -2030,7 +2025,6 @@ CombatGroup* CombatManager::GetCombatGroup(unsigned int auiGroupID) {
     }
     return 0;
 }
-}   // namespace ns_CombatManager_GetCombatGroup
 
 // @f4 0x141086ff0
 namespace ns_CombatManager_SplitPlayerCombatGroup {

@@ -3205,13 +3205,6 @@ struct BSTScatterTableDefaultKVStorage
     TStored Value;
 };
 
-template <class TLookup, class TStored, class TKVStorage>
-struct BSTScatterTableEntry
-{
-    TLookup Key;
-    TStored Value;
-    BSTScatterTableEntry* pNext;
-};
 
 template <class TEntry>
 struct BSTScatterTableHeapAllocator

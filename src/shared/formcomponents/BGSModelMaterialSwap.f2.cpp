@@ -1,13 +1,12 @@
 // Functions of shared/formcomponents/BGSModelMaterialSwap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiAVObject.h"
+#include "types/BGSMaterialSwap.h"
 
 // @f4 0x140052fc0
-namespace ns_BGSModelMaterialSwap_SwapMaterials {
-class NiAVObject;
 extern float real_7f7fffff;
 extern void BGSModelMaterialSwap_Apply(void*, void*, float, float, uint64_t);
 
-class BGSMaterialSwap;
 struct BGSModelMaterialSwap {
     char pad[0x30];
     BGSMaterialSwap* pSwapForm;
@@ -24,7 +23,6 @@ void BGSModelMaterialSwap::SwapMaterials(NiAVObject* p)
         return;
     BGSModelMaterialSwap_Apply(p, pSwapForm, fColorRemappingIndex, f, 0);
 }
-}   // namespace ns_BGSModelMaterialSwap_SwapMaterials
 
 // @f4 0x1400531b0
 namespace ns_BGSModelMaterialSwap_Apply {

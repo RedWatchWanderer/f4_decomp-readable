@@ -71,6 +71,13 @@
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/TBO_InstanceData.h"
 #include "shared/BGSObjectInstance.h"
+#include "types/CombatDelegateBase.h"
+#include "types/CombatBehaviorThread.h"
+#include "shared/ObjectData.h"
+#include "types/AutoSetCurrentCombatBehaviorThread.h"
+#include "types/CombatBlackboard.h"
+#include "types/BGSEquipSlot.h"
+#include "types/CombatBehaviorTreeNode.h"
 
 // @f4 0x140886e20
 namespace ns_CombatBehaviorRangedGrenade_lambda_3763db3e_ctor {
@@ -727,7 +734,6 @@ struct ObjectPtr
 };
 
 // src: PDB 1.10.155
-class CombatBehaviorTreeNode;
 struct CombatBehaviorThread
 {
     CombatBehaviorStack Stack;                       // 0x000
@@ -2357,11 +2363,6 @@ namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextGrenade {
 extern "C" void* BSTSingletonImplicit_QInstance_CombatBehaviorContextGrenade(void* self);
 extern "C" void CombatBehaviorContextGrenade_dtor(void* ptr);
 
-struct CombatBehaviorStack {
-    void* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-};
 
 extern "C" void CombatBehaviorStack_Deallocate_CombatBehaviorContextGrenade(CombatBehaviorStack* self)
 {
@@ -3441,11 +3442,6 @@ struct Context {
     Manager* manager;
 };
 
-struct CombatDelegateBase {
-    void* pObjectPtr_pPointer;
-    void* field_08;
-    void* pFunction;
-};
 
 extern __declspec(thread) Context* CombatBehaviorController_pCurrentThread;
 extern int CombatEventT_CombatSuppressiveFireRequest_uiEventID;
@@ -3728,11 +3724,6 @@ VtableObject* CombatBlackboardMember_CombatBlackboardMemberBase_AITimeStamp_ctor
 
 // @f4 0x14088b230
 namespace ns_CombatDelegate_void_cdecl_CombatSuppressiveFireRequest_ctor_CombatBehaviorThread {
-struct CombatPtr
-{
-    const int32_t* pPointer;
-    int32_t uiOffset;
-};
 
 struct RangeView
 {
@@ -5244,10 +5235,6 @@ struct Cls {
     uint8_t unk38;
 };
 
-struct CombatBehaviorThread {
-    uint8_t unk00[0x148];
-    uint32_t eStatus;
-};
 
 extern "C" void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_Actor(Cls* self, CombatBehaviorThread* arg)
 {
@@ -5722,7 +5709,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextGrenade>::EnterCon
 // @f4 0x14088ca50
 namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextGrenade {
 struct SerializedBuffer;
-struct ObjectData;
 struct LoadParameters;
 
 struct CombatPtr
@@ -5733,10 +5719,6 @@ struct CombatPtr
     void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextGrenade(LoadParameters* parameters);
 };
 
-struct AutoSetCurrentCombatBehaviorThread
-{
-    SerializedBuffer* pPreviousThread;
-};
 
 void AutoSetCurrentCombatBehaviorThread_ctor(AutoSetCurrentCombatBehaviorThread* context, SerializedBuffer* buffer);
 void AutoSetCurrentCombatBehaviorThread_dtor(AutoSetCurrentCombatBehaviorThread* context);
@@ -6403,10 +6385,6 @@ int CombatBlackboardMember_GetObjectSize_CombatBlackboardMemberBase_AITimeStamp(
 
 // @f4 0x14088d270
 namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorContextGrenade {
-struct BSFixedString
-{
-    uint64_t pData;
-};
 
 extern BSFixedString CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextGrenade;
 extern uint32_t CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextGrenade; // initialisation flags of the function-local name object
@@ -6804,9 +6782,7 @@ void* CombatBehaviorContextGrenade::QAimController()
 }   // namespace ns_CombatBehaviorContextGrenade_QAimController
 
 // @f4 0x14088d850
-namespace ns_CombatGroup_QCombatBlackboard {
 // src: reasoned name. An object with a void* field at +0x78.
-class CombatBlackboard;
 struct CombatGroup {
     char unk00[0x78];
     CombatBlackboard* pCombatBlackboard;  // 78
@@ -6818,7 +6794,6 @@ CombatBlackboard* CombatGroup::QCombatBlackboard() const
 {
     return pCombatBlackboard;
 }
-}   // namespace ns_CombatGroup_QCombatBlackboard
 
 // @f4 0x14088d860
 namespace ns_CombatController_QCombatStartTimeStamp {
@@ -6918,9 +6893,7 @@ Handle CombatBehaviorContextGrenade::CombatBehaviorContextGrenade_QEquipIndex()
 }   // namespace ns_CombatBehaviorContextGrenade_QEquipIndex
 
 // @f4 0x14088d8a0
-namespace ns_CombatInventoryItemSlot_QEquipSlot {
 // src: reasoned name. An object with a void* field at +0x0.
-class BGSEquipSlot;
 struct CombatInventoryItemSlot {
     BGSEquipSlot* pEquipSlot;  // 0
     const BGSEquipSlot* QEquipSlot() const;
@@ -6931,7 +6904,6 @@ const BGSEquipSlot* CombatInventoryItemSlot::QEquipSlot() const
 {
     return pEquipSlot;
 }
-}   // namespace ns_CombatInventoryItemSlot_QEquipSlot
 
 // @f4 0x14088d8b0
 namespace ns_CombatBehaviorEquipContext_QEquippedItem {
@@ -7603,11 +7575,6 @@ void CreateContextNode_Grenade_SyncThreadSlot() { CombatBehaviorController_pCurr
 
 // @f4 0x14088e230
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextGrenade {
-// src: reasoned name. A record whose 32-bit field at +0x20 holds its state.
-struct CombatBehaviorTreeNode {
-    char unk00[0x20];
-    uint32_t uiChildCount;  // 20
-};
 
 // src: reasoned name (one instance of a filter functor template). Whether the record's state is 1; the functor
 // itself is unused.
@@ -7623,11 +7590,6 @@ bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBehavior
 
 // @f4 0x14088e240
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc1_bool_Actor {
-// src: reasoned name. A record whose 32-bit field at +0x20 holds its state.
-struct CombatBehaviorTreeNode {
-    char unk00[0x20];
-    uint32_t uiChildCount;  // 20
-};
 
 // src: reasoned name (one instance of a filter functor template). Whether the record's state is 1; the functor
 // itself is unused.
@@ -7643,11 +7605,6 @@ bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBehavior
 
 // @f4 0x14088e250
 namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextGrenade {
-// src: reasoned name. A record whose 32-bit field at +0x20 holds its state.
-struct CombatBehaviorTreeNode {
-    char unk00[0x20];
-    uint32_t uiChildCount;  // 20
-};
 
 // src: reasoned name (one instance of a filter functor template). Whether the record's state is 1; the functor
 // itself is unused.

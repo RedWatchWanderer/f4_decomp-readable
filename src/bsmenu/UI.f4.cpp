@@ -35,6 +35,7 @@
 #include "types/MenuModeCounterChangedEvent.h"
 #include "types/UIMessage.h"
 #include "types/TutorialEvent.h"
+#include "types/MenuModeChangeEvent.h"
 
 // @f4 0x142041d60
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -1257,7 +1258,6 @@ private:
 };
 
 
-struct MenuModeChangeEvent;
 struct TutorialEvent;
 struct UIAdvanceMenusFunctionCompleteEvent {
 };
@@ -1982,7 +1982,6 @@ template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {
 
 
 
-struct MenuModeChangeEvent;
 
 class UI : public BSInputEventReceiver,
            public BSTSingletonSDM<UI, BSTSingletonSDMOpStaticBuffer>,
@@ -2977,7 +2976,6 @@ extern BSReadWriteLock MenuStackRWLock;
 
 
 
-struct MenuModeChangeEvent;
 
 // src: PC_PDB_2019 (UI; only the menu stack is used here)
 class UI : public BSInputEventReceiver, public BSTSingletonSDM<UI, BSTSingletonSDMOpStaticBuffer>, public BSTEventSource<MenuOpenCloseEvent>,

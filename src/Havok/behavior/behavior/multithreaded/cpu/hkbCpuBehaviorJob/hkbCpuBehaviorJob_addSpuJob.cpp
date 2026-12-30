@@ -25,6 +25,7 @@
 #include "types/hkaAnimation.h"
 #include "types/hkaAnimationControl.h"
 #include "types/hkaDefaultAnimationControlMapperData.h"
+#include "types/hkaMirroredSkeleton.h"
 
 #ifndef HK_FORCE_INLINE
 #define HK_FORCE_INLINE __forceinline
@@ -49,7 +50,6 @@ class hkaDefaultAnimationControl;
 class hkaDefaultAnimationControlListener;
 class hkaFootPlacementIkSolver;
 struct hkaJobDoneNotifier;
-class hkaMirroredSkeleton;
 class hkaSkeleton;
 class hkaSkeletonMapper;
 class hkbAiControlDriver;

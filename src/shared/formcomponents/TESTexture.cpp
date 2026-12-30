@@ -12,13 +12,10 @@
 #include "shared/ManagedObject.h"
 #include "shared/FixedString.h"
 #include "BaseFormComponent.h"
+#include "BSFixedString.h"
 
 // @f4 0x140169080
 namespace ns_TESTexture_ctor {
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct TESTexture
 {

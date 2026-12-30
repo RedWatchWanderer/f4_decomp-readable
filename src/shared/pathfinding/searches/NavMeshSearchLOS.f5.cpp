@@ -14,6 +14,7 @@
 #include "types/BSNavmeshTriangle.h"
 #include "types/BSNavmeshVertex.h"
 #include "types/BSPathingLOSMap.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x14078aed0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -116,7 +117,6 @@ public:
 };
 typedef BSTSmallArray<Node *, 3> Connections;
 
-struct BSTObjectArenaHeapAlloc;
 template <class T, class Allocator, unsigned N> class BSTObjectArena {
   void *Reserve();
   struct Page;

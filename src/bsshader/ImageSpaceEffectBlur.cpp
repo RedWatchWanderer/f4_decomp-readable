@@ -4,6 +4,7 @@
 #include <math.h>
 #include "shared/ImageSpaceEffectParam.h"
 #include "types/ImageSpaceTexture.h"
+#include "types/MemoryManager.h"
 
 // @f4 0x142897730
 namespace ns_ImageSpaceEffectBlur_ctor {
@@ -237,7 +238,6 @@ extern "C" void ImageSpaceEffectFullScreenBlur_dtor(ImageSpaceEffectFullScreenBl
 
 // @f4 0x142898510
 namespace ns_ImageSpaceEffectFullScreenBlur_Setup {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int* state);

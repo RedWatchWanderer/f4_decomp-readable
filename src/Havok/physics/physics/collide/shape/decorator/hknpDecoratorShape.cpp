@@ -15,19 +15,15 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "types/hknpShapeKeyMask.h"
+#include "hknpCollisionTypes.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpDecoratorShape.h"
 
 // @f4 0x1418976d0
 namespace ns_hknpDecoratorShape_ctor_hknpShape {
-struct hknpShape;
 struct hknpDecoratorShape;
 
-struct hknpShape
-{
-    uint8_t pad0[0x13];
-    unsigned char m_dispatchType; // +0x13
-};
 
-class hkRefCountedProperties;
 struct hknpDecoratorShape
 {
     void* m0; // +0x0
@@ -107,7 +103,6 @@ void hknpDecoratorShape_calcAabb(hknpDecoratorShape* apArg1)
 // @f4 0x141897760
 namespace ns_hknpDecoratorShape_getMutationSignals {
 struct hknpDecoratorShape;
-struct hknpShape;
 
 struct hknpDecoratorShape
 {
@@ -115,17 +110,6 @@ struct hknpDecoratorShape
     hknpShape* m_coreShape; // +0x30
 };
 
-struct hknpShape
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void getType();
-    virtual void calcSize();
-    virtual void calcAabb();
-    virtual void getMutationSignals();
-};
 
 
 void hknpDecoratorShape_getMutationSignals(hknpDecoratorShape* apArg1)
@@ -136,27 +120,8 @@ void hknpDecoratorShape_getMutationSignals(hknpDecoratorShape* apArg1)
 
 // @f4 0x141897780
 namespace ns_hknpDecoratorShape_getNumberOfSupportVertices {
-struct hknpDecoratorShape;
-struct hknpShape;
 
-struct hknpDecoratorShape
-{
-    uint8_t pad0[0x30];
-    hknpShape* m_coreShape; // +0x30
-};
 
-struct hknpShape
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void getType();
-    virtual void calcSize();
-    virtual void calcAabb();
-    virtual void getMutationSignals();
-    virtual void getNumberOfSupportVertices();
-};
 
 
 void hknpDecoratorShape_getNumberOfSupportVertices(const hknpDecoratorShape* apArg1)
@@ -266,31 +231,8 @@ void hknpDecoratorShape_convertVertexIdsToVertices(hknpDecoratorShape* apArg1)
 
 // @f4 0x141897800
 namespace ns_hknpDecoratorShape_getNumberOfFaces {
-struct hknpDecoratorShape;
-struct hknpShape;
 
-struct hknpDecoratorShape
-{
-    uint8_t pad0[0x30];
-    hknpShape* m_coreShape; // +0x30
-};
 
-struct hknpShape
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void getType();
-    virtual void calcSize();
-    virtual void calcAabb();
-    virtual void getMutationSignals();
-    virtual void getNumberOfSupportVertices();
-    virtual void getSupportVertices();
-    virtual void getSupportingVertex();
-    virtual void convertVertexIdsToVertices();
-    virtual void getNumberOfFaces();
-};
 
 
 void hknpDecoratorShape_getNumberOfFaces(const hknpDecoratorShape* apArg1)

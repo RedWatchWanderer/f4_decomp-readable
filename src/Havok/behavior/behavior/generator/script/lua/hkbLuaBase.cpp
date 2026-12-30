@@ -12,6 +12,9 @@
 #include "hkbGeneratorOutput.h"
 #include "hkbContext.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkbSymbolIdMap.h"
+#include "types/hkbEventPayload.h"
+#include "types/hkClass.h"
 
 // @f4 0x1419f7c70
 namespace ns_hkbLuaBase_initLua {
@@ -238,7 +241,6 @@ void hkbLuaBase::openLuaUtilsBase(lua_State* L)
 
 // @f4 0x1419f8260
 namespace ns_hkbLuaBase_LuaOptions_ctor_hkbCharacter {
-class hkbContext;
 struct LuaOptions;
 struct hkbCharacter;
 struct hkbProjectData;
@@ -352,7 +354,6 @@ bool LuaOptions::isValid()
 // @f4 0x1419f8370
 namespace ns_hkbLuaBase_LuaOptions_getLuaState {
 struct LuaOptions;
-struct hkbContext;
 
 struct LuaOptions
 {
@@ -362,10 +363,6 @@ struct LuaOptions
 };
 
 class hkbCharacter;
-struct hkbContext
-{
-    hkbCharacter* m_character; // +0x0
-};
 
 void hkbCharacter_getLuaState(void*);
 
@@ -904,7 +901,6 @@ namespace hkbInternal
     void lua_pushinteger(lua_State* L, int n);
 }
 
-class hkbGeneratorOutput;
 
 // src: Havok (hkaSkeleton)
 class hkaSkeleton
@@ -1271,7 +1267,6 @@ namespace hkbInternal {
 struct lua_State;
 }
 
-class hkbGeneratorOutput;
 
 class hkaSkeleton : public hkReferencedObject {
 public:
@@ -1592,7 +1587,6 @@ namespace hkbInternal
     const char* luaL_checklstring(lua_State* L, int index, size_t* length);
 }
 
-class hkbEventPayload;
 class hkbNode;
 
 // src: Havok (hkbEvent)
@@ -1889,8 +1883,6 @@ namespace hkbInternal
     const char* luaL_checklstring(lua_State* L, int index, size_t* length);
 }
 
-class hkClass;
-class hkbContext;
 
 // src: Havok (hkbWorld)
 class hkbWorld
@@ -1910,20 +1902,6 @@ public:
     hkbWorld* m_world;             // a0
 };
 
-// src: Havok (hkbSymbolIdMap): maps world-wide symbol ids to the ids a behavior graph uses internally.
-class hkbSymbolIdMap
-{
-public:
-    // hkBaseObject / hkReferencedObject slots.  src: Havok
-    virtual ~hkbSymbolIdMap();
-    virtual void __first_virtual_table_function__();
-    virtual const hkClass* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const hkClass* cls) const;
-    virtual void deleteThisReferencedObject() const;
-
-    // src: reasoned (takes the world variable id, returns the behavior's id, negative when not mapped)
-    virtual int getInternal(int externalId) const;
-};
 
 // src: Havok (hkbBehaviorGraph)
 class hkbBehaviorGraph
@@ -2106,7 +2084,6 @@ namespace hkbInternal
     struct lua_State;
 }
 
-class hkbContext;
 
 // src: Havok (hkbCharacterControllerDriver, reduced)
 class hkbCharacterControllerDriver : public hkReferencedObject
@@ -2771,11 +2748,6 @@ public:
   hkArray<hkbVariableInfo> m_variableInfos, m_characterPropertyInfos;
   hkArray<int> m_eventInfos;
   hkArray<hkbVariableBounds> m_variableBounds;
-};
-class hkbSymbolIdMap : public hkReferencedObject {
-public:
-  virtual int getExternal(int) const;
-  virtual int getInternal(int) const;
 };
 class hkbBehaviorGraph {
 public:
@@ -8160,14 +8132,6 @@ void hkbBehaviorGraph::setVariableValueWord<short>(int externalVariableIndex, sh
 
 // @f4 0x141a01dc0
 namespace ns_hkbBehaviorGraph_setVariableValueWord_int {
-struct hkbSymbolIdMap {
-	virtual void v0();
-	virtual void v1();
-	virtual void getClassType();
-	virtual void deleteThisReferencedObject();
-	virtual void getExternal();
-	virtual int getInternal(int external) const;
-};
 struct hkbBehaviorGraphData {
 	char pad[0x50];
 	hkbVariableBounds* m_bounds;
@@ -8204,14 +8168,6 @@ void hkbBehaviorGraph::setVariableValueWord<int>(int externalVariableIndex, int 
 
 // @f4 0x141a01e40
 namespace ns_hkbBehaviorGraph_setVariableValueWord_float {
-struct hkbSymbolIdMap {
-	virtual void v0();
-	virtual void v1();
-	virtual void getClassType();
-	virtual void deleteThisReferencedObject();
-	virtual void getExternal();
-	virtual int getInternal(int external) const;
-};
 struct hkbVariableValue {
 	int m_value;
 	template <typename T> T get() const { union { int i; T t; } u; u.i = m_value; return u.t; }
@@ -8260,22 +8216,7 @@ public:
     virtual ~hkbGenerator();
 };
 
-class hkbSymbolIdMap
-{
-public:
-    virtual ~hkbSymbolIdMap();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Unused4();
-    virtual int getInternal(int externalId) const;
-};
 
-struct hkbVariableBounds
-{
-    int m_min;
-    int m_max;
-};
 
 struct hkVariableBoundsArray
 {
@@ -8370,20 +8311,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 void* hkQuaternionf_operator_new()
 {
@@ -8405,20 +8332,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 void* hkVector4f_operator_new()
 {

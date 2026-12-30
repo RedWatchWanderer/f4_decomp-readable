@@ -898,7 +898,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
@@ -938,7 +937,6 @@ struct ActorRef {
     }
   }
 };
-class CombatGroup;
 class CombatBehaviorController;
 class TaskQueueInterface;
 enum PROCESS_TYPE { PROCESS_HIGH };

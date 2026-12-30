@@ -780,11 +780,6 @@ hknpCompoundShape::hknpCompoundShape(hkFinishLoadedObjectFlag flag)
 namespace ns_hknpCompoundShape_selectLevelOfDetail {
 
 
-struct hknpBody
-{
-    char pad00[0x76];
-    uint16_t m_maxContactDistance;
-};
 
 struct hknpCdBody
 {

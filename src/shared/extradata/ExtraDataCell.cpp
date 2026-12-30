@@ -9,6 +9,7 @@
 #include "BSExtraData.h"
 #include "types/bhkWorld.h"
 #include "types/BGSGodRays.h"
+#include "types/CellHfCollision.h"
 
 // @f4 0x14007f070
 namespace ns_ExtraCell3D_ctor {
@@ -78,7 +79,6 @@ class bhkWorld : public NiRefObject
 
 
 // src: RTTI
-class CellHfCollision;
 class ExtraHavok : public BSExtraData
 {
 public:
@@ -464,13 +464,6 @@ ExtraDetachTime* ExtraDetachTime_ctor(ExtraDetachTime* self)
 
 // @f4 0x14007f4c0
 namespace ns_ExtraCellGodRays_ctor {
-// src: RTTI ??_7ExtraCellGodRays@@6B@
-struct BSExtraData {
-    virtual ~BSExtraData() {}
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cEtype;
-};
 
 // src: RTTI ??_7ExtraCellGodRays@@6B@
 struct ExtraCellGodRays : BSExtraData {

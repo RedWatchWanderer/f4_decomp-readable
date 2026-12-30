@@ -7,6 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "types/hkTrackerLayoutBlock.h"
+#include "types/hkTrackerTypeTreeNode.h"
 
 // @f4 0x141ac0e80
 struct Manager
@@ -219,7 +220,6 @@ struct ThreadState {
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class hkTrackerTypeTreeNode;
 struct hkTrackerLayoutBlock {
     hkTrackerTypeTreeNode* m_type;
     void* m_start;

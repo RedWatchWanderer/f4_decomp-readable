@@ -17,6 +17,7 @@
 #include "havok_base.h"
 #include "types/hknpExternMeshShapeGeometry.h"
 #include "types/hknpExternMeshShapeData.h"
+#include "types/hknpShapeTagPathEntry.h"
 
 // @f4 0x141e253d0
 int hkMath_min2_int_int_hknpExternMeshShape(int apArg1, int apArg2)
@@ -245,13 +246,6 @@ protected:
 
 
 
-struct __declspec(align(16)) hknpShapeTagPathEntry
-{
-    const hknpShape* m_parentShape;
-    const hknpShape* m_shape;
-    hkUint32 m_shapeKey;
-    hkUint16 m_shapeTag;
-};
 
 
 struct hknpShapeCollector

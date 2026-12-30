@@ -10,6 +10,7 @@
 #include "types/BGSMaterialType.h"
 #include "types/BGSPreviewTransform.h"
 #include "types/BGSSoundTagComponent.h"
+#include "types/BGSTransform.h"
 
 // @f4 0x1403a2be0
 namespace ns_TESObjectLAND_PreloadGrassData {
@@ -17,7 +18,6 @@ class ScrapHeap;
 class NiNode;
 class BSTriShape;
 class BGSTextureSet;
-class BGSTransform;
 class TESFileArray;
 class TESObjectCELL;
 

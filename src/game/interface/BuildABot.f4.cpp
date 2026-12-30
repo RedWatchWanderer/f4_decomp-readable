@@ -37,6 +37,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BSFadeNode.h"
 #include "types/BGSKeyword.h"
+#include "types/BSInputEventQueue.h"
 
 // @f4 0x1409e6e20
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -312,10 +313,6 @@ inline void GeometrySet::Clear() {
   uiLastFree = uiSize;
 }
 
-class BSInputEventQueue {
-public:
-  void RestartTimeCount(BSInputEventReceiver &arReceiver);
-};
 class BSInputEnableLayer {
 public:
   unsigned int DecRef();
@@ -1292,7 +1289,6 @@ void DetachMod3d(NiAVObject *ap3d,
 namespace ns_BuildABot_SwapMods {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class TESObjectCELL;
 class BGSInventoryList;
 
 namespace BSCRC32 {

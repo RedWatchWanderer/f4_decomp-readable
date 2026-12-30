@@ -30,12 +30,6 @@ extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
-// A heap-allocated record with a virtual destructor.
-class PackageLocation
-{
-public:
-    virtual ~PackageLocation();
-};
 
 PackageLocation* PackageLocation_ctor(void* memory);
 void PackageLocation_Copy(PackageLocation* record, PackageLocation* source, int32_t flags);

@@ -11,6 +11,9 @@
 #include "NiRefObject.h"
 #include "shared/Point3.h"
 #include "shared/FixedString.h"
+#include "types/NiPoint3Interpolator.h"
+#include "types/NiInterpolator.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c3aac0
 extern "C" {
@@ -351,7 +354,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-class NiPoint3Interpolator;
 class NiFloatsExtraData;
 float NiFloatsExtraData_GetValue(NiFloatsExtraData* data, uint32_t index);   // the float at that index
 
@@ -582,61 +584,6 @@ NiFloatsExtraDataPoint3Controller* NiFloatsExtraDataPoint3Controller_ctor(NiFloa
 
 // @f4 0x141c3b140
 namespace ns_NiFloatsExtraDataPoint3Controller_InterpolatorIsCorrectType {
-// NiFloatsExtraDataPoint3Controller_InterpolatorIsCorrectType: calls virtual function 49 of the given object (this object is not used).
-// src: reasoned (name unknown)
-class NiInterpolator {
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
-    virtual void Unk2D();
-    virtual void IsBoolValueSupported();
-    virtual void IsFloatValueSupported();
-    virtual void IsQuaternionValueSupported();
-    virtual void IsPoint3ValueSupported();  // 188
-};
 
 struct NiFloatsExtraDataPoint3Controller {
     uint64_t unk00;  // 00
@@ -689,7 +636,6 @@ void* NiFloatsExtraDataPoint3Controller_scalar_deleting_dtor(void** self, uint32
 
 // @f4 0x141c3b1e0
 namespace ns_NiFloatsExtraDataPoint3Controller_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiFloatsExtraDataPoint3Controller_ms_RTTI;
 
 class NiFloatsExtraDataPoint3Controller {

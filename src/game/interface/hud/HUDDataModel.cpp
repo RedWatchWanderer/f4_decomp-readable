@@ -23,6 +23,14 @@
 #include "BSTSingletonSDM.h"
 #include "shared/BSTValueRequestEvent.h"
 #include "types/FaderMenuDisplayState.h"
+#include "types/HUDExplosivesDataModel.h"
+#include "types/HUDDirectionalHitIndicatorDataModel.h"
+#include "types/HUDAmmoCountModel.h"
+#include "types/HUDPerkVaultBoyModel.h"
+#include "BSFixedString.h"
+#include "types/HUDEnemyHealthDisplayData.h"
+#include "types/HUDEnemyHealthDisplayEvent.h"
+#include "types/SaveLoadMessageStringData.h"
 
 // @f4 0x140a50c90
 namespace ns_HUDDataModel_lambda_3917b636_operator_call {
@@ -894,30 +902,14 @@ struct HUDRadiationModel
 	char data[0x278];
 };
 
-struct HUDExplosivesDataModel
-{
-	char data[0x58];
-};
 
-struct HUDDirectionalHitIndicatorDataModel
-{
-	char data[0x78];
-};
 
-struct HUDAmmoCountModel
-{
-	char data[0x28];
-};
 
 struct HUDMessagesModel
 {
 	char data[0x160];
 };
 
-struct HUDPerkVaultBoyModel
-{
-	char data[0xd8];
-};
 
 struct HUDNotificationsModel
 {
@@ -4855,24 +4847,10 @@ Object* Object::BSTEventSource_VATSForcedEnemyHealthPercentEvent_ctor()
 
 // @f4 0x140a55c80
 namespace ns_BSTOptional_HUDEnemyHealthDisplayData_ctor_HUDDataModel {
-// src: modding community (BSFixedString: one pooled string handle).
-struct BSFixedString {
-    void* pData;  // 00
-};
 
 void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* other);  // BSFixedString's copy constructor
 
 
-// src: reasoned name. The value kept by the optional, as its members are copied.
-struct HUDEnemyHealthDisplayData {
-    BSFixedString TargetName;  // 00
-    uint32_t EnemyHealth;  // 08
-    uint32_t BackgroundHealth;  // 0C
-    uint8_t UseHUDWarningColor;  // 10
-    uint8_t ShowLegendaryIcon;  // 11
-    uint8_t ShowSkullIcon;  // 12
-    char unk13[0x5];
-};
 
 // src: reasoned name. An optional value with its flag at +0x18.
 struct Optional_CopiedValue_s0_48_4c_110_111_112 {
@@ -4921,24 +4899,10 @@ NiObject* BSTOptional_SaveLoadMessageStringData_ctor_HUDDataModel(NiObject* obje
 
 // @f4 0x140a566f0
 namespace ns_BSTValueEvent_HUDEnemyHealthDisplayData_ctor {
-// src: modding community (BSFixedString: one pooled string handle).
-struct BSFixedString {
-    void* pData;  // 00
-};
 
 void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* other);  // BSFixedString's copy constructor
 
 
-// src: reasoned name. The value kept by the optional, as its members are copied.
-struct HUDEnemyHealthDisplayData {
-    BSFixedString TargetName;  // 00
-    uint32_t EnemyHealth;  // 08
-    uint32_t BackgroundHealth;  // 0C
-    uint8_t UseHUDWarningColor;  // 10
-    uint8_t ShowLegendaryIcon;  // 11
-    uint8_t ShowSkullIcon;  // 12
-    char unk13[0x5];
-};
 
 // src: reasoned name. An optional value with its flag at +0x18.
 struct Optional_CopiedValue_s0_48_4c_110_111_112 {
@@ -5585,24 +5549,10 @@ void* HUDAmmoCountModel_ctor(void* apThis)
 
 // @f4 0x140a57b70
 namespace ns_HUDEnemyHealthDisplayEvent_ctor {
-// src: modding community (BSFixedString: one pooled string handle).
-struct BSFixedString {
-    void* pData;  // 00
-};
 
 void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* other);  // BSFixedString's copy constructor
 
 
-// src: reasoned name. The value kept by the optional, as its members are copied.
-struct HUDEnemyHealthDisplayData {
-    BSFixedString TargetName;  // 00
-    uint32_t EnemyHealth;  // 08
-    uint32_t BackgroundHealth;  // 0C
-    uint8_t UseHUDWarningColor;  // 10
-    uint8_t ShowLegendaryIcon;  // 11
-    uint8_t ShowSkullIcon;  // 12
-    char unk13[0x5];
-};
 
 // src: reasoned name. An optional value with its flag at +0x18.
 struct HUDEnemyHealthDisplayEvent {
@@ -5688,11 +5638,6 @@ HUDTargetHealthModel* HUDTargetHealthModel_ctor(HUDTargetHealthModel* apThis)
 
 // @f4 0x140a57c40
 namespace ns_SaveLoadMessageStringData_ctor_HUDDataModel {
-// src: reasoned name. Two strings side by side (copied by 0x141b42770 and 0x141b41d70).
-struct SaveLoadMessageStringData {
-    void* MessageString;   // 00
-    void* SoundIDString;  // 08
-};
 
 void BSFixedStringCS_ctor_2(void* string, const void* other);  // copies the first string
 void BSFixedString_ctor_2(void* string, const void* other);  // copies the second string
@@ -5709,11 +5654,6 @@ SaveLoadMessageStringData* SaveLoadMessageStringData_ctor_HUDDataModel(SaveLoadM
 
 // @f4 0x140a57c70
 namespace ns_SaveLoadMessageStringData_ctor_char {
-// src: reasoned name. Two strings side by side.
-struct SaveLoadMessageStringData {
-    void* MessageString;   // 00
-    void* SoundIDString;  // 08
-};
 
 void BSFixedStringCS_ctor_char(void* string, const void* source);  // builds the first string
 void BSFixedString_ctor_char(void* string, const void* source);  // builds the second string
@@ -10384,7 +10324,6 @@ namespace BSTGlobalEvent
 }
 
 
-class HUDEnemyHealthDisplayEvent;
 
 namespace BSTGlobalEvent
 {

@@ -28,6 +28,8 @@
 #include "types/ShowingFeaturedItemVaultBoyEvent.h"
 #include "types/ThrottleMessageData.h"
 #include "types/BSFixedStringCS.h"
+#include "types/HUDModeInitParams.h"
+#include "types/HUDMessageDisplayDataEvent.h"
 
 // @f4 0x140a486e0
 namespace ns_HUDMessagesModel_lambda_3917b636_operator_call {
@@ -74,7 +76,6 @@ bool HUDMessagesModel_lambda_4b841932_operator_call(void* context, Entry** item)
 namespace ns_HUDMessagesModel_ctor {
 struct ClearHUDMessagesEvent;
 struct HUDModeEvent;
-struct HUDModeInitParams;
 
 template <class E> class BSTEventSource;
 template <class E> class BSTEventSource {
@@ -1873,7 +1874,6 @@ void MemoryManager_UpdateInitState(void* a, uint32_t* b);
 void MemoryManager_Deallocate(void* a, void* sink, uint32_t c);
 }
 
-class HUDMessageDisplayDataEvent {};
 
 template <class T>
 class BSTEventSink {

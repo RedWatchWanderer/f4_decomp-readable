@@ -38,32 +38,6 @@ public:
     const char* GetDisplayFullName();
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer& operator=(T* object)
-    {
-        if (m_pObject != object) {
-            if (object)
-                object->IncRefCount();
-            T* previous = m_pObject;
-            m_pObject = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {

@@ -23,6 +23,8 @@
 #include "shared/RefBase.h"
 #include "shared/RefStub.h"
 #include "NiPointer.h"
+#include "types/BSGeometry.h"
+#include "types/BSRenderPass.h"
 
 // @f4 0x1428352a0
 namespace ns_NVFlex_DebrisInstanceGroup_dtor {
@@ -146,10 +148,6 @@ struct Functor {
     void* m_o8;
 };
 
-struct BSGeometry {
-    uint8_t m_o0[0x108];
-    uint64_t m_uFlags;
-};
 
 struct DebrisInstanceNode {
     uint8_t m_o0[8];
@@ -501,7 +499,6 @@ extern "C" void NVFlex_DebrisInstanceGroupPass_dtor(DebrisInstanceGroupPass* sel
 // @f4 0x142835b50
 namespace ns_NVFlex_DebrisInstanceGroupPass_Render_BSShaderAccumulator {
 struct DebrisInstanceGroupPass;
-struct BSRenderPass;
 struct Localm28;
 
 struct DebrisInstanceGroupPass
@@ -511,11 +508,6 @@ struct DebrisInstanceGroupPass
     void Render(unsigned __int64 auiArg1, unsigned int auiArg2);
 };
 
-struct BSRenderPass
-{
-	char pad00[0x4c];
-	unsigned char eAccumulationHint;
-};
 
 struct Localm28
 {

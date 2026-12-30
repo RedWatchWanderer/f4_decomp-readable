@@ -71,20 +71,6 @@ void BSPositionData_RegisterStreamables(void)
 
 // @f4 0x141baa2d0
 namespace ns_BSPositionData_SaveBinary {
-struct NiBinaryStream {
-    virtual ~NiBinaryStream();
-    virtual void Slot1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual size_t DoWrite(const void* data, size_t size) = 0;
-    size_t m_uiAbsoluteCurrentPos;
-
-    void Write(const void* data, size_t size) {
-        m_uiAbsoluteCurrentPos += DoWrite(data, size);
-    }
-};
 
 class NiStream {
 public:

@@ -15,6 +15,7 @@
 #include "shared/MovementAgent.h"
 #include "Actor.h"
 #include "shared/BSTDerivedCreator.h"
+#include "shared/IMovementControllerRegisterInterface.h"
 
 // @f4 0x140f3a780
 TwoPointers* MovementHandlerAgentStairsHelper_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -187,7 +188,6 @@ void MovementHandlerAgentStairsHelper_RegisterWithController(UnkObject* self, vo
 
 // @f4 0x140f3a9e0
 namespace ns_MovementHandlerAgentStairsHelper_UnregisterWithController {
-class IMovementControllerRegisterInterface;
 struct MovementHandlerAgentStairsHelper {
     void* f000; void* f008; void* f010; void* f018; void* f020;
     IMovementControllerRegisterInterface* pRegisterInterface;

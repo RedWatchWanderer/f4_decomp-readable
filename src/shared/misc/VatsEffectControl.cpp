@@ -5111,7 +5111,6 @@ void* VatsEffectTarget::QEnabledParts() {
 }   // namespace ns_VatsEffectTarget_QEnabledParts
 
 // @f4 0x1401ed470
-namespace ns_VatsEffectTarget_QHasOcclusionQueries {
 struct VatsEffectTarget
 {
     uint8_t unknown000[0x88];
@@ -5126,7 +5125,6 @@ bool VatsEffectTarget::QHasOcclusionQueries()
         return false;
     return true;
 }
-}   // namespace ns_VatsEffectTarget_QHasOcclusionQueries
 
 // @f4 0x1401ed490
 // Returns the object itself.

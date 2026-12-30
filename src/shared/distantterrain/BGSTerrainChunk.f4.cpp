@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "types/BGSTerrainNode.h"
 #include "types/BGSTerrainChunk.h"
+#include "types/BSMultiBound.h"
 
 // @f4 0x1407b8e10
 namespace ns_BGSBtrDB_Request {
@@ -350,7 +351,6 @@ public:
     void* unk138;
 };
 
-class BSMultiBound;
 class BSMultiBoundNode : public NiNode {
 public:
     void SetCullingMode(uint32_t auiMode) { uiCullingMode = auiMode; }

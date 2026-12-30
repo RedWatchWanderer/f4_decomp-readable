@@ -78,6 +78,8 @@
 #include "types/BSPathingSolution.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "BSTSingletonImplicit.h"
+#include "shared/CombatBehaviorNode.h"
+#include "types/CombatBehaviorController.h"
 
 // @f4 0x14086ead0
 namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge {
@@ -378,7 +380,6 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc(int64_t self,int
 // @f4 0x14086ede0
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_float_CombatBehaviorMemberFunc1 {
 struct Object;
-struct CombatBehaviorThread;
 
 struct Member28_Object
 {
@@ -392,11 +393,6 @@ struct Object
 	unsigned char u48;
 };
 
-struct CombatBehaviorThread
-{
-	char pad00[0x148];
-	unsigned int eStatus;
-};
 
 unsigned char CombatBehaviorFunc1_operator_cast_bool_bool_CombatBehaviorMemberFunc1(void*);
 void CombatBehaviorThread_Descend_uint(CombatBehaviorThread*, unsigned int);
@@ -1019,7 +1015,6 @@ void CombatBehaviorTreeNodeObject_Enter_CombatBehaviorFallbackSelector_NextChild
 
 // @f4 0x14086f440
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAOEAttack_Enter {
-struct CombatBehaviorNode;
 
 // Per-node frame: two cleared handles and two scores starting at the lowest float.
 struct AttackFrame
@@ -1645,11 +1640,6 @@ public:
 
 
 
-// What a behavior thread belongs to.  src: reasoned (the combat controller at +0x68)
-struct CombatBehaviorController {
-    uint8_t pad000[0x68];
-    CombatController* pCombatController;
-};
 
 // One running behavior tree.  src: RTTI
 class CombatBehaviorThread {
@@ -4630,10 +4620,6 @@ namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyCharge_Co
 extern int CombatPathingGoalPolicyCharge_GetClassType_local_static_guard;
 extern int CombatPathingGoalPolicyCharge_GetClassType_uiclassType;
 
-struct CombatPathingGoalPolicy
-{
-    uint8_t unknown000[0x20];
-};
 
 struct GoalContainer
 {
@@ -6650,10 +6636,6 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorFallbackSelector_Ne
 
 // @f4 0x140875de0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_GetType {
-struct BSFixedString
-{
-    const char* pData;
-};
 
 extern BSFixedString CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAOEAttack;
 extern uint32_t CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAOEAttack;
@@ -6924,7 +6906,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_GetType()
 
 // @f4 0x1408762c0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSetBlackboardFlag_GetType {
-struct BSFixedString { uint8_t unknown0[8]; };
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorSetBlackboardFlag;
 extern BSFixedString CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSetBlackboardFlag;
 extern void* atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSetBlackboardFlag;
@@ -7265,7 +7246,6 @@ public:
 };
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
-class CombatBehaviorContextChargingMovement : public CombatBehaviorContextCloseMovement {};
 template<class Context, class FunctionType> class CombatBehaviorMemberFunc {
 public:
     FunctionType Function;
@@ -7465,7 +7445,6 @@ struct Object
     unsigned char m10; // +0x10
 };
 
-class BSNavmesh;
 struct CombatNavmeshSearchNode
 {
     BSNavmesh* pNavMesh; // +0x0
@@ -7666,25 +7645,6 @@ public:
     CombatPathingGoal* pLastSearchedNode;   // +0x118
 };
 
-// The policy's pointer at +0x28; its +0x68 is compared with 3.
-class CombatTargetLocationSearch
-{
-public:
-    unsigned long long unk00;    // +0x00
-    unsigned long long unk08;    // +0x08
-    unsigned long long unk10;    // +0x10
-    unsigned long long unk18;    // +0x18
-    unsigned long long unk20;    // +0x20
-    unsigned long long unk28;    // +0x28
-    unsigned long long unk30;    // +0x30
-    unsigned long long unk38;    // +0x38
-    unsigned long long unk40;    // +0x40
-    unsigned long long unk48;    // +0x48
-    unsigned long long unk50;    // +0x50
-    unsigned long long unk58;    // +0x58
-    unsigned long long unk60;    // +0x60
-    unsigned int eState;        // +0x68
-};
 
 class CombatChargingSearchData
 {
@@ -8040,10 +8000,6 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathingSearchPolic
 
 // @f4 0x140876d90
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel {
-struct CombatNavmeshSearchNode
-{
-    uint8_t unk00[8];
-};
 
 struct SearchNode
 {
@@ -10617,7 +10573,6 @@ StaticObject* FixedStrings_QAttackStopEvent()
 // @f4 0x140878f50
 namespace ns_CombatActorHitEvent_QAttacker {
 // src: reasoned name. An object with a void* field at +0x0.
-class Actor;
 struct CombatActorHitEvent {
     Actor* pAttacker;  // 0
     void* QAttacker() const;
@@ -10633,7 +10588,6 @@ void* CombatActorHitEvent::QAttacker() const
 // @f4 0x140878f60
 namespace ns_CombatMeleeAttackEvent_QAttacker {
 // src: reasoned name. An object with a void* field at +0x0.
-class Actor;
 struct CombatMeleeAttackEvent {
     Actor* pAttacker;  // 0
     void* QAttacker() const;
@@ -10852,7 +10806,6 @@ void* CombatController_QCombatInventory(const FieldHolder_ptr_50* holder)
 // @f4 0x140879080
 namespace ns_CombatBehaviorThread_QCompleted {
 // src: reasoned name. The fields this function touches.
-class CombatBehaviorTreeNode;
 struct CombatBehaviorThread {
     char unk0[0x138];
     CombatBehaviorTreeNode* pCurrentNode;  // 138
@@ -12516,9 +12469,6 @@ struct BGSSaveFormBuffer {
     uint32_t iBufferPosition;
 };
 
-struct AITimer {
-    uint64_t unk00;
-};
 
 struct Record {
     uint64_t unk00;

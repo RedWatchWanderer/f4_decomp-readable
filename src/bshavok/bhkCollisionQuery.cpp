@@ -169,10 +169,6 @@ uint64_t* bhkCollisionQuery_RequestQuery(uint64_t* a1, int64_t a2)
 
 // @f4 0x141dbcde0
 namespace ns_bhkCollisionQuery_CancelQuery {
-struct bhkCollisionQueryResultHandle
-{
-    uint64_t ullData;
-};
 
 extern uint64_t ullRayCastRequestedBegin;
 extern uint64_t ullRayCastRequestedEnd;
@@ -1327,10 +1323,6 @@ inline void hkDeallocateStackInline(T* elements, int numElements)
     hkStackAllocator().blockFree(elements, numBytes);
 }
 
-// class key unknown (no RTTI)
-struct hknpRayCastQuery {
-    uint8_t data[0x60];  // src: reasoned (the size the code uses)
-};
 
 // Takes numElements Ts from the thread's Havok stack allocator; what names the use.  src: modding community (Buffout 4 PDB)
 template <>
@@ -2418,10 +2410,6 @@ void Array::ClearAndDeallocate() {
 
 // @f4 0x141dc0630
 namespace ns_hkArray_hknpRayCastQuery_hkContainerHeapAllocator_dtor {
-struct hknpRayCastQuery
-{
-    float coefficients[24];
-};
 
 struct HeapAllocator
 {
@@ -2849,10 +2837,8 @@ void* bhkCollisionQueryRequest_operator_assign(Object2* apArg1, Object* apArg2)
 }   // namespace ns_bhkCollisionQueryRequest_operator_assign
 
 // @f4 0x141dc1060
-namespace ns_bhkCollisionQueryRequest_Cancel {
 struct bhkCollisionQueryRequest;
 
-class hknpShape;
 struct bhkCollisionQueryRequest
 {
     uint8_t pad0[0x38];
@@ -2892,7 +2878,6 @@ void bhkCollisionQueryRequest::Cancel()
     }
     spShape = 0;
 }
-}   // namespace ns_bhkCollisionQueryRequest_Cancel
 
 // @f4 0x141dc11c0
 namespace ns_hkArrayBase_hknpShape_clearAndDeallocate {

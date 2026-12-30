@@ -69,6 +69,8 @@
 #include "types/FORM.h"
 #include "types/FORM_GROUP.h"
 #include "types/BGSStoryEvent.h"
+#include "types/NiTimeController.h"
+#include "types/Script.h"
 
 // @f4 0x1404ef090
 namespace ns_Script_MessageFunction {
@@ -1454,7 +1456,6 @@ public:
 
 // A scene graph object (NiObject, NiObjectNET and NiAVObject folded into one; layout after the reference count is
 // reasoned, the names from 0x110 on are guesses).
-class NiTimeController;
 class NiAVObject : public NiRefObject {
 public:
     // Unused placeholder slots: they only place the node cast at its real vtable offset.
@@ -2747,9 +2748,6 @@ bool Script::StopWaitingFunction(const SCRIPT_PARAMETER *apParameters, const cha
 
 // @f4 0x140502610
 namespace ns_Script_PlayMagicEffect {
-class Script;
-class TESObjectCELL;
-class TESEffectShader;
 class BGSArtObject;
 
 // stand-in: the visuals that override an effect's own hit shader and art
@@ -4619,10 +4617,6 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<DisplayInventoryFu
 // @f4 0x140514b90
 namespace ns_TESObjectREFR_ForEachInventoryItem_DisplayInventoryFunctor {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -4681,10 +4675,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 // @f4 0x140514c20
 namespace ns_TESObjectREFR_ForEachInventoryItem_GatherDataFunctor {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

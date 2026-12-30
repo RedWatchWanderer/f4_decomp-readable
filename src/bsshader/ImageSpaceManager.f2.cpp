@@ -6,6 +6,7 @@
 #include <math.h>
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "types/BSRenderPass.h"
 
 // @f4 0x1427dac90
 extern char PushedData[];
@@ -119,7 +120,6 @@ struct BSShadowFrustumLight {
   char settings[0x160];
   float rangeEnd, rangeStart;
 };
-struct BSRenderPass;
 struct BSImagespaceShaderVLSSliceCoord {
   // src: RTTI and the geometry setup slot of the slice-coordinate shader.
   void SetupGeometry(BSRenderPass *pass);
@@ -257,7 +257,6 @@ struct BSShadowFrustumLight {
   char settings[0x160];
   float rangeEnd, rangeStart;
 };
-struct BSRenderPass;
 struct BSImagespaceShaderVLSSliceInterp {
   // src: RTTI and the geometry setup slot of the slice-interpolation shader.
   void SetupGeometry(BSRenderPass *pass);

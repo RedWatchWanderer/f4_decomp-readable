@@ -12,6 +12,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "types/hkBool.h"
+#include "types/hkDataClassImpl.h"
+#include "types/hkDataObjectImpl.h"
 
 // @f4 0x1417f2020
 namespace ns_SeenObjects_dtor {
@@ -112,13 +114,6 @@ public:
     unsigned long m_slotID;
 };
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
 
 template<typename T> class hkThreadLocalData;
@@ -345,7 +340,6 @@ struct Object
     int mc; // +0xc
 };
 
-class hkDataClassImpl;
 struct hkDataClass
 {
     hkDataClassImpl* m_impl; // +0x0
@@ -654,7 +648,6 @@ namespace ns_hkArray_hkDataObject_hkContainerHeapAllocator_expandOne {
 // Common/Base/Container/hkContainerAllocators.h
 // src: PC_PDB_2019 0x1417f2aa0 (the real name: class hkDataObject & hkArray<class hkDataObject,struct hkContainerHeapAllocator>::expandOne(void)); 0x1414d7200 (hkArrayUtil::_reserveMore)
 
-class hkDataObjectImpl;
 
 // src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObject.h and hkDataObject.inl (the null constructor)
 class hkDataObject
@@ -741,12 +734,6 @@ template hkDataObject& hkArray<hkDataObject, hkContainerHeapAllocator>::expandOn
 
 // @f4 0x1417f2b60
 namespace ns_hkMap_findOrInsertKey_int_HandleOps {
-// The key a map stores: 16 bytes, always taken by value.
-class hkDataObject_Handle
-{
-public:
-    unsigned char Data[16];
-};
 
 // The shared object the map inserts through (the shared symbols do not name it).
 class MapGlobal
@@ -1096,12 +1083,6 @@ void HandleMap::hkMapBase_hkDataObject_Handle_int_HandleOps_init(void* ptr, int 
 
 // @f4 0x1417f2ff0
 namespace ns_hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_insert {
-// The key a map stores: 16 bytes, always taken by value.
-class hkDataObject_Handle
-{
-public:
-    unsigned char Data[16];
-};
 
 // The shared object the map inserts through (the shared symbols do not name it).
 class MapGlobal

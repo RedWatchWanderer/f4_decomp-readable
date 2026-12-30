@@ -13,6 +13,8 @@
 #include "TESForm.h"
 #include "shared/IFormFactory.h"
 #include "types/BSParticleShaderProperty.h"
+#include "NiPoint3.h"
+#include "types/BSEffectShaderProperty.h"
 
 // @f4 0x14038e7e0
 namespace ns_BGSShaderParticleGeometryData_ctor {
@@ -631,12 +633,6 @@ extern const void* const BSParticleShaderCubeEmitter_vftable[];
 
 void BSParticleShaderEmitter_ctor(void* self);
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct BSParticleShaderCubeEmitter
 {
@@ -1738,31 +1734,11 @@ void BGSShaderParticleGeometryData_SetData_float_Table::BGSShaderParticleGeometr
 }
 
 // @f4 0x140390a80
-namespace ns_BSEffectShaderProperty_SetEnvCubeEmitter {
 class BSParticleShaderCubeEmitter;
-struct BSEffectShaderProperty {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t m_kName;
-    uint64_t m_spControllers;
-    uint64_t pExtra;
-    uint64_t unk28;
-    uint64_t ulFlags;
-    uint64_t kRenderPassList;
-    uint64_t kDebugRenderPassList;
-    uint64_t pFadeNode;
-    uint64_t pEffectData;
-    uint64_t pMaterial;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* pEnvCubeEmitter;
-    void SetEnvCubeEmitter(BSParticleShaderCubeEmitter* value);
-};
 
 void BSEffectShaderProperty::SetEnvCubeEmitter(BSParticleShaderCubeEmitter* value) {
     pEnvCubeEmitter = value;
 }
-}   // namespace ns_BSEffectShaderProperty_SetEnvCubeEmitter
 
 // @f4 0x140390a90
 void BSParticleShaderCubeEmitter_SetEnvCubeSize(void* self, float value)

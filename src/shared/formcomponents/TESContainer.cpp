@@ -42,6 +42,9 @@
 #include "types/BGSEquipType.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSKeywordForm.h"
+#include "types/TESObject.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14014e1a0
 namespace ns_TESContainer_lambda_3763db3e_ctor {
@@ -463,7 +466,6 @@ struct MemoryContextScope {
     int32_t saved;
 };
 
-class ContainerItemExtra;
 void ContainerItemExtra_dtor(ContainerItemExtra* extra);
 
 class TESBoundObject;
@@ -509,11 +511,6 @@ void TESContainer::RemoveContainerObject(ContainerObject* apCObj)
 
 // @f4 0x14014eff0
 namespace ns_TESContainer_HasObject_TESObject {
-struct TESObject
-{
-    uint8_t unknown000[0x14];
-    uint32_t iFormID;
-};
 
 struct ContainerObject
 {
@@ -843,7 +840,6 @@ public:
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class TESObjectCELL;
@@ -883,11 +879,6 @@ bool TESContainer::ContainerCanHoldForm(const TESForm* form)
 
 // @f4 0x14014f320
 namespace ns_TESContainer_IsGold {
-// An object with its kind at +0x14.  src: reasoned name
-struct TESObject {
-    char unknown000[0x14];
-    uint32_t iFormID;
-};
 
 // True for an object of kind 15.
 bool TESContainer_IsGold(const TESObject* object)
@@ -902,9 +893,7 @@ namespace ns_TESContainer_GetFilteredObjects {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 class TESBoundObject;
-class ContainerItemExtra;
 
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
@@ -932,13 +921,6 @@ public:
     }
 };
 
-// One entry of a container.  src: PC_PDB_2019 ContainerObject
-class ContainerObject {
-public:
-    int32_t i_count;
-    TESBoundObject* pObj;
-    ContainerItemExtra* pItemExtra;
-};
 
 
 // src: PC_PDB_2019 TESContainer
@@ -1092,7 +1074,6 @@ void* ContainerItemExtra_scalar_deleting_dtor(void* object, uint32_t flags)
 namespace ns_ContainerObject_scalar_deleting_dtor {
 struct ContainerObject;
 
-class ContainerItemExtra;
 struct ContainerObject
 {
     uint8_t pad0[0x10];

@@ -7,6 +7,7 @@
 #include "shared/Factory.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/BSPathingRequest.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1407985f0
 namespace ns_PathingRequestSafeStraightLine_ctor {
@@ -512,7 +513,6 @@ void BSTDerivedCreator_Destroy_PathingRequestSafeStraightLine(void*, BSPathingRe
 
 // @f4 0x140798ba0
 namespace ns_PathingRequestSafeStraightLine_GetTarget {
-class TESObjectREFR;
 struct PathingRequestSafeStraightLine {
     char m_pad_0x0[0x188];
     TESObjectREFR* pTarget;
@@ -523,8 +523,6 @@ TESObjectREFR* PathingRequestSafeStraightLine::GetTarget() { return pTarget; }
 }   // namespace ns_PathingRequestSafeStraightLine_GetTarget
 
 // @f4 0x140798bb0
-namespace ns_PathingRequestSafeStraightLine_SetTarget {
-class TESObjectREFR;
 struct PathingRequestSafeStraightLine {
     char m_pad_0x0[0x188];
     void* pTarget;
@@ -532,7 +530,6 @@ struct PathingRequestSafeStraightLine {
 };
 
 void PathingRequestSafeStraightLine::SetTarget(TESObjectREFR* v) { pTarget = v; }
-}   // namespace ns_PathingRequestSafeStraightLine_SetTarget
 
 // @f4 0x142a665a0
 namespace ns_init_autoRegisterPathingRequestSafeStraightLine {

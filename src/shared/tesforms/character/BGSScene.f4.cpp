@@ -67,6 +67,10 @@
 #include "types/PlayerCamera.h"
 #include "types/ExtraDataList.h"
 #include "types/BGSSoundOutput.h"
+#include "types/DestructibleObjectData.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "types/BSInputEnableLayer.h"
 
 // @f4 0x14058a560
 namespace ns_BGSScene_ctor {
@@ -105,7 +109,6 @@ public:
     BGSLocalizedString fullName;   // +08
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
-class DestructibleObjectData;
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
 // A form's terminal.  src: PC_PDB_2019 (class name)
 class BGSTerminal;
@@ -121,7 +124,6 @@ struct SceneArray {
     BSTArrayBase base;
 };
 // A list of conditions.  src: PC_PDB_2019 (class name)
-class TESConditionItem;
 class TESCondition {
 public:
     // src: PC_PDB_2019 (bound name)
@@ -217,7 +219,6 @@ class BGSInventoryList;
 struct LOADED_REF_DATA;
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 struct BSMovementDataChangedEvent;
 struct BSTransformDeltaEvent;
 struct BSSubGraphActivationUpdate;
@@ -1009,10 +1010,8 @@ private:
 
 };
 
-class MenuOpenCloseEvent;
 struct PositionPlayerEvent;
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-class BSInputEnableLayer;
 class MenuTopicManager : public BSTEventSink<MenuOpenCloseEvent>,
     public BSTEventSink<PositionPlayerEvent>, public BSTSingletonSDM<MenuTopicManager, BSTSingletonSDMOpStaticBuffer>
 {

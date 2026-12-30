@@ -343,7 +343,6 @@ IdPair* TESRegionPoint_Copy(const IdPair* source, IdPair* dest)
 }
 
 // @f4 0x140296b70
-namespace ns_TESRegionPoint_GetDistanceSquared {
 extern float real_bf800000;
 
 struct TESRegionPoint {
@@ -360,7 +359,6 @@ float TESRegionPoint::GetDistanceSquared(const TESRegionPoint* b) const
     float dy = Point_y - b->Point_y;
     return dy * dy + dx * dx;
 }
-}   // namespace ns_TESRegionPoint_GetDistanceSquared
 
 // @f4 0x140296c10
 namespace ns_TESRegionPoint_XIntercept {

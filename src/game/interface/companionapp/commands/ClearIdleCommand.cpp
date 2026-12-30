@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "types/ClearIdleCommand.h"
 
 // @f4 0x1409f7cb0
 namespace ns_ClearIdleCommand_ctor {
@@ -25,13 +26,7 @@ ClearIdleCommand* ClearIdleCommand_ctor(ClearIdleCommand* apThis)
 
 // @f4 0x1409f7ce0
 namespace ns_ClearIdleCommand_DoExecute {
-struct ClearIdleCommand;
 
-struct ClearIdleCommand
-{
-	char pad00[0x8];
-	unsigned int uiId;
-};
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher;
 extern unsigned int MemoryManager_Instance_uiinitFence;

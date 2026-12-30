@@ -12,6 +12,8 @@
 #include "types/HUDModeInitParams.h"
 #include "types/PlayerWeaponReloadEvent.h"
 #include "types/PlayerSetWeaponStateEvent.h"
+#include "types/ApplyColorUpdateEvent.h"
+#include "types/HUDExplosiveAmmoCounterData.h"
 
 // @f4 0x140a0e530
 namespace ns_HUDAmmoCounter_ctor {
@@ -141,7 +143,6 @@ public:
     uint8_t pad40[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
@@ -433,7 +434,6 @@ public:
     uint8_t pad40[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 template <class Event> class BSTEventSource;
 enum BSEventNotifyControl {
     kContinue = 0,
@@ -533,7 +533,6 @@ const HUDModeInitParams& nsHUDModes_QQuestUpdateModesA();
 const HUDModeInitParams& nsHUDModes_QExplosiveAmmoTextModesA();
 
 // The explosive ammo counter's data.  src: PC_PDB_2019 (struct name)
-struct HUDExplosiveAmmoCounterData;
 
 // The sinks of one event type.  src: PC_PDB_2019 (class name)
 template <class Event>

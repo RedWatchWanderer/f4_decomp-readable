@@ -17,6 +17,7 @@
 #include "types/BGSActorCellEvent.h"
 #include "AIProcess.h"
 #include "types/ActorMover.h"
+#include "types/BGSDialogueBranch.h"
 
 // src: PC_PDB_2019 0x140c239f0
 // Game/Interface/PipboyMapData.cpp
@@ -504,7 +505,6 @@ class MovementControllerNPC;
 class TESPackage;
 class CombatController;
 class TESFaction;
-class BGSDialogueBranch;
 class CastPowerItem;
 class TESRace;
 class Perks;

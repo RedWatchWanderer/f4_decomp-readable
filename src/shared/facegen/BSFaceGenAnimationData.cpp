@@ -602,7 +602,6 @@ bool BSFaceGenAnimationData::TransitionToExpression(void* arg)
 }   // namespace ns_BSFaceGenAnimationData_TransitionToExpression
 
 // @f4 0x140668980
-namespace ns_BSFaceGenAnimationData_GetEmotionalExpression {
 struct BSFaceGenAnimationData;
 
 struct BSFaceGenAnimationData
@@ -618,7 +617,6 @@ void BSFaceGenAnimationData::GetEmotionalExpression()
 {
     FaceEmotionalIdles_GetCurrentExpression(&m8);
 }
-}   // namespace ns_BSFaceGenAnimationData_GetEmotionalExpression
 
 // @f4 0x140668e70
 namespace ns_BSFaceGenAnimationData_SetLipSynchAnimResource {

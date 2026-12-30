@@ -17,13 +17,14 @@
 #include "shared/hkbVariableBounds.h"
 #include "shared/hkbVariableValue.h"
 #include "types/hkbBindableCollector.h"
+#include "types/hkbCharacterSetup.h"
+#include "types/hkbVariableValueSet.h"
+#include "types/hkClass.h"
 
 // @f4 0x1417415d0
 namespace ns_hkbBehaviorGraph_copyVariablesToMembersRoot {
 class hkbBehaviorGraph;
-class hkbCharacterSetup;
 class hkbVariableInfo;
-class hkbVariableValueSet;
 
 struct hkbSyncVariableSetup
 {
@@ -394,7 +395,6 @@ namespace ns_hkbBehaviorGraph_startEchoOnSubgraphInternal {
 // source: Havok/Behavior/Behavior/BehaviorGraph/hkbBehaviorGraph.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
 template<class T0, class T1> class hkStringMap;
 class hkBitField;
-class hkClass;
 struct hkJob;
 class hkaBone;
 class hkaFootPlacementIkSolver;

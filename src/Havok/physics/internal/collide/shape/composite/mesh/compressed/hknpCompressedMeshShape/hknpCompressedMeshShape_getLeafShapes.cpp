@@ -8,6 +8,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hknpShapeKeyPath.h"
 #include "types/hkRefCountedProperties.h"
+#include "types/hknpShapeTagPathEntry.h"
 
 extern "C" const __m128i hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64;
 extern "C" const __m128i hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint;
@@ -868,14 +869,6 @@ public:
     CompressedMeshTree m_meshTree;
 };
 
-// src: PDB 1.10.155 (hknpShapeTagPathEntry, 32 bytes)
-struct hknpShapeTagPathEntry
-{
-    hkUint64 unk00;
-    hkUint64 unk08;
-    hkUint64 unk10;
-    hkUint64 unk18;
-};
 
 // src: PDB 1.10.155 (hkFixedInplaceArray<hknpShapeTagPathEntry,8>: array header, then eight in-place entries)
 struct hknpShapeTagPath

@@ -8,6 +8,8 @@
 #include "shared/HandleRefObject.h"
 #include "types/NiNode.h"
 #include "types/NiCamera.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/RagDollBone.h"
 
 // @f4 0x1401e33b0
 struct Rag { unsigned char kind; char pad[7]; void* data; float a, b, c; };
@@ -87,7 +89,6 @@ public:
   NiUpdateData() throw()
       : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
 };
-class bhkNPCollisionObject;
 class hknpBSWorld;
 class BSAnimationGraphManager {
 public:
@@ -137,7 +138,6 @@ struct RagdollFlag {
 };
 static inline NiNode *AsNode(NiAVObject *o) throw() { return o->methods->AsNode(o); }
 static inline NiAVObject *Get3DOf(TESObjectREFR *r) throw() { return r->TESObjectREFR::Get3D(); }
-class RagDollBone;
 class RagDollData {
   unsigned char iBoneCount;
   RagDollBone *pBoneArray;

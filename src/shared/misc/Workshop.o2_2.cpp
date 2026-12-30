@@ -69,6 +69,7 @@
 #include "types/ScrapHeap.h"
 #include "types/hkGeometry.h"
 #include "types/hknpClosestPointsQuery.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x1402451d0
 namespace ns_BSTArray_BSTEventSink_PickRefUpdateEvent_BSTArrayHeapAllocator_MoveItems {
@@ -10146,7 +10147,6 @@ namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
 class hknpShapeSignals;
 class hknpCollisionQueryCollector;
-class hkRefCountedProperties;
 struct hknpShapeKeyMask;
 struct hknpShapeCollector;
 struct hknpCollisionQueryContext;

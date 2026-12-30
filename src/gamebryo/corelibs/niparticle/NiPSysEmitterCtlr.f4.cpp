@@ -93,7 +93,6 @@ NiObject* NiPSysEmitterCtlr::CreateClone(NiCloningProcess& kCloning)
 }   // namespace ns_NiPSysEmitterCtlr_CreateClone
 
 // @f4 0x141c5d4c0
-namespace ns_NiPSysEmitterCtlr_ctor_char {
 // src: PC_PDB_2019 (BSFixedString)
 class BSFixedString {
 public:
@@ -144,4 +143,3 @@ NiPSysEmitterCtlr::NiPSysEmitterCtlr(const char* pcModifierName)
     , m_fLastScaledTime(-3.402823466e+38f)
 {
 }
-}   // namespace ns_NiPSysEmitterCtlr_ctor_char

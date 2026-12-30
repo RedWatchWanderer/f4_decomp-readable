@@ -11,6 +11,7 @@
 #include "NiExtraData.h"
 #include "MemoryManager.h"
 #include "shared/FixedString.h"
+#include "BSFixedString.h"
 
 // @f4 0x141ccb550
 namespace ns_BSBehaviorGraphExtraData_CreateClone {
@@ -265,10 +266,6 @@ void CreateNS_BSBehaviorGraphExtraData_Create(void)
 
 // @f4 0x141ccb790
 namespace ns_BSBehaviorGraphExtraData_ctor {
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct BSBehaviorGraphExtraData
 {

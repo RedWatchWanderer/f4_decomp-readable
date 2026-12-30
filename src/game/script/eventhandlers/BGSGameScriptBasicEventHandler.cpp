@@ -33,6 +33,10 @@
 #include "types/BGSStoryEvent.h"
 #include "types/CombatGroup.h"
 #include "types/BGSWorldLocation.h"
+#include "types/TESFurnitureEvent.h"
+#include "types/TESOpenCloseEvent.h"
+#include "types/TESTriggerEnterEvent.h"
+#include "types/TESTriggerLeaveEvent.h"
 
 // @f4 0x141457220
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -201,7 +205,6 @@ struct TESEnterSneakingEvent;
 struct TESEscortWaitStartEvent;
 struct TESEscortWaitStopEvent;
 struct TESExitFurnitureEvent;
-struct TESFurnitureEvent;
 struct TESGrabReleaseEvent;
 struct TESConsciousnessEvent;
 struct TESLimbCrippleEvent;
@@ -210,7 +213,6 @@ struct TESLockChangedEvent;
 struct TESObjectLoadedEvent;
 struct TESObjectREFRTranslationEvent;
 struct TESOnPCDialogueTargetEvent;
-struct TESOpenCloseEvent;
 struct TESPickpocketFailedEvent;
 struct TESQuestInitEvent;
 struct TESResetEvent;
@@ -218,8 +220,6 @@ struct TESSellEvent;
 struct TESSpellCastEvent;
 struct TESSwitchRaceCompleteEvent;
 struct TESTrapHitEvent;
-struct TESTriggerEnterEvent;
-struct TESTriggerLeaveEvent;
 namespace Workshop { struct ItemDestroyedEvent; }
 namespace Workshop { struct ItemMovedEvent; }
 namespace Workshop { struct ItemPlacedEvent; }

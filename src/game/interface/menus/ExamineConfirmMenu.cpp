@@ -22,6 +22,7 @@
 #include "BSTArray_inst.h"
 #include "types/IUIMessageData.h"
 #include "types/HUDModeType.h"
+#include "types/ExamineConfirmMenu.h"
 
 // @f4 0x140b14ba0
 namespace ns_ExamineConfirmMenu_InitData_ctor {
@@ -280,7 +281,6 @@ void ExamineConfirmMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTim
 
 // @f4 0x140b14f30
 namespace ns_ExamineConfirmMenu_Call {
-class ExamineConfirmMenu;
 // The event argument.  src: reasoned name
 struct Params {
     char pad00[0x30];
@@ -1687,11 +1687,6 @@ struct ExamineConfirmMenuSecondaryBase {
     virtual ~ExamineConfirmMenuSecondaryBase();
 };
 
-class ExamineConfirmMenu : public ExamineConfirmMenuPrimaryBase, public ExamineConfirmMenuSecondaryBase {
-public:
-    // src: RTTI 0x140b16f38
-    virtual ~ExamineConfirmMenu();
-};
 
 
 template <class T>

@@ -20,6 +20,7 @@
 #include "types/ScrapHeap.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BSStringT.h"
+#include "shared/Condition.h"
 
 // @f4 0x14006ca00
 namespace ns_EffectItem_lambda_3917b636_operator_call {
@@ -307,7 +308,6 @@ struct TESFile
 };
 
 struct EffectSetting;
-struct Condition;
 struct EffectItemData
 {
     float fMagnitude;

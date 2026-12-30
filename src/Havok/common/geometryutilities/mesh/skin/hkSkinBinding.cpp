@@ -23,7 +23,6 @@ DispatchObject* hkSkinBinding_ctor_hkFinishLoadedObjectFlag(DispatchObject* self
 // @f4 0x141f62600
 namespace ns_hkSkinBinding_getNumSections {
 struct hkSkinBinding;
-struct hkMeshShape;
 
 struct hkSkinBinding
 {
@@ -31,14 +30,6 @@ struct hkSkinBinding
     hkMeshShape* m_skin; // +0x10
 };
 
-struct hkMeshShape
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void getNumSections();
-};
 
 
 void hkSkinBinding_getNumSections(const hkSkinBinding* apArg1)
@@ -107,7 +98,6 @@ void hkSkinBinding_unlockSection(hkSkinBinding* apArg1)
 // @f4 0x141f62660
 namespace ns_hkSkinBinding_getName {
 struct hkSkinBinding;
-struct hkMeshShape;
 
 struct hkSkinBinding
 {
@@ -115,17 +105,6 @@ struct hkSkinBinding
     hkMeshShape* m_skin; // +0x10
 };
 
-struct hkMeshShape
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void getNumSections();
-    virtual void lockSection();
-    virtual void unlockSection();
-    virtual void getName();
-};
 
 
 void hkSkinBinding_getName(const hkSkinBinding* apArg1)

@@ -13,6 +13,7 @@
 #include "types/hkMeshVertexBuffer.h"
 #include "types/hkMeshMaterial.h"
 #include "types/hkMeshBoneIndexMapping.h"
+#include "types/hkMeshSection.h"
 
 // @f4 0x141f5c0c0
 namespace ns_hkMemoryMeshShape_ctor_hkFinishLoadedObjectFlag {
@@ -54,18 +55,9 @@ int hkMemoryMeshShape::getNumSections() const
 
 // @f4 0x141f5c3e0
 namespace ns_hkMemoryMeshShape_unlockSection {
-struct hkMeshSection;
 struct hkMemoryMeshShape;
 struct Object3;
 
-class hkMeshMaterial;
-struct hkMeshSection
-{
-    uint8_t pad0[0x28];
-    hkMeshMaterial* m_material; // +0x28
-    uint8_t pad30[0x8];
-    int m_sectionIndex; // +0x38
-};
 
 struct hkMemoryMeshShape
 {

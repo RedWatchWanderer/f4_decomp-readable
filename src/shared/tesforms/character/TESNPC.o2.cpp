@@ -28,6 +28,8 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/NiRTTI.h"
+#include "BSFixedString.h"
+#include "types/NiNode.h"
 
 // @f4 0x1405cdfb0
 namespace ns_TESNPC_HeadRelatedData_scalar_deleting_dtor {
@@ -2100,7 +2102,6 @@ bool BSTScatterTableBase_GetAtImpl_BoneBaseScales(HashMap* map, const uint64_t* 
 
 // @f4 0x1405cfc30
 namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_NiPoint3 {
-struct BSFixedString { void* pData; };
 struct NiPoint3
 {
     float x;
@@ -2817,7 +2818,6 @@ Entry* BSTScatterTableKernel_GetOccupied_BGSCharacterMorph(Entry* a_begin, Entry
 
 // @f4 0x1405d01d0
 namespace ns_NiAVObject_GetParent_TESNPC {
-class NiNode;
 struct NiAVObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -5855,7 +5855,6 @@ void BSFlattenedBoneRef::SetRotate(const NiMatrix3& arRotate) const
 }   // namespace ns_BSFlattenedBoneRef_SetRotate
 
 // @f4 0x1405d36f0
-namespace ns_BSGeometrySegmentData_SetSegToZeroMap {
 // Stand-in for the owner class until include/ defines it.
 struct BSGeometrySegmentData {
     uint8_t unknown0[56];
@@ -5865,7 +5864,6 @@ struct BSGeometrySegmentData {
 
 // Stores the incoming value into the object's field.
 void BSGeometrySegmentData::SetSegToZeroMap(unsigned int value) { uiSegToZeroMap = value; }
-}   // namespace ns_BSGeometrySegmentData_SetSegToZeroMap
 
 // @f4 0x1405d3700
 namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_SetSize {

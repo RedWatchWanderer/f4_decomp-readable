@@ -21,6 +21,7 @@
 #include "shared/PipboyDataGroup.h"
 #include "types/PipboyDataManager.h"
 #include "types/ActiveEffect.h"
+#include "types/PipboyThrottleManager.h"
 
 // @f4 0x140c05ae0
 namespace ns_PipboyDataManager_lambda_3917b636_operator_call {
@@ -118,10 +119,6 @@ struct DataArray
     uint64_t unk00[0x10];  // 00
 };
 
-struct PipboyThrottleManager
-{
-    uint64_t unk00;  // 00
-};
 
 struct PipboyDataManager
 {

@@ -16,6 +16,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/Form.h"
 #include "MemoryManager.h"
+#include "types/SleepWaitMenu.h"
 
 // @f4 0x1412b0aa0
 namespace ns_SleepWaitMenu_lambda_3917b636_operator_call {
@@ -800,11 +801,6 @@ struct SleepWaitMenuSecondaryBase {
     virtual ~SleepWaitMenuSecondaryBase();
 };
 
-class SleepWaitMenu : public SleepWaitMenuPrimaryBase, public SleepWaitMenuSecondaryBase {
-public:
-    // src: RTTI 0x1412b21c8
-    virtual ~SleepWaitMenu();
-};
 
 
 template <class T>

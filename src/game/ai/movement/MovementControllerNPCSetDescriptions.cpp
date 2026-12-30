@@ -1641,10 +1641,6 @@ extern "C" Description* MovementControllerActiveSetDescription_Description_ctor_
 namespace ns_MovementControllerActiveSetDescription_Description_ctor_8_BSFixedString {
 // MovementControllerActiveSetDescription_Description_ctor_8_BSFixedString: initialises a record from two names, a value and a fixed kind of 8.
 
-struct BSFixedString
-{
-    void* pData;
-};
 
 void BSFixedString_ctor_2(BSFixedString* a_name, const char* a_text);
 
@@ -2053,10 +2049,6 @@ void* BSTSmallArray_BSFixedString_32_ctor(void* apArg1)
 
 // @f4 0x140f36b70
 namespace ns_MovementControllerActiveSetDescription_Description_ctor_MovementControllerNPCSetDescriptions {
-struct BSFixedString
-{
-    void* pData;
-};
 
 BSFixedString* BSFixedString_ctor_2(BSFixedString* self, const BSFixedString* src);
 

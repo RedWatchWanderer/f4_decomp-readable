@@ -36,6 +36,11 @@
 #include "types/IMovementSetGoal.h"
 #include "types/IMovementParameters.h"
 #include "types/MovementParameters.h"
+#include "BSTSingletonImplicit.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingGoal.h"
+#include "types/MovementParametersFixed.h"
 
 // @f4 0x140f1ebd0
 namespace ns_ActorMover_lambda_3917b636_operator_call {
@@ -137,7 +142,6 @@ int ActorMover_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, It
 
 // @f4 0x140f1ed30
 namespace ns_ActorMover_ctor {
-class Actor;
 struct ActorMover {
     void* m_vt;
     void* pActor;
@@ -233,11 +237,9 @@ uint8_t ActorMover::ActorMover_SetGoal_BSTSmartPointer(void* apArg2)
 
 // @f4 0x140f1f050
 namespace ns_ActorMover_SetGoal_TESObjectREFR {
-class ActorMover;
 class BSPathingAvoidNodeArray;
 struct TESObjectREFR;
 
-class TESObjectCELL;
 struct TESObjectREFR
 {
     uint8_t unknown000[0xb8];
@@ -373,21 +375,7 @@ struct IMovementParameters
     float fNormalizedAngleAcceleration; // 0x28
 };
 
-struct BSPathingStart
-{
-    BSPathingLocation Location; // 0x0
-    float Tangent;              // 0x30
-};
 
-struct BSPathingGoal
-{
-    NiPoint3 TargetPoint;          // 0x0
-    float fTargetAngleTolerance;   // 0xc
-    BSPathingLocation Location;    // 0x10
-    float fZDelta;                 // 0x40
-    float fGoalRadius;             // 0x44
-    float fNormalizedSpeedAtGoal;  // 0x48
-};
 
 
 class BSPathingRequest
@@ -662,7 +650,6 @@ void ActorMover::ClearPath()
 // @f4 0x140f1f920
 namespace ns_ActorMover_SetLookAtTarget_NiPoint3_2 {
 class ActorMover;
-class NiPoint3;
 class ActorMover {
 public:
     void SetLookAtTarget(NiPoint3 const & arPoint, float afToleranceCCW, float afToleranceCW, float afNormalizedRotationSpeed, float afNormalizedRotationAcceleration);
@@ -2234,8 +2221,6 @@ AutoRegisterCreator<MovementParameters, BSTSmartPointerPathingFactoryManager<IMo
 namespace ns_AutoRegisterCreator_ctor_MovementParametersFixed {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
-class IMovementParameters;
-class MovementParametersFixed;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -3315,7 +3300,6 @@ void BSTScatterTableKernel_NoOpFunctor_IMovementParameters()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_IMovementParameters
 
 // @f4 0x140f23f40
-namespace ns_BSTSingletonImplicit_QInstance_IMovementParameters {
 // src: PC_PDB_2019 0x140f23f40
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IMovementParameters>,64,BSTSingletonImplicit> >::QInstance
 // (Game/AI/Movement/ActorMover.cpp): waits on the init barrier, constructs the movement-parameters factory map once and
@@ -3323,7 +3307,6 @@ namespace ns_BSTSingletonImplicit_QInstance_IMovementParameters {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class IMovementParameters;
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IMovementParameters;
@@ -3348,12 +3331,6 @@ public:
     Entry* pEntries;                    // 620 (N = 64)
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 typedef BSTFactoryManager<unsigned int, IBSTCreator<IMovementParameters>, 64, BSTSingletonImplicit> MovementParametersFactory;
 
@@ -3403,7 +3380,6 @@ MovementParametersFactory& BSTSingletonImplicit<MovementParametersFactory>::QIns
     }
     return BSTSingletonImplicit_instance_IMovementParameters;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_IMovementParameters
 
 // @f4 0x140f24070
 namespace ns_BSTFactoryManager_RegisterFactory_IMovementParameters {

@@ -33,6 +33,8 @@
 #include "BSTArray_inst.h"
 #include "types/BSPathingGoal.h"
 #include "types/BSPathingRestrictions.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
 
 // @f4 0x1424c1f50
 namespace ns_BSPathingRequest_ctor {
@@ -44,7 +46,6 @@ public:
 extern const NiPoint3 NiPoint3_ZERO;
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;
 
-class BSNavmeshInfo;
 class BSPathingCell;
 class BSPathingLocation {
 public:
@@ -559,8 +560,6 @@ class BSTSmallArrayHeapAllocator {
     };
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 
 class BSPathingStart {
 public:
@@ -1007,7 +1006,6 @@ IPathBuilderTracker& BSPathingRequest::GetPathBuilderTracker() const
 // @f4 0x1424c2a70
 namespace ns_BSPathingRequest_IsValid {
 
-class BSNavmeshInfo;
 
 // src: PC_PDB_2019 (BSPathingLocation, 0x30 bytes; the shared layout with its GetCell)
 class BSPathingLocation
@@ -1824,7 +1822,6 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterPathing_scalar_deleting_dtor_BS
 }   // namespace ns_AutoRegisterPathing_scalar_deleting_dtor_BSPathingRequest
 
 // @f4 0x1424c3710
-namespace ns_BSTDerivedCreator_BSPathingRequest_BSPathingRequest_scalar_deleting_dtor {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1854,7 +1851,6 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_BSPathingRequest_ScalarDeleting
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_BSPathingRequest_BSPathingRequest_scalar_deleting_dtor
 
 // @f4 0x1424c3760
 namespace ns_BSPathingRequest_scalar_deleting_dtor {

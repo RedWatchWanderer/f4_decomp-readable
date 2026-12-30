@@ -10,6 +10,9 @@
 #include "types/NiOBBNode.h"
 #include "types/NiOBBRoot.h"
 #include "types/NiOBBox.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
 
 // @f4 0x141c05b50
 namespace ns_NiOBBLeaf_TestCollision {
@@ -111,9 +114,6 @@ bool CollisionNode::NiOBBLeaf_TestCollision(CollisionNode* other, unsigned char*
 // @f4 0x141c05ca0
 namespace ns_NiOBBLeaf_FindCollisions {
 struct Transform;
-class NiTimeController;
-class NiExtraDataContainer;
-class NiNode;
 struct NiAVObject {
     void* field00;
     void* field08;

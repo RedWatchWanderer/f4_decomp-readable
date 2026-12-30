@@ -19,6 +19,11 @@
 #include "types/BSNavmeshEdgeHandle.h"
 #include "Actor.h"
 #include "types/BSNavmeshInfo.h"
+#include "shared/CombatCoverEdgeLocation.h"
+#include "types/CombatCoverEdgeSegment.h"
+#include "types/CombatCoverSearchData.h"
+#include "types/CombatPathingRequest.h"
+#include "types/CombatCoverUtilities.h"
 
 // @f4 0x141008880
 namespace ns_CombatCoverEdge_GetCoverHeight_CombatCoverUtilities {
@@ -27,7 +32,6 @@ struct Object2;
 struct Object3;
 struct Object4;
 
-class BSNavmeshInfo;
 struct CombatCoverEdge
 {
     BSNavmeshInfo* hEdge_pNavMeshInfo;
@@ -479,12 +483,6 @@ namespace ns_CombatCoverSearch_AddCoverEdgeLocation {
 // addr: 0x14100af70
 // src: reasoned from the cover search layout and callee signatures
 
-struct CombatCoverEdge
-{
-    char pad00[0x4c];
-    uint32_t uiCoverKey;    // 0x4c
-    char pad50[8];
-};
 
 struct CombatCoverEdgeSegment
 {
@@ -496,12 +494,6 @@ struct CombatCoverEdgeSegment
     bool operator==(const CombatCoverEdgeSegment& arRHS) const { return eCoverType == arRHS.eCoverType && fOffsetArray[0] == arRHS.fOffsetArray[0] && fOffsetArray[1] == arRHS.fOffsetArray[1]; }
 };
 
-struct CombatCoverEdgeLocation
-{
-    unsigned short usCoverEdgeIndex;
-    unsigned short usCoverEdgeSegmentIndex;
-    float fCoverOffset;
-};
 
 struct LocalCoverEdgeArray
 {
@@ -812,12 +804,6 @@ public:
     uint32_t unk54;                     // 0x54
 };
 
-class CombatCoverEdgeSegment {
-public:
-    uint64_t unk00;           // 0x00
-    uint64_t fOffsetArray;           // 0x08
-    uint64_t fLOSOffsetArray;           // 0x10
-};
 
 class CombatObject {
 public:
@@ -841,29 +827,6 @@ public:
     uint8_t ucMaxHeight;                        // 0xB9
 };
 
-class CombatCoverSearchData {
-public:
-    uint64_t unk00;                    // 0x00
-    uint64_t unk08;                    // 0x08
-    uint64_t unk10;                    // 0x10
-    uint64_t unk18;                    // 0x18
-    uint64_t unk20;                    // 0x20
-    uint16_t unk28;                    // 0x28
-    uint8_t ucActorLowCoverHeight;     // 0x2A
-    uint8_t ucActorLowNarrowCoverHeight;                     // 0x2B
-    uint8_t ucActorMidCoverHeight;                     // 0x2C
-    uint8_t ucActorHighCoverHeight;    // 0x2D
-    uint16_t unk2E;                    // 0x2E
-    uint64_t unk30;                    // 0x30
-    uint64_t unk38;                    // 0x38
-    uint64_t unk40;                    // 0x40
-    uint64_t unk48;                    // 0x48
-    uint64_t unk50;                    // 0x50
-    uint64_t SecondaryThreatArray_pBuffer;                    // 0x58
-    uint64_t unk60;                    // 0x60
-    uint64_t unk68;                    // 0x68
-    uint64_t spAimController_m_pObject;                    // 0x70
-};
 
 class CombatCoverSearchArray {
 public:
@@ -887,7 +850,6 @@ public:
 };
 
 class CombatCoverSearchResult;
-class CombatPathingRequest;
 class CombatPathingSearchArea;
 class CombatCoverSearch : public CombatObject {
 public:
@@ -1331,35 +1293,14 @@ bool CombatCoverUtilities::CheckCover(const CombatCoverEdge& arCoverEdge, const 
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatCoverUtilities_CheckLedgeCover {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
 extern const float real_7f7fffff;
 
-class BSNavmeshInfo;
-struct BSNavmeshEdgeHandle {
-    BSNavmeshInfo* pNavmeshInfo;
-    char Data[0x10];
-};
 
-class CombatCoverEdge {
-public:
-    BSNavmeshEdgeHandle hEdge;
-    NiPoint3 VertexArray[2];
-    NiPoint3 Normal;
-    NiPoint3 EdgeVector;
-    float fLength;
-    unsigned int uiCoverKey;
-    unsigned short usCoverEdgeIndexArray[2];
-};
 
-class CombatCoverUtilities {
-public:
-    static bool CheckLedgeCover(const CombatCoverEdge &arCoverEdge, const NiPoint3 &arCoverLocation,
-                               const NiPoint3 &arThreatLocation, float afHeight);
-};
 
 // src: PC_PDB_2019 0x14100dc80
 bool CombatCoverUtilities::CheckLedgeCover(const CombatCoverEdge &arCoverEdge, const NiPoint3 &arCoverLocation,
@@ -1382,7 +1323,6 @@ bool CombatCoverUtilities::CheckLedgeCover(const CombatCoverEdge &arCoverEdge, c
     const NiPoint3 delta = arCoverLocation - edgePoint;
     return delta.Dot(delta) >= fDistance * fDistance;
 }
-}   // namespace ns_CombatCoverUtilities_CheckLedgeCover
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

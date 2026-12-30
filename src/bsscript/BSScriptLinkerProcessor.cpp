@@ -4022,11 +4022,6 @@ namespace ns_BSScript_ObjectTypeInfo_ForEachStateFunction_lambda_16150e0f {
 // A script function entry (one pointer each in the type's packed table).
 struct ScriptFunctionEntry;
 
-// Interned string handle: one pointer to the pool entry.
-struct BSFixedString
-{
-	void* pData;
-};
 
 // A named state of a script type: its member functions sit at an offset from the state itself.
 struct ScriptNamedState
@@ -4153,11 +4148,6 @@ namespace ns_BSScript_ObjectTypeInfo_ForEachStateFunction_lambda_38be3886_BSFixe
 // A script function entry (one pointer each in the type's packed table).
 struct ScriptFunctionEntry;
 
-// Interned string handle: one pointer to the pool entry.
-struct BSFixedString
-{
-	void* pData;
-};
 
 // A named state of a script type: its member functions sit at an offset from the state itself.
 struct ScriptNamedState
@@ -4448,9 +4438,6 @@ struct Argument {
     char data[16];
 };
 
-struct BSFixedString {
-    const char* pData;
-};
 
 struct ArgumentEntry {
     BSFixedString Key;          // 0x00
@@ -4721,9 +4708,6 @@ void BSTScatterTableBase_KillTable_BSScript_IFunction(HashMap* map, EntryCallbac
 
 // @f4 0x1427a1f80
 namespace ns_BSTScatterTableBase_KillTable_PropertyTypeInfo {
-struct BSFixedString {
-    const char* pData;
-};
 
 void BSFixedString_dtor(BSFixedString* key);
 void ScrapHeap_Deallocate(void* allocator, void* block);
@@ -9197,10 +9181,6 @@ void BSTThreadScrapFunction_BSFixedString_cdecl_void_dtor(std::function<void()>*
 
 // @f4 0x1427a6c50
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1ab21519_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9222,10 +9202,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_1ab21519_dtor()
 
 // @f4 0x1427a6c70
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1b434c7e_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9247,10 +9223,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_1b434c7e_dtor()
 
 // @f4 0x1427a6c90
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_216c63ee_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9272,10 +9244,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_216c63ee_dtor()
 
 // @f4 0x1427a6cb0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_22821478_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9297,10 +9265,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_22821478_dtor()
 
 // @f4 0x1427a6cd0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2d49c3f2_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9322,10 +9286,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_2d49c3f2_dtor()
 
 // @f4 0x1427a6cf0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_45e5f2e4_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9347,10 +9307,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_45e5f2e4_dtor()
 
 // @f4 0x1427a6d10
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4c8747d9_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9372,10 +9328,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_4c8747d9_dtor()
 
 // @f4 0x1427a6d30
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4d412be8_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9397,10 +9349,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_4d412be8_dtor()
 
 // @f4 0x1427a6d50
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5fc1c900_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9422,10 +9370,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_5fc1c900_dtor()
 
 // @f4 0x1427a6d70
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_681e88a3_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9447,10 +9391,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_681e88a3_dtor()
 
 // @f4 0x1427a6d90
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_71dece70_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9472,10 +9412,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_71dece70_dtor()
 
 // @f4 0x1427a6db0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_75b59144_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9497,10 +9433,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_75b59144_dtor()
 
 // @f4 0x1427a6dd0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_86f5c463_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9522,10 +9454,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_86f5c463_dtor()
 
 // @f4 0x1427a6df0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_a2400bae_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9547,10 +9475,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_a2400bae_dtor()
 
 // @f4 0x1427a6e10
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_a7eab265_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9572,10 +9496,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_a7eab265_dtor()
 
 // @f4 0x1427a6e30
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_af63e1f7_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9597,10 +9517,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_af63e1f7_dtor()
 
 // @f4 0x1427a6e50
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_aff48f6c_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9622,10 +9538,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_aff48f6c_dtor()
 
 // @f4 0x1427a6e70
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ca150dd4_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9647,10 +9559,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_ca150dd4_dtor()
 
 // @f4 0x1427a6e90
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ca49331d_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9672,10 +9580,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_ca49331d_dtor()
 
 // @f4 0x1427a6eb0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_cd1bdde0_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9697,10 +9601,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_cd1bdde0_dtor()
 
 // @f4 0x1427a6ed0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d33580e7_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9722,10 +9622,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_d33580e7_dtor()
 
 // @f4 0x1427a6ef0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d95749bd_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9747,10 +9643,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_d95749bd_dtor()
 
 // @f4 0x1427a6f10
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_dbe18e55_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9772,10 +9664,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_dbe18e55_dtor()
 
 // @f4 0x1427a6f30
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e0106635_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9797,10 +9685,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_e0106635_dtor()
 
 // @f4 0x1427a6f50
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e8d4e30e_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9822,10 +9706,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_e8d4e30e_dtor()
 
 // @f4 0x1427a6f70
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_edce4f99_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -9847,10 +9727,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_edce4f99_dtor()
 
 // @f4 0x1427a6f90
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f5d7b5b7_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -12456,10 +12332,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_216c63ee_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_22821478_GetErrorMsg {
 struct InternedText;
 
-struct BSFixedString
-{
-    const InternedText* pData;
-};
 
 struct ErrorFormatter;
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -12694,10 +12566,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_71dece70_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_75b59144_GetErrorMsg {
 struct InternedText;
 
-struct BSFixedString
-{
-    const InternedText* pData;
-};
 
 struct ErrorFormatter;
 extern BSFixedString BSFixedString_QEmptyString_empty;

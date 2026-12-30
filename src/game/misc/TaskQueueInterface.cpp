@@ -40,6 +40,13 @@
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
 #include "types/BSPackedTaskQueue.h"
+#include "types/NiNode.h"
+#include "types/BSPackedTask.h"
+#include "shared/TESObjectWEAP.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/EffectItem.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140d57f00
 namespace ns_TaskQueueInterface_lambda_3917b636_operator_call {
@@ -211,9 +218,6 @@ extern float BSPrecisionTimer_fFrequencyMS;
 extern unsigned int TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
-struct BSPackedTask {
-  unsigned int data[32];
-};
 
 class BSPackedTaskQueue {
 public:
@@ -486,7 +490,6 @@ void TaskQueueInterface::QueueScriptFunctionCall(unsigned int aeFunc, TESObjectR
 // @f4 0x140d585d0
 namespace ns_TaskQueueInterface_QueueWeaponFire {
 class TESAmmo;
-class TESObjectWEAP;
 // src: PC_PDB_2019 0x140d585d0
 
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
@@ -1855,7 +1858,6 @@ void TaskQueueInterface::QueueHavokCollisionLayerChange(NiAVObject* __restrict a
 // @f4 0x140d5a430
 namespace ns_TaskQueueInterface_QueueHavokCollisionFilterChange {
 
-class bhkNPCollisionObject : public NiRefObject {};
 
 // One queued task: its type and the packed arguments.
 struct BSPackedTask {
@@ -2600,7 +2602,6 @@ void TaskQueueInterface::QueueAttachWeapon(Actor* source, const EventTarget& tar
 
 // @f4 0x140d5b030
 namespace ns_TaskQueueInterface_QueueRemoveWeapon {
-class TESObjectWEAP;
 // src: PC_PDB_2019 0x140d5b030
 
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
@@ -3151,7 +3152,6 @@ void TaskQueueInterface::QueueCharacterReset3D(Actor* apActor, bool abReloadAll,
 
 // @f4 0x140d5b990
 namespace ns_TaskQueueInterface_QueueActorSetPosition {
-class TESObjectCELL;
 extern "C" void* __cdecl memset(void* dst, int val, unsigned long long size);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -5354,7 +5354,6 @@ void TaskPoster::QueueOrRunTask(uint32_t a, uint32_t b, uint32_t c, uint32_t d) 
 
 // @f4 0x140d5f700
 namespace ns_TaskQueueInterface_QueueAttackedBy {
-class EffectItem;
 extern "C" void* __cdecl memset(void* dst, int val, unsigned long long size);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -5374,10 +5373,6 @@ public:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetActorHandle();
 };
 
-struct TBO_InstanceData {
-    unsigned char unk0[8];
-    long uiRefCount;
-};
 
 struct Arg3Obj {
     unsigned char unk0[8];
@@ -6020,8 +6015,6 @@ enum ForEachResult
 };
 }
 
-// src: RTTI
-class NiNode : public NiAVObject {};
 
 
 // src: PC_PDB_2019 (RunAnimationsParams, 0x18 bytes: fDeltaTime, fElapsedTime, pAnimJobList, pPostRenderJobList)

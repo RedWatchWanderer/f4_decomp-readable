@@ -60,6 +60,7 @@
 #include "types/ShowingVATSCritAnim.h"
 #include "types/HUDModeInitParams.h"
 #include "AIProcess.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 // @f4 0x140bd3a50
 namespace ns_VATSMenu_ctor {
@@ -1861,9 +1862,6 @@ public:
     };
 };
 
-struct UIMessage {
-    virtual ~UIMessage();
-};
 
 struct SmallArray {
     BSTSmallArrayHeapAllocator<512> allocator;
@@ -2416,7 +2414,6 @@ public:
     uint8_t pad40[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
@@ -2703,7 +2700,6 @@ public:
     uint8_t pad40[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 enum BSEventNotifyControl {
     kContinue = 0,
 };

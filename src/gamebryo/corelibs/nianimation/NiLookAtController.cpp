@@ -29,6 +29,8 @@
 #include "types/BSLines.h"
 #include "types/bhkNPCollisionObject.h"
 #include "types/NiStream.h"
+#include "NiObjectNET.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x141c3d2f0
 namespace ns_NiLookAtController_CopyMembers {
@@ -285,46 +287,8 @@ extern "C" void NiLookAtController_SaveBinary(Cls_141c3d440* self, Cls_141c3d440
 
 // @f4 0x141c3d4a0
 namespace ns_NiLookAtController_IsEqual {
-// src: modding community (Gamebryo NiObject: IsEqual is vtable slot 31)
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual bool IsEqual(NiAVObject* other);
-};
 
 // src: RTTI (.?AVNiLookAtController@@); fields from this function, names from the modding community (Gamebryo)
-class NiObjectNET;
-class NiTimeController;
 class NiLookAtController {
 public:
     virtual ~NiLookAtController();

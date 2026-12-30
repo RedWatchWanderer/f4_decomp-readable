@@ -10,6 +10,8 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
 #include "types/hkpAngFrictionConstraintAtom.h"
+#include "types/hkpConstraintAtom.h"
+#include "types/hkpConeLimitConstraintAtom.h"
 
 // @f4 0x14192f9f0
 namespace ns_hkpRagdollConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag {
@@ -256,10 +258,6 @@ struct hkTransformf {
 };
 class hkpConstraintMotor;
 
-// The constraint atoms used here.  src: modding community (Havok headers); offsets src: reasoned (from the stores)
-struct hkpConstraintAtom {
-    unsigned short m_type;
-};
 struct hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom {
     hkTransformf m_transformA;       // +10
     hkTransformf m_transformB;       // +50
@@ -279,19 +277,6 @@ struct hkpTwistLimitConstraintAtom : public hkpConstraintAtom {
     unsigned char m_isEnabled;               // +02
     unsigned char m_twistAxis;               // +03
     unsigned char m_refAxis;                 // +04
-    float m_minAngle;                        // +08
-    float m_maxAngle;                        // +0C
-    float m_angularLimitsTauFactor;          // +10
-    unsigned char m_padding[12];
-};
-struct hkpConeLimitConstraintAtom : public hkpConstraintAtom {
-    // src: modding community (Havok headers)
-    enum MeasurementMode { ZERO_WHEN_VECTORS_ALIGNED = 0, ZERO_WHEN_VECTORS_PERPENDICULAR = 1 };
-    unsigned char m_isEnabled;               // +02
-    unsigned char m_twistAxisInA;            // +03
-    unsigned char m_refAxisInB;              // +04
-    unsigned char m_angleMeasurementMode;    // +05
-    unsigned char m_memOffsetToAngleOffset;  // +06
     float m_minAngle;                        // +08
     float m_maxAngle;                        // +0C
     float m_angularLimitsTauFactor;          // +10

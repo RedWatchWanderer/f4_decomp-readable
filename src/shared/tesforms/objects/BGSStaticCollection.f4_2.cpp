@@ -11,6 +11,7 @@
 #include "NiRefObject.h"
 #include "shared/BSTArrayIterator.h"
 #include "types/NiCollisionObject.h"
+#include "types/bhkPhysicsSystem.h"
 
 // @f4 0x1402ff190
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -345,7 +346,6 @@ public:
     NiNode(unsigned int uiArrayLength);
 };
 
-class bhkPhysicsSystem;
 
 void NiAVObject_SetCollisionObject(NiAVObject* self, NiCollisionObject* pkCollisionObject);   // NiAVObject::SetCollisionObject
 bool NiObjectNET_AddExtraData(NiObjectNET* self, NiExtraData* pkExtra);                   // NiObjectNET::AddExtraData

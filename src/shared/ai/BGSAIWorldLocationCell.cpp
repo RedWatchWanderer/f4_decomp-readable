@@ -12,6 +12,8 @@
 #include "shared/SavedContext.h"
 #include "shared/BGSAIWorldLocation.h"
 #include "types/TESObjectCELL.h"
+#include "TESObjectREFR.h"
+#include "types/AutoMemContext.h"
 
 // @f4 0x140007240
 namespace ns_BGSAIWorldLocationCell_lambda_3763db3e_ctor {
@@ -136,11 +138,6 @@ struct BGSAIWorldLocationInteriorCell {
     void* ptr8;
 };
 
-class TESObjectCELL;
-struct TESObjectREFR {
-    char pad00[0xb8];
-    TESObjectCELL* pParentCell;
-};
 
 float BGSAIWorldLocationInteriorCell_GetRefDistanceSqFrom(const BGSAIWorldLocationInteriorCell* self, TESObjectREFR* other)
 {
@@ -161,7 +158,6 @@ bool BGSAIWorldLocationInteriorCell_IsRefAt(SA* self, SB* other) {
 
 // @f4 0x1400073c0
 namespace ns_BGSAIWorldLocationInteriorCell_GetWorldLocation {
-class TESObjectCELL : public TESForm {};
 
 class NiPoint3
 {
@@ -426,9 +422,6 @@ namespace ns_BGSLoadGameBuffer_LoadFormID_TESObjectCELL {
 
 typedef unsigned int uint32_t;
 
-class TESObjectCELL : public TESForm  // src: RTTI
-{
-};
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);  // looks a form up by its form ID
 
@@ -783,22 +776,15 @@ bool BGSAIWorldLocationInteriorCell::IsMobile() const
 }   // namespace ns_BGSAIWorldLocationInteriorCell_IsMobile
 
 // @f4 0x140007bd0
-namespace ns_AutoMemContext_Leave {
 // Thread-local slot at TLS offset 0x9c0.
 extern "C" __declspec(thread) int etMemContextS_global;  // src: TLS template + 0x9c0
 
-struct AutoMemContext  // src: field accessed at offset 0
-{
-    int iOldMemContext;
-    void Leave();
-};
 
 // AutoMemContext_Leave: publish the object's location index into thread-local storage.
 void AutoMemContext::Leave()
 {
     etMemContextS_global = iOldMemContext;
 }
-}   // namespace ns_AutoMemContext_Leave
 
 // @f4 0x140007bf0
 namespace ns_BGSLoadGameBuffer_LoadData_NiPoint3 {

@@ -293,7 +293,6 @@ extern BSSoundHandle BSSoundHandle_NullHandle;
 float CalcRandomIdleChatterTime(Actor* apActor);
 bool BSSoundHandle_IsValid(const BSSoundHandle* apHandle);
 
-class MiddleLowProcessData;
 class AIProcess {
 public:
     void CheckForGreetingIdleChatter(Actor* apActor);
@@ -591,7 +590,6 @@ inline void operator delete(void* apPtr)
 // and template arguments of the stand-in types; template parameter names (T, TObject, TManager, TUntyped, Manager,
 // TElement, TAllocator) are ours; bytes no member names are gaps named by their offset)
 
-class HandleManager;
 class Actor;
 class BGSScene;
 class PackageLocation;
@@ -606,7 +604,6 @@ class BSPathingRequest;
 class BSPathingLocation;
 struct LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 struct MiddleLowProcessData;
 struct MiddleHighProcessData;
 struct HighProcessData;

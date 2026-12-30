@@ -116,6 +116,8 @@
 #include "types/BSFastNavmeshTriLocation.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorTreeCreateContextNodeBase.h"
+#include "types/CombatGroup.h"
+#include "types/CombatController.h"
 
 // @f4 0x1410f71a0
 namespace ns_CombatBehaviorCloseMovement_lambda_3763db3e_ctor {
@@ -1347,7 +1349,6 @@ extern "C" void CombatBehaviorFallback_SaveGame(void* self, void* arg)
 
 // @f4 0x1410f9590
 namespace ns_CombatBehaviorFallback_LoadGame {
-class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -1381,10 +1382,6 @@ public:
 	T* m_object;
 };
 
-struct AITimer
-{
-	void* m_data;  // 00
-};
 
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* a_source);
 void AITimer_LoadGame(AITimer* a_member, void* a_source);
@@ -1434,7 +1431,6 @@ void CombatBehaviorFallbackToRanged_SaveGame(void* apArg1, void* apArg2)
 
 // @f4 0x1410f9c60
 namespace ns_CombatBehaviorFallbackToRanged_LoadGame {
-class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -1468,10 +1464,6 @@ public:
 	T* m_object;
 };
 
-struct AITimer
-{
-	void* m_data;  // 00
-};
 
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* a_source);
 void AITimer_LoadGame(AITimer* a_member, void* a_source);
@@ -1524,7 +1516,6 @@ void CombatBehaviorCircle_SaveGame(void* self, void* apSaveGameBuffer) {
 
 // @f4 0x1410fa6b0
 namespace ns_CombatBehaviorCircle_LoadGame {
-class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -1558,10 +1549,6 @@ public:
 	T* m_object;
 };
 
-struct AITimer
-{
-	void* m_data;  // 00
-};
 
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* a_source);
 void AITimer_LoadGame(AITimer* a_member, void* a_source);
@@ -1614,7 +1601,6 @@ void CombatBehaviorBackoff_SaveGame(void* self, void* apSaveGameBuffer) {
 
 // @f4 0x1410fada0
 namespace ns_CombatBehaviorBackoff_LoadGame {
-class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -1648,10 +1634,6 @@ public:
 	T* m_object;
 };
 
-struct AITimer
-{
-	void* m_data;  // 00
-};
 
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* a_source);
 void AITimer_LoadGame(AITimer* a_member, void* a_source);
@@ -2689,23 +2671,8 @@ struct CombatPath
 	MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindTargetLocation* vtbl;
 };
 
-struct CombatGroup
-{
-	uint8_t pad00[0x30];
-	uint32_t MemberArray_iSize; // 0x30
-};
 
-struct CombatController
-{
-	uint8_t pad00[0x40];
-	CombatGroup* pCombatGroup; // 0x40
-};
 
-struct Actor
-{
-	uint8_t pad00[0x328];
-	CombatController* pCombatController; // 0x328
-};
 
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindTargetLocation flags);
 bool CombatPathUtilities_CheckUseSharedPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindTargetLocation flags);
@@ -2785,23 +2752,8 @@ struct CombatPath
 	MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyRetreat* vtbl;
 };
 
-struct CombatGroup
-{
-	uint8_t pad00[0x30];
-	uint32_t MemberArray_iSize; // 0x30
-};
 
-struct CombatController
-{
-	uint8_t pad00[0x40];
-	CombatGroup* pCombatGroup; // 0x40
-};
 
-struct Actor
-{
-	uint8_t pad00[0x328];
-	CombatController* pCombatController; // 0x328
-};
 
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyRetreat flags);
 bool CombatPathUtilities_CheckUseSharedPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyRetreat flags);
@@ -3122,12 +3074,6 @@ struct CombatPathingGoalPolicyRetreat
 };
 
 class CombatPathingRequest;
-struct CombatPathingSearchPolicyStandard
-{
-    const CombatNavmeshSearch* pSearch;
-    const CombatPathingRequest* pRequest;
-    const void* filter;
-};
 
 struct RequestInput
 {
@@ -4508,11 +4454,6 @@ struct CombatPathingGoalPolicyFindTargetLocation
     TargetLocation Goal_Location;  // 0x18
 };
 
-// Three words of request parameters.
-struct CombatPathingSearchPolicyStandard
-{
-    uint64_t values[3];
-};
 
 // A queued request: link, target and parameters.
 struct TargetRequest
@@ -5420,7 +5361,6 @@ template CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolic
 // @f4 0x1410ff320
 namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorCloseMovement {
 class CombatPathingGoalPolicyRetreat;
-class CombatPathingSearchPolicyStandard;
 
 struct RetreatGoal
 {
@@ -9460,10 +9400,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_LoadGame(void* 
 namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyRetreat {
 struct Object;
 
-struct CombatPathingGoalPolicyRetreat
-{
-	char data[0x18];
-};
 
 struct Object
 {
@@ -10649,7 +10585,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 // src: RTTI (class key)
 class CombatObject;
 // class key unknown (no RTTI)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by id.  src: modding community (Buffout 4 PDB)
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -11684,11 +11619,6 @@ struct CombatPathingGoalPolicyRetreat {
     uint64_t pSearch;
     NiPoint3 pos;
     float fMinDistance;
-};
-struct CombatPathingSearchPolicyStandard {
-    uint64_t pSearch;
-    uint64_t pRequest;
-    uint64_t f10;
 };
 
 extern "C" bool CombatPathingRequest_SetupSearch(void* self, CombatNavmeshSearch* search);

@@ -12,6 +12,7 @@
 #include "BSTEventSource.h"
 #include "ActorState.h"
 #include "types/BSMovementDataChangedEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
 
 // @f4 0x140dbe530
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -173,7 +174,6 @@ protected:
 };
 class CombatController : public CombatEventSource {};
 class BSTransformDeltaEvent;
-class BSSubGraphActivationUpdate;
 class bhkCharacterMoveFinishEvent;
 class Actor : public TESObjectREFR,
               public MagicTarget,

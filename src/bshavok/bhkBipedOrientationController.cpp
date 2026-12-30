@@ -32,6 +32,10 @@
 #include "types/NiStream.h"
 #include "types/NiSwitchNode.h"
 #include "shared/CFilter.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiTriStrips.h"
+#include "types/NiUpdateData.h"
 
 // @f4 0x141dd5d30
 namespace ns_bhkBipedOrientationController_ctor {
@@ -109,10 +113,6 @@ namespace ns_bhkBipedOrientationController_AdjustMovingBumpedObjectImpl {
 // the Havok 2014.1.0 SDK's hkVector4f (the shared prelude)
 
 class NiLight;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiTriStrips;
-class NiUpdateData;
 class bhkBlendCollisionObject;
 class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;

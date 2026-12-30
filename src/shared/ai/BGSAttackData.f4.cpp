@@ -20,6 +20,7 @@
 #include "types/TESRace.h"
 #include "types/AttackData.h"
 #include "types/BGSAttackData.h"
+#include "types/TESDescription.h"
 
 // @f4 0x1406a4140
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -395,12 +396,6 @@ public:
     uint64_t uiUnknown08;
 };
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;
-    uint64_t uiUnknown10;
-};
 
 class TESSpellList : public BaseFormComponent
 {

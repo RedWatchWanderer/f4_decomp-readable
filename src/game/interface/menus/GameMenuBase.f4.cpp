@@ -11,6 +11,7 @@
 #include "shared/BSGFxShaderFXTarget.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 // @f4 0x140b324e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -360,7 +361,6 @@ public:
     uint8_t pad40[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 enum BSEventNotifyControl {
     kContinue = 0,
 };

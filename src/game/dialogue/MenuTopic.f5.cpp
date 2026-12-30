@@ -21,6 +21,7 @@
 #include "types/BSInputEnableLayer.h"
 #include "types/BGSScene.h"
 #include "types/BSInputEnableManager.h"
+#include "types/UI.h"
 
 // @f4 0x140ca32e0
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -199,10 +200,6 @@ extern bool PipboyManager_QPipboyActive(const PipboyManager *self);
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern bool PlayerCamera_QCameraEquals(const PlayerCamera *self, unsigned int auiState);
 extern const BSFixedString &InterfaceStrings_QDialogueMenu();
-class UI {
-public:
-  bool GetMenuOpen(const BSFixedString &aMenuName);
-};
 extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 static inline UI *GetUI() { return BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer; }
 extern void DialogueMenuUtils_OpenMenu();

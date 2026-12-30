@@ -21,7 +21,6 @@
 
 // @f4 0x141c7ad10
 namespace ns_NiPSysTurbulenceFieldModifier_CreateClone {
-class NiCloningProcess;
 // NiPSysTurbulenceFieldModifier::CreateClone (vtable slot 26): makes a new
 // modifier on the game heap (memory context 0x3E), copies the base members,
 // then copies the frequency and works out the frequency timer from it.

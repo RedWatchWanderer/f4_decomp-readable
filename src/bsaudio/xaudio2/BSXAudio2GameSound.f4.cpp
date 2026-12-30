@@ -15,6 +15,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/IUnknown.h"
+#include "types/tWAVEFORMATEX.h"
 
 // @f4 0x141afaf40
 namespace ns_BSXAudio2GameSound_SyncOpen {
@@ -120,9 +121,6 @@ struct MemoryContext {
   ~MemoryContext() { etMemContextS = previous; }
 };
 
-struct IXAudio2VoiceCallback {
-  virtual void OnVoiceProcessingPassStart(unsigned) = 0;
-};
 
 struct BSXAudio2StreamEvent;
 struct tWAVEFORMATEX {
@@ -365,16 +363,6 @@ public:
     T* end() { return !uiSize ? 0 : GetData() + uiSize; }
 };
 
-struct tWAVEFORMATEX
-{
-    uint16_t wFormatTag;
-    uint16_t nChannels;
-    uint32_t nSamplesPerSec;
-    uint32_t nAvgBytesPerSec;
-    uint16_t nBlockAlign;
-    uint16_t wBitsPerSample;
-    uint16_t cbSize;
-};
 
 struct WaveData
 {

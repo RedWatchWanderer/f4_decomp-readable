@@ -26,6 +26,8 @@
 #include "BSFixedString.h"
 #include "types/ScrapHeap.h"
 #include "types/MemoryManager.h"
+#include "types/TESLoadGameEvent.h"
+#include "types/BGSLocation.h"
 
 // @f4 0x141458a60
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSLocationLoadedEvent {
@@ -1633,7 +1635,6 @@ struct SingleObjectRefrHandleArgument {
 
 
 
-class TESObjectREFR;
 struct TESFurnitureEvent {
     Form* hActor;
     TESObjectREFR* hTargetFurniture;
@@ -1968,9 +1969,6 @@ struct HandlePolicy {
 };
 
 
-struct TESLoadGameEvent {
-    Form* form;
-};
 
 struct BasicEventHandler {
     uint8_t pad00[0xd0];
@@ -2028,12 +2026,6 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct BGSLocation {
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;
-    uint8_t pad1b[0x119];
-    uint8_t bCleared;
-};
 
 struct TESLocationClearedEvent {
     BGSLocation* pLoc;
@@ -2243,7 +2235,6 @@ struct SingleObjectRefrHandleArgument {
 
 
 
-class TESObjectREFR;
 struct TESOpenCloseEvent {
     Form* pRef;
     TESObjectREFR* pActiveRef;
@@ -2722,7 +2713,6 @@ struct SingleObjectRefrHandleArgument {
 };
 
 
-class TESObjectREFR;
 struct TESTriggerEnterEvent {
     Form* hTrigger;
     TESObjectREFR* hActionRef;
@@ -2812,7 +2802,6 @@ struct SingleObjectRefrHandleArgument {
 };
 
 
-class TESObjectREFR;
 struct TESTriggerLeaveEvent {
     Form* hTrigger;
     TESObjectREFR* hActionRef;

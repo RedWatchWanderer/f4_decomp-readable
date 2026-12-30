@@ -7,10 +7,11 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/Member38_Object.h"
+#include "TESObjectREFR.h"
+#include "types/ActiveEffectList.h"
 
 // @f4 0x140c783d0
 namespace ns_NonActorMagicTarget_GetTargetStatsObject {
-class TESObjectREFR;
 struct NonActorMagicTarget {
     uint64_t unk00;
     uint64_t pNext;
@@ -24,8 +25,6 @@ void* NonActorMagicTarget_GetTargetStatsObject(NonActorMagicTarget* self) {
 }   // namespace ns_NonActorMagicTarget_GetTargetStatsObject
 
 // @f4 0x140c783e0
-namespace ns_NonActorMagicTarget_SetTargetStatsObject {
-class TESObjectREFR;
 struct NonActorMagicTarget {
     uint64_t unk00;
     uint64_t pNext;
@@ -40,7 +39,6 @@ struct NonActorMagicTarget {
 void NonActorMagicTarget::SetTargetStatsObject(TESObjectREFR* value) {
     pTargetObject = value;
 }
-}   // namespace ns_NonActorMagicTarget_SetTargetStatsObject
 
 // @f4 0x140c783f0
 uint8_t MagicTarget_AddTarget(void*);
@@ -67,7 +65,6 @@ bool NonActorMagicTarget_CanAddActiveEffect(const NonActorMagicTarget*)
 
 // @f4 0x140c78440
 namespace ns_NonActorMagicTarget_GetActiveEffectList {
-class ActiveEffectList;
 struct NonActorMagicTarget {
     uint64_t unk00;
     uint64_t pNext;

@@ -11,24 +11,6 @@ namespace ns_hclPlaneShape_getClosestPoint4 {
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclPlaneShapeReflection
 
-class hclShape : public hkReferencedObject
-{
-public:
-    virtual void createTransformedShapeVirtual();
-    virtual void getClosestPointVirtual();
-    virtual void vfunc03();
-    virtual void vfunc04();
-    virtual void vfunc05();
-    virtual void getClosestPoint4Virtual(
-        const hkVector4f* const localPos,
-        const hkVector4f& particleRadii,
-        const unsigned short* const particleIndices,
-        hkVector4f* const pointOnSurface,
-        hkVector4f* const normal,
-        hkVector4f& signedDistance) const = 0;
-
-    hkUint32 m_type;
-};
 
 class hclPlaneShape : public hclShape
 {

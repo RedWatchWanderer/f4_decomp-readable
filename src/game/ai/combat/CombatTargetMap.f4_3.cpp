@@ -12,6 +12,11 @@
 #include "Actor.h"
 #include "shared/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/CombatObjectBase.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatTargetLocationData.h"
+#include "shared/CombatTargetLocationAngle.h"
+#include "NiPointer.h"
 
 // @f4 0x141093330
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -23,12 +28,9 @@ namespace ns_CombatTargetLocationSearch_ReserveGoalLocation {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 class CombatObject;
-class CombatObjectBase;
-class CombatObjectSaveLoadManager;
 class CombatTargetLocation;
 class CombatTargetLocationSearch;
 class CombatTargetLocationSearchResult;
-struct CombatTargetLocationData;
 
 template <class T, class TAllocator>
 class BSTArray : public TAllocator, public BSTArrayBase
@@ -45,16 +47,6 @@ public:
 	BSPointerHandle& operator=(const BSPointerHandle& arOther) { this->iBits = arOther.iBits; return *this; }
 };
 
-class CombatObjectBase : public NiRefObject
-{
-public:
-	CombatObjectBase(const CombatObjectBase&);
-	CombatObjectBase();
-	CombatObjectBase& operator=(const CombatObjectBase&);
-
-	virtual ~CombatObjectBase();
-	virtual unsigned int GetObjectType() const = 0;
-};
 
 template <class T0, class T1, class T2, class T3>
 class CombatObjectT : public CombatObjectBase
@@ -68,27 +60,7 @@ class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadMana
 {
 };
 
-class CombatTargetLocationAngle
-{
-public:
-	CombatTargetLocationAngle(float afAngle, float afWidth);
-	CombatTargetLocationAngle();
 
-	float fAngle;
-	float fWidth;
-	float fStart;
-	float fEnd;
-};
-
-struct CombatTargetLocationData
-{
-	CombatTargetLocationData(unsigned int auiTriangleKey, float afAngle, float afWidth, const NiPoint3& arLocation);
-	CombatTargetLocationData();
-
-	unsigned int uiTriangleKey;
-	CombatTargetLocationAngle Angle;
-	NiPoint3 Location;
-};
 
 class CombatTargetLocation : public CombatObject
 {
@@ -107,35 +79,6 @@ public:
 	NiPoint3 LocationOffset;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(const NiPointer& arPtr);
-	NiPointer(T* apObject) : m_pObject(apObject)
-	{
-		if (m_pObject) m_pObject->IncRefCount();
-	}
-	NiPointer();
-	~NiPointer()
-	{
-		if (m_pObject) m_pObject->DecRefCount();
-	}
-	NiPointer& operator=(const NiPointer& arPtr)
-	{
-		if (m_pObject != arPtr.m_pObject)
-		{
-			T* pOldObject = m_pObject;
-			if (arPtr.m_pObject) arPtr.m_pObject->IncRefCount();
-			m_pObject = arPtr.m_pObject;
-			if (pOldObject) pOldObject->DecRefCount();
-		}
-		return *this;
-	}
-	NiPointer& operator=(T* apObject);
-
-	T* m_pObject;
-};
 
 class CombatTargetLocationSearchResult : public CombatObject
 {

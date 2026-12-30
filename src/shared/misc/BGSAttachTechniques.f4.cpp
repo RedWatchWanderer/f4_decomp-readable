@@ -21,6 +21,11 @@
 #include "NiPointer.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/NiCollisionObject.h"
+#include "types/NiRTTI.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiStringsExtraData.h"
+#include "types/NiTimeController.h"
+#include "types/bhkWorld.h"
 
 // @f4 0x140171470
 namespace ns_BGSAttachTechniques_AttachItem {
@@ -176,8 +181,6 @@ extern BSFixedString AttachPrefix;
 
 class BSFadeNode;
 class NiNode;
-class NiRTTI;
-class NiSwitchNode;
 class NiObject : public NiRefObject {
 public:
     virtual const NiRTTI *GetRTTI() const;
@@ -186,12 +189,6 @@ public:
     virtual NiSwitchNode *IsSwitchNode();
     virtual BSFadeNode *IsFadeNode();
 };
-class NiStringsExtraData : public NiExtraData {
-public:
-    unsigned m_uiSize;
-    char **m_ppcValue;
-};
-class NiTimeController;
 class NiObjectNET : public NiObject {
 public:
     NiExtraData *GetExtraData(const BSFixedString &kKey) const;
@@ -235,7 +232,6 @@ namespace BSAttachTechniques {
     };
 }
 
-class bhkWorld;
 struct RefAttachTechniqueInput : BSAttachTechniques::AttachTechniqueInput {
     TESObjectREFR *pObject;
     TESRace *pRace;
@@ -564,7 +560,6 @@ extern const NiTransform NiTransform_IDENTITY;
 class NiObject : public NiRefObject {
 };
 
-class NiTimeController;
 class NiObjectNET : public NiObject {
 public:
     BSFixedString m_name;

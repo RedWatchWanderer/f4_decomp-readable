@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/_FILETIME.h"
 
 // @f4 0x1416dd080
 namespace ns_hkWin32FileSystem_openWriter {
@@ -214,10 +215,6 @@ typedef unsigned long DWORD;
 typedef void* HANDLE;
 #define INVALID_HANDLE_VALUE ((HANDLE)(hkInt64)-1)
 
-struct _FILETIME {
-    DWORD dwLowDateTime;
-    DWORD dwHighDateTime;
-};
 
 struct _WIN32_FIND_DATAW {
     DWORD dwFileAttributes;

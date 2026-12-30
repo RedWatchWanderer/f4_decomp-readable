@@ -13,6 +13,7 @@
 #include "types/hkRefCountedProperties.h"
 #include "hknpCollisionTypes.h"
 #include "types/hknpCompositeShape.h"
+#include "shared/hknpCollisionQueryContext.h"
 
 // @f4 0x14165d860
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -310,9 +311,6 @@ struct hknpExternMeshShape {
   char shapeData[0x68];
   hknpExternMeshShapeData *m_boundingVolumeData;
 };
-struct hknpCollisionQueryContext {
-  void *dispatcher, *m_shapeTagCodec;
-};
 struct hknpAabbQuery {
   char filter[32];
   hkAabb bounds;
@@ -404,9 +402,6 @@ struct hknpExternMeshShapeData {
 struct hknpExternMeshShape {
   char shapeData[0x68];
   hknpExternMeshShapeData *m_boundingVolumeData;
-};
-struct hknpCollisionQueryContext {
-  void *dispatcher, *m_shapeTagCodec;
 };
 struct hknpAabbQuery {
   char filter[32];

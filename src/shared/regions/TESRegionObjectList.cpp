@@ -562,7 +562,6 @@ void ListNode::BSSimpleList_TESRegionObject_AddTail(void* const& value, ListNode
 
 // @f4 0x140296430
 namespace ns_TESRegionObject_IsFormBoundObject {
-struct TESForm;
 
 // The game's own type descriptors: TESBoundObject (the target) and TESForm (the source).
 extern "C" const unsigned char TESBoundObject_RTTI_Type_Descriptor[];
@@ -594,7 +593,6 @@ bool TESRegionObject::IsFormBoundObject()
 
 // @f4 0x140296470
 namespace ns_TESRegionObject_IsFormLandTexture {
-struct TESForm;
 
 // The game's own type descriptors: TESLandTexture (the target) and TESForm (the source).
 extern "C" const unsigned char TESLandTexture_RTTI_Type_Descriptor[];

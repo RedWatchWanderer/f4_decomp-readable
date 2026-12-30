@@ -417,11 +417,6 @@ namespace ns_BGSMusicSingleTrack_DoPlay {
 struct AudioManager;
 struct MusicRoute { void* dispatch; };
 
-struct BSSoundHandle
-{
-    uint32_t iSoundID;
-    uint16_t flags;
-};
 
 struct LoopData
 {

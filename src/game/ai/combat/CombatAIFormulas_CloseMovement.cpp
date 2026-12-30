@@ -35,6 +35,7 @@
 #include "types/BGSLocation.h"
 #include "Actor.h"
 #include "types/CombatAIFormulas.h"
+#include "BSTEventSource.h"
 
 // @f4 0x14123bfe0
 namespace ns_CombatAIFormulas_CloseMovement_lambda_3917b636_operator_call {
@@ -96,16 +97,6 @@ public:
 };
 
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    bool cNotifying;
-};
 class IAnimationGraphManagerHolder
 {
 public:

@@ -1456,7 +1456,6 @@ void Unknown::BSTEventSource_BinkMovieStoppedPlayingEvent_Notify(const UnknownEv
 }   // namespace ns_BSTEventSource_BinkMovieStoppedPlayingEvent_Notify
 
 // @f4 0x142484f70
-namespace ns_MoviePlayer_SignalBinkOpen {
 // The object whose semaphore is released.  src: reasoned name
 struct MoviePlayer
 {
@@ -1475,4 +1474,3 @@ void MoviePlayer::SignalBinkOpen()
     imp_ReleaseSemaphore(OpenBinkSema, 1, NULL);
     bBinkOpenSignaled = 1;
 }
-}   // namespace ns_MoviePlayer_SignalBinkOpen

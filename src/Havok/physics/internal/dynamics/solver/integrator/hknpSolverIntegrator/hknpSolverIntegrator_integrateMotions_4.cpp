@@ -8,6 +8,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hkBlockStreamAllocator.h"
 #include "types/hkBlockStreamCommandWriter.h"
+#include "types/hknpConstraint.h"
 
 // offsets of the members that are gathered for four motions at once
 enum MotionPropertiesOffset
@@ -60,7 +61,6 @@ struct hknpDeactivationState
 };
 class hknpSpaceSplitter;
 class hkIntSpaceUtil;
-class hknpConstraint;
 class hknpCsAbstractJacGrid;
 class hknpSimulationContext;
 class hknpSolverData;

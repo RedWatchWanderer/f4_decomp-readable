@@ -13,6 +13,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSNavmeshInfo.h"
+#include "types/IPathBuilderTracker.h"
 
 // @f4 0x1425266f0
 namespace ns_BSPathBuilder_FindClosestOpenEdge {
@@ -449,12 +450,6 @@ public:
   char openAndClosedNodes[432];
   BSNavmeshSearch();
   virtual ~BSNavmeshSearch();
-};
-class IPathBuilderTracker {
-public:
-  void Message(const char *, ...);
-  void Warning(const char *, ...);
-  void Error(const char *, ...);
 };
 extern IPathBuilderTracker &BSPathingRequest_GetPathBuilderTracker(BSPathingRequest *);
 extern IPathBuilderTracker &BSTSingletonImplicit_NullPathBuilderTracker_QInstance();

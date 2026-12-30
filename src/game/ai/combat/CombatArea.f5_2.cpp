@@ -10,6 +10,7 @@
 #include <math.h>
 #include <string.h>
 #include "types/CombatGroup.h"
+#include "TESForm.h"
 
 // @f4 0x140ffc1a0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -134,7 +135,6 @@ public:
 } // namespace CombatMathUtilities
 using CombatMathUtilities::DebugSphere;
 using CombatMathUtilities::GenericShape;
-class TESForm;
 class CombatAreaShape {
 public:
     virtual ~CombatAreaShape();

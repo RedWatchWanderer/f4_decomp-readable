@@ -16,6 +16,7 @@
 #include "types/ObstacleTaskNavMeshOperation.h"
 #include "types/BSNavmeshObstacleData.h"
 #include "types/BSNavmesh.h"
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x140766510
 // Capture object for the obstacle-task navigation-mesh operation lambda.
@@ -336,7 +337,6 @@ bool ObstacleTaskData_GetNewNavMesh(Holder* object, Slot* slot)
 namespace ns_ObstacleTaskData_PrintDebugText {
 struct ObstacleTaskData;
 struct IDebugText;
-struct BSNavmeshInfo;
 
 struct ObstacleTaskData
 {
@@ -360,10 +360,6 @@ struct IDebugText
     virtual void PrintLine(int, int, const char*, int);
 };
 
-struct BSNavmeshInfo
-{
-    int NavMeshID;
-};
 
 extern char str_Navmesh_08x[];
 

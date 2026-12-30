@@ -317,9 +317,6 @@ struct BSTArrayAllocatorFunctor_ap {
     void* allocator;
 };
 
-struct BSTArrayBase {
-    uint32_t iSize;
-};
 
 struct PlatformArray_ap {
     void* data;

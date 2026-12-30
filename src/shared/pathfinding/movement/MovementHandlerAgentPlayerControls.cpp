@@ -19,6 +19,8 @@
 #include "Setting.h"
 #include "fields/MovementHandlerAgentPlayerControls.h"
 #include "types/DesiredMovementData.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "IMovementState.h"
 
 // @f4 0x1402835a0
 namespace ns_PlayerControlsMovementData_ctor_MovementHandlerAgentPlayerControls {
@@ -258,7 +260,6 @@ struct Vtbl {
     void (*func08)(void* self, void* a, void* b);
 };
 
-class IMovementControllerRegisterInterface;
 struct MovementHandlerAgentPlayerControls {
     uint8_t unk00[0x20];
     uint8_t unk20[0x08];
@@ -282,7 +283,6 @@ namespace ns_MovementHandlerAgentPlayerControls_UnregisterWithController {
 extern "C" void* IMovementSetPlayerControls_TypeString;
 extern "C" void* IMovementQueryDesiredDeltas_TypeString;
 
-class IMovementControllerRegisterInterface;
 struct MovementHandlerAgentPlayerControls {
     uint64_t unk00[11];
     IMovementControllerRegisterInterface* pRegisterInterface;
@@ -308,7 +308,6 @@ namespace ns_MovementHandlerAgentPlayerControls_Activate {
 extern float fLockToWalkTimeSC_uValue_str;
 extern float fLockCooldownFromRunTimeSC_uValue_str;
 
-class IMovementState;
 struct MovementHandlerAgentPlayerControls
 {
     uint8_t unk00[0x10];

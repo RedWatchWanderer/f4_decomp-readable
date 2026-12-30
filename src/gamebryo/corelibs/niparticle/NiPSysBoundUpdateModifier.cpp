@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <new>
 #include "NiBound.h"
+#include "types/NiParticleSystem.h"
 
 // @f4 0x141c6b550
 namespace ns_NiPSysBoundUpdateModifier_CreateClone {
@@ -360,20 +361,11 @@ void DestroyNiPSysBoundUpdateModifier(NiPSysBoundUpdateModifier* self)
 }   // namespace ns_NiPSysBoundUpdateModifier_dtor
 
 // @f4 0x141c6bdf0
-namespace ns_NiPSysBoundUpdateModifier_SetSystemPointer {
 // Sets the modifier's particle system: clears the byte at +0x19D of the old system, sets it on the new one, then
 // sets the system as any particle-system modifier.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// src: RTTI (NiParticleSystem)
-class NiParticleSystem : public NiObject
-{
-public:
-    unsigned char unknown010[0x18D];
-    bool m_bDynamicBounds;   // 19D
-};
 
 // src: RTTI (NiPSysModifier); the field as the NIF format names it (src: nif.xml (NifTools), Target).
 class NiPSysModifier : public NiObject
@@ -400,7 +392,6 @@ void NiPSysBoundUpdateModifier::SetSystemPointer(NiParticleSystem* system)
         system->m_bDynamicBounds = true;
     NiPSysModifier::SetSystemPointer(system);
 }
-}   // namespace ns_NiPSysBoundUpdateModifier_SetSystemPointer
 
 // @f4 0x141c6be20
 namespace ns_NiPSysBoundUpdateModifier_ctor {

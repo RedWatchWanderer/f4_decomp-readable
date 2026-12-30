@@ -23,6 +23,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "NiAVObject.h"
 #include "types/MovementAvoidBoxOperation.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x142530f70
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -234,7 +235,6 @@ public:
     uint8_t unknown050[0x90 - 0x50];
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

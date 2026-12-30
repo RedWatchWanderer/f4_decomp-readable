@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <windows.h>
 #include "shared/NiBinaryStream.h"
+#include "shared/BSSystemFile.h"
 
 // @f4 0x141b3e8f0
 namespace ns_NiFile_dtor {
@@ -250,10 +251,6 @@ extern "C" uint64_t NiFile_GetActualFilePosition(void* self)
 namespace ns_NiFile_ctor_NiFile_Win32 {
 struct NiFile;
 
-struct BSSystemFile
-{
-	char data[0x10];
-};
 
 struct NiFile
 {

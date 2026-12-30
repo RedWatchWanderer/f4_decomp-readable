@@ -6,6 +6,7 @@
 #include "shared/BSShader.h"
 #include "types/BSTriShape.h"
 #include "types/ImageSpaceManager.h"
+#include "NiPoint4.h"
 
 // @f4 0x1428d7df0
 namespace ns_ImageSpaceEffectVLSLight_Render {
@@ -76,7 +77,6 @@ public:
     bool clearTarget;
     NiColorA clearColor;
 };
-struct NiPoint4 { float x, y, z, w; };
 class ImageSpaceEffectVLSLight : public ImageSpaceEffect {
 public:
     virtual void Render(BSTriShape* geometry, ImageSpaceEffectParam* param);

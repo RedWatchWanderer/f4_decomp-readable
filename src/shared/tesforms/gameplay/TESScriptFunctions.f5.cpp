@@ -36,6 +36,10 @@
 #include "Actor.h"
 #include "types/BSPathingCell.h"
 #include "types/INSTANCE_FILTER.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x1404f1270
 namespace ns_Script_DamageActorValueFunction {
@@ -159,10 +163,7 @@ public:
     virtual ~IKeywordFormBaseBase();
 };
 
-class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 class TESObjectREFR
     : public TESForm
     , public BSHandleRefObject
@@ -1558,7 +1559,6 @@ public:
 class TESObjectREFR;
 class TESObject;
 class TESWorldSpace;
-class TBO_InstanceData;
 class bhkPickData;
 class ExtraDataList;
 class ContainerItemExtra;

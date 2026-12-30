@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <emmintrin.h>
+#include "types/hclClothInstance.h"
 
 // @f4 0x1420212e0
 namespace ns_hclSimulateOperator_collideAndSolveTaskCpu {
@@ -30,7 +31,6 @@ struct hkMonitorStream {
     return *static_cast<hkMonitorStream *>(TlsGetValue(hkMonitorStream_m_instance));
   }
 };
-class hclClothInstance;
 class hclSimClothInstance;
 class hclConstraintSet {
 public:

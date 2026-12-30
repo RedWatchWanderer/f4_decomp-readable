@@ -12,6 +12,7 @@
 #include "shared/BGSEquipIndex.h"
 #include "types/Hazard.h"
 #include "types/BGSHeadPart.h"
+#include "types/TBO_InstanceData.h"
 // src: PC_PDB_2019 bsmain/bspointerhandle.h: the handle constructors and the handle smart pointer.
 template<class T> class BSPointerHandle<T, BSUntypedPointerHandle<21,5> > : public BSUntypedPointerHandle<21,5>
 {
@@ -148,7 +149,6 @@ extern __declspec(thread) U32 etMemContextS;
 extern __declspec(thread) U8 bhkAutoWorldMark_UseEmptyMarks;
 
 // src: PC_PDB_2019 BGSObjectInstance, constructor 0x1402f7b50. The destructor is the smart pointer's release.
-class TBO_InstanceData;
 class BGSObjectInstance {
 public:
 	BGSObjectInstance(TESForm*, TBO_InstanceData*);

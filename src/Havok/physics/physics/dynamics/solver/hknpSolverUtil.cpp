@@ -359,12 +359,6 @@ void hkAlgorithm_quickSort_unsigned_char_JacGridPrioritySorter_hknpSolverUtil(un
 namespace ns_hkAlgorithm_quickSortRecursive_unsigned_char_JacGridPrioritySorter_hknpSolverUtil {
 // src: PDB 1.10.155 (hkAlgorithm::quickSortRecursive<unsigned char, JacGridPrioritySorter>, sort/hksort.inl)
 
-struct hknpCsJacGridSchedulerInfo
-{
-    unsigned int m_flags;
-    unsigned char m_priority;
-    unsigned char unk05[3];
-};
 
 struct JacGridPrioritySorter
 {

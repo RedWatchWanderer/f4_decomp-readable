@@ -407,7 +407,6 @@ void TESEnchantableForm::SetBaseEnchanting(EnchantmentItem* value) {
 }   // namespace ns_TESEnchantableForm_SetBaseEnchanting
 
 // @f4 0x140150950
-namespace ns_TESEnchantableForm_SetCastingType {
 struct TESEnchantableForm {
     uint64_t unk00;
     uint64_t pFormEnchanting;
@@ -418,7 +417,6 @@ struct TESEnchantableForm {
 void TESEnchantableForm::SetCastingType(uint16_t value) {
     eCastingType = value;
 }
-}   // namespace ns_TESEnchantableForm_SetCastingType
 
 // @f4 0x1429abdb0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESEnchantableForm {

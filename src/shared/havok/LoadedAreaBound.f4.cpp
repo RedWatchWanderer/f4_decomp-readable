@@ -25,6 +25,7 @@
 #include "types/bhkRagdollPenetrationUtil.h"
 #include "types/CellHfCollision.h"
 #include "types/ExtraDataList.h"
+#include "types/hknpEventSignal.h"
 
 // @f4 0x1406372c0
 namespace ns_LoadedAreaBound_KillSDM {
@@ -205,7 +206,6 @@ public:
 };
 
 struct hknpEvent;
-struct hknpEventSignal;
 typedef void (*hknpEventHandler)(const hknpEventHandlerInput&, const hknpEvent&);
 
 extern hknpEventSignal& hknpWorld_getEventSignal_hknpBodyId(hknpBSWorld* self, int eventType, hknpBodyId id);

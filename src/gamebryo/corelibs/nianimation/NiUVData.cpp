@@ -11,6 +11,7 @@
 #include "shared/NiAnimationKey.h"
 #include "types/NiFloatKey.h"
 #include "types/NiUVData.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c47000
 namespace ns_NiUVData_LoadBinary {
@@ -20,7 +21,6 @@ public:
     NiBinaryStream* m_pkIstr;
     template<class T> void Read(T& value) { m_pkIstr->Read(&value, sizeof(T)); }
 };
-class NiFloatKey;
 struct NiAnimationKey {
     enum KeyType { NoInterp, Linear, Bezier, TCB, Euler, Step };
 };
@@ -785,7 +785,6 @@ void* NiUVData_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c47c70
 namespace ns_NiUVData_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiUVData_ms_RTTI;
 
 class NiUVData {

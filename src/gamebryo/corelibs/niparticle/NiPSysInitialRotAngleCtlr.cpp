@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "shared/DispatchObject.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c73f40
 namespace ns_NiPSysInitialRotAngleCtlr_CreateClone {
@@ -284,7 +285,6 @@ void* NiPSysInitialRotAngleCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c742d0
 namespace ns_NiPSysInitialRotAngleCtlr_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysInitialRotAngleCtlr_ms_RTTI;
 
 class NiPSysInitialRotAngleCtlr {

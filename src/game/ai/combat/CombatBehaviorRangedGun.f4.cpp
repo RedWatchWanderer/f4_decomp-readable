@@ -53,6 +53,7 @@
 #include "types/CombatAIFormulas.h"
 #include "types/TBO_InstanceData.h"
 #include "shared/CombatBehaviorStack.h"
+#include "types/BGSMessageIcon.h"
 
 // @f4 0x14088f6e0
 namespace ns_CombatBehaviorContextGun_CheckAmmo {
@@ -423,7 +424,6 @@ class TESEnchantableForm : public BaseFormComponent
     class EnchantmentItem* enchantment;
     unsigned short castingType, amount;
 };
-class BGSMessageIcon : public BaseFormComponent { TESIcon icon; };
 class BGSPickupPutdownSounds : public BaseFormComponent
 {
     class BGSSoundDescriptorForm* pickup;

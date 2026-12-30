@@ -27,6 +27,8 @@
 #include "types/NiShadeProperty.h"
 #include "types/BSShaderProperty.h"
 #include "types/BSLightingShaderProperty.h"
+#include "NiPoint2.h"
+#include "types/BSLightingShaderMaterialBase.h"
 
 // @f4 0x14289ccf0
 namespace ns_BSLightingShader_ctor {
@@ -570,10 +572,6 @@ struct GraphicsDevice {
 
 extern __declspec(thread) GraphicsDevice* BSGraphics_pContext;
 
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 // The lighting material (BSLightingShaderMaterialBase and its technique subclasses).
 struct BSShaderMaterial {
@@ -1927,10 +1925,6 @@ struct NiTexture {
     Texture* pRendererTexture;   // 0x38
 };
 
-struct BSLightingShaderMaterialBase {
-    char pad00[0x70];
-    uint32_t eTextureClampMode;             // 0x70
-};
 
 struct RenderState {
     char pad00[0x14];

@@ -21,6 +21,8 @@
 #include "types/BSGFxFunctionBase.h"
 #include "types/BSFixedStringCS.h"
 #include "types/SaveLoadMessageStringData.h"
+#include "types/ApplyColorUpdateEvent.h"
+#include "types/SaveLoadMessageStringEvent.h"
 
 // @f4 0x140b05150
 namespace ns_ButtonHintData_SetButtonIcons {
@@ -930,7 +932,6 @@ public:
     uint8_t pad40[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
@@ -1168,7 +1169,6 @@ public:
     uint8_t pad40[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
@@ -2003,7 +2003,6 @@ struct BSTOptional {
 };
 
 // src: modding community (Buffout 4 PDB)
-class SaveLoadMessageStringEvent;
 
 
 

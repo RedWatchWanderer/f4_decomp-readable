@@ -670,7 +670,6 @@ public:
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 
 
 template <class Event>

@@ -7,6 +7,7 @@
 #include "havok_base.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "types/hkLocalFrameCollector.h"
+#include "types/hkLocalFrame.h"
 
 // @f4 0x141ef3140
 #pragma push_macro("HK_FORCE_INLINE")
@@ -206,7 +207,6 @@ hkbSenseHandleModifier::hkbSenseHandleModifier() :
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141ef3270
-namespace ns_hkbSenseHandleModifier_ctor_2 {
 class hkbNode : public hkReferencedObject {
 protected:
   hkbNode(const hkbNode &);
@@ -219,7 +219,6 @@ public:
   virtual ~hkbModifier();
   hkbModifier(const hkbModifier &mod) : hkbNode(mod), m_enable(mod.m_enable) {}
 };
-class hkLocalFrame;
 class hkbCharacter;
 class hkbHandle : public hkReferencedObject {
 public:
@@ -274,7 +273,6 @@ hkbSenseHandleModifier::hkbSenseHandleModifier(
   handle.m_character = 0;
   handle.m_animationBoneIndex = -1;
 }
-}   // namespace ns_hkbSenseHandleModifier_ctor_2
 
 // @f4 0x141ef3500
 #pragma push_macro("HK_FORCE_INLINE")
@@ -803,9 +801,6 @@ class hkbCharacter;
 class hkLocalFrameGroup;
 class hkLocalFrame;
 
-class hkLocalFrameCollector : public hkReferencedObject {
-public:
-};
 
 class hkLocalFrame : public hkReferencedObject {
 public:
@@ -1029,11 +1024,6 @@ typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 struct hkResult
 {
@@ -1104,95 +1094,7 @@ public:
     const char* m_stringAndFlag;
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
-
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void addReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue + 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-        }
-    }
-
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
-
-template<typename T>
-class hkRefPtr
-{
-public:
-    hkRefPtr() : m_pntr(0) {}
-
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline hkRefPtr(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-        {
-            rp.m_pntr->addReference();
-        }
-        m_pntr = rp.m_pntr;
-    }
-
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    __forceinline void operator=(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-        {
-            rp.m_pntr->addReference();
-        }
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = rp.m_pntr;
-    }
-
-    T* m_pntr;
-};
 
 template<typename T>
 class hkArrayBase

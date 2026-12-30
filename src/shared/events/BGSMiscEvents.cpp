@@ -13,6 +13,9 @@
 #include "fields/BGSChangeLocationEvent.h"
 #include "fields/TESObjectREFR.h"
 #include "types/BGSLocation.h"
+#include "types/BGSKeyword.h"
+#include "TESForm.h"
+#include "shared/TESObjectWEAP.h"
 
 // @f4 0x1407e71d0
 namespace ns_BGSChangeLocationEvent_ctor {
@@ -45,17 +48,10 @@ void* BGSClearLocationEvent_ctor(void** self, void* value) { *self = value; retu
 namespace ns_BGSScriptEvent_ctor {
 struct Reference;
 
-struct TESObjectREFR
-{
-    uint8_t unk00[0x28];
-    uint32_t m_uiRefCount;
-};
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,Reference*);
 
-class BGSKeyword;
-class BGSLocation;
 struct BGSScriptEvent
 {
     void* pKeyword;
@@ -115,14 +111,9 @@ struct PairOfUInt32 {
 // the engine helper; otherwise the global default value is used.
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-struct TESObjectREFR {
-    uint8_t     reserved[0x28];  // +0x00
-    uint32_t    m_uiRefCount;           // +0x28
-};
 
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* out, TESObjectREFR* source);
 
-class BGSLocation;
 struct BGSDialogueEvent {
     void*       pLocation;   // +0x00
     PairOfUInt32  hActor1;      // +0x08
@@ -352,18 +343,11 @@ BGSAddToPlayerInventoryEvent::BGSAddToPlayerInventoryEvent(TESObjectREFR* apOwne
 namespace ns_BGSRemoveFromPlayerEvent_ctor {
 struct Reference;
 
-struct TESObjectREFR;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,Reference*);
 
-struct TESObjectREFR
-{
-    uint8_t unk00[0x28];
-    uint32_t m_uiRefCount;
-};
 
-class BGSLocation;
 struct BGSRemoveFromPlayerEvent
 {
     uint32_t hOwnerRef;
@@ -417,12 +401,6 @@ BGSRemoveFromPlayerEvent* BGSRemoveFromPlayerEvent_ctor(BGSRemoveFromPlayerEvent
 
 // @f4 0x1407e75c0
 namespace ns_BGSCraftItemEvent_ctor {
-class BGSLocation;
-class TESForm;
-struct TESObjectREFR {
-    char pad00[0x28];
-    unsigned int m_uiRefCount;        // 0x28
-};
 
 struct BGSCraftItemEvent {
     int hBench;                 // 0x00
@@ -453,16 +431,10 @@ BGSCraftItemEvent* BGSCraftItemEvent_ctor(BGSCraftItemEvent* result, TESObjectRE
 namespace ns_BGSPickLockEvent_ctor {
 struct Reference;
 
-struct TESObjectREFR;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,Reference*);
 
-struct TESObjectREFR
-{
-    uint8_t unk00[0x28];
-    uint32_t m_uiRefCount;
-};
 
 struct BGSPickLockEvent
 {
@@ -502,13 +474,7 @@ BGSPickLockEvent* BGSPickLockEvent_ctor(BGSPickLockEvent* out, TESObjectREFR* fi
 
 // @f4 0x1407e76d0
 namespace ns_BGSInfectionEvent_ctor {
-struct TESObjectREFR
-{
-    uint8_t unknown000[0x28];
-    uint32_t m_uiRefCount;
-};
 
-class TESForm;
 struct BGSInfectionEvent
 {
     uint32_t hTransmittingActor;
@@ -572,15 +538,8 @@ RefHandlePair_BGSNewVoicePowerEvent_ctor::RefHandlePair_BGSNewVoicePowerEvent_ct
 
 // @f4 0x1407e77a0
 namespace ns_BGSDiscoverDeadBodyEvent_ctor {
-// The input object.
-struct TESObjectREFR
-{
-    unsigned char pad28[0x28];
-    uint32_t m_uiRefCount;           // 0x28
-};
 
 // The result written to the caller.
-class BGSLocation;
 struct BGSDiscoverDeadBodyEvent
 {
     int32_t hActor;           // 0x00
@@ -704,11 +663,6 @@ BGSRelationshipChangeRankEvent* BGSRelationshipChangeRankEvent::BGSRelationshipC
 namespace ns_BGSIntimidateNPCEvent_ctor {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-// Stand-ins (Q5 flagged until include/ has the classes).
-struct TESObjectREFR {
-    char pad[0x28];        // Q4 debt
-    uint32_t m_uiRefCount;          // +0x28
-};
 
 class BGSIntimidateNPCEvent {
 public:
@@ -741,12 +695,6 @@ struct BGSBribeNPCEvent {
     volatile uint32_t mask;          // 0x04
 };
 
-// The part of a handle-bearing object this helper inspects.  src: reasoned
-// name (BSHandleRefObject and its handle word)
-struct TESObjectREFR {
-    unsigned char pad00[0x28];
-    uint32_t m_uiRefCount;             // 0x28
-};
 
 // The handle value that means "no object".  src: modded community
 extern "C" int BSUntypedPointerHandle_21_5_hNull;
@@ -777,11 +725,6 @@ BGSBribeNPCEvent* BGSBribeNPCEvent_ctor(BGSBribeNPCEvent* result, TESObjectREFR*
 namespace ns_BGSFlatterNPCEvent_ctor {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-// Stand-ins (Q5 flagged until include/ has the classes).
-struct TESObjectREFR {
-    char pad[0x28];        // Q4 debt
-    uint32_t m_uiRefCount;          // +0x28
-};
 
 class BGSFlatterNPCEvent {
 public:
@@ -810,11 +753,6 @@ BGSFlatterNPCEvent* BGSFlatterNPCEvent::BGSFlatterNPCEvent_ctor(TESObjectREFR* s
 namespace ns_BGSPlayerGetsFavorEvent_ctor {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-// Stand-ins (Q5 flagged until include/ has the classes).
-struct TESObjectREFR {
-    char pad[0x28];        // Q4 debt
-    uint32_t m_uiRefCount;          // +0x28
-};
 
 class BGSPlayerGetsFavorEvent {
 public:
@@ -969,20 +907,12 @@ PairB220* BGSEscapeJailEvent_ctor(PairB220* self, void* first, void* second)
 namespace ns_BGSTrespassEvent_ctor {
 struct Reference;
 
-struct TESObjectREFR;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,Reference*);
 
-// A reference object; only its handle bits are read here.
-struct TESObjectREFR
-{
-    uint8_t unk00[0x28];
-    uint32_t m_uiRefCount;  // 0x28
-};
 
 // A pair of handles with the pointer and flag that travel with them.
-class BGSLocation;
 struct BGSTrespassEvent
 {
     uint32_t hVictim;       // 0x00
@@ -1026,13 +956,7 @@ namespace ns_BGSCrimeGoldEvent_ctor {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* out, void* obj);
 
-struct TESObjectREFR
-{
-    char pad[0x28];
-    uint32_t m_uiRefCount;
-};
 
-class TESForm;
 struct BGSCrimeGoldEvent
 {
     uint32_t hVictim;
@@ -1068,18 +992,11 @@ BGSCrimeGoldEvent* BGSCrimeGoldEvent_ctor(BGSCrimeGoldEvent* self, TESObjectREFR
 namespace ns_BGSArrestEvent_ctor {
 struct Reference;
 
-struct TESObjectREFR;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,Reference*);
 
-struct TESObjectREFR
-{
-    uint8_t unk00[0x28];
-    uint32_t m_uiRefCount;
-};
 
-class BGSLocation;
 struct BGSArrestEvent
 {
     uint32_t hArrestingGuard;
@@ -1122,18 +1039,11 @@ BGSArrestEvent* BGSArrestEvent_ctor(BGSArrestEvent* out, TESObjectREFR* first,
 namespace ns_BGSCastMagicEvent_ctor {
 struct Reference;
 
-struct TESObjectREFR;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,Reference*);
 
-struct TESObjectREFR
-{
-    uint8_t unk00[0x28];
-    uint32_t m_uiRefCount;
-};
 
-class BGSLocation;
 struct BGSCastMagicEvent
 {
     uint32_t hCastingActor;
@@ -1183,16 +1093,11 @@ namespace ns_BGSOnActorAttachEvent_ctor {
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(void* out, void* in);
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-class BGSLocation;
 struct BGSOnActorAttachEvent {
     void* pLocation;
     uint32_t hActor;
 };
 
-struct TESObjectREFR {
-    uint8_t unk00[0x28];
-    uint32_t m_uiRefCount;
-};
 
 extern "C" BGSOnActorAttachEvent* BGSOnActorAttachEvent_ctor(BGSOnActorAttachEvent* self, BGSLocation* apLocation, TESObjectREFR* apRef)
 {
@@ -1280,13 +1185,7 @@ BGSAttractionObject* __fastcall BGSAttractionObject_ctor(BGSAttractionObject* ap
 
 // @f4 0x1407e7f20
 namespace ns_BGSIronSights_ctor {
-struct TESObjectREFR
-{
-    uint8_t unknown000[0x28];
-    uint32_t m_uiRefCount;
-};
 
-class TESObjectWEAP;
 struct BGSIronSights
 {
     uint32_t hActor;

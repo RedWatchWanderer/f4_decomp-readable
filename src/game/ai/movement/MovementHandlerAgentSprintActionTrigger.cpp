@@ -14,6 +14,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/TwoPointers.h"
 #include "shared/MovementAgent.h"
+#include "shared/BSTDerivedCreator.h"
 
 // @f4 0x140f39500
 TwoPointers* MovementHandlerAgentSprintActionTrigger_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -1241,7 +1242,6 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 class MovementHandlerAgentSprintActionTrigger;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 
 // src: RTTI (.?AVMovementAgent@@)

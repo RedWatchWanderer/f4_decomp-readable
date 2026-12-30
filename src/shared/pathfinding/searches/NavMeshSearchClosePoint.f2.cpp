@@ -8,6 +8,7 @@
 #include "types/BSNavmesh.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSNavmeshInfo.h"
+#include "types/PathingRequestClosePoint.h"
 
 // @f4 0x140781020
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -45,13 +46,6 @@ public:
     Location kLocation;        // 0x08
 };
 
-// The path search settings this search reads (the two flags are reasoned).
-struct PathingRequestClosePoint
-{
-    char cData000[0x180];
-    bool bPreferredTrisOnly;        // 0x180
-    bool NonPreferredTrisOnly;      // 0x181
-};
 
 // The score scale for a preferred triangle (in writable data; its name is not in the symbol map).
 extern float fPreferredTriangleMultiplierSC_uValue_str;

@@ -1787,7 +1787,6 @@ void BGSVisitProceduresInitActorLocation::SetAllowMovingToSafePos(bool value)
 }   // namespace ns_BGSVisitProceduresInitActorLocation_SetAllowMovingToSafePos
 
 // @f4 0x1406da390
-namespace ns_PathingRequestFlyAction_SetDisableCollisionChecks {
 struct PathingRequestFlyAction {
     char m_pad[0x190];
     unsigned char bDisableCollisionChecks;
@@ -1795,7 +1794,6 @@ struct PathingRequestFlyAction {
 };
 
 void PathingRequestFlyAction::SetDisableCollisionChecks(bool v) { bDisableCollisionChecks = v; }
-}   // namespace ns_PathingRequestFlyAction_SetDisableCollisionChecks
 
 // @f4 0x1406da3a0
 namespace ns_PathingRequestFly_SetRef {

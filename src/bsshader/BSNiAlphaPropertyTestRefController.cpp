@@ -3,6 +3,9 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "shared/ConstructedObject.h"
+#include "types/NiStream.h"
+#include "types/NiFloatInterpController.h"
+#include "types/BSNiAlphaPropertyTestRefController.h"
 
 // @f4 0x1428c6710
 namespace ns_BSNiAlphaPropertyTestRefController_CreateClone {
@@ -60,29 +63,15 @@ void BSNiAlphaPropertyTestRefController_LoadBinary(void)
 }
 
 // @f4 0x1428c6800
-namespace ns_BSNiAlphaPropertyTestRefController_LinkObject {
 // src: PC_PDB_2019 0x1428c6800
-class NiStream;
 
-// src: PC_PDB_2019 0x141c56430
-class NiFloatInterpController
-{
-public:
-    virtual void LinkObject(NiStream& arStream);
-};
 
-class BSNiAlphaPropertyTestRefController : public NiFloatInterpController
-{
-public:
-    virtual void LinkObject(NiStream& arStream);
-};
 
 // src: PC_PDB_2019 0x1428c6800
 void BSNiAlphaPropertyTestRefController::LinkObject(NiStream& arStream)
 {
     NiFloatInterpController::LinkObject(arStream);
 }
-}   // namespace ns_BSNiAlphaPropertyTestRefController_LinkObject
 
 // @f4 0x1428c6810
 void NiFloatInterpController_RegisterStreamables();

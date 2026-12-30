@@ -1305,12 +1305,7 @@ namespace ns_hkArrayBase_float_reserveExactly {
 // Common/Base/Types/hkBaseTypes.h
 // src: PC_PDB_2019 0x1418be120 (struct hkResult hkArrayBase<float>::_reserveExactly(class hkMemoryAllocator &,int)); 0x1414d7140 (hkArrayUtil::_reserve)
 
-class hkMemoryAllocator;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-};
 
 struct hkResult
 {

@@ -2870,7 +2870,6 @@ public:
 template <class K, class V> struct BSTScatterTableDefaultKVStorage;
 template <class K, class V, template <class, class> class S> struct BSTScatterTableEntry;
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, template <class, class> class S, class H, class A, unsigned int N>
 struct BSTScatterTableTraits
 {
@@ -3117,7 +3116,6 @@ extern BSSpinLock CacheSpinLock;  // CacheSpinLock
 template <class K, class V> struct BSTScatterTableDefaultKVStorage;
 template <class K, class V, template <class, class> class S> struct BSTScatterTableEntry;
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, template <class, class> class S, class H, class A, unsigned int N>
 struct BSTScatterTableTraits
 {
@@ -4767,18 +4765,6 @@ template void BSTScatterTableBase<SeekTraits>::KillTable<SeekFunction>(SeekFunct
 
 // @f4 0x141adaaa0
 namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_NiPoint3_NoOpPreviousValueFunctor {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-    NiPoint3& operator=(const NiPoint3& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-};
 
 struct ScatterEntry {
     const void* key;

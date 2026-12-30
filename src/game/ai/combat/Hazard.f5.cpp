@@ -32,6 +32,7 @@
 #include "types/BSFaceGenNiNode.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "BSTSingletonSDM.h"
+#include "types/DialogueResponse.h"
 
 // @f4 0x140fbcf20
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -51,7 +52,6 @@ inline void operator delete(void* apPtr)
 // untouched ranges are gaps named by their offset)
 
 class BGSEquipSlot;
-class DialogueResponse;
 class ExtraDataList;
 class HandleManager;
 class TESActorBase;
@@ -606,7 +606,6 @@ inline void operator delete(void* apPtr)
 // untouched ranges are gaps named by their offset)
 
 class BGSEquipSlot;
-class DialogueResponse;
 class ExtraDataList;
 class TESActorBase;
 class TESObjectCELL;

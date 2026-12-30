@@ -10,6 +10,7 @@
 #include "types/hkCommand.h"
 #include "types/hknpApiCommand.h"
 #include "types/hknpSetBodyMassCommand.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x141d741b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -78,7 +79,6 @@ template<> unsigned BSTArray<TransformCmd,CommandAllocator>::Add(TransformCmd&&)
 namespace BSCRC32 { void GenerateCRC(unsigned&,unsigned __int64,unsigned); }
 template<class K,class V> struct BSTSetKeyValuePolicy { K key; };
 template<class T> struct BSTScatterTableDefaultHashPolicy {};
-template<class T> struct BSTScatterTableHeapAllocator {};
 template<class K,class V,template<class,class> class Policy> struct BSTScatterTableEntry : Policy<K,V> {
     BSTScatterTableEntry* pNext;
 };

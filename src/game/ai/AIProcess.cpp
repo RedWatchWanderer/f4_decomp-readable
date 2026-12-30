@@ -53,6 +53,8 @@
 #include "types/BGSEquipSlot.h"
 #include "types/EquippedItemData.h"
 #include "types/BSAudioManager.h"
+#include "types/BSPathingGoal.h"
+#include "types/BGSProcessContext.h"
 
 // @f4 0x140e27ec0
 namespace ns_AIProcess_lambda_3917b636_operator_call {
@@ -5041,10 +5043,6 @@ extern float fEvaluateProcedureTimer_uValue_str;
 class Calendar;
 extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 extern char Calendar_GetDay(const Calendar *);
-struct BSPathingGoal {
-  char targetAndLocation[72];
-  float fNormalizedSpeedAtGoal;
-};
 class PathingRequest {
 public:
   virtual ~PathingRequest();
@@ -5095,7 +5093,6 @@ public:
   TESPackage *pPackage;
   char runtimeData[0x20];
 };
-class BGSProcessContext;
 class IVisitProcedures {
 public:
   virtual ~IVisitProcedures() {}

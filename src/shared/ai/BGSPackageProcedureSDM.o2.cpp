@@ -23,6 +23,8 @@
 #include "fields/BGSProcedureTreeOneChildExecState.h"
 #include "types/BGSProcedureDoneExecState.h"
 #include "shared/ScatterEntry.h"
+#include "shared/IAIWorldLocation.h"
+#include "types/BGSProcedureHoldPositionExecState.h"
 
 // @f4 0x1406be6b0
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
@@ -574,11 +576,6 @@ const BGSPackageFlagOverrides* BGSProcedureTreeSimultaneous_GetFlagOverrides(con
 
 // @f4 0x1406beb90
 namespace ns_BGSProcedureHoldPositionExecState_GetHoldPositionLocation {
-class IAIWorldLocation;
-struct BGSProcedureHoldPositionExecState {
-    uint64_t unk00;
-    IAIWorldLocation* pHoldLocation;
-};
 
 const IAIWorldLocation* BGSProcedureHoldPositionExecState_GetHoldPositionLocation(const BGSProcedureHoldPositionExecState* self) {
     return self->pHoldLocation;
@@ -1599,14 +1596,11 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 }   // namespace ns_BSTSingletonImplicit_QInstance_IProcedureTreeExecState
 
 // @f4 0x1406bf210
-namespace ns_BSTSingletonImplicit_QInstance_IProcedureTreeItem {
 // src: PC_PDB_2019 0x1406bf210
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IProcedureTreeItem>,64,BSTSingletonImplicit> >::QInstance
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class IProcedureTreeItem;
-class BSFixedString { const char* m_data; };
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IProcedureTreeItem;
@@ -1686,7 +1680,6 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
     }
     return BSTSingletonImplicit_instance_IProcedureTreeItem;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_IProcedureTreeItem
 
 // @f4 0x1406bf330
 // An indexable table: the current index and the element array.

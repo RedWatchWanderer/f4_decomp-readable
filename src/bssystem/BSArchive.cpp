@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include "types/BSFileEntry.h"
+#include "types/BSHash.h"
 
 // @f4 0x141b68b70
 extern const unsigned long crc_table[8][256];
@@ -2962,18 +2963,6 @@ void __cdecl BSHash_Create(const unsigned char* name, const unsigned char* exten
 }   // namespace ns_BSHash_Create
 
 // @f4 0x141b69800
-namespace ns_BSHash_MakeDirAndFile {
-class BSHash {
-public:
-    unsigned char cLast;
-    unsigned char cLast2;
-    unsigned char cLength;
-    unsigned char cFirst;
-    unsigned int iCRC;
-
-    static void Create(char const* apString, char const* apExt, BSHash& arHash);
-    static void MakeDirAndFile(char const* apString, BSHash& arDirHash, BSHash& arFileHash);
-};
 
 // src: PC_PDB_2019 0x141b69800
 void BSHash::MakeDirAndFile(char const* apString, BSHash& arDirHash, BSHash& arFileHash)
@@ -3061,7 +3050,6 @@ void BSHash::MakeDirAndFile(char const* apString, BSHash& arDirHash, BSHash& arF
 common:
     arDirHash.cLast = last;
 }
-}   // namespace ns_BSHash_MakeDirAndFile
 
 // @f4 0x141b699d0
 uint64_t BSsprintf_char_uint64(uint64_t, uint32_t, uint64_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);

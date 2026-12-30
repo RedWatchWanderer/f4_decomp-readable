@@ -17,6 +17,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSLocation.h"
+#include "types/BGSStoryEvent.h"
 
 // @f4 0x1407ec4e0
 struct Object
@@ -87,7 +88,6 @@ uint64_t BGSStoryEvent_QRef(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 
 // @f4 0x1407ec6f0
 namespace ns_BGSStoryEvent_QForm {
-class TESForm;
 // src: unknown; returns the entry at an index of a pointer table stored after an 8-byte header.
 struct BGSStoryEvent
 {
@@ -104,7 +104,6 @@ void* BGSStoryEvent::QForm(uint32_t index)
 
 // @f4 0x1407ec700
 namespace ns_BGSStoryEvent_QLocation {
-class BGSLocation;
 // src: unknown; returns the entry at an index of a pointer table stored after an 8-byte header.
 struct BGSStoryEvent
 {
@@ -135,7 +134,6 @@ unsigned int BGSStoryEvent::QValue(unsigned int index) const
 
 // @f4 0x1407ec720
 namespace ns_BGSStoryEvent_QKeyword {
-class BGSKeyword;
 // src: unknown; returns the entry at an index of a pointer table stored after an 8-byte header.
 struct BGSStoryEvent
 {
@@ -152,7 +150,6 @@ void* BGSStoryEvent::QKeyword(uint32_t index)
 
 // @f4 0x1407ec730
 namespace ns_BGSStoryEvent_QBaseForm {
-class TESForm;
 // src: unknown; returns the entry at an index of a pointer table stored after an 8-byte header.
 struct BGSStoryEvent
 {
@@ -576,10 +573,6 @@ namespace ns_BGSStoryEvent_CheckMemberType {
 extern "C" void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(void* self);
 extern "C" void* BGSStoryEventManager_GetEventMemberArray(void* self, uint32_t index);
 
-struct BGSStoryEvent {
-    uint32_t uiID;
-    uint32_t uiIndex;
-};
 
 struct Entry {
     uint32_t unk00;

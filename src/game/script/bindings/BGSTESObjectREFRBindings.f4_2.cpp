@@ -23,6 +23,7 @@
 #include "BSTArray_inst.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "types/BGSKeyword.h"
+#include "NiPointer.h"
 
 // @f4 0x1413fbbe0
 namespace ns_GameScript_AddNonRefItem {
@@ -1002,67 +1003,8 @@ class TESObjectREFR;
 void BSTArrayBase_ctor(BSTArrayBase* array);
 void BSTArrayBase_dtor(BSTArrayBase* array);
 
-// Intrusive reference count of the engine's refcounted objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t m_uiRefCount;
-};
 
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* object = nullptr) : m_pObject(object) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    NiPointer& operator=(const NiPointer& other) {
-        if (m_pObject != other.m_pObject) {
-            T* old = m_pObject;
-            if (other.m_pObject) {
-                other.m_pObject->IncRefCount();
-            }
-            m_pObject = other.m_pObject;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* object) {
-        if (m_pObject != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            T* old = m_pObject;
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
 class BSUntypedPointerHandle {

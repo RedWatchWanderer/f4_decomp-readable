@@ -47,6 +47,10 @@
 #include "types/BGSAction.h"
 #include "types/BGSAnimationSequencer.h"
 #include "shared/BGSDefaultObjectManager.h"
+#include "types/bhkCharacterMoveFinishEvent.h"
+#include "types/bhkCharacterStateChangeEvent.h"
+#include "types/PACKAGE_DATA.h"
+#include "types/TESPackage.h"
 
 // @f4 0x140d72ae0
 namespace ns_Actor_IsOnMovingObject {
@@ -614,8 +618,6 @@ namespace ns_Actor_IsEscortingPlayer {
 
 struct ActorCPMEvent;
 class BSTransformDeltaEvent;
-class bhkCharacterMoveFinishEvent;
-class bhkCharacterStateChangeEvent;
 class bhkNonSupportContactEvent;
 namespace PerkValueEvents {
     struct PerkEntryUpdatedEvent;
@@ -623,23 +625,7 @@ namespace PerkValueEvents {
 }
 
 
-// src: PC_PDB_2019 PACKAGE_DATA
-struct PACKAGE_DATA
-{
-    unsigned int iPackFlags;   // 0x0
-    char cPackType;   // 0x4
-    char cInterruptOverrideType;   // 0x5
-    unsigned char ucMaxSpeed;   // 0x6
-    unsigned short iFOBehaviorFlags;   // 0x8
-    unsigned short iPackageSpecificFlags;   // 0xa
-};
 
-// src: PC_PDB_2019 TESPackage
-class TESPackage : public TESForm
-{
-public:
-    PACKAGE_DATA PackData;   // 0x20
-};
 
 // src: PC_PDB_2019 NiPointer<TESObjectREFR>
 template<class T> class NiPointer

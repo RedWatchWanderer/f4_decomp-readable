@@ -1677,7 +1677,6 @@ void hknpPhysicsSceneData::tryRemoveShape(hknpShape const * shape) throw()
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141f93e60
-namespace ns_hknpPhysicsSceneData_getBodySystem {
 struct Segment {
     uint8_t unk00[0x48];
     int32_t length;
@@ -1713,7 +1712,6 @@ Segment*hknpPhysicsSceneData::getBodySystem(int32_t* offset) const
     }
     return 0;
 }
-}   // namespace ns_hknpPhysicsSceneData_getBodySystem
 
 // @f4 0x141f93f10
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hknpPhysicsSystemData {

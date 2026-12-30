@@ -15,6 +15,7 @@
 #include "shared/hkbVariableBounds.h"
 #include "shared/hkbVariableValue.h"
 #include "types/hkClass.h"
+#include "types/hkJob.h"
 
 // @f4 0x141741790
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
@@ -24,7 +25,6 @@
 // source: Havok/Behavior/Behavior/BehaviorGraph/hkbBehaviorGraph.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
 template<class T0, class T1> class hkStringMap;
 class hkBitField;
-struct hkJob;
 class hkaBone;
 class hkaFootPlacementIkSolver;
 class hkaMirroredSkeleton;

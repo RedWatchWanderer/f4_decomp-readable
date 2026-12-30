@@ -18,6 +18,7 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include "types/ScrapHeap.h"
+#include "types/EffectItem.h"
 
 // @f4 0x140c57080
 namespace ns_CloakEffect_lambda_3917b636_operator_call {
@@ -81,8 +82,6 @@ CloakEffect* CloakEffect_ctor(CloakEffect* apThis)
 
 // @f4 0x140c57160
 namespace ns_CloakEffect_Instantiate {
-class Actor;
-class EffectItem;
 class MagicItem;
 struct MemoryManager {
     void* Allocate(size_t size, uint32_t align, bool aligned) throw();

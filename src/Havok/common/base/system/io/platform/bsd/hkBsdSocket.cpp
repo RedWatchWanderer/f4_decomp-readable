@@ -90,10 +90,6 @@ Object2* hkBsdSocket_isOk(Object* apArg1, Object2* apArg2)
 namespace ns_hkBsdSocket_close {
 extern void* imp_closesocket;
 
-struct hkBsdSocket {
-    uint8_t unk00[0x40];
-    uint64_t m_socket;
-};
 
 void hkBsdSocket_close(hkBsdSocket* self)
 {
@@ -354,18 +350,6 @@ extern void* hkSocket_s_platformGetAddressString;
 extern void* imp_getsockname;
 extern void* imp_ntohs;
 
-struct hkBsdSocket
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t m_reader_m_socket;
-    uint64_t socket28;
-    uint64_t unk30;
-    uint64_t m_writer_m_socket;
-    uint64_t m_socket;
-};
 
 void hkBsdSocket_getAddress(const hkBsdSocket* info, void* arg, uint32_t* outPort)
 {

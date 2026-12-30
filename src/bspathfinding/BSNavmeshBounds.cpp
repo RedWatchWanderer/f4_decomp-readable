@@ -16,6 +16,9 @@
 #include "types/ScrapHeap.h"
 #include "types/EditorNavMeshBoundsTriangle.h"
 #include "types/BSNavmeshTriangle.h"
+#include "types/BSNavmeshBounds.h"
+#include "types/BSCompressedNavmeshBounds.h"
+#include "types/EditorNavMeshBounds.h"
 
 // @f4 0x142510190
 namespace ns_BSNavmeshBounds_dtor {
@@ -25,12 +28,6 @@ extern "C" void ScrapHeap_Deallocate(void* heap, void* ptr);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-class NiPoint3;
-struct BSNavmeshBounds {
-    uint8_t unk00[0x18];
-    void* pTriangles;
-    NiPoint3* pVertices;
-};
 
 extern "C" void BSNavmeshBounds_dtor(BSNavmeshBounds* self)
 {
@@ -144,11 +141,6 @@ struct NavMeshBoundsTriangle {
     uint16_t unk04;
 };
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 struct BSNavmeshBounds {
     float BoundingBoxMin_x;
@@ -206,7 +198,6 @@ void BSNavmeshBounds_Write(BSNavmeshBounds* source, BSPathingStreamWrite& writer
 namespace ns_BSNavmeshBounds_Clear {
 struct BSNavmeshBounds;
 
-class NiPoint3;
 struct BSNavmeshBounds
 {
     unsigned int BoundingBoxMin_x; // +0x0
@@ -433,13 +424,6 @@ extern "C" void MemoryManager_UpdateInitState(void* owner, void* lock);
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
-// src: reasoned name
-struct BSCompressedNavmeshBounds
-{
-    uint8_t m_auGap00[0x18];
-    void* pTriangles;  // 0x18
-    void* pVertices;  // 0x20
-};
 
 // src: reasoned name — frees the two owned blocks.
 void BSCompressedNavmeshBounds_dtor(BSCompressedNavmeshBounds* self)
@@ -636,10 +620,6 @@ extern "C" {
     void BSTArrayBase_dtor(BSTArrayBase* base);
 }
 
-class ScrapHeap {
-public:
-    void Deallocate(void* ptr);
-};
 
 class MemoryManager {
 public:
@@ -913,12 +893,6 @@ namespace ns_EditorNavMeshBounds_FromNavMesh {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-// A thread's scrap heap.  src: f4decomp_symbols.json
-class ScrapHeap {
-public:
-    void* Allocate(size_t auiSize, size_t auiAlignment);
-    void Deallocate(void* apMemory);
-};
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown_Functor {
@@ -1245,7 +1219,6 @@ bool EditorNavMeshBounds::IsOutsideVert(EditorNavMeshBoundsVertex const* apVerte
 
 // @f4 0x142512950
 namespace ns_EditorNavMeshBounds_GetAdjacentVerts {
-class EditorNavMeshBounds;
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];

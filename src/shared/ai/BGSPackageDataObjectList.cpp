@@ -30,6 +30,8 @@
 #include "shared/BGSPackageDataList.h"
 #include "types/IAITarget.h"
 #include "types/ObjectListItem.h"
+#include "types/IPackageDataAIWorldLocationHandle.h"
+#include "types/BGSPackageDataValidationContext.h"
 
 // @f4 0x1406ae3c0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -196,7 +198,6 @@ namespace ns_ObjectListItem_IsRefAtLocation {
 // src: PC_PDB_2019 0x1406ae6c0
 // ObjectListItem::IsRefAtLocation, virtual slot 3.
 
-class TESObjectREFR;
 class AIWorldLocationContext;
 
 struct BSHandleRefObject {
@@ -228,10 +229,6 @@ static inline void releaseRefr(RefHolder* p) throw() {
 
 bool ResolveHandle(const unsigned int* handle, SmartPtr& out);
 
-class TESObjectREFR {
-public:
-    float GetRadius() const throw();
-};
 namespace BGSAIWorldLocationUtils {
     bool IsRefAtLocationRef(TESObjectREFR& arTestRef, TESObjectREFR& arLocRef, float afRadius) throw();
 }
@@ -387,11 +384,6 @@ TESForm* ObjectListItem::GetTargetBaseObject(void* a_context)
 
 // @f4 0x1406ae860
 namespace ns_ObjectListItem_GetAcquireType {
-// Stand-in for the pointed-to type until include/ defines it.
-struct ObjectListItem {
-    uint8_t unknown0[36];
-    int uiAcquireType;
-};
 
 // Reads the value through argument 1.
 int ObjectListItem_GetAcquireType(const ObjectListItem* p) { return p->uiAcquireType; }
@@ -430,11 +422,6 @@ void ObjectListItem_AdvanceToNextTarget()
 
 // @f4 0x1406ae8c0
 namespace ns_ObjectListItem_GetCount {
-struct ObjectListItem
-{
-    uint8_t unk00[0x20];
-    uint32_t iAmount; // 0x20
-};
 
 // Returns the 32-bit field at offset 0x20.
 uint32_t ObjectListItem_GetCount(const ObjectListItem* object)
@@ -448,7 +435,6 @@ namespace ns_ObjectListItem_Validate {
 class TESForm;
 class TESObjectREFR;
 class TESFile;
-class BGSPackageDataValidationContext;
 
 class IPackageData {
 public:
@@ -1478,7 +1464,6 @@ extern "C" void BGSPackageDataObjectList_LoadGame(BGSPackageDataObjectList* self
 }   // namespace ns_BGSPackageDataObjectList_LoadGame
 
 // @f4 0x1406af7c0
-namespace ns_BGSPackageDataObjectList_InitLoadGame {
 // src: RTTI .?AVBGSPackageDataObjectList@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSPackageDataObjectList {
@@ -1491,7 +1476,6 @@ public:
 void BGSPackageDataObjectList::InitLoadGame()
 {
 }
-}   // namespace ns_BGSPackageDataObjectList_InitLoadGame
 
 // @f4 0x1406af7d0
 namespace ns_UnitTestBGSPackageDataObjectListFactory {
@@ -1737,10 +1721,6 @@ int BGSPackageDataObjectList_lambda_83c66faa_operator_call(TypeMatcher* matcher,
 
 // @f4 0x1406afbf0
 namespace ns_CompareArrays_ObjectListItem {
-// ObjectListItem: 48 bytes // src: reasoned (from index calculation: ebx*48)
-struct ObjectListItem {
-    char _pad[0x30];
-};
 
 // BSTArray layout: pBuffer(0x00), capacity(0x08), pad(0x0C), iSize(0x10) // src: reasoned
 struct BSTArray_ObjectListItem {
@@ -2044,8 +2024,6 @@ extern "C" int32_t SortedInsert_ObjectListItem(void* self, void* arValue, void* 
 
 // @f4 0x1406b02a0
 namespace ns_SortedInsert_ObjectListItem_BSTArrayHeapAllocator {
-class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData {};
-class IAITarget : public IPackageDataAIWorldLocationHandle {};
 class TESBoundObject;
 
 class ObjectListItem : public IAITarget
@@ -2066,8 +2044,6 @@ public:
     }
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 extern bool BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert(void* self, unsigned int aiIndex, ObjectListItem const& aValue);
 
@@ -2337,7 +2313,6 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataO
 }   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataObjectList
 
 // @f4 0x1406b0860
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSPackageDataObjectList {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -2366,7 +2341,6 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataObjectList_ScalarDele
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSPackageDataObjectList
 
 // @f4 0x1406b08b0
 namespace ns_BGSPackageDataObjectList_scalar_deleting_dtor {
@@ -2581,8 +2555,6 @@ bool ObjectListItem_Compare()
 
 // @f4 0x1406b0b10
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems {
-class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData {};
-class IAITarget : public IPackageDataAIWorldLocationHandle {};
 class ObjectRefHandle {
     unsigned value;
 public:
@@ -2814,7 +2786,6 @@ const BSFixedString& BGSPackageDataObjectList::GetTypeName() const
 }   // namespace ns_BGSPackageDataObjectList_QType
 
 // @f4 0x1406b0de0
-namespace ns_AIWorldLocationContext_QUser {
 // An object that hands out the pointer it holds.  src: reasoned from the field read
 struct AIWorldLocationContext
 {
@@ -2826,7 +2797,6 @@ void* AIWorldLocationContext::QUser()
 {
     return rUser;
 }
-}   // namespace ns_AIWorldLocationContext_QUser
 
 // @f4 0x1406b0df0
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove {

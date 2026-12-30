@@ -306,7 +306,6 @@ unsigned int BGSInventoryList::GetQuestItemCount(const TESBoundObject* apObject)
 // @f4 0x1401abcc0
 namespace ns_BGSInventoryList_EquipItem {
 class TESBoundObject;
-class ExtraDataList;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -1608,7 +1607,6 @@ void BGSInventoryList::RemoveItem(uint32_t index) {
 
 // @f4 0x1401adc30
 namespace ns_BGSInventoryList_lambda_6706c004_operator_call {
-class ExtraDataList;
 class TESBoundObject;
 
 template <unsigned int IndexBits, unsigned int AgeBits>

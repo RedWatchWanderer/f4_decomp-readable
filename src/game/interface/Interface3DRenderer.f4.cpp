@@ -37,6 +37,7 @@
 #include "types/NiProperty.h"
 #include "types/BSShaderMaterial.h"
 #include "types/BSShaderProperty.h"
+#include "types/NiVisibleArray.h"
 
 // @f4 0x140ae57c0
 namespace ns_Interface3D_Renderer_InitSDM {
@@ -1760,7 +1761,6 @@ void Renderer::DrawPostFX() {
 
 // @f4 0x140ae9020
 namespace ns_Interface3D_Renderer_DrawModel {
-class NiVisibleArray;
 class NiDirectionalLight;
 
 class NiColor {

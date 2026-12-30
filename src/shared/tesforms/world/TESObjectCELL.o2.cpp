@@ -75,6 +75,8 @@
 #include "types/TESObjectCELL.h"
 #include "types/ScrapHeap.h"
 #include "types/bhkNPCollisionObjectBase.h"
+#include "types/BSXFlags.h"
+#include "types/LOADED_CELL_DATA.h"
 
 // @f4 0x1403cefd0
 namespace ns_NiNode_ForEachChild_lambda_756b4062 {
@@ -11667,11 +11669,6 @@ bool Data::BGSCombinedCellGeometryDB_Data_GetClone(void* a_key, void** a_value)
 
 // @f4 0x1403daee0
 namespace ns_BSXFlags_GetFlags {
-struct BSXFlags
-{
-    uint8_t  unk00[0x18];
-    uint32_t m_iValue; // 0x18
-};
 
 struct NiObjectNET;
 BSXFlags* BSXFlags_Find(NiObjectNET* object);
@@ -11833,7 +11830,6 @@ float NiCamera_GetLODAdjust(const void* self)
 
 // @f4 0x1403dafd0
 namespace ns_TESWaterSystem_GetLastWaterCell {
-class TESObjectCELL;
 struct TESWaterSystem {
     char m_pad_0x0[0x110];
     TESObjectCELL* pLastWaterCell;
@@ -11845,7 +11841,6 @@ TESObjectCELL* TESWaterSystem::GetLastWaterCell() { return pLastWaterCell; }
 
 // @f4 0x1403dafe0
 namespace ns_TESObjectCELL_GetLoadedData {
-class LOADED_CELL_DATA;
 struct TESObjectCELL {
     char m_pad_0x0[0xd0];
     LOADED_CELL_DATA* pLoadedData;

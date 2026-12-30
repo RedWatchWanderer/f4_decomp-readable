@@ -4,6 +4,8 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include "fields/BGSSaveLoadFileEntry.h"
+#include "shared/BSSystemFile.h"
+#include "types/BGSSaveLoadFile.h"
 
 // @f4 0x140cda2f0
 namespace ns_BGSSaveLoadFile_ctor {
@@ -728,11 +730,6 @@ struct WorkBuffer {
     uint8_t data[0x110];
 };
 
-struct BSSystemFile {
-    uint32_t uiFlags;
-    uint32_t unk04;
-    uint64_t hFile;
-};
 
 struct Info {
     uint64_t AccessTime;
@@ -875,7 +872,6 @@ bool BGSSaveLoadFileEntry::IsCorrupt()
 }   // namespace ns_BGSSaveLoadFileEntry_IsCorrupt
 
 // @f4 0x140cdad80
-namespace ns_BGSSaveLoadFileEntry_LoadData {
 struct BGSSaveLoadFileEntry;
 struct Result1;
 
@@ -932,11 +928,9 @@ void BGSSaveLoadFileEntry::LoadData()
 	}
 	}
 }
-}   // namespace ns_BGSSaveLoadFileEntry_LoadData
 
 // @f4 0x140cdae20
 namespace ns_BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile {
-class BGSSaveLoadFile;
 extern "C" void BGSSaveLoadHeader_LoadHeaderData(void* self, void* a);
 extern "C" bool BGSSaveLoadManager_IsSaveFileNameCustom(void* self, void* a);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);

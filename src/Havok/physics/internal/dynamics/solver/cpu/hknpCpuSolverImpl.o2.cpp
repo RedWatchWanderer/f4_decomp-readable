@@ -14,6 +14,7 @@
 #include "types/hkThreadLocalBlockStreamAllocator.h"
 #include "types/hkRefCountedProperties.h"
 #include "types/hkBlockStreamAllocator.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x141a7b0d0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -266,7 +267,6 @@ void hknpStepConstraintJacobianProcess(const hknpSimulationThreadContext &tl, in
 namespace ns_hknpUpdateBodiesProcess {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpBodyIdBaseDiscriminant;
 struct hknpSolverIdDiscriminant;
 struct hknpMotionPropertiesIdBaseDiscriminant;
 struct hknpWorld;

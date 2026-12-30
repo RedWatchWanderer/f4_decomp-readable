@@ -7245,16 +7245,6 @@ int hkbSymbolIdMap_getExternal(int64_t self,int internal)
 }
 
 // @f4 0x1416fc640
-namespace ns_hkbBehaviorGraph_getExternalEventId {
-class hkbSymbolIdMap
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual uint32_t getExternal(uint32_t value);
-};
 
 class hkbBehaviorGraph
 {
@@ -7272,7 +7262,6 @@ uint32_t hkbBehaviorGraph::getExternalEventId(int value)
         return value;
     return target->getExternal(value);
 }
-}   // namespace ns_hkbBehaviorGraph_getExternalEventId
 
 // @f4 0x1416fc660
 namespace ns_hkbSymbolIdMap_getInternal {

@@ -84,6 +84,10 @@
 #include "types/TESObjectLAND.h"
 #include "types/NavMeshArray.h"
 #include "types/ImageSpaceData.h"
+#include "types/TESObjectCELL.h"
+#include "types/NavMeshObstacleManager.h"
+#include "types/EXTERIOR_DATA.h"
+#include "shared/QueuedFile.h"
 
 // @f4 0x1403ac1f0
 namespace ns_TESObjectCELL_lambda_3917b636_operator_call {
@@ -2063,10 +2067,6 @@ public:
 
 class TESWorldSpace : public TESForm {};
 
-struct EXTERIOR_DATA {
-    int iCellX;
-    int iCellY;
-};
 
 class TESObjectCELL : public TESForm {
 public:
@@ -5956,7 +5956,6 @@ extern LocalSky* tes_2;
 
 struct TESObjectCELL;
 
-class QueuedFile;
 struct LOADED_CELL_DATA
 {
     uint8_t  unk000[0x188];
@@ -6665,7 +6664,6 @@ struct MemoryContextScope
     uint32_t saved;
 };
 
-class NiAVObject;
 
 // src: PC_PDB_2019 (bhkPickData, reduced: the hit body's collision filter info inside npResult)
 class bhkPickData
@@ -9179,11 +9177,9 @@ void TESObjectCELL::TESObjectCELL_SetDecalsQueued(bool value)
 
 // @f4 0x1403b8210
 namespace ns_TESObjectCELL_AddObstaclesAndDoors {
-class TESObjectCELL;
 // src: PC_PDB_2019 0x1403b8210
 // TESObjectCELL::AddObstaclesAndDoors
 
-struct NavMeshObstacleManager {};
 
 extern "C" void NavMeshObstacleManager_AddObstacleForReference(NavMeshObstacleManager* manager, void* reference);
 extern "C" void NavMeshObstacleManager_OnDoorClose(NavMeshObstacleManager* manager, void* reference);
@@ -16614,18 +16610,6 @@ struct hknpShapeKeyPath {
     int m_size;
 };
 
-// stand-in: hkPadSpu<T> (a plain wrapper on PC)
-template <class T>
-class hkPadSpu {
-public:
-    hkPadSpu() {}
-    hkPadSpu(T v) : m_storage(v) {}
-    operator T() const { return m_storage; }
-    T operator->() const { return m_storage; }
-
-private:
-    T m_storage;
-};
 
 // stand-in: hknpShapeQueryInfo
 struct hknpShapeQueryInfo {
@@ -16657,11 +16641,6 @@ struct hknpShapeQueryInfo {
     hkVector4 m_shapeScaleOffset;       // 50
 };
 
-// stand-in: the target of the query and its filter data
-struct hknpQueryFilterData {
-    uint64_t q0;
-    uint64_t q1;
-};
 
 struct hknpClosestPointsQuery {
     uint64_t m_filter;                       // 00
@@ -20855,10 +20834,6 @@ extern "C" uint32_t BSTObjectArena_Add_BSTriShape(BSTObjectArena_Add_BSSubIndexT
 
 // @f4 0x1403cd240
 namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add_NiNode {
-struct NiNode {
-    void* field_00;
-    unsigned int m_uiRefCount;
-};
 
 struct RefPointer {
     RefPointer(NiNode* source) : object(source)

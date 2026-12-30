@@ -28,6 +28,9 @@
 #include "BSTArray_inst.h"
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/CombatController.h"
+#include "AITimer.h"
+#include "types/CombatPathStateChangeEvent.h"
 
 // @f4 0x1409bbce0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -285,12 +288,10 @@ extern "C" void CombatViewController_SaveGame(CombatViewController* self, BGSSav
 
 // @f4 0x1409bbf80
 namespace ns_CombatViewController_LoadGame {
-class BGSLoadGameBuffer;
 extern "C" void CombatObjectT_LoadGame_CombatObject(void* self);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* dest, uint32_t count, uint32_t itemSize);
 extern "C" void CombatFlagsT_int_LoadGame(void* self, void* src);
 
-class CombatController;
 struct CombatViewController {
     uint8_t unk00[0x10];
     uint8_t unk10[0x10];
@@ -396,11 +397,6 @@ extern float fCombatViewGlanceTimeMin_uValue_str;
 extern float fCombatViewGlanceTimeMax_uValue_str;
 extern float AITimer_fTimer;
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 class NiRefObject {
 public:
@@ -720,10 +716,6 @@ extern "C" void CombatViewControllerPath_ClearCombatController(CombatViewControl
 namespace ns_CombatViewControllerPath_SaveGame {
 struct Arg;
 
-// src: reasoned name
-struct AITimer {
-    char unknown000[1];
-};
 
 // An object with a member at +0x30.  src: reasoned name
 struct CombatViewControllerPath {
@@ -753,13 +745,8 @@ struct SavedHandle
     uint32_t value;
 };
 
-struct AITimer
-{
-    uint64_t data;
-};
 
 // Combat view controller that follows a path.  src: RTTI (CombatViewControllerPath)
-class CombatController;
 struct CombatViewControllerPath
 {
     uint8_t unk00[0x10];
@@ -967,12 +954,6 @@ struct TransitionState
     float upperLimit;
 };
 
-struct CombatPathStateChangeEvent
-{
-    uintptr_t eventState[2];
-    uint32_t uiOldState;
-    uint32_t uiNewState;
-};
 
 TransitionState* CombatPtr_GetObjectA(const StateHandle* handle);
 
@@ -1983,7 +1964,6 @@ CombatViewController* CombatViewController_scalar_deleting_dtor(CombatViewContro
 // @f4 0x1409bda80
 namespace ns_CombatViewControllerGlance_scalar_deleting_dtor {
 // A combat view controller: a vtabled object holding a child at 0x20.
-class CombatController;
 struct CombatViewController {
     void** vfptr;      // 0x00
     char pad0[0x18];

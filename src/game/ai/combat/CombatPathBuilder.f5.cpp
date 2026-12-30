@@ -20,6 +20,7 @@
 #include "types/CombatPathingRequest.h"
 #include "shared/BSPrecisionTimer.h"
 #include "types/CombatNavmeshSearchNode.h"
+#include "types/BSPathingCell.h"
 
 // @f4 0x1411e3cf0
 namespace ns_CombatPathBuilder_FindCloseLocation_BSScrapArray {
@@ -33,7 +34,6 @@ public:
 };
 
 template <class T, class Allocator> class BSTArray;
-class BSPathingCell;
 
 // Field names and offsets are from the PDB.
 class BSPathingLocation {

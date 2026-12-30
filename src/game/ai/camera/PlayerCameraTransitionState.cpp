@@ -7,6 +7,7 @@
 #include <float.h>
 #include "shared/RefCounted.h"
 #include "shared/TESCamera.h"
+#include "NiPoint3.h"
 
 // @f4 0x1412504e0
 namespace ns_PlayerCameraTransitionState_SetTargets {
@@ -162,11 +163,6 @@ extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
 extern "C" float NiPoint3_ZERO_z;
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 struct PlayerCameraTransitionState {
     uint8_t unk00[0x18];

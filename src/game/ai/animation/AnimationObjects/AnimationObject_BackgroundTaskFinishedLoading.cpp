@@ -13,6 +13,8 @@
 #include "types/BSInputEnableLayer.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BGSModelMaterialSwap.h"
+#include "shared/HandleManager.h"
+#include "BSTSingletonSDM.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -20,7 +22,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and layout of the stand-in types; untouched
 // ranges are gaps named by their offset)
 
-class HandleManager;
 class QueuedAnimationObject;
 class SimpleAnimationGraphManagerLoadingTask;
 class TESObjectREFR;
@@ -183,19 +184,7 @@ public:
 };
 
 
-// src: PDB 1.10.155 (struct templates: the singleton's storage operations, its traits and its base)
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
-// src: PDB 1.10.155 (struct template BSTSDMTraits)
-template <class T, class TOperations>
-struct BSTSDMTraits
-{
-    typedef T ObjectType;
-    typedef TOperations OperationsType;
-};
 
 // src: PDB 1.10.155 (struct template BSTSingletonSDMBase)
 template <class TTraits>
@@ -203,11 +192,6 @@ struct BSTSingletonSDMBase : public TTraits, private TTraits::OperationsType
 {
 };
 
-// src: PDB 1.10.155 (struct template BSTSingletonSDM)
-template <class T, template <class> class TOperations>
-struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, TOperations<T> > >
-{
-};
 
 
 // src: PDB 1.10.155 (bases, members, the size, 0x70)

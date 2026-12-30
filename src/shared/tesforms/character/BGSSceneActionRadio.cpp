@@ -16,6 +16,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BGSStoryTeller.h"
 #include "types/TESTopic.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x1402c6f60
 namespace ns_BGSSceneActionRadio_lambda_3917b636_operator_call {
@@ -273,7 +274,6 @@ unsigned int BGSSceneActionRadio_GetActionType(const BGSSceneActionRadio*)
 namespace ns_BGSSceneActionRadio_StartAction {
 class Actor;
 class BGSScene;
-class ExtraDataList;
 class PlayerCharacter;
 class TESObjectREFR;
 class TESQuest;

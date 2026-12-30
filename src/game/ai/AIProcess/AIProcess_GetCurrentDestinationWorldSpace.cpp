@@ -4,9 +4,9 @@
 #include "types/BGSIdleCollection.h"
 #include "types/PACKAGE_DATA.h"
 #include "types/PackageEventAction.h"
+#include "types/PackageLocation.h"
+#include "types/PackageTarget.h"
 
-class PackageLocation;
-class PackageTarget;
 class TESCombatStyle;
 class TESIdleForm;
 class TESPackageData;

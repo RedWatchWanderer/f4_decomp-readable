@@ -36,6 +36,8 @@
 #include "types/BGSCameraPath.h"
 #include "types/ImageSpaceModifierInstanceForm.h"
 #include "types/ImageSpaceModifierInstanceRB.h"
+#include "types/BGSCameraShot.h"
+#include "types/VATSCameraContext.h"
 
 // @f4 0x140fe3670
 namespace ns_VATS_GetTargetPos {
@@ -43,19 +45,7 @@ extern float NiPoint3_INFINITY_POINT3;
 extern float NiPoint3_INFINITY_POINT3_y;
 extern float NiPoint3_INFINITY_POINT3_z;
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
-class BGSCameraShot;
-struct VATSCameraContext {
-    uint64_t pForceCameraPath;
-    uint64_t pCameraPath;
-    uint64_t pCameraList;
-    BGSCameraShot* pCamera;
-};
 
 struct Actor {
     uint64_t unk00;
@@ -1640,7 +1630,6 @@ public:
     CAM_ACTION eAction;
 };
 
-class NiAVObject;
 class SpellItem;
 class VATSCommand {
 public:

@@ -87,6 +87,11 @@
 #include "types/hknpConstraintForceExceededEventCreator.h"
 #include "types/hkGeometry.h"
 #include "types/hknpShapeCastQuery.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpRestitutionModifier.h"
+#include "types/hknpMassChangerModifier.h"
+#include "types/hknpTriggerModifier.h"
+#include "types/hknpShapeKeyMask.h"
 
 // @f4 0x1414bc8c0
 extern "C" void hknpThreadSafetyCheck_acquireWriteAccess(void* self);
@@ -2729,12 +2734,6 @@ struct hknpMotionId {
     int m_value;
 };
 
-// The number of a setting a body is given.
-struct hknpBodyId {
-    uint32_t value() const { return m_value; }
-
-    uint32_t m_value;
-};
 
 // A body of the world; 128 bytes.
 struct Body {
@@ -2886,14 +2885,6 @@ struct BodyManager {
     uint64_t unk3C0;
 };
 
-// What is kept for each body beside the body itself.
-struct hknpDeactivationState {
-    uint64_t unk00;
-    uint16_t m_accumVelocityDiff;
-    uint8_t m_frameCounter;
-    uint8_t m_numDeactivationChecks;
-    uint32_t unk0C;
-};
 
 // The table of the records.
 struct hknpDeactivationManager {
@@ -3184,10 +3175,7 @@ struct hknpClosestPointsQuery
 };
 
 // The per-shape context of the query (0x60 bytes).
-class hknpBody;
-class hknpShape;
 class hkTransformf;
-class hknpShapeKeyMask;
 struct hknpShapeQueryInfo
 {
     hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
@@ -5833,10 +5821,6 @@ uint64_t hknpWorldEx_onMaterialAddedSignal(uint64_t self)
 // @f4 0x1414c53f0
 namespace ns_hknpWorldEx_onMaterialModifiedSignal {
 
-struct hknpMaterialId
-{
-	uint16_t m_value;
-};
 
 class hknpWorldEx
 {
@@ -5864,9 +5848,6 @@ struct UpdateQueue;
 void hknpThreadSafetyCheck_acquireReadAccess(UpdateQueue* queue);
 void hknpThreadSafetyCheck_releaseReadAccess(UpdateQueue* queue);
 
-struct hknpBodyQualityId {
-    uint8_t m_value;
-};
 
 struct hknpWorldEx {
     void hknpWorldEx_onQualityModifiedSignal(hknpBodyQualityId bit);
@@ -8647,7 +8628,6 @@ struct hknpShapeKeyPath
     int m_size;
 };
 
-class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -8848,7 +8828,6 @@ struct hknpShapeKeyPath
     int m_size;
 };
 
-class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -9056,7 +9035,6 @@ struct hknpShapeKeyPath
     int m_size;
 };
 
-class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -9266,7 +9244,6 @@ struct hknpShapeKeyPath
 };
 
 // src: PDB 1.10.155 (class hknpShape: m_flags 0x10, m_numShapeKeyBits 0x12, m_dispatchType 0x13, m_convexRadius 0x14, m_userData 0x18 and m_properties 0x20, the size 0x30; the base object's words and virtual slots 0 to 3 are gaps and getType is at slot 4)
-class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -9504,7 +9481,6 @@ struct hknpShapeKeyPath
 };
 
 // src: PDB 1.10.155 (class hknpShape: m_flags 0x10, m_numShapeKeyBits 0x12, m_dispatchType 0x13, m_convexRadius 0x14, m_userData 0x18 and m_properties 0x20, the size 0x30; the base object's words and virtual slots 0 to 3 are gaps and getType is at slot 4)
-class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -9748,7 +9724,6 @@ struct hknpShapeKeyPath
 };
 
 // src: PDB 1.10.155 (class hknpShape: m_flags 0x10, m_numShapeKeyBits 0x12, m_dispatchType 0x13, m_convexRadius 0x14, m_userData 0x18 and m_properties 0x20, the size 0x30; the base object's words and virtual slots 0 to 3 are gaps and getType is at slot 4)
-class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -18053,7 +18028,6 @@ namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
 class hknpShapeSignals;
 class hknpCollisionQueryCollector;
-class hkRefCountedProperties;
 struct hknpShapeKeyMask;
 struct hknpShapeCollector;
 struct hknpCollisionQueryContext;
@@ -22005,51 +21979,30 @@ int hknpContactImpulseEventCreator_getEnabledFunctions()
 }
 
 // @f4 0x1414d4150
-namespace ns_hknpManifoldEventCreator_getEnabledFunctions {
 
-class hknpRestitutionModifier : public hknpModifier {
-public:
-    // src: PC_PDB_2019 0x1414d4150
-    virtual int getEnabledFunctions();
-};
 
 int hknpRestitutionModifier::getEnabledFunctions()
 {
     return 11;
 }
-}   // namespace ns_hknpManifoldEventCreator_getEnabledFunctions
 
 // @f4 0x1414d4160
-namespace ns_hknpMassChangerModifier_getEnabledFunctions {
 
-// Modifier whose enabled-function mask is reported to the world.
-class hknpMassChangerModifier : public hknpModifier {
-public:
-    virtual int getEnabledFunctions();
-};
 
 // src: PC_PDB_2019 0x1414d4160
 int hknpMassChangerModifier::getEnabledFunctions()
 {
     return 2;
 }
-}   // namespace ns_hknpMassChangerModifier_getEnabledFunctions
 
 // @f4 0x1414d4170
-namespace ns_hknpRestitutionModifier_getEnabledFunctions {
 
-class hknpTriggerModifier : public hknpModifier
-{
-public:
-	virtual int getEnabledFunctions();
-};
 
 // src: PC_PDB_2019 0x1414d4170
 int hknpTriggerModifier::getEnabledFunctions()
 {
 	return 5;
 }
-}   // namespace ns_hknpRestitutionModifier_getEnabledFunctions
 
 // @f4 0x1414d4180
 // Returns the enabled modifier functions as a bitmask.
@@ -22155,7 +22108,6 @@ int hkArrayBase::getSize() const
 }   // namespace ns_hknpSimulationContext_getNumCpuThreads
 
 // @f4 0x1414d4320
-namespace ns_hknpSpaceSplitter_getNumLinks {
 // src: PC_PDB_2019 0x1414d4320  hknpSpaceSplitter::getNumLinks
 struct hknpSpaceSplitter
 {
@@ -22168,7 +22120,6 @@ int hknpSpaceSplitter::getNumLinks() const
 {
     return numLinks;
 }
-}   // namespace ns_hknpSpaceSplitter_getNumLinks
 
 // @f4 0x1414d4330
 namespace ns_hkArrayBase_unsigned_int_getSize {
@@ -22318,11 +22269,6 @@ void* hkTaskGraph_getTasks(void* value)
 }
 
 // @f4 0x1414d43d0
-namespace ns_hknpSimulationContext_getThreadContext_int {
-// src: reasoned; a 0x3e0-byte entry
-struct hknpSimulationThreadContext {
-    char data[0x3e0];
-};
 
 // src: reasoned layout: entries start at +0x10
 struct hknpSimulationContext {
@@ -22336,7 +22282,6 @@ hknpSimulationThreadContext* hknpSimulationContext::getThreadContext(int i)
 {
     return &entries[i];
 }
-}   // namespace ns_hknpSimulationContext_getThreadContext_int
 
 // @f4 0x1414d43f0
 bool hkSignal_hasSubscriptions(const uint64_t* self)

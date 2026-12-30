@@ -13,6 +13,8 @@
 #include "types/HUDModeInitParams.h"
 #include "types/ControlsRemappedEvent.h"
 #include "types/BSFixedStringCS.h"
+#include "types/ApplyColorUpdateEvent.h"
+#include "types/HUDRolloverStateEvent.h"
 
 // @f4 0x140ab1500
 namespace ns_HUDRollover_ctor {
@@ -115,7 +117,6 @@ public:
     uint8_t pad40[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
@@ -712,7 +713,6 @@ void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
 
 // src: modding community (Buffout 4 PDB)
-class HUDRolloverStateEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>

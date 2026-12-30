@@ -17,6 +17,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/PapyrusVariable.h"
 #include "shared/StringHandle.h"
+#include "shared/Resource.h"
 
 // @f4 0x1413d6600
 namespace ns_BGSScriptObjectBindings_lambda_3917b636_operator_call {
@@ -943,7 +944,6 @@ namespace ns_GameScript_mem_ScriptObject_RegisterForTutorialEvent {
 
 struct Unknown;
 struct Manager;
-struct BSFixedString;
 struct ScriptObject;
 struct ResultHolder;
 
@@ -972,9 +972,6 @@ struct Manager {
     virtual void* unk30() = 0;
 };
 
-struct BSFixedString {
-    const char* pData;
-};
 
 struct ScriptObject {
     virtual void unk00() = 0;
@@ -1164,12 +1161,7 @@ void GameScript_mem_ScriptObject_RemoveInventoryEventFilter(void* apVM, void* au
 
 // @f4 0x1413d9590
 namespace ns_GameScript_latentMem_ScriptObject_SetPropertyValue {
-// A reference-counted handle that pins an engine object for the duration of the operation.  src: reasoned name
-struct BSFixedString {
-    void* pData;
-};
 
-class Resource;
 class HandleSource;
 
 void BSFixedString_ctor_2(BSFixedString* dest, HandleSource* src);
@@ -4332,10 +4324,6 @@ char* GameScript_AnimCallbackMgr_AnimEvent_ctor_uint(char* self, uint32_t auiFor
 
 // @f4 0x1413e0940
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9581e4b0_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -4357,10 +4345,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_9581e4b0_dtor()
 
 // @f4 0x1413e0960
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_87513c01_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -4382,10 +4366,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_87513c01_dtor()
 
 // @f4 0x1413e0980
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ef55d7a0_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -6518,10 +6498,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_9581e4b0_GetErrorMsg(Messa
 
 // @f4 0x1413e3330
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ef55d7a0_GetErrorMsg {
-struct BSFixedString
-{
-    const void* pData;
-};
 
 struct ErrorSource;
 struct CachedErrorMessage
@@ -7527,9 +7503,6 @@ namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_Object_int {
 struct LocalContext;
 struct TextValue;
 
-struct BSFixedString {
-    uint64_t pData;
-};
 
 struct Result {
     uint64_t unk00;

@@ -16,6 +16,7 @@
 #include "shared/BSSemaphore.h"
 #include "types/BINKTEXTURESET.h"
 #include "types/MoviePlayer.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x142485000
 namespace ns_Movie_OpenBink {
@@ -428,11 +429,6 @@ void MoviePlayer_Shutdown()
 namespace ns_MoviePlayer_GetPlayingSequence {
 extern "C" __declspec(dllimport) int __stdcall GetExitCodeThread(void* handle, uint32_t* exitCode);
 
-struct MoviePlayer {
-    uint64_t unk00;
-    uint64_t hMovieLoadingThreadHandle;
-    void* hSequenceThreadHandle;
-};
 
 extern "C" bool MoviePlayer_GetPlayingSequence(MoviePlayer* self)
 {
@@ -1006,13 +1002,6 @@ struct Texture {
 };
 }
 
-class BSTriShape {
-public:
-  char geometry[0x148];
-  void *pRendererData;
-  char vertexData[0x10];
-  unsigned TriangleCount;
-};
 
 using BSGraphics::Renderer;
 using BSGraphics::Texture;
@@ -1158,19 +1147,6 @@ struct BINK {
     uint32_t Height;
 };
 
-struct BINKTEXTURESET {
-    uint8_t unk00[0xc];
-    uint32_t texture_count;
-    uint8_t unk10[8];
-    uint32_t total_textures;
-    uint32_t textures_across;
-    uint32_t textures_down;
-    uint32_t remnant_width;
-    uint32_t remnant_height;
-    uint8_t unk2c[8];
-    uint32_t maximum_texture_size;
-    void** d3d_textures;
-};
 
 struct TextureAccess {
     void* MappedResource_pData;

@@ -45,6 +45,8 @@
 #include "types/BSPathingNode.h"
 #include "IMovementState.h"
 #include "types/ICheckEndReachedFunctor.h"
+#include "types/BSPathingSolution.h"
+#include "shared/IPathFollowerState.h"
 
 // @f4 0x142503a80
 namespace ns_IMovementSelectIdle_dtor {
@@ -650,11 +652,8 @@ struct MotionState {
     MotionState() : distance(FLT_MAX), elapsed(0.0f) {}
 };
 
-class BSPathingRequest;
-class BSPathingSolution;
 class PathIdleData;
 class NiNode;
-class IPathFollowerState;
 class MovementAgentPathFollowerStandard : public PathFollowerBase_MovementAgent_ctor { // src: named vtables
 public:
     MovementAgentPathFollowerStandard();
@@ -725,7 +724,6 @@ struct IMovementControllerRegisterInterface;
 struct NiNode;
 struct Object4;
 struct PathIdleData;
-struct BSPathingSolution;
 struct BSPathingRequest;
 struct Object8;
 struct Object9;
@@ -798,10 +796,6 @@ struct PathIdleData
     unsigned char m170; // +0x170
 };
 
-struct BSPathingSolution
-{
-    int uiRefCount; // +0x0
-};
 
 struct BSPathingRequest
 {
@@ -3077,7 +3071,6 @@ struct NiPoint3A
 	char data[0x38];
 };
 
-class IPathFollowerState;
 struct MovementAgentPathFollowerStandard
 {
 	char pad00[0xd0];
@@ -3129,7 +3122,6 @@ struct NiPoint3A
 	char data[0x38];
 };
 
-class IPathFollowerState;
 struct MovementAgentPathFollowerStandard
 {
 	char pad00[0xd0];
@@ -3272,7 +3264,6 @@ struct NiPoint3A
 	char data[0x38];
 };
 
-class IPathFollowerState;
 struct MovementAgentPathFollowerStandard
 {
 	char pad00[0xd0];
@@ -3597,7 +3588,6 @@ class MovementMessage;
 struct PathFollowerStateUpdateData;
 
 // src: PDB 1.10.155
-class BSNavmeshInfo;
 class BSPathingNode
 {
 public:

@@ -10,6 +10,7 @@
 #include "types/BGSMaterialSwap.h"
 #include "types/BGSBlockBashData.h"
 #include "types/BGSKeywordForm.h"
+#include "types/TESObject.h"
 
 // src: PC_PDB_2019 0x1409ea9d0 (function name and parameter)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method and parameter names and the layouts of
@@ -137,10 +138,6 @@ public:
     unsigned char unknown004[0x24];
 };
 
-// src: PDB 1.10.155 (class TESObject: base TESForm)
-class TESObject : public TESForm
-{
-};
 
 // src: PDB 1.10.155 (class TESBoundObject: base TESObject, the size, 0x68)
 class TESBoundObject : public TESObject

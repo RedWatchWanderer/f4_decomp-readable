@@ -13,6 +13,7 @@
 #include "shared/IMovementPathManagerAgent.h"
 #include "shared/BSPathingSolution.h"
 #include "BSFixedString.h"
+#include "types/BSPathingAvoidNode.h"
 
 // @f4 0x14252e1a0
 namespace ns_MovementPathManagerAgentStaticAvoider_ctor {
@@ -121,9 +122,6 @@ struct BSTSmallArrayHeapAllocatorCore {
         void* heapData;
         char localData[40];
     };
-};
-struct BSPathingAvoidNode {
-    char data_[40];
 };
 struct AvoidNodeArray : BSTSmallArrayHeapAllocatorCore, BSTArrayBase {
     ~AvoidNodeArray()
@@ -771,7 +769,6 @@ AutoRegisterCreator<MovementPathManagerAgentStaticAvoider, BSTCreateFactoryManag
 
 // @f4 0x14252eea0
 namespace ns_AutoRegisterFactory_ctor_MovementPathManagerAgentStaticAvoider {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class MovementAgent;
@@ -1072,7 +1069,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 }   // namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPathManagerAgentStaticAvoider
 
 // @f4 0x14252f200
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPathManagerAgentStaticAvoider {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1102,7 +1098,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementPathManagerAgentStaticAvoi
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPathManagerAgentStaticAvoider
 
 // @f4 0x14252f250
 namespace ns_IMovementQueryStaticAvoider_scalar_deleting_dtor {
@@ -1319,7 +1314,6 @@ float MovementErrorTracker::QError() { return fTotalError; }
 }   // namespace ns_MovementErrorTracker_QError
 
 // @f4 0x14252f550
-namespace ns_MovementErrorTracker_QPredictedDisplacement {
 struct MovementErrorTracker {
     char m_pad[0x28];
     float fTotalPredictedDisplacement;
@@ -1327,7 +1321,6 @@ struct MovementErrorTracker {
 };
 
 float MovementErrorTracker::QPredictedDisplacement() { return fTotalPredictedDisplacement; }
-}   // namespace ns_MovementErrorTracker_QPredictedDisplacement
 
 // @f4 0x14252f560
 namespace ns_BSPathingStream_Trait_Read_BSPathingAvoidNode {

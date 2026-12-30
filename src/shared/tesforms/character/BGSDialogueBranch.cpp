@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "shared/IFormFactory.h"
 #include "types/TESTopic.h"
+#include "types/BGSDialogueBranch.h"
 
 // @f4 0x1405601f0
 namespace ns_BGSDialogueBranch_ctor {
@@ -736,23 +737,10 @@ void BGSDialogueBranch::SetQuest(unsigned __int64 auiArg1)
 }   // namespace ns_BGSDialogueBranch_SetQuest
 
 // @f4 0x140560870
-namespace ns_BGSDialogueBranch_SetStartingTopic {
-class TESTopic;
-struct BGSDialogueBranch {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t pQuest;
-    void* pStartingTopic;
-    void SetStartingTopic(TESTopic* value);
-};
 
 void BGSDialogueBranch::SetStartingTopic(TESTopic* value) {
     pStartingTopic = value;
 }
-}   // namespace ns_BGSDialogueBranch_SetStartingTopic
 
 // @f4 0x140560880
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).

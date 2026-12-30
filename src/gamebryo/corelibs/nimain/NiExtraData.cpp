@@ -21,6 +21,7 @@
 #include "types/NiStream.h"
 #include "types/BSFadeNode.h"
 #include "types/BSDynamicTriShape.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x141b963c0
 namespace ns_NiExtraData_CopyMembers {
@@ -31,11 +32,6 @@ extern "C" void NiObject_CopyMembers(void* key, void* value, void* container);
 // (0x141b41ed0: compares, takes a reference, releases the old object)
 extern "C" void* BSFixedString_operator_assign(void* dest, const void* source);
 
-// A reference-counted pointer slot.  src: reasoned name
-struct BSFixedString
-{
-    void* pData;   // 0x00
-};
 
 // An entry with a reference-counted pointer at +0x10.  src: reasoned name
 struct NiExtraData
@@ -233,7 +229,6 @@ class NiRTTI;
 class NiNode;
 class NiSwitchNode;
 class BSMultiBoundNode;
-class BSGeometry;
 class NiTriStrips;
 class BSTriShape;
 class BSSegmentedTriShape;

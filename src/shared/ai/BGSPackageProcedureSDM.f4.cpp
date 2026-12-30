@@ -8,6 +8,8 @@
 #include "shared/IProcedureTreeItem.h"
 #include "BSTArray_inst.h"
 #include "types/TESConditionItem.h"
+#include "types/BGSPackageFlagOverrides.h"
+#include "types/BGSTopicSubtypeUnion.h"
 
 // @f4 0x1406b8720
 namespace ns_BGSProcedureTreeRandomExecState_ctor {
@@ -100,7 +102,6 @@ public:
     unsigned int uiFlags;
 };
 
-class BGSPackageFlagOverrides;
 
 class BGSProcedureTreeSimultaneous : public BGSTypedItem<BGSProcedureTreeSimultaneous, BGSProcedureTreeBranch>
 {
@@ -202,11 +203,6 @@ struct ObjectRefHandle {
     uint32_t handle;
 };
 
-// Two values cleared by a helper.  src: reasoned
-struct BGSTopicSubtypeUnion {
-    uint32_t eMode;
-    uint32_t eGeneralTopicSubtype;
-};
 
 // Clears a record.  src: reasoned
 BGSTopicSubtypeUnion* ClearRecordFields(BGSTopicSubtypeUnion* record);

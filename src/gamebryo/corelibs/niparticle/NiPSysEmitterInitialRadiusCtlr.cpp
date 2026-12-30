@@ -3,6 +3,9 @@
 #include <intrin.h>
 #include "shared/DispatchObject.h"
 #include "fields/NiPSysEmitter.h"
+#include "NiObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c709e0
 namespace ns_NiPSysEmitterInitialRadiusCtlr_CreateClone {
@@ -20,8 +23,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysEmitterInitialRadiusCtlr_vftable;  // NiPSysEmitterInitialRadiusCtlr vtable
 
-struct NiObject;
-struct NiCloningProcess;
 
 struct ContextSave_NiPSysEmitterInitialRadiusCtlr_CreateClone
 {
@@ -283,7 +284,6 @@ void* NiPSysEmitterInitialRadiusCtlr_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x141c70d70
 namespace ns_NiPSysEmitterInitialRadiusCtlr_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysEmitterInitialRadiusCtlr_ms_RTTI;
 
 class NiPSysEmitterInitialRadiusCtlr {

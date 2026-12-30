@@ -145,7 +145,6 @@ void hclConvexGeometryShape_createTransformedShapeVirtual(void)
 }
 
 // @f4 0x141dfadd0
-namespace ns_hclConvexGeometryShape_getClosestPoint4 {
 struct hclConvexGeometryShape {
     void getClosestPoint4(const __m128* input, const __m128* values, const uint16_t* indices, const __m128* first, const __m128* second, __m128* result);
 };
@@ -170,7 +169,6 @@ void hclConvexGeometryShape::getClosestPoint4(const __m128* input, const __m128*
     hclConvexGeometryShape_getClosestPoint(this, input + 3, &lane, indices[3], first + 3, second + 3, &output[3]);
     *result = _mm_movelh_ps(_mm_unpacklo_ps(output[0], output[1]), _mm_unpacklo_ps(output[2], output[3]));
 }
-}   // namespace ns_hclConvexGeometryShape_getClosestPoint4
 
 // @f4 0x141dfaf40
 namespace ns_hclConvexGeometryShape_getClosestPoint4Virtual {

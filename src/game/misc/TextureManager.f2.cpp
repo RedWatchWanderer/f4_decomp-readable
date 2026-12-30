@@ -17,16 +17,15 @@
 #include "types/NiParticles.h"
 #include "types/NiRTTI.h"
 #include "types/TextureUpdateStage.h"
+#include "types/NiTimeController.h"
+#include "types/NiSwitchNode.h"
 
 // @f4 0x140d6a120
 namespace ns_ResetToggle {
 class NiAVObject;
 class NiNode;
-class NiTimeController;
 
 
-class NiRTTI;
-class NiSwitchNode;
 
 // Slot names follow which classes override them in the vtables
 // (NiNode: IsNode, NiSwitchNode: IsSwitchNode, BSFadeNode: IsFadeNode at 0x30).

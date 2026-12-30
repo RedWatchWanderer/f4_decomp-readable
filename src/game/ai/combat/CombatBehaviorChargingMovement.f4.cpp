@@ -90,6 +90,11 @@
 #include "types/ActionInput.h"
 #include "shared/CombatTargetLocationSearch.h"
 #include "types/ConditionalChildSelector.h"
+#include "types/MeanderSettingsData.h"
+#include "types/IMovementParameters.h"
+#include "types/ScrapHeap.h"
+#include "types/CombatObjectSharedSaveLoadManager.h"
+#include "types/CombatMeleeAttackEvent.h"
 
 // @f4 0x1408460d0
 namespace ns_CombatProblematicTargets_Update {
@@ -939,7 +944,6 @@ float CombatAIFormulas_CalcSideswipeProbability(Actor* apActor);
 class CombatTrackTargetAimController;
 
 
-class CombatMeleeAttackEvent;
 class CombatTargetLocation;
 class CombatTargetSelectorPreferred;
 
@@ -1874,7 +1878,6 @@ public:
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-class HandleManager;
 
 // src: reasoned layout (an entry of the handle table: the handle bits, then the object)
 class BSPointerHandleManagerEntry
@@ -2172,7 +2175,6 @@ class CombatBehaviorContextAction
 class CombatTargetLocation;
 class CombatTrackTargetAimController;
 class CombatTargetSelectorPreferred;
-class CombatMeleeAttackEvent;
 class CombatAimController;
 
 
@@ -2518,11 +2520,6 @@ public:
   }
 };
 
-class TESForm {
-public:
-  virtual ~TESForm() throw();
-  char pad08[0x18];
-};
 
 template <class T> class NiPointer {
 public:
@@ -2851,15 +2848,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -2910,7 +2898,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-class BGSLoadGameBuffer;
 class CombatObject;
 class CombatObjectSaveLoadManager;
 
@@ -5076,8 +5063,6 @@ struct RequestSmallArrayAllocator {
 };
 struct RequestSmallArray { RequestSmallArrayAllocator allocator; BSTArrayBase base; };
 struct MovementActorAvoidanceParameters { RequestSmallArray Actors; unsigned int uiFlags; };
-struct MeanderSettingsData { enum MeanderType { NONE=0 } eType; NiPoint2 AmplitudeRange, WavelengthRange; };
-class IMovementParameters;
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
     virtual ~BSPathingRequest();
@@ -5598,7 +5583,6 @@ struct BSTArrayBaseOwner : BSTArrayBase
     ~BSTArrayBaseOwner() { BSTArrayBase_dtor(this); }
 };
 
-class ScrapHeap;
 
 
 template <class T>
@@ -7280,14 +7264,11 @@ const BSFixedString& CombatBehaviorTreeValueNode<float>::GetClassType()
 
 // @f4 0x140876fd0
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextChargingMovement {
-class CombatBehaviorTreeNode;
 
 
 
 
 
-class CombatObjectSaveLoadManager;
-class CombatObjectSharedSaveLoadManager;
 
 class CombatRefBase {
 public:
@@ -7334,14 +7315,6 @@ public:
     void LoadGame(BGSLoadFormBuffer* apBuffer);
 };
 
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-
-    void CheckBuffer(uint32_t auiNewSize);
-};
 
 class CombatBehaviorThread {
 public:

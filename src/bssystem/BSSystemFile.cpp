@@ -203,7 +203,6 @@ uint32_t BSSystemFile_ReadAsync(AsyncFileRead* request, void* buffer, uint32_t b
 }
 
 // @f4 0x141b47370
-namespace ns_BSSystemFile_WriteAsync {
 struct BSSystemFile;
 
 struct BSSystemFile
@@ -221,7 +220,6 @@ void BSSystemFile::WriteAsync(unsigned __int64 auiArg1, unsigned __int64 auiArg2
 	uiFlags = uiFlags & 0x80000000;
 	uiFlags = uiFlags | (unsigned int)v0;
 }
-}   // namespace ns_BSSystemFile_WriteAsync
 
 // @f4 0x142aee050
 namespace ns_init_ErrorCallbackLock {

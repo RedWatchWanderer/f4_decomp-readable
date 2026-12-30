@@ -13,6 +13,7 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "fields/hkbGeneratorTransitionEffect.h"
 #include "hkbContext.h"
+#include "types/hkbBlendCurveUtils.h"
 
 // @f4 0x1418d3000
 namespace ns_hkbGeneratorTransitionEffect_ctor {
@@ -180,11 +181,6 @@ public:
     hkbGeneratorPartitionInfo m_partitionInfo;  // +50
     hkbGeneratorSyncInfo* m_syncInfo;                           // +78
     uint64_t pad80;
-};
-// Blend curve shapes.  src: PC_PDB_2019 (class name)
-class hkbBlendCurveUtils {
-public:
-    enum BlendCurve { BLEND_CURVE_SMOOTH = 0, BLEND_CURVE_LINEAR = 1, BLEND_CURVE_LINEAR_TO_SMOOTH = 2, BLEND_CURVE_SMOOTH_TO_LINEAR = 3 };
 };
 
 // A generator that blends between two others during a transition.  src: PC_PDB_2019 (class name, field names and types)

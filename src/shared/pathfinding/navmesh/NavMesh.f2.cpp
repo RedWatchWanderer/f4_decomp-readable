@@ -142,7 +142,6 @@ bool NavMesh::IsValidVertexLocation(NiPoint3 const& aLocation)
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_NavMesh_AddNewTriangle {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
@@ -193,7 +192,6 @@ unsigned short NavMesh::AddNewTriangle(unsigned short ausVert1, unsigned short a
     tri.Vertices[0] = ausVert1;
     return navmesh.AddTriangle(tri);
 }
-}   // namespace ns_NavMesh_AddNewTriangle
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

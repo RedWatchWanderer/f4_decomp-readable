@@ -49,6 +49,7 @@
 #include "OBJ_REFR.h"
 #include "types/LOADED_REF_DATA.h"
 #include "types/ExtraDataList.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1401edcb0
 namespace ns_hkMath_quadAsin_Workshop {
@@ -2181,9 +2182,6 @@ extern "C" void* TESObjectREFR_GetHandle(void* self, void* out);
 extern "C" void AddUnique_BSPointerHandle_TESObjectREFR(void* a, void* b);
 extern "C" char Workshop_MovingStackedWiresA;
 
-struct TESObjectREFR {
-    void* vtable;
-};
 
 extern "C" uint32_t Workshop_lambda_1f28c847_helper_func_cdecl(TESObjectREFR* self)
 {

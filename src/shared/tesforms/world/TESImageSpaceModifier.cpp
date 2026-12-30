@@ -12,6 +12,7 @@
 #include "types/NiColorInterpolator.h"
 #include "types/NiRTTI.h"
 #include "types/NiColorData.h"
+#include "types/NiColorKey.h"
 
 // @f4 0x14039a040
 extern "C" {
@@ -36,9 +37,6 @@ void TESImageSpaceModifier_ClearCachedModifiers()
 
 // @f4 0x14039a210
 namespace ns_TESImageSpaceModifier_dtor {
-struct NiInterpolator : NiRefObject {};
-struct NiFloatInterpolator : NiInterpolator {};
-struct NiColorInterpolator : NiInterpolator {};
 
 template <class T> struct InterpolatorRef {
   T *object;
@@ -476,7 +474,6 @@ struct Base_NiObject_ctor
     long referenceCount;
     Base_NiObject_ctor() throw();
 };
-class NiColorKey;
 struct NiColorData : Base_NiObject_ctor
 {
     unsigned int count;

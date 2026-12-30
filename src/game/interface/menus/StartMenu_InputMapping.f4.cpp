@@ -12,6 +12,7 @@
 #include "types/ControlMap.h"
 #include "types/UI.h"
 #include "types/BSFixedStringCS.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140bbf8e0
 namespace ns_StartMenuBase_SaveControls {
@@ -520,11 +521,6 @@ class BSTSet : public BSTSetBase<BSTSetTraits<TLookup, THashPolicy, BSTScatterTa
 {
 };
 
-// src: PDB 1.10.155 (struct template BSTSingletonSDMOpStaticBuffer)
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
 // src: PDB 1.10.155 (struct template BSTSDMTraits; the typedef name is ours)
 template <class T, class TOperations>
@@ -539,11 +535,6 @@ struct BSTSingletonSDMBase : public TTraits, private TTraits::OperationsType
 {
 };
 
-// src: PDB 1.10.155 (struct template BSTSingletonSDM: the singleton base)
-template <class T, template <class> class TOperations>
-struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, TOperations<T> > >
-{
-};
 
 // src: PDB 1.10.155 (class BSInputDeviceManager: the singleton base and the size)
 class BSInputDeviceManager : public BSTSingletonSDM<BSInputDeviceManager, BSTSingletonSDMOpStaticBuffer>

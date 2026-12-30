@@ -10,6 +10,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "havok_base.h"
+#include "types/hknpShapeSignals.h"
 
 // @f4 0x141e25090
 namespace ns_hknpDummyShape_ctor {
@@ -114,11 +115,6 @@ void hkSignal0_fire_hknpCompoundShape_2(void* member);
 void hkSignal_destroy(void* member);
 void hknpShape_dtor(void* self);
 
-// The two-pointer tail of the shape, destroyed with the shape.
-struct hknpShapeSignals {
-    void* m_shapeMutated;   // 0x50
-    void* m_shapeDestroyed;  // 0x58
-};
 
 struct hknpDummyShape {
     uint8_t unknown00[0x50];

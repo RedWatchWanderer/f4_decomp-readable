@@ -26,6 +26,7 @@
 #include "types/AvoidActorInfo.h"
 #include "types/MovementPathManagerUpdateData.h"
 #include "types/MovementPathManagerAgentReturnData.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x142543b50
 namespace ns_IMovementQueryActorAvoidance_dtor {
@@ -723,11 +724,6 @@ struct RecordArray
     uint32_t count;
 };
 
-struct MovementAvoidancePriority
-{
-    uint32_t iPriority;
-    uint32_t iTieBreaker;
-};
 
 void BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(RecordArray* records, uint32_t count);
 void AvoidActorInfo_Read(Record* record, BSPathingStreamRead* input);
@@ -1480,13 +1476,8 @@ void* MovementAgentActorAvoider_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142546540
 namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_Add {
-class ScrapHeap;
 
 
-struct AvoidActorInfo
-{
-    uint8_t unk00[0x40];
-};
 
 struct Array : BSScrapArrayAllocator, BSTArrayBase
 {
@@ -2320,10 +2311,6 @@ public:
 	virtual void DoWriteNumericID(unsigned int);
 };
 
-struct MovementAvoidancePriority
-{
-	char data[0x8];
-};
 
 struct AvoidActorInfo
 {

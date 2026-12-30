@@ -516,7 +516,6 @@ void CombatBehaviorController::Abort()
 
 // @f4 0x1410bfbb0
 namespace ns_CombatBehaviorController_AbortThreads {
-class CombatBehaviorTreeNode;
 class BSScrapArrayAllocator {
 public:
     void Deallocate() throw();
@@ -533,7 +532,6 @@ struct Item {
     char pad[1];
 };
 
-class CombatBehaviorThread;
 struct CombatBehaviorController {
     char pad00[0x60];
     CombatBehaviorThread* pDefaultThread;               // 0x60
@@ -738,7 +736,6 @@ public:
     T& operator[](unsigned int index) const { return begin()[index]; }
 };
 
-class CombatController;
 class CombatBehaviorController {
 public:
     unsigned __int64 unk00, unk08, unk10, unk18, unk20, unk28;

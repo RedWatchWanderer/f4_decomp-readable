@@ -48,6 +48,13 @@
 #include "types/EquippedItemData.h"
 #include "types/ScrapHeap.h"
 #include "SEX.h"
+#include "types/TESFaction.h"
+#include "types/ActorMover.h"
+#include "types/HighProcessData.h"
+#include "types/BGSBipedObjectForm.h"
+#include "AIProcess.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSInventoryItem.h"
 
 // @f4 0x140d6ddb0
 namespace ns_WeaponHandlerHelper_WeaponSheatheHandler {
@@ -7088,21 +7095,7 @@ public:
     BSPointerHandle(const BSPointerHandle<U, Handle>& aRhs) : Handle(aRhs) {}
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long uiRefCount;
-};
-
-class TESForm;
 class TESNPC;
 class TESPackage;
 class Actor;
@@ -7140,7 +7133,6 @@ public:
     T* m_pObject;
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -13177,7 +13169,6 @@ void Actor::InitPackageLocations(bool abUseInitialPackage, ClosePointPtr* aspReq
 namespace ns_Actor_EndInterruptPackage {
 class Actor;
 class BGSScene;
-class TESFaction;
 
 enum ACTOR_ACTION_TYPE
 {
@@ -13199,11 +13190,6 @@ public:
     BSPointerHandle(const BSPointerHandle& other);
 };
 
-class ActorMover
-{
-public:
-    void ClearLookAtTarget();
-};
 
 class TESPackage
 {
@@ -17437,28 +17423,7 @@ void Actor::LoadLipFile(const char* apSoundFile, bool abQue)
 
 // @f4 0x140d93cd0
 namespace ns_Actor_PlayTalkIdle {
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char pad08[0x18];
-};
 
 class BSUntypedPointerHandle
 {
@@ -24935,7 +24900,6 @@ public:
 
 class Actor;
 
-class HighProcessData;
 class AIProcess
 {
 public:
@@ -33456,17 +33420,6 @@ public:
 enum BIPED_OBJECT {};
 enum ENUM_FORM_ID {};
 
-class BGSBipedObjectForm {
-public:
-  virtual void b0();
-  virtual void b1();
-  virtual void b2();
-  virtual void b3();
-  virtual void b4();
-  virtual void b5();
-  virtual void b6();
-  virtual bool FillsBipedSlot(int aiSlot) const;
-};
 class TESObjectARMOBase : public TESBoundObject {
 public:
   char pad20[0x1c0];
@@ -33518,12 +33471,9 @@ public:
 };
 } // namespace InventoryInterface
 
-class AIProcess;
 class Actor;
 class ActorEquipManager;
-class BGSEquipSlot;
 class BGSInventoryInterface;
-class BGSInventoryItem;
 class BGSInventoryList;
 class BSFixedString;
 class ModelLoader;
@@ -38930,7 +38880,6 @@ public:
 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
-class EquippedItemData;
 class EquippedItem {
 public:
     TESForm* pObject;
@@ -40003,10 +39952,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 // @f4 0x140dd94e0
 namespace ns_TESObjectREFR_ForEachInventoryItem_PutItemInReferenceFunctor {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

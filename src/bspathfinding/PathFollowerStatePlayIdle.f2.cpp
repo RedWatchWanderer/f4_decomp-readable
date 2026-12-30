@@ -6,6 +6,7 @@
 #include "shared/IPathFollowerState.h"
 #include "shared/IMovementPlayIdleResult.h"
 #include "types/BSPathingSolution.h"
+#include "IMovementState.h"
 
 // @f4 0x142567c00
 class NiMatrix3 {
@@ -68,10 +69,6 @@ public:
   }
 };
 
-class IMovementState {
-public:
-  void GetCCTransform(NiTransform &arRetTransform) const;
-};
 
 class IMovementPlayIdle {
 public:

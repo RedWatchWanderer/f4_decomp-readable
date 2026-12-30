@@ -5,12 +5,12 @@
 #include <new.h>
 #include "shared/hkbVariableBounds.h"
 #include "types/hkaMirroredSkeleton.h"
+#include "types/hkbAnimationBindingSet.h"
 
 #define HK_NULL 0
 
 class hkaSkeleton;
 class hkaSkeletonMapper;
-class hkbAnimationBindingSet;
 class hkbCharacterData;
 class hkbCharacterSetup;
 class hkbGenerator;

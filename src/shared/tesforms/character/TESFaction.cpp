@@ -46,6 +46,10 @@
 #include "types/FACTION_CRIME_DATA.h"
 #include "types/FACTION_VENDOR_DATA.h"
 #include "types/GROUP_REACTION.h"
+#include "types/PACK_LOC_FILE.h"
+#include "types/RANK_DATA.h"
+#include "AITimeStamp.h"
+#include "types/TESTexture.h"
 
 // @f4 0x1405a42e0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -460,10 +464,6 @@ struct FactionRank
     uint64_t unk18;
 };
 
-struct PACK_LOC_FILE
-{
-    uint64_t data[2];
-};
 
 class FactionFormPart
 {
@@ -834,13 +834,6 @@ extern "C" bool TESFaction_TryResetVendorContainer(TESFaction* self)
 // @f4 0x1405a5370
 namespace ns_TESFaction_GetRankName {
 
-struct RANK_DATA
-{
-    BGSLocalizedString MaleRankTitle;
-    BGSLocalizedString FemaleRankTitle;
-    uint64_t unk10;
-    uint64_t TextureInsignia_TextureName_pData;
-};
 
 class TESFaction
 {
@@ -1084,10 +1077,6 @@ bool TESFaction::GetIgnoringCrimeType(PackageNS::CRIME_TYPE type) const
 
 // @f4 0x1405a56e0
 namespace ns_TESFaction_IsFactionInCrimeGroup {
-// The object reached through the owner's +0x80 slot.  src: reasoned name
-struct BGSListForm {
-    char pad00[0x10];
-};
 
 // The owner holding the sub-object pointer.  src: reasoned name
 struct TESFaction {
@@ -1452,10 +1441,6 @@ struct Memberf4_Object
 	char data[0x4];
 };
 
-struct AITimeStamp
-{
-	char data[0x4];
-};
 
 struct Memberfc_Object
 {
@@ -1538,14 +1523,6 @@ public:
 };
 
 
-class TESReactionForm
-{
-public:
-    uint64_t m_unk00; // +0x00
-    uint64_t m_unk08; // +0x08
-    uint64_t m_unk10; // +0x10
-    uint64_t m_unk18; // +0x18
-};
 
 
 
@@ -2072,11 +2049,6 @@ void TESFaction::SetUpResistArrestTimeStamp()
 namespace ns_TESFaction_RemoveResistArrestTimeStamp {
 extern float real_ff7fffff; // the default value
 
-// A float kept as a one-member struct.
-struct AITimeStamp
-{
-    float fTimeStamp;
-};
 
 // Reasoned: resets the value at 0xf8 to the default.
 struct TESFaction
@@ -3075,22 +3047,8 @@ ConcreteFormFactory<TESFaction, 14>::~ConcreteFormFactory()
 
 // @f4 0x1405a7310
 namespace ns_RANK_DATA_dtor {
-struct BGSLocalizedString
-{
-	char data[0x8];
-};
 
-struct TESTexture
-{
-	char data[0x8];
-};
 
-struct RANK_DATA
-{
-	char pad00[0x8];
-	BGSLocalizedString FemaleRankTitle;
-	TESTexture TextureInsignia;
-};
 void TESTexture_dtor(void* apThis);
 void BSFixedStringCS_dtor(void* apThis);
 
@@ -3104,9 +3062,6 @@ void RANK_DATA_dtor(RANK_DATA* apThis)
 
 // @f4 0x1405a7360
 namespace ns_TESForm_DefaultFormIDResolver_BGSOutfit_operator_call {
-// src: RTTI
-class BGSOutfit : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);

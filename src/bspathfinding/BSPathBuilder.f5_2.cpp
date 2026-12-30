@@ -12,6 +12,8 @@
 #include "types/BSNavmeshEdgeHandle.h"
 #include "types/BSNavmeshEdgeLocation.h"
 #include "types/BSPathingRequest.h"
+#include "types/MovementMessage.h"
+#include "types/BSVirtualPathingNode.h"
 
 // @f4 0x142524870
 enum RAYCASTPATH_RESULT { Pending, Success, Failure };
@@ -48,13 +50,6 @@ public:
     BSPathingLocation_ctor_ushort(this, point, mesh, tri);
   }
   ~ScopedPathingLocation() { BSPathingLocation_dtor(this); }
-};
-class MovementMessage;
-class BSVirtualPathingNode {
-public:
-  BSPathingLocation Location;
-  MovementMessage* spActionAtNode;
-  bool IsVirtualTeleportDoorNode() const;
 };
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {

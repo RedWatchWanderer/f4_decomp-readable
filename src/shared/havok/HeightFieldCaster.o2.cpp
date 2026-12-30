@@ -6,6 +6,7 @@
 #include <cstdint>
 #include "hknpCollisionTypes.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
 
 // @f4 0x140067af0
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -16,7 +17,6 @@ class hknpCollisionQueryCollector;
 struct hknpCollisionQueryType;
 struct hknpCollisionResult;
 class hknpFlippedGetClosestPointsQueryCollector;
-struct hknpMaterialIdBaseDiscriminant;
 class hknpCollisionQueryCollector : public hkBaseObject
 {
 public:
@@ -53,9 +53,6 @@ struct hknpCollisionResult
 	hknpCollisionResult::BodyInfo m_hitBodyInfo;
 	hknpCollisionQueryType::Enum m_queryType;
 	hkPadSpu<unsigned int> m_hitResult;
-};
-struct hknpMaterialIdBaseDiscriminant
-{
 };
 void hknpFlippedGetClosestPointsQueryCollector::addHit(hknpCollisionResult const & flippedHit)
 {

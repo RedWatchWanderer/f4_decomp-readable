@@ -16,6 +16,7 @@
 #include "types/IMovementDirectControl.h"
 #include "types/IMovementPlannerDirectControl.h"
 #include "types/IMovementQueryAnimDeltas.h"
+#include "types/OptWarpToMessage.h"
 
 // @f4 0x140f27500
 namespace ns_MovementControllerNPC_ctor {
@@ -38,7 +39,6 @@ struct InitSpinLock : BSSpinLock {
 };
 
 struct MovementMessagePlayIdle {};
-struct OptWarpToMessage {};
 
 template <class T, class Allocator>
 struct BSTArray {

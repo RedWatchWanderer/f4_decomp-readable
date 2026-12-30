@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "NiPoint3.h"
 
 // @f4 0x1428c6140
 namespace ns_BSEffectShaderPropertyColorController_CreateClone {
@@ -466,11 +467,6 @@ bool BSEffectShaderPropertyColorController::BSEffectShaderPropertyColorControlle
 
 // @f4 0x1428c65d0
 namespace ns_BSEffectShaderPropertyColorController_GetTargetPoint3Value {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 extern const uint32_t BSEffectShaderPropertyColorController_uiOffsetTableA[];
 

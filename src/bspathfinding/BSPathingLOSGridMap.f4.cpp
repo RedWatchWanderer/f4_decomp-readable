@@ -1132,15 +1132,7 @@ public:
     uint32_t navmeshID;
 };
 
-// Per-triangle line-of-sight values for a set of navigation meshes.  src: PC_PDB_2019
-class BSPathingLOSMap {
-public:
-    char* GetArrayForNavMesh(uint32_t navmeshID);
 
-    long refCount;
-};
-
-class BSPathingStreamWrite;
 
 // One navmesh's part of a line-of-sight grid.  src: PC_PDB_2019
 class BSPathingLOSGridCell {

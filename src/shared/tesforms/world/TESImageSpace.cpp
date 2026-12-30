@@ -258,7 +258,6 @@ void TESImageSpace::MakeDefaultInterior()
 }   // namespace ns_TESImageSpace_MakeDefaultInterior
 
 // @f4 0x140399c00
-namespace ns_TESImageSpace_MakeDefaultExterior {
 #pragma pack(push, 1)
 struct TESImageSpace
 {
@@ -303,7 +302,6 @@ void TESImageSpace::MakeDefaultExterior()
 	u48 = 0x3fc00000;
 	u4c = 0x3f8ccccd;
 }
-}   // namespace ns_TESImageSpace_MakeDefaultExterior
 
 // @f4 0x140399c70
 namespace ns_TESImageSpace_GetImagespaceLUTTexture {

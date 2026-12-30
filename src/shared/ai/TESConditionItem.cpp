@@ -11,6 +11,8 @@
 #include "shared/OwnerStandIn.h"
 #include "SCRIPT_PARAMETER.h"
 #include "fields/TESConditionItem.h"
+#include "types/FORM.h"
+#include "types/SCRIPT_FUNCTION.h"
 
 // @f4 0x14072bac0
 namespace ns_TESConditionItem_lambda_3917b636_operator_call {
@@ -265,16 +267,6 @@ void TESConditionItem_dtor(TESConditionItem* apArg1)
 
 // @f4 0x14072bd70
 namespace ns_TESConditionItem_Load {
-// src: PC_PDB_2019 (TESFile::m_currentform)
-struct FORM {
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t formID;
-    uint32_t versionControl;
-    uint16_t sFormVersion;
-    uint16_t sVCVersion;
-};
 
 // The chunk ids this function reads.  src: chunk names in the plugin format
 enum CHUNK_ID {
@@ -297,21 +289,6 @@ public:
 };
 
 
-// One 0x50-byte entry of the script function table.  src: modding community
-struct SCRIPT_FUNCTION {
-    const char* pFunctionName;
-    const char* pShortName;
-    uint32_t eOutput;
-    const char* pHelpString;
-    bool bReferenceFunction;
-    uint16_t sParamCount;
-    SCRIPT_PARAMETER* pParameters;
-    void* pExecuteFunction;
-    void* pCompileFunction;
-    void* pConditionFunction;
-    bool bEditorFilter;
-    bool bInvalidatesCellList;
-};
 
 // The condition function table (indexed by function id).
 extern SCRIPT_FUNCTION scriptFunctions_2[];

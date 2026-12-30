@@ -4,18 +4,13 @@
 #include "havok_base.h"
 #include <new>
 #include "fields/hkbManualSelectorTransitionEffect.h"
+#include "types/hkbManualSelectorTransitionEffectInternalState.h"
 
 // @f4 0x141fd2ae0
 namespace ns_hkbManualSelectorTransitionEffect_createInternalState {
 // src: PC_PDB_2019 0x141fd2ae0 hkbManualSelectorTransitionEffectInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-class hkbManualSelectorTransitionEffectInternalState {
-public:
-  virtual ~hkbManualSelectorTransitionEffectInternalState();
-  unsigned int m_memSizeAndRefCount;
-  hkbManualSelectorTransitionEffectInternalState() : m_memSizeAndRefCount(0xffff0001) {}
-};
 hkbManualSelectorTransitionEffectInternalState* hkbManualSelectorTransitionEffect_createInternalState()
 {
   char* tls = (char*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

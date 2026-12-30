@@ -10,6 +10,11 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 #include "types/hkbHandle.h"
+#include "types/hkbAttachmentInstance.h"
+#include "hkbContext.h"
+#include "types/hkbSymbolIdMap.h"
+#include "shared/hkbEventProperty.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141eca9c0
 namespace ns_hkbAttachmentModifier_ctor {
@@ -124,8 +129,6 @@ hkbAttachmentModifier::hkbAttachmentModifier()
 namespace ns_hkbAttachmentModifier_activate {
 struct hkbAttachmentModifier;
 
-class hkReferencedObject;
-class hkbAttachmentInstance;
 struct hkbAttachmentModifier
 {
     uint8_t pad0[0xb8];
@@ -220,7 +223,6 @@ void hkbAttachmentModifier::deactivate()
 
 // @f4 0x141ecb120
 namespace ns_hkbAttachmentModifier_update {
-class hkbContext;
 struct hkbAttachmentInstance;
 
 class hkbAttachmentModifier
@@ -748,16 +750,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 namespace ns_hkbAttachmentModifier_sendEventToCharacter {
 class hkbAttachmentModifier;
 class hkbCharacter;
-class hkbSymbolIdMap;
-struct hkbEventProperty;
 
-class hkbEventPayload;
-struct hkbEventProperty
-{
-    int m_id; // +0x0
-    uint8_t pad4[0x4];
-    hkbEventPayload* m_payload; // +0x8
-};
 
 struct StackObj20
 {

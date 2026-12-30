@@ -1394,11 +1394,6 @@ typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 struct hkResult
 {
@@ -1828,14 +1823,6 @@ template void hkArrayBase<hkMultipleVertexBuffer::ElementInfo>::_clearAndDealloc
 
 // @f4 0x141f615e0
 namespace ns_hkArrayBase_hkMultipleVertexBuffer_LockedElement_clearAndDeallocate {
-class hkMemoryAllocator {
-public:
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* block, uint32_t bytes);
-};
 
 struct Object2 {
     void* data;

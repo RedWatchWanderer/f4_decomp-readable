@@ -6,11 +6,11 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <cmath>
+#include "types/NiNode.h"
 
 // @f4 0x141cd9200
 namespace ns_BSProceduralGeometry_BendableSpline_CreateInstance {
 class BSTextureSet;
-class NiNode;
 extern __declspec(thread) int etMemContextS;
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];

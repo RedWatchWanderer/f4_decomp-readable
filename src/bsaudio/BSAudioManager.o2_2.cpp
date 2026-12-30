@@ -6,6 +6,8 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "shared/BSTListHeapAllocator.h"
+#include "shared/BSIAudioEffectChain.h"
+#include "types/BSAudioInit.h"
 
 // @f4 0x141ad2190
 struct AudioThread {
@@ -318,7 +320,6 @@ namespace BSResource
 class BSSoundMessage;
 class BSISoundCategory;
 class BSISoundOutputModel;
-class BSIAudioEffectChain;
 class BSGameSound
 {
 public:
@@ -403,10 +404,6 @@ struct ScatterTableStorage
     void* pReserved28;
 };
 
-struct BSAudioInit
-{
-    void* pReserved[10];
-};
 
 class SoundMessageStack;
 class BSAudioManagerThread;

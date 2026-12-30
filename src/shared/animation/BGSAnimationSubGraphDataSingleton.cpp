@@ -30,6 +30,7 @@
 #include "types/SubGraphData.h"
 #include "types/BGSKeyword.h"
 #include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1400301a0
 namespace ns_BGSAnimationSubGraphDataSingleton_dtor {
@@ -1112,7 +1113,6 @@ RaceSubGraphData* RaceSubGraphData::RaceSubGraphData_ctor(uint32_t initialId) {
 
 // @f4 0x140031900
 namespace ns_RaceSubGraphData_AddData {
-class BGSKeyword : public TESForm {};
 extern void TESForm_SetInGameFormFlags(TESForm* self, unsigned short ausFlags, bool abBool);
 
 template<class T>
@@ -1132,7 +1132,6 @@ public:
 
 typedef BSScrapArray<const BGSKeyword*> KeywordScrapArray;
 typedef BSTArray<const BGSKeyword*, BSTSmallArrayHeapAllocator<8> > SmallKeywordArray;
-struct BSTObjectArenaScrapAlloc;
 template<class T, class Alloc, int N> class BSTObjectArena;
 typedef BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> AnimationPaths;
 
@@ -4596,7 +4595,6 @@ RaceSubGraphData* RaceSubGraphData::GetSubGraphDataArray(uint32_t index, uint8_t
 }   // namespace ns_RaceSubGraphData_GetSubGraphDataArray_BGSAnimationSubGraphDataSingleton
 
 // @f4 0x140036110
-namespace ns_RaceSubGraphData_GetSubGraphDataArray_BGSAnimationSubGraphDataSingleton_2 {
 struct RaceSubGraphData {
     uint8_t unk00;
     uint8_t unk01;
@@ -4620,7 +4618,6 @@ RaceSubGraphData* RaceSubGraphData::GetSubGraphDataArray(uint32_t index, uint8_t
     uint32_t combined = (index << 1) | flag;
     return (RaceSubGraphData*)((uint8_t*)this + ((uint64_t)combined * 48));
 }
-}   // namespace ns_RaceSubGraphData_GetSubGraphDataArray_BGSAnimationSubGraphDataSingleton_2
 
 // @f4 0x140036130
 namespace ns_BSTScatterTableDefaultHashPolicy_unsigned_int_Hash {

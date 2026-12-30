@@ -164,39 +164,6 @@ void hknpMotionProperties::setAdvancedDeactivationParameters(
 }
 
 // @f4 0x1417bf3e0
-namespace ns_hknpMotionProperties_mergeWith {
-// src: PC_PDB_2019 (class layout)
-class hknpMotionProperties
-{
-public:
-    // Enumerators are not used here.
-    enum FlagsEnum
-    {
-    };
-
-    void mergeWith(const hknpMotionProperties& other);
-
-    hkUint32 m_isExclusive;
-    hkFlags<FlagsEnum, hkUint32> m_flags;
-    hkReal m_gravityFactor;
-    hkReal m_timeFactor;
-    hkReal m_maxLinearSpeed;
-    hkReal m_maxAngularSpeed;
-    hkReal m_linearDamping;
-    hkReal m_angularDamping;
-    hkReal m_solverStabilizationSpeedThreshold;
-    hkReal m_solverStabilizationSpeedReduction;
-    hkReal m_maxDistSqrd;
-    hkReal m_maxRotSqrd;
-    hkReal m_invBlockSize;
-    hkInt16 m_pathingUpperThreshold;
-    hkInt16 m_pathingLowerThreshold;
-    hkUint8 m_numDeactivationFrequencyPasses;
-    hkUint8 m_deactivationVelocityScaleSquare;
-    hkUint8 m_minimumPathingVelocityScaleSquare;
-    hkUint8 m_spikingVelocityScaleThresholdSquared;
-    hkUint8 m_minimumSpikingVelocityScaleSquared;
-};
 
 // src: PC_PDB_2019 0x1417bf3e0
 void hknpMotionProperties::mergeWith(const hknpMotionProperties& other)
@@ -236,7 +203,6 @@ void hknpMotionProperties::mergeWith(const hknpMotionProperties& other)
         m_invBlockSize = other.m_invBlockSize;
     }
 }
-}   // namespace ns_hknpMotionProperties_mergeWith
 
 // @f4 0x1417bf560
 namespace ns_hkMath_min2_unsigned_char_unsigned_char {

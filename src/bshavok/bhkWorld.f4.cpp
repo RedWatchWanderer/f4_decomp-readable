@@ -33,6 +33,10 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "shared/hknpStepInput.h"
 #include "types/hkTask.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hknpBackfaceCollisionModifier.h"
+#include "types/hknpBSShapeCodec.h"
 
 // @f4 0x141d6c590
 namespace ns_hclBSWorld_AddClothInstances {
@@ -1314,7 +1318,6 @@ class bhkWorld {
 public:
   static void QuitSystem();
 };
-class bhkNPCollisionObject : public NiRefObject {};
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -1331,18 +1334,9 @@ public:
 };
 class WindListener : public hkReferencedObject {};
 class hknpBodyQualityLibrary : public hkReferencedObject {};
-class hkBlockStreamAllocator : public hkReferencedObject {};
 class bhkMultithreadedSystem {
 public:
   ~bhkMultithreadedSystem();
-};
-class hknpBackfaceCollisionModifier {
-public:
-  virtual ~hknpBackfaceCollisionModifier();
-};
-class hknpBSShapeCodec {
-public:
-  virtual ~hknpBSShapeCodec();
 };
 class bhkCollisionFilter {
 public:

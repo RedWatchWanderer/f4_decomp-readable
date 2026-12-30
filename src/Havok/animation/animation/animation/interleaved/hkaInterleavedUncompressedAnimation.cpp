@@ -16,7 +16,6 @@ namespace ns_hkaInterleavedUncompressedAnimation_ctor_hkaAnimation {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 
-class hkaAnimatedReferenceFrame;
 class hkaAnimation;
 class hkaAnnotationTrack;
 class hkaInterleavedUncompressedAnimation;
@@ -48,13 +47,6 @@ public:
     hkaInterleavedUncompressedAnimation(hkaAnimation const & that) throw();   // the target
     hkArray<hkQsTransformf,hkContainerHeapAllocator> m_transforms;   // 0x38
     hkArray<float,hkContainerHeapAllocator> m_floats;   // 0x48
-};
-class hkaAnimatedReferenceFrame : public hkReferencedObject
-{
-public:
-    enum hkaReferenceFrameTypeEnum {};   // enumerators are not in the PDB facts
-    // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkaAnimatedReferenceFrame member (folded code or pure virtual)
-    hkEnum<hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum,signed char> m_frameType;   // 0x10
 };
 class hkaAnnotationTrack
 {

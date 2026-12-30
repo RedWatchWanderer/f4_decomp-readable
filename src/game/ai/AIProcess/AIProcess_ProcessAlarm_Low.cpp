@@ -3,6 +3,7 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include "types/TESPackage.h"
+#include "types/AlarmPackage.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 template <class T> class NiPointer {
@@ -94,10 +95,6 @@ public:
   PackageNS::CRIME_TYPE ecrime;
   Handle hCrimetarget;
   ActorHandle hCriminal;
-};
-class AlarmPackage : public TESPackage {
-public:
-  BSSimpleList<Crime *> Crimes;
 };
 
 static inline bool HasFlag(Actor *apActor, unsigned bit) {

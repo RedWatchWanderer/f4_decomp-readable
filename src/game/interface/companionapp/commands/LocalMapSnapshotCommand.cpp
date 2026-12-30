@@ -9,6 +9,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "types/LocalMapSnapshotCommand.h"
 
 // @f4 0x1409f9010
 namespace ns_LocalMapSnapshotCommand_lambda_3917b636_operator_call {
@@ -79,13 +80,7 @@ LocalMapSnapshotCommand* LocalMapSnapshotCommand_ctor(LocalMapSnapshotCommand* a
 
 // @f4 0x1409f90e0
 namespace ns_LocalMapSnapshotCommand_DoExecute {
-struct LocalMapSnapshotCommand;
 
-struct LocalMapSnapshotCommand
-{
-	char pad00[0x8];
-	unsigned int uiId;
-};
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

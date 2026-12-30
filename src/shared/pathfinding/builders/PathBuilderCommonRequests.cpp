@@ -11,6 +11,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/RefCounted.h"
 #include "types/PathingRequestStopMoving.h"
+#include "types/PathingRequestRotate.h"
 
 // @f4 0x140799960
 namespace ns_BuildZeroLengthPath {
@@ -527,7 +528,6 @@ bool PathBuilderPathingRequest_BuildPath(void* self, NavTarget** source, void* g
 // @f4 0x14079a250
 namespace ns_PathBuilderRotatePath_BuildPath {
 struct Object;
-struct PathingRequestRotate;
 struct Object3;
 
 struct Object
@@ -535,11 +535,6 @@ struct Object
     PathingRequestRotate* m0; // +0x0
 };
 
-struct PathingRequestRotate
-{
-    uint8_t pad0[0x8];
-    int uiRefCount; // +0x8
-};
 
 struct Object3
 {

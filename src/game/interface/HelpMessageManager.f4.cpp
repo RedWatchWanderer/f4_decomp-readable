@@ -10,6 +10,8 @@
 #include "types/BSInputEventQueue.h"
 #include "types/BSInputDeviceManager.h"
 #include "types/BGSMessage.h"
+#include "types/BSInputEventReceiver.h"
+#include "types/ControlsRemappedEvent.h"
 
 // @f4 0x141276800
 namespace ns_HelpMessageManager_AddHelpMessage {
@@ -280,16 +282,8 @@ public:
     int32_t eHandled;          // +0x24
 };
 
-// src: PC_PDB_2019 (class name)
-class BSInputEventReceiver {
-public:
-    virtual void PerformInputProcessing(InputEvent const* apQueueHead) = 0;
-
-    uint32_t uiCurrInputTimeCode;  // +0x08
-};
 
 
-struct ControlsRemappedEvent;
 
 
 // src: PC_PDB_2019 (class name)

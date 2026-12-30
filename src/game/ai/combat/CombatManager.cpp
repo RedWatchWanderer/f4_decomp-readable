@@ -722,12 +722,6 @@ uint32_t CombatManager_CountCombatants(const RegisteredGroups* registry, const R
 // @f4 0x141084f90
 namespace ns_CombatManager_GetTargetLostPercentage {
 
-class CombatGroup
-{
-public:
-    bool GetTargetLost(Actor* apTarget) const;
-    float GetTargetLastKnownTime(Actor* apTarget) const;
-};
 
 extern float real_7f7fffff;
 extern float real_3f800000;
@@ -769,14 +763,7 @@ namespace ns_CombatManager_GetStealthPoints {
 
 extern float fCombatStealthPointMax_uValue_str;
 
-class Actor;
 
-class CombatGroup
-{
-public:
-
-    float GetTargetStealthPoints(Actor* target) const;
-};
 
 struct CombatManager
 {
@@ -1271,8 +1258,6 @@ void CombatManager_NotifyCombatGroupRemovedTarget(void* apArg1, void* apArg2, vo
 
 // @f4 0x1410855a0
 namespace ns_CombatManager_NotifyCombatGroupAddedMember {
-class Actor;
-class CombatGroup;
 extern void CombatManager_AddLocalActor(void* object, void* value);
 
 struct CombatManager {

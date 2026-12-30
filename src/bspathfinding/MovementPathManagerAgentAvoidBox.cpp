@@ -17,6 +17,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "shared/BSTDerivedCreator.h"
+#include "shared/IMovementControllerRegisterInterface.h"
 
 // @f4 0x14254b2c0
 namespace ns_MovementPathManagerAgentAvoidBox_dtor {
@@ -28,7 +29,6 @@ struct BSPathingLockData;
 struct BSPathingDoor;
 struct Object6;
 
-class IMovementControllerRegisterInterface;
 struct MovementPathManagerAgentAvoidBox
 {
     ~MovementPathManagerAgentAvoidBox();
@@ -158,7 +158,6 @@ void MovementPathManagerAgentAvoidBox_RegisterWithController(Setter* self, void*
 
 // @f4 0x14254b3d0
 namespace ns_MovementPathManagerAgentAvoidBox_UnregisterWithController {
-class IMovementControllerRegisterInterface;
 struct MovementPathManagerAgentAvoidBox {
     char m_pad_0x0[0x28];
     IMovementControllerRegisterInterface* pRegisterInterface;

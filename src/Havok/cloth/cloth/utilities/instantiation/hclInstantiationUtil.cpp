@@ -546,10 +546,6 @@ struct BufferInfo
 };
 
 class hclClothInstance;
-struct hclInstantiationInput
-{
-    hclClothInstance* m_clothInstance;  // +0
-};
 
 struct InputMiddle
 {

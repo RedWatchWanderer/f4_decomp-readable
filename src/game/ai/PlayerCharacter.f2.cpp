@@ -2360,12 +2360,6 @@ public:
 };
 
 
-class UI
-{
-public:
-    char pad000[0x1e0];
-    unsigned int uiMenuMode;  // 1e0
-};
 
 class TaskQueueInterface
 {
@@ -2596,13 +2590,6 @@ namespace ns_PlayerCharacter_lambda_09d1b657_operator_call {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019
-class TESObjectCELL
-{
-public:
-    int GetDataX() const; // src: PC_PDB_2019 0x1403b1040
-    int GetDataY() const; // src: PC_PDB_2019 0x1403b1060
-};
 
 struct CellCoord
 {

@@ -13,6 +13,7 @@
 #include "types/BSInputEventQueue.h"
 #include "types/HelpMessageManager.h"
 #include "types/HUDQuestVaultBoySwfName.h"
+#include "types/HUDNotificationDisplayEvent.h"
 
 // @f4 0x140a65430
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -523,7 +524,6 @@ struct HUDNotificationDisplayData
     BSFixedStringCS sText;    // +08
 };
 
-class HUDNotificationDisplayEvent;
 
 template <class Event>
 class BSTValueEventSource;

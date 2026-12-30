@@ -49,6 +49,7 @@
 #include "types/CombatBehavior.h"
 #include "types/CombatBehaviorContextRangedMovement.h"
 #include "types/CombatBehaviorMovementIdle.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x14118b020
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -739,10 +740,6 @@ class BGSLoadFormBuffer;
 
 
 
-struct AITimer
-{
-	void* m_data;  // 00
-};
 
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* a_source);
 void AITimer_LoadGame(AITimer* a_member, void* a_source);
@@ -782,7 +779,6 @@ void CombatBehaviorAcquireOptimalRange_SaveGame(void* apArg1, void* apArg2)
 
 // @f4 0x14118e430
 namespace ns_CombatBehaviorAcquireOptimalRange_LoadGame {
-class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -826,10 +822,6 @@ public:
 	T* m_object;
 };
 
-struct AITimer
-{
-	void* m_data;  // 00
-};
 
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* a_source);
 void AITimer_LoadGame(AITimer* a_member, void* a_source);
@@ -5603,11 +5595,6 @@ struct Functor {
     void* m_o8;
 };
 
-struct NiPoint3 {
-    uint32_t x;
-    uint32_t y;
-    uint32_t z;
-};
 
 struct Obj {
     uint32_t m_o0;
@@ -8678,15 +8665,6 @@ void CreateContextNode_RangedMovement_SyncThreadSlot() { CombatBehaviorControlle
 
 // @f4 0x141195e90
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextRangedMovement {
-// CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextRangedMovement: whether the given object's 32-bit value at +0x20 is 1 (this object is not used).
-// src: reasoned (name unknown)
-struct CombatBehaviorTreeNode {
-    uint64_t unk00;  // 00
-    uint64_t Name;  // 08
-    uint64_t pParent;  // 10
-    uint64_t pChildArray;  // 18
-    uint32_t uiChildCount;  // 20
-};
 
 struct Object {
     uint64_t unk00;  // 00
@@ -8702,15 +8680,6 @@ bool Object::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextRan
 
 // @f4 0x141195ea0
 namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextRangedMovement {
-// CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextRangedMovement: whether the given object's 32-bit value at +0x20 is 1 (this object is not used).
-// src: reasoned (name unknown)
-struct CombatBehaviorTreeNode {
-    uint64_t unk00;  // 00
-    uint64_t Name;  // 08
-    uint64_t pParent;  // 10
-    uint64_t pChildArray;  // 18
-    uint32_t uiChildCount;  // 20
-};
 
 struct Object {
     uint64_t unk00;  // 00

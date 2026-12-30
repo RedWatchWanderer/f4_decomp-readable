@@ -10,6 +10,7 @@
 #include "shared/BSShader.h"
 #include "types/BSShaderProperty.h"
 #include "types/BSUtilityShader.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x1427cc180
 namespace ns_BSLightingShaderProperty_CreateClone {
@@ -189,11 +190,6 @@ struct BSGeometry {
     GeometryProperty* property;
 };
 
-// The node that fades the object in and out.
-struct BSFadeNode {
-    uint8_t unknown000[0x1a0];
-    float fCurrentFade;
-};
 
 // The material of the shader property.
 struct LightingMaterial {

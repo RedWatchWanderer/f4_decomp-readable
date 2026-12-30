@@ -171,11 +171,6 @@ struct Renderer
     bool    bPostAA;
 };
 
-// Holds the attached effect; its layout is not known yet.
-struct BSFixedString
-{
-    uint64_t pData;
-};
 
 Renderer* Interface3D_Renderer_GetByName(BSFixedString* slot);
 void            Interface3D_Renderer_MainScreen_SetScreenAttached3D(Renderer* effect, NiNode* target);

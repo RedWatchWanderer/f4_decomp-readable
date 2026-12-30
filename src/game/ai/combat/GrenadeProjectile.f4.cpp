@@ -34,6 +34,7 @@
 #include "types/ActorCause.h"
 #include "types/TESObjectCELL.h"
 #include "types/BGSProjectileData.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x140fb8760
 namespace ns_GrenadeProjectile_ctor {
@@ -1230,7 +1231,6 @@ public:
 };
 
 class TESForm;
-class TBO_InstanceData;
 class GrenadeProjectile : public Projectile
 {
 public:
@@ -1295,7 +1295,6 @@ void GrenadeProjectile::Handle3DLoaded()
 // @f4 0x140fba2f0
 #pragma push_macro("VSLOT")
 namespace ns_GrenadeProjectile_SetVelocityDamping {
-struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdBaseDiscriminant;
 
 

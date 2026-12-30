@@ -6,6 +6,7 @@
 #include <new>
 #include "shared/NiBinaryStream.h"
 #include "types/NiTextKey.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141c46890
 namespace ns_NiTextKeyExtraData_CopyMembers {
@@ -51,7 +52,6 @@ public:
     BSFixedString text;
 };
 
-class NiCloningProcess;
 struct NiRTTI;
 extern "C" const NiRTTI NiTextKeyExtraData_ms_RTTI;
 
@@ -307,7 +307,6 @@ void NiTextKeyExtraData::LoadBinary(NiStream& stream)
 }   // namespace ns_NiTextKeyExtraData_LoadBinary
 
 // @f4 0x141c46c90
-namespace ns_NiTextKeyExtraData_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
 public:
@@ -370,4 +369,3 @@ NiObject* NiTextKeyExtraData::CreateObject()
     }
     return 0;
 }
-}   // namespace ns_NiTextKeyExtraData_CreateObject

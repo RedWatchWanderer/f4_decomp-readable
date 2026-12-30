@@ -41,15 +41,15 @@
 #include "types/BGSDialogueBranch.h"
 #include "types/BGSEquipSlot.h"
 #include "types/BGSKeyword.h"
+#include "types/BGSLocation.h"
+#include "types/BGSOutfit.h"
+#include "types/BGSScene.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSAnimationUpdateData.h"
 
 class BGSInventoryList;
-class BGSLocation;
-class BGSOutfit;
-class BGSScene;
 enum BIPED_OBJECT;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
-struct BSAnimationUpdateData;
 class BSFaceGenNiNode;
 class BShkbAnimationGraph;
 class BipedAnim;

@@ -27,10 +27,6 @@ extern void (*imp_Sleep)(uint32_t);
 
 void* BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Reserve(void* allocator);
 
-struct NiRefObject {
-    uint64_t unk00;
-    uint32_t m_uiRefCount;
-};
 
 struct SourceHolder {
     NiRefObject* object;

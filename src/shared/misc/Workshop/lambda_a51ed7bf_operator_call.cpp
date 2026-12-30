@@ -23,6 +23,7 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "BSTArray_inst.h"
 #include "types/BGSKeyword.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // src: PDB 1.10.155 0x1402172b0 (the target)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -40,7 +41,6 @@ namespace BSContainer
 
 class HandleManager;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;

@@ -31,6 +31,9 @@
 #include "types/BSPathingGoal.h"
 #include "types/BSPathingRestrictions.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/IMovementParameters.h"
+#include "types/MovementActorAvoidanceParameters.h"
+#include "types/MeanderSettingsData.h"
 
 // @f4 0x141092900
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -441,16 +444,7 @@ float CombatTargetLocationSearch_CalculateActorWidth(float afActorSize, float af
 
 // The private views below follow the PC_PDB_2019 layouts through the last field read.
 class BSPathingAvoidNodeArray;
-class IMovementParameters;
 class CombatPathingSearchArea;
-struct MovementActorAvoidanceParameters {
-    BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4> > Actors;
-    unsigned int uiFlags;
-};
-struct MeanderSettingsData {
-    int eType;
-    NiPoint2 AmplitudeRange, WavelengthRange;
-};
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
     virtual ~BSPathingRequest();

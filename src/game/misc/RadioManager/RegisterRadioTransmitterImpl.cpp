@@ -17,6 +17,7 @@
 #include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/SetForEachConstShimFunctor.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "types/BaseExtraList.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -109,14 +110,6 @@ struct RADIO_DATA {
     bool bIgnoreDistanceCheck;
 };
 
-class BaseExtraList {
-public:
-    bool HasExtra(unsigned char type) const;
-
-    uint64_t pHead;
-    uint64_t ppTail;
-    uint64_t pFlags;
-};
 
 class ExtraDataList {
 public:

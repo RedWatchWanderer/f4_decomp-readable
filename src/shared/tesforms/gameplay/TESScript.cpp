@@ -187,11 +187,6 @@ void ScriptLocals_dtor(int64_t self)
 
 // @f4 0x1404e0770
 namespace ns_ScriptLocals_ClearActionFlags {
-struct ACTION_OBJECT
-{
-    uint8_t unknown000[0x8];
-    uint32_t iFlags;
-};
 
 struct Entry
 {
@@ -287,11 +282,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state) thro
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned) throw();
 
 // src: reasoned names from the record's key, initial state, and list links.
-class TESForm;
-struct ACTION_OBJECT {
-    const void* pForm;
-    uint32_t iFlags;
-};
 
 struct RegistrationNode {
     RegistrationNode(ACTION_OBJECT* registration = nullptr) throw() : registration(registration), next(nullptr) {}
@@ -301,7 +291,6 @@ struct RegistrationNode {
 };
 
 // src: reasoned name for an object with a lazily allocated registration list.
-class Script;
 struct ScriptLocals {
     Script* m_pMasterScript;
     void* registrationData;
@@ -577,11 +566,6 @@ void ScriptLocals::InitializeData(Script* pArg)
 
 // @f4 0x1404e0f40
 namespace ns_ScriptLocals_SetVariable {
-struct SCRIPT_LOCAL
-{
-    uint32_t uiID;
-    float fValue;
-};
 
 struct ValueLink
 {
@@ -589,7 +573,6 @@ struct ValueLink
     ValueLink* next;
 };
 
-class Script;
 struct ScriptLocals
 {
     Script* m_pMasterScript;

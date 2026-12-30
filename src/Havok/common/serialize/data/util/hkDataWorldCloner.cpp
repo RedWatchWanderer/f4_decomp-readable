@@ -15,6 +15,7 @@
 #include "shared/hkbEventProperty.h"
 #include "types/hkDataWorld.h"
 #include "types/hkbEventPayload.h"
+#include "types/hkDataWorldCloner.h"
 
 // @f4 0x14193cd40
 namespace ns_hkDataWorldCloner_ctor {
@@ -233,11 +234,6 @@ void hkDataWorldCloner::getClassMemberInfos(hkArrayView& dstInfos, hkDataClass c
 namespace ns_hkDataWorldCloner_copySimpleValue_hkDataObject_Value {
 struct Node;
 
-struct hkDataWorldCloner {
-    void* m_dstWorld;
-    void* m_srcWorld;
-    uint8_t m_copied[16];
-};
 
 struct hkDataObjectImpl;
 

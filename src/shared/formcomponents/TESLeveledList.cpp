@@ -34,6 +34,7 @@
 #include "types/ScrapHeap.h"
 #include "types/ContainerItemExtra.h"
 #include "types/BGSKeyword.h"
+#include "types/TESLeveledList.h"
 
 // @f4 0x14015b170
 namespace ns_TESLeveledList_lambda_3917b636_operator_call {
@@ -717,12 +718,10 @@ void SetByteBitAt2BMask4(uint8_t* fields, bool enabled) {
 }
 
 // @f4 0x14015b830
-namespace ns_TESLeveledList_GetSpecialGlobal {
 // src: RTTI (class key)
 class TESGlobal;
 
 // src: RTTI (class key)
-class TESLeveledList;
 
 // CRC-32 hashes.  src: modding community (Buffout 4 PDB)
 struct BSCRC32 {
@@ -773,11 +772,6 @@ struct SpecialGlobalMap {
 // The leveled list to its global table.  src: reasoned (read by the getter below)
 extern SpecialGlobalMap AllSpecialChanceGlobalsMap;
 
-// src: RTTI
-class TESLeveledList {
-public:
-    TESGlobal* GetSpecialGlobal() const;
-};
 
 // The global that this leveled list uses for its special count, or none.  src: modding community (Buffout 4 PDB)
 TESGlobal* TESLeveledList::GetSpecialGlobal() const
@@ -789,7 +783,6 @@ TESGlobal* TESLeveledList::GetSpecialGlobal() const
     }
     return result;
 }
-}   // namespace ns_TESLeveledList_GetSpecialGlobal
 
 // @f4 0x14015b8b0
 namespace ns_TESLeveledList_SetSpecialGlobal {

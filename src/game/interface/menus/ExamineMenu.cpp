@@ -10003,7 +10003,6 @@ struct OuterContext {
     MatchContext* match;
 };
 
-class BSExtraData;
 struct BGSObjectInstanceExtra {
     void* unk00;
     BSExtraData* pNext;
@@ -10913,7 +10912,6 @@ struct Context {
     void** unk08;
 };
 
-class BSExtraData;
 struct BGSObjectInstanceExtra {
     void* unk00;
     BSExtraData* pNext;

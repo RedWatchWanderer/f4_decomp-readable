@@ -10,6 +10,7 @@
 #include "shared/IFormFactory.h"
 #include "shared/PointerEntry.h"
 #include "types/BGSFootstep.h"
+#include "types/BGSImpactDataSet.h"
 
 // @f4 0x1404aa6d0
 namespace ns_BGSFootstepSet_ctor {
@@ -47,7 +48,6 @@ struct BSFixedString {
     bool operator==(const BSFixedString& rhs) const { return pData == rhs.pData; }
 };
 
-class BGSImpactDataSet;
 class BGSFootstep {
 public:
     uint8_t base[0x20];

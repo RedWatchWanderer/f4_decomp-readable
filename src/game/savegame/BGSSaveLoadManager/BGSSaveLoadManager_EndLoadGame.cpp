@@ -27,6 +27,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/CombatObjectBase.h"
 #include "BSTEventSource.h"
+#include "types/VATS.h"
 
 class TESWorldSpace;
 class TESQuest;
@@ -191,10 +192,6 @@ public:
 };
 
 
-class VATS {
-public:
-    void ClearCommandList();
-};
 
 
 class BGSTerrainManager {

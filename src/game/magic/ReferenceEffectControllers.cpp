@@ -24,6 +24,8 @@
 #include "types/NiNode.h"
 #include "types/EffectSetting.h"
 #include "types/BGSEquipSlot.h"
+#include "TESObjectREFR.h"
+#include "types/OwnedCameraEffectController.h"
 
 // @f4 0x140c7ce20
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -820,11 +822,6 @@ void OwnedController_LoadGame(OwnedController* data, Reader* reader)
 
 // @f4 0x140c7d550
 namespace ns_OwnedController_SetTargetReference {
-struct TESObjectREFR
-{
-    uint8_t unknown000[0x28];
-    uint32_t m_uiRefCount;
-};
 
 struct OwnedController
 {
@@ -941,14 +938,6 @@ bool OwnedCameraEffectController_EffectAttachesToCamera(const OwnedCameraEffectC
 
 // @f4 0x140c7d670
 namespace ns_OwnedCameraEffectController_EffectRotatesWithCamera {
-struct OwnedCameraEffectController {
-    uint64_t unk00;
-    uint64_t pShader;
-    uint64_t pArt;
-    uint64_t spAttachRootOverride;
-    uint64_t unk20;
-    uint8_t bInheritRotation;
-};
 
 unsigned int OwnedCameraEffectController_EffectRotatesWithCamera(const OwnedCameraEffectController* self) {
     return self->bInheritRotation;
@@ -1048,11 +1037,6 @@ struct Handle {
     uint32_t value;
 };
 
-// An object with flag bits at +0x28.  src: reasoned name
-struct TESObjectREFR {
-    char unknown000[0x28];
-    uint32_t m_uiRefCount;
-};
 
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, TESObjectREFR* target);
@@ -2164,10 +2148,6 @@ public:
     operator T*() const { return ptr; }
 };
 
-class TESObjectREFR {
-public:
-    BGSEquipIndex GetEquipIndex(const BGSEquipSlot* slot) const;
-};
 
 class Actor : public TESObjectREFR {
 public:
@@ -2858,7 +2838,6 @@ void BSSimpleList_ReferenceEffect_Remove(ListNode* list, void** itemPointer, Nod
 }   // namespace ns_BSSimpleList_ReferenceEffect_Remove
 
 // @f4 0x140c7ea20
-namespace ns_ActiveEffect_RemoveHitEffect {
 struct ActiveEffect;
 
 struct ActiveEffect
@@ -2878,7 +2857,6 @@ void ActiveEffect::RemoveHitEffect(unsigned __int64 auiArg1)
 	BSSimpleList_ReferenceEffect_Remove(u682, &auiArg1, 0, 0);
 	}
 }
-}   // namespace ns_ActiveEffect_RemoveHitEffect
 
 // @f4 0x142a97ee0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffectControllers {

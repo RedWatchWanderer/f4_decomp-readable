@@ -27,6 +27,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiPSysColliderManager.h"
 #include "types/NiPSysSpawnModifier.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141c80c40
 namespace ns_NiPSysCollider_CopyMembers {
@@ -379,8 +380,6 @@ void* NiPSysCollider_Resolve(Container* container, double first, double second, 
 
 // @f4 0x141c81060
 namespace ns_NiPSysCollider_Update {
-class NiColorA;
-struct NiPoint3 { float x, y, z; };
 
 struct Body { char pad[0x20]; void* shapeKey; };
 

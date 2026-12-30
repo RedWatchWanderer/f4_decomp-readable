@@ -390,7 +390,6 @@ public:
     hkVector4f m_max;
 };
 
-struct hkContainerHeapAllocator {};
 
 template <typename T>
 class hkPadSpu {

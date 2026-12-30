@@ -20,6 +20,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/HandleManager.h"
 #include "types/BSCompressedNavmeshBounds.h"
+#include "types/BSPathingCell.h"
 
 class TESWorldSpace;
 class DoorTeleportData;
@@ -103,12 +104,6 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QDoor() const;
 };
 
-class BSPathingCell : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSPathingCell();
-    uint32_t unknown00c;
-};
 
 class PathingCellInfo
 {

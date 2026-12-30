@@ -7,6 +7,7 @@
 #include <new>
 #include "BSTEventSink.h"
 #include "types/HUDModeInitParams.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 extern SettingT<INISettingCollection> HUDNamespace_iMaxExplosiveIndicators;   // iMaxExplosiveIndicators:Interface
 
@@ -276,7 +277,6 @@ public:
     }
 };
 
-struct ApplyColorUpdateEvent;
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent>
 {

@@ -73,6 +73,7 @@
 #include "types/TESRace.h"
 #include "types/ActorPackageData.h"
 #include "types/BGSAttackData.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1409cb1f0
 namespace ns_PowerArmor_OccupiedFurnitureIsPowerArmor {
@@ -1715,7 +1716,6 @@ public:
 
 class TESRace;
 
-class TESObjectCELL;
 class TESBoundObject;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -2251,7 +2251,6 @@ class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESBoundObject;
 class TESObjectREFR;
@@ -2325,7 +2324,6 @@ namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedE
 class ActorCPMEvent;
 class MovementControllerNPC;
 class TESPackage;
-class CombatController;
 class TESFaction;
 class TESRace;
 class TESFurniture;
@@ -6239,10 +6237,6 @@ Unknown_Result Unknown_Array::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Fo
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_037cda40 {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -6302,10 +6296,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_053df561 {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -6365,10 +6355,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_d6afe4bd {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -6428,10 +6414,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_6471e187 {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -6491,10 +6473,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_9b45627d {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -6554,10 +6532,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_58ed5df1 {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -6617,10 +6591,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_0d312ab5 {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -6680,10 +6650,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_eaddc55d {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -6743,10 +6709,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_f59a42b8 {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -6806,10 +6768,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_fde4714d {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

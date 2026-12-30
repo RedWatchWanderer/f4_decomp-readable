@@ -15,6 +15,8 @@
 #include "types/HUDTutorialTextEvent.h"
 #include "types/HUDQuestVaultBoySwfName.h"
 #include "types/ShowingFeaturedItemVaultBoyEvent.h"
+#include "types/HUDNotificationDisplayEvent.h"
+#include "types/ExperienceMeterDisplayEvent.h"
 
 // @f4 0x140a660f0
 namespace ns_HUDNotificationsModel_UpdateQuestVignette_QuestCompleted {
@@ -46,7 +48,6 @@ class HUDExperienceUpdateEvent;
 struct HUDNotificationEvent;
 struct HUDModeEvent;
 class HUDObjectiveDisplayEvent;
-class HUDNotificationDisplayEvent;
 
 namespace nsHUDTypes
 {
@@ -348,7 +349,6 @@ public:
 };
 
 class HUDObjectiveDisplayEvent;
-class HUDNotificationDisplayEvent;
 
 template <class T>
 class BSTValueEventSource {
@@ -547,7 +547,6 @@ template <class T> struct BSTOptional {
   T value;
   bool hasValue;
 };
-struct ExperienceMeterDisplayEvent;
 template <class E> struct BSTValueEventSource;
 template <> struct BSTValueEventSource<ExperienceMeterDisplayEvent> {
   void *eventInterface;

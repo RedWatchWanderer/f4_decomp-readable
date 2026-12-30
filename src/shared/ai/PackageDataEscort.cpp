@@ -7,6 +7,8 @@
 #include <stddef.h>
 #include "shared/BGSSaveLoadBuffer.h"
 #include "shared/TESPackageData.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/PackageLocation.h"
 
 // @f4 0x140723130
 namespace ns_TESEscortPackageData_ctor_PackageDataEscort {
@@ -257,11 +259,6 @@ void TESEscortPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 namespace ns_TESEscortPackageData_LoadGame {
 // src: pack owner (TESEscortPackageData, virtual function slot 5)
 
-class BGSLoadGameBuffer
-{
-public:
-    void* unk00;
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the memory manager
 extern uint32_t MemoryManager_Instance_uiinitFence;       // MemoryManager::FlagsMemoryManager
@@ -273,7 +270,6 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* flag
 extern void* PackageLocation_ctor(void* object);
 extern void PackageLocation_LoadGame(void* object, BGSLoadGameBuffer* buffer);
 
-class PackageLocation;
 struct TESEscortPackageData
 {
     void* unk00;

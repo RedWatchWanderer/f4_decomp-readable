@@ -6999,7 +6999,6 @@ const BSFixedString& BGSRefAlias_QType(const BGSRefAlias*)
 }   // namespace ns_BGSRefAlias_QType
 
 // @f4 0x140585940
-namespace ns_BGSRefAlias_QUniqueActor {
 class TESNPC;
 struct BGSRefAlias {
     char m_pad_0x0[0x20];
@@ -7010,7 +7009,6 @@ struct BGSRefAlias {
 };
 
 void* BGSRefAlias::QUniqueActor() { return eFillType == 6 ? FillData_iData1 : 0; }
-}   // namespace ns_BGSRefAlias_QUniqueActor
 
 // @f4 0x140585950
 namespace ns_BGSRefAlias_QUniqueActorFillData {

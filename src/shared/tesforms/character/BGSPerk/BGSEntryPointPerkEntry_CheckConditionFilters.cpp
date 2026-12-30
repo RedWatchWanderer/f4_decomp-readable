@@ -20,6 +20,8 @@
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "shared/BGSPackageDataList.h"
 #include "types/BGSEntryPointFunctionData.h"
+#include "types/BaseExtraList.h"
+#include "types/BGSStoryEvent.h"
 
 inline void* operator new(size_t, void* where) { return where; }
 inline void operator delete(void*, void*) {}
@@ -99,16 +101,6 @@ public:
 
 
 
-class BaseExtraList
-{
-public:
-    BSExtraData* AddExtra(BSExtraData* apExtra); // 0x140080410
-    void RemoveAll(bool abDelete);               // 0x140080160
-
-    BSExtraData* pHead;       // 0x0
-    BSExtraData** ppTail;     // 0x8
-    unsigned char* pFlags;    // 0x10
-};
 
 // src: PC_PDB_2019 (ExtraDataList, size 0x28)
 class ExtraDataList : public BSIntrusiveRefCounted
@@ -367,7 +359,6 @@ public:
 };
 
 class TESQuest;
-class BGSStoryEvent;
 class Actor;
 namespace BGSMod { namespace Template { class Item; } }
 

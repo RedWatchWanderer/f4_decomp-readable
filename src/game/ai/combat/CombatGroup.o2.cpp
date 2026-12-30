@@ -288,7 +288,6 @@ Entry* BSTScatterTableKernel_GetOccupied_BSPointerHandle_Actor(Entry* a_begin, E
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_BSPointerHandle_Actor
 
 // @f4 0x14103ba60
-namespace ns_BSPathingLOSGridMap_GetSeenPercent {
 struct BSPathingLOSGridMap {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030;
     float fPercentSeen;
@@ -300,7 +299,6 @@ float BSPathingLOSGridMap::GetSeenPercent()
 {
     return fPercentSeen;
 }
-}   // namespace ns_BSPathingLOSGridMap_GetSeenPercent
 
 // @f4 0x14103ba70
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSPointerHandle_Actor_CombatGroup(void* rcx, uint64_t rdx, uint32_t r8)

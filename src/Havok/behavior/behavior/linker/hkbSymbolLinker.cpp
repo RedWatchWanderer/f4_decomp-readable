@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "shared/Member10_Object.h"
+#include "types/hkStringPtr.h"
 
 // @f4 0x1418b1510
 namespace ns_hkbSymbolLinker_ctor_char {
@@ -32,7 +33,6 @@ hkbSymbolLinker* hkbSymbolLinker_ctor_char(hkbSymbolLinker* object, void* source
 
 // @f4 0x1418b1570
 namespace ns_hkbSymbolLinker_ctor_hkStringPtr {
-class hkStringPtr;
 struct hkbSymbolLinker
 {
     hkStringPtr* m_idToNameMap_m_data;

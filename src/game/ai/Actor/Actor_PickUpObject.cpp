@@ -8,14 +8,9 @@
 #include "shared/TESObjectWEAP.h"
 #include "shared/ProcessLists.h"
 #include "types/BGSEquipSlot.h"
+#include "types/CombatController.h"
 
 class TESBoundObject : public TESForm {};
-class CombatController {
-public:
-    unsigned char state[0x18b];
-    bool bPaused;
-    bool bInactive;
-};
 
 class TBO_InstanceData : public BSIntrusiveRefCounted {
 public:

@@ -21,6 +21,7 @@
 #include "types/hkRootLevelContainer.h"
 #include "types/hkLoader.h"
 #include "types/QueuedChildren.h"
+#include "types/hkSeekableStreamReader.h"
 
 // @f4 0x1414a5e80
 namespace ns_BShkbHkxDB_hkxDBData_LoadImpl {
@@ -118,7 +119,6 @@ private:
 
 typedef BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> StreamPtr;
 
-class hkSeekableStreamReader;
 
 class hkStreamReader : public hkReferencedObject
 {

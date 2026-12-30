@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "Setting.h"
 #include "BSHandleRefObject.h"
+#include "types/TESOpenCloseEvent.h"
 
 // @f4 0x1429bab90
 namespace ns_init_Workshop_WorkshopUseMinimumBuildRadiusKW {
@@ -5718,7 +5719,6 @@ void atexit_Workshop_kLastGroundInfo()
 
 // @f4 0x142b601f0
 namespace ns_atexit_Workshop_kReferenceEventSink {
-struct TESOpenCloseEvent;
 struct TESDestructionStageChangedEvent;
 namespace TESHarvestEvent { struct ItemHarvested; }
 namespace LocationLinked { struct Event; }

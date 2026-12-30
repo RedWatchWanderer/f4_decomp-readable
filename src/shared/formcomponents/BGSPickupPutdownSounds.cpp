@@ -135,10 +135,6 @@ extern "C" void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 extern "C" void* BGSPickupPutdownSounds_RTTI_Type_Descriptor;
 extern "C" void* TESForm_RTTI_Type_Descriptor;
 
-struct TESForm {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-};
 
 extern "C" void* BGSPickupPutdownSounds_GetPickupSound(TESForm* self, bool flag)
 {

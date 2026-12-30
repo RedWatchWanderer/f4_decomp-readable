@@ -759,13 +759,6 @@ public:
 };
 
 
-// The save-game reader.
-class BGSLoadGameBuffer
-{
-public:
-    virtual void Unk_00();
-    virtual uint8_t GetVersion();
-};
 
 void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* reader, void* destination, uint32_t size, uint32_t align);
 void BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* reader, uint32_t* value);

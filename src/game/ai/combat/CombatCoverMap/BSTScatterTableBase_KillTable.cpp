@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "types/BSNavmeshEdgeHandle.h"
+#include "types/CombatCoverEdge.h"
 
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -46,17 +47,6 @@ public:
 
 
 
-class CombatCoverEdge
-{
-public:
-    BSNavmeshEdgeHandle hEdge;
-    NiPoint3 VertexArray[2];
-    NiPoint3 Normal;
-    NiPoint3 EdgeVector;
-    float fLength;
-    unsigned int uiCoverKey;
-    unsigned short usCoverEdgeIndexArray[2];
-};
 
 class CombatCoverLocation;
 

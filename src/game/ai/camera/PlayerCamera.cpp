@@ -57,6 +57,7 @@
 #include "types/NiCamera.h"
 #include "TESForm.h"
 #include "types/VATS.h"
+#include "types/TESCamera.h"
 
 // @f4 0x1412489b0
 namespace ns_PlayerCamera_lambda_3917b636_operator_call {
@@ -459,11 +460,6 @@ namespace ns_PlayerCamera_Get1stPersonDampeningOffset {
 // A vector (x, y, z) is taken from the object held in the owner's field at 0xe0, or from the three
 // module-level defaults when that object is absent.
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 class VectorHolder {
 public:
@@ -2990,7 +2986,6 @@ void PlayerCamera::StopTweenMenuModeForced()
 namespace ns_PlayerCamera_StartMountMode {
 struct PlayerCamera;
 struct Object2;
-struct Actor;
 
 struct PlayerCamera
 {
@@ -3008,11 +3003,6 @@ struct Object2
     Actor* m0;
 };
 
-struct Actor
-{
-    uint8_t pad0[0x28];
-    int m_uiRefCount;
-};
 
 extern int BSUntypedPointerHandle_21_5_hNull;
 int BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(void*, Actor*);
@@ -3346,7 +3336,6 @@ extern "C" bool PlayerCamera_GetDialogueCameraTryEventCam(PlayerCamera_GetDialog
 
 // @f4 0x14124c0a0
 namespace ns_PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList {
-class TESObjectREFR;
 extern "C" void DialogueCameraState_PlayEventCamera_BSSimpleList(void* rcx);
 
 struct PlayerCamera
@@ -4735,27 +4724,9 @@ TESCameraState* PlayerCamera::PlayerCamera_PushStateQuick(uint32_t index)
 
 // @f4 0x14124e930
 namespace ns_PlayerCamera_PopState {
-class NiNode;
 class TESCameraState;
 struct IdleInputEvent;
-struct UserEventEnabledEvent;
-struct OtherEventEnabledEvent;
 
-// src: modding community
-class TESCamera
-{
-public:
-    virtual ~TESCamera();
-
-private:
-    float rotationX;
-    float rotationY;
-    NiPoint3 translation;
-    float zoom;
-    NiNode* cameraRoot;
-    TESCameraState* currentState;
-    bool enabled;
-};
 
 
 // src: RTTI; reference count is inferred from intrusive release
@@ -4847,10 +4818,7 @@ private:
 };
 
 
-struct BSTSingletonSDMOpStaticBuffer {};
 
-template <class T, class Storage>
-class BSTSingletonSDM {};
 
 // src: PC_PDB_2019 member type; handle value is inferred from its representation
 template <unsigned IndexBits, unsigned AgeBits>
@@ -5357,7 +5325,6 @@ TargetObject* BSTSmallArray_ctor_TESCameraState(TargetObject* self) {
 // @f4 0x14124f350
 namespace ns_BleedoutCameraState_ctor {
 // src: RTTI
-class TESCamera;
 
 struct NiMatrix3
 {

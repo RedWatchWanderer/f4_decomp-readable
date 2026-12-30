@@ -20,6 +20,7 @@
 #include "shared/IPathBuilderFactoryBase.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/ScatterEntry.h"
+#include "types/TeleportPath.h"
 
 // @f4 0x140288920
 namespace ns_QuestPathingRequest_ctor {
@@ -42,10 +43,6 @@ extern "C" void* QuestPathingRequest_ctor(QuestPathingRequest* self)
 
 // @f4 0x140288970
 namespace ns_QuestPathingRequest_dtor {
-struct TeleportPath
-{
-	char data[0x8];
-};
 
 struct QuestPathingRequest
 {
@@ -226,7 +223,6 @@ namespace ns_QuestPathingRequestBuilder_BuildPathInternal {
 
 class BSPathingLocation;
 class BSPathingCell;
-class TeleportPath;
 namespace BSPathing { enum DOOR_LOCK_DISPOSITION; }
 
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -239,12 +235,7 @@ public:
 
 typedef BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> BSPathingCellPtr;
 
-class TeleportPath {
-public:
-    void Clear();
-};
 
-class BSPathingLockData;
 class QuestPathingRequest {
 public:
     char pad000[0xd0];
@@ -1871,12 +1862,6 @@ void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(void* self)
 
 // @f4 0x14028a870
 namespace ns_BSTScatterTableKernel_SetAt_QuestPathingRequest_3 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

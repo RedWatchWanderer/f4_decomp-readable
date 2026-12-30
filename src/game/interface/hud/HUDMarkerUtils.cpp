@@ -17,6 +17,7 @@
 #include "shared/OwnerStandIn.h"
 #include "BSTSingletonImplicit.h"
 #include "TESForm.h"
+#include "types/BGSBaseAlias.h"
 
 // @f4 0x140a3bcd0
 namespace ns_HUDMarkerUtils_lambda_3917b636_operator_call {
@@ -398,17 +399,6 @@ uint32_t SlotSixVisitor::HUDMarkerUtils_lambda_ac010ba8_operator_call(SlotSixObj
 
 // @f4 0x140a3ca00
 namespace ns_HUDMarkerUtils_lambda_ac010ba8_helper_func_cdecl {
-// src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
-class BGSBaseAlias {
-public:
-    virtual void Unk00();
-    virtual void Load();
-    virtual void InitItem();
-    virtual void QType();
-    virtual void QExternalQuest();
-    virtual void ClearExternalQuest();
-    virtual void UpdateFromExternalAlias();  // slot 6
-};
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.

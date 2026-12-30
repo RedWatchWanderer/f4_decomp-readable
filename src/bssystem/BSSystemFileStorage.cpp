@@ -5,6 +5,7 @@
 #include <cstdint>
 #include "MemoryManager.h"
 #include "types/BSStorage.h"
+#include "shared/BSSystemFile.h"
 
 // @f4 0x141b62a60
 namespace ns_BSSystemFileStorage_ctor {
@@ -79,10 +80,6 @@ BSSystemFileStorage::BSSystemFileStorage(const char* path, uint32_t accessMode, 
 
 // @f4 0x141b62ae0
 namespace ns_BSSystemFileStorage_dtor {
-struct BSSystemFile
-{
-	char data[0x8];
-};
 
 struct BSSystemFileStorage
 {
@@ -103,7 +100,6 @@ void BSSystemFileStorage_dtor(BSSystemFileStorage* apThis)
 }   // namespace ns_BSSystemFileStorage_dtor
 
 // @f4 0x141b62b10
-namespace ns_BSSystemFileStorage_IsGood {
 // src: reasoned layout from this function
 struct BSSystemFileStorage {
     char unk00[0x20];
@@ -118,7 +114,6 @@ bool BSSystemFileStorage::IsGood() const
 {
     return FileIsGood && (TheFile_uiFlags & 0x3fffffff) == 0;
 }
-}   // namespace ns_BSSystemFileStorage_IsGood
 
 // @f4 0x141b62b30
 namespace ns_BSSystemFileStorage_GetSize {

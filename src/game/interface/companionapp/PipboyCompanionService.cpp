@@ -15,6 +15,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "types/BGSBaseAlias.h"
 
 // @f4 0x1409fd020
 namespace ns_PipboyCompanionService_lambda_3917b636_operator_call {
@@ -527,17 +528,6 @@ uint32_t SlotSixVisitor::PipboyCompanionService_lambda_b27fc86c_operator_call(Sl
 
 // @f4 0x1409fdfb0
 namespace ns_PipboyCompanionService_lambda_b27fc86c_helper_func_cdecl {
-// src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
-class BGSBaseAlias {
-public:
-    virtual void Unk00();
-    virtual void Load();
-    virtual void InitItem();
-    virtual void QType();
-    virtual void QExternalQuest();
-    virtual void ClearExternalQuest();
-    virtual void UpdateFromExternalAlias();  // slot 6
-};
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.

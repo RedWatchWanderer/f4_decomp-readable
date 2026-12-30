@@ -23,6 +23,7 @@
 #include "types/IPromptMenuRequest.h"
 #include "types/BSFixedStringCS.h"
 #include "types/IUIMessageData.h"
+#include "types/SaveLoadMessageStringEvent.h"
 
 // @f4 0x140ba8b40
 namespace ns_PromptMenu_ctor {
@@ -252,7 +253,6 @@ public:
     bool running;
 };
 
-class SaveLoadMessageStringEvent;
 
 // The menu that asks the player a question.  src: PC_PDB_2019 (class name, bases and field names)
 class PromptMenu : public GameMenuBase, public BSTEventSink<MenuOpenCloseEvent> {

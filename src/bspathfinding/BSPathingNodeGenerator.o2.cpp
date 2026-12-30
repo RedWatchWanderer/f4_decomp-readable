@@ -15,6 +15,7 @@
 #include "types/GenerateNodeForArcParameters.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/BSNavmesh.h"
+#include "types/BSPathSmootherPOV.h"
 
 // @f4 0x142557c50
 namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_ctor {
@@ -79,10 +80,6 @@ Object::Object(void* owner, void* first, void* second, void* third, float value,
 
 // @f4 0x142557d20
 namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_operator_call {
-struct NiPoint3
-{
-    float x, y, z;
-};
 
 struct Element
 {
@@ -213,7 +210,6 @@ PathSmootherAddNodeForWaterPath::PathSmootherAddNodeForWaterPath(const NiPoint3&
 
 // @f4 0x142558460
 namespace ns_WaterPathPathingNodeGenerator_AddPathingNode {
-struct BSFastNavmeshEdgeLocation;
 
 // src: PC_PDB_2019 0x142488f30
 class BSPathingLocation {
@@ -357,20 +353,6 @@ struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle
     }
 };
 
-struct BSPathSmootherPOV
-{
-    enum POV_TYPE { SpherePOV };
-
-    POV_TYPE eType;
-    struct Sphere
-    {
-        NiPoint3 Center;
-        float fRadius;
-    } SphereData;
-    BSFastNavmeshEdgeHandle EdgeHandle;
-    float fCostFactor;
-    BSPathSmootherPOV* pAvoidNode;
-};
 
 enum ANGLE_DIRECTION
 {

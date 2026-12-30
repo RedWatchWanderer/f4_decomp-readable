@@ -43,6 +43,24 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/BSNavmeshObstacleData.h"
+#include "types/NavMeshObstacleManager.h"
+#include "hkAabb16.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkPrimaryCommandDispatcher.h"
+#include "types/hkSecondaryCommandDispatcher.h"
+#include "havok_base.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/BSNavmeshObstacleCoverData.h"
+#include "types/bhkWorld.h"
+#include "types/BSNavmeshObstacleUndoData.h"
+#include "types/BSNavmeshClosedDoorInfo.h"
+#include "types/BSNavmeshCoverEdge.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSNavmeshTriangleDoorPortal.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/BSNavmeshWaypoint.h"
+#include "types/BSNavmeshGrid.h"
+#include "types/BSPathingCell.h"
 
 // @f4 0x1424d75d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -142,30 +160,6 @@ protected:
     T* m_pObject;
 };
 
-// src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    const T* operator->() const { return pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    const T* pCurrent;
-};
 
 
 // src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the constructor, the destructor, begin and end)
@@ -542,99 +536,6 @@ extern BSPathManager BSPathManager_QInstance_instance;
 void* BSPathManager_ctor(void* apThis);
 void atexit_BSPathManager_QInstance_instance();
 
-class NavMeshObstacleManager {
-public:
-    void RequestPause();
-    void Resume();
-    void QueueUpdateAllObstacle();
-
-    void* unk000;
-    void* unk008;
-    void* unk010;
-    void* unk018;
-    void* FormIDMap_pTerminator;
-    void* unk028;
-    void* FormIDMap_pTable;
-    void* QueuedRefsToAddA_pBuffer;
-    void* unk040;
-    void* unk048;
-    void* QueuedRefsToRemoveA_pBuffer;
-    void* unk058;
-    void* unk060;
-    void* ObstaclesUpdateA_pBuffer;
-    void* unk070;
-    void* unk078;
-    void* ObstaclesToAddToUpdateA_pBuffer;
-    void* unk088;
-    void* unk090;
-    void* ObstaclesToRemoveFromUpdateA_pBuffer;
-    void* unk0A0;
-    void* unk0A8;
-    void* unk0B0;
-    void* unk0B8;
-    void* unk0C0;
-    void* ColObjToObstacleMap_pTerminator;
-    void* unk0D0;
-    void* ColObjToObstacleMap_pTable;
-    void* unk0E0;
-    void* unk0E8;
-    void* unk0F0;
-    void* RemoveSignalSet_pTerminator;
-    void* unk100;
-    void* RemoveSignalSet_pTable;
-    void* unk110;
-    void* unk118;
-    void* unk120;
-    void* LostCollisionObjectSet_pTerminator;
-    void* unk130;
-    void* LostCollisionObjectSet_pTable;
-    void* QueuedClosedDoorA_pBuffer;
-    void* unk148;
-    void* unk150;
-    void* QueuedOpenDoorA_pBuffer;
-    void* unk160;
-    void* unk168;
-    void* QueuedRemovedDoorA_pBuffer;
-    void* unk178;
-    void* unk180;
-    void* unk188;
-    void* unk190;
-    void* unk198;
-    void* OpenDoorMap_pTerminator;
-    void* unk1A8;
-    void* OpenDoorMap_pTable;
-    void* unk1B8;
-    void* unk1C0;
-    void* unk1C8;
-    void* ClosedDoorMap_pTerminator;
-    void* unk1D8;
-    void* ClosedDoorMap_pTable;
-    void* unk1E8;
-    void* unk1F0;
-    void* unk1F8;
-    void* ObstacleTaskletJobber_pJobListAddingHeads;
-    void* ObstacleTaskletJobber_ppJobListAddingTails;
-    void* ObstacleTaskletJobber_pYieldingTaskHead;
-    void* ObstacleTaskletJobber_ppYieldingTaskTail;
-    void* unk220;
-    void* ObstacleTaskletJobber_uiAddedCount;
-    void* unk230;
-    void* unk238;
-    void* unk240;
-    void* unk248;
-    void* unk250;
-    void* CurrentNavMeshTaskMap_pTerminator;
-    void* unk260;
-    void* CurrentNavMeshTaskMap_pTable;
-    void* BackgroundTasks_pBuffer;
-    void* unk278;
-    void* unk280;
-    void* ProcessedTasks_pBuffer;
-    void* unk290;
-    void* unk298;
-    void* unk2A0;
-    int32_t eState;
-};
 
 extern NavMeshObstacleManager* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 
@@ -648,14 +549,12 @@ struct hknpReadScope {
 
 class hknpMotionManager;
 class hknpBody;
-class hkAabb16;
 class hkStringPtr;
 class hknpBodyId;
 class hknpBodyManager;
 class hknpMotion;
 class hknpConstraint;
 class hknpModifierManager;
-class hkBlockStreamAllocator;
 class hknpSimulation;
 class hknpSpaceSplitter;
 class hknpBroadPhase;
@@ -667,9 +566,6 @@ class hknpConstraintAtomSolver;
 class hknpSolverVelocity;
 class hknpSolverSumVelocity;
 class hknpDeactivationManager;
-class hkPrimaryCommandDispatcher;
-class hkSecondaryCommandDispatcher;
-class hkReferencedObject;
 class hknpMaterialLibrary;
 class hknpMotionPropertiesLibrary;
 class hknpBodyQualityLibrary;
@@ -1922,22 +1818,6 @@ public:
     T* m_pObject;
 };
 
-class bhkNPCollisionObject;
-class BSNavmeshObstacleCoverData;
-class BSNavmeshObstacleData : public NiRefObject {
-public:
-    bhkNPCollisionObject* pColObj;
-    BSNavmeshObstacleCoverData* spCoverData;
-    NiPoint3A Center;
-    float hkRot[4];
-    NiMatrix3 OriginalOrientation;
-    NiMatrix3 Orientation;
-    NiPoint3A OriginalMin, OriginalMax;
-    NiPoint3A BoxMin, BoxMax;
-    NiPoint3A aabbMin, aabbMax;
-    NiPoint3A Rotation;
-    char tail[0x150 - 0x110];
-};
 
 template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
     T* ptr;
@@ -1981,7 +1861,6 @@ public:
     }
 };
 
-class BSNavmeshInfo;
 class BSNavmesh;
 struct BSTScatterTableDefaultHashPolicy;
 template <class T, class H> class BSTSet;
@@ -2019,11 +1898,6 @@ public:
     T* ptr;
 };
 
-class BSNavmeshInfo {
-public:
-    char data00[0x5a];
-    unsigned char uiFlags;
-};
 
 class BSNavmeshInfoMap {
 public:
@@ -2334,7 +2208,6 @@ class BSScrapArray : public NavmeshArrayOps<T, BSScrapArrayAllocator> {};
 
 #define GetSaveParentCell GetParentCell
 class TESObjectCELL;
-class bhkWorld;
 struct BSNavmeshTriangle {
   unsigned short Vertices[3];
   unsigned short Triangles[3];
@@ -2783,29 +2656,8 @@ public:
 };
 
 class BSPathingCell;
-class BSNavmeshObstacleData;
-class BSNavmeshObstacleUndoData;
-struct BSNavmeshClosedDoorInfo;
-class BSNavmeshCoverEdge;
-class BSNavmeshInfo;
-struct BSNavmeshTriangle;
-struct BSNavmeshTriangleDoorPortal;
-struct BSNavmeshVertex;
-struct BSNavmeshWaypoint;
 class TESObjectCELL;
 
-// src: PDB 1.10.155 (the constructor, members at their offsets, the size, 0x30)
-struct BSNavmeshGrid
-{
-    BSNavmeshGrid();
-
-    unsigned int iGridSize;
-    float fColumnSectionLen;
-    float fRowSectionLen;
-    NiPoint3 GridBoundsMin;
-    NiPoint3 GridBoundsMax;
-    BSTArray<unsigned short, BSTArrayHeapAllocator>* GridData;
-};
 
 // src: PDB 1.10.155 (base, the destructor, the constructor, virtual slot 1, the members at their offsets and
 // GetTriangleCount, the size, 0x208; the maps are gaps named by their offset)
@@ -3125,14 +2977,6 @@ struct NavPoint3 {
 struct BSNavmeshVertex {
     NavPoint3 Location;
 };
-// src: PDB 1.10.155 (members at their offsets, the size, 0x18)
-struct BSNavmeshTriangle {
-    unsigned short Vertices[3];
-    unsigned short Triangles[3];
-    float fHeight;
-    unsigned int TriangleFlags;
-    unsigned char ucTraversalFlags;
-};
 struct BSNavmeshInfo;
 
 // src: PDB 1.10.155
@@ -3168,8 +3012,6 @@ struct BSNavmeshInfo {
 
 struct NavMeshInfo : BSNavmeshInfo {};
 
-class BSPathingCell;
-class BSNavmeshObstacleData;
 
 extern BSReadWriteLock NavMeshArray_ArrayAccessLock;   // NavMeshArray::ArrayAccessLock
 
@@ -3536,8 +3378,6 @@ namespace ns_BSTArray_AppendTo_BSNavmeshObstacleData {
 // src: PC_PDB_2019 0x1424e17d0
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSNavmeshObstacleData : public NiRefObject {
-};
 
 
 typedef NiPointer<BSNavmeshObstacleData> ObstaclePointer;

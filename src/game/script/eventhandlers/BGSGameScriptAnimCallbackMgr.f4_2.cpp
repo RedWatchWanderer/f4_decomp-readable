@@ -10,6 +10,7 @@
 #include <new>
 #include "BSTEventSource.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1412c9fa0
 namespace ns_GameScript_Internal_AnimationCallbacks_dtor {
@@ -93,7 +94,6 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSScrapArrayAllocator_Deallocate(void* allocator);
 
-class ScrapHeap;
 
 class BSScrapArrayAllocator {
 public:

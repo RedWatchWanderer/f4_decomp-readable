@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "shared/InputEvent.h"
 #include "types/BSInputDevice.h"
+#include "BSFixedString.h"
 
 // @f4 0x141b2bd10
 namespace ns_BSInputDeviceManager_ctor {
@@ -579,10 +580,6 @@ CursorMoveEvent* CursorMoveEvent::CursorMoveEvent_ctor()
 
 // @f4 0x141b2c8d0
 namespace ns_KinectEvent_ctor {
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct KinectEvent
 {

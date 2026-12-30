@@ -17,6 +17,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "types/BGSAttackData.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x1410f2020
 namespace ns_CombatBehaviorBlockAttack_Exit {
@@ -413,7 +414,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;

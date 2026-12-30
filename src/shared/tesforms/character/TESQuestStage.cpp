@@ -25,6 +25,7 @@
 #include "types/BGSStoryTeller.h"
 #include "types/TESQuestStage.h"
 #include "shared/TESCondition.h"
+#include "types/BGSNumericIDIndex.h"
 
 // @f4 0x1405f8d70
 namespace ns_TESQuestStage_lambda_3917b636_operator_call {
@@ -123,7 +124,6 @@ extern "C" void TESQuestStage_dtor(TESQuestStage* self)
 
 // @f4 0x1405f8e90
 namespace ns_TESQuestStage_AddStageItem {
-class TESQuestStageItem;
 // The array object: the heap block and its capacity, followed by the element count.
 struct TESQuestStage
 {
@@ -624,11 +624,6 @@ extern "C" void TESCondition_Copy(void* aOut, const void* aIn, int aFlags);
 extern "C" void TESCondition_dtor(void* aValue);
 
 // The 8-byte value.  src: reasoned name
-class TESConditionItem;
-struct TESCondition
-{
-    TESConditionItem* pHead;   // 0x00
-};
 
 // The object.  src: reasoned name
 struct TESQuestStageItem
@@ -1978,10 +1973,6 @@ struct StageItemFinishedCallback {
     uint8_t byteValue;
 };
 
-struct BGSNumericIDIndex {
-    uint16_t unk00;
-    uint8_t cData3;
-};
 
 struct StreamBuffer {
     uint64_t Capacity;

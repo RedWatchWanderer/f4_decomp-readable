@@ -15,6 +15,14 @@
 #include "shared/hkStringMapOperations.h"
 #include "shared/Container.h"
 #include "types/hkDataArrayImpl.h"
+#include "types/hkDataWorld.h"
+#include "types/hkDataWorldDict.h"
+#include "types/RealArrayView.h"
+#include "types/hkDataObjectDict.h"
+#include "types/hkDataObjectImpl.h"
+#include "types/hkDataClassImpl.h"
+#include "types/hkDataRefCounted.h"
+#include "types/ArrayOfTuplesImplementation.h"
 
 // @f4 0x1417d4c70
 namespace ns_ArrayOfTuplesImplementation_View_getType {
@@ -394,13 +402,6 @@ const StructArrayStorage* ArrayOfTuplesImplementation::ArrayOfTuplesImplementati
 
 // @f4 0x1417d4e10
 namespace ns_RealArrayView_getWorld {
-class hkDataWorld;
-class hkDataWorldDict;
-struct RealArrayView {
-    uint64_t unk00;
-    uint64_t unk08;
-    hkDataWorldDict* m_world;
-};
 
 void* RealArrayView_getWorld(const RealArrayView* self) {
     return self->m_world;
@@ -429,8 +430,6 @@ void* StructArrayImplementation_getWorld(const StructArrayImplementation* self) 
 
 // @f4 0x1417d4e30
 namespace ns_VariableIntArrayImplementation_getWorld {
-class hkDataWorld;
-class hkDataWorldDict;
 struct VariableIntArrayImplementation {
     uint64_t unk00;
     uint64_t unk08;
@@ -714,7 +713,6 @@ typedef uint64_t hkUint64;
 typedef uint32_t hkResult;
 
 class hkDataClassDict;
-class hkDataObjectDict;
 
 class hkMemoryAllocator
 {
@@ -1315,15 +1313,6 @@ int StructArrayImplementation_Object_isValid(const View* view, int index)
 namespace ns_hkDataObjectDict_isValid {
 class hkDataClassDict;
 
-// Ref-counted object base: vtable, memory size and reference count.
-class hkDataObjectImpl
-{
-public:
-    virtual ~hkDataObjectImpl();
-
-    uint16_t m_memSizeAndFlags;
-    int16_t m_referenceCount;
-};
 
 template <typename T>
 class hkArrayBase
@@ -2181,16 +2170,6 @@ typedef const char* InternedStringHandle;
 struct InternedString { InternedStringHandle m_handle; };
 }
 
-class hkDataWorldDict;
-class hkDataClassImpl {
-public:
-    virtual ~hkDataClassImpl();
-    void removeReference() const;
-    void addReference() const;
-private:
-    int m_externalCount;
-    int m_count;
-};
 
 class hkDataClassDict : public hkDataClassImpl {
     struct Enum;
@@ -2574,17 +2553,6 @@ public:
 	hkMemoryAllocator* m_allocator;
 };
 
-class hkDataArrayImpl
-{
-public:
-	virtual ~hkDataArrayImpl();
-	virtual void getType();
-	virtual void clear();
-	virtual void reserve(int n);
-
-	uint32_t m_memSizeAndFlags;
-	uint32_t m_referenceCount;
-};
 
 template <class T>
 class BasicArrayImplementation : public hkDataArrayImpl
@@ -2819,23 +2787,7 @@ public:
     };
 };
 
-// src: RTTI. The two counts track internal and external references.
-class hkDataRefCounted
-{
-public:
-    virtual ~hkDataRefCounted();
 
-protected:
-    mutable int m_count;
-    mutable int m_externalCount;
-};
-
-// src: RTTI
-class hkDataArrayImpl : public hkDataRefCounted
-{
-public:
-    virtual void reserve(int n) = 0;
-};
 
 // src: PDB 1.10.155
 class hkDataWorldDict : public hkReferencedObject
@@ -3555,9 +3507,6 @@ namespace
 // `anonymous namespace'::Union::clearArray(hkTypeManager::Type*, Union*, int, unsigned int)
 void Union_clearArray(hkTypeManager::Type* type, Union* values, int count, unsigned int stride);
 
-class hkDataObjectImpl : public hkReferencedObject
-{
-};
 
 class hkDataObjectDict : public hkDataObjectImpl
 {
@@ -3729,10 +3678,6 @@ void RealArrayImplementation::setAll(const float* vals, int n)
 namespace ns_RealArrayView_setAll {
 void* hkString_memCpy(void* target, void* data, int bytes);
 
-struct RealArrayView {
-    char unk00[0x18];
-    void* m_data;  // 18
-};
 
 // src: reasoned; hkString_memCpy on the target with the count scaled to bytes (4 per element). Name unknown.
 void* RealArrayView_setAll(RealArrayView* view, void* data, int count)
@@ -3937,12 +3882,6 @@ struct hkArrayBase
     }
 };
 
-class hkDataWorldDict
-{
-public:
-    char pad00[0x18];
-    hkMemoryAllocator* m_allocator;
-};
 
 class hkDataArrayImpl
 {
@@ -4525,18 +4464,11 @@ void hkDataArrayImpl::setAll(short const* p, int n)
 }
 
 // @f4 0x1417d7350
-namespace ns_hkDataArrayImpl_setAll_ushort {
-class hkDataArrayImpl
-{
-public:
-    virtual void setAll(unsigned int const* p, int n);
-};
 
 // src: PC_PDB_2019 0x1417d7350
 void hkDataArrayImpl::setAll(unsigned int const* p, int n)
 {
 }
-}   // namespace ns_hkDataArrayImpl_setAll_ushort
 
 // @f4 0x1417d7360
 namespace ns_hkDataArrayImpl_setAll_hkDataObjectDict {
@@ -4878,40 +4810,7 @@ void ArrayOfTuplesImplementation::setArray(int idx, hkDataArrayImpl* src)
 
 // @f4 0x1417d7650
 namespace ns_ArrayOfTuplesImplementation_View_setArray {
-// src: reasoned; the object the view forwards to
-class hkDataArrayImpl {
-public:
-    virtual void Slot00();
-    virtual void getType();
-    virtual void clear();
-    virtual void reserve();
-    virtual void setSize();
-    virtual void getSize();
-    virtual void getClass();
-    virtual void getWorld();
-    virtual void asStridedBasicArray();
-    virtual void getUnderlyingIntegerSize();
-    virtual void swizzleObjectMember();
-    virtual void asVec();
-    virtual void setVec();
-    virtual void asString();
-    virtual void setString();
-    virtual void asReal();
-    virtual void setReal();
-    virtual void asInt();
-    virtual void setInt();
-    virtual void asInt64();
-    virtual void setInt64();
-    virtual void asObject();
-    virtual void setObject();
-    virtual void asArray();
-    virtual void setArray(int index, void* value);
-};
 
-struct ArrayOfTuplesImplementation {
-    char unk00[0x18];
-    hkDataArrayImpl* m_impl;  // 18
-};
 
 struct View {
     void* unk00;          // 00
@@ -5308,12 +5207,6 @@ L_35: ;
 
 // @f4 0x1417d7840
 namespace ns_PointerArrayImplementation_setObject {
-struct hkDataObjectImpl {
-    virtual ~hkDataObjectImpl();
-
-    uint32_t m_memSizeAndExternalCount;
-    uint32_t m_count;
-};
 
 struct PointerArrayImplementation {
     uint8_t unk00[0x10];
@@ -5431,7 +5324,6 @@ void ArrayOfTuplesImplementation_View_setObject(const View* view, int index, hkD
 
 // @f4 0x1417d7970
 namespace ns_hkDataArrayImpl_setObject {
-class hkDataObjectImpl;
 
 // src: PC_PDB_2019 (hkDataArrayImpl), 16 bytes
 class hkDataArrayImpl {
@@ -5707,11 +5599,6 @@ struct Array
 };
 
 class hkMemoryAllocator;
-struct hkDataWorldDict
-{
-    uint8_t unknown000[0x18];
-    hkMemoryAllocator* m_allocator;
-};
 
 struct Object
 {
@@ -5804,10 +5691,6 @@ struct hkArrayBaseImpl {
 void hkArrayUtil_reserve(hkResult* result, void* allocator, void** ppData, uint32_t capacity, uint32_t itemSize);
 
 class hkMemoryAllocator;
-struct hkDataWorldDict {
-	char pad[0x18];
-	hkMemoryAllocator* m_allocator;         // +0x18
-};
 
 struct BasicArrayImplementationImpl {
 	char pad[0x10];
@@ -6066,13 +5949,6 @@ public:
 // hkTypeManager::Type::getTupleSize (src: PDB 1.10.155)
 int hkTypeManager_Type_getTupleSize(const hkTypeManager::Type* type);
 
-// src: PDB 1.10.155 (class, member m_allocator)
-class hkDataWorldDict
-{
-public:
-    unsigned char unknown000[0x18];
-    hkMemoryAllocator* m_allocator;
-};
 
 // src: Havok 2013.2.0 SDK, Common/Serialize/Data/hkDataObjectImpl.h (hkDataArrayImpl: its virtual slots up to setSize, in the SDK's order)
 // src: PDB 1.10.155 (the class's layout; the 8 bytes after the table pointer are hkDataRefCounted's counts)

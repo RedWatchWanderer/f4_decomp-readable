@@ -47,6 +47,7 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/AIPerkData.h"
 
 // @f4 0x140e8af70
 namespace ns_IsInObjectArena_SubgraphIdentifier {
@@ -575,9 +576,6 @@ namespace ns_AIPerkData_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);
 extern "C" void BSTArrayBase_ctor(void* self);
 
-struct AIPerkData {
-    uint8_t unk00[0x18];
-};
 
 extern "C" AIPerkData* AIPerkData_ctor(AIPerkData* self)
 {

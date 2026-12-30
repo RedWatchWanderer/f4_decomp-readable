@@ -5,6 +5,7 @@
 #include <new>
 #include "Setting.h"
 #include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x14008a960
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
@@ -44,16 +45,6 @@ enum EXTRA_DATA_TYPE {
 
 
 
-// src: PC_PDB_2019 (class name).  Reasoned layout.
-class TESObjectREFR {
-public:
-    virtual ~TESObjectREFR();
-
-    uint8_t unk08[0x20 - 0x08];
-    BSHandleRefObject kHandleRef;
-
-    void DecRefCount() { kHandleRef.DecRefCount(); }
-};
 
 // A TESObjectREFR member that refreshes its head tracking (bound in the shared symbol map)
 void TESObjectREFR_SetTargeted(TESObjectREFR* apRef, bool abUpdate);

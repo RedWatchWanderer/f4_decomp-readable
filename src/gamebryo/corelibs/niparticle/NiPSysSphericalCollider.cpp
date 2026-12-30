@@ -17,6 +17,8 @@
 #include "shared/NiColorA.h"
 #include "types/NiParticleInfo.h"
 #include "types/NiRTTI.h"
+#include "types/NiPSysSpawnModifier.h"
+#include "types/NiPSysColliderManager.h"
 
 // @f4 0x141c79bc0
 struct CloneContext;
@@ -201,7 +203,6 @@ struct NiTransform {
   NiPoint3 m_Translate;
   float m_fScale;
 };
-struct NiAVObject;
 struct NiPSysSpawnModifier;
 struct ColliderRefObject {
   const void *methods;
@@ -467,7 +468,6 @@ public:
     NiParticleSystem* m_pkTarget;
 };
 
-class NiPSysSpawnModifier;
 class NiPSysData;
 class NiPSysCollider : public NiRefObject {
 public:
@@ -572,7 +572,6 @@ namespace ns_NiPSysSphericalCollider_ProcessClone {
 // ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
 
-struct NiObject;
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysCollider_ProcessClone(NiObject* self, void* cloning);
@@ -702,8 +701,6 @@ extern const void* NiRefObject_vftable[];
 extern long NiRefObject_ms_uiObjects;
 
 // NiPSysSphericalCollider  // src: RTTI
-class NiPSysSpawnModifier;
-class NiPSysColliderManager;
 struct NiPSysSphericalCollider
 {
     const void* const* vtable;

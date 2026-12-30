@@ -11,6 +11,7 @@
 #include "havok_base.h"
 #include "types/hkp3dAngConstraintAtom.h"
 #include "types/hkpConstraintMotor.h"
+#include "types/hkpConstraintData.h"
 
 // @f4 0x14192b530
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -25,7 +26,6 @@ namespace ns_hkpFixedConstraintData_setInWorldSpace {
 #endif
 struct hkpBallSocketConstraintAtom;
 struct hkpConstraintAtom;
-class hkpConstraintData;
 class hkpFixedConstraintData;
 struct hkpSetLocalTransformsConstraintAtom;
 struct hkpSetupStabilizationAtom;
@@ -43,11 +43,6 @@ struct hkpBallSocketConstraintAtom : public hkpConstraintAtom
 	hkBool m_enableLinearImpulseLimit;
 	float m_breachImpulse;
 	float m_inertiaStabilizationFactor;
-};
-class hkpConstraintData : public hkReferencedObject
-{
-public:
-	unsigned __int64 m_userData;
 };
 struct hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom
 {

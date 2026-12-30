@@ -1391,10 +1391,6 @@ void BSTextureDB_QueuedHandles_TryCompleteTask(void)
 
 // @f4 0x141c981e0
 namespace ns_BSTextureDB_InitNullTextures {
-struct BSFixedString
-{
-    const char* data;
-};
 
 struct ID
 {

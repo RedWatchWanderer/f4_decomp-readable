@@ -4,6 +4,7 @@
 #include "hkbGeneratorOutput.h"
 #include "MemoryManager.h"
 #include "types/ScrapHeap.h"
+#include "types/hkbAttachmentManager.h"
 
 // hkbGeneratorOutput::Tracks (Havok 2014.1 hkbGeneratorOutput.h): a master header, then one 0x10-byte header per track.
 struct hkbGeneratorOutput::Tracks
@@ -64,7 +65,6 @@ static inline hkQsTransformf GetTrackTransform(const hkbGeneratorOutput& arOutpu
 
 class hkaSkeleton;
 class hkbPhysicsInterface;
-class hkbAttachmentManager;
 struct hkbContext
 {
     char data[0x60];

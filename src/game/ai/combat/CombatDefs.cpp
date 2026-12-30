@@ -17,6 +17,8 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "shared/CombatRange.h"
 
 // @f4 0x1408aa9b0
 namespace ns_CombatDefs_lambda_3917b636_operator_call {
@@ -101,14 +103,6 @@ void CombatRange::SaveGame(BGSSaveGameBuffer* buffer)
 }   // namespace ns_CombatRange_SaveGame
 
 // @f4 0x1408aaae0
-namespace ns_CombatRange_LoadGame {
-class BGSLoadGameBuffer;
-// src: reasoned name. Two 32-bit values written out together.
-struct CombatRange {
-    uint32_t fMinRange;   // 00
-    uint32_t fMaxRange;  // 04
-    void LoadGame(BGSLoadGameBuffer* stream);
-};
 
 void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, uint32_t size, uint32_t count);  // writes the data
 
@@ -118,7 +112,6 @@ void CombatRange::LoadGame(BGSLoadGameBuffer* stream)
     BGSLoadGameBuffer_LoadDataEndian(stream, &fMinRange, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(stream, &fMaxRange, 4, 4);
 }
-}   // namespace ns_CombatRange_LoadGame
 
 // @f4 0x1408aacc0
 namespace ns_CombatDefs_lambda_acce4c98_operator_call {

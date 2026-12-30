@@ -16,6 +16,7 @@
 #include "types/TESObjectLAND.h"
 #include "types/TESLandTexture.h"
 #include "types/BGSDefaultObject.h"
+#include "types/TESWaterForm.h"
 
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant> hknpMaterialId;
 class hknpCollisionFilter;
@@ -93,11 +94,6 @@ public:
 };
 
 
-class TESWaterForm {
-public:
-  char waterData[0xa0];
-  BGSMaterialType *pMaterialType;
-};
 
 
 class TESWorldSpace;

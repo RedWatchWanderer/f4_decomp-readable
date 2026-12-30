@@ -8,6 +8,7 @@
 #include "shared/BSShader.h"
 #include "types/BSRenderPass.h"
 #include "types/BSDistantTreeShader.h"
+#include "types/BSShaderProperty.h"
 
 // @f4 0x142889380
 namespace ns_BSDistantTreeShader_ctor {
@@ -75,7 +76,6 @@ void BSDistantTreeShader_RestoreTechnique(void)
 
 // @f4 0x1428899a0
 namespace ns_BSDistantTreeShader_SetupGeometry {
-class BSShaderProperty;
 
 // src: reasoned (NiAVObject world transform at 0x70: rotation rows, then translate with scale in w)
 class BSGeometry {

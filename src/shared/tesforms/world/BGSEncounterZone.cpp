@@ -1044,9 +1044,6 @@ ConcreteFormFactory<BGSEncounterZone, 106>::ConcreteFormFactory(const char* name
 
 // @f4 0x140373680
 namespace ns_TESForm_DefaultFormIDResolver_BGSLocation_operator_call {
-// src: RTTI
-class BGSLocation : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);

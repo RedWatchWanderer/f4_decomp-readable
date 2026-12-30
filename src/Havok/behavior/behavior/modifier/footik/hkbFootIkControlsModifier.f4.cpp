@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141ed7690
 #pragma push_macro("HK_FORCE_INLINE")
@@ -493,9 +494,6 @@ public:
 };
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 // src: Havok (hkbEventProperty)
 class hkbEventProperty

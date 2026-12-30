@@ -3,6 +3,9 @@
 #include <intrin.h>
 #include "shared/DispatchObject.h"
 #include "fields/NiPSysEmitter.h"
+#include "NiObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c70d90
 namespace ns_NiPSysEmitterLifeSpanCtlr_CreateClone {
@@ -20,8 +23,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysEmitterLifeSpanCtlr_vftable;  // NiPSysEmitterLifeSpanCtlr vtable
 
-struct NiObject;
-struct NiCloningProcess;
 
 struct ContextSave_NiPSysEmitterLifeSpanCtlr_CreateClone
 {
@@ -295,7 +296,6 @@ void* NiPSysEmitterLifeSpanCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c71110
 namespace ns_NiPSysEmitterLifeSpanCtlr_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysEmitterLifeSpanCtlr_ms_RTTI;
 
 class NiPSysEmitterLifeSpanCtlr {

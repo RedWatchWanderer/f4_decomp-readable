@@ -22,6 +22,10 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BSTriShape.h"
 #include "types/BSInputDeviceManager.h"
+#include "types/ThumbstickEvent.h"
+#include "types/DeviceConnectEvent.h"
+#include "types/KinectEvent.h"
+#include "types/PipboyRadioController.h"
 
 // @f4 0x140c20210
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -29,9 +33,6 @@ namespace ns_PipboyManager_HandleEvent_MouseMoveEvent {
 #define NIPOINT2_SPECIAL_MEMBERS
 
 class MouseMoveEvent;
-class ThumbstickEvent;
-class DeviceConnectEvent;
-class KinectEvent;
 
 // src: RTTI and reasoned event layout.
 class InputEvent
@@ -105,11 +106,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 0x140c20210 for the controller and handle member types.
-class PipboyRadioController
-{
-    float stationFrequency;
-};
 
 namespace InventoryInterface
 {

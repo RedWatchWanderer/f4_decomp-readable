@@ -35,6 +35,9 @@
 #include "types/BSAnimationGraphManager.h"
 #include "types/BSAnimationGraphChannel.h"
 #include "types/ActiveEffect.h"
+#include "types/EquippedItemData.h"
+#include "types/MovementMessageUpdateRequestImmediate.h"
+#include "types/ActorMover.h"
 
 // @f4 0x140d77690
 namespace ns_Actor_SetPosition {
@@ -195,14 +198,12 @@ namespace ns_Actor_AttachWeapon {
 // types; untouched ranges are gaps named by their offset)
 
 class Actor;
-class EquippedItemData;
 class EquippedWeaponData;
 class TESObjectWEAP;
 struct BSTransformDeltaEvent;
 struct bhkCharacterMoveFinishEvent;
 struct bhkNonSupportContactEvent;
 struct bhkCharacterStateChangeEvent;
-struct MovementMessageUpdateRequestImmediate;
 struct ActorCPMEvent;
 struct BSActiveGraphIfInactiveEvent;
 
@@ -343,10 +344,6 @@ public:
     uint8_t unknown2d0[0x30];
 };
 
-// src: PDB 1.10.155 (base class EquippedItemData; the size, 0x10)
-class EquippedItemData : public NiRefObject
-{
-};
 
 // src: PDB 1.10.155 (class EquippedWeaponData: base and GenerateFireLocationData with its parameters; the size, 0xa8)
 class EquippedWeaponData : public EquippedItemData
@@ -630,7 +627,6 @@ namespace ns_Actor_ChangeProcessLevel_bool {
 
 // src: PDB 1.10.155 (field layouts, virtual slots and enumerators)
 class Actor;
-class ActorMover;
 class TESObjectREFR;
 class TESObjectCELL;
 class TESPackage;

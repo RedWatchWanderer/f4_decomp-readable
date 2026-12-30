@@ -50,6 +50,12 @@
 #include "types/SimpleAnimationGraphManagerHolder.h"
 #include "types/BGSAction.h"
 #include "types/NiRTTI.h"
+#include "AIProcess.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BSAudioManager.h"
+#include "types/ImageSpaceModifierInstanceForm.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140c52310
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -585,14 +591,6 @@ public:
     void SetDualCasting(bool dualCasting);                 // sets whether the actor dual casts
 };
 
-// src: RTTI (MagicCaster)
-class MagicCaster
-{
-public:
-    virtual ~MagicCaster();
-
-    unsigned char unknown008[0x40];
-};
 
 // src: RTTI (ActorMagicCaster; SimpleAnimationGraphManagerHolder at +0x48, BSTEventSink at +0x60)
 class ActorMagicCaster : public MagicCaster
@@ -1629,7 +1627,6 @@ struct ActorBase
     unsigned char reserved[0x58 - 0x08];
 };
 
-class AIProcess;
 struct Actor : ActorBase, ActorValueOwner
 {
     unsigned char reserved60[0x300 - 0x60];
@@ -1663,7 +1660,6 @@ struct EffectSetting
 };
 
 // src: PC_PDB_2019 0x140c53a50
-class WeaponEnchantmentController;
 struct ActorMagicCaster
 {
     unsigned char reserved00[0xB8];
@@ -2435,18 +2431,7 @@ class BGSArtObject : public TESForm
 {
 };
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
-// src: PC_PDB_2019
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 // src: PC_PDB_2019
 class BGSLoadGameSubBuffer
@@ -2466,12 +2451,6 @@ public:
 };
 
 
-// src: PC_PDB_2019
-class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
-{
-public:
-    uint8_t pad08[0x18 - 0x08];
-};
 
 // src: PC_PDB_2019 (BSTEventSink<BSAnimationGraphEvent>)
 class AnimationGraphEventSink
@@ -2520,10 +2499,6 @@ public:
 
 // src: PC_PDB_2019
 class BGSArtObjectCloneTask;
-class Actor;
-class NiNode;
-class BSLight;
-class WeaponEnchantmentController;
 class ActorMagicCaster : public MagicCaster, public SimpleAnimationGraphManagerHolder, public AnimationGraphEventSink
 {
 public:
@@ -3482,29 +3457,11 @@ void ActorMagicCaster::ModifyInitialAnimationStateImpl()
 namespace ns_ActorMagicCaster_ProcessEvent {
 typedef uint64_t vfunc_t(...);
 
-class BSAudioManager;
-class BSSoundHandle;
-class ImageSpaceModifierInstanceForm;
 namespace BSISoundDescriptor {
 struct ExtraResolutionData;
 }
 namespace BGSAnimSoundStateManager { BSFixedString const & QStopTag(); }
 uint32_t ActorMagicCaster_ProcessEvent(uint8_t *self,uint8_t *a1, uint8_t *a2);
-class BSAudioManager {
-public:
-    void GetSoundHandleByName(BSSoundHandle &, char const *, float, unsigned int, BSISoundDescriptor::ExtraResolutionData *);
-    float GetListenerDistance(NiPoint3 const &) const;
-};
-class BSSoundHandle {
-public:
-    bool Play();
-    void SetObjectToFollow(NiAVObject *);
-};
-class ImageSpaceModifierInstanceForm {
-public:
-    static ImageSpaceModifierInstanceForm * Trigger(BSFixedString const &);
-    static void Stop(BSFixedString const &);
-};
 
 extern int64_t FixedStrings_strImod;
 extern int64_t FixedStrings_strRimod;
@@ -3863,8 +3820,6 @@ class TESFile;
 
 enum DEFAULT_OBJECT : int; // src: PC_PDB_2019
 
-// src: modding community action form hierarchy
-class BGSKeyword : public TESForm {};
 
 
 // src: modding community default object manager layout
@@ -5289,12 +5244,6 @@ bool ActorMagicCaster::IsFlagSet(unsigned int auiFlag) const
 
 // @f4 0x140c56440
 namespace ns_BSTempEffect_IsKindOf_ActorMagicCaster {
-class NiRTTI
-{
-public:
-    const char* m_pcName;         // 0x0
-    const NiRTTI* m_pkBaseRTTI;   // 0x8
-};
 
 class BSTempEffect
 {
@@ -5534,45 +5483,7 @@ namespace
 
 // @f4 0x140c56920
 namespace ns_BSAttachTechniques_AttachTechniqueInput_SetRoot {
-class NiNode
-{
-public:
-    virtual ~NiNode();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        const long lcount = _InterlockedDecrement(&m_uiRefCount);
-        if (lcount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;   // 0x8
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* ptmp = m_pObject;
-        if (ptmp != apObject) {
-            if (apObject) {
-                apObject->IncRefCount();
-            }
-            m_pObject = apObject;
-            if (ptmp) {
-                ptmp->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;   // 0x0
-};
 
 namespace BSAttachTechniques {
 struct AttachTechniqueInput

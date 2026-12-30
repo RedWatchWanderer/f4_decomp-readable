@@ -5,6 +5,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "havok_base.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141ed3d80
 #pragma push_macro("HK_FORCE_INLINE")
@@ -316,9 +317,6 @@ public:
     hkUint8 m_value;
 };
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 class hkbEventBase
 {

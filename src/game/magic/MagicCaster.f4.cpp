@@ -34,6 +34,7 @@
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "types/NiNode.h"
 #include "types/ProjectileLaunchData.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x140c650e0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -562,12 +563,6 @@ public:
     hknpThreadSafetyCheck* pCheck;
 };
 
-// src: PDB 1.10.155 (class hknpWorld: the modifier holder and the thread safety check at their offsets, queryAabb)
-struct hknpModifierManager
-{
-    uint8_t unknown000[0x5e8];
-    const hknpCollisionFilter* m_collisionFilter;  // 5e8
-};
 class hknpWorld
 {
 public:

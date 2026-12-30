@@ -5,6 +5,7 @@
 #include "TESObjectREFR.h"
 #include "types/BGSDialogueBranch.h"
 #include "types/BGSKeyword.h"
+#include "types/BGSStoryTeller.h"
 
 class NiAVObject;
 class TESBoundObject : public TESForm {};
@@ -83,7 +84,6 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 }
 
 class BGSScene;
-class BGSStoryTeller;
 class CombatController;
 class MenuTopicManager;
 class MovementControllerNPC;

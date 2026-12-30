@@ -7,6 +7,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "NiAVObject.h"
+#include "types/VATS.h"
 
 // @f4 0x141256e10
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -108,10 +109,6 @@ public:
     float m_fZ;   // 0xc
 };
 
-class VATS {
-public:
-    void GetTargetPos(NiPoint3& arPosition) const;
-};
 
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;   // VATS singleton
 

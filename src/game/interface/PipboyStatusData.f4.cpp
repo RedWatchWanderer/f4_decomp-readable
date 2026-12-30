@@ -5,6 +5,9 @@
 #include "shared/PipboyDataGroup.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "types/UserEventEnabledEvent.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140c44370
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -50,11 +53,9 @@ void PipboyObject_AddMember(PipboyObject* object, const BSFixedString& name, voi
 
 struct PlayerLifeStateChanged { struct Event; };
 struct PlayerInDialogueChanged { struct Event; };
-class MenuOpenCloseEvent;
 struct BGSInventoryListEvent { struct Event; };
 struct LoadingStatusChanged { struct Event; };
 struct VATSEvents { struct ModeChange; };
-class UserEventEnabledEvent;
 
 extern BSFixedString PipboyStatusData_IsDataUnavailableKeySC, PipboyStatusData_IsPlayerDeadKeySC, PipboyStatusData_IsPlayerInDialogueKeySC, PipboyStatusData_IsMenuOpenKeySC, PipboyStatusData_IsPipboyNotEquippedKeySC, PipboyStatusData_IsLoadingKeySC,
     PipboyStatusData_IsInAnimationKeySC, PipboyStatusData_IsInVatsKeySC, PipboyStatusData_IsInVatsPlaybackKeySC, PipboyStatusData_IsInAutoVanityKeySC, PipboyStatusData_IsPlayerMovementLockedSC, PipboyStatusData_IsPlayerPipboyLockedSC, PipboyStatusData_PipboyEffectColorKeySC;
@@ -139,10 +140,6 @@ PipboyStatusData::PipboyStatusData(PipboyDataGroupArg_PipboyDataGroup_ctor* mana
 // @f4 0x140c468c0
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "types/BSNavmeshInfo.h"
 #include "types/BSNavmeshTriHandle.h"
+#include "types/BSNavmesh.h"
 
 // @f4 0x1425552f0
 namespace ns_BSNavmeshVertHandle_ctor {
@@ -121,7 +122,6 @@ void BSNavmeshEdgeHandle::Print(char* apBuffer, unsigned int aiSize)
 namespace ns_BSNavmeshTriLocation_ctor {
 extern "C" void* BSNavmesh_QNavmeshInfo(void* self);
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     void* pNavMesh;
     uint16_t usTriangle;
@@ -132,7 +132,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t Location_z;
 };
 
-class BSNavmeshInfo;
 struct BSNavmeshTriLocation {
     void* pNavMeshInfo;
     uint16_t usTriangle;

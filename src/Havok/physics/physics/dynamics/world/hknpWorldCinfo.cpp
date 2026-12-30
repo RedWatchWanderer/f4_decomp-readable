@@ -14,6 +14,7 @@
 #include "types/hknpMotionPropertiesLibrary.h"
 #include "types/hknpBroadPhaseConfig.h"
 #include "types/hknpShapeTagCodec.h"
+#include "types/hknpConstraint.h"
 
 // @f4 0x1416a3c70
 #pragma push_macro("HK_FORCE_INLINE")
@@ -57,18 +58,9 @@ namespace hkString {
 }
 
 
-class hknpConstraint;
-class hknpMaterialLibrary : public hkReferencedObject {
-};
-class hknpMotionPropertiesLibrary : public hkReferencedObject {
-};
 class hknpBodyQualityLibrary : public hkReferencedObject {
 };
-class hknpBroadPhaseConfig : public hkReferencedObject {
-};
 class hknpCollisionFilter : public hkReferencedObject {
-};
-class hknpShapeTagCodec : public hkReferencedObject {
 };
 // The contact solvers.  src: PC_PDB_2019 (struct name)
 struct hknpContactSolverType {

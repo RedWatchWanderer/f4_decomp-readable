@@ -35,26 +35,7 @@ struct Position_1400fa0a0
     float y;
 };
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
-struct TESObjectCELL
-{
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t strFullName;
-    uint64_t GrassCreateLock;
-    uint64_t GrassTaskLock;
-    uint32_t unk40;
-    uint8_t cCellState;
-};
 
 extern "C" {
 TESObjectCELL* TES_GetGridCellCell(void* context, int gridX, int gridY, void* tag);
@@ -227,15 +208,7 @@ float QuerySecondaryValueOrDefault(ValueProviderOwner* owner)
 
 // @f4 0x1400fa880
 namespace ns_TES_GetMaterialType {
-struct TESObjectCELL
-{
-    uint64_t unk00;
-};
 
-struct GridCellArray
-{
-    uint64_t unk00;
-};
 
 struct GridCell
 {

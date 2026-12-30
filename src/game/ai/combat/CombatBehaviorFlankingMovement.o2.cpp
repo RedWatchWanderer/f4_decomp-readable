@@ -386,11 +386,6 @@ struct HandleValueOwner {
     float value;   // 58
 };
 
-// src: reasoned layout from this function: the fourth argument (a 16-bit index at +8, 0xFFFF for none)
-struct BSFastNavmeshEdgeHandle {
-    uint8_t unk00[8];
-    uint16_t usTriangle;   // 08
-};
 
 float CombatPathingSearchPolicyFlank_CalculateCost(HandleValueOwner* owner, void* a, void* b, BSFastNavmeshEdgeHandle* key);   // the value for a real index
 
@@ -411,11 +406,6 @@ struct HandleValueOwner {
     float value;   // 58
 };
 
-// src: reasoned layout from this function: the fourth argument (a 16-bit index at +8, 0xFFFF for none)
-struct BSFastNavmeshEdgeHandle {
-    uint8_t unk00[8];
-    uint16_t usTriangle;   // 08
-};
 
 float CombatPathingSearchPolicyFlank_CalculateCost(HandleValueOwner* owner, void* a, void* b, BSFastNavmeshEdgeHandle* key);   // the value for a real index
 
@@ -6552,7 +6542,6 @@ namespace ns_CombatPathingGoalPolicyFlank_IsGoal {
 extern "C" bool CombatPathingGoalPolicyFindTargetLocation_IsGoal(void* self);
 
 class CombatNavmeshSearch;
-class CombatTargetLocationSearch;
 class CombatFlankingSearchData;
 struct CombatPathingGoalPolicyFlank {
     void* pSearch;
@@ -7180,9 +7169,6 @@ class CombatPathingRequest;
 
 
 
-// Goal policy: the standard goal.  src: PC_PDB_2019 CombatPathingGoalPolicyStandard
-class CombatPathingGoalPolicyStandard : public CombatPathingGoalPolicyLocation {
-};
 
 
 // src: PC_PDB_2019 CombatPathingGoalPolicyFlank
@@ -10728,15 +10714,7 @@ void CombatPathingRequestGeneric<CombatPathingGoalPolicyFlank, CombatPathingSear
 namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFlankDistant {
 struct Object;
 
-struct CombatPathingGoalPolicyFlankDistant
-{
-	char data[0x28];
-};
 
-struct CombatPathingSearchPolicyStandard
-{
-	char data[0x8];
-};
 
 struct Object
 {

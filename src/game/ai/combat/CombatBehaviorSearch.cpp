@@ -117,6 +117,13 @@
 #include "types/CombatPathingGoalPolicyDistract.h"
 #include "types/CombatPathingGoalPolicyFindTargetLocation.h"
 #include "types/CombatPathingGoalPolicyFlank.h"
+#include "BSPathingLocation.h"
+#include "shared/OwnedObject.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSWorldLocation.h"
+#include "AITimeStamp.h"
+#include "types/CombatSearchLocation.h"
+#include "types/BGSSaveFormBuffer.h"
 
 // @f4 0x141195f20
 namespace ns_CombatBehaviorSearch_lambda_3763db3e_ctor {
@@ -250,7 +257,6 @@ uint64_t CombatBehaviorContextSearch_SaveGame(uint64_t self, uint64_t apSaveGame
 
 // @f4 0x141196310
 namespace ns_CombatBehaviorContextSearch_LoadGame {
-class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -284,27 +290,9 @@ public:
 	T* m_object;
 };
 
-// Two floats read from a source by AITimer_LoadGame (which then adjusts the first when it is out of range).
-struct AITimer
-{
-	float fStartTime;   // 0
-	float fTargetTime;  // 4
-};
 
 // The member at +8, read from a source by BGSWorldLocation_LoadGame (its contents are not used here).
-class TESForm;
-struct BGSWorldLocation
-{
-	void* unk00;  // 00
-	void* unk08;  // 08
-	TESForm* pSpace;  // 10
-};
 
-// The four-byte member at +0x28, read from a source by AITimeStamp_LoadGame (its contents are not used here).
-struct AITimeStamp
-{
-	unsigned int fTimeStamp;  // 00
-};
 
 struct CombatBehaviorContextSearch;
 
@@ -367,7 +355,6 @@ void CombatBehaviorSearch_SaveGame(void* apArg1, void* apArg2)
 
 // @f4 0x141196d50
 namespace ns_CombatBehaviorSearch_LoadGame {
-class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -401,10 +388,6 @@ public:
 	T* m_object;
 };
 
-struct AITimer
-{
-	void* m_data;  // 00
-};
 
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* a_source);
 void AITimer_LoadGame(AITimer* a_member, void* a_source);
@@ -521,15 +504,7 @@ namespace ns_CombatBehaviorSearchLocation_SaveGame {
 struct CombatBehaviorSearchLocation;
 struct Localm18;
 
-struct CombatSearchLocation
-{
-	char data[0x30];
-};
 
-struct BSPathingLocation
-{
-	char data[0x8];
-};
 
 struct CombatBehaviorSearchLocation
 {
@@ -659,7 +634,6 @@ void CombatBehaviorSearchCenter::LoadGame(BGSLoadFormBuffer* source)
 
 // @f4 0x1411990b0
 namespace ns_CombatBehaviorSearchInvestigateDoor_SaveGame {
-class BGSSaveFormBuffer;
 extern "C" void CombatObjectT_Save_CombatObject(void* self, void* arg);
 extern "C" void AITimer_SaveGame(void* self, void* arg);
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* out, void* in);
@@ -698,7 +672,6 @@ extern "C" void CombatBehaviorSearchInvestigateDoor_SaveGame(CombatBehaviorSearc
 
 // @f4 0x141199140
 namespace ns_CombatBehaviorSearchInvestigateDoor_LoadGame {
-class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -732,12 +705,6 @@ public:
 	T* m_object;
 };
 
-// Two floats read from a source by AITimer_LoadGame (which then adjusts the first when it is out of range).
-struct AITimer
-{
-	float fStartTime;   // 0
-	float fTargetTime;  // 4
-};
 
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* a_source);
 void AITimer_LoadGame(AITimer* a_pair, void* a_source);
@@ -2251,11 +2218,6 @@ uint64_t CombatPathingGoalPolicySearchWander_LoadGame(uint64_t self, uint64_t ap
 
 // @f4 0x14119bf80
 namespace ns_CombatPathingGoalPolicyInvestigateLocation_SaveGame {
-struct CombatPathingGoalPolicyInvestigateLocation
-{
-    uint8_t unknown000[0x38];
-    float fLOSDistance;
-};
 
 struct BGSSaveGameBuffer
 {
@@ -3864,29 +3826,13 @@ struct CombatPath
 	MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyInvestigateLocation* vtbl;
 };
 
-struct CombatGroup
-{
-	uint8_t pad00[0x30];
-	uint32_t MemberArray_iSize; // 0x30
-};
 
-struct CombatController
-{
-	uint8_t pad00[0x40];
-	CombatGroup* pCombatGroup; // 0x40
-};
 
-struct Actor
-{
-	uint8_t pad00[0x328];
-	CombatController* pCombatController; // 0x328
-};
 
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyInvestigateLocation flags);
 bool CombatPathUtilities_CheckUseSharedPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyInvestigateLocation flags);
 bool TESObjectREFR_IsCellAttached(Actor* source);
 struct CombatPathGeneric;
-struct CombatPathDestinationLocation;
 CombatPathGeneric* CombatPath_InvestigateLocation_ctor(CombatPathGeneric* memory, void* source, void* target, const CombatPathDestinationLocation* destination, void* flags);
 CombatPath* CombatPathT_ctor_CombatBehaviorSearch_9(void* memory, Actor* source, void* target, void* extra, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyInvestigateLocation flags);
 CombatPath* CombatPathT_ctor_CombatBehaviorSearch_5(void* memory, Actor* source, void* target, void* extra, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyInvestigateLocation flags);
@@ -3962,23 +3908,8 @@ struct CombatPath
 	MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch* vtbl;
 };
 
-struct CombatGroup
-{
-	uint8_t pad00[0x30];
-	uint32_t MemberArray_iSize; // 0x30
-};
 
-struct CombatController
-{
-	uint8_t pad00[0x40];
-	CombatGroup* pCombatGroup; // 0x40
-};
 
-struct Actor
-{
-	uint8_t pad00[0x328];
-	CombatController* pCombatController; // 0x328
-};
 
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch flags);
 bool CombatPathUtilities_CheckUseSharedPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch flags);
@@ -4064,23 +3995,8 @@ struct CombatPath
 	MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander* vtbl;
 };
 
-struct CombatGroup
-{
-	uint8_t pad00[0x30];
-	uint32_t MemberArray_iSize; // 0x30
-};
 
-struct CombatController
-{
-	uint8_t pad00[0x40];
-	CombatGroup* pCombatGroup; // 0x40
-};
 
-struct Actor
-{
-	uint8_t pad00[0x328];
-	CombatController* pCombatController; // 0x328
-};
 
 template <unsigned int DestOffset>
 struct Path_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander
@@ -4407,10 +4323,6 @@ struct CombatPathingGoalPolicyInvestigateLocation
     float fLOSDistance;                      // 0x38
 };
 
-struct CombatPathingSearchPolicyStandard
-{
-    uint64_t a, b, c;
-};
 
 struct Copy
 {
@@ -4863,8 +4775,6 @@ struct CombatPathingSearchPolicyStandard {
     CombatPathingSearchPolicyStandard(const CombatPathingSearchPolicyStandard& o) : u00(o.u00), u08(o.u08), flags(o.flags) {}
 };
 
-struct CombatPathDestinationNone {
-};
 
 struct BSPathingLOSGridMap { uint64_t d[16]; long rc; };
 struct BSPathingLOSMap { uint64_t d[14]; long rc; };
@@ -10578,17 +10488,7 @@ struct CombatPathingRequest {
     long uiRefCount;          // +0x08
 };
 
-// A reference-counted object whose counter sits deep in the structure.
-struct BSPathingLOSGridMap {
-    uint64_t header[16];    // +0x00 .. +0x7F
-    long iRefCount;          // +0x80
-};
 
-// A reference-counted object with a shorter header before its counter.
-struct BSPathingLOSMap {
-    uint64_t header[14];    // +0x00 .. +0x6F
-    long iRefCount;          // +0x70
-};
 
 // The record this routine copies.  The three owned pointers each carry a
 // separate reference that has to be retained by the destination.
@@ -13095,9 +12995,6 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 }
 
-struct BSPathingLocation {
-    uint64_t unk00;
-};
 
 struct CombatBehaviorSearchLocation {
     uint64_t spPath;
@@ -15021,11 +14918,6 @@ public:
 	T* m_object;
 };
 
-// The member at +0x60, torn down by BSPathingLocation_dtor (its contents are not used here).
-struct BSPathingLocation
-{
-	void* unk00;  // 00
-};
 void BSPathingLocation_dtor(BSPathingLocation* a_member);
 
 // An object with five reference-counted pointers at +0..+0x20 and a member at +0x60 with its own teardown.
@@ -15101,7 +14993,6 @@ void CombatBehaviorSearchTakeCover::CombatBehaviorSearchTakeCover_dtor()
 
 // @f4 0x1411a51a0
 namespace ns_CombatPathingGoalPolicySearch_dtor {
-struct OwnedObject;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -15133,24 +15024,6 @@ struct BSPathingLOSGridMap
     long iRefCount;
 };
 
-struct BSPathingLOSMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t NavMeshToOffsetMap_pTerminator;
-    uint64_t unk20;
-    uint64_t NavMeshToOffsetMap_pTable;
-    uint64_t pTriangleScores;
-    uint64_t NavMeshes_pBuffer;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    long iRefCount;
-};
 
 struct CombatPathingGoalPolicySearch
 {
@@ -15205,8 +15078,6 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool a);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-class BSPathingLOSGridMap;
-class BSPathingLOSMap;
 struct CombatPathingGoalPolicySearchWander {
     uint8_t unk00[0x10];
     BSPathingLOSGridMap* spLOSGridMap;

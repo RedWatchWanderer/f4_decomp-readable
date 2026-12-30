@@ -7,6 +7,7 @@
 #include "shared/ManagedObject.h"
 #include "TESObjectREFR.h"
 #include "NiPoint3A.h"
+#include "BSFixedString.h"
 
 // @f4 0x140285a90
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -149,11 +150,6 @@ void MovementTweenerAnimationUtils_GetAnimationMovementData_uint(unsigned __int6
 // @f4 0x140286020
 namespace ns_GetSplitAnimationTweenerData {
 struct UnkValueReader;
-// A value name: one pointer-sized handle.
-struct BSFixedString
-{
-    const char* pData;                  // 00
-};
 struct UnkScaledValue;
 
 // The object whose embedded key names the scale value.

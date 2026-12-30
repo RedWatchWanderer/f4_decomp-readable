@@ -15,6 +15,7 @@
 #include <math.h>
 #include "shared/NiColorA.h"
 #include "BSFixedString.h"
+#include "types/NiString.h"
 
 // @f4 0x142972320
 namespace ns_NiString_ctor_uint64 {
@@ -494,15 +495,6 @@ bool NiString::Contains(const char* text) const
 }   // namespace ns_NiString_Contains
 
 // @f4 0x142972aa0
-namespace ns_NiString_ContainsNoCase {
-// src: PC_PDB_2019 0x142972aa0
-class NiString
-{
-public:
-    unsigned int Length() const;
-    bool ContainsNoCase(const char* pcStr) const;
-    char* m_kHandle;
-};
 
 bool NiString::ContainsNoCase(const char* pcStr) const
 {
@@ -519,7 +511,6 @@ bool NiString::ContainsNoCase(const char* pcStr) const
     }
     return false;
 }
-}   // namespace ns_NiString_ContainsNoCase
 
 // @f4 0x142972b70
 namespace ns_NiString_FindReverse {

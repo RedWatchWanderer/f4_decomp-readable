@@ -18,6 +18,7 @@
 #include "types/BGSAIOperationsMeter.h"
 #include "types/TESObjectCELL.h"
 #include "NiPoint3A.h"
+#include "types/PatrolActorPackageData.h"
 
 // @f4 0x1406ecdc0
 namespace ns_BGSProcedurePatrol_StartTravelToRef {
@@ -1313,7 +1314,6 @@ const uint32_t* PatrolActorPackageData_GetCurrentReference(void* patrolData, uin
 
 extern const float BSPathingRequest_fDefaultActorRadiusC;
 
-class PatrolActorPackageData;
 struct BGSProcedurePatrolExecState
 {
     char pad00[8];

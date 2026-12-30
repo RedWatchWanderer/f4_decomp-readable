@@ -235,7 +235,6 @@ const hkTrackerTypeTreeNode* hkTrackerTypeTreeCache::newNamedNode(hkTrackerTypeT
 }   // namespace ns_hkTrackerTypeTreeCache_newNamedNode_char
 
 // @f4 0x141abc8a0
-namespace ns_hkTrackerTypeTreeCache_getNamedNode {
 struct hkTrackerTypeTreeCache;
 
 struct hkTrackerTypeTreeCache
@@ -251,7 +250,6 @@ void hkTrackerTypeTreeCache::getNamedNode(void* apArg2)
 {
     hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&m140, apArg2, 0);
 }
-}   // namespace ns_hkTrackerTypeTreeCache_getNamedNode
 
 // @f4 0x141abc8c0
 namespace ns_hkTrackerTypeTreeCache_newText {

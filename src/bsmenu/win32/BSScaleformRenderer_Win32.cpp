@@ -14,6 +14,7 @@
 #include "BSTEventSource.h"
 #include "shared/ObjectSlot.h"
 #include "types/ID3D11View.h"
+#include "types/SFRendererInitializedEvent.h"
 
 // @f4 0x14204d5b0
 namespace ns_BSScaleformRenderer_dtor {
@@ -110,7 +111,6 @@ namespace BSGraphics {
 extern char* BSGraphics_pDefaultContext;
 
 class RenderTarget {};
-class SFRendererInitializedEvent {};
 
 class ScaleformHAL {
 public:
@@ -406,11 +406,6 @@ class MemoryHeap;
 extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" const void* const Scaleform_Render_D3D1x_RenderTargetData_vftable[];
 
-struct ID3D11View {
-    virtual long QueryInterface(const void* iid, void** object);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-};
 
 namespace Scaleform {
 class MemoryHeap {

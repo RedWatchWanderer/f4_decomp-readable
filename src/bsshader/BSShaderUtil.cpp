@@ -44,6 +44,8 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/NiNode.h"
 #include "types/BSShaderUtil.h"
+#include "types/BSMultiBound.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x14281a880
 namespace ns_BSShaderUtil_SetMaterialAlpha {
@@ -157,13 +159,6 @@ void BSShaderUtil::SetShadowFlags(NiAVObject* apObject)
 namespace ns_BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders_BSMultiBound {
 // The record whose field at +0x18 is passed on.
 class BSMultiBoundShape;
-struct BSMultiBound
-{
-	void* unk00;
-	void* unk08;
-	void* unk10;
-	BSMultiBoundShape* spShape;  // 18
-};
 
 void BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders_BSMultiBoundShape(void* a_first, void* a_second, void* a_value);
 
@@ -181,7 +176,6 @@ class NiRTTI;
 class NiStream;
 class NiTimeController;
 class NiExtraDataContainer;
-class NiCollisionObject;
 
 
 
@@ -690,7 +684,6 @@ void BSShaderUtil_RenderScenePreResolveDepth(PreviewObject* object, BSShaderAccu
 
 // @f4 0x14281cc10
 namespace ns_BSShaderUtil_EnableBloodDecalGeometry {
-class NiAVObject;
 struct Message {
     uint32_t id;
     bool flag;
@@ -5765,7 +5758,6 @@ uint32_t BSBatchRenderer::GetGroupCount(int32_t index)
 }   // namespace ns_BSBatchRenderer_GetGroupCount
 
 // @f4 0x142824b90
-namespace ns_BSCombinedTriShape_GetNiTexture {
 class NiTexture;
 struct BSCombinedTriShape {
     char pad00[0x198];
@@ -5778,7 +5770,6 @@ void* BSCombinedTriShape::GetNiTexture(uint32_t index)
 {
     return entries[index];
 }
-}   // namespace ns_BSCombinedTriShape_GetNiTexture
 
 // @f4 0x142824ba0
 namespace ns_BSShaderAccumulator_GetRenderMode {
@@ -5841,12 +5832,10 @@ void BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialSetup(uint64_t se
 }   // namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialSetup
 
 // @f4 0x142824cc0
-namespace ns_NiCullingProcess_QCustomCullPlanes_BSShaderUtil {
     struct NiCullingProcess { char m_pad[1];
     NiCullingProcess* QCustomCullPlanes();
 };
 NiCullingProcess* NiCullingProcess::QCustomCullPlanes() { return (NiCullingProcess*)(this + 0xac); }
-}   // namespace ns_NiCullingProcess_QCustomCullPlanes_BSShaderUtil
 
 // @f4 0x142824cd0
 namespace ns_BSTObjectArena_QEmpty_BSShaderUtil {
@@ -5866,7 +5855,6 @@ bool NiAVObject::IsHidden()
 }   // namespace ns_BSTObjectArena_QEmpty_BSShaderUtil
 
 // @f4 0x142824ce0
-namespace ns_BSLightingShaderMaterialGlowmap_QGlowTexture {
 class NiTexture;
 struct BSLightingShaderMaterialGlowmap {
     char m_pad_0x0[0xc0];
@@ -5875,10 +5863,8 @@ struct BSLightingShaderMaterialGlowmap {
 };
 
 NiTexture* BSLightingShaderMaterialGlowmap::QGlowTexture() { return spGlowTexture; }
-}   // namespace ns_BSLightingShaderMaterialGlowmap_QGlowTexture
 
 // @f4 0x142824cf0
-namespace ns_BSLightingShaderMaterialBase_QLookupTexture {
 class NiTexture;
 struct BSLightingShaderMaterialBase {
     uint64_t unk00;
@@ -5901,7 +5887,6 @@ struct BSLightingShaderMaterialBase {
 NiTexture* BSLightingShaderMaterialBase::QLookupTexture() {
     return spLookupTexture;
 }
-}   // namespace ns_BSLightingShaderMaterialBase_QLookupTexture
 
 // @f4 0x142824d00
 namespace ns_BSSceneGraph_QMenuSceneGraph {
@@ -6050,8 +6035,6 @@ NiAVObject* FindBloodDecalGeometryVisitor::QResult() {
 }   // namespace ns_FindBloodDecalGeometryVisitor_QResult
 
 // @f4 0x142824d40
-namespace ns_BSDFCompositeShader_QScreenTriShape {
-class BSTriShape;
 struct BSDFCompositeShader {
     char m_pad_0x0[0x120];
     BSTriShape* spScreenTriShape;
@@ -6059,7 +6042,6 @@ struct BSDFCompositeShader {
 };
 
 BSTriShape* BSDFCompositeShader::QScreenTriShape() { return spScreenTriShape; }
-}   // namespace ns_BSDFCompositeShader_QScreenTriShape
 
 // @f4 0x142824d50
 namespace ns_BSShadowLight_QShadowMap {
@@ -6181,8 +6163,6 @@ int BSShadowLight::QShadowMap(uint32_t index) {
 }   // namespace ns_BSShadowLight_QShadowMap
 
 // @f4 0x142824d70
-namespace ns_BSDFLightShader_QSphereShape {
-class BSGeometry;
 struct BSDFLightShader {
     char m_pad_0x0[0x128];
     BSGeometry* spSphereShape;
@@ -6190,7 +6170,6 @@ struct BSDFLightShader {
 };
 
 BSGeometry* BSDFLightShader::QSphereShape() { return spSphereShape; }
-}   // namespace ns_BSDFLightShader_QSphereShape
 
 // @f4 0x142824d80
 namespace ns_BSTObjectArena_RemoveHeadPage_BSShaderUtil {

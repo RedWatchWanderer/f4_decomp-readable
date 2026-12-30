@@ -47,6 +47,7 @@
 #include "types/OBJ_BOOK.h"
 #include "types/ExtraDataList.h"
 #include "types/TESFullName.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140335c80
 namespace ns_TESObjectBOOK_lambda_3917b636_operator_call {
@@ -1451,11 +1452,6 @@ struct TESObjectBOOK
     void*   Data_uTeaches;   // +0x178
 };
 
-// The item being described.  src: reasoned name
-struct TESObjectREFR
-{
-    uint8_t pad000[8];
-};
 
 // The log destination.  src: reasoned name
 struct Log
@@ -3075,11 +3071,6 @@ void BSTEventSinkBooksRead_EventPtrArray::BSTArray_BSTEventSink_BooksRead_Event_
 
 // @f4 0x140338780
 namespace ns_TESObjectBOOK_SetAddsPerk {
-// Per-object channel state; the flags byte comes first.
-struct OBJ_BOOK
-{
-    uint8_t cFlags;
-};
 
 void OBJ_BOOK_SetFlag(OBJ_BOOK* block, int channel, uint64_t value);
 
@@ -3203,12 +3194,6 @@ extern "C" void TESObjectBOOK_SetTeachesSpell(TESObjectBOOK* self, bool flag)
 }   // namespace ns_TESObjectBOOK_SetTeachesSpell
 
 // @f4 0x140338960
-namespace ns_OBJ_BOOK_TurnOffTeachingFlagsExcept {
-struct OBJ_BOOK
-{
-    uint8_t cFlags;
-    void TurnOffTeachingFlagsExcept(int32_t keepMode);
-};
 
 void OBJ_BOOK_SetFlag(OBJ_BOOK* flags, int32_t mode, bool enable);
 
@@ -3220,7 +3205,6 @@ void OBJ_BOOK::TurnOffTeachingFlagsExcept(int32_t keepMode)
             OBJ_BOOK_SetFlag(this, mode, false);
     }
 }
-}   // namespace ns_OBJ_BOOK_TurnOffTeachingFlagsExcept
 
 // @f4 0x1403389b0
 namespace ns_BSTEventSource_BooksRead_Event_UnregisterSink {

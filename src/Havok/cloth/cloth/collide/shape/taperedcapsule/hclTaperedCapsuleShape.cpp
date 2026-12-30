@@ -76,13 +76,6 @@ void hclTaperedCapsuleShape::getClosestPoint(
 
 // @f4 0x141f8f040
 namespace ns_hclTaperedCapsuleShape_BoundingVolume_ctor {
-class hclShape {
-public:
-    uint64_t pad00;
-    uint64_t pad08;
-    uint64_t pad10;
-    uint64_t pad18;
-};
 
 class hclTaperedCapsuleShape : public hclShape {
 public:

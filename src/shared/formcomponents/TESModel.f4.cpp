@@ -8,6 +8,9 @@
 #include "NiPointer.h"
 #include "shared/QueuedFile.h"
 #include "MemoryManager.h"
+#include "types/FORM.h"
+#include "types/TESObjectCELL.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1401600f0
 namespace ns_TESModel_LoadModelChunk {
@@ -410,15 +413,6 @@ void TESModel::QueueTextures(BSAutoQueuedResourceCollection<BSTextureDB::QueuedH
 // @f4 0x140161210
 namespace ns_LoadModelChildDataChunkIntoArrays_Helper_BSScrapArrayAllocator {
 
-// A record header of a plugin file.  src: PC_PDB_2019 (FORM, 24 bytes)
-struct FORM {
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t iFormID;
-    uint32_t iVersionControl;
-    uint32_t formVersion;
-};
 
 // The thread-safe file map of a plugin file: a BSTHashMap<unsigned int, TESFile*>.  src: PC_PDB_2019 (48 bytes)
 struct Unknown_FileMap {
@@ -434,7 +428,6 @@ struct Unknown_FileMap {
 
 // The plugin file being read.  src: PC_PDB_2019 TESFile, f4decomp_symbols.json (TESFile::GetChunkData)
 class BSFile;
-class TESObjectCELL;
 class TESFile {
 public:
     bool GetChunkData(char* apData);
@@ -472,7 +465,6 @@ namespace BSResource {
     };
 }
 
-class ScrapHeap;
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -570,15 +562,6 @@ void LoadModelChildDataChunkIntoArrays_Helper_BSScrapArrayAllocator(Unknown_Arra
 // @f4 0x140161520
 namespace ns_LoadModelChildDataChunkIntoArrays_Helper_BSTArrayHeapAllocator {
 
-// A record header of a plugin file.  src: PC_PDB_2019 (FORM, 24 bytes)
-struct FORM {
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t iFormID;
-    uint32_t iVersionControl;
-    uint32_t formVersion;
-};
 
 // The thread-safe file map of a plugin file: a BSTHashMap<unsigned int, TESFile*>.  src: PC_PDB_2019 (48 bytes)
 struct Unknown_FileMap {
@@ -594,7 +577,6 @@ struct Unknown_FileMap {
 
 // The plugin file being read.  src: PC_PDB_2019 TESFile, f4decomp_symbols.json (TESFile::GetChunkData)
 class BSFile;
-class TESObjectCELL;
 class TESFile {
 public:
     bool GetChunkData(char* apData);

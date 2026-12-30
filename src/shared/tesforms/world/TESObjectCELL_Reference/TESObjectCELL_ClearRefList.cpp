@@ -25,6 +25,7 @@
 #include "shared/HandleManager.h"
 #include "shared/TESDataHandler.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "types/TESFullName.h"
 
 // src: PC_PDB_2019 0x1403df670 (function name); src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 // The kit ships TESObjectCELL's bases but no TESObjectCELL header: a private stand-in is used (flag-only debt;
@@ -33,7 +34,6 @@
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
 // member names are gaps named by their offset)
-class TESFullName;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
@@ -47,19 +47,6 @@ template <class T> class BSTArrayIterator;
 template <int I0, int I1> class BSUntypedPointerHandle;
 template <class T0> class NiPointer;
 
-// src: PDB 1.10.155 (base, virtual slots 7 to 8 (overload groups in descending slot order), the overrides declared, static members, the size, 0x10, gaps named by their offset)
-class TESFullName : public BaseFormComponent
-{
-public:
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-
-    static const unsigned int uiComponentType;
-
-    unsigned char unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class template: the array iterator over NiPointer<TESObjectREFR>)
 template <class T>

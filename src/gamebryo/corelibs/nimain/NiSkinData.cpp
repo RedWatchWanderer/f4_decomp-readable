@@ -20,6 +20,7 @@
 #include "NiObject.h"
 #include <xmmintrin.h>
 #include "NiMatrix3.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141bccb10
 void NiObject_LinkObject();
@@ -903,7 +904,6 @@ void* NiSkinData_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141bcda80
 namespace ns_NiSkinData_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiSkinData_ms_RTTI;
 
 class NiSkinData {

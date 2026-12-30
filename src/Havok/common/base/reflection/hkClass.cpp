@@ -232,7 +232,6 @@ extern "C" void* hkClass_getEnumByName(void* self, void* key)
 // @f4 0x1414ff640
 namespace ns_hkClass_getNumEnums {
 // src: reasoned layout: a chain of nodes linked at +8, each counting at +0x20
-class hkClassEnum;
 struct hkClass {
     void* m_name;            // 00
     hkClass* m_parent;   // 08
@@ -256,10 +255,6 @@ int hkClass::getNumEnums() const
 
 // @f4 0x1414ff670
 namespace ns_hkClass_getDeclaredEnum {
-// src: reasoned; a 40-byte element
-struct hkClassEnum {
-    void* unk[5];
-};
 
 // src: reasoned layout: an element array pointer at +0x18
 struct hkClass {
@@ -301,25 +296,10 @@ extern "C" void* hkClass_getDeclaredEnumByName(void* self, void* key)
 }   // namespace ns_hkClass_getDeclaredEnumByName
 
 // @f4 0x1414ff710
-namespace ns_hkClass_getNumDeclaredEnums {
-struct hkClass
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int m_objectSize;
-    int m_numImplementedInterfaces;
-    int unk18;
-    int unk1c;
-    int m_numDeclaredEnums;
-    int getNumDeclaredEnums() const;
-};
 int hkClass::getNumDeclaredEnums() const
 {
     return m_numDeclaredEnums;
 }
-}   // namespace ns_hkClass_getNumDeclaredEnums
 
 // @f4 0x1414ff720
 namespace ns_hkClass_getMember {
@@ -535,62 +515,24 @@ extern "C" int hkClass_getDeclaredMemberIndexByName(void* self, void* key)
 }
 
 // @f4 0x1414ffa70
-namespace ns_hkClass_getNumDeclaredMembers {
-struct hkClass
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int m_objectSize;
-    int m_numImplementedInterfaces;
-    int unk18;
-    int unk1c;
-    int m_numDeclaredEnums;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int m_numDeclaredMembers;
-    int getNumDeclaredMembers() const;
-};
 int hkClass::getNumDeclaredMembers() const
 {
     return m_numDeclaredMembers;
 }
-}   // namespace ns_hkClass_getNumDeclaredMembers
 
 // @f4 0x1414ffa80
-namespace ns_hkClass_getObjectSize {
-struct hkClass
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int m_objectSize;
-    int getObjectSize() const;
-};
 int hkClass::getObjectSize() const
 {
     return m_objectSize;
 }
-}   // namespace ns_hkClass_getObjectSize
 
 // @f4 0x1414ffa90
-namespace ns_hkClass_setObjectSize {
-struct hkClass
-{
-    uint8_t unk00[0x10];
-    uint32_t m_objectSize; // 0x10
-    void setObjectSize(int value);
-};
 
 // Sets the 32-bit field at offset 0x10.
 void hkClass::setObjectSize(int value)
 {
     m_objectSize = value;
 }
-}   // namespace ns_hkClass_setObjectSize
 
 // @f4 0x1414ffaa0
 namespace ns_hkClass_hasVtable {
@@ -1039,36 +981,10 @@ extern "C" uint32_t hkClass_getSignature(hkClass* self, int flags)
 }   // namespace ns_hkClass_getSignature
 
 // @f4 0x1414fffe0
-namespace ns_hkClass_getDescribedVersion {
-struct hkClass
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int m_objectSize;
-    int m_numImplementedInterfaces;
-    int unk18;
-    int unk1c;
-    int m_numDeclaredEnums;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int m_numDeclaredMembers;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int m_flags;
-    int m_describedVersion;
-    int getDescribedVersion() const;
-};
 int hkClass::getDescribedVersion() const
 {
     return m_describedVersion;
 }
-}   // namespace ns_hkClass_getDescribedVersion
 
 // @f4 0x141500280
 namespace ns_hkClass_getAttribute {

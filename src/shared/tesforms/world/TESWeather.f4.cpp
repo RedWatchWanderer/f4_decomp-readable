@@ -16,6 +16,8 @@
 #include "types/BGSShaderParticleGeometryData.h"
 #include "types/BGSReferenceEffect.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "types/TESImageSpace.h"
+#include "types/FORM.h"
 
 // @f4 0x14048c2f0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -24,7 +26,6 @@ namespace ns_TESWeather_Load {
 
 class TESFile;
 class TESObjectSTAT;
-class TESImageSpace;
 
 extern __declspec(thread) unsigned etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
@@ -83,15 +84,6 @@ enum CHUNK_ID {
 
 enum ENUM_FORM_ID { WEATHER_ID = 0x39 };
 
-struct FORM {
-  unsigned int form;
-  unsigned int length;
-  unsigned int flags;
-  unsigned int iFormID;
-  unsigned int iVersionControl;
-  unsigned short sFormVersion;
-  unsigned short sVCVersion;
-};
 
 class TESFile {
 public:

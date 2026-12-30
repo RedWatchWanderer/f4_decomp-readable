@@ -7,6 +7,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/RefCount.h"
 #include "fields/ActionInput.h"
+#include "types/BGSAction.h"
 
 // @f4 0x14016a880
 namespace ns_ActionInput_dtor {
@@ -29,7 +30,6 @@ struct HandleRef {
 };
 
 // src: RTTI
-class BGSAction;
 class ActionInput {
 public:
     virtual ~ActionInput() throw();

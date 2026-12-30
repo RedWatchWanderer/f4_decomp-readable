@@ -58,8 +58,6 @@ extern "C" void Rumble_ModifyContinuous(unsigned rumbleId, float amount);
 extern "C" void LockpickingMenu_OnLockOpen(void* self);
 
 // src: PDB 1.10.155
-class NiControllerManager;
-class NiControllerSequence;
 struct LockpickingMenu
 {
     char pad0[0x58];
@@ -1007,7 +1005,6 @@ void LockpickingMenu::RotateLockpickModel(float afAngle) {
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
 // @f4 0x14129eae0
-namespace ns_LockpickingMenu_RotateLockInputHelper {
 // src: PC_PDB_2019 0x14129eae0
 // LockpickingMenu::RotateLockInputHelper: while the turn input is held, turns the lock (playing the cylinder sound on
 // the first frame); on release, stops the pick tension sound and the rumble.
@@ -1068,4 +1065,3 @@ void LockpickingMenu::RotateLockInputHelper(float afInputVal)
         bTurningLock = false;
     }
 }
-}   // namespace ns_LockpickingMenu_RotateLockInputHelper

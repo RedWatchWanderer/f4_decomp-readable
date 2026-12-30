@@ -8,6 +8,7 @@
 #include "BSTEventSink.h"
 #include "BSTArray_inst.h"
 #include "types/NiCamera.h"
+#include "types/NiControllerSequence.h"
 
 // @f4 0x14073aee0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -66,12 +67,6 @@ public:
     unsigned short m_usESize;   // 0x132
 };
 
-class NiControllerSequence {
-public:
-    bool Activate(char cPriority, bool bStartOver, float fWeight, float fEaseInTime, NiControllerSequence* pkTimeSyncSeq, bool bTransition);
-    char pad00[0x6c];
-    float m_fOffset;            // 0x6c
-};
 class NiControllerManager {
 public:
     static NiControllerManager* GetNiControllerManager(const NiObjectNET* pObject);

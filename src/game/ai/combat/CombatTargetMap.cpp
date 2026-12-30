@@ -85,6 +85,14 @@
 #include "types/CombatPathingGoalPolicyLocation.h"
 #include "types/CombatPathingGoalPolicyStandard.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
+#include "shared/HandleManager.h"
+#include "types/IMovementParameters.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSPathingSearchAreaRestrictions.h"
+#include "types/BSPathingRestrictions.h"
+#include "types/MeanderSettingsData.h"
+#include "shared/CombatPathingSearchPolicyTunnel.h"
 
 // @f4 0x141091de0
 namespace ns_CombatTargetMap_lambda_3917b636_operator_call {
@@ -727,7 +735,6 @@ public:
   template <class T> void Read(T &value) { LoadDataEndian(&value, sizeof(T), sizeof(T)); }
   void Read(NiPoint3 &value) { LoadDataEndian(&value, sizeof(value), sizeof(float)); }
 };
-class HandleManager;
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
 class BSHandleRefObject {
 public:
@@ -1588,7 +1595,6 @@ uint8_t CombatPathingGoalPolicyFindTargetLocation_GetGoalLocation(uint64_t self,
 
 // @f4 0x141096310
 namespace ns_CombatPathingGoalPolicyFindTargetLocation_SaveGame {
-class CombatTargetLocationSearch;
 struct CombatPathingGoalPolicyFindTargetLocation {
     char m_pad_0[0x28];
     CombatTargetLocationSearch* spTargetLocationSearch;
@@ -2762,7 +2768,6 @@ struct BSTTuple {
     Second second;
 };
 
-class ScrapHeap;
 
 // The block of a BSTArray that lives on a scrap heap.
 class BSScrapArrayAllocator {
@@ -4905,8 +4910,6 @@ SearchResultCreator::AutoRegisterFactory(const uint32_t& id)
 }   // namespace ns_AutoRegisterFactory_ctor_CombatTargetLocationSearchResult
 
 // @f4 0x141099500
-namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindTargetLocation {
-class CombatPathingGoalPolicyFindTargetLocation;
 template <class T0, class T1>
 class CombatPathingRequestGeneric;
 class CombatPathingRequestBuilder;
@@ -4945,7 +4948,6 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 }
 
 template AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>, CombatPathingRequestBuilder>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindTargetLocation
 
 // @f4 0x1410995c0
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindTargetLocation {
@@ -5719,11 +5721,6 @@ template struct CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLoc
 
 // @f4 0x14109a0f0
 namespace ns_CombatTargetArc_ctor {
-struct CombatTargetArc
-{
-	char pad00[0x10];
-	unsigned __int64 pTargetLocation;
-};
 void CombatTargetLocationAngle_ctor(CombatTargetArc* apThis);
 
 CombatTargetArc* CombatTargetArc_ctor(CombatTargetArc* apThis)
@@ -9464,13 +9461,6 @@ unsigned int BSTArray_CombatTargetArc_BSScrapArrayAllocator_Add(Object* apThis, 
 
 // @f4 0x14109c1b0
 namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_Add_CombatTargetMap_2 {
-// CombatTargetArc
-struct CombatTargetArc {
-    uint64_t value0;
-    uint64_t value1;
-    uint64_t value2;
-};
-class ScrapHeap;
 
 // BSTArray<CombatTargetArc, BSScrapArrayAllocator>
 struct CombatTargetArcArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
@@ -11384,10 +11374,6 @@ struct CombatPathRequestData {
     char data[0x1d0];
 };
 
-// the goal policy base subobject.  src: reasoned (named by the type string below)
-struct CombatPathingGoalPolicy {
-    uint32_t unk00;
-};
 
 struct CombatPathRequest : CombatPathRequestData, CombatPathingGoalPolicy {
 };
@@ -12104,12 +12090,6 @@ struct Item24Array {
     BSTArrayBase base;
 };
 
-// A 24-byte item of three words.
-struct CombatTargetArc {
-    uint64_t word0;
-    uint64_t word1;
-    uint64_t pTargetLocation;
-};
 
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* items, uint32_t capacity,
                    uint32_t index, uint32_t itemSize);
@@ -12448,7 +12428,6 @@ public:
 
 
 class BSPathingAvoidNodeArray;
-class IMovementParameters;
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 BSTArray layout
 template <class T>
@@ -12457,41 +12436,9 @@ class Unknown_HeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // A place on the navmesh.  src: PC_PDB_2019 BSPathingLocation
 
-// Where a path starts.  src: PC_PDB_2019 BSPathingStart
-struct BSPathingStart {
-    BSPathingLocation Location;
-    float Tangent;
-};
 
-// Where a path ends.  src: PC_PDB_2019 BSPathingGoal
-struct BSPathingGoal {
-    // Moves the goal; the client data of the old location stays.
-    void SetLocation(const BSPathingLocation& arLocation)
-    {
-        uint8_t uiClientData = Location.uiClientData;
-        Location = arLocation;
-        Location.uiClientData = uiClientData;
-    }
 
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta;
-    float fGoalRadius;
-    float fNormalizedSpeedAtGoal;
-};
 
-// The area a search stays in.  src: PC_PDB_2019 BSPathingSearchAreaRestrictions
-struct BSPathingSearchAreaRestrictions {
-    NiPoint3 Center;
-    float fRadius;
-};
-
-// The restrictions of a search.  src: PC_PDB_2019 BSPathingRestrictions
-struct BSPathingRestrictions {
-    BSPathingAvoidNodeArray* spAvoidNodeArray;
-    BSPathingSearchAreaRestrictions AreaRestrictions;
-};
 
 
 // A BSTSmallArray<unsigned int, 1>.  src: PC_PDB_2019 BSTSmallArray layout
@@ -12510,12 +12457,6 @@ struct MovementActorAvoidanceParameters {
     uint32_t uiFlags;
 };
 
-// How a path meanders.  src: PC_PDB_2019 MeanderSettingsData
-struct MeanderSettingsData {
-    int32_t eType;
-    NiPoint2 AmplitudeRange;
-    NiPoint2 WavelengthRange;
-};
 
 // A request for a path.  src: PC_PDB_2019 BSPathingRequest, f4decomp_symbols.json (CopyTo)
 class BSPathingRequest : public BSIntrusiveRefCounted {
@@ -12537,7 +12478,6 @@ public:
     bool bDisablePathEndIdle;
 };
 
-class BGSLoadGameBuffer;
 class CombatPathingSearchArea;
 
 // A handle to an actor.  src: PC_PDB_2019 BSPointerHandle
@@ -12555,34 +12495,12 @@ public:
 };
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -12606,23 +12524,10 @@ public:
 };
 
 
-class BSNavmesh;
 
 
-// A point on a triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriLocation
-struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
-    NiPoint3 Location;
-};
 
-// Goal policy: a goal location.  src: PC_PDB_2019 CombatPathingGoalPolicyLocation
-class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {
-public:
-    BSFastNavmeshTriLocation Goal;
-};
 
-// Goal policy: the standard goal.  src: PC_PDB_2019 CombatPathingGoalPolicyStandard
-class CombatPathingGoalPolicyStandard : public CombatPathingGoalPolicyLocation {
-};
 
 // src: PC_PDB_2019 (CombatTargetLocationSearch)
 class CombatTargetLocationSearch : public CombatObject {
@@ -14120,9 +14025,6 @@ public:
     return position;
   }
 };
-template <class T> class CombatPathingSearchPolicyTunnel : public T {
-  char tunnel[8];
-};
 template <class Goal, class Policy>
 class CombatNavmeshSearchT : public CombatNavmeshSearch,
                              public Goal,
@@ -14722,11 +14624,6 @@ void CombatPathT_SetupRequest_CombatPath_CombatPathRequestGeneric_CombatPathingG
 
 // @f4 0x1410a2550
 namespace ns_CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFindTargetLocation {
-struct CombatPathingSearchPolicyStandard {
-    uint64_t pSearch;
-    uint64_t pRequest;
-    uint64_t z;
-};
 
 struct Owner {
     uint8_t unk000[0x168];

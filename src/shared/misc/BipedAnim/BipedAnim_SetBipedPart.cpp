@@ -11,6 +11,9 @@
 #include "types/BGSObjectInstanceExtra.h"
 #include "types/ModelReferenceEffect.h"
 #include "types/NiNode.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESObject.h"
+#include "types/WeaponAnimationGraphManagerHolder.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -41,10 +44,6 @@ enum SEX { kMale, kFemale };
 enum BIPED_OBJECT { kSlotCount = 32 };
 enum FormType { kArmor = 0x1d, kLight = 0x22, kArmorAddon = 0x69 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 
 class BGSObjectInstance {
 public:
@@ -92,8 +91,6 @@ public:
     BGSBipedObjectForm bipedForm;
 };
 
-// src: PC_PDB_2019 0x1401be950. Only the prefix through the priority data is used here.
-class TESObject : public TESForm {};
 
 class TESObjectARMA : public TESObject, public TESRaceForm, public BGSBipedObjectForm {
 public:
@@ -133,7 +130,6 @@ extern NiPointer<PlayerCharacter> pPlayer;
 extern "C" bool bSkipRemovePart;
 
 class BGSTextureSet;
-class WeaponAnimationGraphManagerHolder;
 struct BIPOBJECT {
     BGSObjectInstance Parent;
     BGSObjectInstanceExtra* pModExtra;

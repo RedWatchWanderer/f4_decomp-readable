@@ -17,6 +17,7 @@
 #include "shared/NiColor.h"
 #include "types/BSBitFieldHeapAllocator.h"
 #include "types/BSOcclusionPlane.h"
+#include "types/BSOcclusionShape.h"
 
 // @f4 0x14280ebb0
 namespace ns_ShadowSceneNode_dtor {
@@ -333,7 +334,6 @@ struct NiTPointerList {
 
 class NiCamera;
 class NiFrustumPlanes;
-class BSOcclusionShape;
 class BSMultiBoundRoom;
 class BSPortal;
 class BSCompoundFrustum;

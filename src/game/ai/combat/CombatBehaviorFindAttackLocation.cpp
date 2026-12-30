@@ -102,6 +102,11 @@
 #include "types/CombatPathingGoalPolicyDistract.h"
 #include "types/CombatPathingGoalPolicyFindTargetLocation.h"
 #include "types/CombatPathingGoalPolicyFlank.h"
+#include "shared/CombatRange.h"
+#include "Actor.h"
+#include "AITimer.h"
+#include "types/CombatGroup.h"
+#include "types/CombatController.h"
 
 // @f4 0x141107520
 namespace ns_CombatBehaviorFindAttackLocation_lambda_3917b636_operator_call {
@@ -532,10 +537,6 @@ void CombatPathingGoalPolicyFindAttackLocation::Setup(CombatNavmeshSearch *runti
 namespace ns_CombatPathingGoalPolicyFindAttackLocation_SaveGame {
 struct CombatPathingGoalPolicyFindAttackLocation;
 
-struct CombatRange
-{
-	char data[0x8];
-};
 
 struct CombatPathingGoalPolicyFindAttackLocation
 {
@@ -565,16 +566,11 @@ struct LoadSource;
 
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
 
-struct CombatRange
-{
-	void* m_data;  // 00
-};
 
 void CombatRange_LoadGame(CombatRange* a_value, LoadSource* a_source);
 
 // Loads the object pointer at +0x28 from the source, then the values at +0x30 and +0x38.
 class CombatNavmeshSearch;
-class BSNavmesh;
 struct CombatPathingGoalPolicyFindAttackLocation
 {
 	CombatNavmeshSearch*                  pSearch;     // 00
@@ -946,14 +942,9 @@ struct LoadSource;
 
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
 
-struct AITimer;
 
 void AITimer_LoadGame(AITimer* a_record, LoadSource* a_source);
 
-struct AITimer
-{
-	void* m_data;  // 00
-};
 
 // Loads the object pointer at +0 from the source, then the record at +8.
 struct CombatBehaviorFindHoldPositionAttackLocation
@@ -2105,23 +2096,8 @@ struct CombatPath
 	MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindAttackLocation* vtbl;
 };
 
-struct CombatGroup
-{
-	uint8_t pad00[0x30];
-	uint32_t MemberArray_iSize; // 0x30
-};
 
-struct CombatController
-{
-	uint8_t pad00[0x40];
-	CombatGroup* pCombatGroup; // 0x40
-};
 
-struct Actor
-{
-	uint8_t pad00[0x328];
-	CombatController* pCombatController; // 0x328
-};
 
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindAttackLocation flags);
 bool CombatPathUtilities_CheckUseSharedPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindAttackLocation flags);
@@ -6070,7 +6046,6 @@ struct RefCounted2 {
 };
 
 class CombatAimController;
-class Actor;
 struct CombatPathingGoalPolicyFindAttackLocation {
     uint8_t unk00[0x10];
     uint16_t Goal_usTriangle;
@@ -6868,9 +6843,6 @@ struct HandleOwnerBase
 	void* m_unk18;  // 18
 };
 
-struct Actor : HandleOwnerBase, HandleCountedObject
-{
-};
 
 // A counted pointer to such an object.
 struct HandlePointer
@@ -6896,7 +6868,6 @@ struct TailMember
 
 // Teardown: the member at +0x70, then the two handle pointers and the object pointer, last to first.
 class CombatNavmeshSearch;
-class BSNavmesh;
 struct CombatPathingGoalPolicyFindAttackLocation
 {
 	CombatNavmeshSearch*                  pSearch;   // 00
@@ -12767,19 +12738,11 @@ namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFindAttack
 
 struct LoadSource;
 
-struct CombatRange
-{
-	void* m_data;  // 00
-};
 
 void CombatRange_LoadGame(CombatRange* a_record, LoadSource* a_source);
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
 
 class CombatNavmeshSearch;
-struct CombatPathingSearchPolicyStandard
-{
-	CombatNavmeshSearch* pSearch;  // 00
-};
 
 void CombatPathingSearchPolicyStandard_LoadGame(CombatPathingSearchPolicyStandard* a_record, LoadSource* a_source);
 
@@ -13381,16 +13344,8 @@ namespace ns_CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFindAtt
 
 struct LoadSource;
 
-struct CombatRange
-{
-	void* m_data;  // 00
-};
 
 class CombatNavmeshSearch;
-struct CombatPathingSearchPolicyStandard
-{
-	CombatNavmeshSearch* pSearch;  // 00
-};
 
 void CombatRange_LoadGame(CombatRange* a_record, LoadSource* a_source);
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
@@ -14545,20 +14500,12 @@ void CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalP
 namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFindAttackLocation {
 struct Object;
 
-struct CombatRange
-{
-	char data[0x8];
-};
 
 struct Member1a0_Object
 {
 	char data[0x60];
 };
 
-struct CombatPathingSearchPolicyStandard
-{
-	char data[0x8];
-};
 
 struct Object
 {

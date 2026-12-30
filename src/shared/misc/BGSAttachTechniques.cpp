@@ -38,6 +38,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/NiCollisionObject.h"
+#include "types/BGSKeywordForm.h"
 
 // @f4 0x140171220
 namespace ns_BGSAttachTechniques_lambda_3917b636_operator_call {
@@ -1116,11 +1117,6 @@ int32_t Find_NiPointer_NiAVObject_BSTArrayHeapAllocator_NiPointer_NiAVObject(Poi
 namespace ns_BGSKeywordForm_ForEachKeyword {
 extern "C" __declspec(dllimport) int __cdecl strncmp(const char*, const char*, size_t);
 
-struct BGSKeywordForm {
-    uint8_t unk00[0x10];
-    void** pKeywordsA;
-    uint32_t uiNumKeywords;
-};
 
 struct AttachTechniqueKeywordFinder {
     uint8_t unk00[0x100];
@@ -3307,10 +3303,6 @@ extern "C" int32_t BSFixedString_QLength(void* resource);
 // Finds the object for the resource.  src: reasoned name
 extern "C" void* BSUtilities_GetObjectByName(void* owner, void* resource, bool lookup, bool create);
 
-// The resource state carried at 0x40.  src: reasoned name
-struct BSFixedString {
-    uint8_t bytes[0x10];
-};
 
 struct Object;
 
@@ -3326,7 +3318,6 @@ struct Object {
 };
 
 // The owner of the resource.  src: reasoned name
-class NiNode;
 struct RefAttachTechniqueInput {
     uint8_t pad000[0x08];
     NiNode* spRoot;  // 0x08

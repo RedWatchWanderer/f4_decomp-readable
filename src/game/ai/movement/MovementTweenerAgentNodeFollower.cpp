@@ -15,6 +15,10 @@
 #include "BSPointerHandle.h"
 #include "shared/IBSTCreator.h"
 #include "shared/IMovementControllerRegisterInterface.h"
+#include "TESForm.h"
+#include "types/ITweenerNodeFollowerSetup.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140f3edd0
 TwoPointers* MovementTweenerAgentNodeFollower_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -161,16 +165,6 @@ void MovementTweenerAgentNodeFollower_dtor(MovementTweenerAgentNodeFollower* apA
 
 // @f4 0x140f3efd0
 namespace ns_MovementTweenerAgentNodeFollower_Activate {
-struct TESForm
-{
-    void* dispatch;
-    uint64_t SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t recordState[5];
-};
 
 struct ReferenceCount
 {
@@ -958,10 +952,6 @@ class __declspec(novtable) IMovementTweenerAgent {
 public:
     virtual ~IMovementTweenerAgent();
 };
-class __declspec(novtable) ITweenerNodeFollowerSetup {
-public:
-    virtual ~ITweenerNodeFollowerSetup();
-};
 class MovementTweenerAgent;
 void MovementTweenerAgent_ctor(MovementTweenerAgent*) throw();
 class __declspec(novtable) MovementTweenerAgent : public MovementAgent, public IMovementTweenerAgent {
@@ -975,16 +965,10 @@ struct BSReadWriteLock {
 };
 BSReadWriteLock BSReadWriteLock_ctor() throw();
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
-class NiAVObject;
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
     unsigned value;
 public:
     BSUntypedPointerHandle() : value(BSUntypedPointerHandle_21_5_hNull) {}
-};
-template <class T> class NiPointer {
-    T* ptr;
-public:
-    NiPointer() : ptr(0) {}
 };
 class MovementTweenerAgentNodeFollower : public MovementTweenerAgent, public ITweenerNodeFollowerSetup {
     IMovementControllerRegisterInterface* pRegisterInterface;

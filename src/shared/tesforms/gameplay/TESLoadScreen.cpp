@@ -17,6 +17,7 @@
 #include "types/TESConditionItem.h"
 #include "types/BGSTransform.h"
 #include "types/TESModel.h"
+#include "shared/BGSLocalizedString.h"
 
 // @f4 0x1404df740
 namespace ns_TESLoadScreen_lambda_3917b636_operator_call {
@@ -100,10 +101,6 @@ struct TESCondition
 	char data[0x10];
 };
 
-struct BGSLocalizedString
-{
-	char data[0x8];
-};
 
 struct TESLoadScreen
 {
@@ -574,7 +571,6 @@ void *GetSupportedNestedFormComponent(const void *object) {
 }
 
 // @f4 0x1404dffa0
-namespace ns_TESLoadScreen_GetLoadingText {
 struct TESLoadScreen;
 
 struct TESLoadScreen
@@ -590,7 +586,6 @@ void TESLoadScreen::GetLoadingText()
 {
     BGSLocalizedString_QString(&m30);
 }
-}   // namespace ns_TESLoadScreen_GetLoadingText
 
 // @f4 0x1404dffb0
 // Copies the tracked counter into this cell and returns the cell.
@@ -865,10 +860,6 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-struct TESModel
-{
-    void* storage;
-};
 
 void TESModel_dtor(TESModel* state);
 
@@ -905,10 +896,6 @@ struct TESCondition
 	char data[0x10];
 };
 
-struct BGSLocalizedString
-{
-	char data[0x8];
-};
 
 struct TESLoadScreen
 {

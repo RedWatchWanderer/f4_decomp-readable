@@ -50,6 +50,9 @@
 #include "types/BGSLocationRefType.h"
 #include "types/BSFixedStringCS.h"
 #include "types/BGSKeywordForm.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/BipedAnim.h"
+#include "types/CachedValues.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -76,8 +79,6 @@ namespace PerkValueEvents {
 }
 struct ActorCPMEvent;
 class BGSLocation;
-class BSTransformDeltaEvent;
-class BipedAnim;
 struct CastPowerItem;
 class CombatController;
 class MagicItem;
@@ -90,7 +91,6 @@ class BGSEncounterZone;
 class MiddleLowProcessData;
 class MiddleHighProcessData;
 class HighProcessData;
-class CachedValues;
 class ObjectstoAcquire;
 class TESBoundObject;
 class OverrideData;

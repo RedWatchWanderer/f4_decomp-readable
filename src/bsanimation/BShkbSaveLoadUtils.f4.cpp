@@ -1013,7 +1013,6 @@ struct SavedLookAtModifierBoneData {
     uint32_t fCurrentOffsetVert;
 };
 
-class ScrapHeap;
 struct BSScrapArrayAllocator {
     ScrapHeap* owner;
     SavedLookAtModifierBoneData* data;

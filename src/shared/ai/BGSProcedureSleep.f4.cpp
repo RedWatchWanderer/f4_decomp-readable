@@ -17,6 +17,7 @@
 #include "types/BGSVisitProceduresInitActorLocation.h"
 #include "types/TESPackage.h"
 #include "types/TESObjectCELL.h"
+#include "shared/IPackageData.h"
 
 // @f4 0x1406ff250
 #pragma push_macro("VF1")
@@ -176,11 +177,6 @@ public:
     virtual bool IsAtTarget(const AITargetContext &arContext, TESObjectREFR *apRef) const;
 };
 
-class IPackageData {
-public:
-    virtual ~IPackageData();
-    unsigned char flags;
-};
 
 class BGSPackageDataTarget : public IAITarget, public IPackageData {
 };

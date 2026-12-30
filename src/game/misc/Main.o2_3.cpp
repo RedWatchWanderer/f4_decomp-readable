@@ -16,6 +16,7 @@
 #include "types/NiCamera.h"
 #include "types/GridCellArray.h"
 #include "types/DoorTeleportData.h"
+#include "types/BSIdleInputWatcher.h"
 
 // @f4 0x140d360a0
 namespace ns_Main_StartUp {
@@ -706,7 +707,6 @@ class BSShaderAccumulator { public: void ClearSunQueries(); };
 class BSGeometryListCullingProcess : public BSShaderAccumulator { };
 namespace DrawWorld { BSGeometryListCullingProcess* QGeometryListCullingProcess(); }
 namespace TESAudio { void PauseUnpauseAllAudio(bool b, unsigned int n); }
-class BSIdleInputWatcher { public: void ResetInputTime(); };
 class TES { public: char unk00[0xc5]; bool bFlagA; bool bFlagB; };
 class Main
 {

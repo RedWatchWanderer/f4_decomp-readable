@@ -132,6 +132,10 @@
 #include "types/PlayerCamera.h"
 #include "types/ExtraDataList.h"
 #include "types/TESEffectShader.h"
+#include "types/bhkCharacterMoveFinishEvent.h"
+#include "types/bhkCharacterStateChangeEvent.h"
+#include "types/PackageTarget.h"
+#include "types/PACKAGE_DATA.h"
 
 // @f4 0x140f03a20
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -2112,14 +2116,6 @@ public:
   }
 };
 class TESFileArray;
-class TESForm {
-public:
-  virtual ~TESForm();
-  TESFileArray* sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {
 public:
@@ -2255,7 +2251,6 @@ void ProcessLists::CalculateAliveActorList() {
 
 // @f4 0x140f067b0
 namespace ns_ProcessLists_PopRandomDialogueActorList {
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -2275,43 +2270,6 @@ public:
 
 
 
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    // src: RTTI (further base sub-objects, each one virtual table pointer)
-    void* activeGraphIfInactiveEventSink;   // 30  BSTEventSink<BSActiveGraphIfInactiveEvent>
-    void* animationGraphEventSink;          // 38  BSTEventSink<BSAnimationGraphEvent>
-    void* inventoryListEventSink;           // 40  BSTEventSink<BGSInventoryListEvent::Event>
-    void* animationGraphManagerHolder;      // 48  IAnimationGraphManagerHolder
-    void* keywordFormBase;                  // 50  IKeywordFormBase
-    void* actorValueOwner;                  // 58  ActorValueOwner
-    // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
-    uint64_t pSinksA_pBuffer;                         // 68
-    uint64_t unk70;                         // 70
-    uint64_t unk78;                         // 78
-    uint64_t pPendingRegistersA_pBuffer;                         // 80
-    uint64_t unk88;                         // 88
-    uint64_t unk90;                         // 90
-    uint64_t pPendingUnregistersA_pBuffer;                         // 98
-    uint64_t unka0;                         // a0
-    uint64_t unka8;                         // a8
-    uint64_t unkb0;                         // b0
-    // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
-    TESObjectCELL* parentCell;              // b8
-    NiPoint3 angle;                         // c0
-    float unkcc;                            // cc
-    NiPoint3 location;                      // d0
-    float unkdc;                            // dc
-    // src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes: the first base sub-object of Actor after it starts at 110)
-    uint64_t data_pObjectReference;                         // e0
-    uint64_t unke8;                         // e8
-    uint64_t pLoadedData;                         // f0
-    uint64_t pInventoryList;                         // f8
-    uint64_t spExtraList_pPtr;                        // 100
-    uint64_t unk108;                        // 108
-};
 
 
 
@@ -2771,7 +2729,6 @@ namespace ns_ProcessLists_NullOutActorsPackage {
 class Actor;
 class AIProcess;
 class ExtraDataList;
-class PackageLocation;
 class PackageTarget;
 class TESPackage;
 class TESObjectREFR;
@@ -5128,9 +5085,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -5286,7 +5240,6 @@ void ProcessLists::TurnOffMovementinHigh()
 
 // @f4 0x140f09680
 namespace ns_ProcessLists_GetAlarmRunningOnPlayer {
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -5530,7 +5483,6 @@ namespace ns_ProcessLists_AddActorToTempChangeList {
 class Actor;
 class TESObjectREFR;
 class TESForm;
-struct PositionPlayerEvent;
 
 // src: PC_PDB_2019 (array layout and element types)
 template <class T>
@@ -5595,9 +5547,7 @@ private:
 
 
 struct BSTransformDeltaEvent;
-struct bhkCharacterMoveFinishEvent;
 struct bhkNonSupportContactEvent;
-struct bhkCharacterStateChangeEvent;
 namespace PerkValueEvents {
 struct PerkValueChangedEvent;
 struct PerkEntryUpdatedEvent;
@@ -7155,7 +7105,6 @@ namespace ns_ProcessLists_RemoveActorInCombatFollowerFleeTargetLists {
 class Actor;
 class CombatController;
 class ExtraDataList;
-class PackageTarget;
 class TESPackage;
 class TESObjectREFR;
 
@@ -7381,9 +7330,7 @@ inline void operator delete(void* apPtr)
 
 class TESObjectREFR;
 class Actor;
-class TESPackage;
 class TESBoundObject;
-struct PositionPlayerEvent;
 
 // src: PDB 1.10.155 (class, the base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex)
 class BSHandleRefObject : public NiRefObject
@@ -7645,21 +7592,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (class, the virtual destructor, GetDeleted, the members; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    bool GetDeleted() const { return (iFormFlags >> 21) & 1; }
-
-    uint8_t unknown008[0x8];
-    unsigned int iFormFlags;         // 10
-    unsigned int iFormID;            // 14
-    unsigned short sInGameFormFlags; // 18
-    unsigned char cFormType;         // 1a
-    uint8_t unknown01b[0x5];
-};
 
 
 
@@ -7678,7 +7610,6 @@ public:
 
 
 class BGSInventoryList;
-class TESObjectCELL;
 
 // src: PDB 1.10.155 (class, the bases, the members; the size, 0x110)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -7800,24 +7731,7 @@ enum PTYPE
     PTYPE_COUNT = 0x2d
 };
 
-// src: PDB 1.10.155 (struct, the members; the size, 0xc)
-struct PACKAGE_DATA
-{
-    unsigned int iPackFlags;              // 00
-    char cPackType;                       // 04
-    char cInterruptOverrideType;          // 05
-    unsigned char ucMaxSpeed;             // 06
-    unsigned short iFOBehaviorFlags;      // 08
-    unsigned short iPackageSpecificFlags; // 0a
-};
 
-// src: PDB 1.10.155 (class, the base, the members; the size, 0xc8)
-class TESPackage : public TESForm
-{
-public:
-    PACKAGE_DATA PackData; // 20
-    uint8_t unknown02c[0x9c];
-};
 
 // src: PDB 1.10.155 (class, the members; the size, 0x218)
 class ProcessLists
@@ -7897,15 +7811,6 @@ public:
   }
 };
 class TESFileArray;
-class TESForm {
-public:
-  virtual ~TESForm();
-  TESFileArray* sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
-  bool HasFlag(unsigned bit) const { return (flags >> bit) & 1; }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 template <class T> class NiPointer {
@@ -8389,7 +8294,6 @@ public:
 
 class Actor;
 class AIProcess;
-class bhkNPCollisionObject;
 class hclBSWorld;
 namespace BSJobs {
 class JobList;
@@ -8802,7 +8706,6 @@ public:
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 // src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes)
-class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -9081,9 +8984,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -10773,7 +10673,6 @@ struct ActorMethods {
   void *before[254];
   bool (*slot254)(Actor *);
 };
-class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceData[0xb8 - 0x30];
@@ -10980,7 +10879,6 @@ void ProcessLists::RemoveDetectionEventsOnActors()
 // @f4 0x140f0f190
 namespace ns_ProcessLists_RequestHighestDetectionLevelAgainstActor {
 class Actor;
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle

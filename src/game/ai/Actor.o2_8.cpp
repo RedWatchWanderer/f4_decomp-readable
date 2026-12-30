@@ -2,6 +2,7 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_Actor
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "AIProcess.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_Actor[16*4];
 
 // @f4 0x140d729f0
@@ -46,11 +47,6 @@ public:
     hknpCharacterContext kContext;
 };
 
-class AIProcess
-{
-public:
-    bhkCharacterController* GetCharController();
-};
 
 class Actor
 {

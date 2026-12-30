@@ -521,7 +521,6 @@ BGSConstructFormsInFileMap::~BGSConstructFormsInFileMap()
 
 // @f4 0x140177c30
 namespace ns_BGSConstructFormsInFileMap_AddCellForm_TESObjectCELL {
-class TESForm;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -5180,12 +5179,6 @@ void* BGSConstructWorldSpacesMap_scalar_deleting_dtor(BGSConstructWorldSpacesMap
 // @f4 0x14017d7b0
 namespace ns_BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add {
 // One element of the array: two words.  src: reasoned name
-class TESForm;
-struct ConstructFormData
-{
-    TESForm* pForm;
-    void* second;
-};
 
 // BSTArray<PairEntry, BSTArrayHeapAllocator>
 struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -6058,7 +6051,6 @@ struct HashTable {
     HashEntry* entries;  // +0x20
 };
 
-class TESForm;
 struct ConstructFormData {
     void* pForm;
     void* second;

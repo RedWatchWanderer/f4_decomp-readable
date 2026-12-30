@@ -39,6 +39,7 @@
 #include "types/BGSPropertySheet.h"
 #include "types/BGSForcedLocRefType.h"
 #include "types/BGSNativeTerminalForm.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x14047d4e0
 namespace ns_TESObjectREFR_MakeReceiver {
@@ -327,7 +328,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;

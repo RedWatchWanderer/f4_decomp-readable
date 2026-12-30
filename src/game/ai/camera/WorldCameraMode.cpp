@@ -19,6 +19,10 @@
 #include "types/ImageSpaceManager.h"
 #include "types/TESWaterReflections.h"
 #include "types/BGSTerrainNode.h"
+#include "types/BGSTerrainManager.h"
+#include "types/TESWaterSystem.h"
+#include "types/TESObjectCELL.h"
+#include "shared/Visitor.h"
 
 // @f4 0x140840b60
 namespace ns_WorldCameraMode_lambda_3917b636_operator_call {
@@ -128,11 +132,6 @@ struct TES
     uint64_t pInteriorCell;
 };
 
-struct BGSTerrainManager
-{
-    uint8_t unk00[0x3d];
-    uint8_t bHasLOD;
-};
 
 struct Settings
 {
@@ -486,7 +485,6 @@ void WorldCameraMode_DoCameraMoveTransition()
 // @f4 0x140840fa0
 namespace ns_WorldCameraMode_UndoCameraMoveTransition {
 class Sky;
-class TESWaterSystem;
 class WorldCameraMode;
 class Sky {
 public:
@@ -497,10 +495,6 @@ protected:
 public:
     void Update(float);
     void ClearStoredCloudTextures();
-};
-class TESWaterSystem {
-public:
-    TESWaterReflections * FindWaterReflectionCubeMap(bool);
 };
 class WorldCameraMode {
 public:
@@ -1296,11 +1290,6 @@ namespace ns_GridCellArray_ForEachAttachedCell_CullCellNodeFunctor {
 // before it are passed over). Returns the last answer, 1 when the grid is empty. The grid, its occupants and the
 // visitor are private stand-ins in own words.
 
-struct TESObjectCELL
-{
-    uint8_t unknown000[0x44];
-    uint8_t cCellState;
-};
 
 struct GridCellArray
 {
@@ -1308,7 +1297,6 @@ struct GridCellArray
     uint32_t iDimension;
 };
 
-class Visitor;
 
 TESObjectCELL** GridCellArray_Get(GridCellArray* grid, uint32_t column, uint32_t row);
 uint32_t CullCellNodeFunctor_operator_call(Visitor* visitor, TESObjectCELL* occupant);

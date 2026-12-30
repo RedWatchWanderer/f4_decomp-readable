@@ -15,6 +15,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "NiAVObject.h"
 #include "shared/BSPrecisionTimer.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x140641870
 #pragma push_macro("VSLOT")
@@ -120,20 +121,7 @@ public:
     static bool GetCanInteract(TESObjectREFR& arRef, TESObjectREFR& arActivator);
 };
 
-struct hknpBodyId
-{
-public:
-    uint32_t serialAndIndex;
-};
 
-class hknpBody
-{
-public:
-    uint8_t unk00[0x44];
-    uint32_t m_collisionFilterInfo;
-    uint8_t unk48[0x18];
-    hknpBodyId m_id;
-};
 
 class bhkNPCollisionObject
 {

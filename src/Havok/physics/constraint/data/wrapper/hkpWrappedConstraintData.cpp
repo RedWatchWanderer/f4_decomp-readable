@@ -110,7 +110,6 @@ void* hkpWrappedConstraintData::hkpWrappedConstraintData_accessWrappedConstraint
 // @f4 0x1419c8b00
 namespace ns_hkpWrappedConstraintData_getConstraintInfo {
 struct hkpWrappedConstraintData;
-struct hkpConstraintData;
 
 struct hkpWrappedConstraintData
 {
@@ -118,15 +117,6 @@ struct hkpWrappedConstraintData
     hkpConstraintData* m18; // +0x18
 };
 
-struct hkpConstraintData
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void getType();
-    virtual void getConstraintInfo();
-};
 
 
 void hkpWrappedConstraintData_getConstraintInfo(hkpWrappedConstraintData* apArg1)

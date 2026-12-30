@@ -6,6 +6,7 @@
 #include "shared/IAIWorldLocation.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/AIWorldLocationContext.h"
+#include "types/LOADED_REF_DATA.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 template<int V0, int V1> class BSUntypedPointerHandle;
@@ -228,7 +229,6 @@ namespace BGSInventoryListEvent {
 }
 class BGSInventoryList;
 struct BSActiveGraphIfInactiveEvent;
-struct LOADED_REF_DATA;
 
 // src: include/TESObjectREFR.h (bases and fields; its virtual list is not in the shared header)
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner, public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>

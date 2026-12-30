@@ -24,6 +24,7 @@
 #include "types/BSPathingAvoidNode.h"
 #include "types/BSPathingStreamWrite.h"
 #include "types/BSNavmeshInfo.h"
+#include "types/BSPathingSolution.h"
 
 // @f4 0x1407a10c0
 namespace ns_PathBuilderFlight_ValidateFlightPathLocation {
@@ -615,9 +616,6 @@ void MemoryManager_UpdateInitState(HeapManager* heap, int32_t* state);
 void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool flag);
 void BSPathingSolution_dtor(void* block);
 
-struct BSPathingSolution {
-    int32_t uiRefCount;
-};
 
 struct SharedBlockRef {
     BSPathingSolution* block;
@@ -689,9 +687,6 @@ void MemoryManager_UpdateInitState(HeapManager* heap, int32_t* state);
 void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool flag);
 void BSPathingSolution_dtor(void* block);
 
-struct BSPathingSolution {
-    int32_t uiRefCount;
-};
 
 struct SharedBlockRef {
     BSPathingSolution* block;
@@ -763,9 +758,6 @@ void MemoryManager_UpdateInitState(HeapManager* heap, int32_t* state);
 void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool flag);
 void BSPathingSolution_dtor(void* block);
 
-struct BSPathingSolution {
-    int32_t uiRefCount;
-};
 
 struct SharedBlockRef {
     BSPathingSolution* block;
@@ -837,9 +829,6 @@ void MemoryManager_UpdateInitState(HeapManager* heap, int32_t* state);
 void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool flag);
 void BSPathingSolution_dtor(void* block);
 
-struct BSPathingSolution {
-    int32_t uiRefCount;
-};
 
 struct SharedBlockRef {
     BSPathingSolution* block;
@@ -911,9 +900,6 @@ void MemoryManager_UpdateInitState(HeapManager* heap, int32_t* state);
 void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool flag);
 void BSPathingSolution_dtor(void* block);
 
-struct BSPathingSolution {
-    int32_t uiRefCount;
-};
 
 struct SharedBlockRef {
     BSPathingSolution* block;
@@ -985,9 +971,6 @@ void MemoryManager_UpdateInitState(HeapManager* heap, int32_t* state);
 void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool flag);
 void BSPathingSolution_dtor(void* block);
 
-struct BSPathingSolution {
-    int32_t uiRefCount;
-};
 
 struct SharedBlockRef {
     BSPathingSolution* block;

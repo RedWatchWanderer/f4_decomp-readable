@@ -30,6 +30,10 @@
 #include "NiObjectNET.h"
 #include "types/NiNode.h"
 #include "types/BSFlattenedBoneRef.h"
+#include "NiPointer.h"
+#include "shared/NiTNewInterface.h"
+#include "types/ScrapHeap.h"
+#include "shared/BSTScatterTableTraits.h"
 
 // @f4 0x141d66b40
 namespace ns_BSConnectPoint_Parent_ctor {
@@ -926,71 +930,9 @@ void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aIn
 }
 
 
-// src: PDB 1.10.155 (member, the constructor from an object, the destructor, the conversion, the comparison, Acquire,
-// Release and their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject) : m_pObject(Acquire(apObject)) {}
-    ~NiPointer() { Release(m_pObject); }
 
-    operator T*() const { return m_pObject; }
-    bool operator==(const NiPointer& ptr) const { return m_pObject == ptr.m_pObject; }
 
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
 
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
-
-// src: PDB 1.10.155 (base); its virtual slots by their offset
-// src: PDB 1.10.155 (base; the size, 0x28)
-class NiObjectNET : public NiObject
-{
-private:
-    uint8_t unknown010[0x18];
-};
-
-// src: PDB 1.10.155 (base; the size, 0x120); its virtual slots by their offset
-class NiAVObject : public NiObjectNET
-{
-public:
-    virtual void UpdateControllers();
-    virtual void PerformOp();
-    virtual void AttachProperty();
-    virtual void SetMaterialNeedsUpdate();
-    virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetAppCulled();
-    virtual void GetObjectByName();
-    virtual void SetSelectiveUpdateFlags();
-    virtual void UpdateDownwardPass();
-    virtual void UpdateSelectedDownwardPass();
-    virtual void UpdateRigidDownwardPass();
-    virtual void UpdateWorldBound();
-    virtual void UpdateWorldData();
-    virtual void UpdateTransformAndBounds();
-    virtual void UpdateTransforms();
-    virtual void PreAttachUpdate();
-    virtual void PostAttachUpdate();
-    virtual void OnVisible();
-
-private:
-    uint8_t unknown028[0xF8];
-};
-
-template <class T>
-class NiTNewInterface;
 
 // src: PDB 1.10.155 (members, the virtual destructor, GetSize, GetAt and its parameter)
 template <class T, class Interface>
@@ -1029,7 +971,6 @@ public:
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
 };
 
-class ScrapHeap;
 
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QAllocSize, Add and its parameter); Add with the
@@ -1092,10 +1033,6 @@ struct BSTScatterTableEntry : protected BSTScatterTableDefaultKVStorage<KeyType,
     BSTScatterTableEntry* pNext;
 };
 
-template <class KeyType, class StoredType>
-struct BSTScatterTableTraits
-{
-};
 
 template <class KeyType, class StoredType>
 class BSTScatterTableKernel : public BSTScatterTableTraits<KeyType, StoredType>,

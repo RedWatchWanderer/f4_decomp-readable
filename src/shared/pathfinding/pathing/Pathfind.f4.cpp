@@ -62,6 +62,7 @@
 #include "types/INTERIOR_DATA.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/PathingCell.h"
+#include "types/MovementMessageBlocked.h"
 
 // @f4 0x140768510
 namespace ns_Pathing_GetSelectedDebugRef {
@@ -186,12 +187,6 @@ namespace ns_Pathing_FindSafeStraightLinePathPoint_BSTSmartPointer {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 
-class BSNavmeshInfo;
-class BSPathingCell {
-public:
-  virtual ~BSPathingCell();
-  long refCount;
-};
 
 template <class T, class Policy> class BSTSmartPointer {
 public:
@@ -1460,7 +1455,6 @@ class MovementArbitrationVectorAdd;
 class MovementArbitrationAverageFloat;
 class MovementArbitrationMaxWeightPoint;
 class MovementArbitrationMaxWeightParameters;
-class MovementMessageBlocked;
 
 struct FindTriangleForLocationFilterCheckDeltaZ {
     virtual ~FindTriangleForLocationFilterCheckDeltaZ();
@@ -1706,7 +1700,6 @@ public:
     unsigned char cEdge, cState;
 };
 
-class ScrapHeap;
 
 template <class T, class A>
 class BSTArray : public A, public BSTArrayBase {

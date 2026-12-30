@@ -83,7 +83,6 @@ bool Cmd_IsInCriticalStage_Eval(ConditionCheckParams& params, int32_t stage, voi
 // @f4 0x1404c76c0
 namespace ns_Script_GetWithinDistanceConditionFunction {
 struct Reference;
-struct ConsoleLog;
 
 struct ConditionCheckParams {
     Reference* pActionRef;
@@ -4250,7 +4249,6 @@ yes:
 }   // namespace ns_Sky_IsRaining
 
 // @f4 0x1404de670
-namespace ns_Sky_IsSnowing {
 extern const float real_3b808081;
 extern const float real_3f7fbe77;
 extern const float real_3a83126f;
@@ -4284,7 +4282,6 @@ bool Sky::IsSnowing()
            (pLastWeather && (pLastWeather->flags & 8) &&
             pLastWeather->farValue * real_3b808081 * real_3f7fbe77 + real_3a83126f > fCurrentWeatherPct);
 }
-}   // namespace ns_Sky_IsSnowing
 
 // @f4 0x1404de750
 extern const float real_bf800000;

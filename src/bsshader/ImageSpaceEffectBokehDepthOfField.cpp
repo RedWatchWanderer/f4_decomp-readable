@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <atomic>
 #include "shared/NiTMallocInterface.h"
+#include "types/MemoryManager.h"
 
 // @f4 0x142874cf0
 namespace ns_ImageSpaceEffectBokehDepthOfField_dtor {
@@ -163,7 +164,6 @@ ImageSpaceEffectBokehDepthOfField::~ImageSpaceEffectBokehDepthOfField()
 
 // @f4 0x142874e90
 namespace ns_ImageSpaceEffectBokehDepthOfField_Setup {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int* state);

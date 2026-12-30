@@ -13,6 +13,8 @@
 #include "BSReadWriteLock.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/ListNode.h"
+#include "types/DebugText.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x14211a970
 namespace ns_DebugText_Instance {
@@ -431,11 +433,6 @@ uint32_t DebugText::DebugText_GetCurrentLine(int32_t index) const
 
 // @f4 0x14211af70
 namespace ns_DebugText_GetLineHeight {
-struct DebugText
-{
-    uint8_t unk00[0x40];
-    uint32_t iFontHeight; // 0x40
-};
 
 // Returns the 32-bit field at offset 0x40.
 uint32_t DebugText_GetLineHeight(const DebugText* object)
@@ -716,15 +713,9 @@ bool DebugText_AddFloatingText(DebugText_AddFloatingText_Object* object)
 
 // @f4 0x14211bdc0
 namespace ns_DebugText_GetFloatingText {
-struct BSReadWriteLock;
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 struct ReadScope
 {
@@ -785,7 +776,6 @@ struct NiExtraDataContainer
     BSReadWriteLock Lock;
 };
 
-class NiTimeController;
 struct NiNode
 {
     void* dispatch;

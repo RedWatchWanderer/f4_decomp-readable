@@ -8,6 +8,7 @@
 #include "shared/FixedString.h"
 #include "shared/Member28_Object.h"
 #include "BSReadWriteLock.h"
+#include "types/BSInputEventQueue.h"
 
 // @f4 0x141b2cfe0
 namespace ns_ButtonEvent_ctor_BSInputEvent {
@@ -318,13 +319,6 @@ struct ScopedReadLock
     void* held;
 };
 
-struct BSInputEventQueue
-{
-    char pad000[0xed8];
-    void* InputLock;
-    char pad_ee0[0xef0 - 0xed8 - sizeof(void*)];
-    uint32_t uiEventTimeCounter;
-};
 
 struct BSInputEventReceiver
 {

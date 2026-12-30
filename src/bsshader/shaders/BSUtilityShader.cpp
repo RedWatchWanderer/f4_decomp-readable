@@ -11,6 +11,10 @@
 #include "shared/BSShader.h"
 #include "types/BSShaderMaterial.h"
 #include "types/NiSkinInstance.h"
+#include "shared/Texture.h"
+#include "NiPoint2.h"
+#include "types/BSShaderProperty.h"
+#include "types/BSRenderPass.h"
 
 // @f4 0x1428ba060
 namespace ns_BSUtilityShader_ctor {
@@ -339,9 +343,6 @@ static inline Field& RenderField(Object* object, size_t offset)
     return *reinterpret_cast<Field*>(reinterpret_cast<uint8_t*>(object) + offset);
 }
 
-struct Texture {
-    TextureView* pSRView;
-};
 
 // A texture of a material: the renderer's binding sits at +0x38.
 struct MaterialTexture {
@@ -433,10 +434,6 @@ struct GraphicsDevice {
 
 extern __declspec(thread) GraphicsDevice* BSGraphics_pContext;
 
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 // The material drawn by the utility shader.
 struct BSShaderMaterial {
@@ -842,17 +839,7 @@ struct BSUtilityShader {
     unsigned int uiCurrentTechniqueID;
 };
 
-struct BSShaderProperty {
-    unsigned char materialData[0x30];
-    unsigned __int64 ulFlags;
-};
 
-struct BSRenderPass {
-    unsigned char passData[0x10];
-    BSShaderProperty* pShaderProperty;
-    unsigned char geometryData[0x34];
-    unsigned char eAccumulationHint;
-};
 
 void BSUtilityShader_RestoreGeometry(BSUtilityShader* property, BSRenderPass* pass)
 {

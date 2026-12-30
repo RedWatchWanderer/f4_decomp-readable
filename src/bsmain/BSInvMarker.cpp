@@ -311,10 +311,6 @@ void BSInvMarker_RegisterStreamables(void)
 namespace ns_BSInvMarker_SaveBinary {
 struct Arg;
 
-// src: reasoned name
-struct InvMarkerData {
-    char unknown000[1];
-};
 
 // An object with a member at +0x18.  src: reasoned name
 struct BSInvMarker {

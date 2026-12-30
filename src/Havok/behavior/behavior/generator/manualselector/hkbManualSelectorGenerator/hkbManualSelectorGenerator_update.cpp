@@ -6,11 +6,11 @@
 #include "shared/hkbEvent.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "types/hkbBindableCollector.h"
+#include "types/hkbCharacterSetup.h"
 
 // src: PDB 1.10.155 for the behavior graph layouts and member names.
 class hkbBehaviorGraph;
 class hkbCharacterControllerDriver;
-class hkbCharacterSetup;
 class hkbCustomIdSelector;
 class hkbDockingDriver;
 class hkbFootIkDriver;

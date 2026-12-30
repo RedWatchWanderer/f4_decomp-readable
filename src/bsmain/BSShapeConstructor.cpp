@@ -573,16 +573,9 @@ uint32_t NiColorAArrayScrap::Add(const NiColorA& item)
 
 // @f4 0x141d08c60
 namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Add_BSShapeConstructor {
-// One element of the array: three 32-bit values, copied one by one.
-struct NiPoint3 {
-    int32_t x;
-    int32_t y;
-    int32_t z;
-};
 
 // The scrap allocator's block: its owner, the element block it grows, and that block's capacity.
 // include/ does not model BSScrapArrayAllocator yet.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* owner;         // +0x00

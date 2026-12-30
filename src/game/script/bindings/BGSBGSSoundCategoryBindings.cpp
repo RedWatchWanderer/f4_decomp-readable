@@ -9,13 +9,11 @@
 #include "shared/HandlePolicy.h"
 #include "shared/PapyrusVariable.h"
 #include "shared/ScriptObjectRef.h"
+#include "types/BSSoundCategoryHandle.h"
 
 // @f4 0x1413b78d0
 namespace ns_GameScript_mem_SoundCategory_Pause {
 struct EventSource;
-struct BSSoundCategoryHandle {
-    uint64_t pCategory;
-};
 void BSSoundCategoryHandle_ctor(BSSoundCategoryHandle* scope, EventSource* source);
 void BSSoundCategoryHandle_Pause(BSSoundCategoryHandle* scope, void* a, void* b);
 

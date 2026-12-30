@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include <cstdint>
 #include <new>
+#include "types/hkaAnimatedReferenceFrame.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x141fa8040
 namespace ns_hkaQuantizedAnimation_TrackCompressionParams_ctor {
@@ -93,21 +95,6 @@ namespace ns_hkaQuantizedAnimation_getSizeInBytes {
 class hkaSkeleton;
 
 
-class hkaAnimatedReferenceFrame;
-class hkaAnimation
-{
-public:
-    virtual ~hkaAnimation();
-    virtual int getSizeInBytes() const;
-
-    unsigned int m_memSizeAndRefCount;
-    int m_type;
-    float m_duration;
-    int m_numberOfTransformTracks;
-    int m_numberOfFloatTracks;
-    hkaAnimatedReferenceFrame* m_extractedMotion;
-    hkArray<void*> m_annotationTracks;
-};
 
 class hkaQuantizedAnimation : public hkaAnimation
 {

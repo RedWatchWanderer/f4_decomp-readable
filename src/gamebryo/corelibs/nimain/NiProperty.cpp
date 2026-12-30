@@ -9,6 +9,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "types/NiTimeController.h"
+#include "types/NiProperty.h"
 
 // @f4 0x141baaee0
 void NiObjectNET_CopyMembers();
@@ -65,24 +67,7 @@ void NiProperty_IsEqual(void)
 }
 
 // @f4 0x141baaf40
-struct NiTimeController {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t m_pkTarget;
-    NiTimeController* m_spNext;
-};
 
-struct NiProperty {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t m_kName;
-    NiTimeController* m_spControllers;
-};
 
 extern "C" void NiProperty_Update(NiProperty* self, void* arg)
 {

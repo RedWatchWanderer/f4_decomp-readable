@@ -37,6 +37,8 @@
 #include "types/BGSScene.h"
 #include "types/BSFadeNode.h"
 #include "types/MenuTopicManager.h"
+#include "types/BGSTopicSubtypeUnion.h"
+#include "types/TESTopicInfo.h"
 
 // @f4 0x1406c81b0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -281,10 +283,6 @@ void RegisterProcedureDialogueFactory() // src: RTTI
 
 // @f4 0x1406c8460
 namespace ns_BGSProcedureDialogueExecState_dtor {
-struct BGSTopicSubtypeUnion
-{
-	char data[0x8];
-};
 
 struct BGSProcedureDialogueExecState
 {
@@ -543,10 +541,6 @@ struct Member10_Object
 	char data[0x4];
 };
 
-struct BGSTopicSubtypeUnion
-{
-	char data[0x8];
-};
 
 struct Member1c_Object
 {
@@ -578,7 +572,6 @@ void BGSProcedureDialogueExecState_LoadGame(BGSProcedureDialogueExecState* apThi
 }   // namespace ns_BGSProcedureDialogueExecState_LoadGame
 
 // @f4 0x1406c86b0
-namespace ns_BGSProcedureDialogueExecState_InitLoadGame {
 // src: RTTI .?AVBGSProcedureDialogueExecState@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSProcedureDialogueExecState {
@@ -591,7 +584,6 @@ public:
 void BGSProcedureDialogueExecState::InitLoadGame()
 {
 }
-}   // namespace ns_BGSProcedureDialogueExecState_InitLoadGame
 
 // @f4 0x1406c86c0
 namespace ns_BGSProcedureDialogueExecState_ProcessHigh {
@@ -641,7 +633,6 @@ public:
   bool IsImportantConversationRunning();
   bool GetCanForceGreet();
 };
-class TESTopicInfo;
 class BGSTopicSubtypeUnion {
 public:
   unsigned eMode, eGeneralTopicSubtype;

@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "BSSoundHandle.h"
 #include "types/BGSKeyword.h"
+#include "types/BGSPerk.h"
 
 // @f4 0x140c50190
 
@@ -200,7 +201,6 @@ struct MagicItem : MagicItemForm, BGSKeywordForm
     virtual bool HasKeyword(BGSKeyword* keyword, void* context) const;  // src: PC_PDB_2019 0x140079130
 };
 
-struct BGSPerk;
 
 struct EffectSetting
 {

@@ -26,6 +26,7 @@
 #include "types/BSShaderData.h"
 #include "types/BSShaderMaterial.h"
 #include "NiBound.h"
+#include "types/NiNode.h"
 
 // @f4 0x1403a09e0
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -388,7 +389,6 @@ namespace ns_TESObjectLAND_CreateGeometry {
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
 class BSTextureSet;
-class NiNode;
 extern __declspec(thread) unsigned etMemContextS;
 
 // Tags the allocations of one scope with a memory context.

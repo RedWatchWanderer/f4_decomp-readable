@@ -891,7 +891,6 @@ void TESObjectREFR_Events_UnregisterForActiveEffectApplyRemoveEvent(Object* obje
 // @f4 0x140434b60
 namespace ns_TESObjectREFR_Events_SendActiveEffectApplyRemoveEvent {
 struct Object;
-struct TESObjectREFR;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -904,11 +903,6 @@ struct Object
     TESObjectREFR* m0;
 };
 
-struct TESObjectREFR
-{
-    uint8_t pad0[0x28];
-    int m_uiRefCount;
-};
 
 struct Object3
 {
@@ -5527,7 +5521,6 @@ void TESObjectREFR_Events_UnregisterForPickNewIdleEvent(Object* object)
 // @f4 0x1404383a0
 namespace ns_TESObjectREFR_Events_SendPickNewIdleEvent {
 struct Object;
-struct TESObjectREFR;
 struct Object3;
 struct Object4;
 
@@ -5536,11 +5529,6 @@ struct Object
     TESObjectREFR* m0;
 };
 
-struct TESObjectREFR
-{
-    uint8_t pad0[0x28];
-    int m_uiRefCount;
-};
 
 struct Object3
 {

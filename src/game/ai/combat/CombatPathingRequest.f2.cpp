@@ -2072,17 +2072,6 @@ extern "C" {
 int CombatNavmeshSearchT_Search_CombatPathingGoalPolicyMultiGoal(void* self);
 }
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-    NiPoint3& operator+=(const NiPoint3& o) {
-        x += o.x;
-        y += o.y;
-        z += o.z;
-        return *this;
-    }
-};
 
 struct Tri {
     uint16_t idx[3];

@@ -26,6 +26,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x1411971c0
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -635,7 +636,6 @@ public:
     float fMaxZ;
 };
 
-class BSNavmeshInfo;
 
 class BSPathingLocation
 {

@@ -2658,14 +2658,6 @@ namespace ns_BSScript_ObjectBindPolicy_LoadFromBoundInfoBuffer {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
-// Private BSFixedString: the shared header declares no members; the function
-// calls its default constructor and destructor (out of line in the listing).
-class BSFixedString {
-public:
-  BSFixedString();
-  ~BSFixedString();
-  const char *data;
-};
 
 // Private BSStorage: only the virtual slots this function calls are named.
 class BSStorage {

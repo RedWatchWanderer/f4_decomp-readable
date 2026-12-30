@@ -11,6 +11,8 @@
 #include <emmintrin.h>
 #include "fields/hkaSplineCompressedAnimation.h"
 #include "types/hkaSplineCompressedAnimation.h"
+#include "types/hkaAnimatedReferenceFrame.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x141ec3ce0
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -566,28 +568,9 @@ namespace ns_hkaSplineCompressedAnimation_sampleIndividualTransformTracks {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 
-class hkaAnimatedReferenceFrame;
-class hkaAnimation;
 class hkaAnnotationTrack;
 class hkaCompression;
 class hkaSplineCompressedAnimation;
-class hkaAnimation : public hkReferencedObject
-{
-public:
-    enum AnimationType {};   // enumerators are not in the PDB facts
-    virtual void sampleTracks(float time, hkQsTransformf* transformTracksOut, float* floatTracksOut) const = 0;
-    virtual void samplePartialTracks(float time, unsigned int maxNumTransformTracks, hkQsTransformf* transformTracksOut, unsigned int maxNumFloatTracks, float* floatTracksOut) const;
-    virtual void sampleIndividualTransformTracks(float time, const short* tracks, unsigned int numTracks, hkQsTransformf* transformOut) const = 0;
-    virtual void sampleIndividualFloatTracks(float time, const short* tracks, unsigned int numTracks, float* out) const = 0;
-    virtual int getSizeInBytes() const = 0;
-    virtual int getNumOriginalFrames() const = 0;
-    hkEnum<hkaAnimation::AnimationType,int> m_type;   // 0x10
-    float m_duration;   // 0x14
-    int m_numberOfTransformTracks;   // 0x18
-    int m_numberOfFloatTracks;   // 0x1c
-    hkRefPtr<hkaAnimatedReferenceFrame const > m_extractedMotion;   // 0x20
-    hkArray<hkaAnnotationTrack,hkContainerHeapAllocator> m_annotationTracks;   // 0x28
-};
 class hkaSplineCompressedAnimation : public hkaAnimation
 {
 public:
@@ -610,12 +593,6 @@ public:
     hkArray<unsigned int,hkContainerHeapAllocator> m_floatOffsets;   // 0x88
     hkArray<unsigned char,hkContainerHeapAllocator> m_data;   // 0x98
     int m_endian;   // 0xa8
-};
-class hkaAnimatedReferenceFrame : public hkReferencedObject
-{
-public:
-    enum hkaReferenceFrameTypeEnum {};   // enumerators are not in the PDB facts
-    hkEnum<hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum,signed char> m_frameType;   // 0x10
 };
 class hkaAnnotationTrack
 {
@@ -879,18 +856,11 @@ void hkaSplineCompressedAnimation::sampleIndividualFloatTracks(
 #pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x141ec4eb0
-namespace ns_hkaSplineCompressedAnimation_getNumOriginalFrames {
-// src: PC_PDB_2019 0x141ec4eb0
-class hkaSplineCompressedAnimation {
-public:
-    virtual int getNumOriginalFrames() const;
-};
 
 int hkaSplineCompressedAnimation::getNumOriginalFrames() const
 {
     return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x38);
 }
-}   // namespace ns_hkaSplineCompressedAnimation_getNumOriginalFrames
 
 // @f4 0x141ec4ec0
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
@@ -1321,7 +1291,6 @@ int hkaSplineCompressedAnimation::readKnots(const hkUint8* __restrict & dataInOu
 // @f4 0x141ec5780
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkaSplineCompressedAnimation_evaluateSimple {
 // hkaSplineCompressedAnimation::evaluateSimple  // src: PC_PDB_2019 0x141ec5780
 // Written after the Havok 2014.1.0 SDK (Animation/Animation/Animation/SplineCompressed/hkaSplineCompressedAnimation.h).
 // Evaluates a B-spline of degree p (at most 3) at uR from its knots U and the p+1 control points P: the basis functions
@@ -1329,13 +1298,6 @@ namespace ns_hkaSplineCompressedAnimation_evaluateSimple {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 
-// src: Havok 2014.1.0 SDK, Animation/Animation/Animation/SplineCompressed/hkaSplineCompressedAnimation.h (the member
-// this file defines); a private stand-in until include/ has the class
-class hkaSplineCompressedAnimation
-{
-private:
-    static void evaluateSimple(hkReal uR, int p, const hkReal* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
-};
 
 void hkaSplineCompressedAnimation::evaluateSimple(hkReal uR, int p, const hkReal* __restrict U, const hkVector4f* __restrict P, hkVector4f& out)
 {
@@ -1373,7 +1335,6 @@ void hkaSplineCompressedAnimation::evaluateSimple(hkReal uR, int p, const hkReal
     }
     out = tempOut;
 }
-}   // namespace ns_hkaSplineCompressedAnimation_evaluateSimple
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
@@ -1387,7 +1348,6 @@ void hkaSplineCompressedAnimation::evaluateSimple1(float uR,int,float const* U,h
 // @f4 0x141ec59a0
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkaSplineCompressedAnimation_evaluateSimple2 {
 // hkaSplineCompressedAnimation::evaluateSimple2  // src: PC_PDB_2019 0x141ec59a0
 // Written after the Havok 2014.1.0 SDK (Animation/Animation/Animation/SplineCompressed/hkaSplineCompressedAnimation.h).
 // Evaluates a degree-2 B-spline at uR from its four knots U and three control points P: the basis functions are built
@@ -1395,13 +1355,6 @@ namespace ns_hkaSplineCompressedAnimation_evaluateSimple2 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION   // kit 2026-12-06.6 opt-in
 
-// src: Havok 2014.1.0 SDK, Animation/Animation/Animation/SplineCompressed/hkaSplineCompressedAnimation.h (the member
-// this file defines); a private stand-in until include/ has the class
-class hkaSplineCompressedAnimation
-{
-private:
-    static void evaluateSimple2(hkReal uR, int p, const hkReal* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
-};
 
 void hkaSplineCompressedAnimation::evaluateSimple2(hkReal uR, int p, const hkReal* __restrict U, const hkVector4f* __restrict P, hkVector4f& out)
 {
@@ -1452,19 +1405,13 @@ void hkaSplineCompressedAnimation::evaluateSimple2(hkReal uR, int p, const hkRea
     tmpOut.addMul(N2, P[2]);
     out = tmpOut;
 }
-}   // namespace ns_hkaSplineCompressedAnimation_evaluateSimple2
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141ec5ad0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkaSplineCompressedAnimation_evaluateSimple3 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-class hkaSplineCompressedAnimation {
-    static void evaluateSimple3(float uR, int p, const float* __restrict U, const hkVector4f* __restrict P,
-                                hkVector4f& out);
-};
 
 // src: PC_PDB_2019 0x141ec5ad0
 void hkaSplineCompressedAnimation::evaluateSimple3(float uR, int p, const float* __restrict U,
@@ -1512,7 +1459,6 @@ void hkaSplineCompressedAnimation::evaluateSimple3(float uR, int p, const float*
     out.addMul(P[2], n2);
     out.addMul(P[3], n3);
 }
-}   // namespace ns_hkaSplineCompressedAnimation_evaluateSimple3
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141ec6620
@@ -1832,11 +1778,6 @@ public:
     static void unpackSignedQuaternion48(const unsigned char* in, hkQuaternionf* out);
 };
 
-class hkaAnimation
-{
-public:
-    char pad[56];
-};
 
 class hkaSplineCompressedAnimation : public hkaAnimation
 {
@@ -1868,11 +1809,6 @@ public:
     static void unpackSignedQuaternion24(const unsigned char* in, hkQuaternionf* out);
 };
 
-class hkaAnimation
-{
-public:
-    char pad[56];
-};
 
 class hkaSplineCompressedAnimation : public hkaAnimation
 {
@@ -1942,11 +1878,6 @@ public:
     static void unpackSignedQuaternion128(const unsigned char* data, hkQuaternionf* out);
 };
 
-class hkaAnimation
-{
-public:
-    virtual ~hkaAnimation();
-};
 
 class hkaSplineCompressedAnimation : public hkaAnimation
 {
@@ -2023,20 +1954,10 @@ template void hkaSplineCompressedAnimation::sampleFloat<1>(hkReal, hkUint8, hkUi
 // @f4 0x141ec7380
 namespace ns_hkaSplineCompressedAnimation_sampleRotation_1 {
 class hkQuaternionf;
-class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
 
 
 
-class hkaAnimation : public hkReferencedObject
-{
-    int m_type;
-    float m_duration;
-    int m_numberOfTransformTracks;
-    int m_numberOfFloatTracks;
-    hkaAnimatedReferenceFrame* m_extractedMotion;
-    hkArray<hkaAnnotationTrack, hkContainerHeapAllocator> m_annotationTracks;
-};
 
 class hkaSplineCompressedAnimation : public hkaAnimation
 {
@@ -2074,20 +1995,10 @@ void hkaSplineCompressedAnimation::sampleRotation<1>(float time, unsigned char q
 // @f4 0x141ec73d0
 namespace ns_hkaSplineCompressedAnimation_sampleRotation_2 {
 class hkQuaternionf;
-class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
 
 
 
-class hkaAnimation : public hkReferencedObject
-{
-    int m_type;
-    float m_duration;
-    int m_numberOfTransformTracks;
-    int m_numberOfFloatTracks;
-    hkaAnimatedReferenceFrame* m_extractedMotion;
-    hkArray<hkaAnnotationTrack, hkContainerHeapAllocator> m_annotationTracks;
-};
 
 class hkaSplineCompressedAnimation : public hkaAnimation
 {
@@ -2125,20 +2036,10 @@ void hkaSplineCompressedAnimation::sampleRotation<2>(float time, unsigned char q
 // @f4 0x141ec7420
 namespace ns_hkaSplineCompressedAnimation_sampleRotation_3 {
 class hkQuaternionf;
-class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
 
 
 
-class hkaAnimation : public hkReferencedObject
-{
-    int m_type;
-    float m_duration;
-    int m_numberOfTransformTracks;
-    int m_numberOfFloatTracks;
-    hkaAnimatedReferenceFrame* m_extractedMotion;
-    hkArray<hkaAnnotationTrack, hkContainerHeapAllocator> m_annotationTracks;
-};
 
 class hkaSplineCompressedAnimation : public hkaAnimation
 {
@@ -2176,20 +2077,10 @@ void hkaSplineCompressedAnimation::sampleRotation<3>(float time, unsigned char q
 // @f4 0x141ec7470
 namespace ns_hkaSplineCompressedAnimation_sampleRotation_4 {
 class hkQuaternionf;
-class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
 
 
 
-class hkaAnimation : public hkReferencedObject
-{
-    int m_type;
-    float m_duration;
-    int m_numberOfTransformTracks;
-    int m_numberOfFloatTracks;
-    hkaAnimatedReferenceFrame* m_extractedMotion;
-    hkArray<hkaAnnotationTrack, hkContainerHeapAllocator> m_annotationTracks;
-};
 
 class hkaSplineCompressedAnimation : public hkaAnimation
 {
@@ -2227,20 +2118,10 @@ void hkaSplineCompressedAnimation::sampleRotation<4>(float time, unsigned char q
 // @f4 0x141ec74c0
 namespace ns_hkaSplineCompressedAnimation_sampleRotation_5 {
 class hkQuaternionf;
-class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
 
 
 
-class hkaAnimation : public hkReferencedObject
-{
-    int m_type;
-    float m_duration;
-    int m_numberOfTransformTracks;
-    int m_numberOfFloatTracks;
-    hkaAnimatedReferenceFrame* m_extractedMotion;
-    hkArray<hkaAnnotationTrack, hkContainerHeapAllocator> m_annotationTracks;
-};
 
 class hkaSplineCompressedAnimation : public hkaAnimation
 {
@@ -2349,37 +2230,8 @@ void hkaSplineCompressedAnimation_sampleTranslation_1(uint8_t* self, float time,
 }
 
 // @f4 0x141ec78e0
-namespace ns_hkaAnimation_getFrameAndDelta {
-class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
 
-// src: PC_PDB_2019 0x141ec78e0
-class hkaAnimation : public hkReferencedObject
-{
-public:
-    virtual ~hkaAnimation();
-    virtual void sampleTracks(float time, hkQsTransformf* transforms, float* floats) const = 0;
-    virtual void samplePartialTracks(float time, unsigned int transformCount, hkQsTransformf* transforms,
-                                     unsigned int floatCount, float* floats) const;
-    virtual void sampleIndividualTransformTracks(float time, const short* tracks, unsigned int trackCount,
-                                                 hkQsTransformf* transforms) const = 0;
-    virtual void sampleIndividualFloatTracks(float time, const short* tracks, unsigned int trackCount,
-                                             float* floats) const = 0;
-    virtual int getSizeInBytes() const = 0;
-    virtual int getNumOriginalFrames() const = 0;
-
-    void getFrameAndDelta(float time, unsigned int& frameOut, float& deltaOut) const;
-
-protected:
-    enum AnimationType : int;
-
-    hkEnum<AnimationType, int> m_type;
-    float m_duration;
-    int m_numberOfTransformTracks;
-    int m_numberOfFloatTracks;
-    hkRefPtr<const hkaAnimatedReferenceFrame> m_extractedMotion;
-    hkArray<hkaAnnotationTrack, hkContainerHeapAllocator> m_annotationTracks;
-};
 
 // src: PC_PDB_2019 0x141ec78e0
 void hkaAnimation::getFrameAndDelta(float time, unsigned int& frameOut, float& deltaOut) const
@@ -2407,4 +2259,3 @@ void hkaAnimation::getFrameAndDelta(float time, unsigned int& frameOut, float& d
         deltaOut = delta.getReal();
     }
 }
-}   // namespace ns_hkaAnimation_getFrameAndDelta

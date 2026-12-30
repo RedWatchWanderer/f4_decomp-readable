@@ -122,13 +122,6 @@ namespace BSGraphics
     }
 }
 
-// src: RTTI (BSShader)
-class BSShader
-{
-public:
-    // BSShader::BeginTechnique (src: PDB 1.10.155)
-    bool BeginTechnique(uint32_t vertexShader, uint32_t hullShader, uint32_t domainShader, uint32_t pixelShader);
-};
 
 // src: RTTI (BSImagespaceShader)
 class BSImagespaceShader : public BSShader
@@ -753,13 +746,6 @@ void BSImagespaceShader_Initialize(void* apArg1)
 
 // @f4 0x1428c8fd0
 namespace ns_BSImagespaceShader_Shutdown {
-class BSShader {
-public:
-    virtual ~BSShader();
-    char pad[0x110];
-protected:
-    void DeleteShaders();
-};
 
 class ImageSpaceEffect {
 public:

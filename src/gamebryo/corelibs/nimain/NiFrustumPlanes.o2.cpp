@@ -3,8 +3,8 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "types/NiFrustumPlanes.h"
 
-class NiFrustumPlanes;
 // @f4 0x141bab550
 void* NiFrustumPlanes_Set_NiFrustum(void* a, void* first, void* second);
 

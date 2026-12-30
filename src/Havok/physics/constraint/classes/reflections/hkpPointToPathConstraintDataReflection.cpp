@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
+#include "types/hkpConstraintData.h"
+#include "types/hkpBridgeConstraintAtom.h"
 
 // @f4 0x141de0e80
 namespace ns_finishLoadedObjecthkpPointToPathConstraintData {
@@ -96,7 +98,6 @@ const void* getVtablehkpPointToPathConstraintData()
 namespace ns_hkpBridgeAtoms_ctor {
 struct hkpBridgeAtoms;
 
-class hkpConstraintData;
 struct hkpBridgeAtoms
 {
     uint8_t pad0[0x10];
@@ -117,14 +118,7 @@ void* hkpBridgeAtoms_ctor(hkpBridgeAtoms* apArg1, int apArg2)
 
 // @f4 0x141de0f40
 namespace ns_hkpBridgeConstraintAtom_ctor {
-struct hkpBridgeConstraintAtom;
 
-class hkpConstraintData;
-struct hkpBridgeConstraintAtom
-{
-    uint8_t pad0[0x10];
-    hkpConstraintData* m_constraintData; // +0x10
-};
 
 void hkpBridgeConstraintAtom_init(hkpBridgeConstraintAtom*, void*);
 

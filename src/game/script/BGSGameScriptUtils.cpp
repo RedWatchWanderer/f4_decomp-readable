@@ -6118,11 +6118,6 @@ struct IndexTable;
 IndexTable* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 int BGSStoryEventManager_GetEventMemberIndex(IndexTable* table, uint32_t index, int value);
 
-struct BGSStoryEvent
-{
-    uint32_t uiID;
-    uint32_t uiIndex;
-};
 
 struct Result
 {
@@ -6263,7 +6258,6 @@ StoryEventArguments<KeywordStoryEventArgConverter, LocationStoryEventArgConverte
 // @f4 0x141365090
 namespace ns_GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_EmptyStoryEventArgConverter {
 struct Object;
-struct BGSStoryEvent;
 struct Object3;
 
 struct Object
@@ -6272,11 +6266,6 @@ struct Object
     signed char m1; // +0x1
 };
 
-struct BGSStoryEvent
-{
-    char pad0[0x4];
-    int uiIndex; // +0x4
-};
 
 struct Object3
 {
@@ -6354,12 +6343,6 @@ Result::Result(Context* inContext, void* inExtra, const char* low, const char* h
 
 // @f4 0x141365280
 namespace ns_GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_FormStoryEventArgConverter_UIntStoryEventArgConverter {
-// The object whose id the four channels are resolved against.
-struct BGSStoryEvent
-{
-    uint32_t uiID;                  // 0x00
-    uint32_t uiIndex;                     // 0x04
-};
 
 struct ChannelTable;
 struct ChannelOwner;
@@ -6515,11 +6498,6 @@ struct BytePair
     int8_t high;
 };
 
-struct BGSStoryEvent
-{
-    uint32_t uiID;
-    uint32_t uiIndex;
-};
 
 struct Result
 {
@@ -6562,10 +6540,6 @@ namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_4 {
 extern "C" void* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 extern "C" uint32_t BGSStoryEventManager_GetEventMemberIndex(void* self, uint32_t a, uint32_t b);
 
-struct BGSStoryEvent {
-    uint8_t unk00[4];
-    uint32_t uiIndex;
-};
 
 struct Dst {
     uint32_t unk00;
@@ -6628,12 +6602,6 @@ extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils(Dst* self
 namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_5 {
 struct ChannelTable;
 
-// The object whose id the four channels are resolved against.
-struct BGSStoryEvent
-{
-    uint32_t uiID;                  // 0x00
-    uint32_t uiIndex;                     // 0x04
-};
 
 struct LocalChannelTable;
 struct ChannelOwner;
@@ -6691,12 +6659,6 @@ ChannelSet* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_2(ChannelSet*
 namespace ns_GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_BoolStoryEventArgConverter {
 struct ChannelTable;
 
-// The object whose id the four channels are resolved against.
-struct BGSStoryEvent
-{
-    uint32_t uiID;                  // 0x00
-    uint32_t uiIndex;                     // 0x04
-};
 
 struct LocalChannelTable;
 struct ChannelOwner;
@@ -6794,12 +6756,6 @@ GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_3_::GameScript_StoryEvent
 namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_7 {
 struct ChannelTable;
 
-// The object whose id the four channels are resolved against.
-struct BGSStoryEvent
-{
-    uint32_t uiID;                  // 0x00
-    uint32_t uiIndex;                     // 0x04
-};
 
 struct LocalChannelTable;
 struct ChannelOwner;
@@ -6858,10 +6814,6 @@ namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_8 {
 extern "C" void* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 extern "C" uint32_t BGSStoryEventManager_GetEventMemberIndex(void* self, uint32_t a, uint32_t b);
 
-struct BGSStoryEvent {
-    uint8_t unk00[4];
-    uint32_t uiIndex;
-};
 
 struct Dst {
     uint32_t unk00;
@@ -6925,10 +6877,6 @@ namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_9 {
 extern "C" void* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 extern "C" uint32_t BGSStoryEventManager_GetEventMemberIndex(void* self, uint32_t a, uint32_t b);
 
-struct BGSStoryEvent {
-    uint8_t unk00[4];
-    uint32_t uiIndex;
-};
 
 struct Dst {
     uint32_t unk00;
@@ -6991,12 +6939,6 @@ extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_6(Dst* se
 namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_10 {
 struct ChannelTable;
 
-// The object whose id the four channels are resolved against.
-struct BGSStoryEvent
-{
-    uint32_t uiID;                  // 0x00
-    uint32_t uiIndex;                     // 0x04
-};
 
 struct LocalChannelTable;
 struct ChannelOwner;
@@ -7054,12 +6996,6 @@ ChannelSet* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_7(ChannelSet*
 namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_11 {
 struct ChannelTable;
 
-// The object whose id the four channels are resolved against.
-struct BGSStoryEvent
-{
-    uint32_t uiID;                  // 0x00
-    uint32_t uiIndex;                     // 0x04
-};
 
 struct LocalChannelTable;
 struct ChannelOwner;
@@ -7162,7 +7098,6 @@ CodePair::CodePair(CodeSource* source, void* context, const char* firstCode, con
 // @f4 0x141366510
 namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_12 {
 struct Object;
-struct BGSStoryEvent;
 struct Object3;
 
 struct Object
@@ -7171,11 +7106,6 @@ struct Object
     signed char m1; // +0x1
 };
 
-struct BGSStoryEvent
-{
-    char pad0[0x4];
-    int uiIndex; // +0x4
-};
 
 struct Object3
 {
@@ -7255,12 +7185,6 @@ CodePair::CodePair(CodeSource* source, void* context, const char* firstCode, con
 namespace ns_GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_FormStoryEventArgConverter_LocationStoryEventArgConverter {
 struct ChannelTable;
 
-// The object whose id the four channels are resolved against.
-struct BGSStoryEvent
-{
-    uint32_t uiID;                  // 0x00
-    uint32_t uiIndex;                     // 0x04
-};
 
 struct LocalChannelTable;
 struct ChannelOwner;
@@ -7407,10 +7331,6 @@ CodePair::CodePair(CodeSource* source, void* context, const char* firstCode, con
 
 // @f4 0x141366aa0
 namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_15 {
-struct BGSStoryEvent {
-    uint32_t uiID;
-    uint32_t uiIndex;
-};
 
 struct Result {
     uint32_t unk00;
@@ -7495,7 +7415,6 @@ CodePair::CodePair(CodeSource* source, void* context, const char* firstCode, con
 // @f4 0x141366cc0
 namespace ns_GameScript_StoryEventArguments_ctor_UIntStoryEventArgConverter_EmptyStoryEventArgConverter {
 struct Object;
-struct BGSStoryEvent;
 struct Object3;
 
 struct Object
@@ -7504,11 +7423,6 @@ struct Object
     signed char m1; // +0x1
 };
 
-struct BGSStoryEvent
-{
-    char pad0[0x4];
-    int uiIndex; // +0x4
-};
 
 struct Object3
 {
@@ -7707,10 +7621,6 @@ Handle GameScript_UIntStoryEventArgConverter_ctor(uint32_t id, const char* code)
 
 // @f4 0x141367bd0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -7732,10 +7642,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_dtor()
 
 // @f4 0x141367bf0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -7757,10 +7663,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_dtor()
 
 // @f4 0x141367c10
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7294799d_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -7782,10 +7684,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_7294799d_dtor()
 
 // @f4 0x141367c30
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4ae70dc3_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -7807,10 +7705,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_4ae70dc3_dtor()
 
 // @f4 0x141367c50
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d523c09a_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -7832,10 +7726,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_d523c09a_dtor()
 
 // @f4 0x141367c70
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b3124df4_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -7857,10 +7747,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_b3124df4_dtor()
 
 // @f4 0x141367c90
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d889a3e5_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -8921,11 +8807,6 @@ struct AllocationContextScope
     void Leave() { etMemContextS = previous; }
 };
 
-class BGSStoryEvent
-{
-public:
-    TESForm* QForm(unsigned int index) const;
-};
 
 struct Variable
 {

@@ -25,6 +25,7 @@
 #include "shared/hkBitFieldStorage.h"
 #include "types/_RTL_CRITICAL_SECTION.h"
 #include "types/BSBound.h"
+#include "types/hkCriticalSection.h"
 
 // @f4 0x141dc2eb0
 #pragma push_macro("BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS")
@@ -147,10 +148,6 @@ static __forceinline hkSimdFloat32 GetMass(const hknpMotion& motion) {
     return mass;
 }
 
-class hkCriticalSection {
-public:
-    _RTL_CRITICAL_SECTION m_section;
-};
 
 class hknpThreadSafetyCheck {
 public:

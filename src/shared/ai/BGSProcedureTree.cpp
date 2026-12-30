@@ -35,6 +35,12 @@
 #include "Actor.h"
 #include "shared/BGSPackageDataList.h"
 #include "types/BGSStoryEvent.h"
+#include "shared/IProcedure.h"
+#include "types/BGSProcedureTreeProcedure.h"
+#include "types/BGSPackageFlagOverrides.h"
+#include "types/CustomActorPackageData.h"
+#include "types/TaskQueueInterface.h"
+#include "shared/Condition.h"
 
 // @f4 0x140705700
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -365,10 +371,6 @@ bool BGSProcedureTreeConditionalItem_ValidateExecState(Object* object, Object* o
 
 // @f4 0x140705a10
 namespace ns_BGSProcedureTreeProcedure_ctor {
-struct TESCondition
-{
-	char data[0x8];
-};
 
 struct BGSProcedureTreeProcedure
 {
@@ -397,7 +399,6 @@ extern "C" void* BGSProcedureTreeConditionalItem_vftable;
 extern "C" void* IProcedureTreeItem_vftable;
 extern "C" void TESCondition_dtor(void* self);
 
-class IProcedure;
 struct BGSProcedureTreeProcedure {
     void* vtable;
     uint64_t Condition_pHead;
@@ -420,8 +421,6 @@ extern "C" void BGSProcedureTreeProcedure_dtor(BGSProcedureTreeProcedure* self)
 
 // @f4 0x140705aa0
 namespace ns_BGSProcedureTreeProcedure_Copy {
-class TESForm;
-class BSFixedString;
 
 class IProcedure
 {
@@ -475,11 +474,6 @@ public:
 
 ProcedureItemFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
-class TESConditionItem;
-struct TESCondition
-{
-    TESConditionItem* pHead;
-};
 
 inline IProcedure* CreateProcedureItem(const BSFixedString& name)
 {
@@ -678,15 +672,8 @@ void BGSProcedureTreeProcedure::Load(TESFile* apFile)
 
 // @f4 0x140705c70
 namespace ns_BGSProcedureTreeProcedure_InitItem {
-class TESForm;
 extern "C" void TESCondition_InitItem(void* self);
 
-class IProcedure;
-struct BGSProcedureTreeProcedure {
-    void* vtable;
-    uint64_t Condition;
-    IProcedure* pProcedure;
-};
 
 extern "C" void BGSProcedureTreeProcedure_InitItem(BGSProcedureTreeProcedure* self, TESForm* arg)
 {
@@ -1187,11 +1174,6 @@ bool BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_GetCombatProcedure() c
 
 // @f4 0x140705ea0
 namespace ns_BGSProcedureTreeProcedure_SetProcedure {
-class IProcedure
-{
-public:
-    virtual ~IProcedure();
-};
 
 class BGSProcedureTreeProcedure
 {
@@ -1927,7 +1909,6 @@ struct BGSProcessParams
 };
 
 // stand-in: what a condition is evaluated on
-class BGSPackageDataList;
 struct ConditionCheckParams
 {
     // src: symbol map (ConditionCheckParams::ConditionCheckParams); out of line
@@ -2324,7 +2305,6 @@ public:
 };
 
 class TESObjectREFR;
-class BGSPackageDataList;
 struct ConditionCheckParams
 {
     void InitFromForm(const TESForm* form);
@@ -2585,7 +2565,6 @@ extern "C" void BGSProcedureTreeStackedExecState_InitLoadGame(BGSProcedureTreeSt
 
 // @f4 0x140706f40
 namespace ns_BGSProcedureTreeSimultaneous_Process {
-class BGSPackageFlagOverrides;
 class BGSProcessContext;
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -2725,7 +2704,6 @@ public:
 };
 
 // What a procedure tree evaluates its conditions with.
-class BGSPackageDataList;
 struct ConditionCheckParams
 {
     ConditionCheckParams();
@@ -3174,7 +3152,6 @@ bool BGSProcedureTreeSimultaneous::GetCanSucceed()
 
 // @f4 0x1407075a0
 namespace ns_BGSProcedureTreeSimultaneousExecState_ChildInfo_SaveGame {
-class CustomActorPackageData;
 extern const char str_empty[];
 
 struct BGSSaveFormBuffer {
@@ -3428,7 +3405,6 @@ struct BGSProcessParams
 };
 
 // stand-in: what a condition is evaluated on
-class BGSPackageDataList;
 struct ConditionCheckParams
 {
     // src: symbol map (ConditionCheckParams::ConditionCheckParams); out of line
@@ -3918,7 +3894,6 @@ namespace ns_ApplyFlagOverrides {
 struct Actor;
 struct ActorPackage;
 struct BGSPackageFlagOverrides;
-struct TaskQueueInterface;
 struct HandleManager;
 
 struct BGSPackageFlagOverrides
@@ -3971,9 +3946,6 @@ struct HandleManager
     uint32_t unk00;
 };
 
-struct TaskQueueInterface
-{
-};
 
 struct Actor
 {
@@ -4835,11 +4807,7 @@ template unsigned SortedInsert(BSTArray<BGSProcedureTreeSimultaneousExecState::C
 
 // @f4 0x140708af0
 namespace ns_BGSTypedItem_ctor {
-struct Condition;
 struct ProcedureDispatch;
-struct TESCondition {
-    Condition* pHead;
-};
 
 extern const ProcedureDispatch BGSProcedureTreeConditionalItem_vftable;
 extern const ProcedureDispatch BGSTypedItem_vftable;

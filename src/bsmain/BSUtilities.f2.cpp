@@ -306,11 +306,6 @@ void BSUtilities::GenerateConvexHull2D(ScrapHeap *apScrapHeap,
 
 // @f4 0x141c953e0
 namespace ns_QuickHull2D {
-class ScrapHeap {
-public:
-  void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-  void Deallocate(void *apMem);
-};
 
 template <class T, class Ops = BSTPointDefaultOps<T>> class BSTPoint2 {
 public:

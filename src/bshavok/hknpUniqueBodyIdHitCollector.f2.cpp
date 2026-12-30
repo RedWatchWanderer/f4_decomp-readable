@@ -28,6 +28,10 @@
 #include "hknpSolverInfo.h"
 #include "shared/hknpStepInput.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/_LIST_ENTRY.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkBlockStreamAllocator.h"
 
 // @f4 0x141db4c10
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -45,11 +49,7 @@ template<class T0> struct hkFreeListArrayElement;
 template<class T0> struct hkSignal1;
 template<class T0, class T1, class T2> struct hkSignal3;
 template<class T0> class hknpGrid;
-struct _LIST_ENTRY;
-struct _RTL_CRITICAL_SECTION;
-struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }

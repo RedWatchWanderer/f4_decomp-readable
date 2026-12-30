@@ -80,6 +80,8 @@
 #include "types/INSTANCE_FILTER.h"
 #include "types/NiStream.h"
 #include "types/NiCamera.h"
+#include "types/GridCellArray.h"
+#include "shared/ReadWriteLock.h"
 
 // @f4 0x14052d6b0
 // Always true (a trivial override).
@@ -274,15 +276,6 @@ bool Cmd_GenerateCoverDebug_Execute(const SCRIPT_PARAMETER* parameters, const ch
 
 // @f4 0x14052dd40
 namespace ns_Script_SetPathSprinting {
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-// The type byte of a form.  src: reasoned name
-struct TESObjectREFR
-{
-    char pad0[0x1A];
-    unsigned char cFormType;  // +0x1A
-};
 
 // The engine log.  src: reasoned name
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -445,7 +438,6 @@ bool Script::ToggleMotionDriven(SCRIPT_PARAMETER const* apParameters, char const
 
 // @f4 0x14052df90
 namespace ns_Script_ToggleControlsDriven {
-struct SCRIPT_PARAMETER;
 class Unknown_Script;
 class Unknown_Locals;
 
@@ -3925,7 +3917,6 @@ struct BSShaderMaterial;
 struct BSShaderProperty;
 struct NiAVObject;
 struct NiObjectNET;
-struct BSFixedString;
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern BSShaderMaterial BSEffectShaderProperty_ms_RTTI;
@@ -3938,9 +3929,6 @@ void BSShaderProperty_SetMaterial(BSShaderProperty* property, BSShaderMaterial* 
 void BSShaderProperty_SetFlag(BSShaderProperty* property, uint32_t flag, bool enable);
 void BSShaderProperty_ClearRenderPasses(BSShaderProperty* property);
 
-struct BSFixedString {
-    const char* pData;
-};
 
 struct RefCounted {
     virtual void LocalUnk00();
@@ -4255,7 +4243,6 @@ struct PointLightData
 };
 
 
-class NiCamera;
 struct NiUpdateData
 {
 	float fTime;
@@ -4849,7 +4836,6 @@ uint32_t TreeNode::ClearSayOnceFlagFunctor(TreeNode* node)
 
 // @f4 0x140535860
 namespace ns_Script_ResetDialogueFlags_MobDialogueFlagResetter_Operate {
-struct ReadWriteLock;
 struct Notifier;
 struct FlagSet;
 
@@ -5133,7 +5119,6 @@ public:
 };
 
 // src: RTTI
-class NiBinaryStream;
 class ConsoleData : public UIMessage
 {
 public:
@@ -11709,19 +11694,6 @@ uint32_t BSPortalGraph::BSPortalGraph_ForEachAlwaysRenderChild_lambda_bd2d5454(v
 // @f4 0x14053f2d0
 namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc {
 class TESFileArray;
-struct TESObjectCELL
-{
-    void* vtable_00;
-    TESFileArray* SourceFiles;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* strFullName;
-    void* GrassCreateLock;
-    void* GrassTaskLock;
-    unsigned int field_40;
-    unsigned char cCellState;
-};
 
 struct GridCellArray
 {
@@ -11760,19 +11732,6 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(GridC
 // @f4 0x14053f380
 namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479 {
 class TESFileArray;
-struct TESObjectCELL
-{
-    void* vtable_00;
-    TESFileArray* SourceFiles;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* strFullName;
-    void* GrassCreateLock;
-    void* GrassTaskLock;
-    unsigned int field_40;
-    unsigned char cCellState;
-};
 
 struct GridCellArray
 {
@@ -12760,11 +12719,6 @@ struct InventoryList;
 struct InventoryObject;
 struct VisitContext;
 
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -12843,7 +12797,6 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
-class GridCellArray;
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;
@@ -12882,7 +12835,6 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
-class GridCellArray;
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;
@@ -12921,7 +12873,6 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
-class GridCellArray;
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;

@@ -44,6 +44,7 @@
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorContextChargingMovement.h"
+#include "BSFixedString.h"
 
 // @f4 0x14087b390
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_SaveGame {
@@ -1804,10 +1805,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTTuple_CombatBeh
 
 // @f4 0x14087dac0
 namespace ns_CombatBehaviorTreeNode_SetName {
-// src: modding community (BSFixedString: one pooled string handle).
-struct BSFixedString {
-    void* pData;  // 00
-};
 
 BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);  // BSFixedString's constructor from text
 void BSFixedString_operator_assign_2(BSFixedString* string, const BSFixedString* other);  // sets the string from another
@@ -2205,9 +2202,6 @@ bool CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSea
 
 // @f4 0x14087e0c0
 namespace ns_CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyWithdraw {
-struct NiPoint3 {
-    uint32_t x, y, z;
-};
 
 struct Quad {
     uint32_t e, f, g, h;
@@ -3839,11 +3833,6 @@ bool CombatBehaviorDynamicSelector_ConditionalChildSelector_Validate(void* apThi
 
 // @f4 0x140881ff0
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc {
-// src: reasoned name. A record whose 32-bit field at +0x20 holds its state.
-struct CombatBehaviorTreeNode {
-    char unk00[0x20];
-    uint32_t uiChildCount;  // 20
-};
 
 // src: reasoned name (one instance of a filter functor template). Whether the record's state is 1; the functor
 // itself is unused.
@@ -3859,11 +3848,6 @@ bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBehavior
 
 // @f4 0x140882000
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc1_bool_float_CombatBehaviorMemberFunc1 {
-// src: reasoned name. A record whose 32-bit field at +0x20 holds its state.
-struct CombatBehaviorTreeNode {
-    char unk00[0x20];
-    uint32_t uiChildCount;  // 20
-};
 
 // src: reasoned name (one instance of a filter functor template). Whether the record's state is 1; the functor
 // itself is unused.
@@ -3879,11 +3863,6 @@ bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBehavior
 
 // @f4 0x140882010
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement {
-// src: reasoned name. A record whose 32-bit field at +0x20 holds its state.
-struct CombatBehaviorTreeNode {
-    char unk00[0x20];
-    uint32_t uiChildCount;  // 20
-};
 
 // src: reasoned name (one instance of a filter functor template). Whether the record's state is 1; the functor
 // itself is unused.
@@ -3899,11 +3878,6 @@ bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBehavior
 
 // @f4 0x140882020
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement_2 {
-// src: reasoned name. A record whose 32-bit field at +0x20 holds its state.
-struct CombatBehaviorTreeNode {
-    char unk00[0x20];
-    uint32_t uiChildCount;  // 20
-};
 
 // src: reasoned name (one instance of a filter functor template). Whether the record's state is 1; the functor
 // itself is unused.
@@ -3919,11 +3893,6 @@ bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBehavior
 
 // @f4 0x140882030
 namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextChargingMovement {
-// src: reasoned name. A record whose 32-bit field at +0x20 holds its state.
-struct CombatBehaviorTreeNode {
-    char unk00[0x20];
-    uint32_t uiChildCount;  // 20
-};
 
 // src: reasoned name (one instance of a filter functor template). Whether the record's state is 1; the functor
 // itself is unused.

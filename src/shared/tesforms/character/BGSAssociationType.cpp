@@ -5,6 +5,7 @@
 #include "shared/ScrapBuffer.h"
 #include "shared/TESModel.h"
 #include "MemoryManager.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x14055b010
 namespace ns_BGSAssociationType_ctor {
@@ -568,10 +569,6 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern char BGSAssociationType_vftable[];
 
-struct BSFixedStringCS
-{
-    uint64_t pData;
-};
 
 struct BGSAssociationType
 {

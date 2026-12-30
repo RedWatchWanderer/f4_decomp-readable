@@ -8,6 +8,7 @@
 #include "types/hknpConstraintSolver.h"
 #include "types/hknpContactConstraintSolver.h"
 #include "types/hknpCheckContactCacheTimers.h"
+#include "types/hknpIdxRange.h"
 
 // Local names in this reconstruction include QualityFlags, triangleVertices, setTriangleVertices,
 // prepareTriangle, prepareShape, relativeTransform, skipLeafShape, destroyChildCache and the Inl suffixes.
@@ -212,7 +213,6 @@ class hknpCsContactJacWriter;
 class hknpSolverVelocity;
 
 struct hknpSolverStep;
-struct hknpIdxRange;
 
 
 struct hknpQueryFilterData {

@@ -38,6 +38,8 @@
 #include "types/BGSKeyword.h"
 #include "types/bhkNPCollisionObject.h"
 #include "types/BGSWorldLocation.h"
+#include "types/MovementMessage.h"
+#include "types/BSPathingNode.h"
 
 // @f4 0x1408467a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -2764,12 +2766,6 @@ extern void BSPathingSolution_dtor(BSPathingSolution *);
 // The location copy and both destructor calls are out of line.
 extern void BSPathingLocation_ctor_2(BSPathingLocation *self, const BSPathingLocation &other);
 extern void BSPathingLocation_dtor(BSPathingLocation *self);
-class MovementMessage;
-struct BSPathingNode {
-  BSPathingLocation Location;
-  MovementMessage* spActionAtNode;
-  NiPoint3 Tangent;
-};
 class BSPathingSolution {
 public:
   long uiRefCount;

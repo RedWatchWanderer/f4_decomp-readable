@@ -29,6 +29,7 @@
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEvent.h"
 #include "types/ScrapHeap.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141643b90
 namespace ns_BSTScatterTableBase_Rehash_ClipGeneratorSaveData {
@@ -3570,9 +3571,6 @@ void BSTScatterTableEntry_SetValue_SavedLookAtModifierData(Object* apThis, Saved
 
 // @f4 0x141647ab0
 namespace ns_BSTScatterTableEntry_SetValue_SavedManualSelectorGeneratorData {
-struct BSFixedString {
-    const char* pData;
-};
 
 struct SavedManualSelectorGeneratorData {
     BSFixedString CurrentGeneratorName;      // 0x00
@@ -6017,13 +6015,7 @@ void hkRefPtr_hkbSymbolIdMap_setAndDontIncrementRefCount(hkbSymbolIdMap** slot, 
 
 // @f4 0x14164a9d0
 namespace ns_hkQueue_hkbEvent_setCapacity {
-class hkbEventPayload;
 class hkbNode;
-struct hkbEvent {
-    void* unk00;
-    hkbEventPayload* m_payload;
-    hkbNode* m_sender;
-};
 
 struct Allocator {
     virtual void unk00();

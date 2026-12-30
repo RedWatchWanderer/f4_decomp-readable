@@ -11621,15 +11621,6 @@ Vector Transform::CombatMathUtilities_Box_TransformPoint(const Vector& input)con
 
 // @f4 0x1409b3980
 namespace ns_CombatMathUtilities_Box_TransformVector {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-};
 
 struct NiMatrix3
 {

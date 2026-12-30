@@ -31,6 +31,11 @@
 #include "types/ScrapHeap.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/ExtraDataList.h"
+#include "types/UIMessage.h"
+#include "types/NiNode.h"
+#include "types/TESContainer.h"
+#include "types/VatsEffectControl.h"
+#include "types/BSInputDeviceManager.h"
 
 // @f4 0x140b178e0
 namespace ns_ExamineMenu_ctor_WorkbenchMenuBase {
@@ -116,7 +121,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-class UIMessage;
 
 // Loads the menus' movies.  src: PC_PDB_2019 (class name)
 class BSScaleformManager {
@@ -201,7 +205,6 @@ class BSPointerHandle : public Untyped {
 // The empty handle.  src: reasoned
 extern const BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
 
-class NiNode;
 
 // The counting policy of a counted pointer.  src: PC_PDB_2019 (class name)
 struct BSTSmartPointerIntrusiveRefCount {
@@ -246,7 +249,6 @@ public:
     Inventory3DManager();
     uint8_t pad000[0x140];
 };
-class TESContainer;
 // A list of the items in a container.  src: PC_PDB_2019 (class name)
 class BGSInventoryList {
 public:
@@ -296,12 +298,6 @@ namespace SendHUDMessage {
 // SendHUDMessage::PopHudMode  // src: PC_PDB_2019 0x140ae1ff0 (the Buffout 4 PDB calls it PushHudMode)
 void SendHUDMessage_PushHudMode(const HUDModeType& mode);
 
-// The VATS screen effect.  src: PC_PDB_2019 (class name)
-class VatsEffectControl {
-public:
-    // src: PC_PDB_2019 (bound name)
-    static void Disable(bool immediate);
-};
 // Whether the VATS screen effect is on.  src: reasoned
 extern bool VatsEffectControl_bEffectEnabled;
 // Flags the crafting menus clear when one opens.  src: reasoned
@@ -517,7 +513,6 @@ class BGSInventoryInterface;
 class ControlMap;
 class PipboyManager;
 class PlayerCharacter;
-class BSInputDeviceManager;
 class BSKeyboardDevice;
 struct BSKeyboardDeviceVirtuals {
   void *slots0[8];
@@ -528,7 +523,6 @@ public:
   BSKeyboardDeviceVirtuals *pVirtuals;
   void Unk08(bool abValue) { pVirtuals->Unk08(this, abValue); }
 };
-class BSInputEnableLayer;
 extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern MenuCursor *BSTSingletonSDMBase_pinstanceS_MenuCursor;
 extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;

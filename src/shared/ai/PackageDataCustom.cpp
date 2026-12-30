@@ -31,6 +31,7 @@
 #include "types/BGSPackageDataNameMap.h"
 #include "types/BGSSaveFormBuffer.h"
 #include "types/TESPackage.h"
+#include "types/TESCustomPackageData.h"
 
 // @f4 0x14071fe20
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -575,11 +576,6 @@ namespace ns_TESCustomPackageData_IsVersionCurrent {
 extern "C" void* TESPackage_GetCustomPackageData(void* self);
 
 class TESPackage;
-struct TESCustomPackageData {
-    uint8_t unk00[0x30];
-    TESPackage* pTemplateParent;
-    uint16_t iVersion;
-};
 
 extern "C" bool TESCustomPackageData_IsVersionCurrent(const TESCustomPackageData* self, uint32_t value)
 {

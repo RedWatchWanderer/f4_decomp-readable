@@ -2998,9 +2998,6 @@ namespace ns_AutoRegisterFactory_ctor_WeaponDrawHandler {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_WeaponDrawHandler[];
 
-struct BSFixedString {
-    const void* pData;
-};
 
 struct FactoryManager {
     void* vftable;       // 00

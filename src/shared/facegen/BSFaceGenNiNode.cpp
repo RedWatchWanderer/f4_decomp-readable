@@ -36,6 +36,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSFaceGenModel.h"
 #include "types/NiRTTI.h"
+#include "types/NiAlphaProperty.h"
 
 // @f4 0x140685150
 namespace ns_BSFaceGenNiNode_lambda_3917b636_operator_call {
@@ -641,7 +642,6 @@ struct BoneMap
 };
 
 // src: PC_PDB_2019 0x140685870
-struct NiNode;
 struct BSFaceGenNiNode
 {
     void FixSkinInstances(NiNode* apRoot, BSTriShape* apTri, bool abWarnOnFail);
@@ -1498,7 +1498,6 @@ namespace ns_BSVisit_TraverseScenegraphGeometries_DoClearMorphingData {
 class NiRTTI;
 class NiNode;
 class NiSwitchNode;
-class NiAlphaProperty;
 
 // src: PC_PDB_2019 (BSVisit::BSVisitControl)
 namespace BSVisit {

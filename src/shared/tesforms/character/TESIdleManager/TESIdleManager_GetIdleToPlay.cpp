@@ -6,6 +6,8 @@
 #include "NiPointer.h"
 #include "shared/TESCondition.h"
 #include "types/ActionInput.h"
+#include "types/TESConditionItem.h"
+#include "types/IDLE_DATA.h"
 
 namespace BSStringPool {
     class Entry;
@@ -24,15 +26,7 @@ class NiFormArray;
 
 
 // src: PC_PDB_2019 class TESCondition (head pointer)
-class TESConditionItem;
 
-// src: PC_PDB_2019 struct IDLE_DATA
-struct IDLE_DATA {
-    unsigned char cLoopMin;   // 0x0
-    unsigned char cLoopMax;   // 0x1
-    unsigned char cFlags;   // 0x2
-    unsigned short sReplayDelay;   // 0x4
-};
 
 // src: PC_PDB_2019 class TESIdleForm (fields up to AnimEventName)
 class TESIdleForm : public TESForm {

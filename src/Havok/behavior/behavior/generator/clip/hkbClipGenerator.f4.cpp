@@ -8,6 +8,8 @@
 #include "havok_base.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "types/hkaAnimation.h"
+#include "types/hkaDefaultAnimationControlMapperData.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x1418aa270
 #pragma push_macro("HK_FORCE_INLINE")
@@ -650,7 +652,6 @@ struct hkbClipGeneratorUtils {
         hkbGeneratorOutput& output);
 };
 
-class hkaDefaultAnimationControlMapperData;
 class hkbClipGenerator {
 public:
     virtual ~hkbClipGenerator();
@@ -1601,7 +1602,6 @@ template <class T> __forceinline void hkArrayUtil_destruct(T* t, int numElements
 }
 
 
-class hkbEventPayload : public hkReferencedObject {};
 
 struct hkbClipTrigger
 {

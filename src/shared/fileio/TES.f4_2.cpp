@@ -6,6 +6,13 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSTEventSource.h"
+#include "types/PositionPlayerEvent.h"
+#include "shared/TESDataHandler.h"
+#include "types/NiNode.h"
+#include "types/NiFogProperty.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESRegion.h"
+#include "types/Sky.h"
 
 // @f4 0x1400f4cc0
 namespace ns_TES_dtor {
@@ -27,7 +34,6 @@ static inline void HeapFree(void* memory)
 }
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-struct PositionPlayerEvent;
 
 template <class Event>
 class BSTEventSink {
@@ -138,17 +144,8 @@ struct Renderer_pPlayer_2 {
     }* vtbl;
 };
 
-struct TESDataHandler {
-    uint8_t unk0000[0x100d];
-    bool bClearingData;
-};
 
-class NiNode;
 class NiDirectionalLight;
-class NiFogProperty;
-class TESObjectCELL;
-class TESRegion;
-class Sky;
 class TESWorldSpace;
 class NavMeshInfoMap;
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {

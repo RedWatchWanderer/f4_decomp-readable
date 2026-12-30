@@ -23,6 +23,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSDefaultObject.h"
+#include "BSTSingletonImplicit.h"
 
 // src: PDB 1.10.155 0x140204c10 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -255,12 +256,6 @@ public:
 };
 
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class ActorValueInfo;
 

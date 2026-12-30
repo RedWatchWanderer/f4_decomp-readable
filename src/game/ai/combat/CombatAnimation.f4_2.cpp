@@ -21,6 +21,7 @@
 #include "types/ActionOutput.h"
 #include "types/BGSActionData.h"
 #include "types/TESActionData.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140ffa4a0
 namespace ns_CombatAnimation_CalculateEventTime {
@@ -42,7 +43,6 @@ struct WeightedClipData {
 };
 }
 
-class ScrapHeap;
 
 
 

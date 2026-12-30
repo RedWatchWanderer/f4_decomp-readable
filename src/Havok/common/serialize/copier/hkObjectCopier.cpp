@@ -317,14 +317,6 @@ void* hkObjectCopier_scalar_deleting_dtor(hkReferencedObject* self, unsigned int
 
 // @f4 0x1419cb8e0
 namespace ns_hkArrayBase_RelArrayFixup_clearAndDeallocate {
-class hkMemoryAllocator {
-public:
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* block, uint32_t bytes);
-};
 
 struct Buffer {
     void* data;
@@ -591,7 +583,6 @@ void hkArrayBase_RelArrayFixup_pushBack(Object* apArg1, void* apArg2, RelArrayFi
 }   // namespace ns_hkArrayBase_RelArrayFixup_pushBack
 
 // @f4 0x1419cba80
-namespace ns_hkRelocationInfo_addFinish {
 class Allocator;
 struct ElementArray;
 
@@ -651,7 +642,6 @@ void hkRelocationInfo::addFinish(int first, uint64_t second)
     entry->second = second;
     ++array->size;
 }
-}   // namespace ns_hkRelocationInfo_addFinish
 
 // @f4 0x1419cbae0
 namespace ns_hkRelocationInfo_addGlobal {

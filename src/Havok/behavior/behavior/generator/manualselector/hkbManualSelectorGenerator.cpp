@@ -10,6 +10,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "hkbContext.h"
+#include "types/hkbCustomIdSelector.h"
 
 // @f4 0x141eed0e0
 namespace ns_hkbManualSelectorGenerator_activate {
@@ -391,7 +392,6 @@ public:
   hkbGenerator *m_fromGenerator;
   hkbGenerator *m_toGenerator;
 };
-class hkbCustomIdSelector;
 class hkbManualSelectorGenerator : public hkbGenerator {
 public:
   hkArray<hkbGenerator *> m_generators;
@@ -765,7 +765,6 @@ void* hkMemoryAllocator_bufAlloc_hkbGenerator(hkMemoryAllocator* allocator, uint
 namespace ns_hkbCustomIdSelector_computeId_short {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct hkbContext;
 struct hkbNode;
 
 class hkbCustomIdSelector

@@ -26,6 +26,8 @@
 #include "types/BSPathingGoal.h"
 #include "types/BSPathingSearchAreaRestrictions.h"
 #include "types/NavmeshSearchDistFromCenterFilter.h"
+#include "types/NavmeshSearchTraversalData.h"
+#include "shared/NavmeshSearchLedgeFilter.h"
 
 // @f4 0x14078a0b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -438,7 +440,6 @@ static_assert(offsetof(AStarSearch3, pStartAStarNode) == 288, "pStartAStarNode")
 static_assert(sizeof(AStarSearch3) == 360, "AStarSearch size");
 
 struct INavmeshSearchFilterSet;
-struct NavmeshSearchTraversalData;
 
 // src: PC_PDB_2019 (BSNavmeshSearch, 440 bytes)
 class BSNavmeshSearch : public AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3> {
@@ -482,8 +483,6 @@ struct NavmeshSearchHighLevelSolutionFilter {
     BSNavmeshArrayLock LockMeshes;
 };
 
-// src: PC_PDB_2019 (NavmeshSearchLedgeFilter, 1 byte)
-struct NavmeshSearchLedgeFilter {};
 
 
 // src: PC_PDB_2019 (NavmeshSearchDoorFilter, 16 bytes)

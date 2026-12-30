@@ -698,9 +698,6 @@ struct NiAVObject;
 struct BSShaderProperty;
 struct ChildObject;
 
-struct BSFixedString {
-    const char* pData;
-};
 
 struct BSShaderProperty {
     virtual void unk00();

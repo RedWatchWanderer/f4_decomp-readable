@@ -216,10 +216,6 @@ struct _FILETIME {
     unsigned long dwHighDateTime;
 };
 
-struct BSSystemFile {
-    unsigned int uiFlags;
-    void* hFile;
-};
 
 extern "C" __declspec(dllimport) int __stdcall SetFileTime(void* file, const _FILETIME* created, const _FILETIME* accessed, const _FILETIME* written);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError(void);
@@ -555,21 +551,14 @@ extern "C" int BSSystemFile_DoGetSize(const BSSystemFile* self, uint64_t* outSiz
 }   // namespace ns_BSSystemFile_DoGetSize
 
 // @f4 0x141b47b50
-namespace ns_BSSystemFile_DoFlush {
 extern "C" __declspec(dllimport) int __stdcall FlushFileBuffers(void* file);
 
-struct BSSystemFile {
-    void* unk00;   // 00
-    void* hFile;  // 08
-    int DoFlush() const;
-};
 
 // src: Windows import (FlushFileBuffers); 0 when the buffers were flushed, else error 6. Name unknown.
 int BSSystemFile::DoFlush() const
 {
     return FlushFileBuffers(hFile) ? 0 : 6;
 }
-}   // namespace ns_BSSystemFile_DoFlush
 
 // @f4 0x141b47b80
 namespace ns_BSSystemFile_DoReadAsync {

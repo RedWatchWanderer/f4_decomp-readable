@@ -1263,8 +1263,6 @@ struct hknpBodyId
     int value;
 };
 
-class hknpBody;
-class hknpMotion;
 struct hknpWorld
 {
     uint8_t pad0[0x20];

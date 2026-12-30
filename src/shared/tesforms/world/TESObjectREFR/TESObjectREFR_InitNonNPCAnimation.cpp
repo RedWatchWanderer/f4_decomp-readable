@@ -27,6 +27,7 @@
 #include "types/BGSOutfit.h"
 #include "types/BGSEquipSlot.h"
 #include "types/BGSBehaviorRootData.h"
+#include "types/DialogueResponse.h"
 
 class NiCamera;
 class NiUpdateData {
@@ -121,7 +122,6 @@ extern void TESObjectREFR_StoreRefAttachNodeInitialPosition(TESObjectREFR *self)
 
 class TESTopicInfo;
 class TESPackage;
-class DialogueResponse;
 class TrapData;
 class BGSInventoryItem {
 public:

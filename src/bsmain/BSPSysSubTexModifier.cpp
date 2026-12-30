@@ -10,6 +10,7 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "types/NiRTTI.h"
+#include "types/BSPSysSubTexModifier.h"
 
 // @f4 0x141cfdb20
 struct CopyableRecord
@@ -37,16 +38,6 @@ void BSPSysSubTexModifier_CopyMembers(CopyableRecord* source, CopyableRecord* de
 namespace ns_BSPSysSubTexModifier_LoadBinary {
 extern "C" void NiPSysModifier_LoadBinary(void* self);
 
-struct BSPSysSubTexModifier {
-    uint8_t unk00[0x30];
-    uint32_t fStartFrame;
-    uint32_t fStartFrameFudge;
-    uint32_t fEndFrame;
-    uint32_t fLoopStartFrame;
-    uint32_t fLoopStartFrameFudge;
-    uint32_t fFrameCount;
-    uint32_t fFrameCountFudge;
-};
 
 struct Vtbl {
     uint8_t unk00[0x28];

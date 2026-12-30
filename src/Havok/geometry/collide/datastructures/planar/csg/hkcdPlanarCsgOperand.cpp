@@ -29,6 +29,7 @@
 #include "types/hkcdPlanarGeometry.h"
 #include "types/hkcdPlanarSolid.h"
 #include "types/hkDataObjectImpl.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141efb600
 namespace ns_hkcdPlanarCsgOperand_GeomSource_ctor_int {
@@ -95,7 +96,6 @@ hkcdPlanarCsgOperand::GeomSource::GeomSource(class hkFinishLoadedObjectFlag)
 // @f4 0x141efb670
 namespace ns_hkcdPlanarCsgOperand_GeomSource_dtor {
 
-class hkcdPlanarGeometry : public hkReferencedObject {};
 
 
 class hkcdPlanarCsgOperand {
@@ -561,7 +561,6 @@ struct TraitBool {};
 }
 
 
-class hkcdPlanarGeometry : public hkReferencedObject {};
 
 
 struct hkcdPlanarCsgOperand {
@@ -1161,9 +1160,6 @@ __forceinline void hkArray<T, Allocator>::clearAndDeallocate()
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
 
-class hkcdPlanarSolid : public hkReferencedObject
-{
-};
 
 // src: PC_PDB_2019 0x141f01290
 template <>
@@ -3399,7 +3395,6 @@ LocalHashSlot* hkArrayBase_hkcdOperandImpl_SrcPoly_reserve(LocalHashTable* table
 
 // @f4 0x141f03080
 namespace ns_hkArrayBase_reserve_hkArray_0_hkcdPlanarGeometryPolygonCollection_PolygonIdDiscriminant {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -3727,15 +3722,9 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 
-class hkcdPlanarSolid : public hkReferencedObject
-{
-};
 
 template void hkArrayBase<hkRefPtr<hkcdPlanarSolid> >::_setSize(hkMemoryAllocator& alloc, int n, const hkRefPtr<hkcdPlanarSolid>& fill);
 }   // namespace ns_hkArrayBase_hkRefPtr_hkcdPlanarSolid_setSize
@@ -4397,7 +4386,6 @@ namespace ns_hkArray_expandOne_hkcdPlanarSolid {
 // Common/Base/Container/hkContainerAllocators.h
 // src: PC_PDB_2019 0x1417f2aa0 (the real name: class hkDataObject & hkArray<class hkDataObject,struct hkContainerHeapAllocator>::expandOne(void)); 0x1414d7200 (hkArrayUtil::_reserveMore)
 
-class hkDataObjectImpl;
 
 // src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObject.h and hkDataObject.inl (the null constructor)
 class hkDataObject
@@ -4580,7 +4568,6 @@ namespace ns_hkArray_expandOne_hkcdPlanarGeometryPolygonCollection {
 // Common/Base/Container/hkContainerAllocators.h
 // src: PC_PDB_2019 0x1417f2aa0 (the real name: class hkDataObject & hkArray<class hkDataObject,struct hkContainerHeapAllocator>::expandOne(void)); 0x1414d7200 (hkArrayUtil::_reserveMore)
 
-class hkDataObjectImpl;
 
 // src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObject.h and hkDataObject.inl (the null constructor)
 class hkDataObject
@@ -5171,9 +5158,6 @@ typedef uint32_t hkUint32;
 
 
 
-class hkcdPlanarGeometry : public hkReferencedObject
-{
-};
 
 class hkcdPlanarCsgOperand : public hkReferencedObject
 {
@@ -5347,9 +5331,6 @@ typedef uint32_t hkUint32;
 
 
 
-class hkcdPlanarSolid : public hkReferencedObject
-{
-};
 
 class hkcdPlanarCsgOperand : public hkReferencedObject
 {

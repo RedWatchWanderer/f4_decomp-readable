@@ -16,6 +16,9 @@
 #include "types/BShkbAnimationGraph.h"
 #include "types/BGSGamebryoSequenceTrigger.h"
 #include "types/BGSGamebryoSequenceGenerator.h"
+#include "havok_base.h"
+#include "types/BGSGamebryoSequenceGeneratorHolderSingleton.h"
+#include "types/NiControllerSequence.h"
 
 // @f4 0x14080ae50
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_ctor {
@@ -65,7 +68,6 @@ extern "C" unsigned tls_index;                     // _tls_index
 extern "C" __declspec(thread) int etMemContextS;       // per-thread traversal tag
 extern "C" const unsigned char BSAnimationConstants_IgnorePrefixSC[];        // BSAnimationConstants::IgnorePrefixSC
 
-struct hkContainerHeapAllocator;                       // src: PC_PDB_2019 0x14080aec0
 template<typename T, typename A> class hkArray;
 
 // hkbBehaviorGraph, as far as this function reads it.  src: PC_PDB_2019 0x14080aec0
@@ -200,16 +202,6 @@ bool BGSGamebryoSequenceGeneratorHolderSingleton::BGSGamebryoSequenceGeneratorHo
 
 // @f4 0x14080b000
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_UpdateSequenceImpl {
-class BGSGamebryoSequenceGeneratorHolderSingleton;
-// The fade entity the alpha is applied to.  src: reasoned name
-struct NiControllerSequence {
-    char pad00[0x30];
-    float m_fSeqWeight;    // +0x30
-    char pad34[0x10];
-    float m_fFrequency;    // +0x44
-    float m_fBeginKeyTime;    // +0x48
-    float m_fEndKeyTime;    // +0x4c
-};
 
 // The fade state passed in.  src: RTTI (FadeState)
 struct BGSGamebryoSequenceGenerator {

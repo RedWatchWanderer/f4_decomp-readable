@@ -42,6 +42,7 @@
 #include "types/TESModel.h"
 #include "types/TESModelTri.h"
 #include "types/FanFgFileDataS.h"
+#include "types/FanFgResidualS.h"
 
 // @f4 0x14066b440
 // Copies the tracked counter into this cell and returns the cell.
@@ -5675,9 +5676,6 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void* self);
 
-struct FanFgResidualS {
-    uint8_t unk00[0x68];
-};
 
 extern "C" void FanFgResidualS_dtor(FanFgResidualS* self)
 {

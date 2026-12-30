@@ -36,6 +36,7 @@
 #include "types/BSInputDeviceManager.h"
 #include "types/BSGFxFunctionBase.h"
 #include "types/IUIMessageData.h"
+#include "types/BSUIMessageData.h"
 
 // @f4 0x14126f6c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -2173,13 +2174,6 @@ public:
 };
 
 
-// A message data holding a string, a fixed string or one value.  src: PC_PDB_2019 BSUIMessageData (layout)
-class BSUIMessageData : public IUIMessageData {
-public:
-    void* pString;
-    const char* FixedString;
-    uint32_t uiData;
-};
 
 // The data of a user event message: the event's ID.
 class Unknown_EventData : public IUIMessageData {
@@ -2527,9 +2521,6 @@ struct BSFixedStringCS {
   const char *QString() const;
   ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
 };
-struct BSFixedString {
-  const char *pData;
-};
 extern BSFixedString PipboyInventoryData_FavoriteKeySC, PipboyInventoryData_TextKeySC, PipboyInventoryData_CountKeySC,
     PipboyInventoryData_FavoriteIconTypeKeySC, PipboyInventoryData_ValueTypeKeySC, PipboyInventoryData_ValueKeySC, PipboyInventoryData_DamageTypeKeySC, PipboyInventoryData_FilterFlagKeySC,
     PipboyInventoryData_ItemCardInfoKeySC;
@@ -2737,10 +2728,6 @@ int lambda_eaef85d283fa556c9c45e047921135dd::operator()(
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_91747953 {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

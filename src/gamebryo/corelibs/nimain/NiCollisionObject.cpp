@@ -9,6 +9,8 @@
 #include "NiAVObject.h"
 #include "NiRefObject.h"
 #include "NiObject.h"
+#include "types/NiStream.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x142971c20
 void NiObject_CopyMembers();
@@ -88,32 +90,8 @@ bool NiCollisionObject_RegisterStreamables(NiCollisionObject* object, void* valu
 
 // @f4 0x142971cf0
 namespace ns_NiCollisionObject_SaveBinary {
-class NiStream;
-struct NiCollisionObject;
 
-class NiStream
-{
 
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void RegisterFixedString();
-	virtual void RegisterSaveObject();
-	virtual void ChangeObject();
-	virtual void GetLinkIDFromObject();
-	virtual void SaveLinkID(unsigned __int64);
-};
-
-struct NiCollisionObject
-{
-	char pad00[0x10];
-	unsigned __int64 m_pkSceneObject;
-};
 
 void NiObject_SaveBinary();
 
@@ -125,18 +103,11 @@ void NiCollisionObject_SaveBinary(NiCollisionObject* apThis, NiStream& apArg1)
 }   // namespace ns_NiCollisionObject_SaveBinary
 
 // @f4 0x142971d30
-namespace ns_NiCollisionObject_IsEqual {
 // src: PC_PDB_2019 0x142971d30
 
 
 
 
-class NiCollisionObject : public NiObject
-{
-public:
-    NiAVObject* m_pkSceneObject;
-    virtual bool IsEqual(NiObject* pkObject);
-};
 
 bool NiCollisionObject::IsEqual(NiObject* pkObject)
 {
@@ -149,7 +120,6 @@ bool NiCollisionObject::IsEqual(NiObject* pkObject)
 
     return true;
 }
-}   // namespace ns_NiCollisionObject_IsEqual
 
 // @f4 0x142971d90
 namespace ns_NiCollisionObject_ctor_NiAVObject {

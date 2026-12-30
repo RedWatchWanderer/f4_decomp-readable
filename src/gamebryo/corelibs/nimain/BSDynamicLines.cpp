@@ -16,6 +16,8 @@
 #include "types/BSGeometry.h"
 #include "types/NiCloningProcess.h"
 #include "NiBound.h"
+#include "shared/NiBinaryStream.h"
+#include "types/NiStream.h"
 
 // @f4 0x142976910
 namespace ns_BSDynamicLines_CopyMembers {
@@ -173,29 +175,7 @@ void BSDynamicLines_RegisterStreamables(void)
 
 // @f4 0x142976b10
 namespace ns_BSDynamicLines_SaveBinary {
-// Binary stream (NiBinaryStream layout): raw writes go through slot 6, the running position follows the vtable.
-struct NiBinaryStream
-{
-    virtual ~NiBinaryStream();
-    virtual void Slot01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t WriteRaw(const void* buffer, uint32_t size);
 
-    uint64_t m_uiAbsoluteCurrentPos;  // 0x08
-
-    // Writes size bytes and advances the position.
-    void Write(const void* buffer, uint32_t size) { m_uiAbsoluteCurrentPos += WriteRaw(buffer, size); }
-};
-
-// Scene-graph stream (NiStream layout); only the binary stream is used here.
-struct NiStream
-{
-    uint8_t unk000[0x3a0];
-    NiBinaryStream* m_pkOstr;  // 0x3a0
-};
 
 // Dynamic line geometry (BSDynamicLines, RTTI).
 struct BSDynamicLines

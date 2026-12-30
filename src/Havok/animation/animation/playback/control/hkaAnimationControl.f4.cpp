@@ -52,10 +52,6 @@ namespace ns_hkaAnimationControl_dtor {
 
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
 
 template <class T>

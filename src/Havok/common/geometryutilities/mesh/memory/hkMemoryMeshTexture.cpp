@@ -7,6 +7,7 @@
 #include "shared/ThreadData.h"
 #include "havok_base.h"
 #include "types/hkClass.h"
+#include "types/hkImage.h"
 
 // @f4 0x141f5d3f0
 // Empty stub: returns immediately without touching any state.
@@ -18,7 +19,6 @@ namespace ns_hkMemoryMeshTexture_Sampler_getImage {
 // src: PC_PDB_2019 0x141f5d400
 // hkMemoryMeshTexture::Sampler::getImage
 
-class hkImage;
 
 // A string that keeps static data as a tagged pointer; c_str() clears the tag.
 class hkStringPtr

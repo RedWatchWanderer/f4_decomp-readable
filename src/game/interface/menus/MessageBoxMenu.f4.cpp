@@ -27,6 +27,7 @@
 #include "types/UIMessage.h"
 #include "types/HUDModeType.h"
 #include "types/HUDModeInitParams.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 // @f4 0x1412ad0b0
 namespace ns_MessageMenuManager_dtor {
@@ -1025,7 +1026,6 @@ public:
     uint8_t pad40[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 enum BSEventNotifyControl {
     kContinue = 0,
 };

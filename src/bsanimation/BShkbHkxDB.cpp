@@ -1683,7 +1683,6 @@ template <class Traits> struct REntryCache {
   template <class F> ResourceEntry *Acquire(const ID &, const F &);
 };
 } // namespace BSResource
-class BSAnimationDBData;
 template <class T> struct NiPointer {
   T *ptr;
   NiPointer() : ptr(0) {}
@@ -2539,9 +2538,6 @@ namespace ns_AutoRegisterFactory_ctor_hkxDBData {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_hkxDBData[];
 
-struct BSFixedString {
-    const void* pData;
-};
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -5732,7 +5728,6 @@ TaggedRBNode* PruneExpiredTreeNodes(RBTreeOwner* owner, TaggedRBNode** freeList)
 }   // namespace ns_BSResource_Streamer_PruneHeadProcessed_BSAnimationDBData
 
 // @f4 0x1414ad010
-namespace ns_BSTSingletonImplicit_QInstance_BSAnimationDBData {
 // src: PC_PDB_2019 0x1414ad010
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSAnimationDBData>,64,BSTSingletonImplicit> >::QInstance
 
@@ -5762,12 +5757,6 @@ public:
     Entry* pEntries;                    // 620 (N = 64)
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<BSAnimationDBData>, 32, BSTSingletonImplicit> FactoryInstance;
 
@@ -5817,7 +5806,6 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
     }
     return BSTSingletonImplicit_instance_BSAnimationDBData;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_BSAnimationDBData
 
 // @f4 0x1414ad300
 namespace ns_BSTFactoryManager_RegisterFactory_BSAnimationDBData {

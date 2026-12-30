@@ -13,6 +13,7 @@
 #include "shared/RCntPtr.h"
 #include "shared/ScaleformHeap.h"
 #include "shared/CheckResult.h"
+#include "shared/ASStringNode.h"
 
 // @f4 0x1421ba950
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_30 {
@@ -7875,12 +7876,6 @@ void* Scaleform_GFx_AS3_Impl_Coerce_Scaleform_GFx_AS3_Value_bool_ctor(void* apAr
 namespace ns_Scaleform_GFx_AS3_DefArgs2_ctor_ASString {
 struct LocalSource;
 
-struct ASStringNode {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    long RefCount;
-};
 
 struct Value {
     uint32_t flags;
@@ -8537,7 +8532,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_ASString_unsigned_long_c
 struct Scaleform_GFx_AS3_Value;
 struct VM;
 struct StringManager;
-struct ASStringNode;
 struct Scaleform_GFx_AS3_CheckResult;
 struct Scaleform_GFx_AS3_DefArgs1_ulong;
 
@@ -8546,15 +8540,6 @@ struct Scaleform_GFx_AS3_DefArgs1_ulong
     unsigned int _0;
 };
 
-struct ASStringNode
-{
-    const char *pData;
-    void *pManager;
-    void *pLower;
-    unsigned int RefCount;
-    unsigned int HashFlags;
-    unsigned int Size;
-};
 
 struct StringManager
 {
@@ -12117,13 +12102,6 @@ namespace ns_Scaleform_GFx_AS3_DefArgs3_dtor_Value_bool {
 struct FlagObject;
 struct LocalRefCounted;
 
-struct ASStringNode
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    int32_t RefCount;
-};
 
 struct Item
 {
@@ -18437,7 +18415,6 @@ bool Scaleform_HashSetBase_ConstIterator_IsEnd_fl_net(Outer* object)
 
 // @f4 0x1421c7660
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingBinary {
-struct ASStringNode { const char* pData; };
 struct URLLoader {
     char pad[0x80];
     ASStringNode* pNode;
@@ -21142,13 +21119,6 @@ void NetConnection::connectedProxyTypeGet(ASString&)
 
 // @f4 0x1421c9920
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_contentTypeGet {
-struct ASStringNode
-{
-    uint64_t pData;
-    uint64_t pManager;
-    uint64_t pLower;
-    int32_t RefCount;
-};
 
 struct URLRequest
 {
@@ -21645,10 +21615,6 @@ struct Socket {
     void endianSet(void* unused, const char*** nameHolder);
 };
 
-struct ASStringNode {
-    uint8_t unk00[0x18];
-    uint32_t RefCount;
-};
 
 struct Error {
     uint64_t unk00;
@@ -22056,13 +22022,6 @@ void URLRequest::manageCookiesSet(const Value&, bool)
 
 // @f4 0x1421ca980
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_methodGet_ASString {
-struct ASStringNode
-{
-    uint64_t pData;
-    uint64_t pManager;
-    uint64_t pLower;
-    int32_t RefCount;
-};
 
 struct URLRequest
 {

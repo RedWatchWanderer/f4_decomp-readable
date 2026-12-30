@@ -13,6 +13,7 @@
 #include "shared/BGSSceneAction.h"
 #include "types/TESConditionItem.h"
 #include "types/MenuTopicManager.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x14058d1b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -424,7 +425,6 @@ void BGSScene::RunScene() throw() {
 namespace ns_BGSScene_SetSceneRandomDialoguePack {
 class Actor;
 class TESObjectREFR;
-class TESObjectCELL;
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject() throw();

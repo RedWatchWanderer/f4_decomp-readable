@@ -7,6 +7,7 @@
 #include "types/hkCriticalSection.h"
 #include "types/hkClass.h"
 #include "types/hkLocalFrame.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x14198e890
 #pragma push_macro("HKB_DECLARE_NON_REF_ALLOCATOR")
@@ -20,7 +21,6 @@ class hkbAssetBundle : public hkReferencedObject {};
 class hkaMirroredSkeleton;
 class hkbSymbolIdMap;
 class hkbBehaviorGraph;
-class hkaAnimation;
 class hkaAnimationBinding;
 class hkaBoneAttachment;
 class hkaMeshBinding;

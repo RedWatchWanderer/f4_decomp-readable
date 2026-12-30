@@ -1,6 +1,12 @@
 // Functions of game/ai/combat/CombatAIFormulas_Cover in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "types/CombatInventory.h"
+#include "types/CombatController.h"
+#include "shared/CombatRange.h"
+#include "Actor.h"
+#include "AITimeStamp.h"
+#include "types/CombatState.h"
 
 // @f4 0x14123cc10
 extern const float fCombatCoverActiveRangeMultMax_uValue_str;
@@ -9,30 +15,9 @@ extern const float fCombatCoverActiveRangeMultMin_uValue_str;
 extern const float fCombatCoverActiveRangeOffsetMin_uValue_str;
 extern const float fCombatCoverMinimumActiveRange_uValue_str;
 
-struct CombatInventory
-{
-    uint8_t unk000[0x1b0];
-    float fMaxRange;  // 0x1b0
-};
 
-struct CombatController
-{
-    uint8_t unk00[0x50];
-    CombatInventory* pCombatInventory;  // 0x50
-};
 
-// A pair of floats (x, y).
-struct CombatRange
-{
-    float fMinRange;
-    float fMaxRange;
-};
 
-struct Actor
-{
-    uint8_t unk000[0x328];
-    CombatController* pCombatController;  // 0x328
-};
 
 void CombatAIFormulas_CalcActiveOptimalRanges(Actor* source, void* context, CombatRange* values);
 
@@ -65,16 +50,7 @@ extern float fCombatCoverBlindFireChanceBonusLastAttackedTime_uValue_str;   // r
 extern float fCombatCoverBlindFireChanceBonusMult_uValue_str;   // recent multiplier
 extern float AITimer_fTimer;   // current game time
 
-struct AITimeStamp
-{
-    float fTimeStamp;
-};
 
-struct CombatState
-{
-    char unk00[0x5c];
-    AITimeStamp fLastAttackedTimeStamp;      // 5c
-};
 
 struct TimedLink
 {

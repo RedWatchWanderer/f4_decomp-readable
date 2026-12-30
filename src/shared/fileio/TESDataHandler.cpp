@@ -87,6 +87,12 @@
 #include "types/BGSStoryManagerBranchNode.h"
 #include "types/BGSStoryManagerQuestNode.h"
 #include "types/BGSStoryManagerEventNode.h"
+#include "types/ExtraDataList.h"
+#include "types/_FILETIME.h"
+#include "types/_WIN32_FIND_DATAA.h"
+#include "types/QueuedItem.h"
+#include "shared/ItemList.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x14010dfe0
 namespace ns_TESDataHandler_lambda_3917b636_operator_call {
@@ -420,7 +426,6 @@ void TESDataHandler::CleanUpBadForms()
 
 // @f4 0x14010eeb0
 namespace ns_TESDataHandler_NotUniqueID {
-class TESDataHandler;
 struct Form { char pad[0x1a]; uint8_t type; };
 
 void MemoryManager_AutoScrapBuffer_ctor_uint64(char**, size_t, unsigned int);
@@ -569,7 +574,6 @@ void TESDataHandler_EnumReferencesCloseToPoint(TESDataHandler* unused, void* sen
 
 // @f4 0x1401125e0
 namespace ns_TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL {
-class TESDataHandler;
 struct TESObjectCELL {
     uint8_t pad0[0x40];
     uint8_t flags;
@@ -1442,7 +1446,6 @@ namespace ns_TESDataHandler_AssignToCell {
 class TESWorldSpace;
 class TESObjectCELL;
 class TESBoundObject;
-class ExtraDataList;
 class TESObjectLAND;
 class NavMeshArray;
 class BSActiveGraphIfInactiveEvent;
@@ -1675,7 +1678,6 @@ public:
     float x, y, z;
 };
 
-class TESObjectCELL;
 class TESWorldSpace;
 
 class TESObjectREFR
@@ -2025,15 +2027,6 @@ void TESDataHandler::ClearFileList()
 namespace ns_TESDataHandler_FindAndInsertFiles {
 typedef void *HANDLE;
 static const unsigned MAX_PATH = 260;
-struct _FILETIME {
-  unsigned long low, high;
-};
-struct _WIN32_FIND_DATAA {
-  unsigned long dwFileAttributes;
-  _FILETIME ftCreationTime, ftLastAccessTime, ftLastWriteTime;
-  unsigned long nFileSizeHigh, nFileSizeLow, dwReserved0, dwReserved1;
-  char cFileName[260], cAlternateFileName[14];
-};
 extern "C" __declspec(dllimport) long __stdcall
 CompareFileTime(const _FILETIME *, const _FILETIME *);
 enum {
@@ -2460,11 +2453,6 @@ namespace ns_TESDataHandler_CheckModsLoaded {
 extern "C" void* pPlayer_2;
 extern "C" int BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_cdd53177(void* self, void** out);
 
-struct TESDataHandler {
-    uint8_t unk00[0xfc0];
-    uint8_t unk_fc0[0x18];
-    uint8_t unk_ff8[0x18];
-};
 
 extern "C" uint8_t TESDataHandler_CheckModsLoaded(TESDataHandler* self, bool flag)
 {
@@ -5218,7 +5206,6 @@ bool ObjectSearch::TESDataHandler_lambda_79303b83_operator_call(NamedObject* obj
 // @f4 0x14011e970
 namespace ns_TESDataHandler_lambda_2e7a9eb9_operator_call {
 struct ExtraList;
-struct BGSEquipSlot;
 
 // Component at 0xf0 of a member: slot 7 returns its extra data list.
 class ExtraOwner
@@ -5261,11 +5248,6 @@ struct GroupOwner
 };
 
 class ActorValueInfo;
-struct BGSEquipSlot
-{
-    uint8_t unk00[0x40];
-    ActorValueInfo* pConditionActorValue;  // 0x40
-};
 
 // What the callback searches with.
 struct MemberSearch
@@ -7794,17 +7776,9 @@ void TESDataHandler::ForEachFormOfType(int32_t formType)
 
 // @f4 0x1401211f0
 namespace ns_TESObjectREFR_ForEachInventoryItem_BarterFindFunctor {
-struct QueuedItem;
-struct ItemList;
 struct EventSource;
 struct EventManager;
 
-// BSSpinLock (public modding-community layout).
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // Shared pending-item storage guarded by its own lock.
 struct BGSInventoryList
@@ -10900,10 +10874,6 @@ BGSLoadFormBuffer* BGSLoadFormBuffer_ctor(BGSLoadFormBuffer* apThis)
 
 // @f4 0x140123fa0
 namespace ns_BGSStoryManagerNodeBase_ctor {
-struct TESCondition
-{
-	char data[0x8];
-};
 
 struct BGSStoryManagerNodeBase
 {
@@ -11992,10 +11962,6 @@ void BGSStoryManagerBranchNode_dtor(BGSStoryManagerBranchNode* node)
 
 // @f4 0x140124ef0
 namespace ns_BGSStoryManagerNodeBase_dtor {
-struct TESCondition
-{
-	char data[0x8];
-};
 
 struct BGSStoryManagerNodeBase
 {
@@ -13292,10 +13258,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct TESCondition
-{
-	char data[0x8];
-};
 
 struct BGSStoryManagerNodeBase
 {
@@ -15005,7 +14967,6 @@ void BGSLoadGameBuffer::DeleteBuffer()
 namespace ns_BGSSaveLoadScrapBuffer_DeleteBuffer {
 // A scrap-heap-backed array: the data block, the heap that owns it and the
 // element count.  src: reasoned name (BSScrapArray layout)
-class ScrapHeap;
 struct BGSSaveLoadScrapBuffer
 {
     void* pBuffer;        // 0x00

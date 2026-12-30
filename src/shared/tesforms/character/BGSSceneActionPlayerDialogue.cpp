@@ -24,6 +24,7 @@
 #include "types/TESTopicInfo.h"
 #include "types/BGSSceneActionConversationBase.h"
 #include "types/ExtraDataList.h"
+#include "types/MemoryManager.h"
 
 // @f4 0x1402c40d0
 namespace ns_BGSSceneActionPlayerDialogue_lambda_3917b636_operator_call {
@@ -937,7 +938,6 @@ int BGSSceneActionPlayerDialogue_lambda_c43562b3_operator_call(Target** slot)
 // @f4 0x1402c6520
 namespace ns_EvaluateSpeechChallengeText {
 class TESTopicInfo;
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();

@@ -34,6 +34,7 @@
 #include "BSExtraData.h"
 #include "types/ActiveEffect.h"
 #include "types/ActorMagicCaster.h"
+#include "types/ActorMover.h"
 template <class T>
 class BSTArrayConstIterator
 {
@@ -369,7 +370,6 @@ public:
 
 class AIProcess;
 struct ActorCPMEvent;
-class ActorMover;
 class BGSDialogueBranch;
 class BGSKeyword;
 class BGSLocation;

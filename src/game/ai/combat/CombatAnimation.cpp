@@ -30,6 +30,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BGSAction.h"
 #include "types/ScrapHeap.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140ff9560
 namespace ns_CombatAnimation_lambda_3917b636_operator_call {
@@ -629,10 +630,6 @@ public:
 
 
 
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-};
 
 
 
@@ -830,10 +827,6 @@ bool CombatAnimation_FindAnimation_float(SearchState* search, float centerX, flo
 
 // @f4 0x140ffa0d0
 namespace ns_CombatAnimation_Execute_Actor_ANIM {
-class Actor;
-struct BSFixedString {
-    void* pData;
-};
 
 struct ClipData {
     uint64_t unk00;
@@ -1227,7 +1220,6 @@ bool CombatMovementAnimation::FindAnimation(float minDistance, float maxDistance
 }   // namespace ns_CombatMovementAnimation_FindAnimation
 
 // @f4 0x140ffaa50
-namespace ns_CombatMovementAnimation_Execute {
 struct CombatMovementAnimation;
 
 struct CombatMovementAnimation
@@ -1243,7 +1235,6 @@ void CombatMovementAnimation::Execute()
 {
 	CombatAnimation_ExecuteTween_float(this, fMovementDirection);
 }
-}   // namespace ns_CombatMovementAnimation_Execute
 
 // @f4 0x140ffaa70
 namespace ns_CombatAnimation_lambda_0dd91ace_operator_call {
@@ -1713,7 +1704,6 @@ uint32_t BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_Add(A
 }   // namespace ns_BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_Add
 
 // @f4 0x140ffb1c0
-namespace ns_CombatAnimation_SetEvent {
 void BSFixedString_operator_assign(BSSpinLock* lock);
 void AnimationSystemUtils_UtilsClipData_dtor(void* element);
 
@@ -1760,7 +1750,6 @@ void CombatAnimation::SetEvent()
 		eState = 0;
 	}
 }
-}   // namespace ns_CombatAnimation_SetEvent
 
 // @f4 0x142ab7650
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAnimation {

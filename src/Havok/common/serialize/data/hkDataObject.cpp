@@ -6,6 +6,7 @@
 #include "shared/hkDataObject.h"
 #include "types/hkDataObjectImpl.h"
 #include "types/hkDataWorld.h"
+#include "types/hkDataClass_MemberInfo.h"
 
 // @f4 0x1419384f0
 struct ArgumentList
@@ -115,10 +116,6 @@ void hkDataObject_destroyMember(Object* apArg1)
 
 // @f4 0x141938550
 namespace ns_hkDataClass_getAllDeclaredMemberInfo {
-// One declared member descriptor occupies 0x20 bytes.
-struct hkDataClass_MemberInfo {
-    uint8_t reserved[0x20];
-};
 
 // A (non-owning) view of the array the descriptors are written into.
 struct hkArrayBase_hkDataClass_MemberInfo {
@@ -159,7 +156,6 @@ void hkDataClass::getAllDeclaredMemberInfo(hkArrayBase_hkDataClass_MemberInfo& m
 // @f4 0x1419385d0
 namespace ns_hkDataClass_getCinfo {
 namespace hkTypeManager { struct Type; }
-class hkDataWorld;
 
 struct hkDataClass_MemberInfo
 {
@@ -244,7 +240,6 @@ void hkDataWorld::setClassVersion(hkDataClass& klass, int newVersion) {}
 
 // @f4 0x141938710
 namespace ns_hkDataWorld_removeClass {
-class hkDataClass;
 
 class hkDataWorld
 {
@@ -261,7 +256,6 @@ void hkDataWorld::removeClass(hkDataClass& klass)
 // @f4 0x141938720
 namespace ns_hkDataWorld_setClassVersion {
 // src: PC_PDB_2019 0x141938720
-class hkDataClass;
 namespace hkTypeManager { struct Type; }
 class hkDataWorld {
 public:
@@ -285,7 +279,6 @@ void hkDataWorld::hkDataWorld_setClassParent()
 
 // @f4 0x141938740
 namespace ns_hkDataWorld_addClassMember {
-class hkDataObjectImpl;
 
 
 
@@ -304,7 +297,6 @@ void hkDataWorld::renameClassMember(hkDataClass& klass, const char* oldName, con
 
 // @f4 0x141938750
 namespace ns_hkDataWorld_setClassMemberDefault {
-class hkDataObjectImpl;
 
 
 
@@ -323,7 +315,6 @@ void hkDataWorld::setClassMemberDefault(hkDataClass& klass, const char* name, co
 
 // @f4 0x141938760
 namespace ns_hkDataWorld_renameClassMember {
-class hkDataObjectImpl;
 
 
 
@@ -353,7 +344,6 @@ void hkDataWorld::removeClassMember(hkDataClass& klass, const char* name)
 
 // @f4 0x141938780
 namespace ns_hkDataWorld_findObjectsByBaseClass {
-class hkDataObjectImpl;
 
 
 
@@ -372,7 +362,6 @@ void hkDataWorld::castObject(hkDataObject& obj, const hkDataClass& objClass)
 
 // @f4 0x141938790
 namespace ns_hkDataWorld_findObjectsByExactClass {
-class hkDataObjectImpl;
 
 
 

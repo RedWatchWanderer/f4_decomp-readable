@@ -2,13 +2,9 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <stddef.h>
+#include "types/PackageLocation.h"
 
 // @f4 0x140722e10
-// An object a package data owns and deletes through its virtual destructor.  src: reasoned
-class PackageLocation {
-public:
-    virtual ~PackageLocation();
-};
 
 // src: RTTI (TESPackageData)
 class TESPackageData {

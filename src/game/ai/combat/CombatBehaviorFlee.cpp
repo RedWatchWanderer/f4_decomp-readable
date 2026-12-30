@@ -71,6 +71,10 @@
 #include "shared/CombatPathController.h"
 #include "types/CombatBehaviorTreeCreateContextNodeBase.h"
 #include "types/CombatState.h"
+#include "BSFixedString.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/CombatGroup.h"
+#include "types/CombatController.h"
 
 // @f4 0x14113a520
 namespace ns_CombatBehaviorFlee_lambda_3763db3e_ctor {
@@ -474,10 +478,6 @@ extern "C" void CombatStaticBlackboard_SaveGame_CombatBehaviorContextFlee(void* 
 extern "C" void BGSWorldLocation_SaveGame(void* self, void* arg);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
-struct CombatBehaviorContextHide {
-    uint8_t unk00[0x18];
-    float fUnreachableTargetDistance;
-};
 
 struct BGSSaveFormBuffer {
     uint8_t unk00[8];
@@ -503,15 +503,10 @@ extern "C" void CombatBehaviorContextHide_SaveGame(CombatBehaviorContextHide* se
 
 // @f4 0x14113cfc0
 namespace ns_CombatBehaviorContextHide_LoadGame {
-class BGSLoadFormBuffer;
 extern "C" void CombatStaticBlackboard_LoadGame_CombatBehaviorContextFlee(void* self);
 extern "C" void BGSWorldLocation_LoadGame(void* self, void* src);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* dst, uint32_t count, uint32_t itemSize);
 
-struct CombatBehaviorContextHide {
-    uint8_t unk00[0x18];
-    uint32_t fUnreachableTargetDistance;
-};
 
 extern "C" void CombatBehaviorContextHide_LoadGame(CombatBehaviorContextHide* self, BGSLoadFormBuffer* arg)
 {
@@ -2318,23 +2313,8 @@ struct CombatPath
 	MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindCover* vtbl;
 };
 
-struct CombatGroup
-{
-	uint8_t pad00[0x30];
-	uint32_t MemberArray_iSize; // 0x30
-};
 
-struct CombatController
-{
-	uint8_t pad00[0x40];
-	CombatGroup* pCombatGroup; // 0x40
-};
 
-struct Actor
-{
-	uint8_t pad00[0x328];
-	CombatController* pCombatController; // 0x328
-};
 
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindCover flags);
 bool CombatPathUtilities_CheckUseSharedPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindCover flags);
@@ -2414,23 +2394,8 @@ struct CombatPath
 	MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlee* vtbl;
 };
 
-struct CombatGroup
-{
-	uint8_t pad00[0x30];
-	uint32_t MemberArray_iSize; // 0x30
-};
 
-struct CombatController
-{
-	uint8_t pad00[0x40];
-	CombatGroup* pCombatGroup; // 0x40
-};
 
-struct Actor
-{
-	uint8_t pad00[0x328];
-	CombatController* pCombatController; // 0x328
-};
 
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlee flags);
 bool CombatPathUtilities_CheckUseSharedPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlee flags);
@@ -3059,22 +3024,7 @@ struct SmartPtr {
     }
 };
 
-struct CombatPathingGoalPolicyFlee {
-    uint64_t u00;
-    float Location_x;
-    float Location_y;
-    float Location_z;
-    float fMinDistance;
 
-    CombatPathingGoalPolicyFlee(const CombatPathingGoalPolicyFlee& o)
-        : u00(o.u00), Location_x(o.Location_x), Location_y(o.Location_y), Location_z(o.Location_z), fMinDistance(o.fMinDistance) {}
-};
-
-struct CombatPathingSearchPolicyStandard {
-    uint64_t u00;
-    uint64_t pRequest;
-    uint64_t u10;
-};
 
 struct Request {
     SmartPtr sp;
@@ -5114,10 +5064,6 @@ void LoadObject<BSTTuple<TESObjectREFR*, AITimeStamp> >(BGSLoadGameBuffer* apLoa
 namespace ns_CombatBlackboardUtilities_SaveObject_BSTTuple_TESObjectREFR_AITimeStamp {
 struct Arg1;
 
-struct AITimeStamp
-{
-	char data[0x8];
-};
 
 struct Arg1
 {
@@ -14924,10 +14870,6 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorFleeThroughDoo
 
 // @f4 0x141149fa0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFleeToAlly_GetClassType {
-struct BSFixedString
-{
-    uint64_t pData;
-};
 
 extern BSFixedString CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFleeToAlly;
 extern uint32_t CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFleeToAlly; // initialisation flags of the function-local name object

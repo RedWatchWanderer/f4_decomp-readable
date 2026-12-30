@@ -312,8 +312,6 @@ struct BGSSaveGameBuffer {
     }
 };
 
-struct DetectionLevels { int16_t current, previous; };
-struct AITimeStamp { float value; };
 void DetectionLevels_SaveGame(const DetectionLevels*, BGSSaveGameBuffer&);
 void AITimeStamp_SaveGame(const AITimeStamp*, BGSSaveGameBuffer&);
 class DetectionState : public NiRefObject {

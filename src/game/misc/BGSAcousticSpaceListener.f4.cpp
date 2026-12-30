@@ -27,7 +27,6 @@ extern const void* const BSTArrayBase_IAllocatorFunctor_vftable[];   // BSTArray
 extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];   // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable
 
 // Hands out array blocks from the thread's scrap heap.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pScrapHeap(nullptr), data(nullptr), capacity(0) {}

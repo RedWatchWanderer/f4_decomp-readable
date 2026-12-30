@@ -1,13 +1,13 @@
 #include "f4_common.h"
+#include "types/hkbCharacter.h"
+#include "types/hkbBehaviorGraph.h"
+#include "types/hkbNode.h"
+#include "types/hkbVariableBindingSet.h"
 
-struct hkbCharacter;
-struct hkbBehaviorGraph;
-struct hkbNode;
 struct BSNavmeshInfo {
     uint8_t unk00[0x40];
     hkbBehaviorGraph* graph;
 };
-struct hkbVariableBindingSet;
 bool BSNavmesh_IsWaterTriangle(hkbVariableBindingSet* set, uint16_t index);
 bool BSNavmesh_ComputeTriangleZForLocation(hkbBehaviorGraph* graph, uint16_t index, struct BSPathingLocation* ref, void* value);
 void BSNavmeshInfo_GetNavMesh(BSNavmeshInfo* bindings, hkbVariableBindingSet** out);

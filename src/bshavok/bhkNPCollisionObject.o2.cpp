@@ -15,6 +15,7 @@
 #include "types/bhkNPCollisionObjectBase.h"
 #include "types/NiCollisionObject.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/bhkPhysicsSystem.h"
 
 // @f4 0x141d7f260
 class bhkNPCollisionObject;
@@ -164,7 +165,6 @@ bool bhkPhysicsSystem_HasInstanceInWorld(void* p);
 void bhkPhysicsSystem_CreateInstance(void* p, void* arg, const Transform* t);
 hknpBody* bhkNPCollisionObject_AccessBody(void* self);
 
-class bhkPhysicsSystem;
 class bhkNPCollisionObject
 {
 public:
@@ -647,7 +647,6 @@ struct Object2;
 struct Object3;
 struct hkVector4f;
 
-class bhkPhysicsSystem;
 struct bhkNPCollisionObject
 {
     uint8_t pad0[0x20];

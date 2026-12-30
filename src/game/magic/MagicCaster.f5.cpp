@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "AIProcess.h"
 
 // @f4 0x140c66e70
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -14,10 +15,6 @@
 class TESForm {};
 class TESObjectREFR : public TESForm {};
 class Actor;
-class AIProcess {
-public:
-    void SetActorsDetectionEvent(Actor* actor, const NiPoint3& position, int level, TESObjectREFR* source);
-};
 class Actor : public TESObjectREFR {
 public:
     void SetActionSoundValue(int level);

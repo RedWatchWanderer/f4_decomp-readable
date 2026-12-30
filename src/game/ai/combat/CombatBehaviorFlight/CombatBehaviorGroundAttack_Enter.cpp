@@ -20,27 +20,13 @@
 #include <intrin.h>
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "BSHandleRefObject.h"
+#include "types/BGSWorldLocation.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
 
 
-// The reference counted object behind a pointer handle: the low bits of the count are the count,
-// the rest belongs to the handle manager.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1);
-
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -112,7 +98,6 @@ public:
 };
 
 class Actor;
-class BGSWorldLocation;
 
 // The form's own interface: only the entry this behaviour calls is named, the ones before it keep
 // their slots.
@@ -503,16 +488,6 @@ public:
     void AddAvoidNode(const BSPathingAvoidNode& arNode);          // 0x1411da540
 };
 
-// src: PC_PDB_2019 BGSWorldLocation  (shared/tesforms/world/bgsworldlocation.h)
-class BGSWorldLocation
-{
-public:
-    BGSWorldLocation(const NiPoint3& arPoint, TESForm* apSpace) : Point(arPoint), pSpace(apSpace) { }
-
-    NiPoint3 Point;
-    unsigned int unk00c;
-    TESForm* pSpace;
-};
 
 // The element count and the inline block of a BSTSmallArray: the count's low 31 bits are the
 // capacity, the top bit says the block is the array's own storage.  src: RTTI (class key)

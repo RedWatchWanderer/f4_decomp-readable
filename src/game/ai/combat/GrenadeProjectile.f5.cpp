@@ -28,6 +28,7 @@
 #include "types/DECAL_CREATION_DATA.h"
 #include "types/ActorCause.h"
 #include "types/BGSDecalGroup.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140fb8880
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -312,7 +313,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 

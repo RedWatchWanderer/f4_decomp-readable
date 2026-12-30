@@ -10,6 +10,7 @@
 #include "types/ExtraDataList.h"
 #include "types/BGSKeyword.h"
 #include "types/TESObjectLAND.h"
+#include "types/TESWaterForm.h"
 
 class hknpBSWorld;
 class bhkWorld {
@@ -26,11 +27,6 @@ public:
 extern const float HALF_CELL_WIDTH_FLOAT;
 extern float fBS2HkScaleSC_TESObjectREFR;
 extern const __m128 xmm_bf800000bf800000bf800000bf800000;
-class TESWaterForm {
-public:
-  char form[0x210];
-  NiPoint3 kLinearVelocity, kAngularVelocity;
-};
 class TESBoundObject : public TESForm {
 public:
   virtual bool IsBoundAnimObject();

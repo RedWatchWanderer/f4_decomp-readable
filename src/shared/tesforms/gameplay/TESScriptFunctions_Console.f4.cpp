@@ -45,6 +45,8 @@
 #include "types/TESContainer.h"
 #include "types/Script.h"
 #include "types/BGSBaseAlias.h"
+#include "types/MiddleLowProcessData.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x1405186b0
 namespace ns_Script_TriggerPipboyEffect {
@@ -1146,7 +1148,6 @@ bool Script::SetPapyrusVariable(const SCRIPT_PARAMETER* apParameters, const char
 // @f4 0x1405227a0
 #pragma push_macro("VF1")
 namespace ns_Script_PlaceFurnTestFunction {
-class ScriptLocals;
 class ConsoleLog {
 public:
   void PrintLine(const char *apFormat, ...) throw();
@@ -2217,10 +2218,6 @@ bool Script::ShowInventoryVarsFunction(const SCRIPT_PARAMETER *apParameters, con
 
 // @f4 0x140526c00
 namespace ns_Script_ShowMenu {
-class Script;
-class ScriptLocals;
-class TESObjectREFR;
-struct SCRIPT_PARAMETER;
 // src: F03 script command ABI; target BSFixedString constructor/destructor symbols.
 struct BSFixedString{const char* value;BSFixedString(const char*);~BSFixedString();};struct Manager{void UIMessageQueue_AddMessage(const BSFixedString&,unsigned);};extern Manager* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;extern bool Script_ParseParameters(void*,void*,unsigned*,void*,void*,void*,void*,...);
 bool Script_ShowMenu(void* params,void* data,void* object,void* containing,void* script,void* events,double* result,unsigned* offset){char text[0x104];if(!Script_ParseParameters(params,data,offset,object,containing,script,events,text))return false;Manager* manager=BSTSingletonSDMBase_pinstanceS_UIMessageQueue;manager->UIMessageQueue_AddMessage(BSFixedString(text),1);return true;}
@@ -2910,15 +2907,6 @@ namespace {
     class ForceReloadLoadingTask;
 }
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-    bool HasAnimationGraphManager() const;
-    bool SaveAnimationGraphManager(IAnimationStreamWrite& arStream, bool abSaveState) const;
-protected:
-    void ClearAnimationGraphManager();
-    friend class ForceReloadLoadingTask;
-};
 
 class BGSLoadGameSubBuffer;
 class ExtraDataList {
@@ -4408,10 +4396,6 @@ void AIProcess::ForEachActorKnowledge<ClearDetectionStateFunctor>(ClearDetection
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_309542c3 {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -4856,7 +4840,6 @@ struct KnowledgeEntry
 
 
 // src: PC_PDB_2019 (AIProcess: the high process data at 0x10)
-class MiddleLowProcessData;
 class AIProcess
 {
 public:

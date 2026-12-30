@@ -522,10 +522,6 @@ bool BSShaderTextureSet_IsEqual(const BSShaderTextureSet*)
 
 // @f4 0x1427bd2b0
 namespace ns_BSShaderTextureSet_GetTextureFilenameFS {
-// Pooled string handle (one pointer).
-struct BSFixedString {
-    const char* pData;
-};
 
 // Texture set of a shader property: reference-counted object with one path per texture slot.  src: RTTI
 class BSShaderTextureSet {
@@ -650,10 +646,6 @@ void BSShaderTextureSet::GetTexture(BSShaderProperty::TextureTypeEnum aiType, Ni
 
 // @f4 0x1427bd3c0
 namespace ns_BSShaderTextureSet_SetTextureFilename {
-struct BSFixedString
-{
-    const char* pData;
-};
 
 struct BSShaderTextureSet
 {

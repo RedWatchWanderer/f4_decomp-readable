@@ -16,17 +16,17 @@
 #include "types/BGSScenePhase.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSDialogueBranch.h"
+#include "types/ExtraDataList.h"
+#include "types/TESTopic.h"
+#include "types/TESTopicInfo.h"
 
 // @f4 0x1402c2af0
 namespace ns_BGSSceneActionNPCResponseDialogue_StartAction {
 class Actor;
 class AIProcess;
 class BGSScene;
-class ExtraDataList;
 class TESFile;
 class TESObjectREFR;
-class TESTopic;
-class TESTopicInfo;
 
 class BSHandleRefObject {
 public:
@@ -1247,7 +1247,6 @@ public:
 };
 
 
-class TESTopic;
 
 // The shared part of the scene actions that run a conversation.  src: PC_PDB_2019 BGSSceneActionConversationBase
 class BGSSceneActionConversationBase : public BGSSceneAction {
@@ -1351,7 +1350,6 @@ private:
     BSScopedHandleRef& operator=(const BSScopedHandleRef&);
 };
 
-class TESTopic;
 
 // src: PC_PDB_2019 (TESQuest)
 class TESQuest
@@ -1398,13 +1396,6 @@ enum DIALOGUE_SUBTYPE
     DIALOGUE_SUBTYPE_SCENE = 2
 };
 
-// src: PC_PDB_2019 (TESTopicInfo)
-// src: reasoned layout (the topic the info belongs to at 20)
-class TESTopicInfo : public TESForm
-{
-public:
-    TESTopic* pParentTopic;     // 20
-};
 
 // src: PC_PDB_2019 (BGSStoryTeller)
 class BGSStoryTeller
@@ -1548,7 +1539,6 @@ private:
     BSScopedHandleRef& operator=(const BSScopedHandleRef&);
 };
 
-class TESTopicInfo;
 
 // src: PC_PDB_2019 (TESQuest)
 class TESQuest
@@ -1582,13 +1572,6 @@ public:
     TESQuest* pParentQuest;     // a8
 };
 
-// src: PC_PDB_2019 (TESTopic)
-class TESTopic
-{
-public:
-    // src: PC_PDB_2019 0x14061a7a0
-    TESTopicInfo* GetMatchingInfo(TESObjectREFR* apSpeaker, TESObjectREFR* apTarget) const;
-};
 
 // src: PC_PDB_2019 (DIALOGUE_TYPE)
 enum DIALOGUE_TYPE

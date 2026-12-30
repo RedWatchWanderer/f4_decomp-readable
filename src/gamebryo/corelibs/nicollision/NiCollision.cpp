@@ -14,12 +14,6 @@
 
 // @f4 0x141bf32b0
 namespace ns_NiCollisionConvert_ConvertToSphereBV_Fast {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 extern float NiCollisionConvert_ms_kSphereABV_m_kSphere_m_fRadius;
 extern float NiCollisionConvert_ms_kSphereABV_m_kSphere_m_kCenter_x;

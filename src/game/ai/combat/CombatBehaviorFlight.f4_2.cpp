@@ -21,6 +21,8 @@
 #include "types/CombatBehaviorPerchAttack.h"
 #include "types/ConditionalChildSelector.h"
 #include "types/OpEquals.h"
+#include "types/CombatBehaviorOrbitDistant.h"
+#include "types/CombatBehaviorDiveBomb.h"
 
 // @f4 0x141152c80
 namespace ns_CombatBehaviorTreeFlight_Initialize {
@@ -92,10 +94,8 @@ public:
     class CombatBehaviorTarget {};
 };
 
-class CombatBehaviorOrbitDistant;
 class CombatBehaviorLand;
 class CombatBehaviorLandNearby;
-class CombatBehaviorDiveBomb;
 class CombatBehaviorHover;
 class CombatBehaviorGroundAttack;
 class CombatBehaviorRepeat {

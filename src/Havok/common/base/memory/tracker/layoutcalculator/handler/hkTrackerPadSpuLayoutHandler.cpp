@@ -1,20 +1,12 @@
 // Functions of Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerPadSpuLayoutHandler in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkTrackerLayoutCalculator.h"
+#include "types/hkTrackerLayoutBlock.h"
+#include "types/hkTrackerTypeTreeNode.h"
 
-class hkTrackerLayoutCalculator;
 class hkTrackerPadSpuLayoutHandler;
-struct hkTrackerLayoutBlock;
 // @f4 0x141ac5eb0
-struct hkTrackerTypeTreeNode
-{
-    int m_type;                              // 0x00
-    void* m_name_m_start;                        // 0x08
-    void* m_name_m_end;                       // 0x10
-    int m_dimension;                         // 0x18
-    int m_unknown1C;                         // 0x1c
-    const hkTrackerTypeTreeNode* m_contains; // 0x20
-};
 
 void hkTrackerLayoutCalculator_getReferencesRecursive(void* apCalc, void* apBlock, const void* apData, const hkTrackerTypeTreeNode* apType, void* apArray);
 

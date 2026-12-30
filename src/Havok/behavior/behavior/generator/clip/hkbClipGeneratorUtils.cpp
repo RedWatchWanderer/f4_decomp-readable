@@ -8,17 +8,12 @@
 #include <intrin.h>
 #include "shared/hkBitFieldStorage.h"
 #include "types/hkbClipGeneratorUtils.h"
+#include "types/hkaDefaultAnimationControlMapperData.h"
+#include "types/hkaMirroredSkeleton.h"
 
 // @f4 0x1419ac9f0
 namespace ns_hkbClipGeneratorUtils_convertTrackPoseToBonePose {
-class hkaDefaultAnimationControlMapperData;
 
-class hkaMirroredSkeleton
-{
-public:
-    hkInt16 getBonePair(hkInt16 boneIndex) const;
-    void mirrorPairedBone(hkQsTransformf& transform, int boneIndex, bool additive) const;
-};
 
 class hkaSkeleton : public hkReferencedObject
 {

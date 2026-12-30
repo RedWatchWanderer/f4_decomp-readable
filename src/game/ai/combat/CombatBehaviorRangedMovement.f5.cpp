@@ -49,6 +49,8 @@
 #include "types/CombatPathDestination.h"
 #include "ActorState.h"
 #include "types/ActionInput.h"
+#include "IMovementState.h"
+#include "types/CombatBehaviorTreeNode.h"
 
 // @f4 0x14118b300
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -467,7 +469,6 @@ extern float AITimer_fTimer;
 extern const float TWOPI_CombatBehaviorRangedMovement;  // TWOPI
 extern SettingT<GameSettingCollection> iCombatMaintainOptimalRangeLocationCount;
 
-class Actor;
 class CombatPath;
 class CombatPathController;
 class CombatState;
@@ -574,34 +575,6 @@ struct OBJ_REFR
     TESBoundObject* pObjectReference;
 };
 
-class Actor : public BaseFormStandin, public BSHandleRefObject
-{
-public:
-    float GetAimHeading() const;
-    float GetRadius() const;
-    // src: width query on the attacker at the range calculation.
-    float GetWidth() const;
-
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t pSinksA_pBuffer;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t pPendingRegistersA_pBuffer;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t pPendingUnregistersA_pBuffer;
-    uint64_t unk0a0;
-    uint64_t unk0a8;
-    uint64_t unk0b0;
-    uint64_t pParentCell;
-    OBJ_REFR data;
-};
 
 class CombatState
 {
@@ -2299,7 +2272,6 @@ namespace ns_CombatBehaviorAdjustRange_Enter {
 
 class Actor;
 
-class HandleManager;
 
 template <class HandleType> class BSPointerHandleManager;
 template <> class BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
@@ -2355,13 +2327,6 @@ public:
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-// src: PC_PDB_2019 IMovementState  (bspathfinding/imovementstate.h). Declared here with its non-virtual CanStrafe
-// (0x1424cba60), which the shared header does not carry.
-struct IMovementState
-{
-    virtual ~IMovementState();
-    bool CanStrafe() const;
-};
 
 
 // The actor as far as this step reads it: the reference, the magic target and the actor state at 0x128.
@@ -2681,7 +2646,6 @@ public:
     unsigned int uiSize;
 };
 
-class CombatBehaviorTreeNode;
 class CombatBehaviorController;
 
 // The offset of the ranged-movement context inside its stack frame.

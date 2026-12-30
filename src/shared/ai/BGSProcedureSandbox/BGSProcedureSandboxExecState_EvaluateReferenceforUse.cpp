@@ -13,9 +13,10 @@
 #include "shared/HandleManager.h"
 #include "shared/ArrayEqualFunctor.h"
 #include "types/BGSKeyword.h"
+#include "types/BSFurnitureMarker.h"
+#include "types/BSActorPathingMessageQueue.h"
 
 class BGSProcedureSandboxExecState;
-class BSFurnitureMarker;
 class TESIdleForm;
 class TESQuest;
 struct REFR_LOCK;
@@ -382,7 +383,6 @@ public:
     }
 };
 
-class BSActorPathingMessageQueue;
 class IProcedureTreeExecState;
 class BGSProcedureSandboxExecState {
 public:

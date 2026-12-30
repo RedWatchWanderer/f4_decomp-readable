@@ -7,6 +7,7 @@
 #include "NiExtraData.h"
 #include "types/ScrapHeap.h"
 #include "types/FffTriMorphS.h"
+#include "types/WrinkleWeightData.h"
 
 // @f4 0x140682290
 namespace ns_BSFaceGenMorph_ApplyMorphs {
@@ -106,7 +107,6 @@ struct FffTriMorphS
     unsigned char type;
 };
 
-struct WrinkleWeightData;
 
 namespace BSGraphics
 {

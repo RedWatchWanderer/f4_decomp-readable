@@ -22,6 +22,7 @@
 #include "types/BSNavmeshObstacleCoverData.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/BSDynamicTriShape.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x14075bf80
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
@@ -32,7 +33,6 @@
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
-namespace ns_NavMeshObstacleManager_UpdateObstacleData {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 // src: PC_PDB_2019 0x14075bf80
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -48,11 +48,6 @@ using namespace DirectX;
 
 
 
-class bhkNPCollisionObject : public NiRefObject {
-public:
-    hknpBodyId GetBodyId() const;
-    const hknpBody* GetBody() const;
-};
 
 
 class BSNavmeshObstacleData : public NiRefObject {
@@ -304,7 +299,6 @@ bool NavMeshObstacleManager::UpdateObstacleData(BSNavmeshObstacleData* apObstacl
     apObstacle->iLastUpdateTime = appTimer_uiLastTime;
     return true;
 }
-}   // namespace ns_NavMeshObstacleManager_UpdateObstacleData
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")

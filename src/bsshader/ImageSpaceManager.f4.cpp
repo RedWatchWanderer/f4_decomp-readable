@@ -243,7 +243,6 @@ void ImageSpaceManager::ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTextur
 // @f4 0x1427da9b0
 namespace ns_ImageSpaceManager_UpdateDynamicGeometry {
 struct ImageSpaceManager;
-struct BSTriShape;
 struct Object3;
 
 struct ImageSpaceManager
@@ -253,21 +252,6 @@ struct ImageSpaceManager
     void UpdateDynamicGeometry();
 };
 
-struct BSTriShape
-{
-    virtual void vf0();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void* IsDynamicTriShape();
-};
 
 struct Object3
 {
@@ -843,7 +827,6 @@ template <class T> class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterfa
 {
 };
 
-class ImageSpaceTexture;
 
 // src: RTTI
 class ImageSpaceEffect
@@ -1215,7 +1198,6 @@ BSImagespaceShaderGammaCorrect::BSImagespaceShaderGammaCorrect()
 
 // @f4 0x1427ee840
 namespace ns_BSImagespaceShaderGammaCorrectLUT_ctor {
-class ImageSpaceTexture;
 
 
 
@@ -2051,7 +2033,6 @@ template <class T> class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterfa
 {
 };
 
-class ImageSpaceTexture;
 
 // src: RTTI
 class ImageSpaceEffect

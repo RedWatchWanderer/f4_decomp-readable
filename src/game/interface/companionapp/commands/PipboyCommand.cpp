@@ -9,6 +9,7 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "types/PipboyCommandResult.h"
+#include "types/PipboyCommand.h"
 
 // @f4 0x1409f9470
 namespace ns_PipboyCommand_lambda_3917b636_operator_call {
@@ -172,10 +173,6 @@ extern "C" void PipboyCommandResult_ctor(void* self, uint32_t a, bool b, uint32_
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct PipboyCommand {
-    uint8_t unk00[8];
-    uint32_t uiId;
-};
 
 extern "C" void PipboyCommand_DoValidate(const PipboyCommand* self)
 {

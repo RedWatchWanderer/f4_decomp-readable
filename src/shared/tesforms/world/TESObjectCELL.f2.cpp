@@ -57,7 +57,6 @@ struct CellGameSettings
     bool    keepFlag40;          // +0x100a
 };
 
-class BGSTerrainVisibilityData;
 struct EXTERIOR_DATA
 {
     int32_t  iCellX;              // +0x00
@@ -77,23 +76,6 @@ struct CellGrid
     uint8_t flags;
 };
 
-struct INTERIOR_DATA
-{
-    uint32_t unk00[2];
-    uint32_t iFogColorNear;            // +0x08
-    uint32_t unk0c[15];
-    uint32_t iFogColorFar;        // +0x48
-    uint32_t unk4c[3];
-    uint32_t uiLightingTemplateInheritanceFlags;         // +0x58
-    float    fFogHeightMid;            // +0x5c
-    float    fFogHeightRange;             // +0x60
-    uint32_t iFogColorHighNear;        // +0x64
-    uint32_t iFogColorHighFar;       // +0x68
-    uint32_t unk6c[5];
-    float    fFogFarHeightMid;        // +0x80
-    float    fFogFarHeightRange;         // +0x84
-    uint32_t iInteriorOffset;
-};
 
 extern __declspec(thread) uint32_t etMemContextS;
 

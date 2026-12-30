@@ -2470,7 +2470,6 @@ void BSTArray_DestructItems_PlayerActiveEffectData(SlotArrayHeader* header, uint
 }
 
 // @f4 0x140a0c6f0
-namespace ns_EffectItem_GetFullDuration {
 // src: reasoned name. The record: flags at +0x70 and a base value at +0xc8.
 struct EffectSetting {
     char unk00[0x70];
@@ -2500,7 +2499,6 @@ float EffectItem::GetFullDuration()
     }
     return (float)EffectItem_GetDuration(this) + base;
 }
-}   // namespace ns_EffectItem_GetFullDuration
 
 // @f4 0x140a0c760
 // src: reasoned name. A 0x20-byte value that may be absent, its flag at +0x20.

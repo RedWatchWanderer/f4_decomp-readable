@@ -377,83 +377,13 @@ void BSTempEffect_Pop()
 }
 
 // @f4 0x14072e880
-namespace ns_BSTempEffect_HandleDeferredDelete {
-class BSTempEffect;
 
-class BSTempEffect
-{
-
-public:
-	virtual void V0();
-	virtual void DeleteThis();
-	virtual void GetRTTI();
-	virtual void V3();
-	virtual void V4();
-	virtual void IsSwitchNode();
-	virtual void IsFadeNode();
-	virtual void IsMultiBoundNode();
-	virtual void IsGeometry();
-	virtual void IsTriStrips();
-	virtual void IsTriShape();
-	virtual void IsDynamicTriShape();
-	virtual void IsSegmentedTriShape();
-	virtual void IsSubIndexTriShape();
-	virtual void IsNiGeometry();
-	virtual void IsNiTriBasedGeom();
-	virtual void IsNiTriShape();
-	virtual void IsParticlesGeom();
-	virtual void IsParticleSystem();
-	virtual void IsLinesGeom();
-	virtual void IsLight();
-	virtual void IsBhkNiCollisionObject();
-	virtual void IsBhkBlendCollisionObject();
-	virtual void IsBhkRigidBody();
-	virtual void IsBhkLimitedHingeConstraint();
-	virtual void IsbhkNPCollisionObject();
-	virtual void CreateClone();
-	virtual void LoadBinary();
-	virtual void LinkObject();
-	virtual void RegisterStreamables();
-	virtual void SaveBinary();
-	virtual void IsEqual();
-	virtual void ProcessClone();
-	virtual void PostLinkObject();
-	virtual void StreamCanSkip();
-	virtual void GetStreamableRTTI();
-	virtual void GetBlockAllocationSize();
-	virtual void GetGroup();
-	virtual void SetGroup();
-	virtual void IsNiControllerManager();
-	virtual void Initialize();
-	virtual void Attach();
-	virtual void Detach();
-	virtual void Update();
-	virtual void Get3D();
-	virtual void GetManagerHandlesSaveLoad();
-	virtual void GetClearWhenCellIsUnloaded();
-	virtual void GetType();
-	virtual void SaveGame();
-	virtual void LoadGame();
-	virtual void FinishLoadGame();
-	virtual void IsInterfaceEffect();
-	virtual void SetInterfaceEffect();
-	virtual void GetStackable();
-	virtual void GetStackableMatch();
-	virtual void Push();
-	virtual void Pop();
-	virtual void HandleDeferredDeleteImpl();
-	char pad08[0x10];
-	unsigned __int64 pCell;
-public:
-    void HandleDeferredDelete();
-};
 
 void BSTempEffect::HandleDeferredDelete()
 {
 	pCell = 0;
 	HandleDeferredDeleteImpl();
 }
-}   // namespace ns_BSTempEffect_HandleDeferredDelete
 
 // @f4 0x14072e8a0
 void* BSTempEffect_lambda_36026d71_ctor(void** self, void* value) { *self = value; return self; }
@@ -865,7 +795,6 @@ EffectFactory* ConcreteTempEffectFactory_BSTempEffect_7_scalar_deleting_dtor(Eff
 namespace ns_BSTempEffect_scalar_deleting_dtor {
 struct BSTempEffect;
 
-class TESObjectCELL;
 struct BSTempEffect
 {
     void* m0; // +0x0
@@ -1057,7 +986,6 @@ void* MemoryManager_Allocate(HeapManager* heap, size_t size, uint32_t alignment,
 void NiObject_ctor(void* object);
 
 // A temporary effect: an NiObject followed by its own state.
-class TESObjectCELL;
 struct BSTempEffect
 {
     const void* const* vtable;

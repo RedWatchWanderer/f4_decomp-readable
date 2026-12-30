@@ -24,6 +24,7 @@
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include "shared/FixedString.h"
+#include "types/BSStorage.h"
 
 // @f4 0x14132fd00
 namespace ns_BGSGameScriptLOSEventHandler_lambda_3917b636_operator_call {
@@ -880,10 +881,6 @@ void LOSDirectEventData::PreSave(IVMSaveLoadInterface& arSaveLoadInterface) cons
 
 // @f4 0x141331de0
 namespace ns_GameScript_Internal_LOSDirectEventData_Save {
-struct BSStorage
-{
-    uint64_t unk00;
-};
 
 struct WritableStringTable
 {

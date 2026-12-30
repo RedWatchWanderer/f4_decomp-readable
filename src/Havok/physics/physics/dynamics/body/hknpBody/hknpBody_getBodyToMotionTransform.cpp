@@ -9,9 +9,9 @@
 #include "hkPlanarPrelude.h"
 #include "hkAabb16.h"
 #include "types/hkRefCountedProperties.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 class hknpBody;
 struct hknpBodyId;
-struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyQualityId;
 struct hknpBodyQualityIdBaseDiscriminant;
 struct hknpCollisionDispatchType;
@@ -73,9 +73,6 @@ public:
 	unsigned char m_shapeSizeDiv16;
 	hkPackedUnitVector<4> m_motionToBodyRotation;
 	unsigned __int64 m_userData;
-};
-struct hknpBodyIdBaseDiscriminant
-{
 };
 struct hknpMotionIdBaseDiscriminant
 {

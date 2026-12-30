@@ -1760,10 +1760,6 @@ bool BSAudioManager::IsPlaying(unsigned int auiSoundID) const
 
 // @f4 0x141acb7e0
 namespace ns_BSAudioManager_GetSoundType {
-struct BSSoundInfo {
-    uint8_t pad[0x1c];
-    uint32_t uiSoundType; // +0x1c
-};
 
 struct LookupEntry {
     uint32_t key;        // +0
@@ -4004,28 +4000,8 @@ void BSAudioManager::DoStartPlayback(BSGameSound& subject) {
 }   // namespace ns_BSAudioManager_DoStartPlayback
 
 // @f4 0x141ad1e70
-namespace ns_BSAudioManager_DoApplySeek {
 bool BSAudioManager_SyncedPlaybackManager_HandleSeek(void* list);
 
-class BSGameSound {
-public:
-    virtual void OutputModelChangedImpl();
-    virtual void Slot01();
-    virtual void IsSeeking();
-    virtual void GetCurrentPlaybackPosition();
-    virtual void PriorityTest();
-    virtual void SyncOpen();
-    virtual void StartAsyncOpen();
-    virtual void TestAsyncOpenReady();
-    virtual void FinishAsyncOpen();
-    virtual void HandleExternalOpen();
-    virtual void Prepare();
-    virtual void Copy();
-    virtual void UpdateEmitterPosition();
-    virtual void Update();
-    virtual void DoApplyFrequency();
-    virtual void Seek(unsigned int value);
-};
 
 struct BSAudioManager {
     char unk000[0x178];
@@ -4040,7 +4016,6 @@ void BSAudioManager::DoApplySeek(BSGameSound& sound, unsigned int value)
         sound.Seek(value);
     }
 }
-}   // namespace ns_BSAudioManager_DoApplySeek
 
 // @f4 0x141ad1f60
 namespace ns_BSAudioManager_FreeMessage {
@@ -10470,23 +10445,6 @@ inline MemoryManager& GetMemoryManager()
 	return MemoryManager_Instance_cbuffer;
 }
 
-// A reference-counted object (count at +8) that deletes itself through its second virtual.
-class NiAVObject
-{
-public:
-	virtual ~NiAVObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 // A counted pointer that releases its object when destroyed.
 struct RefPointer

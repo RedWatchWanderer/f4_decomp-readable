@@ -14,6 +14,7 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/RefCounted.h"
 #include "shared/BSPathingRequest.h"
+#include "shared/BSPathingActorAttributes.h"
 
 // @f4 0x140790d60
 namespace ns_PathingRequestCover_ctor {
@@ -317,10 +318,6 @@ uint64_t PathingCoverLocation_ctor_TESWorldSpace(uint64_t self, uint64_t aLocati
 
 // @f4 0x1407911b0
 namespace ns_PathingCoverLocation_ctor_BSNavmeshInfo {
-struct NiPoint3
-{
-	char data[0x8];
-};
 
 struct PathingCoverLocation
 {
@@ -992,17 +989,7 @@ void BSPathingStream_Trait_unsigned_char_Read(__int64 arStream)
 }   // namespace ns_BSPathingStream_Trait_unsigned_char_Read
 
 // @f4 0x140791de0
-namespace ns_BSPathingActorAttributes_SetBipedShape {
-struct BSPathingActorAttributes;
 
-struct BSPathingActorAttributes
-{
-	float fRadius;
-	float fHeight;
-	char pad08[0x10];
-	unsigned int uiData;
-    void SetBipedShape(float afArg1, float afArg2);
-};
 
 void BSPathingActorAttributes::SetBipedShape(float afArg1, float afArg2)
 {
@@ -1011,7 +998,6 @@ void BSPathingActorAttributes::SetBipedShape(float afArg1, float afArg2)
 	fRadius = afArg1;
 	fHeight = afArg2;
 }
-}   // namespace ns_BSPathingActorAttributes_SetBipedShape
 
 // @f4 0x140791e00
 void PathingRequestCover_SetCrouchHeight(void* self, float value)

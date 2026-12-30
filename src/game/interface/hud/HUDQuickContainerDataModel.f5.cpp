@@ -10,6 +10,10 @@
 #include "types/CursorMoveEvent.h"
 #include "types/DeviceConnectEvent.h"
 #include "types/BSInputEnableManager.h"
+#include "types/KinectEvent.h"
+#include "types/MouseMoveEvent.h"
+#include "types/ThumbstickEvent.h"
+#include "NiPointer.h"
 
 // @f4 0x140a911d0
 namespace ns_HUDQuickContainerDataModel_HandleEvent {
@@ -17,9 +21,6 @@ namespace ns_HUDQuickContainerDataModel_HandleEvent {
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and layout of the stand-in types; untouched ranges
 // are gaps named by their offset)
 
-class KinectEvent;
-class MouseMoveEvent;
-class ThumbstickEvent;
 enum INPUT_DEVICE {};
 enum INPUT_EVENT_TYPE {};
 
@@ -265,17 +266,6 @@ inline BSTGlobalEvent::EventSource<QuickContainerStateRequiresUpdate>& BSTSingle
     return *BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate;
 }
 
-// src: PDB 1.10.155 (class template, the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-
-    T* m_pObject;
-};
 
 // a .data global with no name in the shared map: the player (src: PDB 1.10.155)
 extern NiPointer<PlayerCharacter> pPlayer_2;

@@ -145,13 +145,6 @@ hkResult hclCopyVerticesOperator::_execute_simd_P(const hclBuffer& input, const 
 
 // @f4 0x141e27610
 namespace ns_hclCopyVerticesOperator_execute_simd_PN {
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    unsigned int m_numElements;
-    unsigned __int8 m_stride;
-    unsigned int m_flags;
-};
 
 struct hclTriangleBuffer
 {

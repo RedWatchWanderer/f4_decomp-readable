@@ -303,8 +303,6 @@ hknpCollisionCacheManager::hknpCollisionCacheManager(hkThreadLocalBlockStreamAll
 }   // namespace ns_hknpCollisionCacheManager_ctor
 
 // @f4 0x14176ed70
-namespace ns_hknpCollisionCacheManager_clear {
-class hkThreadLocalBlockStreamAllocator;
 struct hknpCollisionCacheManager;
 
 struct hknpCollisionCacheManager
@@ -351,7 +349,6 @@ void hknpCollisionCacheManager::clear(hkThreadLocalBlockStreamAllocator* apArg2)
     hkBlockStreamBase_Stream_clear(&m700, apArg2);
     hkBlockStreamBase_Stream_clear(&mb00, apArg2);
 }
-}   // namespace ns_hknpCollisionCacheManager_clear
 
 // @f4 0x14176ee40
 extern void hkBlockStreamBase_Writer_setToEndOfStream(uint64_t, uint64_t, uint64_t);

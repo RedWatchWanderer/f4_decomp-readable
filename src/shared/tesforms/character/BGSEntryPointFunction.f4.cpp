@@ -8,6 +8,7 @@
 #include <cstdint>
 #include "TESObjectREFR.h"
 #include "types/BGSKeyword.h"
+#include "types/BGSPerk.h"
 
 // @f4 0x140561be0
 namespace ns_BGSEntryPointFunction_AddLeveledListToTargetFunction {
@@ -375,7 +376,6 @@ public:
     virtual int GetType() const;
 };
 
-class BGSPerk;
 class BGSEntryPointFunctionDataLeveledList : public BGSEntryPointFunctionData {
 public:
     BGSPerk* pUnk08;

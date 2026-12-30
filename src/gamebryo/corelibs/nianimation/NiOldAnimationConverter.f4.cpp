@@ -518,8 +518,6 @@ inline NiTimeController* NiObjectNET::GetControllers() const
 }
 
 
-class NiFloatData : public NiObject {
-};
 
 class NiInterpolator : public NiObject {
 public:

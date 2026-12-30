@@ -1,13 +1,13 @@
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "types/ScrapHeap.h"
+#include "types/IPathBuilderTracker.h"
 // src: symbol map
-struct BSTArrayBase;
 
 extern const uint8_t BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const char str_Using_navmeshes_to_build_detailed_path_b[];
 extern const char str_Using_dummy_nodes_to_build_detailed_path[];
 
-class ScrapHeap;
 struct BSScrapArrayAllocator {
     ScrapHeap* pScrapHeap;
     void* pBuffer;
@@ -25,8 +25,6 @@ struct Functor {
     BSScrapArrayAllocator* allocator;
 };
 
-struct IPathBuilderTracker {
-};
 
 struct BSPathingRequest {
     uint8_t unk00[0xba];

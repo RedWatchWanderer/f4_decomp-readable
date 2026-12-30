@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "types/PipboyCommandResult.h"
 
 // @f4 0x1409f99a0
 namespace ns_PipboyCommandResult_ctor {
@@ -30,15 +31,8 @@ PipboyCommandResult* PipboyCommandResult_ctor(PipboyCommandResult* apThis, unsig
 
 // @f4 0x1409f99c0
 namespace ns_PipboyCommandResult_Serialize {
-struct PipboyCommandResult;
 struct Localm38;
 
-struct PipboyCommandResult
-{
-	char pad00[0x8];
-	unsigned int uiCommandId;
-	unsigned char bSucceeded;
-};
 
 struct Localm38
 {

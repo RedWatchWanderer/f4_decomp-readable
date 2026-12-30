@@ -165,7 +165,6 @@ void StartMenuBase::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 }   // namespace ns_StartMenuBase_AdvanceMovie
 
 // @f4 0x140bbc050
-namespace ns_StartMenuBase_MapCodeObjectFunctions {
 // Registers the start menu's script callbacks by name, each with its own index, then hands the menu on to one more
 // setup step.
 
@@ -237,7 +236,6 @@ void StartMenuBase::MapCodeObjectFunctions()
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "AcceptLegalDoc", 51);
     StartMenuBase_ModManager_MapCodeObjectFunctions(this);
 }
-}   // namespace ns_StartMenuBase_MapCodeObjectFunctions
 
 // @f4 0x140bbcd00
 void StartMenuBase_UpdateModManager_RenderLock();

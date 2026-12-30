@@ -5,6 +5,7 @@
 #include <string.h>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141c1c000
 uint64_t NiPoint3_LoadBinary();
@@ -53,10 +54,6 @@ struct Position
     float x, y, z;
 };
 
-struct NiQuaternion
-{
-    float x, y, z, w;
-};
 
 struct Transform
 {

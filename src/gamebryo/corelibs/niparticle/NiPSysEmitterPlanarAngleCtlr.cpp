@@ -1,6 +1,9 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "fields/NiPSysEmitter.h"
+#include "NiObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c71130
 namespace ns_NiPSysEmitterPlanarAngleCtlr_CreateClone {
@@ -18,8 +21,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysEmitterPlanarAngleCtlr_vftable;  // NiPSysEmitterPlanarAngleCtlr vtable
 
-struct NiObject;
-struct NiCloningProcess;
 
 struct ContextSave_NiPSysEmitterPlanarAngleCtlr_CreateClone
 {
@@ -300,7 +301,6 @@ void* NiPSysEmitterPlanarAngleCtlr_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x141c714c0
 namespace ns_NiPSysEmitterPlanarAngleCtlr_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysEmitterPlanarAngleCtlr_ms_RTTI;
 
 class NiPSysEmitterPlanarAngleCtlr {

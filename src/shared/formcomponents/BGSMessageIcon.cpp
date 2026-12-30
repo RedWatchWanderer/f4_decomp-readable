@@ -122,7 +122,6 @@ void BGSMessageIcon_LoadMessageIcon(BGSMessageIcon* apArg1)
 
 // @f4 0x140142620
 namespace ns_BGSMessageIcon_CopyComponent {
-class BaseFormComponent;
 struct Object;
 struct BGSMessageIcon;
 

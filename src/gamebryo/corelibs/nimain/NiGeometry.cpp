@@ -28,6 +28,11 @@
 #include "types/BSSegmentedTriShape.h"
 #include "types/BSSubIndexTriShape.h"
 #include "types/NiSkinInstance.h"
+#include "shared/NiBinaryStream.h"
+#include "types/BSTriShape.h"
+#include "types/NiRTTI.h"
+#include "types/NiGeometry.h"
+#include "types/NiShadeProperty.h"
 
 // @f4 0x141bc69c0
 namespace ns_NiGeometry_CopyMembers {
@@ -393,20 +398,6 @@ bool NiGeometry::NiGeometry_RegisterStreamables(NiStream& stream)
 
 // @f4 0x141bc6d10
 namespace ns_NiGeometry_SaveBinary {
-struct NiBinaryStream {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual size_t DoWrite(const void* data, size_t size) = 0;
-    size_t m_uiAbsoluteCurrentPos;
-
-    void Write(const void* data, size_t size) {
-        m_uiAbsoluteCurrentPos += DoWrite(data, size);
-    }
-};
 
 
 class NiStream {
@@ -618,7 +609,6 @@ struct RefCounted_141bc6e80 {
 };
 
 class NiGeometryData;
-class NiSkinInstance;
 struct NiGeometry {
     uint8_t unk00[0x130];
     void* m_spModelData;
@@ -1336,7 +1326,6 @@ class bhkLimitedHingeConstraint;
 class bhkNiCollisionObject;
 class bhkNPCollisionObject;
 class bhkRigidBody;
-class BSTriShape;
 class NiControllerManager;
 class NiGeometry;
 class NiLight;
@@ -2187,21 +2176,14 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiGeometry
 
 // @f4 0x141bc9560
-namespace ns_NiGeometry_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiGeometry_ms_RTTI;
 
-class NiGeometry {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* NiGeometry::GetRTTI() const
 {
     return &NiGeometry_ms_RTTI;
 }
-}   // namespace ns_NiGeometry_GetRTTI
 
 // @f4 0x141bc9570
 namespace ns_NiGeometry_GetSkinInstance {
@@ -2408,7 +2390,6 @@ void* BSTScatterTableEntry_QKey_NiGeometry(void* value)
 
 // @f4 0x141bc9660
 namespace ns_NiGeometry_QNiShadeProperty {
-class NiShadeProperty;
 struct NiGeometry {
     char m_pad_0x0[0x128];
     void* m_value;

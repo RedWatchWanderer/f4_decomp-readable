@@ -633,20 +633,6 @@ void hkIstream::setStreamReader(hkStreamReader* newReader)
 namespace ns_eatWhiteSpace {
 // src: PC_PDB_2019 0x1417c9e40
 
-class hkStreamReader
-{
-public:
-    // The engine's virtual order is fixed ABI: skip is slot 6 (vtable + 0x30) and peek is
-    // slot 7 (vtable + 0x38). The stream header is not part of the shared include set.
-    virtual ~hkStreamReader();
-    virtual void m_vtableSlot01();
-    virtual void m_vtableSlot02();
-    virtual void m_vtableSlot03();
-    virtual bool isOk() const;
-    virtual int read(void* buf, int nbytes);
-    virtual int skip(int nbytes);
-    virtual int peek(void* buf, int nbytes);
-};
 
 inline bool isWhiteSpace(char c)
 {

@@ -28,6 +28,8 @@
 #include "fields/hknpVehicleInstance.h"
 #include "types/hknpSolverIdDiscriminant.h"
 #include "types/hknpActionManager.h"
+#include "types/hknpAction.h"
+#include "types/hknpUnaryAction.h"
 
 // @f4 0x141f96f80
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -3136,12 +3138,6 @@ struct hkpVehicleFrictionSolverAxleParams {
     float m_wheelDownForce, m_forwardForce, m_slipVelocityFactor;
     unsigned char m_wheelFixed;
 };
-class hknpAction : public hkReferencedObject {
-    hkUlong m_userData;
-};
-class hknpUnaryAction : public hknpAction {
-    unsigned m_bodyId;
-};
 class hknpWorld;
 class hknpVehicleDriverInputStatus;
 class hknpVehicleInstance : public hknpUnaryAction {
@@ -5648,13 +5644,6 @@ WheelBreakingOutput::~WheelBreakingOutput()
 namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleWheelCollide {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141f9b8e0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct Elem {
     uint64_t f[8];

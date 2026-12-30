@@ -24,6 +24,7 @@
 #include "shared/SlotBlock.h"
 #include "shared/VolInt.h"
 #include "shared/RefPtr.h"
+#include "shared/RefObject.h"
 
 // @f4 0x141c9cb60
 namespace ns_BSMaterialDB_DBTraits_Destroy {
@@ -2605,15 +2606,9 @@ void* BSShaderData_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c9f450
 namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMaterialDB_2 {
-struct RefObject;
 struct ObjectPool;
 struct ReleaseManager;
 
-// The holder's second member; only its destructor is called here.
-struct BSFixedString
-{
-    void* unk00;
-};
 
 // One per-frame list of objects whose last reference was dropped (lock, head, tail).
 struct ReleaseQueue

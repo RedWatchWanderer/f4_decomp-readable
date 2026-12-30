@@ -91,9 +91,6 @@ struct GraphState {
   unsigned active;
   unsigned stateData[8];
 };
-struct BSFixedString {
-  const void *pData;
-};
 struct Transition {
   unsigned target;
   int operation;

@@ -49,6 +49,16 @@
 #include "types/TESConditionItem.h"
 #include "Actor.h"
 #include "types/TESTopicInfo.h"
+#include "types/TESResponse.h"
+#include "types/ResponseListWrapper.h"
+#include "types/BSFixedStringCS.h"
+#include "types/TESTopic.h"
+#include "types/FORM.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSSaveGameBuffer.h"
+#include "types/ScrapHeap.h"
+#include "types/TOPIC_INFO_SCENEDATA.h"
+#include "types/TOPIC_INFO_DATA.h"
 
 // @f4 0x14061ef80
 namespace ns_TESTopicInfo_lambda_3917b636_operator_call {
@@ -156,14 +166,7 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool a);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct TESResponse {
-    TESResponse* ResponseText;
-    TESResponse* pNext;
-};
 
-struct ResponseListWrapper {
-    TESResponse* pHead;
-};
 
 extern "C" void ResponseListWrapper_ClearResponseList(ResponseListWrapper* self)
 {
@@ -454,7 +457,6 @@ extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 
-class BSFixedStringCS { public: const char *data; ~BSFixedStringCS(); };
 struct TOPIC_INFO_SCENEDATA { unsigned scene, phase; };
 struct TOPIC_INFO_QUESTSTAGEDATA { unsigned quest, stage; };
 enum CHARISMA_CHALLENGE_SUCCESS : unsigned;
@@ -999,12 +1001,7 @@ extern "C" void TESTopicInfo_InitializeData(TESTopicInfo* self)
 // @f4 0x140620920
 namespace ns_TESTopicInfo_ClearData {
 class TESTopicInfo;
-class TESTopic;
 class TESGlobal;
-class TESResponse;
-struct ResponseListWrapper {
-  TESResponse* responses;
-};
 extern void TESTopic_RemoveTopicInfo(TESTopic *, TESTopicInfo *);
 extern void TESCondition_ClearAllConditionItems(TESCondition *);
 extern void ResponseListWrapper_ClearResponseList(ResponseListWrapper *);
@@ -1227,13 +1224,6 @@ uint64_t TESForm_GetFormByNumericID(uint32_t);
 extern uint32_t formEnumString_80_iFormString;
 extern uint32_t formEnumString_2_iFormString;
 
-struct FORM {
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t iFormID;
-    uint32_t iVersionControl;
-};
 
 struct FORM_GROUP {
     uint8_t unknown0[8];
@@ -2915,7 +2905,6 @@ void TESTopicInfo::SetSuccessLevel(CHARISMA_CHALLENGE_SUCCESS aueLevel)
 
 // @f4 0x140621ff0
 namespace ns_TESTopicInfo_SetPrompt {
-class TESTopicInfo;
 // Globals used by TESTopicInfo::SetPrompt. // src: PDB 1.10.155
 extern "C" unsigned char AllPromptMap_at_8[];
 extern "C" unsigned __int64 AllPromptMap_pTable;
@@ -3457,7 +3446,6 @@ void TESTopicInfo::SetGreetDistance(uint32_t auiDistance)
 
 // @f4 0x140622620
 namespace ns_TESTopicInfo_GetScene {
-class BGSScene;
 class TESTopicInfo;
 
 
@@ -3530,7 +3518,6 @@ BGSScene* TESTopicInfo::GetScene() const {
 
 // @f4 0x1406226d0
 namespace ns_TESTopicInfo_GetSceneStartPhaseIndex {
-class BGSScene;
 
 class TESTopicInfo {
 public:
@@ -4061,7 +4048,6 @@ public:
 };
 
 class TESTopicInfo;
-class BGSScene;
 
 // src: PC_PDB_2019 (layout from the code)
 struct TOPIC_INFO_SCENEDATA
@@ -4305,7 +4291,6 @@ public:
 };
 
 class TESTopicInfo;
-class BGSScene;
 
 // src: PC_PDB_2019 (layout from the code)
 struct TOPIC_INFO_SCENEDATA
@@ -4426,7 +4411,6 @@ namespace BSCRC32
 }
 
 
-class BGSSoundOutput;
 
 // src: symbol map
 template <class Key>
@@ -4606,11 +4590,6 @@ typedef BSTScatterTableTraits<const TESTopicInfo*, BGSSoundOutput*, BSTScatterTa
 
 extern BSTScatterTable<OverrideTraits> AllSoundOutput_at_8;        // topic info -> sound output model
 
-// src: PC_PDB_2019 (TOPIC_INFO_DATA; the flag word at +0)
-struct TOPIC_INFO_DATA
-{
-    uint16_t usFlags;           // 00
-};
 
 // src: PC_PDB_2019
 class TESTopicInfo
@@ -4930,40 +4909,13 @@ bool TESTopicInfo::CheckCondition(bool& abDispositionFailure, TESObjectREFR* apA
 }   // namespace ns_TESTopicInfo_CheckCondition_bool
 
 // @f4 0x140623660
-namespace ns_TESTopicInfo_ResetSaidOnceFlags {
-class TESTopicInfo;
 
-class TESTopicInfo
-{
-
-public:
-	virtual void V0();
-	virtual void GetFormComponentType();
-	virtual void InitializeDataComponent();
-	virtual void ClearDataComponent();
-	virtual void InitComponent();
-	virtual void V5();
-	virtual void V6();
-	virtual void InitializeData();
-	virtual void ClearData();
-	virtual void Load();
-	virtual void LoadPartial();
-	virtual void LoadEdit();
-	virtual void CreateDuplicateForm();
-	virtual void AddChange();
-	virtual void RemoveChange(unsigned int);
-	char pad08[0x3b];
-	unsigned char bSaidOnce;
-public:
-    void ResetSaidOnceFlags();
-};
 
 void TESTopicInfo::ResetSaidOnceFlags()
 {
 	bSaidOnce = 0;
 	RemoveChange(0x80000000);
 }
-}   // namespace ns_TESTopicInfo_ResetSaidOnceFlags
 
 // @f4 0x140623960
 namespace ns_TESTopicInfo_SaveGameStaticData {
@@ -5001,12 +4953,6 @@ public:
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 };
 
-class BGSLoadGameBuffer {
-public:
-    unsigned int LoadVariableSizedValue();
-    bool LoadFormID(unsigned int& arFormID);
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiEndianSize);
-};
 
 class TESTopicInfo : public TESForm {
 public:
@@ -5353,7 +5299,6 @@ typedef BSTScatterTableTraits<const TESTopicInfo*, CHARISMA_CHALLENGE_SUCCESS, B
 extern BSTScatterTableBase<ChildInfoSaidTraits> AllGroupSaidMap_at_8;          // the child form IDs said, per info
 extern BSTScatterTableBase<CharismaChallengeTraits> AllSuccessChallengeMap_at_8;      // the charisma challenge results, per info
 
-class BGSLoadGameBuffer;
 
 class TESTopicInfo
 {
@@ -5388,9 +5333,7 @@ struct BGSLoadFormBuffer
 };
 
 class TESFileArray;
-class TESTopic;
 class TESGlobal;
-class TESConditionItem;
 struct TESTopicInfo
 {
     typedef void (*VirtualFunction)();
@@ -5524,8 +5467,6 @@ uint8_t TESTopicInfo_GetPlayerAddressDataForName(uint64_t arPlayerName, uint64_t
 
 // @f4 0x140623df0
 namespace ns_TESTopicInfo_GetResponseList {
-class ResponseListWrapper;
-class TESResponse;
 struct TESTopicInfo
 {
     uint8_t unknown000[0x30];
@@ -6395,20 +6336,7 @@ struct ArrayElementDeleter {
 }
 
 
-// The buffer a save game is written to.  src: modding community (Buffout 4 PDB, name)
-class BGSSaveGameBuffer {
-public:
-    // BGSSaveGameBuffer::SaveFormID  // src: modding community (Buffout 4 PDB)
-    void BGSSaveGameBuffer_SaveFormID(uint32_t formID, uint32_t flags);
-    // BGSSaveGameBuffer::SaveFormID  // src: modding community (Buffout 4 PDB)
-    void SaveFormID(TESForm* form, uint32_t flags);
-    // BGSSaveGameBuffer::SaveDataEndian  // src: modding community (Buffout 4 PDB)
-    void SaveDataEndian(void* data, uint32_t size, uint32_t elementSize, uint32_t flags);
-};
 
-// A dialogue line.  src: RTTI
-class TESTopicInfo : public TESForm {
-};
 
 // The result of a speech challenge.  src: modding community (Buffout 4 PDB, name)
 enum CHARISMA_CHALLENGE_SUCCESS {
@@ -7221,9 +7149,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
-struct BGSLocalizedString {
-    uint64_t StringData;
-};
 
 void BSFixedStringCS_dtor(BGSLocalizedString* value);
 
@@ -7498,9 +7423,6 @@ void BSTScatterTableBase_KillTable_TESTopicInfo_BSTArray_BSContainer(Table* tabl
 
 // @f4 0x140625d50
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESTopicInfo {
-// src: RTTI
-class TESTopicInfo : public TESForm {
-};
 
 struct Reader;
 bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
@@ -9669,7 +9591,6 @@ public:
     const char* pData;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -9741,9 +9662,6 @@ TESActorBase* TESForm_DefaultFormIDResolver_TESActorBase_operator_call(Context* 
 
 // @f4 0x140629570
 namespace ns_TESForm_DefaultFormIDResolver_TESTopicInfo_operator_call {
-// src: RTTI
-class TESTopicInfo : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
@@ -11700,7 +11618,6 @@ void* ConcreteFormFactory_TESTopicInfo_79_GetFormName(UnkObject* self) {
 
 // @f4 0x14062b410
 namespace ns_TESTopicInfo_GetInfoConditions {
-class TESCondition;
 struct TESTopicInfo {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -14618,12 +14535,6 @@ struct ScatterTable
     ScatterEntry* entries;
 };
 
-class BGSScene;
-struct TOPIC_INFO_SCENEDATA
-{
-    BGSScene* pScene;
-    void* second;
-};
 
 struct PointerKeyPolicy {};
 

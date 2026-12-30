@@ -20,7 +20,6 @@
 namespace ns_NiBSplineInterpolator_CopyMembers {
 struct NiBSplineInterpolator;
 struct Object2;
-struct NiBSplineData;
 struct Object4;
 struct Object5;
 struct NiBSplineBasisData;
@@ -44,11 +43,6 @@ struct Object2
     NiBSplineBasisData* m28; // +0x28
 };
 
-struct NiBSplineData
-{
-    uint8_t pad0[0x8];
-    int m_uiRefCount; // +0x8
-};
 
 struct Object4
 {

@@ -1,6 +1,7 @@
 // Functions of game/interface/menus/TerminalMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "types/ButtonEvent.h"
+#include "types/InputEvent.h"
 
 // @f4 0x140bca740
 namespace ns_TerminalMenu_HandleEvent {
@@ -124,7 +125,6 @@ extern float fTerminalHoldButtonClose_uValue_str;
 void BSFixedString_ctor_char(void* target, const char* text);
 void atexit_atonexit(void* object);
 
-class InputEvent;
 struct ButtonEvent
 {
     void* unk00;

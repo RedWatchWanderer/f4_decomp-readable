@@ -39,6 +39,9 @@
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorContextFlee.h"
+#include "BSFixedString.h"
+#include "shared/CombatPathingGoalPolicyFlee.h"
+#include "types/BGSSaveGameBuffer.h"
 
 // @f4 0x14114b540
 namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee {
@@ -707,10 +710,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFaceAngle_GetType()
 
 // @f4 0x14114bd80
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlee_GetType {
-struct BSFixedString
-{
-    uint64_t pData;
-};
 
 extern BSFixedString CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlee_GetClassType_type;
 extern uint32_t CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlee; // initialisation flags of the function-local name object
@@ -1454,10 +1453,6 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorTrackTarget_LoadG
 namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFlee {
 struct Object;
 
-struct CombatPathingGoalPolicyFlee
-{
-	char data[0x18];
-};
 
 struct Object
 {
@@ -3547,10 +3542,6 @@ void CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFlee(Object* se
 
 // @f4 0x14114db20
 namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextFlee {
-struct BGSSaveGameBuffer {
-    uint8_t field_00[0x14];
-    uint32_t iBufferPosition;
-};
 
 struct Entry;
 
@@ -4159,11 +4150,6 @@ struct CombatPathingGoalPolicyFlee {
     uint64_t pSearch;
     NiPoint3 Location;
     float fMinDistance;
-};
-struct CombatPathingSearchPolicyStandard {
-    uint64_t pSearch;
-    uint64_t pRequest;
-    uint64_t f10;
 };
 
 extern "C" bool CombatPathingRequest_SetupSearch(void* self, CombatNavmeshSearch* search);
@@ -4812,11 +4798,6 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPat
 
 // @f4 0x14114e830
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_SettingT {
-struct CombatBehaviorTreeNode
-{
-    uint8_t unk00[0x20];
-    uint32_t uiChildCount; // 0x20
-};
 
 struct Object
 {
@@ -4832,15 +4813,6 @@ bool Object::CombatBehaviorTreeConditionalNode_Validate_SettingT(const CombatBeh
 
 // @f4 0x14114e840
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorMemberFunc_Actor {
-// CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorMemberFunc_Actor: whether the given object's 32-bit value at +0x20 is 1 (this object is not used).
-// src: reasoned (name unknown)
-struct CombatBehaviorTreeNode {
-    uint64_t unk00;  // 00
-    uint64_t Name;  // 08
-    uint64_t pParent;  // 10
-    uint64_t pChildArray;  // 18
-    uint32_t uiChildCount;  // 20
-};
 
 struct Object {
     uint64_t unk00;  // 00
@@ -4856,15 +4828,6 @@ bool Object::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorMemberFunc
 
 // @f4 0x14114e850
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextFlee {
-// CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextFlee: whether the given object's 32-bit value at +0x20 is 1 (this object is not used).
-// src: reasoned (name unknown)
-struct CombatBehaviorTreeNode {
-    uint64_t unk00;  // 00
-    uint64_t Name;  // 08
-    uint64_t pParent;  // 10
-    uint64_t pChildArray;  // 18
-    uint32_t uiChildCount;  // 20
-};
 
 struct Object {
     uint64_t unk00;  // 00
@@ -4880,15 +4843,6 @@ bool Object::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextFle
 
 // @f4 0x14114e860
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextFlee_Validate {
-// CombatBehaviorTreeCreateContextNode_CombatBehaviorContextFlee_Validate: whether the given object's 32-bit value at +0x20 is 1 (this object is not used).
-// src: reasoned (name unknown)
-struct CombatBehaviorTreeNode {
-    uint64_t unk00;  // 00
-    uint64_t Name;  // 08
-    uint64_t pParent;  // 10
-    uint64_t pChildArray;  // 18
-    uint32_t uiChildCount;  // 20
-};
 
 struct Object {
     uint64_t unk00;  // 00
@@ -4904,15 +4858,6 @@ bool Object::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextFlee_Valid
 
 // @f4 0x14114e870
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_Validate {
-// CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_Validate: whether the given object's 32-bit value at +0x20 is 1 (this object is not used).
-// src: reasoned (name unknown)
-struct CombatBehaviorTreeNode {
-    uint64_t unk00;  // 00
-    uint64_t Name;  // 08
-    uint64_t pParent;  // 10
-    uint64_t pChildArray;  // 18
-    uint32_t uiChildCount;  // 20
-};
 
 struct Object {
     uint64_t unk00;  // 00

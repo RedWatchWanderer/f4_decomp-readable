@@ -54,6 +54,9 @@
 #include "types/BSGeometry.h"
 #include "types/BSTriShape.h"
 #include "types/BSFaceGenModelExtraData.h"
+#include "types/BGSHeadPart.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x1406877b0
 namespace ns_BSFaceGenUtils_lambda_3917b636_operator_call {
@@ -2058,7 +2061,6 @@ void BSFaceGenUtils_AddHeadPartOnActor(BSFaceGenUtils* apThis, Actor* apActor)
 
 // @f4 0x14068c7e0
 namespace ns_BSFaceGenUtils_RemoveHeadPartOnActor {
-class BGSHeadPart;
 extern "C" void* Actor_GetNPC(void* self);
 extern "C" void BSVisit_TraverseScenegraphAVObjectsPostOrder_BSFaceGenUtils(void* self, void* args);
 
@@ -8016,9 +8018,7 @@ struct Instance {
 }
 
 class NiTimeController;
-class NiExtraDataContainer;
 class NiNode;
-class NiCollisionObject;
 class BSGeometry : public NiAVObject {
 public:
     NiTimeController* pUnknown18;

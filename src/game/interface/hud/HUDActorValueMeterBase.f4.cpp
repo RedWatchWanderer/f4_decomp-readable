@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSTEventSink.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 // @f4 0x140a0db00
 #pragma push_macro("SF_INLINE")
@@ -191,7 +192,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-struct ApplyColorUpdateEvent;
 
 // The Scaleform callbacks an object takes.  src: PC_PDB_2019 (class name)
 namespace Scaleform {

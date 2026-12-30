@@ -210,7 +210,6 @@ void hkbHandIkControlsModifier_operator_delete(GameObject* object, uint64_t inde
 
 // @f4 0x141ee0110
 namespace ns_hkArray_operator_assign_hkbHandIkControlsModifier {
-class hkbHandle;
 
 struct hkbHandIkControlData {
     enum HandleChangeMode { HANDLE_CHANGE_MODE_ABRUPT = 0, HANDLE_CHANGE_MODE_CONSTANT_VELOCITY };

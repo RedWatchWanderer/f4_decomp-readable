@@ -46,6 +46,7 @@
 #include "types/ExtraDataList.h"
 #include "types/IMenu.h"
 #include "types/UIMessage.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140ba2d70
 namespace ns_PowerArmorModMenu_lambda_3917b636_operator_call {
@@ -3970,11 +3971,6 @@ extern "C" void* BGSInventoryItem_GetScratchItem();
 extern "C" void TESContainer_ForEachContainerObject_lambda_6651f1b0(void* self, void* param);
 
 class BGSInventoryList;
-struct TESObjectREFR
-{
-    uint8_t unk00[0xf8];
-    BGSInventoryList* pInventoryList;
-};
 
 extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_6fac978e(TESObjectREFR* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
 {
@@ -4005,11 +4001,6 @@ extern "C" void* BGSInventoryItem_GetScratchItem();
 extern "C" void TESContainer_ForEachContainerObject_lambda_b549ae02(void* self, void* param);
 
 class BGSInventoryList;
-struct TESObjectREFR
-{
-    uint8_t unk00[0xf8];
-    BGSInventoryList* pInventoryList;
-};
 
 extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_d5ab705b(TESObjectREFR* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
 {

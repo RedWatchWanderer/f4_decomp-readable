@@ -27,6 +27,8 @@
 #include "types/ShowRolloverParameters.h"
 #include "types/BSFixedStringCS.h"
 #include "types/IMultiActivateUser.h"
+#include "types/HUDReinitializedEvent.h"
+#include "types/HUDRolloverStateEvent.h"
 
 // @f4 0x140ab6100
 namespace ns_HUDRolloverModel_ctor {
@@ -64,7 +66,6 @@ struct TESCommandModeEnterEvent;
 struct TESCommandModeExitEvent;
 struct PickRefStateChangedEvent;
 class QuickContainerStateEvent;
-struct HUDReinitializedEvent;
 class PlayerCommandTypeEvent;
 class QuickContainerStateRequiresUpdate;
 class IsPipboyActiveEvent;
@@ -2210,7 +2211,6 @@ void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
 
 // src: modding community (Buffout 4 PDB)
-class HUDRolloverStateEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -3464,7 +3464,6 @@ struct BSTOptional {
 };
 
 // src: modding community (Buffout 4 PDB)
-class HUDRolloverStateEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -3598,7 +3597,6 @@ struct BSTOptional {
 };
 
 // src: modding community (Buffout 4 PDB)
-class HUDRolloverStateEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>

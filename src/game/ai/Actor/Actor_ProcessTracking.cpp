@@ -14,8 +14,8 @@
 #include "types/BGSStoryEventManager.h"
 #include "types/BSPathingFaceTarget.h"
 #include "types/PlayerCamera.h"
+#include "types/UI.h"
 
-class UI;
 class bhkCharacterController;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;

@@ -275,7 +275,6 @@ public:
     return sphere;
   }
 };
-class hknpBody;
 struct hknpClosestPointsQuery : hknpCollisionQuery
 {
     hknpClosestPointsQuery(const hknpShape *shape, const hkPadSpu<float> &maxDistance)

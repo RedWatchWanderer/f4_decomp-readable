@@ -51,6 +51,7 @@
 #include "shared/PipboyValue.h"
 #include "types/ContainerItemExtra.h"
 #include "shared/TESCondition.h"
+#include "types/TerminalMenu.h"
 
 // @f4 0x140bc6cd0
 namespace ns_TerminalMenu_lambda_3917b636_operator_call {
@@ -4316,10 +4317,6 @@ public:ContainerObject** pContainerObjectsA;unsigned int uiNumContainerObjects;
  template<class F>BSContainer::ForEachResult ForEachContainerObject(const F&);
 };
 
-class TerminalMenu {
- unsigned char menuState[608];
-public:bool bAutoEjectHolotapeOnExit;
-};
 struct QuestHolotapeVisitor {
  TerminalMenu* menu;
  BSContainer::ForEachResult operator()(const BGSInventoryItem& item)const {

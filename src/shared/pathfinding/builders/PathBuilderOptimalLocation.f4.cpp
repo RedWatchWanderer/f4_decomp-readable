@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "shared/Handler.h"
+#include "types/BSPathingSolution.h"
 
 // @f4 0x1407a6520
 
@@ -16,9 +17,6 @@ void MemoryManager_UpdateInitState(HeapManager* heap, int32_t* state);
 void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool flag);
 void BSPathingSolution_dtor(void* block);
 
-struct BSPathingSolution {
-    int32_t uiRefCount;
-};
 
 struct SharedBlockRef {
     BSPathingSolution* block;

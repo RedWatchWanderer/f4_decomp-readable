@@ -8,19 +8,12 @@
 #include "shared/NiColor.h"
 #include "types/BSFadeNode.h"
 #include "types/BSEffectShaderData.h"
+#include "types/BSLightingShaderMaterialBase.h"
 
 // @f4 0x1428a1670
 namespace ns_BSInstanceGroup_CullInstances_BSCuller {
 extern "C" float powf(float, float);
 
-struct BSLightingShaderMaterialBase {
-    char materialBase[12];
-    NiPoint2 kTexCoordOffset[2], kTexCoordScale[2];
-    char textureState[0x88 - 0x2c];
-    float fSmoothness, fSpecularColorScale;
-    char lighting[0xac - 0x90];
-    float fSubSurfaceLightRolloff, fRimLightPower, fBackLightPower;
-};
 struct BSLightingShaderProperty {
     char shadeProperty[0x30];
     unsigned __int64 ulFlags;

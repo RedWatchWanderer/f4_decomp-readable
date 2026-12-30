@@ -14,6 +14,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "types/BGSAIOperationsMeter.h"
 
 // @f4 0x1406a2c70
 namespace ns_BGSAIOpsMeter_lambda_3917b636_operator_call {
@@ -84,25 +85,8 @@ uint64_t BGSAIOperationsMeter_ctor(uint64_t self)
 }
 
 // @f4 0x1406a2d60
-namespace ns_BGSAIOperationsMeter_NewFrame {
 extern uint32_t iPathRequestsAllowedPerFrame_uValue_str;
 
-struct BGSAIOperationsMeter
-{
-    uint32_t unk00;
-    uint32_t uiPathRequestsAllowedThisFrame;
-    uint32_t uiPathRequestsAllowedPerFrame;
-    uint32_t uiPathRequestsDeniedThisFrame;
-    uint32_t uiPathRequestsUnskippableThisFrame;
-    uint32_t uiPathRequestsDeniedTotal;
-    uint32_t uiMaxPathRequestsAllowed;
-    uint32_t uiEnumRefsAllowedThisFrame;
-    uint32_t uiEnumRefsAllowedPerFrame;
-    uint32_t uiEnumRefsDeniedThisFrame;
-    uint32_t uiEnumRefsDeniedTotal;
-    uint32_t uiUpdateDetectionsAllowedThisFrame;
-    void NewFrame();
-};
 
 void BGSAIOperationsMeter::NewFrame()
 {
@@ -122,7 +106,6 @@ void BGSAIOperationsMeter::NewFrame()
     uiEnumRefsDeniedThisFrame = 0;
     uiUpdateDetectionsAllowedThisFrame = 0;
 }
-}   // namespace ns_BGSAIOperationsMeter_NewFrame
 
 // @f4 0x1406a2db0
 extern "C" void* pPlayer_2;
@@ -151,29 +134,11 @@ extern "C" bool BGSAIOperationsMeter_CheckPermissionForPathing(BGSAIOperationsMe
 }
 
 // @f4 0x1406a2df0
-namespace ns_BGSAIOperationsMeter_LogPathing {
-// Stand-in for the owner class until include/ defines it.
-struct BGSAIOperationsMeter {
-    uint8_t unknown0[4];
-    int uiPathRequestsAllowedThisFrame;
-    void LogPathing();
-};
 
 // Updates the object's field in place.
 void BGSAIOperationsMeter::LogPathing() { uiPathRequestsAllowedThisFrame++; }
-}   // namespace ns_BGSAIOperationsMeter_LogPathing
 
 // @f4 0x1406a2e00
-namespace ns_BGSAIOperationsMeter_CheckAndLogPermissionForPathing {
-struct BGSAIOperationsMeter {
-    uint8_t pad0[0x4];
-    uint32_t uiPathRequestsAllowedThisFrame;
-    uint32_t uiPathRequestsAllowedPerFrame;
-    uint32_t uiPathRequestsDeniedThisFrame;
-    uint8_t pad10[0x4];
-    uint32_t uiPathRequestsDeniedTotal;
-    bool CheckAndLogPermissionForPathing();
-};
 
 bool BGSAIOperationsMeter::CheckAndLogPermissionForPathing()
 {
@@ -187,19 +152,8 @@ bool BGSAIOperationsMeter::CheckAndLogPermissionForPathing()
     }
     return ok;
 }
-}   // namespace ns_BGSAIOperationsMeter_CheckAndLogPermissionForPathing
 
 // @f4 0x1406a2e20
-namespace ns_BGSAIOperationsMeter_CheckPermissionForEnumRefs {
-struct BGSAIOperationsMeter
-{
-    uint8_t unknown000[0x1c];
-    uint32_t uiEnumRefsAllowedThisFrame;
-    uint32_t uiEnumRefsAllowedPerFrame;
-    uint32_t uiEnumRefsDeniedThisFrame;
-    uint32_t uiEnumRefsDeniedTotal;
-    bool CheckPermissionForEnumRefs();
-};
 
 bool BGSAIOperationsMeter::CheckPermissionForEnumRefs()
 {
@@ -211,20 +165,11 @@ bool BGSAIOperationsMeter::CheckPermissionForEnumRefs()
     }
     return limitExceeded;
 }
-}   // namespace ns_BGSAIOperationsMeter_CheckPermissionForEnumRefs
 
 // @f4 0x1406a2e40
-namespace ns_BGSAIOperationsMeter_LogEnumRefs {
-// Stand-in for the owner class until include/ defines it.
-struct BGSAIOperationsMeter {
-    uint8_t unknown0[28];
-    int uiEnumRefsAllowedThisFrame;
-    void LogEnumRefs();
-};
 
 // Updates the object's field in place.
 void BGSAIOperationsMeter::LogEnumRefs() { uiEnumRefsAllowedThisFrame++; }
-}   // namespace ns_BGSAIOperationsMeter_LogEnumRefs
 
 // @f4 0x1406a2e50
 struct Obj
@@ -256,17 +201,9 @@ bool BGSAIOperationsMeter_CheckAndLogPermissionForEnumRefs(Obj* self)
 }
 
 // @f4 0x1406a2e70
-namespace ns_BGSAIOperationsMeter_LogUpdateDetection {
-// Stand-in for the owner class until include/ defines it.
-struct BGSAIOperationsMeter {
-    uint8_t unknown0[44];
-    int uiUpdateDetectionsAllowedThisFrame;
-    void LogUpdateDetection();
-};
 
 // Updates the object's field in place.
 void BGSAIOperationsMeter::LogUpdateDetection() { uiUpdateDetectionsAllowedThisFrame++; }
-}   // namespace ns_BGSAIOperationsMeter_LogUpdateDetection
 
 // @f4 0x1406a2e80
 bool BGSAIOperationsMeter_CheckPermissionForUpdateDetection(const void *object) {

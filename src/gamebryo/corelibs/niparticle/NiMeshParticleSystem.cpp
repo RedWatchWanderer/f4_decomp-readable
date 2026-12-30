@@ -9,7 +9,6 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x141c61230
-namespace ns_NiMeshParticleSystem_CreateClone {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
@@ -77,7 +76,6 @@ NiObject* NiMeshParticleSystem::CreateClone(NiCloningProcess& kCloning)
     pClone->m_bUpdateControllers = m_bUpdateControllers;
     return (NiObject*)pClone;
 }
-}   // namespace ns_NiMeshParticleSystem_CreateClone
 
 // @f4 0x141c61330
 namespace ns_NiMeshParticleSystem_CopyMembers {

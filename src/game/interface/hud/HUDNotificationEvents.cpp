@@ -14,16 +14,11 @@
 #include "types/TESQuestTarget.h"
 #include "types/MapMarkerData.h"
 #include "types/BGSQuestObjective.h"
+#include "types/ExperienceMeterDisplayData.h"
+#include "types/BGSBaseAlias.h"
 
 // @f4 0x140a64330
 namespace ns_ExperienceMeterDisplayData_ctor {
-// src: reasoned name. The fields this function touches.
-struct ExperienceMeterDisplayData {
-    uint32_t XPAmount;  // 0
-    float ProgressPercent;  // 4
-    uint8_t ShowLevelUp;  // 8
-    uint8_t SyncedXP;  // 9
-};
 
 // src: reasoned name. Stores the four values and returns the record (a constructor, written out).
 ExperienceMeterDisplayData* ExperienceMeterDisplayData_ctor(ExperienceMeterDisplayData* record, uint32_t id, float weight, bool first, bool second)
@@ -465,17 +460,6 @@ uint32_t SlotSixVisitor::HUDNotificationEvents_lambda_9382cc72_operator_call(Slo
 
 // @f4 0x140a649a0
 namespace ns_HUDNotificationEvents_lambda_9382cc72_helper_func_cdecl {
-// src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
-class BGSBaseAlias {
-public:
-    virtual void Unk00();
-    virtual void Load();
-    virtual void InitItem();
-    virtual void QType();
-    virtual void QExternalQuest();
-    virtual void ClearExternalQuest();
-    virtual void UpdateFromExternalAlias();  // slot 6
-};
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.

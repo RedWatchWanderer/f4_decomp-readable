@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include "NiPointer.h"
+#include "types/ImageSpaceShaderParam.h"
 
 // @f4 0x14282c200
 namespace ns_ImageSpaceShaderParam_ctor {
@@ -217,20 +218,13 @@ void ImageSpaceShaderParam::SetPixelConstant(int32_t row, const void* source, in
 }   // namespace ns_ImageSpaceShaderParam_SetPixelConstant_3
 
 // @f4 0x14282c4d0
-namespace ns_ImageSpaceShaderParam_SetBlurClearMode {
 extern bool BSShaderManager_bSLIMode;
-struct ImageSpaceShaderParam {
-    char pad00[0xc];
-    bool bClear;  // 0C
-    void SetBlurClearMode();
-};
 
 // Copies the global flag at 0x146721acb into the object's flag at +0xc.
 void ImageSpaceShaderParam::SetBlurClearMode()
 {
     bClear = BSShaderManager_bSLIMode != 0;
 }
-}   // namespace ns_ImageSpaceShaderParam_SetBlurClearMode
 
 // @f4 0x14282c4e0
 namespace ns_NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_ctor {

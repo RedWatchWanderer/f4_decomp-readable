@@ -331,10 +331,6 @@ namespace ns_MovementControllerAI_UnregisterInterface {
 void BSReadWriteLock_LockForWrite(void*);
 void BSReadWriteLock_UnlockWrite(void*);
 
-// A pooled string handle: equal strings share one entry.
-struct BSFixedString {
-    void* pData;
-};
 
 // One registered interface: its type name and the interface.
 struct InterfaceEntry {

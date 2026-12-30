@@ -22,6 +22,7 @@
 #include "types/BGSImpactDataSet.h"
 #include "types/BGSColorForm.h"
 #include "types/BGSHeadPart.h"
+#include "types/BGSPropertySheet.h"
 
 // @f4 0x1405fe110
 namespace ns_TESRace_dtor {
@@ -32,7 +33,6 @@ class TESFullName : public BaseFormComponent { public: BSFixedStringCS cFullName
 class TESDescription : public BaseFormComponent { public: char descriptionData[16]; };
 class TESSpellList { public: virtual ~TESSpellList(); void* spellData; };
 class BGSSkinForm : public BaseFormComponent { public: void* pSkin; };
-class BGSPropertySheet { public: virtual ~BGSPropertySheet(); void* properties; };
 class BGSPreloadable : public BaseFormComponent {};
 class TESModel { public: virtual ~TESModel(); char modelData[40]; };
 class BGSTextureModel : public TESModel {};

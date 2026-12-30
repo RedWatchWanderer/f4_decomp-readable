@@ -10,6 +10,7 @@
 #include "havok_base.h"
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
 
 // @f4 0x141e13cf0
 namespace ns_hknpCompressedMeshShape_ctor_hknpCompressedMeshShapeCinfo {
@@ -319,7 +320,6 @@ template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 template <typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
 struct hkIsPodType<hkHandle<TYPE, INVALID_VALUE, DISCRIMINANT> > { typedef hkTypeIsPod type; };
 
-struct hknpConstraintIdDiscriminant;
 // src: modding community (Havok headers)
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 

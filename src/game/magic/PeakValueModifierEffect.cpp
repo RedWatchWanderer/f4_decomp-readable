@@ -17,6 +17,9 @@
 #include "MagicTarget.h"
 #include "BSSoundHandle.h"
 #include "types/ActiveEffectReferenceEffectController.h"
+#include "types/EffectItem.h"
+#include "types/PeakValueModifierEffect.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140c79800
 namespace ns_PeakValueModifierEffect_ctor {
@@ -194,8 +197,6 @@ void PeakValueModifierEffect::ClearTargetImpl()
 
 // @f4 0x140c799b0
 namespace ns_PeakValueModifierEffect_Instantiate {
-class Actor;
-class EffectItem;
 class MagicItem;
 struct PeakValueModifierEffect {
     void* volatile vtable;
@@ -589,10 +590,6 @@ extern "C" void* ActiveEffect_QEffectSetting(void* self);
 extern "C" void* EffectSetting_GetAssociatedKeyword(void* self);
 
 class ActorValueInfo;
-struct PeakValueModifierEffect {
-    uint8_t unk00[0x98];
-    ActorValueInfo* pWhichActorValue;
-};
 
 extern "C" bool PeakValueModifierEffect_IsPeakValueMatch(PeakValueModifierEffect* self, PeakValueModifierEffect* other)
 {
@@ -911,7 +908,6 @@ class MagicItem;
 class NiNode;
 class ReferenceEffect;
 class TESBoundObject;
-class BGSKeyword;
 
 // src: modding community for the effect archetype.
 namespace EffectArchetypes {

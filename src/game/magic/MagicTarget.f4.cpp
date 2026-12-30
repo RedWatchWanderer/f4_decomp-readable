@@ -18,6 +18,7 @@
 #include "types/NiNode.h"
 #include "types/EffectItem.h"
 #include "types/TESObjectCELL.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140c6ac60
 namespace ns_ActiveEffectList_Insert {
@@ -215,7 +216,6 @@ namespace ns_MagicTarget_UpdateTarget {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable.
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* allocator;

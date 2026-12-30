@@ -792,8 +792,6 @@ void hkbClipGenerator::removeAnnotationTriggers()
 }   // namespace ns_hkbClipGenerator_removeAnnotationTriggers
 
 // @f4 0x1418acae0
-namespace ns_hkbClipGenerator_computeAnimationData {
-class hkbContext;
 
 // src: PC_PDB_2019 (hkbClipGenerator), 352 bytes
 class hkbClipGenerator {
@@ -806,7 +804,6 @@ public:
 void hkbClipGenerator::computeAnimationData(const hkbContext& context, int numPoseLocal)
 {
 }
-}   // namespace ns_hkbClipGenerator_computeAnimationData
 
 // @f4 0x1418acc70
 namespace ns_hkbClipGenerator_setLocalLocalTime {

@@ -48,6 +48,14 @@
 #include "types/NiCollisionObject.h"
 #include "types/BSTriShape.h"
 #include "NiAVObject.h"
+#include "types/NiVisibleArray.h"
+#include "types/NiCamera.h"
+#include "types/NiRTTI.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSGeometryListCullingProcess.h"
+#include "types/BSDFLightShader.h"
+#include "types/BSLight.h"
+#include "types/BSRenderPass.h"
 
 // @f4 0x14284d120
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -547,9 +555,6 @@ int32_t DrawWorld_lambda_e531183c_operator_call(void* self, void* psubav)
 namespace ns_DrawWorld_Add1stPersonGeomToCuller {
 class NiNode;
 class BSGeometry;
-class NiCamera;
-class NiRTTI;
-class NiSwitchNode;
 class NiObject : public NiRefObject {
 public:
   virtual const NiRTTI *GetRTTI() const;
@@ -1151,11 +1156,6 @@ namespace BSGraphics {
 }
 
 
-// src: PC_PDB_2019 (class name)
-class BSGeometryListCullingProcess {
-public:
-    void RegisterCollectedGeometry(NiAccumulator* accumulator) const;
-};
 
 // src: PC_PDB_2019 (class name)
 class BSThreadStagesManager {
@@ -1983,8 +1983,6 @@ void DrawWorld_ImagespaceSAO()
 
 // @f4 0x142851760
 namespace ns_DrawWorld_DrawPointLight {
-class BSDFLightShader;
-class BSLight;
 struct BSRenderPass { uint8_t unknown0[0x48]; uint32_t f48; };
 void BSDFLightShader_SetupPointLightGeometryStencil(void* a, void* b);
 void BSBatchRenderer_Draw(BSRenderPass* c);
@@ -2001,10 +1999,6 @@ void DrawWorld_DrawPointLight(BSLight* a, BSDFLightShader* b, BSRenderPass& c)
 
 // @f4 0x1428517c0
 namespace ns_DrawWorld_DrawPointLightNoStencil {
-struct BSRenderPass {
-    char pad00[0x48];
-    uint32_t uiPassEnum;  // 48
-};
 void BSDFLightShader_SetupPointLightGeometry(void* b, void* a, uint32_t id);
 void BSBatchRenderer_Draw(BSRenderPass* object);
 
@@ -4702,7 +4696,6 @@ namespace ns_BSGeometryListCullingProcess_ctor {
 // BSGeometryListCullingProcess::BSGeometryListCullingProcess: culling process that collects the visible geometry into
 // a flat list with alpha groups.
 
-class NiVisibleArray;
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator) throw();   // BSTArrayHeapAllocator::BSTArrayHeapAllocator
 void BSTArrayBase_ctor(BSTArrayBase* apBase) throw();                 // BSTArrayBase::BSTArrayBase

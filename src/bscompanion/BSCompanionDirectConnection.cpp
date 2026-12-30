@@ -6,15 +6,12 @@
 #include <memory>
 #include <stdint.h>
 #include "fields/BSCompanionDirectConnection.h"
+#include "types/BSCompanionSocket.h"
 
 // @f4 0x141b0cd30
 namespace ns_BSCompanionDirectConnection_ctor {
 struct BSCompanionDirectConnection;
 
-struct BSCompanionSocket
-{
-	char data[0x8];
-};
 
 struct BSCompanionDirectConnection
 {
@@ -38,10 +35,6 @@ BSCompanionDirectConnection* BSCompanionDirectConnection_ctor(BSCompanionDirectC
 
 // @f4 0x141b0cd80
 namespace ns_BSCompanionDirectConnection_dtor {
-struct BSCompanionSocket
-{
-	char data[0x8];
-};
 
 struct BSCompanionDirectConnection
 {
@@ -199,13 +192,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-class BSCompanionSocket
-{
-public:
-    ~BSCompanionSocket() throw();
-
-    uint8_t data[0x20];
-};
 
 class Base_BSCompanionConnection_dtor
 {

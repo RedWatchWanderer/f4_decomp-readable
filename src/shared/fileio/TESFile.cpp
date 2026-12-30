@@ -443,10 +443,6 @@ struct TESFile {
     Table* pInteriorCellOffsetData;
 };
 
-struct TESObjectCELL {
-    uint8_t unk00[0x14];
-    uint32_t iFormID;
-};
 
 extern "C" uint32_t TESFile_GetInteriorOffsetForCell(const TESFile* self, TESObjectCELL* arg)
 {
@@ -2248,12 +2244,6 @@ public:
     int GetHandle() const { return m_lockHandle != -1 ? m_lockHandle : m_mapHandle; }
 };
 
-struct FORM {
-    unsigned int form;
-    unsigned int length;
-    unsigned int flags;
-    unsigned char rest[12];
-};
 
 class TESFile;
 bool TESFile_ReadChunkHeader(TESFile* file);

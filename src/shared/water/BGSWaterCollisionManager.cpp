@@ -36,6 +36,7 @@
 #include "types/hknpEvent.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "BSHandleRefObject.h"
+#include "types/hknpMotionPropertiesLibrary.h"
 
 // @f4 0x1407d66c0
 namespace ns_BGSWaterCollisionManager_lambda_3917b636_operator_call {
@@ -3334,7 +3335,6 @@ struct hknpThreadSafetyCheck
 };
 
 // The owner.  src: reasoned name
-class hknpMotionPropertiesLibrary;
 struct hknpWorld
 {
     uint8_t m_pad000[0x5d0];

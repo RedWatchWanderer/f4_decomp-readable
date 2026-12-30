@@ -416,11 +416,6 @@ struct Handle {
     uint32_t value;
 };
 
-// An object with flag bits at +0x28.  src: reasoned name
-struct TESObjectREFR {
-    char unknown000[0x28];
-    uint32_t m_uiRefCount;
-};
 
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, TESObjectREFR* target);
@@ -544,10 +539,6 @@ namespace ns_FleePackage_SetTeleportDoor {
 extern int BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(int* out);
 
-struct TESObjectREFR {
-    char pad[0x28];
-    uint32_t m_uiRefCount;
-};
 
 struct FleePackage {
     char pad[0xF0];

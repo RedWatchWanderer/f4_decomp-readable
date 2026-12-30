@@ -29,6 +29,8 @@
 #include "types/BGSWorldLocation.h"
 #include "types/BSFixedStringCS.h"
 #include "types/HUDSubtitleDisplayData.h"
+#include "types/SubtitleInfo.h"
+#include "types/HUDSubtitleDisplayEvent.h"
 
 // @f4 0x1412b2f70
 namespace ns_SubtitleManager_ShowSubtitle {
@@ -310,8 +312,6 @@ public:
 	void* pObjectReference;     // 300
 };
 
-struct SubtitleInfo;
-struct HUDSubtitleDisplayEvent;
 
 class SubtitleManager
 {
@@ -425,7 +425,6 @@ struct SubtitleInfo
 };
 
 // src: PC_PDB_2019 (BSTValueEventSource<HUDSubtitleDisplayEvent>, reduced)
-class HUDSubtitleDisplayEvent;
 template <class Event>
 class BSTValueEventSource
 {
@@ -612,7 +611,6 @@ public:
         return iterator(GetData() + index);
     }
 };
-class HUDSubtitleDisplayEvent;
 template<class T> class BSTValueEventSource : public BSTEventSink<BSTValueRequestEvent<T> > {
 public:
     void ClearValueIfHasValue();
@@ -1102,7 +1100,6 @@ struct BSTOptional {
 };
 
 // src: modding community (Buffout 4 PDB)
-class HUDSubtitleDisplayEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>

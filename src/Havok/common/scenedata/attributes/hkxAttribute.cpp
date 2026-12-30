@@ -3,11 +3,11 @@
 #include <xmmintrin.h>
 #include <new>
 #include <intrin.h>
+#include "havok_base.h"
 
 // @f4 0x141ab8490
 struct hkxAttribute;
 
-class hkReferencedObject;
 struct hkxAttribute
 {
     uint8_t pad0[0x8];

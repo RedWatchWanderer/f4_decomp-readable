@@ -15,6 +15,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/HandleManager.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x140c57f40
 namespace ns_CommandEffect_lambda_3917b636_operator_call {
@@ -272,7 +273,6 @@ void CommandEffect_LoadGame(char* self, void* apLoadGameBuffer)
 
 // @f4 0x140c583e0
 namespace ns_CommandEffect_FinishLoadGame {
-class BGSLoadFormBuffer;
 struct CommandEffect;
 struct Object2;
 struct Object3;

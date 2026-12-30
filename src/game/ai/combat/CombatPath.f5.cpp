@@ -17,6 +17,7 @@
 #include "ActorState.h"
 #include "shared/CombatEventT.h"
 #include "types/CombatEventSource.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1411db230
 namespace ns_CombatPath_GetSpeedName {
@@ -27,7 +28,6 @@ namespace ns_CombatPath_GetSpeedName {
 class CombatPath;
 class CombatPathController;
 class CombatPathingRequest;
-class HandleManager;
 class BSPathingRequest;
 class NiPoint3;
 

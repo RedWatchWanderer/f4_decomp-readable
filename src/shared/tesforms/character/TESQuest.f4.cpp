@@ -61,6 +61,9 @@
 #include "types/BGSStoryEvent.h"
 #include "types/BGSRefAlias.h"
 #include "types/BGSRefCollectionAlias.h"
+#include "types/BGSStoryManagerTreeForm.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESQuestStageItem.h"
 
 // @f4 0x1405d4b60
 namespace ns_TESQuest_Load {
@@ -707,11 +710,6 @@ void TESQuest::CalcKeepInstance()
 
 // @f4 0x1405d6dc0
 namespace ns_TESQuest_GetStageIndexForStageItem {
-struct TESQuestStageItem
-{
-    uint8_t unk00[0x15];
-    uint8_t ucIndex;  // 15
-};
 
 struct ItemEntry
 {
@@ -4007,14 +4005,6 @@ public:
 // the checked cast to a location alias
 BGSLocAlias* BGSLocAlias_IsLocAlias_TESQuest(BGSBaseAlias* apAlias);
 
-class BGSStoryEvent
-{
-public:
-    TESForm* QForm(unsigned int auiIndex) const;
-
-    unsigned int uiID;      // 00
-    unsigned int uiIndex;   // 04
-};
 
 // BGSStoryEvent::QBaseForm
 TESForm* BGSStoryEvent_QKeyword(const BGSStoryEvent* apEvent, unsigned int auiIndex);
@@ -5104,8 +5094,6 @@ namespace ns_TESQuest_FreeAllChildData {
 // ranges are gaps named by their offset)
 
 class BGSScene;
-class BGSQuestObjective;
-class BGSStoryEvent;
 class TESFile;
 class TESGlobal;
 class TESQuest;
@@ -5402,13 +5390,6 @@ public:
     uint8_t unknown008[0x18];
 };
 
-// src: PDB 1.10.155 (base and the member; the size, 0x28)
-class BGSStoryManagerTreeForm : public TESForm
-{
-public:
-    unsigned int iLastVisitorID;
-    uint8_t unknown024[0x4];
-};
 
 
 // src: PDB 1.10.155 (base and the member; the size, 0x10)
@@ -6197,7 +6178,6 @@ public:
 };
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
-class TESObjectCELL;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -7280,12 +7260,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (base); a private stand-in until include/ has it
-class TESTopicInfo : public TESForm
-{
-public:
-    uint8_t unknown020[0x30];
-};
 
 // src: PDB 1.10.155 (base, members, the member template VisitTopicInfos with its parameter); a private stand-in until
 // include/ has it
@@ -7549,12 +7523,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (base); a private stand-in until include/ has it
-class TESTopicInfo : public TESForm
-{
-public:
-    uint8_t unknown020[0x30];
-};
 
 // src: PDB 1.10.155 (base, members, the member template VisitTopicInfos with its parameter); a private stand-in until
 // include/ has it

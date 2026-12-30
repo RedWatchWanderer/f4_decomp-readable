@@ -17,6 +17,7 @@
 #include "types/BSTriShape.h"
 #include "types/NiStream.h"
 #include "types/NiParticleSystem.h"
+#include "types/NiPSysModifier.h"
 
 // @f4 0x141c58ae0
 namespace ns_NiPSysMeshEmitter_LinkObject {
@@ -547,12 +548,6 @@ public:
 
 class NiParticleSystem;
 
-class NiPSysModifier : public NiObject {
-    BSFixedString m_kName;
-    uint32_t m_uiOrder;
-    NiParticleSystem* m_pkTarget;
-    bool m_bActive;
-};
 
 
 class NiPSysEmitter : public NiPSysModifier {

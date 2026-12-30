@@ -13,10 +13,10 @@
 #include "NiPoint3A.h"
 #include "BSTSingletonImplicit.h"
 #include "types/BGSAction.h"
+#include "types/TESConditionItem.h"
 
 // @f4 0x140dacfa0
 class TESIdleForm;
-class TESConditionItem;
 
 // src: reasoned name for the flight state set after a failed hover action.
 enum FLY_STATE { kFlyStateHovering = 3 };

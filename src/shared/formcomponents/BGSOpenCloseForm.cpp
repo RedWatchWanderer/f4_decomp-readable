@@ -137,11 +137,6 @@ namespace ns_BGSOpenCloseForm_IsOpenCloseForm {
 // addr: 0x140142ba0
 // src: FUN
 
-struct TESForm
-{
-    char pad00[0x1a];
-    uint8_t cFormType; // 0x1a
-};
 
 bool BGSOpenCloseForm_IsOpenCloseForm(TESForm* obj)
 {
@@ -206,11 +201,6 @@ struct LOADED_REF_DATA
     bool IsFlagged() const { return (flags & 1) != 0; }
 };
 
-struct NiControllerSequence
-{
-    uint64_t unk00[13];
-    int32_t  m_eState;              // +0x68
-};
 
 struct HandleRef
 {
@@ -241,7 +231,6 @@ public:
     virtual void OnSheatheDone(void* actor, ItemForm* item);             // +0x20
 };
 
-class ExtraDataList;
 class TESObjectREFR
 {
 public:

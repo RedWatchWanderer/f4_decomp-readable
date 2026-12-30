@@ -144,6 +144,12 @@
 #include "types/TESObject.h"
 #include "types/TESContainer.h"
 #include "types/BGSEquipSlot.h"
+#include "types/TESObjectLAND.h"
+#include "types/INTERIOR_DATA.h"
+#include "types/NavMeshArray.h"
+#include "types/FORM.h"
+#include "BSPathingLocation.h"
+#include "types/RagDollData.h"
 
 // @f4 0x1403eb0c0
 namespace ns_TESObjectREFR_lambda_3917b636_operator_call {
@@ -1024,7 +1030,6 @@ TESObjectREFR* TESObjectREFR::CreateDuplicateForm(void* unused, void* source)
 
 // @f4 0x1403ed9e0
 namespace ns_TESObjectREFR_BelongsInGroup {
-struct FORM;
 
 struct TESObjectREFR
 {
@@ -1224,13 +1229,6 @@ struct TESObjectREFR
     uint32_t iFormFlags;
 };
 
-struct FORM
-{
-    uint32_t form;
-    uint8_t unk04[4];
-    uint32_t flags;
-    uint32_t iFormID;
-};
 
 extern uint32_t formEnumString_2_iFormString;
 
@@ -5603,7 +5601,6 @@ bool TESObjectREFR::GetPermanentlyPersistent() const
 // @f4 0x1403f4e00
 namespace ns_TESObjectREFR_SetRefPersists {
 struct TESWorldSpace;
-struct TESObjectLAND;
 struct TESObjectREFR;
 struct TESObjectCELL;
 
@@ -5629,11 +5626,6 @@ struct TESObjectREFR
     void SetRefPersists(bool disabled);
 };
 
-struct BSSpinLock
-{
-    uint32_t OwningThread;
-    uint32_t uiLockCount;
-};
 
 struct CellReferenceStorage
 {
@@ -5659,9 +5651,6 @@ struct CellWaterSet
 };
 
 class TESFileArray;
-class ExtraDataList;
-class INTERIOR_DATA;
-class NavMeshArray;
 struct TESObjectCELL
 {
     const VirtualFunction* vtable;
@@ -9352,10 +9341,8 @@ extern "C" void TESObjectREFR_SaveRagDollData(TESObjectREFR* self)
 
 // @f4 0x1403f7790
 namespace ns_TESObjectREFR_RestoreRagDollData {
-class RagDollData;
 struct LOADED_REF_DATA { void* f00; void* target; };
 class TESFileArray;
-class TESObjectCELL;
 class TESBoundObject;
 struct TESObjectREFR {
     void* f00;
@@ -13170,7 +13157,6 @@ int TESObjectREFR::GetInventoryItemCount() {
 
 // @f4 0x1403fb640
 namespace ns_TESObjectREFR_CanUnequipObject {
-class BGSEquipSlot;
 class TESObjectREFR;
 // Intrusive reference-counted object: vtable at +0, reference count at +8.
 struct TESForm {
@@ -14498,12 +14484,6 @@ uint64_t TESObjectREFR_GetInventoryItemAt(uint64_t self, uint64_t auiIndex)
 namespace ns_TESObjectREFR_GetInventoryItem {
 extern "C" uint32_t BGSInventoryList_FindItemIndex(void* container);
 
-// One 16-byte entry of the container's array.  src: reasoned name
-struct BGSInventoryItem
-{
-    uint64_t pObject;  // 0x00
-    uint64_t spStackData;  // 0x08
-};
 
 // The container that owns the entry array.  src: reasoned name
 struct BGSInventoryList
@@ -19550,11 +19530,7 @@ void TESObjectREFR::SetOrientation(const NiMatrix3& rotation)
 
 // @f4 0x140408760
 namespace ns_TESObjectREFR_SetOrientationSlow {
-class NiMatrix3;
 
-struct NiPoint3 {
-    float x, y, z;
-};
 
 // The reference fields used here: the form type byte and the rotation angles.
 struct RotatedReference {
@@ -26191,9 +26167,6 @@ struct TESObjectREFR {
     void AttachStaticAvoidNode(bool condition, float value);
 };
 
-struct BSPathingLocation {
-    uint8_t unk00[0x30];
-};
 
 struct Sink {
     virtual void unk00();

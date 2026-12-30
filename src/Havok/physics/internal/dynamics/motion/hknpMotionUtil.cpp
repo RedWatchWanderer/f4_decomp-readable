@@ -18,6 +18,7 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hkThreadLocalBlockStreamAllocator.h"
 #include "types/hkRefCountedProperties.h"
+#include "types/hknpDeactivationStepInfo.h"
 
 // @f4 0x141750d10
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -988,7 +989,6 @@ struct hknpWorld;
 struct hknpShapeTagCodec;
 class hknpDeactivationThreadData;
 class hknpSolverStepInfo;
-class hknpDeactivationStepInfo;
 class hknpSpaceSplitterData;
 class hknpCsContactJacInjector;
 class hknpCommandGrid;
@@ -1407,14 +1407,6 @@ namespace ns_hknpMotionUtil_updateCellIdx {
 typedef unsigned char hknpCellIndex;
 
 
-// src: Havok (hkFlags<FlagsEnum, hkUint32>)
-struct hknpCollisionFlags
-{
-    unsigned int get(unsigned int mask) const { return m_storage & mask; }
-    void orWith(unsigned int mask) { m_storage |= mask; }
-
-    unsigned int m_storage;
-};
 
 // src: PC_PDB_2019 (hknpBody, reduced)
 struct hknpBody
@@ -2151,7 +2143,6 @@ class hknpSolverSumVelocity
     uint8_t unknown000[0x20];
 };
 
-class hkMemoryAllocator;
 
 
 
@@ -2556,10 +2547,6 @@ public:
     hkArray<hkUint8> m_bodyCellIndices;  // src: reasoned name
 };
 
-// src: PC_PDB_2019 (class name)
-struct hknpMotionId {
-    hkUint32 m_serialAndIndex;  // src: Havok
-};
 
 // src: PC_PDB_2019 (class name)
 class hknpMotion {

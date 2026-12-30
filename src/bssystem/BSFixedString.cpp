@@ -1367,7 +1367,6 @@ RefCountedNode** BSFixedStringWCS_ctor(RefCountedNode** out)
 }   // namespace ns_BSFixedStringWCS_ctor
 
 // @f4 0x141b42b60
-namespace ns_BSFixedStringWCS_ctor_wchar_t {
 namespace BSStringPool {
 struct Entry;
 }
@@ -1390,7 +1389,6 @@ BSFixedString::BSFixedString(const wchar_t* string)
         GetEntry_wchar_t(data, string, true);
     }
 }
-}   // namespace ns_BSFixedStringWCS_ctor_wchar_t
 
 // @f4 0x141b42b90
 namespace ns_BSFixedStringWCS_ctor_2 {

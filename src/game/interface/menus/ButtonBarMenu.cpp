@@ -11,6 +11,9 @@
 #include "shared/BSGFxShaderFXTarget.h"
 #include "shared/BSGFxDisplayObject.h"
 #include "types/BSFixedStringCS.h"
+#include "types/UIMessage.h"
+#include "types/MemoryManager.h"
+#include "shared/UsesBSGFXFunctionHandler.h"
 
 // @f4 0x140b04c70
 namespace ns_nsButtonBarMenu_ShowMenu {
@@ -928,11 +931,6 @@ bool ButtonBarMenu_ShouldHandleEvent(Self* self, A2* apEvent)
 
 // @f4 0x140b06030
 namespace ns_ButtonBarMenu_ProcessMessage {
-struct UIMessage
-{
-    uint8_t  unk00[0x10];
-    uint32_t eType; // 0x10
-};
 
 struct ButtonBarMenu;
 int IMenu_ProcessMessage(ButtonBarMenu* object, const UIMessage* event);
@@ -1264,7 +1262,6 @@ void UsesBSGFXFunctionHandler::AddFunction<ButtonHintDataWithClone>(ButtonHintDa
 
 // @f4 0x140b06710
 namespace ns_UsesBSGFXFunctionHandler_AddFunction_ButtonHintDataWithClone_Value {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -1285,10 +1282,6 @@ struct HintPrimaryBase {
     uint8_t unk08[0x18];
 };
 
-// Second base of the hint at +0x20; the callback base keeps a pointer to it.
-struct UsesBSGFXFunctionHandler {
-    uint64_t pFunctionsA_pBuffer;
-};
 
 // src: RTTI
 class ButtonHintDataWithClone : public HintPrimaryBase, public UsesBSGFXFunctionHandler {

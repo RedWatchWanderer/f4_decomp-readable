@@ -58,6 +58,9 @@
 #include "types/BSMultiBoundNode.h"
 #include "types/BSFogProperty.h"
 #include "types/NiCollisionObject.h"
+#include "types/TESObject.h"
+#include "types/TESFullName.h"
+#include "types/NiExtraDataContainer.h"
 
 // @f4 0x1403e1000
 namespace ns_TESObjectCELL_QueueAttachChild {
@@ -1877,9 +1880,7 @@ void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
 // @f4 0x1403e3300
 namespace ns_TESObjectCELL_GetFirstRefr_TESObject {
 // src: PC_PDB_2019 class layouts
-class TESObject;
 class TESObjectCELL;
-class TESObjectLAND;
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent {
 struct Event;
@@ -1897,10 +1898,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 class key and base; modding community full name component
-class TESFullName : public BaseFormComponent {
-    BSFixedString fullName;
-};
 
 
 // src: PC_PDB_2019 reference data name; modding community position and rotation
@@ -2236,7 +2233,6 @@ class TESFullName : public BaseFormComponent {
     BGSLocalizedString strFullName;
 };
 
-class ExtraDataList;
 class TESObjectLAND;
 class NavMeshArray;
 
@@ -3292,7 +3288,6 @@ namespace ns_QueuedNodeAttaches_PerformAttaches {
 class NiAVObject;
 class NiNode;
 class NiTimeController;
-class NiExtraDataContainer;
 template <class T> class NiTNewInterface;
 
 // src: PC_PDB_2019 (m_pObject and the pointer operations)

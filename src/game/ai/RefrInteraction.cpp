@@ -36,6 +36,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "shared/IBSTCreator.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140f1c550
 namespace ns_RefrInteraction_lambda_3917b636_operator_call {
@@ -1151,12 +1152,6 @@ struct EventSource
 };
 
 
-struct BaseExtraList
-{
-    ExtraData* pHead;
-    ExtraData** ppTail;
-    const uint8_t* pFlags;
-};
 
 struct ExtraDataList
 {
@@ -1166,7 +1161,6 @@ struct ExtraDataList
 };
 
 class TESFileArray;
-class TESObjectCELL;
 struct TESObjectREFR
 {
     void* formVtable;

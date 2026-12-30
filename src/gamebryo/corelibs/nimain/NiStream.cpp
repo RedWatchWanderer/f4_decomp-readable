@@ -47,6 +47,10 @@
 #include "types/NiParticleSystem.h"
 #include "types/BSLines.h"
 #include "types/NiCloningProcess.h"
+#include "types/NiTriStrips.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x141bb94c0
 namespace ns_NiStream_RemoveAllObjects {
@@ -928,16 +932,6 @@ void* NiStream_GetGroupFromID(Holder* obj, uint32_t index)
 
 // @f4 0x141bba2f0
 namespace ns_NiStream_GetIDFromGroup {
-// A group descriptor: the stream keeps one pointer to each group it has loaded.
-class NiObjectGroup {
-public:
-    unsigned int m_uiSize;
-    unsigned int m_uiReserved0;
-    void* m_pvBuffer;
-    void* m_pvFree;
-    unsigned int m_uiRefCount;
-    unsigned int m_uiReserved1;
-};
 
 // The stream's small group table: up to four descriptors are kept inline, while a larger
 // table is held in a separate allocation. The upper bit of m_uiFlags selects inline storage.
@@ -1870,15 +1864,11 @@ namespace ns_NiStream_RegisterObjects {
 
 
 // Private stand-ins until include/ has the types.
-class NiTriStrips;
-class NiTriBasedGeom;
-class NiTriShape;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
 class NiStream;
 
 // Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
@@ -1976,15 +1966,11 @@ namespace ns_NiStream_SaveTopLevelObjects {
 
 
 // Private stand-ins until include/ has the types.
-class NiTriStrips;
-class NiTriBasedGeom;
-class NiTriShape;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
 class NiStream;
 
 
@@ -5676,25 +5662,11 @@ void IndexArray_141bbeff0::NiTLargeArray_unsigned_int_NiTMallocInterface_unsigne
     }
 
 // @f4 0x141bbf050
-namespace ns_NiTLargeArray_SetAt {
 // NiTLargeArray<NiPointer<NiObject>, NiTNewInterface<NiPointer<NiObject>>>::SetAt
 // src: PC_PDB_2019 0x141bbf050
 // src: New Vegas twin NiTLargeArray::SetAt (fnv_decomp gamebryo2.2/corelibs/nimain/nistream.cpp), CC0
 
 
-template <class T, class TAlloc>
-class NiTLargeArray
-{
-public:
-	virtual ~NiTLargeArray();
-	void SetAt(unsigned int uiIndex, const T& element);
-
-	T* m_pBase;
-	unsigned int m_uiMaxSize;
-	unsigned int m_uiSize;
-	unsigned int m_uiESize;
-	unsigned int m_uiGrowBy;
-};
 
 template <class T, class TAlloc>
 void NiTLargeArray<T, TAlloc>::SetAt(unsigned int uiIndex, const T& element)
@@ -5722,7 +5694,6 @@ void NiTLargeArray<T, TAlloc>::SetAt(unsigned int uiIndex, const T& element)
 }
 
 template void NiTLargeArray<NiPointer<NiObject>, NiTNewInterface<NiPointer<NiObject> > >::SetAt(unsigned int, const NiPointer<NiObject>&);
-}   // namespace ns_NiTLargeArray_SetAt
 
 // @f4 0x141bbf0e0
 namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAt {

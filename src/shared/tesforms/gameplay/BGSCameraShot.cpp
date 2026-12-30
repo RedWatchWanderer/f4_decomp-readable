@@ -1362,7 +1362,6 @@ struct BSFixedString {
 struct BGSCameraShotContext;
 extern void BGSCameraShotContext_ResetCamera(BGSCameraShotContext* state);
 
-class NiAVObject;
 struct BGSCameraShotContext {
     ColorBlendPair primaryBlend;
     ColorBlendPair secondaryBlend;
@@ -1914,7 +1913,6 @@ unsigned char Unk4A62D0::BGSCameraShot_GetRotFollowsTarget()
 }
 
 // @f4 0x1404a62e0
-namespace ns_BGSCameraShot_GetStartAtTimeZero {
 struct BGSCameraShot
 {
     unsigned __int64 unk00;
@@ -1939,7 +1937,6 @@ unsigned char BGSCameraShot::GetStartAtTimeZero() const
     unsigned char bits = static_cast<unsigned char>(Data_iFlags >> 5);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
-}   // namespace ns_BGSCameraShot_GetStartAtTimeZero
 
 // @f4 0x1404a62f0
 float BGSCameraShot_GetTargetPercentBetweenActors(const void* self)
@@ -2045,7 +2042,6 @@ struct ShotMotion {
   }
 };
 
-class NiAVObject;
 struct BGSCameraShotContext {
   char cameraSettings[0x38];
   float time, timeRate, timeScale;

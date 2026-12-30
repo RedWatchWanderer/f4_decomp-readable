@@ -10,6 +10,8 @@
 #include "NiPointer.h"
 #include "shared/CombatBehaviorEventSink.h"
 #include "types/CombatBehaviorContextChargingMovement.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatNonSupportContactEvent.h"
 
 // @f4 0x14084e230
 namespace ns_CombatBehaviorFlipDynamicObject_LoadGame {
@@ -51,7 +53,6 @@ class CombatPath : public CombatObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -87,7 +88,6 @@ class CombatBehaviorContextAction {
 };
 
 // src: PC_PDB_2019 (CombatNonSupportContactEvent)
-class CombatNonSupportContactEvent;
 
 
 // Flips a dynamic object out of the way.  src: PC_PDB_2019 CombatBehaviorFlipDynamicObject

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "types/BSLight.h"
+#include "types/BSRenderPass.h"
 
 // @f4 0x1428254a0
 namespace ns_BSGrassShaderProperty_CreateClone {
@@ -106,7 +107,6 @@ namespace ns_BSGrassShaderProperty_dtor {
 // (0x140011fe0); the game's code inlines it.
 
 
-class BSRenderPass;
 
 // src: PDB 1.10.155 (the destructor; the size, 0x8)
 class BSFixedString

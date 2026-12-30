@@ -8,6 +8,7 @@
 #include "shared/AllocatorStub.h"
 #include "shared/ItemList.h"
 #include "types/IMenu.h"
+#include "types/ButtonHintBar.h"
 
 // @f4 0x140b325a0
 namespace ns_GameMenuBase_dtor {
@@ -408,8 +409,6 @@ void GameMenuBase::OnMenuDisplayStateChanged()
 }   // namespace ns_GameMenuBase_OnMenuDisplayStateChanged
 
 // @f4 0x140b32b20
-namespace ns_GameMenuBase_UpdateButtonBarVisibility {
-class ButtonHintBar;
 struct GameMenuBase {
     uint8_t unknown000[0x58];
     uint32_t uiMenuFlags;
@@ -432,7 +431,6 @@ void GameMenuBase::UpdateButtonBarVisibility()
     else
         ButtonHintBar_SetIsTopButtonBar(pButtonHintBar_mc, 0);
 }
-}   // namespace ns_GameMenuBase_UpdateButtonBarVisibility
 
 // @f4 0x140b32b80
 namespace ns_GameMenuBase_OnAddedToMenuStack {

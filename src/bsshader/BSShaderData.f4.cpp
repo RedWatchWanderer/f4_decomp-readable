@@ -5,6 +5,7 @@
 #include "shared/NiColor.h"
 #include "types/BSShaderMaterial.h"
 #include "types/BSShaderProperty.h"
+#include "types/BSEffectShaderProperty.h"
 
 // @f4 0x1427bdcc0
 namespace ns_BSShaderData_AddAlphaProperty {
@@ -633,7 +634,6 @@ public:
     virtual const char* GetTexturePath(unsigned int auiIndex);
 };
 
-class BSEffectShaderProperty : public BSShaderProperty {};
 
 class BSShaderData {
 public:

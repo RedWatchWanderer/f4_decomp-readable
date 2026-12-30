@@ -56,6 +56,12 @@
 #include "shared/NiTObjectArray.h"
 #include "types/BShkbAnimationGraph.h"
 #include "types/BSAnimationGraphManager.h"
+#include "shared/BGSEquipIndex.h"
+#include "types/BSGeometry.h"
+#include "types/ScrapHeap.h"
+#include "shared/BGSObjectInstance.h"
+#include "types/WeaponAnimationGraphManagerHolder.h"
+#include "types/ModelReferenceEffect.h"
 
 // @f4 0x1401bd4e0
 namespace ns_BipedAnim_lambda_3763db3e_ctor {
@@ -259,7 +265,6 @@ extern "C" BIPOBJECT* BIPOBJECT_ctor(BIPOBJECT* self)
 namespace ns_BIPOBJECT_SetModExtra {
 extern "C" void* BGSObjectInstanceExtra_MakeCopy(void* param);
 
-class BGSObjectInstanceExtra;
 struct BIPOBJECT {
     uint64_t Parent_pObject;
     uint64_t Parent_spInstanceData;
@@ -409,19 +414,13 @@ bool UpdateAnimationBIPObjectVisitor_operator_call(void* const* value, void* unu
 #pragma push_macro("V1")
 #pragma push_macro("V10")
 namespace ns_BipedAnim_ctor {
-class TBO_InstanceData;
-class NiNode;
 class BGSObjectInstance {
 public:
   TESForm *object;
   TBO_InstanceData *instanceData;
   BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData) throw();
 };
-class TESObjectARMA;
-class TESModel;
 class BGSTextureSet;
-class WeaponAnimationGraphManagerHolder;
-class ModelReferenceEffect;
 class BIPOBJECT {
 public:
   BGSObjectInstance parent;
@@ -540,11 +539,6 @@ namespace ns_BipedAnim_dtor {
 extern "C" void BipedAnim_RemoveAllParts(void* self);
 extern "C" void BIPOBJECT_dtor(void* self);
 
-class NiNode;
-struct BipedAnim {
-    uint8_t unk00[8];
-    NiNode* pRoot;
-};
 
 extern "C" void BipedAnim_dtor(BipedAnim* self)
 {
@@ -577,7 +571,6 @@ struct NiRTTI
     NiRTTI* m_pkBaseRTTI;
 };
 
-struct NiNode;
 
 struct NiAVObject
 {
@@ -659,20 +652,6 @@ struct EquipmentForm;
 struct EquipmentAttachment;
 struct EquipmentEffect;
 
-struct BIPOBJECT
-{
-    EquipmentForm* Parent_pObject;
-    EquipmentForm* Parent_spInstanceData;
-    EquipmentAttachment* pModExtra;
-    uint64_t pArmorAddon;
-    uint64_t pPart;
-    uint64_t pSkinTexture;
-    SceneNode* spPartClone;
-    SceneNode* HandleList;
-    SceneNode* spObjectGraphManager;
-    EquipmentEffect* spHitEffect;
-    uint64_t effectFlags;
-};
 
 class NiNode;
 struct BipedAnim
@@ -1270,7 +1249,6 @@ bool BipedAnim::BipedAnim_SetBipObjectGraphVar_int(int32_t index, void* argument
 // @f4 0x1401c19b0
 namespace ns_BipedAnim_SetBipObjectGraphVar_float {
 // An 0x58-byte entry with a target at +0x40.
-class WeaponAnimationGraphManagerHolder;
 struct BIPOBJECT {
     uint64_t Parent_pObject;
     uint64_t Parent_spInstanceData;
@@ -2142,7 +2120,6 @@ uint64_t BipedAnim_FindParentExtra(void* object)
 
 // @f4 0x1401c2dd0
 namespace ns_BipedAnim_GetBipedObject {
-class TESObjectREFR;
 struct Block64 {  // src: reasoned
     uint64_t u0, u1, u2, u3, u4, u5, u6, u7;
 };
@@ -2176,9 +2153,6 @@ struct TESNPC {  // src: RTTI
     int8_t unk2cf;
 };
 
-struct BGSEquipIndex {  // src: reasoned
-    int32_t uiIndex;
-};
 
 extern int32_t weaponToBipedObject[];
 
@@ -2388,7 +2362,6 @@ void BipedAnim_HideHeadTri(BipedAnim* aUnused, NiAVObject* aObject, int aCount)
 // @f4 0x1401c4110
 namespace ns_BipedAnim_AdjustSkinComplexion {
 // src: RTTI
-class NiAVObject;
 class Object;
 
 int BSVisit_TraverseScenegraphGeometries_DoAdjustSkinComplexion(Object*,void*);
@@ -2835,70 +2808,6 @@ namespace BSVisit
 
 extern "C" unsigned int BSGeometrySegmentData_GetNumSegments(BSGeometrySegmentData* segmentData);
 
-class BSGeometry
-{
-public:
-    virtual void vf00();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void UpdateControllers();
-    virtual void PerformOp();
-    virtual void AttachProperty();
-    virtual void SetMaterialNeedsUpdate();
-    virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetAppCulled();
-    virtual void GetObjectByName();
-    virtual void SetSelectiveUpdateFlags();
-    virtual void UpdateDownwardPass();
-    virtual void UpdateSelectedDownwardPass();
-    virtual void UpdateRigidDownwardPass();
-    virtual void UpdateWorldBound();
-    virtual void UpdateWorldData();
-    virtual void UpdateTransformAndBounds();
-    virtual void UpdateTransforms();
-    virtual void PreAttachUpdate();
-    virtual void PostAttachUpdate();
-    virtual void OnVisible();
-    virtual void UpdatePropertyControllers();
-    virtual BSGeometrySegmentData* GetSegmentData();
-};
 
 struct HideHeadTriLambda
 {
@@ -3450,7 +3359,6 @@ struct ObjectPointer {
 };
 
 // Allocator that keeps its items in the scrap heap's block.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* heap;
@@ -4254,11 +4162,6 @@ void BGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachModIndexData_lambda_a
 
 // @f4 0x1401c6870
 namespace ns_IsInArray_BGSObjectInstance_ArrayEqualFunctor {
-// An entry of the local form ID table: two 64-bit words compared as a unit.
-struct BGSObjectInstance {
-    uint64_t pObject;
-    uint64_t spInstanceData;
-};
 
 // Table of scope entries with the element count in the functor vtable slot
 // that follows the allocator pointer.
@@ -4284,8 +4187,6 @@ bool IsInArray_BGSObjectInstance_ArrayEqualFunctor(ScopeTable* table, const BGSO
 
 // @f4 0x1401c68d0
 namespace ns_IsInArray_BGSObjectInstance_BSTArrayHeapAllocator_BGSObjectInstance {
-class TESForm;
-class TBO_InstanceData;
 struct BGSObjectInstance
 {
     const TESForm* pObject;
@@ -6247,8 +6148,6 @@ void NiTNewInterface_NiPointer_NiAVObject_Deallocate(RefCounted** items)
 }   // namespace ns_NiTNewInterface_NiPointer_NiAVObject_Deallocate
 
 // @f4 0x1401c88a0
-namespace ns_BSFlattenedBoneRef_DemandBoneNode {
-class NiAVObject;
 struct BSFlattenedBoneRef
 {
     NiAVObject* spBaseObj;
@@ -6268,7 +6167,6 @@ void BSFlattenedBoneRef::DemandBoneNode()
         BSFlattenedBoneTree_GetOrCreateBoneNode_int(target, index, &flag);
     }
 }
-}   // namespace ns_BSFlattenedBoneRef_DemandBoneNode
 
 // @f4 0x1401c88d0
 namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_DestructItems {
@@ -6479,7 +6377,6 @@ void Instance::SetRootParent(void* value) {
 }   // namespace ns_BSSkin_Instance_SetRootParent
 
 // @f4 0x1401c8ec0
-namespace ns_NiCloningProcess_SetScale {
 struct NiCloningProcess;
 
 struct NiCloningProcess
@@ -6497,7 +6394,6 @@ void NiCloningProcess::SetScale(float afArg1)
 	Scale_y = afArg1;
 	Scale_x = afArg1;
 }
-}   // namespace ns_NiCloningProcess_SetScale
 
 // @f4 0x1401c8ed0
 namespace ns_BSModelDB_HandleListHead_Swap {

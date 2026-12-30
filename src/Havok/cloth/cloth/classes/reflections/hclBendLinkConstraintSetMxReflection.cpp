@@ -129,13 +129,6 @@ void Array::ClearAndDeallocate() {
 
 // @f4 0x141df4940
 namespace ns_hkArray_hclBendLinkConstraintSetMx_Single_hkContainerHeapAllocator_dtor {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {
@@ -217,16 +210,6 @@ void* DeletehclBendLinkConstraintSetMx(void* object, uint32_t flags) {
 
 // @f4 0x141df4b20
 namespace ns_hkArrayBase_hclBendLinkConstraintSetMx_Batch_clearAndDeallocate {
-// Allocator interface; only the buffer free (slot 4) is used here.
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 // 0x1C0-byte array element.
 struct Batch

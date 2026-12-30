@@ -28,6 +28,7 @@
 #include "Actor.h"
 #include "types/CustomActorPackageData.h"
 #include "types/PackageTarget.h"
+#include "shared/IAIWorldLocation.h"
 
 // @f4 0x1406e1a80
 namespace ns_BGSProcedureGuard_lambda_3763db3e_ctor {
@@ -3089,8 +3090,6 @@ void* FindActorToWarn::QActorToWarn() {
 }   // namespace ns_GuardUtils_FindActorToWarn_QActorToWarn
 
 // @f4 0x1406e3c90
-namespace ns_BGSProcedureGuardExecState_QAttackImmediatelyArea {
-class IAIWorldLocation;
 struct BGSProcedureGuardExecState {
     uint64_t unk00;
     uint64_t pWarnOnlyArea;
@@ -3102,7 +3101,6 @@ struct BGSProcedureGuardExecState {
 const IAIWorldLocation* BGSProcedureGuardExecState::QAttackImmediatelyArea() {
     return pAttackImmediatelyArea;
 }
-}   // namespace ns_BGSProcedureGuardExecState_QAttackImmediatelyArea
 
 // @f4 0x1406e3ca0
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureGuardAreaParamTypes {

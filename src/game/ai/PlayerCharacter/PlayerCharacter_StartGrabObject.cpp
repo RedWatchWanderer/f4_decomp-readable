@@ -20,6 +20,7 @@
 #include "BSHandleRefObject.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "types/BaseExtraList.h"
 
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
@@ -168,13 +169,6 @@ namespace TESHavokUtilities
 
 
 
-// src: PDB 1.10.155 (members)
-struct BaseExtraList
-{
-    BSExtraData* pHead;       // 0x00
-    BSExtraData** ppTail;     // 0x08
-    unsigned char* pFlags;    // 0x10
-};
 
 // src: PDB 1.10.155 (base, members, NotifyGuardsAboutActivation and RemoveExtra with their parameters; the size, 0x28)
 class ExtraDataList : public BSIntrusiveRefCounted

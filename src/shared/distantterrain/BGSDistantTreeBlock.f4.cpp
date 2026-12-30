@@ -27,6 +27,9 @@
 #include "types/BGSTerrainManager.h"
 #include "types/ScrapHeap.h"
 #include "types/BGSDistantTreeBlock.h"
+#include "types/NiTimeController.h"
+#include "types/NiStream.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x1407af600
 namespace ns_BGSBttDB_DBTraits_Create {
@@ -377,9 +380,6 @@ class NiAVObject;
 class NiNode;
 class BSGeometry;
 class NiShadeProperty;
-class NiTimeController;
-class NiStream;
-struct NiRTTI;
 
 // src: modding community, intrusive ownership of scene graph objects
 template <class T>

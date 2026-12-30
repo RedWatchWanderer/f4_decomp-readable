@@ -6,12 +6,12 @@
 #include "shared/ImageSpaceEffectParam.h"
 #include "shared/NiTMallocInterface.h"
 #include "types/BSTriShape.h"
+#include "types/ImageSpaceTexture.h"
 
 // @f4 0x14288ed40
 
 
 
-class ImageSpaceTexture;
 
 template <class T, class Allocator> class NiTArray
 {

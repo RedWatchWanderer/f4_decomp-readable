@@ -33,6 +33,7 @@
 #include "types/BSSegmentedTriShape.h"
 #include "types/BSSubIndexTriShape.h"
 #include "types/BSGeometrySegmentSharedData.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x140299a10
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -588,7 +589,6 @@ namespace ns_BSDismemberUtils_lambda_8f881acc_operator_call {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 // src: PDB 1.10.155 0x14029ddd0 (the target)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots and template arguments of the stand-in types; template parameter names are ours; bytes with no member names are gaps named by their offset)
-class BSTriShape;
 class NiAVObject;
 class NiAlphaProperty;
 class NiCloningProcess;

@@ -31,6 +31,7 @@
 #include "AIProcess.h"
 #include "types/BSInputEnableLayer.h"
 #include "types/BSGFxShaderFXTarget.h"
+#include "types/GameMenuBase.h"
 
 // @f4 0x140b3bab0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -220,9 +221,6 @@ void LooksMenuUtils_ResetLooksMenuUtilsOnModGameReset()
 
 // @f4 0x140b3bd80
 namespace ns_LooksInputRepeatHandler_ctor {
-struct BSFixedString {
-    void* pData;
-};
 
 struct LooksInputRepeatHandler {
     const void* dispatch;
@@ -1002,11 +1000,6 @@ struct BGSChargenUtils
 extern unsigned int LooksMenu_uiSelectedCharacter;
 extern BGSChargenUtils* LooksMenuUtils_pChargenUtils[];
 
-class GameMenuBase
-{
-public:
-    uint64_t unk00[28];
-};
 
 class LooksMenu : public GameMenuBase
 {

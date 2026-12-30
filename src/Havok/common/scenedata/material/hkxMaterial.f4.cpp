@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <emmintrin.h>
 #include "havok_base.h"
+#include "types/hkxAttributeHolder.h"
 
 // @f4 0x141ab5ae0
 namespace ns_hkxMaterial_dtor {
@@ -58,11 +59,6 @@ struct hkObjArray {
     }
 };
 
-class hkxAttributeHolder : public hkReferencedObject {
-public:
-    virtual ~hkxAttributeHolder();
-    uint8_t unk10[0x10];
-};
 
 class hkxMaterial : public hkxAttributeHolder {
 public:

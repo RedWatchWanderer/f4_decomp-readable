@@ -2598,7 +2598,6 @@ class ErrorLog;
 void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(ErrorLog* log, ErrorText& error, int severity);
 void GameScript_ObjectBindPolicy_ResetAllScripts(void* p);
 
-class BSLog;
 class GameVM {
 public:
     void GameVM_DropAllRunningData();

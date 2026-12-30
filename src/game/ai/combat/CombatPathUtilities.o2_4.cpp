@@ -17,6 +17,8 @@
 #include "types/CombatPathingGoalPolicyFollow.h"
 #include "shared/CombatPathingSearchPolicyStandard.h"
 #include "types/CombatPathDestinationFollowActor.h"
+#include "types/CombatPathRequestWeightedMultiGoal.h"
+#include "types/CombatPathDestinationRefs.h"
 
 // @f4 0x141227a10
 namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
@@ -30,9 +32,6 @@ struct CombatCoveredPath // src: RTTI
     uint64_t unk00[15];
 };
 
-struct CombatPathRequestWeightedMultiGoal // src: RTTI
-{
-};
 
 struct CombatPathDestinationRefs // src: RTTI
 {
@@ -309,9 +308,6 @@ extern uint32_t CombatObjectBase_GenerateClassType(const char* name);
 extern uint32_t CombatPathDestinationRefs_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationRefs_GetClassType_uiclassType;
 
-struct CombatPathDestinationRefs {
-    uint32_t refCount;
-};
 
 struct CombatPathWithRefs {
     void* vtable;
@@ -9735,15 +9731,6 @@ public:
 
 
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -9893,34 +9880,8 @@ public:
     uint8_t padShared44[0x58 - 0x44];
 };
 
-// src: symbol map (CombatPathingGoalPolicyFollow)
-class CombatPathingGoalPolicyFollow
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 
-    uint8_t pad00[0x68];
-};
 
-// src: symbol map (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad00[0x18];
-};
-
-// src: PC_PDB_2019 (CombatPathDestinationFollowActor)
-class CombatPathDestinationFollowActor
-{
-public:
-    virtual ~CombatPathDestinationFollowActor();
-
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad08[0x40];
-};
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
 class CombatPathingRequestGeneric

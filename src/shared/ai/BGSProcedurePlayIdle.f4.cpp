@@ -15,6 +15,8 @@
 #include "types/CustomActorPackageData.h"
 #include "types/BGSAction.h"
 #include "types/ActionInput.h"
+#include "types/TESPickNewIdleEvent.h"
+#include "types/TESActionData.h"
 
 // @f4 0x1400132d0
 namespace ns_BGSProcedurePlayIdleExecState_SaveGame {
@@ -180,7 +182,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 class TESIdleForm : public TESForm {
 };
 
-struct TESPickNewIdleEvent;
 
 
 // The running state of a PlayIdle procedure.  src: PC_PDB_2019 BGSProcedurePlayIdleExecState
@@ -412,11 +413,6 @@ public:
     unsigned int uiFlags;
 };
 
-class TESActionData : public BGSActionData
-{
-public:
-    virtual ~TESActionData() {}
-};
 
 // BGSActionData::`scalar deleting destructor'
 void* BGSActionData_scalar_deleting_dtor(BGSActionData* p, unsigned int uiFlags)

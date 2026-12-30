@@ -1,9 +1,9 @@
 // Functions of shared/tesforms/gameplay/TESConditionFunctions in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "AIProcess.h"
 
 // @f4 0x1404d0b50
-struct AIProcess;
 
 struct ConsoleLog {
     void PrintLine(const char* fmt, ...);

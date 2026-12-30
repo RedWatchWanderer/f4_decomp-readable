@@ -42,6 +42,7 @@
 #include "types/NiCamera.h"
 #include "types/ScrapHeap.h"
 #include "types/BSShaderData.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x1400f4420
 namespace ns_AddCellGrassTask_CreateGrassLoadTaskForCell {
@@ -352,7 +353,6 @@ void TES::ClearTransitionCells()
 namespace ns_TES_LoadInterior {
 // src: PC_PDB_2019 0x1400f7d50
 
-class NiCamera;
 class NiUpdateData
 {
 public:
@@ -776,8 +776,6 @@ public:
 };
 
 class NiNode;
-class BSPortalGraph;
-class BSGeometry;
 class TESClimate;
 struct GridCell;
 

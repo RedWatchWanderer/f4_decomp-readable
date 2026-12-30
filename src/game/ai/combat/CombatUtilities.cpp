@@ -84,6 +84,19 @@
 #include "types/TESObjectCELL.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BGSWorldLocation.h"
+#include "types/BGSAttackData.h"
+#include "types/CombatState.h"
+#include "types/CombatController.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSEquipType.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "BSPathingLocation.h"
+#include "types/EquippedItemData.h"
+#include "types/EquippedItem.h"
+#include "types/StaticAvoidNode.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
 
 // @f4 0x1410ae0e0
 namespace ns_CombatUtilities_lambda_3917b636_operator_call {
@@ -1638,8 +1651,6 @@ void CombatUtilities_CalculateProjectileTrajectory_Projectile(const Projectile& 
 
 // @f4 0x1410b0010
 namespace ns_CombatUtilities_CalculateProjectileTrajectory_Projectile_2 {
-// Stand-in vector used by the movement code.
-struct NiPoint3 { float x, y, z; };
 
 // The host class has a large vtable; the two calls used here live at vtable slots 172 and 217.
 class Projectile {
@@ -2010,7 +2021,6 @@ bool CombatUtilities_CalculateProjectileTrajectory(const NiPoint3 &start, const 
 
 // @f4 0x1410b04d0
 namespace ns_CombatUtilities_IsTargetWithinStrikeAngle {
-class BGSAttackData;
 struct TESObjectREFR;
 struct Actor;
 
@@ -2378,18 +2388,7 @@ bool Actor::CombatUtilities_IsActorFightingTarget(Reference* target)
 
 // @f4 0x1410b21b0
 namespace ns_CombatUtilities_IsActorEngagingTarget {
-class CombatState;
-struct CombatController
-{
-    char pad00[0x48];
-    CombatState* pCombatState;           // 0x48
-};
 
-struct Actor
-{
-    char pad00[0x328];
-    CombatController* pCombatController; // 0x328
-};
 
 bool CombatUtilities_IsActorFightingTarget(Actor* self, void* arg);
 bool Actor_Request360LOS(Actor* self, void* arg, int mode);
@@ -2849,12 +2848,6 @@ namespace ns_CombatUtilities_GetMatchingEdge {
 // addr: 0x1410b2d80
 // src: public symbol name, PC_PDB_2019 0x1410b2d80
 
-struct BSNavmeshTriangle
-{
-    char pad[0x14];
-    uint8_t ucTraversalFlags;
-    char pad2[3];
-};
 
 struct NavmeshData
 {
@@ -3132,10 +3125,6 @@ float CombatUtilities_CalculatePathingHeightOffset(const NiPoint3& a, const NiPo
 namespace ns_CombatUtilities_CalculatePathingDistanceSquared_Actor {
 struct Actor;
 
-struct NiPoint3A
-{
-	char data[0x8];
-};
 
 struct Actor
 {
@@ -3155,13 +3144,6 @@ void CombatUtilities_CalculatePathingDistanceSquared_Actor(Actor* apThis, unsign
 
 // @f4 0x1410b6740
 namespace ns_CombatUtilities_CalculatePathingDistanceSquared {
-// A three-float point.  src: reasoned name
-struct NiPoint3
-{
-    float x;   // +0x00
-    float y;   // +0x04
-    float z;   // +0x08
-};
 
 // Scales the vertical separation before it is squared.  src: reasoned name
 extern "C" float fCombatPathingHeightOffsetMult_uValue_str;
@@ -3323,10 +3305,6 @@ namespace ns_CombatUtilities_CalculateMeleeDistanceSquared {
 struct Arg1;
 struct Actor;
 
-struct NiPoint3A
-{
-	char data[0x8];
-};
 
 struct Arg1
 {
@@ -3665,25 +3643,14 @@ void CombatUtilities_IsActorMovingAway(unsigned __int64 auiArg0, unsigned __int6
 
 // @f4 0x1410b72c0
 namespace ns_CombatUtilities_IsActorMovingAway_NiPoint3 {
-struct FORM;
 struct BSTDefaultScatterTable;
 struct BSTSmartPointerIntrusiveRefCount;
-struct BGSBehaviorRootData;
 class TESFile;
-class BGSSaveFormBuffer;
-class BGSLoadFormBuffer;
-class BGSLocation;
 class NiPoint3A;
 class NiTransform;
 class NiNode;
-class DialogueResponse;
-class ActorCause;
-class BGSEquipSlot;
 class TESBoundObject;
-class ExtraDataList;
-class MagicCaster;
 class TESModel;
-class BipedAnim;
 class TESObjectWEAP;
 class TESContainer;
 class TESObjectCELL;
@@ -3797,7 +3764,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
@@ -4257,90 +4223,6 @@ namespace MagicSystem { enum CastingSource; }
 // Virtual slot names come from the symbol map (TESForm and TESObjectREFR vtables);
 // slots it does not name are UnknownVirtual<offset>. Parameter names are guesses.
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void UnknownVirtual008();
-    virtual void UnknownVirtual010();
-    virtual void UnknownVirtual018();
-    virtual void UnknownVirtual020();
-    virtual void UnknownVirtual028();
-    virtual void CopyComponent(BaseFormComponent* component);
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual bool Load(TESFile* file);
-    virtual void UnknownVirtual050();
-    virtual bool LoadEdit(TESFile* file);
-    virtual TESForm* CreateDuplicateForm(bool createEditorID, BSTHashMap<TESForm*, TESForm*, BSTDefaultScatterTable>* map);
-    virtual bool AddChange(int flags);
-    virtual void UnknownVirtual070();
-    virtual void UnknownVirtual078();
-    virtual bool CheckSaveGame(BGSSaveFormBuffer* buf) const;
-    virtual void SaveGame(BGSSaveFormBuffer* buf);
-    virtual void LoadGame(BGSLoadFormBuffer* buf);
-    virtual void InitLoadGame(BGSLoadFormBuffer* buf);
-    virtual void FinishLoadGame(BGSLoadFormBuffer* buf);
-    virtual void Revert(BGSLoadFormBuffer* buf);
-    virtual void InitItemImpl();
-    virtual void UnknownVirtual0B8();
-    virtual void UnknownVirtual0C0();
-    virtual void UnknownVirtual0C8();
-    virtual void GetFormDetailedString(char* buffer, unsigned int size) const;
-    virtual void UnknownVirtual0D8();
-    virtual void UnknownVirtual0E0();
-    virtual void UnknownVirtual0E8();
-    virtual void UnknownVirtual0F0();
-    virtual void UnknownVirtual0F8();
-    virtual void UnknownVirtual100();
-    virtual void UnknownVirtual108();
-    virtual bool GetObstacle() const;
-    virtual void UnknownVirtual118();
-    virtual void UnknownVirtual120();
-    virtual void UnknownVirtual128();
-    virtual void UnknownVirtual130();
-    virtual void UnknownVirtual138();
-    virtual void SetDelete(bool deleted);
-    virtual void SetAltered(bool altered);
-    virtual void UnknownVirtual150();
-    virtual void UnknownVirtual158();
-    virtual void UnknownVirtual160();
-    virtual void UnknownVirtual168();
-    virtual void UnknownVirtual170();
-    virtual void UnknownVirtual178();
-    virtual void UnknownVirtual180();
-    virtual void UnknownVirtual188();
-    virtual void UnknownVirtual190();
-    virtual void UnknownVirtual198();
-    virtual void UnknownVirtual1A0();
-    virtual const char* GetTextForParsedSubTag(const BSFixedString& tag) const;
-    virtual void Copy(TESForm* src);
-    virtual bool BelongsInGroup(FORM* group, bool a, bool b);
-    virtual void UnknownVirtual1C0();
-    virtual void UnknownVirtual1C8();
-    virtual void UnknownVirtual1D0();
-    virtual void UnknownVirtual1D8();
-    virtual void UnknownVirtual1E0();
-    virtual void UnknownVirtual1E8();
-    virtual void UnknownVirtual1F0();
-    virtual void UnknownVirtual1F8();
-    virtual void UnknownVirtual200();
-    virtual void SetFormID(unsigned int formID, bool updateFile);
-    virtual void UnknownVirtual210();
-    virtual void UnknownVirtual218();
-    virtual void UnknownVirtual220();
-    virtual void UnknownVirtual228();
-    virtual void UnknownVirtual230();
-    virtual void UnknownVirtual238();
-    virtual void UnknownVirtual240();
-    virtual void UnknownVirtual248();
-
-    TESFileArray* SourceFiles;  // +08 a TESFileContainer, not used here
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -4594,11 +4476,6 @@ namespace ns_CombatUtilities_CalculateHeadingVector {
 extern "C" float sinf_2(float x);
 extern "C" float cosf_2(float x);
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 extern "C" NiPoint3* CombatUtilities_CalculateHeadingVector(float angle, NiPoint3& out)
 {
@@ -4613,13 +4490,6 @@ extern "C" NiPoint3* CombatUtilities_CalculateHeadingVector(float angle, NiPoint
 
 // @f4 0x1410b7880
 namespace ns_CombatUtilities_CalculateHeadingVector_2 {
-// Stand-in (Q5 flagged until include/ has the class).
-class NiPoint3 {
-public:
-    uint32_t x;        // +0x00
-    float y;           // +0x04
-    float z;           // +0x08
-};
 
 extern void BSUtilities_RotateVector(NiPoint3*, float, int);
 
@@ -4637,12 +4507,6 @@ NiPoint3* CombatUtilities_CalculateHeadingVector_2(float a, float b, NiPoint3& o
 // @f4 0x1410b78e0
 namespace ns_CombatUtilities_CalculateHeadingVector_3 {
 
-struct NiPoint3
-{
-    float x; // +0x0
-    float y; // +0x4
-    float z; // +0x8
-};
 
 void BSUtilities_RotateVector(NiPoint3*, float, unsigned int);
 void ActorUtils_ApplyActorRotation(const NiPoint3*, NiPoint3*);
@@ -4771,15 +4635,6 @@ class TESBoundObject : public TESForm {
     uint64_t : 64;
 };
 
-// src: modding community
-class BGSKeywordForm {
-protected:
-    virtual ~BGSKeywordForm();
-
-    const void* keywordInterface;
-    const void* keywords;
-    uint32_t keywordCount;
-};
 
 // src: modding community
 class MagicItem : public TESBoundObject, public TESFullName, public BGSKeywordForm {
@@ -4807,13 +4662,6 @@ protected:
 };
 
 // src: modding community
-class BGSEquipSlot;
-class BGSEquipType {
-protected:
-    virtual ~BGSEquipType();
-
-    const BGSEquipSlot* equipSlot;
-};
 
 // src: modding community
 class TESDescription {
@@ -5463,10 +5311,6 @@ int CombatUtilities_GetCombatDirection(float angle)
 
 // @f4 0x1410b8aa0
 namespace ns_CombatUtilities_GetAimAnglesFromVector_2 {
-struct NiPoint3
-{
-    float x, y, z;
-};
 
 struct Space;
 
@@ -6710,7 +6554,6 @@ public:
  void* pBuffer;
  unsigned int uiAllocSize;
 };
-class BSNavmesh;
 struct BSFastNavmeshTriHandle {
  BSNavmesh* pNavMesh;
  unsigned short usTriangle;
@@ -6831,7 +6674,6 @@ struct BSFastNavmeshEdgeHandle
     unsigned short pad[7];
 };
 
-class ScrapHeap;
 struct BSScrapArrayAllocator
 {
     ScrapHeap* allocator;
@@ -6872,7 +6714,6 @@ struct BSFastNavmeshEdgeHandle
     unsigned short pad[7];
 };
 
-class ScrapHeap;
 struct BSScrapArrayAllocator
 {
     ScrapHeap* allocator;
@@ -6903,10 +6744,6 @@ unsigned int AddUnique_BSFastNavmeshEdgeHandle_lambda_8437e6a0_BSScrapArrayAlloc
 // @f4 0x1410bb790
 namespace ns_AddUnique_BSFastNavmeshEdgeHandle_lambda_a324ea0d_BSScrapArrayAllocator {
 
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle {
-    int iEdgeIndex;
-    int pad14;
-};
 
 
 template <class T, class Allocator>
@@ -7824,7 +7661,6 @@ struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
         : BSFastNavmeshEdgeHandle(apNavmesh, ausTriangle, aiEdge), Location(arLoc) {}
 };
 
-class BSPathingCell;
 
 class BSPathingLocation {
 public:
@@ -7887,7 +7723,6 @@ namespace CombatNavmeshUtilities {
 
 // @f4 0x1410bc910
 namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities {
-struct BSPathingLocation;
 struct NavmeshInfo;
 struct Navmesh;
 struct NavmeshReference;
@@ -7901,15 +7736,6 @@ struct NavmeshQueryResult
     Point3 point;
 };
 
-struct BSPathingLocation
-{
-    Point3 point;
-    Navmesh* pNavMesh;
-    NavmeshReference* pNavMeshes;
-    NavmeshReference* spCell;
-    uint16_t usTriangle;
-    bool uiFlags;
-};
 
 bool BSPathingLocation_ResolveNavMeshInfo(const BSPathingLocation* start);
 bool BSPathingLocation_HasNavMeshData(const BSPathingLocation* start);
@@ -8095,7 +7921,6 @@ template void BSTArray<BSTTuple<BSFastNavmeshEdgeHandle, float>, BSScrapArrayAll
 
 // @f4 0x1410bcbe0
 namespace ns_BSTArray_ConstructItems_LineSegment {
-class ScrapHeap;
 class NiPoint3 {
 public:
     float x, y, z;
@@ -8563,9 +8388,6 @@ uint32_t ElementArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambd
 // @f4 0x1410bd150
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_584bb344 {
 class TESFile;
-class TBO_InstanceData;
-class BGSEquipSlot;
-class EquippedItemData;
 
 // src: modding community (form header and weapon form identifier)
 class TESForm {
@@ -8871,13 +8693,6 @@ public:
     static void CalculateItemRanges(Actor* actor, const BGSObjectInstance& item, CombatRange& range, TESForm* form);  // src: PC_PDB_2019 0x1410b7a30
 };
 
-struct EquippedItem {
-    uint64_t item0;
-    uint64_t item8;
-    uint64_t item10;
-    uint64_t item18;
-    uint64_t item20;
-};
 
 struct ActorHolder {
     Actor* actor;
@@ -9358,14 +9173,6 @@ namespace BSContainer
     };
 }
 
-struct StaticAvoidNode
-{
-    uint32_t Location_x;
-    uint32_t Location_y;
-    uint32_t Location_z;
-    uint32_t fRadius;
-    uint32_t uiFlags;
-};
 
 
 struct StaticAvoidNodeArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -9755,8 +9562,6 @@ NiPlane CombatMathUtilities_Plane_ctor_float(const NiPoint3& point, float headin
 namespace ns_ProjectileLOSCollector_ctor {
 class hknpBSWorld;
 
-struct hknpBodyIdDiscriminant;
-struct hknpMaterialIdDiscriminant;
 typedef hkHandle<unsigned int,0x7fffffff,hknpBodyIdDiscriminant> hknpBodyId;
 typedef hkHandle<unsigned short,0xffff,hknpMaterialIdDiscriminant> hknpMaterialId;
 
@@ -10010,7 +9815,6 @@ public:
     unsigned char ucWeaponType;   // +0x2cf
 };
 
-class TBO_InstanceData;
 class BGSObjectInstance
 {
 public:
@@ -10018,7 +9822,6 @@ public:
     TBO_InstanceData* pInstanceData;
 };
 
-class EquippedItemData;
 class EquippedItem
 {
 public:

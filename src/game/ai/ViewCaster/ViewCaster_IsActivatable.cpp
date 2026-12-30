@@ -5,6 +5,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "types/BGSKeyword.h"
+#include "types/BGSTransform.h"
 
 class HandleManager;
 
@@ -36,7 +37,6 @@ public:
 };
 
 // The bound objects of references (the game's TESBoundObject; the shared headers declare it by name only).
-class BGSTransform;
 class TESBoundObject : public TESForm
 {
 public:

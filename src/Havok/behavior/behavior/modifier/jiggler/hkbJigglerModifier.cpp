@@ -14,6 +14,7 @@
 #include "shared/hkObj.h"
 #include "shared/hkbVariableBindingSet.h"
 #include "hkbGeneratorOutput.h"
+#include "types/hkbNodeInfo.h"
 
 // @f4 0x141ee5bc0
 namespace ns_hkbJigglerModifier_ctor {
@@ -749,7 +750,6 @@ public:
     bool m_areBindingsFinalized;       // 0x28
 };
 
-class hkbNodeInfo;
 class hkbNode : public hkbBindable
 {
 public:
@@ -1054,13 +1054,6 @@ template void hkArrayBase<hkQsTransformf>::_pushBack(hkMemoryAllocator& alloc, c
 namespace ns_hkArray_hkbJigglerGroup_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141ee8a00)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1068,22 +1061,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbJigglerGroup_hkContainerHeapAllocator_clearAndDeallocate

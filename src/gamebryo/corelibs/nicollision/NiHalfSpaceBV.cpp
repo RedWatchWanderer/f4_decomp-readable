@@ -53,10 +53,6 @@ NiBoundingVolume* NiHalfSpaceBV_CreateFromStream(unsigned __int64 auiArg0)
 // @f4 0x141bee540
 namespace ns_NiHalfSpaceBV_LoadBinary {
 struct Stream;
-struct NiPlane {
-    Point3 normal;
-    float m_fConstant;
-};
 struct BoundingVolume {
     const void* methods;
 };
@@ -381,10 +377,6 @@ struct NiHalfSpaceBV
 	unsigned int m_kCenter_z;
 };
 
-struct NiPlane
-{
-	char data[0x10];
-};
 
 struct Arg1
 {

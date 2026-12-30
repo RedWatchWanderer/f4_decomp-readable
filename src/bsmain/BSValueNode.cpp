@@ -15,6 +15,7 @@
 #include "NiPointer.h"
 #include "types/NiNode.h"
 #include "types/BSNiNode.h"
+#include "types/NiUpdateData.h"
 
 // @f4 0x141cadff0
 namespace ns_BSValueNode_CreateClone {
@@ -708,7 +709,6 @@ void BSValueNode::BSValueNode_ReserveAssociatedObject(NiObject* other)
 
 // @f4 0x141cae5c0
 namespace ns_BSValueNode_UpdateWorldData {
-struct NiUpdateData;
 
 class NiPoint4
 {

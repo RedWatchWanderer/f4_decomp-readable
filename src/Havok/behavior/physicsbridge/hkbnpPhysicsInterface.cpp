@@ -48,6 +48,8 @@
 #include "types/hkRootLevelContainer.h"
 #include "types/hkbCharacterSetup.h"
 #include "types/hkbRagdollInterface.h"
+#include "types/hkbPhysicsInterface.h"
+#include "types/hkBlockStreamAllocator.h"
 
 // @f4 0x1418d41e0
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -1842,7 +1844,6 @@ struct ThreadData
     Provider* unk58;
 };
 
-class hkbRagdollInterface;
 struct hkbRagdollControllerInstanceSetup
 {
     uint64_t m_context;
@@ -2609,15 +2610,6 @@ public:
     mutable hknpThreadSafetyCheck m_threadSafetyCheck;
 };
 
-// src: PC_PDB_2019, physics interface base
-class hkbPhysicsInterface : public hkReferencedObject
-{
-protected:
-    virtual void getRigidBodyFutureTransformImpl(hkReferencedObject* handle, float timestep,
-                                                 hkQsTransformf& futureTransformOut) const = 0;
-
-    std::aligned_storage<8, 8>::type m_physicsInterfaceState;
-};
 
 // src: PC_PDB_2019 0x1418d62f0
 class hkbnpPhysicsInterface : public hkbPhysicsInterface
@@ -4235,7 +4227,6 @@ namespace ns_hkbnpPhysicsInterface_ctor_hkFinishLoadedObjectFlag {
 class hknpWorld;
 class hkTaskQueue;
 class hkThreadPool;
-class hkBlockStreamAllocator;
 class hkCriticalSection;
 
 template <typename T>
@@ -4435,7 +4426,6 @@ void cleanUpHandlesInternal_hkbnpRefCountedId_hknpBodyId(hkArray<Handle*, hkCont
 // @f4 0x1418d87f0
 namespace ns_hknpBodyManager_getProperty_hkLocalFrame {
 // src: PC_PDB_2019 0x1418d87f0
-class hkLocalFrame;
 struct hknpBodyId { unsigned int m_serial; };
 
 struct PropBufferView {
@@ -4720,10 +4710,6 @@ namespace ns_hknpWorld_setBodyProperty_hkSimplePropertyValue {
 // addr: 0x14063fbd0
 // src: public symbol names, PC_PDB_2019 0x14063fbd0
 
-struct hknpBodyId {
-    unsigned int m_value;
-    hknpBodyId() {}
-};
 
 struct hknpThreadSafetyCheck {
     uint8_t unk00[8];
@@ -4762,10 +4748,6 @@ namespace ns_hknpWorld_setBodyProperty_hkbnpStoredMotionInfo {
 // addr: 0x14063fbd0
 // src: public symbol names, PC_PDB_2019 0x14063fbd0
 
-struct hknpBodyId {
-    unsigned int m_value;
-    hknpBodyId() {}
-};
 
 struct hknpThreadSafetyCheck {
     uint8_t unk00[8];
@@ -7075,15 +7057,7 @@ void hkbPhysicsInterface_getRigidBodyFutureTransformImpl(hkbPhysicsInterface* ap
 }   // namespace ns_hkbPhysicsInterface_getRigidBodyFutureTransformImpl
 
 // @f4 0x1418dab10
-namespace ns_hkbPhysicsInterface_getRigidBodyLocalFrameImpl {
-class hkReferencedObject;
-class hkLocalFrame;
 
-// src: PC_PDB_2019 (hkbPhysicsInterface), 24 bytes
-class hkbPhysicsInterface {
-protected:
-    virtual const hkLocalFrame* getRigidBodyLocalFrameImpl(hkReferencedObject* rigidBody) const;
-};
 
 // The base physics interface has no local frame for a rigid body.
 // src: PC_PDB_2019 0x1418dab10
@@ -7091,7 +7065,6 @@ const hkLocalFrame* hkbPhysicsInterface::getRigidBodyLocalFrameImpl(hkReferenced
 {
     return NULL;
 }
-}   // namespace ns_hkbPhysicsInterface_getRigidBodyLocalFrameImpl
 
 // @f4 0x1418dab20
 namespace ns_hkArrayBase_getSize_hkbnpRefCountedId {

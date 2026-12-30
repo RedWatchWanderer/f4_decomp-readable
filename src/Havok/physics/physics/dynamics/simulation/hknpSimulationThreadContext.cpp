@@ -7,6 +7,8 @@
 #include "hknpCollisionTypes.h"
 #include "types/hkCommand.h"
 #include "types/hkPrimaryCommandDispatcher.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hkBlockStreamCommandWriter.h"
 
 // @f4 0x14176b090
 namespace ns_hknpCommandGrid_dispatchCommands {
@@ -168,7 +170,6 @@ struct hkBlockStreamCommandWriter
     char sub[1];                // 0x10
 };
 
-class hkThreadLocalBlockStreamAllocator;
 struct hknpSimulationThreadContext
 {
     char pad00[0x270];
@@ -196,17 +197,10 @@ void hknpSimulationThreadContext::hknpSimulationThreadContext_appendCommands(voi
 
 // @f4 0x14176b4f0
 namespace ns_hknpSimulationThreadContext_dispatchCommands {
-class hkPrimaryCommandDispatcher;
 extern "C" void hkBlockStreamBase_Writer_finalize(void* self);
 extern "C" void hknpCommandGrid_dispatchCommands(void* self, void* arg);
 
-class hkBlockStreamCommandWriter;
 class hknpCommandGrid;
-struct hknpSimulationThreadContext {
-    uint8_t unk00[0x3a0];
-    hkBlockStreamCommandWriter* m_commandWriter;
-    hknpCommandGrid* m_commandGrid;
-};
 
 extern "C" void hknpSimulationThreadContext_dispatchCommands(hknpSimulationThreadContext* self, void* arg)
 {
@@ -240,7 +234,6 @@ struct hkAllocator {
 };
 
 // src: Havok hkThreadMemory layout - the allocator lives at offset 0x58.
-class hkMemoryAllocator;
 struct hkThreadMemory {
     void* unk00;
     hkMemoryAllocator* m_memory;
@@ -281,13 +274,8 @@ struct hknpModifierManager {
     hknpConstraintSolver* iface;
 };
 
-// Polymorphic object owned through offset 0x3a0.  src: RTTI
-struct hkBlockStreamCommandWriter {
-    virtual ~hkBlockStreamCommandWriter() {}
-};
 
 // Layout of the object this routine tears down.
-class hkThreadLocalBlockStreamAllocator;
 struct hknpSimulationThreadContext {
     char unk00[0x30];
     hknpModifierManager* m_modifierManager;

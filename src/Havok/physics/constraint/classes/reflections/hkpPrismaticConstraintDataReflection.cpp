@@ -1,6 +1,7 @@
 // Functions of Havok/physics/constraint/classes/reflections/hkpPrismaticConstraintDataReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <cstdint>
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141de8760
 void hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(void* object);
@@ -76,7 +77,6 @@ namespace ns_hkpPrismaticConstraintData_ctor_hkFinishLoadedObjectFlag {
 // addr: 0x141de8820
 // src: reasoned from disassembly of prismatic constraint data construction
 
-struct hkFinishLoadedObjectFlag { int v; };
 
 extern "C" {
 void hkpConstraintData_ctor(void* self, hkFinishLoadedObjectFlag flag);

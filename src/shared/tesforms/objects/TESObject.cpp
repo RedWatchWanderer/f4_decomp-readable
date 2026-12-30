@@ -37,6 +37,11 @@
 #include "NiAVObject.h"
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ExtraDataList.h"
+#include "AIProcess.h"
+#include "Actor.h"
+#include "types/BGSSoundTagComponent.h"
 
 // @f4 0x1403234d0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -591,10 +596,6 @@ void TESObject_GetDirectionalMaterialFilename(TESObject* a, TESObjectREFR* b, ch
 
 // @f4 0x140323ac0
 namespace ns_TESObject_GetScaledDirectionalMaterialFilename {
-class TESObjectREFR {
-public:
-    float GetScale() const;
-};
 
 class TESObject {
 public:
@@ -1766,13 +1767,11 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
 class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 
 
 class TESObjectREFR : public TESForm,
@@ -1800,11 +1799,6 @@ class TESObject : public TESForm
 {
 };
 
-class ExtraDataList
-{
-public:
-    short GetCount() const;
-};
 
 template <class T, int N, class Policy>
 class BSStringT
@@ -1852,12 +1846,6 @@ bool TESBoundObject::GetActivateText(TESObjectREFR* apItemActivated, BSString& a
 // @f4 0x1403257b0
 namespace ns_TESBoundObject_CalculateDoFavor {
 class TESBoundObject;
-class AIProcess;
-struct Actor
-{
-    uint8_t unknown000[0x300];
-    AIProcess* pCurrentProcess;
-};
 
 extern float real_40000000;
 extern void* pPlayer_2;
@@ -1919,10 +1907,6 @@ struct Items
 	char data[0x20];
 };
 
-struct BGSSoundTagComponent
-{
-	char data[0x8];
-};
 
 struct TESBoundAnimObject
 {
@@ -2293,10 +2277,6 @@ struct Items
 	char data[0x20];
 };
 
-struct BGSSoundTagComponent
-{
-	char data[0x8];
-};
 
 struct TESBoundAnimObject
 {

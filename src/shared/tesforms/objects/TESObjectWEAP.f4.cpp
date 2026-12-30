@@ -52,6 +52,8 @@
 #include "types/BGSBlockBashData.h"
 #include "types/BGSInstanceNamingRulesForm.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BGSMessageIcon.h"
+#include "types/BGSPickupPutdownSounds.h"
 
 // @f4 0x14034a9d0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -66,7 +68,6 @@ namespace ns_TESObjectWEAP_EjectShellCasing {
 
 // src: PC_PDB_2019 TESObjectWEAP::EjectShellCasing 0x14034a9d0 (TESObjectWEAP.obj)
 
-class TESObjectCELL;
 class TESAmmo;
 class TESObjectREFR;
 class Actor;
@@ -1699,11 +1700,6 @@ public:
     virtual ~TESFullName();
     uint8_t pad_008[0x10 - 0x8];
 };
-class BGSModelMaterialSwap {
-public:
-    virtual ~BGSModelMaterialSwap();
-    uint8_t pad_008[0x40 - 0x8];
-};
 class TESIcon {
 public:
     virtual ~TESIcon();
@@ -1712,16 +1708,6 @@ public:
 class TESEnchantableForm {
 public:
     virtual ~TESEnchantableForm();
-    uint8_t pad_008[0x18 - 0x8];
-};
-class BGSMessageIcon {
-public:
-    virtual ~BGSMessageIcon();
-    uint8_t pad_008[0x18 - 0x8];
-};
-class BGSPickupPutdownSounds {
-public:
-    virtual ~BGSPickupPutdownSounds();
     uint8_t pad_008[0x18 - 0x8];
 };
 class TESDescription {

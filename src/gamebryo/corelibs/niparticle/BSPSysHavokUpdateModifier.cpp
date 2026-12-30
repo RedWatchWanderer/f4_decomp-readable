@@ -31,6 +31,8 @@
 #include "types/NiPSysMeshUpdateModifier.h"
 #include "types/NiCamera.h"
 #include "types/NiRTTI.h"
+#include "types/NiPSysRotationModifier.h"
+#include "types/BSPSysHavokUpdateModifier.h"
 
 // @f4 0x141c605d0
 uint64_t NiPSysMeshUpdateModifier_CopyMembers();
@@ -288,26 +290,9 @@ void BSPSysHavokUpdateModifier::SaveBinary(NiStream& stream)
 }   // namespace ns_BSPSysHavokUpdateModifier_SaveBinary
 
 // @f4 0x141c60760
-namespace ns_BSPSysHavokUpdateModifier_IsEqual {
 
 
-// A modifier that rotates particles over their lifetime.
-class NiPSysRotationModifier : public NiPSysModifier
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);
-};
 
-// The Havok update modifier: it hands collisions to a handler and can borrow the rotation settings of another
-// modifier.
-class BSPSysHavokUpdateModifier : public NiPSysMeshUpdateModifier
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);
-
-    NiObject* pCollisionObjectHandler;              // 0x48
-    NiPSysRotationModifier* spRotationModifier;     // 0x50
-};
 
 // Equal when the mesh-update part is equal and both modifiers reference the same rotation modifier, or reference
 // none at all, or their rotation modifiers are equal themselves.
@@ -323,7 +308,6 @@ bool BSPSysHavokUpdateModifier::IsEqual(NiObject* apObject)
                     spRotationModifier->IsEqual(pkObject->spRotationModifier)));
     return bEqual;
 }
-}   // namespace ns_BSPSysHavokUpdateModifier_IsEqual
 
 // @f4 0x141c608c0
 namespace ns_BSPSysHavokUpdateModifier_ctor {
@@ -1263,7 +1247,6 @@ void* NiPSysData::GetRotationSpeeds()
 }   // namespace ns_NiPSysData_GetRotationSpeeds
 
 // @f4 0x141c610b0
-namespace ns_NiParticleInfo_QAge {
 struct NiParticleInfo {
     void* f000; int f008;
     float m_fAge;
@@ -1275,7 +1258,6 @@ float NiParticleInfo::QAge()
 {
     return m_fAge;
 }
-}   // namespace ns_NiParticleInfo_QAge
 
 // @f4 0x141c610c0
 void* NiParticleInfo_QVelocity(void* value)

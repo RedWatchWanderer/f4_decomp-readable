@@ -692,8 +692,6 @@ namespace ns_ActorMover_RequestRotateActor_NiPoint3_BSTSmartPointer {
 class Actor;
 class BSPathingAvoidNodeArray;
 class BSPathingSolution;
-class IDebugText;
-class IMovementParameters;
 class Pathing;
 
 extern BSFixedString IMovementQueryPathingState_TypeString; // IMovementQueryPathingState

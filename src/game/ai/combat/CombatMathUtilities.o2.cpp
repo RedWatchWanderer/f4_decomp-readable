@@ -214,22 +214,6 @@ Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
 
 // @f4 0x14093f210
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_AABB {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-};
 
 struct AABB {
     uint32_t header;
@@ -255,21 +239,6 @@ NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_AABB(const void* shapeA,
 
 // @f4 0x14093f2d0
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_Box {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3 operator-(const NiPoint3& other) const
-    {
-        return NiPoint3(x - other.x, y - other.y, z - other.z);
-    }
-};
 
 struct FirstShape;
 struct SecondShape;

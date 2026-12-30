@@ -24,6 +24,9 @@
 #include "types/BSShaderMaterial.h"
 #include "types/BSFadeNode.h"
 #include "types/BSEffectShaderData.h"
+#include "shared/NiBinaryStream.h"
+#include "types/ShadowSceneNode.h"
+#include "types/BSRenderPass.h"
 
 // @f4 0x1428316e0
 namespace ns_BSWaterShaderProperty_CreateClone {
@@ -120,11 +123,6 @@ struct BSWaterShaderProperty {
     uint8_t unk70[0x10];
 };
 
-class NiBinaryStream;
-struct NiStream {
-    uint8_t unk00[0x398];
-    NiBinaryStream* m_pkIstr;
-};
 
 extern "C" void BSWaterShaderProperty_LoadBinary(BSWaterShaderProperty* self, NiStream& src)
 {
@@ -374,11 +372,9 @@ unsigned int BSWaterShaderProperty_QShader(const BSWaterShaderProperty*)
 
 // @f4 0x142831b10
 namespace ns_BSWaterShaderProperty_GetRenderPasses {
-class BSGeometry;
 // BSWaterShaderProperty, virtual function slot 43 (src: RTTI owner).
 // Builds the water render pass list for one geometry and render mode.
 
-class BSLight;
 
 struct BSRenderPass
 {
@@ -409,7 +405,6 @@ struct WaterParams
     uint8_t reflections;  // 162
 };
 
-class ShadowSceneNode;
 struct BSShaderAccumulator
 {
     uint8_t pad000[0x558];
@@ -662,17 +657,7 @@ namespace ns_BSWaterShaderProperty_GetRenderPasses_LocalMap {
 extern char BSWaterShaderProperty_bEnabled;
 extern void* BSWaterShader_pInstance;
 
-struct BSRenderPass
-{
-    char pad00[0x48];
-    uint32_t uiPassEnum;               // 0x48
-};
 
-struct BSGeometry
-{
-    char pad00[0x150];
-    uint64_t uiVertexDesc;             // 0x150
-};
 
 struct BSWaterShaderProperty
 {
@@ -883,11 +868,6 @@ struct RenderPassArray
     BSRenderPass* pPassList;
 };
 
-struct BSGeometry
-{
-    uint8_t pad000[0x150];
-    uint64_t uiVertexDesc;  // 150
-};
 
 struct BSWaterShaderProperty
 {
@@ -1064,7 +1044,6 @@ unsigned int BSWaterShaderUniqueFeatures_GetUniqueFeatureMask(unsigned int value
 }
 
 // @f4 0x1428325a0
-namespace ns_BSWaterShaderMaterial_QNormalTexture01 {
 class NiTexture;
 struct BSWaterShaderMaterial {
     uint64_t unk00;
@@ -1082,7 +1061,6 @@ struct BSWaterShaderMaterial {
 NiTexture* BSWaterShaderMaterial::QNormalTexture01() {
     return spNormalMap01;
 }
-}   // namespace ns_BSWaterShaderMaterial_QNormalTexture01
 
 // @f4 0x1428325b0
 // src: reasoned name

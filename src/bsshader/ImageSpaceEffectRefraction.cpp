@@ -1,6 +1,7 @@
 // Functions of bsshader/ImageSpaceEffectRefraction in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "fields/ImageSpaceEffectRefraction.h"
+#include "types/ImageSpaceTexture.h"
 
 // @f4 0x1428d0320
 namespace ns_ImageSpaceEffectRefraction_ctor {
@@ -41,10 +42,6 @@ struct ImageSpaceEffectRefraction;
 struct Type1_30;
 class Type2_0;
 
-struct ImageSpaceTexture
-{
-	char data[0x8];
-};
 
 struct ImageSpaceEffectRefraction
 {

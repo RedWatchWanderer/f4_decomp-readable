@@ -14,6 +14,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/Member20_Object.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
+#include "BSFixedString.h"
 
 // @f4 0x14147f7e0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -523,10 +524,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_231741e1_ctor(CachedErrorM
 
 // @f4 0x141480ca0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_231741e1_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];

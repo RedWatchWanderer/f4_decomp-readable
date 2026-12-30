@@ -25,6 +25,8 @@
 #include "shared/BSTArrayIterator.h"
 #include "Setting.h"
 #include "BSSoundHandle.h"
+#include "types/BGSWaterAudio.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x1407d3150
 namespace ns_BGSWaterAudio_ctor {
@@ -95,7 +97,6 @@ TerrainManager* BGSWaterAudio_ctor(TerrainManager* manager)
 
 // @f4 0x1407d3ef0
 namespace ns_BGSWaterAudio_IsSoundNode {
-class BGSWaterAudio;
 extern "C" void* SoundNodeNameC;
 
 struct NiNode
@@ -1864,8 +1865,6 @@ void* BSTScatterTableEntry_QValue_BSSoundHandle(UnkObject* self) {
 }   // namespace ns_BSTScatterTableEntry_QValue_BSSoundHandle
 
 // @f4 0x1407d5e40
-namespace ns_TESWaterForm_QWaterSound {
-class BGSSoundDescriptorForm;
 struct TESWaterForm {
     char m_pad_0x0[0xa8];
     BGSSoundDescriptorForm* pWaterSound;
@@ -1873,7 +1872,6 @@ struct TESWaterForm {
 };
 
 BGSSoundDescriptorForm* TESWaterForm::QWaterSound() { return pWaterSound; }
-}   // namespace ns_TESWaterForm_QWaterSound
 
 // @f4 0x1407d5eb0
 namespace ns_BSTScatterTableBase_Rehash_NiNode_BSSoundHandle {

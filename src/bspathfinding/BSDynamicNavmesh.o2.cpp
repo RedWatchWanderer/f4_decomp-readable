@@ -17,6 +17,8 @@
 #include "NiPointer.h"
 #include "types/BSNavmeshObstacleData.h"
 #include "types/ScrapHeap.h"
+#include "types/TESObjectCELL.h"
+#include "shared/Visitor.h"
 
 // @f4 0x1424e21b0
 namespace ns_BSTArray_ConstructItems_ConnectExternalPortals {
@@ -434,11 +436,6 @@ namespace ns_GridCellArray_ForEachAttachedCell_lambda_0ac9e295 {
 // before it are passed over). Returns the last answer, 1 when the grid is empty. The grid, its occupants and the
 // visitor are private stand-ins in own words.
 
-struct TESObjectCELL
-{
-    uint8_t unknown000[0x44];
-    uint8_t cCellState;
-};
 
 struct GridCellArray
 {
@@ -446,7 +443,6 @@ struct GridCellArray
     uint32_t iDimension;
 };
 
-class Visitor;
 
 TESObjectCELL** GridCellArray_Get(GridCellArray* grid, uint32_t column, uint32_t row);
 uint32_t BSDynamicNavmesh_lambda_0ac9e295_operator_call(Visitor* visitor, TESObjectCELL* occupant);

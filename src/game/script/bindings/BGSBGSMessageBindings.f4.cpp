@@ -16,6 +16,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include "Actor.h"
 #include "shared/BGSLocalizedString.h"
+#include "types/TESConditionItem.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x1413af080
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -74,12 +76,6 @@ template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
 
-class TESConditionItem;
-class TESCondition {
-public:
-    bool IsTrue(TESObjectREFR* first, TESObjectREFR* second) const;
-    TESConditionItem* pHead;
-};
 
 struct MESSAGEBOX_BUTTON {
     BGSLocalizedString text;

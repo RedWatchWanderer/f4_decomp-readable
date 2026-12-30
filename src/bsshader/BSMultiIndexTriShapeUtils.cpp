@@ -18,6 +18,7 @@
 #include "types/NiRTTI.h"
 #include "types/BSMultiIndexTriShape.h"
 #include "NiObject.h"
+#include "types/NiNode.h"
 
 // @f4 0x142841790
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -115,9 +116,6 @@ class BSMaterialObject;
 extern "C" void* BSFadeNode_FindParentFadeNode(void* self);
 extern "C" void BSVisit_TraverseScenegraphGeometries_DoProcessShaderProperty(void* self, void* pair);
 
-struct NiNode {
-    uint8_t unk00[0x10];
-};
 
 extern "C" void BSMultiIndexTriShapeUtils_ProcessMultiIndexShaderProperty(NiNode* self, BSMaterialObject* arg)
 {
@@ -289,7 +287,6 @@ bool BSMultiIndexTriShapeUtils_lambda_5b987494_helper_func_cdecl(void* apArg)
 
 // @f4 0x142841c40
 namespace ns_BSTArray_ForEach_NiProperty {
-class BSFadeNode;
 class BSShaderProperty
 {
 public:
@@ -1094,7 +1091,6 @@ namespace ns_BSMultiIndexTriShapeUtils_DoSetShaderProperty_operator_call {
 
 
 // src: RTTI and the shader flag setter.
-class BSFadeNode;
 struct BSShaderProperty
 {
     void SetFlag(unsigned int flag, bool enabled);

@@ -2673,7 +2673,6 @@ char BSTScatterTableBase_QContainsKeyImpl_CombatPositionMap(HashMap* map, Key* k
 }   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_CombatPositionMap
 
 // @f4 0x1408c3f30
-namespace ns_CombatInventory_QRawMaxRange {
     struct CombatInventory { unsigned char unknown[0x1b0]; float first; float unknown2[2]; float second;
     float QRawMaxRange() const;
 };
@@ -2682,7 +2681,6 @@ float CombatInventory::QRawMaxRange() const
 {
     return first - second;
 }
-}   // namespace ns_CombatInventory_QRawMaxRange
 
 // @f4 0x1408c3fa0
 namespace ns_BSTScatterTableBase_Rehash_CombatPositionMap {

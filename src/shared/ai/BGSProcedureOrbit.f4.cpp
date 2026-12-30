@@ -7,6 +7,8 @@
 #include "shared/IProcedureTreeExecState.h"
 #include "shared/BGSTypedItem.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/ScrapHeap.h"
+#include "TESForm.h"
 
 // @f4 0x1406eb2d0
 namespace ns_BGSProcedureOrbitExecState_InitLoadGame {
@@ -55,9 +57,7 @@ public:
 // Actor::GetCurrentPathingSolution; not bound in the symbol map.
 void Actor_GetCurrentPathingRequest(Actor* apActor, BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>& arRequest);
 
-class ScrapHeap;
 
-class TESForm;
 class BGSLoadFormData
 {
 public:

@@ -36,6 +36,8 @@
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/CombatBehaviorContextSearch.h"
 #include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatPathingGoalPolicySearch.h"
+#include "types/CombatPathingGoalPolicyInvestigateLocation.h"
 
 // @f4 0x1411b6760
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_SaveGame {
@@ -988,15 +990,7 @@ void __fastcall CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyInve
 namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicySearch {
 struct Object;
 
-struct CombatPathingGoalPolicySearch
-{
-	char data[0x50];
-};
 
-struct CombatPathingSearchPolicyStandard
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -2943,11 +2937,6 @@ void* CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyInvestigateLocati
 void CombatPathingGoalPolicyInvestigateLocation_operator_assign(void* goal, void* goalData);      // CombatPathingGoalPolicyInvestigateLocation::operator=
 void* CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(void* apSearch);                 // CombatNavmeshSearch::GetSearchPolicy<Standard>
 
-// CombatPathingGoalPolicyInvestigateLocation  // src: PDB 1.10.155
-struct CombatPathingGoalPolicyInvestigateLocation
-{
-    char data[0x40];
-};
 
 // CombatPathingSearchPolicyStandard  // src: PDB 1.10.155
 class CombatNavmeshSearch;
@@ -3035,11 +3024,6 @@ bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicySearch(State
 
 // @f4 0x1411b90c0
 namespace ns_CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicySearchWander {
-struct CombatPathingSearchPolicyStandard {
-    uint64_t pSearch;
-    uint64_t pRequest;
-    uint64_t z;
-};
 
 struct Owner {
     uint8_t unk000[0x168];
@@ -4076,15 +4060,6 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPat
 
 // @f4 0x1411b9aa0
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextSearch {
-// CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextSearch: whether the given object's 32-bit value at +0x20 is 1 (this object is not used).
-// src: reasoned (name unknown)
-struct CombatBehaviorTreeNode {
-    uint64_t unk00;  // 00
-    uint64_t Name;  // 08
-    uint64_t pParent;  // 10
-    uint64_t pChildArray;  // 18
-    uint32_t uiChildCount;  // 20
-};
 
 struct Object {
     uint64_t unk00;  // 00
@@ -4100,15 +4075,6 @@ bool Object::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextSea
 
 // @f4 0x1411b9ab0
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_Actor_ActorState {
-// CombatBehaviorTreeConditionalNode_Validate_Actor_ActorState: whether the given object's 32-bit value at +0x20 is 1 (this object is not used).
-// src: reasoned (name unknown)
-struct CombatBehaviorTreeNode {
-    uint64_t unk00;  // 00
-    uint64_t Name;  // 08
-    uint64_t pParent;  // 10
-    uint64_t pChildArray;  // 18
-    uint32_t uiChildCount;  // 20
-};
 
 struct Object {
     uint64_t unk00;  // 00
@@ -4124,11 +4090,6 @@ bool Object::CombatBehaviorTreeConditionalNode_Validate_Actor_ActorState(const C
 
 // @f4 0x1411b9ac0
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatGroup {
-struct CombatBehaviorTreeNode
-{
-    uint8_t unk00[0x20];
-    uint32_t uiChildCount; // 0x20
-};
 
 struct Object
 {
@@ -4144,15 +4105,6 @@ bool Object::CombatBehaviorTreeConditionalNode_Validate_CombatGroup(const Combat
 
 // @f4 0x1411b9ad0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextSearch_Validate {
-// CombatBehaviorTreeCreateContextNode_CombatBehaviorContextSearch_Validate: whether the given object's 32-bit value at +0x20 is 1 (this object is not used).
-// src: reasoned (name unknown)
-struct CombatBehaviorTreeNode {
-    uint64_t unk00;  // 00
-    uint64_t Name;  // 08
-    uint64_t pParent;  // 10
-    uint64_t pChildArray;  // 18
-    uint32_t uiChildCount;  // 20
-};
 
 struct Object {
     uint64_t unk00;  // 00

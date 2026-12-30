@@ -6,9 +6,9 @@
 #include "shared/HandleManager.h"
 #include "types/BGSEquipSlot.h"
 #include "types/EquipSlotData.h"
+#include "types/TESContainer.h"
 
 class SpellItem;
-class TESContainer;
 class TESRace;
 
 namespace BSContainer

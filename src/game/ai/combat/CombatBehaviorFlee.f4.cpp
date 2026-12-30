@@ -58,6 +58,7 @@
 #include "types/ActionInput.h"
 #include "types/CombatBehaviorContextFlee.h"
 #include "types/CombatBlackboardFlag.h"
+#include "types/BSPathingSolution.h"
 
 // @f4 0x14113a6e0
 namespace ns_CombatBehaviorContextFlee_CheckShouldFlee {
@@ -657,7 +658,6 @@ void CombatBehaviorContextFlee::AddFleeAvoidNodes(CombatPath* apPath, float afCo
 namespace ns_CombatBehaviorFleeToAlly_Enter {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class HandleManager;
 class TESObjectWEAP;
 
 class BSHandleRefObject : public NiRefObject
@@ -698,31 +698,6 @@ public:
 	float GetRadius() const;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	__forceinline NiPointer& operator=(T* apObject)
-	{
-		T* pOld = m_pObject;
-		if (pOld != apObject)
-		{
-			if (apObject)
-				apObject->IncRefCount();
-			m_pObject = apObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	NiPointer& operator=(const NiPointer& arPointer) { return operator=(arPointer.m_pObject); }
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-
-	T* m_pObject;
-};
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -3175,30 +3150,6 @@ public:
 	uint32_t uiFlags2d0;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	NiPointer& operator=(T* apObject)
-	{
-		if (m_pObject != apObject)
-		{
-			if (apObject)
-				apObject->IncRefCount();
-			T* pOld = m_pObject;
-			m_pObject = apObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-
-	T* m_pObject;
-};
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -4356,10 +4307,6 @@ struct SharedRef {
     Shared* object;
 };
 
-// The 0xB0-byte request object, reference counted at 0x00.
-struct BSPathingSolution {
-    uint32_t uiRefCount;                 // 0x00  reference count
-};
 
 BSPathingSolution* BSPathingSolution_ctor(void* memory);         // constructs the request in memory
 void BSPathingSolution_dtor(BSPathingSolution* request);         // destroys the request
@@ -4586,7 +4533,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFlee>::Enter(Comba
 
 // @f4 0x141149140
 namespace ns_CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorMoveToReference {
-struct TESObjectREFR;
 
 struct CombatBehaviorThread
 {

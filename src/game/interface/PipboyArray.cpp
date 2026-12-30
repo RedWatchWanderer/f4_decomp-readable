@@ -586,22 +586,6 @@ class BSTSet : public HashPolicy<Key>, public BSTSetKeyValuePolicy, public BSTSe
 {
 };
 
-class PipboyValue
-{
-public:
-    virtual ~PipboyValue();
-
-    unsigned int GetId() const;
-
-protected:
-    void SetDirty();
-
-public:
-    unsigned int uiId;              // 08
-    bool IsDirtyToGame;             // 0c
-    bool IsDirtyToCompanion;        // 0d
-    PipboyValue* pParentValue;      // 10
-};
 
 class PipboyArray : public PipboyValue
 {

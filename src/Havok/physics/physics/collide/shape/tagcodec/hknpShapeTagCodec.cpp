@@ -35,7 +35,6 @@ public:
 };
 
 // Minimal stand-ins for the Havok types named in the signature.
-class hknpShape;
 
 class hknpShapeTagCodec
 {

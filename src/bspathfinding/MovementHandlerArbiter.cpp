@@ -78,7 +78,6 @@ namespace ns_MovementHandlerArbiter_dtor {
 struct MovementHandlerArbiter;
 struct NiNode;
 
-class IMovementControllerRegisterInterface;
 struct MovementHandlerArbiter
 {
     void* m0; // +0x0
@@ -774,7 +773,6 @@ void MovementHandlerArbiter::SendToHandlers(const MovementVector4& value)
 }   // namespace ns_MovementHandlerArbiter_UpdateLargeDelta_MovementHandlerUpdateDataLargeDelta
 
 // @f4 0x1424e8480
-namespace ns_MovementHandlerAgent_ctor {
 extern unsigned char MovementHandlerAgent_vftable_IMovementHandlerAgent[];
 void MovementAgent_ctor(void* object);
 
@@ -794,7 +792,6 @@ MovementHandlerAgent* MovementHandlerAgent_ctor(MovementHandlerAgent* object)
     object->unknown018 = MovementHandlerAgent_vftable_IMovementHandlerAgent;
     return object;
 }
-}   // namespace ns_MovementHandlerAgent_ctor
 
 // @f4 0x1424e84c0
 namespace ns_MovementHandlerAgent_dtor {

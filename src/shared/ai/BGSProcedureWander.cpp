@@ -2343,7 +2343,6 @@ void PathingRequestClosePoint::PathingRequestClosePoint_SetMinDistance(float a_v
 }   // namespace ns_PathingRequestClosePoint_SetMinDistance
 
 // @f4 0x140716c40
-namespace ns_PathingRequestClosePoint_SetMinDistanceLocation {
 struct PathingRequestClosePoint;
 
 struct PathingRequestClosePoint
@@ -2359,7 +2358,6 @@ void PathingRequestClosePoint::SetMinDistanceLocation()
 {
     BSPathingLocation_operator_assign(&m8);
 }
-}   // namespace ns_PathingRequestClosePoint_SetMinDistanceLocation
 
 // @f4 0x140716c50
 namespace ns_PathingRequestClosePoint_SetNonPreferredTrisOnly {

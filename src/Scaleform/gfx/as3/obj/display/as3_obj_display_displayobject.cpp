@@ -12,6 +12,7 @@
 #include "shared/ThunkInfo.h"
 #include "shared/Container.h"
 #include "shared/RefCounted.h"
+#include "shared/ASStringNode.h"
 
 // @f4 0x14222d770
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_GraphicsPathCommand_MakeClassTraits {
@@ -21838,10 +21839,6 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_ctor {
 extern "C" char Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_vftable;
 extern "C" char str_evenOdd;
 
-struct ASStringNode {
-    uint8_t unk00[0x18];
-    uint32_t RefCount;
-};
 
 struct StringManager {
     uint8_t unk00[0x208];

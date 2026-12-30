@@ -294,7 +294,6 @@ bool BSAnimationGraphVariableCache::GetGraphVariable(unsigned int aGraphVarId, f
 }   // namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_uint_int
 
 // @f4 0x1417217d0
-namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_uint_float {
 struct BSAnimationGraphVariableCache;
 
 struct BSAnimationGraphVariableCache
@@ -318,7 +317,6 @@ bool BSAnimationGraphVariableCache::GetGraphVariable(uint32_t graphVarId, uint32
     }
     return false;
 }
-}   // namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_uint_float
 
 // @f4 0x1417217f0
 extern void* BShkbAnimationGraph_GraphTypeName;
@@ -548,14 +546,7 @@ void* BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_ctor(Object* apArg1, 
 
 // @f4 0x141722160
 namespace ns_AnimVariableCacheInfo_ctor {
-struct AnimVariableCacheInfo;
 
-class hkbVariableValue;
-struct AnimVariableCacheInfo
-{
-    uint8_t pad0[0x8];
-    void* pVariable; // +0x8
-};
 
 void BSFixedString_ctor_2(void*, void*, void*);
 

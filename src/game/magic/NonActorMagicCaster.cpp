@@ -16,6 +16,7 @@
 #include "types/ExtraMagicCaster.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSSaveFormBuffer.h"
+#include "types/NiNode.h"
 
 // @f4 0x140c772b0
 namespace ns_NonActorMagicCaster_lambda_3917b636_operator_call {
@@ -395,8 +396,6 @@ public:
 
 
 class MagicItem;
-class MagicTarget;
-class NiNode;
 
 namespace MagicSystem {
 enum CannotCastReason : int;
@@ -491,7 +490,6 @@ public:
 
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 
-class BGSSaveFormBuffer;
 class MagicTarget;
 class NiNode;
 

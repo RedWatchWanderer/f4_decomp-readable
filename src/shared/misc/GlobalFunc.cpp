@@ -31,6 +31,7 @@
 #include "types/NiCamera.h"
 #include "types/NiNode.h"
 #include "types/NiSwitchNode.h"
+#include "types/NiTextKeyExtraData.h"
 
 // @f4 0x1401ce9f0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -463,7 +464,6 @@ int32_t GetCollisionObjectIndexInSceneGraph(NiAVObject* world, bhkNPCollisionObj
 
 // @f4 0x1401cee90
 namespace ns_GetCollisionObjectByIndexInSceneGraph {
-class NiAVObject;
 // A task handed to the dispatcher.
 struct Task
 {
@@ -759,9 +759,7 @@ uint64_t GetGeometryByIndexInSceneGraph(uint64_t apRoot, uint64_t aiIndex, uint6
 // @f4 0x1401cf2a0
 namespace ns_FindFirstNiTimeControllerRecurse {
 // src: PC_PDB_2019 0x141ba6400
-class NiRTTI;
 // src: RTTI
-class NiTimeController;
 class NiNode;
 // src: RTTI
 class NiAVObject;
@@ -858,18 +856,9 @@ NiCamera* FindFirstNiCameraRecurse(NiAVObject* apObject) {
 
 // @f4 0x1401cf520
 namespace ns_NodeInFrustum {
-struct NiBound
-{
-    uint8_t data[8];
-};
 
 bool BoundInFrustum_NiBound_NiCamera(NiBound* part);
 
-struct NiAVObject
-{
-    uint8_t            unk00[0xb0];
-    NiBound m_kWorldBound; // 0xb0
-};
 
 // Reasoned: BoundInFrustum_NiBound_NiCamera of the object's part at 0xb0 (false without an object).
 bool NodeInFrustum(NiAVObject* object)
@@ -949,7 +938,6 @@ bool BoundInFrustum(NiBound const& aBound, NiCamera* apCamera)
 
 // @f4 0x1401cf680
 namespace ns_PointInFrustum {
-class NiCamera;
 // src: modding community (NiBound: a sphere)
 struct NiBound
 {
@@ -1808,7 +1796,6 @@ bool RecurseAndGetGeometryIndexInSceneGraph(NiAVObject* apRoot, NiAVObject* apOb
 
 // @f4 0x1401d0360
 namespace ns_RecurseAndGetGeometryIndexInSceneGraph_BSShaderProperty {
-class NiRTTI;
 class NiNode;
 class BSGeometry;
 class BSShaderProperty;
@@ -3615,7 +3602,6 @@ const NiRTTI* NiAlphaProperty::GetRTTI() const
 
 // @f4 0x1401d1bf0
 namespace ns_NiProperty_GetRTTI {
-class NiRTTI;
 extern const NiRTTI NiProperty_ms_RTTI;
 
 class NiProperty {
@@ -3659,7 +3645,6 @@ void* NiTextKey::GetText() {
 
 // @f4 0x1401d1c20
 namespace ns_NiControllerSequence_GetTextKeys {
-class NiTextKeyExtraData;
 struct NiControllerSequence {
     uint64_t unk00;
     uint64_t unk08;
@@ -3943,7 +3928,6 @@ uint32_t NiAlphaProperty_SetSrcBlendMode(uint64_t self, uint64_t eSrcBlend)
 }
 
 // @f4 0x1401d1ee0
-namespace ns_NiAlphaProperty_SetTestMode {
 struct NiAlphaProperty
 {
     uint8_t unknown000[0x28];
@@ -3955,7 +3939,6 @@ void NiAlphaProperty::SetTestMode(uint16_t bits)
 {
     m_uFlags = (m_uFlags & 0xe3ff) | (bits << 0xa);
 }
-}   // namespace ns_NiAlphaProperty_SetTestMode
 
 // @f4 0x1401d1f00
 namespace ns_NiAlphaProperty_Type {

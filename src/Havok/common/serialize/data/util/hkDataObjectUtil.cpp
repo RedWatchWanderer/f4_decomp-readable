@@ -1168,11 +1168,6 @@ void hkArrayBase_hkPackfileData_Chunk_pushBack(hkArray* array, hkMemoryAllocator
 namespace ns_hkArrayBase_hkDataObject_Handle_pushBack {
 struct PointerArray;
 
-struct hkDataObject_Handle
-{
-    uint64_t p0;
-    uint64_t p1;
-};
 
 struct TwoQwordEntryArray
 {
@@ -3186,7 +3181,6 @@ void Copier_postFinishObjects(int64_t self)
 namespace ns_Copier_processPointersAndAllocations {
 // src: Havok 2013.2.0 SDK, Common/Serialize/Data/Util/hkDataObjectUtil.cpp
 
-class hkClassNameRegistry;
 class hkPackfileData;
 
 // hkDataObjectDeclarations.h
@@ -3485,11 +3479,6 @@ void hkArray_hkPackfileData_Chunk_hkContainerHeapAllocator_pushBack(Array* array
 
 // @f4 0x1417ded60
 namespace ns_hkArray_hkDataObject_Handle_hkContainerHeapAllocator_pushBack {
-struct hkDataObject_Handle
-{
-    uint64_t p0;
-    uint64_t p1;
-};
 
 struct Array
 {
@@ -4478,13 +4467,11 @@ struct hkPackfileData {
     uint32_t m_chunks_m_size;
 };
 
-class hkClass;
 struct hkVariant {
     void* m_object;
     hkClass* m_class;
 };
 
-class hkClassNameRegistry;
 struct Copier {
     uint8_t unk00[0x68];
     const hkClassNameRegistry* classReg;

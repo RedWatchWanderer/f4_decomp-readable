@@ -108,6 +108,11 @@
 #include "types/TESConditionItem.h"
 #include "types/BSFixedStringCS.h"
 #include "types/DIALOGUE_DATA.h"
+#include "types/TESQuestStageItem.h"
+#include "types/BGSLocationRefType.h"
+#include "types/BaseExtraList.h"
+#include "types/GridCellArray.h"
+#include "types/BGSInstancedQuestObjective.h"
 
 // @f4 0x1405d3f40
 namespace ns_TESQuest_lambda_3917b636_operator_call {
@@ -471,7 +476,6 @@ class TESFile;
 class TESTopic;
 class TESQuestStage;
 class TESGlobal;
-class BGSStoryEvent;
 class QueuedPromoteQuestTask;
 template <class T> struct NiPointer {
   T *ptr;
@@ -3760,9 +3764,7 @@ changed:
 
 // @f4 0x1405d7f80
 namespace ns_TESQuest_GetStage {
-class TESQuestStageItem;
 class TESGlobal;
-class TESTopic;
 
 struct QUEST_STAGE_DATA
 {
@@ -3893,21 +3895,6 @@ public:
     volatile int iLoadedCount;   // +0x108
 };
 
-class BGSBaseAlias
-{
-public:
-    virtual ~BGSBaseAlias();
-    virtual void Load();
-    virtual void InitItem();
-    virtual void QType();
-    virtual void QExternalQuest();
-    virtual void ClearExternalQuest();
-    virtual void UpdateFromExternalAlias();
-    virtual BGSBaseAlias* GetLinkedAlias();   // +0x38
-    void LinkToAlias(BGSBaseAlias* apAlias);
-    char pad08[0x1c - 0x08];
-    unsigned int uiFlags;   // +0x1c
-};
 
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -5272,10 +5259,6 @@ uint32_t TESQuest::TESQuest_FindRefInCollectionAlias(ListKey* key, HandleSource*
 
 // @f4 0x1405db770
 namespace ns_TESQuest_ClearLocAlias {
-// A lock that guards the owner's map.
-struct BSReadWriteLock {
-    char unk00[0x08];  // 00
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock) throw();   // locks for writing
 void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock) throw();   // unlocks for writing
@@ -5383,11 +5366,6 @@ namespace ns_TESQuest_CanLocBeAlias {
 // src: reasoned name
 
 struct Cal;
-struct BGSLocation
-{
-    char pad[0x14];
-    uint32_t iFormID;
-};
 
 extern Cal* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern "C" bool TESQuest_IsFormReserved(uint32_t id);
@@ -6266,10 +6244,6 @@ extern "C" void* TESQuest_GetInstanceData(TESQuest_GetInstanceData_Struct* self,
 
 // @f4 0x1405dd5f0
 namespace ns_TESQuest_GetInstanceData_2 {
-struct BGSQuestInstanceText
-{
-    uint32_t uiID;
-};
 
 class TESFileArray;
 struct TESQuest
@@ -6488,10 +6462,6 @@ struct DD850Text {
     static size_t DynamicMemoryManagementPol_char_1_Allocate(DD850Text* text, size_t capacity, DD850Text* source);  // grows the buffer
 };
 
-struct TESQuestStageItem {
-    char unk00[0x16];   // 00
-    bool m_bHasLogEntry;       // 16
-};
 
 class DD850Owner;
 
@@ -10610,13 +10580,7 @@ unsigned int TESQuest_lambda_7d47fbdd_operator_call(void*, Arg1* apArg1)
 
 // @f4 0x1405e4440
 namespace ns_TESQuest_lambda_7d47fbdd_helper_func_cdecl {
-struct TESTopicInfo;
 
-struct TESTopicInfo
-{
-	char pad00[0x10];
-	unsigned int iFormFlags;
-};
 
 extern unsigned __int64 pSaveLoadGame;
 void BGSSaveLoadGame_LoadForm(unsigned __int64, TESTopicInfo*);
@@ -10652,13 +10616,7 @@ unsigned int TESQuest_lambda_47d8dd0d_operator_call(void*, Arg1* apArg1)
 
 // @f4 0x1405e44b0
 namespace ns_TESQuest_lambda_47d8dd0d_helper_func_cdecl {
-struct BGSScene;
 
-struct BGSScene
-{
-	char pad00[0x10];
-	unsigned int iFormFlags;
-};
 
 extern unsigned __int64 pSaveLoadGame;
 void BGSSaveLoadGame_LoadForm(unsigned __int64, BGSScene*);
@@ -10694,13 +10652,7 @@ unsigned int TESQuest_lambda_58211eaf_operator_call(void*, Arg1* apArg1)
 
 // @f4 0x1405e4520
 namespace ns_TESQuest_lambda_58211eaf_helper_func_cdecl {
-struct TESTopicInfo;
 
-struct TESTopicInfo
-{
-	char pad00[0x10];
-	unsigned int iFormFlags;
-};
 
 extern unsigned __int64 pSaveLoadGame;
 void BGSSaveLoadGame_LoadForm(unsigned __int64, TESTopicInfo*);
@@ -10736,13 +10688,7 @@ unsigned int TESQuest_lambda_64fa20a5_operator_call(void*, Arg1* apArg1)
 
 // @f4 0x1405e4590
 namespace ns_TESQuest_lambda_64fa20a5_helper_func_cdecl {
-struct BGSScene;
 
-struct BGSScene
-{
-	char pad00[0x10];
-	unsigned int iFormFlags;
-};
 
 extern unsigned __int64 pSaveLoadGame;
 void BGSSaveLoadGame_LoadForm(unsigned __int64, BGSScene*);
@@ -13908,7 +13854,6 @@ struct Entry
     uint32_t unk0C;
 };
 
-class BGSLocationRefType;
 struct SpecialRefData
 {
     void* pType;
@@ -14893,9 +14838,7 @@ namespace BSContainer
     };
 }
 
-class TESForm;
 
-class TESTopic;
 
 class TESDataHandler
 {
@@ -14903,19 +14846,8 @@ public:
     void ReleaseForm(TESForm* form);
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-};
 
 class TESQuest;
-class TESTopic : public TESForm
-{
-public:
-    uint8_t unk08[0x38];  // 0x08
-    TESQuest* pOwnerQuest;          // 0x40
-};
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
@@ -16102,19 +16034,6 @@ template void TESQuest::ForEachAliasedRef<lambda_cd9b20f196e5f2c63879ee1fb0f985d
 // @f4 0x1405e9070
 namespace ns_GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc {
 class TESFileArray;
-struct TESObjectCELL
-{
-    void* vtable_00;
-    TESFileArray* SourceFiles;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* strFullName;
-    void* GrassCreateLock;
-    void* GrassTaskLock;
-    unsigned int field_40;
-    unsigned char cCellState;
-};
 
 struct GridCellArray
 {
@@ -18172,8 +18091,6 @@ template BSContainer::ForEachResult TESDataHandler::ForEachInteriorCell<ForEachR
 
 // @f4 0x1405ea3c0
 namespace ns_ExtraDataList_ForEachLinkedRef_CheckRefAgainstConditionsFunc {
-struct BaseExtraList { void* a; void* b; void* c; };
-struct BSReadWriteLock { void* a; };
 struct Inner_ExtraDataList_ForEachLinkedRef_CheckRefAgainstConditionsFunc { void* a; };
 struct Node_ExtraDataList_ForEachLinkedRef_CheckRefAgainstConditionsFunc { void* f00; void* f08; void* f10; Inner_ExtraDataList_ForEachLinkedRef_CheckRefAgainstConditionsFunc inner; };
 struct Args_ExtraDataList_ForEachLinkedRef_CheckRefAgainstConditionsFunc { void* value; Node_ExtraDataList_ForEachLinkedRef_CheckRefAgainstConditionsFunc* node; uint8_t* flag; };
@@ -18221,7 +18138,6 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
-class GridCellArray;
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;
@@ -18543,7 +18459,6 @@ namespace BSContainer
     };
 }
 
-class BGSLocationRefType;
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -20042,11 +19957,6 @@ bool IsInArray_TESQuestTarget_BSTArrayHeapAllocator_TESQuestTarget(PointerArray*
 
 // @f4 0x1405ebf10
 namespace ns_IsInArray_BGSInstancedQuestObjective_ArrayEqualFunctor {
-struct BGSInstancedQuestObjective
-{
-    uint64_t pObjective;
-    uint32_t uiInstanceID;
-};
 
 bool BGSInstancedQuestObjective_operator_eq(const BGSInstancedQuestObjective* entry, const BGSInstancedQuestObjective& key);
 

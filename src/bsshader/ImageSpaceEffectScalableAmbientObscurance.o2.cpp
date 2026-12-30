@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "shared/ImageSpaceEffect.h"
 #include "shared/ImageSpaceEffectParam.h"
+#include "types/MemoryManager.h"
 
 // @f4 0x1428719a0
 namespace ns_ImageSpaceEffectScalableAmbientObscurance_ctor {
@@ -110,7 +111,6 @@ ImageSpaceEffectScalableAmbientObscurance::~ImageSpaceEffectScalableAmbientObscu
 
 // @f4 0x142871c70
 namespace ns_ImageSpaceEffectScalableAmbientObscurance_Setup {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int* state);

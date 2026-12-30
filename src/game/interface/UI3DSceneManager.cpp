@@ -29,6 +29,7 @@
 #include "types/UI3DSceneManager.h"
 #include "types/BSCullingProcess.h"
 #include "types/MenuLight.h"
+#include "NiPoint2.h"
 
 // @f4 0x1412b6090
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -789,13 +790,7 @@ struct SceneCamera;
 struct WorldPosition;
 struct WorldDirection;
 
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
-class BSCullingProcess;
 class BSShaderAccumulator;
 struct UI3DSceneManager
 {
@@ -828,15 +823,8 @@ extern "C" float real_3727c5ac;
 extern "C" void NiCamera_WorldPtToScreenPt3(void* pTarget, void* pSource, void* pRecord,
                               void* pField4, void* pField8, float fConstant);
 
-// The three-word record.  src: reasoned name
-struct NiPoint3 {
-    uint32_t x;   // +0x00
-    uint32_t y;   // +0x04
-    uint32_t z;   // +0x08
-};
 
 // The owner holding the target.  src: reasoned name
-class NiCamera;
 struct UI3DSceneManager {
     uint8_t m_pad00[0x18];
     NiCamera* spUICamera;   // +0x18
@@ -905,8 +893,6 @@ extern "C" void MenuLight_ClearLights(void* aSub);
 extern "C" void ShadowSceneNode_ProcessQueuedLights(void* a28, void* a8);
 
 // The owner.  src: reasoned name
-class BSCullingProcess;
-class ShadowSceneNode;
 struct UI3DSceneManager
 {
     char pad000[0x08];

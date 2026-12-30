@@ -16,6 +16,9 @@
 #include "types/NiCollisionObject.h"
 #include "types/BSGeometry.h"
 #include "types/BSFadeNode.h"
+#include "types/NiTimeController.h"
+#include "types/NiRTTI.h"
+#include "types/NiSwitchNode.h"
 
 // @f4 0x140d56250
 namespace ns_ScenegraphUtils_IsRigidBodyActive {
@@ -334,11 +337,8 @@ bool ScenegraphUtils_AccumulateTransformToChildRec(Node* end, Node* node, Matrix
 namespace ns_BSVisit_TraverseScenegraphAVObjects_FindCollisionObjectFunctor {
 class NiAVObject;
 class NiNode;
-class NiTimeController;
 
 
-class NiRTTI;
-class NiSwitchNode;
 
 // Slot names follow which classes override them in the vtables
 // (NiNode: IsNode, NiSwitchNode: IsSwitchNode, BSFadeNode: IsFadeNode at 0x30).

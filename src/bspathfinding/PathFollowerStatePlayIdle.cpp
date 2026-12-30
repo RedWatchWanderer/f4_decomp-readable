@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "fields/PathFollowerStatePlayIdle.h"
+#include "types/PathFollowerStatePlayIdle.h"
 
 // @f4 0x142567a40
 uint64_t MovementCorrection_Write(uint64_t);
@@ -182,7 +183,6 @@ void PathFollowerStatePlayIdle_OnPlayIdleResult(char* object)
 
 // @f4 0x142567e30
 namespace ns_PathFollowerStatePlayIdle_Update {
-class PathFollowerStatePlayIdle;
 
 // src: reasoned layout: the interface the idle player is asked for; slot 6 reports whether the idle still plays
 class PlayIdleInterface {
@@ -213,12 +213,6 @@ struct PathFollowerStateUpdateData {
     IMovementControllerRegisterInterface* pRegisterInterface;  // 38
 };
 
-// src: RTTI (.?AVPathFollowerStatePlayIdle@@); fields from this function
-struct PathFollowerStatePlayIdle {
-    void* vtable;
-    PathIdleData* spIdleData;
-    int eState;  // 10
-};
 
 // src: RTTI (slot 1 of PathFollowerStatePlayIdle's vtable); the function's name is not known. Steps the idle
 // state: 5 moves to 3; 3 waits while the context's idle still plays, then moves to 2; 2 reports 1.

@@ -42,8 +42,6 @@ public:
 };
 
 struct hknpShape;
-class hknpMaterial;
-struct hknpManifoldCollisionCache;
 // src: PC_PDB_2019 collision body
 struct hknpCdBodyBase
 {

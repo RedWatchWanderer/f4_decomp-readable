@@ -1600,11 +1600,6 @@ struct AllocatorFunctor {
     void* m_o8;
 };
 
-struct NiPoint3 {
-    uint32_t x;
-    uint32_t y;
-    uint32_t z;
-};
 
 uint32_t BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_Add(void* pThis, const NiPoint3* pSrc) {
     uint32_t uSize = *(uint32_t*)pThis & 0x7FFFFFFF;

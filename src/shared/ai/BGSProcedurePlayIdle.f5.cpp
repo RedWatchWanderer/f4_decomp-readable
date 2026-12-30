@@ -25,6 +25,9 @@
 #include "shared/HandleManager.h"
 #include "shared/BSTArrayIterator.h"
 #include "types/BGSAction.h"
+#include "NiPointer.h"
+#include "types/BGSListForm.h"
+#include "shared/BSTArrayConstIterator.h"
 
 // @f4 0x140012c70
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -57,29 +60,6 @@ enum PACK_TARG_TYPE : int
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { Release(m_pObject); }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-protected:
-    T* Acquire(T* apObject) { if (apObject) apObject->IncRefCount(); return apObject; }
-    void Release(T* apObject) { if (apObject) apObject->DecRefCount(); }
-    T* m_pObject;
-};
 
 template <class HandleType> class BSPointerHandleManager;
 template <> class BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
@@ -223,14 +203,6 @@ public:
     PackageTarget* unknown010;
 };
 
-class BGSListForm : public TESForm
-{
-public:
-    unsigned int QSizeOfArray() const;
-    TESForm* GetItemAtFormListIndex(unsigned int index);
-
-    uint8_t unknown020[0x28];
-};
 
 
 class ActionInput
@@ -304,27 +276,6 @@ namespace BSRandom
     unsigned int UnsignedInt(unsigned int maxValue);
 }
 
-// src: PDB 1.10.155 (the array's const iterator and iterator: constructors, destructor, dereference); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    const T* pCurrent;
-};
 
 
 template<class TMapValue, class TMapAllocator> class BSTArray : public TMapAllocator, public BSTArrayBase

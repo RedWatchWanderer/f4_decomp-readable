@@ -847,7 +847,6 @@ struct KnownPosition
     float timestamp;
 };
 
-class TESForm;
 struct BGSWorldLocation
 {
     float Point_x;
@@ -1322,7 +1321,6 @@ void CombatGroup::UpdateSearchLocations()
 
 // @f4 0x14102cf50
 namespace ns_CombatGroup_UpdateSearchArea {
-class TESForm;
 struct CombatGroup
 {
     uint8_t pad0[0xc0];

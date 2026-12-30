@@ -943,7 +943,6 @@ void *BGSTalkingActivator_GetObjectVoiceType(const void *object) {
 }
 
 // @f4 0x140306bf0
-namespace ns_TESTopic_GetOwnerQuest {
 class TESQuest;
 struct TESTopic {
     uint64_t unk00;
@@ -961,7 +960,6 @@ struct TESTopic {
 TESQuest* TESTopic::GetOwnerQuest() {
     return pOwnerQuest;
 }
-}   // namespace ns_TESTopic_GetOwnerQuest
 
 // @f4 0x140306c00
 namespace ns_TESObjectACTI_GetPlayable {

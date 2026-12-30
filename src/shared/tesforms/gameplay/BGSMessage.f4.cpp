@@ -9,12 +9,12 @@
 #include "TESForm.h"
 #include "types/BGSMenuIcon.h"
 #include "types/TESFullName.h"
+#include "types/MESSAGEBOX_BUTTON.h"
 
 // @f4 0x1404b59f0
 namespace ns_BGSMessage_GetConvertedDescription {
 class BSFixedStringCS;
 class TESQuest;
-struct MESSAGEBOX_BUTTON;
 
 namespace BSStringPool {
 class Entry;

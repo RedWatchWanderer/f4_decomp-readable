@@ -26,6 +26,11 @@
 #include "types/hkbAttachmentManager.h"
 #include "types/hkbCharacterSetup.h"
 #include "hkbGeneratorOutput.h"
+#include "types/hkbNodeInfo.h"
+#include "types/hkbSharedEventQueue.h"
+#include "types/hkbGeneratorOutputListener.h"
+#include "types/hkbStateListener.h"
+#include "types/hkbVariableValueSet.h"
 
 // @f4 0x14172a9b0
 // Always false (a trivial override).
@@ -116,14 +121,10 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 };
 
 class hkbBindable;
-class hkbNodeInfo;
 class hkbGeneratorSyncInfo;
 class hkbCharacter;
 class hkbBehaviorGraph;
-class hkbSharedEventQueue;
-class hkbGeneratorOutputListener;
 class hkbSyncVariableSetup;
-class hkbStateListener;
 class hkbNode;
 
 
@@ -500,7 +501,6 @@ struct hkbCharacter
     hkbBehaviorGraph* behavior;
 };
 
-class hkbVariableValueSet;
 struct hkbBehaviorGraph
 {
     char data[0x110];

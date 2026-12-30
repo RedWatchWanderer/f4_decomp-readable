@@ -5,6 +5,7 @@
 #include "types/BGSAnimationSequencer.h"
 #include "types/BGSDialogueBranch.h"
 #include "types/ActorCause.h"
+#include "types/BGSScene.h"
 
 struct PathingRefCounted {
   virtual ~PathingRefCounted() throw();
@@ -144,7 +145,6 @@ public:
 class BGSLocation;
 class TESTopicInfo;
 class TESPackage;
-class BGSScene;
 class DialogueResponse;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

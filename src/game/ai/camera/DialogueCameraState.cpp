@@ -36,6 +36,10 @@
 #include "types/TESConditionItem.h"
 #include "shared/TESCondition.h"
 #include "types/PlayerCamera.h"
+#include "types/MouseMoveEvent.h"
+#include "types/TESModel.h"
+#include "types/TESImageSpaceModifiableForm.h"
+#include "types/BGSBaseAlias.h"
 
 // @f4 0x140838f30
 namespace ns_DialogueCameraState_lambda_3917b636_operator_call {
@@ -568,11 +572,6 @@ bool DialogueCameraState_ShouldHandleEvent(DialogueCameraState* apArg1, InputEve
 
 // @f4 0x14083abc0
 namespace ns_DialogueCameraState_HandleEvent_MouseMoveEvent {
-struct MouseMoveEvent {
-    char unknown[0x38];
-    int iMouseInputX;
-    int iMouseInputY;
-};
 
 struct DialogueCameraManager;
 
@@ -898,17 +897,7 @@ namespace ns_DialogueCameraState_PlayEventCamera {
 
 
 
-class TESModel
-{
-public:
-    uint8_t aucUnk00[0x30];
-};
 
-class TESImageSpaceModifiableForm
-{
-public:
-    uint8_t aucUnk00[0x10];
-};
 
 class BGSCameraShot : public TESForm, public TESModel, public TESImageSpaceModifiableForm
 {
@@ -924,7 +913,6 @@ public:
     CAMERA_SHOT_DATA Data;      // 0x60
 };
 
-class NiNode;
 
 class ThirdPersonState
 {
@@ -2013,12 +2001,6 @@ void Owner::DialogueCameraState_StartCameraImagespaceMod(void* arg)
 
 // @f4 0x14083c380
 namespace ns_DialogueCameraState_UpdatePlayerInput {
-// src: reasoned name
-struct NiPoint3 {
-    float x;   // 0x00
-    float y;   // 0x04
-    float z;   // 0x08
-};
 
 // src: reasoned name
 struct Actor {
@@ -2122,17 +2104,6 @@ uint32_t SlotSixVisitor::DialogueCameraState_lambda_d4b35411_operator_call(SlotS
 
 // @f4 0x14083cef0
 namespace ns_DialogueCameraState_lambda_d4b35411_helper_func_cdecl {
-// src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
-class BGSBaseAlias {
-public:
-    virtual void Unk00();
-    virtual void Load();
-    virtual void InitItem();
-    virtual void QType();
-    virtual void QExternalQuest();
-    virtual void ClearExternalQuest();
-    virtual void UpdateFromExternalAlias();  // slot 6
-};
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.

@@ -16,6 +16,8 @@
 #include "types/CombatAttackData.h"
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/MemoryManager.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x141164d70
 namespace ns_CombatBehaviorContextMelee_dtor {
@@ -210,7 +212,6 @@ uint32_t BSTArray_Add_CombatAttackData_BGSAttackData(ItemArray_141169130* self, 
 
 // @f4 0x14116b9b0
 namespace ns_BSTDerivedCreator_CombatMeleeDebugData_CombatObjectBase_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -264,12 +265,6 @@ public:
     BSTArray<AttackData, BSTArrayHeapAllocator> ResultArray;
 };
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {

@@ -16,6 +16,7 @@
 #include "NiAVObject.h"
 #include "hknpCollisionTypes.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpCollisionQuery.h"
 
 // @f4 0x141d8e5e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -108,11 +109,6 @@ struct hknpRayCastQueryResult : public hknpCollisionResult
 {
 };
 
-// src: PDB 1.10.155 (struct hknpCollisionQuery and the size; the ray in hknpRayCastQuery is left as a gap)
-struct hknpCollisionQuery
-{
-    unsigned char unknown000[0x20];
-};
 
 // src: PDB 1.10.155 (struct hknpRayCastQuery, its base and the size)
 struct hknpRayCastQuery : public hknpCollisionQuery

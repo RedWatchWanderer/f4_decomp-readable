@@ -17,6 +17,10 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "types/ActorLockData.h"
+#include "TESForm.h"
+#include "shared/ScatterEntry.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x140779c10
 namespace ns_PathingLockData_lambda_3917b636_operator_call {
@@ -54,10 +58,6 @@ bool PathingLockData_lambda_4b841932_operator_call(void* context, ManagedObject*
 
 // @f4 0x140779cb0
 namespace ns_PathingLockData_ctor {
-struct ActorLockData
-{
-	char data[0x28];
-};
 
 struct PathingLockData
 {
@@ -151,10 +151,6 @@ PathingLockData::PathingLockData(const uint32_t* id, bool lockedFlag) throw() : 
 
 // @f4 0x140779db0
 namespace ns_PathingLockData_dtor {
-struct ActorLockData
-{
-	char data[0x8];
-};
 
 struct PathingLockData
 {
@@ -297,23 +293,7 @@ struct Object
     uint64_t unk00;
 };
 
-struct TESForm
-{
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
-struct ActorLockData
-{
-    uint64_t pActorBase;
-    uint64_t pKey1;
-    uint64_t pKey2;
-    uint64_t pOtherKeysA;
-    uint64_t unk20;
-};
 
 struct BSPathingStreamRead
 {
@@ -1292,12 +1272,6 @@ void Table::BSTScatterTableBase_Rehash_BSPathingLockData()
 
 // @f4 0x14077b1c0
 namespace ns_BSTScatterTableKernel_SetAt_PathingLockData_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -1352,10 +1326,6 @@ namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreato
 struct BSTScatterTableEntry;
 struct IBSTCreatorBase;
 
-// Tag type telling the insert step that the replaced value is discarded.
-struct NoOpPreviousValueFunctor
-{
-};
 
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingLockData> const*,
 //   BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>,

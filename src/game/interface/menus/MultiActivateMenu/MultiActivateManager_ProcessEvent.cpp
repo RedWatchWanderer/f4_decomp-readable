@@ -19,6 +19,7 @@
 #include "types/IMenu.h"
 #include "types/BSInputEventReceiver.h"
 #include "types/HUDModeType.h"
+#include "types/MenuModeChangeEvent.h"
 
 enum MEM_CONTEXT
 {
@@ -302,7 +303,6 @@ enum UI_MESSAGE_TYPE
     UI_MESSAGE_HIDE = 3    // src: reasoned
 };
 
-struct MenuModeChangeEvent;
 struct TutorialEvent;
 namespace Scaleform { template <class C> class Ptr; }
 struct BSTDefaultScatterTable;

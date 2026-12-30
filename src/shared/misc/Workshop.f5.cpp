@@ -15,6 +15,7 @@
 #include "BSHandleRefObject.h"
 #include "types/BaseExtraList.h"
 #include "types/TESObjectCELL.h"
+#include "types/hkAabb.h"
 
 // @f4 0x140207eb0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -422,9 +423,6 @@ __forceinline void NotifyPowerLinks(const Workshop::ContextData &arContext, TESO
     ExtraDataList_ForEachLinkedRefChild_lambda_e4fa9703(apRefr->extraList, powerLinks, apKeyword);
   }
 }
-struct hkAabb {
-  __declspec(align(16)) float bounds[8];
-};
 struct AabbVisitor {
   hkAabb &aabb;
 };

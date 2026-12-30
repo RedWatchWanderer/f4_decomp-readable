@@ -24,6 +24,28 @@
 #include "types/hkpConeLimitConstraintAtom.h"
 #include "types/hkpAngLimitConstraintAtom.h"
 #include "types/hkp2dAngConstraintAtom.h"
+#include "types/_LIST_ENTRY.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkBlockStreamCommandWriter.h"
+#include "types/hkCommand.h"
+#include "types/hkCriticalSection.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkPrimaryCommandDispatcher.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hkSecondaryCommandDispatcher.h"
+#include "types/hkSignal0.h"
+#include "types/hkTask.h"
+#include "types/hkTaskGraph.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hknpAction.h"
+#include "types/hknpArrayAction.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpBodyIdPair.h"
+#include "types/hknpBodyQualityIdBaseDiscriminant.h"
+#include "types/hknpBroadPhaseConfig.h"
+#include "types/hknpClosestPointsQuery.h"
 
 // @f4 0x141884450
 namespace ns_hknpEaseConstraintsAction_ctor {
@@ -262,11 +284,7 @@ template<class T0> struct hkSignal1;
 template<class T0, class T1, class T2> struct hkSignal3;
 template<class T0, class T1, int V2, class T3> struct hkFreeListArray;
 template<class T0> struct hkFreeListArrayElement;
-struct _LIST_ENTRY;
-struct _RTL_CRITICAL_SECTION;
-struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }
@@ -282,30 +300,12 @@ namespace hkBlockStreamBase {
 namespace hkBlockStreamBase {
 	class Writer;
 }
-class hkBlockStreamCommandWriter;
-class hkCommand;
-class hkCriticalSection;
 class hkIntSpaceUtil;
-class hkLocalFrame;
-class hkPrimaryCommandDispatcher;
-class hkRefCountedProperties;
-class hkSecondaryCommandDispatcher;
-struct hkSignal0;
 struct hkSlot;
-class hkTask;
-struct hkTaskGraph;
-class hkThreadLocalBlockStreamAllocator;
-class hknpAction;
 class hknpActionManager;
-class hknpArrayAction;
 struct hknpBodyCinfo;
-struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyIdPair;
 class hknpBodyManager;
-struct hknpBodyQualityIdBaseDiscriminant;
 class hknpBodyQualityLibrary;
-class hknpBroadPhaseConfig;
-struct hknpClosestPointsQuery;
 class hknpCollisionCacheManager;
 class hknpCollisionCacheRange;
 class hknpCollisionCacheStream;
@@ -371,16 +371,6 @@ struct hknpWorldSignals;
 struct hkpConstraintAtom;
 class hkpConstraintData;
 struct hkpConstraintRuntime;
-class hknpAction : public hkReferencedObject
-{
-public:
-	unsigned __int64 m_userData;
-};
-class hknpArrayAction : public hknpAction
-{
-public:
-	hkArray<hknpBodyId,hkContainerHeapAllocator> m_bodyIds;
-};
 class hknpEaseConstraintsAction : public hknpArrayAction
 {
 public:
@@ -391,9 +381,6 @@ public:
 	float m_timePassed;
 	hkArray<hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>,hkContainerHeapAllocator> m_constraintIds;
 	hkArray<float,hkContainerHeapAllocator> m_originalLimits;
-};
-struct hknpBodyIdBaseDiscriminant
-{
 };
 template<> struct hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >
 {
@@ -516,9 +503,6 @@ struct hkSlot
 	hkPtrAndInt<hkSlot,unsigned int,3> m_next;
 	void* m_object;
 };
-struct hkSignal0 : public hkSignal
-{
-};
 template<> struct hkSignal1<unsigned char> : public hkSignal
 {
 };
@@ -551,20 +535,6 @@ public:
 	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_mutableShapeInfos;
 	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_freeMutableShapeInfos;
 	hkBool m_isAnyShapeMutated;
-};
-struct _RTL_CRITICAL_SECTION
-{
-	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-	long LockCount;
-	long RecursionCount;
-	void* OwningThread;
-	void* LockSemaphore;
-	unsigned __int64 SpinCount;
-};
-class hkCriticalSection
-{
-public:
-	_RTL_CRITICAL_SECTION m_section;
 };
 class hknpThreadSafetyCheck
 {
@@ -912,10 +882,6 @@ public:
 	hkpConstraintRuntime* m_runtime;
 	unsigned __int64 m_userData;
 };
-class hkBlockStreamAllocator : public hkReferencedObject
-{
-public:
-};
 class hknpSpaceSplitter : public hkBaseObject
 {
 public:
@@ -1178,15 +1144,6 @@ public:
 	hknpSimulationContext* m_simulationContext;
 	unsigned char pad_0158[0x8];
 };
-class hkPrimaryCommandDispatcher
-{
-public:
-	hkRefPtr<hkSecondaryCommandDispatcher> m_commandDispatcher[7];
-};
-class hkSecondaryCommandDispatcher : public hkReferencedObject
-{
-public:
-};
 class hknpMaterial
 {
 public:
@@ -1353,10 +1310,6 @@ public:
 	hknpSolverData* m_solverData;
 	hknpSimulationThreadContext* m_simulationThreadContext;
 };
-class hkTask : public hkReferencedObject
-{
-public:
-};
 class hknpPostCollideTask : public hkTask
 {
 public:
@@ -1368,15 +1321,6 @@ class hknpPostSolveTask : public hkTask
 public:
 	const hknpWorld* m_world;
 	hknpSolverData* m_solverData;
-};
-class hkCommand
-{
-public:
-	enum PrimaryType {};
-	unsigned short m_sizePaddedTo16;
-	unsigned char m_filterBits;
-	hkEnum<hkCommand::PrimaryType,unsigned char> m_primaryType;
-	unsigned short m_secondaryType;
 };
 template<> class hknpGrid<hkBlockStreamBase::LinkedRange>
 {
@@ -1424,32 +1368,11 @@ public:
 	hkBitField m_bodies;
 	hknpActionManager::Signals m_signals;
 };
-class hknpBroadPhaseConfig : public hkReferencedObject
-{
-public:
-};
 class hknpCollisionFilter : public hkReferencedObject
 {
 public:
 	enum Type {};
 	hkEnum<hknpCollisionFilter::Type,unsigned char> m_type;
-};
-struct _LIST_ENTRY
-{
-	_LIST_ENTRY* Flink;
-	_LIST_ENTRY* Blink;
-};
-struct _RTL_CRITICAL_SECTION_DEBUG
-{
-	unsigned short Type;
-	unsigned short CreatorBackTraceIndex;
-	_RTL_CRITICAL_SECTION* CriticalSection;
-	_LIST_ENTRY ProcessLocksList;
-	unsigned long EntryCount;
-	unsigned long ContentionCount;
-	unsigned long Flags;
-	unsigned short CreatorBackTraceIndexHigh;
-	unsigned short SpareWORD;
 };
 namespace hkpConstraintDataUtils {
 	hkResult loosenConstraintLimits(hkpConstraintData * data, hkTransformf const & bodyATransform, hkTransformf const & bodyBTransform);

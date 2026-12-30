@@ -21,12 +21,6 @@ protected:
     unsigned char nodeTail[0x18];
 };
 
-class hkbGeneratorPartitionInfo {
-public:
-    hkbGeneratorPartitionInfo() throw();
-private:
-    unsigned char state[0x28];
-};
 
 // src: RTTI.
 class hkbGeneratorSyncInfo;

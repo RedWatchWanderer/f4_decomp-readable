@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <new>
+#include "types/SafeZoneMenu.h"
 
 // @f4 0x1412afa20
 namespace ns_SafeZoneMenu_ctor {
@@ -69,11 +70,6 @@ struct SafeZoneMenuSecondaryBase {
     virtual ~SafeZoneMenuSecondaryBase();
 };
 
-class SafeZoneMenu : public SafeZoneMenuPrimaryBase, public SafeZoneMenuSecondaryBase {
-public:
-    // src: RTTI 0x1412afb0c
-    virtual ~SafeZoneMenu();
-};
 
 
 template <class T>

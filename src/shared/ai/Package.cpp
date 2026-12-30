@@ -22,6 +22,7 @@
 #include "types/PACKAGE_DATA.h"
 #include "types/TESTopic.h"
 #include "types/BGSKeyword.h"
+#include "types/TESFollowPackageData.h"
 
 // @f4 0x140717500
 namespace ns_Package_lambda_3917b636_operator_call {
@@ -4445,9 +4446,6 @@ void* TESPackage::GetPatrolPackageData() { return PackData_cPackType == 13 ? pPa
 }   // namespace ns_TESPackage_GetPatrolPackageData
 
 // @f4 0x14071b690
-namespace ns_TESPackage_GetFollowPackageData {
-class TESFollowPackageData;
-class TESPackageData;
 struct TESPackage {
     char m_pad_0x0[0x24];
     unsigned char PackData_cPackType;
@@ -4457,7 +4455,6 @@ struct TESPackage {
 };
 
 void* TESPackage::GetFollowPackageData() { return PackData_cPackType == 1 ? pPackData : 0; }
-}   // namespace ns_TESPackage_GetFollowPackageData
 
 // @f4 0x14071b6b0
 namespace ns_TESPackage_GetGuardPackageData {

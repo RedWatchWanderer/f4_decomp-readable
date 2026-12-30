@@ -14,6 +14,7 @@
 #include "types/ScrapHeap.h"
 #include "types/QueuedChildren.h"
 #include "types/BSAnimationGraphManager.h"
+#include "types/SimpleAnimationGraphManagerHolder.h"
 
 // @f4 0x1408217b0
 namespace ns_SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_BSScrapArray {
@@ -178,7 +179,6 @@ bool SimpleAnimationGraphManagerHolder::CreateBackgroundSimpleManager(
 
 // @f4 0x1408218e0
 namespace ns_SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject {
-class SimpleAnimationGraphManagerHolder;
 extern "C" unsigned tls_index;                    // _tls_index
 extern "C" __declspec(thread) int etMemContextS;      // src: PDB 1.10.155
 

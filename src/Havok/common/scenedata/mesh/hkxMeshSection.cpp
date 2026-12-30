@@ -498,7 +498,6 @@ template void hkArrayBase<hkMeshBoneIndexMapping>::_setSize(hkMemoryAllocator& a
 }   // namespace ns_hkArrayBase_hkMeshBoneIndexMapping_setSize
 
 // @f4 0x141a9b340
-namespace ns_hkxVertexDescription_getElementDecl_hkxMeshSection {
 // src: PC_PDB_2019 0x141a9b340
 struct hkxVertexDescription {
   struct ElementDecl { char pad[6]; unsigned short m_usage; char pad2[16]; };
@@ -519,7 +518,6 @@ hkxVertexDescription::ElementDecl* hkxVertexDescription::getElementDecl(unsigned
   }
   return 0;
 }
-}   // namespace ns_hkxVertexDescription_getElementDecl_hkxMeshSection
 
 // @f4 0x141a9b460
 namespace ns_hkArray_hkRefPtr_hkxIndexBuffer_hkContainerHeapAllocator_pushBack {

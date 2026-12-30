@@ -3,6 +3,7 @@
 #include "Actor.h"
 #include "ActorValue.h"
 #include "NiPointer_NiTexture.h"
+#include "types/EffectItem.h"
 
 // @f4 0x1412c1530
 class MagicItem;
@@ -23,13 +24,6 @@ public:
     EffectArchetypes::ArchetypeID eArchetype;
     uint8_t unknown0d4[0xd8 - 0xd4];
     ActorValueInfo* pPrimaryAV;
-};
-class EffectItem
-{
-public:
-    uint8_t unknown000[0x10];
-    EffectSetting* pEffectSetting;
-    uint8_t unknown018[0x10];
 };
 namespace nsStatsMenuUtils
 {

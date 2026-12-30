@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 #include "types/hkCommand.h"
+#include "types/hkSecondaryCommandDispatcher.h"
 
 // @f4 0x14176f830
 namespace ns_hknpApiCommandProcessor_exec {
@@ -271,17 +272,6 @@ struct hknpSetMaterialValueCommand : public hknpApiCommand
     hkUint16 m_value;
 };
 
-class hkSecondaryCommandDispatcher
-{
-public:
-    virtual ~hkSecondaryCommandDispatcher();
-    virtual void slot1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void exec(const hkCommand& command) = 0;
-
-    char m_pad08[8];
-};
 
 class hknpApiCommandProcessor : public hkSecondaryCommandDispatcher
 {

@@ -48,6 +48,7 @@
 #include "types/ScrapHeap.h"
 #include "types/ClusterMember.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/CombatGroupDetectionListener.h"
 
 // @f4 0x141025c00
 namespace ns_CombatGroup_Update {
@@ -1157,7 +1158,6 @@ class Pathing;
 
 template <class T0, template <class> class T1> class BSTSmartPointer;
 template <class T0> struct BSTSmartPointerIntrusiveRefCount;
-class BSPathingLOSGridMap;
 class CombatBlackboard;
 class CombatCluster;
 class CombatGroupDetectionListener;
@@ -1754,7 +1754,6 @@ namespace ns_CombatGroup_InvestigatedSearchLocation {
 static const float g_fMaxTimeStamp = FLT_MAX;
 
 class CombatCluster;
-class CombatGroupDetectionListener;
 
 extern SettingT<GameSettingCollection> fCombatSearchLocationInvestigateDistance;
 
@@ -1768,16 +1767,6 @@ enum ForEachResult
 }
 
 
-class CombatSearchLocation
-{
-public:
-    BGSWorldLocation WorldLoc;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;
-    int32_t eType;
-    AITimeStamp fTimeStamp;
-    float fRadius;
-    int32_t Flags;
-};
 
 class CombatTarget
 {
@@ -1921,7 +1910,6 @@ namespace ns_CombatGroup_UpdateMembers {
 // src: PC_PDB_2019 0x141030e60   CombatGroup::UpdateMembers
 
 class CombatCluster;
-class CombatGroupDetectionListener;
 
 extern SettingT<GameSettingCollection> fCombatDetectionLowDetectionDistance;
 

@@ -268,7 +268,6 @@ uint64_t hkbContext_getPhysicsInterface(uint64_t self)
 }
 
 // @f4 0x141720650
-namespace ns_hkbContext_getWorldUpWS {
 // src: reasoned layout: the fallback record keeps its value at +0x10
 struct hkbProjectData {
     void* unk00;  // 00
@@ -301,7 +300,6 @@ void* hkbContext::getWorldUpWS() const
     }
     return inner->m_projectData->value;
 }
-}   // namespace ns_hkbContext_getWorldUpWS
 
 // @f4 0x141720680
 uint64_t hkbContext_getAttachmentManager(uint64_t self)
@@ -324,7 +322,6 @@ namespace ns_hkbContext_setPhysicsInterface {
 struct hkbContext;
 
 class hkbPhysicsInterface;
-class hkbAttachmentManager;
 struct hkbContext
 {
     uint8_t pad0[0x50];

@@ -9,6 +9,7 @@
 #include "types/NiCamera.h"
 #include "types/ID3D11DeviceContext.h"
 #include "types/ID3D11ShaderResourceView.h"
+#include "types/ID3D11RenderTargetView.h"
 
 // @f4 0x1428785d0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -89,7 +90,6 @@ struct MediumSettings {
 } // namespace NVGodrays
 
 struct GFSDK_GodraysLib_Ctx;
-struct ID3D11RenderTargetView;
 enum GFSDK_GodraysLib_Status { GFSDK_GODRAYS_STATUS_OK = 0 };
 enum GFSDK_GodraysLib_Technique { GFSDK_GODRAYS_TECHNIQUE_PHASE = 0 };
 enum GFSDK_GodraysLib_BufferSize { GFSDK_GODRAYS_BUFFER_SIZE_FULL = 0 };

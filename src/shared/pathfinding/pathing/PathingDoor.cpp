@@ -20,13 +20,13 @@
 #include "fields/PathingDoor.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingDoor.h"
+#include "BSPathingLocation.h"
+#include "types/BSPathingCell.h"
+#include "types/PathingDoor.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x1407779a0
 namespace ns_PathingDoor_dtor {
-struct BSPathingLocation
-{
-	char data[0x30];
-};
 
 struct Member48
 {
@@ -336,7 +336,6 @@ extern TESWorldSpace *TESObjectREFR_GetWorldSpace(const TESObjectREFR *self) thr
 extern const NiPoint3 &TESObjectREFR_GetLinkedDoorTeleportPosition(TESObjectREFR *self) throw();
 
 
-class BSPathingCell;
 class BSPathingLocation {
 public:
   float Location[3];
@@ -1012,11 +1011,6 @@ public:
 
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
-class BSPathingDoor {
-public:
-    virtual ~BSPathingDoor();
-    uint8_t unk08[0x10 - 0x08];
-};
 
 class PathingDoor : public BSPathingDoor {
 public:
@@ -1339,7 +1333,6 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Pat
 namespace ns_AutoRegisterFactory_ctor_PathingDoor {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
-class PathingDoor;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -1859,12 +1852,6 @@ void BSTScatterTableBase_Rehash_BSPathingDoor(void* self)
 
 // @f4 0x140779990
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

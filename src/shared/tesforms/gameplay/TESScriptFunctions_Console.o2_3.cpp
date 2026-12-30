@@ -133,7 +133,6 @@ void ShadowSceneNode_ToggleWireframe(uint64_t self)
 }   // namespace ns_ShadowSceneNode_ToggleWireframe
 
 // @f4 0x1405517a0
-namespace ns_Atmosphere_UpdateFogDistance {
 // Stand-in for the owner class until include/ defines it.
 struct Atmosphere {
     uint8_t unknown0[48];
@@ -143,7 +142,6 @@ struct Atmosphere {
 
 // Stores the incoming value into the object's field.
 void Atmosphere::UpdateFogDistance(bool value) { bUpdateFogDistance = value; }
-}   // namespace ns_Atmosphere_UpdateFogDistance
 
 // @f4 0x1405517b0
 namespace ns_BSResource_EntryBucketQueue_UpdateStep {

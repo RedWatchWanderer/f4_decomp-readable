@@ -6,6 +6,7 @@
 #include <windows.h>
 #include "BSTArray.h"
 #include "types/BSNavmeshGrid.h"
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x1424aca20
 extern __declspec(thread) unsigned etMemContextS;
@@ -152,7 +153,6 @@ struct NavWaypoint;
 struct NavPOV;
 struct NavGrid { char data[48]; };
 
-class BSNavmeshInfo;
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();

@@ -56,6 +56,9 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
 #include "types/CombatPathingGoalPolicyFollow.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatObjectBase.h"
+#include "shared/CombatPathT.h"
 
 // @f4 0x1411f85f0
 namespace ns_CombatPathUtilities_CreateAnimatedPath {
@@ -909,7 +912,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 };
 
 class CombatObject;
-class CombatObjectSaveLoadManager;
 
 template <class Object, class SaveLoadManager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT;
@@ -1010,7 +1012,6 @@ void CombatApproachTargetPathController::SaveGame(BGSSaveGameBuffer* apSaveGameB
 
 // @f4 0x1411fa3d0
 namespace ns_CombatFollowTargetPathController_Start {
-class HandleManager;
 class CombatController;
 
 template <int IndexBits, int AgeBits>
@@ -1424,7 +1425,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 };
 
 class CombatObject;
-class CombatObjectSaveLoadManager;
 
 template <class Object, class SaveLoadManager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT;
@@ -3160,10 +3160,6 @@ struct DestData {
     DestData(const DestData* s) : a(s->a), b(s->b), c(s->c), d(s->d), e(s->e) {}
 };
 
-struct AITimer {
-    uint32_t fStartTime;
-    uint32_t fTargetTime;
-};
 
 class SubList_BSTArray_ctor_BSTTuple_CombatPathUtilities {
 public:
@@ -4410,11 +4406,6 @@ struct BSTDerivedCreator {
 extern long volatile NiRefObject_ms_uiObjects;
 
 
-// The base of the combat AI objects.  src: modding community (Buffout 4 PDB, name)
-class CombatObjectBase : public NiRefObject {
-public:
-    virtual ~CombatObjectBase();
-};
 
 // A combat path that keeps to cover.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class CombatCoveredPath : public CombatObjectBase {
@@ -4438,12 +4429,6 @@ public:
 class CombatPathDestinationLocations {
 };
 
-// A combat path built from a path type, a request type and a destination type.  src: modding community (Buffout 4 PDB, name)
-template <class Path, class Request, class Destination>
-class CombatPathT : public Path, public Request, public Destination {
-public:
-    ~CombatPathT();
-};
 
 
 // Allocates and constructs a new CombatPathT<CombatCoveredPath, CombatPathRequestMultiGoal, CombatPathDestinationLocations>.  src: modding community (Buffout 4 PDB)

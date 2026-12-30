@@ -11,6 +11,7 @@
 #include <stdlib.h>
 #include "types/NiParticleSystem.h"
 #include "types/NiRTTI.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141cfd590
 extern "C" {
@@ -182,8 +183,6 @@ void* Create_BSPSysStripUpdateModifier()
 
 // @f4 0x141cfd8b0
 namespace ns_BSPSysStripUpdateModifier_Update {
-class NiColorA;
-class NiPoint3;
 // src: reasoned layout. The strip particle data the modifier updates (its active particle count at +0x14).
 struct NiPSysData {
     void* unk00;

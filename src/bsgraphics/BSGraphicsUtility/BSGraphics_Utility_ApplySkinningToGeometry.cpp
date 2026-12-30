@@ -2,6 +2,7 @@
 #include "MemoryManager.h"
 #include <emmintrin.h>
 #include "types/ScrapHeap.h"
+#include "NiPoint3.h"
 typedef __m128 XMVECTOR;
 struct XMMATRIX {
   XMVECTOR r[4];
@@ -19,9 +20,6 @@ struct XMMATRIX {
     r[3] = M.r[3];
     return *this;
   }
-};
-struct NiPoint3 {
-  float x, y, z;
 };
 struct XMHALF4 {
   unsigned short x, y, z, w;

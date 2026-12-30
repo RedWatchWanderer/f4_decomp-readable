@@ -12,6 +12,10 @@
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
 #include "types/hkDataClass_MemberInfo.h"
+#include "types/hkDataArray_Value.h"
+#include "types/hkDataObject_Value.h"
+#include "types/hkDataArrayImpl.h"
+#include "types/hkDataObjectImpl.h"
 
 // @f4 0x1417e2b20
 namespace ns_hkBinaryTagfileReader_ctor {
@@ -180,9 +184,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memory
 void hkLifoAllocator_slowBlockFree(void* allocator, void* p, int numBytes);  // hkLifoAllocator::slowBlockFree
 
 
-struct hkDataClass_MemberInfo {
-    char bytes[0x20];
-};
 
 // src: PC_PDB_2019 0x1417e2e30 (hkDeallocateStack<hkDataClass_MemberInfo>)
 // Frees a stack (LIFO) allocation of n elements: pops it when it is the top block, otherwise the slow path.
@@ -1349,11 +1350,6 @@ namespace ns_hkArrayBase_hkDataArray_Value_pushBack {
 // addr: 0x1417e4680
 // src: reasoned
 
-struct hkDataArray_Value
-{
-    uint64_t m_impl;
-    uint64_t unk08;
-};
 
 struct TwoQwordEntryArray
 {
@@ -1382,11 +1378,6 @@ namespace ns_hkArrayBase_hkDataObject_Value_pushBack {
 // addr: 0x1417e46e0
 // src: reasoned from disassembly
 
-struct hkDataObject_Value
-{
-    uint64_t m_impl;
-    uint64_t m_handle;
-};
 
 struct TwoQwordEntryArray
 {
@@ -1489,14 +1480,7 @@ void* hkDataArray::asStridedBasicArray(void* apArg2)
 
 // @f4 0x1417e5560
 namespace ns_Reader_ForwardReferences_assign {
-class hkDataArrayImpl;
-struct hkDataArray_Value {
-    hkDataArrayImpl* m_impl;
-    uint32_t m_index;
-    uint32_t unk0c;
-};
 
-class hkDataObjectImpl;
 struct hkDataObject_Value {
     hkDataObjectImpl* m_impl;
     void* m_handle;
@@ -2012,11 +1996,6 @@ void hkArray_hkDataArray_Value_hkContainerHeapAllocator_pushBack(Array* array, c
 
 // @f4 0x1417e5ba0
 namespace ns_hkArray_hkDataObject_Value_hkContainerHeapAllocator_pushBack {
-struct hkDataObject_Value
-{
-    uint64_t m_impl;
-    uint64_t m_handle;
-};
 
 struct Array
 {

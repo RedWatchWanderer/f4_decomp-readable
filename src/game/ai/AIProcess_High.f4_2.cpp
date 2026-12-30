@@ -17,16 +17,16 @@
 #include "types/BSPathingStreamWrite.h"
 #include "types/BGSAttackData.h"
 #include "types/ActorKnowledge.h"
+#include "TESForm.h"
+#include "types/ScrapHeap.h"
+#include "shared/ProcessLists.h"
+#include "types/HighProcessData.h"
+#include "types/ObjectstoAcquire.h"
+#include "types/BSNavmesh.h"
+#include "types/BGSSoundOutput.h"
 
 // @f4 0x140e3b8f0
 namespace ns_AIProcess_CallforHelpQueued {
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t formState[0x18];
-};
 
 
 class TESObjectCELL;
@@ -92,7 +92,6 @@ public:
     BSPointerHandle<Actor> criminal;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : heap(nullptr), data(nullptr), capacity(0) {}
@@ -135,8 +134,6 @@ namespace AIProcessPriv {
 bool FindDoorsToSendYellAlarm(TESObjectREFR* reference, int64_t data);
 }
 
-class ProcessLists;
-class HighProcessData;
 
 typedef BSTArray<TESObjectREFR*, BSScrapArrayAllocator> AlarmDoors;
 
@@ -204,7 +201,6 @@ class TESWorldSpace;
 class PackageTarget;
 class BSPathingAvoidNodeArray;
 class Pathing;
-class ObjectstoAcquire;
 struct KeySource;
 
 class TESFileArray;
@@ -302,7 +298,6 @@ class BSPointerHandle {
     Storage value;
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -885,8 +880,6 @@ extern float AITimer_fTimer;
 
 class TESShout;
 class IAIWorldLocation;
-class BSNavmesh;
-class BGSSoundOutput;
 class NiNode;
 class TESTopicInfo;
 class TESPackage;

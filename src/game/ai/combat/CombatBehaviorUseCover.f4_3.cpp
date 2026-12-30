@@ -17,6 +17,10 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <math.h>
+#include "shared/HandleManager.h"
+#include "Actor.h"
+#include "NiPointer.h"
+#include "shared/CombatBehaviorAction.h"
 
 // @f4 0x1411bc330
 namespace ns_CombatBehaviorContextCover_CalculateSuppressiveFireScore {
@@ -3047,54 +3051,9 @@ void CombatBehaviorChangeCoverStance::Enter()
 
 // @f4 0x1411c24d0
 namespace ns_CombatBehaviorChangeCoverStance_Update {
-class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
-class Actor : public TESForm, public BSHandleRefObject
-{
-public:
-    bool IsMovementAnimationDriven() const;
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -3328,9 +3287,6 @@ public:
 // The behavior thread that is updating on this thread (name is a guess).
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-class CombatBehaviorAction
-{
-};
 
 class CombatBehaviorChangeCoverStance : public CombatBehaviorAction
 {
@@ -6234,16 +6190,6 @@ public:
     long m_uiRefCount;
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer

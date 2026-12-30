@@ -509,11 +509,6 @@ struct Elem
     char pad00c[0x04];
 };
 
-// The owner.  src: reasoned name
-struct FUNCTION_DATA
-{
-    unsigned short iFunction;  // 0x00
-};
 
 // Tests whether the index maps to an allowed value.
 // src: reasoned name
@@ -581,10 +576,6 @@ struct TableEntry
     uint8_t  m_auGap30[0x20];
 };
 
-struct FUNCTION_DATA
-{
-    uint16_t iFunction;    // 0x00
-};
 
 extern "C" TableEntry scriptFunctions_2[];
 

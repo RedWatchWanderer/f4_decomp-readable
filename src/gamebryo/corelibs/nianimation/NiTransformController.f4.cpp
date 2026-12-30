@@ -99,7 +99,6 @@ public:
 };
 
 // src: PC_PDB_2019 (class and member names)
-class NiObjectNET;
 class NiTransformController {
 public:
     virtual NiInterpolator* CreatePoseInterpolator(unsigned short usIndex);

@@ -32,6 +32,7 @@
 #include "types/NiCamera.h"
 #include "types/NiRTTI.h"
 #include "types/INSTANCE_FILTER.h"
+#include "NiPoint3.h"
 
 // @f4 0x14129c0b0
 namespace ns_LockpickingMenu_ctor {
@@ -160,10 +161,6 @@ struct NiMatrix3 {
     row[1] = p.row[1];
     row[2] = p.row[2];
   }
-};
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
 };
 extern NiMatrix3 NiMatrix3_IDENTITY;
 extern NiPoint3 NiPoint3_ZERO;

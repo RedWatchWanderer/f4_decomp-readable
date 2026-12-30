@@ -17,6 +17,7 @@
 #include <stdlib.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "types/FanFgResidualS.h"
 
 // @f4 0x14292f2a0
 namespace ns_fanReadFgFile_uint_FR2MatrixVTC {
@@ -271,25 +272,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
 extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
 void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
 
-struct FanFgResidualS {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-};
 
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
@@ -1062,9 +1044,6 @@ namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reserve {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
-struct FanFgResidualS {
-    char data[0x88];
-};
 struct Vector {
     FanFgResidualS* first;
     FanFgResidualS* last;
@@ -1222,25 +1201,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
 extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
 void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
 
-struct FanFgResidualS {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-};
 
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)

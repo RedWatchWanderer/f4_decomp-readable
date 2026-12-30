@@ -45,6 +45,9 @@
 #include "types/BGSDialogueBranch.h"
 #include "types/CombatController.h"
 #include "types/CombatDialogueTopicData.h"
+#include "types/TESTopic.h"
+#include "types/TESTopicInfo.h"
+#include "types/CombatGroupDetectionListener.h"
 
 // @f4 0x141022c60
 namespace ns_CombatDialogueManager_lambda_3917b636_operator_call {
@@ -283,14 +286,11 @@ bool CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(void* object, void*
 
 // @f4 0x1410231b0
 namespace ns_CombatDialogueManager_FindDialogue {
-class TESTopic;
-class TESTopicInfo;
 
 extern float AITimer_fTimer; // src: reasoned as the clock for dialogue timers
 
 // src: PC_PDB_2019 0x1409baf30
 
-class CombatBlackboard;
 
 // src: PC_PDB_2019 0x1409baf30 (CombatBlackboard::GetValue<AITimer>)
 // The call writes the timer to the supplied buffer and returns a reference to it.
@@ -310,7 +310,6 @@ struct CombatDialogueTopicData
     int eListenerTimerMode;                            // 0x34
 };
 
-class CombatGroup;
 
 // src: modding community (Gamebryo array layout) and RTTI (template class names).
 
@@ -882,7 +881,6 @@ public:
 
 // src: PC_PDB_2019 layout of CombatGroup (296 bytes, no vtable) as far as this function reads it.  The three element
 // arrays and the smart pointer before the blackboard are declared by offset.
-class CombatGroupDetectionListener;
 class CombatGroup
 {
 public:

@@ -1505,12 +1505,6 @@ public:
     void* m_pData;
 };
 
-// The looked-up record.  src: reasoned name
-struct TESForm
-{
-    char pad000[0x1a];
-    unsigned char cFormType;   // 0x1a
-};
 
 // Looks the record up by name.  src: reasoned name
 extern "C" TESForm* TESForm_GetFormByEditorID_BSFixedString(BSFixedString& aName);
@@ -4911,7 +4905,6 @@ void BSTScatterTableKernel_NoOpFunctor_TESFurniture()
 
 // @f4 0x14031a0f0
 namespace ns_BSFurnitureMarker_QActorMustHaveKeyword {
-class BGSKeyword;
 struct BSFurnitureMarker {
     uint64_t unk00;
     uint64_t unk08;

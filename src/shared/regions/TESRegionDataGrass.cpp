@@ -289,7 +289,6 @@ unsigned int TESRegionData::GetOverride() {
 }   // namespace ns_TESRegionData_GetOverride
 
 // @f4 0x14028cc60
-namespace ns_TESRegionData_GetPriority {
 struct TESRegionData {
     uint64_t unk00;
     uint16_t unk08;
@@ -300,4 +299,3 @@ struct TESRegionData {
 unsigned int TESRegionData::GetPriority() {
     return cPriority;
 }
-}   // namespace ns_TESRegionData_GetPriority

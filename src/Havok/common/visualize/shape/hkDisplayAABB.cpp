@@ -11,6 +11,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "shared/Vector4.h"
+#include "types/hkGeometry.h"
 
 // @f4 0x141929670
 namespace ns_hkDisplayAABB_ctor {
@@ -181,7 +182,6 @@ void hkDisplayAABB::buildGeometry() {
 
 // @f4 0x141929fc0
 namespace ns_hkDisplayAABB_getWireframeGeometry {
-class hkGeometry;
 class hkDisplayGeometry : public hkReferencedObject {
 protected:
     hkGeometry *m_geometry;

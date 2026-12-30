@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "hknpSolverInfo.h"
 #include "types/hkBlockStreamCommandWriter.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
 
 class hknpSimulationThreadContext;
 struct hknpManifoldCollisionCache;
@@ -1023,7 +1024,6 @@ __forceinline void solveMxContactJacobian(const hknpSimulationThreadContext& tl,
 	}
 }
 
-class hkThreadLocalBlockStreamAllocator;
 
 namespace hkBlockStreamBase
 {

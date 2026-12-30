@@ -28,6 +28,8 @@
 #include "types/MultiActivateManager.h"
 #include "types/IUIMessageData.h"
 #include "types/PlayerControls.h"
+#include "types/MultiActivateMenu.h"
+#include "types/CompanionListener.h"
 
 // @f4 0x140b7a790
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -545,7 +547,6 @@ bool MultiActivateMenu_ShouldHandleEvent(Owner* self, InputEvent* e) {
 }   // namespace ns_MultiActivateMenu_ShouldHandleEvent
 
 // @f4 0x140b7baf0
-namespace ns_MultiActivateMenu_HandleEvent {
 class CursorMoveEvent
 {
 public:
@@ -557,11 +558,6 @@ public:
 };
 
 
-class MultiActivateMenu
-{
-public:
-    virtual void HandleEvent(const CursorMoveEvent* event);
-};
 
 extern SettingT<INISettingCollection> bUseDialogueCursor;
 extern SettingT<INISettingCollection> fDialogueScreenDivider;
@@ -606,7 +602,6 @@ void MultiActivateMenu::HandleEvent(const CursorMoveEvent* event)
     }
     event->handled = 1;
 }
-}   // namespace ns_MultiActivateMenu_HandleEvent
 
 // @f4 0x140b7bc80
 namespace ns_nsMultiActivateMenu_CanShowMenu {
@@ -783,10 +778,6 @@ unsigned int BSTArray_Add_ActivateChoiceListener(RefArray* array, ActivateChoice
 
 // @f4 0x140b7bff0
 namespace ns_BSTArray_Add_CompanionListener {
-struct CompanionListener {
-    void* field_00;
-    unsigned int uiRefCount;
-};
 
 struct RefPointer {
     RefPointer(CompanionListener* source) : object(source)

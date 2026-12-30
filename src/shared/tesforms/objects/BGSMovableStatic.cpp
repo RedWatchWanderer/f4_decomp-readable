@@ -20,6 +20,7 @@
 #include "types/BGSForcedLocRefType.h"
 #include "types/BGSDestructibleObjectForm.h"
 #include "types/BGSKeywordForm.h"
+#include "types/BGSPropertySheet.h"
 
 // @f4 0x1402f0c20
 namespace ns_BGSMovableStatic_ctor {
@@ -189,11 +190,6 @@ public:
 };
 
 
-class BGSPropertySheet : public BaseFormComponent
-{
-public:
-    uint64_t pProperties;
-};
 
 
 class BGSNavmeshableObject

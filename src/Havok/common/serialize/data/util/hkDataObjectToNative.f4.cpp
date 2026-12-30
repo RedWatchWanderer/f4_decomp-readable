@@ -3,10 +3,10 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkDataObject_Handle.h"
 #include "types/hkClassNameRegistry.h"
+#include "types/hkDataClassImpl.h"
 
 // @f4 0x14193b780
 namespace ns_hkDataObjectToNative_fillNativeSimpleMember_hkDataArray_Value {
-class hkDataClassImpl;
 class hkDataWorld;
 struct hkStridedBasicArray;
 class hkTypeManager { public: struct Type; };

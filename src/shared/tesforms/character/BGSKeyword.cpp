@@ -102,7 +102,6 @@ void BGSKeyword_InitializeData(void)
 }   // namespace ns_BGSKeyword_InitializeData
 
 // @f4 0x140568830
-namespace ns_BGSKeyword_ClearData {
 // src: PC_PDB_2019 0x140568830
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiValue, unsigned int auiSeed);
@@ -214,7 +213,6 @@ void BGSKeyword::ClearData()
     TESForm::ClearData();
     KeywordToRuleMap_at_8.RemoveAt(this);
 }
-}   // namespace ns_BGSKeyword_ClearData
 
 // @f4 0x140568cd0
 uint16_t BGSKeyword_GetIndexForTypedKeyword();

@@ -7,6 +7,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "shared/CombatPtr.h"
 
 // @f4 0x1409b3b40
 namespace ns_CombatPtr_lambda_3917b636_operator_call {
@@ -59,11 +60,6 @@ bool CombatPtr_lambda_4b841932_operator_call(void* self, FlagsObject** objectHan
 
 // @f4 0x1409b3be0
 namespace ns_CombatPtr_ctor {
-// src: reasoned name. The fields this function touches.
-struct CombatPtr {
-    void* pPointer;  // 0
-    uint32_t uiOffset;  // 8
-};
 
 // src: reasoned name. Takes the pointer with no index (-1) and returns the record (a constructor, written out).
 CombatPtr* CombatPtr_ctor(CombatPtr* record, void* pointer)
@@ -76,11 +72,6 @@ CombatPtr* CombatPtr_ctor(CombatPtr* record, void* pointer)
 
 // @f4 0x1409b3c00
 namespace ns_CombatPtr_ctor_CombatBehaviorThread {
-// src: reasoned name. The fields this function touches.
-struct CombatPtr {
-    const uint32_t* pPointer;  // 0
-    uint32_t uiOffset;  // 8
-};
 
 // src: reasoned name. Keeps the base and the value relative to it; returns the record (a constructor, written out).
 CombatPtr* CombatPtr_ctor_CombatBehaviorThread(CombatPtr* record, const uint32_t* base, uint32_t value)

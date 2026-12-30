@@ -1009,7 +1009,6 @@ public:
 };
 
 
-class NiTimeController;
 
 // src: PC_PDB_2019 (NiObjectNET: the object's name at +0x10)
 class NiObjectNET : public NiObject

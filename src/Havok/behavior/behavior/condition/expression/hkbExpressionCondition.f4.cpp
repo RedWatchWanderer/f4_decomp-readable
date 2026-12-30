@@ -10,6 +10,7 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
 #include "havok_base.h"
+#include "types/hkbCompiledExpressionSet.h"
 
 // @f4 0x1419b05a0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -94,11 +95,6 @@ HK_FORCE_INLINE void hkDeallocateStack(T* p, int n)
     hkMemoryRouter::getInstance().stack().fastBlockFree(p, (n * (int)sizeof(T) + 127) & ~127);
 }
 
-// The root of Havok's classes with virtual functions.  src: modding community (Buffout 4 PDB)
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
 
 
@@ -117,8 +113,6 @@ typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpCon
 
 // The base of behavior conditions.  src: modding community (Buffout 4 PDB)
 class hkbCondition : public hkReferencedObject {
-};
-class hkbCompiledExpressionSet : public hkReferencedObject {
 };
 // A condition given as an expression.  src: PC_PDB_2019 0x1419b05a0 (class, field names and types)
 class hkbExpressionCondition : public hkbCondition {

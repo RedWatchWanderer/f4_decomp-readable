@@ -3,6 +3,7 @@
 
 #include "f4_common.h"
 #include "types/BGSEntryPointFunctionData.h"
+#include "types/BGSPerk.h"
 
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager::FlagsMemoryManager
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -57,7 +58,6 @@ public:
 };
 
 class TESCondition;
-class BGSPerk;
 class BGSEntryPointPerkEntry : public BGSPerkEntry
 {
 public:

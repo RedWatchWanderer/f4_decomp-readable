@@ -126,7 +126,6 @@ extern "C" void hknpCompositeCollisionDetector_moveAndConsumeChildCachesZeroJaco
 
 // @f4 0x14176bc40
 namespace ns_hknpCompositeCollisionDetector_destructAndKillJacobian {
-class hknpModifierSharedData;
 // Havok types (not in shared headers, flagged Q5)
 
 

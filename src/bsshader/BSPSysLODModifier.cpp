@@ -5,6 +5,8 @@
 #include <d3d11.h>
 #include <type_traits>
 #include "types/NiRTTI.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSPSysLODModifier.h"
 
 // @f4 0x1428c7c10
 namespace ns_BSPSysLODModifier_CopyMembers {
@@ -82,20 +84,6 @@ inline void PairSaveBinary(NiStream& stream, const T& value)
 }
 
 // src: RTTI (.?AVBSPSysLODModifier@@); the fields this function streams
-class NiParticleSystem;
-struct BSPSysLODModifier {
-    void* vtable;
-    void* unk08;
-    void* m_kName;
-    uint32_t m_uiOrder;  // 18
-    uint32_t unk1C;
-    NiParticleSystem* m_pkTarget;
-    void* unk28;
-    uint32_t fBeginLODDist;  // 30
-    uint32_t fEndLODDist;  // 34
-    uint32_t fEndEmitScale;  // 38
-    uint32_t fEndSizeScale;  // 3C
-};
 
 void NiPSysModifier_LoadBinary(BSPSysLODModifier* object, NiStream& stream);  // the base class's LoadBinary
 
@@ -169,19 +157,6 @@ inline void PairSaveBinary(NiStream& stream, const T& value)
 }
 
 // src: RTTI (.?AVBSPSysLODModifier@@); the fields this function streams
-class NiParticleSystem;
-struct BSPSysLODModifier {
-    void* vtable;
-    void* unk08;
-    void* m_kName;
-    void* unk18;
-    NiParticleSystem* m_pkTarget;
-    void* unk28;
-    uint32_t fBeginLODDist;  // 30
-    uint32_t fEndLODDist;  // 34
-    uint32_t fEndEmitScale;  // 38
-    uint32_t fEndSizeScale;  // 3C
-};
 
 void NiPSysModifier_SaveBinary(BSPSysLODModifier* object, NiStream& stream);  // the base class's SaveBinary
 

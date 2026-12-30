@@ -77,7 +77,6 @@ struct Object2;
 
 class TESRegionList;
 class TESFile;
-class TESRegionDataManager;
 struct TESDataHandler
 {
     BSSpinLock mLock0; // +0x0
@@ -5535,7 +5534,6 @@ struct Unknown_FileHeader {
 
 // A plugin file.  src: PC_PDB_2019 (TESFile)
 class BSFile;
-class TESObjectCELL;
 class TESFile {
 public:
     int32_t m_lastError;

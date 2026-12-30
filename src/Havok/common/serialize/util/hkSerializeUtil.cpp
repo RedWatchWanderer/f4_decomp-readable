@@ -2504,7 +2504,6 @@ namespace
 }   // namespace ns_ForwardingPackfileListerer_addDataObjectCallback
 
 // @f4 0x1415043f0
-namespace ns_hkContentPredicate_applyPredicate {
 // src: reasoned; a 16-byte value of four floats
 struct Vector4 {
     float x;
@@ -2527,7 +2526,6 @@ void* hkContentPredicate::applyPredicate(const Vector4* value) const
     __m128 copy = _mm_loadu_ps(&value->x);
     return function(&copy);
 }
-}   // namespace ns_hkContentPredicate_applyPredicate
 
 // @f4 0x141504420
 namespace ns_hkTypeInfoRegistry_cleanupLoadedObject {

@@ -9985,7 +9985,6 @@ void Scaleform_ArrayDH_dtor_ASStringNode(Object* apArg1)
 // @f4 0x1422b9ec0
 namespace ns_Scaleform_ArrayDataBase_dtor_Pair_ulong {
 struct Manager;
-struct RefCounted;
 
 struct ASStringNode
 {
@@ -16440,7 +16439,6 @@ void Vector_uint::indexOf(SInt32& result, UInt32 value, SInt32 fromIndex)
 
 // @f4 0x1422bd790
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3join {
-struct RefCounted;
 
 struct ASStringNode
 {
@@ -16478,7 +16476,6 @@ void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3join(void* self, ASStri
 
 // @f4 0x1422bd7e0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3join {
-struct RefCounted;
 struct LocalRefCounted;
 
 struct ASStringNode
@@ -16516,7 +16513,6 @@ void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3join(void* self, ASStri
 
 // @f4 0x1422bd830
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3join {
-struct RefCounted;
 struct LocalRefCounted;
 
 struct ASStringNode
@@ -16554,7 +16550,6 @@ void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3join(void* self, ASString*
 
 // @f4 0x1422bd880
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3join {
-struct RefCounted;
 struct LocalRefCounted;
 
 struct ASStringNode

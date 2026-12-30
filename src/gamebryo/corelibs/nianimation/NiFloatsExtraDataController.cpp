@@ -10,6 +10,8 @@
 #include "BSFixedString.h"
 #include "shared/NameString.h"
 #include "types/NiRTTI.h"
+#include "types/NiFloatInterpolator.h"
+#include "types/NiFloatsExtraData.h"
 
 // @f4 0x141c3a370
 extern "C" {
@@ -262,8 +264,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-class NiFloatInterpolator;
-class NiFloatsExtraData;
 float NiFloatsExtraData_GetValue(NiFloatsExtraData* data, uint32_t index);       // the float at that index
 NiFloatInterpolator* NiFloatInterpolator_ctor_float(void* memory, float value);       // NiFloatInterpolator's constructor; returns it
 

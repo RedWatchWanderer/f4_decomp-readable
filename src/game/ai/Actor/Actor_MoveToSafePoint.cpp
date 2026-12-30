@@ -25,6 +25,7 @@ inline void operator delete(void* apPtr)
 #include "types/BSNavmesh.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/IAITarget.h"
+#include "types/IVisitProcedures.h"
 
 extern const __m128 DirectX_g_XMInfinity;   // DirectX::g_XMInfinity
 
@@ -621,11 +622,6 @@ public:
     virtual float unknown0a8() const;
 };
 
-class IVisitProcedures
-{
-public:
-    virtual ~IVisitProcedures();
-};
 
 class BGSVisitProceduresInitActorLocation : public IVisitProcedures
 {

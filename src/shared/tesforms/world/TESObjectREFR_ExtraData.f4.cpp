@@ -68,6 +68,11 @@
 #include "types/REFR_LOCK.h"
 #include "ENUM_FORM_ID.h"
 #include "types/TESObject.h"
+#include "types/TESWaterForm.h"
+#include "types/TESFullName.h"
+#include "types/TESModel.h"
+#include "types/ExtraLock.h"
+#include "types/NiCamera.h"
 
 // @f4 0x14047bbd0
 namespace ns_TESObjectREFR_HasUsedMarker {
@@ -1150,7 +1155,6 @@ bool TESObjectREFR::GetTransmitterData(RADIO_DATA& data) const
 // @f4 0x14047d3b0
 namespace ns_TESObjectREFR_GetCurrentReceiverData {
 class TESBoundObject;
-class TESWaterForm;
 namespace TESObjectACTIDefs {
 struct RadioReceiverData {
     BGSSoundOutput* pOutputOverride;
@@ -1161,15 +1165,6 @@ struct RadioReceiverData {
 };
 }
 class TESFileArray;
-class TESForm {
-public:
-    virtual ~TESForm();
-    TESFileArray* pSourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short usInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-};
 struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
@@ -1198,7 +1193,6 @@ public:
 class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-class TESObjectCELL;
 class BGSInventoryList;
 class ExtraDataList;
 
@@ -1226,9 +1220,6 @@ public:
     LOADED_REF_DATA* pLoadedData;                // +F0
     BGSInventoryList* pInventoryList;            // +F8
     BSTSmartPointer<ExtraDataList> spExtraList;  // +100
-};
-class TESObject : public TESForm
-{
 };
 
 class BGSTerminal;
@@ -1272,23 +1263,7 @@ class TESBoundAnimObject : public TESBoundObject
 {
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString strFullName;  // +08 guess
-};
 
-class TESModel : public BaseFormComponent
-{
-public:
-    BSFixedString strModel;           // +08 guess
-    unsigned int* pTextures;          // +10 guess
-    unsigned int* pMaterials;         // +18 guess
-    unsigned int* pAddons;            // +20 guess
-    unsigned char ucNumTextures;      // +28 guess
-    unsigned char ucNumMaterials;     // +29 guess
-    unsigned char ucNumAddons;        // +2A guess
-};
 
 
 
@@ -2219,25 +2194,9 @@ class DoorTeleportData;
 
 
 
-struct REFR_LOCK;
-
-// The lock of a reference.  src: PC_PDB_2019 ExtraLock
-class ExtraLock : public BSExtraData {
-public:
-    REFR_LOCK* pLock;
-};
 
 
-// A list of extra data.  src: PC_PDB_2019 BaseExtraList
-class BaseExtraList {
-public:
-    // src: f4decomp_symbols.json (BaseExtraList::GetExtraData)
-    BSExtraData* GetExtraData(unsigned char aeType) const;
 
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
 // Extra data attached to a reference.  src: PC_PDB_2019 ExtraDataList
 class ExtraDataList : public BSIntrusiveRefCounted {
@@ -2271,8 +2230,6 @@ struct BSActiveGraphIfInactiveEvent;
 struct BGSInventoryListEvent {
     struct Event;
 };
-class TESObjectCELL;
-struct LOADED_REF_DATA;
 class BGSInventoryList;
 
 // An intrusive smart pointer.  src: PC_PDB_2019 BSTSmartPointer<ExtraDataList,BSTSmartPointerIntrusiveRefCount>
@@ -3078,7 +3035,6 @@ class TESFileArray;
 class TESObjectCELL;
 class NiNode;
 class NiRTTI;
-class NiCamera;
 
 class bhkNPCollisionObject;
 class hknpBSWorld;
@@ -4311,7 +4267,6 @@ void TESFurniture::ForEachEnabledMarkerIndex<CalculateFirstFreeMarkerFunctor>(
 
 // @f4 0x140484e60
 namespace ns_TESFurniture_ForEachEnabledMarkerIndex {
-class TESObjectCELL;
 class Actor;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)

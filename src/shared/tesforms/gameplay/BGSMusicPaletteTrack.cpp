@@ -15,6 +15,7 @@
 #include "shared/FactoryMapEntry.h"
 #include "shared/IBSTCreator.h"
 #include "shared/TESCondition.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x1404b68f0
 namespace ns_BGSMusicPaletteTrack_GetTrackTypeS {
@@ -2032,12 +2033,6 @@ void BSIMusicTrackPtrArray::BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveF
 
 // @f4 0x1404b8650
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

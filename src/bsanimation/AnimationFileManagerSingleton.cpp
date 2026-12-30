@@ -643,7 +643,6 @@ unsigned int AnimationFileManagerSingleton_GetBindingForClipGeneratorImpl(void*,
 
 // @f4 0x1416a7400
 namespace ns_AnimationFileManagerSingleton_DeactivateDynamicClipImpl {
-class AnimationFileManagerSingleton;
 // AnimationFileManagerSingleton_DeactivateDynamicClipImpl - AnimationFileManagerSingleton::DeactivateDynamicClipImpl  // src: PDB 1.10.155
 
 class hkbNode {};
@@ -1881,7 +1880,6 @@ struct Object2;
 struct Object3;
 struct BShkbAnimationGraph;
 struct Object5;
-struct BSAnimationGraphManager;
 
 struct LoadingIdleAnimData
 {
@@ -1914,11 +1912,6 @@ struct Object5
     BSAnimationGraphManager* m0; // +0x0
 };
 
-struct BSAnimationGraphManager
-{
-    uint8_t pad0[0x8];
-    int uiRefCount; // +0x8
-};
 
 
 void BSFixedString_ctor_2(void*, void*);

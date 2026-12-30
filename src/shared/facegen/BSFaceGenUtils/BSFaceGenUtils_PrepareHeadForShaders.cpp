@@ -5,6 +5,8 @@
 #include "types/BGSHeadPart.h"
 #include "types/BSFaceGenPendingHeadData.h"
 #include "NiAVObject.h"
+#include "types/NiCamera.h"
+#include "types/BSFaceGenNiNode.h"
 
 class TESNPC;
 
@@ -32,7 +34,6 @@ public:
     const_iterator end() const { return const_iterator(empty() ? nullptr : static_cast<BGSHeadPart* const*>(data) + size); }
 };
 
-class NiCamera;
 
 // The engine's per-frame update arguments
 class NiUpdateData {
@@ -47,7 +48,6 @@ public:
 };
 
 
-class BSFaceGenNiNode : public NiAVObject {};
 
 namespace BSFaceGenUtils {
 void PrepareHeadForShaders(const BSScrapArray<BGSHeadPart*>& arHeadPartA, BSFaceGenNiNode* apNode, TESNPC* apNPC, BSFaceGenPendingHeadData* apPendingData);

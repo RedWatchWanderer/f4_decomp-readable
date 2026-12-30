@@ -37,6 +37,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/EffectItem.h"
 #include "types/TESObject.h"
+#include "types/hknpCollisionQuery.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -525,12 +526,6 @@ struct hknpRayCastQueryResult : public hknpCollisionResult
 };
 
 class hknpCollisionFilter;
-struct hknpCollisionQuery
-{
-    hknpCollisionFilter* m_filter;  // 00
-    hknpQueryFilterData m_filterData;  // 08
-    uint64_t unk18;  // 18
-};
 // src: PDB 1.10.155 (struct hknpRayCastQuery: the base and the ray at their offsets, the size, 0x60)
 struct hknpRayCastQuery : public hknpCollisionQuery
 {

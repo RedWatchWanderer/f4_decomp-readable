@@ -7,6 +7,7 @@
 #include "havok_base.h"
 #include "types/hkLocalFrame.h"
 #include "types/hkRootLevelContainer.h"
+#include "types/hkbCharacterController.h"
 
 template <class T> class hkFixedArray
 {
@@ -78,7 +79,6 @@ class hkbRagdollInterface : public hkReferencedObject
     }
 };
 
-class hkbCharacterController;
 class hkbRagdollController;
 struct hkbCharacterSetup;
 struct hkbCharacterControllerSetup;

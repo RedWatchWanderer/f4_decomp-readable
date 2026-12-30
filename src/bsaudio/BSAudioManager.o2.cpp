@@ -36,6 +36,7 @@
 #include "BSFixedString.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/RefCountedBlock.h"
+#include "shared/CategoryFadeDesc.h"
 
 // @f4 0x141ae28c0
 namespace ns_BSTListHeapAllocator_BSGameSound_Deallocate {
@@ -4849,9 +4850,6 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, uint8_t flag);
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct CategoryFadeDesc {
-    volatile long refCount;
-};
 
 extern "C" void BSTSmartPointerIntrusiveRefCount_CategoryFadeDesc_Release(CategoryFadeDesc* self)
 {
@@ -5540,12 +5538,6 @@ bool BSTScatterTableBase_RemoveAtImpl_BSSoundInfo(Map* self, const uint32_t& key
 
 // @f4 0x141ae7e00
 namespace ns_BSTScatterTableBase_RemoveAtImpl_CategoryChangeCrossfade {
-struct HashEntry
-{
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
 
 struct HashTable
 {
@@ -8022,7 +8014,6 @@ bool ShouldCache(Unk_Obj* obj, unsigned int limit)
 }
 
 // @f4 0x141aeb390
-namespace ns_BSAudioManagerThread_Suspend {
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* semaphore, long count, long* previous);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
 
@@ -8043,7 +8034,6 @@ void BSAudioManagerThread::Suspend()
     WaitForSingleObject(SuspendSema, 0xffffffff);
     bSuspended = false;
 }
-}   // namespace ns_BSAudioManagerThread_Suspend
 
 // @f4 0x141aeb410
 namespace ns_BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_UnregisterSink {

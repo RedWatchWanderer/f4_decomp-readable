@@ -73,8 +73,6 @@ extern "C" void NiTimeController_ctor(void* self);
 extern "C" void NiTransform_MakeIdentity(void* self);
 extern "C" void* BSAttachRefController_vftable;
 
-class TESObjectREFR;
-class NiAVObject;
 struct BSAttachRefController {
     void* vtable;
     uint64_t unk08;

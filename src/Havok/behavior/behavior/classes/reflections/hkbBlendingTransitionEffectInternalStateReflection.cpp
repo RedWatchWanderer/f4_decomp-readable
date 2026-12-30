@@ -8,6 +8,7 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "types/hkQsTransformf.h"
 
 // @f4 0x141de05d0
 namespace ns_finishLoadedObjecthkbBlendingTransitionEffectInternalState {
@@ -85,7 +86,6 @@ public:
 extern LocalObject hkContainerHeapAllocator_s_alloc;
 extern char hkBaseObject_vftable;
 
-class hkQsTransformf;
 struct hkbBlendingTransitionEffectInternalState {
     const void* const* vtable;
     uint8_t unk08[0x68];

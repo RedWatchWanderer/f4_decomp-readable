@@ -491,7 +491,6 @@ ActiveEffect* GuideEffect::Instantiate(Actor* apCaster, MagicItem* apSpell, Effe
 // @f4 0x140c5f3f0
 namespace ns_GuideEffect_SaveGame {
 class MagicItem;
-class MagicTarget;
 class TESBoundObject;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -573,7 +572,6 @@ public:
 
 // src: RTTI (ActiveEffect; the count of its BSIntrusiveRefCounted base sits behind the virtual table pointer)
 // src: modding-community layout (the members)
-class NiNode;
 class ActiveEffect
 {
 public:

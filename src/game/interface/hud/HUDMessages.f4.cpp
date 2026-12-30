@@ -16,6 +16,8 @@
 #include "types/HUDModeInitParams.h"
 #include "types/HUDQuestVaultBoySwfName.h"
 #include "types/ShowingFeaturedItemVaultBoyEvent.h"
+#include "types/ApplyColorUpdateEvent.h"
+#include "types/HUDMessageDisplayDataEvent.h"
 
 // @f4 0x140a3dae0
 #pragma push_macro("SF_INLINE")
@@ -205,7 +207,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-struct ApplyColorUpdateEvent;
 
 // A movie object the game holds.  src: PC_PDB_2019 (class name, bases and size)
 class BSGFxObject : public Scaleform::GFx::Value, public UsesBSGFXFunctionHandler {
@@ -2222,7 +2223,6 @@ public:
 };
 
 
-class HUDMessageDisplayDataEvent : public BSTValueEvent<ShowHUDMessageEvent> {};
 
 
 template <class T>

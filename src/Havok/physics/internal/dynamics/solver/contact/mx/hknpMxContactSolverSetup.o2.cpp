@@ -4330,7 +4330,6 @@ struct hknpMaterialId : public hkHandle<unsigned short, 65535, hknpMaterialIdBas
     explicit __forceinline hknpMaterialId(int value) : hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>(value) {}
 };
 
-struct hknpCollisionFlags : public hkFlags<void, int> {};
 
 namespace hkcdGsk
 {

@@ -35,6 +35,8 @@
 #include "types/UIMessageQueue.h"
 #include "types/BSScaleformRenderer.h"
 #include "types/UIMenuEntry.h"
+#include "types/MenuModeChangeEvent.h"
+#include "shared/Counted.h"
 
 // @f4 0x1420419c0
 namespace ns_UI_ctor {
@@ -74,7 +76,6 @@ public:
   unsigned currInputTimeCount;
   BSInputEventReceiver() : currInputTimeCount(~0u) {}
 };
-struct MenuModeChangeEvent;
 struct MenuMapEntry;
 struct MenuAtomicCounter {
   unsigned value;
@@ -4469,7 +4470,6 @@ BSFixedString* MenuOpenCloseEvent_ctor(BSFixedString* self, void* arg_rdx, bool 
 
 // @f4 0x1420473a0
 namespace ns_UIMenuEntry_ctor {
-struct Counted;
 void Scaleform_RefCountImpl_AddRef(Counted* object);
 
 struct UIMenuEntry
@@ -6989,10 +6989,6 @@ namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_RemoveAt {
 // addr: 0x140fdee10
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
-struct BSFixedString
-{
-    uint64_t pData;
-};
 
 class Iterator
 {

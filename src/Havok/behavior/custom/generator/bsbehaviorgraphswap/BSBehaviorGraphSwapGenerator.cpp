@@ -6,6 +6,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/ChildInfo.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkbNodeInfo.h"
 
 // @f4 0x1418a4790
 // The destructor of IBehaviorGraphSwapSingleton: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
@@ -454,7 +456,6 @@ void BSBehaviorGraphSwapGenerator_updateSync(BSBehaviorGraphSwapGenerator* self,
 // @f4 0x1418a4bf0
 namespace ns_BSBehaviorGraphSwapGenerator_ctor_2 {
 struct VariableBindingSet;
-struct hkbGeneratorPartitionInfo { uint8_t state[0x28]; };
 struct BehaviorGraph;
 struct BSBehaviorGraphSwapGenerator;
 
@@ -464,7 +465,6 @@ extern const void* const BSBehaviorGraphSwapGenerator_vftable[];
 void hkbNode_ctor(BSBehaviorGraphSwapGenerator* node, const BSBehaviorGraphSwapGenerator& source);
 void hkbGeneratorPartitionInfo_ctor(hkbGeneratorPartitionInfo* partitions);
 
-class hkbNodeInfo;
 struct BSBehaviorGraphSwapGenerator
 {
     const void* const* dispatch;

@@ -65,6 +65,8 @@
 #include "types/TESWaterDisplacement.h"
 #include "types/BSFadeNode.h"
 #include "types/BSMultiBoundNode.h"
+#include "types/BSWaterShaderMaterial.h"
+#include "types/BSShaderMaterial.h"
 
 // @f4 0x1407db450
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2083,13 +2085,6 @@ TESWaterReflections* TESWaterSystem::FindWaterReflectionCubeMap(bool alt)
 }   // namespace ns_TESWaterSystem_FindWaterReflectionCubeMap
 
 // @f4 0x1407dff50
-namespace ns_TESWaterSystem_FindWaterNormals {
-class TESWaterForm;
-struct TESWaterNormals
-{
-    uint8_t unknown000[0x18];
-    TESWaterForm* pWaterType;
-};
 
 struct TESWaterSystem
 {
@@ -2110,7 +2105,6 @@ TESWaterNormals* TESWaterSystem::FindWaterNormals(const TESWaterForm* value)
     }
     return 0;
 }
-}   // namespace ns_TESWaterSystem_FindWaterNormals
 
 // @f4 0x1407dfff0
 namespace ns_TESWaterSystem_AddLODWater {
@@ -5960,25 +5954,7 @@ uint32_t NiAVObjectNiPtrArray::BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapA
 // @f4 0x1407e49a0
 namespace ns_BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_Add {
 
-// src: RTTI (class key)
-class TESWaterDisplacement : public NiRefObject {
-};
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<TESWaterDisplacement>, BSTArrayHeapAllocator>
 struct TESWaterDisplacementNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -7811,9 +7787,6 @@ BSWaterShaderMaterial* TESWaterForm::QWaterMaterial() { return pWaterShaderMater
 }   // namespace ns_TESWaterForm_QWaterMaterial
 
 // @f4 0x1407e59d0
-namespace ns_BSWaterShaderProperty_QWaterShaderMaterial_TESWater {
-class BSWaterShaderMaterial;
-class BSShaderMaterial;
 struct BSWaterShaderProperty {
     uint64_t unk00;
     uint64_t unk08;
@@ -7833,7 +7806,6 @@ struct BSWaterShaderProperty {
 void* BSWaterShaderProperty::QWaterShaderMaterial() {
     return pMaterial;
 }
-}   // namespace ns_BSWaterShaderProperty_QWaterShaderMaterial_TESWater
 
 // @f4 0x1407e59e0
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSWaterShaderMaterial_Release {

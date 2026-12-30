@@ -31,6 +31,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "types/LOADED_REF_DATA.h"
 
 // @f4 0x140056dc0
 namespace ns_BGSConveyorBelt_ContainsConveyorBelt {
@@ -170,7 +171,6 @@ bool TESObjectREFR::BGSConveyorBelt_GetLinVelLocalSpace(__m128& result) const
 namespace ns_BGSConveyorBelt_SetLinVelLocalSpace {
 class TESObjectCELL;
 class BGSInventoryList;
-struct LOADED_REF_DATA;
 
 
 // src: PC_PDB_2019, extra-data lookup.
@@ -1535,7 +1535,6 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
-class InitActionI;
 #ifndef IBST_CREATOR_DECLARED
 #define IBST_CREATOR_DECLARED
 template<class Product>
@@ -1677,10 +1676,6 @@ bool LOADED_REF_DATA::GetFlag(uint32_t mask) const
 
 // @f4 0x140058c10
 namespace ns_TESObjectREFR_GetLoadedDataFlag {
-struct LOADED_REF_DATA {
-    char pad[0x20];
-    uint16_t iFlags;
-};
 struct TESObjectREFR {
     char pad[0xf0];
     LOADED_REF_DATA* pLoadedData;
@@ -1760,17 +1755,11 @@ int BGSConveyorBelt_ConveyorBelt_GetType(void* self) { return 2; }
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_GetType
 
 // @f4 0x140058cc0
-namespace ns_InitActionI_GetType {
-class InitActionI {
-public:
-    uint32_t GetType() const;
-};
 
 uint32_t InitActionI::GetType() const
 {
     return 0;
 }
-}   // namespace ns_InitActionI_GetType
 
 // @f4 0x140058cd0
 namespace ns_BSTScatterTableKernel_HashToEntry_InitActionI {

@@ -11,6 +11,7 @@
 #include "fields/BSTempEffectDebris.h"
 #include "types/NiRTTI.h"
 #include "types/BSTempEffectDebris.h"
+#include "NiAVObject.h"
 
 // @f4 0x14072f150
 namespace ns_BSTempEffectDebris_lambda_3917b636_operator_call {
@@ -87,9 +88,6 @@ BSTempEffectDebris* BSTempEffectDebris_ctor(BSTempEffectDebris* apThis)
 }   // namespace ns_BSTempEffectDebris_ctor
 
 // @f4 0x14072f610
-namespace ns_BSTempEffectDebris_dtor {
-class BSTempEffectDebris;
-class NiAVObject;
 namespace BSPrecomputedVisibility {
 class MultiCellVisibilityData;
 }
@@ -100,10 +98,6 @@ public:
     void UnregisterDynamicObject(NiAVObject *);
 };
 }
-class BSTempEffectDebris {
-public:
-    static void RemoveFromDebrisCounter(BSTempEffectDebris *);
-};
 
 extern uint8_t BSTempEffectDebris_vftable;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
@@ -153,7 +147,6 @@ void BSTempEffectDebris_dtor(uint8_t *self)
     BSTempEffect_dtor(self);
     return;
 }
-}   // namespace ns_BSTempEffectDebris_dtor
 
 // @f4 0x14072f6c0
 namespace ns_BSTempEffectDebris_InitHavok {
@@ -349,7 +342,6 @@ void BSTempEffectDebris::InitHavok(TESObjectREFR* apSourceRef)
 
 // @f4 0x14072f9e0
 namespace ns_BSTempEffectDebris_Get3D {
-class NiAVObject;
 struct BSTempEffectDebris {
     uint64_t unk00;
     uint64_t unk08;
@@ -367,7 +359,6 @@ NiAVObject* BSTempEffectDebris_Get3D(const BSTempEffectDebris* self) {
 
 // @f4 0x14072f9f0
 namespace ns_BSTempEffectDebris_AddtoDebrisCounter {
-class BSTempEffectDebris;
 // A node of the global doubly-linked list.  src: reasoned from the field accesses.
 struct ListNode {
     ListNode* next;   // +0x00

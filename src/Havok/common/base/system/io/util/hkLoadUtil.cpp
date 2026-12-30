@@ -89,7 +89,6 @@ struct Obj
     unsigned short m_state;
 };
 
-class hkStreamReader;
 struct hkLoadUtil
 {
     void* m_fileName;
@@ -209,7 +208,6 @@ bool hkLoadUtil_toString(hkLoadUtil* apLoader, hkStringBuf& arBuf) {
 }   // namespace ns_hkLoadUtil_toString_hkStringBuf
 
 // @f4 0x141a82850
-namespace ns_hkLoadUtil_toString_hkStringPtr {
 
 struct hkArrayTemp
 {
@@ -231,7 +229,6 @@ extern unsigned char hkContainerTempAllocator_s_alloc[];
 
 bool hkLoadUtil_toArray_hkContainerTempAllocator(void* obj, hkArrayTemp* temp);
 
-class hkStreamReader;
 class hkLoadUtil
 {
 public:
@@ -267,7 +264,6 @@ bool hkLoadUtil::toString(hkStringPtr& buf)
     }
     return result;
 }
-}   // namespace ns_hkLoadUtil_toString_hkStringPtr
 
 // @f4 0x141a82990
 namespace ns_hkRefPtr_hkStreamReader_operator_assign_hkLoadUtil {

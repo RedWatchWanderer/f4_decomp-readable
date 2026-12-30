@@ -640,7 +640,6 @@ public:
     hkPadSpu<const hkpVelocityAccumulator*> m_bodyB;   // 0x38
 };
 
-class hkpJacobianSchema;
 
 // src: Havok 2013.2.0 SDK, hkpConstraintQueryOut.h / PDB 1.10.155
 class hkpConstraintQueryOut

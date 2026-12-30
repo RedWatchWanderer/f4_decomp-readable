@@ -9,6 +9,7 @@
 #include "types/FffTriMorphS.h"
 #include "types/FffTriDiffMorphS.h"
 #include "types/FffTriStatMorphS.h"
+#include "types/WrinkleWeightData.h"
 
 // @f4 0x1406833e0
 namespace ns_BSFaceGenMorphDataHead_ctor {
@@ -137,7 +138,6 @@ struct Unknown_MorphData {
 // BSFaceGenMorphData::Morphs, the 54 known morphs.
 extern Unknown_MorphData BSFaceGenMorphData_Morphs[54];
 
-class WrinkleWeightData;
 
 // The morphs of a head: for each known morph the tri file's morph that drives it, and the other morphs.
 // src: PC_PDB_2019 BSFaceGenMorphDataHead

@@ -8,6 +8,7 @@
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
 #include "types/ScrapHeap.h"
+#include "types/UIMessage.h"
 
 // @f4 0x140528520
 namespace ns_Script_CallPapyrusFunction {
@@ -757,9 +758,6 @@ public:
     };
 };
 
-struct UIMessage {
-    virtual ~UIMessage();
-};
 
 struct SmallArray {
     BSTSmallArrayHeapAllocator<512> allocator;

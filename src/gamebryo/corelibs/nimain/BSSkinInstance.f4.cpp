@@ -44,6 +44,7 @@
 #include "types/NiTriStrips.h"
 #include "types/NiUpdateData.h"
 #include "types/bhkNPCollisionObject.h"
+#include "types/BSFlattenedBoneSmartRef.h"
 
 // @f4 0x141bb2e20
 namespace ns_BSSkin_Instance_CreateObject {
@@ -288,7 +289,6 @@ class bhkRigidBody;   // no PDB type record: the class key is not known
 
 
 
-class BSFlattenedBoneSmartRef;
 
 // src: PDB 1.10.155 (class BSFlattenedBoneRef: its constructors with their parameters, its members at their
 // offsets, the size, 0x10; the copy assignment is the compiler-generated one)

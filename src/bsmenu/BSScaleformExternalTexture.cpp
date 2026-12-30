@@ -263,7 +263,6 @@ uint64_t BSScaleformExternalTexture_SetTextureRenderTarget(uint64_t self, uint64
 }
 
 // @f4 0x142114570
-namespace ns_BSScaleformExternalTexture_QGamebryoTexture {
 struct BSScaleformExternalTexture
 {
     uint64_t spGamebryoTexture; // 0x00
@@ -275,7 +274,6 @@ uint64_t BSScaleformExternalTexture::QGamebryoTexture() const
 {
     return spGamebryoTexture;
 }
-}   // namespace ns_BSScaleformExternalTexture_QGamebryoTexture
 
 // @f4 0x142114580
 namespace ns_BSScaleformExternalTexture_LoadPNG {

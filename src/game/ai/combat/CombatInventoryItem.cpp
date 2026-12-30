@@ -59,6 +59,12 @@
 #include "types/EffectItem.h"
 #include "shared/Form.h"
 #include "types/CombatObjectSaveLoadManager.h"
+#include "OBJ_REFR.h"
+#include "shared/HandleManager.h"
+#include "types/TESCombatStyle.h"
+#include "shared/BGSObjectInstance.h"
+#include "types/CombatInventoryItemSlot.h"
+#include "types/CombatMagicEffectData.h"
 
 // @f4 0x14104d810
 namespace ns_CombatInventoryItem_lambda_3917b636_operator_call {
@@ -906,10 +912,6 @@ public:
   BSTArray<BGSEquipSlot *, BSTArrayHeapAllocator> ParentSlotA;
   unsigned int uiFlags;
 };
-class BGSEquipIndex {
-public:
-  unsigned index;
-};
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern float fCombatInventoryDualWieldScorePenalty_uValue_str;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -1064,19 +1066,6 @@ public:
   }
 };
 class TESFileArray;
-class TESForm {
-public:
-  virtual ~TESForm();
-  TESFileArray* sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
-  bool HasFlag(unsigned bit) const { return (flags >> bit) & 1; }
-};
-struct OBJ_REFR {
-  char Angle[0x10];
-  NiPoint3 Location;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char pad30[0xc0 - 0x30];
@@ -1117,7 +1106,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
@@ -1159,7 +1147,6 @@ struct ActorRef {
   }
 };
 class TESAmmo;
-class TESCombatStyle;
 class TESObjectWEAP;
 class CombatFormulas {
 public:
@@ -1204,42 +1191,10 @@ float CombatInventoryItemMelee::CalculateScore(CombatController *apCombatControl
 namespace ns_CombatInventoryItemMelee_CheckBusy {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char pad08[0x18];
-};
 
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    BGSEquipIndex GetEquipIndex(const BGSEquipSlot* apSlot) const;
-};
 
-class Actor : public TESObjectREFR
-{
-public:
-    bool IsMidAttack(BGSEquipIndex aIndex) const;
-    bool GetBlocking() const;
-};
+
 
 template <class T>
 class NiPointer
@@ -1270,7 +1225,6 @@ public:
 // The null handle.
 extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;
 
-class HandleManager;
 template <class T, class M>
 class BSPointerHandleManagerInterface
 {
@@ -1809,20 +1763,6 @@ Result1* CombatInventoryItemRanged_Clone(CombatInventoryItemRanged* apThis)
 
 // @f4 0x14104eb90
 namespace ns_CombatInventoryItemRanged_CheckBusy {
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 class TESForm
 {
@@ -1839,12 +1779,6 @@ public:
     BGSEquipIndex GetEquipIndex(const BGSEquipSlot* apSlot) const;
 };
 
-class Actor : public TESObjectREFR
-{
-public:
-    bool IsMidAttack(BGSEquipIndex aIndex) const;
-    bool GetBlocking() const;
-};
 
 template <class T>
 class NiPointer
@@ -2064,7 +1998,6 @@ extern "C" int32_t CombatInventoryItemRanged_GetEquipType(void* self, int32_t au
 
 // @f4 0x14104eda0
 namespace ns_CombatInventoryItemRanged_GetCategory {
-struct TESForm;
 
 struct TBO_InstanceData
 {
@@ -2791,10 +2724,6 @@ void CombatInventoryItemShield_SaveGame(CombatInventoryItemShield* aThis, BGSSav
 namespace ns_CombatInventoryItemShield_LoadGame {
 struct CombatInventoryItemShield;
 
-struct BGSObjectInstance
-{
-	char data[0x10];
-};
 
 struct Member20_Object
 {
@@ -2806,10 +2735,6 @@ struct Member24_Object
 	char data[0x4];
 };
 
-struct CombatInventoryItemSlot
-{
-	char data[0x10];
-};
 
 struct CombatInventoryItemShield
 {
@@ -3852,7 +3777,6 @@ public:
 };
 
 // src: RTTI (CombatMagicItemData)
-class CombatMagicEffectData;
 class CombatMagicItemData
 {
 public:
@@ -4159,7 +4083,6 @@ void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 bool Actor_GetIsDualCasting(const Actor* actor) throw();
 unsigned Actor_GetMagicCastingSource_BGSEquipSlot(Actor* actor, void* source) throw();
 
-class BGSEquipSlot;
 struct CombatInventoryItemMagic
 {
     virtual void b0() {}
@@ -6148,8 +6071,6 @@ namespace ns_CombatInventoryItemGrenade_ctor_2 {
 // Live NiRefObject count.
 extern long NiRefObject_ms_uiObjects;
 
-class TESForm;
-class TBO_InstanceData;
 
 // A form plus its instance data; the instance data is reference counted.
 struct BGSObjectInstance

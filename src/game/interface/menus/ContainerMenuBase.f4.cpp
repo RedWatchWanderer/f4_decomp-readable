@@ -46,6 +46,7 @@
 #include "types/HUDModeInitParams.h"
 #include "types/HUDComponentBase.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 // @f4 0x140b09790
 namespace ns_DisableHeavyItemsFunc_FindEncumbrance {
@@ -2908,7 +2909,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-struct ApplyColorUpdateEvent;
 
 // A movie object the game holds.  src: PC_PDB_2019 (class name, bases and size)
 class BSGFxObject : public Scaleform::GFx::Value, public UsesBSGFXFunctionHandler {
@@ -4395,10 +4395,6 @@ template void BSTArray<InventoryUserUIInterfaceEntry>::ConditionalRemove<lambda_
 // @f4 0x140b0f180
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_3a6dacf1 {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -4457,10 +4453,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 // @f4 0x140b0f210
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_3dafc956 {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -4519,10 +4511,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 // @f4 0x140b0f2a0
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_dfe16f1f {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

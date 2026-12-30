@@ -8,18 +8,13 @@
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
 #include "types/BaseExtraList.h"
+#include "TESForm.h"
+#include "types/TESRace.h"
 
 // @f4 0x1409ce860
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    char pad08[0x18];
-};
 
 class TESBoundObject : public TESForm {};
 
-class TESRace : public TESForm {};
 
 
 

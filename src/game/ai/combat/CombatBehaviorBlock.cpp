@@ -36,6 +36,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorContextBlock.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "shared/CombatBehaviorAttacker.h"
 
 // @f4 0x1410f1750
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1479,7 +1480,6 @@ Cursor* CombatBehaviorStack_Allocate_CombatBehaviorParry(Buffer* buffer, Cursor*
 
 // @f4 0x1410f4b20
 namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorFunc2_CombatBehaviorTarget {
-struct Actor;
 struct BehaviorNode;
 struct StringEntry;
 struct MemoryManager;
@@ -1487,10 +1487,6 @@ struct MemoryManager;
 typedef bool (*ThresholdPredicate)(float value);
 typedef float (*ActorComparison)(Actor* attacker, Actor* target);
 
-struct CombatBehaviorAttacker
-{
-    uint64_t selectionState;
-};
 
 struct PredicateExpression
 {
@@ -4171,16 +4167,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_LoadGame(void* apArg1,
 namespace ns_BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct BSTArrayHeapAllocator
-{
-    void* pBuffer;
-    uint32_t iAllocSize;
-};
 
-struct BSTArrayBase
-{
-    uint32_t iSize;
-};
 
 struct TransferList
 {

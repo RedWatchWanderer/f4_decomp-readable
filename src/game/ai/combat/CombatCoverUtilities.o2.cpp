@@ -45,6 +45,10 @@
 #include "types/BSPathingSearchAreaRestrictions.h"
 #include "types/BSPathingRestrictions.h"
 #include "types/MeanderSettingsData.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshEdgeHandle.h"
 
 // @f4 0x14101f4e0
 namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
@@ -2064,8 +2068,6 @@ __int64 CombatCoverEdge_QNavmesh(const __int64* value)
 }
 
 // @f4 0x141020ab0
-namespace ns_CombatNavmeshCoverEdge_QNavmesh {
-class BSNavmesh;
 struct CombatNavmeshCoverEdge {
     uint64_t unk00;
     uint64_t unk08;
@@ -2077,7 +2079,6 @@ struct CombatNavmeshCoverEdge {
 const BSNavmesh* CombatNavmeshCoverEdge::QNavmesh() {
     return hEdge_pNavMesh;
 }
-}   // namespace ns_CombatNavmeshCoverEdge_QNavmesh
 
 // @f4 0x141020ac0
 namespace ns_CombatCoverEdge_QNormal {
@@ -2953,7 +2954,6 @@ public:
     void FinishedSearch();
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -2969,9 +2969,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t pNavMesh;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:
@@ -4062,20 +4059,7 @@ public:
     virtual void WriteID(uint32_t id);
 };
 
-// Object whose identifier is its first field.
-struct BSNavmeshInfo
-{
-    uint32_t NavMeshID;
-};
 
-// A saved record: referenced object, a 16-bit kind and a 32-bit value.
-struct BSNavmeshEdgeHandle
-{
-    BSNavmeshInfo* pNavMeshInfo;
-    uint16_t usTriangle;   // 0x08
-    uint8_t pad0a[6];
-    uint32_t iEdgeIndex;  // 0x10
-};
 
 // Writes the record: the object's identifier (zero when none), the kind, then the value.
 bool BSPathingStream_Trait_BSNavmeshEdgeHandle_Write(BSPathingStreamWrite* stream, const BSNavmeshEdgeHandle* record)

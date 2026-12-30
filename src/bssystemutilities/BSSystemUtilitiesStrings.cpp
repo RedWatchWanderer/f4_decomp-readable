@@ -92,7 +92,6 @@ void BSSystemUtilitiesStrings_Destroy(BSSystemUtilitiesStrings* array)
 }   // namespace ns_BSSystemUtilitiesStrings_Destroy
 
 // @f4 0x14292d5d0
-namespace ns_BSSystemUtilitiesStrings_SetString {
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state
 void MemoryManager_UpdateInitState(void* manager, int* state);
@@ -126,7 +125,6 @@ void BSSystemUtilitiesStrings::SetString(int index, const char* text)
         strcpy_s(slot, size, text);
     }
 }
-}   // namespace ns_BSSystemUtilitiesStrings_SetString
 
 // @f4 0x14292d6b0
 namespace ns_BSSystemUtilitiesStrings_ctor {

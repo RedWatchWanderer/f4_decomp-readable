@@ -352,7 +352,6 @@ void BSDFLightShader::SetupMaterial(const BSShaderMaterial* material)
 
 // @f4 0x1428c0770
 namespace ns_BSDFLightShader_RestoreMaterial {
-class BSShaderMaterial;
 
 class BSDFLightShader {
 public:

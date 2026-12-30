@@ -7,6 +7,7 @@
 #include "shared/hkTypeIsPod.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkSignal.h"
 
 // @f4 0x141db48f0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -124,13 +125,6 @@ public:
 
 
 
-// A list of callbacks.  src: modding community (Buffout 4 PDB)
-class hkSignal {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void unsubscribeAll(void* object);
-    void* m_subscriptions;
-};
 // The physics world.  src: modding community (Buffout 4 PDB); the signal's name and offset src: reasoned
 class hknpWorld : public hkReferencedObject {
 public:

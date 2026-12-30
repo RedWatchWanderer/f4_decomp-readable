@@ -13,6 +13,7 @@
 #include "BSTEventSource.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/HandleManager.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x140c02dc0
 namespace ns_Workshop_CaravanMenu_lambda_ab131299_operator_call {
@@ -31,10 +32,6 @@ public:
 };
 class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
@@ -157,10 +154,6 @@ public:
 };
 class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();

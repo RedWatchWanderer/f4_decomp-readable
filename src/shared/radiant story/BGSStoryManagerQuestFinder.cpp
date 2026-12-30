@@ -299,9 +299,7 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 class TESQuest;
-class PeriodicUpdateTimer;
 class BGSStoryManagerBranchNode;
 
 namespace BGSMod {
@@ -386,7 +384,6 @@ struct ConditionCheckParams {
 };
 
 // A list of conditions.  src: PC_PDB_2019 TESCondition
-class TESConditionItem;
 class TESCondition {
 public:
     bool IsTrue(ConditionCheckParams& arParams) const;

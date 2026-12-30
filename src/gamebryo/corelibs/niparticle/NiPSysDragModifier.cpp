@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "NiAVObject.h"
 #include "types/NiRTTI.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141c6ef50
 namespace ns_NiPSysDragModifier_CreateClone {
@@ -17,15 +18,7 @@ namespace ns_NiPSysDragModifier_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-};
 
-struct NiObject;
-struct NiCloningProcess;
 
 struct NiPSysDragModifier
 {
@@ -279,7 +272,6 @@ struct Vec3 {
     float z;
 };
 
-class NiAVObject;
 struct NiPSysDragModifier {
     void* vtbl;
     uint8_t pad8[0x28];

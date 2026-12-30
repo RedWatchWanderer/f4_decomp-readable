@@ -11,6 +11,8 @@
 #include "shared/RefCounted.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiBoolData.h"
+#include "shared/NiBinaryStream.h"
+#include "types/NiBoolKey.h"
 
 // @f4 0x141c33e70
 namespace ns_NiBoolInterpolator_CopyMembers {
@@ -147,24 +149,7 @@ extern "C" bool NiBoolInterpolator_RegisterStreamables(NiBoolInterpolator* self,
 namespace ns_NiBoolInterpolator_SaveBinary {
 struct NiBoolInterpolator;
 struct NiStream;
-struct NiBinaryStream;
 
-struct NiBinaryStream
-{
-    struct Dispatch
-    {
-        void* streamOperations[6];
-        size_t (*Write)(NiBinaryStream*, const void*, size_t);
-    };
-
-    Dispatch* dispatch;
-    size_t m_uiAbsoluteCurrentPos;
-
-    void Write(const void* data, size_t size)
-    {
-        m_uiAbsoluteCurrentPos += dispatch->Write(this, data, size);
-    }
-};
 
 struct NiStream
 {
@@ -179,7 +164,6 @@ struct NiStream
     NiBinaryStream* m_pkOstr;
 };
 
-class NiBoolData;
 struct NiBoolInterpolator
 {
     void* vtable;
@@ -426,10 +410,6 @@ unsigned int NiBoolInterpolator_GetKeyChannelCount(const NiBoolInterpolator*)
 
 // @f4 0x141c34350
 namespace ns_NiBoolInterpolator_GetKeyCount {
-struct NiBoolData {
-    char unk00[0x10];
-    unsigned int m_uiNumKeys;  // 10
-};
 
 struct NiBoolInterpolator {
     char unk00[0x20];
@@ -449,10 +429,6 @@ unsigned int NiBoolInterpolator_GetKeyCount(const NiBoolInterpolator* object)
 
 // @f4 0x141c34370
 namespace ns_NiBoolInterpolator_GetKeyType {
-struct NiBoolData {
-    char unk00[0x20];
-    unsigned int m_eType;  // 20
-};
 
 struct NiBoolInterpolator {
     char unk00[0x20];
@@ -480,11 +456,6 @@ unsigned int NiBoolInterpolator_GetKeyContent(const NiBoolInterpolator*)
 
 // @f4 0x141c343a0
 namespace ns_NiBoolInterpolator_GetKeyArray {
-class NiBoolKey;
-struct NiBoolData {
-    char unk00[0x18];
-    NiBoolKey* m_pkKeys;  // 18
-};
 
 struct NiBoolInterpolator {
     char unk00[0x20];
@@ -504,10 +475,6 @@ void* NiBoolInterpolator_GetKeyArray(const NiBoolInterpolator* object)
 
 // @f4 0x141c343c0
 namespace ns_NiBoolInterpolator_GetKeyStride {
-struct NiBoolData {
-    char unk00[0x24];
-    unsigned char m_ucKeySize;  // 24
-};
 
 struct NiBoolInterpolator {
     char unk00[0x20];

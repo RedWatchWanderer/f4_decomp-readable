@@ -11,13 +11,17 @@
 #include "NiAVObject.h"
 #include "types/BSCuller.h"
 #include "types/BSCompoundFrustum.h"
+#include "types/NiCamera.h"
+#include "types/BSGeometry.h"
+#include "types/BSTriShape.h"
+#include "types/BSDFLightShader.h"
+#include "types/BSDFCompositeShader.h"
 
 // @f4 0x14281b3c0
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
 // Names and layouts: src: PC_PDB_2019
 #define NIPOINT4_SPECIAL_MEMBERS
 
-class NiCamera;
 class NiCullingProcess;
 class NiProperty;
 class NiTexture;
@@ -25,8 +29,6 @@ class BSShaderAccumulator;
 class ShadowSceneNode;
 class BSLight;
 class BSShadowLight;
-class BSGeometry;
-class BSTriShape;
 class BSShaderProperty;
 class ImageSpaceEffect;
 class ImageSpaceEffectScalableAmbientObscuranceCS;
@@ -52,17 +54,7 @@ public:
     NiColor m_kSpec;  // 0x138
 };
 
-class BSGeometry : public NiAVObject
-{
-public:
-    NiBound kModelBound;                  // 0x120
-    NiPointer<NiProperty> spProperties[2]; // 0x130
-    unsigned char pad140[0x20];
-};
 
-class BSTriShape : public BSGeometry
-{
-};
 
 class NiProperty : public NiRefObject
 {
@@ -254,24 +246,7 @@ public:
 };
 
 
-class BSDFLightShader : public BSShader
-{
-public:
-    unsigned int uiCurrentTechniqueID;       // 0x118
-    unsigned int uiCurrentDecl;              // 0x11c
-    NiPointer<BSGeometry> spScreenShape;     // 0x120
-    NiPointer<BSGeometry> spSphereShape;     // 0x128
-    NiPointer<BSGeometry> spHemisphereShape; // 0x130
-    NiPointer<BSGeometry> spBoxShape;        // 0x138
-};
 
-class BSDFCompositeShader : public BSShader
-{
-public:
-    unsigned int uiCurrentTechniqueID;       // 0x118
-    unsigned int uiCurrentDecl;              // 0x11c
-    NiPointer<BSTriShape> spScreenTriShape;  // 0x120
-};
 
 class BSShaderManager
 {

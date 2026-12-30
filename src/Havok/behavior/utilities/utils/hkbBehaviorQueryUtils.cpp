@@ -907,11 +907,6 @@ template void hkArrayBase<const hkbAnimationBindingWithTriggers*>::_pushBack(hkM
 
 // @f4 0x141a817c0
 namespace ns_hkArrayBase_hkbAssetBundle_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {

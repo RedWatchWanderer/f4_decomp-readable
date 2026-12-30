@@ -18,6 +18,7 @@
 #include "types/BaseExtraList.h"
 #include "types/ExtraOutfitItem.h"
 #include "types/INSTANCE_FILTER.h"
+#include "types/LOADED_REF_DATA.h"
 
 namespace BSContainer
 {
@@ -309,7 +310,6 @@ public:
 extern Main* appMain;              // the game's main object
 extern BGSSaveLoadGame* pSaveLoadGame;   // the save/load manager
 
-class LOADED_REF_DATA;
 class TESObjectREFR : public TESForm
 {
 public:

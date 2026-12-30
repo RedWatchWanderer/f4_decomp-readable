@@ -44,6 +44,7 @@
 #include "types/BSPortalGraph.h"
 #include "types/BSMultiBound.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "types/WORLD_MAP_DATA.h"
 
 // @f4 0x140490b10
 namespace ns_TESWorldSpace_CreateDuplicateForm {
@@ -706,11 +707,6 @@ private:
     uint32_t m_uiPrevious;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString name;  // 0x08
-};
 
 class TESTexture : public BaseFormComponent
 {
@@ -719,16 +715,7 @@ public:
 };
 
 
-struct WORLD_MAP_DATA
-{
-    uint32_t iUsableWidth;  // 0x00
-    uint32_t iUsableHeight;  // 0x04
-    uint32_t unk08;  // 0x08
-    uint32_t unk0c;  // 0x0c
-};
 
-class TESClimate;
-class TESWaterForm;
 
 class TESWorldSpace : public TESForm, public TESFullName, public TESTexture
 {

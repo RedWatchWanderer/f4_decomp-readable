@@ -9,6 +9,7 @@
 #include "types/NiCamera.h"
 #include "types/NiPlane.h"
 #include "types/NiFrustumPlanes.h"
+#include "types/NiVisibleArray.h"
 
 // @f4 0x141bc4a40
 namespace ns_NiCullingProcess_dtor {
@@ -50,7 +51,6 @@ public:
     unsigned int m_Pad[2];
     NiFrustumPlanes() : m_uiActivePlanes(0x3f), m_uiBasePlaneStates(0x3f) {}
 };
-class NiVisibleArray;
 class NiCullingProcess {
 public:
     virtual ~NiCullingProcess();
@@ -174,7 +174,6 @@ struct NiFrustumPlanes {
     unsigned int pad[2];
     NiFrustumPlanes() : m_uiActivePlanes(0x3f), m_uiBaseActive(0x3f) {}
 };
-struct NiVisibleArray;
 class NiCullingProcess {
 public:
     virtual ~NiCullingProcess();

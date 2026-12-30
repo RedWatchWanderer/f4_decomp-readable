@@ -12,6 +12,9 @@
 #include <new>
 #include "shared/BSIntToType.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTArrayIterator.h"
+#include "types/BGSQuestObjective.h"
+#include "types/BGSInstancedQuestObjective.h"
 
 // @f4 0x140ea4e80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -50,21 +53,6 @@ namespace BSCRC32
     }
 }
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-    bool operator!=(const BSTArrayIterator& aIt) const { return pCurrent != aIt.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-    T* pCurrent;
-};
 
 template <class T, class TAllocator>
 class BSTArray : public TAllocator, public BSTArrayBase
@@ -390,18 +378,7 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 class TESQuest;
 class TESQuestTarget;
 
-class BGSQuestObjective
-{
-public:
-    void* pDisplayText;   // +0x00
-    TESQuest* pOwnerQuest; // +0x08
-};
 
-struct BGSInstancedQuestObjective
-{
-    BGSQuestObjective* pObjective;
-    uint32_t uiInstanceID;
-};
 
 class QuestTargetArray : public BSTArray<TESQuestTarget*, BSTArrayHeapAllocator>
 {

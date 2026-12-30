@@ -1665,23 +1665,6 @@ struct Key
     Key(const Key& o) : a(o.a), b(o.b) {}
 };
 
-struct CombatPosition
-{
-    float Location_x;
-    float Location_y;
-    float Location_z;
-    float fRadius;
-
-    CombatPosition(const CombatPosition& o) : Location_x(o.Location_x), Location_y(o.Location_y), Location_z(o.Location_z), fRadius(o.fRadius) {}
-    CombatPosition& operator=(const CombatPosition& o)
-    {
-        Location_x = o.Location_x;
-        Location_y = o.Location_y;
-        Location_z = o.Location_z;
-        fRadius = o.fRadius;
-        return *this;
-    }
-};
 
 struct Entry
 {

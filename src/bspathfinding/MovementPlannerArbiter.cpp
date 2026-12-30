@@ -21,6 +21,7 @@
 #include "fields/MovementPlannerArbiter.h"
 #include "types/IMovementPlannerSetArbitration.h"
 #include "types/MovementPlannerAgent.h"
+#include "IMovementState.h"
 
 // @f4 0x14253afe0
 namespace ns_MovementPlannerArbiter_ctor {
@@ -131,7 +132,6 @@ struct AgentsArray {
     BSTArrayBase base;
 };
 
-class IMovementState;
 struct MovementPlannerArbiter {
     const void* vftableArbiter;
     unsigned int refCount;

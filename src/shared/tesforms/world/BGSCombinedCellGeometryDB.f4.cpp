@@ -27,6 +27,8 @@
 #include "types/NiRTTI.h"
 #include "types/BSMultiBoundNode.h"
 #include "types/BSTriShape.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiTriStrips.h"
 
 // @f4 0x14035c4d0
 namespace ns_BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_dtor {
@@ -4732,8 +4734,6 @@ __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
 }
 
 class NiNode;
-class NiSwitchNode;
-class NiTriStrips;
 
 // src: reasoned (Gamebryo NiObject type queries; MSVC orders the IsNode overloads in reverse)
 class NiObject : public NiRefObject

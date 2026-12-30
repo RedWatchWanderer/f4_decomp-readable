@@ -43,6 +43,8 @@
 #include "types/ExtraDataList.h"
 #include "types/BGSEntryPoint.h"
 #include "types/TESObject.h"
+#include "types/IUIMessageData.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140af9a80
 namespace ns_BarterMenuTentativeInventoryUIInterface_RemoveEntry {
@@ -765,7 +767,6 @@ enum UI_MESSAGE_RESULTS {
     kMessageResult_PassOn = 2,
 };
 
-class IUIMessageData;
 
 // A message to a menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4 UIMessage)
 class UIMessage {
@@ -779,9 +780,6 @@ public:
     UI_MESSAGE_TYPE type;         // +10
 };
 
-// The data of a UI message.  src: PC_PDB_2019 (class name)
-class IUIMessageData : public UIMessage {
-};
 
 class BSString;
 
@@ -3633,10 +3631,6 @@ void UIMessageQueue::AddMessage(void* source, int count, Object** objectSlot)
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_36ca881a {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -3695,10 +3689,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 // @f4 0x140b01010
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_6c362d60 {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

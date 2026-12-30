@@ -4345,10 +4345,6 @@ template void BSTScatterTableBase<RefTraits>::ForEachImpl(const VisitReferenceHa
 // @f4 0x1410d4a70
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_8f0b60fd {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -4407,10 +4403,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 // @f4 0x1410d4b00
 namespace ns_TESObjectREFR_ForEachInventoryItem_ActorUtils_ArmorRatingVisitor {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

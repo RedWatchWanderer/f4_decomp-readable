@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "types/BSGeometrySegmentData.h"
 
 // @f4 0x141bc5080
 struct Arg1;
@@ -158,10 +159,6 @@ BSSegmentedTriShape* BSSegmentedTriShape_CreateObject()
 
 // @f4 0x141bc52e0
 namespace ns_BSSegmentedTriShape_dtor {
-struct BSGeometrySegmentData
-{
-	char data[0x8];
-};
 
 struct BSSegmentedTriShape
 {
@@ -183,10 +180,6 @@ void BSSegmentedTriShape_dtor(BSSegmentedTriShape* apThis)
 
 // @f4 0x141bc5390
 namespace ns_BSSegmentedTriShape_ctor {
-struct BSGeometrySegmentData
-{
-	char data[0x8];
-};
 
 struct BSSegmentedTriShape
 {

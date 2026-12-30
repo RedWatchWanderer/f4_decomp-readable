@@ -11,6 +11,10 @@
 #include "types/BSTableCurve.h"
 #include "types/NiParticleSystem.h"
 #include "types/NiRTTI.h"
+#include "types/NiParticleInfo.h"
+#include "shared/NiQuaternion.h"
+#include "NiPoint3.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141cfe280
 uint64_t NiPSysModifier_CopyMembers();
@@ -297,22 +301,8 @@ void* BSPSysScaleModifier::BSPSysScaleModifier_dtor()
 
 // @f4 0x141cfe5b0
 namespace ns_BSPSysScaleModifier_Update {
-// src: reasoned layout. One particle of a particle system (32 bytes): its age and life span.
-struct NiParticleInfo {
-    float m_kVelocity_x;
-    float m_kVelocity_y;
-    float m_kVelocity_z;
-    float m_fAge;       // 0C
-    float m_fLifeSpan;  // 10
-    float m_fLastUpdate;
-    float unk18;
-    float unk1C;
-};
 
 // src: reasoned layout. The particle data a modifier updates.
-class NiQuaternion;
-class NiPoint3;
-class NiColorA;
 struct NiPSysData {
     void* unk00;
     void* unk08;

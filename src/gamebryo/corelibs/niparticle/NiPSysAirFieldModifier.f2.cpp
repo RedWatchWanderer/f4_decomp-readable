@@ -793,12 +793,6 @@ struct PackedTransform {
 };
 
 
-class NiPSysModifier {
-  public:
-    unsigned char modifierState[0x20];
-    NiParticleSystem *m_pkTarget;
-    unsigned char modifierFlags[8];
-};
 
 class NiPSysFieldModifier : public NiPSysModifier {
   public:

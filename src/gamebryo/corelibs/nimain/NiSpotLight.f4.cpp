@@ -18,6 +18,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/NiNode.h"
 #include "types/NiCloningProcess.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x141bd45f0
 namespace ns_NiSpotLight_CreateClone {
@@ -51,7 +52,6 @@ public:
     void* Allocate(size_t size, unsigned int alignment, bool aligned);
 };
 
-class NiTimeController;
 
 
 

@@ -21,6 +21,7 @@
 #include "types/BGSEncounterZone.h"
 #include "types/BGSInstanceNamingRules.h"
 #include "types/BGSBaseAlias.h"
+#include "types/BGSMessage.h"
 
 // @f4 0x1413a83f0
 namespace ns_GameScript_latentMem_Keyword_SendStoryEventAndWait {
@@ -415,7 +416,6 @@ class TESEffectShader { public: enum { kTypeID = 0x57 }; };
 class TESLevSpell { public: enum { kTypeID = 0x55 }; };
 class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 class BGSLocation { public: enum { kTypeID = 0x6B }; };
-class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
 class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 
@@ -692,7 +692,6 @@ class TESEffectShader { public: enum { kTypeID = 0x57 }; };
 class TESLevSpell { public: enum { kTypeID = 0x55 }; };
 class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 class BGSLocation { public: enum { kTypeID = 0x6B }; };
-class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
 class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 

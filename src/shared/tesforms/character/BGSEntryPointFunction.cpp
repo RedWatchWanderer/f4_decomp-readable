@@ -2272,10 +2272,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct BGSLocalizedString
-{
-	char data[0x8];
-};
 
 struct BGSEntryPointFunctionDataActivateChoice
 {
@@ -2700,7 +2696,6 @@ uint32_t BGSEntryPointFunctionDataOneValue::GetType()
 }   // namespace ns_BGSEntryPointFunctionDataOneValue_GetType
 
 // @f4 0x1405638b0
-namespace ns_BGSEntryPointFunctionDataSpellItem_GetType {
 // src: RTTI .?AVBGSEntryPointFunctionDataSpellItem@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSEntryPointFunctionDataSpellItem {
@@ -2713,7 +2708,6 @@ uint32_t BGSEntryPointFunctionDataSpellItem::GetType()
 {
     return 5;
 }
-}   // namespace ns_BGSEntryPointFunctionDataSpellItem_GetType
 
 // @f4 0x1405638c0
 // src: RTTI .?AVBGSEntryPointFunctionDataText@@; the functions below are the slots of its vtable that this class implements trivially. Their real names

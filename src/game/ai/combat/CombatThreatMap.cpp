@@ -43,6 +43,8 @@
 #include "shared/Point3.h"
 #include "types/ScrapHeap.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/CombatThreatMap.h"
+#include "types/CombatObjectSaveLoadManager.h"
 
 // @f4 0x1410a6260
 namespace ns_CombatThreatMap_lambda_3917b636_operator_call {
@@ -1367,7 +1369,6 @@ void CombatThreatMap::AddThreat(TESObjectREFR* apRef, float afRadius, float afDa
 // @f4 0x1410a84d0
 namespace ns_CombatThreatMap_AddThreat_Actor {
 class Actor;
-class CombatThreatMap;
 // src: PC_PDB_2019 0x1410a84d0
 
 extern float real_3f800000;
@@ -1677,22 +1678,6 @@ public:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetActorHandle();
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&uiRefCount);
-        if (lRefCount == 0)
-            DeleteSelf();
-        return lRefCount;
-    }
-
-    long uiRefCount;
-};
 
 class CombatObject : public NiRefObject
 {
@@ -2170,9 +2155,7 @@ float CombatThreatMap::FindThreats(
 
 // @f4 0x1410a8db0
 namespace ns_CombatThreatMap_CalculateThreatScore_NiPoint3_CombatThreat {
-class Actor;
 class CombatThreat;
-class CombatThreatMap;
 // A reference-counted engine object: a vtable, then the count at +0x08.
 // src: reasoned name
 struct NiRefObject
@@ -2392,7 +2375,6 @@ void BSTArrayBase_ctor(BSTArrayBase* array) throw();
 void BSTArrayBase_dtor(BSTArrayBase* array) throw();
 void BSScrapArrayAllocator_Deallocate(void* allocator) throw();
 
-class ScrapHeap;
 struct BSScrapArrayAllocator {
     ScrapHeap* pScrapHeap;
     NiPointer<CombatThreat>* pData;
@@ -2661,14 +2643,6 @@ namespace BSCRC32
 }
 
 
-// src: PC_PDB_2019
-class AITimeStamp
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    float fTimeStamp;           // 00
-};
 
 // src: PC_PDB_2019 (NiRefObject part of CombatObject; vtable slots from the code)
 class CombatObject : public NiRefObject
@@ -2680,7 +2654,6 @@ class CombatThreat : public CombatObject
 {
 };
 
-class CombatObjectSaveLoadManager;
 
 // src: symbol map (CombatObjectT<T, Manager, BGSSaveGameBuffer, BGSLoadGameBuffer>)
 template <class T, class Manager, class SaveBuffer, class LoadBuffer>

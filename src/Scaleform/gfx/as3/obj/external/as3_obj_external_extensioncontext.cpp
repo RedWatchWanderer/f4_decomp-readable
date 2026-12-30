@@ -15,6 +15,7 @@
 #include "shared/ResultSlot.h"
 #include "shared/ResultValue.h"
 #include "shared/CheckResult.h"
+#include "shared/ASStringNode.h"
 
 // @f4 0x142400620
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_external_ExtensionContext_MakeClassTraits {
@@ -984,11 +985,6 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ex
 
 // @f4 0x1424015c0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_ctor {
-// A reference-counted engine object; the count sits at +0x18.  src: reasoned name
-struct ASStringNode {
-    char pad00[0x18];
-    int32_t RefCount;  // +0x18
-};
 
 // Holds a pointer to the shared default object.  src: reasoned name
 struct StringManager {

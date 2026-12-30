@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include "types/BGSSaveLoadBaseObjectStats.h"
 
 // @f4 0x140d02e60
 namespace ns_BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor {
@@ -97,7 +98,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
 
 // @f4 0x140d03010
 namespace ns_BSTScatterTableKernel_SetAt_TESForm_BGSSaveLoadBaseObjectStats_NoOpPreviousValueFunctor {
-struct BGSSaveLoadBaseObjectStats { uint64_t a, b, c;  };
 
 struct ScatterEntry {
     uint64_t key;

@@ -48,6 +48,8 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "shared/QueuedFile.h"
 #include "types/BGSSaveGameBuffer.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESFullName.h"
 
 // @f4 0x14126f220
 namespace ns_FavoritesMenu_lambda_3917b636_operator_call {
@@ -656,7 +658,6 @@ int FavoritesManager::SetFavorite(Entry** item)
 
 // @f4 0x14126fc00
 namespace ns_FavoritesManager_CanFavorite {
-class TBO_InstanceData;
 BGSKeyword* PowerArmor_GetBatteryKeyword() throw();    // PowerArmor::GetBatteryKeyword
 
 enum ENUM_FORM_ID
@@ -675,12 +676,6 @@ public:
     char pad1b[0x68 - 0x1b];
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    void* fullName;
-};
 
 
 class IKeywordFormBase
@@ -1306,7 +1301,6 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
 
 // @f4 0x141270670
 namespace ns_FavoritesManager_IsModFavorite {
-class BGSConstructibleObject;
 void BSCRC32_GenerateCRC_uint64(uint32_t& crc, const void* key, uint32_t seed);
 
 struct SetEntry {

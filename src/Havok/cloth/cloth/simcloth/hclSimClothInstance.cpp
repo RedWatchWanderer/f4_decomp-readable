@@ -10,6 +10,7 @@
 #include "shared/RefCounted.h"
 #include "havok_base.h"
 #include "shared/hclCollidable.h"
+#include "types/hclShape.h"
 
 // @f4 0x141dda810
 namespace ns_hclSimClothInstance_createCurrentPositionsPlug {
@@ -393,7 +394,6 @@ struct Settings
     uint8_t IsEnabled() const { return *(reinterpret_cast<const uint8_t*>(this) + 0x1d); }
 };
 
-class hclCollidable;
 struct hclSimClothInstance
 {
     void* vtable;
@@ -629,7 +629,6 @@ extern "C" void hkStringPtr_dtor(void* self);
 extern "C" void* hclCollidable_vftable;
 extern "C" void* hkBaseObject_vftable;
 
-class hclShape;
 struct hclCollidable {
     void* vtable;
     uint8_t unk08[0x80];

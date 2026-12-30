@@ -22,6 +22,9 @@
 #include "shared/HeapAlloc.h"
 #include "shared/hkArr.h"
 #include "shared/HashSlot.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "types/hknpCollisionQueryDispatcherBase.h"
 
 // @f4 0x14165d190
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -1949,7 +1952,6 @@ class hknpTriangleShape;
 class hknpExternMeshShapeData;
 class hknpCollisionQueryDispatcherBase;
 struct hknpShapeKeyMask;
-class hkRefCountedProperties;
 
 // src: PDB 1.10.155
 struct hknpCollisionQueryType
@@ -3409,12 +3411,6 @@ namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpExternMeshShapeIn
 // Havok 2014.1 unit (hknpCompressedMeshShape.obj): /Ox /Ob1 /Oi /Ot /GF /MD /GS- /fp:fast /GR.
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hkcdRay
-{
-    hkVector4 m_origin;
-    hkVector4 m_direction;
-    hkVector4 m_invDirection;
-};
 
 // Private stand-in: only m_earlyOutHitFraction (+0x10) is read here.
 class hknpCollisionQueryCollector
@@ -4248,12 +4244,6 @@ namespace ns_hknpExternMeshShapeInternals_ShapeCastQueryScaled_processChildren {
 // Havok 2014.1 unit (hknpCompressedMeshShape.obj): /Ox /Ob1 /Oi /Ot /GF /MD /GS- /fp:fast /GR.
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hkcdRay
-{
-    hkVector4 m_origin;
-    hkVector4 m_direction;
-    hkVector4 m_invDirection;
-};
 
 // Private stand-in: only m_earlyOutHitFraction (+0x10) is read here.
 class hknpCollisionQueryCollector
@@ -5494,7 +5484,6 @@ extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 class hknpBody;
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -9248,7 +9237,6 @@ extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 class hknpBody;
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -11801,9 +11789,6 @@ template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>
 namespace ns_hknpExternMeshShapeInternals_ShapeCastQueryScaled_processNode {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hkcdRay {
-    hkVector4f m_origin, m_direction, m_invDirection;
-};
 namespace hkcdStaticTree {
     class DefaultTreeStorage6;
     class DynamicStorage6;
@@ -14786,7 +14771,6 @@ struct hknpCollisionQueryType {
 struct hknpCollisionDispatchType {
   enum Enum {};
 };
-class hkRefCountedProperties;
 class hknpShapeKeyMask;
 class hknpCollisionQueryDispatcherBase;
 class hknpTriangleShape;
@@ -17130,18 +17114,6 @@ template struct hkArray<Elem>;
 
 // @f4 0x14168d750
 namespace ns_hkcdDynamicTree_DynamicStorage_dtor_CodecRawUint {
-class hkContainerHeapAllocator
-{
-public:
-    struct Allocator
-    {
-        virtual ~Allocator() {}
-        virtual void* blockAlloc(int numBytes);
-        virtual void blockFree(void* p, int numBytes);
-        virtual void* bufAlloc(int& reqNumBytesInOut);
-        virtual void bufFree(void* p, int numBytes);
-    };
-};
 
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
@@ -17468,12 +17440,6 @@ public:
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void hkInplaceArray_unsigned_int_64_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
@@ -17820,23 +17786,8 @@ void hkcdDynamicTree_Tree_SAHBin_operator_delete_DynamicStorage32(int64_t p)
 namespace ns_hkcdDynamicTree_Tree_SAHTask_operator_delete_DynamicStorage32 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
 class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
@@ -18218,11 +18169,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x14168e3a0
 namespace ns_hkArrayBase_unsigned_int_append {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 struct hkResult
 {
@@ -18231,11 +18177,6 @@ struct hkResult
     hkResultEnum m_enum;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -18740,7 +18681,6 @@ void* hkArrayBase_hkcdDynamicTree_CodecRawUint_reserve(Object* apArg1, Object2* 
 
 // @f4 0x14168e840
 namespace ns_hkArrayBase_reserve_DynamicStorage32_SAHBin {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -19214,13 +19154,6 @@ template class hkArrayBase<MinMaxLevel>;
 namespace ns_hkArray_clearAndDeallocate_CodecRawUint {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x14168ed30)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -19228,22 +19161,6 @@ struct Elem {
     uint64_t f[6];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_CodecRawUint
@@ -20161,7 +20078,6 @@ extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 class hknpBody;
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -20239,7 +20155,6 @@ struct hknpCollisionQueryType
     };
 };
 
-struct hknpBodyIdDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 
 class hknpBody
@@ -20284,7 +20199,6 @@ public:
         hkUint64* userData) const = 0;
 };
 
-class hknpCollisionQueryDispatcherBase;
 
 struct hknpCollisionQueryContext
 {

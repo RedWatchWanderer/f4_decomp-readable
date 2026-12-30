@@ -22,6 +22,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140768c10
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -33,7 +34,6 @@ namespace ns_Pathing_FindPointOnNavMesh {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 class TESWorldSpace;
-class TESObjectCELL;
 
 struct BSTSmartPointerIntrusiveRefCount
 {

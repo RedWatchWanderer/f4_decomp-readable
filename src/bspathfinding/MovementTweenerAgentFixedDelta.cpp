@@ -16,6 +16,7 @@
 #include "BSFixedString.h"
 #include "shared/BSTDerivedCreator.h"
 #include "fields/MovementTweenerAgentFixedDelta.h"
+#include "IMovementState.h"
 
 // @f4 0x1424f7ec0
 namespace ns_IMovementSetCorrectionData_dtor {
@@ -182,7 +183,6 @@ struct NiPoint3
 extern NiPoint3 NiPoint3_ZERO;
 
 // The object reset here. Its first 0x30 bytes are not touched by this function.
-class IMovementState;
 struct MovementTweenerAgentFixedDelta
 {
 	void* unk00;          // 00
@@ -438,7 +438,6 @@ namespace BSPathingStream {
     }
 }
 
-class IMovementState;
 class MovementAgent {
 public:
     virtual ~MovementAgent();

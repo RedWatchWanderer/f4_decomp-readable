@@ -3,6 +3,8 @@
 #include "NiPoint3.h"
 #include "types/NiParticleSystem.h"
 #include "types/NiRTTI.h"
+#include "shared/BSStreamHeader.h"
+#include "types/NiPSysModifier.h"
 
 // @f4 0x141c739c0
 // Particle modifier that scales a particle by age: it grows from birth, then fades out.
@@ -134,14 +136,6 @@ public:
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct BSStreamHeader
-{
-    uint32_t uiVersion;
-    char author[64];
-    char processingScript[64];
-    char exportScript[64];
-    char sourcePath[260];
-};
 
 struct ObjectGroup;
 struct StreamGroups
@@ -195,16 +189,6 @@ struct NiStream
     }
 };
 
-class NiParticleSystem;
-struct NiPSysModifier
-{
-    void* dispatch;
-    uint32_t m_uiRefCount;
-    const char* m_kName;
-    uint32_t m_uiOrder;
-    NiParticleSystem* m_pkTarget;
-    bool m_bActive;
-};
 
 struct NiPSysGrowFadeModifier : NiPSysModifier
 {

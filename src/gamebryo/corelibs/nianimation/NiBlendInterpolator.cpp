@@ -48,42 +48,7 @@ void NiBlendInterpolator_LinkObject(void)
 
 // @f4 0x141c29d20
 namespace ns_NiBlendInterpolator_RegisterStreamables {
-class NiStream;
 
-// src: modding community (Gamebryo NiObject: RegisterStreamables is vtable slot 29)
-class NiInterpolator {
-public:
-    virtual ~NiInterpolator();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual bool RegisterStreamables(NiStream& stream);
-};
 
 // src: modding community (Gamebryo NiBlendInterpolator::InterpArrayItem: 32 bytes, the interpolator first)
 struct InterpArrayItem {
@@ -389,73 +354,6 @@ namespace ns_NiBlendInterpolator_RemoveInterpInfo {
 
 
 
-// src: PDB 1.10.155 (base); the slots of this class and its bases that this function does not call are named by their
-// vtable offsets
-class NiInterpolator : public NiObject
-{
-public:
-    virtual void unknownVirtual010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void IsBoolValueSupported();
-    virtual void IsFloatValueSupported();
-    virtual void IsQuaternionValueSupported();
-    virtual void IsPoint3ValueSupported();
-    virtual void IsColorAValueSupported();
-    virtual void IsTransformValueSupported();
-    virtual void Collapse();
-    virtual void GuaranteeTimeRange();
-    virtual void GetSequenceInterpolator();
-    virtual void ResolveDependencies();
-    virtual void SetUpDependencies();
-    virtual void AlwaysUpdate();
-    virtual void IsNiBoolInterpolator();
-    virtual void GetActiveTimeRangeImpl();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8();
-    virtual void unknown1b0();
-    virtual void unknown1b8();
-    virtual void unknown1c0();
-    virtual void unknown1c8();
-    virtual void unknown1d0();
-    virtual void unknown1d8();
-
-protected:
-    uint8_t unknown010[0x8];
-};
 
 // src: PDB 1.10.155 (member, SetBit and its parameters)
 template <class T, class Owner>
@@ -862,70 +760,6 @@ namespace ns_NiBlendInterpolator_GuaranteeTimeRange {
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
 
 
-// src: PDB 1.10.155 (the destructor and slot 53, GuaranteeTimeRange, members); the slots this function does not call
-// are named by their vtable offsets
-class NiInterpolator
-{
-public:
-    virtual ~NiInterpolator();
-    virtual void unknownVirtual008();
-    virtual void GetRTTI();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void IsBoolValueSupported();
-    virtual void IsFloatValueSupported();
-    virtual void IsQuaternionValueSupported();
-    virtual void IsPoint3ValueSupported();
-    virtual void IsColorAValueSupported();
-    virtual void IsTransformValueSupported();
-    virtual void Collapse();
-    virtual void GuaranteeTimeRange(float fStartTime, float fEndTime);
-
-protected:
-    uint8_t unknown008[0x8];
-    float m_fLastTime;
-};
 
 // src: PDB 1.10.155 (nested struct, members, GuaranteeTimeRange and its parameters)
 class NiBlendInterpolator : public NiInterpolator
@@ -1396,7 +1230,6 @@ public:
 };
 
 // src: RTTI (class key)
-class NiBlendInterpolator;
 
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)

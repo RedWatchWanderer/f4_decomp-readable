@@ -23,6 +23,7 @@
 #include "types/HighProcessData.h"
 #include "types/BGSListForm.h"
 #include "types/CachedValues.h"
+#include "types/BSCloneReserver.h"
 
 // @f4 0x140e6eaf0
 namespace ns_EquippedWeaponData_ctor_Actor {
@@ -54,7 +55,6 @@ class TESAmmo;
 class MuzzleFlash;
 class NiAVObject;
 class QueuedFile;
-class BSCloneReserver;
 
 class BGSAimModel : public TESForm
 {

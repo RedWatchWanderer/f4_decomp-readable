@@ -37,6 +37,9 @@
 #include "types/ControlMap.h"
 #include "shared/TESCondition.h"
 #include "types/ExtraDataList.h"
+#include "types/ScrapHeap.h"
+#include "BSReadWriteLock.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x1412be2b0
 namespace ns_UIUtils_PlayPipboySound {
@@ -2601,7 +2604,6 @@ struct ObjectPointer {
 };
 
 // Allocator that keeps its items in the scrap heap's block.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* heap;
@@ -3180,11 +3182,6 @@ struct ComponentArray
     uint32_t capacity;
 };
 
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 struct BGSInventoryList
 {
@@ -3388,7 +3385,6 @@ void BSTScatterTableBase_KillTable_BSFixedStringCS_char(Container* container, vo
 
 // @f4 0x1412c3d20
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor {
-struct BSFixedStringCS { void* pData; };
 extern "C" void BSFixedStringCS_ctor_2(BSFixedStringCS* dst, const BSFixedStringCS* src);
 
 struct ScatterEntry;

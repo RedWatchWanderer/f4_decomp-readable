@@ -1965,9 +1965,6 @@ struct hkRefPtr {
     }
 };
 
-struct hkMemoryAllocator {
-    void* vtbl;
-};
 
 extern "C" void hkArrayUtil_reserve(hkResult* outRes, hkMemoryAllocator& alloc, void* arr, int32_t numElem, int32_t sizeElem);
 

@@ -12,6 +12,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hkClass.h"
 #include "havok_base.h"
+#include "types/hkClassNameRegistry.h"
 
 // @f4 0x1417d8860
 #pragma push_macro("HK_FORCE_INLINE")
@@ -456,8 +457,6 @@ public:
     HK_FORCE_INLINE Iterator getNext(Iterator it) const { return m_map.getNext(it); }
     HK_FORCE_INLINE hkBool isValid(Iterator it) const { return m_map.isValid(it); }
     hkCachedHashMap<hkStringMapOperations, Allocator> m_map;
-};
-class hkClassNameRegistry : public hkReferencedObject {
 };
 class hkVtableClassRegistry : public hkReferencedObject {
 };

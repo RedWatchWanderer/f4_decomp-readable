@@ -86,13 +86,6 @@ void* hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_ctor(void* apArg1)
 namespace ns_hkArray_hkDataObject_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417e8a70)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -871,13 +864,6 @@ void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clear(int64_t *self)
 namespace ns_hkArray_hkDataObject_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417ea1d0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -1181,12 +1167,6 @@ Dummy* hkMapBase::findKey(hkDataObject_Handle key) const
 
 // @f4 0x1417ea530
 namespace ns_hkMap_findOrInsertKey_Writer {
-// The key a map stores: 16 bytes, always taken by value.
-class hkDataObject_Handle
-{
-public:
-    unsigned char Data[16];
-};
 
 // The shared object the map inserts through (the shared symbols do not name it).
 class MapGlobal
@@ -2040,12 +2020,6 @@ void Writer::MemberWriteFlags::toBytes(unsigned char* out)
 
 // @f4 0x1417ec080
 namespace ns_hkMap_tryInsert_Writer {
-// The key a map stores: 16 bytes, always taken by value.
-class hkDataObject_Handle
-{
-public:
-    unsigned char Data[16];
-};
 
 // The shared object the map operations go through (the shared symbols do not name it).
 class MapGlobal

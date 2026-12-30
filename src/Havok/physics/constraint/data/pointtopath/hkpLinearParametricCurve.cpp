@@ -55,7 +55,6 @@ hkpLinearParametricCurve::hkpLinearParametricCurve() throw()
 
 // @f4 0x141f745f0
 namespace ns_hkpLinearParametricCurve_getPoint {
-class hkpParametricCurve : public hkReferencedObject {};
 
 class hkpLinearParametricCurve : public hkpParametricCurve
 {
@@ -192,11 +191,6 @@ namespace hkMath
     __forceinline int hkFloatToInt(const float& r) { return _mm_cvtt_ss2si(_mm_load_ss(&r)); }
 }
 
-class hkpParametricCurve : public hkReferencedObject
-{
-public:
-    virtual float getLengthFromStart(float t) const = 0;
-};
 
 class hkpLinearParametricCurve : public hkpParametricCurve
 {
@@ -243,17 +237,6 @@ extern float real_3f7ae148;
 extern const __declspec(align(16)) int hkMath_hkSse_floatThree[4];
 extern const __declspec(align(16)) int hkMath_hkSse_floatHalf[4];
 
-class hkpParametricCurve : public hkReferencedObject
-{
-public:
-	virtual void getPoint(float t, hkVector4f& pointOnCurve) const;
-	virtual float getNearestPoint(float t, const hkVector4f& nearPoint, hkVector4f& pointOnPath) const;
-	virtual void getTangent(float t, hkVector4f& tangent) const;
-	virtual float getStart() const;
-	virtual float getEnd() const;
-	virtual float getLengthFromStart(float t) const;
-	virtual void getBinormal(float t, hkVector4f& up) const = 0;
-};
 
 class hkpLinearParametricCurve : public hkpParametricCurve
 {

@@ -7,6 +7,7 @@
 #include "NiAVObject.h"
 #include "types/BGSScene.h"
 #include "types/BGSKeyword.h"
+#include "types/BGSSoundDescriptorForm.h"
 extern const char str_sound[];
 #include "Setting.h"
 extern SettingT<GameSettingCollection> fSubtitleSpeechDelay;
@@ -16,7 +17,6 @@ extern SettingT<GameSettingCollection> fSubtitleSpeechDelay;
 class Actor;
 class BGSSoundCategory;
 class BGSDefaultObjectManager;
-class BGSSoundDescriptorForm;
 class BGSSoundOutput;
 class BSFixedStringCS;
 class BSSoundHandle;
@@ -75,7 +75,6 @@ extern void SubtitleManager_ShowSubtitle(SubtitleManager *self, class TESObjectR
                           class TESTopicInfo *apTopicInfo,
                           bool aSpokenToPlayer);
 class BSFixedStringCS : public BSFixedString {};
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 class BGSSoundOutput : public TESForm, public BSISoundOutputModel {
 public:
   void *pAttenuation, *pSpeakerOutputArrays, *pEffectChain;

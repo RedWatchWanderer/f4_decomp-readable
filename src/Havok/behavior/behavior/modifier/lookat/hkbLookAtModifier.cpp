@@ -14,6 +14,7 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "havok_base.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkbNodeInfo.h"
 
 // @f4 0x141eec710
 #pragma push_macro("HK_FORCE_INLINE")
@@ -449,7 +450,6 @@ public:
     bool m_areBindingsFinalized;       // 0x28
 };
 
-class hkbNodeInfo;
 class hkbNode : public hkbBindable
 {
 public:

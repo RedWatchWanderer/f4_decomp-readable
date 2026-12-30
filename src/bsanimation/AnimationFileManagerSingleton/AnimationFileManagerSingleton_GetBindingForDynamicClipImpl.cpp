@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include "shared/BSAnimationDBData.h"
 #include "types/hkLoader.h"
+#include "types/hkResource.h"
 
 class hkaAnimationBinding : public hkReferencedObject
 {
@@ -61,7 +62,6 @@ class hkbCharacter : public hkReferencedObject
 
 
 class hkRootLevelContainer;
-class hkResource;
 
 struct EventIdMap
 {

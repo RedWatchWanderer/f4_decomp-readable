@@ -6851,12 +6851,6 @@ void hkArrayBase_clearAndDeallocate_DefaultTree48Storage(ValueBuffer* buffer, hk
 
 // @f4 0x141f3b250
 namespace ns_hkArrayBase_expandOne_DefaultTree48Storage {
-// src: PC_PDB_2019 0x141f3b250
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
 
 class hkArrayUtil
 {

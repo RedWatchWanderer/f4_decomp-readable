@@ -35,6 +35,7 @@
 #include "types/NiNode.h"
 #include "types/NiTimeController.h"
 #include "types/ScrapHeap.h"
+#include "shared/Vector3.h"
 
 // @f4 0x1427acf10
 namespace ns_BSPrecomputedVisibility_InitSDM {
@@ -1742,43 +1743,6 @@ int BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowC
 
 // @f4 0x1427b1730
 namespace ns_BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTArray {
-struct NiAVObject
-{
-    void*    vtable;
-    uint64_t unk008;
-    uint64_t m_kName;
-    uint64_t m_spControllers;
-    uint64_t pExtra;
-    uint64_t m_pkParent;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
-    uint64_t unk0B0;
-    uint64_t unk0B8;
-    uint64_t unk0C0;
-    uint64_t unk0C8;
-    uint64_t unk0D0;
-    uint64_t unk0D8;
-    uint64_t unk0E0;
-    uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t m_spCollisionObject;
-    uint64_t m_uFlags;
-};
 
 bool GatherVisible3D_Recursive_OcclusionBuffer_BSTArray(void* a_arg, NiAVObject* a_obj, void* a_data, bool a_update, void* a_extra1, void* a_extra2);
 void BSPreCulledObjects_TrackVisibility_NiAVObject(NiAVObject* a_obj);
@@ -1802,43 +1766,6 @@ bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTAr
 
 // @f4 0x1427b17e0
 namespace ns_BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTObjectArena {
-struct NiAVObject
-{
-    void*    vtable;
-    uint64_t unk008;
-    uint64_t m_kName;
-    uint64_t m_spControllers;
-    uint64_t pExtra;
-    uint64_t m_pkParent;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
-    uint64_t unk0B0;
-    uint64_t unk0B8;
-    uint64_t unk0C0;
-    uint64_t unk0C8;
-    uint64_t unk0D0;
-    uint64_t unk0D8;
-    uint64_t unk0E0;
-    uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t m_spCollisionObject;
-    uint64_t m_uFlags;
-};
 
 bool GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(void* a_arg, NiAVObject* a_obj, void* a_data, bool a_update, void* a_extra1, void* a_extra2);
 void BSPreCulledObjects_TrackVisibility_NiAVObject(NiAVObject* a_obj);
@@ -1862,11 +1789,6 @@ bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTOb
 
 // @f4 0x1427b1890
 namespace ns_BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTArray {
-// BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTArray
-struct NiAVObject {
-    char pad[0x108];
-    uint64_t m_uFlags;
-};
 
 bool GatherVisible3D_Recursive_ShadowCullerExt_BSTArray(void* a, NiAVObject* self, void* c, bool flag, void* d, void* e);
 void BSPreCulledObjects_TrackVisibility_NiAVObject(NiAVObject* self);
@@ -1889,43 +1811,6 @@ bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTAr
 
 // @f4 0x1427b1940
 namespace ns_BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTObjectArena {
-struct NiAVObject
-{
-    void*    vtable;
-    uint64_t unk008;
-    uint64_t m_kName;
-    uint64_t m_spControllers;
-    uint64_t pExtra;
-    uint64_t m_pkParent;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
-    uint64_t unk0B0;
-    uint64_t unk0B8;
-    uint64_t unk0C0;
-    uint64_t unk0C8;
-    uint64_t unk0D0;
-    uint64_t unk0D8;
-    uint64_t unk0E0;
-    uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t m_spCollisionObject;
-    uint64_t m_uFlags;
-};
 
 bool GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(void* a_arg, NiAVObject* a_obj, void* a_data, bool a_update, void* a_extra1, void* a_extra2);
 void BSPreCulledObjects_TrackVisibility_NiAVObject(NiAVObject* a_obj);
@@ -3992,13 +3877,6 @@ unsigned int BSTArray_Add_MultiCellVisibilityData(Object* apThis, PendingDynamic
 
 // @f4 0x1427b4d10
 namespace ns_BSTArray_Umbra_Vector3_BSScrapArrayAllocator_Add {
-// Umbra::Vector3
-struct Vector3 {
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
-};
-class ScrapHeap;
 
 // BSTArray<Umbra::Vector3, BSScrapArrayAllocator>
 struct Umbra_Vector3ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
@@ -4020,12 +3898,6 @@ uint32_t Umbra_Vector3ArrayScrap::Add(const Vector3& item)
 
 // @f4 0x1427b4d90
 namespace ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_Add {
-// Umbra::Vector3
-struct Vector3 {
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
-};
 
 // BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>
 struct Umbra_Vector3Array : BSTArrayHeapAllocator, BSTArrayBase {

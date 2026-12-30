@@ -564,9 +564,6 @@ void hk1AxisSweep_arrayAppendPair_0(int64_t aabb0,int64_t aabb1,int64_t *pairsOu
 
 // @f4 0x1419854c0
 namespace ns_hk1AxisSweep_arrayScanList_1 {
-struct hkKeyPair {
-  hkUint32 m_keyA, m_keyB;
-};
 class hk1AxisSweep {
 public:
   struct AabbInt : hkAabbUint32 {
@@ -628,11 +625,6 @@ struct AabbInt
     uint32_t pad;
 };
 
-struct hkKeyPair
-{
-    uint32_t m_keyA;
-    uint32_t m_keyB;
-};
 
 struct PadSpuInt
 {
@@ -836,10 +828,6 @@ public:
 	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 
-struct hkKeyPair
-{
-	char m_pad[8];
-};
 
 template <typename T>
 class hkArrayBase

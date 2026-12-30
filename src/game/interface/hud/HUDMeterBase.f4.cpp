@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 // @f4 0x140a4e550
 namespace ns_HUDMeterBase_SetLabel {
@@ -214,7 +215,6 @@ public:
     uint8_t pad40[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 enum BSEventNotifyControl {
     kContinue = 0,
 };

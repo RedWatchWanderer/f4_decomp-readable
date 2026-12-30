@@ -41,6 +41,11 @@
 #include "types/MovementMessageActivateDoor.h"
 #include "types/TESPackage.h"
 #include "types/BGSRefAlias.h"
+#include "types/ActorKnowledge.h"
+#include "shared/RefPtr.h"
+#include "types/MovementMessageActorCollision.h"
+#include "types/CombatAnimationEvent.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140dde260
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4f954974 {
@@ -4522,7 +4527,6 @@ extern "C" CombatAnimationEvent* CombatAnimationEvent_ctor_Actor(CombatAnimation
 // @f4 0x140de1d70
 namespace ns_CombatAnimationEvent_ctor_Actor_2 {
 // A counted pointer to a shared object; it is declared and defined in the unit.
-struct RefPtr;
 
 // The shape of the counted pointer's assignment routine.
 typedef void RefAssignFn(RefPtr* self, const RefPtr* rhs);
@@ -4679,7 +4683,6 @@ namespace BSContainer { enum ForEachResult { Continue,Stop }; }
 class MovementMessageWarpToLocation;
 class MovementMessageBlocked;
 class MovementMessagePlayIdle;
-class MovementMessageActorCollision;
 class MovementMessageNewPath;
 class MovementMessagePathComplete;
 class MovementMessagePathFailed;
@@ -7060,19 +7063,7 @@ void ActorUtils_ArmorRatingVisitor_dtor(ArmorRatingVisitor* self)
 
 // @f4 0x140de49a0
 namespace ns_CombatAnimationEvent_dtor {
-// Reference slot released by the shared ref-counted release routine.
-struct BSFixedString
-{
-    void* pData;   // +0x00
-};
 
-// Object holding two released slots at +0x08 and +0x10.
-struct CombatAnimationEvent
-{
-    void*   rActor;    // +0x00
-    BSFixedString Event;    // +0x08
-    BSFixedString Payload;   // +0x10
-};
 
 void BSFixedString_dtor(BSFixedString* slot);
 
@@ -7954,11 +7945,6 @@ namespace ns_CalculateFactionFightReactionFunctor_operator_call {
 struct Context;
 struct Arg;
 
-// src: reasoned name
-struct ActorKnowledge {
-    char unknown000[0x18];
-    uint32_t eFactionFightReaction;
-};
 
 void ActorKnowledge_CalculateFightReaction(ActorKnowledge* object);
 
@@ -13755,7 +13741,6 @@ void Array::BSTArray_EquippedWeapon_BSScrapArrayAllocator_DestructItems(uint32_t
 }   // namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x140dea870
-namespace ns_NiQuaternion_FromAngleAxisZ {
 struct NiQuaternion;
 
 struct NiQuaternion
@@ -13781,7 +13766,6 @@ void NiQuaternion::FromAngleAxisZ(float amount)
     m_fY = 0.0f;
     m_fW = scale;
 }
-}   // namespace ns_NiQuaternion_FromAngleAxisZ
 
 // @f4 0x140dea8d0
 namespace ns_Actor_GetAcrobatics {
@@ -13976,8 +13960,6 @@ uint8_t ActorPackage_GetAlwaysSneak(const void* object)
 }   // namespace ns_ActorPackage_GetAlwaysSneak
 
 // @f4 0x140dea930
-namespace ns_DialogueResponse_GetAnimArchTypeKeyword {
-class BGSKeyword;
 struct DialogueResponse {
     uint64_t cText;
     BGSKeyword* pAnimFaceArchType;
@@ -13987,7 +13969,6 @@ struct DialogueResponse {
 BGSKeyword* DialogueResponse::GetAnimArchTypeKeyword() {
     return pAnimFaceArchType;
 }
-}   // namespace ns_DialogueResponse_GetAnimArchTypeKeyword
 
 // @f4 0x140dea940
 struct UnknownRecord

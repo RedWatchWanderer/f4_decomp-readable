@@ -41,6 +41,7 @@
 #include "types/VATS.h"
 #include "types/BGSProjectileData.h"
 #include "types/EquippedItem.h"
+#include "types/BGSWorldLocation.h"
 
 // @f4 0x1410ae1c0
 namespace ns_CombatUtilities_GetFacingTarget {
@@ -407,12 +408,6 @@ public:
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance {
 };
 
-class BGSWorldLocation {
-public:
-  float GetDistanceSquared(const BGSWorldLocation &arWorldLocation) const;
-  NiPoint3 Point;
-  TESForm *pSpace;
-};
 
 // Both member calls return a class through caller storage in the second argument.
 extern BGSWorldLocation *TESObjectREFR_GetWorldLocation(const TESObjectREFR *self, BGSWorldLocation *result);

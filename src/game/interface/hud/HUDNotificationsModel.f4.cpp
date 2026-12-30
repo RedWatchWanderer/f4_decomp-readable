@@ -27,6 +27,7 @@
 #include "types/ExperienceMeterDisplayData.h"
 #include "types/CountdownTimer.h"
 #include "types/HUDTutorialTextEvent.h"
+#include "types/HUDNotificationDisplayEvent.h"
 
 // @f4 0x140a65800
 namespace ns_HUDNotificationsModel_ProcessEvent_HUDNotificationEvent {
@@ -199,7 +200,6 @@ struct HUDNotificationDisplayData
     BSFixedStringCS sText;    // +08
 };
 
-class HUDNotificationDisplayEvent;
 
 template <class Event>
 class BSTValueEventSource;
@@ -2364,7 +2364,6 @@ struct BSTOptional {
 };
 
 // src: modding community (Buffout 4 PDB)
-class HUDNotificationDisplayEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -2492,7 +2491,6 @@ struct BSTOptional {
 };
 
 // src: modding community (Buffout 4 PDB)
-class HUDNotificationDisplayEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -2701,7 +2699,6 @@ struct BSTOptional {
 };
 
 // src: modding community (Buffout 4 PDB)
-class HUDNotificationDisplayEvent;
 template <class Event>
 struct BSTValueRequestEvent;
 
@@ -3296,7 +3293,6 @@ struct BSTOptional {
 };
 
 // src: modding community (Buffout 4 PDB)
-class HUDNotificationDisplayEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>

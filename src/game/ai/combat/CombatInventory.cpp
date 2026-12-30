@@ -2342,7 +2342,6 @@ __forceinline void ArrayQuickSort(BSTArray<T, Allocator>& arArray, const F& arCo
 
 
 // src: PC_PDB_2019 CombatInventoryItem (the scoring slot is pure in the base; its name is reasoned)
-class TESForm;
 class CombatInventoryItem : public NiRefObject
 {
 public:
@@ -10526,7 +10525,6 @@ float CombatEquippedItem::QEquipTime()
 }   // namespace ns_CombatEquippedItem_QEquipTime
 
 // @f4 0x14104c3d0
-namespace ns_CombatEquipment_QEquipmentMaxRange {
 struct CombatEquipment {
     long long unk00;
     long long unk08;
@@ -10543,7 +10541,6 @@ float CombatEquipment::QEquipmentMaxRange()
 {
     return fEquipmentMaxRange;
 }
-}   // namespace ns_CombatEquipment_QEquipmentMaxRange
 
 // @f4 0x14104c3e0
 namespace ns_CombatEquipment_QEquipmentOptimalRange {

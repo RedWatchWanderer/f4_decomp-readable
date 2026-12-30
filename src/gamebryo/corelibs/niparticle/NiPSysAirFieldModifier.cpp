@@ -9,6 +9,7 @@
 #include <new>
 #include "fields/NiPSysAirFieldModifier.h"
 #include "types/NiRTTI.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141c68230
 namespace ns_NiPSysAirFieldModifier_CreateClone {
@@ -18,14 +19,7 @@ namespace ns_NiPSysAirFieldModifier_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-};
 
-struct NiCloningProcess;
 
 struct NiPSysAirFieldModifier
 {
@@ -70,13 +64,8 @@ NiObject* NiPSysAirFieldModifier_CreateClone(NiPSysAirFieldModifier* self, NiClo
 }   // namespace ns_NiPSysAirFieldModifier_CreateClone
 
 // @f4 0x141c68300
-namespace ns_NiPSysAirFieldModifier_CopyMembers {
 struct NiPSysAirFieldModifier;
 
-struct NiPoint3
-{
-	char data[0x8];
-};
 
 struct NiPSysAirFieldModifier
 {
@@ -93,7 +82,6 @@ void NiPSysAirFieldModifier::CopyMembers(unsigned __int64 auiArg1)
 	NiPSysFieldModifier_CopyMembers();
 	NiPSysAirFieldModifier_SetDirection(auiArg1, &m_kDirection);
 }
-}   // namespace ns_NiPSysAirFieldModifier_CopyMembers
 
 // @f4 0x141c68340
 namespace ns_NiPSysAirFieldModifier_LoadBinary {

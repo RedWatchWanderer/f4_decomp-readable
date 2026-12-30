@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "fields/HUDScreenModel.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a02f50
 extern "C" void* HUDScreenModel_vftable;
@@ -53,7 +54,6 @@ void HUDScreenModel_dtor(void* self)
 // @f4 0x140a03020
 namespace ns_HUDScreenModel_ProcessEvent {
 struct Renderer;
-struct BSFixedString;
 
 extern BSFixedString* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
@@ -67,8 +67,6 @@ struct Renderer {
     bool bEnabled;
 };
 
-struct BSFixedString {
-};
 
 struct HUDScreenModel {
     uint8_t padding[0x10];

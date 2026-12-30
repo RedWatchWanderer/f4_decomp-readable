@@ -10,6 +10,8 @@
 #include "shared/FormFactoryBase.h"
 #include "shared/TESMagicTargetForm.h"
 #include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSForcedLocRefType.h"
 
 // @f4 0x140558460
 namespace ns_TESShout_ctor {
@@ -57,14 +59,6 @@ public:
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 class DestructibleObjectData;
-// A form with keywords.  src: PC_PDB_2019 (class name)
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSKeywordForm();
-    virtual ~BGSKeywordForm();
-    uint8_t pad10[0x10];
-};
 // A form's property sheet.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BGSPropertySheet : public BaseFormComponent {
 public:
@@ -74,13 +68,6 @@ public:
 };
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
 class BGSLocationRefType;
-class BGSForcedLocRefType : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSForcedLocRefType();
-    virtual ~BGSForcedLocRefType();
-    BGSLocationRefType* forcedType;
-};
 // A form's terminal.  src: PC_PDB_2019 (class name)
 class BGSTerminal;
 class BGSNativeTerminalForm : public BaseFormComponent {

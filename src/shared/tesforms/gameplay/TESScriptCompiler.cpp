@@ -47,6 +47,7 @@
 #include "types/BGSLocationRefType.h"
 #include "SCRIPT_PARAMETER.h"
 #include "types/SCRIPT_FUNCTION.h"
+#include "types/ScriptCompiler.h"
 
 // @f4 0x1404e7250
 namespace ns_TESScriptCompiler_lambda_3917b636_operator_call {
@@ -553,17 +554,6 @@ done:
 
 // @f4 0x1404e7d80
 namespace ns_ScriptCompiler_CompileFullScript {
-class ScriptCompiler;
-struct Script {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* m_text;
-};
 
 struct Context {
     void* object;
@@ -2216,11 +2206,6 @@ RecordDescriptor* ScriptCompiler_GetFunctionDef(int32_t recordId)
 
 // @f4 0x1404eb860
 namespace ns_ScriptCompiler_Compile {
-struct SCRIPT_LINE {
-    int32_t uiLineNumber;
-    char pad_04[0x40c];
-    int32_t sExpression;
-};
 
 struct ListNode {
     SCRIPT_LINE* item;

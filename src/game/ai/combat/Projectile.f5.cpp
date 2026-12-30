@@ -61,6 +61,9 @@
 #include "types/TaskQueueInterface.h"
 #include "types/BGSStoryEventManager.h"
 #include "types/MagicCaster.h"
+#include "types/TESObjectCELL.h"
+#include "types/NiNode.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x140fcada0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -500,8 +503,6 @@ inline void operator delete(void* apPtr)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and template argument names of the stand-in types,
 // and the layouts of the stand-in types whose members are named; untouched ranges are gaps named by their offset)
 class BSAnimationGraphManager;
-class MagicCaster;
-class MagicTarget;
 class NiAVObject;
 class NiNode;
 class NiRTTI;
@@ -1453,9 +1454,6 @@ float Projectile::GetDistanceDamageMult(TESObjectREFR *apTarget) const {
 // @f4 0x140fce690
 namespace ns_Projectile_GetDesiredTargetWorldLoc {
 class TESFileArray;
-class TESObjectCELL;
-class NiNode;
-class bhkNPCollisionObject;
 class NiLight;
 
 

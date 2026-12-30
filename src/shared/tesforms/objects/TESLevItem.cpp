@@ -22,6 +22,7 @@
 #include "shared/TableEntry.h"
 #include "shared/FixedString.h"
 #include "shared/RefPtr.h"
+#include "shared/BGSLocalizedString.h"
 
 // @f4 0x14031c630
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -726,10 +727,6 @@ extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
 void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
-struct BGSLocalizedString
-{
-    void* StringData;
-};
 
 void BSFixedStringCS_dtor(BGSLocalizedString* a_key);
 

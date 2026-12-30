@@ -20,6 +20,11 @@
 #include "NiMatrix3.h"
 #include "fields/NiCamera.h"
 #include "types/NiCamera.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiNode.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141babc40
 namespace ns_NiCamera_CopyMembers {
@@ -560,9 +565,6 @@ public:
     unsigned int FadeNodeDepth;
 };
 
-class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 class NiAVObject {
 public:
     virtual ~NiAVObject();
@@ -687,14 +689,6 @@ bool NiCamera::FitNearAndFarToBound(const NiBound& kBound)
 }   // namespace ns_NiCamera_FitNearAndFarToBound
 
 // @f4 0x141bacba0
-namespace ns_NiCamera_WindowPointToRay {
-class NiCamera;
-class NiPoint3;
-class NiCamera {
-public:
-    bool WindowPointToRay(long lWx, long lWy, NiPoint3 & kOrigin, NiPoint3 & kDir, float afWindowWidth, float afWindowHeight) const;
-    void ViewPointToRay(float, float, NiPoint3 &, NiPoint3 &) const;
-};
 
 // src: PC_PDB_2019 0x141bacba0
 bool NiCamera::WindowPointToRay(long lWx, long lWy, NiPoint3 & kOrigin, NiPoint3 & kDir, float afWindowWidth, float afWindowHeight) const
@@ -714,7 +708,6 @@ bool NiCamera::WindowPointToRay(long lWx, long lWy, NiPoint3 & kOrigin, NiPoint3
     }
     return false;
 }
-}   // namespace ns_NiCamera_WindowPointToRay
 
 // @f4 0x141bacca0
 namespace ns_NiCamera_ViewPointToRay {
@@ -768,10 +761,6 @@ public:
 
 
 
-class NiTimeController;
-class NiExtraDataContainer;
-class NiNode;
-class NiCollisionObject;
 class NiAVObject {
 public:
 	void* vtable;
@@ -1403,21 +1392,14 @@ void* DeleteNiCamera(void* object, uint32_t flags) {
 }
 
 // @f4 0x141bae1f0
-namespace ns_NiCamera_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiCamera_ms_RTTI;
 
-class NiCamera {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* NiCamera::GetRTTI() const
 {
     return &NiCamera_ms_RTTI;
 }
-}   // namespace ns_NiCamera_GetRTTI
 
 // @f4 0x142aef040
 namespace ns_init_NiCamera_ms_RTTI {

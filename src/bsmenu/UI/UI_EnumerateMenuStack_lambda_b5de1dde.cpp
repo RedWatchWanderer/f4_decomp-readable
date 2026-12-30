@@ -7,6 +7,7 @@
 #include "types/MenuOpenCloseEvent.h"
 #include "types/MenuModeCounterChangedEvent.h"
 #include "types/TutorialEvent.h"
+#include "types/MenuModeChangeEvent.h"
 
 namespace Scaleform {
 class RefCountVImpl {
@@ -56,7 +57,6 @@ public:
     bool bInitialized;
 };
 
-struct MenuModeChangeEvent;
 
 extern BSReadWriteLock MenuStackRWLock;
 void BSReadWriteLock_LockForRead(BSReadWriteLock*);

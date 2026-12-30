@@ -23,6 +23,7 @@
 #include "ENUM_FORM_ID.h"
 #include "shared/Less.h"
 #include "types/BGSLightingTemplate.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x14065c0c0
 namespace ns_AiFormulas_GetDetectionDistance {
@@ -299,7 +300,6 @@ int AiFormulas::GetSoundLevelValue(SOUND_LEVEL aeSoundLevel, float afSoundLevelM
 
 // @f4 0x14065cd20
 namespace ns_AiFormulas_GetSpeechChallangeXP {
-class TESObjectREFR;
 extern float fAVDCharismaXPEasy_uValue_str;
 extern float fAVDCharismaXPMedium_uValue_str;
 extern float fAVDCharismaXPHard_uValue_str;
@@ -448,7 +448,6 @@ float AiFormulas_GetFollowRadiusWalk(float scalar)
 
 // @f4 0x14065d360
 namespace ns_AiFormulas_ComputePickpocketSuccess {
-class Actor;
 extern float fPickPocketActorSkillBase_uValue_str;
 extern float fPickPocketActorSkillMult_uValue_str;
 extern float fPickPocketTargetSkillBase_uValue_str;

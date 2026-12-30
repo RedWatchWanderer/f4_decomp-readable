@@ -17,6 +17,12 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "BSPathingLocation.h"
 #include "types/BSPathingRequest.h"
+#include "types/CombatController.h"
+#include "types/CombatObjectBase.h"
+#include "shared/CombatEventT.h"
+#include "shared/CombatPathController.h"
+#include "types/CombatPathingRequest.h"
+#include "shared/CombatAimControllerBase.h"
 
 // @f4 0x1408ab9a0
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -254,7 +260,6 @@ public:
 
 
 
-class CombatController;
 
 // src: PDB 1.10.155 (bases, member, GetHeading in its virtual slot, GetDesiredAimHeading)
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
@@ -508,12 +513,6 @@ public:
     unsigned int Add(TTupleFirst aP0, TTupleSecond aP1);
 };
 
-// src: PDB 1.10.155 (base, the object type and the save and load slots)
-class CombatObjectBase : public NiRefObject
-{
-public:
-    virtual unsigned int GetObjectType() const = 0;
-};
 
 
 // src: PDB 1.10.155 (base, the save and load slots)
@@ -524,16 +523,7 @@ public:
     virtual void LoadGame(BGSLoadGameBuffer* apBuffer) = 0;
 };
 
-// src: PDB 1.10.155 (event base, its static event id)
-template <class T>
-class CombatEventT
-{
-public:
-    static unsigned int uiEventID;
-};
 
-class CombatPathController;
-class CombatPathingRequest;
 
 // src: PDB 1.10.155 (base, members, the enumerations, the path virtual functions in slots 5 to 22, QState and SetState)
 class CombatPath : public CombatObject
@@ -610,10 +600,6 @@ public:
     uint8_t unknown0ba[0x6];
 };
 
-// src: PDB 1.10.155 (base, members, the enumeration, the constructor)
-class CombatAimControllerBase : public CombatObject
-{
-};
 // src: PDB 1.10.155 (the aim controller: its priority enumeration and members)
 class CombatAimController : public CombatAimControllerBase
 {

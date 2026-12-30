@@ -13,6 +13,9 @@
 #include "BSScrapArray.h"
 #include "shared/BSAudio.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "types/BSGameSound.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x141af1160
 namespace ns_BSXAudio2Audio_GetGameSound {
@@ -50,11 +53,6 @@ struct ID : public FileID {
 
 } // namespace BSResource
 
-class BSGameSound {
-public:
-    virtual ~BSGameSound();
-    uint8_t Pad08[192];
-};
 
 class BSXAudio2GameSound : public BSGameSound {
 public:
@@ -520,7 +518,6 @@ struct BSTScatterTableDefaultHashPolicy<BSFixedString>
         return hash;
     }
 };
-template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int Growth>
 struct BSTScatterTableTraits
@@ -570,12 +567,6 @@ public:
     typedef BSTScatterTableBase<Traits> Table;
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 template <class Key, class Creator, unsigned int Capacity, template <class> class Singleton = BSTSingletonImplicit>
 class BSTFactoryManager : public Singleton<BSTFactoryManager<Key, Creator, Capacity, Singleton>>

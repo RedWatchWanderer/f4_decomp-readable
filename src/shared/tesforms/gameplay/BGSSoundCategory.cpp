@@ -434,13 +434,6 @@ void BGSSoundCategory::InitializeData()
 // @f4 0x1404bd520
 namespace ns_BGSSoundCategory_Matches {
 
-class TESFullName
-{
-public:
-	virtual ~TESFullName();
-
-	unsigned char pad08[0x10 - 8];
-};
 
 class BSISoundCategory
 {
@@ -594,10 +587,6 @@ void BGSSoundCategory::SetCategoryFrequency(float value)
 // @f4 0x1404bd670
 namespace ns_BGSSoundCategory_GetCategoryAttenuation {
 
-struct TESFullName {
-	virtual ~TESFullName();
-	const char* name;
-};
 
 struct BSISoundCategoryUtils {
 	enum FadeType { kFadeIn, kFadeOut };
@@ -745,11 +734,6 @@ bool BGSSoundCategory_CategoryPaused(ChainOwner* self)
 
 // @f4 0x1404bd7b0
 namespace ns_BGSSoundCategory_CategoryMute {
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString fullName;
-};
 class BSISoundCategory {
 public:
     virtual bool CategoryMute() const = 0;
@@ -785,11 +769,6 @@ bool BGSSoundCategory::CategoryMute() const
 // @f4 0x1404bd7f0
 namespace ns_BGSSoundCategory_SetCategoryPaused {
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    char nameData[8];
-};
 
 class BSISoundCategory {
 public:

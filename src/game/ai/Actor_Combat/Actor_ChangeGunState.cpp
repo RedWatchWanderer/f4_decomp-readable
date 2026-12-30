@@ -19,6 +19,7 @@
 #include "types/BSAnimationGraphChannel.h"
 #include "types/BSAnimationGraphManager.h"
 #include "types/BShkbAnimationGraph.h"
+#include "types/LOADED_REF_DATA.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -26,7 +27,6 @@ namespace ActorValueEvents {
 class BGSInventoryList;
 struct BSActiveGraphIfInactiveEvent;
 class ExtraDataList;
-struct LOADED_REF_DATA;
 class TESObjectCELL;
 namespace BGSInventoryListEvent {
     struct Event;

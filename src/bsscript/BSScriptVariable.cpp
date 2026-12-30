@@ -2076,10 +2076,6 @@ void Tree::BSTBTreePolicy_dtor_uint64_BSTScrapSet() {
 
 // @f4 0x1426f21c0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_312354d4_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -2101,10 +2097,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_312354d4_dtor()
 
 // @f4 0x1426f21e0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_37f85511_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -2126,10 +2118,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_37f85511_dtor()
 
 // @f4 0x1426f2200
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -2151,10 +2139,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_dtor()
 
 // @f4 0x1426f2220
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_659ba9f0_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -2176,10 +2160,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_659ba9f0_dtor()
 
 // @f4 0x1426f2240
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -2201,10 +2181,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_dtor()
 
 // @f4 0x1426f2260
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];

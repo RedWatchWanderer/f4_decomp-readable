@@ -22,6 +22,9 @@
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/BSMultiIndexTriShape.h"
+#include "types/BSTriShape.h"
+#include "types/NiAlphaProperty.h"
+#include "types/NiSwitchNode.h"
 
 // @f4 0x1427d04c0
 namespace ns_BSFadeNode_ctor {
@@ -124,7 +127,6 @@ class NiCollisionObject;
 class NiAVObjectPalette;
 class NiSwitchNode;
 class NiTriStrips;
-class BSTriShape;
 class NiGeometry;
 class NiTriBasedGeom;
 class NiTriShape;
@@ -141,7 +143,6 @@ class NiStream;
 class NiObjectGroup;
 class NiUpdateData;
 class PerformOpFunc;
-class NiAlphaProperty;
 class NiCullingProcess;
 class NiExtraDataContainer;
 
@@ -727,7 +728,6 @@ namespace ns_DoBuildGeomArray_Recurse {
 class NiAVObject;
 class NiNode;
 class BSGeometry;
-class NiSwitchNode;
 class BSFadeNode;
 class BSShaderProperty;
 struct ObjectMethods {

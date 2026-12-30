@@ -87,6 +87,10 @@
 #include "types/BGSBodyPart.h"
 #include "types/BGSBodyPartData.h"
 #include "types/bhkNPCollisionObject.h"
+#include "types/NiNode.h"
+#include "types/DISMEMBERMENT_CREATION_DATA.h"
+#include "types/BSTriShape.h"
+#include "types/NiAlphaProperty.h"
 
 // @f4 0x1402acc00
 namespace ns_BSDismember_lambda_3917b636_operator_call {
@@ -1156,20 +1160,6 @@ struct VisitResult
 	uint32_t count;  // 10
 };
 
-class NiNode;
-struct DISMEMBERMENT_CREATION_DATA
-{
-	uint64_t unk00;     // 00
-	uint64_t unk08;     // 08
-	uint64_t unk10;     // 10
-	uint64_t unk18;     // 18
-	uint64_t unk20;     // 20
-	uint64_t unk28;     // 28
-	uint64_t unk30;     // 30
-	uint64_t unk38;     // 38
-	uint64_t unk40;     // 40
-	NiNode* spModelRoot;    // 48
-};
 
 struct VisitContext
 {
@@ -1827,9 +1817,7 @@ public:
 };
 
 template <class T> class NiPointer;
-class BSTriShape;
 class NiAVObject;
-class NiAlphaProperty;
 class NiCloningProcess;
 class NiControllerManager;
 class NiCullingProcess;
@@ -3492,59 +3480,7 @@ unsigned int BSDismember_lambda_ba99fd58_operator_call(void*, Arg1* apArg1)
 
 // @f4 0x1402b2ff0
 namespace ns_BSDismember_lambda_ba99fd58_helper_func_cdecl {
-class NiAVObject;
 
-class NiAVObject
-{
-
-public:
-	virtual void V0();
-	virtual void DeleteThis();
-	virtual void GetRTTI();
-	virtual void V3();
-	virtual void V4();
-	virtual void IsSwitchNode();
-	virtual void IsFadeNode();
-	virtual void IsMultiBoundNode();
-	virtual void IsGeometry();
-	virtual void IsTriStrips();
-	virtual void IsTriShape();
-	virtual void IsDynamicTriShape();
-	virtual void IsSegmentedTriShape();
-	virtual void IsSubIndexTriShape();
-	virtual void IsNiGeometry();
-	virtual void IsNiTriBasedGeom();
-	virtual void IsNiTriShape();
-	virtual void IsParticlesGeom();
-	virtual void IsParticleSystem();
-	virtual void IsLinesGeom();
-	virtual void IsLight();
-	virtual void IsBhkNiCollisionObject();
-	virtual void IsBhkBlendCollisionObject();
-	virtual void IsBhkRigidBody();
-	virtual void IsBhkLimitedHingeConstraint();
-	virtual void IsbhkNPCollisionObject();
-	virtual void CreateClone();
-	virtual void LoadBinary();
-	virtual void LinkObject();
-	virtual void RegisterStreamables();
-	virtual void SaveBinary();
-	virtual void IsEqual();
-	virtual void ProcessClone();
-	virtual void PostLinkObject();
-	virtual void StreamCanSkip();
-	virtual void GetStreamableRTTI();
-	virtual void GetBlockAllocationSize();
-	virtual void GetGroup();
-	virtual void SetGroup();
-	virtual void IsNiControllerManager();
-	virtual void UpdateControllers();
-	virtual void PerformOp();
-	virtual void AttachProperty();
-	virtual void SetMaterialNeedsUpdate();
-	virtual void SetDefaultMaterialNeedsUpdateFlag();
-	virtual void SetAppCulled(unsigned int);
-};
 
 unsigned int BSDismember_lambda_ba99fd58_helper_func_cdecl(NiAVObject* apThis)
 {
@@ -5675,10 +5611,6 @@ int BSDismember_lambda_3859da8f_operator_call(TypeMatcher* matcher, Form** slot)
 
 // @f4 0x1402b7d50
 namespace ns_BSTArray_Add_BSSubIndexTriShape {
-struct BSSubIndexTriShape {
-    void* field_00;
-    unsigned int m_uiRefCount;
-};
 
 struct RefPointer {
     RefPointer(BSSubIndexTriShape* source) : object(source)
@@ -8819,7 +8751,6 @@ int BSVisit_TraverseScenegraphGeometries_lambda_a2c6cc6d(NiAVObject* object, voi
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_e74b430e {
 class NiNode;
 class NiSwitchNode;
-class BSMultiBoundNode;
 class BSGeometry;
 class NiRTTI;
 
@@ -9982,7 +9913,6 @@ struct NiExtraData {
     BSFixedString name;
 };
 
-class BSShaderMaterial;
 struct BSShaderMaterialExtraData : NiExtraData {
     void* material;
 };
@@ -13098,9 +13028,6 @@ void BSTArray_DestructItems_BSSubIndexTriShape(RefCounted*** apThis, unsigned in
 // @f4 0x1402bee90
 namespace ns_BSDismember_FindRootFunctor_DoFind {
 class NiNode;
-class NiRTTI;
-class NiTimeController;
-class ScrapHeap;
 
 template<class T> class NiPointer
 {
@@ -13917,7 +13844,6 @@ void BSTHashMapBase_QContainsKey_FinalizeDismembermentData(Object* apArg1)
 
 // @f4 0x1402bf820
 namespace ns_BSTHashMapBase_QContainsKey_BSDismember {
-struct BSTObjectArenaScrapAlloc;
 
 namespace BSDismember {
 struct BoneMapEntry;

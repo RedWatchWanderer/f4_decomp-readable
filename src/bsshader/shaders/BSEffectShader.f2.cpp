@@ -12,6 +12,8 @@
 #include "NiTransform.h"
 #include "BSFixedString.h"
 #include "types/D3D11_MAPPED_SUBRESOURCE.h"
+#include "types/BSEffectShader.h"
+#include "types/ID3D11PixelShader.h"
 
 // @f4 0x1428855a0
 #pragma push_macro("WITH_STATE")
@@ -20,10 +22,6 @@ namespace ns_BSEffectShader_SetupTechnique {
 // pass constants (screen scale, a few optional vectors and arrays), sets blend and sampler
 // state for the technique and uploads the constant buffers.
 
-struct BSEffectShader {
-    uint8_t unk00[0x118];
-    uint32_t uiCurrentTechniqueID;
-};
 
 struct PixelLayout {
     uint8_t unk00[0x69];
@@ -671,7 +669,6 @@ enum D3D11_MAP { D3D11_MAP_WRITE_DISCARD = 4 };
 struct ID3D11Resource {};
 struct ID3D11Buffer : ID3D11Resource {};
 struct ID3D11VertexShader;
-struct ID3D11PixelShader;
 class ID3D11DeviceContext
 {
 public:

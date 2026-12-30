@@ -5348,10 +5348,6 @@ void BSTSmartPointer_dtor_LatentAnimationCallback(char* self)
 
 // @f4 0x1412d0220
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_char_dtor_BGSGameScriptAnimCallbackMgr {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -5373,10 +5369,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_char_dtor_BGSGameScriptAni
 
 // @f4 0x1412d0240
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3dbd811f_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -5398,10 +5390,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_3dbd811f_dtor()
 
 // @f4 0x1412d0260
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_845510b3_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];

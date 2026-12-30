@@ -81,9 +81,6 @@ struct hkLifoAllocator {
     }
 };
 
-struct hknpManifold {
-    char bytes[0x100];
-};
 
 // src: PC_PDB_2019 0x14176dc10 (hkDeallocateStack<hknpManifold>)
 // Frees a stack (LIFO) allocation of n elements: pops it when it is the top block, otherwise the slow path.

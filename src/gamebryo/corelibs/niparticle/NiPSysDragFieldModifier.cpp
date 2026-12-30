@@ -6,6 +6,8 @@
 #include "fields/NiPSysDragFieldModifier.h"
 #include "types/NiStream.h"
 #include "types/NiRTTI.h"
+#include "NiObject.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141c6e0a0
 namespace ns_NiPSysDragFieldModifier_CreateClone {
@@ -20,20 +22,12 @@ void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignme
 void NiPSysFieldModifier_ctor(void* self);
 void NiPSysFieldModifier_CopyMembers(void* self, void* clone, void* cloning);
 
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-};
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern const NiPoint3 NiPoint3_ZERO;  // default direction
 extern void* NiPSysDragFieldModifier_vftable;  // NiPSysDragFieldModifier vtable
 
-struct NiObject;
-struct NiCloningProcess;
 
 struct ContextSave_NiPSysDragFieldModifier_CreateClone
 {

@@ -24,6 +24,9 @@
 #include "types/hkbSceneModifier.h"
 #include "types/hkbSymbolLinker.h"
 #include "types/hkThreadPool.h"
+#include "types/hkbPhysicsInterface.h"
+#include "types/hkbAttachmentManager.h"
+#include "types/hkbEventQueue.h"
 
 // @f4 0x1418c1e10
 namespace ns_hkbWorld_getUp {
@@ -821,7 +824,6 @@ bool hkbWorld::getMoreJobsMultithreaded(hkJobQueue &jobQueue) {
 namespace ns_hkbWorld_setPhysicsInterface {
 
 
-class hkbPhysicsInterface : public hkReferencedObject {};
 
 class hkbSceneModifier : public hkReferencedObject
 {
@@ -839,11 +841,6 @@ public:
     hkbPhysicsInterface* m_physicsInterface; // +0x10
 };
 
-class hkbAttachmentManager
-{
-public:
-    void setPhysicsInterface(hkbPhysicsInterface* physicsInterface);
-};
 
 class hkbWorld : public hkReferencedObject
 {
@@ -1191,7 +1188,6 @@ struct Object2
 };
 
 class hkbRagdollDriver;
-class hkbEventQueue;
 struct hkbCharacter
 {
     uint8_t pad0[0x40];
@@ -3406,14 +3402,6 @@ void hkArrayBase_hkbWorldListener_clearAndDeallocate(ValueBuffer* buffer, hkMemo
 
 // @f4 0x1418c5f90
 namespace ns_hkArrayBase_hkbSharedEventQueue_QueueEntry_clearAndDeallocate {
-class hkMemoryAllocator {
-public:
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* block, uint32_t bytes);
-};
 
 struct Buffer {
     void* data;
@@ -3815,51 +3803,8 @@ struct hkContainerHeapAllocator
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject() const;
 
-    void removeReference() const
-    {
-        if ((m_memSizeAndRefCount >> 16) & 0xffff)
-        {
-            long expected;
-            long desired;
-            do
-            {
-                expected = m_memSizeAndRefCount;
-                desired = (expected & ~0xffff) | ((expected - 1) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, desired, expected) != expected);
-            if ((desired & 0xffff) == 0)
-                deleteThisReferencedObject();
-        }
-    }
 
-    mutable long m_memSizeAndRefCount;
-};
-
-template <class T>
-class hkRefPtr
-{
-public:
-    ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
-
-// A reference to any referenced object (it also keeps its class, not used here).
-class hkRefVariant : public hkRefPtr<hkReferencedObject>
-{
-};
 
 namespace hkArrayUtil
 {
@@ -3907,9 +3852,6 @@ __forceinline void hkArray<T, Allocator>::clearAndDeallocate()
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
 
-class hkbSceneModifier : public hkReferencedObject
-{
-};
 
 // src: PC_PDB_2019 0x1418c63f0
 template <>

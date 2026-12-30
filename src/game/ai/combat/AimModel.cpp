@@ -20,6 +20,8 @@
 #include "Actor.h"
 #include "types/TBO_InstanceData.h"
 #include "types/BGSEquipSlot.h"
+#include "AIProcess.h"
+#include "NiPoint2.h"
 
 // @f4 0x140842090
 namespace ns_AimModel_lambda_3917b636_operator_call {
@@ -298,7 +300,6 @@ struct AimFlagTable {
   void (*baseMethods[267])();
   bool (*isSet)(Actor *, unsigned char);
 };
-class AIProcess;
 struct Actor {
   AimFlagTable *methods;
   char actorState[0x12c];
@@ -311,9 +312,6 @@ struct Actor {
 };
 extern unsigned CombatFormulas_GetNumCrippledAttackConditions(const Actor *);
 
-struct NiPoint2 {
-  float yaw, pitch;
-};
 struct AimModel {
   float minConeDegrees, maxConeDegrees;
   float coneIncrease;

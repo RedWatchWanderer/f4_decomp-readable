@@ -4,6 +4,7 @@
 #include <math.h>
 #include <new>
 #include "BSTEventSink.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 // @f4 0x140a01430
 namespace ns_ButtonHintBar_ctor_char {
@@ -55,7 +56,6 @@ public:
     virtual void UpdateDisplay() = 0;
 };
 
-struct ApplyColorUpdateEvent;
 
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent>

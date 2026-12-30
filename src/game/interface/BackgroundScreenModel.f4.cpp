@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include "BSFixedString.h"
 #include "types/NiCamera.h"
+#include "types/NiUpdateData.h"
 
 // @f4 0x1409e5c90
 namespace ns_BackgroundScreenModel_InitModels {
@@ -36,15 +37,6 @@ struct NiTransform
 };
 
 
-class NiUpdateData
-{
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 class NiAVObject
 {

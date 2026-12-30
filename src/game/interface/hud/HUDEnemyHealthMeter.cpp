@@ -21,6 +21,8 @@
 #include "shared/BSTOptional.h"
 #include "MemoryManager.h"
 #include "BSTEventSink.h"
+#include "types/HUDEnemyHealthDisplayData.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a2bbc0
 namespace ns_HUDEnemyHealthMeter_lambda_a4ba6ccc_operator_call {
@@ -640,15 +642,6 @@ template BSTGlobalEvent::EventSource<HUDEnemyHealthDisplayEvent>::EventSource(BS
 
 // @f4 0x140a2c7e0
 namespace ns_HUDEnemyHealthDisplayData_ctor_HUDEnemyHealthMeter {
-// src: reasoned name. A string followed by plain fields.
-struct HUDEnemyHealthDisplayData {
-    void* TargetName;      // 00  string
-    uint32_t EnemyHealth;  // 08
-    uint32_t BackgroundHealth; // 0C
-    uint8_t UseHUDWarningColor;   // 10
-    uint8_t ShowLegendaryIcon;   // 11
-    uint8_t ShowSkullIcon;   // 12
-};
 
 void BSFixedString_ctor_2(void* string, const void* other);  // copies the string
 
@@ -2006,24 +1999,10 @@ void BSTArray_RemoveFast_BSTEventSink_HUDEnemyHealthDisplayEvent(void* storage, 
 
 // @f4 0x140a2dc30
 namespace ns_BSTOptional_HUDEnemyHealthDisplayData_SetValue {
-// src: modding community (BSFixedString: one pooled string handle).
-struct BSFixedString {
-    void* pData;  // 00
-};
 
 void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* other);  // BSFixedString's copy constructor
 void BSFixedString_operator_assign(BSFixedString* string, const BSFixedString* other);  // BSFixedString's assignment
 
-// src: reasoned name. The value kept by the optional, as its members are copied.
-struct HUDEnemyHealthDisplayData {
-    BSFixedString TargetName;  // 00
-    uint32_t EnemyHealth;  // 08
-    uint32_t BackgroundHealth;  // 0C
-    uint8_t UseHUDWarningColor;  // 10
-    uint8_t ShowLegendaryIcon;  // 11
-    uint8_t ShowSkullIcon;  // 12
-    char unk13[0x5];
-};
 
 // Constructs the value in place from the other one, member by member.
 inline void ConstructCopy(HUDEnemyHealthDisplayData* self, const HUDEnemyHealthDisplayData* other)

@@ -37,6 +37,8 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSSaveFormBuffer.h"
 #include "types/BSNavmeshObstacleData.h"
+#include "types/BSNavmesh.h"
+#include "types/NavMeshInfo.h"
 
 // @f4 0x14073d9d0
 namespace ns_NavMesh_ctor {
@@ -324,8 +326,6 @@ extern "C" void NavMesh_DeleteDoorPortalFromTriangle_ushort(NavMesh* self, uint1
 }   // namespace ns_NavMesh_DeleteDoorPortalFromTriangle_ushort
 
 // @f4 0x14073e3e0
-namespace ns_NavMesh_SetNavMeshInfo {
-class NavMeshInfo;
 struct NavMesh {
     char m_pad_0x0[0x210];
     void* m_value;
@@ -333,7 +333,6 @@ struct NavMesh {
 };
 
 void NavMesh::SetNavMeshInfo(NavMeshInfo* v) { m_value = v; }
-}   // namespace ns_NavMesh_SetNavMeshInfo
 
 // @f4 0x14073e8d0
 // addr: 0x14073e8d0
@@ -2571,13 +2570,6 @@ void BSTSetBase_CopyTo_uint(Holder* holder, Holder* other)
 
 // @f4 0x140742f60
 namespace ns_BSTArray_CopyTo_BSNavmeshClosedDoorInfo {
-class BSPathingDoor
-{
-public:
-    virtual ~BSPathingDoor();
-
-    uint32_t uiRefCount;
-};
 
 struct NavmeshDoorRefPtr
 {
@@ -6476,11 +6468,6 @@ void* ConcreteFormFactory_NavMesh_76_GetFormName(UnkObject* self) {
 
 // @f4 0x1407474b0
 namespace ns_NavMeshInfo_GetNavMesh {
-class BSNavmesh;
-struct NavMeshInfo {
-    uint8_t unk00[0x40];
-    BSNavmesh* pNavMesh;
-};
 
 struct Ref {
     void* vtable;

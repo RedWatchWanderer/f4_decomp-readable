@@ -11,6 +11,7 @@
 #include "types/BGSDestructibleObjectForm.h"
 #include "types/BGSPerkRankArray.h"
 #include "types/BGSPropertySheet.h"
+#include "types/BGSSkinForm.h"
 
 // @f4 0x140138260
 class TESForm;
@@ -73,11 +74,6 @@ public:
     uint64_t uiUnknown08;   // meaning unknown
 };
 
-class BGSSkinForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;   // meaning unknown
-};
 
 
 

@@ -517,10 +517,6 @@ struct Localm1e8
 	char pad00[0x1d0];
 };
 
-struct BSGFxDisplayObject
-{
-	char data[0x8];
-};
 
 struct SingleDirectionalHitIndicator
 {
@@ -1693,10 +1689,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct BSGFxDisplayObject
-{
-	char data[0x8];
-};
 
 struct SingleDirectionalHitIndicator
 {

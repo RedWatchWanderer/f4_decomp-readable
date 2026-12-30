@@ -1024,18 +1024,7 @@ struct SegmentSource;
 struct WaterElement;
 
 class TESWorldSpace;
-struct BGSTerrainManager
-{
-    uint64_t unk00;
-    TESWorldSpace* pWorld;
-};
 
-struct BGSTerrainNode
-{
-    BGSTerrainManager* pManager;
-    uint8_t unk08[0x38];
-    uint32_t uiNodeState;
-};
 
 struct ManagerObject
 {
@@ -1409,11 +1398,6 @@ namespace ns_BGSTerrainChunk_OnLoadFinished {
 extern "C" void BGSTerrainManager_SetNeedsImmediateUpdate(void* self, int* a, int* b);
 
 class BGSTerrainNode;
-struct BGSTerrainChunk {
-    BGSTerrainNode* pNode;
-    uint8_t unk08[0x18];
-    uint8_t bDoneLoading;
-};
 
 extern "C" void BGSTerrainChunk_OnLoadFinished(BGSTerrainChunk* self)
 {
@@ -1523,7 +1507,6 @@ public:
 };
 
 // src: PC_PDB_2019 (class name)
-class BGSTerrainManager;
 class BGSTerrainNode {
 public:
     // LOD level (bits 23-30) times 4: the cell size of this node's level (4, 8, 16 or 32).
@@ -2001,14 +1984,6 @@ unsigned int BGSTerrainChunk::GetManagerChunkCount(BGSTerrainManager* apManager)
 
 // @f4 0x1407b9c30
 namespace ns_BGSTerrainChunk_Hide {
-class BGSTerrainNode;
-class BSGeometry;
-class BSMultiBoundNode;
-struct BGSTerrainChunk {
-    BGSTerrainNode* pNode;
-    BSGeometry* spLandMesh;
-    BSMultiBoundNode* spWaterNode;
-};
 
 extern "C" void BGSTerrainChunk_Hide(BGSTerrainChunk* self)
 {
@@ -5338,7 +5313,6 @@ struct Resource;
 struct Owner;
 struct Request;
 struct ResourceHandle { Resource* resource; };
-struct BSFixedString { Owner* owner; };
 
 struct RequestSlot
 {

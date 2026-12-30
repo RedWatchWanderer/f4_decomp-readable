@@ -25,6 +25,7 @@
 #include "types/BGSKeyword.h"
 #include "types/NiNode.h"
 #include "types/TaskQueueInterface.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x1409c5600
 namespace ns_PassengerInteraction_InitHavok {
@@ -951,20 +952,8 @@ public:
 };
 
 class ExtraDataList;
-class bhkCharacterController {
-public:
-    void SetNoSim(bool abNoSim);
-};
 
 class TESFileArray;
-class TESForm {
-public:
-    virtual ~TESForm();
-    TESFileArray* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    char formState[8];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -1069,7 +1058,6 @@ protected:
     const BGSKeyword* pSeatKeyword;
 };
 
-class bhkNPCollisionObject;
 class hknpBSWorld;
 enum COL_LAYER { COL_LAYER_PASSENGER = 0x21 };
 namespace bhkUtilFunctions {

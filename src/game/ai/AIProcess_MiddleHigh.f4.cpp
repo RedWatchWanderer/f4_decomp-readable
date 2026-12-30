@@ -101,6 +101,11 @@
 #include "types/BipedAnim.h"
 #include "types/TESObjectCELL.h"
 #include "types/IAnimationStanceData.h"
+#include "types/NiNode.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/Crime.h"
+#include "types/TESRace.h"
+#include "types/RagdollFurnitureModifier.h"
 
 // @f4 0x140e6e8c0
 namespace ns_EquippedItem_LoadGame {
@@ -348,7 +353,6 @@ struct MiddleHighProcessData {
     BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount> spStanceData;
 };
 
-class MiddleLowProcessData;
 class AIProcess {
 public:
     MiddleLowProcessData* pMiddleLow;
@@ -357,7 +361,6 @@ public:
     bool GetStanceData(BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>& arOutData) const;
 };
 
-class TESRace;
 
 namespace ActorUtils {
     const BSFixedString& GetWeaponBoneName(const TESRace& arRace, BGSEquipIndex aEquipIndex);
@@ -639,7 +642,6 @@ public:
 unsigned int GetStanceFireLocationKey(unsigned int auiStance, unsigned int auiAttackType, unsigned int auiEquipIndex);
 
 class TESAmmo;
-class MuzzleFlash;
 
 class EquippedWeaponData {
 public:
@@ -1477,10 +1479,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -2232,7 +2230,6 @@ namespace ns_AIProcess_SitOrSleep {
 class AIProcess;
 class Actor;
 class BGSDefaultObjectManager;
-class ExtraDataList;
 class TES;
 class TESFurniture;
 class TESIdleForm;
@@ -2684,7 +2681,6 @@ namespace BSVisit
     };
 }
 
-class bhkNPCollisionObject;
 
 // stand-in for the closure of the lambda in AIProcess::ClearKnockState
 struct ClearKnockStateVisitor
@@ -3052,7 +3048,6 @@ class SpellItem;
 class TESBoundObject;
 class TESObjectCELL;
 class TESObjectREFR;
-class TBO_InstanceData;
 class bhkWorld;
 
 namespace RagdollSystemUtils {
@@ -3396,10 +3391,6 @@ public:
 };
 extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
-class RagdollFurnitureModifier {
-public:
-    void SetRagdollInFurnitureForScene(NiAVObject&, bool);
-};
 extern "C" RagdollFurnitureModifier* BSTSingletonSDMBase_pinstanceS_RagdollFurnitureModifier;
 
 extern "C" float fFurnitureAnimationStartTimeout_uValue_str;
@@ -3663,7 +3654,6 @@ public:
 class TESObjectCELL;
 class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     bool IsFurniture() const;
@@ -4522,7 +4512,6 @@ public:
     };
 };
 
-class HandleManager;
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries (src: PDB 1.10.155): the handle table, one instance of a class-template static the shared map does not name, read through its placeholder
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -5402,7 +5391,6 @@ namespace ns_AIProcess_ComputeShouldUseTorch {
 enum MyWS { MWS_0 = 0, MWS_1 = 1, MWS_2 = 2, MWS_3 = 3 };
 static __forceinline MyWS GetWS(const Actor* a) { return static_cast<MyWS>(a->nWeaponState); }
 
-class NiNode;
 struct BGSEquipTypeAccess {
     struct Methods {
         void* baseSlots[7];
@@ -5505,7 +5493,6 @@ struct MiddleHighProcessData {
     char pad3c8[0x7c];
     float torchTimer;
 };
-class MiddleLowProcessData;
 class AIProcess {
 public:
     void ComputeShouldUseTorch(Actor* apActor);
@@ -5783,11 +5770,6 @@ namespace ns_AIProcess_GetPoseBound {
 // Private stand-ins until include/ has the types.
 
 
-// src: PDB 1.10.155 (the base chain, shortened to NiRefObject, which holds the reference count; the size, 0x30)
-class bhkNPCollisionObject : public NiRefObject
-{
-    uint8_t unknown010[0x20];
-};
 
 
 // src: PDB 1.10.155 (members; the size, 0x4c0)
@@ -7683,7 +7665,6 @@ public:
 };
 
 class MagicCaster;
-class Crime;
 
 namespace MagicSystem
 {
@@ -8073,16 +8054,6 @@ public:
     uint8_t unknown0d9[0x7];
 };
 
-// src: PDB 1.10.155 (class, members, the size, 0x88)
-class Crime
-{
-public:
-    unsigned int iRefCount;
-    PackageNS::CRIME_TYPE ecrime;
-    uint8_t AddTarget[0x44];
-    bool bguardrespond;
-    uint8_t unknown04d[0x3b];
-};
 
 // src: PDB 1.10.155 (class, GetCrimeinGlobalCrimeList)
 class ProcessLists
@@ -10441,12 +10412,6 @@ namespace BSContainer
     };
 }
 
-// The base object of an equipped item; only the form type byte is read here.
-struct TESForm
-{
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;               // 1a
-};
 
 // The per-item equip data; only the muzzle flash is touched here.
 struct EquippedItemData
@@ -10682,10 +10647,6 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<EquippedItemFormTypeFi
 // @f4 0x140e8ac30
 namespace ns_TESObjectREFR_ForEachInventoryItem_BGSInventoryList {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -10744,10 +10705,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 // @f4 0x140e8acc0
 namespace ns_TESObjectREFR_ForEachInventoryItem_SetAmmoItemInfoFunctor {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

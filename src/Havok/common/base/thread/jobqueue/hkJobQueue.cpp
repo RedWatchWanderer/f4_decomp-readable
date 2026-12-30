@@ -1203,7 +1203,6 @@ void hkSemaphore_operator_delete(int64_t argument1)
 }   // namespace ns_hkSemaphore_operator_delete
 
 // @f4 0x1418eef20
-namespace ns_hkJobQueueHwSetup_ctor {
 struct hkHardwareInfo
 {
     char pad00[0x10];
@@ -1235,7 +1234,6 @@ hkJobQueueHwSetup::hkJobQueueHwSetup() throw()
     m_spuSchedulePolicy = SCHEDULE_NORMAL;
     m_noSpu = true;
 }
-}   // namespace ns_hkJobQueueHwSetup_ctor
 
 // @f4 0x1418f12d0
 namespace ns_hkJobQueue_DynamicData_scalar_deleting_dtor {
@@ -2151,12 +2149,6 @@ void hkJobQueue_registerJobHandler(Table* table, int index, Data* source)
 // @f4 0x1418efec0
 namespace ns_hkJobQueue_addJob_hkJob {
 class hkJobQueue;
-struct hkJob
-{
-    uint16_t unk00;
-    uint16_t unk02;
-    uint16_t m_size;
-};
 
 struct JobQueueEntry
 {

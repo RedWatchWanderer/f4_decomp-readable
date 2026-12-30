@@ -115,9 +115,6 @@ private:
 
 static_assert(sizeof(NiTimeController) == 72, "layout");
 
-class NiPosData : public NiObject
-{
-};
 
 
 

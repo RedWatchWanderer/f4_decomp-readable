@@ -16,6 +16,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "Setting.h"
+#include "ActorValueOwner.h"
 
 // @f4 0x140665b30
 namespace ns_MagicFormulas_lambda_3917b636_operator_call {
@@ -170,20 +171,6 @@ extern float fMagicCasterPCSkillCostMult_uValue_str;
 extern float fMagicSkillCostScale_uValue_str;
 extern float fMagicPCSkillCostScale_uValue_str;
 
-struct ActorValueOwner
-{
-    virtual void unk00();
-    virtual void GetActorValue();
-    virtual void GetPermanentActorValue();
-    virtual void GetBaseActorValue();
-    virtual void SetBaseActorValue();
-    virtual void ModBaseActorValue();
-    virtual void ModActorValue();
-    virtual void GetModifier();
-    virtual void RestoreActorValue();
-    virtual void SetActorValue();
-    virtual bool GetIsPlayerOwner();
-};
 
 float MagicFormulas_AdjustMagicSpellCost(ActorValueOwner* node, float value, int count)
 {

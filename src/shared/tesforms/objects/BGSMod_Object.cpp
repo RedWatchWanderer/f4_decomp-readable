@@ -60,6 +60,8 @@
 #include "types/BGSPreviewTransform.h"
 #include "types/BGSSoundTagComponent.h"
 #include "types/NiNode.h"
+#include "types/TESModel.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1402f1550
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -793,33 +795,13 @@ struct INSTANCE_FILTER {
     unsigned int GetKeywordChance(BGSKeyword* keyword) const;
 };
 
-// src: PC_PDB_2019 component types
-class TESFullName : public BaseFormComponent {
-    BSFixedString fullName;
-};
 
-class TESDescription : public BaseFormComponent {
-    unsigned int fileOffset;
-    unsigned int chunkOffset;
-    BSFixedString descriptionText;
-};
 
 namespace BSResource {
     struct ID;
 }
 
 
-// src: reasoned from the model child resource and material swap members
-class TESModel : public BaseFormComponent {
-    BSFixedString modelName;
-    BSResource::ID* textures;
-    BSResource::ID* materials;
-    unsigned int* addons;
-    unsigned char textureCount;
-    unsigned char materialCount;
-    unsigned char addonCount;
-    unsigned char flags;
-};
 
 
 // src: PC_PDB_2019 typed keyword containers
@@ -1289,11 +1271,6 @@ struct TESModel : BaseFormComponent
     virtual void* GetAsModelMaterialSwap();      // 09
 };
 
-struct BGSModelMaterialSwap : TESModel
-{
-    BGSMaterialSwap* swapForm;             // 30
-    float colorRemappingIndex;  // 38
-};
 
 template <unsigned int N>
 struct FixedLengthMemoryManagementPol
@@ -1377,10 +1354,6 @@ struct TESFullName : BaseFormComponent
     char pad08[0x08];
 };
 
-struct TESDescription : BaseFormComponent
-{
-    char pad08[0x10];
-};
 
 struct TESModel : BaseFormComponent
 {
@@ -1619,7 +1592,6 @@ void Mod::ClearData()
 // @f4 0x1402f23b0
 namespace ns_BGSMod_Attachment_Mod_Load {
 class BSFile;
-class TESObjectCELL;
 struct TESFile
 {
     int32_t m_lastError;
@@ -2606,21 +2578,7 @@ public:
     unsigned int ePriority;
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    BSFixedString cFullName;
-};
 
-class TESDescription
-{
-public:
-    virtual ~TESDescription();
-    void* pDescriptionData;
-    unsigned int uiDescriptionLength;
-    unsigned int uiDescriptionFlags;
-};
 
 class BGSModelMaterialSwap : public TESModel
 {

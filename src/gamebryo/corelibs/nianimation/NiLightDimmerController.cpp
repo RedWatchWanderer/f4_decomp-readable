@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include "MemoryManager.h"
 #include "NiObject.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c3c920
 extern "C" {
@@ -235,7 +236,6 @@ bool NiLightDimmerController::NiLightDimmerController_InterpTargetIsCorrectType(
 }   // namespace ns_NiLightDimmerController_InterpTargetIsCorrectType
 
 // @f4 0x141c3cc80
-namespace ns_NiLightDimmerController_GetTargetFloatValue {
 // The dimmer of the controller's target light, when it has a target; otherwise leaves the value as it is.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -270,7 +270,6 @@ void NiLightDimmerController::GetTargetFloatValue(float& value) const
     if (target)
         value = static_cast<NiLight*>(target)->dimmer;
 }
-}   // namespace ns_NiLightDimmerController_GetTargetFloatValue
 
 // @f4 0x141c3cca0
 void NiLightDimmerController_CreateObject();
@@ -368,7 +367,6 @@ NiLightDimmerController* NiLightDimmerController_scalar_deleting_dtor(NiLightDim
 
 // @f4 0x141c3cd60
 namespace ns_NiLightDimmerController_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiLightDimmerController_ms_RTTI;
 
 class NiLightDimmerController {

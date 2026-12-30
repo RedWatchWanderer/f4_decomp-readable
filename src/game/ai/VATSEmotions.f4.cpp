@@ -30,6 +30,7 @@
 #include "types/BGSLocation.h"
 #include "types/ProjectileBeginUpdateEvent.h"
 #include "types/Projectile.h"
+#include "types/TESDeathEvent.h"
 
 // @f4 0x1409dd880
 namespace ns_VATSFaceEmotionManager_ProcessEvent_VATSCommand {
@@ -172,7 +173,6 @@ public:
 
 class WeaponFiredEvent;
 class TESHitEvent;
-struct TESDeathEvent;
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 class VATSCameraContext;
 

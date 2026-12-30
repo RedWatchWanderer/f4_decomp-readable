@@ -21,6 +21,7 @@
 #include "types/BSInputEventReceiver.h"
 #include "types/TeleportPath.h"
 #include "types/BSFixedStringCS.h"
+#include "types/HUDEnemyHealthDisplayEvent.h"
 
 // @f4 0x140a50d30
 namespace ns_GameUIModel_ctor {
@@ -1847,7 +1848,6 @@ void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
 
 // src: modding community (Buffout 4 PDB)
-class HUDEnemyHealthDisplayEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -2855,7 +2855,6 @@ struct BSTOptional {
 };
 
 // src: modding community (Buffout 4 PDB)
-class HUDEnemyHealthDisplayEvent;
 template <class Event>
 struct BSTValueRequestEvent;
 

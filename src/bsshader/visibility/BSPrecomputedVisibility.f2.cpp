@@ -12,16 +12,12 @@
 #include "NiPointer.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "types/BSGeometry.h"
+#include "types/NiCamera.h"
 
 // @f4 0x1427ad1f0
 namespace ns_BSPrecomputedVisibility_CellVisibilityData_CheckPointInTome {
 extern "C" void Umbra_Tome_getBounds(void* self, void* out1, void* out2);
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 struct CellVisibilityData {
     uint8_t unk00[8];
@@ -137,7 +133,6 @@ namespace ns_GatherVisible3D_Recursive_OcclusionBuffer_BSTArray {
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
 // `anonymous namespace'::GatherVisible3D_Recursive<Umbra::OcclusionBuffer,BSTArray<BSPreCulledObjects::ObjectRecord,BSTArrayHeapAllocator>,BSTArray<Umbra::Vector3,BSTArrayHeapAllocator> >  // src: PDB 1.10.155
 
-class NiCamera;
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -719,7 +714,6 @@ namespace ns_GatherVisible3D_Recursive_ShadowCullerExt_BSTArray {
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
 // `anonymous namespace'::GatherVisible3D_Recursive<Umbra::ShadowCullerExt,BSTArray<BSPreCulledObjects::ObjectRecord,BSTArrayHeapAllocator>,BSTArray<Umbra::Vector3,BSTArrayHeapAllocator> >  // src: PDB 1.10.155
 
-class NiCamera;
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {

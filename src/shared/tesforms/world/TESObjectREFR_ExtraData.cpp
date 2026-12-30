@@ -61,6 +61,8 @@
 #include "types/ActorCause.h"
 #include "types/BSMultiBoundRoom.h"
 #include "types/BGSLocationRefType.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundShape.h"
 
 // @f4 0x14047ba30
 namespace ns_TESObjectREFR_ExtraData_lambda_3917b636_operator_call {
@@ -202,7 +204,6 @@ extern "C" void TESFurniture_ForEachEnabledMarkerIndex(void* self, void* arg);
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
 
 class TESBoundObject;
-class ExtraDataList;
 struct TESObjectREFR {
     uint8_t unk00[0xe0];
     TESBoundObject* data_pObjectReference;
@@ -1995,7 +1996,6 @@ struct HandleRefObject
 };
 
 
-class TESForm;
 struct BGSEncounterZone
 {
     char pad00[0x1a];
@@ -2482,7 +2482,6 @@ void TESObjectREFR::TESObjectREFR_RemoveOwner()
 
 // @f4 0x14047f420
 namespace ns_TESObjectREFR_GetEncounterZone {
-struct ExtraDataList;
 struct ReferenceBase;
 struct ObjectTemplate;
 struct ObjectInstance;
@@ -2723,7 +2722,6 @@ extern "C" {
     void ExtraDataList_SetExtraSayToTopicDialogueItem(void* param1);
 }
 
-class ExtraDataList;
 struct TESObjectREFR {
     void* vtable;
     uint64_t SourceFiles;
@@ -2781,7 +2779,6 @@ extern "C" {
     void ExtraDataList_SetExtraSayToTopicOnExtra(void* param1);
 }
 
-class ExtraDataList;
 struct TESObjectREFR {
     void* vtable;
     uint64_t SourceFiles;
@@ -3237,7 +3234,6 @@ struct Block {
     uint32_t d;
 };
 
-class ExtraDataList;
 struct TESObjectREFR {
     uint8_t pad0[0x100];
     ExtraDataList* spExtraList;
@@ -3678,9 +3674,6 @@ extern "C" uint8_t TESObjectREFR_IsValidLeveledItemBase(Cls* self, Cls* other)
 
 // @f4 0x1404805d0
 namespace ns_TESObjectREFR_QBoundInsideMultibound {
-struct TESObjectREFR {
-    void* vtable;
-};
 
 struct Cls_b {
     uint8_t unk00[0xb0];
@@ -3689,7 +3682,6 @@ struct Cls_b {
     uint32_t unk0bc;
 };
 
-class BSMultiBoundShape;
 struct BSMultiBound {
     uint8_t unk00[0x18];
     BSMultiBoundShape* spShape;
@@ -4213,7 +4205,6 @@ extern void* pRoomMarker;
 void ExtraDataList_SetMultiBoundRef(void* arg);
 
 class TESBoundObject;
-class ExtraDataList;
 struct TESObjectREFR
 {
     uint8_t unk00[0xE0];
@@ -4473,7 +4464,6 @@ char __fastcall TESObjectREFR_CheckUsesExternalEmittance(TESObjectREFR* self) {
 
 // @f4 0x140480f10
 namespace ns_TESObjectREFR_GetEmittanceSource {
-class ExtraDataList;
 struct TESObjectREFR {
     uint8_t unk000[0x100];
     ExtraDataList* spExtraList;
@@ -4631,7 +4621,6 @@ void TESObjectREFR::TESObjectREFR_SetRandomTeleportMarker()
 namespace ns_TESObjectREFR_AreRefLinksCircular {
 extern "C" void* ExtraDataList_GetLinkedRef(void* self, int a2, bool a3);
 
-class ExtraDataList;
 struct TESObjectREFR {
     uint8_t unk00[0x100];
     ExtraDataList* spExtraList;
@@ -6625,7 +6614,6 @@ namespace ns_RemoveAttachedRefController {
 class NiRTTI;
 class NiTimeController;
 class NiExtraData;
-class BSFadeNode;
 
 class NiObject {
 public:
@@ -8942,8 +8930,6 @@ unsigned int CheckFurnitureInteractingStateFunctor::QAllActorsReadyAndMarkersFul
 }   // namespace ns_CheckFurnitureInteractingStateFunctor_QAllActorsReadyAndMarkersFull
 
 // @f4 0x1404869e0
-namespace ns_BGSForcedLocRefType_QForcedType {
-class BGSLocationRefType;
 struct BGSForcedLocRefType {
     uint64_t unk00;
     BGSLocationRefType* pForcedType;
@@ -8953,7 +8939,6 @@ struct BGSForcedLocRefType {
 BGSLocationRefType* BGSForcedLocRefType::QForcedType() {
     return pForcedType;
 }
-}   // namespace ns_BGSForcedLocRefType_QForcedType
 
 // @f4 0x1404869f0
 namespace ns_CalculateFirstFreeMarkerFunctor_QFoundMarker {
@@ -8999,7 +8984,6 @@ void* BSTScatterTableDefaultKVStorage_TESObjectREFR_bool_QKey_TESObjectREFR_Extr
 void* BSTScatterTableEntry_QKey_TESObjectREFR_ExtraData(void* self) { return self; }
 
 // @f4 0x140486a40
-namespace ns_BGSEncounterZone_QOwnerFactionRank {
 struct BGSEncounterZone {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -9014,11 +8998,8 @@ struct BGSEncounterZone {
 unsigned int BGSEncounterZone::QOwnerFactionRank() {
     return Data_iOwnerRank;
 }
-}   // namespace ns_BGSEncounterZone_QOwnerFactionRank
 
 // @f4 0x140486a50
-namespace ns_BSAttachRefController_QParentNode {
-class NiAVObject;
 struct BSAttachRefController {
     char m_pad_0x0[0x98];
     NiAVObject* spParentNode;
@@ -9026,7 +9007,6 @@ struct BSAttachRefController {
 };
 
 NiAVObject* BSAttachRefController::QParentNode() { return spParentNode; }
-}   // namespace ns_BSAttachRefController_QParentNode
 
 // @f4 0x140486a60
 // src: reasoned name

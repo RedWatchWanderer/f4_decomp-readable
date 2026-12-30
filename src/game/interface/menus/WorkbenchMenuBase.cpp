@@ -20,6 +20,7 @@
 #include "BSHandleRefObject.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/ExtraDataList.h"
+#include "types/GameMenuBase.h"
 
 // @f4 0x140be9ff0
 namespace ns_WorkbenchMenuBase_lambda_3917b636_operator_call {
@@ -78,7 +79,6 @@ uint32_t * WorkbenchMenuBase_InitParams_ctor(uint32_t *self)
 // @f4 0x140bea2d0
 namespace ns_WorkbenchMenuBase_dtor {
 struct WorkbenchMenuBase;
-struct ExtraDataList;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -120,10 +120,6 @@ struct WorkbenchMenuBase
     unsigned char AutoRumblePause; // +0x334
 };
 
-struct ExtraDataList
-{
-    int uiRefCount; // +0x0
-};
 
 struct Object3
 {
@@ -1270,13 +1266,6 @@ struct SharedContainersArray : BSTArrayHeapAllocator, BSTArrayBase {
     NiPointerRef* end() const { return size == 0 ? 0 : reinterpret_cast<NiPointerRef*>(data) + size; }
 };
 
-class GameMenuBase {
-public:
-    uint64_t unk00, SourceFiles_pArray, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
-    uint64_t unkC0, unkC8, unkD0, unkD8;
-};
 
 class WorkbenchMenuBase : public GameMenuBase {
 public:

@@ -13,6 +13,8 @@
 #include "types/BSSubGraphActivationUpdate.h"
 #include "types/MovementMessageUpdateRequestImmediate.h"
 #include "types/BGSAttackData.h"
+#include "types/bhkCharacterMoveFinishEvent.h"
+#include "types/bhkCharacterStateChangeEvent.h"
 
 class ActorValueInfo;
 class TESAmmo;
@@ -21,9 +23,7 @@ class TESObjectWEAP;
 class SpellItem;
 class VATSCommand;
 struct ActorCPMEvent;
-class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
-class bhkCharacterStateChangeEvent;
 namespace PerkValueEvents {
 struct PerkValueChangedEvent;
 struct PerkEntryUpdatedEvent;

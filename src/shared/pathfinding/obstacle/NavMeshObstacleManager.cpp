@@ -66,6 +66,8 @@
 #include "types/BSNavmeshReferenceObstacleArray.h"
 #include "types/bhkNPCollisionObject.h"
 #include "types/bhkPhysicsSystem.h"
+#include "types/BSTaskJobber.h"
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x140756860
 namespace ns_NavMeshObstacleManager_ctor {
@@ -94,9 +96,6 @@ struct ObstacleMap {
     sentinel = end;
     entries = 0;
   }
-};
-struct BSTaskJobber {
-  char jobState[0x58];
 };
 struct TaskName {
   const char *text;
@@ -885,10 +884,6 @@ struct WriteGuard {
     if (lock)
       BSReadWriteLock_UnlockWrite(lock);
   }
-};
-class BSNavmeshInfo {
-public:
-  unsigned NavMeshID;
 };
 class ObstacleTaskData {
 public:
@@ -1856,7 +1851,6 @@ void NavMeshObstacleManager::ProcessLostCollisionObjects()
 // @f4 0x140759a50
 namespace ns_NavMeshObstacleManager_ProcessAllClosedDoors {
 class BSNavmeshObstacleData;
-class bhkNPCollisionObject;
 
 class TESFileArray;
 class NavMesh
@@ -1886,7 +1880,6 @@ public:
     NavMesh* mesh;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -2911,10 +2904,6 @@ struct hkVector4f
     }
 };
 
-struct NiMatrix3
-{
-    hkVector4f m_row[3];   // +0x00
-};
 
 struct hkAabb
 {
@@ -2978,8 +2967,6 @@ void NavMeshObstacleManager::UpdateObstacleActiveStatus(NiPointer<BSNavmeshObsta
 
 // @f4 0x14075ced0
 namespace ns_NavMeshObstacleManager_FindFirstObstacleFor3D {
-class NiAVObject;
-class bhkNPCollisionObject;
 struct BSNavmeshObstacleData {
     uint8_t unk00[0x10];
     bhkNPCollisionObject* pColObj;
@@ -3690,7 +3677,6 @@ public:
 };
 
 
-class bhkNPCollisionObject;
 
 // An obstacle on the navmeshes; only the fields up to the bounds.  src: PC_PDB_2019 BSNavmeshObstacleData
 class BSNavmeshObstacleData : public NiRefObject {
@@ -3945,7 +3931,6 @@ public:
     }
 };
 
-class BSNavmeshInfo;
 
 // src: f4decomp_symbols.json
 class BSNavmesh {
@@ -4044,8 +4029,6 @@ public:
 };
 
 
-class bhkNPCollisionObject;
-class BSNavmeshObstacleCoverData;
 
 // An obstacle on the navmeshes.  src: PC_PDB_2019 BSNavmeshObstacleData
 class BSNavmeshObstacleData : public NiRefObject {
@@ -6676,23 +6659,6 @@ inline MemoryManager& GetMemoryManager()
 	return MemoryManager_Instance_cbuffer;
 }
 
-// A reference-counted object (count at +8) that deletes itself through its second virtual.
-class BSNavmeshReferenceObstacleArray
-{
-public:
-	virtual ~BSNavmeshReferenceObstacleArray();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 // A counted pointer that releases its object when destroyed.
 struct RefPointer

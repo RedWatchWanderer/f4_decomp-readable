@@ -5,6 +5,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hkbVariableValue.h"
+#include "types/hkbVariableValueSet.h"
+#include "types/hkbHandIkDriverInfo.h"
 
 // @f4 0x14198d380
 #pragma push_macro("HK_FORCE_INLINE")
@@ -67,9 +69,7 @@ struct hkbCharacterControllerSetup {
 };
 
 struct hkbVariableInfo;
-class hkbVariableValueSet;
 class hkbFootIkDriverInfo;
-class hkbHandIkDriverInfo;
 class hkbCharacterStringData;
 class hkbMirroredSkeletonInfo;
 
@@ -310,7 +310,6 @@ int hkbCharacterData::addCharacterPropertyObject(const char* name, hkReferencedO
 }   // namespace ns_hkbCharacterData_addCharacterPropertyObject
 
 // @f4 0x14198dab0
-namespace ns_hkbCharacterData_getBoneAttachment {
 struct hkbCharacterStringData {
   struct FileNameMeshNamePair {
     hkStringPtr m_fileName;
@@ -319,7 +318,6 @@ struct hkbCharacterStringData {
   char pad[0x20];
   hkArray<FileNameMeshNamePair> m_boneAttachmentNames;
 };
-class hkReferencedObject;
 class hkaBoneAttachment {
 public:
   char pad0[0x20];
@@ -345,7 +343,6 @@ void hkbCharacterData::getBoneAttachment(int index, hkaBoneAttachment &attachmen
   attachmentOut.m_name = m_stringData ? hkStringPtr(m_stringData->m_boneAttachmentNames[index].m_meshName) : hkStringPtr((const char *)0);
   attachmentOut.m_boneIndex = m_boneAttachmentBoneIndices[index];
 }
-}   // namespace ns_hkbCharacterData_getBoneAttachment
 
 // @f4 0x14198e1a0
 // src: PC_PDB_2019 0x14198e1a0

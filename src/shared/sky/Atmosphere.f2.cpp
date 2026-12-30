@@ -9,6 +9,9 @@
 #include "NiAVObject.h"
 #include "types/BSTriShape.h"
 #include "types/NiCamera.h"
+#include "types/NiNode.h"
+#include "types/NiProperty.h"
+#include "types/SceneGraph.h"
 
 // @f4 0x140644bd0
 namespace ns_Atmosphere_Update {
@@ -18,7 +21,6 @@ namespace ns_Atmosphere_Update {
 // src: ext/skyrim_decomp_2026-11-28/reconstruction/skyrim_shared/sky/Atmosphere_40b950.cpp:15 (statement order)
 // src: fnv_decomp src/fallout_shared/sky/atmosphere.cpp:283 (Atmosphere::Update twin)
 
-class NiNode;
 
 
 
@@ -61,9 +63,6 @@ public:
 
 
 
-class NiProperty : public NiObjectNET
-{
-};
 
 class NiFogProperty : public NiProperty
 {
@@ -142,81 +141,6 @@ namespace BSGraphics
     };
 }
 
-class SceneGraph
-{
-public:
-    virtual void VFunc00();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void VFunc03();
-    virtual void VFunc04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void UpdateControllers();
-    virtual void PerformOp();
-    virtual void AttachProperty();
-    virtual void SetMaterialNeedsUpdate();
-    virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetAppCulled();
-    virtual void GetObjectByName();
-    virtual void SetSelectiveUpdateFlags();
-    virtual void UpdateDownwardPass();
-    virtual void UpdateSelectedDownwardPass();
-    virtual void UpdateRigidDownwardPass();
-    virtual void UpdateWorldBound();
-    virtual void UpdateWorldData();
-    virtual void UpdateTransformAndBounds();
-    virtual void UpdateTransforms();
-    virtual void PreAttachUpdate();
-    virtual void PostAttachUpdate();
-    virtual void OnVisible();
-    virtual void AttachChild();
-    virtual void InsertChildAt();
-    virtual void VFunc60();
-    virtual void VFunc61();
-    virtual void VFunc62();
-    virtual void VFunc63();
-    virtual void VFunc64();
-    virtual void VFunc65();
-    virtual void UpdateUpwardPass();
-    virtual float GetFarDistance();
-
-    unsigned char pad_0008[0x138];
-    NiCamera* spCamera;
-};
 
 class Sky
 {

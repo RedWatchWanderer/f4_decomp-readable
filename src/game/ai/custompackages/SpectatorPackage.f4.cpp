@@ -20,6 +20,7 @@
 #include "types/PackageSchedule.h"
 #include "types/BGSTopicSubtypeUnion.h"
 #include "types/PackageEventAction.h"
+#include "NiAVObject.h"
 
 // @f4 0x140f59490
 namespace ns_SpectatorPackage_Update {
@@ -522,7 +523,6 @@ public:
     char pad08[0xc8 - 0x08];
 };
 
-class NiAVObject;
 class SpectatorPackage : public TESPackage {
 public:
     void MakeCombatComment(Actor* apActor, bool bflag);
@@ -907,17 +907,6 @@ public:
 
 static_assert(sizeof(SpectatorThreatInfo) == 64, "SpectatorThreatInfo layout");
 
-// src: modding community, package flags and schedule settings
-struct PACKAGE_DATA
-{
-    unsigned int iPackFlags;
-    unsigned char cPackType;
-    unsigned char cInterruptOverrideType;
-    unsigned char ucMaxSpeed;
-    unsigned char procedureType;
-    unsigned short iFOBehaviorFlags;
-    unsigned short iPackageSpecificFlags;
-};
 
 struct TESPackageSchedule
 {

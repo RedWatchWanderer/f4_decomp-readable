@@ -38,6 +38,8 @@
 #include "types/CombatGroup.h"
 #include "types/TESCombatStyle.h"
 #include "types/CombatEventSource.h"
+#include "types/CombatInventoryItemSlot.h"
+#include "types/BGSMaterialSwap.h"
 
 // @f4 0x14104da10
 namespace ns_CombatInventoryItem_ctor_BGSObjectInstance {
@@ -1039,12 +1041,6 @@ public:
 };
 
 
-// The equip slot an item is used from.  src: PC_PDB_2019 CombatInventoryItemSlot
-class CombatInventoryItemSlot {
-public:
-    const BGSEquipSlot* pEquipSlot;
-    int32_t Slot;
-};
 
 // An item in a combat inventory; the bases are not modelled.  src: PC_PDB_2019 CombatInventoryItem (layout)
 class CombatInventoryItem {
@@ -1338,7 +1334,6 @@ public:
 };
 
 class EnchantmentItem;
-class BGSMaterialSwap;
 
 // An armor; the bases before the instance data are not modelled.  src: PC_PDB_2019 TESObjectARMO (layout)
 class TESObjectARMO : public TESForm {
@@ -2063,7 +2058,6 @@ public:
 
 extern const float real_3c23d70a;
 
-class CombatGroup;
 class TESCombatStyle;
 
 class CombatController

@@ -7,7 +7,6 @@
 
 // @f4 0x141c70290
 namespace ns_NiPSysEmitterDeclinationCtlr_CreateClone {
-class NiCloningProcess;
 // NiPSysEmitterDeclinationCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
 

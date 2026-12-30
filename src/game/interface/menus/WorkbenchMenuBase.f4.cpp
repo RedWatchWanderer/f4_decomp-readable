@@ -23,6 +23,8 @@
 #include "types/ExtraDataList.h"
 #include "types/BGSInventoryItem.h"
 #include "types/TBO_InstanceData.h"
+#include "types/ScrapHeap.h"
+#include "types/TESContainer.h"
 
 // @f4 0x140bea5a0
 #pragma push_macro("SF_INLINE")
@@ -918,7 +920,6 @@ namespace BSContainer {
     };
 }
 
-class ScrapHeap;
 
 // A BSTArray in scrap memory.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -977,7 +978,6 @@ struct BSTTuple {
     B second;
 };
 
-class TESContainer;
 
 // The handle bits of a reference.  src: PC_PDB_2019 (class name)
 template <int IndexBits, int AgeBits>

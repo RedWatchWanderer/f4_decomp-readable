@@ -26,6 +26,8 @@
 #include "TESObjectREFR.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/ScrapHeap.h"
+#include "types/LOADED_REF_DATA.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14147a4c0
 namespace ns_GameScript_DistanceEventHandler_Update {
@@ -1294,7 +1296,6 @@ bool DistanceEventData::LoadAndCreate(
 namespace ns_GameScript_Internal_DistanceEventData_GetObjectA {
 class TESBoundObject;
 class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class BSActiveGraphIfInactiveEvent;
 
@@ -1333,9 +1334,6 @@ public:
 };
 
 
-template <class T, class A = BSTArrayHeapAllocator>
-class BSTArray : public A, public BSTArrayBase {
-};
 
 
 

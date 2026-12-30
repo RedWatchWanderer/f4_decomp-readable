@@ -12,6 +12,8 @@
 #include "havok_base.h"
 #include "types/hkGeometry.h"
 #include "types/hknpShapeInstanceIdDiscriminant.h"
+#include "shared/hkSignal.h"
+#include "types/hkSignal0.h"
 
 // @f4 0x14165c4a0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -261,21 +263,6 @@ public:
 
 
 
-// A list of callbacks.  src: modding community (Buffout 4 PDB)
-class hkSignal {
-public:
-    HK_FORCE_INLINE hkSignal() : m_slots(0) {}
-    HK_FORCE_INLINE ~hkSignal() { destroy(); }
-    // src: PC_PDB_2019 (bound name)
-    void destroy();
-    void* m_slots;
-};
-// A signal whose callbacks take no arguments.  src: modding community (Buffout 4 PDB)
-class hkSignal0 : public hkSignal {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void fire();
-};
 // A signal whose callbacks take one argument.  src: modding community (Buffout 4 PDB)
 template <class P0>
 class hkSignal1 : public hkSignal {

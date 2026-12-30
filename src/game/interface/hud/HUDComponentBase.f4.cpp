@@ -7,6 +7,7 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "types/HUDModeInitParams.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 // @f4 0x140a22a70
 namespace ns_HUDComponentBase_ctor {
@@ -136,7 +137,6 @@ public:
     uint8_t pad40[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 enum BSEventNotifyControl {
     kContinue = 0,
 };

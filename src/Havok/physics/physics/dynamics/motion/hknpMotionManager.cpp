@@ -64,12 +64,6 @@
 namespace ns_hknpMotionManager_MotionIterator_ctor {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-struct hknpMotion
-{
-    uint8_t unknown000[0x3f];
-    uint8_t m_spaceSplitterWeight;
-    uint8_t unknown040[0x40];
-};
 
 struct hknpMotionManager
 {
@@ -1316,9 +1310,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memory
 void hkLifoAllocator_slowBlockFree(void* allocator, void* p, int numBytes);  // hkLifoAllocator::slowBlockFree
 
 
-struct hknpMotionId {
-    char bytes[0x4];
-};
 
 struct Buffer {
     hknpMotionId* m_p;  // 00
@@ -1754,10 +1745,6 @@ namespace ns_hkArray_hknpMotionId_hkContainerHeapAllocator_pushBack {
 // Common/Base/Container/hkContainerAllocators.h
 // src: PC_PDB_2019 0x1414e2750 (the real name: void hkArray<struct hknpMotionId,struct hkContainerTempAllocator>::pushBack(struct hknpMotionId const &)); 0x1414d7200 (hkArrayUtil::_reserveMore)
 
-struct hknpMotionId
-{
-    uint8_t unknown000[0x4];
-};
 
 class hkMemoryAllocator;
 

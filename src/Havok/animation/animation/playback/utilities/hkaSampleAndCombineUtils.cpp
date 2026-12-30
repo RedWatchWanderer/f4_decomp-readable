@@ -543,7 +543,6 @@ void hkaSampleAndCombineUtils_copyReferencePose_hkaSkeleton(hkQsTransformf* a, v
 }   // namespace ns_hkaSampleAndCombineUtils_copyReferencePose_hkaSkeleton
 
 // @f4 0x141889b90
-namespace ns_hkaSampleAndCombineUtils_copyReferencePose_uint {
 class hkaSampleAndCombineUtils
 {
 public:
@@ -559,7 +558,6 @@ void hkaSampleAndCombineUtils::copyReferencePose(hkQsTransformf* pose, float* fl
     hkString::memCpy16(pose, referencePose, static_cast<int>(numBones * (sizeof(hkQsTransformf) / 16)));
     hkString::memCpy4(floats, referenceFloats, static_cast<int>(numFloats));
 }
-}   // namespace ns_hkaSampleAndCombineUtils_copyReferencePose_uint
 
 // @f4 0x141889bf0
 int hkMath_min2_unsigned_int_unsigned_int_hkaSampleAndCombineUtils(int apArg1, int apArg2)

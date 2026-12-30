@@ -251,7 +251,6 @@ void BSFaceCustomizationShader::RestoreTechnique(uint32_t technique)
 
 // @f4 0x142884090
 namespace ns_BSFaceCustomizationShader_SetupMaterial {
-class BSShaderMaterial;
 
 class BSFaceCustomizationShader {
 public:

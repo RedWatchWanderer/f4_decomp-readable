@@ -2,6 +2,27 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include <stdint.h>
+#include "types/NiRTTI.h"
+#include "types/NiNode.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiStream.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141c36cb0
 // Compares a compressed color B-spline interpolator with another: equal when their base data are equal and both
@@ -10,31 +31,11 @@
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
 
 // Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
 // src: RTTI (NiBSplineColorInterpolator)
@@ -68,7 +69,6 @@ bool NiBSplineCompColorInterpolator::NiBSplineCompColorInterpolator_IsEqual(NiOb
 }
 
 // @f4 0x141c36e50
-struct NiColorA {float r,g,b,a;};
 struct NiBSplineData {
     void NiBSplineData_GetCompactedValueDegree3(float time,NiColorA* output,int dimension,void* data,unsigned int start,float bias,float multiplier);
 };

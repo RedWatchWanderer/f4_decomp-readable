@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "shared/HandleManager.h"
 #include "types/BSPathingAvoidNode.h"
+#include "types/MiddleLowProcessData.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -273,7 +274,6 @@ void Actor_MakeMovementParametersRun(Actor* apActor, BSTSmartPointer<IMovementPa
 void Actor_SetPathfindingFlee(Actor* apActor, const BSTSmartPointer<PathingRequestFlee, BSTSmartPointerIntrusiveRefCount>& arReq);
 TESWorldSpace* TESObjectREFR_GetWorldSpace(TESObjectREFR* apRef);
 
-class MiddleLowProcessData;
 class HighProcessData;
 class AIProcess
 {

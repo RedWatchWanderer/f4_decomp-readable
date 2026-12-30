@@ -42,6 +42,9 @@
 #include "types/TBO_InstanceData.h"
 #include "types/ExtraDataList.h"
 #include "types/BGSDamageType.h"
+#include "types/ScrapHeap.h"
+#include "AIProcess.h"
+#include "types/EquippedItemData.h"
 
 // @f4 0x140ca5280
 namespace ns_ActorUtils_lambda_3917b636_operator_call {
@@ -331,7 +334,6 @@ bool Actor::ActorUtils_PlayerHasHealObjectForTargetActor()
 // @f4 0x140ca55d0
 namespace ns_ActorUtils_PlayerCanCommandHealTarget {
 class AIProcess;
-class Actor;
 enum COMMAND_TYPE {};
 class PlayerCharacter;
 namespace ActorUtils { bool PlayerHasHealObjectForTargetActor(Actor const &); }
@@ -339,10 +341,6 @@ namespace ActorUtils { bool PlayerCanCommandHealTarget(Actor const & arActor); }
 class AIProcess {
 public:
     COMMAND_TYPE QCommandType();
-};
-class Actor {
-public:
-    bool GetCanDoFavor(bool) const;
 };
 class PlayerCharacter {
 public:
@@ -731,15 +729,8 @@ namespace ns_ActorUtils_IsIncorrectHealObject {
 // ActorUtils::IsIncorrectHealObject: whether a heal item is the wrong kind for the actor (a stimpak on a robot,
 // a robot repair kit on anyone else).
 
-class BGSKeyword;
-class TBO_InstanceData;
 class TESBoundObject;
 
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class IKeywordFormBase
 {
@@ -1080,7 +1071,6 @@ extern "C" void* ActorUtils_GetKeywordForType(void* self, int index)
 
 // @f4 0x140ca5d20
 namespace ns_ActorUtils_ChangeAnimArchetype {
-class BGSKeyword : public TESForm {};
 
 // The value AIProcess::SetArchetypeChangeType takes; 2 = the anim archetype changed.
 enum ArchetypePendingChangeType : unsigned char {};
@@ -1567,7 +1557,6 @@ bool ActorUtils_CanAlterActorValue(Actor& apArg1, ActorValueInfo* apArg2)
 
 // @f4 0x140ca64b0
 namespace ns_ActorUtils_IsConditionDismembered {
-struct ExtraDataList;
 
 struct Actor
 {
@@ -1633,7 +1622,6 @@ bool ActorUtils_IsConditionDismembered(Actor* owner, const void* tag)
 
 // @f4 0x140ca6740
 namespace ns_ActorUtils_GetDrawnWeaponWeight {
-class AIProcess;
 struct Actor
 {
     uint8_t unknown000[0x134];
@@ -2660,7 +2648,6 @@ uint32_t BSCRC32_CRC_BGSDamageType_BSIntToType(uint64_t* source, uint32_t seed, 
 
 // @f4 0x140ca7fb0
 namespace ns_BSTArray_CopyTo_EquippedItem {
-class TBO_InstanceData;
 class BGSEquipSlot;
 
 // src: PC_PDB_2019 (BGSObjectInstance; operator= is out of line, BGSObjectInstance_operator_assign)
@@ -2673,10 +2660,6 @@ public:
     TBO_InstanceData* pInstanceData;
 };
 
-// src: RTTI (EquippedItemData)
-class EquippedItemData : public NiRefObject
-{
-};
 
 
 // src: PC_PDB_2019 (EquippedItem)
@@ -3449,11 +3432,6 @@ extern "C" void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
 
 class BGSInventoryList;
-struct TESObjectREFR
-{
-    uint8_t unk00[0xf8];
-    BGSInventoryList* pInventoryList;
-};
 
 extern "C" void TESObjectREFR_ForEachEquippedItem_ResistanceCollection(TESObjectREFR* self, void* param)
 {
@@ -4380,8 +4358,6 @@ namespace BSContainer
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-class BGSDamageType;
-class ScrapHeap;
 
 // src: reasoned layout from the scatter table lookup and PC_PDB_2019 SetAt signature.
 struct ScatterEntry

@@ -29,9 +29,6 @@ public:
     };
 };
 
-class hknpCharacterStateManager : public hkReferencedObject
-{
-};
 
 class hknpCharacterContext : public hkReferencedObject
 {

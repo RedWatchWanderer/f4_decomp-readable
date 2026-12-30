@@ -88,7 +88,6 @@ extern "C" void BSStateMachineCallbackSingleton_KillSDM()
 
 // @f4 0x141710430
 namespace ns_BSStateMachineCallbackSingleton_OnActivateImpl {
-class BSStateMachineCallbackSingleton;
 void* BShkbAnimationGraphHelpers_GetGraphFromContext(void* object);
 void BShkbAnimationGraph_PushSpeedContour(void* destination, void* source, void* object);
 
@@ -289,11 +288,6 @@ void BSStateMachineCallbackSingletonSDM::KillSDM()
 
 // @f4 0x1417107d0
 namespace ns_BSTSingletonSDMBase_KillSDM_BSStateMachineCallbackSingleton {
-// BSStateMachineCallbackSingleton: the singleton object (destroyed through its virtual destructor).
-class BSStateMachineCallbackSingleton {
-public:
-    virtual ~BSStateMachineCallbackSingleton();
-};
 
 extern BSStateMachineCallbackSingleton* BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton_global;  // the singleton, constructed in a static buffer
 

@@ -44,6 +44,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSConstructibleObject.h"
 #include "NiAVObject.h"
+#include "types/GameMenuBase.h"
 
 // @f4 0x140beddf0
 namespace ns_WorkshopMenu_lambda_3917b636_operator_call {
@@ -526,13 +527,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const T&, BSTEventSource<T>*) = 0;
 };
 
-class GameMenuBase {
-public:
-    virtual ~GameMenuBase();
-
-private:
-    char menuState[0xe8];
-};
 
 class WorkshopMenu : public GameMenuBase, public BSTEventSink<PickRefUpdateEvent> {
 public:
@@ -6208,9 +6202,7 @@ extern "C" bool TESForm_IsCreated(void* self);
 extern "C" void BGSCreatedObjectManager_IncrementRef(void* self, void* ptr);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 
-class TESForm;
 class TESBoundObject;
-class NiAVObject;
 struct BaseLoadedInventoryModel {
     TESForm* spItemBase;
     TESBoundObject* pModelObj;

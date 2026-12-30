@@ -34,6 +34,7 @@
 #include "BSTSingletonSDM.h"
 #include "BSTSingletonImplicit.h"
 #include "types/IAnimationStanceData.h"
+#include "types/AnimationStanceDataSingletonDBData.h"
 
 // @f4 0x1416ab540
 namespace ns_AnimationStanceDataSingleton_InitSDM {
@@ -715,7 +716,6 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Ani
 
 // @f4 0x1416abf10
 namespace ns_AutoRegisterFactory_ctor_AnimationStanceDataSingletonDBData {
-class AnimationStanceDataSingletonDBData;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 

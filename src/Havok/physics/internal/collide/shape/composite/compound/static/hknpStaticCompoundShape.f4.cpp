@@ -2729,18 +2729,6 @@ __forceinline hkMemoryAllocator& hkContainerHeapAllocator::get() const
     return hkContainerHeapAllocator_s_alloc;
 }
 
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    __forceinline hkArrayBase()
-        : m_data(nullptr), m_size(0), m_capacityAndFlags(static_cast<int>(0x80000000u))
-    {
-    }
-};
 
 template <typename T, typename Allocator = hkContainerHeapAllocator>
 class hkArray : public hkArrayBase<T> {

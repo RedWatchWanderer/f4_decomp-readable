@@ -30,6 +30,7 @@
 #include "BSTEventSource.h"
 #include "types/BSFixedStringCS.h"
 #include "types/HUDExplosiveIndicatorData.h"
+#include "types/ExplosiveIndicatorResultEvent.h"
 
 // @f4 0x140a30ae0
 namespace ns_HUDExplosivesDataModel_dtor {
@@ -47,7 +48,6 @@ public:~BSTArray() {
 };
 class HUDModes {BSTArray<HUDModeType,BSTArrayHeapAllocator> ValidHUDModesA;int ePowerArmorHUDVisibilityRule;bool bCanBeVisible;};
 struct HUDModeEvent;
-class ExplosiveIndicatorResultEvent;
 template<class T> class BSTEventSink {public:virtual ~BSTEventSink(){};};
 template<class T> class BSTEventSource {public:void UnregisterSink(BSTEventSink<T>*);};
 namespace BSTGlobalEvent {template<class T> class EventSource {unsigned char base[16];public:BSTEventSource<T> source;};}

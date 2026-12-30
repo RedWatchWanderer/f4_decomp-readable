@@ -12,6 +12,7 @@
 #include "shared/Vector4.h"
 #include "shared/hkObj.h"
 #include "fields/hkbPinBonesGenerator.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x141f51b00
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -44,12 +45,6 @@ protected:
     unsigned char nodeTail[0x18];
 };
 
-class hkbGeneratorPartitionInfo {
-public:
-    hkbGeneratorPartitionInfo() throw();
-private:
-    unsigned char state[0x28];
-};
 
 // src: RTTI.
 class hkbGeneratorSyncInfo;
@@ -368,12 +363,6 @@ protected:
     unsigned char nodeState[0x50 - 8];
 };
 
-class hkbGeneratorPartitionInfo
-{
-public:
-    hkbGeneratorPartitionInfo() throw();
-    unsigned char info[0x38];
-};
 
 // src: RTTI.
 class hkbGenerator : public hkbNode_ctor_hkFinishLoadedObjectFlag_

@@ -33,6 +33,7 @@
 #include "shared/HandleManager.h"
 #include "Actor.h"
 #include "fields/CombatBehaviorThread.h"
+#include "types/CombatBehaviorContextMagic.h"
 
 // @f4 0x14115e6c0
 namespace ns_CombatBehaviorMagic_lambda_3763db3e_ctor {
@@ -5304,7 +5305,6 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
 struct MagicSystem { public: enum CastingType { kCastingType }; };
-class CombatBehaviorContextMagic {};
 template<class Context, class FunctionType> class CombatBehaviorMemberFunc {
 public:
     FunctionType Function;

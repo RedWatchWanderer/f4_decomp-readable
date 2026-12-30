@@ -138,7 +138,6 @@ hkbnpCharacterProxyController::~hkbnpCharacterProxyController()
 }   // namespace ns_hkbnpCharacterProxyController_dtor
 
 // @f4 0x1419bfa00
-namespace ns_hkbnpCharacterProxyController_applyVelocityModifiers {
 // hkbnpCharacterProxyController::applyVelocityModifiers: uses the character controller's velocity modifiers.
 // src: symbol map (?applyVelocityModifiers@hkbnpCharacterProxyController@@UEAAX...)
 
@@ -168,7 +167,6 @@ void hkbnpCharacterProxyController::applyVelocityModifiers(const hkbContext& con
     hkbnpCharacterController::applyVelocityModifiers(context, currentOutput, desiredVelocity, gravityBlendFactor,
         timestep, newVelocityOut);
 }
-}   // namespace ns_hkbnpCharacterProxyController_applyVelocityModifiers
 
 // @f4 0x1419bfcc0
 namespace ns_hkbnpCharacterProxyController_isIntegratedWithPhysics {

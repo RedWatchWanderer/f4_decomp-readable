@@ -99,6 +99,13 @@
 #include "types/CombatPathingGoalPolicyDistract.h"
 #include "types/CombatPathingGoalPolicyFindTargetLocation.h"
 #include "types/CombatPathingGoalPolicyFlank.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehavior.h"
+#include "types/CombatBehaviorContextFlankingMovement.h"
+#include "types/CombatGroup.h"
+#include "types/CombatController.h"
+#include "Actor.h"
 
 // @f4 0x141117070
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -637,7 +644,6 @@ public:
     float fUnknown40;           // +0x40
 };
 
-class BGSLoadGameBuffer;
 
 class CombatPath : public NiRefObject {
 public:
@@ -683,10 +689,6 @@ public:
     uint32_t uiSide;            // +0x58, toggled between 0 and 1
 };
 
-class CombatBehaviorThread {
-public:
-    void Ascend();
-};
 
 // The behavior thread running on this thread (TLS).
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -716,18 +718,10 @@ extern SettingT<GameSettingCollection> fCombatFlankingDistractUpdateTimeMax;
 extern SettingT<GameSettingCollection> fCombatFlankingDistractUpdateDistance;
 extern SettingT<GameSettingCollection> fCombatFlankingDistractSwitchDirectionChance;
 
-class CombatBehavior {
-protected:
-    bool CheckTargetChanged();
-};
 
 class CombatBehaviorAction : public CombatBehavior {
 };
 
-class CombatBehaviorContextFlankingMovement {
-public:
-    bool CheckShouldDistract() const;
-};
 
 template <class Context, class Base>
 class CombatBehaviorContextChild : public Base {
@@ -2855,23 +2849,8 @@ struct CombatPath
 	MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlank* vtbl;
 };
 
-struct CombatGroup
-{
-	uint8_t pad00[0x30];
-	uint32_t MemberArray_iSize; // 0x30
-};
 
-struct CombatController
-{
-	uint8_t pad00[0x40];
-	CombatGroup* pCombatGroup; // 0x40
-};
 
-struct Actor
-{
-	uint8_t pad00[0x328];
-	CombatController* pCombatController; // 0x328
-};
 
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlank flags);
 bool CombatPathUtilities_CheckUseSharedPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlank flags);
@@ -7415,8 +7394,6 @@ template AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathin
 }   // namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyDistract
 
 // @f4 0x1411215d0
-namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFlank {
-class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
 template <class T0, class T1>
 class CombatPathingRequestGeneric;
@@ -7456,7 +7433,6 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 }
 
 template AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank>, CombatPathingRequestBuilder>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFlank
 
 // @f4 0x141121690
 namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFlankDistant {
@@ -10338,7 +10314,6 @@ public:
     CombatCoveredPath();
     char pad[0x78];
 };
-class CombatPathingGoalPolicyDistract {};
 
 extern "C" char BSTScatterTableKernel_deadbeef_BSTTuple_uchar[];
 extern "C" char CombatPathT_vftable_28[];

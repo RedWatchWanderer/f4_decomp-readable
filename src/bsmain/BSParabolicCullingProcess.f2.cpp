@@ -9,6 +9,7 @@
 #include "types/NiAccumulator.h"
 #include "types/NiCamera.h"
 #include "types/BSCullingProcess.h"
+#include "types/NiPlane.h"
 
 // @f4 0x1429777b0
 namespace ns_BSParabolicCullingProcess_TestBaseVisibility_NiBound {
@@ -60,12 +61,6 @@ namespace ns_BSParabolicCullingProcess_TestParabolicCulling {
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
 
-// A plane: its normal and the distance of the origin along that normal.
-class NiPlane {
-public:
-    NiPoint3 m_kNormal;
-    float m_fConstant;
-};
 
 
 // A pointer to an object (layout only: the data member this function reads).

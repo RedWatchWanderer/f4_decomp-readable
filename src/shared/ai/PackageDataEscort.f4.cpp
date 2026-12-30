@@ -1,12 +1,8 @@
 // Functions of shared/ai/PackageDataEscort in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/PackageLocation.h"
 
 // @f4 0x140723190
-// An object a package data owns and deletes through its virtual destructor.  src: reasoned
-class PackageLocation {
-public:
-    virtual ~PackageLocation();
-};
 
 // src: RTTI (TESPackageData)
 class TESPackageData {

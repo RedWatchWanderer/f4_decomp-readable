@@ -972,8 +972,6 @@ class NiNode;
 class NiSwitchNode;
 class NiTriStrips;
 class BSTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
 class NiGeometry;
 class NiTriBasedGeom;
 class NiTriShape;
@@ -1424,9 +1422,6 @@ void NiSkinInstance::PostCopy(NiSkinInstance* pkSkinInstance, NiCloningProcess& 
 namespace ns_NiSkinInstance_BuildBoneWorldTranformArray {
 void* NiMalloc_uint64(uint64_t size);
 
-struct NiTransform {
-    uint64_t unk00;
-};
 
 struct Head_NiSkinInstance_BuildBoneWorldTranformArray {
     uint8_t unk00[0x70];
@@ -1435,10 +1430,6 @@ struct Head_NiSkinInstance_BuildBoneWorldTranformArray {
 struct NiAVObject : Head_NiSkinInstance_BuildBoneWorldTranformArray, NiTransform {
 };
 
-struct NiSkinData {
-    uint8_t unk00[0x58];
-    uint32_t m_uiBones;  // +0x58
-};
 
 struct NiSkinInstance {
     uint8_t unk00[0x10];

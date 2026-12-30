@@ -8,6 +8,7 @@
 #include "shared/HandleManager.h"
 #include "types/CombatGroup.h"
 #include "types/CombatBlackboard.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1410f7450
 namespace ns_CombatBehaviorContextCloseMovement_CheckOutOfRange {
@@ -21,7 +22,6 @@ public:
       DeleteThis();
   }
 };
-class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0xb8 - 0x30];

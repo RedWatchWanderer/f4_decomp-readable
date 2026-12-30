@@ -53,6 +53,8 @@
 #include "types/NiFogProperty.h"
 #include "types/TESFullName.h"
 #include "types/PositionPlayerEvent.h"
+#include "shared/StreamBuffer.h"
+#include "types/GridCellArray.h"
 
 // @f4 0x141370c60
 namespace ns_BGSGameVM_lambda_3917b636_operator_call {
@@ -1160,10 +1162,6 @@ struct MenuCursor {
     void GameScript_Profiler_VMPaused(bool show);
 };
 
-struct PositionPlayerEvent {
-    uint32_t eType;
-    bool bNoLoadScreen;
-};
 
 struct MenuRoot;
 void GameVM_ForceFullUpdate(MenuRoot* root, float delay);
@@ -1934,27 +1932,6 @@ uint32_t GameVM::GetCurrentVMMenuModeTime() {
 
 // @f4 0x141374f40
 namespace ns_GameVM_GetCurrentVMGameTime {
-struct BSSpinLock
-{
-    uint32_t OwningThread;
-    volatile long count;
-
-    void Unlock()
-    {
-        const long previous = count;
-        const long remaining = previous - 1;
-        if (remaining == 0)
-        {
-            OwningThread = 0;
-            _mm_mfence();
-            _InterlockedCompareExchange(&count, 0, previous);
-        }
-        else
-        {
-            _InterlockedDecrement(&count);
-        }
-    }
-};
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 
@@ -4672,12 +4649,6 @@ void EventCallbackAdapter::EventCallbackAdapter_CallImpl()
 
 // @f4 0x141378330
 namespace ns_LatentCallback_SaveImpl {
-// Write buffer of a save stream: capacity, start of the data, write cursor.
-struct StreamBuffer {
-    size_t capacity;
-    char* start;
-    char* cursor;
-};
 
 class BSStorage {
 public:
@@ -6510,19 +6481,6 @@ void MagicTarget::ForEachActiveEffect(Arg* arg)
 // @f4 0x14137a050
 namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a {
 class TESFileArray;
-struct TESObjectCELL
-{
-    void* vtable_00;
-    TESFileArray* SourceFiles;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* strFullName;
-    void* GrassCreateLock;
-    void* GrassTaskLock;
-    unsigned int field_40;
-    unsigned char cCellState;
-};
 
 struct GridCellArray
 {
@@ -6631,7 +6589,6 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
-class GridCellArray;
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;
@@ -10731,10 +10688,6 @@ void BSTScatterTableBase_dtor_uint64_uint(Collection* object)
 
 // @f4 0x14137ebd0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_06310060_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -10756,10 +10709,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_06310060_dtor()
 
 // @f4 0x14137ebf0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_381c7b3e_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -10781,10 +10730,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_381c7b3e_dtor()
 
 // @f4 0x14137ec10
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4483c9eb_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -10806,10 +10751,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_4483c9eb_dtor()
 
 // @f4 0x14137ec30
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_452e3826_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -10831,10 +10772,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_452e3826_dtor()
 
 // @f4 0x14137ec50
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4b1b5559_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -10856,10 +10793,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_4b1b5559_dtor()
 
 // @f4 0x14137ec70
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -10881,10 +10814,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_dtor()
 
 // @f4 0x14137ec90
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ad1e7e20_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -10906,10 +10835,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_ad1e7e20_dtor()
 
 // @f4 0x14137ecb0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c44894a3_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -10931,10 +10856,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_c44894a3_dtor()
 
 // @f4 0x14137ecd0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f4e053b2_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -14879,10 +14800,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4b1b5559_GetErrorMsg(Messa
 
 // @f4 0x141381f70
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_GetErrorMsg {
-struct BSFixedString
-{
-    const void* pData;
-};
 
 struct ErrorSource;
 struct CachedErrorMessage

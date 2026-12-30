@@ -9,6 +9,7 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "types/BGSAction.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1409e7fc0
 namespace ns_BuildABot_InputHandler_HandleEvent_ButtonEvent {
@@ -35,7 +36,6 @@ const BSFixedString& QRotateRight();
 }
 
 
-class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     virtual void vfunc74();

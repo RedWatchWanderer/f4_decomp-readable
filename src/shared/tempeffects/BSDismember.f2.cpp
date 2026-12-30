@@ -8,6 +8,9 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "types/NiCloningProcess.h"
+#include "types/BSCloningProcess.h"
+#include "types/BSGeometrySegmentData.h"
+#include "types/DISMEMBERMENT_CREATION_DATA.h"
 
 // @f4 0x1402af2d0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -113,7 +116,6 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
 extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired) throw();
 
-class BSCloningProcess : public NiCloningProcess {};
 
 class NiRefObject {
 public:
@@ -325,7 +327,6 @@ namespace ns_BSTArray_ForEach_lambda_49bfad98 {
 // src: reasoned, PC_PDB_2019 0x1402b85f0 (BSTArray of BSSubIndexTriShape pointers, ForEach with a BSDismember lambda)
 
 
-class BSGeometrySegmentData;
 
 // BSGeometrySegmentData::FindClosestValidCutOffset
 extern "C" float BSGeometrySegmentData_FindClosestValidCutOffset(const BSGeometrySegmentData* self, unsigned int auiBone, const BSFixedString* arName, float afOffset);
@@ -351,13 +352,6 @@ public:
     virtual BSGeometrySegmentData* GetSegmentData();   // 0x1d8
 };
 
-struct DISMEMBERMENT_CREATION_DATA
-{
-    uint8_t pad[0x80];
-    float fCutOffset;          // 0x80
-    uint8_t pad2[0x10];
-    unsigned int uiSeg;    // 0x94
-};
 
 struct NiNode
 {

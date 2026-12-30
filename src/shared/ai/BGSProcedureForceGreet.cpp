@@ -22,6 +22,7 @@
 #include "types/TESPackage.h"
 #include "types/IPackageDataAIWorldLocationHandle.h"
 #include "shared/HandleTarget.h"
+#include "Actor.h"
 
 // @f4 0x1406e0c10
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -488,12 +489,6 @@ public:
 
 void BGSProcedureDialogueActivateExecState_Process(BGSProcedureDialogueActivateExecState* pState, BGSProcessContext& arContext);
 
-class AIProcess;
-struct Actor
-{
-    char pad00[0x300];
-    AIProcess* pCurrentProcess;  // 0x300
-};
 
 struct BGSProcessParams
 {
@@ -1204,7 +1199,6 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureForceGreetParamTypes(void
 }   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureForceGreetParamTypes
 
 // @f4 0x1406e1840
-namespace ns_BSTDerivedCreator_BGSProcedureForceGreet_IProcedure_scalar_deleting_dtor {
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -1234,7 +1228,6 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureForceGreet_IProcedure_Sca
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureForceGreet_IProcedure_scalar_deleting_dtor
 
 // @f4 0x1406e1890
 namespace ns_BGSProcedureForceGreet_scalar_deleting_dtor {

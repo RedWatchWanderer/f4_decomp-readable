@@ -8,6 +8,7 @@
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
 #include "types/hkLocalFrame.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141ee1cc0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -537,9 +538,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 
@@ -632,9 +630,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 

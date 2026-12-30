@@ -93,6 +93,8 @@
 #include "types/BGSWorldLocation.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatController.h"
+#include "types/BSPathingNode.h"
+#include "types/CombatPathStateChangeEvent.h"
 
 // @f4 0x14089c520
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1386,33 +1388,10 @@ void CombatController::CombatController_SetDefaultTargetSelector(CombatTargetSel
 }   // namespace ns_CombatController_SetDefaultTargetSelector
 
 // @f4 0x14089ed40
-namespace ns_CombatController_ChangeStance {
 // Stand-in for the class this setter belongs to; only the field this
 // function touches is known. Fields are named at their offsets.
-class CombatGroup;
 class CombatState;
 class CombatInventory;
-class CombatBlackboard;
-class CombatBehaviorController;
-struct CombatController {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* Map_pTerminator;
-    void* unk20;
-    void* Map_pTable;
-    void* Lock;
-    void* unk38;
-    CombatGroup* pCombatGroup;
-    CombatState* pCombatState;
-    CombatInventory* pCombatInventory;
-    CombatBlackboard* pCombatBlackboard;
-    CombatBehaviorController* pBehaviorController;
-    void* unk68;
-    void* unk70;
-    int   eDesiredStance;
-    bool ChangeStance(int value);
-};
 static_assert(offsetof(CombatController, eDesiredStance) == 0x78, "unk78 offset");
 
 bool CombatController_UpdateStance(CombatController* obj);
@@ -1422,7 +1401,6 @@ bool CombatController::ChangeStance(int value) {
     eDesiredStance = value;
     return CombatController_UpdateStance(this);
 }
-}   // namespace ns_CombatController_ChangeStance
 
 // @f4 0x14089ed50
 // Stand-in for the object that keeps two copies of the same value.
@@ -1453,18 +1431,10 @@ void CombatController::ClearStance() { eDesiredStance = 0; }
 
 // @f4 0x14089ef30
 namespace ns_CombatController_ProcessEvent {
-class CombatController;
 extern "C" void CombatPathUtilities_StartFollowingPath(void* a, void* b);
 extern "C" void CombatController_UpdateStance(void* self);
 
-class Actor;
 class CombatPath;
-struct CombatPathStateChangeEvent {
-    Actor* pAttacker;
-    CombatPath* pPath;
-    uint32_t uiOldState;
-    uint32_t uiNewState;
-};
 
 extern "C" void CombatController_ProcessEvent(CombatController* self, const CombatPathStateChangeEvent& param)
 {
@@ -1604,13 +1574,6 @@ void CombatController::PauseCombat()
 }   // namespace ns_CombatController_PauseCombat
 
 // @f4 0x14089ffb0
-namespace ns_CombatController_UnPauseCombat {
-// src: reasoned name. The fields this function touches.
-struct CombatController {
-    char unk0[0x18b];
-    bool bPaused;  // 18b
-    void UnPauseCombat();
-};
 
 void CombatController_StartBehaviorController(CombatController* record);  // the follow-up
 
@@ -1620,7 +1583,6 @@ void CombatController::UnPauseCombat()
     bPaused = false;
     CombatController_StartBehaviorController(this);
 }
-}   // namespace ns_CombatController_UnPauseCombat
 
 // @f4 0x14089ffd0
 namespace ns_CombatController_ShutdownCombat {
@@ -1908,7 +1870,6 @@ class CombatController;
 class CombatArea;
 class CombatTargetSelector;
 class CombatObject;
-class TESCombatStyle;
 class TESObjectREFR;
 
 
@@ -2401,7 +2362,6 @@ bool CombatController_GetViewLocation(Source* source, Vec3* out)
 
 // @f4 0x1408a0b00
 namespace ns_CombatController_CheckCombatArea {
-class Actor;
 struct Local
 {
     uint8_t unk00[0x20];
@@ -2920,11 +2880,6 @@ class TESFile;
 class TESWorldSpace;
 
 
-// src: PC_PDB_2019 0x14040bcb0
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-    BGSWorldLocation GetWorldLocation() const;
-};
 
 
 // src: PC_PDB_2019 0x140023870
@@ -6113,11 +6068,6 @@ uint32_t BSTArray_BSPathingStart_BSScrapArrayAllocator_ForEach_lambda_7425715b(E
 
 // @f4 0x1408a4b20
 namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_ForEach_lambda_7a02edfb {
-// Pathing node element: 72 bytes. // src: PDB 1.10.155
-struct BSPathingNode
-{
-    char reserved[72];
-};
 
 // Combat area: its sixth virtual checks a pathing location. // src: PDB 1.10.155
 struct CombatArea
@@ -11206,22 +11156,6 @@ bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t c
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : object(0) {}
-
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // src: PC_PDB_2019 (class name)
 class CombatArea : public NiRefObject

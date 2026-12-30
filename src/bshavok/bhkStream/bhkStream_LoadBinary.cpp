@@ -17,6 +17,12 @@
 #include "types/BSPointerAllocator.h"
 #include "types/NiObjectGroup.h"
 #include "types/NiSearchPath.h"
+#include "types/hkClass.h"
+#include "types/hkClassEnum.h"
+#include "types/hkCustomAttributes.h"
+#include "types/hkRootLevelContainer.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkResource.h"
 
 template<class T0, int V1> class BSTSmallArray;
 template<class T0> class NiTLargePrimitiveArray;
@@ -24,12 +30,7 @@ template<class T0, class T1> class NiTPointerMap;
 template<class T0> class NiTPointerAllocator;
 template<class T0, class T1, class T2> class NiTMapBase;
 class NiStream;
-class hkClass;
-class hkClassEnum;
-class hkCustomAttributes;
 class hkObjectResource;
-class hkRootLevelContainer;
-class hkClassNameRegistry;
 class hkTypeInfoRegistry;
 class hkVtableClassRegistry;
 
@@ -224,19 +225,6 @@ public:
     }
 };
 
-// src: hk2014_1_0_r1 Common/Serialize/Resource/hkResource.h
-class hkResource : public hkReferencedObject
-{
-public:
-    struct Export;
-    struct Import;
-    virtual const char* getName() const = 0;
-    virtual ~hkResource() {}
-    virtual void callDestructors() {}
-    virtual void getImportsExports(hkArray<Import>& impOut, hkArray<Export>& expOut) const = 0;
-    virtual void* getContentsPointer(const char* typeName, const hkTypeInfoRegistry* typeRegistry) const = 0;
-    virtual const char* getContentsTypeName() const = 0;
-};
 
 // src: hk2014_1_0_r1 Common/Serialize/Resource/hkObjectResource.h
 class hkObjectResource : public hkResource

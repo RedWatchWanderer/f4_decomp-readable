@@ -34,6 +34,9 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiStream.h"
+#include "types/NiInterpolator.h"
+#include "NiObjectNET.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x141c1c1c0
 namespace ns_NiMultiTargetTransformController_CopyMembers {
@@ -238,7 +241,6 @@ inline void PairSaveBinary(PairStream& stream, const T& value)
     output->bytesDone += output->Write(&value, sizeof(T));
 }
 
-class NiObject;
 
 // src: modding community (NiStream: SaveLinkID is vtable slot 11; its output stream at +0x3A0)
 class NiStream {
@@ -372,9 +374,6 @@ void MemoryManager_UpdateInitState(void*, void*);
 void NiTimeController_dtor(void*);
 void NiFree_NiMemoryDefines(void*);
 
-struct NiBlendTransformInterpolator {
-    virtual void Destroy(int flags);
-};
 
 struct NiMultiTargetTransformController {
     void* vtable;
@@ -697,7 +696,6 @@ NiBlendTransformInterpolator* NiMultiTargetTransformController::NiMultiTargetTra
 namespace ns_NiMultiTargetTransformController_GuaranteeTimeRange {
 // src: reasoned. One interpolator held inline by the controller (72 bytes); vtable slot 53 updates it with the time
 // and weight the controller was given.
-class NiInterpolator;
 class NiBlendTransformInterpolator {
 public:
     virtual ~NiBlendTransformInterpolator();
@@ -766,8 +764,6 @@ public:
 };
 
 // src: RTTI (.?AVNiMultiTargetTransformController@@); fields from this function
-class NiObjectNET;
-class NiTimeController;
 class NiMultiTargetTransformController {
 public:
     virtual ~NiMultiTargetTransformController();
@@ -1160,18 +1156,6 @@ void MemoryManager_UpdateInitState(void*,void*);
 void MemoryManager_Deallocate(void*,void*,int);
 void NiBlendInterpolator_dtor(void* object);
 
-struct NiBlendTransformInterpolator
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t m_pkInterpArray;
-    uint64_t m_pkSingleInterpolator;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-};
 
 struct ArrayHeader_141c1d170
 {

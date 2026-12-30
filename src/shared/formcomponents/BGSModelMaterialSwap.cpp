@@ -878,7 +878,6 @@ BGSModelMaterialSwap* BGSModelMaterialSwap_GetAsModelMaterialSwap(BGSModelMateri
 }   // namespace ns_BGSModelMaterialSwap_GetAsModelMaterialSwap
 
 // @f4 0x140054070
-namespace ns_NiRTTI_GetBaseRTTI {
 struct NiRTTI
 {
     uint8_t unk00[0x8];
@@ -891,7 +890,6 @@ uint64_t NiRTTI::GetBaseRTTI() const
 {
     return m_pkBaseRTTI;
 }
-}   // namespace ns_NiRTTI_GetBaseRTTI
 
 // @f4 0x140054080
 struct RuntimeBitMaskOwner;
@@ -949,7 +947,6 @@ unsigned char TESForm_GetTemporary(const Record* record)
 }
 
 // @f4 0x1400540e0
-namespace ns_BSShaderProperty_GetWritableMaterial {
 struct BSShaderProperty
 {
     uint8_t unk00[0x58];
@@ -962,7 +959,6 @@ uint64_t BSShaderProperty::GetWritableMaterial() const
 {
     return pMaterial;
 }
-}   // namespace ns_BSShaderProperty_GetWritableMaterial
 
 // @f4 0x1400540f0
 namespace ns_NiObject_IsKindOf_BGSModelMaterialSwap {
@@ -1096,7 +1092,6 @@ uintptr_t BSGeometry_QShaderProperty(const void* record)
 }
 
 // @f4 0x140054330
-namespace ns_BSLightingShaderProperty_QWritableLightingShaderMaterial {
 struct BSLightingShaderProperty
 {
     uint8_t unk00[0x58];
@@ -1109,7 +1104,6 @@ uint64_t BSLightingShaderProperty::QWritableLightingShaderMaterial() const
 {
     return pMaterial;
 }
-}   // namespace ns_BSLightingShaderProperty_QWritableLightingShaderMaterial
 
 // @f4 0x140054340
 namespace ns_BSResource_EntryDBBase_QueueRelease {

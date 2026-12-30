@@ -1,4 +1,7 @@
 #include "f4_common.h"
+#include "TESForm.h"
+#include "types/TBO_InstanceData.h"
+#include "shared/BGSObjectInstance.h"
 
 // addr: 0x14089b9f0
 // src: PC_PDB_2019 0x14089b9f0
@@ -18,13 +21,6 @@ struct LocalCombatStaticBlackboardMemberArray
     unsigned int size;
 };
 
-class TESForm;
-class TBO_InstanceData;
-struct BGSObjectInstance
-{
-    TESForm* pObject;
-    TBO_InstanceData* spInstanceData;
-};
 
 // BSTSingletonImplicit<CombatStaticBlackboardMemberArray<...> >::QInstance
 LocalCombatStaticBlackboardMemberArray& BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();

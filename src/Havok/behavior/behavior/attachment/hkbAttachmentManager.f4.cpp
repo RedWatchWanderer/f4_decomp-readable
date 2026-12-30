@@ -225,7 +225,6 @@ struct hkCriticalSectionLock
     void*& m_section;
 };
 
-class hkCriticalSection;
 class hkbAttachmentManager
 {
 public:
@@ -503,11 +502,9 @@ hkLocalArray<hkbAttachmentInstance*>::~hkLocalArray()
 }   // namespace ns_hkLocalArray_hkbAttachmentInstance_dtor
 
 // @f4 0x1418c88e0
-namespace ns_hkbAttachmentTargets_dtor {
 
 
 
-class hkLocalFrame;
 class hkbCharacter;
 
 // src: PC_PDB_2019 (class name)
@@ -531,4 +528,3 @@ struct hkbAttachmentTargets {
 hkbAttachmentTargets::~hkbAttachmentTargets()
 {
 }
-}   // namespace ns_hkbAttachmentTargets_dtor

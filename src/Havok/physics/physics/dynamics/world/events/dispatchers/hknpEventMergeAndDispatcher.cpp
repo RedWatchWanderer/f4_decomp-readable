@@ -50,7 +50,6 @@ struct hknpTriggerEvent : hknpBinaryBodyEvent {
 };
 class hknpWorld;
 class hknpSolverData;
-class hknpSimulationThreadContext;
 struct hknpEventHandlerInput {
   hknpWorld* m_world;
   hknpSolverData* m_solverData;

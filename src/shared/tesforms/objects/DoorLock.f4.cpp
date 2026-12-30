@@ -1,12 +1,9 @@
 // Functions of shared/tesforms/objects/DoorLock in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14030b6b0
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

@@ -9,6 +9,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "Setting.h"
+#include "shared/NiColor.h"
 
 // @f4 0x141bb57d0
 namespace ns_NiLight_CopyMembers {
@@ -117,12 +118,6 @@ inline void PairSaveBinary(NiStream& stream, const T& value)
     output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
-// src: modding community (NiColor: three floats, streamed by its own LoadBinary)
-struct NiColor {
-    float r;
-    float g;
-    float b;
-};
 
 // src: RTTI (.?AVNiLight@@, an NiAVObject); the fields this function streams
 struct NiLight {
@@ -204,12 +199,6 @@ inline void PairSaveBinary(NiStream& stream, const T& value)
     output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
-// src: modding community (NiColor: three floats, streamed by its own SaveBinary)
-struct NiColor {
-    float r;
-    float g;
-    float b;
-};
 
 // src: RTTI (.?AVNiLight@@, an NiAVObject); the fields this function streams
 struct NiLight {

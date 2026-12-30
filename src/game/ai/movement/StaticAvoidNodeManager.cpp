@@ -28,6 +28,7 @@
 #include "types/StaticAvoidNodeArray.h"
 #include "types/StaticAvoidNode.h"
 #include "types/ScrapHeap.h"
+#include "NiPoint3.h"
 
 // @f4 0x140f4d2e0
 namespace ns_StaticAvoidNodeManager_ctor {
@@ -445,9 +446,6 @@ struct TableGuard {
       lock->Unlock();
     }
   }
-};
-struct NiPoint3 {
-  float x, y, z;
 };
 struct Sphere {
   NiPoint3 center;

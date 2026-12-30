@@ -135,7 +135,6 @@ void hknpScaledConvexShapeBase::calcAabb(const hkTransformf &transform, hkAabb &
 // @f4 0x1416df630
 namespace ns_hknpScaledConvexShapeBase_getNumberOfSupportVertices {
 struct hknpScaledConvexShapeBase;
-struct hknpShape;
 
 struct hknpScaledConvexShapeBase
 {
@@ -143,18 +142,6 @@ struct hknpScaledConvexShapeBase
     hknpShape* m_coreShape; // +0x30
 };
 
-struct hknpShape
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void getType();
-    virtual void calcSize();
-    virtual void calcAabb();
-    virtual void getMutationSignals();
-    virtual void getNumberOfSupportVertices();
-};
 
 
 void hknpScaledConvexShapeBase_getNumberOfSupportVertices(const hknpScaledConvexShapeBase* apArg1)
@@ -304,7 +291,6 @@ void hknpScaledConvexShapeBase::convertVertexIdsToVertices(unsigned char const *
 // @f4 0x1416dfad0
 namespace ns_hknpScaledConvexShapeBase_getNumberOfFaces {
 struct hknpScaledConvexShapeBase;
-struct hknpShape;
 
 struct hknpScaledConvexShapeBase
 {
@@ -312,22 +298,6 @@ struct hknpScaledConvexShapeBase
     hknpShape* m_coreShape; // +0x30
 };
 
-struct hknpShape
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void getType();
-    virtual void calcSize();
-    virtual void calcAabb();
-    virtual void getMutationSignals();
-    virtual void getNumberOfSupportVertices();
-    virtual void getSupportVertices();
-    virtual void getSupportingVertex();
-    virtual void convertVertexIdsToVertices();
-    virtual void getNumberOfFaces();
-};
 
 
 void hknpScaledConvexShapeBase_getNumberOfFaces(const hknpScaledConvexShapeBase* apArg1)

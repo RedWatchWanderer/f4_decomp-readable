@@ -8,6 +8,8 @@
 #include "BSTArray.h"
 #include "shared/NiColor.h"
 #include "types/ImageSpaceEffectVatsTarget.h"
+#include "types/ImageSpaceEffectParam.h"
+#include "types/ImageSpaceTexture.h"
 
 // @f4 0x142833a40
 struct Object
@@ -39,10 +41,6 @@ struct NiRefObject
     volatile long refCount; // 0x08
 };
 
-struct ImageSpaceEffectParam
-{
-    virtual ~ImageSpaceEffectParam();
-};
 
 // src: Gamebryo (NiTArray)
 struct ObjectArray
@@ -138,10 +136,6 @@ struct Vec3f {
 
 struct RenderTarget;
 class NiTexture;
-struct ImageSpaceTexture {
-    char pad[8];
-    NiTexture* pTexture;
-};
 struct ViewHolder {
     void* mode;
     ImageSpaceTexture* source;

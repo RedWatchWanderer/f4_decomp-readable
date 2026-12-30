@@ -40,6 +40,7 @@
 #include "types/BSPathingNode.h"
 #include "types/NiCamera.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/PathingTaskData.h"
 
 // @f4 0x1424a4660
 namespace ns_BSActorPathingMessageQueue_Pop {
@@ -1911,7 +1912,6 @@ public:
     RequestScatterTable kTable;
 };
 
-class PathingTaskData;
 class PathManagerImpl {
 public:
     enum PATH_MANAGER_STATE {

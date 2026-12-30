@@ -23,6 +23,7 @@
 #include "shared/BSTScatterTableBase.h"
 #include "types/HolotapeChatterEvent.h"
 #include "types/TESContainerChangedEvent.h"
+#include "types/HolotapePlayEvent.h"
 
 // @f4 0x141326bb0
 namespace ns_GameScript_InventoryEventHandler_DropAllRunningData {
@@ -203,7 +204,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
                    public BSTScatterTable<Key, Value> {};
 
 struct BSTSingletonSDMBase {};
-struct HolotapePlayEvent;
 struct TESEquipEvent;
 class GameVM;
 
@@ -1735,7 +1735,6 @@ struct TESEquipEvent {
   unsigned short uniqueID;
   bool equipped;
 };
-struct HolotapePlayEvent;
 namespace BSScript {
 class Object;
 class Variable;

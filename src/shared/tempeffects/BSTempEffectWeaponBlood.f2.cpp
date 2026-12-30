@@ -54,16 +54,6 @@ extern "C" float fWeaponBloodAlphaToRGBScale_uValue_str;
 extern "C" float fWeaponBloodFalloffThreshold_uValue_str;
 extern "C" float fWeaponBloodLifetime_uValue_str;
 
-class NiAVObject;
-struct BSTempEffectWeaponBlood {
-    uint8_t unk00[0x10];
-    float fLifetime;
-    uint8_t unk14[0xc];
-    float fAge;
-    uint8_t unk24[0xc];
-    NiAVObject* spWeapon;
-    float fBloodAmount;
-};
 
 extern "C" void BSTempEffectWeaponBlood_AddBlood(BSTempEffectWeaponBlood* self, float xmm1)
 {

@@ -167,7 +167,6 @@ void BSPSysSimpleColorModifier_RegisterStreamables(void)
 }
 
 // @f4 0x1428c6de0
-namespace ns_BSPSysSimpleColorModifier_SaveBinary {
 
 struct NiStream
 {
@@ -208,7 +207,6 @@ void BSPSysSimpleColorModifier::SaveBinary(NiStream& stream)
     NiColorA_SaveBinary(&colors[1], &stream);
     NiColorA_SaveBinary(&colors[2], &stream);
 }
-}   // namespace ns_BSPSysSimpleColorModifier_SaveBinary
 
 // @f4 0x1428c6fb0
 namespace ns_BSPSysSimpleColorModifier_CreateObject {
@@ -500,7 +498,6 @@ template <class T> struct NiPointer
     T* get() const { return m_pObject; }
     operator T*() const { return get(); }
 };
-struct BSShaderMaterial;
 struct BSShaderProperty
 {
     char propertyState[0x58];

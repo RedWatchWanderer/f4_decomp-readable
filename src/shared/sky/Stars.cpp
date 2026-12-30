@@ -9,6 +9,8 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
+#include "types/SkyObject.h"
+#include "types/Stars.h"
 
 // @f4 0x140658e20
 struct MaskResponder14b5 {
@@ -91,7 +93,6 @@ void Stars_Init(void)
 }
 
 // @f4 0x1406593e0
-namespace ns_Stars_LoadGeometry {
 // Stars geometry handle shared with the model database.
 extern unsigned char hStars[];
 
@@ -103,20 +104,7 @@ extern void BSModelDB_Request(const char* aFilename, void* aHandle, void* aArgs,
 
 struct NiNode;
 
-// SkyObject layout up to the root node pointer. // src: PDB 1.10.155
-struct SkyObject
-{
-    void* VTable;
-    NiNode* spRoot;
-};
 
-// Stars layout: the stars node follows the inherited root node. // src: PDB 1.10.155
-struct Stars : SkyObject
-{
-    NiNode* spStars;
-    float fAlpha;
-    void LoadGeometry(const char* apFilename);
-};
 
 // NiNode layout up to the object flags and the detach virtual. // src: PDB 1.10.155
 struct NiNode
@@ -171,7 +159,6 @@ void Stars::LoadGeometry(const char* apFilename)
         spRoot->Flags &= ~0x20ull;
     }
 }
-}   // namespace ns_Stars_LoadGeometry
 
 // @f4 0x140659480
 class Stars_UnloadGeometry_Node {

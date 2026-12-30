@@ -16,6 +16,11 @@
 #include "NiPointer.h"
 #include "fields/BSExtraData.h"
 #include "types/TESFaction.h"
+#include "TESForm.h"
+#include "types/OcclusionPlaneLinkedRefData.h"
+#include "types/PatrolRefData.h"
+#include "types/PortalLinkedRefData.h"
+#include "types/RoomRefData.h"
 
 // @f4 0x1400b5a30
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
@@ -282,8 +287,6 @@ void MapMarkerData::SetFlags(bool value) { cFlags = value; }
 }   // namespace ns_MapMarkerData_SetFlags
 
 // @f4 0x1400b5e70
-namespace ns_BGSSaveFormBuffer_SetForm {
-class TESForm;
 struct BGSSaveFormBuffer {
     uint64_t unk00;
     uint64_t Buffer;
@@ -297,7 +300,6 @@ struct BGSSaveFormBuffer {
 void BGSSaveFormBuffer::SetForm(TESForm* value) {
     pForm = value;
 }
-}   // namespace ns_BGSSaveFormBuffer_SetForm
 
 // @f4 0x1400b5e80
 namespace ns_BSTBTreePolicy_Node_SetFromAccum_BSPointerHandle {
@@ -427,8 +429,6 @@ void BSPortal::SetMultiBoundRoomRight(BSMultiBoundRoom* v) { m_value = v; }
 }   // namespace ns_BSPortal_SetMultiBoundRoomRight
 
 // @f4 0x1400b5f50
-namespace ns_ExtraOcclusionPlaneRefData_SetOcclusionPlaneLinkedRefData {
-class OcclusionPlaneLinkedRefData;
 struct ExtraOcclusionPlaneRefData {
     uint64_t unk00;
     uint64_t pNext;
@@ -440,7 +440,6 @@ struct ExtraOcclusionPlaneRefData {
 void ExtraOcclusionPlaneRefData::SetOcclusionPlaneLinkedRefData(OcclusionPlaneLinkedRefData* value) {
     pData = value;
 }
-}   // namespace ns_ExtraOcclusionPlaneRefData_SetOcclusionPlaneLinkedRefData
 
 // @f4 0x1400b5f60
 namespace ns_BGSLoadFormData_SetOldChangeFlags {
@@ -468,8 +467,6 @@ void ExtraReferenceHandles::SetOrigReference(int* src) { hOriginalRef = *src; }
 }   // namespace ns_ExtraReferenceHandles_SetOrigReference
 
 // @f4 0x1400b5f80
-namespace ns_ExtraPatrolRefData_SetPatrolRefData {
-class PatrolRefData;
 struct ExtraPatrolRefData {
     uint64_t unk00;
     uint64_t pNext;
@@ -481,7 +478,6 @@ struct ExtraPatrolRefData {
 void ExtraPatrolRefData::SetPatrolRefData(PatrolRefData* value) {
     pPatrolData = value;
 }
-}   // namespace ns_ExtraPatrolRefData_SetPatrolRefData
 
 // @f4 0x1400b5f90
 namespace ns_ExtraEnableStateParent_SetPopIn {
@@ -520,8 +516,6 @@ void SetThirdFlag(Record* record, bool enabled)
 }   // namespace ns_ExtraEnableStateParent_SetPopOut
 
 // @f4 0x1400b5fb0
-namespace ns_ExtraPortalRefData_SetPortalLinkedRefData {
-class PortalLinkedRefData;
 struct ExtraPortalRefData {
     uint64_t unk00;
     uint64_t pNext;
@@ -533,10 +527,8 @@ struct ExtraPortalRefData {
 void ExtraPortalRefData::SetPortalLinkedRefData(PortalLinkedRefData* value) {
     pData = value;
 }
-}   // namespace ns_ExtraPortalRefData_SetPortalLinkedRefData
 
 // @f4 0x1400b5fc0
-namespace ns_ExtraEssentialProtected_SetProtected {
 // Stand-in for the owner class until include/ defines it.
 struct ExtraEssentialProtected {
     uint8_t unknown0[25];
@@ -546,10 +538,8 @@ struct ExtraEssentialProtected {
 
 // Stores the incoming value into the object's field.
 void ExtraEssentialProtected::SetProtected(bool value) { Protected = value; }
-}   // namespace ns_ExtraEssentialProtected_SetProtected
 
 // @f4 0x1400b5fd0
-namespace ns_BGSLoadFormData_SetReconstructedForm {
 struct BGSLoadFormData {
     unsigned char unk00[0x20];
     unsigned short usFlags;   // 0x20
@@ -563,7 +553,6 @@ void BGSLoadFormData::SetReconstructedForm(bool set)
     else
         usFlags &= (unsigned short)0xfff7;
 }
-}   // namespace ns_BGSLoadFormData_SetReconstructedForm
 
 // @f4 0x1400b5ff0
 namespace ns_ExtraOriginalReference_SetReference {
@@ -584,8 +573,6 @@ void BSTBTreePolicy_Node_SetRightEntryNode_BSPointerHandle(unsigned __int64* val
 }
 
 // @f4 0x1400b6010
-namespace ns_ExtraRoomRefData_SetRoomLinkedRefData {
-class RoomRefData;
 struct ExtraRoomRefData {
     uint64_t unk00;
     uint64_t pNext;
@@ -597,7 +584,6 @@ struct ExtraRoomRefData {
 void ExtraRoomRefData::SetRoomLinkedRefData(RoomRefData* value) {
     pData = value;
 }
-}   // namespace ns_ExtraRoomRefData_SetRoomLinkedRefData
 
 // @f4 0x1400b6020
 namespace ns_BSTArray_DismemberedLimb_BSTArrayHeapAllocator_SetSize {
@@ -1237,7 +1223,6 @@ void MagicCaster_SetSkipCheckCast()
 }
 
 // @f4 0x1400b6810
-namespace ns_ExtraSayToTopicInfo_SetSoundID {
 // Stand-in for the owner class until include/ defines it.
 struct ExtraSayToTopicInfo {
     uint8_t unknown0[84];
@@ -1247,7 +1232,6 @@ struct ExtraSayToTopicInfo {
 
 // Stores the incoming value into the object's field.
 void ExtraSayToTopicInfo::SetSoundID(unsigned int value) { SoundID = value; }
-}   // namespace ns_ExtraSayToTopicInfo_SetSoundID
 
 // @f4 0x1400b6820
 struct ThreeInts {

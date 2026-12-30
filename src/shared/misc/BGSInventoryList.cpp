@@ -38,6 +38,7 @@
 #include "types/BGSInventoryItem.h"
 #include "types/TBO_InstanceData.h"
 #include "types/ScrapHeap.h"
+#include "shared/Form.h"
 
 // @f4 0x1401aafd0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -317,11 +318,6 @@ struct InventoryItem
     ItemForm* form;
     InventoryStack* stack;
 };
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct BGSInventoryList
 {
     InventoryEventSource mLock;
@@ -497,10 +493,6 @@ struct BoundObject;
 struct InventoryItem {
     BoundObject* object;
     void* stack;
-};
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock*);
@@ -3259,13 +3251,7 @@ namespace ns_BGSInventoryList_ForEach_lambda_85cc04d3 {
 struct InventoryItem;
 struct InventoryStack;
 struct InventoryEventSink;
-struct Form;
 
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 struct SinkArray
 {

@@ -18,6 +18,8 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiCollisionObject.h"
 #include "types/NiCullingProcess.h"
+#include "types/NiExtraDataContainer.h"
+#include "NiTransform.h"
 
 // @f4 0x1401e3110
 namespace ns_RagDollData_ctor {
@@ -665,7 +667,6 @@ class NiNode;
 class NiRTTI;
 class NiStream;
 class NiTimeController;
-class NiExtraDataContainer;
 
 // src: PC_PDB_2019 0x1401e4070 for the matrix layout.
 class NiPoint4
@@ -1089,18 +1090,7 @@ struct SceneExtraData;
 struct NiCollisionObject;
 struct CollisionVisitContext;
 
-struct NiTransform
-{
-    float rotation[3][4];
-    float translation[3];
-    float m_fScale;
-};
 
-struct NiBound
-{
-    float center[3];
-    float m_fRadius;
-};
 
 struct NiAVObject
 {

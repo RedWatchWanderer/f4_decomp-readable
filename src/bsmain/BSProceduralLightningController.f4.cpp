@@ -11,13 +11,14 @@
 #include "types/NiInterpolator.h"
 #include "types/BSDynamicTriShape.h"
 #include "types/NiInterpController.h"
+#include "types/NiShadeProperty.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x141cf5700
 namespace ns_BSProceduralLightningController_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-class NiShadeProperty;
 class BSProceduralLightningTasklet;
 struct BSProceduralGeomEvent;
 
@@ -29,20 +30,6 @@ public:
     T* pObject;
 };
 
-class NiTimeController : public NiObject {
-public:
-    uint16_t m_uFlags;
-    float m_fFrequency;
-    float m_fPhase;
-    float m_fLoKeyTime;
-    float m_fHiKeyTime;
-    float m_fStartTime;
-    float m_fLastTime;
-    float m_fWeightedLastTime;
-    float m_fScaledTime;
-    NiAVObject* m_pkTarget;
-    NiPointer<NiTimeController> m_spNext;
-};
 
 class NiInterpController : public NiTimeController {
 protected:
@@ -160,8 +147,6 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 
 
-class NiShadeProperty : public NiRefObject {};
-class NiInterpolator : public NiRefObject {};
 
 template <class T>
 class BSTArray {
@@ -200,19 +185,6 @@ public:
     uint64_t unk50;
 };
 
-class NiTimeController {
-public:
-    virtual ~NiTimeController();
-
-    uint64_t unk8;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t m_pkTarget;
-    uint64_t m_spNext_m_pObject;
-};
 
 
 class BSProceduralLightningTasklet {

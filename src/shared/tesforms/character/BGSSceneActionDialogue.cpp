@@ -1385,7 +1385,6 @@ bool BGSSceneActionDialogue::BGSSceneActionDialogue_QCameraSpeakerTarget() const
 
 // @f4 0x14059b1a0
 namespace ns_BGSSceneActionDialogue_QDialogueAnimFaceArchType {
-class BGSKeyword;
 struct BGSSceneActionDialogue {
     uint64_t unk00;
     uint64_t unk08;
@@ -1549,8 +1548,6 @@ unsigned char BGSSceneActionDialogue::QStartedTalking() const
 }   // namespace ns_BGSSceneActionDialogue_QStartedTalking
 
 // @f4 0x14059b230
-namespace ns_BGSSceneActionDialogue_QSubtypeKeyword {
-class BGSKeyword;
 struct BGSSceneActionDialogue {
     uint64_t unk00;
     uint64_t unk08;
@@ -1570,7 +1567,6 @@ struct BGSSceneActionDialogue {
 BGSKeyword* BGSSceneActionDialogue::QSubtypeKeyword() {
     return pSubtypeKeyword;
 }
-}   // namespace ns_BGSSceneActionDialogue_QSubtypeKeyword
 
 // @f4 0x14059b240
 extern void* BSTScatterTableKernel_deadbeef_BGSSceneActionDialogue;

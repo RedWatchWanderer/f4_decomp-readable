@@ -34,6 +34,7 @@
 #include "types/CustomActorPackageData.h"
 #include "types/TESObjectCELL.h"
 #include "types/IPackageDataAIWorldLocationHandle.h"
+#include "types/BGSProcessParams.h"
 
 // @f4 0x1406d1a50
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -167,11 +168,6 @@ struct Settings
     uint32_t count;
 };
 
-struct BGSProcessParams
-{
-    char pad00[0x30];
-    uint8_t bPackageDone;
-};
 
 struct Result
 {
@@ -1879,61 +1875,6 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureFindParamTypes_QTypeS()
 }   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureFindParamTypes_QTypeS
 
 // @f4 0x1406d3be0
-namespace ns_BGSProcessContext_SetContinueProcessing {
-struct BGSProcessParams
-{
-    unsigned char unk00;
-    unsigned char unk01;
-    unsigned char unk02;
-    unsigned char unk03;
-    unsigned char unk04;
-    unsigned char unk05;
-    unsigned char unk06;
-    unsigned char unk07;
-    unsigned char unk08;
-    unsigned char unk09;
-    unsigned char unk0a;
-    unsigned char unk0b;
-    unsigned char unk0c;
-    unsigned char unk0d;
-    unsigned char unk0e;
-    unsigned char unk0f;
-    unsigned char unk10;
-    unsigned char unk11;
-    unsigned char unk12;
-    unsigned char unk13;
-    unsigned char unk14;
-    unsigned char unk15;
-    unsigned char unk16;
-    unsigned char unk17;
-    unsigned char unk18;
-    unsigned char unk19;
-    unsigned char unk1a;
-    unsigned char unk1b;
-    unsigned char unk1c;
-    unsigned char unk1d;
-    unsigned char unk1e;
-    unsigned char unk1f;
-    unsigned char unk20;
-    unsigned char unk21;
-    unsigned char unk22;
-    unsigned char unk23;
-    unsigned char unk24;
-    unsigned char unk25;
-    unsigned char unk26;
-    unsigned char unk27;
-    unsigned char unk28;
-    unsigned char unk29;
-    unsigned char unk2a;
-    unsigned char unk2b;
-    unsigned char unk2c;
-    unsigned char unk2d;
-    unsigned char unk2e;
-    unsigned char unk2f;
-    unsigned char bPackageDone;
-    unsigned char bEvaluateConditions;
-    unsigned char bContinueProcessing;
-};
 struct BGSProcessContext
 {
     BGSProcessParams* rParams;
@@ -1943,7 +1884,6 @@ void BGSProcessContext::SetContinueProcessing(bool value)
 {
     rParams->bContinueProcessing = value;
 }
-}   // namespace ns_BGSProcessContext_SetContinueProcessing
 
 // @f4 0x1406d3bf0
 // An object with a byte field at 0x32; the words below it are not read here.

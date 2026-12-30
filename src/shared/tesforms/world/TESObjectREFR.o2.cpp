@@ -12489,11 +12489,6 @@ public:
 };
 
 class BGSInventoryList;
-struct TESObjectREFR
-{
-    uint64_t unk00[31];
-    BGSInventoryList* pInventoryList;
-};
 
 struct CountOwner
 {

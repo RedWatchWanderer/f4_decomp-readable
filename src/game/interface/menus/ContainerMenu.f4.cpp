@@ -78,6 +78,8 @@
 #include "types/InventoryUserUIInterfaceEntry.h"
 #include "types/InventoryUserUIInterface.h"
 #include "types/IUIMessageData.h"
+#include "types/BGSMessage.h"
+#include "types/UIMessageQueue.h"
 
 // @f4 0x141263750
 namespace ns_ContainerMenu_ctor {
@@ -222,7 +224,6 @@ public:
     void* data;
 };
 
-class BGSMessage;
 struct TutorialEvent {
     TutorialEvent(const BSFixedString& text) : name(text), arg(0) {}
     BSFixedString name;
@@ -632,10 +633,8 @@ class BGSInventoryItem;
 class InventoryUserUIInterfaceEntry;
 class PlayerCharacter;
 class BGSInventoryInterface;
-class TBO_InstanceData;
 class TESObjectREFR;
 class TESQuest;
-class UIMessageQueue;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -4928,10 +4927,6 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject<ContainerObjectV
 // @f4 0x141268950
 namespace ns_TESObjectREFR_ForEachInventoryItem_nsContainerMenu_BatteryCollector {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

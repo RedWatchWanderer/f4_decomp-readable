@@ -36,6 +36,8 @@
 #include "types/HUDComponentBase.h"
 #include "types/PlayerAmmoCounts.h"
 #include "types/PlayerSetWeaponStateEvent.h"
+#include "types/PlayerAmmoCountEvent.h"
+#include "types/HUDExplosiveAmmoCounterData.h"
 
 // @f4 0x140a0e4d0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -419,10 +421,6 @@ extern const void* const HUDExplosiveAmmoCounter_vftable_BSTEventSink[];
 extern const void* const HUDExplosiveAmmoCounter_vftable[];
 extern const void* const BSTEventSink_HUDExplosiveAmmoCounterData_vftable[];
 
-struct BSGFxDisplayObject
-{
-    uint8_t valueState[0x50];
-};
 
 struct HUDExplosiveAmmoCounter
 {
@@ -515,14 +513,8 @@ void HUDExplosiveAmmoCounter::HUDExplosiveAmmoCounter_UpdateDisplayObject() {
 
 // @f4 0x140a0ed60
 namespace ns_HUDExplosiveAmmoCounter_ProcessEvent {
-struct HUDExplosiveAmmoCounterData;
 struct HUDExplosiveAmmoCounter;
 
-struct HUDExplosiveAmmoCounterData
-{
-	unsigned int Type;
-	unsigned int Count;
-};
 
 struct HUDExplosiveAmmoCounter
 {
@@ -1215,7 +1207,6 @@ private:
     bool bHasValue;
 };
 
-struct PlayerAmmoCountEvent {};
 
 template <class T>
 struct BSTValueEventSink {
@@ -7675,7 +7666,6 @@ public:
 };
 
 
-class PlayerAmmoCountEvent : public BSTValueEvent<PlayerAmmoCounts> {};
 
 
 template <class T>

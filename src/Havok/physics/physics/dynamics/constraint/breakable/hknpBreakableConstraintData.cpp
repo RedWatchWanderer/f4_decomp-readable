@@ -148,7 +148,6 @@ void* hknpBreakableConstraintData_dtor(hknpBreakableConstraintData* apArg1)
 }   // namespace ns_hknpBreakableConstraintData_dtor
 
 // @f4 0x1418de890
-namespace ns_hkpWrappedConstraintData_dtor {
 
 
 class __declspec(novtable) hkpConstraintData : public hkReferencedObject
@@ -172,7 +171,6 @@ public:
 hkpWrappedConstraintData::~hkpWrappedConstraintData() throw()
 {
 }
-}   // namespace ns_hkpWrappedConstraintData_dtor
 
 // @f4 0x1418de8f0
 namespace ns_hknpBreakableConstraintData_operator_new {

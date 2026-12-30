@@ -87,6 +87,15 @@
 #include "types/CombatUtilities.h"
 #include "types/BSMovementDataChangedEvent.h"
 #include "types/BGSAction.h"
+#include "types/NiRTTI.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiTimeController.h"
+#include "shared/NiTNewInterface.h"
+#include "types/TESReactionForm.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESTopic.h"
+#include "types/Calendar.h"
+#include "types/BSPathingGoal.h"
 
 // @f4 0x140d6e4c0
 namespace ns_ActorSounds_FadeAwakeSound {
@@ -321,17 +330,6 @@ public:
     uint32_t m_uiState;             // 0x08 (0x130 in an Actor): packed stage words
 };
 
-// Every reference in the world: the placement and the rotation.
-class TESObjectREFR
-{
-public:
-    virtual ~TESObjectREFR();
-    virtual void GetFormComponentType();
-
-    void SetAngleOnReferenceZ(float afAngle);
-
-    char m_kReference[0x108];       // 0x08
-};
 
 
 // A set of flags held in one word, read one bit at a time.
@@ -1115,9 +1113,6 @@ namespace ns_Actor_Process {
 class Actor;
 class ActorValueInfo;
 class BGSScene;
-class TESObjectCELL;
-class TESTopic;
-class TESTopicInfo;
 
 class ActorValueOwner {
 public:
@@ -1162,10 +1157,6 @@ public:
     BSPointerHandle<Actor> activationActor;
 };
 
-class TESFaction {
-public:
-    void RemoveResistArrestTimeStamp();
-};
 
 class ExtraDataList {
 public:
@@ -1424,11 +1415,6 @@ public:
     unsigned char scheduleFlags;
 };
 
-class Calendar {
-public:
-    float GetTimeScale() const;
-    unsigned int GetHoursPassed() const;
-};
 extern "C" char Calendar_GetDay(const Calendar*); // src: reasoned calendar day getter
 
 class VATS {
@@ -2671,10 +2657,6 @@ extern "C" float Actor_GetStanceLookingHeight(Actor* self, void* key)
 
 // @f4 0x140d86f30
 namespace ns_Actor_IsPointDeepUnderWater {
-struct NiPoint3 {
-    uint8_t pad0[0x8];
-    float z;
-};
 
 extern "C" float TESObjectREFR_GetRelevantWaterHeight();
 extern "C" void TESObjectCELL_GetWaterHeight(void*, void*, float*);
@@ -2774,12 +2756,6 @@ namespace AnimationSystemUtils
     bool GetActiveContourFromHolder(const IAnimationGraphManagerHolder& arHolder, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>& arContour);
 }
 
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
-    float NormalizeSpeed(float afSpeed) const;
-};
 
 class ActorState : public IMovementState
 {
@@ -3366,11 +3342,8 @@ void Actor::ModBanking(float angle)
 
 // @f4 0x140d9cc00
 namespace ns_Actor_IsSkinnedToLimb {
-class NiRTTI;
 class NiNode;
-class NiSwitchNode;
 class BSGeometry;
-class NiTimeController;
 
 class NiObject : public NiRefObject {
 public:
@@ -3421,7 +3394,6 @@ public:
     T* get() const { return object; }
 };
 
-template <class T> class NiTNewInterface;
 
 template <class T, class Allocator> class NiTArray {
     T* data;
@@ -3594,12 +3566,6 @@ namespace PackageNS {
 }
 
 
-class TESReactionForm : public BaseFormComponent
-{
-public:
-    BSSimpleList<GROUP_REACTION *> listReactions;   // 0x8
-    unsigned char cGroupFormType;                   // 0x18
-};
 
 
 struct FACTION_CRIME_DATA_VALUES
@@ -4413,10 +4379,6 @@ bool Actor::CanAimAtPoint(const NiPoint3& arPoint, float afMaxRotation) const
 
 // @f4 0x140dab9f0
 namespace ns_Actor_IsPointInHeadingCone_2 {
-struct NiPoint3
-{
-    float x, y, z;
-};
 
 float NiPoint3_GetZAngleFromVector(NiPoint3* v);
 float GetAngleDelta_BGSProcedureActivate(float a, float b);
@@ -5297,7 +5259,6 @@ float Actor::CalculateCachedEyeLevel() const
 // @f4 0x140db4cf0
 namespace ns_Actor_DoTriggerPain {
 struct Actor;
-struct AIProcess;
 struct Object3;
 struct Object4;
 
@@ -5505,11 +5466,6 @@ struct Actor
     void DoTriggerPain(bool apArg2, bool apArg3);
 };
 
-struct AIProcess
-{
-    uint8_t pad0[0xdf];
-    unsigned char ucProcessLevel; // +0xdf
-};
 
 struct Object3
 {
@@ -7745,16 +7701,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > TESObjectREFRHandle;
 
-// bspathfinding/bspathingrequest.h: BSPathingGoal  // src: PDB 1.10.155
-struct BSPathingGoal
-{
-    NiPoint3 TargetPoint;              // 0x0
-    float fTargetAngleTolerance;       // 0xc
-    BSPathingLocation Location;        // 0x10
-    float fZDelta;                     // 0x40
-    float fGoalRadius;                 // 0x44
-    float fNormalizedSpeedAtGoal;      // 0x48
-};
 
 // bspathfinding/bspathingrequest.h: BSPathingStart  // src: PDB 1.10.155
 struct BSPathingStart

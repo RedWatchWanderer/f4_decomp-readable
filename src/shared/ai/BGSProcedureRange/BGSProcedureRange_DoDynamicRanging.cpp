@@ -26,6 +26,12 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSLocation.h"
 #include "types/BSMovementDataChangedEvent.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSPathingSearchAreaRestrictions.h"
+#include "types/BSPathingRestrictions.h"
+#include "types/BSNavmesh.h"
+#include "types/BSSubGraphActivationUpdate.h"
 class Actor;
 // Q14: The actor handle needs a nontrivial copy for the two by-address formation arguments.
 template <> class BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > : public BSUntypedPointerHandle<21, 5>
@@ -57,9 +63,7 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 #include <xmmintrin.h>
 #include <stdlib.h>
 class AIProcess;
-class BSNavmeshInfo;
 class BSPathingAvoidNodeArray;
-class BSPathingCell;
 class TESObjectCELL;
 class TESWorldSpace;
 
@@ -249,18 +253,6 @@ public:
     float Tangent;                                      // 0x30
 };
 
-class BSPathingSearchAreaRestrictions
-{
-public:
-    NiPoint3 Center;
-    float fRadius;
-};
-class BSPathingRestrictions
-{
-public:
-    BSPathingAvoidNodeArray *spAvoidNodeArray;
-    BSPathingSearchAreaRestrictions AreaRestrictions;
-};
 class MovementActorAvoidanceParameters
 {
 public:
@@ -393,24 +385,7 @@ public:
     bool ComputePathTangents(BSPathingSolution& arSolution, bool abSmooth, bool abFlat) const;
 };
 
-class BSNavmesh
-{
-public:
-    bool ComputeTriangleZForLocation(unsigned short ausTriangle, const NiPoint3& arLocation, float& arfZ) const;
-};
 
-class BSNavmeshInfo
-{
-public:
-    unsigned int NavMeshID;
-    NiPoint3 ApproxLocation;
-    void* pConnectedDoorsA;
-    unsigned int* pAdjacentMeshesA;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> AdjacentDynamicMeshesA;
-    unsigned short usConnectedDoorCount, usAdjacentMeshCount;
-    float fPreferredPercent;
-    BSNavmesh* pNavMesh;                                // 0x40
-};
 
 struct BSFastNavmeshTriangle
 {
@@ -550,7 +525,6 @@ public:
 };
 
 struct ActorCPMEvent;
-struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
 class BipedAnim;
 struct CastPowerItem;

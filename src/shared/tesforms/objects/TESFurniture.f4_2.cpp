@@ -16,6 +16,8 @@
 #include "types/BGSForcedLocRefType.h"
 #include "types/BGSNativeTerminalForm.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "types/TESFullName.h"
+#include "types/TESWaterForm.h"
 
 // @f4 0x140314270
 namespace ns_TESFurniture_ctor {
@@ -42,18 +44,11 @@ public:
     TESBoundAnimObject();
     virtual ~TESBoundAnimObject();
 };
-// A form's name.  src: PC_PDB_2019 (class name and field name)
-class TESFullName : public BaseFormComponent {
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString fullName;   // +08
-};
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
 // A form's terminal.  src: PC_PDB_2019 (class name)
 class BGSTerminal;
 
-class TESWaterForm;
 // An activator.  src: PC_PDB_2019 (class name, bases and field names)
 class TESObjectACTI : public TESBoundAnimObject, public TESFullName, public BGSModelMaterialSwap, public TESMagicTargetForm,
                       public BGSDestructibleObjectForm, public BGSOpenCloseForm, public BGSKeywordForm, public BGSPropertySheet,

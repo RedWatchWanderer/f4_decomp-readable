@@ -110,7 +110,6 @@ extern "C" int hclClothData_findMeshBufferIndex(const hclClothData* self, void* 
 }   // namespace ns_hclClothData_findMeshBufferIndex
 
 // @f4 0x141e18570
-namespace ns_hclClothData_findClothState {
 struct hclClothState
 {
     char pad[0x10];
@@ -135,7 +134,6 @@ int hclClothData::findClothState(void* ctx)
     }
     return -1;
 }
-}   // namespace ns_hclClothData_findClothState
 
 // @f4 0x141e185f0
 namespace ns_hclClothData_addAction {

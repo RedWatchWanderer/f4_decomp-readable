@@ -2,6 +2,7 @@
 #include <intrin.h>
 #include <sys/stat.h>
 #include "MemoryManager.h"
+#include "types/BSCriticalSection.h"
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -19,7 +20,6 @@ inline void HeapFree(void* memory)
 void* operator_new_array(size_t size);
 inline void* operator new[](size_t size) { return operator_new_array(size); }
 
-struct BSCriticalSection { void* debugInfo; long lockCount; long recursionCount; void* owningThread; void* lockSemaphore; uint64_t spinCount; };
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(BSCriticalSection* section);
 extern "C" __declspec(dllimport) uint64_t __stdcall GetTickCount64();
 

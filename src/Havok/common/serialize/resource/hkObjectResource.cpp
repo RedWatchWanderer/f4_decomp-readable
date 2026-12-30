@@ -149,10 +149,8 @@ void hkObjectResource_getContentsTypeName(const hkObjectResource* apArg1)
 }   // namespace ns_hkObjectResource_getContentsTypeName
 
 // @f4 0x141940de0
-namespace ns_hkObjectResource_setClassNameRegistry {
 struct hkObjectResource;
 
-class hkClassNameRegistry;
 struct hkObjectResource
 {
     uint8_t pad0[0x20];
@@ -219,7 +217,6 @@ void hkObjectResource::setClassNameRegistry(void* apArg2)
     }
     m_classRegistry = apArg2;
 }
-}   // namespace ns_hkObjectResource_setClassNameRegistry
 
 // @f4 0x141940e70
 namespace ns_hkObjectResource_setTypeInfoRegistry {

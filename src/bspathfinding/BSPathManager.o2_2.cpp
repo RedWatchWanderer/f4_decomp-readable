@@ -14,6 +14,10 @@
 #include "shared/Cursor.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "shared/RefCounted.h"
+#include "types/BSPathingRequest.h"
+#include "types/BSPathingSolution.h"
+#include "types/PathingTaskData.h"
 
 // @f4 0x1424aa230
 namespace ns_BSTCommonStaticMessageQueue_scalar_deleting_dtor_NiPointer {
@@ -243,7 +247,6 @@ inline MemoryManager* GetMemoryManager()
 }
 
 // The refcounted pointer held by the object.  src: reasoned name
-struct RefCounted;
 
 // The owning object.  src: reasoned name
 struct PathManagerMessage
@@ -374,8 +377,6 @@ struct Functor {
     void* alloc;
 };
 
-class BSPathingRequest;
-class BSPathingSolution;
 struct BSActorPathingMessage {
     uint32_t msgType;
     uint32_t m_o04;
@@ -506,10 +507,6 @@ unsigned int BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(Object* apThi
 
 // @f4 0x1424aa8c0
 namespace ns_BSTObjectArena_Add_PathingTaskData {
-struct PathingTaskData
-{
-    long uiRefCount;
-};
 
 struct RefHolder
 {
@@ -822,7 +819,6 @@ Cursor* BSTObjectArena_Begin_PathingTaskData(Container* container, Cursor* resul
 }
 
 // @f4 0x1424aacb0
-namespace ns_BSPathManager_CheckUpdateTime {
 struct BSPathManager;
 
 struct BSPathManager
@@ -848,7 +844,6 @@ unsigned char BSPathManager::CheckUpdateTime()
 	}
 	return 0;
 }
-}   // namespace ns_BSPathManager_CheckUpdateTime
 
 // @f4 0x1424aace0
 namespace ns_BSTArray_BSRayCastPath_BSTArrayHeapAllocator_Clear {

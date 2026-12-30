@@ -1,14 +1,6 @@
 #include "f4_common.h"
+#include "types/CombatState.h"
 
-struct CombatState
-{
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60;
-    uint32_t fPathStartedTimeStamp;
-    uint8_t unk6c, unk6d;
-    uint8_t cStartingConfidence;      // 0x6e
-    uint8_t cCurrentConfidence;         // 0x6f
-};
 class CombatController
 {
 public:

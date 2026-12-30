@@ -9,6 +9,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/PapyrusVariable.h"
 #include "shared/ScriptObjectRef.h"
+#include "types/BGSRefCollectionAlias.h"
 
 // @f4 0x1413b2ef0
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -86,11 +87,6 @@ void GameScript_mem_RefCollectionAlias_AddRef(void* vm, uint32_t stackId, BGSRef
 // @f4 0x1413b2fa0
 namespace ns_GameScript_mem_RefCollectionAlias_Find {
 class TESQuest;
-struct BGSRefCollectionAlias
-{
-    char pad[0x10];
-    TESQuest* pOwningQuest;
-};
 
 uint32_t TESQuest_FindRefInCollectionAlias(void* target, BGSRefCollectionAlias* source, void* key);
 int GameScript_mem_RefCollectionAlias_Find(void* self, void* unused, BGSRefCollectionAlias* source, void* key)
@@ -109,7 +105,6 @@ namespace ns_GameScript_mem_RefCollectionAlias_GetAt {
 // Papyrus native: returns the element at the given index of the alias's reference collection, or null when the
 // index is outside the collection and reports the error to the script VM.
 struct VirtualMachine;
-struct BGSRefCollectionAlias;
 
 struct RefCountedBase {
     virtual void Destroy();
@@ -123,10 +118,6 @@ struct ObjectRef {
 };
 
 class TESQuest;
-struct BGSRefCollectionAlias {
-    uint8_t unk_0000[0x10];
-    TESQuest* pOwningQuest;
-};
 
 uint32_t TESQuest_GetRefCollectionCount(void* collection, BGSRefCollectionAlias* alias);
 void TESQuest_GetAtRefCollection(void* collection, BGSRefCollectionAlias* alias, int32_t index, ObjectRef** result);

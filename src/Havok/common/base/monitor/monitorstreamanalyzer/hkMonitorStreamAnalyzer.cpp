@@ -25,6 +25,7 @@
 #include "fields/hkMonitorStreamColorTable.h"
 #include "types/hkMonitorStreamAnalyzerPrintByTypeInfo.h"
 #include "types/hkbEventPayload.h"
+#include "types/hkMonitorStreamAnalyzer.h"
 
 // @f4 0x141a9e400
 namespace ns_hkMonitorStreamStringMap_ctor_hkMonitorStreamAnalyzer {
@@ -1260,19 +1261,7 @@ namespace ns_hkMonitorStreamAnalyzer_applyStringMap {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 
-class hkMonitorStreamAnalyzer;
 struct hkMonitorStreamFrameInfo;
-// havok/source/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.h:175  (size 0x30)
-class hkMonitorStreamAnalyzer
-{
-public:
-    static void applyStringMap(char const * frameStart, char const * frameEnd, hkPointerMap<void const *,char const *,hkContainerHeapAllocator> const & map, hkBool endianSwap);   // the target
-    hkArray<hkArray<hkMonitorStreamFrameInfo,hkContainerHeapAllocator>,hkContainerHeapAllocator> m_frameInfos;   // 0x0
-    hkArray<char,hkContainerDebugAllocator> m_data;   // 0x10
-    int m_numThreads;   // 0x20
-    int m_numSpus;   // 0x24
-    const char* m_nodeIdForFrameOverview;   // 0x28
-};
 // havok/source/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.h:55  (size 0x28)
 struct hkMonitorStreamFrameInfo
 {

@@ -44,6 +44,9 @@
 #include "types/CombatBlackboard.h"
 #include "types/CombatBehaviorController.h"
 #include "types/TESCombatStyle.h"
+#include "types/TESObjectCELL.h"
+#include "types/CombatMagicEffectData.h"
+#include "types/CombatUtilities.h"
 
 // @f4 0x141053a70
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -97,7 +100,6 @@ public:
         return reinterpret_cast<Query>(const_cast<void*>(methods[107]))(this);
     }
 };
-class CombatMagicEffectData;
 template<class T> class NiPointer {T* ptr;public:NiPointer():ptr(0) {}};
 class MagicItemTraversalFunctor {
 public:
@@ -1802,7 +1804,6 @@ struct CombatMagicCasterOffensive
     float CastTimer_fTargetTime;
 };
 
-class Actor;
 struct CombatController
 {
     uint8_t pad0[0x68];
@@ -2853,13 +2854,7 @@ extern "C" void CombatBlackboard_Set_AITimer(void* self, void* a, void* b);
 extern "C" float AITimer_fTimer;
 extern "C" char MagicRestoreRestrictionTimerKey;
 
-class CombatBlackboard;
-struct CombatController {
-    uint8_t unk00[0x58];
-    CombatBlackboard* pCombatBlackboard;
-};
 
-class EffectItem;
 struct CombatInventoryItemMagic {
     uint8_t unk00[0x38];
     EffectItem* pEffect;
@@ -3349,21 +3344,6 @@ extern float fCombatMagicStaggerRestrictTimeMax_uValue_str;
 extern float AITimer_fTimer;
 extern char MagicStaggerRestrictionTimerKey;
 
-class CombatBlackboard;
-struct CombatController {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t Map_pTerminator;
-    uint64_t unk20;
-    uint64_t Map_pTable;
-    uint64_t Lock;
-    uint64_t unk38;
-    uint64_t pCombatGroup;
-    uint64_t pCombatState;
-    uint64_t pCombatInventory;
-    CombatBlackboard* pCombatBlackboard;
-};
 
 // The stagger reaction of a combat magic caster.  src: RTTI
 class CombatMagicCasterStagger {
@@ -3403,7 +3383,6 @@ unsigned int CombatMagicCasterDisarm_GetCategory(const CombatMagicCasterDisarm*)
 
 // @f4 0x141056f10
 namespace ns_CombatMagicCasterDisarm_CheckShouldEquip {
-class HandleManager;
 class BSHandleRefObject : public NiRefObject {
 public:
   void Release() throw() {
@@ -4637,11 +4616,6 @@ public:
   float fDuration;
   MagicItem *GetMagicItem() const throw() { return methods->GetMagicItem(this); }
 };
-class CombatUtilities {
-public:
-  static float CalculatePhysicalAttackRange(Actor *apAttacker,
-                                            TESObjectREFR *apTarget) throw();
-};
 extern float CombatUtilities_CalculatePhysicalAttackRange(Actor *apAttacker, TESObjectREFR *apTarget) throw();
 extern float fCombatMagicTacticalDuration_uValue_str, fCombatMagicArmorDistanceMin_uValue_str;
 class CombatMagicCaster {
@@ -5198,7 +5172,6 @@ CombatController* CombatMagicCasterReanimate_GetMagicTarget(CombatMagicCasterRea
 
 // @f4 0x141058df0
 namespace ns_CombatMagicCasterReanimate_CheckStartCast {
-class TESObjectCELL;
 
 
 class BSHandleRefObject {

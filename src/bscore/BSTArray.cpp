@@ -14,6 +14,7 @@
 #include <stddef.h>
 #include "types/ScrapHeap.h"
 #include "BSTAlignedHeapArrayAllocatorBase.h"
+#include "types/BSTAlignedScrapArrayAllocatorBase.h"
 
 // @f4 0x141b10d00
 struct Integer {
@@ -408,7 +409,6 @@ extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-class ScrapHeap;
 struct BSTAlignedScrapArrayAllocatorBase {
     void* pScrapHeap;
     void* pBuffer;
@@ -508,16 +508,7 @@ extern "C" bool BSTAlignedScrapArrayAllocatorBase_Reallocate(ScrapAlloc* self, u
 }
 
 // @f4 0x141b11960
-namespace ns_BSTAlignedScrapArrayAllocatorBase_Deallocate {
-struct BSTAlignedScrapArrayAllocatorBase;
 
-struct BSTAlignedScrapArrayAllocatorBase
-{
-	unsigned __int64 pScrapHeap;
-	unsigned __int64 pBuffer;
-	unsigned int iAllocSize;
-    void Deallocate();
-};
 
 void ScrapHeap_Deallocate(unsigned __int64, unsigned __int64);
 
@@ -527,7 +518,6 @@ void BSTAlignedScrapArrayAllocatorBase::Deallocate()
 	pBuffer = 0;
 	iAllocSize = 0;
 }
-}   // namespace ns_BSTAlignedScrapArrayAllocatorBase_Deallocate
 
 // @f4 0x141b11990
 // Does nothing (an empty override or callback).

@@ -161,7 +161,6 @@ public:
 };
 
 // src: PC_PDB_2019 (class name)
-class TESConditionItem;
 class TESCondition {
 public:
     // src: PC_PDB_2019 0x14072aa30

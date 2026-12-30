@@ -99,6 +99,10 @@
 #include "types/CombatPathingGoalPolicyDistract.h"
 #include "types/CombatPathingGoalPolicyFindTargetLocation.h"
 #include "types/CombatPathingGoalPolicyFlank.h"
+#include "types/CombatGroup.h"
+#include "types/CombatController.h"
+#include "types/CombatPathingGoalPolicyReturnToCombatArea.h"
+#include "shared/OwnedObject.h"
 
 // @f4 0x14116cc70
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -3324,23 +3328,8 @@ struct CombatPath
 	MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindValidLocation* vtbl;
 };
 
-struct CombatGroup
-{
-	uint8_t pad00[0x30];
-	uint32_t MemberArray_iSize; // 0x30
-};
 
-struct CombatController
-{
-	uint8_t pad00[0x40];
-	CombatGroup* pCombatGroup; // 0x40
-};
 
-struct Actor
-{
-	uint8_t pad00[0x328];
-	CombatController* pCombatController; // 0x328
-};
 
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindValidLocation flags);
 bool CombatPathUtilities_CheckUseSharedPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindValidLocation flags);
@@ -4825,7 +4814,6 @@ PathingGoal* CombatNavmeshSearch::CombatNavmeshSearch_GetGoalPolicy_CombatPathin
 
 // @f4 0x1411724f0
 namespace ns_BSTScatterTableBase_KillTable_Actor_AITimeStamp {
-struct OwnedObject;
 
 // One chained hash-table slot.
 struct HashEntry
@@ -6347,28 +6335,17 @@ AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCovere
 // @f4 0x141173500
 namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorMisc_3 {
 class CombatPath;
-class CombatPathingGoalPolicyFindValidLocation;
-class CombatPathingSearchPolicyStandard;
-class CombatPathDestinationNone;
 
 // src: RTTI
-template <class Path>
-class CombatSharedPathT;
 
 // src: RTTI
-template <class Goal, class Search>
-class CombatPathRequestGeneric;
 
 // src: RTTI
-template <class Path, class Request, class Destination>
-class CombatPathT;
 
 typedef CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindValidLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone> FindLocationPath;
 class CombatObjectBase;
 
 // src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator;
 
 // The id-to-creator map; its layout is not known yet.
 struct CreatorMap
@@ -10108,12 +10085,6 @@ public:
     char pad18[0xd0 - 0x18];
 };
 
-class CombatCoveredPath;
-class CombatPathingGoalPolicyFindValidLocation;
-class CombatPathingSearchPolicyStandard;
-class CombatPathDestinationNone;
-template <class Goal, class Search> class CombatPathRequestGeneric;
-template <class Path> class CombatSharedPathT;
 
 template <class Path, class Request, class Destination>
 class CombatPathT : public CombatPathBase_CombatSharedPathT_CombatCoveredPath_dtor
@@ -16359,10 +16330,6 @@ namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyReturnToC
 struct Object;
 struct Arg1;
 
-struct CombatPathingGoalPolicyReturnToCombatArea
-{
-	char data[0x40];
-};
 
 struct Object
 {

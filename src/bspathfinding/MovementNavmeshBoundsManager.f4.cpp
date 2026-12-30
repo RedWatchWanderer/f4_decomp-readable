@@ -8,6 +8,7 @@
 #include <string.h>
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
+#include "BSPathingLocation.h"
 
 // @f4 0x142531df0
 namespace ns_MovementNavmeshBoundsManager_AddOperation {
@@ -71,7 +72,6 @@ bool MovementNavmeshBoundsManager::AddOperation(OperationPtr& aspObstacleQuery)
 }   // namespace ns_MovementNavmeshBoundsManager_AddOperation
 
 // @f4 0x142531fc0
-namespace ns_MovementNavmeshBoundsManager_Update {
 struct TriggerEnterEventSink;
 
 extern __declspec(thread) int32_t etMemContextS;
@@ -86,10 +86,6 @@ struct ObstacleArray {
     uint8_t unk00[0x2b0];
 };
 
-struct BSPathingLocation {
-    uint32_t Location_x;
-    uint8_t unk04[0x2c];
-};
 
 struct BuildOperation {
     long refCount;
@@ -165,7 +161,6 @@ void MovementNavmeshBoundsManager::Update()
         }
     }
 }
-}   // namespace ns_MovementNavmeshBoundsManager_Update
 
 // @f4 0x142532740
 namespace ns_BSTArray_DestructItems_NavmeshBoundsBuildObstacleOperation {

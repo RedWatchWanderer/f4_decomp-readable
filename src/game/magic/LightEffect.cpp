@@ -19,6 +19,8 @@
 #include "types/TESEffectShader.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/ActiveEffect.h"
+#include "Actor.h"
+#include "MagicTarget.h"
 
 // @f4 0x140c61830
 namespace ns_LightEffect_lambda_3917b636_operator_call {
@@ -82,8 +84,6 @@ LightEffect* LightEffect_ctor(LightEffect* apThis)
 
 // @f4 0x140c61910
 namespace ns_LightEffect_Instantiate {
-class Actor;
-class EffectItem;
 class MagicItem;
 struct MemoryManager {
     void* Allocate(size_t size, uint32_t align, bool aligned) throw();
@@ -245,9 +245,7 @@ void ActiveEffect::LightEffect_SwitchAttachedRoot(NiNode* unused, NiNode* arg3)
 
 // @f4 0x140c61b70
 namespace ns_LightEffect_Update {
-class MagicTarget;
 class LightManager;
-class BSLight;
 extern LightManager* BSShaderManager_St;   // the light manager
 void* ShadowSceneNode_GetLight_NiLight(LightManager* manager, BSLight* light);           // finds the light in the manager
 void ShadowSceneNode_AddLight_NiLight(LightManager* manager, BSLight* light, bool flag);  // adds the light

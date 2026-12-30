@@ -15,6 +15,7 @@
 #include "shared/hknpShapeQueryInfo.h"
 #include "types/BuildWorkStruct.h"
 #include "types/hknpCollisionQuery.h"
+#include "types/UpdateWorkStruct.h"
 
 // @f4 0x1417939a0
 namespace ns_hknpHybridBroadPhaseUtils_buildLeaf {
@@ -668,10 +669,6 @@ public:
 	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 
-struct BuildWorkStruct
-{
-	char m_pad[24];
-};
 
 template <typename T>
 class hkArrayBase
@@ -1479,22 +1476,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase
@@ -2522,14 +2503,6 @@ void hkArray_OptimizeStruct_hkContainerTempAllocator_pushBack(EntryArray* array,
 namespace ns_hkArray_UpdateWorkStruct_hkContainerTempAllocator_pushBack {
 struct RecordArray;
 
-struct UpdateWorkStruct {
-    uint32_t m_nodeIdx;
-    uint32_t m_bufferStartIdx;
-    uint32_t m_numValidEntries;
-    uint32_t m_bufferSize;
-    uint32_t m_writeIdxBufferIdx;
-    uint32_t m_tHelperIdx;
-};
 
 struct EntryArray {
     UpdateWorkStruct* items;

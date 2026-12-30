@@ -23,6 +23,7 @@
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
 #include "TESForm.h"
+#include "types/BSNavmeshObstacleCoverData.h"
 
 // @f4 0x140286940
 namespace ns_NavMeshObstacleCoverManager_dtor {
@@ -218,10 +219,6 @@ bool NavMeshObstacleCoverManager_lambda_231ed383_helper_func_cdecl(void** handle
 
 // @f4 0x140287240
 namespace ns_BSTArray_Add_BSNavmeshObstacleCoverData {
-struct BSNavmeshObstacleCoverData {
-    void* field_00;
-    unsigned int m_uiRefCount;
-};
 
 struct RefPointer {
     RefPointer(BSNavmeshObstacleCoverData* source) : object(source)
@@ -580,9 +577,6 @@ extern "C" LocalBSFixedString* BSTScatterTableDefaultKVStorage_ctor_BSNavmeshObs
 namespace ns_BSTScatterTableEntry_ctor_BSNavmeshObstacleCoverDataArray {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* pData;
-};
 
 struct BSNavmeshObstacleCoverDataArray {
     uint64_t pBuffer;

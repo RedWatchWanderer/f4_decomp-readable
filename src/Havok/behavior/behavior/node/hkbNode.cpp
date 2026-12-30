@@ -87,7 +87,6 @@ bool hkbNode_isValid(Object* apArg1)
 }
 
 // @f4 0x1418bb690
-namespace ns_hkbNode_cloneNode {
 class hkbBehaviorGraph;
 
 struct hkTypeInfoRegistryLike {
@@ -156,7 +155,6 @@ hkbNode *hkbNode::cloneNode(hkbBehaviorGraph &rootBehavior) const
   hkStringPtr_operator_assign(&clone->m_name, m_name);
   return clone;
 }
-}   // namespace ns_hkbNode_cloneNode
 
 // @f4 0x1418bb7b0
 struct Obj

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1406d1940
-namespace ns_BSPathingGoal_SetGoalRadius_BGSProcedureEscort {
 extern "C" float real_7f7fffff;
 
 struct BSPathingGoal {
@@ -22,10 +21,8 @@ void BSPathingGoal::SetGoalRadius(float val)
         fGoalRadius = val;
     }
 }
-}   // namespace ns_BSPathingGoal_SetGoalRadius_BGSProcedureEscort
 
 // @f4 0x1406d19b0
-namespace ns_BSPathingRequest_SetTargetRadius {
 extern "C" float real_7f7fffff;
 
 struct BSPathingRequest {
@@ -45,4 +42,3 @@ void BSPathingRequest::SetTargetRadius(float val)
         Goal_fGoalRadius = val;
     }
 }
-}   // namespace ns_BSPathingRequest_SetTargetRadius

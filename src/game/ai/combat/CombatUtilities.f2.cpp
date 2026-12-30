@@ -54,6 +54,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/ExtraDataList.h"
 #include "types/LOADED_REF_DATA.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1410aebd0
 namespace ns_CombatUtilities_GetAngleToTarget {
@@ -1858,7 +1859,6 @@ class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class BGSInventoryList;
-class TESObjectCELL;
 class BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer
 {

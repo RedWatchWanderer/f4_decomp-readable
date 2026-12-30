@@ -17,6 +17,9 @@
 #include "types/BSGeometry.h"
 #include "types/NiRTTI.h"
 #include "types/BSTreeNode.h"
+#include "types/NiStream.h"
+#include "NiAVObject.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x1427d3cc0
 namespace ns_BSTreeNode_CreateClone {
@@ -209,8 +212,6 @@ void BSTreeNode::LoadBinary(NiStream& stream)
 
 // @f4 0x1427d3f80
 namespace ns_BSTreeNode_LinkObject {
-class NiStream;
-class NiObject;
 NiObject* NiStream_GetObjectFromLinkID(NiStream& stream);  // NiStream::GetObjectFromLinkID
 
 // src: RTTI (.?AVBSTreeNode@@, a BSLeafAnimNode); its two bone lists, filled from link IDs
@@ -722,7 +723,6 @@ void BSTreeNode::ProcessClone(NiCloningProcess& kCloning)
 
 // @f4 0x1427d4710
 namespace ns_BSTreeNode_FindBones {
-class NiAVObject;
 struct BSTreeNode {
     char pad00[0x1f0];
     char first[0x18];   // 1F0
@@ -1138,12 +1138,6 @@ void BSTArray_NiAVObject_BSTArrayHeapAllocator_SetAt(Object* object, uint32_t in
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_SetAt
 
 // @f4 0x1427d4d50
-namespace ns_BSFadeNode_SetMeshLODUseBoundScale {
-struct BSFadeNode {
-    char pad00[0x108];
-    uint64_t m_uFlags;  // 108
-    void SetMeshLODUseBoundScale(bool set);
-};
 
 // Sets or clears bit 32 of the flags at +0x108.
 void BSFadeNode::SetMeshLODUseBoundScale(bool set)
@@ -1154,7 +1148,6 @@ void BSFadeNode::SetMeshLODUseBoundScale(bool set)
         m_uFlags &= ~0x100000000ull;
     }
 }
-}   // namespace ns_BSFadeNode_SetMeshLODUseBoundScale
 
 // @f4 0x1427d4d80
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name

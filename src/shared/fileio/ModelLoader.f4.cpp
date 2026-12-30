@@ -52,6 +52,7 @@
 #include "types/ExtraDataList.h"
 #include "types/QueuedHead.h"
 #include "types/BSFaceGenNiNode.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x1400e1500
 namespace ns_QueuedReference_GetRequestedHandle3D {
@@ -1515,10 +1516,6 @@ public:
 };
 
 class TESObjectCELL;
-class ExtraDataList {
-public:
-  BGSPrimitive *GetPrimitive() const;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   virtual NiAVObject *Get3D() const;
@@ -2007,20 +2004,6 @@ public:
 };
 
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSIntrusiveRefCounted
 {
@@ -2085,12 +2068,6 @@ public:
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-    bool HasAnimationGraphManager() const;
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -3959,44 +3936,6 @@ struct ModelLoader
     BSReadWriteLock lock;
 };
 
-struct TESObjectREFR
-{
-    uint64_t unk000;
-    uint64_t SourceFiles;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t mLock;
-    uint64_t pSinksA_pBuffer;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t pPendingRegistersA_pBuffer;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t pPendingUnregistersA_pBuffer;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
-    uint64_t unk0B0;
-    uint64_t pParentCell;
-    uint64_t unk0C0;
-    uint64_t unk0C8;
-    uint64_t unk0D0;
-    uint64_t unk0D8;
-    uint64_t data_pObjectReference;
-    uint64_t unk0E8;
-    uint64_t pLoadedData;
-    uint64_t pInventoryList;
-    uint64_t spExtraList;
-    uint16_t usRefScale;
-    uint8_t eModelState;
-};
 
 extern void* pIOManager_2;
 
@@ -8021,7 +7960,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-class TBO_InstanceData;
 
 class IKeywordFormBase
 {

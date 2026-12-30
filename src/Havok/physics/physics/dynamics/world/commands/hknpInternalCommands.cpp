@@ -7,6 +7,13 @@
 #include "hknpCollisionTypes.h"
 #include "fields/hknpAddContactConstraintRangeCommand.h"
 #include "fields/hknpCellIndexModifiedCommand.h"
+#include "types/hkCommand.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpEventType.h"
+#include "types/hknpEvent.h"
+#include "types/hknpBinaryBodyEvent.h"
+#include "types/hknpContactSolverEvent.h"
+#include "types/hkSecondaryCommandDispatcher.h"
 
 // @f4 0x141772910
 namespace ns_hknpMotionWeldTOICommand_printCommand {
@@ -89,34 +96,7 @@ void hknpAddContactConstraintRangeCommand_printCommand(int64_t self,uint64_t wor
 
 // @f4 0x141773040
 namespace ns_hknpInternalCommandProcessor_print {
-// src: PDB 1.10.155 (class, members, the constructor and its parameter names, the nested enumeration and its enumerators, the size, 0x6)
-class hkCommand
-{
-public:
-    enum PrimaryType
-    {
-        TYPE_DEBUG_DISPLAY = 0,
-        TYPE_PHYSICS_API = 1,
-        TYPE_PHYSICS_INTERNAL = 2,
-        TYPE_PHYSICS_EVENTS = 3,
-        TYPE_DESTRUCTION_API = 4,
-        TYPE_DESTRUCTION_INTERNAL = 5,
-        TYPE_DESTRUCTION_EVENTS = 6,
-        TYPE_MAX = 7
-    };
 
-    hkCommand(PrimaryType type, unsigned short subType, int sizeInBytes);
-
-    unsigned short m_sizePaddedTo16;                                // 0x0
-    unsigned char m_filterBits;                                    // 0x2
-    hkEnum<enum PrimaryType, unsigned char> m_primaryType;         // 0x3
-    unsigned short m_secondaryType;                                // 0x4
-};
-
-// src: PDB 1.10.155 (struct, the size, 0x1)
-struct hknpBodyIdBaseDiscriminant
-{
-};
 
 
 // src: PDB 1.10.155 (class, base, the constructor and its parameter names, the member, the nested enumeration and its
@@ -172,54 +152,8 @@ struct hknpEmptyInternalCommand : hknpInternalCommand
     void printCommand(hknpWorld* world, hkOstream& stream) const;
 };
 
-// src: PDB 1.10.155 (struct, the nested enumeration and its enumerators)
-struct hknpEventType
-{
-    enum Enum
-    {
-        TRIGGER = 0,
-        MANIFOLD_STATUS = 1,
-        MANIFOLD_PROCESSED = 2,
-        CONTACT_IMPULSE = 3,
-        CONTACT_IMPULSE_CLIPPED = 4,
-        BINARY_BODY_DEBUG_EVENT = 5,
-        USER_BINARY_0 = 6,
-        USER_BINARY_1 = 7,
-        USER_BINARY_2 = 8,
-        USER_BINARY_3 = 9,
-        END_OF_BINARY_BODY_EVENT = 10,
-        BODY_ACTIVATION = 11,
-        BODY_EXITED_BROAD_PHASE = 12,
-        LINEAR_INTEGRATION_CLIPPED = 13,
-        BODY_BREACHED_EXPANDED_AABB = 14,
-        UNARY_BODY_DEBUG_EVENT = 15,
-        USER_UNARY_0 = 0x10,
-        USER_UNARY_1 = 0x11,
-        USER_UNARY_2 = 0x12,
-        USER_UNARY_3 = 0x13,
-        END_OF_UNARY_BODY_EVENTS = 0x14,
-        CONSTRAINT_FORCE = 0x15,
-        CONSTRAINT_FORCE_EXCEEDED = 0x16,
-        RESERVED_0 = 0x17,
-        RESERVED_1 = 0x18,
-        RESERVED_2 = 0x19,
-        RESERVED_3 = 0x1a
-    };
-};
 
-// src: PDB 1.10.155 (struct, base, the constructor and its parameter names, the size, 0x6)
-struct hknpEvent : hkCommand
-{
-    hknpEvent(hknpEventType::Enum subType, int sizeInBytes);
-};
 
-// src: PDB 1.10.155 (struct, base, the constructor and its parameter names, the member, the size, 0x10)
-struct hknpBinaryBodyEvent : hknpEvent
-{
-    hknpBinaryBodyEvent(hknpEventType::Enum subType, int sizeInBytes, hknpBodyId idA, hknpBodyId idB);
-
-    hknpBodyId m_bodyIds[2]; // 0x8
-};
 
 class hknpContactJacobian;
 
@@ -234,15 +168,6 @@ namespace hknpContactSolverType
     };
 }
 
-// src: PDB 1.10.155 (struct, base, the constructor and its parameter names, the members, the size, 0x20)
-struct hknpContactSolverEvent : hknpBinaryBodyEvent
-{
-    hknpContactSolverEvent(hknpEventType::Enum subType, int sizeInBytes, hknpBodyId idA, hknpBodyId idB);
-
-    const hknpContactJacobian* m_contactJacobian;                                  // 0x10
-    unsigned char m_manifoldIndex;                                                 // 0x18
-    hkEnum<enum hknpContactSolverType::Enum, unsigned char> m_contactSolverType;   // 0x19
-};
 
 // src: PDB 1.10.155 (struct, base, the constructor and its parameter names, the size, 0x20)
 struct hknpValidateTriggerEventCommand : hknpContactSolverEvent
@@ -329,14 +254,6 @@ struct hknpAddContactConstraintRangeCommand : hknpInternalCommand
     unsigned int m_sortKey;        // 0x6c
 };
 
-// src: PDB 1.10.155 (class, base, the destructor, virtual slots 4 to 5, the size, 0x10)
-class hkSecondaryCommandDispatcher : public hkReferencedObject
-{
-public:
-    virtual ~hkSecondaryCommandDispatcher();
-    virtual void exec(const hkCommand& command) = 0;
-    virtual void print(const hkCommand& command, hkOstream& stream) const;
-};
 
 // src: PDB 1.10.155 (class, base, the constructor and its parameter name, the overrides declared, the members, the size, 0x28)
 class hknpInternalCommandProcessor : public hkSecondaryCommandDispatcher
@@ -460,7 +377,6 @@ void hknpCellIndexModifiedCommand_printCommand(int64_t self,uint64_t world,uint6
 }
 
 // @f4 0x141773370
-namespace ns_hknpValidateTriggerEventCommand_printCommand {
 class hknpWorld;
 extern char str_hknpValidateTriggerEventCommand_id_0[];
 extern char str_id_1[];
@@ -486,4 +402,3 @@ void hknpValidateTriggerEventCommand::printCommand(hknpWorld* unused, void* stre
     result = hkOstream_operator_shl_char_2(result, str_id_1);
     hkOstream_operator_shl_uint(result, id1);
 }
-}   // namespace ns_hknpValidateTriggerEventCommand_printCommand

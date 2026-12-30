@@ -15,10 +15,10 @@
 #include "types/BSPathingGoal.h"
 #include "types/BGSTopicSubtypeUnion.h"
 #include "types/BGSDialogueEvent.h"
+#include "types/BSPathingRequest.h"
 
 class BGSProcedureDialogueExecState;
 class BSPathingAvoidNodeArray;
-class BSPathingRequest;
 
 class TESObjectCELL;
 class TESWorldSpace;
@@ -92,12 +92,6 @@ class BSPathingSolution : public BSIntrusiveRefCounted {
 };
 
 
-class BSPathingRequest : public BSIntrusiveRefCounted {
-  public:
-    virtual ~BSPathingRequest();
-    char startState[0x48 - 0xc];
-    BSPathingGoal Goal;
-};
 
 template <class T> class BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount> {
   public:

@@ -9,6 +9,7 @@
 #include <new>
 #include "shared/ListNode.h"
 #include "shared/ValueChainNode.h"
+#include "types/TESRegionData.h"
 
 // @f4 0x14028d4e0
 namespace ns_TESRegionDataList_ctor {
@@ -295,7 +296,6 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-class TESRegionData;
 struct TESRegionDataList {
     void* m_item;
     void* m_pkNext;
@@ -447,14 +447,6 @@ void* TESRegionDataList::Copy(void* apCopyIntoList)
 
 // @f4 0x14028da80
 namespace ns_TESRegionDataList_Find {
-struct TESRegionData
-{
-    virtual void unknown000();
-    virtual void LoadRegionData();
-    virtual uint32_t Initialize();
-    virtual uint32_t GetID();
-    TESRegionData* next;
-};
 
 struct TESRegionDataList
 {
@@ -481,19 +473,6 @@ TESRegionData*TESRegionDataList::Find(uint32_t count)
 }   // namespace ns_TESRegionDataList_Find
 
 // @f4 0x14028daf0
-namespace ns_TESRegionDataList_Validate {
-class TESRegionData
-{
-public:
-    virtual void unk00();
-    virtual void LoadRegionData();
-    virtual void Initialize();
-    virtual void GetID();
-    virtual void Copy();
-    virtual void Blend();
-    virtual void BlendInto();
-    virtual bool Validate();
-};
 
 struct TESRegionDataList
 {
@@ -516,7 +495,6 @@ bool TESRegionDataList::Validate()
 
     return false;
 }
-}   // namespace ns_TESRegionDataList_Validate
 
 // @f4 0x14028db30
 struct Context;

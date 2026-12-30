@@ -7,6 +7,8 @@
 #include "hkAabb16.h"
 #include "hknpCollisionTypes.h"
 #include "types/hkRefCountedProperties.h"
+#include "types/hknpBodyIdPair.h"
+#include "types/hknpCollisionQueryDispatcherBase.h"
 
 // @f4 0x1414f3c00
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -119,7 +121,6 @@ enum Enum
 }
 struct hknpShape;
 class hknpWorld;
-struct hknpBodyIdPair;
 struct hknpShapeKeyMask;
 struct hknpMaterialId
 {
@@ -235,7 +236,6 @@ struct hknpShapeTagCodec : hkReferencedObject
                         const hknpShape *root, const hknpShape *parent, unsigned key, const hknpShape *child,
                         hknpQueryFilterData *data) const;
 };
-class hknpCollisionQueryDispatcherBase;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;

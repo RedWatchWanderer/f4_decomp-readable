@@ -8,6 +8,7 @@
 #include <type_traits>
 #include "shared/RefCounted.h"
 #include "fields/BSEventEveryNEventsModifier.h"
+#include "types/hkbEventQueue.h"
 
 // @f4 0x141f66970
 namespace ns_BSEventEveryNEventsModifier_ctor {
@@ -153,7 +154,6 @@ struct hkbBehaviorGraph {
 
 struct Message;
 
-class hkbEventQueue;
 struct hkbCharacter {
     uint8_t pad00[0xb8];
     hkbEventQueue* m_eventQueue;        // 0xb8

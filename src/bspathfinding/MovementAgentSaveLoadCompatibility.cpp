@@ -11,6 +11,7 @@
 #include "shared/FactoryBase.h"
 #include "shared/FixedString.h"
 #include "shared/MovementAgent.h"
+#include "BSFixedString.h"
 
 // @f4 0x14252f780
 namespace ns_MovementAgentSaveLoadCompatibility_InitSDM {
@@ -191,9 +192,6 @@ namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentLargeDeltaLoadScrapper
 extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentLargeDeltaLoadScrapper[];
 extern const void* const AutoRegisterCreator_vftable_MovementHandlerAgentLargeDeltaLoadScrapper[];
 
-struct BSFixedString {
-    const char* pData;
-};
 
 struct FactoryManager14252fba0 {
     void* vftable;       // 00
@@ -229,9 +227,6 @@ namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentTranslationControllerL
 extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentTranslationControllerLoadScrapper[];
 extern const void* const AutoRegisterCreator_vftable_MovementHandlerAgentTranslationControllerLoadScrapper[];
 
-struct BSFixedString {
-    const char* pData;
-};
 
 struct FactoryManager14252fbf0 {
     void* vftable;       // 00
@@ -265,9 +260,6 @@ namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentAngleControllerLoadScr
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentAngleControllerLoadScrapper[];
 
-struct BSFixedString {
-    const void* pData;
-};
 
 struct FactoryManager14252fc40 {
     void* vftable;       // 00
@@ -300,9 +292,6 @@ namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentLargeDeltaLoadScrapper
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentLargeDeltaLoadScrapper[];
 
-struct BSFixedString {
-    const void* pData;
-};
 
 struct FactoryManager14252fc90 {
     void* vftable;       // 00
@@ -335,9 +324,6 @@ namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentTranslationControllerL
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentTranslationControllerLoadScrapper[];
 
-struct BSFixedString {
-    const void* pData;
-};
 
 struct FactoryManager14252fce0 {
     void* vftable;       // 00

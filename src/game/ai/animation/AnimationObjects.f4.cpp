@@ -42,6 +42,8 @@
 #include "types/NiCollisionObject.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/TaskQueueInterface.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140f8c8f0
 namespace ns_AnimationObject_dtor {
@@ -207,11 +209,6 @@ public:
     unsigned int uiRefCount;       // +30
 };
 
-class TaskQueueInterface
-{
-public:
-    void QueueNodeDetach(NiAVObject* __restrict apNode);
-};
 
 extern ShadowSceneNode* BSShaderManager_St;     // the main shadow scene node (guess)
 extern TaskQueueInterface* TaskQueueInterface_pInstance;  // TaskQueueInterface singleton
@@ -1077,7 +1074,6 @@ public:
 
 
 class TESObjectList;
-class TESObjectCELL;
 class BGSAddonNode;
 
 

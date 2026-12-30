@@ -7,6 +7,7 @@
 #include "types/_RTL_CRITICAL_SECTION.h"
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 #include "types/hkCriticalSection.h"
+#include "types/hkSemaphore.h"
 
 // @f4 0x1418f1b00
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -21,7 +22,6 @@ class hkExternalJobProfiler;
 struct hkJob;
 class hkJobQueue;
 struct hkJobQueueHwSetup;
-class hkSemaphore;
 struct hkSpuThreadPool;
 enum hkJobSpuType {};   // enumerators are not in the PDB facts
 enum hkJobType {};   // enumerators are not in the PDB facts
@@ -153,12 +153,6 @@ public:
     hkArray<hkJobQueue::CustomJobTypeSetup,hkContainerHeapAllocator> m_customJobSetup;   // 0x330
     hkExternalJobProfiler* m_externalJobProfiler;   // 0x340
     unsigned char pad_0348[0x8];
-};
-// havok/source/common/base/thread/semaphore/hksemaphore.h:40  (size 0x8)
-class hkSemaphore
-{
-public:
-    void* m_semaphore;   // 0x0
 };
 // havok/source/common/base/thread/jobqueue/hkjobqueue.h:73  (size 0x8)
 class hkExternalJobProfiler

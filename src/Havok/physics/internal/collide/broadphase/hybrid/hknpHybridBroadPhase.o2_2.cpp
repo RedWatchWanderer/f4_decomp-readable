@@ -14,6 +14,7 @@
 #include "hkAabb16.h"
 #include "types/hknpCollisionQuery.h"
 #include "types/TreeSortData.h"
+#include "types/KeyCenter2.h"
 
 // @f4 0x1417973e0
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpHybridBroadPhase {
@@ -369,9 +370,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memory
 void hkLifoAllocator_slowBlockFree(void* allocator, void* p, int numBytes);  // hkLifoAllocator::slowBlockFree
 
 
-struct KeyCenter2 {
-    char bytes[0x10];
-};
 
 // src: PC_PDB_2019 0x141797780 (hkDeallocateStack<KeyCenter2>)
 // Frees a stack (LIFO) allocation of n elements: pops it when it is the top block, otherwise the slow path.
@@ -470,9 +468,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memory
 void hkLifoAllocator_slowBlockFree(void* allocator, void* p, int numBytes);  // hkLifoAllocator::slowBlockFree
 
 
-struct hkAabb16 {
-    char bytes[0x10];
-};
 
 // src: PC_PDB_2019 0x1417978d0 (hkDeallocateStack<hkAabb16>)
 // Frees a stack (LIFO) allocation of n elements: pops it when it is the top block, otherwise the slow path.

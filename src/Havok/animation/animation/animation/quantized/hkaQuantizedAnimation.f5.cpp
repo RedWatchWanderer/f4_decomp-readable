@@ -108,7 +108,6 @@ void hkaQuantizedAnimation::sampleTracks(float time, hkQsTransformf* transformTr
 
 // @f4 0x141fabf00
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkaQuantizedAnimation_samplePartialTracks {
 // src: rebuilt from the listing and PDB layouts (no SDK .cpp for this function; params from PC_PDB_2019);
 // QuantizedAnimationHeader field offsets from Havok 2014 SDK hkaQuantizedAnimation.h:244-254;
 // shape follows our verified hkaQuantizedAnimation::sampleTracks (0x141faba60) from the same unit.
@@ -156,5 +155,4 @@ void hkaQuantizedAnimation::samplePartialTracks(float time, unsigned int maxNumT
         }
     }
 }
-}   // namespace ns_hkaQuantizedAnimation_samplePartialTracks
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

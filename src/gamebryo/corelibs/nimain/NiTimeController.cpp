@@ -639,7 +639,6 @@ void NiTimeController::NiTimeController_Stop()
 // @f4 0x141ba69f0
 namespace ns_NiTimeController_SetTarget {
 struct NiTimeController;
-struct NiObjectNET;
 struct Object3;
 struct Object4;
 
@@ -652,11 +651,6 @@ struct NiTimeController
     NiObjectNET* m_pkTarget; // +0x38
 };
 
-struct NiObjectNET
-{
-    uint8_t pad0[0x18];
-    NiTimeController* m_spControllers; // +0x18
-};
 
 struct Object3
 {

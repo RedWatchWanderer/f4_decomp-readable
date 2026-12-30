@@ -21,6 +21,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "types/BGSImpactDataSet.h"
+#include "shared/Container.h"
 
 // @f4 0x141436a90
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_TESForm_0_BGSTESObjectREFRBindings_2 {
@@ -13534,9 +13535,6 @@ uint64_t BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_float(Source
 
 // @f4 0x141440070
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BSFixedString_bool {
-struct BSFixedString {
-    void* pData;
-};
 
 struct Item {
     void* unk00;
@@ -15341,7 +15339,6 @@ bool NativeFunction::MarshallAndDispatch(
 
 // @f4 0x1414416c0
 namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_BSFixedString_float {
-struct Container;
 struct Item;
 struct Object;
 
@@ -15349,9 +15346,6 @@ extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern const char str_empty[];
 extern char atexit_BSFixedString_QEmptyString_empty;
 
-struct BSFixedString {
-    void* pData;
-};
 
 extern Object BSFixedString_QEmptyString_empty;
 

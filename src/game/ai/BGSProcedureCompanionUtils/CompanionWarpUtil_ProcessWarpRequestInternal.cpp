@@ -23,6 +23,7 @@
 #include "NiPointer.h"
 #include "IMovementInterface.h"
 #include "types/ActorMover.h"
+#include "types/BSNavmeshTriangle.h"
 
 class TESObjectCELL;
 class BSNavmesh;
@@ -77,17 +78,6 @@ struct FindTriangleForLocationFilterCheckDeltaZ : public FindTriangleForLocation
 
 extern const float real_3eaaaa9f;
 
-struct BSNavmeshTriangle
-{
-    unsigned short Vertices[3];
-    unsigned short unk06;
-    unsigned short unk08;
-    unsigned short unk0A;
-    unsigned short unk0C;
-    unsigned short unk0E;
-    unsigned int TriangleFlags;
-    unsigned int unk14;
-};
 
 class BSNavmesh
 {

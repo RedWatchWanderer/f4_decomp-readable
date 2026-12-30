@@ -34,6 +34,9 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSActorCellEvent.h"
 #include "types/BGSInstancedQuestObjective.h"
+#include "types/BGSLocation.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // Private copies of NiPoint3A, OBJ_REFR, TESObjectREFR and Actor (include/NiPoint3A.h has no 16-byte alignment; the
 // PDB layouts align it: OBJ_REFR is 16-aligned and PlayerCharacter pads before each NiPoint3A member).
@@ -86,7 +89,6 @@ public:
 };
 
 struct ActorCPMEvent;
-class BGSLocation;
 struct BSMovementDataChangedEvent;
 struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
@@ -186,20 +188,7 @@ public:
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual unsigned char GetVersion() const;
-    bool LoadFormID(unsigned int& auiFormID);
-    unsigned int LoadVariableSizedValue();
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiEndianSize);
-    void LoadData(NiPoint3A* apPoint, unsigned int auiSize);
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 class TESClass : public TESForm {};
 class TESQuest;

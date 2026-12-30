@@ -826,7 +826,6 @@ int SortCubeMapSides(const void* pA, const void* pB);   // qsort comparator of t
 
 // src: PC_PDB_2019 (TESWaterReflections layout)
 class BSShaderAccumulator;
-class BSWaterShaderMaterial;
 class TESWaterReflections : public NiRefObject
 {
 public:

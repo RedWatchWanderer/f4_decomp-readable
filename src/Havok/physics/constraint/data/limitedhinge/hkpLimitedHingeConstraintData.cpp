@@ -13,6 +13,8 @@
 #include "shared/hkObj.h"
 #include "shared/hkpSolverResults.h"
 #include "fields/hkpLimitedHingeConstraintData.h"
+#include "types/hkpAngFrictionConstraintAtom.h"
+#include "types/hkp2dAngConstraintAtom.h"
 
 // @f4 0x14192a690
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
@@ -333,23 +335,12 @@ struct hkpAngMotorConstraintAtom : public hkpConstraintAtom {
     hkpConstraintMotor* m_motor;                        // +10
     unsigned char m_padding[16];                        // +18
 };
-struct hkpAngFrictionConstraintAtom : public hkpConstraintAtom {
-    unsigned char m_isEnabled;               // +02
-    unsigned char m_firstFrictionAxis;       // +03
-    unsigned char m_numFrictionAxes;         // +04
-    float m_maxFrictionTorque;               // +08
-    unsigned char m_padding[4];
-};
 struct hkpAngLimitConstraintAtom : public hkpConstraintAtom {
     unsigned char m_isEnabled;               // +02
     unsigned char m_limitAxis;               // +03
     float m_minAngle;                        // +04
     float m_maxAngle;                        // +08
     float m_angularLimitsTauFactor;          // +0C
-};
-struct hkp2dAngConstraintAtom : public hkpConstraintAtom {
-    unsigned char m_freeRotationAxis;        // +02
-    unsigned char m_padding[13];
 };
 struct hkpBallSocketConstraintAtom : public hkpConstraintAtom {
     unsigned char m_solvingMethod;           // +02

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "types/BGSLoadFormBuffer.h"
 
 inline void* operator new(size_t, void* where) throw() { return where; }
 inline void operator delete(void*, void*) throw() {}
@@ -38,7 +39,6 @@ public:
 };
 
 // src: RTTI (class key)
-class BGSLoadFormBuffer;
 
 // class key unknown (no RTTI)
 class CombatBehaviorReturnToCombatArea {

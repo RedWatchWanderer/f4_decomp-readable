@@ -33,6 +33,13 @@
 #include "shared/FixedString.h"
 #include "shared/IBSTCreator.h"
 #include "types/IAITarget.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSPackageDataValidationContext.h"
+#include "types/IPackageDataAIWorldLocationHandle.h"
+#include "types/PACK_TARG_FILE_ALT.h"
+#include "types/PACK_TARG_FILE.h"
+#include "types/PackageTarget.h"
+#include "types/PackageLocation.h"
 
 // @f4 0x1406a93d0
 namespace ns_BGSPackageData_lambda_3917b636_operator_call {
@@ -329,9 +336,7 @@ private:
 };
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
-class BGSLoadFormBuffer;
 class TESFile;
-class BGSPackageDataValidationContext;
 
 
 class BGSPackageDataBool : public BGSNamedPackageData<IPackageData> {
@@ -352,7 +357,6 @@ void BGSPackageDataBool::SaveGame(BGSSaveFormBuffer* buffer) const
 
 // @f4 0x1406a9740
 namespace ns_BGSPackageDataBool_LoadGame {
-class BGSLoadFormBuffer;
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* out, uint32_t a, uint32_t b);
 
 struct BGSPackageDataBool {
@@ -1160,7 +1164,6 @@ public:
     } u;              // 18
 };
 
-class IPackageDataAIWorldLocationHandle { };
 
 class BGSPackageDataLocation
 {
@@ -1656,27 +1659,8 @@ void BGSPackageDataTargetSelector::InitLoadGame()
 namespace ns_BGSPackageDataTargetSelector_InternalLoad {
 class TESFile;
 
-struct PACK_TARG_FILE_ALT
-{
-    uint32_t uiField00;
-    uint32_t uiField04;
-    uint32_t uiField08;
-};
 
-struct PACK_TARG_FILE
-{
-    uint32_t uiField00;
-    uint32_t uiField04;
-    uint32_t uiField08;
-    uint32_t uiField0C;
-};
 
-struct PackageTarget
-{
-    uint64_t uiField00;
-    uint64_t uiField08;
-    uint64_t uiField10;
-};
 
 extern "C" uint32_t TESFile_GetTESChunk(TESFile* apFile);
 extern "C" bool TESFile_NextChunk(TESFile* apFile);
@@ -3073,12 +3057,6 @@ uint64_t BGSPackageDataPointerTemplate_dtor_IPackageDataAIWorldLocationHandle(ui
 
 // @f4 0x1406abb90
 namespace ns_BGSPackageDataRefOLD_dtor {
-// The vftable symbols in the target name the class and both of its bases.
-// src: RTTI (??_7?$BGSNamedPackageData@VIAITarget@@@@, ??_7IPackageData@@6B@,
-//             ??_7IAIWorldLocationHandle@@6B@)
-class IAITarget
-{
-};
 
 // src: RTTI (??1BSFixedString@@QEAA@XZ in the target's call)
 class BSFixedString
@@ -5540,8 +5518,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 
-class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData {};
-class PackageLocation;
 
 class BGSPackageDataLocationWrapper : public IPackageDataAIWorldLocationHandle {
 public:

@@ -17,6 +17,9 @@
 #include "shared/HandleManager.h"
 #include "shared/BSTScatterTableBase.h"
 #include "types/PipboyThrottleManager.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/BSCriticalSection.h"
+#include "shared/BSPrecisionTimer.h"
 
 // @f4 0x140c25940
 namespace ns_PipboyMapData_UpdatePlayerMarkerRotation {
@@ -483,14 +486,6 @@ void PipboyMapData::UpdateMarkerPosition(PipboyObject& marker, const NiPoint3& p
 
 // @f4 0x140c27de0
 namespace ns_PipboyMapData_UpdateMapExtents {
-class _RTL_CRITICAL_SECTION_DEBUG;
-struct BSCriticalSection {
-    _RTL_CRITICAL_SECTION_DEBUG* CriticalSection_DebugInfo;
-    long lockCount, recursionCount;
-    void* CriticalSection_OwningThread;
-    void* CriticalSection_LockSemaphore;
-    unsigned __int64 CriticalSection_SpinCount;
-};
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(BSCriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(BSCriticalSection*);
 
@@ -868,12 +863,6 @@ extern float BSPrecisionTimer_fFrequencyMS;
 // BSPrecisionTimer::GetTimer
 extern __int64 BSPrecisionTimer_GetTimer();
 
-class BSPrecisionTimer
-{
-public:
-    __int64 iStartTime;
-    __int64 iTargetTime;
-};
 
 
 class PipboyValue
@@ -1047,12 +1036,6 @@ extern float BSPrecisionTimer_fFrequencyMS;
 // BSPrecisionTimer::GetTimer
 extern __int64 BSPrecisionTimer_GetTimer();
 
-class BSPrecisionTimer
-{
-public:
-    __int64 iStartTime;
-    __int64 iTargetTime;
-};
 
 
 class PipboyValue

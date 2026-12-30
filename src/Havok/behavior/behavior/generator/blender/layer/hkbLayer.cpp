@@ -9,13 +9,13 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
 #include "havok_base.h"
+#include "types/hkbVariableBindingSet.h"
+#include "types/hkbBoneWeightArray.h"
 
 // @f4 0x141ee9be0
 namespace ns_hkbLayer_ctor {
 struct hkbLayer;
 
-class hkbVariableBindingSet;
-class hkbBoneWeightArray;
 struct hkbLayer
 {
     void* m0; // +0x0
@@ -64,7 +64,6 @@ hkbLayer* hkbLayer_ctor(hkbLayer* apArg1)
 namespace ns_hkbLayer_dtor {
 struct hkbLayer;
 
-class hkbBoneWeightArray;
 struct hkbLayer
 {
     void* m0; // +0x0

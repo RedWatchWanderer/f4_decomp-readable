@@ -4,6 +4,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141df2470
 void hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(void* object);
@@ -56,7 +57,6 @@ namespace ns_hkpLinearClearanceConstraintData_ctor_hkFinishLoadedObjectFlag {
 // addr: 0x141de8820
 // src: reasoned from disassembly of prismatic constraint data construction
 
-struct hkFinishLoadedObjectFlag { int v; };
 
 extern "C" {
 void hkpConstraintData_ctor(void* self, hkFinishLoadedObjectFlag flag);

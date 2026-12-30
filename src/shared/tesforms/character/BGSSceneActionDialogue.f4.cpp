@@ -37,6 +37,11 @@
 #include "types/ActorMover.h"
 #include "types/BGSLocation.h"
 #include "types/BGSScenePhase.h"
+#include "types/TESTopic.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESPackage.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/DIALOGUE_DATA.h"
 
 // @f4 0x140598b30
 namespace ns_BGSSceneActionDialogue_QFaceHeadTrackTarget {
@@ -260,12 +265,10 @@ class Actor;
 class BGSScene;
 class BGSSceneActionDialogue;
 class BSInputEnableManager;
-class ExtraDataList;
 class MenuTopicManager;
 class PlayerCharacter;
 class TESObjectREFR;
 class TESQuest;
-class TESTopic;
 class ViewCasterBase;
 
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
@@ -411,7 +414,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> H;
@@ -432,11 +434,6 @@ public:
 template <class T> NiPointer<T>::NiPointer(const ObjectHandle &h) : ptr(0) {
   BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(h, *this);
 }
-class TESTopic {
-public:
-  char header[0x60];
-  unsigned uiNumTopicInfos;
-};
 class BGSScene {
 public:
   char header[40];
@@ -667,7 +664,6 @@ namespace ns_BGSSceneActionDialogue_UpdateAction {
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 class TESObjectREFR;
-class TESObjectCELL;
 class Actor;
 class BGSScene;
 class TESTopic;
@@ -675,7 +671,6 @@ class TESTopicInfo;
 class DialogueItem;
 class TESQuest;
 class TESFile;
-class TESPackage;
 class TESFurniture;
 class ModelLoader;
 class BGSStoryTeller;
@@ -852,7 +847,6 @@ struct ActorMiddleGap
 };
 
 
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public TESObjectRefMiddleGap
 {
@@ -1075,11 +1069,6 @@ public:
     bool QMustExitToTalk();
 };
 
-struct DIALOGUE_DATA
-{
-    uint16_t unknown030;
-    uint16_t iSubtype;
-};
 class TESTopic : public TESForm
 {
 public:
@@ -1657,7 +1646,6 @@ class TESQuest {
 public:
     BSPointerHandle<TESObjectREFR> GetAliasedRef(unsigned int aliasID) const;
 };
-class BGSScenePhase;
 class BGSSceneAction;
 template <class T, class Owner>
 struct NiTFlags { T uiFlags; };
@@ -1725,7 +1713,6 @@ public:
 };
 
 class TESTopic;
-class BGSSoundOutput;
 class BSInputEnableLayer;
 class BGSSceneAction {
 public:
@@ -1988,7 +1975,6 @@ public:
 };
 
 
-class TESTopic;
 
 // The shared part of the scene actions that run a conversation.  src: PC_PDB_2019 BGSSceneActionConversationBase
 class BGSSceneActionConversationBase : public BGSSceneAction {

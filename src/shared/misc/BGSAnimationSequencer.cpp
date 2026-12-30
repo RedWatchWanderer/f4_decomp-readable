@@ -237,11 +237,6 @@ namespace BSCRC32
 }
 
 
-class ActionOutput
-{
-public:
-    void ClearAnimEvent();
-};
 
 class BGSActionData
 {

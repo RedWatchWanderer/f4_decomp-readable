@@ -20,6 +20,7 @@
 #include <new>
 #include "shared/NiFrustum.h"
 #include "types/BSEffectShaderData.h"
+#include "types/BSMultiBound.h"
 
 // @f4 0x1407de5a0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -443,12 +444,6 @@ class BSMultiBoundAABB : public BSMultiBoundShape
 {
 };
 
-class BSMultiBound : public NiRefObject
-{
-public:
-    uint64_t unk10;
-    NiPointer<BSMultiBoundShape> spShape;
-};
 
 class BSMultiBoundNode : public NiNode
 {

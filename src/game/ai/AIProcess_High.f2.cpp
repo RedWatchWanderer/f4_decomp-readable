@@ -34,6 +34,9 @@
 #include "types/ExtraDataList.h"
 #include "types/BGSKeyword.h"
 #include "types/AttractionObjectLOSManager.h"
+#include "types/HighProcessData.h"
+#include "types/CombatGroup.h"
+#include "types/LOADED_REF_DATA.h"
 
 // @f4 0x140e3bf70
 struct Node
@@ -68,7 +71,6 @@ void AIProcess_DelayPackAndProcEval(Container* object, float value)
 
 // @f4 0x140e44810
 namespace ns_AIProcess_RespondToSmallBump {
-class Actor;
 extern float AITimer_fTimer;
 extern float real_ff7fffff;
 extern float fBumpReactionSmallDelayTime_uValue_str;
@@ -120,7 +122,6 @@ void AIProcess::RespondToSmallBump(Actor* a, Actor* b)
 
 // @f4 0x140e44b80
 namespace ns_AIProcess_FadeOut {
-class Actor;
 class TESObjectREFR;
 // The object that owns the actor.  src: reasoned name
 class HighProcessData;
@@ -161,7 +162,6 @@ void AIProcess::FadeOut(Actor* unused, TESObjectREFR* target, bool alternate)
 
 // @f4 0x140e44bf0
 namespace ns_AIProcess_FadeAndDisable {
-class Actor;
 extern "C" void Actor_StopMoving(void* self, float value);
 extern "C" float real_3f800000;
 
@@ -197,11 +197,9 @@ extern "C" void AIProcess_FadeAndDisable(AIProcess* self, Actor* arg)
 
 // @f4 0x140e44c50
 namespace ns_AIProcess_FadeAndDelete {
-class Actor;
 extern "C" void Actor_StopMoving(void* self, float value);
 extern "C" float real_3f800000;
 
-class HighProcessData;
 struct AIProcess {
     uint8_t unk00[0x10];
     void* pHigh;
@@ -1035,7 +1033,6 @@ namespace ns_CheckShouldHelp {
 
 class Actor;
 
-class TESForm;
 
 class AITimeStamp
 {
@@ -1049,11 +1046,6 @@ public:
     AITimeStamp GetDeathTimeStamp() const;
 };
 
-class CombatGroup
-{
-public:
-    Actor* FindTargetNearLocation(const BGSWorldLocation& arLocation, float afRadius, bool abIgnoreLOS) const;
-};
 
 class CombatManager
 {
@@ -1436,7 +1428,6 @@ namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
 class TESBoundObject;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 
 struct __declspec(align(16)) NiPoint3A : public NiPoint3

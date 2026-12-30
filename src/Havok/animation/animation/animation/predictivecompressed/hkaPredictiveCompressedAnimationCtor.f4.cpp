@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "types/hkaAnimation.h"
+#include "types/hkaInterleavedUncompressedAnimation.h"
 
 // @f4 0x141fa6380
 #pragma push_macro("g_vectorfConstants")
@@ -26,7 +27,6 @@ public:
   hkArray<LocalFrameOnBone> m_localFrames;
   hkArray<Partition> m_partitions;
 };
-class hkaInterleavedUncompressedAnimation : public hkaAnimation {};
 class hkaAnimationBinding : public hkReferencedObject {
 public:
   hkStringPtr m_originalSkeletonName;

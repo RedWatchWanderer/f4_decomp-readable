@@ -6,14 +6,14 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpStaticCompoundShapeInternals.h"
 #include "types/hknpClosestPointsQuery.h"
+#include "types/hknpShapeKeyMask.h"
+#include "types/hknpCollisionQueryDispatcherBase.h"
 
 
 
 
 
-struct hknpShapeKeyMask;
 class hknpShapeTagCodec;
-class hknpCollisionQueryDispatcherBase;
 class hknpCollisionQueryCollector;
 class hknpStaticCompoundShape;
 

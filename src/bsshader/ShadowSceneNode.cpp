@@ -56,6 +56,12 @@
 #include "types/BSCompoundFrustum.h"
 #include "types/BSPortal.h"
 #include "types/BSShaderPropertyLightData.h"
+#include "types/BSPortalSharedNode.h"
+#include "types/BSMultiBoundShape.h"
+#include "types/BSMultiBound.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSShadowLight.h"
 
 // @f4 0x14280f220
 namespace ns_ShadowSceneNode_PreOnVisible {
@@ -573,7 +579,6 @@ void ShadowSceneNode::ShadowSceneNode_RemoveLight_NiLight(NiLight* key)
 
 // @f4 0x142810020
 namespace ns_ShadowSceneNode_RemoveQueuedLight {
-class BSPortalGraph;
 
 
 template <class T>
@@ -830,7 +835,6 @@ void ShadowSceneNode::RemoveQueuedLight(const NiPointer<BSLight>& apSSLight)
 
 // @f4 0x142810180
 namespace ns_ShadowSceneNode_RemoveLightsFromObject {
-class ShadowSceneNode;
 struct BSFadeNode {
     char pad00[8];
     uint32_t m_uiRefCount;      // 08
@@ -1180,18 +1184,6 @@ inline void ShadowSceneNode::InvalidateShadowAccumFlags()
 }   // namespace ns_ShadowSceneNode_RemoveAllLights
 
 // @f4 0x142810c00
-namespace ns_ShadowSceneNode_UpdateLightHavokCaster {
-class BSLight;
-class ShadowSceneNode;
-class BSLight {
-public:
-    void AddObject(NiAVObject *, BSCullingProcess *, bool);
-    void RemoveAllObjects();
-};
-class ShadowSceneNode {
-public:
-    void UpdateLightHavokCaster(BSLight * apSSLight);
-};
 
 inline uint8_t * acc_0x238_2(uint8_t *r) { return *(uint8_t * *)(r + 0x238); }
 
@@ -1231,11 +1223,9 @@ void ShadowSceneNode::UpdateLightHavokCaster(BSLight * apSSLight)
     }
     return;
 }
-}   // namespace ns_ShadowSceneNode_UpdateLightHavokCaster
 
 // @f4 0x142810ce0
 namespace ns_ShadowSceneNode_UpdateQueuedDynamicLight {
-class ShadowSceneNode;
 // Three single-precision components.  src: reasoned name
 struct NiPoint3A {
     NiPoint3A() {}
@@ -1294,9 +1284,6 @@ void ShadowSceneNode_UpdateQueuedDynamicLight(ShadowSceneNode* owner, BSLight* s
 
 // @f4 0x142810d50
 namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingStart_NiAVObject {
-class NiSwitchNode;
-class NiTimeController;
-struct NiRTTI;
 namespace BSStringPool { struct Entry; }
 class NiObject : public NiRefObject {
 public:
@@ -1847,10 +1834,6 @@ uint16_t ShadowSceneNode::GetActiveLightCount()
 
 // @f4 0x142811c60
 namespace ns_ShadowSceneNode_SetShadowAccumFlag {
-struct BSShadowLight {
-    char pad00[0x1b0];
-    uint32_t uiMaskIndex;  // 1B0
-};
 struct ShadowSceneNode {
     char pad00[0x240];
     BSShadowLight** lShadowLightAccum_pBuffer;  // 240
@@ -2115,8 +2098,6 @@ void ShadowSceneNode_ClearVisibilityData(void* self)
 namespace ns_ShadowSceneNode_BuildSharedCompoundFrustum {
 // src: PC_PDB_2019 0x1428126c0
 
-class NiCamera;
-class BSPortalSharedNode;
 class BSPortalGraphEntry;
 class BSCullingProcess;
 
@@ -2215,17 +2196,6 @@ BSCompoundFrustum* ShadowSceneNode::BuildSharedCompoundFrustum(BSCullingProcess*
 // @f4 0x142812a10
 namespace ns_ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode {
 extern float BSShaderManager_St_fTimerValues_4;
-class BSMultiBoundShape;
-struct BSMultiBound {
-    char pad00[0x18];
-    BSMultiBoundShape* spShape;  // 18
-};
-struct BSMultiBoundNode {
-    char pad00[0x140];
-    BSMultiBound* spMultiBound;  // 140
-    char pad148[4];
-    float fLastAccumTime;             // 14C
-};
 void ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape(void* context, void* value);
 
 // Runs ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape on the inner object's value and resets the scale from the global at 0x146721ba8.
@@ -3578,7 +3548,6 @@ int32_t BSTPointerArray::Find_NiPointer_NiAVObject_BSTArrayHeapAllocator_BSPorta
 
 // @f4 0x142815f20
 namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingListT_1 {
-struct BSLight;
 
 // One step of the fade list: the light to process, followed by the engine's
 // bookkeeping dword pair. Entries are walked in 16-byte steps and the walk
@@ -3636,7 +3605,6 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingListT_1(BSFadeNode* self, LightLi
 
 // @f4 0x142815fe0
 namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingListT_0 {
-struct BSLight;
 
 // One step of the fade list: the light to process, followed by the engine's
 // bookkeeping dword pair. Entries are walked in 16-byte steps and the walk
@@ -5038,9 +5006,6 @@ void BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>, BSTArrayHeapAllocator>::Rem
 // @f4 0x142817d40
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Remove {
 
-// src: RTTI (class key)
-class BSLight : public NiRefObject {
-};
 
 
 // BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>

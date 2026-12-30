@@ -25,6 +25,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSScene.h"
 #include "types/BSInputEnableLayer.h"
+#include "shared/BGSSceneAction.h"
 
 // @f4 0x140597410
 namespace ns_BGSSceneAction_CreateAction {
@@ -290,7 +291,6 @@ void BGSSceneAction::ClearData() {
 // @f4 0x140597760
 namespace ns_BGSSceneAction_Copy {
 struct Arg1;
-struct BGSSceneAction;
 
 struct Arg1
 {
@@ -301,14 +301,6 @@ struct Arg1
 	unsigned int u10;
 };
 
-struct BGSSceneAction
-{
-	char pad00[0x8];
-	unsigned int iActorID;
-	unsigned short iStartPhase;
-	unsigned short iEndPhase;
-	unsigned int iFlags;
-};
 
 void BGSSceneAction_Copy(BGSSceneAction* apThis, Arg1* apArg1)
 {

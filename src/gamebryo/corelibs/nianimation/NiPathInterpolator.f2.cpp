@@ -229,7 +229,6 @@ bool NiPathInterpolator::Update(float sampleTime, NiObjectNET* target,
 }   // namespace ns_NiPathInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c22f10
-namespace ns_NiPathInterpolator_GetPercentLoc {
 struct PathVector {
   float x, y, z;
 };
@@ -240,7 +239,6 @@ struct NiPosData {
   int m_eType;
   unsigned char m_ucKeySize;
 };
-class NiFloatData;
 struct NiPathInterpolator {
   void *interpolatorState[5];
   NiPosData *m_spPathData;
@@ -307,7 +305,6 @@ void NiPathInterpolator::GetPercentLoc(float fraction, unsigned &first,
   second = end;
   position = t;
 }
-}   // namespace ns_NiPathInterpolator_GetPercentLoc
 
 // @f4 0x141c23160
 namespace ns_NiPathInterpolator_GetLoc {

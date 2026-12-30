@@ -175,21 +175,6 @@ extern "C" int BSOcclusionPlane_GetVertices(BSOcclusionPlane* self, NiPoint3* de
 
 // @f4 0x141cc9fe0
 namespace ns_BSOcclusionPlane_GetAdjustedVertices {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3 operator-(const NiPoint3& other) const
-	{
-		NiPoint3 result;
-		result.x = x - other.x;
-		result.y = y - other.y;
-		result.z = z - other.z;
-		return result;
-	}
-};
 
 struct BSOcclusionPlane
 {
@@ -346,10 +331,6 @@ uint32_t BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(uint64_t self, uint64
 namespace ns_BSOcclusionPlane_GetFrustumPlanes {
 struct BSOcclusionPlane;
 
-struct NiFrustumPlanes
-{
-	char data[0x8];
-};
 
 struct BSOcclusionPlane
 {

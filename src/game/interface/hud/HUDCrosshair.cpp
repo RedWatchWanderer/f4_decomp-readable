@@ -26,6 +26,7 @@
 #include "shared/SinkLock.h"
 #include "BSTEventSource.h"
 #include "shared/BSTValueRequestEvent.h"
+#include "types/BSGFxShaderFXTarget.h"
 
 // @f4 0x140a23970
 namespace ns_HUDCrosshair_lambda_3917b636_operator_call {
@@ -1282,10 +1283,6 @@ struct Memberb0
 	char data[0xb0];
 };
 
-struct BSGFxShaderFXTarget
-{
-	char data[0xb0];
-};
 
 struct Member210
 {

@@ -185,11 +185,6 @@ struct PackageTargetContext
     PackageTargetContext(Actor* apActor, TESPackage* apPackage) : pActor(apActor), pPackage(apPackage) {}
 };
 
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
 
 class BGSPackageDataTarget
 {
@@ -456,17 +451,6 @@ private:
 };
 
 
-// src: PC_PDB_2019 (AITimeStamp; 8 bytes, as RangeLeaderInfo's next member starts at 08)
-// src: reasoned layout (the time and the day it was stamped on)
-class AITimeStamp
-{
-public:
-    // src: PC_PDB_2019 0x140e8f180
-    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
-
-    float fTime;                // 00
-    uint32_t uiDay;             // 04
-};
 
 // src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator>: the heap block at 00, then the count at 10)
 template <class T>
@@ -917,14 +901,6 @@ public:
     uint32_t m_writerThreadId;
 };
 
-class RangeFollowerInfo {
-public:
-    uint32_t fExpiration;
-    int iGroup;
-    float fRelativeRowSpacing;
-    float fAbsoluteRowSpacing;
-    float fNormalizedSideOffset;
-};
 
 struct BSTScatterTableEntry_14001a300 {
     uint32_t key;

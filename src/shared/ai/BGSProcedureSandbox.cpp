@@ -38,6 +38,12 @@
 #include "types/BGSProcedureSandboxExecState.h"
 #include "types/CustomActorPackageData.h"
 #include "types/BSActorPathingMessageQueue.h"
+#include "types/SandBoxRefEvalFilter.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/IAITarget.h"
+#include "types/AiFormulas.h"
+#include "types/PackageTarget.h"
 
 // @f4 0x1406f2fd0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -604,7 +610,6 @@ void Handler::BGSProcedureSandboxExecState_Process(Actor** const* actor)
 
 // @f4 0x1406f5e30
 namespace ns_BGSProcedureSandboxExecState_SetProcedureAndTarget {
-class IAITarget;
 class PackageTarget;
 class BGSProcessParams;
 
@@ -718,7 +723,6 @@ public:
 BSTProcedureFactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 IBSTCreator<IProcedureTreeExecState>* BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTProcedureFactoryManager& arManager, const BSFixedString& arName);
 
-class Calendar;
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 float Calendar_GetHour(Calendar* apCalendar);
 
@@ -1021,18 +1025,10 @@ bool BGSProcedureSandboxExecState::IsActivityActive() const {
 
 // @f4 0x1406f65b0
 namespace ns_BGSProcedureSandboxExecState_SetUpNextActivity {
-class Calendar {
-public:
-    unsigned GetMidnightsPassed() const;
-};
 
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern "C" float Calendar_GetHour(const Calendar* calendar);
 
-class AiFormulas {
-public:
-    static void ComputeRandomSandboxActivityStartAndDuration(int activity, float& start, float& duration);
-};
 
 class BGSProcedureSandboxExecState {
 protected:
@@ -1344,7 +1340,6 @@ public:
     SandboxFurnitureInfo& operator[](uint32_t index) const { return static_cast<SandboxFurnitureInfo*>(data)[index]; }
 };
 
-class PackageTarget;
 
 namespace BGSSandbox
 {
@@ -2925,7 +2920,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureSandboxExecState(Polymorphic
 }   // namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureSandboxExecState
 
 // @f4 0x1406fc900
-namespace ns_BSTDerivedCreator_BGSProcedureSandbox_IProcedure_scalar_deleting_dtor {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -2955,7 +2949,6 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureSandbox_ScalarDeletingDes
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureSandbox_IProcedure_scalar_deleting_dtor
 
 // @f4 0x1406fc950
 namespace ns_BGSProcedureSandbox_scalar_deleting_dtor {
@@ -3597,48 +3590,25 @@ void SandboxFurnitureInfo::GetPathToData(EntryPoint* apArg1, Arg2* apArg2)
 }   // namespace ns_SandboxFurnitureInfo_GetPathToData
 
 // @f4 0x1406fd190
-namespace ns_SandBoxRefEvalFilter_GetQuest {
 class TESQuest;
-struct SandBoxRefEvalFilter {
-    uint64_t rActor;
-    TESQuest* pQuest;
-    TESQuest* GetQuest();
-};
 
 TESQuest* SandBoxRefEvalFilter::GetQuest() {
     return pQuest;
 }
-}   // namespace ns_SandBoxRefEvalFilter_GetQuest
 
 // @f4 0x1406fd1a0
-namespace ns_SandBoxRefEvalFilter_GetRadius {
-struct SandBoxRefEvalFilter {
-    void* rActor; void* f008; void* f010; void* f018;
-    float fRadius;
-    float GetRadius();
-};
 
 // src: reasoned - field accessor at offset 0x20
 float SandBoxRefEvalFilter::GetRadius()
 {
     return fRadius;
 }
-}   // namespace ns_SandBoxRefEvalFilter_GetRadius
 
 // @f4 0x1406fd1b0
-namespace ns_SandBoxRefEvalFilter_GetSandBoxActorPackageData {
-class BGSProcedureSandboxExecState;
-struct SandBoxRefEvalFilter {
-    uint64_t rActor;
-    uint64_t pQuest;
-    BGSProcedureSandboxExecState* pPackData;
-    BGSProcedureSandboxExecState* GetSandBoxActorPackageData();
-};
 
 BGSProcedureSandboxExecState* SandBoxRefEvalFilter::GetSandBoxActorPackageData() {
     return pPackData;
 }
-}   // namespace ns_SandBoxRefEvalFilter_GetSandBoxActorPackageData
 
 // @f4 0x1406fd1c0
 namespace ns_BGSProcedureSandbox_GetSandbox {
@@ -3682,7 +3652,6 @@ int* SandBoxTarget_GetTarget(const int* src, int* dst)
 }
 
 // @f4 0x1406fd200
-namespace ns_SandboxFurnitureInfo_HasWalkingEnter {
 struct SandboxFurnitureInfo {
     uint64_t unk00;
     uint64_t spPathToRequest;
@@ -3700,7 +3669,6 @@ struct SandboxFurnitureInfo {
 unsigned int SandboxFurnitureInfo::HasWalkingEnter() {
     return bHasWalkingEnter;
 }
-}   // namespace ns_SandboxFurnitureInfo_HasWalkingEnter
 
 // @f4 0x1406fd210
 namespace ns_BSTArray_int_BSScrapArrayAllocator_InitialReserve {
@@ -4215,9 +4183,6 @@ float BSPathingStart_QTangent(float* fields)
 }
 
 // @f4 0x1406fd7c0
-namespace ns_BSPathingStart_QTangentType {
-class BSNavmeshInfo;
-class BSPathingCell;
 struct BSPathingStart {
     void* unk00;
     void* unk08;
@@ -4235,7 +4200,6 @@ uint32_t BSPathingStart::QTangentType() const
 {
     return Location_uiClientData & 3;
 }
-}   // namespace ns_BSPathingStart_QTangentType
 
 // @f4 0x1406fd7d0
 namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_QType {

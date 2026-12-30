@@ -41,6 +41,8 @@
 #include "types/CombatController.h"
 #include "types/ScrapHeap.h"
 #include "types/CombatSuppressiveFireRequest.h"
+#include "types/CombatState.h"
+#include "types/CombatGroup.h"
 
 // @f4 0x1409b5490
 uint64_t CombatObjectT_LoadGame_CombatSharedObject();
@@ -202,7 +204,6 @@ namespace ns_CombatTacticalUtilities_CheckSuppressiveFireAvailable {
 extern "C" void CombatController_NotifyGroupMembers_CombatSuppressiveFireRequest(void* a, void* b, uint32_t c);
 extern "C" void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
 
-class Actor;
 struct CombatSuppressiveFireRequest {
     uint8_t unk00[0x18];
     Actor* pActor;
@@ -440,23 +441,8 @@ extern "C" bool CombatTacticalUtilities_CheckAlternateTarget()
 
 // @f4 0x1409b6460
 namespace ns_CombatTacticalUtilities_CheckPartner {
-struct CombatState
-{
-    char pad00[0x27];
-    uint8_t bTarget360LOS;                // 0x27
-};
 
-struct CombatController
-{
-    char pad00[0x48];
-    CombatState* pCombatState;           // 0x48
-};
 
-struct Actor
-{
-    char pad00[0x328];
-    CombatController* pCombatController;       // 0x328
-};
 
 struct Checker;
 
@@ -2172,7 +2158,6 @@ struct UnlockGuard {
     BSSpinLock* target;
 };
 
-class CombatGroup;
 struct CombatController {
     uint8_t unk00[0x30];
     BSSpinLock lock;

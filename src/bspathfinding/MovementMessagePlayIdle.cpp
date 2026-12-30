@@ -8,18 +8,13 @@
 #include <intrin.h>
 #include "shared/Factory.h"
 #include "shared/MovementMessage.h"
+#include "types/MovementCorrection.h"
+#include "BSFixedString.h"
+#include "shared/IMovementPlayIdleResult.h"
 
 // @f4 0x142537e30
 namespace ns_MovementMessagePlayIdle_ctor {
-struct MovementCorrection
-{
-	char data[0x90];
-};
 
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct MovementMessagePlayIdle
 {
@@ -119,7 +114,6 @@ extern "C" void MovementCorrection_dtor(void* self);
 extern "C" void MovementMessage_dtor(void* self);
 extern "C" void* MovementMessagePlayIdle_vftable;
 
-class IMovementPlayIdleResult;
 struct MovementMessagePlayIdle {
     void* vtable;
     uint8_t unk08[0x98];

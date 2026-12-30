@@ -19,6 +19,8 @@
 #include "shared/ChildInfo.h"
 #include "hkbGeneratorOutput.h"
 #include "types/hkBool.h"
+#include "types/hkbNodeChildInfo.h"
+#include "types/hkbStateListener.h"
 
 // @f4 0x14173a860
 namespace ns_hkbBehaviorGraph_dtor {
@@ -1307,40 +1309,11 @@ public:
     unsigned long m_slotID;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
 template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -2317,7 +2290,6 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 
-struct hkbNodeChildInfo { uint64_t a[3]; };
 
 template <class T>
 class hkArrayBase {
@@ -2941,11 +2913,6 @@ template void hkArrayBase<hkbNode*>::_pushBack(hkMemoryAllocator& alloc, hkbNode
 
 // @f4 0x141746d50
 namespace ns_hkArrayBase_hkbStateListener_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -2962,7 +2929,6 @@ public:
     }
 };
 
-class hkbStateListener;
 
 template<typename T>
 class hkArrayBase

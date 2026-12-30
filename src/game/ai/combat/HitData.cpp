@@ -33,6 +33,8 @@
 #include "types/BGSAttackData.h"
 #include "types/TBO_InstanceData.h"
 #include "types/BGSBodyPartData.h"
+#include "types/TESObject.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x140fbdd80
 namespace ns_HitData_lambda_3917b636_operator_call {
@@ -638,7 +640,6 @@ namespace ns_HitData_InitializeHitData_Projectile {
 extern const unsigned char TESObjectWEAP_ucDefaultNumProjectiles;
 
 class Actor;
-class bhkNPCollisionObject;
 class SpellItem;
 class TESAmmo;
 class VATSCommand;
@@ -664,10 +665,6 @@ struct __declspec(align(16)) DamageImpactData
     NiPointer<bhkNPCollisionObject> spColObj;
 };
 
-// src: PDB 1.10.155 (class, base over the shared TESForm, the size, 0x20)
-class TESObject : public TESForm
-{
-};
 
 // src: PDB 1.10.155 (class, base, the size, 0x68)
 class TESBoundObject : public TESObject
@@ -676,12 +673,6 @@ public:
     unsigned char unknown020[0x68 - 0x20];
 };
 
-// src: PDB 1.10.155 (class, the size, 0x10)
-class TBO_InstanceData
-{
-public:
-    unsigned char unknown000[0x10];
-};
 
 // src: PDB 1.10.155 (class template over the shared BSUntypedPointerHandle<21,5>: base, the copy constructor and the
 // copy assignment with their parameters, the bodies of their kept copies 0x14001ea00 and 0x140020520)
@@ -1080,8 +1071,6 @@ public:
 };
 class TESAmmo;
 class BGSExplosion;
-class TESForm;
-class TBO_InstanceData;
 class BGSObjectInstance {
 public:
   TESForm* object;
@@ -2055,7 +2044,6 @@ struct TBO_InstanceData {
     virtual void* GetTarget();
 };
 
-struct ExtraDataList {};
 
 TBO_InstanceData* ExtraDataList_GetInstanceData(ExtraDataList* owner);
 void* ExtraDataList_GetEnchantment(ExtraDataList* owner);

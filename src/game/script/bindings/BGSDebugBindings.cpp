@@ -2423,10 +2423,6 @@ LatentPlayerMover* GameScript_LatentPlayerMover_ctor(LatentPlayerMover* apThis)
 
 // @f4 0x1413bcce0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_32cb6b89_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -4238,9 +4234,6 @@ struct Context {
     void* unk50;
 };
 
-struct BSFixedString {
-    void* pData;
-};
 
 extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;

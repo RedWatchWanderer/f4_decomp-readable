@@ -209,7 +209,6 @@ int hkBufferedStreamReader::skip(int nbytes) {
 
 // @f4 0x141749bd0
 namespace ns_hkBufferedStreamReader_peek {
-class hkStreamReader;
 int refillBuffer(hkStreamReader* stream, void* buf, int n);   // refillBuffer
 
 namespace hkMemUtil
@@ -218,18 +217,7 @@ namespace hkMemUtil
     void memMove(void* dst, const void* src, int nbytes);
 }
 
-class hkStreamReader
-{
-public:
-    virtual ~hkStreamReader();
-    virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void isOk(); virtual void read(); virtual void skip();
-    virtual int peek(void* buf, int nbytes);
-    char pad08[8];
-};
 
-class hkSeekableStreamReader : public hkStreamReader
-{
-};
 
 class hkBufferedStreamReader : public hkSeekableStreamReader
 {
@@ -361,7 +349,6 @@ struct hkResult
     uint64_t result;
 };
 
-struct hkStreamReader;
 
 struct hkSeekableStreamReader
 {

@@ -64,6 +64,8 @@
 #include "types/CombatManager.h"
 #include "types/CombatBehaviorTreeManager.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "types/BaseExtraList.h"
+#include "types/BSAnimationGraphManager.h"
 
 // @f4 0x14089cc70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1535,11 +1537,6 @@ public:
     operator T*() const { return pObject; }
 };
 
-class CombatGroup
-{
-public:
-    bool IsTarget(Actor* apActor) const;
-};
 
 class CombatUtilities
 {
@@ -1711,7 +1708,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
@@ -2706,11 +2702,9 @@ class TESBoundObject;
 class TESFile;
 class TESObjectCELL;
 class LOADED_REF_DATA;
-class BaseExtraList;
 class ActionInput;
 class bhkWorld;
 class NiNode;
-class BSAnimationGraphManager;
 
 
 class AnimationGraphEventSink
@@ -3034,9 +3028,6 @@ extern void CombatInventory_SaveGame(const CombatInventory*, BGSSaveFormBuffer*)
 extern void CombatBlackboard_SaveGame(const CombatBlackboard*, BGSSaveGameBuffer*);
 extern void CombatBehaviorController_SaveGame(const CombatBehaviorController*, BGSSaveFormBuffer*);
 
-struct CombatGroup {
-    unsigned uiGroupID;
-};
 struct CombatBehaviorTree {
     void* vtable;
     BSFixedString Name;
@@ -3668,7 +3659,6 @@ struct ActorRef {
   }
 };
 class CombatController;
-class CombatGroup;
 class CombatManager;
 extern bool CombatManager_AddMemberToGroup(CombatManager *self, Actor &arActor, CombatGroup *apGroup);
 extern CombatGroup *CombatManager_CreateCombatGroup(CombatManager *self);
@@ -4798,7 +4788,6 @@ namespace ns_CombatController_CheckLocation {
 // src: PC_PDB_2019 0x1408a1210 (function name, parameters and the local)
 // src: PDB 1.10.155 (class, struct, member, method and template argument names, bases and layouts of the stand-in types; bytes no member names are gaps named by their offset)
 
-class TESObjectWEAP;
 class CombatInventory;
 class CombatAimController;
 class Projectile;

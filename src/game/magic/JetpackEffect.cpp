@@ -11,6 +11,7 @@
 #include "shared/NiRefObj.h"
 #include "TESObjectREFR.h"
 #include "types/BGSAction.h"
+#include "MagicTarget.h"
 
 // @f4 0x140c60640
 namespace ns_JetpackEffect_lambda_3917b636_operator_call {
@@ -49,11 +50,6 @@ bool JetpackEffect_lambda_4b841932_operator_call(void* context, ManagedObject* c
 namespace ns_JetpackEffect_ctor {
 struct JetpackEffect;
 
-struct BSSoundHandle
-{
-    uint32_t iSoundID; // +0x0
-    uint32_t high; // +0x4
-};
 
 struct JetpackEffect
 {
@@ -145,7 +141,6 @@ extern "C" void BSTEventSource_MenuModeChangeEvent_RegisterSink(void* self, void
 extern "C" void* TESObjectREFR_pPlayerRefr;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
-class MagicTarget;
 struct JetpackEffect {
     uint8_t unk00[0x58];
     MagicTarget* pTarget;
@@ -358,7 +353,6 @@ extern "C" void* TESObjectREFR_pPlayerRefr;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
-class MagicTarget;
 struct JetpackEffect {
     uint8_t unk00[0x58];
     MagicTarget* pTarget;
@@ -383,7 +377,6 @@ extern "C" void JetpackEffect_Start(JetpackEffect* self)
 
 // @f4 0x140c60fe0
 namespace ns_JetpackEffect_Finish {
-class MagicTarget;
 class JetpackActor;
 extern JetpackActor* TESObjectREFR_pPlayerRefr;   // the player actor
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;        // the object whose +0x70 member is updated

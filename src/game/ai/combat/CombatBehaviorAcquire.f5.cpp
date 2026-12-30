@@ -23,6 +23,9 @@
 #include "types/BGSAction.h"
 #include "types/ActionOutput.h"
 #include "types/BGSActionData.h"
+#include "types/CombatInventory.h"
+#include "types/CombatGroup.h"
+#include "types/CombatBlackboard.h"
 
 // @f4 0x1410cf900
 namespace ns_CombatBehaviorAcquireItem_Update {
@@ -251,13 +254,7 @@ class CombatBehaviorContextAcquireObject
     NiPointer<CombatPath> spPath;
     bool AcquireObject(const CombatAcquireObject &object);
 };
-class CombatInventory {
-  public:
-    void ForceEquipmentUpdate();
-};
-class CombatGroup;
 class CombatState;
-class CombatBlackboard;
 class CombatBehaviorController;
 class CombatController {
   public:

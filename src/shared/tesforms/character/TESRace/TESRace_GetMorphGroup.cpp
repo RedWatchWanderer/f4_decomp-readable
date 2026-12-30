@@ -5,6 +5,7 @@
 #include "SEX.h"
 #include "shared/TESObjectWEAP.h"
 #include "types/BGSMovementType.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 
 class BSFixedString { // src: PC_PDB_2019 0x141b41ca0
@@ -104,7 +105,6 @@ class BGSBodyPartData;
 class BGSMaterialType;
 class BGSArtObject;
 class BGSTextureSet;
-class BGSSoundDescriptorForm;
 class ActorValueInfo;
 struct EquipSlotData;
 

@@ -21,6 +21,7 @@
 #include "types/TESFullName.h"
 #include "TESObjectREFR.h"
 #include "types/NiNode.h"
+#include "types/BSGFxShaderFXTarget.h"
 
 // @f4 0x140bb8780
 namespace ns_SPECIALMenu_ctor {
@@ -274,10 +275,6 @@ struct Value {
     uint64_t unk18;
 };
 
-class BSGFxShaderFXTarget {
-public:
-    virtual ~BSGFxShaderFXTarget();
-};
 
 struct OwnedPointer {
     __forceinline ~OwnedPointer() {

@@ -11,6 +11,7 @@
 #include "NiObject.h"
 #include "shared/NiBinaryStream.h"
 #include "BSFixedString.h"
+#include "NiBound.h"
 
 // @f4 0x141bf3500
 namespace ns_NiBoundingVolume_CreateFromStream {
@@ -218,10 +219,6 @@ bool NiBoundingVolume::FindTriIntersect(float time, const NiBoundingVolume& volu
 
 // @f4 0x141bf38d0
 namespace ns_NiBoundingVolume_ConvertToSphereBV_Fast {
-struct NiBound {
-    char unk00[0xc];
-    float m_fRadius;  // 0c
-};
 
 extern void (*NiBoundingVolume_ms_pfnConvertToSphereBV_Fast)(float value, NiBound* event);
 
@@ -237,10 +234,6 @@ void NiBoundingVolume_ConvertToSphereBV_Fast(NiBound* event)
 
 // @f4 0x141bf38f0
 namespace ns_NiBoundingVolume_ConvertToSphereBV_Safe {
-struct NiBound {
-    char unk00[0xc];
-    float m_fRadius;  // 0c
-};
 
 extern void (*NiBoundingVolume_ms_pfnConvertToSphereBV_Safe)(float value, NiBound* event);
 

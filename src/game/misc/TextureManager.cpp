@@ -128,11 +128,6 @@ namespace ns_ProcessObjectsCheck_CheckFinished {
 class NiTexture;
 namespace BSVisit { enum BSVisitControl; }
 
-class TextureUpdateStage {
-public:
-    virtual bool Update();
-    virtual BSVisit::BSVisitControl Run() = 0;
-};
 class BSShaderProperty {
 public:
     class ForEachVisitor {
@@ -1698,12 +1693,6 @@ public:
     bool m_bIsSRGB : 1;
 };
 
-// src: PC_PDB_2019 base classes and fields
-class TextureUpdateStage
-{
-public:
-    virtual ~TextureUpdateStage();
-};
 
 class BSShaderProperty
 {
@@ -3491,7 +3480,6 @@ void TextureUpdateStage::StartOver()
 }   // namespace ns_TextureUpdateStage_StartOver
 
 // @f4 0x140d6d0b0
-namespace ns_TextureUpdateStage_TestBatch {
 namespace BSTextureStreamer {
 struct TextureModifyBatch;
 void ReleaseBatch(TextureModifyBatch& batch);
@@ -3502,10 +3490,6 @@ extern "C" volatile uint32_t TextureUpdateStage_uiTextureBatchTag;  // Completed
 extern "C" BSTextureStreamer::TextureModifyBatch* TextureUpdateStage_pCurTextureBatch;
 extern "C" uint32_t TextureUpdateStage_uiTextureBatchTagValue;  // Queued texture updates.
 
-class TextureUpdateStage {
-public:
-    static bool TestBatch();
-};
 
 // src: PC_PDB_2019 0x140d6d0b0
 bool TextureUpdateStage::TestBatch() {
@@ -3517,7 +3501,6 @@ bool TextureUpdateStage::TestBatch() {
     }
     return finished;
 }
-}   // namespace ns_TextureUpdateStage_TestBatch
 
 // @f4 0x140d6d110
 namespace ns_TextureUpdateStage_TryAddToBatch {

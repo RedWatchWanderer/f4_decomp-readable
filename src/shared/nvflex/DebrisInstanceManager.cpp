@@ -31,6 +31,7 @@
 #include "types/ScrapHeap.h"
 #include "types/NiRTTI.h"
 #include "types/BSGeometry.h"
+#include "NiObject.h"
 
 // @f4 0x140263af0
 namespace ns_NVFlex_DebrisInstanceManager_ctor {
@@ -361,11 +362,6 @@ uint32_t DebrisInstanceManager_lambda_8bc22d20_operator_call(ArrayCollector* col
 // @f4 0x140264110
 namespace ns_DebrisInstanceManager_lambda_1ae946bb_operator_call {
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 class NiAVObject : public NiObject
 {

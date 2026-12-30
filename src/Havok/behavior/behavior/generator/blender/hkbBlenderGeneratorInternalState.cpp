@@ -120,7 +120,6 @@ void hkbBlenderGenerator_getInternalState(int64_t self,int64_t internalStateOut)
 }
 
 // @f4 0x1419ba170
-namespace ns_hkbBlenderGenerator_setInternalState {
 class hkbGenerator : public hkReferencedObject
 {
     hkUint8 m_generatorState[0x70];
@@ -169,7 +168,6 @@ void hkbBlenderGenerator::setInternalState(const hkReferencedObject& state)
     m_initSync = blenderState.m_initSync;
     m_doSubtractiveBlend = blenderState.m_doSubtractiveBlend;
 }
-}   // namespace ns_hkbBlenderGenerator_setInternalState
 
 // @f4 0x1419ba310
 namespace ns_hkMemoryAllocator_bufAlloc_hkbBlenderGenerator_ChildInternalState {

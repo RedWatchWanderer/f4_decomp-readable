@@ -9,6 +9,7 @@
 #include "types/NiBSplineData.h"
 #include "types/NiBSplineBasisData.h"
 #include "types/NiRTTI.h"
+#include "types/NiBSplineFloatInterpolator.h"
 
 // @f4 0x141c38640
 namespace ns_NiBSplineFloatInterpolator_CopyMembers {
@@ -80,18 +81,6 @@ inline void PairSaveBinary(NiStream& stream, const T& value)
 }
 
 // src: RTTI (.?AVNiBSplineFloatInterpolator@@); the two fields this function streams
-class NiBSplineData;
-class NiBSplineBasisData;
-struct NiBSplineFloatInterpolator {
-    void* vtable;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    NiBSplineData* m_spData;
-    NiBSplineBasisData* m_spBasisData;
-    uint32_t m_fFloatValue;  // 30
-    uint32_t m_kFloatCPHandle;  // 34
-};
 
 void NiBSplineInterpolator_LoadBinary(NiBSplineFloatInterpolator* object, NiStream& stream);  // the base class's LoadBinary
 
@@ -162,18 +151,6 @@ inline void PairSaveBinary(NiStream& stream, const T& value)
 }
 
 // src: RTTI (.?AVNiBSplineFloatInterpolator@@); the two fields this function streams
-class NiBSplineData;
-class NiBSplineBasisData;
-struct NiBSplineFloatInterpolator {
-    void* vtable;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    NiBSplineData* m_spData;
-    NiBSplineBasisData* m_spBasisData;
-    uint32_t m_fFloatValue;  // 30
-    uint32_t m_kFloatCPHandle;  // 34
-};
 
 void NiBSplineInterpolator_SaveBinary(NiBSplineFloatInterpolator* object, NiStream& stream);  // the base class's SaveBinary
 
@@ -408,71 +385,6 @@ uint32_t NiBSplineFloatInterpolator_GetDegree(void* self, uint16_t channel)
 
 // @f4 0x141c38a70
 namespace ns_NiBSplineFloatInterpolator_GetChannelPosed {
-struct NiBSplineFloatInterpolator
-{
-    virtual void unknown000();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void IsBoolValueSupported();
-    virtual void IsFloatValueSupported();
-    virtual void IsQuaternionValueSupported();
-    virtual void IsPoint3ValueSupported();
-    virtual void IsColorAValueSupported();
-    virtual void IsTransformValueSupported();
-    virtual void Collapse();
-    virtual void GuaranteeTimeRange();
-    virtual void GetSequenceInterpolator();
-    virtual void ResolveDependencies();
-    virtual void SetUpDependencies();
-    virtual void AlwaysUpdate();
-    virtual void IsNiBoolInterpolator();
-    virtual void GetActiveTimeRangeImpl();
-    virtual void GetChannelCount();
-    virtual int GetControlPointCount(uint32_t value);
-};
 
 bool NiBSplineFloatInterpolator_GetChannelPosed(NiBSplineFloatInterpolator* object, uint16_t index)
 {

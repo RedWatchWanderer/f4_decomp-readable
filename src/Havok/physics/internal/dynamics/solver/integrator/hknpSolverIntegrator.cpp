@@ -10,6 +10,8 @@
 #include "types/hknpConstraintSolver.h"
 #include "types/hknpCollisionDetector.h"
 #include "types/hknpInternalMotionUtil.h"
+#include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
+#include "shared/hkpSolverResults.h"
 
 // @f4 0x1419996e0
 void hknpSolverIntegrator_subIntegrateBatch();
@@ -24,12 +26,9 @@ void hknpSolverIntegrator_subIntegrate(void)
 namespace ns_hknpSolverIntegrator_subIntegrateBatch {
 class hknpSimulationThreadContext;
 class hknpModifier;
-struct hknpMotionPropertiesIdBaseDiscriminant;
 struct hknpAabbQuery;
 class hknpContactJacobian;
 struct hknpStreamContactJacobian;
-class hkpSolverResults;
-class hknpWeldingModifier;
 class hknpCollisionFilter;
 namespace hknpCollisionCacheDestructReason
 {

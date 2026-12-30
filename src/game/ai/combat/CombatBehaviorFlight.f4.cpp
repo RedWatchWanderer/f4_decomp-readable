@@ -51,6 +51,8 @@
 #include "shared/CombatBehaviorContextChild.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/PositionPlayerEvent.h"
+#include "types/BGSWorldLocation.h"
+#include "types/CombatBehaviorTree.h"
 
 // @f4 0x14114ea40
 namespace ns_CombatBehaviorTakeoff_Enter {
@@ -445,7 +447,6 @@ public:
     unsigned char cFormType;          // +1A
 };
 
-class BGSWorldLocation;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -784,12 +785,6 @@ public:
     virtual void Start();
 };
 
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 class CombatPathUtilities
 {
@@ -1801,7 +1796,6 @@ public:
     T2 Second;
 };
 
-class CombatBehaviorTreeNode;
 class CombatBehaviorController;
 
 // src: PC_PDB_2019 CombatBehaviorThread  (game/ai/combat/combatbehaviorthread.h)
@@ -2617,10 +2611,8 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public Table<Key, Value>
 
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
-class CombatBehaviorTree;
 struct CombatBehaviorThread;
 class CombatBehaviorController;
-class CombatBehaviorTreeNode;
 // Member names in the combat state and behavior layouts are inferred.
 class CombatController
 {

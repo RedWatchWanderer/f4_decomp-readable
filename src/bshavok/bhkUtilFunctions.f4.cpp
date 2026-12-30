@@ -26,6 +26,8 @@
 #include "types/bhkPhysicsSystem.h"
 #include "types/hknpConstraintCinfo.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x141d8bcd0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -437,7 +439,6 @@ void NiTransform_MakeIdentity(NiTransform* transform);
 
 // The scene object; its world transform sits at 0x70.  src: modding community (NiAVObject::world)
 class NiTimeController;
-class NiExtraDataContainer;
 class NiNode {
 public:
     void* unk00;
@@ -545,7 +546,6 @@ public:
     hkUint16 m_offset;
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
     virtual int getType() const;

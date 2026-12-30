@@ -10,6 +10,7 @@
 #include "shared/AllocInfo.h"
 #include "shared/FirstBase.h"
 #include "shared/SecondBase.h"
+#include "shared/ASStringNode.h"
 
 // @f4 0x14219ae30
 namespace ns_Scaleform_GFx_AS3_Instances_FunctionBase_PushResult {
@@ -7054,13 +7055,6 @@ uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLList_SetPtr(u
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_SetTargetProperty {
 struct LocalRefCounted;
 
-struct ASStringNode
-{
-    uint64_t pData;
-    uint64_t pManager;
-    uint64_t pLower;
-    int32_t RefCount;
-};
 
 struct Holder
 {

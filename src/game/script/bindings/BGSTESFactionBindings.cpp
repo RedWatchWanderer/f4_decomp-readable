@@ -15,6 +15,7 @@
 #include "shared/Sink.h"
 #include "shared/Form.h"
 #include "types/TESFaction.h"
+#include "TESForm.h"
 
 // @f4 0x1413e9df0
 namespace ns_BGSTESFactionBindings_lambda_3917b636_operator_call {
@@ -77,10 +78,6 @@ int BGSTESFactionBindings_lambda_a9e6a75a_operator_call(Target** slot)
 
 // @f4 0x1413e9ef0
 namespace ns_GameScript_SendPlayerToJailFunctor_operator_call {
-struct TESForm {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-};
 
 struct Dispatcher;
 

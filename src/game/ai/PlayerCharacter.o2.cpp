@@ -34,6 +34,8 @@
 #include "types/TESObjectCELL.h"
 #include "types/TESFaction.h"
 #include "types/ScrapHeap.h"
+#include "types/TESQuestTarget.h"
+#include "types/SayOnceTimeStampStruct.h"
 
 // @f4 0x140ed2b00
 namespace ns_IsInArray_BSTEventSink_PlayerCharacterQuestEvent_Event {
@@ -1429,7 +1431,6 @@ extern "C" bool RemoveFirstEqual_NiLight(Cls* self, void* key)
 
 // @f4 0x140ed3fc0
 namespace ns_BSTScatterTableKernel_SetAt_SayOnceTimeStampStruct_NoOpPreviousValueFunctor {
-struct SayOnceTimeStampStruct { uint32_t lo; uint32_t hi; };
 
 struct ScatterEntry {
     uint32_t key;
@@ -10383,9 +10384,6 @@ bool AdjustFirstPersonLightMagicCasterVisitor_operator_call(void* object, void* 
 
 // @f4 0x140eddfa0
 namespace ns_CheckForQuestTargetsUpdateFunctor_operator_call {
-struct TESQuestTarget {
-    uint8_t unk00[8];
-};
 
 struct ItemArray_CheckForQuestTargetsUpdateFunctor_operator_call {
     TESQuestTarget** begin() { return size == 0 ? 0 : data; }

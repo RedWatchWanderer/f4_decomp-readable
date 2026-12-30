@@ -18,6 +18,8 @@
 #include "types/FffTriMorphS.h"
 #include "types/FffTriDiffMorphS.h"
 #include "types/FffTriStatMorphS.h"
+#include "types/BSFaceGenBaseMorphExtraData.h"
+#include "types/WrinkleWeightData.h"
 
 // @f4 0x1406832e0
 namespace ns_BSFaceGenMorphData_lambda_3917b636_operator_call {
@@ -452,9 +454,6 @@ void* LookupOwner::FindRecord(void* context, uint8_t key)
 
 // @f4 0x140684010
 namespace ns_BSFaceGenMorphDataHead_GetDynamicMorph {
-struct BSFixedString {
-    uint64_t pData;
-};
 
 class ModelDatabase;
 class ModelOwner;
@@ -796,13 +795,6 @@ extern "C" void CompactingStore_Accessor_ctor(void* self);
 extern "C" void CompactingStore_Accessor_dtor(void* self);
 extern "C" void BSGraphics_Utility_ConvertHALFToNiPoint3Stream(void* self, void* a, uint32_t b, uint32_t c);
 
-class NiPoint3;
-struct BSFaceGenBaseMorphExtraData {
-    uint8_t unk00[0x18];
-    NiPoint3* pBaseVerts;
-    uint8_t unk20[4];
-    uint32_t iVertsModelCount;
-};
 
 struct BSTriShape {
     uint8_t unk00[0x150];
@@ -1183,10 +1175,6 @@ extern int MemoryManager_Instance_uiinitFence;
 
 extern "C" void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
 
-struct WrinkleWeightData {
-    void* unk00;
-    void* pfData;
-};
 
 WrinkleWeightData* WrinkleWeightData_scalar_deleting_dtor(WrinkleWeightData* object, int flags)
 {
@@ -1581,7 +1569,6 @@ int BSFaceGenMorphData_IsbhkNPCollisionObject(const BSFaceGenMorphData*)
 }   // namespace ns_BSFaceGenMorphData_IsbhkNPCollisionObject
 
 // @f4 0x140685100
-namespace ns_FffTriFileDataS_NumAdditionalVerts {
 // Stand-in for the pointed-to type until include/ defines it.
 struct FffTriFileDataS {
     uint8_t unknown0[64];
@@ -1591,7 +1578,6 @@ struct FffTriFileDataS {
 
 // Reads the value through argument 1.
 int FffTriFileDataS::NumAdditionalVerts() { return AdditionalVertA_iSize; }
-}   // namespace ns_FffTriFileDataS_NumAdditionalVerts
 
 // @f4 0x140685110
 // Returns the object itself.

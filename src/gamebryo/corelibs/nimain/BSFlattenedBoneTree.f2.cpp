@@ -9,6 +9,8 @@
 #include <cmath>
 #include "NiPointer.h"
 #include "NiExtraData.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x141ba1910
 namespace ns_BSFlattenedBoneTree_GetOrCreateBoneNode_int {
@@ -60,8 +62,6 @@ struct ChildArray {
   unsigned short capacity, freeIndex, size, growBy;
 };
 class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 class NiNode : public NiRefObject {
 public:
   void AttachChild(NiNode *child, bool firstAvailable) {

@@ -310,13 +310,6 @@ void* hkaNpRagdollPenetrationDetector::hkaNpRagdollPenetrationDetector_scalar_de
 namespace ns_hkArrayBase_clearAndDeallocate_BonePenetrationStatus {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141e1a4d0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct Elem {
     uint32_t f;
@@ -406,11 +399,6 @@ HashSlot* hkArrayBase_reserve_hkaNpRagdollPenetrationDetector(HashTable* table, 
 
 // @f4 0x141e1a5f0
 namespace ns_hkArrayBase_setSize_hkaNpRagdollPenetrationDetector {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 struct hkResult
 {
@@ -419,11 +407,6 @@ struct hkResult
     hkResultEnum m_enum;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -556,7 +539,6 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator {};
 
 struct hkResult
 {

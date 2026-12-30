@@ -8,6 +8,8 @@
 #include "Setting.h"
 #include "types/NiCamera.h"
 #include "types/BSPortalGraphEntry.h"
+#include "types/NiCullingProcess.h"
+#include "types/BSCullingProcess.h"
 
 // @f4 0x1428ca600
 namespace ns_BSShadowDirectionalLight_dtor {
@@ -324,26 +326,12 @@ void BSShaderAccumulator::SetDepthPassIndex(unsigned int v) { uiDepthPassIndex =
 }   // namespace ns_BSShaderAccumulator_SetDepthPassIndex
 
 // @f4 0x1428cd260
-namespace ns_NiCullingProcess_SetIgnorePreprocess {
-struct NiCullingProcess {
-    char m_pad_0x0[0x11e];
-    unsigned char bIgnorePreprocess;
-    void SetIgnorePreprocess(bool v);
-};
 
 void NiCullingProcess::SetIgnorePreprocess(bool v) { bIgnorePreprocess = v; }
-}   // namespace ns_NiCullingProcess_SetIgnorePreprocess
 
 // @f4 0x1428cd270
-namespace ns_BSCullingProcess_SetRecurseToGeometry {
-struct BSCullingProcess {
-    char m_pad_0x0[0x198];
-    unsigned char bRecurseToGeometry;
-    void SetRecurseToGeometry(bool v);
-};
 
 void BSCullingProcess::SetRecurseToGeometry(bool v) { bRecurseToGeometry = v; }
-}   // namespace ns_BSCullingProcess_SetRecurseToGeometry
 
 // @f4 0x1428cd280
 struct XMVECTORF32 {

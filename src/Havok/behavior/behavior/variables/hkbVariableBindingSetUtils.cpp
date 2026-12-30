@@ -9,6 +9,7 @@
 #include "fields/hkbSyncVariableSetup.h"
 #include "types/hkCriticalSection.h"
 #include "types/hkbVariableValueSet.h"
+#include "types/hkaMirroredSkeleton.h"
 
 // @f4 0x1418d1690
 void hkbSyncVariableSetup_setRootBehavior(uint64_t *self,int64_t rootBehavior)
@@ -55,7 +56,6 @@ struct hkbVariableInfo;
 class hkaSkeletonMapper;
 class hkaSkeleton;
 class hkbAnimationBindingSet;
-class hkaMirroredSkeleton;
 class hkbSymbolIdMap;
 
 template <typename T>
@@ -1670,11 +1670,6 @@ struct hkbVariableValue
     int value;
 };
 
-struct hkbVariableBounds
-{
-    int m_min;
-    int m_max;
-};
 
 struct hkbSyncVariableSetup
 {

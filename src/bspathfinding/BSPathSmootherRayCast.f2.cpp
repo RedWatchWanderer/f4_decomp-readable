@@ -12,6 +12,7 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/BSFastNavmeshEdgeLocation.h"
+#include "types/BSNavmeshTriangle.h"
 
 // @f4 0x14252b0d0
 namespace ns_BSNavmeshRaycast_Cast_FlaggedPreferredTrianglesArePreferredFunctor {
@@ -1001,14 +1002,6 @@ bool PathSmootherCountPreferredPercentFunctor<FlaggedPreferredTrianglesArePrefer
 
 // @f4 0x14252d5c0
 namespace ns_PathSmootherCountPreferredPercentFunctor_operator_call_PathTriangleArePreferredFunctor {
-// One navmesh triangle (24 bytes); only what this function needs.
-struct BSNavmeshTriangle {
-    unsigned short ausVertices[3];        // 0x00
-    unsigned short ausEdges[3];           // 0x06
-    float fCoverValue;                    // 0x0c
-    unsigned int uiCoverFlags;            // 0x10
-    unsigned char ucFlags;                // 0x14 (bit 1: preferred, reasoned)
-};
 
 // src: PC_PDB_2019 (class key); only what this function needs
 class BSNavmesh {

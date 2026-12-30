@@ -4,6 +4,8 @@
 #include <float.h>
 #include <string.h>
 #include "shared/DynamicMemoryManagementPol.h"
+#include "types/TESConditionItem.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x14006cfe0
 // Effect item data: magnitude, area and duration. // src: PDB 1.10.155
@@ -35,11 +37,6 @@ struct EffectSettingFlags
 };
 
 // A condition list is a single pointer to its first condition item. // src: PDB 1.10.155
-class TESConditionItem;
-struct TESCondition
-{
-	TESConditionItem* pHead;
-};
 
 // Effect item layout used by Compare. // src: PDB 1.10.155
 struct EffectItemFields

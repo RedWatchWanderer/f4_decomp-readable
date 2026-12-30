@@ -1183,7 +1183,6 @@ bool BSNavmeshMath::ComputeTangentPointsToCircleFromPoint(const NiPoint3& aCircl
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x1424c81f0
-namespace ns_BSNavmeshMath_ComputeNormalAngleToTangentsFromPoint {
 // src: PC_PDB_2019 0x1424c81f0 (function name, parameter names)
 // src: PDB 1.10.155 (class and struct keys, members, layouts and sizes of NiPoint2, Sphere and AngleSinCos; NiPoint2's
 // constructor from two floats and SqrLength with their parameter names; BSNavmeshMath's class key)
@@ -1201,12 +1200,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (class key, ComputeNormalAngleToTangentsFromPoint)
-class BSNavmeshMath
-{
-public:
-    static bool ComputeNormalAngleToTangentsFromPoint(const Sphere& arSphere, const NiPoint3& arPoint, AngleSinCos& arOutRightTangentNormAngle, AngleSinCos& arOutLeftTangentNormAngle);
-};
 
 // src: PC_PDB_2019 0x1424c81f0
 // The directions of the normals of the two tangents from the point to the sphere's circle in the XY plane: the point's
@@ -1229,7 +1222,6 @@ bool BSNavmeshMath::ComputeNormalAngleToTangentsFromPoint(const Sphere& arSphere
     arOutLeftTangentNormAngle.fSin = kDelta.y * fCos - kDelta.x * fSin;
     return true;
 }
-}   // namespace ns_BSNavmeshMath_ComputeNormalAngleToTangentsFromPoint
 
 // @f4 0x1424c8440
 namespace ns_BSNavmeshMath_ComputeTriangleXYArea {

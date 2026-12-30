@@ -20,6 +20,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/QUEST_DATA.h"
 #include "types/BGSKeyword.h"
+#include "types/BGSLocationRefType.h"
 
 // The engine routes every heap allocation through its memory manager.
 inline void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
@@ -81,7 +82,6 @@ TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);   // TESForm::GetFo
 
 class TESBoundObject : public TESForm {};
 class BGSLocation : public TESForm {};
-class BGSLocationRefType : public TESForm {};
 
 class ExtraDataList
 {

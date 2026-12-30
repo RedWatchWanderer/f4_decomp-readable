@@ -78,6 +78,21 @@
 #include "types/BGSSaveFormBuffer.h"
 #include "types/BGSLightingTemplate.h"
 #include "types/TESImageSpace.h"
+#include "types/BGSLocationRefType.h"
+#include "types/TESFaction.h"
+#include "types/ExtraActivateRefChildren.h"
+#include "types/ExtraPoison.h"
+#include "shared/HandleManager.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/ExtraRadioRepeater.h"
+#include "types/TESPackage.h"
+#include "types/BGSEncounterZone.h"
+#include "NiMatrix3.h"
+#include "types/BGSListForm.h"
+#include "types/BGSStoryManagerTreeForm.h"
+#include "types/BGSNumericIDIndex.h"
+#include "types/BGSSaveLoadFormInfo.h"
+#include "types/BGSSaveLoadFormHeader.h"
 
 // @f4 0x1400b7040
 namespace ns_ExtraDataObjects_lambda_3917b636_operator_call {
@@ -900,7 +915,6 @@ extern const void* ExtraLight_vftable;
 extern const void* BSExtraData_vftable;
 
 // ExtraLight's layout: BSExtraData (vtable, next, type) then two reference-counted pointers at +0x18 and +0x20.
-class BSExtraData;
 struct ExtraLight
 {
 	const void*            m_vtable;  // 00
@@ -1273,7 +1287,6 @@ ExtraLeveledCreature::ExtraLeveledCreature() : BSExtraData(0x2d), originalBase(0
 }   // namespace ns_ExtraLeveledCreature_ctor
 
 // @f4 0x1400b8140
-namespace ns_ExtraTeleport_ctor {
 class ExtraTeleport  // src: RTTI ??_7ExtraTeleport@@6B@
 {
 public:
@@ -1295,7 +1308,6 @@ ExtraTeleport* ExtraTeleport_ctor(ExtraTeleport* self, uint64_t a)
     self->ExtraTeleport::ExtraTeleport();
     return self;
 }
-}   // namespace ns_ExtraTeleport_ctor
 
 // @f4 0x1400b8200
 namespace ns_ExtraTeleport_CompareImpl {
@@ -2291,7 +2303,6 @@ ExtraMasterFileCell* ExtraMasterFileCell_ctor(ExtraMasterFileCell* self, uint64_
 }   // namespace ns_ExtraMasterFileCell_ctor
 
 // @f4 0x1400b8ab0
-namespace ns_ExtraLocation_ctor {
 struct ExtraLocation {
     virtual void vf();
     uint64_t unk08;
@@ -2311,7 +2322,6 @@ ExtraLocation* ExtraLocation_ctor(ExtraLocation* self, uint64_t v) {
     self->ExtraLocation::ExtraLocation();
     return self;
 }
-}   // namespace ns_ExtraLocation_ctor
 
 // @f4 0x1400b8ae0
 namespace ns_ExtraLocation_CompareImpl {
@@ -2392,7 +2402,6 @@ ExtraPackage* ExtraPackage_ctor(ExtraPackage* self) {
 namespace ns_ExtraPackage_ctor_TESPackage {
 // A package attached to a reference as extra data.  The class names, the extra-data type value
 // (0x19) and the base vtable come from the executable's RTTI and vtables.  src: RTTI
-class TESPackage;
 
 class BSExtraData
 {
@@ -2791,7 +2800,6 @@ namespace ns_ExtraEncounterZone_ctor {
 // ExtraEncounterZone's constructor: an empty extra-data entry of type 0x70 with no zone set.
 // src: RTTI (??_7ExtraEncounterZone@@6B@)
 
-class BGSEncounterZone;
 
 class BSExtraData {
 public:
@@ -3549,7 +3557,6 @@ ExtraAshPileRef::ExtraAshPileRef() : BSExtraData(0x85), m18(0) {}
 
 // @f4 0x1400b9dd0
 namespace ns_ExtraLocationRefType_CompareImpl {
-class BGSLocationRefType;
 
 
 // The engine's dynamic array over a heap block: data at 0, capacity at 8, size at 0x10.
@@ -4556,9 +4563,7 @@ ExtraActivateRefChildren::ExtraActivateRefChildren() : BSExtraData(0x53), m18(0)
 }   // namespace ns_ExtraActivateRefChildren_ctor
 
 // @f4 0x1400baf10
-namespace ns_ExtraActivateRefChildren_dtor {
 extern "C" { void FreeActivateList(void* a); void BSSimpleList_REF_ACTIVATE_DATA_dtor(void* a); }
-class ExtraActivateRefChildren { public: virtual void f() {} char pad[8]; };
 void ExtraActivateRefChildren_dtor(char* self)
 {
     ((ExtraActivateRefChildren*)self)->ExtraActivateRefChildren::ExtraActivateRefChildren();
@@ -4566,7 +4571,6 @@ void ExtraActivateRefChildren_dtor(char* self)
     BSSimpleList_REF_ACTIVATE_DATA_dtor(self + 0x18);
     ((BSExtraData*)self)->BSExtraData::BSExtraData();
 }
-}   // namespace ns_ExtraActivateRefChildren_dtor
 
 // @f4 0x1400bb0c0
 namespace ns_ExtraReflectedRefs_ClearReferenceData {
@@ -5569,21 +5573,11 @@ ExtraPoison::~ExtraPoison() throw()
 }   // namespace ns_ExtraPoison_dtor
 
 // @f4 0x1400bc460
-namespace ns_ExtraPoison_QPoison {
 class AlchemyItem;
-struct ExtraPoison {
-    uint64_t unk00;
-    uint64_t pNext;
-    uint64_t unk10;
-    uint64_t unk18;
-    AlchemyItem* pPoison;
-    AlchemyItem* QPoison();
-};
 
 AlchemyItem* ExtraPoison::QPoison() {
     return pPoison;
 }
-}   // namespace ns_ExtraPoison_QPoison
 
 // @f4 0x1400bc470
 namespace ns_ExtraPoison_SetPoison {
@@ -6413,7 +6407,6 @@ void ExtraFriendHits::RemoveOldHits()
 }   // namespace ns_ExtraFriendHits_RemoveOldHits
 
 // @f4 0x1400bcf20
-namespace ns_ExtraRefractionProperty_ctor {
 class ExtraRefractionProperty  // src: RTTI ??_7ExtraRefractionProperty@@6B@
 {
 public:
@@ -6435,7 +6428,6 @@ ExtraRefractionProperty* ExtraRefractionProperty_ctor(ExtraRefractionProperty* s
     self->ExtraRefractionProperty::ExtraRefractionProperty();
     return self;
 }
-}   // namespace ns_ExtraRefractionProperty_ctor
 
 // @f4 0x1400bcf50
 namespace ns_ExtraStartingWorldOrCell_ctor {
@@ -7108,7 +7100,6 @@ public:
     T* end() const { return size == 0 ? 0 : (T*)data + size; }
 };
 
-class TESFaction;
 
 struct FACTION_RANK
 {
@@ -7894,7 +7885,6 @@ bool ExtraOcclusionPlaneRefData_CompareImpl(const ExtraOcclusionPlaneRefData* se
 }   // namespace ns_ExtraOcclusionPlaneRefData_CompareImpl
 
 // @f4 0x1400bdf00
-namespace ns_ExtraPortalRefData_CompareImpl {
 
 struct PortalLinkedRefData
 {
@@ -7925,7 +7915,6 @@ bool ExtraPortalRefData::CompareImpl(const BSExtraData& arCompare) const
     }
     return differ;
 }
-}   // namespace ns_ExtraPortalRefData_CompareImpl
 
 // @f4 0x1400bdf50
 namespace ns_ExtraRoomRefData_ctor_ExtraDataObjects {
@@ -9300,11 +9289,9 @@ TESPackage *ExtraAliasInstanceArray::FindCorpseOverrideInteruptPackage(Actor *ap
 // @f4 0x1400bf820
 namespace ns_ExtraAliasInstanceArray_FindGuardWarnOverrideInteruptPackage {
 class Actor;
-class BGSListForm;
 class BGSRefAlias;
 class TESQuest;
 class TESNPC;
-class TESPackage;
 
 class BSAutoReadLock {
 public:
@@ -10374,15 +10361,7 @@ namespace ns_ExtraTextDisplayData_SaveGame {
 // src: PDB 1.10.155 (class, struct, member, method, parameter, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
 
-// src: PDB 1.10.155 (class and base)
-class BGSMessage : public TESForm
-{
-};
 
-// src: PDB 1.10.155 (class and base)
-class BGSStoryManagerTreeForm : public TESForm
-{
-};
 
 // src: PDB 1.10.155 (class and base)
 class TESQuest : public BGSStoryManagerTreeForm
@@ -10426,32 +10405,9 @@ public:
     BSTArrayConstIterator<T> end() const { return BSTArrayConstIterator<T>(!size ? 0 : static_cast<const T*>(this->data) + size); }
 };
 
-// src: PDB 1.10.155 (member, the constructors, members at their offsets, the size, 0x3)
-struct BGSNumericIDIndex
-{
-    BGSNumericIDIndex();
-    uint8_t cData1;
-    uint8_t cData2;
-    uint8_t cData3;
-};
 
 
-// src: PDB 1.10.155 (member, the constructor, member at its offset, the size, 0x1)
-struct BGSSaveLoadFormInfo
-{
-    BGSSaveLoadFormInfo();
 
-    unsigned char cData;
-};
-
-// src: PDB 1.10.155 (members): the form header is packed, as the PDB lays it out (the change flags at 3)
-struct BGSSaveLoadFormHeader
-{
-    BGSNumericIDIndex FormIDIndex;
-    BGSChangeFlags iChangeFlags;
-    BGSSaveLoadFormInfo FormInfo;
-    unsigned char cVersion;
-};
 
 // src: PDB 1.10.155 (base, the virtual destructor, SaveFormID, SaveString, SaveVariableSizedValue, ExpandBuffer and
 // their parameters, the SaveSimpleData template, members at their offsets, the size, 0x18); SaveSimpleData grows the
@@ -11198,12 +11154,6 @@ public:
     float x, y, z, w;
 };
 
-// src: PC_PDB_2019 (NiMatrix3: three NiPoint4 rows)
-class NiMatrix3
-{
-public:
-    NiPoint4 entry[3];
-};
 
 // src: PC_PDB_2019
 class NiTransform
@@ -11214,7 +11164,6 @@ public:
     float m_fScale;         // 3c
 };
 
-class NiNode;
 
 // src: PC_PDB_2019 (vtable slots from the code)
 // Isolate the 8-aligned prefix from the SIMD transform.
@@ -12306,7 +12255,6 @@ ExtraInteraction* ExtraInteraction_ctor(ExtraInteraction* thisPtr, const BSTSmar
 }   // namespace ns_ExtraInteraction_ctor
 
 // @f4 0x1400c3ce0
-namespace ns_ExtraInteraction_ShouldSave {
 struct Localm18;
 struct ExtraInteraction;
 struct Local18;
@@ -12345,7 +12293,6 @@ unsigned char ExtraInteraction::ShouldSave(unsigned __int64 auiArg1)
 	}
 	return 0;
 }
-}   // namespace ns_ExtraInteraction_ShouldSave
 
 // @f4 0x1400c3d30
 uint64_t RefrInteraction_SaveGame(uint64_t);
@@ -12848,16 +12795,6 @@ public:
     TESForm* pForm;         // 28
 };
 
-// src: RTTI (BSExtraData)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;     // 08
-    uint8_t ucType;         // 10
-    uint8_t pad11[0x18 - 0x11];
-};
 
 // src: PC_PDB_2019 (ExtraGroupConstraint)
 class ExtraGroupConstraint : public BSExtraData
@@ -13119,16 +13056,10 @@ namespace ns_ExtraScriptedAnimDependence_Revert {
 // src: PC_PDB_2019 0x1400c4750
 
 struct BSTSmartPointerIntrusiveRefCount {};
-class HandleManager {};
 
 template <int N, int M>
 class BSUntypedPointerHandle {};
 
-template <class T, class U>
-class BSPointerHandle {
-public:
-    unsigned int m_bits;
-};
 
 struct RefCountedBase {
     void** vtbl;
@@ -14338,7 +14269,6 @@ ExtraPowerArmor::ExtraPowerArmor() : BSExtraData(0xbb), index(-1), data(0), load
 
 // @f4 0x1400c5dc0
 namespace ns_ExtraPowerArmor_LoadGame {
-struct Actor;
 struct BGSLoadFormData
 {
     uint32_t iFormID;
@@ -14579,7 +14509,6 @@ void BGSLoadGameBuffer_LoadDataEndian(void* source, int* out, int unused, int si
 void BSInputEnableManager_GetLayerFromIDAlways(void* manager, int id, void** slot);
 int BSInputEnableLayer_DecRef(void* block);
 
-class BSInputEnableLayer;
 struct ExtraInputEnableLayer {
     uint64_t unk00;
     uint64_t pNext;
@@ -14858,11 +14787,6 @@ struct BSHandleRefObject // src: PDB 1.10.155
     volatile long m_uiRefCount;
 };
 
-struct ExtraRadioRepeater // src: PDB 1.10.155
-{
-    char pad[0x18];
-    BSPointerHandle TransmitterToRepeat;
-};
 
 struct TESObjectREFR // src: PDB 1.10.155
 {
@@ -16044,26 +15968,11 @@ void ExtraObjectBreakable::ExtraObjectBreakable_SaveGame(BGSSaveFormBuffer* buff
 
 // @f4 0x1400c71e0
 namespace ns_ExtraObjectBreakable_LoadGame {
-// A save game being read.  src: f4decomp_symbols.json (BGSLoadGameBuffer members)
-class BGSLoadGameBuffer {
-public:
-    uint32_t LoadVariableSizedValue();
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
 // The save game buffer of one form.  src: PC_PDB_2019 0x1400c71e0 (parameter type)
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
-// The base of every extra data entry.  src: PC_PDB_2019 BSExtraData (layout)
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cEtype;
-};
 
 // A BSTArray<float> on the heap allocator.  src: f4decomp_symbols.json (FloatArray::SetSize)
 class FloatArray : public BSTArrayHeapAllocator, public BSTArrayBase {

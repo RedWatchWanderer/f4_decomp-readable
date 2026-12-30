@@ -79,7 +79,6 @@ void BGSAIWorldLocationPointRadius_Clone(BGSAIWorldLocationPointRadius* apThis)
 
 // @f4 0x140007e00
 namespace ns_BGSAIWorldLocationPointRadius_GetRefDistanceSqFrom {
-class TESObjectCELL;
 class TESWorldSpace;
 
 class TESObjectREFR {
@@ -558,11 +557,6 @@ void BGSAIWorldLocationPointRadius_SaveGame(const BGSAIWorldLocationPointRadius*
 
 // @f4 0x1400082d0
 namespace ns_BGSAIWorldLocationPointRadius_LoadGame {
-class TESObjectCELL : public TESForm
-{
-public:
-    virtual ~TESObjectCELL();
-};
 
 class TESWorldSpace : public TESForm
 {
@@ -821,7 +815,6 @@ float BGSAIWorldLocationPointRadius_GetRadius(const BGSAIWorldLocationPointRadiu
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetRadius
 
 // @f4 0x140008870
-namespace ns_BGSWorldLocation_GetSpace {
 struct BGSWorldLocation
 {
     uint8_t unk00[0x10];
@@ -834,7 +827,6 @@ uint64_t BGSWorldLocation::GetSpace() const
 {
     return pSpace;
 }
-}   // namespace ns_BGSWorldLocation_GetSpace
 
 // @f4 0x140008880
 struct AIWorldLocation  // src: field offsets from the executable
@@ -876,7 +868,6 @@ void* BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_QType()
 }   // namespace ns_BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_QType
 
 // @f4 0x1400088c0
-namespace ns_BGSSaveGameBuffer_SaveData_BGSAIWorldLocationPointRadius {
 struct BGSSaveGameBuffer
 {
     void* vtable;
@@ -906,7 +897,6 @@ void BGSSaveGameBuffer::SaveData(const float& source, uint32_t byteCount, uint32
         BGSSaveGameBuffer_SaveDataEndian(this, &source, byteCount, sizeof(float), writeFlags);
     }
 }
-}   // namespace ns_BGSSaveGameBuffer_SaveData_BGSAIWorldLocationPointRadius
 
 // @f4 0x14299fe60
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationPointRadius();

@@ -75,7 +75,6 @@ hkaAngularReferenceFrame* hkaAngularReferenceFrame_ctor_hkFinishLoadedObjectFlag
 }   // namespace ns_hkaAngularReferenceFrame_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f9dd20
-namespace ns_hkaAngularReferenceFrame_getParameters {
 class hkaDefaultAnimatedReferenceFrame:public hkaAnimatedReferenceFrame {
  hkVector4f m_up,m_forward;float m_duration;hkArray<hkVector4f,hkContainerHeapAllocator> m_referenceFrameSamples;
 public:virtual float getDuration()const;
@@ -92,7 +91,6 @@ void hkaAngularReferenceFrame::getParameters(hkVector4f& outParamVec)const {
  hkSimdFloat32 absAngle;absAngle.setAbs(angle);
  if(absAngle.isGreaterEqual(hkSimdFloat32::getConstant<HK_QUADREAL_EPS>())) {absAngle.mul(radius);angle.mul(invDuration);absAngle.mul(invDuration);} else {absAngle=invDuration;angle.setZero();absAngle.mul(radius);} outParamVec.set(angle,absAngle,hkSimdFloat32::getConstant<HK_QUADREAL_0>(),hkSimdFloat32::getConstant<HK_QUADREAL_0>());
 }
-}   // namespace ns_hkaAngularReferenceFrame_getParameters
 
 // @f4 0x141f9ddc0
 namespace ns_hkaAngularReferenceFrame_getDistanceCovered {

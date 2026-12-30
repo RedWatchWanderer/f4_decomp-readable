@@ -9,6 +9,7 @@
 #include "types/BGSAction.h"
 #include "types/BGSLocation.h"
 #include "types/ActionOutput.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x14016af20
 namespace ns_BGSAnimationSequencer_TriggerNextAnim {
@@ -30,7 +31,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedStringCS;
 
 // src: PDB 1.10.155 (class, members, the constructors, the destructor, the assignments, the conversion and the accessors)
 class BSFixedString

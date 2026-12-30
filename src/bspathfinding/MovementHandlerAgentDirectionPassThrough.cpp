@@ -13,6 +13,7 @@
 #include "MemoryManager.h"
 #include "IMovementState.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x142548490
 namespace ns_MovementHandlerAgentDirectionPassThrough_ctor {
@@ -86,7 +87,6 @@ unsigned char MovementHandlerAgentDirectionPassThrough_QClassAgentSaveType() { r
 // @f4 0x1425485b0
 namespace ns_MovementHandlerAgentDirectionPassThrough_UpdateSmallDelta {
 
-class ScrapHeap;
 
 template <class T, class Allocator, unsigned int N>
 class BSTObjectArena : public Allocator {

@@ -7,9 +7,9 @@
 #include "shared/BGSSaveLoadBuffer.h"
 #include "BSHandleRefObject.h"
 #include "types/BGSSaveGameBuffer.h"
+#include "types/BGSSaveLoadFormInfo.h"
 
 class BGSSaveLoadStatsMap;
-class BGSSaveLoadFormInfo;
 class SavedFormData;
 struct MiscSaveStat;
 

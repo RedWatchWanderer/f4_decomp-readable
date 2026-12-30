@@ -13,6 +13,8 @@
 #include "shared/TESCondition.h"
 #include "types/BGSScene.h"
 #include "types/STARTSCENEACTIONDATA.h"
+#include "types/BGSSceneActionStartScene.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x1402c8390
 namespace ns_BGSSceneActionStartScene_lambda_3917b636_operator_call {
@@ -190,12 +192,6 @@ unsigned int BGSSceneActionStartScene_GetActionType(const BGSSceneActionStartSce
 
 // @f4 0x1402c8d10
 namespace ns_BGSSceneActionStartScene_EndAction {
-struct BGSSceneActionStartScene
-{
-	char pad00[0x38];
-	unsigned __int64 pScene;
-	unsigned short usSceneStartPhase;
-};
 void BGSSceneAction_EndAction(BGSSceneActionStartScene* apThis);
 
 void BGSSceneActionStartScene_EndAction(BGSSceneActionStartScene* apThis)
@@ -217,8 +213,6 @@ void BGSSceneActionStartScene_ResetActionData(void)
 
 // @f4 0x1402c8d40
 namespace ns_BGSSceneActionStartScene_LoadGame {
-class BGSLoadFormBuffer;
-class BGSScene : public TESForm { };
 
 TESForm* TESForm_GetFormByNumericID(uint32_t id);
 void BGSLoadGameBuffer_LoadFormID(void* stream, uint32_t* out);
@@ -302,12 +296,6 @@ void BGSSceneActionStartScene_SaveGame(Source_1402c8df0* source, ByteBufferWrite
 
 // @f4 0x1402c8e90
 namespace ns_BGSSceneActionStartScene_Revert {
-struct BGSSceneActionStartScene
-{
-	char pad00[0x38];
-	unsigned __int64 pScene;
-	unsigned short usSceneStartPhase;
-};
 void BGSSceneAction_Revert(BGSSceneActionStartScene* apThis);
 
 void BGSSceneActionStartScene_Revert(BGSSceneActionStartScene* apThis)

@@ -12,6 +12,7 @@
 #include "types/BSMultiBoundNode.h"
 #include "types/BSMultiBound.h"
 #include "types/BSMultiBoundSphere.h"
+#include "types/NiCamera.h"
 
 // @f4 0x140e92af0
 namespace ns_HighActorCuller_lambda_3917b636_operator_call {
@@ -203,8 +204,6 @@ extern "C" void BSReadWriteLock_UnlockRead(void* self);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern "C" void* pLoadedReferenceCollection;
 
-class NiCamera;
-class BSMultiBoundSphere;
 struct HighActorCuller {
     uint8_t unk00[0x10];
     uint8_t unk10[0x18];

@@ -17,6 +17,7 @@
 #include "shared/NiRefObj.h"
 #include "types/ControlMap.h"
 #include "types/TESFullName.h"
+#include "BSFixedString.h"
 
 // @f4 0x140bb85b0
 namespace ns_SPECIALMenu_lambda_3917b636_operator_call {
@@ -141,9 +142,6 @@ BSTEventSource_140bb86e0* GetEventSource_140bb86e0()
 namespace ns_SPECIALMenu_OnButtonEventRelease {
 struct BSStringPoolEntry_140bb8c10;
 
-struct BSFixedString {
-    BSStringPoolEntry_140bb8c10* pData;
-};
 
 struct SPECIALMenu {
     uint64_t pad00[4];
@@ -917,7 +915,6 @@ void SPECIALMenu::UpdateMenu() {
 }   // namespace ns_SPECIALMenu_UpdateMenu
 
 // @f4 0x140bba170
-namespace ns_SPECIALMenu_PlayPerkSound {
 struct SPECIALMenu;
 struct Object2;
 
@@ -950,7 +947,6 @@ void SPECIALMenu::PlayPerkSound(void* apArg2)
         BSSoundHandle_Play(&m108);
     }
 }
-}   // namespace ns_SPECIALMenu_PlayPerkSound
 
 // @f4 0x140bba600
 struct BSResourceNiBinaryStream {

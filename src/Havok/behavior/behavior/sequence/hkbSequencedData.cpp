@@ -11,6 +11,7 @@
 #include "types/hkbSequencedData.h"
 #include "types/hkbEventPayload.h"
 #include "types/hkbSymbolIdMap.h"
+#include "types/hkbEventQueue.h"
 
 // @f4 0x141a789e0
 namespace ns_hkbEventSequencedData_ctor_hkbSequencedData {
@@ -252,7 +253,6 @@ void hkbRealVariableSequencedData::update(hkbSequence*, const hkbContext& contex
 
 // @f4 0x141a79110
 namespace ns_hkbBoolVariableSequencedData_update {
-class hkbEventQueue;
 class hkbSequence;
 
 // src: PC_PDB_2019 0x141a79110 (layout)

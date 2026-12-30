@@ -26,6 +26,7 @@
 #include "types/BGSLocationRefType.h"
 #include "types/BGSForcedLocRefType.h"
 #include "types/BGSNativeTerminalForm.h"
+#include "types/DestructibleObjectData.h"
 
 // @f4 0x1402e4940
 namespace ns_BGSAimModel_ctor {
@@ -64,7 +65,6 @@ public:
     BGSLocalizedString fullName;   // +08
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
-class DestructibleObjectData;
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
 // A form's terminal.  src: PC_PDB_2019 (class name)
 class BGSTerminal;

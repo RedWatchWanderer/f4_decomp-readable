@@ -15,11 +15,11 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSScenePhase.h"
 #include "types/BGSSoundOutput.h"
+#include "types/TESTopic.h"
 
 // @f4 0x1402c76a0
 namespace ns_BGSSceneActionRadio_EndAction {
 class TESTopic;
-class BGSSoundOutput;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -431,7 +431,6 @@ public:
 };
 
 
-class TESTopic;
 
 // A scene action that plays a topic over the radio.  src: PC_PDB_2019 BGSSceneActionRadio
 class BGSSceneActionRadio : public BGSSceneAction {

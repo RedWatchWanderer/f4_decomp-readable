@@ -638,7 +638,6 @@ bool LocalExtraBendableSplineParams::ExtraBendableSplineParams_CompareImpl(const
 }
 
 // @f4 0x1400c4eb0
-namespace ns_ExtraBendableSplineParams_IsDefault {
 extern float real_38d1b717;
 extern float real_41200000;
 extern float NiPoint3_ZERO;
@@ -668,7 +667,6 @@ bool ExtraBendableSplineParams::IsDefault()
         return true;
     return false;
 }
-}   // namespace ns_ExtraBendableSplineParams_IsDefault
 
 // @f4 0x1400c6170
 struct Cmp2 {

@@ -2,12 +2,10 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
+#include "types/BSCriticalSection.h"
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct BSCriticalSection {
-    uint8_t ucData[0x28];
-};
 
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(BSCriticalSection* lpCriticalSection);

@@ -39,6 +39,7 @@
 #include "types/hkBlockStreamAllocator.h"
 #include "types/hknpSolverIdDiscriminant.h"
 #include "types/hknpIdxRange.h"
+#include "types/hkUnionFind.h"
 
 // @f4 0x141754e40
 // src: PC_PDB_2019 0x141754e40 (declaration types; members are read and written at byte offsets)
@@ -8920,7 +8921,6 @@ void hknpDeactivationStepInfo::addAllBodyLinksSt(hknpWorld const & world, hkPoin
 // @f4 0x141757d70
 namespace ns_hknpDeactivationStepInfo_addActiveBodyPairsBegin {
 struct hknpDeactivationStepInfo;
-struct hkUnionFind;
 
 struct hknpDeactivationStepInfo
 {
@@ -8928,11 +8928,6 @@ struct hknpDeactivationStepInfo
     void* addActiveBodyPairsBegin();
 };
 
-struct hkUnionFind
-{
-    uint8_t pad0[0xc];
-    int m_isCollapsed; // +0xc
-};
 
 
 void* hknpDeactivationStepInfo::addActiveBodyPairsBegin()
@@ -9586,9 +9581,6 @@ void hkAlgorithm_quickSort_hknpDeactivatedIsland_CompareIslands(IslandIdHandle* 
 
 // @f4 0x141759050
 namespace ns_hkAlgorithm_quickSort_ushort {
-struct hknpIslandIdDiscriminant;
-template <class T, T INVALID, class D>
-struct hkHandle { T m_value; };
 typedef hkHandle<unsigned short, 0xffff, hknpIslandIdDiscriminant> IslandId;
 namespace hkAlgorithm {
 template <class T>

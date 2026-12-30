@@ -21,6 +21,9 @@
 #include "NiPointer.h"
 #include "stddef.h"
 #include "types/BSCompoundFrustum.h"
+#include "types/BSMultiBoundRoom.h"
+#include "types/NiCamera.h"
+#include "types/BSPortalGraphEntry.h"
 
 // @f4 0x1428ca1b0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -82,7 +85,6 @@ public:
 extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
 
 class NiLight;
-class BSMultiBoundRoom;
 class BSPortal;
 class BSPortalGraph;
 // src: CommonLibF4 (Fallout 4 Community Shaders), BSLight and shadow map layouts
@@ -247,7 +249,6 @@ BSShadowDirectionalLight::BSShadowDirectionalLight(unsigned int aiSplitCount) {
 
 // @f4 0x1428ca7d0
 namespace ns_BSShadowDirectionalLight_AccumulateFromLists {
-struct NiCamera;
 struct NiPlane {
     float normal[3];
     float m_fConstant;
@@ -321,8 +322,6 @@ struct ShadowSceneState {
     NiCamera* camera;
 };
 
-class BSPortalGraphEntry;
-class BSCompoundFrustum;
 struct BSGeometryListCullingProcess {
     uint8_t data00[0x18];
     NiCamera* camera;

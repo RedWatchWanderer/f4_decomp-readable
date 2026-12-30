@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "TESObjectREFR.h"
 #include "types/ActorCause.h"
+#include "types/BGSEquipSlot.h"
 
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -134,7 +135,6 @@ class BGSEquipIndex {
 struct BGSEquipIndexDefault : BGSEquipIndex {
     BGSEquipIndexDefault() { index = ~0u; }
 };
-class BGSEquipSlot;
 class EquippedWeapon {
   public:
     BGSObjectInstance item;

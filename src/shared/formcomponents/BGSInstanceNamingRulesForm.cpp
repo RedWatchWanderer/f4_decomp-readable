@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include <typeinfo>
+#include "types/BGSInstanceNamingRules.h"
 
 // @f4 0x140049fc0
 namespace ns_BGSInstanceNamingRulesForm_ctor {
@@ -46,15 +47,6 @@ namespace ns_BGSInstanceNamingRulesForm_InitComponent {
 struct FormFile;
 struct PluginFile;
 class TESFileArray;
-struct BGSInstanceNamingRules
-{
-    void* vtable;
-    TESFileArray* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 struct BGSInstanceNamingRulesForm
 {

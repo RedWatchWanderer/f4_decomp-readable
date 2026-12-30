@@ -105,7 +105,6 @@ void BGSStoryManagerNodeBase::BGSStoryManagerNodeBase_ClearData()
 }   // namespace ns_BGSStoryManagerNodeBase_ClearData
 
 // @f4 0x1407f20b0
-namespace ns_BGSStoryManagerNodeBase_InitItemImpl {
 struct TESFile;
 struct BGSStoryManagerBranchNode;
 
@@ -218,7 +217,6 @@ void BGSStoryManagerNodeBase::InitItemImpl()
         }
     }
 }
-}   // namespace ns_BGSStoryManagerNodeBase_InitItemImpl
 
 // @f4 0x1407f2240
 namespace ns_BGSStoryManagerNodeBase_lambda_4ddb3f53_operator_call {

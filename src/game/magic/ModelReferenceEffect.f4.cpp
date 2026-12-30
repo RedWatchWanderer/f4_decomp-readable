@@ -11,6 +11,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BSAnimationGraphManager.h"
 #include "types/NiNode.h"
+#include "types/SimpleAnimationGraphManagerHolder.h"
 
 // @f4 0x140c74a20
 namespace ns_ModelReferenceEffect_dtor {
@@ -72,13 +73,6 @@ public:
     char effectState[0x40];
 };
 
-class SimpleAnimationGraphManagerHolder
-{
-protected:
-    virtual ~SimpleAnimationGraphManagerHolder();
-
-    char holderState[0x10];
-};
 
 
 template <class Event>
@@ -369,11 +363,6 @@ public:
 };
 
 class SimpleAnimationGraphManagerLoadingTask;
-struct SimpleAnimationGraphManagerHolder {
-    const void* const* vtable; // +0x00
-    BSAnimationGraphManager* animationGraphManager; // +0x08
-    SimpleAnimationGraphManagerLoadingTask* spLoadingTask_m_pObject;               // +0x10
-};
 
 class TESRace;
 class bhkWorld;

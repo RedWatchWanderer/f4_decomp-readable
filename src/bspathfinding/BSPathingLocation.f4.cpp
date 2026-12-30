@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "shared/BSPathingStreamRead.h"
 #include "types/BSPathingSpace.h"
+#include "types/BSPathingStreamWrite.h"
 
 // @f4 0x14248a8d0
 namespace ns_BSPathingLocation_GetIsValid {
@@ -65,7 +66,6 @@ private:
 };
 
 class bhkWorld;
-class BSPathingStreamWrite;
 struct PathingCellHandle;
 
 class BSPathingCell : public BSIntrusiveRefCounted {

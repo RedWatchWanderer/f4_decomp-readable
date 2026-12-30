@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "types/BGSDefaultObject.h"
 
 // @f4 0x1402d1fa0
 namespace ns_BGSDefaultObject_InitItemImpl {
@@ -67,11 +68,6 @@ void BGSDefaultObject::BGSDefaultObject_InitItemImpl() {
 
 // @f4 0x1402d2020
 namespace ns_BGSDefaultObject_ClearDataComponent {
-class TESForm;
-struct BGSDefaultObject {
-    char m_pad_0x0[0x20];
-    TESForm* pForm;
-};
 
 void BGSDefaultObject_ClearDataComponent(BGSDefaultObject* self) { self->pForm = 0; }
 }   // namespace ns_BGSDefaultObject_ClearDataComponent

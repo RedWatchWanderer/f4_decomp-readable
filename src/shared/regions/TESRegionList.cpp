@@ -15,6 +15,9 @@
 #include "types/TESRegionPointList.h"
 #include "types/TESWeather.h"
 #include "types/TESRegionPoint.h"
+#include "NiPoint2.h"
+#include "NiPoint3.h"
+#include "types/TESRegionData.h"
 
 // @f4 0x140292180
 namespace ns_TESRegionList_ctor {
@@ -328,10 +331,6 @@ void TESRegionList::Clear()
 
 // @f4 0x1402926b0
 namespace ns_TESRegionList_Find_uint {
-struct TESRegion {
-    uint8_t unk00[0x14];
-    uint32_t iFormID;
-};
 
 // A node of a singly linked list whose first node is stored inline.
 struct ListNode {
@@ -496,7 +495,6 @@ uint8_t TESRegionList_HasData(int64_t self,uint32_t aeFind,bool abValidate)
 // @f4 0x140292850
 namespace ns_TESRegionList_GetDerivedData_NiPoint2 {
 struct Local18;
-struct NiPoint2;
 
 struct Local18
 {
@@ -504,11 +502,6 @@ struct Local18
 	float f4;
 };
 
-struct NiPoint2
-{
-	float x;
-	float y;
-};
 
 void TESRegionPoint_ctor(void*);
 void TESRegionList_GetDerivedData_TESRegionPoint(unsigned __int64, unsigned int, void*, unsigned __int64);
@@ -528,7 +521,6 @@ void TESRegionList_GetDerivedData_NiPoint2(unsigned __int64 auiArg0, unsigned in
 // @f4 0x1402928c0
 namespace ns_TESRegionList_GetDerivedData_NiPoint3 {
 struct Local18;
-struct NiPoint3;
 
 struct Local18
 {
@@ -536,11 +528,6 @@ struct Local18
 	float f4;
 };
 
-struct NiPoint3
-{
-	float x;
-	float y;
-};
 
 void TESRegionPoint_ctor(void*);
 void TESRegionList_GetDerivedData_TESRegionPoint(unsigned __int64, unsigned int, void*, unsigned __int64);
@@ -585,19 +572,6 @@ public:
     TESWorldSpace* pWorldSpace;
 };
 
-class TESRegionData {
-public:
-    virtual ~TESRegionData();
-    virtual bool LoadRegionData(void*);
-    virtual void Initialize(void*);
-    virtual unsigned GetID() const;
-    virtual TESRegionData* Copy() const;
-    virtual TESRegionData* Blend(const TESRegionData*) const;
-    virtual void BlendInto(const TESRegionData*, unsigned int);
-    bool bOverride;
-    bool bIgnore;
-    unsigned char cPriority;
-};
 
 typedef BSSimpleList<TESRegion*> RegionNode;
 // Each detached node runs its destructor before the allocator releases its memory.

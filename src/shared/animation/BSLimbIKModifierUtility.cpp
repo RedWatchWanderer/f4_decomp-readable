@@ -8,6 +8,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "types/bhkWorld.h"
 
 // @f4 0x14081c330
 namespace ns_BSLimbIKModifierUtility_lambda_3917b636_operator_call {
@@ -235,7 +236,6 @@ public:
 };
 
 // src: RTTI (vtable ??_7BSLimbIKModifierUtilityCastInfo@@6B@)
-class bhkWorld;
 class BSLimbIKModifierUtilityCastInfo : public CastInfoBase_BSLimbIKModifierCastInfo_ctor
 {
 public:

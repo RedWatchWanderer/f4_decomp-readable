@@ -12,6 +12,8 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "types/BGSKeyword.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/CREATURE_SOUND.h"
 
 // @f4 0x1405a1880
 namespace ns_CreatureSounds_LoadCreatureSoundV2 {
@@ -187,8 +189,6 @@ extern "C" void CreatureSounds_Copy(CreatureSounds* self, CreatureSounds* other)
 
 // @f4 0x1405a1ae0
 namespace ns_CreatureSounds_PickCreatureSound {
-class BGSKeyword;
-class BGSSoundDescriptorForm;
 
 namespace BSStringPool {
     struct Entry;
@@ -478,16 +478,7 @@ bool BSTArray_CopyTo_CREATURE_SOUND(const Unknown_Array* source, Unknown_Array* 
 namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ForEach_lambda_4031924e {
 class TESFile;
 
-class TESForm {
-public:
-    virtual ~TESForm();
 
-    TESFile* GetFile(int32_t index);
-    static void AddCompileIndex(uint32_t& formID, TESFile* file);
-};
-
-class BGSKeyword : public TESForm {
-};
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 void* BGSAudio_GetSoundDescriptor_uint(uint32_t formID);
@@ -542,13 +533,6 @@ uint32_t KeywordEntryArray::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ForEac
 // @f4 0x1405a2170
 namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_Add {
 // One element of the array: two words.  src: reasoned name
-class BGSSoundDescriptorForm;
-class BGSKeyword;
-struct CREATURE_SOUND
-{
-    BGSSoundDescriptorForm* pSound;
-    BGSKeyword* pFilterKeyword;
-};
 
 // BSTArray<PairEntry, BSTArrayHeapAllocator>
 struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase

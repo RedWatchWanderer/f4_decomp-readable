@@ -10,6 +10,7 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 #include "types/hkp2dAngConstraintAtom.h"
+#include "types/hkpConstraintData.h"
 
 // @f4 0x14192d7a0
 namespace ns_hkMath_quadSin_hkpWheelConstraintData {
@@ -574,12 +575,6 @@ struct hkpLinLimitConstraintAtom : public hkpConstraintAtom {
     float m_max;                     // +08
 };
 
-// The base of constraint data.  src: modding community (Buffout 4 PDB)
-class hkpConstraintData : public hkReferencedObject {
-public:
-    HK_FORCE_INLINE hkpConstraintData() : m_userData(0) {}
-    unsigned __int64 m_userData;    // +10
-};
 
 // A wheel: a soft limited suspension along one axis and free spin about another.  src: PC_PDB_2019 (class name)
 class hkpWheelConstraintData : public hkpConstraintData {

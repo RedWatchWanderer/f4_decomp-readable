@@ -8,6 +8,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "types/hkGeometry.h"
 
 // @f4 0x141aabd00
 namespace ns_hkDisplayCylinder_ctor {
@@ -15,7 +16,6 @@ struct hkDisplayCylinder;
 struct hkVector4f;
 struct Object3;
 
-class hkGeometry;
 struct hkDisplayCylinder
 {
     void* m0; // +0x0
@@ -106,7 +106,6 @@ struct Object3
     unsigned int m2c; // +0x2c
 };
 
-class hkGeometry;
 struct hkDisplayCylinder
 {
     uint8_t pad0[0x10];

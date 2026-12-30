@@ -41,7 +41,6 @@ public:
 
 
 // src: Havok (hkbEventProperty)
-class hkbEventPayload;
 struct hkbEventProperty
 {
     hkbEventProperty() : m_id(-1), m_payload(0) {}
@@ -114,7 +113,6 @@ struct LocalHkArray
 };
 
 // src: Havok (hkbEventProperty; the finish constructor leaves it as loaded)
-class hkbEventPayload;
 struct hkbEventProperty
 {
     hkbEventProperty(hkFinishLoadedObjectFlag flag) {}

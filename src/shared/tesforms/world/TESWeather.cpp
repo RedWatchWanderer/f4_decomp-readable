@@ -25,6 +25,8 @@
 #include "types/BGSLensFlare.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BGSMaterialSwap.h"
+#include "types/BGSDirectionalAmbientLightingColors.h"
+#include "types/TESModel.h"
 
 // @f4 0x14048bd70
 uint32_t WeatherUtils_AverageColors(uint32_t first, uint32_t second)
@@ -192,18 +194,7 @@ struct WeatherArrayCount
     uint32_t count;
 };
 
-struct BGSDirectionalAmbientLightingColors
-{
-    uint32_t directionalColors[6];
-    uint32_t ambientColor;
-    float fFresnelPower;
-};
 
-struct TESModel
-{
-    void* const* vtable;
-    const char* cModel;
-};
 
 class TESFileArray;
 struct TESWeather
@@ -727,15 +718,6 @@ struct SpellData { void* spell; float threshold; };
 struct WeatherSoundList { void* sound; void* next; };
 struct StaticStorage { void** data; unsigned capacity; };
 struct SkyStatics { StaticStorage storage; unsigned size; };
-struct BGSDirectionalAmbientLightingColors { unsigned directionalColors[6]; unsigned specular; float fresnel; };
-struct TESModel {
-    void* vtable;
-    FixedString model;
-    void* pTexturesA;
-    void* pMaterialsA;
-    unsigned* pAddonsA;
-    unsigned char numTextures, numTexturesSRGB, numAddons, numMaterials, flags;
-};
 
 enum TimeOfDay { sunrise, day, sunset, night, earlySunrise, lateSunrise, earlySunset, lateSunset };
 enum WeatherProperty {
@@ -743,7 +725,6 @@ enum WeatherProperty {
     beginThunder, endThunder, thunderFrequency, weatherFlags, lightningR, lightningG, lightningB,
     beginEffect, endEffect, windDirection, windRange, windTurbulence
 };
-class BGSLensFlare;
 struct TESWeather {
     FormHeader form;
     unsigned spellContext;

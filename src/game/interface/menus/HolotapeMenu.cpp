@@ -26,6 +26,8 @@
 #include "types/ButtonHintBar.h"
 #include "types/MenuOpenCloseEvent.h"
 #include "BSSoundHandle.h"
+#include "BSFixedString.h"
+#include "types/HolotapeMenu.h"
 
 // @f4 0x140b81d00
 namespace ns_HolotapeMenu_lambda_3917b636_operator_call {
@@ -126,7 +128,6 @@ namespace ns_HolotapeDataManager_QueryHolotapeData {
 struct Tag {};
 
 struct HolotapeDataManager;
-struct BSFixedString;
 struct Object3;
 struct Object4;
 
@@ -139,10 +140,6 @@ struct HolotapeDataManager
     bool QueryHolotapeData(BSFixedString* astrKey, void* val, Tag);
 };
 
-struct BSFixedString
-{
-    void* pData;
-};
 
 struct Object3
 {
@@ -779,7 +776,6 @@ void HolotapeMenu::ClearSounds()
 
 // @f4 0x140b835d0
 namespace ns_HolotapeMenu_GetTextReplaceFormID {
-class HolotapeMenu;
 class TESFile;
 
 class TESForm {

@@ -9,6 +9,7 @@
 #include "shared/hkbEvent.h"
 #include "hkbGeneratorOutput.h"
 #include "types/hkbProjectAssetManager.h"
+#include "types/hkbDockingTarget.h"
 
 // @f4 0x1419f8440
 namespace ns_hkbLuaBase_callLua {
@@ -486,7 +487,6 @@ struct hkQsTransformf {
 };
 
 struct hkbDockingDriver;
-struct hkbDockingTarget;
 
 struct DriverRef {
     hkbDockingDriver* m_pntr;
@@ -498,8 +498,6 @@ struct __declspec(align(16)) hkbCharacter {
     DriverRef m_dockingDriver;
 };
 
-struct hkbDockingTarget : hkReferencedObject {
-};
 
 struct hkBool {
     char m_bool;
@@ -573,11 +571,7 @@ namespace hkbInternal
 struct lua_State;
 }
 
-class hkbContext;
 
-class hkbDockingTarget : public hkReferencedObject
-{
-};
 
 class hkbPlaneDockingTarget : public hkbDockingTarget
 {

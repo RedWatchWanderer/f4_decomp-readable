@@ -6,6 +6,7 @@
 #include "shared/Dispatcher.h"
 #include "shared/OwnerStandIn.h"
 #include "types/FffTriMorphS.h"
+#include "types/WrinkleWeightData.h"
 
 // @f4 0x1406821f0
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -191,13 +192,6 @@ void ApplyStatisticalMorphToBase(const HeadMorph *morph, float weight, MorphPoin
 
 // @f4 0x140682f50
 namespace ns_ApplyWrinkleWeightsToGeometry {
-// src: PC_PDB_2019 (WrinkleWeightData, 16 bytes)
-struct WrinkleWeightData
-{
-    unsigned int uiStartVertex;
-    unsigned int uiNumVerts;
-    float* pfData;
-};
 
 namespace
 {

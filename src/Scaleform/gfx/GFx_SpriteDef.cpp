@@ -8,6 +8,7 @@
 #include "shared/Member38_Object.h"
 #include "shared/ObjectSlot.h"
 #include "shared/MemoryHeap.h"
+#include "shared/ASStringNode.h"
 
 // @f4 0x142314030
 void Scaleform_RefCountImpl_AddRef(void* object);
@@ -2853,12 +2854,6 @@ void LoadProcess::EnterSpriteDef(unsigned __int64 auiArg1)
 
 // @f4 0x1423158e0
 namespace ns_Scaleform_GFx_GFxPlaceObjectUnpacked_Execute {
-struct ASStringNode {
-    uint64_t pData;
-    uint64_t pManager;
-    uint64_t pLower;
-    int32_t RefCount;
-};
 
 struct ASStringManager {
     uint64_t unk00;

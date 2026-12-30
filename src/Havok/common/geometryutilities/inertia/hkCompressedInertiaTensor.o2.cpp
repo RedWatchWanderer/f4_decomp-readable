@@ -4,43 +4,17 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <intrin.h>
+#include "types/hkVector4f.h"
+#include "types/hkQuaternionf.h"
+#include "types/hkMatrix3f.h"
+#include "types/hkRotationf.h"
+#include "types/hkMassProperties.h"
 
 // @f4 0x14174e400
-class __declspec(align(16)) hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
 
-class hkMatrix3f
-{
-public:
-    void setMulInverse(const hkMatrix3f& a, const class hkRotationf& b);
 
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
 
-class hkRotationf : public hkMatrix3f
-{
-public:
-    void set(const hkQuaternionf& q);
-};
-
-struct hkMassProperties
-{
-    float m_volume;                 // 0x00
-    float m_mass;                   // 0x04
-    hkVector4f m_centerOfMass;      // 0x10
-    hkMatrix3f m_inertiaTensor;     // 0x20
-};
 
 struct hkDiagonalizedMassProperties
 {

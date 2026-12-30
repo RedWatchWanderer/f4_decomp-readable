@@ -15,10 +15,10 @@
 #include "Actor.h"
 #include "shared/BGSNavmeshableObject.h"
 #include "types/BGSKeyword.h"
+#include "types/BGSLocationRefType.h"
 
 class ActorValueInfo;
 class BGSLocation;
-class BGSLocationRefType;
 class BGSSoundDescriptorForm;
 class DynamicNavmesh;
 class NavMeshObstacleManager;

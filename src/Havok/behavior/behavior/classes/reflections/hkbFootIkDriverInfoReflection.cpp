@@ -6,6 +6,7 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "havok_base.h"
 
 // @f4 0x1419b4070
 namespace ns_hkbFootIkDriverInfo_staticClass {
@@ -169,13 +170,6 @@ hkbFootIkDriverInfo* hkbFootIkDriverInfo_ctor(hkbFootIkDriverInfo* apArg1)
 namespace ns_hkArray_hkbFootIkDriverInfo_Leg_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1419b4140)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -292,13 +286,6 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 namespace ns_hkArray_clearAndDeallocate_hkbFootIkDriverInfo {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1419b4380)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

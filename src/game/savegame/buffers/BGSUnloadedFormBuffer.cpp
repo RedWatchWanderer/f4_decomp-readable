@@ -172,7 +172,6 @@ uint32_t BGSUnloadedFormBuffer_GetDataSize(char* self)
 }
 
 // @f4 0x140d0aff0
-namespace ns_BGSUnloadedFormBuffer_GetUncompressedSize {
 // The reader: the packed-data pointer at +0x00.  src: reasoned name
 struct BGSUnloadedFormBuffer {
     uint8_t* Buffer;   // +0x00
@@ -202,7 +201,6 @@ int32_t BGSUnloadedFormBuffer::GetUncompressedSize()
 
     return iSecond != 0 ? iSecond : iFirst;
 }
-}   // namespace ns_BGSUnloadedFormBuffer_GetUncompressedSize
 
 // @f4 0x140d0b070
 uint64_t GetSizeTypeSize(uint32_t, uint64_t, uint64_t, uint64_t);
@@ -222,7 +220,6 @@ int BGSUnloadedFormBuffer_QBufferOffset()
 }
 
 // @f4 0x140d0b0c0
-namespace ns_BGSSaveFormBuffer_GetFormType {
 struct BGSSaveFormBuffer;
 
 struct BGSSaveFormBuffer
@@ -238,7 +235,6 @@ void BGSSaveFormBuffer::GetFormType()
 {
     BGSSaveLoadFormInfo_GetFormType(&Header_FormInfo);
 }
-}   // namespace ns_BGSSaveFormBuffer_GetFormType
 
 // @f4 0x140d0b0d0
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).

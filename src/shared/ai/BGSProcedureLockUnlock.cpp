@@ -26,6 +26,7 @@
 #include "shared/BSPathingRequest.h"
 #include "Actor.h"
 #include "types/CustomActorPackageData.h"
+#include "types/BGSVisitProceduresInitActorLocation.h"
 
 // @f4 0x1406e8250
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -175,11 +176,6 @@ struct BGSProcessContext
     Holder *rExecState;
 };
 
-struct BGSVisitProceduresInitActorLocation
-{
-    char unknown[0x1c];
-    bool bRandomizeLocationInInterior;
-};
 
 void BGSVisitProceduresInitActorLocation_SetInitialLocation(BGSVisitProceduresInitActorLocation *result, IAIWorldLocation *object);
 

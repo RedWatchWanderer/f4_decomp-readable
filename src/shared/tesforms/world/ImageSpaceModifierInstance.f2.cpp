@@ -3,6 +3,7 @@
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
+#include "NiPoint2.h"
 
 // @f4 0x140396540
 struct Object;
@@ -154,12 +155,6 @@ uint32_t HasImageSpaceDurationElapsed(const void *instance) {
 
 // @f4 0x1403974c0
 namespace ns_ImageSpaceModifierInstanceDOF_Apply {
-// A two-float point.  src: reasoned name
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 // The updated object.  src: reasoned name
 class NiAVObject;
@@ -215,10 +210,6 @@ struct PositionSource;
 struct UpdateManager;
 struct UpdateState;
 
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 struct NiAVObject {
     uint8_t objectState[0xb0];

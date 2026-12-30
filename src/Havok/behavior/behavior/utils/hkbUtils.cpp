@@ -6,6 +6,8 @@
 #include <xmmintrin.h>
 #include "havok_base.h"
 #include "fields/hkbNode.h"
+#include "shared/hkbEvent.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141881c50
 namespace ns_hkMath_quadAsin_hkbUtils {
@@ -557,7 +559,6 @@ struct hkMemoryRouter {
     hkLifoAllocator m_stack;
 };
 
-struct hkbEvent { uint64_t d[3]; };
 
 hkbEvent* hkAllocateStack_hkbEvent(int numElems) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -645,14 +646,7 @@ struct MemoryRouter
     LifoAllocator stack;
 };
 
-class hkbEventPayload;
 class hkbNode;
-struct hkbEvent
-{
-    void* unk00;
-    hkbEventPayload* m_payload;
-    hkbNode* m_sender;
-};
 
 // Buffer of 24-byte elements taken from the thread's stack allocator.
 struct LocalBuffer

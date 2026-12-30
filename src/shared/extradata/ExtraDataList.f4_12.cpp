@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "Setting.h"
+#include "types/NavMesh.h"
 
 // @f4 0x140095540
 namespace ns_ExtraDataList_SetSkyRegion {
@@ -149,7 +150,6 @@ public:
 // ExtraDataList::GetByType (bound in the shared symbol map)
 BSExtraData* ExtraDataList_GetExtraData(class ExtraDataList* apList, uint8_t aeType);
 
-class NavMesh;
 
 // Reasoned layout.
 struct NAVMESH_PORTAL {

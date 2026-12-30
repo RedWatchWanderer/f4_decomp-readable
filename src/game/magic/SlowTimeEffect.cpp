@@ -14,6 +14,7 @@
 #include "BSSoundHandle.h"
 #include "types/ActiveEffect.h"
 #include "types/MenuOpenCloseEvent.h"
+#include "MagicTarget.h"
 
 // @f4 0x140c82f70
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -399,7 +400,6 @@ struct BGSObjectInstance
 };
 
 class MagicItem;
-class MagicTarget;
 struct SlowTimeEffect
 {
     uint64_t unk00;

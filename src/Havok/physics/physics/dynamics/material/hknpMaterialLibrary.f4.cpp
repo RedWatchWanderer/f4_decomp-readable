@@ -9,6 +9,7 @@
 #include "shared/hkTypeIsPod.h"
 #include "hknpCollisionTypes.h"
 #include "havok_base.h"
+#include "types/hkSignal0.h"
 
 // @f4 0x1414b1320
 #pragma push_macro("HK_FORCE_INLINE")
@@ -322,12 +323,6 @@ public:
     // src: PC_PDB_2019 (bound name)
     void destroy();
     void* m_slots;
-};
-// A signal whose callbacks take no arguments.  src: modding community (Buffout 4 PDB)
-class hkSignal0 : public hkSignal {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void fire();
 };
 // A signal whose callbacks take one argument.  src: modding community (Buffout 4 PDB)
 template <class P0>

@@ -8,6 +8,8 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "types/BGSLocation.h"
+#include "types/BSMultiBoundRoom.h"
 
 // @f4 0x140090390
 namespace ns_ExtraDataList_SetLocation {
@@ -88,7 +90,6 @@ public:
     uint8_t ucType;
 };
 
-class BGSLocation;
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class ExtraLocation : public BSExtraData {
@@ -488,22 +489,6 @@ public:
     uint8_t ucType;
 };
 
-// src: PC_PDB_2019 (class name)
-class BSMultiBoundRoom {
-public:
-    virtual ~BSMultiBoundRoom();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;  // 08
-};
 
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.

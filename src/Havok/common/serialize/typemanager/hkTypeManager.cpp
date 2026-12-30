@@ -15,6 +15,7 @@
 #include "shared/hkStringMapOperations.h"
 #include "hkMultiMap.h"
 #include "shared/ListNode.h"
+#include "types/hkFreeList.h"
 
 // @f4 0x141935b30
 namespace ns_hkTypeManager_Type_findTerminal {
@@ -818,18 +819,6 @@ public:
 	void* m_keyStorage;
 };
 
-// The element the type records are allocated from.
-class hkFreeList
-{
-public:
-	void* m_freeList;
-	int m_elementSize;
-	int m_numElements;
-	int m_maxElements;
-	int m_alignment;
-	void* m_blocks;
-	void* m_allocator;
-};
 
 class hkTypeManager : public hkReferencedObject
 {

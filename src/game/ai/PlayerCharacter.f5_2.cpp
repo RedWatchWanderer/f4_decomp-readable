@@ -70,6 +70,8 @@
 #include "types/BGSCameraPath.h"
 #include "types/BipedAnim.h"
 #include "types/VATS.h"
+#include "types/TaskQueueInterface.h"
+#include "types/BSLight.h"
 
 // @f4 0x140e9ac60
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -1598,7 +1600,6 @@ inline const ReferenceVirtuals* Virtuals(TESObjectREFR* ref) {
 }
 
 class BGSScene;
-class TaskQueueInterface;
 class PlayerCharacter : public Actor {
   public:
     char playerState[0xa60 - sizeof(Actor)];
@@ -3227,7 +3228,6 @@ namespace ns_PlayerCharacter_ShowPipboyLight {
 class NiAVObject;
 class NiNode;
 class NiLight;
-class BSLight;
 class TESObjectLIGH;
 class TESDataHandler;
 class BGSAddonNode;
@@ -3359,9 +3359,6 @@ class NiLight : public NiAVObject
 {
 };
 
-class BSLight : public NiLight
-{
-};
 
 class TESObjectREFR
 {

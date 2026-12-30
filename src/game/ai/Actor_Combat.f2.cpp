@@ -16,6 +16,7 @@
 #include "types/CombatController.h"
 #include "types/ScrapHeap.h"
 #include "types/ActorKnowledge.h"
+#include "TESForm.h"
 
 // @f4 0x140dfe680
 namespace ns_Actor_GetDamagePerSecond {
@@ -241,7 +242,6 @@ namespace ns_Actor_DoMeleeAttack {
 
 struct Actor;
 struct TESObjectREFR;
-struct TESForm;
 struct TESNPC;
 struct ActorValueInfo;
 struct MagicItem;

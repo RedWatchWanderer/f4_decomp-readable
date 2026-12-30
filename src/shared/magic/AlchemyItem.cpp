@@ -24,6 +24,9 @@
 #include "types/BGSPickupPutdownSounds.h"
 #include "types/BGSCraftingUseSound.h"
 #include "types/TBO_InstanceData.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "shared/BGSLocalizedString.h"
+#include "types/BGSMaterialSwap.h"
 
 // @f4 0x140069b10
 namespace ns_AlchemyItem_dtor {
@@ -61,13 +64,7 @@ struct VftHolder {
     void* vftable;
 };
 
-struct BGSLocalizedString {
-    void* StringData;
-};
 
-struct TESIcon {
-    void* vftable;
-};
 
 struct AlchemyItem {
     VftHolder magicItem;              // 0x000
@@ -2593,23 +2590,9 @@ extern "C" void TESObject_SetAutoCalc(TESObject*, bool)
 }
 
 // @f4 0x14006b3c0
-namespace ns_BGSModelMaterialSwap_SetColorRemappingIndex {
 // BGSModelMaterialSwap_SetColorRemappingIndex: float setter at offset 0x38.
 // src: reasoned â€” movss setter shape.
-class BGSMaterialSwap;
-struct BGSModelMaterialSwap {
-    void* f00;
-    void* cModel;
-    void* pTexturesA;
-    void* pMaterialsA;
-    void* pAddonsA;
-    void* f28;
-    BGSMaterialSwap* pSwapForm;
-    float fColorRemappingIndex;
-    void SetColorRemappingIndex(float v);
-};
 void BGSModelMaterialSwap::SetColorRemappingIndex(float v) { fColorRemappingIndex = v; }
-}   // namespace ns_BGSModelMaterialSwap_SetColorRemappingIndex
 
 // @f4 0x14006b3d0
 namespace ns_AlchemyItem_SetConsumptionSound {
@@ -2650,12 +2633,6 @@ void MagicItem_Data_SetCostOverride(int* target, int value)
 
 // @f4 0x14006b400
 namespace ns_BGSEquipType_SetEquipSlot {
-class BGSEquipSlot;
-struct BGSEquipType
-{
-    uint64_t unk00;
-    void*    pEquipSlot;
-};
 
 void BGSEquipType_SetEquipSlot(BGSEquipType* self, BGSEquipSlot* value)
 {
@@ -2687,23 +2664,10 @@ void TESForm_SetFormType(uint8_t* object, uint8_t value)
 }
 
 // @f4 0x14006b440
-namespace ns_BGSModelMaterialSwap_SetMaterialSwapForm {
-class BGSMaterialSwap;
-struct BGSModelMaterialSwap {
-    uint64_t unk00;
-    uint64_t cModel;
-    uint64_t pTexturesA;
-    uint64_t pMaterialsA;
-    uint64_t pAddonsA;
-    uint64_t unk28;
-    void* pSwapForm;
-    void SetMaterialSwapForm(BGSMaterialSwap* value);
-};
 
 void BGSModelMaterialSwap::SetMaterialSwapForm(BGSMaterialSwap* value) {
     pSwapForm = value;
 }
-}   // namespace ns_BGSModelMaterialSwap_SetMaterialSwapForm
 
 // @f4 0x14006b450
 namespace ns_TESBoundObject_SetObjectVoiceType {
@@ -2714,35 +2678,17 @@ void TESBoundObject_SetObjectVoiceType()
 }   // namespace ns_TESBoundObject_SetObjectVoiceType
 
 // @f4 0x14006b460
-namespace ns_BGSPickupPutdownSounds_SetPickupSound {
-class BGSSoundDescriptorForm;
-struct BGSPickupPutdownSounds
-{
-    void* unk00;
-    void* pPickupSound;
-    void SetPickupSound(BGSSoundDescriptorForm* value);
-};
 
 void BGSPickupPutdownSounds::SetPickupSound(BGSSoundDescriptorForm* value)
 {
     pPickupSound = value;
 }
-}   // namespace ns_BGSPickupPutdownSounds_SetPickupSound
 
 // @f4 0x14006b470
-namespace ns_BGSPickupPutdownSounds_SetPutdownSound {
-class BGSSoundDescriptorForm;
-struct BGSPickupPutdownSounds {
-    uint64_t unk00;
-    uint64_t pPickupSound;
-    void* pPutdownSound;
-    void SetPutdownSound(BGSSoundDescriptorForm* value);
-};
 
 void BGSPickupPutdownSounds::SetPutdownSound(BGSSoundDescriptorForm* value) {
     pPutdownSound = value;
 }
-}   // namespace ns_BGSPickupPutdownSounds_SetPutdownSound
 
 // @f4 0x1429a2f90
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem {

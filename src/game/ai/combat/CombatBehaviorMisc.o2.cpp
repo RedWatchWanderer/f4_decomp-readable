@@ -43,6 +43,10 @@
 #include "types/CombatPathingGoalPolicyReturnToCombatArea.h"
 #include "types/BSNavmesh.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/CombatUnreachableTarget.h"
+#include "BSFixedString.h"
+#include "types/CombatNavmeshSearchNode.h"
+#include "types/CombatBehaviorTreeNode.h"
 
 // @f4 0x14117c390
 // src: RTTI (?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFlankDistant)
@@ -205,10 +209,6 @@ void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyReturnT
 
 // @f4 0x14117c4d0
 namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_GetAt {
-// src: reasoned layout from this function: a 40-byte array element
-struct CombatUnreachableTarget {
-    uint8_t unk00[0x28];
-};
 
 // src: reasoned layout from this function: an array (its data first)
 struct IndexedEntryArray {
@@ -383,9 +383,6 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_CombatState()
 
 // @f4 0x14117c720
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatUnreachableTargetAddedEvent {
-struct BSFixedString {
-    uint64_t pData;
-};
 
 extern uint32_t CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatUnreachableTargetAddedEvent;
 extern BSFixedString CombatBehaviorTreeNodeObjectBase_type_CombatUnreachableTargetAddedEvent;
@@ -2789,10 +2786,6 @@ void CombatBehaviorTreeReturnToCombatArea_Initialize(CombatBehaviorTreeReturnToC
 
 // @f4 0x1411804a0
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindValidLocation_CombatPathingSearchPolicyTunnel {
-struct CombatNavmeshSearchNode
-{
-    uint8_t unk00[8];
-};
 
 struct SearchNode
 {
@@ -2832,11 +2825,6 @@ bool CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindValidLocation_Co
 
 // @f4 0x141180510
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindValidLocation_CombatPathingSearchPolicyStandard {
-class BSNavmesh;
-struct CombatNavmeshSearchNode
-{
-    const BSNavmesh* pNavMesh;
-};
 
 struct SearchVisit
 {
@@ -3239,10 +3227,6 @@ struct LoadSource;
 
 
 class CombatNavmeshSearch;
-struct CombatPathingSearchPolicyStandard
-{
-	CombatNavmeshSearch* pSearch;  // 00
-};
 
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
 void BGSLoadGameBuffer_LoadDataEndian(LoadSource* a_source, void* a_buffer, unsigned int a_size, unsigned int a_elementSize);
@@ -5153,11 +5137,6 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_AI
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_AITimeStamp
 
 // @f4 0x141181a20
-namespace ns_CombatState_QUnreachableTarget {
-// src: reasoned layout from this function: a 40-byte array element
-struct CombatUnreachableTarget {
-    uint8_t unk00[0x28];
-};
 
 // src: reasoned layout from this function: an array (its data first)
 struct CombatState {
@@ -5170,7 +5149,6 @@ CombatUnreachableTarget* CombatState::QUnreachableTarget(uint32_t index)
 {
     return &UnreachableTargetArray_pBuffer[index];
 }
-}   // namespace ns_CombatState_QUnreachableTarget
 
 // @f4 0x141181a30
 struct UnknownRecord
@@ -6468,15 +6446,7 @@ void CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFindValidLocati
 namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyReturnToCombatArea {
 struct Object;
 
-struct CombatPathingGoalPolicyReturnToCombatArea
-{
-	char data[0x40];
-};
 
-struct CombatPathingSearchPolicyStandard
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -7745,11 +7715,6 @@ struct CombatPathingGoalPolicyFindValidLocation {
     NiPoint3 GoalLocation;
     bool ucTraversalFlags;
 };
-struct CombatPathingSearchPolicyStandard {
-    uint64_t pSearch;
-    uint64_t pRequest;
-    uint64_t f10;
-};
 
 extern "C" bool CombatPathingRequest_SetupSearch(void* self, CombatNavmeshSearch* search);
 extern "C" CombatPathingGoalPolicyFindValidLocation* CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindValidLocation(CombatNavmeshSearch* search);
@@ -7781,11 +7746,6 @@ bool SetupReq::SetupSearch(CombatNavmeshSearch* search) {
 
 // @f4 0x141183e10
 namespace ns_CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyReturnToCombatArea {
-struct CombatPathingSearchPolicyStandard {
-    uint64_t pSearch;
-    uint64_t pRequest;
-    uint64_t z;
-};
 
 struct Owner {
     uint8_t unk000[0x168];
@@ -8477,15 +8437,6 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPat
 
 // @f4 0x1411844a0
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatState {
-// CombatBehaviorTreeConditionalNode_Validate_CombatState: whether the given object's 32-bit value at +0x20 is 1 (this object is not used).
-// src: reasoned (name unknown)
-struct CombatBehaviorTreeNode {
-    uint64_t unk00;  // 00
-    uint64_t Name;  // 08
-    uint64_t pParent;  // 10
-    uint64_t pChildArray;  // 18
-    uint32_t uiChildCount;  // 20
-};
 
 struct Object {
     uint64_t unk00;  // 00

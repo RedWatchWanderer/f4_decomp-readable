@@ -8,6 +8,7 @@
 #include "shared/Member8_Object.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/TESPackageData.h"
+#include "types/PackageEventAction.h"
 
 // @f4 0x1407238d0
 namespace ns_TESPatrolPackageData_ctor_PackageDataPatrol {
@@ -225,10 +226,6 @@ namespace ns_PatrolRefData_Copy {
 struct Arg1;
 struct PatrolRefData;
 
-struct PackageEventAction
-{
-	char data[0x8];
-};
 
 struct Arg1
 {
@@ -276,7 +273,6 @@ void PatrolRefData::InitItem()
 }   // namespace ns_PatrolRefData_InitItem
 
 // @f4 0x140723bc0
-namespace ns_PatrolRefData_GetOnPatrolTopicInfo {
 struct PatrolRefData;
 
 struct PatrolRefData
@@ -292,7 +288,6 @@ void PatrolRefData::GetOnPatrolTopicInfo()
 {
     PackageEventAction_GetTopicInfo(&m8);
 }
-}   // namespace ns_PatrolRefData_GetOnPatrolTopicInfo
 
 // @f4 0x140723bd0
 // Heap singleton and its initialisation state.

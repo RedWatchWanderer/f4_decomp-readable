@@ -39,6 +39,10 @@
 #include "types/BGSEncounterZone.h"
 #include "types/BGSInstanceNamingRules.h"
 #include "types/BGSBaseAlias.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BGSMessage.h"
+#include "types/BGSOutfit.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x1413aa6c0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -424,12 +428,6 @@ struct SpecialRefMetaData
     };
 };
 
-// src: PC_PDB_2019 (BGSLocation)
-class BGSLocation
-{
-public:
-    unsigned int GetRefTypeFlagValueCount(BGSLocationRefType* apRefType, SpecialRefMetaData::FLAG aeFlag, bool abValue, unsigned int* apTotal, bool abIncludeChildren);
-};
 
 extern const char str_Cannot_get_a_count_from_a_None_location[];
 
@@ -916,7 +914,6 @@ public:
 };
 
 
-struct BSTObjectArenaScrapAlloc;
 namespace BSContainer
 {
     enum ForEachResult;
@@ -2097,7 +2094,6 @@ class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
 class TESLevSpell { public: enum { kTypeID = 0x55 }; };
 class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
 class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 
@@ -2478,9 +2474,6 @@ class TESEffectShader { public: enum { kTypeID = 0x57 }; };
 class TESLevSpell { public: enum { kTypeID = 0x55 }; };
 class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 class BGSLocation { public: enum { kTypeID = 0x6B }; };
-class BGSMessage { public: enum { kTypeID = 0x6C }; };
-class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 
 namespace BGSMod {
 namespace Attachment {
@@ -2751,7 +2744,6 @@ class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
 class TESLevSpell { public: enum { kTypeID = 0x55 }; };
 class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
 class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 
@@ -3025,9 +3017,6 @@ class TESEffectShader { public: enum { kTypeID = 0x57 }; };
 class TESLevSpell { public: enum { kTypeID = 0x55 }; };
 class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 class BGSLocation { public: enum { kTypeID = 0x6B }; };
-class BGSMessage { public: enum { kTypeID = 0x6C }; };
-class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 
 namespace BGSMod {
 namespace Attachment {

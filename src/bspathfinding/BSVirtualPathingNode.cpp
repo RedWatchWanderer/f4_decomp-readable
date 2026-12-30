@@ -7,6 +7,8 @@
 #include "BSPathingLocation.h"
 #include "shared/MovementMessage.h"
 #include "MemoryManager.h"
+#include "types/BSNavmeshInfo.h"
+#include "NiPoint3.h"
 
 // @f4 0x1424fb4c0
 void BSPathingLocation_ctor(void* object);
@@ -83,7 +85,6 @@ extern "C" void* BSVirtualPathingNode_ctor_BSPathingLocation(void* self)
 
 // @f4 0x1424fb5c0
 namespace ns_BSVirtualPathingNode_ctor_BSNavmeshInfo {
-class BSNavmeshInfo;
 extern "C" void BSPathingLocation_ctor(void* self);
 extern "C" void BSPathingLocation_SetNavMeshInfo(void* self, void* src);
 
@@ -246,13 +247,6 @@ BSVirtualPathingNode* BSVirtualPathingNode_ctor_BSTSmartPointer(BSVirtualPathing
 
 // @f4 0x1424fb780
 namespace ns_BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo {
-class BSNavmeshInfo;
-// A position in the world.  src: reasoned name
-struct NiPoint3 {
-    int32_t x;  // +0x00
-    int32_t y;  // +0x04
-    int32_t z;  // +0x08
-};
 
 // An entry that keeps a position, a state code and an optional link.  src: reasoned name
 class MovementMessage;

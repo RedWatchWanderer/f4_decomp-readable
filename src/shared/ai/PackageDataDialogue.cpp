@@ -351,10 +351,6 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-struct PackageLocation
-{
-    virtual ~PackageLocation() throw();
-};
 
 class TESPackageData
 {

@@ -9,6 +9,8 @@
 #include "TESForm.h"
 #include "OBJ_REFR.h"
 #include "TESObjectREFR.h"
+#include "types/PlayerCamera.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141246010
 namespace ns_FurnitureCameraState_lambda_3917b636_operator_call {
@@ -598,15 +600,7 @@ struct CameraTargetPointer {
     }
 };
 
-class PlayerCamera;
 bool PlayerCamera_GetCameraTarget(PlayerCamera* camera, CameraTargetPointer* target) throw();  // the camera's target reference
-// src: modding community (NiQuaternion: four floats)
-struct NiQuaternion {
-    float m_fW;
-    float m_fX;
-    float m_fY;
-    float m_fZ;
-};
 
 void NiQuaternion_FromEulerAnglesXYZ(NiQuaternion* rotation, float x, float y, float z) throw();  // builds the rotation from angles
 

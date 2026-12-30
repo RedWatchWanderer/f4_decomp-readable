@@ -40,6 +40,7 @@
 #include "types/IAITarget.h"
 #include "types/AITargetContext.h"
 #include "types/IPackageDataAIWorldLocationHandle.h"
+#include "types/BGSPackageDataValidationContext.h"
 
 // @f4 0x1406aef50
 namespace ns_BGSPackageDataObjectList_GetDescription {
@@ -97,7 +98,6 @@ public:
 };
 
 // src: PDB 1.10.155, package data bases and object list item layout.
-class BGSPackageDataValidationContext;
 class PackageLocation;
 enum PACK_INTERRUPT_TARGET : int;
 enum PACK_INTERRUPT_LOCATION : int;

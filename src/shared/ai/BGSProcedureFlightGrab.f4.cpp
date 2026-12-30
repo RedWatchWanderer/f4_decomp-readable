@@ -232,7 +232,6 @@ void BGSProcedureFlightGrab::UpdateExecState(BGSProcessContext &arContext) const
 
 // @f4 0x1406d8d40
 namespace ns_BGSProcedureFlightGrab_ProcessHigh {
-class TESObjectCELL;
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
 

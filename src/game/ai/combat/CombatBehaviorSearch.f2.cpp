@@ -41,6 +41,8 @@
 #include "shared/HandleManager.h"
 #include "shared/CombatPathingSearchPolicyCovered.h"
 #include "shared/CombatPathingSearchPolicyTunnel.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/CombatPathingGoalPolicyInvestigateLocation.h"
 
 // @f4 0x141196970
 namespace ns_CombatBehaviorSearch_Update {
@@ -322,10 +324,6 @@ struct CombatSearchLocation
     uint8_t unk00[0x20];
 };
 
-struct Actor
-{
-    uint8_t unk00[0x20];
-};
 
 struct CombatBehaviorSearchLocation
 {
@@ -3081,7 +3079,6 @@ void* NavSearchNode::AddStartNode(const BSFastNavmeshTriLocation* src, float arg
 
 // @f4 0x1411aa1e0
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyStandard {
-struct NiPoint3 { float x, y, z; };
 struct NavVt { void* f0; uint32_t (*GetType)(void*); };
 struct BSNavmesh { NavVt* vtbl; };
 struct BSFastNavmeshTriLocation { BSNavmesh* q00; uint16_t w08; uint8_t pad0a[6]; NiPoint3 pos; };
@@ -7030,7 +7027,6 @@ namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyInvestigateL
 // Original source file: Game/AI/Combat/CombatBehaviorSearch.cpp
 
 // Stand-in types: only the members this function touches.
-struct BSFastNavmeshEdgeHandle;
 extern float fCombatSearchLocationLOSGoalHeuristic_uValue_str;   // heuristic used for nodes without cover
 
 class CombatNavmeshSearchNode
@@ -7114,14 +7110,7 @@ public:
     }
 };
 
-class CombatPathingSearchPolicyStandard
-{
-};
 
-template <class BASE>
-class CombatPathingSearchPolicyTunnel : public BASE
-{
-};
 
 template <class GOAL, class SEARCH>
 class CombatNavmeshSearchT : public CombatNavmeshSearch, public GOAL, public SEARCH
@@ -7552,17 +7541,6 @@ extern "C" {
 int CombatNavmeshSearchT_Search_CombatPathingGoalPolicyInvestigateLocation(void* self);
 }
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-    NiPoint3& operator+=(const NiPoint3& o) {
-        x += o.x;
-        y += o.y;
-        z += o.z;
-        return *this;
-    }
-};
 
 struct Tri {
     uint16_t idx[3];
@@ -7610,7 +7588,6 @@ void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(Array<Item24>
 void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(void* arr1a8, CombatNavmeshSearchNode* item);
 }
 
-struct CombatPathingGoalPolicyInvestigateLocation {};
 template <class T0, class T1>
 struct CombatNavmeshSearchTunnel {
     uint8_t pad000[0x178];
@@ -7837,17 +7814,6 @@ extern "C" {
 int CombatNavmeshSearchT_Search_CombatPathingGoalPolicySearchWander(void* self);
 }
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-    NiPoint3& operator+=(const NiPoint3& o) {
-        x += o.x;
-        y += o.y;
-        z += o.z;
-        return *this;
-    }
-};
 
 struct Tri {
     uint16_t idx[3];

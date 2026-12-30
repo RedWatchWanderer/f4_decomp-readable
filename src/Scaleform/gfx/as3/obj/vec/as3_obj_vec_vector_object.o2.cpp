@@ -20,6 +20,7 @@
 #include "shared/StaticDispatchReceiver_State.h"
 #include "shared/StaticDispatchReceiver_Target.h"
 #include "shared/Local.h"
+#include "shared/ASStringNode.h"
 
 // @f4 0x1422c6980
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_8 {
@@ -3991,10 +3992,6 @@ namespace ns_Scaleform_ArrayBase_InsertAt_ASStringNode {
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(void* self, const void* heap, size_t newSize);
 extern "C" void* memmove_2(void* dst, const void* src, size_t n);
 
-struct ASStringNode {
-    uint64_t f00[3];
-    uint32_t RefCount;
-};
 
 struct Ptr {
     ASStringNode* pObject;
@@ -10752,13 +10749,6 @@ uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_Vector_object(uint64_t* self, uint64_t p
 
 // @f4 0x1422cedd0
 namespace ns_Scaleform_GFx_AS3_VectorBase_SetUnsafe {
-struct ASStringNode
-{
-    uint64_t pData;
-    uint64_t pManager;
-    uint64_t pLower;
-    int32_t RefCount;
-};
 
 struct SlotArray
 {

@@ -40,6 +40,7 @@
 #include "Actor.h"
 #include "types/Calendar.h"
 #include "types/BGSListForm.h"
+#include "types/OverrideData.h"
 
 // @f4 0x14037eb30
 namespace ns_BGSLocation_InitItemImpl {
@@ -484,7 +485,6 @@ extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDa
 
 struct SpecialRefData;
 struct UniqueNPCData;
-struct OverrideData;
 class TESFaction;
 class TESObjectREFR;
 
@@ -1054,7 +1054,6 @@ public:
 void BSTArray_ConditionalRemove_SpecialRefData(SpecialRefDataArray* apArray, const Unknown_IsRef& arPredicate, bool abAll);
 
 // A location.  src: PC_PDB_2019 BGSLocation
-class TESFaction;
 class BGSLocation {
 public:
     static void FillUnloadedRefDataForRef(TESObjectREFR* apRef, UnloadedRefData& arData);

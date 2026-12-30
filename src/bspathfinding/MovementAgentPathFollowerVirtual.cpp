@@ -18,6 +18,7 @@
 #include "BSFixedString.h"
 #include "types/IPipelineStageInterface.h"
 #include "shared/IMovementControllerRegisterInterface.h"
+#include "types/MovementPlannerUpdateDataLargeDelta.h"
 
 // @f4 0x1425426b0
 namespace ns_MovementAgentPathFollowerVirtual_ctor {
@@ -41,7 +42,6 @@ struct BSReadWriteLock : BSSpinLock
 
 class BSPathingRequest;
 class BSPathingSolution;
-class IMovementControllerRegisterInterface;
 class MovementAgentPathFollowerVirtual : public MovementAgent, public IMovementPlannerAgent,
     public IMovementPathManagerAgent, public IMovementQueryPathFollowing, public IMovementSetPathFollowing { // src: named vtables
 public:
@@ -346,10 +346,6 @@ void MovementAgentPathFollowerVirtual_UpdateSmallDelta(MovementAgentPathFollower
 
 // @f4 0x142542a90
 namespace ns_MovementAgentPathFollowerVirtual_UpdateLargeDelta {
-struct MovementPlannerUpdateDataLargeDelta
-{
-    float fTimeDelta;
-};
 
 class MovementAgent {
 public:
@@ -368,7 +364,6 @@ public:
 
 class BSPathingRequest;
 class BSPathingSolution;
-class IMovementControllerRegisterInterface;
 class MovementAgentPathFollowerVirtual : public MovementAgent, public IMovementPlannerAgent,
     public IMovementPathManagerAgent, public IMovementQueryPathFollowing, public IMovementSetPathFollowing {
 public:

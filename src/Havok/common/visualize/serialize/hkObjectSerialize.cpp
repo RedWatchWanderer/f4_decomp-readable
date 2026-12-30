@@ -64,20 +64,6 @@ public:
 };
 
 
-// A growable array. The capacity sits in the low bits of m_capacityAndFlags; the high bit
-// marks an array whose storage is not owned by the array itself.
-template <typename T, typename Allocator>
-class hkArray
-{
-public:
-	enum { DONT_DEALLOCATE = 0x80000000 };
-
-	hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE) {}
-
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-};
 
 namespace hkPackfileWriter
 {

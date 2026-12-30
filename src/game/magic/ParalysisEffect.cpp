@@ -12,6 +12,10 @@
 #include "shared/NiRefObj.h"
 #include "shared/EffectSetting.h"
 #include "ActorState.h"
+#include "MagicTarget.h"
+#include "shared/ProcessLists.h"
+#include "types/ParalysisEffect.h"
+#include "Actor.h"
 
 // @f4 0x140c78f40
 namespace ns_ParalysisEffect_lambda_3917b636_operator_call {
@@ -99,8 +103,6 @@ void* CreateEffect(void* a, void* b, void* c) {
 
 // @f4 0x140c790d0
 namespace ns_ParalysisEffect_Start {
-class MagicTarget;
-class ProcessLists;
 
 // src: RTTI (.?AVActor@@); slot 192 is a state test, slot 97 takes a value
 class Actor {
@@ -300,11 +302,6 @@ public:
     virtual bool IsDead(bool flag);
 };
 
-// src: RTTI (.?AVParalysisEffect@@, an ActiveEffect); fields from this function
-struct ParalysisEffect {
-    uint8_t unk00[0x58];
-    MagicTarget* pTarget;     // 58
-};
 
 extern ProcessLists* TaskQueueInterface_pInstance;                                                   // the process lists (modding-community name)
 Actor* MagicTarget_GetTargetAsActor(MagicTarget* target);                            // the target's actor
@@ -328,7 +325,6 @@ void ParalysisEffect_Start(ParalysisEffect* effect)
 
 // @f4 0x140c79140
 namespace ns_ParalysisEffect_Update {
-struct ParalysisEffect;
 
 struct Resolver {
     virtual void unk000();
@@ -530,11 +526,6 @@ void ValueModifierEffect_Update(ParalysisEffect *node);
 Resolver *MagicTarget_GetTargetAsActor(void *context);
 void ActiveEffect_Dispel(ParalysisEffect *node, bool flag);
 
-class MagicTarget;
-struct ParalysisEffect {
-    uint8_t unk00[0x58];
-    MagicTarget* pTarget;
-};
 
 void ParalysisEffect_Update(ParalysisEffect *node)
 {
@@ -559,7 +550,6 @@ struct bhkCharacterController
     float paralysisTime[2];     // 0x328
 };
 
-struct Actor;
 struct Target;
 
 Actor* MagicTarget_GetTargetAsActor(Target* target);

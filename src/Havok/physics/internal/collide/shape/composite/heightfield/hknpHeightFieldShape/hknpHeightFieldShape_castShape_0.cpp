@@ -13,6 +13,7 @@
 #include "havok_base.h"
 #include "shared/hkDiagonalizedMassProperties.h"
 #include "types/hkGeometry.h"
+#include "types/hkRefCountedProperties.h"
 
 class hknpBody;
 class hknpShapeKeyMask;
@@ -20,7 +21,6 @@ class hknpCollisionQueryDispatcherBase;
 class hknpTriangleShape;
 class hknpShapeTagCodec;
 class hknpCollisionFilter;
-class hkRefCountedProperties;
 class hknpCollisionResult;
 class hknpShapeSignals;
 class hknpShapeCollector;

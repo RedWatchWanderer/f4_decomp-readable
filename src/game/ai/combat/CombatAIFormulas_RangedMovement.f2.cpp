@@ -104,97 +104,9 @@ extern float fCombatActiveOptimalRangeMaxRangeOffset_uValue_str;
 
 float CombatAIFormulas_Interpolate_3(float value, float a, float b, float c);
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
-struct CombatRange {
-    float fMinRange;
-    float fMaxRange;
-};
 
-struct CombatInventory {
-    uint64_t pCombatController;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t PrimaryItemArray_pBuffer;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t SecondaryItemArray_pBuffer;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t pEquipSlotArray;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t ItemDataMap_Map_pTerminator;
-    uint64_t unk108;
-    uint64_t ItemDataMap_Map_pTable;
-    uint64_t DefaultEquipmentArray_pBuffer;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t DesiredEquipment_ItemArray_pBuffer;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t CurrentEquipment_ItemArray_pBuffer;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t EquippedItemArray_pBuffer;
-    uint64_t unk198;
-    uint64_t unk1A0;
-    uint64_t UpdateTimer;
-    float fMaxRange;
-    float fOptimalMinRange;
-    float fOptimalMaxRange;
-    float fActorExtents;
-    float fActorCollisionExtents;
-    uint32_t fEffectiveDistanceMin;
-    uint64_t unk1C8;
-    uint64_t unk1D0;
-    uint32_t fOptimalRangeMult;
-    float fDetectionRange;
-};
 
-struct CombatController {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t Map_pTerminator;
-    uint64_t unk20;
-    uint64_t Map_pTable;
-    uint64_t Lock;
-    uint64_t unk38;
-    uint64_t pCombatGroup;
-    uint64_t pCombatState;
-    CombatInventory* pCombatInventory;
-};
 
 inline float Unknown_Max(float a, float b)
 {

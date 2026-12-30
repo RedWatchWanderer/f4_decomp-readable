@@ -62,6 +62,8 @@
 #include "types/VATS.h"
 #include "types/hknpCollisionQuery.h"
 #include "types/IValidateGoalFunctor.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSCameraPathManager.h"
 
 // @f4 0x140fdffa0
 namespace ns_VATS_PredictCommandDamage {
@@ -401,7 +403,6 @@ public:
   T *operator->() const { return m_pObject; }
 };
 
-class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   void IncRefCount() { BSHandleRefObject::IncRefCount(); }
@@ -454,7 +455,6 @@ template <class T, class Allocator> class BSTArray : public Allocator, public BS
 public:
   T &operator[](unsigned i) { return static_cast<T *>(this->data)[i]; }
 };
-class VATSCameraContext;
 class VATS {
 public:
   enum VATS_MODE_ENUM { Inactive, Playback };
@@ -1453,7 +1453,6 @@ struct WouldKillAllCombatantsIdentifyNearestTargetFunctor {
         : pSpell(apSpell), spNearest(GetNullActor()), fNearestDistance(6250000.0f), bDualCast(abDualCast), bFound(false) {}
 };
 
-class CombatManager;
 extern CombatManager* BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern int CombatManager_ForEachCombatGroupTargetingActor_IdentifyNearestCombatantFunctor(CombatManager*, IdentifyNearestCombatantFunctor&, Actor*);
 extern int CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsAlreadyHaveTargetFunctor(CombatManager*, WouldKillAllCombatantsAlreadyHaveTargetFunctor&, Actor*);
@@ -1759,13 +1758,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (BGSCameraPathManager)
-class BGSCameraPathManager
-{
-public:
-    // src: PC_PDB_2019 0x1404a21f0
-    BGSCameraPath* GetCameraPathToPlay(TESObjectREFR* apSource, TESObjectREFR* apTarget, float& arfMaxTime);
-};
 
 // src: reasoned name (the camera path manager)
 extern BGSCameraPathManager* pCameraPathManager;

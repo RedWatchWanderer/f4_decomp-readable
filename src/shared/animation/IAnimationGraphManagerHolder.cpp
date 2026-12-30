@@ -3157,9 +3157,6 @@ NamedOptionalValue_8* AnimationSystemUtils_SetGraphVariableFunctor_float_ctor(Na
 namespace ns_AnimationSystemUtils_SetGraphVariableFunctor_NiPoint3_ctor {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* pData;
-};
 
 struct Result {
     BSFixedString str;

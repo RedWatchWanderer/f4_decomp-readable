@@ -10,6 +10,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "Actor.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1406639d0
 namespace ns_GamePlayFormulas_lambda_3917b636_operator_call {
@@ -462,10 +463,6 @@ extern float fActorSwimBreathTime_uValue_str;
 
 void BGSEntryPoint_HandleEntryPoint(void* unused, void* object, float* outValue);
 
-struct TESObjectREFR {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-};
 
 float GamePlayFormulas_SwimBreathTime(TESObjectREFR& form)
 {

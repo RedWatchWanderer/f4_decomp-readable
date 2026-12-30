@@ -39,8 +39,6 @@ public:
 };
 
 class hkDataObjectImpl : public hkDataRefCounted {};
-class hkDataWorld;
-struct hkStridedBasicArray;
 
 class hkDataArrayImpl : public hkDataRefCounted
 {

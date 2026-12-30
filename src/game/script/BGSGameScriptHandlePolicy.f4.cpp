@@ -3012,10 +3012,6 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<GameScript::FindUn
 // @f4 0x1412e6200
 namespace ns_TESObjectREFR_ForEachInventoryItem_GameScript_FindBaseObjVisitor {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -3074,10 +3070,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 // @f4 0x1412e6290
 namespace ns_TESObjectREFR_ForEachInventoryItem_GameScript_FindRefrObjVisitor {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

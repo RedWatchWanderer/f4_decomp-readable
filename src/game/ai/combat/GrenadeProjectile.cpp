@@ -24,6 +24,10 @@
 #include "types/TESObjectCELL.h"
 #include "types/LOADED_REF_DATA.h"
 #include "types/ExtraDataList.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpEvent.h"
+#include "types/hknpBinaryBodyEvent.h"
+#include "types/BGSDecalGroup.h"
 
 // @f4 0x140fb86c0
 namespace ns_GrenadeProjectile_lambda_3917b636_operator_call {
@@ -340,7 +344,6 @@ void GrenadeProjectile::OnKill()
 // @f4 0x140fb92b0
 #pragma push_macro("VSLOT")
 namespace ns_GrenadeProjectile_ReportCollision_hknpContactImpulseEvent {
-struct hknpBodyIdBaseDiscriminant;
 
 
 typedef hkUint32 hknpShapeKey;
@@ -390,17 +393,7 @@ public:
     static hknpStreamContactSolverTypes::JacModMfoldData* getJacModMfoldData(const hknpStreamContactSolverTypes::JacModHdr* hdr);
 };
 
-struct hknpEvent
-{
-    hkUint16 m_type;
-    hkUint16 m_sizeInBytes;
-    hkUint32 m_pad04;
-};
 
-struct hknpBinaryBodyEvent : public hknpEvent
-{
-    hknpBodyId m_bodyIds[2];   // 08
-};
 
 struct hknpContactSolverEvent : public hknpBinaryBodyEvent
 {
@@ -569,7 +562,6 @@ public:
     hkUint8 pad128[0x270 - 0x128];
 };
 
-class BGSDecalGroup;
 class GrenadeProjectile : public Projectile
 {
 public:

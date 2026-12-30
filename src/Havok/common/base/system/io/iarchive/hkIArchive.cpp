@@ -43,21 +43,7 @@ public:
     };
 };
 
-class hkStreamReader : public hkReferencedObject
-{
-};
 
-template <class T> class hkRefPtr
-{
-public:
-    hkRefPtr(T* e)
-    {
-        if (e)
-            e->addReference();
-        m_pntr = e;
-    }
-    T* m_pntr;
-};
 
 class hkIArchive : public hkReferencedObject
 {
@@ -314,9 +300,6 @@ typedef uint32_t hkUint32;
 
 
 
-class hkStreamReader : public hkReferencedObject
-{
-};
 
 class hkIArchive : public hkReferencedObject
 {

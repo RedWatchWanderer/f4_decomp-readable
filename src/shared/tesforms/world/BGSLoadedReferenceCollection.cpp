@@ -31,6 +31,9 @@
 #include "types/TESContainer.h"
 #include "types/LoadedReferenceMap.h"
 #include "types/ScrapHeap.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ContainerObject.h"
 
 // @f4 0x140379940
 namespace ns_BGSLoadedReferenceCollection_lambda_3763db3e_ctor {
@@ -154,7 +157,6 @@ extern "C" void LoadedReferenceMap_dtor(LoadedReferenceMap* self)
 
 // @f4 0x140379c30
 namespace ns_FindObjectIterator_ctor_ENUM_FORM_ID {
-class TESObjectREFR;
 extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(void* out, void* obj);
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -426,10 +428,6 @@ struct Membere0
 	char data[0x38];
 };
 
-struct LoadedReferenceMap
-{
-	char data[0x38];
-};
 
 struct Member150
 {
@@ -1158,9 +1156,7 @@ int BGSLoadedReferenceCollection_lambda_abbeec9d_operator_call(Context* context,
 namespace ns_CheckCanAccess {
 struct Record { void* f00; void* f08; void* f10; uint16_t f18; uint8_t type; };
 class TESFileArray;
-class TESObjectCELL;
 class TESBoundObject;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
 struct TESObjectREFR {
@@ -1657,18 +1653,7 @@ extern "C" bool BGSInventoryItem_CanBePickedUp(void*);
 extern "C" void BGSInventoryItem_ForEachStack_lambda_abbeec9d(void*, void*);
 
 class TESBoundObject;
-struct ContainerObject
-{
-    int i_count;
-    TESBoundObject* pObj;
-};
 
-struct TESContainer
-{
-    char pad00[0x08];
-    ContainerObject** pContainerObjectsA;
-    unsigned int uiNumContainerObjects;
-};
 
 struct Out
 {
@@ -2214,10 +2199,6 @@ struct Arg1
 	unsigned int u0;
 };
 
-struct BGSObjectInstance
-{
-	char data[0x10];
-};
 
 struct ObjectData
 {

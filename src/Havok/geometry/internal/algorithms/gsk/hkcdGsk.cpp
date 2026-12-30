@@ -13,7 +13,6 @@
 
 // @f4 0x14150e5d0
 namespace ns_hkcdGsk_linearCast {
-class hkcdVertex;
 // src: RTTI hkcdGsk_Vector4ShapeInterface
 extern void* hkcdGsk_Vector4ShapeInterface_vftable[];
 
@@ -299,11 +298,6 @@ public:
 
 extern Object hkContainerHeapAllocator_s_alloc;
 
-// A 16-byte array element.
-struct hkcdVertex
-{
-    float components[4];
-};
 
 // A heap array: its block, the number of elements in use, and the capacity
 // with the top bit set when the array does not own the block.

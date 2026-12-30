@@ -21,6 +21,7 @@
 #include "shared/RegistryKey.h"
 #include "TESObjectREFR.h"
 #include "BSReadWriteLock.h"
+#include "types/HUDExplosiveAmmoCounterData.h"
 
 // @f4 0x140a19b50
 namespace ns_HUDAmmoCountModel_lambda_3917b636_operator_call {
@@ -541,10 +542,6 @@ struct EquippedWeapon {
     TESForm* pObject;
 };
 
-struct HUDExplosiveAmmoCounterData {
-    int Type;
-    unsigned int Count;
-};
 
 struct InnerFunctor {
     HUDExplosiveAmmoCounterData* data;
@@ -809,11 +806,6 @@ public:
     LocalStack* m_pStackData;   // 0x08
 };
 
-struct HUDExplosiveAmmoCounterData
-{
-    uint32_t Type;
-    uint32_t Count;   // 0x04
-};
 
 // Captures of the lambda, all by reference.
 struct LocalCaptures

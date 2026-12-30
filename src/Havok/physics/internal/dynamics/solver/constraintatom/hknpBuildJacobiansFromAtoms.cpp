@@ -10,6 +10,8 @@
 #include "types/hkpConstraintAtom.h"
 #include "types/hkpLinFrictionConstraintAtom.h"
 #include "types/hkpJacobianSchema.h"
+#include "types/hkpLinSoftConstraintAtom.h"
+#include "types/hkpAngConstraintAtom.h"
 
 // @f4 0x1419d2900
 namespace ns_hkMath_quadAtan_hknpBuildJacobiansFromAtoms {
@@ -378,14 +380,6 @@ struct hkTransformf {
     __m128 entries[4];
 };
 
-struct hkpLinSoftConstraintAtom {
-    uint8_t unk00;
-    uint8_t unk01;
-    uint8_t m_axisIndex;
-    uint8_t unk03;
-    float m_tau;
-    float m_damping;
-};
 
 struct CallData {
     __m128 first;
@@ -598,12 +592,6 @@ struct BlendItem
     BlendVector third;
 };
 
-struct hkpAngConstraintAtom
-{
-    uint16_t m_type;
-    uint8_t m_firstConstrainedAxis;
-    uint8_t m_numConstrainedAxes;
-};
 
 void hk1dAngularBilateralConstraintBuildJacobian(BlendItem* item, void* context, void* output);
 
@@ -1072,7 +1060,6 @@ struct hkpConstraintQueryIn : hkpConstraintQueryStepInfo {
   hkPadSpu<const hkTransformf *> m_transformA, m_transformB;
   hkPadSpu<float> m_tau;
 };
-class hkpJacobianSchema;
 struct hkpConstraintQueryOut {
   hkPadSpu<hkpJacobianSchema *> m_jacobianSchemas;
 };

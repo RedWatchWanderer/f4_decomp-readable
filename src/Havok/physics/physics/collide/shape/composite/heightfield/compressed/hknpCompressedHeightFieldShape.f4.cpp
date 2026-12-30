@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
 #include "types/hknpCompositeShape.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x1414fe290
 namespace ns_hknpCompressedHeightFieldShape_ctor_hknpHeightFieldShape {
@@ -12,7 +13,6 @@ namespace hknpShapeType { enum Enum : int; }
 class hknpShapeSignals;
 struct hkcdGsk { struct Cache; };
 template<class T> class hkBlockStream { public: class Writer; };
-class hkRefCountedProperties;
 struct __declspec(align(16)) hknpShape : hkReferencedObject {
     enum ScaleMode { Surface, Vertices };
     unsigned short m_flags;

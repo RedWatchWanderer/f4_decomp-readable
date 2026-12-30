@@ -19,6 +19,7 @@
 #include "NiExtraData.h"
 #include "shared/BGSEquipIndex.h"
 #include "types/BSIAlignBoneModifierSingleton.h"
+#include "types/NiExtraDataContainer.h"
 class NiAVObject;
 class NiNode;
 class TBO_InstanceData;
@@ -86,7 +87,6 @@ namespace BSConnectPoint {
 }
 class NiNode;
 class NiTimeController;
-class NiExtraDataContainer;
 class NiObjectNET
 {
 public:

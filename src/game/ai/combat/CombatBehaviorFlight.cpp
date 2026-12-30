@@ -64,6 +64,7 @@
 #include "types/TESCombatStyle.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/ScrapHeap.h"
+#include "types/CombatBehaviorPerchAttack.h"
 
 // @f4 0x14114e930
 namespace ns_CombatBehaviorFlight_lambda_3763db3e_ctor {
@@ -507,7 +508,6 @@ void CombatBehaviorOrbit_SaveGame(void* apArg1, void* apArg2)
 
 // @f4 0x141150360
 namespace ns_CombatBehaviorOrbit_LoadGame {
-class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -541,10 +541,6 @@ public:
 	T* m_object;
 };
 
-struct AITimer
-{
-	void* m_data;  // 00
-};
 
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* a_source);
 void AITimer_LoadGame(AITimer* a_member, void* a_source);
@@ -1392,13 +1388,8 @@ void CombatBehaviorPerchAttack::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x141151f80
 namespace ns_CombatBehaviorPerchAttack_CheckTargetAngle {
-class CombatBehaviorPerchAttack;
 // CombatBehaviorPerchAttack_CheckTargetAngle: is the target within the allowed heading cone of the actor.
 
-struct NiPoint3
-{
-    float x, y, z;
-};
 
 struct Actor
 {
@@ -12001,15 +11992,6 @@ bool CombatBehaviorFallbackSelector_WeightedRandomChildSelector_Validate(void* a
 
 // @f4 0x14115bab0
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_FLY_STATE {
-// CombatBehaviorTreeConditionalNode_Validate_FLY_STATE: whether the given object's 32-bit value at +0x20 is 1 (this object is not used).
-// src: reasoned (name unknown)
-struct CombatBehaviorTreeNode {
-    uint64_t unk00;  // 00
-    uint64_t Name;  // 08
-    uint64_t pParent;  // 10
-    uint64_t pChildArray;  // 18
-    uint32_t uiChildCount;  // 20
-};
 
 struct Object {
     uint64_t unk00;  // 00
@@ -12025,11 +12007,6 @@ bool Object::CombatBehaviorTreeConditionalNode_Validate_FLY_STATE(const CombatBe
 
 // @f4 0x14115bac0
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorUnaryExpression_CombatBehaviorFunc2 {
-struct CombatBehaviorTreeNode
-{
-    uint8_t unk00[0x20];
-    uint32_t uiChildCount; // 0x20
-};
 
 struct Object
 {

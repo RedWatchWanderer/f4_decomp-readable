@@ -17,6 +17,7 @@
 #include <type_traits>
 #include "shared/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/BSFastNavmeshTriLocation.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -395,11 +396,6 @@ public:
 class CombatNavmeshSearch;
 class CombatPathingRequest;
 
-class BSFastNavmeshTriLocation
-{
-public:
-    std::aligned_storage<0x20, 8>::type TriLocation;
-};
 
 // src: PC_PDB_2019 CombatPathingGoalPolicy  (game/ai/combat/combatpathingpolicy.h)
 class CombatPathingGoalPolicy

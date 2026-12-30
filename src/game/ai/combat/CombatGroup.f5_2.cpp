@@ -20,6 +20,7 @@
 #include "shared/HandleManager.h"
 #include "shared/BGSEquipIndex.h"
 #include "types/BGSWorldLocation.h"
+#include "types/CombatBlackboard.h"
 
 // @f4 0x14102b7f0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -37,7 +38,6 @@ extern SettingT<GameSettingCollection> fCombatSearchUpdateTime;
 extern SettingT<GameSettingCollection> fCombatSearchAreaUpdateTime;
 extern SettingT<GameSettingCollection> fCombatSearchSightRadius;
 
-class CombatBlackboard;
 class CombatCluster;
 class CombatDialogueManager;
 class CombatGroupDetectionListener;

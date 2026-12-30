@@ -10,6 +10,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSSaveFormBuffer.h"
 #include "types/BGSSoundOutput.h"
+#include "types/TESPackage.h"
 
 // src: PC_PDB_2019 0x1402c4690 (function name, the parameter apParentScene and the locals spref,
 // spfurniture, sphead and spitem)
@@ -27,7 +28,6 @@ class TESTopicInfo;
 class TESFile;
 class TESFurniture;
 class TESObjectCELL;
-class TESPackage;
 class TESQuest;
 
 enum SCENE_ACTION_TYPE;

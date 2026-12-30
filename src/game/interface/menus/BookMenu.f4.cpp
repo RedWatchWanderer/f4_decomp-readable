@@ -28,6 +28,9 @@
 #include "types/NiNode.h"
 #include "types/BSGeometry.h"
 #include "types/NiCamera.h"
+#include "types/HUDModeType.h"
+#include "types/UIMessageQueue.h"
+#include "types/SimpleAnimationGraphManagerHolder.h"
 
 // @f4 0x141257720
 namespace ns_BookMenu_ctor {
@@ -134,7 +137,6 @@ public:
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // A mode of the HUD.  src: PC_PDB_2019 (class name)
-class HUDModeType;
 namespace HUDMode {
     // src: PC_PDB_2019 (bound name)
     const HUDModeType& QBookMode();
@@ -207,7 +209,6 @@ public:
     T* object;
 };
 class NiNode;
-class BSGeometry;
 
 class BookMenu;
 // The open book menu.  src: PC_PDB_2019 (BookMenu* pBookMenu)
@@ -441,7 +442,6 @@ public:
 };
 class TESObjectBOOK;
 class PipboyManager;
-class UIMessageQueue;
 template <class T> struct NiPointer;
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const unsigned *, NiPointer<TESObjectREFR> &);
 
@@ -1240,12 +1240,6 @@ protected:
 class SimpleAnimationGraphManagerLoadingTask;
 
 
-class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
-{
-protected:
-    BSAnimationGraphManager* spAnimationGraphManager;           // a BSTSmartPointer in the original
-    SimpleAnimationGraphManagerLoadingTask* spLoadingTask;      // a NiPointer in the original
-};
 
 
 

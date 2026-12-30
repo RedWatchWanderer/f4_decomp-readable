@@ -34,6 +34,7 @@
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSNavmeshEdgeLocation.h"
 #include "types/BSPathManager.h"
+#include "types/BSNavmeshTriangle.h"
 
 // @f4 0x142520750
 namespace ns_BSPathBuilder_BuildPath {
@@ -1843,7 +1844,6 @@ public:
   NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
 };
 extern const NiPoint3 NiPoint3_ZERO, NiPoint3_INFINITY_POINT3;
-class BSPathingCell;
 class BSPathingLocation {
 public:
   NiPoint3 Location;
@@ -1879,12 +1879,6 @@ public:
   T *data;
   size_t capacity;
   BSTArrayBase count;
-};
-struct BSNavmeshTriangle {
-  unsigned short Vertices[3], Triangles[3];
-  float fHeight;
-  unsigned TriangleFlags;
-  unsigned char ucTraversalFlags;
 };
 class BSNavmesh {
 public:

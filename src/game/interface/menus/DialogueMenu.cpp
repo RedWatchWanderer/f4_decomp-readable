@@ -21,11 +21,11 @@
 #include "types/UI.h"
 #include "types/PlayerControls.h"
 #include "types/BSInputEnableLayer.h"
+#include "types/BSInputEnableManager.h"
 
 // @f4 0x14126b180
 namespace ns_DialogueMenu_ctor {
 class BSScaleformManager;
-class BSInputEnableManager;
 class HUDModeType;
 class MenuCursor;
 class UIMessage;
@@ -114,7 +114,6 @@ public:
   char state[0x38];
   BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent();
 };
-class BSInputEnableLayer;
 struct BSInputEnableLayerPtr {
   BSInputEnableLayer *ptr;
   BSInputEnableLayerPtr() : ptr(0) {}

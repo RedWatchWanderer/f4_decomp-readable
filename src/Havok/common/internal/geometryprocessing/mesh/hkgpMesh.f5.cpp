@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 #include "types/hkgpConvexHull.h"
+#include "types/hkGeometryProcessing.h"
 
 // @f4 0x14194ba40
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -414,7 +415,6 @@ namespace hkAlgorithm
 	}
 }
 
-class hkgpConvexHull;
 
 class hkgpMesh : public hkgpAbstractMesh<hkgpMeshBase::Edge, hkgpMeshBase::Vertex, hkgpMeshBase::Triangle, hkContainerHeapAllocator>
 {
@@ -2938,11 +2938,6 @@ void hkgpMesh::simplifyQEM(int numTriangleToRemove, float maxCost) {
 // @f4 0x141956da0
 namespace ns_hkgpMesh_applyLaplacianSmoothing {
 
-class hkGeometryProcessing
-{
-public:
-    static hkVector4f __cdecl computeMedian(const hkVector4f& a, const hkVector4f& b, const hkVector4f& c);
-};
 
 namespace hkgpTopology {
 __forceinline unsigned nextIndex(unsigned i) { return (9 >> (i << 1)) & 3; }

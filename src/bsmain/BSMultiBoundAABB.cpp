@@ -17,6 +17,7 @@
 #include "types/NiStream.h"
 #include "types/NiPlane.h"
 #include "types/BSMultiBoundShape.h"
+#include "types/NiFrustumPlanes.h"
 
 // @f4 0x141cab970
 namespace ns_BSMultiBoundAABB_CreateClone {
@@ -162,10 +163,6 @@ bool BSMultiBoundAABB_RegisterStreamables()
 namespace ns_BSMultiBoundAABB_SaveBinary {
 struct BSMultiBoundAABB;
 
-struct NiPoint3A
-{
-	char data[0x10];
-};
 
 struct Member30_Object
 {
@@ -389,12 +386,6 @@ namespace ns_BSMultiBoundAABB_WithinFrustum {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 
 
-class NiFrustumPlanes
-{
-public:
-    NiPlane m_akCullingPlanes[6];
-    unsigned int m_uiActivePlanes;
-};
 
 
 

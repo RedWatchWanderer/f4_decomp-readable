@@ -22,6 +22,7 @@
 #include "shared/NiTMallocInterface.h"
 #include "types/NiObjectGroup.h"
 #include "types/NiSearchPath.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141bb92f0
 namespace ns_NiStream_InsertObject {
@@ -1440,11 +1441,6 @@ public:
         : NiTStringTemplateMap<NiTPointerMap<const char*, V>, V>(uiHashSize, bCopy) {}
 };
 
-class NiRTTI
-{
-public:
-    const char* m_pcName;
-};
 
 class NiObject
 {

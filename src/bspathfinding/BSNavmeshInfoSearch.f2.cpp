@@ -11,10 +11,10 @@
 #include "types/BSPathingDoor.h"
 #include "types/BSNavmesh.h"
 #include "types/BSCompressedNavmeshBounds.h"
+#include "types/BSPathingSpace.h"
 
 // @f4 0x1424fc480
 namespace ns_BSNavmeshInfoSearch_Pathfind {
-class BSPathingSpace;
 struct PathingCellHandle;
 namespace BSPathing { enum DOOR_LOCK_DISPOSITION : int; }
 struct BSTSmartPointerIntrusiveRefCount;

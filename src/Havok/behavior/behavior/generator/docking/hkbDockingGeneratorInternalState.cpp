@@ -9,18 +9,13 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "fields/hkbDockingGenerator.h"
+#include "types/hkbDockingGeneratorInternalState.h"
 
 // @f4 0x141fcb430
 namespace ns_hkbDockingGenerator_createInternalState {
 // src: PC_PDB_2019 0x141fcb430 hkbDockingGeneratorInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-class hkbDockingGeneratorInternalState {
-public:
-  virtual ~hkbDockingGeneratorInternalState();
-  unsigned int m_memSizeAndRefCount;
-  hkbDockingGeneratorInternalState() : m_memSizeAndRefCount(0xffff0001) {}
-};
 hkbDockingGeneratorInternalState* hkbDockingGenerator_createInternalState()
 {
   char* tls = (char*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

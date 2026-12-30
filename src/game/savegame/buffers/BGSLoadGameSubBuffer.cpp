@@ -25,6 +25,7 @@
 #include "TESForm.h"
 #include "fields/TESForm.h"
 #include "types/ExtraDataList.h"
+#include "types/BGSLoadGameSubBuffer.h"
 
 // @f4 0x140d071c0
 namespace ns_BGSLoadGameSubBuffer_lambda_3917b636_operator_call {
@@ -83,7 +84,6 @@ void* BGSLoadGameSubBuffer_ctor(void* self)
 
 // @f4 0x140d07290
 namespace ns_BGSLoadGameSubBuffer_LoadAnimation {
-class BGSLoadGameSubBuffer;
 extern "C" void BGSLoadGameBuffer_ctor(void* self);
 extern "C" void BGSLoadFormData_ctor(void* self);
 extern "C" void BGSLoadGameSubBuffer_CreateLoadFormData(void* self, void* buf, void* arg);
@@ -98,10 +98,6 @@ struct BGSLoadFormBuffer {
     uint8_t unk08[0x48];
 };
 
-struct TESForm {
-    uint8_t unk00[0x14];
-    uint32_t iFormID;
-};
 
 extern "C" void BGSLoadGameSubBuffer_LoadAnimation(BGSLoadGameSubBuffer* self, TESForm* arg)
 {

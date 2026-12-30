@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
+#include "shared/BSPathingLockData.h"
 
 // @f4 0x14076b340
 struct Point {
@@ -32,7 +33,6 @@ struct DoorResults {
     void* visited; unsigned visitedCapacity, visitedFlags, visitedCount;
     DoorStep* doors; unsigned capacity, flags, count; void* lastLocation[3]; bool partial;
 };
-class BSPathingLockData;
 struct TeleportDoorSearch {
     char traversal[0x158]; void* origin[3]; BSPathingLocation destination;
     unsigned char useTarget; void* target[2]; unsigned flags; float cost;

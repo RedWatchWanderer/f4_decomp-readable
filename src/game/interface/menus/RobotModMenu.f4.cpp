@@ -1803,16 +1803,6 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QBuildRobot();
 
 
 
-// A list of extra data.  src: PC_PDB_2019 BaseExtraList
-class BaseExtraList {
-public:
-    // src: f4decomp_symbols.json (BaseExtraList::GetExtraData)
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
 // The extra data of a reference, with its lock.  src: PC_PDB_2019 ExtraDataList
 class ExtraDataList : public BSIntrusiveRefCounted {
@@ -2563,12 +2553,6 @@ public:
     virtual void SetActorValue(const ActorValueInfo& akInfo, float afValue);   // src: PC_PDB_2019 0x14042e840
 };
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    void SetOverrideName(const char* apName);   // src: PC_PDB_2019 0x140089440
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 class BGSInventoryList;
@@ -5670,10 +5654,6 @@ uint32_t MagicItemVisitor::RobotModMenu_lambda_8dff298f_operator_call(MagicItem*
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_8feaaf77 {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

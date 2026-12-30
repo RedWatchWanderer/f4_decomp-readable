@@ -16,6 +16,7 @@
 #include "types/CombatState.h"
 #include "types/CombatInventory.h"
 #include "types/BGSLoadedReferenceCollection.h"
+#include "TESForm.h"
 
 // @f4 0x1410cc7f0
 namespace ns_CombatBehaviorContextAcquireObject_Enter {
@@ -68,15 +69,6 @@ public:
     T* m_pObject;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t SourceFiles_pArray;
-    uint64_t unk010;
-    uint64_t unk018;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

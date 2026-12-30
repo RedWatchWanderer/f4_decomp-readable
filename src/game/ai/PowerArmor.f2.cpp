@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <math.h>
+#include "ActorValueOwner.h"
 
 // @f4 0x1409cbf70
 extern void* TESObjectREFR_pPlayerRefr;   // the object this applies to
@@ -22,11 +23,6 @@ void PowerArmor_HandleActionPointsModified(void* object, float forward, float ch
 
 class ActorValueInfo;
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo& arInfo) const;
-};
 
 class ActorValue {
 public:

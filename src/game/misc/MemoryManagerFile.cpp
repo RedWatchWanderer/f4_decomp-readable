@@ -7,6 +7,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "shared/BSSystemFile.h"
 
 // @f4 0x140d551c0
 void BSSystemFile_ctor_char(char*, char*, uint32_t, uint32_t, uint8_t, uint64_t, uint8_t);
@@ -23,10 +24,6 @@ char* MemoryManagerFile_ctor(char* self, char* apFileName)
 
 // @f4 0x140d55210
 namespace ns_MemoryManagerFile_dtor {
-struct BSSystemFile
-{
-	char data[0x8];
-};
 
 struct MemoryManagerFile
 {
@@ -153,10 +150,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct BSSystemFile
-{
-	char data[0x8];
-};
 
 struct MemoryManagerFile
 {

@@ -5,13 +5,10 @@
 #include <new>
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
+#include "shared/BGSLocalizedString.h"
 
 // @f4 0x14055a6c0
 namespace ns_TESWordOfPower_ctor {
-struct BGSLocalizedString
-{
-	char data[0x8];
-};
 
 struct Member30
 {
@@ -49,10 +46,6 @@ TESWordOfPower* TESWordOfPower_ctor(TESWordOfPower* apThis)
 
 // @f4 0x14055a720
 namespace ns_TESWordOfPower_dtor {
-struct BGSLocalizedString
-{
-	char data[0x8];
-};
 
 struct Member30
 {

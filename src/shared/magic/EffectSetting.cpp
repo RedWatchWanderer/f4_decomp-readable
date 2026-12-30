@@ -24,6 +24,7 @@
 #include "types/BGSReferenceEffect.h"
 #include "types/BGSPerk.h"
 #include "types/TESConditionItem.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x14006e5e0
 namespace ns_EffectSetting_ctor {
@@ -577,7 +578,6 @@ union FormLink
 
 bool EffectArchetypes_IsFlagSet(uint32_t archetype, uint32_t attribute);
 ActorValueInfo* EffectArchetypes_GetFixedActorValue(uint32_t archetype);
-struct TESCondition;
 void TESCondition_InitItem(TESCondition*, TESForm* owner);
 void TESForm_SetInitialized(TESForm* form, bool linked);
 
@@ -602,7 +602,6 @@ struct SoundList {
     }
 };
 
-struct TESCondition { void* head; };
 
 class EffectSetting : public TESForm {
 public:
@@ -1358,10 +1357,6 @@ void* EffectSetting::GetImpactData(bool useAlt, unsigned int c)
 
 // @f4 0x14006fd30
 namespace ns_EffectSetting_GetAssociatedKeyword {
-struct TESForm {
-    char pad[0x1a];
-    unsigned char cFormType;
-};
 
 struct EffectSetting {
     char pad[0x78];
@@ -1383,15 +1378,6 @@ namespace ns_EffectSetting_HasKeyword {
 struct PluginFileList;
 struct KeywordQueryContext;
 
-struct BGSKeyword
-{
-    void** dispatch;
-    PluginFileList* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 struct EffectSetting
 {
@@ -1582,7 +1568,6 @@ void* EffectSetting::GetExplosion(bool useAlt)
 
 // @f4 0x14006ff00
 namespace ns_EffectSetting_GetEffectShader {
-class TESEffectShader;
 struct BGSReferenceEffect {
     char pad[0x28];
     TESEffectShader* tData_pEffectShader;

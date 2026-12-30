@@ -158,7 +158,6 @@ extern "C" Out* Date_GetFullDateYear(uint16_t* self, Out* out)
 }   // namespace ns_Date_GetFullDateYear
 
 // @f4 0x1401ce440
-namespace ns_Date_GetDay {
 struct Date;
 
 struct Date
@@ -174,7 +173,6 @@ unsigned __int64 Date::GetDay()
 	unsigned __int64 r0 = Date_CalculateFullDate(sDate);
 	return r0 >> 0x20;
 }
-}   // namespace ns_Date_GetDay
 
 // @f4 0x1401ce460
 namespace ns_Date_GetMonth {

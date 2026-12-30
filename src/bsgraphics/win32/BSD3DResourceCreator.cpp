@@ -1023,7 +1023,6 @@ struct BSD3DResourceCreator;
 struct Object2;
 struct Texture;
 
-class BSEventFlag;
 struct BSD3DResourceCreator
 {
     uint8_t pad0[0x38100];
@@ -6069,9 +6068,6 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct BSEventFlag {
-    void* hEvent;
-};
 
 extern "C" BSEventFlag* BSEventFlag_scalar_deleting_dtor(BSEventFlag* self, uint32_t flags)
 {

@@ -14,6 +14,7 @@
 #include "shared/RefObject.h"
 #include "shared/HandleRefObject.h"
 #include "fields/TESHitEvent.h"
+#include "BSFixedString.h"
 
 // @f4 0x140446e00
 namespace ns_BSTEventSource_TESExitFurnitureEvent_ctor {
@@ -9255,10 +9256,6 @@ void TESFurnitureEvent_dtor(TESFurnitureEvent* p) {
 
 // @f4 0x14044eca0
 namespace ns_TESHitEvent_dtor {
-struct BSFixedString
-{
-    void* pData;
-};
 
 void HitData_dtor(void* self);
 void BSFixedString_dtor(BSFixedString* name);

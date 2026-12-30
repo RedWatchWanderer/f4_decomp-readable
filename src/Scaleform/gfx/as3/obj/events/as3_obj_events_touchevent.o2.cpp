@@ -1485,10 +1485,6 @@ void Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_AS3Constructor(ErrorEvent*
 
 // @f4 0x14221cb90
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor {
-struct ASStringNode {
-    char pad[0x18];
-    int RefCount;
-};
 
 struct Error {
     void* pad0;
@@ -10702,20 +10698,11 @@ RCntPtr** target(RCntPtr** self, RCntPtr** other) {
 
 // @f4 0x142225150
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_SetCode_AS3_Obj_Events_All {
-struct RefCounted;
 
-struct ASStringNode;
 
 ASStringNode* Scaleform_GFx_ASStringManager_CreateStringNode_wchar_t(void* context, void* arg, long long sentinel);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 
-struct ASStringNode
-{
-    void* unk000;
-    void* unk008;
-    void* unk010;
-    int RefCount;
-};
 
 struct StringManager
 {
@@ -16770,13 +16757,6 @@ void TextEvent::textGet(ASString& result) {
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TextEvent_textGet {
 struct LocalRefCounted;
 
-struct ASStringNode
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    int32_t RefCount;
-};
 
 struct TextEvent
 {

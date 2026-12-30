@@ -67,6 +67,8 @@
 #include "types/CombatDialogueManager.h"
 #include "types/CombatGroup.h"
 #include "types/EffectItem.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESActorBaseData.h"
 
 // @f4 0x140dfd310
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -453,7 +455,6 @@ bool Actor::EquipAmmo(BGSEquipIndex aEquipIndex) {
 
 // @f4 0x140dfe180
 namespace ns_Actor_AreCombatTargetsInCombatantFaction {
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -3156,7 +3157,6 @@ class ExtraDataList;
 class PlayerCharacter;
 class ProcessLists;
 class TESActorBase;
-class TESActorBaseData;
 class TESFaction;
 class TESForm;
 class TESNPC;
@@ -4108,7 +4108,6 @@ BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* table);
 EntryList* AIProcess_GetEquippedItemArray(void* table);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_edd8ca52(EntryList* list, EntryVisitor* visitor);
 
-class AIProcess;
 struct Actor {
     uint64_t unk000;
     uint64_t SourceFiles;

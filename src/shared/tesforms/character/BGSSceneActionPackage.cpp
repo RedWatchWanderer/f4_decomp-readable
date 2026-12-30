@@ -22,6 +22,7 @@
 #include "shared/OwnerStandIn.h"
 #include "Actor.h"
 #include "types/TESPackage.h"
+#include "types/BGSScene.h"
 
 // @f4 0x14059b9a0
 namespace ns_BGSSceneActionPackage_lambda_3917b636_operator_call {
@@ -297,7 +298,6 @@ uint64_t BGSSceneActionPackage_EndAction(uint64_t self)
 // @f4 0x14059c0e0
 namespace ns_BGSSceneActionPackage_CleanUpActionActor {
 struct BGSSceneActionPackage;
-struct BGSScene;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -320,11 +320,6 @@ struct BGSSceneActionPackage
 };
 
 class TESQuest;
-struct BGSScene
-{
-    uint8_t pad0[0xa8];
-    TESQuest* pParentQuest; // +0xa8
-};
 
 struct Object3
 {

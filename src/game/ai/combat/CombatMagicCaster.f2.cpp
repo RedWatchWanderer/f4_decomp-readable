@@ -15,6 +15,7 @@
 #include "shared/BGSEquipIndex.h"
 #include "types/BGSAttackData.h"
 #include "types/CombatInventory.h"
+#include "types/EffectItem.h"
 
 // @f4 0x141055760
 namespace ns_CombatMagicCasterWard_CheckStopCast {
@@ -707,10 +708,6 @@ public:
     return ActorSource(spCachedTarget, ActorHandle(hTarget));
   }
   bool IsFleeing() const throw();
-};
-class EffectItem {
-public:
-  float GetMagnitude() const throw();
 };
 class MagicItem;
 class CombatInventoryItemMagic {

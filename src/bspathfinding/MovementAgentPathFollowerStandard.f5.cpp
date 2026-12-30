@@ -47,6 +47,10 @@
 #include "types/BSPathingNode.h"
 #include "types/IMovementSelectIdle.h"
 #include "types/MovementCorrection.h"
+#include "types/PathFollowerStatePlayIdle.h"
+#include "types/PathFollowerStateTurnToAngle.h"
+#include "types/PathFollowerStateShortcut.h"
+#include "types/BSPathingFaceTarget.h"
 
 // @f4 0x1425051d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -56,7 +60,6 @@ namespace ns_MovementAgentPathFollowerStandard_SetNewPath {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
 class PathIdleData;
-class NiNode;
 
 // src: PC_PDB_2019 BSIntrusiveRefCounted
 struct BSIntrusiveRefCounted
@@ -339,21 +342,7 @@ class IMovementPathManagerAgent
                             const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& aspSolution) = 0;
 };
 
-struct PathFollowerStatePlayIdle
-{
-    void* vtable;
-    unsigned __int64 spIdleData_pPtr;
-    unsigned __int64 unk10;
-};
 
-struct PathFollowerStateTurnToAngle
-{
-    void* vtable;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-};
 
 struct PathFollowerStateFollowPathToParameter
 {
@@ -377,14 +366,6 @@ struct PathFollowerStateKeepLastDirection
     unsigned __int64 pCheckEndReachedFunctor;
 };
 
-struct PathFollowerStateShortcut
-{
-    void* vtable;
-    unsigned __int64 hCastResult_ullData;
-    unsigned __int64 spCastShape_m_pntr;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-};
 
 
 
@@ -1409,10 +1390,6 @@ static inline const MovementStateMethods *stateMethods(IMovementState *state) {
     return *reinterpret_cast<const MovementStateMethods *const *>(state);
 }
 extern float IMovementState_DenormalizeSpeed(const IMovementState *, float);
-class BSPathingFaceTarget {
-  public:
-    bool HasFaceTarget() const;
-};
 struct SphereArena;
 extern void BSTObjectArena_dtor_ObstacleMovingSphere(SphereArena *);
 struct SphereArena : BSTObjectArenaScrapAllocBase {

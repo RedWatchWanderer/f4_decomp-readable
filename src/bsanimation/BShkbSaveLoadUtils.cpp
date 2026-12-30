@@ -2253,9 +2253,6 @@ Tuple* BSTTuple_BSFixedString_BShkbUtils_SavedPoseMatchingGenData_ctor_BShkbSave
 namespace ns_BSTTuple_BSFixedString_BShkbUtils_SavedPoseMatchingGenData_ctor_BShkbSaveLoadUtils_2 {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* pData;
-};
 
 struct Struct {
     BSFixedString name;
@@ -3111,14 +3108,9 @@ QueryResult IAnimationClipLoaderSingleton_CheckLoadingClip(void* arContext, void
 
 // @f4 0x141733c10
 namespace ns_BSTHashMapBase_GetAt_SavedManualSelectorGeneratorData {
-struct BSFixedString;
 struct Object2;
 struct Object3;
 
-struct BSFixedString
-{
-    void* pData; // +0x0
-};
 
 struct Object2
 {
@@ -4345,7 +4337,6 @@ void hkbStateMachine::publicBeginTransition(const hkbContext& context, Prospecti
 }   // namespace ns_hkbStateMachine_publicBeginTransition
 
 // @f4 0x141734970
-namespace ns_hkbClipGenerator_resetInternalStateAfterLoad {
 struct hkbClipGenerator;
 struct hkaDefaultAnimationControl;
 
@@ -4386,7 +4377,6 @@ void hkbClipGenerator::resetInternalStateAfterLoad()
         m_atEnd = btemp;
     }
 }
-}   // namespace ns_hkbClipGenerator_resetInternalStateAfterLoad
 
 // @f4 0x142ae13b0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BShkbSaveLoadUtils {

@@ -75,6 +75,7 @@
 #include "types/BSGeometry.h"
 #include "types/BSLeafAnimNode.h"
 #include "types/NiNode.h"
+#include "types/NiExtraDataContainer.h"
 
 // @f4 0x141d23a20
 namespace ns_BSGraphics_Utility_CalculateBoneMatrices {
@@ -995,7 +996,6 @@ class BSDynamicTriShape;
 class BSGeometry;
 class BSTriShape;
 class NiAVObject;
-class NiGeometry;
 class NiLight;
 class NiNode;
 class NiObject;
@@ -1284,8 +1284,6 @@ class BSGeometry;
 class BSTriShape;
 class NiStream;
 class NiTimeController;
-class NiExtraDataContainer;
-class NiCullingProcess;
 class NiUpdateData;
 
 
@@ -1854,11 +1852,6 @@ bool LoadSSFMetadata(const char* apSSFName, Json::Value& arOutJSONRoot)
 
 // @f4 0x141d2a7f0
 namespace ns_BSGraphics_Utility_ApplySkinningToGeometry_NiPoint3 {
-class ScrapHeap {
-public:
-  void *Allocate(uint64_t aSize, uint64_t aAlignment);
-  void Deallocate(void *apMem);
-};
 class MemoryManager {
 public:
   static void UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
@@ -2034,7 +2027,6 @@ uint64_t BSGraphics_Utility_GetCustomizationRemapExtraData(uint64_t apSrcTriShap
 
 // @f4 0x141d2b4e0
 namespace ns_BSGraphics_Utility_GetCustomizationRemapNewBonesExtraData {
-class BSTriShape;
 struct NiExtraData
 {
     void* unk00; // +0x00
@@ -2983,13 +2975,6 @@ extern unsigned char BSGraphics_gRenderer[];
 void BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(void*, void*, bool);
 void BSGraphics_Renderer_GetDynamicTriShapeStaticDataAccess(void*, void*, bool);
 
-struct BSTriShape
-{
-    uint8_t pad0[0x148];
-    void* pRendererData;
-    uint8_t pad150[0x8];
-    uint8_t ucType;
-};
 
 void BSGraphics_Utility_GetTriShapeDataAccess(BSTriShape* owner, bool flag)
 {
@@ -4917,55 +4902,6 @@ int BSGraphicsUtility_lambda_18debf14_operator_call(uint64_t handle, Context& co
 
 // @f4 0x141d2e590
 namespace ns_BSGraphicsUtility_lambda_18debf14_helper_func_cdecl {
-struct BSGeometry
-{
-    virtual void unknown000();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual BSGeometry* IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void UpdateControllers();
-    virtual void PerformOp();
-    virtual void AttachProperty();
-    virtual void SetMaterialNeedsUpdate();
-    virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetAppCulled(int value);
-};
 
 int BSGraphicsUtility_lambda_18debf14_helper_func_cdecl(BSGeometry* object)
 {
@@ -5135,9 +5071,6 @@ struct BoneData {
   unsigned int references;
   unsigned int count;
   BoneRecord *bones;
-};
-struct NiPoint3A {
-  float x, y, z, alignment;
 };
 struct SkinWriteContext {
   const NiPoint3A **scales;
@@ -6637,11 +6570,6 @@ void Instance::SetPreviousBoneMatrixCache(void* v) { pvPrevBoneMatrices = v; }
 
 // @f4 0x141d30700
 namespace ns_NiPick_Record_SetTexture {
-// An 8-byte value made of two 32-bit halves, copied in one piece.
-struct NiPoint2 {
-    uint32_t x;
-    uint32_t y;
-};
 
 struct Record {
     uint32_t unk00;

@@ -27,6 +27,8 @@
 #include "TESForm.h"
 #include "types/TESObjectCELL.h"
 #include "types/QueuedPromoteLargeReferencesTask.h"
+#include "types/BGSLargeRefData.h"
+#include "NiPoint3.h"
 
 // @f4 0x140374430
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -487,7 +489,6 @@ void BGSLargeRefData::BGSLargeRefData_ClearAllOverlapData() {
 
 // @f4 0x140374de0
 namespace ns_BGSLargeRefData_AddOverlapDataForRef {
-class BGSLargeRefData;
 extern __declspec(thread) int32_t etMemContextS;
 
 // Remembers the thread's allocation context while another one is active.
@@ -538,13 +539,6 @@ struct CellArray
     }
 };
 
-// Placement data embedded in a reference; its home cell follows from it.
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 uint32_t TESWorldSpace_GetKeyForWorldCoord(NiPoint3* position);
 
@@ -2326,13 +2320,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
-class QueuedPromoteLargeReferencesTask
-{
-public:
-    virtual ~QueuedPromoteLargeReferencesTask();
-    uint8_t unk08[0x28];
-    long iRefCount;  // 30
-};
 
 struct ResourceEntry;
 void BSTScatterTableKernel_NoOpFunctor_QueuedPromoteLargeReferencesTask(ResourceEntry* entry, QueuedPromoteLargeReferencesTask** value);

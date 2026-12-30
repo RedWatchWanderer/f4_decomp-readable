@@ -31,6 +31,8 @@
 #include "types/BSNavmeshInfo.h"
 #include "BSTArray_inst.h"
 #include "types/ScrapHeap.h"
+#include "types/PathingCell.h"
+#include "types/BSPathingCell.h"
 
 // @f4 0x14074da80
 namespace ns_NavMeshInfoMap_dtor {
@@ -3354,8 +3356,6 @@ uint64_t* BSNavmeshInfo_QCell(Word50Holder* object)
 
 // @f4 0x1407540c0
 namespace ns_NavMeshInfo_QCell {
-class PathingCell;
-class BSPathingCell;
 struct NavMeshInfo {
     uint64_t unk00;
     uint64_t unk08;

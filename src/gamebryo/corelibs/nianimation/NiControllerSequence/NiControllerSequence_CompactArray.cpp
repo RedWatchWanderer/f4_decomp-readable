@@ -5,6 +5,7 @@
 #include "NiPointer.h"
 #include "types/NiInterpolator.h"
 #include "types/NiInterpController.h"
+#include "types/NiBlendInterpolator.h"
 
 void* NiMalloc(size_t stSizeInBytes);
 void NiFree(void* pvMem);
@@ -74,10 +75,6 @@ public:
     unsigned int m_uiUsed;
 };
 
-class NiBlendInterpolator : public NiInterpolator {
-public:
-    static const unsigned char INVALID_INDEX;
-};
 
 // Q14: NiBlendInterpolator::INVALID_INDEX has no name in the symbol map
 extern const unsigned char NiBlendInterpolator_INVALID_INDEX;

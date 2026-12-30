@@ -2412,10 +2412,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_GetErrorMsg(Messa
 
 // @f4 0x14270ca30
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_GetErrorMsg {
-struct BSFixedString
-{
-    const char* pData;
-};
 
 struct NameSource;
 

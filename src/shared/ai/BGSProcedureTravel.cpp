@@ -34,6 +34,8 @@
 #include "types/IVisitProcedures.h"
 #include "types/CustomActorPackageData.h"
 #include "types/IPackageDataAIWorldLocationHandle.h"
+#include "AIProcess.h"
+#include "ActorPackage.h"
 
 // @f4 0x140702040
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1357,9 +1359,6 @@ void Owner::BGSProcedureTravelExecState_InitLoadGame(Arg* arg)
 
 // @f4 0x140704780
 namespace ns_BGSProcedureTravelExecState_UpdateActorSpeed {
-class Actor;
-class TESObjectREFR;
-class AIProcess;
 
 // The distance measure the visitor captures: slot 4 gives an actor's distance.
 class IAIWorldLocation {
@@ -1378,13 +1377,6 @@ struct BGSProcedureTravelExecState {
     void UpdateActorSpeed(Actor*** item, float radius);
 };
 
-// The process's current package data, as read here.
-struct ActorPackage {
-    char unk00[0x24];   // 00
-    uint32_t iModifiedPackageFlag;     // 24
-    char unk28[0x03];   // 28
-    uint8_t ucPreferredSpeed;      // 2B
-};
 
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;  // the player's reference
 extern float fCommandRunDistance_uValue_str;           // the fixed update distance setting value
@@ -2540,7 +2532,6 @@ void BGSVisitProceduresInitActorLocation_SetRandomizeLocationAtPerimeter(UnkObje
 }
 
 // @f4 0x1407056f0
-namespace ns_PathingRequestFly_SetUseHeightOffset {
 struct PathingRequestFly {
     char m_pad[0x15c];
     unsigned char bUseHeightOffset;
@@ -2548,7 +2539,6 @@ struct PathingRequestFly {
 };
 
 void PathingRequestFly::SetUseHeightOffset(bool v) { bUseHeightOffset = v; }
-}   // namespace ns_PathingRequestFly_SetUseHeightOffset
 
 // @f4 0x142a5fe50
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureTravel {

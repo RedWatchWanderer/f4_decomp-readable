@@ -51,6 +51,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/BSAudioManager.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "types/ShaderReferenceEffect.h"
 
 // @f4 0x1403ed0f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -948,7 +949,6 @@ void TESObjectREFR::InitLeveledItems()
 namespace ns_TESObjectREFR_Set3DSimple {
 class TBO_InstanceData;
 class TESEffectShader;
-class ShaderReferenceEffect;
 class TESBoundObject;
 class TESObjectREFR;
 
@@ -1998,7 +1998,6 @@ struct Entry {
   Entry *next;
 };
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(SoundHandle &, TESObjectREFR *&);
-class BSAudioManager { public: float GetListenerDistanceSq(const NiPoint3 &) const; };
 class BSAudio : public BSAudioManager {};
 extern BSAudio &BSAudioManager_QInstance();
 extern void StopLoopingSoundOnRefr(TESObjectREFR &, unsigned short);

@@ -10,6 +10,7 @@
 #include "shared/Local.h"
 #include "shared/RefCounted.h"
 #include "shared/Resource.h"
+#include "shared/ASStringNode.h"
 
 // @f4 0x142247e70
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_ctor {
@@ -3486,13 +3487,6 @@ TraitsSub::~TraitsSub() {
 
 // @f4 0x14224acb0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_FrameLabel_dtor {
-struct ASStringNode
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    int RefCount;
-};
 
 struct FrameLabel
 {
@@ -7363,7 +7357,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_FrameLabel_scalar_deleting_dto
 // @f4 0x14224d350
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_FrameLabel_scalar_deleting_dtor {
 struct Owner;
-struct RefCounted;
 
 struct ASStringNode
 {
@@ -17664,11 +17657,6 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_display_FrameLabel_Set_ASString {
 // addr: 0x1422551d0
 // src: reasoned name (symbol map: ?ReleaseNode@ASStringNode@GFx@Scaleform@@QEAAXXZ)
 
-struct ASStringNode
-{
-    char pad00[0x18];
-    uint32_t RefCount;
-};
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 

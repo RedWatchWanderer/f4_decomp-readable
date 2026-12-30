@@ -12,6 +12,7 @@
 #include "types/BGSMessage.h"
 #include "types/BGSFeaturedItemMessage.h"
 #include "types/BGSKeywordForm.h"
+#include "types/DestructibleObjectData.h"
 
 // @f4 0x1403444d0
 namespace ns_TESObjectMISC_dtor {
@@ -41,7 +42,6 @@ class TESValueForm {
 public:
   virtual ~TESValueForm();
 };
-class DestructibleObjectData;
 class BGSPickupPutdownSounds;
 extern void BGSPickupPutdownSounds_dtor(BGSPickupPutdownSounds *self);
 class __declspec(novtable) BGSPickupPutdownSounds {

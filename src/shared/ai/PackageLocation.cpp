@@ -440,7 +440,6 @@ int PackageLocation::GetLocObjectType() { return eLocType == 5 ? eObjType : 0; }
 
 // @f4 0x140726830
 namespace ns_PackageLocation_GetLocLinkedRefKeyword {
-class BGSKeyword;
 struct PackageLocation {
     char m_pad_0x0[0x8];
     unsigned char eLocType;
@@ -1754,7 +1753,6 @@ TESObjectREFR* PackageLocation::GetRunningPackageLocReference(Actor* apActor)
 
 // @f4 0x140728300
 namespace ns_PackageLocation_IsRefAtLocationTrigger {
-class TESObjectREFR;
 struct TESForm {
     uint8_t unk00[0x1a];
     uint8_t formType;
@@ -2294,7 +2292,6 @@ PackageLocation* PackageLocation_GetAsPackageLocation(PackageLocation* self)
 }   // namespace ns_PackageLocation_GetAsPackageLocation
 
 // @f4 0x140728e80
-namespace ns_AIWorldLocationContext_QPackageData {
 struct AIWorldLocationContext {
     uint64_t rUser;
     void* rPackageData;
@@ -2304,7 +2301,6 @@ struct AIWorldLocationContext {
 void* AIWorldLocationContext::QPackageData() {
     return rPackageData;
 }
-}   // namespace ns_AIWorldLocationContext_QPackageData
 
 // @f4 0x142a631e0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageLocation {

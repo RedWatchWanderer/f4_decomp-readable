@@ -22,6 +22,11 @@
 #include "fields/BGSInventoryItem.h"
 #include "types/ScrapHeap.h"
 #include "types/ExtraDataList.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESWeightForm.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSEquipSlot.h"
 
 // @f4 0x1401a5530
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -470,19 +475,12 @@ bool InventoryStackState::HaveEquivalentStackData(
 
 // @f4 0x1401a5980
 namespace ns_BGSInventoryItem_Stack_HasKeyword {
-class BGSKeyword;
-class TBO_InstanceData;
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
     virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const = 0;
 };
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {};
-class ExtraDataList {
-public:
-    bool HasKeyWordOnAlias(const BGSKeyword*) const;
-    TBO_InstanceData* GetInstanceData() const;
-};
 class BGSInventoryItem {
 public:
     class Stack {
@@ -1103,7 +1101,6 @@ uint32_t BGSInventoryItem::SumStackCounts() const
 // @f4 0x1401a61f0
 namespace ns_BGSInventoryItem_GetInstanceData {
 class TESBoundObject;
-class TBO_InstanceData;
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class Policy>
@@ -1191,18 +1188,8 @@ int BGSInventoryItem::GetInstanceDataStack(const TBO_InstanceData* a_target)
 
 // @f4 0x1401a62a0
 namespace ns_BGSInventoryItem_GetTotalWeight {
-class TESForm;
-class TBO_InstanceData;
 
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
-class TESWeightForm {
-public:
-    static float GetFormWeight(const TESForm* apForm, const TBO_InstanceData* apInstanceData);
-};
 
 class TESBoundObject;
 
@@ -1355,7 +1342,6 @@ bool BGSInventoryItem::IsQuestObject(unsigned int stackIndex) const
 
 // @f4 0x1401a63e0
 namespace ns_BGSInventoryItem_CanBePickedUp {
-class TBO_InstanceData;
 
 class ExtraDataList
 {
@@ -1720,7 +1706,6 @@ struct ExtraDataList {
     volatile long refCount;
 };
 
-class TESForm;
 struct BGSLoadFormBuffer {
     char pad[0x38];
     void* pForm;
@@ -1837,9 +1822,7 @@ void BGSInventoryItem::LoadGame(BGSLoadFormBuffer* loadBuffer) {
 namespace ns_BGSInventoryItem_InitLoadGame {
 // src: PC_PDB_2019 0x1401a6990
 
-class BGSLoadFormBuffer;
 class TESBoundObject;
-class TBO_InstanceData;
 class TESObjectREFR;
 
 struct Record;
@@ -2883,13 +2866,8 @@ done:
 
 // @f4 0x1401a7600
 namespace ns_BGSInventoryItem_GetStealValue {
-class TESForm;
 class TESBoundObject;
 
-class ExtraDataList {
-public:
-    TESForm* GetOwner() const;
-};
 
 namespace BGSInventoryItemUtils {
     int GetInventoryValue(TESBoundObject* apObject, ExtraDataList const& arExtra);
@@ -3202,7 +3180,6 @@ namespace ns_BGSInventoryItem_RemoveFromStack {
 // src: PC_PDB_2019 0x1401a7af0
 
 class TESBoundObject;
-class ExtraDataList;
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -4783,8 +4760,6 @@ uint32_t Find_BSTEventSink_BGSInventoryItemEvent_Event(BSTEventSinkBGSInventoryI
 
 // @f4 0x1401a9320
 namespace ns_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_2f6af06e {
-class ScrapHeap;
-class BGSEquipSlot;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class BSScrapArrayAllocator {
@@ -4931,10 +4906,6 @@ struct BaseExtraList
     char pad0[1];
 };
 
-struct BSReadWriteLock
-{
-    char pad0[8];
-};
 
 // The extra data list of one stack, with its own read/write lock.  // src: PDB 1.10.155
 struct ExtraDataList

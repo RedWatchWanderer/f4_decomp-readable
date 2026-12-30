@@ -15,6 +15,7 @@
 #include "types/BSSoundInfo.h"
 #include "types/BSMultisound.h"
 #include "types/BSAudioManagerThread.h"
+#include "types/SoundMessageList.h"
 
 // @f4 0x141acdbd0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -30,7 +31,6 @@ class SoundMessageStack : public AudioAllocation {
 public:
   ~SoundMessageStack();
 };
-class SoundMessageList : public AudioAllocation {};
 struct SoundInfoPool : AudioAllocation {};
 extern void SoundMessageList_dtor(SoundMessageList *);
 extern void FreeSoundInfoStack_dtor(SoundInfoPool *);

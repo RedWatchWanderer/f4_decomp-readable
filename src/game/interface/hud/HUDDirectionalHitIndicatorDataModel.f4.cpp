@@ -15,6 +15,7 @@
 #include "shared/ArrayEqualFunctor.h"
 #include "types/BSFixedStringCS.h"
 #include "types/HUDDirectionalHitIndicatorData.h"
+#include "types/DirectionalHitIndicatorResultEvent.h"
 
 // @f4 0x140a26e60
 namespace ns_HUDDirectionalHitIndicatorDataModel_dtor {
@@ -89,7 +90,6 @@ public:
 
 struct HUDModeEvent;
 class TESHitEvent;
-class DirectionalHitIndicatorResultEvent;
 
 extern BSTGlobalEvent::EventSource<HUDModeEvent>* BSTSingletonSDMBase_pinstanceS_HUDModeEvent;   // BSTGlobalEvent::EventSource<HUDModeEvent>::pinstanceS
 

@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/BSLimbIKModifierCastInfo.h"
 
 // @f4 0x141f6a8d0
 namespace ns_hkMath_quadAsin_BSLimbIKModifier {
@@ -501,7 +502,6 @@ struct hkBool
 
 
 // src: PDB 1.10.155
-struct BSLimbIKModifierCastInfo;
 
 // src: PDB 1.10.155
 struct BSILimbIKModifierSingleton

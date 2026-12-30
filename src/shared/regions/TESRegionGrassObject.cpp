@@ -9,6 +9,8 @@
 #include "BSSpinLock.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/Form.h"
+#include "types/TESRegionGrassObject.h"
+#include "types/TESLandTexture.h"
 
 // @f4 0x140290d70
 namespace ns_TESRegionGrassObject_ctor {
@@ -260,12 +262,7 @@ unsigned int TESRegionGrassObject_GetID(const TESRegionGrassObject*)
 
 // @f4 0x140291500
 namespace ns_TESRegionGrassObject_GetObjectA {
-class TESForm;
 class TESGrass;
-struct TESRegionGrassObject {
-    uint64_t unk00;
-    TESGrass* pObject;
-};
 
 void* TESRegionGrassObject_GetObjectA(const TESRegionGrassObject* self) {
     return self->pObject;
@@ -274,12 +271,6 @@ void* TESRegionGrassObject_GetObjectA(const TESRegionGrassObject* self) {
 
 // @f4 0x140291510
 namespace ns_TESRegionGrassObject_GetParentTexture {
-class TESLandTexture;
-struct TESRegionGrassObject {
-    uint64_t unk00;
-    uint64_t pObject;
-    TESLandTexture* pParent;
-};
 
 TESLandTexture* TESRegionGrassObject_GetParentTexture(const TESRegionGrassObject* self) {
     return self->pParent;
@@ -288,12 +279,6 @@ TESLandTexture* TESRegionGrassObject_GetParentTexture(const TESRegionGrassObject
 
 // @f4 0x140291520
 namespace ns_TESRegionGrassObject_SetParentTexture {
-class TESLandTexture;
-struct TESRegionGrassObject {
-    uint64_t unk00;
-    uint64_t pObject;
-    void* pParent;
-};
 
 void TESRegionGrassObject_SetParentTexture(TESRegionGrassObject* self, TESLandTexture* value) {
     self->pParent = value;

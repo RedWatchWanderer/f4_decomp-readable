@@ -15,10 +15,10 @@
 #include "types/BoneData.h"
 #include "NiAVObject.h"
 #include "types/BSTreeNode.h"
+#include "types/BSCullingProcess.h"
 
 // @f4 0x140695b50
 namespace ns_BSTreeManager_Update {
-class BSCullingProcess;
 // The updater: two enable flags, a pending task, the scale and the time the last update took.
 struct BSTreeManager {
     bool unk00;               // 00

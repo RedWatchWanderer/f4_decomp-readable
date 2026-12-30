@@ -91,13 +91,10 @@ void NiAVObject::bhkNPCollisionObject_ResetSim(void* unused)
 }   // namespace ns_bhkNPCollisionObject_ResetSim
 
 // @f4 0x141d817b0
-namespace ns_bhkNPCollisionObject_RemoveProperty {
 struct Owner {
     uint8_t pad[1];
 };
 
-class NiAVObject;
-class bhkPhysicsSystem;
 struct bhkNPCollisionObject {
     void* unused0;
     void* unused1;
@@ -130,7 +127,6 @@ bool bhkNPCollisionObject::RemoveProperty(uint16_t flags)
     }
     return false;
 }
-}   // namespace ns_bhkNPCollisionObject_RemoveProperty
 
 // @f4 0x141d81840
 namespace ns_bhkNPCollisionObject_ReleaseSystemInstance {

@@ -5932,7 +5932,6 @@ void IMovementState::GetLookingHeight()
 }   // namespace ns_IMovementState_GetLookingHeight
 
 // @f4 0x14054f090
-namespace ns_NiRTTI_GetName {
 // Stand-in for the pointed-to type until include/ defines it.
 struct NiRTTI {
     uint64_t m_pcName;
@@ -5941,7 +5940,6 @@ struct NiRTTI {
 
 // Reads the value through argument 1.
 uint64_t NiRTTI::GetName() { return m_pcName; }
-}   // namespace ns_NiRTTI_GetName
 
 // @f4 0x14054f0a0
 namespace ns_NiTexture_GetName {
@@ -7858,7 +7856,6 @@ unsigned int TESQuest::QWantDormant()
 }   // namespace ns_TESQuest_QWantDormant
 
 // @f4 0x140550330
-namespace ns_ShadowSceneNode_QWireframe {
 struct ShadowSceneNode
 {
     unsigned __int64 unk00;
@@ -7938,7 +7935,6 @@ unsigned char ShadowSceneNode::QWireframe() const
 {
     return bWireframe;
 }
-}   // namespace ns_ShadowSceneNode_QWireframe
 
 // @f4 0x140550340
 namespace ns_Main_QuitGame {

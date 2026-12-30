@@ -15,6 +15,7 @@
 #include "NiAVObject.h"
 #include "types/NiPSysVolumeEmitter.h"
 #include "types/NiRTTI.h"
+#include "types/NiPSysBoxEmitter.h"
 
 // @f4 0x141c6ca80
 namespace ns_NiPSysBoxEmitter_CopyMembers {
@@ -283,7 +284,6 @@ NiPSysBoxEmitter* NiPSysBoxEmitter_ctor(NiPSysBoxEmitter* apThis)
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_NiPSysBoxEmitter_ComputeVolumeInitialPositionAndVelocity {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
@@ -293,12 +293,6 @@ float Float0To1();
 }
 
 
-class NiPSysBoxEmitter : public NiPSysVolumeEmitter {
-protected:
-  virtual void ComputeVolumeInitialPositionAndVelocity(NiTransform &kEmitterToPSys, NiPoint3 &kPosition,
-                                                       NiPoint3 &kVelocity);
-  float m_fEmitterWidth, m_fEmitterHeight, m_fEmitterDepth;
-};
 
 // src: PC_PDB_2019 0x141c6ce70
 void NiPSysBoxEmitter::ComputeVolumeInitialPositionAndVelocity(NiTransform &kEmitterToPSys, NiPoint3 &kPosition,
@@ -343,7 +337,6 @@ void NiPSysBoxEmitter::ComputeVolumeInitialPositionAndVelocity(NiTransform &kEmi
              velocity.z * kEmitterToPSys.m_Rotate.m_pEntry[2].v.z;
   kVelocity = result;
 }
-}   // namespace ns_NiPSysBoxEmitter_ComputeVolumeInitialPositionAndVelocity
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

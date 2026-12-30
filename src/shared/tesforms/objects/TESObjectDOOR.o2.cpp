@@ -1,9 +1,10 @@
 // Functions of shared/tesforms/objects/TESObjectDOOR in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <type_traits>
+#include "TESForm.h"
+#include "types/DoorLock.h"
 
 // @f4 0x14033dd80
-class TESForm;
 class TESActorBase;
 class TESWorldSpace;
 class TESObjectCELL;
@@ -123,10 +124,6 @@ public:
     TESActorBase* GetActorBase() const;
 };
 
-class DoorLock {
-public:
-    bool CanActorIgnoreDoorLock(Actor* apActor, bool abactivate, bool abmovement) const;
-};
 
 struct WorldSpaceOwnerData {
     uint64_t unk0;

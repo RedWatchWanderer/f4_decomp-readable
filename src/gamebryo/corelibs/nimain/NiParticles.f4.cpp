@@ -15,6 +15,7 @@
 #include "types/BSFadeNode.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiCollisionObject.h"
+#include "types/NiNode.h"
 
 // @f4 0x141bb6900
 namespace ns_NiParticles_CreateClone {
@@ -47,7 +48,6 @@ inline void* operator new(size_t auiSize)
 }
 
 
-class NiNode;
 class NiRTTI;
 class BSGeometry;
 class NiSwitchNode;

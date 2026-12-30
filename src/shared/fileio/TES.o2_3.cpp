@@ -316,7 +316,6 @@ void TES::GetLoadedAreaRect(tagRECT& aOutRect, float afOffsetInside)
 
 // @f4 0x1400f74c0
 namespace ns_TES_LineIntersectsLoadedCells {
-struct NiPoint3 { float x; float y; };
 struct tagRECT { int a; int b; int c; int d; };
 struct Flag { char pad[0x58]; void* active; };
     struct TES { char pad0[0x48]; int cellX; int cellY; char pad1[0x88]; void* extra;

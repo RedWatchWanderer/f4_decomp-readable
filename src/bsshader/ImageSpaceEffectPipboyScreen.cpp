@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "types/ImageSpaceEffectPipboyScreen.h"
+#include "types/ImageSpaceShaderParam.h"
+#include "types/ImageSpaceEffectParam.h"
 
 // @f4 0x142895e70
 namespace ns_ImageSpaceEffectPipboyScreen_ctor {
@@ -165,14 +167,8 @@ class ImageSpaceTexture;
 void ImageSpaceTexture_SetFilterMode(ImageSpaceTexture* texture, int aiMode);
 int ImageSpaceTexture_GetRenderTarget(ImageSpaceTexture* texture);
 
-// src: PC_PDB_2019 (class name)
-class ImageSpaceShaderParam {
-public:
-    void SetPixelConstant(int aiIndex, float afX, float afY, float afZ, float afW);
-};
 
 // src: PC_PDB_2019 (class name)
-class ImageSpaceEffectParam;
 
 // A render target's description in the render-target manager (32 bytes).  Reasoned layout.
 struct RenderTargetProperties {

@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NiObject.h"
 
 // @f4 0x14289a650
 namespace ns_BSFogProperty_CreateClone {
@@ -19,7 +20,6 @@ inline void* Allocate(size_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-struct NiObject { char b[0x88]; };
 NiObject* BSFogProperty_ctor(NiObject* self);
 
 struct BSFogProperty {

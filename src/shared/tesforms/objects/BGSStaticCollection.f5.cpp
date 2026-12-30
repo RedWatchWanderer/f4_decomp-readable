@@ -14,6 +14,7 @@
 #include "types/BGSModelMaterialSwap.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x1402fdd10
 namespace ns_BGSStaticCollection_CreateClone {
@@ -722,7 +723,6 @@ struct NiTransform {
     float m_fScale;
 };
 
-class NiTimeController;
 class NiAVObject : public NiRefObject {
 public:
     __forceinline void SetCollisionObject(NiCollisionObject* apObject)

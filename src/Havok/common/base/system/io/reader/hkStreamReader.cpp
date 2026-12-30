@@ -1,18 +1,9 @@
 // Functions of Havok/common/base/system/io/reader/hkStreamReader in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkStreamReader.h"
 
 // @f4 0x1416dcf50
-class hkStreamReader
-{
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void isOk();
-    virtual int read(void* buffer, int count);
-};
 
 int hkStreamReader_skip(hkStreamReader* stream, int total)
 {

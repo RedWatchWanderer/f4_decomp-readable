@@ -8,6 +8,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hknpBodyIdPair.h"
 #include "types/hkRefCountedProperties.h"
+#include "types/hknpCollisionQueryDispatcherBase.h"
 
 // @f4 0x1417a0130
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -118,7 +119,6 @@ class hknpShapeTagCodec : public hkReferencedObject {
     virtual void overrideInitialFilterData(hknpCollisionQueryType::Enum, const hknpBody *, const hknpShape *,
                                            hknpQueryFilterData *) const;
 };
-class hknpCollisionQueryDispatcherBase;
 struct hknpCollisionQueryContext {
     const hknpCollisionQueryDispatcherBase *m_dispatcher;
     const hknpShapeTagCodec *m_shapeTagCodec;

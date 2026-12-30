@@ -203,15 +203,6 @@ void MenuCursor::MenuCursor_ForceCursorPos()
 namespace ns_MenuCursor_ForceCenterCursor {
 extern "C" void MenuCursor_SetCursorPos(void* self, int32_t x, int32_t y);
 
-struct MenuCursor {
-    uint8_t unk00[0x2c];
-    int32_t iMinCursorX;
-    int32_t iMinCursorY;
-    int32_t iMaxCursorX;
-    int32_t iMaxCursorY;
-    uint8_t unk3c[0x18];
-    uint8_t bForceOSCursorPos;
-};
 
 extern "C" void MenuCursor_ForceCenterCursor(MenuCursor* self)
 {
@@ -477,13 +468,6 @@ extern "C" void* BSGFxEventBuffer_GetMouseEvent(void* a, int b, int c, int d, in
 extern "C" void* InterfaceStrings_QTopMenu();
 extern "C" void BSUIScaleformData_SendUIScaleformEvent(void* a, void* b);
 
-struct MenuCursor {
-    uint8_t unk00[0x24];
-    int iCursorPosX;
-    int iCursorPosY;
-    uint8_t unk2c[0x24];
-    int uiRegisteredCursors;
-};
 
 extern "C" void MenuCursor_RegisterCursor(MenuCursor* self)
 {
@@ -528,15 +512,7 @@ void MenuCursor::MenuCursor_UnregisterCursor()
 }   // namespace ns_MenuCursor_UnregisterCursor
 
 // @f4 0x1421140b0
-namespace ns_MenuCursor_RestoreDefaultGamepadCursorSpeed {
-struct MenuCursor;
 
-struct MenuCursor
-{
-	char pad00[0x4c];
-	float fGamepadCursorSpeed;
-    void RestoreDefaultGamepadCursorSpeed();
-};
 
 extern float fDefaultGamepadCursorSpeed_G_uValue_str;
 
@@ -545,7 +521,6 @@ void MenuCursor::RestoreDefaultGamepadCursorSpeed()
 	float v0 = fDefaultGamepadCursorSpeed_G_uValue_str;
 	fGamepadCursorSpeed = v0;
 }
-}   // namespace ns_MenuCursor_RestoreDefaultGamepadCursorSpeed
 
 // @f4 0x1421140d0
 namespace ns_MenuCursor_SetCursorPos {

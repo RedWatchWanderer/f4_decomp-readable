@@ -12,6 +12,8 @@
 #include "types/BGSModelMaterialSwap.h"
 #include "types/BGSListForm.h"
 #include "types/BGSFootstepSet.h"
+#include "types/TESObject.h"
+#include "types/TESRace.h"
 
 // @f4 0x14032df20
 namespace ns_TESObjectARMA_dtor {
@@ -27,13 +29,7 @@ public:
 class TESFile;
 
 
-// src: PC_PDB_2019 TESObject
-class TESObject : public TESForm {
-public:
-    virtual ~TESObject();
-};
 
-class TESRace;
 
 // src: PC_PDB_2019 TESRaceForm
 class TESRaceForm : public BaseFormComponent {

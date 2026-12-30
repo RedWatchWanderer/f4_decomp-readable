@@ -10,6 +10,9 @@
 #include "NiRefObject.h"
 #include "shared/NiQuaternion.h"
 #include "types/NiBSplineTransformInterpolator.h"
+#include "types/NiQuatTransform.h"
+#include "types/NiBSplineData.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c393a0
 // src: FNV derived clone member-copy reference; target eleven dword fields with unresolved semantic types.
@@ -282,13 +285,6 @@ struct NiBSplineTransformInterpolator;
 
 void NiBSplineInterpolator_ctor(NiBSplineTransformInterpolator* interpolator, void* data, void* basisData); // base class constructor
 
-// src: modding community (NiQuatTransform)
-struct NiQuatTransform
-{
-    float translate[3];
-    float rotate[4];
-    float m_fScale;
-};
 
 // src: RTTI
 struct NiBSplineTransformInterpolator
@@ -341,7 +337,6 @@ struct NiQuatTransform {
     }
 };
 
-class NiBSplineData;
 struct NiBSplineTransformInterpolator {
     char unk00[0x20];
     NiBSplineData* m_spData;              // 20
@@ -380,7 +375,6 @@ struct NiQuaternion {
     }
 };
 
-class NiBSplineData;
 struct NiBSplineTransformInterpolator {
     char unk00[0x20];
     NiBSplineData* m_spData;              // 20
@@ -436,7 +430,6 @@ public:
     float m_fScale;
 };
 
-class NiBSplineData : public NiRefObject {};
 
 class NiBSplineInterpolator
 {
@@ -496,20 +489,12 @@ unsigned int NiBSplineTransformInterpolator_GetChannelCount(const NiBSplineCompT
 }
 
 // @f4 0x141c39b50
-namespace ns_NiBSplineTransformInterpolator_GetDimension {
 // The number of components a channel's values have: 3 (translation), 4 (rotation), 1 (scale), 0 for any other channel.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (NiBSplineTransformInterpolator)
-class NiBSplineTransformInterpolator
-{
-public:
-    virtual ~NiBSplineTransformInterpolator();
-    uint32_t GetDimension(uint16_t channel) const;
-};
 
 uint32_t NiBSplineTransformInterpolator::GetDimension(uint16_t channel) const
 {
@@ -525,7 +510,6 @@ uint32_t NiBSplineTransformInterpolator::GetDimension(uint16_t channel) const
         return 0;
     }
 }
-}   // namespace ns_NiBSplineTransformInterpolator_GetDimension
 
 // @f4 0x141c39b80
 // The degree of a B-spline transform interpolator's curve on a channel: cubic (3) for translation, rotation and
@@ -656,7 +640,6 @@ void* NiBSplineTransformInterpolator_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x141c39d10
 namespace ns_NiBSplineTransformInterpolator_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiBSplineTransformInterpolator_ms_RTTI;
 
 class NiBSplineTransformInterpolator {

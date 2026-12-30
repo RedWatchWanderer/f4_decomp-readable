@@ -25,11 +25,6 @@ __forceinline hkMemoryAllocator &hkContainerHeapAllocator::get(const void *)
 }
 
 
-enum hkResultEnum
-{
-    HK_SUCCESS,
-    HK_FAILURE
-};
 
 struct hkResult
 {

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbContext.h"
 
 // @f4 0x1416ff770
 extern float real_3f800000;
@@ -51,10 +52,6 @@ public:
   __forceinline const hkQsTransformf &worldFromModel() const { return m_generatorOutput->getWorldFromModel(); }
 };
 
-class hkbContext {
-public:
-  class hkbPhysicsInterface *getPhysicsInterface() const;
-};
 
 class hkbPhysicsInterface {
 public:

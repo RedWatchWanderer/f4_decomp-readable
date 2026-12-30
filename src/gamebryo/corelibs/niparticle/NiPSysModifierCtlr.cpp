@@ -16,6 +16,8 @@
 #include "types/NiInterpController.h"
 #include "types/NiInterpolator.h"
 #include "types/NiRTTI.h"
+#include "BSFixedString.h"
+#include "types/NiSingleInterpController.h"
 
 // @f4 0x141c647e0
 namespace ns_NiPSysModifierCtlr_CopyMembers {
@@ -87,10 +89,6 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 
 void NiStream_ReadLinkID(NiStream* stream);
 void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
-struct BSFixedString
-{
-	const char* pData;
-};
 
 struct NiPSysModifierCtlr
 {
@@ -506,10 +504,6 @@ void NiPSysModifierCtlr::PostLinkObject(NiStream& kStream)
 namespace ns_NiPSysModifierCtlr_ctor_BSFixedString {
 struct NiPSysModifierCtlr;
 
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct NiPSysModifierCtlr
 {
@@ -619,10 +613,6 @@ struct NiTimeController : NiObject
 };
 
 
-struct NiSingleInterpController : NiInterpController
-{
-    NiInterpolator* m_spInterpolator;         // 0x48
-};
 
 struct NiPSysModifier : NiObject
 {

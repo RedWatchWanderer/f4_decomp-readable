@@ -18,6 +18,9 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatObjectSharedSaveLoadManager.h"
+#include "shared/CombatBehaviorStack.h"
 
 // @f4 0x1410d9b30
 namespace ns_CombatBehaviorTreeActionEquipmentSelector_Initialize {
@@ -812,12 +815,9 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorEquipContext>::Enter(Comb
 
 // @f4 0x1410df830
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorEquipContext_LoadGame {
-class CombatBehaviorTreeNode;
 
 
 
-class CombatObjectSaveLoadManager;
-class CombatObjectSharedSaveLoadManager;
 
 class CombatRefBase {
 public:
@@ -867,14 +867,6 @@ public:
     void LoadGame(BGSLoadFormBuffer* apBuffer);
 };
 
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-
-    void CheckBuffer(uint32_t auiNewSize);
-};
 
 class CombatBehaviorThread {
 public:

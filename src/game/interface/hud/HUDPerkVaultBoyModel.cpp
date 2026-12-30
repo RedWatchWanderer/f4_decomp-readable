@@ -22,6 +22,8 @@
 #include "BSFixedString.h"
 #include "shared/QueueEntry.h"
 #include "BSTEventSource.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/HUDPerkVaultBoyData.h"
 
 // @f4 0x140a7ac80
 namespace ns_HUDPerkVaultBoyModel_ctor {
@@ -258,14 +260,6 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-class BGSSoundDescriptorForm;
-struct HUDPerkVaultBoyData {
-    void* SwfName;
-    BGSSoundDescriptorForm* pSoundForm;
-    uint8_t VATSCritAppliedAnim;
-    uint8_t VATSCritFilledAnim;
-    uint8_t DialogueSpeechChallengeAnim;
-};
 
 struct HUDPerkVaultBoyModel {
     uint8_t unk00[8];
@@ -3058,13 +3052,6 @@ struct Cls {
     uint32_t unk30;
 };
 
-struct HUDPerkVaultBoyData {
-    uint8_t unk00[8];
-    uint64_t pSoundForm;
-    uint8_t VATSCritAppliedAnim;
-    uint8_t VATSCritFilledAnim;
-    uint8_t DialogueSpeechChallengeAnim;
-};
 
 extern "C" uint32_t BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Add(Cls* self, const HUDPerkVaultBoyData* src)
 {

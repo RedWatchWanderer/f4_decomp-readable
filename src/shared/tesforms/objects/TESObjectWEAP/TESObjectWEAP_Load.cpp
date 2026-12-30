@@ -14,6 +14,9 @@
 #include "types/BGSEquipType.h"
 #include "types/BGSBlockBashData.h"
 #include "types/BGSInstanceNamingRulesForm.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSZoomData.h"
+#include "types/BGSPickupPutdownSounds.h"
 
 struct FORM {
   unsigned int form;
@@ -73,8 +76,6 @@ const float kDefaultColorRemappingIndex = 0.0f;
 class ActorValueInfo;
 class BGSMaterialType;
 class BGSProjectile;
-class BGSSoundDescriptorForm;
-class BGSZoomData;
 class DestructibleObjectData;
 class EnchantmentItem;
 class SpellItem;
@@ -144,11 +145,6 @@ class BGSMessageIcon : public BaseFormComponent {
 public:
   TESIcon Icon;
   static void LoadMessageIcon(BGSMessageIcon *apIcon, TESFile *apFile);
-};
-class BGSPickupPutdownSounds : public BaseFormComponent {
-public:
-  BGSSoundDescriptorForm *pPickupSound;
-  BGSSoundDescriptorForm *pPutdownSound;
 };
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:

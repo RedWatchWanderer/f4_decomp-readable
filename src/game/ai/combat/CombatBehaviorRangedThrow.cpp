@@ -35,6 +35,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorTreeCreateContextNodeBase.h"
 #include "types/CombatBehaviorThread.h"
+#include "AITimeStamp.h"
 
 // @f4 0x1408996f0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -243,10 +244,6 @@ struct BGSEquipIndex
 	char data[0x4];
 };
 
-struct AITimeStamp
-{
-	char data[0x8];
-};
 
 struct CombatBehaviorContextThrow
 {
@@ -2582,11 +2579,6 @@ void CreateContextNode_Throw_SyncThreadSlot() { CombatBehaviorController_pCurren
 
 // @f4 0x14089c4f0
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextThrow {
-// src: reasoned name. A record whose 32-bit field at +0x20 holds its state.
-struct CombatBehaviorTreeNode {
-    char unk00[0x20];
-    uint32_t uiChildCount;  // 20
-};
 
 // src: reasoned name (one instance of a filter functor template). Whether the record's state is 1; the functor
 // itself is unused.

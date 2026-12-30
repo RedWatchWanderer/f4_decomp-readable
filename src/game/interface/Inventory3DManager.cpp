@@ -66,6 +66,8 @@
 #include "types/BSLightingShaderProperty.h"
 #include "types/BSLines.h"
 #include "types/NiRTTI.h"
+#include "types/BSInputDeviceManager.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x141289b70
 namespace ns_Inventory3DManager_lambda_3917b636_operator_call {
@@ -119,9 +121,7 @@ bool Inventory3DManager_lambda_4b841932_operator_call(void* context, Entry** ite
 // @f4 0x141289c70
 namespace ns_BaseLoadedInventoryModel_ctor_TESForm {
 struct BaseLoadedInventoryModel;
-struct TESForm;
 struct Object3;
-struct NiAVObject;
 
 class TESBoundObject;
 struct BaseLoadedInventoryModel
@@ -137,22 +137,12 @@ struct BaseLoadedInventoryModel
     int VerticalBoundOffset; // +0x38
 };
 
-struct TESForm
-{
-    uint8_t pad0[0x1a];
-    unsigned char cFormType; // +0x1a
-};
 
 struct Object3
 {
     NiAVObject* m0; // +0x0
 };
 
-struct NiAVObject
-{
-    uint8_t pad0[0x8];
-    int m_uiRefCount; // +0x8
-};
 
 
 extern void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
@@ -191,7 +181,6 @@ namespace ns_BaseLoadedInventoryModel_dtor {
 struct BaseLoadedInventoryModel;
 class TESBoundObject;
 class NiAVObject;
-struct TESForm;
 
 struct BaseLoadedInventoryModel
 {
@@ -218,11 +207,6 @@ public:
 	volatile long u8;
 };
 
-struct TESForm
-{
-	char pad00[0x1a];
-	unsigned char cFormType;
-};
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 unsigned char TESForm_IsCreated(TESForm*);
@@ -607,7 +591,6 @@ struct Stack
 };
 
 struct TESForm;
-struct NiAVObject;
 
 struct LoadedInventoryModel
 {
@@ -1125,7 +1108,6 @@ public:
 };
 
 // One item the inventory's 3D view has loaded.
-class TESForm;
 class TESBoundObject;
 class LoadedInventoryModel
 {
@@ -1282,7 +1264,6 @@ public:
 };
 
 // One item the inventory's 3D view has loaded.
-class TESForm;
 class TESBoundObject;
 class LoadedInventoryModel
 {
@@ -1837,7 +1818,6 @@ void SetByteAt139To0(uint8_t* fields) {
 // @f4 0x14128b840
 namespace ns_Inventory3DManager_ShouldHandleEvent {
 class BSFixedString;
-class BSInputDeviceManager;
 
 // src: modding community (InputEvent: slot 2 gives the control name; the device at +0x10)
 class InputEvent {
@@ -1852,7 +1832,6 @@ public:
 };
 
 // src: RTTI (.?AVInventory3DManager@@); fields from this function
-class TESObjectREFR;
 struct Inventory3DManager {
     uint8_t unk00[0xb0];
     TESObjectREFR* pTempRef;     // B0 (the shown item)
@@ -2166,7 +2145,6 @@ public:
     float scale;
 };
 
-class NiNode;
 
 class NiTimeController;
 class NiAVObject
@@ -4065,10 +4043,6 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-struct LoadedInventoryModel
-{
-    char pad[0xa0];
-};
 
 struct NiAVObject
 {

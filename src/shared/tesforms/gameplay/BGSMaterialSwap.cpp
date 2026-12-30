@@ -1367,10 +1367,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedStri
 
 // @f4 0x1402d7ac0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableKernel {
-struct BSFixedString
-{
-    const char* pData;
-};
 
 struct Entry
 {

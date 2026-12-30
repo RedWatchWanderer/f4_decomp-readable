@@ -227,7 +227,6 @@ public:
 };
 
 class hkbAuxiliaryNodeInfo : public hkReferencedObject {};
-class hkbBehaviorGraphData : public hkReferencedObject {};
 class hkbBehaviorGraphInternalState : public hkReferencedObject {};
 class hkaSkeleton : public hkReferencedObject {};
 
@@ -559,10 +558,6 @@ struct BehaviorTempAllocator {
 extern const hkClass hkbBehaviorReferenceGeneratorClass;
 extern void hkbUtils_collectNodesByClass(const hkClass &, hkbBehaviorGraph *,
                           const hkbBehaviorGraph *, int, void *);
-class hkRemoteObjectClientSideListener {
-public:
-  void sendObject(hkReferencedObject *);
-};
 class hkbBehaviorClient {
 public:
   char m_clientState[16];

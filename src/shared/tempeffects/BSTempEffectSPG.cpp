@@ -28,6 +28,9 @@
 #include "types/BSTempEffect.h"
 #include "types/NiRTTI.h"
 #include "types/BSTempEffectSPG.h"
+#include "types/BSGeometry.h"
+#include "types/NiCamera.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x140737170
 namespace ns_BSTempEffectSPG_lambda_3917b636_operator_call {
@@ -246,8 +249,6 @@ void BSTempEffectSPG_Detach_Object::BSTempEffectSPG_Detach()
 namespace ns_BSTempEffectSPG_Update {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class BSGeometry;
-class NiCamera;
 
 class Sky
 {
@@ -285,12 +286,6 @@ public:
 };
 
 
-class BSTempEffect
-{
-public:
-    virtual ~BSTempEffect();
-    unsigned char pad008[0x28];
-};
 
 class BSTempEffectSPG : public BSTempEffect
 {
@@ -529,16 +524,8 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-class BGSLoadGameBuffer;
-class BSGeometry;
 
 
-// src: PC_PDB_2019
-class BGSShaderParticleGeometryData
-{
-public:
-    void CreateShaderGeometry(float afWindSpeed, float afWindAngle, NiPointer<BSGeometry>& arspGeometry) const;
-};
 
 // src: PC_PDB_2019
 class Sky
@@ -649,15 +636,6 @@ typedef BSTScatterTableTraits<BGSShaderParticleGeometryData*, BSTempEffectSPG*, 
 
 extern BSTScatterTable<SPGEffectTraits> BSTempEffectSPG_AllEffectsMap_at_8;     // geometry data -> its temp effect map (static)
 
-// src: PC_PDB_2019
-class BSTempEffect
-{
-public:
-    virtual ~BSTempEffect();
-    virtual void FinishLoadGame(BGSLoadGameBuffer* apBuffer);
-
-    uint8_t pad08[0x30 - 0x08];
-};
 
 // src: PC_PDB_2019
 class BSTempEffectSPG : public BSTempEffect

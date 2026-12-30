@@ -23,6 +23,7 @@
 #include "types/BGSProcedureDialogueExecState.h"
 #include "types/CustomActorPackageData.h"
 #include "types/BGSLocation.h"
+#include "types/BGSTopicSubtypeUnion.h"
 
 // @f4 0x1406c9800
 namespace ns_BGSProcedureDialogueActivate_Process {
@@ -1381,10 +1382,6 @@ protected:
 // The player.
 extern Actor* pPlayer_2;
 
-class BGSTopicSubtypeUnion {
-public:
-    uint64_t uiValue;
-};
 
 // src: PC_PDB_2019 BGSProcedureDialogueActivateExecState
 class BGSProcedureDialogueActivateExecState : public BGSTypedItem<BGSProcedureDialogueActivateExecState, IProcedureTreeExecState> {

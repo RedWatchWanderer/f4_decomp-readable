@@ -315,7 +315,6 @@ struct B;
 struct C;
 struct D;
 struct Inner;
-struct Extra;
 
 // src: reasoned name
 struct Tag {};
@@ -1616,7 +1615,6 @@ struct Object
     unsigned char m18; // +0x18
 };
 
-class BSNavmesh;
 struct BSFastNavmeshEdgeLocation
 {
     BSNavmesh* pNavMesh; // +0x0

@@ -27,6 +27,13 @@
 #include "types/BSLines.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiTriStrips.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x141c5eeb0
 namespace ns_NiPSysGravityModifier_CreateClone {
@@ -36,15 +43,7 @@ namespace ns_NiPSysGravityModifier_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-};
 
-struct NiObject;
-struct NiCloningProcess;
 
 struct NiPSysGravityModifier
 {
@@ -214,25 +213,16 @@ void NiPSysGravityModifier_LoadBinary(NiPSysGravityModifier* self, NiStream& str
 }   // namespace ns_NiPSysGravityModifier_LoadBinary
 
 // @f4 0x141c5f120
-namespace ns_NiPSysGravityModifier_LinkObject {
 // Links a particle gravity modifier after loading: its base class's links, then its gravity object.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiSwitchNode;
-class NiTriStrips;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
 class NiStream;
 
 
@@ -283,7 +273,6 @@ void NiPSysGravityModifier::LinkObject(NiStream& stream)
     NiPSysModifier::LinkObject(stream);
     gravityObject = static_cast<NiAVObject*>(stream.GetObjectFromLinkID());
 }
-}   // namespace ns_NiPSysGravityModifier_LinkObject
 
 // @f4 0x141c5f160
 void NiPSysModifier_RegisterStreamables();
@@ -693,7 +682,6 @@ void NiExp(void)
 }
 
 // @f4 0x141c604a0
-namespace ns_NiParticleInfo_QLastUpdate {
 struct NiParticleInfo {
     long long unk00;
     long long unk08;
@@ -709,7 +697,6 @@ float NiParticleInfo::QLastUpdate()
 {
     return m_fLastUpdate;
 }
-}   // namespace ns_NiParticleInfo_QLastUpdate
 
 // @f4 0x142af2550
 struct TypeRegistration;

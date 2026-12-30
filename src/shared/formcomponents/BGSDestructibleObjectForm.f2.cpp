@@ -26,6 +26,8 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/DestructibleObjectStage.h"
 #include "types/BGSSaveLoadGame.h"
+#include "types/BGSExplosionData.h"
+#include "types/DestructibleObjectData.h"
 
 // @f4 0x140139bd0
 namespace ns_BGSDestructibleObjectForm_InitComponent {
@@ -269,10 +271,6 @@ class BGSModelMaterialSwap : public TESModel {};
 class BGSExplosion;
 
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 
 
@@ -646,20 +644,6 @@ struct DestructibleObjectData {
     DestructibleObjectStage** ppStages; // +0x8
 };
 
-struct BGSExplosionData {
-    uint64_t pLight;
-    uint64_t pSound1;
-    uint64_t pSound2;
-    uint64_t pImpactDataSet;
-    uint64_t pImpactPlacedObject;
-    uint64_t pSpawnProjectile;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    float fDamage;       // +0x48
-    float fInnerRadius;  // +0x4c
-    float fOuterRadius;  // +0x50
-};
 
 class BGSExplosion {
 public:
@@ -748,14 +732,6 @@ public:
 	TESForm* pObjectReference;  // E0
 };
 
-struct DestructibleObjectStage
-{
-	uint8_t cModelDamageStage;     // 00
-	uint8_t cHealthPercentage;     // 01
-	uint8_t cFlags;                // 02
-	uint8_t pad03;
-	unsigned int iSelfDamagePerSecond;  // 04
-};
 
 struct DestructibleObjectData
 {
@@ -1088,11 +1064,6 @@ public:
     bool LoadedFlag() const { return pLoadedData ? pLoadedData->Flag0() : false; }
 };
 
-struct DestructibleObjectData
-{
-    uint32_t iHealth;
-    uint8_t cNumStages;
-};
 
 class BGSDestructibleObjectForm
 {

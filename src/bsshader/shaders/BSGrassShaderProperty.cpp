@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "types/NiRTTI.h"
 #include "types/BSGrassShaderProperty.h"
+#include "types/NiStream.h"
 
 // @f4 0x142825580
 struct Object;
@@ -124,7 +125,6 @@ void* AllocWithTag()
 // @f4 0x1428256a0
 namespace ns_BSGrassShaderProperty_PostLinkObject {
 // src: PC_PDB_2019 0x1428256a0
-class NiStream;
 
 class NiObjectNET
 {

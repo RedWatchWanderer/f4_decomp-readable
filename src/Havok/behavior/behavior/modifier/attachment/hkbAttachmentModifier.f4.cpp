@@ -13,6 +13,7 @@
 #include "types/hkbAttachmentManager.h"
 #include "types/hkRootLevelContainer.h"
 #include "types/hkSimplePropertyValue.h"
+#include "types/hkbCharacterController.h"
 
 // @f4 0x141ecaa70
 namespace ns_hkbAttachmentModifier_ctor_2 {
@@ -171,9 +172,6 @@ public:
     short m_animationBoneIndex;             // +28
 };
 
-// The payload an event may carry.  src: modding community (Buffout 4 PDB)
-class hkbEventPayload : public hkReferencedObject {
-};
 // An event: its id and an optional payload.  src: modding community (Buffout 4 PDB)
 class hkbEventBase {
 public:
@@ -229,7 +227,6 @@ class hkbRagdollDriver;
 class hkbEventPayload;
 class hkbRagdollInterface;
 class hkbCharacterSetup;
-class hkbCharacterController;
 struct hkbCharacterControllerSetup;
 struct hkbCharacterControllerInstanceSetup;
 class hkbRagdollController;

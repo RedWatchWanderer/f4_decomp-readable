@@ -5,6 +5,8 @@
 #include <new>
 #include "shared/NiColorA.h"
 #include "types/NiRTTI.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleInfo.h"
 
 // @f4 0x141c62c90
 namespace ns_NiPSysEmitter_CopyMembers {
@@ -705,16 +707,9 @@ float NiParticleSystem::NiParticleSystem_QLODSizeScale()
 }   // namespace ns_NiParticleSystem_QLODSizeScale
 
 // @f4 0x141c63790
-namespace ns_NiParticles_QModelData {
 class NiParticlesData;
-struct NiParticles {
-    char m_pad_0x0[0x160];
-    NiParticlesData* m_spModelData;
-    NiParticlesData* QModelData();
-};
 
 NiParticlesData* NiParticles::QModelData() { return m_spModelData; }
-}   // namespace ns_NiParticles_QModelData
 
 // @f4 0x141c637a0
 void* NiParticleInfo_QVelocityRef(void* value)
@@ -723,34 +718,20 @@ void* NiParticleInfo_QVelocityRef(void* value)
 }
 
 // @f4 0x141c637b0
-namespace ns_NiParticleInfo_SetAge {
-struct NiParticleInfo {
-    void* f000; int f008;
-    float m_fAge;
-    void SetAge(float value);
-};
 
 // src: reasoned - float accessor at offset 0xc
 void NiParticleInfo::SetAge(float value)
 {
     m_fAge = value;
 }
-}   // namespace ns_NiParticleInfo_SetAge
 
 // @f4 0x141c637c0
-namespace ns_NiParticleInfo_SetLifeSpan {
-struct NiParticleInfo {
-    void* f000; void* f008;
-    float m_fLifeSpan;
-    void SetLifeSpan(float value);
-};
 
 // src: reasoned - float accessor at offset 0x10
 void NiParticleInfo::SetLifeSpan(float value)
 {
     m_fLifeSpan = value;
 }
-}   // namespace ns_NiParticleInfo_SetLifeSpan
 
 // @f4 0x142af2800
 struct TypeRegistration;

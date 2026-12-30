@@ -52,13 +52,14 @@
 #include "types/TESObjectCELL.h"
 #include "types/CombatActorHitEvent.h"
 #include "types/CombatNavmeshSearchNode.h"
+#include "types/CombatMeleeAttackEvent.h"
+#include "types/CombatPathingGoalPolicyStandard.h"
 
 // @f4 0x14084b830
 namespace ns_CombatBehaviorAnimate_Update {
 class TESObjectCELL;
 
 
-class HandleManager;
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject() throw();
@@ -638,7 +639,6 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-class CombatMeleeAttackEvent;
 class CombatTargetLocation;
 class CombatTrackTargetAimController;
 class CombatDisableAimController;
@@ -1579,9 +1579,6 @@ struct CombatPathingRequest {
       return Coverage(true);
     return Coverage(false);
   }
-};
-struct CombatPathingGoalPolicyStandard {
-  char state[0x28];
 };
 struct CombatNavmeshSearch {
   char header[0x10];

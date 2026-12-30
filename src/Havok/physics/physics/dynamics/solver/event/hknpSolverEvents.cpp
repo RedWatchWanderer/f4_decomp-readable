@@ -19,14 +19,6 @@ struct hknpSolverInfo {
     hkSimdFloat32 m_maxCorrectionVelocity;
 };
 
-class hknpBody {
-public:
-    hkTransformf m_transform;
-    hkUint32 m_flags;
-    unsigned char m_stateBeforeMotionId[0x24];
-    hknpMotionId m_motionId;
-    unsigned char m_remainingState[0x24];
-};
 
 
 class hknpBodyManager {

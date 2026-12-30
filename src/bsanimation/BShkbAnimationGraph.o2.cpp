@@ -45,6 +45,8 @@
 #include "types/ScrapHeap.h"
 #include "types/hkbEventInfo.h"
 #include "types/hkbEventPayload.h"
+#include "shared/hkbEvent.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x141636e10
 namespace ns_BSTScatterTableBase_dtor_SavedDirectAtModifierData {
@@ -2097,11 +2099,6 @@ struct Router
     Alloc* m_allocators[12];
 };
 
-// src: PDB 1.10.155 hkQueue<hkbEvent>
-struct hkbEvent
-{
-    unsigned char m_storage[24];
-};
 
 struct hkbEventQueue
 {
@@ -2138,10 +2135,6 @@ struct ThreadContext {
 
 void hkMemoryRouter_easyFree(void* allocator, void* memory);
 
-struct hkbGeneratorOutput {
-    void* m_tracks;  // 00
-    bool m_deleteTracks;    // 08
-};
 
 // src: Windows import (TlsGetValue); returns an owned buffer to this thread allocator (hkMemoryRouter_easyFree). Name unknown.
 void hkbGeneratorOutput_dtor(const hkbGeneratorOutput* buffer)
@@ -5809,11 +5802,6 @@ struct TlsBlock
     void* unk58;
 };
 
-struct hkbGeneratorOutput
-{
-    void* m_tracks;
-    uint8_t m_deleteTracks;
-};
 
 void hkMemoryRouter_easyFree(void* context, void* value);
 

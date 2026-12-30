@@ -38,6 +38,9 @@
 #include "types/BSFastNavmeshTriLocation.h"
 #include "types/BSNavmeshTriangle.h"
 #include "types/BSNavmeshVertex.h"
+#include "types/BSPathingStreamWrite.h"
+#include "types/BSPathingNumericIDVisitor.h"
+#include "types/BSVirtualPathingNode.h"
 
 // @f4 0x14248d0a0
 namespace ns_BSPathing_ComputeApproxPathLengthFromInfoSearchResults {
@@ -56,8 +59,6 @@ public:
     unsigned short usTriangle;
     unsigned char uiFlags, uiClientData;
 };
-class BSPathingStreamWrite;
-class BSPathingNumericIDVisitor;
 class BSPathingDoor {
 public:
     virtual ~BSPathingDoor();
@@ -1266,11 +1267,6 @@ template <> class BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCo
 {
   public:
     MovementMessage *pPtr;
-};
-struct BSVirtualPathingNode
-{
-    BSPathingLocation Location;
-    BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> spActionAtNode;
 };
 class BSPathingSolution : public BSIntrusiveRefCounted
 {

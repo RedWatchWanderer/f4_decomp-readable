@@ -72,6 +72,8 @@
 #include "types/BSDynamicTriShape.h"
 #include "types/BSLines.h"
 #include "types/bhkNPCollisionObject.h"
+#include "types/bhkWorld.h"
+#include "types/BSLight.h"
 
 // @f4 0x1401bd700
 namespace ns_BIPOBJECT_dtor {
@@ -4403,7 +4405,6 @@ protected:
 
 class NiNode;
 class NiLight;
-class BSLight;
 class NiRTTI;
 class NiAVObject : public NiRefObject
 {
@@ -5900,39 +5901,6 @@ namespace BSContainer
     };
 }
 
-template <class TPointerObject>
-class NiPointer
-{
-public:
-    NiPointer(TPointerObject* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(TPointerObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TPointerObject* pOldObject = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-    operator TPointerObject*() const { return m_pObject; }
-    TPointerObject* operator->() const { return m_pObject; }
-    bool operator!=(const NiPointer& ptr) const { return m_pObject != ptr.m_pObject; }
-
-    TPointerObject* m_pObject;
-};
 
 template <class TElement, class TAllocator>
 class BSTArray : public TAllocator, public BSTArrayBase
@@ -6877,8 +6845,6 @@ namespace ns_AttachModsForBipedObject {
 enum BIPED_OBJECT { BIPED_OBJECT_NONE = -1 };
 enum ENUM_FORM_ID { kNONE = 0 };
 
-class NiNode;
-class bhkWorld;
 class BGSInventoryInterface;
 class TESObjectREFR;
 struct BSModelDB {
@@ -6982,7 +6948,6 @@ public:
   unsigned char type;
 };
 
-class TESObjectCELL;
 extern bhkWorld *TESObjectCELL_GetbhkWorld(TESObjectCELL const *self) throw();
 extern unsigned int BGSObjectInstanceExtra_LoadAndAttach3D(BGSObjectInstanceExtra const *self, NiNode *apParent, BSModelDB::DBTraits::ArgsType const &arArgs, TESObjectREFR *apOwnerRef, BSModelDB::HandleListHead *apHandleList, bool abFirstPerson, TBO_InstanceData const *apOverrideInstanceData, bool aForceHiResLOD) throw();
 extern void TESObjectREFR_InitModHavok(bhkWorld *apWorld, NiAVObject *apRoot, BGSObjectInstanceExtra const *apExtra, bool) throw();
@@ -7072,7 +7037,6 @@ extern const NiTransform NiTransform_IDENTITY;
 class NiObject : public NiRefObject {
 };
 
-class NiTimeController;
 class NiObjectNET : public NiObject {
 public:
     BSFixedString m_name;

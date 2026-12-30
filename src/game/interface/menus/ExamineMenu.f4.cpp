@@ -86,6 +86,9 @@
 #include "types/TESDescription.h"
 #include "types/NiRTTI.h"
 #include "types/NiExtraDataContainer.h"
+#include "types/NiTimeController.h"
+#include "types/ApplyColorUpdateEvent.h"
+#include "types/TESConditionItem.h"
 
 // @f4 0x140b176c0
 namespace ns_ExamineMenu_ctor_UIMessage {
@@ -953,14 +956,6 @@ namespace InterfaceStrings
     const BSFixedString& QSoundMenuCancel();
 }
 
-// src: PC_PDB_2019 0x141b42a90 (class BSFixedStringCS and QLength); src: PDB 1.10.155 (its member)
-class BSFixedStringCS
-{
-public:
-    unsigned int QLength() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (base, size)
 class TESBoundObject : public TESForm
@@ -5278,7 +5273,6 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, uint32_t* apState);
 
 class NiNode;
-class NiRTTI;
 
 
 // The base of the scene graph objects.  src: PC_PDB_2019 NiObject, RTTI (vtable order)
@@ -5297,7 +5291,6 @@ public:
 };
 
 // A named scene graph object.  src: PC_PDB_2019 NiObjectNET
-class NiTimeController;
 class NiObjectNET : public NiObject {
 public:
     NiExtraData* GetExtraData(const BSFixedString& arKey) const;
@@ -8182,7 +8175,6 @@ public:
     uint8_t pad28[0x28];
 };
 
-struct ApplyColorUpdateEvent;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
@@ -8565,7 +8557,6 @@ public:
     uint8_t pad28[0x28];
 };
 
-struct ApplyColorUpdateEvent;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
@@ -9295,7 +9286,6 @@ void Scaleform_GFx_Movie_CreateObject(MovieView* movie, Value* out, const char* 
 void Scaleform_GFx_Movie_CreateArray(MovieView* movie, Value* out);
 void UIUtils_CreateManagedString(MovieView* movie, Value* out, const char* text);
 
-class TESForm;
 
 extern "C" const char str_empty[];
 
@@ -9377,7 +9367,6 @@ struct ConditionList
     bool TESCondition_IsTrue_TESObjectREFR(void* subject, void* target);
 };
 
-class TESConditionItem;
 struct BGSConstructibleObject
 {
     uint8_t pad00[0x58];
@@ -12693,10 +12682,6 @@ template void BSTArray<ObjectCount, BSScrapArrayAllocator>::ConditionalRemove<la
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_0f881832 {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -12756,10 +12741,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_5fbeff62 {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -12819,10 +12800,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_9bab4bf8 {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -12882,10 +12859,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_b7609155 {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -12945,10 +12918,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_bbb8598a {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -13008,10 +12977,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_ddde4887 {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -13071,10 +13036,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 namespace ns_TESObjectREFR_ForEachInventoryItem_MiscItemFinder {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

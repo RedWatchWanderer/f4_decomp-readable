@@ -19,6 +19,7 @@
 #include "shared/Form.h"
 #include "fields/CombatBehaviorThread.h"
 #include "types/CombatBehaviorContextUsePotion.h"
+#include "shared/ObjectPtr.h"
 
 // @f4 0x1411d7140
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1497,12 +1498,6 @@ void CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextUsePo
 
 // @f4 0x1411d8920
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Exit {
-// The context a node replaces while it runs.
-struct ObjectPtr
-{
-    void* pThread;
-    void* owner;
-};
 
 // Type information of a behavior context.
 struct BehaviorContextType

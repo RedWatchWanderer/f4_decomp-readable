@@ -814,14 +814,6 @@ namespace ns_BGSSceneActionTimer_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 extern "C" void BGSSceneAction_SaveGame(void* self, void* dst);
 
-struct BGSSceneActionTimer {
-    uint8_t unk00[0x28];
-    float fTimer;
-    uint8_t bScriptEndRun;
-    uint8_t bRunEnd;
-    uint8_t unk2e[2];
-    float fCurrentSeconds;
-};
 
 struct BGSSaveFormBuffer {
     uint8_t unk00[8];

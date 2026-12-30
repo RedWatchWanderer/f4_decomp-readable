@@ -1403,10 +1403,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 
 
-struct hknpCollisionFlags
-{
-    unsigned int m_storage;
-};
 
 
 
@@ -1416,7 +1412,6 @@ struct hknpBodySpuFlags
     unsigned char m_storage;
 };
 
-struct hkLocalFrame;
 
 
 struct hknpBodyCinfo

@@ -21,6 +21,7 @@
 #include "types/NiAccumulator.h"
 #include "types/ShadowSceneNode.h"
 #include "types/BSCullingProcess.h"
+#include "types/NiVisibleArray.h"
 
 // @f4 0x1401e8040
 namespace ns_VatsEffectControl_InitSDM {
@@ -196,10 +197,8 @@ void VatsEffectControl::AddOcclusionQuery(const VatsEffectTargetPtr& aspTarget)
 
 // @f4 0x1401e87f0
 namespace ns_VatsEffectControl_RenderQueriesAndMask {
-class NiVisibleArray;
 class NiAccumulator {
 };
-class ShadowSceneNode;
 
 
 
@@ -525,8 +524,6 @@ void VatsEffectControl::RenderQueriesAndMask(NiCamera *apCamera) {
 // @f4 0x1401e9080
 namespace ns_VatsEffectControl_RenderMask {
 // src: PC_PDB_2019 0x1401e9080
-class NiVisibleArray;
-class ShadowSceneNode;
 class BSShaderAccumulator {
 public:
     char pad000[0x558];

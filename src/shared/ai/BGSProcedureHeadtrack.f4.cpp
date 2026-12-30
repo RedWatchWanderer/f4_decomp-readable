@@ -1,6 +1,7 @@
 // Functions of shared/ai/BGSProcedureHeadtrack in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "types/BGSPackageFlagOverrides.h"
 
 // @f4 0x140010cf0
 extern char MemoryManager_Instance_cbuffer[];
@@ -20,7 +21,6 @@ inline void FreeMemory(void* ptr)
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, false);
 }
 
-struct BGSPackageFlagOverrides;
 
 class IProcedure
 {

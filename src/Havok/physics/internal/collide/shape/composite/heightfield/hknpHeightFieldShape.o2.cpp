@@ -12,6 +12,8 @@
 #include "hknpCollisionTypes.h"
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpCollisionQueryDispatcherBase.h"
+#include "types/hkClass.h"
+#include "types/hknpShapeSignals.h"
 
 // @f4 0x1414e4cf0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -29,7 +31,6 @@ namespace ns_hknpHeightFieldShape_castRayImpl {
 #define HKMASKALIGN_SPECIAL_MEMBERS
 
 // src: PC_PDB_2019 0x1414e4cf0 (function name)
-class hkClass;
 struct hkcdRay;
 class hknpBody;
 class hknpCollisionQueryCollector;
@@ -418,7 +419,6 @@ struct hknpMinMaxQuadTree
     unsigned char unknown028[8];
 };
 
-class hkRefCountedProperties;
 class hknpCompositeShape
 {
 public:
@@ -1059,7 +1059,6 @@ struct hknpShapeCollector;
 namespace hknpShapeType {
 enum Enum : int;
 }
-class hknpShapeSignals;
 struct hkcdGsk {
     struct Cache;
 };

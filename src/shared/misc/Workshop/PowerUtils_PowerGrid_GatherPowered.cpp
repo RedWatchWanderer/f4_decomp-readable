@@ -12,6 +12,7 @@
 #include <memory>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BGSKeyword.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 namespace BSContainer {
     enum ForEachResult { Stop, Continue };
@@ -109,9 +110,6 @@ public:
     ~BSScrapArray() { Clear(); }
 };
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-    void* Allocate(unsigned bytes) const;
-};
 
 template<class K, class V, class Entry, class Alloc, unsigned BlockSize, unsigned Flags>
 class BSTBTreePolicy : public Alloc {

@@ -52,6 +52,7 @@
 #include "types/BGSAction.h"
 #include "types/ActionOutput.h"
 #include "types/BGSSynchronizedAnimationManager.h"
+#include "types/TESObjectANIO.h"
 
 // @f4 0x140f673a0
 namespace ns_AnimationEventHandlers_lambda_3917b636_operator_call {
@@ -2242,9 +2243,6 @@ bool VoiceSpellCastHandler_executeHandler(void* apArg1, Actor* apArg2)
 // @f4 0x140f6b6c0
 namespace ns_WeaponBeginDrawHandler_executeHandler {
 class WeaponBeginDrawHandler;
-struct AIProcess {
-    uint8_t unk00;
-};
 
 struct Actor {
     uint8_t unk00[0x134];
@@ -3248,7 +3246,6 @@ bool BedFurnitureExitHandler::executeHandler(Actor& arActor, const BSFixedString
 // @f4 0x140f6c250
 namespace ns_PlayerFurnitureExitHandler_executeHandler {
 struct BSPointerHandle;
-struct AIProcess;
 struct TESObjectREFR;
 struct LocalUI;
 struct PlayerCamera;
@@ -3282,9 +3279,6 @@ struct BSPointerHandle {
     uint32_t handle;
 };
 
-struct AIProcess {
-    uint64_t pMiddleLow;
-};
 
 
 struct HandleRef {
@@ -5711,16 +5705,6 @@ bool ExecuteHandler(StopFloatingHandler* handler, Actor& actor, const BSFixedStr
 
 // @f4 0x140f6df60
 namespace ns_AnimationObjectLoadHandler_executeHandler {
-// A named entry returned by the animation-object lookup. The byte at 0x1a is
-// the object's type tag.
-struct TESObjectANIO {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 TESObjectANIO* TESForm_GetFormByEditorID_BSFixedString(void* name);
 uint32_t* TESObjectREFR_GetHandle(void* actor, uint32_t* id);
@@ -22573,8 +22557,6 @@ template <class Owner, class Key>
 class IHandlerFunctor;
 
 // src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator;
 
 // The name-to-creator map; its layout is not known yet.
 struct CreatorMap

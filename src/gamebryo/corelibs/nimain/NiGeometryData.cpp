@@ -14,6 +14,7 @@
 #include "NiPoint2.h"
 #include "NiObject.h"
 #include "types/NiStream.h"
+#include "types/NiAdditionalGeometryData.h"
 
 // @f4 0x141bae260
 namespace ns_NiGeometryData_LoadBinary {
@@ -244,7 +245,6 @@ uint64_t NiGeometryData_LinkObject(uint64_t self, uint64_t kStream)
 
 // @f4 0x141bae650
 namespace ns_NiGeometryData_RegisterStreamables {
-struct NiStream;
 
 struct NiAdditionalGeometryData {
     virtual void Slot0();
@@ -404,9 +404,6 @@ namespace ns_NiGeometryData_dtor {
 struct NiGeometryData;
 struct NiAdditionalGeometryData;
 
-class NiPoint3;
-class NiColorA;
-class NiPoint2;
 struct NiGeometryData
 {
     void* m0; // +0x0
@@ -961,11 +958,6 @@ void NiGeometryData::Replace(unsigned short count, TPtrAllocation<NiPoint3> vert
 
 // @f4 0x141baf4f0
 namespace ns_NiGeometryData_SetConsistency {
-// src: reasoned; the linked record keeps a lock byte at +0x17
-struct NiAdditionalGeometryData {
-    char unk00[0x17];
-    bool bIsBSPackedAGD;  // 17
-};
 
 struct NiGeometryData {
     char unk00[0x14];
@@ -1178,9 +1170,6 @@ extern "C" void NiGeometryData_IndexSort(NiGeometryData* self, void** out1, void
 // @f4 0x141baf750
 namespace ns_NiGeometryData_VertexCompare {
 class NiGeometryData;
-struct NiPoint3 { float x, y, z; };
-struct NiColorA { float r, g, b, a; };
-struct NiPoint2 { float x, y; };
 
 // src: PC_PDB_2019 0x141baf750
 int NiGeometryData_VertexCompare(const NiGeometryData* self, uint16_t v0, uint16_t v1,

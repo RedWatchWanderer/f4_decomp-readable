@@ -13,6 +13,7 @@
 #include "types/TESRace.h"
 #include "types/EVENT_COLLECT_FILTER.h"
 #include "TESObjectREFR.h"
+#include "Actor.h"
 
 // @f4 0x14079fe60
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -84,12 +85,6 @@ struct Vec3 {
 
 
 
-class Actor : public TESObjectREFR {
-public:
-    SEX GetSex() const;
-    char pad110[0x418 - 0x110];
-    TESRace* pRace;   // 418
-};
 
 class BGSAnimationSubGraphDataSingleton {
 public:

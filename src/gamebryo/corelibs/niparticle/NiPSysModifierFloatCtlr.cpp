@@ -11,6 +11,8 @@
 #include "NiObjectNET.h"
 #include "types/NiCamera.h"
 #include "types/NiRTTI.h"
+#include "types/NiUpdateData.h"
+#include "types/NiInterpolator.h"
 
 // @f4 0x141c7fec0
 void NiPSysModifierCtlr_CopyMembers();
@@ -85,16 +87,6 @@ namespace ns_NiPSysModifierFloatCtlr_Update {
 extern const float NiInterpController_INVALID_TIME;
 
 
-// src: PC_PDB_2019 (NiUpdateData)
-class NiUpdateData
-{
-public:
-    float fTime;                 // 00
-    NiCamera* pCamera;               // 08
-    unsigned int Flags;          // 10
-    unsigned int RenderObjects;  // 14
-    unsigned int FadeNodeDepth;  // 18
-};
 
 // src: PC_PDB_2019 (NiInterpolator, reduced: vslots 44 and 57)
 class NiInterpolator
@@ -463,59 +455,6 @@ ConstructedObject* NiPSysModifierFloatCtlr_ctor(ConstructedObject* object)
 
 // @f4 0x141c80270
 namespace ns_NiPSysModifierFloatCtlr_InterpolatorIsCorrectType {
-// NiPSysModifierFloatCtlr_InterpolatorIsCorrectType: calls virtual function 47 of the given object (this object is not used).
-// src: reasoned (name unknown)
-class NiInterpolator {
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
-    virtual void Unk2D();
-    virtual void IsBoolValueSupported();
-    virtual void IsFloatValueSupported();  // 178
-};
 
 struct NiPSysModifierFloatCtlr {
     uint64_t unk00;  // 00

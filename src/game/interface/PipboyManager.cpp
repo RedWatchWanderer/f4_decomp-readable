@@ -348,8 +348,6 @@ class TESBoundObject;
 class TESObjectREFR;
 
 
-template <class T>
-struct BSTPointDefaultOps;
 
 class PipboyRadioController { // src: PC_PDB_2019 0x140c1eef0
     float targetFrequency; // src: reasoned from SetRadioStation

@@ -19,6 +19,13 @@
 #include "shared/hkArr.h"
 #include "fields/hkbBehaviorGraph.h"
 #include "types/hkbScriptAssetLoader.h"
+#include "types/hkbSymbolIdMap.h"
+#include "types/hkbSymbolLinker.h"
+#include "types/hkbCharacterSetup.h"
+#include "types/hkbAssetLoader.h"
+#include "types/hkbAnimationBindingSet.h"
+#include "types/hkbRagdollInterface.h"
+#include "types/hkbPhysicsInterface.h"
 
 // @f4 0x14198e600
 namespace ns_hkbProjectAssetManager_ctor {
@@ -140,9 +147,6 @@ void hkbProjectAssetManager_linkBehavior(hkbProjectAssetManager* a, void* b, hkb
 // @f4 0x141991530
 namespace ns_hkbProjectAssetManager_linkAll_hkbSymbolLinker {
 class Dummy;
-class hkbSymbolIdMap;
-class hkbSymbolLinker;
-class hkbCharacterSetup;
 class hkbBehaviorGraph;
 
 template <class Ops, class A> class hkCachedHashMap {
@@ -155,10 +159,6 @@ public:
   hkUlong m_pad[3];
 };
 
-class hkbCharacterSetup {
-public:
-  const hkbSymbolIdMap *getCharacterPropertyIdMap() const throw();
-};
 
 class hkbBehaviorGraph {
 public:
@@ -514,9 +514,6 @@ typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
 
-class hkbAssetLoader : public hkReferencedObject
-{
-};
 
 class hkbProjectAssetManager : public hkReferencedObject
 {
@@ -605,8 +602,6 @@ void hkbProjectAssetManager::setScriptAssetLoader(hkbScriptAssetLoader* scriptAs
 namespace ns_hkbProjectAssetManager_loadAnimations {
 class hkbProjectData;
 class hkbCharacter;
-class hkbAnimationBindingSet;
-class hkbRagdollInterface;
 class hkbCharacterSetup {
 public:
   char m_pad[0x38];
@@ -730,8 +725,6 @@ void hkbProjectAssetManager::loadAnimations(hkbCharacter& character, const hkArr
 namespace ns_hkbProjectAssetManager_unloadAnimations {
 class hkbProjectData;
 class hkbCharacter;
-class hkbAnimationBindingSet;
-class hkbRagdollInterface;
 class hkbCharacterSetup {
 public:
   char m_pad[0x38];
@@ -921,9 +914,6 @@ typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
 
-class hkbPhysicsInterface : public hkReferencedObject
-{
-};
 
 class hkbProjectAssetManager : public hkReferencedObject
 {
@@ -2460,8 +2450,6 @@ const char* hkStorageStringMap_insert_hkbProjectAssetManager(StorageStringMap* s
 
 // @f4 0x1419942c0
 namespace ns_hkStorageStringMap_insert_ProjectDependencies {
-struct hkContainerHeapAllocator;
-struct hkStringMapOperations;
 struct hkBool { uint8_t value; };
 struct Dummy;
 

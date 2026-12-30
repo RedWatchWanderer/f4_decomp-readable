@@ -17,8 +17,8 @@
 #include "shared/hknpCollisionQueryContext.h"
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpCollisionQuery.h"
+#include "TESObjectREFR.h"
 
-class TESObjectREFR;
 // @f4 0x1401f9000
 uint64_t Workshop_GetSelectedWorkshopMenuNode(uint32_t, uint64_t);
 uint64_t BGSListForm_QSizeOfArray(uint64_t);

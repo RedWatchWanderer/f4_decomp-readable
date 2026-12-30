@@ -6,6 +6,7 @@
 #include "shared/SavedContext.h"
 #include "types/NiCamera.h"
 #include "types/BSGeometry.h"
+#include "NiAVObject.h"
 
 // @f4 0x141bda710
 namespace ns_NiBackToFrontAccumulator_CreateClone {
@@ -222,7 +223,6 @@ NiBackToFrontAccumulator* NiBackToFrontAccumulator_ctor(NiBackToFrontAccumulator
 
 // @f4 0x141bdaa60
 namespace ns_NiBackToFrontAccumulator_RegisterObjectArray {
-class NiAVObject;
 
 // src: modding community (Gamebryo NiTListItem: next, previous, element)
 struct NiTListItem {
@@ -245,7 +245,6 @@ struct NiVisibleArray {
 };
 
 // src: RTTI (.?AVNiBackToFrontAccumulator@@); fields from this function, names from the modding community (Gamebryo)
-class NiCamera;
 class NiBackToFrontAccumulator {
 public:
     virtual ~NiBackToFrontAccumulator();

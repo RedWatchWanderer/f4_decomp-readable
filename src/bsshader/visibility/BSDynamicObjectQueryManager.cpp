@@ -16,6 +16,7 @@
 #include "shared/Vector3.h"
 #include "types/BSFadeNode.h"
 #include "types/BSLight.h"
+#include "types/BSShaderPropertyLightData.h"
 
 // @f4 0x14286e550
 // mov byte ptr [rip -> BSDynamicObjectQueryManager_Enabled], cl. // src: reasoned name
@@ -641,23 +642,13 @@ uint32_t BSDynamicObjectQueryManager_lambda_3f31a65d_operator_call(void* unused,
 // @f4 0x14286ee50
 namespace ns_BSDynamicObjectQueryManager_lambda_3f31a65d_helper_func_cdecl {
 struct RemoveFencedLightsTask;
-struct BSFadeNode;
 
 struct RemoveFencedLightsTask
 {
 	BSFadeNode* p0;
 };
 
-struct BSShaderPropertyLightData
-{
-	char data[0x8];
-};
 
-struct BSFadeNode
-{
-	char pad00[0x140];
-	BSShaderPropertyLightData kLightData;
-};
 
 void BSShaderPropertyLightData_RemoveFencedLights(void*, BSFadeNode*);
 

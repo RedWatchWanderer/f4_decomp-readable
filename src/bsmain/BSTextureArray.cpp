@@ -5519,9 +5519,6 @@ namespace ns_BSTextureArray_MasterTexture_GetPhysicalIndexes {
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 
-struct BSReadWriteLock {
-    uint8_t unk00[8];
-};
 
 // Scoped lock: acquires on construction, releases on destruction when held.
 struct LockGuard {

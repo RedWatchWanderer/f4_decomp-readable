@@ -9,6 +9,8 @@
 #include "shared/TESObjectWEAP.h"
 #include "shared/BGSEquipIndex.h"
 #include "types/BGSEquipSlot.h"
+#include "types/NiCamera.h"
+#include "NiAVObject.h"
 
 // @f4 0x140c7ded0
 class NiUpdateData;
@@ -45,7 +47,6 @@ public:
     BSTSmartPointer<TBO_InstanceData> spInstanceData;
 };
 
-class NiCamera;
 class NiUpdateData
 {
 public:
@@ -58,14 +59,6 @@ public:
 
 
 
-class NiAVObject
-{
-public:
-    void Update(NiUpdateData& arData);
-    uint8_t pad000[0x70];
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-};
 
 class ActorMagicCaster
 {

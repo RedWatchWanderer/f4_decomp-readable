@@ -25,6 +25,9 @@
 #include "types/hknpImmediateConstraintIdDiscriminant.h"
 #include "types/hkThreadLocalBlockStreamAllocator.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpSolverIdDiscriminant.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/hkpSolverElemTemp.h"
 
 // @f4 0x1418f6eb0
 struct Object;
@@ -404,7 +407,6 @@ void setupConstraintStepInfo(hknpSolverInfo const & solverInfo, hkpConstraintQue
 namespace ns_hknpConstraintAtomSolverSetup_buildJacobiansSt {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpSolverIdDiscriminant;
 typedef hkHandle<unsigned, 0x7fffffff, hknpSolverIdDiscriminant> hknpSolverId;
 typedef hkHandle<unsigned, 0x7fffffff, hknpConstraintIdDiscriminant> ConstraintId;
 typedef hkHandle<unsigned, 0x7fffffff, hknpBodyIdDiscriminant> BodyId;
@@ -442,19 +444,6 @@ public:
   unsigned short m_runtimeSize;
   hkpConstraintRuntime *m_runtime;
   hkUlong m_userData;
-};
-struct hknpMotion {
-  hkVector4f m_centerOfMassAndMassFactor;
-  hkQuaternionf m_orientation;
-  hkHalf m_inverseInertia[4];
-  unsigned m_firstAttachedBodyId;
-  hknpSolverId m_solverId;
-  hkHalf m_linearVelocityCage[3], m_integrationFactor;
-  unsigned short m_motionPropertiesId;
-  hkHalf m_maxLinearAccelerationDistancePerStep, m_maxRotationToPreventTunneling;
-  unsigned char m_cellIndex, m_spaceSplitterWeight;
-  hkVector4f m_linearVelocity, m_angularVelocity, m_previousStepLinearVelocity,
-      m_previousStepAngularVelocity;
 };
 class hknpWorld {
 public:
@@ -679,7 +668,6 @@ namespace ns_hknpConstraintAtomSolverSetup_buildJacobiansMt {
 #endif
 
 // Forward declarations (// src: PC_PDB_2019, Havok 2014.1.0)
-struct hkpConstraintAtom;
 struct hkpConstraintRuntime;
 class hkpConstraintInstance;
 class hkpViolatedConstraintArray;
@@ -687,8 +675,6 @@ class hkpConstraintQueryOut;
 class hknpWorld;
 class hknpMotionManager;
 
-struct hknpMotionIdBaseDiscriminant;
-struct hknpSolverIdDiscriminant;
 
 typedef hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> hknpConstraintId;
 typedef hkHandle<unsigned short, 65535, hknpImmediateConstraintIdDiscriminant> hknpImmediateConstraintId;
@@ -696,23 +682,7 @@ typedef hkHandle<unsigned int, 2147483647, hknpSolverIdDiscriminant> hknpSolverI
 
 
 
-// src: Havok 2014.1.0 (hkpSolverResults.h)
-class hkpSolverResults
-{
-public:
-    hkReal m_impulseApplied;
-    hkReal m_internalSolverData;
-};
 
-// src: Havok 2014.1.0 (hkpSolverElemTemp.h)
-struct hkpSolverElemTemp
-{
-    union
-    {
-        hkReal m_impulseApplied;
-        hkReal m_usedImpulseFactor;
-    };
-};
 
 // src: Havok 2013.2 (hkpJacobianSchema.h:178-185)
 class hkpJacobianSchema
@@ -1028,30 +998,8 @@ public:
     hkUint8 _pad6c[0x24];
 };
 
-// src: PC_PDB_2019
-class hknpMotion
-{
-public:
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-    hkHalf m_inverseInertia[4];
-    hknpBodyId m_firstAttachedBodyId;
-    hknpSolverId m_solverId;
-    hkHalf m_linearVelocityCage[3];
-    hkHalf m_integrationFactor;
-    hkUint16 m_motionPropertiesId;
-    hkHalf m_maxLinearAccelerationDistancePerStep;
-    hkHalf m_maxRotationToPreventTunneling;
-    unsigned char m_cellIndex;
-    unsigned char m_spaceSplitterWeight;
-    hkVector4f m_linearVelocity;
-    hkVector4f m_angularVelocity;
-    hkVector4f m_previousStepLinearVelocity;
-    hkVector4f m_previousStepAngularVelocity;
-};
 
 // src: PC_PDB_2019
-class hkpConstraintData;
 class hknpConstraint
 {
 public:
@@ -1116,14 +1064,6 @@ public:
     hkUint8 _pad470[0x220];
 };
 
-// src: PC_PDB_2019
-class hknpSimulationThreadContext
-{
-public:
-    hkUint8 _pad00[0x270];
-    hkPadSpu<hkThreadLocalBlockStreamAllocator*> m_tempAllocator;
-    hkUint8 _pad278[0x168];
-};
 
 // src: PC_PDB_2019
 class hknpCsJacRange : public hkBlockStreamBase::LinkedRange

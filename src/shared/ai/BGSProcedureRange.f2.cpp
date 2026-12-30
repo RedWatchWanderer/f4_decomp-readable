@@ -497,11 +497,6 @@ static inline const ActorMethods *methods(const Actor *actor) {
 // The member call passes the result buffer after the actor and returns it for the visibility test.
 extern CFilter *Actor_GetCollisionFilter(const Actor *self, CFilter *result);
 
-struct BSNavmeshWaypoint {
-  NiPoint3 Position;
-  unsigned short usTriangleIndex;
-  unsigned uiFlags;
-};
 class BSSceneGraph {
 public:
   char sceneData[0x140];

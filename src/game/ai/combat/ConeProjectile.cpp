@@ -40,6 +40,8 @@
 #include "types/BGSProjectileData.h"
 #include "NiAVObject.h"
 #include "types/ConeProjectile.h"
+#include "types/VATS.h"
+#include "types/hknpCollisionQuery.h"
 
 // @f4 0x140fa7660
 namespace ns_ConeProjectile_lambda_3917b636_operator_call {
@@ -80,7 +82,6 @@ extern "C" void BSTArrayHeapAllocator_ctor(void*);
 extern "C" void BSTArrayBase_ctor(void*);
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
     struct Event;
 }
@@ -431,7 +432,6 @@ public:
 
 
 // src: PC_PDB_2019 (BGSSaveFormBuffer)
-class TESForm;
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 public:
@@ -745,12 +745,6 @@ public:
     static const float real_3f800000;
 };
 
-class VATS
-{
-public:
-    uint8_t pad000[0x40];
-    int eMode;                  // 0x40
-};
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern const float DEG_TO_RAD_ConeProjectile;
 
@@ -824,11 +818,6 @@ typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdBaseDiscriminant> 
 
 
 class hknpCollisionFilter;
-struct hknpCollisionQuery {
-    hkPadSpu<hknpCollisionFilter *> m_filter;
-    hknpQueryFilterData m_filterData;
-    hkUint8 m_levelOfDetail;
-};
 struct hknpCollisionResult {
     struct BodyInfo {
         hknpBodyId m_bodyId;
@@ -1288,21 +1277,6 @@ template void InstantiateVtable<ConeProjectile>();
 
 // @f4 0x140fa995c
 namespace ns_ConeProjectile_vector_deleting_dtor_7 {
-// src: PC_PDB_2019 0x140fa995c (Projectile layout)
-// Model the interfaces preceding ActorValueOwner as embedded subobjects.
-// Only the primary and ActorValueOwner destructor entries are needed here.
-class Projectile : public TESForm
-{
-public:
-    virtual ~Projectile();
-
-    BSHandleRefObject handle;
-    BSTEventSink<BSActiveGraphIfInactiveEvent> activeGraphSink;
-    BSTEventSink<BSAnimationGraphEvent> animationGraphSink;
-    BSTEventSink<BGSInventoryListEvent::Event> inventoryListSink;
-    IAnimationGraphManagerHolder graphManagerHolder;
-    IKeywordFormBase keywordForm;
-};
 
 // src: RTTI ConeProjectile, ActorValueOwner destructor thunk
 class ConeProjectile : public Projectile, public ActorValueOwner

@@ -14,6 +14,7 @@
 #include "NiObjectNET.h"
 #include "types/BSDynamicTriShape.h"
 #include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x141bbfb10
 namespace ns_NiDefaultAVObjectPalette_CreateClone {
@@ -1022,7 +1023,6 @@ class bhkLimitedHingeConstraint;
 class bhkNiCollisionObject;
 class bhkNPCollisionObject;
 class bhkRigidBody;
-class BSGeometry;
 class BSLines;
 class BSMultiBoundNode;
 class BSSegmentedTriShape;

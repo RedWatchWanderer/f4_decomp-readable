@@ -21,6 +21,8 @@
 #include "fields/PipboyArray.h"
 #include "types/BSFixedStringCS.h"
 #include "types/ExtraDataList.h"
+#include "AIProcess.h"
+#include "Actor.h"
 
 // @f4 0x140b8d4f0
 namespace ns_PipboyInventoryMenu_lambda_3917b636_operator_call {
@@ -281,12 +283,6 @@ void PipboyInventoryMenu_ClearStoredSelections()
 namespace ns_PipboyInventoryMenu_HandleInventoryUpdate {
 // The engine's global object; the member at +0x300 is the one this code drives.
 // src: reasoned name
-class AIProcess;
-struct Actor
-{
-    uint8_t m_unknown000[0x300];
-    AIProcess* pCurrentProcess;     // +0x300
-};
 
 extern "C" Actor* pPlayer_2;
 
@@ -2385,9 +2381,6 @@ void* ScalarDeletingDestructor(PipboyInventoryMenu* object, unsigned int flags)
 // @f4 0x140b92cf0
 namespace ns_PipboySubMenu_UpdateCSStringDataEntry {
 class PipboyObject;
-struct BSFixedStringCS {
-    void* pData;
-};
 
 struct Source {
     uint64_t unk00;

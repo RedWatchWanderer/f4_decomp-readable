@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "shared/hkObj.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141896eb0
 namespace ns_hkWin32StreamWriter_open {
@@ -141,17 +142,7 @@ void* hkWin32StreamWriter_dtor(hkWin32StreamWriter* apArg1)
 namespace ns_hkWin32StreamWriter_close {
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);  // src: PDB 1.10.155
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    unsigned int m_memSizeAndRefCount;
-};
 
 
 class hkWin32StreamWriter : public hkStreamWriter

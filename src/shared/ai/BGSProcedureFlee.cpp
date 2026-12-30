@@ -42,6 +42,9 @@
 #include "types/TESObjectCELL.h"
 #include "shared/IAIWorldLocation.h"
 #include "types/BGSProcedureTravelExecState.h"
+#include "types/BGSProcedureFleeExecState.h"
+#include "types/BSPathingCell.h"
+#include "BSPathingLocation.h"
 
 // @f4 0x1406d3c10
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1017,7 +1020,6 @@ void BGSProcedureFlee::ProcessHigh(BGSProcessContext &arContext) const {
 // @f4 0x1406d43f0
 namespace ns_BGSProcedureFlee_ProcessLow {
 class BGSProcedureFlee;
-class Actor;
 
 // A procedure object made by a factory.
 class D43F0Object;
@@ -1445,13 +1447,6 @@ void BGSProcedureFleeExecState_RecycleChildren(BGSProcedureFleeExecState* apArg1
 
 // @f4 0x1406d4f10
 namespace ns_BGSProcedureFleeExecState_CleanUp {
-class BGSProcedureFleeExecState;
-class AIProcess;
-struct Actor
-{
-    uint8_t unknown000[0x300];
-    AIProcess* pCurrentProcess;
-};
 
 void AIProcess_StopCurrentIdle(void* item, Actor* container, int index, bool flag);
 void AIProcess_SetFleeing(void* item, int index);
@@ -2443,11 +2438,6 @@ struct Handle {
     uint32_t value;
 };
 
-// An object whose low 10 flag bits count something at +0x28.  src: reasoned name
-struct TESObjectREFR {
-    char unknown000[0x28];
-    uint32_t m_uiRefCount;
-};
 
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, TESObjectREFR* target);
@@ -2476,7 +2466,6 @@ void BGSProcedureFleeExecState::BGSProcedureFleeExecState_SetRefFleeTo(TESObject
 
 // @f4 0x1406d61f0
 namespace ns_BGSProcedureFleeExecState_SetTeleportDoor {
-class TESObjectREFR;
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* out);
 
@@ -2564,15 +2553,6 @@ struct QueryPoint {
 };
 
 // src: reasoned name for the spatial query operand. Its field names are provisional.
-class BSPathingCell;
-struct BSPathingLocation {
-    double positionX;
-    double positionY;
-    double pNavMesh;
-    void* pNavMeshes;
-    BSPathingCell* spCell;
-    uint64_t state;
-};
 
 extern TESObjectREFR* pcombatActor_BGSProcedureFlee;
 extern TESObjectREFR* spstaticTeleportDoor_BGSProcedureFlee;

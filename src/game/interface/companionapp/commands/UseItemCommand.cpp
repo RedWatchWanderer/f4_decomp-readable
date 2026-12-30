@@ -8,6 +8,8 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "types/MemoryManager.h"
+#include "types/UseItemCommand.h"
 
 // @f4 0x1409fc640
 namespace ns_UseItemCommand_lambda_3917b636_operator_call {
@@ -89,7 +91,6 @@ uint64_t UseItemCommand_Init(uint64_t self, uint64_t arParams)
 
 // @f4 0x1409fc780
 namespace ns_UseItemCommand_DoValidate {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -98,14 +99,6 @@ void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t align
 struct CountTable;
 struct Entry;
 
-struct UseItemCommand {
-    uint8_t unk00[8];
-    uint32_t uiId;
-    uint8_t unk0c[0x1c];
-    uint32_t uiItemHandleId;
-    uint32_t uiStackId;
-    uint32_t uiInventoryVersion;
-};
 
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern CountTable* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;

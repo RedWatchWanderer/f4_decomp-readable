@@ -20,6 +20,7 @@
 #include "NiAVObject.h"
 #include "NiPointer.h"
 #include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 
 // @f4 0x1427ad130
 namespace ns_BSPrecomputedVisibility_CellVisibilityData_Save {
@@ -1305,14 +1306,6 @@ void MultiCellVisibilityData::UnregisterDynamicObject(NiAVObject* ap3D) {
 
 // @f4 0x1427af6c0
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_Update {
-class _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION {
-  _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-  long count, recursion;
-  void *OwningThread;
-  void *LockSemaphore;
-  size_t SpinCount;
-};
 extern "C" __declspec(dllimport) void EnterCriticalSection(_RTL_CRITICAL_SECTION *);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(_RTL_CRITICAL_SECTION *);
 extern "C" __declspec(dllimport) void Sleep(unsigned long);

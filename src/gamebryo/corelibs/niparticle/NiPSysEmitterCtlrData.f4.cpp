@@ -86,7 +86,6 @@ NiObject* NiPSysEmitterCtlrData::CreateObject()
 }   // namespace ns_NiPSysEmitterCtlrData_CreateObject
 
 // @f4 0x141c6ff40
-namespace ns_NiPSysEmitterCtlrData_dtor {
 // src: reasoned NiPSysEmitterCtlrData dtor
 extern long NiRefObject_ms_uiObjects;
 typedef void (*DeleteKeysFn)(void*);
@@ -119,4 +118,3 @@ NiPSysEmitterCtlrData::~NiPSysEmitterCtlrData()
   if (m_pkEmitterActiveKeys)
     NiAnimationKey_ms_deletes[30 + m_eEmitterActiveKeyType](m_pkEmitterActiveKeys);
 }
-}   // namespace ns_NiPSysEmitterCtlrData_dtor

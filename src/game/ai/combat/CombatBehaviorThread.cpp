@@ -20,6 +20,7 @@
 #include "types/CombatController.h"
 #include "types/CombatBehaviorController.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/CombatBehaviorThread.h"
 
 // @f4 0x1410c7670
 namespace ns_CombatBehaviorThread_lambda_3917b636_operator_call {
@@ -1304,7 +1305,6 @@ bool CombatBehaviorThread::ContainsNode(const CombatBehaviorTreeNode* value)
 
 // @f4 0x1410c8050
 namespace ns_CombatBehaviorThread_Save {
-class CombatBehaviorThread;
 extern "C" int BGSSaveGameBuffer_StartVariableSizedValue(void* self);
 extern "C" void CombatBehaviorThread_SaveGame(void* self, void* arg);
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue_2(void* self, uint32_t count, int value);
@@ -1326,7 +1326,6 @@ extern "C" void CombatBehaviorThread_Save(BGSSaveFormBuffer* self, CombatBehavio
 
 // @f4 0x1410c80b0
 namespace ns_CombatBehaviorThread_Load {
-class CombatBehaviorThread;
 extern "C" int BGSLoadGameBuffer_LoadVariableSizedValue(void* self);
 extern "C" void CombatBehaviorThread_LoadGame(void* self, void* other);
 

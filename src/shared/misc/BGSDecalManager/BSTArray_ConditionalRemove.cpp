@@ -12,6 +12,7 @@
 #include "types/BGSImpactData.h"
 #include "types/BSTempEffect.h"
 #include "types/BGSParticleObjectCloneTask.h"
+#include "types/NiNode.h"
 
 namespace BSContainer
 {
@@ -47,7 +48,6 @@ inline void operator delete(void* p)
 }
 
 
-class NiNode;
 class TESObjectCELL;
 class BGSDecalEmitter;
 

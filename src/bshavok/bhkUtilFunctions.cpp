@@ -38,6 +38,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/hkGeometry.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x141d8bbc0
 namespace ns_hkProductFeatures_initialize {
@@ -456,7 +457,6 @@ void bhkUtilFunctions_AddVelocity_hkVector4f(ActionContext* context, uint64_t ha
 
 // @f4 0x141d8cee0
 namespace ns_bhkUtilFunctions_AddVelocity_NiPoint3 {
-class NiAVObject;
 extern float fBS2HkScaleSC_bhkUtilFunctions;
 
 struct Vector4
@@ -507,7 +507,6 @@ void bhkUtilFunctions_AddAngularVelocity_hkVector4f(NiAVObject* object, void* va
 
 // @f4 0x141d8cf80
 namespace ns_bhkUtilFunctions_AddAngularVelocity_NiPoint3 {
-class NiAVObject;
 extern float fBS2HkScaleSC_bhkUtilFunctions;
 
 struct Vector4
@@ -1254,7 +1253,6 @@ public:
     hkUint16 m_offset;
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
     virtual int getType() const;

@@ -19,6 +19,8 @@
 #include "types/BSPathingCell.h"
 #include "types/PathingCell.h"
 #include "shared/ScatterEntry.h"
+#include "types/TESObjectCELL.h"
+#include "types/MemoryManager.h"
 
 // @f4 0x140776160
 namespace ns_PathingCell_ctor {
@@ -341,11 +343,7 @@ void* PathingCell::PathingCell_GetExteriorCell() const
 }   // namespace ns_PathingCell_GetExteriorCell
 
 // @f4 0x140776520
-namespace ns_PathingCell_GetCell {
 
-class TESObjectCELL : public TESForm
-{
-};
 
 class TESWorldSpace : public TESForm
 {
@@ -371,19 +369,7 @@ inline T* FormCast(TESForm* apForm, uint8_t acFormType)
     return 0;
 }
 
-class BSPathingCell
-{
-public:
-    uint8_t pad00[0x10];
-};
 
-class PathingCell : public BSPathingCell
-{
-public:
-    PathingCellInfo Info;
-
-    TESObjectCELL* GetCell() const;
-};
 
 // src: PC_PDB_2019 0x140776520
 TESObjectCELL* PathingCell::GetCell() const
@@ -395,7 +381,6 @@ TESObjectCELL* PathingCell::GetCell() const
     }
     return FormCast<TESObjectCELL>(BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(Info.uiCellID), 0x3f);
 }
-}   // namespace ns_PathingCell_GetCell
 
 // @f4 0x1407765a0
 namespace ns_PathingCell_IsEqual {
@@ -868,7 +853,6 @@ AutoRegisterCreator<PathingCell, BSTSmartPointerPathingFactoryManager<BSPathingC
 
 // @f4 0x140776cd0
 namespace ns_AutoRegisterFactory_ctor_PathingCell {
-class BSPathingCell;
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class PathingCell;
@@ -1163,7 +1147,6 @@ void* PathingCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags
 
 // @f4 0x1407772b0
 namespace ns_BSTDerivedCreator_PathingCell_BSPathingCell_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -1297,7 +1280,6 @@ namespace ns_BSTSingletonImplicit_QInstance_BSPathingCell {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class BSPathingCell;
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BSPathingCell;

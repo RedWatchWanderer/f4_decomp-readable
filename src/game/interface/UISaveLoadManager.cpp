@@ -14,6 +14,7 @@
 #include "BSTArray_inst.h"
 #include "types/BGSSaveLoadFileEntry.h"
 #include "types/_FILETIME.h"
+#include "types/_SYSTEMTIME.h"
 
 // @f4 0x1412bc0e0
 namespace ns_UISaveLoadManager_Shutdown {
@@ -919,16 +920,6 @@ void UISaveLoadManager::DeleteSave(int32_t index)
 // @f4 0x1412bd010
 namespace ns_UISaveLoadManager_ParseDateString {
 
-struct _SYSTEMTIME {
-    unsigned short wYear;
-    unsigned short wMonth;
-    unsigned short wDayOfWeek;
-    unsigned short wDay;
-    unsigned short wHour;
-    unsigned short wMinute;
-    unsigned short wSecond;
-    unsigned short wMilliseconds;
-};
 
 extern "C" __declspec(dllimport) int __stdcall FileTimeToLocalFileTime(const _FILETIME* lpFileTime, _FILETIME* lpLocalFileTime);
 extern "C" __declspec(dllimport) int __stdcall FileTimeToSystemTime(const _FILETIME* lpFileTime, _SYSTEMTIME* lpSystemTime);
@@ -966,14 +957,6 @@ bool UISaveLoadManager::ParseDateString(BGSSaveLoadFileEntry* apSaveEntry, BSStr
 
 // @f4 0x1412bd0b0
 namespace ns_UISaveLoadManager_QueueLoadGame {
-struct BGSSaveLoadFileEntry
-{
-    const char* pFileName;
-    uint8_t initializationState[0x30];
-    uint32_t iPlayerLevel;
-    float fLevelProgress;
-    float fLevelThreshold;
-};
 
 struct AudioManager
 {

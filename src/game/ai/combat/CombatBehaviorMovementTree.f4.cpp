@@ -32,6 +32,8 @@
 #include "types/ConditionalChildSelector.h"
 #include "types/OpOr.h"
 #include "types/OpNotEquals.h"
+#include "types/CastPowerItem.h"
+#include "types/CombatBehaviorTrackTarget.h"
 
 // @f4 0x1411846b0
 namespace ns_CheckShouldSearch {
@@ -181,7 +183,6 @@ struct ActorEventSource
 class MovementControllerNPC;
 class TESPackage;
 class TESFaction;
-class CastPowerItem;
 class TESRace;
 class Perks;
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
@@ -574,7 +575,6 @@ public:
     class CombatBehaviorTarget {};
 };
 
-class CombatBehaviorTrackTarget;
 class CombatBehaviorWaitForCondition;
 template <class S> class CombatBehaviorDynamicSelector;
 template <class A, class B> class CombatBehaviorComposite;

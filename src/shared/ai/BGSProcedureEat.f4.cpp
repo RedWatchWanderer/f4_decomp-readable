@@ -541,10 +541,6 @@ void BGSProcedureEatExecState::ProcessHigh(BGSProcessContext &arContext) {
 // @f4 0x1406ccd90
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_1f523da6 {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

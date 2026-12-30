@@ -55,6 +55,8 @@
 #include "types/CombatBlackboard.h"
 #include "types/CombatBehaviorTreeCreateContextNodeBase.h"
 #include "types/CombatBehaviorContextFlee.h"
+#include "types/CombatDelegateBase.h"
+#include "types/AutoSetCurrentCombatBehaviorThread.h"
 
 // @f4 0x140882380
 namespace ns_CombatBehaviorMovementRequest_lambda_3763db3e_ctor {
@@ -2427,11 +2429,6 @@ struct Context {
     Manager* manager;
 };
 
-struct CombatDelegateBase {
-    void* pObjectPtr_pPointer;
-    void* field_08;
-    void* pFunction;
-};
 
 extern __declspec(thread) Context* CombatBehaviorController_pCurrentThread;
 extern int CombatEventT_CombatMovementRequestEvent_uiEventID;
@@ -3983,11 +3980,6 @@ void CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextMove
 
 // @f4 0x140885820
 namespace ns_CombatBlackboard_CheckFlag {
-// src: reasoned name. The fields this function touches.
-struct CombatBlackboard {
-    char unk0[0x48];
-    uint32_t uiFlags;  // 48
-};
 
 // src: reasoned name. What is tested against the mask.
 struct CombatBlackboardFlag {
@@ -4464,10 +4456,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMovementRequest>::
 namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForMovementRequest {
 // src: reasoned name. A guard taken on the object's first word for the duration of a call (constructed by
 // 0x1409b3c40, released by 0x1409b3c70).
-class CombatBehaviorThread;
-struct AutoSetCurrentCombatBehaviorThread {
-    CombatBehaviorThread* pPreviousThread;
-};
 
 void AutoSetCurrentCombatBehaviorThread_ctor(AutoSetCurrentCombatBehaviorThread* guard, void* target);  // takes the guard
 void AutoSetCurrentCombatBehaviorThread_dtor(AutoSetCurrentCombatBehaviorThread* guard);                // releases the guard
@@ -5704,11 +5692,6 @@ void CreateContextNode_MovementRequest_SyncThreadSlot() { CombatBehaviorControll
 
 // @f4 0x140886dd0
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBlackboard {
-// src: reasoned name. A record whose 32-bit field at +0x20 holds its state.
-struct CombatBehaviorTreeNode {
-    char unk00[0x20];
-    uint32_t uiChildCount;  // 20
-};
 
 // src: reasoned name (one instance of a filter functor template). Whether the record's state is 1; the functor
 // itself is unused.
@@ -5724,11 +5707,6 @@ bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBlackboa
 
 // @f4 0x140886de0
 namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextMovementRequest {
-// src: reasoned name. A record whose 32-bit field at +0x20 holds its state.
-struct CombatBehaviorTreeNode {
-    char unk00[0x20];
-    uint32_t uiChildCount;  // 20
-};
 
 // src: reasoned name (one instance of a filter functor template). Whether the record's state is 1; the functor
 // itself is unused.

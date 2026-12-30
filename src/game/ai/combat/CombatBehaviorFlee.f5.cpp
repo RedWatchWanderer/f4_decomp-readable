@@ -18,6 +18,8 @@
 #include "TESForm.h"
 #include "shared/CombatBehaviorAction.h"
 #include "shared/CombatBehaviorContextChild.h"
+#include "types/TESObjectCELL.h"
+#include "types/CombatBehaviorContextFlee.h"
 
 // @f4 0x14113c060
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -411,7 +413,6 @@ public:
 };
 
 
-class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -616,7 +617,6 @@ class CombatBehaviorContextAction : public CombatBehaviorContextChild<TContext, 
 {
 };
 
-class CombatBehaviorContextFlee;
 
 // src: PC_PDB_2019 CombatBehaviorHide  (game/ai/combat/combatbehaviorflee.h)
 class CombatBehaviorHide : public CombatBehaviorContextAction<CombatBehaviorContextFlee>

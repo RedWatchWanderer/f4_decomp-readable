@@ -2,13 +2,13 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkClass.h"
 #include "types/hkClassMemberAccessor.h"
+#include "types/hkResourceMap.h"
 
 
 // hkError::messageWarning (not in the shared symbol map)
 extern "C" int hkError_messageWarning(int id, const char* description, const char* file, int line);
 
 
-class hkResourceMap;
 
 // Havok 2014.1 hkResourceHandle.h
 class hkResourceBase : public hkReferencedObject
@@ -48,14 +48,6 @@ class hkResourceHandle : public hkResourceBase
 		virtual ~hkResourceHandle() {}
 };
 
-class hkResourceMap
-{
-	public:
-		virtual void* findObjectByName(const char* objectName, const hkClass** klassOut = 0) const = 0;
-
-	protected:
-		virtual ~hkResourceMap() {}
-};
 
 // src: PC_PDB_2019 0x141ef7700
 void hkResourceHandle::tryToResolveLinks(hkResourceMap& map)

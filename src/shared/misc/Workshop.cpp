@@ -96,6 +96,17 @@
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpBodyIdPair.h"
 #include "types/hkGeometry.h"
+#include "types/TESFaction.h"
+#include "NiPoint3A.h"
+#include "OBJ_REFR.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/GridCellArray.h"
+#include "types/NiRTTI.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/hknpShapeKeyMask.h"
+#include "types/hknpShapeTagCodec.h"
 
 // @f4 0x14021d3b0
 namespace ns_Workshop_lambda_a0bd3c64_operator_call {
@@ -4684,7 +4695,6 @@ struct ElemArray
     Elem* end() { return size == 0 ? 0 : data + size; }
 };
 
-class BGSLocationRefType;
 struct SpecialRefData
 {
     void* pType;
@@ -6454,19 +6464,6 @@ void ActorValue_ForEachActorValue_lambda_fda6ddcd(const Lambda& arFunctor, int a
 // @f4 0x140223970
 namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d {
 class TESFileArray;
-struct TESObjectCELL
-{
-    void* vtable_00;
-    TESFileArray* SourceFiles;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* strFullName;
-    void* GrassCreateLock;
-    void* GrassTaskLock;
-    unsigned int field_40;
-    unsigned char cCellState;
-};
 
 struct GridCellArray
 {
@@ -6505,19 +6502,6 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(GridC
 // @f4 0x140223a20
 namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb {
 class TESFileArray;
-struct TESObjectCELL
-{
-    void* vtable_00;
-    TESFileArray* SourceFiles;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* strFullName;
-    void* GrassCreateLock;
-    void* GrassTaskLock;
-    unsigned int field_40;
-    unsigned char cCellState;
-};
 
 struct GridCellArray
 {
@@ -6647,11 +6631,6 @@ namespace ns_GridCellArray_ForEachAttachedCell_lambda_67ebf12b {
 // the slot; a cell is taken only when its type byte is 8 and it is not the
 // caller's excluded cell. The excluded cell is cleared once it is matched.
 
-struct TESObjectCELL
-{
-    uint8_t pad00[0x44];
-    uint8_t cCellState; // +0x44
-};
 
 struct GridCellArray
 {
@@ -8837,11 +8816,6 @@ extern "C" void* BGSInventoryItem_GetScratchItem();
 extern "C" void TESContainer_ForEachContainerObject_lambda_36a0db9a(void* self, void* param);
 
 class BGSInventoryList;
-struct TESObjectREFR
-{
-    uint8_t unk00[0xf8];
-    BGSInventoryList* pInventoryList;
-};
 
 extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_77471199(TESObjectREFR* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
 {
@@ -8868,11 +8842,6 @@ extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_77471199(TESObjectREFR
 namespace ns_ExtraDataList_ForEachLinkedRefChild_lambda_1066354e {
 struct FormVisitor;
 
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -8975,11 +8944,6 @@ void ExtraDataList_ForEachLinkedRefChild_lambda_1066354e(ExtraDataOwner* owner, 
 namespace ns_ExtraDataList_ForEachLinkedRefChild_lambda_19e96a0f {
 struct FormVisitor;
 
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -9081,7 +9045,6 @@ void ExtraDataList_ForEachLinkedRefChild_lambda_19e96a0f(ExtraDataOwner* owner, 
 // @f4 0x1402261e0
 namespace ns_ExtraDataList_ForEachLinkedRefChild_lambda_7ea01dca {
 struct VisitContext;
-struct BGSKeyword;
 
 struct LinkedReference
 {
@@ -9130,19 +9093,7 @@ struct ExtraLinkedReferences
     }
 };
 
-class BSExtraData;
-struct BaseExtraList
-{
-    BSExtraData* pHead;
-    void** ppTail;
-    uint8_t* pFlags;
-};
 
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 struct ExtraDataList
 {
@@ -9285,7 +9236,6 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
-class GridCellArray;
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;
@@ -9324,7 +9274,6 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
-class GridCellArray;
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;
@@ -9429,7 +9378,6 @@ public:
 namespace BSResource { namespace Archive2 { struct StreamOpenedEvent; } }
 struct PositionPlayerEvent;
 class GridDistantArray;
-class GridCellArray;
 class NiNode;
 class NiDirectionalLight;
 class NiFogProperty;
@@ -10476,12 +10424,6 @@ struct ModEntryList {
 };
 
 // The map from type code to mod list on the owner.
-class BSExtraData;
-struct BaseExtraList {
-    BSExtraData* pHead;
-    void* ppTail;
-    uint64_t* pFlags;
-};
 
 // The object that owns the type map and its lock.
 struct ExtraDataList {
@@ -10539,11 +10481,6 @@ namespace ns_ExtraDataList_ForEachPowerLink_Workshop_UpdateAllSplinesFunc {
 struct ObjectReference;
 struct ChangeVisitor;
 
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -10642,11 +10579,6 @@ void ExtraDataList::ForEachPowerLink(ChangeVisitor* visitor)
 
 // @f4 0x140227990
 namespace ns_ExtraDataList_ForEachPowerLink_lambda_8ba356db {
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 struct ExtraDataList
 {
@@ -11038,7 +10970,6 @@ using BSContainer::ForEachResult;
 using BSContainer::kContinue;
 using BSContainer::kStop;
 
-class TESFaction;
 struct UniqueNPCData;
 
 template<int IndexBits, int AgeBits>
@@ -11224,12 +11155,9 @@ namespace ns_Workshop_ForEachStackedItem_lambda_77b646b0 {
 #ifndef F4_LINKED_CHILD_VISIT_TYPES
 #define F4_LINKED_CHILD_VISIT_TYPES
 struct TESFileArray;
-struct TESObjectCELL;
 struct TESBoundObject;
 struct LoadedReferenceData;
 struct BGSInventoryList;
-struct ExtraDataList;
-struct BGSKeyword;
 
 struct FormHeader {
     const void* dispatch;
@@ -11260,17 +11188,7 @@ struct EventSourceLayout {
     int8_t notifying;
 };
 
-struct __declspec(align(16)) NiPoint3A {
-    float x;
-    float y;
-    float z;
-};
 
-struct OBJ_REFR {
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject* pObjectReference;
-};
 
 struct TESObjectREFR {
     FormHeader form;
@@ -11318,12 +11236,9 @@ namespace ns_Workshop_ForEachStackedItem_lambda_81d1e7e1 {
 #ifndef F4_LINKED_CHILD_VISIT_TYPES
 #define F4_LINKED_CHILD_VISIT_TYPES
 struct TESFileArray;
-struct TESObjectCELL;
 struct TESBoundObject;
 struct LoadedReferenceData;
 struct BGSInventoryList;
-struct ExtraDataList;
-struct BGSKeyword;
 
 struct FormHeader {
     const void* dispatch;
@@ -11354,17 +11269,7 @@ struct EventSourceLayout {
     int8_t notifying;
 };
 
-struct __declspec(align(16)) NiPoint3A {
-    float x;
-    float y;
-    float z;
-};
 
-struct OBJ_REFR {
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject* pObjectReference;
-};
 
 struct TESObjectREFR {
     FormHeader form;
@@ -11414,9 +11319,7 @@ void ExtraDataList_ForEachLinkedRefChild_lambda_2babbac5(void* owner, void* requ
 
 // Stand-in layout: only the pointer at 0x100 is used by this function.
 class TESFileArray;
-class TESObjectCELL;
 class TESBoundObject;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
 struct TESObjectREFR
@@ -11480,7 +11383,6 @@ namespace ns_Workshop_ForEachStackedItem_lambda_c8f80208 {
 extern void* WorkshopStackedItemParentObject_pForm;
 void ExtraDataList_ForEachLinkedRefChild_lambda_7ea01dca(void* owner, void* request, void* key);
 
-class ExtraDataList;
 struct TESObjectREFR
 {
     uint64_t unk00;
@@ -11539,7 +11441,6 @@ void Workshop_ForEachStackedItem_lambda_c8f80208(TESObjectREFR* object, const vo
 
 // @f4 0x140228740
 namespace ns_Workshop_ForEachStackedItem_lambda_e8f54d4d {
-class ExtraDataList;
 struct TESObjectREFR
 {
     uint64_t unk00;
@@ -11606,7 +11507,6 @@ void Workshop_ForEachStackedItem_lambda_e8f54d4d(TESObjectREFR* context, void* v
 // @f4 0x140228780
 namespace ns_Workshop_ForEachStackedItem_lambda_f78f5459 {
 // Private stand-in (Q5 debt): subject pointer behind a wide header.
-class ExtraDataList;
 struct TESObjectREFR {
     char pad0000[0x100];
     ExtraDataList* spExtraList;               // 0x100
@@ -11637,7 +11537,6 @@ void Workshop_ForEachStackedItem_lambda_f78f5459(TESObjectREFR* self, void* subj
 // @f4 0x1402287c0
 namespace ns_Workshop_ForEachStackedItem_lambda_fa8d5452 {
 // Private stand-in (Q5 debt): subject pointer behind a wide header.
-class ExtraDataList;
 struct TESObjectREFR {
     char pad0000[0x100];
     ExtraDataList* spExtraList;               // 0x100
@@ -14598,20 +14497,12 @@ struct Registry;
 struct VisitContext;
 
 class TESFileArray;
-struct TESObjectREFR
-{
-    void* dispatch;
-    TESFileArray* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-};
 
 struct TraverseConnectionsOptions
 {
     uint32_t IgnoreNode;
 };
 
-class ScrapHeap;
 struct BSScrapArrayAllocator
 {
     ScrapHeap* pScrapHeap;
@@ -14966,12 +14857,8 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_c99006e5(Node* node, Context* c
 
 // @f4 0x14022b520
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_d513ff40 {
-struct NiRTTI;
 struct NiNode;
-struct NiSwitchNode;
 struct NiAVObject;
-struct NiTimeController;
-struct NiExtraDataContainer;
 struct NiCollisionObject;
 struct BhkNPCollisionObject;
 
@@ -16631,7 +16518,6 @@ extern "C" void hknpCompressedMeshShapeUtil_getClosestPointsToConvex(
     hknpCollisionQueryCollector* collector);
 
 // hknpCollisionQueryContext::getClosestPointsFlipped  // src: reasoned
-class hknpTriangleShape;
 struct hknpCollisionQueryContext {
     uint64_t headerWord00;
     uint64_t headerWord08;
@@ -16800,7 +16686,6 @@ extern "C" void hknpDynamicCompoundShape_getClosestPointsImpl(
     hknpCollisionQueryCollector* collector);
 
 // hknpCollisionQueryContext::getClosestPointsFlipped  // src: reasoned
-class hknpTriangleShape;
 struct hknpCollisionQueryContext {
     uint64_t headerWord00;
     uint64_t headerWord08;
@@ -16969,7 +16854,6 @@ extern "C" void hknpExternMeshShapeUtil_getClosestPointsToConvex(
     hknpCollisionQueryCollector* collector);
 
 // hknpCollisionQueryContext::getClosestPointsFlipped  // src: reasoned
-class hknpTriangleShape;
 struct hknpCollisionQueryContext {
     uint64_t headerWord00;
     uint64_t headerWord08;
@@ -17149,7 +17033,6 @@ extern "C" void hknpHeightFieldShape_getClosestPointsImpl(
     bool flipped,
     hknpCollisionQueryCollector* collector );
 
-class hknpTriangleShape;
 struct hknpCollisionQueryContext // src: reasoned
 {
     uint64_t headerWord00;
@@ -17502,7 +17385,6 @@ extern "C" void hknpClosestPointFuncs_externMeshVsShape_Workshop(
     hknpCollisionQueryCollector* collector);
 
 // hknpCollisionQueryContext::getClosestPointsFlipped  // src: reasoned
-class hknpTriangleShape;
 struct hknpCollisionQueryContext {
     uint64_t headerWord00;
     uint64_t headerWord08;
@@ -17682,7 +17564,6 @@ extern "C" void hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(
     bool flipped,
     hknpCollisionQueryCollector* collector );
 
-class hknpTriangleShape;
 struct hknpCollisionQueryContext // src: reasoned
 {
     uint64_t headerWord00;
@@ -17883,9 +17764,6 @@ void hkDeallocateStack<hkAabb>(hkAabb* elements, int numElements)
 
 // @f4 0x140230790
 namespace ns_unwrapLodShapeClosestPointsFunc_1_Workshop {
-class hknpShapeKeyMask;
-class hknpTriangleShape;
-class hknpShapeTagCodec;
 class hknpCollisionQueryCollector;
 struct hknpCollisionQueryDispatcherBase;
 
@@ -18290,9 +18168,6 @@ void unwrapLodShapeClosestPointsFunc_2_Workshop(hknpCollisionQueryContext* query
 
 // @f4 0x140230d90
 namespace ns_unwrapLodShapeClosestPointsFunc_0_Workshop {
-class hknpShapeKeyMask;
-class hknpTriangleShape;
-class hknpShapeTagCodec;
 class hknpCollisionQueryCollector;
 struct hknpCollisionQueryDispatcherBase;
 

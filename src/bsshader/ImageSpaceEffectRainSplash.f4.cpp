@@ -181,7 +181,6 @@ public:
 };
 
 
-class ImageSpaceTexture;
 
 // src: RTTI
 class ImageSpaceEffect

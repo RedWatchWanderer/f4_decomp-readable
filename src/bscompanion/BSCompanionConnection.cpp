@@ -403,7 +403,6 @@ BSCompanionConnection::~BSCompanionConnection()
 }   // namespace ns_BSCompanionConnection_dtor
 
 // @f4 0x141b0aee0
-namespace ns_BSCompanionConnection_End {
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* semaphore, long count, long* previous);
 
 // src: reasoned layout: a semaphore handle at +0x38
@@ -418,7 +417,6 @@ int BSCompanionConnection::End() const
 {
     return ReleaseSemaphore(SendSemaphore, 1, 0);
 }
-}   // namespace ns_BSCompanionConnection_End
 
 // @f4 0x141b0af00
 namespace ns_BSCompanionConnection_ReceiveRoutine {

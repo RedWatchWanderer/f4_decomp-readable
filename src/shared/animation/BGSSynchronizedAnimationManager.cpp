@@ -60,6 +60,10 @@
 #include "types/SynchronizedAnimationSingleton.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTransformDeltaEvent.h"
+#include "types/CharacterData.h"
+#include "shared/HashTable.h"
+#include "types/NiNode.h"
+#include "types/BGSSynchronizedAnimationManager.h"
 
 // @f4 0x14080bea0
 namespace ns_BGSSynchronizedAnimationManager_lambda_3917b636_operator_call {
@@ -385,11 +389,6 @@ class TESRace {
     unsigned flags;
     bool HasFlag(unsigned bit) const { return (static_cast<unsigned char>(flags >> bit) & 1) != 0; }
 };
-class AIProcess {
-  public:
-    unsigned char QCodeWeaponCulled() const throw();
-    void SetProcessingForceEquip(bool) throw();
-};
 class TESObjectREFR {
   public:
     struct VTable {
@@ -654,7 +653,6 @@ private:
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
-class NiNode;
 
 // src: PDB 1.10.155 (members, the size 0x38)
 class TESCamera
@@ -1591,10 +1589,6 @@ struct AnimationRegistry {
     char animationMap[8];
 };
 
-struct BGSSynchronizedAnimationManager {
-    char base[0x38];
-    uint32_t AtomicSyncLock;
-};
 
 extern AnimationRegistry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 extern void BSResource_ID_ctor_char_BSResourceID(AnimationKey*, const char*);
@@ -3997,7 +3991,6 @@ void BSTScatterTableBase_KillTable_BGSSynchronizedAnimationManager(HashTable* ta
 
 // @f4 0x140815b40
 namespace ns_BSTScatterTableBase_KillTable_SyncData_BSContainer {
-struct HashTable;
 struct BucketEntry;
 struct SyncData;
 
@@ -4861,9 +4854,6 @@ BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimationManager::SceneEventData>::B
 
 // @f4 0x140816c00
 namespace ns_BSTTuple_ctor_BGSSynchronizedAnimationManager_3 {
-struct BSFixedString {
-    uint64_t pData;
-};
 
 struct Transform {
     uint64_t unk00;
@@ -4896,9 +4886,6 @@ Transform* BSTTuple_ctor_BGSSynchronizedAnimationManager(Transform* destination,
 
 // @f4 0x140816c60
 namespace ns_BSTTuple_ctor_BGSSynchronizedAnimationManager_4 {
-struct BSFixedString {
-    uint64_t pData;
-};
 
 struct Transform {
     uint64_t unk00;
@@ -5557,12 +5544,7 @@ void BSTTuple_dtor_BSFixedString(MemberChain* object)
 
 // @f4 0x140817a80
 namespace ns_CharacterData_dtor {
-struct HashEntry;
 
-struct BSFixedString
-{
-    void* data;
-};
 
 struct HeapArray
 {
@@ -6413,10 +6395,6 @@ struct AlignedHeapArrayParts {
     BSTArrayBase base;  // 10
 };
 
-// src: reasoned name. One 0x150-byte item of the array.
-struct CharacterData {
-    char unk[0x150];
-};
 
 void BSTArray_ConstructItems_CharacterData(AlignedHeapArrayParts* array, uint32_t index, uint32_t count, const CharacterData& value);  // constructs items
 
@@ -6451,7 +6429,6 @@ uint32_t BSTArray_Add_BSPointerHandle_8(SmallArray* array, const uint32_t* value
 namespace ns_BSTArray_Add_BSTSmartPointer_BGSSynchronizedAnimationInstance_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* allocator;
@@ -7287,11 +7264,6 @@ void BlockQueue::Clear(bool freeSpareBlocks)
 
 // @f4 0x140819590
 namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Clear {
-// src: PC_PDB_2019
-class ScrapHeap {
-public:
-    void Deallocate(void* block);
-};
 
 void BSFixedString_dtor(BSFixedString* string);
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -8279,11 +8251,6 @@ void BSTArray_InitialReserve_CharacterData(AlignedHeapArrayParts* array, uint32_
 
 // @f4 0x14081a4c0
 namespace ns_BSTSingletonSDM_KillSDM_SynchronizedAnimationSingleton {
-// SynchronizedAnimationSingleton: the singleton object (destroyed through its virtual destructor).
-class SynchronizedAnimationSingleton {
-public:
-    virtual ~SynchronizedAnimationSingleton();
-};
 
 extern SynchronizedAnimationSingleton* BSTSingletonSDMBase_pinstanceS_SynchronizedAnimationSingleton;  // the singleton, constructed in a static buffer
 
@@ -9162,12 +9129,6 @@ void __fastcall Arr::RemoveRange(uint32_t idx, uint32_t count) {
 
 // @f4 0x14081b100
 namespace ns_BSTObjectArena_RemoveHeadPage_SubgraphIdentifier_BGSSynchronizedAnimationManager_SceneEventData {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: modding community (Buffout 4 PDB)
-    void Deallocate(void* block);
-};
 
 // The page allocator of an object arena: aligned pages from the scrap heap.  src: modding community (Buffout 4 PDB)
 template <uint32_t ALIGN>
@@ -9370,12 +9331,6 @@ void BSTObjectArena<BSTTupleBSFixedStringBGSSynchronizedAnimationManager_SceneEv
 
 // @f4 0x14081b2b0
 namespace ns_BSTObjectArena_RemoveHeadPage_CharacterData {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: modding community (Buffout 4 PDB)
-    void Deallocate(void* block);
-};
 
 // The page allocator of an object arena: aligned pages from the scrap heap.  src: modding community (Buffout 4 PDB)
 template <uint32_t ALIGN>
@@ -9386,11 +9341,6 @@ public:
     ScrapHeap* heap;  // src: reasoned (the pointer the free call is made on)
 };
 
-// class key unknown (no RTTI)
-class CharacterData {
-public:
-    uint8_t bytes[0x150];  // src: reasoned (the page holds 32 items)
-};
 
 // An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
 // src: modding community (Buffout 4 PDB)

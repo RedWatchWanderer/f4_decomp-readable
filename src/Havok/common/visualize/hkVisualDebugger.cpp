@@ -11,6 +11,10 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 #include "fields/hkVisualDebugger.h"
+#include "types/hkSocket.h"
+#include "types/hkVisualDebuggerClient.h"
+#include "types/hkProcessHandler.h"
+#include "types/hkProcessContext.h"
 
 // @f4 0x1419c5450
 namespace ns_hkVisualDebugger_capture_hkMemoryTrack {
@@ -123,12 +127,7 @@ LAB:
 
 // @f4 0x1419c5700
 namespace ns_hkVisualDebugger_endCapture {
-class hkSocket;
 class hkServerProcessHandler;
-struct hkVisualDebuggerClient {
-    hkSocket* m_socket;
-    hkServerProcessHandler* m_processHandler;
-};
 
 struct hkVisualDebugger {
     uint64_t unk00;
@@ -494,19 +493,7 @@ void hkVisualDebugger::removeTrackedObject(void* obj)
 
 // @f4 0x1419c5d30
 namespace ns_hkVisualDebugger_createRequiredAndDefaultProcessList {
-class hkProcessHandler {
-public:
-    virtual ~hkProcessHandler();
-    virtual void registerProcess(const char*, int);
-    virtual int getProcessId(const char*) = 0;
-    virtual const char* getProcessName(int) = 0;
-    virtual void getProcessByName();
-    virtual void getProcessesByType();
-    virtual void selectProcess(int) = 0;
-    virtual hkResult createProcess(int) = 0;
-};
 class hkServerProcessHandler : public hkReferencedObject, public hkProcessHandler {};
-class hkSocket;
 struct hkVisualDebuggerClient {
     hkSocket* m_socket;
     hkServerProcessHandler* m_processHandler;
@@ -631,10 +618,6 @@ void hkVisualDebugger::SupressPollForNewClient(bool value)
 
 // @f4 0x1419c6970
 namespace ns_hkVisualDebugger_deleteClient {
-// Havok 2014.1 hkSocket.h
-class hkSocket : public hkReferencedObject
-{
-};
 
 // Havok 2014.1 hkServerProcessHandler.h
 class hkServerProcessHandler : public hkReferencedObject
@@ -657,7 +640,6 @@ struct hkVisualDebuggerTrackedObject
 
 typedef void (__cdecl* hkVisualDebuggerTrackedObjectCallback)(void* ptr, const hkClass* klass, hkBool wasAdded, hkUlong tagId, void* userCallbackHandle);
 
-class hkProcessContext;
 
 class hkVisualDebugger : public hkReferencedObject
 {
@@ -865,13 +847,6 @@ hkArray<hkProcessContext*, hkContainerHeapAllocator>::~hkArray() {
 namespace ns_hkArray_hkVisualDebuggerClient_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419c70c0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -879,22 +854,6 @@ struct Elem {
     uint64_t f[2];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkVisualDebuggerClient_hkContainerHeapAllocator_dtor
@@ -1655,13 +1614,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_hkVisualDebuggerTrackedObject {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1419c7a30)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1669,22 +1621,6 @@ struct Elem {
     uint64_t f[3];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkVisualDebuggerTrackedObject
@@ -1855,7 +1791,6 @@ void hkStopwatch_getElapsedSeconds(int64_t *self)
 }
 
 // @f4 0x1419c7c40
-namespace ns_hkStopwatch_getElapsedTicks {
 struct hkStopwatch {
     uint64_t m_ticks_at_start;
     uint64_t m_ticks_total;
@@ -1876,7 +1811,6 @@ uint64_t hkStopwatch::getElapsedTicks()
     }
     return result;
 }
-}   // namespace ns_hkStopwatch_getElapsedTicks
 
 // @f4 0x1419c7d90
 namespace ns_hkArrayBase_hkStringPtr_indexOf {

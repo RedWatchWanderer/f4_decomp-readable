@@ -16,6 +16,7 @@
 #include "types/BGSLocationRefType.h"
 #include "types/BGSForcedLocRefType.h"
 #include "types/BGSNativeTerminalForm.h"
+#include "types/DestructibleObjectData.h"
 
 // @f4 0x1407f1a30
 namespace ns_ConcreteObjectFormFactory_BGSStoryManagerEventNode_118_93_5_ctor {
@@ -97,7 +98,6 @@ public:
     BGSLocalizedString fullName;   // +08
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
-class DestructibleObjectData;
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
 // A form's terminal.  src: PC_PDB_2019 (class name)
 class BGSTerminal;

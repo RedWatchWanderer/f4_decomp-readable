@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "types/hclShape.h"
+#include "types/hclAction.h"
 
 // @f4 0x141dd9d80
 #pragma push_macro("g_vectorfConstants")
@@ -15,7 +16,6 @@ namespace ns_hclSimClothInstance_ctor {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
 class hclSimClothInstance;
-class hclAction;
 class hclSimClothPose;
 class hclShape;
 class hclCollisionTriangles;

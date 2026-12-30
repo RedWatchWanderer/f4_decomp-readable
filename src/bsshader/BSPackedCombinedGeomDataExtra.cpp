@@ -31,6 +31,8 @@
 #include "shared/OwnedObject.h"
 #include "fields/BSPackedCombinedSharedGeomDataExtra.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSPackedCombinedGeomDataExtra.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x142843080
 namespace ns_BSPackedCombinedGeomDataExtra_LinkObject {
@@ -2369,11 +2371,6 @@ struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 // src: PDB 1.10.155 (struct template BSTScatterTableEntry: the storage policy base, the link, QKey and QValue)
 template <class TLookup, class TStored, template <class, class> class TStorage>
@@ -2817,11 +2814,6 @@ public:
 
 extern Renderer* IRendererResourceManager_pInstance;
 
-struct BSPackedCombinedGeomDataExtra
-{
-    uint8_t unk00[0xa8];
-    bool bOwnShapeData;
-};
 
 // The KillTable functor (a lambda capturing its owner).
 struct Killer

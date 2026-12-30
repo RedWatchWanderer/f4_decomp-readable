@@ -2,6 +2,7 @@
 #include "shared/BSTValueEvent.h"
 #include "BSTEventSink.h"
 #include "types/ExperienceMeterDisplayData.h"
+#include "types/ExperienceMeterDisplayEvent.h"
 
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}
@@ -39,7 +40,6 @@ public:
 };
 
 
-class ExperienceMeterDisplayEvent : public BSTValueEvent<ExperienceMeterDisplayData> {};
 
 
 template <class T>

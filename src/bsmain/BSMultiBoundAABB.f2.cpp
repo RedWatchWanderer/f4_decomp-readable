@@ -216,7 +216,6 @@ struct NiPoint3 { float x, y, z;
     NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
     NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
-struct NiPlane { NiPoint3 m_kNormal; float m_fConstant; };
 struct P3A { float x, y, z; uint32_t pad; };
 struct BSMultiBoundAABB { uint8_t unk00[32]; P3A Center; P3A HalfExtents; };
 static int classify(float d)

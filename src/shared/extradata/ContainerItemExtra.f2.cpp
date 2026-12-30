@@ -32,14 +32,6 @@ bool ContainerItemExtra::IsDefault()
 }   // namespace ns_ContainerItemExtra_IsDefault
 
 // @f4 0x14007eb10
-namespace ns_ContainerItemExtra_IsEmpty {
-class TESForm;
-struct ContainerItemExtra {
-    TESForm* pOwnerForm;
-    uint8_t unk08[8];
-    float fHealthMult;
-    bool IsEmpty() const;
-};
 
 extern const float real_3f800000;
 
@@ -48,7 +40,6 @@ bool ContainerItemExtra::IsEmpty() const
 {
     return !pOwnerForm && fHealthMult == real_3f800000;
 }
-}   // namespace ns_ContainerItemExtra_IsEmpty
 
 // @f4 0x14007ec90
 namespace ns_ContainerItemExtra_AddToExtraDataList {

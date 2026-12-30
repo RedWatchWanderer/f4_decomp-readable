@@ -9,6 +9,7 @@
 #include "BSSimpleList.h"
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
+#include "types/BGSMusicType.h"
 
 // @f4 0x140e8fe80
 namespace ns_BGSPlayerMusicChanger_lambda_3917b636_operator_call {
@@ -151,7 +152,6 @@ struct ReleaseArgs
 void BSMusicEvent_ProcessEvent(ReleaseArgs* args);
 
 // Object whose owned pointer is cleared by this function.
-class BGSMusicType;
 struct BGSPlayerMusicChanger
 {
     char reserved[0x18];
@@ -200,7 +200,6 @@ extern "C" uint8_t str_empty;
 extern "C" uint8_t BGSMusicType_RTTI_Type_Descriptor;
 extern "C" uint8_t TESForm_RTTI_Type_Descriptor;
 
-class BGSMusicType;
 struct BGSPlayerMusicChanger {
     uint8_t unk00[0x18];
     void* pLastCellMusic;

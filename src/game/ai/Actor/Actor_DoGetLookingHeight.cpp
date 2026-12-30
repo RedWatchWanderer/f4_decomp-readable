@@ -26,6 +26,7 @@
 #include "types/BSAnimationGraphManager.h"
 #include "types/BSAnimationGraphChannel.h"
 #include "types/BShkbAnimationGraph.h"
+#include "NiAVObject.h"
 
 // src: PC_PDB_2019 0x140dc3450 (function name and parameter)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and layout names of the stand-in
@@ -156,7 +157,6 @@ public:
 
 
 
-class NiAVObject;
 template <class TElement> class BSScrapArray;
 template <class T, template <class> class TRef> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;

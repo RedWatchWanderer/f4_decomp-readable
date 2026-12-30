@@ -54,7 +54,6 @@ void hkStdioStreamReader_dtor(hkStdioStreamReader* reader)
 }   // namespace ns_hkStdioStreamReader_dtor
 
 // @f4 0x141896cf0
-namespace ns_hkStdioStreamReader_read {
 // hkStdioStreamReader (Havok): stream reader over a stdio file handle.
 class hkStdioStreamReader
 {
@@ -77,7 +76,6 @@ int hkStdioStreamReader::read(void* buf, int nbytes)
     }
     return nread;
 }
-}   // namespace ns_hkStdioStreamReader_read
 
 // @f4 0x141896d30
 namespace ns_hkStdioStreamReader_isOk {

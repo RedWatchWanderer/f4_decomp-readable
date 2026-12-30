@@ -2211,11 +2211,6 @@ void hkGeometry_operator_new(unsigned long long value)
 
 // @f4 0x1417be9a0
 namespace ns_hkArrayBase_hkDisplayGeometry_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -2803,13 +2798,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[16];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

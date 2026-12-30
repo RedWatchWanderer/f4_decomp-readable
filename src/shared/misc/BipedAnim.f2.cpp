@@ -9,10 +9,10 @@
 #include "types/BSLight.h"
 #include "types/NiCollisionObject.h"
 #include "types/NiNode.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x1401c4b90
 namespace ns_BipedAnim_lambda_b5488091_operator_call {
-class NiTimeController;
 class TESObjectREFR;
 
 // src: RTTI and the scene graph runtime type hierarchy.

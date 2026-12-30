@@ -854,7 +854,6 @@ float BSPathingSolution::FindMaximumSpeedAtDistanceAheadOfParameter(float parame
 
 // @f4 0x1424a07f0
 namespace ns_FindClosestPointFunctor {
-struct NiPoint3 { float x, y, z; };
 void BSNavmeshMath_ProjectPointOntoSegment_float(NiPoint3* a, NiPoint3* b, NiPoint3* c, float* t, NiPoint3* out);
 
 bool FindClosestPointFunctor(NiPoint3* a, NiPoint3* b, NiPoint3* c, NiPoint3* closest, float* distance, float* t)
@@ -905,25 +904,6 @@ namespace
 
 // @f4 0x1424a0c20
 namespace ns_BSPathingSolution_FindClosestPointOnPathImpl {
-struct NiPoint3
-{
-    float x, y, z;
-
-    NiPoint3()
-    {
-    }
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z)
-    {
-    }
-
-    NiPoint3 &operator=(const NiPoint3 &other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 
 extern const NiPoint3 NiPoint3_ZERO;
 extern const float real_41200000;
@@ -1009,21 +989,6 @@ void BSPathingSolution_FindClosestPointOnPathImpl(const BSPathingSolution* path,
 
 // @f4 0x1424a0f20
 namespace ns_BSPathingSpline_FindClosestPointOnSpline {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-    NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
-    NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
-
-    NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3 &operator=(const NiPoint3 &p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-};
 struct BSPathingSpline {
     NiPoint3 cubic, quadratic, linear, origin;
     NiPoint3 plane;

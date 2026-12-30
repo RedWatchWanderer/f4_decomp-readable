@@ -22,6 +22,7 @@
 #include "shared/Point3.h"
 #include "NiPoint3.h"
 #include "shared/CombatPathT.h"
+#include "types/CombatPathingGoalPolicyFollow.h"
 
 // @f4 0x141216160
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatPathUtilities_32 {
@@ -7181,10 +7182,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct CombatPathingGoalPolicyFollow
-{
-	char data[0x8];
-};
 
 struct Object
 {

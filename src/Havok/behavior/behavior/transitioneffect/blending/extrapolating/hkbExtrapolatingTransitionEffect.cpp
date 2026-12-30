@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkbContext.h"
 
 // @f4 0x141ed55f0
 namespace ns_hkbExtrapolatingTransitionEffect_activate {
@@ -50,11 +51,6 @@ struct hkbExtrapolatingTransitionEffect
 
 class hkbCharacter;
 class hkbBehaviorGraph;
-struct hkbContext
-{
-    hkbCharacter* m_character;
-    hkbBehaviorGraph* m_rootBehavior;
-};
 
 void hkbBlendingTransitionEffect_update(hkbExtrapolatingTransitionEffect* source, hkbContext* target);
 void hkbBehaviorGraph_requestUpdateActiveNodes(void* context, hkbContext* target, hkbExtrapolatingTransitionEffect* source, bool flag);

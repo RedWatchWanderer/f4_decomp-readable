@@ -5,12 +5,12 @@
 
 #include "havok_base.h"
 #include "types/hkRefCountedProperties.h"
+#include "types/hknpShapeSignals.h"
 
 struct hknpShapeCollector;
 namespace hknpShapeType {
 enum Enum : int;
 }
-class hknpShapeSignals;
 class hkcdVertex;
 struct hkcdGsk {
   struct Cache;

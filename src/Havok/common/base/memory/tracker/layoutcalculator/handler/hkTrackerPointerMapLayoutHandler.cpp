@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkStringMapOperations.h"
 #include "shared/hkCachedHashMap.h"
+#include "types/hkTrackerTypeTreeCache.h"
 
 // @f4 0x141ac5710
 // Havok 2014.1 hkSubString.h
@@ -91,19 +92,6 @@ class hkTrackerTypeTreeNode
 
 // Havok 2014.1 hkTrackerTypeTreeCache.h
 
-class hkTrackerTypeTreeCache : public hkReferencedObject
-
-{
-
-	public:
-
-		typedef hkTrackerTypeTreeNode Node;
-
-		typedef hkTrackerTypeTreeNode::Type Type;
-
-		const Node* newNamedNode(Type type, const char* name, hkBool allocName = true);
-
-};
 
 // Havok 2014.1 hkCachedHashMap.h
 

@@ -7,6 +7,7 @@
 #include "shared/HandleManager.h"
 #include "shared/IAIWorldLocation.h"
 #include "types/ActorPackageData.h"
+#include "types/PackageTarget.h"
 
 // @f4 0x140f56bc0
 namespace ns_GuardActorPackageData_LoadGame {
@@ -162,7 +163,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-class PackageTarget;
 
 
 // Per-actor data of a guard package.  src: PC_PDB_2019 GuardActorPackageData (layout)

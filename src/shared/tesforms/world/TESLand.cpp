@@ -70,6 +70,10 @@
 #include "types/FORM.h"
 #include "types/FORM_GROUP.h"
 #include "types/TESModel.h"
+#include "types/COORD_DATA.h"
+#include "types/ExtraDataList.h"
+#include "types/INTERIOR_DATA.h"
+#include "types/NavMeshArray.h"
 
 // @f4 0x14039c3b0
 namespace ns_TESLand_lambda_3917b636_operator_call {
@@ -510,12 +514,6 @@ void TESObjectLAND::TESObjectLAND_SetAltered(bool altered)
 namespace ns_TESObjectLAND_BelongsInGroup {
 extern uint32_t formEnumString_2_iFormString;
 
-struct FORM {
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t iFormID;
-};
 
 struct TESForm {
     void** vtable;
@@ -1035,13 +1033,6 @@ struct Unknown_Array {
 
 // An entry whose identity is the pointer at +0x20.
 class BGSTextureSet;
-struct TESLandTexture {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint64_t unk18;
-    BGSTextureSet* pTextureSet;
-};
 
 extern TESLandTexture* pDefText;
 
@@ -2425,23 +2416,8 @@ bool TESObjectLAND::GetLandHeight(const COORD_DATA& coords, float& height)
 namespace ns_TESObjectLAND_GetLandHeight_NiPoint3 {
 extern float real_c5000000;
 
-struct COORD_DATA {
-    void* Cellpoint;
-    void* Blockpoint;
-    void* Block;
-    void* field18;
-    void* field20;
-    void* field28;
-    void* field30;
-    void* field38;
-    void* field40;
-    void* field48;
-};
 
 class TESFileArray;
-class ExtraDataList;
-class INTERIOR_DATA;
-class NavMeshArray;
 struct TESObjectCELL {
     void* field00;
     TESFileArray* SourceFiles;
@@ -2590,13 +2566,6 @@ namespace ns_TESObjectLAND_GetLandColor_COORD_DATA {
 struct Target;
 struct Arg;
 
-// src: reasoned name
-struct COORD_DATA {
-    char unknown000[0x18];
-    uint32_t iBlock;
-    char unknown01c[0x20];
-    uint32_t iVertidx;
-};
 
 void TESObjectLAND_GetColorA(Target* target, uint32_t first, uint32_t second, Arg* arg);
 
@@ -2695,9 +2664,6 @@ bool TESObjectLAND::GetLandColor(const NiPoint3& point, NiColorA& color)
 
 // @f4 0x1403a4560
 namespace ns_TESObjectLAND_GetColorA {
-struct NiColorA {
-    float r, g, b, a;
-};
 
 extern NiColorA NiColorA_WHITE;
 
@@ -2850,10 +2816,6 @@ namespace ns_TESObjectLAND_VertexInRect {
 // TESObjectLAND VertexInRect, tests a cell relative vertex against a world rectangle
 
 
-class NiPoint3 {
-public:
-    float x, y, z;
-};
 
 class TESObjectCELL {
 public:
@@ -2868,7 +2830,6 @@ public:
     int iY;
 };
 
-class QueuedFile;
 class TESObjectLAND {
 public:
     bool TESObjectLAND_VertexInRect(tagRECT* apRect, const NiPoint3& aPoint);
@@ -2949,7 +2910,6 @@ void* TESObjectLAND_GetDefTriListBLOCK()
 // @f4 0x1403a5f80
 namespace ns_TESObjectLAND_RunGeometryEnum_NiPoint3 {
 struct TESObjectLAND;
-struct NiPoint3;
 struct Localm18;
 
 struct TESObjectLAND
@@ -2959,12 +2919,6 @@ struct TESObjectLAND
     void RunGeometryEnum(const NiPoint3& apArg1, float afArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4);
 };
 
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-};
 
 struct Localm18
 {
@@ -4575,14 +4529,6 @@ ConcreteFormFactory<TESObjectLAND, 75>::~ConcreteFormFactory()
 
 // @f4 0x1403a9e20
 namespace ns_hkArray_hknpBSMaterial_hkContainerHeapAllocator_dtor {
-// A 24-byte polymorphic array element. Only the virtual destructor participates here: it is
-// invoked without deleting (flags 0), so the array clears elements before the block is freed.
-// The two pointer members are the element's own payload; the clear loop never touches them.
-struct hknpBSMaterial {
-    virtual ~hknpBSMaterial();
-    void* owner;   // +0x08
-    void* next;    // +0x10
-};
 
 // A dynamic array of Element: block pointer at +0x0, element count at +0x8, and a capacity
 // word at +0xC whose two high bits are flags (0x80000000 marks the array as holding no block).
@@ -5416,21 +5362,11 @@ void BSGeometry::BSGeometry_SetProperty(NiShadeProperty* other)
 }   // namespace ns_BSGeometry_SetProperty
 
 // @f4 0x1403aa960
-namespace ns_TESLandTexture_SetTextureSet {
 class BGSTextureSet;
-struct TESLandTexture {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* pTextureSet;
-    void SetTextureSet(BGSTextureSet* value);
-};
 
 void TESLandTexture::SetTextureSet(BGSTextureSet* value) {
     pTextureSet = value;
 }
-}   // namespace ns_TESLandTexture_SetTextureSet
 
 // @f4 0x1403aa970
 struct Vector2
@@ -5476,12 +5412,6 @@ uint16_t DirectX_PackedVector_XMConvertFloatToHalf(float Value)
 // @f4 0x1403aaa10
 namespace ns_hkArrayBase_hknpBSMaterial_clearAndDeallocate {
 
-class hknpBSMaterial
-{
-public:
-    virtual ~hknpBSMaterial();
-    char pad08[0x10];
-};
 
 struct Array
 {

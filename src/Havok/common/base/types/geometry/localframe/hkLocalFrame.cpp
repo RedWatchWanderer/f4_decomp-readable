@@ -112,7 +112,6 @@ namespace ns_hkLocalFrame_getDescendants {
 typedef float hkReal;
 
 
-class hkLocalFrameCollector;
 class hkLocalFrameGroup;
 
 class hkLocalFrame : public hkReferencedObject

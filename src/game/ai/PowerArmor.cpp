@@ -77,6 +77,11 @@
 #include "types/BGSInventoryItem.h"
 #include "types/BSGeometry.h"
 #include "types/TESConditionItem.h"
+#include "types/BGSMessageIcon.h"
+#include "types/BGSKeywordForm.h"
+#include "types/TESHitEvent.h"
+#include "types/ContainerObject.h"
+#include "types/TESContainer.h"
 
 // @f4 0x1409cb090
 namespace ns_PowerArmor_lambda_3917b636_operator_call {
@@ -327,10 +332,6 @@ extern "C" void* TESRace_GetBodyPartData(void* self);
 extern "C" void* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(void* self, int flag);
 
 class TESRace;
-struct Actor {
-    uint8_t unk00[0x418];
-    TESRace* pRace;
-};
 
 extern "C" void* PowerArmor_GetInternalHeadCondition(Actor& self)
 {
@@ -2637,7 +2638,6 @@ void* TESObjectREFR::PowerArmor_GetBatteryObject()
 
 // @f4 0x1409d19a0
 namespace ns_PowerArmor_RestoreBattery {
-class Actor;
 struct ActorValueInfo;
 
 // Field names and order from the game's type information. // src: PDB 1.10.155
@@ -7878,11 +7878,6 @@ class TESIcon : public TESTexture
 {
 };
 
-class BGSMessageIcon : public BaseFormComponent
-{
-public:
-    TESIcon Icon;
-};
 
 class TESBipedModelForm : public BaseFormComponent
 {
@@ -8975,10 +8970,6 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_76959bb4
 
 // @f4 0x1409d84d0
 namespace ns_BGSInventoryList_ForEach_lambda_76959bb4 {
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-};
 struct Registry;
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -10710,11 +10701,6 @@ public:
 };
 
 
-class BGSPickupPutdownSounds : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
 class TESBipedModelForm : public BaseFormComponent {
 public:
@@ -10918,7 +10904,6 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject<ContainerTexture
 
 // @f4 0x1409d9530
 namespace ns_TESContainer_ForEachContainerObject_lambda_4ddb5175 {
-struct Form;
 
 struct ContainerObject
 {
@@ -11361,11 +11346,6 @@ public:
 };
 
 
-class BGSPickupPutdownSounds : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
 class TESBipedModelForm : public BaseFormComponent {
 public:
@@ -11577,17 +11557,7 @@ struct Target {
 };
 
 class TESBoundObject;
-struct ContainerObject {
-    uint32_t i_count;
-    uint32_t field_04;
-    TESBoundObject* pObj;
-};
 
-struct TESContainer {
-    uint64_t field_00;
-    ContainerObject** pContainerObjectsA;
-    uint32_t uiNumContainerObjects;
-};
 
 struct Holder {
     Target* target;
@@ -12775,19 +12745,6 @@ void BGSKeywordForm::ForEachKeyword<FindFrameArmorFunctor>(const FindFrameArmorF
 
 // @f4 0x1409dae60
 namespace ns_BGSKeywordForm_ForEachKeyword_lambda_310473cb {
-struct BGSKeywordForm {
-    virtual void unk00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void* GetDefaultKeyword();
-    void* field08;
-    void** pKeywordsA;
-    uint32_t uiNumKeywords;
-};
 
 struct Context {
     void* outPtr;
@@ -13528,7 +13485,6 @@ public:
     BSContainer::ForEachResult ForEach(QueueAddonsFunctor& functor) const;
 };
 
-class BGSKeyword;
 class TBO_InstanceData;
 
 
@@ -13800,7 +13756,6 @@ public:
     BSContainer::ForEachResult ForEach(SetAddonTextureDegradeFunctor& functor) const;
 };
 
-class BGSKeyword;
 class TBO_InstanceData;
 
 
@@ -14897,7 +14852,6 @@ void* BSTEventSink<TESTriggerLeaveEvent>::BSTEventSink_TESTriggerLeaveEvent_scal
 
 // @f4 0x1409dc8c0
 namespace ns_BSTEventSink_TESHitEvent_scalar_deleting_dtor {
-class TESHitEvent;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised

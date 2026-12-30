@@ -24,6 +24,8 @@
 #include "types/NiStringPalette.h"
 #include "types/BSAnimNote.h"
 #include "types/NiInterpController.h"
+#include "types/NiNode.h"
+#include "types/NiDefaultAVObjectPalette.h"
 
 // @f4 0x141c11d00
 namespace ns_NiControllerSequence_CreateClone {
@@ -94,15 +96,6 @@ struct NiMemObject {
     return manager().Allocate(bytes, 0, false);
   }
   static void operator delete[](void *p) { manager().Deallocate(p, false); }
-};
-class BSFixedString {
-public:
-  const char *data;
-  void BSFixedString_ctor();
-  BSFixedString() { BSFixedString_ctor(); }
-  ~BSFixedString();
-  BSFixedString &BSFixedString_operator_assign(const BSFixedString &);
-  BSFixedString &operator=(const BSFixedString &s) { return BSFixedString_operator_assign(s); }
 };
 class NiObject;
 void NiObject_ctor(NiObject *);
@@ -186,16 +179,6 @@ namespace ns_NiControllerSequence_AddInterpolator_BSFixedString {
 // NiControllerSequence::AddInterpolator: fills an IDTag from the five name
 // strings and forwards to the IDTag overload of AddInterpolator.
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& rhs);
-
-private:
-    const char* m_data;
-};
 
 
 class NiControllerSequence
@@ -636,11 +619,6 @@ public:
     MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), p, false);
   }
 };
-class BSFixedString {
-public:
-  const char *data;
-  ~BSFixedString();
-};
 class NiObject {
 public:
   virtual ~NiObject();
@@ -727,19 +705,6 @@ namespace ns_NiControllerSequence_SetPriority {
 // src: PC_PDB_2019 0x141c16cd0 (function name, parameter names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
 
-// src: PDB 1.10.155 (member, the constructor from text, the destructor, QString); a private stand-in until include/
-// has it
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    const char* QString() const;
-
-private:
-    void* pData;
-};
 
 // src: PDB 1.10.155 (members, GetBaseRTTI): a class's run-time type: its name and its base class's type
 class NiRTTI
@@ -802,7 +767,6 @@ private:
     BSFixedString m_kString;
 };
 
-class NiNode;
 
 // src: PDB 1.10.155 (base, member, virtual slot 46, GetParent); the slots this function does not call are named by
 // their vtable offsets
@@ -861,10 +825,6 @@ private:
     NiNode* m_pkParent;
 };
 
-// src: PDB 1.10.155 (base)
-class NiNode : public NiAVObject
-{
-};
 
 // src: PDB 1.10.155 (members, the nested InterpArrayItem and IDTag with GetAVObjectName, SetPriority and its
 // parameters)
@@ -1042,10 +1002,6 @@ class NiInterpolator : public NiObject
 {
 };
 
-// src: PDB 1.10.155 (base)
-class NiInterpController : public NiObject
-{
-};
 
 // src: PDB 1.10.155 (base)
 class NiTextKeyExtraData : public NiObject
@@ -1053,7 +1009,6 @@ class NiTextKeyExtraData : public NiObject
 };
 
 
-class NiControllerManager;
 
 extern const unsigned char NiBlendInterpolator_INVALID_INDEX;   // NiBlendInterpolator::INVALID_INDEX (src: PDB 1.10.155)
 
@@ -1451,10 +1406,6 @@ struct InterpArrayItem {
     void* pad;
 };
 
-class NiDefaultAVObjectPalette {
-public:
-    unsigned int GetObjectCount();
-};
 
 class NiAVObjectPalette {
 public:

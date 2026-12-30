@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include <stdint.h>
 #include <new>
+#include "types/bhkPhysicsSystem.h"
 
 // @f4 0x141d7e8b0
 uint64_t NiCollisionObject_CopyMembers();
@@ -423,7 +424,6 @@ void bhkNPCollisionObject::ForceNoSync()
 // @f4 0x141d7eff0
 namespace ns_bhkNPCollisionObject_ctor_uint {
 struct bhkNPCollisionObject;
-struct bhkPhysicsSystem;
 
 struct bhkNPCollisionObject
 {
@@ -435,11 +435,6 @@ struct bhkNPCollisionObject
     int uiSystemBodyIdx; // +0x28
 };
 
-struct bhkPhysicsSystem
-{
-    uint8_t pad0[0x8];
-    int m_uiRefCount; // +0x8
-};
 
 
 extern unsigned char bhkNPCollisionObject_vftable[];

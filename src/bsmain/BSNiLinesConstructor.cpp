@@ -86,7 +86,6 @@ struct BSNiLinesConstructor;
 struct NiNode;
 
 class NiPoint3;
-class NiColorA;
 struct BSNiLinesConstructor
 {
     uint8_t pad0[0x8];

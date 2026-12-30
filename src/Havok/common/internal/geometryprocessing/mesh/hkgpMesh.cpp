@@ -34,6 +34,8 @@
 #include "types/hkGeometryProcessing.h"
 #include "types/hkgpConvexHull.h"
 #include "types/hkgpMeshBase.h"
+#include "types/hkGeometry.h"
+#include "shared/HeapAllocator.h"
 
 // @f4 0x141947120
 namespace ns_hkMath_quadSinCos_hkgpMesh {
@@ -1540,10 +1542,6 @@ void hkgpMesh::invalidateConvexHull()
 // @f4 0x14194b9b0
 namespace ns_hkgpMesh_appendFromGeometry_hkTransformf {
 
-struct hkGeometry
-{
-    unsigned char data[0x30];
-};
 
 struct hkgpMesh
 {
@@ -2529,7 +2527,6 @@ public:
 extern hkgpMeshBase::Edge hkgpTopology_Edge_e_hkgpMeshBase; // ?e@?6??removePartFromClassification@hkgpMesh@@QEAAXHAEBVhkTransformf@@PEBV2@_N@Z@4UEdge@hkgpMeshBase@@A
 extern unsigned int hkgpTopology_Edge_local_static_guard_hkgpMeshBase;
 
-class hkgpConvexHull;
 
 // src: PDB 1.10.155 (member layout of hkgpMesh)
 class hkgpMesh
@@ -4780,16 +4777,6 @@ void hkArrayUtil_destruct_hkgpMesh(ItemList* lists, uint32_t count)
 
 // @f4 0x141959de0
 namespace ns_hkArrayUtil_destruct_hkgpMeshInternals {
-// src: PC_PDB_2019 0x141959de0
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -4798,26 +4785,6 @@ struct VertexPointer
 	char m_pad[16];
 };
 
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray()
-	{
-		m_size = 0;
-		if (m_capacityAndFlags >= 0)
-		{
-			hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-		}
-		m_data = 0;
-		m_capacityAndFlags = 0x80000000;
-	}
-};
 
 namespace hkTrait
 {
@@ -5909,12 +5876,6 @@ namespace ns_hkcdTreeQueries_ClosestFromPointWrapper_processLeaf {
 // forwards a leaf to the nearest-triangle policy with the wrapper's point and running squared distance.
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hkGeometryProcessing
-{
-    static hkSimdFloat32 squaredDistanceFromPointToTriangle(const hkVector4f& x, const hkVector4f& a, const hkVector4f& b,
-                                                            const hkVector4f& c, hkVector4f& projection,
-                                                            hkVector4f* barycentric);
-};
 
 struct hkgpMeshBase
 {
@@ -8923,13 +8884,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkgpMesh_SingleEdge_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1419616a0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -8937,22 +8891,6 @@ struct Elem {
     uint64_t f[5];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkgpMesh_SingleEdge_hkContainerHeapAllocator_dtor
@@ -9709,13 +9647,6 @@ template struct hkArray<Elem>;
 namespace ns_hkgpMeshInternals_SimpleCollector_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141962440)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -9723,22 +9654,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkgpMeshInternals_SimpleCollector_dtor
@@ -13487,9 +13402,6 @@ namespace hkgpMeshBase
     };
 }
 
-struct hkContainerHeapAllocator
-{
-};
 
 struct MeshList;
 
@@ -17618,11 +17530,6 @@ bool* hkPointerMap_hasKey_Vertex(Object* object, bool* result, long long key)
 
 // @f4 0x14196f0f0
 namespace ns_hkgpMesh_FanEdgeCollector_incVerticesTag {
-struct Edge {
-    void* object;
-    uint32_t flags;
-    uint32_t unk0c;
-};
 
 struct FanEdgeCollector {
     Edge* m_edges_m_data;
@@ -18300,12 +18207,6 @@ struct hkgpMeshBase
         Vertex* m_vertices[3];
     };
 };
-struct hkGeometryProcessing
-{
-    static hkSimdFloat32 squaredDistanceFromPointToTriangle(const hkVector4f& point,
-        const hkVector4f& a, const hkVector4f& b, const hkVector4f& c,
-        hkVector4f& normal, hkVector4f* coordinates);
-};
 struct NearestFeaturePolicy
 {
     hkVector4f m_normal;
@@ -18774,11 +18675,6 @@ void hkArray::hkArray_pushBack_hkgpTriangulatorType(const Elem* value)
 
 // @f4 0x141974a70
 namespace ns_hkArray_hkgpMeshBase_Edge_hkContainerHeapAllocator_pushBack {
-struct Edge
-{
-    void* object;
-    void* associatedObject;
-};
 
 struct EntryArray
 {
@@ -18787,7 +18683,6 @@ struct EntryArray
     uint32_t capacityAndFlags;
 };
 
-struct HeapAllocator;
 extern HeapAllocator hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(HeapAllocator* allocator, EntryArray* array, uint32_t elementSize);
@@ -19971,11 +19866,6 @@ template void hkArray<hkArray<hkgpMeshInternals::VertexPointer, hkContainerHeapA
 
 // @f4 0x141977c40
 namespace ns_hkgpMesh_FanEdgeCollector_setVerticesTag {
-struct Edge {
-    void* object;
-    uint32_t flags;
-    uint32_t unk0c;
-};
 
 struct FanEdgeCollector {
     Edge* m_edges_m_data;

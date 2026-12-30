@@ -472,10 +472,6 @@ void hkbHandIkDriver::resetInternal(const hkbContext &context, const hkbHandIkDr
 
 // @f4 0x14187b800
 namespace ns_hkbHandIkDriver_doArmIKModelSpace {
-class hkLocalFrame {
-public:
-  void getTransformToRoot(hkTransformf &transform) const;
-};
 
 class hkaSkeleton;
 class hkaPose {

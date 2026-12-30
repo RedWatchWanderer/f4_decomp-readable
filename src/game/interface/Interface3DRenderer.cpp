@@ -40,6 +40,9 @@
 #include "types/NiAlphaProperty.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/NiCollisionObject.h"
+#include "types/NiTimeController.h"
+#include "types/NiRTTI.h"
+#include "types/NiSwitchNode.h"
 
 // @f4 0x140ae5890
 namespace ns_Interface3D_Renderer_KillSDM {
@@ -445,7 +448,6 @@ void Interface3D_Renderer_MainScreen_SetBackgroundMode(FieldHolder_u32_5c* holde
 // @f4 0x140ae5ec0
 namespace ns_Interface3D_Renderer_MainScreen_SetScreenAttached3D {
 struct Renderer;
-struct NiAVObject;
 struct Object3;
 
 struct Renderer
@@ -457,11 +459,6 @@ struct Renderer
     void MainScreen_SetScreenAttached3D(NiAVObject* apArg2);
 };
 
-struct NiAVObject
-{
-    uint8_t pad0[0x8];
-    int m_uiRefCount; // +0x8
-};
 
 struct Object3
 {
@@ -795,11 +792,6 @@ void Renderer::Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking(con
 
 // @f4 0x140ae6390
 namespace ns_Interface3D_Renderer_SupportsScreenAttached3DMasking {
-// True when either of the two entries at +0x220 and +0x228 passes BSFixedString_QLength.
-struct BSFixedString
-{
-	void* pData;
-};
 
 int BSFixedString_QLength(BSFixedString* a_entry);
 
@@ -1170,7 +1162,6 @@ void* Interface3D_Renderer_Offscreen_QPipboyEffectControl(MemberOwnerbc* owner)
 
 // @f4 0x140ae6a50
 namespace ns_Interface3D_Renderer_Highlight_SetElement {
-class NiAVObject;
 struct Renderer;
 struct VatsEffectTarget;
 
@@ -1628,11 +1619,6 @@ struct NiPointer
     T* object;
 };
 
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 #pragma pack(push, 4)
 struct Record
@@ -4522,11 +4508,8 @@ uint32_t Traverse(NiAVObject* obj, Functor& fn) {
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_e1396b87 {
 class NiAVObject;
 class NiNode;
-class NiTimeController;
 
 
-class NiRTTI;
-class NiSwitchNode;
 class BSFadeNode;
 
 // Slot names follow which classes override them in the vtables

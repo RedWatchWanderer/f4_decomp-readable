@@ -11,23 +11,17 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
+#include "types/BGSLocation.h"
 
 // @f4 0x1407e62e0
 namespace ns_BGSKillActorEvent_ctor {
 struct LocalReference;
 
-struct TESObjectREFR;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,LocalReference*);
 
-struct TESObjectREFR
-{
-    uint8_t unk00[0x28];
-    uint32_t m_uiRefCount;
-};
 
-class BGSLocation;
 struct BGSKillActorEvent
 {
     uint32_t hVictim;
@@ -71,20 +65,12 @@ BGSKillActorEvent* BGSKillActorEvent_ctor(BGSKillActorEvent* out, TESObjectREFR*
 
 // @f4 0x1407e6380
 namespace ns_BGSAssualtActorEvent_ctor {
-struct TESObjectREFR;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* handle, TESObjectREFR* reference);
 
-// A reference object; only its handle bits are read here.
-struct TESObjectREFR
-{
-    uint8_t unk00[0x28];
-    uint32_t m_uiRefCount;  // 0x28
-};
 
 // A pair of handles with the pointer and flag that travel with them.
-class BGSLocation;
 struct BGSAssualtActorEvent
 {
     uint32_t hVictim;       // 0x00
@@ -127,16 +113,10 @@ BGSAssualtActorEvent* BGSAssualtActorEvent_ctor(BGSAssualtActorEvent* out, TESOb
 namespace ns_BGSTriggerMineExplosionEvent_ctor {
 struct LocalReference;
 
-struct TESObjectREFR;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,LocalReference*);
 
-struct TESObjectREFR
-{
-    uint8_t unk00[0x28];
-    uint32_t m_uiRefCount;
-};
 
 struct BGSTriggerMineExplosionEvent
 {

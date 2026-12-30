@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "types/hclTransformSetUsageTracker.h"
+#include "types/hclBufferUsageTracker.h"
 
 // @f4 0x141fb2930
 namespace ns_hclObjectSpaceDeformer_flagVerticesWritten {
@@ -12,10 +13,6 @@ namespace hclBufferUsage {
     };
 }
 
-class hclBufferUsageTracker {
-public:
-    void flagVertexWritten(unsigned int bufferIndex, unsigned int vertexIndex, hclBufferUsage::Component component);
-};
 
 struct FourBlendEntryBlock {
     unsigned short m_vertexIndices[16];

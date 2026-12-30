@@ -27,6 +27,8 @@
 #include "types/Hazard.h"
 #include "types/TESObjectCELL.h"
 #include "types/SpawnData.h"
+#include "BSSoundHandle.h"
+#include "types/ActorCause.h"
 
 // @f4 0x140fba9c0
 namespace ns_Hazard_lambda_3917b636_operator_call {
@@ -70,13 +72,6 @@ struct Info {
 };
 
 class BGSHazard;
-struct SpawnData {
-    BGSHazard* pHazard;
-    uint8_t unk08[0x38];
-    float fDuration;
-    float fRadius;
-    float fMagnitude;
-};
 
 struct EffectSetting {
     uint8_t unk00[0x70];
@@ -167,15 +162,6 @@ public:
     BSTArrayBase base;
 };
 
-// A hazard reference: the form part, then the handle-counted part.
-// src: PC_PDB_2019 (Hazard)
-class Hazard
-{
-public:
-    unsigned char formData[0x20];    // 0x00
-    void* pRefObjectVtable;          // 0x20
-    unsigned int m_uiRefCount;         // 0x28
-};
 
 // The hazard manager.
 // src: PC_PDB_2019 (Hazard::Manager)
@@ -2024,9 +2010,6 @@ bool Hazard_OnAddCellPerformQueueReference(const Hazard*)
 
 // @f4 0x140fbc440
 namespace ns_Hazard_StartSounds {
-struct BSSoundHandle {
-    uint8_t unk00[0x10];
-};
 
 struct BGSSoundDescriptorForm {
     uint8_t unk00[0x20];
@@ -2629,7 +2612,6 @@ public:
     }
 };
 
-class ActorCause;
 class BGSHazard;
 
 // src: PC_PDB_2019 (Hazard::Manager by name; its layout here is only what this function reads: the handles of the

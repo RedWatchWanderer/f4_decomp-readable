@@ -577,7 +577,6 @@ bool BSPathing::GetNavmeshNormalForLocation(BSPathingLocation& aLocation, NiPoin
 // @f4 0x14248f400
 namespace ns_BSPathing_DoAABBsOverlap {
 class BSPathing;
-struct NiPoint3 { float x, y, z; };
 
 uint8_t BSPathing_DoAABBsOverlap(const BSPathing* unused, const NiPoint3& a, const NiPoint3& b, const NiPoint3& c, const NiPoint3& d)
 {
@@ -1470,12 +1469,7 @@ unsigned int BSTArray_Add_BSPathfind(RefArray* array, RefCounted* item)
 
 // @f4 0x142495810
 namespace ns_BSTArray_Add_BSFastNavmeshEdgeLocation_BSNavmesh {
-struct NiPoint3
-{
-    float x, y, z;
-};
 
-class BSNavmesh;
 struct BSFastNavmeshEdgeLocation
 {
     void* pNavmesh;                  // 0x00
@@ -2348,7 +2342,6 @@ struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
         : BSFastNavmeshEdgeHandle(mesh, triangle, edge), Location(point) {}
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 protected:
     ScrapHeap* pScrapHeap;

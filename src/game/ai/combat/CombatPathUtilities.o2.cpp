@@ -64,13 +64,19 @@
 #include "types/CombatPathingGoalPolicyDistract.h"
 #include "types/CombatPathingGoalPolicyFindTargetLocation.h"
 #include "types/CombatPathingGoalPolicyFlank.h"
+#include "Actor.h"
+#include "shared/CombatPathController.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "shared/CombatPathT.h"
+#include "types/BGSWorldLocation.h"
+#include "AITimer.h"
 
 // @f4 0x141209ec0
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor {
 // src: PDB 1.10.155
 
 // src: PDB 1.10.155 - destination location for combat path
-class TESForm;
 struct CombatPathDestinationLocation
 {
     Vector3 Point;
@@ -561,23 +567,10 @@ public:
 };
 
 // src: RTTI (goal policies whose request copy is not inlined)
-class CombatPathingGoalPolicyReturnToCombatArea;
-class CombatPathingGoalPolicyInvestigateLocation;
 class CombatPathingSearchPolicyCharge;
-class CombatPathingGoalPolicyDistract;
 class CombatPathingSearchPolicyDistract;
-class CombatPathingGoalPolicyFindTargetLocation;
-class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
 
-// src: RTTI (CombatPathRequestGeneric<Goal, Search>)
-template <class Goal, class Search>
-class CombatPathRequestGeneric {
-public:
-    CombatPathSmartPointer request;
-    Goal goal;
-    Search search;
-};
 
 // src: RTTI (CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea, ...>: its copy constructor is a call)
 template <>
@@ -1008,11 +1001,6 @@ public:
 };
 
 // src: RTTI (goal policies whose request copy is not inlined)
-class CombatPathingGoalPolicyReturnToCombatArea;
-class CombatPathingGoalPolicyInvestigateLocation;
-class CombatPathingGoalPolicyDistract;
-class CombatPathingGoalPolicyFindTargetLocation;
-class CombatPathingGoalPolicyFlank;
 
 // src: RTTI (CombatPathRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
@@ -2360,11 +2348,6 @@ struct Location
     uint32_t flags;
 };
 
-struct AITimer
-{
-    uint32_t fStartTime;
-    uint32_t fTargetTime;
-};
 
 struct CombatPathDestinationRef
 {
@@ -3483,11 +3466,7 @@ public:
     HoverWaypointArray waypoints;
 };
 
-class CombatCoveredPath;
-class CombatPathDestinationNone;
 
-template <class Path, class Request, class Destination>
-class CombatPathT;
 
 typedef CombatPathT<CombatCoveredPath, CombatPathRequestHover, CombatPathDestinationNone> CoveredHoverPath;
 
@@ -4471,12 +4450,6 @@ CombatPathT<CombatCoveredPath, CombatPathRequestStandard, CombatPathDestinationR
 // @f4 0x14120c5d0
 namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor {
 // A point plus the cell it is expressed in.  // src: PDB 1.10.155
-class TESForm;
-struct BGSWorldLocation
-{
-    NiPoint3 Point;  // 0x00
-    TESForm* pSpace;    // 0x10
-};
 
 // Where a path should end and how close is close enough.  // src: PDB 1.10.155
 struct __declspec(align(8)) CombatPathDestinationLocation
@@ -5132,7 +5105,6 @@ public:
 // src: RTTI (goal policies whose request copy is not inlined)
 class CombatPathingGoalPolicyReturnToCombatArea;
 class CombatPathingGoalPolicyInvestigateLocation;
-class CombatPathingGoalPolicyDistract;
 class CombatPathingGoalPolicyFindTargetLocation;
 class CombatPathingGoalPolicyFlank;
 
@@ -5283,7 +5255,6 @@ template CombatPathT<CombatPath, CombatPathRequestFlight, CombatPathDestinationA
 
 // @f4 0x14120cbe0
 namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor {
-struct Actor;
 struct NavigationSpace;
 
 struct CombatPathDestinationLocation
@@ -5295,7 +5266,6 @@ struct CombatPathDestinationLocation
     uint32_t fRadius;
 };
 
-class CombatPathController;
 struct CombatPath
 {
     const void* dispatch;
@@ -6200,8 +6170,6 @@ public:
     virtual void DeleteThis();
 };
 
-class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT : public CombatObjectBase
@@ -6216,7 +6184,6 @@ public:
     virtual void SaveGame();
 };
 
-class CombatPathController;
 class CombatPath : public CombatObject
 {
 public:
@@ -6934,11 +6901,6 @@ CombatPathT<CombatPath, CombatPathRequestWeightedMultiGoal, CombatPathDestinatio
 
 // @f4 0x14120db90
 namespace ns_CombatPathingRequestGeneric_ctor_CombatPathUtilities {
-struct CombatPathingSearchPolicyStandard {
-    uint64_t pSearch;
-    uint64_t pRequest;
-    uint64_t third;
-};
 
 struct CombatPathingRequestGeneric_ctor_CombatPathUtilities_Request {
     void** vtable;

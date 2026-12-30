@@ -116,7 +116,6 @@ void * hkRootLevelContainer::findObjectByType(char const * typeName, void const 
 namespace ns_hkRootLevelContainer_findObjectByName {
 namespace hkString { int strCmp(const char* a, const char* b); }
 
-struct hkContainerHeapAllocator {};
 
 template <typename T, typename A>
 struct hkArray

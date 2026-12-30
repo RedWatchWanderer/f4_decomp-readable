@@ -38,6 +38,7 @@
 #include "types/BSPathingCell.h"
 #include "types/BSPathingDoor.h"
 #include "BSPointerHandle.h"
+#include "types/CombatObjectSaveLoadManager.h"
 
 // @f4 0x1409b94a0
 namespace ns_CombatTunnelPath_lambda_3917b636_operator_call {
@@ -473,7 +474,6 @@ extern "C" void PathingStreamSaveGame_dtor(PathingStreamSaveGame* stream);
 
 // src: PC_PDB_2019 0x14108bbf0
 class CombatObject;
-class CombatObjectSaveLoadManager;
 
 template <class Object, class SaveLoadManager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT

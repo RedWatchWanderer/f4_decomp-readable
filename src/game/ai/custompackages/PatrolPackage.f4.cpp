@@ -305,22 +305,11 @@ public:
     uint32_t uiRefCount;
 };
 
-class TESObjectCELL;
 class TESBoundObject;
 class ExtraDataList;
 class BGSInventoryList;
-struct LOADED_REF_DATA;
 
-// A NiPoint3 aligned to 16 bytes.  src: PC_PDB_2019 NiPoint3A
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {
-};
 
-// The placement of a reference.  src: PC_PDB_2019 OBJ_REFR
-struct OBJ_REFR {
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject* pObjectReference;
-};
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator> layout)
 template <class T>

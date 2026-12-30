@@ -7,6 +7,7 @@
 #include "shared/NiBinaryStream.h"
 #include "shared/VirtualObject.h"
 #include "types/NiCloningProcess.h"
+#include "types/NiStream.h"
 
 // @f4 0x141c483f0
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
@@ -463,13 +464,6 @@ void NiBinaryStreamSave_BSGrabIKNote_GRABIK_ARM(NiBinaryStream& stream, uint32_t
 
 // @f4 0x141c48a30
 namespace ns_NiBinaryStreamSave_BSGrabIKNote_GRABIK_STATE {
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
 
 // src: RTTI
 class BSGrabIKNote {

@@ -1323,7 +1323,6 @@ unsigned char BGSSceneAction_QActionCanEnd(const Record_1402c2140* record)
 }
 
 // @f4 0x1402c2150
-namespace ns_BGSScene_QAllowDialogueCamera {
 struct Owner;
 
 bool BGSScene_QPlayerDialogueScene(void* object);
@@ -1351,7 +1350,6 @@ uint32_t BGSScene::QAllowDialogueCamera()
     }
     return (uiFlags >> 11) & 1;
 }
-}   // namespace ns_BGSScene_QAllowDialogueCamera
 
 // @f4 0x1402c21f0
 namespace ns_BGSScene_QPlayerDialogueScene {

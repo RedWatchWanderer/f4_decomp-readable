@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "types/BSPathingAvoidNode.h"
 
 // @f4 0x14252f370
 template <unsigned int N> class BSTSmallArrayHeapAllocator {
@@ -14,9 +15,6 @@ public:
     };
 };
 
-struct BSPathingAvoidNode {
-    float values[9];
-};
 
 struct NineFloatEntryArray : BSTSmallArrayHeapAllocator<0x24>, BSTArrayBase {
     BSPathingAvoidNode* GetData() {

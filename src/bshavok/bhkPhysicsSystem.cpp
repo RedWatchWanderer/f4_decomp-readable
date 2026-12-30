@@ -25,6 +25,8 @@
 #include "types/NiStream.h"
 #include "types/hknpPhysicsSystem.h"
 #include "types/hkClass.h"
+#include "types/ScrapHeap.h"
+#include "types/hknpConstraintCinfo.h"
 
 // @f4 0x141d83730
 namespace ns_bhkPhysicsSystem_LoadBinary {
@@ -645,10 +647,6 @@ hknpMotionCinfo* bhkPhysicsSystem_GetMotionCinfo(const char* object, int index)
 
 // @f4 0x141d83ff0
 namespace ns_bhkPhysicsSystem_GetMaterialCinfo {
-struct hknpMaterial
-{
-    char data[0x50];
-};
 
 struct hknpPhysicsSystemData
 {
@@ -672,9 +670,6 @@ hknpMaterial* bhkPhysicsSystem::bhkPhysicsSystem_GetMaterialCinfo(int index)
 
 // @f4 0x141d84010
 namespace ns_bhkPhysicsSystem_GetConstraintCinfo {
-struct hknpConstraintCinfo {
-    char bytes[0x18];
-};
 
 // Returns the address of 0x18-byte item `index` of the table at +0x50 of the object's owner (+0x10).
 hknpConstraintCinfo* bhkPhysicsSystem_GetConstraintCinfo(const char* object, int index)
@@ -2135,16 +2130,6 @@ uint32_t BSScrapArrayAllocator::BSTArray_hknpMaterialId_BSScrapArrayAllocator_Ad
 namespace ns_BSTArray_hknpMotionId_BSScrapArrayAllocator_Add {
 // The same machine code as BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,BSScrapArrayAllocator>::Add(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>&) (0x14023eec0); the declarations below are named after that copy's types.
 
-// BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>
-struct hknpMotionId {
-    hknpMotionId(const hknpMotionId& other)
-    {
-        value0 = other.value0;
-    }
-
-    uint32_t value0;
-};
-class ScrapHeap;
 
 // BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSScrapArrayAllocator>
 struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
@@ -2166,16 +2151,6 @@ uint32_t BSPointerHandleTESObjectREFRBSUntypedPointerHandle215ArrayScrap::BSTArr
 
 // @f4 0x141d884b0
 namespace ns_BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_Add {
-// hknpMotionPropertiesId
-struct hknpMotionPropertiesId {
-    hknpMotionPropertiesId(const hknpMotionPropertiesId& other)
-    {
-        value0 = other.value0;
-    }
-
-    uint16_t value0;
-};
-class ScrapHeap;
 
 // BSTArray<hknpMotionPropertiesId, BSScrapArrayAllocator>
 struct HknpMotionPropertiesIdArrayScrap : BSScrapArrayAllocator, BSTArrayBase {

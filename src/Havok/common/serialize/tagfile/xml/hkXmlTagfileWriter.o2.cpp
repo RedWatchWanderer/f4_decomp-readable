@@ -377,12 +377,6 @@ void hkArray_hkDataClass_MemberInfo_hkContainerTempAllocator_setSize(hkArray<hkD
 
 // @f4 0x1417f3c80
 namespace ns_hkMap_tryInsert_int_HandleOps {
-// The key a map stores: 16 bytes, always taken by value.
-class hkDataObject_Handle
-{
-public:
-    unsigned char Data[16];
-};
 
 // The shared object the map operations go through (the shared symbols do not name it).
 class MapGlobal
@@ -430,11 +424,6 @@ struct Table
     int32_t capacity;
 };
 
-struct hkDataObject_Handle
-{
-    uint64_t p0;
-    uint64_t p1;
-};
 
 struct GrowContext
 {

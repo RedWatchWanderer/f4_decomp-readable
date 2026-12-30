@@ -17,11 +17,11 @@
 #include "types/BGSNumericIDIndex.h"
 #include "types/BGSSaveLoadFormInfo.h"
 #include "types/BGSSaveGameBuffer.h"
+#include "types/LOADED_REF_DATA.h"
 
 class BGSInventoryList;
 class ExtraDataList;
 class TESObjectCELL;
-struct LOADED_REF_DATA;
 struct BSActiveGraphIfInactiveEvent;
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 namespace BGSInventoryListEvent { struct Event; }

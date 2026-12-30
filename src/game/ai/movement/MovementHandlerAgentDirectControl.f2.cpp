@@ -1,6 +1,7 @@
 // Functions of game/ai/movement/MovementHandlerAgentDirectControl in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
+#include "NiPoint3.h"
 
 // @f4 0x140f38550
 
@@ -16,10 +17,6 @@ struct BSAutoWriteLock
     BSReadWriteLock* lock;
 };
 
-struct NiPoint3
-{
-    float x, y, z;
-};
 
 extern const float real_3c23d70a;
 

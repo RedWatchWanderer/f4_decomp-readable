@@ -1539,11 +1539,6 @@ namespace ns_PassengerInteraction_lambda_e3bec4de_operator_call {
 // src: reasoned from PC_PDB_2019 0x1409c69c0
 // PassengerInteraction lambda operator()
 
-struct TESForm
-{
-    char pad00[0x1A];
-    unsigned char cFormType;
-};
 
 extern "C" TESForm* TESForm_GetFormByEditorID_BSFixedString(const void* editorID);
 
@@ -1608,11 +1603,6 @@ namespace ns_PassengerInteraction_lambda_6e953b57_operator_call {
 // src: reasoned from PC_PDB_2019 0x1409c6ab0
 // PassengerInteraction lambda operator()
 
-struct TESForm
-{
-    char pad00[0x1A];
-    unsigned char cFormType;
-};
 
 extern "C" TESForm* TESForm_GetFormByEditorID_BSFixedString(const void* editorID);
 

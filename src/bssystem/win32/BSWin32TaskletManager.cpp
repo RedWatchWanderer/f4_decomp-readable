@@ -14953,7 +14953,6 @@ struct Completion{void* field0;void* field8;HANDLE semaphore;CRITICAL_SECTION lo
 void Completion::BSWin32TaskletGroupData_SignalTaskCompletion(){EnterCriticalSection(&lock);++completed;bool done=!pending && completed==count;LeaveCriticalSection(&lock);if(done)ReleaseSemaphore(semaphore,1,0);}
 
 // @f4 0x141b6c640
-namespace ns_BSCountedSemaphore_Wait {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
 
 struct BSCountedSemaphore {
@@ -14969,4 +14968,3 @@ void BSCountedSemaphore::Wait()
         _InterlockedDecrement(&count);
     }
 }
-}   // namespace ns_BSCountedSemaphore_Wait

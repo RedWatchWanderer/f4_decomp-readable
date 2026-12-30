@@ -11,6 +11,7 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "BSTEventSink.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403eb590
 namespace ns_TESObjectREFR_ctor {
@@ -258,7 +259,6 @@ template <int A, int B> class BSUntypedPointerHandle {
 public:
   unsigned int value;
 };
-class HandleManager;
 class TESObjectREFR;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
@@ -322,7 +322,6 @@ struct Item {
     TESBoundObject* object;
     void* stacks;
 };
-struct BSReadWriteLock { uint32_t state[2]; };
 void BSReadWriteLock_LockForWrite(BSReadWriteLock*);
 void BSReadWriteLock_UnlockWrite(BSReadWriteLock*);
 struct ScopedWrite {

@@ -19,6 +19,7 @@
 #include "TESForm.h"
 #include "types/ExtraDataList.h"
 #include "types/TBO_InstanceData.h"
+#include "types/IDLE_REPLAY_DELAY.h"
 
 // @f4 0x140e23970
 namespace ns_ActorStateManager_lambda_3917b636_operator_call {
@@ -1313,10 +1314,6 @@ public:
 
 inline void* operator new(size_t, void* where) { return where; }
 
-struct IDLE_REPLAY_DELAY {
-    uint64_t pIdleForm;
-    uint64_t second;
-};
 
 struct HandlePairList {
     uint32_t BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Add(const IDLE_REPLAY_DELAY* pair);

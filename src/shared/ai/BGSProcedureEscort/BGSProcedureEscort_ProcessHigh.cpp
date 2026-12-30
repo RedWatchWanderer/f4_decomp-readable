@@ -16,6 +16,7 @@
 #include "shared/HandleManager.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/BGSAIOperationsMeter.h"
+#include "types/BSPathingCell.h"
 
 // One high-process update of the escort procedure: keeps the escorted actors following, waits for them when they fall
 // behind, completes the package at the goal, otherwise builds a path request to the goal, then sets the move mode.
@@ -24,7 +25,6 @@ class Actor;
 class TESObjectCELL;
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
-class BSPathingCell;
 class BGSAction;
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;

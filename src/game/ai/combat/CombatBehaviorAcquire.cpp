@@ -75,6 +75,16 @@
 #include "types/TBO_InstanceData.h"
 #include "types/CombatAcquireObject.h"
 #include "types/BGSInventoryItem.h"
+#include "types/CombatController.h"
+#include "types/CombatBehaviorController.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "AITimer.h"
+#include "shared/CombatRange.h"
+#include "types/ScrapHeap.h"
+#include "types/ExtraDataList.h"
+#include "BSIntrusiveRefCounted.h"
+#include "types/CombatBehaviorAccessors.h"
 
 // @f4 0x1410cc4e0
 namespace ns_CombatBehaviorAcquire_lambda_3917b636_operator_call {
@@ -302,10 +312,6 @@ void Object::CombatBehaviorFindObject_LoadGame(Buffer* buffer){unsigned count=bu
 namespace ns_CombatBehaviorAcquireItem_SaveGame {
 struct CombatBehaviorAcquireItem;
 
-struct CombatAcquireObject
-{
-	char data[0x30];
-};
 
 struct CombatBehaviorAcquireItem
 {
@@ -331,13 +337,7 @@ void CombatBehaviorAcquireItem::SaveGame(unsigned __int64 auiArg1)
 
 // @f4 0x1410cfd70
 namespace ns_CombatBehaviorAcquireItem_LoadGame {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 
 
@@ -346,7 +346,6 @@ class CombatObject : public NiRefObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -359,7 +358,6 @@ public:
 class CombatPath : public CombatObject {
 };
 
-class TBO_InstanceData;
 
 // A handle to a reference.  src: PC_PDB_2019 BSPointerHandle
 struct Unknown_RefHandle {
@@ -379,14 +377,6 @@ public:
     float fAngle;
 };
 
-// A timer of the combat AI.  src: PC_PDB_2019 AITimer
-class AITimer {
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    float fStartTime;
-    float fTargetTime;
-};
 
 // The behavior context action base of an acquire behavior.  src: PC_PDB_2019 (CombatBehaviorContextAction<CombatBehaviorContextAcquireObject>)
 class Unknown_ContextAction {
@@ -437,7 +427,6 @@ void CombatBehaviorAcquireFurniture::SaveGame(unsigned __int64 auiArg1)
 
 // @f4 0x1410d0690
 namespace ns_CombatBehaviorAcquireFurniture_LoadGame {
-class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -471,10 +460,6 @@ public:
 	T* m_object;
 };
 
-struct CombatAcquireObject
-{
-	void* m_data;  // 00
-};
 
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* a_source);
 void CombatAcquireObject_LoadGame(CombatAcquireObject* a_member, void* a_source);
@@ -790,11 +775,6 @@ struct TESObjectREFR
     }
 };
 
-struct CombatRange
-{
-    uint32_t fMinRange;
-    uint32_t fMaxRange;
-};
 
 extern long NiRefObject_ms_uiObjects;
 extern NiPoint3 NiPoint3_ZERO;
@@ -1005,8 +985,6 @@ public:
     uint32_t uiRefCount;        // 08
 };
 
-class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 
 // src: symbol map (CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>)
 template <class T, class Manager, class SaveBuffer, class LoadBuffer>
@@ -2520,7 +2498,6 @@ TargetObject* CombatUtilities_CheckDistance_BGSWorldLocation_BGSWorldLocation(Ta
 
 // @f4 0x1410d3dd0
 namespace ns_BSTArray_ConstructItems_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_float_BSScrapArrayAllocator {
-class TESObjectREFR;
 template<unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
 public:
@@ -2541,13 +2518,6 @@ struct BSTTuple {
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 typedef BSTTuple<RefHandle, float> Entry;
 
-class ScrapHeap;
-class BSScrapArrayAllocator {
-protected:
-    ScrapHeap* pScrapHeap;
-    void* data;
-    unsigned uiAllocSize;
-};
 
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -3014,18 +2984,11 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorUseT
 
 // @f4 0x1410d44b0
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAcquireFurniture {
-struct CombatBehaviorStack;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct CombatBehaviorStack
-{
-    void* pBuffer; // +0x0
-    uint8_t pad8[0x4];
-    int uiSize; // +0xc
-};
 
 struct Object2
 {
@@ -3440,8 +3403,6 @@ void BGSInventoryList::BGSInventoryList_ForEach_ActorUtils_ArmorRatingVisitor(vo
 namespace ns_TESContainer_ForEachContainerObject_lambda_0fdc3fe5 {
 namespace BSContainer { enum ForEachResult {kStop,kContinue}; }
 class TESBoundObject;
-class ExtraDataList;
-class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 template<class T>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;}};
 class BGSInventoryItem {
 public:
@@ -4646,10 +4607,6 @@ struct CombatAcquireObject
     float fAngle;
 };
 
-// src: PDB 1.10.155 - CombatBehaviorAccessors
-struct CombatBehaviorAccessors
-{
-};
 
 
 
@@ -4747,10 +4704,6 @@ CombatBehaviorAcquireItem::CombatBehaviorAcquireItem(const CombatAcquireObject& 
 
 // @f4 0x1410d59a0
 namespace ns_CombatBehaviorAcquireItem_ctor {
-struct BGSObjectInstance {
-    uint64_t pObject;
-    uint64_t spInstanceData;
-};
 
 class CombatPath;
 struct CombatBehaviorAcquireItem {
@@ -7706,25 +7659,9 @@ public:
 
 
 
-// Runs an actor's combat.  src: RTTI
-class CombatController {
-public:
-    // CombatController::ForceUpdateCombatArea(void)  // src: modding community (Buffout 4 PDB)
-    void CombatController_ForceUpdateCombatArea();
 
-    uint8_t pad000[0x48];
-    CombatState* state;
-    CombatInventory* inventory;
-};
-
-// What a behavior thread belongs to.  src: reasoned (the combat controller at +0x68)
-struct CombatBehaviorController {
-    uint8_t pad000[0x68];
-    CombatController* pCombatController;
-};
 
 // One running behavior tree.  src: RTTI
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -7745,10 +7682,6 @@ public:
 // The behavior thread this game thread is running.  src: reasoned (thread-local)
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-// An object a combat actor tries to pick up.  src: RTTI (name); layout src: reasoned (0x30 bytes)
-struct CombatAcquireObject {
-    uint8_t pad000[0x30];
-};
 
 // The context CombatBehaviorContextAcquireObject behaviors run in.  src: RTTI
 class CombatBehaviorContextAcquireObject {
@@ -9133,10 +9066,6 @@ namespace ns_CombatBehaviorContextAcquireObject_SetObject {
 struct CombatAcquireObject;
 struct CombatBehaviorContextAcquireObject;
 
-struct BGSObjectInstance
-{
-	char data[0x10];
-};
 
 struct CombatAcquireObject
 {
@@ -9205,10 +9134,6 @@ struct CombatAcquireObject
 	unsigned int fAngle;
 };
 
-struct BGSObjectInstance
-{
-	char data[0x10];
-};
 
 struct CombatBehaviorContextAcquireObject
 {

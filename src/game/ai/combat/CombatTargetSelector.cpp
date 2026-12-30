@@ -28,6 +28,8 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatState.h"
 #include "types/CombatGroup.h"
+#include "types/CombatInventory.h"
+#include "types/CombatUnreachableTargetAddedEvent.h"
 
 // @f4 0x1410a29e0
 namespace ns_CombatTargetSelector_lambda_3917b636_operator_call {
@@ -145,11 +147,6 @@ void CombatTargetSelector_Update()
 // @f4 0x1410a2b30
 namespace ns_CombatTargetSelector_IsValidTarget {
 // Stand-in types for the objects this check walks.  Field offsets mirror their use in the game.
-class CombatGroup;
-struct CombatController {
-    char pad00[0x40];
-    CombatGroup* pCombatGroup;
-};
 
 struct Actor {
     char pad00[0x2d0];
@@ -486,10 +483,6 @@ void CombatTargetSelectorStandard_ClearCombatController(CombatTargetSelectorStan
 namespace ns_CombatTargetSelectorStandard_SaveGame {
 struct Arg;
 
-// src: reasoned name
-struct AITimer {
-    char unknown000[1];
-};
 
 // An object with a member at +0x28.  src: reasoned name
 struct CombatTargetSelectorStandard {
@@ -612,72 +605,6 @@ namespace ns_CombatTargetSelectorStandard_CheckAcquiringTargetDetection {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 
-// src: Reasoned name from the range comparison. The preceding fields are unresolved.
-class CombatInventory {
-    uint64_t pCombatController;
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
-    uint64_t PrimaryItemArray_pBuffer;
-    uint64_t unk0B8;
-    uint64_t unk0C0;
-    uint64_t SecondaryItemArray_pBuffer;
-    uint64_t unk0D0;
-    uint64_t unk0D8;
-    uint64_t pEquipSlotArray;
-    uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t ItemDataMap_Map_pTerminator;
-    uint64_t unk108;
-    uint64_t ItemDataMap_Map_pTable;
-    uint64_t DefaultEquipmentArray_pBuffer;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t DesiredEquipment_ItemArray_pBuffer;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t CurrentEquipment_ItemArray_pBuffer;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t EquippedItemArray_pBuffer;
-    uint64_t unk198;
-    uint64_t unk1A0;
-    uint64_t UpdateTimer;
-    uint64_t unk1B0;
-    uint64_t unk1B8;
-    uint64_t unk1C0;
-    uint64_t unk1C8;
-    uint64_t unk1D0;
-    uint32_t fOptimalRangeMult;
-
-public:
-    float fDetectionRange;
-};
 
 // src: PC_PDB_2019 0x14089c630
 class CombatController {
@@ -1328,11 +1255,6 @@ struct Target {
     float value;
 };
 
-class Actor;
-struct CombatUnreachableTargetAddedEvent {
-    char pad[8];
-    Actor* pUnreachableTarget;
-};
 
 Target* CombatPtr_GetObjectA(void* self);
 uint32_t* Actor_GetActorHandle(void* key, uint32_t* out);
@@ -3588,15 +3510,7 @@ uint32_t CombatTargetSelectorStandard_GetClassType() {
 }   // namespace ns_CombatTargetSelectorStandard_GetClassType
 
 // @f4 0x1410a6130
-namespace ns_CombatGroup_GetMemberTotalHealth {
-struct CombatGroup;
 
-struct CombatGroup
-{
-	char pad00[0x80];
-	float fMemberTotalHealth;
-    float GetMemberTotalHealth();
-};
 
 void CombatGroup_UpdateCombatStrength();
 
@@ -3605,18 +3519,9 @@ float CombatGroup::GetMemberTotalHealth()
 	CombatGroup_UpdateCombatStrength();
 	return fMemberTotalHealth;
 }
-}   // namespace ns_CombatGroup_GetMemberTotalHealth
 
 // @f4 0x1410a6150
-namespace ns_CombatGroup_GetTargetWeightedDPS {
-struct CombatGroup;
 
-struct CombatGroup
-{
-	char pad00[0x90];
-	float fTargetWeightedDPS;
-    float GetTargetWeightedDPS();
-};
 
 void CombatGroup_UpdateCombatStrength();
 
@@ -3625,7 +3530,6 @@ float CombatGroup::GetTargetWeightedDPS()
 	CombatGroup_UpdateCombatStrength();
 	return fTargetWeightedDPS;
 }
-}   // namespace ns_CombatGroup_GetTargetWeightedDPS
 
 // @f4 0x142abad20
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];

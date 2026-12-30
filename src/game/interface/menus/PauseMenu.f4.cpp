@@ -1256,9 +1256,6 @@ public:
     };
 };
 
-struct UIMessage {
-    virtual ~UIMessage();
-};
 
 struct SmallArray {
     BSTSmallArrayHeapAllocator<512> allocator;

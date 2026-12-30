@@ -34,6 +34,8 @@
 #include "types/ScrapHeap.h"
 #include "TESForm.h"
 #include "types/EquippedItemData.h"
+#include "types/BGSKeyword.h"
+#include "types/PipboyRadioController.h"
 
 // @f4 0x1404da680
 namespace ns_TESConditionFunctions_lambda_151a48a7_operator_call {
@@ -3365,8 +3367,6 @@ const BGSAssociationType* BGSRelationship::QAssociationType() {
 }   // namespace ns_BGSRelationship_QAssociationType
 
 // @f4 0x1404de7a0
-namespace ns_BGSAttackData_QAttackType {
-class BGSKeyword;
 struct BGSAttackData {
     uint64_t unk00;
     uint64_t unk08;
@@ -3382,7 +3382,6 @@ struct BGSAttackData {
 BGSKeyword* BGSAttackData::QAttackType() {
     return Data_pAttackType;
 }
-}   // namespace ns_BGSAttackData_QAttackType
 
 // @f4 0x1404de7b0
 // src: reasoned name
@@ -4518,16 +4517,10 @@ PipboyManager* PipboyManager::QRadioController() { return (PipboyManager*)((char
 }   // namespace ns_PipboyManager_QRadioController
 
 // @f4 0x1404dea60
-namespace ns_PipboyRadioController_QRadioTargetFreq {
-struct PipboyRadioController {
-    float fChaseStation;
-    float QRadioTargetFreq();
-};
 
 float PipboyRadioController::QRadioTargetFreq() {
     return fChaseStation;
 }
-}   // namespace ns_PipboyRadioController_QRadioTargetFreq
 
 // @f4 0x1404dea70
 namespace ns_BGSVisitProceduresCheckGuardWarnTarget_QResult {
@@ -4574,7 +4567,6 @@ bool Actor::Actor_QRunningScenePackage() const
 }   // namespace ns_Actor_QRunningScenePackage
 
 // @f4 0x1404deaa0
-namespace ns_DetectionLevels_QSoundDetectionLevel {
 struct DetectionLevels {
     uint16_t sVisualLevel;
     int16_t sSoundLevel;
@@ -4584,7 +4576,6 @@ struct DetectionLevels {
 int DetectionLevels::QSoundDetectionLevel() {
     return sSoundLevel;
 }
-}   // namespace ns_DetectionLevels_QSoundDetectionLevel
 
 // @f4 0x1404deab0
 namespace ns_DetectionState_QSoundDetectionLevel {
@@ -4783,7 +4774,6 @@ unsigned char Actor::QUnderWater() const
 }   // namespace ns_Actor_QUnderWater
 
 // @f4 0x1404deaf0
-namespace ns_TESActorBaseData_QUnique {
 struct TESActorBaseData
 {
     unsigned __int64 unk00;
@@ -4795,7 +4785,6 @@ unsigned char TESActorBaseData::QUnique() const
     unsigned char bits = static_cast<unsigned char>(actorData_iActorBaseFlags >> 5);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
-}   // namespace ns_TESActorBaseData_QUnique
 
 // @f4 0x1404deb00
 namespace ns_DetectionLevels_QVisualDetectionLevel {

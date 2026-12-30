@@ -6,6 +6,7 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbEvent.h"
 #include "types/hkbCustomIdSelector.h"
+#include "types/hkbEventPayload.h"
 
 namespace BSStringPool
 {
@@ -15,7 +16,6 @@ class Entry;
 bool operator==(const BSFixedString& string, const char* text);
 bool operator!=(const BSFixedString& string, const char* text);
 
-class hkbEventPayload;
 class hkbStateListener;
 class hkbGenerator;
 

@@ -21,6 +21,7 @@
 #include "types/ControlMap.h"
 #include "types/MenuCursor.h"
 #include "types/PipboyDataManager.h"
+#include "types/PipboyMenu.h"
 
 // @f4 0x140b92f20
 namespace ns_PipboyMenu_lambda_3917b636_operator_call {
@@ -2135,10 +2136,6 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern "C" bool PipboyManager_QPipboyActive(void* self);
 extern "C" void IMenu_SetMenuCanBeVisible(void* self, bool flag);
 
-struct PipboyMenu {
-    uint8_t unk00[0x25B];
-    uint8_t bPipboyHiddenByAnotherMenu;
-};
 
 extern "C" void PipboyMenu_UpdateSitWaitVisibility(PipboyMenu* self)
 {

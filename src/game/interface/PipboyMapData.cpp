@@ -44,6 +44,9 @@
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
 #include "types/MapMarkerData.h"
+#include "NiPoint3.h"
+#include "NiPoint2.h"
+#include "types/BGSLocationRefType.h"
 
 // @f4 0x140c233f0
 namespace ns_PipboyMapData_lambda_3917b636_operator_call {
@@ -2079,15 +2082,7 @@ void PipboyMapData::PipboyMapData_UpdateWorldMapExtents()
 
 // @f4 0x140c27d40
 namespace ns_PipboyMapData_UpdateLocalMapExtents {
-// A 3D point returned by the first helper.  src: reasoned name
-struct NiPoint3 {
-    float x, y, z;
-};
 
-// A 2D point handed to the second helper.  src: reasoned name
-struct NiPoint2 {
-    float x, y;
-};
 
 // The object holding the target pointer at +0x230.  src: reasoned name
 class PipboyObject;
@@ -3153,7 +3148,6 @@ struct Elem {
 };
 
 // Copied element.  src: reasoned name
-class BGSLocationRefType;
 struct SpecialRefData {
     void* pType;           // +0
     uint32_t RefData_iRefID;        // +8

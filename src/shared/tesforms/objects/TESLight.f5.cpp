@@ -13,6 +13,7 @@
 #include "types/BSLensFlareRenderData.h"
 #include "types/BGSLensFlare.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x140320a60
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -24,7 +25,6 @@ namespace ns_TESObjectLIGH_GenDynamic {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 class NiNode;
-class NiRTTI;
 class TESObjectCELL;
 
 // src: PC_PDB_2019 (the thread's memory context)

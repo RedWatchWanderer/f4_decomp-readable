@@ -150,7 +150,6 @@ void BGSProcedureActivateExecState::RecycleChildren()
 // @f4 0x1406c62d0
 namespace ns_BGSProcedureActivateExecState_ProcessLow {
 class TESBoundObject;
-class TBO_InstanceData;
 class BSPathingAvoidNodeArray;
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -1114,10 +1113,6 @@ public:
 };
 
 
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>

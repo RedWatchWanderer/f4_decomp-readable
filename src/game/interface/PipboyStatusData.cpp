@@ -26,6 +26,8 @@
 #include "types/BSBinarySerializer.h"
 #include "types/VATS.h"
 #include "types/PipboyThrottleManager.h"
+#include "types/ScrapHeap.h"
+#include "types/UserEventEnabledEvent.h"
 
 // @f4 0x140c442d0
 namespace ns_PipboyStatusData_lambda_3917b636_operator_call {
@@ -574,7 +576,6 @@ void PipboyObject_AddMember(PipboyObject* object, BSFixedString* name, PipboyArr
 void PipboyArray_CreateElement_unsigned_int(PipboyArray* array, uint32_t value);
 
 // The block of a BSScrapArray.
-class ScrapHeap;
 struct BSScrapArrayAllocator
 {
     ScrapHeap*     pScrapHeap;
@@ -1246,7 +1247,6 @@ struct Event;
 namespace VATSEvents {
 struct ModeChange;
 }
-class UserEventEnabledEvent;
 
 
 // PipboyStatusData::IsPlayerDeadKeySC.
@@ -1431,7 +1431,6 @@ struct Event;
 namespace VATSEvents {
 struct ModeChange;
 }
-class UserEventEnabledEvent;
 
 
 // PipboyStatusData::IsPlayerInDialogueKeySC.
@@ -1832,7 +1831,6 @@ struct Event {
 namespace VATSEvents {
 struct ModeChange;
 }
-class UserEventEnabledEvent;
 
 
 // PipboyStatusData::IsLoadingKeySC.
@@ -1967,10 +1965,6 @@ struct PipboyObject
     MemberEntry* entries;         // 0x40
 };
 
-struct UserEventEnabledEvent
-{
-    uint32_t iNewUserEventFlag;
-};
 
 // src: RTTI (class name; event sink at virtual slot 1)
 class PipboyStatusData

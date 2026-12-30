@@ -279,14 +279,6 @@ extern "C" void MemoryManager_UpdateInitState(char* apBuffer, uint32_t* apInitFe
 
 extern "C" BSFixedString BSSegmentDataStorage_TagS;
 
-class BSGeometrySegmentData : public NiRefObject
-{
-public:
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-};
 
 
 class NiExtraData : public NiRefObject

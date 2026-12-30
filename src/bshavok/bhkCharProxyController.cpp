@@ -22,6 +22,7 @@
 #include "stddef.h"
 #include "fields/bhkCharacterProxy.h"
 #include "fields/hknpBSCharacterProxy.h"
+#include "shared/CFilter.h"
 
 // @f4 0x141dc27e0
 namespace ns_bhkCharProxyControllerCinfo_ctor {
@@ -355,9 +356,6 @@ struct bhkCharProxyController {
     bhkCharProxyController_SetCollisionFilterInfo_Proxy* proxy;
 };
 
-struct CFilter {
-    uint32_t uiFilter;
-};
 
 void bhkNPCollisionObject_SetCollisionFilterInfo(bhkCharProxyController* controller, CFilter value);
 

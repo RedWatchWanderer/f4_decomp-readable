@@ -19,10 +19,11 @@
 #include "shared/BSPathingStreamRead.h"
 #include "shared/IMovementPlayIdleResult.h"
 #include "BSTSingletonImplicit.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSSaveGameBuffer.h"
 
 // @f4 0x140f3fa20
 namespace ns_PathingStreamLoadGame_ctor {
-class BGSLoadGameBuffer;
 struct PathingStreamLoadGame {
     void* m_vt;
     void* apLoadGameBuffer;
@@ -412,7 +413,6 @@ bool PathingStreamLoadGame::DoReadPlayIdleResult(BSTSmartPointer<IMovementPlayId
 
 // @f4 0x140f3fe10
 namespace ns_PathingStreamSaveGame_ctor {
-class BGSSaveGameBuffer;
 struct PathingStreamSaveGame {
     void* m_vt;
     void* apSaveGameBuffer;
@@ -473,7 +473,6 @@ int PathingStreamSaveGame_GetClassType()
 namespace ns_PathingStreamSaveGame_DoWrite_bool {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
-class BGSSaveGameBuffer;
 struct PathingStreamSaveGame {
     uint64_t unk00;
     void* apSaveGameBuffer;
@@ -503,7 +502,6 @@ extern "C" bool PathingStreamSaveGame_DoWrite_bool(PathingStreamSaveGame* self, 
 namespace ns_PathingStreamSaveGame_DoWrite_char {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
-class BGSSaveGameBuffer;
 struct PathingStreamSaveGame {
     uint64_t unk00;
     void* apSaveGameBuffer;
@@ -560,7 +558,6 @@ bool PathingStreamSaveGame_DoWrite_uchar(PathingStreamSaveGame* self, unsigned c
 namespace ns_PathingStreamSaveGame_DoWrite_short {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
-class BGSSaveGameBuffer;
 struct PathingStreamSaveGame {
     uint64_t unk00;
     void* apSaveGameBuffer;

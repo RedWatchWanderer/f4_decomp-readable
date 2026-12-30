@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <xmmintrin.h>
 #include "types/NiRTTI.h"
+#include "types/NiPlane.h"
 
 // @f4 0x141bd05b0
 namespace ns_NiBSPNode_CreateClone {
@@ -125,10 +126,6 @@ void NiBSPNode::CopyMembers(Arg1* apArg1)
 namespace ns_NiBSPNode_LoadBinary {
 struct Arg;
 
-// src: reasoned name
-struct NiPlane {
-    char unknown000[1];
-};
 
 // An object with a member at +0x140.  src: reasoned name
 struct NiBSPNode {
@@ -171,10 +168,6 @@ void NiBSPNode_RegisterStreamables(void)
 namespace ns_NiBSPNode_SaveBinary {
 struct Arg;
 
-// src: reasoned name
-struct NiPlane {
-    char unknown000[1];
-};
 
 // An object with a member at +0x140.  src: reasoned name
 struct NiBSPNode {

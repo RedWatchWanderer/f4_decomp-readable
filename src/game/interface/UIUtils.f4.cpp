@@ -19,6 +19,8 @@
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
 #include "types/ExtraDataList.h"
+#include "types/TESRace.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1412be630
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -28,7 +30,6 @@ namespace ns_UIUtils_GetHUDTextForCommandOnTarget {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 class Actor;
-class TESRace;
 
 enum COMMAND_TYPE {
     COMMAND_CALL = 1,
@@ -115,7 +116,6 @@ struct OBJ_REFR {
     uint64_t unk28;
 };
 
-class TESObjectCELL;
 class TESObjectREFR : public TESForm {
 public:
     bool IsFurniture() const;
@@ -953,10 +953,6 @@ BSContainer::ForEachResult lambda_c394edef636492ad4e134fcda96816b5::operator()(c
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_d5ef2ffd {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -1016,10 +1012,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_94c0b251 {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

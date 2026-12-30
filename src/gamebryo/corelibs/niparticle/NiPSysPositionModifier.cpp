@@ -5,6 +5,9 @@
 #include <float.h>
 #include "shared/DispatchObject.h"
 #include "shared/Vector3.h"
+#include "NiObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c76d00
 namespace ns_NiPSysPositionModifier_CreateClone {
@@ -22,8 +25,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysPositionModifier_vftable;  // NiPSysPositionModifier vtable
 
-struct NiObject;
-struct NiCloningProcess;
 
 struct ContextSave_NiPSysPositionModifier_CreateClone
 {
@@ -244,7 +245,6 @@ void* NiPSysPositionModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c770b0
 namespace ns_NiPSysPositionModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysPositionModifier_ms_RTTI;
 
 class NiPSysPositionModifier {

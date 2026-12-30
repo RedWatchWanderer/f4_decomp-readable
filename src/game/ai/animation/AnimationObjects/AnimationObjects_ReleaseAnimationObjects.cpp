@@ -11,6 +11,7 @@
 #include "BSPointerHandle.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BGSModelMaterialSwap.h"
+#include "types/BSInputEnableLayer.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -19,7 +20,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 // ranges are gaps named by their offset; the guard local below is ours)
 
 class BSAnimationGraphManager;
-class BSInputEnableLayer;
 class NiAVObject : public NiRefObject {};
 class QueuedAnimationObject : public NiRefObject {};
 class SimpleAnimationGraphManagerLoadingTask;

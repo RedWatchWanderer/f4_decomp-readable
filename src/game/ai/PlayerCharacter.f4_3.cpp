@@ -16,6 +16,7 @@
 #include "types/BSMovementDataChangedEvent.h"
 #include "types/BSTransformDeltaEvent.h"
 #include "types/AnimationFileManagerSingleton.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140ea1400
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -81,7 +82,6 @@ public:
     T* m_pObject;
 };
 
-class HandleManager;
 
 struct HandleEntry
 {

@@ -142,7 +142,6 @@ public:
     virtual void Reset();
 };
 
-class BGSImpactDataSet;
 struct BGSMaterialType {
     uint8_t unk00[0x20];
     TESModel BreakableFXModel;

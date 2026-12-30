@@ -27,6 +27,8 @@
 #include "types/IDLE_ANIM_ROOT.h"
 #include "types/ClipGeneratorData.h"
 #include "types/BoundAnimationData.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSModelMaterialSwap.h"
 
 // @f4 0x140198e80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -442,7 +444,6 @@ namespace BGSMod { namespace Template {
 struct Item;
 class Items : public BaseFormComponent { BSTArray<Item*, BSTArrayHeapAllocator> ItemA; };
 }}
-class BGSPreviewTransform : public BaseFormComponent { class BGSTransform* pTransform; };
 class BGSSoundTagComponent : public BaseFormComponent {};
 class TESBoundObject : public TESForm {
     struct { short BoundMin[3], BoundMax[3]; } BoundData;
@@ -457,10 +458,6 @@ class TESModel : public BaseFormComponent {
     void* pMaterialsA;
     unsigned* pAddonsA;
     unsigned char uiNumTextures, uiNumTexturesSRGB, uiNumAddons, NumMaterials, cFlags;
-};
-class BGSModelMaterialSwap : public TESModel {
-    class BGSMaterialSwap* pSwapForm;
-    float fColorRemappingIndex;
 };
 class TESObjectACTI : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap,
                       public BGSDestructibleObjectForm, public BGSOpenCloseForm, public BGSKeywordForm {};

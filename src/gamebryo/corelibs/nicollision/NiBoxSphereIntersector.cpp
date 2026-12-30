@@ -101,7 +101,6 @@ NiBoxSphereIntersector::NiBoxSphereIntersector(const NiBoxBV& kBox, const NiSphe
 namespace ns_NiBoxSphereIntersector_Pseudodistance {
 // src: PC_PDB_2019 0x141bfc030 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
-class NiStream;
 
 // src: PDB 1.10.155 (members, constructors, assignment and the operators used here, with their parameters)
 class NiPoint3

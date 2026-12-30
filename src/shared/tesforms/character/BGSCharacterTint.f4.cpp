@@ -12,6 +12,7 @@
 #include "types/FORM.h"
 #include "types/TESObjectCELL.h"
 #include "types/FORM_GROUP.h"
+#include "types/FILE_HEADER.h"
 
 // @f4 0x1402a4bc0
 namespace ns_BGSCharacterTint_Entries_Sort {
@@ -274,11 +275,6 @@ enum TES_RETURN_CODE {
 };
 
 
-struct FILE_HEADER {
-    float fVersion;
-    uint32_t iFormCount;
-    uint32_t iNextFormID;
-};
 
 class TESBitArrayFile;
 

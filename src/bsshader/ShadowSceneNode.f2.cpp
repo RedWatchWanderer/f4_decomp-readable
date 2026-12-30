@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <immintrin.h>
 #include "shared/Point3.h"
+#include "types/BSShaderPropertyLightData.h"
 
 // @f4 0x142812cc0
 struct NiPoint3
@@ -337,10 +338,6 @@ template <class T> struct SceneList : BSTArrayHeapAllocator, BSTArrayBase {
   iterator end() const { return empty() ? 0 : entries() + size; }
 };
 typedef SceneList<LightEntry *> LightList;
-struct BSShaderPropertyLightData {
-  unsigned fence, accumulationFlags, listChanged;
-  LightList entries;
-};
 // src: Public fade-node layout identifies the world bound and light list.
 struct BSFadeNode {
   char nodeState[0xb0];
@@ -497,10 +494,6 @@ template <class T> struct SceneList : BSTArrayHeapAllocator, BSTArrayBase {
   iterator end() const { return empty() ? 0 : entries() + size; }
 };
 typedef SceneList<LightEntry *> LightList;
-struct BSShaderPropertyLightData {
-  unsigned fence, accumulationFlags, listChanged;
-  LightList entries;
-};
 // src: Public fade-node layout identifies the world bound and light list.
 struct BSFadeNode {
   char nodeState[0xb0];

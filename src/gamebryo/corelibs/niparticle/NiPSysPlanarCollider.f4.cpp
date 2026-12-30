@@ -16,6 +16,8 @@
 #include "types/NiPSysSpawnModifier.h"
 #include "types/NiPSysColliderManager.h"
 #include "types/NiPSysCollider.h"
+#include "types/NiRTTI.h"
+#include "types/NiSwitchNode.h"
 
 // @f4 0x141c751a0
 namespace ns_NiPSysPlanarCollider_CreateClone {
@@ -66,8 +68,6 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern const NiPoint3 NiPoint3_UNIT_Y;
 
 
-class NiRTTI;
-class NiSwitchNode;
 
 // Layout from the NiPSysCollider constructor (0x141c812b0) and CopyMembers (0x141c80c40); field names unknown.
 

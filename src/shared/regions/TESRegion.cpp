@@ -1135,10 +1135,6 @@ extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* targe
 extern "C" void* TESWeatherList_GetWeatherOfType(void* self, int value);
 
 class TESRegionDataList;
-struct TESRegion {
-    uint8_t unk00[0x20];
-    TESRegionDataList* pDataList;
-};
 
 extern "C" void* TESRegion_GetWeatherOfType(const TESRegion* self, unsigned int value)
 {

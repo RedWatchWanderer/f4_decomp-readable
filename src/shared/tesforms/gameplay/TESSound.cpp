@@ -24,6 +24,7 @@
 #include "BSFixedString.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
 
 // @f4 0x1405597f0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -205,7 +206,6 @@ private:
 
 class TESFile;
 class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 
 // src: modding community (form type and common form fields)

@@ -3,6 +3,8 @@
 #include <float.h>
 #include <string.h>
 #include <xmmintrin.h>
+#include "shared/NiColorA.h"
+#include "NiPoint2.h"
 
 // @f4 0x14029b800
 typedef unsigned short VertexIndex;
@@ -14,12 +16,6 @@ struct NiPoint3 {
         y = rhs.y;
         z = rhs.z;
     }
-};
-struct NiColorA {
-    float x, y, z, w;
-};
-struct NiPoint2 {
-    float u, v;
 };
 struct BoneIndices {
     unsigned char components[4];

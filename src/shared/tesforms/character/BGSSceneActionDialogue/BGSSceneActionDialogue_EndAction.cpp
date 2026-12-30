@@ -7,6 +7,7 @@
 #include "types/BGSSoundOutput.h"
 #include "types/DialogueItem.h"
 #include "types/DialogueResponse.h"
+#include "types/ExtraSayToTopicInfo.h"
 class Actor;
 class AIProcess;
 class TESTopic;
@@ -152,13 +153,6 @@ public:
   bool bMenuOpen;
   char cameraState[4];
   bool bDoneFOV;
-};
-class ExtraSayToTopicInfo {
-public:
-  char extraData[0x18];
-  TESTopic *pTopic;
-  char voiceData[0x31];
-  bool bVoiceDone;
 };
 class BSInputEnableLayer {
 public:

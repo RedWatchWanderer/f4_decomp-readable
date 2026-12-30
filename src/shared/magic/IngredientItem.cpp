@@ -25,6 +25,8 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSDestructibleObjectForm.h"
 #include "types/BGSPickupPutdownSounds.h"
+#include "types/TESIcon.h"
+#include "types/TESWeightForm.h"
 
 // @f4 0x140074fe0
 namespace ns_IngredientItem_lambda_b4f61d57_operator_call {
@@ -1127,12 +1129,6 @@ struct BGSModelMaterialSwap : BaseFormComponent {
   void *modelData[5];
   void *materialSwap;
   float colorRemapping;
-};
-struct TESIcon : BaseFormComponent {
-  void *textureName;
-};
-struct TESWeightForm : BaseFormComponent {
-  float weight;
 };
 struct BGSEquipType : BaseFormComponent {
   virtual void componentMethod1();

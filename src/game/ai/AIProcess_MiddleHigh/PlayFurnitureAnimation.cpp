@@ -12,6 +12,7 @@
 #include "types/BGSAnimationSequencer.h"
 #include "types/BGSKeyword.h"
 #include "types/MiddleHighProcessData.h"
+#include "types/TaskQueueInterface.h"
 
 struct ActionQueue;
 class ActionInput {
@@ -93,7 +94,6 @@ class TESFurniture {
 public:
     const BSFurnitureMarker* GetMarker(unsigned aiMarkerIndex);
 };
-class TaskQueueInterface;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 // The reference and actor methods below take the object in the first argument slot.
 extern bool TESObjectREFR_IsFurniture(TESObjectREFR const *self);

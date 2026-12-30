@@ -335,7 +335,6 @@ void hkbClosestLocalFrameCollector::setCharacterAndBone(hkbCharacter* apArg2, sh
 }   // namespace ns_hkbClosestLocalFrameCollector_setCharacterAndBone
 
 // @f4 0x1419f7690
-namespace ns_hkbClosestLocalFrameCollector_setMinimumDistance {
 // The collector stores its minimum-distance setting at offset 0x78.
 struct hkbClosestLocalFrameCollector
 {
@@ -350,7 +349,6 @@ void hkbClosestLocalFrameCollector::setMinimumDistance(float minDistance)
 {
     m_minDistance = minDistance;
 }
-}   // namespace ns_hkbClosestLocalFrameCollector_setMinimumDistance
 
 // @f4 0x1419f76a0
 namespace ns_hkbClosestLocalFrameCollector_setGroup {

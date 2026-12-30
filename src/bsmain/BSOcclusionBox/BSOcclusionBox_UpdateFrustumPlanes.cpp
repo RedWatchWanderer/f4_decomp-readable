@@ -8,12 +8,8 @@
 #include "shared/NiFrustum.h"
 #include "shared/BSTPointDefaultOps.h"
 #include "types/BSMultiBoundShape.h"
+#include "types/ScrapHeap.h"
 
-class ScrapHeap {
-public:
-  void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-  void Deallocate(void *apMem);
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:

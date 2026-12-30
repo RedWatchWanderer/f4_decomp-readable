@@ -973,9 +973,6 @@ extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern "C" char str_empty[];
 extern "C" uint8_t atexit_BSFixedString_QEmptyString_empty;
 
-struct BSFixedString {
-    void* pData;
-};
 
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;
 

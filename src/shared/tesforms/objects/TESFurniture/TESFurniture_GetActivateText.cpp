@@ -4,6 +4,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "BSTSingletonImplicit.h"
 #include "types/BGSKeyword.h"
+#include "shared/BGSLocalizedString.h"
 
 class Actor;
 class PlayerCharacter;
@@ -28,13 +29,6 @@ public:
     const char* pData;
 };
 
-class BGSLocalizedString : public BSFixedStringCS
-{
-public:
-    BGSLocalizedString();
-    bool QEmpty() const;
-    const char* QString() const;
-};
 
 class IKeywordFormBase
 {

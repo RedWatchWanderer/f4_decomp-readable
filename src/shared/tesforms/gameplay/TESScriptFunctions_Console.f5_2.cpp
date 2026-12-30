@@ -12,6 +12,7 @@
 #include "ScriptLocals.h"
 #include "TESObjectREFR.h"
 #include "types/Script.h"
+#include "types/BSOcclusionShape.h"
 
 // @f4 0x140520940
 namespace DirectX {
@@ -77,7 +78,6 @@ struct CameraMatrix {
   }
 };
 
-class BSOcclusionShape : public NiRefObject {};
 class BSOcclusionPlane : public BSOcclusionShape {};
 template <class T> class NiPointer {
 public:

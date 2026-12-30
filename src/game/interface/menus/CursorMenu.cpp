@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "types/ControlMap.h"
+#include "types/IUIMessageData.h"
 
 // @f4 0x14126ab10
 namespace ns_CursorMenu_ctor {
@@ -179,7 +180,6 @@ enum UI_MESSAGE_RESULTS {
     kMessageResult_PassOn = 2,
 };
 
-class IUIMessageData;
 
 // A message to a menu.  src: PC_PDB_2019 (class name and layout)
 class UIMessage {
@@ -193,9 +193,6 @@ public:
     UI_MESSAGE_TYPE eType;        // +10
 };
 
-// The data of a UI message.  src: PC_PDB_2019 (class name)
-class IUIMessageData : public UIMessage {
-};
 
 class BSString;
 

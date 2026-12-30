@@ -18,6 +18,8 @@
 #include "types/BGSGodRays.h"
 #include "types/DoorTeleportData.h"
 #include "types/ExtraRoomRefData.h"
+#include "types/MapMarkerData.h"
+#include "types/PatrolRefData.h"
 
 // src: PC_PDB_2019 0x140084700  ExtraDataList::InitItem (Shared/ExtraData/ExtraDataList.cpp)
 // Turns the form IDs that the list's extra data read from the file into pointers and handles, and removes the
@@ -149,13 +151,6 @@ public:
 struct REFR_LOCK { unsigned char cBaseLevel; TESKey* pKey; };
 class ExtraLock : public BSExtraData { public: REFR_LOCK* pLock; };
 class ExtraTeleport : public BSExtraData { public: DoorTeleportData* pData; };
-class MapMarkerData
-{
-public:
-    bool GetTravelLoc() const;   // GetTravelLoc
-    bool GetVisible() const;   // GetVisible
-    void SetTravelLoc(bool);     // SetTravelLoc
-};
 class ExtraMapMarker : public BSExtraData { public: MapMarkerData* pMapMarkerData; };
 class WorkshopExtraData : public BSExtraData { public: void Workshop_ExtraData_InitItem(TESForm*); };
 class ExtraPoison : public BSExtraData
@@ -226,7 +221,6 @@ public:
 class ExtraLinkedRef : public BSExtraData { public: void InitItem(TESForm*); unsigned long long storage[3]; unsigned uiCount; };
 class ExtraReflectorRefs : public BSExtraData { public: void InitItem(TESForm*); unsigned long long storage[2]; unsigned uiCount; };
 class ExtraLitWaterRefs : public BSExtraData { public: void InitItem(TESForm*); void* pItem; void* pNextItem; };
-class PatrolRefData { public: void InitItem(TESForm*); };
 class ExtraPatrolRefData : public BSExtraData { public: PatrolRefData* pData; };
 
 // The shape of a multi-bound reference; an occlusion plane also knows its neighbours.

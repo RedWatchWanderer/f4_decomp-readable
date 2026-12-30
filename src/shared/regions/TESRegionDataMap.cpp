@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "shared/Member10_Object.h"
+#include "shared/BGSLocalizedString.h"
 
 // @f4 0x14028e650
 namespace ns_TESRegionDataMap_ctor {
@@ -56,10 +57,6 @@ namespace ns_TESRegionDataMap_ctor_2 {
 struct Arg1;
 struct TESRegionDataMap;
 
-struct BGSLocalizedString
-{
-	char data[0x8];
-};
 
 struct Arg1
 {

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <cstdint>
 #include "types/hkSocket.h"
+#include "types/hkProcessContext.h"
 
 // @f4 0x1419c4de0
 namespace ns_hkVisualDebugger_ctor {
@@ -601,12 +602,6 @@ struct hkObjArray {
     }
 };
 
-class hkProcessContext {
-public:
-    virtual void vfn00();
-    virtual void vfn08();
-    virtual void setOwner(void* owner);
-};
 
 struct hkVdbClient {
     uint8_t unk00[0x10];

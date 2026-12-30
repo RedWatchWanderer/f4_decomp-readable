@@ -18,6 +18,7 @@
 #include "types/BSShaderProperty.h"
 #include "types/NiAlphaProperty.h"
 #include "types/BSMergeInstancedTriShape.h"
+#include "types/ID3D11InputLayout.h"
 
 // @f4 0x142890be0
 namespace ns_BSShader_SetupMaterial {
@@ -412,7 +413,6 @@ struct DrawBuffer {
   unsigned stencilRef, worldOffset, previousWorldOffset;
 };
 
-struct ID3D11InputLayout;
 struct ID3D11BlendState;
 namespace BSGraphics {
 class VertexBuffer;

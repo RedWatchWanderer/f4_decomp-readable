@@ -511,10 +511,6 @@ void MovementTweenerAgentTargetPosAndVel::LoadGame(BSPathingStreamRead& arStream
 
 // @f4 0x1425502d0
 namespace ns_MovementTweenerAgentTargetPosAndVel_SetCorrectionData {
-struct NiPoint3
-{
-    float x, y, z;
-};
 
 struct MovementCorrectionData
 {

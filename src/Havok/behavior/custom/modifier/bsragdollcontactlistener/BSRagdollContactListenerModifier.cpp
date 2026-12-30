@@ -230,7 +230,6 @@ void BSRagdollContactListenerModifier_deactivate(void* apArg1, void* apArg2)
 // @f4 0x141f72310
 namespace ns_BSRagdollContactListenerModifier_update {
 class hkbNode;
-class hkbEventPayload;
 class hkbEvent
 {
 public:

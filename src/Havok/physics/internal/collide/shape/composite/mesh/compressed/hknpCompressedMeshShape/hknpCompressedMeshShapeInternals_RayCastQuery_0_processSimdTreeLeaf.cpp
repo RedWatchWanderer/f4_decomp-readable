@@ -7,6 +7,7 @@
 #include "hkcdRay.h"
 #include "shared/hkBitFieldStorage.h"
 #include "types/hkRefCountedProperties.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 extern const hkSimdFloat32 hkcdRayCastTriangle_g_tolerance;
@@ -620,7 +621,6 @@ struct hknpShapeType
 	enum Enum { CONVEX };
 };
 
-struct hknpBodyIdBaseDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> hknpBodyIdBase;
 struct hknpBodyId : public hknpBodyIdBase
 {

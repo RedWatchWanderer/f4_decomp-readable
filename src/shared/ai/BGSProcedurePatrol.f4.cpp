@@ -40,6 +40,10 @@
 #include "types/TESPackage.h"
 #include "types/BSActorPathingMessage.h"
 #include "BSTSingletonImplicit.h"
+#include "NiPointer.h"
+#include "TESForm.h"
+#include "shared/IBSTCreator.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x1406ec780
 namespace ns_BGSProcedurePatrol_ProcessHigh {
@@ -1186,7 +1190,6 @@ namespace ns_BGSProcedurePatrol_AtRef {
 
 class TESObjectREFR;
 class AIProcess;
-class HandleManager;
 
 namespace BSCRC32
 {
@@ -1219,21 +1222,6 @@ public:
 };
 
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : pObject(0) {}
-    ~NiPointer()
-    {
-        if (pObject) {
-            pObject->DecRefCount();
-        }
-    }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-    T* pObject;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -1242,14 +1230,6 @@ public:
     static __declspec(noalias) bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arspPointer);
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    char pad08[0x12];
-    uint8_t cFormType;
-    char pad1b[0x5];
-};
 
 class TESBoundObject : public TESForm {};
 
@@ -1411,7 +1391,6 @@ public:
     void Process(BGSProcessContext& arContext);
 };
 
-class BSPathingSolution;
 class BGSProcedurePatrolExecState : public IProcedureTreeExecState
 {
     friend class BGSProcedurePatrol;
@@ -1442,12 +1421,6 @@ public:
     bool bSuccessCompletesPackage;
 };
 
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;
-};
 
 template <class T>
 class BSTSingletonImplicit
@@ -2144,9 +2117,6 @@ public:
 };
 
 
-// A form's read buffer: the game buffer, then the form's load data.  src: PC_PDB_2019 (class key, bases), 0x50 bytes
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 // The load buffer an actor package's data reads from.  src: PC_PDB_2019 (constructor), 0x10 bytes
 class ActorPackageLoadFormBuffer {

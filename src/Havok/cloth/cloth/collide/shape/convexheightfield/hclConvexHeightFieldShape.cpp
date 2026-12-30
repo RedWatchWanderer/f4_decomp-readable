@@ -60,12 +60,6 @@ namespace ns_hclConvexHeightFieldShape_setResolution {
 // src: PDB 1.10.155 (class, member and method names and layouts of the stand-in types below); the cloth library is
 // not in the Havok 2014.1.0 SDK we hold, hkArray::setSize is (the shared prelude)
 
-// src: PDB 1.10.155 (class, base)
-class hclShape : public hkReferencedObject
-{
-public:
-    unsigned char unknown010[8];
-};
 
 // src: PDB 1.10.155 (class, members m_res, m_resIncBorder, m_heights and m_faces, setResolution)
 class hclConvexHeightFieldShape : public hclShape

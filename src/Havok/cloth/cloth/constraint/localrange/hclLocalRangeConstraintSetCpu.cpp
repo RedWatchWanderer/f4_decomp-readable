@@ -336,7 +336,6 @@ namespace ns_executeLocalRangePN_hclSimdVectorAccessor_PreserveVelocityFunctor {
 // reference buffer (mesh space vertex, placed in world space by the buffer's transform) and
 // between two planes along that vertex's normal.
 
-struct NoOffsetCalc;
 
 class hclLocalRangeConstraintSet
 {
@@ -643,7 +642,6 @@ namespace ns_executeLocalRangePN_hclSimdVectorAccessor_EmptyFunctor {
 // reference buffer (mesh space vertex, placed in world space by the buffer's transform) and
 // between two planes along that vertex's normal.
 
-struct NoOffsetCalc;
 
 class hclLocalRangeConstraintSet
 {
@@ -1988,7 +1986,6 @@ void executeLocalRangePNCylinder_hclFloatVectorAccessor_PreserveVelocityFunctor(
 namespace ns_executeLocalRangePN_hclFloatVectorAccessor_EmptyFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct NoOffsetCalc;
 
 class hclLocalRangeConstraintSet
 {

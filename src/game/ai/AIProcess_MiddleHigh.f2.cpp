@@ -8,6 +8,7 @@
 #include "shared/FixedString.h"
 #include "fields/AIProcess.h"
 #include "types/MiddleLowProcessData.h"
+#include "BSFaceGenAnimationData.h"
 
 // @f4 0x140e725c0
 namespace ns_AIProcess_GenerateStanceData {
@@ -321,12 +322,6 @@ struct AnimationData;
 struct ActionQueue;
 struct ActionSource;
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct SceneObject
 {
@@ -424,7 +419,6 @@ struct MiddleHighProcessData
     float knockTimer;
 };
 
-class MiddleLowProcessData;
 struct AIProcess
 {
     MiddleLowProcessData* operations;
@@ -434,11 +428,6 @@ struct AIProcess
 };
 
 struct CollisionObject;
-struct BSFaceGenAnimationData
-{
-    unsigned char eventState[0x2db];
-    uint8_t bDead;
-};
 
 struct Settings
 {

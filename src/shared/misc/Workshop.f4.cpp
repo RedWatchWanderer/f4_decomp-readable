@@ -73,6 +73,7 @@
 #include "types/BGSLocationRefType.h"
 #include "types/GridCell.h"
 #include "types/BGSListForm.h"
+#include "types/INSTANCE_FILTER.h"
 
 // @f4 0x1401ee170
 namespace ns_Workshop_ScrapAll {
@@ -1361,7 +1362,6 @@ struct BGSInventoryListEvent {
 class TESObjectCELL;
 struct LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 
 // An intrusive smart pointer.  src: PC_PDB_2019 BSTSmartPointer<ExtraDataList,BSTSmartPointerIntrusiveRefCount>
 template <class T>
@@ -2738,11 +2738,6 @@ public:
     T* pObj;
 };
 
-// src: PC_PDB_2019 IAnimationGraphManagerHolder
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -4738,7 +4733,6 @@ const BGSLocation* Workshop::FindLocation()
 // @f4 0x1402084c0
 namespace ns_Workshop_ScrapReference {
 class ActorValueInfo;
-class ExtraDataList;
 class TESObjectREFR;
 class ActorValue {
 public:
@@ -4879,7 +4873,6 @@ template <class T, class V> struct BSTTuple {
   V second;
 };
 typedef BSTTuple<TESBoundObject *, unsigned> Reward;
-struct INSTANCE_FILTER;
 class ExtraPtr {
 public:
   ExtraDataList *p;
@@ -4896,7 +4889,6 @@ extern void ExtraDataList_SetItemDropper(ExtraDataList *, Handle) throw();
 extern BSSimpleList<Handle> *ExtraDataList_GetDroppedItemList(ExtraDataList *) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   ScrapHeap* heap;
@@ -10799,10 +10791,6 @@ public:
     uint32_t handle;
 };
 
-struct BaseExtraList
-{
-    uint8_t unknown000[0x18];
-};
 
 struct FormEntry
 {
@@ -11162,10 +11150,6 @@ public:
     uint32_t handle;
 };
 
-struct BaseExtraList
-{
-    uint8_t unknown000[0x18];
-};
 
 struct FormEntry
 {
@@ -11873,11 +11857,7 @@ struct LocalBSHandleRefObject {
     volatile long m_uiRefCount;
 };
 
-struct NiPoint3 {
-    float x, y, z;
-};
 
-class ExtraDataList;
 struct TESObjectREFR {
     char pad00[0x10];
     uint32_t iFormFlags;
@@ -12844,7 +12824,6 @@ public:
 // A placed object.  src: PC_PDB_2019 TESObjectREFR (BSHandleRefObject at 0x20, data.pObjectReference at 0xe0, pExtraList at 0x100)
 class TESFileArray;
 class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR {
 public:
@@ -12993,7 +12972,6 @@ public:
 // A placed object.  src: PC_PDB_2019 TESObjectREFR (BSHandleRefObject at 0x20, data.pObjectReference at 0xe0, pExtraList at 0x100)
 class TESFileArray;
 class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR {
 public:

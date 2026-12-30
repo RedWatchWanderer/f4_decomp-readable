@@ -167,10 +167,6 @@ namespace ns_WriteFile {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 
-struct BSFixedString
-{
-    uint64_t pData;
-};
 
 struct BTar_SourceFile
 {

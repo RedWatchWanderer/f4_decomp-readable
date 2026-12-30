@@ -10,6 +10,7 @@
 #include <type_traits>
 #include "types/ScrapHeap.h"
 #include "types/BGSRefAlias.h"
+#include "types/TESHitEvent.h"
 
 
 // The allocator the engine gives to std::function: it takes the storage from the calling thread's scrap heap.
@@ -198,7 +199,6 @@ struct BGSRadiationDamageEvent
     bool bIngested;
 };
 
-class TESHitEvent;
 struct TESMagicEffectApplyEvent;
 
 enum BSEventNotifyControl

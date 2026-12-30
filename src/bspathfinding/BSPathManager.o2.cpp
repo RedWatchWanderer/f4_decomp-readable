@@ -18,11 +18,11 @@
 #include "shared/ScatterTable.h"
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
+#include "types/PathingTaskData.h"
 
 // @f4 0x1424a6aa0
 namespace ns_PathManagerMessage_ctor {
 struct PathManagerMessage;
-struct PathingTaskData;
 
 struct PathManagerMessage
 {
@@ -30,10 +30,6 @@ struct PathManagerMessage
     int msgType; // +0x8
 };
 
-struct PathingTaskData
-{
-    int uiRefCount; // +0x0
-};
 
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1216,7 +1212,6 @@ void PathingTaskData_SetPathBuilder(RefOwner* self, RefObject* value)
 }
 
 // @f4 0x1424ac080
-namespace ns_BSPathManager_SetUpdateTime {
 struct BSPathManager;
 
 struct BSPathManager
@@ -1239,7 +1234,6 @@ void BSPathManager::SetUpdateTime(float afArg1)
 	float v2 = BSPrecisionTimer_fFrequencyMS * afArg1;
 	UpdateTimer_iTargetTime = v1;
 }
-}   // namespace ns_BSPathManager_SetUpdateTime
 
 // @f4 0x1424ac100
 struct Task

@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "types/hkcdPlanarEntity.h"
+#include "types/hkcdPlanarEntityDebugger.h"
 
 class hkMonitorStream;
 
@@ -56,7 +57,6 @@ class hkMonitorStream
 // Havok 2014.1 hkcdPlanarEntity.h, hkcdPlanarGeometryPrimitivesCollection.h, hkcdPlanarGeometryPolygonCollection.h,
 // hkcdConvexCellsCollection.h, hkcdPlanarGeometryPlanesCollection.h, hkcdPlanarSolid.h, hkcdPlanarGeometry.h,
 // hkcdConvexCellsTree.h, hkcdConvexCellsTree3D.h, hkcdPlanarCsgOperand.h, only what this function uses.
-class hkcdPlanarEntityDebugger;
 
 namespace hkcdPlanarGeometryPrimitives
 {

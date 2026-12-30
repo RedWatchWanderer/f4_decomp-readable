@@ -11,6 +11,8 @@
 #include "types/BGSKeyword.h"
 #include "types/LOADED_REF_DATA.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "types/TESContainer.h"
+#include "types/TBO_InstanceData.h"
 
 class Actor;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
@@ -23,11 +25,9 @@ class ObjectListItem;
 class PackageTarget;
 class TESActorBase;
 class TESBoundObject;
-class TESContainer;
 class TESObjectCELL;
 class TESPackage;
 struct BSActiveGraphIfInactiveEvent;
-class TBO_InstanceData;
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 namespace BGSInventoryListEvent { struct Event; }
 template<class SmartObject, template<class> class SmartPolicy> class BSTSmartPointer;
@@ -316,9 +316,6 @@ public:
     virtual bool IsInFaction(const TESFaction* pFaction) const; // slot 266 (+0x850)
 };
 
-class TESContainer
-{
-};
 
 class IAIWorldLocation
 {

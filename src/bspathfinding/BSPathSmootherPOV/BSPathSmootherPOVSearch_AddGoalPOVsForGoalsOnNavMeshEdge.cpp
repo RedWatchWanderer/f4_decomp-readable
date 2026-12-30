@@ -14,13 +14,12 @@
 #include <intrin.h>
 #include <new>
 #include "types/BSNavmesh.h"
+#include "types/ScrapHeap.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshTriHandle.h"
 
 extern float fOnePlusEpsilonC;
 
-class ScrapHeap {
-public:
-  void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-};
 
 template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
@@ -75,11 +74,6 @@ struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
   NiPoint3 Location;
 };
 
-class BSNavmeshInfo;
-struct BSNavmeshTriHandle {
-  BSNavmeshInfo *pNavMeshInfo;
-  unsigned short usTriangle;
-};
 struct BSNavmeshEdgeHandle : BSNavmeshTriHandle {
   int iEdgeIndex;
 };

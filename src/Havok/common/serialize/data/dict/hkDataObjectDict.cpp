@@ -27,6 +27,14 @@
 #include "types/hkDataObject_Value.h"
 #include "types/hkDataRefCounted.h"
 #include "types/hkDataWorld.h"
+#include "types/StructArrayImplementation.h"
+#include "types/hkTypeManager.h"
+#include "types/hkDataWorldDict.h"
+#include "types/hkClass.h"
+#include "types/hkClassMemberAccessor.h"
+#include "types/hkStridedBasicArray.h"
+#include "types/hkDataClass_MemberInfo.h"
+#include "types/ArrayOfTuplesImplementation.h"
 
 // @f4 0x1417ca660
 namespace ns_hkDataWorldDict_ctor_hkMemoryAllocator {
@@ -34,7 +42,6 @@ struct hkDataWorldDict;
 struct Object2;
 struct Object3;
 
-class hkMemoryAllocator;
 struct hkDataWorldDict
 {
     void* m0; // +0x0
@@ -210,11 +217,6 @@ public:
 };
 
 
-class hkTypeManager
-{
-public:
-    uint64_t m_data[32];
-};
 
 class hkDataWorld
 {
@@ -292,13 +294,7 @@ Object* hkDataWorldDict_getType(void* apArg1, Object* apArg2)
 
 // @f4 0x1417caae0
 namespace ns_hkDataWorldDict_findAllClasses {
-struct hkDataWorldDict;
 
-struct hkDataWorldDict
-{
-    uint8_t pad0[0x10];
-    void* m_tracker; // +0x10
-};
 
 void hkDataWorldDict_ObjectTracker_findTrackedClasses(void*);
 
@@ -312,7 +308,6 @@ void hkDataWorldDict_findAllClasses(hkDataWorldDict* apArg1)
 namespace ns_hkDataWorldDict_findClass {
 // src: PC_PDB_2019 0x1417caaf0
 
-class hkDataClassImpl;
 
 
 template <typename Ops, typename Alloc>
@@ -335,14 +330,6 @@ public:
     hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_classMap;
 };
 
-class hkDataWorld
-{
-public:
-    virtual ~hkDataWorld();
-
-private:
-    unsigned __int64 m_reserved;
-};
 
 class hkDataWorldDict : public hkDataWorld
 {
@@ -365,7 +352,6 @@ namespace ns_hkDataWorldDict_wrapClass {
 extern "C" const char str_typeName[];
 extern "C" const char* s_hkDataObjectTypeAttributeID;
 
-class hkClass {};
 
 struct hkTypeManager
 {
@@ -385,12 +371,6 @@ struct hkDataRefCounted
 };
 
 struct hkDataClassImpl : hkDataRefCounted {};
-struct hkDataWorld
-{
-    void* m_vtable;
-    unsigned int m_memSizeAndExternalCount;
-    int m_count;
-};
 struct hkDataWorldDict;
 
 struct hkCachedHashMap
@@ -432,7 +412,6 @@ struct hkDataClassDict : hkDataClassImpl
     Array m_hiddenMemberInfo;
 };
 
-class hkMemoryAllocator;
 struct hkDataWorldDict : hkDataWorld
 {
     struct ObjectTracker
@@ -458,11 +437,6 @@ struct hkDataWorldDict : hkDataWorld
     hkDataClassImpl* wrapClass(const hkClass& klass);
 };
 
-struct hkClassMemberAccessor
-{
-    void* m_address;
-    const hkClassMember* m_member;
-};
 
 extern "C"
 {
@@ -589,12 +563,6 @@ namespace ns_hkDataWorldDict_renameClass {
 
 typedef unsigned long long hkUint64;
 
-class hkDataClassImpl {
-public:
-    virtual void unk00();
-    virtual void getWorld();
-    virtual const char* getName() const;
-};
 
 class hkDataClass {
 public:
@@ -605,12 +573,7 @@ public:
 
 class ObjectTracker;
 
-class hkTypeManager {
-public:
-    void* unk00;
-};
 
-class hkMemoryAllocator;
 class hkDataWorldDict {
 public:
     virtual void renameClass(hkDataClass& klass, char const* newName);
@@ -758,9 +721,7 @@ namespace ns_hkDataWorldDict_setClassParent {
 struct hkDataClass;
 struct Object2;
 struct Object3;
-struct hkDataClassImpl;
 struct Object5;
-struct hkDataWorldDict;
 
 struct hkDataClass
 {
@@ -783,11 +744,6 @@ struct Object3
     hkDataClassImpl* m0; // +0x0
 };
 
-struct hkDataClassImpl
-{
-    uint8_t pad0[0xc];
-    int m_count; // +0xc
-};
 
 struct Object5
 {
@@ -796,11 +752,6 @@ struct Object5
     int mc; // +0xc
 };
 
-struct hkDataWorldDict
-{
-    uint8_t pad0[0x10];
-    void* m_tracker; // +0x10
-};
 
 void hkDataWorldDict_ObjectTracker_retrackDerivedClass(void*, void*, void*);
 
@@ -921,7 +872,6 @@ struct ObjectTracker;
 struct Object4;
 struct Object5;
 
-class hkDataClassImpl;
 struct hkDataClass
 {
     hkDataClassImpl* m_impl; // +0x0
@@ -1017,25 +967,17 @@ int64_t * hkDataWorldDict_findObject(uint64_t argument1,int64_t *argument2,int64
 namespace ns_hkDataWorldDict_castObject {
 struct hkDataClass;
 struct hkDataObject;
-struct hkDataWorldDict;
 
-class hkDataClassImpl;
 struct hkDataClass
 {
     hkDataClassImpl* m_impl; // +0x0
 };
 
-class hkDataObjectImpl;
 struct hkDataObject
 {
     hkDataObjectImpl* m_impl; // +0x0
 };
 
-struct hkDataWorldDict
-{
-    uint8_t pad0[0x10];
-    void* m_tracker; // +0x10
-};
 
 void hkDataWorldDict_ObjectTracker_retractCastedObject(void*, void*, void*);
 
@@ -1148,8 +1090,6 @@ struct Type
 int32_t hkTypeManager_Type_getTupleSize(const Type* type);
 const char* hkTypeManager_Type_getTypeName(const Type* type);
 
-class hkDataClassImpl;
-class hkDataObjectImpl;
 
 class hkDataWorldDict
 {
@@ -1793,7 +1733,6 @@ namespace ns_ArrayOfTuplesImplementation_ctor {
 
 // src: PC_PDB_2019 0x1417cd4e0
 
-class hkDataWorldDict;
 
 class hkDataRefCounted
 {
@@ -2079,7 +2018,6 @@ void* hkDataClassDict_ctor(hkDataClassDict* apArg1, hkDataWorldDict* apArg2, voi
 namespace ns_BasicArrayImplementation_unsigned_char_dtor {
 struct Object;
 struct hkDataWorldDict;
-struct hkMemoryAllocator;
 
 struct Object
 {
@@ -2097,14 +2035,6 @@ struct hkDataWorldDict
     hkMemoryAllocator* __restrict m18; // +0x18
 };
 
-struct hkMemoryAllocator
-{
-    virtual void vf1() throw();
-    virtual void blockAlloc() throw();
-    virtual void blockFree();
-    virtual void bufAlloc() throw();
-    virtual void bufFree(void*, unsigned int);
-};
 
 extern bool hkDataRefCounted_vftable[];
 extern unsigned char BasicArrayImplementation_unsigned_char_vftable[];
@@ -2131,8 +2061,6 @@ void* BasicArrayImplementation_unsigned_char_dtor(Object* apArg1)
 // @f4 0x1417cdcb0
 namespace ns_BasicArrayImplementation_hkDataArrayImpl_dtor {
 struct Object;
-struct hkDataWorldDict;
-struct hkMemoryAllocator;
 
 struct Object
 {
@@ -2144,20 +2072,7 @@ struct Object
     hkDataWorldDict* m20; // +0x20
 };
 
-struct hkDataWorldDict
-{
-    uint8_t pad0[0x18];
-    hkMemoryAllocator* m_allocator; // +0x18
-};
 
-struct hkMemoryAllocator
-{
-    virtual void vf0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc() throw();
-    virtual void* bufFree(void*, int);
-};
 
 extern unsigned char hkDataRefCounted_vftable[];
 extern unsigned char BasicArrayImplementation_hkDataArrayImpl_vftable[];
@@ -2683,12 +2598,6 @@ struct hkDataWorldDict
     hkMemoryAllocator* heap;
 };
 
-struct hkDataArrayImpl
-{
-    virtual ~hkDataArrayImpl();
-    uint32_t m_memSizeAndExternalCount;
-    int32_t m_count;
-};
 
 struct ArrayStorage
 {
@@ -3013,12 +2922,6 @@ struct hkDataWorldDict
     hkMemoryAllocator* heap;
 };
 
-struct hkDataObjectImpl
-{
-    virtual ~hkDataObjectImpl();
-    uint32_t m_memSizeAndExternalCount;
-    int32_t m_count;
-};
 
 struct ArrayStorage
 {
@@ -3185,7 +3088,6 @@ public:
     mutable int m_count;           // 0c
 };
 
-class hkDataClassImpl;
 
 // src: Havok (hkDataArrayImpl, slot 6 getClass)
 class hkDataArrayImpl : public hkDataRefCounted
@@ -5256,13 +5158,6 @@ namespace ns_hkDataObjectImpl_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);     // 0x10
-};
 
 class hkMemoryRouter
 {
@@ -5795,7 +5690,6 @@ void Array::hkArrayBase_clearAndDeallocate_hkDataObjectDict(hkMemoryAllocator& a
 
 // @f4 0x1417d0730
 namespace ns_hkArrayBase_hkDataClass_MemberInfo_clearAndDeallocate {
-struct hkDataClass_MemberInfo { const char* name; int type; const char* valueClass; int flags; };
 struct hkMemoryAllocator {
     virtual void slot0();
     virtual void blockAlloc();
@@ -6260,10 +6154,7 @@ public:
     }
   }
 };
-class hkDataClassImpl;
 class hkDataWorld;
-struct hkDataClass_MemberInfo;
-struct hkStridedBasicArray;
 class hkDataClass {
 public:
   struct Cinfo;
@@ -6868,9 +6759,6 @@ public:
     hkDataWorldDict* m_world;
 };
 
-class hkDataObjectImpl : public hkReferencedObject
-{
-};
 
 union hkDataObjectValueUnion
 {
@@ -7307,7 +7195,6 @@ extern "C" void* (__stdcall *imp_TlsGetValue)(uint32_t);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" uint8_t RealArrayView_vftable[];
 
-class hkDataWorldDict;
 struct VecArrayImplementation {
     uint8_t unk00[0x10];
     void* m_data_m_data;
@@ -7358,38 +7245,7 @@ extern "C" void* VecArrayImplementation_asArray(const VecArrayImplementation* se
 
 // @f4 0x1417d1da0
 namespace ns_ArrayOfTuplesImplementation_View_asArray {
-class hkDataArrayImpl {
-public:
-    virtual void Slot00();
-    virtual void getType();
-    virtual void clear();
-    virtual void reserve();
-    virtual void setSize();
-    virtual void getSize();
-    virtual void getClass();
-    virtual void getWorld();
-    virtual void asStridedBasicArray();
-    virtual void getUnderlyingIntegerSize();
-    virtual void swizzleObjectMember();
-    virtual void asVec();
-    virtual void setVec();
-    virtual void asString();
-    virtual void setString();
-    virtual void asReal();
-    virtual void setReal();
-    virtual void asInt();
-    virtual void setInt();
-    virtual void asInt64();
-    virtual void setInt64();
-    virtual void asObject();
-    virtual void setObject();
-    virtual void* asArray(int index);
-};
 
-struct ArrayOfTuplesImplementation {
-    char unk00[0x18];
-    hkDataArrayImpl* m_impl;  // 18
-};
 
 struct View {
     void* unk00;            // 00
@@ -7773,16 +7629,6 @@ struct _hkDataObject_MemberHandle
     const void* m_defaultValue;
 };
 
-class hkDataRefCounted
-{
-public:
-    virtual ~hkDataRefCounted();
-
-protected:
-    hkUint16 m_externalCount;
-    hkUint16 m_memSize;
-    int m_count;
-};
 
 class hkDataClassDict;
 
@@ -7995,14 +7841,7 @@ void* ArrayOfTuplesImplementation_View_asObject(const View* view, int index)
 }   // namespace ns_ArrayOfTuplesImplementation_View_asObject
 
 // @f4 0x1417d20e0
-namespace ns_hkDataArrayImpl_asObject {
-class hkDataObjectImpl;
 
-// src: PC_PDB_2019 (hkDataArrayImpl), 16 bytes
-class hkDataArrayImpl {
-public:
-    virtual hkDataObjectImpl* asObject(int index) const;
-};
 
 // The base data array holds no objects.
 // src: PC_PDB_2019 0x1417d20e0
@@ -8010,7 +7849,6 @@ hkDataObjectImpl* hkDataArrayImpl::asObject(int index) const
 {
     return NULL;
 }
-}   // namespace ns_hkDataArrayImpl_asObject
 
 // @f4 0x1417d20f0
 namespace ns_hkDataObjectDict_asObject {
@@ -9372,12 +9210,6 @@ namespace hkTypeManager
 	};
 }
 
-class hkDataObjectImpl
-{
-public:
-	virtual ~hkDataObjectImpl();
-	void* m_impl;
-};
 
 
 class hkDataObjectDict : public hkDataObjectImpl
@@ -9520,13 +9352,6 @@ void hkDataObjectDict::assign(const _hkDataObject_MemberHandle* handle, hkDataAr
 
 // @f4 0x1417d2b30
 namespace ns_hkDataObjectDict_assign_hkDataObjectImpl {
-struct hkDataObjectImpl
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t m_memSizeAndExternalCount;
-    uint32_t m_count;
-};
 
 struct MatchResult
 {
@@ -9717,22 +9542,7 @@ public:
 struct _hkDataObject_MemberHandle;
 class hkDataClassDict;
 
-class hkDataRefCounted
-{
-public:
-    virtual ~hkDataRefCounted();
 
-protected:
-    hkUint16 m_externalCount;
-    hkUint16 m_memSize;
-    int m_count;
-};
-
-class hkDataObjectImpl : public hkDataRefCounted
-{
-public:
-    virtual void assign(const _hkDataObject_MemberHandle* handle, hkHalf value) = 0;
-};
 
 class hkDataObjectDict : public hkDataObjectImpl
 {
@@ -10168,14 +9978,6 @@ extern "C" void ArrayArrayImplementation_clear(ArrayArrayImplementation* self)
 
 // @f4 0x1417d2f60
 namespace ns_ArrayOfTuplesImplementation_clear {
-// ArrayOfTuplesImplementation_clear: calls virtual function 2 of the object held at +0x18.
-// src: reasoned (name unknown)
-class hkDataArrayImpl {
-public:
-    virtual void Unk00();
-    virtual void getType();
-    virtual void clear();  // 10
-};
 
 struct ArrayOfTuplesImplementation {
     uint64_t unk00;  // 00
@@ -10317,8 +10119,6 @@ void StructArrayImplementation_clear(StructArrayImplementation* notifier)
 // @f4 0x1417d30a0
 namespace ns_VariableIntArrayImplementation_clear {
 struct VariableIntArrayImplementation;
-struct hkDataWorldDict;
-struct hkMemoryAllocator;
 
 struct VariableIntArrayImplementation
 {
@@ -10334,20 +10134,7 @@ struct VariableIntArrayImplementation
     unsigned char m_assigned; // +0x40
 };
 
-struct hkDataWorldDict
-{
-    uint8_t pad0[0x18];
-    hkMemoryAllocator* m_allocator; // +0x18
-};
 
-struct hkMemoryAllocator
-{
-    virtual void vf0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
 
 
 void VariableIntArrayImplementation_clear(VariableIntArrayImplementation* apArg1)
@@ -10402,9 +10189,6 @@ extern "C" void* ArrayOfTuplesImplementation_View_clear(View* self)
 namespace ns_hkDataObjectDict_clear {
 // src: Havok 2013.2.0 SDK, Common/Serialize/Data/Dict/hkDataObjectDict.cpp
 
-class hkDataArrayImpl;
-class hkDataObjectImpl;
-class hkDataWorldDict;
 
 struct hkTypeManager
 {
@@ -10454,22 +10238,8 @@ inline void Union::clear(hkTypeManager::Type* typeIn, hkBool32 destroyStructs)
     Union_clearArray(typeIn, this, 1, destroyStructs);
 }
 
-class hkDataRefCounted
-{
-public:
-    virtual ~hkDataRefCounted();
-    mutable hkUint16 m_memSize;
-    mutable hkInt16 m_externalCount;
-    mutable hkInt32 m_count;
-};
 
-class hkDataObjectImpl : public hkDataRefCounted
-{
-};
 
-class hkDataClassImpl : public hkDataRefCounted
-{
-};
 
 class hkDataClassDict : public hkDataClassImpl
 {
@@ -10987,8 +10757,6 @@ namespace ns_hkDataObjectDict_destroy {
 
 class hkDataObjectDict;
 class hkDataObjectImpl;
-class hkDataArrayImpl;
-class hkDataClassImpl;
 class hkDataClassDict;
 class hkDataWorldDict;
 
@@ -11092,10 +10860,6 @@ public:
     mutable hkInt32 m_count;
 };
 
-class hkDataClassImpl : public hkDataRefCounted
-{
-public:
-};
 
 class hkDataObjectImpl : public hkDataRefCounted
 {
@@ -11160,16 +10924,6 @@ inline void Union::clear(hkDataObject::Type typeIn, hkBool32 destroyStructs)
     Union_clearArray(typeIn, this, 1, destroyStructs);
 }
 
-class hkDataArrayImpl : public hkDataRefCounted
-{
-public:
-    typedef hkDataObject_Type Type;
-
-    virtual Type getType() const = 0;
-    virtual void clear() = 0;
-    virtual void reserve(int n) = 0;
-    virtual void setSize(int size) = 0;
-};
 
 class hkDataClassDict : public hkDataClassImpl
 {
@@ -11523,14 +11277,9 @@ void hkDataWorldDict_ObjectTracker_findTrackedClasses(__int64 self, __int64 clas
 namespace ns_hkDataWorldDict_ObjectTracker_findTrackedObjectsByBase {
 // src: Havok 2013.2.0 SDK, Common/Serialize/Data/Dict/hkDataObjectDict.cpp
 
-class hkDataObjectDict;
-class hkDataObjectImpl;
 class hkDataArrayImpl;
-class hkDataClassImpl;
 class hkDataClassDict;
 class hkDataWorldDict;
-class hkStridedBasicArray;
-class hkDataWorld;
 
 // hkCachedHashMap.h, hkStringMap.h (declarations; the shared map names the out-of-line members)
 template <typename MapOps, typename MapAlloc>
@@ -11637,7 +11386,6 @@ struct _hkDataObject_MemberHandle;
 typedef const _hkDataObject_MemberHandle* hkDataObject_MemberHandle;
 typedef hkTypeManager::Type* hkDataObject_Type;
 
-class hkDataObject_Value;
 
 class hkDataObject
 {
@@ -11647,34 +11395,9 @@ public:
     typedef hkDataObject_MemberHandle MemberHandle;
 };
 
-// hkDataObjectImpl.h
-class hkDataRefCounted
-{
-public:
-    virtual ~hkDataRefCounted();
-    void addReference() const { ++m_count; }
 
-    mutable hkUint16 m_memSize;
-    mutable hkInt16 m_externalCount;
-    mutable hkInt32 m_count;
-};
 
-class hkDataClassImpl : public hkDataRefCounted
-{
-public:
-    virtual const hkDataWorld* getWorld() const = 0;
-    virtual const char* getName() const = 0;
-};
 
-class hkDataObjectImpl : public hkDataRefCounted
-{
-public:
-    typedef hkDataObject_MemberHandle MemberHandle;
-};
-
-class hkDataWorld : public hkReferencedObject
-{
-};
 
 class hkDataWorldDict : public hkDataWorld
 {
@@ -11758,9 +11481,6 @@ public:
     virtual hkDataObjectImpl* asObject(int index) const { return 0; }
 };
 
-class hkDataObjectDict : public hkDataObjectImpl
-{
-};
 
 class hkDataClassDict : public hkDataClassImpl
 {
@@ -12051,11 +11771,6 @@ void* BasicArrayImplementation_unsigned_char_getAllocator(void* self)
 
 // @f4 0x1417d3d90
 namespace ns_BasicArrayImplementation_float_getAllocator {
-class hkMemoryAllocator;
-struct hkDataWorldDict {
-    uint8_t unk00[0x18];
-    hkMemoryAllocator* m_allocator;             // 0x18
-};
 
 struct Self {
     uint8_t unk00[0x20];
@@ -12072,13 +11787,6 @@ void *BasicArrayImplementation_float_getAllocator(Self *self)
 namespace ns_BasicArrayImplementation_char_getAllocator {
 // BasicArrayImplementation_char_getAllocator: returns the pointer at +0x18 of the object held at +0x20.
 // src: reasoned (name unknown)
-class hkMemoryAllocator;
-struct hkDataWorldDict {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t m_tracker;  // 10
-    hkMemoryAllocator*    m_allocator;  // 18
-};
 
 struct Object {
     uint64_t unk00;  // 00
@@ -12100,13 +11808,6 @@ void* Object::BasicArrayImplementation_char_getAllocator()
 namespace ns_BasicArrayImplementation_hkDataArrayImpl_getAllocator {
 // BasicArrayImplementation_hkDataArrayImpl_getAllocator: returns the pointer at +0x18 of the object held at +0x20.
 // src: reasoned (name unknown)
-class hkMemoryAllocator;
-struct hkDataWorldDict {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t m_tracker;  // 10
-    hkMemoryAllocator*    m_allocator;  // 18
-};
 
 struct Object {
     uint64_t unk00;  // 00
@@ -12128,13 +11829,6 @@ void* Object::BasicArrayImplementation_hkDataArrayImpl_getAllocator()
 namespace ns_BasicArrayImplementation_hkDataObjectImpl_getAllocator {
 // BasicArrayImplementation_hkDataObjectImpl_getAllocator: returns the pointer at +0x18 of the object held at +0x20.
 // src: reasoned (name unknown)
-class hkMemoryAllocator;
-struct hkDataWorldDict {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t m_tracker;  // 10
-    hkMemoryAllocator*    m_allocator;  // 18
-};
 
 struct Object {
     uint64_t unk00;  // 00
@@ -12156,7 +11850,6 @@ void* Object::BasicArrayImplementation_hkDataObjectImpl_getAllocator()
 namespace ns_StructArrayImplementation_getAllocator {
 // StructArrayImplementation_getAllocator: returns the pointer at +0x18 of the object held at +0x38.
 // src: reasoned (name unknown)
-class hkMemoryAllocator;
 struct hkDataWorldDict {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -12187,7 +11880,6 @@ void* StructArrayImplementation::StructArrayImplementation_getAllocator()
 namespace ns_VecArrayImplementation_getAllocator {
 // VecArrayImplementation_getAllocator: returns the pointer at +0x18 of the object held at +0x20.
 // src: reasoned (name unknown)
-class hkMemoryAllocator;
 struct hkDataWorldDict {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -12215,7 +11907,6 @@ void* VecArrayImplementation::VecArrayImplementation_getAllocator()
 namespace ns_hkDataClassDict_getAllocator {
 // hkDataClassDict_getAllocator: returns the pointer at +0x18 of the object held at +0x10.
 // src: reasoned (name unknown)
-class hkMemoryAllocator;
 struct hkDataWorldDict {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -12526,18 +12217,6 @@ void* ArrayOfTuplesImplementation::getClass()
 
 // @f4 0x1417d3f90
 namespace ns_StructArrayImplementation_Object_getClass {
-// StructArrayImplementation_Object_getClass: calls virtual function 6 of the object held at +0x10.
-// src: reasoned (name unknown)
-class StructArrayImplementation {
-public:
-    virtual void Unk00();
-    virtual void getType();
-    virtual void clear();
-    virtual void reserve();
-    virtual void setSize();
-    virtual void getSize();
-    virtual void getClass();  // 30
-};
 
 struct Object {
     uint64_t unk00;  // 00
@@ -12563,7 +12242,6 @@ int RealArrayView_getClass(const RealArrayView*)
 
 // @f4 0x1417d3fb0
 namespace ns_StructArrayImplementation_getClass {
-class hkDataClassImpl;
 class hkDataClassDict;
 struct StructArrayImplementation {
     uint64_t unk00;
@@ -12630,10 +12308,6 @@ uint64_t hkDataObjectDict_getClass(Scaleform_ArrayDataBase_GetCapacity_ButtonAct
 namespace ns_hkDataClassDict_getDeclaredMemberIndexByName {
 // src: Havok 2013.2.0 SDK, Common/Serialize/Data/Dict/hkDataObjectDict.cpp
 
-class hkDataObjectDict;
-class hkDataObjectImpl;
-class hkDataArrayImpl;
-class hkDataClassImpl;
 class hkDataClassDict;
 class hkDataWorldDict;
 
@@ -12726,31 +12400,9 @@ public:
     typedef hkDataObject_MemberHandle MemberHandle;
 };
 
-// hkDataObjectImpl.h
-class hkDataRefCounted
-{
-public:
-    virtual ~hkDataRefCounted();
 
-    mutable hkUint16 m_memSize;
-    mutable hkInt16 m_externalCount;
-    mutable hkInt32 m_count;
-};
 
-class hkDataClassImpl : public hkDataRefCounted
-{
-public:
-};
 
-class hkDataObjectImpl : public hkDataRefCounted
-{
-public:
-    typedef hkDataObject_MemberHandle MemberHandle;
-};
-
-class hkDataWorld : public hkReferencedObject
-{
-};
 
 class hkDataWorldDict : public hkDataWorld
 {
@@ -12805,16 +12457,6 @@ inline void Union::clear(hkDataObject::Type typeIn, hkBool32 destroyStructs)
     Union_clearArray(typeIn, this, 1, destroyStructs);
 }
 
-class hkDataArrayImpl : public hkDataRefCounted
-{
-public:
-    typedef hkDataObject_Type Type;
-
-    virtual Type getType() const = 0;
-    virtual void clear() = 0;
-    virtual void reserve(int n) = 0;
-    virtual void setSize(int size) = 0;
-};
 
 class hkDataClassDict : public hkDataClassImpl
 {
@@ -13323,25 +12965,6 @@ public:
 };
 
 
-class hkDataClassImpl
-{
-public:
-    virtual ~hkDataClassImpl();
-    virtual void* getWorld() const;
-    virtual const char* getName() const;
-    virtual int getVersion() const;
-    virtual hkDataClassImpl* getParent() const;
-    virtual bool isSuperClass(const hkDataClassImpl* k) const;
-    virtual int getNumDeclaredMembers() const;
-    virtual void getDeclaredMemberInfo(int i, void* info) const;
-    virtual int getDeclaredMemberIndexByName(const char* name) const;
-    virtual int getNumMembers() const;
-    virtual void getMemberInfo(int i, void* info) const;
-    virtual int getMemberIndexByName(const char* nameIn) const;
-
-    unsigned short m_memSizeAndFlags;
-    unsigned short m_referenceCount;
-};
 
 
 class hkDataClassDict : public hkDataClassImpl
@@ -13802,7 +13425,6 @@ int hkDataObjectDict::getNextMember(int it) const
 // @f4 0x1417d4740
 namespace ns_hkDataClass_getNumDeclaredMembers {
 struct hkDataClass;
-struct hkDataClassImpl;
 
 struct hkDataClass
 {
@@ -13810,16 +13432,6 @@ struct hkDataClass
     void getNumDeclaredMembers();
 };
 
-struct hkDataClassImpl
-{
-    virtual void vf0();
-    virtual void getWorld();
-    virtual void getName();
-    virtual void getVersion();
-    virtual void getParent();
-    virtual void isSuperClass();
-    virtual void getNumDeclaredMembers();
-};
 
 
 void hkDataClass::getNumDeclaredMembers()
@@ -14230,25 +13842,9 @@ int hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getSize(const UnknownRe
 
 // @f4 0x1417d4900
 namespace ns_ArrayOfTuplesImplementation_getSize {
-class hkDataArrayImpl {
-public:
-    virtual void Slot00();
-    virtual void getType();
-    virtual void clear();
-    virtual void reserve();
-    virtual void setSize();
-    virtual int getSize();
-};
 
 // src: reasoned layout from this function
 class hkDataWorldDict;
-struct ArrayOfTuplesImplementation {
-    void* unk00;               // 00
-    void* unk08;               // 08
-    hkDataWorldDict* m_world;               // 10
-    hkDataArrayImpl* m_impl;  // 18
-    int m_tupleCount;                // 20
-};
 
 // src: reasoned; the source slot 5 size divided by the stride (an element count). Name unknown.
 int ArrayOfTuplesImplementation_getSize(const ArrayOfTuplesImplementation* view)
@@ -14776,11 +14372,6 @@ void* BasicArrayImplementation_hkDataObjectImpl_getType(UnkObject* self) {
 namespace ns_ArrayOfTuplesImplementation_getType {
 void* hkTypeManager_makeTuple(void* target, void* source, int value);
 
-class hkDataArrayImpl {
-public:
-    virtual void Slot00();
-    virtual void* getType();
-};
 
 class hkDataWorldDict {
 public:
@@ -14855,14 +14446,6 @@ void* RealArrayView_getType(const RealArrayView* view)
 
 // @f4 0x1417d4c40
 namespace ns_StructArrayImplementation_getType {
-struct StructArrayImplementation {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t m_memberData_m_data;
-    uint64_t unk18;
-    uint64_t m_class;
-    void* m_type;
-};
 
 void* StructArrayImplementation_getType(const StructArrayImplementation* self) {
     return self->m_type;

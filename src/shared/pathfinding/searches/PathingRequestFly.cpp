@@ -732,7 +732,6 @@ void BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Destroy(void*, BSPathi
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x140792f90
-namespace ns_PathingRequestFly_QIdle {
 class TESIdleForm;
 struct PathingRequestFly {
     char m_pad_0x0[0x148];
@@ -741,7 +740,6 @@ struct PathingRequestFly {
 };
 
 const TESIdleForm* PathingRequestFly::QIdle() { return pIdle; }
-}   // namespace ns_PathingRequestFly_QIdle
 
 // @f4 0x140792fa0
 namespace ns_PathingRequestFly_QRef {

@@ -10,18 +10,12 @@
 #include "shared/ScrapBuffer.h"
 #include "shared/TESModel.h"
 #include "BSFixedString.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x1404a87b0
 namespace ns_BGSColorForm_ctor {
-struct BGSLocalizedString
-{
-	char data[0x8];
-};
 
-struct TESCondition
-{
-	char data[0x8];
-};
 
 struct BGSColorForm
 {
@@ -414,10 +408,6 @@ struct BGSLocalizedString
 	char data[0x10];
 };
 
-struct TESCondition
-{
-	char data[0x8];
-};
 
 struct BGSColorForm
 {
@@ -527,10 +517,6 @@ struct BGSLocalizedString
 	char data[0x10];
 };
 
-struct TESCondition
-{
-	char data[0x8];
-};
 
 struct BGSColorForm
 {

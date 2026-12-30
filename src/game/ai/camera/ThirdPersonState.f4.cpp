@@ -32,6 +32,7 @@
 #include "Actor.h"
 #include "types/LOADED_REF_DATA.h"
 #include "types/BGSLocation.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x141250d70
 namespace ns_ThirdPersonState_Begin {
@@ -1621,7 +1622,6 @@ void ThirdPersonState::UpdateRotation() {
 
 // @f4 0x141255850
 namespace ns_ThirdPersonState_lambda_e67d1fa2_operator_call {
-class TESObjectCELL;
 class TESObjectREFR;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)

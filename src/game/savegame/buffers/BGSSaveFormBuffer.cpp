@@ -23,6 +23,8 @@
 #include "types/FORM.h"
 #include "types/FORM_GROUP.h"
 #include "types/BGSSaveGameBuffer.h"
+#include "types/TESWaterForm.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x140d09300
 namespace ns_BGSSaveFormBuffer_ctor {
@@ -94,10 +96,8 @@ namespace ns_BGSSaveFormBuffer_GetReference {
 
 // Private stand-ins until include/ has the types.
 class TESFile;
-class TESWaterForm;
 class BGSSaveFormBuffer;
 class BGSVoiceType;
-class TBO_InstanceData;
 template <class Key, class Value> class BSTHashMap;
 
 namespace BGSMod

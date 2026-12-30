@@ -16,6 +16,9 @@
 #include "types/BSRenderPass.h"
 #include "NiExtraData.h"
 #include "types/BSShaderProperty.h"
+#include "types/BSShaderMaterial.h"
+#include "types/PersistentPassList.h"
+#include "shared/BSShader.h"
 
 // @f4 0x14287daf0
 namespace ns_BSBatchRenderer_ctor {
@@ -796,7 +799,6 @@ public:
     NiExtraData* GetExtraDataAt(unsigned short ausIndex) const;
 };
 
-class BSShaderMaterial;
 
 class BSShaderProperty : public NiObjectNET
 {
@@ -1477,10 +1479,6 @@ found:
 // @f4 0x142880030
 namespace ns_BSBatchRenderer_RenderPassImpl {
 class BSBatchRenderer;
-struct BSRenderPass {
-    uint8_t unk00[0x40];
-    BSRenderPass* pPassGroupNext;
-};
 
 bool BSBatchRenderer_RenderPassImmediately(BSRenderPass* node, uint32_t mode, bool force);
 void BSBatchRenderer_RenderPassImmediatelySameTechnique(BSRenderPass* node, bool force);
@@ -1657,23 +1655,7 @@ struct ActiveShader {
   virtual bool SetupTechnique(unsigned) = 0;
   virtual void RestoreTechnique(unsigned) = 0;
 };
-struct BSShaderProperty {
-  char properties[0x30];
-  unsigned __int64 ulFlags;
-};
 class BSGeometry;
-struct BSRenderPass {
-  char shaderData[0x10];
-  BSShaderProperty *pShaderProperty;
-  BSGeometry* pGeometry;
-  char passData[0x20];
-  BSRenderPass *pPassGroupNext;
-  unsigned uiPassEnum;
-};
-struct PersistentPassList {
-  BSRenderPass *pHead;
-  BSRenderPass *pTail;
-};
 struct RenderManager;
 extern ActiveShader *BSBatchRenderer_pLastShader;
 extern unsigned BSBatchRenderer_uiLastPass;
@@ -2009,10 +1991,6 @@ void GeometryGroup::ClearAndFreePasses(int aiShader)
 // @f4 0x1428808f0
 namespace ns_BSBatchRenderer_GeometryGroup_Render {
 
-struct PersistentPassList {
-  BSRenderPass* pHead;
-  BSRenderPass* pTail;
-};
 
 struct BatchLimit {
   unsigned int uiMax;
@@ -2069,14 +2047,7 @@ namespace ns_BSBatchRenderer_RegisterAlphaPass {
 extern __declspec(thread) int32_t BSBatchRenderer_iGroupingAlphas;
 extern __declspec(thread) void* BSBatchRenderer_pCurrentAlphaGroup;
 
-class BSShader;
 class BSGeometry;
-struct BSRenderPass {
-    uint8_t pad0[8];
-    BSShader* pShader;
-    uint8_t pad1[8];
-    BSGeometry* pGeometry;
-};
 
 struct BSBatchRenderer {
     uint8_t pad[0x410];
@@ -2243,24 +2214,7 @@ struct RenderContext
     ShadowState stateBlock;     // 0x1b70
 };
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
 
-    float Dot(const NiPoint3& other) const
-    {
-        return x * other.x + y * other.y + z * other.z;
-    }
-};
-
-// A plane: its normal and its distance along it.
-struct NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 // An object the pass draws; its type and draw flags.
 class DrawableObject
@@ -2525,12 +2479,6 @@ void BSBatchRenderer_RegisterPass(BSBatchRenderer* first, BSRenderPass* second)
 // @f4 0x142881940
 namespace ns_BSBatchRenderer_RegisterGeometryGroupPass {
 class BSBatchRenderer;
-struct BSRenderPass
-{
-    void* pCommandBuffer;
-    uint8_t pad8[0x40];
-    int uiPassEnum;
-};
 
 extern unsigned char BSBatchRenderer_bRegisterCommandBuffers;
 
@@ -2576,7 +2524,6 @@ struct BSShader
     int iShaderType;
 };
 
-class BSShaderProperty;
 class BSGeometry;
 class BSInstanceGroupPass;
 struct BSRenderPass
@@ -2644,12 +2591,6 @@ struct GeometryGroup
     void* pBatchRenderer;
 };
 
-struct BSRenderPass
-{
-    void* pCommandBuffer;            // 0x00
-    char pad08[0x48 - 0x8];
-    uint32_t uiPassEnum;         // 0x48
-};
 
 struct BSBatchRenderer
 {

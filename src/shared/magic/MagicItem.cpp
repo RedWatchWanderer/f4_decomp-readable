@@ -28,6 +28,9 @@
 #include "types/BGSKeywordForm.h"
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
+#include "BSFixedString.h"
+#include "types/BGSImpactDataSet.h"
+#include "shared/IOTask.h"
 
 // @f4 0x1400775e0
 namespace ns_MagicItem_lambda_3917b636_operator_call {
@@ -1407,9 +1410,6 @@ void MagicItem_Unload(ObservedLayout1* typed1)
 
 // @f4 0x1400783c0
 namespace ns_MagicItem_ForAllPreloadables {
-struct BSFixedString {
-  const char *pData;
-};
 struct TESModel {
   void *methods;
   BSFixedString path;
@@ -1441,7 +1441,6 @@ struct BGSDualCastData {
   BGSArtObject *hitArt;
 };
 class ActorValueInfo;
-class BGSImpactDataSet;
 struct EffectSetting {
   char formAndComponents[0x70];
   unsigned flags;
@@ -1541,31 +1540,13 @@ bool MagicItem_GetSkillUsageData()
 
 // @f4 0x140078680
 namespace ns_MagicItem_AddEffect {
-class EffectItem;
 class BSTArrayHeapAllocator {  // src: RTTI
 public:
     void** data;
     uint32_t capacity;
 };
 
-struct BSTArrayBase {  // src: RTTI
-    struct IAllocatorFunctor {  // src: RTTI
-        virtual bool Allocate(uint32_t count, uint32_t elemSize) = 0;
-    };
 
-    uint32_t size;
-};
-
-template <typename Allocator>
-struct BSTArrayAllocatorFunctor : BSTArrayBase::IAllocatorFunctor {  // src: RTTI
-    Allocator* allocator;
-
-    explicit BSTArrayAllocatorFunctor(Allocator* alloc) : allocator(alloc) {}
-
-    virtual bool Allocate(uint32_t, uint32_t) {
-        return false;
-    }
-};
 
 uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor, uint32_t capacity, uint32_t elemSize);
 bool EffectItem_IsUsageMonitorEffect(void* item);
@@ -2689,7 +2670,6 @@ bool MagicItem_lambda_04c609c3_helper_func_cdecl(ManagedObject* const& object)
 namespace ns_BSTArray_ForEach_EffectItem {
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
-class EffectItem;
 
 class MagicItemTraversalFunctor
 {
@@ -4668,7 +4648,6 @@ int MagicItemTraversalFunctor::QUIntResult() { return result_i; }
 // @f4 0x14007b590
 namespace ns_BSTSmartPointerGamebryoRefCount_QueuedFile_Release {
 // A reference-counted object with a virtual destructor; the count is at +0x30.
-class IOTask;
 struct QueuedFile
 {
 	virtual ~QueuedFile();

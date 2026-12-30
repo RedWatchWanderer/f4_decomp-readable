@@ -19,6 +19,7 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140c8a960
 namespace ns_ValueModifierEffect_Instantiate {
@@ -163,7 +164,6 @@ struct OBJ_REFR {
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 // src: PC_PDB_2019 BGSInventoryListEvent
 struct BGSInventoryListEvent {
     struct Event;

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "types/BSGeometry.h"
+#include "types/NiCamera.h"
 
 // @f4 0x141bda990
 namespace ns_NiBackToFrontAccumulator_dtor {
@@ -13,7 +14,6 @@ public:
     volatile long m_uiRefCount;   // 08
 };
 class NiObject : public NiRefObject {};
-class NiCamera;
 class NiAccumulator : public NiObject {
 public:
     NiCamera* m_pkCamera;   // 10

@@ -22,6 +22,7 @@
 #include "types/BSFastNavmeshTriLocation.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/BSNavmeshTriangle.h"
+#include "shared/BSPathingLockData.h"
 
 // @f4 0x140780b80
 namespace ns_NavMeshSearchClosePoint_ctor {
@@ -1960,7 +1961,6 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
 extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTArray_dtor_BSNavmesh_256(void* self);
 
-class BSPathingLockData;
 struct NavmeshSearchClosePointFilters {
     uint8_t unk00[8];
     uint8_t unk08[0x110];
@@ -2525,7 +2525,6 @@ template class AStarQueue<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>;
 
 // @f4 0x140783ea0
 namespace ns_AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_AddNode {
-class BSNavmesh;
 struct BSFastNavmeshTriHandle {
     BSNavmesh* pNavMesh;
     unsigned short usTriangle;
@@ -3260,10 +3259,6 @@ bool NavmeshSearchClosePointFilters::CanCrossEdge(const NavmeshSearchTraversalDa
 namespace ns_NavmeshSearchDoorFilter_CanCrossEdge {
 bool BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle(void* owner, uint16_t id, void* self, void* arg);
 
-struct BSNavmeshTriangle {
-    char unk00[0x14];
-    uint8_t ucTraversalFlags;
-};
 
 struct RecordData {
     char unk00[0x30];

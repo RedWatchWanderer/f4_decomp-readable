@@ -51,6 +51,9 @@
 #include "types/BSNavmeshEdgeHandle.h"
 #include "types/BSNavmesh.h"
 #include "types/BSNavmeshWaypoint.h"
+#include "shared/Part.h"
+#include "types/Sphere.h"
+#include "types/BSNavmeshObstacleUndoData.h"
 
 // @f4 0x1424ac700
 namespace ns_BSNavmeshWaypoint_Write {
@@ -201,7 +204,6 @@ BSNavmesh* BSNavmesh::QParentCell() { return (BSNavmesh*)(this + 0x1e0); }
 
 // @f4 0x1424acdf0
 namespace ns_BSNavmesh_QNavmeshInfo {
-class BSNavmeshInfo;
 struct BSNavmesh {
     char m_pad_0x0[0x1e8];
     BSNavmeshInfo* pNavmeshInfo;
@@ -230,12 +232,6 @@ public:
     uint32_t count;                 // 0x38
 };
 
-class BSNavmeshInfo;
-struct BSNavmeshTriHandle
-{
-    BSNavmeshInfo* pNavMeshInfo;                   // 0x00
-    uint16_t usTriangle;                 // 0x08
-};
 
 bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(void* object, Holder** out);
 
@@ -259,7 +255,6 @@ BSNavmeshTriangle* BSNavmesh_GetTriangle(const BSNavmeshTriHandle& handle)
 namespace ns_BSNavmesh_AddVertex {
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct Part;
 
 struct BSNavmesh {
     uint8_t unk00[0x10];
@@ -1207,12 +1202,6 @@ bool BSNavmesh::GetEdgeVertices(unsigned short ausTriIndex, int aiEdgeIndex, NiP
 
 // @f4 0x1424aee90
 namespace ns_BSNavmesh_GetTriangleVertices {
-struct BSNavmeshVertex
-{
-    float Location_x;
-    float Location_y;
-    float Location_z;
-};
 
 // A triangle: three vertex indices plus per-triangle data.
 struct Triangle
@@ -1378,8 +1367,6 @@ bool BSNavmesh_GetMatchingTri_BSNavmeshEdgeHandle(BSNavmesh* pMesh, const BSNavm
 }   // namespace ns_BSNavmesh_GetMatchingTri_BSNavmeshEdgeHandle
 
 // @f4 0x1424af0a0
-namespace ns_BSNavmesh_GetMatchingTri_BSFastNavmeshEdgeHandle {
-class BSNavmesh;
 
 struct BSFastNavmeshTriHandle {
     BSNavmesh* navmesh;
@@ -1393,12 +1380,6 @@ struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
 static_assert(sizeof(BSFastNavmeshTriHandle) == 0x10, "Triangle handle stride");
 static_assert(sizeof(BSFastNavmeshEdgeHandle) == 0x18, "Edge handle stride");
 
-class BSNavmesh {
-public:
-    static bool GetMatchingTri(const BSFastNavmeshEdgeHandle& edge, BSFastNavmeshTriHandle& triangle);
-    bool GetMatchingEdge(unsigned short triangleIndex, int edgeIndex, BSNavmesh*& matchingMesh,
-                         unsigned short& matchingTriangle, int& matchingEdge);
-};
 
 // src: PC_PDB_2019 0x1424af0a0
 bool BSNavmesh::GetMatchingTri(const BSFastNavmeshEdgeHandle& edge, BSFastNavmeshTriHandle& triangle)
@@ -1411,7 +1392,6 @@ bool BSNavmesh::GetMatchingTri(const BSFastNavmeshEdgeHandle& edge, BSFastNavmes
         triangle.navmesh = matchingMesh;
     return found;
 }
-}   // namespace ns_BSNavmesh_GetMatchingTri_BSFastNavmeshEdgeHandle
 
 // @f4 0x1424af100
 namespace ns_BSNavmesh_GetMatchingEdge_BSTSmartPointer {
@@ -1573,7 +1553,6 @@ bool BSNavmesh::GetMatchingEdge(unsigned short ausTriangleIndex, int aiEdgeIndex
 // @f4 0x1424af450
 namespace ns_BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle {
 // Keyed source record: a pointer, a 16-bit kind, and a 32-bit count.
-class BSNavmesh;
 struct BSFastNavmeshEdgeHandle {
     BSNavmesh* pNavMesh;
     uint16_t usTriangle;
@@ -1758,12 +1737,6 @@ int32_t BSNavmesh_GetEdgeType(const BSFastNavmeshEdgeHandle& object)
 
 // @f4 0x1424af6f0
 namespace ns_BSNavmesh_GetDoorPortalForTriangle {
-struct BSNavmeshTriangleDoorPortal
-{
-    uint8_t unknown000[0x8];
-    uint16_t iOwningTriangleIndex;
-    uint8_t unknown00a[0x6];
-};
 
 struct BSNavmesh
 {
@@ -3080,14 +3053,6 @@ struct BSNavmeshEdge {
     uint16_t Vertices[2];
 };
 
-// A navmesh triangle.  src: PC_PDB_2019 (layout)
-struct BSNavmeshTriangle {
-    uint16_t Vertices[3];
-    uint16_t Triangles[3];
-    float fHeight;
-    uint32_t TriangleFlags;
-    uint8_t ucTraversalFlags;
-};
 
 
 // A navmesh.  src: PC_PDB_2019 (layout, up to the triangles)
@@ -3229,10 +3194,6 @@ static inline float AbsFloat(float afVal) {
     return afVal < 0.0f ? -afVal : afVal;
 }
 
-struct Sphere {
-    NiPoint3 Center;
-    float fRadius;
-};
 
 struct Segment {
     Segment(const NiPoint3& aStart, const NiPoint3& aEnd)
@@ -3276,9 +3237,6 @@ struct BSNavmeshMath {
     static bool CircleSegmentIntersection(const Sphere& aSphere, const Segment& aSegment, CSIResults& arResults);
 };
 
-struct BSNavmeshVertex {
-    NiPoint3 Location;
-};
 
 struct BSNavmeshTriangle {
     uint16_t ausVertices[3];
@@ -3402,10 +3360,6 @@ struct NiPoint3 {
     return *this;
   }
   NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
-struct Sphere {
-  NiPoint3 Center;
-  float fRadius;
 };
 struct CircleSegment {
   NiPoint3 start, end;
@@ -3605,7 +3559,6 @@ bool BSNavmesh::DoesSegmentCrossEdge(unsigned short aiTriangle, int aiEdge,
 
 // @f4 0x1424b5510
 namespace ns_BSNavmesh_AddObstacle {
-class BSNavmesh;
 extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSlot {
@@ -5967,10 +5920,6 @@ unsigned int BSTArray_int_BSScrapArrayAllocator_Add_unsigned_short(Object* apThi
 
 // @f4 0x1424b9ae0
 namespace ns_BSTArray_Add_BSNavmeshObstacleUndoData {
-struct BSNavmeshObstacleUndoData {
-    void* field_00;
-    unsigned int m_uiRefCount;
-};
 
 struct RefPointer {
     RefPointer(BSNavmeshObstacleUndoData* source) : object(source)

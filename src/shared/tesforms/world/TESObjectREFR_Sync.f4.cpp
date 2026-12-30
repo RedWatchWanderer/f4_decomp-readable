@@ -49,7 +49,6 @@ private:
     uint32_t uiPrevious;
 };
 
-class bhkNPCollisionObject;
 
 class NiTimeController : public NiObject {
 public:

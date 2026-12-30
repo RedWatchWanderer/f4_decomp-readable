@@ -26,6 +26,7 @@
 #include "types/BGSDialogueBranch.h"
 #include "types/ActorMagicCaster.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140c7b5e0
 namespace ns_ReanimateEffect_Start {
@@ -743,7 +744,6 @@ struct OBJ_REFR {
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 // src: PC_PDB_2019 BGSInventoryListEvent
 struct BGSInventoryListEvent {
     struct Event;

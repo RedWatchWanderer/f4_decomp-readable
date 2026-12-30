@@ -11,7 +11,6 @@
 
 // @f4 0x141c723a0
 namespace ns_NiPSysFieldMaxDistanceCtlr_CreateClone {
-class NiCloningProcess;
 // NiPSysFieldMaxDistanceCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
 
@@ -202,7 +201,6 @@ void Object::NiPSysFieldMaxDistanceCtlr_GetTargetFloatValue(uint32_t* value) con
 }
 
 // @f4 0x141c72690
-namespace ns_NiPSysFieldMaxDistanceCtlr_SetTargetFloatValue {
 // Sets the controlled field's maximum distance, and its square.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -240,7 +238,6 @@ void NiPSysFieldMaxDistanceCtlr::SetTargetFloatValue(float value)
     field->maxDistance = value;
     field->maxDistanceSquared = value * value;
 }
-}   // namespace ns_NiPSysFieldMaxDistanceCtlr_SetTargetFloatValue
 
 // @f4 0x141c726b0
 void NiPSysFieldMaxDistanceCtlr_CreateObject();

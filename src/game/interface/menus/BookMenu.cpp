@@ -26,6 +26,8 @@
 #include "types/NiNode.h"
 #include "types/BSGeometry.h"
 #include "types/BSInputDeviceManager.h"
+#include "types/GameMenuBase.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141257680
 namespace ns_BookMenu_lambda_3917b636_operator_call {
@@ -670,30 +672,6 @@ private:
 };
 
 
-// src: RTTI
-class GameMenuBase {
-    // Virtual methods preceding the release handler.
-    virtual void UnmappedSlot00();
-    virtual void UnmappedSlot01();
-    virtual void UnmappedSlot02();
-    virtual void UnmappedSlot03();
-    virtual void UnmappedSlot04();
-    virtual void UnmappedSlot05();
-    virtual void UnmappedSlot06();
-    virtual void UnmappedSlot07();
-    virtual void UnmappedSlot08();
-    virtual void UnmappedSlot09();
-    virtual void UnmappedSlot10();
-    virtual void UnmappedSlot11();
-    virtual void UnmappedSlot12();
-    virtual void UnmappedSlot13();
-    virtual void UnmappedSlot14();
-public:
-    virtual bool OnButtonEventRelease(const BSFixedString& arEventName);
-
-private:
-    char menuState[0xD8];
-};
 
 
 // src: PC_PDB_2019 0x141258330
@@ -1595,13 +1573,6 @@ float LocationRotationInterpolator::LocationRotationInterpolator_GetOffsetMult()
 
 // @f4 0x14125a2b0
 namespace ns_LocationRotationInterpolator_GetRotation {
-struct NiQuaternion
-{
-    float m_fW;
-    float m_fX;
-    float m_fY;
-    float m_fZ;
-};
 
 struct LocationRotationInterpolator
 {
@@ -1717,7 +1688,6 @@ void* UserEvents_QNextPage()
 
 // @f4 0x14125a470
 namespace ns_UserEvents_QPrevPage {
-struct BSFixedString { uint8_t unknown0[8]; };
 extern int UserEvents_QPrevPage_local_static_guard;
 extern BSFixedString UserEvents_QPrevPage_PrevPageStr;
 extern void* atexit_UserEvents_QPrevPage_PrevPageStr;

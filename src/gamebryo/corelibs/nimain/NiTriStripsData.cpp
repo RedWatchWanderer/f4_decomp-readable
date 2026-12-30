@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "shared/NiBinaryStream.h"
+#include "types/NiObjectGroup.h"
 
 // @f4 0x141bd65a0
 namespace ns_NiTriStripsData_LoadBinary {
@@ -1058,10 +1059,6 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct NiObjectGroup {
-    uint8_t unk00[0x18];
-    int32_t m_uiRefCount;
-};
 
 extern "C" void NiObjectGroup_DecRefCount(NiObjectGroup* self)
 {

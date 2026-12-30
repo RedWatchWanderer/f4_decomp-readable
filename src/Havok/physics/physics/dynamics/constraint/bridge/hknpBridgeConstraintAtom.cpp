@@ -12,6 +12,10 @@
 #include "shared/hkpConstraintInfo.h"
 #include "types/hkpConstraintData.h"
 #include "types/hkpWrappedConstraintData.h"
+#include "types/hknpBridgeConstraintAtom.h"
+#include "types/hkpConstraintAtom.h"
+#include "types/hkpJacobianSchema.h"
+#include "types/hkpConstraintQueryOut.h"
 
 // @f4 0x141f93370
 namespace ns_hknpBridgeConstraintAtom_ctor {
@@ -81,18 +85,11 @@ void hknpBridgeConstraintAtom::init(hkpConstraintData* target, bool flag)
 
 // @f4 0x141f933d0
 namespace ns_hknpMalleableConstraintData_ctor_hkpConstraintData {
-class hkpConstraintData;
 struct Holder;
 struct Target;
 
 extern uint64_t hknpMalleableConstraintData_vftable[];
 
-struct hknpBridgeConstraintAtom
-{
-    uint64_t unk00;
-    uint64_t m_constraintData;
-    uint64_t unk10;
-};
 
 struct hknpMalleableConstraintData
 {
@@ -178,13 +175,7 @@ void hknpMalleableConstraintData::setStrength(float value) { this->value = value
 
 // @f4 0x141f93520
 namespace ns_hknpMalleableConstraintData_getStrength {
-class hkpWrappedConstraintData {
-    int unk00[8];
-};
 
-class hknpBridgeConstraintAtom {
-    int unk00[6];
-};
 
 class hknpMalleableConstraintData : public hkpWrappedConstraintData {
 public:
@@ -339,12 +330,10 @@ void hknpMalleableConstraintData::getRuntimeInfo(hkBool wantRuntime, hkpConstrai
 
 // @f4 0x141f935d0
 namespace ns_hknpMalleableConstraintData_buildJacobian {
-struct hkpConstraintAtom;
 struct hkpVelocityAccumulator;
 class hkpConstraintInstance;
 struct hkpViolatedConstraintArray;
 class hkpConstraintRuntime;
-class hkpJacobianSchema;
 
 
 // src: PC_PDB_2019 (hkpConstraintQueryStepInfo)
@@ -382,14 +371,6 @@ public:
     void* m_beginConstraints;                           // 88
 };
 
-// src: PC_PDB_2019 (hkpConstraintQueryOut)
-class hkpConstraintQueryOut
-{
-public:
-    hkpJacobianSchema* m_jacobianSchemas;           // 00
-    hkpConstraintRuntime* m_constraintRuntime;      // 08
-    void* m_constraintRuntimeInMainMemory;          // 10
-};
 
 // src: Havok (hkpConstraintData)
 class hkpConstraintData

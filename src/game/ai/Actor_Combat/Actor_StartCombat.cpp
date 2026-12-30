@@ -2,15 +2,15 @@
 #include "AIProcess.h"
 #include "BSSpinLock.h"
 #include "types/BGSAction.h"
+#include "types/TESFaction.h"
+#include "types/CombatGroup.h"
+#include "types/PlayerCamera.h"
+#include "types/CombatManager.h"
+#include "types/MenuTopicManager.h"
 
-class TESFaction;
-class CombatGroup;
-class PlayerCamera;
 class PlayerCharacter;
 class TESPackage;
-class CombatManager;
 class BGSScene;
-class MenuTopicManager;
 class BGSDefaultObjectManager;
 class CombatController;
 

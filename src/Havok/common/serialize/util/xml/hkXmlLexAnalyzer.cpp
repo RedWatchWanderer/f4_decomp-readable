@@ -35,7 +35,6 @@ void* hkXmlLexAnalyzer_ctor(hkXmlLexAnalyzer* apArg1)
 }   // namespace ns_hkXmlLexAnalyzer_ctor
 
 // @f4 0x1419eba20
-namespace ns_hkXmlLexAnalyzer_advance {
 struct hkXmlLexAnalyzer
 {
     uint64_t unk00;
@@ -64,7 +63,6 @@ void hkXmlLexAnalyzer::advance()
     else
         hkXmlLexAnalyzer_matchOutsideBrackets(this);
 }
-}   // namespace ns_hkXmlLexAnalyzer_advance
 
 // @f4 0x1419eba60
 namespace ns_hkXmlLexAnalyzer_lexComment {
@@ -849,7 +847,6 @@ char hkParserBuffer_getChar(int64_t self)
 }
 
 // @f4 0x1419ec2c0
-namespace ns_hkParserBuffer_nextChar {
 struct hkParserBuffer {
     uint8_t unk00[0x18];
     const uint8_t* m_pos;
@@ -873,4 +870,3 @@ uint8_t hkParserBuffer::nextChar()
     m_pos++;
     return value;
 }
-}   // namespace ns_hkParserBuffer_nextChar

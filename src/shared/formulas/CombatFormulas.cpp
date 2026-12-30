@@ -43,6 +43,8 @@
 #include "types/BGSInstanceNamingRules.h"
 #include "types/BGSInstanceNamingRulesForm.h"
 #include "types/TBO_InstanceData.h"
+#include "ActorValueOwner.h"
+#include "types/AimModel.h"
 
 // @f4 0x14065f340
 namespace ns_CombatFormulas_CalcWeaponAttacksPerSecond {
@@ -431,19 +433,12 @@ struct AttackDataRef
     AttackData* ptr;
 };
 
-struct ActorValueOwner
-{
-    uint64_t unk00;
-};
 
 struct Base
 {
     uint8_t unk00[0x58];
 };
 
-struct Actor : Base, ActorValueOwner
-{
-};
 
 const Object2& Actor_GetCurrentAttackData(const Actor* actor);
 int32_t CombatFormulas_CalcStagger(ActorValueOwner* victim, ActorValueOwner* attacker, int32_t damage);
@@ -517,10 +512,6 @@ struct BGSObjectInstance {
     }
 };
 
-struct AimModel {
-    uint8_t pad00[0x94];
-    float fLastShotDeltaMs;
-};
 
 struct EquippedWeaponData {
     uint8_t pad00[0x20];

@@ -7,10 +7,10 @@
 #include "shared/BGSSceneAction.h"
 #include "shared/HandleManager.h"
 #include "types/BGSKeyword.h"
+#include "types/BGSSoundOutput.h"
 
 // @f4 0x1402c1420
 class TESTopic;
-class BGSSoundOutput;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>

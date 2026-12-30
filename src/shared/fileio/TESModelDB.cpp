@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include "shared/ManagedObject.h"
+#include "types/TESModel.h"
 
 // @f4 0x140137300
 namespace ns_TESModelDB_lambda_3917b636_operator_call {
@@ -186,9 +187,6 @@ namespace ns_TESModelDB_Request {
 extern "C" void TESModelDB_QueueTextureSet(void* self, void* a, uint32_t b);
 extern "C" void BSModelDB_Request(void* self, void* a, void* b, uint32_t c);
 
-struct TESModel {
-    void* vtable;
-};
 
 extern "C" void TESModelDB_Request(TESModel* self, void* a, uint8_t* b, void* d)
 {

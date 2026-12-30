@@ -23,6 +23,12 @@
 #include "types/FORM.h"
 #include "types/BGSMaterialSwap.h"
 #include "types/DestructibleObjectData.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSMessageIcon.h"
+#include "types/BGSSkinForm.h"
+#include "types/BGSPerkRankArray.h"
+#include "types/BGSNativeTerminalForm.h"
 
 // @f4 0x140306f60
 namespace ns_BGSTerminal_MenuItem_ctor_2 {
@@ -231,7 +237,7 @@ void BGSTerminal::MenuItem::SetDisplayResult(const TESTexture* apTexture)
 namespace ns_BGSTerminal_dtor {
 // Reference: FNV tesobjectclot.cpp and local task-0981 component adapters. src: this target RTTI/vtables identify TESActorBase and each component.
 // Inline constructor adapters invoke the separately verified original component constructors; novtable avoids duplicating their vptr initialization.
-struct TBO_InstanceData;template<class T>struct BSScrapArray;
+template<class T>struct BSScrapArray;
 struct __declspec(novtable) TESFurniture:BaseFormComponent {virtual ~TESFurniture();unsigned __int64 field8,field10;unsigned short field18;unsigned char formType,field1b;unsigned int field1c;
 unsigned __int64 field20;
 unsigned __int64 field28;
@@ -243,22 +249,9 @@ unsigned __int64 field50;
 unsigned __int64 PreviewTransform_pTransform;
 unsigned __int64 SoundTagComponent;
 };
-struct __declspec(novtable) BGSModelMaterialSwap:BaseFormComponent {virtual ~BGSModelMaterialSwap();
-unsigned __int64 cModel_pData;
-unsigned __int64 pTexturesA;
-unsigned __int64 pMaterialsA;
-unsigned __int64 pAddonsA;
-unsigned __int64 field28;
-unsigned __int64 pSwapForm;
-unsigned __int64 field38;
-void BGSModelMaterialSwap_ctor();BGSModelMaterialSwap(){BGSModelMaterialSwap_ctor();}};
 struct __declspec(novtable) TESIcon:BaseFormComponent {virtual ~TESIcon();
 unsigned __int64 TextureName_pData;
 void TESIcon_ctor();TESIcon(){TESIcon_ctor();}};
-struct __declspec(novtable) BGSMessageIcon:BaseFormComponent {virtual ~BGSMessageIcon();
-unsigned __int64 field8;
-unsigned __int64 Icon_TextureName_pData;
-void BGSMessageIcon_ctor();BGSMessageIcon(){BGSMessageIcon_ctor();}};
 struct __declspec(novtable) TESWeightForm:BaseFormComponent {virtual ~TESWeightForm();
 unsigned __int64 field8;
 void TESWeightForm_ctor();TESWeightForm(){TESWeightForm_ctor();}};
@@ -299,14 +292,6 @@ unsigned __int64 field10;
 unsigned __int64 AIPackList_listPackages_m_item;
 unsigned __int64 AIPackList_listPackages_m_pkNext;
 void TESAIForm_ctor();TESAIForm(){TESAIForm_ctor();}};
-struct __declspec(novtable) BGSSkinForm:BaseFormComponent {virtual ~BGSSkinForm();
-unsigned __int64 pFormSkin;
-void BGSSkinForm_ctor();BGSSkinForm(){BGSSkinForm_ctor();}};
-struct __declspec(novtable) BGSPerkRankArray:BaseFormComponent {virtual ~BGSPerkRankArray();
-unsigned __int64 pPerksA;
-unsigned __int64 field10;
-void BGSPerkRankArray_ctor();BGSPerkRankArray(){BGSPerkRankArray_ctor();}};
-struct BGSNativeTerminalForm:BaseFormComponent {virtual ~BGSNativeTerminalForm();void* terminal;};
 // TESFurniture above is a primary-prefix view; this adapter stores the complete 0x1a0-byte layout.
 // Own target RTTI confirms TESFurniture as direct base. Address suffix binds its verified external destructor.
 struct TESFurniture_dtor_:TESFurniture,TESFullName,BGSModelMaterialSwap,BGSDestructibleObjectForm,BGSOpenCloseForm,KeywordComponent,BGSPropertySheet,BGSForcedLocRefType,BGSNativeTerminalForm {

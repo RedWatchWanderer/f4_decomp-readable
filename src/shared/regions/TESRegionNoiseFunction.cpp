@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSSimpleList.h"
 #include "shared/PolymorphicObject.h"
+#include "NiPoint2.h"
 
 // @f4 0x1402933e0
 namespace ns_TESRegionNoiseFunction_SmoothedNoise {
@@ -93,11 +94,6 @@ float RegionLatticeNoise(int aiX, int aiY)
 
 // @f4 0x140293800
 namespace ns_TESRegionNoiseFunction_GetValue_NiPoint2 {
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 struct TESRegionNoiseFunction;
 void TESRegionNoiseFunction_GetValue_float(TESRegionNoiseFunction* object, float x, float y, bool a, bool b);

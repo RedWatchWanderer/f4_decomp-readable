@@ -37,6 +37,7 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hknpEventHandlerInput.h"
 #include "types/hknpEvent.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x140757450
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -5483,7 +5484,6 @@ public:
     T* pPtr;
 };
 
-class TBO_InstanceData;
 
 
 class hknpBody {
@@ -6134,15 +6134,9 @@ bool RemoveFirstEqualFast(BSTArray<T, Allocator>& array, const U& item)
     return index != 0xffffffff;
 }
 
-class hknpBodyIdBaseDiscriminant;
 
 
 
-class bhkNPCollisionObject {
-public:
-    hknpBodyId GetBodyId() const;
-    const hknpBody* GetBody() const;
-};
 
 class BSNavmeshObstacleData : public NiRefObject {
 public:

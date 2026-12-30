@@ -2498,7 +2498,6 @@ float BGSProjectile::QRelaunchInterval() { return Data_fRelaunchInterval; }
 }   // namespace ns_BGSProjectile_QRelaunchInterval
 
 // @f4 0x1402fbc20
-namespace ns_Projectile_QSpell {
 class MagicItem;
 struct Projectile {
     char m_pad_0x0[0x1c8];
@@ -2507,7 +2506,6 @@ struct Projectile {
 };
 
 MagicItem* Projectile::QSpell() { return pSpell; }
-}   // namespace ns_Projectile_QSpell
 
 // @f4 0x1402fbc30
 namespace ns_Projectile_SetClonePoolKey {

@@ -10,6 +10,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/UsesBSGFXFunctionHandler.h"
 #include "shared/HUDModes.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 // src: PC_PDB_2019 0x140a1b760 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -184,7 +185,6 @@ private:
     uint8_t unknown40[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 
 // src: PC_PDB_2019 0x1420f1770 (the constructor); src: PDB 1.10.155 (bases, the destructor, ShaderFXObjectsA, size)
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent>

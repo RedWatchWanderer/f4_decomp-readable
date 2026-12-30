@@ -7,6 +7,7 @@
 #include "types/NiSegment.h"
 #include "types/NiStream.h"
 #include "types/NiSphere.h"
+#include "types/NiCapsule.h"
 
 // @f4 0x141bef770
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -28,11 +29,6 @@ public:
 };
 
 
-class NiCapsule {
-public:
-    NiSegment m_kSegment;
-    float m_fRadius;
-};
 
 // src: PC_PDB_2019, Gamebryo 2.6 NiBoundingVolume.h:72
 class NiBoundingVolume {

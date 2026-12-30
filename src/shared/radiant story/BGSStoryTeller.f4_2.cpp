@@ -9,6 +9,7 @@
 #include "types/BGSStoryEvent.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSDialogueBranch.h"
+#include "types/TESQuestStageItemDoneEvent.h"
 
 // @f4 0x1407f8ab0
 namespace ns_BGSStoryTeller_dtor {
@@ -72,7 +73,6 @@ struct WaitTable {
 
 class TESQuest;
 
-struct TESQuestStageItemDoneEvent;
 template <class E> class BSTEventSink {
 public:
     virtual ~BSTEventSink() {}

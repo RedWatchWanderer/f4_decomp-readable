@@ -7,6 +7,7 @@
 #include <math.h>
 #include <stdint.h>
 #include <string.h>
+#include "types/MemoryManager.h"
 
 // @f4 0x14288ee50
 namespace ns_ImageSpaceEffectWaterDisplacement_dtor {
@@ -82,7 +83,6 @@ ImageSpaceEffectWaterDisplacement::~ImageSpaceEffectWaterDisplacement()
 
 // @f4 0x14288ef10
 namespace ns_ImageSpaceEffectWaterDisplacement_Setup {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int* state);

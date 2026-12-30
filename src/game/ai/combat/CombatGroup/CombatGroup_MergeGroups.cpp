@@ -13,10 +13,10 @@
 #include "types/CombatBlackboard.h"
 #include "types/CombatTarget.h"
 #include "types/BGSWorldLocation.h"
+#include "types/CombatGroupDetectionListener.h"
 
 // src: PC_PDB_2019 0x141026dc0
 class CombatGroup;
-class CombatGroupDetectionListener;
 class CombatCluster : public NiRefObject {};
 template<> class BSTSmartPointer<BSPathingLOSGridMap, BSTSmartPointerIntrusiveRefCount>
 {

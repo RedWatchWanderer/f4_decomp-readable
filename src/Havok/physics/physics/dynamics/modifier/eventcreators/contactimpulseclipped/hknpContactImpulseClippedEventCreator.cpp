@@ -10,8 +10,6 @@
 // @f4 0x14177e490
 namespace ns_hknpContactImpulseClippedEventCreator_manifoldCreatedCallback {
 class hknpSimulationThreadContext;
-class hknpModifierSharedData;
-class hknpMotion;
 class hknpShape;
 struct hknpContactJacobian;
 

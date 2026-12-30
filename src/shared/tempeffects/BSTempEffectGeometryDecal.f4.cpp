@@ -11,6 +11,7 @@
 #include "types/BSTempEffect.h"
 #include "types/NiNode.h"
 #include "types/NiCamera.h"
+#include "types/SkinnedDecalCSData.h"
 
 // @f4 0x140730ab0
 namespace ns_BSTempEffectGeometryDecal_dtor {
@@ -186,7 +187,6 @@ public:
   unsigned int uiRequiredCount;
 };
 
-class SkinnedDecalCSData;
 class BSTempEffectGeometryDecal : public BSTempEffect {
 public:
   virtual bool SkinningCS();
@@ -326,7 +326,6 @@ public:
 
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
-class SkinnedDecalCSData;
 
 class BSTempEffectGeometryDecal : public BSTempEffect
 {

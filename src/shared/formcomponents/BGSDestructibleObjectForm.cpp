@@ -30,6 +30,8 @@
 #include "fields/TESObjectREFR.h"
 #include "types/BGSDebris.h"
 #include "types/DestructibleObjectStage.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "shared/QueuedFile.h"
 
 // @f4 0x140139240
 namespace ns_DestructibleObjectStage_dtor {
@@ -76,9 +78,6 @@ struct BGSModelMaterialSwap {
     virtual void CopyFrom(void* other) = 0;
 };
 
-struct BSFixedString {
-    uint32_t size;
-};
 
 struct DestructibleObjectStage {
     uint8_t cModelDamageStage;
@@ -132,11 +131,6 @@ void DestructibleObjectStage::Copy(DestructibleObjectStage* src)
 namespace ns_DestructibleObjectStage_CheckReplacementModel {
 int BSFixedString_QLength(const void* holder);
 
-// Block a reference holder points at; only its first field matters to the callers here.
-struct BSFixedString
-{
-    void* pData;
-};
 
 class BGSModelMaterialSwap
 {
@@ -147,7 +141,6 @@ public:
 
 // Stand-in layout: only the target pointer at 0x20 is used by this function.
 class BGSExplosion;
-class BGSDebris;
 class DestructibleObjectStage
 {
 public:
@@ -369,12 +362,6 @@ void DestructibleObjectStage_Copy(void* pDest, void* pSource);                  
 void BGSTypedFormValuePair_Copy(void** ppDest, void* pSource);                              // BSTArray copy of damage types
 void BGSTypedFormValuePair_Clear(void* pDest);                                              // BSTArray clear of damage types
 
-// src: PDB 1.10.155
-class BGSModelMaterialSwap
-{
-public:
-    virtual ~BGSModelMaterialSwap();
-};
 
 // src: PDB 1.10.155
 class BGSExplosion;
@@ -393,7 +380,6 @@ public:
 };
 
 // src: PDB 1.10.155
-class QueuedFile;
 struct DestructibleObjectData
 {
     unsigned int iHealth;
@@ -547,12 +533,6 @@ extern "C" void BGSDestructibleObjectForm_InitHealthFromOwner(BGSDestructibleObj
 // @f4 0x140139f90
 namespace ns_BGSDestructibleObjectForm_SortStages {
 
-class DestructibleObjectStage
-{
-public:
-    uint8_t cModelDamageStage;   // 0x00
-    uint8_t cHealthPercentage;           // 0x01
-};
 
 class DestructibleObjectData
 {
@@ -1415,10 +1395,6 @@ extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Crea
 extern "C" void* Destructible_QDestructibleObjects();
 extern "C" void NiTMapBase_RemoveAt_DFALL(void* self, void* arg);
 
-struct TESObjectREFR {
-    uint8_t unk00[0x28];
-    uint32_t m_uiRefCount;
-};
 
 extern "C" void BGSDestructibleObjectForm_RemoveDestructibleObject(TESObjectREFR* obj)
 {
@@ -2413,9 +2389,6 @@ struct BSCriticalSection:CRITICAL_SECTION{BSCriticalSection* BSCriticalSection_c
 
 // @f4 0x14013e1b0
 namespace ns_DestructibleObjectStage_ctor {
-struct BSFixedString {
-  const char *pData;
-};
 extern void BSFixedString_ctor(BSFixedString *string);
 
 struct CachedEntryState {

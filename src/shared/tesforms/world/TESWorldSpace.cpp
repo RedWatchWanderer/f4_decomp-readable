@@ -1979,11 +1979,6 @@ void TESWorldSpace::SetMusicType(BGSMusicType* v) { pMusicType = v; }
 
 // @f4 0x140493d80
 namespace ns_TESWorldSpace_GetKeyForWorldCoord {
-struct NiPoint3
-{
-    float x;
-    float y;
-};
 
 inline float Floor(float value)
 {
@@ -3215,11 +3210,6 @@ void TESWorldSpace::BuildTeleportDoorList(
 
 // @f4 0x140496060
 namespace ns_TESWorldSpace_FindTeleportDoorsForLocation {
-struct TESObjectREFR
-{
-    char pad00[0x10];
-    uint32_t iFormFlags;             // 0x10
-};
 
 struct Results
 {
@@ -9816,7 +9806,6 @@ void BSTScatterTableKernel_NoOpFunctor_uint_BGSLocation()
 
 // @f4 0x14049d670
 namespace ns_FindClosestLandingZoneFunctor_QClosestCrashMarker {
-class TESObjectREFR;
 struct FindClosestLandingZoneFunctor {
     uint64_t unk00;
     uint64_t unk08;
@@ -9848,8 +9837,6 @@ float FindClosestLandingZoneFunctor_QClosestCrashMarkerDistanceSquared(FieldHold
 }
 
 // @f4 0x14049d690
-namespace ns_FindClosestLandingZoneFunctor_QClosestLandMarker {
-class TESObjectREFR;
 struct FindClosestLandingZoneFunctor {
     uint64_t unk00;
     uint64_t unk08;
@@ -9860,7 +9847,6 @@ struct FindClosestLandingZoneFunctor {
 TESObjectREFR* FindClosestLandingZoneFunctor::QClosestLandMarker() {
     return pClosestLandMarker;
 }
-}   // namespace ns_FindClosestLandingZoneFunctor_QClosestLandMarker
 
 // @f4 0x14049d6a0
 namespace ns_FindClosestLandingZoneFunctor_QClosestLandMarkerDistanceSquared {

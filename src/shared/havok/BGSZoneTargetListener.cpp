@@ -23,6 +23,8 @@
 #include "fields/ZoneEntry.h"
 #include "fields/BGSZoneTargetListener.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/BSPrecisionTimeStamp.h"
+#include "types/BGSZoneTargetListener.h"
 
 // @f4 0x14062f710
 namespace ns_ZoneEntry_ctor {
@@ -306,9 +308,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, LocalBSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-struct hknpBodyId {
-    unsigned int m_value;
-};
 
 class TargetEntry;
 
@@ -840,12 +839,7 @@ bool BGSZoneTargetListener_lambda_fa282fbf_helper_func_cdecl(void* const& item)
 
 // @f4 0x140630390
 namespace ns_BSPrecisionTimeStamp_ctor {
-struct BSPrecisionTimeStamp;
 
-struct BSPrecisionTimeStamp
-{
-	unsigned __int64 iTimeStamp;
-};
 
 unsigned __int64 BSPrecisionTimer_GetTimer();
 
@@ -1493,18 +1487,11 @@ TargetEntry* ZoneEntry::QTargetEntryList() {
 }   // namespace ns_ZoneEntry_QTargetEntryList
 
 // @f4 0x140630920
-namespace ns_BGSZoneTargetListener_QZoneEntryList {
 class ZoneEntry;
-struct BGSZoneTargetListener {
-    uint64_t unk00;
-    ZoneEntry* pZones;
-    ZoneEntry* QZoneEntryList();
-};
 
 ZoneEntry* BGSZoneTargetListener::QZoneEntryList() {
     return pZones;
 }
-}   // namespace ns_BGSZoneTargetListener_QZoneEntryList
 
 // @f4 0x140630930
 namespace ns_bhkTTNode_RemoveFromList {
@@ -1596,14 +1583,7 @@ void ZoneEntry::ZoneEntry_RemoveTarget(const uint32_t& id)
 }   // namespace ns_ZoneEntry_RemoveTarget
 
 // @f4 0x1406309f0
-namespace ns_BSPrecisionTimeStamp_Reset {
-struct BSPrecisionTimeStamp;
 
-struct BSPrecisionTimeStamp
-{
-	unsigned __int64 iTimeStamp;
-    void Reset();
-};
 
 unsigned __int64 BSPrecisionTimer_GetTimer();
 
@@ -1613,7 +1593,6 @@ void BSPrecisionTimeStamp::Reset()
 	unsigned __int64 v0 = timer;
 	iTimeStamp = v0;
 }
-}   // namespace ns_BSPrecisionTimeStamp_Reset
 
 // @f4 0x140630a10
 namespace ns_TargetEntry_Run {

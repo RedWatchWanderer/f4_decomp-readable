@@ -14,6 +14,7 @@
 #include "types/HUDModeInitParams.h"
 #include "types/HUDComponentBase.h"
 #include "types/BSFixedStringCS.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 // @f4 0x140b34630
 #pragma push_macro("SF_INLINE")
@@ -203,7 +204,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-struct ApplyColorUpdateEvent;
 
 // The Scaleform callbacks an object takes.  src: PC_PDB_2019 (class name)
 namespace Scaleform {
@@ -505,7 +505,6 @@ public:
     uint64_t InitialState;   // BSGFxDisplayObject::InitialDisplayState, layout unknown
 };
 
-struct ApplyColorUpdateEvent;
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent>
 {
@@ -709,7 +708,6 @@ public:
     uint8_t pad40[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 enum BSEventNotifyControl {
     kContinue = 0,
 };

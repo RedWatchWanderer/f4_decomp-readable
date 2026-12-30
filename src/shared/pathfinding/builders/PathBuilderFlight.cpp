@@ -1723,7 +1723,6 @@ void BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(int64_
 }   // namespace ns_BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear
 
 // @f4 0x1407a3f40
-namespace ns_BSPathingSolution_ClearCurrentDetailedPath {
 struct Element {
     uint8_t unk00[0x48];
 };
@@ -1752,7 +1751,6 @@ void BSPathingSolution::ClearCurrentDetailedPath()
     }
     unk88 = 0xffffffffffffffff;
 }
-}   // namespace ns_BSPathingSolution_ClearCurrentDetailedPath
 
 // @f4 0x1407a4050
 namespace ns_BSTList_CreateList_PathBuilderFlight {

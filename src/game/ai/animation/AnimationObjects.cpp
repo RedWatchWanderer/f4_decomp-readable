@@ -19,6 +19,9 @@
 #include "types/BSAnimationGraphManager.h"
 #include "types/BSInputEnableLayer.h"
 #include "types/NiTimeController.h"
+#include "NiAVObject.h"
+#include "NiPoint3.h"
+#include "IPostAnimationChannelUpdateFunctor.h"
 
 // @f4 0x140f8c6f0
 namespace ns_AnimationObjects_lambda_3917b636_operator_call {
@@ -210,8 +213,6 @@ struct Object2;
 struct Object3;
 struct QueuedAnimationObject;
 
-class TESObjectANIO;
-class NiAVObject;
 struct AnimationObject
 {
     void* m0; // +0x0
@@ -797,8 +798,6 @@ namespace ns_AnimationObjects_Update {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 extern float appTimer_fDelta;
 
-class NiPoint3;
-class IPostAnimationChannelUpdateFunctor;
 struct BSAnimationUpdateData
 {
     float distance;
@@ -879,7 +878,6 @@ struct BSNonReentrantSpinLock
     }
 };
 
-class BSInputEnableLayer;
 struct AnimationObjects
 {
     void* dispatch;
@@ -1136,56 +1134,6 @@ uint32_t AnimationObjects_lambda_9220d0f5_operator_call(void* unused, TESObjectR
 
 // @f4 0x140f8e9f0
 namespace ns_AnimationObjects_lambda_9220d0f5_helper_func_cdecl {
-class NiAVObject
-{
-public:
-    virtual void unknown000();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void* IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void UpdateControllers();
-    virtual void PerformOp();
-    virtual void AttachProperty();
-    virtual void SetMaterialNeedsUpdate();
-    virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetAppCulled(uint8_t flag);
-};
 
 int AnimationObjects_lambda_9220d0f5_helper_func_cdecl(NiAVObject* object)
 {

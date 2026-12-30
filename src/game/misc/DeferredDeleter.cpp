@@ -9566,11 +9566,6 @@ extern "C" unsigned int Main_iFrameCounter;
 extern "C" void Movie_HandleDelete(void* object);
 
 // What the check looks at: the object to update and the tick it was last touched.
-class BINKTEXTURESET;
-struct MovieResource {
-    BINKTEXTURESET* pTextureSet;
-    unsigned int uiQueueFrame;
-};
 
 // Runs the update when at least two ticks have passed since the object was last touched.
 bool MovieResourceCleanupPolicy_MovieResourceQueuePolicy_CleanupItem(void* self, MovieResource* update)
@@ -10225,11 +10220,6 @@ void ClearPagedQueue(PagedQueue* q, bool freeAll) {
 
 // @f4 0x140d2dd10
 namespace ns_BSTObjectArena_Clear_BipedAnim {
-// The page allocator of an object arena: pages from the game heap.  src: PC_PDB_2019 (class name)
-struct BSTObjectArenaHeapAlloc {
-    // BSTObjectArenaHeapAlloc::Deallocate  // src: PC_PDB_2019 0x141b137e0
-    void Deallocate(void* block) const;
-};
 
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {

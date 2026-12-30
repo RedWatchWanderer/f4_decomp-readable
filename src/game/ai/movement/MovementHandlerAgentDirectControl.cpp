@@ -271,11 +271,6 @@ NiPoint3* MovementHandlerAgentDirectControl::MovementHandlerAgentDirectControl_G
 
 // @f4 0x140f380e0
 namespace ns_MovementHandlerAgentDirectControl_GetMovementSpeed {
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);

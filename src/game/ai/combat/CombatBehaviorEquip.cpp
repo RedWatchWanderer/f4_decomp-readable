@@ -21,6 +21,8 @@
 #include "shared/ThreadData.h"
 #include "NiPointer.h"
 #include "shared/Form.h"
+#include "types/CombatInventory.h"
+#include "types/BGSSaveGameBuffer.h"
 
 // @f4 0x141105e40
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -263,13 +265,7 @@ bool CombatBehaviorEquipContext::CheckEquipmentChanged()
 }   // namespace ns_CombatBehaviorEquipContext_CheckEquipmentChanged
 
 // @f4 0x1411060e0
-namespace ns_CombatBehaviorEquipContext_CanEquipItem {
 class CombatInventoryItem;
-class CombatInventory
-{
-public:
-    bool CanEquip(unsigned int slot, CombatInventoryItem* item);
-};
 class CombatController
 {
 public:
@@ -308,7 +304,6 @@ bool CombatBehaviorEquipContext::CanEquipItem() const
     CombatInventory* inventory = CombatBehaviorController_pCurrentThread->behavior->pCombatController->inventory;
     return inventory->CanEquip(slot, item);
 }
-}   // namespace ns_CombatBehaviorEquipContext_CanEquipItem
 
 // @f4 0x141106120
 namespace ns_CombatBehaviorEquipContext_EquipItem {
@@ -984,10 +979,6 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(void* s
 
 // @f4 0x1411073f0
 namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorEquipContext {
-struct BGSSaveGameBuffer {
-    uint8_t field_00[0x14];
-    uint32_t iBufferPosition;
-};
 
 struct Entry;
 

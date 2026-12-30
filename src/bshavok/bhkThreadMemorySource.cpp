@@ -1305,12 +1305,6 @@ struct Row
     uint8_t unk00[0x20];
 };
 
-struct HeapBlock
-{
-    uint64_t uiMemSize;
-    uint8_t unk08[0x10];
-    HeapBlock* pNextFree;
-};
 
 struct bhkThreadMemorySource
 {

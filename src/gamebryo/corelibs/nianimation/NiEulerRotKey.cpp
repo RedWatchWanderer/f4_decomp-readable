@@ -219,20 +219,6 @@ void NiEulerRotKey::SaveToStream(NiStream& stream, NiAnimationKey* pkKeys, unsig
 
 // @f4 0x141c4d950
 namespace ns_NiEulerRotKey_SaveBinary {
-struct NiBinaryStream {
-    virtual ~NiBinaryStream();
-    virtual void Slot1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual size_t DoWrite(const void* data, size_t size) = 0;
-    size_t m_uiAbsoluteCurrentPos;
-
-    void Write(const void* data, size_t size) {
-        m_uiAbsoluteCurrentPos += DoWrite(data, size);
-    }
-};
 
 class NiStream {
 public:

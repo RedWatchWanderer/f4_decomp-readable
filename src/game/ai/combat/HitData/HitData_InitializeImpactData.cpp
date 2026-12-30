@@ -15,6 +15,7 @@
 #include "shared/BGSObjectInstanceT.h"
 #include "shared/BGSEquipIndex.h"
 #include "types/BGSAttackData.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // src: PC_PDB_2019 class NiPoint3A (gamebryo/corelibs/nimain/nipoint3.h:191, 16 bytes). The aligned point: the game
 // subtracts a NiPoint3A temporary through an aligned subps memory operand, so the class is 16-byte aligned. The
@@ -49,7 +50,6 @@ namespace ActorValueEvents {
 }
 class BGSInventoryList;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 class ExtraDataList;
 struct LOADED_REF_DATA;
 class TESObjectCELL;

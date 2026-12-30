@@ -9,6 +9,7 @@
 #include "havok_base.h"
 #include "fields/hkbBehaviorGraph.h"
 #include "types/hkClass.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x141743750
 namespace ns_hkArrayUtil_destruct_hkRefVariant {
@@ -400,9 +401,6 @@ struct hkLifoAllocator {
     }
 };
 
-struct hkbGeneratorOutput {
-    char bytes[0x10];
-};
 
 // src: PC_PDB_2019 0x141743c70 (hkDeallocateStack<hkbGeneratorOutput>)
 // Frees a stack (LIFO) allocation of n elements: pops it when it is the top block, otherwise the slow path.

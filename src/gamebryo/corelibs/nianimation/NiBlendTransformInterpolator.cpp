@@ -359,7 +359,6 @@ const NiRTTI* NiBlendTransformInterpolator::GetRTTI() const
 }   // namespace ns_NiBlendTransformInterpolator_GetRTTI
 
 // @f4 0x141c25060
-namespace ns_NiQuaternion_SetValues {
 struct NiQuaternion
 {
     float m_fW;
@@ -376,7 +375,6 @@ void NiQuaternion::SetValues(float x, float y, float z, float w)
     m_fZ = w;
     m_fY = z;
 }
-}   // namespace ns_NiQuaternion_SetValues
 
 // @f4 0x141c25080
 namespace ns_NiBlendTransformInterpolator_Update {

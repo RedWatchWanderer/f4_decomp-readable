@@ -12,7 +12,6 @@
 #include "fields/hkTrackerSnapshot.h"
 
 // @f4 0x141abba10
-namespace ns_hkTrackerSnapshot_checkConsistent {
 typedef unsigned __int64 hk_size_t;
 
 
@@ -104,7 +103,6 @@ hkResult hkTrackerSnapshot::checkConsistent() const
 	}
 	return HK_SUCCESS;
 }
-}   // namespace ns_hkTrackerSnapshot_checkConsistent
 
 // @f4 0x141abbb80
 namespace ns_hkTrackerSnapshot_findAllocationForClassAllocation {
@@ -191,7 +189,6 @@ namespace ns_hkTrackerSnapshot_ctor_hkMemoryAllocator {
 // src: PC_PDB_2019 0x141abbcd0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkMemoryAllocator;
 
 struct hkArrayBase_hkDefaultMemoryTracker_ClassAlloc
 {

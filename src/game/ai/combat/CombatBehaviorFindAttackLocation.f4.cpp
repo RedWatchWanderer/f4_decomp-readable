@@ -53,6 +53,7 @@
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/CombatObjectSharedSaveLoadManager.h"
 #include "shared/CombatBehaviorStack.h"
+#include "shared/TESObjectWEAP.h"
 
 // @f4 0x141107740
 namespace ns_CombatBehaviorContextFindAttackLocation_Enter {
@@ -859,7 +860,6 @@ void CombatBehaviorFindLateralAttackLocation::Enter() {
 
 // @f4 0x141108c90
 namespace ns_CombatBehaviorFindAttackLocation_Update {
-class TESObjectWEAP;
 
 class BSHandleRefObject : public NiRefObject
 {

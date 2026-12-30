@@ -775,12 +775,6 @@ void hkArrayBase_hkClass_clearAndDeallocate_hkBuiltinTypeRegistry(ValueBuffer* b
 
 // @f4 0x141505f30
 namespace ns_hkArrayBase_hkClass_expandOne {
-// src: PC_PDB_2019 0x141505f30
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
 
 class hkArrayUtil
 {

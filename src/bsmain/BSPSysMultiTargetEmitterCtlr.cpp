@@ -10,6 +10,10 @@
 #include "NiPointer.h"
 #include "fields/NiPSysEmitter.h"
 #include "types/NiRTTI.h"
+#include "NiObjectNET.h"
+#include "types/NiTimeController.h"
+#include "types/NiPSysModifier.h"
+#include "types/BSMasterParticleSystem.h"
 
 // @f4 0x141ce51e0
 namespace ns_BSPSysMultiTargetEmitterCtlr_CopyMembers {
@@ -250,10 +254,6 @@ struct NiInterpolator
     volatile long references;
 };
 
-class NiObjectNET;
-class NiTimeController;
-class NiPSysModifier;
-class BSMasterParticleSystem;
 struct BSPSysMultiTargetEmitterCtlr
 {
     const ControllerDispatch* dispatch;

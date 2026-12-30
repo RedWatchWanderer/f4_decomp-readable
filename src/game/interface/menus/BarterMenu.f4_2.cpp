@@ -27,6 +27,7 @@
 #include "shared/BSInputEventUser.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "BSTEventSource.h"
 
 // @f4 0x140afb3f0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -364,7 +365,6 @@ public:
     BSTSmallArray<unsigned short, 4> usStackIndexA;
 };
 
-template <class T> class BSTEventSource { public: uint8_t unknown000[0x58]; };
 
 class InventoryUserUIInterface : public BSTEventSource<InvInterfaceStateChangeEvent>
 {

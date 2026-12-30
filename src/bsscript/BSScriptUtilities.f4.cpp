@@ -1304,10 +1304,6 @@ namespace ns_BSTScatterTableBase_KillTable_ReadableTypeTable {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 
-struct ScrapHeap
-{
-    void Deallocate(void* block);
-};
 
 
 struct ScrapArray : BSScrapArrayAllocator, BSTArrayBase

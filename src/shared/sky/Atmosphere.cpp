@@ -9,6 +9,8 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "types/BSFogProperty.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x140644750
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -309,7 +311,6 @@ void Atmosphere_dtor(Atmosphere* apThis)
 
 // @f4 0x140644a20
 namespace ns_Atmosphere_GetFog {
-class BSFogProperty;
 struct Atmosphere {
     uint64_t unk00;
     uint64_t spRoot;
@@ -325,7 +326,6 @@ BSFogProperty* Atmosphere::GetFog() {
 
 // @f4 0x140644a30
 namespace ns_Atmosphere_GetAthmosphereGeo {
-class BSTriShape;
 struct Atmosphere {
     uint64_t unk00;
     uint64_t spRoot;
@@ -339,8 +339,6 @@ BSTriShape* Atmosphere::GetAthmosphereGeo() {
 }   // namespace ns_Atmosphere_GetAthmosphereGeo
 
 // @f4 0x140644a40
-namespace ns_Atmosphere_GetSkyQuadGeo {
-class BSTriShape;
 struct Atmosphere {
     uint64_t unk00;
     uint64_t spRoot;
@@ -354,7 +352,6 @@ struct Atmosphere {
 BSTriShape* Atmosphere::GetSkyQuadGeo() {
     return spSkyQuad;
 }
-}   // namespace ns_Atmosphere_GetSkyQuadGeo
 
 // @f4 0x140645190
 namespace ns_Atmosphere_lambda_82f55324_operator_call {

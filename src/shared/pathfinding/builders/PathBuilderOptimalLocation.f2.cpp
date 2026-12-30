@@ -5,10 +5,10 @@
 #include <math.h>
 #include "shared/BSPathingRequest.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSPathingCell.h"
 
 // @f4 0x1407a5bf0
 class BSNavmeshInfo;
-class BSPathingCell;
 
 struct NiPoint3 {
     float x, y, z;

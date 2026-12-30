@@ -23,6 +23,9 @@
 #include "shared/BSGFxDisplayObject.h"
 #include "BSTEventSource.h"
 #include "shared/BSTValueRequestEvent.h"
+#include "types/BSFixedStringCS.h"
+#include "types/ShowRolloverParameters.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 // @f4 0x140ab19d0
 namespace ns_HUDRollover_ShowRollover {
@@ -390,10 +393,6 @@ struct Object
     uint32_t lock;
 };
 
-struct BSFixedStringCS
-{
-    void* pData;
-};
 
 extern "C" {
 extern Object UserEvents_QActivate_ActivateStr;
@@ -1465,19 +1464,6 @@ OptionalWithByte_28_30* BSTValueEventSink_BSTEventValueData_ctor_HUDRolloverStat
 namespace ns_ShowRolloverParameters_ctor_HUDRollover {
 void BSFixedString_ctor_2(void* string, const void* other);  // the string's copy constructor
 
-// src: reasoned name. A record of three BSFixedStrings, five flag bytes and a word.
-struct ShowRolloverParameters {
-    void* RolloverNoun;     // 00 (a BSFixedString)
-    void* ActivateButtonText;    // 08 (a BSFixedString)
-    void* ActivateButtonTextSecondary;     // 10 (a BSFixedString)
-    uint8_t ActivateButtonEnabled;  // 18
-    uint8_t SecondaryButtonEnabled;  // 19
-    uint8_t Holotape;  // 1a
-    uint8_t Legendary;  // 1b
-    uint8_t TaggedForSearch;  // 1c
-    char pad1d[3];   // 1d
-    uint32_t InputContextOverride; // 20
-};
 
 // src: reasoned name (the record's copy constructor, written out). Copy-constructs the three strings and copies the rest member by
 // member; returns this.
@@ -2072,7 +2058,6 @@ public:
   }
 };
 
-struct ApplyColorUpdateEvent;
 class HUDRolloverStateEvent {
 public:
   typedef char value_type[0x34];
@@ -2128,12 +2113,6 @@ template struct Owner<HUDRollover>;
 
 // @f4 0x140ab3e10
 namespace ns_ShowRolloverParameters_dtor {
-// src: reasoned name. A record of three parts.
-struct ShowRolloverParameters {
-    void* RolloverNoun;  // 0
-    void* ActivateButtonText;  // 8
-    void* ActivateButtonTextSecondary;  // 10
-};
 
 void BSFixedString_dtor(void* part);  // destroys one part
 

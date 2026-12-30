@@ -27,6 +27,8 @@
 #include "types/Crime.h"
 #include "types/EffectSetting.h"
 #include "types/BGSScene.h"
+#include "types/MenuModeChangeEvent.h"
+#include "types/MemoryManager.h"
 
 // @f4 0x140e97440
 namespace ns_PlayerCharacter_ctor {
@@ -39,7 +41,6 @@ class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
 class bhkCharacterStateChangeEvent;
 class MenuOpenCloseEvent;
-class MenuModeChangeEvent;
 class UserEventEnabledEvent;
 class OtherEventEnabledEvent;
 class TESHitEvent;
@@ -51,7 +52,6 @@ class PlayerCommandTypeEvent;
 class PlayerAutoAimActorEvent;
 class Actor;
 class PlayerCharacter;
-struct MemoryManager;
 struct GlobalValueEventSource;
 struct UserInterface;
 struct InputEnableManager;

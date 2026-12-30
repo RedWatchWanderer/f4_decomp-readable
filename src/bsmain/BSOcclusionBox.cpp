@@ -9,6 +9,8 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "NiPoint4.h"
+#include "types/NiFrustumPlanes.h"
+#include "types/BSMultiBoundShape.h"
 
 // @f4 0x141cc7af0
 namespace ns_BSOcclusionBox_CreateClone {
@@ -110,38 +112,6 @@ extern "C" void BSOcclusionBox_GetVertices(void* self, void* dest)
 
 // @f4 0x141cc8820
 namespace ns_BSOcclusionBox_GetFrustumPlanes {
-// A block of 28 values the object keeps twice (at 0x70 and 0xe0).
-struct NiFrustumPlanes
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint32_t unk38;
-    uint32_t unk3c;
-    uint32_t unk40;
-    uint32_t unk44;
-    uint32_t unk48;
-    uint32_t unk4c;
-    uint32_t unk50;
-    uint32_t unk54;
-    uint32_t unk58;
-    uint32_t unk5c;
-    uint32_t m_uiActivePlanes;
-    uint32_t m_uiBasePlaneStates;
-    uint32_t unk68;
-    uint32_t unk6c;
-};
 
 // The object the values are read from.
 struct BSOcclusionBox
@@ -226,10 +196,6 @@ BSOcclusionShape* BSOcclusionShape_ctor(  // src: PDB 1.10.155 BSOcclusionShape:
 
 // @f4 0x141cc98f0
 namespace ns_BSOcclusionBox_dtor {
-struct BSMultiBoundShape
-{
-    virtual ~BSMultiBoundShape();
-};
 
 extern const void* BSOcclusionBox_vftable[];
 extern const void* NiRefObject_vftable[];

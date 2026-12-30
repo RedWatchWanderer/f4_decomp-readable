@@ -25,6 +25,13 @@
 #include "shared/MapEntry.h"
 #include "shared/BSFixedString_dtor_.h"
 #include "fields/BSVMLoadTask.h"
+#include "types/BSStorage.h"
+#include "types/BSVMLoadTask.h"
+#include "types/BGSSaveGameBuffer.h"
+#include "shared/TableEntry.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSSaveLoadGame.h"
+#include "types/FORM.h"
 
 // @f4 0x140151af0
 namespace ns_IFormFactory_dtor {
@@ -306,14 +313,7 @@ RegisterComponentAccessFunction* RegisterComponentAccessFunction::RegisterCompon
 }   // namespace ns_RegisterComponentAccessFunction_ctor
 
 // @f4 0x140152030
-namespace ns_TESForm_dtor {
-class TESForm;
 void TESForm_dtor(uint8_t *self);
-class TESForm {
-public:
-    void RemoveFromDataStructures();
-    static void ReleaseFormDataStructures();
-};
 
 extern uint8_t BaseFormComponent_vftable;
 extern uint8_t TESForm_vftable;
@@ -336,7 +336,6 @@ void TESForm_dtor(uint8_t *self)
     *(uint8_t ***)self = (uint8_t **)(&BaseFormComponent_vftable);
     return;
 }
-}   // namespace ns_TESForm_dtor
 
 // @f4 0x1401520b0
 namespace ns_TESForm_GetFormTypeName {
@@ -775,31 +774,21 @@ void NotifyRegisteredManager(void* arg, uint32_t value)
 }   // namespace ns_TESForm_ForceChange
 
 // @f4 0x1401529b0
-namespace ns_TESForm_RemoveChange {
 // Removes change flags from a form: the save-load system's change records drop them, when that system exists.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-class TESForm;
 
 // Private stand-ins until include/ has the types; the global and its function keep their placeholder names.
 extern void* pSaveLoadGame;   // the save-load system's change records
 void BGSSaveLoadGame_RemoveChange(void* changes, TESForm* form, uint32_t changeFlags);   // drops the form's change flags there
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    void RemoveChange(int changeFlags);   // TESForm::RemoveChange (src: CommonLibF4 TESForms.h, slot 0x0E)
-};
 
 void TESForm::RemoveChange(int changeFlags)
 {
     if (pSaveLoadGame)
         BGSSaveLoadGame_RemoveChange(pSaveLoadGame, this, changeFlags);
 }
-}   // namespace ns_TESForm_RemoveChange
 
 // @f4 0x1401529e0
 // Always false (a trivial override).
@@ -1545,20 +1534,7 @@ namespace BSCRC32
 }
 
 
-// src: PC_PDB_2019 (BGSLoadGameBuffer)
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    bool LoadFormID(uint32_t& arFormID);
-};
 
-// src: symbol map (BGSSaveLoadGame)
-class BGSSaveLoadGame
-{
-public:
-    void ClearFormID(uint32_t auiFormID);
-};
 
 // src: symbol map (BSTScatterTableEntry<uint32_t, uint32_t, BSTSetKeyValuePolicy>)
 struct FormIDSetEntry
@@ -3431,12 +3407,6 @@ extern "C" void TESForm_InitAllComponents(TESForm* arg)
 
 // @f4 0x1401546f0
 namespace ns_TESForm_BelongsInGroup {
-struct FORM {
-    unsigned int form;
-    unsigned int length;
-    unsigned int flags;
-    unsigned int iFormID;
-};
 
 struct ShaderLookupEntry {
     unsigned int identifier;
@@ -3597,17 +3567,11 @@ bool TESForm_FormIDMatchesWithoutIndex_Form::TESForm_FormIDMatchesWithoutIndex(u
 }
 
 // @f4 0x1401549f0
-namespace ns_TESForm_AddCompileIndex {
 class TESFile;
 
 TESFile* TESFile_GetIndexFile(TESFile* file, uint32_t index);
 void TESFile_AdjustFormIDFileIndex(TESFile* file, uint32_t& id);
 
-// A form.  src: modding community (CommonLibF4 TESForm)
-class TESForm {
-public:
-    static void AddCompileIndex(uint32_t& id, TESFile* file);
-};
 
 // Turns a file-relative form id into a load-order one (hard-coded ids 1-0x7ff stay as they are).  src: modding community (CommonLibF4 + Address Library)
 void TESForm::AddCompileIndex(uint32_t& id, TESFile* file)
@@ -3620,7 +3584,6 @@ void TESForm::AddCompileIndex(uint32_t& id, TESFile* file)
         TESFile_AdjustFormIDFileIndex(master, id);
     }
 }
-}   // namespace ns_TESForm_AddCompileIndex
 
 // @f4 0x140154a50
 namespace ns_TESForm_ReleaseFormDataStructures {
@@ -3755,10 +3718,6 @@ struct MemoryManager {
   }
 };
 extern __declspec(thread) unsigned etMemContextS;
-struct ScatterEntry {
-  unsigned __int64 key, value;
-  ScatterEntry *next;
-};
 struct ScatterTable {
   char policies[12];
   unsigned capacity, free, good;
@@ -3937,11 +3896,6 @@ extern "C" TESForm* GetAsActor_TESForm(TESForm* self)
 
 // @f4 0x140154ec0
 namespace ns_GetAsActor_TESForm_2 {
-struct TESForm
-{
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-};
 
 extern "C" TESForm* GetAsActor_TESForm_2(TESForm* self)
 {
@@ -3958,10 +3912,6 @@ extern "C" TESForm* GetAsActor_TESForm_2(TESForm* self)
 
 // @f4 0x140154ee0
 namespace ns_TESFormUtils_IsSpellForm {
-struct TESForm {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-};
 
 // True for forms of type 0x19 or 0x1A.
 bool TESFormUtils_IsSpellForm(TESForm* form)
@@ -4517,12 +4467,6 @@ bool TESForm_lambda_3917b636_operator_call(const uint32_t& key, void* const& ite
 
 // @f4 0x140155c10
 namespace ns_TESForm_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -5229,11 +5173,6 @@ namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e94a1810 {
 // Shared/FormComponents/TESForm.cpp
 // Visits the used slots of a scatter table and saves each key as a form ID.
 
-class BGSSaveGameBuffer
-{
-public:
-    void SaveFormID(unsigned int aFormID, unsigned int aUnk);
-};
 
 struct BSTScatterTableEntry
 {
@@ -6903,13 +6842,6 @@ HashEntry1581f0* BSTScatterTableKernel_GetAt_BSTSetKeyValuePolicy_BSTScatterTabl
 
 // @f4 0x140158240
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_TESForm_TESForm_2 {
-// One slot of the scatter table; an unused slot has no next pointer.
-struct TableEntry
-{
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
 
 struct ScatterTable
 {
@@ -7299,23 +7231,10 @@ extern bool BSTScatterTableKernel_SetAt_TESForm_3(unsigned char* table, void* en
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_uint_TESForm(unsigned char* table)
@@ -7773,9 +7692,6 @@ void TESFileContainer::RemoveNonMasters()
 }   // namespace ns_TESFileContainer_RemoveNonMasters
 
 // @f4 0x140158fd0
-namespace ns_BSVMLoadTask_Run {
-class BSStorage;
-class BSVMLoadTask;
 namespace BSScript {
 struct IHandleReaderWriter;
 class ObjectBindPolicy;
@@ -7786,10 +7702,6 @@ public:
     void LoadFromBoundInfoBuffer(unsigned __int64, BSScript::IHandleReaderWriter const &, BSStorage const &);
 };
 }
-class BSVMLoadTask {
-public:
-    virtual void Run();
-};
 
 extern uint8_t BSMemStorage_vftable;
 extern int64_t BSTSingletonSDMBase_pinstanceS_GameVM;
@@ -7820,7 +7732,6 @@ void BSVMLoadTask::Run()
     BSMemStorage_dtor((uint8_t *)&m_s40.f0);
     return;
 }
-}   // namespace ns_BSVMLoadTask_Run
 
 // @f4 0x140159080
 namespace ns_BSTArray_SetAllocSize_TESForm {

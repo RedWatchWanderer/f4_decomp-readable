@@ -8,6 +8,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "fields/BSDecalStructuredBufferManager.h"
+#include "types/BSDecalStructuredBufferManager.h"
 
 // @f4 0x1428dd770
 namespace ns_BSDecalStructuredBufferManager_AcquireBuffers {
@@ -172,15 +173,6 @@ void BSDecalStructuredBufferManager::UpdateInputBuffer(uint32_t a, uint32_t b, v
 }   // namespace ns_BSDecalStructuredBufferManager_UpdateInputBuffer
 
 // @f4 0x1428dd9a0
-namespace ns_BSDecalStructuredBufferManager_CheckBuffers {
-struct BSDecalStructuredBufferManager
-{
-    uint8_t unk00[0x18];
-    uint32_t BufferSize;
-    uint32_t AverageSize;
-    uint32_t RemainingFrameCount;
-    void CheckBuffers(uint32_t amount);
-};
 
 void BSDecalStructuredBufferManager_InvalidateBuffers(BSDecalStructuredBufferManager* buffer);
 
@@ -207,7 +199,6 @@ void BSDecalStructuredBufferManager::CheckBuffers(uint32_t amount)
     }
     RemainingFrameCount = 0x78;
 }
-}   // namespace ns_BSDecalStructuredBufferManager_CheckBuffers
 
 // @f4 0x1428dda30
 namespace ns_BSDecalStructuredBufferManager_lambda_fce800ae_operator_call {

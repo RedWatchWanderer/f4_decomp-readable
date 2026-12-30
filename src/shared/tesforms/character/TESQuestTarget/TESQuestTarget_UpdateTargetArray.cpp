@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "shared/HandleManager.h"
 #include "types/BGSKeyword.h"
+#include "types/BSActorPathingMessage.h"
 
 namespace BSContainer {
     enum ForEachResult {
@@ -236,11 +237,6 @@ public:
     long iRefCount;   // 0x00
 };
 
-class BSActorPathingMessage
-{
-public:
-    uint64_t uiUnknown00, uiUnknown08, uiUnknown10;   // meaning unknown
-};
 
 class BSActorPathingMessageQueue : public BSIntrusiveRefCounted
 {

@@ -13,6 +13,8 @@
 #include "shared/TESModel.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/TESValueForm.h"
+#include "shared/BGSLocalizedString.h"
+#include "types/BGSCraftingUseSound.h"
 
 // @f4 0x1402cd340
 namespace ns_BGSComponent_lambda_3917b636_operator_call {
@@ -691,10 +693,6 @@ ConcreteFormFactory<BGSComponent, 8>::~ConcreteFormFactory()
 
 // @f4 0x1402cdd30
 namespace ns_BGSComponent_dtor {
-struct BGSLocalizedString
-{
-	char data[0x8];
-};
 
 struct Member78
 {
@@ -948,18 +946,10 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSComponent_8_109_4_GetObjectT
 }   // namespace ns_ConcreteObjectFormFactory_BGSComponent_8_109_4_GetObjectType
 
 // @f4 0x1402cdfe0
-namespace ns_BGSCraftingUseSound_SetCraftingUseSound {
-class BGSSoundDescriptorForm;
-struct BGSCraftingUseSound {
-    uint64_t unk00;
-    void* pCraftingUseSound;
-    void SetCraftingUseSound(BGSSoundDescriptorForm* value);
-};
 
 void BGSCraftingUseSound::SetCraftingUseSound(BGSSoundDescriptorForm* value) {
     pCraftingUseSound = value;
 }
-}   // namespace ns_BGSCraftingUseSound_SetCraftingUseSound
 
 // @f4 0x1429c0970
 namespace ns_init_CMPOregister {

@@ -31,6 +31,10 @@
 #include "Setting.h"
 #include "types/TESFaction.h"
 #include "types/ACTOR_BASE_DATA.h"
+#include "types/ScrapHeap.h"
+#include "types/TESFullName.h"
+#include "types/TESReactionForm.h"
+#include "types/FACTION_DATA.h"
 
 // @f4 0x140147d40
 namespace ns_TESActorBaseData_lambda_3917b636_operator_call {
@@ -398,7 +402,6 @@ struct FactionRanks
 
 class TESLevItem;
 class BGSVoiceType;
-class TESForm;
 class TESGlobal;
 struct TESActorBaseData
 {
@@ -469,7 +472,6 @@ public:
     return formType == NPC || formType == LeveledNPC;
   }
 };
-class TESFaction : public TESForm {};
 class TESGlobal : public TESForm {};
 class TESLevItem : public TESForm {};
 class BGSVoiceType : public TESForm {};
@@ -672,7 +674,6 @@ bool TESActorBaseData_GetTemplateUseFlag_Object::TESActorBaseData_GetTemplateUse
 
 // @f4 0x140148880
 namespace ns_TESActorBaseData_QBaseTemplateForm {
-class TESForm;
 struct TESActorBaseData {
     uint64_t unk00;
     uint64_t unk08;
@@ -694,7 +695,6 @@ namespace ns_TESActorBaseData_GetTemplateForm {
 // addr: 0x140148890
 // src: reasoned name
 
-class TESForm;
 struct TESActorBaseData
 {
     char pad000[0x16];
@@ -724,7 +724,6 @@ void* TESActorBaseData::GetTemplateForm(int aeFlag)
 
 // @f4 0x1401488e0
 namespace ns_TESActorBaseData_SetBaseTemplateForm {
-class TESForm;
 struct TESActorBaseData {
     uint64_t unk00;
     uint64_t unk08;
@@ -1549,35 +1548,15 @@ public:
     }
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    void* sFullName;
-};
 
-class TESReactionForm : public BaseFormComponent {
-public:
-    int GetReaction(TESForm* apForm) throw();
 
-    char reactionData[0x20];
-};
 
-struct FACTION_DATA {
-    unsigned int iFlags;
-};
-
-class TESFaction : public TESForm, public TESFullName, public TESReactionForm {
-public:
-    FACTION_DATA data;
-};
 
 struct FACTION_RANK {
     TESFaction* pFaction;
     signed char cRank;
 };
 
-struct ACTOR_BASE_DATA {
-    char data[20];
-};
 
 class TESActorBase;
 
@@ -2289,7 +2268,6 @@ void SetFactionPCMurder(void* self)
 
 // @f4 0x14014a500
 namespace ns_SetFactionPCAnEnemy {
-class TESFaction { public: void SetPCAnEnemy(bool, bool); };
 
 void SetFactionPCAnEnemy(TESFaction* self)
 {
@@ -2965,7 +2943,6 @@ void* BSTHashMapBase_ctor_TESLevCharacter(void* apArg1)
 
 // @f4 0x14014b180
 namespace ns_BSTScatterTableBase_ctor_TESLevCharacter {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
@@ -4420,7 +4397,6 @@ void* BSTScatterTableEntry_QValue_TESLevCharacter(UnkObject* self) {
 }   // namespace ns_BSTScatterTableEntry_QValue_TESLevCharacter
 
 // @f4 0x14014c210
-namespace ns_TESActorBaseData_QXPValueOffset {
 struct TESActorBaseData {
     uint64_t unk00;
     uint32_t actorData_iActorBaseFlags;
@@ -4431,7 +4407,6 @@ struct TESActorBaseData {
 unsigned int TESActorBaseData::QXPValueOffset() {
     return actorData_sXPValueOffset;
 }
-}   // namespace ns_TESActorBaseData_QXPValueOffset
 
 // @f4 0x14014c280
 namespace ns_BSTScatterTableBase_Rehash_TESLevCharacter {

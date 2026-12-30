@@ -388,7 +388,6 @@ const NiRTTI* BSOrderedNode_GetRTTI(const BSOrderedNode*)
 }   // namespace ns_BSOrderedNode_GetRTTI
 
 // @f4 0x1428bee60
-namespace ns_BSGeometryListCullingProcess_StartGroupingAlphas {
 struct BSGeometryListCullingProcess;
 
 struct BSGeometryListCullingProcess
@@ -408,7 +407,6 @@ void BSGeometryListCullingProcess::StartGroupingAlphas(unsigned __int64 auiArg1,
 	pAlphaGroupBound = auiArg1;
 	bAlphaGroupZPrePass = (unsigned char)auiArg2;
 }
-}   // namespace ns_BSGeometryListCullingProcess_StartGroupingAlphas
 
 // @f4 0x142b4fa60
 struct TypeRegistration;

@@ -1053,14 +1053,6 @@ void BGSCreatedObjectManager_InitEnchantment(EnchantmentItem& arEnchantment, con
 
 // @f4 0x140d14fa0
 namespace ns_BGSCreatedObjectManager_SetEffectItemData {
-struct EffectItem
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pEffectSetting;
-    uint64_t unk18;
-    uint64_t Conditions;
-};
 
 struct Source
 {

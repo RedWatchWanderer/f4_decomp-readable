@@ -11,6 +11,9 @@
 #include "types/CombatBehaviorContextCloseMovement.h"
 #include "types/CombatBehaviorContextChargingMovement.h"
 #include "types/CombatAIFormulas.h"
+#include "types/CombatBehaviorBackoff.h"
+#include "types/CombatBehaviorSurround.h"
+#include "types/ConditionalChildSelector.h"
 
 // src: PC_PDB_2019 0x14084ff80
 // CombatBehaviorTreeChargingCloseMovement::Initialize
@@ -201,16 +204,13 @@ public:
 };
 
 // game/ai/combat/combatbehaviormisc.h â€” the behaviours the nodes run
-class CombatBehaviorBackoff;
 class CombatBehaviorCircle;
-class CombatBehaviorSurround;
 class CombatBehaviorReposition;
 class CombatBehaviorAdvance;
 class CombatBehaviorChargePast;
 class CombatBehaviorForceFail;
 class NextChildSelector;
 class RandomChanceChildSelector;
-class ConditionalChildSelector;
 template <class TSelector> class CombatBehaviorChildSelector;
 template <class TSelector> class CombatBehaviorFallbackSelector;
 template <class TSelector> class CombatBehaviorDynamicSelector;

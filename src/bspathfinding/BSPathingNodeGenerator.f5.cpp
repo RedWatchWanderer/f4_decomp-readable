@@ -7,6 +7,11 @@
 #include "shared/BSFastNavmeshTriHandle.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/AngleSinCosArc.h"
+#include "types/ScrapHeap.h"
+#include "types/BSNavmesh.h"
+#include "types/BSPathingNode.h"
+#include "types/BSPathSmootherPOV.h"
+#include "types/GenerateNodeForArcParameters.h"
 
 // @f4 0x1425581f0
 namespace ns_GroundPathPathingNodeGenerator_GenerateNodesForSegment {
@@ -40,7 +45,6 @@ public:
     }
 };
 
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
 class BSScrapArrayAllocator {
@@ -80,7 +84,6 @@ public:
     explicit BSScrapArray(uint32_t auiReserve) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
 };
 
-class BSNavmesh;
 
 
 
@@ -88,7 +91,6 @@ struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
     NiPoint3 Location;
 };
 
-class BSPathingNode;
 
 // Casts a ray along the navmesh from a start edge location towards an end point.  Field names guessed.
 class BSNavmeshRaycast {
@@ -140,8 +142,6 @@ public:
     BSScrapArray<BSPathingNode>& rNodes;
 };
 
-struct BSPathSmootherPOV;
-struct GenerateNodeForArcParameters;
 
 struct IPathingNodeGenerator {
     virtual ~IPathingNodeGenerator();
@@ -260,10 +260,8 @@ public:
     }
 };
 
-class BSPathingNode;
 struct GenerateNodeForArcParameters;
 
-class BSNavmesh;
 
 
 

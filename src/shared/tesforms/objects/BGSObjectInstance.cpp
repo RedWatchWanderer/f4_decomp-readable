@@ -12,6 +12,7 @@
 #include "shared/NiRefObj.h"
 #include "types/TBO_InstanceData.h"
 #include "types/BGSInventoryItem.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x1402f7b50
 class RefObject
@@ -174,7 +175,6 @@ SharedPair* BGSObjectInstance_operator_assign(SharedPair* dest, const SharedPair
 
 // @f4 0x1402f7cf0
 namespace ns_BGSObjectInstance_LoadGame_BSPointerHandle {
-class BGSLoadGameBuffer;
 // BGSObjectInstance_LoadGame_BSPointerHandle: resolves a reference handle and passes the reference (or null) on to the
 // owner, keeping it alive for the call.
 

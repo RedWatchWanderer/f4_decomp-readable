@@ -8,6 +8,8 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
 #include "havok_base.h"
+#include "types/hkFinishLoadedObjectFlag.h"
+#include "types/hkMultiThreadCheck.h"
 
 // @f4 0x1414ba040
 namespace ns_hkReferencedObject_removeReferences {
@@ -376,12 +378,7 @@ hkBaseObject* hkBaseObject_ctor_hkFinishLoadedObjectFlag(hkBaseObject* apArg1)
 
 // @f4 0x1414ba3c0
 namespace ns_hkFinishLoadedObjectFlag_ctor {
-struct hkFinishLoadedObjectFlag;
 
-struct hkFinishLoadedObjectFlag
-{
-    int m_finishing; // +0x0
-};
 
 
 hkFinishLoadedObjectFlag* hkFinishLoadedObjectFlag_ctor(hkFinishLoadedObjectFlag* apArg1)
@@ -393,14 +390,7 @@ hkFinishLoadedObjectFlag* hkFinishLoadedObjectFlag_ctor(hkFinishLoadedObjectFlag
 
 // @f4 0x1414ba3d0
 namespace ns_hkMultiThreadCheck_ctor {
-struct hkMultiThreadCheck;
 
-struct hkMultiThreadCheck
-{
-    unsigned int m_threadId; // +0x0
-    uint8_t pad4[0x4];
-    unsigned short m_markCount; // +0x8
-};
 
 
 hkMultiThreadCheck* hkMultiThreadCheck_ctor(hkMultiThreadCheck* apArg1)

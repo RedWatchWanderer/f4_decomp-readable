@@ -167,7 +167,6 @@ void hkbVariableBindingSet::addBinding(const char* memberPath, int variableIndex
 }   // namespace ns_hkbVariableBindingSet_addBinding
 
 // @f4 0x1419b6390
-namespace ns_hkbVariableBindingSet_removeBinding_char {
 class hkbVariableBindingSet : public hkReferencedObject {
 public:
     struct Binding {
@@ -209,7 +208,6 @@ void hkbVariableBindingSet::removeBinding(const char* memberPath, int variableIn
         }
     }
 }
-}   // namespace ns_hkbVariableBindingSet_removeBinding_char
 
 // @f4 0x1419b64a0
 namespace ns_hkbVariableBindingSet_removeAllBindings {

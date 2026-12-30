@@ -47,6 +47,8 @@
 #include "types/BSGeometry.h"
 #include "types/NiProperty.h"
 #include "types/NiShadeProperty.h"
+#include "types/ExtraDataList.h"
+#include "BSFixedString.h"
 
 // @f4 0x14018f7d0
 namespace ns_BGSGrassManager_lambda_3917b636_operator_call {
@@ -274,7 +276,6 @@ struct CellGrassData {
   GrassArray<unsigned> HandleA;
   __forceinline CellGrassData() {}
 };
-class ExtraDataList;
 class TESWorldSpace {
 public:
   struct Methods {
@@ -499,7 +500,6 @@ struct ItemArray {
     uint32_t size;
 };
 
-class ExtraDataList;
 struct TESObjectCELL {
     uint64_t unk0;
     uint64_t SourceFiles;
@@ -4806,7 +4806,6 @@ namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_NiNode {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 struct CacheObject;
-struct BSFixedString { CacheObject* object; };
 
 struct CacheEntry
 {

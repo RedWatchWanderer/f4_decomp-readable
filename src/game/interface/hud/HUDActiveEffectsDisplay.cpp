@@ -23,6 +23,7 @@
 #include "BSTEventSource.h"
 #include "shared/BSTValueRequestEvent.h"
 #include "types/ScrapHeap.h"
+#include "types/PlayerActiveEffectIconsEvent.h"
 
 // @f4 0x140a06b60
 namespace ns_HUDActiveEffectsDisplay_lambda_3917b636_operator_call {
@@ -121,7 +122,6 @@ template <class T> struct BSTValueEventSinkData {
   bool changed;
 };
 
-struct PlayerActiveEffectIconsEvent;
 template <class E> class BSTValueEventSink : public BSTEventSink<E> {
 public:
   __forceinline BSTValueEventSinkData<PlayerActiveEffectIcons> ConsumeData() throw() {

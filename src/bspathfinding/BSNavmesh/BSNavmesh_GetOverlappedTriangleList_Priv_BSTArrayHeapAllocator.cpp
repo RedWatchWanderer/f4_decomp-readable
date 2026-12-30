@@ -13,10 +13,10 @@
 #include "types/BSNavmeshVertex.h"
 #include "types/BSNavmeshTriangle.h"
 #include "types/BSNavmeshGrid.h"
+#include "types/ScrapHeap.h"
 
 typedef __declspec(align(16)) NiPoint3A AlignedPoint;
 
-class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
   ScrapHeap* arena;
   void *Allocate(unsigned auiSize) const;

@@ -16,6 +16,7 @@
 #include "Actor.h"
 #include "types/BGSCameraPath.h"
 #include "types/ImageSpaceModifierInstanceForm.h"
+#include "types/NiNode.h"
 
 // @f4 0x14083a850
 extern unsigned char atexit_UserEvents_QForward_ForwardStr[];
@@ -399,7 +400,6 @@ public:
 
 
 extern const NiPoint3 NiPoint3_ZERO;
-class NiNode;
 
 
 class TESCameraState {

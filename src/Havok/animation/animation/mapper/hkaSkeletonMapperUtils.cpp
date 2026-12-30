@@ -1129,13 +1129,6 @@ hkArray<Match, hkContainerHeapAllocator>::~hkArray() {
 namespace ns_hkArray_hkaSkeletonMapperUtils_UserChain_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419aa480)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1489,12 +1482,6 @@ template struct hkArrayBase<Elem>;
 
 // @f4 0x1419aa9f0
 namespace ns_hkArrayBase_Match_expandOne {
-// src: PC_PDB_2019 0x1419aa9f0
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
 
 class hkArrayUtil
 {

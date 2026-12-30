@@ -24,6 +24,11 @@
 #include "types/BGSPerkRankArray.h"
 #include "types/BGSInstanceNamingRulesForm.h"
 #include "types/BGSPropertySheet.h"
+#include "types/TESDescription.h"
+#include "types/TESFullName.h"
+#include "types/TESHealthForm.h"
+#include "types/TESProduceForm.h"
+#include "types/TESImageSpaceModifiableForm.h"
 
 // @f4 0x140147480
 extern "C" {
@@ -56,17 +61,12 @@ public:
     FormMethods& Methods() { return **reinterpret_cast<FormMethods**>(this); }
 };
 class TESBipedModelForm {};
-class TESDescription {};
-class TESFullName {};
-class TESHealthForm {};
 class TESTexture {};
-class TESProduceForm {};
 class TESRaceForm {};
 class TESSpellList {};
 class TESValueForm {};
 class TESWeightForm {};
 class TESReactionForm {};
-class TESImageSpaceModifiableForm {};
 template<int Count> class TESImageSpaceModifiableCountForm {};
 
 extern void* TESForm_GetFormComponent_2(TESForm*, unsigned);

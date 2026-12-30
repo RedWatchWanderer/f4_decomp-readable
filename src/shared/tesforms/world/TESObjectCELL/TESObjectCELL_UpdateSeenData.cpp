@@ -36,7 +36,6 @@ struct CellExteriorData {
   float worldX, worldY;
 };
 
-class INTERIOR_DATA;
 class TESObjectCELL : public TESForm {
 public:
   char fullName[0x10];

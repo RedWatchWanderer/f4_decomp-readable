@@ -398,11 +398,6 @@ bool LipSynchAnim::Decompress(BSIStream& arStream, char* apDest, unsigned int ai
 }   // namespace ns_LipSynchAnim_Decompress
 
 // @f4 0x1401d68e0
-namespace ns_LipSynchAnim_Compress {
-class LipSynchAnim
-{
-    bool Compress(char* pBuffer, unsigned int& nBufferSize) const;
-};
 
 // src: PC_PDB_2019 0x1401d68e0
 bool LipSynchAnim::Compress(char* pBuffer, unsigned int& nBufferSize) const
@@ -457,7 +452,6 @@ bool LipSynchAnim::Compress(char* pBuffer, unsigned int& nBufferSize) const
     }
     return compressed;
 }
-}   // namespace ns_LipSynchAnim_Compress
 
 // @f4 0x1401d6a10
 namespace ns_LipSynchAnimDB_DBTraits_Create {

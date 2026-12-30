@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "types/NiParticleSystem.h"
 #include "types/NiRTTI.h"
+#include "types/BSWindModifier.h"
 
 // @f4 0x141cbb870
 namespace ns_BSWindModifier_CreateClone {
@@ -425,34 +426,20 @@ const NiRTTI* BSWindModifier::GetRTTI() const
 }   // namespace ns_BSWindModifier_GetRTTI
 
 // @f4 0x141cbbcc0
-namespace ns_BSWindModifier_QStrength {
-struct BSWindModifier {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028;
-    float fStrength;
-    float QStrength();
-};
 
 // src: reasoned - float accessor at offset 0x30
 float BSWindModifier::QStrength()
 {
     return fStrength;
 }
-}   // namespace ns_BSWindModifier_QStrength
 
 // @f4 0x141cbbcd0
-namespace ns_BSWindModifier_SetStrength {
-struct BSWindModifier {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028;
-    float fStrength;
-    void SetStrength(float value);
-};
 
 // src: reasoned - float accessor at offset 0x30
 void BSWindModifier::SetStrength(float value)
 {
     fStrength = value;
 }
-}   // namespace ns_BSWindModifier_SetStrength
 
 // @f4 0x142af4770
 extern float NiPoint3_ZERO;

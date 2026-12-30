@@ -24,6 +24,11 @@
 #include "types/hkClassNameRegistry.h"
 #include "types/hkClassEnum.h"
 #include "types/hkDataObjectImpl.h"
+#include "types/hkDataArrayImpl.h"
+#include "types/hkDataArrayNative.h"
+#include "types/hkDataClassImpl.h"
+#include "shared/hkDataClass.h"
+#include "shared/hkDataObject.h"
 
 // @f4 0x1417d8c20
 namespace ns_hkDataWorldNative_getContents {
@@ -1615,17 +1620,7 @@ namespace ns_hkDataArrayNative_asArray {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #endif
 
-class hkClass
-{
-public:
-    const hkClassMember* getMemberByName(const char* name) const;
-    int getObjectSize() const throw();
-};
 class hkVariantDataUtil { public: static hk_size_t calcElementSize(hkClassMember::Type type, hkClassMember::Type subType, const hkClass* klass, int tupleSize) throw(); };
-class hkDataClassImpl;
-class hkDataObjectImpl;
-class hkDataClass;
-class hkDataObject;
 class hkDataWorld;
 class hkDataWorldNative;
 
@@ -2863,7 +2858,6 @@ ResultPair* hkDataObjectNative_getMemberValue(SourceObject* self, ResultPair* re
 namespace ns_hkDataClassNative_getName {
 struct hkDataClassNative;
 
-class hkClass;
 struct hkDataClassNative
 {
     uint8_t pad0[0x10];
@@ -3730,74 +3724,13 @@ void hkDataArrayNative_setAll_float(hkDataArrayNative* source, void* target, int
 }   // namespace ns_hkDataArrayNative_setAll_float
 
 // @f4 0x1417db410
-namespace ns_hkDataArrayNative_setAll_hkBool {
 
 void hkString_memCpy(void* dst, const uint16_t* src, int32_t n);
 
 struct hkDataWorldNative;
-struct hkClass;
 namespace hkTypeManager { struct Type; }
 
-class hkDataArrayImpl
-{
-public:
-    unsigned int m_memSizeAndFlags;
-    int m_referenceCount;
 
-    virtual void dummy0();
-    virtual void dummy1();
-    virtual void dummy2();
-    virtual void dummy3();
-    virtual void setSize(int n);
-    virtual void dummy5();
-    virtual void dummy6();
-    virtual void dummy7();
-    virtual void dummy8();
-    virtual void dummy9();
-    virtual void dummy10();
-    virtual void dummy11();
-    virtual void dummy12();
-    virtual void dummy13();
-    virtual void dummy14();
-    virtual void dummy15();
-    virtual void dummy16();
-    virtual void dummy17();
-    virtual void dummy18();
-    virtual void dummy19();
-    virtual void dummy20();
-    virtual void dummy21();
-    virtual void dummy22();
-    virtual void dummy23();
-    virtual void dummy24();
-    virtual void dummy25();
-    virtual void dummy26();
-    virtual void dummy27();
-    virtual void dummy28();
-    virtual void dummy29();
-    virtual void dummy30();
-    virtual void dummy31();
-    virtual void dummy32();
-    virtual void dummy33();
-    virtual void dummy34();
-    virtual void setAll(const hkBool* v, int n);
-};
-
-class hkDataArrayNative : public hkDataArrayImpl
-{
-public:
-    virtual void setAll(const hkBool* v, int n);
-
-    hkDataWorldNative* m_world;
-    void* m_address;
-    int m_arraySize;
-    int m_elementStride;
-    hkClassMember::Type m_nativeType;
-    hkClassMember::Type m_nativeSubType;
-    const hkClass* m_class;
-    hkTypeManager::Type* m_dataType;
-    int m_tupleCount;
-    void* m_arrayObject;
-};
 
 // src: PC_PDB_2019 0x1417db410
 void hkDataArrayNative::setAll(const hkBool* v, int n)
@@ -3808,7 +3741,6 @@ void hkDataArrayNative::setAll(const hkBool* v, int n)
         hkString_memCpy(m_address, (const uint16_t*)v, hkClassMember::getClassMemberTypeProperties(hkClassMember::TYPE_BOOL).m_size * n);
     }
 }
-}   // namespace ns_hkDataArrayNative_setAll_hkBool
 
 // @f4 0x1417db470
 namespace ns_hkDataArrayNative_setAll_hkHalf {

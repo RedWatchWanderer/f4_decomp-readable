@@ -12,6 +12,7 @@
 #include "shared/FixedString.h"
 #include "shared/VtableObject.h"
 #include "shared/MovementAgent.h"
+#include "BSFixedString.h"
 
 // @f4 0x1409c3110
 namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentHorseControlsLoadScrapper {
@@ -117,9 +118,6 @@ namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentKeepOffsetLoadScrapper
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_MovementPlannerAgentKeepOffsetLoadScrapper[];
 
-struct BSFixedString {
-    const void* pData;
-};
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -783,10 +781,6 @@ void* MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType()
 
 // @f4 0x1409c3ae0
 namespace ns_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType {
-struct BSFixedString
-{
-    uint64_t pData;
-};
 
 extern BSFixedString anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_typeString;
 extern uint32_t anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_local_static_guard; // initialisation flags of the function-local name object

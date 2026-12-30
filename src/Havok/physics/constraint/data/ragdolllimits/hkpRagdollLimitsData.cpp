@@ -12,6 +12,7 @@
 #include "types/hkpConeLimitConstraintAtom.h"
 #include "types/hkpConstraintAtom.h"
 #include "types/hkpConstraintData.h"
+#include "types/hkpTwistLimitConstraintAtom.h"
 
 // @f4 0x14192c4a0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -27,21 +28,10 @@ namespace ns_hkpRagdollLimitsData_setInWorldSpace {
 
 class hkpRagdollLimitsData;
 struct hkpSetLocalRotationsConstraintAtom;
-struct hkpTwistLimitConstraintAtom;
 struct hkpSetLocalRotationsConstraintAtom : public hkpConstraintAtom
 {
     hkRotationf m_rotationA;   // 0x10
     hkRotationf m_rotationB;   // 0x40
-};
-struct hkpTwistLimitConstraintAtom : public hkpConstraintAtom
-{
-    unsigned char m_isEnabled;   // 0x2
-    unsigned char m_twistAxis;   // 0x3
-    unsigned char m_refAxis;   // 0x4
-    float m_minAngle;   // 0x8
-    float m_maxAngle;   // 0xc
-    float m_angularLimitsTauFactor;   // 0x10
-    unsigned char m_padding[12];   // 0x14
 };
 class hkpRagdollLimitsData : public hkpConstraintData
 {
@@ -128,21 +118,10 @@ namespace ns_hkpRagdollLimitsData_setInBodySpace {
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 class hkpRagdollLimitsData;
 struct hkpSetLocalRotationsConstraintAtom;
-struct hkpTwistLimitConstraintAtom;
 struct hkpSetLocalRotationsConstraintAtom : public hkpConstraintAtom
 {
 	hkRotationf m_rotationA;
 	hkRotationf m_rotationB;
-};
-struct hkpTwistLimitConstraintAtom : public hkpConstraintAtom
-{
-	unsigned char m_isEnabled;
-	unsigned char m_twistAxis;
-	unsigned char m_refAxis;
-	float m_minAngle;
-	float m_maxAngle;
-	float m_angularLimitsTauFactor;
-	unsigned char m_padding[12];
 };
 class hkpRagdollLimitsData : public hkpConstraintData
 {

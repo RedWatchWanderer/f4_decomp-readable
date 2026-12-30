@@ -190,18 +190,6 @@ void hkThreadMemory::blockAllocBatch(void** ptrsOut, int numPtrs, int blockSize)
 
 // @f4 0x141e21170
 namespace ns_hkThreadMemory_blockFreeBatch {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-    virtual void* bufRealloc(void* p, int oldNumBytes, int& reqNumBytesInOut);
-    virtual void blockAllocBatch(void** ptrsOut, int numPtrs, int blockSize);
-    virtual void blockFreeBatch(void** ptrs, int numPtrs, int blockSize);
-};
 
 class hkThreadMemory : public hkMemoryAllocator
 {

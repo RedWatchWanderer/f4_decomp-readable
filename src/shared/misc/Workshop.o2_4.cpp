@@ -71,6 +71,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSConstructibleObject.h"
 #include "types/TESFullName.h"
+#include "types/INSTANCE_FILTER.h"
 
 // @f4 0x1401ee010
 namespace ns_Workshop_lambda_3917b636_operator_call {
@@ -1749,7 +1750,6 @@ extern float real_7f7fffff;
 
 void TES_ForEachLoadedCell_lambda_1b331e43(void* manager, Outer* functor, int flags);
 
-class TESObjectCELL;
 struct TESObjectREFR
 {
     char pad[0xb8];
@@ -2683,7 +2683,6 @@ namespace ns_Workshop_AddStoredItem {
 void* AllocateDefaultAlignedBytes(size_t size);
 
 struct ExtraEntry;
-struct ExtraDataList;
 
 // Component at 0x50 of a reference; slot 1 answers a keyword-style query.
 class ReferenceQuery
@@ -2701,11 +2700,6 @@ struct TESObjectREFR
     ExtraDataList* spExtraList;  // 0x100
 };
 
-struct TESForm
-{
-    uint8_t unk00[0x14];
-    uint32_t iFormID;  // 0x14
-};
 
 extern void* Workshop_WorkshopKeyword_pForm;
 
@@ -3049,10 +3043,6 @@ namespace ns_Workshop_ExtraData_AddDeletedItem_TESObjectREFR {
 extern "C" void* TESObjectREFR_GetOriginalObjectReference(void* self);
 extern "C" void Workshop_ExtraData_AddDeletedItem_uint(void* self, uint32_t value, int flag);
 
-struct TESObjectREFR {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-};
 
 extern "C" void Workshop_ExtraData_AddDeletedItem_TESObjectREFR(void* self, TESObjectREFR* obj)
 {
@@ -5575,7 +5565,6 @@ struct InventoryOwner;
 struct ExtraDataList;
 struct InventoryEntry;
 struct TESObjectREFR;
-struct BSReadWriteLock;
 
 void ExtraDataList_ForEachPowerLink_lambda_29e03b88(InventoryOwner* owner, TESObjectREFR* const* reference);
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -5591,11 +5580,6 @@ struct ExtraDataList
     void* allocator;
 };
 
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 struct InventoryOwner
 {
@@ -5993,7 +5977,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 struct TESObjectCELL;
 struct TESWorldSpace;
 class TESBoundObject;
-class INSTANCE_FILTER;
 struct NEW_REFR_DATA {
     NEW_REFR_DATA(const NiPoint3& arLocation, const NiPoint3& arDirection, TESBoundObject* apObject, TESObjectCELL* apInterior, TESWorldSpace* apWorld)
         : location(arLocation), direction(arDirection), object(apObject), interior(apInterior), world(apWorld), reference(0), addPrimitive(0), additionalData(0), instanceFilter(0),

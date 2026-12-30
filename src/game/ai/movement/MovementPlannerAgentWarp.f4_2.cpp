@@ -16,6 +16,8 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
 #include "types/BSPathingAvoidNode.h"
+#include "shared/IMovementPlannerAgent.h"
+#include "shared/BSPathingLockData.h"
 
 // @f4 0x140f3cb00
 namespace ns_MovementPlannerAgentWarp_ctor {
@@ -48,7 +50,6 @@ public:BSTSmallArray<BSActorPathingMessage,1> MessagesA;InitializedSpinLock Mess
 };
 class IMovementState;
 class MovementAgent:public BSIntrusiveRefCounted {public:virtual ~MovementAgent();const IMovementState* pMovementState;};
-class IMovementPlannerAgent {public:virtual ~IMovementPlannerAgent();};
 class MovementPlannerAgent:public MovementAgent,public IMovementPlannerAgent {public:MovementPlannerAgent();};
 class IMovementSetWarp {public:virtual ~IMovementSetWarp();};
 class BSPathingLocation {public:unsigned char locationState[48];BSPathingLocation();};
@@ -193,7 +194,6 @@ struct BSPathingRestrictions {
     BSTSmartPointer<AvoidArray> spAvoidNodeArray;
     char AreaRestrictions[16];
 };
-class BSPathingLockData;
 struct BSPathingActorAttributes {
     float fRadius, fHeight, fFloatHeight;
     BSPathingLockData* spLockData;

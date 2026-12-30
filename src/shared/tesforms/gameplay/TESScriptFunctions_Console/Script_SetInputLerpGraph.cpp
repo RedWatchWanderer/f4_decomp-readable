@@ -5,6 +5,7 @@
 
 #include <cfloat>
 #include <ios>
+#include "types/SCRIPT_HEADER.h"
 
 // Q14: Use the imported runtime instantiation of the stream destructor.
 template <> __declspec(dllimport) std::basic_ios<char>::~basic_ios() throw();
@@ -20,15 +21,6 @@ extern template __declspec(dllimport) std::streambuf* std::basic_ios<char>::rdbu
 extern template __declspec(dllimport) int std::basic_streambuf<char>::sbumpc();
 extern template __declspec(dllimport) void std::basic_ios<char>::setstate(std::ios_base::iostate, bool);
 
-// src: modding community script layout
-struct SCRIPT_HEADER
-{
-    unsigned int unused;
-    unsigned int refObjectCount;
-    unsigned int dataSize;
-    unsigned int m_uiLastID;
-    unsigned int scriptType;
-};
 
 // src: PC_PDB_2019 0x140520e40
 class Script : public TESForm

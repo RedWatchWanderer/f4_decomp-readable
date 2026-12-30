@@ -34,6 +34,8 @@
 #include "types/BSPortalGraphEntry.h"
 #include "types/NiCollisionObject.h"
 #include "types/NiFrustumPlanes.h"
+#include "types/NiVisibleArray.h"
+#include "types/BSCullingProcess.h"
 
 // @f4 0x141ccb850
 namespace ns_CullingJob_QBatchEnabled {
@@ -220,7 +222,6 @@ int BSCuller::Add(NiAVObject *object, const NiBound &bound,
 // @f4 0x141ccbbf0
 namespace ns_BSCuller_Process {
 struct BSCuller;
-struct BSCompoundFrustum;
 
 struct BSCuller
 {
@@ -232,11 +233,6 @@ struct BSCuller
     void Process(bool auiArg1);
 };
 
-struct BSCompoundFrustum
-{
-	char pad00[0xc4];
-	unsigned int iFreeOp;
-};
 
 unsigned char BSPreCulledObjects_QEnabled();
 void BSCuller_ProcessCompoundFrustum(BSCuller*, unsigned int);
@@ -704,7 +700,6 @@ struct WorkQueue {
   BatchPool pool;
   CullingWork *current;
 };
-class BSCompoundFrustum;
 struct BSCullingGroup {
   XMFLOAT4A planes;
   unsigned char state[0x38];
@@ -1459,7 +1454,6 @@ namespace ns_BSCullingProcess_ctor {
 // src: PC_PDB_2019 0x141ccde90 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class NiVisibleArray;
 
 extern char BSTScatterTableKernel_deadbeef_NiAVObject_bool[];
 
@@ -1626,7 +1620,6 @@ public:
       m_uFlags &= ~(uint64_t(1) << 42);
   }
 };
-class NiVisibleArray;
 class NiCullingProcess {
 public:
   struct Methods {
@@ -2104,10 +2097,6 @@ void BSCullingProcess::ClearSharedMap()
 namespace ns_BSCullingProcess_TestBaseVisibility_BSOcclusionPlane {
 struct BSCullingProcess;
 
-struct NiFrustumPlanes
-{
-	char data[0x8];
-};
 
 struct BSCullingProcess
 {
@@ -2129,7 +2118,6 @@ void BSCullingProcess_TestBaseVisibility_BSOcclusionPlane(BSCullingProcess* apTh
 namespace ns_BSCullingProcess_TestBaseVisibility_BSMultiBound {
 struct BSMultiBound;
 class BSMultiBoundShape;
-struct BSCullingProcess;
 
 struct BSMultiBound
 {
@@ -2188,16 +2176,7 @@ public:
 	virtual void WithinFrustum(void*, BSCullingProcess*);
 };
 
-struct NiFrustumPlanes
-{
-	char data[0x8];
-};
 
-struct BSCullingProcess
-{
-	char pad00[0x3c];
-	NiFrustumPlanes m_kPlanes;
-};
 
 void BSCullingProcess_TestBaseVisibility_BSMultiBound(BSCullingProcess* apThis, BSMultiBound& apArg1)
 {
@@ -3496,10 +3475,6 @@ struct CullingSubobject
     uint64_t unk20;
 };
 
-struct BSPortalGraphEntry
-{
-    virtual ~BSPortalGraphEntry();
-};
 
 struct NiAccumulator;
 
@@ -4373,11 +4348,6 @@ public:
     uint32_t active2;        // 0x64
 };
 
-class BSCompoundFrustum {
-public:
-    uint8_t pad[0xc4];
-    uint32_t iFreeOp;        // 0xc4
-};
 
 extern "C" bool BSPreCulledObjects_QEnabled();                        // BSPreCulledObjects::QEnabled
 extern "C" void BSCuller_ProcessVectorFrustum(void* culler, bool full);  // BSCuller::ProcessVectorFrustum
@@ -5796,8 +5766,6 @@ unsigned char BSCullingGroup_QCallFadeNodeOnVisible(void* self, void* a2)
 }   // namespace ns_BSCullingGroup_QCallFadeNodeOnVisible
 
 // @f4 0x141cd2bc0
-namespace ns_BSCullingGroup_QCamera {
-class NiCamera;
 struct BSCullingGroup {
     char m_pad_0x0[0x160];
     NiCamera* pCamera;
@@ -5805,7 +5773,6 @@ struct BSCullingGroup {
 };
 
 const NiCamera* BSCullingGroup::QCamera() { return pCamera; }
-}   // namespace ns_BSCullingGroup_QCamera
 
 // @f4 0x141cd2bd0
 namespace ns_NiCullingProcess_QCustomCullPlanes_BSCullingProcess {

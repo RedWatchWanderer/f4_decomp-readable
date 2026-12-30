@@ -609,7 +609,6 @@ struct BGSObjectInstance
     InstanceDataPointer instanceData;  // 08
 };
 
-class BGSEquipSlot;
 struct ObjectEquipParams
 {
     void* unk00;          // 00
@@ -732,10 +731,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_3891cba9(Owner* owner, Visitor& vi
 // @f4 0x140e1fe90
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_cc268e97 {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

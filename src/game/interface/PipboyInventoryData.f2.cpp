@@ -89,17 +89,6 @@ inline bool operator==(const BSFixedString& aLhs, const BSFixedString& aRhs)
     return aLhs.pData == aRhs.pData;
 }
 
-// src: PC_PDB_2019 0x141b42770 (the copy constructor), 0x141b427c0 (the move constructor), 0x141b427e0 (the
-// destructor); src: PDB 1.10.155 (its member)
-class BSFixedStringCS
-{
-public:
-    BSFixedStringCS(const BSFixedStringCS& arString);
-    BSFixedStringCS(BSFixedStringCS&& arString);
-    ~BSFixedStringCS();
-
-    BSStringPool::Entry* pData;
-};
 
 struct PipboyValueChangedEvent;
 namespace BGSInventoryListEvent

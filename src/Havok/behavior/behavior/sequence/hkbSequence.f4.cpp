@@ -5,6 +5,9 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbEventSequencedData.h"
+#include "types/hkbBoolVariableSequencedData.h"
+#include "types/hkbIntVariableSequencedData.h"
 
 // @f4 0x1419cd1d0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -226,13 +229,7 @@ public:
     int m_size;
     int m_capacityAndFlags;
 };
-class hkbEventSequencedData : public hkReferencedObject {
-};
 class hkbRealVariableSequencedData : public hkReferencedObject {
-};
-class hkbBoolVariableSequencedData : public hkReferencedObject {
-};
-class hkbIntVariableSequencedData : public hkReferencedObject {
 };
 class hkbSequenceStringData : public hkReferencedObject {
 };

@@ -1,6 +1,12 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "shared/Point3.h"
+#include "NiTransform.h"
+#include "NiBound.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
+#include "types/NiCollisionObject.h"
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -17,18 +23,7 @@ inline void* operator new[](size_t bytes, SceneHeap)
 }
 
 
-struct NiTransform
-{
-    float rotation[3][4];
-    Point3 translation;
-    float m_fScale;
-};
 
-struct NiBound
-{
-    Point3 center;
-    float m_fRadius;
-};
 
 struct NiGeometryData
 {
@@ -42,10 +37,6 @@ struct NiGeometryData
     const Point3* vertices;
 };
 
-class NiTimeController;
-class NiExtraDataContainer;
-class NiNode;
-class NiCollisionObject;
 struct NiGeometry
 {
     const void* dispatch;

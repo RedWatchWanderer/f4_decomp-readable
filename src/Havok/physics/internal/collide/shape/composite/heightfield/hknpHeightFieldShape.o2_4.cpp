@@ -8,11 +8,11 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
 #include "types/hknpCollisionQuery.h"
+#include "types/hknpShapeKeyMask.h"
 
 // @f4 0x1414e7230
 class hknpCollisionFilter;
 class hknpCollisionQueryCollector;
-class hknpShapeKeyMask;
 
 
 

@@ -4,9 +4,9 @@
 #include "AIProcess.h"
 #include "BSPointerHandle.h"
 #include "types/BGSDialogueEvent.h"
+#include "types/BGSScene.h"
 
 class BGSLocation;
-class BGSScene;
 class IAIWorldLocation;
 
 // src: reasoned (a container walk continues on 0 and stops on 1)

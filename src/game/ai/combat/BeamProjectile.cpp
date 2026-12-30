@@ -31,6 +31,18 @@
 #include "types/NiRTTI.h"
 #include "types/NiTimeController.h"
 #include "types/NiNode.h"
+#include "types/BeamProjectile.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "types/bhkNPCollisionObject.h"
+#include "TESObjectREFR.h"
+#include "types/ActorCause.h"
+#include "types/EffectSetting.h"
+#include "shared/QueuedFile.h"
+#include "types/BSMagicShaderParticles.h"
+#include "TESForm.h"
+#include "types/CombatController.h"
 
 // @f4 0x140fa4180
 namespace ns_BeamProjectile_lambda_3917b636_operator_call {
@@ -76,10 +88,6 @@ namespace ns_BeamProjectile_ProcessEvent {
 extern "C" float BeamProjectile_FindBeamLength(void* self, void* arg);
 extern "C" void ScaleBeamUtil_ScaleYRotation(void* self, float value);
 
-struct BeamProjectile {
-    uint8_t unk00[0x220];
-    float fRange;
-};
 
 extern "C" int BeamProjectile_ProcessEvent(BeamProjectile* self)
 {
@@ -1781,26 +1789,13 @@ struct TBO_InstanceData {virtual ~TBO_InstanceData();long count;};inline void Re
 struct Member {void* field0;void BSTEventSource_BeamProjectileImpactEvent_dtor();};struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern const unsigned char BSTEventSink_BSProceduralGeomEvent_vftable[];
 // src: original RTTI BSTEventSink<BSProceduralGeomEvent> at offset270; concrete outer type remains unknown.
 class TESFileArray;
-class TESObjectCELL;
 class TESBoundObject;
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
-class bhkNPCollisionObject;
-class TESObjectREFR;
 class NiLight;
-class ActorCause;
 class BGSExplosion;
 class MagicItem;
-class EffectSetting;
-class QueuedFile;
-class NiNode;
-class BSMagicShaderParticles;
-class NiAVObject;
-class TESForm;
 class TESAmmo;
 class BGSProjectile;
-class CombatController;
 struct BeamProjectile {
 void* field0;
 TESFileArray* SourceFiles;

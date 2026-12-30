@@ -12,6 +12,7 @@
 #include "types/BSNavmeshObstacleCoverData.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/BSDynamicTriShape.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x1424faf60
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -31,13 +32,6 @@ public:
 
 
 
-// src: PC_PDB_2019
-class bhkNPCollisionObject
-{
-public:
-    const hknpBody* GetBody() const;
-    hknpBodyId GetBodyId() const;
-};
 
 
 // src: PC_PDB_2019 0x1424faf60

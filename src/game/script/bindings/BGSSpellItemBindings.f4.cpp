@@ -28,6 +28,7 @@
 #include "types/BGSOutfit.h"
 #include "types/BGSInstanceNamingRules.h"
 #include "types/BGSBaseAlias.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x1413e73d0
 #pragma push_macro("VSLOT")
@@ -602,7 +603,6 @@ class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
 class TESLevSpell { public: enum { kTypeID = 0x55 }; };
 class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 
 namespace BGSMod {
 namespace Attachment {
@@ -874,7 +874,6 @@ class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
 class TESLevSpell { public: enum { kTypeID = 0x55 }; };
 class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
 class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 

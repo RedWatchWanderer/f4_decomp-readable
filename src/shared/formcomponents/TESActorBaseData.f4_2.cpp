@@ -6,6 +6,7 @@
 #include "shared/FACTION_RANK.h"
 #include "types/ACTOR_BASE_DATA.h"
 #include "types/BGSKeyword.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140148170
 namespace ns_TESActorBaseData_dtor {
@@ -97,7 +98,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
 // BSTArrayBase::~BSTArrayBase (protected in BSTArray.h; called through its placeholder)
 void BSTArrayBase_dtor(BSTArrayBase* pBase);
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

@@ -3,15 +3,9 @@
 #include <xmmintrin.h>
 #include <atomic>
 #include <windows.h>
+#include "types/hkbGeneratorTransitionEffect.h"
 
 // @f4 0x1419bec40
-struct hkbGeneratorTransitionEffect
-{
-    char pad00[0xc0];
-    float m_duration;
-    float m_effectiveBlendInDuration;
-    float m_effectiveBlendOutDuration;
-};
 
 void hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(const hkbGeneratorTransitionEffect& layout, float* outFirst, float* outSecond)
 {

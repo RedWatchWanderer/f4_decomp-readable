@@ -944,11 +944,6 @@ void hkMapBase_clear_hknpPairCollisionFilter(Object* array)
 
 // @f4 0x1418ec360
 namespace ns_hkMapBase_clearAndDeallocate_hknpPairCollisionFilter {
-struct hkMemoryAllocator {
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree(void* data, uint32_t size);
-};
 
 struct Buffer {
     void* data;

@@ -11,20 +11,12 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/BSPathingRequest.h"
 #include "shared/IBSTCreator.h"
+#include "BSPathingLocation.h"
 
 // @f4 0x1407965d0
 namespace ns_PathingRequestHide_ctor {
 extern const void* const PathingRequestHide_vftable[];
 
-struct BSPathingLocation
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pNavMesh;
-    uint64_t pNavMeshes;
-    uint64_t spCell;
-    uint64_t unk28;
-};
 
 struct PathingRequestHide
 {
@@ -150,10 +142,6 @@ namespace ns_PathingRequestHide_CopyTo {
 struct PathingRequestHide;
 struct Arg1;
 
-struct BSPathingLocation
-{
-	char data[0x30];
-};
 
 struct PathingRequestHide
 {
@@ -257,10 +245,6 @@ namespace ns_PathingRequestHide_Read {
 struct PathingRequestHide;
 class BSPathingStreamRead;
 
-struct BSPathingLocation
-{
-	char data[0x30];
-};
 
 struct Member170_Object
 {

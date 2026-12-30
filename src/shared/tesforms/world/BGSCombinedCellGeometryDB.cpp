@@ -57,6 +57,7 @@
 #include "types/NiNode.h"
 #include "types/BSGeometry.h"
 #include "types/BSTriShape.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x14035bf00
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1192,7 +1193,6 @@ void BGSCombinedCellGeometryDB_SetThreadAffinityEnabled()
 // @f4 0x14035de10
 namespace ns_BGSCombinedCellGeometryDB_PostBuildTriShape {
 struct Localm28;
-class BSTriShape;
 
 struct Localm28
 {
@@ -1204,64 +1204,6 @@ struct Localm28
 	char pad1c[0x4];
 };
 
-class BSTriShape
-{
-
-public:
-	virtual void V0();
-	virtual void DeleteThis();
-	virtual void GetRTTI();
-	virtual void V3();
-	virtual void V4();
-	virtual void IsSwitchNode();
-	virtual void IsFadeNode();
-	virtual void IsMultiBoundNode();
-	virtual void IsGeometry();
-	virtual void IsTriStrips();
-	virtual void IsTriShape();
-	virtual void IsDynamicTriShape();
-	virtual void IsSegmentedTriShape();
-	virtual void IsSubIndexTriShape();
-	virtual void IsNiGeometry();
-	virtual void IsNiTriBasedGeom();
-	virtual void IsNiTriShape();
-	virtual void IsParticlesGeom();
-	virtual void IsParticleSystem();
-	virtual void IsLinesGeom();
-	virtual void IsLight();
-	virtual void IsBhkNiCollisionObject();
-	virtual void IsBhkBlendCollisionObject();
-	virtual void IsBhkRigidBody();
-	virtual void IsBhkLimitedHingeConstraint();
-	virtual void IsbhkNPCollisionObject();
-	virtual void CreateClone();
-	virtual void LoadBinary();
-	virtual void LinkObject();
-	virtual void RegisterStreamables();
-	virtual void SaveBinary();
-	virtual void IsEqual();
-	virtual void ProcessClone();
-	virtual void PostLinkObject();
-	virtual void StreamCanSkip();
-	virtual void GetStreamableRTTI();
-	virtual void GetBlockAllocationSize();
-	virtual void GetGroup();
-	virtual void SetGroup();
-	virtual void IsNiControllerManager();
-	virtual void UpdateControllers();
-	virtual void PerformOp();
-	virtual void AttachProperty();
-	virtual void SetMaterialNeedsUpdate();
-	virtual void SetDefaultMaterialNeedsUpdateFlag();
-	virtual void SetAppCulled();
-	virtual void GetObjectByName();
-	virtual void SetSelectiveUpdateFlags();
-	virtual void UpdateDownwardPass();
-	virtual void UpdateSelectedDownwardPass();
-	virtual void UpdateRigidDownwardPass();
-	virtual void UpdateWorldBound();
-	virtual void UpdateWorldData(unsigned int);
-};
 
 extern char BSPackedCombinedGeomDataExtra_TagS[];
 void NiAVObject_Update(unsigned __int64, void*);
@@ -3382,23 +3324,6 @@ inline MemoryManager& GetMemoryManager_140360d70()
 	return MemoryManager_Instance_cbuffer;
 }
 
-// A reference-counted object (count at +8) that deletes itself through its second virtual.
-class NiNode
-{
-public:
-	virtual ~NiNode();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 // A counted pointer that releases its object when destroyed.
 struct RefPointer_140360d70
@@ -3482,23 +3407,6 @@ inline MemoryManager& GetMemoryManager_140360e40()
 	return MemoryManager_Instance_cbuffer;
 }
 
-// A reference-counted object (count at +8) that deletes itself through its second virtual.
-class BSFadeNode
-{
-public:
-	virtual ~BSFadeNode();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 // A counted pointer that releases its object when destroyed.
 struct RefPointer_140360e40

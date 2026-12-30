@@ -19,6 +19,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiRTTI.h"
 #include "types/NiTimeController.h"
+#include "NiExtraData.h"
 
 // @f4 0x141b974b0
 namespace ns_NiObjectNET_LoadBinary {
@@ -64,7 +65,6 @@ struct NiTimeController
     volatile long refCount;
 };
 
-struct NiExtraDataContainer { char pad[0x20]; };
 
 struct Stream_141b97500;
 struct NiObjectNET
@@ -491,19 +491,7 @@ const struct NiRTTI
     const NiRTTI* m_pkBaseRTTI;
 };
 
-// src: F4SE
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
-// src: PDB 1.10.155
-class NiExtraData : public NiObject
-{
-public:
-    BSFixedString m_kName;
-};
 
 // src: PDB 1.10.155
 template <unsigned int SIZE>
@@ -524,7 +512,6 @@ public:
 };
 
 // src: PDB 1.10.155
-class NiTimeController;
 class NiObjectNET : public NiObject
 {
 public:
@@ -1002,10 +989,6 @@ extern "C" void NiObjectNET_MoveExtraDataFrom(NiObjectNET* self, NiObjectNET& ot
 
 // @f4 0x141b97f10
 namespace ns_NiObjectNET_ctor {
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct NiObjectNET
 {

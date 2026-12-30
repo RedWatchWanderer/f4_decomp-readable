@@ -15,6 +15,7 @@
 #include "types/CombatPathingRequest.h"
 #include "types/BSNavmeshTriHandle.h"
 #include "types/BSNavmeshEdgeHandle.h"
+#include "types/BSNavmeshTriLocation.h"
 
 // @f4 0x1411ef6b0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -81,9 +82,6 @@ template <class T> struct PathArray : public BSTArray<T, BSTArrayHeapAllocator> 
     }
 };
 
-struct BSNavmeshTriLocation : BSNavmeshTriHandle {
-    NiPoint3 Location;
-};
 
 template <class T, class U> struct BSTTuple {
     T First;

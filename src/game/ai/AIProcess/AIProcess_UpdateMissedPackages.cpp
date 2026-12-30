@@ -24,6 +24,7 @@
 #include "types/MiddleHighProcessData.h"
 #include "types/MiddleLowProcessData.h"
 #include "types/ObjectstoAcquire.h"
+#include "shared/BGSPackageDataList.h"
 
 // src: PC_PDB_2019 0x140e282a0 (function name, parameters and locals)
 // The package layout below is inferred from its use during the update; the visitor layout is the PDB's.
@@ -261,7 +262,6 @@ public:
     virtual TESObjectCELL* GetCell() const;
     virtual TESWorldSpace* GetWorldSpace() const;
 };
-class BGSPackageDataList { public: TESPackageData* pData; };
 class ActorPackageData
 {
 public:

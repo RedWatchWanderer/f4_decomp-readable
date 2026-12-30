@@ -28,6 +28,8 @@
 #include "types/BSGFxShaderFXTarget.h"
 #include "types/BSFixedStringCS.h"
 #include "types/ButtonHintBar.h"
+#include "types/ApplyColorUpdateEvent.h"
+#include "types/QuickContainerStateEvent.h"
 
 // @f4 0x140a89ff0
 namespace ns_HUDQuickContainer_lambda_3917b636_operator_call {
@@ -186,7 +188,6 @@ public:
 };
 
 
-struct ApplyColorUpdateEvent {};
 class QuickContainerStateEvent {};
 class ControlsRemappedEvent {};
 
@@ -448,15 +449,7 @@ void HUDQuickContainer::PopulateItemList(const QuickContainerStateData& arState)
 
 // @f4 0x140a8ac10
 namespace ns_HUDQuickContainer_RefreshRolloverIconsFromMappings {
-struct BSFixedString
-{
-    const char* pData;
-};
 
-struct BSFixedStringCS
-{
-    uint64_t pData;
-};
 
 struct HUDQuickContainer
 {
@@ -2508,10 +2501,6 @@ struct MovieCallbackList
     uint32_t nextIndex;
 };
 
-struct BSFixedStringCS
-{
-    uintptr_t data;
-};
 
 struct ButtonHintData
 {
@@ -3491,7 +3480,6 @@ public:
     bool bHasValue;
 };
 
-struct QuickContainerStateEvent;
 
 
 template <class Event>

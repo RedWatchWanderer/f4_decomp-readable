@@ -10,6 +10,8 @@
 #include "shared/NiQuaternion.h"
 #include "types/NiBSplineData.h"
 #include "types/NiBSplineBasisData.h"
+#include "NiPointer.h"
+#include "types/NiQuatTransform.h"
 
 // @f4 0x141c37cb0
 namespace ns_NiBSplineCompTransformInterpolator_CreateClone {
@@ -131,14 +133,12 @@ public:
     static void* operator new(size_t size){return MemoryManager::GetInstance().Allocate(size,0,false);}
 };
 class NiInterpolator:public NiObject {public:float m_fLastTime;};
-template<class T> class NiPointer {T* ptr;};
 class NiBSplineInterpolator:public NiInterpolator {
 public:
     float m_fStartTime,m_fEndTime;
     NiPointer<NiBSplineData> m_spData;
     NiPointer<NiBSplineBasisData> m_spBasisData;
 };
-struct NiQuatTransform {NiPoint3 m_kTranslate;NiQuaternion m_kRotate;float m_fScale;};
 class NiBSplineTransformInterpolator:public NiBSplineInterpolator {
 public:
     NiQuatTransform m_kTransformValue;

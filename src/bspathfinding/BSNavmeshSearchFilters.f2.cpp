@@ -10,6 +10,7 @@
 #include "shared/NavmeshSearchLedgeFilter.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
+#include "shared/NavmeshSearchEdgeLengthFilter.h"
 
 // @f4 0x142519dd0
 namespace ns_BSNavmeshSearchFilters_ctor {
@@ -242,7 +243,6 @@ BSNavmeshSearchFilters::BSNavmeshSearchFilters(
 
 // @f4 0x14251a470
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-namespace ns_NavmeshSearchEdgeLengthFilter_CanCrossEdge {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 struct BSNavmesh {
@@ -265,11 +265,6 @@ struct NavmeshSearchTraversalData {
 };
 
 
-class NavmeshSearchEdgeLengthFilter {
-public:
-    bool CanCrossEdge(const NavmeshSearchTraversalData& arTraversalData, float& arfInOutCost);
-    float fMaxEdgeLength;
-};
 
 // src: PC_PDB_2019 0x14251a470
 bool NavmeshSearchEdgeLengthFilter::CanCrossEdge(const NavmeshSearchTraversalData& arTraversalData, float& arfInOutCost)
@@ -289,5 +284,4 @@ bool NavmeshSearchEdgeLengthFilter::CanCrossEdge(const NavmeshSearchTraversalDat
     arfInOutCost = (t + 1.0f) * 0.5f * arfInOutCost;
     return true;
 }
-}   // namespace ns_NavmeshSearchEdgeLengthFilter_CanCrossEdge
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

@@ -7,13 +7,8 @@
 #include "types/ISmoothingRayValidator.h"
 #include "types/IPathingNodeGenerator.h"
 #include "types/GenerateNodeForArcParameters.h"
+#include "types/ScrapHeap.h"
 
-// src: PC_PDB_2019 (ScrapHeap::Deallocate)
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMemory);
-};
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T, class Allocator>

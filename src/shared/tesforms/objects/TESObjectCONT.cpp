@@ -34,6 +34,7 @@
 #include "types/BGSForcedLocRefType.h"
 #include "types/BGSPropertySheet.h"
 #include "types/BGSNativeTerminalForm.h"
+#include "types/ContainerItemExtra.h"
 
 // @f4 0x140338c10
 namespace ns_TESObjectCONT_lambda_3917b636_operator_call {
@@ -266,7 +267,6 @@ struct CONTAINER_OBJECT_FILE
     uint64_t value;
 };
 
-class ContainerItemExtra;
 struct ContainerObject
 {
     uint64_t unk00;

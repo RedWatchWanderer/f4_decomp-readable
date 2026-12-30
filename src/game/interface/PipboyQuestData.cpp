@@ -32,6 +32,7 @@
 #include "BSTArray_inst.h"
 #include "types/PipboyThrottleManager.h"
 #include "types/BGSInstancedQuestObjective.h"
+#include "types/BGSQuestObjective.h"
 
 // @f4 0x140c35000
 namespace ns_PipboyQuestData_lambda_3917b636_operator_call {
@@ -2660,11 +2661,6 @@ namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Insert {
 // BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Insert: inserts a 16-byte element at a given index of an engine array.
 // src: RTTI (?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@)
 
-class BGSQuestObjective;
-struct BGSInstancedQuestObjective {
-    BGSQuestObjective* pObjective;
-    void* second;
-};
 
 class ElementArray {
 public:

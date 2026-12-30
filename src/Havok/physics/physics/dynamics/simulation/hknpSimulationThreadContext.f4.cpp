@@ -111,7 +111,6 @@ struct hknpWriteScope {
     hknpThreadSafetyCheck* m_c;
 };
 
-class hknpShapeTagCodec;
 struct hknpWorld {
     hknpModifierManager* accessModifierManager()
     {
@@ -166,10 +165,7 @@ struct hknpWorld {
 
 class hknpCommandGrid;
 
-class hknpMaterial;
 class hknpDeactivationThreadData;
-class hknpBodyQuality;
-class hknpMotionProperties;
 class hknpSimulationThreadContext {
 public:
     void init(hknpWorld* world, hknpCommandGrid* commandGrid, hkBlockStreamAllocator* tempAllocator, int threadIdx,

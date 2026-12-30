@@ -36,6 +36,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BGSEquipIndex.h"
 #include "types/ExtraDataList.h"
+#include "types/ShowRolloverParameters.h"
 
 // @f4 0x140ab6060
 namespace ns_HUDRolloverModel_lambda_3917b636_operator_call {
@@ -6183,7 +6184,6 @@ extern "C" bool HUDRolloverModel_lambda_2d8a3232_operator_call(const Holder* sel
 // @f4 0x140abcb50
 namespace ns_HUDRolloverModel_lambda_ea7887a4_operator_call {
 struct Sub { char pad[8]; };
-struct TESObjectREFR { char pad[8]; };
 
 bool HUDRolloverModel_lambda_2d8a3232_operator_call(void* sub);
 bool HUDRolloverModel_lambda_6153a362_operator_call(void* sub);
@@ -10816,12 +10816,6 @@ TargetObject* HUDRolloverStateEvent_ctor(TargetObject* self) {
 
 // @f4 0x140ac37a0
 namespace ns_ShowRolloverParameters_ctor_HUDRolloverModel {
-// src: reasoned name. A record of three parts.
-struct ShowRolloverParameters {
-    void* RolloverNoun;  // 0
-    void* ActivateButtonText;  // 8
-    void* ActivateButtonTextSecondary;  // 10
-};
 
 void BSFixedString_ctor(void* part);  // constructs one part
 

@@ -51,25 +51,15 @@
 #include "types/BGSImpactDataSet.h"
 #include "types/BGSMaterialType.h"
 #include "types/BGSInstanceNamingRules.h"
+#include "types/TESPackage.h"
+#include "types/TESRace.h"
+#include "types/TeleportPath.h"
+#include "types/BGSTransform.h"
+#include "types/DestructibleObjectData.h"
 
 // @f4 0x14065ef90
 namespace ns_CombatFormulas_GetDamageSkillMultiplier {
-struct ActorValueOwner;
 
-struct ActorValueOwner
-{
-    virtual void unk0();
-    virtual void GetActorValue();
-    virtual void GetPermanentActorValue();
-    virtual void GetBaseActorValue();
-    virtual void SetBaseActorValue();
-    virtual void ModBaseActorValue();
-    virtual void ModActorValue();
-    virtual void GetModifier();
-    virtual void RestoreActorValue();
-    virtual void SetActorValue();
-    virtual unsigned char GetIsPlayerOwner();
-};
 
 extern float fDamageSkillMin_uValue_str;
 extern float fDamageSkillMax_uValue_str;
@@ -590,22 +580,7 @@ done:
 
 // @f4 0x14065fef0
 namespace ns_CombatFormulas_CalcArmorSkillFactor {
-struct ActorValueOwner;
 
-struct ActorValueOwner
-{
-    virtual void unk0();
-    virtual void GetActorValue();
-    virtual void GetPermanentActorValue();
-    virtual void GetBaseActorValue();
-    virtual void SetBaseActorValue();
-    virtual void ModBaseActorValue();
-    virtual void ModActorValue();
-    virtual void GetModifier();
-    virtual void RestoreActorValue();
-    virtual void SetActorValue();
-    virtual unsigned char GetIsPlayerOwner();
-};
 
 extern float fArmorRatingMax_uValue_str;
 extern float fArmorRatingBase_uValue_str;
@@ -1525,8 +1500,6 @@ public:
 };
 
 class MovementControllerNPC;
-class TESPackage;
-class TESRace;
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {
 public:
     void* pUnknown138;
@@ -1673,8 +1646,6 @@ struct UnknownBlock100 {
     void* pUnknownF8;
 };
 
-class TeleportPath;
-class TESObjectWEAP;
 class PlayerCharacter : public Actor {
 public:
     UnknownBlock100 Unknown490[9];
@@ -2214,9 +2185,7 @@ public:
 };
 
 class TESFileArray;
-class BGSTransform;
 class EnchantmentItem;
-class DestructibleObjectData;
 class TESObjectWEAP {
 public:
     class InstanceData {
@@ -3221,7 +3190,6 @@ namespace ns_BGSBodyPartData_ForEachPart_lambda_8b8b7bb9 {
 // Forward declarations
 struct BGSBodyPart; // src: PDB 1.10.155
 struct ActorValueInfo; // src: PDB 1.10.155
-struct Actor; // src: PDB 1.10.155
 
 struct BGSBodyPartData // src: PDB 1.10.155
 {
@@ -4871,7 +4839,6 @@ void* ActorValue_QRIGHT_ATTACK_CONDITION()
 }   // namespace ns_ActorValue_QRIGHT_ATTACK_CONDITION
 
 // @f4 0x1406638b0
-namespace ns_CombatState_QTargetLost {
 struct CombatState
 {
     unsigned char unknown[0x21];
@@ -4883,7 +4850,6 @@ unsigned char CombatState::QTargetLost() const
 {
     return bTargetLost;
 }
-}   // namespace ns_CombatState_QTargetLost
 
 // @f4 0x1406638d0
 namespace ns_ActorValue_QUNARMED_DAMAGE {

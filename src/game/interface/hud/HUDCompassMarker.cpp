@@ -17,6 +17,9 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "shared/BSGFxDisplayObject.h"
+#include "types/HUDCompassMarkerBase.h"
+#include "types/BSFixedStringCS.h"
+#include "types/HUDCompassMarker.h"
 
 // @f4 0x140a211c0
 namespace ns_HUDCompassMarker_lambda_3917b636_operator_call {
@@ -59,13 +62,6 @@ bool HUDCompassMarker_lambda_4b841932_operator_call(void* context, ManagedObject
 }   // namespace ns_HUDCompassMarker_lambda_4b841932_operator_call
 
 // @f4 0x140a21450
-namespace ns_HUDCompassMarkerBase_SetCompassMarkerColor {
-// src: reasoned name. An object with a byte at +0xb0.
-struct HUDCompassMarkerBase {
-    char unk00[0xb0];
-    uint8_t bShowHUDWarningColor;  // b0
-    void SetCompassMarkerColor();
-};
 
 void BSGFxShaderFXTarget_SetToHUDColor(HUDCompassMarkerBase* object, uint8_t value);  // takes the object and the byte
 
@@ -74,7 +70,6 @@ void HUDCompassMarkerBase::SetCompassMarkerColor()
 {
     BSGFxShaderFXTarget_SetToHUDColor(this, bShowHUDWarningColor);
 }
-}   // namespace ns_HUDCompassMarkerBase_SetCompassMarkerColor
 
 // @f4 0x140a21470
 namespace ns_HUDCompassMarkerBase_ctor {
@@ -470,15 +465,7 @@ void HUDCompassDirectionMarker::HUDCompassDirectionMarker_dtor()
 
 // @f4 0x140a221d0
 namespace ns_HUDCompassMarker_dtor {
-struct BSGFxDisplayObject
-{
-    virtual ~BSGFxDisplayObject();
-};
 
-struct BSFixedStringCS
-{
-    const wchar_t* pData;
-};
 
 struct HUDCompassMarker
 {
@@ -561,11 +548,6 @@ struct HUDCompassMarkerSecondaryBase {
     virtual ~HUDCompassMarkerSecondaryBase();
 };
 
-class HUDCompassMarker : public HUDCompassMarkerPrimaryBase, public HUDCompassMarkerSecondaryBase {
-public:
-    // src: RTTI 0x140a22344
-    virtual ~HUDCompassMarker();
-};
 
 
 template <class T>

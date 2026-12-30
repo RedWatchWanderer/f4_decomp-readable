@@ -874,10 +874,6 @@ void BSCloneReserver::BSCloneReserver_dtor()
 
 // @f4 0x1401cac60
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject {
-struct NiAVObject {
-    void* field_00;
-    unsigned int m_uiRefCount;
-};
 
 struct RefPointer {
     RefPointer(NiAVObject* source) : object(source)

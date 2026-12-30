@@ -153,19 +153,6 @@ struct hkContainerHeapAllocator
 };
 
 
-template <class T>
-class hkRefPtr
-{
-public:
-    ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 
 namespace hkArrayUtil

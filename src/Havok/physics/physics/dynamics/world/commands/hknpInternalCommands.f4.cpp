@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hkSecondaryCommandDispatcher.h"
 
 // @f4 0x141772a50
 // hknpInternalCommandProcessor::exec: carries out the physics commands that target one body
@@ -202,17 +203,6 @@ public:
     hkUint16 m_secondaryType;
 };
 
-class hkSecondaryCommandDispatcher
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void exec(const hkCommand& command) = 0;
-
-    hkUint64 m_referenceData;
-};
 
 class hknpWorld
 {

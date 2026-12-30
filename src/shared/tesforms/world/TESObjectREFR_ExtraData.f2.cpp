@@ -6,6 +6,7 @@
 #include "shared/ReadWriteLock.h"
 #include "shared/TESEnchantableForm.h"
 #include "shared/Form.h"
+#include "types/BaseExtraList.h"
 
 // @f4 0x14047e410
 namespace ns_TESObjectREFR_GetCurrentCharge {
@@ -47,9 +48,6 @@ struct BSExtraData {
     float fCharge;
 };
 
-struct BaseExtraList {
-    uint8_t pad0[0x18];
-};
 
 struct ExtraDataList;
 

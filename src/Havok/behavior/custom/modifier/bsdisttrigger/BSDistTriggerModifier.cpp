@@ -6,6 +6,7 @@
 #include "havok_base.h"
 #include <atomic>
 #include <type_traits>
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141f664a0
 namespace ns_BSDistTriggerModifier_ctor {
@@ -46,7 +47,6 @@ struct hkVector4f
 };
 
 // src: Havok (hkbEventProperty)
-class hkbEventPayload;
 struct hkbEventProperty
 {
     hkbEventProperty() : m_id(-1), m_payload(0) {}

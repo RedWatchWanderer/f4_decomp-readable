@@ -497,7 +497,6 @@ public:
     static bool MountOrDismountHorse(BGSProcessContext &arContext, bool abMount);
 };
 
-class IPackageDataAIWorldLocationHandle;
 class BGSProcedureTravelExecState {
 protected:
     virtual void vf0();

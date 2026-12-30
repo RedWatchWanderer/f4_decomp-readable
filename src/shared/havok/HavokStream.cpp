@@ -29,6 +29,7 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpShapeQueryInfo.h"
 #include "hknpSolverInfo.h"
+#include "types/RagdollFurnitureModifier.h"
 
 // @f4 0x140633160
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1928,11 +1929,6 @@ void BSTSingletonSDM_KillSDM_RagdollFurnitureModifier()
 
 // @f4 0x140635130
 namespace ns_BSTSingletonSDMBase_KillSDM_RagdollFurnitureModifier {
-// RagdollFurnitureModifier: the singleton object (destroyed through its virtual destructor).
-class RagdollFurnitureModifier {
-public:
-    virtual ~RagdollFurnitureModifier();
-};
 
 extern RagdollFurnitureModifier* BSTSingletonSDMBase_pinstanceS_RagdollFurnitureModifier_global;  // the singleton, constructed in a static buffer
 

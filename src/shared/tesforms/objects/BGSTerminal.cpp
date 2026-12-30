@@ -206,10 +206,6 @@ struct BGSLocalizedString
 	char data[0x10];
 };
 
-struct TESCondition
-{
-	char data[0x8];
-};
 
 struct MenuItem
 {
@@ -1943,10 +1939,6 @@ struct BGSLocalizedString
 	char data[0x10];
 };
 
-struct TESCondition
-{
-	char data[0x8];
-};
 
 struct MenuItem
 {

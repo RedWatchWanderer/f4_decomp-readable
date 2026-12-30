@@ -418,12 +418,6 @@ public:
     uint8_t pad08[0x10 - 0x08];
 };
 
-// DATA of a class.  src: modding community (TESClass::Data)
-struct CLASS_DATA
-{
-    uint32_t iServiceFlags;           // 00
-    float fBleedoutDefault;    // 04
-};
 
 // The 0x24-byte DATA of older plugins.  src: reasoned name
 struct TESClassOldData

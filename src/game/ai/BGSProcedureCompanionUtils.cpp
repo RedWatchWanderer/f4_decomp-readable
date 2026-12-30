@@ -14,6 +14,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "types/CompanionWarpUtil.h"
 
 // @f4 0x140837480
 namespace ns_BGSProcedureCompanionUtils_lambda_3917b636_operator_call {
@@ -298,13 +299,6 @@ extern "C" bool TESWorldSpace_PlayerFollowersCantWarpHere(void* self);
 extern "C" bool TESObjectCELL_PlayerFollowersCantWarpHere(void* self);
 extern "C" void* TESObjectREFR_pPlayerRefr;
 
-struct CompanionWarpUtil {
-    uint8_t unk00[4];
-    uint16_t FailCount;
-    uint8_t unk06[2];
-    uint16_t FramesToSkip;
-    uint16_t FramesToWaitAfterWarp;
-};
 
 extern "C" bool CompanionWarpUtil_CheckTargetCellForFollowerWarping(CompanionWarpUtil* self, void* aWarpToSubject, void* aWarpToTarget)
 {

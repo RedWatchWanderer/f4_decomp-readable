@@ -13,6 +13,7 @@
 #include "types/hkBlockStreamAllocator.h"
 #include "types/hkThreadLocalBlockStreamAllocator.h"
 #include "types/hknpContactSolverTemp.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x1417ab040
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -35,7 +36,6 @@ struct hknpCollisionFlags : public hkFlags<void, int>
     inline hknpCollisionFlags() {}
     inline explicit hknpCollisionFlags(int v) : hkFlags<void, int>(v) {}
 };
-struct hknpBodyIdBaseDiscriminant {};
 struct hknpMotionIdBaseDiscriminant {};
 struct hknpMotionPropertiesIdDiscriminant {};
 struct hknpSolverIdDiscriminant {};

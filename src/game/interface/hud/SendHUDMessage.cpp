@@ -16,6 +16,9 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/Part.h"
 #include "types/BSFixedStringCS.h"
+#include "types/BGSBaseAlias.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/HUDPerkVaultBoyData.h"
 
 // @f4 0x140ae1ff0
 namespace ns_SendHUDMessage_PushHudMode {
@@ -1025,17 +1028,6 @@ uint32_t SlotSixVisitor::SendHUDMessage_lambda_1ebe2d6e_operator_call(SlotSixObj
 
 // @f4 0x140ae2d70
 namespace ns_SendHUDMessage_lambda_1ebe2d6e_helper_func_cdecl {
-// src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
-class BGSBaseAlias {
-public:
-    virtual void Unk00();
-    virtual void Load();
-    virtual void InitItem();
-    virtual void QType();
-    virtual void QExternalQuest();
-    virtual void ClearExternalQuest();
-    virtual void UpdateFromExternalAlias();  // slot 6
-};
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
@@ -1478,14 +1470,6 @@ HUDDataBase::HUDDataBase(int32_t type)
 // @f4 0x140ae3ae0
 namespace ns_HUDPerkVaultBoyData_ctor_SendHUDMessage {
 // HUDPerkVaultBoyData::HUDPerkVaultBoyData — src: PC_PDB_2019 0x140ae3ae0
-class BGSSoundDescriptorForm;
-struct HUDPerkVaultBoyData {
-    void* SwfName;
-    BGSSoundDescriptorForm* pSoundForm;
-    bool VATSCritAppliedAnim;
-    bool VATSCritFilledAnim;
-    bool DialogueSpeechChallengeAnim;
-};
 void BSFixedString_ctor(HUDPerkVaultBoyData* object);
 HUDPerkVaultBoyData* HUDPerkVaultBoyData_ctor_SendHUDMessage(HUDPerkVaultBoyData* object) {
     BSFixedString_ctor(object);

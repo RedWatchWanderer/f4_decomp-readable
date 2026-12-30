@@ -6,6 +6,7 @@
 #include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "types/BSGeometryConstructor.h"
 
 // @f4 0x14251ff30
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -19,14 +20,6 @@ public:
   NiColorA() {}
   NiColorA(float ar, float ag, float ab, float aa)
       : r(ar), g(ag), b(ab), a(aa) {}
-};
-class BSGeometryConstructor {
-public:
-  void AddTriangle(const NiPoint3 *apVerts, const NiColorA &arColor);
-  void AddCircle(float afRadius, const NiPoint3 &arCenter,
-                 const NiColorA &arColor, const NiMatrix3 &arOrientation);
-  void AddCylinder(float afRadius, float afHeight, const NiPoint3 &arCenter,
-                   const NiColorA &arColor, const NiMatrix3 &arOrientation);
 };
 struct NavTriangle {
   unsigned short vertex[3];

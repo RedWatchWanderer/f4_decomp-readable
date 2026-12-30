@@ -26,11 +26,14 @@
 #include "types/BSFadeNode.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSMeshCombiner.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "shared/Handler.h"
+#include "types/MeshOffsetsEntry.h"
 
 // @f4 0x14283b5a0
 namespace ns_BSMeshCombiner_AddLODTriShape {
-class BSLeafAnimNode;
-class BSMeshCombiner;
 struct BSMeshLODTriShape {
     uint8_t unk00[0x170];
     uint32_t counts[3];
@@ -213,8 +216,6 @@ public:
     virtual BSTriShape* IsTriShape();
 };
 
-class NiTimeController;
-class NiExtraDataContainer;
 class BSTriShape : public NiAVObject
 {
 public:
@@ -303,13 +304,6 @@ BSVisit::BSVisitControl lambda_54fc6ccbc9d5f7f52cf768c3a8d4082c::operator()(NiAV
 
 // @f4 0x14283e890
 namespace ns_BSMeshCombiner_lambda_3b1d1956_operator_call {
-struct Handler;
-struct BSMeshLODTriShape {
-    char pad[0x158];
-    uint8_t ucType;
-    char pad2[7];
-    uint32_t TriangleCount;
-};
 
 struct Source {
     virtual void Vfunc0();
@@ -2379,10 +2373,6 @@ namespace ns_BSTBTreePolicy_MoveToNode_MeshOffsetsEntry {
 // parts (from +0x48) of the given count, starting at the given positions on each side. The set and its parts are
 // private stand-ins in own words (four entries per part array, as the offsets give).
 
-struct MeshOffsetsEntry
-{
-    uint8_t unknown000[0x10];
-};
 
 struct NarrowPart
 {
@@ -2858,13 +2848,6 @@ void BSTBTreePolicy_ShiftRight_BSTriShape(uint64_t* items, uint32_t index, uint3
 
 // @f4 0x142841540
 namespace ns_BSTBTreePolicy_ShiftRight_MeshOffsetsEntry {
-// One stored entry of the node: a 64-bit key and a small payload.  src: reasoned name
-struct MeshOffsetsEntry
-{
-    uint64_t pKey;    // 0x00
-    uint32_t m_uValue;  // 0x08
-    uint32_t m_uPad;    // 0x0C
-};
 
 // A four-entry node of the tree: the entries, the child pointers and the live
 // entry count.  src: reasoned name

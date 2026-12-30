@@ -20,12 +20,12 @@
 #include "fields/hkMemoryResourceContainer.h"
 #include "types/hkResourceContainer.h"
 #include "types/hkResourceHandle.h"
+#include "types/hkResourceMap.h"
+#include "types/hkResourceBase.h"
 
 // @f4 0x141ef7940
 namespace ns_hkResourceContainer_findAllResourceRecursively {
 class hkStringBuf;
-class hkResourceMap;
-class hkResourceHandle;
 
 // Havok 2014.1 hkResourceHandle.h
 class hkResourceBase : public hkReferencedObject
@@ -78,8 +78,6 @@ void hkResourceContainer::findAllResourceRecursively(hkArray<hkResourceHandle*>&
 // @f4 0x141ef7a10
 namespace ns_hkResourceContainer_findAllContainersRecursively {
 class hkStringBuf;
-class hkResourceMap;
-class hkResourceHandle;
 
 // Havok 2014.1 hkResourceHandle.h
 class hkResourceBase : public hkReferencedObject
@@ -450,38 +448,13 @@ uint64_t hkMemoryResourceContainer_getName(UnkObject* obj)
 
 // @f4 0x141ef88c0
 namespace ns_hkMemoryResourceContainer_destroyResource {
-class hkResourceHandle;
 
-// Havok 2014.1 hkResourceHandle.h, only what this function uses
-class hkResourceBase : public hkReferencedObject
-{
-	public:
 
-		enum Type
-		{
-			TYPE_RESOURCE,
-			TYPE_CONTAINER
-		};
-
-		virtual Type getType() const = 0;
-		virtual const char* getName(hkStringBuf& buffer) const = 0;
-};
-
-class hkResourceHandle : public hkResourceBase
-{
-};
 
 class hkMemoryResourceHandle : public hkResourceHandle
 {
 };
 
-class hkResourceContainer : public hkResourceBase
-{
-	public:
-
-		virtual hkResourceHandle* createResource(const char* name, void* object, const hkClass* klass) = 0;
-		virtual void destroyResource( hkResourceHandle* handle ) = 0;
-};
 
 class hkMemoryResourceContainer : public hkResourceContainer
 {
@@ -699,9 +672,6 @@ namespace ns_hkStringMap_hkResourceHandle_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x141ef9850
 
 
-class hkResourceHandle
-{
-};
 
 template<class T, class Alloc>
 class hkStringMap : public hkCachedHashMap<hkStringMapOperations, Alloc>
@@ -1828,41 +1798,7 @@ template void hkArrayBase<hkResourceHandle*>::_pushBack(hkMemoryAllocator& alloc
 
 // @f4 0x141efa850
 namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_pushBack {
-// src: PC_PDB_2019 0x141efa850
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
 
-class hkReferencedObject
-{
-public:
-	void* m_vtable;
-
-	union
-	{
-		mutable volatile long m_memSizeAndRefCount;
-		struct
-		{
-			unsigned short m_refCount;
-			unsigned short m_memSize;
-		};
-	};
-
-	void addReference() const
-	{
-		if (m_memSize == 0)
-			return;
-		for (;;)
-		{
-			long old = m_memSizeAndRefCount;
-			long value = (long)((((unsigned int)old + 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
-			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
-				break;
-		}
-	}
-};
 
 class hkMemoryResourceContainer : public hkReferencedObject
 {
@@ -1923,34 +1859,6 @@ public:
 	virtual void Unknown00();
 };
 
-class hkReferencedObject
-{
-public:
-	void* m_vtable;
-
-	union
-	{
-		mutable volatile long m_memSizeAndRefCount;
-		struct
-		{
-			unsigned short m_refCount;
-			unsigned short m_memSize;
-		};
-	};
-
-	void addReference() const
-	{
-		if (m_memSize == 0)
-			return;
-		for (;;)
-		{
-			long old = m_memSizeAndRefCount;
-			long value = (long)((((unsigned int)old + 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
-			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
-				break;
-		}
-	}
-};
 
 class hkMemoryResourceHandle : public hkReferencedObject
 {

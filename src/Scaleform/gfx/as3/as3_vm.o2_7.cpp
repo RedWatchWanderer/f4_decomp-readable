@@ -4027,7 +4027,6 @@ uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_ClassTraits_Traits_SetPtr(uin
 
 // @f4 0x1420d1670
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_ASStringNode_SetPtr {
-struct RefCounted;
 
 struct ASStringNode {
     uint64_t unk00;
@@ -4879,7 +4878,6 @@ void Scaleform_GFx_AS3_Slots_SetSlotInfo(Scaleform::GFx::AS3::Slots* slots, Scal
 
 // @f4 0x1420d2520
 namespace ns_Scaleform_GFx_AS3_SetSlotStringNode {
-struct RefCounted;
 
 struct ASStringNode
 {

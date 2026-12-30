@@ -4,6 +4,8 @@
 #include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
+#include "NiPoint3.h"
+#include "types/BSAudioListener.h"
 
 // @f4 0x141aee3d0
 namespace ns_BSAudio_dtor {
@@ -69,10 +71,6 @@ void BSAudio_Shutdown(UnkObject* self) {
 
 // @f4 0x141aee410
 namespace ns_BSAudio_GetListenerPosition {
-// src: reasoned name
-struct NiPoint3 {
-    char unknown000[1];
-};
 extern NiPoint3 NiPoint3_INFINITY_POINT3;
 
 // The part's member at +0x8.  src: reasoned name
@@ -98,17 +96,8 @@ NiPoint3* BSAudio::BSAudio_GetListenerPosition() const
 
 // @f4 0x141aee430
 namespace ns_BSAudio_GetListenerFront {
-// src: reasoned name
-struct NiPoint3 {
-    char unknown000[1];
-};
 extern NiPoint3 NiPoint3_UNIT_X;
 
-// The part's member at +0x14.  src: reasoned name
-struct BSAudioListener {
-    char unknown000[0x14];
-    NiPoint3 FrontOrientation;
-};
 
 // An object with an optional part at +0x8.  src: reasoned name
 struct BSAudio {

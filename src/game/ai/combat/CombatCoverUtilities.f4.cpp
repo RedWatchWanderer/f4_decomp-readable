@@ -33,6 +33,13 @@
 #include "shared/CombatBlackboardKey.h"
 #include "shared/FindTriangleForLocationFilter.h"
 #include "Actor.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/CombatObjectBase.h"
+#include "TESObjectREFR.h"
+#include "types/BSPathingSolution.h"
 
 // @f4 0x141009a60
 namespace ns_CombatCoverSearchData_dtor {
@@ -466,11 +473,6 @@ struct RefPtr {
     T* ptr;
 };
 
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-    uint64_t unk08;
-};
 
 class CombatCoverSearchResult : public CombatObjectBase {
 public:
@@ -1379,12 +1381,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 
 class TESBoundObject;
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    bool ActivateRef(TESObjectREFR* apActivator, TESBoundObject* apObjectToGet, int aiCount, bool abDefaultProcessingOnly,
-                     bool abFromScript, bool abLooping);
-};
 
 // The reference a handle names, or none.
 inline NiPointer<TESObjectREFR> GetReference(const BSPointerHandle<TESObjectREFR>& ahHandle)
@@ -1855,10 +1851,6 @@ struct SharedRef {
     Shared* object;
 };
 
-// The 0xB0-byte request object, reference counted at 0x00.
-struct BSPathingSolution {
-    uint32_t uiRefCount;                 // 0x00  reference count
-};
 
 BSPathingSolution* BSPathingSolution_ctor(void* memory);         // constructs the request in memory
 void BSPathingSolution_dtor(BSPathingSolution* request);         // destroys the request
@@ -2113,8 +2105,6 @@ public:
     virtual ~CombatObjectBase();
 };
 
-class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 template<class T, class Manager, class Save, class Load>
 class CombatObjectT : public CombatObjectBase {};
 class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {};
@@ -2444,7 +2434,6 @@ void CombatPathT<CombatSharedPathT<CombatCoveredPath>,
 
 // @f4 0x141020000
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
-class BGSLoadGameBuffer;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -2537,7 +2526,6 @@ public:
 };
 extern CombatPathManager *BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-class CombatObjectSaveLoadManager;
 template <class T, class M, class S, class L> class CombatObjectT {
 public:
   static T *Load(L *apLoadGameBuffer) throw();
@@ -2811,7 +2799,6 @@ void CombatPathT<CombatCoveredPath,
 
 // @f4 0x141020350
 namespace ns_CombatPathT_LoadGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
-class BGSLoadGameBuffer;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -2904,7 +2891,6 @@ public:
 };
 extern CombatPathManager *BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-class CombatObjectSaveLoadManager;
 template <class T, class M, class S, class L> class CombatObjectT {
 public:
   static T *Load(L *apLoadGameBuffer) throw();
@@ -3696,8 +3682,6 @@ public:
     FindTriangleForLocationTraversableFilter(unsigned char aucTraversalFlags, float afMinHeight, float afMaxHeight);
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation
 {
 public:

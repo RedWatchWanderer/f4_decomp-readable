@@ -4,6 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "types/BSSteamSystemUtility.h"
 
 // @f4 0x1414813f0
 extern int S1_BSSystemUtility_Steam;
@@ -186,9 +187,6 @@ int CCallback_GetCallbackSizeBytes()
 
 // @f4 0x1414815a0
 namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_BSSystemUtility_Steam {
-// src: RTTI (CCallResult<BSSteamSystemUtility, EncryptedAppTicketResponse_t>); Steamworks SDK layout
-class BSSteamSystemUtility {
-};
 
 typedef void (BSSteamSystemUtility::*CallResultFunc)(void* result, bool ioFailure);
 
@@ -211,9 +209,6 @@ void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_BSSystemU
 
 // @f4 0x1414815c0
 namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_bool {
-// src: RTTI (CCallResult<BSSteamSystemUtility, EncryptedAppTicketResponse_t>); Steamworks SDK layout
-class BSSteamSystemUtility {
-};
 
 typedef void (BSSteamSystemUtility::*CallResultFunc)(void* result, bool ioFailure);
 

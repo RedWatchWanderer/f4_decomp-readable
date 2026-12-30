@@ -23,6 +23,9 @@
 #include "types/BGSAnimationSequencer.h"
 #include "types/BGSBehaviorRootData.h"
 #include "types/BGSDialogueBranch.h"
+#include "types/BGSEquipSlot.h"
+#include "shared/BGSLocalizedString.h"
+#include "types/BGSForcedLocRefType.h"
 
 // src: PC_PDB_2019 0x1405b6fe0 (function name, parameter names and the locals)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout names of the stand-in types; template parameter
@@ -32,7 +35,6 @@
 
 class Actor;
 class ActorValueInfo;
-class BGSEquipSlot;
 class BGSLocation;
 class BGSOutfit;
 class BSAnimationUpdateData;
@@ -276,15 +278,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-// src: PC_PDB_2019 0x1401b2cf0 (the constructor), 0x1401b2e10 (QString); src: PDB 1.10.155 (class, the member)
-class BGSLocalizedString
-{
-public:
-    BGSLocalizedString();
-    const char* QString() const;
-
-    BSFixedStringCS StringData;
-};
 
 // src: PDB 1.10.155 (class template, members, the handle type)
 
@@ -333,12 +326,6 @@ public:
     uint8_t unknown008[0x30];
 };
 
-// src: PDB 1.10.155 (base, the size, 0x10)
-class BGSForcedLocRefType : public BaseFormComponent
-{
-public:
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (base, the size, 0x10)
 class BGSNativeTerminalForm : public BaseFormComponent

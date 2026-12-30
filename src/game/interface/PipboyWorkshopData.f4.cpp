@@ -19,6 +19,8 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BGSKeyword.h"
+#include "types/BSCriticalSection.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x140c48880
 namespace ns_PipboyWorkshopData_DoClearSink {
@@ -309,11 +311,6 @@ struct _RTL_CRITICAL_SECTION {
     unsigned __int64 SpinCount;
 };
 
-// src: PC_PDB_2019 BSCriticalSection
-class BSCriticalSection {
-public:
-    _RTL_CRITICAL_SECTION CriticalSection;
-};
 
 class PipboyThrottleManager;
 class PipboyValue;
@@ -645,9 +642,6 @@ void PipboyWorkshopData_PopulateEntry_ActorValueInfo(PipboyWorkshopData* unused,
 
 // @f4 0x140c49390
 namespace ns_PipboyWorkshopData_PopulateEntry_BSFixedStringCS {
-class BSFixedStringCS {
-    const char* data;
-};
 
 class BGSKeywordForm {
 public:

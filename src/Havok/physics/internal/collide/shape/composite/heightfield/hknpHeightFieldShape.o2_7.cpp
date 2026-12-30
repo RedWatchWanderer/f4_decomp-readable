@@ -8,6 +8,8 @@
 #include "types/hknpBodyIdPair.h"
 #include "types/hknpCollisionQueryDispatcherBase.h"
 #include "types/hkRefCountedProperties.h"
+#include "types/hknpShapeKeyMask.h"
+#include "types/hknpShapeSignals.h"
 
 // @f4 0x1414f2b80
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -115,7 +117,6 @@ enum Enum
 }
 struct hknpShape;
 class hknpWorld;
-struct hknpShapeKeyMask;
 struct hknpQueryFilterData
 {
     hknpMaterialId m_materialId;
@@ -184,7 +185,6 @@ namespace hknpShapeType
 {
 enum Enum : int;
 }
-class hknpShapeSignals;
 struct hkcdGsk
 {
     struct Cache;

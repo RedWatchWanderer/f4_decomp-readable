@@ -5,6 +5,7 @@
 #include "shared/NiColorA.h"
 #include "NiObjectNET.h"
 #include "types/NiInterpolator.h"
+#include "types/NiStream.h"
 
 // @f4 0x141c31b00
 namespace ns_NiBlendColorInterpolator_LoadBinary {
@@ -29,7 +30,6 @@ struct BlendPoint3InterpolatorView {
     bool validValue;               // 54
 };
 
-class NiStream;
 void NiBlendInterpolator_LoadBinary(BlendPoint3InterpolatorView* interpolator, NiStream& stream);  // NiBlendInterpolator::LoadBinary
 
 // src: modding community (NiColorA with its inline equality)

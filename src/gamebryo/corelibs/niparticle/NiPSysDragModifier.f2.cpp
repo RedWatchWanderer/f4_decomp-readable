@@ -10,6 +10,8 @@
 #include "NiTransform.h"
 #include <cmath>
 #include <math.h>
+#include "shared/NiColorA.h"
+#include "types/NiParticleInfo.h"
 
 // @f4 0x141c6f230
 namespace ns_NiPSysDragModifier_IsEqual {
@@ -99,7 +101,6 @@ static __forceinline void InvertTransform(const NiTransform &source, NiTransform
     _mm_store_ps(&dest.m_Translate.x, inv);
 }
 
-class NiColorA;
 
 class NiPSysData;
 class NiPSysModifier {
@@ -110,13 +111,6 @@ class NiPSysModifier {
     unsigned char modifierFlags[8];
 };
 
-struct NiParticleInfo {
-    NiPoint3 m_kVelocity;
-    float m_fAge;
-    float m_fLifeSpan;
-    float m_fLastUpdate;
-    unsigned char particleState[8];
-};
 
 class NiPSysData {
   public:

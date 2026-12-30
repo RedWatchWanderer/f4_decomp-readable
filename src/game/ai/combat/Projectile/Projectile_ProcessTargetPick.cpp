@@ -24,6 +24,7 @@
 #include "types/TaskQueueInterface.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "BSSoundHandle.h"
+#include "types/hknpCollisionQuery.h"
 
 
 class hknpBody
@@ -126,22 +127,6 @@ public:
 
 struct hknpCollisionFilter;
 
-// src: PDB 1.10.155 (members)
-struct hknpCollisionQuery
-{
-    hknpCollisionQuery()
-    {
-        m_filter = 0;
-        m_levelOfDetail = 0;
-    }
-
-    hknpCollisionFilter* m_filter;
-    hknpQueryFilterData m_filterData;
-    unsigned char m_levelOfDetail;
-    uint8_t unk19;
-    uint16_t unk1a;
-    uint32_t unk1c;
-};
 
 // src: PDB 1.10.155 (base, members)
 struct hknpRayCastQuery : public hknpCollisionQuery

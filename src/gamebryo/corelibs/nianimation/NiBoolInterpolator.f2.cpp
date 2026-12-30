@@ -1,19 +1,12 @@
 // Functions of gamebryo/corelibs/nianimation/NiBoolInterpolator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/NiBoolKey.h"
+#include "types/NiBoolData.h"
 
 // @f4 0x141c34200
 extern unsigned char NiInterpolator_INVALID_BOOL;
 int __cdecl NiBoolKey_GenInterp(float fValue, void* uiArg1, unsigned int uiArg2, unsigned int uiArg3,
                                   void* pArg4, unsigned char ucArg5);
-class NiBoolKey;
-struct NiBoolData
-{
-    unsigned char prefix[0x10];
-    unsigned int m_uiNumKeys;
-    NiBoolKey* m_pkKeys;
-    unsigned int m_eType;
-    unsigned char m_ucKeySize;
-};
 struct NiBoolInterpolator
 {
     unsigned char prefix[0x10];

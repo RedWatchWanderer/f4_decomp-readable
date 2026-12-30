@@ -1693,25 +1693,8 @@ template class QueueWithOverflow<NiPointer<BSCloneReserver>, 64>;
 // @f4 0x140d2aca0
 namespace ns_QueueWithOverflow_NiPointer_BSTempEffect_2048_dtor {
 
-class BSTempEffect : public NiRefObject
-{
-};
 
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
 
-    T* m_pObject;
-};
-
-struct BSTObjectArenaHeapAlloc;
 
 template <class T, class ALLOC, unsigned int PAGE_SIZE>
 class BSTObjectArena
@@ -3588,10 +3571,6 @@ public:
 
 } // namespace BSTLocklessQueue
 
-class BSTObjectArenaHeapAlloc {
-public:
-    void Deallocate(void* apMem) const;
-};
 
 template <class T, uint32_t PAGE_SIZE = 256>
 class BSTObjectArena : public BSTObjectArenaHeapAlloc {
@@ -3642,62 +3621,7 @@ public:
     bool Pop(T& arOut);
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    __forceinline NiPointer() : m_pObject(0) {}
-    __forceinline ~NiPointer() {
-        T* p = m_pObject;
-        if (p) {
-            long c = _InterlockedExchangeAdd(&p->m_uiRefCount, -1) - 1;
-            if (c == 0) {
-                p->DeleteThis();
-            }
-        }
-    }
-    __forceinline NiPointer& operator=(T* p) {
-        if (m_pObject != p) {
-            T* old = m_pObject;
-            if (p) {
-                _InterlockedIncrement(&p->m_uiRefCount);
-            }
-            m_pObject = p;
-            if (old) {
-                long c = _InterlockedExchangeAdd(&old->m_uiRefCount, -1) - 1;
-                if (c == 0) {
-                    old->DeleteThis();
-                }
-            }
-        }
-        return *this;
-    }
-    __forceinline NiPointer& operator=(const NiPointer& o) {
-        T* old = m_pObject;
-        T* p = o.m_pObject;
-        if (old != p) {
-            if (p) {
-                _InterlockedIncrement(&p->m_uiRefCount);
-            }
-            m_pObject = p;
-            if (old) {
-                long c = _InterlockedExchangeAdd(&old->m_uiRefCount, -1) - 1;
-                if (c == 0) {
-                    old->DeleteThis();
-                }
-            }
-        }
-        return *this;
-    }
-};
-class BSTempEffect : public NiRefObject {};
 
 typedef QueueWithOverflow<NiPointer<BSTempEffect>, 16> TargetQueue;
 
@@ -5225,10 +5149,6 @@ struct LockGuard {
     }
 };
 
-struct MovieResource {
-    uint64_t pTextureSet;
-    uint64_t b;
-};
 
 struct S140d33a00 {
     F4Skip<0x80> s0;

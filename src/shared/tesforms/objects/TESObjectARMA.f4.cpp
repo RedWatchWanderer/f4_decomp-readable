@@ -26,6 +26,7 @@
 #include "types/BGSListForm.h"
 #include "types/BGSFootstepSet.h"
 #include "types/BGSMaterialSwap.h"
+#include "types/BGSSoundTagComponent.h"
 
 // @f4 0x14032e1d0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -54,7 +55,6 @@ void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 }
 
 class TESFile;
-class BGSSoundTagComponent;
 class TBO_InstanceData;
 class TESBoundObject;
 class TESRace;

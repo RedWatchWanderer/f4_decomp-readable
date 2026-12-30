@@ -5,6 +5,7 @@
 #include "types/NiNode.h"
 #include "types/NiRTTI.h"
 #include "types/NiSwitchNode.h"
+#include "types/NiVisibleArray.h"
 
 // @f4 0x1428844f0
 namespace ns_BSFadeNodeCuller_Process {
@@ -12,7 +13,6 @@ namespace ns_BSFadeNodeCuller_Process {
 // src: PDB 1.10.155 (class, member, method, parameter and flag names, slots, layouts)
 
 class BSFadeNode;
-class NiVisibleArray;
 
 
 // src: PDB 1.10.155 (members, Distance and its parameter)

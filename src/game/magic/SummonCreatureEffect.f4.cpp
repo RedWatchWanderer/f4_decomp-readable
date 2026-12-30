@@ -57,16 +57,14 @@
 #include "types/BGSSaveLoadFormHeader.h"
 #include "types/SimpleAnimationGraphManagerHolder.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "types/MemoryManager.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSPrimitive.h"
+#include "types/INSTANCE_FILTER.h"
+#include "types/SummonPlacementEffect.h"
 
 // @f4 0x140c85af0
 namespace ns_SummonCreatureEffect_DoSummon {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    void operator=(const NiPoint3& p) { x = p.x; y = p.y; z = p.z; }
-};
-class MemoryManager;
 extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -92,7 +90,6 @@ public:
 class TESObjectREFR;
 class Actor;
 class TESWorldSpace;
-class TESObjectCELL;
 class TESForm;
 class TESBoundObject;
 class BGSDynamicPersistenceManager;
@@ -151,8 +148,6 @@ public:
     MagicTarget* target;
     unsigned char runtimeData[0x38];
 };
-class BGSPrimitive;
-class INSTANCE_FILTER;
 struct NEW_REFR_DATA {
     virtual void HandlePre3D(TESObjectREFR*) {}
     NiPoint3 location, direction;
@@ -219,7 +214,6 @@ public:
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
     RefManager;
-class SummonPlacementEffect;
 class SummonCreatureEffect : public ActiveEffect {
 public:
     NiPoint3 AppearLocation, AppearRotation;

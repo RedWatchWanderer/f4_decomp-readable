@@ -35,6 +35,14 @@
 #include "types/TaskQueueInterface.h"
 #include "NiObjectNET.h"
 #include "types/BSPackedTaskQueue.h"
+#include "types/TESEffectShader.h"
+#include "types/BSEffectShaderData.h"
+#include "types/BGSHeadPart.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSPerk.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/BGSInventoryItem.h"
+#include "types/Crime.h"
 
 // @f4 0x140d586f0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -2417,8 +2425,6 @@ struct Counted {
     volatile long refCount;   // +0x08
 };
 
-class TESEffectShader;
-class BSEffectShaderData;
 class ShaderReferenceEffect {
 public:
     virtual void Unk_00();
@@ -3454,7 +3460,6 @@ void TaskQueueInterface::QueueDetachTempEffect(BSTempEffect* a_arg1)
 
 // @f4 0x140d5d960
 namespace ns_TaskQueueInterface_QueueRemovePerk {
-class BGSPerk;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 template <class T> class BSUntypedPointerHandle_ {};
@@ -3748,7 +3753,6 @@ inline MemoryManager& GetHeapManager()
 
 // src: PC_PDB_2019 (DamageImpactData; 0x40 bytes at the start of HitData)
 // src: modding-community layout (location, normal and velocity as 16-byte vectors, then the collision object)
-class bhkNPCollisionObject;
 class __declspec(align(16)) DamageImpactData
 {
 public:
@@ -4315,7 +4319,6 @@ void TaskQueueInterface::QueueSetTimeSlowdown(float a_first, float a_second)
 
 // @f4 0x140d5e930
 namespace ns_TaskQueueInterface_QueueSyncPowerArmorFurnitureVisuals {
-class BGSInventoryItem;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 template <class T> class BSUntypedPointerHandle_ {};
@@ -4454,7 +4457,6 @@ void TaskQueueInterface::QueueAddFollower(const uint32_t& a_first, const uint32_
 
 // @f4 0x140d5ebd0
 namespace ns_TaskQueueInterface_QueueCallForHelp {
-class Crime;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 template <class T> class BSUntypedPointerHandle_ {};
@@ -4664,7 +4666,6 @@ void TaskQueueInterface::QueueRemoveActiveEffect(const uint32_t& a_id, ActiveEff
 
 // @f4 0x140d5f040
 namespace ns_TaskQueueInterface_QueueReplaceHeadPart {
-class BGSHeadPart;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct BSPackedTask {
@@ -4938,7 +4939,6 @@ void TaskQueueInterface::TaskQueueInterface_QueueProjectileCombatHit(HandleObjec
 
 // @f4 0x140d5fac0
 namespace ns_TaskQueueInterface_QueueApplyMaterialSwap {
-class BGSMaterialSwap;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct NiAVObject {

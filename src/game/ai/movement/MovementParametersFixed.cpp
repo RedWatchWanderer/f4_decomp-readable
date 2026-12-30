@@ -107,12 +107,6 @@ IMovementParameters::~IMovementParameters()
 
 // @f4 0x1409c3cc0
 namespace ns_MovementParametersFixed_ctor_BSPointerHandle {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct MovementLimits
 {

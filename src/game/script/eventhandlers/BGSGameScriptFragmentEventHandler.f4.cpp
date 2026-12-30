@@ -17,6 +17,8 @@
 #include "BSTEventSource.h"
 #include "types/ScrapHeap.h"
 #include "types/TESScenePhaseEvent.h"
+#include "types/TESTopicInfoEvent.h"
+#include "types/TESPerkEntryRunEvent.h"
 
 // @f4 0x141307f50
 namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESPerkEntryRunEvent {
@@ -196,7 +198,6 @@ struct TESPackageEvent;
 struct TESSceneActionEvent;
 struct TESQuestStageEvent;
 struct TESSceneEvent;
-struct TESTopicInfoEvent;
 namespace GameScript {
 class HandlePolicy;
 class FragmentSystem {
@@ -407,10 +408,8 @@ public:
 };
 struct TerminalMenuItemRunEvent;
 struct TESPackageEvent;
-struct TESPerkEntryRunEvent;
 struct TESSceneActionEvent;
 struct TESSceneEvent;
-struct TESTopicInfoEvent;
 namespace GameScript {
 class HandlePolicy;
 class FragmentSystem {
@@ -638,10 +637,8 @@ public:
 };
 struct TerminalMenuItemRunEvent;
 struct TESPackageEvent;
-struct TESPerkEntryRunEvent;
 struct TESQuestStageEvent;
 struct TESSceneEvent;
-struct TESTopicInfoEvent;
 namespace GameScript {
 class FragmentSystem {
 public:
@@ -861,10 +858,8 @@ public:
 };
 struct TerminalMenuItemRunEvent;
 struct TESPackageEvent;
-struct TESPerkEntryRunEvent;
 struct TESQuestStageEvent;
 struct TESSceneActionEvent;
-struct TESTopicInfoEvent;
 namespace GameScript {
 class HandlePolicy;
 class FragmentSystem {

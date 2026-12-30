@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 #include "types/hkClassMemberAccessor.h"
+#include "types/hkClass.h"
 
 // @f4 0x141938920
 void hkClassMemberAccessor_connect_hkClassMember(void*);
@@ -15,10 +16,8 @@ void* hkClassMemberAccessor_ctor_hkClassMember(void* apArg1)
 
 // @f4 0x141938940
 namespace ns_hkClassMemberAccessor_ctor_hkVariant {
-class hkClassMemberAccessor;
 struct hkVariant;
 
-class hkClass;
 struct hkVariant
 {
     void* m_object; // +0x0
@@ -544,7 +543,6 @@ void hkClassMemberAccessor::connect(uint8_t* base, void* klass, void* memberName
 namespace ns_hkClassAccessor_ctor_hkClass {
 struct hkClassAccessor;
 
-class hkClass;
 struct hkClassAccessor
 {
     void* m_variant_m_object; // +0x0
@@ -565,7 +563,6 @@ namespace ns_hkClassAccessor_ctor_hkVariant {
 struct hkVariant;
 struct hkClassAccessor;
 
-class hkClass;
 struct hkVariant
 {
     void* m_object; // +0x0

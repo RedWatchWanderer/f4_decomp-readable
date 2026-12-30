@@ -28,6 +28,8 @@
 #include "types/TESObjectCELL.h"
 #include "types/TESFullName.h"
 #include "types/PositionPlayerEvent.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/GridCell.h"
 
 // @f4 0x140ed0030
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_2dc2248e {
@@ -688,7 +690,6 @@ template <class K, class V> struct BSTScatterTableDefaultKVStorage
 template <class K, class V, template <class, class> class S>
 struct BSTScatterTableEntry : S<K,V> { BSTScatterTableEntry* pNext; };
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, template <class, class> class S, class Hash, class Alloc, unsigned N>
 struct BSTScatterTableTraits
 {
@@ -777,16 +778,7 @@ namespace BSContainer
     };
 }
 
-struct TESObjectCELL
-{
-    uint8_t pad0[0x44];
-    uint8_t cCellState;
-};
 
-struct GridCell
-{
-    TESObjectCELL* pCell;
-};
 
 class GridCellArray
 {
@@ -796,7 +788,6 @@ public:
     GridCell* Get(unsigned int aiX, unsigned int aiY) const;
 };
 
-class TESObjectCELL;
 class TES
 {
 public:

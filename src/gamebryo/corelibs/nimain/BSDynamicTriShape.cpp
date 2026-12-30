@@ -14,6 +14,7 @@
 #include "types/BSGeometrySegmentData.h"
 #include "NiPointer.h"
 #include "NiBound.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141bc2e90
 namespace ns_BSDynamicTriShape_CreateClone {
@@ -505,10 +506,6 @@ void BSDynamicTriShape_dtor(BSDynamicTriShape* shape)
 namespace ns_BSDynamicTriShape_LockDynamicData {
 struct BSDynamicTriShape;
 
-struct BSSpinLock
-{
-	char data[0x8];
-};
 
 struct BSDynamicTriShape
 {
@@ -717,8 +714,6 @@ void BSDynamicTriShape_UpdateDynamicPositionsEyeData(BSGeometry* self, const flo
 
 // @f4 0x141bc3820
 namespace ns_BSDynamicTriShape_UpdateDynamicLandPositionsNormalsColors {
-struct NiPoint3 { float x, y, z; };
-struct NiColorA { float r, g, b, a; };
 
 struct BSDynamicTriShape {
     char pad0[0x120];

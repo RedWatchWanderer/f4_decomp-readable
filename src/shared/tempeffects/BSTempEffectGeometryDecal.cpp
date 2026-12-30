@@ -22,6 +22,10 @@
 #include "types/MemoryManager.h"
 #include "types/NiRTTI.h"
 #include "types/BSTempEffectGeometryDecal.h"
+#include "types/SkinnedDecalCSData.h"
+#include "types/BSGeometry.h"
+#include "types/BSTriShape.h"
+#include "types/NiNode.h"
 
 // @f4 0x1407305a0
 namespace ns_BSTempEffectGeometryDecal_lambda_3917b636_operator_call {
@@ -100,10 +104,6 @@ void SkinnedDecalCSData::SkinnedDecalCSData_DeleteBuffers()
 namespace ns_BSTempEffectGeometryDecal_ctor {
 struct BSTempEffectGeometryDecal;
 
-class SkinnedDecalCSData;
-class BSGeometry;
-class BSTriShape;
-class NiNode;
 struct BSTempEffectGeometryDecal
 {
     void* m0; // +0x0
@@ -370,8 +370,6 @@ public:
   unsigned iBufferPosition;
 };
 
-class BSTriShape : public NiAVObject {};
-class NiNode : public NiAVObject {};
 class NiTexture {
 public:
   char textureState[0x42];
@@ -998,17 +996,7 @@ bool BSTempEffectGeometryDecal_lambda_b932c568_helper_func_cdecl(void* const& it
 // @f4 0x1407338c0
 namespace ns_BSLoadGameAVObject_BSTriShape_BSTempEffectGeometryDecal {
 
-class BSGeometry : public NiAVObject
-{
-public:
-    virtual ~BSGeometry();
-};
 
-class BSTriShape : public BSGeometry
-{
-public:
-    virtual ~BSTriShape();
-};
 
 bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(void* source, NiAVObject** object);
 
@@ -1164,7 +1152,6 @@ Holder* BSTEAutoScrapPtr_unsigned_char_ctor(Holder* self, uint32_t size)
 // @f4 0x140733ae0
 namespace ns_BSTEAutoScrapPtr_unsigned_short_ctor {
 class MemoryManager;
-class ScrapHeap;
 uint8_t * BSTEAutoScrapPtr_unsigned_short_ctor(uint8_t *self,uint32_t a1);
 class MemoryManager {
     friend uint8_t * BSTEAutoScrapPtr_unsigned_short_ctor(uint8_t *self,uint32_t a1);
@@ -1172,10 +1159,6 @@ public:
     ScrapHeap * GetThreadScrapHeap();
 protected:
     static void UpdateInitState(char *, unsigned int *);
-};
-class ScrapHeap {
-public:
-    void * Allocate(unsigned __int64, unsigned __int64);
 };
 
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1220,13 +1203,7 @@ Holder* BSTEAutoScrapPtr_unsigned_int_ctor(Holder* self, uint32_t count)
 
 // @f4 0x140733ba0
 namespace ns_BSTEAutoScrapPtr_m128_ctor {
-class ScrapHeap;
 
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

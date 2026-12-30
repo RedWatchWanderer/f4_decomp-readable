@@ -9,6 +9,10 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "types/hkaDefaultAnimationControlMapperData.h"
+#include "types/hkbCustomIdSelector.h"
+#include "types/hkbCondition.h"
+#include "types/hkbClipTriggerArray.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x1418df710
 #pragma push_macro("HK_FORCE_INLINE")
@@ -251,9 +255,7 @@ public:
 class hkbNodeInfo;
 class hkbGeneratorSyncInfo;
 class hkbEventPayload;
-class hkbCustomIdSelector;
 class hkbTransitionEffect;
-class hkbCondition;
 class hkbStateListener;
 class hkbStateMachineEventPropertyArray;
 enum hkbNodeType {};
@@ -289,7 +291,6 @@ public:
     char m_pad[4]; // the Havok header's own member
 };
 
-class hkbClipTriggerArray;
 class hkaDefaultAnimationControlListener;
 class hkaDefaultAnimationControlMapperData;
 class hkaAnimationBinding;
@@ -303,14 +304,6 @@ namespace hkMath
     __forceinline int hkFloatToInt(const float& r) { return _mm_cvtt_ss2si(_mm_load_ss(&r)); }
 }
 
-class hkaAnimation : public hkReferencedObject
-{
-public:
-    enum AnimationType {};
-
-    hkEnum<AnimationType, int> m_type;
-    float m_duration;
-};
 
 class hkaAnimationBinding : public hkReferencedObject
 {

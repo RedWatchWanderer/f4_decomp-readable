@@ -2367,9 +2367,6 @@ namespace ns_hknpAtomSolverFunctions_solveLinear3D_hknpVelocityAccumulator_restr
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 
-struct hkpSolverElemTemp {
-    hkReal m_impulseApplied;
-};
 
 namespace {
 class hknpVelocityAccumulator {

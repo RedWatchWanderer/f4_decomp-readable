@@ -10,6 +10,8 @@
 #include "shared/ScaleformHeap.h"
 #include "shared/ThunkInfo.h"
 #include "shared/RefCounted.h"
+#include "shared/ASStringManager.h"
+#include "shared/ASStringNode.h"
 
 // @f4 0x14220b850
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_PressAndTapGestureEvent_1 {
@@ -11833,7 +11835,6 @@ struct TextEvent;
 struct Traits;
 struct VM;
 struct StringManager;
-struct ASStringManager;
 struct Object6;
 
 struct TextEvent
@@ -11869,11 +11870,6 @@ struct StringManager
     ASStringManager* pStringManager;
 };
 
-struct ASStringManager
-{
-    uint8_t pad0[0x40];
-    unsigned char m40;
-};
 
 struct Object6
 {
@@ -13984,11 +13980,6 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_dtor {
 // addr: 0x1422196f0
 // src: reasoned name
 
-struct ASStringNode
-{
-    char pad000[0x18];
-    int RefCount;
-};
 
 struct IOErrorEvent
 {
@@ -15963,7 +15954,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_events_AsyncErrorEvent_scalar_deleting
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_AsyncErrorEvent_scalar_deleting_dtor {
 struct Holder;
 struct LocalManager;
-struct RefCounted;
 struct RefCountedCopy;
 
 struct AsyncErrorEvent;
@@ -17582,13 +17572,6 @@ struct Holder;
 struct Manager;
 struct LocalRefCounted;
 
-struct ASStringNode
-{
-    uint64_t pData;
-    uint64_t pManager;
-    uint64_t pLower;
-    int RefCount;
-};
 
 struct IOErrorEvent
 {

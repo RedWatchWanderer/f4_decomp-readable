@@ -2434,7 +2434,6 @@ LocalHashSlot* hkArrayBase_hkAabb_reserve(LocalHashTable* table, LocalHashSlot* 
 
 // @f4 0x1419f6010
 namespace ns_hkArrayBase_hkgpCgoInternal_EdgeInfo_setSize_hkgpCgoInternals {
-class hkMemoryAllocator {};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };

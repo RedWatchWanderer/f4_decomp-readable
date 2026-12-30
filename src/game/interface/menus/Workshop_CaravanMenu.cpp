@@ -30,6 +30,8 @@
 #include "IKeywordFormBase.h"
 #include "BSTSingletonImplicit.h"
 #include "types/BGSLocation.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "shared/MessageData.h"
 
 // @f4 0x140c00a10
 namespace ns_Workshop_CaravanMenu_lambda_3917b636_operator_call {
@@ -339,7 +341,6 @@ public:
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
 
@@ -1851,10 +1852,6 @@ namespace ns_Workshop_CaravanMenu_scalar_deleting_dtor {
 struct Workshop_CaravanMenu;
 class Type;
 
-struct MessageData
-{
-	char data[0x8];
-};
 
 struct Workshop_CaravanMenu
 {

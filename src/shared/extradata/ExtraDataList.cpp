@@ -56,6 +56,11 @@
 #include "types/BGSMusicType.h"
 #include "types/TESImageSpace.h"
 #include "types/BGSLoadGameSubBuffer.h"
+#include "BSSoundHandle.h"
+#include "shared/Form.h"
+#include "types/BGSOutfit.h"
+#include "types/Crime.h"
+#include "AIProcess.h"
 
 // @f4 0x14007fc10
 namespace ns_ExtraDataList_lambda_3917b636_operator_call {
@@ -1329,7 +1334,6 @@ public:
     uint8_t type;
 };
 // ownership payload of ExtraOwnership (neutral stand-in name)
-class TESForm;
 struct OWNERSHIP_DATA
 {
     OWNERSHIP_DATA() throw() : pOwner(0), uiOwner(0), bNoCrime(false) {}
@@ -1713,11 +1717,6 @@ namespace ns_ExtraDataList_SetCreatureMovementSound {
 struct MemoryManager;
 struct ExtraDataList;
 
-struct BSSoundHandle
-{
-    uint32_t iSoundID;
-    uint16_t state;
-};
 
 struct ExtraDataHeader
 {
@@ -2536,11 +2535,6 @@ public:
     ExtraOutfitItem(uint32_t item) throw();
 };
 
-struct BGSOutfit
-{
-    char pad00[0x14];
-    uint32_t iFormID;          // 0x14
-};
 
 void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra) throw();
 
@@ -3343,7 +3337,6 @@ uint32_t ExtraDataList::GetTransCellCount()
 
 // @f4 0x14008a180
 namespace ns_ExtraDataList_SetLockList {
-class TESForm;
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 struct MemoryScope {
     explicit MemoryScope(uint32_t value) throw() : saved(etMemContextS) { etMemContextS = value; }
@@ -4421,12 +4414,6 @@ float ExtraDataList_GetScale(void* unused)
 
 // @f4 0x14008b4a0
 namespace ns_ExtraDataList_GetSound {
-struct BSSoundHandle
-{
-    uint32_t iSoundID;
-    uint8_t bAssumeSuccess;             // 0x04
-    uint8_t eState;             // 0x05
-};
 
 
 struct ExtraHandle_14008b4a0 : public BSExtraData
@@ -4539,12 +4526,6 @@ struct T
     void*   m_pField18;
 };
 
-struct BSSoundHandle
-{
-    uint32_t iSoundID;
-    uint8_t  bAssumeSuccess;
-    uint8_t  eState;
-};
 
 extern "C" T* ExtraDataList_GetExtraData(void* self, uint8_t c);
 
@@ -7101,14 +7082,7 @@ void ExtraDataList::SetLinkedRefsTransient(bool abVal)
 
 // @f4 0x14008e2c0
 namespace ns_ExtraDataList_CleanUpLinkedRefs {
-struct BaseExtraList
-{
-    uint8_t pad00[0x18];
-};
 
-struct BSReadWriteLock
-{
-};
 
 class ExtraDataList
 {
@@ -10330,10 +10304,8 @@ extern __declspec(thread) int32_t etMemContextS;
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, void* object, bool aligned);
 
-struct Crime;
 struct CrimeNode;
 struct Object;
-struct AIProcess;
 
 struct CrimeNode {
     Crime* crime;
@@ -10346,12 +10318,6 @@ struct ExtraData {
     CrimeNode* crimes;
 };
 
-struct Actor {
-    uint8_t unk00[0x28];
-    uint32_t m_uiRefCount;
-    uint8_t unk2c[0x2d4];
-    AIProcess* pCurrentProcess;
-};
 
 struct AllocationContextScope {
     int32_t previous;
@@ -11224,8 +11190,6 @@ void* ExtraDataList_GetSavedHavokData(void* self)
 
 // @f4 0x140095dc0
 namespace ns_ExtraDataList_RestoreSavedHavokData {
-struct Form;
-struct BGSLoadGameSubBuffer { const void* dispatch; };
 
 struct BSExtraData
 {
@@ -11248,11 +11212,6 @@ struct BaseExtraList
     uint8_t* pFlags;
 };
 
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 struct ExtraDataList
 {
@@ -12281,7 +12240,6 @@ class ExtraDataList;
 struct BSExtraDataVtbl;
 
 class BSExtraData;
-class TESCombatStyle;
 struct ExtraCombatStyle
 {
     BSExtraDataVtbl* __vftable; // 0x00
@@ -12376,11 +12334,6 @@ struct ExtraGuardedRefData
     ExtraGuardedRefData* pNext;
     uint16_t usFlags;
     uint8_t cEtype;
-};
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
 };
 struct ExtraDataList
 {
@@ -12764,7 +12717,6 @@ extern uint32_t iMaxAttachedArrows_uValue_str;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 
-struct BSReadWriteLock { uint32_t pad[2]; };
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock);
 

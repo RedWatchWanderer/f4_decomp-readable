@@ -28,6 +28,8 @@
 #include "types/hknpMotionPropertiesLibrary.h"
 #include "types/hkDataClassImpl.h"
 #include "types/hkDataClass_MemberInfo.h"
+#include "types/hknpSurfaceVelocity.h"
+#include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
 
 // @f4 0x1414db6a0
 namespace ns_hknpPhysicsSystemData_ctor_hkFinishLoadedObjectFlag {
@@ -519,7 +521,6 @@ public:
 
 typedef unsigned int hknpCollisionFlags;
 
-struct hknpSurfaceVelocity;
 
 
 class __declspec(align(16)) hknpMotionProperties
@@ -552,7 +553,6 @@ public:
 	unsigned char m_minimumSpikingVelocityScaleSquared;
 };
 
-struct hknpMotionPropertiesIdBaseDiscriminant;
 
 typedef hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant> hknpBodyId;
 typedef hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant> hknpMotionId;
@@ -594,7 +594,6 @@ struct hknpBodyCinfo
 	hkLocalFrame* m_localFrame;
 };
 
-class hkpConstraintData;
 
 
 class hknpPhysicsSystemData : public hkReferencedObject
@@ -1023,11 +1022,6 @@ HK_FORCE_INLINE void hkDeallocateStack(T* p, int n)
     hkMemoryRouter::getInstance().stack().fastBlockFree(p, (n * (int)sizeof(T) + 127) & ~127);
 }
 
-// The root of Havok's classes with virtual functions.  src: modding community (Buffout 4 PDB)
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
 
 

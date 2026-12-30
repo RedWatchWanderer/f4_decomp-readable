@@ -9,6 +9,8 @@
 #include "types/tWAVEFORMATEX.h"
 #include "types/_GUID.h"
 #include "types/CXAPOBase.h"
+#include "types/XAPO_REGISTRATION_PROPERTIES.h"
+#include "types/XMA2WAVEFORMATEX.h"
 
 // @f4 0x141b00e8c
 namespace ns_CXAPOBase_ProcessThru {
@@ -84,7 +86,6 @@ namespace ns_CXAPOBase_UnlockForProcess {
 
 extern "C" __declspec(dllimport) void __stdcall CoTaskMemFree(void*);
 
-class XAPO_REGISTRATION_PROPERTIES;
 class CXAPOBase
 {
 public:
@@ -300,21 +301,6 @@ typedef struct tWAVEFORMATEX
     WORD cbSize;
 } WAVEFORMATEX;
 
-struct XMA2WAVEFORMATEX
-{
-    WAVEFORMATEX wfx;
-    WORD NumStreams;
-    DWORD ChannelMask;
-    DWORD SamplesEncoded;
-    DWORD BytesPerBlock;
-    DWORD PlayBegin;
-    DWORD PlayLength;
-    DWORD LoopBegin;
-    DWORD LoopLength;
-    BYTE LoopCount;
-    BYTE EncoderVersion;
-    WORD BlockCount;
-};
 #pragma pack(pop)
 
 namespace XAPOBaseWaveHlpNameSpace
@@ -374,7 +360,6 @@ namespace ns_XAPOBaseWaveHlpNameSpace_IsValidXmaWaveFormat {
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD. Stand-in layouts.
 
 #pragma pack(push, 1)
-struct tWAVEFORMATEX { uint16_t wFormatTag; uint16_t nChannels; uint32_t nSamplesPerSec; uint32_t nAvgBytesPerSec; uint16_t nBlockAlign; uint16_t wBitsPerSample; uint16_t cbSize; };
 struct XMASTREAMFORMAT { uint32_t PseudoBytesPerSec; uint32_t SampleRate; uint32_t LoopStart; uint32_t LoopEnd; uint8_t SubframeData; uint8_t Channels; uint16_t ChannelMask; };
 struct XMAWAVEFORMAT { uint16_t FormatTag; uint16_t BitsPerSample; uint16_t EncodeOptions; uint16_t LargestSkip; uint16_t NumStreams; uint8_t LoopCount; uint8_t Version; XMASTREAMFORMAT XmaStreams[1]; };
 #pragma pack(pop)
@@ -732,16 +717,6 @@ enum WaveFormatTags {
 
 #pragma pack(push, 1)
 
-// A wave format header, byte-packed as the Windows headers declare it.  src: Windows mmreg.h (WAVEFORMATEX)
-struct tWAVEFORMATEX {
-    uint16_t wFormatTag;
-    uint16_t nChannels;
-    uint32_t nSamplesPerSec;
-    uint32_t nAvgBytesPerSec;
-    uint16_t nBlockAlign;
-    uint16_t wBitsPerSample;
-    uint16_t cbSize;
-};
 
 // The PCM wave format that has no extra-size field.  src: Windows mmreg.h (PCMWAVEFORMAT)
 struct PcmWaveFormat {
@@ -995,7 +970,6 @@ namespace ns_XAPOBaseWaveHlpNameSpace_GuidFromWaveFormat {
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route).
 
 #pragma pack(push, 1)
-struct tWAVEFORMATEX { uint16_t wFormatTag; uint16_t nChannels; uint32_t nSamplesPerSec; uint32_t nAvgBytesPerSec; uint16_t nBlockAlign; uint16_t wBitsPerSample; uint16_t cbSize; };
 struct _GUID { uint32_t Data1; uint16_t Data2; uint16_t Data3; uint64_t Data4; };   // Q14: Data4 held as one 8-byte field (guiddef.h has unsigned char[8]); with the array VS2005 /GS treats the local as a buffer and adds a cookie the game lacks
 struct WAVEFORMATEXTENSIBLE { tWAVEFORMATEX Format; uint16_t wValidBitsPerSample; uint32_t dwChannelMask; _GUID SubFormat; };
 #pragma pack(pop)
@@ -1046,7 +1020,6 @@ namespace ns_XAPOBaseWaveHlpNameSpace_AllocateWaveFormatCopy {
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route).
 
 #pragma pack(push, 1)
-struct tWAVEFORMATEX { uint16_t wFormatTag; uint16_t nChannels; uint32_t nSamplesPerSec; uint32_t nAvgBytesPerSec; uint16_t nBlockAlign; uint16_t wBitsPerSample; uint16_t cbSize; };
 #pragma pack(pop)
 
 void* AllocateDefaultAlignedBytes(uint64_t);
@@ -1086,7 +1059,6 @@ namespace ns_XAPOBaseWaveHlpNameSpace_WaveFormatCopy {
 // src: PC_PDB_2019 0x141b01d38 XAPOBaseWaveHlpNameSpace::WaveFormatCopy (library brief, PDB facts drop edec9b8)
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route).
 #pragma pack(push, 1)
-struct tWAVEFORMATEX { uint16_t wFormatTag; uint16_t nChannels; uint32_t nSamplesPerSec; uint32_t nAvgBytesPerSec; uint16_t nBlockAlign; uint16_t wBitsPerSample; uint16_t cbSize; };
 #pragma pack(pop)
 
 
@@ -1128,26 +1100,9 @@ namespace ns_XAPOBaseWaveHlpNameSpace_WaveFormatInitialize {
 typedef unsigned short WORD;
 typedef unsigned long DWORD;
 
-struct _GUID
-{
-    unsigned long Data1;
-    unsigned short Data2;
-    unsigned short Data3;
-    unsigned char Data4[8];
-};
 typedef _GUID GUID;
 
 #pragma pack(push, 1)
-struct tWAVEFORMATEX
-{
-    WORD wFormatTag;
-    WORD nChannels;
-    DWORD nSamplesPerSec;
-    DWORD nAvgBytesPerSec;
-    WORD nBlockAlign;
-    WORD wBitsPerSample;
-    WORD cbSize;
-};
 #pragma pack(pop)
 typedef tWAVEFORMATEX WAVEFORMATEX;
 
@@ -1546,7 +1501,6 @@ namespace ns_XAPOBaseWaveHlpNameSpace_WaveFillSilence {
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route).
 
 #pragma pack(push, 1)
-struct tWAVEFORMATEX { uint16_t wFormatTag; uint16_t nChannels; uint32_t nSamplesPerSec; uint32_t nAvgBytesPerSec; uint16_t nBlockAlign; uint16_t wBitsPerSample; uint16_t cbSize; };
 #pragma pack(pop)
 
 namespace XAPOBaseWaveHlpNameSpace {
@@ -1630,8 +1584,6 @@ namespace ns_XAPOBaseWaveHlpNameSpace_WaveFormatExtensibleCopy {
 // src: PC_PDB_2019 0x141b0284c XAPOBaseWaveHlpNameSpace::WaveFormatExtensibleCopy (PDB facts drop edec9b8)
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route).
 #pragma pack(push, 1)
-struct tWAVEFORMATEX { uint16_t wFormatTag; uint16_t nChannels; uint32_t nSamplesPerSec; uint32_t nAvgBytesPerSec; uint16_t nBlockAlign; uint16_t wBitsPerSample; uint16_t cbSize; };
-struct _GUID { uint32_t Data1; uint16_t Data2; uint16_t Data3; uint8_t Data4[8]; };
 struct WAVEFORMATEXTENSIBLE { tWAVEFORMATEX Format; uint16_t wValidBitsPerSample; uint32_t dwChannelMask; _GUID SubFormat; };
 #pragma pack(pop)
 extern _GUID XAPOBaseWaveHlpNameSpace_g_guidWaveFormatExtensibleBase;
@@ -1721,13 +1673,6 @@ typedef struct tWAVEFORMATEX
     WORD cbSize;
 } WAVEFORMATEX;
 
-struct _GUID
-{
-    DWORD Data1;
-    WORD Data2;
-    WORD Data3;
-    unsigned char Data4[8];
-};
 
 typedef struct
 {
@@ -2112,8 +2057,6 @@ namespace ns_XAPOAllocateWaveFormatExtensibleCopy {
 // src: PC_PDB_2019 0x141b02e34 XAPOAllocateWaveFormatExtensibleCopy (PDB facts drop edec9b8)
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route).
 #pragma pack(push, 1)
-struct tWAVEFORMATEX { uint16_t wFormatTag; uint16_t nChannels; uint32_t nSamplesPerSec; uint32_t nAvgBytesPerSec; uint16_t nBlockAlign; uint16_t wBitsPerSample; uint16_t cbSize; };
-struct _GUID { uint32_t Data1; uint16_t Data2; uint16_t Data3; uint8_t Data4[8]; };
 struct WAVEFORMATEXTENSIBLE { tWAVEFORMATEX Format; uint16_t wValidBitsPerSample; uint32_t dwChannelMask; _GUID SubFormat; };
 #pragma pack(pop)
 extern _GUID XAPOBaseWaveHlpNameSpace_g_guidWaveFormatExtensibleBase;
@@ -2202,21 +2145,10 @@ WAVEFORMATEXTENSIBLE* AllocateWaveFormatExtensibleCopy(const tWAVEFORMATEX* pFor
 }   // namespace ns_XAPOBaseWaveHlpNameSpace_AllocateWaveFormatExtensibleCopy
 
 // @f4 0x141b02fa8
-namespace ns_CXAPOBase_IsOutputFormatSupported {
 // src: PC_PDB_2019 0x141b02fa8 CXAPOBase::IsOutputFormatSupported (PDB name)
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD. Stand-in types.
 
 #pragma pack(push, 1)
-struct tWAVEFORMATEX
-{
-    uint16_t wFormatTag;
-    uint16_t nChannels;
-    uint32_t nSamplesPerSec;
-    uint32_t nAvgBytesPerSec;
-    uint16_t nBlockAlign;
-    uint16_t wBitsPerSample;
-    uint16_t cbSize;
-};
 #pragma pack(pop)
 
 extern "C" __declspec(dllimport) void __stdcall CoTaskMemFree(void*);
@@ -2227,27 +2159,6 @@ namespace XAPOBaseWaveHlpNameSpace
 }
 tWAVEFORMATEX* XAPOAllocateWaveFormatExtensibleCopy(const tWAVEFORMATEX* pFormat);
 
-// IXAPO order (IUnknown, then GetRegistrationProperties ... CalcOutputFrames); ValidateFormatDefault is slot 13 (+0x68).
-class CXAPOBase
-{
-public:
-    virtual long QueryInterface(const void* riid, void** ppvObject);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-    virtual long GetRegistrationProperties(void** ppRegProps);
-    virtual long IsInputFormatSupported(const tWAVEFORMATEX* pOutputFormat, const tWAVEFORMATEX* pRequestedInputFormat, tWAVEFORMATEX** ppSupportedInputFormat);
-    virtual long IsOutputFormatSupported(const tWAVEFORMATEX* pInputFormat, const tWAVEFORMATEX* pRequestedOutputFormat, tWAVEFORMATEX** ppSupportedOutputFormat);
-    virtual long Initialize(const void* pData, unsigned int cbDataSize);
-    virtual void Reset();
-    virtual long LockForProcess(unsigned int InputLockedParameterCount, const void* pInputLockedParameters, unsigned int OutputLockedParameterCount, const void* pOutputLockedParameters);
-    virtual void UnlockForProcess();
-    virtual void Process(unsigned int InputProcessParameterCount, const void* pInputProcessParameters, unsigned int OutputProcessParameterCount, void* pOutputProcessParameters, int IsEnabled);
-    virtual unsigned int CalcInputFrames(unsigned int OutputFrameCount);
-    virtual unsigned int CalcOutputFrames(unsigned int InputFrameCount);
-protected:
-    virtual long ValidateFormatDefault(tWAVEFORMATEX* pFormat, int fOverwrite);
-    long ValidateFormatPair(const tWAVEFORMATEX* pSupportedFormat, tWAVEFORMATEX* pRequestedFormat, int fOverwrite);
-};
 
 long CXAPOBase::IsOutputFormatSupported(const tWAVEFORMATEX* pInputFormat, const tWAVEFORMATEX* pRequestedOutputFormat, tWAVEFORMATEX** ppSupportedOutputFormat)
 {
@@ -2283,7 +2194,6 @@ long CXAPOBase::IsOutputFormatSupported(const tWAVEFORMATEX* pInputFormat, const
     }
     return hr;
 }
-}   // namespace ns_CXAPOBase_IsOutputFormatSupported
 
 // @f4 0x141b030a4
 // src: PC_PDB_2019 0x141b030a4 CXAPOBase::IsInputFormatSupported (PDB name)

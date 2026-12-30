@@ -8,6 +8,7 @@
 #include <new>
 #include <string.h>
 #include "Setting.h"
+#include "BSPathingLocation.h"
 
 // @f4 0x142531d60
 namespace ns_MovementNavmeshBoundsManager_ctor {
@@ -255,9 +256,6 @@ struct First {
     char unknown000[1];
 };
 
-struct BSPathingLocation {
-    char unknown000[1];
-};
 
 // An object with members at +0x8 and +0x2c0.  src: reasoned name
 struct NavmeshBoundsBuildObstacleOperation {

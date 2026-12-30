@@ -8,6 +8,7 @@
 #include "shared/QUEST_DATA.h"
 #include "types/BGSLocation.h"
 #include "types/BGSQuestObjective.h"
+#include "types/MapMarkerData.h"
 
 // @f4 0x140b37bc0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -110,10 +111,6 @@ public:
 
 enum MARKER_TYPE : int;
 
-class MapMarkerData {
-public:
-    MARKER_TYPE GetMarkerType() const;
-};
 
 struct HUDNotificationEvent {
     HUDNotificationEvent(const HUDNotificationEvent& aOther);

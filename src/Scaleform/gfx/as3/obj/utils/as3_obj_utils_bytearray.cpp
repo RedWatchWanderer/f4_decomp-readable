@@ -10683,7 +10683,6 @@ void ByteArray::endianGet(ASString& result)
 // @f4 0x1422a5240
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_endianSet {
 struct FindResult;
-struct RefObject;
 
 struct ASStringNode {
     const char* name;

@@ -10,6 +10,7 @@
 #include "shared/hkBitFieldStorage.h"
 #include "shared/hkBitFieldBase.h"
 #include "types/hknpCollisionQueryDispatcherBase.h"
+#include "types/hknpCompositeShape.h"
 
 // @f4 0x1415bd100
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -733,11 +734,6 @@ static __forceinline void setTriangleVertices(hknpTriangleShape* triangle, hkVec
 
 typedef hkBitFieldBase<hkBitFieldStorage<hkArray<hkUint32, hkContainerHeapAllocator> > > hkBitField;
 
-class hknpCompositeShape : public hknpShape
-{
-public:
-	hkUint8 m_compositeData[0x30];
-};
 
 class hknpCompressedMeshShapeData;
 class hknpCompressedMeshShape : public hknpCompositeShape

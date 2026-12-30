@@ -13205,10 +13205,6 @@ struct MemoryManagerVtbl
     void (*unk60)(MemoryManager* self, void* block);
 };
 
-struct WeakProxy
-{
-    int32_t refCount;
-};
 
 struct Value
 {

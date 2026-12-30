@@ -14,6 +14,7 @@
 #include "shared/hkRefObj.h"
 #include "fields/hkbGetHandleOnBoneModifier.h"
 #include "types/hkLocalFrameCollector.h"
+#include "types/hkbHandle.h"
 
 // @f4 0x141edd930
 namespace ns_hkbGetHandleOnBoneModifier_ctor {
@@ -33,7 +34,6 @@ public:
     char m_pad[0x50];
 };
 
-class hkbHandle;
 class hkbGetHandleOnBoneModifier : public hkbNode {
 public:
     hkbGetHandleOnBoneModifier();
@@ -80,7 +80,6 @@ uint64_t * hkbGetHandleOnBoneModifier_ctor(uint64_t *self,int64_t mod)
 namespace ns_hkbGetHandleOnBoneModifier_dtor {
 struct hkbGetHandleOnBoneModifier;
 
-class hkbHandle;
 struct hkbGetHandleOnBoneModifier
 {
     void* m0; // +0x0

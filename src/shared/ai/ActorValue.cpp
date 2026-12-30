@@ -22,6 +22,8 @@
 #include "shared/RefStub.h"
 #include "BSTSingletonImplicit.h"
 #include "TESForm.h"
+#include "types/TESFullName.h"
+#include "types/TESTexture.h"
 
 // @f4 0x14069af40
 namespace ns_ActorValue_lambda_3763db3e_ctor {
@@ -1887,12 +1889,6 @@ public:
     uint64_t unk08[3];
 };
 
-class TESFullName
-{
-public:
-    virtual void Unk00();
-    uint64_t strFullName;
-};
 
 class TESDescription
 {
@@ -1901,11 +1897,6 @@ public:
     uint64_t unk08[3];
 };
 
-class TESTexture
-{
-public:
-    virtual void Unk00();
-};
 
 class ActorValueInfo : public AVFormPart, public TESFullName, public TESDescription
 {

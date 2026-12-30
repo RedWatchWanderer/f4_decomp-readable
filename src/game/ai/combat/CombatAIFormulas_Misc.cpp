@@ -11,6 +11,8 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "types/CombatState.h"
+#include "types/CombatController.h"
 
 // @f4 0x14123eac0
 namespace ns_CombatAIFormulas_Misc_lambda_3917b636_operator_call {
@@ -78,16 +80,7 @@ struct Slot790Ret {
     unsigned int ui30;
 };
 
-struct CombatState {
-    uint64_t f00[0x54 / 8];
-    uint32_t fTargetLastObstructedTimeStamp;
-    float fTargetVisibility;
-};
 
-struct CombatController {
-    uint64_t f00[0x48 / 8];
-    CombatState* pCombatState;
-};
 
 #define VPAD10(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3(); virtual void v##n##_4(); virtual void v##n##_5(); virtual void v##n##_6(); virtual void v##n##_7(); virtual void v##n##_8(); virtual void v##n##_9()
 #define VPAD50(n) VPAD10(n##0); VPAD10(n##1); VPAD10(n##2); VPAD10(n##3); VPAD10(n##4)

@@ -13,6 +13,7 @@
 #include "types/BGSNumericIDIndex.h"
 #include "types/BGSLoadFormData.h"
 #include "types/BGSSaveLoadFormInfo.h"
+#include "types/BGSSaveLoadFile.h"
 
 // @f4 0x140d06340
 // Small record of pointers, a count and three flags, all starting cleared.
@@ -53,17 +54,6 @@ enum SIZE_TYPE
 
 struct BSFile;
 
-// src: PDB 1.10.155
-class BGSSaveLoadFile
-{
-public:
-    char pSaveFileName[260];
-    BSFile* pFile;
-    unsigned int iSimulatedFileSize;
-    unsigned int iSimulatedFilePosition;
-
-    unsigned __int64 Read(void* pvData, unsigned __int64 uiSize);
-};
 
 
 // src: PDB 1.10.155

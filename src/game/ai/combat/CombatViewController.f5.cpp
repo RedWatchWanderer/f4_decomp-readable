@@ -10,12 +10,13 @@
 #include <intrin.h>
 #include "BSTEventSink.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "shared/HandleManager.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x1409bc0a0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class HandleManager;
 
 class NiRefObject
 {
@@ -52,11 +53,6 @@ public:
 };
 
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 

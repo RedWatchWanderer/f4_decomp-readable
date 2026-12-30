@@ -2,13 +2,9 @@
 #include "f4_common.h"
 #include <excpt.h>
 #include <intrin.h>
+#include "types/_EXCEPTION_RECORD.h"
 
 // @f4 0x142937714
-struct _EXCEPTION_RECORD
-{
-    uint32_t ExceptionCode;
-    uint32_t ExceptionFlags;
-};
 
 class _IMAGE_RUNTIME_FUNCTION_ENTRY;
 class _CONTEXT;

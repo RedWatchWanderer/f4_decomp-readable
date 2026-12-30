@@ -378,9 +378,6 @@ namespace hkTrait
 
 
 
-class hkMeshTexture : public hkReferencedObject
-{
-};
 
 class hkArrayUtil
 {
@@ -499,9 +496,6 @@ __forceinline void hkArray<T, Allocator>::clearAndDeallocate()
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
 
-class hkMeshTexture : public hkReferencedObject
-{
-};
 
 // src: PC_PDB_2019 0x141f5a480
 template <>
@@ -747,7 +741,6 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 namespace ns_hkArrayBase_hkRefPtr_hkMeshTexture_insertAt_hkMemoryMeshMaterial {
 // src: PC_PDB_2019 0x141f5aa20
 
-class hkMeshTexture;
 
 
 // The engine's dynamic array base: the storage, its size and its capacity with
@@ -783,7 +776,6 @@ namespace ns_hkArrayBase_hkRefPtr_hkMeshTexture_insertAt_hkMemoryMeshMaterial_2 
 // Inserts count elements at the given index through the splice path.
 
 
-class hkMeshTexture;
 
 
 template <class T>
@@ -933,15 +925,9 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 
-class hkMeshTexture : public hkReferencedObject
-{
-};
 
 template void hkArrayBase<hkRefPtr<hkMeshTexture> >::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkRefPtr_hkMeshTexture_setSize_hkMemoryMeshMaterial
@@ -1256,18 +1242,11 @@ float hkMemoryMeshMaterial_getDisplacementAmount(const hkMemoryMeshMaterial* p) 
 }   // namespace ns_hkMemoryMeshMaterial_getDisplacementAmount
 
 // @f4 0x141f5b040
-namespace ns_hkMeshMaterial_getDisplacementAmount {
-// src: PC_PDB_2019 0x141f5b040
-class hkMeshMaterial {
-public:
-    virtual float getDisplacementAmount() const;
-};
 
 float hkMeshMaterial::getDisplacementAmount() const
 {
     return 0.0f;
 }
-}   // namespace ns_hkMeshMaterial_getDisplacementAmount
 
 // @f4 0x141f5b050
 namespace ns_hkArrayBase_hkRefPtr_hkMeshTexture_getSize {
@@ -1309,18 +1288,11 @@ float hkMemoryMeshMaterial_getTesselationFactor(const Record* record)
 }
 
 // @f4 0x141f5b070
-namespace ns_hkMeshMaterial_getTesselationFactor {
-// src: PC_PDB_2019 0x141f5b070
-class hkMeshMaterial {
-public:
-    virtual float getTesselationFactor() const;
-};
 
 float hkMeshMaterial::getTesselationFactor() const
 {
     return 0.0f;
 }
-}   // namespace ns_hkMeshMaterial_getTesselationFactor
 
 // @f4 0x141f5b080
 namespace ns_hkMemoryMeshMaterial_getUserData {
@@ -1410,26 +1382,7 @@ struct hkContainerHeapAllocator
 };
 
 
-// src: Havok (hkMeshTexture)
-class hkMeshTexture : public hkReferencedObject
-{
-};
 
-// src: Havok (hkRefPtr<T>)
-template <class T>
-class hkRefPtr
-{
-public:
-    HK_FORCE_INLINE hkRefPtr() : m_pntr(0) {}
-    HK_FORCE_INLINE ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 
 // src: PC_PDB_2019 0x141f5b0e0

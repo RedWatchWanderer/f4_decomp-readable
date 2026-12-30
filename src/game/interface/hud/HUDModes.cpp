@@ -9,6 +9,7 @@
 #include "shared/FixedString.h"
 #include "shared/PointerEntry.h"
 #include "shared/StringHandle.h"
+#include "types/HUDModeType.h"
 
 // @f4 0x140a4ede0
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
@@ -268,7 +269,6 @@ void* nsHUDModes_QCritMeterModesA()
 // @f4 0x140a4f6e0
 namespace ns_nsHUDModes_QCrosshairModesA {
 // src: reasoned name. A table and its entry count, built once.
-class HUDModeType;
 struct HUDModeInitParams {
     const void* pValidHUDModes;  // 00
     uint64_t count;     // 08
@@ -294,7 +294,6 @@ HUDModeInitParams* nsHUDModes_QCrosshairModesA()
 // @f4 0x140a4f720
 namespace ns_nsHUDModes_QDefaultModesA {
 // src: reasoned name. A table and its entry count, built once.
-class HUDModeType;
 struct HUDModeInitParams {
     const void* pValidHUDModes;  // 00
     uint64_t count;     // 08
@@ -320,7 +319,6 @@ HUDModeInitParams* nsHUDModes_QDefaultModesA()
 // @f4 0x140a4f760
 namespace ns_nsHUDModes_QDirectionalHitIndicatorsModesA {
 // src: reasoned name. A table and its entry count, built once.
-class HUDModeType;
 struct HUDModeInitParams {
     const void* pValidHUDModes;  // 00
     uint64_t count;     // 08
@@ -346,7 +344,6 @@ HUDModeInitParams* nsHUDModes_QDirectionalHitIndicatorsModesA()
 // @f4 0x140a4f7a0
 namespace ns_nsHUDModes_QEnemyHealthMeterModesA {
 // src: reasoned name. A table and its entry count, built once.
-class HUDModeType;
 struct HUDModeInitParams {
     const void* pValidHUDModes;  // 00
     uint64_t count;     // 08
@@ -391,7 +388,6 @@ void* nsHUDModes_QExperienceMeterModesA()
 // @f4 0x140a4f820
 namespace ns_nsHUDModes_QExplosiveIndicatorsModesA {
 // src: reasoned name. A table and its entry count, built once.
-class HUDModeType;
 struct HUDModeInitParams {
     const void* pValidHUDModes;  // 00
     uint64_t count;     // 08
@@ -436,7 +432,6 @@ void* nsHUDModes_QExplosiveAmmoTextModesA()
 // @f4 0x140a4f8a0
 namespace ns_nsHUDModes_QFQMModesA {
 // src: reasoned name. A table and its entry count, built once.
-class HUDModeType;
 struct HUDModeInitParams {
     const void* pValidHUDModes;  // 00
     uint64_t count;     // 08
@@ -618,7 +613,6 @@ namespace ns_nsHUDModes_QActivatePromptModesA {
 // Returns the static ten-entry table descriptor, filling it on first use.
 // src: reasoned name unknown; kept as the placeholder.
 
-class HUDModeType;
 struct HUDModeInitParams {
     void* pValidHUDModes;
     uint64_t count;
@@ -642,7 +636,6 @@ HUDModeInitParams* nsHUDModes_QActivatePromptModesA()
 // @f4 0x140a4fb50
 namespace ns_nsHUDModes_QStealthMeterModesA {
 // src: reasoned name. A table and its entry count, built once.
-class HUDModeType;
 struct HUDModeInitParams {
     const void* pValidHUDModes;  // 00
     uint64_t count;     // 08

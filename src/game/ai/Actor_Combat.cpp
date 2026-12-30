@@ -72,6 +72,11 @@
 #include "types/BGSTransform.h"
 #include "types/BGSSoundTagSet.h"
 #include "types/AimModel.h"
+#include "types/MuzzleFlash.h"
+#include "types/TESPackage.h"
+#include "types/CombatGroup.h"
+#include "shared/Part.h"
+#include "types/TESIdleManager.h"
 
 // @f4 0x140dfc920
 namespace ns_Actor_Combat_lambda_3917b636_operator_call {
@@ -586,12 +591,6 @@ public:
     virtual TESCombatStyle* GetCombatStyle() const;
 };
 
-class TESPackage
-{
-public:
-    char pad[0x68];
-    TESCombatStyle* pCombatStyle;   // 0x68
-};
 
 class AIProcess
 {
@@ -1074,7 +1073,6 @@ namespace ns_Actor_InterruptAttack {
 extern void Actor_ForEachAttackState_lambda_7ef71a16(void*, void*);
 
 // Stand-in (Q5 flagged until include/ has the class).
-class AIProcess;
 struct Actor {
     char pad1[0x300];       // Q4 debt (0x00-0x2ff)
     AIProcess* pCurrentProcess;             // +0x300
@@ -1151,7 +1149,6 @@ void Actor_IsInCombatWithGuard(char* self)
 // @f4 0x140dfe4a0
 namespace ns_Actor_GetCombatGroup {
 // The part's value at +0x40.  src: reasoned name
-class CombatGroup;
 struct CombatController {
     char unknown000[0x40];
     CombatGroup* value;
@@ -1900,7 +1897,6 @@ extern "C" bool Actor_IsInCombat(ContainerStruct* self)
 namespace ns_Actor_IsInActiveCombat {
 extern "C" bool AIProcess_GetIgnoringCombat(void* self);
 
-class AIProcess;
 struct Actor {
     void** vtable;
     uint8_t unk08[0x2f8];
@@ -2549,11 +2545,6 @@ uint64_t* Actor_GetCurrentEquipmentSet(Owner* owner, uint64_t* result)
 namespace ns_Actor_GetCurrentEquipmentArray {
 extern "C" void AIProcess_GetCurrentEquipmentArray(void* self, void* arg1, void* arg2);
 
-class AIProcess;
-struct Actor {
-    uint8_t unk00[0x300];
-    AIProcess* pCurrentProcess;
-};
 
 struct Arg {
     uint8_t unk00[0x18];
@@ -2737,7 +2728,6 @@ void Actor::Actor_HasBeenAttacked()
 
 // @f4 0x140e004f0
 namespace ns_Actor_SetBeenAttacked {
-struct Part;
 
 // An object holding an optional part at +0x300.  src: reasoned name
 struct Actor {
@@ -5673,7 +5663,6 @@ namespace ns_Actor_SetGunState {
 extern "C" void ActorState_SetGunState(void* self);
 extern "C" void AIProcess_NotifyGunStateChanged(void* self);
 
-class AIProcess;
 struct Actor {
     uint8_t unk00[0x128];
     uint8_t unk128[0x0c];
@@ -5732,11 +5721,6 @@ public:
     BGSAction* action_04b8;
 };
 
-class TESIdleManager
-{
-public:
-    bool HasAction(const TESObjectREFR* apRef, const BGSAction* apAction);
-};
 
 extern TESIdleManager* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
 
@@ -7098,7 +7082,6 @@ int Actor_Combat_lambda_5eaa2077_operator_call(Self* self, void* pArg)
 
 // @f4 0x140e08900
 namespace ns_StopActorAttack {
-class BGSAction;
 enum ATTACK_STATE_ENUM { ATTACK_STATE_NONE = 0 };
 class BSFixedString
 {
@@ -7826,8 +7809,7 @@ void* Actor_Combat_lambda_747b3f9c_ctor(void** self, void* value) { *self = valu
 // @f4 0x140e09880
 namespace ns_Actor_Combat_lambda_747b3f9c_operator_call {
 namespace BSContainer {enum ForEachResult {kStop,kContinue};}
-class TESBoundObject;class TBO_InstanceData;class TESAmmo;class MuzzleFlash;template<class T>class NiPointer {public:T* pObject;};
-class EquippedItemData:public NiRefObject {};
+class TESBoundObject;class TESAmmo;template<class T>class NiPointer {public:T* pObject;};
 enum ATTACK_STATE_ENUM {AttackStateNone=0};
 class EquippedWeaponData:public EquippedItemData {
 public:TESAmmo* pAmmo;unsigned int uiAmmoCount;AimModel* pAimModel;MuzzleFlash* pMuzzleFlash;NiAVObject* pFireNode;ATTACK_STATE_ENUM eAttackState;
@@ -8109,9 +8091,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_5eaa2077
 #define LocalCombatUtilities CombatUtilities
 #define LocalBGSObjectInstance BGSObjectInstance
 
-class Actor;
-class TESForm;
-class BGSObjectInstance { public: TESForm* pObject; void* pInstanceData; };
 
 class LocalCombatUtilities
 {
@@ -9850,7 +9829,6 @@ struct TBO_InstanceData {
     virtual void* GetTarget();
 };
 
-struct ExtraDataList {};
 
 TBO_InstanceData* ExtraDataList_GetInstanceData(ExtraDataList* owner);
 void* ExtraDataList_GetEnchantment(ExtraDataList* owner);

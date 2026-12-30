@@ -41,6 +41,7 @@
 #include "types/BGSInstanceNamingRulesForm.h"
 #include "Actor.h"
 #include "types/LEVELED_OBJECT.h"
+#include "types/BGSTransform.h"
 
 // @f4 0x14015bb10
 namespace ns_TESLeveledList_AddLeveledObject {
@@ -280,7 +281,6 @@ class TESGlobal;
 class TESLevItem;
 class TESAmmo;
 class TESObjectSTAT;
-class BGSTransform;
 class EnchantmentItem;
 class DestructibleObjectData;
 struct LEVELED_OBJECT;

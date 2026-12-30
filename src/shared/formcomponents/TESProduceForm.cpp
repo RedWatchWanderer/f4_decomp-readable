@@ -16,6 +16,8 @@
 #include "BSTEventSink.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BSTriShape.h"
+#include "types/NiCamera.h"
+#include "NiAVObject.h"
 
 // @f4 0x140161dc0
 namespace ns_TESProduceForm_lambda_3917b636_operator_call {
@@ -291,7 +293,6 @@ public:
     virtual NiNode *IsNode();
 };
 
-class NiCamera;
 class NiUpdateData {
 public:
     float fTime;
@@ -699,56 +700,6 @@ uint32_t EnableQueriedObject(void *, void *object) {
 
 // @f4 0x140162a80
 namespace ns_TESProduceForm_lambda_1649b116_helper_func_cdecl {
-class NiAVObject
-{
-public:
-    virtual void unknown000();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void* IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void UpdateControllers();
-    virtual void PerformOp();
-    virtual void AttachProperty();
-    virtual void SetMaterialNeedsUpdate();
-    virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetAppCulled(uint8_t flag);
-};
 
 int TESProduceForm_lambda_1649b116_helper_func_cdecl(NiAVObject* object)
 {

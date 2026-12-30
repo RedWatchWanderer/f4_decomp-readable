@@ -12,38 +12,11 @@
 #include "types/NiCapsuleBV.h"
 #include "types/NiSqrDistance.h"
 #include "types/NiTrigon.h"
+#include "types/Segment.h"
 
 // @f4 0x141becf90
 namespace ns_NiCapsuleBV_CapsuleSphereTestIntersect {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
 
-    NiPoint3 operator-(const NiPoint3& other) const
-    {
-        NiPoint3 difference = {x - other.x, y - other.y, z - other.z};
-        return difference;
-    }
-
-    NiPoint3 operator*(float scale) const
-    {
-        NiPoint3 scaled = {x * scale, y * scale, z * scale};
-        return scaled;
-    }
-
-    bool operator==(const NiPoint3& other) const
-    {
-        return x == other.x && y == other.y && z == other.z;
-    }
-};
-
-struct Segment
-{
-    NiPoint3 start;
-    NiPoint3 direction;
-};
 
 struct CapsuleGeometry
 {

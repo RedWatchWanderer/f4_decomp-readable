@@ -39,6 +39,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/ScrapHeap.h"
 #include "types/BGSKeyword.h"
+#include "types/TESFullName.h"
 
 // @f4 0x1402dad70
 namespace ns_BGSSoundKeywordMapping_ctor {
@@ -69,12 +70,6 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESBoundAnimObject();
     virtual ~TESBoundAnimObject();
-};
-// A form's name.  src: PC_PDB_2019 (class name and field name)
-class TESFullName : public BaseFormComponent {
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString fullName;   // +08
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)

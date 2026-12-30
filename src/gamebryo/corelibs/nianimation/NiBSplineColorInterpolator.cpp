@@ -9,6 +9,7 @@
 #include "shared/NiBinaryStream.h"
 #include "BSFixedString.h"
 #include "shared/NiColorA.h"
+#include "types/NiBSplineBasisData.h"
 
 // @f4 0x141c36410
 namespace ns_NiBSplineColorInterpolator_CopyMembers {
@@ -294,7 +295,6 @@ struct NiColorA {
 };
 
 // Stand-in: a cached object at +0x20, a rectangle at +0x30 and an index at +0x40.
-class NiBSplineBasisData;
 struct NiBSplineColorInterpolator {
     void* unk00;
     void* unk08;

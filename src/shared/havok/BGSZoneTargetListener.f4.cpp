@@ -6,6 +6,7 @@
 #include "NiPointer.h"
 #include "hknpCollisionTypes.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
 
 // @f4 0x14062fc60
 namespace ns_BGSZoneTargetListener_AddZoneTargetPair {
@@ -68,7 +69,6 @@ typedef hkHandle<hkUint32, 0x7fffffff, hknpMotionIdBaseDiscriminant> hknpMotionI
 
 
 
-struct hknpMaterialIdBaseDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant> hknpMaterialIdBase;
 
 // src: PDB 1.10.155 (class and members)

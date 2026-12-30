@@ -12,6 +12,7 @@
 #include "havok_base.h"
 #include "shared/hkbVariableBindingSet.h"
 #include "hkbContext.h"
+#include "types/hkbNodeInfo.h"
 
 // @f4 0x141ef26b0
 namespace ns_hkbRotateCharacterModifier_ctor {
@@ -80,7 +81,6 @@ public:
     hkBool m_hasEnableChanged;                     // 0x31
 };
 
-class hkbNodeInfo;
 
 class hkbNode : public hkbBindable
 {

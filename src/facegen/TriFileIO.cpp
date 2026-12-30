@@ -22,12 +22,11 @@
 #include "types/ShortVert.h"
 #include "types/FffTriMorphS.h"
 #include "types/ScrapHeap.h"
+#include "types/FffTriDiffMorphS.h"
+#include "types/FffTriStatMorphS.h"
 
 // @f4 0x1429347a0
 namespace ns_FffTriFileDataS_GetDiffMorph {
-struct FffTriDiffMorphS {
-    char data[0x38];
-};
 struct FffTriFileDataS {
     FffTriDiffMorphS* diffMorphList_pBuffer;  // 00
     char pad08[8];
@@ -325,9 +324,6 @@ BSFixedString const& FffTriFileDataS::GetDMName(unsigned int auiIndex) const
 
 // @f4 0x142934a70
 namespace ns_FffTriFileDataS_GetStatMorph {
-struct FffTriStatMorphS {
-    char data[0x30];
-};
 struct FffTriFileDataS {
     char pad00[0x18];
     FffTriStatMorphS* statMorphList_pBuffer;  // 18
@@ -1118,10 +1114,6 @@ LocalC::LocalC()
 
 // @f4 0x142935d00
 namespace ns_FffTriMorphS_ctor {
-struct FffTriMorphS {
-    char pad00[8];
-    uint8_t cType;  // 08
-};
 void BSFixedString_ctor(FffTriMorphS* object);
 
 // Initializes through BSFixedString_ctor and sets the kind at +8 to 2.
@@ -1484,21 +1476,7 @@ template <class A> struct FunctorScope
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& functor,
 				   unsigned int reserveSize, unsigned int itemSize);
 
-class ShortVert
-{
-	unsigned char m_storage[6];
-};
 
-class ScrapHeap;
-class BSScrapArrayAllocator
-{
-public:
-	void Deallocate();
-
-	ScrapHeap* data;
-	unsigned int capacity;
-	unsigned char m_padding[8];
-};
 
 template <class T, class A = BSScrapArrayAllocator>
 class BSTArray : public BSScrapArrayAllocator, public BSTArrayBase

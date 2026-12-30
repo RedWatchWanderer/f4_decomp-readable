@@ -6493,10 +6493,6 @@ void MemoryManager_UpdateInitState(void*, void*);
 void* MemoryManager_GetThreadScrapHeap(void*);
 void* ScrapHeap_Allocate(void*, int, int);
 
-struct TESObjectREFR {
-    uint8_t pad0[0x28];
-    uint32_t m_uiRefCount;
-};
 
 struct Entry {
     void* vtable;

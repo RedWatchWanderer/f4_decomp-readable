@@ -48,6 +48,12 @@
 #include "shared/ObjectData.h"
 #include "shared/BGSLocalizedString.h"
 #include "types/BGSImpactDataSet.h"
+#include "types/BGSHeadPart.h"
+#include "types/BGSColorForm.h"
+#include "types/TESActorBaseData.h"
+#include "types/BGSMovementType.h"
+#include "types/TESFullName.h"
+#include "types/TESDescription.h"
 
 // @f4 0x1405fd050
 namespace ns_TESRace_lambda_3917b636_operator_call {
@@ -1084,11 +1090,6 @@ extern "C" void TESRace_SetDefaultVoiceType(TESRace* self, int32_t index, BGSVoi
 
 // @f4 0x140602bf0
 namespace ns_TESRace_GetDefaultHeadPart {
-struct BGSHeadPart
-{
-    std::aligned_storage<0x74, 4>::type entryState;
-    uint32_t eType;
-};
 
 struct EntryArray
 {
@@ -4814,9 +4815,6 @@ TESFile* TESForm_GetFile(TESForm* apForm, int aiIndex);
 void TESForm_AddCompileIndex(uint32_t& auiFormID, TESFile* apFile);
 TESForm* TESForm_GetFormByNumericID(uint32_t auiFormID);
 
-class BGSColorForm : public TESForm
-{
-};
 
 class BGSTextureSet : public TESForm
 {
@@ -4855,11 +4853,6 @@ public:
     HeadPartType eType;
 };
 
-class TESActorBaseData
-{
-public:
-    void SetFlagBit(int aiFlag, bool abSet, bool abUpdate);
-};
 
 class TESNPC : public TESForm
 {
@@ -7916,23 +7909,9 @@ bool TESForm_InitItemTT_BGSDebris_TESForm_DefaultFormIDResolver_BGSDebris(BGSDeb
 }   // namespace ns_TESForm_InitItemTT_BGSDebris_TESForm_DefaultFormIDResolver_BGSDebris
 
 // @f4 0x14060ab00
-namespace ns_TESForm_InitItemTT_BGSMovementType {
 class TESFile;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    TESFile* GetFile(int aIndex);
-    static void AddCompileIndex(unsigned int& aFormID, TESFile* apFile);
-};
-
-class BGSMovementType : public TESForm
-{
-public:
-    virtual ~BGSMovementType();
-};
 
 TESForm* TESForm_GetFormByNumericID(unsigned int aFormID);
 
@@ -7947,7 +7926,6 @@ bool TESForm_InitItemTT_BGSMovementType(BGSMovementType** apSlot, unsigned int& 
     }
     return true;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSMovementType
 
 // @f4 0x14060ab80
 namespace ns_TESForm_InitItemTT_TESRace_TESForm_DefaultFormIDResolver_TESRace {
@@ -10600,16 +10578,7 @@ template void InstantiateVtable<TESRace>();
 
 // @f4 0x14060d7e0
 namespace ns_TESRace_vector_deleting_dtor_2 {
-// src: RTTI, TESRace base classes in vtable order
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString fullName;
-};
 
-class TESDescription : public BaseFormComponent
-{
-};
 
 // src: reasoned layout of the components preceding TESDescription
 class RaceFormWithName : public TESForm
@@ -13432,7 +13401,6 @@ float BoundAnimationData::QDuration()
 }   // namespace ns_BoundAnimationData_QDuration
 
 // @f4 0x14060fc80
-namespace ns_BGSAttackData_QFlag {
 struct BGSAttackData
 {
     unsigned int unk00;
@@ -13452,7 +13420,6 @@ bool BGSAttackData::QFlag(unsigned int mask) const
 {
     return (Data_uiFlags & mask) != 0;
 }
-}   // namespace ns_BGSAttackData_QFlag
 
 // @f4 0x14060fc90
 namespace ns_BGSMovementType_QFlightAngleGain {

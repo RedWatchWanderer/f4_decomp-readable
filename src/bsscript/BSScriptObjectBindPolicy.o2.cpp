@@ -9534,10 +9534,6 @@ int32_t BSScript_ObjectBindPolicy_GetStringSaveSize(BSScript_ObjectBindPolicy_Ge
 
 // @f4 0x1426e48a0
 namespace ns_BSScript_ObjectBindPolicy_WriteString {
-struct BSFixedString
-{
-    const char* pData;
-};
 
 struct StreamBuffer
 {
@@ -11341,10 +11337,6 @@ void BSTScatterTableBase::KillTable(ClearAttachedScriptsFunctor& aFunctor, bool 
 
 // @f4 0x1426e7bb0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_56_BSScriptObjectBindPolicy {
-struct BSFixedString
-{
-    const void* pData;
-};
 
 struct CachedMessage
 {

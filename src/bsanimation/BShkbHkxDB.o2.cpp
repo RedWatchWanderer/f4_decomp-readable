@@ -17,12 +17,12 @@
 #include "shared/SlotBlock.h"
 #include "shared/IBSTCreator.h"
 #include "types/hkBool.h"
+#include "types/hkbBehaviorGraph.h"
 
 // @f4 0x1414ab050
 namespace ns_LoadedBehavior_scalar_deleting_dtor {
 struct LoadedBehavior;
 
-class hkbBehaviorGraph;
 struct LoadedBehavior
 {
     hkbBehaviorGraph* spLoadedBehavior; // +0x0

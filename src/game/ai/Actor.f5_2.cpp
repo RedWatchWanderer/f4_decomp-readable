@@ -69,6 +69,9 @@
 #include "types/ExtraDataList.h"
 #include "types/NiNode.h"
 #include "types/BSFadeNode.h"
+#include "types/BGSSoundCategory.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiIntegerExtraData.h"
 
 // @f4 0x140d72380
 namespace ns_Actor_CanRun {
@@ -1516,7 +1519,6 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
 #pragma push_macro("F4_SLOTS10")
 namespace ns_Actor_UpdateSoundCallBack {
 class BGSNote;
-class BGSSoundCategory;
 class BGSSoundOutput;
 class SubtitleManager;
 class TESIdleForm;
@@ -3073,10 +3075,6 @@ public:
     }
 };
 struct Process;
-struct TESObjectCELL {
-    char form[0x44];
-    unsigned char cCellState;
-};
 class Actor {
 public:
     virtual void unk_000();
@@ -4655,7 +4653,6 @@ class NiNode;
 class NiSwitchNode;
 class NiRTTI;
 class NiTimeController;
-class NiExtraDataContainer;
 class ActorValueInfo;
 class BGSTextureSet;
 class BGSDismembermentManager;
@@ -4705,10 +4702,6 @@ public:
 };
 
 class BSShaderTextureSet : public NiRefObject {};
-class NiIntegerExtraData : public NiExtraData {
-public:
-    int m_iValue;
-};
 class bhkNPCollisionObject : public NiRefObject {
 public:
     NiAVObject *m_pkSceneObject;

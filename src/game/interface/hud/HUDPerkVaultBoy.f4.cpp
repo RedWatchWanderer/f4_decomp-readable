@@ -14,6 +14,8 @@
 #include "BSTSingletonSDM.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BGSPerk.h"
+#include "types/ApplyColorUpdateEvent.h"
+#include "types/HUDPerkVaultBoySwfDisplayEvent.h"
 
 // @f4 0x140a76600
 namespace ns_HUDPerkVaultBoy_dtor {
@@ -36,7 +38,6 @@ public:
     virtual ~BSTValueEventSink() {if(BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent)BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent->source.UnregisterSink(this);}
 };
 template<class T>class BSTValueEventSource {unsigned char storage[16];public:virtual ~BSTValueEventSource();};
-struct ApplyColorUpdateEvent;
 class BSGFxShaderFXTarget:public BSGFxDisplayObject,public BSTEventSink<ApplyColorUpdateEvent> {unsigned char storage[88];public:virtual ~BSGFxShaderFXTarget();};
 class HUDComponentBase:public BSGFxShaderFXTarget {unsigned char storage[72];public:virtual ~HUDComponentBase();};
 class HUDPerkVaultBoy:public HUDComponentBase {
@@ -1183,7 +1184,6 @@ public:
 };
 
 
-class HUDPerkVaultBoySwfDisplayEvent : public BSTValueEvent<HUDPerkVaultBoyData> {};
 
 
 template <class T>

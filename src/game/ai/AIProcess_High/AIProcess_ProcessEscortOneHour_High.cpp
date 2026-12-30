@@ -20,6 +20,7 @@
 #include "shared/TESPackageData.h"
 #include "types/BGSListForm.h"
 #include "types/ActorPackageData.h"
+#include "types/CachedValues.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager
 inline void operator delete(void* apPtr)
@@ -35,7 +36,6 @@ class TESWorldSpace;
 class TESContainer;
 class TESObjectSTAT;
 class BSPathingAvoidNodeArray;
-class CachedValues;
 struct MiddleLowProcessData;
 struct MiddleHighProcessData;
 template <class T, int N> class BSTSmallArray;

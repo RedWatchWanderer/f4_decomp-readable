@@ -15,13 +15,12 @@
 #include "havok_base.h"
 #include "types/hkLocalFrame.h"
 #include "hkbContext.h"
+#include "types/hkbHandle.h"
 
 // @f4 0x141ed2ad0
 namespace ns_hkbEvaluateHandleModifier_ctor {
 struct hkbEvaluateHandleModifier;
 
-class hkbHandle;
-class hkReferencedObject;
 struct hkbEvaluateHandleModifier
 {
     void* m0; // +0x0

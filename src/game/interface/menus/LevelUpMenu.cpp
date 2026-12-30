@@ -30,6 +30,8 @@
 #include "types/BGSPerk.h"
 #include "types/IPromptMenuRequest.h"
 #include "types/BSInputEnableManager.h"
+#include "types/PerkAccumulatorFunc.h"
+#include "types/BSInputEnableLayer.h"
 
 // @f4 0x140b37fc0
 namespace ns_LevelUpMenu_lambda_3917b636_operator_call {
@@ -864,7 +866,6 @@ void PerkAccumulatorFunc::CreatePerkObject(const BGSPerk *apPerk, unsigned auiCu
 
 // @f4 0x140b39f00
 namespace ns_PerkAccumulatorFunc_PopulateItem {
-class PerkAccumulatorFunc;
 struct Object { const char* text; };
 struct ObjectInterface {void* methods; void* movie;};
 struct Value;
@@ -2086,9 +2087,6 @@ public:
     const char* data;
 };
 
-struct BSInputEnableLayer {
-    uint32_t uiLayerID;
-};
 
 struct LevelUpPromptRequest {
     void** vtable;

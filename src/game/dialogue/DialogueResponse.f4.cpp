@@ -12,6 +12,9 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BGSCameraShot.h"
 #include "types/BGSCameraPath.h"
+#include "types/TESTopic.h"
+#include "types/TESConditionItem.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140ca1bf0
 class BSFixedStringCS {
@@ -22,10 +25,8 @@ public:
 extern void BSFixedString_ctor(BSFixedString *);
 extern BSFixedStringCS &BSFixedStringCS_operator_shl(BSFixedStringCS *, const char *);
 extern BSFixedString &BSFixedString_operator_shl(BSFixedString *, const char *);
-class TESTopic;
 class BGSVoiceType;
 class TESIdleForm;
-class TESConditionItem;
 class TESResponse {
 public:
   struct RespData {
@@ -112,7 +113,6 @@ template <class T, class H> class BSPointerHandle : public H {
 public:
   NiPointer<T> get() const;
 };
-class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 struct BSHandleEntry {
   unsigned int uiState;
@@ -142,10 +142,6 @@ public:
   }
 };
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-  BGSVoiceType *GetVoiceType() const;
-};
 class TESQuest {
 public:
   RefHandle GetAliasedRef(unsigned) const;

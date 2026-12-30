@@ -84,7 +84,6 @@ void hkaSkeletonUtils_transformLocalPoseToModelPose(uint64_t numTransforms,uint6
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkaSkeletonUtils_transformLocalBoneToModelBone {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -92,10 +91,6 @@ namespace ns_hkaSkeletonUtils_transformLocalBoneToModelBone {
 #define g_vectorfConstants g_vectorfConstants_2
 
 
-class hkaSkeletonUtils {
-public:
-    static void transformLocalBoneToModelBone(int, const short *, const hkQsTransformf *, hkQsTransformf &);
-};
 
 // src: PC_PDB_2019 0x1418853d0
 void hkaSkeletonUtils::transformLocalBoneToModelBone(int boneIndex, const short *parentIndices,
@@ -107,7 +102,6 @@ void hkaSkeletonUtils::transformLocalBoneToModelBone(int boneIndex, const short 
         parent = parentIndices[parent];
     }
 }
-}   // namespace ns_hkaSkeletonUtils_transformLocalBoneToModelBone
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
@@ -156,7 +150,6 @@ void hkaSkeletonUtils::transformModelPoseToWorldPose(int numTransforms, const hk
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkaSkeletonUtils_transformWorldPoseToModelPose {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -164,10 +157,6 @@ namespace ns_hkaSkeletonUtils_transformWorldPoseToModelPose {
 #define g_vectorfConstants g_vectorfConstants_2
 
 
-class hkaSkeletonUtils {
-public:
-    static void transformWorldPoseToModelPose(int, const hkQsTransformf &, const hkQsTransformf *__restrict, hkQsTransformf *__restrict);
-};
 
 // src: PC_PDB_2019 0x141885710
 void hkaSkeletonUtils::transformWorldPoseToModelPose(int numTransforms, const hkQsTransformf &worldFromModel,
@@ -175,7 +164,6 @@ void hkaSkeletonUtils::transformWorldPoseToModelPose(int numTransforms, const hk
     for (int i = 0; i < numTransforms; ++i)
         poseModelOut[i].setMulInverseMul(worldFromModel, poseWorld[i]);
 }
-}   // namespace ns_hkaSkeletonUtils_transformWorldPoseToModelPose
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
@@ -218,7 +206,6 @@ void hkaSkeletonUtils::transformLocalPoseToWorldPose(int numTransforms, const sh
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkaSkeletonUtils_transformWorldPoseToLocalPose {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -226,11 +213,6 @@ namespace ns_hkaSkeletonUtils_transformWorldPoseToLocalPose {
 #define g_vectorfConstants g_vectorfConstants_2
 
 
-class hkaSkeletonUtils {
-public:
-    static void transformWorldPoseToLocalPose(int, const short *, const hkQsTransformf &,
-                                               const hkQsTransformf *__restrict, hkQsTransformf *__restrict);
-};
 
 // src: PC_PDB_2019 0x141885aa0
 void hkaSkeletonUtils::transformWorldPoseToLocalPose(int numTransforms, const short *parentIndices,
@@ -242,7 +224,6 @@ void hkaSkeletonUtils::transformWorldPoseToLocalPose(int numTransforms, const sh
         poseLocalOut[i].setMulInverseMul(worldFromParent, poseWorld[i]);
     }
 }
-}   // namespace ns_hkaSkeletonUtils_transformWorldPoseToLocalPose
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
@@ -292,7 +273,6 @@ void hkaSkeletonUtils::blendPoses(unsigned int numBones, const hkQsTransformf *_
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkaSkeletonUtils_blendPosesNoAlias {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -300,12 +280,6 @@ namespace ns_hkaSkeletonUtils_blendPosesNoAlias {
 #define g_vectorfConstants g_vectorfConstants_2
 
 
-class hkaSkeletonUtils {
-public:
-    static void blendPosesNoAlias(unsigned int numBones, const hkQsTransformf *__restrict poseA,
-                                  const hkQsTransformf *__restrict poseB, const float *__restrict weights,
-                                  hkQsTransformf *__restrict poseOut);
-};
 
 // src: PC_PDB_2019 0x141885f30
 void hkaSkeletonUtils::blendPosesNoAlias(unsigned int numBones, const hkQsTransformf *__restrict poseA,
@@ -326,7 +300,6 @@ void hkaSkeletonUtils::blendPosesNoAlias(unsigned int numBones, const hkQsTransf
         poseOut[i].m_rotation.m_vec.setSelect(quatNorm.less(hkSimdFloat32::getConstant<HK_QUADREAL_EPS>()), hkVector4f::getConstant<HK_QUADREAL_0001>(), normRotation.m_vec);
     }
 }
-}   // namespace ns_hkaSkeletonUtils_blendPosesNoAlias
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
@@ -377,7 +350,6 @@ void hkaSkeletonUtils::blendPosesNoAlias(unsigned int numBones, const hkQsTransf
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkaSkeletonUtils_blendPartialPoses {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -385,11 +357,6 @@ namespace ns_hkaSkeletonUtils_blendPartialPoses {
 #define g_vectorfConstants g_vectorfConstants_2
 
 
-class hkaSkeletonUtils {
-public:
-    static void blendPartialPoses(unsigned int numBones, short *bones, const hkQsTransformf *__restrict poseA,
-                                  const hkQsTransformf *__restrict poseB, float weight, hkQsTransformf *__restrict poseOut);
-};
 
 // src: PC_PDB_2019 0x1418861f0
 void hkaSkeletonUtils::blendPartialPoses(unsigned int numBones, short *bones, const hkQsTransformf *__restrict poseA,
@@ -411,7 +378,6 @@ void hkaSkeletonUtils::blendPartialPoses(unsigned int numBones, short *bones, co
         poseOut[b].m_rotation.m_vec.setSelect(quatNorm.less(hkSimdFloat32::getConstant<HK_QUADREAL_EPS>()), hkVector4f::getConstant<HK_QUADREAL_0001>(), normRotation.m_vec);
     }
 }
-}   // namespace ns_hkaSkeletonUtils_blendPartialPoses
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")

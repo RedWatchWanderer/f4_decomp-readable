@@ -18268,7 +18268,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 }   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterLight_CombatObjectBase
 
 // @f4 0x141071a50
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterOffensive_CombatObjectBase {
 
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -18307,7 +18306,6 @@ void* LocalCreator::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterOf
     new (this) IBSTCreator<CombatObjectBase>(flags);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterOffensive_CombatObjectBase
 
 // @f4 0x141071aa0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterParalyze_CombatObjectBase {

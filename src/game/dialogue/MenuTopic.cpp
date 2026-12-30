@@ -27,6 +27,8 @@
 #include "types/TESTopicInfo.h"
 #include "types/MenuOpenCloseEvent.h"
 #include "BSTSingletonSDM.h"
+#include "types/MenuTopicManager.h"
+#include "types/PositionPlayerEvent.h"
 
 // @f4 0x140ca24c0
 namespace ns_MenuTopic_lambda_3917b636_operator_call {
@@ -112,7 +114,6 @@ inline uint32_t storeLast(uint32_t& dest, const uint32_t& value) {
 void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* self, void* sink);
 
 // src: PC_PDB_2019 0x140ca2560
-class BSInputEnableLayer;
 class MenuTopicManager : public BSTSingletonSDM<MenuTopicManager, BSTSingletonSDMOpStaticBuffer>,
                          public BSTEventSink<MenuOpenCloseEvent>,
                          public BSTEventSink<PositionPlayerEvent>
@@ -723,7 +724,6 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
 
 class MenuTopicManager;
 extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
-class BSInputEnableLayer;
 class MenuTopicManager {
   void ClearData();
 
@@ -893,15 +893,7 @@ void MenuTopicManager_SetOutofDialogueMenuTimer(Self* self, float value)
 }
 
 // @f4 0x140ca30d0
-namespace ns_MenuTopicManager_UpdateOutofDialogueMenuTimer {
-struct MenuTopicManager;
 
-struct MenuTopicManager
-{
-	char pad00[0x2c];
-	float fNotInMenuTimer;
-    void UpdateOutofDialogueMenuTimer();
-};
 
 extern float appTimer_fDelta;
 
@@ -910,7 +902,6 @@ void MenuTopicManager::UpdateOutofDialogueMenuTimer()
 	float v0 = fNotInMenuTimer - appTimer_fDelta;
 	fNotInMenuTimer = v0;
 }
-}   // namespace ns_MenuTopicManager_UpdateOutofDialogueMenuTimer
 
 // @f4 0x140ca30f0
 // Does nothing (an empty override or callback).
@@ -1135,7 +1126,6 @@ inline void SaveRef(BGSSaveGameBuffer* buffer, const ObjectRefHandle& handle)
         ref.m_pointer->DecRefCount();
 }
 
-class PositionPlayerEvent;
 class BSTSmartPointerIntrusiveRefCount;
 
 

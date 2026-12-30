@@ -35,6 +35,11 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpShapeQueryInfo.h"
+#include "types/TESObjectCELL.h"
+#include "havok_base.h"
+#include "TESObjectREFR.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x140060f10
 class HeightField {
@@ -2350,7 +2355,6 @@ int BSTBTreePolicy_InsertEntry_TESObjectREFR_BSTScrapSet(Object2* arpNode, Objec
 
 // @f4 0x140063b00
 namespace ns_BSTBTreePolicy_InsertEntryAtRoot_TESObjectREFR_BSTScrapSet {
-class TESObjectREFR;
 
 template <class T>
 class BSTScrapSet {
@@ -2360,11 +2364,6 @@ public:
 	};
 };
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-	void* Allocate(unsigned int auiSize) const;
-	ScrapHeap* pArena;
-};
 
 template <class Key, class Value, class EntryT, class Alloc, int Size, int Unk>
 class BSTBTreePolicy : public Alloc {
@@ -4334,7 +4333,6 @@ bool BSTScatterTableBase_GetAtImpl_int_TESObjectCELL(HashTable* table, const uin
 namespace ns_BSTScatterTableBase_GetAtImpl_TESObjectCELL_BSTSetKeyValuePolicy {
 // src: PC_PDB_2019 0x140066890
 
-class TESObjectCELL;
 
 namespace BSCRC32
 {
@@ -5540,16 +5538,6 @@ struct hknpCollisionResult
     uint8_t unknown000[0x60];
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    // src: PC_PDB_2019 0x14174c9b0 (hkMemoryAllocator::bufFree)
-    virtual void bufFree(void* p, int numBytes);
-};
 
 template <typename T>
 class hkArrayBase
@@ -6582,7 +6570,6 @@ unsigned short hkRelArray::getSize() const
 }   // namespace ns_hkRelArray_hkcdVertex_getSize
 
 // @f4 0x140069090
-namespace ns_hknpShapeInstance_getTransform {
 // src: PC_PDB_2019 0x140069090  hknpShapeInstance::getTransform
 struct hkTransformf;
 
@@ -6595,7 +6582,6 @@ const hkTransformf& hknpShapeInstance::getTransform() const
 {
     return *(const hkTransformf*)this;
 }
-}   // namespace ns_hknpShapeInstance_getTransform
 
 // @f4 0x1400690a0
 namespace ns_hkTransformf_getTranslation_HeightFieldCaster {

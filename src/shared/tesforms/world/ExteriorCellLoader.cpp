@@ -35,6 +35,7 @@
 #include "shared/HandleManager.h"
 #include "types/TESObjectCELL.h"
 #include "types/NiNode.h"
+#include "types/TESObjectLAND.h"
 
 // @f4 0x140391250
 namespace ns_ExteriorCellLoader_lambda_3917b636_operator_call {
@@ -602,7 +603,6 @@ extern "C" const char str_CellLoaderTask_for_interior_cell_s_08X[];
 extern "C" const char str_CellLoaderTask_for_interior_cell_NONE_ca[];
 extern "C" const char str_CellLoaderTask_for_cell_i_i[];
 
-class TESObjectCELL;
 struct CellLoaderTask {
     uint8_t unk00[0x48];
     TESObjectCELL* CellData_pCell;
@@ -992,7 +992,6 @@ void ExteriorCellLoader_CancelAllCellLoads(void)
 }
 
 // @f4 0x140392ed0
-namespace ns_ExteriorCellLoader_TryCancelInterior {
 // addr: 0x140392ed0
 // src: reasoned
 
@@ -1043,7 +1042,6 @@ void ExteriorCellLoader::TryCancelInterior(unsigned int key)
     }
     if (this) BSReadWriteLock_UnlockWrite(this);
 }
-}   // namespace ns_ExteriorCellLoader_TryCancelInterior
 
 // @f4 0x140392f80
 struct Obj {
@@ -1079,7 +1077,6 @@ void ExteriorCellLoader::FinishLoadingAllQueuedCells()
 namespace ns_ExteriorCellLoader_LoadCellData {
 // src: PC_PDB_2019 0x140392fd0
 
-class TESObjectLAND;
 class TESWorldSpace;
 class TESObjectCELL;
 class TESDataHandler;
@@ -1190,13 +1187,6 @@ public:
     float GetExteriorWaterHeight();
 };
 
-class TESObjectLAND
-{
-public:
-    bool LoadVertices(bool abFirst, bool abSecond);
-    void DrawLandBorder(bool abBorder, unsigned int auiColor);
-    NiPoint2 GetMinMaxLandHeight();
-};
 
 class TESWorldSpace
 {
@@ -1532,11 +1522,6 @@ struct CellLoaderMap : CellLoaderHash, CellLoaderTable
 {
 };
 
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 extern "C" void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock);
@@ -3255,7 +3240,6 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-class QueuedFile;
 struct CellLoaderTask {
     void* vtable;
     uint64_t unk08[12];

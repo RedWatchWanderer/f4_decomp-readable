@@ -1655,11 +1655,6 @@ begin:
 namespace ns_hkAlgorithm_quickSortRecursive_triInfo_sortByIndex {
 // src: PDB 1.10.155
 
-struct triInfo {
-    uint64_t m_key;
-    int32_t m_index;
-    uint32_t pad;
-};
 struct sortByIndex {
     __forceinline bool operator()(const triInfo& a, const triInfo& b) const {
         return a.m_index < b.m_index;
@@ -1711,11 +1706,6 @@ begin:
 namespace ns_hkAlgorithm_quickSortRecursive_triInfo_sortByKey {
 // src: PDB 1.10.155
 
-struct triInfo {
-    uint64_t m_key;
-    int32_t m_index;
-    uint32_t pad;
-};
 struct sortByKey {
     __forceinline bool operator()(const triInfo& a, const triInfo& b) const {
         return (a.m_key < b.m_key) || (a.m_key == b.m_key && a.m_index < b.m_index);
@@ -1876,9 +1866,6 @@ inline hkMemoryAllocator& getAllocator()
     return hkContainerTempAllocator_s_alloc;
 }
 
-struct triInfo {
-    char bytes[0x10];
-};
 
 struct Array {
     triInfo* m_data;   // 00

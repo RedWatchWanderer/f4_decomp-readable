@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "NiAVObject.h"
+#include "types/BSFaceGenPendingHeadData.h"
 
 // @f4 0x140679c10
 namespace ns_BSFaceGenManager_UpdatePendingCustomizationTextures {
@@ -47,10 +48,6 @@ void BGSCharacterTint_Entries_CopyFrom(TintArray* dst, TintArray* src);
 void* TESNPC_GetTintingTemplate(Actor* actor);
 void BGSCharacterTint_Entries_MakeContiguous(TintArray* dst, void* src);
 
-struct BSFaceGenPendingHeadData {
-    uint8_t unk00[0x83];
-    bool bCustomizationPending;                     // +0x83
-};
 
 struct PendingCustomizationData {
     Actor* actor;                    // +0x00

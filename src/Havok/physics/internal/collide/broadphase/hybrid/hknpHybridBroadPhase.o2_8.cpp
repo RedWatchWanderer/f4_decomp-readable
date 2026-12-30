@@ -14,6 +14,8 @@
 #include "shared/Shape.h"
 #include "shared/Walker.h"
 #include "shared/hknpQueryFilterData.h"
+#include "hknpCollisionTypes.h"
+#include "types/hknpShapeKeyMask.h"
 
 // @f4 0x14178f300
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpHybridBroadPhase {
@@ -38,8 +40,6 @@ struct hknpShapeKeyPath
 
 // The query being run (0x38 bytes).
 class hknpCollisionFilter;
-class hknpShape;
-class hknpBody;
 struct hknpClosestPointsQuery
 {
     hknpCollisionFilter* unk00;                // 0x00
@@ -53,7 +53,6 @@ struct hknpClosestPointsQuery
 
 // The per-shape context of the query (0x60 bytes).
 class hkTransformf;
-class hknpShapeKeyMask;
 struct hknpShapeQueryInfo
 {
     hknpShapeQueryInfo(const hknpShapeQueryInfo& other)

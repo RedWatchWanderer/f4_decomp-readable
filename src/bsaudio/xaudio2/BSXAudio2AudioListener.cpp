@@ -9,6 +9,8 @@
 #include <emmintrin.h>
 #include "NiPoint3.h"
 #include "types/X3DAUDIO_CONE.h"
+#include "types/_D3DVECTOR.h"
+#include "types/X3DAUDIO_LISTENER.h"
 
 // @f4 0x141af5580
 namespace ns_BSXAudio2AudioListener_ctor {
@@ -52,19 +54,7 @@ namespace ns_BSXAudio2AudioListener_SetPosition {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 extern const float fSecondsPerMillisecondC_BSXAudio2AudioListener; // fSecondsPerMillisecondC
 
-struct _D3DVECTOR {
-    float x;
-    float y;
-    float z;
-};
 
-struct X3DAUDIO_LISTENER {
-    _D3DVECTOR OrientFront;
-    _D3DVECTOR OrientTop;
-    _D3DVECTOR Position;
-    _D3DVECTOR Velocity;
-    X3DAUDIO_CONE* pCone;
-};
 
 class BSAudioListener {
 public:

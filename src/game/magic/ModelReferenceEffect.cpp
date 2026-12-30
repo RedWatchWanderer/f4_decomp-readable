@@ -39,6 +39,12 @@
 #include "types/ReferenceEffect.h"
 #include "types/NiRTTI.h"
 #include "types/ModelReferenceEffect.h"
+#include "types/NiNode.h"
+#include "TESObjectREFR.h"
+#include "types/TESRace.h"
+#include "types/bhkWorld.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSLoadFormData.h"
 
 // @f4 0x140c747f0
 namespace ns_ModelReferenceEffect_lambda_3917b636_operator_call {
@@ -77,11 +83,6 @@ bool ModelReferenceEffect_lambda_4b841932_operator_call(void* context, ManagedOb
 namespace ns_ModelReferenceEffect_ctor {
 struct ModelReferenceEffect;
 
-class NiNode;
-class NiAVObject;
-class TESObjectREFR;
-class TESRace;
-class bhkWorld;
 class BGSArtObject;
 class BGSArtObjectCloneTask;
 struct ModelReferenceEffect
@@ -279,11 +280,6 @@ LocalModelReferenceEffect::LocalModelReferenceEffect(ReferenceEffectController& 
 
 // @f4 0x140c74ae0
 namespace ns_ModelReferenceEffect_Get3D {
-class NiAVObject;
-struct ModelReferenceEffect {
-    char m_pad_0x0[0xc8];
-    NiAVObject* spArtObject3D;
-};
 
 NiAVObject* ModelReferenceEffect_Get3D(const ModelReferenceEffect* self) { return self->spArtObject3D; }
 }   // namespace ns_ModelReferenceEffect_Get3D
@@ -302,7 +298,6 @@ private:
 };
 
 class TESFile;
-class TESObjectCELL;
 class BGSArtObject;
 class BGSArtObjectCloneTask;
 
@@ -1812,9 +1807,6 @@ struct LoadBuffer {
     uint8_t unk08[0x20];
 };
 
-struct BGSLoadFormData {
-    uint8_t unk00[0x28];
-};
 
 struct StreamObject {
     void** vtbl;
@@ -1827,7 +1819,6 @@ struct Locals {
     BGSLoadFormData sub;
 };
 
-class NiAVObject;
 struct ModelReferenceEffect {
     uint8_t unk00[0x48];
     void* stream;
@@ -2160,7 +2151,6 @@ uint64_t ConcreteTempEffectFactory_ModelReferenceEffect_9_dtor(uint64_t self)
 
 // @f4 0x140c76b68
 namespace ns_ModelReferenceEffect_vector_deleting_dtor {
-class TESObjectCELL;
 class TESObjectREFR;
 
 

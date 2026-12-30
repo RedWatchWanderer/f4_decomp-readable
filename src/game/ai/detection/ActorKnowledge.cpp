@@ -20,6 +20,8 @@
 #include "shared/RefBase.h"
 #include "MemoryManager.h"
 #include "types/DetectionListener.h"
+#include "AITimeStamp.h"
+#include "types/ActorKnowledge.h"
 
 // @f4 0x140f5d120
 namespace ns_ActorKnowledge_lambda_3917b636_operator_call {
@@ -309,11 +311,6 @@ void ActorKnowledge_ClearDetectionState(HolderAt18* holder)
 // @f4 0x140f5d9e0
 namespace ns_ActorKnowledge_LoadGame {
 struct SaveStream;
-// Small state block restored by AITimeStamp_LoadGame.
-struct AITimeStamp
-{
-    uint8_t data[4];
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -664,10 +661,6 @@ uint32_t ActorKnowledge_lambda_d55cf89d_operator_call(Functor* self, Form** form
 
 // @f4 0x140f5e4e0
 namespace ns_BSTArray_Add_ActorKnowledge {
-struct ActorKnowledge {
-    void* field_00;
-    unsigned int m_uiRefCount;
-};
 
 struct RefPointer {
     RefPointer(ActorKnowledge* source) : object(source)

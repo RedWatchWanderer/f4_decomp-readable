@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "Setting.h"
+#include "shared/BSPathingSearchParameters.h"
 
 // @f4 0x142562420
 // The two floats and the word below come from shared game data; the trailing
@@ -31,12 +32,6 @@ InitRecord* BSPathingSearchParameters_ctor(InitRecord* record) {
 
 // @f4 0x142562460
 namespace ns_BSPathingSearchParameters_Write {
-struct BSPathingSearchParameters {
-    float fPreferredCostFactor;
-    float fTangentSmoothingFactor;
-    uint16_t uiRetryCount;
-    uint16_t uiFlags;
-};
 
 extern "C" void BSPathingSearchParameters_Write(const BSPathingSearchParameters* self, void* obj)
 {

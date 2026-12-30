@@ -52,7 +52,6 @@ namespace ns_NiPSysBoundUpdateModifier_Update {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 
-class NiSwitchNode;
 class BSGeometry;
 class NiTriStrips;
 class NiTriBasedGeom;
@@ -68,20 +67,12 @@ class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
-class NiStream;
 class NiTimeController;
-class NiProperty;
 namespace BSSkin
 {
 class Instance;
 }
 
-// src: PC_PDB_2019 NiRTTI
-struct NiRTTI
-{
-    const char *m_pcName;
-    const NiRTTI *m_pkBaseRTTI;
-};
 
 // src: PC_PDB_2019 NiObject
 class NiObject : public NiRefObject

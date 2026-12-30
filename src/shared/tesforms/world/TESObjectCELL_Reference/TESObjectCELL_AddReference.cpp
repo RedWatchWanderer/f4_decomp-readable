@@ -11,6 +11,7 @@
 #include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/BSCullingProcess.h"
+#include "types/Calendar.h"
 template<class T0, class T1> class BSPointerHandle : public T1 {
 public:
     BSPointerHandle() {}
@@ -33,7 +34,6 @@ class ShadowSceneNode;
 class BGSLoadedReferenceCollection;
 class BGSObjectVisibilityManager;
 class TES;
-class Calendar;
 class ProcessLists;
 class ModelLoader;
 class TaskQueueInterface;
@@ -204,10 +204,6 @@ public:
     IO_TASK_PRIORITY GetCellPriority(const TESObjectCELL* apCell, NiPoint3* apPos);
 };
 
-class Calendar {
-public:
-    unsigned int GetHoursPassed() const;
-};
 
 class ProcessLists {
 public:

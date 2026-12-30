@@ -4,10 +4,10 @@
 #include "havok_base.h"
 #include "types/hkbAttachmentManager.h"
 #include "shared/hkbEvent.h"
+#include "types/hkbPhysicsInterface.h"
 
 // @f4 0x1418c3f40
 class hkbCharacter;
-class hkbPhysicsInterface;
 class hkbRagdollDriver;
 
 class hkbContext {

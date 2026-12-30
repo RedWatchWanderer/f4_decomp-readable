@@ -3974,10 +3974,6 @@ public:
 };
 
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-                      public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,
-                      public IAnimationGraphManagerHolder {
-};
 
 struct BSTScatterTableDefaultKVStorage {
     template <class E>

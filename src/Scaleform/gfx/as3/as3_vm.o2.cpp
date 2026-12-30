@@ -25,6 +25,7 @@
 #include "shared/HandleManager.h"
 #include "shared/MemberValue.h"
 #include "shared/RefObject.h"
+#include "shared/Resource.h"
 
 // @f4 0x142063570
 // src: REASONED initializes the selected object fields to their observed default values.
@@ -11741,14 +11742,7 @@ namespace ns_Scaleform_GFx_AS3_Stage_dtor {
 extern const void* const Scaleform_GFx_AS3_Stage_vftable_RefCountBaseWeakSupport[];   // primary vtable
 extern const void* const Scaleform_GFx_AS3_Stage_vftable_LogBase[];   // vtable of the second base
 
-// Shared object with a plain (non-atomic) reference count.
-struct ASStringNode
-{
-    char     pad00[0x18];
-    int32_t  RefCount;      // 18
-};
 
-struct Resource;
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* state);
 void Scaleform_RefCountNTSImpl_Release(Resource* resource);
@@ -12889,12 +12883,6 @@ extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void* aObject);
 // Destroys the base object.  src: reasoned name
 extern "C" void Scaleform_RefCountImplCore_dtor(void* aSelf);
 
-// The reference-counted object.  src: reasoned name
-struct ASStringNode
-{
-    char pad000[0x18];
-    int RefCount;  // 0x18
-};
 
 // The object being destroyed.  src: reasoned name
 struct WideStringStorage

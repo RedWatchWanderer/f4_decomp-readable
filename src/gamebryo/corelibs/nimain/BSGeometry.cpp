@@ -687,46 +687,14 @@ void BSGeometry_UpdateDownwardPass(ParticleObject* object, ParticleTraversal* tr
 namespace ns_BSGeometry_UpdateSelectedDownwardPass {
 // src: PC_PDB_2019 0x141bb0df0
 // Partial layouts; virtual declarations preserve the inherited slot order.
-class NiCamera;
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
 class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
-class NiObjectGroup;
-class NiControllerManager;
 class PerformOpFunc;
-class NiAlphaProperty;
-class NiCullingProcess;
 
-class NiUpdateData {
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 template <class T, class Owner>
 class NiTFlags {
@@ -769,8 +737,6 @@ public:
     unsigned char userDataThroughLODLevels[0x10];
 };
 
-class NiProperty : public NiObjectNET {};
-class NiShadeProperty : public NiProperty {};
 class BSShaderProperty : public NiShadeProperty {
 public:
     enum EShaderPropertyFlag { BSSP_FLAG_EFFECT_LIGHTING = 62 };
@@ -1026,7 +992,6 @@ void BSGeometry_UpdatePropertyControllers(BSGeometry* apThis, unsigned __int64 a
 namespace ns_BSGeometry_ProcessClone {
 class NiObject;
 class NiCloningProcess;
-class NiNode;
 class BSGeometry;
 
 namespace BSCRC32 {
@@ -1282,14 +1247,8 @@ void BSGeometry::PostLinkObject(NiStream& stream)
 
 // @f4 0x141bb1420
 namespace ns_BSGeometry_UpdateTransforms {
-struct NiUpdateData;
 class BSGeometry;
 
-struct NiUpdateData
-{
-	char pad00[0x14];
-	unsigned int RenderObjects;
-};
 
 class BSGeometry
 {

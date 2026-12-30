@@ -26,6 +26,12 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "BSHandleRefObject.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BaseExtraList.h"
+#include "types/MagicCaster.h"
+#include "types/ExtraMagicCaster.h"
+#include "types/NonActorMagicCaster.h"
 
 // @f4 0x140c77730
 namespace ns_NonActorMagicCaster_Manager_Add {
@@ -385,8 +391,6 @@ struct BSActiveGraphIfInactiveEvent;
 struct BGSInventoryListEvent {
     struct Event;
 };
-class TESObjectCELL;
-struct LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
 
@@ -547,16 +551,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 
 
-// A list of extra data.  src: PC_PDB_2019 BaseExtraList
-class BaseExtraList {
-public:
-    // src: f4decomp_symbols.json (BaseExtraList::GetExtraData)
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
 // Extra data attached to a reference.  src: PC_PDB_2019 ExtraDataList
 class ExtraDataList : public BSIntrusiveRefCounted {
@@ -572,21 +566,8 @@ public:
     BSReadWriteLock ExtraRWLock;
 };
 
-// Something that casts spells.  src: PC_PDB_2019 MagicCaster (virtuals read from the vtable)
-class MagicCaster {
-public:
-    virtual ~MagicCaster();
-    // src: f4decomp_symbols.json (MagicCaster::Update)
-    virtual void Update(float afDelta);
-};
 
-// A caster kept in a reference's extra data.  src: PC_PDB_2019 ExtraMagicCaster (bases)
-class ExtraMagicCaster : public BSExtraData, public MagicCaster {
-};
 
-// The caster of a reference that is not an actor.  src: PC_PDB_2019 NonActorMagicCaster (bases)
-class NonActorMagicCaster : public ExtraMagicCaster {
-};
 
 // The time step of the caster update.
 extern float appTimer_fDelta;

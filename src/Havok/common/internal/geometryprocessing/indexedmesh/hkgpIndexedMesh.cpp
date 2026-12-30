@@ -15,6 +15,7 @@
 #include "shared/HashSlot.h"
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
+#include "shared/Edge.h"
 
 // @f4 0x141978040
 namespace ns_hkgpIndexedMesh_ctor {
@@ -2549,11 +2550,6 @@ template void hkArrayBase<hkgpIndexedMeshDefinitions::Vertex*>::_pushBack(hkMemo
 namespace ns_hkArrayBase_hkgpIndexedMeshDefinitions_Edge_pushBack {
 struct LocalPtrArray;
 
-struct Edge
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 struct TwoQwordEntryArray
 {

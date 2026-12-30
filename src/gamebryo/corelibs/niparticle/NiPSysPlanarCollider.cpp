@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "shared/RefCounted.h"
 #include "types/NiRTTI.h"
+#include "types/NiPSysSpawnModifier.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c75330
 namespace ns_NiPSysPlanarCollider_CopyMembers {
@@ -186,12 +188,10 @@ void SaveBinary(NiPSysPlanarColliderStreamView* collider, ColliderStream& stream
 
 // @f4 0x141c75710
 namespace ns_NiPSysPlanarCollider_ctor {
-class NiPSysSpawnModifier;
 struct NiPSysPlanarCollider;
 struct Object2;
 struct Object3;
 
-class NiAVObject;
 struct NiPSysPlanarCollider
 {
     void* m0; // +0x0

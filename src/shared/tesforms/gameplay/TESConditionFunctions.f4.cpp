@@ -32,13 +32,13 @@
 #include "Actor.h"
 #include "shared/BGSPackageDataList.h"
 #include "types/BaseExtraList.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSStoryEvent.h"
 
 // @f4 0x1404c94e0
 namespace ns_Script_CurrentFurnitureHasKeywordConditionFunction {
-class TESObjectCELL;
 class Actor;
 class TESObjectREFR;
-class TBO_InstanceData;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -1277,7 +1277,6 @@ public:
 // The condition data the function reads.  src: PC_PDB_2019
 class TESObjectREFR;
 class TESQuest;
-class BGSStoryEvent;
 struct ConditionCheckParams
 {
     void* pActionRef;         // 0x00
@@ -2052,10 +2051,6 @@ uint32_t AIProcess::ForEachEquippedItem(uint8_t a_kind, const Functor& a_functor
 // @f4 0x1404dcbe0
 namespace ns_TESObjectREFR_ForEachInventoryItem_GetItemCountFunctor {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

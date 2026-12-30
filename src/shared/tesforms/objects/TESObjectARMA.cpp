@@ -31,6 +31,7 @@
 #include "types/BGSModelMaterialSwap.h"
 #include "types/TESObject.h"
 #include "types/TESRaceForm.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x14032dd10
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -118,7 +119,6 @@ bool TESObjectARMA_lambda_4b841932_operator_call(void* context, ManagedObject* c
 // @f4 0x14032de20
 namespace ns_TESObjectARMA_ctor {
 class BGSTextureSet;
-class BGSListForm;
 class BGSArtObject;
 class TESRace;
 
@@ -623,9 +623,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -984,9 +981,6 @@ void* TESObjectARMA_GetBipedTESModel(char* self, int which)
 
 // @f4 0x14032f0e0
 namespace ns_TESObjectARMA_GetBipedTESModel1stPerson {
-struct BSFixedString {
-    const char* pData;
-};
 
 struct TESModel {
     const void* dispatch;
@@ -1712,10 +1706,6 @@ extern "C" Result* BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3_ctor(R
 
 // @f4 0x140330060
 namespace ns_BSTScatterTableEntry_ctor_NiPoint3 {
-// src: reasoned
-struct BSFixedString {
-    const char* pData;
-};
 
 // src: reasoned
 extern BSFixedString* BSFixedString_ctor_2(BSFixedString* self, const char* text);

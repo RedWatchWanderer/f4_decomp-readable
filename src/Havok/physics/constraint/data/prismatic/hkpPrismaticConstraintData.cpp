@@ -12,6 +12,7 @@
 #include "shared/hkObj.h"
 #include "shared/hkpSolverResults.h"
 #include "types/hkpConstraintMotor.h"
+#include "types/hkpConstraintData.h"
 
 // @f4 0x14192eff0
 namespace ns_hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag {
@@ -63,12 +64,10 @@ extern const __m128 g_vectorfConstants_29_m128_f32_0;
 extern const __m128 g_vectorfConstants_30_m128_f32_0;
 extern const __m128 g_vectorfConstants_31_m128_f32_0;
 
-class hkpConstraintMotor;
 
 // The byte offset of a member, computed as Havok does.  src: modding community (Havok headers)
 #define HK_OFFSET_OF(CLASS, MEMBER) int(reinterpret_cast<unsigned __int64>(&(reinterpret_cast<CLASS*>(16)->MEMBER)) - 16)
 
-class hkpConstraintMotor;
 
 // The byte offset of a member, computed as Havok does.  src: modding community (Havok headers)
 #define HK_OFFSET_OF(CLASS, MEMBER) int(reinterpret_cast<unsigned __int64>(&(reinterpret_cast<CLASS*>(16)->MEMBER)) - 16)
@@ -246,9 +245,6 @@ namespace ns_hkpPrismaticConstraintData_setInWorldSpace {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
-class hkpConstraintData : public hkReferencedObject {
-    hkUlong m_userData;
-};
 
 class hkpPrismaticConstraintData : public hkpConstraintData {
     struct Atoms {
@@ -417,14 +413,6 @@ namespace ns_hkpPrismaticConstraintData_isValid {
 
 extern const float real_3727c5ac;
 
-class hkpConstraintData
-{
-public:
-    virtual void Slot00(); virtual void Slot01(); virtual void getClassType();
-    virtual void deleteThisReferencedObject(); virtual void getType(); virtual void getConstraintInfo();
-    virtual hkBool isValid() const;
-    char pad08[0x20 - 8];
-};
 
 class hkpPrismaticConstraintData : public hkpConstraintData
 {

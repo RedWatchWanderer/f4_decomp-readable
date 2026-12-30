@@ -54,6 +54,9 @@
 #include "types/BSPathingCell.h"
 #include "types/BSNavmeshVertex.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/CombatCoveredPathParameters.h"
+#include "types/BSNavmesh.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1408ab830
 namespace ns_CombatCoveredPath_GetPathDistance {
@@ -216,10 +219,6 @@ public:
 };
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-struct AITimer {
-    float fStartTime;
-    float fTargetTime;
-};
 
 // src: RTTI
 class CombatCoveredPath : public CombatPath {
@@ -677,16 +676,6 @@ public:
     BGSLoadGameBuffer* apLoadGameBuffer;
 };
 
-// How a covered path advances.  src: PC_PDB_2019 CombatCoveredPathParameters
-class CombatCoveredPathParameters {
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    float fAdvanceDistance;
-    float fStopDistance;
-    float fActorHeading;
-    uint32_t uiCoverKey;
-};
 
 // A combat request for a path from cover to cover.  src: PC_PDB_2019 CombatPathingRequestCovered
 class CombatPathingRequestCovered : public CombatPathingRequest {
@@ -1019,7 +1008,6 @@ struct __declspec(align(8)) NodeInfo {
     uint8_t ucFlags;
 };
 
-class BSNavmesh;
 class CombatNavmeshSearchNode {
 public:
     CombatNavmeshSearchNode(const CombatNavmeshSearchNode& arSource)
@@ -1169,7 +1157,6 @@ namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_ForEach_lambda_5f96744
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown_Functor {

@@ -23,6 +23,8 @@
 #include "types/BSMultiBoundRoom.h"
 #include "types/BSPortal.h"
 #include "types/BSPortalGraph.h"
+#include "types/NiTimeController.h"
+#include "types/ShadowSceneNode.h"
 
 // @f4 0x1428d9820
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -73,7 +75,6 @@ template <class T> class NiPointer {
 };
 
 class NiNode;
-class NiTimeController;
 class NiUpdateData {
   public:
     NiUpdateData() : time(0.0f), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
@@ -217,7 +218,6 @@ class BSShadowLight : public BSLight {
     unsigned char unk1EC[0x14];
 };
 
-class ShadowSceneNode;
 enum ShadowRenderMode { kDirectionalShadowMap = 0x10 };
 enum BATCHRENDERER_CREATION_MODE { SHADOW_BATCH = 0x63 };
 class BSShaderAccumulator : public NiRefObject {

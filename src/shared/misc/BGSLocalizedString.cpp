@@ -231,12 +231,6 @@ bool BGSLocalizedString_GetEquals(const BGSLocalizedString& lhs, const BGSLocali
 
 // @f4 0x1401b3030
 namespace ns_BGSLocalizedString_GetEquals_char {
-// src: PC_PDB_2019 0x1401b3030
-class BSFixedStringCS {
-public:
-    const char* QString() const;
-    const char* pData;
-};
 class BGSLocalizedString {
 public:
     BSFixedStringCS StringData;
@@ -918,9 +912,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
-struct BSFixedStringCS {
-    uint64_t pData;
-};
 
 void BSFixedStringCS_dtor(BSFixedStringCS* value);
 
@@ -1251,7 +1242,6 @@ void BSTScatterTableBase_KillTable_StringFileInfo_BSContainer(EntryTable* a_this
 
 // @f4 0x1401b4d80
 namespace ns_BSTScatterTableKernel_SetAt_BGSLocalizedString {
-struct BSFixedStringCS { void* pData; };
 extern "C" {
 void BSFixedStringCS_ctor_2(BSFixedStringCS* dst, const BSFixedStringCS* src);
 void BSFixedStringCS_operator_assign(BSFixedStringCS* dst, const BSFixedStringCS* src);
@@ -1974,9 +1964,6 @@ struct First {
     char unknown000[1];
 };
 
-struct BSFixedString {
-    char unknown000[1];
-};
 
 // An object with members at +0x8 and +0x30.  src: reasoned name
 struct PersistentStringInfo {
@@ -2644,10 +2631,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSLocalizedString_5(TableEnt
 
 // @f4 0x1401b6ea0
 namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString_6 {
-struct BSFixedString
-{
-    const char* pData;
-};
 
 struct Entry
 {

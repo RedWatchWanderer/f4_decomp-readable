@@ -43,6 +43,16 @@
 #include "types/REF_ACTIVATE_DATA.h"
 #include "types/NiNode.h"
 #include "types/ExtraAliasInstanceArray.h"
+#include "types/TESObjectCELL.h"
+#include "types/BaseExtraList.h"
+#include "types/BGSEncounterZone.h"
+#include "types/BSMultiBound.h"
+#include "types/ExtraMultiBound.h"
+#include "types/PortalLinkedRefData.h"
+#include "types/ExtraCell3D.h"
+#include "types/ExtraGuardedRefData.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140080160
 namespace ns_BaseExtraList_RemoveAll {
@@ -549,9 +559,6 @@ public:
 };
 
 class TESWorldSpace : public TESForm
-{
-};
-class TESObjectCELL : public TESForm
 {
 };
 
@@ -2885,7 +2892,6 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 
 
 class TESWorldSpace;
-class TESObjectCELL;
 
 class BSExtraData {
 public:
@@ -3147,10 +3153,6 @@ namespace ns_ExtraDataList_RemoveLargeRefOwnerCell {
 extern __declspec(thread) uint32_t etMemContextS;
 
 
-class TESObjectCELL : public TESForm {
-public:
-    char padCell[0xd0];
-};
 
 class BSExtraData {
 public:
@@ -3170,12 +3172,6 @@ public:
 };
 
 
-class BaseExtraList {
-public:
-    BSExtraData* UnlinkExtra(uint8_t aeType) throw();
-    BSExtraData* pData;
-    char pad[0x10];
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
@@ -3424,7 +3420,6 @@ void ExtraDataList::RemoveKeywordOverride(const BGSKeyword& arKeyword) {
 namespace ns_ExtraDataList_GetKeywordOverride {
 
 
-class BGSKeyword;
 
 class BSExtraData
 {
@@ -4502,7 +4497,6 @@ private:
     unsigned int uiPrevious;
 };
 
-class BGSKeyword;
 
 template<unsigned int uiBits, unsigned int uiTagBits>
 class BSUntypedPointerHandle
@@ -5022,7 +5016,6 @@ public:
     uint8_t ucType;      // 12
 };
 
-class BGSEncounterZone;
 
 // src: PC_PDB_2019 (class name)
 class ExtraEncounterZone : public BSExtraData {
@@ -5201,19 +5194,8 @@ void ExtraDataList::SetEditorLocation(BGSLocation* apLoc)
 
 // @f4 0x140090920
 namespace ns_ExtraDataList_GetMultiBound {
-// src: PDB 1.10.155 (base)
-// src: PDB 1.10.155 (base)
-class BSMultiBound : public NiObject
-{
-};
 
 
-// src: PDB 1.10.155 (member)
-class ExtraMultiBound : public BSExtraData
-{
-public:
-    NiPointer<BSMultiBound> spBound;  // 18
-};
 
 class ExtraDataList
 {
@@ -5685,7 +5667,6 @@ void ExtraDataList::SetRoomLightingTemplate(BGSLightingTemplate* apLightingTempl
 
 // @f4 0x140091da0
 namespace ns_ExtraDataList_SetPortalLinkedRefData {
-class PortalLinkedRefData;
 
 struct BSExtraData
 {
@@ -6306,12 +6287,6 @@ void ExtraDataList::ExtraDataList_SetCell3D(NiRefObject* object)
 namespace ns_ExtraDataList_GetCell3D {
 
 
-// src: PDB 1.10.155 (member)
-class ExtraCell3D : public BSExtraData
-{
-public:
-    NiPointer<NiNode> spCellNode;  // 18
-};
 
 class ExtraDataList
 {
@@ -6787,7 +6762,6 @@ public:
     uint8_t type;
 };
 
-class TESObjectREFR;
 class ExtraAction : public BSExtraData {
 public:
     ExtraAction(uint8_t flags);
@@ -7523,15 +7497,6 @@ enum EXTRA_DATA_TYPE
 };
 
 
-// src: PDB 1.10.155 (methods; the guard array's bytes stand unread here; the size, 0x30)
-class ExtraGuardedRefData : public BSExtraData
-{
-public:
-    void RemoveGuard(Actor* apActor);
-    bool IsEmpty() const;
-
-    uint8_t Guards[0x18];
-};
 
 // src: PDB 1.10.155 (members, HasExtra, GetExtraData, UnlinkExtra and their parameter; the size, 0x18). HasExtra and
 // GetExtraData as the game's own copies show them (0x140080710, 0x140080680): the type's bit in the flag bytes, then
@@ -8625,7 +8590,6 @@ void ExtraDataList::RemoveInteractionByRider(const BSPointerHandle<Actor>& arRid
 
 // @f4 0x14009a800
 namespace ns_ExtraDataList_SetBendableSplineInfo {
-class BSExtraData;
 struct ExtraBendableSplineParams {
     const void* vtable;
     BSExtraData* pNext;
@@ -8999,10 +8963,6 @@ private:
 };
 
 class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    ScrapHeap* pAllocator;   // name is a guess
-};
 
 template <class T, class Allocator, unsigned int N>
 class BSTObjectArena : public Allocator
@@ -9517,12 +9477,6 @@ struct SubGraphData {
     uint64_t unk68;
 };
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-    void* Allocate(unsigned int auiSize) const;
-
-    ScrapHeap* pHeap;
-};
 
 template <class T, class Alloc, int N>
 class BSTObjectArena : public Alloc {
@@ -10517,7 +10471,6 @@ private:
     EXTRA_DATA_TYPE type;
 };
 
-class BGSKeyword;
 class ExtraKeywords : public BSExtraData {
 public:
     ExtraKeywords();
@@ -10841,7 +10794,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-class BGSKeyword;
 
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {

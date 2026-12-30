@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "fields/TESRegionObject.h"
+#include "types/TESRegionObjectBase.h"
 
 // @f4 0x1402945a0
 namespace ns_TESRegionObject_AddToSaveArray {
@@ -242,15 +243,9 @@ namespace ns_TESRegionObject_SetMinSlopeDegrees {
 // src: PC_PDB_2019 0x140294d70
 // Shared/Regions/TESRegionObject.cpp
 
-class TESForm;
 class TESRegionObject;
 class TESRegionObjectList;
 
-class TESRegionObjectBase
-{
-public:
-    virtual ~TESRegionObjectBase();
-};
 
 class TESRegionObjectList
 {

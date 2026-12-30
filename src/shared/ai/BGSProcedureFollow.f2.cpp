@@ -19,7 +19,6 @@ namespace ns_BGSProcedureFollowExecState_ProcessLow {
 class Actor;
 class TESObjectREFR;
 class TESWorldSpace;
-class IMovementState { public: void** methods; };
 class TESObjectCELL {
 public:
     char formAndComponents[0x40];

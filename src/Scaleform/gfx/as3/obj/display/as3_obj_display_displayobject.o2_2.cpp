@@ -10,6 +10,7 @@
 #include "shared/StaticDispatchReceiver_Target.h"
 #include "shared/RefObject.h"
 #include "shared/RefCounted.h"
+#include "shared/ASStringNode.h"
 
 // @f4 0x142256680
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_addChild_AS3_Obj_Display_All {
@@ -16414,15 +16415,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_Stage_willTrigger(void)
 
 // @f4 0x142264f20
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_windingGet {
-struct RefCounted;
 
-struct ASStringNode
-{
-    uint64_t pData;
-    uint64_t pManager;
-    uint64_t pLower;
-    int32_t RefCount;
-};
 
 struct GraphicsPath
 {
@@ -16458,13 +16451,6 @@ void GraphicsPath::windingGet(ASStringNode** slot)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_windingSet {
 struct LocalRefCounted;
 
-struct ASStringNode
-{
-    const char* pData;
-    uint64_t pManager;
-    uint64_t pLower;
-    int32_t RefCount;
-};
 
 struct Traits
 {

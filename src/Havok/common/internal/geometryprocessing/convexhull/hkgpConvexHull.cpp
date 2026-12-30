@@ -745,7 +745,6 @@ bool* hkgpConvexHull_isPointInside(Holder* holder, bool* result, void* arg, bool
 }
 
 // @f4 0x141818dd0
-namespace ns_hkgpConvexHull_clipLine {
 
 
 class hkgpConvexHullImpl
@@ -755,19 +754,12 @@ public:
 };
 
 
-class hkgpConvexHull : public hkReferencedObject
-{
-public:
-    hkBool clipLine(const hkVector4f& a, const hkVector4f& b, float& t0, float& t1, float epsilon) const;
-    hkgpConvexHullImpl* m_data;
-};
 
 // src: PC_PDB_2019 0x141818dd0
 hkBool hkgpConvexHull::clipLine(const hkVector4f& a, const hkVector4f& b, float& t0, float& t1, float epsilon) const
 {
     return m_data->clipLine(a, b, t0, t1, epsilon);
 }
-}   // namespace ns_hkgpConvexHull_clipLine
 
 // @f4 0x141818f50
 uint64_t hkgpConvexHull_getConfiguration(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
@@ -6515,22 +6507,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_dtor
@@ -6735,13 +6711,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_dtor_2 {
 // src: PC_PDB_2019 0x140060630 (twin 0x141824690)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -6749,22 +6718,6 @@ struct Elem {
     uint64_t f[8];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_dtor_2
@@ -7939,13 +7892,6 @@ template struct hkArrayBase<Elem>;
 namespace ns_hkArrayBase_EdgeCollapseData_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141825870)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct Elem {
     uint64_t f[4];
@@ -8333,12 +8279,6 @@ EdgeData* hkArrayBase_EdgeData_expandOne(EntryArray* array, void* lock)
 
 // @f4 0x141825d50
 namespace ns_hkArrayBase_hkgpConvexHullImpl_SortedEdge_expandOne {
-// src: PC_PDB_2019 0x141825d50
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
 
 class hkArrayUtil
 {
@@ -10008,22 +9948,6 @@ struct Elem {
     uint64_t f[6];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_VertexInfo_hkContainerHeapAllocator_clearAndDeallocate
@@ -10324,14 +10248,6 @@ public:
     __m128 m_quad;
 };
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>

@@ -21,6 +21,9 @@
 #include "types/ImageSpaceManager.h"
 #include "types/NiControllerSequence.h"
 #include "types/BSInputDeviceManager.h"
+#include "types/UIMessage.h"
+#include "types/LockpickingMenu.h"
+#include "types/NiControllerManager.h"
 
 // @f4 0x14129bef0
 namespace ns_LockpickingMenu_lambda_3917b636_operator_call {
@@ -268,10 +271,6 @@ LockpickingMenu::~LockpickingMenu()
 namespace ns_LockpickingMenu_ProcessMessage {
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct UIMessage {
-    char unknown[0x10];
-    uint32_t eType;
-};
 
 struct ScopedLockMenuMemory {
     uint32_t previous;
@@ -358,7 +357,6 @@ bool LockpickingMenu::ShouldHandleEvent(const InputEvent* event)
 
 // @f4 0x14129c940
 namespace ns_LockpickingMenu_HandleEvent_ThumbstickEvent {
-class BSFixedString;
 class LockpickingMenu;
 
 // src: modding community (ButtonEvent: slot 2 gives the control name; +0x24 marks it handled, the value at +0x38)
@@ -461,7 +459,6 @@ void OnMouseMoveEvent(LockpickingMenuInputView* input, LockpickMouseMoveEvent* e
 // @f4 0x14129ca70
 namespace ns_LockpickingMenu_HandleEvent_ButtonEvent {
 class BSFixedString;
-class LockpickingMenu;
 
 // src: modding community (ButtonEvent: slot 2 gives the control name; +0x24 marks it handled, the value at +0x38)
 class ButtonEvent {
@@ -723,8 +720,6 @@ extern float real_3f800000;
 
 void NiControllerSequence_Activate(void* p, int a, bool b, float d, float e, long long f, bool g);
 
-class NiControllerManager;
-class NiControllerSequence;
 struct LockpickingMenu
 {
     char pad0[0x120];

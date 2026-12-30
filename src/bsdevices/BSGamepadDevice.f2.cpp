@@ -3,6 +3,7 @@
 #include "Setting.h"
 #include <math.h>
 #include "types/BSGamepadDevice.h"
+#include "types/ThumbstickDirectionHandler.h"
 
 // @f4 0x141b2e020
 namespace ns_ThumbstickDirectionHandler_HandleThumbstickEvent {
@@ -93,19 +94,9 @@ void ThumbstickDirectionHandler::HandleThumbstickEvent(float afPollDelta, float 
 }   // namespace ns_ThumbstickDirectionHandler_HandleThumbstickEvent
 
 // @f4 0x141b2e160
-namespace ns_ThumbstickDirectionHandler_ShouldSendRepeatEvent {
 extern uint32_t uRepeatsUntilShort_uValue_str;
 extern float real_3f800000;
 
-struct ThumbstickDirectionHandler
-{
-    float fRepeatTimer;
-    float fLongRepeatRate;
-    float fShortRepeatRate;
-    uint8_t unknown00c[0x4];
-    uint32_t uiNumRepeats;
-    bool ShouldSendRepeatEvent(float threshold);
-};
 
 bool ThumbstickDirectionHandler::ShouldSendRepeatEvent(float threshold)
 {
@@ -128,7 +119,6 @@ bool ThumbstickDirectionHandler::ShouldSendRepeatEvent(float threshold)
     }
     return false;
 }
-}   // namespace ns_ThumbstickDirectionHandler_ShouldSendRepeatEvent
 
 // @f4 0x141b2e400
 namespace ns_BSGamepadDevice_ProcessThumbstickValue {

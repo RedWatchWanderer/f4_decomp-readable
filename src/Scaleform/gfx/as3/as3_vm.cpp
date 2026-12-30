@@ -11257,11 +11257,6 @@ uint64_t Scaleform_HashNode_ctor_GFx_AS3_MultinameHash_bool_AS3_All(uint64_t sel
 
 // @f4 0x14205b150
 namespace ns_Scaleform_HashNode_ctor_GFx_AS3_MultinameHash_bool_2_Key_HashFunctor_NodeRef {
-// Reference-counted object stored in the source block.  src: reasoned name
-struct ASStringNode {
-    char pad000[0x18];
-    uint32_t RefCount;  // +0x18
-};
 
 // Flags object linked from the source block.  src: reasoned name
 struct Namespace {
@@ -12429,13 +12424,6 @@ extern "C" Scaleform_HashsetCachedNodeEntry_ctor_ClassTraits_Src* Scaleform_Hash
 
 // @f4 0x14205baa0
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_AS3_AS3_All {
-struct ASStringNode
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    int RefCount;
-};
 
 struct Namespace
 {
@@ -16154,12 +16142,6 @@ ValuePair* MakeValuePair(ValuePair* self, void* ptr, int32_t value)
 
 // @f4 0x142060500
 namespace ns_Scaleform_GFx_AS3_MultinameHash_Key_ctor_ClassTraits {
-struct ASStringNode {
-    uint64_t pData;
-    uint64_t pManager;
-    uint64_t pLower;
-    long RefCount;
-};
 
 struct Namespace {
     uint32_t unk00;
@@ -16197,13 +16179,6 @@ Pair* Scaleform_GFx_AS3_MultinameHash_Key_ctor_ClassTraits(Pair* dest, const Pai
 
 // @f4 0x142060530
 namespace ns_Scaleform_GFx_AS3_MultinameHash_Key_ctor_ClassTraits_Traits_329_ASString {
-struct ASStringNode
-{
-    uint64_t pData;
-    uint64_t pManager;
-    uint64_t pLower;
-    long RefCount;
-};
 
 struct Namespace
 {
@@ -16238,12 +16213,6 @@ Pair* Scaleform_GFx_AS3_MultinameHash_Key_ctor_ClassTraits_Traits_329_ASString(P
 
 // @f4 0x142060560
 namespace ns_Scaleform_GFx_AS3_MultinameHash_Key_ctor_bool {
-struct ASStringNode {
-    uint64_t pData;
-    uint64_t pManager;
-    uint64_t pLower;
-    long RefCount;
-};
 
 struct Namespace {
     uint32_t unk00;
@@ -16281,13 +16250,6 @@ Pair* Scaleform_GFx_AS3_MultinameHash_Key_ctor_bool(Pair* dest, const Pair* src)
 
 // @f4 0x142060590
 namespace ns_Scaleform_GFx_AS3_MultinameHash_Key_ctor_bool_2_ASString {
-struct ASStringNode
-{
-    uint64_t pData;
-    uint64_t pManager;
-    uint64_t pLower;
-    long RefCount;
-};
 
 struct Namespace
 {
@@ -17618,11 +17580,6 @@ uint64_t Scaleform_GFx_AS3_SlotContainerType_Pair_ctor_AS3_All(uint64_t self, ui
 
 // @f4 0x142061f10
 namespace ns_Scaleform_GFx_AS3_SlotContainerType_Pair_ctor_SlotInfo {
-struct ASStringNode
-{
-    uint8_t unknown000[0x18];
-    int32_t RefCount;
-};
 
 struct Pair
 {
@@ -17940,11 +17897,6 @@ struct ContextHandle
     RenderContext* context;
 };
 
-struct ASStringNode
-{
-    uint8_t resourceState[0x18];
-    uint32_t RefCount;
-};
 
 struct ResourceReference
 {

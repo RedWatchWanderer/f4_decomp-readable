@@ -10,6 +10,8 @@
 #include "types/MiddleLowProcessData.h"
 #include "types/MiddleHighProcessData.h"
 #include "types/HighProcessData.h"
+#include "types/PACKAGE_DATA.h"
+#include "types/PACK_SCHED_DATA.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -107,27 +109,7 @@ private:
     ObjectRefHandle GetTargReference() const;
 };
 
-// src: PC_PDB_2019 (PACKAGE_DATA)
-struct PACKAGE_DATA
-{
-    unsigned int iPackFlags;              // 0x0
-    char cPackType;                       // 0x4
-    char cInterruptOverrideType;          // 0x5
-    unsigned char ucMaxSpeed;             // 0x6
-    unsigned short iFOBehaviorFlags;      // 0x8
-    unsigned short iPackageSpecificFlags; // 0xa
-};
 
-// src: PC_PDB_2019 (PACK_SCHED_DATA)
-struct PACK_SCHED_DATA
-{
-    char eMonth;      // 0x0
-    char eDayOfWeek;  // 0x1
-    char cDate;       // 0x2
-    char cHour;       // 0x3
-    char cMin;        // 0x4
-    int iDuration;    // 0x8
-};
 
 // src: PC_PDB_2019 (TESPackage)
 class TESPackageData;

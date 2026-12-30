@@ -22,6 +22,7 @@
 #include "shared/TESObjectWEAP.h"
 #include "types/PackageTarget.h"
 #include "types/PackageLocation.h"
+#include "types/TESUseWeaponPackageData.h"
 
 // @f4 0x140723fd0
 namespace ns_PackageDataUseWeapon_lambda_3917b636_operator_call {
@@ -240,8 +241,6 @@ uint64_t TESUseWeaponPackageData_InitItem(uint64_t self)
 }   // namespace ns_TESUseWeaponPackageData_InitItem
 
 // @f4 0x1407245c0
-namespace ns_TESUseWeaponPackageData_SetAttackTarget {
-struct PackageTarget;
 
 extern "C" {
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -255,13 +254,6 @@ void PackageTarget_dtor(PackageTarget* p);
 void PackageTarget_Copy(PackageTarget* dst, PackageTarget* src);
 }
 
-struct TESUseWeaponPackageData
-{
-    char base[8];
-    PackageTarget* pAttackTarget;
-
-    void SetAttackTarget(PackageTarget* apTarg);
-};
 
 // src: PDB 1.10.155 - TESUseWeaponPackageData::SetAttackTarget
 void TESUseWeaponPackageData::SetAttackTarget(PackageTarget* apTarg)
@@ -294,7 +286,6 @@ void TESUseWeaponPackageData::SetAttackTarget(PackageTarget* apTarg)
         memset(&pAttackTarget, 0, sizeof(pAttackTarget));
     }
 }
-}   // namespace ns_TESUseWeaponPackageData_SetAttackTarget
 
 // @f4 0x140724690
 namespace ns_TESUseWeaponPackageData_SaveGame {

@@ -40,6 +40,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/CombatAutoSwapSpinlocks.h"
 #include "types/BSNavmeshEdgeHandle.h"
+#include "types/BSPathingCell.h"
 
 // @f4 0x1411bb7a0
 namespace ns_CombatBehaviorContextCover_ShouldMoveInCover {
@@ -2960,7 +2961,6 @@ public:
 };
 
 // src: PC_PDB_2019 BSPathingLocation  (bspathfinding/bspathinglocation.h)
-class BSPathingCell;
 
 class BSPathingLocation
 {

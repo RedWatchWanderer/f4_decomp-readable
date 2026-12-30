@@ -22,6 +22,7 @@
 #include "shared/Shape.h"
 #include "types/NPC_DATA.h"
 #include "types/TESRace.h"
+#include "types/BGSAttackDataMap.h"
 
 // @f4 0x1405b4500
 extern unsigned char BSTScatterTableKernel_deadbeef_uint_float[];
@@ -723,11 +724,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // The pending model data (+0x1B8): its node at +0xA0.
-class BGSAttackDataMap;
-struct TESRace {
-    char unk00[0xA0];   // 00
-    BGSAttackDataMap* spAttackDataMap;         // A0
-};
 
 // The object being updated.
 struct TESNPC {

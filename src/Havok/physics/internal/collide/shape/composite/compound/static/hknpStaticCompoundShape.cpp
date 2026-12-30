@@ -42,6 +42,10 @@
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpCompoundShapeInternalsKeyMask.h"
 #include "shared/Part.h"
+#include "shared/hknpStaticCompoundShapeTree.h"
+#include "types/hknpShapeKeyMask.h"
+#include "types/hknpShapeTagCodec.h"
+#include "types/hknpCompoundShapeKeyMask.h"
 
 // @f4 0x1415425d0
 namespace ns_hknpStaticCompoundShape_getInstanceAabb {
@@ -4778,12 +4782,6 @@ namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpStaticCompoundSha
 // Havok 2014.1 unit (hknpCompressedMeshShape.obj): /Ox /Ob1 /Oi /Ot /GF /MD /GS- /fp:fast /GR.
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hkcdRay
-{
-    hkVector4 m_origin;
-    hkVector4 m_direction;
-    hkVector4 m_invDirection;
-};
 
 // Private stand-in: only m_earlyOutHitFraction (+0x10) is read here.
 class hknpCollisionQueryCollector
@@ -4795,7 +4793,6 @@ public:
     hkSimdReal m_earlyOutHitFraction;
 };
 
-class hknpStaticCompoundShapeInternals;
 template <typename T>
 struct hknpCompoundShapeInternals
 {
@@ -4878,9 +4875,6 @@ public:
 
 };
 
-class hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>
-{
-};
 
 struct hkcdTreeQueriesStacks
 {
@@ -51291,19 +51285,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIn
 
 extern unsigned long hkMemoryRouter_s_memoryRouter; // hkMemoryRouter thread-local index
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 struct hkMemoryRouter {
     char m_stackState[0x58];
@@ -52381,9 +52363,6 @@ struct hknpCollisionResult
     int m_queryType2;          // 0x5c
 };
 
-class hknpStaticCompoundShapeInternals
-{
-};
 
 void hkVector4f::_setTransformedPos(hkTransformf const& t, hkVector4f const& v)
 {
@@ -53511,8 +53490,6 @@ bool hknpCompoundShapeInternalsKeyMask::commitChanges()
 }
 
 // @f4 0x141572640
-namespace ns_hknpStaticCompoundShapeKeyMask_commitChanges {
-struct hknpStaticCompoundShapeTree;
 namespace hkcdStaticTree
 {
 template <int Mode> struct Filtering
@@ -53520,13 +53497,6 @@ template <int Mode> struct Filtering
     template <typename Tree> static bool computeFilter(const Tree& tree, unsigned int* words);
 };
 }
-struct hknpShapeKeyMask
-{
-    virtual ~hknpShapeKeyMask();
-    virtual void setShapeKeyEnabled(unsigned int key, bool enabled);
-    virtual bool isShapeKeyEnabled(unsigned int key) const;
-    virtual bool commitChanges();
-};
 struct hknpStaticCompoundShape;
 struct hknpStaticCompoundShapeKeyMask : public hknpShapeKeyMask
 {
@@ -53556,7 +53526,6 @@ bool hknpStaticCompoundShapeKeyMask::commitChanges()
     const char* tree = *reinterpret_cast<const char* const*>(reinterpret_cast<const char*>(m_shape) + 192);
     return hkcdStaticTree::Filtering<1>::computeFilter(*reinterpret_cast<const hknpStaticCompoundShapeTree*>(tree + 16), m_filterWords);
 }
-}   // namespace ns_hknpStaticCompoundShapeKeyMask_commitChanges
 
 // @f4 0x141572720
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_compactIndices {
@@ -54611,14 +54580,12 @@ void CallRecord::hknpCompoundShapeInternals_AabbOverlaps_initialize_1_hkArray(hk
 // @f4 0x141573220
 namespace ns_hknpCompoundShapeInternals_AabbOverlaps_initialize_1_hknpCollisionQueryCollector {
 // src: reasoned name
-class hknpShapeTagCodec;
 struct hknpCollisionQueryContext {
     char unknown000[0x8];
     hknpShapeTagCodec* value;
 };
 
 // src: reasoned name
-class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     char unknown000[0x28];
     hknpShapeKeyMask* value;
@@ -57040,19 +57007,7 @@ struct hknpCompoundShape
     hkArray<hknpCompoundShapeInstance> instances;
 };
 
-struct hknpShapeKeyMask
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void setShapeKeyEnabled(unsigned int key, bool isEnabled);
-};
 
-struct hknpCompoundShapeKeyMask
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void setShapeKeyEnabled(unsigned int key, bool isEnabled);
-};
 
 struct hknpCompoundShapeInternalsKeyMask : hknpCompoundShapeKeyMask
 {
@@ -57085,11 +57040,6 @@ void hknpCompoundShapeInternalsKeyMask::setShapeKeyEnabled(unsigned int key, boo
 
 // @f4 0x141577cd0
 namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_setSize_hknpStaticCompoundShape {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 struct hkResult
 {

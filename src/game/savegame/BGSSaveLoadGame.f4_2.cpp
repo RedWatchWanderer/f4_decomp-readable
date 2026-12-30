@@ -6,6 +6,7 @@
 #include "ENUM_FORM_ID.h"
 #include "types/BGSSaveLoadFile.h"
 #include "types/BGSSaveLoadFormIDMap.h"
+#include "types/BGSSaveLoadHistory.h"
 
 // @f4 0x140cdb990
 namespace ns_BGSSaveLoadGame_ctor {
@@ -329,13 +330,6 @@ public:
     static INITIAL_DATA_TYPE SaveInitialData(BGSSaveFormBuffer* apBuffer, TESForm* apForm, BGSChangeFlags aFlags);
 };
 
-class BGSSaveLoadHistory {
-public:
-    void AddNote(const char* apFormat, ...);
-    void Save(BGSSaveLoadFile* apFile);
-
-    char pad000[0x18];
-};
 
 
 class Main {

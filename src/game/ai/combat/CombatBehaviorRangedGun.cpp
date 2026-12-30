@@ -63,6 +63,10 @@
 #include "shared/TESObjectWEAP.h"
 #include "types/TBO_InstanceData.h"
 #include "shared/BGSObjectInstance.h"
+#include "types/CombatDelegateBase.h"
+#include "types/AutoSetCurrentCombatBehaviorThread.h"
+#include "types/CombatBehaviorContextGun.h"
+#include "types/CombatState.h"
 
 // @f4 0x14088e2e0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -951,13 +955,6 @@ namespace ns_CombatBehaviorContextGun_StopSuppression {
 extern "C" void CombatAimController_ClearAim(void* self);
 
 class CombatProjectileAimController;
-struct CombatBehaviorContextGun {
-    uint64_t TargetUpdateTimer;
-    uint64_t GunStateUpdateTimer;
-    CombatProjectileAimController* spAimController;
-    CombatProjectileAimController* spSuppressionAimController;
-    CombatProjectileAimController* pCurrentAimController;
-};
 
 extern "C" void CombatBehaviorContextGun_StopSuppression(CombatBehaviorContextGun* self)
 {
@@ -1377,10 +1374,6 @@ struct ActorRef {
   }
 };
 
-struct CombatState {
-  char state[0x27];
-  bool bTarget360LOS;
-};
 struct CombatController {
   char state[0x48];
   CombatState *pTargetState;
@@ -2203,10 +2196,6 @@ struct ActorRef {
   }
 };
 
-struct CombatState {
-  char state[0x27];
-  bool bTarget360LOS;
-};
 struct CombatController {
   char state[0x48];
   CombatState *pTargetState;
@@ -4949,11 +4938,6 @@ struct Context {
     Manager* manager;
 };
 
-struct CombatDelegateBase {
-    void* pObjectPtr_pPointer;
-    void* field_08;
-    void* pFunction;
-};
 
 extern __declspec(thread) Context* CombatBehaviorController_pCurrentThread;
 extern int CombatEventT_CombatAnimationEvent_uiEventID;
@@ -7512,10 +7496,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextGun>::EnterContext
 namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorGunReload {
 // src: reasoned name. A guard taken on the object's first word for the duration of a call (constructed by
 // 0x1409b3c40, released by 0x1409b3c70).
-class CombatBehaviorThread;
-struct AutoSetCurrentCombatBehaviorThread {
-    CombatBehaviorThread* pPreviousThread;
-};
 
 void AutoSetCurrentCombatBehaviorThread_ctor(AutoSetCurrentCombatBehaviorThread* guard, void* target);  // takes the guard
 void AutoSetCurrentCombatBehaviorThread_dtor(AutoSetCurrentCombatBehaviorThread* guard);                // releases the guard
@@ -8758,10 +8738,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_GetType()
 
 // @f4 0x1408983c0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_GetType {
-struct BSFixedString
-{
-    uint64_t pData;
-};
 
 extern BSFixedString CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_GetClassType_type;
 extern uint32_t CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGunFire; // initialisation flags of the function-local name object
@@ -9949,11 +9925,6 @@ bool CombatBehaviorChildSelector_IndexChildSelector_Validate(void* apThis)
 
 // @f4 0x1408995f0
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc1_bool_float_Actor {
-// src: reasoned name. A record whose 32-bit field at +0x20 holds its state.
-struct CombatBehaviorTreeNode {
-    char unk00[0x20];
-    uint32_t uiChildCount;  // 20
-};
 
 // src: reasoned name (one instance of a filter functor template). Whether the record's state is 1; the functor
 // itself is unused.
@@ -9969,11 +9940,6 @@ bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBehavior
 
 // @f4 0x140899600
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextGun {
-// src: reasoned name. A record whose 32-bit field at +0x20 holds its state.
-struct CombatBehaviorTreeNode {
-    char unk00[0x20];
-    uint32_t uiChildCount;  // 20
-};
 
 // src: reasoned name (one instance of a filter functor template). Whether the record's state is 1; the functor
 // itself is unused.
@@ -9989,11 +9955,6 @@ bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBehavior
 
 // @f4 0x140899610
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_Validate {
-// src: reasoned name. A record whose 32-bit field at +0x20 holds its state.
-struct CombatBehaviorTreeNode {
-    char unk00[0x20];
-    uint32_t uiChildCount;  // 20
-};
 
 // src: reasoned name (one instance of a filter functor template). Whether the record's state is 1; the functor
 // itself is unused.

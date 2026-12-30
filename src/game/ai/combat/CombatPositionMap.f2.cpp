@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "shared/CombatState.h"
 #include "TESObjectREFR.h"
+#include "types/CombatInventory.h"
 
 // @f4 0x1408c1a50
 namespace ns_CombatPositionMap_CreateLOF {
@@ -64,12 +65,6 @@ public:
 };
 } // namespace CombatMathUtilities
 
-struct CombatInventory {
-  char state[0x1b0];
-  float fMaxRange;
-  float rangeState[2];
-  float fActorExtents;
-};
 class CombatController {
 public:
   char controllerState[0x48];

@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatTunnelPath in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimer.h"
 
 // @f4 0x1409b9dd0
 namespace ns_CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent {
@@ -66,13 +67,6 @@ end:
 }   // namespace ns_CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent
 
 // @f4 0x1409bbb90
-namespace ns_AITimer_IsForced {
-// src: reasoned name. The fields this function touches.
-struct AITimer {
-    char unk0[0x4];
-    float fTargetTime;  // 4
-    bool IsForced() const;
-};
 
 extern float real_ff7fffff;  // the lower bound
 
@@ -85,4 +79,3 @@ bool AITimer::IsForced() const
     }
     return false;
 }
-}   // namespace ns_AITimer_IsForced

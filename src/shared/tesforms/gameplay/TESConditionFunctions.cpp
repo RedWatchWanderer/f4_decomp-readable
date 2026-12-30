@@ -66,6 +66,15 @@
 #include "ActorState.h"
 #include "types/Script.h"
 #include "types/ExtraDataList.h"
+#include "types/CombatGroup.h"
+#include "types/BGSEquipSlot.h"
+#include "types/PlayerCamera.h"
+#include "types/Console.h"
+#include "types/BGSPackageDataValidationContext.h"
+#include "NiPoint3A.h"
+#include "OBJ_REFR.h"
+#include "types/TESTopicInfo.h"
+#include "types/TESWaterForm.h"
 
 // @f4 0x1404c6d20
 namespace ns_TESConditionFunctions_lambda_3917b636_operator_call {
@@ -113,7 +122,6 @@ bool TESConditionFunctions_lambda_4b841932_operator_call(void* unused, Record** 
 
 // @f4 0x1404c6e70
 namespace ns_Script_HasBeenEatenConditionFunction {
-class Actor;
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -124,11 +132,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: Actor
-class Actor : public TESObjectREFR {
-public:
-    bool GetHasBeenEaten();               // whether the actor's corpse has been eaten
-};
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -260,8 +263,6 @@ bool Cmd_GetMapMarkerVisible_Eval(ConditionCheckParams& params, void* param1, vo
 
 // @f4 0x1404c7090
 namespace ns_Script_GetIsUsedItemEquipTypeConditionFunction {
-class ExtraDataList;
-class BGSEquipSlot;
 struct InstanceData;
 
 
@@ -370,7 +371,6 @@ bool Cmd_GetThreatRatio_Eval(ConditionCheckParams& params, void* param1, void* p
 // @f4 0x1404c7290
 namespace ns_Script_GetIsAlignmentConditionFunction {
 // src: RTTI (class key)
-struct ConditionCheckParams;
 
 // Console and condition functions.  src: RTTI
 class Script {
@@ -2126,7 +2126,6 @@ bool Cmd_GetClothingValue_Eval(ConditionCheckParams& params, void* param1, void*
 
 // @f4 0x1404c8630
 namespace ns_Script_SameFactionConditionFunction {
-class TESFaction;
 class Actor;
 class PlayerCharacter;
 
@@ -2869,11 +2868,6 @@ bool WornApparelHasKeywordCount(TESObjectREFR** subject, BGSKeyword* keyword, vo
 
 // @f4 0x1404c9020
 namespace ns_Script_GetItemHealthPercentConditionFunction {
-// stand-in: TESObjectREFR
-class TESObjectREFR {
-public:
-    float GetItemHealthPercent();              // the health of the item as a fraction
-};
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -3860,11 +3854,6 @@ bool Cmd_IsCloudy_Eval(ConditionCheckParams& params, void* param1, void* param2,
 
 // @f4 0x1404c9e20
 namespace ns_Script_GetIsRainingConditionFunction {
-// stand-in: Sky (the weather and sky of the current worldspace)
-class Sky {
-public:
-    bool IsRaining();               // whether it is raining
-};
 
 Sky* Sky_GetInstance();                   // the sky singleton
 
@@ -4461,7 +4450,6 @@ bool Cmd_GetIsCreature_Eval(ConditionCheckParams& params, void* param1, void* pa
 // @f4 0x1404ca600
 namespace ns_Script_GetShouldAttackConditionFunction {
 class Actor;
-class CombatGroup;
 
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
@@ -4673,8 +4661,6 @@ char Script_GetShouldHelpConditionFunction(ConditionCheckParams& arData, TESForm
 // @f4 0x1404ca840
 namespace ns_Script_GetInCellConditionFunction {
 class TESNPC;
-class TESClass;
-class TESObjectCELL;
 class TESObjectREFR;
 
 // stand-in: TESForm (only the form type is used here)
@@ -4700,8 +4686,6 @@ public:
     TESClass* m_class;                  // 240
 };
 
-class TESClass : public TESForm {};
-class TESObjectCELL : public TESForm {};
 
 // stand-in: TESObjectREFR (only the fields used here)
 class TESObjectREFR : public TESForm {
@@ -5207,7 +5191,6 @@ bool Script_GetIsPlayableRaceConditionFunction(ConditionContext* context, void*,
 // @f4 0x1404cad70
 namespace ns_Script_GetInFactionConditionFunction {
 class Actor;
-class TESFaction;
 
 // stand-in: TESForm (only the form type is used here)
 class TESForm {
@@ -5219,7 +5202,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-class TESFaction : public TESForm {};
 
 // stand-in: TESObjectREFR (virtuals up to Actor's faction query; only the form type is used here)
 class TESObjectREFR {
@@ -5348,7 +5330,6 @@ namespace ns_Script_GetIsIDConditionFunction {
 extern "C" __declspec(thread) char Script_m_bSystemOutput;
 
 class TESBoundObject;
-class ExtraDataList;
 struct TESObjectREFR {
     char pad00[0x10];   // +0x00
     uint32_t iFormFlags;       // +0x10
@@ -5895,9 +5876,7 @@ bool Script_GetIsRefConditionFunction(ConditionCheckParams& data, TESForm* param
 
 // @f4 0x1404cb2c0
 namespace ns_Script_GetFactionRankConditionFunction {
-class TESFaction;
 
-class Actor;
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -5908,11 +5887,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: Actor
-class Actor : public TESObjectREFR {
-public:
-    int32_t GetFactionRank(TESFaction* faction, bool isPlayer);    // the actor's rank in a faction
-};
 
 // stand-in: PlayerCharacter
 class PlayerCharacter : public Actor {};
@@ -6103,7 +6077,6 @@ bool Cmd_GetDeadCount_Eval(ConditionCheckParams& params, void* param1, void* par
 
 // @f4 0x1404cb550
 namespace ns_Script_GetAlertConditionFunction {
-class Actor;
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -6114,11 +6087,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: Actor
-class Actor : public TESObjectREFR {
-public:
-    bool GetAlert();               // whether the actor is alerted
-};
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -6725,7 +6693,6 @@ bool Cmd_GetAttackState_Eval(ConditionCheckParams& params, void* param1, void* p
 namespace ns_Script_IsWeaponSkillTypeConditionFunction {
 class ActorValueInfo;
 class TESQuest;
-class BGSStoryEvent;
 
 // True while condition results are echoed to the console on this thread.
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -7415,9 +7382,6 @@ struct TESPackage {
   char packageState[0xc0];
   int procedureTable;
 };
-struct AIProcess {
-  int GetProcedureIndexRunning() const;
-};
 extern const int *Procedure_Action[];
 struct Actor : TESObjectREFR {
   char actorData[0x300 - sizeof(TESObjectREFR)];
@@ -7779,7 +7743,6 @@ char Script_IsInMyOwnedCellConditionFunction(ConditionCheckParams& arData, void*
 
 // @f4 0x1404ccf50
 namespace ns_Script_IsContinuingPackagePCNearConditionFunction {
-class Actor;
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -7790,11 +7753,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: Actor
-class Actor : public TESObjectREFR {
-public:
-    bool IsContinuingPackageforPC();               // whether the actor continues its package while the player is near
-};
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -8193,7 +8151,6 @@ bool Script_HasFlamesConditionFunction(Subject** subject, void* parameter1, void
 // @f4 0x1404cd130
 namespace ns_Script_GetOpenStateConditionFunction {
 // src: reasoned
-class TESObjectREFR;
 struct ConditionCheckParams {
     TESObjectREFR* pActionRef;
 };
@@ -8516,7 +8473,6 @@ struct TESFormVtable {
 };
 
 // The object that owns the inventory the form is looked up in.
-class TESObjectREFR;
 struct ConditionCheckParams {
     TESObjectREFR* pActionRef;        // 0x000
 };
@@ -8640,7 +8596,6 @@ bool Script_GetAmountStolenSoldConditionFunction(void* arData, void* apParam1, v
 
 // @f4 0x1404cd7c0
 namespace ns_Script_IsInListConditionFunction {
-class ExtraDataList;
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -8651,11 +8606,6 @@ public:
     ExtraDataList* m_extraList;         // 100
 };
 
-// stand-in: BGSListForm
-class BGSListForm {
-public:
-    int32_t GetItemIndex(TESForm* form);   // the index of a form in the list, or -1
-};
 
 TESForm* ExtraDataList_GetLevCreaOriginalBase(ExtraDataList* extraList);   // the leveled base object stored in the extra data
 
@@ -9225,15 +9175,8 @@ uint8_t Script_GetTargetHeightConditionFunction(uint64_t arData, uint64_t apPara
 }
 
 // @f4 0x1404cdfb0
-namespace ns_Script_GetPersuasionNumberConditionFunction {
 // src: RTTI (class key)
-struct ConditionCheckParams;
 
-// Console and condition functions.  src: RTTI
-class Script {
-public:
-    static bool GetPersuasionNumberConditionFunction(ConditionCheckParams& params, void* param1, void* param2, float& result);
-};
 
 // A condition that always evaluates to 0.  src: modding community (Buffout 4 PDB)
 bool Script::GetPersuasionNumberConditionFunction(ConditionCheckParams& params, void* apParam1, void* apParam2, float& result)
@@ -9241,7 +9184,6 @@ bool Script::GetPersuasionNumberConditionFunction(ConditionCheckParams& params, 
     result = 0.0f;
     return true;
 }
-}   // namespace ns_Script_GetPersuasionNumberConditionFunction
 
 // @f4 0x1404cdfc0
 // src: RTTI (class key)
@@ -9621,8 +9563,6 @@ bool Cmd_IsCurrentSpell_Eval(ConditionCheckParams& params, int32_t slot, MagicIt
 
 // @f4 0x1404ce270
 namespace ns_Script_CurrentSpellHasKeywordConditionFunction {
-class BGSKeyword;
-class TBO_InstanceData;
 
 // stand-in: BGSKeywordForm (the keyword list component of a form)
 class BGSKeywordForm {
@@ -10319,15 +10259,8 @@ bool Script_IsTimeSpanNightAnyConditionFunction(void*, void*, void*, float* resu
 }   // namespace ns_Script_IsTimeSpanNightAnyConditionFunction
 
 // @f4 0x1404ceeb0
-namespace ns_Script_IsHorseStolenConditionFunction {
 // src: RTTI (class key)
-struct ConditionCheckParams;
 
-// Console and condition functions.  src: RTTI
-class Script {
-public:
-    static bool IsHorseStolenConditionFunction(ConditionCheckParams& params, void* param1, void* param2, float& result);
-};
 
 // A condition that always evaluates to 0.  src: modding community (Buffout 4 PDB)
 bool Script::IsHorseStolenConditionFunction(ConditionCheckParams& params, void* apParam1, void* apParam2, float& result)
@@ -10335,7 +10268,6 @@ bool Script::IsHorseStolenConditionFunction(ConditionCheckParams& params, void* 
     result = 0.0f;
     return true;
 }
-}   // namespace ns_Script_IsHorseStolenConditionFunction
 
 // @f4 0x1404cf2e0
 namespace ns_Script_GetFriendHitConditionFunction {
@@ -10389,15 +10321,8 @@ bool Cmd_GetFriendHit_Eval(ConditionCheckParams& params, void* param1, void* par
 }   // namespace ns_Script_GetFriendHitConditionFunction
 
 // @f4 0x1404cf520
-namespace ns_Script_IsActorUsingATorchConditionFunction {
 // src: RTTI (class key)
-struct ConditionCheckParams;
 
-// Console and condition functions.  src: RTTI
-class Script {
-public:
-    static bool IsActorUsingATorchConditionFunction(ConditionCheckParams& params, void* param1, void* param2, float& result);
-};
 
 // A condition that always evaluates to 0.  src: modding community (Buffout 4 PDB)
 bool Script::IsActorUsingATorchConditionFunction(ConditionCheckParams& params, void* apParam1, void* apParam2, float& result)
@@ -10405,7 +10330,6 @@ bool Script::IsActorUsingATorchConditionFunction(ConditionCheckParams& params, v
     result = 0.0f;
     return true;
 }
-}   // namespace ns_Script_IsActorUsingATorchConditionFunction
 
 // @f4 0x1404cf530
 namespace ns_Script_GetPCMiscStatConditionFunction {
@@ -10678,49 +10602,7 @@ bool Script_IsActorBeingRiddenConditionFunction(ConditionCheckParams& params, vo
 
 // @f4 0x1404cf920
 namespace ns_Script_IsInDangerousWaterConditionFunction {
-// stand-in: TESWaterForm (only the danger flag is used here)
-class TESWaterForm {
-public:
-    virtual void vf000();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void vf028();
-    virtual void vf030();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual bool GetDangerous();               // 100 whether the water is dangerous
-};
 
-// stand-in: TESObjectCELL
-class TESObjectCELL {
-public:
-    TESWaterForm* GetWaterType();      // the water of the cell
-};
 
 class Actor;
 
@@ -11409,13 +11291,7 @@ bool Cmd_GetHitLocation_Eval(ConditionCheckParams& params, void* param1, void* p
 // @f4 0x1404cfe50
 namespace ns_Script_IsPC1stPersonConditionFunction {
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
-// stand-in: PlayerCamera
-class PlayerCamera {
-public:
-    bool GetVATSReturnsTo1stPerson();               // whether the camera is in first person
-};
 
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;     // the player camera singleton
 
@@ -11688,11 +11564,6 @@ struct ConditionCheckParams {
     TESObjectREFR* pActionRef;   // +0x00: limb-holder pointer
 };
 
-// Stand-in for the limb holder.  Only the tag byte is read in this function.
-struct TESObjectREFR {
-    char reserved[0x1a];
-    char cFormType;      // +0x1a: 'A' marks the expected holder type
-};
 
 struct TagView {
     char reserved[0x1a];
@@ -11841,7 +11712,6 @@ bool Cmd_IsKiller_Eval(ConditionCheckParams& params, void* param1, void* param2,
 namespace ns_Script_GetKillerObjectConditionFunction {
 struct Actor;
 struct ActorProcess;
-struct ExtraDataList;
 struct Weapon;
 struct WeaponInstance;
 struct ConditionLogger;
@@ -12453,11 +12323,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: AIProcess (the actor's current process)
-class AIProcess {
-public:
-    bool GetPlantedExplosive();               // whether the actor has planted an explosive
-};
 
 // stand-in: Actor
 class Actor : public TESObjectREFR {
@@ -12587,11 +12452,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: AIProcess (the actor's current process)
-class AIProcess {
-public:
-    void* GetLastIdlePlayed();              // the idle the actor played last
-};
 
 // stand-in: Actor
 class Actor : public TESObjectREFR {
@@ -13313,13 +13173,6 @@ extern "C" float Actor_GetVATSTargetVisible(void* aSource, void* aTarget, float 
 // Logs a formatted message.  src: reasoned name
 extern "C" void ConsoleLog_PrintLine(void* aLog, const char* aFormat, ...);
 
-// The thing the source pointer is read from.
-// src: reasoned name
-struct TESObjectREFR
-{
-    char pad0[0x1A];
-    unsigned char cFormType;  // +0x1A (0x41 is the wanted kind)
-};
 
 // The holder of the source pointer.
 // src: reasoned name
@@ -13585,11 +13438,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: AIProcess (the actor's current process)
-class AIProcess {
-public:
-    float GetStaggerDirection();               // the direction the actor staggers in
-};
 
 // stand-in: Actor
 class Actor : public TESObjectREFR {
@@ -13669,29 +13517,6 @@ bool Cmd_GetActorStaggerMagnitude_Eval(ConditionCheckParams& params, void* param
 
 // @f4 0x1404d18a0
 namespace ns_Script_GetInventoryValueConditionFunction {
-// stand-in: TESObjectREFR (TESForm virtuals up to the editor id)
-class TESObjectREFR {
-public:
-    virtual ~TESObjectREFR();
-    virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent();
-    virtual void vf28(); virtual void vf30(); virtual void InitializeData(); virtual void ClearData();
-    virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm();
-    virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast(); virtual void CheckSaveGame();
-    virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame();
-    virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim();
-    virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous();
-    virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject(); virtual void GetOnLocalMap();
-    virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox(); virtual void SetDelete();
-    virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem();
-    virtual void IsWater(); virtual void vf190(); virtual void vf198(); virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup(); virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual const char* GetFormEditorID();          // 1d0
-
-    int32_t GetInventoryValue();            // the total value of the items in the inventory
-};
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -13856,7 +13681,6 @@ bool Cmd_IsCommandedActor_Eval(ConditionCheckParams& params, void* param1, void*
 
 // @f4 0x1404d1ac0
 namespace ns_Script_WornHasKeywordConditionFunction {
-class BGSKeyword;
 struct ConditionCheckParams;
 
 // stand-in: what the form list visitor captures (the condition and its result)
@@ -13957,7 +13781,6 @@ namespace ns_Script_LocationHasKeywordConditionFunction {
 
 // Private stand-ins until include/ has the types; layouts and bases after CommonLibF4 TESForms.h and
 // FormComponents.h.
-class BGSKeyword;
 class TBO_InstanceData;
 
 
@@ -14924,13 +14747,7 @@ bool LocAliasIsLocationConditionFunction(void* arData, void* apParam1, BGSLocati
 
 // @f4 0x1404d2740
 namespace ns_Script_IsLinkedToConditionFunction {
-class BGSKeyword;
 
-// stand-in: TESObjectREFR
-class TESObjectREFR {
-public:
-    TESObjectREFR* GetLinkedRef(BGSKeyword* keyword);
-};
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -15365,7 +15182,6 @@ bool Cmd_GetEventData_Eval(ConditionCheckParams& params, void* param1, void* par
 // @f4 0x1404d3030
 namespace ns_Script_GetEquippedItemTypeConditionFunction {
 class Actor;
-class BGSEquipSlot;
 
 
 int16_t BGSEquipType_GetEquipTypeID(TESForm* item);              // the item type a condition reports for a form
@@ -15604,13 +15420,7 @@ bool Cmd_IsInScene_Eval(ConditionCheckParams& params, void* param1, void* param2
 namespace ns_Script_GetRefTypeDeadCountConditionFunction {
 // stand-in: what a condition function is evaluated on
 
-class BGSLocationRefType;
 
-// stand-in: BGSLocation
-class BGSLocation {
-public:
-    uint32_t GetRefTypeFlagValueCount(BGSLocationRefType* refType, uint32_t flags, bool dead, void* filter, bool checkChildren);  // how many references of a type in the location are dead or alive
-};
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
@@ -15744,7 +15554,6 @@ public:
     volatile int32_t m_loadedCount;     // 108
 };
 
-class BGSBaseAlias;
 
 // stand-in: TESQuest
 class TESQuest {
@@ -15848,15 +15657,7 @@ bool Cmd_GetLocationAliasCleared_Eval(ConditionCheckParams& params, void* param1
 
 // @f4 0x1404d3850
 namespace ns_Script_GetLocAliasRefTypeDeadCountConditionFunction {
-class BGSKeyword;
-class BGSLocationRefType;
 
-// stand-in: BGSLocation
-class BGSLocation {
-public:
-    uint32_t GetRefTypeFlagValueCount(BGSLocationRefType* refType, BGSKeyword* keyword, bool dead, TESForm* filter, bool arg5);
-                                        // counts the references of a type in the location
-};
 
 // stand-in: TESQuest
 class TESQuest {
@@ -16101,11 +15902,6 @@ bool Script_InDialogueWithPlayerConditionFunction(ConditionCheckParams& data, vo
 namespace ns_Script_IsInDialogueCameraConditionFunction {
 // stand-in: what a condition function is evaluated on
 
-// stand-in: PlayerCamera
-class PlayerCamera {
-public:
-    bool QCameraEquals(uint32_t state);     // whether the camera is in a state
-};
 
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;     // the player camera singleton
 
@@ -17273,15 +17069,6 @@ bool Cmd_IsOwnedBy_Eval(ConditionCheckParams& params, void* param1, void* param2
 
 // @f4 0x1404d4b60
 namespace ns_Script_GetIsNullPackageDataConditionFunction {
-struct TESObjectREFR
-{
-    void* dispatch;
-    uint64_t SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 struct ConditionSubject
 {
@@ -17290,8 +17077,6 @@ struct ConditionSubject
 
 struct PackageData;
 struct PackageDataList;
-struct Console;
-struct BGSPackageDataValidationContext;
 struct PackageDataDispatch
 {
     void (*destroy)(PackageData*);
@@ -17308,11 +17093,6 @@ struct PackageData
 };
 
 class TESQuest;
-struct BGSPackageDataValidationContext
-{
-    TESObjectREFR* rUser;
-    TESQuest* pQuest;
-};
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern __declspec(thread) void* Script_pScopeQuest;
@@ -17619,11 +17399,6 @@ bool Script::GetMovementSpeedConditionFunction(ConditionCheckParams& arData, voi
 namespace ns_Script_GetPathingTargetOffsetConditionFunction {
 class Actor;
 
-// stand-in: AIProcess (only the pathing target queries are used here)
-class AIProcess {
-public:
-    const NiPoint3& QPathingDesiredPosition();    // the pathing target offset
-};
 
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
@@ -18311,11 +18086,6 @@ bool Script_GetViolentInfamyConditionFunction(ConditionCheckParams& params, TESF
 
 // @f4 0x1404d5fe0
 namespace ns_Script_GetNonViolentInfamyConditionFunction {
-struct TESObjectREFR
-{
-    char pad00[0x1a];
-    uint8_t cFormType;               // 0x1a
-};
 
 struct ConditionCheckParams
 {
@@ -18356,7 +18126,6 @@ bool Script_GetNonViolentInfamyConditionFunction(ConditionCheckParams& subject, 
 // @f4 0x1404d6080
 namespace ns_Script_GetInSharedCrimeFactionConditionFunction {
 class Actor;
-class TESFaction;
 
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
@@ -18488,7 +18257,6 @@ bool Script_IsRotatingConditionFunction(ConditionCheckParams& params, void* apPa
 
 // @f4 0x1404d6530
 namespace ns_Script_GetCombatStateConditionFunction {
-class Actor;
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -18499,11 +18267,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: Actor
-class Actor : public TESObjectREFR {
-public:
-    int32_t GetCombatState();            // the actor's combat state
-};
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -18816,20 +18579,10 @@ bool Script_HasLinkedRefConditionFunction(void** request, void* keyword, bool un
 // @f4 0x1404d6920
 namespace ns_Script_GetActivationHeightConditionFunction {
 struct TESFileArray;
-struct TESObjectCELL;
 struct TESBoundObject;
 struct LoadedReferenceData;
 struct BGSInventoryList;
-struct ExtraDataList;
 
-struct TESForm {
-    const void* dispatch;
-    TESFileArray* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 
 struct SinkArrayStorage {
@@ -18851,17 +18604,7 @@ struct EventSourceLayout {
     int8_t notifying;
 };
 
-struct __declspec(align(16)) NiPoint3A {
-    float x;
-    float y;
-    float z;
-};
 
-struct OBJ_REFR {
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject* pObjectReference;
-};
 
 struct TESObjectREFR {
     TESForm form;
@@ -18883,7 +18626,6 @@ struct TESObjectREFR {
     bool predestroyed;
 };
 
-struct BGSLocation;
 struct SpellDispelData;
 
 struct MagicTargetState {
@@ -18987,7 +18729,6 @@ bool Cmd_SpellHasCastingPerk_Eval(ConditionCheckParams& params, const void* perk
 
 // @f4 0x1404d69c0
 namespace ns_Script_EPMagic_SpellHasKeywordConditionFunction {
-class BGSKeyword;
 
 // stand-in: TESForm (virtuals up to 0x180)
 class TESForm {
@@ -19296,7 +19037,6 @@ public:
 };
 
 // stand-in: BGSAttackData
-class BGSKeyword;
 struct BGSAttackData {
     uint8_t pad00[0x38];
     BGSKeyword* m_attackType;                 // 38: the attack type keyword
@@ -19336,14 +19076,6 @@ bool Cmd_IsAttackType_Eval(ConditionCheckParams& params, void* param1, void* par
 
 // @f4 0x1404d6de0
 namespace ns_Script_GetIsWarningAboutConditionFunction {
-class AIProcess;
-struct Actor
-{
-    char pad00[0x1a];
-    uint8_t cFormType;               // 0x1a
-    char pad1b[0x300 - 0x1b];
-    AIProcess* pCurrentProcess;              // 0x300
-};
 
 struct ConditionCheckParams
 {
@@ -19455,7 +19187,6 @@ bool Cmd_HasSpell_Eval(ConditionCheckParams& params, void* param1, void* param2,
 
 // @f4 0x1404d7390
 namespace ns_Script_LevelMinusPCLevelConditionFunction {
-class Actor;
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -19466,11 +19197,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: Actor
-class Actor : public TESObjectREFR {
-public:
-    uint16_t GetLevel();           // the actor's level
-};
 
 // stand-in: PlayerCharacter
 class PlayerCharacter : public Actor {};
@@ -20187,7 +19913,6 @@ bool EvalCondition(Actor** refPtr, void* a2, void* a3, float* outVal)
 
 // @f4 0x1404d7d70
 namespace ns_Script_GetLightLevelConditionFunction {
-class Actor;
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -20198,11 +19923,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: Actor
-class Actor : public TESObjectREFR {
-public:
-    float CalculateNormalizedLightLevel();              // the light level at the actor
-};
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -21459,11 +21179,6 @@ bool Cmd_GetLoadedAmmoCount_Eval(ConditionCheckParams& params, void* param1, voi
 namespace ns_Script_GetInfoChallengeSuccessConditionFunction {
 // stand-in: what a condition function is evaluated on
 
-// stand-in: TESTopicInfo
-class TESTopicInfo {
-public:
-    int32_t GetSuccessLevel();            // the success level of the info's speech challenge
-};
 
 // stand-in: PlayerCharacter
 class PlayerCharacter {
@@ -21654,7 +21369,6 @@ bool Script::GetWeaponEquipIndexConditionFunction(ConditionCheckParams& arData, 
 
 // @f4 0x1404d8ea0
 namespace ns_Script_IsOverEncumberedConditionFunction {
-class Actor;
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -21665,11 +21379,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: Actor
-class Actor : public TESObjectREFR {
-public:
-    bool IsOverEncumbered();               // whether the actor carries more than it can
-};
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -22150,7 +21859,6 @@ bool Script_IsSeatOccupiedConditionFunction(ConditionCheckParams& subject, Seat*
 
 // @f4 0x1404d9390
 namespace ns_Script_IsPlayerRidingConditionFunction {
-class Actor;
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -22161,11 +21869,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: Actor
-class Actor : public TESObjectREFR {
-public:
-    bool IsBeingRiddenBy(Actor* rider);   // whether an actor rides this one
-};
 
 // stand-in: PlayerCharacter
 class PlayerCharacter : public Actor {};
@@ -22578,7 +22281,6 @@ bool Script_GetNoteTypeConditionFunction(ConditionCheckParams& subject, const vo
 
 // @f4 0x1404d9a80
 namespace ns_Script_IsStartingActionConditionFunction {
-class Actor;
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -22589,11 +22291,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: Actor
-class Actor : public TESObjectREFR {
-public:
-    bool IsStartingAction();               // whether the actor is starting an action
-};
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -22922,69 +22619,6 @@ bool Script_IsEncounterAbovePlayerLevelFunction(ConditionCheckParams& a_subject,
 
 // @f4 0x1404d9f20
 namespace ns_Script_IsPoweredConditionFunction {
-// stand-in: TESObjectREFR (only the name getter is used here)
-class TESObjectREFR {
-public:
-    virtual void vf000();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void vf028();
-    virtual void vf030();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void vf190();
-    virtual void vf198();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual const char* GetFormEditorID();        // 1d0 the display name
-};
 
 bool Workshop_IsPowered(TESObjectREFR* ref);             // whether a workshop object has power
 
@@ -23013,7 +22647,6 @@ bool Cmd_IsPowered_Eval(ConditionCheckParams& params, void* param1, void* param2
 
 // @f4 0x1404d9fc0
 namespace ns_Script_GetTransmitterDistanceConditionFunction {
-struct ConsoleLog;
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 

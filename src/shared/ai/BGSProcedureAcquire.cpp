@@ -35,6 +35,7 @@
 #include "types/AIWorldLocationContext.h"
 #include "types/AITargetContext.h"
 #include "types/IAITarget.h"
+#include "types/CustomActorPackageData.h"
 
 // @f4 0x1406c1a50
 namespace ns_BGSProcedureAcquire_lambda_3917b636_operator_call {
@@ -796,7 +797,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-class CustomActorPackageData;
 
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
@@ -1906,7 +1906,6 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureAcquireParamType
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureAcquireParamTypes
 
 // @f4 0x1406c3840
-namespace ns_BGSProcessContext_QIsNodeDone {
 struct BGSProcessContext {
     uint64_t rParams;
     uint64_t rExecState;
@@ -1917,7 +1916,6 @@ struct BGSProcessContext {
 unsigned int BGSProcessContext::QIsNodeDone() {
     return bNodeDone;
 }
-}   // namespace ns_BGSProcessContext_QIsNodeDone
 
 // @f4 0x1406c3850
 namespace ns_BGSProcessContext_QNodeSucceeded {

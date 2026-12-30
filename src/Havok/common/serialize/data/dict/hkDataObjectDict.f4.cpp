@@ -17,6 +17,7 @@
 #include "types/hkStridedBasicArray.h"
 #include "types/hkDataObjectImpl.h"
 #include "types/hkDataRefCounted.h"
+#include "types/hkDataObject_Value.h"
 
 // @f4 0x1417ca5d0
 namespace ns_hkDataWorldDict_ctor_hkDataObjectDict {
@@ -331,7 +332,6 @@ hkDataClassImpl* hkDataWorldDict::newClass(const hkDataClass::Cinfo& cinfo)
 namespace ns_hkDataWorldDict_newArray {
 class hkDataObjectImpl;
 class hkDataArrayImpl;
-class hkDataObject_Value;
 
 // Havok 2014.1 hkTypeManager.h
 class hkTypeManager : public hkReferencedObject

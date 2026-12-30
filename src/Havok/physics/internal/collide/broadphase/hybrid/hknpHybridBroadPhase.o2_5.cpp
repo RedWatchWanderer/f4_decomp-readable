@@ -27,6 +27,11 @@
 #include "types/hknpBodyIdPair.h"
 #include "types/hknpMaterialIdBaseDiscriminant.h"
 #include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/hkBlockStreamCommandWriter.h"
+#include "types/hkCommand.h"
+#include "types/hkCriticalSection.h"
+#include "types/hkTask.h"
+#include "types/hknpShapeCastQuery.h"
 
 // @f4 0x14178b7c0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -60,9 +65,6 @@ namespace hkBlockStreamBase {
 namespace hkBlockStreamBase {
 	class Writer;
 }
-class hkBlockStreamCommandWriter;
-class hkCommand;
-class hkCriticalSection;
 class hkIntSpaceUtil;
 class hkPrimaryCommandDispatcher;
 class hkRefCountedProperties;
@@ -232,15 +234,6 @@ namespace hkBlockStreamBase {
 		unsigned char pad_0018[0x8];
 	};
 }
-class hkCommand
-{
-public:
-	enum PrimaryType {};
-	unsigned short m_sizePaddedTo16;
-	unsigned char m_filterBits;
-	hkEnum<hkCommand::PrimaryType,unsigned char> m_primaryType;
-	unsigned short m_secondaryType;
-};
 class hknpSimulationThreadContext
 {
 public:
@@ -389,11 +382,6 @@ struct hknpSolverInfo
 	float m_tauDivDamp;
 	float m_dampDivFrictionTau;
 	float m_frictionTauDivDamp;
-};
-class hkCriticalSection
-{
-public:
-	_RTL_CRITICAL_SECTION m_section;
 };
 class hknpThreadSafetyCheck
 {
@@ -865,8 +853,6 @@ namespace hkBlockStreamBase {
     class Stream;
 }
 class hkBlockStreamCommandWriter;
-class hkCommand;
-class hkTask;
 struct hkTaskGraph;
 class hkThreadLocalBlockStreamAllocator;
 struct hknpBodyIdBaseDiscriminant;
@@ -997,15 +983,6 @@ template<> class hkBlockStream<hkCommand> : public hkBlockStreamBase::Stream
 {
 public:
 };
-class hkCommand
-{
-public:
-    enum PrimaryType {};   // enumerators are not in the PDB facts
-    unsigned short m_sizePaddedTo16;   // 0x0
-    unsigned char m_filterBits;   // 0x2
-    hkEnum<hkCommand::PrimaryType,unsigned char> m_primaryType;   // 0x3
-    unsigned short m_secondaryType;   // 0x4
-};
 namespace hkBlockStreamBase {
     // havok/source/common/base/container/blockstream/hkblockstreambaserange.h:23  (size 0x10)
     class Range
@@ -1069,10 +1046,6 @@ public:
     hkArray<unsigned int,hkContainerHeapAllocator> m_scheduledBodyChangeIndices;   // 0x98
     hkArray<hknpBodyId,hkContainerHeapAllocator> m_bodiesToAddAsActive;   // 0xa8
     hkArray<hknpBodyId,hkContainerHeapAllocator> m_bodiesToAddAsInactive;   // 0xb8
-};
-class hkTask : public hkReferencedObject
-{
-public:
 };
 class hknpHBPUpdateDirtyBodiesTask : public hkTask
 {
@@ -1799,15 +1772,6 @@ class hknpCollisionQueryCollector;
 
 
 
-struct hknpShapeCastQuery : hknpCollisionQuery
-{
-    hkPadSpu<const hknpShape*> m_shape;
-    hkcdRay m_ray;
-    hkPadSpu<float> m_accuracy;
-    hkPadSpu<float> m_startTolerance;
-    hkPadSpu<float> m_hitTolerance;
-    hkPadSpu<const hknpBody*> m_body;
-};
 
 class hknpInplaceTriangleShape
 {

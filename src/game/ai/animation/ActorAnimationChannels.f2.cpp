@@ -17,6 +17,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/hkbBlendCurveUtils.h"
+#include "Actor.h"
 
 // @f4 0x140f627f0
 namespace ns_ActorSpeedChannel_Actor_float_operator_call {
@@ -328,12 +329,6 @@ float RotationSpeedQuadraticSmoother(float afLastVal, float afCurrentVal, float&
 
 // @f4 0x140f639f0
 namespace ns_PlayerDirectionSmoothedChannel_Actor_float_operator_call {
-// src: PC_PDB_2019 0x140f639f0
-class Actor
-{
-public:
-    float GetDirection();  // src: PC_PDB_2019 0x140db8860
-};
 
 namespace MovementUtils
 {

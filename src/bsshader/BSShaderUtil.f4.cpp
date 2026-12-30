@@ -20,6 +20,8 @@
 #include "types/BSShaderUtil.h"
 #include "types/BSTriShape.h"
 #include "types/NiShadeProperty.h"
+#include "types/NiRTTI.h"
+#include "types/BSShaderMaterial.h"
 
 // @f4 0x14281ade0
 namespace ns_BSShaderUtil_AccumulateScene {
@@ -27,7 +29,6 @@ class NiNode;
 class BSShaderAccumulator;
 namespace CullingJob { struct SubGroup; }
 
-struct NiRTTI;
 extern NiRTTI BSParabolicCullingProcess_ms_RTTI;
 extern NiRTTI BSShaderAccumulator_ms_RTTI;
 
@@ -696,11 +697,6 @@ template <class T> struct NiPointer {
     }
     return *this;
   }
-};
-struct BSShaderMaterial {
-  virtual ~BSShaderMaterial();
-  char materialState[0x28];
-  unsigned uiUniqueCode;
 };
 class NiTexture;
 struct BSLightingShaderMaterialBase : BSShaderMaterial {

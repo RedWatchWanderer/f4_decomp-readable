@@ -27,6 +27,7 @@
 #include "shared/ThunkInfo.h"
 #include "shared/HandlerBaseA.h"
 #include "shared/HandlerBaseB.h"
+#include "shared/ASStringNode.h"
 
 // @f4 0x142406380
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SystemEx_0 {
@@ -7653,14 +7654,6 @@ template UnboxArgV2<bool, unsigned long, unsigned long>::UnboxArgV2(VM& vm, Valu
 
 // @f4 0x14240e3e0
 namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_Sprite {
-// A reference-counted object (count at +0x18).
-struct ASStringNode
-{
-	uint64_t m_unk00;
-	uint64_t m_unk08;
-	uint64_t m_unk10;
-	uint32_t RefCount;
-};
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* a_object);
 
@@ -11084,11 +11077,6 @@ void Scaleform_GFx_AS3_UnboxArgV2_bool_unsigned_long_unsigned_long_dtor(SetBoolC
 
 // @f4 0x142410740
 namespace ns_Scaleform_GFx_AS3_UnboxArgV3_dtor_Sprite {
-struct ASStringNode
-{
-    char pad[0x18];
-    int RefCount;
-};
 
 struct Pair
 {

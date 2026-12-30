@@ -98,6 +98,11 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSListForm.h"
 #include "types/ObjectstoAcquire.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSLocation.h"
+#include "types/IMovementParameters.h"
+#include "types/PlayerCamera.h"
+#include "types/DialogueItem.h"
 
 // @f4 0x140e34e60
 namespace ns_AIProcess_MoveToMiddleHigh {
@@ -390,7 +395,6 @@ class TESPackage;
 class MiddleLowProcessData;
 class CachedValues;
 class ObjectstoAcquire;
-class BGSListForm;
 class TESObjectREFR;
 class Actor;
 
@@ -925,10 +929,7 @@ struct BSActiveGraphIfInactiveEvent;
 struct BGSInventoryListEvent {
     struct Event;
 };
-class TESObjectCELL;
-struct LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 
 
 
@@ -1070,41 +1071,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-struct MiddleLowProcessData;
-struct HighProcessData;
 
-// Process data of actors in the middle-high and high process levels.  src: PC_PDB_2019 MiddleHighProcessData
-struct MiddleHighProcessData {
-    // Fields before 0xb8 are not used here.
-    uint64_t unk000;
-    uint64_t InventoryEventSource_pSinksA_pBuffer;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t InventoryEventSource_pPendingUnregistersA_pBuffer;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t spPoseBound_m_pObject;
-    uint64_t unk060;
-    uint64_t RunOncePackage_pPackage;
-    uint64_t RunOncePackage_pData;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t DeadDetectList_pBuffer;
-    uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t RefListChairBed_m_item;
-    uint64_t RefListChairBed_m_pkNext;
-    NiPoint3 Rotation;
-    NiPoint3 RotationSpeed;
-    NiPoint3 ActorMountPosition;
-    NiPoint3 FurniturePathPoint;
-    NiPoint3 lastSeenPosition;
-};
 
 // The process data of an actor.  src: PC_PDB_2019 AIProcess
 class AIProcess {
@@ -1187,12 +1154,6 @@ public:
   BSPointerHandle(const BSPointerHandle &other) { this->value = other.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formIdentity[0x12];
-  unsigned char formType;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   Handle GetHandle() throw();
@@ -1205,7 +1166,6 @@ public:
     return reinterpret_cast<unsigned (*)(ActorState *)>(vtable[36])(this);
   }
 };
-class ExtraDataList;
 struct NiAVObject { char objectState[0xbc]; float worldBoundRadius; };
 struct TESRace { char raceData[0x1ac]; int size; };
 class Actor : public TESObjectREFR {
@@ -1481,7 +1441,6 @@ __forceinline void PlaySpecialIdle(AIProcess *process, Actor *actor) {
   }
 }
 
-class PlayerCamera;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern float fSpecialIdleTime, BSPrecisionTimer_fFrequencyMS, BSPrecisionTimer_fFrequencyMSRecip, fAIIdleAnimationDistance_uValue_str, fAIIdleAnimationLargeCreatureDistanceMult_uValue_str;
 extern unsigned S35_AIProcess_High;
@@ -2594,26 +2553,11 @@ static inline BSPointerHandle<TESObjectREFR> GetHandle(TESObjectREFR *apObject) 
 }
 
 class AIProcess;
-class TESTopic;
-class MiddleLowProcessData;
-class MiddleHighProcessData;
-class HighProcessData;
 
 enum DIALOGUE_TYPE {};
 enum DIALOGUE_SUBTYPE {};
 
-class TESTopicInfo {
-public:
-  char pad00[0x20];
-  TESTopic *pParentTopic;
-  BGSScene *GetScene() const;
-};
 
-class DialogueItem {
-public:
-  char pad00[0x18];
-  TESTopicInfo *pInfo;
-};
 
 class Actor : public TESObjectREFR {
 public:
@@ -5000,7 +4944,6 @@ struct BGSInventoryListEvent {
 class TESObjectCELL;
 struct LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 
 
 
@@ -5146,193 +5089,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 struct MiddleLowProcessData;
 struct MiddleHighProcessData;
 
-// Process data of actors in the high process level.  src: PC_PDB_2019 HighProcessData
-struct HighProcessData {
-    // Fields before 0x59b are not used here.
-    uint64_t NonMorphChannelsInstance_pInstanceData;
-    uint64_t GunState_CollisionRequest_ullData;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t pCurrentShout;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t pSandBoxLocation;
-    uint64_t LastSpokenToArray_pBuffer;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
-    uint64_t AnimSequencer_ActionsM_pTerminator;
-    uint64_t unk0B8;
-    uint64_t AnimSequencer_ActionsM_pTable;
-    uint64_t unk0C8;
-    uint64_t unk0D0;
-    uint64_t unk0D8;
-    uint64_t unk0E0;
-    uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t MyReanimateData_pReanimateSpell;
-    uint64_t unk190;
-    uint64_t unk198;
-    uint64_t CurrentMovementType_TypeName_pData;
-    uint64_t unk1A8;
-    uint64_t unk1B0;
-    uint64_t unk1B8;
-    uint64_t unk1C0;
-    uint64_t unk1C8;
-    uint64_t unk1D0;
-    uint64_t unk1D8;
-    uint64_t unk1E0;
-    uint64_t unk1E8;
-    uint64_t unk1F0;
-    uint64_t unk1F8;
-    uint64_t unk200;
-    uint64_t unk208;
-    uint64_t unk210;
-    uint64_t unk218;
-    uint64_t unk220;
-    uint64_t pTeleportFadeRef;
-    uint64_t unk230;
-    uint64_t unk238;
-    uint64_t unk240;
-    uint64_t unk248;
-    uint64_t unk250;
-    uint64_t unk258;
-    uint64_t unk260;
-    uint64_t unk268;
-    uint64_t unk270;
-    uint64_t unk278;
-    uint64_t unk280;
-    uint64_t CachedPathingLocation_pNavMesh;
-    uint64_t CachedPathingLocation_pNavMeshes;
-    uint64_t CachedPathingLocation_spCell_pPtr;
-    uint64_t unk2A0;
-    uint64_t pCachedPathingLocationNavmesh;
-    uint64_t unk2B0;
-    uint64_t unk2B8;
-    uint64_t unk2C0;
-    uint64_t unk2C8;
-    uint64_t pAvoidAreas;
-    uint64_t unk2D8;
-    uint64_t strVoiceSubtitle_pData;
-    uint64_t KnowledgeArray_pBuffer;
-    uint64_t unk2F0;
-    uint64_t unk2F8;
-    uint64_t unk300;
-    uint64_t QueueofGreetingsArray_pBuffer;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t spAttackData_m_pObject;
-    uint64_t unk328;
-    uint64_t unk330;
-    uint64_t pOutputModel;
-    uint64_t unk340;
-    uint64_t unk348;
-    uint64_t unk350;
-    uint64_t unk358;
-    uint64_t unk360;
-    uint64_t unk368;
-    uint64_t unk370;
-    uint64_t unk378;
-    uint64_t unk380;
-    uint64_t unk388;
-    uint64_t pNode;
-    uint64_t unk398;
-    uint64_t unk3A0;
-    uint64_t unk3A8;
-    uint64_t unk3B0;
-    uint64_t unk3B8;
-    uint64_t unk3C0;
-    uint64_t unk3C8;
-    uint64_t unk3D0;
-    uint64_t unk3D8;
-    uint64_t unk3E0;
-    uint64_t unk3E8;
-    uint64_t unk3F0;
-    uint64_t unk3F8;
-    uint64_t pLastGreeting;
-    uint64_t pNextGreeting;
-    uint64_t pIdleToPlay;
-    uint64_t pTalkIdle;
-    uint64_t LoadingDynamicIdleFilename_pData;
-    uint64_t unk428;
-    uint64_t pCommandPackage;
-    uint64_t pGreetTopic;
-    uint64_t unk440;
-    uint64_t hFaceGenGeomHandle_pEntry;
-    uint64_t unk450;
-    uint64_t pLastCrippleValue;
-    uint64_t unk460;
-    uint64_t spHealthBarNode_m_pObject;
-    uint64_t unk470;
-    uint64_t unk478;
-    uint64_t pLeveledSpellList;
-    uint64_t unk488;
-    uint64_t unk490;
-    uint64_t unk498;
-    uint64_t hLipSynchAnim_pEntry;
-    uint64_t unk4A8;
-    uint64_t unk4B0;
-    uint64_t pActorsGeneratedDetectionEvent;
-    uint64_t spDetectionListener_m_pObject;
-    uint64_t unk4C8;
-    uint64_t spRequest_pPtr;
-    uint64_t unk4D8;
-    uint64_t unk4E0;
-    uint64_t unk4E8;
-    uint64_t QueuedAdjustmentA_pBuffer;
-    uint64_t unk4F8;
-    uint64_t unk500;
-    uint64_t LastQueuedAdjustmentA_pBuffer;
-    uint64_t unk510;
-    uint64_t unk518;
-    uint64_t unk520;
-    uint64_t unk528;
-    uint64_t unk530;
-    uint64_t unk538;
-    uint64_t unk540;
-    uint64_t unk548;
-    uint64_t pCrimeToReactTo;
-    uint64_t unk558;
-    uint64_t pRetrieveTarget;
-    uint64_t unk568;
-    uint64_t unk570;
-    uint64_t unk578;
-    uint64_t unk580;
-    uint64_t unk588;
-    uint64_t unk590;
-    bool bHasGreetingIdleChatterTicket;
-    bool bProcessingForceEquip;
-    bool bpCapLinePlaying;
-    bool bFaceGenLoadPending;
-};
 
 // The process data of an actor.  src: PC_PDB_2019 AIProcess
 class AIProcess {
@@ -5589,7 +5345,6 @@ namespace ns_AIProcess_UpdateDetection_AIProcess_High {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class BGSLocation;
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned iBits;
@@ -8133,7 +7888,6 @@ noTarget:
 
 // @f4 0x140e5fa00
 namespace ns_AIProcess_ProcessWanderOneHour_High {
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
 template <class T, class Policy> class BSTSmartPointer {
 public:
@@ -8175,7 +7929,6 @@ struct BSPathingStart {
         Location.uiClientData = data;
     }
 };
-class IMovementParameters;
 class __declspec(novtable) BSPathingRequest {
 public:
     virtual ~BSPathingRequest();
@@ -9552,13 +9305,6 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() { value = 0; }
-  explicit BSPointerHandle(unsigned v) { value = v; }
-
-  BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 
 class NiAVObject {
@@ -9622,7 +9368,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
@@ -9644,9 +9389,6 @@ public:
   }
 };
 
-class BSFixedString {
-  const char *data;
-};
 class BGSHeadPart {
 public:
   char headPartData[0x170];
@@ -9654,7 +9396,6 @@ public:
 };
 class NiCamera : public NiAVObject {};
 class TESNPC;
-class BSFaceGenAnimationData;
 struct MiddleHighProcessData;
 struct HighProcessData {
   char processData[0x234];
@@ -10292,11 +10033,6 @@ static inline bool IsHandleValid(const uint32_t& auiHandle)
     return (static_cast<uint32_t>(kEntry.pObject->refCount) >> 11) == uiIndex;
 }
 
-// A 4-byte time value copied by value (the copy goes through memory in the game's code); name is a guess.
-struct AITimeStamp
-{
-    float fTimeStamp;
-};
 
 // The object ActorKnowledge+0x28 points to (ClearDetectionState releases it). Names are guesses.
 class DetectionState : public NiRefObject

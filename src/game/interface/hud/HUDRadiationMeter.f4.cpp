@@ -8,6 +8,7 @@
 #include "BSTEventSink.h"
 #include "shared/BSTValueRequestEvent.h"
 #include "types/CurrentRadsDisplayMagnitude.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 // @f4 0x140aa7360
 namespace ns_HUDRadiationMeter_ctor {
@@ -43,7 +44,6 @@ protected:
     unsigned char displayState[0x30];
 };
 
-struct ApplyColorUpdateEvent;
 
 template <class Event>
 class __declspec(novtable) BSTEventSink {

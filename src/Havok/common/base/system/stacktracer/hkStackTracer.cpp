@@ -117,14 +117,6 @@ void hkStackTracer_CallTree_dtor(void)
 
 // @f4 0x1418e4500
 namespace ns_hkStackTracer_CallTree_quit {
-class hkMemoryAllocator {
-public:
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* block, uint32_t bytes);
-};
 
 struct CallTree {
     void* data;

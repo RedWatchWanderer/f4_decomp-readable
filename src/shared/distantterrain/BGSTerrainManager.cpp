@@ -21,6 +21,7 @@
 #include "Setting.h"
 #include "types/NiCamera.h"
 #include "types/ExtraDataList.h"
+#include "types/BGSTerrainNode.h"
 
 // @f4 0x1407c0e20
 namespace ns_BGSTerrainManager_lambda_3917b636_operator_call {
@@ -307,10 +308,8 @@ unsigned int BGSTerrainManager::GetNodeForPoint(unsigned __int64 auiArg1, Arg2* 
 }   // namespace ns_BGSTerrainManager_GetNodeForPoint
 
 // @f4 0x1407c2200
-namespace ns_BGSTerrainManager_GetTreeBlockForPoint {
 extern void* BGSTerrainNode_GetTreeBlockForPoint(void* object);
 
-class BGSTerrainNode;
 struct BGSTerrainManager
 {
     uint8_t unknown000[0x10];
@@ -325,7 +324,6 @@ void* BGSTerrainManager::GetTreeBlockForPoint()
         return BGSTerrainNode_GetTreeBlockForPoint(field);
     return nullptr;
 }
-}   // namespace ns_BGSTerrainManager_GetTreeBlockForPoint
 
 // @f4 0x1407c2220
 namespace ns_BGSTerrainManager_UpdateTreeLOD_TESObjectREFR {

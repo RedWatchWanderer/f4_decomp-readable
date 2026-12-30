@@ -24,13 +24,13 @@
 #include "Workshop_ContextData.h"
 #include "Workshop_WorkshopMenuNode.h"
 #include "types/BGSKeyword.h"
+#include "types/BGSListForm.h"
 
 extern "C" int __cdecl atexit(void(__cdecl*)());
 
 class Actor;
 class BGSConstructibleObject;
 class BGSInventoryList;
-class BGSListForm;
 class BGSLocation;
 class BGSPerk;
 class BGSSoundDescriptorForm;
@@ -408,13 +408,6 @@ public:
     }
 };
 
-class BGSListForm : public TESForm
-{
-public:
-    BSTArray<TESForm*, BSTArrayHeapAllocator> ArrayOfForms;
-    BSTArray<unsigned int, BSTArrayHeapAllocator>* pScriptAddedTempFormA;
-    unsigned int iScriptAddedFormCount;
-};
 
 namespace UserEvents
 {

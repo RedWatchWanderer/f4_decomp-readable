@@ -319,9 +319,6 @@ class BGSTerminal;
 class TESClass;
 class TESCombatStyle;
 class TESFurniture;
-class BGSLocationRefType;
-class BGSListForm;
-class BGSOutfit;
 class TESNPC : public TESForm
 {
 public:

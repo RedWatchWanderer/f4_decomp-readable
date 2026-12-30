@@ -13,6 +13,11 @@
 #include "NiPointer.h"
 #include "types/BGSSaveFormBuffer.h"
 #include "shared/BGSObjectInstance.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/TBO_InstanceData.h"
+#include "types/EquipSlotData.h"
+#include "types/TESRace.h"
+#include "types/CombatInventoryItemDataMap.h"
 
 
 class BGSLoadGameBuffer
@@ -117,7 +122,6 @@ public:
     virtual bool IsValid() const;   // slot 16 (+0x80)
 };
 
-class CombatObjectSaveLoadManager;
 
 template <class T, class Manager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT
@@ -126,7 +130,6 @@ public:
     static T* Load(LoadBuffer* apBuffer);
 };
 
-class TBO_InstanceData;
 
 class CombatEquippedItem
 {
@@ -136,14 +139,7 @@ public:
     uint32_t pad0c;
 };
 
-struct EquipSlotData;
 
-class TESRace
-{
-public:
-    uint8_t unk00[0x5d8];
-    BSTArray<EquipSlotData, BSTArrayHeapAllocator> EquipSlotArray;   // +0x5d8
-};
 
 template <>
 class BSTArray<NiPointer<CombatInventoryItem>, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -207,12 +203,6 @@ public:
     uint8_t unk00[0x30];
 };
 
-class CombatInventoryItemDataMap
-{
-public:
-    void LoadGame(BGSLoadFormBuffer* apBuffer);
-    uint8_t unk00[0x30];
-};
 
 template <class T>
 class CombatFlagsT

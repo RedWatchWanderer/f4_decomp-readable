@@ -35,6 +35,7 @@
 #include "types/BGSActorCellEvent.h"
 #include "types/DialoguePackage.h"
 #include "types/MenuOpenCloseEvent.h"
+#include "types/MenuModeChangeEvent.h"
 
 // @f4 0x140efaff0
 TwoPointers* PlayerCharacter_Combat_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -1239,7 +1240,6 @@ private:
 class AlchemyItem;
 class BGSActorDeathEvent;
 class BGSNote;
-class MenuModeChangeEvent;
 class OtherEventEnabledEvent;
 class PickRefUpdateEvent;
 class PositionPlayerEvent;

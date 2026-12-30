@@ -4,6 +4,7 @@
 #include "BSTEventSink.h"
 #include "MemoryManager.h"
 #include "Scaleform_GFx_Value.h"
+#include "types/MenuModeChangeEvent.h"
 
 // src: PC_PDB_2019 MessageBoxMenu::ShowMessage 0x1412adfd0 (MessageBoxMenu.obj)
 
@@ -338,7 +339,6 @@ extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
-struct MenuModeChangeEvent;
 
 // src: PC_PDB_2019 class IMenu (size 0x70)
 class IMenu

@@ -107,6 +107,10 @@
 #include "types/BSNavmesh.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/CombatState.h"
+#include "types/CombatCoveredPathParameters.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/CombatPathingRequestBuilder.h"
 
 // @f4 0x1408ab200
 namespace ns_CombatCoveredPath_lambda_3917b636_operator_call {
@@ -901,10 +905,6 @@ bool CombatCoveredPath_CheckFinalPathSegment(GatedObject* object)
 namespace ns_CombatCoveredPath_SaveGame {
 struct CombatCoveredPath;
 
-struct AITimer
-{
-	char data[0x8];
-};
 
 struct CombatCoveredPath
 {
@@ -2096,17 +2096,6 @@ void CombatCoveredPathParameters_LoadGame(const uint32_t* src, BGSLoadGameBuffer
 }   // namespace ns_CombatCoveredPathParameters_LoadGame
 
 // @f4 0x1408ad7b0
-namespace ns_CombatPathRequestCovered_SaveGame {
-class CombatCoveredPathParameters;
-class CombatPathRequestCovered;
-class CombatCoveredPathParameters {
-public:
-    void SaveGame(BGSSaveGameBuffer *);
-};
-class CombatPathRequestCovered {
-public:
-    void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
-};
 
 uint8_t PathingStreamSaveGame_ctor(uint8_t *, uint8_t *);
 void PathingStreamSaveGame_dtor(uint8_t *);
@@ -2147,7 +2136,6 @@ void CombatPathRequestCovered::SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) co
     PathingStreamSaveGame_dtor((uint8_t *)s18);
     return;
 }
-}   // namespace ns_CombatPathRequestCovered_SaveGame
 
 // @f4 0x1408ad870
 namespace ns_CombatPathRequestCovered_LoadGame {
@@ -2921,7 +2909,6 @@ bool CombatCoveredPath_lambda_c06c2dbc_helper_func_cdecl(ManagedObject* const& o
 // @f4 0x1408af750
 namespace ns_CombatCoveredPath_lambda_154e0a9a_operator_call {
 struct BSNavmesh;
-struct BSNavmeshTriangle;
 
 // Element block of a BSTArray: only the data pointer is read here.
 template <class T>
@@ -2932,15 +2919,6 @@ struct NavmeshArray
 };
 
 
-// src: PDB 1.10.155
-struct BSNavmeshTriangle
-{
-    unsigned short Vertices[3];     // 0x00
-    unsigned short Triangles[3];    // 0x06
-    float fHeight;                  // 0x0C
-    unsigned int TriangleFlags;     // 0x10
-    unsigned char ucTraversalFlags; // 0x14
-};
 
 // src: PDB 1.10.155 (Vertices at 0x10, Triangles at 0x28)
 struct BSNavmesh
@@ -4128,7 +4106,6 @@ struct NiPoint3
 };
 
 // BSFastNavmeshTriHandle  // src: PDB 1.10.155
-class BSNavmesh;
 struct BSFastNavmeshTriHandle
 {
     BSNavmesh* pNavMesh;
@@ -4795,13 +4772,7 @@ BSContainer::ForEachResult BSTArray<CombatMathUtilities::GenericShape, BSTSmallA
 
 // @f4 0x1408b19f0
 namespace ns_CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_b88b80e0_int {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* ptr;
     uint16_t id;
@@ -5588,9 +5559,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestCovered, BSPathingRequ
 }   // namespace ns_AutoRegisterFactory_ctor_CombatPathingRequestCovered
 
 // @f4 0x1408b2230
-namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingRequestCovered {
 class CombatPathingRequestCovered;
-class CombatPathingRequestBuilder;
 
 char* BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
@@ -5626,7 +5595,6 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 }
 
 template AutoRegisterPathBuilderFactory<CombatPathingRequestCovered, CombatPathingRequestBuilder>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingRequestCovered
 
 // @f4 0x1408b22f0
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingRequestCovered {
@@ -9502,13 +9470,6 @@ namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyCovered_Co
 
 // Private stand-ins until include/ has the types.
 
-// src: PDB 1.10.155 (QNavmeshID in slot 1)
-class BSNavmesh
-{
-public:
-    virtual ~BSNavmesh();
-    virtual unsigned int QNavmeshID() const = 0;
-};
 
 // src: PDB 1.10.155 (members, the copy constructor, operator unsigned __int64)
 struct BSFastNavmeshTriHandle
@@ -10071,19 +10032,6 @@ float CombatPathingSearchPolicyTunnel_CalculateCost_CombatPathingSearchPolicySta
 // @f4 0x1408b6e00
 namespace ns_BSTArray_Clear_CombatCoverSearchDebugData {
 
-// Smart pointer that releases its object.  src: modding community (CommonLibF4 NiPointer)
-template <class T>
-class NiPointer {
-public:
-	~NiPointer()
-	{
-		if (m_pObject) {
-			m_pObject->DecRefCount();
-		}
-	}
-
-	T* m_pObject;
-};
 
 // src: PC_PDB_2019 0x1408b6e00 (element type)
 class CombatCoverSearchDebugData : public NiRefObject {
@@ -12687,7 +12635,6 @@ extern "C" bool CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyStandard_
 
 // @f4 0x1408bc580
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered {
-class BGSLoadGameBuffer;
 
 // Reference-counted node object (count at +8, deleted through its virtual destructor).
 class NiRefObject {
@@ -13252,15 +13199,6 @@ float CombatCoveredPathParameters::QStopDistance() const
 }   // namespace ns_CombatCoveredPathParameters_QStopDistance
 
 // @f4 0x1408bce20
-namespace ns_CombatState_QTargetUnknown {
-// src: reasoned name. The fields this function touches.
-struct CombatState {
-    char unk0[0x21];
-    bool bTargetLost;  // 21
-    char unk22[0x1];
-    bool bTargetSuspected;  // 23
-    bool QTargetUnknown() const;
-};
 
 // src: reasoned name. Whether the record is enabled and not blocked.
 bool CombatState::QTargetUnknown() const
@@ -13270,7 +13208,6 @@ bool CombatState::QTargetUnknown() const
     }
     return false;
 }
-}   // namespace ns_CombatState_QTargetUnknown
 
 // @f4 0x1408bce40
 // src: reasoned name. An owner with an embedded member at +0x98.
@@ -13817,7 +13754,6 @@ public:
     void FinishedSearch();
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -13833,9 +13769,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t pNavMesh;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:
@@ -14584,7 +14517,6 @@ public:
     }
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -14600,9 +14532,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t pNavMesh;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:
@@ -14745,10 +14674,6 @@ public:
     BSFastNavmeshTriLocation Goal;
 };
 
-class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
 
 
 template <class GoalPolicy, class SearchPolicy>
@@ -15113,12 +15038,6 @@ void CombatMathUtilities_GenericShapeArraySmall320::SetAllocSize(uint32_t newSiz
 
 // @f4 0x1408be8c0
 namespace ns_CombatPathingSearchPolicyCovered_SetData {
-// src: reasoned name. Three 32-bit words (a point or direction).
-struct NiPoint3 {
-    uint32_t x;  // 00
-    uint32_t y;  // 04
-    uint32_t z;  // 08
-};
 
 float NiPoint3_GetZAngleFromVector(const void* direction);  // the heading of a direction
 
@@ -15551,10 +15470,6 @@ struct Membera8_Object
 	char data[0x8];
 };
 
-struct CombatCoveredPathParameters
-{
-	char data[0x8];
-};
 
 struct Object
 {

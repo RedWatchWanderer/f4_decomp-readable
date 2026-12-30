@@ -29,6 +29,7 @@
 #include "types/BGSLightingTemplate.h"
 #include "types/BGSSaveLoadFile.h"
 #include "types/ExtraDataList.h"
+#include "types/EXTERIOR_DATA.h"
 
 // @f4 0x140cea690
 namespace ns_BGSSaveLoadInitialData_lambda_3917b636_operator_call {
@@ -199,7 +200,6 @@ class TESWorldSpace;
 class NavMeshArray;
 class LOADED_CELL_DATA;
 class ExtraDataList;
-struct EXTERIOR_DATA;
 struct INTERIOR_DATA;
 
 namespace BGSWaterCollisionManager {

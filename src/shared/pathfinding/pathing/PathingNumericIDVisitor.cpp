@@ -6,6 +6,7 @@
 #include <string.h>
 #include <windows.h>
 #include "shared/PolymorphicObject.h"
+#include "types/BSPathingNumericIDVisitor.h"
 
 // @f4 0x14077b420
 // src: PC_PDB_2019 0x14077b420
@@ -70,11 +71,6 @@ public:
     entry_type* pTable;
 };
 
-class BSPathingNumericIDVisitor
-{
-public:
-    virtual void FixupNumericID(unsigned int& arInOutID) = 0;
-};
 
 class PathingNumericIDVisitor : public BSPathingNumericIDVisitor
 {

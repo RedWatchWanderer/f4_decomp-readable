@@ -9,11 +9,11 @@
 #include "BSFixedString.h"
 #include "types/ScrapHeap.h"
 #include "types/TESContainerChangedEvent.h"
+#include "types/HolotapePlayEvent.h"
 
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
 class GameVM;
-struct HolotapePlayEvent;
 struct TESEquipEvent;
 
 struct HolotapeChatterEvent {

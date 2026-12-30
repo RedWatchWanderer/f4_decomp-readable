@@ -7,6 +7,9 @@
 #include "BSTArray.h"
 #include "shared/Member40_Object.h"
 #include "shared/ImageSpaceEffectParam.h"
+#include "types/MemoryManager.h"
+#include "types/BSTriShape.h"
+#include "types/ImageSpaceTexture.h"
 
 // @f4 0x1428d3790
 namespace ns_ImageSpaceEffectHDRCS_ctor {
@@ -108,7 +111,6 @@ ImageSpaceEffectHDRCS::~ImageSpaceEffectHDRCS() throw()
 
 // @f4 0x1428d3880
 namespace ns_ImageSpaceEffectHDRCS_Setup {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int* state);
@@ -253,10 +255,8 @@ void ImageSpaceEffectHDRCS_ClearAdaptedLight()
 
 // @f4 0x1428d4ab0
 namespace ns_ImageSpaceEffectHDRCS_UpdateParams {
-class BSTriShape;
 class ImageSpaceManager;
 struct EffectDesc;
-class ImageSpaceTexture;
 
 // src: CommonLibF4 ImageSpaceEffect interface and array layout.
 template<class T>

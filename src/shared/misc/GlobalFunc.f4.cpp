@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "types/NiTextKey.h"
 
 // @f4 0x1401cec80
 namespace ns_RemoveEditorMarkers {
@@ -168,11 +169,6 @@ public:
     const char* data;
 };
 
-struct NiTextKey
-{
-    float m_fTime;
-    BSFixedString m_kText;
-};
 
 struct NiTextKeyExtraData
 {

@@ -75,6 +75,12 @@
 #include "types/BGSLocation.h"
 #include "types/BGSMessage.h"
 #include "types/TESRace.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
+#include "types/bhkNPCollisionObjectBase.h"
+#include "types/DialogueItem.h"
+#include "types/BGSSaveLoadFormHeader.h"
 
 // @f4 0x1400b71e0
 namespace ns_ExtraAnimGraphManager_dtor {
@@ -1799,7 +1805,6 @@ ExtraSayTopicInfoOnceADay::~ExtraSayTopicInfoOnceADay()
 // @f4 0x1400be9d0
 namespace ns_ExtraSayToTopicInfo_dtor {
 class TESTopic;
-class DialogueItem;
 class NiControllerSequence;
 class LipSynchAnim;
 
@@ -2772,10 +2777,6 @@ protected:
     void ExpandBuffer(uint32_t auiNewSize);
 };
 
-struct BGSSaveLoadFormHeader {
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 public:
@@ -4905,10 +4906,6 @@ class hknpBSWorld;
 class hknpWorld;
 class hknpMotionManager;
 
-// src: PDB 1.10.155 (the discriminant type names of the three id handles)
-struct hknpBodyIdBaseDiscriminant {};
-struct hknpMotionIdBaseDiscriminant {};
-struct hknpMotionPropertiesIdBaseDiscriminant {};
 
 
 
@@ -5091,12 +5088,6 @@ public:
 	LockType eType;
 };
 
-// src: PDB 1.10.155 (the flag word at 0x18, as a gap)
-class bhkNPCollisionObjectBase : public NiCollisionObject
-{
-public:
-	uint8_t unknown018[8]; // m_uFlags (+0x18)
-};
 
 // src: PDB 1.10.155 (the methods used, the system index and the size, 0x30)
 class bhkNPCollisionObject : public bhkNPCollisionObjectBase

@@ -6,18 +6,13 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "fields/hkbTimerModifier.h"
+#include "types/hkbTimerModifierInternalState.h"
 
 // @f4 0x141fd43d0
 namespace ns_hkbTimerModifier_createInternalState {
 // src: PC_PDB_2019 0x141fd43d0 hkbTimerModifierInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-class hkbTimerModifierInternalState {
-public:
-  virtual ~hkbTimerModifierInternalState();
-  unsigned int m_memSizeAndRefCount;
-  hkbTimerModifierInternalState() : m_memSizeAndRefCount(0xffff0001) {}
-};
 hkbTimerModifierInternalState* hkbTimerModifier_createInternalState()
 {
   char* tls = (char*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

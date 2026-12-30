@@ -30,6 +30,10 @@
 #include "shared/BSPrecisionTimer.h"
 #include "types/BGSZoneTargetListener.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/hknpEvent.h"
+#include "types/ExtraDataList.h"
+#include "types/LOADED_REF_DATA.h"
+#include "NiAVObject.h"
 
 // @f4 0x1406409a0
 namespace ns_TrapTargetEntry_DataSetupFinished {
@@ -176,7 +180,6 @@ private:
 
 
 // src: reasoned layout (Havok hknpBody: transform, then the body flags; 0x90 bytes per body)
-class hknpShape;
 class hknpBody
 {
 public:
@@ -293,7 +296,6 @@ class hknpBSWorld : public hknpWorld
 
 // src: PC_PDB_2019 0x140640ae0 (pdb layout)
 class hknpSolverData;
-class hknpSimulationThreadContext;
 struct hknpEventHandlerInput
 {
     hknpWorld* m_world;                         // 00
@@ -304,10 +306,6 @@ struct hknpEventHandlerInput
 };
 
 
-// src: PC_PDB_2019 0x140640ae0 (pdb layout: hkCommand base, 6 bytes)
-struct hknpEvent : public hkCommand
-{
-};
 
 // src: reasoned layout (Havok hknpBinaryBodyEvent: the two bodies of the event)
 struct hknpBinaryBodyEvent : public hknpEvent
@@ -598,9 +596,7 @@ public:
 
 class TESObjectCELL;
 class TESBoundObject;
-class ExtraDataList;
 class BGSInventoryList;
-struct LOADED_REF_DATA;
 
 
 
@@ -1236,7 +1232,6 @@ namespace ns_ActiveTriggers_BodyLeftTrigger {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class NiAVObject;
 class hknpBody;
 class TESObjectREFR;
 class Actor;

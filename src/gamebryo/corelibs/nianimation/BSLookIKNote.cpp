@@ -7,6 +7,9 @@
 #include "shared/NiBinaryStream.h"
 #include "shared/VirtualObject.h"
 #include "types/NiStream.h"
+#include "types/BSLookIKNote.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c48c00
 namespace ns_BSLookIKNote_LoadBinary {
@@ -46,14 +49,6 @@ inline void PairSaveBinary(NiStream& stream, const T& value)
     output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
-// src: RTTI (.?AVBSLookIKNote@@); the two fields this function streams
-struct BSLookIKNote {
-    void* vtable;
-    void* unk08;
-    void* unk10;
-    uint32_t fGain;  // 18
-    uint32_t eState;  // 1C
-};
 
 void BSAnimNote_LoadBinary(BSLookIKNote* object, NiStream& stream);  // the base class's LoadBinary
 
@@ -123,14 +118,6 @@ inline void PairSaveBinary(NiStream& stream, const T& value)
     output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
-// src: RTTI (.?AVBSLookIKNote@@); the two fields this function streams
-struct BSLookIKNote {
-    void* vtable;
-    void* unk08;
-    void* unk10;
-    uint32_t fGain;  // 18
-    uint32_t eState;  // 1C
-};
 
 void BSAnimNote_SaveBinary(BSLookIKNote* object, NiStream& stream);  // the base class's SaveBinary
 
@@ -146,7 +133,6 @@ void SaveBinary(BSLookIKNote* object, NiStream& stream)
 
 // @f4 0x141c48e20
 namespace ns_BSLookIKNote_CreateClone {
-class NiCloningProcess;
 
 // src: PC_PDB_2019 0x141b0efd0
 class MemoryManager
@@ -510,7 +496,6 @@ void* BSLookIKNote_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c49280
 namespace ns_BSLookIKNote_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSLookIKNote_ms_RTTI;
 
 class BSLookIKNote {

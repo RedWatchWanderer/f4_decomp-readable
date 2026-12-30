@@ -8,6 +8,7 @@
 #include <cstdint>
 #include "shared/Factory.h"
 #include "shared/MovementMessage.h"
+#include "BSPathingLocation.h"
 
 // @f4 0x142535720
 namespace ns_MovementMessageWarpToLocation_ctor {
@@ -88,10 +89,6 @@ MovementMessageWarpToLocation::MovementMessageWarpToLocation(void* unused, const
 
 // @f4 0x1425357d0
 namespace ns_MovementMessageWarpToLocation_dtor {
-struct BSPathingLocation
-{
-	char data[0x8];
-};
 
 struct MovementMessageWarpToLocation
 {

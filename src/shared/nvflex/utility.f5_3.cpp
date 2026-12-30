@@ -8,6 +8,7 @@
 #include "NiPoint3A.h"
 #include "hknpCollisionTypes.h"
 #include "types/bhkPhysicsSystem.h"
+#include "types/hkRefCountedProperties.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_utility[16 * 4]; }
 
 // @f4 0x14027a760
@@ -66,7 +67,6 @@ public:
     hkUint16 m_offset;
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
     virtual int getType() const;

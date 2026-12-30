@@ -44,6 +44,8 @@
 #include "fields/CombatBehaviorThread.h"
 #include "types/BSPathingSolution.h"
 #include "types/BSNavmesh.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorThread.h"
 
 // @f4 0x140860af0
 namespace ns_CombatDelegateBase_ctor_CombatBehaviorThread {
@@ -8367,11 +8369,6 @@ struct Ctx {
     uint32_t flags;
 };
 
-class CombatBehaviorTreeNode;
-struct CombatBehaviorThread {
-    char pad[0x138];
-    CombatBehaviorTreeNode* pCurrentNode;
-};
 
 struct Obj {
     char pad[8];
@@ -12939,8 +12936,6 @@ CombatNavmeshSearchNode CombatNavmeshSearch::CreateSearchNode(const BSFastNavmes
 namespace ns_CombatNavmeshSearch_CreateSearchNode_BSPathingLocation {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class BSNavmesh;
-class CombatPathBuilder;
 
 BSNavmesh* BSPathingLocation_GetNavMesh(const BSPathingLocation* location);
 

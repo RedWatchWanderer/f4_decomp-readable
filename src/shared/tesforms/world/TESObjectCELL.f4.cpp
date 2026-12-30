@@ -86,6 +86,35 @@
 #include "types/ShadowSceneNode.h"
 #include "types/BGSZoneTargetListener.h"
 #include "types/BSLight.h"
+#include "types/BSGeometry.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BSFadeNode.h"
+#include "types/NiGeometry.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiControllerManager.h"
+#include "types/NiAlphaProperty.h"
+#include "types/NiCullingProcess.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiCamera.h"
+#include "types/BGSObjectVisibilityManager.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/NiRTTI.h"
+#include "types/NiNode.h"
+#include "types/NavMeshObstacleManager.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/SeenData.h"
+#include "types/BSOcclusionShape.h"
+#include "types/BGSPrimitive.h"
+#include "types/BGSTerrainManager.h"
+#include "types/BSMultiBoundRoom.h"
+#include "types/CellHfCollision.h"
+#include "types/RunAnimationsParams.h"
+#include "types/MapMarkerData.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/TESObjectCELL.h"
+#include "shared/QueuedFile.h"
 
 // @f4 0x1403ac3c0
 namespace ns_CELLJobs_BuildParticleUpdateJobList {
@@ -660,7 +689,6 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
 namespace CELLJobs {
 int QueueRef(ObjectRefHandle, const RunAnimationsParams &);
 }
-class NiRTTI;
 extern NiRTTI BSAttachRefController_ms_RTTI;
 class NiTimeController;
 class NiObjectNET {
@@ -974,11 +1002,6 @@ struct ScopedMemoryContext
     ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 };
 
-class TESObjectLAND
-{
-public:
-    virtual ~TESObjectLAND();
-};
 
 class TESObjectCELL
 {
@@ -1134,74 +1157,10 @@ struct MemoryContextScope {
 };
 
 
-// src: RTTI. Only the slots this unit calls are named; the rest keep their vtable index.
-class NiNode {
-public:
-    virtual ~NiNode();
-    virtual void VirtualFunction01();
-    virtual void VirtualFunction02();
-    virtual void VirtualFunction03();
-    virtual void VirtualFunction04();
-    virtual void VirtualFunction05();
-    virtual void VirtualFunction06();
-    virtual void VirtualFunction07();
-    virtual void VirtualFunction08();
-    virtual void VirtualFunction09();
-    virtual void VirtualFunction10();
-    virtual void VirtualFunction11();
-    virtual void VirtualFunction12();
-    virtual void VirtualFunction13();
-    virtual void VirtualFunction14();
-    virtual void VirtualFunction15();
-    virtual void VirtualFunction16();
-    virtual void VirtualFunction17();
-    virtual void VirtualFunction18();
-    virtual void VirtualFunction19();
-    virtual void VirtualFunction20();
-    virtual void VirtualFunction21();
-    virtual void VirtualFunction22();
-    virtual void VirtualFunction23();
-    virtual void VirtualFunction24();
-    virtual void VirtualFunction25();
-    virtual void VirtualFunction26();
-    virtual void VirtualFunction27();
-    virtual void VirtualFunction28();
-    virtual void VirtualFunction29();
-    virtual void VirtualFunction30();
-    virtual void VirtualFunction31();
-    virtual void VirtualFunction32();
-    virtual void VirtualFunction33();
-    virtual void VirtualFunction34();
-    virtual void VirtualFunction35();
-    virtual void VirtualFunction36();
-    virtual void VirtualFunction37();
-    virtual void VirtualFunction38();
-    virtual void VirtualFunction39();
-    virtual void VirtualFunction40();
-    virtual void VirtualFunction41();
-    virtual void VirtualFunction42();
-    virtual void VirtualFunction43();
-    virtual void VirtualFunction44();
-    virtual void VirtualFunction45();
-    virtual void VirtualFunction46();
-    virtual void VirtualFunction47();
-    virtual void VirtualFunction48();
-    virtual void VirtualFunction49();
-    virtual void VirtualFunction50();
-    virtual void VirtualFunction51();
-    virtual void VirtualFunction52();
-    virtual void VirtualFunction53();
-    virtual void VirtualFunction54();
-    virtual void VirtualFunction55();
-    virtual void VirtualFunction56();
-    virtual void VirtualFunction57();
-    virtual void AttachChild(NiAVObject* child, bool firstAvailable);   // slot 58, src: modding community
-};
 
 
 class TESObjectCELL;
 class bhkWorld;
-class TESObjectLAND;
 
 // src: PC_PDB_2019 (class name)
 struct CellAttachDetachEvent {
@@ -1263,17 +1222,7 @@ public:
     BGSLargeRefData kLargeRefData;
 };
 
-// src: PC_PDB_2019 (class name)
-class ShadowSceneNode {
-public:
-    void SetPortalGraph(BSPortalGraph* graph);
-};
 
-// src: PC_PDB_2019 (class name)
-class NavMeshObstacleManager {
-public:
-    void QueueUpdateAllObstacle();
-};
 
 // src: PC_PDB_2019 (class name)
 class BGSGrassManager {
@@ -1319,8 +1268,6 @@ extern GameSettingsFlags* pPlayer_2;
 extern BGSGrassManager* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
 
 // src: PC_PDB_2019 (class name)
-class INTERIOR_DATA;
-class NavMeshArray;
 class TESObjectCELL : public TESForm {
 public:
     void AttachToWorld(NiNode* apRoot);
@@ -1485,7 +1432,6 @@ public:
     long uiRefCount;
 };
 
-class BSNavmeshInfo;
 class BSPathingLocation
 {
 public:
@@ -1517,17 +1463,7 @@ class TESFile;
 // Actor::GetCurrentPathfindingGoal
 bool Actor_GetCurrentPathfindingGoal_BSPathingLocation(Actor* apActor, BSPathingLocation& arGoal);
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
-class EXTERIOR_DATA;
-class INTERIOR_DATA;
-class TESObjectLAND;
-class NavMeshArray;
 
 class TESObjectCELL : public TESForm, public TESFullName
 {
@@ -1843,11 +1779,6 @@ struct LOADED_CELL_DATA
     uint32_t uiCombinedState;                           // +0x210
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t pName; // +0x08 (total 0x10)
-};
 
 class TESObjectCELL;
 
@@ -1964,7 +1895,6 @@ namespace ns_TESObjectCELL_SetRegionList {
 // addr: 0x1403b4c90
 // src: reasoned from region list ownership and TLS state save/restore
 
-class ExtraDataList;
 
 struct TESObjectCELL {
     char pad00[0x40];
@@ -2204,10 +2134,6 @@ public:
 };
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(unsigned int auiSize) const;
-};
 
 template <class T, class Allocator = BSTObjectArenaScrapAlloc, unsigned int N = 32>
 class BSTObjectArena : public Allocator
@@ -3085,10 +3011,6 @@ struct LOADED_CELL_DATA {
 };
 
 // A cell of the world.  src: PC_PDB_2019 TESObjectCELL
-class ExtraDataList;
-class INTERIOR_DATA;
-class TESObjectLAND;
-class NavMeshArray;
 class TESObjectCELL : public TESForm {
 public:
     // src: f4decomp_symbols.json (TESObjectCELL::GetWaterRefList)
@@ -3143,11 +3065,6 @@ namespace ns_TESObjectCELL_ResetSounds {
 
 
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-    bool ShouldPlaySound();
-    void AttachSound(bool abPlay);
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -3156,10 +3073,6 @@ public:
 };
 
 class TESFileArray;
-class ExtraDataList;
-class INTERIOR_DATA;
-class TESObjectLAND;
-class NavMeshArray;
 class TESObjectCELL {
 public:
     virtual ~TESObjectCELL();
@@ -3387,7 +3300,6 @@ struct Unknown_ContextScope {
     int32_t previous;
 };
 
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class BSScrapArrayAllocator {
@@ -3429,7 +3341,6 @@ public:
     }
 };
 
-class MapMarkerData;
 
 
 // A placed object.  src: PC_PDB_2019 TESObjectREFR (BSHandleRefObject at 0x20, data.pObjectReference at 0xe0)
@@ -3495,10 +3406,6 @@ public:
 extern TESForm* pMapMarker;
 
 // A cell.  src: PC_PDB_2019 TESObjectCELL (ReferencesA at 0x70, kSpinLock at 0xc0)
-class ExtraDataList;
-class INTERIOR_DATA;
-class TESObjectLAND;
-class NavMeshArray;
 class TESObjectCELL {
 public:
     // src: PC_PDB_2019 0x1403c4720 (TESObjectCELL::CellRefLockEnter)
@@ -4135,7 +4042,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
@@ -4473,13 +4379,6 @@ public:
 };
 
 
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    // src: PC_PDB_2019 0x1404819b0
-    bool UpdateChildActivates();
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -4571,10 +4470,6 @@ public:
 };
 
 // src: PC_PDB_2019 (TESObjectCELL; 0xf0 bytes, the members up to the loaded data)
-class ExtraDataList;
-class INTERIOR_DATA;
-class TESObjectLAND;
-class NavMeshArray;
 class TESObjectCELL : public TESForm
 {
 public:
@@ -4681,10 +4576,6 @@ public:
     }
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    const char* cFullName;
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -4700,12 +4591,6 @@ public:
 
 class TESWorldSpace;
 
-class ExtraDataList;
-class INTERIOR_DATA;
-class TESObjectLAND;
-class NavMeshArray;
-class LOADED_CELL_DATA;
-class BGSLightingTemplate;
 class TESObjectCELL : public TESForm, public TESFullName {
 private:
     void CellRefLockEnter();
@@ -5065,15 +4950,6 @@ private:
 
 
 
-class BaseExtraList {
-public:
-    bool HasExtra(unsigned char type) const;
-
-private:
-    BSExtraData* head;
-    BSExtraData** tail;
-    unsigned char* presence;
-};
 
 class ExtraDataList {
 public:
@@ -5094,7 +4970,6 @@ struct OBJ_REFR {
     TESBoundObject* objectReference;
 };
 
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -5110,7 +4985,6 @@ private:
     ExtraDataList* extraList;
 };
 
-struct BSTObjectArenaScrapAlloc;
 template <class T, class Allocator, unsigned ChunkSize>
 class BSTObjectArena {
 public:
@@ -5158,9 +5032,7 @@ void TESObjectCELL::BuildTeleportDoorList(BSTObjectArena<TESObjectREFR*, BSTObje
 // @f4 0x1403bbb30
 namespace ns_TESObjectCELL_HandleExpiredReferences {
 class Actor;
-class BGSDestructibleObjectForm;
 class BGSEncounterZone;
-class BGSLocation;
 class BGSSaveLoadGame;
 class Calendar;
 class DoorTeleportData;
@@ -5347,11 +5219,6 @@ extern void BGSEncounterZone_SetAttachTime(BGSEncounterZone *self, unsigned aiVa
 extern bool BGSEncounterZone_ShouldReset(BGSEncounterZone *self);
 extern bool BGSEncounterZone_ShouldCellRecalc(BGSEncounterZone *self, TESObjectCELL *apCell);
 
-class BGSLocation {
-public:
-  char pad00[0x134];
-  bool bCleared;
-};
 
 class BGSSaveLoadGame {
 public:
@@ -5690,7 +5557,6 @@ class TESObjectLAND;
 class NavMeshArray;
 class TESWorldSpace;
 class LOADED_CELL_DATA;
-class BGSLightingTemplate;
 
 class BaseExtraList
 {
@@ -6156,7 +6022,6 @@ public:
 };
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-class INTERIOR_DATA;
 class TESObjectCELL : public TESForm {
 public:
   char fullName[0x10];
@@ -6765,125 +6630,16 @@ NiNode* TESObjectCELL::LightMarkerNode()
 }   // namespace ns_TESObjectCELL_LightMarkerNode
 
 // @f4 0x1403bfc70
-namespace ns_TESObjectCELL_SoundMarkerNode {
-
-// src: PC_PDB_2019. The intermediate bases are omitted from this view.
-class NiNode : public NiRefObject {};
 
 
-struct LOADED_CELL_DATA {
-    // The preceding loaded state is outside this view.
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    NiPointer<NiNode> spSoundMarkerNode; // src: reasoned from SoundMarkerNode
-};
 
-// src: PC_PDB_2019 0x1403bfc70
-class TESObjectCELL {
-public:
-    NiNode* SoundMarkerNode() const;
 
-private:
-    // The TESForm and TESFullName base subobjects precede the cell members.
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    bool bAutoWaterLoaded;
-    bool bCellDetached;
-    // Cell resources, references, and water state precede the cell lock.
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    BSSpinLock kSpinLock;
-    union {
-        class TESWorldSpace* pWorldSpace;
-        unsigned int iTempDataOffset;
-    };
-    LOADED_CELL_DATA* pLoadedData;
-};
 
 // src: PC_PDB_2019 0x1403bfc70
 NiNode* TESObjectCELL::SoundMarkerNode() const
 {
     return pLoadedData ? pLoadedData->spSoundMarkerNode : nullptr;
 }
-}   // namespace ns_TESObjectCELL_SoundMarkerNode
 
 // @f4 0x1403bfd20
 namespace ns_TESObjectCELL_CombinedObjectNode {
@@ -6892,10 +6648,7 @@ namespace ns_TESObjectCELL_CombinedObjectNode {
 
 
 
-class NiNode : public NiRefObject {};
 
-class QueuedFile;
-class BSPortalGraph;
 struct LOADED_CELL_DATA {
     void* pUnknown00;
     void* pUnknown08;
@@ -6961,10 +6714,6 @@ struct LOADED_CELL_DATA {
 };
 
 class TESFileArray;
-class ExtraDataList;
-class INTERIOR_DATA;
-class TESObjectLAND;
-class NavMeshArray;
 class TESObjectCELL {
 public:
     NiNode* TESObjectCELL_CombinedObjectNode() const;
@@ -7051,7 +6800,6 @@ void TESObjectCELL::CullNonMarkerNodeMarkers(bool cull)
 // @f4 0x1403c0770
 namespace ns_TESObjectCELL_InitHavok {
 class CellHfCollision;
-class ExtraDataList;
 class TESObjectCELL;
 class bhkWorld;
 struct bhkIAddToWorld;
@@ -7227,13 +6975,6 @@ private:
 
 void* AllocateDefaultAlignedBytes(size_t size);
 
-class SeenData {
-public:
-    virtual ~SeenData();
-
-protected:
-    uint32_t seenBits[8];
-};
 
 class IntSeenData : public SeenData {
 public:
@@ -7484,18 +7225,12 @@ void TESObjectCELL::AttachObjectToMultibounds(BSPointerHandle<TESObjectREFR, BSU
 
 // @f4 0x1403c2470
 namespace ns_TESObjectCELL_AttachObjectToMultibounds {
-class NiNode;
 class NiAVObject {
 public:
   char objectState[0x28];
   NiNode *m_parent;
 };
 class TESObjectREFR;
-class BSOcclusionShape;
-class BSPortalGraph {
-public:
-  void AddOccluder(BSOcclusionShape *);
-};
 class ExtraDataList {
 public:
   TESObjectREFR *GetMultiBoundRef() const;
@@ -7523,9 +7258,6 @@ struct MemoryContext {
   unsigned saved;
   MemoryContext() : saved(etMemContextS) { etMemContextS = 103; }
   ~MemoryContext() { etMemContextS = saved; }
-};
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-  void *Allocate(unsigned) const;
 };
 struct RoomNode {
   char keys[32];
@@ -7695,14 +7427,6 @@ inline long AtomicDecrement(volatile long* v)
 
 
 
-class BSPortalGraph : public NiRefObject
-{
-public:
-    BSPortalGraph() throw();
-
-    char pad10[0xc0 - 0x10];
-    uint32_t uiWorldID;   // +0xc0
-};
 
 class TESWorldSpace
 {
@@ -7710,11 +7434,6 @@ public:
     BSPortalGraph* CreatePortalGraph() throw();
 };
 
-struct LOADED_CELL_DATA
-{
-    char pad000[0x1b8];
-    NiPointer<BSPortalGraph> spPortalGraph;   // +0x1b8
-};
 
 class TESObjectCELL
 {
@@ -8462,12 +8181,7 @@ bool TESObjectCELL::GetWaterHeightForLoadedData(LOADED_CELL_DATA* apLoadedData, 
 namespace ns_TESObjectCELL_AttachToWorldRefHelper {
 class TESObjectREFR;
 class TESObjectCELL;
-class NiNode;
 class BSFadeNode;
-class NiCamera;
-class BGSLocation;
-class BGSPrimitive;
-class BSOcclusionShape;
 
 
 template <class T, class C>
@@ -8516,12 +8230,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-    uint64_t unk00[3];
-};
 
 template <int A, int B>
 class BSUntypedPointerHandle
@@ -8785,11 +8493,6 @@ public:
     void AttachToWorldRefHelper(const NiPointer<TESObjectREFR>& arspRef, bool abPreLoading) const;
 };
 
-class BGSTerrainManager
-{
-public:
-    void SetClipVolume(BGSPrimitive* apPrimitive, const NiPoint3& arPos);
-};
 
 class TESWorldSpace
 {
@@ -9057,9 +8760,6 @@ struct MemoryContext {
 
 class NiNode;
 class BSOcclusionShape;
-class BSMultiBoundRoom;
-class BSPortalGraph;
-class ExtraDataList;
 class TESObjectREFR;
 class TESObjectCELL;
 
@@ -9746,8 +9446,6 @@ void TESObjectCELL::MoveExteriorWorld(NiPoint3 const & arCenter)
 
 // @f4 0x1403c5670
 namespace ns_TESObjectCELL_DetachHavok {
-class CellHfCollision;
-class ExtraDataList;
 class bhkWorld;
 extern class bhkWorld * ExtraDataList_GetbhkWorld(ExtraDataList const *self);
 extern class CellHfCollision * ExtraDataList_GetCellHfCollision(ExtraDataList const *self);
@@ -9829,7 +9527,6 @@ void TESObjectCELL::DetachHavok()
 namespace ns_CELLJobs_TransUpdateWithParticlesAndMorphs {
 // src: PC_PDB_2019 0x1403c7be0
 
-class NiCamera;
 class NiNode;
 class TESObjectCELL;
 class TESObjectREFR;
@@ -10019,7 +9716,6 @@ namespace CELLJobs
 
 // @f4 0x1403c7e30
 namespace ns_CELLJobs_QueueRef {
-class NiObjectNET;
 class TESObjectREFR;
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
@@ -10065,10 +9761,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
-class ExtraDataList {
-public:
-    BSSimpleList<RefHandle>* GetAttachRefChildren() const;
-};
 
 struct LOADED_REF_DATA {
     char pad00[0x20];
@@ -10246,32 +9938,6 @@ public:
     ExtraDataList* pExtraList;      // 0x100
 };
 
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-template <class T> class NiPointer {
-public:
-    NiPointer() : pObject(0) {}
-    ~NiPointer()
-    {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (pObject != apObject) {
-            T* pOld = pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return pObject; }
-    operator T*() const { return pObject; }
-
-    T* pObject;
-};
 
 // The handle manager's table entry, 0x10 bytes: the entry's handle bits, then the object.
 struct BSHandleEntry
@@ -10638,8 +10304,6 @@ extern unsigned char BSAttachRefController_ms_RTTI[];  // BSAttachRefController:
 
 struct TESObjectREFR;
 struct NiTimeController;
-struct NiRTTI;
-struct RunAnimationsParams;
 
 // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>  // src: PDB 1.10.155
 struct BSPointerHandle
@@ -10663,12 +10327,6 @@ struct RefVTable
 };
 
 
-// LOADED_REF_DATA  // src: PDB 1.10.155
-struct LOADED_REF_DATA
-{
-    char pad00[0x20];
-    uint16_t iFlags;  // +0x20
-};
 
 // TESObjectREFR  // src: PDB 1.10.155
 struct TESObjectREFR
@@ -10861,7 +10519,6 @@ public:
     virtual void AttachChild(NiAVObject* apChild, bool abFirstAvail);
 };
 
-class BSGeometry;
 
 class BSFadeNode : public NiNode {
 public:
@@ -11093,9 +10750,7 @@ BSVisit::BSVisitControl lambda_27a7d64a6e564e677e0644a5f7a222ad::operator()(BSGe
 // @f4 0x1403ca960
 namespace ns_TESObjectCELL_lambda_40eac6fc_operator_call {
 class TESObjectCELL;
-class BGSMaterialSwap;
 class BGSStaticCollection;
-class ExtraDataList;
 
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -11743,12 +11398,6 @@ public:
     BSContainer::ForEachResult ForEach(const ItemFunctor& functor);
 };
 
-// src: PDB 1.10.155 (the member and the parameter's name of the callee)
-class BSPortalGraph
-{
-public:
-    void AttachQAlwaysRenderChild(NiAVObject* apObject);
-};
 
 namespace BSPrecomputedVisibility
 {
@@ -11868,12 +11517,6 @@ public:
     BSContainer::ForEachResult ForEach(const ItemFunctor& functor);
 };
 
-// src: PDB 1.10.155 (the member and the parameter's name of the callee)
-class BSPortalGraph
-{
-public:
-    void DetachQAlwaysRenderChild(NiAVObject* apObject);
-};
 
 namespace BSPrecomputedVisibility
 {
@@ -11934,39 +11577,24 @@ namespace ns_NiNode_ForEachChild_lambda_838016af {
 class NiAVObject;
 class NiNode;
 class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
 class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
 class NiTriBasedGeom;
 class NiTriShape;
 class NiParticles;
 class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
-class NiCloningProcess;
 class NiStream;
 class NiObjectGroup;
-class NiControllerManager;
 class NiUpdateData;
 class PerformOpFunc;
-class NiAlphaProperty;
-class NiCullingProcess;
 class NiRTTI;
 class TESObjectCELL;
 class TESWorldSpace;
-struct LOADED_CELL_DATA;
-struct LOADED_REF_DATA;
 
 
 // src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and operator->)
@@ -12317,8 +11945,6 @@ namespace ns_NiNode_ForEachChild_lambda_0693e0c7 {
 
 class BSFadeNode;
 class BSGeometry;
-class NiCloningProcess;
-class NiControllerManager;
 class NiGeometry;
 class NiLight;
 class NiNode;
@@ -12336,8 +11962,6 @@ struct bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 struct bhkNiCollisionObject;
 struct bhkRigidBody;
-class NiAlphaProperty;
-class NiCollisionObject;
 class NiCullingProcess;
 class NiObject;
 class NiTimeController;
@@ -12345,7 +11969,6 @@ class NiExtraDataContainer;
 class NiUpdateData;
 class PerformOpFunc;
 class NiAVObject;
-class NiCamera;
 class BSShaderProperty {
   public:
     char propertyData[0x30];
@@ -12600,14 +12223,6 @@ namespace ns_TESObjectCELL_ForEachCombinedRef_lambda_30bdec80 {
 
 
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    void* pFlags;
-};
 
 class ExtraDataList {
 public:
@@ -12689,10 +12304,6 @@ public:
     CombinedRefTable Refs;      // +0x60
 };
 
-class BGSObjectVisibilityManager {
-public:
-    void RemoveReference(TESObjectREFR& arRef);
-};
 
 
 extern bool bUseCombinedObjects_uValue_str;
@@ -12743,14 +12354,6 @@ namespace ns_TESObjectCELL_ForEachCombinedRef_lambda_b622a7c2 {
 
 
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    void* pFlags;
-};
 
 class ExtraDataList {
 public:
@@ -12824,10 +12427,6 @@ public:
     CombinedRefTable Refs;      // +0x60
 };
 
-class BGSObjectVisibilityManager {
-public:
-    void AddReference(TESObjectREFR& arRef);
-};
 
 
 extern bool bUseCombinedObjects_uValue_str;
@@ -12881,18 +12480,7 @@ public:
     __forceinline const T& operator[](uint32_t auiIndex) const { return data[auiIndex]; }
 };
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    void* pFullName;
-};
 
-class ExtraDataList;
-class INTERIOR_DATA;
-class TESObjectLAND;
-class NavMeshArray;
-class LOADED_CELL_DATA;
-class BGSLightingTemplate;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     BSSpinLock GrassCreateLock;
@@ -13272,14 +12860,9 @@ BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::~BSTObjectA
 namespace ns_BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_Clear {
 // src: PC_PDB_2019 0x1403d8db0
 
-class BSTriShape;
-class ScrapHeap;
 
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-    void Deallocate(void* apBlock) const;
-};
 
 template<class T, class Alloc, int N>
 class BSTObjectArena : public Alloc {

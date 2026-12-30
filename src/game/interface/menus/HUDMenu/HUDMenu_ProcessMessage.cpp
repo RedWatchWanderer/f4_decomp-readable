@@ -8,6 +8,7 @@
 #include <memory>
 #include <type_traits>
 #include "types/HUDModeType.h"
+#include "types/UserEventEnabledEvent.h"
 
 // src: modding community
 enum UI_MESSAGE_TYPE
@@ -183,7 +184,6 @@ class GameMenuBase : public IMenu
     std::aligned_storage<224 - sizeof(IMenu), 8>::type menuBaseData;
 };
 
-class UserEventEnabledEvent;
 class RequestHUDModesEvent;
 
 // src: PC_PDB_2019 0x141278e40

@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "types/RagDollBone.h"
+#include "types/FORM.h"
 
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager members)
 class MemoryManager {
@@ -31,15 +32,6 @@ enum CHUNK_ID {
     CHUNK_XRGB = 0x42475258
 };
 
-// A record header of a plugin file.  src: PC_PDB_2019 (FORM, 24 bytes)
-struct FORM {
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t iFormID;
-    uint32_t iVersionControl;
-    uint32_t formVersion;
-};
 
 // The thread-safe file map of a plugin file: a BSTHashMap<unsigned int, TESFile*>.  src: PC_PDB_2019 (48 bytes)
 struct Unknown_FileMap {

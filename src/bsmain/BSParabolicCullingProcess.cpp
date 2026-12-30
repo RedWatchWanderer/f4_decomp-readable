@@ -12,6 +12,8 @@
 #include "types/BSCompoundFrustum.h"
 #include "types/BSPortalGraphEntry.h"
 #include "types/NiAccumulator.h"
+#include "types/BSParabolicCullingProcess.h"
+#include "NiAVObject.h"
 
 // @f4 0x1429771c0
 namespace ns_BSParabolicCullingProcess_ctor {
@@ -661,17 +663,7 @@ void Process(BSParabolicCullingProcess* process, NiAVObject* object)
 namespace ns_BSParabolicCullingProcess_DoParabolicCulling {
 extern "C" int BSParabolicCullingProcess_TestParabolicCulling(void* self, void* arg);
 
-struct BSParabolicCullingProcess {
-    uint8_t unk00[0x11d];
-    uint8_t bUpdateAccumulateFlag;
-    uint8_t unk11e[0xb2];
-    int uiAppendState;
-};
 
-struct NiAVObject {
-    uint8_t unk00[0x108];
-    uint64_t m_uFlags;
-};
 
 extern "C" void BSParabolicCullingProcess_DoParabolicCulling(BSParabolicCullingProcess* self, NiAVObject* arg)
 {

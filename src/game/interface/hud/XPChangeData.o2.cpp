@@ -7,15 +7,9 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "shared/XPChangeData.h"
 
 // @f4 0x140ae5770
-struct XPChangeData
-{
-    uint32_t PlayerLevel;
-    float InitialExperiencePoints;
-    float ExperiencePointsAdded;
-    uint8_t SyncedXP;
-};
 
 XPChangeData* XPChangeData_ctor(XPChangeData* self, uint32_t id, float a, float b, bool flag)
 {

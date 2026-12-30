@@ -14,6 +14,9 @@
 #include "fields/BGSTerrainNode.h"
 #include "types/BGSDistantObjectBlock.h"
 #include "types/BGSQueuedTerrainUpdate.h"
+#include "types/BGSTerrainChunk.h"
+#include "types/BGSTerrainManager.h"
+#include "types/BGSTerrainNode.h"
 
 // @f4 0x1407c8530
 namespace ns_BGSQueuedTerrainUpgrade_ctor {
@@ -124,10 +127,6 @@ bool FormList::AreAllReferences() const
 
 // @f4 0x1407c8680
 namespace ns_BGSQueuedTerrainUpgrade_Perform {
-class BGSTerrainChunk {
-public:
-    void Attach();
-};
 
 namespace BGSBtrDB {
 struct DBTraits;
@@ -512,7 +511,6 @@ namespace ns_BGSQueuedObjectUpgrade_ctor {
 // src: PC_PDB_2019 0x1407c8b00
 // Stand-ins for the resource handles and node types used by the upgrade queue.
 
-class BGSDistantObjectBlock;
 class BGSTerrainNode;
 
 namespace BSResource {
@@ -543,7 +541,6 @@ namespace BGSBtoDB {
     BSResource::ErrorCode Request(ObjectBlockHandle& aResult, BGSTerrainNode* apNode, int aCell, short aX, short aY);
 }
 
-class BGSTerrainManager;
 class BGSTerrainNode {
 public:
     union NodeState {
@@ -1438,10 +1435,6 @@ struct BGSTerrainUpdateManager {
     uint32_t PendingUpdates_iSize;
 };
 
-struct BGSTerrainNode {
-    uint8_t field00[0x38];
-    BGSTerrainNode* pParent;
-};
 
 bool BGSTerrainUpdateManager_CheckForRedundantUpdates(BGSTerrainUpdateManager* list, BGSTerrainNode* target, uint32_t* type)
 {
@@ -2426,7 +2419,6 @@ void BGSQueuedTerrainInitialLoad_Cancel(unsigned __int64 auiArg0)
 // @f4 0x1407ca6b0
 namespace ns_BGSQueuedObjectDowngrade_CheckValid {
 struct BGSQueuedObjectDowngrade;
-struct BGSTerrainNode;
 
 struct BGSQueuedObjectDowngrade
 {
@@ -2436,11 +2428,6 @@ struct BGSQueuedObjectDowngrade
 	unsigned char bCancelled;
 };
 
-struct BGSTerrainNode
-{
-	char pad00[0x40];
-	unsigned int uiNodeState;
-};
 
 unsigned char BGSQueuedObjectDowngrade_CheckValid(BGSQueuedObjectDowngrade* apThis)
 {
@@ -2603,7 +2590,6 @@ bool BGSQueuedObjectUpgrade::CheckValid() {
 // @f4 0x1407ca790
 namespace ns_BGSQueuedTerrainDowngrade_CheckValid {
 struct BGSQueuedTerrainDowngrade;
-struct BGSTerrainNode;
 
 struct BGSQueuedTerrainDowngrade
 {
@@ -2613,11 +2599,6 @@ struct BGSQueuedTerrainDowngrade
 	unsigned char u14;
 };
 
-struct BGSTerrainNode
-{
-	char pad00[0x40];
-	unsigned int uiNodeState;
-};
 
 unsigned char BGSQueuedTerrainDowngrade_CheckValid(BGSQueuedTerrainDowngrade* apThis)
 {
@@ -2788,7 +2769,6 @@ void BGSQueuedTerrainUpdatePtrArray::MoveItems(uint32_t destIndex, uint32_t srcI
 }   // namespace ns_BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1407ca8d0
-namespace ns_BGSQueuedObjectDowngrade_QUpdateType {
 // src: RTTI .?AVBGSQueuedObjectDowngrade@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSQueuedObjectDowngrade {
@@ -2801,10 +2781,8 @@ uint32_t BGSQueuedObjectDowngrade::QUpdateType()
 {
     return 4;
 }
-}   // namespace ns_BGSQueuedObjectDowngrade_QUpdateType
 
 // @f4 0x1407ca8e0
-namespace ns_BGSQueuedObjectInitialLoad_QUpdateType {
 // src: RTTI .?AVBGSQueuedObjectInitialLoad@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSQueuedObjectInitialLoad {
@@ -2817,7 +2795,6 @@ uint32_t BGSQueuedObjectInitialLoad::QUpdateType()
 {
     return 5;
 }
-}   // namespace ns_BGSQueuedObjectInitialLoad_QUpdateType
 
 // @f4 0x1407ca8f0
 namespace ns_BGSQueuedObjectUpgrade_QUpdateType {
@@ -2850,7 +2827,6 @@ uint32_t BGSQueuedTerrainDowngrade::QUpdateType()
 }
 
 // @f4 0x1407ca910
-namespace ns_BGSQueuedTerrainInitialLoad_QUpdateType {
 // src: RTTI .?AVBGSQueuedTerrainInitialLoad@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSQueuedTerrainInitialLoad {
@@ -2863,7 +2839,6 @@ uint32_t BGSQueuedTerrainInitialLoad::QUpdateType()
 {
     return 2;
 }
-}   // namespace ns_BGSQueuedTerrainInitialLoad_QUpdateType
 
 // @f4 0x1407ca920
 namespace ns_BGSQueuedTerrainUpgrade_QUpdateType {

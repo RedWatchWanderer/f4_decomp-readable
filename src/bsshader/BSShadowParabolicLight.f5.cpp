@@ -25,6 +25,8 @@
 #include "types/NiControllerManager.h"
 #include "types/NiGeometry.h"
 #include "types/NiFrustumPlanes.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiParticleSystem.h"
 
 // @f4 0x1428dadd0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -42,8 +44,6 @@ namespace ns_BSShadowParabolicLight_UpdateCamerasI {
 class BSFadeNode;
 class NiLight;
 class NiNode;
-class NiObjectGroup;
-class NiParticleSystem;
 class NiParticles;
 class NiRTTI;
 class NiStream;

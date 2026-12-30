@@ -53,10 +53,6 @@ extern "C" void BSPSysRecycleBoundModifier_CopyMembers(Obj_141c7eba0* self, Obj_
 namespace ns_BSPSysRecycleBoundModifier_LoadBinary {
 struct BSPSysRecycleBoundModifier;
 
-struct NiPoint3
-{
-	char data[0xc];
-};
 
 struct Member3c_Object
 {
@@ -153,10 +149,6 @@ namespace ns_BSPSysRecycleBoundModifier_SaveBinary {
 struct BSPSysRecycleBoundModifier;
 class NiStream;
 
-struct NiPoint3
-{
-	char data[0xc];
-};
 
 struct Member3c_Object
 {

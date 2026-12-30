@@ -2,8 +2,9 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "types/hknpBSShapeCodec.h"
+#include "types/hkRefCountedProperties.h"
 
-class hknpBSShapeCodec;
 // @f4 0x141dd76e0
 struct hknpShape;
 struct hknpBody;
@@ -12,7 +13,6 @@ struct Object4;
 struct Object5;
 struct Object6;
 
-class hkRefCountedProperties;
 struct hknpShape
 {
     uint8_t pad0[0x20];

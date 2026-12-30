@@ -9,6 +9,7 @@
 #include "shared/PmfBaseB.h"
 #include "shared/StaticDispatchReceiver_State.h"
 #include "shared/StaticDispatchReceiver_Target.h"
+#include "shared/ASStringNode.h"
 
 // @f4 0x14222c460
 // Same code as 0x14019c020 (matched). Original name unknown.
@@ -51,13 +52,6 @@ void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDSet(Record* se
 
 // @f4 0x14222d0b0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_typeGet {
-struct ASStringNode
-{
-    uint64_t pData;
-    uint64_t pManager;
-    uint64_t pLower;
-    int32_t RefCount;
-};
 
 struct Event
 {

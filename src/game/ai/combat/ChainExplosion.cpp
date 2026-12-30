@@ -296,11 +296,6 @@ public:
     BSTArrayBase base;    // 0x10
 };
 
-// One reference the tracker follows.  src: reasoned name
-struct Actor {
-    uint8_t unk00[0x28];
-    uint32_t m_uiRefCount;
-};
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(uint32_t* handle, Actor* reference);

@@ -21,6 +21,7 @@
 #include "AIProcess.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/ActiveEffect.h"
+#include "types/NiNode.h"
 
 // @f4 0x140c7d2b0
 namespace ns_OwnedController_SaveGame {
@@ -238,7 +239,6 @@ public:
     IntrusiveSharedObject* m_pObject;
 };
 
-class NiNode;
 
 namespace BGSBodyPartDefs { enum LIMB_ENUM { LIMB_NONE = -1 }; }
 

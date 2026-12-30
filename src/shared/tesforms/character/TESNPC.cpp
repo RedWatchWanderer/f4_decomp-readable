@@ -91,6 +91,13 @@
 #include "types/BSFaceGenNiNode.h"
 #include "types/DismemberedLimb.h"
 #include "types/BGSSaveFormBuffer.h"
+#include "types/BGSTransform.h"
+#include "types/BGSListForm.h"
+#include "types/TESCombatStyle.h"
+#include "types/CreatureSounds.h"
+#include "types/BGSOutfit.h"
+#include "types/TESFaction.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x1405ae4c0
 namespace ns_TESNPC_lambda_3917b636_operator_call {
@@ -1622,12 +1629,6 @@ namespace ns_TESNPC_CopyMorphAndHeadDataFromNPC {
 // src: PC_PDB_2019 0x1405b36e0
 // src: public symbol name TESNPC::CopyMorphAndHeadDataFromNPC(apSource), copies the morph weight and body morph region values, then the head data
 
-struct NiPoint3
-{
-    float x;   // +0x00
-    float y;   // +0x04
-    float z;   // +0x08
-};
 
 // A heap array of floats: the block pointer first, the element count at 0x10.
 class FloatArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -1646,15 +1647,8 @@ public:
     };
 };
 
-class TESClass;
-class BGSListForm;
-class TESCombatStyle;
-class TESRace;
-class CreatureSounds;
 class TESObjectARMO;
 class TESFurniture;
-class BGSOutfit;
-class TESFaction;
 class TESNPC
 {
 public:
@@ -2016,13 +2010,11 @@ extern "C" void* ExtraDataList_GetExtraAliasInstanceArray(const void* extraDataL
 extern "C" void* ExtraAliasInstanceArray_FindEnterCombatOverrideInteruptPackage(void* extraData, void* obj);
 extern "C" void TESNPC_ComputePackage(void* self, void* obj, void* arg);
 
-class BGSListForm;
 struct TESNPC {
     uint8_t unk00[0x1e0];
     BGSListForm* pEnterCombatOverRidePackList;
 };
 
-class ExtraDataList;
 struct Actor {
     uint8_t unk00[0x100];
     ExtraDataList* spExtraList;
@@ -3768,12 +3760,6 @@ void TESNPC::SetFacialBoneRegionTransform(unsigned int auiRegionID, const BGSCha
 
 // @f4 0x1405b4ad0
 namespace ns_TESNPC_CalcFacialBoneTransform {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-    NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 
@@ -3790,7 +3776,6 @@ struct MorphMap {
     uint8_t mapData[8]; // +0x08
 };
 
-class TESRace;
 struct TESNPC {
     uint8_t pad000[0x1B8];
     TESRace* pFormRace;                  // +0x1B8
@@ -4741,13 +4726,7 @@ BGSHeadPart* TESNPC::GetHeadPart(BGSHeadPart::HeadPartType aeType)
 // @f4 0x1405b5780
 namespace ns_TESNPC_CanUseHeadPart {
 
-struct BGSHeadPart
-{
-    char pad00[0x70];
-    signed char cFlags;      // 0x70
-};
 
-class TESRace;
 class TESNPC
 {
 public:
@@ -5351,7 +5330,6 @@ struct ProcessCachedValues {
   unsigned int uiFlags;
   bool IsNoWeapon() const { return (uiFlags >> 21) & 1; }
 };
-class TESPackage;
 class AIProcess {
 public:
   char processHeader[0x18];
@@ -9546,7 +9524,6 @@ public:
 } // namespace Template
 } // namespace BGSMod
 
-class BGSTransform;
 
 
 class TESObject : public TESForm {};
@@ -10154,7 +10131,6 @@ int PresetIndexSortFunction(TESNPC* const& apPtr1, TESNPC* const& apPtr2)
 
 // @f4 0x1405c17c0
 namespace ns_NPCAutoCalc_Initialize {
-struct Actor;
 
 struct AVWeightPair
 {
@@ -16135,7 +16111,6 @@ struct ScatterTable
 };
 
 // TESNPC::SaveGame lambda functor  // src: PDB 1.10.155
-class BGSSaveFormBuffer;
 struct SaveGameFunctor
 {
     void* apSaveGameBuffer;
@@ -17795,9 +17770,6 @@ void BSTScatterTableBase_KillTable_BODY_MORPH_REGION(Container* container, void 
 
 // @f4 0x1405c9200
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSColorForm {
-// src: RTTI
-class BGSColorForm : public TESForm {
-};
 
 struct Reader;
 bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
@@ -17815,9 +17787,6 @@ bool BGSLoadGameBuffer_LoadFormID_BGSColorForm(Reader* reader, BGSColorForm** ou
 
 // @f4 0x1405c9260
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSHeadPart {
-// src: RTTI
-class BGSHeadPart : public TESForm {
-};
 
 struct Reader;
 bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
@@ -17835,9 +17804,6 @@ bool BGSLoadGameBuffer_LoadFormID_BGSHeadPart(Reader* reader, BGSHeadPart** out)
 
 // @f4 0x1405c92c0
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSOutfit {
-// src: RTTI
-class BGSOutfit : public TESForm {
-};
 
 struct Reader;
 bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
@@ -17878,9 +17844,6 @@ bool BGSLoadGameBuffer_LoadFormID_BGSTextureSet(LoadBuffer* buffer, BGSTextureSe
 
 // @f4 0x1405c9380
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESClass {
-// src: RTTI
-class TESClass : public TESForm {
-};
 
 struct Reader;
 bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
@@ -17898,9 +17861,6 @@ bool BGSLoadGameBuffer_LoadFormID_TESClass(Reader* reader, TESClass** out)
 
 // @f4 0x1405c93e0
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESRace {
-// src: RTTI
-class TESRace : public TESForm {
-};
 
 struct Reader;
 bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);

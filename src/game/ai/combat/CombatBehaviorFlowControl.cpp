@@ -23,6 +23,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "types/CombatBehaviorSpawnParallel.h"
 
 // @f4 0x1410c35e0
 namespace ns_CombatBehaviorFlowControl_lambda_3917b636_operator_call {
@@ -88,12 +89,6 @@ void __fastcall CombatBehaviorSequence::Enter() // src: PDB 1.10.155
 }   // namespace ns_CombatBehaviorSequence_Enter
 
 // @f4 0x1410c36b0
-namespace ns_CombatBehaviorSequence_Update {
-// The behavior tree node a thread is currently running.
-struct CombatBehaviorTreeNode {
-    char unk00[0x20];
-    uint32_t uiChildCount;
-};
 
 // src: PC_PDB_2019 0x1410c7be0
 struct CombatBehaviorThread {
@@ -130,7 +125,6 @@ void CombatBehaviorSequence::Update()
         thread->Ascend();
     }
 }
-}   // namespace ns_CombatBehaviorSequence_Update
 
 // @f4 0x1410c37b0
 namespace ns_CombatBehaviorSequence_LoadGame {
@@ -1176,10 +1170,6 @@ namespace ns_CombatBehaviorSpawnParallel_SaveGame {
 extern "C" void CombatBehaviorParallel_SaveGame(void* self);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t size);
 
-struct CombatBehaviorSpawnParallel {
-    uint8_t unk00[0x20];
-    uint32_t uiCount;
-};
 
 struct BGSSaveFormBuffer {
     uint8_t unk00[8];

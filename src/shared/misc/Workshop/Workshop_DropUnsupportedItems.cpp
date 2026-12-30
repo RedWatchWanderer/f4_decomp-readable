@@ -21,6 +21,7 @@
 #include "types/BaseExtraList.h"
 #include "types/BGSKeyword.h"
 #include "types/bhkIWorldStepListener.h"
+#include "types/hkbnpPhysicsInterface.h"
 
 class TESBoundObject : public TESForm {};
 // The primary reference table calls Get3D at slot 140 and IsProjectile at slot 181.
@@ -263,7 +264,6 @@ public:
 };
 
 class hkTaskQueue;
-class hkbnpPhysicsInterface;
 class bhkWorld : public NiRefObject {
 public:
   hkRefPtr<hkTaskQueue> spTaskQueue;

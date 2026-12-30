@@ -29,6 +29,7 @@
 #include "NiAVObject.h"
 #include "types/AnimationBoneTransform.h"
 #include "types/IAnimationStanceData.h"
+#include "types/NiStream.h"
 
 // @f4 0x1416adcf0
 namespace ns_AnimationStanceDataUtils_InitSDM {
@@ -110,11 +111,6 @@ void AnimationStanceDataUtils_InitSDM()
 namespace ns_AnimationStanceDataUtils_ConvertTransformData_NiPoint3 {
 extern "C" void AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(void* self, void* out);
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 extern "C" void AnimationStanceDataUtils_ConvertTransformData_NiPoint3(void* self, NiPoint3& out)
 {
@@ -738,19 +734,7 @@ void NiBinaryStreamLoad_char(NiBinaryStream* apThis, void* apValue, unsigned int
 
 // @f4 0x1416af370
 namespace ns_NiBinaryStreamLoad_AnimationBoneTransform {
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
 
-// class key unknown (no RTTI)
-class AnimationBoneTransform {
-public:
-    uint8_t bytes[0x1C];
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -1132,7 +1116,6 @@ template <class T0>
 class AnimationStanceData;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class IAnimationStanceData;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -1986,7 +1969,6 @@ void* IAnimationStanceData::IAnimationStanceData_scalar_deleting_dtor(unsigned i
 
 // @f4 0x1416b0590
 namespace ns_AnimationStanceData_AnimationBoneTransform_AddFireLocationData_float {
-struct AnimationBoneTransform;
 struct AnimationBoneTransformData;
 
 
@@ -2049,12 +2031,6 @@ public:
     }
 };
 
-class IAnimationStanceData
-{
-public:
-    virtual ~IAnimationStanceData();
-    uint64_t refCount;
-};
 
 template <class T>
 class AnimationStanceData : public IAnimationStanceData
@@ -2159,11 +2135,6 @@ public:
     T& operator[](uint32_t auiIndex) { return ((T*)data)[auiIndex]; }
 };
 
-class IAnimationStanceData {
-public:
-    virtual ~IAnimationStanceData();
-    uint64_t uiUnknown08; // meaning unknown
-};
 
 template <class T>
 class AnimationStanceData : public IAnimationStanceData {
@@ -2559,10 +2530,6 @@ namespace ns_BSTDerivedCreator_Destroy_AnimationBoneTransform {
 
 #ifndef IAnimationStanceData_DESTRUCTOR_DECLARED
 #define IAnimationStanceData_DESTRUCTOR_DECLARED
-class IAnimationStanceData {
-public:
-    virtual ~IAnimationStanceData();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_AnimationBoneTransform(void*, IAnimationStanceData* product)
@@ -2579,10 +2546,6 @@ namespace ns_BSTDerivedCreator_Destroy_NiPoint3 {
 
 #ifndef IAnimationStanceData_DESTRUCTOR_DECLARED
 #define IAnimationStanceData_DESTRUCTOR_DECLARED
-class IAnimationStanceData {
-public:
-    virtual ~IAnimationStanceData();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_NiPoint3(void*, IAnimationStanceData* product)
@@ -2594,10 +2557,6 @@ void BSTDerivedCreator_Destroy_NiPoint3(void*, IAnimationStanceData* product)
 
 // @f4 0x1416b0c90
 namespace ns_BSTArray_DestructItems_AnimationBoneTransform {
-struct AnimationBoneTransform {
-    float rotation[4];
-    float translation[3];
-};
 
 template <class T> struct BSTPoint2 {
     T x, y;
@@ -2805,7 +2764,6 @@ inline void Free(void* apMemory)
 }
 
 // src: PC_PDB_2019 AnimationBoneTransform
-struct AnimationBoneTransform;
 // src: RTTI NiAVObject
 
 // src: PC_PDB_2019 AnimationStanceFireLocationData
@@ -2855,12 +2813,6 @@ public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
 };
 
-// src: RTTI IAnimationStanceData (the vtable pointer is declared by the derived class here)
-class IAnimationStanceData
-{
-public:
-    uint64_t unk08;
-};
 
 // src: PC_PDB_2019 AnimationStanceData<AnimationBoneTransform>
 template <class T>
@@ -3310,10 +3262,6 @@ extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apui
 extern void MemoryManager_Deallocate(MemoryManager* self, void* apMem, bool abAlignmentRequired);
 
 
-struct AnimationBoneTransform {
-    float rotation[4];
-    float translation[3];
-};
 
 template <class T> class AnimationStanceNodeLocationData {
 public:

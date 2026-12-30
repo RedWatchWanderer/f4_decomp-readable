@@ -29,6 +29,7 @@
 #include "types/BSPathingStreamWrite.h"
 #include "types/BSPathingSpace.h"
 #include "types/bhkWorld.h"
+#include "shared/Resource.h"
 
 // @f4 0x142488da0
 uint32_t * BSPathingLocation_ctor(uint32_t *self)
@@ -281,7 +282,6 @@ BSPathingLocation* BSPathingLocation_ctor_BSFastNavmeshEdgeLocation(BSPathingLoc
 
 // @f4 0x142488fd0
 namespace ns_BSPathingLocation_ctor_BSTSmartPointer {
-struct Resource;
 struct BSPathingCell
 {
     const void* dispatch;
@@ -739,7 +739,6 @@ namespace ns_BSPathingLocation_SetLocationAndCell {
 struct NiPoint3;
 struct BSPathingLocation;
 struct Object3;
-struct BSPathingCell;
 struct Object5;
 struct Object6;
 struct Object7;
@@ -752,7 +751,6 @@ struct NiPoint3
     int z;
 };
 
-class BSNavmeshInfo;
 struct BSPathingLocation
 {
     int Location_x;
@@ -772,11 +770,6 @@ struct Object3
     BSPathingCell* m0;
 };
 
-struct BSPathingCell
-{
-    uint8_t pad0[0x8];
-    int uiRefCount;
-};
 
 struct Object5
 {
@@ -907,7 +900,6 @@ extern "C" bool BSPathingLocation_GetNavMesh_BSTSmartPointer(const BSPathingLoca
 namespace ns_BSPathingLocation_GetNavMeshAndTriangle {
 extern "C" bool BSNavmeshInfo_GetNavMesh(void* self);
 
-class BSNavmeshInfo;
 struct BSPathingLocation {
     uint8_t unk00[0x10];
     BSNavmeshInfo* pNavMesh;
@@ -957,7 +949,6 @@ extern "C" bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(const BS
 namespace ns_BSPathingLocation_GetFastNavMeshTriLocation {
 extern "C" bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(void* self, void** out);
 
-class BSNavmeshInfo;
 struct BSPathingLocation {
     uint32_t Location_x;
     uint32_t Location_y;
@@ -968,7 +959,6 @@ struct BSPathingLocation {
     uint16_t usTriangle;
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     void* pNavMesh;
     uint16_t usTriangle;
@@ -1252,7 +1242,6 @@ void BSPathingLocation_ResolveNavMeshLocation(BSPathingLocation* a_object)
 }   // namespace ns_BSPathingLocation_ResolveNavMeshLocation
 
 // @f4 0x14248a890
-namespace ns_BSPathingLocation_QValid {
 
 // src: PDB 1.10.155 BSPathingLocation
 struct BSPathingLocation {
@@ -1277,7 +1266,6 @@ bool BSPathingLocation::QValid()
     }
     return result;
 }
-}   // namespace ns_BSPathingLocation_QValid
 
 // @f4 0x14248aa70
 // An object with a 16-bit value at +0x28.
@@ -1823,8 +1811,6 @@ extern "C" void BSPathingLocation_Write(const BSPathingLocation* self, void* wri
 
 // @f4 0x14248b320
 namespace ns_BSPathingLocation_SetupData_NiPoint3 {
-class BSNavmeshInfo;
-class BSPathingCell;
 struct BSPathingLocation {
     uint32_t Location_x;
     uint32_t Location_y;

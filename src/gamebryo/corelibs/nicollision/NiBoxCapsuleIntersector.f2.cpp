@@ -4,12 +4,12 @@
 #include "NiTransform.h"
 #include "shared/NiBoundingVolume.h"
 #include "types/NiCapsuleBV.h"
+#include "types/NiStream.h"
 
 // @f4 0x141bfe0c0
 namespace ns_NiBoxCapsuleIntersector_ComputeContactInformation {
 // src: PC_PDB_2019 0x141bfe0c0 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
-class NiStream;
 
 // src: PDB 1.10.155 (members, constructors, assignment and the operators used here, with their parameters)
 class NiPoint3

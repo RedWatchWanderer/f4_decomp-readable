@@ -259,7 +259,6 @@ void BGSProcedureSayExecState_LoadGame(BGSProcedureSayExecState* apThis, unsigne
 }   // namespace ns_BGSProcedureSayExecState_LoadGame
 
 // @f4 0x1406fe2d0
-namespace ns_BGSProcedureSayExecState_InitLoadGame {
 // src: RTTI .?AVBGSProcedureSayExecState@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSProcedureSayExecState {
@@ -272,7 +271,6 @@ public:
 void BGSProcedureSayExecState::InitLoadGame()
 {
 }
-}   // namespace ns_BGSProcedureSayExecState_InitLoadGame
 
 // @f4 0x1406fe2e0
 void* BGSProcedureSay_lambda_0ca4d36f_ctor(void** self, void* value) { *self = value; return self; }

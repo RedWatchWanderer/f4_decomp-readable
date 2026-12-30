@@ -38,6 +38,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/ShadowSceneNode.h"
 
 // @f4 0x1401dc720
 namespace ns_LocalMap_lambda_3763db3e_ctor {
@@ -3118,15 +3119,8 @@ void SetIndexedFlag(unsigned int* flags, unsigned int index)
 }
 
 // @f4 0x1401e0e90
-namespace ns_ShadowSceneNode_SetDisableLightUpdate {
-struct ShadowSceneNode {
-    char m_pad[0x225];
-    unsigned char bDisableLightUpdate;
-    void SetDisableLightUpdate(bool v);
-};
 
 void ShadowSceneNode::SetDisableLightUpdate(bool v) { bDisableLightUpdate = v; }
-}   // namespace ns_ShadowSceneNode_SetDisableLightUpdate
 
 // @f4 0x1401e0ea0
 namespace ns_ImageSpaceEffect_SetDynamicResolution {

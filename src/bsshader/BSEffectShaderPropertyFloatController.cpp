@@ -262,7 +262,6 @@ void BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatControlle
 
 // @f4 0x1428c5d30
 namespace ns_BSEffectShaderPropertyFloatController_IsEqual {
-class NiObject;
 class BSEffectShaderPropertyFloatController;
 
 extern bool NiFloatInterpController_IsEqual(BSEffectShaderPropertyFloatController* self, NiObject* pkObject);
@@ -570,10 +569,6 @@ void* BSEffectShaderPropertyFloatController_scalar_deleting_dtor(void** self, ui
 // @f4 0x1428c60e0
 namespace ns_BSEffectShaderPropertyFloatController_GetCtlrID {
 extern void* BSEffectShaderPropertyFloatController_GetCtlrID_pID2Str[];
-struct BSEffectShaderPropertyFloatController {
-    char pad00[0x50];
-    uint32_t uiType;  // 50
-};
 
 // Looks up the object's kind (+0x50) in the table at 0x1438cb230.
 void* BSEffectShaderPropertyFloatController_GetCtlrID(BSEffectShaderPropertyFloatController* object)
@@ -641,26 +636,10 @@ int BSEffectShaderPropertyFloatController::QType() {
 }   // namespace ns_BSEffectShaderPropertyFloatController_QType
 
 // @f4 0x1428c6130
-namespace ns_BSEffectShaderPropertyFloatController_SetType {
-struct BSEffectShaderPropertyFloatController {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t m_pkTarget;
-    uint64_t m_spNext;
-    uint64_t m_spInterpolator;
-    int uiType;
-    void SetType(unsigned int value);
-};
 
 void BSEffectShaderPropertyFloatController::SetType(unsigned int value) {
     uiType = value;
 }
-}   // namespace ns_BSEffectShaderPropertyFloatController_SetType
 
 // @f4 0x142b4fbe0
 struct TypeRegistration;

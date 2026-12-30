@@ -11,6 +11,8 @@
 #include "shared/HandleRefObject.h"
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/TESProduceForm.h"
 
 // @f4 0x1403134f0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -892,18 +894,10 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_TESFlora_41_21_3_GetObjectType(
 }   // namespace ns_ConcreteObjectFormFactory_TESFlora_41_21_3_GetObjectType
 
 // @f4 0x140314130
-namespace ns_TESProduceForm_SetHarvestSound {
-class BGSSoundDescriptorForm;
-struct TESProduceForm {
-    uint64_t unk00;
-    void* pHarvestSound;
-    void SetHarvestSound(BGSSoundDescriptorForm* value);
-};
 
 void TESProduceForm::SetHarvestSound(BGSSoundDescriptorForm* value) {
     pHarvestSound = value;
 }
-}   // namespace ns_TESProduceForm_SetHarvestSound
 
 // @f4 0x1429c34b0
 namespace ns_init_DEG_15_TESFlora {

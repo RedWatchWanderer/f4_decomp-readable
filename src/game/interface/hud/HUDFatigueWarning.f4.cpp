@@ -13,6 +13,7 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "types/HUDModeInitParams.h"
 #include "types/DisplayFatigueWarningEvent.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 // @f4 0x140a349e0
 namespace ns_HUDFatigueWarning_ctor {
@@ -140,7 +141,6 @@ public:
     uint8_t pad40[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 enum BSEventNotifyControl {
     kContinue = 0,
 };

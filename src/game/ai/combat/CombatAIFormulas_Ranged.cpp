@@ -53,6 +53,21 @@
 #include "types/BGSPickupPutdownSounds.h"
 #include "types/BGSBlockBashData.h"
 #include "types/BGSInstanceNamingRulesForm.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "OBJ_REFR.h"
+#include "types/LOADED_REF_DATA.h"
+#include "IPostAnimationChannelUpdateFunctor.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/MovementMessageUpdateRequestImmediate.h"
+#include "types/CombatController.h"
+#include "types/CastPowerItem.h"
+#include "shared/NiTFlags.h"
+#include "types/TESDescription.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESFaction.h"
+#include "types/TESPackage.h"
 
 // @f4 0x14123f4d0
 namespace ns_CombatAIFormulas_Ranged_lambda_3917b636_operator_call {
@@ -97,9 +112,6 @@ extern float fCombatRangedBowAttackChanceLastAttackBonusTime_uValue_str;
 extern float fCombatRangedBowAttackChanceLastAttackBonus_uValue_str;
 extern float AITimer_fTimer;
 
-struct AITimeStamp {
-    float fTimeStamp;
-};
 
 struct CombatState {
     uint8_t unk00[0x58];
@@ -491,8 +503,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 
 class TESFile;
@@ -509,29 +519,12 @@ public:
 };
 
 
-template <class T>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<T>*> pSinksA;
-    BSTArray<BSTEventSink<T>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<T>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 
-// Layout not modelled (48 bytes).
-struct OBJ_REFR
-{
-    uint64_t uiUnknown00, uiUnknown08, uiUnknown10, uiUnknown18, uiUnknown20, uiUnknown28;   // meaning unknown
-};
 class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
@@ -551,24 +544,15 @@ public:
     uint32_t uiUnknown10C;              // meaning unknown
 };
 
-class IPostAnimationChannelUpdateFunctor { public: virtual ~IPostAnimationChannelUpdateFunctor(); };
-class BSTransformDeltaEvent;
 class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
 class bhkCharacterStateChangeEvent;
-struct MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { struct PerkValueChangedEvent; struct PerkEntryUpdatedEvent; }
 struct ActorCPMEvent;
 class TESPackage;
-class CombatController;
 class TESFaction;
 class MagicItem;
-class CastPowerItem;
 class TESRace;
-template <class T, class Owner> struct NiTFlags
-{
-    T flags;   // name is a guess
-};
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState,
     public BSTEventSink<BSMovementDataChangedEvent>, public BSTEventSink<BSTransformDeltaEvent>,
@@ -623,12 +607,6 @@ public:
     uint64_t uiUnknown8;  // meaning unknown
 };
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;   // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
 class TESSpellList : public BaseFormComponent
 {
@@ -738,12 +716,6 @@ public:
 
 class TESAmmo;
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    long uiRefCount;  // name is a guess
-};
 
 class TESObjectWEAP :
     public TESBoundObject,
@@ -1143,10 +1115,7 @@ float CombatAIFormulas::CalcRangedGunSuppressionBurstFireTime(
 
 // @f4 0x141240070
 namespace ns_CombatAIFormulas_CalcRangedGunCooldownTime {
-class CombatController;
 class MovementControllerNPC;
-class TESFaction;
-class TESPackage;
 
 
 
@@ -1232,10 +1201,6 @@ public:
 };
 
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 

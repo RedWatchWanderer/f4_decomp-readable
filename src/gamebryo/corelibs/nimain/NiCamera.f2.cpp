@@ -13,6 +13,11 @@
 #include "NiObjectNET.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiAlphaProperty.h"
+#include "types/NiRTTI.h"
+#include "types/NiStream.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiControllerManager.h"
+#include "types/NiCullingProcess.h"
 
 // @f4 0x141bac250
 // src: FO3 base-plus-float equality reference; target helper and eleven scalar comparison offsets/order recovered independently.
@@ -27,12 +32,7 @@ bool Object::NiCamera_IsEqual(Object* other){if(!NiAVObject_IsEqual(other))retur
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-class NiRTTI;
 class NiNode;
-class NiStream;
-class NiObjectGroup;
-class NiControllerManager;
-class NiCullingProcess;
 class NiTimeController;
 class PerformOpFunc;
 

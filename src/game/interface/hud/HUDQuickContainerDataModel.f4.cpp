@@ -34,6 +34,10 @@
 #include "types/TESContainerChangedEvent.h"
 #include "types/IUIMessageData.h"
 #include "types/QuickContainerStateRequiresUpdate.h"
+#include "types/BSFixedStringCS.h"
+#include "types/QuickContainerStateEvent.h"
+#include "types/BGSInventoryItem.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140a90fb0
 namespace ns_HUDQuickContainerDataModel_ProcessInputEventQueue {
@@ -88,7 +92,6 @@ public:
     uint8_t unk00[0x10];
 };
 
-class QuickContainerStateEvent;
 
 class HUDQuickContainerDataModel : public BSInputEventUser {
 public:
@@ -851,7 +854,6 @@ namespace ns_HUDQuickContainerDataModel_TakeSelectedItem {
 class TESObjectREFR;
 class TESForm;
 class TESBoundObject;
-class BGSInventoryItem;
 class BGSInventoryInterface {
 public:
   TESBoundObject *GetObjectA(const unsigned &) const throw();
@@ -1839,7 +1841,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
@@ -2065,10 +2066,6 @@ void UIMessageQueue::AddMessage(void* source, int count, UIMessage** objectSlot)
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_6e1e0665 {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -3668,7 +3665,6 @@ uint32_t QuickContainerSource::ProcessEvent(Sink** ppSink) {
 
 // @f4 0x140aa5f10
 namespace ns_BSTValueEventSource_QuickContainerStateEvent_SetValue {
-class BSFixedStringCS { public: ~BSFixedStringCS(); const char* data; };
 
 struct SmallArr {
     ~SmallArr() { Clear(); }
@@ -3689,7 +3685,6 @@ struct QuickContainerStateData {
     uint8_t unka8[0x10];
 };
 
-class QuickContainerStateEvent;
 
 template <class T>
 struct BSTOptional {

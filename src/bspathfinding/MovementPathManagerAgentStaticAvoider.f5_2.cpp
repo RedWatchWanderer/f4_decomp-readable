@@ -18,6 +18,7 @@
 #include "types/MovementAgent.h"
 #include "types/IMovementQueryStaticAvoider.h"
 #include "types/IMovementSetStaticAvoider.h"
+#include "types/MovementPathManagerAgentReturnData.h"
 
 // @f4 0x14252e6e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -135,11 +136,6 @@ struct MovementPathManagerUpdateData {
     int eState;
 };
 
-struct MovementPathManagerAgentReturnData {
-    int eResult;
-    BSPathingLocation FailureLocation;
-    float fFailureRadius;
-};
 
 
 struct IMovementPathManagerAgent {

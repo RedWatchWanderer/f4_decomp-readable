@@ -41,6 +41,9 @@
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 #include "types/hkBlockStreamAllocator.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hkBlockStreamCommandWriter.h"
+#include "types/hkCommand.h"
+#include "types/hkCriticalSection.h"
 
 // @f4 0x1416e36f0
 namespace ns_hknpBodyManager_PropertyBuffer_construct {
@@ -221,9 +224,6 @@ namespace hkBlockStreamBase {
 namespace hkBlockStreamBase {
 	class Writer;
 }
-class hkBlockStreamCommandWriter;
-class hkCommand;
-class hkCriticalSection;
 class hkIntSpaceUtil;
 class hkLocalFrame;
 class hkPrimaryCommandDispatcher;
@@ -431,9 +431,6 @@ namespace hkBlockStreamBase {
 namespace hkBlockStreamBase {
 	class Writer;
 }
-class hkBlockStreamCommandWriter;
-class hkCommand;
-class hkCriticalSection;
 class hkIntSpaceUtil;
 class hkLocalFrame;
 class hkPrimaryCommandDispatcher;
@@ -1095,10 +1092,6 @@ ActiveBodyArray* hknpBodyManager_getActiveBodies(BodyManager* self)
 
 // @f4 0x1416e4b50
 namespace ns_hknpBodyManager_prefetchActiveBodies {
-struct hknpBody
-{
-    uint8_t unknown000[0x90];
-};
 
 struct hknpBodyManager
 {
@@ -1647,12 +1640,6 @@ struct hknpBody
     char pad7c[0x90 - 0x7c];
 };
 
-struct hknpMotion
-{
-    char pad00[0x3e];
-    uint8_t m_cellIndex;              // 0x3e
-    char pad3f[0x80 - 0x3f];
-};
 
 struct hknpMotionManager
 {
@@ -2342,7 +2329,6 @@ void Buffer::hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate(
 
 // @f4 0x1416e58a0
 namespace ns_hkArrayBase_hkAabb16_clearAndDeallocate {
-struct hkAabb16 { void* agent; void* collidable; };
 
 struct hkMemoryAllocator
 {

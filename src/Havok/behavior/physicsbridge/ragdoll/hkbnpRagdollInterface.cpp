@@ -24,6 +24,7 @@
 #include "types/hkbPhysicsInterface.h"
 #include "types/hkbRagdollInterface.h"
 #include "types/hknpAction.h"
+#include "types/hknpPhysicsSystem.h"
 
 // @f4 0x1417360a0
 namespace ns_hkbnpRagdollInterface_ctor_hknpRagdoll {
@@ -307,8 +308,6 @@ void hkbnpRagdollInterface_setPoseWorldSpace(hkbnpRagdollInterface* apArg1)
 // @f4 0x141736e00
 namespace ns_hkbnpRagdollInterface_addToWorld {
 
-class hknpPhysicsSystem {
-};
 
 class hkbnpRagdollInterface {
 public:
@@ -2196,10 +2195,6 @@ template hkResult hkPointerMap<ConstShapePtr, ShapePtr, hkContainerHeapAllocator
 
 // @f4 0x141739420
 namespace ns_hknpRagdoll_getBoneIndexOfBody {
-struct hknpBodyId {
-	uint32_t m_serialAndIndex;
-	bool operator==(const hknpBodyId& o) const { return m_serialAndIndex == o.m_serialAndIndex; }
-};
 
 template <class T> struct hkArray {
 	T* m_data;

@@ -6,6 +6,7 @@
 #include <float.h>
 #include "shared/Point3.h"
 #include "types/bhkCollisionQueryRequest.h"
+#include "types/hknpCollisionResult.h"
 
 // @f4 0x1425693a0
 namespace ns_PathFollowerStateShortcut_ctor {
@@ -208,7 +209,6 @@ finished:
 }
 
 // @f4 0x142569df0
-namespace ns_PathFollowerStateShortcut_CheckTraceResults {
 
 // Names a collision query whose results are picked up later; all bits set when there is none.
 struct bhkCollisionQueryResultHandle {
@@ -216,7 +216,6 @@ struct bhkCollisionQueryResultHandle {
 };
 
 // The results of a collision query.
-class hknpCollisionResult;
 struct bhkCollisionQueryResult {
     bhkCollisionQueryResult() : m_pHits(0), m_uiHitCount(0), m_uiFilter(7) {}
 
@@ -278,7 +277,6 @@ PathFollowerStateShortcut::TraceResult PathFollowerStateShortcut::CheckTraceResu
     }
     return eResult;
 }
-}   // namespace ns_PathFollowerStateShortcut_CheckTraceResults
 
 // @f4 0x142569ed0
 extern int MemoryManager_Instance_uiinitFence;

@@ -12,12 +12,12 @@
 #include "NiAVObject.h"
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
+#include "types/HUDEnemyHealthDisplayEvent.h"
 
 // @f4 0x140ad9b30
 #pragma push_macro("DEFER")
 namespace ns_HUDTargetHealthModel_UpdateHUDModel {
 class HUDTargetHealthModel;
-class HUDEnemyHealthDisplayEvent;
 
 class BSFixedString {
 public:

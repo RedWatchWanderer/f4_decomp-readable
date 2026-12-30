@@ -9,6 +9,7 @@
 #include <float.h>
 #include <stdint.h>
 #include "fields/MovementErrorTracker.h"
+#include "shared/BSPathingStreamRead.h"
 
 // @f4 0x14256a6c0
 namespace ns_MovementErrorTracker_ctor {
@@ -433,9 +434,6 @@ namespace ns_BSPathingStreamRead_Read_MovementErrorFrame {
 extern "C" void BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 extern "C" void MovementErrorFrame_Read(void* item, void* arg);
 
-struct BSPathingStreamRead {
-    void* vtable;
-};
 
 struct Arr {
     void* data;

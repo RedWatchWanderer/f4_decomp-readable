@@ -2,9 +2,9 @@
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
+#include "types/NiCamera.h"
 
 // @f4 0x1428844e0
-class NiCamera;
 struct BSFadeNodeCuller {
     uint64_t unk00;
     uint64_t unk08;

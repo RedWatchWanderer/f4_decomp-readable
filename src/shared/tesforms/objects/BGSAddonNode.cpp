@@ -25,6 +25,8 @@
 #include "types/ScrapHeap.h"
 #include "types/BGSAddonNodeSoundHandleExtra.h"
 #include "types/NiRTTI.h"
+#include "types/BSAudioManager.h"
+#include "BSSoundHandle.h"
 
 // @f4 0x1402e11d0
 namespace ns_BGSAddonNode_ctor {
@@ -503,15 +505,7 @@ struct Object
     char member[1];             // 0x20
 };
 
-struct BSAudioManager
-{
-    char unknown[1];
-};
 
-struct BSSoundHandle
-{
-    char unknown[1];
-};
 
 BSAudioManager* BSAudioManager_QInstance();
 void BSAudioManager_GetSoundHandle(BSAudioManager* manager, BSSoundHandle* context, void* member, float value, int flags, void* extra);

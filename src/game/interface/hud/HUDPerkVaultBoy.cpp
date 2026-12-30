@@ -24,6 +24,9 @@
 #include "MemoryManager.h"
 #include "BSTEventSink.h"
 #include "shared/BSGFxDisplayObject.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/HUDPerkVaultBoyData.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a764d0
 namespace ns_HUDPerkVaultBoy_ctor {
@@ -1229,14 +1232,6 @@ BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent::BSTValueEventSink_HUDPerkVault
 // @f4 0x140a78160
 namespace ns_HUDPerkVaultBoyData_ctor {
 // src: reasoned name. A string followed by plain fields.
-class BGSSoundDescriptorForm;
-struct HUDPerkVaultBoyData {
-    void* SwfName;      // 00  string
-    BGSSoundDescriptorForm* pSoundForm;     // 08
-    uint8_t VATSCritAppliedAnim;   // 10
-    uint8_t VATSCritFilledAnim;   // 11
-    uint8_t DialogueSpeechChallengeAnim;   // 12
-};
 
 void BSFixedString_ctor_2(void* string, const void* other);  // copies the string
 
@@ -3752,23 +3747,10 @@ void BSTArray_RemoveFast_BSTEventSink_ShowingPerkVaultBoyState(void* storage, ui
 
 // @f4 0x140a7a720
 namespace ns_BSTOptional_HUDPerkVaultBoyData_SetValue {
-// src: modding community (BSFixedString: one pooled string handle).
-struct BSFixedString {
-    void* pData;  // 00
-};
 
 void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* other);  // BSFixedString's copy constructor
 void BSFixedString_operator_assign(BSFixedString* string, const BSFixedString* other);  // BSFixedString's assignment
 
-// src: reasoned name. The value kept by the optional, as its members are copied.
-struct HUDPerkVaultBoyData {
-    BSFixedString SwfName;  // 00
-    uint64_t pSoundForm;  // 08
-    uint8_t VATSCritAppliedAnim;  // 10
-    uint8_t VATSCritFilledAnim;  // 11
-    uint8_t DialogueSpeechChallengeAnim;  // 12
-    char unk13[0x5];
-};
 
 // Constructs the value in place from the other one, member by member.
 inline void ConstructCopy(HUDPerkVaultBoyData* self, const HUDPerkVaultBoyData* other)

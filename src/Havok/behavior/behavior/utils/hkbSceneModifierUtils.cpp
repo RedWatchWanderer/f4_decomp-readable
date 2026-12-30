@@ -20,12 +20,15 @@
 #include "types/hkbSceneCharacters.h"
 #include "types/hkbSceneModifier.h"
 #include "types/hkbSceneModifierUtils.h"
+#include "types/hkbAttachmentManager.h"
+#include "types/hkbPhysicsInterface.h"
+#include "types/hkbRagdollSceneModifier.h"
+#include "types/hkbCharacterControllerSceneModifier.h"
 
 // @f4 0x1419b7f90
 namespace ns_hkbAttachmentSceneModifier_ctor {
 struct hkbAttachmentSceneModifier;
 
-class hkbAttachmentManager;
 struct hkbAttachmentSceneModifier
 {
     void* m0; // +0x0
@@ -91,7 +94,6 @@ void hkbAttachmentSceneModifier::modify(hkbSceneCharacters &sceneCharacters, flo
 namespace ns_hkbAttachmentFixupSceneModifier_ctor {
 struct hkbAttachmentFixupSceneModifier;
 
-class hkbAttachmentManager;
 struct hkbAttachmentFixupSceneModifier
 {
     void* m0; // +0x0
@@ -157,7 +159,6 @@ void hkbAttachmentFixupSceneModifier::modify(hkbSceneCharacters &sceneCharacters
 namespace ns_hkbRagdollSceneModifier_ctor {
 struct hkbRagdollSceneModifier;
 
-class hkbPhysicsInterface;
 struct hkbRagdollSceneModifier
 {
     void* m0; // +0x0
@@ -181,11 +182,9 @@ hkbRagdollSceneModifier* hkbRagdollSceneModifier_ctor(hkbRagdollSceneModifier* a
 namespace ns_hkbRagdollSceneModifier_modify {
 struct Object;
 struct Object2;
-struct hkbRagdollSceneModifier;
 struct hkbSceneCharacters;
 struct Object5;
 struct Object6;
-struct hkbPhysicsInterface;
 struct Object8;
 struct Object9;
 
@@ -205,11 +204,6 @@ struct Object2
     unsigned char m10;
 };
 
-struct hkbRagdollSceneModifier
-{
-    uint8_t pad0[0x10];
-    hkbPhysicsInterface* m_physicsInterface;
-};
 
 struct hkbSceneCharacters
 {
@@ -233,20 +227,6 @@ struct Object6
     void* m40;
 };
 
-struct hkbPhysicsInterface
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void createRagdollInterface();
-    virtual void createCharacterController();
-    virtual void createRagdollController();
-    virtual void isRigidBodyInWorld();
-    virtual void isCollisionEnabled();
-    virtual void getGravity();
-    virtual void* step(float);
-};
 
 struct Object8
 {
@@ -334,7 +314,6 @@ void hkbRagdollSceneModifier_modify(hkbRagdollSceneModifier* apArg1, hkbSceneCha
 namespace ns_hkbCharacterControllerSceneModifier_ctor {
 struct hkbCharacterControllerSceneModifier;
 
-class hkbPhysicsInterface;
 struct hkbCharacterControllerSceneModifier
 {
     void* m0; // +0x0
@@ -360,11 +339,9 @@ hkbCharacterControllerSceneModifier* hkbCharacterControllerSceneModifier_ctor(hk
 namespace ns_hkbCharacterControllerSceneModifier_modify {
 struct Object;
 struct Object2;
-struct hkbCharacterControllerSceneModifier;
 struct hkbSceneCharacters;
 struct Object5;
 struct Object6;
-struct hkbPhysicsInterface;
 struct Object8;
 struct Object9;
 
@@ -384,12 +361,6 @@ struct Object2
     unsigned char m10;
 };
 
-struct hkbCharacterControllerSceneModifier
-{
-    uint8_t pad0[0x10];
-    hkbPhysicsInterface* m_physicsInterface;
-    unsigned char m_stepPhysicsOnlyIfNecessary;
-};
 
 struct hkbSceneCharacters
 {
@@ -413,20 +384,6 @@ struct Object6
     void* m50;
 };
 
-struct hkbPhysicsInterface
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void createRagdollInterface();
-    virtual void createCharacterController();
-    virtual void createRagdollController();
-    virtual void isRigidBodyInWorld();
-    virtual void isCollisionEnabled();
-    virtual void getGravity();
-    virtual void* step(float);
-};
 
 struct Object8
 {

@@ -13,6 +13,7 @@
 #include "havok_base.h"
 #include "shared/Alloc.h"
 #include "types/BSPathingRequest.h"
+#include "types/BSPathingSearchRayCast.h"
 
 // @f4 0x142555620
 namespace ns_BSPathingSearchRayCast_ctor {
@@ -152,10 +153,6 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
 class bhkPickData;
-struct BSPathingSearchRayCast {
-    uint8_t unk00[0xa0];
-    bhkPickData* pPickData;
-};
 
 extern "C" void BSPathingSearchRayCast_CleanUpRayCasts(BSPathingSearchRayCast* self)
 {
@@ -356,11 +353,6 @@ extern "C" bool bhkWorld_PickObject(void* self, void* a);
 
 class bhkWorld;
 class bhkPickData;
-struct BSPathingSearchRayCast {
-    uint8_t unk00[0x98];
-    bhkWorld* pHavokWorld;
-    bhkPickData* pPickData;
-};
 
 extern "C" bool BSPathingSearchRayCast_UnderWaterRayCast(BSPathingSearchRayCast* self, void* a, void* b)
 {

@@ -100,6 +100,52 @@
 #include "types/TESFaction.h"
 #include "types/CastPowerItem.h"
 #include "types/PackageTarget.h"
+#include "types/BipedAnim.h"
+#include "types/TaskQueueInterface.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSScene.h"
+#include "types/BGSListForm.h"
+#include "types/BGSBodyPartData.h"
+#include "types/ScrapHeap.h"
+#include "types/TESRace.h"
+#include "types/PlayerCamera.h"
+#include "types/bhkCharacterMoveFinishEvent.h"
+#include "types/bhkCharacterStateChangeEvent.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/MovementMessageUpdateRequestImmediate.h"
+#include "types/ActorMagicCaster.h"
+#include "types/Calendar.h"
+#include "types/PackageList.h"
+#include "types/BaseExtraList.h"
+#include "types/TESAIForm.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/ActiveEffect.h"
+#include "types/BSBoneMap.h"
+#include "types/CachedValues.h"
+#include "types/NiCamera.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/BGSMaterialType.h"
+#include "types/ObjectEquipParams.h"
+#include "types/ExtraFactionChanges.h"
+#include "types/ACTOR_BASE_DATA.h"
+#include "types/TESActorBaseData.h"
+#include "types/BGSPerk.h"
+#include "types/Perks.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/MiddleLowProcessData.h"
+#include "types/MiddleHighProcessData.h"
+#include "types/HighProcessData.h"
+#include "types/RACE_DATA.h"
+#include "types/CombatManager.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BGSIdleCollection.h"
+#include "types/EffectItem.h"
+#include "types/MagicCaster.h"
+#include "types/BSFaceGenNiNode.h"
+#include "types/NiRTTI.h"
+#include "types/Crime.h"
 
 // @f4 0x140d6d930
 namespace ns_Actor_lambda_3917b636_operator_call {
@@ -744,7 +790,6 @@ void ActorSounds_ReleaseAllWeaponIdleSounds(const Actor& apThis, bool auiArg1)
 
 // @f4 0x140d6e1a0
 namespace ns_ActorSounds_RefreshWeaponIdleSound {
-class BGSSoundDescriptorForm;
 
 
 class BSSoundHandle
@@ -767,13 +812,6 @@ public:
     void SetWeaponIdleSound(BGSEquipIndex equipIndex, const BSSoundHandle& handle);
 };
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    uint32_t refCount;
-};
 
 class TESObjectWEAP
 {
@@ -995,12 +1033,6 @@ namespace ns_ActorSounds_StopAllLoopingFireSounds {
 extern "C" void AIProcess_ForEachEquippedItem_lambda_bc7914cb(void* aObject, unsigned char aMode, void** aFlag);
 
 // The object that owns the sub-object.  src: reasoned name
-class AIProcess;
-struct Actor
-{
-    char pad000[0x300];
-    AIProcess* pCurrentProcess;  // 0x300
-};
 
 // Applies the update to the owned object.
 // src: reasoned name
@@ -1136,11 +1168,6 @@ void ActorSounds_ResumeAwakeSound(uint8_t* arActor)
 
 // @f4 0x140d6e720
 namespace ns_ActorSounds_ReleaseLivingSounds {
-class ExtraDataList
-{
-public:
-    void EndCreatureAwakeSound();
-};
 
 namespace TESObjectACTIDefs {
 struct RadioReceiverData
@@ -1224,8 +1251,6 @@ void ActorSounds_ApplyVoiceEffects(PlayerCharacter* player, const uint32_t* hand
 // @f4 0x140d6e850
 namespace ns_Actor_GetPackage {
 class Actor;
-class BGSListForm;
-class CombatController;
 class TESPackage;
 
 namespace BSContainer {
@@ -1361,10 +1386,6 @@ TESPackage* Actor::GetPackage()
 // @f4 0x140d6f440
 namespace ns_Actor_Predestroy {
 class Actor;
-class ActiveEffect;
-class BGSDialogueBranch;
-class BGSKeyword;
-class BGSLocation;
 class CombatController;
 class SpellItem;
 class TESBoundObject;
@@ -2736,11 +2757,7 @@ void Actor::Predestroy() // src: PC_PDB_2019 0x140d6f440
 // @f4 0x140d6f7c0
 namespace ns_Actor_Load3D {
 struct Actor;
-struct NiAVObject;
 
-struct BSFixedString {
-    const char* pData;
-};
 
 extern BSFixedString cam;
 extern uint32_t S33_Actor;
@@ -2756,14 +2773,7 @@ extern RegistrationTarget atexit_Actor_Load3D_cam;
 extern RegistrationTarget atexit_Actor_Load3D_cc;
 extern RegistrationTarget atexit_Actor_Load3D_ctp;
 
-struct BSBoneMap {
-    uint8_t unk00;
-};
 
-struct NiAVObject {
-    uint8_t unk00[0x10];
-    BSFixedString m_kName;
-};
 
 struct Vtable {
     uint64_t unk00[0x458 / 8];
@@ -2788,7 +2798,6 @@ struct BoneScaleMap {
     uint8_t unk00;
 };
 
-class TESRace;
 struct Actor {
     Vtable* vtable;
     uint8_t unk08[0xd8];
@@ -2911,25 +2920,8 @@ void ExtraHolder::Actor_GetRoot3D()
 }
 
 // @f4 0x140d6fd40
-namespace ns_Actor_ClearCached3DData {
-struct CachedValues
-{
-    uint8_t unk00[0x2c];
-    uint32_t iFlags;
-};
 
-struct AIProcess
-{
-    uint8_t unk00[0x58];
-    CachedValues* pCachedValues;
-};
 
-struct Actor
-{
-    uint8_t unk00[0x300];
-    AIProcess* pCurrentProcess;
-    void ClearCached3DData();
-};
 
 struct FlagHolder
 {
@@ -2960,18 +2952,11 @@ void Actor::ClearCached3DData()
         AIProcess_RefreshClothExtraDataCache(target, this);
     }
 }
-}   // namespace ns_Actor_ClearCached3DData
 
 // @f4 0x140d6fdc0
-namespace ns_Actor_GetBodyPartData {
 // src: PC_PDB_2019 0x140d6fdc0
 
-class BGSBodyPartData;
 
-class Actor {
-public:
-    BGSBodyPartData* GetBodyPartData() const;
-};
 
 extern void* BGSBodyPartData_pPlayerBodyPartData;
 extern void* TESObjectREFR_pPlayerRefr;
@@ -2993,18 +2978,12 @@ BGSBodyPartData* Actor::GetBodyPartData() const
     }
     return (BGSBodyPartData*)sel;
 }
-}   // namespace ns_Actor_GetBodyPartData
 
 // @f4 0x140d6fef0
 namespace ns_Actor_CollectAllKeywords {
-class BGSKeyword;
-class TBO_InstanceData;
 template <class T> class BSScrapArray;
 
 
-class TESRace : public TESForm
-{
-};
 
 // src: PC_PDB_2019 TESActorBaseData flags seen through TESNPC
 enum SEX
@@ -3441,7 +3420,6 @@ namespace ns_Actor_FindActorOwner {
 // src: PC_PDB_2019 0x140d702b0
 // src: public symbol name, PC_PDB_2019 0x140d702b0
 
-class TESFaction;
 class Actor;
 
 
@@ -3808,12 +3786,6 @@ namespace ns_Actor_OffsetLocationByWaterLevel {
 // addr: 0x140d70540
 // src: reasoned from PC_PDB_2019 0x140d70540
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct TESObjectCELL
 {
@@ -4894,13 +4866,9 @@ bool Actor::HasBlood() {
 
 // @f4 0x140d715b0
 namespace ns_Actor_GetBloodDecalTexture {
-class BGSImpactDataSet;
 extern "C" void* Actor_GetBloodImpactMaterial(void* self, uint32_t a);
 extern "C" void* BGSImpactDataSet_GetImpactData_BGSMaterialType(void* self, void* b);
 
-struct Actor {
-    void* vtable;
-};
 
 struct LocalCls_ret {
     uint8_t unk00[0x1a0];
@@ -5138,7 +5106,6 @@ void* Actor::GetBloodSprayModel(BGSImpactDataSet* source, uint32_t index)
 namespace ns_Actor_GetBloodImpactMaterial {
 class Actor;
 class ActorValueInfo;
-class BGSMaterialType;
 
 namespace BGSBodyPartDefs {
 enum LIMB_ENUM { kNone = -1 };
@@ -5328,14 +5295,6 @@ namespace ns_Actor_ClearWaterEffects {
 extern "C" void* TESObjectCELL_GetWaterType(void* self);
 extern "C" void Actor_RemoveSpell(void* self, void* arg);
 
-class TESObjectCELL;
-class LOADED_REF_DATA;
-struct Actor {
-    uint8_t unk00[0xb8];
-    TESObjectCELL* pParentCell;
-    uint8_t unk0c0[0x30];
-    LOADED_REF_DATA* pLoadedData;
-};
 
 extern "C" void Actor_ClearWaterEffects(Actor* self)
 {
@@ -5965,10 +5924,6 @@ bool Actor_GetRequiresIdleStop(void* object)
 
 // @f4 0x140d71de0
 namespace ns_Actor_HasNoRumors {
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-};
 
 struct ExtraRecord
 {
@@ -6048,7 +6003,6 @@ extern "C" bool ExtraDataList_IsEssentialFromAlias(const void* self);
 extern "C" bool ExtraDataList_IsProtectedFromAlias(const void* self);
 
 class TESBoundObject;
-class ExtraDataList;
 struct Actor {
     uint8_t unk00[0xe0];
     TESBoundObject* data_pObjectReference;
@@ -6687,13 +6641,8 @@ bool CombatActor::Actor_IsFightingOrAlarmed() {
 // @f4 0x140d72600
 namespace ns_Actor_IsAllowedToSwim {
 class TESFile;
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 class TESBoundObject;
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
-class TESPackage;
 template <class T>
 class BSTSmartPointer
 {
@@ -6703,25 +6652,15 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 
 
-class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
-class BSSubGraphActivationUpdate;
-class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
-class bhkCharacterStateChangeEvent;
-class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-class BGSLocation;
 
 template <class T, class Owner>
 class NiTFlags
@@ -6732,15 +6671,7 @@ public:
     bool GetBit(T uMask) const { return (Flags & uMask) != 0; }
 };
 
-class TESFaction;
-class BGSDialogueBranch;
-class CastPowerItem;
-class Perks;
 
-class TESPackage;
-class MiddleLowProcessData;
-class MiddleHighProcessData;
-class HighProcessData;
 
 class ActorPackage
 {
@@ -6767,20 +6698,7 @@ public:
     ActorPackage CurrentPackage;         // +18
 };
 
-class CombatController
-{
-public:
-    bool IsFleeing() const;
-};
 
-struct RACE_DATA
-{
-    uint64_t uiUnknown0;    // meaning unknown
-    uint64_t uiUnknown8;    // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint32_t iFlags;        // +20 guess
-};
 
 class TESRace
 {
@@ -6849,7 +6767,6 @@ public:
     }
 };
 
-class BipedAnim;
 class Actor : public TESObjectREFR,
               public MagicTarget,
               public ActorState,
@@ -7064,11 +6981,6 @@ public:
     int procedureType;
 };
 
-class AIProcess
-{
-public:
-    int GetProcedureIndexRunning() const;
-};
 
 // The running package can override the process's current package.
 extern "C" TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* process);
@@ -7463,12 +7375,6 @@ extern "C" char AIProcess_cCurrentGameDay;
 extern "C" int iAINumberDaysToStayBribed_uValue_str;
 extern "C" int AIProcess_eCurrentGameMonth;
 
-struct Actor {
-    uint8_t unk00[0x3a8];
-    uint32_t iIntimidateBribeDayStamp;
-    uint8_t unk3ac[0x90];
-    uint32_t uiFlags;
-};
 
 extern "C" void Actor_SetBribedbyPlayer(Actor* self, bool flag)
 {
@@ -8024,7 +7930,6 @@ extern "C" uint32_t Actor_GetCurrentProcessType(void* rcx)
 
 // @f4 0x140d73df0
 namespace ns_Actor_SetAlert {
-struct Part;
 
 // An object holding an optional part at +0x300.  src: reasoned name
 struct Actor {
@@ -8436,7 +8341,6 @@ uint64_t Actor_StopAlarmOnActor(uint64_t self)
 namespace ns_Actor_GetGhost {
 // ExtraDataList layout.  // src: PDB 1.10.155
 struct BaseExtraList { char pad0[1]; };
-struct BSReadWriteLock { char pad0[0x20]; };
 struct ExtraDataList {
     char pad0[8];
     BaseExtraList extraData;                     // offset 0x08
@@ -8541,15 +8445,7 @@ struct ExtraDataList {
     BSReadWriteLock lock20;
 };
 
-struct CachedValues {
-    uint8_t unk00[0x2c];
-    uint32_t iFlags;
-};
 
-struct AIProcess {
-    uint8_t unk00[0x58];
-    CachedValues* pCachedValues;
-};
 
 struct Actor {
     virtual void v00();
@@ -9153,7 +9049,6 @@ void Actor::TryMoveToMiddleLow()
 
 // @f4 0x140d74700
 namespace ns_Actor_OutsideSkyCellRange {
-class TESObjectCELL;
 
 // Listing uses aligned 128-bit loads/stores (movaps at +0x006f/+0x0072/+0x00c9/+0x00d4).
 class __declspec(align(16)) NiPoint3A {
@@ -9358,8 +9253,6 @@ bool Actor::TryChangeSkyCellActorsProcessLevel()
 namespace ns_Actor_UpdateSkyCellSkin {
 class TES;
 class ModelLoader;
-class BipedAnim;
-class ExtraDataList;
 class TESBoundObject;
 class TESObjectREFR;
 
@@ -10321,11 +10214,6 @@ char* Actor_GetRaceFullName(char* self)
 
 // @f4 0x140d75460
 namespace ns_Actor_ForceEditorLocation {
-class BGSLocation;
-struct Actor {
-    char m_pad_0x0[0x2f8];
-    void* pEditorLocation;
-};
 
 void Actor_ForceEditorLocation(Actor* self, BGSLocation* v) { self->pEditorLocation = v; }
 }   // namespace ns_Actor_ForceEditorLocation
@@ -10563,11 +10451,6 @@ namespace ns_Actor_GetLinearVelocity {
 extern "C" void* AIProcess_GetCharController(void* self);
 extern "C" void TESObjectREFR_GetLinearVelocity(void* self, void* out);
 
-class AIProcess;
-struct Actor {
-    uint8_t unk00[0x300];
-    AIProcess* pCurrentProcess;
-};
 
 struct Sub {
     uint8_t unk00[0x250];
@@ -10603,19 +10486,11 @@ extern "C" void Actor_GetLinearVelocity(Actor* self, void* out)
 // @f4 0x140d779b0
 namespace ns_Actor_RemoveWeapon {
 struct Object {};
-struct NiNode {};
-struct TaskQueueInterface {};
 struct TESAudioAcousticSpaceAutoLocker
 {
     uint64_t unk00;
 };
-struct AIProcess {};
-struct BipedAnim;
 
-struct BGSEquipIndex
-{
-    uint32_t uiIndex;
-};
 
 struct Block
 {
@@ -10652,8 +10527,6 @@ struct TBO_InstanceData
     long uiRefCount;
 };
 
-class TESForm;
-class BGSEquipSlot;
 struct EquippedWeapon
 {
     TESForm* Item_pObject;
@@ -11051,11 +10924,6 @@ extern "C" bool TESObjectCELL_PlayerFollowersCantWarpHere(void* self);
 extern "C" void* TESObjectREFR_GetWorldSpace(void* self);
 extern "C" bool TESWorldSpace_PlayerFollowersCantWarpHere(void* self);
 
-class TESObjectCELL;
-struct Actor {
-    uint8_t unk00[0xb8];
-    TESObjectCELL* pParentCell;
-};
 
 extern "C" bool Actor_IsInPlayerFollowerWarpRestrictedArea(Actor* self)
 {
@@ -11210,7 +11078,6 @@ public:
     Handle kHandle;
 };
 
-class BGSScene;
 struct DISMEMBER_DATA;
 
 bool HasOptionalByteAt8Offset4B3(const unsigned char* const* appProcess);   // whether the process blocks the kill
@@ -11372,7 +11239,6 @@ void Actor::Kill(Actor* apAttacker, float afDamage, bool abSendEvent, bool abRag
 
 // @f4 0x140d78770
 namespace ns_Actor_GetKillQueued {
-class AIProcess;
 struct Actor
 {
     uint8_t unknown000[0x300];
@@ -11393,7 +11259,6 @@ bool Actor::GetKillQueued()
 
 // @f4 0x140d787a0
 namespace ns_Actor_SetKillQueued {
-struct Part;
 
 // An object holding an optional part at +0x300.  src: reasoned name
 struct Actor {
@@ -11435,7 +11300,6 @@ bool Actor_GetRagdollInstant(void* self)
 
 // @f4 0x140d787f0
 namespace ns_Actor_SetRagdollInstant {
-struct Part;
 
 // An object holding an optional part at +0x300.  src: reasoned name
 struct Actor {
@@ -11886,12 +11750,6 @@ public:
     unsigned char ucProcessLevel;
     void ClearFurniture(Actor &, SIT_SLEEP_STATE);
 };
-class ExtraDataList {
-public:
-    bool IsUsingAnimPreloadData() const;
-    void SetCachedScale(float af3DScale, float afRefScale);
-};
-class BGSKeyword : public TESForm {};
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
@@ -12049,11 +11907,6 @@ class BSFurnitureMarker {
 class TESFurniture {
   public:
     const BSFurnitureMarker *GetMarker(unsigned) throw();
-};
-class TESObjectCELL : public TESForm {
-  public:
-    char cellData[0x24];
-    unsigned char cCellState;
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
   public:
@@ -12688,11 +12541,6 @@ extern "C" void TESObjectREFR_Events_SendOnPlayerFallLongDistance(float value);
 extern "C" float real_3e800000;
 extern "C" void* TESObjectREFR_pPlayerRefr;
 
-class AIProcess;
-struct Actor {
-    uint8_t unk00[0x300];
-    AIProcess* pCurrentProcess;
-};
 
 extern "C" void Actor_TakeRagdollFallDamage(Actor* self)
 {
@@ -13312,12 +13160,6 @@ struct VTable {
     Actor* (*unk460)(Actor* object);
 };
 
-struct NiPoint3 {
-    NiPoint3(float aX, float aY, float aZ) : x(aX), y(aY), z(aZ) {}
-    float x;
-    float y;
-    float z;
-};
 
 struct LOADED_REF_DATA {
     uint8_t unk00[0x20];
@@ -13750,7 +13592,6 @@ extern "C" bool IAnimationGraphManagerHolder_HasAnimationGraphManager(void* self
 extern "C" void AIProcess_GetLastGraphMotionVariables(void* self, void* a, void* b);
 extern "C" void* pSaveLoadGame;
 
-class AIProcess;
 struct Actor {
     uint8_t unk00[0x48];
     uint8_t unk48[0xc2];
@@ -14614,7 +14455,6 @@ uint32_t Actor::Actor_GetCrimeGoldValue(Item* item)
 // @f4 0x140d7ed10
 namespace ns_Actor_GetCrimeTrackingFaction {
 class ExtraDataList;
-class TESFaction;
 
 // src: RTTI (class name)
 class BSExtraData
@@ -14680,7 +14520,6 @@ struct TESFaction {
     uint32_t flags58raw;
 };
 
-struct ExtraDataList;
 
 struct Actor {
     virtual void vfunc_0000();
@@ -14975,7 +14814,6 @@ void Actor::SetCrimeTrackingFaction(TESFaction* apFaction)
 
 // @f4 0x140d7ee00
 namespace ns_Actor_CalculateSellsBuysObject {
-class BGSListForm;
 class BGSComponent;
 class Actor;
 
@@ -15190,7 +15028,6 @@ void Actor_FindClosestPerch(void*, void* object)
 namespace ns_Actor_GetAnimationMoveDelta {
 class Actor;
 class PlayerCharacter;
-class BGSBodyPartData;
 struct BGSBodyPart {
   BSFixedString partNode;
 };
@@ -15708,8 +15545,6 @@ namespace ns_Actor_GetCurrentEditorPackage {
 extern "C" bool TESPackage_IsInterruptPackage(void* self);
 extern "C" void* ExtraDataList_GetPackageExtra(void* self);
 
-class ExtraDataList;
-class AIProcess;
 struct Actor {
     uint8_t unk00[0x100];
     ExtraDataList* spExtraList;
@@ -16113,10 +15948,6 @@ struct Message {
     uint32_t flags;  // +0x20
 };
 
-struct AIProcess {
-    uint8_t unk00[0xdf];
-    uint8_t ucProcessLevel;   // +0xdf
-};
 
 Message* TESPackage_CreatePackage(uint32_t type);
 void TESPackage_CalculateProcedureType(Message* message, int arg);
@@ -16932,10 +16763,6 @@ void Actor::Actor_WarpActorAndFollowers_NiPoint3(void* a, float f2, float f3, TE
 namespace ns_Actor_WarpActorAndFollowers_TESObjectREFR {
 struct TESObjectREFR;
 
-struct NiPoint3A
-{
-	char data[0x8];
-};
 
 struct TESObjectREFR
 {
@@ -16961,7 +16788,6 @@ void Actor_WarpActorAndFollowers_TESObjectREFR(unsigned __int64 auiArg0, TESObje
 
 // @f4 0x140d85e50
 namespace ns_Actor_ComputeOffsetForFollowers_BSScrapArray {
-class ScrapHeap;
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -16974,11 +16800,6 @@ public:
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
-class ActorMover
-{
-public:
-    bool DidPathingFail() const;
-};
 
 class ActorState
 {
@@ -17105,10 +16926,6 @@ namespace ns_Actor_GetFlightRadius {
 extern "C" float TESObjectREFR_GetScale(void* self);
 
 class TESRace;
-struct Actor {
-    uint8_t unk00[0x418];
-    TESRace* pRace;
-};
 
 extern "C" float Actor_GetFlightRadius(Actor* self)
 {
@@ -18069,12 +17886,6 @@ namespace ns_Actor_GetHasBeenEaten {
 // When virtual slot 192 allows it, returns the flag (+0x1c) of the actor's extra data of type 0x5c (ExtraDataList at
 // +0x100, looked up under its lock by BaseExtraList_GetExtraData); false otherwise or without it. Real names unknown.
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;   // 00
-    uint32_t uiLock;      // 04
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();   // BSReadWriteLock::LockForWrite
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();   // BSReadWriteLock::UnlockWrite
@@ -18340,7 +18151,6 @@ namespace ns_Actor_InitiateVampireFeedPackage {
 typedef uint64_t vfunc_t(...);
 
 class AIProcess;
-class Actor;
 enum PACK_LOC_TYPE {};
 enum PACK_TARG_TYPE {};
 enum PTYPE {};
@@ -18358,10 +18168,6 @@ public:
     bool IsPackageDoneOnce() const;
     void ClearActionHeadTrackTarget(Actor *, bool);
     void SetRunOncePackage(TESPackage *, Actor *);
-};
-class Actor {
-public:
-    void InitiateDoNothingPackage();
 };
 class PackageLocation {
 public:
@@ -18473,7 +18279,6 @@ void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *apTarget,uint8_t *a
 
 // @f4 0x140d88810
 namespace ns_Actor_GetBiped {
-struct Actor { char m_pad[1]; };
 Actor* Actor_GetBiped(const Actor* self) { return (Actor*)((char*)self + 0x428); }
 }   // namespace ns_Actor_GetBiped
 
@@ -18646,8 +18451,6 @@ void* Actor::Actor_GetClass()
 namespace ns_Actor_CanTalk {
 extern "C" void* ExtraDataList_GetTalkToPlayer(const void* extraDataList);
 
-class ExtraDataList;
-class TESRace;
 struct Actor {
     uint8_t unk000[0x100];
     ExtraDataList* extraDataList;
@@ -18757,11 +18560,6 @@ extern "C" uint32_t* Actor_GetActorHandle(TESObjectREFR_GetHandle_Struct* self, 
 namespace ns_Actor_GetEyeLevel {
 // src: PC_PDB_2019 0x140d896e0 (Actor::GetEyeLevel, Game/AI/Actor.cpp)
 
-class PlayerCamera
-{
-public:
-    float Get3rdPersonCameraEyeHeight();
-};
 
 struct CachedValues
 {
@@ -19220,10 +19018,6 @@ public:
     }
 };
 
-class PlayerCamera {
-public:
-    float Get3rdPersonCameraEyeHeight();   // 0x14124a040
-};
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;   // PlayerCamera::pinstanceS
 
 // src: CommonLibF4 (AIProcess cached values, eye level at 0x14, flags at 0x2c)
@@ -19327,24 +19121,12 @@ void Actor::GetEyeVector(NiPoint3& aOrigin, NiPoint3& aDirection, bool) const
 
 // @f4 0x140d89ba0
 namespace ns_Actor_IsMobile {
-class ActorMover;
-class BGSKeyword;
-class BGSLocation;
-class CombatController;
 class MagicItem;
 class MovementControllerNPC;
 class SpellItem;
-class TESFaction;
-class TESForm;
-class TESPackage;
 
 class bhkNonSupportContactEvent;
 class BSTransformDeltaEvent;
-class bhkCharacterMoveFinishEvent;
-class bhkCharacterStateChangeEvent;
-struct BSMovementDataChangedEvent;
-struct BSSubGraphActivationUpdate;
-struct MovementMessageUpdateRequestImmediate;
 struct ActorCPMEvent;
 namespace PerkValueEvents {
 struct PerkValueChangedEvent;
@@ -19584,14 +19366,6 @@ private:
     uint64_t unidentified108;
 };
 
-// src: PC_PDB_2019 (Actor base class).
-class MagicTarget {
-protected:
-    virtual ~MagicTarget();
-
-    uint64_t unidentified008;
-    uint64_t unidentified010;
-};
 
 // src: reasoned names for the movement states.
 enum ActorLifeState {
@@ -19658,9 +19432,6 @@ protected:
 };
 
 
-class ActorMagicCaster;
-class CastPowerItem;
-class BGSDialogueBranch;
 
 
 // src: PC_PDB_2019 (Actor layout); the race flags are named for their use here.
@@ -20819,7 +20590,6 @@ unsigned char Actor_ShouldBeRagdolled(__int64 actor)
 }   // namespace ns_Actor_ShouldBeRagdolled
 
 // @f4 0x140d8a1f0
-namespace ns_Actor_Reset3D {
 // Reports the flags of the sub-object at +0x300.  src: traced callee
 extern "C" uint32_t AIProcess_GetAll3DUpdateFlags(void* object);
 // Routes the request through the global manager.  src: traced callee
@@ -20832,12 +20602,6 @@ extern "C" void Actor_DoReset3D(void* self, uint8_t arg2, uint32_t arg3, uint32_
 extern "C" void* TaskQueueInterface_pInstance;
 
 // The object; only the sub-object pointer at +0x300 is read.  src: reasoned name
-class AIProcess;
-struct Actor {
-    uint8_t m_pad000[0x300];
-    AIProcess* pCurrentProcess;  // +0x300
-    void Reset3D(bool abReloadAll, uint32_t auiAdditionalFlags, bool abQueueReset, uint32_t auiExcludeFlags);
-};
 
 // src: reasoned name — picks the routing path and forwards the request.
 void Actor::Reset3D(bool abReloadAll, uint32_t auiAdditionalFlags, bool abQueueReset, uint32_t auiExcludeFlags)
@@ -20862,7 +20626,6 @@ done:
     else
         Actor_DoReset3D(this, abReloadAll, auiAdditionalFlags, auiExcludeFlags);
 }
-}   // namespace ns_Actor_Reset3D
 
 // @f4 0x140d8a370
 extern "C" void AIProcess_SetCurrentActionComplete(void* self);
@@ -21202,7 +20965,6 @@ extern "C" float fAIMinRangeOverrideMod_uValue_str;
 extern "C" float TESObjectREFR_GetDistanceFromReference(void* self, void* obj, int a3, int a4);
 extern "C" void ExtraDataList_AddOverrideRangeExtra(void* self, float a2, float a3);
 
-class ExtraDataList;
 struct Actor {
     void* vtable;
     uint8_t unk08[0xf8];
@@ -21376,7 +21138,6 @@ class ModelLoader;
 enum PROCESS_TYPE {};
 class PlayerCharacter;
 class TES;
-class TESObjectCELL;
 class TESObjectREFR;
 class Actor {
 public:
@@ -21394,10 +21155,6 @@ public:
 class TES {
 public:
     bool IsCellLoaded(TESObjectCELL *, bool);
-};
-class TESObjectCELL {
-public:
-    bool GetLowestProcessMiddleLow();
 };
 class TESObjectREFR {
 public:
@@ -21459,12 +21216,6 @@ namespace ns_Actor_GetMissedPacks {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class TESPackage;
-class Calendar;
-class PackageList {};
-struct BaseExtraList {
-  void *head, *tail, *presence;
-};
 struct ExtraDataList {
   void *handle;
   BaseExtraList list;
@@ -21473,21 +21224,8 @@ struct ExtraDataList {
 };
 class TESObjectREFR;
 class Actor;
-class AIProcess {
-public:
-  void *pMiddleLow, *pMiddleHigh, *pHigh;
-  struct ActorPackage {
-    BSSpinLock PackageLock;
-    TESPackage *pPackage;
-  } CurrentPackage;
-};
 struct PackageDating {
   int iHour, iDay, iMonth, iYear;
-};
-class TESAIForm : public BaseFormComponent {
-public:
-  char AIData[0x10];
-  PackageList AIPackList;
 };
 struct TESActorBase {
   char formComponents[0xf8];
@@ -21753,7 +21491,6 @@ bool Actor::Get3DUpdateFlag() const
 
 // @f4 0x140d8e250
 namespace ns_Actor_Set3DUpdateFlag {
-struct Part;
 
 // An object holding an optional part at +0x300.  src: reasoned name
 struct Actor {
@@ -21773,7 +21510,6 @@ void Actor_Set3DUpdateFlag(Actor* owner)
 
 // @f4 0x140d8e270
 namespace ns_Actor_ClearAll3DUpdateFlags {
-struct Part;
 
 // An object holding an optional part at +0x300.  src: reasoned name
 struct Actor {
@@ -21793,15 +21529,10 @@ void Actor_ClearAll3DUpdateFlags(Actor* owner)
 
 // @f4 0x140d8e540
 namespace ns_Actor_GetDesirability {
-class TBO_InstanceData;
-class TESForm;
 extern "C" void* TESObjectREFR_GetInventoryItem(void* self, void* arg);
 extern "C" void ActorUtils_ArmorRatingVisitorBase_ctor(void* out, void* self, uint8_t flag);
 extern "C" void ActorUtils_ArmorRatingVisitorBase_operator_call(void* self, void* arg, int32_t flag);
 
-struct Actor {
-    uint8_t unk00[0x170];
-};
 
 extern "C" float Actor_GetDesirability(Actor* self, void* arg2, void* apArmor)
 {
@@ -22073,17 +21804,6 @@ namespace ns_Actor_SetCurrentAmmoCount {
 
 class TESAmmo;
 
-// An actor's AI state.  src: modding community (Buffout 4 PDB)
-class AIProcess {
-public:
-    // AIProcess::SetCurrentAmmoCount  // src: modding community (Buffout 4 PDB)
-    void SetCurrentAmmoCount(BGSEquipIndex equipIndex, uint32_t count);
-    // AIProcess::GetCurrentAmmoCount  // src: modding community (Buffout 4 PDB)
-    uint32_t GetCurrentAmmoCount(BGSEquipIndex equipIndex);
-    // AIProcess::GetAimModel  // src: modding community (Buffout 4 PDB)
-    BGSAimModel* AIProcess_GetAimModel(BGSEquipIndex equipIndex);
-    TESAmmo* GetCurrentAmmo(BGSEquipIndex equipIndex) const;
-};
 
 // src: modding community (Buffout 4 PDB)
 class Actor {
@@ -23278,7 +22998,6 @@ public:
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
 class TESFaction;
-class CombatManager;
 extern Actor *pPlayer_2;
 extern CombatManager *BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern class TESFaction *Actor_GetCrimeTrackingFaction(Actor const *self) throw();
@@ -23375,11 +23094,6 @@ bool Actor::GetShouldHelp(Actor *apActor) throw() {
 
 // @f4 0x140d91080
 namespace ns_Actor_GetHostileToActor {
-class TESAIForm {
-public:
-    bool HasAnAggroRadius() const;
-    unsigned GetAggroRadius(unsigned aggression) const;
-};
 
 class TESNPC {
 public:
@@ -23674,16 +23388,13 @@ bool Actor::InitiateTresPassPackage(TrespassPackage* apPack) // src: PC_PDB_2019
 // @f4 0x140d928f0
 namespace ns_Actor_VoiceSoundFunctionEx {
 class Actor;
-class BGSScene;
 class BGSSoundOutput;
-class BGSSoundDescriptorForm;
 class DialogueItem;
 class ExtraDataList;
 class TESTopic;
 class TESTopicInfo;
 class PlayerCamera;
 class SubtitleManager;
-class BSFixedStringCS : public BSFixedString {};
 template<unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle { public: unsigned value; };
 template<class T, class B> class BSPointerHandle : public B {
 public:
@@ -23872,7 +23583,6 @@ inline TESObjectREFR* ResolveTarget(const ObjectRefHandle& handle) {
 
 enum DEFAULT_OBJECT { kDefaultListenIdle = 0x54 };
 
-class BGSIdleCollection;
 
 class AIProcess {
 public:
@@ -23883,11 +23593,6 @@ public:
     bool SetupSpecialIdle(Actor& actor, DEFAULT_OBJECT idleType, TESIdleForm* idle, bool force, TESObjectREFR* target);
 };
 
-class TESPackage {
-public:
-    char packageData[0x48];
-    BGSIdleCollection* pIdleCollection;
-};
 
 extern "C" TESPackage* AIProcess_GetPackageThatIsRunning_2(const AIProcess* process);
 
@@ -23932,7 +23637,6 @@ struct BGSScene {
     uint32_t m_uFlags;
 };
 
-class AIProcess;
 struct Actor {
     virtual void unk00();
     virtual void GetFormComponentType();
@@ -24183,13 +23887,6 @@ public:
     return out.ptr != 0;
   }
 };
-class TESPackage : public TESForm {
-public:
-  struct {
-    unsigned iFlags;
-    char cPackType;
-  } PackData;
-};
 class DialoguePackage : public TESPackage {
 public:
   ActorHandle
@@ -24322,12 +24019,8 @@ char* Actor_SetUpTalkingActivatorActor(char* self, char* apTarget)
 namespace ns_Actor_InitiateFlee {
 class AIProcess;
 class Actor;
-class BGSScene;
-class ExtraDataList;
 class PackageLocation;
 class PackageTarget;
-class TESFaction;
-class TESObjectCELL;
 class TESObjectREFR;
 class TESPackage;
 
@@ -25206,7 +24899,6 @@ namespace ns_Actor_InitiateFindWeaponorArrow {
 
 extern "C" __declspec(thread) unsigned int etMemContextS;
 
-struct TESPackage;
 struct PackageLocation;
 
 enum PTYPE : int;
@@ -25283,11 +24975,8 @@ void Actor::InitiateFindWeaponorArrow(bool baArrow, int aiNumber) throw()
 
 // @f4 0x140d96c70
 namespace ns_Actor_PutCreatedPackage {
-class TESObjectREFR;
-class BGSKeyword;
 class AIProcess;
 class Actor;
-class ActorMover;
 
 struct SitSleepMethods {
   void *before[36];
@@ -25324,15 +25013,7 @@ public:
   unsigned int flags;
 };
 
-class TESObjectREFR {
-public:
-  TESObjectREFR *GetLinkedRef(BGSKeyword *apKeyword);
-};
 
-class ActorMover {
-public:
-  void ClearLookAtTarget();
-};
 
 class AIProcess {
 public:
@@ -25423,7 +25104,6 @@ void Actor::PutCreatedPackage(TESPackage *apPack, bool abTempPack, bool abIsaCre
 namespace ns_Actor_CalculateOffersServices {
 extern "C" void Actor_CalculateCurrentVendorFaction(void* self);
 
-class BGSListForm;
 struct TESFaction {
     uint8_t unk00[0xB1];
     uint8_t VendorData_VendorValues_bNotBuySell;
@@ -25509,15 +25189,9 @@ void Actor_FadeOut(char* self)
 
 // @f4 0x140d97020
 namespace ns_Actor_GetFadePercent {
-class AIProcess;
 
 float AIProcess_GetFadeAlpha(AIProcess* child);
 
-class AIProcess {
-public:
-    uint8_t pad0[0xdf];
-    uint8_t ucProcessLevel;
-};
 
 class Holder {
 public:
@@ -25583,22 +25257,6 @@ extern "C" float Actor_GetArmorBaseFactorSum(Actor* self)
 }   // namespace ns_Actor_GetArmorBaseFactorSum
 
 // @f4 0x140d97220
-namespace ns_Actor_IsFleeing {
-class AIProcess;
-class Actor;
-class CombatController;
-class AIProcess {
-public:
-    bool GetFleeing() const;
-};
-class Actor {
-public:
-    bool IsFleeing();
-};
-class CombatController {
-public:
-    bool IsFleeing() const;
-};
 
 int64_t AIProcess_GetPackageThatIsRunning_2(int64_t);
 
@@ -25623,7 +25281,6 @@ bool Actor::IsFleeing()
     }
     return false;
 }
-}   // namespace ns_Actor_IsFleeing
 
 // @f4 0x140d97480
 namespace ns_Actor_IsFollowing {
@@ -25846,9 +25503,6 @@ namespace ns_Actor_GetFireNode {
 // src: PC_PDB_2019 0x140d979b0
 // Actor::GetFireNode(BGSEquipIndex) const
 
-class NiNode : public NiAVObject {};
-class TBO_InstanceData {};
-class BipedAnim {};
 struct BSTSmartPointerIntrusiveRefCount {};
 
 class BGSEquipIndex {
@@ -25885,7 +25539,6 @@ public:
 
 typedef BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> BipedRef;
 
-class TESForm;
 class BGSObjectInstance {
 public:
     TESForm* pObject;                                             // +0x00
@@ -25915,7 +25568,6 @@ public:
     }
 };
 
-class BGSEquipSlot;
 class EquippedWeapon {
 public:
     BGSObjectInstance instance;        // +0x00
@@ -26611,7 +26263,6 @@ struct TargetObject {
     float value;
 };
 
-class AIProcess;
 struct Actor {
     uint8_t unk00[0xc0];
     float data_Angle_x;
@@ -26783,7 +26434,6 @@ void Actor_ApplyCriticalStage(char* self)
 namespace ns_Actor_RemoveFleeTarget {
 struct ActorProcess;
 struct Actor;
-struct TESObjectREFR;
 struct ObjectHandle;
 
 struct FleePackage
@@ -26794,11 +26444,6 @@ struct FleePackage
     uint32_t AvoidRefsA_iSize;
 };
 
-struct TESObjectREFR
-{
-    uint8_t referenceState[0x28];
-    uint32_t m_uiRefCount;
-};
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 FleePackage* AIProcess_GetPackageThatIsRunning_2(ActorProcess* process);
@@ -26825,7 +26470,6 @@ struct ActorDispatch
     void (*endInteraction)(Actor*);
 };
 
-class CombatController;
 struct Actor
 {
     ActorDispatch* methods;
@@ -27102,7 +26746,6 @@ void Actor::Actor_IsRunningRunOnce()
 namespace ns_Actor_GetShowHealthBar {
 // Actor::GetShowHealthBar (0x140d9c290): whether to show the floating health bar over a damaged actor in view.
 
-class NiCamera;
 
 bool NodeInFrustum(NiAVObject* apObject, NiCamera* apCamera);
 
@@ -27665,7 +27308,6 @@ namespace ns_Actor_GetClosestBone {
 
 extern const float fBS2HkScaleSC_Actor;  // bhkConvert fBS2HkScaleSC (.data, dynamic init)
 
-class NiNode;
 
 class NiAVObject
 {
@@ -27872,12 +27514,7 @@ namespace ns_Actor_IsSkinnedToDismemberedLimb {
 // addr: 0x140d9cd20
 // src: reasoned; PC_PDB_2019 0x140d9cd20 (Actor::IsSkinnedToDismemberedLimb, param acSegmentIndex)
 
-class BSExtraData;
-class ExtraDataList;
-class BGSBodyPart;
 
-class BGSBodyPartData;
-class TESRace;
 
 // BGSBodyPartData::GetBodyPart
 BGSBodyPart* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(const BGSBodyPartData* apData, unsigned int aeLimb);
@@ -27993,8 +27630,6 @@ class BGSExplosion;
 class TESObjectCELL;
 class TESObjectREFR;
 class MagicItem;
-class EffectItem;
-class MagicCaster;
 class Actor;
 class TESRace;
 class BGSBodyPartData {
@@ -28669,7 +28304,6 @@ struct LOADED_REF_DATA {
     uint8_t flags;
 };
 
-class AIProcess;
 class Actor {
 public:
     bool Actor_RemoveDismemberedLimb(uint32_t id, bool notify);
@@ -28966,7 +28600,6 @@ void Actor_UseSkill()
 
 // @f4 0x140da2170
 namespace ns_Actor_AddDynamicIdleCRC {
-struct Part;
 
 // An object holding an optional part at +0x300.  src: reasoned name
 struct Actor {
@@ -28986,7 +28619,6 @@ void Actor_AddDynamicIdleCRC(Actor* owner)
 
 // @f4 0x140da2190
 namespace ns_Actor_GetPreviousDynamicIdleCRCS {
-struct Part;
 
 // An object holding an optional part at +0x300.  src: reasoned name
 struct Actor {
@@ -29120,14 +28752,7 @@ extern "C" void Actor_ClearProcessItems(Actor_ClearProcessItems_Class* instance)
 
 // @f4 0x140da21d0
 namespace ns_Actor_GetFaceNodeSkinned {
-class BSFaceGenNiNode;
 
-// src: PC_PDB_2019 (AIProcess)
-class AIProcess
-{
-public:
-    BSFaceGenNiNode* GetFaceSkinnedNode() throw();
-};
 
 // src: PC_PDB_2019 (TESRace: its data flags at 0x1a0; bit 1 = FaceGen head)
 class TESRace
@@ -29187,11 +28812,8 @@ BSFaceGenNiNode* Actor::GetFaceNodeSkinned()
 
 // @f4 0x140da2270
 namespace ns_Actor_StoreHeadNodes {
-class NiRTTI;
 class NiObject { public: static NiObject* DynamicCast(const NiRTTI* apRTTI, const NiObject* apObject) throw(); };
 class NiAVObject : public NiObject {};
-class NiNode : public NiAVObject {};
-class BSFaceGenNiNode : public NiNode {};
 extern NiRTTI BSFaceGenNiNode_ms_RTTI;
 extern BSFixedString FixedStrings_strRaceHeadSkinned;
 class BSUtilities { public: static NiAVObject* GetObjectByName(NiAVObject* apRoot, const BSFixedString& arName, bool abStoreInCache, bool abCheckExact) throw(); };
@@ -29468,9 +29090,6 @@ enum FIGHT_REACTION {
   FIGHT_REACTION_ALLY,
   FIGHT_REACTION_FRIEND
 };
-class BSFixedStringCS {
-  BSStringPool::Entry *pData;
-};
 class TESFullName : public BaseFormComponent {
   BGSLocalizedString strFullName;
 };
@@ -29483,15 +29102,9 @@ public:
   bool GetPCAnEnemy() throw();
 };
 typedef BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionRanks;
-class ExtraFactionChanges;
 class ExtraDataList {
 public:
   ExtraFactionChanges *GetFactionChangesExtra() const throw();
-};
-class ExtraFactionChanges : public BSExtraData {
-public:
-  bool bRemoveCrimeFaction;
-  FactionRanks FactionChangesA;
 };
 class TESBoundObject : public TESForm {
   char boundObjectComponents[0x68 - sizeof(TESForm)];
@@ -29566,7 +29179,6 @@ struct OBJ_REFR {
   TESBoundObject *pObjectReference;
 };
 class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm {
 protected:
@@ -29694,11 +29306,6 @@ extern "C" void* AIProcess_GetActorKnowledge(void* self);
 extern "C" void AIProcess_ForceDetectionUpdate(void* self);
 extern "C" float real_ff7fffff;
 
-class AIProcess;
-struct Actor {
-    uint8_t unk00[0x300];
-    AIProcess* pCurrentProcess;
-};
 
 extern "C" void Actor_ClearCachedFactionFightReaction(Actor* self)
 {
@@ -30153,7 +29760,6 @@ int Actor::GetActorConfidence()
 
 // @f4 0x140da39b0
 namespace ns_Actor_RemoveEnemyFlagFromAllFactions {
-class ExtraDataList;
 struct Actor {
     uint8_t unk00[0x100];
     ExtraDataList* spExtraList;
@@ -30162,11 +29768,6 @@ struct Actor {
     void RemoveEnemyFlagFromAllFactions();
 };
 
-class TESFaction;
-struct Crime {
-    uint8_t unk00[0x60];
-    TESFaction* pCrimeFaction;
-};
 
 struct Node {
     Crime* data;
@@ -30247,7 +29848,6 @@ namespace ns_Actor_AddBackCrime {
 struct Crime;
 struct Actor;
 
-class TESFaction;
 struct Crime
 {
     uint8_t unknown000[0xc];
@@ -30445,11 +30045,9 @@ struct Actor;
 struct TESBoundObject;
 struct ObjectEquipParams;
 struct BGSAction;
-struct BGSEquipSlot;
 struct TBO_InstanceData;
 struct BGSObjectInstance;
 
-class AIProcess;
 struct Actor
 {
     uint8_t pad0[0x134];
@@ -30472,11 +30070,6 @@ struct BGSAction
     uint8_t formType;
 };
 
-struct BGSEquipSlot
-{
-    uint8_t pad0[0x38];
-    uint32_t uiFlags;
-};
 
 struct ObjectEquipParams
 {
@@ -30490,7 +30083,6 @@ struct TBO_InstanceData
     volatile long refCount;
 };
 
-class TESForm;
 struct BGSObjectInstance
 {
     TESForm* pad0;
@@ -30548,17 +30140,6 @@ namespace ns_Actor_QueueUnequipObject {
 class Actor;
 class TESBoundObject;
 
-class BGSEquipSlot;
-struct ObjectEquipParams
-{
-    uint32_t uiStackID;
-    uint32_t uiNumber;
-    BGSEquipSlot* pEquipSlot;
-    BGSEquipSlot* pSlotBeingReplaced;
-    bool bQueueEquip;
-    uint8_t pad19[7];
-    uint64_t field20;
-};
 
 
 class Actor
@@ -30784,45 +30365,13 @@ namespace ns_Actor_RemoveFaction {
 // src: PC_PDB_2019 0x140da4780
 
 class TESFile;
-class TESFaction;
 class TESLevItem;
 class TESGlobal;
 class BGSVoiceType;
 class TESBoundObject;
 class ExtraDataList;
-class ExtraFactionChanges;
 
-// The actor-base flags of a TESNPC, as the form component stores them.
-struct ACTOR_BASE_DATA
-{
-    int iActorBaseFlags;                 // 0x00
-    short sXPValueOffset;                // 0x04
-    unsigned short sLevel;               // 0x06
-    unsigned short usCalcLevelMin;       // 0x08
-    unsigned short usCalcLevelMax;       // 0x0a
-    unsigned short usBaseDisposition;    // 0x0c
-    unsigned short sTemplateUseFlags;    // 0x0e
-    short sBleedoutOverride;             // 0x10
-};
 
-// The faction/level component of an actor base (TESActorBaseData).
-class TESActorBaseData
-{
-public:
-    uint8_t pad00[8];                    // 0x00  BaseFormComponent
-    ACTOR_BASE_DATA actorData;           // 0x08
-    int iChangeFlags;                    // 0x1c
-    TESLevItem* pDeathItem;              // 0x20
-    BGSVoiceType* pVoiceType;            // 0x28
-    TESForm* pBaseTemplateForm;          // 0x30
-    TESForm** ppTemplateFormA;           // 0x38
-    TESGlobal* pLegendChance;            // 0x40
-    TESForm* pLegendTemplate;            // 0x48
-    uint8_t FactionsA[0x18];             // 0x50
-
-    bool GetUsesLeveledTemplate(unsigned int aCheckFlags) const;
-    void SetFactionRank(TESFaction* apFaction, char acRank);
-};
 
 // The actor base of a placed actor (TESNPC), trimmed to what this function reads.
 class TESNPC
@@ -30843,14 +30392,6 @@ public:
     void AddCrimeFaction(TESFaction* apFaction);
 };
 
-class ExtraFactionChanges
-{
-public:
-    uint8_t pad00[0x38];                 // 0x00  BSExtraData and the faction array
-    TESFaction* pCrimeFaction;           // 0x38
-
-    void ExpelFromFaction(TESFaction* apFaction);
-};
 
 // An Actor's interface as the image lays out its vtable.
 class Actor
@@ -30922,10 +30463,7 @@ void Actor::RemoveFaction(TESFaction* apFaction)
 // @f4 0x140da4880
 namespace ns_Actor_IsRagdollAtRest {
 class Actor;
-class TESRace;
 class bhkNPCollisionObject;
-class BGSBodyPart;
-class BGSBodyPartData;
 
 namespace BGSBodyPartDefs
 {
@@ -30936,23 +30474,8 @@ namespace BGSBodyPartDefs
     };
 }
 
-class BGSBodyPart
-{
-public:
-    BSFixedString NodeName;   // 0x0
-};
 
-class BGSBodyPartData
-{
-public:
-    BGSBodyPart* GetBodyPart(BGSBodyPartDefs::LIMB_ENUM aeLimb) const;
-};
 
-class TESRace
-{
-public:
-    BGSBodyPartData* GetBodyPartData() const;
-};
 
 class BSUtilities
 {
@@ -31153,7 +30676,6 @@ struct TESRace {
     unsigned int iFlags;       // src: PDB 1.10.155
 };
 
-class AIProcess;
 struct Actor {
     void* vtable;
     char pad0[0x2f8];
@@ -31364,7 +30886,6 @@ void Actor::ProcessDamageImpacts()
 
 // @f4 0x140da6200
 namespace ns_Actor_AddPerk {
-class BGSPerk;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -31378,11 +30899,6 @@ struct LockGuard {
     BSReadWriteLock* lock;
 };
 
-struct Perks {
-    void* pPerkRankA;
-    void* pPermanentPerksA;
-    void* pTemporaryPerksA;
-};
 
 struct Event {
     uint16_t kind;

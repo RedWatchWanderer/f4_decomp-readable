@@ -91,11 +91,6 @@ bool BSNavmesh::ComputeLogicalBounds(NiPoint3& arRetMin, NiPoint3& arRetMax) {
 namespace ns_BSNavmesh_GetBounds {
 extern float real_7f7fffff;
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 struct BSNavmesh {
     uint8_t unk00[0xd0];
@@ -1209,7 +1204,6 @@ struct FindTriangleForLocationFilter {
 };
 
 class BSPathing;
-class BSNavmeshMath;
 
 class BSNavmesh {
 public:

@@ -60,6 +60,8 @@
 #include "types/CombatObjectSharedSaveLoadManager.h"
 #include "shared/CombatBehaviorStack.h"
 #include "types/CombatPathManager.h"
+#include "types/CombatObjectBase.h"
+#include "types/CombatBehaviorContextFlankingMovement.h"
 
 // @f4 0x141117180
 namespace ns_CombatBehaviorContextFlankingMovement_CheckShouldStalk {
@@ -758,11 +760,6 @@ class CombatTargetLocation : public RefCounted
 {
 };
 
-class CombatObjectBase
-{
-public:
-	static uint32_t GenerateClassType(const char* apName);
-};
 
 extern uint32_t CombatApproachTargetPathController_GetClassType_uiclassType;
 extern uint32_t CombatApproachTargetPathController_GetClassType_local_static_guard;
@@ -1110,11 +1107,6 @@ public:
     NiPointer<CombatTargetLocation> spTargetLocation;
 };
 
-class CombatBehavior
-{
-protected:
-    bool CheckTargetChanged();
-};
 
 template <class Context>
 class CombatBehaviorContextAction : public CombatBehavior
@@ -1413,10 +1405,6 @@ public:
   void AddPathController(CombatPathController *apPathController);
 };
 extern CombatApproachTargetPathController *CombatPath_GetPathController_CombatApproachTargetPathController(const CombatPath *);
-class CombatBehaviorContextFlankingMovement {
-public:
-  bool CheckShouldStop(float);
-};
 extern CombatBehaviorContextFlankingMovement *CombatBehaviorContextChild_GetContext_CombatBehaviorContextFlankingMovement(void *);
 extern CombatPath *CombatPathUtilities_CreatePath(Actor *, Actor *, float,
                                  CombatFlagsT<__int64>);

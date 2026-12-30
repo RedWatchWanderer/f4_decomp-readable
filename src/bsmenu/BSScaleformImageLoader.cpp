@@ -1609,7 +1609,6 @@ void* BSTScatterTableEntry_QKey_BSScaleformImageLoader(void* object)
 }
 
 // @f4 0x1422e6d00
-namespace ns_BSScaleformExternalTexture_QRenderTarget {
 struct BSScaleformExternalTexture
 {
     uint8_t unk00[0x8];
@@ -1622,7 +1621,6 @@ uint32_t BSScaleformExternalTexture::QRenderTarget() const
 {
     return uiRenderTarget;
 }
-}   // namespace ns_BSScaleformExternalTexture_QRenderTarget
 
 // @f4 0x1422e6d10
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSScaleformImageLoader {

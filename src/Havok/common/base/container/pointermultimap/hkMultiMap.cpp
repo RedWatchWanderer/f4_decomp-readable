@@ -105,7 +105,6 @@ public:
 };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
 struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };
-struct hkMultiMapIntegralOperations {};
 template <typename K, typename V, typename OPS, typename Allocator>
 class hkMultiMap {
 public:

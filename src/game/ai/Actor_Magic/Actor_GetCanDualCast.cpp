@@ -28,6 +28,7 @@
 #include "types/BGSLocation.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BSMovementDataChangedEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
 
 class Actor;
 class ActorMagicCaster;
@@ -43,7 +44,6 @@ class TESFaction;
 class TESPackage;
 class TESWaterForm;
 struct ActorCPMEvent;
-struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
 class bhkCharacterMoveFinishEvent;
 class bhkCharacterStateChangeEvent;

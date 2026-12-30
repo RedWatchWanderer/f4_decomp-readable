@@ -2,6 +2,7 @@
 #include "havok_base.h"
 #include "hkAabb16.h"
 #include "types/hkBlockStreamAllocator.h"
+#include "types/hknpBroadPhaseConfig.h"
 struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {
     hknpBodyId() {}
     explicit hknpBodyId(int id) : hkHandle<unsigned, 0x7fffffff, hknpBodyIdBaseDiscriminant>(id) {}
@@ -16,7 +17,6 @@ struct hknpMotionId : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdDiscrimi
 class hknpMaterialLibrary : public hkReferencedObject {};
 class hknpMotionPropertiesLibrary : public hkReferencedObject {};
 class hknpBodyQualityLibrary : public hkReferencedObject {};
-class hknpBroadPhaseConfig : public hkReferencedObject {};
 class hknpCollisionFilter : public hkReferencedObject {};
 class hknpShapeTagCodec : public hkReferencedObject {};
 struct hknpWorldCinfo {

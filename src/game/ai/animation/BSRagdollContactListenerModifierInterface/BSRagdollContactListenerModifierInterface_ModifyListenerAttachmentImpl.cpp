@@ -2,6 +2,7 @@
 #include "havok_base.h"
 #include "BSSpinLock.h"
 #include "NiAVObject.h"
+#include "types/BSIRagdollContactListenerModifierSingleton.h"
 class hkbRagdollInterface;
 class hkbCharacter {
   public:
@@ -139,11 +140,6 @@ struct DetachVisitor {
 // The attachment call passes the address of the two captured pointers.
 extern void BSVisit_TraverseScenegraphNPCollision_lambda_500810f2(NiAVObject *, const AttachVisitor &);
 extern void BSTArray_ConditionalRemove_lambda_ef047d21(ListenerArray *, DetachVisitor &, unsigned);
-class BSIRagdollContactListenerModifierSingleton {
-  public:
-    virtual void ModifyListenerAttachmentImpl(const hkbContext &, BSRagdollContactListenerModifier &,
-                                              bool) = 0;
-};
 class BSRagdollContactListenerModifierInterface
     : public BSIRagdollContactListenerModifierSingleton,
       public BSTSingletonSDM<BSRagdollContactListenerModifierInterface, BSTSingletonSDMOpStaticBuffer> {

@@ -61,6 +61,15 @@
 #include "shared/CombatPathingSearchPolicyStandard.h"
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/BSPathingStreamWrite.h"
+#include "types/CombatConnectedCoverLocation.h"
+#include "AITimer.h"
+#include "types/IMovementParameters.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSPathingSearchAreaRestrictions.h"
+#include "types/BSPathingRestrictions.h"
+#include "types/MeanderSettingsData.h"
+#include "types/CombatObjectSharedSaveLoadManager.h"
 
 // @f4 0x1411d00a0
 namespace ns_CombatPathT_CreateRequest_CombatBehaviorUseCover {
@@ -249,11 +258,6 @@ namespace ns_AITimer_ElapsedTimePercent {
 extern "C" float real_ff7fffff;
 extern "C" float AITimer_fTimer;
 
-struct AITimer
-{
-    float fStartTime;
-    float fTargetTime;
-};
 
 extern "C" float AITimer_ElapsedTimePercent(const AITimer* self)
 {
@@ -2295,10 +2299,6 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorChangeCoverDir
 
 // @f4 0x1411d17e0
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorChangeCoverPosition {
-struct BSFixedString
-{
-    uint64_t pData;
-};
 
 extern BSFixedString CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeCoverPosition;
 extern uint32_t CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChangeCoverPosition; // initialisation flags of the function-local name object
@@ -2321,10 +2321,6 @@ BSFixedString* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorChang
 
 // @f4 0x1411d1840
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorChangeCoverStance {
-struct BSFixedString
-{
-    const char* pData;
-};
 
 extern BSFixedString CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeCoverStance;
 extern uint32_t CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChangeCoverStance;
@@ -3988,7 +3984,6 @@ public:
 };
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
-class CombatBehaviorContextCover {};
 template<class Context, class FunctionType> class CombatBehaviorMemberFunc {
 public:
     FunctionType Function;
@@ -4640,15 +4635,6 @@ public:
 
 
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -4811,14 +4797,6 @@ public:
     uint8_t padShared44[0x58 - 0x44];
 };
 
-// src: symbol map (CombatPathingGoalPolicyFindCover)
-class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad08[0x8];
-};
 
 // src: symbol map (CombatPathingGoalPolicyFindFlankCover)
 class CombatPathingGoalPolicyFindFlankCover : public CombatPathingGoalPolicyFindCover
@@ -4834,14 +4812,6 @@ public:
     uint8_t pad14[0x4];
 };
 
-// src: symbol map (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad00[0x18];
-};
 
 // src: PC_PDB_2019 (CombatPathDestinationNone)
 class CombatPathDestinationNone
@@ -5180,15 +5150,6 @@ public:
 
 
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -5336,14 +5297,6 @@ public:
     uint8_t pad44[0x78 - 0x44];
 };
 
-// src: symbol map (CombatPathingGoalPolicyFindCover)
-class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad08[0x8];
-};
 
 // src: symbol map (CombatPathingGoalPolicyFindFlankCover)
 class CombatPathingGoalPolicyFindFlankCover : public CombatPathingGoalPolicyFindCover
@@ -5359,14 +5312,6 @@ public:
     uint8_t pad14[0x4];
 };
 
-// src: symbol map (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad00[0x18];
-};
 
 // src: PC_PDB_2019 (CombatPathDestinationNone)
 class CombatPathDestinationNone
@@ -5696,7 +5641,6 @@ public:
 
 
 class BSPathingAvoidNodeArray;
-class IMovementParameters;
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 BSTArray layout
 template <class T>
@@ -5705,41 +5649,9 @@ class Unknown_HeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // A place on the navmesh.  src: PC_PDB_2019 BSPathingLocation
 
-// Where a path starts.  src: PC_PDB_2019 BSPathingStart
-struct BSPathingStart {
-    BSPathingLocation Location;
-    float Tangent;
-};
 
-// Where a path ends.  src: PC_PDB_2019 BSPathingGoal
-struct BSPathingGoal {
-    // Moves the goal; the client data of the old location stays.
-    void SetLocation(const BSPathingLocation& arLocation)
-    {
-        uint8_t uiClientData = Location.uiClientData;
-        Location = arLocation;
-        Location.uiClientData = uiClientData;
-    }
 
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta;
-    float fGoalRadius;
-    float fNormalizedSpeedAtGoal;
-};
 
-// The area a search stays in.  src: PC_PDB_2019 BSPathingSearchAreaRestrictions
-struct BSPathingSearchAreaRestrictions {
-    NiPoint3 Center;
-    float fRadius;
-};
-
-// The restrictions of a search.  src: PC_PDB_2019 BSPathingRestrictions
-struct BSPathingRestrictions {
-    BSPathingAvoidNodeArray* spAvoidNodeArray;
-    BSPathingSearchAreaRestrictions AreaRestrictions;
-};
 
 
 // A BSTSmallArray<unsigned int, 1>.  src: PC_PDB_2019 BSTSmallArray layout
@@ -5758,12 +5670,6 @@ struct MovementActorAvoidanceParameters {
     uint32_t uiFlags;
 };
 
-// How a path meanders.  src: PC_PDB_2019 MeanderSettingsData
-struct MeanderSettingsData {
-    int32_t eType;
-    NiPoint2 AmplitudeRange;
-    NiPoint2 WavelengthRange;
-};
 
 // A request for a path.  src: PC_PDB_2019 BSPathingRequest, f4decomp_symbols.json (CopyTo)
 class BSPathingRequest : public BSIntrusiveRefCounted {
@@ -5785,11 +5691,6 @@ public:
     bool bDisablePathEndIdle;
 };
 
-// A save game being read.  src: f4decomp_symbols.json (BGSLoadGameBuffer::LoadDataEndian)
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
-};
 class CombatPathingSearchArea;
 
 // A handle to an actor.  src: PC_PDB_2019 BSPointerHandle
@@ -6456,7 +6357,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 };
 
 // src: RTTI (class key)
-class BGSLoadGameBuffer;
 
 // class key unknown (no RTTI)
 class AITimer {
@@ -6470,9 +6370,7 @@ public:
 // src: RTTI (class key)
 class CombatObject;
 // class key unknown (no RTTI)
-class CombatObjectSaveLoadManager;
 // class key unknown (no RTTI)
-class CombatObjectSharedSaveLoadManager;
 // src: RTTI (class key)
 class CombatSharedObject;
 
@@ -7627,11 +7525,6 @@ struct CombatPathingGoalPolicyFindFlankCover {
     SmartPtr spCoverSearch;
     uint32_t fThreatHeading;
 };
-struct CombatPathingSearchPolicyStandard {
-    uint64_t pSearch;
-    uint64_t pRequest;
-    uint64_t f10;
-};
 extern "C" bool CombatPathingRequest_SetupSearch(void* self, CombatNavmeshSearch* search);
 extern "C" CombatPathingGoalPolicyFindFlankCover* CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindFlankCover(CombatNavmeshSearch* search);
 extern "C" CombatPathingSearchPolicyStandard* CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(CombatNavmeshSearch* search);
@@ -7809,11 +7702,6 @@ bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindFlankCover_Comb
 // @f4 0x1411d6900
 namespace ns_BSTArray_Swap_CombatConnectedCoverLocation {
 class CombatCoverLocation;
-class CombatConnectedCoverLocation {
-    const CombatCoverLocation* location;
-    float distance;
-    bool forward;
-};
 
 static_assert(sizeof(CombatConnectedCoverLocation) == 0x10, "connected cover location stride");
 
@@ -8506,15 +8394,6 @@ bool CombatBehaviorFallbackSelector_RandomChanceChildSelector_Validate(void* apT
 
 // @f4 0x1411d6fb0
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_OpLessThan {
-// CombatBehaviorTreeConditionalNode_Validate_OpLessThan: whether the given object's 32-bit value at +0x20 is 1 (this object is not used).
-// src: reasoned (name unknown)
-struct CombatBehaviorTreeNode {
-    uint64_t unk00;  // 00
-    uint64_t Name;  // 08
-    uint64_t pParent;  // 10
-    uint64_t pChildArray;  // 18
-    uint32_t uiChildCount;  // 20
-};
 
 struct Object {
     uint64_t unk00;  // 00
@@ -8530,15 +8409,6 @@ bool Object::CombatBehaviorTreeConditionalNode_Validate_OpLessThan(const CombatB
 
 // @f4 0x1411d6fc0
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorMemberFunc_CombatBehaviorContextCover {
-// CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorMemberFunc_CombatBehaviorContextCover: whether the given object's 32-bit value at +0x20 is 1 (this object is not used).
-// src: reasoned (name unknown)
-struct CombatBehaviorTreeNode {
-    uint64_t unk00;  // 00
-    uint64_t Name;  // 08
-    uint64_t pParent;  // 10
-    uint64_t pChildArray;  // 18
-    uint32_t uiChildCount;  // 20
-};
 
 struct Object {
     uint64_t unk00;  // 00
@@ -8554,15 +8424,6 @@ bool Object::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorMemberFunc
 
 // @f4 0x1411d6fd0
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorUnaryExpression_CombatBehaviorContextCover {
-// CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorUnaryExpression_CombatBehaviorContextCover: whether the given object's 32-bit value at +0x20 is 1 (this object is not used).
-// src: reasoned (name unknown)
-struct CombatBehaviorTreeNode {
-    uint64_t unk00;  // 00
-    uint64_t Name;  // 08
-    uint64_t pParent;  // 10
-    uint64_t pChildArray;  // 18
-    uint32_t uiChildCount;  // 20
-};
 
 struct Object {
     uint64_t unk00;  // 00
@@ -8578,15 +8439,6 @@ bool Object::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorUnaryExpre
 
 // @f4 0x1411d6fe0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Validate {
-// CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Validate: whether the given object's 32-bit value at +0x20 is 1 (this object is not used).
-// src: reasoned (name unknown)
-struct CombatBehaviorTreeNode {
-    uint64_t unk00;  // 00
-    uint64_t Name;  // 08
-    uint64_t pParent;  // 10
-    uint64_t pChildArray;  // 18
-    uint32_t uiChildCount;  // 20
-};
 
 struct Object {
     uint64_t unk00;  // 00

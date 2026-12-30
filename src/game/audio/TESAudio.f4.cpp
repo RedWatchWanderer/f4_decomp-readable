@@ -44,6 +44,7 @@
 #include "types/BGSSoundCategory.h"
 #include "types/BSFixedStringCS.h"
 #include "types/BSIReverbType.h"
+#include "types/BSInputEventReceiver.h"
 
 // @f4 0x140c8be90
 namespace ns_TESAudio_InitSDM {
@@ -1648,14 +1649,6 @@ struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, TOperations<
 
 class InputEvent;
 
-// src: PDB 1.10.155 (the input receiver: its base, its member and its virtual function)
-class BSInputEventReceiver
-{
-public:
-    virtual void PerformInputProcessing(const InputEvent* apEvent) = 0;
-
-    unsigned int uiCurrInputTimeCount;
-};
 
 // src: PC_PDB_2019 0x142042160 (GetMenuOpen); src: PDB 1.10.155 (bases; the size, 0x250)
 class UI : public BSInputEventReceiver,

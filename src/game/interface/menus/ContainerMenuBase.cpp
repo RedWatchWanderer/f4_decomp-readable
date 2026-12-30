@@ -25,6 +25,9 @@
 #include "types/TBO_InstanceData.h"
 #include "types/TESWeightForm.h"
 #include "types/InventoryUserUIInterfaceEntry.h"
+#include "NiPoint2.h"
+#include "types/InventoryUserUIInterface.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x140b095f0
 namespace ns_ContainerMenuBase_lambda_3917b636_operator_call {
@@ -306,10 +309,6 @@ void ContainerMenuBase_PreDisplay(ContainerMenuBase* apArg1)
 
 // @f4 0x140b0a820
 namespace ns_ContainerMenuBase_AdvanceMovie {
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 struct Inventory3DManager { char unknown; };
 extern const float fPipboyItemRotateSpeed_uValue_str;
@@ -823,10 +822,6 @@ void ContainerMenuBase_ClampItemAmountByWeight_Owner::ContainerMenuBase_ClampIte
 
 // @f4 0x140b0c2f0
 namespace ns_ContainerMenuBase_UpdateList_Helper {
-struct InventoryUserUIInterface {
-    uint8_t unk00[0x78];
-    uint8_t bEntriesInvalid;                  // 78
-};
 
 struct Value {
     void* first;                    // 00
@@ -1763,10 +1758,6 @@ uint32_t CaptureContext::operator()(const uint32_t& iter, bool& abRemove) const
 
 // @f4 0x140b0dff0
 namespace ns_ContainerMenuBase_lambda_24ffc356_operator_call {
-class ExtraDataList {
-public:
-  bool CompareListForUI(const ExtraDataList &) const;
-};
 class TESBoundObject;
 struct Stack {
   ExtraDataList *GetExtra() const { return extra; }
@@ -2395,11 +2386,6 @@ extern "C" void* BGSInventoryItem_GetScratchItem();
 extern "C" void TESContainer_ForEachContainerObject_lambda_b3c08ac7(void* self, void* param);
 
 class BGSInventoryList;
-struct TESObjectREFR
-{
-    uint8_t unk00[0xf8];
-    BGSInventoryList* pInventoryList;
-};
 
 extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_18b0deeb(TESObjectREFR* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
 {
@@ -2458,12 +2444,6 @@ struct TESObjectMISC : TESBoundObject
     ComponentArray* componentData;  // 158
 };
 
-// src: symbol registry (0x1400989a0)
-class ExtraDataList
-{
-public:
-    bool HasQuestObjectAlias() const;
-};
 
 // BGSInventoryItem::Stack
 struct Stack
@@ -2515,11 +2495,6 @@ uint32_t BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_007edd8b(FindScr
 
 // @f4 0x140b0f3b0
 namespace ns_BGSInventoryItem_ForEachStack_lambda_24ffc356 {
-// solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-2 (kylechoidev)
-class ExtraDataList {
-public:
-  bool CompareListForUI(const ExtraDataList &) const;
-};
 class TESBoundObject;
 struct Stack {
   ExtraDataList *GetExtra() const { return extra; }

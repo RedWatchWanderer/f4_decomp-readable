@@ -79,6 +79,7 @@
 #include "types/CombatGroup.h"
 #include "types/CombatBlackboard.h"
 #include "types/CombatBehaviorContextCover.h"
+#include "types/BSFastNavmeshTriLocation.h"
 
 // @f4 0x1411b9eb0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1901,28 +1902,6 @@ namespace ns_CombatBehaviorAttackFromCover_Update {
 // attack is no older than the wait.
 
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    // src: PC_PDB_2019 0x1400118f0
-    __forceinline void DecRefCount()
-    {
-        if (static_cast<unsigned int>(
-                _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount))) == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // The reference counted object behind a pointer handle: the low bits of the count are the count,
 // the rest belongs to the handle manager.
@@ -2023,15 +2002,6 @@ public:
     float fTargetTime;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t SourceFiles_pArray;
-    uint64_t unk010;
-    uint64_t unk018;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -2067,11 +2037,6 @@ public:
 };
 
 
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
-};
 
 // src: PC_PDB_2019 ActorState  (game/ai/actorstate.h)
 class ActorState : public IMovementState
@@ -5387,13 +5352,6 @@ public:
 };
 
 
-struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
-    NiPoint3 Location;
-
-    BSFastNavmeshTriLocation() {}
-    BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation& arRhs)
-        : BSFastNavmeshTriHandle(arRhs), Location(arRhs.Location) {}
-};
 
 struct BSFastNavmeshEdgeHandle {
     uint64_t uiEdgeData[3];
@@ -5682,13 +5640,6 @@ public:
 };
 
 
-struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
-    NiPoint3 Location;
-
-    BSFastNavmeshTriLocation() {}
-    BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation& arRhs)
-        : BSFastNavmeshTriHandle(arRhs), Location(arRhs.Location) {}
-};
 
 struct BSFastNavmeshEdgeHandle {
     uint64_t uiEdgeData[3];
@@ -6091,11 +6042,6 @@ extern float xmm_80000000800000008000000080000000;
 
 struct Actor;
 
-struct NiPoint3
-{
-    float x;
-    float y;
-};
 
 struct Target
 {

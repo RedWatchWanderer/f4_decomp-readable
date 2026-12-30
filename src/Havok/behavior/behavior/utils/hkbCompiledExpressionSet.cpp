@@ -1392,11 +1392,6 @@ struct Token {
 };
 }
 
-template <typename E, typename S>
-struct hkEnum {
-    S m_storage;
-    hkEnum(E e) : m_storage(static_cast<S>(e)) {}
-};
 
 template struct hkEnum<hkbCompiledExpressionSet::Token::TokenType, signed char>;
 }   // namespace ns_hkEnum_hkbCompiledExpressionSet_Token_Operator_signed_char_ctor
@@ -1469,13 +1464,6 @@ hkbCompiledExpressionSet::Token::Token()
 namespace ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a65ae0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1483,22 +1471,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_dtor

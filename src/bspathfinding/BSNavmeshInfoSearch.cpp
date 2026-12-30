@@ -15,6 +15,7 @@
 #include "shared/AStarNode.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingDoor.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1424fba90
 namespace ns_BSNavmeshInfoSearch_ctor {
@@ -417,7 +418,6 @@ public:
       delete object;
   }
 };
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   ScrapHeap* pScrapHeap;

@@ -4,6 +4,7 @@
 #include "types/NiCullingProcess.h"
 #include "types/NiFrustumPlanes.h"
 #include "types/NiCamera.h"
+#include "types/NiVisibleArray.h"
 
 // @f4 0x141cd8890
 namespace ns_BSMultiBoundNode_OnVisible {
@@ -70,7 +71,6 @@ class BSNiNode : public NiNode
 {
 };
 
-class NiVisibleArray;
 
 class BSCullingProcess : public NiCullingProcess
 {

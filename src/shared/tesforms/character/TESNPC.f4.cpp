@@ -75,6 +75,14 @@
 #include "types/BGSEquipSlot.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/TESClass.h"
+#include "types/TESCombatStyle.h"
+#include "types/TESRace.h"
+#include "types/TESFaction.h"
+#include "types/NiGeometry.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/BipedAnim.h"
 
 // @f4 0x1405ae800
 namespace ns_TESNPC_ctor {
@@ -120,13 +128,6 @@ public:
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 class DestructibleObjectData;
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSDestructibleObjectForm();
-    virtual ~BGSDestructibleObjectForm();
-    DestructibleObjectData* data;
-};
 // A form with keywords.  src: PC_PDB_2019 (class name)
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:
@@ -475,12 +476,8 @@ extern uint32_t BGSLocalizedString_QEmptyString_local_static_guard;
 extern BGSLocalizedString BGSLocalizedString_QEmptyString_empty;
 void atexit_BGSLocalizedString_QEmptyString_empty();
 
-class TESClass;
-class TESCombatStyle;
-class TESRace;
 class TESObjectARMO;
 class TESFurniture;
-class TESFaction;
 
 // Q14: stand-in for the part of TESActorBase that lies before its BGSPropertySheet base
 class TESActorBaseStart {
@@ -1010,7 +1007,6 @@ class NiAVObject;
 class NiNode;
 class NiSwitchNode;
 class NiTriStrips;
-class NiGeometry;
 class NiTriBasedGeom;
 class NiTriShape;
 class NiParticles;
@@ -1027,7 +1023,6 @@ class NiUpdateData;
 class PerformOpFunc;
 class NiRTTI;
 class NiTimeController;
-class NiExtraDataContainer;
 
 namespace BSStringPool
 {
@@ -1791,8 +1786,6 @@ class TESFurniture;
 class TESLevItem;
 class TESObjectARMO;
 class BGSVoiceType;
-class BGSOutfit;
-class BGSListForm;
 struct NPCHeadData;
 
 // Component and form layout from their constructors and secondary vtables.
@@ -2350,7 +2343,6 @@ public:
   BGSObjectInstanceT(const BGSObjectInstance &source)
       : BGSObjectInstance(source.pObject, source.spInstanceData) {}
 };
-class BipedAnim;
 extern void BipedAnim_SetBipedAmmo(BipedAnim *, TESAmmo *);
 
 extern void BipedAnim_SetBipedWeapon(BipedAnim *,

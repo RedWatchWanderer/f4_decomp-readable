@@ -52,6 +52,10 @@
 #include "types/CombatGroup.h"
 #include "types/CombatController.h"
 #include "types/CombatDialogueManager.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/AutoSetCurrentCombatBehaviorThread.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "shared/BGSObjectInstance.h"
 
 // @f4 0x1411646d0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -334,7 +338,6 @@ public:
     uint64_t unk08;
 };
 
-class CombatObjectSaveLoadManager;
 
 template <class T, class Manager, class SaveBuf, class LoadBuf>
 class CombatObjectT {
@@ -470,14 +473,6 @@ public:
 
 class TBO_InstanceData;
 
-class BGSObjectInstance
-{
-public:
-    void LoadGame(BGSLoadFormBuffer* apBuffer);
-
-    TESForm* pObject;
-    TBO_InstanceData* pInstanceData;
-};
 
 
 template <class B>
@@ -5182,10 +5177,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMelee>::EnterConte
 namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorAttack {
 // src: reasoned name. A guard taken on the object's first word for the duration of a call (constructed by
 // 0x1409b3c40, released by 0x1409b3c70).
-class CombatBehaviorThread;
-struct AutoSetCurrentCombatBehaviorThread {
-    CombatBehaviorThread* pPreviousThread;
-};
 
 void AutoSetCurrentCombatBehaviorThread_ctor(AutoSetCurrentCombatBehaviorThread* guard, void* target);  // takes the guard
 void AutoSetCurrentCombatBehaviorThread_dtor(AutoSetCurrentCombatBehaviorThread* guard);                // releases the guard
@@ -6055,15 +6046,6 @@ void CreateContextNode_Melee_SyncThreadSlot() { CombatBehaviorController_pCurren
 
 // @f4 0x14116cbe0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMelee_Validate {
-// CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMelee_Validate: whether the given object's 32-bit value at +0x20 is 1 (this object is not used).
-// src: reasoned (name unknown)
-struct CombatBehaviorTreeNode {
-    uint64_t unk00;  // 00
-    uint64_t Name;  // 08
-    uint64_t pParent;  // 10
-    uint64_t pChildArray;  // 18
-    uint32_t uiChildCount;  // 20
-};
 
 struct Object {
     uint64_t unk00;  // 00

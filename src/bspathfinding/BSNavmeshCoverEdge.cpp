@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSIntrusiveRefCounted.h"
 #include "types/BSNavmeshCoverEdge.h"
+#include "NiPoint3.h"
 
 // @f4 0x1424f9d70
 struct Pair
@@ -776,11 +777,6 @@ float BSNavmeshCoverUtilities_GetVertexPosition(const uint16_t* record, uint32_t
 
 // @f4 0x1424fad80
 namespace ns_GetVertex {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 extern NiPoint3 NiPoint3_ZERO;  // the entry returned for an index out of range
 

@@ -31,6 +31,10 @@
 #include "MagicTarget.h"
 #include "fields/TESObjectREFR.h"
 #include "types/MagicCaster.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/NiNode.h"
+#include "types/ActiveEffect.h"
 
 // @f4 0x140c62cf0
 namespace ns_MagicCaster_lambda_3917b636_operator_call {
@@ -1588,36 +1592,12 @@ TESObjectREFR* MagicCaster::GetCasterObjectReference(Actor** appCasterActor) con
 }   // namespace ns_MagicCaster_GetCasterObjectReference
 
 // @f4 0x140c661e0
-namespace ns_MagicCaster_GetMagicCasterFormID {
-class Actor;
 class MagicItem;
-class MagicTarget;
 
 namespace MagicSystem {
 enum CannotCastReason : int;
 }
 
-class MagicCaster
-{
-public:
-    virtual ~MagicCaster();
-    virtual void Update(float afDelta);
-    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
-    virtual MagicTarget* FindTouchTarget();
-    virtual void RequestCastImpl();
-    virtual bool StartChargeImpl();
-    virtual void StartReadyImpl();
-    virtual void StartCastImpl();
-    virtual void FinishCastImpl();
-    virtual void InterruptCastImpl(bool);
-    virtual void SpellCast(bool, unsigned int, MagicItem*);
-    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
-    virtual TESObjectREFR* GetCasterStatsObject() const;
-    virtual Actor* GetCasterAsActor() const;
-    virtual TESObjectREFR* GetCasterObjectReference(Actor**) const;   // slot 14
-
-    unsigned int GetMagicCasterFormID();
-};
 
 // src: PC_PDB_2019 0x140c661e0
 unsigned int MagicCaster::GetMagicCasterFormID()
@@ -1628,7 +1608,6 @@ unsigned int MagicCaster::GetMagicCasterFormID()
     }
     return 0;
 }
-}   // namespace ns_MagicCaster_GetMagicCasterFormID
 
 // @f4 0x140c66210
 class MagicCaster_GetMagicCasterByNumericID_Target
@@ -2023,18 +2002,11 @@ void MagicCaster::SelectSpell()
 }   // namespace ns_MagicCaster_SelectSpell
 
 // @f4 0x140c663a0
-namespace ns_MagicCaster_SelectSpellImpl {
-class MagicCaster
-{
-public:
-    virtual void SelectSpellImpl();
-};
 
 // src: PC_PDB_2019 0x140c663a0
 void MagicCaster::SelectSpellImpl()
 {
 }
-}   // namespace ns_MagicCaster_SelectSpellImpl
 
 // @f4 0x140c663b0
 namespace ns_MagicCaster_DeselectSpell {
@@ -2192,21 +2164,10 @@ void MagicCaster::SetCastingTimerForCharge()
 }   // namespace ns_MagicCaster_SetCastingTimerForCharge
 
 // @f4 0x140c664b0
-namespace ns_MagicCaster_SetNextTargetUpdate {
 namespace MagicSystem {
 float GetMagicCasterTargetUpdateInterval();
 }
 
-class MagicCaster
-{
-public:
-    void SetNextTargetUpdate();
-
-    char pad00[0x34];
-    float fCastingTimer;       // 0x34
-    char pad38[0x8];
-    float fNextTargetUpdate;   // 0x40
-};
 
 // src: PC_PDB_2019 0x140c664b0
 void MagicCaster::SetNextTargetUpdate()
@@ -2214,7 +2175,6 @@ void MagicCaster::SetNextTargetUpdate()
     const float castingTimer = fCastingTimer;
     fNextTargetUpdate = MagicSystem::GetMagicCasterTargetUpdateInterval() + castingTimer;
 }
-}   // namespace ns_MagicCaster_SetNextTargetUpdate
 
 // @f4 0x140c664f0
 namespace ns_MagicCaster_GetCastingSource {
@@ -2558,13 +2518,7 @@ BSSoundHandle& MagicCaster::GetSoundHandle(MagicSystem::SoundID aeID)
 }   // namespace ns_MagicCaster_GetSoundHandle
 
 // @f4 0x140c668f0
-namespace ns_MagicCaster_PrepareCastingSounds {
-class Actor;
-class BGSLoadFormBuffer;
-class BGSSaveFormBuffer;
 class MagicItem;
-class MagicTarget;
-class NiNode;
 
 namespace MagicSystem {
 enum CannotCastReason : int;
@@ -2572,41 +2526,6 @@ enum CastingSource : int;
 enum SoundID { ESSID_DRAWSHEATHE_LPM, ESSID_CHARGE, ESSID_READY_LOOP, ESSID_RELEASE, ESSID_CAST_LOOP, ESSID_HIT, ESSID_COUNT };
 }
 
-class MagicCaster
-{
-public:
-    virtual ~MagicCaster();
-    virtual void Update(float afDelta);
-    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
-    virtual MagicTarget* FindTouchTarget();
-    virtual void RequestCastImpl();
-    virtual bool StartChargeImpl();
-    virtual void StartReadyImpl();
-    virtual void StartCastImpl();
-    virtual void FinishCastImpl();
-    virtual void InterruptCastImpl(bool);
-    virtual void SpellCast(bool, unsigned int, MagicItem*);
-    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
-    virtual TESObjectREFR* GetCasterStatsObject() const;
-    virtual Actor* GetCasterAsActor() const;
-    virtual TESObjectREFR* GetCasterObjectReference(Actor**) const;
-    virtual NiNode* GetMagicNode();
-    virtual void ClearMagicNode();
-    virtual void SetCurrentSpellImpl(MagicItem*);
-    virtual void SelectSpellImpl();
-    virtual void DeselectSpellImpl();
-    virtual void SetSkipCheckCast();
-    virtual void SetCastingTimerForCharge();
-    virtual MagicSystem::CastingSource GetCastingSource() const;
-    virtual bool GetIsDualCasting() const;
-    virtual void SetDualCasting(bool);
-    virtual void SaveGame(BGSSaveFormBuffer*);
-    virtual void LoadGame(BGSLoadFormBuffer*);
-    virtual void FinishLoadGame(BGSLoadFormBuffer*);
-    virtual void PrepareSound(MagicSystem::SoundID, MagicItem*);   // slot 28
-
-    void PrepareCastingSounds(MagicItem* apSpell);
-};
 
 // src: PC_PDB_2019 0x140c668f0
 void MagicCaster::PrepareCastingSounds(MagicItem* apSpell)
@@ -2615,7 +2534,6 @@ void MagicCaster::PrepareCastingSounds(MagicItem* apSpell)
         PrepareSound(static_cast<MagicSystem::SoundID>(eid), apSpell);
     }
 }
-}   // namespace ns_MagicCaster_PrepareCastingSounds
 
 // @f4 0x140c66940
 namespace ns_MagicCaster_StopCastingSounds {
@@ -3049,9 +2967,7 @@ void MagicCaster::ReleaseSound(uint32_t index)
 
 // @f4 0x140c66b90
 namespace ns_MagicCaster_StartCharge {
-class Actor;
 class MagicItem;
-class MagicTarget;
 
 namespace MagicSystem {
 enum SoundID { ESSID_DRAWSHEATHE_LPM, ESSID_CHARGE, ESSID_READY_LOOP, ESSID_RELEASE, ESSID_CAST_LOOP, ESSID_HIT, ESSID_COUNT };
@@ -3284,22 +3200,7 @@ bool MagicCaster::TestProjectilePlacement(const EffectItem& effect, const bhkPic
 }   // namespace ns_MagicCaster_TestProjectilePlacement
 
 // @f4 0x140c67cd0
-namespace ns_MagicCaster_AdjustActiveEffect {
-class ActiveEffect
-{
-public:
-    virtual ~ActiveEffect();
-    void Adjust(float afMultiplier, bool abOnlyHostile);
-};
 
-class MagicCaster
-{
-public:
-    virtual ~MagicCaster();
-
-protected:
-    virtual void AdjustActiveEffect(ActiveEffect* apActiveEffect, float afEffectStrength, bool abAdjustOnlyHostileEffectiveness);
-};
 
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 // src: PC_PDB_2019 0x140c67cd0
@@ -3309,7 +3210,6 @@ void MagicCaster::AdjustActiveEffect(ActiveEffect* apActiveEffect, float afEffec
         apActiveEffect->Adjust(afEffectStrength, abAdjustOnlyHostileEffectiveness);
     }
 }
-}   // namespace ns_MagicCaster_AdjustActiveEffect
 
 // @f4 0x140c67cf0
 namespace ns_MagicCaster_PlayReleaseSound {
@@ -4473,16 +4373,6 @@ namespace MagicSystem {
 enum SoundID { ESSID_DRAWSHEATHE_LPM, ESSID_CHARGE, ESSID_READY_LOOP, ESSID_RELEASE, ESSID_CAST_LOOP, ESSID_HIT, ESSID_COUNT };
 }
 
-class BSSoundHandle
-{
-public:
-    bool IsValid() const;
-    bool Release(bool abImmediate);
-
-    unsigned int iSoundID;   // 0x0
-    bool bAssumeSuccess;     // 0x4
-    unsigned char eState;    // 0x5
-};
 
 class MagicCaster
 {

@@ -12,6 +12,8 @@
 #include <stddef.h>
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
+#include "shared/BGSLocalizedString.h"
+#include "types/TESEyes.h"
 
 // @f4 0x1405a3c00
 namespace ns_TESEyes_ctor {
@@ -41,10 +43,6 @@ uint64_t TESEyes_ctor(uint64_t self)
 
 // @f4 0x1405a3c70
 namespace ns_TESEyes_dtor {
-struct BGSLocalizedString
-{
-	char data[0x8];
-};
 
 struct TESEyes
 {
@@ -76,17 +74,6 @@ void TESEyes_dtor(TESEyes* apThis)
 
 // @f4 0x1405a3cd0
 namespace ns_TESEyes_InitializeData {
-struct TESEyes {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t strFullName;
-    uint64_t unk30;
-    uint64_t TextureName;
-    uint8_t cFlags;
-};
 
 void TESEyes_InitializeData(TESEyes* self) {
     self->cFlags = 0;

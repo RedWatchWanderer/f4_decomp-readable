@@ -35,6 +35,8 @@
 #include "shared/BSGFxDisplayObject.h"
 #include "types/BSGFxFunctionBase.h"
 #include "types/UI.h"
+#include "types/ShowHUDMessageEvent.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 // @f4 0x140a3dc10
 namespace ns_HUDMessages_dtor {
@@ -131,7 +133,6 @@ public:
   char state[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 struct ClearHUDMessagesEvent;
 class HUDQuestVaultBoySwfName {
 public:
@@ -2902,14 +2903,6 @@ OptionalWithByte_8_10* BSTValueEventSink_BSTEventValueData_ctor_HUDQuestVaultBoy
 
 // @f4 0x140a41850
 namespace ns_ShowHUDMessageEvent_ctor_HUDMessages {
-// src: reasoned name. Two strings followed by three bytes.
-struct ShowHUDMessageEvent {
-    void* MessageText;     // 00  string
-    void* SoundName;    // 08  string
-    uint8_t CanBeThrottled;   // 10
-    uint8_t IsWarningMessage;   // 11
-    uint8_t IsRadioMessage;   // 12
-};
 
 void BSFixedString_ctor_2(void* string, const void* other);  // copies one string
 
@@ -6017,27 +6010,6 @@ void BSTOptional_BSFixedString_ClearValue(NiAVObject* apArg1)
 
 // @f4 0x140a44510
 namespace ns_BSTValueEventSource_CanDisplayNextHUDMessage_ClearValue {
-struct BSSpinLock
-{
-    long OwningThread;
-    long uiLockCount;
-
-    void Unlock()
-    {
-        long count = uiLockCount;
-        long remaining = count - 1;
-        if (remaining == 0)
-        {
-            OwningThread = remaining;
-            _mm_mfence();
-            _InterlockedCompareExchange(&uiLockCount, remaining, count);
-        }
-        else
-        {
-            _InterlockedDecrement(&uiLockCount);
-        }
-    }
-};
 
 struct StateEventSource
 {
@@ -9424,23 +9396,10 @@ void BSTArray_RemoveFast_BSTEventSink_ShowingFeaturedItemVaultBoyEvent(void* sto
 
 // @f4 0x140a478c0
 namespace ns_BSTOptional_ShowHUDMessageEvent_SetValue {
-// src: modding community (BSFixedString: one pooled string handle).
-struct BSFixedString {
-    void* pData;  // 00
-};
 
 void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* other);  // BSFixedString's copy constructor
 void BSFixedString_operator_assign(BSFixedString* string, const BSFixedString* other);  // BSFixedString's assignment
 
-// src: reasoned name. The value kept by the optional, as its members are copied.
-struct ShowHUDMessageEvent {
-    BSFixedString MessageText;  // 00
-    BSFixedString SoundName;  // 08
-    uint8_t CanBeThrottled;  // 10
-    uint8_t IsWarningMessage;  // 11
-    uint8_t IsRadioMessage;  // 12
-    char unk13[0x5];
-};
 
 // Constructs the value in place from the other one, member by member.
 inline void ConstructCopy(ShowHUDMessageEvent* self, const ShowHUDMessageEvent* other)

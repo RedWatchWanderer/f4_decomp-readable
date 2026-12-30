@@ -28,6 +28,7 @@
 #include "BSScrapArray.h"
 #include "fields/CombatEnterCoverPathController.h"
 #include "fields/CombatPath.h"
+#include "types/CombatState.h"
 
 // @f4 0x141011200
 namespace ns_CombatCoverActorUtilities_CheckCoverLocation {
@@ -90,10 +91,6 @@ struct ActorHandle {
   ActorHandle(const ActorHandle &h) : value(h.value) {}
 };
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
-struct CombatState {
-  char targetState[0x22];
-  bool bTargetKnown, bTargetSuspected;
-};
 struct CombatController {
   char state[0x48];
   CombatState *pCombatState;
@@ -1201,7 +1198,6 @@ void CombatNavmeshSearch::CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFi
 
 // @f4 0x14101bf70
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel {
-struct NiPoint3 { float x, y, z; };
 struct NavVt { void* f0; uint32_t (*GetType)(void*); };
 struct BSNavmesh { NavVt* vtbl; };
 struct BSFastNavmeshTriLocation { BSNavmesh* q00; uint16_t w08; uint8_t pad0a[6]; NiPoint3 pos; };
@@ -1282,7 +1278,6 @@ void* NavSearchNode::CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFi
 
 // @f4 0x14101c0f0
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard {
-struct NiPoint3 { float x, y, z; };
 struct NavVt { void* f0; uint32_t (*GetType)(void*); };
 struct BSNavmesh { NavVt* vtbl; };
 struct BSFastNavmeshTriLocation { BSNavmesh* q00; uint16_t w08; uint8_t pad0a[6]; NiPoint3 pos; };

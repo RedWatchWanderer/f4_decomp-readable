@@ -330,7 +330,6 @@ namespace ns_hknpEaseConstraintsAction_dtor {
 struct hknpEaseConstraintsAction;
 struct Object2;
 
-class hknpBodyId;
 struct hknpEaseConstraintsAction
 {
     void* m0; // +0x0

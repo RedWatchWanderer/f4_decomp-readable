@@ -234,7 +234,6 @@ public:
 };
 
 class hkTaskQueue : public hkReferencedObject {};
-class hkThreadPool : public hkReferencedObject {};
 
 class hkaRaycastInterface {
 public:

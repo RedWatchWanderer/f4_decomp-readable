@@ -38,6 +38,8 @@
 #include "types/OpNotEquals.h"
 #include "types/OpOr.h"
 #include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorTreeWrapperNode.h"
+#include "shared/CombatBehaviorAttacker.h"
 
 // @f4 0x141184510
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2900,9 +2902,6 @@ private:
 };
 
 
-class CombatBehaviorTreeWrapperNode : public CombatBehaviorTreeNode {
-    CombatBehaviorTreeNode* child;
-};
 
 template <class Result>
 class CombatBehaviorTreeValueNode : public CombatBehaviorTreeWrapperNode {
@@ -2937,10 +2936,6 @@ namespace ns_CombatBehaviorTreeValueNodeT_GetValue_uint_CombatBehaviorExpression
 class __single_inheritance CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc1_CombatBehaviorTree_Target;
 typedef bool (CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc1_CombatBehaviorTree_Target::*CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc1_CombatBehaviorTree_Method)();
 
-struct CombatBehaviorAttacker
-{
-    uint8_t data[8];
-};
 CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc1_CombatBehaviorTree_Target* CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(CombatBehaviorAttacker* ref);
 
 // Reasoned: a bound member call; invokes the method (0x30) on the referenced target (0x38).

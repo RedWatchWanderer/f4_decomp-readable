@@ -16,13 +16,10 @@
 #include "stddef.h"
 #include "types/NiRTTI.h"
 #include "types/BSOcclusionShape.h"
+#include "types/NiFrustumPlanes.h"
 
 // @f4 0x141cca4e0
 namespace ns_BSOcclusionPlane_WithinFrustum {
-class NiFrustumPlanes {
-public:
-  char pad000[0x70];
-};
 
 
 class BSOcclusionShape {

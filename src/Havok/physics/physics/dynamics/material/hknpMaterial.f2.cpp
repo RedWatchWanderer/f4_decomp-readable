@@ -9,7 +9,6 @@
 namespace ns_hknpMaterial_synchronizeFlags {
 extern float real_7f7fffee;
 
-class hknpSurfaceVelocity;
 class hknpMaterial {
 public:
     void synchronizeFlags();

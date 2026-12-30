@@ -17,6 +17,7 @@
 #include "shared/BGSEquipIndex.h"
 #include "types/BGSEquipSlot.h"
 #include "types/BGSKeyword.h"
+#include "types/BSAnimationGraphEvent.h"
 
 class Actor;
 class ActorValueInfo;
@@ -28,7 +29,6 @@ class TESBoundObject;
 class TESObjectWEAP;
 struct INSTANCE_FILTER;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;

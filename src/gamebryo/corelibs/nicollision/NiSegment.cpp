@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "shared/Point3.h"
+#include "NiPoint3.h"
 
 // @f4 0x141c07660
 struct Segment { Point3 origin,direction; Point3 NiSegment_GetPoint(float distance); };
@@ -17,10 +18,6 @@ Point3 Segment::NiSegment_GetPoint(float distance) {
 namespace ns_NiSegment_LoadBinary {
 struct Arg;
 
-// src: reasoned name
-struct NiPoint3 {
-    char unknown000[1];
-};
 
 // An object with a member at +0xc.  src: reasoned name
 struct NiSegment {
@@ -45,10 +42,6 @@ void NiSegment::NiSegment_LoadBinary(Arg* arg)
 namespace ns_NiSegment_SaveBinary {
 struct Arg;
 
-// src: reasoned name
-struct NiPoint3 {
-    char unknown000[1];
-};
 
 // An object with a member at +0xc.  src: reasoned name
 struct NiSegment {

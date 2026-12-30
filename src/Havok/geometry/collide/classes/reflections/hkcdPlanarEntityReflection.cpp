@@ -9,6 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
+#include "types/hkcdPlanarEntityDebugger.h"
 
 // @f4 0x141de9430
 namespace ns_finishLoadedObjecthkcdPlanarEntity {
@@ -158,7 +159,6 @@ hkRefPtr::~hkRefPtr() {
 namespace ns_hkcdPlanarEntity_dtor {
 struct hkcdPlanarEntity;
 
-class hkcdPlanarEntityDebugger;
 struct hkcdPlanarEntity
 {
     void* m0; // +0x0

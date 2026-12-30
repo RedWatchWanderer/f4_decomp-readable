@@ -796,7 +796,6 @@ bool IMenu_IsMenuDisplayEnabled_Object::IMenu_IsMenuDisplayEnabled() const
 }
 
 // @f4 0x14210f6a0
-namespace ns_IMenu_CanAdvanceMovie {
 // A menu: flags at 0x58, depth at 0x64.  src: modding community (F4SE IMenu)
 class GameMenuBase {
 public:
@@ -814,7 +813,6 @@ bool GameMenuBase::CanAdvanceMovie(bool paused)
 {
     return !paused || depth >= 11 || (flags & 0x100000) > 0;
 }
-}   // namespace ns_IMenu_CanAdvanceMovie
 
 // @f4 0x14210f6c0
 // Reasoned: sets the flag at 0x61 and notifies (virtual 0x50) when it changes.

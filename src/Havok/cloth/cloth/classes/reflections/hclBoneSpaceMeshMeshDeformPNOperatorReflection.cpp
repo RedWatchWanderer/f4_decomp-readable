@@ -140,13 +140,6 @@ void ShapeArray::hkArray_dtor_FourBlendEntryBlock()
 
 // @f4 0x141df60e0
 namespace ns_hkArray_hclBoneSpaceDeformer_LocalBlockPN_hkContainerHeapAllocator_dtor {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {
@@ -758,13 +751,6 @@ void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_OneBlendEntryBlock(OneBlend
 
 // @f4 0x141df69a0
 namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_ThreeBlendEntryBlock {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {

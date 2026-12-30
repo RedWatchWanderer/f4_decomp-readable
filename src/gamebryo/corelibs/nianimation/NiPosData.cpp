@@ -281,7 +281,6 @@ public:
 };
 
 // src: PDB 1.10.155
-struct NiPosKey;
 
 
 

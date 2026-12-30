@@ -19,6 +19,7 @@
 #include "BSTSingletonSDM.h"
 #include "types/NiCamera.h"
 #include "types/NiNode.h"
+#include "NiPointer.h"
 
 // @f4 0x1407d1080
 namespace ns_BGSAutoWater_ctor {
@@ -320,39 +321,7 @@ public:
 
 extern const NiPoint3 NiPoint3_ZERO;
 
-class NiRefObject
-{
-public:
-    virtual void DeleteThis0();
-    virtual void DeleteThis();
-    uint32_t DecRefCount()
-    {
-        uint32_t count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-        return count;
-    }
-    volatile long m_uiRefCount;
-};
 
-template<class T> class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                _InterlockedIncrement(&apObject->m_uiRefCount);
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 struct NiUpdateData
 {

@@ -1981,7 +1981,6 @@ void hknpEventDispatcher::print(const hkCommand& command, hkOstream& stream) con
 }   // namespace ns_hknpEventDispatcher_print
 
 // @f4 0x1417738f0
-namespace ns_hknpEventDispatcher_allocateEntry {
 // src: PC_PDB_2019 0x1417738f0
 
 class hknpWorld;
@@ -1993,11 +1992,6 @@ struct hknpEventSignal {
     hkUint64 m_data;
 };
 
-class hkSecondaryCommandDispatcher {
-public:
-    hkUint64 unk00;
-    hkUint64 unk08;
-};
 
 class hknpEventDispatcher : public hkSecondaryCommandDispatcher {
 public:
@@ -2032,7 +2026,6 @@ hknpEventDispatcher::Entry* hknpEventDispatcher::allocateEntry(hknpBodyId id) {
     m_bodyToEntryMap[id.value()] = freeIdx;
     return entry;
 }
-}   // namespace ns_hknpEventDispatcher_allocateEntry
 
 // @f4 0x1417739d0
 namespace ns_hknpEventDispatcher_freeEntry {

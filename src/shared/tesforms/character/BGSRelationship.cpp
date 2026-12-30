@@ -533,9 +533,6 @@ public:
     void AddRelationship(BGSRelationship* relationship);            // adds the relationship to the NPC
 };
 
-class BGSAssociationType : public TESForm
-{
-};
 
 class BGSRelationship : public TESForm
 {
@@ -1372,9 +1369,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BGSRelationship_BG
 
 // @f4 0x140589620
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSAssociationType {
-// src: RTTI
-class BGSAssociationType : public TESForm {
-};
 
 struct Reader;
 bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);

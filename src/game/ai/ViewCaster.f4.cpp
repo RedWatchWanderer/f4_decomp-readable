@@ -20,6 +20,8 @@
 #include "types/hknpCollisionQuery.h"
 #include "types/hknpCollisionQueryDispatcherBase.h"
 #include "types/hkRefCountedProperties.h"
+#include "types/ViewCasterUpdateEvent.h"
+#include "types/hknpShapeKeyMask.h"
 
 // @f4 0x1409ddfa0
 namespace ns_ViewCasterBase_GetViewCasterData {
@@ -164,7 +166,6 @@ struct ViewCasterUpdateData {
  BSTOptional<ACTOR_LIFE_STATE> eActorLifeState;
  ViewCasterUpdateData(const ViewCasterData&);
 };
-class ViewCasterUpdateEvent;
 template<class Event> class BSTValueEventSource {
  unsigned char eventState[80];
 public:
@@ -657,7 +658,6 @@ struct hknpShapeKeyPath
 };
 
 // src: Havok (hknpShapeQueryInfo)
-class hknpShapeKeyMask;
 struct hknpShapeQueryInfo
 {
     hknpShapeQueryInfo()

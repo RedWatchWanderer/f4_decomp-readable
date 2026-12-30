@@ -22,7 +22,6 @@ namespace ns_hkaPredictiveCompressedAnimation_ctor_hkaAnimationBinding_hkaSkelet
 struct hkaAnimationBinding;
 struct hkaPredictiveCompressedAnimation;
 
-class hkaAnimation;
 struct hkaAnimationBinding
 {
     uint8_t pad0[0x18];
@@ -920,13 +919,6 @@ template void hkArrayBase<hkArray<short, hkContainerTempAllocator>>::_clearAndDe
 namespace ns_hkArrayBase_clearAndDeallocate_StorageClass {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141fa6cd0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct Elem {
     uint32_t f;
@@ -981,11 +973,6 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 
 // @f4 0x141fa6d80
 namespace ns_hkArrayBase_float_optimizeCapacity {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 struct hkResult
 {
@@ -1008,11 +995,6 @@ inline hkUint32 hkNextPowerOf2(hkUint32 in)
     return in + 1;
 }
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {

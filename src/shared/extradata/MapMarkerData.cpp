@@ -6,13 +6,10 @@
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
 #include "fields/MapMarkerData.h"
+#include "shared/BGSLocalizedString.h"
 
 // @f4 0x1400de7f0
 namespace ns_MapMarkerData_ctor {
-struct BGSLocalizedString
-{
-	char data[0x8];
-};
 
 struct MapMarkerData
 {
@@ -34,10 +31,6 @@ MapMarkerData* MapMarkerData_ctor(MapMarkerData* apThis)
 
 // @f4 0x1400de830
 namespace ns_MapMarkerData_dtor {
-struct BGSLocalizedString
-{
-	char data[0x8];
-};
 
 struct MapMarkerData
 {

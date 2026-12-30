@@ -353,15 +353,7 @@ static inline void HkAddReference(void* p)
     }
 }
 
-struct hkMemorySnapshot
-{
-    uint64_t data[12];
-};
 
-struct hkFreeList
-{
-    uint64_t data[14];
-};
 
 struct PointerMap
 {
@@ -378,9 +370,6 @@ struct hkTrackerSnapshot
     int m_memSysStatistics_m_size;
 };
 
-struct hkTrackerLayoutCalculator : public hkReferencedObject
-{
-};
 
 struct hkTrackerScanSnapshot : public hkReferencedObject
 {

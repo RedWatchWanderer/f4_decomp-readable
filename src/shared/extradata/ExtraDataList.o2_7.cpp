@@ -3,6 +3,7 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "types/ActiveEffectList.h"
 
 // @f4 0x1400a1300
 // src: PC_PDB_2019
@@ -219,12 +220,6 @@ public:
     BGSLoadFormData LoadFormData;   // 28
 };
 
-// src: PC_PDB_2019
-class ActiveEffectList
-{
-public:
-    void FinishLoad(BGSLoadFormBuffer* apBuffer);
-};
 
 // The extra data of type 0x71 (a pending say-to topic).  src: reasoned name (layout from the code)
 class TESTopic;

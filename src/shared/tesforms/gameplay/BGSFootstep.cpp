@@ -494,7 +494,6 @@ void BGSFootstep::SetImpactSet(BGSImpactDataSet* value) {
 }   // namespace ns_BGSFootstep_SetImpactSet
 
 // @f4 0x1404aa6c0
-namespace ns_BGSFootstep_SetTag {
 struct BGSFootstep;
 
 struct BGSFootstep
@@ -510,7 +509,6 @@ void BGSFootstep::SetTag()
 {
     BSFixedString_operator_assign(&m20);
 }
-}   // namespace ns_BGSFootstep_SetTag
 
 // @f4 0x1429cfc40
 namespace ns_init_sFootstepFactory {

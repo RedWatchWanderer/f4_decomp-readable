@@ -13,6 +13,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorResource.h"
+#include "types/CombatBehaviorBranch.h"
 
 // @f4 0x1410c5810
 namespace ns_CombatBehaviorResource_ctor {
@@ -125,8 +126,6 @@ struct CombatFlagsT {
     void LoadGame(BGSLoadGameBuffer* buffer);
 };
 
-struct CombatBehaviorBranch {
-};
 
 class CombatBehaviorController {
 public:

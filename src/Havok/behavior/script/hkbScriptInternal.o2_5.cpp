@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include <new>
 #include "shared/CompilerToken.h"
+#include "shared/CodeGenerator.h"
 
 // @f4 0x141a12310
 namespace ns_hkbInternal_hks_Debugger_Init {
@@ -12864,10 +12865,6 @@ struct StateBlock
     uint32_t unkF60;
 };
 
-struct CodeGenerator
-{
-    uint8_t unk00[0x10];
-};
 
 extern uint8_t str_arg;
 Target* hkbInternal_hks_CodeGenerator_getTopFun(Target*);

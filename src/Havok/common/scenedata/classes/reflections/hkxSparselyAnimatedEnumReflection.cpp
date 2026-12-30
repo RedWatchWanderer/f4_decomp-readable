@@ -12,6 +12,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkSignal.h"
 #include "havok_base.h"
+#include "types/hkxEnum.h"
 
 // @f4 0x141ab89d0
 namespace ns_finishLoadedObjecthkxEnumItem {
@@ -242,7 +243,6 @@ hkRefPtr::~hkRefPtr() {
 namespace ns_hkxSparselyAnimatedEnum_dtor {
 struct hkxSparselyAnimatedEnum;
 
-class hkxEnum;
 struct hkxSparselyAnimatedEnum
 {
     uint8_t pad0[0x30];
@@ -423,7 +423,6 @@ struct hkxSparselyAnimatedEnum;
 struct Object2;
 struct Object3;
 
-class hkxEnum;
 struct hkxSparselyAnimatedEnum
 {
     void* m0;

@@ -13,6 +13,8 @@
 #include "fields/AnimationStreamLoadGame.h"
 #include "fields/AnimationStreamSaveGame.h"
 #include "types/BGSSaveGameBuffer.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x140f8f910
 // src: RTTI
@@ -33,13 +35,6 @@ void IAnimationStreamRead::AnimationStreamLoadGame_dtor()
 
 // @f4 0x140f8f930
 namespace ns_AnimationStreamLoadGame_DoGetVersion {
-// AnimationStreamLoadGame_DoGetVersion: calls virtual function 1 of the object held at +0x08.
-// src: reasoned (name unknown)
-class BGSLoadGameBuffer {
-public:
-    virtual void Unk00();
-    virtual void GetVersion();  // 08
-};
 
 struct AnimationStreamLoadGame {
     uint64_t unk00;  // 00
@@ -185,10 +180,6 @@ uint8_t AnimationStreamLoadGame_ReadImpl_float(uint64_t self, uint64_t arfFloat)
 
 // @f4 0x140f8faf0
 namespace ns_AnimationStreamLoadGame_ReadImpl_BSResource {
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* out, uint32_t size, uint32_t elemSize);
-};
 
 namespace BSResource {
     struct FileID {
@@ -290,9 +281,6 @@ bool AnimationStreamLoadGame::LoadGame(void* data)
 
 // @f4 0x140f8fc50
 namespace ns_AnimationStreamLoadGame_ReadImpl_SubgraphIdentifier {
-struct SubgraphIdentifier {
-    void* ulIdentifier;
-};
 
 class AnimationStreamLoadGame {
 public:

@@ -17,6 +17,7 @@
 #include "types/NiNode.h"
 #include "NiObject.h"
 #include "types/BSMagicShaderParticles.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140c7ffb0
 namespace ns_ShaderReferenceEffect_ctor {
@@ -64,7 +65,6 @@ public:
 class NiTexture;
 class TESBoundObject;
 class TESEffectShader;
-class BSEffectShaderData;
 class NiAVObject;
 class ShaderReferenceEffect : public EffectBase_ReferenceEffect_ctor {
 public:
@@ -1368,7 +1368,6 @@ void ShaderReferenceEffect::ClearTarget() {
 // @f4 0x140c81400
 namespace ns_ShaderReferenceEffect_GetStackableMatch {
 class NiTexture;
-class TESObjectCELL;
 class TESObjectREFR;
 class TESEffectShader;
 

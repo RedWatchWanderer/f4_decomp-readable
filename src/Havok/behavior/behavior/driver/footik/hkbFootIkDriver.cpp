@@ -1306,7 +1306,6 @@ unsigned int hkbCharacter::getCapabilities()
 }   // namespace ns_hkbCharacter_getCapabilities
 
 // @f4 0x14172a020
-namespace ns_hkbCharacter_isCapableOf {
 void hkbCharacter_clearUnsupportedBits(void* object, unsigned int* flags, void* extra);
 
 struct hkbCharacter {
@@ -1322,7 +1321,6 @@ bool hkbCharacter::isCapableOf(int mask)
     hkbCharacter_clearUnsupportedBits(this, &flags, 0);
     return (flags & mask) == mask;
 }
-}   // namespace ns_hkbCharacter_isCapableOf
 
 // @f4 0x14172a060
 namespace ns_hkaPose_makeAllChildrenLocalSpace {

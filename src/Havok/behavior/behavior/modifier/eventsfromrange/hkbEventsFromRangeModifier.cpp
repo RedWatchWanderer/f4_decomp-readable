@@ -16,6 +16,7 @@
 #include "types/hkbEventRangeDataArray.h"
 #include "types/hkbEventRangeData.h"
 #include "types/hkbEventPayload.h"
+#include "hkbContext.h"
 
 // @f4 0x141ed3f10
 extern uint8_t hkbEventsFromRangeModifier_vftable[];
@@ -277,7 +278,6 @@ public:
 
 
 // src: Havok (class name)
-class hkbContext;
 
 // src: Havok (class name)
 class hkbBindable : public hkReferencedObject {
@@ -356,7 +356,6 @@ public:
   char m_runtimeData[191];
   hkbNode *getNodeTemplate(const hkbNode *) const;
 };
-class hkbEventPayload : public hkReferencedObject {};
 class hkbEvent {
 public:
   int m_id;

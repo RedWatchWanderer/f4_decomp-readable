@@ -26,6 +26,7 @@
 #include "NiPointer.h"
 #include "types/PlayerCamera.h"
 #include "types/bhkCollisionQueryResultHandle.h"
+#include "NiPoint2.h"
 
 // @f4 0x140843ce0
 namespace ns_AimModelPlayerComponent_lambda_3917b636_operator_call {
@@ -76,12 +77,6 @@ bool AimModelPlayerComponent_lambda_4b841932_operator_call(void* context, Entry*
 
 // @f4 0x140843d80
 namespace ns_AimModelPlayerComponent_ctor {
-// The pair of aim offsets a player component starts from.  src: reasoned name (the aim update adds this pair to a
-// caller's two offsets and restores the pair from it).
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 // The per-actor aim model a player component owns; its own constructor builds it, so this unit only lays the block
 // out.  src: reasoned name (the aim state the component's update walks entry by entry).
@@ -111,7 +106,6 @@ extern NiPoint2 NiPoint2_ZERO;
 void AimModelPlayerComponent_ActorTargetCollector_ctor(ActorTargetCollector* aimModel);
 
 // src: RTTI (class key AimModelPlayerComponent; its vtable holds the destroy, update and offset-add entries)
-class Actor;
 class AimModelPlayerComponent {
 public:
     virtual void Destroy(bool freeMemory);

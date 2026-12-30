@@ -5473,7 +5473,6 @@ void hkbStateMachine::insertActiveEvents(const TransitionInfoArray* transitions,
 }   // namespace ns_hkbStateMachine_insertActiveEvents
 
 // @f4 0x1418a0960
-namespace ns_hkbStateMachine_sendCurrentStateOnEnter {
 struct hkbStateMachine
 {
     uint8_t unk00[0xd0];
@@ -5496,7 +5495,6 @@ void hkbStateMachine::sendCurrentStateOnEnter(void* arg)
     hkbStateMachine_StateInfo_onEnter(elements[index >> 1], arg, this);
     m_sCurrentStateIndexAndEntered |= 1;
 }
-}   // namespace ns_hkbStateMachine_sendCurrentStateOnEnter
 
 // @f4 0x1418a09b0
 namespace ns_hkbStateMachine_sendCurrentStateOnExit {

@@ -507,11 +507,6 @@ extern uint32_t hkContainerTempAllocator_s_alloc;
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-struct hkAabb16
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 struct Item
 {

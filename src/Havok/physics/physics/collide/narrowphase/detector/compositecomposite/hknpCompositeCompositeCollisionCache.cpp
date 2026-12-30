@@ -299,7 +299,6 @@ void hknpCompositeCompositeCollisionCache::init()
 }   // namespace ns_hknpCompositeCompositeCollisionCache_init
 
 // @f4 0x1418eb0e0
-namespace ns_hknpCompositeCompositeCollisionCache_resetCollisionCacheImpl {
 struct hknpCompositeCompositeCollisionCache;
 
 struct hknpCompositeCompositeCollisionCache
@@ -329,4 +328,3 @@ int hknpCompositeCompositeCollisionCache::resetCollisionCacheImpl()
     m_levelOfDetail = 0;
     return 0;
 }
-}   // namespace ns_hknpCompositeCompositeCollisionCache_resetCollisionCacheImpl

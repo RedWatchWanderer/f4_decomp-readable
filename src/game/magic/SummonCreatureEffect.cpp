@@ -905,7 +905,6 @@ struct NiPoint3
     float z;
 };
 
-class NiAVObject;
 class BGSArtObjectCloneTask;
 struct SummonPlacementEffect
 {
@@ -1343,12 +1342,6 @@ public:
 };
 
 
-// src: PC_PDB_2019
-class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
-{
-public:
-    uint8_t pad08[0x18 - 0x08];
-};
 
 // src: PC_PDB_2019 (BSTEventSink<BSAnimationGraphEvent>)
 class AnimationGraphEventSink

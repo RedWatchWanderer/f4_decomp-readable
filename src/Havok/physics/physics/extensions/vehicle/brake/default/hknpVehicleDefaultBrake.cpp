@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "types/hknpAction.h"
 #include "types/hknpTyremarksInfo.h"
+#include "types/hknpUnaryAction.h"
 
 // @f4 0x141f96200
 class hknpVehicleDriverInput {
@@ -42,10 +43,6 @@ struct hkContactPoint {
   hkVector4f m_position, m_separatingNormal;
 };
 
-class hknpUnaryAction : public hknpAction {
-public:
-  hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> m_bodyId;
-};
 class hknpWorld;
 class hknpVehicleSteering;
 class hknpVehicleEngine;

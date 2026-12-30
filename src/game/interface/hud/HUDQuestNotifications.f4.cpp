@@ -25,11 +25,12 @@
 #include "BSTSingletonSDM.h"
 #include "types/BSGFxShaderFXTarget.h"
 #include "types/HUDModeInitParams.h"
+#include "types/ApplyColorUpdateEvent.h"
+#include "types/HUDNotificationDisplayEvent.h"
 
 // @f4 0x140a83bc0
 namespace ns_HUDQuestVaultBoy_dtor {
 class BSFixedString {void* pData;public: ~BSFixedString();};
-struct ApplyColorUpdateEvent;
 class HUDQuestVaultBoySwfName;
 template<class T> class BSTEventSink {public: virtual ~BSTEventSink() {}};
 template<class T> class BSTEventSource {public: void UnregisterSink(BSTEventSink<T>*);};
@@ -220,7 +221,6 @@ namespace Scaleform {
     }
 }
 
-struct ApplyColorUpdateEvent {};
 
 extern const HUDModeInitParams& nsHUDModes_QQuestUpdateModesA();
 extern float fQuestFadePerSecond_uValue_str;
@@ -581,7 +581,6 @@ public:
         if (changed & changed) { OptionalValue=value; BroadcastEvent(); }
     }
 };
-struct ApplyColorUpdateEvent;
 class BSGFxDisplayObject : public BSGFxObject {
 public:
     virtual ~BSGFxDisplayObject();
@@ -817,7 +816,6 @@ public:
     uint8_t pad40[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
@@ -965,7 +963,6 @@ public:
  BSSpinLock DataLock;
  virtual ~BSTValueEventSink() {if(BSTSingletonSDMBase_pinstanceS_EventSource_HUDNotificationDisplayEvent)BSTSingletonSDMBase_pinstanceS_EventSource_HUDNotificationDisplayEvent->source.UnregisterSink(this);}
 };
-struct ApplyColorUpdateEvent;
 class HUDComponentBase:public BSGFxShaderFXTarget {unsigned char storage[72];public:virtual ~HUDComponentBase();};
 class HUDQuestUpdates:public HUDComponentBase {
  BSTValueEventSink<HUDNotificationDisplayEvent> QuestUpdateDisplayData;
@@ -1110,7 +1107,6 @@ void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
 
 // src: modding community (Buffout 4 PDB)
-class HUDNotificationDisplayEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>

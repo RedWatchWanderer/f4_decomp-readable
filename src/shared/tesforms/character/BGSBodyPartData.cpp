@@ -1274,7 +1274,6 @@ bool BGSBodyPart::IsHitReactionDefault() const
 }   // namespace ns_BGSBodyPart_IsHitReactionDefault
 
 // @f4 0x1405601d0
-namespace ns_BGSBodyPart_IsHitReactionEnabled {
 struct BGSBodyPart
 {
 	char pad00[0x114];
@@ -1287,7 +1286,6 @@ bool BGSBodyPart::IsHitReactionEnabled() const
 {
 	return ucField;
 }
-}   // namespace ns_BGSBodyPart_IsHitReactionEnabled
 
 // @f4 0x1405601e0
 namespace ns_BGSBodyPart_QHitReactionData {

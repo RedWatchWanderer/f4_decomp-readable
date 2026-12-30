@@ -14,6 +14,8 @@
 #include "IMovementInterface.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "shared/BSTDerivedCreator.h"
+#include "types/IPipelineStageInterface.h"
+#include "types/IMovementQueryDesiredDeltas.h"
 
 // @f4 0x1425509b0
 namespace ns_MovementHandlerAgentStorePlannerOutput_ctor {
@@ -253,11 +255,6 @@ public:
     const IMovementState* pMovementState;
 };
 
-// src: PDB 1.10.155 (destructor)
-struct IPipelineStageInterface
-{
-    virtual ~IPipelineStageInterface();
-};
 
 struct MovementHandlerUpdateDataSmallDelta;
 struct MovementHandlerOutputDataSmallDelta;
@@ -285,10 +282,6 @@ class MovementHandlerAgent : public MovementAgent, public IMovementHandlerAgent
 };
 
 
-// src: PDB 1.10.155 (base)
-class IMovementQueryDesiredDeltas : public IMovementInterface
-{
-};
 
 // src: PDB 1.10.155 (members; the two arenas before Translation are one gap)
 struct MovementHandlerUpdateDataSmallDelta

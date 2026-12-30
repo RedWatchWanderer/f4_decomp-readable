@@ -314,7 +314,6 @@ void BSGFxShaderFXTarget::CreateAndSetFiltersToColor()
 }   // namespace ns_BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor
 
 // @f4 0x1420f1e00
-namespace ns_BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint {
 extern float real_3b808081;
 
 struct Color4f {
@@ -342,7 +341,6 @@ void BSGFxShaderFXTarget::CreateAndSetFiltersToColor(uint8_t r, uint8_t g, uint8
     color.b = (float)b * scale;
     BSGFxShaderFXTarget_EnableColorMultipliers(this, &color, alpha);
 }
-}   // namespace ns_BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint
 
 // @f4 0x1420f1e70
 // src: REASONED sets or clears one field bit according to the requested state.

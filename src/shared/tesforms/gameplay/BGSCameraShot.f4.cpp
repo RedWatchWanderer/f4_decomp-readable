@@ -14,6 +14,8 @@
 #include "types/NiTransformData.h"
 #include "types/NiCamera.h"
 #include "types/NiNode.h"
+#include "BSFixedString.h"
+#include "types/TESModel.h"
 
 // @f4 0x1404a3100
 namespace ns_BGSCameraShot_InitCamera {
@@ -31,9 +33,6 @@ inline RefHandle RefHandle::get(TESObjectREFR *ref) {
     return BSUntypedPointerHandle_21_5_hNull;
   return BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(ref);
 }
-struct BSFixedString {
-  const char *pData;
-};
 extern void BSFixedString_operator_assign(BSFixedString *, const BSFixedString *);
 extern unsigned BSFixedString_QLength(const BSFixedString *);
 struct NiRTTI {
@@ -88,19 +87,6 @@ struct ModelArgs {
 };
 extern int BSModelDB_Demand_BSResource(const char *, LoadedModel **,
                          const ModelArgs &args = ModelArgs());
-class TESModel {
-public:
-  virtual ~TESModel();
-  virtual void Load();
-  virtual void Save();
-  virtual void Copy();
-  virtual void Clear();
-  virtual void SetName();
-  virtual void GetSize();
-  virtual const char *GetModel() const;
-  BSFixedString cModel;
-  char resources[32];
-};
 struct CameraNodePtr {
   NiNode *ptr;
   void set(NiNode *next) {

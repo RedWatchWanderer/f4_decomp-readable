@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "shared/QueuedFile.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "OBJ_REFR.h"
 
 // @f4 0x1403607b0
 class TESModel
@@ -104,14 +105,6 @@ public:
 class TESBoundObject;
 class TESObjectCELL;
 
-struct OBJ_REFR
-{
-    unsigned long long uiUnknown00;   // meaning unknown
-    unsigned long long uiUnknown08;   // meaning unknown
-    unsigned long long uiUnknown10;   // meaning unknown
-    unsigned long long uiUnknown18;   // meaning unknown
-    TESBoundObject* pObjectReference;   // +20
-};
 
 // The real class has more base classes from +0x20; they are not used here.
 class TESObjectREFR : public TESForm

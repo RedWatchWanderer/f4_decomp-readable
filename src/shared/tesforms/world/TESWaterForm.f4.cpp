@@ -21,6 +21,7 @@
 #include "types/BGSMaterialType.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BSWaterShaderMaterial.h"
+#include "types/DestructibleObjectData.h"
 
 // @f4 0x140489ba0
 namespace ns_TESWaterForm_ctor {
@@ -59,7 +60,6 @@ public:
     BGSLocalizedString fullName;   // +08
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
-class DestructibleObjectData;
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
 // A form's terminal.  src: PC_PDB_2019 (class name)
 class BGSTerminal;

@@ -13,6 +13,7 @@
 #include "types/hknpImmediateConstraintIdDiscriminant.h"
 #include "types/hkpConstraintAtom.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hkpConstraintQueryOut.h"
 
 // @f4 0x141760e00
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -648,7 +649,6 @@ struct hkpConstraintInfo
 };
 
 class hkpConstraintQueryIn;
-class hkpConstraintQueryOut;
 struct hkpConstraintAtom { enum SolvingMethod; };
 
 class hkpConstraintData : public hkReferencedObject

@@ -1661,11 +1661,6 @@ public:
     virtual ~BSTEventSink() {}
 };
 
-// The event source's sink and request bookkeeping (0x10 onwards).
-struct BSSpinLock
-{
-    uint8_t data[0x60];
-};
 
 void BSTEventSource_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_dtor(BSSpinLock* data);
 

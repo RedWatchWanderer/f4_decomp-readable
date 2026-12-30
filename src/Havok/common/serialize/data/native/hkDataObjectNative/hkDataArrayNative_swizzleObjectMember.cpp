@@ -6,10 +6,10 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkClass.h"
 #include "shared/hkDataClass.h"
+#include "shared/hkDataObject.h"
 
 class hkDataClassImpl;
 class hkDataObjectImpl;
-class hkDataObject;
 class hkDataWorld;
 class hkDataWorldNative;
 

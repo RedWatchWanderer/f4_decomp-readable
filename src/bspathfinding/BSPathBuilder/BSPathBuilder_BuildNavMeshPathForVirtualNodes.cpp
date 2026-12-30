@@ -19,13 +19,12 @@
 #include "types/BSNavmeshEdgeHandle.h"
 #include "types/BSNavmeshEdgeLocation.h"
 #include "types/BSPathingRequest.h"
+#include "types/ScrapHeap.h"
+#include "types/IPathBuilderTracker.h"
+#include "types/NullPathBuilderTracker.h"
 
 class BSPathingCell;
 
-class ScrapHeap {
-public:
-  void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-};
 
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
@@ -223,11 +222,6 @@ public:
 };
 extern BSPathing *BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
-class IPathBuilderTracker {
-public:
-  void Message(const char *apFormatString, ...);
-};
-class NullPathBuilderTracker : public IPathBuilderTracker {};
 
 enum RAYCASTPATH_RESULT { RAYCAST_PENDING, RAYCAST_SUCCESS, RAYCAST_FAILURE };
 

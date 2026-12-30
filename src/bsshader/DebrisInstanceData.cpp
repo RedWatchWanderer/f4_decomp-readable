@@ -14,6 +14,10 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiNode.h"
 #include "types/NiCollisionObject.h"
+#include "NiTransform.h"
+#include "NiBound.h"
+#include "types/NiTimeController.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x1428dc1a0
 namespace ns_NVFlex_DebrisInstanceData_ctor {
@@ -326,39 +330,8 @@ public:
     T* operator->() const { return object; }
 };
 
-struct NiTransform {
-    float rotation[3][4];
-    float translation[3];
-    float m_fScale;
-};
 
-struct NiBound {
-    float center[3];
-    float m_fRadius;
-};
 
-class NiTimeController;
-struct BSGeometry : NiRefObject { // src: RTTI
-    const char* name;
-    NiTimeController* controller;
-    NiExtraDataContainer* extraData;
-    NiNode* parent;
-    NiTransform local;
-    NiTransform world;
-    NiBound worldBound;
-    NiTransform previousWorld;
-    NiCollisionObject* collision;
-    uint64_t flags;
-    uint64_t userData;
-    float fFadeAmount;
-    uint32_t updateState;
-    NiBound modelBound;
-    void* properties[2];
-    void* skin;
-    void* renderData;
-    uint64_t vertexDescriptor;
-    uint16_t geometryType;
-};
 
 struct AlignedHeapStorage {
     void* data;

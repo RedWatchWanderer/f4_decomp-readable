@@ -6,19 +6,12 @@
 #define NDEBUG
 #endif
 #include <DirectXMath.h>
+#include "types/SkinnedDecalCSData.h"
 
 // src: PC_PDB_2019 0x140731d70
 using namespace DirectX;
 
 
-struct SkinnedDecalCSData {
-    unsigned int IndexCount;
-    unsigned int VertCount;
-    unsigned int Stride;
-    unsigned __int64 VertexDesc;
-    char pad18[0x30];
-    NiPoint3 geomPosition;
-};
 
 struct Offs7 { unsigned int v[7]; };
 struct DecalConstantBuffer {

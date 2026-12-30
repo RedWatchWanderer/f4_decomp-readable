@@ -17,6 +17,7 @@
 #include "shared/BSDataBufferHeapAllocator.h"
 #include "shared/BSTDataBuffer.h"
 #include "types/BSFixedStringCS.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140050470
 namespace ns_BGSMod_Template_Item_Data_ClearName {
@@ -596,7 +597,6 @@ namespace ns_BGSMod_Template_Item_Load {
 // src: PC_PDB_2019 0x140050d00
 // Shared/FormComponents/BGSMod_Template.cpp
 
-class BGSKeyword;
 
 namespace BSStreamer
 {
@@ -872,9 +872,6 @@ public:
     unsigned char cFormType;
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 
 class TESFullName : public BaseFormComponent
@@ -1671,7 +1668,6 @@ ManagedBufferCursor* InitializeManagedBufferCursor(ManagedBufferCursor* buffer, 
 
 // @f4 0x140052390
 namespace ns_BGSMod_Template_Item_ctor_Data_2 {
-class BGSKeyword;
 
 class BGSLocalizedString {
 public:

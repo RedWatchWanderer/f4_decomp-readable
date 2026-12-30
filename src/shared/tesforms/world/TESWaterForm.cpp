@@ -24,6 +24,7 @@
 #include "types/BGSMaterialType.h"
 #include "types/TESFullName.h"
 #include "types/TESImageSpace.h"
+#include "types/TESTexture.h"
 
 // @f4 0x1404883f0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1038,11 +1039,6 @@ union FormLink
     }
 };
 
-struct TESTexture
-{
-    void* textureClass;
-    const char* TextureName;
-};
 
 struct WaterShaderData
 {

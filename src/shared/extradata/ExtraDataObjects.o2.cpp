@@ -37,6 +37,8 @@
 #include "havok_base.h"
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
+#include "types/SubGraphData.h"
+#include "types/BGSRefAliasInstanceData.h"
 
 // @f4 0x1400d8a70
 namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Begin {
@@ -727,28 +729,6 @@ void ClearArrayElements16(void* storage, uint32_t first, uint32_t count)
 
 // @f4 0x1400d9200
 namespace ns_BSTArray_ConstructDefaultItems_SubGraphData {
-struct SubGraphData
-{
-    void* Identifier;
-    uint32_t primaryFlags;
-    uint32_t primarySize;
-    void* ActorKeywordA_ExtendedBuffer_Core_Buffer;
-    void* secondaryData;
-    uint32_t secondaryFlags;
-    uint32_t secondarySize;
-    void* TargetKeywordA_ExtendedBuffer_Core_Buffer;
-    void* tertiaryData;
-    uint32_t tertiaryFlags;
-    uint32_t tertiarySize;
-    void* AnimationPathA_ExtendedBuffer_Core_Buffer;
-    void* tertiaryInlineStorage;
-    uint32_t eRole;
-    uint32_t entryFlags;
-    void* GraphName;
-    void* owner;
-    uint16_t OwnedRaceIndex;
-    bool bFirst;
-};
 
 struct EntryArray
 {
@@ -2341,12 +2321,6 @@ struct Item24Array {
     BSTArrayBase base;
 };
 
-// A 24-byte item of three words.
-struct BGSRefAliasInstanceData {
-    uint64_t pQuest;
-    uint64_t pAlias;
-    uint64_t pInstancedPackagesA;
-};
 
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* items, uint32_t capacity,
                    uint32_t index, uint32_t itemSize);
@@ -5611,9 +5585,6 @@ namespace ns_hknpWorld_getMotion {
 // addr: 0x1400de610
 // src: reasoned name -- read-locked motion lookup by motion id
 
-struct hknpMotion {
-    char pad[0x80];
-};
 
 struct hknpMotionId {
     int32_t m_value;

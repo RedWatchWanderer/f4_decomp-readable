@@ -1329,11 +1329,6 @@ void IOManager::UnregisterAllResourceDB()
 
 // @f4 0x141ca41d0
 namespace ns_IOManager_Notify {
-struct BSSpinLock
-{
-    uint32_t OwningThread;
-    uint32_t uiLockCount;
-};
 
 struct EventCode
 {
@@ -4103,9 +4098,6 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_ctor()
 namespace ns_BSTaskManagerTaskCycleComleteEvent_ctor {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct BSTaskManagerTaskCycleComleteEvent {
-    unsigned long NotifyThread;  // 00
-};
 
 // src: Windows import (GetCurrentThreadId); records the calling thread and returns the object. Name unknown.
 BSTaskManagerTaskCycleComleteEvent* BSTaskManagerTaskCycleComleteEvent_ctor(BSTaskManagerTaskCycleComleteEvent* owner)

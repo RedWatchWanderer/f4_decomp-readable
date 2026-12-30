@@ -33,6 +33,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSInputEnableManager.h"
 #include "TESForm.h"
+#include "types/PlayerCamera.h"
 
 // @f4 0x1413bfb20
 namespace ns_BGSGameBindings_lambda_3917b636_operator_call {
@@ -3768,7 +3769,6 @@ void GameScript_BindGameToScript_st_Game_ServeTime_Game_ServeTime()
 
 // @f4 0x1413c5910
 namespace ns_GameScript_BindGameToScript_st_Game_SetCameraTarget_Game_SetCameraTarget {
-class PlayerCamera { public: void SetCameraTarget(Actor*); };
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 void GameScript_BindGameToScript_st_Game_SetCameraTarget_Game_SetCameraTarget(void*, void*, void*, Actor* target)

@@ -172,7 +172,6 @@ bool NiQuaternionInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, 
 
 // @f4 0x141c43b20
 namespace ns_NiQuaternionInterpolator_GetChannelPosed {
-class NiRotData;
 struct NiQuaternionInterpolator
 {
     uint8_t unknown000[0x18];

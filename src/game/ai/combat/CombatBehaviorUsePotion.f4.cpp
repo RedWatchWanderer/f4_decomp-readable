@@ -25,6 +25,9 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "shared/CombatBehaviorStack.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatObjectSharedSaveLoadManager.h"
+#include "TESForm.h"
 
 // @f4 0x1411d72b0
 namespace ns_CombatBehaviorContextUsePotion_UsePotion {
@@ -1130,12 +1133,9 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>::Enter(
 
 // @f4 0x1411d8b40
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextUsePotion {
-class CombatBehaviorTreeNode;
 
 
 
-class CombatObjectSaveLoadManager;
-class CombatObjectSharedSaveLoadManager;
 
 class CombatRefBase {
 public:
@@ -1176,11 +1176,6 @@ public:
 
 struct SingletonArray_141164350 { uint64_t aBase[3]; uint32_t uiDataSize; };
 SingletonArray_141164350* GetSingletonArray_141164350();
-class TESForm {
-public:
-    virtual ~TESForm();
-    static TESForm* GetFormByNumericID(uint32_t auiFormID);
-};
 class AlchemyItem : public TESForm {};
 class CombatBehaviorContextMagic {
 public:

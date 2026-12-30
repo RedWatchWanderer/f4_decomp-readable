@@ -8,6 +8,7 @@
 #include <string.h>
 #include <new>
 #include "shared/TESRegionList.h"
+#include "types/TESConditionItem.h"
 
 // @f4 0x14010e450
 namespace ns_TESDataHandler_dtor {
@@ -505,7 +506,6 @@ class TESForm_ctor_ {
     uint16_t revision;
     uint8_t formType;
 };
-class TESConditionItem;
 struct TESCondition {
     TESCondition();
     TESConditionItem* pHead;

@@ -5,18 +5,11 @@
 #include "BSSoundHandle.h"
 #include "shared/BSISoundOutputModel.h"
 #include "shared/BSAudioManager.h"
+#include "shared/BSIAudioEffectChain.h"
 
 // @f4 0x141ac8040
-namespace ns_BSSoundHandle_Play {
 void* BSAudioManager_QInstance();  // the audio manager
 
-// src: reasoned; a sound handle (manager id, cached flag, state)
-struct BSSoundHandle {
-    int iSoundID;              // 00
-    bool bAssumeSuccess;         // 04
-    unsigned char eState; // 05
-    bool Play();
-};
 
 void BSAudioManager_Play(void* manager, int id);
 
@@ -31,18 +24,12 @@ bool BSSoundHandle::Play()
     }
     return false;
 }
-}   // namespace ns_BSSoundHandle_Play
 
 // @f4 0x141ac8080
 namespace ns_BSSoundHandle_PlayAfter {
 extern "C" void* BSAudioManager_QInstance(void* self);
 extern "C" void BSAudioManager_PlayAfter(void* self, uint32_t id, void* ptr);
 
-struct BSSoundHandle {
-    uint32_t iSoundID;
-    uint8_t bAssumeSuccess;
-    uint8_t eState;
-};
 
 extern "C" bool BSSoundHandle_PlayAfter(BSSoundHandle* self, void* ptr)
 {
@@ -58,16 +45,8 @@ extern "C" bool BSSoundHandle_PlayAfter(BSSoundHandle* self, void* ptr)
 }   // namespace ns_BSSoundHandle_PlayAfter
 
 // @f4 0x141ac80d0
-namespace ns_BSSoundHandle_Pause {
 void* BSAudioManager_QInstance();  // the audio manager
 
-// src: reasoned; a sound handle (manager id, cached flag, state)
-struct BSSoundHandle {
-    int iSoundID;              // 00
-    bool bAssumeSuccess;         // 04
-    unsigned char eState; // 05
-    bool Pause();
-};
 
 void BSAudioManager_Pause(void* manager, int id);
 
@@ -82,19 +61,10 @@ bool BSSoundHandle::Pause()
     }
     return false;
 }
-}   // namespace ns_BSSoundHandle_Pause
 
 // @f4 0x141ac8110
-namespace ns_BSSoundHandle_Stop {
 void* BSAudioManager_QInstance();  // the audio manager
 
-// src: reasoned; a sound handle (manager id, cached flag, state)
-struct BSSoundHandle {
-    int iSoundID;              // 00
-    bool bAssumeSuccess;         // 04
-    unsigned char eState; // 05
-    bool Stop();
-};
 
 void BSAudioManager_Stop(void* manager, int id);
 
@@ -109,7 +79,6 @@ bool BSSoundHandle::Stop()
     }
     return false;
 }
-}   // namespace ns_BSSoundHandle_Stop
 
 // @f4 0x141ac8150
 namespace ns_BSSoundHandle_IsPlaying {
@@ -177,16 +146,8 @@ bool BSSoundHandle::BSSoundHandle_IsPaused() const
 }   // namespace ns_BSSoundHandle_IsPaused
 
 // @f4 0x141ac81f0
-namespace ns_BSSoundHandle_IsValid {
 void* BSAudioManager_QInstance();  // the audio manager
 
-// src: reasoned; a sound handle (manager id, cached flag, state)
-struct BSSoundHandle {
-    int iSoundID;              // 00
-    bool bAssumeSuccess;         // 04
-    unsigned char eState; // 05
-    bool IsValid() const;
-};
 
 bool BSAudioManager_IsValid(void* manager, int id);
 
@@ -199,7 +160,6 @@ bool BSSoundHandle::IsValid() const
     }
     return false;
 }
-}   // namespace ns_BSSoundHandle_IsValid
 
 // @f4 0x141ac8220
 namespace ns_BSSoundHandle_GetSoundType {
@@ -229,16 +189,8 @@ unsigned int BSSoundHandle::GetSoundType()
 }   // namespace ns_BSSoundHandle_GetSoundType
 
 // @f4 0x141ac8250
-namespace ns_BSSoundHandle_GetLoopType {
 void* BSAudioManager_QInstance();  // the audio manager
 
-// src: reasoned; a sound handle (manager id, cached flag, state)
-struct BSSoundHandle {
-    int iSoundID;              // 00
-    bool bAssumeSuccess;         // 04
-    unsigned char eState; // 05
-    int GetLoopType() const;
-};
 
 unsigned int BSAudioManager_GetSoundType(void* manager, int id);
 
@@ -258,7 +210,6 @@ int BSSoundHandle::GetLoopType() const
     }
     return 0;
 }
-}   // namespace ns_BSSoundHandle_GetLoopType
 
 // @f4 0x141ac82c0
 namespace ns_BSSoundHandle_IsEnvelopeLoop {
@@ -324,7 +275,6 @@ void BSSoundHandle_SetOutputModel(BSSoundHandle* handle, const BSISoundOutputMod
 
 // @f4 0x141ac83a0
 namespace ns_BSSoundHandle_SetEffectChain {
-class BSIAudioEffectChain;
 void* BSAudioManager_QInstance();  // the audio manager
 
 // src: reasoned; a sound handle (manager id, cached flag, state)
@@ -362,16 +312,8 @@ void BSSoundHandle_SetReverbIndex(const uint32_t* handle, bool enable)
 }   // namespace ns_BSSoundHandle_SetReverbIndex
 
 // @f4 0x141ac8420
-namespace ns_BSSoundHandle_GetVolume {
 void* BSAudioManager_QInstance();  // the audio manager
 
-// src: reasoned; a sound handle (manager id, cached flag, state)
-struct BSSoundHandle {
-    int iSoundID;              // 00
-    bool bAssumeSuccess;         // 04
-    unsigned char eState; // 05
-    float GetVolume() const;
-};
 
 float BSAudioManager_GetVolume(void* manager, int id);
 
@@ -384,7 +326,6 @@ float BSSoundHandle::GetVolume() const
     }
     return 0.0f;
 }
-}   // namespace ns_BSSoundHandle_GetVolume
 
 // @f4 0x141ac8450
 namespace ns_BSSoundHandle_SetVolume {

@@ -31,6 +31,8 @@
 #include "hknpSolverInfo.h"
 #include "types/hkLocalFrame.h"
 #include "types/hkSurfaceConstraintInteraction.h"
+#include "types/hknpMaterialLibrary.h"
+#include "types/hkSimplePropertyValue.h"
 
 // @f4 0x141a6c0a0
 namespace ns_hkMath_quadCos_hknpCharacterProxy {
@@ -1203,7 +1205,6 @@ hknpCharacterProxy_getInternals::hknpCharacterProxy_getInternals()
 
 // @f4 0x141a6e270
 namespace ns_hknpCharacterProxyInternals_QueryCollector_ctor {
-class hknpMaterialLibrary;
 extern void* const hknpCollisionQueryCollector_vftable[];
 extern void* const hknpCharacterProxyInternals_QueryCollector_vftable[];
 extern __m128 g_vectorfConstants_34_m128_f32_0;
@@ -1808,7 +1809,6 @@ struct hkMemoryRouter {
     hkLifoAllocator m_stack;
 };
 
-struct hkSurfaceConstraintInteraction { uint64_t d[2]; };
 
 hkSurfaceConstraintInteraction* hkAllocateStack_hkSurfaceConstraintInteraction(int numElems) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -1949,10 +1949,6 @@ namespace ns_hknpWorld_setBodyProperty_hknpCharacterProxyProperty {
 // addr: 0x14063fbd0
 // src: public symbol names, PC_PDB_2019 0x14063fbd0
 
-struct hknpBodyId {
-    unsigned int m_value;
-    hknpBodyId() {}
-};
 
 struct hknpThreadSafetyCheck {
     uint8_t unk00[8];
@@ -2052,13 +2048,6 @@ struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDisc
 {
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    hkUint32 m_memSizeAndRefCount;
-};
 
 
 class hknpCharacterProxy;
@@ -2068,10 +2057,6 @@ struct hknpCharacterProxyProperty
     hknpCharacterProxy* m_proxyController;
 };
 
-struct hkSimplePropertyValue
-{
-    hkUint64 m_data;
-};
 
 class hknpBody;
 class hknpWorld;
@@ -2675,10 +2660,6 @@ struct HeapAllocator {
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
 extern char hkContainerHeapAllocator_s_alloc[];
 
-// A 16-byte element.
-struct hkSurfaceConstraintInteraction {
-    float v[4];
-};
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
 struct HavokArray {
@@ -3193,7 +3174,6 @@ void Array::hkArrayBase_hkSurfaceConstraintInfo_clearAndDeallocate(hkMemoryAlloc
 
 // @f4 0x141a704b0
 namespace ns_hkArrayBase_hkSurfaceConstraintInteraction_clearAndDeallocate {
-struct hkSurfaceConstraintInteraction { void* agent; void* collidable; };
 struct hkMemoryAllocator {
     virtual void slot0();
     virtual void blockAlloc();

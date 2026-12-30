@@ -42,6 +42,7 @@
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
 #include "types/TESRace.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x1406c38a0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1607,11 +1608,6 @@ public:
     static bool ContainerCanHoldType(ENUM_FORM_ID aeType);
 };
 
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 struct OBJ_REFR
 {
@@ -2850,7 +2846,6 @@ extern "C" uint64_t BSPathingSolution_GetLastNode_BGSProcedureActivate(BSPathing
 }
 
 // @f4 0x1406c7e30
-namespace ns_TESPackage_GetMustComplete {
 struct TESPackage
 {
     unsigned __int64 unk00;
@@ -2865,7 +2860,6 @@ unsigned char TESPackage::GetMustComplete() const
     unsigned char bits = static_cast<unsigned char>(PackData_iPackFlags >> 2);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
-}   // namespace ns_TESPackage_GetMustComplete
 
 // @f4 0x1406c7e40
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureActivateParamTypes {
@@ -3005,7 +2999,6 @@ void* CustomActorPackageData::QPackageData() {
 }   // namespace ns_CustomActorPackageData_QPackageData
 
 // @f4 0x1406c8020
-namespace ns_ActorPackage_QPreferredSpeed {
 struct ActorPackage {
     uint64_t PackageLock;
     uint64_t pPackage;
@@ -3021,7 +3014,6 @@ struct ActorPackage {
 unsigned int ActorPackage::QPreferredSpeed() {
     return ucPreferredSpeed;
 }
-}   // namespace ns_ActorPackage_QPreferredSpeed
 
 // @f4 0x1406c8030
 namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureActivateParamTypes_QType {

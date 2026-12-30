@@ -8,6 +8,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "shared/BGSEquipIndex.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 template<class T> class NiPointer {
     T *m_pObject;
@@ -157,7 +158,6 @@ public:
     BSGFxDisplayObject *pParentDisplayObject;
     unsigned __int64 InitialState;
 };
-struct ApplyColorUpdateEvent;
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
     BSGFxObject ShaderFX;

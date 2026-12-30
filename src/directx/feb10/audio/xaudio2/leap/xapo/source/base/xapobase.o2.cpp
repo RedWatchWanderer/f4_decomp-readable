@@ -2,16 +2,11 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "types/XAPO_REGISTRATION_PROPERTIES.h"
+#include "types/CXAPOBase.h"
 
 // @f4 0x141b00f54
-struct XAPO_REGISTRATION_PROPERTIES {
-    uint8_t unk00[0x42c];
-};
 
-struct CXAPOBase {
-    void* unk00;
-    const XAPO_REGISTRATION_PROPERTIES* m_pRegistrationProperties;
-};
 
 extern "C" void* (*imp_CoTaskMemAlloc)(uint64_t size);
 extern "C" void memcpy_2(void* dest, const void* src, uint64_t size);

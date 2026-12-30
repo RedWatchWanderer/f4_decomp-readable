@@ -24,6 +24,14 @@
 #include "types/BSShaderProperty.h"
 #include "NiAVObject.h"
 #include "types/NiAlphaProperty.h"
+#include "types/BSLightingShaderPropertyFloatController.h"
+#include "types/BSLightingShaderPropertyUShortController.h"
+#include "types/BSLightingShaderPropertyColorController.h"
+#include "types/BSNiAlphaPropertyTestRefController.h"
+#include "types/NiSkinInstance.h"
+#include "types/BSWaterShaderProperty.h"
+#include "NiPoint2.h"
+#include "types/BSShaderMaterial.h"
 
 // @f4 0x1427bd630
 namespace ns_BSShaderData_ctor {
@@ -69,10 +77,6 @@ struct BSGraphics {
 };
 
 class BSShaderTextureSet;
-class BSLightingShaderPropertyFloatController;
-class BSLightingShaderPropertyUShortController;
-class BSLightingShaderPropertyColorController;
-class BSNiAlphaPropertyTestRefController;
 
 template <class T, class Allocator>
 struct BSTArray {
@@ -333,54 +337,6 @@ BSShaderData::BSShaderData()
 
 // @f4 0x1427be080
 namespace ns_BSShaderData_SetupShaderFlags {
-struct BSShaderData {
-  unsigned char settingsBeforeSpecular[0x8];
-  bool bSpecularEnabled;
-  unsigned char settingsBeforeVertexColors[0x85];
-  bool bVertexColors;
-  unsigned char settingsBeforeModelSpaceNormals[0x1];
-  bool bModelSpaceNormals;
-  bool bDecal;
-  bool bExternalEmittance;
-  bool bHideSecret;
-  bool bNoFade;
-  bool bDismemberment;
-  bool bFacegen;
-  bool SkinTint;
-  bool bHair;
-  bool bTwoSided;
-  bool bTree;
-  bool bBloodEnabled;
-  unsigned char settingsBeforeEffectLighting[0x1];
-  bool bEffectLightingEnabled;
-  bool bCastShadows;
-  unsigned char settingsBeforeScreenDoorAlphaFade[0x1];
-  bool bDissolveFade;
-  bool bGlowmap;
-  unsigned char settingsBeforeWireframe[0x2];
-  bool bNonOccluder;
-  bool bSkewSpecularAlpha;
-  bool Tessellate;
-  unsigned char settingsBeforeAnisotropicLighting[0x11];
-  bool bAnisoLighting;
-  bool bZBufferWrite;
-  bool bZBufferTest;
-  bool bRefraction;
-  unsigned char settingsBeforeRefractionFalloff[0x4];
-  bool bRefractionFalloff;
-  unsigned char settingsBeforeMultilayerParallax[0x89];
-  bool bMultiLayerParallax;
-  unsigned char settingsBeforeEnvironmentMap[0x2f];
-  bool bEnvironmentMapping;
-  unsigned char settingsBeforeFalloff[0x14];
-  bool bFalloffEnabled;
-  bool bRGBFalloffEnabled;
-  unsigned char settingsBeforeSoftEffect[0x13];
-  bool bSoftEnabled;
-  unsigned char settingsBeforePaletteColor[0x17];
-  bool bGrayscaleToPaletteColor;
-  bool bGrayscaleToPaletteAlpha;
-};
 struct NiTriShape;
 struct BSTriShape;
 struct ShapeDispatch {
@@ -394,12 +350,10 @@ struct NiAVObject {
   unsigned char sceneObject[0x100];
   unsigned __int64 m_uFlags;
 };
-class NiColorA;
 struct NiTriShapeData {
   unsigned char geometry[0x40];
   NiColorA* colors;
 };
-class NiSkinInstance;
 struct NiTriShape : NiAVObject {
   unsigned char geometryState[0x20];
   NiTriShapeData *data;
@@ -414,7 +368,6 @@ struct BSTriShape : NiAVObject {
     return static_cast<unsigned>((vertexDesc >> 22) & 60);
   }
 };
-struct BSShaderProperty;
 extern void BSShaderProperty_SetFlag(BSShaderProperty *, unsigned int, bool);
 
 void BSShaderData_SetupShaderFlags(BSShaderData &options, BSShaderProperty *property,
@@ -480,20 +433,7 @@ void BSShaderData_SetupShaderFlags(BSShaderData &options, BSShaderProperty *prop
 
 // @f4 0x1427be450
 namespace ns_BSShaderData_SetupWaterShaderFlags {
-struct BSShaderData {
-    uint8_t unk000[0x188];
-    uint8_t bReflectionsEnabled;
-    uint8_t bSilhouetteReflectionsEnabled;
-    uint8_t bRefractionsEnabled;
-    uint8_t bDepthEnabled;
-    uint8_t bVertexUVEnabled;
-    uint8_t bVertexAlphaDepthEnabled;
-};
 
-struct BSWaterShaderProperty {
-    uint8_t unk00[0x70];
-    uint32_t uiWaterFlags;
-};
 
 void BSShaderData_SetupWaterShaderFlags(BSShaderData* source, BSWaterShaderProperty* target)
 {
@@ -647,10 +587,6 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSFixedString_operator_assign(void* self, void* str);
 
 class BSShaderTextureSet;
-struct BSShaderData {
-    uint8_t unk00[0x1d0];
-    BSShaderTextureSet* spTextureSet;
-};
 
 extern "C" void BSShaderData_SetupTexturesSkyShader(BSShaderData* self, uint8_t* obj)
 {
@@ -668,26 +604,8 @@ extern "C" void BSShaderData_SetupTexturesSkyShader(BSShaderData* self, uint8_t*
 
 // @f4 0x1427bf030
 namespace ns_BSShaderData_LoadBinary {
-// Three float channels.  src: symbol map (the bound colour reader's signature names this type)
-struct NiColor {
-  float r;
-  float g;
-  float b;
-};
 
-// Four float channels.
-struct NiColorA {
-  float r;
-  float g;
-  float b;
-  float a;
-};
 
-// A pair of floats.
-struct NiPoint2 {
-  float x;
-  float y;
-};
 
 // A heap array of controller pointers: the allocator block, then the element count.
 struct ControllerArray {
@@ -776,7 +694,6 @@ struct BSShaderTextureSet {
 
 // The serialized state of one shader material.
 // src: PC_PDB_2019 0x1427bf030
-class BSNiAlphaPropertyTestRefController;
 struct BSShaderData {
   uint32_t refCount;
   // src: PC_PDB_2019 0x1427bf030
@@ -1227,15 +1144,7 @@ void BSShaderData_LoadBinary(BSShaderData *shaderData, ScrapStreamer &arStreamer
 
 // @f4 0x1427c0720
 namespace ns_BSShaderData_SaveBinary {
-struct NiColor {
-    float r;
-    float g;
-    float b;
-};
 
-struct BSFixedString {
-    const char* pData;
-};
 
 struct BSShaderTextureSet {
     const void* const* dispatch;
@@ -1651,16 +1560,8 @@ static_assert(offsetof(Value, comments_) == 16, "JSON comments offset");
 static_assert(offsetof(Value, start_) == 24, "JSON start offset");
 static_assert(offsetof(Value, limit_) == 32, "JSON end offset");
 
-struct NiColor {
-    float r;
-    float g;
-    float b;
-};
 
 struct StringPoolEntry;
-struct BSFixedString {
-    StringPoolEntry* pData;
-};
 
 struct BSTextureSet;
 struct TextureSetDispatch {
@@ -2378,7 +2279,6 @@ void BSShaderData::ApplyMaterialData(BSGeometry * apTarget, bool abSwap)
 namespace ns_BSShaderData_CopyTemplateData {
 // src: PC_PDB_2019 0x1427c4800
 
-struct NiPoint2 { float u; float v; };
 struct MaterialTextureSet {
     virtual void Destroy();
     virtual void Release();
@@ -2395,7 +2295,6 @@ struct MaterialTextureSet {
 };
 
 
-class BSNiAlphaPropertyTestRefController;
 struct BSShaderData {
     uint32_t uiRefCount;
     uint32_t eLightingShader;
@@ -5180,12 +5079,6 @@ void BSEffectShaderProperty::SetLightingInfluence(float afArg1)
 }   // namespace ns_BSEffectShaderProperty_SetLightingInfluence
 
 // @f4 0x1427ca120
-namespace ns_NiAVObject_SetNoOcclusion {
-struct NiAVObject {
-    char pad00[0x108];
-    uint64_t m_uFlags;  // 108
-    void SetNoOcclusion(bool set);
-};
 
 // Sets or clears bit 48 of the flags at +0x108.
 void NiAVObject::SetNoOcclusion(bool set)
@@ -5196,7 +5089,6 @@ void NiAVObject::SetNoOcclusion(bool set)
         m_uFlags &= ~0x1000000000000ull;
     }
 }
-}   // namespace ns_NiAVObject_SetNoOcclusion
 
 // @f4 0x1427ca150
 namespace ns_BSEffectShaderProperty_SetNormalTextureFilename {
@@ -5385,12 +5277,6 @@ struct NiColor
     uint32_t b;
 };
 
-class BSShaderMaterial;
-struct BSLightingShaderProperty
-{
-    uint8_t unk00[0x58];
-    BSShaderMaterial* pMaterial;
-};
 
 struct TargetStruct
 {
@@ -5512,7 +5398,6 @@ void BSLightingShaderProperty::BSLightingShaderProperty_SetSubSurfaceLightRollof
 }   // namespace ns_BSLightingShaderProperty_SetSubSurfaceLightRolloff
 
 // @f4 0x1427ca220
-namespace ns_BSGrassShaderProperty_SetTextureFile {
 struct BSGrassShaderProperty;
 
 struct BSGrassShaderProperty
@@ -5528,7 +5413,6 @@ void BSGrassShaderProperty::SetTextureFile()
 {
     BSFixedString_operator_assign(&me8);
 }
-}   // namespace ns_BSGrassShaderProperty_SetTextureFile
 
 // @f4 0x1427ca230
 namespace ns_BSLightingShaderProperty_SetTextureSet {

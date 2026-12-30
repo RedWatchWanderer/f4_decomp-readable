@@ -1624,9 +1624,6 @@ public:
     __m128 m_quad;
 };
 
-class hkcdVertex : public hkVector4f
-{
-};
 
 class Transform;
 

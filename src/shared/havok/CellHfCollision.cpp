@@ -4729,10 +4729,6 @@ void hkRefPtrArray::pushBack(const hkRefPtr<const hkReferencedObject>& value)
 namespace ns_hkArray_hknpMaterial_hkContainerHeapAllocator_pushBack {
 class Object;
 
-struct hknpMaterial
-{
-    uint8_t data[0x50];
-};
 
 struct EntryArray
 {

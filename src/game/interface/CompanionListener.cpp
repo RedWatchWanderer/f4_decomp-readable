@@ -1358,27 +1358,6 @@ void BSTArray_RemoveFast_BSTEventSink_CompanionMenuEnabled(void* storage, uint32
 
 // @f4 0x140a01280
 namespace ns_BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent {
-struct BSSpinLock
-{
-    long OwningThread;
-    long uiLockCount;
-
-    void Unlock()
-    {
-        const long count = uiLockCount;
-        const long remaining = count - 1;
-        if (remaining == 0)
-        {
-            OwningThread = 0;
-            _mm_mfence();
-            _InterlockedCompareExchange(&uiLockCount, 0, count);
-        }
-        else
-        {
-            _InterlockedDecrement(&uiLockCount);
-        }
-    }
-};
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 

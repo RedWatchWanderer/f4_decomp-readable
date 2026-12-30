@@ -20,6 +20,7 @@
 #include "types/hkSecondaryCommandDispatcher.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hknpBodyIdPair.h"
+#include "types/hknpActionManager.h"
 
 // @f4 0x141d88e60
 namespace ns_bhkCollisionFilter_IsCollisionEnabled {
@@ -230,7 +231,6 @@ class hknpInternalCommandProcessor;
 class hknpPostCollideTask;
 class hknpPostSolveTask;
 class hknpSimulationContext;
-class hknpActionManager;
 
 // src: PC_PDB_2019 0x141d890b0
 class hknpWorld : public hkReferencedObject

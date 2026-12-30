@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1405a5510
-namespace ns_TESFaction_GetPCAnEnemy {
 // Object whose refresh request is stored as a single bit in its flag word.
 struct TESFaction {
     virtual void v00();
@@ -63,7 +62,6 @@ bool TESFaction::GetPCAnEnemy()
     } while (false);
     return pending;
 }
-}   // namespace ns_TESFaction_GetPCAnEnemy
 
 // @f4 0x1405a60f0
 namespace ns_TESFaction_IsPlayerResistingArrest {

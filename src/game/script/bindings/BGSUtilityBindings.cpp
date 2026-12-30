@@ -1606,10 +1606,6 @@ namespace ns_BSScript_NativeFunction1_ctor_BGSUtilityBindings {
 // Thread's memory-context id.
 extern __declspec(thread) int etMemContextS;
 
-struct BSFixedString
-{
-    void* data;
-};
 
 // A script type id: the raw kind in the low half of a pointer-sized value.
 union TypeInfo
@@ -2442,10 +2438,6 @@ StaticFunctionTagLatentNativeFunction3::StaticFunctionTagLatentNativeFunction3(c
 
 // @f4 0x1414553c0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];

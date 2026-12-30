@@ -8,13 +8,13 @@
 #include "shared/IAIWorldLocation.h"
 #include "BSHandleRefObject.h"
 #include "types/ActorPackageData.h"
+#include "types/CachedValues.h"
 
 // @f4 0x140e2bcb0
 class TESPackage;
 class MiddleLowProcessData;
 class MiddleHighProcessData;
 class HighProcessData;
-class CachedValues;
 class ObjectstoAcquire;
 class TESBoundObject;
 class BGSListForm;

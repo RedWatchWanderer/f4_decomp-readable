@@ -32,6 +32,7 @@
 #include "types/ActorKnowledge.h"
 #include "types/ActorKnowledgeCompare.h"
 #include "types/DetectionListener.h"
+#include "AITimeStamp.h"
 
 // @f4 0x140f5f9b0
 namespace ns_DetectionManager_lambda_3917b636_operator_call {
@@ -1097,21 +1098,6 @@ namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_Add {
 class DetectionState : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<DetectionState>, BSTArrayHeapAllocator>
 struct DetectionStateNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1184,29 +1170,7 @@ public:
     T* operator->() const { return m_pObject; }
 };
 
-// The value the knowledge heap is ordered by.  src: PDB 2019-10-20
-class AITimeStamp
-{
-public:
-    float fTimeStamp; // 0x00
-};
 
-// What the detection manager remembers about one actor.  src: PDB 2019-10-20
-class ActorKnowledge
-{
-public:
-    uint64_t m_unk00;             // 0x00
-    uint64_t m_unk08;             // 0x08
-    uint64_t m_unk10;             // 0x10
-    uint64_t m_unk18;             // 0x18
-    uint64_t m_unk20;             // 0x20
-    uint64_t m_unk28;             // 0x28
-    uint64_t m_unk30;             // 0x30
-    uint64_t m_unk38;             // 0x38
-    uint64_t m_unk40;             // 0x40
-    uint32_t m_unk48;             // 0x48
-    AITimeStamp m_kValue; // 0x4C
-};
 
 
 // The engine's dynamic array over a heap block: data at 0, capacity at 8, size at 0x10.

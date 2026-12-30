@@ -31,6 +31,11 @@
 #include "types/NiInterpolator.h"
 #include "types/NiRTTI.h"
 #include "types/NiTimeController.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiTriStrips.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x141c54f00
 namespace ns_NiExtraDataController_CopyMembers {
@@ -49,10 +54,6 @@ struct NiExtraDataController
     void CopyMembers(Arg1* apArg1);
 };
 
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct Arg1
 {
@@ -116,41 +117,13 @@ namespace ns_NiExtraDataController_RegisterStreamables {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiSwitchNode;
-class NiTriStrips;
-class NiTriBasedGeom;
-class NiTriShape;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiStream;
 
 
-// Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
-// declared in reverse, the order Visual C++ gives their slots).
-class NiStream
-{
-public:
-    virtual ~NiStream();
-    virtual bool Load(const char* fileName);
-    virtual bool Load(char* buffer, uint64_t bufferSize);
-    virtual bool Load(NiBinaryStream* input);
-    virtual bool Save(const char* fileName);
-    virtual bool Save(char*& buffer, uint64_t& bufferSize);
-    virtual bool Save(NiBinaryStream* output);
-    virtual bool RegisterFixedString(const BSFixedString& string);
-    virtual bool RegisterSaveObject(NiObject* object);
-    virtual void ChangeObject(NiObject* newObject);
-    virtual uint32_t GetLinkIDFromObject(const NiObject* object) const;
-    virtual void SaveLinkID(const NiObject* object);
-
-    unsigned char unknown008[0x398];
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
-};
 
 // src: RTTI (NiSingleInterpController)
 class NiSingleInterpController : public NiObject
@@ -182,10 +155,6 @@ bool NiExtraDataController::RegisterStreamables(NiStream& stream)
 namespace ns_NiExtraDataController_SaveBinary {
 struct NiExtraDataController;
 
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct NiExtraDataController
 {
@@ -441,10 +410,6 @@ struct NiExtraData
     long references;
 };
 
-struct BSFixedString
-{
-    const char* pData;
-};
 
 struct NiTimeController
 {
@@ -551,10 +516,6 @@ NiExtraDataController* NiExtraDataController_ctor_BSFixedString(NiExtraDataContr
 
 // @f4 0x141c553b0
 namespace ns_NiExtraDataController_ctor {
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct NiExtraDataController
 {

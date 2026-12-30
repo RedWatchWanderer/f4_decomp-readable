@@ -25,7 +25,6 @@ struct NiPoint3 {
     NiPoint3 operator+(const NiPoint2& arOff) const { return NiPoint3(x + arOff.x, y + arOff.y, z); }
 };
 
-class BSNavmesh;
 struct BSFastNavmeshEdgeHandle {
     void* pNavmesh;
     unsigned short usTriangle;

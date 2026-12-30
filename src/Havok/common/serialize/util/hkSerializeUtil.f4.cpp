@@ -740,8 +740,6 @@ int checkVersionedClasses(
 
 // @f4 0x1415021b0
 namespace ns_loadBinaryTagfileIntoWorld {
-class hkStreamReader;
-class hkDataWorld;
 
 struct hkDataObjectImpl {
     virtual ~hkDataObjectImpl() {}

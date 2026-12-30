@@ -154,12 +154,6 @@ struct BSBezierCurve
     uint32_t SamplesA_iSize;
 };
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 void BSBezierCurve_GetTangentAtDistance(const BSBezierCurve* object, float value, NiPoint3* out)
 {

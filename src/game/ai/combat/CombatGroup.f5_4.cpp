@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "types/CombatBlackboard.h"
+#include "types/CombatGroupDetectionListener.h"
 
 // @f4 0x14102e5f0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -197,7 +198,6 @@ extern Setting fCombatGroupCombatStrengthUpdateTime;
 extern float BSPrecisionTimer_fFrequencyMS;
 extern int64_t BSPrecisionTimer_GetTimer();
 
-class CombatGroupDetectionListener;
 class CombatGroup {
 public:
     unsigned uiGroupID;

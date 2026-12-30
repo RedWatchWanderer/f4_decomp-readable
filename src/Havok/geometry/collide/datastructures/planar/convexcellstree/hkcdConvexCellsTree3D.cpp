@@ -778,7 +778,6 @@ struct Object3;
 struct Object4;
 struct Object5;
 
-class hkcdPlanarEntityDebugger;
 struct hkcdPlanarGeometry
 {
     uint8_t pad0[0x10];
@@ -2242,12 +2241,6 @@ struct hkArrayUtil
 
 class hkcdConvexCellsCollection { public: struct CellIdDiscriminant; };
 
-template<class Value, Value Invalid, class Domain>
-struct hkHandle
-{
-    Value m_value;
-};
-struct hkContainerHeapAllocator;
 
 
 template<class T, class Allocator>

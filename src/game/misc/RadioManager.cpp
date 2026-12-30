@@ -4228,13 +4228,6 @@ uint32_t RadioManager_lambda_140beac6_operator_call(uint8_t* self, uint64_t a1, 
 
 // @f4 0x140cc84c0
 namespace ns_RadioManager_lambda_626279af_operator_call {
-// A script handle: an id and two small tag bytes.  src: reasoned name
-struct BSSoundHandle
-{
-    int32_t iSoundID;      // +0x00
-    uint8_t bAssumeSuccess;   // +0x04
-    uint8_t eState;  // +0x05
-};
 
 // The two handles a lookup can fill.  src: reasoned name
 struct HandlePair
@@ -4354,19 +4347,6 @@ public:
     T* pPtr;
 };
 
-// src: PC_PDB_2019 0x141ac8450 (SetVolume); src: PDB 1.10.155 (members; IsValid under its placeholder)
-class BSSoundHandle
-{
-public:
-    // BSSoundHandle::IsValid (src: PDB 1.10.155): the shared map has no name at this address.
-    bool IsValid() const;
-
-    bool SetVolume(float);
-
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 
 // src: PDB 1.10.155 (struct template BSTScatterTableDefaultKVStorage: the members, QKey and QValue)
 template <class TLookupKey, class TMappedValue>
@@ -11764,7 +11744,6 @@ void* BSTEventSink<BGSActorCellEvent>::PlayerCellListener_scalar_deleting_dtor(u
 // @f4 0x140ccff40
 namespace ns_RangeInfo_scalar_deleting_dtor {
 struct RangeInfo;
-struct BSActorPathingMessageQueue;
 
 struct RangeInfo
 {
@@ -11772,10 +11751,6 @@ struct RangeInfo
     BSActorPathingMessageQueue* spPathMessageQueue; // +0x18
 };
 
-struct BSActorPathingMessageQueue
-{
-    int uiRefCount; // +0x0
-};
 
 
 extern int MemoryManager_Instance_uiinitFence;

@@ -637,7 +637,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 // src: PC_PDB_2019 MenuTopicManager (the base sub-objects are stood in by the leading members)
-class BSInputEnableLayer;
 class MenuTopicManager {
 public:
     void* pMenuOpenCloseSinkVtbl;  // +0x00

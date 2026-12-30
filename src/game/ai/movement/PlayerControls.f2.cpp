@@ -43,6 +43,8 @@
 #include "types/ButtonEvent.h"
 #include "types/IDEvent.h"
 #include "types/VATS.h"
+#include "types/ThumbstickEvent.h"
+#include "types/BSInputEnableLayer.h"
 
 // @f4 0x140f42340
 // Source record inspected by the predicate; the two floats sit at +0x38/+0x3c.
@@ -1557,20 +1559,6 @@ namespace ns_AutoMoveHandler_HandleEvent {
 // src: modding community (CommonLibF4: BSInputEventUser's button HandleEvent is vtable slot 8; ButtonEvent's value
 // and held-down time)
 
-// A button was pressed, held or let go.  src: modding community (InputEvent / ButtonEvent layout)
-struct ButtonEvent {
-    uint64_t unk00;         // 00
-    uint64_t unk08;         // 08
-    uint64_t unk10;         // 10
-    uint64_t pNext;         // 18
-    uint32_t uiTimeCode;         // 20
-    uint32_t eHandled;       // 24
-    uint64_t strUserEvent;         // 28
-    uint32_t iIDCode;        // 30
-    uint32_t unk34;         // 34
-    float    fValue;         // 38: 0 when let go
-    float    fHeldDownSecs;  // 3C
-};
 
 // The player controls' shared input state.  src: modding community (PlayerControlsData)
 struct PlayerControlsData {
@@ -1702,15 +1690,6 @@ extern "C" bool ActorState_DoGetMoveModeBits(void* subobject, uint32_t mask);
 extern "C" void Actor_Jump(void* player, float value);
 extern "C" void PlayerControls_DoAction(void* owner, uint32_t id, uint32_t mode);
 
-// The jump parameters handed to the handler: the height, the offset from the
-// ground and the result word the handler always arms.  src: reasoned name
-struct ButtonEvent {
-    uint8_t pad024[0x24];
-    int32_t eHandled;     // 0x24
-    uint8_t pad028[0x10];
-    float fValue;          // 0x38
-    float fHeldDownSecs;    // 0x3c
-};
 
 // JumpHandler state: whether the airborne transition was already reported.
 // src: reasoned name
@@ -1753,20 +1732,6 @@ namespace ns_LookHandler_HandleEvent_ThumbstickEvent {
 // src: modding community (CommonLibF4: BSInputEventUser's thumbstick HandleEvent is vtable slot 4; the event's
 // handled field)
 
-// A thumbstick moved.  src: modding community (InputEvent / ThumbstickEvent layout)
-struct ThumbstickEvent {
-    uint64_t unk00;    // 00
-    uint64_t unk08;    // 08
-    uint64_t unk10;    // 10
-    uint64_t pNext;    // 18
-    uint32_t uiTimeCode;    // 20
-    uint32_t eHandled;  // 24: 1 = handled
-    uint64_t strUserEvent;    // 28
-    uint32_t iIDCode;   // 30
-    uint32_t unk34;    // 34
-    float    fXValue;        // 38
-    float    fYValue;        // 3C
-};
 
 // The player controls' shared input state.  src: modding community (PlayerControlsData)
 struct PlayerControlsData {
@@ -1941,7 +1906,6 @@ void PowerArmor_FireFusionCore(Actor* actor);
 void* PowerArmor_GetFusionCoreLaunchPerk();
 uint8_t Actor_GetPerkRank(Actor* actor, void* perk);
 
-struct PlayerControls { uint8_t unk00; };
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 bool PlayerControls_CanPerformAction(PlayerControls* controls, uint32_t action);
 bool PlayerControls_DoAction(PlayerControls* controls, uint32_t action, uint32_t count);
@@ -2514,10 +2478,6 @@ extern void* pPlayer_2;
 
 
 
-struct BSInputEnableLayer
-{
-    unsigned int uiLayerID;
-};
 
 struct PlayerControlsData
 {
@@ -2960,21 +2920,11 @@ void AttackBlockHandler::HandleLeftAttackEvent(const ButtonEvent& arEvent)
 
 // @f4 0x140f4a7b0
 namespace ns_ActivateHandler_HandleLoopingActivate {
-struct ButtonEvent;
 struct ActivateHandler;
 struct Type;
 struct Local10;
 struct Result1;
-struct BSInputEnableLayer;
 
-struct ButtonEvent
-{
-	char pad00[0x24];
-	unsigned int eHandled;
-	char pad28[0x10];
-	float fValue;
-	float fHeldDownSecs;
-};
 
 struct ActivateHandler
 {
@@ -3001,10 +2951,6 @@ struct Result1
 	unsigned int u0;
 };
 
-struct BSInputEnableLayer
-{
-	unsigned int uiLayerID;
-};
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ViewCaster;

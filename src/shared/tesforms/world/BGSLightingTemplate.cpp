@@ -432,7 +432,6 @@ void BGSLightingTemplate_GetDataFogColorHighFar(const void* self, float* out) {
 }
 
 // @f4 0x140378f80
-namespace ns_BGSLightingTemplate_SetDataFogNear {
 // Stand-in for the owner class until include/ defines it.
 struct BGSLightingTemplate {
     uint8_t unknown0[40];
@@ -442,7 +441,6 @@ struct BGSLightingTemplate {
 
 // Stores the incoming value into the object's field.
 void BGSLightingTemplate::SetDataFogNear(unsigned int value) { Data_iFogColorNear = value; }
-}   // namespace ns_BGSLightingTemplate_SetDataFogNear
 
 // @f4 0x140378f90
 namespace ns_BGSLightingTemplate_SetDataFogFar {

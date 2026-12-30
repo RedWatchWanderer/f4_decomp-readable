@@ -35,6 +35,7 @@
 #include "types/BGSKeyword.h"
 #include "types/TESTopic.h"
 #include "types/TESTopicInfo.h"
+#include "types/TESFaction.h"
 
 // @f4 0x140f058c0
 #pragma push_macro("BSSIMPLELIST_SPECIAL_MEMBERS")
@@ -265,7 +266,6 @@ namespace ns_ProcessLists_GetActorRefInHigh_TESFaction {
 
 class PlayerCharacter;
 class TESActorBase;
-class TESFaction;
 class TESObjectCELL;
 class BGSInventoryList;
 struct BSActiveGraphIfInactiveEvent;

@@ -124,10 +124,6 @@ struct Memberd8_Object
 	char data[0x28];
 };
 
-struct ImageSpaceTexture
-{
-	char data[0x28];
-};
 
 struct Member128_Object
 {

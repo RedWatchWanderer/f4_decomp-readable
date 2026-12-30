@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "shared/MemoryHeap.h"
 #include "types/UIMessageQueue.h"
+#include "types/UIMessage.h"
 
 // @f4 0x140b34030
 namespace ns_GenericMenu_lambda_f831fef2_operator_call {
@@ -320,7 +321,6 @@ struct ScopedMemoryContext {
     uint32_t saved;
 };
 
-class UIMessage;
 struct PipboyOpeningSequenceMenu {
     const void* vtable;
     uint64_t unk08;

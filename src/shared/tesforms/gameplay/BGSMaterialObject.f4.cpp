@@ -23,6 +23,7 @@
 #include "types/NiAlphaProperty.h"
 #include "types/NiProperty.h"
 #include "types/TESModel.h"
+#include "types/NiShadeProperty.h"
 
 // @f4 0x1404b18c0
 namespace ns_BGSMaterialObject_Load {
@@ -430,8 +431,6 @@ struct MemoryContextScope
 };
 
 
-class NiProperty;
-class NiShadeProperty;
 class BSTriShape;
 
 // src: reasoned names (NiObject: its type queries in vftable order after GetRTTI; slot 8 returns the shape)
@@ -510,19 +509,6 @@ public:
     template <class U> unsigned int Add(U aItem);
 };
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void vf28();
-    virtual void vf30();
-    virtual const char* GetModel();   // slot 7 (+0x38)
-    char pad08[0x30 - 0x08];
-};
 
 
 // src: reasoned layout (only the property list is used here)

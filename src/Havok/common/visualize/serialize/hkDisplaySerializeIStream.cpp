@@ -7,10 +7,10 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "havok_base.h"
+#include "types/hkStreamReader.h"
 
 // @f4 0x141a94e40
 namespace ns_hkDisplaySerializeIStream_ctor {
-class hkStreamReader;
 struct hkDisplaySerializeIStream;
 
 struct hkDisplaySerializeIStream

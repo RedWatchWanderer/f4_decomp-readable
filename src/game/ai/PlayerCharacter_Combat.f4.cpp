@@ -10,6 +10,7 @@
 #include "shared/HandleManager.h"
 #include "shared/TESObjectWEAP.h"
 #include "types/BGSAction.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x140efb9d0
 namespace ns_PlayerCharacter_DrawWeaponMagicHands {
@@ -101,12 +102,6 @@ extern BSFixedString FixedStrings_strWeaponDrawnSyncState;
 extern BSFixedString FixedStrings_strUnequip;
 extern float fPlayerCharacterDrawSheatheTimeoutG_uValue_str;
 
-class IAnimationGraphManagerHolder
-{
-public:
-    bool SetGraphVariable(const BSFixedString& arVariable, int aiValue);
-    void* pVtbl;
-};
 
 class ActorState
 {

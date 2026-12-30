@@ -537,7 +537,6 @@ void BSLODTriShape_GetRenderableTris(void)
 }
 
 // @f4 0x141bd8be0
-namespace ns_BSLODTriShape_GetRenderable {
 
 class NiSkinInstance
 {
@@ -586,7 +585,6 @@ bool BSLODTriShape::GetRenderable(unsigned int auiLODMode, unsigned int auiFadeL
         renderable = false;
     return renderable;
 }
-}   // namespace ns_BSLODTriShape_GetRenderable
 
 // @f4 0x141bd8cc0
 namespace ns_BSLODTriShape_GetNumPrimitivesAtLodMode {

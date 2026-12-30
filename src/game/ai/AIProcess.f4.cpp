@@ -47,6 +47,8 @@
 #include "types/BGSKeyword.h"
 #include "types/TESObjectCELL.h"
 #include "types/PackageTarget.h"
+#include "types/PackageLocation.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140e28af0
 namespace ns_AIProcess_VisitProcedureTree {
@@ -663,11 +665,6 @@ enum PACK_TARG_TYPE
     PACK_TARG_REFERENCE = 0
 };
 
-class PackageLocation
-{
-public:
-    void SetRadius(uint32_t auiRadius);
-};
 
 class PackageTarget
 {
@@ -1186,7 +1183,6 @@ private:
     TBO_InstanceData* instanceData;
 };
 
-class EquippedItemData;
 struct EquippedItem {
     BGSObjectInstance item;
     BGSEquipSlot* equipSlot;
@@ -1540,9 +1536,6 @@ public:
     BSTSmartPointer<TBO_InstanceData> spInstanceData;
 };
 
-class EquippedItemData : public NiRefObject
-{
-};
 
 class EquippedWeaponData : public EquippedItemData
 {
@@ -2210,9 +2203,6 @@ struct ReferenceCounter {
 template<class T> static T& Field(void* object, size_t offset) {
     return *reinterpret_cast<T*>(static_cast<char*>(object)+offset);
 }
-class MiddleLowProcessData;
-class MiddleHighProcessData;
-class HighProcessData;
 struct AIProcess {
     MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
@@ -3223,10 +3213,6 @@ void TESObjectREFR_ForEachInteraction_lambda_643ddb6f(void* key, void* value)
 // @f4 0x140e33140
 namespace ns_TESObjectREFR_ForEachInventoryItem_AIProcessPriv_AddIfHelper {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -3285,10 +3271,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 // @f4 0x140e331d0
 namespace ns_TESObjectREFR_ForEachInventoryItem_BuildMultiTargetObjectListFunctor {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -3347,10 +3329,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 // @f4 0x140e33260
 namespace ns_TESObjectREFR_ForEachInventoryItem_EvaluateInventoryFunctor {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

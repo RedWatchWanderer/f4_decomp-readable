@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include <new>
+#include "types/NiRTTI.h"
 
 // @f4 0x141cc07a0
 namespace ns_BSDamageStage_CreateClone {
@@ -228,7 +229,6 @@ void* BSDamageStage_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141cc0a20
 namespace ns_BSDamageStage_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSDamageStage_ms_RTTI;
 
 class BSDamageStage {

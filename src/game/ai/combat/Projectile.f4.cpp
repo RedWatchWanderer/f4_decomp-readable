@@ -88,18 +88,14 @@
 #include "types/TaskQueueInterface.h"
 #include "types/BSAnimationGraphManager.h"
 #include "types/BGSProjectileData.h"
+#include "types/NiTimeController.h"
+#include "types/BGSSaveLoadFormHeader.h"
 
 // @f4 0x140fc8380
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_Projectile_ImpactData_SaveGame {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiNode;
-class bhkNPCollisionObject;
-struct BGSSaveLoadFormHeader
-{
-    unsigned char cData[0x10];
-};
 
 // src: RTTI (TESObjectREFR); only the slots this function needs
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -258,11 +254,6 @@ public:
     TESForm* pForm;                 // 28
 };
 
-// src: PC_PDB_2019 (bhkCollisionQueryResultHandle)
-struct bhkCollisionQueryResultHandle
-{
-    unsigned __int64 iHandle;
-};
 
 namespace BGSBodyPartDefs
 {
@@ -916,12 +907,9 @@ bool Projectile::FindMatchingProjectileFunctor::operator()(
 
 // @f4 0x140fc91f0
 namespace ns_Projectile_Manager_Add {
-class bhkNPCollisionObject;
 class NiLight;
 class BGSExplosion;
 class MagicItem;
-class TESObjectWEAP;
-class TESObjectCELL;
 class TESBoundObject;
 class TESAmmo;
 class BGSInventoryList;
@@ -3150,7 +3138,6 @@ template <class T> struct NiPointer {
 };
 template <class T> struct BGSObjectInstanceT : BGSObjectInstance {
 };
-class bhkNPCollisionObject;
 class NiLight;
 class ActorCause { public: char causeData[20]; long refCount; };
 class BGSExplosion : public TESForm {};
@@ -4419,7 +4406,6 @@ void Projectile::SetPosition(const NiPoint3& arLoc)
 // @f4 0x140fd0e20
 namespace ns_Projectile_GetFireNode {
 class MagicItem;
-class TESObjectCELL;
 
 namespace MagicSystem
 {
@@ -4728,22 +4714,12 @@ NiAVObject* Projectile::GetFireNode() const
 
 // @f4 0x140fd0f10
 namespace ns_Projectile_GetFireNodePos {
-class TESObjectCELL;
 
 
 
-// src: modding-community layout (NiTransform: a rotation of three 16-byte rows, the translation, the scale)
-class NiTransform
-{
-public:
-    float m_Rotate[12];         // 00
-    NiPoint3 m_Translate;       // 30
-    float m_fScale;             // 3c
-};
 
 // src: RTTI (NiAVObject)
 // src: modding-community layout (parent at 10, local transform at 30, world transform at 70)
-class NiTimeController;
 
 // src: reasoned name (holds one counted reference to a scene object and drops it when it goes out of scope)
 class NiAVObjectRef
@@ -4792,36 +4768,6 @@ public:
 // src: modding-community layout (the members; 4a virtual functions, none of them used here, each carries its
 // slot number)
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();                     // 00
-    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
-    virtual void Virtual05(); virtual void Virtual06(); virtual void Virtual07(); virtual void Virtual08();
-    virtual void Virtual09(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
-    virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void Virtual10();
-    virtual void Virtual11(); virtual void Virtual12(); virtual void Virtual13(); virtual void Virtual14();
-    virtual void Virtual15(); virtual void Virtual16(); virtual void Virtual17(); virtual void Virtual18();
-    virtual void Virtual19(); virtual void Virtual1a(); virtual void Virtual1b(); virtual void Virtual1c();
-    virtual void Virtual1d(); virtual void Virtual1e(); virtual void Virtual1f(); virtual void Virtual20();
-    virtual void Virtual21(); virtual void Virtual22(); virtual void Virtual23(); virtual void Virtual24();
-    virtual void Virtual25(); virtual void Virtual26(); virtual void Virtual27(); virtual void Virtual28();
-    virtual void Virtual29(); virtual void Virtual2a(); virtual void Virtual2b(); virtual void Virtual2c();
-    virtual void Virtual2d(); virtual void Virtual2e(); virtual void Virtual2f(); virtual void Virtual30();
-    virtual void Virtual31(); virtual void Virtual32(); virtual void Virtual33(); virtual void Virtual34();
-    virtual void Virtual35(); virtual void Virtual36(); virtual void Virtual37(); virtual void Virtual38();
-    virtual void Virtual39(); virtual void Virtual3a(); virtual void Virtual3b(); virtual void Virtual3c();
-    virtual void Virtual3d(); virtual void Virtual3e(); virtual void Virtual3f(); virtual void Virtual40();
-    virtual void Virtual41(); virtual void Virtual42(); virtual void Virtual43(); virtual void Virtual44();
-    virtual void Virtual45(); virtual void Virtual46(); virtual void Virtual47(); virtual void Virtual48();
-    virtual void Virtual49();
-
-    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
-    uint32_t formFlags;         // 10
-    uint32_t formID;            // 14
-    uint16_t inGameFormFlags;   // 18
-    uint8_t formType;           // 1a
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 // src: modding-community layout (its own virtual functions fill slots 4a to c5 of the primary virtual table;

@@ -36,6 +36,8 @@
 #include "BSExtraData.h"
 #include "types/BSLight.h"
 #include "shared/RefObj.h"
+#include "types/BaseExtraList.h"
+#include "types/TESRace.h"
 
 // @f4 0x14103e0a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -2827,7 +2829,6 @@ CombatInventoryItemMagic* CombatInventory::CreateMagicInventoryItem(CombatInvent
 // @f4 0x141044c00
 namespace ns_CombatInventory_CalculateAvailableEquipSlots {
 class ActorValueInfo;
-class TBO_InstanceData;
 struct ArrayIteratorBase { ~ArrayIteratorBase() {} };
 template<class T> struct ArrayIterator : ArrayIteratorBase {
     T* current;
@@ -2842,13 +2843,6 @@ public:
     ArrayIterator<T> begin() const { T* first = 0; if (size) first = entries(); return ArrayIterator<T>(first); }
     ArrayIterator<T> end() const { return ArrayIterator<T>(!size ? 0 : entries() + size); }
 };
-class BaseExtraList {
-    BSExtraData* pHead;
-    void** ppTail;
-    unsigned char* pFlags;
-public:
-    bool HasExtra(unsigned char) const;
-};
 class ExtraDataList {
     void* referenceState;
     BaseExtraList ExtraData;
@@ -2858,11 +2852,6 @@ public:
         BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> guard(ExtraRWLock);
         return ExtraData.HasExtra(type);
     }
-};
-class TESRace {
-public:
-    char formAndComponents[0x180];
-    struct RaceData { char movementSettings[0x58]; unsigned uiFlags2; } Data;
 };
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -3559,10 +3548,6 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
 // @f4 0x141048330
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_a09df840 {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -3664,7 +3649,6 @@ struct ObjectArray
     uint32_t unk14;
 };
 
-class CombatController;
 struct CombatInventory
 {
     CombatController* pCombatController;

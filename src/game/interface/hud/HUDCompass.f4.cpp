@@ -25,6 +25,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/HUDCompassDirectionMarker.h"
 #include "types/HUDModeInitParams.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 // @f4 0x140a1be10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -282,7 +283,6 @@ public:
   unsigned __int64 InitialState;
 };
 
-struct ApplyColorUpdateEvent;
 
 // Only the child list at +0x90 is used; its member name is ours (no PDB layout for this class in the folder).
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
@@ -485,7 +485,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-struct ApplyColorUpdateEvent;
 
 // A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name, bases and field names)
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {

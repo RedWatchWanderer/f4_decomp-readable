@@ -16,6 +16,9 @@
 #include "shared/BSInputEventUser.h"
 #include "types/ImageSpaceModifierInstance.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "types/NiRTTI.h"
+#include "types/ButtonEvent.h"
+#include "NiPointer.h"
 
 // @f4 0x140bb6df0
 namespace ns_ScopeMenu_ctor {
@@ -91,7 +94,6 @@ public:
   NiUpdateData() : time(0), camera(0), updateObjects(0), flags(0) {}
 };
 class NiNode;
-class NiRTTI;
 class NiAVObject : public NiRefObject {
 public:
   virtual const NiRTTI *GetRTTI() const;
@@ -249,7 +251,6 @@ namespace ns_ScopeMenu_AdvanceMovie {
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method, virtual function and template argument names, the
 // layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
-class ButtonEvent;
 class UIMessage;
 struct BSActiveGraphIfInactiveEvent;
 enum MENU_RENDER_CONTEXT
@@ -420,27 +421,6 @@ public:
     uint8_t unknown0e0[0x20];
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-
-    T* m_pObject;
-};
 
 class ActorValueInfo;
 

@@ -2536,7 +2536,6 @@ void Streamer::BSResource_Streamer_ScheduleRequest_NiNode(StreamRequest* apReq)
 }   // namespace ns_BSResource_Streamer_ScheduleRequest_NiNode
 
 // @f4 0x14000f140
-namespace ns_BSPathingStart_SetLocation {
     struct BSPathingStart { uint8_t pad[0x2b]; uint8_t flag;
     void SetLocation();
 };
@@ -2547,7 +2546,6 @@ void BSPathingStart::SetLocation()
     BSPathingLocation_operator_assign(this);
     flag = saved;
 }
-}   // namespace ns_BSPathingStart_SetLocation
 
 // @f4 0x14000f170
 namespace ns_BSPathingRequest_SetOrigin {

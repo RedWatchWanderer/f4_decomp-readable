@@ -5,6 +5,8 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "types/BSGameSound.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSAudioListener.h"
+#include "types/BSAudio.h"
 
 // @f4 0x141accf10
 // A three-component vector.  src: reasoned name
@@ -16,12 +18,6 @@ struct Vector3
 };
 
 // The object the reference position comes from.  src: reasoned name
-class BSAudioListener;
-struct BSAudio
-{
-    char pad0[0x08];
-    BSAudioListener* pListener;  // +0x08
-};
 
 // The global position holder.  src: reasoned name
 extern "C" BSAudio* tPlatformInstanceS;

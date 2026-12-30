@@ -4,6 +4,7 @@
 #include "shared/PoolOwner.h"
 #include "MemoryManager.h"
 #include "shared/FixedString.h"
+#include "types/ThumbstickDirectionHandler.h"
 
 // @f4 0x141b2e1e0
 namespace ns_ThumbstickDirectionHandler_ResetRepeat {
@@ -55,7 +56,6 @@ void BSGamepadDevice::BSGamepadDevice_SetDirectionRepeatRates(float lower, float
 }   // namespace ns_BSGamepadDevice_SetDirectionRepeatRates
 
 // @f4 0x141b2e360
-namespace ns_BSGamepadDevice_RestoreDirectionRepeatRates {
 // src: PC_PDB_2019 0x141b2e360
 extern volatile float fThumbstickRepeatShort_uValue_str;
 extern volatile float fThumbstickRepeatLong_uValue_str;
@@ -76,7 +76,6 @@ void BSGamepadDevice::RestoreDirectionRepeatRates(bool b)
     p[2] = x;
     p[1] = y;
 }
-}   // namespace ns_BSGamepadDevice_RestoreDirectionRepeatRates
 
 // @f4 0x141b2e390
 namespace ns_BSGamepadDevice_NormalizeThumbstickValue {
@@ -742,14 +741,6 @@ void BSGamepadDevice_SetDeviceLight(BSGamepadDevice*)
 }   // namespace ns_BSGamepadDevice_SetDeviceLight
 
 // @f4 0x141b2eff0
-namespace ns_ThumbstickDirectionHandler_SetRepeatRates {
-// src: reasoned layout: two floats at +4 and +8
-struct ThumbstickDirectionHandler {
-    unsigned int fRepeatTimer;  // 00
-    float fLongRepeatRate;        // 04
-    float fShortRepeatRate;         // 08
-    void SetRepeatRates(float first, float second);
-};
 
 // src: reasoned; stores the two values (the first at +8, the second at +4). Name unknown.
 void ThumbstickDirectionHandler::SetRepeatRates(float first, float second)
@@ -757,4 +748,3 @@ void ThumbstickDirectionHandler::SetRepeatRates(float first, float second)
     fShortRepeatRate = first;
     fLongRepeatRate = second;
 }
-}   // namespace ns_ThumbstickDirectionHandler_SetRepeatRates

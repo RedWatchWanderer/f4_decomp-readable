@@ -11,6 +11,8 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "types/PipboyCommandResult.h"
+#include "types/FastTravelCommand.h"
+#include "types/CheckHardcoreFastTravelCommand.h"
 
 // @f4 0x1409f8560
 namespace ns_FastTravelCommand_lambda_3917b636_operator_call {
@@ -81,11 +83,6 @@ FastTravelCommand* FastTravelCommand_ctor(FastTravelCommand* apThis)
 
 // @f4 0x1409f8630
 namespace ns_FastTravelCommand_Init {
-// src: reasoned name. The record that keeps the computed value at +0x28.
-struct FastTravelCommand {
-    char unk00[0x28];
-    uint32_t uiMarkerId;  // 28
-};
 
 void* Json_Value_operator_index_uint_jsoncpp(void* source, uint32_t index);  // the source's entry
 uint32_t Json_Value_asUInt(void* entry);  // the entry's value
@@ -197,11 +194,6 @@ CheckHardcoreFastTravelCommand* CheckHardcoreFastTravelCommand_ctor(CheckHardcor
 
 // @f4 0x1409f88e0
 namespace ns_CheckHardcoreFastTravelCommand_Init {
-// src: reasoned name. The record that keeps the computed value at +0x28.
-struct CheckHardcoreFastTravelCommand {
-    char unk00[0x28];
-    uint32_t uiMarkerId;  // 28
-};
 
 void* Json_Value_operator_index_uint_jsoncpp(void* source, uint32_t index);  // the source's entry
 uint32_t Json_Value_asUInt(void* entry);  // the entry's value

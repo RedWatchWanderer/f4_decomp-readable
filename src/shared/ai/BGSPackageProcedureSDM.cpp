@@ -28,6 +28,9 @@
 #include "shared/IBSTCreator.h"
 #include "BSTArray_inst.h"
 #include "types/BGSProcedureDoneExecState.h"
+#include "types/BGSProcedureKeepAnEyeOnExecState.h"
+#include "types/TESConditionItem.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x1406b2da0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1278,11 +1281,6 @@ namespace ns_BSTScatterTableBase_KillTable_IProcedureTreeExecState {
 //     IBSTCreator<IProcedureTreeExecState> const *, ...>, 256>::KillTable
 // src: PDB 1.10.155
 
-// BSFixedString holds a reference-counted string pointer. // src: PDB 1.10.155
-struct BSFixedString
-{
-    const char *pData;
-};
 
 // BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedureTreeExecState> const *,
 //     BSTScatterTableDefaultKVStorage> // src: PDB 1.10.155
@@ -2315,10 +2313,6 @@ const void** AutoRegisterCreator_BGSProcedureKeepAnEyeOnExecState(const void** c
 
 // @f4 0x1406b66a0
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureLockUnlockExecState {
-struct BSFixedString
-{
-    const char* pData;
-};
 struct ProcedureCreatorTable;
 struct ProcedureCreator
 {
@@ -3316,13 +3310,8 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureHoverExecState(AutoReg
 
 // @f4 0x1406b7410
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureKeepAnEyeOnExecState {
-class BGSProcedureKeepAnEyeOnExecState;
-class IProcedureTreeExecState;
-class BSFixedString;
 
 // src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator;
 
 // The name-to-creator map; its layout is not known yet.
 struct FactoryMap
@@ -4485,11 +4474,6 @@ namespace ns_BGSProcedureTreeSequence_ctor {
 // The constructor of BGSProcedureTreeSequence: a procedure-tree branch that runs its children one after another.
 // src: RTTI (the three vtables it stores)
 
-class TESConditionItem;
-class TESCondition {
-public:
-    TESConditionItem* pHead;  // 00
-};
 
 void TESCondition_ctor(TESCondition* a_condition);  // TESCondition's constructor
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);   // BSTArrayHeapAllocator's constructor
@@ -10943,7 +10927,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
 
 
 // src: RTTI
-class IAIWorldLocation;
 class BGSProcedureFindExecState : public IProcedureTreeExecState
 {
 public:

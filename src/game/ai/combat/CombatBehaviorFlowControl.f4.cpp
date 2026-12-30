@@ -7,6 +7,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSSaveFormBuffer.h"
 #include "types/ChildSelectorBase.h"
+#include "BSFixedString.h"
 
 // @f4 0x1410c3700
 namespace ns_CombatBehaviorSequence_SaveGame {
@@ -142,10 +143,6 @@ float Float0To1();
 uint32_t UnsignedInt(uint32_t max);
 }
 
-// The engine's pooled string handle.  src: PC_PDB_2019 (BSFixedString)
-struct BSFixedString {
-    const char* data;
-};
 
 // A node of a combat behavior tree.  src: PC_PDB_2019 (CombatBehaviorTreeNode layout)
 class CombatBehaviorTreeNode {

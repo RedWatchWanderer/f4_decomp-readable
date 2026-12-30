@@ -14,6 +14,7 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "types/BGSAttackData.h"
+#include "MagicTarget.h"
 
 // @f4 0x140c62ef0
 namespace ns_MagicCaster_Update {
@@ -566,7 +567,6 @@ public:
 extern float DAT_1437286b8;   // the setting fCombatDistance
 
 class MagicItem;
-class MagicTarget;
 
 namespace MagicSystem {
 enum CannotCastReason : int;

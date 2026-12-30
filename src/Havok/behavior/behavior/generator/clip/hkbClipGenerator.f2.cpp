@@ -5,14 +5,14 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "types/hkaAnimation.h"
+#include "types/hkbClipTriggerArray.h"
+#include "types/hkaDefaultAnimationControlMapperData.h"
+#include "types/hkaAnimatedReferenceFrame.h"
 
 // @f4 0x1418abfc0
 namespace ns_hkbClipGenerator_startEcho {
 class hkbNodeInfo;
 class hkbGeneratorSyncInfo;
-class hkbClipTriggerArray;
-class hkaDefaultAnimationControlMapperData;
-class hkaAnimatedReferenceFrame;
 class hkaAnimationControlListener;
 class hkaDefaultAnimationControlListener;
 

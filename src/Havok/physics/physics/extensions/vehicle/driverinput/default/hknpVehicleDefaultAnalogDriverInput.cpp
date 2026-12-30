@@ -9,6 +9,7 @@
 #include "hknpCollisionTypes.h"
 #include "fields/hknpVehicleDriverInputAnalogStatus.h"
 #include "types/hknpAction.h"
+#include "types/hknpMaterialLibrary.h"
 
 // @f4 0x141f95a70
 namespace ns_hkMath_quadReciprocalSquareRoot_hknpVehicleDefaultAnalogDriverInput {
@@ -213,7 +214,6 @@ namespace ns_hknpVehicleDefaultAnalogDriverInput_calcTryingToReverse {
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #define g_vectorfConstants g_vectorfConstants_2
 
-struct hknpMaterialLibrary;
 class hknpThreadSafetyCheck {
 public:
   template <int Mode> struct Accessor;

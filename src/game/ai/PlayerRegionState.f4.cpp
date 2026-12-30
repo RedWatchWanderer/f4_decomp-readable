@@ -15,6 +15,7 @@
 #include "types/BGSMusicType.h"
 #include "types/TESWeather.h"
 #include "types/TESRegion.h"
+#include "types/BGSSaveFormBuffer.h"
 
 // @f4 0x140f01910
 namespace ns_PlayerRegionState_ctor {
@@ -585,7 +586,6 @@ uint8_t LocalFn(Obj0f01c70* self) {
 
 // @f4 0x140f01cf0
 namespace ns_PlayerRegionState_SaveGame {
-class BGSSaveFormBuffer;
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 

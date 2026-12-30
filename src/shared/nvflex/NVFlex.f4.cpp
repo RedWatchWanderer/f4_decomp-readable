@@ -20,6 +20,7 @@
 #include "shared/TESObjectWEAP.h"
 #include "shared/BSTArrayIterator.h"
 #include "types/TESObjectCELL.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140267d70
 namespace ns_NVFlex_Initialize {
@@ -354,7 +355,6 @@ struct BGSObjectInstance {
     }
 };
 
-class TESObjectREFR;
 class MagicItem;
 class AlchemyItem;
 struct ProjectileLaunchData {

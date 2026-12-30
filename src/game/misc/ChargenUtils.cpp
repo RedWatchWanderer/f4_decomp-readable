@@ -68,6 +68,7 @@
 #include "types/BSFaceGenNiNode.h"
 #include "AIProcess.h"
 #include "types/BGSListForm.h"
+#include "types/BGSChargenUtils.h"
 
 // @f4 0x140caaed0
 namespace ns_ChargenUtils_lambda_3917b636_operator_call {
@@ -375,12 +376,6 @@ extern "C" void TESNPC_SetBodyMorphRegionValue(void* self, uint32_t a, float b);
 extern "C" void BGSChargenUtils_RandomizeFacialBoneRegions(void* self);
 
 class TESNPC;
-struct BGSChargenUtils {
-    uint8_t unk00[0x60];
-    TESNPC* pTargetNPC;
-    uint8_t unk68[0x516 - 0x68];
-    uint8_t bNeedsBodyUpdate;
-};
 
 extern "C" void BGSChargenUtils_RandomizeAll(BGSChargenUtils* self)
 {
@@ -420,12 +415,6 @@ extern "C" void TESNPC_SetBodyMorphRegionValue(void* self, uint32_t index, float
 extern "C" void BGSChargenUtils_ResetFacialBoneRegions(void* self);
 
 class TESNPC;
-struct BGSChargenUtils {
-    uint8_t unk00[0x60];
-    TESNPC* pTargetNPC;
-    uint8_t unk68[0x516 - 0x68];
-    uint8_t bNeedsBodyUpdate;
-};
 
 extern "C" void BGSChargenUtils_ResetAll(BGSChargenUtils* self)
 {

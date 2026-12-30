@@ -8,8 +8,13 @@
 #include "Scaleform_GFx_Value.h"
 #include "TESObjectREFR.h"
 #include <stdlib.h>
+#include "NiPointer.h"
+#include "types/GameMenuBase.h"
+#include "NiAVObject.h"
+#include "types/BGSListForm.h"
+#include "shared/BGSLocalizedString.h"
+#include "types/TESContainer.h"
 
-template <class T> class NiPointer;
 template <> class NiPointer<TESObjectREFR> {
 public:
   TESObjectREFR *m_pObject;
@@ -41,12 +46,6 @@ public:
   unsigned uiMode;
   unsigned __int64 uiTimeout;
 };
-class GameMenuBase {
-public:
-  virtual ~GameMenuBase();
-  char menuState[0xe0 - sizeof(void *)];
-};
-class NiAVObject;
 class TerminalMenu : public GameMenuBase {
 public:
   enum Mode { Hacking = 1, Login = 2, Browse = 3, PlayHolotape = 6 };
@@ -65,9 +64,6 @@ public:
   bool bAutoEjectHolotapeOnExit, CancelPressRegistered, AutoLoadHolotape;
   virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
 };
-class BGSListForm;
-class BGSLocalizedString;
-class TESContainer;
 
 extern void UIUtils_PlayMenuSound_char(char const *apSoundNameA);
 extern void HackingGame_Update(unsigned __int64 auiTime);

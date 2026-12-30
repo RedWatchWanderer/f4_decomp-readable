@@ -8,6 +8,8 @@
 #include "NiAVObject.h"
 #include "types/BSFadeNode.h"
 #include "types/BSMultiBoundNode.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/BSShaderMaterial.h"
 
 // @f4 0x1427bd9e0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -18,7 +20,6 @@ class NiRTTI;
 class NiNode;
 class NiSwitchNode;
 class NiTimeController;
-class NiExtraDataContainer;
 class BSGeometry;
 class NiObject : public NiRefObject {
 public:
@@ -34,11 +35,6 @@ public:
 inline bool operator==(const NiPoint2 &l, const NiPoint2 &r) {
   return l.x == r.x && l.y == r.y;
 }
-class BSShaderMaterial : public BSIntrusiveRefCounted {
-public:
-  virtual ~BSShaderMaterial();
-  NiPoint2 kTexCoordOffset[2], kTexCoordScale[2];
-};
 
 class NiObjectNET : public NiObject {
 public:

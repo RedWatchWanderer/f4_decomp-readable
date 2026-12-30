@@ -19,6 +19,7 @@
 #include "types/ShowHUDMessageEvent.h"
 #include "types/ThrottleMessageData.h"
 #include "types/BSFixedStringCS.h"
+#include "types/HUDMessageDisplayDataEvent.h"
 
 // @f4 0x140a48970
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -64,7 +65,6 @@ class HUDQuestVaultBoySwfName {
 public:
   typedef BSFixedString value_type;
 };
-class HUDMessageDisplayDataEvent;
 
 template <class E> class BSTValueEventSource {
 public:
@@ -845,7 +845,6 @@ struct BSTOptional {
 };
 
 // src: modding community (Buffout 4 PDB)
-class HUDMessageDisplayDataEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>

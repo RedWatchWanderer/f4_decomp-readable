@@ -17,6 +17,7 @@
 #include "types/TESShout.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/ScrapHeap.h"
+#include "types/TESSpellList.h"
 
 // @f4 0x140166730
 namespace ns_TESSpellList_lambda_3917b636_operator_call {
@@ -143,10 +144,6 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct TESSpellList {
-    uint64_t unk00;
-    void* pSpellData;
-};
 
 extern "C" void TESSpellList_FreeSpellList(TESSpellList* self)
 {
@@ -377,14 +374,7 @@ void TESSpellList::TESSpellList_RemoveSpell_TESShout(LocalTESShout* apSpell, boo
 
 // @f4 0x140167b30
 namespace ns_TESSpellList_RemoveSpell_TESForm {
-class TESSpellList;
-struct TESForm;
 
-struct TESForm
-{
-    uint8_t pad0[0x1a];
-    uint8_t cFormType;
-};
 
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 extern unsigned char SpellItem_RTTI_Type_Descriptor[];

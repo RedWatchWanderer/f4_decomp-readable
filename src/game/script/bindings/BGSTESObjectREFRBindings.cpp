@@ -77,6 +77,11 @@
 #include "types/BGSListForm.h"
 #include "types/BSAnimationGraphManager.h"
 #include "types/BSAnimationGraphChannel.h"
+#include "types/ContainerObject.h"
+#include "types/TESContainer.h"
+#include "types/CALCED_OBJECT.h"
+#include "types/ContainerItemExtra.h"
+#include "types/INSTANCE_FILTER.h"
 
 // @f4 0x1413fb5d0
 namespace ns_BGSTESObjectREFRBindings_lambda_3917b636_operator_call {
@@ -792,12 +797,6 @@ uint32_t BGSTESObjectREFRBindings_lambda_740c9704_operator_call(uint8_t* self, u
 
 // @f4 0x1413fd730
 namespace ns_GameScript_RemoveItemFunctor_SaveImpl {
-// The memory block a save stream writes into directly.
-struct StreamBuffer {
-    char* begin;    // 00
-    char* end;      // 08
-    char* cursor;   // 10
-};
 
 struct BSStorage;
 
@@ -1761,7 +1760,6 @@ struct BSStorage {
     }
 };
 
-struct NiPoint3 { float x,y,z; };
 struct MoveToFunctor {
     char baseState[0x28];
     unsigned target;
@@ -3980,11 +3978,6 @@ bool ResetFunctor::LoadImpl(const BSStorage& apStorage, unsigned int aScriptSave
 
 // @f4 0x1414023e0
 namespace ns_GameScript_WaitFor3DFunctor_SaveImpl {
-struct StreamBuffer {
-    void* field_00;
-    void* field_08;
-    uint8_t* cursor;
-};
 
 // Stand-in for the request object passed to the functor. Slot 5 of its vtable is virtual.
 class BSStorage {
@@ -4111,11 +4104,6 @@ bool WaitFor3DFunctor::LoadImpl(const BSStorage& aStorage, uint32_t, bool& arDat
 
 // @f4 0x141402620
 namespace ns_GameScript_WaitForResourceRecalcFunctor_SaveImpl {
-struct StreamBuffer {
-    void* field_00;
-    void* field_08;
-    uint8_t* cursor;
-};
 
 // Stand-in for the request object passed to the functor. Slot 5 of its vtable is virtual.
 class BSStorage {
@@ -9098,51 +9086,6 @@ void mem_ObjectReference_KnockAreaEffect(BSScript::IVirtualMachine*, unsigned in
 
 // @f4 0x1414094d0
 namespace ns_GameScript_mem_ObjectReference_Lock {
-struct TESObjectREFR
-{
-    virtual void unk00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered(bool flag);
-};
 
 bool TESObjectREFR_GetAction(TESObjectREFR* object, int mode);
 void BGSOpenCloseForm_SetOpenState(TESObjectREFR* object, int mode, bool flag);
@@ -11052,10 +10995,6 @@ namespace ns_GameScript_mem_ObjectReference_SetAnimationVariableBool {
 struct ScriptSource;
 struct ScriptVariableName;
 
-// src: reasoned name from the variable lookup and diagnostic.
-struct IAnimationGraphManagerHolder {
-    uintptr_t unk00;
-};
 
 struct ScriptVariableContext {
     uintptr_t unk00;
@@ -11109,11 +11048,6 @@ void GameScript_mem_ObjectReference_SetAnimationVariableFloat(void* a, uint32_t 
 // @f4 0x14140ec70
 namespace ns_GameScript_mem_ObjectReference_SetAnimationVariableInt {
 struct ScriptVM;
-struct FixedString;
-struct IAnimationGraphManagerHolder
-{
-    void* entries;
-};
 
 struct Reference
 {
@@ -18128,7 +18062,6 @@ uint32_t TESContainer_ForEachContainerObject_lambda_c23c2480(TESContainer* list,
 
 // @f4 0x14141d3b0
 namespace ns_TESContainer_ForEachContainerObject_lambda_636e3314 {
-struct Form;
 struct InventoryVisitor;
 struct InventoryExtraData;
 
@@ -18218,17 +18151,7 @@ struct Target {
 };
 
 class TESBoundObject;
-struct ContainerObject {
-    uint32_t i_count;
-    uint32_t field_04;
-    TESBoundObject* pObj;
-};
 
-struct TESContainer {
-    uint64_t field_00;
-    ContainerObject** pContainerObjectsA;
-    uint32_t uiNumContainerObjects;
-};
 
 struct Holder {
     Target* target;
@@ -18828,11 +18751,8 @@ void BGSListForm::ForEachInList(const Unknown_Lambda& arFunc)
 // @f4 0x14141daf0
 namespace ns_BGSListForm_ForEachInList_lambda_535f721e {
 // BGSListForm_ForEachInList_lambda_535f721e: adds every bound object of a form list to a calced-object array
-struct CALCED_OBJECT;
 template <class T> class BSScrapArray;
 class TESBoundObject;
-class ContainerItemExtra;
-struct INSTANCE_FILTER;
 
 class TESLeveledList
 {

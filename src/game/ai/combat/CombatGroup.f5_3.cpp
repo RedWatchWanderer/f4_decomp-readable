@@ -19,6 +19,10 @@
 #include "shared/CombatMember.h"
 #include "types/BGSWorldLocation.h"
 #include "types/BSPathingLOSGridMap.h"
+#include "types/CombatController.h"
+#include "types/CombatGroupDetectionListener.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatSearchDoor.h"
 
 // @f4 0x14102d2e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -144,14 +148,6 @@ public:
     const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
 };
 
-class CombatController
-{
-public:
-    // CombatController::CheckMovement (src: PDB 1.10.155): the shared map has no name at this address.
-    bool CheckMovement(const BGSWorldLocation& arWorldLoc, float afRadius) const;
-
-    uint8_t unknown000[0x190];
-};
 
 class CombatThreatMap
 {
@@ -188,9 +184,7 @@ public:
     static float CalculateDistanceSquared(const TESObjectREFR* apRef, const NiPoint3& arLocation);
 };
 
-class CombatGroupDetectionListener;
 class CombatCluster;
-class CombatBlackboard;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 
@@ -201,7 +195,6 @@ public:
     T* pPtr;
 };
 
-class CombatSearchDoor;
 
 // src: PDB 1.10.155 (the class, members at their offsets, the size, 0x128)
 class CombatGroup

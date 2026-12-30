@@ -49,6 +49,7 @@
 #include "types/IMovementPlannerDirectControl.h"
 #include "types/IMovementQueryAnimDeltas.h"
 #include "types/MovementAgent.h"
+#include "types/BSPathingStreamWrite.h"
 
 // @f4 0x140f27460
 namespace ns_MovementControllerNPC_lambda_3917b636_operator_call {
@@ -3585,7 +3586,6 @@ public:
     char pad08[0x118];
 };
 
-class IMovementMessageInterface { public: virtual ~IMovementMessageInterface(); };
 class IMovementMotionDrivenControl { public: virtual ~IMovementMotionDrivenControl(); };
 class IMovementSelectIdle { public: virtual ~IMovementSelectIdle(); };
 class IMovementPlannerDirectControl { public: virtual ~IMovementPlannerDirectControl(); };
@@ -3626,17 +3626,10 @@ bool MovementControllerNPC::GetRemainingDeltas(float afTimeRemaining, NiPoint3& 
 
 // @f4 0x140f2b1b0
 namespace ns_MovementControllerNPC_GetGraphMovementDelta {
-struct NiPoint3;
 struct MovementControllerNPC;
 struct Type2_48;
 struct Local8;
 
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-};
 
 struct MovementControllerNPC
 {
@@ -3688,12 +3681,6 @@ unsigned char MovementControllerNPC_GetGraphMovementDelta(const MovementControll
 
 // @f4 0x140f2b220
 namespace ns_MovementControllerNPC_GetGraphRotationDelta {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct PositionSource;
 
@@ -6614,7 +6601,6 @@ uint32_t BSTArray_OptWarpToMessage_BSScrapArrayAllocator_Add(Array* self, const 
 namespace ns_BSTArray_Add_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* allocator;
@@ -7109,7 +7095,6 @@ struct OptWarpToMessage {
     OptWarpToMessage() : Angle(NiPoint3_ZERO), uiMessageCount(0) {}
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
@@ -8603,12 +8588,6 @@ void BSTArray_Remove_BSTSmartPointer_MovementMessage(RefArray* array, uint32_t i
 
 // @f4 0x140f30040
 namespace ns_BSTObjectArena_RemoveHeadPage_IdleResultMovementData {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: modding community (Buffout 4 PDB)
-    void Deallocate(void* block);
-};
 
 // The page allocator of an object arena: aligned pages from the scrap heap.  src: modding community (Buffout 4 PDB)
 template <uint32_t ALIGN>
@@ -9423,9 +9402,6 @@ bool BSPathingStream_Trait_Write_BSTArray(BSPathingStreamWrite* stream, ItemArra
 
 // @f4 0x140f30980
 namespace ns_BSPathingStream_Trait_Write_BSTSmartPointer {
-struct BSPathingStreamWrite {
-    void* vtable;
-};
 
 extern "C" bool BSPathingStream_Trait_Write_BSTSmartPointer(BSPathingStreamWrite* self, BSPathingStreamWrite** other)
 {

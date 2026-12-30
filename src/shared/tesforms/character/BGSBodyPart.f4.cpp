@@ -7,6 +7,9 @@
 #include "shared/BGSLocalizedString.h"
 #include "shared/Point3.h"
 #include "types/BGSMaterialType.h"
+#include "types/BGSDebris.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/TESModel.h"
 
 // @f4 0x14055c0d0
 namespace ns_BGSBodyPart_ctor {
@@ -112,9 +115,7 @@ public:
 
 extern Point3 NiPoint3_ZERO;
 
-class BGSDebris;
 class BGSExplosion;
-class BGSImpactDataSet;
 struct OLD_PART_DATA
 {
     OLD_PART_DATA()
@@ -150,14 +151,6 @@ struct OLD_PART_DATA
     uint8_t unk6e;
 };
 
-class TESModel
-{
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void SetModel(const char* path);   // +0x40
-    uint64_t unk08[5];
-};
 
 int32_t TESFile_GetTESChunk(TESFile* file);
 bool    TESFile_NextChunk(TESFile* file);

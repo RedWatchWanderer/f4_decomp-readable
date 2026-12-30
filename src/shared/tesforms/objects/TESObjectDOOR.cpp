@@ -53,6 +53,8 @@
 #include "types/NiCamera.h"
 #include "types/BGSPreviewTransform.h"
 #include "types/TESFullName.h"
+#include "types/ExtraDataList.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x14033ac40
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -677,7 +679,6 @@ struct TESObjectDOOR {
     uint8_t cFlags;
 };
 
-class ExtraDataList;
 struct TESObjectREFR {
     uint8_t unk00[0x100];
     ExtraDataList* spExtraList;
@@ -2836,63 +2837,6 @@ int TESObjectDOOR_lambda_fe9cd563_operator_call(void* context, Object* object)
 
 // @f4 0x140340300
 namespace ns_TESObjectDOOR_lambda_fe9cd563_helper_func_cdecl {
-struct BSGeometry {
-    virtual void unk00();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void UpdateControllers();
-    virtual void PerformOp();
-    virtual void AttachProperty();
-    virtual void SetMaterialNeedsUpdate();
-    virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetAppCulled();
-    virtual void GetObjectByName();
-    virtual void SetSelectiveUpdateFlags();
-    virtual void UpdateDownwardPass();
-    virtual void UpdateSelectedDownwardPass();
-    virtual void UpdateRigidDownwardPass();
-    virtual void UpdateWorldBound();
-    virtual void UpdateWorldData(int arg);
-
-    uint64_t data;
-};
 
 int TESObjectDOOR_lambda_fe9cd563_helper_func_cdecl(BSGeometry* object)
 {
@@ -2973,63 +2917,6 @@ int TESObjectDOOR_lambda_701ccec3_operator_call(void* context, Object* object)
 
 // @f4 0x140340370
 namespace ns_TESObjectDOOR_lambda_701ccec3_helper_func_cdecl {
-struct BSGeometry {
-    virtual void unk00();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void UpdateControllers();
-    virtual void PerformOp();
-    virtual void AttachProperty();
-    virtual void SetMaterialNeedsUpdate();
-    virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetAppCulled();
-    virtual void GetObjectByName();
-    virtual void SetSelectiveUpdateFlags();
-    virtual void UpdateDownwardPass();
-    virtual void UpdateSelectedDownwardPass();
-    virtual void UpdateRigidDownwardPass();
-    virtual void UpdateWorldBound();
-    virtual void UpdateWorldData(int arg);
-
-    uint64_t data;
-};
 
 int TESObjectDOOR_lambda_701ccec3_helper_func_cdecl(BSGeometry* object)
 {
@@ -4021,7 +3908,6 @@ namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_701ccec3 {
 // src: public symbol PC_PDB_2019 0x1403415f0
 
 struct NiNode;
-struct BSGeometry;
 
 struct NiAVObject {
     virtual void v00();
@@ -4035,52 +3921,6 @@ struct NiAVObject {
     virtual BSGeometry* IsGeometry();
 };
 
-struct BSGeometry : NiAVObject {
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void UpdateControllers();
-    virtual void PerformOp();
-    virtual void AttachProperty();
-    virtual void SetMaterialNeedsUpdate();
-    virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetAppCulled();
-    virtual void GetObjectByName();
-    virtual void SetSelectiveUpdateFlags();
-    virtual void UpdateDownwardPass();
-    virtual void UpdateSelectedDownwardPass();
-    virtual void UpdateRigidDownwardPass();
-    virtual void UpdateWorldBound();
-    virtual void UpdateWorldData(bool);
-};
 
 struct NiNode : NiAVObject {
     uint8_t pad08[0x120];
@@ -6759,10 +6599,6 @@ struct PlayerCharacter {
     uint32_t hForceActivateRef;
 };
 
-struct TESObjectREFR {
-    uint8_t unk00[0x28];
-    uint32_t m_uiRefCount;
-};
 
 extern "C" void PlayerCharacter_SetForceActivateRef(PlayerCharacter* self, TESObjectREFR* src)
 {

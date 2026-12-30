@@ -14,6 +14,7 @@
 #include "shared/RefCounted.h"
 #include "BSTEventSink.h"
 #include "types/BSStreamParserData.h"
+#include "types/BSFixedStringWCS.h"
 
 // @f4 0x142110970
 namespace ns_BSScaleformManager_dtor {
@@ -658,10 +659,6 @@ void BSTScatterTableDefaultKVStorage_BSFixedStringWCS_BSFixedStringWCS_dtor(Obje
 
 // @f4 0x142112470
 namespace ns_BSTScatterTableEntry_dtor_BSFixedStringWCS {
-struct BSFixedStringWCS
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -938,10 +935,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct BSFixedStringWCS
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -1460,7 +1453,6 @@ void BSScaleformAllocatorPaged::Alloc()
 // @f4 0x142112f00
 namespace ns_BSStreamParser_char_BeginParse {
 struct Object;
-struct BSStreamParserData;
 
 struct Object
 {
@@ -1469,11 +1461,6 @@ struct Object
     BSStreamParserData* m108; // +0x108
 };
 
-struct BSStreamParserData
-{
-    virtual void vf0();
-    virtual void Begin();
-};
 
 
 void BSStreamParser_char_BeginParse(Object* apArg1)
@@ -1648,7 +1635,6 @@ void BSTScatterTableKernel_DestructEntry_BSFixedStringWCS(Object* apArg1)
 // @f4 0x142113110
 namespace ns_BSStreamParser_char_EndParse {
 struct Object;
-struct BSStreamParserData;
 
 struct Object
 {
@@ -1657,12 +1643,6 @@ struct Object
     BSStreamParserData* m108; // +0x108
 };
 
-struct BSStreamParserData
-{
-    virtual void vf0();
-    virtual void Begin();
-    virtual void End();
-};
 
 
 void BSStreamParser_char_EndParse(Object* apArg1)

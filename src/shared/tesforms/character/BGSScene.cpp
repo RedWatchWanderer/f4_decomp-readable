@@ -56,6 +56,7 @@
 #include "types/TESPackage.h"
 #include "types/BGSSceneActionPlayerDialogue.h"
 #include "types/BGSScene.h"
+#include "types/TESTopic.h"
 
 // @f4 0x14058a4a0
 namespace ns_BGSScene_lambda_3917b636_operator_call {
@@ -101,13 +102,7 @@ bool BGSScene_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
 
 // @f4 0x14058a540
 namespace ns_SCENE_QUESTSTAGEDATA_ctor {
-struct SCENE_QUESTSTAGEDATA;
 
-struct SCENE_QUESTSTAGEDATA
-{
-	unsigned short usBeginStageID;
-	unsigned short usEndStageID;
-};
 
 extern unsigned short TESQuestStage_usInvalidStageIndexC;
 
@@ -8182,9 +8177,6 @@ ConcreteFormFactory<BGSScene, 126>::~ConcreteFormFactory()
 
 // @f4 0x1405949f0
 namespace ns_TESForm_DefaultFormIDResolver_BGSScene_operator_call {
-// src: RTTI
-class BGSScene : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
@@ -9711,7 +9703,6 @@ uint32_t BGSScene::BGSScene_QCombatPause() const
 
 // @f4 0x140595c50
 namespace ns_BGSSceneActionConversationBase_QCurrentTopic {
-class TESTopic;
 struct BGSSceneActionConversationBase {
     char m_pad_0x0[0x88];
     TESTopic* pCurrentTopic;

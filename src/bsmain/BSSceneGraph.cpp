@@ -28,13 +28,18 @@
 #include "types/NiAlphaProperty.h"
 #include "types/NiCollisionObject.h"
 #include "types/BSCullingProcess.h"
+#include "types/NiVisibleArray.h"
+#include "types/NiGeometry.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCullingProcess.h"
+#include "types/BSSceneGraph.h"
+#include "types/MemoryManager.h"
 
 // @f4 0x141cde650
 namespace ns_BSSceneGraph_dtor {
 struct BSSceneGraph;
 struct NiCamera;
 struct BSCullingProcess;
-struct NiVisibleArray;
 
 struct BSSceneGraph
 {
@@ -81,10 +86,6 @@ struct BSCullingProcess
     virtual void* vf24(int);
 };
 
-struct NiVisibleArray
-{
-    void* m_ppkArray; // +0x0
-};
 
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -138,10 +139,9 @@ void BSSceneGraph_dtor(BSSceneGraph* apArg1)
 
 // @f4 0x141cde720
 namespace ns_BSSceneGraph_SetCameraScene {
-class NiRTTI; class NiNode; class NiSwitchNode; class NiTriStrips; class NiGeometry; class NiTriBasedGeom; class NiTriShape; class NiParticles;
+class NiRTTI; class NiNode; class NiSwitchNode; class NiTriStrips; class NiTriBasedGeom; class NiTriShape; class NiParticles;
 class NiParticleSystem; class NiLight; class bhkNiCollisionObject; class bhkBlendCollisionObject;
-class bhkRigidBody; class bhkLimitedHingeConstraint; class bhkNPCollisionObject; class NiStream; class NiObjectGroup; class NiTimeController; class NiExtraDataContainer;
-class PerformOpFunc; class NiCullingProcess; class NiCamera;
+class bhkRigidBody; class bhkLimitedHingeConstraint; class bhkNPCollisionObject; class NiStream; class NiObjectGroup; class NiTimeController; class PerformOpFunc; class NiCamera;
 class NiUpdateData;
 template<class T> struct NiPointer { T* m_pObject; };
 class NiAVObject : public NiObjectNET {
@@ -221,11 +221,6 @@ extern float BSSceneGraph_fNoLODFarDistanceMax_uValue_str;
 extern float BSSceneGraph_fNoLODFarDistanceMin_uValue_str;
 extern float BSSceneGraph_fNoLODFarDistancePct_uValue_str;
 
-struct BSSceneGraph
-{
-    char pad00[0x158];
-    uint8_t bMenuSceneGraph;
-};
 
 float BSSceneGraph_GetFarDistance(BSSceneGraph* object)
 {
@@ -267,12 +262,7 @@ void* BSSceneGraph_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141cdea10
 namespace ns_NiVisibleArray_scalar_deleting_dtor {
-struct MemoryManager;
 
-struct NiVisibleArray
-{
-    void* m_ppkArray;
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;

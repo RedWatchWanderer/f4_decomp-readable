@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <cmath>
 #include <math.h>
+#include "types/NiTimeController.h"
 
 // @f4 0x141c0f030
 void BSCRC32_GenerateCRC_uint64(uint32_t* crc, const void* value, uint32_t seed);
@@ -67,7 +68,6 @@ struct Unknown_Map {
 
 // The owner of the map; the class is not identified yet.
 class NiObjectNET;
-class NiTimeController;
 class NiControllerManager {
 public:
     void* unk00;

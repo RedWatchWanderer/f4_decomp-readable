@@ -53,6 +53,10 @@
 #include "types/TESConditionItem.h"
 #include "types/ReferenceEffect.h"
 #include "types/BGSKeyword.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSKeywordForm.h"
 
 // @f4 0x140c6ab60
 namespace ns_MagicTarget_lambda_3917b636_operator_call {
@@ -317,7 +321,6 @@ void ActiveEffectList::FinishLoad(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x140c6afb0
 namespace ns_ActiveEffectList_Revert {
-class BGSLoadFormBuffer;
 extern "C" void TaskQueueInterface_QueueDeleteActiveEffect(void* self, void* item);
 extern "C" void* TaskQueueInterface_pInstance;
 
@@ -1808,11 +1811,6 @@ uint64_t MagicTarget_IsSpellTypeTarget(uint64_t self, uint64_t aeSpellType)
 // @f4 0x140c6bab0
 namespace ns_MagicTarget_IsLastEffect {
 class MagicItem;
-// A reference effect; only the reference-setting test is needed here.
-// src: RTTI (EffectItem)
-class EffectItem
-{
-};
 
 // The entry that carries the effect.  src: reasoned name
 struct ActiveEffect
@@ -6164,26 +6162,12 @@ int Owner::MagicTarget_lambda_7d23c849_operator_call(Handle* handle)
 // @f4 0x140c6ef30
 namespace ns_MagicTarget_lambda_7d23c849_helper_func_cdecl {
 struct Object;
-class ActiveEffect;
 
 struct Object
 {
 	ActiveEffect* p0;
 };
 
-class ActiveEffect
-{
-
-public:
-	virtual void V0();
-	virtual void AdjustForPerks();
-	virtual void OnAdd();
-	virtual void OnRemove();
-	virtual void GetVisualsTarget();
-	virtual void Update();
-	virtual void EvaluateConditions();
-	virtual void EvaluateActiveStatus(float, unsigned char);
-};
 
 unsigned int MagicTarget_lambda_7d23c849_helper_func_cdecl(Object* apThis)
 {
@@ -9791,7 +9775,6 @@ public:
 
     T* pPtr;
 };
-class TBO_InstanceData;
 
 // src: PC_PDB_2019 (class and member names)
 class BGSKeywordForm {
@@ -11231,7 +11214,6 @@ struct TBO_InstanceData {
     virtual void* GetTarget();
 };
 
-struct ExtraDataList {};
 
 TBO_InstanceData* ExtraDataList_GetInstanceData(ExtraDataList* owner);
 void* ExtraDataList_GetEnchantment(ExtraDataList* owner);
@@ -11266,13 +11248,7 @@ namespace ns_BGSKeywordForm_ForEachKeyword_KeywordDispelFunctor {
 extern "C" bool BGSKeyword_IsType(void* self, uint32_t type);
 extern "C" void BSTArray_ForEach_KeywordDispelFunctor(void* self, void* arg);
 
-struct BGSKeywordForm {
-    uint8_t unk00[0x10];
-    void** pKeywordsA;
-    uint32_t uiNumKeywords;
-};
 
-class ActiveEffect;
 class BGSKeyword;
 struct KeywordDispelFunctor {
     ActiveEffect* spThisEffect;
@@ -12587,7 +12563,6 @@ int MagicTarget_GetTargetStatsObject(const MagicTarget*)
 
 // @f4 0x140c72dd0
 namespace ns_EffectSetting_HasConditions {
-class TESConditionItem;
 struct EffectSetting {
     char m_pad_0x0[0x1a8];
     TESConditionItem* Conditions;

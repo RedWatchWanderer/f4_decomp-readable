@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "BSTArray.h"
+#include "NiPoint3.h"
 
 // @f4 0x1428c54b0
 namespace ns_BSLightingShaderPropertyColorController_CreateClone {
@@ -437,11 +438,6 @@ bool BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorContr
 
 // @f4 0x1428c58f0
 namespace ns_BSLightingShaderPropertyColorController_GetTargetPoint3Value {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 extern const uint32_t BSLightingShaderPropertyColorController_uiOffsetTableA[];
 

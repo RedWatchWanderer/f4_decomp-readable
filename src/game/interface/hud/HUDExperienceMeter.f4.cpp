@@ -12,6 +12,8 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "types/HUDModeInitParams.h"
 #include "types/ExperienceMeterDisplayData.h"
+#include "types/ApplyColorUpdateEvent.h"
+#include "types/ExperienceMeterDisplayEvent.h"
 
 // @f4 0x140a2e380
 namespace ns_HUDExperienceMeter_ctor {
@@ -139,7 +141,6 @@ public:
     uint8_t pad40[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
@@ -422,7 +423,6 @@ public:
 };
 
 
-struct ExperienceMeterDisplayEvent;
 
 template <class T>
 class BSTValueEventSink

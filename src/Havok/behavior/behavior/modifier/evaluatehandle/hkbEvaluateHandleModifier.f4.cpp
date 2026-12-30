@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 #include "types/hkLocalFrame.h"
+#include "types/hkbPhysicsInterface.h"
 
 // @f4 0x141ed2c10
 namespace ns_hkbEvaluateHandleModifier_dtor {
@@ -67,7 +68,6 @@ namespace ns_hkbEvaluateHandleModifier_modify {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
-class hkbPhysicsInterface;
 class hkbCharacter;
 
 class hkbGeneratorOutput {

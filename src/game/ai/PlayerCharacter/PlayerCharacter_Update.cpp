@@ -14,6 +14,7 @@
 #include "shared/BGSEquipIndex.h"
 #include "types/BGSAction.h"
 #include "types/BSInputEnableManager.h"
+#include "types/BSTimer.h"
 
 #define VPAD(n) virtual void VirtualPad##n();
 
@@ -454,13 +455,6 @@ extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern bool TES_bCollisionDisable;
 extern unsigned int iActorsDismemberedThisFrame;
 
-class BSTimer {
-public:
-    long long iHighPrecisionInitTime;
-    float fClamp, fClampRemainder;
-    float fDelta;
-    float fRealTimeDelta;
-};
 extern BSTimer appTimer;
 extern float AITimer_fTimer;   // current game time stamp
 extern float BSTimer_fGlobalTimeMultiplierTarget;   // the time scale divisor (1.0)

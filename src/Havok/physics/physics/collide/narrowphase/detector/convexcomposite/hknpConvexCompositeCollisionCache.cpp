@@ -160,7 +160,6 @@ void hknpConvexCompositeCollisionCache_init(hknpConvexCompositeCollisionCache* o
 }   // namespace ns_hknpConvexCompositeCollisionCache_init
 
 // @f4 0x1418eab00
-namespace ns_hknpCompositeCollisionCache_resetNmpState {
 struct hknpCompositeCollisionCache;
 
 struct hknpCompositeCollisionCache
@@ -181,4 +180,3 @@ void hknpCompositeCollisionCache::resetNmpState()
     m_nmpTimeToLive = 0;
     m_numHits = 0;
 }
-}   // namespace ns_hknpCompositeCollisionCache_resetNmpState

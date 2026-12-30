@@ -22,6 +22,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "shared/QUEST_DATA.h"
+#include "types/FindUnloadedDataForSpecialRefVisitor.h"
 
 // src: PC_PDB_2019 0x1405d9b50 (function name)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases and layouts of the stand-in types; untouched ranges are gaps named by their offset)
@@ -384,17 +385,6 @@ struct UnloadedRefData
     unsigned int uiCellKey;           // 08
 };
 
-// src: PDB 1.10.155 (class, members, the constructor and its parameters, the call operator and its parameter, the size, 0x10)
-class FindUnloadedDataForSpecialRefVisitor
-{
-public:
-
-
-    BSContainer::ForEachResult operator()(const SpecialRefData& aData) const;
-
-    UnloadedRefData* pFoundData;   // 00
-    unsigned int uiSearchID;       // 08
-};
 
 
 

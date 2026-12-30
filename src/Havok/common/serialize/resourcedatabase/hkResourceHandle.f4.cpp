@@ -14,6 +14,9 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hkCachedHashMap.h"
 #include "types/hkResourceHandle.h"
+#include "types/hkResourceMap.h"
+#include "types/hkResourceBase.h"
+#include "types/hkResourceContainer.h"
 
 // @f4 0x141ef7c80
 namespace ns_hkMemoryResourceHandle_ctor_hkFinishLoadedObjectFlag {
@@ -495,36 +498,10 @@ hkMemoryResourceContainer* hkMemoryResourceContainer::createContainer(const char
 // @f4 0x141ef8cd0
 namespace ns_hkMemoryResourceContainer_parentTo {
 // hkResourceBase, hkResourceContainer, hkMemoryResourceContainer: // src: PDB 1.10.155
-class hkResourceHandle;
-class hkResourceMap;
 
-class hkResourceBase : public hkReferencedObject {
-public:
-    enum Type {
-        TYPE_RESOURCE,
-        TYPE_CONTAINER
-    };
-
-    virtual Type getType() const = 0;
-    virtual const char* getName(hkStringBuf& buffer) const = 0;
-};
 
 class hkMemoryResourceHandle : public hkResourceBase {};
 
-class hkResourceContainer : public hkResourceBase {
-public:
-    virtual hkResourceHandle* createResource(const char* name, void* object, const hkClass* klass) = 0;
-    virtual void destroyResource(hkResourceHandle* handle) = 0;
-    virtual int getNumResources() = 0;
-    virtual hkResourceHandle* findResourceByName(const char* resourceName, const hkClass* klass = 0, const hkResourceHandle* prevObject = 0) const = 0;
-    virtual hkResourceContainer* getParent() = 0;
-    virtual hkResourceContainer* createContainer(const char* name) = 0;
-    virtual void destroyContainer(hkResourceContainer* container) = 0;
-    virtual int getNumContainers() = 0;
-    virtual hkResourceContainer* findContainerByName(const char* containerName, const hkResourceContainer* prevContainer = 0) const = 0;
-    virtual hkResult parentTo(hkResourceContainer* newParent) = 0;
-    virtual void tryToResolveLinks(hkResourceMap& resourceMap) = 0;
-};
 
 class hkMemoryResourceContainer : public hkResourceContainer {
 public:
@@ -755,15 +732,6 @@ template hkArray<hkMemoryResourceHandle::ExternalLink, hkContainerHeapAllocator>
 
 // @f4 0x141efa4b0
 namespace ns_hkArrayBase_hkMemoryResourceHandle_ExternalLink_clearAndDeallocate {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);           // 0x20
-};
 
 class hkStringPtr
 {

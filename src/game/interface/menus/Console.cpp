@@ -35,6 +35,10 @@
 #include "types/NiFogProperty.h"
 #include "types/TESFullName.h"
 #include "types/PositionPlayerEvent.h"
+#include "NiAVObject.h"
+#include "types/NiPick.h"
+#include "types/SCRIPT_HEADER.h"
+#include "types/GridCellArray.h"
 
 // @f4 0x14125a680
 namespace ns_Console_lambda_3917b636_operator_call {
@@ -2269,19 +2273,6 @@ template BSContainer::ForEachResult BSTArray<TESForm*, BSTArrayHeapAllocator>::B
 // @f4 0x141260730
 namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313 {
 class TESFileArray;
-struct TESObjectCELL
-{
-    void* vtable_00;
-    TESFileArray* SourceFiles;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* strFullName;
-    void* GrassCreateLock;
-    void* GrassTaskLock;
-    unsigned int field_40;
-    unsigned char cCellState;
-};
 
 struct GridCellArray
 {
@@ -2327,7 +2318,6 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
-class GridCellArray;
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;
@@ -3785,20 +3775,10 @@ void* BSTArray_GetFirst_BSStringT(UnkObject* self) {
 }   // namespace ns_BSTArray_GetFirst_BSStringT
 
 // @f4 0x141262570
-namespace ns_NiPick_GetTarget {
-class NiAVObject;
-struct NiPick {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    NiAVObject* m_spRoot;
-    NiAVObject* GetTarget();
-};
 
 NiAVObject* NiPick::GetTarget() {
     return m_spRoot;
 }
-}   // namespace ns_NiPick_GetTarget
 
 // @f4 0x141262580
 namespace ns_Script_GetTextLength {
@@ -4658,16 +4638,6 @@ struct Form
     uint8_t type;
 };
 
-struct SCRIPT_HEADER
-{
-    uint32_t variableCount;
-    uint32_t refObjectCount;
-    uint32_t dataSize;
-    uint32_t m_uiLastID;
-    bool bIsQuestScript;
-    bool bIsMagicEffectScript;
-    bool bIsCompiled;
-};
 struct ScriptList
 {
     void* value;

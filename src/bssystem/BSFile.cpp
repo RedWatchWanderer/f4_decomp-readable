@@ -14,6 +14,8 @@
 #include "shared/BSEventFlag.h"
 #include "types/BSFixedStringWCS.h"
 #include "types/BSFixedStringCS.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/BSCriticalSection.h"
 
 // @f4 0x141b544c0
 namespace ns_BSFile_PageCache_dtor {
@@ -81,13 +83,6 @@ void BSFile_PageCache_dtor(PageCache* self)
 
 // @f4 0x141b54590
 namespace ns_BSFile_PageCache_ReadAt {
-class _RTL_CRITICAL_SECTION_DEBUG;
-struct BSCriticalSection {
-  _RTL_CRITICAL_SECTION_DEBUG* CriticalSection_DebugInfo;
-  int32_t lockCount, recursionCount;
-  void *owningThread, *CriticalSection_LockSemaphore;
-  uintptr_t spinCount;
-};
 extern "C" __declspec(dllimport) void
 EnterCriticalSection(BSCriticalSection *);
 extern "C" __declspec(dllimport) void
@@ -206,13 +201,6 @@ unsigned BSFile_PageCache_ReadAt(PageCache *cache, BSSystemFile& source,
 
 // @f4 0x141b54900
 namespace ns_BSFile_PageCache_PrefetchAt {
-class _RTL_CRITICAL_SECTION_DEBUG;
-struct BSCriticalSection {
-  _RTL_CRITICAL_SECTION_DEBUG* CriticalSection_DebugInfo;
-  int32_t lockCount, recursionCount;
-  void *owningThread, *CriticalSection_LockSemaphore;
-  uintptr_t spinCount;
-};
 extern "C" __declspec(dllimport) void
 EnterCriticalSection(BSCriticalSection *);
 extern "C" __declspec(dllimport) void
@@ -1455,11 +1443,6 @@ unsigned __int64 BSFile::ReadUsingExtraFeatures(void* pBuffer, unsigned __int64 
 
 // @f4 0x141b55d50
 namespace ns_BSFile_ctor {
-struct BSSystemFile
-{
-    uint32_t uiFlags;
-    void* hFile;
-};
 
 struct NiFile
 {
@@ -1979,10 +1962,6 @@ namespace ns_BSFile_InvalidateFilePointer {
 struct BSFile_InvalidateFilePointer_Temp
 {
     uint8_t data[0x10];
-};
-struct BSSystemFile
-{
-    uint8_t data[8];
 };
 void BSSystemFile_ctor_BSSystemFile_Win32_2(BSFile_InvalidateFilePointer_Temp* temp, BSSystemFile* source);
 void BSSystemFile_dtor(BSFile_InvalidateFilePointer_Temp* temp);

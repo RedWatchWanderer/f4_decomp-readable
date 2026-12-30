@@ -7,6 +7,8 @@
 #include "types/NiStream.h"
 #include "NiObject.h"
 #include "types/NiRTTI.h"
+#include "types/NiCloningProcess.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c7baf0
 namespace ns_NiPSysVortexFieldModifier_CreateClone {
@@ -21,20 +23,12 @@ void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignme
 void NiPSysFieldModifier_ctor(void* self);
 void NiPSysFieldModifier_CopyMembers(void* self, void* clone, void* cloning);
 
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-};
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern const NiPoint3 NiPoint3_ZERO;  // default direction
 extern void* NiPSysVortexFieldModifier_vftable;  // NiPSysVortexFieldModifier vtable
 
-struct NiObject;
-struct NiCloningProcess;
 
 struct ContextSave_NiPSysVortexFieldModifier_CreateClone
 {
@@ -89,7 +83,6 @@ extern "C" void NiPSysVortexFieldModifier_CopyMembers(void* self, void* other)
 
 // @f4 0x141c7bc40
 namespace ns_NiPSysVortexFieldModifier_LoadBinary {
-class NiStream;
 // NiPSysVortexFieldModifier::LoadBinary (vtable slot 27): loads the base
 // field-modifier data, then the vortex direction.
 
@@ -156,8 +149,6 @@ void Owner::NiPSysVortexFieldModifier_SaveBinary(Arg* arg)
 
 // @f4 0x141c7be10
 namespace ns_NiPSysVortexFieldModifier_ctor_char {
-class NiAVObject;
-struct NiPoint3 { float x, y, z; };
 void* NiPSysFieldModifier_ctor_char(void* self, void* a, void* b, void* c, float d, bool e, float f);
 struct NiPSysVortexFieldModifier {
     virtual ~NiPSysVortexFieldModifier() {}

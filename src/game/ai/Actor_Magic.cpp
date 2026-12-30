@@ -27,6 +27,7 @@
 #include "shared/ReadWriteLock.h"
 #include "shared/Scratch.h"
 #include "types/ScrapHeap.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x140e10680
 namespace ns_Actor_Magic_lambda_3917b636_operator_call {
@@ -2890,7 +2891,6 @@ extern class BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManag
 class TESWaterForm;
 class NiAVObject;
 class BGSVoiceType;
-class BGSSoundDescriptorForm;
 class BSFixedString;
 template <class T> class NiPointer;
 template <class T> class BSStringT;
@@ -9877,23 +9877,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>

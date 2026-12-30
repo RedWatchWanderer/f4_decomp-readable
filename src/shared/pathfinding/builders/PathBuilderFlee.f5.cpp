@@ -25,6 +25,7 @@
 #include "types/BSNavmeshEdgeLocation.h"
 #include "types/BSNavmeshTriangle.h"
 #include "types/BSNavmeshVertex.h"
+#include "types/BSPathingDoor.h"
 
 // @f4 0x14079a350
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -60,7 +61,6 @@ inline void operator delete(void* apPtr)
 // types; untouched ranges are gaps named by their offset)
 
 class BSNavmesh;
-class BSPathingDoor;
 class BSPathingLockData;
 class MovementMessage;
 class BSPathingRequest;

@@ -26,6 +26,8 @@
 #include "types/BSSegmentedTriShape.h"
 #include "types/BSSubIndexTriShape.h"
 #include "types/BSTriShape.h"
+#include "NiTransform.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x141c56ec0
 namespace ns_NiParticleSystem_CreateClone {
@@ -80,11 +82,6 @@ NiParticleSystem* NiParticleSystem::NiParticleSystem_CreateClone(NiCloningProces
 
 // @f4 0x141c571a0
 namespace ns_NiParticleSystem_LoadBinary {
-struct NiTransform {
-    float rotation[3][4];
-    float translation[3];
-    float m_fScale;
-};
 
 struct NiBinaryStream {
     virtual void Slot0();
@@ -781,7 +778,6 @@ public:
     unsigned int FadeNodeDepth;
 };
 
-class NiTimeController;
 class NiAVObject {
 public:
     virtual ~NiAVObject();

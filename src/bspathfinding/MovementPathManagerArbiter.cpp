@@ -498,7 +498,6 @@ struct VTable {
     void (*func08)(void* self, void* key, void* out);
 };
 
-class IMovementControllerRegisterInterface;
 struct MovementPathManagerArbiter {
     uint64_t unk00;
     uint64_t unk08;
@@ -1241,7 +1240,6 @@ void MovementPathManagerArbiter_SaveGame(MovementPathManagerArbiter* object, BSP
 
 // @f4 0x142500020
 namespace ns_MovementPathManagerArbiter_LoadGame {
-struct BSActorPathingMessageQueue;
 
 struct BSPathingStreamRead
 {
@@ -1263,10 +1261,6 @@ struct BSPathingStreamRead
     virtual void DoReadPathingSolution(void*);
 };
 
-struct BSActorPathingMessageQueue
-{
-    int uiRefCount;
-};
 
 class BSPathingRequest;
 class BSPathingSolution;

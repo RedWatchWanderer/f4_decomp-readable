@@ -208,7 +208,6 @@ void hkPseudoRandomGenerator::getRandomVectorRange(float value, hkVector4f& out)
 
 // @f4 0x141892040
 namespace ns_hkPseudoRandomGenerator_getRandomVector01 {
-class hkPseudoRandomGenerator;
 float hkPseudoRandomGenerator_getRandReal01(void* generator);
 
 struct hkVector4f

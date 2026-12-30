@@ -32,6 +32,9 @@
 #include "shared/Vector3.h"
 #include "shared/NoOpFunctor.h"
 #include "shared/FixedString.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/internal_state.h"
 
 // @f4 0x141c81450
 namespace ns_BSStaticTriShapeDB_CpuBuffer_ctor_uint64 {
@@ -4466,10 +4469,6 @@ void* BSTBTreePolicy_ExtractValueFunctor_ctor(void** self, void* value) { *self 
 
 // @f4 0x141c86f80
 namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSStaticTriShapeDB_2 {
-struct BSFixedString
-{
-    void* data;
-};
 
 void BSFixedString_ctor_3(BSFixedString* dest, BSFixedString* source);
 
@@ -6464,9 +6463,6 @@ struct Unknown_Functor {
     Unknown_Allocator* allocator;
 };
 
-struct BSFixedString {
-    void* unk00;
-};
 
 void BSFixedString_ctor_3(BSFixedString* field, BSFixedString* other) throw();
 
@@ -8214,21 +8210,11 @@ uint64_t BSStaticTriShapeDB_CsgStream_DoRead(uint64_t self, uint64_t apBuffer, u
 
 // @f4 0x141c8a400
 namespace ns_BSStaticTriShapeDB_CsgStream_DoReadAt {
-struct _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION {
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    uint64_t SpinCount;
-};
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION*);
 
 // src: zlib 1.2.7 public interface
 typedef unsigned char Bytef;
-struct internal_state;
 struct z_stream {
     Bytef* next_in;
     unsigned int avail_in;

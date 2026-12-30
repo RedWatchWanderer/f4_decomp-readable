@@ -350,7 +350,6 @@ void BGSLoadGameBuffer::LoadData(NiMatrix3* out, unsigned int auiSize)
 }   // namespace ns_BGSLoadGameBuffer_LoadData_NiMatrix3
 
 // @f4 0x140d06ee0
-namespace ns_BGSLoadGameBuffer_LoadData_NiPoint3A {
 
 struct BGSLoadGameBuffer
 {
@@ -373,7 +372,6 @@ void BGSLoadGameBuffer::LoadData(NiPoint3A* apData, unsigned int auiSize)
         iBufferPosition += 0xc;
     }
 }
-}   // namespace ns_BGSLoadGameBuffer_LoadData_NiPoint3A
 
 // @f4 0x140d06f20
 namespace ns_BGSLoadGameBuffer_LoadDataHalf_float {

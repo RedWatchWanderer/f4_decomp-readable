@@ -598,11 +598,6 @@ struct Result
     uint8_t flags;
 };
 
-struct Actor
-{
-    uint8_t unk00[0x300];
-    uint64_t pCurrentProcess;
-};
 
 struct BGSProcessParams
 {
@@ -2879,7 +2874,6 @@ uint64_t GetPtr_PathingRequest(const Object* object)
 }   // namespace ns_GetPtr_PathingRequest
 
 // @f4 0x1406f1fe0
-namespace ns_PatrolRefData_GetTimeAtRef {
 struct PatrolRefData {
     float fTimeAtRef;
     float GetTimeAtRef();
@@ -2888,7 +2882,6 @@ struct PatrolRefData {
 float PatrolRefData::GetTimeAtRef() {
     return fTimeAtRef;
 }
-}   // namespace ns_PatrolRefData_GetTimeAtRef
 
 // @f4 0x1406f1ff0
 namespace ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_InitialReserve {
@@ -2990,7 +2983,6 @@ uint8_t BGSProcessContext::QLoadIntoFurniture() const
 }   // namespace ns_BGSProcessContext_QLoadIntoFurniture
 
 // @f4 0x1406f20a0
-namespace ns_BGSProcessParams_QLoadIntoFurniture {
 struct BGSProcessParams {
     uint64_t rProcessingActor;
     uint64_t pQuest;
@@ -3006,7 +2998,6 @@ struct BGSProcessParams {
 unsigned int BGSProcessParams::QLoadIntoFurniture() {
     return bLoadIntoFurniture;
 }
-}   // namespace ns_BGSProcessParams_QLoadIntoFurniture
 
 // @f4 0x1406f20b0
 namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedurePatrolParamTypes_QType {

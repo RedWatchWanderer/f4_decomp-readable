@@ -38,6 +38,7 @@
 #include "types/BSPathingCell.h"
 #include "types/RADIO_DATA.h"
 #include "types/TeleportPath.h"
+#include "shared/BSPathingLockData.h"
 
 // @f4 0x140cc0bc0
 namespace ns_RadioManager_Reset {
@@ -1948,7 +1949,6 @@ struct BSTScatterTableEntry : Storage<Key, Value>
 };
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,
           unsigned int N>
@@ -3327,7 +3327,6 @@ namespace ns_RequestDeferredTeleportDoorDistance {
 #define BSSPINLOCK_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class TESObjectREFR;
 
 // src: PC_PDB_2019 (reference counting kept in the object itself)
 template <class T>
@@ -3397,11 +3396,6 @@ public:
     BSPathingLocation MakePathingLocation(const TESObjectREFR* refr);  // 0x140768620
 };
 
-class TESObjectREFR
-{
-public:
-    TESObjectREFR* GetWorldLocationMarkerRef() const;  // 0x1403f7410
-};
 
 // src: PDB 1.10.155
 struct BSPathingStart
@@ -3436,7 +3430,6 @@ struct BSPathingGoal
 };
 
 // src: PDB 1.10.155
-class BSPathingLockData;
 struct BSPathingActorAttributes
 {
     float fRadius;

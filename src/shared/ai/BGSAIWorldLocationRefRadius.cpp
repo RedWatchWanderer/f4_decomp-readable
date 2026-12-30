@@ -35,6 +35,7 @@
 #include "BSTArray_inst.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/TESObjectCELL.h"
+#include "types/BGSAIWorldLocationRefRadius.h"
 
 // @f4 0x14000b220
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -665,13 +666,6 @@ Handle BGSAIWorldLocationRefRadius::BGSAIWorldLocationRefRadius_GetAsRef()
 
 // @f4 0x14000bad0
 namespace ns_BGSAIWorldLocationRefRadius_GetPathingOrientAtEndTolerance {
-// BGSAIWorldLocationRefRadius_GetPathingOrientAtEndTolerance: float getter at offset 0x14.
-// src: reasoned â€” movss getter shape.
-struct BGSAIWorldLocationRefRadius {
-    void* f00; void* f08;
-    int   fHeight;
-    float fAngleTolerance;
-};
 float BGSAIWorldLocationRefRadius_GetPathingOrientAtEndTolerance(const BGSAIWorldLocationRefRadius* self) { return self->fAngleTolerance; }
 }   // namespace ns_BGSAIWorldLocationRefRadius_GetPathingOrientAtEndTolerance
 
@@ -695,13 +689,7 @@ struct Obj {
     Counter counter;
 };
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
-class TESForm;
 struct BGSWorldLocation {
     NiPoint3 Point;
     uint8_t padc[0x4];
@@ -804,7 +792,6 @@ public:
 class TESObjectREFR;
 class TESObjectCELL;
 class TESWorldSpace;
-class NiPoint3;
 
 // Interface prefix through IsValid. The unnamed accessors are identified by
 // their implementations in the two reference-backed location classes.
@@ -897,13 +884,6 @@ extern "C" bool BGSAIWorldLocationRefRadius_IsAirborne(BGSAIWorldLocationRefRadi
 
 // @f4 0x14000bcc0
 namespace ns_BGSAIWorldLocationRefRadius_SetRadius {
-// BGSAIWorldLocationRefRadius_SetRadius: float setter at offset 0xc.
-// src: reasoned â€” movss setter shape.
-struct BGSAIWorldLocationRefRadius {
-    void* f00;
-    int   hRef;
-    float fRadius;
-};
 void BGSAIWorldLocationRefRadius_SetRadius(BGSAIWorldLocationRefRadius* self, float v) { self->fRadius = v; }
 }   // namespace ns_BGSAIWorldLocationRefRadius_SetRadius
 
@@ -1402,13 +1382,6 @@ void* BGSAIWorldLocationRefRadius_scalar_deleting_dtor(void* object, uint32_t fl
 
 // @f4 0x14000c470
 namespace ns_BGSAIWorldLocationRefRadius_GetRadius {
-// BGSAIWorldLocationRefRadius_GetRadius: float getter at offset 0xc.
-// src: reasoned â€” movss getter shape.
-struct BGSAIWorldLocationRefRadius {
-    void* f00;
-    int   hRef;
-    float fRadius;
-};
 float BGSAIWorldLocationRefRadius_GetRadius(const BGSAIWorldLocationRefRadius* self) { return self->fRadius; }
 }   // namespace ns_BGSAIWorldLocationRefRadius_GetRadius
 

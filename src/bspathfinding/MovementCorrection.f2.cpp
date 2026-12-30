@@ -12,6 +12,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "BSPathingLocation.h"
+#include "types/MovementCorrectionData.h"
 
 // @f4 0x142537360
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -85,23 +86,6 @@ struct IMovementState : public IMovementInterface
     ~IMovementState() throw() {}
 };
 
-// src: PC_PDB_2019 (MovementCorrectionData, 116 bytes)
-struct MovementCorrectionData
-{
-    NiPoint3 TargetLocation;
-    NiPoint3 TargetRotation;
-    NiPoint3 TranslationCorrection;
-    NiPoint3 RotationCorrection;
-    NiPoint3 StartVelocity;
-    NiPoint3 EndVelocity;
-    NiPoint3 StartRotSpeed;
-    NiPoint3 EndRotSpeed;
-    float fCorrectionStartTime;
-    float fCorrectionEndTime;
-    float fCorrectionStartRotateTime;
-    float fCorrectionEndRotateTime;
-    float fTotalTime;
-};
 
 extern SettingT<INISettingCollection> fTweeningMaxPercentSpeedDeltaSC;
 

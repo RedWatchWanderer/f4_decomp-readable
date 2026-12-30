@@ -4,6 +4,7 @@
 #include "types/BSGeometrySegmentData.h"
 #include "types/TBO_InstanceData.h"
 #include "types/BGSObjectInstanceExtra.h"
+#include "types/TESModel.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
@@ -95,10 +96,6 @@ public:
   unsigned short dismembered;
 };
 
-class TESModel : public BaseFormComponent {
-public:
-  virtual const char *GetModel() const;
-};
 
 class TESObjectARMA : public TESForm {};
 

@@ -11327,12 +11327,6 @@ namespace ns_hkcdTreeQueries_AabbCastWrapperExternal_processChildren_hkcdStaticM
 // Havok 2014.1 unit (hknpCompressedMeshShape.obj): /Ox /Ob1 /Oi /Ot /GF /MD /GS- /fp:fast /GR.
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hkcdRay
-{
-    hkVector4 m_origin;
-    hkVector4 m_direction;
-    hkVector4 m_invDirection;
-};
 
 // Private stand-in: only m_earlyOutHitFraction (+0x10) is read here.
 class hknpCollisionQueryCollector
@@ -12683,12 +12677,6 @@ namespace ns_hknpCompressedMeshShapeInternals_ShapeCastQueryScaled_processChildr
 // Havok 2014.1 unit (hknpCompressedMeshShape.obj): /Ox /Ob1 /Oi /Ot /GF /MD /GS- /fp:fast /GR.
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hkcdRay
-{
-    hkVector4 m_origin;
-    hkVector4 m_direction;
-    hkVector4 m_invDirection;
-};
 
 // Private stand-in: only m_earlyOutHitFraction (+0x10) is read here.
 class hknpCollisionQueryCollector
@@ -53060,40 +53048,11 @@ public:
     unsigned long m_slotID;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
 template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

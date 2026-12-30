@@ -68,6 +68,10 @@
 #include "types/BGSBodyPart.h"
 #include "types/bhkCollisionQueryResultHandle.h"
 #include "types/bhkCollisionQueryResult.h"
+#include "types/BSGFxShaderFXTarget.h"
+#include "types/VatsEffectTarget.h"
+#include "types/ImageSpaceModifierInstanceForm.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x140bd38f0
 namespace ns_VATSMenu_lambda_3917b636_operator_call {
@@ -2184,10 +2188,6 @@ struct PlayerObject {  // src: PDB 1.10.155
     unsigned int uiVATSCriticalCount; // offset 0xd4c
 };
 
-struct ImageSpaceModifierInstanceForm {  // src: PDB 1.10.155
-    char pad0[0x24];
-    unsigned int uiFlags;  // offset 0x24
-};
 
 extern "C" float fVATSCriticalChargeLimit_uValue_str;
 extern "C" const char str_DisableCriticalButton[];
@@ -2343,7 +2343,6 @@ enum BSEventNotifyControl {
 
 
 class ActorValueInfo;
-class TBO_InstanceData;
 
 // The weapon record; its bases are not modelled.  src: PC_PDB_2019 (TESObjectWEAP)
 class TESObjectWEAP {
@@ -2557,7 +2556,6 @@ enum BSEventNotifyControl {
 
 
 class ActorValueInfo;
-class TBO_InstanceData;
 
 // A form: the form ID lies at 0x14.  src: PC_PDB_2019 (TESForm)
 class TESFileArray;
@@ -3247,11 +3245,6 @@ inline float Length3(const NiPoint3A& arV)
 
 inline float NiPoint3A::Length() const { return Length3(*this); }
 
-class Actor
-{
-public:
-    const NiPoint3& GetLocationOnActor() const;
-};
 
 extern Actor* pPlayer_2;   // the player
 extern SettingT<GameSettingCollection> sVATSMsgRemoveMeleeCommand;
@@ -9971,10 +9964,6 @@ struct Memberb0
 	char data[0xb0];
 };
 
-struct BSGFxShaderFXTarget
-{
-	char data[0x8];
-};
 
 struct FXPartInfo
 {
@@ -10125,10 +10114,6 @@ void* VATSMenuPrivate_PartInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140be55d0
 namespace ns_VATSMenuPrivate_PotentialVATSTarget_scalar_deleting_dtor {
-struct VatsEffectTarget
-{
-    long uiRefCount;
-};
 
 struct PotentialVATSTarget
 {
@@ -12010,7 +11995,6 @@ public:
 };
 extern Actor* pPlayer_2;
 
-class VatsEffectTarget;
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class RefMan>
 class BSTSmartPointer {

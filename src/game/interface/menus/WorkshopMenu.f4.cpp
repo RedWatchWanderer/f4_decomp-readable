@@ -56,6 +56,7 @@
 #include "types/TESIcon.h"
 #include "types/TESConditionItem.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSListForm.h"
 
 // @f4 0x140bede90
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -873,11 +874,6 @@ public:
     void End3D();
 };
 
-class BGSListForm {
-public:
-    virtual ~BGSListForm();
-    char data[0x40];
-};
 
 class BSInputEnableLayer {
 public:
@@ -5019,10 +5015,6 @@ public:
     uint32_t handle;
 };
 
-struct BaseExtraList
-{
-    uint8_t unknown000[0x18];
-};
 
 struct FormEntry
 {
@@ -5114,10 +5106,6 @@ public:
     uint32_t handle;
 };
 
-struct BaseExtraList
-{
-    uint8_t unknown000[0x18];
-};
 
 struct FormEntry
 {

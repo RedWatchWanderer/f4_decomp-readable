@@ -6,6 +6,7 @@
 #include <new>
 #include <intrin.h>
 #include <stddef.h>
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141bd5be0
 namespace ns_NiTriShapeData_LoadBinary {
@@ -111,20 +112,6 @@ void NiTriShapeData_RegisterStreamables(void)
 
 // @f4 0x141bd5d30
 namespace ns_NiTriShapeData_SaveBinary {
-struct NiBinaryStream {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual size_t DoWrite(const void* data, size_t size) = 0;
-    size_t m_uiAbsoluteCurrentPos;
-
-    void Write(const void* data, size_t size) {
-        m_uiAbsoluteCurrentPos += DoWrite(data, size);
-    }
-};
 
 class NiStream {
 public:

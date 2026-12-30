@@ -15,6 +15,9 @@
 #include "types/BSLensFlareSpriteData.h"
 #include "types/BSGeometry.h"
 #include "types/BSRenderPass.h"
+#include "types/BSLight.h"
+#include "types/ImageSpaceTexture.h"
+#include "types/MemoryManager.h"
 
 // @f4 0x142818510
 namespace ns_BSLensFlareSpriteRenderData_StartTextureLoad {
@@ -595,7 +598,6 @@ extern "C" int NvAPI_D3D_BeginResourceRendering(IUnknown *, NvResourceHandle,
 extern "C" int NvAPI_D3D_EndResourceRendering(IUnknown *, NvResourceHandle,
                                               unsigned) throw();
 class BSShaderProperty;
-class BSLight;
 class BSTriShape : public BSGeometry {};
 class ImageSpaceEffect {
 public:
@@ -811,10 +813,6 @@ struct ImageSpaceShaderParam
 	char data[0x90];
 };
 
-struct ImageSpaceTexture
-{
-	char data[0x28];
-};
 
 struct Member2f8
 {
@@ -850,7 +848,6 @@ void BSImagespaceShaderLensFlare_dtor(BSImagespaceShaderLensFlare* apThis)
 
 // @f4 0x14281a650
 namespace ns_BSImagespaceShaderLensFlare_scalar_deleting_dtor {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -866,11 +863,6 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-// A render target slot held by the shader (0x28 bytes).
-struct ImageSpaceTexture
-{
-    uint8_t data[0x28];
-};
 
 // The shader's parameter table.
 struct ImageSpaceShaderParam

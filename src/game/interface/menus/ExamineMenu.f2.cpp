@@ -16,6 +16,7 @@
 #include "types/ButtonHintBar.h"
 #include "types/BGSKeyword.h"
 #include "types/ShowingFeaturedItemVaultBoyEvent.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 // @f4 0x140b1a6f0
 namespace ns_ExamineMenu_RewardExperienceForBuildingConstructibleObject {
@@ -662,7 +663,6 @@ public:
   bool Invoke(const char *name, Scaleform::GFx::Value *presult) throw();
 };
 
-class ApplyColorUpdateEvent;
 
 class BSGFxShaderFXTarget : public BSGFxObject,
                             public BSTEventSink<ApplyColorUpdateEvent> {

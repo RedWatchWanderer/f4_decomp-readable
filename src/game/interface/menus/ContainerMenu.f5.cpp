@@ -32,6 +32,14 @@
 #include "types/BGSBlockBashData.h"
 #include "types/BGSInstanceNamingRulesForm.h"
 #include "types/BGSFeaturedItemMessage.h"
+#include "types/BGSLocation.h"
+#include "types/BGSOutfit.h"
+#include "types/BGSScene.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/BGSPickupPutdownSounds.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSMessageIcon.h"
+#include "types/BGSRefAlias.h"
 
 // @f4 0x1412668d0
 namespace ns_ContainerMenu_ShouldPlantExplosiveWeapon {
@@ -242,10 +250,7 @@ namespace ns_nsContainerMenu_ValidFunc_operator_call {
 // argument names and the layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
 class Actor;
-class BGSLocation;
 class BGSObjectInstance;
-class BGSOutfit;
-class BGSScene;
 class TESPackage;
 class TESTopicInfo;
 class DialogueResponse;
@@ -254,7 +259,6 @@ class TESActorBase;
 class BGSVoiceType;
 class TBO_InstanceData;
 class TESWaterForm;
-class BGSSoundTagComponent;
 class TrapEntry;
 class TargetEntry;
 class MagicTarget;
@@ -745,11 +749,6 @@ class TESEnchantableForm : public BaseFormComponent
 };
 
 
-// src: PDB 1.10.155 (class, base)
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (class, base)
 class TESBipedModelForm : public BaseFormComponent
@@ -786,11 +785,6 @@ class TESDescription : public BaseFormComponent
 };
 
 
-// src: PDB 1.10.155 (class, base)
-class BGSModelMaterialSwap : public BaseFormComponent
-{
-    uint8_t unknown008[0x38];
-};
 
 // src: PDB 1.10.155 (class, base)
 class TESIcon : public BaseFormComponent
@@ -804,11 +798,6 @@ class TESValueForm : public BaseFormComponent
     uint8_t unknown008[0x8];
 };
 
-// src: PDB 1.10.155 (class, base)
-class BGSMessageIcon : public BaseFormComponent
-{
-    uint8_t unknown008[0x10];
-};
 
 
 // src: PDB 1.10.155 (bases); a private stand-in until include/ has it
@@ -964,7 +953,6 @@ public:
     virtual ~TBO_InstanceData();
 };
 
-class BGSRefAlias;
 
 namespace TESObjectREFRDef
 {
@@ -1283,7 +1271,6 @@ enum ContainerMenuMode
     STEALING_FROM_POWER_ARMOR = 8
 };
 
-class BGSRefAlias;
 
 // src: PC_PDB_2019 0x140b0c2f0 (UpdateList_Helper); src: PDB 1.10.155 (class, the nested class IValidFunc with its
 // members, the constructor with its parameters ahInventoryRef and arMenu, the copy constructor, operator() and the assignment)

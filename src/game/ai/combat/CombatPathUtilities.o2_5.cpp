@@ -30,6 +30,7 @@
 #include "types/CombatPathManager.h"
 #include "types/BSNavmesh.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BGSWorldLocation.h"
 
 // @f4 0x14122e790
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack {
@@ -9617,10 +9618,6 @@ void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestFlight_Com
 
 // @f4 0x141239130
 namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation {
-// src: reasoned name
-struct BGSWorldLocation {
-    char unknown000[1];
-};
 
 // An object with a member at +0x80.  src: reasoned name
 struct Owner {
@@ -9730,10 +9727,6 @@ void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestOrbit_Comb
 
 // @f4 0x1412391b0
 namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestRotatePath {
-// src: reasoned name
-struct BGSWorldLocation {
-    char unknown000[1];
-};
 
 // An object with a member at +0x80.  src: reasoned name
 struct Owner {
@@ -9766,10 +9759,6 @@ void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStandard_C
 
 // @f4 0x1412391d0
 namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStandard {
-// src: reasoned name
-struct BGSWorldLocation {
-    char unknown000[1];
-};
 
 // An object with a member at +0x80.  src: reasoned name
 struct Owner {
@@ -9802,10 +9791,6 @@ void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStandard_C
 
 // @f4 0x1412391f0
 namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStraightPath {
-// src: reasoned name
-struct BGSWorldLocation {
-    char unknown000[1];
-};
 
 // An object with a member at +0x80.  src: reasoned name
 struct Owner {

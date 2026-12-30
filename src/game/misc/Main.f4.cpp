@@ -37,6 +37,8 @@
 #include "types/UI.h"
 #include "types/ScrapHeap.h"
 #include "types/PlayerRegionState.h"
+#include "types/ShadowSceneNode.h"
+#include "types/HUDSubtitleDisplayEvent.h"
 
 // @f4 0x140d36e50
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -2137,7 +2139,6 @@ public:
   operator T *() const { return m_pObject; }
 };
 
-class ShadowSceneNode;
 struct NiUpdateData {
   float fTime;
   NiCamera* pCamera;
@@ -3960,7 +3961,6 @@ struct BSTOptional {
 };
 
 // src: modding community (Buffout 4 PDB)
-class HUDSubtitleDisplayEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -4093,7 +4093,6 @@ struct BSTOptional {
 };
 
 // src: modding community (Buffout 4 PDB)
-class HUDSubtitleDisplayEvent;
 template <class Event>
 struct BSTValueRequestEvent;
 

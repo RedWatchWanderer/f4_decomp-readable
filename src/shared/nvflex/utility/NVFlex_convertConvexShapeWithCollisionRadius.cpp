@@ -5,6 +5,10 @@
 #include "types/FlexCollisionPlane.h"
 #include "types/FlexCollisionCapsule.h"
 #include "types/FlexCollisionSDF.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/FlexCollisionSphere.h"
+#include "types/FlexCollisionTriangleMesh.h"
+#include "types/FlexCollisionGeometry.h"
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_utility
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_utility[16 * 4]; }
 #include "hkPlanarPrelude.h"
@@ -16,7 +20,6 @@ extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToC
 #include <float.h>
 #include "NiPoint4.h"
 
-class hkRefCountedProperties;
 class hkcdVertex : public hkVector4f {
 public:
     hkUint16 getId() const {
@@ -50,15 +53,6 @@ static_assert(sizeof(hknpShape)==48,"shape");
 struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant> {};
 
-struct FlexCollisionSphere { float mRadius; };
-struct FlexCollisionTriangleMesh { struct FlexTriangleMesh* mMesh; float mScale; };
-union FlexCollisionGeometry {
-    FlexCollisionSphere mSphere;
-    FlexCollisionCapsule mCapsule;
-    FlexCollisionPlane mPlane;
-    FlexCollisionTriangleMesh mTriMesh;
-    FlexCollisionSDF mSDF;
-};
 static_assert(sizeof(FlexCollisionGeometry)==16 && __alignof(FlexCollisionGeometry)==8,"collision geometry");
 namespace NVFlex {
     namespace timer { class CPU; }

@@ -12,6 +12,9 @@
 #include "shared/ManagedObject.h"
 #include "BSTArray_inst.h"
 #include "types/UI.h"
+#include "types/IMenu.h"
+#include "types/GameMenuBase.h"
+#include "types/SitWaitMenu.h"
 
 // @f4 0x1412afc60
 namespace ns_SitWaitMenu_lambda_3917b636_operator_call {
@@ -311,21 +314,7 @@ extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 
-class IMenu
-{
-public:
-    virtual ~IMenu();
-    void SetMenuCanBeVisible(bool abVisible);
 
-    uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
-    uint64_t unkC0, unkC8, unkD0, unkD8;
-};
-
-class GameMenuBase : public IMenu
-{
-};
 
 class SitWaitMenu : public GameMenuBase
 {
@@ -345,19 +334,11 @@ void SitWaitMenu::UpdateSitWaitVisibility()
 }   // namespace ns_SitWaitMenu_UpdateSitWaitVisibility
 
 // @f4 0x1412b0390
-namespace ns_SitWaitMenu_UpdateSitWaitVisibilityAndInputContext {
 extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 void SitWaitMenu_UpdateSitWaitVisibility(void* obj);
 void ControlMap_SetInputContext(void* a, uint32_t b, uint8_t c);
 
-struct SitWaitMenu {
-    uint8_t reserved[0x61];
-    uint8_t bMenuCanBeVisible;
-    uint8_t pad[6];
-    uint32_t eInputContext;
-    void UpdateSitWaitVisibilityAndInputContext();
-};
 
 // SitWaitMenu_UpdateSitWaitVisibilityAndInputContext - src: reasoned name (flag-change state update at 0x61/0x68)
 void SitWaitMenu::UpdateSitWaitVisibilityAndInputContext() {
@@ -369,7 +350,6 @@ void SitWaitMenu::UpdateSitWaitVisibilityAndInputContext() {
         eInputContext = bMenuCanBeVisible ? 0x12 : 0x22;
     }
 }
-}   // namespace ns_SitWaitMenu_UpdateSitWaitVisibilityAndInputContext
 
 // @f4 0x1412b0400
 namespace ns_SitWaitMenu_lambda_2b934b1a_operator_call {

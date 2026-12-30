@@ -5471,10 +5471,6 @@ void ObjectStub::BSTThreadScrapFunction_void_cdecl_ExtraDataList_dtor()
 
 // @f4 0x14142b8c0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9b68ddba_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -5496,10 +5492,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_9b68ddba_dtor()
 
 // @f4 0x14142b8e0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7e875a23_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];

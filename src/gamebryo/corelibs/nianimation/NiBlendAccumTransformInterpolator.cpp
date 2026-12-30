@@ -9,6 +9,7 @@
 #include "fields/NiBlendAccumTransformInterpolator.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiStream.h"
+#include "types/NiInterpolator.h"
 
 // @f4 0x141c27800
 namespace ns_NiBlendAccumTransformInterpolator_CreateClone {
@@ -301,63 +302,6 @@ bool NiBlendAccumTransformInterpolator_IsTransformValueSupported(const NiBlendAc
 
 // @f4 0x141c28100
 namespace ns_NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType {
-// NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType: calls virtual function 51 of the given object (this object is not used).
-// src: reasoned (name unknown)
-class NiInterpolator {
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
-    virtual void Unk2D();
-    virtual void IsBoolValueSupported();
-    virtual void IsFloatValueSupported();
-    virtual void IsQuaternionValueSupported();
-    virtual void IsPoint3ValueSupported();
-    virtual void IsColorAValueSupported();
-    virtual void IsTransformValueSupported();  // 198
-};
 
 struct NiBlendAccumTransformInterpolator {
     uint64_t unk00;  // 00

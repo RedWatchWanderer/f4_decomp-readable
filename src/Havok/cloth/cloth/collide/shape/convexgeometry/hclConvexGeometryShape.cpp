@@ -90,7 +90,6 @@ hclShapeBufferStorage* hclConvexGeometryShape_createTransformedShape(void* src, 
 }   // namespace ns_hclConvexGeometryShape_createTransformedShape
 
 // @f4 0x141f82dc0
-namespace ns_hclConvexGeometryShape_getClosestPoint {
 // A ray-clipping volume: the two traversal paths (grid and cell list) share
 // its transform, bounds and cell storage. The grid side length sits at 0x110.
 struct hclConvexGeometryShape {
@@ -147,7 +146,6 @@ void hclConvexGeometryShape::getClosestPoint(const float* origin, const float* e
         hclConvexGeometryShape_getClosestPoint_ConvexGridSizeOne(this, origin, extent, unkR9, unkStack1, unkStack2, out);
     }
 }
-}   // namespace ns_hclConvexGeometryShape_getClosestPoint
 
 // @f4 0x141f82e80
 int hkcdIntersectAabbTriangle(const __m128* point, const __m128* a, const __m128* b, const __m128* c);

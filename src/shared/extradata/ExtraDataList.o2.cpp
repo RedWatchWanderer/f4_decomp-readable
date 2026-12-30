@@ -58,6 +58,10 @@
 #include "types/BaseExtraList.h"
 #include "types/ExtraIgnoredAttractKeywords.h"
 #include "types/PortalLinkedRefData.h"
+#include "ActorValueStorage.h"
+#include "types/TESTexture.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSPrimitive.h"
 
 // @f4 0x140099e90
 namespace ns_ExtraDataList_GetWater {
@@ -242,14 +246,7 @@ void ExtraDataList_GetWaterCurrentZoneLinearVelocity(void* self, float* out)
 
 // @f4 0x14009a530
 namespace ns_ExtraDataList_GetWaterCurrentZoneAngularVelocity {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
-struct ExtraDataList;
 struct ExtraPosition
 {
     uint8_t recordData[0x58];
@@ -468,7 +465,6 @@ struct TESObjectREFR;
 struct Object2;
 struct Object3;
 
-class ExtraDataList;
 struct TESObjectREFR
 {
     uint8_t pad0[0x100];
@@ -1122,8 +1118,6 @@ bool ExtraDataList::QAttractionKeywordIgnored(const BGSKeyword* apKeyword) const
 
 // @f4 0x14009b5d0
 namespace ns_ExtraDataList_AddIgnoredAttractionKeyword {
-class ExtraDataList;
-struct BGSKeyword {};
 
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -1929,12 +1923,6 @@ inline BSPointerHandle<T, Handle>::BSPointerHandle(T* apPointer)
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 typedef BSPointerHandle<Actor> ActorHandle;
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    uint8_t pad00[0x28];
-};
 
 // src: PC_PDB_2019
 class BGSLoadFormData
@@ -2146,8 +2134,6 @@ struct ExtraDataStore;
 void ExtraDataList_RemoveExtra_uchar(ExtraDataStore* a_store, unsigned char a_type);
 
 // The object whose flags decide whether one more type is cleared (earlier fields not known here).
-class ScrapHeap;
-class TESForm;
 struct BGSLoadFormBuffer
 {
 	void* unk00;
@@ -2356,18 +2342,12 @@ void WORLD_LOCATION_LoadFrom(WORLD_LOCATION* record, ScrapStreamer* reader)
 
 // @f4 0x1400a2110
 namespace ns_ExtraPrimitive_dtor {
-// The primitive an ExtraPrimitive owns (deleted through its virtual destructor).
-struct BGSPrimitive
-{
-	virtual ~BGSPrimitive();
-};
 
 // The vtables of ExtraPrimitive and of its base BSExtraData.
 extern const void* ExtraPrimitive_vftable;
 extern const void* BSExtraData_vftable;
 
 // ExtraPrimitive's layout: BSExtraData (vtable, next, type) then the owned primitive at +0x18.
-class BSExtraData;
 struct ExtraPrimitive
 {
 	const void* m_vtable;
@@ -8000,10 +7980,6 @@ struct Member10
 	char data[0x8];
 };
 
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct DismemberedLimb
 {
@@ -8034,9 +8010,6 @@ namespace ns_ExtraActorValueStorage_ctor {
 
 extern "C" void ActorValueStorage_ctor(void* object);
 
-struct ActorValueStorage {
-    uint8_t storage[0x80];
-};
 
 struct StorageBase {
     virtual void interfaceMethod() = 0;
@@ -8104,10 +8077,6 @@ ExtraAttachedArrows3D* ExtraAttachedArrows3D_ctor(ExtraAttachedArrows3D* apThis,
 
 // @f4 0x1400a8f20
 namespace ns_ExtraCellWaterEnvMap_ctor {
-struct TESTexture
-{
-	char data[0x8];
-};
 
 struct ExtraCellWaterEnvMap
 {
@@ -8345,7 +8314,6 @@ namespace ns_ExtraPreVisRefs_ctor {
 extern "C" char ExtraPreVisRefs_vftable[];
 extern "C" void BSTScatterTableBase_ctor_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(void* p);
 
-class BSExtraData;
 struct ExtraPreVisRefs {
     void* vtbl;    // +0
     BSExtraData* pNext;      // +8
@@ -8405,7 +8373,6 @@ ExtraTextDisplayData* ExtraTextDisplayData_ctor_BGSMessage(ExtraTextDisplayData*
 }   // namespace ns_ExtraTextDisplayData_ctor_BGSMessage
 
 // @f4 0x1400aa210
-namespace ns_ExtraTextDisplayData_ctor_ExtraDataList {
 // ExtraTextDisplayData (src: RTTI — ??_7ExtraTextDisplayData@@6B@ and
 // ??_R0?AVExtraTextDisplayData@@@8 in the executable's symbol map).
 class TESQuest;
@@ -8441,7 +8408,6 @@ ExtraTextDisplayData::ExtraTextDisplayData()
     pTextPairA = nullptr;
     usCustomNameLength = 0;
 }
-}   // namespace ns_ExtraTextDisplayData_ctor_ExtraDataList
 
 // @f4 0x1400aa320
 namespace ns_ExtraWaterCurrentZoneData_ctor {

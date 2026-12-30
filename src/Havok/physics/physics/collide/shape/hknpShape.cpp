@@ -840,16 +840,8 @@ Object* hknpShapeKeyIterator_256_ctor(Object* apArg1, void* apArg2, GetShapeKeys
 namespace ns_hkRefCountedProperties_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
 
-template<typename T> class hkThreadLocalData;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
 

@@ -5904,7 +5904,6 @@ struct TBO_InstanceData {
     virtual void* GetTarget();
 };
 
-struct ExtraDataList {};
 
 TBO_InstanceData* ExtraDataList_GetInstanceData(ExtraDataList* owner);
 void* ExtraDataList_GetEnchantment(ExtraDataList* owner);

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "types/hkbRagdollController.h"
+#include "types/hknpPhysicsSystem.h"
 
 // @f4 0x1419c1380
 class hkaBone;
@@ -16,14 +17,6 @@ public:
     hkArray<hkaBone> uiUnknown28;  // meaning unknown
 };
 
-class hknpPhysicsSystem : public hkReferencedObject
-{
-public:
-    hkRefPtr<const hknpPhysicsSystemData> uiUnknown10;  // meaning unknown
-    hkRefPtr<hknpWorld> uiUnknown18;  // meaning unknown
-    hkArray<hkUint32> uiUnknown20;  // meaning unknown
-    hkArray<void*> uiUnknown30;  // meaning unknown
-};
 
 class hknpRagdoll : public hknpPhysicsSystem
 {

@@ -11,6 +11,8 @@
 #include "shared/IFormFactory.h"
 #include "NiPointer.h"
 #include "types/NiProperty.h"
+#include "types/NiAlphaProperty.h"
+#include "types/NiShadeProperty.h"
 
 // @f4 0x1404b16a0
 namespace ns_BGSMaterialObject_ctor {
@@ -325,10 +327,6 @@ bool BGSMaterialObject_lambda_eb6729d1_helper_func_cdecl(void* const& item)
 
 // @f4 0x1404b2120
 namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiAlphaProperty {
-struct NiAlphaProperty {
-    void* field_00;
-    unsigned int m_uiRefCount;
-};
 
 struct RefPointer {
     RefPointer(NiAlphaProperty* source) : object(source)
@@ -359,10 +357,6 @@ unsigned int BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiAlphaProp
 
 // @f4 0x1404b2190
 namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiShadeProperty {
-struct NiShadeProperty {
-    void* field_00;
-    unsigned int m_uiRefCount;
-};
 
 struct RefPointer {
     RefPointer(NiShadeProperty* source) : object(source)

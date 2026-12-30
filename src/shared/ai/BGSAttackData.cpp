@@ -26,6 +26,7 @@
 #include "types/BGSEquipSlot.h"
 #include "types/AttackData.h"
 #include "types/BoundAnimationData.h"
+#include "types/BGSAttackDataMap.h"
 
 // @f4 0x1406a3670
 namespace ns_BGSAttackData_lambda_3917b636_operator_call {
@@ -694,11 +695,6 @@ namespace ns_BGSAttackDataMap_FindAttackData {
 extern "C" void BSCRC32_GenerateCRC_uint64(void* out, void* data, uint32_t seed);
 extern "C" void BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BGSAttackData(void* self, void* a, uint32_t hash, void* b, void* c);
 
-struct BGSAttackDataMap {
-    uint8_t unk00[0x18];
-    uint8_t unk18[0x20];
-    void* AttackDataMap_pTable;
-};
 
 extern "C" void BGSAttackDataMap_FindAttackData(BGSAttackDataMap* self, void** key, void* value)
 {
@@ -2073,7 +2069,6 @@ void* BSTScatterTableDefaultKVStorage_QKey_BGSAttackData(void* self) { return se
 void* BSTScatterTableEntry_QKey_BGSAttackData(void* self) { return self; }
 
 // @f4 0x1406a6540
-namespace ns_ClipGeneratorData_QMirrored {
 struct ClipGeneratorData {
     uint64_t BoundAnimationName;
     uint64_t unk08;
@@ -2085,7 +2080,6 @@ struct ClipGeneratorData {
 unsigned int ClipGeneratorData::QMirrored() {
     return Mirrored;
 }
-}   // namespace ns_ClipGeneratorData_QMirrored
 
 // @f4 0x1406a6550
 // src: REASONED returns the field with the observed unsigned shift or mask applied.

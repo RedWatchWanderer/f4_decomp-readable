@@ -19,6 +19,7 @@
 #include "types/BGSEncounterZone.h"
 #include "types/BGSLocation.h"
 #include "types/BGSInstanceNamingRules.h"
+#include "types/BGSMessage.h"
 
 // @f4 0x141449550
 namespace ns_GameScript_latentMem_Quest_SetCurrentStageID {
@@ -568,7 +569,6 @@ class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
 class TESLevSpell { public: enum { kTypeID = 0x55 }; };
 class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
 class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSBaseAlias { public: enum { kTypeID = 0xA0 }; };

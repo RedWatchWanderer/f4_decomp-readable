@@ -8,6 +8,7 @@
 #include "NiTransform.h"
 #include "shared/BSShader.h"
 #include "shared/RenderTargetManager.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x142876370
 namespace ns_BSDFCompositeShader_dtor {
@@ -627,7 +628,6 @@ public:
   BSShaderProperty *pShaderProperty;
   BSGeometry *pGeometry;
 };
-class BSTriShape;
 class BSDFCompositeShader : public BSShader {
 public:
   unsigned uiCurrentTechniqueID, uiCurrentDecl;

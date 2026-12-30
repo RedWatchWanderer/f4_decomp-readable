@@ -15,6 +15,7 @@
 #include "types/GridCell.h"
 #include "types/RunAnimationsParams.h"
 #include "types/TESObjectLAND.h"
+#include "types/GridCellArray.h"
 
 // @f4 0x1401d2c30
 namespace ns_GridCellArray_dtor {
@@ -719,15 +720,7 @@ void GridCellArray::ShowLandBorders(bool abShow)
 }   // namespace ns_GridCellArray_ShowLandBorders
 
 // @f4 0x1401d38a0
-namespace ns_GridCellArray_EnableQueuedCellAttachDetach {
-struct GridCellArray;
 
-struct GridCellArray
-{
-	char pad00[0x20];
-	unsigned int CellAttachDetachQueueDisabled;
-    void EnableQueuedCellAttachDetach(bool auiArg1);
-};
 
 void GridCellArray_PerformQueuedCellAttachDetach(GridCellArray*, unsigned char);
 
@@ -744,7 +737,6 @@ void GridCellArray::EnableQueuedCellAttachDetach(bool auiArg1)
 	}
 	++CellAttachDetachQueueDisabled;
 }
-}   // namespace ns_GridCellArray_EnableQueuedCellAttachDetach
 
 // @f4 0x1401d3b90
 namespace ns_GridCellArray_ReleaseCell {

@@ -16,6 +16,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/Form.h"
 #include "Setting.h"
+#include "types/CameraCollisionRig.h"
 
 // @f4 0x141256350
 namespace ns_VATSCameraState_lambda_3917b636_operator_call {
@@ -388,10 +389,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct CameraCollisionRig
-{
-	char data[0x8];
-};
 
 struct VATSCameraState
 {

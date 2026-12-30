@@ -324,11 +324,6 @@ void MovementAvoidanceManager_Update(__int64 self)
 namespace ns_MovementAvoidanceManager_GetAvoidancePriority {
 class MovementAvoidanceManager;
 
-// src: reasoned layout: the two-part result (both parts -2 when there is nothing to report)
-struct MovementAvoidancePriority {
-    int32_t iPriority;
-    int32_t iTieBreaker;
-};
 
 extern MovementAvoidancePriority MovementAvoidancePriority_MaxPrioritySC;  // the empty result (-2, -2)
 
@@ -370,11 +365,6 @@ void MovementAvoidanceManager_GetAvoidancePriority(MovementAvoidanceManager* man
 namespace ns_MovementAvoidanceManager_GetAvoidancePriority_float {
 class MovementAvoidanceManager;
 
-// src: reasoned layout: the two-part result (both parts -2 when there is nothing to report)
-struct MovementAvoidancePriority {
-    int32_t iPriority;
-    int32_t iTieBreaker;
-};
 
 extern MovementAvoidancePriority MovementAvoidancePriority_MaxPrioritySC;  // the empty result (-2, -2)
 
@@ -725,10 +715,6 @@ extern "C" uint32_t MovementAvoidancePriority_StaticPrioritySC_iTieBreaker;
 extern "C" uint32_t MovementAvoidancePriority_MinPrioritySC;
 extern "C" uint32_t MovementAvoidancePriority_MinPrioritySC_iTieBreaker;
 
-struct MovementAvoidancePriority {
-    uint32_t iPriority;
-    uint32_t iTieBreaker;
-};
 
 extern "C" void MovementAvoidanceManager_GetAvoidancePriorityHelper(const MovementAvoidanceManager* self, void* obj, uint32_t aFormIDC, float aHeightC, float aSpeedC, MovementAvoidancePriority& out)
 {

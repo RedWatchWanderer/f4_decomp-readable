@@ -16,6 +16,7 @@
 #include "Setting.h"
 #include "types/hkBlockStreamAllocator.h"
 #include "types/hkGeometry.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x1403df160
 namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end {
@@ -200,7 +201,6 @@ namespace hkBlockStreamBase {
 namespace hkBlockStreamBase {
 	class Stream;
 }
-class hkRefCountedProperties;
 namespace hkcdGsk {
 	struct Cache;
 }

@@ -7081,7 +7081,6 @@ void BSTScatterTableKernel_NoOpFunctor_uchar_BSTScatterTableScrapAllocator()
 }
 
 // @f4 0x1427936a0
-namespace ns_BSBitReader_Peek {
 struct BSBitReader {
     const uint64_t* pPtr;  // 00
     uint64_t uiBitOffset;         // 08
@@ -7099,7 +7098,6 @@ uint64_t BSBitReader::Peek(uint64_t count) const
     }
     return value & ((static_cast<uint64_t>(1) << count) - 1);
 }
-}   // namespace ns_BSBitReader_Peek
 
 // @f4 0x1427936e0
 struct BitWriter

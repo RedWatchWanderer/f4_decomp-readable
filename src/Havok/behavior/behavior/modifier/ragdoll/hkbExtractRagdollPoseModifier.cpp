@@ -11,6 +11,7 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "hkbGeneratorOutput.h"
 #include "hkbContext.h"
+#include "types/hkbNodeInfo.h"
 
 // @f4 0x141ed4e60
 namespace ns_hkbExtractRagdollPoseModifier_ctor {
@@ -110,7 +111,6 @@ void* hkbExtractRagdollPoseModifier_ctor(hkbExtractRagdollPoseModifier* apArg1, 
 // @f4 0x141ed4f20
 namespace ns_hkbExtractRagdollPoseModifier_isValid {
 class hkbCharacter;
-class hkbNodeInfo;
 
 
 class hkbBindable : public hkReferencedObject

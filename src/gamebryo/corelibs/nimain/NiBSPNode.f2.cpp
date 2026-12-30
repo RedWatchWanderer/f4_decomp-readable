@@ -4,7 +4,6 @@
 #include <cmath>
 #include <math.h>
 
-class NiPoint3;
 // @f4 0x141bd07f0
 // src: RTTI (.?AVNiBSPNode@@); compared fields from this function
 class NiBSPNode {

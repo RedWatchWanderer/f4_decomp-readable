@@ -17,6 +17,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/BSGFxShaderFXTarget.h"
 #include "types/IUIMessageData.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x14126d4e0
 namespace ns_FaderMenu_dtor {
@@ -1142,13 +1143,6 @@ struct UpdateAccess
     }
 };
 
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct OptionalRectangle
 {

@@ -20,6 +20,7 @@
 #include "types/ActorCause.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BSMagicShaderParticles.h"
+#include "types/EffectSetting.h"
 
 // @f4 0x140fc8fa0
 namespace ns_Projectile_Manager_ctor {
@@ -306,7 +307,6 @@ extern void Projectile_InitializeFromLaunch(Projectile *, const ProjectileLaunch
 extern void SetDwordBitAt10Mask8(unsigned *, bool);
 
 class BGSExplosion;
-class EffectSetting;
 class TESAmmo;
 class Projectile : public TESObjectREFR {
 public:

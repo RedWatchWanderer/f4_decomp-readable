@@ -8,6 +8,7 @@
 #include "types/ExtraDataList.h"
 #include "types/TESTopic.h"
 #include "types/TESTopicInfo.h"
+#include "types/BGSPackageFlagOverrides.h"
 
 // @f4 0x1406fdd00
 namespace ns_BGSProcedureSay_Process {
@@ -170,7 +171,6 @@ public:
       ptr->handleRef.DecRefCount();
   }
 };
-class BGSPackageFlagOverrides;
 class BGSProcedureBase {
 public:
   virtual void Process(BGSProcessContext &arContext) const = 0;

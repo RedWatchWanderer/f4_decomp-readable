@@ -28,6 +28,7 @@
 #include "types/TESObjectCELL.h"
 #include "AIProcess.h"
 #include "types/CustomActorPackageData.h"
+#include "shared/IAIWorldLocation.h"
 
 // @f4 0x1406ea100
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -886,7 +887,6 @@ namespace ns_BGSProcedureOrbitExecState_RecycleChildren {
 extern "C" void* BSTSingletonImplicit_QInstance_IAIWorldLocation();
 extern "C" void* BSTFactoryManager_GetFactory_IAIWorldLocation(void* a, void* b);
 
-class IAIWorldLocation;
 struct BGSProcedureOrbitExecState {
     uint64_t unk00;
     IAIWorldLocation* pTargetLocation;

@@ -9,6 +9,7 @@
 #include <new>
 #include "fields/hkaLosslessCompressedAnimation.h"
 #include "types/hkaAnimation.h"
+#include "types/hkaLosslessCompressedAnimation.h"
 
 // @f4 0x141fa2aa0
 namespace ns_hkaLosslessCompressedAnimation_sampleTracks {
@@ -257,7 +258,6 @@ void hkaLosslessCompressedAnimation::samplePartialTracks(float time, unsigned in
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkaLosslessCompressedAnimation_sampleIndividualTransformTracks {
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
@@ -265,21 +265,6 @@ namespace ns_hkaLosslessCompressedAnimation_sampleIndividualTransformTracks {
 
 extern const __m128 two23_hkaLosslessAnimation;
 class hkaAnnotationTrack;
-class hkaAnimation : public hkReferencedObject {
-public:
-    virtual void sampleTracks(float, hkQsTransformf*, float*) const = 0;
-    virtual void samplePartialTracks(float, unsigned, hkQsTransformf*, unsigned, float*) const;
-    virtual void sampleIndividualTransformTracks(float, const short*, unsigned, hkQsTransformf*) const = 0;
-    virtual void sampleIndividualFloatTracks(float, const short*, unsigned, float*) const = 0;
-    virtual int getSizeInBytes() const = 0;
-    virtual int getNumOriginalFrames() const = 0;
-    void getFrameAndDelta(float time, unsigned& frame, float& delta) const;
-    int m_type;
-    float m_duration;
-    int m_numberOfTransformTracks, m_numberOfFloatTracks;
-    const class hkaAnimatedReferenceFrame* m_extractedMotion;
-    hkArray<hkaAnnotationTrack> m_annotationTracks;
-};
 __forceinline void hkaAnimation::getFrameAndDelta(float time, unsigned& frame, float& delta) const
 {
     unsigned maxFrameIndex = getNumOriginalFrames() - 1;
@@ -310,12 +295,6 @@ __forceinline void hkaAnimation::getFrameAndDelta(float time, unsigned& frame, f
     }
 }
 
-class hkaLosslessCompressedAnimation : public hkaAnimation {
-public:
-    virtual void sampleIndividualTransformTracks(float, const short*, unsigned, hkQsTransformf*) const;
-private:
-    void getFrameTransform(int frame, int track, hkQsTransformf& transform) const;
-};
 
 // src: PC_PDB_2019 0x141fa2ef0
 void hkaLosslessCompressedAnimation::sampleIndividualTransformTracks(
@@ -335,7 +314,6 @@ void hkaLosslessCompressedAnimation::sampleIndividualTransformTracks(
         }
     }
 }
-}   // namespace ns_hkaLosslessCompressedAnimation_sampleIndividualTransformTracks
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

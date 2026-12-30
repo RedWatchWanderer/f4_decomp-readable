@@ -17,6 +17,9 @@
 #include "fields/hkbNode.h"
 #include "fields/hkbGeneratorPartitionInfo.h"
 #include "types/hkbSymbolIdMap.h"
+#include "types/hkbEventPayload.h"
+#include "types/hkbBehaviorGraphData.h"
+#include "types/hkbNodeInfo.h"
 
 // @f4 0x14173c7f0
 typedef uint16_t hkUint16;
@@ -90,7 +93,6 @@ struct hkMonitorStream {
 };
 
 class hkbNode;
-class hkbEventPayload;
 
 class hkbEvent {
 public:
@@ -160,9 +162,6 @@ typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
 
-class hkbBehaviorGraphData : public hkReferencedObject
-{
-};
 
 class hkbBehaviorGraph : public hkReferencedObject
 {
@@ -326,9 +325,6 @@ typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
 
-class hkbSymbolIdMap : public hkReferencedObject
-{
-};
 
 class hkbBehaviorGraph : public hkReferencedObject
 {
@@ -378,8 +374,6 @@ void hkbBehaviorGraph::setAttributeIdMap(hkbSymbolIdMap* attributeIdMap)
 namespace ns_hkbBehaviorGraph_setVariableIdMap {
 
 
-class hkbSymbolIdMap : public hkReferencedObject {
-};
 
 class hkbBehaviorGraph {
 public:
@@ -431,9 +425,6 @@ typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
 
-class hkbSymbolIdMap : public hkReferencedObject
-{
-};
 
 class hkbBehaviorGraph : public hkReferencedObject
 {
@@ -671,14 +662,9 @@ void hkbBehaviorGraph::postGenerate(GenerateWorkingData& data)
 
 // @f4 0x14173d450
 namespace ns_hkbBehaviorGraph_setActiveGeneratorLocalTime {
-class hkbContext;
 class hkbGenerator;
 struct hkbNode;
 
-struct hkbNodeInfo
-{
-    uint8_t pad00[0x48];
-};
 
 struct hkbNodeInfoArray
 {
@@ -1085,38 +1071,7 @@ uint16_t hkbBehaviorGraph_getDynamicChildNodeId(hkbBehaviorGraph* object, const 
 
 // @f4 0x141747060
 namespace ns_hkArrayBase_hkRefVariant_clear {
-struct hkReferencedObject {
-    virtual void dtor() = 0;
-    virtual void f08() = 0;
-    virtual void getClassType() = 0;
-    virtual void deleteThis() const = 0;
-    union {
-        long m_refCountAndSize;
-        struct {
-            unsigned short m_referenceCount;
-            unsigned short m_memSizeAndFlags;
-        };
-    };
-};
 
-struct hkRefVariant {
-    const hkReferencedObject* m_pntr;
-    ~hkRefVariant() {
-        const hkReferencedObject* p = m_pntr;
-        if (p && p->m_memSizeAndFlags != 0) {
-            long oldVal;
-            long nextVal;
-            do {
-                oldVal = p->m_refCountAndSize;
-                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
-            } while (_InterlockedCompareExchange((long*)&p->m_refCountAndSize, nextVal, oldVal) != oldVal);
-            if ((short)nextVal == 0) {
-                p->deleteThis();
-            }
-        }
-        m_pntr = 0;
-    }
-};
 
 struct hkArrayBase {
     hkRefVariant* m_data;
@@ -1506,22 +1461,6 @@ struct Elem {
     uint32_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbVariableValue_hkContainerHeapAllocator_clearAndDeallocate

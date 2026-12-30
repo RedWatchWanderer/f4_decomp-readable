@@ -49,6 +49,8 @@
 #include "Setting.h"
 #include "types/TESSleepStartEvent.h"
 #include "types/PositionPlayerEvent.h"
+#include "types/BSCullingProcess.h"
+#include "types/BSSceneGraph.h"
 
 // @f4 0x140d4aed0
 namespace ns_BSTArray_AddUninitialized_MainStatus {
@@ -2090,12 +2092,10 @@ void* ScreenSplatter_GetCamera()
 }   // namespace ns_ScreenSplatter_GetCamera
 
 // @f4 0x140d4d190
-namespace ns_BSPathingRequest_GetCenter {
     struct BSPathingRequest { char m_pad[1];
     BSPathingRequest* GetCenter();
 };
 BSPathingRequest* BSPathingRequest::GetCenter() { return (BSPathingRequest*)(this + 0xa0); }
-}   // namespace ns_BSPathingRequest_GetCenter
 
 // @f4 0x140d4d1a0
 namespace ns_Sun_GetCloudSunLight {
@@ -2118,16 +2118,8 @@ void* Sun::GetCloudSunLight() {
 }   // namespace ns_Sun_GetCloudSunLight
 
 // @f4 0x140d4d1b0
-namespace ns_BSSceneGraph_GetCullingProcess {
-class BSCullingProcess;
-struct BSSceneGraph {
-    char m_pad_0x0[0x150];
-    BSCullingProcess* pCuller;
-    BSCullingProcess* GetCullingProcess();
-};
 
 BSCullingProcess* BSSceneGraph::GetCullingProcess() { return pCuller; }
-}   // namespace ns_BSSceneGraph_GetCullingProcess
 
 // @f4 0x140d4d1c0
 namespace ns_TESImageSpaceModifier_GetEnable {
@@ -2226,7 +2218,6 @@ bool TESObjectCELL_GetSkyLightShadows(const void* object) {
 }
 
 // @f4 0x140d4d230
-namespace ns_Sun_GetSunQueryGeo {
 struct Sun {
     uint64_t unk00;
     uint64_t spRoot;
@@ -2240,7 +2231,6 @@ struct Sun {
 void* Sun::GetSunQueryGeo() {
     return &unk28;
 }
-}   // namespace ns_Sun_GetSunQueryGeo
 
 // @f4 0x140d4d270
 namespace ns_BSFadeNode_IncFadeCounter {

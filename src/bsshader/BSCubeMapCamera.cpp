@@ -16,6 +16,8 @@
 #include "types/BSSegmentedTriShape.h"
 #include "types/BSCuller.h"
 #include "types/ScrapHeap.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x14288ae20
 namespace ns_BSCubeMapCamera_dtor {
@@ -94,8 +96,6 @@ namespace ns_BSCubeMapCamera_SetupTransformation {
 // src: PC_PDB_2019 0x14288aed0 (function name)
 // src: PDB 1.10.155 (class, enum, enumerator, member, method, parameter and local names, layouts, virtual slots)
 // Private stand-ins until include/ has these types.
-class BSSubIndexTriShape;
-class BSTriShape;
 class NiAlphaProperty;
 class NiCloningProcess;
 class NiControllerManager;

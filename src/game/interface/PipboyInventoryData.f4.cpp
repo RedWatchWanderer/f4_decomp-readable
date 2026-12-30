@@ -297,10 +297,6 @@ struct PendingAdd
     PipboyInventoryData* const* data;
 };
 
-struct BGSInventoryItem
-{
-    void* unk[2];
-};
 
 extern InventorySources* pPlayer_2;
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
@@ -4276,10 +4272,6 @@ template BSContainer::ForEachResult BSTArray<PipboyObject*, BSTArrayHeapAllocato
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_54ba5e51 {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -4339,10 +4331,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_b561313f {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

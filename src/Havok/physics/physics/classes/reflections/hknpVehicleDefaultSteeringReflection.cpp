@@ -6,6 +6,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "types/hkBool.h"
 
 // @f4 0x141e08900
 namespace ns_finishLoadedObjecthknpVehicleDefaultSteering {
@@ -90,7 +91,6 @@ namespace ns_hknpVehicleDefaultSteering_dtor {
 struct hknpVehicleDefaultSteering;
 struct Object2;
 
-class hkBool;
 struct hknpVehicleDefaultSteering
 {
     void* m0; // +0x0

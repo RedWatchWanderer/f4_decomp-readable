@@ -15,6 +15,7 @@
 #include <intrin.h>
 #include "shared/hknpThreadSafetyCheck.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/TESObjectLAND.h"
 
 class TESObjectCELL;
 // src: PC_PDB_2019 hkcdRay (fields)
@@ -79,11 +80,6 @@ public:
     float GetBoundSize() const;
 };
 
-class TESObjectLAND
-{
-public:
-    bool IsLandMarkedHiRes() const;
-};
 
 class TESWorldSpace
 {

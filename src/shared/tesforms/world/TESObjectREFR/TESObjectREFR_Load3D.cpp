@@ -20,6 +20,7 @@
 #include "types/BGSMaterialSwap.h"
 #include "types/BGSDestructibleObjectForm.h"
 #include "types/BGSKeyword.h"
+#include "types/BSLight.h"
 
 // The virtual slot labels, names of partial views, and local names for
 // base subobjects and register values are ours where the symbols omit them.
@@ -182,7 +183,6 @@ struct NiNode : NiAVObject
     float fMeshLODFadeAmount;
 };
 
-struct BSLight;
 struct BSShaderPropertyLightData
 {
     unsigned int uiLightListFence, uiShadowAccumFlags, uiLightListChanged;

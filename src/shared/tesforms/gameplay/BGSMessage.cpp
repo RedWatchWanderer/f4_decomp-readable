@@ -17,6 +17,8 @@
 #include "shared/ValueChainNode.h"
 #include "shared/TargetStruct.h"
 #include "types/BGSMenuIcon.h"
+#include "types/TESFullName.h"
+#include "types/TESDescription.h"
 
 // @f4 0x1404b4d30
 namespace ns_BGSMessage_lambda_b4f61d57_ctor {
@@ -230,19 +232,7 @@ public:
     uint64_t unk08[3];
 };
 
-class TESFullName
-{
-public:
-    virtual void Unk00();
-    uint64_t strFullName;
-};
 
-class TESDescription
-{
-public:
-    virtual void Unk00();
-    uint64_t unk08[2];
-};
 
 struct MESSAGEBOX_BUTTON
 {
@@ -1006,9 +996,6 @@ void MESSAGEBOX_BUTTON::MESSAGEBOX_BUTTON_dtor()
 
 // @f4 0x1404b6140
 namespace ns_TESForm_DefaultFormIDResolver_BGSMenuIcon_operator_call {
-// src: RTTI
-class BGSMenuIcon : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);

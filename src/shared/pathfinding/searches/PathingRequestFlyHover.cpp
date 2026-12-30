@@ -15,6 +15,8 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSPathingRequest.h"
+#include "types/BSPathingGoal.h"
+#include "BSPathingLocation.h"
 
 // @f4 0x140793d20
 namespace ns_PathingRequestFlyHover_ctor_2 {
@@ -558,10 +560,6 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyHover(Fact
 
 // @f4 0x1407943e0
 namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover {
-// One element of the copied array; only its size matters here (0x50 bytes).
-struct BSPathingGoal {
-    uint8_t data[0x50];
-};
 
 // The engine's array of ArrayElement: the shared heap allocator followed by the
 // shared element count.  The allocator is at offset 0, the count at 0x10.
@@ -618,10 +616,6 @@ namespace ns_BSPathingGoal_ctor_PathingRequestFlyHover {
 struct Arg1;
 struct BSPathingGoal;
 
-struct BSPathingLocation
-{
-	char data[0x30];
-};
 
 struct Arg1
 {

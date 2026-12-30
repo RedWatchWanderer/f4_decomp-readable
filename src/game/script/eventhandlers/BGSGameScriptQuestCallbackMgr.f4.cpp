@@ -27,6 +27,7 @@
 #include "BSTSingletonSDM.h"
 #include "shared/TESCondition.h"
 #include "shared/BGSLocalizedStringDL.h"
+#include "types/TESQuestStageItemDoneEvent.h"
 
 // @f4 0x141349720
 namespace ns_GameScript_QuestCallbackMgr_ctor {
@@ -1033,12 +1034,6 @@ enum BSEventNotifyControl { kContinue, kStop };   // src: reasoned (0 = keep not
 
 
 
-// src: PC_PDB_2019 TESQuestStageItemDoneEvent
-struct TESQuestStageItemDoneEvent {
-    unsigned int uiQuestFormID;   // 0x0
-    unsigned short usStageID;     // 0x4
-    unsigned char ucItemID;       // 0x6
-};
 struct TESQuestStartStopEvent;
 struct BGSEventProcessedEvent;
 

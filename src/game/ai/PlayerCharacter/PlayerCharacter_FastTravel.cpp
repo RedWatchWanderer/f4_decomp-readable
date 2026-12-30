@@ -6,6 +6,7 @@
 #include "TESObjectREFR.h"
 #include "types/Calendar.h"
 #include "types/BGSKeyword.h"
+#include "types/PLAYER_TARGET_LOC.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 template <class T> class NiPointer {
@@ -213,10 +214,6 @@ struct StateView {
   void SetWeaponState(unsigned state) { methods->SetWeaponState(this, state); }
 };
 static inline StateView &stateOf(ActorState &state) { return reinterpret_cast<StateView &>(state); }
-struct PLAYER_TARGET_LOC {
-  char targetData[0x50];
-  float fFastTravelDist;
-};
 struct PositionPlayerEvent {
   unsigned eType;
   bool bNoLoadScreen;

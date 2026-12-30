@@ -50,6 +50,7 @@
 #include "types/NiStream.h"
 #include "types/ScrapHeap.h"
 #include "types/NiAlphaProperty.h"
+#include "types/NiCamera.h"
 
 // @f4 0x141d097b0
 namespace ns_BSGraphics_WaitBufferUntilReady_bool {
@@ -59,10 +60,6 @@ extern "C" unsigned __int64 BSGraphics_pData;
 
 void BSD3DResourceCreator_EscalatePriorityForResource(void* creator, void* buffer, int priority);
 
-struct BSEventFlag
-{
-    void* hEvent;
-};
 
 struct Buffer
 {
@@ -165,11 +162,6 @@ extern "C" void BSD3DResourceCreator_EscalatePriorityForResource(void* pManager,
 
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObjectEx(void* hHandle, uint32_t uiMilliseconds, int bAlertable);
 
-// A waitable handle holder.  src: reasoned name
-struct BSEventFlag
-{
-    void* hEvent;  // 0x00
-};
 
 // The object tracked by the manager.  src: reasoned name
 struct StructuredBuffer
@@ -12273,7 +12265,6 @@ void BSGraphics_Renderer_RegisterForAlphaTestMergeInstancedZPrePass(uint64_t sel
 
 // @f4 0x141d12980
 namespace ns_BSGraphics_Renderer_DoZPrePass {
-class NiCamera;
 // Direct3D 11 layouts (public API facts: vtable slot order and struct fields).
 struct BufferDesc
 {
@@ -20702,7 +20693,6 @@ void BSTScatterTableBase_KillTable_uint64_ID3D11InputLayout_BSTScatterTableHeapA
 
 // @f4 0x141d1c400
 namespace ns_BSTScatterTableBase_KillTable_uint64_ID3D11InputLayout_BSContainer {
-struct OwnedObject;
 
 // An object released through its own virtual slot.
 struct ID3D11InputLayout

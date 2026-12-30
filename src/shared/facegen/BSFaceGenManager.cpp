@@ -676,10 +676,6 @@ cleanup:
 
 // @f4 0x1406792a0
 namespace ns_BSFaceGenManager_GetCameraPosition {
-// src: reasoned name
-struct NiPoint3 {
-    char unknown000[1];
-};
 extern NiPoint3 NiPoint3_ZERO;
 
 // The part's member at +0xa0.  src: reasoned name
@@ -4298,10 +4294,6 @@ int32_t BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSFaceGenManager_Ring
 
 // @f4 0x14067e160
 namespace ns_TESRace_GetWrinkleMapPath {
-// src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct FaceRelatedData {
     char unknown000[0x60];

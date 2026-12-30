@@ -9,6 +9,9 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiRTTI.h"
 #include "types/NiBlendAccumTransformInterpolator.h"
+#include "types/NiNode.h"
+#include "types/NiInterpolator.h"
+#include "types/NiTransformData.h"
 
 // @f4 0x141c26170
 namespace ns_NiTransformController_CreateClone {
@@ -274,7 +277,6 @@ class NiObjectNET : public NiObject
 {
 };
 
-class NiNode;
 class NiAVObject : public NiObjectNET
 {
 public:
@@ -431,63 +433,6 @@ bool NiTransformController::InterpTargetIsCorrectType(NiObjectNET* target) const
 
 // @f4 0x141c26860
 namespace ns_NiTransformController_InterpolatorIsCorrectType {
-// NiTransformController_InterpolatorIsCorrectType: calls virtual function 51 of the given object (this object is not used).
-// src: reasoned (name unknown)
-class NiInterpolator {
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
-    virtual void Unk2D();
-    virtual void IsBoolValueSupported();
-    virtual void IsFloatValueSupported();
-    virtual void IsQuaternionValueSupported();
-    virtual void IsPoint3ValueSupported();
-    virtual void IsColorAValueSupported();
-    virtual void IsTransformValueSupported();  // 198
-};
 
 struct NiTransformController {
     uint64_t unk00;  // 00
@@ -808,11 +753,9 @@ const NiRTTI* NiTransformController::GetRTTI() const
 }   // namespace ns_NiTransformController_GetRTTI
 
 // @f4 0x141c26c70
-namespace ns_NiTransformInterpolator_SetPoseRotate {
 extern "C" void NiTransformData_ReplaceRotAnim(void* self, void* a, int32_t b, int32_t c);
 
 // A four-word vector stored at 0x24 and a target pointer at 0x38.  src: reasoned name
-class NiTransformData;
 struct NiTransformInterpolator {
     uint8_t pad000[0x24];
     uint32_t m_kTransformValue_m_kRotate_m_fW;      // 0x24
@@ -835,7 +778,6 @@ void NiTransformInterpolator::SetPoseRotate(const uint32_t* words)
     if (m_spData != NULL)
         NiTransformData_ReplaceRotAnim(m_spData, NULL, 0, 0);
 }
-}   // namespace ns_NiTransformInterpolator_SetPoseRotate
 
 // @f4 0x141c26ca0
 uint64_t NiTransformData_ReplaceScaleAnim(uint64_t, uint32_t, uint32_t, uint32_t);

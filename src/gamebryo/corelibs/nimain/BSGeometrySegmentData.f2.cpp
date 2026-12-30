@@ -11,7 +11,6 @@
 #include "types/ScrapHeap.h"
 
 // @f4 0x141b9dd10
-namespace ns_BSGeometrySegmentData_FindFirstEmptyCutOffsetEntry {
 // src: PC_PDB_2019 0x141b9dd10
 extern float real_7f7fffff;
 struct BSGeometrySegmentSharedData {
@@ -54,7 +53,6 @@ unsigned int BSGeometrySegmentData::FindFirstEmptyCutOffsetEntry(unsigned int au
     }
     return 0xFFFFFFFF;
 }
-}   // namespace ns_BSGeometrySegmentData_FindFirstEmptyCutOffsetEntry
 
 // @f4 0x141b9f180
 namespace ns_BSTObjectArena_ForEach_lambda_b81da4bb {

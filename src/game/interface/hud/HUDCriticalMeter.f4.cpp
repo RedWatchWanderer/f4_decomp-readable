@@ -8,6 +8,7 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "types/HUDModeInitParams.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 // @f4 0x140a23290
 namespace ns_HUDCriticalMeter_ctor {
@@ -137,7 +138,6 @@ public:
     uint8_t pad40[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 enum BSEventNotifyControl {
     kContinue = 0,
 };

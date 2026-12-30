@@ -35,6 +35,7 @@
 #include "types/NiStringPalette.h"
 #include "types/NiInterpController.h"
 #include "types/NiBlendInterpolator.h"
+#include "types/NiTextKeyExtraData.h"
 
 // @f4 0x141c125c0
 struct SeqRefObj {
@@ -502,7 +503,6 @@ public:
 };
 
 class NiTextKeyExtraData;
-class NiStringPalette;
 
 
 // src: PC_PDB_2019 (class name)
@@ -2497,10 +2497,6 @@ void NiControllerSequence::NiControllerSequence_SetupSequenceFromLoadedData(floa
 namespace ns_NiControllerSequence_ctor {
 struct NiControllerSequence;
 
-class NiTextKeyExtraData;
-class NiControllerManager;
-class NiAVObject;
-class NiStringPalette;
 struct NiControllerSequence
 {
     void* m0;
@@ -3411,10 +3407,6 @@ IndexStorage* NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_ctor(IndexStor
 
 // @f4 0x141c18c50
 namespace ns_NiControllerSequence_IDTag_ctor {
-struct BSFixedString
-{
-    uint64_t pData;
-};
 
 struct IDTag
 {
@@ -4778,8 +4770,6 @@ void NiTSet_Realloc_NiTMallocInterface(PointerArray* self, uint32_t size)
 }   // namespace ns_NiTSet_Realloc_NiTMallocInterface
 
 // @f4 0x141c1a690
-namespace ns_NiControllerSequence_SetState {
-class NiControllerManager;
 struct NiControllerSequence
 {
     uint64_t unk00;
@@ -4814,7 +4804,6 @@ void NiControllerSequence::SetState(uint32_t mode)
     if (mode == 1)
         m_fStartTime = 0;
 }
-}   // namespace ns_NiControllerSequence_SetState
 
 // @f4 0x142af07e0
 struct TypeRegistration;

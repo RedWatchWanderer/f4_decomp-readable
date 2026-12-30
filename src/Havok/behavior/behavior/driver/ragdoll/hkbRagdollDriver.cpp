@@ -16,6 +16,25 @@
 #include "types/hkbRagdollInterface.h"
 #include "types/hkbRagdollController.h"
 #include "types/hkaSkeletonUtils.h"
+#include "shared/hkBitFieldBase.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkCachedHashMap.h"
+#include "shared/hkPseudoRandomGenerator.h"
+#include "shared/hkStringMapOperations.h"
+#include "types/hkaMirroredSkeleton.h"
+#include "shared/hkaRaycastInterface.h"
+#include "types/hkbAnimationBindingSet.h"
+#include "types/hkbAnimationBindingWithTriggers.h"
+#include "types/hkbAssetLoader.h"
+#include "types/hkbAttachmentManager.h"
+#include "types/hkbBehaviorGraphData.h"
+#include "types/hkbCharacterController.h"
+#include "types/hkbDockingTarget.h"
+#include "shared/hkbEvent.h"
+#include "shared/hkbEventBase.h"
+#include "types/hkbEventPayload.h"
+#include "types/hkbEventQueue.h"
+#include "types/hkbWorldFromModelModeData.h"
 
 // @f4 0x1416fd900
 namespace ns_hkbRagdollDriver_ctor {
@@ -23,40 +42,22 @@ namespace ns_hkbRagdollDriver_ctor {
 // target: ??0hkbRagdollDriver@@QEAA@PEAVhkbCharacter@@_N@Z
 // unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuBehavior/Behavior/hkbBehavior.h -Gd -TP
 // source: Havok/Behavior/Behavior/Driver/Ragdoll/hkbRagdollDriver.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
-template<class T0> class hkBitFieldBase;
-template<class T0> struct hkBitFieldStorage;
-template<class T0, class T1> class hkCachedHashMap;
 template<class T0> class hkQueue;
 template<class T0, class T1> class hkStorageStringMap;
 template<class T0, class T1> class hkStringMap;
 class hkBitField;
 class hkCriticalSection;
-class hkPseudoRandomGenerator;
-struct hkStringMapOperations;
 class hkaBoneAttachment;
-class hkaMirroredSkeleton;
-class hkaRaycastInterface;
 class hkaSkeleton;
 class hkaSkeletonMapper;
-class hkbAnimationBindingSet;
-class hkbAnimationBindingWithTriggers;
 class hkbAssetBundle;
-class hkbAssetLoader;
-class hkbAttachmentManager;
 class hkbBehaviorGraph;
-class hkbBehaviorGraphData;
 class hkbBindable;
 class hkbCharacter;
-class hkbCharacterController;
 class hkbCharacterControllerDriver;
 class hkbCharacterData;
 class hkbCharacterSetup;
 class hkbDockingDriver;
-class hkbDockingTarget;
-class hkbEvent;
-class hkbEventBase;
-class hkbEventPayload;
-class hkbEventQueue;
 class hkbFootIkDriver;
 class hkbGenerateNodesJob;
 class hkbGenerator;
@@ -405,15 +406,7 @@ void hkbRagdollDriver::setRagdollInterface(hkbRagdollInterface* ragdollInterface
 
 // @f4 0x1416fdc30
 namespace ns_hkbRagdollDriver_setRagdollPoseFromHighResLocal {
-class hkbRagdollController;
 
-struct hkbWorldFromModelModeData
-{
-    short m_poseMatchingBone0;
-    short m_poseMatchingBone1;
-    short m_poseMatchingBone2;
-    char m_mode;
-};
 
 struct hkbCharacterScaleData
 {
@@ -434,24 +427,6 @@ public:
     hkbCharacterScaleHeader** m_header;
 };
 
-class hkbRagdollInterface
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void isInWorld();
-    virtual void clone();
-    virtual void scaleBy();
-    virtual void getRigidBodyOfBone();
-    virtual void getConstraintOfBone();
-    virtual void updateConstraints();
-    virtual void getSkeleton();
-    virtual void setSkeleton();
-    virtual void getPoseWorldSpace();
-    virtual void setPoseWorldSpace(const hkQsTransformf* poseWS);
-};
 
 class hkaSampleAndCombineUtils
 {
@@ -715,17 +690,8 @@ void hkbRagdollDriver::postPhysics(const hkbContext& context, float timeRemainde
 
 // @f4 0x1416ff5a0
 namespace ns_hkbRagdollDriver_reset {
-class hkbRagdollInterface;
-class hkbRagdollController;
 class hkbCharacter;
 
-struct hkbWorldFromModelModeData
-{
-    short m_poseMatchingBone0;
-    short m_poseMatchingBone1;
-    short m_poseMatchingBone2;
-    char m_mode;
-};
 
 class hkbRagdollDriver : public hkReferencedObject
 {
@@ -1344,7 +1310,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkMemoryRouter_easyFree(void* heap, void* p);
 
-class hkMemoryAllocator;
 struct hkMemoryRouter {
     uint64_t unk00[11];
     hkMemoryAllocator* m_heap;

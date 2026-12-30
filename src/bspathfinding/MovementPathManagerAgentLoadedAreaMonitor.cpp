@@ -6,6 +6,8 @@
 #include "shared/FactoryBase.h"
 #include "shared/MovementAgent.h"
 #include "BSFixedString.h"
+#include "types/BSPathingRequest.h"
+#include "types/BSPathingSolution.h"
 
 // @f4 0x14253f100
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_ctor {
@@ -46,8 +48,6 @@ extern "C" void* MovementPathManagerAgentLoadedAreaMonitor_vftable_IMovementPath
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-class BSPathingRequest;
-class BSPathingSolution;
 struct MovementPathManagerAgentLoadedAreaMonitor {
     void* vtbl0;
     uint8_t unk08[0x10];

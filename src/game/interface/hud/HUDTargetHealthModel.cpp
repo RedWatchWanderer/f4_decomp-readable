@@ -25,6 +25,8 @@
 #include "shared/Sink.h"
 #include "types/HUDEnemyHealthDisplayData.h"
 #include "types/VATSForcedEnemyHealthPercentEvent.h"
+#include "types/BGSScene.h"
+#include "types/HUDEnemyHealthDisplayEvent.h"
 
 // @f4 0x140ad99d0
 namespace ns_HUDTargetHealthModel_lambda_3917b636_operator_call {
@@ -2530,12 +2532,6 @@ struct IdSource {
     uint32_t field14;               // 0x14
 };
 
-// A node of the chain the final predicate walks.  src: reasoned name
-struct BGSScene {
-    unsigned char unknown000[0xb0];  // 0x000
-    BGSScene* pTemplateScene;               // 0x0b0
-    uint32_t uiFlags;                  // 0x0b8
-};
 
 extern "C" IdSource* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern "C" BGSScene** BSTCachedCalculation_lambda_711500ec_operator_call(void* handle);
@@ -2741,7 +2737,6 @@ namespace ns_HUDTargetHealthModel_lambda_2af2aa84_operator_call {
 
 class Actor;
 class TESObjectREFR;
-struct HUDEnemyHealthDisplayEvent;
 
 // src: PDB 1.10.155 (enumeration EnemyHealthTargetType)
 enum EnemyHealthTargetType

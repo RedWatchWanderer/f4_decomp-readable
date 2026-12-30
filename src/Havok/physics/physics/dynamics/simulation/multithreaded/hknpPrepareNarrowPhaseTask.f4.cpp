@@ -6,6 +6,10 @@
 #include "hknpSolverInfo.h"
 #include <intrin.h>
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hknpCollisionCacheManager.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hkTaskGraph.h"
+#include "types/hknpPrepare2ndRoundNarrowPhaseTask.h"
 
 // @f4 0x1418f9660
 extern unsigned long hkThreadNumber;
@@ -82,7 +86,6 @@ struct CommandWriter
     char state[16];
     StreamWriter writer;
 };
-class hknpCollisionCacheManager;
 struct hknpSpaceSplitter
 {
     char config[0x1c];
@@ -97,7 +100,6 @@ struct hknpWorld
     char state[0x498];
     hknpThreadSafetyCheck access;
 };
-class hkThreadLocalBlockStreamAllocator;
 class hknpSimulationThreadContext
 {
   public:
@@ -112,7 +114,6 @@ class hknpSimulationThreadContext
     LinkedRange range;
     int currentGridEntryDebug;
 };
-class hkTaskGraph;
 class hknpSimulationContext
 {
   public:
@@ -136,7 +137,6 @@ extern void hknpThreadSafetyCheck_acquireReadAccess(hknpThreadSafetyCheck *);
 extern void hknpThreadSafetyCheck_releaseReadAccess(hknpThreadSafetyCheck *);
 extern void hknpNarrowPhaseTask_init(hknpNarrowPhaseTask *, hknpSimulationContext &, hknpSolverData *, hknpCollisionCacheManager &,
                           bool);
-class hknpPrepare2ndRoundNarrowPhaseTask;
 struct hknpMultithreadedSimulation
 {
     char state[0x150];

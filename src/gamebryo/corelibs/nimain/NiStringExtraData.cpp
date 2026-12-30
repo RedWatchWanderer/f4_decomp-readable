@@ -49,10 +49,6 @@ struct NiStringExtraData
     void CopyMembers(Arg1* apArg1);
 };
 
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct Arg1
 {

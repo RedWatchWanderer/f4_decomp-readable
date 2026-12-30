@@ -10,6 +10,7 @@
 #include "NiAVObject.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BSAudioManager.h"
+#include "types/BGSAction.h"
 extern "C" const __declspec(align(16)) int hkVector4fComparison_maskToComparison_JetpackEffect[64];
 
 // @f4 0x140c60aa0
@@ -19,7 +20,6 @@ extern "C" const __declspec(align(16)) int hkVector4fComparison_maskToComparison
 extern void BSFixedString_ctor(BSFixedString*);
 extern void BSFixedString_dtor(BSFixedString*);
 class Actor;
-class BGSAction;
 class TESObjectREFR;
 
 class ActionInput {

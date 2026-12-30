@@ -16,11 +16,11 @@
 #include "types/NiCollisionObject.h"
 #include "types/BSGeometry.h"
 #include "types/BSTriShape.h"
+#include "types/NiTimeController.h"
+#include "types/NiProperty.h"
+#include "types/NiNode.h"
 
-class NiTimeController;
 class NiExtraDataContainer;
-class NiProperty;
-class NiNode;
 namespace BSSkin { class Instance; }
 namespace BSTextureArray { class StaticTexture; }
 namespace BSGraphics { class StructuredBuffer; class Texture; }
@@ -47,9 +47,6 @@ public:
 
 
 
-class NiNode : public NiAVObject
-{
-};
 
 class BSCombinedTriShape : public BSTriShape
 {

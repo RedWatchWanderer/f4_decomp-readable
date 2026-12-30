@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "shared/MessageObject.h"
 #include "shared/StringHandle.h"
+#include "BSFixedString.h"
 
 // @f4 0x1412e8940
 namespace ns_GameScript_Internal_BroadcastEventManager_ctor {
@@ -1133,10 +1134,6 @@ void BSTArray_dtor_BSScript_Object(void* apArg1)
 
 // @f4 0x1412e9bf0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];

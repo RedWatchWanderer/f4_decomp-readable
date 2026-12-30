@@ -15,11 +15,11 @@
 #include "BSHandleRefObject.h"
 #include "AIProcess.h"
 #include "types/BGSKeyword.h"
+#include "types/TESPickNewIdleEvent.h"
 
 // @f4 0x140709830
 namespace ns_BGSProcedureUseIdleMarkerExecState_ctor {
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
-struct TESPickNewIdleEvent;
 void TESObjectREFR_Events_RegisterForPickNewIdleEvent(BSTEventSink<TESPickNewIdleEvent>*);
 struct RefHandle {
     unsigned int value;

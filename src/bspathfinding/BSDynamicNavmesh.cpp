@@ -33,6 +33,8 @@
 #include "types/BSThread.h"
 #include "types/ScrapHeap.h"
 #include "types/BSNavmesh.h"
+#include "types/NavMesh.h"
+#include "types/MemoryManager.h"
 
 // @f4 0x1424d6bb0
 namespace ns_DynamicNavmesh_Shutdown {
@@ -2388,7 +2390,6 @@ inline void ReleaseResource(Resource* resource)
         delete resource;
 }
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -3378,7 +3379,6 @@ namespace BSNavmeshMath {
 struct OrientedBoundingBox { NiTransform Transform; NiPoint3 MinLocalPos, MaxLocalPos; };
 struct AxisAlignedBoundingBox { NiPoint3 min, max; };
 }
-class NavMesh;
 template<class T> struct NiPointer {
     T* ptr;
     NiPointer() : ptr(0) {}

@@ -10,9 +10,9 @@
 #include "types/hkClass.h"
 #include "types/hkClassEnum.h"
 #include "types/hkClassNameRegistry.h"
+#include "types/hkCustomAttributes.h"
 
 template<class T0, class T1> class hkStringMap;
-class hkCustomAttributes;
 class hkPackfileData;
 class hkResource;
 class hkTypeInfoRegistry;
@@ -86,13 +86,6 @@ public:
     hkStringMap<hkTypeInfo const *,hkContainerHeapAllocator> m_map;   // 0x10
     int m_finishFlag;   // 0x28
     int m_informMemoryTracker;   // 0x2c
-};
-class hkCustomAttributes
-{
-public:
-    struct Attribute;
-    const hkCustomAttributes::Attribute* m_attributes;   // 0x0
-    int m_numAttributes;   // 0x8
 };
 
 

@@ -487,7 +487,6 @@ int BSString::Format(char* fmt, va_list args) {
 }
 
 // @f4 0x140046cf0
-namespace ns_BSSystemFile_Write {
 extern "C" uint32_t BSSystemFile_DoWrite();
 
     struct BSSystemFile { uint32_t v;
@@ -500,7 +499,6 @@ void BSSystemFile::Write()
     v &= 0x80000000;
     v |= r;
 }
-}   // namespace ns_BSSystemFile_Write
 
 // @f4 0x1429a2790
 

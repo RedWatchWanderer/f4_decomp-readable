@@ -15,7 +15,6 @@ public:
     hkArray<hkaBone> m_bones;
 };
 
-class hkbGeneratorPartitionInfo;
 
 class hkbLodUtils {
 public:

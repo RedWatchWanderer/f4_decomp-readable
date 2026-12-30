@@ -2025,12 +2025,6 @@ namespace ns_hclBoneSpaceDeformer_boneSpaceDeformOneBlendBlock_LocalBlockP_Packe
 
 
 
-struct hclVectorBuffer {
-    void* m_bufferStart;
-    uint32_t m_numElements;
-    uint8_t m_stride;
-    uint32_t m_flags;
-};
 
 static __forceinline void Prefetch128(const void* p)
 {
@@ -2219,12 +2213,6 @@ template void hclBoneSpaceDeformer::_boneSpaceDeformOneBlendBlock<
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformOneBlendBlock_LocalBlockP_PackedBlockData_SIMDComponent {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer {
-    void* m_bufferStart;
-    unsigned m_numElements;
-    unsigned char m_stride;
-    unsigned m_flags;
-};
 
 namespace hclNSBoneSpaceDeformer {
     struct BaseComponent {};

@@ -16,12 +16,12 @@
 #include "shared/HandleManager.h"
 #include "types/ActorPackageData.h"
 #include "types/BGSIdleCollection.h"
+#include "types/BGSPackageFlagOverrides.h"
 extern SettingT<GameSettingCollection> fAIPatrolHysteresisWidth;
 
 // src: PC_PDB_2019 0x1406edb40 (the function name, its parameters and the local)
 // src: PDB 1.10.155 (class, member and parameter names, bases and layouts of every type below)
 
-class BGSPackageFlagOverrides;
 class PackageLocation;
 class PackageTarget;
 class TESIdleForm;

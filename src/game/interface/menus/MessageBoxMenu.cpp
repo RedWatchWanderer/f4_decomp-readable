@@ -15,6 +15,8 @@
 #include "shared/RefObject.h"
 #include "types/IUIMessageData.h"
 #include "types/HUDModeType.h"
+#include "types/MenuModeChangeEvent.h"
+#include "types/BSGFxShaderFXTarget.h"
 
 // @f4 0x1412ad040
 // src: modding community (BSReadWriteLock)
@@ -501,11 +503,6 @@ struct MessageBoxMenuBase
     uint8_t menuState[0xa8];
 };
 
-struct MenuModeChangeEvent
-{
-    uint64_t MenuName;
-    bool bEnteringMenuMode;
-};
 
 struct MenuInvalidationSink
 {
@@ -1181,10 +1178,6 @@ struct Memberb0
 	char data[0xb0];
 };
 
-struct BSGFxShaderFXTarget
-{
-	char data[0x8];
-};
 
 struct FXMessageBoxMenu
 {
@@ -1384,10 +1377,6 @@ struct Memberb0
 	char data[0xb0];
 };
 
-struct BSGFxShaderFXTarget
-{
-	char data[0x8];
-};
 
 struct FXMessageBoxMenu
 {

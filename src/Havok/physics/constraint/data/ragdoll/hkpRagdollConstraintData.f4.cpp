@@ -6,6 +6,7 @@
 #include "havok_base.h"
 #include "types/hkpAngFrictionConstraintAtom.h"
 #include "types/hkpConstraintMotor.h"
+#include "types/hkpConstraintAtom.h"
 
 // @f4 0x14192fa20
 #pragma push_macro("HK_FORCE_INLINE")
@@ -22,10 +23,6 @@ extern const __m128 g_vectorfConstants_31_m128_f32_0;
 
 class hkpConstraintMotor;
 
-// The constraint atoms used here.  src: modding community (Havok headers); offsets src: reasoned (from the stores)
-struct hkpConstraintAtom {
-    unsigned short m_type;
-};
 struct hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom {
     hkTransformf m_transformA;       // +10
     hkTransformf m_transformB;       // +50
@@ -146,7 +143,6 @@ hkpRagdollConstraintData::hkpRagdollConstraintData()
 
 // @f4 0x14192fbb0
 namespace ns_hkpRagdollConstraintData_dtor {
-class hkBaseObject { public: virtual ~hkBaseObject() {} };
 class __declspec(novtable) hkReferencedObject : public hkBaseObject {
 public:
     virtual ~hkReferencedObject() {}

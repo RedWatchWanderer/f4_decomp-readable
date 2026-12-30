@@ -2,11 +2,12 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "types/hkLocalFrame.h"
+#include "hkbContext.h"
+#include "types/hkbNodeInfo.h"
+#include "types/hkbHandle.h"
 
 // @f4 0x141ee2150
 class hkbCharacter;
-class hkbContext;
-class hkbNodeInfo;
 class hkbVariableBindingSet;
 
 class hkbBindable : public hkReferencedObject
@@ -36,13 +37,6 @@ class hkbModifier : public hkbNode
     hkBool m_enable;
 };
 
-class hkbHandle : public hkReferencedObject
-{
-    const hkLocalFrame* m_localFrame;
-    hkRefPtr<hkReferencedObject> m_rigidBody;
-    hkbCharacter* m_character;
-    hkInt16 m_animationBoneIndex;
-};
 
 class hkbHandIkModifier : public hkbModifier
 {

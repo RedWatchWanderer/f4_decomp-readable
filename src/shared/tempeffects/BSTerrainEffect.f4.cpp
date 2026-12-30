@@ -226,9 +226,6 @@ public:
 };
 extern PlayerCharacter* pPlayer_2;   // PlayerCharacter::pinstanceS
 
-struct NiQuaternion {
-    float r, g, b, a;
-};
 extern const NiQuaternion NiQuaternion_ZERO;
 
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;
@@ -752,11 +749,6 @@ namespace ns_BSTerrainEffect_SaveGame {
 
 class BGSSaveGameBuffer;
 class NiAVObject;
-class NiNode;
-class NiRTTI;
-class TESObjectCELL;
-class bhkWorld;
-struct PositionPlayerEvent;
 
 namespace BSStringPool
 {
@@ -899,12 +891,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (base; the size, 0xf0)
-class TESObjectCELL : public TESForm
-{
-public:
-    uint8_t unknown020[0xf0 - 0x20];
-};
 
 // src: PDB 1.10.155 (base, the destructor, the size, 0x10)
 // src: PDB 1.10.155 (base, GetName, members at their offsets, the size, 0x28)

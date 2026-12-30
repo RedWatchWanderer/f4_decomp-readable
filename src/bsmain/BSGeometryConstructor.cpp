@@ -51,10 +51,6 @@ public:
 	virtual void DeleteThis();
 	volatile long m_uiRefCount;
 };
-struct BSNiLinesConstructor
-{
-	char data[0x28];
-};
 
 struct BSGeometryConstructor
 {
@@ -127,7 +123,6 @@ uint64_t BSGeometryConstructor_AddWireSphere(uint64_t self, float afRadius, uint
 
 // @f4 0x141ce2050
 namespace ns_BSGeometryConstructor_AddCylinder {
-class BSGeometryConstructor;
 extern "C" void* BSCylinderConstructor_vftable;
 extern "C" void BSGeometryConstructor_AddShape(void* self, void* desc, void* a, void* b, void* c);
 extern "C" void BSShapeConstructor_dtor(void* self);
@@ -643,23 +638,9 @@ void BSGeometryConstructor_AddTriangle(void* self, NiPoint3 const* apVerts, NiCo
 }
 
 // @f4 0x141ce32a0
-namespace ns_BSGeometryConstructor_AddWireTriangle {
 
 
-class BSNiLinesConstructor {
-public:
-    unsigned char data[40];
-};
 
-class BSGeometryConstructor {
-public:
-    void AddWireTriangle(const NiPoint3* apVerts, const NiColorA& arColor);
-
-private:
-    unsigned char TriShapeConstructor[40];
-    BSNiLinesConstructor LinesConstructor;
-    unsigned char spParentNode[8];
-};
 
 void BSGeometryConstructor_TransformVertices(BSGeometryConstructor* obj, NiPoint3* vertexArray, unsigned int count, const NiPoint3* source, const NiMatrix3& matrix);
 void BSNiLinesConstructor_AddLines(BSNiLinesConstructor* obj, unsigned int count, const NiPoint3* vertices, const NiColorA* colors, const bool* flags);
@@ -697,7 +678,6 @@ void BSGeometryConstructor::AddWireTriangle(const NiPoint3* apVerts, const NiCol
     BSGeometryConstructor_TransformVertices(this, vertexArray, 4, &NiPoint3_ZERO, NiMatrix3_IDENTITY);
     BSNiLinesConstructor_AddLines(&this->LinesConstructor, 4, vertexArray, colorArray, reinterpret_cast<const bool*>(&boolArray));
 }
-}   // namespace ns_BSGeometryConstructor_AddWireTriangle
 
 // @f4 0x141ce3390
 namespace ns_BSGeometryConstructor_AddQuad {
@@ -799,23 +779,8 @@ void BSGeometryConstructor::AddWireQuad(const NiPoint3* apVerts, const NiColorA&
 }   // namespace ns_BSGeometryConstructor_AddWireQuad
 
 // @f4 0x141ce3620
-namespace ns_BSGeometryConstructor_AddLine {
 
-class BSNiLinesConstructor {
-public:
-    void AddLine(const NiPoint3& arStart, const NiPoint3& arEnd, const NiColorA& arColor, const NiColorA& arColor2);
-};
 
-class BSGeometryConstructor {
-public:
-    void AddLine(const NiPoint3& arStart, const NiPoint3& arEnd, const NiColorA& arColor);
-protected:
-    void TransformVertices(NiPoint3* vertices, uint32_t count, const NiPoint3& source, const NiMatrix3& matrix);
-public:
-    uint8_t TriShapeConstructor[40];
-    BSNiLinesConstructor LinesConstructor;
-    uint8_t spParentNode[8];
-};
 
 extern NiMatrix3 NiMatrix3_IDENTITY;
 extern NiPoint3 NiPoint3_ZERO;
@@ -833,7 +798,6 @@ void BSGeometryConstructor::AddLine(const NiPoint3& arStart, const NiPoint3& arE
     TransformVertices(lineVertices, 2, NiPoint3_ZERO, NiMatrix3_IDENTITY);
     LinesConstructor.AddLine(lineVertices[0], lineVertices[1], arColor, arColor);
 }
-}   // namespace ns_BSGeometryConstructor_AddLine
 
 // @f4 0x141ce36c0
 namespace ns_BSGeometryConstructor_AddLine_2 {
@@ -846,21 +810,7 @@ struct NiPoint3
     NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
 };
 
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
-struct BSNiLinesConstructor
-{
-    uint32_t uiVertexCount;
-    NiPoint3* pVertexArray;
-    NiColorA* pColorArray;
-    bool* pBoolArray;
-};
 
 struct BSGeometryConstructor
 {

@@ -4375,11 +4375,6 @@ extern "C" void GameScript_FragmentSystem_BeginEndFragments_dtor(BeginEndFragmen
 
 // @f4 0x1412dc8b0
 namespace ns_GameScript_FragmentSystem_Fragment_dtor {
-// Reference slot released by the shared ref-counted release routine.
-struct BSFixedString
-{
-    void* pData;   // +0x00
-};
 
 // Object holding two released slots at +0x08 and +0x10.
 struct Fragment

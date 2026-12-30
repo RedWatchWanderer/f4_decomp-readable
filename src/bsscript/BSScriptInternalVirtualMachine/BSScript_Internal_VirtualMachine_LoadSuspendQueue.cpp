@@ -14,6 +14,8 @@
 #include <string.h>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/ScrapHeap.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -167,10 +169,6 @@ struct BSTScatterTableEntry : public TKVStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class TLookup, class TStored, template <class, class> class TKVStorage, class THashPolicy, class TAllocator,
           unsigned int CHUNK>
@@ -288,7 +286,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 {
 };
 
-class ScrapHeap;
 
 
 

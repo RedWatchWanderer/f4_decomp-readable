@@ -723,61 +723,8 @@ namespace ns_NiTPointerListBase_RemoveHead_NiPointer {
 // src: PC_PDB_2019 0x14285f730
 // src: Fallout 3 twin NiTPointerListBase::RemoveHead (f3_decomp staging/blk_00b60000_o2.cpp), CC0
 
-class BSFadeNode : public NiRefObject
-{
-public:
-	void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-	void DecRefCount() { unsigned int uiCount = _InterlockedDecrement((long*)&m_uiRefCount); if (!uiCount) DeleteThis(); }
-};
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	NiPointer(const NiPointer& arPtr)
-	{
-		T* p = arPtr.m_pObject;
-		m_pObject = p;
-		if (p)
-			p->IncRefCount();
-		m_pObject = p;
-	}
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	NiPointer& operator=(T* apObject)
-	{
-		if (m_pObject != apObject)
-		{
-			if (apObject)
-				apObject->IncRefCount();
-			T* pOld = m_pObject;
-			m_pObject = apObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	NiPointer& operator=(const NiPointer& arPtr)
-	{
-		if (m_pObject != arPtr.m_pObject)
-		{
-			if (arPtr.m_pObject)
-				arPtr.m_pObject->IncRefCount();
-			T* pOld = m_pObject;
-			m_pObject = arPtr.m_pObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	T* m_pObject;
-};
 
-class BSPointerAllocator
-{
-public:
-	void Deallocate(void* apPointer);
-};
 
 template <class T>
 class NiTPointerAllocator : public BSPointerAllocator
@@ -1003,61 +950,8 @@ namespace ns_NiTPointerListBase_RemoveTail_NiPointer {
 // src: PC_PDB_2019 0x14285f950
 // src: New Vegas twin NiTPointerListBase::RemoveTail (fnv_decomp staging/blk_00c20000_od_ob1_variant.cpp), CC0
 
-class BSFadeNode : public NiRefObject
-{
-public:
-	void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-	void DecRefCount() { unsigned int uiCount = _InterlockedDecrement((long*)&m_uiRefCount); if (!uiCount) DeleteThis(); }
-};
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	NiPointer(const NiPointer& arPtr)
-	{
-		T* p = arPtr.m_pObject;
-		m_pObject = p;
-		if (p)
-			p->IncRefCount();
-		m_pObject = p;
-	}
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	NiPointer& operator=(T* apObject)
-	{
-		if (m_pObject != apObject)
-		{
-			if (apObject)
-				apObject->IncRefCount();
-			T* pOld = m_pObject;
-			m_pObject = apObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	NiPointer& operator=(const NiPointer& arPtr)
-	{
-		if (m_pObject != arPtr.m_pObject)
-		{
-			if (arPtr.m_pObject)
-				arPtr.m_pObject->IncRefCount();
-			T* pOld = m_pObject;
-			m_pObject = arPtr.m_pObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	T* m_pObject;
-};
 
-class BSPointerAllocator
-{
-public:
-	void Deallocate(void* apPointer);
-};
 
 template <class T>
 class NiTPointerAllocator : public BSPointerAllocator

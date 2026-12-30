@@ -1032,10 +1032,6 @@ KeywordFunctionParameters* KeywordFunctionParameters::BGSKeywordFunc_KeywordFunc
 
 // @f4 0x1401b2100
 namespace ns_BSTScatterTableBase_dtor_BGSKeywordFunc {
-struct BSFixedString
-{
-    const void* pData;
-};
 
 struct TableEntryValue;
 
@@ -1200,11 +1196,6 @@ void BGSKeywordFunc_KeywordFunctionParameters_dtor(void* self)
 
 // @f4 0x1401b2330
 namespace ns_BSConnectPoint_Parent_dtor {
-// Reference slot released by the shared ref-counted release routine.
-struct BSFixedString
-{
-    void* pData;   // +0x00
-};
 
 // Object holding two released slots at +0x08 and +0x10.
 struct Parent

@@ -9,6 +9,9 @@
 #include "shared/Pointer.h"
 #include "fields/BSTreadTransfInterpolator.h"
 #include "types/NiFloatData.h"
+#include "BSFixedString.h"
+#include "types/NiStream.h"
+#include "types/NiQuatTransform.h"
 
 // @f4 0x141c49c10
 void NiKeyBasedInterpolator_LinkObject();
@@ -21,55 +24,8 @@ void BSTreadTransfInterpolator_LinkObject(void)
 
 // @f4 0x141c49c20
 namespace ns_BSTreadTransfInterpolator_RegisterStreamables {
-class BSFixedString;
 
-// src: modding community (NiStream: RegisterFixedString is vtable slot 7)
-class NiStream {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void RegisterFixedString(const BSFixedString& name);  // slot 7
-};
 
-// src: modding community (Gamebryo NiObject: RegisterStreamables is vtable slot 29)
-class NiFloatData {
-public:
-    virtual void Slot00();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual bool RegisterStreamables(NiStream& stream);  // slot 29
-};
 
 // src: reasoned layout from this function: one 0x48-byte tread, its name at +0x40
 struct LinkInfo {
@@ -174,9 +130,6 @@ static inline void WriteBytes(NiStream* stream, const void* buffer, uint32_t siz
     writer->m_uiAbsoluteCurrentPos += writer->Write(buffer, size);
 }
 
-struct NiQuatTransform {
-    uint64_t unk00, unk08, unk10, unk18;
-};
 
 struct LinkInfo {
     NiQuatTransform first;

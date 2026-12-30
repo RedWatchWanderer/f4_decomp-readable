@@ -809,10 +809,6 @@ struct LocalBSFixedString {
     uint32_t unk08;
 };
 
-struct BGSSoundDescriptorForm {
-    uint8_t unk00[0x14];
-    uint32_t iFormID;
-};
 
 extern "C" LocalBSFixedString* BGSSoundTagSet_TagMapTESFileHelper_ctor_BSFixedString(LocalBSFixedString* self, const LocalBSFixedString* other, BGSSoundDescriptorForm* source)
 {

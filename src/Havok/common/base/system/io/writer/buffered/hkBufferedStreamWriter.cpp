@@ -24,13 +24,6 @@ public:
     char m_bool;
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-    uint32_t m_memSizeAndRefCount;
-};
 
 
 class hkBufferedStreamWriter : public hkStreamWriter
@@ -77,11 +70,6 @@ public:
     hkMemoryAllocator* m_heap;          // 0x58
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() throw() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

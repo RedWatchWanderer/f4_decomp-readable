@@ -4,14 +4,14 @@
 #include "BSTEventSource.h"
 #include <new>
 #include "types/HUDModeInitParams.h"
+#include "types/TESHitEvent.h"
+#include "types/DirectionalHitIndicatorResultEvent.h"
 
 // @f4 0x140a26db0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 
 struct HUDModeEvent;
-class TESHitEvent;
-class DirectionalHitIndicatorResultEvent;
 
 // src: PC_PDB_2019 (class key, ctor 0x140a28d00); size 0x30
 template <class T>

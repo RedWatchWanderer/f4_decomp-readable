@@ -38,6 +38,7 @@
 #include "types/BGSInstanceNamingRulesForm.h"
 #include "types/TESObjectARMA.h"
 #include "types/BGSMaterialSwap.h"
+#include "shared/BGSLocalizedString.h"
 
 // @f4 0x140330b60
 namespace ns_TESObjectARMO_lambda_3917b636_operator_call {
@@ -1197,9 +1198,6 @@ struct BGSAttachParentArray {
     void* vftable;
 };
 
-struct BGSLocalizedString {
-    void* data;
-};
 
 struct InstanceData {
     void* vftable;               // 0x00

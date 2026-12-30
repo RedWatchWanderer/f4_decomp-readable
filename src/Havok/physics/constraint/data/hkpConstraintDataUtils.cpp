@@ -10,6 +10,11 @@
 #include "types/hkpConstraintData.h"
 #include "types/hkp2dAngConstraintAtom.h"
 #include "types/hkpConstraintMotor.h"
+#include "types/hkpConstraintAtom.h"
+#include "types/hkClass.h"
+#include "types/hkpConstraintQueryOut.h"
+#include "types/hkpAngFrictionConstraintAtom.h"
+#include "types/hkpAngConstraintAtom.h"
 
 // @f4 0x1417bf590
 namespace ns_hkMath_quadAsin_hkpConstraintDataUtils {
@@ -338,7 +343,6 @@ public:
     virtual const hkpConstraintData* getWrappedConstraintData() const;
 };
 
-struct hkpConstraintAtom { hkUint16 m_type; };
 
 struct hkpSetLocalTranslationsConstraintAtom : hkpConstraintAtom {
     hkVector4f m_translationA;
@@ -435,7 +439,6 @@ const hkVector4f& getPivotA(const hkpConstraintData* data)
 
 // @f4 0x1417c0990
 namespace ns_hkpConstraintDataUtils_getPivotB {
-class hkClass;
 struct hkpConstraintRuntime;
 
 
@@ -699,7 +702,6 @@ namespace ns_hkpConstraintDataUtils_getPivot {
 class hkpSolverResults;
 class hkpConstraintRuntime;
 class hkpConstraintQueryIn;
-class hkpConstraintQueryOut;
 
 // src: Havok 2014.1.0 SDK, Physics/Constraint/Atom/hkpConstraintAtom.h (private stand-ins until include/ has them)
 struct hkpConstraintAtom
@@ -927,7 +929,6 @@ namespace ns_hkpConstraintDataUtils_setPivot {
 class hkpSolverResults;
 class hkpConstraintRuntime;
 class hkpConstraintQueryIn;
-class hkpConstraintQueryOut;
 
 // src: Havok 2014.1.0 SDK, Physics/Constraint/Atom/hkpConstraintAtom.h (private stand-ins until include/ has them)
 struct hkpConstraintAtom
@@ -1151,7 +1152,6 @@ namespace ns_hkpConstraintDataUtils_setPivotTransform {
 class hkpSolverResults;
 class hkpConstraintRuntime;
 class hkpConstraintQueryIn;
-class hkpConstraintQueryOut;
 
 // src: Havok 2014.1.0 SDK, Physics/Constraint/Atom/hkpConstraintAtom.h (private stand-ins until include/ has them)
 struct hkpConstraintAtom
@@ -1393,7 +1393,6 @@ struct hkpSetLocalTranslationsConstraintAtom : hkpConstraintAtom
 struct hkpConstraintRuntime;
 class hkpSolverResults;
 class hkpConstraintQueryIn;
-class hkpConstraintQueryOut;
 
 class hkpConstraintData : public hkReferencedObject
 {
@@ -1683,13 +1682,6 @@ struct __declspec(align(16)) hkpRagdollMotorConstraintAtom : public hkpConstrain
     hkpConstraintMotor* m_motors[3];  // One motor per angular axis.
 };
 
-struct __declspec(align(16)) hkpAngFrictionConstraintAtom : public hkpConstraintAtom
-{
-    hkUint8 m_isEnabled;
-    hkUint8 m_firstFrictionAxis;
-    hkUint8 m_numFrictionAxes;
-    hkReal m_maxFrictionTorque;
-};
 
 struct __declspec(align(16)) hkpTwistLimitConstraintAtom : public hkpConstraintAtom
 {
@@ -1740,11 +1732,6 @@ struct __declspec(align(16)) hkpLinFrictionConstraintAtom : public hkpConstraint
     hkReal m_maxFrictionForce;
 };
 
-struct __declspec(align(16)) hkpAngConstraintAtom : public hkpConstraintAtom
-{
-    hkUint8 m_firstConstrainedAxis;
-    hkUint8 m_numConstrainedAxes;
-};
 
 struct __declspec(align(16)) hkpLinConstraintAtom : public hkpConstraintAtom
 {

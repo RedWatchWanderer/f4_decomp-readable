@@ -493,12 +493,6 @@ hk1AxisSweepT_scanList<0, unsigned short, hkAabb16>(
 
 // @f4 0x1419e3160
 namespace ns_hk1AxisSweepT_scanList_0_unsigned_int_hkAabb16 {
-struct hkAabb16 {
-    uint16_t m_min[3];
-    uint16_t m_key;
-    uint16_t m_max[3];
-    uint16_t m_key1;
-};
 
 static __forceinline uint32_t getKey(const hkAabb16& a) {
     return static_cast<uint32_t>(a.m_key) | (static_cast<uint32_t>(a.m_key1) << 16);
@@ -699,12 +693,6 @@ hk1AxisSweepT_scanList<0, unsigned int, hkAabb24_16_24_WithKey>(
 
 // @f4 0x1419e34a0
 namespace ns_hk1AxisSweepT_scanListPadding2_1_unsigned_short_hkAabb16 {
-struct hkAabb16 {
-    uint16_t m_min[3];
-    uint16_t m_key;
-    uint16_t m_max[3];
-    uint16_t m_key1;
-};
 
 struct KeyPair {
     uint16_t m_keyA;
@@ -1710,9 +1698,6 @@ inline hkMemoryAllocator& getAllocator()
     return hkContainerHeapAllocator_s_alloc;
 }
 
-struct hkAabb16 {
-    char bytes[0x10];
-};
 
 struct Array {
     hkAabb16* m_data;   // 00
@@ -1975,12 +1960,6 @@ template struct hkArray<Elem>;
 
 // @f4 0x1419e4b40
 namespace ns_hk1AxisSweepT_unsigned_short_hkAabb16_collide_hk1AxisSweep16_2 {
-struct hkAabb16 {
-    uint16_t m_min[3];
-    uint16_t m_key;
-    uint16_t m_max[3];
-    uint16_t m_keyHi;
-};
 
 struct KeyPair {
     uint16_t m_keyA;

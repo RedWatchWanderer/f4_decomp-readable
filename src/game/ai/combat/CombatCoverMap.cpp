@@ -176,12 +176,6 @@ int ShapeFilter::CombatCoverMap_lambda_e34e79dd_operator_call(ShapeKey* other)
 
 // @f4 0x141003c00
 namespace ns_CombatCoverSegment_CheckOverlap {
-struct CombatCoverSegment
-{
-    uint8_t unk00[0x08];
-    float fStart;
-    float fEnd;
-};
 
 extern "C" bool CombatCoverSegment_CheckOverlap(const CombatCoverSegment* self, const CombatCoverSegment& other)
 {
@@ -2269,10 +2263,6 @@ namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Insert {
 // src: RTTI (?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@)
 
 class CombatCoverLocation;
-struct CombatCoverSegment {
-    CombatCoverLocation* pCoverLocation;
-    void* second;
-};
 
 class ElementArray {
 public:
@@ -2651,7 +2641,6 @@ unsigned int ShortFlagObject::CombatCoverData_QNarrowCover() const
 }
 
 // @f4 0x1410077a0
-namespace ns_CombatCoverEdgeSegment_QOffset {
 struct CombatCoverEdgeSegment {
     void* f00;
     float value;
@@ -2663,7 +2652,6 @@ float CombatCoverEdgeSegment::QOffset(unsigned int index)
 {
     return (&value)[index];
 }
-}   // namespace ns_CombatCoverEdgeSegment_QOffset
 
 // @f4 0x1410077b0
 namespace ns_CombatCoverData_QRightEdgeOpen {

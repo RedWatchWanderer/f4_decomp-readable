@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "types/triInfo.h"
+#include "types/sortByIndex.h"
+#include "types/sortByKey.h"
 
 // @f4 0x1418313c0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -13,8 +15,6 @@
 
 struct hkGeometry;
 class hkGeometryUtils;
-struct sortByIndex;
-struct sortByKey;
 
 // src: Havok 2013.2 Common/Base/Types/Geometry/hkGeometry.h:18 + PC_PDB_2019
 struct hkGeometry : public hkReferencedObject
@@ -79,23 +79,7 @@ static inline bool _sameTriangleConsideringWinding(const hkGeometry::Triangle& t
 }
 
 
-struct sortByKey
-{
-public:
-    __forceinline hkBool32 operator()(const triInfo& t1, const triInfo& t2)
-    {
-        return (t1.m_key < t2.m_key) || ((t1.m_key == t2.m_key) && (t1.m_index < t2.m_index));
-    }
-};
 
-struct sortByIndex
-{
-public:
-    __forceinline hkBool32 operator()(const triInfo& t1, const triInfo& t2)
-    {
-        return t1.m_index < t2.m_index;
-    }
-};
 
 // src: Havok 2013.2 Common/Base/Algorithm/Sort/hkSort.h:19, 180 + hkSort.inl:142-150
 namespace hkAlgorithm

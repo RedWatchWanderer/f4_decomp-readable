@@ -15,6 +15,7 @@
 #include "shared/UIShaderColors.h"
 #include "shared/UsesBSGFXFunctionHandler.h"
 #include "types/CountdownTimer.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 // src: PC_PDB_2019 0x140b35430 (function name, parameter names arFlashObject and apMemberName, the local SubObjectsInit)
 // src: PDB 1.10.155 (class, struct, union, enumeration, enumerator, member, method and template argument names and the layouts of
@@ -527,7 +528,6 @@ struct HUDModeInitParams;
 
 
 class BSGFxFunctionBase;
-struct ApplyColorUpdateEvent;
 enum HUDColorTypes : int;
 enum BackgroundColorTypes : int;
 

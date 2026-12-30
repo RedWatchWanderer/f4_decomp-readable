@@ -20,6 +20,9 @@
 #include "types/BSGeometry.h"
 #include "types/BGSShaderParticleGeometryData.h"
 #include "types/BSCompoundFrustum.h"
+#include "BSFixedString.h"
+#include "types/NiNode.h"
+#include "types/NiCullingProcess.h"
 
 // @f4 0x140648cd0
 namespace ns_Precipitation_lambda_3763db3e_ctor {
@@ -325,7 +328,6 @@ void Precipitation_ToggleRainSplashes()
 // @f4 0x140648fd0
 namespace ns_Precipitation_SetWetnessEnvMap {
 struct Precipitation;
-struct BSFixedString;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -338,10 +340,6 @@ struct Precipitation
     void SetWetnessEnvMap(BSFixedString* apArg2);
 };
 
-struct BSFixedString
-{
-    void* pData;
-};
 
 struct Object3
 {
@@ -722,29 +720,8 @@ inline long AtomicDecrement(volatile long* value)
 
 
 
-class NiAVObject : public NiRefObject
-{
-};
 
-class BSGeometry : public NiAVObject
-{
-};
 
-class NiNode : public NiAVObject
-{
-public:
-    virtual void GetRTTI(); virtual void v03(); virtual void v04(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
-    virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
-    virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
-    virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup();
-    virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void UpdateControllers(); virtual void PerformOp(); virtual void AttachProperty(); virtual void SetMaterialNeedsUpdate();
-    virtual void SetDefaultMaterialNeedsUpdateFlag(); virtual void SetAppCulled(); virtual void GetObjectByName(); virtual void SetSelectiveUpdateFlags(); virtual void UpdateDownwardPass(); virtual void UpdateSelectedDownwardPass();
-    virtual void UpdateRigidDownwardPass(); virtual void UpdateWorldBound(); virtual void UpdateWorldData(); virtual void UpdateTransformAndBounds(); virtual void UpdateTransforms(); virtual void PreAttachUpdate();
-    virtual void PostAttachUpdate(); virtual void OnVisible(); virtual void AttachChild(); virtual void InsertChildAt(); virtual void v60();
-    virtual void DetachChild(NiAVObject* pChild);   // +0x1E8
-};
 
 extern NiNode* Main_spWeatherRoot;
 
@@ -2306,15 +2283,8 @@ void NiFrustumPlanes::SetPlane(uint32_t index, const NiPlane& plane)
 }   // namespace ns_NiFrustumPlanes_SetPlane
 
 // @f4 0x14064b930
-namespace ns_NiCullingProcess_SetUseCustomCullPlanes {
-struct NiCullingProcess {
-    char m_pad[0x11f];
-    unsigned char bCustomCullPlanes;
-    void SetUseCustomCullPlanes(bool v);
-};
 
 void NiCullingProcess::SetUseCustomCullPlanes(bool v) { bCustomCullPlanes = v; }
-}   // namespace ns_NiCullingProcess_SetUseCustomCullPlanes
 
 // @f4 0x14064b940
 namespace ns_ShadowSceneNode_SetWetnessEnvMap {

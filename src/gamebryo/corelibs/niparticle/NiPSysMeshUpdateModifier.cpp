@@ -6,6 +6,13 @@
 #include <new>
 #include "types/NiStream.h"
 #include "types/NiRTTI.h"
+#include "NiAVObject.h"
+#include "types/NiParticleSystem.h"
+#include "shared/NiQuaternion.h"
+#include "NiPoint3.h"
+#include "shared/NiColorA.h"
+#include "types/NiParticleInfo.h"
+#include "types/NiNode.h"
 
 // @f4 0x141c65330
 namespace ns_NiPSysMeshUpdateModifier_CreateClone {
@@ -94,7 +101,6 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_CreateClone(NiPSysMeshUpdateM
 
 // @f4 0x141c654c0
 namespace ns_NiPSysMeshUpdateModifier_LoadBinary {
-class NiStream;
 // NiPSysMeshUpdateModifier::LoadBinary (vtable slot 27): loads the base
 // modifier data, sets the update order, then reads the mesh link array.
 
@@ -382,43 +388,8 @@ void NiPSysMeshUpdateModifier_ProcessClone(uint64_t self, uint64_t kCloning)
 
 // @f4 0x141c65d60
 namespace ns_NiPSysMeshUpdateModifier_PostLinkObject {
-// src: modding community (Gamebryo NiObject: vtable slot 29, here the per-mesh step the modifier forwards)
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual bool RegisterStreamables(void* argument);
-};
 
 // src: RTTI (.?AVNiPSysMeshUpdateModifier@@); fields from this function
-class NiParticleSystem;
 class NiPSysMeshUpdateModifier {
 public:
     virtual ~NiPSysMeshUpdateModifier();
@@ -434,15 +405,9 @@ public:
     uint16_t meshCount;       // 42
 };
 
-class NiStream;
 
 // src: reasoned layout. The particle data of the modifier's system: whether it uses meshes (+0xB8) and how many
 // particles it holds (+0xD2).
-class NiQuaternion;
-class NiPoint3;
-class NiColorA;
-class NiParticleInfo;
-class NiNode;
 struct NiMeshPSysData {
     void* unk00;
     void* unk08;

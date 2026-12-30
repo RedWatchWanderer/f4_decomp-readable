@@ -8,6 +8,8 @@
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
 #include "shared/ScrapBuffer.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/OBJ_TREE.h"
 
 // @f4 0x140346fb0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -324,7 +326,6 @@ public:
 };
 
 class BGSTextureSet;
-class BGSSoundDescriptorForm;
 
 class TESBoundObject : public TESForm
 {
@@ -355,11 +356,6 @@ public:
     ProducePercentages m_production;            // 18
 };
 
-// CNAM of a tree.  src: modding community (TESObjectTREE::data)
-struct OBJ_TREE
-{
-    uint8_t pad00[0x30];
-};
 
 class TESObjectTREE : public TESBoundObject, public TESModelTextureSwap, public TESFullName, public TESProduceForm
 {

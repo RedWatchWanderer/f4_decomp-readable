@@ -17,6 +17,8 @@
 #include "types/BGSForcedLocRefType.h"
 #include "types/BGSColorForm.h"
 #include "types/BGSListForm.h"
+#include "types/BGSNativeTerminalForm.h"
+#include "types/TESModelTri.h"
 
 // @f4 0x1405660a0
 namespace ns_BGSHeadPart_ctor {
@@ -74,13 +76,6 @@ public:
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
 // A form's terminal.  src: PC_PDB_2019 (class name)
 class BGSTerminal;
-class BGSNativeTerminalForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSNativeTerminalForm();
-    virtual ~BGSNativeTerminalForm();
-    BGSTerminal* terminal;
-};
 
 // A form's model.  src: PC_PDB_2019 (class name); virtual order src: modding community (CommonLibF4)
 class TESModel : public BaseFormComponent {
@@ -341,7 +336,6 @@ public:
   void *head;
   void Load(TESFile *);
 };
-class TESModelTri : public TESModel {};
 class BGSTextureSet;
 
 extern bool BSTArrayBase_InsertUninitialized(BSTArrayBase *, void *, void *, unsigned, unsigned,

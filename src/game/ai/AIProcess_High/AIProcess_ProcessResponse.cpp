@@ -9,8 +9,8 @@
 #include "BSFaceGenAnimationData.h"
 #include "types/BGSSoundOutput.h"
 #include "types/BGSListForm.h"
+#include "types/CachedValues.h"
 
-class CachedValues;
 class TESBoundObject;
 class TESQuest;
 class TESTopic;

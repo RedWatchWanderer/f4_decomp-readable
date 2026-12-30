@@ -8,10 +8,10 @@
 #include <intrin.h>
 #include "types/TESRegionPoint.h"
 #include "types/TESRegionPointList.h"
+#include "types/MemoryManager.h"
 
 // @f4 0x1402972e0
 namespace ns_TESRegionPointList_Add {
-class MemoryManager;
 class TESRegionPoint {
 public:
   float x;
@@ -112,13 +112,6 @@ bool TESRegionPointList::Add(TESRegionPoint *apPoint, float afMaxDelta) {
 // @f4 0x140297510
 namespace ns_TESRegionPointList_AddBetweenPoints {
 
-class TESRegionPoint {
-public:
-    NiPoint2 Point;
-
-    static bool PointLiesOnLine(const TESRegionPoint* apStart, const TESRegionPoint* apEnd,
-                                const TESRegionPoint* apPoint, float afDelta);
-};
 
 class TESRegionPointList : public BSSimpleList<TESRegionPoint*> {
 public:
@@ -209,11 +202,6 @@ namespace ns_TESRegionPointList_Move {
 // Shared/Regions/TESRegionPointList.cpp
 
 
-class TESRegionPoint
-{
-public:
-    NiPoint2 Point; // 0x00
-};
 
 class TESRegionPointList : public BSSimpleList<TESRegionPoint*>
 {
@@ -704,7 +692,6 @@ Point* TESRegionPointList_GetNearestPoint(const TESRegionPointList* node, Point*
 
 // @f4 0x140298890
 namespace ns_TESRegionPointList_CalcDistanceToPoint {
-class TESRegionPoint;
 extern float real_7f7fffff;
 extern float real_40000000;
 

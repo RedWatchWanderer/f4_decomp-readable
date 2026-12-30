@@ -20,6 +20,8 @@
 #include "types/TBO_InstanceData.h"
 #include "types/ExtraDataList.h"
 #include "types/LOADED_REF_DATA.h"
+#include "types/InventoryItemDisplayData.h"
+#include "types/MenuModeChangeEvent.h"
 
 // @f4 0x140a91080
 namespace ns_HUDQuickContainerDataModel_ShouldHandleEvent {
@@ -70,7 +72,6 @@ class BSTSmallArrayHeapAllocator {
 };
 
 
-class InventoryItemDisplayData;
 
 struct QuickContainerStateData {
     BSTArray<InventoryItemDisplayData, BSTSmallArrayHeapAllocator<120>> items;
@@ -158,7 +159,6 @@ public:
 class HUDModeEvent;
 class OpenContainerMenuEventData;
 class ClearQuickContainerEvent;
-class MenuModeChangeEvent;
 
 
 // A BSTArray<BSFixedString,BSTArrayHeapAllocator>.
@@ -319,11 +319,6 @@ struct Heap {
     Part pool;
 };
 
-// src: reasoned name
-struct MenuModeChangeEvent {
-    char unknown000[8];
-    bool bEnteringMenuMode;
-};
 
 // src: reasoned name
 struct QuickContainerStateRequiresUpdate {

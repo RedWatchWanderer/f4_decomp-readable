@@ -945,7 +945,6 @@ void TerminalMenu::SetDisplayImage(const BSFixedString &arstrFilePath) {
 }   // namespace ns_TerminalMenu_SetDisplayImage
 
 // @f4 0x140bca2c0
-namespace ns_TerminalMenu_PushResponseLog {
 namespace Scaleform {
 namespace GFx {
 
@@ -1107,7 +1106,6 @@ void TerminalMenu::PushResponseLog(const char* text, bool fromPlayer)
     args[1].SetBoolean(fromPlayer);
     menuObj.Invoke(str_PushResponseLog, 0, args, 2);
 }
-}   // namespace ns_TerminalMenu_PushResponseLog
 
 // @f4 0x140bca390
 namespace ns_TerminalMenu_IsTextAnimating {
@@ -1823,14 +1821,6 @@ public:
     const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
 };
 
-// src: PDB 1.10.155 (class BSFixedStringCS: the member and QString, the size 0x8)
-class BSFixedStringCS
-{
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (FixedLengthMemoryManagementPol: the member buffer, the constructor, the
 // destructor and Deallocate)
@@ -3544,10 +3534,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 // @f4 0x140bd0130
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_bab6dcab {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbWorldFromModelModeData.h"
 
 // @f4 0x141ef19b0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -125,13 +126,6 @@ public:
 // The gains of the powered-ragdoll motors.  src: PC_PDB_2019 (struct name); layout src: reasoned
 struct hkbPoweredRagdollControlData {
     hkVector4f m_data[2];
-};
-// How the ragdoll's world-from-model transform is chosen.  src: PC_PDB_2019 (struct name); fields src: modding community (Havok reflection)
-struct hkbWorldFromModelModeData {
-    short m_poseMatchingBone0;
-    short m_poseMatchingBone1;
-    short m_poseMatchingBone2;
-    signed char m_mode;
 };
 
 // Drives the ragdoll's motors towards the animation.  src: PC_PDB_2019 (class name, field names and types)

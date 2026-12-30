@@ -4,7 +4,6 @@
 #include "BSFixedString.h"
 
 // @f4 0x140be9cb0
-namespace ns_VignetteMenu_ctor {
 class __declspec(novtable) SWFToCodeFunctionHandler {
 public:
     virtual void RegisterFunctions() = 0;
@@ -62,7 +61,6 @@ VignetteMenu::VignetteMenu()
     field64 = 3;
     BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &movie, "VignetteMenu", "root1.VignetteClipInstance", 2, 0.0f);
 }
-}   // namespace ns_VignetteMenu_ctor
 
 // @f4 0x140be9d60
 namespace ns_VignetteMenu_ProcessMessage {

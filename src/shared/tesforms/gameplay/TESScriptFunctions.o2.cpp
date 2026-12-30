@@ -71,6 +71,11 @@
 #include "types/QueuedPromoteQuestTask.h"
 #include "types/BGSShaderParticleGeometryData.h"
 #include "types/BGSStoryEvent.h"
+#include "shared/Form.h"
+#include "shared/ScriptParameter.h"
+#include "shared/NiColorA.h"
+#include "types/DestructibleObjectData.h"
+#include "types/BGSDestructibleObjectForm.h"
 
 // @f4 0x140502f30
 namespace ns_Script_IsActorsAIOff {
@@ -572,7 +577,6 @@ extern "C" void TESObjectREFR_ResetAnimation(void* self);
 extern "C" bool ExtraDataList_RemoveSavedAnimation(void* extraDataList);
 extern "C" bool ExtraDataList_RemoveSavedHavokData(void* extraDataList);
 
-class ExtraDataList;
 struct TESObjectREFR {
     uint8_t unk00[0x100];
     ExtraDataList* spExtraList;
@@ -1029,7 +1033,6 @@ bool Cmd_SetItemValue_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scr
 
 // @f4 0x1405041f0
 namespace ns_Script_ShowQuestObjectives {
-class Script;
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
@@ -2987,19 +2990,11 @@ bool Cmd_IsOverEncumbered_Execute(const SCRIPT_PARAMETER* parameters, const char
 
 // @f4 0x140505f40
 namespace ns_Script_WouldBeStealingFunction {
-class Script;
-class ScriptLocals;
-class TESObjectREFR;
-struct SCRIPT_PARAMETER;
 // The 8-byte handle filled by the first call.  src: reasoned name
 struct Handle {
     void* pointer;   // +0x00
 };
 
-// The larger result block.  src: reasoned name
-struct ConditionCheckParams {
-    char bytes[0x70];
-};
 
 bool Script_ParseParameters(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, Handle* handle);
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* result, void* source);
@@ -3182,7 +3177,6 @@ bool Script_SendSherlockDebugPage()
 
 // @f4 0x140506020
 namespace ns_Script_PlaceLocationMarkerFunction {
-class Script;
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
@@ -3197,18 +3191,7 @@ class PlayerCharacter;
 
 extern PlayerCharacter* pPlayer_2;  // the player
 
-// A position in the world.
-struct NiPoint3 {
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
-// One of the ten marker kinds the command can place (16 bytes each).
-struct NiColorA {
-    void* unk00;  // 00
-    void* unk08;  // 08
-};
 
 extern NiColorA BSTestObjects_pColorA[];  // the marker kinds, indexed by kind % 10
 
@@ -4233,18 +4216,8 @@ bool Cmd_GetInZone_Execute(const SCRIPT_PARAMETER* parameters, const char* compi
 
 // @f4 0x140507150
 namespace ns_Script_GetVelocityFunction {
-struct ScriptParameter;
-struct Script;
-struct ScriptLocals;
 struct ObjectReference;
 
-struct ConditionCheckParams
-{
-    ObjectReference* pActionRef;
-    uintptr_t arguments[11];
-    uint32_t uiExtraFormCount;
-    bool bOutDispFailure;
-};
 
 bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode,
                    uint32_t* offset, ObjectReference* subject, ObjectReference* container,
@@ -4327,16 +4300,7 @@ bool Script_IsLastPlayedIdleFunction(const ScriptParameter* parameters, const ch
 
 // @f4 0x140507340
 namespace ns_Script_SetPlayerTeammateFunction {
-struct ScriptParameter;
-struct Script;
-struct ScriptLocals;
-struct Actor;
 
-struct TESObjectREFR
-{
-    uint8_t formHeader[0x1a];
-    uint8_t cFormType;
-};
 
 bool Script_ParseParameters(const ScriptParameter* parameters, const void* bytecode,
                   uint32_t* opcodeOffset, TESObjectREFR* subject,
@@ -5240,22 +5204,7 @@ bool Script_SetZoneRespawnsFunction(void* apParameters, void* apCompiledParams, 
 
 // @f4 0x140508460
 namespace ns_Script_SetVATSTargetFunction {
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-// Data block whose byte at 0x05 carries the active bit.
-struct DestructibleObjectData
-{
-    uint8_t header[5];
-    uint8_t cFlags;  // 0x05
-};
 
-// Entry looked up by key; its state data sits at 0x08.
-struct BGSDestructibleObjectForm
-{
-    void* key;
-    DestructibleObjectData* pData;  // 0x08
-};
 
 // The object being updated: a flag byte at 0x13 and the lookup key at 0xe0.
 class TESBoundObject;
@@ -8127,10 +8076,6 @@ uintptr_t Script_InDialogueWithPlayerFunction(void*, void*, const void* input, v
 
 // @f4 0x14050b4f0
 namespace ns_Script_IsPlayerInConversationFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_IsPlayerInConversationConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -8145,10 +8090,6 @@ void Script_IsPlayerInConversationFunction(void* owner, void* parent, void* sour
 
 // @f4 0x14050b530
 namespace ns_Script_IsInDialogueCameraFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_IsInDialogueCameraConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -8163,10 +8104,6 @@ void Script_IsInDialogueCameraFunction(void* owner, void* parent, void* source, 
 
 // @f4 0x14050b570
 namespace ns_Script_UseLeftSideCameraFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_UseLeftSideCameraConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -8181,10 +8118,6 @@ void Script_UseLeftSideCameraFunction(void* owner, void* parent, void* source, v
 
 // @f4 0x14050b5b0
 namespace ns_Script_IsTryingEventCameraFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_IsTryingEventCameraConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -8199,10 +8132,6 @@ void Script_IsTryingEventCameraFunction(void* owner, void* parent, void* source,
 
 // @f4 0x14050b5f0
 namespace ns_Script_IsMyDialogueTargetPlayerFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_IsMyDialogueTargetPlayerConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -8217,10 +8146,6 @@ void Script_IsMyDialogueTargetPlayerFunction(void* owner, void* parent, void* so
 
 // @f4 0x14050b630
 namespace ns_Script_IsMyDialogueTargetActorFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_IsMyDialogueTargetActorConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -8235,10 +8160,6 @@ void Script_IsMyDialogueTargetActorFunction(void* owner, void* parent, void* sou
 
 // @f4 0x14050b670
 namespace ns_Script_GetDialogueTargetDistanceFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetDialogueTargetDistanceConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -8300,10 +8221,6 @@ bool Cmd_FastTravel_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scrip
 
 // @f4 0x14050b9a0
 namespace ns_Script_GetIsFlying {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetIsFlyingConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -8318,10 +8235,6 @@ void Script_GetIsFlying(void* owner, void* parent, void* source, void* context, 
 
 // @f4 0x14050b9e0
 namespace ns_Script_GetFlyingState {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetFlyingStateConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -8336,10 +8249,6 @@ void Script_GetFlyingState(void* owner, void* parent, void* source, void* contex
 
 // @f4 0x14050ba20
 namespace ns_Script_GetIsInjured {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetIsInjuredConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -8354,10 +8263,6 @@ void Script_GetIsInjured(void* owner, void* parent, void* source, void* context,
 
 // @f4 0x14050ba60
 namespace ns_Script_GetIsCrashLandRequest {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetIsCrashLandRequestConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -8372,10 +8277,6 @@ void Script_GetIsCrashLandRequest(void* owner, void* parent, void* source, void*
 
 // @f4 0x14050baa0
 namespace ns_Script_GetIsHastyLandRequest {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetIsHastyLandRequestConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -9729,10 +9630,6 @@ bool Cmd_GetPathingCurrentSpeedAngle_Execute(const SCRIPT_PARAMETER* parameters,
 
 // @f4 0x14050c870
 namespace ns_Script_GetPlayerActionFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetPlayerActionConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -9833,10 +9730,6 @@ bool Cmd_IsDualCasting_Execute(const SCRIPT_PARAMETER* parameters, const char* c
 
 // @f4 0x14050ca10
 namespace ns_Script_EffectWasDualCastFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_EffectWasDualCastConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -9851,10 +9744,6 @@ void Script_EffectWasDualCastFunction(void* owner, void* parent, void* source, v
 
 // @f4 0x14050ca50
 namespace ns_Script_GetLastBumpDirectionFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetLastBumpDirectionConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -11056,14 +10945,7 @@ bool Cmd_SendStealAlarm_Execute(const SCRIPT_PARAMETER* parameters, const char* 
 
 // @f4 0x14050e4b0
 namespace ns_Script_GetActivationHeightFunction {
-struct TESObjectREFR {
-    char unknown0[0x1a];
-    uint8_t cFormType;
-};
 
-struct ConditionCheckParams {
-    char data[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* query, TESObjectREFR* reference);
 bool Script_GetActivationHeightConditionFunction(ConditionCheckParams* query, int first, int second, float* result);
@@ -11272,13 +11154,6 @@ unsigned char Script_GetStolenItemValueNoCrimeFunction(unsigned __int64 auiArg0,
 
 // @f4 0x14050e890
 namespace ns_Script_IsCloserToAThanBFunction {
-class Script;
-class ScriptLocals;
-class TESObjectREFR;
-struct SCRIPT_PARAMETER;
-struct ConditionCheckParams {
-    uint8_t unk00[0x70];
-};
 
 bool Script_ParseParameters(void* a, void* b, void* h, void* c, void* d, void* e, void* f, void** first, void** second);
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* result, void* c);
@@ -11356,10 +11231,6 @@ bool Cmd_IsProtected_Execute(const SCRIPT_PARAMETER* parameters, const char* com
 
 // @f4 0x14050ea40
 namespace ns_Script_IsInFriendStateFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_IsInFriendStateConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -11374,10 +11245,6 @@ void Script_IsInFriendStateFunction(void* owner, void* parent, void* source, voi
 
 // @f4 0x14050ea80
 namespace ns_Script_IsBribedFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_IsBribedConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -11392,10 +11259,6 @@ void Script_IsBribedFunction(void* owner, void* parent, void* source, void* cont
 
 // @f4 0x14050eac0
 namespace ns_Script_IsIntimidatedFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_IsIntimidatedConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -11411,27 +11274,7 @@ void Script_IsIntimidatedFunction(void* owner, void* parent, void* source, void*
 // @f4 0x14050eb00
 namespace ns_Script_IsPlayerInRegion {
 struct Parameter;
-struct Script;
-struct ScriptLocals;
 struct Reference;
-struct Form;
-struct ConditionCheckParams
-{
-    Reference* pActionRef;
-    Reference* pTargetRef;
-    Reference* pScopeQuest;
-    Form* pScopeEvent;
-    Form* pScopeActor;
-    Form* pRunningPackageData;
-    Form* pObjectTemplateItem;
-    Form* eventData;
-    Form* alias;
-    Form* combatTarget;
-    Form* linkedReference;
-    Form* item;
-    uint32_t uiExtraFormCount;
-    bool bOutDispFailure;
-};
 
 bool Script_ParseParameters(const Parameter* parameters, const void* bytecode, uint32_t* offset,
                    Reference* subject, Reference* target, Script* script, ScriptLocals* locals, ...);
@@ -11607,10 +11450,6 @@ bool Cmd_DismountActor_Execute(const SCRIPT_PARAMETER* parameters, const char* c
 
 // @f4 0x14050eea0
 namespace ns_Script_CanProduceForWorkshopFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_CanProduceForWorkshopConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -11658,10 +11497,6 @@ bool Cmd_GetWorkshopObjectCount_Execute(const SCRIPT_PARAMETER* parameters, cons
 
 // @f4 0x14050ef80
 namespace ns_Script_GetActorStanceFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetActorStanceConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -11676,10 +11511,6 @@ void Script_GetActorStanceFunction(void* owner, void* parent, void* source, void
 
 // @f4 0x14050efc0
 namespace ns_Script_GetActorGunStateFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetActorGunStateConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -11694,10 +11525,6 @@ void Script_GetActorGunStateFunction(void* owner, void* parent, void* source, vo
 
 // @f4 0x14050f000
 namespace ns_Script_GetVoiceLineLengthFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetVoiceLineLengthConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -11712,10 +11539,6 @@ void Script_GetVoiceLineLengthFunction(void* owner, void* parent, void* source, 
 
 // @f4 0x14050f040
 namespace ns_Script_GetActorActivatedFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetActorActivatedConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -11795,10 +11618,6 @@ bool __fastcall Script_GetMovementIdleMatchesFunction(
 
 // @f4 0x14050f130
 namespace ns_Script_GetAngryWithPlayerFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetAngryWithPlayerConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -11813,10 +11632,6 @@ void Script_GetAngryWithPlayerFunction(void* owner, void* parent, void* source, 
 
 // @f4 0x14050f170
 namespace ns_Script_GetCommandDistanceFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetCommandDistanceConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -11831,10 +11646,6 @@ void Script_GetCommandDistanceFunction(void* owner, void* parent, void* source, 
 
 // @f4 0x14050f1b0
 namespace ns_Script_GetCommandLocationDistanceFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetCommandLocationDistanceConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -11849,10 +11660,6 @@ void Script_GetCommandLocationDistanceFunction(void* owner, void* parent, void* 
 
 // @f4 0x14050f1f0
 namespace ns_Script_GetTypeofCommandPerformFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetTypeofCommandPerformConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -11867,10 +11674,6 @@ void Script_GetTypeofCommandPerformFunction(void* owner, void* parent, void* sou
 
 // @f4 0x14050f230
 namespace ns_Script_IsPoweredFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_IsPoweredConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -11885,10 +11688,6 @@ void Script_IsPoweredFunction(void* owner, void* parent, void* source, void* con
 
 // @f4 0x14050f270
 namespace ns_Script_GetSpeechChallengeSuccessFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetSpeechChallengeSuccessConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -11903,10 +11702,6 @@ void Script_GetSpeechChallengeSuccessFunction(void* owner, void* parent, void* s
 
 // @f4 0x14050f2b0
 namespace ns_Script_GetLoadedAmmoCountFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetLoadedAmmoCountConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -11921,10 +11716,6 @@ void Script_GetLoadedAmmoCountFunction(void* owner, void* parent, void* source, 
 
 // @f4 0x14050f2f0
 namespace ns_Script_GetInfoChallengeSuccessFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetInfoChallengeSuccessConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -11939,10 +11730,6 @@ void Script_GetInfoChallengeSuccessFunction(void* owner, void* parent, void* sou
 
 // @f4 0x14050f330
 namespace ns_Script_HasValidRumorTopicFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_HasValidRumorTopicConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -11957,10 +11744,6 @@ void Script_HasValidRumorTopicFunction(void* owner, void* parent, void* source, 
 
 // @f4 0x14050f370
 namespace ns_Script_GetWeaponEquipIndexFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetWeaponEquipIndexConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -12009,10 +11792,6 @@ bool Cmd_GetSceneActionPercent_Execute(const SCRIPT_PARAMETER* paramInfo, const 
 
 // @f4 0x14050f470
 namespace ns_Script_IsSeatOccupiedFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_IsSeatOccupiedConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -12027,10 +11806,6 @@ void Script_IsSeatOccupiedFunction(void* owner, void* parent, void* source, void
 
 // @f4 0x14050f4b0
 namespace ns_Script_IsPlayerRidingFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_IsPlayerRidingConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -12045,10 +11820,6 @@ void Script_IsPlayerRidingFunction(void* owner, void* parent, void* source, void
 
 // @f4 0x14050f4f0
 namespace ns_Script_GetPlayerVisualDetectionFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetPlayerVisualDetectionConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -12063,10 +11834,6 @@ void Script_GetPlayerVisualDetectionFunction(void* owner, void* parent, void* so
 
 // @f4 0x14050f530
 namespace ns_Script_GetPlayerAudioDetectionFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetPlayerAudioDetectionConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -12081,10 +11848,6 @@ void Script_GetPlayerAudioDetectionFunction(void* owner, void* parent, void* sou
 
 // @f4 0x14050f570
 namespace ns_Script_GetCombatVisualDetectionFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetCombatVisualDetectionConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -12099,10 +11862,6 @@ void Script_GetCombatVisualDetectionFunction(void* owner, void* parent, void* so
 
 // @f4 0x14050f5b0
 namespace ns_Script_GetCombatAudioDetectionFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetCombatAudioDetectionConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -12153,19 +11912,9 @@ unsigned char Script_WouldRefuseCommandFunction(unsigned __int64 auiArg0, unsign
 
 // @f4 0x14050f690
 namespace ns_Script_GetNoteTypeFunction {
-struct ScriptParameter;
-struct Script;
-struct ScriptLocals;
 struct WorldReference;
 struct NoteRecord;
 
-struct ConditionCheckParams
-{
-    WorldReference* pActionRef;
-    uintptr_t argumentStorage[11];
-    uint32_t uiExtraFormCount;
-    bool bOutDispFailure;
-};
 
 bool Script_ParseParameters(const ScriptParameter* parameters, const char* bytecode,
                    uint32_t* offset, WorldReference* subject, WorldReference* container,
@@ -12190,10 +11939,6 @@ bool Script_GetNoteTypeFunction(const ScriptParameter* parameters, const char* b
 
 // @f4 0x14050f730
 namespace ns_Script_IsStartingActionFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_IsStartingActionConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -12208,10 +11953,6 @@ void Script_IsStartingActionFunction(void* owner, void* parent, void* source, vo
 
 // @f4 0x14050f770
 namespace ns_Script_IsMidActionFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_IsMidActionConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -12414,10 +12155,6 @@ bool Cmd_HasMagicEffectKeyword_Execute(const SCRIPT_PARAMETER* parameters, const
 
 // @f4 0x140510180
 namespace ns_Script_IsCommandedActorFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_IsCommandedActorConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -12596,10 +12333,6 @@ bool Cmd_IsInSameSpace_Execute(const SCRIPT_PARAMETER* parameters, const char* c
 
 // @f4 0x1405104e0
 namespace ns_Script_LocationAllowsResetFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_LocationAllowsResetConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -13281,10 +13014,6 @@ bool Cmd_IsFurnitureExitType_Execute(const SCRIPT_PARAMETER* parameters, const c
 
 // @f4 0x140511170
 namespace ns_Script_GetHighestRelationshipRankFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetHighestRelationshipRankConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -13299,10 +13028,6 @@ void Script_GetHighestRelationshipRankFunction(void* owner, void* parent, void* 
 
 // @f4 0x1405111b0
 namespace ns_Script_GetLowestRelationshipRankFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetLowestRelationshipRankConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -13317,10 +13042,6 @@ void Script_GetLowestRelationshipRankFunction(void* owner, void* parent, void* s
 
 // @f4 0x1405111f0
 namespace ns_Script_HasFamilyRelationshipAnyFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_HasFamilyRelationshipAnyConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -13368,10 +13089,6 @@ bool Cmd_HasAssociationTypeAny_Execute(const SCRIPT_PARAMETER* parameters, const
 
 // @f4 0x140511420
 namespace ns_Script_GetEventDataFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetEventDataConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -13386,10 +13103,6 @@ void Script_GetEventDataFunction(void* owner, void* parent, void* source, void* 
 
 // @f4 0x140511460
 namespace ns_Script_GetMovementDirectionFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetMovementDirectionConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -13446,11 +13159,6 @@ struct QueryArgC;
 struct QueryTarget;
 struct QueryFilter;
 
-// Description built from the subject and passed on with the query's level.
-struct ConditionCheckParams
-{
-    uint64_t fields[0xe];
-};
 
 bool Script_ParseParameters(QueryContext* context, QuerySource* source, QueryFilter* filter, QuerySubject* subject,
                    QueryArgA* argA, QueryArgB* argB, QueryArgC* argC, uint8_t* level);
@@ -14046,10 +13754,6 @@ unsigned char Script_GetIsWarningAboutFunction(unsigned __int64 auiArg0, unsigne
 
 // @f4 0x140511c50
 namespace ns_Script_GetIsWeaponOutFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetIsWeaponOutConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -14097,10 +13801,6 @@ bool Cmd_HasSpell_Execute(const SCRIPT_PARAMETER* parameters, const char* compil
 
 // @f4 0x140511d30
 namespace ns_Script_IsStaggeredFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_IsStaggeredConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -14115,10 +13815,6 @@ void Script_IsStaggeredFunction(void* owner, void* parent, void* source, void* c
 
 // @f4 0x140511d70
 namespace ns_Script_IsRecoilingFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_IsRecoilingConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -14133,10 +13829,6 @@ void Script_IsRecoilingFunction(void* owner, void* parent, void* source, void* c
 
 // @f4 0x140511db0
 namespace ns_Script_IsPathingFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_IsPathingConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -14184,10 +13876,6 @@ bool Cmd_HasBoundWeaponEquipped_Execute(const SCRIPT_PARAMETER* parameters, cons
 
 // @f4 0x140511e90
 namespace ns_Script_HasScopeWeaponEquippedFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_HasScopeWeaponEquippedConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -14202,10 +13890,6 @@ void Script_HasScopeWeaponEquippedFunction(void* owner, void* parent, void* sour
 
 // @f4 0x140511ed0
 namespace ns_Script_GetAllowWorldInteractions {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetAllowWorldInteractionsConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -14253,10 +13937,6 @@ bool Cmd_GetCombatTargetHasKeyword_Execute(const SCRIPT_PARAMETER* parameters, c
 
 // @f4 0x140511fb0
 namespace ns_Script_GetCombatGroupMemberCountFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetCombatGroupMemberCountConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -14271,10 +13951,6 @@ void Script_GetCombatGroupMemberCountFunction(void* owner, void* parent, void* s
 
 // @f4 0x140511ff0
 namespace ns_Script_IsIgnoringCombatFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_IsIgnoringCombatConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -14289,10 +13965,6 @@ void Script_IsIgnoringCombatFunction(void* owner, void* parent, void* source, vo
 
 // @f4 0x140512030
 namespace ns_Script_GetLightLevelFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetLightLevelConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
@@ -14333,10 +14005,6 @@ bool Script_SavePCFaceFunction(const SCRIPT_PARAMETER* parameters, const char* c
 
 // @f4 0x1405120d0
 namespace ns_Script_GetReanimatingFunction {
-struct ConditionCheckParams
-{
-    uint8_t unknown000[0x70];
-};
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetReanimatingConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);

@@ -28,6 +28,7 @@
 #include "types/BSSegmentedTriShape.h"
 #include "types/BSSubIndexTriShape.h"
 #include "types/BSAnimNoteListener.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x141c0c660
 namespace ns_NiControllerManager_IsEqual {
@@ -2374,7 +2375,6 @@ class bhkLimitedHingeConstraint;
 class bhkNiCollisionObject;
 class bhkNPCollisionObject;
 class bhkRigidBody;
-class BSTriShape;
 class NiControllerManager;
 class NiGeometry;
 class NiLight;

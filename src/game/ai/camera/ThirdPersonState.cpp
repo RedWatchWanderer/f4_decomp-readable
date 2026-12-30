@@ -1491,11 +1491,6 @@ void ThirdPersonState::HandleLookInput(const NiPoint2 &input) {
 namespace ns_ThirdPersonState_HandleFreeRotationInput {
 // ThirdPersonState_HandleFreeRotationInput: applies a look/zoom input to a camera state.
 
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 struct Settings
 {
@@ -1588,9 +1583,6 @@ struct ThirdPersonState {
     void* ptr28;
 };
 
-struct NiAVObject {
-    uint8_t unk00[0x1a0];
-};
 
 struct Cls_c {
     float f00;

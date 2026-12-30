@@ -62,6 +62,10 @@
 #include "shared/BSISoundDescriptor.h"
 #include "Actor.h"
 #include "shared/TreeNode.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ActorCause.h"
+#include "types/NonActorMagicCaster.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140fa9b50
 namespace ns_Explosion_lambda_3917b636_operator_call {
@@ -634,7 +638,6 @@ struct MemoryContext {
   ~MemoryContext() { etMemContextS = previous; }
 };
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -643,10 +646,6 @@ class hknpUniqueBodyIdHitCollector {
 public:
   virtual ~hknpUniqueBodyIdHitCollector();
   char hitBuffer[0x408];
-};
-class ActorCause {
-public:
-  void DecRefCount();
 };
 struct ActorCausePtr {
   ActorCause *pPtr;
@@ -661,10 +660,6 @@ struct ActorCausePtr {
     if (pPtr)
       pPtr->DecRefCount();
   }
-};
-class NonActorMagicCaster {
-public:
-  virtual ~NonActorMagicCaster();
 };
 class InstanceData {
 public:
@@ -2242,9 +2237,6 @@ void Explosion::DetachLight()
 
 // @f4 0x140fafed0
 namespace ns_Explosion_GetAffectedLimbArray {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 struct BSPointerHandle {
     uint32_t iBits;
@@ -4346,14 +4338,6 @@ int Find_Explosion(Arr* arr, ExplodedLimb* key, uint32_t start)
 // @f4 0x140fb3ea0
 namespace ns_Find_BSPointerHandle_Explosion_BSUntypedPointerHandle_Explosion {
 class TESFileArray;
-class TESForm {
-public:
-    virtual ~TESForm();
-    TESFileArray* sourceFiles;
-    unsigned formFlags, formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 class Explosion : public TESObjectREFR {};
 template<unsigned IndexBits, unsigned AgeBits>
 struct BSUntypedPointerHandle {
@@ -4368,7 +4352,6 @@ typedef BSPointerHandle<Explosion, BSUntypedPointerHandle<21,5> > ExplosionHandl
 extern ExplosionHandle BSUntypedPointerHandle_21_5_hNull;
 extern ExplosionHandle BSPointerHandleManagerInterface_Explosion_HandleManager_CreateHandle(Explosion* apPtr);
 
-template<class T, class A> struct BSTArray : A, BSTArrayBase {};
 static inline ExplosionHandle GetHandle(Explosion* ptr) {
     if (!(ptr->m_uiRefCount & 0x3ff))
         return BSUntypedPointerHandle_21_5_hNull;

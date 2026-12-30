@@ -8,7 +8,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x1412b4c50
-namespace ns_TitleSequenceMenu_ctor {
 class __declspec(novtable) SWFToCodeFunctionHandler {
 public:
     virtual void RegisterFunctions() = 0;
@@ -61,7 +60,6 @@ TitleSequenceMenu::TitleSequenceMenu()
     BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &movie, "Titles", str_empty, 1, 0.0f);
     field64 = 10;
 }
-}   // namespace ns_TitleSequenceMenu_ctor
 
 // @f4 0x1412b4f00
 char* InterfaceStrings_QTitleSequenceMenu();

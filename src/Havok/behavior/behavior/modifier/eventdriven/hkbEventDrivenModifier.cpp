@@ -11,6 +11,7 @@
 #include "fields/hkbEventDrivenModifier.h"
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
+#include "types/hkbModifierUtils.h"
 
 // @f4 0x141ed36e0
 namespace ns_hkbEventDrivenModifier_ctor {
@@ -246,16 +247,10 @@ void hkbEventDrivenModifier_getActiveEvents(const hkbEventDrivenModifier* apArg1
 }   // namespace ns_hkbEventDrivenModifier_getActiveEvents
 
 // @f4 0x141ed39b0
-namespace ns_hkbEventDrivenModifier_modify {
 // src: PC_PDB_2019 0x141ed39b0
 
 class hkbModifier;
 
-struct hkbModifierUtils
-{
-    static void modify(const hkbContext& context, hkbModifier& modifier, hkbGeneratorOutput& output,
-                       float timeOffset);
-};
 
 class hkbEventDrivenModifier
 {
@@ -273,7 +268,6 @@ void hkbEventDrivenModifier::modify(const hkbContext& context, hkbGeneratorOutpu
     if (m_bEnabled)
         hkbModifierUtils::modify(context, *m_pModifier, output, 0.0f);
 }
-}   // namespace ns_hkbEventDrivenModifier_modify
 
 // @f4 0x141ed39d0
 extern void hkbModifierUtils_modify(uint64_t, uint64_t);

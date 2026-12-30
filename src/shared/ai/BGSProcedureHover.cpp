@@ -27,6 +27,8 @@
 #include "shared/IProcedureTreeExecState.h"
 #include "MemoryManager.h"
 #include "types/TESObjectCELL.h"
+#include "AIProcess.h"
+#include "Actor.h"
 
 // @f4 0x1406e5060
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -404,12 +406,6 @@ bool BGSProcedureHover_GetContinueWhenDone(const BGSProcedureHover*)
 // @f4 0x1406e5450
 namespace ns_BGSProcedureHover_Process {
 // The target object, with the state word far into it.
-class AIProcess;
-struct Actor
-{
-    unsigned char pad300[0x300];
-    AIProcess* pCurrentProcess;              // 0x300
-};
 
 // A helper object exposing a virtual test.
 struct Helper

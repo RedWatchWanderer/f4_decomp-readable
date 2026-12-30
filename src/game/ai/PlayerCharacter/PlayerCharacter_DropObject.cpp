@@ -20,12 +20,12 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/BGSObjectInstance.h"
 #include "types/AMMO_DATA.h"
+#include "shared/HandleManager.h"
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts,
 // virtual slots and template arguments of the stand-in types; template parameter names are ours as
 // listed in the note; untouched ranges are gaps named by their offset)
 
-class HandleManager;
 class BipedAnim;
 class NiAVObject;
 class NiCamera;

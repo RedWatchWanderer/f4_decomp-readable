@@ -30,10 +30,6 @@ struct NiPSysModifier
     void CopyMembers(Arg1* apArg1);
 };
 
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct Arg1
 {
@@ -89,10 +85,6 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 
 void NiStream_ReadLinkID(NiStream* stream);
 void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
-struct BSFixedString
-{
-	const char* pData;
-};
 
 struct NiPSysModifier
 {
@@ -283,10 +275,6 @@ struct NiStream
     }
 };
 
-struct BSFixedString
-{
-    const char* pData;
-};
 
 struct NiPSysModifier
 {
@@ -497,10 +485,6 @@ void NiPSysEmitter::NiPSysModifier_ProcessClone(CloningProcess* cloning)
 
 // @f4 0x141c65180
 namespace ns_NiPSysModifier_ctor {
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct NiPSysModifier
 {
@@ -639,7 +623,6 @@ const NiRTTI* NiPSysModifier::GetRTTI() const
 }   // namespace ns_NiPSysModifier_GetRTTI
 
 // @f4 0x141c65320
-namespace ns_NiPSysModifier_SetName {
 struct NiPSysModifier;
 
 struct NiPSysModifier
@@ -655,7 +638,6 @@ void NiPSysModifier::SetName()
 {
     BSFixedString_operator_assign(&m10);
 }
-}   // namespace ns_NiPSysModifier_SetName
 
 // @f4 0x142af2b90
 struct TypeRegistration;

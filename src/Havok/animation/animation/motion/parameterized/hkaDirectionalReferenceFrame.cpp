@@ -6,6 +6,7 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "types/hkaAnimatedReferenceFrame.h"
 
 // @f4 0x141f9f7b0
 namespace ns_hkaDirectionalReferenceFrame_ctor_hkFinishLoadedObjectFlag {
@@ -39,14 +40,6 @@ namespace ns_hkaDirectionalReferenceFrame_getParameters {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
-class hkaAnimatedReferenceFrame : public hkReferencedObject {
-public:
-  virtual void getReferenceFrame(float, hkQsTransformf &) const;
-  virtual void getDeltaReferenceFrame(float, float, int, hkQsTransformf &,
-                                      float, float) const;
-  virtual float getDuration() const;
-  char m_frameType;
-};
 class hkaDefaultAnimatedReferenceFrame : public hkaAnimatedReferenceFrame {
 public:
   hkVector4f m_up, m_forward;

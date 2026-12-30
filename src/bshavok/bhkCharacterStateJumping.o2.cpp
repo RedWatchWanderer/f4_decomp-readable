@@ -21,6 +21,21 @@
 #include "types/NiCloningProcess.h"
 #include "BSTArray_inst.h"
 #include "BSTEventSink.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiControllerManager.h"
+#include "types/NiGeometry.h"
+#include "types/NiNode.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiParticles.h"
+#include "types/NiRTTI.h"
+#include "types/NiStream.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiTriStrips.h"
+#include "types/NiUpdateData.h"
+#include "NiPointer.h"
 
 // @f4 0x141e155b0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -32,21 +47,7 @@
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
 // member names are gaps named by their offset)
 struct MoveData;
-class NiCollisionObject;
-class NiControllerManager;
-class NiGeometry;
 class NiLight;
-class NiNode;
-class NiObjectGroup;
-class NiParticleSystem;
-class NiParticles;
-class NiRTTI;
-class NiStream;
-class NiSwitchNode;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiTriStrips;
-class NiUpdateData;
 class bhkBlendCollisionObject;
 class bhkCharacterController;
 class bhkCharacterControllerCinfo;
@@ -70,8 +71,6 @@ class hknpBody;
 struct hknpBodyId;
 class hknpShape;
 template <class T> class BSScrapArray;
-template <class T> class NiPointer;
-template <class T> class SettingT;
 
 // src: PDB 1.10.155 (enumeration CHARACTER_FLAGS, the enumerators)
 enum CHARACTER_FLAGS
@@ -111,25 +110,6 @@ enum CHARACTER_FLAGS
     CC_SWIM_AT_WATER_SURFACE = -2147483647 - 1
 };
 
-// src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slots 2 to 39 (overload groups in descending slot order), static members, the size, 0x10)
-// src: PDB 1.10.155 (base, the destructor, the constructors, virtual slots 40 to 43 (overload groups in descending slot order), parameter names, static members, the size, 0x18, gaps named by their offset)
-class NiCollisionObject : public NiObject
-{
-protected:
-    NiCollisionObject();
-public:
-    NiCollisionObject(NiAVObject* pkSceneObject);
-
-    virtual ~NiCollisionObject();
-    virtual void SetSceneGraphObject(NiAVObject* pkSceneObject);
-    virtual void UpdateWorldData(NiUpdateData&) = 0;
-    virtual void Initialize(void*);
-    virtual void Convert(unsigned int, void* pkData);
-
-    static const NiRTTI ms_RTTI;
-
-    unsigned char unknown010[0x8];
-};
 
 // src: PDB 1.10.155 (base, the constructor, virtual slot 44, methods void, parameter names, static members, the size, 0x20, gaps named by their offset)
 class bhkNPCollisionObjectBase : public NiCollisionObject

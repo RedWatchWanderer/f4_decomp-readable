@@ -37,6 +37,9 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/BGSKeyword.h"
 #include "types/hkRefCountedProperties.h"
+#include "types/CollectQualifyingIdlesHelperData.h"
+#include "IKeywordFormBase.h"
+#include "types/BGSBehaviorRootData.h"
 
 // @f4 0x140198cb0
 namespace ns_BGSInteractionUtils_lambda_3917b636_operator_call {
@@ -176,7 +179,6 @@ extern "C" InteractionCombatData* InteractionUtils_InteractionCombatData_ctor(In
 
 // @f4 0x140199dc0
 namespace ns_InteractionUtils_CollectCombatData_IKeywordFormBase {
-class IKeywordFormBase;
 void BSTArrayBase_ctor(BSTArrayBase*) throw();
 void BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t) throw();
 void BSTArrayBase_SetAllocSize(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t, uint32_t) throw();
@@ -255,10 +257,6 @@ struct InteractionCombatDataCollectFunctor {
     bool found;
 };
 
-struct TESRace {
-    uint8_t pad0[0x14];
-    uint32_t iFormID;
-};
 
 bool InteractionUtils_CollectCombatData_IKeywordFormBase(TESRace* ctx, uint32_t aeSex, void* apActor, void* arWeaponA, BSScrapArray<OutEntry>* outArray)
 {
@@ -460,14 +458,6 @@ bool InteractionUtils_GetAllAvailableExitPoints(void* first, void* second, int v
 
 // @f4 0x14019b3e0
 namespace ns_InteractionUtils_CollectQualifyingSubgraphsForRace {
-class IKeywordFormBase;
-struct TESRace
-{
-    unsigned __int64 unk00;
-    unsigned __int64 SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-};
 
 extern unsigned char CollectQualifyingSubgraphsForRaceHelper(unsigned int, unsigned int, unsigned char,
                                   const void*, const void*, const void*);
@@ -1789,7 +1779,6 @@ namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_TESObjectREFR {
 // addr: 0x14019e5d0
 // src: reasoned name
 
-class BSScrapArrayAllocator;
 
 struct ScrapArray {
     void* heap;
@@ -3346,13 +3335,8 @@ CollectQualifyingSubgraphsFunctor* CollectQualifyingSubgraphsFunctor_ctor(Collec
 
 // @f4 0x1401a01a0
 namespace ns_CollectQualifyingSubgraphsHelperData_ctor {
-struct SubgraphIdentifier;
 struct CollectQualifyingSubgraphsHelperData;
 
-struct SubgraphIdentifier
-{
-	unsigned __int64 ulIdentifier;
-};
 
 struct CollectQualifyingSubgraphsHelperData
 {
@@ -3808,10 +3792,6 @@ void BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_dtor(Arra
 
 // @f4 0x1401a0910
 namespace ns_BGSBehaviorRootData_dtor {
-struct BGSBehaviorRootData {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
 
 void BSFixedString_dtor(BGSBehaviorRootData* obj);
 
@@ -3824,19 +3804,7 @@ void BGSBehaviorRootData_dtor(BGSBehaviorRootData* obj)
 
 // @f4 0x1401a0930
 namespace ns_CollectQualifyingIdlesHelperData_dtor {
-// Reference slot released by the shared ref-counted release routine.
-struct BSFixedString
-{
-    void* pData;   // +0x00
-};
 
-// Object holding two released slots at +0x08 and +0x10.
-struct CollectQualifyingIdlesHelperData
-{
-    void*   IdentifierC;    // +0x00
-    BSFixedString GraphForIdentifierC;    // +0x08
-    BSFixedString DynamicAnimationFilenameC;   // +0x10
-};
 void BSFixedString_dtor(void*);
 
 // Releases both held references, the second one in tail position.
@@ -5891,11 +5859,6 @@ void NiQuaternion::ToRotation(NiMatrix3& rot) const
 
 // @f4 0x1401a2b70
 namespace ns_hknpConvexShape_convertVertexIdsToVertices {
-struct hknpConvexShape {
-    uint8_t pad0[0x30];
-    uint16_t m_vertices_m_size;
-    uint16_t m_vertices_m_offset;
-};
 
 extern uint8_t hknpConvexShape_convertVertexIdsToVertices_mask[];
 

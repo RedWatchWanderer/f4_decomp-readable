@@ -204,7 +204,6 @@ void BSIdleInputWatcher::PerformInputProcessing(const InputEvent* apQueueHead) {
 }   // namespace ns_BSIdleInputWatcher_PerformInputProcessing
 
 // @f4 0x1409e6240
-namespace ns_BSIdleInputWatcher_ShouldCheckForIdleness {
 // The process-wide state.  src: reasoned name
 struct Global
 {
@@ -259,7 +258,6 @@ bool BSIdleInputWatcher::ShouldCheckForIdleness()
 fail:
     return false;
 }
-}   // namespace ns_BSIdleInputWatcher_ShouldCheckForIdleness
 
 // @f4 0x1409e62c0
 namespace ns_Find_IdleInputEvent_ArrayEqualFunctor {

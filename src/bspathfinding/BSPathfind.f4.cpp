@@ -30,6 +30,8 @@
 #include "types/BSVirtualPathingNode.h"
 #include "types/BSPathingNode.h"
 #include "types/BSNavmeshTriangle.h"
+#include "types/BSPathingSearchAreaRestrictions.h"
+#include "types/BSPathingRestrictions.h"
 
 // @f4 0x14248c870
 namespace ns_BSPathing_BuildPath {
@@ -813,8 +815,6 @@ public:
     }
 };
 
-class BSPathingCell;
-class BSNavmeshInfo;
 class BSPathingAvoidNodeArray;
 
 class BSPathingLocation
@@ -881,17 +881,7 @@ struct BSPathingGoal
     float fNormalizedSpeedAtGoal;
 };
 
-struct BSPathingSearchAreaRestrictions
-{
-    NiPoint3 Center;
-    float fRadius;
-};
 
-struct BSPathingRestrictions
-{
-    BSPathingAvoidNodeArray* spAvoidNodeArray;
-    BSPathingSearchAreaRestrictions AreaRestrictions;
-};
 
 
 struct BSPathingActorAttributes
@@ -2257,13 +2247,6 @@ void* SortIntersectingEdgesFunctor::SortIntersectingEdgesFunctor_scalar_deleting
 
 // @f4 0x14249b410
 namespace ns_GatherOpenEdges_BSNavmesh {
-struct BSNavmeshTriangle {
-	unsigned short Vertices[3];
-	unsigned short Triangles[3];
-	float fHeight;
-	unsigned int TriangleFlags;
-	unsigned char ucTraversalFlags;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 

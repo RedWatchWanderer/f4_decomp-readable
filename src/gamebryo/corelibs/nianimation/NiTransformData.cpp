@@ -254,9 +254,6 @@ public:
     };
 };
 
-class NiRotKey;
-class NiPosKey;
-class NiFloatKey;
 
 // Comparison routine for one key type; the table holds one row of them per key array kind
 // (float/scalar keys, position keys, rotation keys).

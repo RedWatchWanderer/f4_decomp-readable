@@ -2,6 +2,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "types/NiFixedAllocator.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/BSCriticalSection.h"
+#include "types/NiSmallObjectAllocator.h"
 
 // @f4 0x141b41200
 namespace ns_NiFixedAllocator_Chunk_Init {
@@ -36,12 +40,6 @@ void Chunk::Init(size_t stride, uint8_t count)
 namespace ns_NiFixedAllocator_Push_Back {
 extern "C" void* NiExternalRealloc(void* ptr, uint64_t size);
 
-struct NiFixedAllocator {
-    uint8_t unk00[0x10];
-    void* m_pkChunks;
-    uint64_t m_stNumChunks;
-    uint64_t m_stMaxNumChunks;
-};
 
 extern "C" void NiFixedAllocator_Push_Back(NiFixedAllocator* self, const uint64_t* item)
 {
@@ -63,13 +61,6 @@ extern "C" void NiFixedAllocator_Push_Back(NiFixedAllocator* self, const uint64_
 namespace ns_NiFixedAllocator_Reserve {
 extern "C" void* NiExternalRealloc(void* ptr, uint64_t size);
 
-struct NiFixedAllocator {
-    uint64_t m_stBlockSize;
-    uint64_t unk08;
-    void* m_pkChunks;
-    uint64_t m_stNumChunks;
-    uint64_t m_stMaxNumChunks;
-};
 
 extern "C" void NiFixedAllocator_Reserve(NiFixedAllocator* self, uint64_t count)
 {
@@ -286,13 +277,6 @@ NiFixedAllocator::~NiFixedAllocator()
 
 // @f4 0x141b41690
 namespace ns_NiFixedAllocator_Allocate {
-class _RTL_CRITICAL_SECTION_DEBUG;
-struct BSCriticalSection {
-    _RTL_CRITICAL_SECTION_DEBUG* CriticalSection_DebugInfo;
-    long LockCount, RecursionCount;
-    void *OwningThread, *CriticalSection_LockSemaphore;
-    size_t CriticalSection_SpinCount;
-};
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(BSCriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(BSCriticalSection*);
 
@@ -397,10 +381,6 @@ extern "C" void NiFixedAllocator_Deallocate(NiFixedAllocator* self, void* arg)
 namespace ns_NiSmallObjectAllocator_ctor {
 extern "C" void* imp_InitializeCriticalSection;
 
-struct NiSmallObjectAllocator {
-    uint8_t unk00[0x10];
-    uint8_t unk10[0x68 * 0x100];
-};
 
 extern "C" NiSmallObjectAllocator* NiSmallObjectAllocator_ctor(NiSmallObjectAllocator* self)
 {

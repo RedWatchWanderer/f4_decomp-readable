@@ -14,6 +14,7 @@
 #include "types/BGSAnimationSequencer.h"
 #include "types/BGSDialogueBranch.h"
 #include "types/ActorCause.h"
+#include "types/BGSScene.h"
 
 class BSDynamicTriShape;
 class BSFadeNode;
@@ -93,7 +94,6 @@ struct LOADED_REF_DATA {
 
 class TESTopicInfo;
 class TESPackage;
-class BGSScene;
 class DialogueResponse;
 
 // The reference extends the form table at slot 74. Slots 105 and 106

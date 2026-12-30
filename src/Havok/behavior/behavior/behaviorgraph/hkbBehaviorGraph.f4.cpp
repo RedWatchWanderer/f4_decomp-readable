@@ -14,6 +14,7 @@
 #include "shared/hkbVariableValue.h"
 #include "types/hkbNodeInfo.h"
 #include "types/hkbStateListener.h"
+#include "types/hkbBehaviorGraphData.h"
 
 // @f4 0x14173a0c0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -3491,8 +3492,6 @@ public:
     hkbGeneratorPartitionInfo m_partitionInfo;  // +50
     hkbGeneratorSyncInfo* m_syncInfo;                           // +78
     uint64_t pad80;
-};
-class hkbBehaviorGraphData : public hkReferencedObject {
 };
 class hkbSymbolIdMap : public hkReferencedObject {
 };

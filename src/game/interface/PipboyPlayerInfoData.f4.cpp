@@ -21,10 +21,12 @@
 #include "types/PerkPointIncreaseEvent.h"
 #include "shared/PipboyDataGroup.h"
 #include "types/BGSInventoryItem.h"
+#include "types/PipboyThrottleManager.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
 
 // @f4 0x140c3af30
 namespace ns_PipboyPlayerInfoData_Populate {
-class PipboyThrottleManager;
 class TBO_InstanceData;
 
 // callees that are members of kit classes without a declaration there, or free functions (PC_PDB_2019 names)
@@ -1717,9 +1719,7 @@ struct BGSInventoryList
 };
 
 class TESFileArray;
-class TESObjectCELL;
 class TESBoundObject;
-class LOADED_REF_DATA;
 struct TESObjectREFR
 {
 	void* unk00;

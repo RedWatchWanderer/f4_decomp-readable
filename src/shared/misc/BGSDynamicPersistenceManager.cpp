@@ -26,6 +26,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/UnloadedRefData.h"
+#include "TESForm.h"
 
 // @f4 0x14018b5e0
 namespace ns_BGSDynamicPersistenceManager_lambda_3917b636_operator_call {
@@ -109,7 +110,6 @@ namespace ns_QueuedPromoteReferencesTask_Run {
 extern uint8_t BSResource_IEntryDB_bPrimaryLoadingThreadActive;
 extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 
-class TESForm;
 struct QueuedPromoteReferencesTask {
     uint8_t unk00[0x40];
     uint8_t unk40[0x18];
@@ -2224,7 +2224,6 @@ struct ObjectPointer
 };
 
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

@@ -1308,7 +1308,6 @@ int BSPortalGraph::GetAlwaysRenderArrayCount() const
 namespace ns_BSPortalGraph_GetAlwaysRenderObjectByName {
 // src: PC_PDB_2019 0x141cbcd60
 
-class BSOcclusionShape;
 
 
 template <class T>
@@ -1369,7 +1368,6 @@ NiAVObject* BSPortalGraph::GetAlwaysRenderObjectByName(BSFixedString const& aNam
 
 // @f4 0x141cbcdc0
 namespace ns_BSPortalGraph_AttachQAlwaysRenderChild {
-class NiAVObject;
 // src: PC_PDB_2019 0x141cbcdc0
 extern "C" void BSPortalGraph_AttachSafeQAlwaysRenderChild(void* self, void* child);
 extern "C" volatile long kAlwaysQueueCrit;

@@ -19,6 +19,7 @@
 #include "types/BGSMessageIcon.h"
 #include "types/ScrapHeap.h"
 #include "types/TBO_InstanceData.h"
+#include "types/TESValueForm.h"
 
 // @f4 0x14030c560
 namespace ns_TESAmmo_lambda_3763db3e_ctor {
@@ -1084,10 +1085,6 @@ void TESAmmo::SaveGame(BGSSaveFormBuffer* buffer)
 namespace ns_TESAmmo_LoadGame {
 struct Arg;
 
-// src: reasoned name
-struct TESValueForm {
-    char unknown000[1];
-};
 
 // An object with a member at +0xe0.  src: reasoned name
 struct TESAmmo {

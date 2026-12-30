@@ -565,7 +565,6 @@ class CombatBehaviorTreeRootNode;
 struct CombatBehaviorThread;
 struct Object2;
 
-class CombatBehaviorTreeNode;
 struct CombatBehaviorThread
 {
     void* Stack_pBuffer; // +0x0
@@ -746,11 +745,6 @@ struct TreeRegistry;
 TreeRegistry* BSTSingletonImplicit_CombatBehaviorTreeManager_QInstance();
 void* CombatBehaviorTreeManager_FindTree(TreeRegistry* registry, const void* name);
 
-struct CombatBehaviorTreeNode
-{
-    char unk00[0x20];
-    uint32_t uiChildCount;   // 20
-};
 
 // src: RTTI (CombatBehaviorTreeLinkNode)
 class CombatBehaviorTreeLinkNode

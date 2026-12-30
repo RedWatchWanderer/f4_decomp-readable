@@ -15,6 +15,7 @@
 #include "shared/NiRefObj.h"
 #include "BSTSingletonImplicit.h"
 #include "MagicTarget.h"
+#include "types/ValueModifierEffect.h"
 
 // @f4 0x140c8a780
 namespace ns_ValueModifierEffect_lambda_3917b636_operator_call {
@@ -813,12 +814,6 @@ namespace ns_ValueModifierEffect_ModifyOnUpdate {
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
 extern "C" float ActiveEffect_GetMagnitude(void* self);
 
-class MagicTarget;
-struct ValueModifierEffect {
-    void* vtable;
-    uint8_t unk08[0x50];
-    MagicTarget* pTarget;
-};
 
 extern "C" void ValueModifierEffect_ModifyOnUpdate(ValueModifierEffect* self, float scale)
 {

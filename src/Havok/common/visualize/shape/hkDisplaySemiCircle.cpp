@@ -10,6 +10,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "types/hkGeometry.h"
 
 // @f4 0x141aa9fa0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -20,7 +21,6 @@ extern const hkVector4f g_vectorfConstants_29_m128_f32_0;
 extern const hkVector4f g_vectorfConstants_30_m128_f32_0;
 extern const hkVector4f g_vectorfConstants_31_m128_f32_0;
 
-class hkGeometry;
 class hkDisplayGeometry : public hkReferencedObject
 {
 public:

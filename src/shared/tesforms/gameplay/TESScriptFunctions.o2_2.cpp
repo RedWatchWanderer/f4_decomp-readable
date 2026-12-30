@@ -31,6 +31,8 @@
 #include "types/ExtraDataList.h"
 #include "types/ScrapHeap.h"
 #include "types/TESActorBaseData.h"
+#include "types/ContainerObject.h"
+#include "types/TESContainer.h"
 
 // @f4 0x140513be0
 namespace ns_TESScriptFunctions_lambda_79ff84d7_operator_call {
@@ -688,7 +690,6 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_ba42bccc_lambda_1f787f86(BGSEquipSl
 // @f4 0x140514510
 namespace ns_TESContainer_ForEachContainerObject_lambda_79ff84d7 {
 struct BoundObject;
-struct ExtraDataList;
 
 struct Stack
 {
@@ -799,17 +800,7 @@ struct Target {
 };
 
 class TESBoundObject;
-struct ContainerObject {
-    uint32_t i_count;
-    uint32_t field_04;
-    TESBoundObject* pObj;
-};
 
-struct TESContainer {
-    uint64_t field_00;
-    ContainerObject** pContainerObjectsA;
-    uint32_t uiNumContainerObjects;
-};
 
 struct Holder {
     Target* target;

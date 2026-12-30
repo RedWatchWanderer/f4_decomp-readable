@@ -29,6 +29,8 @@
 #include "shared/CFilter.h"
 #include "types/BGSAction.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "types/EquippedItem.h"
+#include "types/HighProcessData.h"
 
 // @f4 0x140e86810
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -58,7 +60,6 @@ class TESObjectCELL;
 class NiCamera;
 class BShkbAnimationGraph;
 class BSAnimationGraphManager;
-class EquippedItem;
 class HitData;
 class bhkWorld;
 class hknpBSWorld;
@@ -935,7 +936,6 @@ struct MiddleHighProcessData
 };
 
 struct MiddleLowProcessData;
-struct HighProcessData;
 
 // src: PDB 1.10.155 (members pMiddleLow, pMiddleHigh and pHigh, DoKnockExplosion, ComputeLastTimeProcessed
 // and the member template ForEachEquippedItem with their parameters; the size, 0xE8)

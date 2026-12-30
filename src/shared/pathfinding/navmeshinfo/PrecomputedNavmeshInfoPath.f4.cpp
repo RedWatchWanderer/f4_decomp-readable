@@ -15,6 +15,7 @@
 #include "types/BSNavmesh.h"
 #include "types/BSCompressedNavmeshBounds.h"
 #include "types/BSNavmeshInfo.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x140754fc0
 namespace ns_PrecomputedNavmeshInfoPathMap_PrecomputePathsFromRoadMarkers {
@@ -32,9 +33,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 BSTObjectArenaScrapAlloc
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-};
 
 // Objects kept in pages of PageSize.  src: PC_PDB_2019 BSTObjectArena, f4decomp_symbols.json (destructor)
 template <class T, class Allocator, uint32_t PageSize>

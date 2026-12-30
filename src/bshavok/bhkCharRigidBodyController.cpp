@@ -2385,7 +2385,6 @@ void bhkCharRigidBodyController::GetLinearVelocityImpl(hkVector4f& out)
 namespace ns_bhkCharRigidBodyController_SetLinearVelocityImpl {
 extern float bhkWorld_fInitialStepTimeSC;
 
-struct bhkCharacterRigidBody;
 
 void bhkCharacterRigidBody_SetLinearVelocity(bhkCharacterRigidBody* subObject, void* source, float value);
 
@@ -2459,10 +2458,6 @@ public:
     virtual void* unknown200();
 };
 
-struct bhkCharacterRigidBody
-{
-    uint8_t unknown000;
-};
 
 struct bhkCharRigidBodyController : ObjectBase
 {

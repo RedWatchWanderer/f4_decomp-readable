@@ -11,6 +11,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/TESTopicInfo.h"
 #include "types/TESTopic.h"
+#include "TESForm.h"
 
 // @f4 0x1405b6050
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -102,7 +103,6 @@ struct RemoveItemData {
 };
 
 
-class TESForm;
 struct BGSObjectInstance {
     TESForm* pObject;
     TBO_InstanceData* spInstanceData;

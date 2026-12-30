@@ -6,25 +6,13 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include <windows.h>
+#include "types/BSTimer.h"
 
 // @f4 0x141b13a80
-namespace ns_BSTimer_Enable {
 extern uint64_t BSTimer_uiFrequency;
 
 uint64_t BSTimer_GetHighPrecisionTime();
 
-struct BSTimer
-{
-    uint64_t iHighPrecisionInitTime;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t uiLastTime;
-    uint64_t uiFirstTime;
-    uint64_t uiDisabledLastTime;
-    uint64_t uiDisabledFirstTime;
-    uint32_t uiDisableCounter;
-    void Enable();
-};
 
 void BSTimer::Enable()
 {
@@ -40,26 +28,11 @@ void BSTimer::Enable()
         }
     }
 }
-}   // namespace ns_BSTimer_Enable
 
 // @f4 0x141b13ad0
-namespace ns_BSTimer_Disable {
 extern uint64_t BSTimer_uiFrequency;
 uint64_t BSTimer_GetHighPrecisionTime();
 
-// One-shot timer snapshot: the first call samples the clock and records the
-// elapsed-millisecond deltas; later calls only advance the call counter.
-struct BSTimer {
-    uint64_t iHighPrecisionInitTime;     // +0x00  clock reading taken at creation
-    uint64_t reserved0;     // +0x08  reserved
-    uint64_t reserved1;     // +0x10  reserved
-    uint64_t uiLastTime;     // +0x18  earlier sample compared against currentA
-    uint64_t uiFirstTime;     // +0x20  earlier sample compared against currentB
-    uint64_t uiDisabledLastTime;      // +0x28  newest elapsed-millisecond sample A
-    uint64_t uiDisabledFirstTime;      // +0x30  newest elapsed-millisecond sample B
-    uint32_t uiDisableCounter;     // +0x38  number of calls made so far
-    void Disable();
-};
 
 void BSTimer::Disable()
 {
@@ -73,7 +46,6 @@ void BSTimer::Disable()
         uiDisabledFirstTime = (uint64_t)ms - uiFirstTime;
     }
 }
-}   // namespace ns_BSTimer_Disable
 
 // @f4 0x142aecdb0
 extern unsigned char appTimer[];

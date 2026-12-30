@@ -23,6 +23,7 @@
 #include "types/IMovementParameters.h"
 #include "types/BSPathingStart.h"
 #include "types/BSPathingGoal.h"
+#include "types/BSPathingSearchAreaRestrictions.h"
 
 // @f4 0x14078f150
 namespace ns_PathingRequestClosestGoal_PathBuilder_BuildPath {
@@ -71,7 +72,6 @@ public:
 
 
 class BSPathingAvoidNodeArray;
-class IMovementParameters;
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 BSTArray layout
 template <class T>
@@ -116,11 +116,6 @@ struct BSPathingGoal {
     float fNormalizedSpeedAtGoal;
 };
 
-// The area a search stays in.  src: PC_PDB_2019 BSPathingSearchAreaRestrictions
-struct BSPathingSearchAreaRestrictions {
-    NiPoint3 Center;
-    float fRadius;
-};
 
 
 

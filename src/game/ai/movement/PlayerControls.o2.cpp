@@ -13,6 +13,10 @@
 #include "types/MenuOpenCloseEvent.h"
 #include "types/UserEventEnabledEvent.h"
 #include "types/IMovementPlayerControls.h"
+#include "types/MenuModeChangeEvent.h"
+#include "types/TESFurnitureEvent.h"
+#include "types/QuickContainerStateEvent.h"
+#include "types/BSInputEnableManager.h"
 
 // @f4 0x140f42370
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -20,9 +24,6 @@ namespace ns_PlayerControls_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class PlayerControls;
-class MenuModeChangeEvent;
-struct TESFurnitureEvent;
-class QuickContainerStateEvent;
 class BSInputEventReceiver {
 public:
   virtual void PerformInputProcessing(const InputEvent *) = 0;
@@ -66,10 +67,6 @@ public:
 };
 extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern void TESObjectREFR_Events_RegisterForFurniture(BSTEventSink<TESFurnitureEvent> *);
-class BSInputEnableManager {
-public:
-  void RegisterForUserEventEnabled(BSTEventSink<UserEventEnabledEvent> *);
-};
 extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 class BSTGlobalEvent {
 public:

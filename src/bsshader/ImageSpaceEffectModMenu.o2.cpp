@@ -9,6 +9,7 @@
 #include "shared/Texture.h"
 #include "shared/Shader.h"
 #include "types/ImageSpaceEffectModMenu.h"
+#include "types/MemoryManager.h"
 
 // @f4 0x142890090
 namespace ns_ImageSpaceEffectModMenu_ctor {
@@ -149,7 +150,6 @@ void ImageSpaceEffectModMenu_dtor(ImageSpaceEffectModMenu* apArg1)
 
 // @f4 0x1428901d0
 namespace ns_ImageSpaceEffectModMenu_Setup {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int* state);

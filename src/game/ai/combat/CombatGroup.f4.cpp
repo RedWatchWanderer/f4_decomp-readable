@@ -74,6 +74,8 @@
 #include "types/BSPathingLOSGridMap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/CombatBlackboard.h"
+#include "types/TESObjectCELL.h"
+#include "types/CombatGroupDetectionListener.h"
 
 // @f4 0x141024020
 namespace ns_CombatActor_SaveGame {
@@ -2303,13 +2305,6 @@ private:
     long refCountAndHandle;
 };
 
-class TESForm {
-protected:
-    virtual ~TESForm();
-
-private:
-    uint8_t formData[0x18];
-};
 
 class ActorValueInfo;
 
@@ -2544,7 +2539,6 @@ Actor* CombatGroup::IsInCombatWithGuard() const
 // @f4 0x14102d020
 namespace ns_CombatGroup_BuildSearchTeleportDoorArray {
 class CombatCluster;
-class CombatGroupDetectionListener;
 struct BSTSmartPointerIntrusiveRefCount;
 
 
@@ -3087,7 +3081,6 @@ void CombatGroup::UpdateClusters() {
 // @f4 0x14102fc80
 namespace ns_CombatGroup_FinishLoadGame {
 class TESPackage;
-class TESObjectCELL;
 class CombatController;
 class CombatController;
 class Actor;
@@ -3120,17 +3113,6 @@ public:
 
 // Only the members this function needs. No virtual function of TESForm is called here.
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileArray* pSourceFiles;               // +08 name guessed
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 
 
 class BSActiveGraphIfInactiveEvent;
@@ -3439,7 +3421,6 @@ public:
     }
 };
 
-class CombatGroupDetectionListener;
 
 class CombatGroup
 {

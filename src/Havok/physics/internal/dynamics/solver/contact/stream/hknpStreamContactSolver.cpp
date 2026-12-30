@@ -1455,7 +1455,6 @@ void hknpStreamContactSolver::bindInjectors(hknpCsContactJacInjector** injectors
 }   // namespace ns_hknpStreamContactSolver_bindInjectors
 
 // @f4 0x1416b87a0
-namespace ns_hknpStreamContactSolver_flushInjectors {
 // src: PC_PDB_2019 (hknpStreamContactSolver), 16 bytes
 class hknpStreamContactSolver {
 public:
@@ -1466,7 +1465,6 @@ public:
 void hknpStreamContactSolver::flushInjectors(void** injectors, int numInjectors)
 {
 }
-}   // namespace ns_hknpStreamContactSolver_flushInjectors
 
 // @f4 0x1416b87b0
 namespace ns_hknpStreamContactSolver_initInjector {

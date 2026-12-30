@@ -56,7 +56,6 @@ hknpSafeEaseConstraintsAction* hknpSafeEaseConstraintsAction_ctor(hknpSafeEaseCo
 }   // namespace ns_hknpSafeEaseConstraintsAction_ctor
 
 // @f4 0x141dcdf50
-namespace ns_hknpSafeEaseConstraintsAction_dtor {
 struct World
 {
     char pad[0x558];
@@ -83,7 +82,6 @@ hknpSafeEaseConstraintsAction::~hknpSafeEaseConstraintsAction() throw()
 {
     hkSignal_unsubscribeAll(world->constraintList, this);
 }
-}   // namespace ns_hknpSafeEaseConstraintsAction_dtor
 
 // @f4 0x141dcdf90
 namespace ns_hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal {

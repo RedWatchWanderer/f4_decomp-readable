@@ -63,6 +63,13 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/BGSProcessParams.h"
 #include "AIProcess.h"
+#include "types/BSNavmeshRaycast.h"
+#include "types/BSNavmesh.h"
+#include "types/CustomActorPackageData.h"
+#include "types/NiNode.h"
+#include "types/MovementParameters.h"
+#include "types/BSActorPathingMessageQueue.h"
+#include "types/BSPathingSolution.h"
 
 // @f4 0x140014a00
 namespace ns_BGSProcedureRange_lambda_3763db3e_ctor {
@@ -356,10 +363,6 @@ struct BGSProcedureRange {
     virtual void InitExecState(void* arg) = 0;
 };
 
-struct BGSProcessParams {
-    char pad[0x2c];
-    int eProcessLevel;
-};
 
 struct BGSProcessContext {
     BGSProcessParams* rParams;
@@ -1258,7 +1261,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-class CustomActorPackageData;
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -1326,10 +1328,6 @@ public:
 };
 
 // src: PC_PDB_2019 (BGSProcedureRangeExecState)
-class NiNode;
-class MovementParameters;
-class BSActorPathingMessageQueue;
-class BSPathingSolution;
 class TESObjectREFR;
 class BGSProcedureRangeExecState : public IProcedureTreeExecState, public MovementMessageUpdateRequestImmediateSink
 {
@@ -1759,7 +1757,6 @@ struct BGSProcedureRangeExecState {
     uint32_t unk_b8;
 };
 
-class BSPathingSolution;
 struct MovementMessageUpdateRequestImmediate {
     uint8_t unk00[0x18];
     BSPathingSolution* spPath;
@@ -3984,10 +3981,6 @@ bool RemoveEntry(void* self, void** link, void* key, void* context)
 namespace ns_BSTBTreePolicy_RemoveEntry_Setting_SettingCollectionMap_BSTObjectArenaHeapAlloc_uint {
 struct NameTree;
 
-struct BSFixedString
-{
-    const void* pData;
-};
 
 struct NameRecord
 {
@@ -5346,7 +5339,6 @@ hknpCollisionQuery* hknpCollisionQuery_ctor(hknpCollisionQuery* self)
 }   // namespace ns_hknpCollisionQuery_ctor
 
 // @f4 0x14001f990
-namespace ns_hknpCollisionQueryCollector_ctor {
 extern char hknpCollisionQueryCollector_vftable;
 extern __m128 g_vectorfConstants_34_m128_f32_0;
 
@@ -5367,7 +5359,6 @@ hknpCollisionQueryCollector::hknpCollisionQueryCollector()
     vtable = &hknpCollisionQueryCollector_vftable;
     field_10 = g_vectorfConstants_34_m128_f32_0;
 }
-}   // namespace ns_hknpCollisionQueryCollector_ctor
 
 // @f4 0x14001f9b0
 namespace ns_hknpCollisionResult_ctor {
@@ -8432,10 +8423,8 @@ void** FUN_00000000(const uint8_t* self, void** result)
 
 // @f4 0x140022ed0
 namespace ns_BSNavmeshRaycast_FindExitEdge {
-class BSNavmeshRaycast;
 extern "C" int BSNavmesh_FindExitEdge(void* a, uint16_t b, void* c, void* d, void* e);
 
-class BSNavmesh;
 struct BSFastNavmeshEdgeLocation {
     BSNavmesh* pNavMesh;
     uint16_t usTriangle;
@@ -9729,7 +9718,6 @@ extern void* SettingT_INISettingCollection_pCollection;
 void MemoryManager_UpdateInitState(void*, void*);
 void* MemoryManager_Allocate(void*, uint32_t, uint32_t, uint32_t);
 
-class Setting;
 class INISettingCollection {
 public:
     virtual void anchor() {}
@@ -11540,7 +11528,6 @@ bool BSTScatterTableBase_RemoveImpl_RangeFollowerInfo(ScatterTable* self, const 
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_RangeFollowerInfo
 
 // @f4 0x140025db0
-namespace ns_BGSSaveGameBuffer_SaveData_int {
     struct BGSSaveGameBuffer { char pad[8]; char* data; uint32_t cap; uint32_t pos;
     void SaveData(void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg);
 };
@@ -11561,7 +11548,6 @@ void BGSSaveGameBuffer::SaveData(void* apData, uint32_t type, uint32_t aiUnusued
         BGSSaveGameBuffer_SaveDataEndian(this, apData, type, 4, aiUnusuedMetaDataArg);
     }
 }
-}   // namespace ns_BGSSaveGameBuffer_SaveData_int
 
 // @f4 0x140025e20
 extern "C" void BSFixedString_operator_assign(void* a, void* b);

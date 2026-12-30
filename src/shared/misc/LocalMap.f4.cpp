@@ -25,6 +25,7 @@
 #include "types/BSCullingProcess.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BSScaleformRenderer.h"
+#include "types/NiNode.h"
 
 // @f4 0x1401dc830
 namespace ns_LocalMapCamera_ctor {
@@ -240,7 +241,6 @@ public:
     NiFrustumPlanes() : m_uiActivePlanes(0x3f), m_uiBasePlaneStates(0x3f) {}
 };
 class NiVisibleArray;
-class NiCamera;
 class NiCullingProcess {
 public:
     virtual ~NiCullingProcess();
@@ -405,9 +405,6 @@ class BSShaderAccumulator : public NiRefObject
 {
 };
 
-class NiNode : public NiRefObject
-{
-};
 
 
 class TESCameraState

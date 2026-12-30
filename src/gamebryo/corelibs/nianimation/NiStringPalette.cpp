@@ -6,18 +6,12 @@
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "types/NiRTTI.h"
+#include "types/NiStream.h"
 
 // @f4 0x141c463f0
-namespace ns_NiStringPalette_LoadBinary {
-struct NiStream;
 struct NiBinaryStream;
 struct NiStringPalette;
 
-struct NiStream
-{
-    uint8_t unknown000[0x398];
-    NiBinaryStream* m_pkIstr;
-};
 
 struct NiBinaryStream
 {
@@ -67,7 +61,6 @@ void NiStringPalette::LoadBinary(NiStream& stream)
     value = entry->DoRead(this->unknown01c, 4);
     entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
 }
-}   // namespace ns_NiStringPalette_LoadBinary
 
 // @f4 0x141c464a0
 void NiObject_LinkObject();

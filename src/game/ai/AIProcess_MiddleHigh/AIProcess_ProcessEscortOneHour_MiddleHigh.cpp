@@ -17,6 +17,7 @@
 #include "shared/HandleManager.h"
 #include "shared/SmartPtr.h"
 #include "types/DoorTeleportData.h"
+#include "types/PackageLocation.h"
 
 class TESWorldSpace;
 class TESObjectCELL;
@@ -126,7 +127,6 @@ bool ResolveHandle(const unsigned int*, SmartPtr&);
 struct Owner;
 
 class TESBoundObject : public TESForm {};
-class PackageLocation;
 struct Owner;
 Owner* ReleaseOwner(Owner*, unsigned int);
 bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apActor);

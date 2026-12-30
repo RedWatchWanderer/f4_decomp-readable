@@ -9,6 +9,8 @@
 #include "shared/hkStringMapOperations.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/AnimationSpeedInformation.h"
+#include "types/BShkbAnimationGraphSwapData.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x14161ede0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -44,7 +46,6 @@ class hkaMirroredSkeleton;
 class hkLocalFrame : public hkReferencedObject
 {
 };
-class BShkbAnimationGraphSwapData;
 struct SubgraphIdentifier
 {
     unsigned __int64 uiHolderID;
@@ -378,9 +379,6 @@ class BSTSmallArray : public BSTArray<ElementType, BSTSmallArrayHeapAllocator<si
 };
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-};
 
 template <class ArenaElementType, class ArenaStoragePolicy, unsigned int ArenaCapacity>
 class BSTObjectArena : public ArenaStoragePolicy

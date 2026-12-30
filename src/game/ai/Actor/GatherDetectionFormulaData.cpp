@@ -12,6 +12,8 @@
 #include <float.h>
 #include "types/CombatGroup.h"
 #include "types/BGSObjectVisibilityManager.h"
+#include "types/PACKAGE_DATA.h"
+#include "types/PlayerCoverData.h"
 
 enum RACE_SIZE : int;
 enum ACTOR_LOS_LOCATION : int;
@@ -147,11 +149,6 @@ class TESRace
     unsigned char raceFields[0x180];
     RACE_DATA Data;
 };
-struct PACKAGE_DATA
-{
-    unsigned iPackFlags;
-    char cPackType;
-};
 class TESPackage
 {
   public:
@@ -212,16 +209,6 @@ class MovementControllerNPC
     virtual void RegisterInterface();
     virtual void slot2();
     virtual MovementSpeed* GetInterface(const void*);
-};
-struct PlayerCoverData
-{
-    NiPoint3 CoverLocation;
-    NiPoint3 PeekLocation;
-    float fPeekTimer;
-    float fUpdateTimer;
-    float fBlockedTimer;
-    int ePeekState;
-    bool bGunBlocked;
 };
 class PlayerCharacter : public Actor
 {

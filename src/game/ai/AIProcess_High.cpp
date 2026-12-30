@@ -42,6 +42,9 @@
 #include "shared/Part.h"
 #include "fields/AIProcess.h"
 #include "fields/Actor.h"
+#include "types/MiddleHighProcessData.h"
+#include "types/HighProcessData.h"
+#include "types/CachedValues.h"
 
 // @f4 0x140e34a20
 namespace ns_AIProcess_High_lambda_3917b636_operator_call {
@@ -243,17 +246,8 @@ struct MiddleLowProcessData {
     uint32_t value;
 };
 
-struct MiddleHighProcessData {
-    uint8_t unk00[0x4c0];
-};
 
-struct HighProcessData {
-    uint8_t unk00[0x5a0];
-};
 
-struct CachedValues {
-    uint8_t unk00[0x60];
-};
 
 // Lazily created sub-objects.
 struct AIProcess {

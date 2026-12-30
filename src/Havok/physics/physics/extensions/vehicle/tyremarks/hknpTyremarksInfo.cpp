@@ -11,6 +11,7 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "types/hknpSolverIdDiscriminant.h"
+#include "types/hknpTyremarksWheel.h"
 
 // @f4 0x141f94670
 namespace ns_hknpTyremarkPoint_ctor_hknpTyremarksInfo {
@@ -212,7 +213,6 @@ const hknpTyremarkPoint& hknpTyremarksWheel::getTyremarkPoint(int point) const
 }   // namespace ns_hknpTyremarksWheel_getTyremarkPoint
 
 // @f4 0x141f94cb0
-namespace ns_hknpTyremarksInfo_getWheelTyremarksStrips {
 class hknpVehicleInstance;
 
 struct hknpTyremarkPoint
@@ -221,13 +221,6 @@ struct hknpTyremarkPoint
     hkVector4f m_pointRight;
 };
 
-class hknpTyremarksWheel
-{
-public:
-    const hknpTyremarkPoint& getTyremarkPoint(int i) const;
-    char pad00[0x14];
-    int m_numPoints;
-};
 
 
 class hknpTyremarksInfo : public hkReferencedObject
@@ -251,7 +244,6 @@ void hknpTyremarksInfo::getWheelTyremarksStrips(const hknpVehicleInstance* vehic
         strips_out[2 * i + 1] = point.m_pointRight;
     }
 }
-}   // namespace ns_hknpTyremarksInfo_getWheelTyremarksStrips
 
 // @f4 0x141f94e10
 namespace ns_hknpTyremarksWheel_operator_new {

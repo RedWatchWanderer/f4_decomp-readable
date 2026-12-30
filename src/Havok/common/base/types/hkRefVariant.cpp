@@ -90,7 +90,6 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 
 // @f4 0x1418e1fd0
 namespace ns_hkRefVariant_getClass {
-class hkClass;
 // src: PC_PDB_2019 0x1418e1fd0
 
 class hkClassTypeRegistry

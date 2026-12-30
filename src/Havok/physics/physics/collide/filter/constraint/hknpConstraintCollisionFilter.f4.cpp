@@ -20,6 +20,9 @@
 #include "types/_LIST_ENTRY.h"
 #include "types/_RTL_CRITICAL_SECTION.h"
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkBlockStreamCommandWriter.h"
+#include "types/hkCommand.h"
+#include "types/hkCriticalSection.h"
 
 // @f4 0x14176ab00
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -54,9 +57,6 @@ namespace hkBlockStreamBase {
 namespace hkBlockStreamBase {
 	class Writer;
 }
-class hkBlockStreamCommandWriter;
-class hkCommand;
-class hkCriticalSection;
 class hkIntSpaceUtil;
 class hkLocalFrame;
 class hkPrimaryCommandDispatcher;
@@ -267,11 +267,6 @@ public:
 	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_mutableShapeInfos;
 	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_freeMutableShapeInfos;
 	hkBool m_isAnyShapeMutated;
-};
-class hkCriticalSection
-{
-public:
-	_RTL_CRITICAL_SECTION m_section;
 };
 class hknpThreadSafetyCheck
 {

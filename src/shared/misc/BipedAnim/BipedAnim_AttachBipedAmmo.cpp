@@ -18,6 +18,7 @@
 #include "types/BGSDialogueBranch.h"
 #include "types/ActorCause.h"
 #include "types/BGSEquipSlot.h"
+#include "types/BGSLocation.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 typedef NiPointer<TESObjectREFR> RefPointer;
@@ -49,7 +50,6 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 }
 
 class NiAVObject;
-class BGSLocation;
 class TESTopicInfo;
 class TESPackage;
 class DialogueResponse;

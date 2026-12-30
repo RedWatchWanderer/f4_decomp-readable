@@ -27,6 +27,8 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/TBO_InstanceData.h"
 #include "types/BGSDefaultObject.h"
+#include "types/UIMessageQueue.h"
+#include "types/UIMessage.h"
 
 // @f4 0x140bb6d50
 namespace ns_ScopeMenu_lambda_3917b636_operator_call {
@@ -220,7 +222,6 @@ class FadeCallback;
 class TESImageSpaceModifier;
 class TESObjectWEAP;
 class UI;
-class UIMessageQueue;
 
 extern class BSFixedString const &InterfaceStrings_QScopeMenu();
 extern void IMenu_SetMenuCanBeVisible(IMenu *self, bool abMenuCanBeVisible) throw();
@@ -251,10 +252,6 @@ extern void SendUIMessage_ShowFaderMenu(bool abFadeOut, bool abBlackFade,
                           class IFadeDoneCallback *apCallback,
                           bool abBlockPlayerInput,
                           unsigned int aeDataFlags) throw();
-class UIMessageQueue {
-public:
-  void AddMessage(const BSFixedString &, int) throw();
-};
 extern void ImageSpaceModifierInstance_Stop(class ImageSpaceModifierInstance *apInstance) throw();
 enum UI_MESSAGE_RESULTS { kHandled, kIgnore, kPassOn };
 enum UI_MESSAGE_TYPE { kUpdate, kShow, kHide = 3 };
@@ -1000,8 +997,6 @@ ReferenceHolder* Scaleform_Ptr_ScopeMenu_operator_assign(ReferenceHolder* object
 }   // namespace ns_Scaleform_Ptr_ScopeMenu_operator_assign
 
 // @f4 0x140bb7fe4
-namespace ns_ScopeMenu_vector_deleting_dtor {
-class UIMessage;
 
 
 // src: RTTI ScopeMenu
@@ -1018,7 +1013,6 @@ public:
 ScopeMenu::ScopeMenu(const UIMessage&)
 {
 }
-}   // namespace ns_ScopeMenu_vector_deleting_dtor
 
 // @f4 0x140bb7ff0
 namespace ns_ScopeMenuUtil_FadeCallback_scalar_deleting_dtor {

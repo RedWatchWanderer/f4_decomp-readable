@@ -10,6 +10,7 @@
 #include "shared/IMovementHandlerAgent.h"
 #include "IMovementState.h"
 #include "types/MovementHandlerUpdateDataSmallDelta.h"
+#include "types/MovementAgent.h"
 
 // @f4 0x142552c30
 namespace ns_MovementHandlerAgentStandard_UpdateCurrentState {
@@ -90,13 +91,6 @@ namespace MovementUtils
     bool EstimateTransitionDistance(float afStartSpeed, float afEndSpeed, float afAcceleration, float afDeceleration, float& arDistance, float& arTime);
 }
 
-class MovementAgent
-{
-public:
-    virtual ~MovementAgent();
-    uint8_t pad08[0x8];
-    IMovementState* pMovementState;
-};
 
 class IMovementTweenerAgent
 {

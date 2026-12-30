@@ -27,6 +27,7 @@
 #include "shared/StaticDispatchReceiver_State.h"
 #include "shared/StaticDispatchReceiver_Target.h"
 #include "shared/ScaleformHeap.h"
+#include "shared/ASStringNode.h"
 
 // @f4 0x1423b8cf0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_5 {
@@ -3459,12 +3460,6 @@ void Scaleform_GFx_AS3_ClassTraits_fl_media_ID3Info_dtor(ID3Info* self) {
 
 // @f4 0x1423bb000
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_ID3Info_dtor {
-struct ASStringNode {
-    void* pData;
-    void* pManager;
-    void* pLower;
-    int32_t RefCount;
-};
 
 struct ID3Info {
     void* field00;

@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
+#include "types/BSiStateTaggingListenerSingleton.h"
 
 // @f4 0x1416fd500
 namespace ns_BSiStateTaggingListenerSingleton_ctor {
@@ -63,7 +64,6 @@ void BSiStateTaggingListenerSingleton_dtor(BSiStateTaggingListenerSingleton* apT
 
 // @f4 0x1416fd580
 namespace ns_BSiStateTaggingListenerSingleton_OnStateListenerEnterImpl {
-class BSiStateTaggingListenerSingleton;
 struct BShkbAnimationGraph
 {
     uint8_t unknown000[0x30];
@@ -103,7 +103,6 @@ void BSiStateTaggingListenerSingleton_OnStateListenerEnterImpl(BSiStateTaggingLi
 
 // @f4 0x1416fd5c0
 namespace ns_BSiStateTaggingListenerSingleton_OnStateListenerExitImpl {
-class BSiStateTaggingListenerSingleton;
 struct BShkbAnimationGraph
 {
     uint8_t unknown000[0x30];

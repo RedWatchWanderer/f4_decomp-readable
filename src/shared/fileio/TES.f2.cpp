@@ -36,6 +36,10 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
+#include "types/LoadedAreaBound.h"
+#include "types/bhkWorldM.h"
+#include "types/NiNode.h"
+#include "types/NiFogProperty.h"
 
 // @f4 0x1400f5d60
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -96,12 +100,6 @@ public:
     BGSLocation* GetLocationForWorldCoord(const NiPoint3& arCoord) const;
 };
 
-// src: PC_PDB_2019 (LoadedAreaBound: NiRefObject at 0, bRecomputeBounds at 0x40)
-class LoadedAreaBound {
-public:
-    char pad00[0x40];
-    bool bRecomputeBounds;   // 0x40
-};
 
 namespace BSPrecomputedVisibility {
     // src: PC_PDB_2019 (bIsPaused at 0x104)
@@ -146,7 +144,6 @@ public:
 };
 
 // src: reasoned layout (the singleton's first member is tested before the grass pass)
-class bhkWorldM;
 class ExteriorCellSingleton {
 public:
     bhkWorldM* pFirst;
@@ -220,9 +217,7 @@ bool RemoveFirstEqualFast(BSTArray<T, Allocator>& arArray, const Key& arItem)
 }
 
 // src: PC_PDB_2019 (TES, 0x138 bytes)
-class NiNode;
 class NiDirectionalLight;
-class NiFogProperty;
 class TES {
 public:
     void HandleQueuedLoadedAreaShift();
@@ -896,7 +891,6 @@ class TESWorldSpace;
 class GridDistantArray;
 class NiNode;
 class NiDirectionalLight;
-class NiFogProperty;
 class TESRegion;
 class Sky;
 struct PositionPlayerEvent;
@@ -1123,7 +1117,6 @@ class TESWorldSpace;
 class GridDistantArray;
 class NiNode;
 class NiDirectionalLight;
-class NiFogProperty;
 class TESRegion;
 class Sky;
 struct PositionPlayerEvent;
@@ -1350,7 +1343,6 @@ class TESWorldSpace;
 class GridDistantArray;
 class NiNode;
 class NiDirectionalLight;
-class NiFogProperty;
 class TESRegion;
 class Sky;
 struct PositionPlayerEvent;
@@ -1577,7 +1569,6 @@ class TESWorldSpace;
 class GridDistantArray;
 class NiNode;
 class NiDirectionalLight;
-class NiFogProperty;
 class TESRegion;
 class Sky;
 struct PositionPlayerEvent;
@@ -1804,7 +1795,6 @@ class TESWorldSpace;
 class GridDistantArray;
 class NiNode;
 class NiDirectionalLight;
-class NiFogProperty;
 class TESRegion;
 class Sky;
 struct PositionPlayerEvent;
@@ -2031,7 +2021,6 @@ class TESWorldSpace;
 class GridDistantArray;
 class NiNode;
 class NiDirectionalLight;
-class NiFogProperty;
 class TESRegion;
 class Sky;
 struct PositionPlayerEvent;

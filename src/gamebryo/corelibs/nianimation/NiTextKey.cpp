@@ -49,7 +49,6 @@ void NiTextKey_dtor(NiTextKey* apArg1)
 }   // namespace ns_NiTextKey_dtor
 
 // @f4 0x141c56b10
-namespace ns_NiTextKey_SetText {
 struct NiTextKey;
 
 struct NiTextKey
@@ -65,7 +64,6 @@ void NiTextKey::SetText()
 {
     BSFixedString_operator_assign(&m8);
 }
-}   // namespace ns_NiTextKey_SetText
 
 // @f4 0x141c56b20
 namespace ns_NiTextKey_Copy {

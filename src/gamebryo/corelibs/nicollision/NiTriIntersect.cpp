@@ -176,20 +176,6 @@ bool NiTriIntersect_FindIntervals(Tracker* tracker, uint32_t id, Vec3* a, Vec3* 
 
 // @f4 0x141bf4bf0
 namespace ns_NiTriIntersect_TestN {
-struct NiPoint3 {
-    float x, y, z;
-
-    NiPoint3 Cross(const NiPoint3& other) const {
-        NiPoint3 product = {y * other.z - z * other.y,
-                          z * other.x - x * other.z,
-                          x * other.y - y * other.x};
-        return product;
-    }
-
-    float Dot(const NiPoint3& other) const {
-        return x * other.x + y * other.y + z * other.z;
-    }
-};
 
 struct NiTriIntersect {
     unsigned char boxState[64];
@@ -251,20 +237,6 @@ bool NiTriIntersect::TestN()
 
 // @f4 0x141bf4e00
 namespace ns_NiTriIntersect_TestM {
-struct NiPoint3 {
-    float x, y, z;
-
-    NiPoint3 Cross(const NiPoint3& other) const {
-        NiPoint3 product = {y * other.z - z * other.y,
-                          z * other.x - x * other.z,
-                          x * other.y - y * other.x};
-        return product;
-    }
-
-    float Dot(const NiPoint3& other) const {
-        return x * other.x + y * other.y + z * other.z;
-    }
-};
 
 // NiTriIntersect, as TestM reads it: the relative motion, the first triangle's edges, the pair of edges whose
 // cross product is the test axis, that axis, and the projections onto it.
@@ -399,20 +371,6 @@ bool SweepTest::NiTriIntersect_TestE2xF1()
 
 // @f4 0x141bf5970
 namespace ns_NiTriIntersect_TestMxF0 {
-struct NiPoint3 {
-    float x, y, z;
-
-    NiPoint3 Cross(const NiPoint3& other) const {
-        NiPoint3 product = {y * other.z - z * other.y,
-                          z * other.x - x * other.z,
-                          x * other.y - y * other.x};
-        return product;
-    }
-
-    float Dot(const NiPoint3& other) const {
-        return x * other.x + y * other.y + z * other.z;
-    }
-};
 
 struct NiTriIntersect {
     unsigned char initialState[0x40];
@@ -482,20 +440,6 @@ bool NiTriIntersect::TestMxF0()
 
 // @f4 0x141bf5bc0
 namespace ns_NiTriIntersect_TestMxF1 {
-struct NiPoint3 {
-    float x, y, z;
-
-    NiPoint3 Cross(const NiPoint3& other) const {
-        NiPoint3 product = {y * other.z - z * other.y,
-                          z * other.x - x * other.z,
-                          x * other.y - y * other.x};
-        return product;
-    }
-
-    float Dot(const NiPoint3& other) const {
-        return x * other.x + y * other.y + z * other.z;
-    }
-};
 
 struct NiTriIntersect {
     unsigned char initialState[0x40];
@@ -564,20 +508,6 @@ bool NiTriIntersect::TestMxF1()
 
 // @f4 0x141bf5eb0
 namespace ns_NiTriIntersect_TestNxE0 {
-struct NiPoint3 {
-    float x, y, z;
-
-    NiPoint3 Cross(const NiPoint3& other) const {
-        NiPoint3 product = {y * other.z - z * other.y,
-                          z * other.x - x * other.z,
-                          x * other.y - y * other.x};
-        return product;
-    }
-
-    float Dot(const NiPoint3& other) const {
-        return x * other.x + y * other.y + z * other.z;
-    }
-};
 
 struct NiTriIntersect {
     unsigned char boxState[0x40];
@@ -640,20 +570,6 @@ bool NiTriIntersect::TestNxE0()
 
 // @f4 0x141bf6100
 namespace ns_NiTriIntersect_TestNxE1 {
-struct NiPoint3 {
-    float x, y, z;
-
-    NiPoint3 Cross(const NiPoint3& other) const {
-        NiPoint3 product = {y * other.z - z * other.y,
-                          z * other.x - x * other.z,
-                          x * other.y - y * other.x};
-        return product;
-    }
-
-    float Dot(const NiPoint3& other) const {
-        return x * other.x + y * other.y + z * other.z;
-    }
-};
 
 struct NiTriIntersect {
     unsigned char boxState[0x40];

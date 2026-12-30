@@ -10,6 +10,8 @@
 #include "shared/FormFactoryBase.h"
 #include "MemoryManager.h"
 #include "types/BGSFootstep.h"
+#include "types/FORM.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1404aa850
 namespace ns_BGSFootstepSet_Load {
@@ -42,15 +44,6 @@ enum ENUM_FORM_ID {
     Unknown_FootstepSetFormType = 0x73
 };
 
-// A record header of a plugin file.  src: PC_PDB_2019 (FORM, 24 bytes)
-struct FORM {
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t iFormID;
-    uint32_t iVersionControl;
-    uint32_t formVersion;
-};
 
 // The thread-safe file map of a plugin file: a BSTHashMap<unsigned int, TESFile*>.  src: PC_PDB_2019 (48 bytes)
 struct Unknown_FileMap {
@@ -66,7 +59,6 @@ struct Unknown_FileMap {
 
 // The plugin file being read.  src: PC_PDB_2019 TESFile, f4decomp_symbols.json (TESFile methods)
 class BSFile;
-class TESObjectCELL;
 class TESFile {
 public:
     ENUM_FORM_ID GetTESForm();

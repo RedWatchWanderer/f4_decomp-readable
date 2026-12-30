@@ -6,11 +6,12 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "shared/hkbEvent.h"
 #include "types/hkbEventPayload.h"
+#include "types/hkbNodeInfo.h"
+#include "types/hkbStateListener.h"
 
 // @f4 0x1418b1300
 class hkbEventPropertyArray;
 class hkbGeneratorSyncInfo;
-struct hkbNodeInfo;
 
 // src: Reasoned layouts from the binding cache, node metadata, and generator partition state.
 class hkbBindable : public hkReferencedObject
@@ -84,10 +85,6 @@ public:
     hkArray<StateInfo*, hkContainerHeapAllocator> m_states;
 };
 
-// src: RTTI and the state listener constructor.
-class hkbStateListener : public hkReferencedObject
-{
-};
 
 class BSiStateTaggingStateListener : public hkbStateListener
 {

@@ -12,6 +12,8 @@
 #include "BaseFormComponent.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "types/TESFaction.h"
+#include "types/GROUP_REACTION.h"
 
 // @f4 0x140165180
 struct ByteStream {
@@ -126,14 +128,7 @@ void TESReactionForm_ClearDataComponent(TESReactionForm* self) { TESReactionForm
 // @f4 0x1401652e0
 namespace ns_TESReactionForm_CopyComponent {
 
-class TESFaction;
 
-struct GROUP_REACTION
-{
-    TESFaction* pForm;
-    int32_t iReaction;
-    uint32_t iFightReaction;
-};
 
 extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -322,12 +317,6 @@ void TESReactionForm::InitComponent(TESForm* apOwner)
 
 // @f4 0x140165710
 namespace ns_TESReactionForm_GetLowestReaction {
-class TESForm;
-struct GROUP_REACTION
-{
-    TESForm*   pForm;
-    int32_t iReaction;
-};
 
 // A node of the engine's singly linked list; the head node is stored in the owner.
 struct RankedItemNode
@@ -372,11 +361,6 @@ int32_t TESReactionForm::TESReactionForm_GetLowestReaction(void** bestObject, bo
 
 // @f4 0x1401657b0
 namespace ns_TESReactionForm_GetHighestReaction {
-class TESForm;
-struct GROUP_REACTION {
-    TESForm* pForm;
-    int32_t iReaction;
-};
 
 struct PriorityNode {
     GROUP_REACTION* entry;
@@ -418,12 +402,6 @@ int32_t TESReactionForm::TESReactionForm_GetHighestReaction(void** best, Priorit
 
 // @f4 0x1401659e0
 namespace ns_TESReactionForm_GetReaction {
-class TESForm;
-struct GROUP_REACTION
-{
-    TESForm* pForm;
-    uint32_t iReaction;
-};
 
 struct Link
 {
@@ -575,13 +553,6 @@ void TESReactionForm::ModReaction(TESForm* apForm, int aiReaction)
 
 // @f4 0x140165ba0
 namespace ns_TESReactionForm_GetFactionCombatRelation {
-class TESForm;
-struct GROUP_REACTION
-{
-    TESForm* pForm;
-    uint8_t unknown008[4];
-    uint32_t iFightReaction;
-};
 
 struct Node
 {
@@ -804,7 +775,6 @@ void TESReactionForm::TESReactionForm_LoadGame(TESFile* file)
 
 // @f4 0x140165fd0
 namespace ns_TESReactionForm_RemoveReactionItem {
-struct GROUP_REACTION;
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

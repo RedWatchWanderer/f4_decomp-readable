@@ -3,14 +3,10 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "shared/BGSEquipIndex.h"
+#include "ActorValueOwner.h"
 
 // @f4 0x140e24290
 class ActorValueInfo;
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo &arActorValue) const;
-};
 class NiRefObject {
 public:
     virtual ~NiRefObject();

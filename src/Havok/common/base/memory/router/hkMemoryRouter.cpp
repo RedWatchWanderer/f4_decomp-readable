@@ -149,11 +149,6 @@ void hkMemoryRouter::resetPeakMemoryStatistics()
 
 // @f4 0x1414ae960
 namespace ns_hkMemoryRouter_alignedAlloc {
-struct hkMemoryAllocator
-{
-    virtual void unk00();
-    virtual void* blockAlloc(uint32_t size);
-};
 
 struct BlockHeader
 {

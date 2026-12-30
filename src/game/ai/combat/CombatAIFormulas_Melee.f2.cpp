@@ -9,6 +9,7 @@
 #include "types/CombatController.h"
 #include "types/CombatStyleMeleeData.h"
 #include "types/CombatAIFormulas.h"
+#include "AITimeStamp.h"
 
 // @f4 0x14123dfc0
 namespace ns_CombatAIFormulas_CalcMeleeAttackChance {
@@ -294,11 +295,6 @@ extern float fCombatParryChanceMin_uValue_str; // 0.0
 extern float fCombatParryChanceMax_uValue_str; // 1.0
 extern float fCombatBlockWhenIncapacitatedTimeLimit_uValue_str; // 1.0 (seconds)
 
-// A time stamp (copied as a whole).
-struct AITimeStamp
-{
-    float fTimeStamp;
-};
 
 struct CombatState
 {

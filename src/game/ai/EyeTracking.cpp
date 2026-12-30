@@ -972,20 +972,6 @@ void BSSwap_NiPointer_BSFaceGenAnimationData(Holder* self, SmartPointer* other) 
 
 // @f4 0x1409c0cc0
 namespace ns_BSSwap_NiPointer_BSGeometry {
-// src: reasoned (refcounted smart-pointer swap at 0x1409c0c30)
-class BSGeometry {
-public:
-    virtual void Unknown0();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0) DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 class SmartPointer {
 public:
@@ -1031,20 +1017,6 @@ void BSSwap_NiPointer_BSGeometry(Holder* self, SmartPointer* other) {
 
 // @f4 0x1409c0d50
 namespace ns_BSSwap_NiPointer_NiAVObject {
-// src: reasoned (refcounted smart-pointer swap at 0x1409c0c30)
-class NiAVObject {
-public:
-    virtual void Unknown0();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0) DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 class SmartPointer {
 public:
@@ -1090,20 +1062,6 @@ void BSSwap_NiPointer_NiAVObject(Holder* self, SmartPointer* other) {
 
 // @f4 0x1409c0de0
 namespace ns_BSSwap_NiPointer_NiNode {
-// src: reasoned (refcounted smart-pointer swap at 0x1409c0c30)
-class NiNode {
-public:
-    virtual void Unknown0();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0) DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 class SmartPointer {
 public:

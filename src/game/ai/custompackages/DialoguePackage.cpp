@@ -377,7 +377,6 @@ bool DialoguePackage_IsPackageOwner(DialoguePackage* owner, Actor* candidate)
 }   // namespace ns_DialoguePackage_IsPackageOwner
 
 // @f4 0x140f52ef0
-namespace ns_DialoguePackage_SetSceneGenerated {
 struct DialoguePackage;
 struct Object2;
 struct Object3;
@@ -769,7 +768,6 @@ void DialoguePackage::SetSceneGenerated(bool abFlag)
         value21 = result7;
     }
 }
-}   // namespace ns_DialoguePackage_SetSceneGenerated
 
 // @f4 0x140f52fe0
 namespace ns_DialoguePackage_GetActorStartedConversation {

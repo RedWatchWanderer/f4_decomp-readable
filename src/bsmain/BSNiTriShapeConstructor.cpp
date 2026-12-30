@@ -78,12 +78,6 @@ BSNiTriShapeConstructor *BSNiTriShapeConstructor_ctor(BSNiTriShapeConstructor *s
 
 // @f4 0x141d03010
 namespace ns_BSNiTriShapeConstructor_AddTriangles_uint {
-struct NiPoint3
-{
-    uint32_t x;
-    uint32_t y;
-    uint32_t z;
-};
 
 struct Source
 {
@@ -94,13 +88,6 @@ struct Source
     uint32_t unk20;
 };
 
-struct NiColorA
-{
-    uint32_t r;
-    uint32_t g;
-    uint32_t b;
-    uint32_t a;
-};
 
 struct BSNiTriShapeConstructor
 {
@@ -232,14 +219,10 @@ void BSNiTriShapeConstructor::AddTriangles(BSScrapArray<NiPoint3> const& arVerte
 }   // namespace ns_BSNiTriShapeConstructor_AddTriangles_BSScrapArray
 
 // @f4 0x141d03310
-namespace ns_BSNiTriShapeConstructor_Flush {
 struct Obj1;
 struct Obj2;
 struct Obj3;
 
-class NiNode;
-class NiPoint3;
-class NiColorA;
 struct BSNiTriShapeConstructor
 {
     NiNode* spParentNode;
@@ -404,4 +387,3 @@ void BSNiTriShapeConstructor::Flush()
         ScrapHeap_Deallocate(scrap, positions);
     }
 }
-}   // namespace ns_BSNiTriShapeConstructor_Flush

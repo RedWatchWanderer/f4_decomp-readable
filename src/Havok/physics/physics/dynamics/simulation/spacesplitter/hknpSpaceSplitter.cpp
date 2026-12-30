@@ -360,7 +360,6 @@ hknpDynamicSpaceSplitter::hknpDynamicSpaceSplitter(int numCells)
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1417779c0
-namespace ns_hknpDynamicSpaceSplitter_getCellIdxImpl {
 // src: PC_PDB_2019 0x1417779c0 (hknpSpaceSplitter.cpp)
 class hknpSpaceSplitter : public hkReferencedObject
 {
@@ -428,7 +427,6 @@ void hknpDynamicSpaceSplitter::getCellIdxImpl(const hkVector4f& pos, int* cellOu
 	}
 	minIndex.store<1>(cellOut);
 }
-}   // namespace ns_hknpDynamicSpaceSplitter_getCellIdxImpl
 
 // @f4 0x141777b90
 namespace ns_hknpDynamicSpaceSplitter_islandActivatedImpl {

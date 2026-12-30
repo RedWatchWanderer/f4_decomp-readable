@@ -1044,12 +1044,6 @@ altBlock:
 
 // @f4 0x141aef6f0
 namespace ns_BSGameSound_SetEmitterPosition {
-// src: reasoned; three floats copied as one value
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 class BSGameSound {
 public:

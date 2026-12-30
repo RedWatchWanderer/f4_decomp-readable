@@ -3,6 +3,10 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "types/hkbPhysicsInterface.h"
+#include "types/hkbRagdollController.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkbRagdollInterface.h"
+#include "types/hkbWorldFromModelModeData.h"
 
 // @f4 0x1416ffbf0
 #pragma push_macro("g_vectorfConstants")
@@ -12,7 +16,6 @@
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
-class hkbRagdollController;
 
 template <typename T> class hkFixedArray {
 public:
@@ -63,19 +66,6 @@ public:
                                                       hkQsTransformf* __restrict poseModelOut);
 };
 
-class hkbGeneratorPartitionInfo {
-public:
-    hkbGeneratorPartitionInfo();
-
-    void initWithAllPartitions(const hkaSkeleton& skeleton);
-    void setNumLodBones(const hkaSkeleton& skeleton, hkInt16 numLodBones);
-
-private:
-    hkUint32 m_boneMask[8];        // 00
-    hkUint32 m_partitionMask[1];   // 20
-    hkInt16 m_numBones;            // 24
-    hkInt16 m_numMaxPartitions;    // 26
-};
 
 class hkbGeneratorOutput {
 public:
@@ -124,19 +114,6 @@ public:
     static void __cdecl fillWeights(int numWeightsBones, hkFloat32* weightsInOut);
 };
 
-class hkbRagdollInterface : public hkReferencedObject {
-public:
-    virtual bool isInWorld() const;
-    virtual void clone();
-    virtual void scaleBy();
-    virtual void getRigidBodyOfBone();
-    virtual void getConstraintOfBone();
-    virtual void updateConstraints();
-    virtual const hkaSkeleton* getSkeleton() const;
-    virtual void setSkeleton();
-    virtual void getPoseWorldSpace();
-    virtual void setPoseWorldSpace(const hkQsTransformf* poseWS);
-};
 
 class hkbRagdollUtils {
 public:
@@ -174,12 +151,6 @@ public:
 
 extern void hkbContext_markPhysicsForWrite(const hkbContext* self);
 
-struct hkbWorldFromModelModeData {
-    hkInt16 m_poseMatchingBone0;
-    hkInt16 m_poseMatchingBone1;
-    hkInt16 m_poseMatchingBone2;
-    hkInt8 m_mode;
-};
 
 class hkbRagdollDriver : public hkReferencedObject {
 public:

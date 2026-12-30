@@ -757,19 +757,10 @@ void hknpSimulationThreadContext::endCommandsManual(hkBlockStreamBase::LinkedRan
 
 // @f4 0x1418fbc80
 namespace ns_hknpNarrowPhaseWriters_init {
-struct hknpSimulationThreadContext;
 struct hknpNarrowPhaseWriters;
 struct ThreadData;
 struct ThreadOutput;
 
-class hkThreadLocalBlockStreamAllocator;
-struct hknpSimulationThreadContext
-{
-    uint8_t pad0[0x270];
-    hkThreadLocalBlockStreamAllocator* m_tempAllocator; // +0x270
-    hkThreadLocalBlockStreamAllocator* m_heapAllocator; // +0x278
-    hkThreadLocalBlockStreamAllocator* m_jacobianAllocator; // +0x280
-};
 
 struct hknpNarrowPhaseWriters
 {

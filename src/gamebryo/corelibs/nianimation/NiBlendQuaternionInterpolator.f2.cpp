@@ -59,7 +59,6 @@ bool IsEqual(NiBlendQuaternionInterpolator* object, NiBlendQuaternionInterpolato
 
 // @f4 0x141c32fe0
 namespace ns_NiBlendQuaternionInterpolator_StoreSingleValue {
-class NiObjectNET;
 
 extern NiQuaternion NiInterpolator_INVALID_QUATERNION; // NiQuaternion::IDENTITY
 extern float        NiBlendInterpolator_INVALID_TIME; // INVALID_TIME (-FLT_MAX)

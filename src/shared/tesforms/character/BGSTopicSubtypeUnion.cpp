@@ -111,12 +111,6 @@ TESTopicInfo* BGSTopicSubtypeUnion_GetTopicInfo(
 
 // @f4 0x1405a0f30
 namespace ns_BGSTopicSubtypeUnion_QTopicSpecific {
-class TESTopic;
-struct BGSTopicSubtypeUnion
-{
-    uint32_t eMode;
-    uint32_t eGeneralTopicSubtype;
-};
 
 extern "C" void* TESForm_GetFormByNumericID(uint32_t val);
 
@@ -310,11 +304,6 @@ void FormReference::BGSTopicSubtypeUnion_Load(LoadBuffer* buffer)
 
 // @f4 0x1405a10a0
 namespace ns_BGSTopicSubtypeUnion_Copy {
-struct BGSTopicSubtypeUnion
-{
-    uint32_t eMode;
-    uint32_t eGeneralTopicSubtype;
-};
 
 struct OutputData
 {
@@ -354,14 +343,8 @@ void BGSTopicSubtypeUnion_Copy(OutputData* output, const BGSTopicSubtypeUnion* i
 }   // namespace ns_BGSTopicSubtypeUnion_Copy
 
 // @f4 0x1405a1100
-namespace ns_BGSTopicSubtypeUnion_Compare {
 struct Referenced;
 
-struct BGSTopicSubtypeUnion {
-    uint32_t eMode;
-    uint32_t eGeneralTopicSubtype;
-    bool Compare(const BGSTopicSubtypeUnion* b) const;
-};
 
 Referenced* TESForm_GetFormByNumericID(uint32_t id);
 
@@ -380,7 +363,6 @@ bool BGSTopicSubtypeUnion::Compare(const BGSTopicSubtypeUnion* b) const
     }
     return result;
 }
-}   // namespace ns_BGSTopicSubtypeUnion_Compare
 
 // @f4 0x1405a1170
 uint64_t BGSSaveGameBuffer_SaveDataEndian(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);

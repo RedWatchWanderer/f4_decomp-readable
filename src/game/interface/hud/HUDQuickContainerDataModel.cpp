@@ -48,6 +48,8 @@
 #include "types/BSFixedStringCS.h"
 #include "types/ExtraDataList.h"
 #include "types/QuickContainerStateData.h"
+#include "types/BGSInventoryItem.h"
+#include "types/InventoryItemDisplayData.h"
 
 // @f4 0x140a8f830
 namespace ns_HUDQuickContainerDataModel_lambda_3917b636_operator_call {
@@ -108,10 +110,6 @@ struct BSPointerHandle
     BSPointerHandle() : handle(BSUntypedPointerHandle_21_5_hNull) {}
 };
 
-struct InventoryItemDisplayData
-{
-    uint64_t data[3];
-};
 
 struct BSTSmallArrayInventoryItemDisplayData5
 {
@@ -6525,7 +6523,6 @@ struct BSHandleRefObject
 
 // Layout of TESObjectREFR for the fields this walk touches. // src: PDB 1.10.155
 class TESBoundObject;
-class ExtraDataList;
 struct TESObjectREFR
 {
     char pad0[0x10];
@@ -6538,10 +6535,6 @@ struct TESObjectREFR
     ExtraDataList* extraListPtr; // +0x100
 };
 
-struct BGSInventoryItem
-{
-    char itemData[0x10];
-};
 
 extern "C" {
 DroppedItemList* ExtraDataList_GetDroppedItemList(void* extraDataList);
@@ -12638,9 +12631,6 @@ bool& BSTCachedCalculation_lambda_54702566_operator_call(CachedCalc* self) {
 namespace ns_BSTCachedCalculation_lambda_5a6b4f60_operator_call {
 // BSTCachedCalculation_lambda_5a6b4f60_operator_call: BSTCachedCalculation<lambda>::operator() (PDB 1.10.155)
 
-struct TESObjectREFR {
-    bool IsActivationBlocked() const;
-};
 struct ActivationSource {};
 struct RefrResult {
     TESObjectREFR* refr;

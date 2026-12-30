@@ -33,6 +33,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/TESConditionItem.h"
 #include "types/BGSColorForm.h"
+#include "types/FORM.h"
 
 // @f4 0x1402a44c0
 namespace ns_BGSCharacterTint_lambda_3917b636_operator_call {
@@ -4804,16 +4805,6 @@ struct ScrapStreamer
     uint16_t version;
 };
 
-struct FORM
-{
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t iFormID;
-    uint32_t iVersionControl;
-    uint16_t sFormVersion;
-    uint16_t sVCVersion;
-};
 
 struct ColorValue
 {

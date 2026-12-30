@@ -17,6 +17,7 @@
 #include "types/IMenu.h"
 #include "types/ExtraDataList.h"
 #include "types/BGSKeyword.h"
+#include "types/GameMenuBase.h"
 
 // @f4 0x140b1f7c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -163,12 +164,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (base; the size, 0xE0)
-class GameMenuBase : public IMenu
-{
-public:
-    uint8_t unknown070[0x70];
-};
 
 // src: PDB 1.10.155 (base, member; the size, 0x340)
 class WorkbenchMenuBase : public GameMenuBase

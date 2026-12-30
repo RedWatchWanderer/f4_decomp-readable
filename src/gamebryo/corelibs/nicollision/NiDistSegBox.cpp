@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "types/NiBox.h"
+#include "types/NiSegment.h"
 
 // @f4 0x141bfcb10
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -15,11 +16,6 @@ namespace ns_NiSqrDistance_Compute_NiSegment_NiBox {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiSegment {
-public:
-  NiPoint3 m_kOrigin;
-  NiPoint3 m_kDirection;
-};
 
 class NiBox {
 public:

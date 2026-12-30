@@ -20,6 +20,9 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiStream.h"
 #include "types/NiFrustumPlanes.h"
+#include "types/BSCompoundFrustum.h"
+#include "shared/NiFrustum.h"
+#include "types/BSOcclusionBox.h"
 
 // @f4 0x141cf06f0
 namespace ns_BSCompoundFrustum_ctor {
@@ -258,7 +261,6 @@ extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" void BSCompoundFrustum_dtor(void* block);
 extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 extern "C" void (__stdcall* imp_Sleep)(uint32_t milliseconds);
-struct BSCompoundFrustum { unsigned char bytes[0xd0]; };
 extern "C" void BSCompoundFrustum_Free(BSCompoundFrustum* block)
 {
     uint32_t spins = 0;
@@ -305,10 +307,6 @@ struct NiPoint3 {
         z = other.z;
         return *this;
     }
-};
-struct NiPlane {
-    NiPoint3 m_kNormal;
-    float m_fConstant;
 };
 struct NiFrustumPlanes {
     NiPlane planes[6];
@@ -369,7 +367,6 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-class NiCamera;
 struct BSCompoundFrustum
 {
     void* kPlanes_pBuffer;
@@ -411,7 +408,6 @@ void BSCompoundFrustum::Reset()
 
 // @f4 0x141cf0eb0
 namespace ns_BSCompoundFrustum_Process_NiAVObject {
-class BSCompoundFrustum;
 bool BSCompoundFrustum_Process_NiBound(void* a, void* part);
 
 struct NiAVObject {
@@ -733,10 +729,6 @@ struct NiTransform
 	char data[0x30];
 };
 
-struct NiFrustum
-{
-	char data[0x8];
-};
 
 struct NiCamera
 {
@@ -749,10 +741,6 @@ struct NiCamera
 	NiFrustum m_kViewFrustum;
 };
 
-struct NiFrustumPlanes
-{
-	char data[0x70];
-};
 
 struct BSCompoundFrustum
 {
@@ -1073,9 +1061,6 @@ void BSCompoundFrustum::AddOcclusionShapeIfBaseVisible(BSOcclusionShape* shape, 
 namespace ns_BSCompoundFrustum_AddOcclusionBox {
 // src: PC_PDB_2019 0x141cf1d60
 
-struct NiFrustumPlanes {
-    uint8_t unk00[0x70];
-};
 
 struct FrustumOp {
     int op;
@@ -1090,9 +1075,7 @@ struct FrustumOpArray {
     int unk14;       // +0x14 (+0x2c)
 };
 
-struct BSOcclusionBox;
 
-class NiCamera;
 struct BSCompoundFrustum {
     NiFrustumPlanes* planes;   // +0x00
     uint64_t unk08;         // +0x08
@@ -2069,15 +2052,8 @@ BSMultiBoundShape* BSOcclusionBox::QMBShape() { return pMBShape; }
 }   // namespace ns_BSOcclusionBox_QMBShape
 
 // @f4 0x141cf3320
-namespace ns_BSCompoundFrustum_QOpCount {
-struct BSCompoundFrustum {
-    char m_pad[0xc4];
-    int iFreeOp;
-    int QOpCount();
-};
 
 int BSCompoundFrustum::QOpCount() { return iFreeOp; }
-}   // namespace ns_BSCompoundFrustum_QOpCount
 
 // @f4 0x141cf3330
 namespace ns_BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize {

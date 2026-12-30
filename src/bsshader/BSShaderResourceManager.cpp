@@ -27,6 +27,8 @@
 #include "types/IRendererResourceManager.h"
 #include "types/BSShaderProperty.h"
 #include "types/NiCloningProcess.h"
+#include "types/NiDefaultAVObjectPalette.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x1428e0740
 namespace ns_BSShaderResourceManager_CreateTriShape_NiStream {
@@ -162,7 +164,6 @@ void* BSShaderResourceManager_DecRefDynamicTriShape(void) {
 
 // @f4 0x1428e0b70
 namespace ns_BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape {
-class NiDefaultAVObjectPalette;
 struct NiNode;
 struct BSTriShape;
 
@@ -996,7 +997,6 @@ public:
 
 class NiTimeController;
 class NiNode;
-class NiCollisionObject;
 class NiShadeProperty;
 class NiSkinInstance;
 

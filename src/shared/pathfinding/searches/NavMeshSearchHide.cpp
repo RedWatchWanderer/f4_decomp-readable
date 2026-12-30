@@ -4,6 +4,7 @@
 #include <cstdint>
 #include "shared/DispatchObject.h"
 #include "shared/RefCounted.h"
+#include "shared/BSPathingLockData.h"
 
 // @f4 0x14078a020
 namespace ns_NavMeshSearchHide_ctor {
@@ -76,7 +77,6 @@ extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTArray_dtor_BSNavmesh_256(void* self);
 extern "C" void INavmeshSearchFilterSet_dtor(void* self);
 
-class BSPathingLockData;
 class BSPathingAvoidNodeArray;
 struct BSNavmeshSearchFilters {
     uint8_t unk00[0x10];

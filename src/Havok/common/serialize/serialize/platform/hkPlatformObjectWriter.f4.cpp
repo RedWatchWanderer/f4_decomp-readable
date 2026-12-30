@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include "types/hkObjectWriter.h"
 #include "types/hkClass.h"
+#include "types/hkStructureLayout.h"
 
 // @f4 0x141934e50
 namespace ns_hkPlatformObjectWriter_Cache_dtor {
@@ -207,7 +208,6 @@ hkPlatformObjectWriter::hkPlatformObjectWriter(hkStructureLayout const& layout, 
 namespace ns_hkPlatformObjectWriter_writeObject {
 namespace hkString { int strCmp(const char*,const char*); }
 extern hkClass hkClassClass;
-class hkStructureLayout;
 class hkRelocationInfo {
     struct Local { int from, to; };
     struct Global { int from; const void* to; const hkClass* type; };

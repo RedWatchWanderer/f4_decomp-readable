@@ -697,7 +697,6 @@ namespace ns_BGSDistantObjectBlock_UpdateToggles {
 class NiRTTI;
 class NiNode;
 class NiSwitchNode;
-class BSTriShape;
 class BSSubIndexTriShape;
 class NiStream;
 class NiCloningProcess;

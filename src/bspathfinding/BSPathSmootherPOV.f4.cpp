@@ -9,6 +9,8 @@
 #include "shared/BSPathingActorAttributes.h"
 #include "shared/BSPrecisionTimer.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSNavmesh.h"
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x1424cc940
 namespace ns_BSPathSmootherPOVSearch_dtor {
@@ -157,8 +159,6 @@ struct Sphere {
     float fRadius;
 };
 
-class BSNavmesh;
-class BSNavmeshInfo;
 
 // A triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriHandle
 struct BSFastNavmeshTriHandle {
@@ -254,12 +254,6 @@ public:
     }
 };
 
-// A navmesh.  src: PC_PDB_2019 BSNavmesh
-class BSNavmesh {
-public:
-    // BSNavmesh::QNavmeshInfo  src: PC_PDB_2019 0x1424acdf0
-    const BSNavmeshInfo* QNavmeshInfo() const;
-};
 
 // The source of the static avoid nodes of navmeshes.
 class Unknown_AvoidNodeSource {

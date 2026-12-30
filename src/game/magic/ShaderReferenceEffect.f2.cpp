@@ -5,6 +5,7 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "types/BSMagicShaderParticles.h"
+#include "types/BSEffectShaderData.h"
 
 // @f4 0x140c80570
 namespace ns_ShaderReferenceEffect_Update {
@@ -144,12 +145,6 @@ public:
 };
 struct NiColorA {
   float r, g, b, a;
-};
-class BSEffectShaderData {
-public:
-  char textureState[0x2c];
-  NiColorA FillColor, RimColor;
-  float fBaseFillScale, fBaseFillAlpha, fBaseRimAlpha;
 };
 class TESEffectShader {
 public:

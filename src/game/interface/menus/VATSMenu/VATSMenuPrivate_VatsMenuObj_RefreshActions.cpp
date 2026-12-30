@@ -28,6 +28,7 @@
 #include <DirectXMath.h>
 #include "shared/BGSEquipIndex.h"
 #include "types/ActorCause.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 extern const __m128 DirectX_g_XMInfinity;   // infinity in every lane
 
@@ -389,7 +390,6 @@ public:
     uint8_t unknown040[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 
 // src: PDB 1.10.155 (bases; the size, 0xb0)
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent>

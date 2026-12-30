@@ -27,6 +27,8 @@
 #include "types/BSHash.h"
 #include "types/internal_state.h"
 #include "types/z_stream_s.h"
+#include "types/BSFileEntry.h"
+#include "types/BSDirectoryEntry.h"
 
 // @f4 0x141b59f10
 namespace ns_FindTexturePathOffset {
@@ -594,7 +596,6 @@ struct BSCriticalSection {
     uint64_t f0, f1, f2, f3, f4;
 };
 
-class BSFileEntry;
 
 class Archive
 {
@@ -621,7 +622,6 @@ class ArchiveManager
 public:
     static bool GetFileNameForFileEntry(ARCHIVE_TYPE_INDEX aeArchiveTypeIndex, BSFileEntry* apFileEntry, char* apFileName);
 };
-class BSFileEntry { public: uint64_t hash; uint32_t iSize; uint32_t iOffset; };
 extern Archive* ArchiveManager_spMasterArchives[2][9];
 // src: PC_PDB_2019 0x141b5b4a0
 bool ArchiveManager::GetFileNameForFileEntry(ARCHIVE_TYPE_INDEX aeArchiveTypeIndex, BSFileEntry* apFileEntry, char* apFileName) {
@@ -1622,12 +1622,6 @@ extern void operator_delete_array(void *);
 extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 
-class BSFileEntry;
-struct BSDirectoryEntry {
-  unsigned __int64 hash;
-  unsigned uiFiles;
-  BSFileEntry* pFiles;
-};
 struct Archive;
 struct ArchiveMethods {
   void *streamOperations[5];
@@ -2953,14 +2947,6 @@ namespace ns_QuickSortHashArray {
 // src: PC_PDB_2019 0x141b5f6a0
 // src: fnv_decomp (src/bssystem/archive.cpp, QuickSortSortKeys; names and structure only)
 
-struct BSHash
-{
-    unsigned char cLast;
-    unsigned char cLast2;
-    unsigned char cLength;
-    unsigned char cFirst;
-    unsigned int iCRC;
-};
 
 static inline unsigned __int64 HashValue(const BSHash* h)
 {

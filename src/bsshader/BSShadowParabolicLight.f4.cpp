@@ -13,6 +13,7 @@
 #include "types/NiAccumulator.h"
 #include "types/BSCompoundFrustum.h"
 #include "types/BSCullingGroup.h"
+#include "types/NiVisibleArray.h"
 
 // @f4 0x1428da760
 namespace ns_BSShadowParabolicLight_ctor {
@@ -104,7 +105,6 @@ public:
   char tail[0x590 - 0x584];
 };
 
-class NiVisibleArray;
 class BSPortalGraphEntry : public NiMemObject {
 public:
   BSPortalGraphEntry();
@@ -248,10 +248,8 @@ public:
     void* field_150;
 };
 
-class NiVisibleArray;
 
 class BSPortalGraphEntry;
-class BSCompoundFrustum;
 class BSCullingProcess {
 public:
     void SetAccumulator(NiAccumulator* accumulator);

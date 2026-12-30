@@ -16,6 +16,7 @@
 #include "shared/hkFixedInplaceArray.h"
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpShapeKeyMask.h"
 
 // @f4 0x1415807a0
 #pragma push_macro("g_vectorfConstants")
@@ -10474,10 +10475,6 @@ struct hknpCollisionQueryType
 };
 
 
-struct hknpShapeType
-{
-	enum Enum { CONVEX };
-};
 
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
@@ -10488,14 +10485,6 @@ class hknpCollisionQueryDispatcherBase;
 class hknpTriangleShape;
 class hknpCollisionQueryCollector;
 
-class hknpShapeKeyMask : public hkBaseObject
-{
-	public:
-
-		virtual void setShapeKeyEnabled(hknpShapeKey key, bool isEnabled) = 0;
-		virtual bool commitChanges() = 0;
-		virtual bool isShapeKeyEnabled(hknpShapeKey key) const = 0;
-};
 
 struct hknpQueryFilterData
 {
@@ -11509,10 +11498,6 @@ struct hknpCollisionQueryType
 };
 
 
-struct hknpShapeType
-{
-	enum Enum { CONVEX };
-};
 
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
@@ -11523,14 +11508,6 @@ class hknpCollisionQueryDispatcherBase;
 class hknpTriangleShape;
 class hknpCollisionQueryCollector;
 
-class hknpShapeKeyMask : public hkBaseObject
-{
-	public:
-
-		virtual void setShapeKeyEnabled(hknpShapeKey key, bool isEnabled) = 0;
-		virtual bool commitChanges() = 0;
-		virtual bool isShapeKeyEnabled(hknpShapeKey key) const = 0;
-};
 
 struct hknpQueryFilterData
 {
@@ -12564,10 +12541,6 @@ struct hknpCollisionQueryType
 };
 
 
-struct hknpShapeType
-{
-	enum Enum { CONVEX };
-};
 
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
@@ -12587,14 +12560,6 @@ class hknpCollisionQueryCollector
 		virtual bool shouldStop() const;
 };
 
-class hknpShapeKeyMask : public hkBaseObject
-{
-	public:
-
-		virtual void setShapeKeyEnabled(hknpShapeKey key, bool isEnabled) = 0;
-		virtual bool commitChanges() = 0;
-		virtual bool isShapeKeyEnabled(hknpShapeKey key) const = 0;
-};
 
 struct hknpQueryFilterData
 {

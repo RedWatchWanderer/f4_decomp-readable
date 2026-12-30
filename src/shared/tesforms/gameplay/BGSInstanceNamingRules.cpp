@@ -513,10 +513,6 @@ RuleData* BGSInstanceNamingRules_RuleData_ctor(RuleData* self)
 namespace ns_BGSInstanceNamingRules_RuleData_ctor_TESFile {
 struct RuleData;
 
-struct BGSKeywordForm
-{
-	char data[0x20];
-};
 
 struct RuleData
 {
@@ -3061,13 +3057,6 @@ void BGSInstanceNamingRulesPtrArray::Clear(bool freeMemory)
 
 // @f4 0x1402d5980
 namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Clear {
-// The keyword list component embedded in each entry.  src: RTTI (vtable stored by its destructor)
-struct BGSKeywordForm {
-    const void* vtable;
-    const void* keywordBaseVtable;
-    void* keywords;
-    uint32_t numKeywords;
-};
 
 // One 0x38-byte array element: a fixed-string name followed by a keyword form.
 struct KeywordEntry {

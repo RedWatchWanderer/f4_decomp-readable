@@ -4632,12 +4632,6 @@ namespace ns_hkcdTreeQueries_RayCastWrapperExternal_processChildren_hknpDynamicC
 // Havok 2014.1 unit (hknpDynamicCompoundShape): /Ox /Ob1 /Oi /Ot /GF /MD /GS- /fp:fast /GR.
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hkcdRay
-{
-    hkVector4 m_origin;
-    hkVector4 m_direction;
-    hkVector4 m_invDirection;
-};
 
 // Private stand-in: only m_earlyOutHitFraction (+0x10) is read here.
 class hknpCollisionQueryCollector
@@ -4649,7 +4643,6 @@ public:
     hkSimdReal m_earlyOutHitFraction;
 };
 
-struct hknpDynamicCompoundShapeInternals;
 template <typename T>
 struct hknpCompoundShapeInternals
 {
@@ -23647,13 +23640,6 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
 class hkBool
 {
@@ -23663,15 +23649,7 @@ public:
     char m_bool;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
 class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
@@ -23691,12 +23669,6 @@ protected:
     hkUint32 m_refObjLocalStore;
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

@@ -116,7 +116,6 @@ void hclCapsuleShape::getClosestPoint4(
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hclCapsuleShape_getClosestPoint4Virtual {
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclCapsuleShapeReflection
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -215,7 +214,6 @@ void hclCapsuleShape::getClosestPoint4Virtual(
     normalsOut[2] = n2;
     normalsOut[3] = n3;
 }
-}   // namespace ns_hclCapsuleShape_getClosestPoint4Virtual
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

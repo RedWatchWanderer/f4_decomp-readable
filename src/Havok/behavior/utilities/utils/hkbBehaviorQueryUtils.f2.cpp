@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "types/hkaDefaultAnimationControl.h"
 #include "types/hkaAnimationBinding.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141a801e0
 class hkbNode {
@@ -25,7 +26,6 @@ public:
     hkbNode* getNodeClone(hkbNode* node) const;
 };
 
-class hkbEventPayload;
 struct hkbClipTrigger {
     float m_localTime;            // 0x00
     uint32_t pad_04;              // 0x04

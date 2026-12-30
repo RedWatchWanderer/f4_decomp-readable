@@ -1318,8 +1318,6 @@ void BGSImpactData::SetSecondaryDecalTextureSet(BGSTextureSet* value) {
 }   // namespace ns_BGSImpactData_SetSecondaryDecalTextureSet
 
 // @f4 0x1404ac6e0
-namespace ns_BGSImpactData_SetSound1 {
-class BGSSoundDescriptorForm;
 struct BGSImpactData {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -1343,7 +1341,6 @@ struct BGSImpactData {
 void BGSImpactData::SetSound1(BGSSoundDescriptorForm* value) {
     pSound1 = value;
 }
-}   // namespace ns_BGSImpactData_SetSound1
 
 // @f4 0x1404ac6f0
 namespace ns_BGSImpactData_SetSound2 {

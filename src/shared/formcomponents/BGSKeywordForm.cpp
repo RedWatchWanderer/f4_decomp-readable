@@ -331,7 +331,6 @@ void BGSKeywordForm::BGSKeywordForm_ClearAllKeywords()
 
 // @f4 0x140141840
 namespace ns_BGSKeywordForm_RemoveKeyword {
-class BGSKeyword;
 extern "C" uint32_t KeywordIndex(void* self, void* item);
 
 struct BGSKeywordForm {
@@ -360,17 +359,11 @@ extern "C" void BGSKeywordForm_RemoveKeyword(BGSKeywordForm* self, BGSKeyword* i
 
 // @f4 0x140141880
 namespace ns_BGSKeywordForm_ModKeywords {
-class TBO_InstanceData;
 struct TESBoundObject; // src: PDB 1.10.155
 
 
 
 
-struct BGSKeywordForm : BaseFormComponent, IKeywordFormBase // src: PDB 1.10.155
-{
-  BGSKeyword **pKeywordsA; // 0x10
-  unsigned int uiNumKeywords; // 0x18
-};
 
 
 struct KeywordContainer // src: reasoned

@@ -18,6 +18,9 @@
 #include "shared/IBSTCreator.h"
 #include "shared/IPackageData.h"
 #include "MemoryManager.h"
+#include "TESForm.h"
+#include "types/ScrapHeap.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x1406a6b70
 // src: REASONED initializes the selected object fields to their observed default values.
@@ -497,7 +500,6 @@ public:
 };
 
 // src: PC_PDB_2019
-class TESForm;
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 public:
     uint8_t Header[0x10];
@@ -1677,7 +1679,6 @@ NameMapData* NameMapData::BGSPackageDataNameMap_NameMapData_scalar_deleting_dtor
 // @f4 0x1406a8a90
 namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -2170,7 +2171,6 @@ void BSTScatterTableKernel_NoOpFunctor_IPackageData()
 }
 
 // @f4 0x1406a90b0
-namespace ns_BSTSingletonImplicit_QInstance_IPackageData {
 // src: PC_PDB_2019 0x1406a90b0
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IPackageData>,64,BSTSingletonImplicit> >::QInstance
 
@@ -2200,12 +2200,6 @@ public:
     Entry* pEntries;                    // 620 (N = 64)
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IPackageData>, 256, BSTSingletonImplicit> FactoryInstance;
 
@@ -2255,7 +2249,6 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
     }
     return BSTSingletonImplicit_instance_IPackageData;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_IPackageData
 
 // @f4 0x1406a91e0
 namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Remove {

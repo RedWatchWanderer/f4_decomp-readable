@@ -1362,11 +1362,6 @@ void TESFurniture::HandleMultiActorFurniture(TESObjectREFR& arFurnitureRef, TESO
 
 // @f4 0x1403165e0
 namespace ns_TESFurniture_HandleMultiActorFurnitureFullOnLoad {
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[0x18];
-};
 
 class BSHandleRefObject {
 public:
@@ -1568,11 +1563,6 @@ void TESFurniture::HandleMultiActorFurnitureFullOnLoad(
 
 // @f4 0x140316780
 namespace ns_TESFurniture_HandleMultiActorFurnitureFullRevert {
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[0x18];
-};
 
 class BSHandleRefObject {
 public:

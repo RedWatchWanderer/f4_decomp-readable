@@ -14,6 +14,8 @@
 #include "shared/NiColor.h"
 #include "MemoryManager.h"
 #include "types/BSLightingShaderMaterialBase.h"
+#include "types/NiNode.h"
+#include "types/BSShaderProperty.h"
 
 // @f4 0x1428a1180
 namespace ns_BSInstanceGroup_ctor {
@@ -483,7 +485,6 @@ struct BSInstanceGroupPass {
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
   }
 };
-class NiNode;
 struct BSGeometry {
   char objectHeader[0x28];
   NiNode* extraData;
@@ -494,7 +495,6 @@ struct BSShader {
   char shaderHeader[24];
   int type;
 };
-class BSShaderProperty;
 struct BSRenderPass {
   void *owner;
   BSShader *shader;

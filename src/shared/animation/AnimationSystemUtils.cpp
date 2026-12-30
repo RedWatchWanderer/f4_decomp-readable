@@ -38,6 +38,8 @@
 #include "types/BSiStateTaggingListenerSingleton.h"
 #include "types/hkbCharacter.h"
 #include "types/BShkbAnimationGraph.h"
+#include "shared/NiQuaternion.h"
+#include "shared/LookupKey.h"
 
 // @f4 0x1407ff740
 namespace ns_AnimationSystemUtils_lambda_3917b636_operator_call {
@@ -279,13 +281,6 @@ struct NiPoint3 {
     NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
 };
 
-// A rotation (four floats).
-struct NiQuaternion {
-    float m_fW;   // 00
-    float m_fX;   // 04
-    float m_fY;   // 08
-    float m_fZ;   // 0C
-};
 
 class P_FE10Source;
 
@@ -1108,10 +1103,6 @@ void AnimationSystemUtils_GetMotionStateFunctor_operator_call(TestFunctor700* fu
 namespace ns_AnimationSystemUtils_GetNameFunctor_operator_call {
 class NamedObject;
 
-// src: modding community (BSFixedString: one pooled string handle).
-struct BSFixedString {
-    void* pData;  // 00
-};
 
 const BSFixedString* BShkbAnimationGraph_GetProjectNameImpl(NamedObject* object);  // the object's name
 void BSFixedString_operator_assign(BSFixedString* string, const BSFixedString* other);  // BSFixedString's assignment
@@ -1127,10 +1118,6 @@ void AnimationSystemUtils_GetNameFunctor_operator_call(BSFixedString** target, N
 
 // @f4 0x1408029f0
 namespace ns_AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D {
-// src: modding community (BSFixedString: one pooled string handle).
-struct BSFixedString {
-    void* pData;  // 00
-};
 
 void BSFixedString_operator_assign(BSFixedString* string, const BSFixedString* other);  // BSFixedString's assignment
 
@@ -1140,7 +1127,6 @@ struct NamedLookupEntry {
     BSFixedString name;  // 18
 };
 
-struct LookupKey;
 extern LookupKey BSBehaviorGraphExtraData_TagS;  // the key looked up
 
 class NameTable;
@@ -1161,10 +1147,6 @@ bool AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(NameTable* table, void
 
 // @f4 0x140802ab0
 namespace ns_AnimationSystemUtils_QMotionDrivenEvent {
-// src: modding community (BSFixedString: one pooled string handle).
-struct BSFixedString {
-    void* pData;  // 00
-};
 
 BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);  // BSFixedString's constructor from text
 void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* other);  // BSFixedString's copy constructor
@@ -1203,10 +1185,6 @@ BSAnimationGraphEvent* AnimationSystemUtils_QMotionDrivenEvent()
 
 // @f4 0x140802b30
 namespace ns_AnimationSystemUtils_QAnimationDrivenEvent {
-// src: modding community (BSFixedString: one pooled string handle).
-struct BSFixedString {
-    void* pData;  // 00
-};
 
 BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);  // BSFixedString's constructor from text
 void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* other);  // BSFixedString's copy constructor
@@ -1245,10 +1223,6 @@ BSAnimationGraphEvent* AnimationSystemUtils_QAnimationDrivenEvent()
 
 // @f4 0x140802bb0
 namespace ns_AnimationSystemUtils_QAllowRotationEvent {
-// src: modding community (BSFixedString: one pooled string handle).
-struct BSFixedString {
-    void* pData;  // 00
-};
 
 BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);  // BSFixedString's constructor from text
 void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* other);  // BSFixedString's copy constructor
@@ -3429,11 +3403,6 @@ void SubBehaviorLoadedQueryFunctor_dtor(SubBehaviorLoadedQueryFunctor* array)
 
 // @f4 0x140805800
 namespace ns_AnimationGraphData_WeightedClipData_dtor {
-// Reference slot released by the shared ref-counted release routine.
-struct BSFixedString
-{
-    void* pData;   // +0x00
-};
 
 // Object holding two released slots at +0x08 and +0x10.
 struct WeightedClipData

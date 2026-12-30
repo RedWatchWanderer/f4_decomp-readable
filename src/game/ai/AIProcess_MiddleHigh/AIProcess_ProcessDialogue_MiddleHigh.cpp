@@ -5,6 +5,9 @@
 #include "ActorPackage.h"
 #include "BSPointerHandle.h"
 #include "types/MenuTopicManager.h"
+#include "types/TESTopicInfo.h"
+#include "types/TESPackage.h"
+#include "types/PACKAGE_DATA.h"
 
 // AIProcess::ProcessDialogue_MiddleHigh (AIProcess_MiddleHigh.obj)  // src: PC_PDB_2019 0x140e83100
 // One middle-high dialogue step: when the actor's dialogue target is another actor, it resolves both
@@ -14,9 +17,6 @@
 
 class BGSScene;
 class DialoguePackage;
-class TESTopicInfo;
-class TESPackage;
-struct PACKAGE_DATA;
 
 extern unsigned int hPlayer_2;   // hPlayer.iBits
 extern const float real_00800000;    // the rotation speed the player-facing turn uses  // src: reasoned
@@ -24,20 +24,7 @@ extern float fSandBoxExtraDialogueRange_uValue_str;          // fSandBoxExtraDia
 
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 
-// src: PDB 1.10.155
-struct PACKAGE_DATA
-{
-    unsigned int iPackFlags;   // 0x0
-    char cPackType;            // 0x4
-};
 
-// src: PDB 1.10.155 (only the pack type the dialogue step compares)
-class TESPackage
-{
-public:
-    unsigned char pad_0000[0x20];
-    PACKAGE_DATA PackData;   // 0x20
-};
 
 class DialoguePackage : public TESPackage
 {

@@ -13,6 +13,9 @@
 #include "shared/NiFrustum.h"
 #include "types/ImageSpaceEffectDepthOfField.h"
 #include "types/BGSWaterAudio.h"
+#include "types/TESWaterReflections.h"
+#include "types/TESWaterNormals.h"
+#include "types/WaterShaderData.h"
 
 // @f4 0x1407dd210
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -27,8 +30,6 @@ struct Sky;
 class BSGeometry;
 class NiAVObject;
 class TESWaterObject;
-class TESWaterReflections;
-class TESWaterNormals;
 class TESWaterDisplacement;
 class BSCullingProcess;
 class NiUpdateData;
@@ -304,43 +305,7 @@ public:
     uint32_t unk06c;
 };
 
-class TESWaterReflections : public NiRefObject
-{
-public:
-    bool Update();
 
-    uint16_t usFlags;
-    uint16_t unk012;
-    uint32_t ReflectWaterPlane_m_kNormal_x;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t spCubeMapCamera_m_pObject;
-    uint64_t spSorter_m_pObject;
-    uint64_t pCullingProcess;
-    uint64_t spWaterMaterial_pPtr;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-};
-
-class TESWaterNormals : public NiRefObject
-{
-public:
-    void Update();
-
-    uint64_t unk010;
-    uint64_t pWaterType;
-    uint64_t unk020;
-    uint64_t spWaterMaterial_pPtr;
-    uint64_t hNormalMap01_pEntry;
-    uint64_t hNormalMap02_pEntry;
-    uint64_t hNormalMap03_pEntry;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -381,40 +346,6 @@ struct AutoMemContext
     unsigned int previousContext;
 };
 
-struct WaterShaderData
-{
-    uint64_t unk000;
-    uint32_t DeepWaterColor;
-    uint32_t ShallowFogColorRange;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint32_t DeepFogAlphaRange;
-    uint32_t UnderwaterFogColor;
-    float UnderwaterFogAmount;
-    float UnderwaterFogDistNear;
-    float UnderwaterFogDistFar;
-    uint32_t NormalMagnitude;
-    uint64_t unk038;
-    float ReflectionAmount;
-    uint32_t FresnelAmount;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0a0;
-    uint64_t unk0a8;
-    uint64_t unk0b0;
-    uint64_t unk0b8;
-    uint64_t unk0c0;
-    uint64_t unk0c8;
-};
 
 class TESWaterForm
 {

@@ -30,6 +30,12 @@
 #include "types/CameraZoomHandler.h"
 #include "types/PipboyHandler.h"
 #include "types/BSUIScaleformData.h"
+#include "types/DisconnectHandler.h"
+#include "types/ClickHandler.h"
+#include "types/MenuOpenHandler.h"
+#include "types/ScreenshotHandler.h"
+#include "types/MenuControls.h"
+#include "types/InputEvent.h"
 
 // @f4 0x1412a7a50
 namespace ns_MenuControls_lambda_3917b636_operator_call {
@@ -109,11 +115,7 @@ public:
     uint64_t singletonStorage;
 };
 
-class DisconnectHandler;
-class ClickHandler;
 class QuickSaveLoadHandler;
-class MenuOpenHandler;
-class ScreenshotHandler;
 class MenuControls : public BSInputEventReceiver, public BSTSingletonMenuControls
 {
 public:
@@ -189,22 +191,7 @@ bool MenuControls_IsMultiScreenshotQueued(char* self)
 }   // namespace ns_MenuControls_IsMultiScreenshotQueued
 
 // @f4 0x1412a7c30
-namespace ns_MenuControls_QueueScreenshot {
-// The object reached through the +0x58 member carries a one-byte state flag at +0x10.
-struct ScreenshotHandler {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    uint8_t bScreenshotQueued; // +0x10
-};
 
-// The receiver holds the FlagHolder pointer at offset 0x58.
-struct MenuControls {
-    char unk00[0x58];
-    ScreenshotHandler* pScreenshotHandler; // +0x58
-    bool QueueScreenshot();
-};
 
 // Atomically-style one-shot flag test and set: returns true only when it changes the flag.
 bool MenuControls::QueueScreenshot()
@@ -217,7 +204,6 @@ bool MenuControls::QueueScreenshot()
     }
     return false;
 }
-}   // namespace ns_MenuControls_QueueScreenshot
 
 // @f4 0x1412a7c50
 namespace ns_MenuControls_ForcePauseGame {
@@ -3527,11 +3513,6 @@ bool ClickHandler_ShouldHandleEvent(char* self, char* apEvent)
 
 // @f4 0x1412ac960
 namespace ns_DisconnectHandler_ShouldHandleEvent {
-struct InputEvent
-{
-    uint8_t unk00[0x10];
-    uint32_t eEventType; // 0x10
-};
 
 struct DisconnectHandler
 {

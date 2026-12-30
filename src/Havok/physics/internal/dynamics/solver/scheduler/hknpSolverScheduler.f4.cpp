@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "types/hkBlockStreamAllocator.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1419e0980
 namespace ns_hknpSolverScheduler_addSolverTasks {
@@ -245,7 +246,6 @@ class hknpSimulationContext;
 class hknpSolverData;
 class hknpSolverInfo;
 class hknpIntSpaceUtil;
-class hknpBody;
 class hknpMotion;
 class hknpBodyQuality;
 class hknpSolverVelocity;

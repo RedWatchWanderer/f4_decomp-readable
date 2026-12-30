@@ -13,6 +13,11 @@
 #include "types/ActiveEffect.h"
 #include "types/ValueModifierEffect.h"
 #include "types/JetpackEffect.h"
+#include "types/BGSLocation.h"
+#include "types/ActorMover.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BSInputEventReceiver.h"
 
 // @f4 0x140c60970
 namespace ns_JetpackEffect_HandleEvent {
@@ -90,14 +95,10 @@ class LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
 class TESForm;
-class BGSLocation;
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
 class TESPackage;
 class CombatController;
 class TESFaction;
-class BGSDialogueBranch;
 class CastPowerItem;
 class TESRace;
 class Perks;
@@ -260,13 +261,6 @@ extern SettingT<GameSettingCollection> fJetpackMinFuelRequired;
 
 extern BSTSmartPointer<PlayerCharacter, BSTSmartPointerIntrusiveRefCount> pPlayer_2;   // the player
 
-// Receives input events.
-class BSInputEventReceiver
-{
-public:
-    virtual ~BSInputEventReceiver();
-    void* pNextReceiver;                // 0x08
-};
 
 // Handles input events of one user.
 class BSInputEventUser
@@ -284,7 +278,6 @@ class BSInputEventSingleUser : public BSInputEventReceiver, public BSInputEventU
 };
 
 // An effect that modifies an actor value.
-class ActiveEffect;
 class NiNode;
 class MagicItem;
 class EffectItem;

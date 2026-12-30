@@ -24,6 +24,9 @@
 #include "types/ScrapHeap.h"
 #include "types/BSVirtualPathingNode.h"
 #include "types/BSNavmesh.h"
+#include "types/BSNavmeshFlagFilters.h"
+#include "types/BSPathingSolution.h"
+#include "types/BSPathingNode.h"
 
 // @f4 0x1425203f0
 namespace ns_CheckLineOfSightFilterMisc_CanCrossEdge {
@@ -235,8 +238,6 @@ struct Object4;
 struct Object5;
 struct BSPathingRequest;
 
-class BSPathingSolution;
-class ScrapHeap;
 struct BSPathBuilder
 {
     BSPathBuilder(Object2* aspRequest, Object4* aspSolution);
@@ -340,7 +341,6 @@ struct RefCounted2 {
 };
 
 class BSPathingRequest;
-class BSPathingSolution;
 struct BSPathBuilder {
     void* vtable;
     uint8_t unk08[0x30];
@@ -385,7 +385,6 @@ bool BSPathBuilder_CheckSearchFinished(const BSPathBuilder*)
 
 // @f4 0x142520c00
 namespace ns_BSPathBuilder_UpdateDetailedPath {
-class ScrapHeap;
 template<class T> class BSTArray;
 class BSPathingLocation {
 public:
@@ -415,7 +414,6 @@ public:
     BSTArrayBase count;
     T& operator[](unsigned i) { return (local ? reinterpret_cast<T*>(storage) : heap)[i]; }
 };
-class BSPathingNode;
 class BSPathingNodeArray {
 public:
     void* data;
@@ -590,16 +588,6 @@ int BSPathBuilder::UpdatePathMoveToHigh(unsigned int apArg2)
 // @f4 0x142522140
 namespace ns_BSPathBuilder_BuildHighLevelPath {
 
-class BSNavmeshInfo;
-class BSPathingCell;
-struct BSPathingLocation {
-    float position[3];
-    BSNavmeshInfo* pNavMesh;
-    void* pNavMeshes;
-    BSPathingCell* spCell;
-    uint16_t usTriangle;
-    uint8_t flags, status;
-};
 struct NavmeshInfo { uint32_t id; };
 struct PathingLog;
 struct PathingRequest {
@@ -702,10 +690,6 @@ struct BSVirtualPathingNode : BSPathingLocation
     ActionReference spActionAtNode;
 };
 
-struct BSPathingNode
-{
-    uint8_t unk00[0x48];
-};
 
 struct NavMeshInfo
 {
@@ -1075,7 +1059,6 @@ bool BSPathBuilder::GetEndLocation(BSVirtualPathingNode *apCurrentNode,
 
 // @f4 0x142526f00
 namespace ns_BSPathBuilder_TryBuildStraightPath {
-class BSPathingLocation;
 // Vtables of the line of sight filter interface and of the triangle flag adapter.  src: RTTI
 extern const unsigned char BSPathing_CheckLineOfSightFilter_vftable[];
 extern const unsigned char CheckLineOfSightTriangleFlagFiltersAdapter_vftable[];
@@ -1422,26 +1405,9 @@ public:
 };
 
 // A point on a navmesh.  src: PC_PDB_2019 BSPathingLocation
-class BSPathingCell;
-struct BSPathingLocation {
-    float Location_x;
-    float Location_y;
-    float Location_z;
-    uint32_t unk0c;
-    const BSNavmeshInfo* pNavMesh;
-    void* pNavMeshes;
-    BSPathingCell* spCell;
-    uint16_t usTriangle;
-    uint8_t uiFlags;
-    uint8_t uiClientData;
-};
 
 // src: PC_PDB_2019 BSVirtualPathingNode
 class MovementMessage;
-struct BSVirtualPathingNode {
-    BSPathingLocation Location;
-    MovementMessage* spActionAtNode;
-};
 
 // A BSTSmallArray<BSVirtualPathingNode, 2>.
 class Unknown_NodeArray {
@@ -2932,7 +2898,6 @@ struct NodeData {
     uint32_t Position_y;
     uint32_t Position_z;
 };
-class ScrapHeap;
 
 // BSTArray<`BSPathBuilder::ApplyMeanderSettings(void)'::`5'::NodeData, BSScrapArrayAllocator>
 struct BSPathBuilder_ApplyMeanderSettingsVoid_5_NodeDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
@@ -3167,10 +3132,6 @@ public:
     volatile long references;       // 0x08
 };
 
-struct BSPathingLocation
-{
-    char pad[0x30];
-};
 void BSPathingLocation_dtor(BSPathingLocation*) throw();
 
 class BSPathBuilder
@@ -3232,12 +3193,6 @@ struct BSFastNavmeshEdgeHandle
     uint16_t usTriangle;
 };
 
-struct BSNavmeshFlagFilters
-{
-    uint8_t unknown000[0x50];
-    uint32_t uiMustHaveFlags;
-    uint32_t uiCantHaveFlags;
-};
 
 struct CheckLineOfSightTriangleFlagFiltersAdapter
 {
@@ -3566,10 +3521,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSNavmesh_BSTScatterTableScra
 
 // @f4 0x142529a60
 namespace ns_BSPathingSolution_GetVirtualPathingNodeIndex {
-struct BSVirtualPathingNode
-{
-    uint64_t descriptorData[7];
-};
 
 struct BSPathingSolution
 {
@@ -3726,7 +3677,6 @@ struct NodeData
     uint32_t a, b, c, d;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

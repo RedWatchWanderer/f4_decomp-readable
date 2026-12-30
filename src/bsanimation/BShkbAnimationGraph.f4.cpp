@@ -50,6 +50,7 @@
 #include "types/BSMovementDataChangedEvent.h"
 #include "types/BSSubGraphActivationUpdate.h"
 #include "types/BShkbAnimationGraphSwapData.h"
+#include "types/hkbnpPhysicsInterface.h"
 
 // @f4 0x14161b790
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -160,18 +161,12 @@ public:
 };
 
 class BSActiveGraphIfInactiveEvent;
-class BSMovementDataChangedEvent;
-class BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 class hkbBehaviorGraph : public hkReferencedObject
 {
 };
 
-class BShkbAnimationGraphSwapData;
 class bhkWorld;
 
 namespace BShkbHkxDB
@@ -4022,7 +4017,6 @@ struct hkbBehaviorGraph
 };
 
 // The extra object stored at owner+0x3b8.  src: reasoned name
-class hkbnpPhysicsInterface;
 struct bhkWorld
 {
     uint8_t m_auGap00[0x30];

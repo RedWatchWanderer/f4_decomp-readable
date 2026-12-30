@@ -20,6 +20,7 @@
 #include "shared/CFilter.h"
 #include "types/BaseExtraList.h"
 #include "types/BSAnimationGraphManager.h"
+#include "types/bhkNPCollisionObject.h"
 
 class hknpCollisionFilter;
 struct hknpQueryFilterData {
@@ -129,10 +130,6 @@ static_assert(offsetof(NiNode, usSize) == 0x132, "child count");
 
 extern float fBS2HkScaleSC_Actor;
 
-class bhkNPCollisionObject {
-  public:
-    CFilter GetCollisionFilterInfo() const;
-};
 class bhkCharacterController : public bhkNPCollisionObject {};
 class bhkWorld;
 

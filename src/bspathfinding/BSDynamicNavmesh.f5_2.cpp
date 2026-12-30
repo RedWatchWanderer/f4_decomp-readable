@@ -26,6 +26,7 @@
 #include "types/BSNavmeshWaypoint.h"
 #include "types/BSNavmeshGrid.h"
 #include "types/BSNavmeshVertex.h"
+#include "types/BSPathingCell.h"
 
 // @f4 0x1424dfe70
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -95,7 +96,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-class BSPathingCell;
 class TESObjectCELL;
 
 

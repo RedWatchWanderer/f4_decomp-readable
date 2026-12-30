@@ -7,6 +7,10 @@
 #include "shared/hkDataObject_Handle.h"
 #include "types/hkClassNameRegistry.h"
 #include "types/hkClass.h"
+#include "types/hkDataWorld.h"
+#include "types/hkStridedBasicArray.h"
+#include "types/hkDataObjectTypeAttribute.h"
+#include "types/hkDataClass_MemberInfo.h"
 
 #ifndef HK_NULL
 #define HK_NULL 0
@@ -38,21 +42,8 @@ class hkDataObject_Value;
 class hkDataArray_Value;
 class hkDataObject;
 class hkDataArray;
-class hkDataWorld;
 
-struct hkStridedBasicArray
-{
-    hkClassMember::Type m_type;
-    int m_tupleSize;
-    void* m_data;
-    int m_size;
-    int m_stride;
-};
 
-struct hkDataObjectTypeAttribute
-{
-    const char* m_typeName;
-};
 
 struct hkVariantDataUtil
 {
@@ -85,14 +76,6 @@ public:
     };
 };
 
-struct hkDataClass_MemberInfo
-{
-    hkDataClass_MemberInfo() : m_name(HK_NULL), m_owner(HK_NULL), m_type(HK_NULL), m_valuePtr(HK_NULL) {}
-    const char* m_name;
-    const hkDataClassImpl* m_owner;
-    hkTypeManager::Type* m_type;
-    const void* m_valuePtr;
-};
 
 
 class hkDataRefCounted

@@ -49,6 +49,9 @@
 #include "types/ExtraDataList.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "types/NiTextKeyExtraData.h"
+#include "types/BIPOBJECT.h"
+#include "types/ExtraAnimGraphManager.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140430510
 namespace ns_TESObjectREFR_PopulateGraphProjectsToLoad {
@@ -852,10 +855,6 @@ bool TESObjectREFR_UpdateWeaponAnimations(TESObjectREFR* unused, Container** pp,
 
 // @f4 0x140430fb0
 namespace ns_TESObjectREFR_ReleaseAllAnimSounds {
-struct BSFixedString
-{
-    const char* pData;
-};
 
 struct TESObjectREFR
 {
@@ -1144,7 +1143,6 @@ void TESObjectREFR::ModifyInitialAnimationStateImpl()
 // @f4 0x1404313b0
 namespace ns_TESObjectREFR_SetAnimationGraphManagerImpl {
 struct AnimationGraphManager;
-struct ExtraAnimGraphManager;
 struct ExtraData;
 
 struct GraphManagerPointer
@@ -1152,11 +1150,6 @@ struct GraphManagerPointer
     AnimationGraphManager* manager;
 };
 
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 struct ExtraDataList
 {
@@ -2444,10 +2437,6 @@ void BSAnimationGraphManager_ForEachAnimationGraph_lambda_d895dbed(BSAnimationGr
 
 // @f4 0x140432d00
 namespace ns_BipedAnim_ForEachBipedObject_UpdateAnimationBIPObjectVisitor {
-// BipedAnim_ForEachBipedObject_UpdateAnimationBIPObjectVisitor
-struct BIPOBJECT {
-    char data[0x58];
-};
 
 struct BipedAnim {
     char pad[0x10];

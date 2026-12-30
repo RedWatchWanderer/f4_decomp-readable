@@ -50,6 +50,8 @@
 #include "types/NiRTTI.h"
 #include "types/NiCollisionObject.h"
 #include "types/NiExtraDataContainer.h"
+#include "types/NiTimeController.h"
+#include "shared/NiTNewInterface.h"
 
 // @f4 0x141d66700
 void* BSConnectPoint_Children_CreateClone(void* value)
@@ -659,10 +661,6 @@ struct Member8_Arg1
 	char data[0x8];
 };
 
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct Arg1
 {
@@ -1171,24 +1169,7 @@ void BSConnectPoint_ChildOrigin_ClearAllOriginData(NiNode* __restrict node)
 // @f4 0x141d67dc0
 namespace ns_BSConnectPoint_Connect {
 
-class NiObjectNET
-{
-public:
-    virtual void v00();
-    NiExtraData* GetExtraData(const BSFixedString& arName) const;
-};
 
-class NiNode : public NiObjectNET
-{
-public:
-    virtual void DeleteThis(); virtual void GetRTTI(); virtual void v03(); virtual void v04(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode(); virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape();
-    virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight();
-    virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary();
-    virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void UpdateControllers();
-    virtual void PerformOp(); virtual void AttachProperty(); virtual void SetMaterialNeedsUpdate(); virtual void SetDefaultMaterialNeedsUpdateFlag(); virtual void SetAppCulled(); virtual void GetObjectByName(); virtual void SetSelectiveUpdateFlags(); virtual void UpdateDownwardPass(); virtual void UpdateSelectedDownwardPass(); virtual void UpdateRigidDownwardPass();
-    virtual void UpdateWorldBound(); virtual void UpdateWorldData(); virtual void UpdateTransformAndBounds(); virtual void UpdateTransforms(); virtual void PreAttachUpdate(); virtual void PostAttachUpdate(); virtual void OnVisible();
-    virtual void AttachChild(NiNode* apChild, bool abFirstAvail);
-};
 
 extern "C" BSFixedString BSConnectPoint_Children_TagS;
 
@@ -2203,7 +2184,6 @@ done:
 // @f4 0x141d691e0
 namespace ns_BSConnectPoint_ConnectToParent {
 class NiNode;
-class NiTimeController;
 
 class NiObject : public NiRefObject {
 public:
@@ -2219,7 +2199,6 @@ class NiObjectNET : public NiObject {
     NiExtraDataContainer* m_pExtraData;
 };
 
-struct NiTransform { float m_rotation[3][4]; NiPoint3 m_translation; float m_scale; };
 
 class NiAVObject : public NiObjectNET {
     NiNode* m_pkParent;
@@ -2237,7 +2216,6 @@ class NiAVObject : public NiObjectNET {
     uint8_t m_ucPreviousMeshLODLevel;
 };
 
-template <class T> class NiTNewInterface;
 template <class T, class Allocator> class NiTArray {
 public:
     virtual ~NiTArray();

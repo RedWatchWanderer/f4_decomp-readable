@@ -53,7 +53,6 @@ hclConvexPlanesShape::hclConvexPlanesShape(const hkArray<hkVector4f> &planeEquat
 
 // @f4 0x141f84cd0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hclConvexPlanesShape_getDisplayGeometry {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // src: PC_PDB_2019 0x141f84cd0
@@ -123,5 +122,4 @@ void hclConvexPlanesShape::getDisplayGeometry(hkGeometry& geometry) const
         geometry.appendGeometry(planeGeometry, 0);
     }
 }
-}   // namespace ns_hclConvexPlanesShape_getDisplayGeometry
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

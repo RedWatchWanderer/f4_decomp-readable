@@ -62,6 +62,7 @@
 #include "types/NiControllerManager.h"
 #include "types/NiRTTI.h"
 #include "types/BSShaderData.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141289f80
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -951,7 +952,6 @@ public:
       : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
 
-class ScrapHeap;
 class MemoryManager {
   friend MemoryManager &GetMemoryManager();
 

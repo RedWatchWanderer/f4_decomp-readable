@@ -7,8 +7,6 @@
 
 // @f4 0x141941160
 namespace ns_hkIArchive_ctor_char {
-class hkStreamReader : public hkReferencedObject {
-};
 
 class hkFileSystem : public hkReferencedObject {
 public:

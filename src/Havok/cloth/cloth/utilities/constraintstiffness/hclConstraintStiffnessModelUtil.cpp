@@ -1,15 +1,10 @@
 // Functions of Havok/cloth/cloth/utilities/constraintstiffness/hclConstraintStiffnessModelUtil in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "types/hclSimClothInstance.h"
 
 // @f4 0x141dd9c90
 namespace ns_hclConstraintStiffnessModelUtil_setStiffnessModel_hclSimClothInstance {
-struct hclSimClothInstance {
-    uint8_t unk000[0x1cc];
-    int m_constraintStiffnessModelType;
-    float m_slowMotionFactor;
-    float m_worldSteppingFactor;
-};
 
 void hclConstraintStiffnessModelUtil_setStiffnessModel_hclSimClothInstance(hclSimClothInstance* params, int mode, float valueA, float valueB)
 {

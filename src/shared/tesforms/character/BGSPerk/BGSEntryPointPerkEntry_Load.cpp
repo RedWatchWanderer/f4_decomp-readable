@@ -1,5 +1,7 @@
 #include "f4_common.h"
 #include "types/BGSPerkEntry.h"
+#include "types/TESConditionItem.h"
+#include "types/EntryPointPerkEntryData.h"
 
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager members)
 class MemoryManager {
@@ -152,7 +154,6 @@ public:
 class BGSPerk;
 
 // A list of conditions.  src: PC_PDB_2019 TESCondition, f4decomp_symbols.json (members)
-class TESConditionItem;
 class TESCondition {
 public:
     TESCondition();
@@ -176,12 +177,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 EntryPointPerkEntryData
-struct EntryPointPerkEntryData {
-    uint8_t cEntryPoint;
-    uint8_t cFunction;
-    uint8_t cNumConditions;
-};
 
 // A perk entry that runs a function at an entry point.  src: PC_PDB_2019 BGSEntryPointPerkEntry
 class BGSEntryPointPerkEntry : public BGSPerkEntry {

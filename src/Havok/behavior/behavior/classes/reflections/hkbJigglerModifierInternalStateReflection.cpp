@@ -9,6 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "types/hkVector4f.h"
 
 // @f4 0x141de4a50
 namespace ns_finishLoadedObjecthkbJigglerModifierInternalState {
@@ -73,7 +74,6 @@ namespace ns_hkbJigglerModifierInternalState_dtor {
 struct hkbJigglerModifierInternalState;
 struct Object2;
 
-class hkVector4f;
 struct hkbJigglerModifierInternalState
 {
     void* m0; // +0x0

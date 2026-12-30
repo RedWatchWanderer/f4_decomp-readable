@@ -861,10 +861,6 @@ int Closure::Inventory3DManager_lambda_cf545824_operator_call(BSGeometry *apGeom
 
 // @f4 0x141290790
 namespace ns_BinarySearch_lambda_21a0c683 {
-struct LoadedInventoryModel {
-    unsigned char boundsState[0x30];
-    float HorizontalBound;
-};
 extern float fInventory3DMinScreenThreshold_uValue_str;
 struct InventoryScreenX {
     const NiPoint3& origin;

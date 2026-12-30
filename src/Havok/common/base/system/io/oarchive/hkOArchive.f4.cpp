@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include "havok_base.h"
+#include "types/hkClass.h"
 
 // @f4 0x1417c5660
 namespace ns_hkOArchive_ctor_char {
@@ -56,7 +57,6 @@ namespace ns_hkOArchive_ctor_int {
 typedef short hkInt16;
 typedef unsigned short hkUint16;
 
-class hkClass;
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

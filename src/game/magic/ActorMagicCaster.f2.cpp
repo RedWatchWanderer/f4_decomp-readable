@@ -1,12 +1,12 @@
 // Functions of game/magic/ActorMagicCaster in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140c52a00
 namespace ns_ActorMagicCaster_InterruptCastImpl {
 class ActorValueInfo;
 class MagicItem;
-class MagicTarget;
-class TESObjectREFR;
 
 enum ACTOR_VALUE_MODIFIER { AVM_PERMANENT, AVM_TEMPORARY, AVM_DAMAGE, AVM_COUNT };
 enum DEFAULT_OBJECT { DO_COUNT = 0x18a };

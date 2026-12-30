@@ -3,6 +3,12 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include "types/BSInputEnableManager.h"
+#include "types/TESFaction.h"
+#include "types/PackageTarget.h"
+#include "types/PACKAGE_DATA.h"
+#include "types/TESPackage.h"
+#include "types/TESActorBaseData.h"
+#include "types/TrespassPackage.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 template <class T> class NiPointer {
@@ -72,27 +78,9 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 }
 
 typedef NiPointer<Actor> ActorPointer;
-class TESFaction : public TESForm {};
 class TESBoundObject : public TESForm {};
-class PackageTarget;
-struct PACKAGE_DATA {
-  unsigned iPackFlags;
-  char cPackType;
-};
 
-class TESPackage : public TESForm {
-public:
-  virtual bool IsActorAtLocation(Actor *, bool, float, bool);
-  PACKAGE_DATA PackData;
-  char packageData[0x40 - 0x20 - sizeof(PACKAGE_DATA)];
-  PackageTarget *pPackTarg;
-  char scheduleAndEvents[0xc8 - 0x48];
-};
 
-class TESActorBaseData {
-public:
-  char GetFactionRank(const TESFaction *, bool) const;
-};
 class TESActorBase {
 public:
   char boundObject[0x68];
@@ -156,10 +144,6 @@ static inline bool IsTrespassing(const Actor *actor) { return ((actor->uiFlags >
 class TaskQueueInterface {
 public:
   void QueueCallForHelp(Actor *, Crime *);
-};
-class TrespassPackage {
-public:
-  void ModWarning(int);
 };
 class ExtraDataList {
 public:

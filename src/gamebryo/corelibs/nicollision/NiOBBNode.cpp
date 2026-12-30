@@ -396,9 +396,8 @@ int RayNode::NiOBBNode_FindIntersections(void* self, void* origin, void* dir, vo
 
 // @f4 0x141c03da0
 namespace ns_NiOBBNode_CreateRecursive {
-class NiOBBRoot;
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
-struct NiPoint3{float x,y,z;};struct Leaf_NiOBBLeaf_ctor;
+struct Leaf_NiOBBLeaf_ctor;
 struct NiOBBNode{
 void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;NiOBBNode* left;NiOBBNode* right;void* field98;
 NiOBBNode() throw();static void* operator new(size_t size) throw(){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.Allocate(size,0,false);}

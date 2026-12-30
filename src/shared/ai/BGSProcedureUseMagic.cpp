@@ -37,6 +37,7 @@
 #include "fields/BGSProcedureUseMagicExecState.h"
 #include "types/CustomActorPackageData.h"
 #include "types/IPackageDataAIWorldLocationHandle.h"
+#include "AIProcess.h"
 
 // @f4 0x14070b820
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -137,7 +138,6 @@ uint32_t BGSProcedureUseMagic::GetNumParamsExpected()
 
 // @f4 0x14070b940
 namespace ns_BGSProcedureUseMagic_InitExecState {
-class Actor;
 class BGSProcedureUseMagic;
 
 // The procedure's target as checked here: virtual slot 19 (vtable offset 0x98) says whether it is still usable.
@@ -790,7 +790,6 @@ struct Process {
 	void* high;
 };
 
-class AIProcess;
 struct Actor : MagicCaster {
 	uint8_t pad[0x130 - sizeof(void*)];
 	uint32_t flags;
@@ -2282,7 +2281,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseMagic {
 // The constructor of the factory that registers the BGSProcedureUseMagic creator with the procedure factory
 // manager under its name (class names from RTTI).
 
-class IProcedure;
 class BGSProcedureUseMagic;
 
 template <class Derived, class Base>
@@ -2812,7 +2810,6 @@ bool MagicCaster::MagicCaster_QIsCasting()
 }   // namespace ns_MagicCaster_QIsCasting
 
 // @f4 0x14070ec70
-namespace ns_MagicCaster_QMagicCasterState {
 struct MagicCaster
 {
     uint8_t unk00[0x30];
@@ -2825,7 +2822,6 @@ uint32_t MagicCaster::QMagicCasterState() const
 {
     return eState;
 }
-}   // namespace ns_MagicCaster_QMagicCasterState
 
 // @f4 0x14070ec80
 namespace ns_BGSEquipSlot_QParent {

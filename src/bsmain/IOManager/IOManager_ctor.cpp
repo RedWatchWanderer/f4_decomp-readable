@@ -2,13 +2,8 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "shared/BSTaskManagerTaskCycleComleteEvent.h"
-class _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION {
-  _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-  long lockCount, recursionCount;
-  void *owningThread, *LockSemaphore;
-  size_t SpinCount;
-};
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
 extern "C" __declspec(dllimport) void __stdcall
 InitializeCriticalSection(_RTL_CRITICAL_SECTION *);
 extern MemoryManager MemoryManager_Instance_cbuffer;

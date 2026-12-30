@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <new>
 #include "TESForm.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x140044970
 namespace ns_InitActionI_Append {
@@ -292,7 +293,6 @@ template void InitActionI::ForEach<UnlinkInitActionFunc>(const UnlinkInitActionF
 
 // @f4 0x140045ee0
 namespace ns_TESObjectREFR_GetExtraData {
-struct BSReadWriteLock;
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 
@@ -314,7 +314,6 @@ struct ExtraDataList {
     uint8_t lock[8];
 };
 
-struct TableEntry;
 TableEntry* BaseExtraList_GetExtraData(void* table, bool create);
 
 struct TESObjectREFR {

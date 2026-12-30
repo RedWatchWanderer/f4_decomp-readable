@@ -255,11 +255,6 @@ struct hkpSetupStabilizationAtom : public hkpConstraintAtom {
     float m_maxAngImpulse;           // +08
     float m_maxAngle;                // +0C
 };
-struct hkp2dAngConstraintAtom : public hkpConstraintAtom {
-    HK_FORCE_INLINE hkp2dAngConstraintAtom() : hkpConstraintAtom(TYPE_2D_ANG) {}
-    unsigned char m_freeRotationAxis;        // +02
-    unsigned char m_padding[13];
-};
 struct hkpBallSocketConstraintAtom : public hkpConstraintAtom {
     HK_FORCE_INLINE hkpBallSocketConstraintAtom() : hkpConstraintAtom(TYPE_BALL_SOCKET)
     {

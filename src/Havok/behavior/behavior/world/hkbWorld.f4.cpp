@@ -13,18 +13,14 @@
 #include "hkbGeneratorOutput.h"
 #include "hkbContext.h"
 #include "types/hkbSceneModifierUtils.h"
+#include "types/hkClass.h"
+#include "types/hkbPhysicsInterface.h"
+#include "types/hkbAttachmentInstance.h"
+#include "types/hkbEventPayload.h"
+#include "types/hkbAttachmentManager.h"
 
 // @f4 0x1418c0d80
 namespace ns_hkbWorld_ctor {
-class hkMemoryAllocator
-{
-  public:
-    virtual ~hkMemoryAllocator();
-    virtual void *blockAlloc(int) = 0;
-    virtual void blockFree(void *, int) = 0;
-    virtual void *bufAlloc(int &) = 0;
-    virtual void bufFree(void *, int) = 0;
-};
 struct hkContainerHeapAllocator
 {
     struct Allocator;
@@ -86,7 +82,6 @@ template <> struct hkIsPodType<hkMatrix4f>
 };
 
 
-class hkClass;
 
 class __declspec(novtable) hkReferencedObject : public hkBaseObject
 {
@@ -203,10 +198,6 @@ class hkCriticalSection
     }
 };
 static_assert(sizeof(hkCriticalSection) == 40, "critical section size");
-class hkbPhysicsInterface : public hkReferencedObject
-{
-};
-struct hkbAttachmentInstance;
 class hkbAttachmentManager
 {
   public:
@@ -225,7 +216,6 @@ class hkbAttachmentManager
     }
 };
 static_assert(sizeof(hkbAttachmentManager) == 32, "attachment manager size");
-class hkbEventPayload;
 class hkbNode;
 static_assert(sizeof(hkbEvent) == 24, "event size");
 class hkbSharedEventQueue
@@ -511,7 +501,6 @@ template<> struct hkIsPodType<hkMatrix4f>
 };
 
 
-class hkClass;
 
 
 
@@ -675,7 +664,6 @@ public:
 
 class hkbSymbolLinker {};
 class hkbPhysicsInterface;
-class hkbAttachmentManager;
 class hkbAnimationBindingSet;
 
 class hkbBehaviorGraph {
@@ -1332,7 +1320,6 @@ extern "C" {
 }
 
 class hkbNode { public: void** vtbl; };
-class hkbEventPayload { public: void** vtbl; };
 
 class hkbEvent {
 public:

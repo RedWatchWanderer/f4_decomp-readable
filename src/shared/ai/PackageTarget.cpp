@@ -13,6 +13,7 @@
 #include "TESObjectREFR.h"
 #include "shared/HandleManager.h"
 #include "fields/PackageTarget.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140729090
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -548,8 +549,6 @@ void* PackageTarget::GetTargLinkedRefKeyword() { return eTargType == 3 ? pObject
 }   // namespace ns_PackageTarget_GetTargLinkedRefKeyword
 
 // @f4 0x140729600
-namespace ns_PackageTarget_GetTargKeyword {
-class BGSKeyword;
 struct PackageTarget {
     unsigned char eTargType;
     char m_pad_0x1[0x7];
@@ -558,7 +557,6 @@ struct PackageTarget {
 };
 
 void* PackageTarget::GetTargKeyword() { return eTargType == 7 ? pObject : 0; }
-}   // namespace ns_PackageTarget_GetTargKeyword
 
 // @f4 0x140729620
 namespace ns_PackageTarget_SetTargType {

@@ -68,6 +68,10 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "types/ParentSpaceNode.h"
+#include "NiPoint3A.h"
+#include "AIProcess.h"
+#include "types/TESObjectCELL.h"
+#include "shared/CreatedObject.h"
 
 // @f4 0x140767ed0
 namespace ns_Pathfind_lambda_3917b636_operator_call {
@@ -606,7 +610,6 @@ struct BSPathingCell {
 };
 
 // Values handed back to the caller.
-class BSNavmeshInfo;
 struct BSPathingLocation {
     float Location_x;
     float Location_y;
@@ -619,14 +622,7 @@ struct BSPathingLocation {
     uint8_t uiClientData;
 };
 
-// Source block copied into the settings.
-struct NiPoint3A {
-    float x;
-    float y;
-    float z;
-};
 
-class AIProcess;
 struct Actor {
     uint8_t pad00[0xd0];
     NiPoint3A data_Location;
@@ -965,7 +961,6 @@ extern "C" void NavMeshInfoMap_FindNavMeshInfoForCellKey(void* a, void* b, uint3
 extern "C" void NavMeshInfoMap_FindNavMeshInfoForCell(void* a, void* b);
 extern "C" void* tes_2;
 
-class TESObjectCELL;
 struct TESObjectREFR {
     uint8_t unk00[0xb8];
     TESObjectCELL* pParentCell;
@@ -1473,7 +1468,6 @@ namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSTSmartPointer 
 extern float real_ff7fffff;
 extern float real_7f7fffff;
 
-class BSNavmeshInfo;
 struct BSPathingLocation
 {
     float x;
@@ -2079,7 +2073,6 @@ namespace ns_Pathing_GetPathingCell_TESObjectCELL_TESWorldSpace {
 
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
-class NiPoint3 { public: float x, y, z; };
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class P> class BSTSmartPointer { public: T* pPtr; };
@@ -2269,15 +2262,8 @@ inline MemoryManager& GetMemoryManager() {
     return MemoryManager_Instance_cbuffer;
 }
 
-struct CreatedObject;
 CreatedObject* PathingDoor_ctor(void* memory, uint32_t id);
 
-struct TESObjectREFR {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-};
 
 // Creates a 0x78-byte object for source's id; null when out of memory.
 CreatedObject* Pathing_MakePathingDoor_TESObjectREFR(Pathing* unused, TESObjectREFR* source) {
@@ -6100,10 +6086,6 @@ namespace ns_BSPathfindingTemporary_PathingRequestClosePoint_dtor {
 struct Object;
 class IValidateGoalFunctor;
 
-struct BSPathingLocation
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -7355,7 +7337,6 @@ struct NiPoint3
     { }
 };
 
-class TESObjectREFR;
 struct TeleportLink
 {
     TESObjectREFR* pDoor;                     // 0x00
@@ -7386,7 +7367,6 @@ uint32_t BSTArray_TeleportLink_BSTArrayHeapAllocator_Add(TeleportLinkArray* arr,
 namespace ns_BSTArray_Add_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* allocator;

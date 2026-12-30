@@ -48,7 +48,6 @@ void hkbComputeRotationToTargetModifier_getInternalState(Source* src, Dest* dst)
 }
 
 // @f4 0x141fcabb0
-namespace ns_hkbComputeRotationToTargetModifier_setInternalState {
 
 
 // The internal state of the rotation-to-target modifier: the reference-counted base, then the
@@ -74,7 +73,6 @@ void hkbComputeRotationToTargetModifier::setInternalState(hkReferencedObject con
         static_cast<const hkbComputeRotationToTargetModifierInternalState&>(internalStateIn);
     *(__m128*)&m_rotationOut = *(__m128*)&state.m_rotationOut;
 }
-}   // namespace ns_hkbComputeRotationToTargetModifier_setInternalState
 
 // @f4 0x141fcabc0
 struct Object;

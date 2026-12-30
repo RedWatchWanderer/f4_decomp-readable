@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "shared/Member8_Object.h"
+#include "BSFixedString.h"
 
 // @f4 0x142050220
 namespace ns_UIMessage_ctor_BSFixedString {
@@ -75,10 +76,6 @@ void UIMessage_SetMenuAndType(Object* apThis, void*, unsigned int auiArg2)
 
 // @f4 0x1420502b0
 namespace ns_UIMessage_ctor {
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct UIMessage
 {

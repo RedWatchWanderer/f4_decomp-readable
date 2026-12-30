@@ -18,6 +18,9 @@
 #include "types/hknpMotionIdBaseDiscriminant.h"
 #include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
 #include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hknpSolverIdDiscriminant.h"
+#include "types/hknpSurfaceVelocity.h"
+#include "types/hknpShapeSignals.h"
 
 // @f4 0x141782da0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -30,8 +33,6 @@ namespace ns_hknpConvexCompositeCollisionDetector_getMaximumLinearTim {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 class hknpConvexCompositeCollisionDetector;
-struct hknpSolverIdDiscriminant;
-class hknpSurfaceVelocity;
 class hknpConvexCompositeCollisionDetector : public hknpCompositeCollisionDetector
 {
 public:
@@ -908,10 +909,6 @@ struct hknpCollisionCache
     hkUint16 m_qualityFlagsOrTriggerFlags;
 };
 
-struct hkPackedUnitVector8
-{
-    hkUint32 m_packed;
-};
 
 struct hknpGskCollisionCache : hknpCollisionCache
 {
@@ -1262,7 +1259,6 @@ public:
 
 struct hknpShapeCollector;
 namespace hknpShapeType { enum Enum : int; }
-class hknpShapeSignals;
 struct hkcdGsk { struct Cache; };
 template<class T> class hkBlockStream { public: class Writer; };
 struct __declspec(align(16)) hknpShape : hkReferencedObject {

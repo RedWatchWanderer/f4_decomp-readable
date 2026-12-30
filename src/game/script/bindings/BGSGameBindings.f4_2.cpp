@@ -7,6 +7,10 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "types/BGSListForm.h"
+#include "types/ScrapHeap.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1413c05f0
 namespace ns_GameScript_st_Game_FindClosestReferenceOfAnyTypeInList {
@@ -15,7 +19,6 @@ void BSTArrayBase_dtor(BSTArrayBase* apArray);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* apArray, const BSTArrayBase::IAllocatorFunctor& arAllocator, uint32_t auiCapacity, uint32_t auiItemSize);
 
 // The thread scrap-heap block of a BSTArray.  src: PC_PDB_2019 (BSScrapArrayAllocator)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -61,38 +64,8 @@ public:
 };
 
 
-// src: PC_PDB_2019 (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement((long*)&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    unsigned int uiRefCount;
-};
 
 
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-template <class T> class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSFixedString
 {
@@ -166,10 +139,6 @@ class TESBoundObject : public TESForm
 {
 };
 
-// src: PC_PDB_2019 (TESObjectREFR)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 template <int I, int J> class BSUntypedPointerHandle
 {
@@ -350,7 +319,6 @@ void BSTArrayBase_dtor(BSTArrayBase* apArray);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* apArray, const BSTArrayBase::IAllocatorFunctor& arAllocator, uint32_t auiCapacity, uint32_t auiItemSize);
 
 // The thread scrap-heap block of a BSTArray.  src: PC_PDB_2019 (BSScrapArrayAllocator)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -396,38 +364,8 @@ public:
 };
 
 
-// src: PC_PDB_2019 (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement((long*)&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    unsigned int uiRefCount;
-};
 
 
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-template <class T> class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSFixedString
 {
@@ -501,10 +439,6 @@ class TESBoundObject : public TESForm
 {
 };
 
-// src: PC_PDB_2019 (TESObjectREFR)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 template <int I, int J> class BSUntypedPointerHandle
 {

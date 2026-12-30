@@ -25,6 +25,8 @@
 #include "TESForm.h"
 #include "fields/BGSStoryManagerQuestNode.h"
 #include "types/BGSStoryManagerBranchNode.h"
+#include "types/BGSStoryManagerNodeBase.h"
+#include "types/TESConditionItem.h"
 
 // @f4 0x1407f4ec0
 namespace ns_BGSStoryManagerQuestNode_RemoveChild {
@@ -2929,9 +2931,6 @@ void BSTScatterTableKernel_NoOpFunctor_TESQuest_float()
 namespace ns_BGSStoryManagerQuestNode_QChildCount {
 // Stand-in for the object whose int field at 0x58 is read.
 class TESFileArray;
-class BGSStoryManagerBranchNode;
-class BGSStoryManagerNodeBase;
-class TESConditionItem;
 struct BGSStoryManagerQuestNode {
     void* unk00;
     TESFileArray* SourceFiles;

@@ -10,6 +10,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorTreeLinkNode.h"
 
 // @f4 0x1410c9390
 namespace ns_CombatBehaviorTree_lambda_3917b636_operator_call {
@@ -477,10 +478,6 @@ TreeBuilder* CombatBehaviorTree_TreeBuilder_ctor(TreeBuilder* apThis, unsigned _
 
 // @f4 0x1410c9cb0
 namespace ns_CombatBehaviorTreeLinkNode_dtor {
-struct CombatBehaviorTreeLinkNode {
-    uint8_t pad0[0x28];
-    uintptr_t vtable;
-};
 
 void BSFixedString_dtor(CombatBehaviorTreeLinkNode* obj);
 void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeLinkNode* obj);

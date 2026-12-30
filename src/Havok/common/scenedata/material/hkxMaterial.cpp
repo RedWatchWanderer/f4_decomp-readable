@@ -81,7 +81,6 @@ unsigned int hkxMaterial::getProperty(int propertyName) const
 }   // namespace ns_hkxMaterial_getProperty
 
 // @f4 0x141ab6060
-namespace ns_hkxMaterial_hasProperty {
 // src: PC_PDB_2019 0x141ab6060
 
 
@@ -113,7 +112,6 @@ hkBool hkxMaterial::hasProperty(int key) const
     }
     return false;
 }
-}   // namespace ns_hkxMaterial_hasProperty
 
 // @f4 0x141ab6630
 struct Object;

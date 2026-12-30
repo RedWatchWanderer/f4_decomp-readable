@@ -499,7 +499,6 @@ struct TESClimate;
 struct Moon;
 struct Object4;
 
-class NiNode;
 struct Sky
 {
     uint8_t pad0[0x10];

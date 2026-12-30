@@ -10,6 +10,7 @@
 #include "shared/BSTArrayIteratorBase.h"
 #include "types/ScrapHeap.h"
 #include "types/BGSBaseAlias.h"
+#include "types/TESQuestStageItemDoneEvent.h"
 class TESQuest;
 namespace BSCRC32 {
 void GenerateCRC(unsigned &, unsigned, unsigned) throw();
@@ -118,11 +119,6 @@ public:
   virtual ~BSTEventSink() {}
   virtual BSEventNotifyControl ProcessEvent(const E &arEvt,
                                             BSTEventSource<E> *) = 0;
-};
-struct TESQuestStageItemDoneEvent {
-  unsigned uiQuestFormID;
-  unsigned short usStageID;
-  unsigned char ucItemID;
 };
 struct TESQuestStartStopEvent {
   unsigned uiQuestFormID;

@@ -13,6 +13,7 @@
 #include "shared/HandleManager.h"
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "types/BGSInventoryItem.h"
+#include "types/BaseExtraList.h"
 
 class NiAVObject;
 class TESActorBase;
@@ -40,13 +41,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// src: reasoned (BaseExtraList layout)
-struct BaseExtraList
-{
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    void* pPresence;
-};
 
 // src: reasoned (ExtraDataList layout)
 class ExtraDataList

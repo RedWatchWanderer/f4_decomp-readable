@@ -388,15 +388,7 @@ namespace ns_BGSProcedureSit_Process {
 
 
 
-// src: PDB 1.10.155
-struct IPackageDataAIWorldLocationHandle : IAIWorldLocationHandle, IPackageData
-{
-};
 
-// src: PDB 1.10.155
-struct IAITarget : IPackageDataAIWorldLocationHandle
-{
-};
 
 struct BGSProcedureActivateExecState;
 struct TESQuest;

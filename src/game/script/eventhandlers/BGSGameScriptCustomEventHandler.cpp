@@ -5305,10 +5305,6 @@ void BSTSmartPointer_CustomEventTargets_BSTSmartPointerIntrusiveRefCount_dtor(Re
 
 // @f4 0x141318fe0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d238acb2_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -5330,10 +5326,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_d238acb2_dtor()
 
 // @f4 0x141319000
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_56f6ce5b_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -5355,10 +5347,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_56f6ce5b_dtor()
 
 // @f4 0x141319020
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_68ae5d28_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -5380,10 +5368,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_68ae5d28_dtor()
 
 // @f4 0x141319040
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_a57a479d_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -5405,10 +5389,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_a57a479d_dtor()
 
 // @f4 0x141319060
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e2db3016_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -5430,10 +5410,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_e2db3016_dtor()
 
 // @f4 0x141319080
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ba104fb8_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];

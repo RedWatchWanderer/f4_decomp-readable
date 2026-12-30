@@ -241,35 +241,7 @@ unsigned char NiBlendAccumTransformInterpolator::AddInterpInfo(
 namespace ns_NiBlendAccumTransformInterpolator_RemoveInterpInfo {
 extern const float real_ff7fffff;
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
 
-    NiPoint3& operator=(const NiPoint3& source)
-    {
-        x = source.x;
-        y = source.y;
-        z = source.z;
-        return *this;
-    }
-};
-
-struct NiQuaternion {
-    float m_fW;
-    float x;
-    float m_fY;
-    float m_fZ;
-
-    NiQuaternion& operator=(const NiQuaternion& source)
-    {
-        m_fW = source.m_fW;
-        x = source.x;
-        m_fY = source.m_fY;
-        m_fZ = source.m_fZ;
-        return *this;
-    }
-};
 
 struct NiQuatTransform {
     NiPoint3 translation;

@@ -54,6 +54,12 @@
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
+#include "types/bhkNPCollisionObject.h"
+#include "NiPointer.h"
+#include "types/ScrapHeap.h"
+#include "NiAVObject.h"
+#include "types/bhkICharOrientationController.h"
+#include "types/hknpCharacterStateManager.h"
 
 // @f4 0x141d959d0
 namespace ns_hkMath_quadSin_bhkCharacterController {
@@ -2808,7 +2814,6 @@ void bhkCharacterController::UpdateFalling() // src: PDB 1.10.155
 }   // namespace ns_bhkCharacterController_UpdateFalling
 
 // @f4 0x141d9a6c0
-namespace ns_bhkCharacterController_SetVelocityModifier {
 struct bhkCharacterController {
     char unknown0[0x180];
     __m128 velocity;
@@ -2843,7 +2848,6 @@ void bhkCharacterController::SetVelocityModifier(const __m128* input, float time
         }
     }
 }
-}   // namespace ns_bhkCharacterController_SetVelocityModifier
 
 // @f4 0x141d9a750
 namespace ns_bhkCharacterController_ApplyVelocityMod {
@@ -3383,12 +3387,9 @@ void bhkCharacterController_HoldCollisionObjectResources(uint64_t self, uint64_t
 
 // @f4 0x141d9c720
 namespace ns_bhkCharacterController_Init {
-class NiAVObject;
-class bhkICharOrientationController;
 
 // Character setup description filled in by the caller.  // src: PDB 1.10.155
 class bhkWorld;
-class hknpCharacterStateManager;
 struct bhkCharacterControllerCinfo
 {
     void** vftable;                 // 0x000
@@ -6781,11 +6782,6 @@ extern "C" {
     void BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_dtor(void* param);
 }
 
-struct bhkNPCollisionObject {
-    void* vtable;
-    int32_t m_uiRefCount;
-    uint32_t pad;
-};
 
 struct RefCountedVTable {
     void* unk_0;
@@ -8578,20 +8574,8 @@ void BSTScatterTableHeapAllocator_Deallocate_DamageImpactData(void* apArg1, void
 // @f4 0x141da3e00
 namespace ns_BSTArray_DestructItems_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator {
 
-template <class T> class NiPointer
-{
-public:
-	~NiPointer()
-	{
-		if (m_pObject)
-			m_pObject->DecRefCount();
-	}
-	T* m_pObject;
-};
 
-class bhkNPCollisionObject : public NiRefObject {};
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -10226,16 +10210,7 @@ void DestroyINISetting_fGoodPosCheckDepth_HAVOK()
 
 // @f4 0x142c000d0
 namespace ns_atexit_fStepHeightModifier {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fStepHeightModifier;

@@ -28,6 +28,7 @@
 #include "types/UIMessage.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "shared/BGSLocalizedString.h"
+#include "BSSoundHandle.h"
 
 // @f4 0x140bc6dd0
 namespace ns_TerminalMenu_ctor {
@@ -1046,20 +1047,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 };
 
 
-// src: PC_PDB_2019 0x141ac8040 (Play); src: PDB 1.10.155 (members; Stop under its placeholder: the shared map has no name for it)
-class BSSoundHandle
-{
-public:
-    bool Play();
-
-    // src: PDB 1.10.155 BSSoundHandle::Stop
-    bool Stop();
-
-protected:
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 
 // src: PDB 1.10.155 (the virtual destructor; the size, 0x10; its Scaleform FunctionHandler base is left out)
 class SWFToCodeFunctionHandler

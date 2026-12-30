@@ -24,6 +24,8 @@
 #include "types/NiCollisionObject.h"
 #include "types/BSGeometry.h"
 #include "types/NiRTTI.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x1427d0380
 namespace ns_BSFadeNode_CreateClone {
@@ -745,9 +747,6 @@ float BSFadeNode_QMeshLODLevel2Fade(int32_t index)
 namespace ns_BSFadeNode_FindParentFadeNode {
 class BSFadeNode;
 class NiNode;
-class NiSwitchNode;
-class NiTimeController;
-struct NiRTTI;
 namespace BSStringPool { struct Entry; }
 
 

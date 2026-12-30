@@ -12481,10 +12481,6 @@ inline void ReleaseMemory(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
 }
 
-struct BSFixedString
-{
-    const char* pData;
-};
 
 void BSFixedString_dtor(BSFixedString* name);
 

@@ -381,7 +381,6 @@ struct hkxAttribute;
 struct Object2;
 struct Object3;
 
-class hkReferencedObject;
 struct hkxAttribute
 {
     uint8_t pad0[0x8];

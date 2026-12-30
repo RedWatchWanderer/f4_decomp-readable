@@ -222,7 +222,6 @@ bool BSDirectoryMonitorThread_Init(void* thread)
 }
 
 // @f4 0x1428e0520
-namespace ns_BSDirectoryMonitorThread_Suspend {
 struct BSDirectoryMonitorThread {
     char pad00[0x50];
     HANDLE done;     // 50
@@ -240,7 +239,6 @@ void BSDirectoryMonitorThread::Suspend()
     WaitForSingleObject(done, INFINITE);
     bSuspended = false;
 }
-}   // namespace ns_BSDirectoryMonitorThread_Suspend
 
 // @f4 0x1428e0560
 namespace ns_BSDirectoryMonitorThread_ThreadProc {

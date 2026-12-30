@@ -13,6 +13,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiNode.h"
 #include "NiAVObject.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1401fe530
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -91,18 +92,6 @@ public:
 
 
 class NiTimeController;
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-    NiExtraData* GetExtraData(const BSFixedString& arName) const;
-
-    unsigned int m_uiRefCount; // 0x08
-    unsigned int uiPad0C;      // 0x0C
-    BSFixedString m_kName;     // 0x10
-    NiTimeController* m_spControllers;     // 0x18
-    NiExtraDataContainer* m_extra;             // 0x20
-};
 
 
 struct BSIntrusiveRefCounted

@@ -42,6 +42,8 @@
 #include "types/BGSDecalGroup.h"
 #include "types/BGSImpactDataSet.h"
 #include "types/BGSImpactManager.h"
+#include "types/MagicCaster.h"
+#include "types/BSTempEffectParticle.h"
 
 // @f4 0x140fcc3b0
 namespace ns_Projectile_Update {
@@ -825,7 +827,6 @@ namespace ns_Projectile_CastSpell {
 
 
 struct HitData;
-struct MagicCaster;
 struct MagicItem;
 struct Actor;
 
@@ -1067,7 +1068,6 @@ class ActorCause;
 class BGSHazard;
 class BGSImpactData;
 class BGSMaterialType;
-class BSTempEffectParticle;
 class MagicItem;
 class NiCamera;
 class TESObjectCELL;

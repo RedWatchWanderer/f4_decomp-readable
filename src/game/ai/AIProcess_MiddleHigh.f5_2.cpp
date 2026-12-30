@@ -17,6 +17,8 @@
 #include "TESForm.h"
 #include "shared/BSTArrayIterator.h"
 #include "types/BGSAction.h"
+#include "types/MiddleLowProcessData.h"
+#include "types/ActiveEffect.h"
 
 // @f4 0x140e83a60
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -377,7 +379,6 @@ struct MiddleHighProcessData
     bhkRagdollPenetrationUtil* spPenetrationDetectUtil;
 };
 
-class MiddleLowProcessData;
 class AIProcess
 {
 public:
@@ -628,12 +629,6 @@ enum ForEachResult
 };
 }
 
-// The commanded actor's AI state; only the priority the search compares is named.
-struct ActiveEffect
-{
-    char cPad00[0x78];
-    float fElapsedSeconds;   // 0x78
-};
 
 // src: PC_PDB_2019 (CommandedActorData, 16 bytes: the actor's handle, then its state)
 struct CommandedActorData

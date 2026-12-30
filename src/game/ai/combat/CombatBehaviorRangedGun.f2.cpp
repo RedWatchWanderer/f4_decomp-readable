@@ -20,6 +20,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "shared/TESObjectWEAP.h"
 #include "types/CombatBehaviorContextGun.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x14088e990
 namespace ns_CombatBehaviorContextGun_Update {
@@ -970,7 +971,6 @@ bool CombatBehaviorContextGun::CheckDetection() const {
 
 // @f4 0x14088fb00
 namespace ns_CombatBehaviorContextGun_CheckShouldReload {
-class TESObjectCELL;
 
 
 class BSHandleRefObject {
@@ -1585,7 +1585,6 @@ void CombatBehaviorGunBurstFire::Update()
 
 // @f4 0x140890da0
 namespace ns_CombatBehaviorGunFire_Update {
-class TESObjectCELL;
 enum ATTACK_STATE_ENUM {};
 
 

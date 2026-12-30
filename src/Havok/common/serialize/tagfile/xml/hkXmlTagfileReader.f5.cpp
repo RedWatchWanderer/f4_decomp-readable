@@ -9,6 +9,7 @@
 #include "types/hkDataArray.h"
 #include "types/hkDataArrayImpl.h"
 #include "types/hkDataClass_MemberInfo.h"
+#include "types/hkDataObject_Value.h"
 
 // @f4 0x1417ed300
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
@@ -147,7 +148,6 @@ typedef const _hkDataObject_MemberHandle* hkDataObject_MemberHandle;
 typedef int hkDataObject_Iterator;
 typedef hkTypeManager::Type* hkDataObject_Type;
 
-class hkDataObject_Value;
 
 
 // src: Havok 2014.1.0 Common/Serialize/Data/hkDataObjectImpl.h:23

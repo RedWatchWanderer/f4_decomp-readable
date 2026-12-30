@@ -38,6 +38,12 @@
 #include "types/BGSScene.h"
 #include "types/BGSListForm.h"
 #include "types/ActorKnowledge.h"
+#include "types/BGSWorldLocation.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BSAnimationUpdateData.h"
+#include "types/BSFaceGenNiNode.h"
+#include "types/BSMovementDataChangedEvent.h"
 
 class TESObjectREFR;
 
@@ -106,15 +112,6 @@ enum ACTOR_LIFE_STATE
 };
 
 
-// src: PDB 1.10.155 (the members at their offsets, the size, 0x18)
-class BGSWorldLocation
-{
-public:
-    BGSWorldLocation(const BGSWorldLocation& aLocation) : Point(aLocation.Point), pSpace(aLocation.pSpace) {}
-
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 // src: PDB 1.10.155 (Clear, DestructItems of the scrap-allocated array; its destructor frees the buffer)
 
@@ -242,12 +239,7 @@ class ActorValueInfo;
 class AlchemyItem;
 enum BIPED_OBJECT;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
-class BSAnimationGraphManager;
-struct BSAnimationUpdateData;
 enum BSEventNotifyControl;
-class BSFaceGenNiNode;
-struct BSMovementDataChangedEvent;
 struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
 class BShkbAnimationGraph;

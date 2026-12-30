@@ -475,7 +475,6 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 class BGSHazard;
 class TESObjectCELL;
 class TESBoundObject;
-class NiPoint3;
 class NiLight;
 
 template <class T>

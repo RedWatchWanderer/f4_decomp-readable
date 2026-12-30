@@ -44,6 +44,7 @@
 #include "types/BGSObjectInstanceExtra.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSExplosionData.h"
+#include "types/TESLeveledList.h"
 
 // @f4 0x140fa9d90
 namespace ns_Explosion_Manager_Add {
@@ -931,8 +932,6 @@ class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 class TESBoundObject;
 class TESDataHandler;
-class TESForm;
-class TESLeveledList;
 struct TESWorldSpace;
 struct TESObjectCELL;
 struct RefCount {
@@ -1314,13 +1313,6 @@ struct ContextScope
     uint32_t saved;
 };
 
-struct NiPoint3A
-{
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 struct Explosion
 {
@@ -2732,7 +2724,6 @@ template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
     BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
     unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 class TESObjectREFR;
 class Actor;
 class HandleManager;

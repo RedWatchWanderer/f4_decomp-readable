@@ -37,6 +37,8 @@
 #include "types/BGSPrimitive.h"
 #include "types/INTERIOR_DATA.h"
 #include "types/NavMeshArray.h"
+#include "types/TESFullName.h"
+#include "types/TESObjectLAND.h"
 
 // @f4 0x140cec500
 namespace ns_BGSSaveLoadThread_ExecuteTask {
@@ -1828,12 +1830,6 @@ public:
 
 
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    const char* pFullName;
-};
 
 namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
@@ -1843,7 +1839,6 @@ struct lambda_50a8b7ee28d5089266454c6919cbed2f
 {
 };
 
-class TESObjectLAND;
 class TESObjectCELL : public TESForm, public TESFullName
 {
 public:

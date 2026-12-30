@@ -19,6 +19,7 @@
 #include "NiPointer.h"
 #include "shared/NiRefObj.h"
 #include "types/BSTempEffect.h"
+#include "shared/ProcessLists.h"
 
 // @f4 0x140738da0
 namespace ns_BSTempEffectWeaponBlood_lambda_b4f61d57_operator_call {
@@ -78,7 +79,6 @@ int BSTempEffectWeaponBlood_lambda_8070c6ed_operator_call(CheckAll* state, Unuse
 // @f4 0x140738e40
 namespace ns_BSTempEffectWeaponBlood_ctor {
 struct BSTempEffectWeaponBlood;
-struct NiAVObject;
 
 struct BSTempEffectWeaponBlood
 {
@@ -88,11 +88,6 @@ struct BSTempEffectWeaponBlood
     int fBloodAmount; // +0x38
 };
 
-struct NiAVObject
-{
-    uint8_t pad0[0x8];
-    int m_uiRefCount; // +0x8
-};
 
 
 extern unsigned char BSTempEffectWeaponBlood_vftable[];
@@ -128,7 +123,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& crc, unsigned __int64 data, unsigned int seed);
 }
 
-class ProcessLists;
 
 
 class BSTempEffectWeaponBlood : public BSTempEffect

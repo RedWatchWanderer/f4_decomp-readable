@@ -8,6 +8,7 @@
 #include "shared/hkSubString.h"
 #include "havok_base.h"
 #include "types/hkTrackerTypeTreeNode.h"
+#include "types/hkTrackerTypeTreeCache.h"
 
 // @f4 0x141ac6290
 namespace ns_hkTrackerTypeTreeParser_parseType_char {
@@ -18,12 +19,6 @@ namespace hkString
     int strLen(const char* s);
 }
 
-class hkTrackerTypeTreeCache
-{
-public:
-    hkBool getTypeExpressionTree(const char* name, const hkTrackerTypeTreeNode** out) const;
-    void setTypeExpressionTree(const char* name, const hkTrackerTypeTreeNode* node);
-};
 
 class hkTrackerTypeTreeParser
 {

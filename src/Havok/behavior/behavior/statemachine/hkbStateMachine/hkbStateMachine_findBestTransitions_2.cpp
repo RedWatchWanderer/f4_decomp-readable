@@ -6,11 +6,11 @@
 #include "types/hkbEventPayload.h"
 #include "types/hkbBehaviorGraphData.h"
 #include "shared/hkPseudoRandomGenerator.h"
+#include "types/hkbSymbolIdMap.h"
 
 // src: PC_PDB_2019 layouts of hkbStateMachine, hkbBehaviorGraph and hkbContext; other members by offset
 
 class hkbStateMachine;
-class hkbSymbolIdMap;
 
 class hkbNode : public hkReferencedObject
 {

@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "types/TESTexture.h"
 
 // @f4 0x1402f0290
 namespace record_detail {
@@ -44,10 +45,6 @@ void ReadNineByteQuartets(record_detail::Quartet* out, record_detail::Reader* re
 
 // @f4 0x1402f04c0
 namespace ns_BGSLensFlareSprite_ctor {
-struct TESTexture
-{
-	char data[0x8];
-};
 
 struct BGSLensFlareSprite
 {
@@ -100,7 +97,6 @@ void BGSLensFlareSprite_StartTextureLoad(BGSLensFlareSprite* apThis)
 }   // namespace ns_BGSLensFlareSprite_StartTextureLoad
 
 // @f4 0x1402f0520
-namespace ns_BGSLensFlareSprite_Load {
 struct BGSLensFlareSprite;
 
 struct BSLensFlareSpriteData
@@ -108,10 +104,6 @@ struct BSLensFlareSpriteData
 	char data[0x40];
 };
 
-struct TESTexture
-{
-	char data[0x8];
-};
 
 struct BGSLensFlareSprite
 {
@@ -147,7 +139,6 @@ unsigned char BGSLensFlareSprite::Load(unsigned __int64 auiArg1)
 	}
 	return 1;
 }
-}   // namespace ns_BGSLensFlareSprite_Load
 
 // @f4 0x1402f05f0
 namespace ns_TESFile_GetChunkDataStructStream_BGSLensFlareSpriteData {

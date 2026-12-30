@@ -3,18 +3,13 @@
 #include <new>
 #include <intrin.h>
 #include "havok_base.h"
+#include "types/hkbLookAtModifierInternalState.h"
 
 // @f4 0x141fd1ae0
 namespace ns_hkbLookAtModifier_createInternalState {
 // src: PC_PDB_2019 0x141fd1ae0 hkbLookAtModifierInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-class hkbLookAtModifierInternalState {
-public:
-  virtual ~hkbLookAtModifierInternalState();
-  unsigned int m_memSizeAndRefCount;
-  hkbLookAtModifierInternalState() : m_memSizeAndRefCount(0xffff0001) {}
-};
 hkbLookAtModifierInternalState* hkbLookAtModifier_createInternalState()
 {
   char* tls = (char*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

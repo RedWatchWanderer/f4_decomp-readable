@@ -15,6 +15,7 @@
 #include "types/hkGeometry.h"
 #include "types/hkLocalFrame.h"
 #include "types/hkRefCountedProperties.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x1414db1e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -37,7 +38,6 @@ namespace hkcdGsk {
 }
 struct hknpAabbQuery;
 struct hknpBodyCinfo;
-struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyQualityIdBaseDiscriminant;
 class hknpCollisionQueryCollector;
 struct hknpMaterialIdBaseDiscriminant;
@@ -64,9 +64,6 @@ struct hknpBodyCinfo
 	hkQuaternionf m_orientation;
 	hkFlags<hknpBody::SpuFlagsEnum,unsigned char> m_spuFlags;
 	hkRefPtr<hkLocalFrame> m_localFrame;
-};
-struct hknpBodyIdBaseDiscriminant
-{
 };
 struct hknpMotionIdBaseDiscriminant
 {

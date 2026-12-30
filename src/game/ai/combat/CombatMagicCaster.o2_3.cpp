@@ -28,6 +28,12 @@
 #include "types/CombatBlackboard.h"
 #include "types/CombatController.h"
 #include "types/EffectItem.h"
+#include "shared/Condition.h"
+#include "shared/FixedString.h"
+#include "shared/CombatRange.h"
+#include "TESForm.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSEquipSlot.h"
 
 // @f4 0x141071b40
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterRestore_CombatObjectBase {
@@ -8299,8 +8305,6 @@ bool CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterScrip
 
 // @f4 0x141076fc0
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterStagger {
-struct Condition;
-struct FixedString;
 struct TimerMap;
 
 struct UpdateTimer
@@ -8750,14 +8754,8 @@ public:
     char pad08[0x38 - 0x8];
 };
 
-struct CombatRange
-{
-    uint32_t fMinRange;
-    uint32_t fMaxRange;
-};
 
 // src: RTTI (vtable ??_7CombatInventoryItemMagic@@6B@)
-class EffectItem;
 class CombatInventoryItemMagic : public CombatInventoryItem_ctor_
 {
 public:
@@ -8835,16 +8833,8 @@ extern void CombatInventoryItem_ctor(void*, const void*);
 class CombatInventoryItemMagic;
 class CombatMagicCasterChameleon;
 
-// Two dwords at +0x4c read and written as one 64-bit value; 4-byte alignment keeps it at 0x4c.
-struct CombatRange {
-    uint32_t fMinRange;
-    uint32_t fMaxRange;
-};
 
 // The base item this clone copies into a fresh allocation (Q5 flagged until include/ has it); src: RTTI.
-class TESForm;
-class TBO_InstanceData;
-class BGSEquipSlot;
 class CombatInventoryItemMagic {
 public:
     __forceinline CombatInventoryItemMagic(const CombatInventoryItemMagic* src) throw() {
@@ -10438,10 +10428,6 @@ void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, b
 void CombatInventoryItem_ctor(void* dst, const void* src);
 }
 
-struct CombatRange {
-    uint32_t fMinRange;
-    uint32_t fMaxRange;
-};
 
 struct CombatMagicItem {
     void* vtable;               // +0x00
@@ -10519,7 +10505,6 @@ struct InventoryExtraData;
 struct MagicItem;
 struct MemoryManager;
 
-class BGSEquipSlot;
 struct CombatInventoryItem {
     const void* dispatch;
     int32_t references;
@@ -10531,10 +10516,6 @@ struct CombatInventoryItem {
     uint32_t state;
 };
 
-struct CombatRange {
-    uint32_t fMinRange;
-    uint32_t fMaxRange;
-};
 
 struct ArmorStaffItem {
     CombatInventoryItem base;
@@ -10881,10 +10862,6 @@ extern void MemoryManager_UpdateInitState(void* state, uint32_t* flag);
 extern void* MemoryManager_Allocate(void* state, uint32_t size, uint32_t align, uint32_t flags);
 extern void CombatInventoryItem_ctor(void* self, const void* source);
 
-struct CombatRange {
-    uint32_t fMinRange;
-    uint32_t fMaxRange;
-};
 
 struct CombatInventoryItemMagic {
     void* vtable;

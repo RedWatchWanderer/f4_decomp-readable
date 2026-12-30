@@ -23,10 +23,11 @@
 #include "types/hkbSymbolLinker.h"
 #include "types/hkbSymbolIdMap.h"
 #include "types/hkbEventPayload.h"
+#include "types/hkbBehaviorGraphData.h"
+#include "shared/hkPseudoRandomGenerator.h"
 
 // @f4 0x1418b1cc0
 namespace ns_hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_hkbBehaviorGraph {
-class hkbSymbolLinker;
 class Allocator {
 public:
     virtual void Slot0();
@@ -231,7 +232,6 @@ namespace ns_hkbBehaviorLinkingUtils_linkBehaviorEvents {
 extern "C" void* hkbSymbolLinker_link(void* self, void* a, uint32_t b);
 extern "C" void hkbBehaviorGraph_setEventIdMap(void* self, void* p);
 
-class hkbBehaviorGraphData;
 struct hkbBehaviorGraph {
     uint8_t unk00[0xc8];
     hkbBehaviorGraphData* m_data;
@@ -360,7 +360,6 @@ struct hkbBehaviorGraphData {
 class hkbVariableBindingSet;
 class hkbNodeInfo;
 class hkbGeneratorSyncInfo;
-class hkPseudoRandomGenerator;
 class hkbGenerator;
 struct hkbBehaviorGraph {
     void* field00;

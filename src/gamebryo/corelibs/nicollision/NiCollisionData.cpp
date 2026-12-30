@@ -11,6 +11,7 @@
 #include "NiAVObject.h"
 #include "shared/NiBoundingVolume.h"
 #include "types/NiOBBRoot.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x141bdffb0
 namespace ns_NiCollisionData_CopyMembers {
@@ -779,11 +780,6 @@ void NiCollisionData::DestroyOBB()
 
 // @f4 0x141be0b90
 namespace ns_NiCollisionData_TestOBBCollisions {
-class NiAVObject;
-struct NiPoint3
-{
-    uint32_t x, y, z;
-};
 
 struct NiOBBRoot
 {
@@ -1034,7 +1030,6 @@ NiCollisionData* NiCollisionData_ctor(NiCollisionData* pThis)
 // @f4 0x141be0f00
 namespace ns_NiCollisionData_FindAncestorWithCollisionData {
 class NiCollisionData;
-class NiCollisionObject;
 struct NiAVObject
 {
     uint8_t unknown000[0x28];

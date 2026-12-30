@@ -9,6 +9,7 @@
 #include <new>
 #include "types/TESRegionSound.h"
 #include "types/TESWeather.h"
+#include "types/TESRegionList.h"
 
 // @f4 0x140f01e40
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -36,10 +37,6 @@ class TESRegionPointList {
 };
 class TESWorldSpace;
 class TESRegion;
-class TESRegionList : public BSSimpleList<TESRegion *> {
-  public:
-    virtual ~TESRegionList();
-};
 class TESObjectCELL {
   public:
     char formState[0x40];

@@ -1,12 +1,8 @@
 // Functions of shared/ai/PackageDataAmbush in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/PackageLocation.h"
 
 // @f4 0x14071fa40
-// An object a package data owns and deletes through its virtual destructor.  src: reasoned
-class PackageLocation {
-public:
-    virtual ~PackageLocation();
-};
 
 // src: RTTI (TESPackageData)
 class TESPackageData {

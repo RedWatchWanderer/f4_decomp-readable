@@ -85,6 +85,7 @@
 #include "NiAVObject.h"
 #include "types/TESRace.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/LEVELED_OBJECT.h"
 
 // @f4 0x140347f60
 namespace ns_TESObjectWEAP_lambda_3763db3e_ctor {
@@ -3495,7 +3496,6 @@ void* TESObjectWEAP_GetFireNodeName()
 // @f4 0x14034cf40
 namespace ns_TESObjectWEAP_GetFireNode {
 // A scene-graph object.  src: reasoned name
-struct NiAVObject;
 
 // The "ProjectileNode" name.  src: traced string
 extern "C" char WEAPON_PROJECTILE_NODE[];
@@ -3509,16 +3509,7 @@ struct TESObjectWEAP {
     NiAVObject* GetFireNode(NiAVObject* pObject, NiAVObject* pNode, bool bFlag);
 };
 
-// The name of an object, hashed by the node lookups.  src: reasoned name
-struct BSFixedString {
-    const void* pData;  // +0x00
-};
 
-// The found node.  src: reasoned name
-struct NiAVObject {
-    uint8_t m_pad00[0x10];
-    BSFixedString m_kName;  // +0x10
-};
 
 // The recursive node search context.  src: reasoned name
 struct NodeSearch {
@@ -16009,23 +16000,8 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_9134dd72(BGSObjectInstanc
 
 // @f4 0x140355e40
 namespace ns_TESLeveledList_ForEachNonListFormRecursive_lambda_0f2050cf {
-struct TESForm {
-    uint8_t pad0[0x14];
-    int iFormID;
-};
 
-struct LEVELED_OBJECT {
-    TESForm* pForm;
-    uint64_t pItemExtra;
-    uint64_t b;
-};
 
-struct TESLeveledList {
-    uint8_t pad0[0x18];
-    LEVELED_OBJECT* pLeveledListA;
-    uint8_t pad20[0x9];
-    uint8_t ucBaseListCount;
-};
 
 TESLeveledList* TESLeveledList_GetFormAsLeveledList(TESForm* item);
 int TESLeveledList_ForEachNonListFormRecursive_lambda_0f2050cf(TESLeveledList* tree, int** key);

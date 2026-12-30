@@ -10,6 +10,8 @@
 #include "NiObject.h"
 #include "types/NiCollisionObject.h"
 #include "types/NiExtraDataContainer.h"
+#include "types/NiTimeController.h"
+#include "NiPointer.h"
 
 // @f4 0x141ba3b50
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
@@ -81,7 +83,6 @@ inline NiBound::NiBound() : m_kCenter(NiAVObject_NullBoundS.m_kCenter), m_fRadiu
 }
 
 
-class NiTimeController;
 class NiObjectNET : public NiObject
 {
 protected:
@@ -94,14 +95,6 @@ protected:
 
 class NiNode;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    T* m_pObject;
-};
 
 template <class T, class Owner>
 class NiTFlags

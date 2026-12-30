@@ -3804,10 +3804,6 @@ BuilderObject::BuilderObject(void* arg)
 
 // @f4 0x141b74470
 namespace ns_BSResource_Archive2_Index_CursorWithEntry_ctor {
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct CursorWithEntry
 {
@@ -4051,10 +4047,6 @@ namespace ns_BSResource_Archive2_Index_Loose_ctor_BSResourceArchive2 {
 struct Arg1;
 struct Loose;
 
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct Arg1
 {
@@ -5970,9 +5962,6 @@ namespace ns_BSTObjectArena_Add_Archive2 {
 // src: PDB 1.10.155
 struct BSStringPoolEntry;
 
-struct BSFixedString {
-    BSStringPoolEntry* pData;
-};
 
 struct ResourceID {
     unsigned int uiFile;

@@ -47,6 +47,8 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "AIProcess.h"
 #include "types/IPackageDataTypeCheck.h"
+#include "types/BGSProcedureFollowExecState.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1406da3c0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1057,7 +1059,6 @@ namespace ns_BGSProcedureFollowExecState_CleanUp {
 struct BGSProcedureCleanUpContext;
 struct Object2_6db2b0;
 struct Object3_6db2b0;
-struct BGSProcedureFollowExecState;
 struct Actor;
 struct Object6_6db2b0;
 struct Object7_6db2b0;
@@ -1078,14 +1079,7 @@ struct Object3_6db2b0
     int m8;
 };
 
-struct BGSProcedureFollowExecState
-{
-    uint8_t pad0[0x6b];
-    unsigned char bWarnToLeave;
-};
 
-class TESObjectCELL;
-class AIProcess;
 struct Actor
 {
     uint8_t pad0[0xb8];
@@ -2063,7 +2057,6 @@ struct RefCounted8 {
     volatile long refCount;
 };
 
-class BSActorPathingMessageQueue;
 class PathingRequest;
 class BSPathingSolution;
 struct BGSProcedureFollowExecState {
@@ -3470,7 +3463,6 @@ bool BSPathingRequest_GetFaceTargetAtGoal(const void* self)
 }
 
 // @f4 0x1406e08c0
-namespace ns_BSPathingGoal_GetGoalAngleToFace {
 struct BSPathingGoal;
 
 struct BSPathingGoal
@@ -3486,7 +3478,6 @@ void BSPathingGoal::GetGoalAngleToFace(float afArg1)
 {
 	BSPathingGoal_GetZAngle(this, &k10, afArg1);
 }
-}   // namespace ns_BSPathingGoal_GetGoalAngleToFace
 
 // @f4 0x1406e08d0
 struct BSPathingRequest_GetGoalAngleToFace_Target

@@ -207,7 +207,6 @@ public:
 };
 
 class hkaSkeletonMapper;
-class hkbAnimationBindingSet;
 class hkbSymbolIdMap;
 class hkbCharacterSetup : public hkReferencedObject
 {

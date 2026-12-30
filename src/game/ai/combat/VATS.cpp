@@ -50,6 +50,18 @@
 #include "types/VATSCameraContext.h"
 #include "types/BSLight.h"
 #include "types/Projectile.h"
+#include "types/WeaponFiredEvent.h"
+#include "types/ProjectileBeginUpdateEvent.h"
+#include "types/TESHitEvent.h"
+#include "types/TESDeathEvent.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/BGSAttackData.h"
+#include "types/BSPathingCell.h"
+#include "types/BSNavmesh.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x140fdf760
 namespace ns_VATS_lambda_3917b636_operator_call {
@@ -193,7 +205,6 @@ struct __declspec(align(16)) DamageImpactData
 
 // src: PC_PDB_2019 class layouts with the 1.10.155 names (the special members; the members at their offsets,
 // pointer-size members of a class type held as plain pointers; the size, 0xe0)
-class BGSAttackData;
 class TBO_InstanceData;
 class __declspec(align(16)) HitData
 {
@@ -614,10 +625,6 @@ struct RefCountedObject {
     volatile long refCount;  // +8
 };
 
-class Projectile;
-class BSLight;
-class TESObjectREFR;
-class Actor;
 class VATSCommand;
 struct VATS {
     void* weaponFiredVtable;          // 0x00
@@ -2002,7 +2009,6 @@ public:
     void UpdateCamera();
 };
 
-class BGSCameraPath;
 class VATSCameraContext {
 public:
     BGSCameraPath* pUnknown00;
@@ -2019,9 +2025,7 @@ extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern NiPoint3 NiPoint3_INFINITY_POINT3;
 
 class TESIdleForm;
-class BSLight;
 class TESObjectREFR;
-class Actor;
 class VATSCommand;
 class VATS {
 public:
@@ -2206,7 +2210,6 @@ inline void ItemArray::Clear() throw()
 }
 
 class TESIdleForm;
-class Actor;
 struct VATS
 {
     char pad00[0x28];
@@ -2251,15 +2254,6 @@ void VATS::VATS_ClearCommandList()
 }   // namespace ns_VATS_ClearCommandList
 
 // @f4 0x140fe3f80
-namespace ns_VATS_GetCurrentCamera {
-class BGSCameraPath;
-class BGSCameraShot;
-struct VATSCameraContext {
-    BGSCameraPath* pForceCameraPath;
-    BGSCameraPath* pCameraPath;
-    void* pCameraList;
-    BGSCameraShot* pCamera;
-};
 
 struct VATS {
     void* f00; void* f08; void* f10; void* f18; void* f20;
@@ -2273,7 +2267,6 @@ BGSCameraShot* VATS::GetCurrentCamera()
 {
     return rCameraContext->pCamera;
 }
-}   // namespace ns_VATS_GetCurrentCamera
 
 // @f4 0x140fe3f90
 namespace ns_VATS_GetCurrentCameraTimer {
@@ -2869,15 +2862,8 @@ void VATS_LoadGame(Component* component, LoadStream* stream)
 namespace ns_VATS_FreeHeadAction {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 
-class BSLight;
-class Projectile;
 class TESIdleForm;
-class VATSCameraContext;
 class VATSCommand;
-class WeaponFiredEvent;
-class ProjectileBeginUpdateEvent;
-class TESHitEvent;
-class TESDeathEvent;
 
 // src: modding community, intrusive pointer policies
 struct BSTSmartPointerIntrusiveRefCount
@@ -2925,8 +2911,6 @@ namespace ActionPoints
 }
 
 // src: PC_PDB_2019 HitData methods and VATS command link
-class bhkNPCollisionObject;
-class BGSAttackData;
 class TESAmmo;
 class HitData
 {
@@ -3488,11 +3472,6 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 };
 
-class VATSCameraContext
-{
-public:
-    void ClearContext();
-};
 
 class TESIdleForm;
 class VATSCommand;
@@ -3804,9 +3783,6 @@ class TESObjectREFR;
 class TESBoundObject;
 class TESFile;
 class TESObjectCELL;
-class BSPathingCell;
-class BSNavmesh;
-class BSNavmeshInfo;
 class BSPathingAvoidNodeArray;
 class BGSInventoryList;
 class ExtraDataList;
@@ -3842,7 +3818,6 @@ public:
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
 
@@ -5125,7 +5100,6 @@ uint32_t BSTArray_Add_VATSCommand(ObjectPointerArray* array, VATSCommand* object
 
 // @f4 0x140fe9cf0
 namespace ns_AddUnique_BSTObjectArenaScrapAlloc_32 {
-class ScrapHeap;
 
 template <unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
@@ -5138,7 +5112,6 @@ class BSPointerHandle {
 };
 
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Allocator, unsigned PageSize>
 class BSTObjectArena : public Allocator {
@@ -8329,7 +8302,6 @@ float VATSCameraContext_ScaleByPlayerMult(float value, const BGSCameraShot& targ
 namespace ns_VATSCameraContext_StartCameraImagespaceMod {
 extern float fVATSImageSpaceTransitionTime_uValue_str;
 
-class NiAVObject;
 class TESImageSpaceModifier;
 
 class ImageSpaceModifierInstanceForm {
@@ -8366,7 +8338,6 @@ public:
     TESImageSpaceModifier* pImageSpaceMod;
 };
 
-class BGSCameraPath;
 class VATSCameraContext {
 public:
     void StartCameraImagespaceMod();

@@ -28,6 +28,7 @@
 #include "BSScaleformExternalTexture.h"
 #include "BSSoundHandle.h"
 #include "types/BGSSoundCategory.h"
+#include "types/MainMenu.h"
 
 // @f4 0x14129fe90
 namespace ns_MainMenu_lambda_3917b636_operator_call {
@@ -566,13 +567,7 @@ void MainMenu::UpdateDLCList(bool flag)
 
 // @f4 0x1412a2280
 namespace ns_MainMenu_DoLoadGame {
-struct MainMenu;
 
-struct MainMenu
-{
-	char pad00[0x230];
-	unsigned int eMainMenuExitCondition;
-};
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 void AppResourceCaching_Pause();
@@ -661,7 +656,6 @@ void MainMenu::ContinueLastSavedGame()
 }   // namespace ns_MainMenu_ContinueLastSavedGame
 
 // @f4 0x1412a23e0
-namespace ns_MainMenu_StartNewGame {
 struct Form {
     uint8_t unk00[0x1a];
     uint8_t type;                   // 0x1a
@@ -674,11 +668,6 @@ struct Player {
     uint8_t unkE02Bit7 : 1;
 };
 
-struct MainMenu {
-    uint8_t unk000[0x230];
-    uint32_t eMainMenuExitCondition;                 // 0x230
-    void StartNewGame();
-};
 
 extern const char* sCharGenQuest_G_uValue_str;
 extern const char str_x_2[];
@@ -716,7 +705,6 @@ void MainMenu::StartNewGame()
     MainMenu_bNewGameSelected = 1;
     EyeTrackingService_bLookAtCamera = 1;
 }
-}   // namespace ns_MainMenu_StartNewGame
 
 // @f4 0x1412a24d0
 namespace ns_MainMenu_ShowGamerTagAndIcon {

@@ -23,6 +23,8 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/ScrapHeap.h"
 #include "types/CombatTargetArc.h"
+#include "types/BGSObjectInstanceExtra.h"
+#include "types/ModelReferenceEffect.h"
 
 // @f4 0x140d19080
 namespace ns_BGSImpactManager_lambda_3917b636_operator_call {
@@ -1270,12 +1272,9 @@ public:
 
 
 // An equipped object of a biped.  src: PC_PDB_2019 (BIPOBJECT)
-class BGSObjectInstanceExtra;
 class TESModel;
 class BGSTextureSet;
-class NiAVObject;
 class WeaponAnimationGraphManagerHolder;
-class ModelReferenceEffect;
 struct BIPOBJECT {
     BGSObjectInstance Parent;
     BGSObjectInstanceExtra* pModExtra;

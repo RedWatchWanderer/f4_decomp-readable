@@ -11,6 +11,8 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BGSPerk.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "types/TESDescription.h"
+#include "types/TESConditionItem.h"
 
 // @f4 0x140c334d0
 namespace ns_PipboyPerksData_Populate {
@@ -197,15 +199,8 @@ class BSFixedStringCS {
     ~BSFixedStringCS();
     BSStringPool::Entry* pData;
 };
-class TESDescription {
-  public:
-    void* component;
-    unsigned uiFileOffset, uiChunkOffset;
-    void* DescriptionText;
-};
 class PipboyObject;
 class PipboyArray;
-class TESConditionItem;
 class BGSPerk : public TESForm {
   public:
     void* fullNameComponent;

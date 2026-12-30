@@ -910,10 +910,6 @@ void BSTArray_BSScript_Variable_BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator
 
 // @f4 0x142719470
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -935,10 +931,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_dtor()
 
 // @f4 0x142719490
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];

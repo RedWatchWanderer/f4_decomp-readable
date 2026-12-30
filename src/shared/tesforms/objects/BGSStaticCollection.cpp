@@ -6971,7 +6971,6 @@ void* BSTScatterTableDefaultKVStorage_QKey_TESBoundObject(void* self) { return s
 void* BSTScatterTableEntry_QKey_TESBoundObject(void* self) { return self; }
 
 // @f4 0x1403050a0
-namespace ns_bhkNPCollisionObject_QPhysicsSystem {
 struct bhkNPCollisionObject
 {
     uint8_t unk00[0x20];
@@ -6984,7 +6983,6 @@ uint64_t bhkNPCollisionObject::QPhysicsSystem() const
 {
     return spSystem;
 }
-}   // namespace ns_bhkNPCollisionObject_QPhysicsSystem
 
 // @f4 0x1403050b0
 // A record of 32-bit values; only the field at offset 0x68 is read here.

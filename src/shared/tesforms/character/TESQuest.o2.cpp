@@ -7946,8 +7946,6 @@ uint32_t TESQuest::TESQuest_QAddIdleToHello() const
 }   // namespace ns_TESQuest_QAddIdleToHello
 
 // @f4 0x1405f5670
-namespace ns_BGSRefAlias_QAliasConditions {
-class TESCondition;
 struct BGSRefAlias {
     uint64_t unk00;
     uint64_t AliasName;
@@ -7964,7 +7962,6 @@ struct BGSRefAlias {
 TESCondition* BGSRefAlias::QAliasConditions() {
     return pConditions;
 }
-}   // namespace ns_BGSRefAlias_QAliasConditions
 
 // @f4 0x1405f5680
 // Stand-in for the pointed-to type until include/ defines it.

@@ -14,13 +14,10 @@
 #include "BaseFormComponent.h"
 #include "shared/FixedString.h"
 #include "TESObjectREFR.h"
+#include "types/TESModel.h"
 
 // @f4 0x14015fd20
 namespace ns_TESModel_ctor {
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct TESModel
 {
@@ -658,12 +655,6 @@ struct ModelQueueOptions {
     uint8_t fallback : 1;
 };
 
-struct TESModel {
-    unsigned char attributes[0x20];
-    uint32_t* pAddonsA;
-    unsigned char flags[2];
-    uint8_t uiNumAddons;
-};
 
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 ResourceBatch** BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(TextureQueue*) throw();

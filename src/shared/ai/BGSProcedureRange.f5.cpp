@@ -25,6 +25,7 @@
 #include "BSHandleRefObject.h"
 #include "types/BSNavmesh.h"
 #include "shared/BSTScatterTableEntry.h"
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x140015280
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -605,7 +606,6 @@ namespace ns_IsStraightPathToPointClearForActor {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class BSNavmeshInfo;
 class BSPathingCell;
 
 

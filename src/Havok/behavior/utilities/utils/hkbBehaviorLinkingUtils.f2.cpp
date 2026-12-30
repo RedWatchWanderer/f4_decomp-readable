@@ -9,6 +9,7 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "shared/hkbVariableBindingSet.h"
 #include "types/hkSemaphore.h"
+#include "types/hkaAnimatedReferenceFrame.h"
 
 // @f4 0x1418b2bf0
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 via hklayout); call shape of hkbBehaviorLinkingUtils::convertAnnotationsToTriggers per projectanarchy_2013 Source\Behavior\Utilities\Utils\hkbBehaviorLinkingUtils.h:109 (declaration only)
@@ -72,7 +73,6 @@
 
 template<class T0, class T1> class hkStringMap;
 struct hkJob;
-class hkaAnimatedReferenceFrame;
 class hkaAnimation;
 class hkaAnimationBinding;
 class hkaAnimationControl;

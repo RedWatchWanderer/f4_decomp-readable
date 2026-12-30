@@ -36,6 +36,7 @@
 #include "types/NiSwitchNode.h"
 #include "types/NiCamera.h"
 #include "types/BSCompoundFrustum.h"
+#include "shared/NiTNewInterface.h"
 
 // @f4 0x14285acb0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -859,20 +860,12 @@ namespace ns_BSLight_ParseObjectAddRadiusRec {
 
 class NiLight;
 class NiNode;
-class NiSwitchNode;
 class BSCullingProcess;
 class BSPortalGraphEntry;
 class BSLight;
 
 
 
-// src: PDB 1.10.155 (members, the size, 0x10)
-class NiRTTI
-{
-public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 // src: PDB 1.10.155 (virtual slots 0 and 2 to 6, the overload pair in descending slot order, the size, 0x10)
 class NiObject : public NiRefObject
@@ -934,11 +927,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the array interface template: its layout)
-template <class TOwner>
-class NiTNewInterface
-{
-};
 
 // src: PDB 1.10.155 (base, members at their offsets, GetSize and GetEffectiveSize, the size, 0x18)
 template <class T, class TInterface>

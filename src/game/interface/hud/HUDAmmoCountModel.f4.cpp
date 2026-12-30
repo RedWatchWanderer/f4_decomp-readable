@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "AIProcess.h"
 #include "types/TESWaterForm.h"
+#include "types/PlayerAmmoCountEvent.h"
 
 // @f4 0x140a19c00
 namespace ns_HUDAmmoCountModel_UpdateAmmoCount {
@@ -105,7 +106,6 @@ struct PlayerAmmoCounts {
 struct HUDExplosiveAmmoCounterData {
   unsigned type, count;
 };
-class PlayerAmmoCountEvent;
 template <class E> class BSTValueEventSource {
 public:
   void *eventSource;
@@ -514,7 +514,6 @@ struct BSTValueOptional {
     bool hasValue;
 };
 
-class PlayerAmmoCountEvent;
 
 struct PlayerAmmoCounts {
     bool operator==(const PlayerAmmoCounts& a_rhs) const { return ClipAmmo == a_rhs.ClipAmmo && ReserveAmmo == a_rhs.ReserveAmmo; }

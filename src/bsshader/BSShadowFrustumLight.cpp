@@ -639,7 +639,6 @@ bool BSShadowFrustumLight_GetIsFrustumLight(const BSShadowFrustumLight*)
 }   // namespace ns_BSShadowFrustumLight_GetIsFrustumLight
 
 // @f4 0x1428da710
-namespace ns_BSLight_SetShapeCenterAndScale {
 // Store six floats into the record's value block. src: reasoned name
 
 struct BSLight {
@@ -659,4 +658,3 @@ void BSLight::SetShapeCenterAndScale(float a, float b, float c,
     value[4] = e;
     value[5] = f;
 }
-}   // namespace ns_BSLight_SetShapeCenterAndScale

@@ -22,12 +22,12 @@
 #include "types/BGSLocationRefType.h"
 #include "types/ExtraLocationRefType.h"
 #include "types/BaseExtraList.h"
+#include "types/LOADED_REF_DATA.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
 }
 struct BSActiveGraphIfInactiveEvent;
-struct LOADED_REF_DATA;
 class TESObjectCELL;
 class BGSInventoryList;
 namespace BGSInventoryListEvent {

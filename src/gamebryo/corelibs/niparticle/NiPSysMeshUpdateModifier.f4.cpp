@@ -21,6 +21,7 @@
 #include "types/BSMultiBoundNode.h"
 #include "types/BSSegmentedTriShape.h"
 #include "types/BSSubIndexTriShape.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x141c65420
 namespace ns_NiPSysMeshUpdateModifier_CopyMembers {
@@ -472,7 +473,6 @@ public:
 };
 
 class NiNode;
-class BSTriShape;
 class NiAVObject;
 class NiAlphaProperty;
 class NiControllerManager;

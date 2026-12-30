@@ -67,6 +67,11 @@
 #include "NiObject.h"
 #include "types/NiNode.h"
 #include "types/bhkWorld.h"
+#include "types/BGSTransform.h"
+#include "shared/ProcessLists.h"
+#include "types/NiCamera.h"
+#include "types/NiCollisionObject.h"
+#include "NiExtraData.h"
 
 // @f4 0x14033b140
 namespace ns_TESObjectDOOR_ClearData {
@@ -99,7 +104,6 @@ class TESObject : public TESForm {};
 namespace BGSMod { namespace Template {
     class Items : public BaseFormComponent { BSTArray<void*> uiUnknown08; /* meaning unknown */ };
 }}
-class BGSTransform;
 class TESBoundObject : public TESObject {
     struct BOUND_DATA {
         short uiUnknown00;  // meaning unknown
@@ -1665,7 +1669,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
   return spSmartPointerOut.ptr != 0;
 }
 extern float Calendar_GetHour(const Calendar *self) throw();
-class ProcessLists;
 extern void ProcessLists_BuildFollowerListRecursive(ProcessLists *self, Actor *apActor, void *aReturnArray) throw();
 extern void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator *) throw();
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *) throw();
@@ -1752,7 +1755,6 @@ struct bhkIAddToWorld;
 class NiNode;
 class NiSwitchNode;
 class NiRTTI;
-class NiCamera;
 class TESWorldSpace;
 class TESObjectCELL;
 class BGSInventoryList;
@@ -1785,8 +1787,6 @@ public:
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
-class NiCollisionObject;
-class NiExtraData;
 class NiTimeController;
 class TESObjectLAND;
 

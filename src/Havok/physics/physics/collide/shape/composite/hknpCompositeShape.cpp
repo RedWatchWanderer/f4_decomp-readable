@@ -15,12 +15,12 @@
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
 #include "havok_base.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x1414e2d40
 namespace ns_hknpCompositeShape_ctor {
 struct hknpCompositeShape;
 
-class hkRefCountedProperties;
 struct hknpCompositeShape
 {
     void* m0;

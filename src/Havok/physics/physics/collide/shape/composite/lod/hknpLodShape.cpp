@@ -441,7 +441,6 @@ namespace ns_hknpLodShape_queryAabbImpl_hkArray {
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 struct hknpCollisionFilter;
-struct hknpShapeKeyMask;
 class hknpShape;
 
 // src: PDB 1.10.155
@@ -459,13 +458,6 @@ struct hknpShapeKeyPath
 };
 
 
-// src: PDB 1.10.155
-struct hknpCollisionQuery
-{
-    hkPadSpu<hknpCollisionFilter*> m_filter;   // 0x0
-    hknpQueryFilterData m_filterData;          // 0x8
-    unsigned __int8 m_levelOfDetail;           // 0x18
-};
 
 // src: PDB 1.10.155
 struct hknpAabbQuery : hknpCollisionQuery

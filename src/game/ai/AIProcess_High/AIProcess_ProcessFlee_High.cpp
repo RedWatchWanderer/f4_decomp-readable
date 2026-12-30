@@ -24,6 +24,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
 #include "types/BGSListForm.h"
+#include "types/CachedValues.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -1528,7 +1529,6 @@ enum DIALOGUE_SUBTYPE { DIALOGUE_SUBTYPE_29 = 0x1d };
 
 struct MiddleLowProcessData;
 struct MiddleHighProcessData;
-class CachedValues;
 
 // src: PDB 1.10.155 (AIProcess's fields and methods)
 class AIProcess

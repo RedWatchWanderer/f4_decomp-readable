@@ -12,6 +12,8 @@
 #include "types/BSPathingNode.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSFastNavmeshTriLocation.h"
+#include "types/IPathSmootherRayCast.h"
+#include "types/MovementMessage.h"
 
 // @f4 0x14248c440
 namespace ns_BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle {
@@ -213,7 +215,6 @@ struct NavmeshTriangleLocation {
     uint32_t padding24;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;       // 00
@@ -318,7 +319,6 @@ bool BSPathingSystem::BSPathing_CheckLineOfSight_NiPoint3(BSPathingLocation& aSt
 namespace ns_BSPathing_PiecewiseSmoothPath_IPathSmootherRayCast_BSPathfind_2 {
 class ScrapHeap;
 struct IPathingNodeGenerator;
-struct IPathSmootherRayCast;
 struct ISmoothingRayValidator;
 struct TrianglePathSegment;
 struct TrianglePathSplitData;
@@ -416,7 +416,6 @@ bool BSPathing::PiecewiseSmoothPath(BSPathingRequest& request, BSPathingSolution
 
 // @f4 0x14249b1f0
 namespace ns_BSTArray_TrianglePathSegment_BSScrapArrayAllocator_ConstructDefaultItems {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
@@ -433,7 +432,6 @@ public:
     BSTArray() { BSTArrayBase_ctor(this); }
 };
 
-class MovementMessage;
 struct TrianglePathSplitLocationAndAction {
     unsigned char triangleLocation[32];
     MovementMessage* pathData;

@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "types/hkbGeneratorOutputUtils.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x14188ab20
 namespace ns_hkbGeneratorOutputUtils_scaleTracks {
@@ -189,21 +190,14 @@ void hkbGeneratorOutputUtils::normalizeTracks(hkReal *trackWeightSums, hkReal *s
 }   // namespace ns_hkbGeneratorOutputUtils_normalizeTracks
 
 // @f4 0x14188b1d0
-namespace ns_hkbGeneratorOutputUtils_normalizeTracksOnFraction {
 extern const float real_3f800000;   // 1.0f
 class hkbGeneratorOutput;
-class hkbGeneratorOutputUtils {
-public:
-    static void scaleTracksOnFraction(float scale, hkbGeneratorOutput& output);
-    static void normalizeTracksOnFraction(float weightSum, hkbGeneratorOutput& output);
-};
 
 // src: PC_PDB_2019 0x14188b1d0
 void hkbGeneratorOutputUtils::normalizeTracksOnFraction(float weightSum, hkbGeneratorOutput& output) {
     if (weightSum != 0.0f)
         scaleTracksOnFraction(real_3f800000 / weightSum, output);
 }
-}   // namespace ns_hkbGeneratorOutputUtils_normalizeTracksOnFraction
 
 // @f4 0x14188b800
 bool hkbGeneratorOutputUtils_isOutputPoseDense(float* output, int count)
@@ -306,24 +300,9 @@ void hkbGeneratorOutputUtils::forceDensePose(hkbGeneratorOutput& inOut, const hk
 
 // @f4 0x14188bb80
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hkbGeneratorOutputUtils_blendPoses {
 #define g_vectorfConstants g_vectorfConstants_2
 
 class hkaSkeleton;
-class hkbGeneratorPartitionInfo;
-class hkbGeneratorOutputUtils {
-public:
-  static void blendPose(const hkaSkeleton *, const hkQsTransformf *, const float *,
-                        const hkbGeneratorPartitionInfo &, int, float, hkQsTransformf *, float *,
-                        const hkbGeneratorPartitionInfo &);
-  static void blendPoses(const hkaSkeleton *skeleton, const hkQsTransformf *poseA,
-                         const float *boneWeightsA, const hkbGeneratorPartitionInfo &partitionInfoA,
-                         const int numPoseLocalA, const hkQsTransformf *poseB,
-                         const float *boneWeightsB, const hkbGeneratorPartitionInfo &partitionInfoB,
-                         const int numPoseLocalB, float weightB, hkQsTransformf *poseOut,
-                         float *boneWeights, const hkbGeneratorPartitionInfo &outputPartitionInfo,
-                         const int numPoseLocal);
-};
 
 // src: PC_PDB_2019 0x14188bb80
 void hkbGeneratorOutputUtils::blendPoses(
@@ -350,7 +329,6 @@ void hkbGeneratorOutputUtils::blendPoses(
   }
   boneWeights[numPoseLocal] = static_cast<float>(dense);
 }
-}   // namespace ns_hkbGeneratorOutputUtils_blendPoses
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x14188d1b0

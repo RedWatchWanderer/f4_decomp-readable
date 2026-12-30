@@ -60,10 +60,6 @@ extern "C" float real_40c90fdb;
 extern "C" float real_40490fdb;
 extern "C" float real_c0c90fdb;
 
-struct NiPoint3 {
-    float x;
-    float y;
-};
 
 extern "C" float MovementUtils_ComputeHeadingOffsetBetweenVectors(const NiPoint3& a, const NiPoint3& b)
 {

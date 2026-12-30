@@ -12366,7 +12366,6 @@ extern bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocat
                           uint32_t uiAllocSize, uint32_t aiAllocSize, uint32_t itemSize);
 
 // CombatNavmeshSearchNode  // src: PDB 1.10.155
-class BSNavmesh;
 struct CombatNavmeshSearchNode {
     BSNavmesh* pNavMesh;        // 0x00
     uint16_t usTriangle;   // 0x08

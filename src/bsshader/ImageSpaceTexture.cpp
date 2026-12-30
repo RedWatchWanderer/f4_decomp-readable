@@ -219,36 +219,16 @@ void ImageSpaceTexture::ClearTexture()
 }   // namespace ns_ImageSpaceTexture_ClearTexture
 
 // @f4 0x1428cdab0
-namespace ns_ImageSpaceTexture_SetFilterMode {
-struct ImageSpaceTexture {
-    uint64_t unk00;
-    uint64_t pTexture;
-    uint64_t unk10;
-    uint32_t iStencilBuffer;
-    int iFilterMode;
-    void SetFilterMode(int value);
-};
 
 void ImageSpaceTexture::SetFilterMode(int value) {
     iFilterMode = value;
 }
-}   // namespace ns_ImageSpaceTexture_SetFilterMode
 
 // @f4 0x1428cdac0
-namespace ns_ImageSpaceTexture_SetClampMode {
-struct ImageSpaceTexture {
-    uint64_t unk00;
-    uint64_t pTexture;
-    uint64_t unk10;
-    uint64_t unk18;
-    int iClampMode;
-    void SetClampMode(int value);
-};
 
 void ImageSpaceTexture::SetClampMode(int value) {
     iClampMode = value;
 }
-}   // namespace ns_ImageSpaceTexture_SetClampMode
 
 // @f4 0x1428cdad0
 namespace ns_ImageSpaceTexture_SetToDevice {

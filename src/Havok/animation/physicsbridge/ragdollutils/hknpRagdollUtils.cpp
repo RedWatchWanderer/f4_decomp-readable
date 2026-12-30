@@ -1312,7 +1312,6 @@ struct Object
     int mc; // +0xc
 };
 
-class hkpConstraintData;
 struct hknpConstraintCinfo
 {
     hkpConstraintData* m_constraintData_m_pntr; // +0x0

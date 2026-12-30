@@ -32,6 +32,9 @@
 #include "types/INTERIOR_DATA.h"
 #include "types/LOADED_CELL_DATA.h"
 #include "types/BGSLightingTemplate.h"
+#include "types/TESFullName.h"
+#include "types/TESObjectLAND.h"
+#include "types/NavMeshArray.h"
 
 // @f4 0x14073f830
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -233,14 +236,8 @@ public:
     BSTArray<BSNavmeshWaypoint> WaypointsA;
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString strFullName;
-};
 
 class TESWorldSpace;
-class TESObjectLAND;
-class NavMeshArray;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     TESWorldSpace* GetWorldSpace() const { return (sCellFlags & 1) ? nullptr : pWorldSpace; }

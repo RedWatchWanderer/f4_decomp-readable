@@ -5,6 +5,7 @@
 #include "shared/TESDataHandler.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSLocation.h"
+#include "types/TESConditionItem.h"
 
 // @f4 0x14056a950
 namespace ns_BGSLocAlias_dtor {
@@ -41,7 +42,6 @@ public:
     const char* pString;
 };
 
-class TESConditionItem;
 class TESCondition
 {
 public:

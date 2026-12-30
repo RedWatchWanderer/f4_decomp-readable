@@ -20,6 +20,7 @@
 #include "types/CombatBlackboard.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
+#include "types/CombatGroup.h"
 
 // @f4 0x14089d760
 namespace ns_CombatController_ChangeProcessLevel {
@@ -123,10 +124,8 @@ struct ActorRef {
     }
   }
 };
-class CombatGroup;
 class TaskQueueInterface;
 enum PROCESS_TYPE { PROCESS_HIGH };
-class CombatBlackboard;
 class CombatController {
 public:
   char controllerState[0x40];

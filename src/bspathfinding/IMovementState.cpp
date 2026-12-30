@@ -778,11 +778,6 @@ struct IMovementState {
     void** vtable;
 };
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 struct MaxSpeeds {
     uint32_t data[28];

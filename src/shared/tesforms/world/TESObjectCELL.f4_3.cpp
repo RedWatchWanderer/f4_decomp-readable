@@ -10,6 +10,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSLightingTemplate.h"
 #include "types/INTERIOR_DATA.h"
+#include "types/LOADED_CELL_DATA.h"
 
 // @f4 0x1403add60
 namespace ns_TESObjectCELL_InitItem {
@@ -390,7 +391,6 @@ public:
 };
 
 class TESObjectLAND;
-class LOADED_CELL_DATA;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     BSSpinLock GrassCreateLock;                                // 30

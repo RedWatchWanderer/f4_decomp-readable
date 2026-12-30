@@ -520,7 +520,6 @@ void hkPackfileWriter::addPendingWrite(const void* pointer, const hkClass& klass
 
 // @f4 0x1417c70a0
 namespace ns_hkPackfileWriter_notDuplicateMetaData {
-class hkClass;
 extern const char* hkClass_getName(void* object);
 extern int hkString_strCmp(const char* name, const char* kind);
 extern void* hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void* table, const char* name, uint32_t index);

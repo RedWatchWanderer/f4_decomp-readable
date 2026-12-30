@@ -5,6 +5,8 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "shared/DispatchObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c71ff0
 namespace ns_NiPSysFieldMagnitudeCtlr_CreateClone {
@@ -22,8 +24,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysFieldMagnitudeCtlr_vftable;  // NiPSysFieldMagnitudeCtlr vtable
 
-struct NiObject;
-struct NiCloningProcess;
 
 struct ContextSave_NiPSysFieldMagnitudeCtlr_CreateClone
 {
@@ -291,7 +291,6 @@ void* NiPSysFieldMagnitudeCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c72380
 namespace ns_NiPSysFieldMagnitudeCtlr_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysFieldMagnitudeCtlr_ms_RTTI;
 
 class NiPSysFieldMagnitudeCtlr {

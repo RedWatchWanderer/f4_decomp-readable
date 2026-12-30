@@ -6,9 +6,9 @@
 #include "Setting.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "types/BGSEquipSlot.h"
+#include "types/INSTANCE_FILTER.h"
 
 class PlayerCharacter;
-struct INSTANCE_FILTER;
 
 // src: reasoned from the inventory item's form comparison and stack methods.
 class BGSInventoryItem {

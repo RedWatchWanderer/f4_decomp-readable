@@ -621,7 +621,6 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* apEvent)
 }
 
 // @f4 0x1412ace70
-namespace ns_CameraZoomHandler_UpdateTimer {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern float appTimer_fDelta;
@@ -666,4 +665,3 @@ void CameraZoomHandler::UpdateTimer()
         }
     }
 }
-}   // namespace ns_CameraZoomHandler_UpdateTimer

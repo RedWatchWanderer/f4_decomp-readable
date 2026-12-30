@@ -10,6 +10,9 @@
 #include <type_traits>
 #include "shared/ConstructedObject.h"
 #include "shared/NiColorA.h"
+#include "NiObjectNET.h"
+#include "NiExtraData.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c39d70
 namespace ns_NiColorExtraDataController_CreateClone {
@@ -234,8 +237,6 @@ virtual void SetUpDependencies();
 virtual bool IsReady();
 };
 
-class NiObjectNET;
-class NiExtraData;
 struct NiColorExtraDataController
 {
     char pad00[0x10];
@@ -515,7 +516,6 @@ void* NiColorExtraDataController_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c3a260
 namespace ns_NiColorExtraDataController_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiColorExtraDataController_ms_RTTI;
 
 class NiColorExtraDataController {

@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
+#include "types/BSPathingStreamWrite.h"
+#include "shared/BSPathingStreamRead.h"
 
 // @f4 0x14255ab20
 class FloatSink {
@@ -190,9 +192,6 @@ bool BSPathingStreamRead_Read_Movement_MaxSpeeds(ElementVisitor* self, int* p) {
 
 // @f4 0x14255ae70
 namespace ns_BSPathingStreamWrite_Write_Movement_MaxSpeeds {
-struct BSPathingStreamWrite {
-    void** vtable;
-};
 
 extern "C" bool BSPathingStreamWrite_Write_Movement_MaxSpeeds(BSPathingStreamWrite* self, float* values)
 {
@@ -211,9 +210,6 @@ extern "C" bool BSPathingStreamWrite_Write_Movement_MaxSpeeds(BSPathingStreamWri
 
 // @f4 0x14255aee0
 namespace ns_BSPathingStream_Trait_Movement_MaxSpeeds_Read {
-struct BSPathingStreamRead {
-    virtual bool FUN_0000(uint32_t* value);
-};
 
 extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Read(BSPathingStreamRead* self, uint32_t* data)
 {
@@ -237,9 +233,6 @@ extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Read(BSPathingStreamRea
 
 // @f4 0x14255af50
 namespace ns_BSPathingStream_Trait_Movement_MaxSpeeds_Write {
-struct BSPathingStreamWrite {
-    void** vtable;
-};
 
 extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Write(BSPathingStreamWrite* self, float* values)
 {

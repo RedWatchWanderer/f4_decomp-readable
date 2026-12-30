@@ -13,6 +13,8 @@
 #include "shared/BSTValueEvent.h"
 #include "types/HUDModeInitParams.h"
 #include "types/BSGFxShaderFXTarget.h"
+#include "types/ApplyColorUpdateEvent.h"
+#include "types/PlayerActiveEffectIconsEvent.h"
 
 // @f4 0x140a06c00
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -124,7 +126,6 @@ public:
   void ScaleToHeight(float);
 };
 
-struct ApplyColorUpdateEvent;
 
 extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -571,7 +572,6 @@ public:
 };
 
 
-struct PlayerActiveEffectIconsEvent : public BSTValueEvent<PlayerActiveEffectIcons> {};
 
 
 template <class T>
@@ -638,7 +638,6 @@ public:
     T value;          // 00
     bool bHasValue;   // 20
 };
-struct PlayerActiveEffectIconsEvent {};
 template <class Evt>
 class BSTValueEventSink {
 public:

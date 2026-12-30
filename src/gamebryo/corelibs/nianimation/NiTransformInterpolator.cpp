@@ -39,6 +39,7 @@
 #include "types/NiRotKey.h"
 #include "types/NiPosKey.h"
 #include "types/NiFloatKey.h"
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c1fc00
 namespace ns_NiTransformInterpolator_CreateClone {
@@ -689,7 +690,6 @@ uint32_t NiTransformInterpolator::GetKeyContent(uint16_t channel) const
 
 // @f4 0x141c20560
 namespace ns_NiTransformInterpolator_GetKeyArray {
-class NiAnimationKey;
 // The key array of a transform interpolator's data on a channel: 0 translation, 1 rotation, 2 scale; null
 // without data or on any other channel.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).

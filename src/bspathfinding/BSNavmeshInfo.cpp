@@ -13,6 +13,7 @@
 #include "types/BSPathingCell.h"
 #include "types/BSNavmesh.h"
 #include "types/BSCompressedNavmeshBounds.h"
+#include "shared/BSPathingStreamRead.h"
 
 // @f4 0x14250e270
 namespace ns_BSNavmeshInfo_ctor {
@@ -1044,9 +1045,6 @@ namespace ns_BSPathingStream_Trait_Read_BSPathingDoor {
 extern "C" void BSTArray_SetSize_BSPathingDoor(void* self, uint32_t count);
 extern "C" void BSTPathingFactoryManager_Read_BSPathingDoor(void* self, void* item);
 
-struct BSPathingStreamRead {
-    void* vtable;
-};
 
 struct Cls_arg {
     uint8_t unk00[8];

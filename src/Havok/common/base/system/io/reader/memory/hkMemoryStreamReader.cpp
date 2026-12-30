@@ -132,7 +132,6 @@ int32_t hkMemoryStreamReader_peek(Stream* stream, void* destination, int32_t req
 }
 
 // @f4 0x1419359f0
-namespace ns_hkMemoryStreamReader_seek {
 
 
 
@@ -183,7 +182,6 @@ hkResult hkMemoryStreamReader::seek(int relOffset, SeekWhence whence)
 	m_isEof = false;
 	return result;
 }
-}   // namespace ns_hkMemoryStreamReader_seek
 
 // @f4 0x141935a60
 // src: PC_PDB_2019 0x141935a60  virtual int hkMemoryStreamReader::tell() const

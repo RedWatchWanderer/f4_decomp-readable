@@ -11,6 +11,7 @@
 #include "shared/Factory.h"
 #include "shared/FixedString.h"
 #include "shared/MovementMessage.h"
+#include "shared/BSPathingStreamRead.h"
 
 // @f4 0x142535d60
 namespace ns_MovementMessageWarpToMultiple_ctor {
@@ -723,9 +724,6 @@ void BSTArray_DestructItems_MovementMessageWarpToLocation(ElementArray* array, u
 namespace ns_BSPathingStream_Trait_Read_MovementMessageWarpToLocation {
 extern "C" void BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 
-struct BSPathingStreamRead {
-    void* vtable;
-};
 
 struct Elem {
     void* vtable;

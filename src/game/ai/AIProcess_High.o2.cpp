@@ -102,6 +102,8 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiStream.h"
+#include "types/TBO_InstanceData.h"
+#include "types/LipSynchAnim.h"
 
 // @f4 0x140e5ca00
 extern "C" void  AIProcess_ProcessGuardStartTravelToLocation(void* self, void* arg2);
@@ -836,7 +838,6 @@ bool AIProcess_ProcessSleepOneHour_High(AIProcess* owner, Actor* context)
 
 // @f4 0x140e60240
 namespace ns_AIProcess_ProcessPickPocket_High {
-class AIProcess;
 // src: reasoned layout from this function: the second argument (flags at +0x130)
 struct Actor {
     uint8_t unk000[0x130];
@@ -925,7 +926,6 @@ void AIProcess_ProcessKill_High(AIProcess* this_, Actor* apActor)
 
 // @f4 0x140e60330
 namespace ns_AIProcess_ProcessSteal_High {
-class AIProcess;
 // src: reasoned layout from this function: the second argument (flags at +0x130)
 struct Actor {
     uint8_t unk000[0x130];
@@ -2389,8 +2389,6 @@ void GetNonMorphFaceManagementHandleIfNecessary(__int64 arData, __int64 arActor)
 
 // @f4 0x140e63220
 namespace ns_PlaySoundFile {
-class LipSynchAnim;
-class TESTopic;
 class TESIdleForm;
 class DialogueItem {
 public:
@@ -6428,12 +6426,6 @@ namespace BSContainer
     };
 }
 
-// The base object of an equipped item; only the form type byte is read here.
-struct TESForm
-{
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;
-};
 
 // One entry of the equipped item list (40 bytes).
 struct EquippedItem
@@ -6856,10 +6848,6 @@ namespace ns_AIProcess_ForEachEquippedItem_lambda_c5a9f73b {
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
 
-struct TESForm {
-    uint8_t unknown00[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedItem {
     TESForm* pInfo;
@@ -9885,43 +9873,8 @@ void QueuedDialogueTypePtrArray::Clear(bool freeMemory)
 
 // @f4 0x140e6bf00
 namespace ns_BSTArray_Clear_ActorKnowledge {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
 
-    long refCount;
-};
-
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
-
-// src: PC_PDB_2019 (class name)
-class ActorKnowledge : public NiRefObject
-{
-};
 
 // A pair of values.  src: PC_PDB_2019 (class name)
 template <class T1, class T2>
@@ -10835,11 +10788,6 @@ namespace ns_BSTArray_Insert_ActorKnowledge {
 // BSTArrayBase::InsertUninitialized
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* self, const BSTArrayBase::IAllocatorFunctor& allocator, void* items, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-struct ActorKnowledge
-{
-    void* vtable;
-    long m_uiRefCount;
-};
 
 struct ActorKnowledgePtr_140e6cba0
 {
@@ -11792,14 +11740,6 @@ bool BSTArrayHeapAllocator_Allocate(void* self, uint32_t auiCount, uint32_t auiI
 bool BSTArrayHeapAllocator_Reallocate(void* self, uint32_t auiMinCount, uint32_t auiFrontCount, uint32_t auiShiftCount,
                    uint32_t auiBackCount, uint32_t auiItemSize);         // BSTArrayHeapAllocator::Reallocate
 
-// The reference-counted form that is released by deleting it once its count reaches zero.
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long uiRefCount;             // 0x08
-};
 
 // The reference-counted form that releases itself through its own virtual call.
 class EquippedItemData

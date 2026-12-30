@@ -60,6 +60,7 @@
 #include "types/HUDComponentBase.h"
 #include "types/UIMessage.h"
 #include "types/HUDModeType.h"
+#include "types/CurrentRadiationSourceCount.h"
 
 // @f4 0x141278360
 namespace ns_HUDMenu_lambda_3917b636_operator_call {
@@ -2607,7 +2608,6 @@ HUDStealthMeter* HUDStealthMeter_ctor(HUDStealthMeter* apThis)
 }   // namespace ns_HUDStealthMeter_ctor
 
 // @f4 0x14127c690
-namespace ns_HUDStealthMeter_ProcessHUDMessage {
 extern void* HUDCRC32_HDT_SHOW_STEALTH_METER;
 extern void* HUDCRC32_HDT_HIDE_STEALTH_METER;
 
@@ -2666,7 +2666,6 @@ bool HUDStealthMeter::ProcessHUDMessage(const HUDDataBase& arHUDDataBase)
     }
     return false;
 }
-}   // namespace ns_HUDStealthMeter_ProcessHUDMessage
 
 // @f4 0x14127c770
 namespace ns_HUDLocationText_ctor {
@@ -9829,10 +9828,6 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPipboyLightEvent(void* 
 
 // @f4 0x1412842a0
 namespace ns_std_unique_ptr_scalar_deleting_dtor_HUDComponentBase {
-struct HUDComponentBase
-{
-    virtual ~HUDComponentBase();
-};
 
 struct ObjectOwner
 {
@@ -10689,7 +10684,6 @@ public:
 };
 
 
-struct CurrentRadiationSourceCount : public BSTValueEvent<uint32_t> {};
 
 
 template <class T>

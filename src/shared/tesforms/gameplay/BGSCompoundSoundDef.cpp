@@ -718,12 +718,6 @@ bool BGSCompoundSoundDef::DoHasChildForm(void* name, uint32_t value)
 
 // @f4 0x1402ce700
 namespace ns_ResolveDescriptorFormsFunctor_operator_call {
-struct TESForm {
-    uint8_t pad0[0x10];
-    uint32_t iFormFlags;
-    uint8_t pad14[6];
-    uint8_t cFormType;
-};
 
 extern "C" {
 void* TESForm_GetFile(void* pForm, int32_t iIdx);

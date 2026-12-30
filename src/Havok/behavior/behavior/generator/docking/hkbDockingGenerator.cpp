@@ -9,6 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x141ecfa20
 namespace ns_hkbDockingGenerator_activate {
@@ -302,12 +303,6 @@ protected:
     unsigned char nodeState[0x50 - 8];
 };
 
-class hkbGeneratorPartitionInfo
-{
-public:
-    hkbGeneratorPartitionInfo() throw();
-    unsigned char info[0x38];
-};
 
 // src: RTTI.
 class hkbGenerator : public hkbNode_ctor_hkFinishLoadedObjectFlag_

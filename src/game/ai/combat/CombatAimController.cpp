@@ -50,6 +50,8 @@
 #include "types/CombatState.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/Projectile.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatController.h"
 
 // @f4 0x140fef050
 namespace ns_CombatAimController_lambda_3917b636_operator_call {
@@ -461,10 +463,6 @@ public:
   TESObjectREFR *ref;
   Actor *pActor;
   CombatTargetPtr(const CombatTargetPtrProxy &) throw();
-};
-struct CombatState {
-  char infoData[0x27];
-  bool bTarget360LOS;
 };
 struct CombatController {
   char controllerData[0x48];
@@ -1123,8 +1121,6 @@ public:
     uint32_t uiRefCount;        // 08
 };
 
-class CombatObjectSaveLoadManager;
-class CombatController;
 
 // src: symbol map (CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>)
 template <class T, class Manager, class SaveBuffer, class LoadBuffer>
@@ -3410,8 +3406,6 @@ static CountedReference* GetReference(Projectile* projectile)
 {
     return reinterpret_cast<CountedReference*>(reinterpret_cast<char*>(projectile) + 0x20);
 }
-struct NiPoint3 { float x, y, z; };
-struct NiPoint2 { float x, y; };
 struct Segment { NiPoint3 start, end; };
 struct Samples { BSTArrayHeapAllocator storage; BSTArrayBase base; };
 struct Trace {
@@ -3909,10 +3903,6 @@ struct BGSSaveGameBuffer
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t capacity);
 
-struct NiPoint2
-{
-    uint64_t bits;
-};
 
 void BGSSaveGameBuffer_SaveSimpleData_NiPoint2(BGSSaveGameBuffer* buffer, NiPoint2 value)
 {
@@ -7405,7 +7395,6 @@ struct NiAVObject {
     volatile long refCount;
 };
 
-class CombatController;
 struct CombatProjectileAimController {
     const void* vtable;
     void* unk08;
@@ -8614,8 +8603,6 @@ Actor* CombatTargetPtr::QActor() {
 }   // namespace ns_CombatTargetPtr_QActor
 
 // @f4 0x140ff9270
-namespace ns_CombatInventory_QActorExtents {
-class CombatController;
 struct CombatInventory {
     CombatController* pCombatController; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; int f1b8;
     float fActorExtents;
@@ -8627,7 +8614,6 @@ float CombatInventory::QActorExtents()
 {
     return fActorExtents;
 }
-}   // namespace ns_CombatInventory_QActorExtents
 
 // @f4 0x140ff9280
 namespace ns_CombatAimController_QEquipIndex {

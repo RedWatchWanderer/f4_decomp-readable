@@ -14,6 +14,7 @@
 #include "types/BGSDistantTreeBlock.h"
 #include "types/TESObjectCELL.h"
 #include "types/BSGeometrySegmentData.h"
+#include "types/NiNode.h"
 
 // @f4 0x1407c4e50
 namespace ns_BGSTerrainNode_ctor {
@@ -140,62 +141,10 @@ private:
     uint32_t uiPrevious;
 };
 
-class NiNode;
-class TESObjectCELL;
 class BGSTerrainNode;
 class BGSDistantObjectBlock;
 
 
-// src: PC_PDB_2019 (class name).  Reasoned: the culling setter is virtual slot 45.
-class NiNode {
-public:
-    virtual ~NiNode();
-    virtual void VirtualFunction01();
-    virtual void VirtualFunction02();
-    virtual void VirtualFunction03();
-    virtual void VirtualFunction04();
-    virtual void VirtualFunction05();
-    virtual void VirtualFunction06();
-    virtual void VirtualFunction07();
-    virtual void VirtualFunction08();
-    virtual void VirtualFunction09();
-    virtual void VirtualFunction10();
-    virtual void VirtualFunction11();
-    virtual void VirtualFunction12();
-    virtual void VirtualFunction13();
-    virtual void VirtualFunction14();
-    virtual void VirtualFunction15();
-    virtual void VirtualFunction16();
-    virtual void VirtualFunction17();
-    virtual void VirtualFunction18();
-    virtual void VirtualFunction19();
-    virtual void VirtualFunction20();
-    virtual void VirtualFunction21();
-    virtual void VirtualFunction22();
-    virtual void VirtualFunction23();
-    virtual void VirtualFunction24();
-    virtual void VirtualFunction25();
-    virtual void VirtualFunction26();
-    virtual void VirtualFunction27();
-    virtual void VirtualFunction28();
-    virtual void VirtualFunction29();
-    virtual void VirtualFunction30();
-    virtual void VirtualFunction31();
-    virtual void VirtualFunction32();
-    virtual void VirtualFunction33();
-    virtual void VirtualFunction34();
-    virtual void VirtualFunction35();
-    virtual void VirtualFunction36();
-    virtual void VirtualFunction37();
-    virtual void VirtualFunction38();
-    virtual void VirtualFunction39();
-    virtual void VirtualFunction40();
-    virtual void VirtualFunction41();
-    virtual void VirtualFunction42();
-    virtual void VirtualFunction43();
-    virtual void VirtualFunction44();
-    virtual void SetAppCulled(bool abAppCulled);   // slot 45
-};
 
 // src: PC_PDB_2019 (class name)
 class BGSDistantObjectBlock {
@@ -644,61 +593,10 @@ private:
     uint32_t uiPrevious;
 };
 
-class NiNode;
 class BGSTerrainNode;
 class BGSDistantObjectBlock;
 
 
-// src: PC_PDB_2019 (class name).  Reasoned: the culling setter is virtual slot 45.
-class NiNode {
-public:
-    virtual ~NiNode();
-    virtual void VirtualFunction01();
-    virtual void VirtualFunction02();
-    virtual void VirtualFunction03();
-    virtual void VirtualFunction04();
-    virtual void VirtualFunction05();
-    virtual void VirtualFunction06();
-    virtual void VirtualFunction07();
-    virtual void VirtualFunction08();
-    virtual void VirtualFunction09();
-    virtual void VirtualFunction10();
-    virtual void VirtualFunction11();
-    virtual void VirtualFunction12();
-    virtual void VirtualFunction13();
-    virtual void VirtualFunction14();
-    virtual void VirtualFunction15();
-    virtual void VirtualFunction16();
-    virtual void VirtualFunction17();
-    virtual void VirtualFunction18();
-    virtual void VirtualFunction19();
-    virtual void VirtualFunction20();
-    virtual void VirtualFunction21();
-    virtual void VirtualFunction22();
-    virtual void VirtualFunction23();
-    virtual void VirtualFunction24();
-    virtual void VirtualFunction25();
-    virtual void VirtualFunction26();
-    virtual void VirtualFunction27();
-    virtual void VirtualFunction28();
-    virtual void VirtualFunction29();
-    virtual void VirtualFunction30();
-    virtual void VirtualFunction31();
-    virtual void VirtualFunction32();
-    virtual void VirtualFunction33();
-    virtual void VirtualFunction34();
-    virtual void VirtualFunction35();
-    virtual void VirtualFunction36();
-    virtual void VirtualFunction37();
-    virtual void VirtualFunction38();
-    virtual void VirtualFunction39();
-    virtual void VirtualFunction40();
-    virtual void VirtualFunction41();
-    virtual void VirtualFunction42();
-    virtual void VirtualFunction43();
-    virtual void VirtualFunction44();
-    virtual void SetAppCulled(bool abAppCulled);   // slot 45
-};
 
 // src: PC_PDB_2019 (class name)
 class BGSDistantObjectBlock {

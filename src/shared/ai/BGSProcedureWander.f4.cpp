@@ -21,6 +21,7 @@
 #include "shared/IAIWorldLocation.h"
 #include "shared/BSPathingActorAttributes.h"
 #include "types/BGSAIOperationsMeter.h"
+#include "types/BSPathingGoal.h"
 
 // @f4 0x140715270
 namespace ns_BGSProcedureWanderExecState_Init_TESObjectREFR {
@@ -128,14 +129,6 @@ template <class T, template <class> class Policy> class BSTSmartPointer {
 extern BSPathingLocation &BSPathingLocation_operator_assign(BSPathingLocation *self, const BSPathingLocation &arLoc);
 extern void BSPathingLocation_dtor(BSPathingLocation *self);
 
-class BSPathingGoal {
-  public:
-    void SetPointToFace(const NiPoint3 &arPoint, float afTolerance);
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta, fGoalRadius, fNormalizedSpeedAtGoal;
-};
 struct BSPathingStart {
     BSPathingLocation Location;
     float Tangent;

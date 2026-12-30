@@ -49,6 +49,10 @@
 #include "shared/SubgraphIdentifier.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "types/BGSKeyword.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/NiCamera.h"
+#include "types/BGSAction.h"
 
 // @f4 0x140f90350
 namespace ns_BGSAnimationSystemUtils_InitSDM {
@@ -667,11 +671,6 @@ namespace ns_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor {
 // names and a flag byte (the second list also a 4-byte value, from version 0x27 on); only
 // entries whose names are all valid are kept. Both lists are then handed to the owner.
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
 void BSTArrayBase_dtor(void* base);
@@ -749,11 +748,6 @@ struct EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor {
     EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* next;
 };
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-    BSTObjectArenaScrapAlloc();
-    ScrapHeap* pScrapHeap;
-};
 
 EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* BSTObjectArenaScrapAlloc_Allocate(BSTObjectArenaScrapAlloc* allocator, size_t size);
 void BSTObjectArenaScrapAllocBase_dtor(BSTObjectArenaScrapAlloc* allocator);
@@ -806,10 +800,6 @@ inline EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor::~En
     BSTObjectArenaScrapAllocBase_dtor(&allocator);
 }
 
-struct BGSLoadGameBuffer {
-    virtual void Unk00();
-    virtual uint8_t GetVersion();
-};
 
 void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* out, uint32_t size, uint32_t elementSize);
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadGameBuffer* buffer, BSFixedString* out);
@@ -1916,14 +1906,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString() throw();
-    BSFixedString(const char* apString) throw();
-    ~BSFixedString() throw();
-
-    BSStringPool::Entry* pData;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -1959,7 +1941,6 @@ public:
 };
 
 class NiPoint3;
-class IPostAnimationChannelUpdateFunctor;
 struct BSAnimationUpdateData {
     BSAnimationUpdateData(float afDeltaTime)
         : pUnk08(0),
@@ -2001,7 +1982,6 @@ public:
     bool SetGraphVariable(const BSFixedString& arVariable, float afValue);
 };
 
-class NiCamera;
 class NiUpdateData {
 public:
     NiUpdateData(uint32_t auiFlags)
@@ -2195,7 +2175,6 @@ public:
     } uiFlags;
 };
 
-class BGSAction;
 
 class ActionInput {
 public:
@@ -3043,12 +3022,6 @@ bool GetDynamicIdleFullFilePath(const BSFixedString &arsDirectory, Actor &arActo
 namespace ns_BSTObjectArena_ForEach_lambda_338fdea3 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSFixedString {
-public:
-  ~BSFixedString();
-  const char *QString() const;
-  const char *pData;
-};
 
 class BSTSmallArrayHeapAllocatorCore {
 public:
@@ -3094,11 +3067,7 @@ template <class T> struct SmallArray : BSTSmallArrayHeapAllocatorCore, BSTArrayB
   }
 };
 
-class BGSKeyword;
 
-struct SubgraphIdentifier {
-  unsigned __int64 ulIdentifier;
-};
 
 struct SubGraphData {
   SubGraphData();
@@ -3148,11 +3117,6 @@ public:
   unsigned int iBufferPosition;
 };
 
-struct BGSBehaviorRootData {
-  void *pad00[2];
-  SubgraphIdentifier Identifier;
-  void *pad18;
-};
 
 namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };

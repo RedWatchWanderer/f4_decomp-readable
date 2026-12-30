@@ -7,6 +7,8 @@
 #include "shared/HashTable.h"
 #include "shared/KeyObject.h"
 #include "shared/CombatObjectBase.h"
+#include "types/CombatController.h"
+#include "types/CombatBlackboard.h"
 
 // @f4 0x141083500
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterOffensive();
@@ -702,10 +704,6 @@ struct ComputedFloatOwner {
 
 // src: reasoned layout from this function: the second argument (the target at +0x58)
 class CombatBlackboard;
-struct CombatController {
-    uint8_t unk00[0x58];
-    CombatBlackboard* pCombatBlackboard;   // 58
-};
 
 float CombatAIFormulas_CalcRestoreRestrictTime(void* source);                                                // the computed value
 void CombatBlackboard_Set_AITimer(void* target, const void* key, ComputedFloatPair* pair);       // takes the keyed pair
@@ -958,11 +956,6 @@ struct ComputedFloatOwner {
 };
 
 // src: reasoned layout from this function: the second argument (the target at +0x58)
-class CombatBlackboard;
-struct CombatController {
-    uint8_t unk00[0x58];
-    CombatBlackboard* pCombatBlackboard;   // 58
-};
 
 float CombatAIFormulas_CalcRestoreRestrictTime(void* source);                                                // the computed value
 void CombatBlackboard_Set_AITimer(void* target, const void* key, ComputedFloatPair* pair);       // takes the keyed pair
@@ -1215,11 +1208,6 @@ struct ComputedFloatOwner {
 };
 
 // src: reasoned layout from this function: the second argument (the target at +0x58)
-class CombatBlackboard;
-struct CombatController {
-    uint8_t unk00[0x58];
-    CombatBlackboard* pCombatBlackboard;   // 58
-};
 
 float CombatAIFormulas_CalcRestoreRestrictTime(void* source);                                                // the computed value
 void CombatBlackboard_Set_AITimer(void* target, const void* key, ComputedFloatPair* pair);       // takes the keyed pair
@@ -1472,11 +1460,6 @@ struct ComputedFloatOwner {
 };
 
 // src: reasoned layout from this function: the second argument (the target at +0x58)
-class CombatBlackboard;
-struct CombatController {
-    uint8_t unk00[0x58];
-    CombatBlackboard* pCombatBlackboard;   // 58
-};
 
 float CombatAIFormulas_CalcRestoreRestrictTime(void* source);                                                // the computed value
 void CombatBlackboard_Set_AITimer(void* target, const void* key, ComputedFloatPair* pair);       // takes the keyed pair

@@ -827,10 +827,6 @@ FaderData::FaderData()
 
 // @f4 0x1412bb530
 namespace ns_LoadingMenuData_ctor {
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct LoadingMenuData
 {

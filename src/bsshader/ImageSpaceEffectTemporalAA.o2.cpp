@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "shared/ImageSpaceEffect.h"
 #include "types/ImageSpaceEffectParam.h"
+#include "types/MemoryManager.h"
 
 // @f4 0x1428735d0
 namespace ns_ImageSpaceEffectTemporalAA_ctor {
@@ -103,7 +104,6 @@ ImageSpaceEffectTemporalAA::~ImageSpaceEffectTemporalAA() {
 
 // @f4 0x142873880
 namespace ns_ImageSpaceEffectTemporalAA_Setup {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int* state);

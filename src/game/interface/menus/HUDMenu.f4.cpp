@@ -46,6 +46,10 @@
 #include "types/UserEventEnabledEvent.h"
 #include "types/HUDDataBase.h"
 #include "types/BSFixedStringCS.h"
+#include "types/UI.h"
+#include "types/PlayerAmmoCounts.h"
+#include "types/ApplyColorUpdateEvent.h"
+#include "types/DirectionalHitIndicatorResultEvent.h"
 
 // @f4 0x141278970
 namespace ns_HUDMenu_ctor {
@@ -976,12 +980,6 @@ namespace Interface3D
     };
 }
 
-class UI
-{
-public:
-    void UpdateControllerType();
-    bool GetMenuOpen(const BSFixedString& arName);
-};
 extern "C" UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 __forceinline UI* GetUI()
@@ -1915,12 +1913,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-// src: PDB 1.10.155 (struct PlayerAmmoCounts: ClipAmmo and ReserveAmmo)
-struct PlayerAmmoCounts
-{
-    unsigned int ClipAmmo;
-    unsigned int ReserveAmmo;
-};
 
 
 // src: PDB 1.10.155 (class template BSTOptional: the aligned buffer, hasValue and the members used: the constructors,
@@ -2595,7 +2587,6 @@ public:
     uint8_t pad40[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 template <class Event> class BSTEventSource;
 enum BSEventNotifyControl {
     kContinue = 0,
@@ -2984,7 +2975,6 @@ class MemoryManager { protected: static void UpdateInitState(char*,unsigned*); p
 extern MemoryManager MemoryManager_Instance_cbuffer; extern unsigned MemoryManager_Instance_uiinitFence;
 inline MemoryManager& MemoryManager::Get() { if(MemoryManager_Instance_uiinitFence != 2) UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer; }
 namespace Scaleform { namespace GFx { class Value {}; } }
-struct ApplyColorUpdateEvent;
 class BSTValueEventSink_DirectionalHitIndicatorResultEvent { public: BSTValueEventSink_DirectionalHitIndicatorResultEvent(); char eventState[56]; };
 class HUDComponentBase : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
@@ -3035,7 +3025,6 @@ class MemoryManager { protected: static void UpdateInitState(char*,unsigned*); p
 extern MemoryManager MemoryManager_Instance_cbuffer; extern unsigned MemoryManager_Instance_uiinitFence;
 inline MemoryManager& MemoryManager::Get() { if(MemoryManager_Instance_uiinitFence != 2) UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer; }
 namespace Scaleform { namespace GFx { class Value {}; } }
-struct ApplyColorUpdateEvent;
 class BSTValueEventSink_ExplosiveIndicatorResultEvent { public: BSTValueEventSink_ExplosiveIndicatorResultEvent(); char eventState[56]; };
 class HUDComponentBase : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
@@ -3086,7 +3075,6 @@ class MemoryManager { protected: static void UpdateInitState(char*,unsigned*); p
 extern MemoryManager MemoryManager_Instance_cbuffer; extern unsigned MemoryManager_Instance_uiinitFence;
 inline MemoryManager& MemoryManager::Get() { if(MemoryManager_Instance_uiinitFence != 2) UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer; }
 namespace Scaleform { namespace GFx { class Value {}; } }
-struct ApplyColorUpdateEvent;
 struct LocationQueue { void* first; void** tail; void* entries[4]; unsigned count;
     LocationQueue(): first(0),tail(&first) { for(unsigned i=0;i<4;++i) entries[i]=0; count=0; }
 };
@@ -3174,7 +3162,6 @@ private:
     unsigned char displayObjectState[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 struct RequestHUDModesEvent;
 enum BSEventNotifyControl { kContinue, kStop };
 
@@ -3978,7 +3965,6 @@ struct BSTOptional {
 };
 
 // src: modding community (Buffout 4 PDB)
-class DirectionalHitIndicatorResultEvent;
 
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)

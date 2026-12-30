@@ -209,10 +209,6 @@ inline void FreeMemory(void* pointer)
     MemoryManager_Instance_cbuffer.Deallocate(pointer, false);
 }
 
-struct TESRegionGrassObject
-{
-    virtual ~TESRegionGrassObject();
-};
 
 struct QueueNode
 {

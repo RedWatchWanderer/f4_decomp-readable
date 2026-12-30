@@ -59,6 +59,11 @@
 #include "ActorValueOwner.h"
 #include "types/MiddleHighProcessData.h"
 #include "types/CachedValues.h"
+#include "types/bhkCharacterMoveFinishEvent.h"
+#include "types/bhkCharacterStateChangeEvent.h"
+#include "types/TESPackage.h"
+#include "types/BGSAction.h"
+#include "types/PlayerControls.h"
 
 // @f4 0x140df6010
 namespace ns_Actor_ActorValueOwner_lambda_3917b636_operator_call {
@@ -1157,11 +1162,6 @@ bool Actor::IsCrippled() const
 
 // @f4 0x140df79a0
 namespace ns_Actor_SpeedMultModifiedCallback {
-class Actor
-{
-public:
-    void ForceUpdateCachedMovementType();
-};
 struct MovementTypeOwner
 {
     bool UpdatesDisabled() const { return (flags >> 1) & 1; }
@@ -2238,7 +2238,6 @@ public:
     void* unk20;
 };
 
-class TESObjectCELL;
 class TESBoundObject;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSPointerHandleOwner, public TESReferenceOwner, public ActorValueOwner {
@@ -2272,13 +2271,7 @@ public:
 
 
 
-struct bhkCharacterMoveFinishEvent {
-    void* unk00;
-};
 struct bhkNonSupportContactEvent {
-    void* unk00;
-};
-struct bhkCharacterStateChangeEvent {
     void* unk00;
 };
 struct ActorCPMEvent {
@@ -2313,7 +2306,6 @@ public:
 
 // Actor: a living form that fights, talks and casts.  src: PC_PDB_2019 0x140df9070
 class MovementControllerNPC;
-class TESPackage;
 class Actor : public TESObjectREFR,
               public MagicTarget,
               public ActorState,
@@ -2999,9 +2991,7 @@ void AttackConditionModified(Actor* actor, Unknown_Value* value, bool changed)
 // @f4 0x140df9ae0
 namespace ns_MobilityConditionModified {
 struct Actor;
-struct BGSAction;
 
-struct BGSKeyword;
 
 struct ActorValueInfo;
 
@@ -3013,7 +3003,6 @@ struct Data { // ActionInput::Data  // src: PDB 1.10.155
     };
 };
 
-class TESObjectREFR;
 struct ActionInput { // src: PDB 1.10.155
     void** vftable;
     TESObjectREFR* spRef;
@@ -3082,7 +3071,6 @@ struct ActorValue { // src: PDB 1.10.155
     ActorValueInfo* pRIGHT_MOBILITY_CONDITION;
 };
 
-struct PlayerControls;
 
 extern "C" {
 extern const unsigned char BGSActionData_vftable[];

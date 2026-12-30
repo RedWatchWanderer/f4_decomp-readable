@@ -10,6 +10,7 @@
 #include "types/NiCamera.h"
 #include "types/NiCollisionObject.h"
 #include "types/NiRTTI.h"
+#include "types/NiExtraDataContainer.h"
 
 // @f4 0x141cbfcc0
 namespace ns_BSRangeNode_CreateClone {
@@ -337,7 +338,6 @@ public:
 };
 
 class NiTimeController;
-class NiExtraDataContainer;
 class NiAVObject {
 public:
     enum { APP_CULLED_MASK = 1 };

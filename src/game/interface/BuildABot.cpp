@@ -87,6 +87,8 @@
 #include "types/TESModel.h"
 #include "types/BGSMaterialSwap.h"
 #include "types/BGSModelMaterialSwap.h"
+#include "types/TESRace.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x1409e6d70
 namespace ns_BuildABot_lambda_3917b636_operator_call {
@@ -468,7 +470,6 @@ extern "C" void* BuildABot_ModTreeNode_BuildModTree(const Container* self) {
 
 // @f4 0x1409e83d0
 namespace ns_BuildABot_ModTreeNode_AddNodesFor3DConnectPoints {
-class NiAVObject;
 struct Local
 {
     char base[8];                   // 0x00 (initialised by BSTObjectArenaScrapAllocBase_ctor)
@@ -2227,7 +2228,6 @@ public:
     unsigned char formType;      // 1a
 };
 
-class TESRace;
 class TESBoundObject;
 
 // src: PC_PDB_2019 (ExtraDataList, reduced)
@@ -3544,10 +3544,6 @@ uint32_t BuildABot_lambda_0d46497f_operator_call(uint64_t self, uint8_t* apAVObj
 
 // @f4 0x1409ebfc0
 namespace ns_BuildABot_SwapRace {
-struct TESObjectREFR {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-};
 
 struct Container {
     void* unk00;
@@ -5336,13 +5332,6 @@ uint32_t BSTArray_BGSMod_Attachment_Mod_BSTArrayHeapAllocator_Add_std_nullptr_t(
 
 // @f4 0x1409ee5d0
 namespace ns_BSTObjectArena_Add_NiPointer_BSFadeNode {
-// src: reasoned name. A counted object (count at +8).
-class BSFadeNode {
-public:
-    virtual ~BSFadeNode();
-
-    long m_uiRefCount;  // 08
-};
 
 // src: reasoned name. A container whose item count is at +0x38.
 struct PushContainer5D0 {
@@ -5369,13 +5358,6 @@ uint32_t BSTObjectArena_Add_NiPointer_BSFadeNode(PushContainer5D0* container, BS
 
 // @f4 0x1409ee610
 namespace ns_BSTObjectArena_Add_BSGeometry {
-// src: reasoned name. A counted object (count at +8).
-class BSGeometry {
-public:
-    virtual ~BSGeometry();
-
-    long m_uiRefCount;  // 08
-};
 
 // src: reasoned name. A container whose item count is at +0x38.
 struct PushContainer610 {
@@ -6258,11 +6240,6 @@ void BSTSetBase_ForEach_BGSMod(void* self, void* value)
 namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_5340594c {
 struct TESBoundObject;
 
-struct TBO_InstanceData
-{
-    virtual ~TBO_InstanceData();
-    long uiRefCount;
-};
 
 class BGSObjectInstance
 {

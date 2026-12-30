@@ -9,6 +9,7 @@
 #include "shared/BGSSaveLoadScrapBuffer.h"
 #include "types/BGSLoadFormData.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x140d07330
 namespace ns_BGSLoadGameSubBuffer_LoadCharController {
@@ -207,18 +208,6 @@ public:
 };
 
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();   // placeholder: the virtuals are not used here
-
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiEndianSize);
-    unsigned int LoadVariableSizedValue();
-
-    BGSSaveLoadScrapBuffer Buffer;
-    unsigned int iBufferSize;
-    unsigned int iBufferPosition;
-};
 
 
 

@@ -96,6 +96,14 @@
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "shared/BSPathingActorAttributes.h"
 #include "shared/AStarNode.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatObjectSharedSaveLoadManager.h"
+#include "types/CombatBehaviorAccessors.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "types/CombatConnectedCoverLocation.h"
+#include "types/CombatPathingRequestBuilder.h"
 
 // @f4 0x1411b9b50
 namespace ns_CombatBehaviorUseCover_lambda_3763db3e_ctor {
@@ -1508,42 +1516,11 @@ extern "C" void CombatBehaviorContextCover_SaveGame(CombatBehaviorContextCover* 
 
 // @f4 0x1411bc7b0
 namespace ns_CombatBehaviorContextCover_LoadGame {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 class BGSSaveGameBuffer;
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
@@ -1554,7 +1531,6 @@ class CombatPath : public CombatObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -1568,7 +1544,6 @@ class CombatSharedObject : public NiRefObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSharedSaveLoadManager)
-class CombatObjectSharedSaveLoadManager;
 
 // src: PC_PDB_2019 (CombatCoverLocation)
 class CombatCoverLocation : public CombatObject {
@@ -1578,35 +1553,10 @@ class CombatCoverLocation : public CombatObject {
 class CombatSuppressiveFireBehavior : public CombatSharedObject {
 };
 
-// A point in game time.  src: PC_PDB_2019 AITimeStamp
-class AITimeStamp {
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 
-    float fTimeStamp;
-};
 
-// A countdown in game time.  src: PC_PDB_2019 AITimer
-class AITimer {
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 
-    float fStartTime;
-    float fTargetTime;
-};
 
-// src: PC_PDB_2019 (CombatBehaviorAccessors)
-class CombatBehaviorAccessors {
-};
-
-// src: PC_PDB_2019 (CombatBehaviorContextBase)
-class CombatBehaviorContextBase : public CombatBehaviorAccessors {
-};
-
-// A context whose blackboard members follow it on the stack.  src: PC_PDB_2019 CombatBehaviorStaticBlackboardBase
-template <class Context, class Base>
-class CombatBehaviorStaticBlackboardBase : public Base {
-};
 
 // The blackboard members of a context.  src: PC_PDB_2019 CombatStaticBlackboard
 template <class Base>
@@ -2387,7 +2337,6 @@ void CombatBehaviorCoverPairedRush_SaveGame(void* apArg1, void* apArg2)
 
 // @f4 0x1411bf9f0
 namespace ns_CombatBehaviorCoverPairedRush_LoadGame {
-class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -2421,10 +2370,6 @@ public:
 	T* m_object;
 };
 
-struct AITimer
-{
-	void* m_data;  // 00
-};
 
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* a_source);
 void AITimer_LoadGame(AITimer* a_member, void* a_source);
@@ -3010,7 +2955,6 @@ extern "C" void CombatBehaviorAttackFromCover_SaveGame(void* self, void* arg)
 
 // @f4 0x1411c1620
 namespace ns_CombatBehaviorAttackFromCover_LoadGame {
-class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -3044,12 +2988,6 @@ public:
 	T* m_object;
 };
 
-// Two floats read from a source by AITimer_LoadGame (which then adjusts the first when it is out of range).
-struct AITimer
-{
-	float m_first;   // 0
-	float m_second;  // 4
-};
 
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* a_source);
 void AITimer_LoadGame(AITimer* a_pair, void* a_source);
@@ -3434,7 +3372,6 @@ struct RefObj
     volatile long refCount;
 };
 
-struct BGSLoadFormBuffer { char pad[1]; };
 
 void AITimer_LoadGame(void* self) throw();
 RefObj* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadFormBuffer* s) throw();
@@ -4097,15 +4034,6 @@ extern "C" float GetAngleDelta_BGSProcedureActivate(float angleA, float angleB);
 extern "C" const float fCombatCoverFlankTargetAimAngle_uValue_str;
 extern "C" const float DEG_1_CombatBehaviorUseCover;
 
-// A point in world space.  src: reasoned name
-struct NiPoint3 {
-    NiPoint3() {}
-    NiPoint3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-
-    float x;  // +0x00
-    float y;  // +0x04
-    float z;  // +0x08
-};
 
 // The placed object the test runs against.  src: reasoned name
 struct CombatCoverSearch {
@@ -4851,7 +4779,6 @@ CombatBehaviorExpression<CombatBehaviorUnaryExpression<CoverMemberFunc, OpNot> >
 
 // @f4 0x1411c5570
 namespace ns_CombatBehaviorUnaryExpression_operator_cast_bool_bool_CombatBehaviorContextCover {
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread;
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -6365,17 +6292,7 @@ struct CombatGroup
 	uint32_t MemberArray_iSize; // 0x30
 };
 
-struct CombatController
-{
-	uint8_t pad00[0x40];
-	CombatGroup* pCombatGroup; // 0x40
-};
 
-struct Actor
-{
-	uint8_t pad00[0x328];
-	CombatController* pCombatController; // 0x328
-};
 
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindFlankCover flags);
 bool CombatPathUtilities_CheckUseSharedPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindFlankCover flags);
@@ -9082,12 +8999,6 @@ namespace BSTArrayInternal {
     void SwapElements(void* apFirst, void* apSecond, void* apTemp, uint32_t auiItemSize);
 }
 
-class CombatConnectedCoverLocation {
-public:
-    void* pCover;
-    uint32_t uiIndex;
-    uint32_t uiFlags;
-};
 
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator {
@@ -10379,12 +10290,8 @@ LocalAutoRegisterFactory* __fastcall AutoRegisterFactory_ctor_CombatFindCoverPat
 }   // namespace ns_AutoRegisterFactory_ctor_CombatFindCoverPathSpeedController
 
 // @f4 0x1411c96f0
-namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindFlankCover {
-class CombatPathingGoalPolicyFindFlankCover;
-class CombatPathingSearchPolicyStandard;
 template <class T0, class T1>
 class CombatPathingRequestGeneric;
-class CombatPathingRequestBuilder;
 
 char* BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
@@ -10420,7 +10327,6 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 }
 
 template AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathingRequestBuilder>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindFlankCover
 
 // @f4 0x1411c97b0
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindFlankCover {
@@ -12982,24 +12888,6 @@ void CombatPathFlankCovercb820::CombatPathT_dtor_CombatSharedPathT_CombatCovered
 
 // @f4 0x1411cb890
 namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -13512,24 +13400,6 @@ void CombatBehaviorFindCover::CombatBehaviorFindCover_dtor()
 
 // @f4 0x1411cbda0
 namespace ns_CombatBehaviorWaitBehindCover_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -17246,13 +17116,6 @@ namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindFlankC
 
 // Private stand-ins until include/ has the types.
 
-// src: PDB 1.10.155 (QNavmeshID in slot 1)
-class BSNavmesh
-{
-public:
-    virtual ~BSNavmesh();
-    virtual unsigned int QNavmeshID() const = 0;
-};
 
 // src: PDB 1.10.155 (members, the copy constructor, operator unsigned __int64)
 struct BSFastNavmeshTriHandle
@@ -17283,7 +17146,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
     NiPoint3 Location;  // 10
 };
 
-struct BSFastNavmeshEdgeHandle;
 
 // src: PDB 1.10.155 (member, the constructor, operator char)
 template <class T>
@@ -17338,13 +17200,6 @@ public:
     bool CheckPreferredLocation(const NiPoint3& arLocation, float afRadius) const;
 };
 
-// src: PDB 1.10.155 (member)
-class BSPathingActorAttributes
-{
-public:
-    float fRadius;
-    uint8_t unknown004[0x1C];
-};
 
 // src: PDB 1.10.155 (members, CheckLocationPreferred; its body follows the game's own copy of it)
 class CombatPathingRequest
@@ -17362,8 +17217,6 @@ public:
     uint8_t unknown160[0x8];
 };
 
-template <class NodeT, class EdgeT>
-class AStarNode;
 
 template <class T, unsigned int Capacity>
 class BSTSmallArray;

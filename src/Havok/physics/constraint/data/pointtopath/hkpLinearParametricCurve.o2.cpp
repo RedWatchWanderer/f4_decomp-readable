@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "havok_base.h"
+#include "types/hkpParametricCurve.h"
 
 // @f4 0x141f751a0
 // Havok's four-float vector.
@@ -61,9 +62,6 @@ public:
 
 
 
-// A path a point-to-path constraint follows.
-class hkpParametricCurve : public hkReferencedObject {
-};
 
 // A path made of straight segments between points.
 class hkpLinearParametricCurve : public hkpParametricCurve {

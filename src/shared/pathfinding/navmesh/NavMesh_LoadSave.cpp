@@ -22,6 +22,8 @@
 #include "shared/ArrayQuickSortFunctor.h"
 #include "shared/Less.h"
 #include "types/ScrapHeap.h"
+#include "types/TESObjectCELL.h"
+#include "types/FORM.h"
 
 // @f4 0x140749cb0
 // src: RTTI .?AVNavMesh@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
@@ -184,20 +186,7 @@ bool NavMesh_SavesBefore_FORM(const NavMesh*)
 namespace ns_NavMesh_CreateGroupData {
 struct Context;
 
-struct TESObjectCELL
-{
-    uint8_t unk00[0x14];
-    uint32_t iFormID;
-};
 
-struct FORM
-{
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t iFormID;
-    uint32_t iVersionControl;
-};
 
 struct FORM_GROUP
 {

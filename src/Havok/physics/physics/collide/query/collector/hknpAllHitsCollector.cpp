@@ -8,7 +8,6 @@
 #include "hkAabb16.h"
 
 // @f4 0x14151ed50
-namespace ns_hknpAllHitsCollector_sortHits {
 struct hknpCollisionResult;
 
 namespace hkAlgorithm
@@ -39,7 +38,6 @@ void hknpAllHitsCollector::sortHits()
 {
     hkAlgorithm::sort<hknpCollisionResult>(m_hits_m_data, m_hits_m_size);
 }
-}   // namespace ns_hknpAllHitsCollector_sortHits
 
 // @f4 0x14151ed80
 namespace ns_hknpAllHitsCollector_addHit {

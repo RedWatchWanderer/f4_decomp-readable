@@ -23,6 +23,7 @@
 #include "BSScrapArray.h"
 #include "shared/CombatPathingSearchPolicyStandard.h"
 #include "types/ScrapHeap.h"
+#include "types/CombatPathingGoalPolicyFindTargetLocation.h"
 
 // @f4 0x141092190
 namespace ns_CombatTargetLocation_CheckPoint {
@@ -512,7 +513,6 @@ public:
   CombatTargetArc(float angle, float width)
       : CombatTargetLocationAngle(angle, width), pTargetLocation(0) {}
 };
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   ScrapHeap* pScrapHeap;
@@ -3247,7 +3247,6 @@ void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(Array<Item24>
 void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(void* arr1a8, CombatNavmeshSearchNode* item);
 }
 
-struct CombatPathingGoalPolicyFindTargetLocation {};
 template <class T0, class T1>
 struct CombatNavmeshSearchTunnel {
     uint8_t pad000[0x178];

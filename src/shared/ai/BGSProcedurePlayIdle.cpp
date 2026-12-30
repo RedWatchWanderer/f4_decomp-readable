@@ -21,6 +21,9 @@
 #include "BSTEventSink.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "fields/ActionOutput.h"
+#include "types/ActionInput.h"
+#include "types/BGSProcedurePlayIdleExecState.h"
+#include "types/BGSAction.h"
 
 // @f4 0x140012980
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1107,13 +1110,6 @@ public:
     unsigned char m_pad_0000[8];
 };
 
-class ActionInput
-{
-public:
-    virtual ~ActionInput();
-
-    unsigned char m_pad_0008[0x20];                         // +0x08
-};
 
 class ActionOutput
 {
@@ -1390,8 +1386,6 @@ void* BGSProcedurePlayIdle::BGSProcedurePlayIdle_scalar_deleting_dtor(unsigned i
 
 // @f4 0x1400142f0
 namespace ns_BGSProcedurePlayIdleExecState_scalar_deleting_dtor {
-// src: RTTI vtables ??_7BGSProcedurePlayIdleExecState@@6B@, ??_7?$BSTEventSink@UTESPickNewIdleEvent@@@@6B@, ??_7IProcedureTreeExecState@@6B@
-class BGSProcedurePlayIdleExecState { public: virtual void f() {} };
 struct TESPickNewIdleEvent {};
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -1465,7 +1459,6 @@ void ActionOutput_CopyTo(C* src, C* dst)
 
 // @f4 0x140014490
 namespace ns_BGSActionData_CopyTo {
-class BGSAction;
 class TESIdleForm;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount> class BSTSmartPointer { T* object; };

@@ -33,6 +33,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BGSColorForm.h"
 #include "types/BGSMessage.h"
+#include "types/UIMessage.h"
 
 // @f4 0x140b3c330
 #pragma push_macro("NEW_APPEARANCE_EDITOR")
@@ -41,7 +42,6 @@ class BGSChargenUtils;
 class BSKeyboardDevice;
 class BSScaleformManager;
 class TESNPC;
-class UIMessage;
 enum HUDColorTypes { HUDColorTypes_0 = 0 };
 struct ChargenCharacterUpdateEvent;
 
@@ -902,7 +902,6 @@ public:
     BSKeyboardDeviceVirtuals *pVirtuals;
     void Unk08(bool abValue) { pVirtuals->Unk08(this, abValue); }
 };
-class BSInputDeviceManager;
 extern BSKeyboardDevice *BSInputDeviceManager_QGamepad(BSInputDeviceManager *self);
 extern void BSIdleInputWatcher_ResetInputTime(BSIdleInputWatcher *self);
 class ControlMap;

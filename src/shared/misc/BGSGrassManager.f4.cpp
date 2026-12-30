@@ -694,7 +694,6 @@ struct CreateGrassParams {
   int iSeed;                    // 0x44
 };
 
-class NiNode;
 class BGSGrassManager : public BSTSingletonSDM<BGSGrassManager, BSTSingletonSDMOpStaticBuffer> {
 public:
   void AddCellGrass(TESObjectCELL &arCell, volatile bool *abCancel);

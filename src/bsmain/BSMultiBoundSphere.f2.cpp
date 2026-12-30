@@ -225,11 +225,6 @@ bool CompletelyWithinFrustum(const BSMultiBoundSphere* sphere, const NiFrustumPl
 
 // @f4 0x141cc7910
 namespace ns_BSMultiBoundSphere_GetPointWithin {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 struct Sphere {
     uint8_t pad0[0x18];

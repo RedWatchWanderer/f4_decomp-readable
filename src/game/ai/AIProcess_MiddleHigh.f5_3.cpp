@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "types/Calendar.h"
 #include "types/DoorTeleportData.h"
+#include "types/HighProcessData.h"
 
 // @f4 0x140e80ba0
 class AIProcess;
@@ -164,7 +165,6 @@ extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 inline bool operator!=(const NiPoint3 &a, const NiPoint3 &b) { return a.x != b.x || a.y != b.y || a.z != b.z; }
 
 class MiddleLowProcessData;
-class HighProcessData;
 class AIProcess {
 public:
   bool SetTargetForPackage(Actor *apActor);

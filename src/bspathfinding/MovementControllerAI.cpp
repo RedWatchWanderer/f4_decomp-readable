@@ -22,6 +22,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/ScrapHeap.h"
 #include "IMovementState.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1424ec510
 namespace ns_MovementControllerAI_dtor {
@@ -83,16 +84,10 @@ void MovementControllerAI_Init(MovementControllerAI*)
 namespace ns_MovementControllerAI_GetInterface {
 struct MovementState;
 struct MovementQuery;
-struct BSReadWriteLock;
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 struct LockGuard
 {
@@ -167,16 +162,10 @@ namespace ns_MovementControllerAI_GetInterface_2 {
 
 struct MovementState;
 struct MovementQuery;
-struct BSReadWriteLock;
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 struct LockGuard
 {
@@ -2735,7 +2724,6 @@ void MovementHandlerUpdateDataSmallDelta_dtor(void* self) {
 }
 
 // @f4 0x1424f13e0
-namespace ns_MovementUpdateDataLargeDelta_dtor {
 // Stand-ins for destructors that have no shared declaration yet.
 class BSTArrayHeapAllocator_dtor_ : public BSTArrayHeapAllocator
 {
@@ -2777,7 +2765,6 @@ struct MovementUpdateDataLargeDelta
 MovementUpdateDataLargeDelta::~MovementUpdateDataLargeDelta() throw()
 {
 }
-}   // namespace ns_MovementUpdateDataLargeDelta_dtor
 
 // @f4 0x1424f1450
 namespace ns_MovementUpdateDataSmallDelta_dtor {

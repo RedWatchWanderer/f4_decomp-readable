@@ -15,15 +15,6 @@ namespace ns_hkbPlaneDockingTarget_ctor {
 // src: PC_PDB_2019 0x141a7f470 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkbDockingTarget
-{
-public:
-    hkbDockingTarget() : m_memSizeAndRefCount((uint32_t)0xffff0001) {}
-    virtual ~hkbDockingTarget();
-
-    uint32_t m_memSizeAndRefCount;   // 08
-    uint8_t pad0C[0x4];
-};
 
 struct hkBool
 {

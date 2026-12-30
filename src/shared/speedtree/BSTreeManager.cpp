@@ -29,6 +29,7 @@
 #include "types/BSLeafAnimNode.h"
 #include "types/OBJ_TREE.h"
 #include "types/BSTreeNode.h"
+#include "types/BSTreeManager.h"
 
 // @f4 0x140694e90
 namespace ns_BSTreeManager_ctor {
@@ -272,17 +273,9 @@ int CompareHeight(const NiAVObject* left, const NiAVObject* right)
 }   // namespace ns_BSTreeManager_SortBranches
 
 // @f4 0x140696110
-namespace ns_BSTreeManager_SetTreesEnabled {
-// Stand-in for the owner class until include/ defines it.
-struct BSTreeManager {
-    uint8_t unknown0[1];
-    bool bTreesEnabled;
-    void SetTreesEnabled(bool value);
-};
 
 // Stores the incoming value into the object's field.
 void BSTreeManager::SetTreesEnabled(bool value) { bTreesEnabled = value; }
-}   // namespace ns_BSTreeManager_SetTreesEnabled
 
 // @f4 0x140696120
 namespace ns_BSTreeManager_UpdateBranchAnimations {
@@ -521,10 +514,6 @@ unsigned int BSTArray_Add_BSLeafAnimNode(RefArray* array, BSLeafAnimNode* item)
 
 // @f4 0x140697270
 namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Add_BSTreeNode {
-struct BSTreeNode {
-    void* field_00;
-    unsigned int m_uiRefCount;
-};
 
 struct RefPointer {
     RefPointer(BSTreeNode* source) : object(source)

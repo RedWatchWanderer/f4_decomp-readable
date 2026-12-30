@@ -10,6 +10,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BGSImpactDataSet.h"
 #include "types/TESModel.h"
+#include "types/TESFullName.h"
 
 // @f4 0x1402ed140
 namespace ns_BGSExplosion_ctor {
@@ -37,11 +38,6 @@ public:
 };
 
 
-class TESFullName : public BaseFormComponent {
-public:
-    TESFullName() {}
-    BGSLocalizedString sFullName;   // 08
-};
 
 class TESModel : public BaseFormComponent {
 public:

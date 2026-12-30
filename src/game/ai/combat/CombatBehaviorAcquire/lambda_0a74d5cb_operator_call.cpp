@@ -9,13 +9,13 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "types/BGSBlockBashData.h"
+#include "types/BGSKeyword.h"
 
 // src: PDB 1.10.155 0x1410d2310 (function name and parameter)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and parameter names and the layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
 class Actor;
 class BGSMaterialSwap;
-class BGSKeyword;
 class BGSKeywordForm;
 class CombatController;
 class EnchantmentItem;

@@ -72,6 +72,7 @@
 #include "types/hkbRagdollInterface.h"
 #include "types/hkbnpSerializedRagdollInterface.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/hkbnpPhysicsInterface.h"
 
 // @f4 0x14161b6b0
 namespace ns_BSAnimationGraphEventUtils_QStateEnterPayload {
@@ -120,7 +121,6 @@ FixedString* BSAnimationGraphEventUtils_QStateExitPayload()
 namespace ns_BShkbAnimationGraph_dtor {
 struct BShkbAnimationGraph;
 struct Object2;
-struct hkbGeneratorOutput;
 struct Object4;
 struct Object5;
 struct Object6;
@@ -187,11 +187,6 @@ struct Object2
     int m14;
 };
 
-struct hkbGeneratorOutput
-{
-    void* m_tracks;
-    unsigned char m_deleteTracks;
-};
 
 struct Object4
 {
@@ -878,7 +873,6 @@ struct hkbCharacter {
     uint8_t unk00[8];
 };
 
-class hkbnpPhysicsInterface;
 struct bhkWorld {
     uint8_t unk00[0x30];
     hkbnpPhysicsInterface* spBehaviorInterface;
@@ -1499,7 +1493,6 @@ public:
 class hkbCharacterSetup;
 class hkbBehaviorGraph;
 class bhkWorld;
-class BSFlattenedBoneRef;
 class hkbPhysicsInterface;
 
 // hkbCharacter: m_generatorOutput at 0x30, m_setup at 0x78, size 0xD8 (BoneMappingA follows at 0x2A0-0x1C8).
@@ -2423,8 +2416,6 @@ void BShkbAnimationGraph::PublishChannelsImpl(ChannelArena& arChannelsA)
 }   // namespace ns_BShkbAnimationGraph_PublishChannelsImpl
 
 // @f4 0x141622180
-namespace ns_BShkbAnimationGraph_GetTargetImpl {
-class NiAVObject;
 struct BShkbAnimationGraph {
     char m_pad_0x0[0x388];
     NiAVObject* spSkeletonRoot;
@@ -2432,7 +2423,6 @@ struct BShkbAnimationGraph {
 };
 
 NiAVObject* BShkbAnimationGraph::GetTargetImpl() { return spSkeletonRoot; }
-}   // namespace ns_BShkbAnimationGraph_GetTargetImpl
 
 // @f4 0x141622190
 #pragma push_macro("hkSse_floatHalf")
@@ -3357,7 +3347,6 @@ struct Interface
     char pad[0x18];
     RagdollData* data;
 };
-class hkbRagdollInterface;
 struct BShkbAnimationGraph
 {
     char pad[0x210];

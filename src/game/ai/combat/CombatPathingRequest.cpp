@@ -50,6 +50,12 @@
 #include "types/BSNavmesh.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSPathingStreamWrite.h"
+#include "types/IMovementParameters.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingGoal.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
+#include "types/CombatPathingLocationGoal.h"
+#include "types/CombatPathingLocationWeightedGoal.h"
 
 // @f4 0x1411ed3e0
 namespace ns_CombatPathingRequest_lambda_3917b636_operator_call {
@@ -441,7 +447,6 @@ void CombatPathingRequest_FinishedSearch(CombatPathingRequest*)
 
 // @f4 0x1411edae0
 namespace ns_CombatPathingRequest_FinishedBuilding {
-class CombatPathBuilder;
 extern "C" void BSPathingSolution_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -4344,11 +4349,6 @@ TargetObject* CombatPathingLocationGoal_ctor_CombatPathingRequest(TargetObject* 
 
 // @f4 0x1411f21b0
 namespace ns_CombatPathingLocationGoal_ctor_CombatPathingRequest_2 {
-struct CombatPathingLocationGoal
-{
-	char pad00[0x30];
-	unsigned int fRadius;
-};
 void BSPathingLocation_ctor(CombatPathingLocationGoal* apThis);
 
 CombatPathingLocationGoal* CombatPathingLocationGoal_ctor_CombatPathingRequest_2(CombatPathingLocationGoal* apThis)
@@ -4361,12 +4361,6 @@ CombatPathingLocationGoal* CombatPathingLocationGoal_ctor_CombatPathingRequest_2
 
 // @f4 0x1411f21d0
 namespace ns_CombatPathingLocationWeightedGoal_ctor_CombatPathingRequest {
-struct CombatPathingLocationWeightedGoal {
-    char base[0x30];
-    uint32_t fRadius;
-    uint32_t pad34;
-    uint32_t fCost;
-};
 
 void BSPathingLocation_ctor_2(CombatPathingLocationWeightedGoal* self, const CombatPathingLocationWeightedGoal* other) throw();
 
@@ -4380,13 +4374,6 @@ CombatPathingLocationWeightedGoal* CombatPathingLocationWeightedGoal_ctor_Combat
 
 // @f4 0x1411f2200
 namespace ns_CombatPathingLocationWeightedGoal_ctor_CombatPathingRequest_2 {
-struct CombatPathingLocationWeightedGoal
-{
-	char pad00[0x30];
-	unsigned int fRadius;
-	char pad34[0x4];
-	unsigned int fCost;
-};
 void BSPathingLocation_ctor(CombatPathingLocationWeightedGoal* apThis);
 
 CombatPathingLocationWeightedGoal* CombatPathingLocationWeightedGoal_ctor_CombatPathingRequest_2(CombatPathingLocationWeightedGoal* apThis)
@@ -4453,7 +4440,6 @@ CombatPathingRequestAdapter::CombatPathingRequestAdapter()
 }   // namespace ns_CombatPathingRequestAdapter_ctor
 
 // @f4 0x1411f2320
-namespace ns_CombatPathingRequestStandard_ctor {
 // Stand-in for the base request class; its default constructor is BSPathingRequest_ctor.
 class CombatPathingRequest_BSPathingRequest_ctor
 {
@@ -4500,7 +4486,6 @@ public:
 CombatPathingRequestStandard::CombatPathingRequestStandard()
 {
 }
-}   // namespace ns_CombatPathingRequestStandard_ctor
 
 // @f4 0x1411f2380
 struct HeadPart_BSTArrayHeapAllocator_ctor {
@@ -6372,19 +6357,9 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 
-class IMovementParameters;
 class BSPathingAvoidNodeArray;
-class BSPathingStart;
 
 
-struct BSPathingGoal {
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta;
-    float fGoalRadius;
-    float fNormalizedSpeedAtGoal;
-};
 
 struct BSPathingRequest;
 extern void BSPathingRequest_ctor(BSPathingRequest*) throw();
@@ -7341,10 +7316,6 @@ public:
     NiPoint3 GoalLocation;
 };
 
-class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
 
 
 template <class GoalPolicy, class SearchPolicy>
@@ -7427,7 +7398,6 @@ public:
     }
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -7443,9 +7413,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t pNavMesh;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:

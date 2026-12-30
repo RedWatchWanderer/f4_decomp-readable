@@ -10,6 +10,10 @@
 #include "types/ExtraDataList.h"
 #include "types/GridCellArray.h"
 #include "types/BGSStoryTeller.h"
+#include "types/TESObjectLAND.h"
+#include "types/NavMeshArray.h"
+#include "types/TESFullName.h"
+#include "types/INTERIOR_DATA.h"
 
 // @f4 0x140d3f5c0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -18,8 +22,6 @@ namespace ns_Main_InitStartCell {
 
 class TESFile;
 class TESWorldSpace;
-class TESObjectLAND;
-class NavMeshArray;
 
 // src: PC_PDB_2019
 class BSFixedString {
@@ -32,17 +34,9 @@ private:
 };
 
 
-// src: PC_PDB_2019
-class TESFullName {
-public:
-    virtual ~TESFullName();
-
-    BSFixedString fullName;
-};
 
 
 // src: PC_PDB_2019
-class INTERIOR_DATA;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     void GetWorldXandY(float& x, float& y) const;

@@ -1385,7 +1385,6 @@ bool BSIMusicType::QPlaysOnce() const
 }   // namespace ns_BSIMusicType_QPlaysOnce
 
 // @f4 0x1404bc540
-namespace ns_BSIMusicType_QUseTrackOrder {
 struct BSIMusicType
 {
     unsigned __int64 unk00;
@@ -1397,7 +1396,6 @@ unsigned char BSIMusicType::QUseTrackOrder() const
     unsigned char bits = static_cast<unsigned char>(uiFlags >> 3);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
-}   // namespace ns_BSIMusicType_QUseTrackOrder
 
 // @f4 0x1404bc610
 namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_SetSize {

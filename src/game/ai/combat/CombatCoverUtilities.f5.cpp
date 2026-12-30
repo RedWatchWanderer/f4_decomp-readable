@@ -31,6 +31,8 @@
 #include "types/BSNavmeshTriHandle.h"
 #include "types/BSNavmeshEdgeHandle.h"
 #include "types/CombatCoverEdge.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatCoverSegment.h"
 
 // @f4 0x1410090e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -176,7 +178,6 @@ public:
   bool GetTargetLastSuspectedLocation(NiPoint3 &arLastSuspectedLocation) const;
   bool IsInCover() const { return bInCover && !bLeavingCover; }
 };
-class CombatBlackboard;
 class CombatController {
 public:
   char controllerState[0x40];
@@ -877,14 +878,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the cover segment: the cover location, the start and the end)
-class CombatCoverSegment
-{
-public:
-    CombatCoverLocation* pCoverLocation;
-    float fStart;
-    float fEnd;
-};
 
 namespace BSNavmeshCoverUtilities
 {

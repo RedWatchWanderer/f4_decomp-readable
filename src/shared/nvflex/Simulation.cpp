@@ -425,11 +425,6 @@ void Simulation::NVFlex_Simulation_endAddDebris()
 namespace ns_NVFlex_Simulation_computeBounds_hkAabb {
 extern float fBS2HkScaleSC_Simulation;
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 __declspec(align(16)) struct Point4 {
     float x;

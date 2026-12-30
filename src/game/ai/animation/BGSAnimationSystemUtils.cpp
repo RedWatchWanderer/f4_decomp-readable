@@ -56,6 +56,7 @@
 #include "shared/NiQuaternion.h"
 #include "types/AnimationFileManagerSingleton.h"
 #include "NiRefObject.h"
+#include "types/BShkbAnimationGraphSwapData.h"
 
 // @f4 0x140f90250
 namespace ns_BGSAnimationSystemUtils_lambda_3917b636_operator_call {
@@ -572,8 +573,6 @@ void ReleaseUnrecoverableSubgraphsForLoadedActor(Actor& arActor)  // src: PC_PDB
 
 // @f4 0x140f916b0
 namespace ns_BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSingleton_Role {
-class Actor;
-class IKeywordFormBase;
 
 
 struct BSTSmallArray_SubgraphHandle_2; // src: PDB 1.10.155
@@ -689,11 +688,6 @@ struct ChunkQueue {
     ~ChunkQueue() throw();
 };
 
-class AIProcess;
-struct Actor {
-    char pad[0x300];
-    AIProcess* pCurrentProcess;
-};
 
 struct Pending {
     void* a;
@@ -1774,10 +1768,6 @@ namespace BSContainer
     };
 }
 
-struct SubgraphIdentifier
-{
-    void* ulIdentifier;
-};
 
 // BSTSmallArray<ObjectHandle, 16>.
 struct HandleArray : BSTSmallArrayHeapAllocator<16>, BSTArrayBase
@@ -4187,7 +4177,6 @@ struct SubGraphData {
 };
 typedef BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>
     SubGraphArena;
-class BShkbAnimationGraphSwapData;
 class BShkbAnimationGraph {
 public:
   char graphState[0x3a0];

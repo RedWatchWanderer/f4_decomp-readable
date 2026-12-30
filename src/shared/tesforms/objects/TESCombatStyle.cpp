@@ -1834,12 +1834,10 @@ void* TESCombatStyle::QGeneralData() {
 }   // namespace ns_TESCombatStyle_QGeneralData
 
 // @f4 0x14030fe10
-namespace ns_TESCombatStyle_QLongRangeData {
     struct TESCombatStyle { char m_pad[1];
     TESCombatStyle* QLongRangeData();
 };
 TESCombatStyle* TESCombatStyle::QLongRangeData() { return (TESCombatStyle*)((char*)this + 0xa8); }
-}   // namespace ns_TESCombatStyle_QLongRangeData
 
 // @f4 0x14030fe20
 namespace ns_TESCombatStyle_QMeleeData {

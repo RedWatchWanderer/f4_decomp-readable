@@ -75,12 +75,15 @@
 #include "types/ShaderReferenceEffect.h"
 #include "types/BaseExtraList.h"
 #include "Modifiers.h"
+#include "types/BGSSaveGameBuffer.h"
+#include "shared/BSISoundDescriptor.h"
+#include "BSSoundHandle.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x1403eebb0
 namespace ns_TESObjectREFR_UpdateSoundCallBack {
 class Actor;
 class ExtraDataList;
-class BGSSoundOutput;
 class DialogueResponse;
 class TESTopic;
 class BGSScene : public TESForm {
@@ -511,7 +514,6 @@ bool TESObjectREFR::SetSequencePosition(NiControllerManager* apManager, const ch
 
 // @f4 0x1403f2e80
 namespace ns_TESObjectREFR_SaveControllerManager {
-class BGSSaveGameBuffer;
 extern float fCellAppTime; // the default scale
 
 // src: reasoned (an entry with a name at 0x10 and a count at 0x68)
@@ -570,7 +572,6 @@ namespace ns_TESObjectREFR_UpdateInDialogue {
 class BGSScene;
 class BSAudio;
 class BSAudioManager;
-class BSISoundDescriptor;
 class BSSoundHandle;
 class DialogueItem;
 class DialogueResponse;
@@ -644,14 +645,9 @@ public:
   bool TestFlag(unsigned b) const { return (uiStateFlags >> b) & 1; }
 };
 class BSAudio : public BSAudioManager {};
-class BSISoundDescriptor {
-public:
-  void *methods;
-};
 struct SoundFormBase {
   char form[32];
 };
-struct BGSSoundDescriptorForm : SoundFormBase, BSISoundDescriptor {};
 class BSSoundHandle {
 public:
   unsigned iSoundID;
@@ -987,17 +983,9 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
 
 // @f4 0x1403f8480
 namespace ns_TESObjectREFR_PauseCurrentDialogue {
-class ExtraDataList;
 
 BSExtraData* GetSayToTopicInfoExtraData(const ExtraDataList* list);
 
-// Handle of a playing sound.
-struct BSSoundHandle
-{
-    uint32_t iSoundID;
-    uint8_t bAssumeSuccess;
-    uint8_t eState;
-};
 
 bool BSSoundHandle_IsValid(BSSoundHandle* handle);
 void BSSoundHandle_Pause(BSSoundHandle* handle);
@@ -1211,7 +1199,6 @@ void TESObjectREFR::SetScale(float afNewscale)
 
 // @f4 0x1403f87c0
 namespace ns_TESObjectREFR_SetStartingPosition {
-struct ExtraDataList;
 struct PlayerCharacter;
 struct TESBoundObject;
 struct TESObjectCELL;
@@ -2467,8 +2454,6 @@ namespace ns_TESObjectREFR_CalculateWouldDoFavor {
 class Actor;
 class TESObjectREFR;
 class TESNPC;
-class TBO_InstanceData;
-class BGSKeyword;
 class ActorValueInfo;
 
 enum COMMAND_REFUSAL_TYPE { AllowCommand, RefuseCommand };
@@ -2498,11 +2483,6 @@ public:
     bool ProcessGreet(Actor*, DIALOGUE_TYPE, DIALOGUE_SUBTYPE, TESObjectREFR*, BGSDialogueBranch*, bool, bool, bool, bool);
     void SetPCapLineFired(bool);
     COMMAND_TYPE QCommandType();
-};
-class ExtraDataList {
-public:
-    bool HasQuestObjectAlias() const;
-    TBO_InstanceData* GetInstanceData() const;
 };
 class TESBoundObject {
 public:

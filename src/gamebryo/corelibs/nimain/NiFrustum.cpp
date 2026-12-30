@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <intrin.h>
+#include "shared/NiFrustum.h"
 
 // @f4 0x141bae200
 // src: REASONED initializes selected object fields from the argument and defaults.
@@ -18,16 +19,6 @@ uint8_t* InitializeFieldsFromArgumentAt18And0And8And10(uint8_t* fields, uint8_t 
 }
 
 // @f4 0x141bae220
-struct NiFrustum
-{
-    float m_fLeft;
-    float m_fRight;
-    float m_fTop;
-    float m_fBottom;
-    float m_fNear;
-    float m_fFar;
-    uint8_t m_bOrtho;
-};
 
 NiFrustum* NiFrustum_ctor_float(NiFrustum* object, float value000, float value004, float value008, float value00c, float value010, float value014, bool value018)
 {

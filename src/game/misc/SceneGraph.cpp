@@ -17,6 +17,7 @@
 #include "types/SceneGraph.h"
 #include "types/BGSTerrainNode.h"
 #include "types/NiRTTI.h"
+#include "types/Sky.h"
 
 // @f4 0x140d55d60
 namespace ns_SceneGraph_ctor {
@@ -75,11 +76,6 @@ public:
     BGSTerrainManager* GetTerrainManager(bool abCreate);
 };
 
-struct Sky
-{
-    char cPad[0x36c];
-    int eMode;
-};
 
 class TES
 {

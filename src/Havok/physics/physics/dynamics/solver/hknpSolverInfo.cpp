@@ -11,12 +11,6 @@
 
 // @f4 0x1417647c0
 namespace ns_hknpSolverInfo_ctor {
-struct hknpSolverInfo {
-    uint8_t unk00[0xb0];
-    float m_maxApproachSpeedForHighQualitySolver;
-    uint8_t unkB4[0x18];
-    uint32_t m_stepSolveCount;
-};
 
 extern "C" float real_3f666666;
 extern "C" float real_3f000000;

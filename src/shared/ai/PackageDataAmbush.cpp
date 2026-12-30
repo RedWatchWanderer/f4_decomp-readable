@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "shared/TESPackageData.h"
 #include "TESForm.h"
+#include "types/PackageLocation.h"
 
 // @f4 0x14071fa20
 extern void* TESAmbushPackageData_vftable[];
@@ -253,12 +254,6 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-// Polymorphic object owned by the package data.
-class PackageLocation
-{
-public:
-    virtual ~PackageLocation();
-};
 
 // Base of package data blocks.
 class TESPackageData

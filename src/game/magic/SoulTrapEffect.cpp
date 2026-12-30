@@ -13,6 +13,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/ActorHandle.h"
+#include "MagicTarget.h"
 
 // @f4 0x140c839d0
 namespace ns_SoulTrapEffect_lambda_3917b636_operator_call {
@@ -102,9 +103,6 @@ struct Actor;
 extern Actor* TESObjectREFR_pPlayerRefr;        // the player
 
 
-struct MagicTarget {
-    uint64_t unk00;
-};
 
 struct HandleRefObject {
     struct VTable { void* unk00; void (*DeleteThis)(HandleRefObject* self); };

@@ -7,17 +7,12 @@
 #include "NiAVObject.h"
 #include "shared/BGSLocalizedString.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "types/EffectItem.h"
+#include "types/TESFullName.h"
 
 // @f4 0x140c6cd10
 #pragma push_macro("GetFormByNumericID")
 class Actor;
-class EffectItem;
-class TESFullName : public BaseFormComponent {
-public:
-  virtual unsigned GetFullNameLength() const;
-  virtual const char *GetFullName() const;
-  BGSLocalizedString strFullName;
-};
 class TESBoundObject : public TESForm {
 public:
   char boundsAndModel[0x48];

@@ -81,6 +81,9 @@
 #include "types/BSFaceGenModel.h"
 #include "types/BSFaceGenModelExtraData.h"
 #include "types/NiRTTI.h"
+#include "types/BSFaceGenModelMeshData.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
 
 // @f4 0x140687b90
 namespace ns_BSFaceGenUtils_LoadFaceGenGeometry {
@@ -2390,11 +2393,6 @@ class BSFaceGenNiNode {
 public:
     NodeMethods *methods;
 };
-class BSFaceGenModelMeshData {
-public:
-    unsigned refCount;
-    NiObjectNET *spModelRoot;
-};
 class BSFaceGenModel : public NiRefObject {
 public:
     BSFaceGenModelMeshData *spMeshData;
@@ -3794,7 +3792,6 @@ public:
 };
 
 class NiTimeController;
-class NiExtraDataContainer;
 class BSShaderProperty {
 public:
     void* pUnknown00;
@@ -3818,7 +3815,6 @@ public:
     unsigned int uiBoneCount;
 };
 
-class NiNode;
 class BSGeometry : public NiObjectNET {
 public:
     void* pUnknown10;

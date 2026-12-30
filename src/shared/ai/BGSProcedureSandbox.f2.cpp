@@ -17,6 +17,7 @@
 #include "types/IPackageDataAIWorldLocationHandle.h"
 #include "types/TESObjectCELL.h"
 #include "types/BGSWorldLocation.h"
+#include "ActorPackage.h"
 
 // @f4 0x1406f3d40
 namespace ns_BGSProcedureSandbox_Process {
@@ -32,10 +33,6 @@ struct PackageParam {
 };
 
 
-struct ActorPackage {
-	uint8_t pad00[0x28];
-	uint16_t iModifiedInterruptFlag;
-};
 
 class TESQuest;
 struct BGSProcessParams {
@@ -59,7 +56,6 @@ public:
 
 class BGSProcessContext;
 
-class PackageTarget;
 class BGSProcedureSandboxExecState {
 public:
 	uint8_t pad00[0x40];

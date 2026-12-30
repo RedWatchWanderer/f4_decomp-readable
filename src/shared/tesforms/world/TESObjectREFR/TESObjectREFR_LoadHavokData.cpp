@@ -17,6 +17,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/DismemberedLimb.h"
 class TESObjectREFR;
 #include "BSPointerHandle.h"
 template <>
@@ -244,11 +245,6 @@ public:
     __forceinline void SetRollAngle(float afVal) { fRollAngle = afVal; }
 };
 
-struct DismemberedLimb
-{
-    unsigned char pad[0x24];
-    unsigned char cLimb; // 0x24
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>

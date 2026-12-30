@@ -2,6 +2,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSTEventSink.h"
+#include "types/ViewCasterUpdateEvent.h"
 
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -71,7 +72,6 @@ public:
     KillSDMEventSource killSDMSource;
 };
 
-class ViewCasterUpdateEvent;
 
 template <class Event>
 class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, ::BSTSingletonSDMOpStaticBuffer>,

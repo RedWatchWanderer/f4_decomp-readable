@@ -15,6 +15,7 @@
 #include "types/BSFixedStringCS.h"
 #include "types/BGSPerk.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "types/HUDPerkVaultBoySwfDisplayEvent.h"
 
 // @f4 0x140a7ad60
 namespace ns_HUDPerkVaultBoyModel_dtor {
@@ -582,7 +583,6 @@ void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
 
 // src: modding community (Buffout 4 PDB)
-class HUDPerkVaultBoySwfDisplayEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>

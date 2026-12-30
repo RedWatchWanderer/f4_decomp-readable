@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include "shared/Scratch.h"
+#include "BSFixedString.h"
 
 // @f4 0x14270d440
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetVarNameForStackIndex {
@@ -137,10 +138,6 @@ struct MemoryContextScope {
     uint32_t saved;
 };
 
-// A pooled string.
-struct BSFixedString {
-    const char* pData;
-};
 const char* BSFixedString_QString(const BSFixedString* string);
 
 // An error message that formats itself lazily from a text buffer: the interface part, the text, the cached string.

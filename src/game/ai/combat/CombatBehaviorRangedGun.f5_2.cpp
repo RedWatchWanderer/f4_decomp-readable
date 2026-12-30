@@ -10,6 +10,9 @@
 #include "NiPoint3A.h"
 #include "NiPointer.h"
 #include <xmmintrin.h>
+#include "types/CombatState.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorController.h"
 
 // @f4 0x140891990
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -85,10 +88,6 @@ struct ActorRef {
     }
 };
 
-struct CombatState {
-    char perception[0x27];
-    bool bTarget360LOS;
-};
 class CombatController {
   public:
     char state[0x48];
@@ -99,7 +98,6 @@ class CombatController {
     Actor *spCachedAttacker;
     Actor *spCachedTarget;
 };
-struct CombatBehaviorThread;
 struct ResourceUser {
     unsigned priority;
     CombatBehaviorThread *thread;
@@ -114,14 +112,6 @@ class CombatBehaviorResource : public NiRefObject {
     } users;
     bool empty() const { return users.empty(); }
     unsigned priority() const { return empty() ? 0 : users.back().priority; }
-};
-struct CombatBehaviorController {
-    char state[0x68];
-    CombatController *pCombatController;
-};
-struct CombatBehaviorThread {
-    char state[0x158];
-    CombatBehaviorController *pController;
 };
 extern __declspec(thread) CombatBehaviorThread *CombatBehaviorController_pCurrentThread;
 static inline CombatBehaviorThread *Thread() { return CombatBehaviorController_pCurrentThread; }

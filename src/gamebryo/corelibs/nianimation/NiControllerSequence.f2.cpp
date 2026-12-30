@@ -16,6 +16,10 @@
 #include "types/NiTimeController.h"
 #include "types/NiTextKeyExtraData.h"
 #include "types/NiStringPalette.h"
+#include "types/NiInterpolator.h"
+#include "types/NiInterpController.h"
+#include "types/NiBlendInterpolator.h"
+#include "types/NiControllerManager.h"
 
 // @f4 0x141c12a70
 namespace ns_NiControllerSequence_IsEqual {
@@ -40,30 +44,12 @@ public:
 
 
 
-class NiInterpolator : public NiObject
-{
-};
-
-class NiInterpController : public NiObject
-{
-};
-
-class NiBlendInterpolator : public NiObject
-{
-};
-
-class NiTextKeyExtraData : public NiObject
-{
-};
-
-class NiStringPalette : public NiObject
-{
-};
 
 
-class NiControllerManager : public NiObject
-{
-};
+
+
+
+
 
 class NiTimeController : public NiObject
 {
@@ -76,7 +62,6 @@ public:
     };
 };
 
-class BSAnimNote;
 
 // One animation sequence: the interpolators, their ID tags and the state the
 // controller manager keeps for it.
@@ -412,7 +397,6 @@ void NiControllerSequence::Update(float fTime, bool bUpdateInterpolators)
 // @f4 0x141c157b0
 namespace ns_NiControllerSequence_Deactivate {
 // src: RTTI (.?AVNiControllerSequence@@); fields from this function, state values and the frequency, offset and partner names from the modding community (Gamebryo), the rest reasoned
-class NiTextKeyExtraData;
 struct NiControllerSequence {
     void* vtable;
     void* unk08;

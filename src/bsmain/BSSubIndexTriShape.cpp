@@ -10,6 +10,8 @@
 #include <new>
 #include "NiPointer.h"
 #include "fields/BSSubIndexTriShape.h"
+#include "types/NiRTTI.h"
+#include "types/BSSegmentDataStorage.h"
 
 // @f4 0x141cd4c90
 uint64_t BSTriShape_CopyMembers();
@@ -959,21 +961,14 @@ void* BSSubIndexTriShape_GetCustomIndexBuffer(const BSSubIndexTriShape* self) { 
 }   // namespace ns_BSSubIndexTriShape_GetCustomIndexBuffer
 
 // @f4 0x141cd5870
-namespace ns_BSSegmentDataStorage_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSSegmentDataStorage_ms_RTTI;
 
-class BSSegmentDataStorage {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* BSSegmentDataStorage::GetRTTI() const
 {
     return &BSSegmentDataStorage_ms_RTTI;
 }
-}   // namespace ns_BSSegmentDataStorage_GetRTTI
 
 // @f4 0x141cd5880
 namespace ns_BSSubIndexTriShape_GetRTTI {

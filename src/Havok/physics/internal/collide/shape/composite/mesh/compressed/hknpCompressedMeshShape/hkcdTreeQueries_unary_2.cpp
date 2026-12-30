@@ -6,6 +6,7 @@
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hkcdRay.h"
 #include "types/hkRefCountedProperties.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 extern const hkIntVector hkcdStaticTree_Codec3Axis_v_mask;
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
@@ -353,7 +354,6 @@ struct hknpShapeType
 	enum Enum { CONVEX };
 };
 
-struct hknpBodyIdBaseDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> hknpBodyIdBase;
 struct hknpBodyId : public hknpBodyIdBase
 {

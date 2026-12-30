@@ -228,7 +228,6 @@ void BSNavmeshTriangleDoorPortal::BSNavmeshTriangleDoorPortal_FixupNumericID()
 }   // namespace ns_BSNavmeshTriangleDoorPortal_FixupNumericID
 
 // @f4 0x142510130
-namespace ns_BSNavmeshTriangleDoorPortal_IsValid {
 struct BSNavmeshTriangleDoorPortal
 {
     uint64_t spDoor;
@@ -245,4 +244,3 @@ bool BSNavmeshTriangleDoorPortal::IsValid()
         result = false;
     return result;
 }
-}   // namespace ns_BSNavmeshTriangleDoorPortal_IsValid

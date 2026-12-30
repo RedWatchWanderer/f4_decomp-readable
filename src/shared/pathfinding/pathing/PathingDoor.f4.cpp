@@ -19,6 +19,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
 #include "types/BSPathingDoor.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140777940
 namespace ns_PathingDoor_ctor {
@@ -100,7 +101,6 @@ private:
     Handle handle;
 };
 
-class BSPathingCell;
 
 template <class T>
 class BSTArray;
@@ -971,7 +971,6 @@ bool PathingDoor::IsClosing() const
 
 // @f4 0x140777eb0
 namespace ns_PathingDoor_GetThisSideDoorLoc {
-class TESObjectCELL;
 class TESWorldSpace;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)

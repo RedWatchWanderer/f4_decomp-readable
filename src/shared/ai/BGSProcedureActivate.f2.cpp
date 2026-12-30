@@ -1,6 +1,7 @@
 // Functions of shared/ai/BGSProcedureActivate in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <float.h>
+#include "NiPoint3.h"
 
 // @f4 0x1406c7d90
 extern float TWOPI_BGSProcedureActivate; // 2 pi
@@ -36,13 +37,6 @@ float GetAngleDelta(float a, float b)
 }
 
 // @f4 0x1406c7e70
-// A three-component vector.  src: reasoned name
-struct NiPoint3
-{
-    float x;  // 0x00
-    float y;  // 0x04
-    float z;  // 0x08
-};
 
 // A cubic polynomial curve plus a plane constraint.  src: reasoned name
 struct BSPathingSpline

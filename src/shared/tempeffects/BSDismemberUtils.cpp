@@ -42,6 +42,7 @@
 #include "types/BSGeometrySegmentSharedData.h"
 #include "types/BSGeometrySegmentData.h"
 #include "types/PART_DATA.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x1402991b0
 namespace ns_BSDismemberUtils_lambda_3917b636_operator_call {
@@ -1106,13 +1107,6 @@ struct Vec3
     }
 };
 
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // One input vertex of a triangle.
 struct VertexData
@@ -6272,7 +6266,6 @@ int Instance::QNumBones() { return BoneTransA_iSize; }
 }   // namespace ns_BSSkin_Instance_QNumBones
 
 // @f4 0x1402a19a0
-namespace ns_BSSubIndexTriShape_QNumCustomIndices {
 struct BSSubIndexTriShape {
     char m_pad[0x180];
     int uiNumCustomIndices;
@@ -6280,7 +6273,6 @@ struct BSSubIndexTriShape {
 };
 
 int BSSubIndexTriShape::QNumCustomIndices() { return uiNumCustomIndices; }
-}   // namespace ns_BSSubIndexTriShape_QNumCustomIndices
 
 // @f4 0x1402a19b0
 namespace ns_BSDismember_DismembermentData_QOriginalTri {

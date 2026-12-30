@@ -1,6 +1,8 @@
 // Functions of game/interface/companionapp/commands/ToggleQuestActiveStatusCommand in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "types/BGSBaseAlias.h"
+#include "types/ToggleQuestActiveStatusCommand.h"
 
 // @f4 0x1409fb690
 namespace ns_ToggleQuestActiveStatusCommand_lambda_81e2778a_operator_call {
@@ -33,17 +35,6 @@ uint32_t SlotSixVisitor::ToggleQuestActiveStatusCommand_lambda_81e2778a_operator
 
 // @f4 0x1409fb6c0
 namespace ns_ToggleQuestActiveStatusCommand_lambda_81e2778a_helper_func_cdecl {
-// src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
-class BGSBaseAlias {
-public:
-    virtual void Unk00();
-    virtual void Load();
-    virtual void InitItem();
-    virtual void QType();
-    virtual void QExternalQuest();
-    virtual void ClearExternalQuest();
-    virtual void UpdateFromExternalAlias();  // slot 6
-};
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
@@ -80,15 +71,7 @@ ToggleQuestActiveStatusCommand* ToggleQuestActiveStatusCommand_ctor(ToggleQuestA
 
 // @f4 0x1409fb720
 namespace ns_ToggleQuestActiveStatusCommand_Init {
-struct ToggleQuestActiveStatusCommand;
 
-struct ToggleQuestActiveStatusCommand
-{
-	char pad00[0x28];
-	unsigned int uiQuestId;
-	unsigned int uiInstanceId;
-	unsigned int eQuestType;
-};
 
 unsigned __int64 Json_Value_operator_index_uint_jsoncpp(unsigned __int64, unsigned int);
 unsigned int Json_Value_asUInt(unsigned __int64);
@@ -181,17 +164,7 @@ PipboyCommandResult* ToggleQuestActiveStatusCommand::DoValidate()
 
 // @f4 0x1409fb850
 namespace ns_ToggleQuestActiveStatusCommand_DoExecute {
-struct ToggleQuestActiveStatusCommand;
 
-struct ToggleQuestActiveStatusCommand
-{
-	char pad00[0x8];
-	unsigned int uiId;
-	char pad0c[0x1c];
-	unsigned int uiQuestId;
-	unsigned int uiInstanceId;
-	unsigned int eQuestType;
-};
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

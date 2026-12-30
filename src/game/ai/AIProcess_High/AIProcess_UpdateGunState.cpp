@@ -23,6 +23,10 @@
 #include "types/BGSDialogueBranch.h"
 #include "types/BGSEquipSlot.h"
 #include "types/BGSKeyword.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLocation.h"
+#include "shared/BGSObjectInstance.h"
+#include "types/BGSListForm.h"
 
 class TESObjectREFR;
 
@@ -144,7 +148,6 @@ class BGSInventoryList;
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, T1, T2, T3) are ours; bytes no
 // member names are gaps named by their offset)
-class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 class BSNavmeshInfo;
 class BSPathingLocation;
@@ -240,8 +243,6 @@ struct ActorMotionFeedbackData;
 struct ActorMotionFeedbackOutput;
 class ActorValueInfo;
 class AlchemyItem;
-class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
 enum BIPED_OBJECT;
@@ -918,7 +919,6 @@ public:
     bool bTrespassing;
 };
 
-class BGSListForm;
 class CachedValues;
 struct MiddleLowProcessData;
 struct MiddleHighProcessData;

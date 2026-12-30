@@ -99,6 +99,8 @@
 #include "types/INSTANCE_FILTER.h"
 #include "types/BGSObjectInstanceExtra.h"
 #include "types/BGSEquipSlot.h"
+#include "types/NiNode.h"
+#include "types/REF_ACTIVATE_DATA.h"
 
 // @f4 0x1403eb950
 namespace ns_TESObjectREFR_Predestroy {
@@ -327,9 +329,6 @@ void TESObjectREFR::Predestroy() {
 
 // @f4 0x1403edd80
 namespace ns_TESObjectREFR_GetEditorLocation_NiPoint3 {
-struct BSReadWriteLock
-{
-};
 
 struct ExtraDataList
 {
@@ -1488,7 +1487,6 @@ const BGSLocalizedString& TESObjectREFR::GetMapNameForLocation() const
 
 // @f4 0x1403f6c70
 namespace ns_TESObjectREFR_GetActorBone {
-class NiAVObject;
 // src: Bethesda's BSFixedString (constructor and destructor are imports)
 class BSFixedString
 {
@@ -3927,7 +3925,6 @@ public:
     uint32_t uiRefCount;
 };
 
-class ExtraDataList;
 
 
 // A BSTArray of event sinks on the heap allocator.
@@ -3938,20 +3935,12 @@ struct Unknown_SinkArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 class TESBoundObject;
 
-// The placement of a reference.  src: PC_PDB_2019 OBJ_REFR
-struct OBJ_REFR {
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject* pObjectReference;
-};
 
 struct BSActiveGraphIfInactiveEvent;
 // src: PC_PDB_2019 BGSInventoryListEvent
 struct BGSInventoryListEvent {
     struct Event;
 };
-class TESObjectCELL;
-struct LOADED_REF_DATA;
 class BGSInventoryList;
 
 // An intrusive smart pointer.  src: PC_PDB_2019 BSTSmartPointer<ExtraDataList,BSTSmartPointerIntrusiveRefCount>
@@ -4869,7 +4858,6 @@ namespace ns_TESObjectREFR_GetBestAmmo {
 class TESForm;
 class TESBoundObject;
 class TESAmmo;
-class TESContainer;
 
 namespace BSContainer {
 enum ForEachResult { Stop = 0, Continue = 1 };
@@ -5457,7 +5445,6 @@ namespace ns_TESObjectREFR_GetBestLight {
 class TESForm;
 class TESBoundObject;
 class TESObjectLIGH;
-class TESContainer;
 
 namespace BSContainer {
 enum ForEachResult { Stop = 0, Continue = 1 };
@@ -6793,48 +6780,13 @@ namespace ns_TESObjectREFR_UnregisterFromPrecomputedVisibility {
 // out of the precomputed-visibility data. A marker light unregisters its light node; a reference with static
 // visibility that has door-state extra data first marks its door as open; everything else unregisters its 3D.
 
-// src: PC_PDB_2019 (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    volatile long m_uiRefCount;   // 08
-};
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-        {
-            uint32_t newRefCount = _InterlockedDecrement(&pObject->m_uiRefCount);
-            if (newRefCount == 0)
-                pObject->DeleteThis();
-        }
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-class NiAVObject : public NiRefObject
-{
-};
 
 class NiLight : public NiAVObject
 {
 };
 
-class BSLight : public NiRefObject
-{
-};
 
 // src: PC_PDB_2019 (REFR_LIGHT)
 struct REFR_LIGHT
@@ -7153,7 +7105,6 @@ public:
 class BSFadeNode;
 class NiAVObject;
 class TESObjectREFR;
-class NiNode;
 template <class T> struct NiTFlags {
   T bits;
   bool IsSet(unsigned bit) const { return ((bits >> bit) & 1) != 0; }
@@ -7566,7 +7517,6 @@ void TESObjectREFR::FilteredAddObject(bhkNPCollisionObject* object, bhkWorldNS::
 #pragma push_macro("VIRTUAL_SLOT")
 namespace ns_TESObjectREFR_InitHavok {
 class TESObjectREFR;
-class NiNode;
 class hclBSWorld;
 
 enum FormType : uint32_t {
@@ -8947,7 +8897,6 @@ public:
     void*        combatGroup;    // +0x300
 };
 
-class NiCamera;
 struct NiUpdateData
 {
     float    fTime;
@@ -9579,7 +9528,6 @@ void TESObjectREFR::AttachTorch(TESObjectLIGH* apTorch, BGSEquipIndex aEquipInde
 // @f4 0x140409f20
 namespace ns_TESObjectREFR_AttachAmmo {
 class TESAmmo;
-class NiNode;
 class Actor;
 class TESObjectREFR;
 namespace TESAudio {
@@ -9923,8 +9871,6 @@ class Actor;
 class ExtraDataList;
 class TESBoundObject;
 class TESObjectREFR;
-class TBO_InstanceData;
-struct REF_ACTIVATE_DATA;
 
 
 class IKeywordFormBase {
@@ -11170,7 +11116,6 @@ public:
     void* pUnknown18;
 };
 
-class TESObjectCELL;
 class TESBoundObject;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

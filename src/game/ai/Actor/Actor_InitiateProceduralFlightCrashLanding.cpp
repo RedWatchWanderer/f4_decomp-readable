@@ -13,23 +13,19 @@
 #include <intrin.h>
 #include "AIProcess.h"
 #include "NiAVObject.h"
+#include "types/TESObjectCELL.h"
+#include "types/ActorMover.h"
 
 inline void* __cdecl operator new(size_t, void* p) { return p; }
 inline void __cdecl operator delete(void*, void*) {}
 
 class TES;
-class TESObjectCELL;
 class TESPackage;
-class ActorMover;
 class bhkWorld;
 class bhkCharacterController;
 class BSPathingRequest;
 
 struct Pathing {};
-struct TESObjectCELL {
-    uint8_t pad00[0x10];
-    uint32_t iFormFlags;
-};
 struct bhkWorld {
     uint8_t pad00[0x60];
     bhkCharacterController* spWorldNP;

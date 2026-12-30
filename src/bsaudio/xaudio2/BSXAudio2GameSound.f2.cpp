@@ -22,6 +22,7 @@
 #include "types/X3DAUDIO_DISTANCE_CURVE_POINT.h"
 #include "types/X3DAUDIO_DISTANCE_CURVE.h"
 #include "shared/BSIAudioEffectChain.h"
+#include "types/X3DAUDIO_LISTENER.h"
 
 // @f4 0x141afb760
 #pragma push_macro("X3DAUDIO_PI")
@@ -51,7 +52,6 @@ struct X3DAUDIO_DSP_SETTINGS
     float DopplerFactor;
 };
 
-class X3DAUDIO_DISTANCE_CURVE;
 struct X3DAUDIO_EMITTER
 {
     X3DAUDIO_CONE* pCone;
@@ -520,7 +520,6 @@ class BSXAudio2StreamState;
 class BSGameSound;
 class BSISoundOutputModel;
 struct BSXAudio2StreamEvent;
-struct X3DAUDIO_LISTENER;
 
 // src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
 enum MEM_CONTEXT
@@ -841,15 +840,6 @@ struct X3DAUDIO_EMITTER
 #pragma pack(pop)
 
 
-// src: PDB 1.10.155 (struct X3DAUDIO_LISTENER: its members and the size, 0x38)
-struct X3DAUDIO_LISTENER
-{
-    _D3DVECTOR OrientFront;
-    _D3DVECTOR OrientTop;
-    _D3DVECTOR Position;
-    _D3DVECTOR Velocity;
-    X3DAUDIO_CONE* pCone;
-};
 
 // src: PDB 1.10.155 (class BSISoundOutputModel: virtual slots 0 to 15 and GetUseDoppler; the size, 0x8)
 class BSISoundOutputModel

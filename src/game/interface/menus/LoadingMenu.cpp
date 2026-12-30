@@ -36,6 +36,9 @@
 #include "types/NiNode.h"
 #include "types/TESLoadScreen.h"
 #include "types/ScrapHeap.h"
+#include "types/BSFixedStringCS.h"
+#include "types/ImageSpaceManager.h"
+#include "types/GameMenuBase.h"
 
 // @f4 0x1412965f0
 namespace ns_LoadingMenu_lambda_3917b636_operator_call {
@@ -294,12 +297,6 @@ __declspec(dllimport) short __stdcall GetAsyncKeyState(int);
 }
 
 namespace BSStringPool { class Entry; }
-class BSFixedStringCS {
-public:
-    unsigned int QLength() const;
-    const char *QString() const;
-    BSStringPool::Entry *pData;
-};
 
 class NiPoint2 {
 public:
@@ -702,7 +699,6 @@ class Main {
 public:
   void DrawWorld_And_UI(bool);
 };
-class ImageSpaceManager;
 struct LightRoot {
   struct Methods {
     void *nodeMethods[45];
@@ -1070,11 +1066,6 @@ namespace BSModelDB {
 void NodeWrapper_SetValue(NodeWrapper* apWrapper, void* apValue);
 void ThreadFlag_Set(unsigned char aucFlag);
 
-class GameMenuBase {
-public:
-    virtual ~GameMenuBase();
-    char base[0xd8];
-};
 
 extern "C" __declspec(thread) unsigned int ModelLoader_uiTextureLoadLevel;
 extern "C" uint8_t LoadingMenu_bInitForegroundModel;

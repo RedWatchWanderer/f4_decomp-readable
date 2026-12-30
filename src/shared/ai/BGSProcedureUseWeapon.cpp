@@ -58,6 +58,10 @@
 #include "types/IPackageDataAIWorldLocationHandle.h"
 #include "types/TBO_InstanceData.h"
 #include "types/EquippedItemData.h"
+#include "types/BGSPackageFlagOverrides.h"
+#include "types/CustomActorPackageData.h"
+#include "types/ContainerObject.h"
+#include "types/TESContainer.h"
 
 // @f4 0x14070ecc0
 uint64_t *BGSProcedureUseWeapon_lambda_3763db3e_ctor(uint64_t *destination, uint64_t first,
@@ -321,7 +325,6 @@ namespace ns_BGSProcedureUseWeapon_ProcessLow {
 class BGSProcessContext;
 class TESObjectCELL;
 class TESWorldSpace;
-class BGSPackageFlagOverrides;
 class BGSProcedureTravelExecState;
 class BGSProcedureUseWeaponExecState;
 class CustomActorPackageData;
@@ -1091,7 +1094,6 @@ void BGSProcedureUseWeaponExecState_RecycleChildren(int64_t self)
 
 // @f4 0x140711b50
 namespace ns_BGSProcedureUseWeaponExecState_SaveGame {
-class CustomActorPackageData;
 class BGSSaveGameBuffer;
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *, unsigned);
 class BGSSaveGameBuffer {
@@ -2330,17 +2332,7 @@ struct Target {
 };
 
 class TESBoundObject;
-struct ContainerObject {
-    uint32_t i_count;
-    uint32_t field_04;
-    TESBoundObject* pObj;
-};
 
-struct TESContainer {
-    uint64_t field_00;
-    ContainerObject** pContainerObjectsA;
-    uint32_t uiNumContainerObjects;
-};
 
 struct Holder {
     Target* target;
@@ -2802,8 +2794,6 @@ namespace ns_EquippedWeapon_ctor_BGSProcedureUseWeapon {
 extern "C" void BGSObjectInstance_ctor_TESForm(void* aSelf, void* a2, void* a3);
 
 // The object being constructed.  src: reasoned name
-class BGSEquipSlot;
-class EquippedItemData;
 struct EquippedWeapon
 {
     char pad000[0x10];

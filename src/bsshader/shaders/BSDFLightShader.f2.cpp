@@ -22,6 +22,9 @@
 #include "types/BSGeometry.h"
 #include "types/ImageSpaceBaseData.h"
 #include "types/ImageSpaceData.h"
+#include "types/ID3D11PixelShader.h"
+#include "types/ID3D11Buffer.h"
+#include "types/ImageSpaceModData.h"
 
 // @f4 0x1428c0780
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -39,9 +42,7 @@ struct NiTexture;
 #define NDEBUG
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
-struct ID3D11PixelShader;
 struct ID3D11VertexShader;
-struct ID3D11Buffer : ID3D11Resource {};
 enum D3D11_MAP { D3D11_MAP_WRITE_DISCARD = 4 };
 struct ID3D11DeviceContext {
     virtual void QueryInterface();
@@ -445,9 +446,6 @@ extern BSGraphics::Renderer BSGraphics_gRenderer;
 inline BSGraphics::Renderer &BSGraphics::Renderer::GetSingleton() { return BSGraphics_gRenderer; }
 extern char ImageSpaceEffectHDR_spAdaptedLight;
 extern float BSShadowLight_fFadeDistanceSquared, BSShadowLight_fDirShadowDistance, BSShadowLight_fDepthBiasScale, BSShadowLight_fSunShadowBlend, BSShadowLight_fSecondSplitBiasScale;
-struct ImageSpaceModData {
-    float fDataA[20];
-};
 static_assert(offsetof(ImageSpaceData, kModData) + 16 * sizeof(float) == 0x98, "directional scale field");
 struct AmbientTransforms {
     NiTransform directional, local;

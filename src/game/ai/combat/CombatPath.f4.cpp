@@ -58,6 +58,8 @@
 #include "types/PathingRequestFlyLand.h"
 #include "types/BSPathingRequest.h"
 #include "types/BGSWorldLocation.h"
+#include "OBJ_REFR.h"
+#include "types/BSPathingRestrictions.h"
 
 // @f4 0x1411d8ee0
 namespace ns_CombatPath_dtor {
@@ -732,10 +734,6 @@ public:
   }
 };
 
-struct OBJ_REFR {
-  NiPoint3A Angle, Location;
-  TESBoundObject *pObjectReference;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0xc0 - 0x30];
@@ -1405,10 +1403,6 @@ public:
   }
 };
 
-struct OBJ_REFR {
-  NiPoint3A Angle, Location;
-  TESBoundObject *pObjectReference;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0xc0 - 0x30];
@@ -2339,11 +2333,6 @@ public:
     uint32_t unk048, unk04c;
 };
 
-class BSPathingRestrictions
-{
-public:
-    uint32_t unk000, unk004, uiRetryCount, unk00c, unk010, unk014;
-};
 
 class BSPathingSearchParameters
 {
@@ -2906,11 +2895,6 @@ public:
     unsigned int iBits;
 };
 
-// src: PDB 1.10.155 (base)
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-};
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse); the
 // bodies as the game's own copies of the 21 / 5 instance have them

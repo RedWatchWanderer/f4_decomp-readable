@@ -1094,10 +1094,6 @@ int PowerArmorModMenu_lambda_c0906444_operator_call(LambdaCtx* ctx, NiAVObject2*
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_765d97b0 {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -1157,10 +1153,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_e5813745 {
 
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

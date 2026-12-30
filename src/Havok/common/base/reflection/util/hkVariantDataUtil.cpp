@@ -8,6 +8,8 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 #include "types/hkClass.h"
+#include "types/hkClassEnum.h"
+#include "types/hkCustomAttributes.h"
 
 // @f4 0x141932690
 float hkVariantDataUtil_getReal(int type, const void* data)
@@ -412,26 +414,7 @@ void hkVariantDataUtil_deleteInstance(int64_t *infoReg,uint64_t cls,uint64_t dat
 namespace ns_hkVariantDataUtil_finishObject {
 class hkTypeInfo;
 
-class hkClassEnum;
 class hkClassMember;
-class hkCustomAttributes;
-class hkClass {
-public:
-    const char* getName() const;
-
-    const char* m_name;
-    const hkClass* m_parent;
-    int m_objectSize;
-    int m_numImplementedInterfaces;
-    const hkClassEnum* m_declaredEnums;
-    int m_numDeclaredEnums;
-    const hkClassMember* m_declaredMembers;
-    int m_numDeclaredMembers;
-    const void* m_defaults;
-    const hkCustomAttributes* m_attributes;
-    unsigned int m_flags;
-    int m_describedVersion;
-};
 
 class hkTypeInfoRegistry {
 public:

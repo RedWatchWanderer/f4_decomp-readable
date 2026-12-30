@@ -38,6 +38,8 @@
 #include "types/NiUpdateData.h"
 #include "types/BSAnimNoteListener.h"
 #include "types/NiTimeController.h"
+#include "types/NiAVObjectPalette.h"
+#include "types/NiInterpolator.h"
 
 // @f4 0x141c0c090
 namespace ns_NiControllerManager_CreateClone {
@@ -851,7 +853,6 @@ public:
     NiControllerManager* m_pkOwner;    // +0x60
 };
 
-class NiObjectNET;
 class NiTimeController : public NiObject {
 public:
     void* pUnknown10;
@@ -2228,7 +2229,6 @@ public:
     unsigned int m_uiUsed;
 };
 
-class NiAVObjectPalette;
 
 class NiControllerManager : public NiTimeController {
 public:
@@ -2729,25 +2729,8 @@ public:
     bool GetAt(const Key& key, Value& value) const { return this->GetAtImpl(key, value); }
 };
 
-class NiControllerSequence;
-class NiAVObjectPalette;
-class BSAnimNoteListener;
 
 
-class NiTimeController : public NiObject
-{
-    unsigned short flags;
-    float frequency;
-    float phase;
-    float lowKeyTime;
-    float highKeyTime;
-    float startTime;
-    float lastTime;
-    float weightedLastTime;
-    float scaledTime;
-    NiAVObject* target;
-    NiTimeController* nextController;
-};
 
 
 template <class T>
@@ -2827,13 +2810,7 @@ bool NiControllerManager_BlendFromPose_BSFixedString(NiControllerManager* object
 // @f4 0x141c0ed00
 namespace ns_NiControllerManager_BlendFromPose_NiControllerSequence {
 class NiControllerManager;
-struct NiControllerSequence;
 
-struct NiControllerSequence
-{
-    uint8_t unknown000[0x68];
-    int m_eState;
-};
 
 void* NiControllerManager_CreateTempBlendSequence(void*, NiControllerSequence*, void*);  // NiControllerManager::CreateTempBlendSequence (src: PDB 1.10.155)
 bool NiControllerSequence_StartBlend(void*, NiControllerSequence*, float, float, int, float, float, void*);  // NiControllerSequence::StartBlend (src: PDB 1.10.155)
@@ -3226,7 +3203,6 @@ namespace ns_NiControllerManager_PostLinkObject {
 extern "C" void NiObject_PostLinkObject(void* self);
 extern "C" void NiControllerSequence_StoreTargets(void* item, void* arg);
 
-class NiObjectNET;
 struct NiControllerManager {
     uint8_t unk00[0x38];
     NiObjectNET* m_pkTarget;
@@ -3255,7 +3231,6 @@ extern "C" void NiControllerManager_PostLinkObject(NiControllerManager* self)
 
 // @f4 0x141c0f660
 namespace ns_NiControllerManager_FindControllerSequence {
-class NiInterpolator;
 struct NiControllerManager {
     uint8_t unk00[0x50];
     void** m_kSequenceArray_m_pBase;
@@ -4722,7 +4697,6 @@ namespace ns_NiTSet_Add {
 struct Object;
 struct Object2;
 struct Object3;
-struct NiControllerSequence;
 struct Object5;
 
 struct Object
@@ -4742,11 +4716,6 @@ struct Object3
     NiControllerSequence* m0; // +0x0
 };
 
-struct NiControllerSequence
-{
-    uint8_t pad0[0x8];
-    int m_uiRefCount; // +0x8
-};
 
 struct Object5
 {
@@ -5564,7 +5533,6 @@ public:
     const char* data;
 };
 
-class NiControllerSequence;
 template <class Key> struct BSTScatterTableDefaultHashPolicy;
 template <> struct BSTScatterTableDefaultHashPolicy<BSFixedString> {
     static size_t Hash(const BSFixedString& key) {

@@ -8,6 +8,7 @@
 #include "types/hkClass.h"
 #include "types/hkClassEnum.h"
 #include "types/hkObjectWriter.h"
+#include "types/hkStructureLayout.h"
 
 // @f4 0x1417e0110
 namespace ns_hkBinaryPackfileWriter_fillSectionTags {
@@ -251,7 +252,6 @@ class hkPackfileSectionHeader;
 class hkPackfileWriter;
 class hkPlatformObjectWriter;
 class hkRelocationInfo;
-class hkStructureLayout;
 class hkVtableClassRegistry;
 // Havok/common/serialize/util/hkserializemultimap.h:18  (size 0x28)
 template<> class hkSerializeMultiMap<void const *,int,hkPointerMap<void const *,int,hkContainerHeapAllocator> >
@@ -289,21 +289,6 @@ public:
     __forceinline void insert(const char* key, V val) { m_map.insert((hkUlong)key, (hkUlong)val); }
     __forceinline hkBool hasKey(const char* key) const { return m_map.hasKey((hkUlong)key); }
     hkCachedHashMap<hkStringMapOperations, Allocator> m_map;   // 0x0
-};
-// Havok/common/serialize/util/hkstructurelayout.h:16  (size 0x4)
-class hkStructureLayout
-{
-public:
-    struct LayoutRules;
-    // Havok/common/serialize/util/hkstructurelayout.h:23  (size 0x4)
-    struct LayoutRules
-    {
-        unsigned char m_bytesInPointer;   // 0x0
-        unsigned char m_littleEndian;   // 0x1
-        unsigned char m_reusePaddingOptimization;   // 0x2
-        unsigned char m_emptyBaseClassOptimization;   // 0x3
-    };
-    hkStructureLayout::LayoutRules m_rules;   // 0x0
 };
 // Havok/common/serialize/packfile/hkpackfilewriter.h:29  (size 0x138)
 class hkPackfileWriter : public hkReferencedObject

@@ -1009,14 +1009,6 @@ float CalculateXYDistanceSquared(const LineSegment& arSegment, const NiPoint3& a
 namespace ns_CombatMathUtilities_CalculateIntersection_Line_Plane {
 // CombatMathUtilities_CalculateIntersection_Line_Plane: ray / plane intersection, writes the ray parameter on a hit.
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
-};
 
 struct Plane
 {
@@ -1046,14 +1038,6 @@ bool Line::CombatMathUtilities_CalculateIntersection_Line_Plane(const Plane* pla
 namespace ns_CombatMathUtilities_CalculateIntersection_LineSegment_Plane {
 // CombatMathUtilities_CalculateIntersection_LineSegment_Plane: ray / plane intersection, accepts hits before the ray end (t < 1).
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
-};
 
 struct Plane
 {
@@ -1084,20 +1068,6 @@ bool LineSegment::CombatMathUtilities_CalculateIntersection_LineSegment_Plane(co
 
 // @f4 0x1408c84e0
 namespace ns_CombatMathUtilities_CalculateClosestPoint_LineSegment {
-// A point or direction in space.
-struct NiPoint3 {
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    NiPoint3 operator+(const NiPoint3& other) const { return NiPoint3(x + other.x, y + other.y, z + other.z); }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y + z * other.z; }
-
-    float x;
-    float y;
-    float z;
-};
 
 // A line segment: its start, the vector to its end, and that vector's squared length.
 struct Segment {
@@ -10261,19 +10231,6 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_3(const Swep
 
 // @f4 0x14092a030
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_3 {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
-    NiPoint3& operator+=(const NiPoint3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
-};
 
 struct Pair3Context {
     NiPoint3 field_00;
@@ -10674,12 +10631,6 @@ Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
 
 // @f4 0x14092d3b0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_4 {
-struct NiPoint3 {
-    NiPoint3() {}
-    float x;
-    float y;
-    float z;
-};
 
 struct Placement {
     uint32_t field_00[8];
@@ -10864,12 +10815,6 @@ NiPoint3 ComputeSweptAabbMinkowskiSupport(
 
 // @f4 0x14092d9d0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_4 {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-    NiPoint3() {}
-};
 
 struct Frame {
     float field_00;
@@ -11154,22 +11099,6 @@ Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
 
 // @f4 0x14092e260
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_7 {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-};
 
 struct AABB {
     uint32_t header;
@@ -16766,34 +16695,6 @@ Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
 
 // @f4 0x140937c10
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_6 {
-struct NiPoint3 {
-    NiPoint3() {}
-    NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y + z * other.z; }
-
-    float x;
-    float y;
-    float z;
-};
 
 struct PlaneObject {
     uint64_t field_0000;
@@ -16819,34 +16720,6 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_6(const Plane
 
 // @f4 0x140937d00
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_6 {
-struct NiPoint3 {
-    NiPoint3() {}
-    NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y + z * other.z; }
-
-    float x;
-    float y;
-    float z;
-};
 
 struct PlaneObject {
     uint64_t field_0000;
@@ -16898,34 +16771,6 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_6(const Boun
 
 // @f4 0x140937ee0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_6 {
-struct NiPoint3 {
-    NiPoint3() {}
-    NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y + z * other.z; }
-
-    float x;
-    float y;
-    float z;
-};
 
 struct PlaneObject {
     uint64_t field_0000;
@@ -17994,12 +17839,6 @@ Vec3 ComputeSupportDiff(const ShapeA& a, const void* b, const Vec3& dir) {
 
 // @f4 0x140939ba0
 namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box {
-struct NiPoint3
-{
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    float x, y, z;
-};
 
 struct Object
 {
@@ -18101,12 +17940,6 @@ Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
 
 // @f4 0x140939e90
 namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape {
-struct NiPoint3 {
-    NiPoint3() {}
-    float x;
-    float y;
-    float z;
-};
 
 struct Placement {
     uint32_t field_00[8];
@@ -18291,12 +18124,6 @@ NiPoint3 ComputeScaledConvexDualSweptMinkowskiSupport(
 
 // @f4 0x14093a4b0
 namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape_Point {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-    NiPoint3() {}
-};
 
 struct Frame {
     float field_00;
@@ -18662,22 +18489,6 @@ Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
 
 // @f4 0x14093ae90
 namespace ns_CombatMathUtilities_CalculateSupport_Box_AABB {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-};
 
 struct AABB {
     uint32_t header;
@@ -18874,12 +18685,6 @@ Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
 
 // @f4 0x14093b450
 namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Box {
-struct NiPoint3 {
-    NiPoint3() {}
-    float x;
-    float y;
-    float z;
-};
 
 struct Placement {
     uint32_t field_00[8];
@@ -19060,12 +18865,6 @@ NiPoint3 ComputeNormalizedShapeDualSweptMinkowskiSupport(
 
 // @f4 0x14093ba70
 namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Point {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-    NiPoint3() {}
-};
 
 struct Frame {
     float field_00;
@@ -19381,22 +19180,6 @@ Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
 
 // @f4 0x14093c490
 namespace ns_CombatMathUtilities_CalculateSupport_Capsule_AABB {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-};
 
 struct AABB {
     uint32_t header;
@@ -19441,11 +19224,6 @@ Vector3 CombatMathUtilities_CalculateSupport_Capsule_Box(Object* first, Object* 
 
 // @f4 0x14093c600
 namespace ns_CombatMathUtilities_CalculateSupport_Capsule_Cone {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 extern void CombatMathUtilities_CalculateSupport_Capsule(void*, void*, void*);
 extern void CombatMathUtilities_CalculateSupport_Cone(void*, void*, void*);
@@ -19599,12 +19377,6 @@ Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
 
 // @f4 0x14093cb50
 namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_Box {
-struct NiPoint3 {
-    NiPoint3() {}
-    float x;
-    float y;
-    float z;
-};
 
 struct Placement {
     uint32_t field_00[8];
@@ -19780,12 +19552,6 @@ NiPoint3 ComputeMinkowskiSupport(
 
 // @f4 0x14093d170
 namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_Point {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-    NiPoint3() {}
-};
 
 struct Frame {
     float field_00;
@@ -20140,22 +19906,6 @@ Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
 
 // @f4 0x14093db50
 namespace ns_CombatMathUtilities_CalculateSupport_Cone_AABB {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-};
 
 struct AABB {
     uint32_t header;
@@ -20271,17 +20021,6 @@ Vec3* CombatMathUtilities_CalculateSupport_CombatMathUtilities_HalfSpace(Vec3* o
 
 // @f4 0x14093dfb0
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_2 {
-struct NiPoint3 {
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-
-    float x;
-    float y;
-    float z;
-};
 
 
 // The point of a shape that lies furthest along a direction.
@@ -20355,12 +20094,6 @@ Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
 
 // @f4 0x14093e210
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Box {
-struct NiPoint3 {
-    NiPoint3() {}
-    float x;
-    float y;
-    float z;
-};
 
 struct Placement {
     uint32_t field_00[8];
@@ -20541,12 +20274,6 @@ NiPoint3 ComputeSweptBaseVsDualSweptMinkowskiSupport(
 
 // @f4 0x14093e830
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Point {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-    NiPoint3() {}
-};
 
 struct Frame {
     float field_00;

@@ -42,6 +42,7 @@
 #include "types/BSSubIndexTriShape.h"
 #include "types/BSTriShape.h"
 #include "types/NiCloningProcess.h"
+#include "types/NiControllerManager.h"
 
 // @f4 0x14280ddc0
 namespace ns_BSDeferredDecal_BSDFDecal_ctor_float {
@@ -1499,7 +1500,6 @@ namespace ns_ShadowSceneNode_UpdateOcclusionPlaneVisibility {
 // src: PC_PDB_2019 0x1428128e0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and enumerator names, slots, layouts)
 
-class NiControllerManager;
 class NiGeometry;
 class NiLight;
 class NiNode;
@@ -1716,9 +1716,6 @@ struct ScopedMemoryContext {
 extern const float real_3f000000;
 
 
-struct NiColor {
-  float r, g, b;
-};
 
 class BSFogProperty : public NiRefObject {
 public:

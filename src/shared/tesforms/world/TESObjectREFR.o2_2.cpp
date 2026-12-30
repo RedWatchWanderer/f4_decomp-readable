@@ -61,6 +61,8 @@
 #include "types/BGSZoneTargetListener.h"
 #include "types/TESTopic.h"
 #include "types/BSPortal.h"
+#include "types/GetBestLightFunctor.h"
+#include "types/ExtraDismemberedLimbs.h"
 
 // @f4 0x140426410
 namespace ns_BSTArray_dtor_ActorValueEvents {
@@ -8345,7 +8347,6 @@ bool GetBestArmorFunctor::ItemQualifies(TESForm** item)
 
 // @f4 0x14042bbe0
 namespace ns_GetBestLightFunctor_ItemQualifies {
-class GetBestLightFunctor;
 struct TargetStruct
 {
     uint8_t unk00[0x1a];
@@ -11333,17 +11334,9 @@ void bhkPickData::SetIncrementPickTime(bool v) { IncrementPickTime = v; }
 }   // namespace ns_bhkPickData_SetIncrementPickTime
 
 // @f4 0x14042eeb0
-namespace ns_ExtraDismemberedLimbs_SetLastHitLimb {
-// Stand-in for the owner class until include/ defines it.
-struct ExtraDismemberedLimbs {
-    uint8_t unknown0[68];
-    int eLastHitLimb;
-    void SetLastHitLimb(int value);
-};
 
 // Stores the incoming value into the object's field.
 void ExtraDismemberedLimbs::SetLastHitLimb(int value) { eLastHitLimb = value; }
-}   // namespace ns_ExtraDismemberedLimbs_SetLastHitLimb
 
 // @f4 0x14042eec0
 namespace ns_BSStringT_char_256_FixedLengthMemoryManagementPol_SetLength {

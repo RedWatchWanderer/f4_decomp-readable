@@ -76,6 +76,10 @@
 #include "types/CombatSearchLocation.h"
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/CombatManager.h"
+#include "types/CombatGroupDetectionListener.h"
+#include "shared/BSPrecisionTimer.h"
+#include "shared/TargetStruct.h"
+#include "types/CombatActor.h"
 
 // @f4 0x141023eb0
 namespace ns_CombatGroup_lambda_3917b636_operator_call {
@@ -112,7 +116,6 @@ bool CombatGroup_lambda_4b841932_operator_call(void* context, ManagedObject* con
 
 // @f4 0x141023f80
 namespace ns_CombatActor_ctor {
-class Actor;
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(void* out);
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -954,10 +957,6 @@ struct Member1c_Object
 	char data[0x4];
 };
 
-struct AITimeStamp
-{
-	char data[0x4];
-};
 
 struct Member24_Object
 {
@@ -1153,10 +1152,6 @@ int CombatGroupDetectionListener_DetectionUpdated(__int64 obj, __int64 obj2)
 // @f4 0x141024fb0
 namespace ns_CombatGroupDetectionListener_ClearCombatGroup {
 class CombatGroup;
-struct CombatGroupDetectionListener {
-    void* f000; void* f008;
-    CombatGroup* pCombatGroup;
-};
 
 // src: reasoned - field accessor at offset 0x10
 void CombatGroupDetectionListener_ClearCombatGroup(CombatGroupDetectionListener* self)
@@ -1383,7 +1378,6 @@ struct CombatGroupDetectionListener : NiRefObject {
   CombatGroup *group;
   CombatGroupDetectionListener(CombatGroup *owner) : group(owner) {}
 };
-struct CombatBlackboard { char state[0x50]; };
 extern CombatBlackboard *CombatBlackboard_ctor(CombatBlackboard *);
 
 struct NiPoint3 { float x,y,z; NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {} };
@@ -1660,10 +1654,6 @@ public:
     int flags;
 };
 
-class BGSWorldLocation {
-    NiPoint3 position;
-    TESForm* space;
-};
 
 class CombatTarget : public CombatActor {
     DetectionLevels detectionLevels;
@@ -2787,7 +2777,6 @@ AITimeStamp CombatGroup::GetTargetLastDetectedTimeStamp(Actor* apTarget) const
 
 // @f4 0x1410288b0
 namespace ns_CombatGroup_GetTargetLastDetectedLocation {
-class Actor;
 class CombatGroup;
 extern float AITimer_fTimer;
 
@@ -3037,7 +3026,6 @@ public:
 // Current AI timer value (uninitialized data, set at runtime).
 extern float AITimer_fTimer;
 
-class CombatGroupDetectionListener;
 class CombatGroup {
 public:
     bool GetTargetLastAttackLocation(Actor* apTarget, BGSWorldLocation& arLastAttackLocation, float afMaxTime) const;
@@ -4989,11 +4977,6 @@ struct Handle {
     uint32_t value;
 };
 
-// An object with flag bits at +0x28.  src: reasoned name
-struct Actor {
-    char unknown000[0x28];
-    uint32_t m_uiRefCount;
-};
 
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(Handle* handle, Actor* target);
@@ -5560,7 +5543,6 @@ class CombatCluster : public CombatObjectSaved
 {
 };
 
-class CombatGroupDetectionListener;
 
 // src: PC_PDB_2019 (CombatSearchLocation)
 class CombatSearchLocation
@@ -5752,7 +5734,6 @@ void CombatGroup::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 // @f4 0x1410302a0
 namespace ns_CombatGroup_AddDetectionListenerForMember {
 struct Actor;
-struct CombatGroupDetectionListener;
 
 struct CombatTarget // src: PDB 1.10.155
 {
@@ -6941,7 +6922,6 @@ public:
     CombatCluster* spCluster;
 };
 
-class CombatGroupDetectionListener;
 
 // src: PC_PDB_2019 CombatGroup
 class CombatGroup {
@@ -7368,21 +7348,7 @@ int CombatGroup_lambda_9773eb97_helper_func_cdecl(void* apArg1)
 
 // @f4 0x141032050
 namespace ns_CombatGroup_lambda_69579594_operator_call {
-class TESForm;
-struct BGSWorldLocation
-{
-    float Point_x;
-    float Point_y;
-    float Point_z;
-    const TESForm* pSpace;
-};
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct PointQuery
 {
@@ -9281,27 +9247,8 @@ struct Unknown_Functor {
 // BSTArrayBase::SetAllocSize.  src: f4decomp_symbols.json
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, Unknown_Functor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
-// A point.  src: PC_PDB_2019 (NiPoint3)
-struct NiPoint3 {
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // A position in a worldspace or cell.  src: PC_PDB_2019 (BGSWorldLocation layout)
-class TESForm;
-struct BGSWorldLocation {
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 // A place a combat group searches.  src: PC_PDB_2019 (CombatSearchLocation layout)
 struct CombatSearchLocation {
@@ -14157,13 +14104,7 @@ ConstructedObject* CombatBlackboardMember_ctor_Actor(ConstructedObject* object)
 
 // @f4 0x141038670
 namespace ns_BSPrecisionTimer_ctor {
-struct BSPrecisionTimer;
 
-struct BSPrecisionTimer
-{
-	unsigned __int64 iStartTime;
-	unsigned __int64 iTargetTime;
-};
 
 extern float BSPrecisionTimer_fFrequencyMS;
 unsigned __int64 BSPrecisionTimer_GetTimer();
@@ -14470,11 +14411,6 @@ PairB220* BSTObjectArena_Iterator_ctor_BSTTuple3_uint_float_128_Page(PairB220* s
 
 // @f4 0x141038dc0
 namespace ns_BSTObjectArena_Iterator_ctor_CombatGroup {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_CombatGroup(TargetStruct* self, TargetStruct* source)
 {
@@ -14504,11 +14440,6 @@ PairB220* BSTObjectArena_Iterator_ctor_BSTTuple_Actor_CombatMember_Page(PairB220
 
 // @f4 0x141038df0
 namespace ns_BSTObjectArena_Iterator_ctor_BSTTuple_Actor_CombatMember_32 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_BSTTuple_Actor_CombatMember_32(TargetStruct* self, TargetStruct* source)
 {
@@ -16559,9 +16490,6 @@ struct CombatCluster {
     virtual void DeleteThis() {}
 };
 
-struct CombatActor {
-    char pad[0x10];
-};
 
 struct CombatMember : CombatActor {
     CombatCluster* spCluster;

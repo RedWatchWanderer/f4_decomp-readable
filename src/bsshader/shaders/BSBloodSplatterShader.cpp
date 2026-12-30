@@ -12,6 +12,7 @@
 #include "shared/RefCounted.h"
 #include "shared/Texture.h"
 #include "types/BSRenderPass.h"
+#include "types/BSReloadShaderI.h"
 
 // @f4 0x142832b20
 namespace ns_BSBloodSplatterShader_ctor {
@@ -22,12 +23,6 @@ namespace ns_BSBloodSplatterShader_ctor {
 class NiTexture;
 
 
-// src: RTTI
-class BSReloadShaderI
-{
-public:
-    virtual void ReloadShaders(void* a_stream) = 0;
-};
 
 // src: RTTI
 class BSShader : public NiRefObject, public BSReloadShaderI

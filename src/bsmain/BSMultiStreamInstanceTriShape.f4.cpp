@@ -606,10 +606,6 @@ public:
     BSIOStreamTraits traits;
 };
 
-class BSMultiBoundShape : public NiObject {
-public:
-    unsigned int cullResult;
-};
 class BSMultiBoundAABB : public BSMultiBoundShape {
 public:
     __declspec(align(16)) NiPoint3 center, halfExtents;
@@ -1131,10 +1127,6 @@ public:
     BSIOStreamTraits traits;
 };
 
-class BSMultiBoundShape : public NiObject {
-public:
-    unsigned int cullResult;
-};
 class BSMultiBoundAABB : public BSMultiBoundShape {
 public:
     __declspec(align(16)) NiPoint3 center, halfExtents;

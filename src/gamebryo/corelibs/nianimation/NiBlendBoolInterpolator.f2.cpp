@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "NiObjectNET.h"
+#include "types/NiInterpolator.h"
 
 // @f4 0x141c315a0
 namespace ns_NiBlendBoolInterpolator_Update_bool {
@@ -93,9 +95,7 @@ bool NiBlendBoolInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, b
 
 // @f4 0x141c316c0
 namespace ns_NiBlendBoolInterpolator_StoreSingleValue {
-class NiObjectNET;
 // The state object that is asked whether the operation may proceed.
-class NiInterpolator;
 struct NiBlendBoolInterpolator
 {
     unsigned char pad18[0x18];

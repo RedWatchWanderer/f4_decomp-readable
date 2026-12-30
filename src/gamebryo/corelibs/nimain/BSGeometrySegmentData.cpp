@@ -1052,8 +1052,6 @@ extern "C" void BSGeometrySegmentData_EnableAllSegments(BSGeometrySegmentData_En
 }
 
 // @f4 0x141b9cd40
-namespace ns_BSGeometrySegmentData_DisableAllSegments {
-class BSGeometrySegmentSharedData;
 
 class BSGeometrySegmentData : public NiObject {
 public:
@@ -1092,7 +1090,6 @@ void BSGeometrySegmentData::DisableAllSegments()
         }
     }
 }
-}   // namespace ns_BSGeometrySegmentData_DisableAllSegments
 
 // @f4 0x141b9cd80
 namespace ns_BSGeometrySegmentData_GetSubSegmentIndicesForBone {
@@ -2935,11 +2932,6 @@ struct Segment : SegmentStorage {
 };
 struct DrawData : SegmentStorage {
   unsigned start, count;
-};
-struct BSGeometrySegmentSharedData {
-  char metadata[0x14];
-  unsigned uiTotalNumSegments;
-  unsigned *pSegmentStarts;
 };
 struct BSGeometrySegmentData {
   char state[0x10];

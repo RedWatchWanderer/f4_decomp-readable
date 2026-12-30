@@ -22,6 +22,9 @@
 #include "types/BSPathingRequest.h"
 #include "types/BSPathingAvoidNode.h"
 #include "BSIntrusiveRefCounted.h"
+#include "types/BSActorPathingMessageQueue.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x140f3c9d0
 TwoPointers* MovementPlannerAgentWarp_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -116,8 +119,6 @@ extern "C" uint8_t MovementPlannerAgentWarp_vftable_IMovementPlannerAgent[];
 extern "C" uint8_t MovementPlannerAgentWarp_vftable[];
 extern "C" uint8_t IMovementSetWarp_vftable[];
 
-class BSActorPathingMessageQueue;
-class IMovementControllerRegisterInterface;
 struct MovementPlannerAgentWarp {
     void* vtbl00;
     uint8_t unk08[0x10];
@@ -690,12 +691,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;
-};
 
 template <class T>
 class BSTSingletonImplicit

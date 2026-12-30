@@ -88,6 +88,15 @@
 #include "types/AimModel.h"
 #include "types/EquippedWeaponData.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "types/FindObjRefIDFunctor.h"
+#include "types/BGSKeyword.h"
+#include "types/ActorMagicCaster.h"
+#include "types/NiCollisionObject.h"
+#include "types/ContainerObject.h"
+#include "types/TESContainer.h"
+#include "types/BGSInventoryEquipSlots.h"
+#include "types/ExtraInteraction.h"
+#include "AIProcess.h"
 
 // @f4 0x140dc9270
 namespace ns_Actor_lambda_0b9c2137_operator_call {
@@ -5177,7 +5186,6 @@ class BGSKeywordForm : public Primary, public Secondary
 };
 
 // src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -6871,11 +6879,6 @@ extern "C" void BSSpinLock_Lock(BSSpinLock* aLock, uint32_t aUnused);
 // The lock the release is done under.  src: reasoned name (layout from BSSpinLock.h)
 extern "C" BSSpinLock ExtraInteraction_Lock;
 
-// The object this release works on.  src: reasoned name
-struct ExtraInteraction
-{
-    char pad0[0x18];
-};
 
 // Applies the release to the list at +0x18.  src: reasoned name
 void BSTArray_ForEach_lambda_21e7ff94(void* aList, void* aObject);
@@ -6913,12 +6916,6 @@ struct RemoveItemData
     void* pObject;
 };
 
-class AIProcess;
-struct Actor
-{
-    char pad[0x300];
-    AIProcess* pCurrentProcess;
-};
 
 struct Visitor
 {
@@ -7300,19 +7297,6 @@ struct Object
 
 struct Component;
 
-struct TESObjectCELL
-{
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t strFullName;
-    uint64_t GrassCreateLock;
-    uint64_t GrassTaskLock;
-    uint32_t unk40;
-    uint8_t cCellState;
-};
 
 struct MenuTopicManager
 {
@@ -7727,10 +7711,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3b553644
 // addr: 0x140dd2910
 // src: RTTI, PC_PDB_2019 0x140dd2910
 
-struct TESForm {
-    char pad[0x1a];
-    unsigned char cFormType;
-};
 
 struct AimBase {
 };
@@ -8114,14 +8094,12 @@ struct TESForm {
 
 
 // A form together with its instance data.  src: PDB 1.10.155
-class TBO_InstanceData;
 struct BGSObjectInstance {
     TESForm* pObject;      // +0x00
     TBO_InstanceData* spInstanceData;  // +0x08
 };
 
 // One entry of an actor's equipped-item array.  src: PDB 1.10.155
-class EquippedItemData;
 struct EquippedItem {
     BGSObjectInstance Item;     // +0x00
     const BGSEquipSlot* pEquipSlot;     // +0x10
@@ -11989,12 +11967,6 @@ namespace ns_NiNode_ForEachChild_lambda_6bdf3dfc {
 // src: public symbol name, PC_PDB_2019 0x140dd61d0
 
 // scene graph object carrying a collision object
-class NiCollisionObject;
-struct NiAVObject
-{
-    char pad0[0x100];
-    NiCollisionObject* m_spCollisionObject;
-};
 
 // bhkUtilFunctions::RemovePhysicsSubSystemFromWorld
 extern "C" void bhkUtilFunctions_RemovePhysicsSubSystemFromWorld(NiAVObject* apObject);
@@ -12274,17 +12246,7 @@ struct Target {
 };
 
 class TESBoundObject;
-struct ContainerObject {
-    uint32_t i_count;
-    uint32_t field_04;
-    TESBoundObject* pObj;
-};
 
-struct TESContainer {
-    uint64_t field_00;
-    ContainerObject** pContainerObjectsA;
-    uint32_t uiNumContainerObjects;
-};
 
 struct Holder {
     Target* target;
@@ -12888,9 +12850,6 @@ extern "C" void* BGSEquipType_GetEquipSlot_uint(void* self, uint32_t index);
 extern "C" void ActorEquipManager_UnequipObject(void* rcx, void* rdx, void* r8, uint32_t r9d, void* stack20, uint32_t stack28, uint8_t stack30, uint8_t stack38, uint8_t stack40, uint8_t stack48, uint64_t stack50);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
-struct BGSInventoryEquipSlots {
-    uint32_t uiSlots;
-};
 
 struct Cls_arg {
     void** unk00;
@@ -12952,10 +12911,6 @@ struct BSAutoLock {
 };
 
 
-struct TESForm {
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedItem {
     TESForm* info;
@@ -14232,9 +14187,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_f6a63d52(void* object, FlagValue f
 namespace ns_TESObjectREFR_ForEachEquippedItem_ActorUtils_ArmorRatingVisitor {
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
-struct BSReadWriteLock {
-    uint32_t words[2];
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();
@@ -14986,12 +14938,6 @@ struct Stack
     ExtraDataList* list;              // 0x18
 };
 
-struct FindObjRefIDFunctor
-{
-    char pad00[8];
-    uint32_t iID;                      // 0x08
-    uint8_t bFound;                    // 0x0c
-};
 
 struct BGSInventoryItem
 {
@@ -15404,7 +15350,6 @@ namespace ns_BGSKeywordForm_ForEachKeyword_lambda_3c5f421d {
 
 class LocalTESForm;
 
-class BGSKeyword;
 
 class BGSListForm
 {
@@ -15507,25 +15452,6 @@ extern "C" void BGSKeywordForm_ForEachKeyword_lambda_d9bb3bad(BGSKeywordForm* se
 
 // @f4 0x140dd96c0
 namespace ns_Actor_ForEachMagicCaster_ClearMagicNodeVisitor {
-struct ActorMagicCaster {
-    virtual void unk00();
-    virtual void Update();
-    virtual void CastSpellImmediate();
-    virtual void FindTouchTarget();
-    virtual void RequestCastImpl();
-    virtual void StartChargeImpl();
-    virtual void StartReadyImpl();
-    virtual void StartCastImpl();
-    virtual void FinishCastImpl();
-    virtual void InterruptCastImpl();
-    virtual void SpellCast();
-    virtual void CheckCast();
-    virtual void GetCasterStatsObject();
-    virtual void GetCasterAsActor();
-    virtual void GetCasterObjectReference();
-    virtual void GetMagicNode();
-    virtual void ClearMagicNode();
-};
 
 struct Actor {
     char pad000[0x3c8];
@@ -15605,7 +15531,6 @@ void Actor::ForEachMagicCaster(void** event)
 
 // @f4 0x140dd9880
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_3c472706 {
-class BGSListForm;
 struct TESFaction
 {
     uint8_t unk00[0xb1];

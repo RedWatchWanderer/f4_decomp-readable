@@ -78,7 +78,6 @@ void* hkcdStaticAabbTree_dtor(hkcdStaticAabbTree* apArg1)
 }   // namespace ns_hkcdStaticAabbTree_dtor
 
 // @f4 0x141f3c920
-namespace ns_hkcdStaticAabbTree_buildFromDynamicTree {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 extern const hkVector4 g_vectorfConstants_33_m128_f32_0;
 
@@ -167,7 +166,6 @@ void hkcdStaticAabbTree::buildFromDynamicTree(const hkcdDynamicAabbTree* dynTree
     m_treePtr = tree;
     tree->convertFromDynamicTree(*static_cast<const hkcdDynamicTree::DefaultTree48Storage*>(dynTree->m_treePtr));
 }
-}   // namespace ns_hkcdStaticAabbTree_buildFromDynamicTree
 
 // @f4 0x141f3ca50
 namespace ns_hkcdStaticAabbTree_queryAabb {

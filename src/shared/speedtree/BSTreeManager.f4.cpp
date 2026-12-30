@@ -17,6 +17,7 @@
 #include "types/BSLeafAnimNode.h"
 #include "types/NiRTTI.h"
 #include "types/BSCompoundFrustum.h"
+#include "types/NiVisibleArray.h"
 
 // @f4 0x140694f80
 namespace ns_BSTreeManager_dtor {
@@ -734,7 +735,6 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* apCullingProcess)
 // @f4 0x140695f00
 namespace ns_BSTreeManager_UpdateTreeAnimations {
 class BSTreeManager;
-class NiVisibleArray;
 
 
 

@@ -1678,12 +1678,6 @@ bool CreateVarFromValue(unsigned __int64 ahObjToConvert,
 
 // @f4 0x14135bd00
 namespace ns_GameScript_GetQuestFormIDToTrack {
-struct TESForm {
-    uint8_t unk00[0x14];
-    uint32_t iFormID;
-    uint8_t unk18[2];
-    uint8_t cFormType;
-};
 
 struct Str135bd00 {
     void* p;

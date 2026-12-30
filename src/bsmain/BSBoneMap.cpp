@@ -403,12 +403,7 @@ void BSBoneMap::GetBone()
 namespace ns_BSBoneMap_RemoveBone {
 struct BSBoneMap;
 struct ScatterTable;
-struct BSFixedString;
 
-struct BSFixedString
-{
-    void* pData; // +0x0
-};
 
 struct ScatterTable
 {
@@ -445,7 +440,6 @@ bool BSBoneMap::RemoveBone(BSFixedString* apArg2)
 }   // namespace ns_BSBoneMap_RemoveBone
 
 // @f4 0x141cdd8e0
-namespace ns_BSBoneMap_AddBone {
 struct ChildSet;
 
 // What the visitor collects into, and whether it should recurse.
@@ -468,11 +462,9 @@ void BSBoneMap::AddBone(SceneNode* node) {
     ChildCollector collector = { reinterpret_cast<ChildSet*>(children), true };
     BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(node, &collector);
 }
-}   // namespace ns_BSBoneMap_AddBone
 
 // @f4 0x141cdd910
 namespace ns_BSBoneMap_RefreshMap {
-class NiAVObject;
 struct TableEntry {
     void* key;
     void* value;

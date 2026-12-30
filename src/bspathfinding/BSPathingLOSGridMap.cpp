@@ -23,6 +23,10 @@
 #include "shared/BSPathingStreamRead.h"
 #include "shared/ScatterEntry.h"
 #include "types/BSPathingLOSGrid.h"
+#include "BSPathingLocation.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSPathingLOSGridMap.h"
 
 // @f4 0x14251b2f0
 namespace ns_BSPathingLOSGridMap_ctor {
@@ -332,18 +336,6 @@ struct Entry
 	void* next;
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
-struct BSPathingLocation
-{
-	uint32_t Location_x;
-	uint32_t Location_y;
-	void* unk08;
-	BSNavmeshInfo* pNavMesh;
-	void* pNavMeshes;
-	BSPathingCell* spCell;
-	void* unk28;
-};
 
 struct BSPathingLOSGridMap;
 
@@ -525,10 +517,6 @@ public:
     bool SetLocationSeen(const BSPathingLocation& arLocation, bool abSeen);
 };
 
-struct BSNavmeshInfo
-{
-    unsigned int NavMeshID;
-};
 
 class BSPathingLocation
 {
@@ -633,14 +621,6 @@ namespace ns_BSPathingLOSGridMap_Write {
 extern "C" void BSPathingStream_Trait_Write_BSPathingLOSGrid(void* self, void* ptr);
 extern "C" void BSPathingLocation_Write(void* self, void* ptr);
 
-struct BSPathingLOSGridMap {
-    uint8_t unk00[0x38];
-    float fPercentSeen;
-    uint8_t unk3c[0x4];
-    uint8_t unk40[0x30];
-    float fRadius;
-    float fSightRadius;
-};
 
 struct Vtbl {
     uint8_t unk00[0x8];
@@ -834,7 +814,6 @@ struct EntryResolver {
 };
 
 // The list the entries are collected into.
-class BSNavmeshInfo;
 struct BSPathingLOSGrid {
     BSTArrayBase base;
     BSTArrayHeapAllocator allocator;
@@ -890,10 +869,6 @@ public:
     virtual void Save(PathingSaveStream& stream);
 };
 
-// src: reasoned layout. The object the grid belongs to (its id first).
-struct BSNavmeshInfo {
-    uint32_t NavMeshID;  // 00
-};
 
 // src: RTTI (.?AVBSPathingLOSGrid@@); fields from this function
 class BSPathingLOSGrid {
@@ -950,16 +925,6 @@ struct IdTable {
 };
 
 struct Source;
-class BSNavmeshInfo;
-class BSPathingCell;
-struct BSPathingLocation {
-    void* unk00;
-    void* unk08;
-    BSNavmeshInfo* pNavMesh;
-    void* pNavMeshes;
-    BSPathingCell* spCell;
-    uint16_t usTriangle;
-};
 
 struct BSPathingLOSGridCell {
     void* unk00;
@@ -2236,10 +2201,6 @@ struct Member10
 	char data[0x30];
 };
 
-struct BSPathingLocation
-{
-	char data[0x8];
-};
 
 struct BSPathingLOSGridMap
 {

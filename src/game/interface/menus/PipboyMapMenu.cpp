@@ -23,6 +23,8 @@
 #include "shared/PipboyValue.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "BSTArray_inst.h"
+#include "BSScaleformExternalTexture.h"
+#include "types/LocalMapRenderer.h"
 
 // @f4 0x140b85990
 namespace ns_PipboyMapMenu_lambda_3917b636_operator_call {
@@ -180,11 +182,6 @@ void LocalMapPostRendered_UnregisterSink(Object* object)
 
 // @f4 0x140b85bb0
 namespace ns_LocalMapPostRendered_Notify {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 struct Event {
     NiPoint3 TopLeft;
@@ -238,11 +235,6 @@ uint64_t * PipboyMapMenu_ctor(uint64_t *self)
 namespace ns_PipboyMapMenu_dtor {
 // The event-sink handle embedded in the menu.  src: reasoned name
 class NiTexture;
-struct BSScaleformExternalTexture
-{
-    NiTexture* spGamebryoTexture;        // +0x00
-    uint8_t m_auGap08[0x10];
-};
 
 // Pipboy map menu layout; the name comes from its RTTI vtable.  src: RTTI
 struct PipboyMapMenu
@@ -1176,16 +1168,10 @@ void nsPipboy_LocalMap_GetLoadedAreaExtents_PipboyMapMenu(void* apArg1, void* ap
 
 // @f4 0x140b88c00
 namespace ns_nsPipboy_LocalMap_InitRenderer {
-struct LocalMapRenderer;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct LocalMapRenderer
-{
-    uint8_t pad0[0x1a0];
-    unsigned char m1a0;
-};
 
 struct Object2
 {
@@ -1385,10 +1371,6 @@ struct NiTexture
     FixedString name;
 };
 
-struct BSScaleformExternalTexture
-{
-    uint8_t unk00;
-};
 
 struct CallbackTarget
 {

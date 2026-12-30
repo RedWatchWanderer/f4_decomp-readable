@@ -38,6 +38,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "types/BSIFootIkRaycastInterfaceDB.h"
 #include "types/CachedRaycastData.h"
+#include "types/BGSFootIkRaycastInterfaceDB.h"
 
 // @f4 0x140807640
 namespace ns_BGSFootIkRaycastInterfaceDB_lambda_3917b636_operator_call {
@@ -337,16 +338,7 @@ extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraph
 extern "C" uint32_t CachedCharacterMapLockS;
 extern "C" volatile long CachedCharacterMapLockS_uiLockCount;
 
-struct BGSFootIkRaycastInterfaceDB {
-    uint8_t unk00[0x10];
-    uint8_t unk10[0x30];
-    uint8_t unk40[0x08];
-};
 
-struct TESObjectREFR {
-    uint8_t unk00[0x48];
-    void* vtbl;
-};
 
 extern "C" void BGSFootIkRaycastInterfaceDB_ExtractFootIKGraphVar(BGSFootIkRaycastInterfaceDB* self, TESObjectREFR& holder)
 {
@@ -3515,7 +3507,6 @@ void* BSTSingletonSDMOpStaticBuffer_BGSFootIkRaycastInterfaceDB_QBuffer()
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_BGSFootIkRaycastInterfaceDB_QBuffer
 
 // @f4 0x14080a720
-namespace ns_BShkbAnimationGraph_QFootIKEnabled {
 struct BShkbAnimationGraph;
 
 struct BShkbAnimationGraph
@@ -3530,7 +3521,6 @@ int BShkbAnimationGraph::QFootIKEnabled()
 {
     return bFootIKEnabled;
 }
-}   // namespace ns_BShkbAnimationGraph_QFootIKEnabled
 
 // @f4 0x14080a730
 struct UnkObject {
@@ -4009,16 +3999,6 @@ void ScatterTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharac
 namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_SetSize {
 // src: PC_PDB_2019 0x14080ac10
 
-// The element type of the cached raycast array. This unit only needs its stride (0x28 bytes) and its
-// virtual destructor: the array destroys items through the vtable.
-class CachedRaycastData
-{
-public:
-    virtual ~CachedRaycastData();
-
-private:
-    uint8_t m_body[0x20];
-};
 
 // The engine's dynamic array: the heap block of BSTArrayHeapAllocator, the element count of BSTArrayBase.
 template <class T, class Allocator>

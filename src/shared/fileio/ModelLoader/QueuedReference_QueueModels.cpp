@@ -14,6 +14,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSDestructibleObjectForm.h"
 #include "types/BGSKeywordForm.h"
+#include "types/BGSMaterialSwap.h"
 
 // Names and layouts: src: PDB 1.10.155 unless noted.
 
@@ -37,7 +38,6 @@ extern "C" __declspec(thread) unsigned int ModelLoader_uiTextureLoadLevel;
 
 class TES;
 class BGSTextureSet;
-class BGSMaterialSwap;
 class TESRace;
 struct QueueData;
 class QueuedReference;

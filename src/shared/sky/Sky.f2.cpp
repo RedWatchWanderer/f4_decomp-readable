@@ -20,6 +20,7 @@
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
 #include "BSSoundHandle.h"
+#include "types/TESClimate.h"
 
 // @f4 0x14064bf20
 namespace ns_SkySound_Play {
@@ -1995,7 +1996,6 @@ public:
     ColorRGBA kLightningColor;   // +0xa78 (reasoned name: the color the lightning flash is clamped to)
 };
 
-class TESClimate;
 
 // src: PC_PDB_2019 (class Sky, 1152 bytes; only the members used here are named)
 class Sky

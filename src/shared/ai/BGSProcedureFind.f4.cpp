@@ -969,10 +969,6 @@ bool ValidateAndAddToObjectListFunctor::ValidateAndAddToObjectList(TESBoundObjec
 // @f4 0x1406d34c0
 namespace ns_TESObjectREFR_ForEachInventoryItem_ValidateAndAddToObjectListFunctor {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

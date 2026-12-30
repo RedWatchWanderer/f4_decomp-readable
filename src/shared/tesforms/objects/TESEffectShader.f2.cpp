@@ -5,6 +5,8 @@
 #include "BSFixedString.h"
 #include <math.h>
 #include "types/BGSSoundDescriptorForm.h"
+#include "types/EffectShaderData.h"
+#include "types/TESModel.h"
 
 // @f4 0x140311dd0
 namespace ns_TESEffectShader_AnimateEffectShader {
@@ -44,38 +46,11 @@ class BSEffectShaderData {
     unsigned char ucAlphaTestRef;
 };
 
-struct EffectShaderData {
-    unsigned eTextureBlendModeSource, eTextureBlendOperation, eTextureZTestFunction, uiFillColor1;
-    float fFillAlphaFadeInTime, fFillAlphaFullTime, fFillAlphaFadeOutTime, fFillAlphaPersistentPercent;
-    float fFillAlphaPulseAmplitude, fFillAlphaPulseFrequency, fFillTextureUAnimSpeed,
-        fFillTextureVAnimSpeed;
-    float fEdgeExponentValue;
-    unsigned uiEdgeColor;
-    float fEdgeAlphaFadeInTime, fEdgeAlphaFullTime, fEdgeAlphaFadeOutTime, fEdgeAlphaPersistentPercent;
-    float fEdgeAlphaPulseAmplitude, fEdgeAlphaPulseFrequency, fFillAlphaFullPercent,
-        fEdgeAlphaFullPercent;
-    unsigned eTextureBlendModeDest;
-    float fAlphaTestStartTime, fAlphaTestEndTime, fAlphaTestStartValue, fAlphaTestEndValue;
-    BGSSoundDescriptorForm* pAmbientSound;
-    unsigned uiFillColor2, uiFillColor3;
-    float fFillColorScaleA[3], fFillColorTimeA[3];
-    unsigned uiFlags;
-    float fFillTextureUScale, fFillTextureVScale;
-    unsigned char ucBoneDepth;
-};
 
 namespace BSResource {
 struct ID;
 }
 
-class TESModel : public BaseFormComponent {
-  public:
-    BSFixedString cModel;
-    BSResource::ID* pTexturesA;
-    BSResource::ID* pMaterialsA;
-    unsigned* pAddonsA;
-    unsigned char uiNumTextures, uiNumTexturesSRGB, uiNumAddons, NumMaterials, cFlags;
-};
 
 class TESEffectShader : public TESForm, public TESModel {
     EffectShaderData Data;

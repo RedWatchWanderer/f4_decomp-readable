@@ -15,6 +15,10 @@
 #include "shared/BGSLocalizedString.h"
 #include "IKeywordFormBase.h"
 #include "types/BGSKeyword.h"
+#include "types/FORM.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BGSKeywordForm.h"
 
 // @f4 0x1402d2810
 namespace ns_BGSInstanceNamingRules_Load {
@@ -47,15 +51,6 @@ enum CHUNK_ID {
 };
 
 
-// A record header of a plugin file.  src: PC_PDB_2019 (FORM, 24 bytes)
-struct FORM {
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t iFormID;
-    uint32_t iVersionControl;
-    uint32_t formVersion;
-};
 
 // The thread-safe file map of a plugin file: a BSTHashMap<unsigned int, TESFile*>.  src: PC_PDB_2019 (48 bytes)
 struct Unknown_FileMap {
@@ -472,8 +467,6 @@ inline void operator delete(void* apPtr)
 // src: PDB 1.10.155 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
-class BGSKeyword;
-class TBO_InstanceData;
 template <class T> class BSScrapArray;
 
 namespace BSStringPool
@@ -492,34 +485,9 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (class BSFixedStringCS: member, the destructor)
-class BSFixedStringCS
-{
-public:
-    ~BSFixedStringCS();
-
-    BSStringPool::Entry* pData;
-};
 
 
 
-// src: PDB 1.10.155 (class BGSKeywordForm: bases, the destructor, the overrides and GetDefaultKeyword with their
-// parameters, members; the size, 0x20)
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    virtual ~BGSKeywordForm();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(TESForm* apOwner);
-    virtual void CopyComponent(BaseFormComponent* apCopyFC);
-    virtual BGSKeyword* GetDefaultKeyword() const;
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
-    virtual void CollectAllKeywords(BSScrapArray<BGSKeyword const*>& arOutKeywordA, const TBO_InstanceData* apData) const;
-
-    BGSKeyword** pKeywordsA;       // 10
-    unsigned int uiNumKeywords;    // 18
-};
 
 // src: PDB 1.10.155 (class BGSInstanceNamingRules: base, member; the size, 0x130)
 class BGSInstanceNamingRules : public TESForm
@@ -759,7 +727,6 @@ void BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::Construc
 
 // @f4 0x1402d4860
 namespace ns_BSTArray_ConstructItems_BGSInstanceNamingRules_RuleData {
-class BGSKeyword;
 
 struct BGSLocalizedString {
     const char* StringData;

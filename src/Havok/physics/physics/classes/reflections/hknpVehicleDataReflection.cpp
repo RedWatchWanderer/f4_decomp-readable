@@ -8,6 +8,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x141e077e0
 // Empty stub: returns immediately without touching any state.
@@ -295,14 +296,6 @@ template class hkArrayBase<FlagByte>;
 
 // @f4 0x141e07b80
 namespace ns_hkArrayBase_hknpVehicleData_WheelComponentParams_clearAndDeallocate {
-class hkMemoryAllocator {
-public:
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* block, uint32_t bytes);
-};
 
 struct Buffer {
     void* data;

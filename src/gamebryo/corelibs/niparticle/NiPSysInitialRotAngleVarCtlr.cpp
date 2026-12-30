@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include "shared/DispatchObject.h"
 #include "fields/NiPSysRotationModifier.h"
+#include "NiObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c742f0
 namespace ns_NiPSysInitialRotAngleVarCtlr_CreateClone {
@@ -19,8 +22,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysInitialRotAngleVarCtlr_vftable;  // NiPSysInitialRotAngleVarCtlr vtable
 
-struct NiObject;
-struct NiCloningProcess;
 
 struct ContextSave_NiPSysInitialRotAngleVarCtlr_CreateClone
 {
@@ -278,7 +279,6 @@ void* NiPSysInitialRotAngleVarCtlr_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x141c74680
 namespace ns_NiPSysInitialRotAngleVarCtlr_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysInitialRotAngleVarCtlr_ms_RTTI;
 
 class NiPSysInitialRotAngleVarCtlr {

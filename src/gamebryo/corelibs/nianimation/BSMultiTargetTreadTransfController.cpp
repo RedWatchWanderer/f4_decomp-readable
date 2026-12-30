@@ -11,6 +11,12 @@
 #include "types/BSBlendTreadTransfInterpolator.h"
 #include "types/BSMultiTargetTreadTransfController.h"
 #include "types/NiRTTI.h"
+#include "NiAVObject.h"
+#include "shared/NiQuaternion.h"
+#include "types/NiInterpolator.h"
+#include "NiObjectNET.h"
+#include "types/NiTimeController.h"
+#include "types/NiBlendInterpolator.h"
 
 // @f4 0x141c1a730
 void NiInterpController_LoadBinary();
@@ -149,7 +155,6 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController_ctor(BSMu
 namespace ns_BSMultiTargetTreadTransfController_ctor_ushort {
 struct Object2;
 
-class BSBlendTreadTransfInterpolator;
 struct BSMultiTargetTreadTransfController {
     void* vtable;
     uint8_t unk08[0x48 - 0x08];
@@ -246,25 +251,7 @@ void BSMultiTargetTreadTransfController_dtor(BSMultiTargetTreadTransfController*
 
 // @f4 0x141c1aac0
 namespace ns_BSMultiTargetTreadTransfController_GetBlendInterpolator {
-struct BSMultiTargetTreadTransfController
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t m_pkTarget;
-    uint64_t m_spNext;
-    BSBlendTreadTransfInterpolator* BlendInterpsA;
-};
 
-struct BSBlendTreadTransfInterpolator
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 BSBlendTreadTransfInterpolator* BSMultiTargetTreadTransfController_GetBlendInterpolator(BSMultiTargetTreadTransfController* table, uint16_t index)
 {
@@ -292,11 +279,6 @@ struct LinkAVObj
     void* pLink;
 };
 
-struct NiAVObject
-{
-    uint8_t unknown000[0x108];
-    uint64_t m_uFlags;
-};
 
 struct BSMultiTargetTreadTransfController
 {
@@ -366,11 +348,6 @@ uint16_t BSMultiTargetTreadTransfController::GetInterpolatorTargetIndex(NiAVObje
 namespace ns_BSMultiTargetTreadTransfController_AddInterpolatorTarget {
 extern uint16_t NiInterpController_INVALID_INDEX;
 
-struct NiAVObject
-{
-    uint8_t pad[0x108];
-    uint64_t m_uFlags;
-};
 
 struct LinkAVObj
 {
@@ -432,12 +409,6 @@ struct NiPoint3 {
     y = p.y;
     z = p.z;
   }
-};
-struct NiQuaternion {
-  void ToRotation(NiMatrix3 &result) const;
-  float w, x, y, z;
-  void Slerp(float weight, const NiQuaternion &from,
-                     const NiQuaternion &to);
 };
 extern const NiPoint3 NiQuatTransform_INVALID_TRANSLATE;
 extern const NiQuaternion NiQuatTransform_INVALID_ROTATE;
@@ -633,26 +604,7 @@ uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_
 
 // @f4 0x141c1b080
 namespace ns_BSMultiTargetTreadTransfController_GetInterpolator {
-class BSBlendTreadTransfInterpolator;
-struct BSMultiTargetTreadTransfController
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t m_pkTarget;
-    uint64_t m_spNext;
-    BSBlendTreadTransfInterpolator* BlendInterpsA;
-};
 
-struct NiInterpolator
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 NiInterpolator* BSMultiTargetTreadTransfController_GetInterpolator(const BSMultiTargetTreadTransfController* table, uint16_t index)
 {
@@ -741,8 +693,6 @@ public:
 };
 
 // src: RTTI (.?AVBSMultiTargetTreadTransfController@@); fields from this function
-class NiObjectNET;
-class NiTimeController;
 class BSMultiTargetTreadTransfController {
 public:
     virtual ~BSMultiTargetTreadTransfController();
@@ -770,26 +720,7 @@ void UpdateInterpolators(BSMultiTargetTreadTransfController* controller, float t
 
 // @f4 0x141c1b130
 namespace ns_BSMultiTargetTreadTransfController_CreateBlendInterpolator {
-class BSBlendTreadTransfInterpolator;
-struct BSMultiTargetTreadTransfController
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t m_pkTarget;
-    uint64_t m_spNext;
-    BSBlendTreadTransfInterpolator* BlendInterpsA;
-};
 
-struct NiBlendInterpolator
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 NiBlendInterpolator* BSMultiTargetTreadTransfController_CreateBlendInterpolator(const BSMultiTargetTreadTransfController* table, uint16_t index)
 {
@@ -817,14 +748,6 @@ namespace ns_BSMultiTargetTreadTransfController_ReAllocateStorage {
 // src: PC_PDB_2019 (Gamebryo memory)
 void NiFree(void* apMemory);
 
-// src: PC_PDB_2019 (BSBlendTreadTransfInterpolator)
-class BSBlendTreadTransfInterpolator
-{
-public:
-    virtual ~BSBlendTreadTransfInterpolator();
-
-    static void operator delete[](void* apMemory) { ::operator delete[](apMemory); }
-};
 
 // src: PC_PDB_2019 (BSMultiTargetTreadTransfController : NiInterpController)
 class BSMultiTargetTreadTransfController
@@ -907,63 +830,6 @@ bool BSMultiTargetTreadTransfController_TargetIsRequiredType(const BSMultiTarget
 
 // @f4 0x141c1b430
 namespace ns_BSMultiTargetTreadTransfController_InterpolatorIsCorrectType {
-// BSMultiTargetTreadTransfController_InterpolatorIsCorrectType: calls virtual function 51 of the given object (this object is not used).
-// src: reasoned (name unknown)
-class NiInterpolator {
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
-    virtual void Unk2D();
-    virtual void IsBoolValueSupported();
-    virtual void IsFloatValueSupported();
-    virtual void IsQuaternionValueSupported();
-    virtual void IsPoint3ValueSupported();
-    virtual void IsColorAValueSupported();
-    virtual void IsTransformValueSupported();  // 198
-};
 
 struct BSMultiTargetTreadTransfController {
     uint64_t unk00;  // 00
@@ -1087,19 +953,12 @@ const NiRTTI* BSMultiTargetTreadTransfController::GetRTTI() const
 }   // namespace ns_BSMultiTargetTreadTransfController_GetRTTI
 
 // @f4 0x141c1b5e0
-namespace ns_BSBlendTreadTransfInterpolator_QCurrLerp {
-struct BSBlendTreadTransfInterpolator {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040;
-    float fCurrLerp;
-    float QCurrLerp();
-};
 
 // src: reasoned - float accessor at offset 0x48
 float BSBlendTreadTransfInterpolator::QCurrLerp()
 {
     return fCurrLerp;
 }
-}   // namespace ns_BSBlendTreadTransfInterpolator_QCurrLerp
 
 // @f4 0x142af0850
 struct TypeRegistration;

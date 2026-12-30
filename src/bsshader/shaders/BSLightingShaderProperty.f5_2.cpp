@@ -17,6 +17,8 @@
 #include "types/NiCamera.h"
 #include "shared/NiColor.h"
 #include "types/ShadowSceneNode.h"
+#include "types/NiRTTI.h"
+#include "types/NiParticles.h"
 
 // @f4 0x1427cd790
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -61,8 +63,6 @@ public:
     void* CreateCommandBuffer(BSRenderPass* apCurrentPass);
 };
 
-class NiRTTI;
-class NiParticles;
 class BSMergeInstancedTriShape;
 class NiObjectNET : public NiRefObject {
 public:

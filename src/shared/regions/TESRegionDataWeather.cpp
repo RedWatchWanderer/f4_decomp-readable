@@ -6,13 +6,11 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "shared/Member10_Object.h"
+#include "types/TESWeatherList.h"
+#include "types/WeatherEntry.h"
 
 // @f4 0x140290900
 namespace ns_TESRegionDataWeather_ctor {
-struct TESWeatherList
-{
-	char data[0x8];
-};
 
 struct TESRegionDataWeather
 {
@@ -35,13 +33,6 @@ TESRegionDataWeather* TESRegionDataWeather_ctor(TESRegionDataWeather* apThis)
 
 // @f4 0x140290930
 namespace ns_TESRegionDataWeather_ctor_2 {
-class WeatherEntry;
-struct TESWeatherList
-{
-    WeatherEntry* m_item;
-    uint32_t count;
-    uint32_t capacity;
-};
 
 class RegionData;
 void TESRegionData_ctor_2(RegionData* data, const RegionData& source) throw();
@@ -250,7 +241,6 @@ void TESRegionDataWeather_dtor(void* param) {
 // @f4 0x140290cc0
 namespace ns_TESRegionDataWeather_scalar_deleting_dtor {
 class TESRegionDataWeather;
-struct TESWeatherList;
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -261,11 +251,6 @@ void TESRegionData_dtor(TESRegionDataWeather* regionData);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-class WeatherEntry;
-struct TESWeatherList
-{
-    WeatherEntry* m_item;
-};
 
 class TESRegionDataWeather
 {

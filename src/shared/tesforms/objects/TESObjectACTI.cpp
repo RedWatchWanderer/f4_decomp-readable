@@ -73,6 +73,11 @@
 #include "types/BGSForcedLocRefType.h"
 #include "types/BGSNativeTerminalForm.h"
 #include "types/BSFixedStringCS.h"
+#include "NiPoint3A.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESObject.h"
+#include "types/TESFullName.h"
+#include "types/TESModel.h"
 
 // @f4 0x1403278f0
 namespace ns_TESObjectACTI_lambda_3917b636_operator_call {
@@ -1085,9 +1090,6 @@ enum FORM_TYPE
 // uses them); their offsets are checked against this function's accesses and the static_asserts. Member names
 // inside the small components are guesses where marked.
 
-struct __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -1111,7 +1113,6 @@ public:
 class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-class TESObjectCELL;
 class BGSInventoryList;
 
 
@@ -1190,9 +1191,6 @@ public:
     int RequestHighestDetectionLevelAgainstActor(Actor* apActor, unsigned int& auiLOSCount);
 };
 
-class TESObject : public TESForm
-{
-};
 
 class BGSTerminal;
 
@@ -1235,23 +1233,7 @@ class TESBoundAnimObject : public TESBoundObject
 {
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString strFullName;  // +08 guess
-};
 
-class TESModel : public BaseFormComponent
-{
-public:
-    BSFixedString strModel;           // +08 guess
-    unsigned int* pTextures;          // +10 guess
-    unsigned int* pMaterials;         // +18 guess
-    unsigned int* pAddons;            // +20 guess
-    unsigned char ucNumTextures;      // +28 guess
-    unsigned char ucNumMaterials;     // +29 guess
-    unsigned char ucNumAddons;        // +2A guess
-};
 
 
 
@@ -1770,10 +1752,6 @@ struct Localm118
 	char pad00[0x110];
 };
 
-struct BGSLocalizedString
-{
-	char data[0x8];
-};
 
 struct TESObjectACTI
 {
@@ -3351,9 +3329,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
-struct BGSLocalizedString {
-    uint64_t StringData;
-};
 
 void BSFixedStringCS_dtor(BGSLocalizedString* value);
 

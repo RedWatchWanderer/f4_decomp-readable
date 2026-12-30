@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "types/TESTopic.h"
 #include "types/BGSTopicSubtypeUnion.h"
+#include "types/PackageEventAction.h"
 
 // @f4 0x140725120
 namespace ns_PackageEventAction_ctor {
@@ -36,19 +37,8 @@ PackageEventAction* PackageEventAction_ctor(PackageEventAction* apThis)
 
 // @f4 0x140725150
 namespace ns_PackageEventAction_dtor {
-struct PackageEventAction;
 
-struct BGSTopicSubtypeUnion
-{
-	char data[0x8];
-};
 
-struct PackageEventAction
-{
-	unsigned __int64 pIdle;
-	char pad08[0x4];
-	BGSTopicSubtypeUnion TopicSubtypeUnion;
-};
 
 void BGSTopicSubtypeUnion_SetTopic(void*, unsigned int);
 void BGSTopicSubtypeUnion_dtor(void*);
@@ -177,10 +167,6 @@ namespace ns_PackageEventAction_Copy {
 struct Arg1;
 struct PackageEventAction;
 
-struct BGSTopicSubtypeUnion
-{
-	char data[0x8];
-};
 
 struct Arg1
 {

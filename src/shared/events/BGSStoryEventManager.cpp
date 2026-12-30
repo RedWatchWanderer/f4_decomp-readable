@@ -22,6 +22,7 @@
 #include "BSTSingletonImplicit.h"
 #include "types/BGSStoryEvent.h"
 #include "types/BGSStoryTeller.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x1407ecf10
 namespace ns_BGSRegisteredStoryEvent_ctor_char {
@@ -703,18 +704,8 @@ void BGSStoryEventManager::BGSStoryEventManager_SaveGame(BGSSaveGameBuffer* stre
 
 // @f4 0x1407ed790
 namespace ns_BGSStoryEventManager_LoadGame {
-class BGSLoadGameBuffer;
 extern char BGSStoryEvent_uiNextID[];
 
-struct BGSStoryEvent {
-    void* field00;
-    void* field08;
-    void* field10;
-    void* field18;
-    void* field20;
-    void* field28;
-    void* field30;
-};
 
 class BGSStoryEventArray {
 public:

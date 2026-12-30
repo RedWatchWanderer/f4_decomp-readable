@@ -40,6 +40,7 @@
 #include "types/BGSActionData.h"
 #include "types/EVENT_COLLECT_FILTER.h"
 #include "types/IDLE_REPLAY_DELAY.h"
+#include "types/TESIdleManager.h"
 
 // @f4 0x1405a9f10
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -132,11 +133,6 @@ bool TESIdleManager_lambda_4b841932_operator_call(void* unused, Record** recordS
 
 // @f4 0x1405aa0f0
 namespace ns_EVENT_COLLECT_FILTER_ctor_TESIdleManager {
-struct EVENT_COLLECT_FILTER
-{
-	unsigned int AnimationFilter;
-	unsigned char bDefaultCheckConditions;
-};
 
 
 EVENT_COLLECT_FILTER* EVENT_COLLECT_FILTER_ctor_TESIdleManager(EVENT_COLLECT_FILTER* apThis)
@@ -181,12 +177,6 @@ public:
     }
 };
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    const char* pData;
-};
 
 class TESFile;
 
@@ -311,8 +301,6 @@ void TESIdleManager_AddIdleForAction(void* unused, void* value, TESIdleManager_A
 
 // @f4 0x1405aa550
 namespace ns_TESIdleManager_IsRootIdle {
-class TESIdleManager;
-class TESForm;
 struct IDLE_ANIM_ROOT {
     uint64_t unk00;
     uint64_t ActionAnimA_m_pBase;
@@ -1065,8 +1053,6 @@ void TESIdleManager::TESIdleManager_RemoveAsActionRoot(TESForm* form)
 
 // @f4 0x1405ab170
 namespace ns_TESIdleManager_GetIdleToPlay_TESObjectREFR {
-class TESIdleManager;
-class TESObjectREFR;
 // Scrap-heap allocator of a local array: heap pointer, entry pointer, capacity.
 class BSScrapArrayAllocator
 {
@@ -1082,11 +1068,6 @@ struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
 };
 
 
-struct BGSAction
-{
-    char unk00[0x28];
-    uint32_t uiIndex;            // 0x28
-};
 
 struct GlobalState
 {

@@ -42,6 +42,7 @@
 #include "shared/BSIAudioEffectChain.h"
 #include "types/BSGameSound.h"
 #include "types/ScrapHeap.h"
+#include "types/_D3DVECTOR.h"
 
 // @f4 0x141afab40
 namespace ns_BSXAudio2GameSound_ctor {
@@ -61,7 +62,6 @@ namespace BSResource {
 }
 
 #pragma pack(push, 1)
-struct _D3DVECTOR { float x, y, z; };
 struct X3DAUDIO_DISTANCE_CURVE_POINT { float Distance; float DSPSetting; };
 struct X3DAUDIO_DISTANCE_CURVE { X3DAUDIO_DISTANCE_CURVE_POINT* pPoints; uint32_t PointCount; };
 struct X3DAUDIO_CONE {
@@ -1079,7 +1079,6 @@ void BSXAudio2GameSound_ClearDefaultOutputMatrices()
 // @f4 0x141afca80
 namespace ns_BSXAudio2GameSound_PlayImpl {
 struct BSXAudio2GameSound;
-struct BSXAudio2StreamState;
 
 class IXAudio2SourceVoice;
 struct BSXAudio2GameSound
@@ -1094,11 +1093,6 @@ struct BSXAudio2GameSound
     unsigned short usPacketsInQueue;
 };
 
-struct BSXAudio2StreamState
-{
-    uint8_t pad0[0x97];
-    unsigned char bStopped;
-};
 
 void BSXAudio2GameSound_SeekInSamples(BSXAudio2GameSound*, unsigned int);
 unsigned int BSXAudio2GameSound_GetCurrentPlaybackSamples(BSXAudio2GameSound*);
@@ -2538,10 +2532,6 @@ void BSTScatterTableBase_dtor_uint_float_BSTScatterTableScrapAllocator(HashTable
 // @f4 0x141aff990
 namespace ns_BSTSmartPointer_dtor_BSXAudio2StreamState {
 struct MemoryManager;
-struct BSXAudio2StreamState
-{
-    long uiRefCount;
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;

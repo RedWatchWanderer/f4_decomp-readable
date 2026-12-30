@@ -23,6 +23,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiCollisionObject.h"
 #include "types/NiShadeProperty.h"
+#include "types/BSRenderPass.h"
 
 // @f4 0x1427bb720
 namespace ns_BSShaderProperty_CreateClone {
@@ -362,16 +363,9 @@ bool BSShaderProperty_SetupGeometry(const BSShaderProperty*)
 
 // @f4 0x1427bba60
 namespace ns_BSShaderProperty_RenderPassArray_Clear {
-struct BSRenderPass;
 void BSRenderPass_dtor(BSRenderPass* node);
 void BSRenderPass_operator_delete(BSRenderPass* node, size_t size);
 
-struct BSRenderPass
-{
-    char pad[0x38];
-    BSRenderPass* pNext;   // 0x38
-    char pad2[0x58 - 0x40];
-};
 
 struct RenderPassArray
 {
@@ -1583,7 +1577,6 @@ float BSShaderProperty_QMaterialAlpha()
 }
 
 // @f4 0x1427bcd10
-namespace ns_BSLightingShaderMaterialBase_QRimLightingTexture {
 class NiTexture;
 struct BSLightingShaderMaterialBase {
     uint64_t unk00;
@@ -1604,7 +1597,6 @@ struct BSLightingShaderMaterialBase {
 NiTexture* BSLightingShaderMaterialBase::QRimLightingTexture() {
     return spRimSoftLightingTexture;
 }
-}   // namespace ns_BSLightingShaderMaterialBase_QRimLightingTexture
 
 // @f4 0x1427bcd20
 namespace ns_BSShaderProperty_QShader {

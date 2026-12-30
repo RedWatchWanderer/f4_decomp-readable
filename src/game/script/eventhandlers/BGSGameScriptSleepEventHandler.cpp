@@ -969,10 +969,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4edbfa5e_ctor(CachedErrorM
 
 // @f4 0x141355350
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4edbfa5e_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];

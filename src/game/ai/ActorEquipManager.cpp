@@ -32,6 +32,7 @@
 #include "types/BGSKeyword.h"
 #include "types/ExtraDataList.h"
 #include "types/EquippedItem.h"
+#include "types/ObjectEquipParams.h"
 
 // @f4 0x140e1b9b0
 namespace ns_ActorEquipManager_lambda_3917b636_operator_call {
@@ -75,7 +76,6 @@ bool ActorEquipManager_lambda_4b841932_operator_call(void* context, Entry** item
 
 // @f4 0x140e1ba50
 namespace ns_ObjectEquipParams_SaveGame {
-class BGSEquipSlot;
 struct ObjectEquipParams
 {
     uint32_t uiStackID;
@@ -933,8 +933,6 @@ uint64_t ActorEquipManager_GetDesiredUnequipSlot(uint64_t self, uint64_t apEquip
 
 // @f4 0x140e1d100
 namespace ns_ActorEquipManager_UseObject {
-class TESForm;
-class TBO_InstanceData;
 
 class IKeywordFormBase
 {
@@ -962,11 +960,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-struct ObjectEquipParams
-{
-    uint32_t uiStackID;
-    uint32_t uiNumber;
-};
 
 
 class ActorState

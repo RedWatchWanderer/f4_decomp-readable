@@ -22,6 +22,8 @@
 #include "BSPointerHandle.h"
 #include "types/PackageTarget.h"
 #include "types/IAITarget.h"
+#include "types/PACK_TARG_FILE_ALT.h"
+#include "types/PACK_TARG_FILE.h"
 
 // @f4 0x1406b1110
 namespace ns_BGSPackageDataRef_lambda_3917b636_operator_call {
@@ -599,27 +601,8 @@ void BGSPackageDataRef::BGSPackageDataRef_InitLoadGame()
 namespace ns_BGSPackageDataRef_InternalLoad {
 struct SaveRecord;
 
-struct PACK_TARG_FILE_ALT
-{
-    uint32_t kind;
-    uint32_t iFormID;
-    uint32_t iValue;
-};
 
-struct PACK_TARG_FILE
-{
-    uint32_t kind;
-    uint32_t iFormID;
-    uint32_t iValue;
-    uint32_t fPadding;
-};
 
-struct PackageTarget
-{
-    uint64_t kind;
-    uint64_t pObject;
-    uint64_t auxiliary;
-};
 
 struct BGSPackageDataRef
 {
@@ -1011,7 +994,6 @@ void* BGSPackageDataPointerTemplate_scalar_deleting_dtor_IAITarget(void* object,
 }   // namespace ns_BGSPackageDataPointerTemplate_scalar_deleting_dtor_IAITarget
 
 // @f4 0x1406b1fd0
-namespace ns_BSTDerivedCreator_BGSPackageDataRef_IPackageData_scalar_deleting_dtor {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1040,7 +1022,6 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataRef_ScalarDeletingDes
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_BGSPackageDataRef_IPackageData_scalar_deleting_dtor
 
 // @f4 0x1406b2020
 namespace ns_BGSPackageDataRef_scalar_deleting_dtor {

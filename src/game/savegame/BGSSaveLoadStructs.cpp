@@ -45,6 +45,8 @@
 #include "types/BGSStoryManagerTreeForm.h"
 #include "types/BGSFormChanges.h"
 #include "types/BGSSaveLoadBaseObjectStats.h"
+#include "TESObjectREFR.h"
+#include "types/BGSChangeFlagStats.h"
 
 // @f4 0x140cff3f0
 namespace ns_BGSSaveLoadStructs_lambda_3917b636_operator_call {
@@ -337,7 +339,6 @@ namespace ns_SavedFormData_GetFormName {
 // SavedFormData::GetFormName: copies a display name for the saved form into a buffer, falling back to the editor ID,
 // and marks forms that are not loaded.
 
-class TESObjectREFR;
 
 // src: RTTI (class key)
 class BaseFormComponent {
@@ -431,12 +432,6 @@ public:
     uint64_t strFullName_StringData_pData;
 };
 
-// src: RTTI (class key)
-class TESObjectREFR : public TESForm {
-public:
-    // src: PC_PDB_2019 0x14040bc60
-    const char* GetBaseFullName() const;
-};
 
 
 // src: RTTI (class key)
@@ -2699,11 +2694,6 @@ namespace ns_BSTArray_BGSChangeFlagStats_BSTArrayHeapAllocator_Add {
 extern "C" uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* self, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
 extern "C" void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 
-struct BGSChangeFlagStats {
-    uint32_t uiFlag;
-    uint32_t uiCount;
-    uint32_t uiSize;
-};
 
 struct Array {
     BGSChangeFlagStats* data;

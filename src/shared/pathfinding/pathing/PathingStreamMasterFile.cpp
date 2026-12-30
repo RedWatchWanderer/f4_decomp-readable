@@ -6,6 +6,7 @@
 #include <string.h>
 #include <windows.h>
 #include "NiPoint3.h"
+#include "types/MasterFilePathingStreamWriteToBuffer.h"
 
 // @f4 0x14077bee0
 extern int PathingStreamMasterFileRead_GetClassType_icrc;
@@ -279,11 +280,6 @@ int MasterFilePathingStreamWriteToBuffer_GetType()
 
 // @f4 0x14077c380
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_bool {
-struct MasterFilePathingStreamWriteToBuffer
-{
-    uint8_t unknown000[8];
-    uint8_t* pPointer;
-};
 
 bool MasterFilePathingStreamWriteToBuffer_DoWrite_bool(MasterFilePathingStreamWriteToBuffer* object, bool value)
 {
@@ -295,11 +291,6 @@ bool MasterFilePathingStreamWriteToBuffer_DoWrite_bool(MasterFilePathingStreamWr
 
 // @f4 0x14077c3c0
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_char {
-struct MasterFilePathingStreamWriteToBuffer
-{
-    uint8_t unknown000[8];
-    uint8_t* pPointer;
-};
 
 bool MasterFilePathingStreamWriteToBuffer_DoWrite_char(MasterFilePathingStreamWriteToBuffer* object, char value)
 {
@@ -311,11 +302,6 @@ bool MasterFilePathingStreamWriteToBuffer_DoWrite_char(MasterFilePathingStreamWr
 
 // @f4 0x14077c400
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_uchar {
-struct MasterFilePathingStreamWriteToBuffer
-{
-    uint8_t unknown000[8];
-    uint8_t* pPointer;
-};
 
 bool MasterFilePathingStreamWriteToBuffer_DoWrite_uchar(MasterFilePathingStreamWriteToBuffer* object, uint8_t value)
 {
@@ -329,10 +315,6 @@ bool MasterFilePathingStreamWriteToBuffer_DoWrite_uchar(MasterFilePathingStreamW
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_short {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct MasterFilePathingStreamWriteToBuffer {
-    uint64_t unk00;
-    uint8_t* pPointer;
-};
 
 extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_short(MasterFilePathingStreamWriteToBuffer* self, short value)
 {
@@ -364,10 +346,6 @@ bool BufferWriter::MasterFilePathingStreamWriteToBuffer_DoWrite_ushort(uint16_t 
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_int {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct MasterFilePathingStreamWriteToBuffer {
-    uint64_t unk00;
-    uint8_t* pPointer;
-};
 
 extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_int(MasterFilePathingStreamWriteToBuffer* self, int value)
 {
@@ -381,10 +359,6 @@ extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_int(MasterFilePathi
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_uint {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct MasterFilePathingStreamWriteToBuffer {
-    uint64_t unk00;
-    uint8_t* pPointer;
-};
 
 extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_uint(MasterFilePathingStreamWriteToBuffer* self, uint32_t value)
 {
@@ -398,10 +372,6 @@ extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_uint(MasterFilePath
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_int64 {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct MasterFilePathingStreamWriteToBuffer {
-    uint8_t unk00[8];
-    uint8_t* pPointer;
-};
 
 extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_int64(MasterFilePathingStreamWriteToBuffer* self, const void* value)
 {
@@ -415,10 +385,6 @@ extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_int64(MasterFilePat
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_uint64 {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct MasterFilePathingStreamWriteToBuffer {
-    uint8_t unk00[8];
-    uint8_t* pPointer;
-};
 
 extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_uint64(MasterFilePathingStreamWriteToBuffer* self, const void* value)
 {
@@ -432,10 +398,6 @@ extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_uint64(MasterFilePa
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_float {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct MasterFilePathingStreamWriteToBuffer {
-    uint64_t unk00;
-    uint8_t* pPointer;
-};
 
 extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_float(MasterFilePathingStreamWriteToBuffer* self, float value)
 {
@@ -449,10 +411,6 @@ extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_float(MasterFilePat
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWriteNumericID {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct MasterFilePathingStreamWriteToBuffer {
-    uint64_t unk00;
-    uint8_t* pPointer;
-};
 
 extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWriteNumericID(MasterFilePathingStreamWriteToBuffer* self, uint32_t value)
 {

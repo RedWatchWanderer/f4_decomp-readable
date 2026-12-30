@@ -8,47 +8,8 @@
 
 // @f4 0x141ef2b70
 namespace ns_hkbScriptGenerator_ctor_2 {
-// src: PC_PDB_2019 (class name)
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject();
-};
 
-// src: PC_PDB_2019 (class name)
-class hkReferencedObject : public hkBaseObject {
-public:
-    // Size of the object in the upper half; zero marks an object that is not reference counted.
-    uint16_t getMemorySizeAndFlags() const { return static_cast<uint16_t>(m_memSizeAndRefCount >> 16); }
 
-    void addReference() const
-    {
-        if (getMemorySizeAndFlags() != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (oldValue & 0xffff0000) | ((oldValue + 1) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    mutable long m_memSizeAndRefCount;
-};
-
-// src: PC_PDB_2019 (class name)
-template <class T>
-class hkRefPtr {
-public:
-    hkRefPtr(const hkRefPtr& other)
-    {
-        if (other.m_pntr) {
-            other.m_pntr->addReference();
-        }
-        m_pntr = other.m_pntr;
-    }
-
-    T* m_pntr;
-};
 
 
 // src: PC_PDB_2019 (class name)

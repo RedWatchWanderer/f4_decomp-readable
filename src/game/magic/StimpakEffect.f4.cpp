@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "shared/HandleManager.h"
 #include "BSTSingletonImplicit.h"
+#include "ActorValueOwner.h"
 
 // @f4 0x140c84f70
 class Actor;
@@ -32,12 +33,6 @@ private:
     long refCountAndHandle;
 };
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo& value) const;
-    virtual float GetPermanentActorValue(const ActorValueInfo& value) const;
-};
 
 
 struct ReferenceInterfaces {

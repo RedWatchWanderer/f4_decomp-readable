@@ -43,6 +43,10 @@
 #include "types/BSDismembermentExtraData.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/ScrapHeap.h"
+#include "types/NiCamera.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/BSGeometrySegmentData.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x1402adc00
 namespace ns_BGSDismembermentManager_ProcessQueuedDismemberments {
@@ -529,9 +533,6 @@ public:
     volatile long uiLock;
 };
 
-struct BSTObjectArenaHeapAlloc {
-    void Deallocate(void* p) const;
-};
 
 struct BSTObjectArenaScrapAlloc {};
 
@@ -1269,7 +1270,6 @@ static __forceinline void InvertTransform(NiTransform &dest, const NiTransform &
 extern BSFixedString BSDismembermentLimbExtraData_sTag;
 
 class NiNode;
-class NiCamera;
 class NiUpdateData {
 public:
   float fTime;
@@ -1279,7 +1279,6 @@ public:
 };
 
 class NiTimeController;
-class NiExtraDataContainer;
 class NiRTTI;
 class NiObjectNET : public NiRefObject {
 public:
@@ -1627,14 +1626,6 @@ struct NiAVObject : NiRefObject {
   BSFixedString name;
 };
 
-class BSGeometrySegmentData {
-public:
-  unsigned int GetSubSegmentCount(unsigned int) const;
-  unsigned int GetStartIndex(unsigned int, unsigned int) const;
-  unsigned int GetNumPrimitives(unsigned int, unsigned int) const;
-  bool GetSegmentEmpty(unsigned int, unsigned int) const;
-  bool IsSubSegmentCuttable(unsigned int, unsigned int) const;
-};
 
 namespace BSGraphics {
 class VertexBuffer;
@@ -2230,11 +2221,7 @@ RegistryEntry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_fef
 
 // @f4 0x1402b98e0
 namespace ns_BSTBTreePolicy_InsertEntry_NiPointer_bhkNPCollisionObject_PreviousValueInvokedDetect {
-class bhkNPCollisionObject : public NiRefObject
-{
-};
 typedef NiPointer<bhkNPCollisionObject> CollisionPtr;
-struct BSTObjectArenaScrapAlloc;
 template <class Key> struct BSTScrapSet
 {
     struct Entry
@@ -2596,12 +2583,6 @@ public:
 
 // The scrap arena allocator the policy is built on.
 class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    void* Allocate(unsigned int auiSize) const;
-
-    ScrapHeap* m_pArena;
-};
 
 // src: RTTI (class key); the set the collision objects are kept in.
 template <class T>
@@ -2819,23 +2800,6 @@ template bool BoneMapTreePolicy::InsertEntry<BoneMapTreePolicy::NoOpFunctor>(Bon
 
 // @f4 0x1402bc5c0
 namespace ns_BSTBTreePolicy_dtor_NiPointer {
-// Reference-counted pointer to an engine object: releasing it deletes the object when the
-// count reaches zero through its virtual DeleteThis.
-class bhkNPCollisionObject
-{
-public:
-    virtual ~bhkNPCollisionObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long result = _InterlockedDecrement(&m_uiRefCount);
-        if (result == 0)
-            DeleteThis();
-    }
-
-    uint32_t m_uiRefCount; // 08
-};
 
 template <class T>
 class NiPointer
@@ -2865,16 +2829,12 @@ struct BSTScrapSet
 };
 
 // Arena allocator state shared by the B-tree policies.
-class ScrapHeap;
 struct BSTObjectArenaScrapAllocBase
 {
     ScrapHeap* pArena; // 00
     ~BSTObjectArenaScrapAllocBase();
 };
 
-struct BSTObjectArenaScrapAlloc
-{
-};
 
 void BSTObjectArenaScrapAlloc_Deallocate(const BSTObjectArenaScrapAllocBase* allocator, void* pMemory);
 
@@ -3055,14 +3015,7 @@ namespace BGSBodyPartDefs {
 
 extern BSFixedString BSDismembermentLimbExtraData_sTag;   // the limb extra data's name
 
-// src: PC_PDB_2019 (class key); only what this function needs
-class NiObjectNET : public NiRefObject {
-public:
-    NiExtraData* GetExtraData(const BSFixedString& arKey) const;   // 0x141b97a10
-};
 
-class NiAVObject : public NiObjectNET {
-};
 
 // src: RTTI (name); layout reasoned from its constructor's GEOMETRY_TYPE argument
 class BSDismembermentLimbExtraData : public NiExtraData {

@@ -13,6 +13,8 @@
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 #include "types/_RTL_CRITICAL_SECTION.h"
 #include "types/hkDisplayGeometryBuilder.h"
+#include "types/hkProcessHandler.h"
+#include "types/hkCriticalSection.h"
 
 // @f4 0x141a92410
 namespace ns_hkServerDebugDisplayHandler_addGeometry {
@@ -85,7 +87,6 @@ int getGeometryByteSize(const hkArrayBase<hkDisplayGeometry*>& geometries);
 // Havok 2014.1 hkProcess.h
 class hkDisplaySerializeIStream;
 class hkDebugDisplayHandler;
-class hkProcessHandler;
 
 class hkProcess
 {
@@ -230,7 +231,6 @@ void hkOArchive_write64u(hkOArchive* ar, hkUint64 v);
 // Havok 2014.1 hkProcess.h
 class hkDisplaySerializeIStream;
 class hkDebugDisplayHandler;
-class hkProcessHandler;
 
 class hkProcess
 {
@@ -688,7 +688,6 @@ namespace hkVisualDebuggerProtocol
 // Havok 2014.1 hkProcess.h
 class hkDisplaySerializeIStream;
 class hkDebugDisplayHandler;
-class hkProcessHandler;
 
 class hkProcess
 {
@@ -1729,7 +1728,6 @@ void hkOArchive_write64u(hkOArchive* ar, hkUint64 v);
 // Havok 2014.1 hkProcess.h
 class hkDisplaySerializeIStream;
 class hkDebugDisplayHandler;
-class hkProcessHandler;
 
 class hkProcess
 {
@@ -1831,9 +1829,6 @@ public:
 
 
 
-struct hkCriticalSection {
-    void* data[5];
-};
 
 extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(hkCriticalSection*);

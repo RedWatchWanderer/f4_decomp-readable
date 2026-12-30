@@ -28,6 +28,8 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorBranch.h"
+#include "types/CombatBehaviorResource.h"
+#include "shared/Handler.h"
 
 // @f4 0x1410c5770
 namespace ns_CombatBehaviorResource_lambda_3917b636_operator_call {
@@ -658,14 +660,6 @@ uint32_t CombatBehaviorResource::ChangePriority(const CombatBehaviorThread& arTh
 namespace ns_CombatBehaviorResource_SetOwner {
 extern "C" bool CombatBehaviorThread_CheckParent(void* self, void* arg);
 
-class CombatBehaviorThread;
-struct CombatBehaviorResource {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pController;
-    uint64_t ResourceID;
-    void* pOwner;
-};
 
 extern "C" void CombatBehaviorResource_SetOwner(CombatBehaviorResource* self, CombatBehaviorThread* arg)
 {
@@ -1304,7 +1298,6 @@ void ForwardWithThreadContext(void** self) { CombatBehaviorResource_ReleaseResou
 // @f4 0x1410c6620
 namespace ns_CombatBehaviorAcquireResource_Abort {
 // Thread-local combat state; its layout is known by offset from the engine's usage.
-class CombatBehaviorTreeNode;
 struct CombatBehaviorThread
 {
     char padding[0x138];
@@ -1349,7 +1342,6 @@ extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 extern "C" void CombatFlagsT_int_SaveGame(void* self, void* dst);
 extern "C" void CombatBehaviorThread_Save(void* self, void* src);
 
-class CombatBehaviorResource;
 class CombatBehaviorThread;
 struct CombatBehaviorAcquireResource {
     CombatBehaviorResource* spResource;
@@ -1531,7 +1523,6 @@ void CombatBehaviorChangeResourcePriority::CombatBehaviorChangeResourcePriority_
 
 // @f4 0x1410c6ae0
 namespace ns_CombatBehaviorChangeResourcePriority_Exit {
-class CombatBehaviorThread;
 
 class CombatBehaviorResource
 {
@@ -1612,13 +1603,11 @@ struct SaveStream;
 struct Owner { char pad[0x158]; void* handler; };
 struct Thread;
 
-struct BSFixedString { void* v; };
 void BSFixedString_ctor(BSFixedString* key);
 void BSFixedString_dtor(BSFixedString* key);
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(SaveStream* stream, BSFixedString* key);
 void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* buffer, uint32_t size, uint32_t elementSize);
 
-struct Handler;
 void CombatBehaviorController_GetResource(Handler* h, BSFixedString* key, void* obj);
 
 struct ThreadCtx { char pad[0x158]; Handler* handler; };

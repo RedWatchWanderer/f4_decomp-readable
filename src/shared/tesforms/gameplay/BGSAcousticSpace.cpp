@@ -11,15 +11,14 @@
 #include "shared/TESModel.h"
 #include "types/BGSReverbParameters.h"
 #include "types/TESRegion.h"
+#include "types/BGSTransform.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSPreviewTransform.h"
 
 // @f4 0x14049e970
 namespace ns_BGSAcousticSpace_ctor {
 struct TESFileArray;
 struct TemplateItem;
-struct BGSTransform;
-struct BGSSoundDescriptorForm;
-struct TESRegion;
-struct BGSReverbParameters;
 
 struct FormHeader {
     const void* dispatch;
@@ -41,10 +40,6 @@ struct Items {
     uint32_t ItemA_iSize;
 };
 
-struct BGSPreviewTransform {
-    const void* dispatch;
-    BGSTransform* pTransform;
-};
 
 struct TESBoundObject : FormHeader {
     int16_t boundMin[3];

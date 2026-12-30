@@ -16,6 +16,11 @@
 #include "shared/BSPathingSearchParameters.h"
 #include "shared/BSPathingActorAttributes.h"
 #include "types/BSPathingGoal.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingSearchAreaRestrictions.h"
+#include "types/BSPathingRestrictions.h"
+#include "types/BSPathingRequest.h"
+#include "types/BSPathingSolution.h"
 
 // A handle to an Actor: the untyped pointer handle the engine stores.
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -88,38 +93,13 @@ public:
 
 // ---- pathing request (bssystem/bspathingrequest.h)  // src: PDB 1.10.155 ----
 
-struct BSPathingStart
-{
-    BSPathingLocation Location;
-    float Tangent;
-};
 
 
-struct BSPathingSearchAreaRestrictions
-{
-    NiPoint3 Center;
-    float fRadius;
-};
 
 class BSPathingAvoidNodeArray;
-struct BSPathingRestrictions
-{
-    BSPathingAvoidNodeArray* spAvoidNodeArray;
-    BSPathingSearchAreaRestrictions AreaRestrictions;
-};
 
 
 
-struct BSPathingRequest
-{
-    unsigned int uiRefCount;
-    void* pVTable;
-    BSPathingStart Start;
-    BSPathingGoal Goal;
-    BSPathingRestrictions Restrictions;
-    BSPathingSearchParameters SearchParameters;
-    BSPathingActorAttributes ActorAttributes;
-};
 
 class CombatPathingRequest : public BSPathingRequest
 {
@@ -141,17 +121,6 @@ public:
     NiPoint3 Tangent;                 // 0x38
 };
 
-class BSPathingSolution : public BSIntrusiveRefCounted
-{
-public:
-    BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112> > VirtualPathingNodes;   // 0x08
-    int iFirstLoadedVirtualNodeIndex;                                                       // 0x88
-    int iLastLoadedVirtualNodeIndex;                                                        // 0x8c
-    BSTArray<BSPathingNode, BSTArrayHeapAllocator> CurrentPathingNodes;                    // 0x90
-    float fGoalRadius;
-    bool bIncompletePath;
-    bool bRequestGoalUnused;
-};
 
 // The element accessors of the path node array.
 inline BSPathingNode* QFirst(BSTArray<BSPathingNode, BSTArrayHeapAllocator>& arNodes)

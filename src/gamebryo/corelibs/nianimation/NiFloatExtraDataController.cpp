@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "types/NiRTTI.h"
+#include "types/NiFloatExtraData.h"
 
 // @f4 0x141c257b0
 namespace ns_NiFloatExtraDataController_CreateClone {
@@ -523,7 +525,6 @@ void* NiFloatExtraDataController_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c25d00
 namespace ns_NiFloatExtraDataController_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiFloatExtraDataController_ms_RTTI;
 
 class NiFloatExtraDataController {
@@ -554,19 +555,12 @@ float NiFloatExtraData::GetValue()
 }   // namespace ns_NiFloatExtraData_GetValue
 
 // @f4 0x141c25d20
-namespace ns_NiFloatExtraData_SetValue {
-struct NiFloatExtraData {
-    void* f000; void* f008; void* f010;
-    float m_fValue;
-    void SetValue(float value);
-};
 
 // src: reasoned - float accessor at offset 0x18
 void NiFloatExtraData::SetValue(float value)
 {
     m_fValue = value;
 }
-}   // namespace ns_NiFloatExtraData_SetValue
 
 // @f4 0x141c25d30
 namespace ns_NiPointer_NiExtraData_getPtr {

@@ -30,6 +30,7 @@
 #include "BSTSingletonSDM.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/FixedString.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x140ce4470
 namespace ns_BGSSaveLoadGlobalData_lambda_3917b636_operator_call {
@@ -654,9 +655,6 @@ void BGSSaveLoadGlobalData_InitGlobalDataRange(uint32_t first, uint32_t last)
 namespace ns_BGSSaveLoadGlobalData_InitGlobalData {
 // Runs the step for one system id with a work context; returns false for ids with no step, reporting unknown ids.
 
-struct BGSLoadGameBuffer {
-    char pad00[0x30];
-};
 void BGSLoadGameBuffer_ctor(BGSLoadGameBuffer* context);
 void BGSLoadGameBuffer_dtor(BGSLoadGameBuffer* context);
 
@@ -806,9 +804,6 @@ void BGSSaveLoadGlobalData_FinishLoadGlobalDataRange(uint32_t first, uint32_t la
 namespace ns_BGSSaveLoadGlobalData_FinishLoadGlobalData {
 // Runs the step for one system id with a work context; returns false for ids with no step, reporting unknown ids.
 
-struct BGSLoadGameBuffer {
-    char pad00[0x30];
-};
 void BGSLoadGameBuffer_ctor(BGSLoadGameBuffer* context);
 void BGSLoadGameBuffer_dtor(BGSLoadGameBuffer* context);
 

@@ -10,6 +10,7 @@
 #include "BSTEventSink.h"
 #include "types/BSFixedStringCS.h"
 #include "types/BSCompanionConnection.h"
+#include "types/BSCompanionIListener.h"
 
 // @f4 0x1409fd380
 namespace ns_PipboyCompanionService_SendDataUpdate {
@@ -489,15 +490,7 @@ public:
     void Close();
 };
 
-struct BSCompanionConnection {
-    virtual ~BSCompanionConnection();
-    virtual bool IsConnected();
-    virtual void Disconnect();
-};
 
-struct BSCompanionIListener {
-    virtual ~BSCompanionIListener();
-};
 
 class Target {
 public:

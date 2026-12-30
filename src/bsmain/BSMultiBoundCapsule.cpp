@@ -33,11 +33,6 @@ public:
 
 void BSMultiBoundShape_CopyMembers(void* source, void* clone, void* arg) throw();   // copies the base part
 
-struct NiPoint3
-{
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 
 // src: RTTI (class name)
 class BSMultiBoundCapsule : public BSMultiBoundShape_ctor_

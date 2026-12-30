@@ -23,6 +23,7 @@
 #include "TESObjectREFR.h"
 #include "types/PipboyThrottleManager.h"
 #include "shared/PipboyValue.h"
+#include "types/TESObject.h"
 
 // @f4 0x140c3ada0
 namespace ns_PipboyPlayerInfoData_lambda_3917b636_operator_call {
@@ -1512,11 +1513,6 @@ namespace ns_PipboyPlayerInfoData_ProcessEvent_BGSInventoryItemEvent {
 class PipboyPlayerInfoData;
 class PipboyFormList;
 
-// src: reasoned layout from this function: a form (its type byte at +0x1A)
-struct TESObject {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;   // 1A
-};
 
 // src: reasoned layout from this function: the inventory entry BGSInventoryInterface_RequestInventoryItem finds (its form first)
 struct BGSInventoryItem {

@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include <windows.h>
 #include <xmmintrin.h>
+#include "types/hkaSkeletonUtils.h"
 
 // @f4 0x141886730
 namespace ns_hkaSkeletonUtils_getBoneChain {
@@ -352,17 +353,10 @@ hkResult hkaSkeletonUtils::bindByName(const hkaSkeleton& skeleton, const hkaAnim
 
 // @f4 0x1418877b0
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hkaSkeletonUtils_calcAabb {
 #define g_vectorfConstants g_vectorfConstants_2
 
 extern const hkQuadFloat32 g_vectorfConstants_2[HK_QUADREAL_END];
 
-class hkaSkeletonUtils
-{
-public:
-    static void __cdecl calcAabb(unsigned int numBones, const hkQsTransformf* poseLocal, const hkInt16* parentIndices, const hkQsTransformf& worldFromModel, hkAabb& aabbOut);
-    static void __cdecl transformLocalPoseToWorldPose(int numBones, const hkInt16* parentIndices, const hkQsTransformf& worldFromModel, const hkQsTransformf* __restrict poseLocal, hkQsTransformf* __restrict poseWorld);
-};
 
 // src: PC_PDB_2019 0x1418877b0
 void __cdecl hkaSkeletonUtils::calcAabb(unsigned int numBones, const hkQsTransformf* poseLocal, const hkInt16* parentIndices, const hkQsTransformf& worldFromModel, hkAabb& aabbOut)
@@ -379,7 +373,6 @@ void __cdecl hkaSkeletonUtils::calcAabb(unsigned int numBones, const hkQsTransfo
         aabbOut.includePoint(poseWorld[i].m_translation);
     }
 }
-}   // namespace ns_hkaSkeletonUtils_calcAabb
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x141887fa0

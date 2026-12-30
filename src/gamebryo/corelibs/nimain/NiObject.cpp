@@ -52,7 +52,6 @@ BGSRetargetOnDeleteExtraData* NiObject_CreateClone(BGSRetargetOnDeleteExtraData*
 
 // @f4 0x141b949a0
 namespace ns_NiObject_CopyMembers {
-class NiObject;
 struct NiCloningProcess;
 struct Object2;
 

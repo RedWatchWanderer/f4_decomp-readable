@@ -3,8 +3,9 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "types/hkbCharacter.h"
+#include "types/hkbVariableBindingSet.h"
 
-class hkbCharacter;
 // @f4 0x141ede320
 extern "C" {
 const void* hkbVariableBindingSet_findBindingByMemberPath(const void*, const char*);
@@ -12,7 +13,6 @@ void* hkStringPtr_operator_assign_char(void*, const char*);
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 }
 
-class hkbVariableBindingSet;
 struct hkbGetUpModifier {
     uint8_t pad0[0x10];
     const hkbVariableBindingSet* m_variableBindingSet;

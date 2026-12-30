@@ -1,6 +1,7 @@
 // Functions of shared/ai/PackageDataUseWeapon in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "types/PackageLocation.h"
 
 // @f4 0x1407241c0
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -19,11 +20,6 @@ inline MemoryManager& GetMemoryManager() {
 class UseWeaponData;
 void PackageTarget_dtor(UseWeaponData* data);
 
-// Anything a package data owns through a pointer it deletes.
-class PackageLocation {
-public:
-    virtual ~PackageLocation();
-};
 
 // Package data base.  src: RTTI
 class TESPackageData {

@@ -29,6 +29,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/AnimVariableCacheInfo.h"
 #include "types/BSAnimationGraphVariableCache.h"
+#include "shared/hkbVariableValue.h"
 
 // @f4 0x1416a6b70
 namespace ns_AnimationFileManagerSingleton_LoadSavedIdle {
@@ -1747,7 +1748,6 @@ public:
 }
 
 class BShkbAnimationGraph;
-class hkbVariableValue;
 
 // src: PC_PDB_2019 BSAnimationGraphManager and bssystem/bstsmartpointer.h
 template<class T> struct BSTSmartPointerIntrusiveRefCount;
@@ -1760,7 +1760,6 @@ public:
 };
 
 // src: PC_PDB_2019 LoadedIdleAnimData (40 bytes)
-class hkbAnimationBindingWithTriggers;
 struct LoadedIdleAnimData {
     ~LoadedIdleAnimData();
 

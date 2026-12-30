@@ -82,6 +82,10 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/ExtraRoomRefData.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/DismemberedLimb.h"
+#include "types/TESFaction.h"
+#include "shared/FACTION_RANK.h"
 
 // @f4 0x1400b9d40
 namespace ns_ExtraLocationRefType_ctor {
@@ -319,7 +323,6 @@ ExtraScriptedAnimDependence::~ExtraScriptedAnimDependence() throw()
 
 // @f4 0x1400c83c0
 namespace ns_ExtraAnimGraphPreload_ctor {
-class TESRace;
 struct ExtraAnimGraphPreload;
 struct Object2;
 struct Object3;
@@ -1106,7 +1109,6 @@ void ExtraInvestedGold_LoadGame(char* self, BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x1400c9410
 namespace ns_ExtraVoiceType_SaveGame {
-class BGSSaveFormBuffer;
 struct ContainerObject {
     uint64_t unk00;
     uint64_t pObj;
@@ -9816,7 +9818,6 @@ namespace ns_DismemberedLimb_dtor {
 extern void BSFixedString_dtor(void*);
 extern void BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_dtor(void*);
 
-struct DismemberedLimb { char pad[0x18]; char field; };
 
 void DismemberedLimb_dtor(DismemberedLimb* self)
 {
@@ -12025,7 +12026,6 @@ void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-class BSExtraData;
 struct ExtraFriendHits {
     void* vtable;
     BSExtraData* pNext;
@@ -12644,7 +12644,6 @@ void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-class BSExtraData;
 struct ExtraLocationRefType {
     void* vtable;
     BSExtraData* pNext;
@@ -13449,7 +13448,6 @@ void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-class BSExtraData;
 struct ExtraReservedMarkers {
     void* vtable;
     BSExtraData* pNext;
@@ -14304,12 +14302,6 @@ uint32_t BSTTupleUintUintArray::BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAll
 // @f4 0x1400d80d0
 namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add {
 // One element of the array: two words.  src: reasoned name
-class TESFaction;
-struct FACTION_RANK
-{
-    TESFaction* pFaction;
-    void* second;
-};
 
 // BSTArray<PairEntry, BSTArrayHeapAllocator>
 struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase

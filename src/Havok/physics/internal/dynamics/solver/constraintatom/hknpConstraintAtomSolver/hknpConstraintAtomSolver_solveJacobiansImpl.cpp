@@ -10,6 +10,8 @@
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "types/hkThreadLocalBlockStreamAllocator.h"
 #include "types/hknpImmediateConstraintIdDiscriminant.h"
+#include "types/hknpSolverIdDiscriminant.h"
+#include "types/hkp1dMotorSolverInfo.h"
 
 class hknpSimulationThreadContext;
 
@@ -165,7 +167,6 @@ public:
 	}
 };
 
-struct hknpSolverIdDiscriminant {};
 class hknpJacobianHeaderSchema
 {
 public:
@@ -311,14 +312,6 @@ public:
 	__forceinline hkSimdFloat32 getEffMassSr() const { return m_angular[0].getComponent<3>(); }
 };
 
-struct hkp1dMotorSolverInfo
-{
-	float m_maxImpulsePerSubstep;
-	float m_minImpulsePerSubstep;
-	float m_velocity;
-	float m_tau;
-	float m_damping;
-};
 
 class hkpJacobian1dBilateralSchema : public hkpJacobianSchema
 {

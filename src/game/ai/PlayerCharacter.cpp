@@ -93,6 +93,20 @@
 #include "types/TESObject.h"
 #include "types/TESTopicInfo.h"
 #include "types/Calendar.h"
+#include "types/SayOnceTimeStampStruct.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/NiNode.h"
+#include "types/AimModel.h"
+#include "MagicTarget.h"
+#include "types/Main.h"
+#include "types/Sky.h"
+#include "types/PlayerCamera.h"
+#include "types/NiCamera.h"
+#include "types/BSSceneGraph.h"
+#include "types/MenuModeChangeEvent.h"
+#include "types/TESFaction.h"
+#include "types/ExteriorCellLoader.h"
 
 // @f4 0x140e958a0
 // The linker folds every out-of-line copy of the VC++ 2012 CRT inline
@@ -2220,7 +2234,6 @@ struct BIPOBJECT
     char pad1[0x20];             // +0x38
 };
 
-class NiNode;
 struct BipedAnim
 {
     volatile long refCount;      // BSIntrusiveRefCounted, +0  // src: PDB 1.10.155
@@ -4359,10 +4372,6 @@ void PlayerCharacter::UpdateCamera()
 namespace ns_PlayerCharacter_ModifyMovementData {
 
 
-class AimModel {
-public:
-    void ApplyAimAdjust(NiPoint2& adjustment);
-};
 
 
 class IMovementControllerRegisterInterface {
@@ -6630,33 +6639,8 @@ void PlayerCharacter::CheckPoisonWeapon(AlchemyItem* argument)
 
 // @f4 0x140ea1240
 namespace ns_PlayerCharacter_PlayerSleep {
-class Actor;
-class Calendar;
-class MagicTarget;
-class Main;
 class PlayerCharacter;
 class ProcessLists;
-class Sky;
-class Actor {
-public:
-    void RestoreHealth(float);
-    void RestoreCondition(float);
-    void InterruptCast(bool);
-    void UpdateMagic(float);
-};
-class Calendar {
-public:
-    void Update(float);
-    float GetTimeScale() const;
-};
-class MagicTarget {
-public:
-    void UpdateTarget(float);
-};
-class Main {
-public:
-    void HandlePlayerWaitSleep(float);
-};
 class PlayerCharacter {
 public:
     void WakeUp();
@@ -6673,10 +6657,6 @@ public:
     void SetSystemTimeClock(float);
     void UpdateTheCrimeList();
     void RunActorUpdates(float, bool);
-};
-class Sky {
-public:
-    void Update(float);
 };
 
 extern uint32_t iSecondsToSleepPerUpdate_uValue_str;
@@ -10070,12 +10050,10 @@ namespace ns_PlayerCharacter_Update3rdPSceneGraph {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class PlayerCamera;
 // The camera call passes the offset by reference immediately after the camera pointer.
 extern void PlayerCamera_Get3rdPersonRootOffset(PlayerCamera *self, NiPoint3 &arOffset);
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern __declspec(thread) unsigned etMemContextS;
-class NiCamera;
 class NiUpdateData {
 public:
   float fTime;
@@ -10108,11 +10086,6 @@ public:
   void Update(NiUpdateData &arData);
 };
 
-class BSSceneGraph {
-public:
-  char node[0x140];
-  NiPointer<NiCamera> spCamera;
-};
 extern NiPointer<BSSceneGraph> Main_spWorldRoot;
 struct RefMethods {
   void *beforeGet3D[139];
@@ -13515,7 +13488,6 @@ struct AutoWriteLock {
     BSReadWriteLock* lock;
 };
 
-class BSExtraData;
 class ExtraDataList {
 public:
     void* unk000;
@@ -13528,9 +13500,7 @@ public:
 BSExtraData* GetFollowerExtraData(const ExtraDataList* list);
 
 class TESFileArray;
-class TESObjectCELL;
 class TESBoundObject;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 struct TESObjectREFR {
     void* unk000;
@@ -16434,7 +16404,6 @@ extern "C" BSReadWriteLock CrimeGoldMapLock;
 BSTEventSource<Bounty::Event>& Bounty_QEventSource();
 
 struct MenuOpenCloseEvent;
-struct MenuModeChangeEvent;
 struct UserEventEnabledEvent;
 struct OtherEventEnabledEvent;
 struct TESHitEvent;
@@ -17713,7 +17682,6 @@ public:
     }
 };
 
-class TESFaction;
 
 // src: PC_PDB_2019 (layout from the code)
 struct StolenItemValueStruct
@@ -21723,11 +21691,6 @@ struct GameDate
 
 extern GameDate searchFunc;
 
-struct SayOnceTimeStampStruct
-{
-    uint32_t uiDate;         // day in bits 0-8, month in bits 9-12, year in bits 13-26
-    float fHour;
-};
 
 struct StampEntry
 {
@@ -23647,10 +23610,6 @@ public:
     BGSScene* GetNoteScene() const;
 };
 
-class BSSoundHandle {
-public:
-    bool Play();
-};
 
 class BSISoundDescriptor {
 public:
@@ -24006,15 +23965,10 @@ extern "C" void PlayerCharacter_EnableRadio(PlayerCharacter* self, bool enable)
 
 // @f4 0x140eb9e80
 namespace ns_PlayerCharacter_NotifyOnLoadItemsInInventory {
-struct BSReadWriteLock;
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();       // lock
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();       // unlock
 
-struct BSReadWriteLock
-{
-	char data[8];
-};
 
 struct AutoLock
 {
@@ -25676,17 +25630,11 @@ void PlayerCharacter::KillImpl(Actor *apAttacker, float afDamage, bool abSendEve
 
 // @f4 0x140ebb050
 namespace ns_PlayerCharacter_DoReparentWeapon {
-class TESObjectWEAP;
 // src: RTTI (PlayerCharacter, virtual slot 280). Runs Actor_ReparentWeaponHelper for each hand: once with the slot-161 lookup for
 // the right hand (false), once for the left (true), passing the caller's arguments through. Real name unknown.
 
 struct HandData;
 
-// A 4-byte value type passed by value (MSVC homes it and reloads it for each call).
-struct BGSEquipIndex
-{
-    uint32_t uiIndex;
-};
 
 class PlayerCharacter
 {
@@ -26525,7 +26473,6 @@ public:
 };
 class TESObjectREFR;
 class TESWorldSpace;
-class ExteriorCellLoader;
 struct TES {
   char grids[0x58];
   TESObjectCELL *pInteriorCell;

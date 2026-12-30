@@ -86,6 +86,10 @@
 #include "types/DialoguePackage.h"
 #include "types/BGSSaveLoadGame.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "types/QueuedChildren.h"
+#include "types/TESPackage.h"
+#include "types/TESTopicInfo.h"
+#include "types/WeaponAnimationGraphManagerHolder.h"
 
 // @f4 0x140e99540
 namespace ns_PlayerCharacter_Sleep {
@@ -319,7 +323,6 @@ private:
 
 class TESObjectARMA;
 class BGSTextureSet;
-class WeaponAnimationGraphManagerHolder;
 
 struct BGSObjectInstance {
     TESForm* object;
@@ -2410,7 +2413,6 @@ private:
     unsigned char formData[0x20 - sizeof(void*)];
 };
 
-class TESPackage : public TESForm {};
 
 
 extern BGSSaveLoadGame* pSaveLoadGame;
@@ -6574,9 +6576,6 @@ enum COMMAND_REFUSAL_TYPE
 };
 
 class Actor;
-class HandleManager;
-class TESPackage;
-class TESTopicInfo;
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent
 {
@@ -8353,7 +8352,6 @@ bool PlayerCharacter::IsInFaction(const TESFaction* apFaction) const
 // @f4 0x140eb8c50
 namespace ns_PlayerCharacter_SetLastDialogueInput {
 class Actor;
-class ExtraDataList;
 class MovementControllerNPC;
 class PlayerCamera;
 class PlayerCharacter;
@@ -10231,7 +10229,6 @@ extern "C" void BSTArrayBase_ctor(BSTArrayBase*);
 extern "C" void BSTArrayBase_dtor(BSTArrayBase*);
 extern "C" bool BSTArrayBase_InitialReserve(BSTArrayBase*, const BSTArrayBase::IAllocatorFunctor&, unsigned int, unsigned int);
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 protected:
     BSScrapArrayAllocator() : scrapHeap(nullptr), data(nullptr), capacity(0) {}
@@ -10377,7 +10374,6 @@ class PlayerCharacter;
 class TESTopic;
 class TESTopicInfo;
 class DialogueItem;
-class DialogueResponse;
 class TESQuest;
 class AIProcess; enum PLAYER_ACTION : int;
 template<class T> class NiPointer;
@@ -11453,7 +11449,6 @@ enum ENUM_LOD_MULT
 
 enum MEM_CONTEXT : int;
 class QueuedFile;
-class QueuedChildren;
 class TESModel;
 class ActorValueInfo;
 struct BSActiveGraphIfInactiveEvent;
@@ -14187,10 +14182,6 @@ template void RefHandleTable::ForEachImpl<lambda_e15454ee7c98f4f52d50859e6b3f00c
 // @f4 0x140ed0870
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_6dd04e6c {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -14249,10 +14240,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 // @f4 0x140ed0900
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_f1ce30c4 {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -14311,10 +14298,6 @@ void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
 // @f4 0x140ed0990
 namespace ns_TESObjectREFR_ForEachInventoryItem_StatInventoryVisitor {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };
@@ -14415,17 +14398,6 @@ public:
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();         // 00
-
-    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
-    uint32_t formFlags;         // 10
-    uint32_t formID;            // 14
-    uint16_t inGameFormFlags;   // 18
-    uint8_t formType;           // 1a
-};
 
 // src: PC_PDB_2019 (NiPoint3)
 

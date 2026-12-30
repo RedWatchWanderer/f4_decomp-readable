@@ -10,6 +10,9 @@
 #include "types/hkaQuantizedAnimation.h"
 #include "types/hkaQuantizedQuaternion.h"
 #include "types/hkaSignedQuaternion.h"
+#include "types/hkaAnimation.h"
+#include "types/hkaAnimatedReferenceFrame.h"
+#include "types/hkaCompression.h"
 
 // @f4 0x141fab890
 namespace ns_hkaQuantizedAnimation_sampleFullPose {
@@ -30,12 +33,6 @@ public:
     hkArray<float> m_referenceFloats;            // 0x48 (pointer field read at +0x48)
 };
 
-class hkaAnimation
-{
-public:
-    virtual ~hkaAnimation();
-    char pad08[0x30];
-};
 
 class hkaQuantizedAnimation : public hkaAnimation
 {
@@ -106,7 +103,6 @@ typedef unsigned char hkUint8;
 typedef float hkReal;
 
 class hkaAnnotationTrack;
-class hkaAnimatedReferenceFrame;
 
 // src: Havok SDK (hkArray)
 template <class T>
@@ -130,17 +126,6 @@ public:
     hkArray<hkReal> m_referenceFloats;           // +0x48
 };
 
-// src: Havok SDK (hkaAnimation)
-class hkaAnimation : public hkReferencedObject
-{
-public:
-    int m_type;                                         // +0x10
-    hkReal m_duration;                                  // +0x14
-    int m_numberOfTransformTracks;                      // +0x18
-    int m_numberOfFloatTracks;                          // +0x1c
-    hkaAnimatedReferenceFrame* m_extractedMotion;       // +0x20
-    hkArray<hkaAnnotationTrack> m_annotationTracks;     // +0x28
-};
 
 // src: PC_PDB_2019 (hkaQuantizedAnimation)
 class hkaQuantizedAnimation : public hkaAnimation
@@ -790,23 +775,7 @@ void hkaQuantizedAnimation_sampleStaticScalars(uint32_t* dest, int limit, const 
 }
 
 // @f4 0x141fad8c0
-namespace ns_hkaQuantizedAnimation_sampleDynamicScalars {
-// src: PC_PDB_2019 0x141fad8c0
-class hkaCompression
-{
-public:
-    static void sampleDynamicScalarsInternal(float* poseOut, int numPoseOut,
-        const unsigned short* elements, const float* minimums, const float* spans,
-        const unsigned short* values, int n);
-};
 
-class hkaQuantizedAnimation
-{
-private:
-    static void sampleDynamicScalars(float* poseOut, int numPoseOut,
-        const unsigned short* elements, const float* minimums, const float* spans,
-        const unsigned short* values, int n);
-};
 
 // src: PC_PDB_2019 0x141fad8c0
 void hkaQuantizedAnimation::sampleDynamicScalars(float* poseOut, int numPoseOut,
@@ -816,7 +785,6 @@ void hkaQuantizedAnimation::sampleDynamicScalars(float* poseOut, int numPoseOut,
     hkaCompression::sampleDynamicScalarsInternal(
         poseOut, numPoseOut, elements, minimums, spans, values, n);
 }
-}   // namespace ns_hkaQuantizedAnimation_sampleDynamicScalars
 
 // @f4 0x141fad8d0
 

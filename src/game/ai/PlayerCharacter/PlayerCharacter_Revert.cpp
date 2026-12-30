@@ -17,6 +17,9 @@
 #include "types/BGSSoundCategorySnapshot.h"
 #include "BSSoundHandle.h"
 #include "types/PlayerCamera.h"
+#include "TESObjectREFR.h"
+#include "types/TESQuestStageItem.h"
+#include "types/TeleportPath.h"
 
 class BGSLoadFormBuffer
 {
@@ -35,7 +38,6 @@ public:
     virtual void Revert(BGSLoadFormBuffer* loadBuffer);
 };
 class PlayerCommandTypeEvent;
-class TESObjectREFR;
 
 template <class Event>
 class BSTValueEventSource
@@ -201,7 +203,6 @@ static __forceinline void ResetPlayerActions(PlayerCharacter& player)
 
 static __forceinline void ClearRevertArray(PlayerCharacter&, unsigned int);
 
-class TESQuestStageItem;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RevertReferenceHandle;
 static_assert(sizeof(RevertReferenceHandle) == sizeof(unsigned int), "reference handle size");
@@ -434,11 +435,6 @@ static __forceinline void ClearPlayerQuestTargetStorage(PlayerCharacter& player)
 
 
 class PlayerAutoAimActorEvent;
-class TeleportPath
-{
-public:
-    void Clear();
-};
 
 namespace CustomMarkerUpdate
 {

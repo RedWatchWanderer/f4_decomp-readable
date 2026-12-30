@@ -5,6 +5,7 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "types/NiRTTI.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141c72760
 namespace ns_NiPSysGravityFieldModifier_CreateClone {
@@ -14,14 +15,7 @@ namespace ns_NiPSysGravityFieldModifier_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-};
 
-struct NiCloningProcess;
 
 struct NiPSysGravityFieldModifier
 {
@@ -66,13 +60,8 @@ NiObject* NiPSysGravityFieldModifier_CreateClone(NiPSysGravityFieldModifier* sel
 }   // namespace ns_NiPSysGravityFieldModifier_CreateClone
 
 // @f4 0x141c72830
-namespace ns_NiPSysGravityFieldModifier_CopyMembers {
 struct NiPSysGravityFieldModifier;
 
-struct NiPoint3
-{
-	char data[0x8];
-};
 
 struct NiPSysGravityFieldModifier
 {
@@ -89,7 +78,6 @@ void NiPSysGravityFieldModifier::CopyMembers(unsigned __int64 auiArg1)
 	NiPSysFieldModifier_CopyMembers();
 	NiPSysGravityFieldModifier_SetDirection(auiArg1, &m_kDirection);
 }
-}   // namespace ns_NiPSysGravityFieldModifier_CopyMembers
 
 // @f4 0x141c72870
 namespace ns_NiPSysGravityFieldModifier_LoadBinary {

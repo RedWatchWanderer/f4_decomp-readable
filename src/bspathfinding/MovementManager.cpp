@@ -579,12 +579,6 @@ struct Sample
     float z;
 };
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 class Iter
 {

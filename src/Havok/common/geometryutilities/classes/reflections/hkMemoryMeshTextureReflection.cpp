@@ -7,6 +7,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "types/hkFinishLoadedObjectFlag.h"
+#include "types/hkStringPtr.h"
 
 // @f4 0x141df0690
 // Same code as 0x141df8ec0 (matched). Original name unknown.
@@ -81,9 +82,6 @@ extern Allocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 extern void hkStringPtr_dtor(void* subObject);
 
-struct hkStringPtr {
-    uint64_t m_stringAndFlag;
-};
 
 struct hkMemoryMeshTexture {
     const void* const* vtable;

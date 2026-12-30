@@ -56,6 +56,16 @@
 #include "types/CombatNavmeshSearchNode.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatObjectSharedSaveLoadManager.h"
+#include "shared/CombatBehaviorStack.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/CombatBehaviorBackoff.h"
+#include "types/CombatBehaviorCircleDistant.h"
+#include "types/CombatBehaviorSurround.h"
+#include "shared/OwnedObject.h"
+#include "types/BSPathingSolution.h"
 
 // @f4 0x1410f76e0
 namespace ns_CombatBehaviorContextCloseMovement_CheckOutOfPosition {
@@ -2071,8 +2081,6 @@ public:
 template <class T> struct CombatPointer {
   T *ptr;
 };
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation {
 public:
   NiPoint3 Point;
@@ -2574,10 +2582,7 @@ public:
     class CombatBehaviorAttacker {};
 };
 
-class CombatBehaviorBackoff;
 class CombatBehaviorCircle;
-class CombatBehaviorCircleDistant;
-class CombatBehaviorSurround;
 class CombatBehaviorReposition;
 class CombatBehaviorAdvance;
 class NextChildSelector;
@@ -3013,7 +3018,6 @@ namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyRetreat {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct OwnedObject;
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);    // src: symbol map (MemoryManager::Allocate)
@@ -3050,10 +3054,6 @@ struct SharedRef_141101050 {
     Shared_141101050* object;
 };
 
-// The 0xB0-byte request object, reference counted at 0x00.
-struct BSPathingSolution {
-    uint32_t uiRefCount;                 // 0x00  reference count
-};
 
 BSPathingSolution* BSPathingSolution_ctor(void* memory);         // constructs the request in memory
 void BSPathingSolution_dtor(BSPathingSolution* request);         // destroys the request
@@ -3248,14 +3248,11 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextCloseMovement>::En
 
 // @f4 0x1411040b0
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextCloseMovement {
-class CombatBehaviorTreeNode;
 
 
 
 
 
-class CombatObjectSaveLoadManager;
-class CombatObjectSharedSaveLoadManager;
 
 class CombatRefBase {
 public:
@@ -3302,14 +3299,6 @@ public:
     void LoadGame(BGSLoadFormBuffer* apBuffer);
 };
 
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-
-    void CheckBuffer(uint32_t auiNewSize);
-};
 
 class CombatBehaviorThread {
 public:

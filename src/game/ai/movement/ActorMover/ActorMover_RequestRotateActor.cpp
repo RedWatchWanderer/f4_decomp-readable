@@ -10,6 +10,11 @@
 #include <intrin.h>
 #include "shared/BSPathingLockData.h"
 #include "types/BSNavmeshInfo.h"
+#include "types/TESRace.h"
+#include "TESForm.h"
+#include "types/RACE_DATA.h"
+#include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -90,90 +95,9 @@ public:
     T* pPtr;
 };
 
-class TESRace;
 class Actor;
 class MovementControllerNPC;
 
-// src: PDB 1.10.155 (class TESForm: primary virtual slots 0 to 73; the size, 0x18)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual void GetFormEditorID();
-    virtual void SetFormEditorID();
-    virtual void IsParentForm();
-    virtual void IsParentFormTree();
-    virtual void IsFormTypeChild();
-    virtual void LoopingActivate();
-    virtual void Activate();
-    virtual void SetFormID();
-    virtual void GetObjectTypeName();
-    virtual void QAvailableInGame();
-    virtual void GetObjectTemplate();
-    virtual void GetPreviewTransform();
-    virtual void GetSoundTagComponent();
-    virtual void GetFilledSlots();
-    virtual void GetFilledSlotsImpl();
-    virtual void GetDesirability();
-    uint8_t pad008[0x10];
-};
 
 // src: PDB 1.10.155 (class TESObjectREFR: the base, primary virtual slots 74 to 197 with GetVisualsRace at 0x488; the size, 0x110)
 class TESObjectREFR : public TESForm
@@ -306,22 +230,7 @@ public:
     uint8_t pad018[0xf8];
 };
 
-// src: PDB 1.10.155 (the race data at 0x180 and fAngleTolerance at its 0x54; the size, 0x100)
-struct RACE_DATA
-{
-    uint8_t unknown000[0x54];
-    float fAngleTolerance;
-    uint8_t LoadEdit[0xa8];
-};
 
-// src: PDB 1.10.155 (class TESRace: the base, Data at 0x180; the size, 0x6d8)
-class TESRace : public TESForm
-{
-public:
-    uint8_t pad018[0x168];
-    RACE_DATA Data;
-    uint8_t pad280[0x458];
-};
 
 // src: PDB 1.10.155 (class Actor: the primary base, the new virtual slots 198 and 199 with GetHeading at 0x638; the size, 0x490)
 class Actor : public TESObjectREFR
@@ -369,8 +278,6 @@ public:
     virtual void ForcePathFailure();
 };
 
-class BSTArrayHeapAllocator;
-template <class T, class TAllocator> class BSTArray;
 
 // src: PDB 1.10.155 (class BSPathingLocation: its members; the size, 0x30)
 class BSPathingLocation

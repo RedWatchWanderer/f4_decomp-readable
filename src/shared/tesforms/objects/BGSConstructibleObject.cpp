@@ -34,6 +34,13 @@
 #include "NiAVObject.h"
 #include "types/TESLeveledList.h"
 #include "types/ContainerItemExtra.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSKeyword.h"
+#include "types/TESConditionItem.h"
+#include "TESObjectREFR.h"
+#include "types/BGSPerk.h"
+#include "types/BGSPickupPutdownSounds.h"
+#include "types/TESDescription.h"
 
 // @f4 0x1402e74c0
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -631,8 +638,6 @@ public:
     uint8_t pad08[0x10 - 0x08];
 };
 
-class BGSSoundDescriptorForm;
-class BGSKeyword;
 class BGSArtObject;
 class BGSConstructibleObject;
 
@@ -663,7 +668,6 @@ struct ConstructibleComponents
 };
 
 // stand-in: TESCondition
-class TESConditionItem;
 struct TESCondition
 {
     void Load(TESFile* file);                           // loads CTDA
@@ -809,7 +813,6 @@ public:
   bool IsInitialized() const { return ((formFlags >> 3) & 1) != 0; }
   bool IsDeleted() const { return ((formFlags >> 5) & 1) != 0; }
 };
-class BGSKeyword : public TESForm {};
 class BGSArtObject : public TESForm {};
 class BGSListForm : public TESForm {
 public:
@@ -1329,10 +1332,6 @@ extern "C" bool TESObjectREFR_MakeInventoryChanges(void* self);
 extern "C" bool BGSConstructibleObject_ListHasRequiredItems(void* self, void* a, void* b, uint8_t c);
 
 class BGSInventoryList;
-struct TESObjectREFR {
-    uint8_t unk00[0xf8];
-    BGSInventoryList* pInventoryList;
-};
 
 extern "C" bool BGSConstructibleObject_RefHasRequiredItems_BSTArray(void* self, TESObjectREFR& obj, void* a, bool b)
 {
@@ -1485,10 +1484,6 @@ struct BGSConstructibleObject {
 };
 
 class BGSInventoryList;
-struct TESObjectREFR {
-    uint8_t unk00[0xf8];
-    BGSInventoryList* pInventoryList;
-};
 
 extern "C" bool BGSConstructibleObject_RefHasRequiredItems(const BGSConstructibleObject* self, TESObjectREFR& arg, void* r8, bool r9)
 {
@@ -1504,10 +1499,7 @@ extern "C" bool BGSConstructibleObject_RefHasRequiredItems(const BGSConstructibl
 
 // @f4 0x1402e8480
 namespace ns_BGSConstructibleObject_FindRecipe {
-class BGSKeyword;
 class BGSArtObject;
-class BGSPerk;
-class BGSSoundDescriptorForm;
 
 namespace BSContainer {
     enum ForEachResult {
@@ -1516,19 +1508,8 @@ namespace BSContainer {
     };
 }
 
-class BGSPickupPutdownSounds : public BaseFormComponent {
-public:
-    BGSSoundDescriptorForm* pPickupSound;
-    BGSSoundDescriptorForm* pPutdownSound;
-};
 
 
-class TESDescription : public BaseFormComponent {
-public:
-    unsigned int uiFileOffset;
-    unsigned int uiChunkOffset;
-    BGSLocalizedStringDL DescriptionText;
-};
 
 template <int Type>
 class BGSTypedKeywordValueArray {
@@ -1626,12 +1607,6 @@ BGSConstructibleObject* BGSConstructibleObject::FindRecipe(const TESForm* apForm
 
 // @f4 0x1402e85b0
 namespace ns_BGSConstructibleObject_lambda_a1d85e8c_operator_call {
-// The game's form records.  src: modding community (Buffout 4 PDB)
-class TESForm {
-public:
-    // TESForm::SetInGameFormFlags(ushort,bool)  // src: modding community (Buffout 4 PDB)
-    void SetInGameFormFlags(uint16_t flags, bool set);
-};
 
 // The lambda.  src: reasoned (a lambda's operator(), written as a functor)
 struct SetFormFlagOne {
@@ -1650,12 +1625,6 @@ uint32_t SetFormFlagOne::operator()(TESForm* form) const
 
 // @f4 0x1402e85e0
 namespace ns_BGSConstructibleObject_lambda_a1d85e8c_helper_func_cdecl {
-// The game's form records.  src: modding community (Buffout 4 PDB)
-class TESForm {
-public:
-    // TESForm::SetInGameFormFlags(ushort,bool)  // src: modding community (Buffout 4 PDB)
-    void SetInGameFormFlags(uint16_t flags, bool set);
-};
 
 // The lambda's static thunk.  src: reasoned (a lambda's cdecl helper, written as a static function)
 struct SetFormFlagOne {
@@ -2827,12 +2796,6 @@ extern "C" bool RecipeFinder_operator_call(Cls* self, void* arg)
 
 // @f4 0x1402e9ed4
 namespace ns_BGSConstructibleObject_vector_deleting_dtor {
-// src: RTTI, secondary base of BGSConstructibleObject
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    virtual ~BGSPickupPutdownSounds();
-};
 
 // src: RTTI, BGSConstructibleObject and its first two bases
 class BGSConstructibleObject : public TESForm, public BGSPickupPutdownSounds
@@ -3318,9 +3281,6 @@ namespace ns_BGSTypedKeywordValue_9_Load {
 // the keyword's type-9 index in this record. The raw ID doubles as the keyword pointer until it is
 // resolved (the original keeps both in one form-or-ID slot).
 
-class BGSKeyword : public TESForm
-{
-};
 
 class TESFile;
 

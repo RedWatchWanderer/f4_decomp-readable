@@ -31,6 +31,8 @@
 #include "fields/BGSPerk.h"
 #include "types/TESObjectCELL.h"
 #include "types/TESConditionItem.h"
+#include "types/FORM.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x14056f1c0
 namespace ns_BGSPerk_lambda_3763db3e_ctor {
@@ -652,15 +654,6 @@ enum CHUNK_ID {
     CHUNK_PRKF = 0x464b5250
 };
 
-// A record header of a plugin file.  src: PC_PDB_2019 (FORM, 24 bytes)
-struct FORM {
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t iFormID;
-    uint32_t iVersionControl;
-    uint32_t formVersion;
-};
 
 // The thread-safe file map of a plugin file: a BSTHashMap<unsigned int, TESFile*>.  src: PC_PDB_2019 (48 bytes)
 struct Unknown_FileMap {
@@ -1551,8 +1544,6 @@ struct ConditionItem {
 };
 
 
-class BSFixedStringCS {
-};
 
 extern "C" void TESCondition_ClearAllConditionItems(void*);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
@@ -5292,7 +5283,6 @@ uint32_t BGSAbilityPerkEntry::GetType()
 }
 
 // @f4 0x140573810
-namespace ns_BGSEntryPointPerkEntry_GetType {
 // src: RTTI .?AVBGSEntryPointPerkEntry@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSEntryPointPerkEntry {
@@ -5305,7 +5295,6 @@ uint32_t BGSEntryPointPerkEntry::GetType()
 {
     return 2;
 }
-}   // namespace ns_BGSEntryPointPerkEntry_GetType
 
 // @f4 0x140573820
 namespace ns_BGSQuestPerkEntry_GetType {

@@ -12,6 +12,7 @@
 #include "BSExtraData.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSObjectInstanceExtra.h"
+#include "types/BaseExtraList.h"
 
 class TESWorldSpace;
 class TESBoundObject : public TESForm {};
@@ -61,10 +62,6 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
     return out.ptr != 0;
 }
 
-struct BaseExtraList {
-    BSExtraData *pHead, **ppTail;
-    unsigned char *pFlags;
-};
 extern void ExtraDataList_dtor(ExtraDataList *);
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:

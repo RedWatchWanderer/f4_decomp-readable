@@ -21,6 +21,7 @@
 #include "types/hkTypeManager.h"
 #include "types/hkDataArrayImpl.h"
 #include "types/hkDataArray.h"
+#include "types/hkDataArray_Value.h"
 
 // @f4 0x1417ecdb0
 namespace ns_hkXmlTagfileReader_load {
@@ -2578,12 +2579,6 @@ struct hkDataObjectImpl {
     long m_count;
 };
 
-class hkDataArrayImpl;
-struct hkDataArray_Value {
-    hkDataArrayImpl* m_impl;
-    uint32_t m_index;
-    uint32_t unk0c;
-};
 
 struct Entry2 {
     void* obj;

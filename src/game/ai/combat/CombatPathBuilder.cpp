@@ -49,6 +49,11 @@
 #include "types/BSRayCastPathRequest.h"
 #include "types/BSVirtualPathingNode.h"
 #include "types/CombatNavmeshSearchNode.h"
+#include "types/BSPathingAvoidNode.h"
+#include "types/CombatRayCastPath.h"
+#include "shared/CombatPathBuilder.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "types/BSRayCastPath.h"
 
 // @f4 0x1411e2870
 namespace ns_CombatPathBuilder_lambda_3763db3e_ctor {
@@ -2307,17 +2312,7 @@ namespace ns_CombatPathBuilderStandard_ValidateStartAndGoal {
 extern float fCombatPathingStartRayCastPathDistance_uValue_str;
 extern float fCombatPathingGoalRayCastPathDistance_uValue_str;
 
-struct BSPathingLocation
-{
-    uint8_t unk00[0x30];
-};
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct ScrapAllocator
 {
@@ -2334,10 +2329,6 @@ struct EdgeArray
     BSTArrayBase base;
 };
 
-struct CombatRayCastPath
-{
-    uint8_t unk00[0x88];
-};
 
 struct CombatPathBuilder
 {
@@ -3162,11 +3153,6 @@ void CombatPathBuilderOpen::CombatPathBuilderOpen_BuildPathStep()
 // @f4 0x1411e6440
 namespace ns_CombatPathBuilderOpen_ValidateStart {
 
-struct CombatRayCastPath
-{
-    uint64_t spRequest;
-    uint64_t unk08;
-};
 
 struct CombatPathBuilderOpen
 {
@@ -3261,7 +3247,6 @@ struct CombatPathingRequest;
 struct Object4;
 struct Object5;
 
-class CombatPathBuilder;
 class CombatPathingRequest;
 struct CombatNavmeshSearch
 {
@@ -3358,12 +3343,6 @@ void* CombatNavmeshSearch_ctor(CombatNavmeshSearch* apThis, CombatPathBuilder* a
 
 // @f4 0x1411e6a60
 namespace ns_CombatNavmeshSearch_GetOrAddNode {
-// src: PDB 1.10.155
-struct BSNavmesh
-{
-	virtual ~BSNavmesh();
-	virtual unsigned int QNavmeshID();
-};
 
 // src: PDB 1.10.155
 struct __declspec(align(8)) BSFastNavmeshTriHandle
@@ -5596,7 +5575,6 @@ struct BSFastNavmeshTriLocation;
 struct Object2;
 struct Object3;
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation
 {
     BSNavmesh* pNavMesh;
@@ -5908,16 +5886,8 @@ char* AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_ctor(char* obje
 
 // @f4 0x1411ea2b0
 namespace ns_AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_ctor {
-class BSNavmesh;
 
 
-class CombatNavmeshSearchNode {
-    BSFastNavmeshTriLocation location;
-    float cost;
-    unsigned short index;
-    unsigned char edge;
-    unsigned char flags;
-};
 
 
 struct BSIntrusiveRefCounted {
@@ -5925,9 +5895,6 @@ struct BSIntrusiveRefCounted {
     unsigned int refCount;
 };
 
-struct BSTObjectArenaHeapAlloc {
-    void* Allocate(unsigned int size) const;
-};
 
 template <class T, class Allocator, unsigned int PageCapacity>
 class __declspec(align(16)) BSTObjectArena : public Allocator {
@@ -6393,12 +6360,6 @@ namespace ns_BSRayCastPath_ctor {
 extern "C" void* BSTArrayHeapAllocator_ctor(void* aField);
 extern "C" void* BSTArrayBase_ctor(void* aField);
 
-struct BSRayCastPath
-{
-    char pad000[0x08];
-    char m_a08[0x10];
-    char m_a18[0x08];
-};
 
 BSRayCastPath* BSRayCastPath_ctor(BSRayCastPath* self)
 {
@@ -7067,10 +7028,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct CombatRayCastPath
-{
-	char data[0x8];
-};
 
 struct CombatPathBuilderOpen
 {
@@ -7110,7 +7067,6 @@ struct CombatRayCastPath
     uint32_t PathNodeArray_iSize;
 };
 
-class BSPathingCell;
 struct BSPathingLocation
 {
     uint8_t contextState[0x20];
@@ -8153,10 +8109,6 @@ Entry18* BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_GetAt(Entry18** 
 
 // @f4 0x1411ebaf0
 namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_GetAt {
-// src: reasoned layout from this function: a 36-byte array element
-struct BSPathingAvoidNode {
-    uint8_t unk00[0x24];
-};
 
 // src: reasoned layout from this function: an array (its data first)
 struct IndexedEntry36Array {
@@ -8224,10 +8176,6 @@ unsigned __int64 BSTArray_GetIndex_BSNavmesh(Object* apThis, Arg1* apArg1)
 
 // @f4 0x1411ebb30
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_GetLast {
-// src: reasoned layout from this function: a 24-byte array element
-struct BSFastNavmeshEdgeHandle {
-    uint8_t unk00[0x18];
-};
 
 // src: reasoned layout from this function: an array (data at +8, count at +0x18)
 struct LastEntry24Array {
@@ -8266,18 +8214,6 @@ LastEntry32* BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_GetLast(Las
 
 // @f4 0x1411ebb60
 namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_CombatPathBuilder {
-// A 72-byte element.
-struct BSPathingNode {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t Location_pNavMesh;
-    uint64_t Location_pNavMeshes;
-    uint64_t Location_spCell;
-    uint64_t unk28;
-    uint64_t spActionAtNode;
-    uint64_t unk38;
-    uint64_t unk40;
-};
 
 struct ElementArray {
     BSPathingNode* elements;

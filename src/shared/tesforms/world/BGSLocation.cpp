@@ -65,6 +65,7 @@
 #include "BSExtraData.h"
 #include "types/BGSEncounterZone.h"
 #include "types/ExtraDataList.h"
+#include "types/BGSMusicType.h"
 
 // @f4 0x14037d400
 namespace ns_BGSLocation_lambda_3917b636_operator_call {
@@ -243,7 +244,6 @@ public:
 };
 
 class TESFaction;
-class BGSMusicType;
 class QueuedPromoteLocationReferencesTask;
 
 class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm {
@@ -1607,10 +1607,6 @@ extern HashEntry* BGSLocation_MetaDataMap_pTable;
 extern uint32_t BGSLocation_MetaDataMap_uiSize;
 extern HashEntry* BGSLocation_MetaDataMap_pTerminator;
 
-struct SpecialRefMetaData {
-    uint32_t uiFlags;
-    uint32_t uiLastSeenTime;
-};
 
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
@@ -1989,7 +1985,6 @@ void BGSLocation_SetRefMetaDataSeenTime(unsigned int auiRefID, unsigned int auiV
 
 // @f4 0x140380ee0
 namespace ns_BGSLocation_GetUnreportedCrimeFactionForRef {
-class TESObjectREFR;
 struct ChainNode {
     uint64_t unk00;
     uint64_t unk08;
@@ -5009,7 +5004,6 @@ struct Entry {
     uint32_t count;
 };
 
-class BGSLocationRefType;
 struct SpecialRefData {
     void* pType;
     uint32_t RefData_iRefID;
@@ -5066,12 +5060,6 @@ namespace ns_BSTArray_ForEach_lambda_05377137 {
 
 class LocalTESFile;
 
-class TESObjectREFR
-{
-public:
-    LocalTESFile* GetFile(int aiIndex);
-    static void AddCompileIndex(uint32_t& auiFormID, LocalTESFile* apFile);
-};
 
 class LocalBGSLocationRefType;
 
@@ -6364,13 +6352,6 @@ struct EntryArray
     uint32_t capacity;
     uint32_t allocatorState;
     uint32_t count;
-};
-struct BSExtraData
-{
-    void* vtable;
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cEtype;
 };
 
 BSExtraData* BaseExtraList_GetExtraData(const ExtraDataList* extraData, uint8_t type);
@@ -9804,11 +9785,6 @@ void BSTScatterTableKernel_ConstructEntry_EnableParentData(BSTScatterTableKernel
 
 // @f4 0x140389990
 namespace ns_BSTScatterTableKernel_ConstructEntry_SpecialRefMetaData {
-struct SpecialRefMetaData
-{
-    uint32_t uiFlags;
-    uint32_t uiLastSeenTime;
-};
 
 struct Target
 {
@@ -10356,10 +10332,6 @@ struct LookupKey {
     uint32_t id;
 };
 
-struct SpecialRefMetaData {
-    uint32_t uiFlags;
-    uint32_t uiLastSeenTime;
-};
 
 struct LookupTable {
     uint32_t unk00;
@@ -10748,7 +10720,6 @@ Node* BSTScatterTableKernel_GetOccupied_SpecialRefMetaData(Node* cur, Node* end)
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_SpecialRefMetaData
 
 // @f4 0x14038a3c0
-namespace ns_QueuedPromoteReferencesTask_GetPromotedRefsArray {
 struct QueuedPromoteReferencesTask {
     uint64_t unk00;
     uint64_t iKey;
@@ -10768,7 +10739,6 @@ struct QueuedPromoteReferencesTask {
 void* QueuedPromoteReferencesTask::GetPromotedRefsArray() {
     return &unk58;
 }
-}   // namespace ns_QueuedPromoteReferencesTask_GetPromotedRefsArray
 
 // @f4 0x14038a3d0
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSTArray_BSTTuple_BGSLocation(void* rcx, uint64_t rdx, uint32_t r8) {

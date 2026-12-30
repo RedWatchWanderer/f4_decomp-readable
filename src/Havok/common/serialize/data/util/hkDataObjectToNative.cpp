@@ -1443,11 +1443,6 @@ struct Object;
 extern unsigned char hkContainerTempAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
 
 struct hkDataObjectImpl
 {

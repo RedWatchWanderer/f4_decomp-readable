@@ -2,10 +2,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "types/NiNode.h"
 
 // @f4 0x1409e5950
 namespace ns_BackgroundScreenModel_ctor {
-class NiNode;
 struct BackgroundScreenModel
 {
     char pad00[8];

@@ -40,6 +40,8 @@
 #include "types/NiRTTI.h"
 #include "types/BSTempEffectParticle.h"
 #include "types/BGSParticleObjectCloneTask.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x140734370
 namespace ns_BSTempEffectParticle_lambda_3917b636_operator_call {
@@ -156,7 +158,6 @@ public:
   static void GetRotationZToVectorTranspose(const NiPoint3A &apVector,
                                             NiMatrix3 &arResult);
 };
-class TESObjectCELL;
 class BSTempEffectParticle {
 public:
   static BSTempEffectParticle *Spawn(TESObjectCELL *apCell, float afLifetime,
@@ -555,7 +556,6 @@ struct NiAVObject {
     uint8_t unkA0[8];
 };
 
-class BGSImpactData;
 struct BSTempEffectParticle {
     uint8_t unk00[0x30];
     NiAVObject* inner;
@@ -876,30 +876,8 @@ public:
 };
 
 
-class BGSParticleObjectCloneTask;
 class NiNode;
 
-class BSTempEffect : public NiRefObject
-{
-public:
-    virtual void V02(); virtual void V03(); virtual void V04(); virtual void V05();
-    virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
-    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13();
-    virtual void V14(); virtual void V15(); virtual void V16(); virtual void V17();
-    virtual void V18(); virtual void V19(); virtual void V20(); virtual void V21();
-    virtual void V22(); virtual void V23(); virtual void V24(); virtual void V25();
-    virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29();
-    virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33();
-    virtual void V34(); virtual void V35(); virtual void V36(); virtual void V37();
-    virtual void V38(); virtual void V39(); virtual void V40(); virtual void V41();
-    virtual void V42();
-    virtual bool Update(float afTimeDelta);
-
-    uint64_t f10;
-    uint64_t f18;
-    uint64_t f20;
-    uint64_t f28;
-};
 
 class BSTempEffectParticle : public BSTempEffect
 {
@@ -1128,15 +1106,12 @@ bool BSTempEffectParticle::CheckAttachParticleObject()
 
 // @f4 0x140735160
 namespace ns_BSTempEffectParticle_ctor {
-class TESObjectCELL;
 struct BSTempEffectParticle;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 struct NiMatrix3;
-struct NiPoint3;
-struct NiAVObject;
 
 struct NiMatrix3
 {
@@ -1145,24 +1120,7 @@ struct NiMatrix3
     float m20[4];
 };
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-    NiPoint3& operator=(const NiPoint3& o)
-    {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-};
 
-class BGSParticleObjectCloneTask;
-class NiNode;
-class BGSImpactData;
-class BGSDecalEmitter;
 struct BSTempEffectParticle
 {
     void* m0;
@@ -1216,11 +1174,6 @@ struct Object5
     int m8;
 };
 
-struct NiAVObject
-{
-    uint8_t pad0[0x8];
-    int m_uiRefCount;
-};
 
 extern unsigned char BSTempEffectParticle_vftable[];
 Object3* TESObjectCELL_Get3D(void*);
@@ -1421,9 +1374,6 @@ extern "C" unsigned char NiExtraData_ms_RTTI[];
 extern "C" unsigned char str_A0x6f4c581a[];
 
 
-struct NiAVObject : public NiRefObject
-{
-};
 
 struct IntrusivePtr
 {
@@ -1551,8 +1501,6 @@ public:
 extern const NiRTTI NiParticleSystem_ms_RTTI; // NiParticleSystem
 extern const NiRTTI NiPSysGravityModifier_ms_RTTI; // NiPSysGravityModifier
 class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 
 
 class NiObject : public NiRefObject
@@ -2562,20 +2510,11 @@ void BSTBTreePolicy_DeleteNode_NiAVObject(void* apArg1, void* apArg2, uint8_t ap
 }   // namespace ns_BSTBTreePolicy_DeleteNode_NiAVObject
 
 // @f4 0x140736c80
-namespace ns_BGSParticleObjectCloneTask_Finish {
-// src: RTTI .?AVBGSParticleObjectCloneTask@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSParticleObjectCloneTask {
-public:
-    virtual void Run();  // vtable slot 2
-    virtual void Finish();  // vtable slot 3
-};
 
 // Does nothing in this class.
 void BGSParticleObjectCloneTask::Finish()
 {
 }
-}   // namespace ns_BGSParticleObjectCloneTask_Finish
 
 // @f4 0x140736c90
 // src: reasoned name - the owner of the float this accessor returns.

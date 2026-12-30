@@ -306,10 +306,6 @@ extern "C" void NiMorphData_dtor(NiMorphData* self)
 
 // @f4 0x141c3fba0
 namespace ns_NiMorphData_MorphTarget_ctor {
-struct BSFixedString
-{
-	char data[0x8];
-};
 
 struct MorphTarget
 {

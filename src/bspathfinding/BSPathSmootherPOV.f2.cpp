@@ -23,6 +23,7 @@
 #include "types/ISmoothingRayValidator.h"
 #include "types/IPathingNodeGenerator.h"
 #include "types/IPathSmootherTracker.h"
+#include "types/BSFastNavmeshEdgeLocation.h"
 
 // @f4 0x1424cca70
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -65,9 +66,6 @@ struct BSFastNavmeshTriHandle {
   }
 };
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-  NiPoint3 Location;
-};
-struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
   NiPoint3 Location;
 };
 struct BSPathSmootherPOV;

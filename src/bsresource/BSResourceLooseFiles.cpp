@@ -1009,10 +1009,6 @@ uint32_t AsyncChild::BSResource_LooseFileAsyncChild_DoStartWrite(const void* buf
 
 // @f4 0x141b84ce0
 namespace ns_BSResource_LooseFileAsyncChild_DoTruncate {
-struct BSSystemFile
-{
-    uint32_t uiFlags;
-};
 
 struct LooseFileAsyncStream
 {
@@ -2383,11 +2379,6 @@ void LooseFileStream::DoClone(BSTSmartPointer<Stream>& arspStream) const
 
 // @f4 0x141b85f00
 namespace ns_BSResource_LooseFileAsyncStream_DoClose {
-struct BSSystemFile
-{
-    uint32_t uiFlags;
-    uint64_t hFile;
-};
 
 struct LooseFileAsyncStream
 {
@@ -2561,10 +2552,6 @@ struct LooseFileStreamBase {
     uint8_t unk00[0x18];
 };
 
-struct BSSystemFile {
-    uint32_t uiFlags;
-    uint8_t unk04[0x0c];
-};
 
 struct Info {
     uint8_t unk00[0x08];
@@ -3305,10 +3292,6 @@ uint32_t LooseFileAsyncStream::DoStartWrite(void* apBuffer, void* auiBytes, void
 
 // @f4 0x141b868d0
 namespace ns_BSResource_LooseFileAsyncStream_DoTruncate {
-// The animation sub-object the object holds at 0x30.  src: reasoned name
-struct BSSystemFile {
-    uint32_t uiFlags;  // +0x00
-};
 
 // The object being re-evaluated.  src: reasoned name
 struct LooseFileAsyncStream {
@@ -3890,10 +3873,6 @@ BufferResult BSResource_StreamBuffer_BSResource_LooseFileSBTraits_LockAtWrite(Bu
 
 // @f4 0x141b87220
 namespace ns_BSResource_LooseFileSBTraits_MovePosition {
-struct BSSystemFile
-{
-    uint32_t uiFlags;
-};
 
 uint32_t BSSystemFile_DoSeek(BSSystemFile* object, void* source, uint32_t flag, void* context);
 
@@ -3981,10 +3960,6 @@ bool LooseFileStream::QUsingFileStreamer()
 
 // @f4 0x141b87530
 namespace ns_BSResource_LooseFileSBTraits_Read {
-struct BSSystemFile
-{
-    uint32_t uiFlags;
-};
 
 uint32_t BSSystemFile_DoRead();
 

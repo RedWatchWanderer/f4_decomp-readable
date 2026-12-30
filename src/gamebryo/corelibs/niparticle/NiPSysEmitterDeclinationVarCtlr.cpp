@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "shared/DispatchObject.h"
+#include "NiObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c70640
 namespace ns_NiPSysEmitterDeclinationVarCtlr_CreateClone {
@@ -19,8 +22,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysEmitterDeclinationVarCtlr_vftable;  // NiPSysEmitterDeclinationVarCtlr vtable
 
-struct NiObject;
-struct NiCloningProcess;
 
 struct ContextSave_NiPSysEmitterDeclinationVarCtlr_CreateClone
 {
@@ -278,7 +279,6 @@ void* NiPSysEmitterDeclinationVarCtlr_scalar_deleting_dtor(void* apArg1, int apA
 
 // @f4 0x141c709c0
 namespace ns_NiPSysEmitterDeclinationVarCtlr_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysEmitterDeclinationVarCtlr_ms_RTTI;
 
 class NiPSysEmitterDeclinationVarCtlr {

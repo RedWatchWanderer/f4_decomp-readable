@@ -15,6 +15,10 @@
 #include "types/BGSLocationRefType.h"
 #include "types/BGSMusicType.h"
 #include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/BGSTransform.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BSPerformanceTimer.h"
 extern const float real_3e5ce076;
 extern const float real_3eac8b44;
 extern const float real_3f6e147b;
@@ -55,16 +59,12 @@ struct BGSDecalManager;
 class BGSInventoryList;
 class BGSLocation;
 struct Items;
-class BGSSoundTagComponent;
-struct BGSTransform;
 struct BGSWaterCollisionManager__AutoWater;
 struct BSConnectPoint__Parent;
-class BSFixedStringCS;
 struct BSJobs__JobList;
 struct HandleListHead;
 struct BSModelDB__HandleListHead__HandleList;
 struct BSNavmeshMath__OrientedBoundingBox;
-struct BSPerformanceTimer;
 struct BSPointerHandle_Actor_BSUntypedPointerHandle_21_5___;
 struct BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5___;
 struct BSResource__Entry_BSTSmartPointer_BSPrecomputedVisibility__CellVisibilityData_BSTSmartPointerIntrusiveRefCount__BSResource__EntryDBTraits_BSPrecomputedVisibility__BSVisDB__DBTraits_BSResource__EntryDB_BSPrecomputedVisibility__BSVisDB__DBTraits_____CArgs_;
@@ -370,10 +370,6 @@ static_assert(sizeof(BGSDecalManager) == 8960, "size of BGSDecalManager");
 static_assert(sizeof(BGSKeyword) == 40, "size of BGSKeyword");
 static_assert(offsetof(BGSKeyword, iFormID) == 20, "iFormID offset");
 static_assert(offsetof(BGSKeyword, cFormType) == 26, "cFormType offset");
-class BSFixedStringCS {
-public:
-    BSStringPool__Entry *pData;
-};
 struct BSTArray_SpecialRefData_BSTArrayHeapAllocator_ {
     BSTArrayHeapAllocator base_BSTArrayHeapAllocator;
     BSTArrayBase base_BSTArrayBase;
@@ -465,10 +461,6 @@ struct BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_ {
     NavMesh *pPtr;
 };
 static_assert(sizeof(BGSNavmeshableObject) == 8, "size of BGSNavmeshableObject");
-class BGSSoundTagComponent {
-public:
-    uint8_t pad_0[8];
-};
 struct HandleListHead {
     BSModelDB__HandleListHead__HandleList *pHead;
 };
@@ -493,9 +485,6 @@ static_assert(sizeof(BSNavmeshMath__OrientedBoundingBox) == 96, "size of BSNavme
 static_assert(offsetof(BSNavmeshMath__OrientedBoundingBox, Transform) == 0, "Transform offset");
 static_assert(offsetof(BSNavmeshMath__OrientedBoundingBox, MinLocalPos) == 64, "MinLocalPos offset");
 static_assert(offsetof(BSNavmeshMath__OrientedBoundingBox, MaxLocalPos) == 76, "MaxLocalPos offset");
-struct BSPerformanceTimer {
-    uint8_t pad_0[1];
-};
 struct BSResource__RHandleType_BSResource__Entry_BSTSmartPointer_BSPrecomputedVisibility__CellVisibilityData_BSTSmartPointerIntrusiveRefCount__BSResource__EntryDBTraits_BSPrecomputedVisibility__BSVisDB__DBTraits_BSResource__EntryDB_BSPrecomputedVisibility__BSVisDB__DBTraits_____CArgs__BSResource__EntryDB_BSPrecomputedVisibility__BSVisDB__DBTraits___ {
     BSResource__Entry_BSTSmartPointer_BSPrecomputedVisibility__CellVisibilityData_BSTSmartPointerIntrusiveRefCount__BSResource__EntryDBTraits_BSPrecomputedVisibility__BSVisDB__DBTraits_BSResource__EntryDB_BSPrecomputedVisibility__BSVisDB__DBTraits_____CArgs_ *pEntry;
 };

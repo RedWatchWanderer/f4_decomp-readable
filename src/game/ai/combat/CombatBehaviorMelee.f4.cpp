@@ -54,6 +54,9 @@
 #include "shared/TESObjectWEAP.h"
 #include "types/CombatBlackboard.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatObjectSharedSaveLoadManager.h"
+#include "types/CombatBehaviorTree.h"
 
 // @f4 0x1411649e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1665,7 +1668,6 @@ inline CombatController *CurrentController() {
   return CombatBehaviorController_pCurrentThread->pController->pCombatController;
 }
 
-class CombatAttackData;
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
   template <class U> unsigned int Add(U aValue);
@@ -2803,7 +2805,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 };
 
 class CombatDelegateBase;
-class CombatBehaviorTree;
 class CombatEventSource
 {
     BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> delegates; // name inferred
@@ -4439,14 +4440,11 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMelee>::Enter(Comb
 
 // @f4 0x14116c480
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMelee_LoadGame {
-class CombatBehaviorTreeNode;
 
 
 
 
 
-class CombatObjectSaveLoadManager;
-class CombatObjectSharedSaveLoadManager;
 
 class CombatRefBase {
 public:
@@ -4493,14 +4491,6 @@ public:
     void LoadGame(BGSLoadFormBuffer* apBuffer);
 };
 
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-
-    void CheckBuffer(uint32_t auiNewSize);
-};
 
 class CombatBehaviorThread {
 public:

@@ -1141,8 +1141,6 @@ CopyState* CopyStateAndRetain(CopyState* destination, const CopyState* source)
 namespace ns_EquippedWeapon_ctor_BGSProcedureHeadtrack {
 extern "C" void BGSObjectInstance_ctor(void*);
 
-class BGSEquipSlot;
-class EquippedItemData;
 struct EquippedWeapon {
     char pad0[0x10];
     BGSEquipSlot* pEquipSlot;
@@ -1995,9 +1993,6 @@ namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_Add {
 
 
 
-class TESForm;
-class TBO_InstanceData;
-class EquippedItemData;
 struct EquippedItem {
     TESForm* Item_pObject;
     TBO_InstanceData* Item_spInstanceData;
@@ -2045,8 +2040,6 @@ namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add {
 
 
 
-class TESForm;
-class TBO_InstanceData;
 class EquippedItemData;
 struct EquippedWeapon {
     TESForm* Item_pObject;

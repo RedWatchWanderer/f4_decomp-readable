@@ -18,6 +18,7 @@
 #include "types/IMovementParameters.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
+#include "types/PathingRequest.h"
 
 // @f4 0x140793ca0
 namespace ns_PathingRequestFlyHover_ctor {
@@ -58,7 +59,6 @@ public:
     RequestArray<BSPathingStart> OptionalStartArray;
     bool bShouldMotionCorrectStartIdle, bRequiresPathStartIdle, bDisablePathEndIdle;
 };
-class PathingRequest : public BSPathingRequest {};
 class TESIdleForm;
 class PathingRequestFly : public PathingRequest {
 public:

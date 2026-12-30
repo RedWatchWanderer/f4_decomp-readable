@@ -35,6 +35,8 @@
 #include "types/BGSOutfit.h"
 #include "types/BGSProcedureTravelExecState.h"
 #include "types/BSPathingAvoidNode.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/BGSScene.h"
 
 // @f4 0x1406d5e50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -44,7 +46,6 @@ namespace ns_BGSProcedureFleeExecState_GetClosestAvoidedRef {
 // src: PC_PDB_2019 0x1406d5e50 (function name, parameter and the locals)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and layout names of the stand-in types; untouched ranges are gaps named by their offset)
 
-class BGSSoundTagComponent;
 class BGSInventoryList;
 class BSPathingRequest;
 class ExtraDataList;
@@ -402,7 +403,6 @@ struct OBJ_REFR
     TESBoundObject* pObjectReference; // 0x20
 };
 
-class BGSScene;
 class BSFaceGenNiNode;
 class BipedAnim;
 class DialogueResponse;

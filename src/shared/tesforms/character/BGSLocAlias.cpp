@@ -18,6 +18,8 @@
 #include "shared/TESCondition.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSBaseAlias.h"
+#include "types/BGSLocation.h"
+#include "types/TESConditionItem.h"
 
 // @f4 0x14056a660
 namespace ns_BGSLocAlias_lambda_95457f20_operator_call {
@@ -76,10 +78,6 @@ void* MemoryManager_Allocate(uint64_t* manager, uint64_t size, uint32_t alignmen
 struct AliasData;
 AliasData* TESCondition_ctor(void* memory);
 
-// The pooled string holding the alias name.
-struct BSFixedString {
-    const char* pData;
-};
 
 BSFixedString* BSFixedString_ctor_char(BSFixedString* name, const char* text);
 
@@ -133,7 +131,6 @@ extern unsigned char MemoryManager_Instance_cbuffer[];       // MemoryManager in
 
 // Forward declarations
 struct TESQuest;
-struct BGSLocation;
 
 
 // Callee declarations
@@ -306,11 +303,6 @@ struct BSTScatterTable
 
 typedef BSTScatterTable<uint64_t, uint64_t, WorldCellSecondaryMapTag> AliasRefTable;
 
-class TESConditionItem;
-struct TESCondition
-{
-    TESConditionItem* pHead;
-};
 
 class BGSLocAlias
 {

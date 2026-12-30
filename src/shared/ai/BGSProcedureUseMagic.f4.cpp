@@ -14,6 +14,7 @@
 #include "shared/HandleManager.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/BGSAction.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14070bc90
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -1160,10 +1161,6 @@ template void BSTScatterTableBase<RefTraits>::ForEachImpl(const VisitReferenceHa
 // @f4 0x14070e4c0
 namespace ns_TESObjectREFR_ForEachInventoryItem_GetObjectbyPackObjTypeFunctor {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

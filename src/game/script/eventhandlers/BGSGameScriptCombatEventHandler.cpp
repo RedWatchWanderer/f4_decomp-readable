@@ -50,6 +50,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/TESHitEvent.h"
 
 // @f4 0x1412ea370
 namespace ns_BGSGameScriptCombatEventHandler_lambda_3917b636_operator_call {
@@ -144,7 +145,6 @@ extern "C"
     extern char BSTScatterTableKernel_deadbeef_RadiationDamageRegistrationList[];
 }
 
-class TESHitEvent;
 struct TESMagicEffectApplyEvent;
 struct BGSRadiationDamageEvent;
 
@@ -675,15 +675,6 @@ bool CombatEventHandler::ValidHitSourceFilter(const TESForm* source)
 namespace ns_GameScript_CombatEventHandler_ValidHitProjectileFilter {
 // A form: form type at +0x1A.
 class TESFileArray;
-struct TESForm
-{
-	void* m_vtable;              // 00
-	TESFileArray* SourceFiles;                  // 08
-	unsigned int iFormFlags;        // 10
-	unsigned int iFormID;           // 14
-	unsigned short sInGameFormFlags;         // 18
-	unsigned char cFormType;    // 1A
-};
 
 // The owner, unused here.
 struct CombatEventHandler
@@ -1058,15 +1049,6 @@ bool CombatEventHandler::GameScript_CombatEventHandler_ValidMagicEffectApplyCast
 namespace ns_GameScript_CombatEventHandler_ValidMagicEffectApplyEffectFilter {
 // A form: form type at +0x1A.
 class TESFileArray;
-struct TESForm
-{
-	void* m_vtable;              // 00
-	TESFileArray* SourceFiles;                  // 08
-	unsigned int iFormFlags;        // 10
-	unsigned int iFormID;           // 14
-	unsigned short sInGameFormFlags;         // 18
-	unsigned char cFormType;    // 1A
-};
 
 // The owner, unused here.
 struct CombatEventHandler
@@ -1227,7 +1209,6 @@ void CombatEventHandler::GameScript_CombatEventHandler_UnregisterForRadiationDam
 
 // @f4 0x1412eb710
 namespace ns_GameScript_CombatEventHandler_ValidRadiationDamageTarget {
-class TESHitEvent;
 struct TESMagicEffectApplyEvent;
 struct BGSRadiationDamageEvent;
 enum class BSEventNotifyControl : int;
@@ -1731,7 +1712,6 @@ HitFilter* GameScript_HitFilter_ctor(HitFilter* result)
 // @f4 0x1412ec830
 namespace ns_GameScript_HitFilter_PassesFilter {
 class BGSProjectile;
-class TESObjectREFR;
 struct HitFilter
 {
     void* source;
@@ -1745,11 +1725,6 @@ struct HitFilter
     bool PassesFilter(void* context, void* firstTarget, void* secondTarget, bool firstFlag, bool secondFlag, bool thirdFlag, bool fourthFlag, void* extra);
 };
 
-struct TESForm
-{
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-};
 
 struct FilterLambda
 {
@@ -2753,11 +2728,6 @@ bool SavedBinding::GameScript_MagicEffectApplyFilter_Load(BindingFormat* format,
 
 // @f4 0x1412eda80
 namespace ns_GameScript_MagicEffectApplyFilterSet_AddFilter {
-struct TESForm
-{
-    uint8_t unk00[0x14];
-    uint32_t iFormID;
-};
 
 struct Info
 {
@@ -9796,7 +9766,6 @@ extern "C" {
     void BSFixedString_dtor(void* str);
 }
 
-struct BSFixedString { void* data; };
 struct ErrorLoggerLocal { uint8_t pad[0x190]; void* reporter; };
 struct MessageLocal { void* vtable; void* captures; };
 struct __declspec(align(16)) CombineLocal {
@@ -11304,7 +11273,6 @@ extern "C" {
     void BSFixedString_dtor(void* str);
 }
 
-struct BSFixedString { void* data; };
 struct ErrorLoggerLocal { uint8_t pad[0x190]; void* reporter; };
 struct MessageLocal { void* vtable; void* captures; };
 struct __declspec(align(16)) CombineLocal {
@@ -16411,10 +16379,6 @@ void ObjectStub::BSTThreadScrapFunction_dtor_RadiationDamageRegistrationList()
 
 // @f4 0x1412ff6f0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -16436,10 +16400,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_dtor()
 
 // @f4 0x1412ff710
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -16461,10 +16421,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_dtor()
 
 // @f4 0x1412ff730
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -16486,10 +16442,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_dtor()
 
 // @f4 0x1412ff750
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_58947988_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];
@@ -16511,10 +16463,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_58947988_dtor()
 
 // @f4 0x1412ff770
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5f801f6d_dtor {
-// An object with a member at +0x10.  src: reasoned name
-struct BSFixedString {
-    char unknown000[1];
-};
 
 struct Holder {
     char unknown000[0x10];

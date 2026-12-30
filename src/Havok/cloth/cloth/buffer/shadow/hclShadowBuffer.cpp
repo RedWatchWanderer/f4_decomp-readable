@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 #include "fields/hclShadowBuffer.h"
+#include "types/hclVectorBuffer.h"
 
 // @f4 0x141fadfa0
 namespace ns_hclShadowBuffer_ctor {
@@ -35,14 +36,6 @@ public:
     char pad5c[4];
 };
 
-struct hclVectorBuffer {
-    void* m_bufferStart;
-    uint32_t m_numElements;
-    uint8_t m_stride;
-    uint8_t pad0d[3];
-    uint32_t m_flags;
-    uint32_t pad14;
-};
 
 struct hclTriangleBuffer {
     uint16_t* m_bufferStart;

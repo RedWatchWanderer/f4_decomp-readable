@@ -13,6 +13,7 @@
 #include "Actor.h"
 #include "TESForm.h"
 #include "types/BaseExtraList.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140baa5b0
 namespace ns_RobotModMenu_dtor {
@@ -449,7 +450,6 @@ struct FormValuePair : public BSTArrayIteratorBase
     unsigned int uiValue;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

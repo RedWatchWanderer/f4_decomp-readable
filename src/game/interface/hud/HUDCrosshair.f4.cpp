@@ -13,6 +13,7 @@
 #include "types/HUDComponentBase.h"
 #include "types/HUDModeInitParams.h"
 #include "types/BSGFxShaderFXTarget.h"
+#include "types/ApplyColorUpdateEvent.h"
 
 // @f4 0x140a23d00
 namespace ns_HUDCrosshair_UpdateCrosshairColor {
@@ -364,7 +365,6 @@ public:
     uint8_t pad40[0x10];
 };
 
-struct ApplyColorUpdateEvent;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
@@ -625,7 +625,6 @@ public:
     BSSpinLock DataLock;
     virtual ~BSTValueEventSink(){BSTGlobalEvent::EventSource<T>* source=GlobalSource<T>();if(source)source->source.UnregisterSink(this);}
 };
-struct ApplyColorUpdateEvent;
 class BSGFxShaderFXTarget:public BSGFxDisplayObject,public BSTEventSink<ApplyColorUpdateEvent> {unsigned char storage[88];public:virtual ~BSGFxShaderFXTarget();};
 class HUDComponentBase:public BSGFxShaderFXTarget {unsigned char storage[72];public:virtual ~HUDComponentBase();};
 class NiPoint2 {public:float x,y;};

@@ -331,15 +331,7 @@ void HUDFloatingQuestMarkers::SetColor()
 namespace ns_HUDFloatingQuestMarkers_QuestMarker_ctor {
 struct QuestMarker;
 
-struct HUDMarkerData
-{
-	char data[0x38];
-};
 
-struct BSFixedStringCS
-{
-	char data[0x8];
-};
 
 struct QuestMarker
 {

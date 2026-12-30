@@ -19,6 +19,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiPSysVolumeEmitter.h"
 #include "types/NiRTTI.h"
+#include "types/NiNode.h"
 
 // @f4 0x141cc1620
 namespace ns_PArrayPoint_CreateClone {
@@ -337,10 +338,6 @@ void BSPSysArrayEmitter_SetEmitterObj(BSPSysArrayEmitter* record, NiAVObject* ob
 
 // @f4 0x141cc1c20
 namespace ns_BSPSysArrayEmitter_SetupArray {
-struct NiAVObject
-{
-    uint64_t unk00;
-};
 
 struct Ref
 {
@@ -479,7 +476,6 @@ template <class T>
 class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T> > {
 };
 
-class NiNode;
 
 class NiObject : public NiRefObject {
 public:

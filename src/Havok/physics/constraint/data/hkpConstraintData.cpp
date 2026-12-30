@@ -820,7 +820,6 @@ void hkpAngConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
 }   // namespace ns_hkpAngConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c8770
-namespace ns_hkpAngFrictionConstraintAtom_addToConstraintInfo {
 struct hkpAngFrictionConstraintAtom {
     unsigned short m_type;
     unsigned char m_isEnabled;
@@ -843,7 +842,6 @@ void hkpAngFrictionConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOu
     infoOut.m_numSolverResults += 2 * n;
     infoOut.m_numSolverElemTemps += 2 * n;
 }
-}   // namespace ns_hkpAngFrictionConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c8790
 void hkpAngLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
@@ -1319,9 +1317,7 @@ struct hkpConstraintAtom * hkpRackAndPinionConstraintAtom::next() const
 }   // namespace ns_hkpLinSoftConstraintAtom_next
 
 // @f4 0x1419c89a0
-namespace ns_hkpPulleyConstraintAtom_next {
 // src: PC_PDB_2019 0x1419c89a0
-struct hkpConstraintAtom;
 class hkpPulleyConstraintAtom {
 public:
     struct hkpConstraintAtom * next() const;
@@ -1331,7 +1327,6 @@ struct hkpConstraintAtom * hkpPulleyConstraintAtom::next() const
 {
     return reinterpret_cast<struct hkpConstraintAtom *>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x40);
 }
-}   // namespace ns_hkpPulleyConstraintAtom_next
 
 // @f4 0x1419c89b0
 // Returns a pointer to the member located at offset 0x10 of the object.

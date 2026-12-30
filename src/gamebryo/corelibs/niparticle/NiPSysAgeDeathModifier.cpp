@@ -11,7 +11,6 @@
 
 // @f4 0x141c69ee0
 namespace ns_NiPSysAgeDeathModifier_CreateClone {
-class NiCloningProcess;
 // NiPSysAgeDeathModifier::CreateClone (vtable slot 26): makes a new modifier on
 // the game heap (memory context 0x3E), copies the base modifier members, then
 // copies the spawn-on-death flag.
@@ -152,7 +151,6 @@ void NiPSysAgeDeathModifier_LoadBinary(NiPSysAgeDeathModifier* self, NiStream& s
 namespace ns_NiPSysAgeDeathModifier_LinkObject {
 struct ObjectStream;
 struct ParticleSystem;
-struct NiPSysSpawnModifier;
 
 struct ParticleModifier
 {

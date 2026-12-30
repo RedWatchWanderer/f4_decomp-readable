@@ -48,6 +48,8 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BSPathingGoal.h"
 #include "types/BSPathingRestrictions.h"
+#include "types/BSVirtualPathingNode.h"
+#include "types/BSPathingStart.h"
 
 // @f4 0x1409b97a0
 namespace ns_CombatTunnelPathController_dtor {
@@ -663,7 +665,6 @@ public:
     virtual ~IPostAnimationChannelUpdateFunctor();
 };
 
-class BSTransformDeltaEvent;
 class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
 class bhkCharacterStateChangeEvent;
@@ -1380,7 +1381,6 @@ public:
     NiPoint3 Unknown38;  // meaning unknown
 };
 
-class BSVirtualPathingNode;
 template<> class BSTSmallArray<BSVirtualPathingNode, 2>
     : public BSTSmallArrayHeapAllocator<112>, public BSTArrayBase {};
 
@@ -1400,11 +1400,6 @@ public:
     T* pPtr;
 };
 
-struct BSPathingStart
-{
-    BSPathingLocation Unknown00;  // meaning unknown
-    float fUnknown30;  // meaning unknown
-};
 
 
 class BSPathingAvoidNodeArray;

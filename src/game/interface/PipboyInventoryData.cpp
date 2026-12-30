@@ -7083,7 +7083,6 @@ struct Node {
     virtual void* GetTarget();
 };
 
-struct ExtraDataList {};
 
 Node* ExtraDataList_GetInstanceData(ExtraDataList* owner);
 void* ExtraDataList_GetEnchantment(ExtraDataList* owner);
@@ -7126,7 +7125,6 @@ struct Node {
     virtual void* GetTarget();
 };
 
-struct ExtraDataList {};
 
 Node* ExtraDataList_GetInstanceData(ExtraDataList* owner);
 void* ExtraDataList_GetEnchantment(ExtraDataList* owner);

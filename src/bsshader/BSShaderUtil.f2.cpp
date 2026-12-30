@@ -11,6 +11,8 @@
 #include "NiExtraData.h"
 #include "types/NiCollisionObject.h"
 #include "types/BSCullingProcess.h"
+#include "types/NiTimeController.h"
+#include "types/NiVisibleArray.h"
 
 // @f4 0x14281cea0
 namespace ns_BSShaderUtil_GenerateWorldSpaceProjectionFromWorldSpaceVector {
@@ -19,9 +21,6 @@ extern const __m128 DirectX_g_XMQNaN;
 extern const __m128 DirectX_g_XMMask3;
 extern __declspec(align(16)) const float DirectX_g_XMIdentityR3[4];
 
-struct NiPoint3 {
-    float x, y, z;
-};
 
 struct AlignedDirection {
     union {
@@ -167,10 +166,8 @@ public:
     virtual void UnresolvedSlot33();
 };
 
-class NiTimeController;
 class NiNode;
 class NiCamera;
-class NiVisibleArray;
 
 // src: Project scene object declarations for the named object base.
 class NiObjectNET : public NiObject

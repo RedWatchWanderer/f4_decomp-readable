@@ -23,6 +23,8 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSScenePhase.h"
 #include "types/BGSKeyword.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/TESTopic.h"
 
 // @f4 0x1402c4550
 namespace ns_BGSSceneActionPlayerDialogue_SendHasSpeechChallenge {
@@ -502,7 +504,6 @@ class BGSScene {
         return (uiFlags >> 6) & 1;
     }
 };
-class BSInputEnableLayer;
 class MenuTopicManager {
   public:
     char pad_0000[0x14];
@@ -1079,7 +1080,6 @@ public:
 };
 
 
-class TESTopic;
 
 // The shared part of the scene actions that run a conversation.  src: PC_PDB_2019 BGSSceneActionConversationBase
 class BGSSceneActionConversationBase : public BGSSceneAction {

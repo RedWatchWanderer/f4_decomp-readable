@@ -34,6 +34,7 @@
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "BSTSingletonSDM.h"
 #include "types/AnimationSpeedInformation.h"
+#include "types/AnimationSpeedInformationDBData.h"
 
 // @f4 0x14164ae90
 namespace ns_AnimationSpeedInformationSingleton_InitSDM {
@@ -435,7 +436,6 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Ani
 
 // @f4 0x14164b520
 namespace ns_AutoRegisterFactory_ctor_AnimationSpeedInformationDBData {
-class AnimationSpeedInformationDBData;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 

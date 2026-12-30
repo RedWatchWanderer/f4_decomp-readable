@@ -23,6 +23,7 @@
 #include "types/NiNode.h"
 #include "types/SkyObject.h"
 #include "types/BSEffectShaderData.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x1406459c0
 namespace ns_Clouds_ctor {
@@ -233,7 +234,6 @@ namespace ns_Clouds_SetBaseTexturesFromWeather {
 class NiTexture : public NiRefObject {};
 class NiNode;
 class NiCollisionObject;
-class BSFadeNode;
 class BSShaderMaterial;
 class BSGeometry;
 

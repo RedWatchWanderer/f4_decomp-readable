@@ -86,6 +86,9 @@
 #include "types/TESFullName.h"
 #include "types/TESLoadGameEvent.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/TESTopic.h"
+#include "types/BGSSoundKeywordMapping.h"
+#include "types/BGSActorCellEvent.h"
 
 // @f4 0x140c8bdf0
 namespace ns_TESAudio_lambda_3917b636_operator_call {
@@ -122,9 +125,6 @@ bool TESAudio_lambda_4b841932_operator_call(void* context, ManagedObject* const&
 
 // @f4 0x140c8c190
 namespace ns_TESAudio_CategorizeVoice {
-class BGSScene;
-class BGSSoundOutput;
-class TESTopic;
 // Builds a named entry for a form and adds it to the global entry list.
 
 class TESFileArray;
@@ -1005,11 +1005,6 @@ extern "C" uint32_t TESAudio_QCurrentReverbClass(void* self);
 extern "C" void* BGSSoundKeywordMapping_GetReverbDescriptor(void* self, uint32_t id);
 extern "C" bool TESAudio_QCurrentSpaceIsExterior();
 
-class BGSSoundDescriptorForm;
-struct BGSSoundKeywordMapping {
-    uint8_t unk00[0x88];
-    BGSSoundDescriptorForm* pExteriorTail;
-};
 
 extern "C" bool TESAudio_GetReverbDescriptor(BGSSoundKeywordMapping* self, void** out, bool* flag)
 {
@@ -15432,7 +15427,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const Event& a_event, BSTEventSource<Event>* a_source) = 0;
 };
 
-struct BGSActorCellEvent;
 struct BGSActorDeathEvent;
 
 class BGSMusicType;

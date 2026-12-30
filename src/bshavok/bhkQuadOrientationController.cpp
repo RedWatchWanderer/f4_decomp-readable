@@ -13,6 +13,7 @@
 #include "shared/Matrix.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "Setting.h"
+#include "types/bhkICharOrientationController.h"
 
 // @f4 0x141e168c0
 namespace ns_bhkQuadOrientationController_SetSizeImpl {
@@ -171,14 +172,6 @@ bool bhkQuadOrientationController_IsContactPointTooHighImpl(Object* object, Othe
 
 // @f4 0x141e16ff0
 namespace ns_bhkQuadOrientationController_ResetSupportImpl {
-class bhkICharOrientationController
-{
-public:
-    virtual ~bhkICharOrientationController();
-
-private:
-    virtual void ResetSupportImpl() = 0;
-};
 
 class bhkQuadOrientationController : public bhkICharOrientationController
 {
@@ -215,14 +208,6 @@ bool bhkQuadOrientationController_IsReleasableImpl(const bhkQuadOrientationContr
 
 // @f4 0x141e17040
 namespace ns_bhkQuadOrientationController_ClearSupportHeight {
-class bhkICharOrientationController
-{
-public:
-    virtual ~bhkICharOrientationController();
-
-private:
-    virtual void ResetSupportImpl() = 0;
-};
 
 class bhkQuadOrientationController : public bhkICharOrientationController
 {

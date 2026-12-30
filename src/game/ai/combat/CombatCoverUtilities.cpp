@@ -77,6 +77,28 @@
 #include "types/BSNavmeshEdgeHandle.h"
 #include "types/NavMeshInfo.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSLocation.h"
+#include "AIProcess.h"
+#include "types/ActorMover.h"
+#include "types/BGSKeyword.h"
+#include "types/TESPackage.h"
+#include "types/CombatController.h"
+#include "types/TESFaction.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/CastPowerItem.h"
+#include "types/TESRace.h"
+#include "types/Perks.h"
+#include "types/BipedAnim.h"
+#include "shared/ActorStance.h"
+#include "shared/BGSEquipIndex.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/CombatRayCastPath.h"
+#include "types/bhkCollisionQueryResultHandle.h"
+#include "types/CombatCoverSearchData.h"
+#include "types/BSNavmeshTriHandle.h"
 
 // @f4 0x141007f70
 namespace ns_CombatCoverUtilities_lambda_3917b636_operator_call {
@@ -300,7 +322,6 @@ CombatNavmeshCoverEdge::CombatNavmeshCoverEdge(const BSFastNavmeshEdgeHandle& ar
 
 // @f4 0x141008370
 namespace ns_CombatNavmeshCoverEdge_ctor_BSNavmesh {
-struct BSNavmesh;  // src: PDB 1.10.155
 
 extern "C" void BSNavmesh_GetEdgeForCoverEdge(BSNavmesh*, unsigned short, unsigned short*, int*);
 
@@ -322,11 +343,6 @@ struct BSFastNavmeshEdgeHandle : BSNavmeshTriHandle {
     }
 };
 
-// src: PDB 1.10.155
-struct BSNavmesh {
-    virtual ~BSNavmesh() {}
-    virtual int QNavmeshID() = 0;
-};
 
 // src: PDB 1.10.155
 struct CombatNavmeshCoverEdge {
@@ -435,7 +451,6 @@ public:
     }
 };
 
-class BSNavmesh;
 struct BSFastNavmeshEdgeHandle {
     void* pTri;
     unsigned short usTriIndex;
@@ -933,16 +948,6 @@ ArrayHolder::ArrayHolder() : unk00(0), unk08(0), unk10(0), unk70(0) {
 namespace ns_CombatCoverSearchData_GetCoverHeight {
 extern "C" uint8_t BSNavmeshCoverEdgeBase_LEDGE_COVER_HEIGHT;
 
-struct CombatCoverSearchData {
-    uint8_t unk00[0x29];
-    uint8_t ucActorVeryLowCoverHeight;
-    uint8_t ucActorLowCoverHeight;
-    uint8_t ucActorLowNarrowCoverHeight;
-    uint8_t ucActorMidCoverHeight;
-    uint8_t ucActorHighCoverHeight;
-    uint8_t ucActorStandCoverHeight;
-    uint8_t ucActorCrouchCoverHeight;
-};
 
 extern "C" uint8_t CombatCoverSearchData_GetCoverHeight(const CombatCoverSearchData* self, int index)
 {
@@ -2115,7 +2120,6 @@ namespace ns_CombatCoverSearch_CheckSearchArea {
 struct Tag {};
 
 struct CombatCoverSearch;
-struct NiPoint3;
 struct CombatPathingSearchArea;
 struct CombatPathingRequest;
 
@@ -2127,12 +2131,6 @@ struct CombatCoverSearch
     char CombatCoverSearch_CheckSearchArea(NiPoint3* apArg2, Tag);
 };
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct CombatPathingSearchArea
 {
@@ -3773,16 +3771,6 @@ public:
     float fLOSOffsetArray[2];
 };
 
-class CombatCoverEdge {
-public:
-    void* hEdge[3];
-    NiPoint3 VertexArray[2];
-    NiPoint3 Normal;
-    NiPoint3 EdgeVector;
-    float fLength;
-    unsigned int uiCoverKey;
-    unsigned short usCoverEdgeIndexArray[2];
-};
 
 class CombatObject {
 public:
@@ -3873,25 +3861,9 @@ bool CheckCoverSafe(const Actor* apActor, const CombatCoverLocation* apCoverLoca
 // @f4 0x141011920
 namespace ns_CombatCoverActorUtilities_StartAttackFromCover {
 class TESFileArray;
-class TESObjectCELL;
 class TESBoundObject;
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
-class TESForm;
-class BGSLocation;
-class AIProcess;
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
-class TESPackage;
-class CombatController;
-class TESFaction;
-class BGSDialogueBranch;
-class CastPowerItem;
-class TESRace;
-class Perks;
-class BipedAnim;
 struct Actor {
     void* unk000;
     TESFileArray* SourceFiles;
@@ -4132,19 +4104,7 @@ bool Actor::CombatCoverActorUtilities_DodgeBehindCover()
 
 // @f4 0x141011a90
 namespace ns_CombatCoverActorUtilities_SetCoverAimAngles {
-// What the animation graph currently reports for the actor's aim (returned by value).
-struct ActorStance {
-    uint8_t ucStance;
-    bool ucStanceModifier;
-    bool bMirrored;
-};
 
-// A handle returned by value from the actor's process.
-struct BGSEquipIndex {
-    BGSEquipIndex();
-
-    uint32_t uiIndex;
-};
 
 // The offsets the aim update reads.
 struct CombatCoverLocation {
@@ -4384,7 +4344,6 @@ public:
     }
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriangleHandle {
     BSNavmesh* navmesh;
     uint16_t triangleIndex;
@@ -4399,7 +4358,6 @@ public:
     TYPE type;
 };
 
-struct BSFastNavmeshTriLocation;
 template <class T, unsigned int Capacity> class BSTSmallArray;
 typedef AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> CoverSearchNode;
 
@@ -5268,7 +5226,6 @@ public:
     uint32_t uiRefCount;        // 08
 };
 
-class BGSLoadGameBuffer;
 
 // src: symbol map (CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>)
 template <class T, class Manager, class SaveBuffer, class LoadBuffer>
@@ -6267,10 +6224,6 @@ unsigned int BSTArray_Add_CombatCoverEdgeLocation_uint(Object* apThis, unsigned 
 
 // @f4 0x1410145e0
 namespace ns_BSTArray_Add_bhkCollisionQueryResultHandle {
-struct bhkCollisionQueryResultHandle
-{
-    uint64_t ullData;
-};
 
 struct Item
 {
@@ -6306,10 +6259,6 @@ namespace ns_BSTArray_Add_CombatConnectedCoverLocation {
 struct Effect;
 struct EffectArray;
 
-struct CombatCoverEdgeLocation
-{
-    Effect* object;
-};
 
 struct EffectEntry
 {
@@ -9299,22 +9248,9 @@ void CombatBlackboard_Set_NiPointer_CombatCoverLocation_CombatCoverLocation(Requ
 
 // @f4 0x141016ac0
 namespace ns_BSPathingStreamWrite_Write_BSNavmeshEdgeHandle {
-struct BSNavmeshEdgeHandle;
-struct BSNavmeshInfo;
 class BSPathingStreamWrite;
 
-struct BSNavmeshEdgeHandle
-{
-	BSNavmeshInfo* pNavMeshInfo;
-	unsigned short usTriangle;
-	char pad0a[0x6];
-	unsigned int iEdgeIndex;
-};
 
-struct BSNavmeshInfo
-{
-	unsigned int NavMeshID;
-};
 
 class BSPathingStreamWrite
 {
@@ -9371,16 +9307,7 @@ public:
     virtual void WriteDword(uint32_t value) throw();
 };
 
-// Something identified by a 32-bit id at its start.
-struct BSNavmeshInfo {
-    uint32_t NavMeshID;
-};
 
-// A reference to something identified, with a 16-bit count.
-struct BSNavmeshTriHandle {
-    BSNavmeshInfo* pNavMeshInfo;
-    uint16_t usTriangle;
-};
 
 // Writes the id of the entry's target (zero when it has none) and then its count.
 bool BSPathingStreamWrite_Write_BSNavmeshTriHandle(BSPathingStreamWrite* writer, const BSNavmeshTriHandle* entry)
@@ -17028,10 +16955,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct CombatRayCastPath
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -17464,16 +17387,6 @@ public:
     };
 };
 
-// A 24-byte record of six 32-bit values; its meaning is not identified yet.  src: reasoned name
-struct CombatCoverEdgeSegment
-{
-    uint32_t eCoverType;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0C;
-    uint32_t unk10;
-    uint32_t unk14;
-};
 
 // A small array of records with room for 16 of them in place.  src: reasoned name
 struct RecordArray

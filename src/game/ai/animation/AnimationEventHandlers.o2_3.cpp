@@ -8,6 +8,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/ScatterEntry.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x140f8ad30
 namespace ns_BSTDerivedCreator_Destroy_ArrowDetachHandler {
@@ -4365,7 +4366,6 @@ void Destroy(BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedS
 
 // @f4 0x140f8bdb0
 namespace ns_TESObjectWEAP_GetEquipSound {
-class BGSSoundDescriptorForm;
 struct TESObjectWEAP
 {
     uint8_t unk00[0x1d0];
@@ -4391,7 +4391,6 @@ extern "C" void* TESObjectWEAP_GetEquipSound(const TESObjectWEAP* self, Instance
 
 // @f4 0x140f8bdd0
 namespace ns_TESObjectWEAP_GetFastEquipSound {
-class BGSSoundDescriptorForm;
 struct TESObjectWEAP
 {
     uint8_t unk00[0x1e0];

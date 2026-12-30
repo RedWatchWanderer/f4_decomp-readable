@@ -408,7 +408,6 @@ public:
 };
 
 
-class hkbEventPayload;
 struct hkbEvent
 {
     int m_id;                   // 0x00

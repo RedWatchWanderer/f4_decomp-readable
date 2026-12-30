@@ -32,6 +32,8 @@
 #include "types/MovementCorrection.h"
 #include "types/MovementTweenerAgentOutputData.h"
 #include "types/MovementTweenerOutputData.h"
+#include "types/IPipelineStageInterface.h"
+#include "types/MovementTweenerAgent.h"
 
 // @f4 0x1424f6470
 namespace ns_MovementTweenerArbiter_ctor {
@@ -1353,15 +1355,10 @@ void DestroyMovementTweenerAgent(MovementTweenerAgent* agent)
 
 // @f4 0x1424f73b0
 namespace ns_MovementTweenerAgent_GetPipelineStageInterface {
-struct IPipelineStageInterface;
 extern "C" {
     extern const void* IMovementTweenerAgent_StageString;
 }
 
-struct MovementTweenerAgent
-{
-    uint8_t unk00[0x18];
-};
 
 extern "C" void* MovementTweenerAgent_GetPipelineStageInterface(MovementTweenerAgent* self, void* ptr)
 {

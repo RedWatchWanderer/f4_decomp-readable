@@ -5,10 +5,10 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "types/BSSaveDataSystemUtility.h"
 
 // @f4 0x14292c110
 namespace ns_BSSaveDataSystemUtility_QInstance {
-struct BSSaveDataSystemUtility { uint8_t unknown0[8]; };
 extern int S1_BSSaveDataSystemUtility_Win32;
 extern BSSaveDataSystemUtility stsaveDataSystemUtility;
 extern void* atexit_BSSaveDataSystemUtility_QInstance_stsaveDataSystemUtility;

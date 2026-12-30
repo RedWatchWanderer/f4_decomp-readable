@@ -853,11 +853,6 @@ void EyeTrackingService::UpdateEyeTracking(float afTime) {
 
 // @f4 0x1409c0fd0
 namespace ns_BSShaderProperty_SetTexCoordOffset {
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 struct BSShaderMaterial
 {

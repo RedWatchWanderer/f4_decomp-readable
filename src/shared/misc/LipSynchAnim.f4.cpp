@@ -5,12 +5,10 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "types/LipSynchAnim.h"
+#include "types/BSIOStreamTraits.h"
 
 // @f4 0x1401d6300
 namespace ns_LipSynchAnim_SaveToFile_BSOStream {
-struct BSIOStreamTraits {
-    uint64_t spStream;
-};
 
 struct BSOStream {
     uint8_t unk00[8];

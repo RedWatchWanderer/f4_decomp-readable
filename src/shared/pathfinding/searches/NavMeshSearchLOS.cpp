@@ -11,6 +11,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "BSTArray_inst.h"
 #include "types/BSNavmesh.h"
+#include "types/PathingRequestLOS.h"
 
 // @f4 0x14078a8d0
 namespace ns_NavMeshSearchLOS_ctor {
@@ -123,7 +124,6 @@ struct BSPathingLOSMap {
     volatile long refCount;
 };
 
-class PathingRequestLOS;
 struct NavMeshSearchLOS {
     void* vtable;
     uint8_t unk08[0x160];

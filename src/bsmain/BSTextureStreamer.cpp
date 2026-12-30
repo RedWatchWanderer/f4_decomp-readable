@@ -4269,10 +4269,6 @@ namespace ns_BSTextureIndex_Index_Reader_ctor {
 struct Arg1;
 struct Object;
 
-struct BSReadWriteLock
-{
-	char data[0x8];
-};
 
 struct Arg1
 {
@@ -4392,10 +4388,6 @@ namespace ns_BSTextureIndex_Index_Writer_ctor {
 struct Arg1;
 struct Object;
 
-struct BSReadWriteLock
-{
-	char data[0x8];
-};
 
 struct Arg1
 {

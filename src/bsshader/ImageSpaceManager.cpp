@@ -28,6 +28,8 @@
 #include "types/BSReloadShaderI.h"
 #include "types/ImageSpaceTexture.h"
 #include "types/BSImagespaceShader.h"
+#include "types/BSImagespaceShaderFullScreenColor.h"
+#include "shared/NiTMallocInterface.h"
 
 // @f4 0x1427d9950
 namespace ns_ImageSpaceManager_ctor {
@@ -680,8 +682,6 @@ void ImageSpaceManager::SetOverrideBaseData(void* value) {
 }   // namespace ns_ImageSpaceManager_SetOverrideBaseData
 
 // @f4 0x1427daa90
-namespace ns_ImageSpaceManager_SetUnderwaterBaseData {
-class ImageSpaceBaseData;
 struct ImageSpaceManager {
     uint64_t unk00;
     uint64_t unk08;
@@ -704,7 +704,6 @@ struct ImageSpaceManager {
 void ImageSpaceManager::SetUnderwaterBaseData(void* value) {
     pUnderwaterBaseData = value;
 }
-}   // namespace ns_ImageSpaceManager_SetUnderwaterBaseData
 
 // @f4 0x1427dabe0
 uint64_t BSReadWriteLock_LockForRead(uint64_t);
@@ -13379,8 +13378,6 @@ protected:
 };
 
 // src: RTTI.
-template <class T>
-class NiTMallocInterface;
 
 template <class T, class Allocator = NiTMallocInterface<T>>
 class NiTArray {
@@ -14169,8 +14166,6 @@ protected:
 };
 
 // src: RTTI.
-template <class T>
-class NiTMallocInterface;
 
 template <class T, class Allocator = NiTMallocInterface<T>>
 class NiTArray {
@@ -19900,9 +19895,6 @@ void* BSImagespaceShaderFXAA_GetImagespaceFXMacros(BSImagespaceShaderFXAA* self,
 
 // @f4 0x142802c40
 namespace ns_BSImagespaceShaderFullScreenColor_GetImagespaceFXMacros {
-struct BSImagespaceShaderFullScreenColor {
-    char m_pad[1];
-};
 void* BSImagespaceShaderFullScreenColor_GetImagespaceFXMacros(BSImagespaceShaderFullScreenColor* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
 }   // namespace ns_BSImagespaceShaderFullScreenColor_GetImagespaceFXMacros
 

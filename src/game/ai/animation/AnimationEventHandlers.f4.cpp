@@ -73,6 +73,7 @@
 #include "types/ExtraDataList.h"
 #include "types/BGSEquipSlot.h"
 #include "types/EquippedItemData.h"
+#include "types/BGSLocation.h"
 
 // @f4 0x140f6b1d0
 namespace ns_WeaponSwingHandler_executeHandler {
@@ -2737,7 +2738,6 @@ namespace ns_FurnitureExitHelper {
 
 class TBO_InstanceData;
 class TESForm;
-class BGSLocation;
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <int INDEX_BITS, int AGE_BITS>
@@ -2912,7 +2912,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
@@ -3385,7 +3384,6 @@ bool GetUpStartImpl(Actor& arActor)
 
 // @f4 0x140f70c00
 namespace ns_HandleSightedStageChangeEvent {
-class HandleManager;
 class TESObjectWEAP;
 class TESObjectCELL;
 

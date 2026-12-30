@@ -83,7 +83,6 @@ class NiAVObject : public NiObjectNET {
 public:
   void Update(NiUpdateData &);
 };
-class NiCamera;
 class NiUpdateData {
 public:
   float time;
