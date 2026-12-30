@@ -842,11 +842,12 @@ struct hkgpMesh
 {
     uint8_t unknown000[0x30];
     Triangle* part;
+    int countParts() const;
 };
 
-int hkgpMesh_countParts(const hkgpMesh* object)
+int hkgpMesh::countParts() const
 {
-    Triangle* part = object->part;
+    Triangle* part = this->part;
     int32_t count = -1;
     while (part)
     {
@@ -1483,12 +1484,13 @@ struct hkgpMesh
 {
     uint8_t pad0[0x80];
     void* m_convexHull; // +0x80
+    void* getConvexHull();
 };
 
 
-void* hkgpMesh_getConvexHull(hkgpMesh* apArg1)
+void* hkgpMesh::getConvexHull()
 {
-    return apArg1->m_convexHull;
+    return m_convexHull;
 }
 }   // namespace ns_hkgpMesh_getConvexHull
 
@@ -1694,11 +1696,12 @@ struct hkgpMesh {
     void* unk20;
     void* m_triangles_m_allocator;
     Triangle* m_triangles_m_used;
+    void copyPartIdToVerticesW();
 };
 
-void hkgpMesh_copyPartIdToVerticesW(hkgpMesh* owner)
+void hkgpMesh::copyPartIdToVerticesW()
 {
-    Triangle* node = owner->m_triangles_m_used;
+    Triangle* node = m_triangles_m_used;
     while (node != 0)
     {
         node->targetA->value = node->flags | 0x3f000000;
@@ -2909,12 +2912,13 @@ struct hkgpMesh
 {
     uint8_t pad0[0x88];
     unsigned char m_hasErrors; // +0x88
+    void reportBadEdgeLength();
 };
 
 
-void hkgpMesh_reportBadEdgeLength(hkgpMesh* apArg1)
+void hkgpMesh::reportBadEdgeLength()
 {
-    apArg1->m_hasErrors = 1;
+    m_hasErrors = 1;
 }
 }   // namespace ns_hkgpMesh_reportBadEdgeLength
 
@@ -2926,12 +2930,13 @@ struct hkgpMesh
 {
     uint8_t pad0[0x88];
     unsigned char m_hasErrors; // +0x88
+    void reportDuplicatedEdge();
 };
 
 
-void hkgpMesh_reportDuplicatedEdge(hkgpMesh* apArg1)
+void hkgpMesh::reportDuplicatedEdge()
 {
-    apArg1->m_hasErrors = 1;
+    m_hasErrors = 1;
 }
 }   // namespace ns_hkgpMesh_reportDuplicatedEdge
 
@@ -2943,12 +2948,13 @@ struct hkgpMesh
 {
     uint8_t pad0[0x88];
     unsigned char m_hasErrors; // +0x88
+    void reportInvalidEdgeWinding();
 };
 
 
-void hkgpMesh_reportInvalidEdgeWinding(hkgpMesh* apArg1)
+void hkgpMesh::reportInvalidEdgeWinding()
 {
-    apArg1->m_hasErrors = 1;
+    m_hasErrors = 1;
 }
 }   // namespace ns_hkgpMesh_reportInvalidEdgeWinding
 
@@ -3129,25 +3135,27 @@ public:
     hkgpMeshBase::Triangle* planeTriangles;
     uint8_t unknown038[0x51];
     uint8_t m_hasPerVertexNormals;
+public:
+    void removePlaneTriangles(int32_t plane);
 };
 
-void hkgpMesh_removePlaneTriangles(hkgpMesh* object, int32_t plane)
+void hkgpMesh::removePlaneTriangles(int32_t plane)
 {
-    hkgpMeshBase::Triangle* triangle = object->planeTriangles;
+    hkgpMeshBase::Triangle* triangle = planeTriangles;
     if (triangle != NULL)
     {
         while (triangle != NULL)
         {
             hkgpMeshBase::Triangle* next = triangle->next;
             if (triangle->plane == plane)
-                object->removeTriangle(triangle);
+                removeTriangle(triangle);
             triangle = next;
         }
-        object->m_hasPerVertexNormals = (uint8_t)triangle;
+        m_hasPerVertexNormals = (uint8_t)triangle;
     }
     else
     {
-        object->m_hasPerVertexNormals = 0;
+        m_hasPerVertexNormals = 0;
     }
 }
 }   // namespace ns_hkgpMesh_removePlaneTriangles
@@ -3217,6 +3225,7 @@ struct hkgpMesh
     Triangle* m_triangles_m_used;
     uint8_t unk38[0x51];
     uint8_t m_hasPerVertexNormals;
+    void removePartFromClassification(int classification, const hkTransformf& transform, const hkgpMesh* other, bool check);
 };
 
 struct Location
@@ -3235,10 +3244,10 @@ struct Location
 void hkgpMesh_locate(const hkgpMesh* mesh, const Vec4& point, Location& location, bool check);
 void hkgpMesh_removeTriangle(hkgpMesh* mesh, Triangle* triangle);
 
-void hkgpMesh_removePartFromClassification(hkgpMesh* self, int classification, const hkTransformf& transform,
+void hkgpMesh::removePartFromClassification(int classification, const hkTransformf& transform,
                    const hkgpMesh* other, bool check)
 {
-    Triangle* triangle = self->m_triangles_m_used;
+    Triangle* triangle = m_triangles_m_used;
     if (triangle != 0)
     {
         const bool input = check;
@@ -3293,14 +3302,14 @@ void hkgpMesh_removePartFromClassification(hkgpMesh* self, int classification, c
 
                 bool less = _mm_ucomilt_ss(_mm_load_ps(&location.field50.x), zero) != 0;
                 if (less == input)
-                    hkgpMesh_removeTriangle(self, triangle);
+                    hkgpMesh_removeTriangle(this, triangle);
             }
             triangle = next;
         }
-        self->m_hasPerVertexNormals = 0;
+        m_hasPerVertexNormals = 0;
         return;
     }
-    self->m_hasPerVertexNormals = 0;
+    m_hasPerVertexNormals = 0;
 }
 }   // namespace ns_hkgpMesh_removePartFromClassification
 
@@ -14715,15 +14724,16 @@ void constructWithCopy(T* t, int n, const T& tcopy, hkTypeIsPod)
 struct DefaultEdgeData
 {
     hkArray<hkUlong> m_tags;
+    void appendOrReplace(const DefaultEdgeData* newData);
 };
 
 // hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>::appendOrReplace  // src: PDB 1.10.155
-void hkgpTriangulatorBase_DefaultEdgeData_appendOrReplace(DefaultEdgeData* self, const DefaultEdgeData* newData)
+void DefaultEdgeData::appendOrReplace(const DefaultEdgeData* newData)
 {
     for (int i = 0; i < newData->m_tags.getSize(); ++i)
     {
-        if (self->m_tags.indexOf(newData->m_tags[i]) == -1)
-            self->m_tags.pushBack(newData->m_tags[i]);
+        if (m_tags.indexOf(newData->m_tags[i]) == -1)
+            m_tags.pushBack(newData->m_tags[i]);
     }
 }
 }   // namespace ns_hkgpTriangulatorBase_DefaultEdgeData_appendOrReplace
@@ -16230,6 +16240,7 @@ struct FanEdgeCollector
 {
     Element* m_edges_m_data;
     int32_t m_edges_m_size;
+    int countPlanes();
 };
 
 struct Context
@@ -16247,7 +16258,7 @@ void hkMapBase_insert_uint64(Context* context, void* data, int64_t value, int fl
 void hkMapBase_clearAndDeallocate_uint64(Context* context, void* data);
 void hkMapBase_dtor_uint64(Context* context);
 
-int hkgpMesh_FanEdgeCollector_countPlanes(FanEdgeCollector* container)
+int FanEdgeCollector::countPlanes()
 {
     Context context;
     context.unk0C = -1;
@@ -16255,10 +16266,10 @@ int hkgpMesh_FanEdgeCollector_countPlanes(FanEdgeCollector* container)
     context.result = 0;
     hkMapBase_reserve_uint64(&context, &hkContainerHeapAllocator_s_alloc, 16);
 
-    for (int i = 0; i < container->m_edges_m_size; ++i)
+    for (int i = 0; i < m_edges_m_size; ++i)
     {
-        if (hkMapBase_getWithDefault_uint64(&context, container->m_edges_m_data[i].object->value54, 0) == 0)
-            hkMapBase_insert_uint64(&context, &hkContainerHeapAllocator_s_alloc, container->m_edges_m_data[i].object->value54, 1);
+        if (hkMapBase_getWithDefault_uint64(&context, m_edges_m_data[i].object->value54, 0) == 0)
+            hkMapBase_insert_uint64(&context, &hkContainerHeapAllocator_s_alloc, m_edges_m_data[i].object->value54, 1);
     }
 
     int result = context.result;
@@ -17642,6 +17653,7 @@ struct Edge {
 struct FanEdgeCollector {
     Edge* m_edges_m_data;
     int m_edges_m_size;
+    void incVerticesTag(int amount);
 };
 
 struct Target {
@@ -17649,13 +17661,13 @@ struct Target {
     int value;
 };
 
-void hkgpMesh_FanEdgeCollector_incVerticesTag(FanEdgeCollector* container, int amount)
+void FanEdgeCollector::incVerticesTag(int amount)
 {
     int index = 0;
-    if (container->m_edges_m_size > 0) {
+    if (m_edges_m_size > 0) {
         uint64_t offset = 0;
         do {
-            Edge* base = container->m_edges_m_data;
+            Edge* base = m_edges_m_data;
             uint32_t shift = *(uint32_t*)((char*)base + offset + 8) * 2;
             int slot = (9 >> shift) & 3;
             void* object = *(void**)((char*)base + offset);
@@ -17663,7 +17675,7 @@ void hkgpMesh_FanEdgeCollector_incVerticesTag(FanEdgeCollector* container, int a
             target->value += amount;
             ++index;
             offset += 0x10;
-        } while (index < container->m_edges_m_size);
+        } while (index < m_edges_m_size);
     }
 }
 }   // namespace ns_hkgpMesh_FanEdgeCollector_incVerticesTag
@@ -19614,11 +19626,12 @@ struct Location
 {
     uint8_t unk00[0x50];
     __m128 field50;
+    void setInside();
 };
 
-void hkgpMesh_Location_setInside(Location* obj)
+void Location::setInside()
 {
-    obj->field50 = g_vectorfConstants_1_m128_f32_0;
+    field50 = g_vectorfConstants_1_m128_f32_0;
 }
 }   // namespace ns_hkgpMesh_Location_setInside
 
@@ -19994,6 +20007,7 @@ struct Edge {
 struct FanEdgeCollector {
     Edge* m_edges_m_data;
     int m_edges_m_size;
+    void setVerticesTag(int amount);
 };
 
 struct Target {
@@ -20001,13 +20015,13 @@ struct Target {
     int value;
 };
 
-void hkgpMesh_FanEdgeCollector_setVerticesTag(FanEdgeCollector* container, int amount)
+void FanEdgeCollector::setVerticesTag(int amount)
 {
     int index = 0;
-    if (container->m_edges_m_size > 0) {
+    if (m_edges_m_size > 0) {
         uint64_t offset = 0;
         do {
-            Edge* base = container->m_edges_m_data;
+            Edge* base = m_edges_m_data;
             uint32_t shift = *(uint32_t*)((char*)base + offset + 8) * 2;
             int slot = (9 >> shift) & 3;
             void* object = *(void**)((char*)base + offset);
@@ -20015,7 +20029,7 @@ void hkgpMesh_FanEdgeCollector_setVerticesTag(FanEdgeCollector* container, int a
             target->value = amount;
             ++index;
             offset += 0x10;
-        } while (index < container->m_edges_m_size);
+        } while (index < m_edges_m_size);
     }
 }
 }   // namespace ns_hkgpMesh_FanEdgeCollector_setVerticesTag

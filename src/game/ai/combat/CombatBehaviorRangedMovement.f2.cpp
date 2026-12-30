@@ -364,6 +364,7 @@ struct CombatBehaviorCrouch
 {
     float fTimer;
     float fTargetTime;
+    void Exit();
 };
 
 // src: PDB 1.10.155
@@ -418,9 +419,9 @@ struct TimerValue
     float fTargetTime;
 };
 
-void CombatBehaviorCrouch_Exit(CombatBehaviorCrouch* self) // src: PDB 1.10.155 (CombatBehaviorCrouch::Exit)
+void CombatBehaviorCrouch::Exit() // src: PDB 1.10.155 (CombatBehaviorCrouch::Exit)
 {
-    if (self->fTargetTime > -FLT_MAX)
+    if (fTargetTime > -FLT_MAX)
     {
         CombatController_ClearStance(CombatBehaviorController_pCurrentThread->controllerSlot->controller);
 

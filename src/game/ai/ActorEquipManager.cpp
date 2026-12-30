@@ -87,6 +87,7 @@ struct ObjectEquipParams
     uint8_t  bApplyNow;
     uint8_t  bLocked;
     uint8_t  bExtraWasDeleted;
+    void SaveGame(Writer* writer);
 };
 
 void BGSSaveGameBuffer_SaveFormID_TESForm(void* writer, const void* value, bool flag);
@@ -112,16 +113,16 @@ inline void WriterByte(Writer* writer, uint8_t value)
     writer->used = end;
 }
 
-void ObjectEquipParams_SaveGame(ObjectEquipParams* location, Writer* writer)
+void ObjectEquipParams::SaveGame(Writer* writer)
 {
-    WriterU32(writer, location->uiNumber);
-    BGSSaveGameBuffer_SaveFormID_TESForm(writer, location->pEquipSlot, false);
-    BGSSaveGameBuffer_SaveFormID_TESForm(writer, location->pSlotBeingReplaced, false);
-    WriterByte(writer, location->bQueueEquip);
-    WriterByte(writer, location->bForceEquip);
-    WriterByte(writer, location->bPlayEquipSounds);
-    WriterByte(writer, location->bApplyNow);
-    WriterByte(writer, location->bExtraWasDeleted);
+    WriterU32(writer, uiNumber);
+    BGSSaveGameBuffer_SaveFormID_TESForm(writer, pEquipSlot, false);
+    BGSSaveGameBuffer_SaveFormID_TESForm(writer, pSlotBeingReplaced, false);
+    WriterByte(writer, bQueueEquip);
+    WriterByte(writer, bForceEquip);
+    WriterByte(writer, bPlayEquipSounds);
+    WriterByte(writer, bApplyNow);
+    WriterByte(writer, bExtraWasDeleted);
 }
 }   // namespace ns_ObjectEquipParams_SaveGame
 
@@ -3433,13 +3434,14 @@ struct BGSInventoryItem
 {
     void* pObject;
     Stack* spStackData;
+    int ForEachStack(SearchData* search);
 };
 
 extern bool BGSInventoryItem_Stack_operator_eq(Stack* node, void* value);
 
-int BGSInventoryItem_ForEachStack_lambda_33b29fcc(BGSInventoryItem* list, SearchData* search)
+int BGSInventoryItem::ForEachStack(SearchData* search)
 {
-    Stack* node = list->spStackData;
+    Stack* node = spStackData;
     int missing = 1;
     while (missing == 1 && node)
     {

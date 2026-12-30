@@ -279,25 +279,26 @@ struct TESRegionPointList {
     uint64_t unk20;
     uint64_t unk28;
     uint32_t iCount;
+    TESRegionPoint* Find(TESRegionPoint* point, float tolerance);
 };
 
-TESRegionPoint* TESRegionPointList_Find(TESRegionPointList* list, TESRegionPoint* point, float tolerance)
+TESRegionPoint* TESRegionPointList::Find(TESRegionPoint* point, float tolerance)
 {
-    if (!point || list->iCount == 0)
+    if (!point || iCount == 0)
         return 0;
-    for (TESRegionPointList* node = list; node; node = node->m_pkNext) {
+    for (TESRegionPointList* node = this; node; node = node->m_pkNext) {
         if (node->m_item == point)
             return point;
     }
     if (!(tolerance > 0.0f)) {
-        for (TESRegionPointList* node = list; node; node = node->m_pkNext) {
+        for (TESRegionPointList* node = this; node; node = node->m_pkNext) {
             TESRegionPoint* p = node->m_item;
             if (p && point->Point_x == p->Point_x && point->Point_y == p->Point_y)
                 return p;
         }
         return 0;
     }
-    for (TESRegionPointList* node = list; node; node = node->m_pkNext) {
+    for (TESRegionPointList* node = this; node; node = node->m_pkNext) {
         TESRegionPoint* p = node->m_item;
         if (!(fabsf(point->Point_x - p->Point_x) > tolerance) && !(fabsf(point->Point_y - p->Point_y) > tolerance))
             return p;
@@ -709,18 +710,20 @@ extern float real_40000000;
 float TESRegionPoint_GetDistanceSquared(void* first, void* second);
 float TESRegionPoint_GetDistance(void* first, void* second);
 
-struct TESRegionPointList { void* unk00; TESRegionPointList* unk08; };
+    struct TESRegionPointList { void* unk00; TESRegionPointList* unk08;
+    float CalcDistanceToPoint(void* observer);
+};
 
-float TESRegionPointList_CalcDistanceToPoint(TESRegionPointList* root, void* observer)
+float TESRegionPointList::CalcDistanceToPoint(void* observer)
 {
     float best = real_7f7fffff;
     float two = real_40000000;
     bool wrapped = false;
-    TESRegionPointList* current = root;
+    TESRegionPointList* current = this;
     do
     {
         TESRegionPointList* next = current->unk08;
-        if (next == 0) { next = root; wrapped = true; }
+        if (next == 0) { next = this; wrapped = true; }
         float da = TESRegionPoint_GetDistanceSquared(observer, current->unk00);
         float db = TESRegionPoint_GetDistanceSquared(observer, next->unk00);
         float len = TESRegionPoint_GetDistance(current->unk00, next->unk00);

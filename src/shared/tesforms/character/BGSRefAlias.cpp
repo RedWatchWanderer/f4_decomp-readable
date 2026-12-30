@@ -6586,13 +6586,14 @@ struct BGSRefAlias {
     uint16_t eFillType;
     char pad2[0xe];
     int32_t field30;
+    bool QCreateInFlag();
 };
 
-bool BGSRefAlias_QCreateInFlag(BGSRefAlias* node)
+bool BGSRefAlias::QCreateInFlag()
 {
-    if (node->eFillType != 4) return false;
-    switch (node->field30) { case -1: return false; default: break; }
-    if (node->field30 >= 0) return false;
+    if (eFillType != 4) return false;
+    switch (field30) { case -1: return false; default: break; }
+    if (field30 >= 0) return false;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     return true;
 }
@@ -6605,9 +6606,10 @@ struct BGSRefAlias {
     unsigned short eFillType;
     char m_pad_0x22[0x6];
     void* FillData_iData1;
+    void* QCreateObject();
 };
 
-void* BGSRefAlias_QCreateObject(BGSRefAlias* self) { return self->eFillType == 4 ? self->FillData_iData1 : 0; }
+void* BGSRefAlias::QCreateObject() { return eFillType == 4 ? FillData_iData1 : 0; }
 }   // namespace ns_BGSRefAlias_QCreateObject
 
 // @f4 0x140585670
@@ -6689,9 +6691,10 @@ struct BGSRefAlias {
     unsigned short eFillType;
     char m_pad_0x22[0xe];
     void* FillData_iData2;
+    void* QForcedRefType();
 };
 
-void* BGSRefAlias_QForcedRefType(BGSRefAlias* self) { return self->eFillType == 2 ? self->FillData_iData2 : 0; }
+void* BGSRefAlias::QForcedRefType() { return eFillType == 2 ? FillData_iData2 : 0; }
 }   // namespace ns_BGSRefAlias_QForcedRefType
 
 // @f4 0x1405856d0
@@ -6999,9 +7002,10 @@ struct BGSRefAlias {
     unsigned short eFillType;
     char m_pad_0x22[0x6];
     void* FillData_iData1;
+    void* QUniqueActor();
 };
 
-void* BGSRefAlias_QUniqueActor(BGSRefAlias* self) { return self->eFillType == 6 ? self->FillData_iData1 : 0; }
+void* BGSRefAlias::QUniqueActor() { return eFillType == 6 ? FillData_iData1 : 0; }
 }   // namespace ns_BGSRefAlias_QUniqueActor
 
 // @f4 0x140585950

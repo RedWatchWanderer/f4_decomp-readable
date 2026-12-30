@@ -232,6 +232,7 @@ struct hkIArchive
 {
     uint8_t pad0[0x10];
     hkStreamReader* m_streamReader; // +0x10
+    void readRaw();
 };
 
 struct hkStreamReader
@@ -245,9 +246,9 @@ struct hkStreamReader
 };
 
 
-void hkIArchive_readRaw(hkIArchive* apArg1)
+void hkIArchive::readRaw()
 {
-    apArg1->m_streamReader->vf5();
+    m_streamReader->vf5();
 }
 }   // namespace ns_hkIArchive_readRaw
 

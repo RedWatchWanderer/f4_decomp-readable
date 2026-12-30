@@ -2195,14 +2195,16 @@ public:
     uint32_t formID;
     uint16_t inGameFormFlags;
     uint8_t formType;
+public:
+    void SetNeedToChangeProcess(bool enabled);
 };
 
-void TESForm_SetNeedToChangeProcess(TESForm* form, bool enabled)
+void TESForm::SetNeedToChangeProcess(bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x20000u;
+        formFlags |= 0x20000u;
     else
-        form->formFlags &= ~0x20000u;
+        formFlags &= ~0x20000u;
 }
 }   // namespace ns_TESForm_SetNeedToChangeProcess
 
@@ -2284,19 +2286,21 @@ public:
 
     const TESFileArray* sourceFiles;
     uint32_t formFlags;
+public:
+    void SetHavokDeath(bool enabled);
 };
 #endif
 
-void TESForm_SetHavokDeath(TESForm* form, bool enabled)
+void TESForm::SetHavokDeath(bool enabled)
 {
     const uint32_t mask = 1u << 16;
-    if (form->hasFlag(mask) != enabled) {
+    if (hasFlag(mask) != enabled) {
         if (enabled) {
-            form->formFlags |= mask;
+            formFlags |= mask;
         } else {
-            form->formFlags &= ~mask;
+            formFlags &= ~mask;
         }
-        form->AddChange(1);
+        AddChange(1);
     }
 }
 }   // namespace ns_TESForm_SetHavokDeath
@@ -2501,13 +2505,14 @@ struct TESForm
 {
 	char pad00[0x14];
 	unsigned int iFormID;
+    void IsCreated();
 };
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 void TESDataHandler_IsFormIDCreated(void* apThis, unsigned int auiID);
 
-void TESForm_IsCreated(TESForm* apThis)
+void TESForm::IsCreated()
 {
-	TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apThis->iFormID);
+	TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, iFormID);
 }
 }   // namespace ns_TESForm_IsCreated
 
@@ -2637,14 +2642,16 @@ public:
     uint32_t formID;
     uint16_t inGameFormFlags;
     uint8_t formType;
+public:
+    void SetIgnore(bool enabled);
 };
 
-void TESForm_SetIgnore(TESForm* form, bool enabled)
+void TESForm::SetIgnore(bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x1000u;
+        formFlags |= 0x1000u;
     else
-        form->formFlags &= ~0x1000u;
+        formFlags &= ~0x1000u;
 }
 }   // namespace ns_TESForm_SetIgnore
 
@@ -2699,11 +2706,12 @@ struct TESForm
     void** vtbl;          // 0x00
     uint8_t pad[0x8];     // 0x08
     uint32_t iFormFlags;       // 0x10
+    void SetUnlockedFlag(bool enable);
 };
 
-void TESForm_SetUnlockedFlag(TESForm* self, bool enable)
+void TESForm::SetUnlockedFlag(bool enable)
 {
-    uint32_t f = self->iFormFlags;
+    uint32_t f = iFormFlags;
     bool current = (f >> 16) & 1;
     if (current == enable)
         return;
@@ -2711,8 +2719,8 @@ void TESForm_SetUnlockedFlag(TESForm* self, bool enable)
         f |= (1u << 16);
     else
         f &= ~(1u << 16);
-    self->iFormFlags = f;
-    ((void(*)(TESForm*, int))self->vtbl[13])(self, 1);
+    iFormFlags = f;
+    ((void(*)(TESForm*, int))vtbl[13])(this, 1);
 }
 }   // namespace ns_TESForm_SetUnlockedFlag
 
@@ -2728,14 +2736,16 @@ public:
     uint32_t formID;
     uint16_t inGameFormFlags;
     uint8_t formType;
+public:
+    void SetTreatAsPowerFlag(bool enabled);
 };
 
-void TESForm_SetTreatAsPowerFlag(TESForm* form, bool enabled)
+void TESForm::SetTreatAsPowerFlag(bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x80u;
+        formFlags |= 0x80u;
     else
-        form->formFlags &= ~0x80u;
+        formFlags &= ~0x80u;
 }
 }   // namespace ns_TESForm_SetTreatAsPowerFlag
 
@@ -2751,14 +2761,16 @@ public:
     uint32_t formID;
     uint16_t inGameFormFlags;
     uint8_t formType;
+public:
+    void SetRandomAnim(bool enabled);
 };
 
-void TESForm_SetRandomAnim(TESForm* form, bool enabled)
+void TESForm::SetRandomAnim(bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x10000u;
+        formFlags |= 0x10000u;
     else
-        form->formFlags &= ~0x10000u;
+        formFlags &= ~0x10000u;
 }
 }   // namespace ns_TESForm_SetRandomAnim
 
@@ -2774,14 +2786,16 @@ public:
     uint32_t formID;
     uint16_t inGameFormFlags;
     uint8_t formType;
+public:
+    void SetFireOff(bool enabled);
 };
 
-void TESForm_SetFireOff(TESForm* form, bool enabled)
+void TESForm::SetFireOff(bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x80u;
+        formFlags |= 0x80u;
     else
-        form->formFlags &= ~0x80u;
+        formFlags &= ~0x80u;
 }
 }   // namespace ns_TESForm_SetFireOff
 
@@ -2826,14 +2840,16 @@ public:
     uint32_t formID;
     uint16_t inGameFormFlags;
     uint8_t formType;
+public:
+    void SetIgnoreFriendlyHits(bool enabled);
 };
 
-void TESForm_SetIgnoreFriendlyHits(TESForm* form, bool enabled)
+void TESForm::SetIgnoreFriendlyHits(bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x100000u;
+        formFlags |= 0x100000u;
     else
-        form->formFlags &= ~0x100000u;
+        formFlags &= ~0x100000u;
 }
 }   // namespace ns_TESForm_SetIgnoreFriendlyHits
 
@@ -2848,15 +2864,16 @@ struct TESForm
     uint32_t formID;
     uint16_t inGameFormFlags;
     uint8_t formType;
+    void SetObstacle(bool enabled);
 };
 
-void TESForm_SetObstacle(TESForm* form, bool enabled)
+void TESForm::SetObstacle(bool enabled)
 {
     const uint32_t mask = 1u << 25;
     if (enabled)
-        form->formFlags |= mask;
+        formFlags |= mask;
     else
-        form->formFlags &= ~mask;
+        formFlags &= ~mask;
 }
 }   // namespace ns_TESForm_SetObstacle
 
@@ -2872,14 +2889,16 @@ public:
     uint32_t formID;
     uint16_t inGameFormFlags;
     uint8_t formType;
+public:
+    void SetNoAIAcquire(bool enabled);
 };
 
-void TESForm_SetNoAIAcquire(TESForm* form, bool enabled)
+void TESForm::SetNoAIAcquire(bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x2000000u;
+        formFlags |= 0x2000000u;
     else
-        form->formFlags &= ~0x2000000u;
+        formFlags &= ~0x2000000u;
 }
 }   // namespace ns_TESForm_SetNoAIAcquire
 
@@ -2895,14 +2914,16 @@ public:
     uint32_t formID;
     uint16_t inGameFormFlags;
     uint8_t formType;
+public:
+    void SetReflectedByAutoWater(bool enabled);
 };
 
-void TESForm_SetReflectedByAutoWater(TESForm* form, bool enabled)
+void TESForm::SetReflectedByAutoWater(bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x10000000u;
+        formFlags |= 0x10000000u;
     else
-        form->formFlags &= ~0x10000000u;
+        formFlags &= ~0x10000000u;
 }
 }   // namespace ns_TESForm_SetReflectedByAutoWater
 
@@ -2918,14 +2939,16 @@ public:
     uint32_t formID;
     uint16_t inGameFormFlags;
     uint8_t formType;
+public:
+    void SetLockMultiBound(bool enabled);
 };
 
-void TESForm_SetLockMultiBound(TESForm* form, bool enabled)
+void TESForm::SetLockMultiBound(bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x80000000u;
+        formFlags |= 0x80000000u;
     else
-        form->formFlags &= ~0x80000000u;
+        formFlags &= ~0x80000000u;
 }
 }   // namespace ns_TESForm_SetLockMultiBound
 
@@ -2951,14 +2974,16 @@ public:
     uint32_t formID;
     uint16_t inGameFormFlags;
     uint8_t formType;
+public:
+    void SetChildCanUse(bool enabled);
 };
 
-void TESForm_SetChildCanUse(TESForm* form, bool enabled)
+void TESForm::SetChildCanUse(bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x20000000u;
+        formFlags |= 0x20000000u;
     else
-        form->formFlags &= ~0x20000000u;
+        formFlags &= ~0x20000000u;
 }
 }   // namespace ns_TESForm_SetChildCanUse
 
@@ -2974,14 +2999,16 @@ public:
     uint32_t formID;
     uint16_t inGameFormFlags;
     uint8_t formType;
+public:
+    void SetPersistentFlag(bool enabled);
 };
 
-void TESForm_SetPersistentFlag(TESForm* form, bool enabled)
+void TESForm::SetPersistentFlag(bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x400u;
+        formFlags |= 0x400u;
     else
-        form->formFlags &= ~0x400u;
+        formFlags &= ~0x400u;
 }
 }   // namespace ns_TESForm_SetPersistentFlag
 
@@ -3010,19 +3037,21 @@ public:
 
     const TESFileArray* sourceFiles;
     uint32_t formFlags;
+public:
+    void SetDisabled(bool enabled);
 };
 #endif
 
-void TESForm_SetDisabled(TESForm* form, bool enabled)
+void TESForm::SetDisabled(bool enabled)
 {
     const uint32_t mask = 1u << 11;
-    if (form->hasFlag(mask) != enabled) {
+    if (hasFlag(mask) != enabled) {
         if (enabled) {
-            form->formFlags |= mask;
+            formFlags |= mask;
         } else {
-            form->formFlags &= ~mask;
+            formFlags &= ~mask;
         }
-        form->AddChange(1);
+        AddChange(1);
     }
 }
 }   // namespace ns_TESForm_SetDisabled
@@ -3040,14 +3069,16 @@ public:
     uint32_t formID;
     uint16_t inGameFormFlags;
     uint8_t formType;
+public:
+    void SetEmpty(bool enabled);
 };
 
-void TESForm_SetEmpty(TESForm* form, bool enabled)
+void TESForm::SetEmpty(bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x2000u;
+        formFlags |= 0x2000u;
     else
-        form->formFlags &= ~0x2000u;
+        formFlags &= ~0x2000u;
 }
 }   // namespace ns_TESForm_SetEmpty
 
@@ -3063,14 +3094,16 @@ public:
     uint32_t formID;
     uint16_t inGameFormFlags;
     uint8_t formType;
+public:
+    void SetResetDestruct(bool enabled);
 };
 
-void TESForm_SetResetDestruct(TESForm* form, bool enabled)
+void TESForm::SetResetDestruct(bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x2000u;
+        formFlags |= 0x2000u;
     else
-        form->formFlags &= ~0x2000u;
+        formFlags &= ~0x2000u;
 }
 }   // namespace ns_TESForm_SetResetDestruct
 
@@ -3099,19 +3132,21 @@ public:
 
     const TESFileArray* sourceFiles;
     uint32_t formFlags;
+public:
+    void SetDestroyed(bool enabled);
 };
 #endif
 
-void TESForm_SetDestroyed(TESForm* form, bool enabled)
+void TESForm::SetDestroyed(bool enabled)
 {
     const uint32_t mask = 1u << 23;
-    if (form->hasFlag(mask) != enabled) {
+    if (hasFlag(mask) != enabled) {
         if (enabled) {
-            form->formFlags |= mask;
+            formFlags |= mask;
         } else {
-            form->formFlags &= ~mask;
+            formFlags &= ~mask;
         }
-        form->AddChange(1);
+        AddChange(1);
     }
 }
 }   // namespace ns_TESForm_SetDestroyed
@@ -3129,14 +3164,16 @@ public:
     uint32_t formID;
     uint16_t inGameFormFlags;
     uint8_t formType;
+public:
+    void SetDestructible(bool enabled);
 };
 
-void TESForm_SetDestructible(TESForm* form, bool enabled)
+void TESForm::SetDestructible(bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x1000000u;
+        formFlags |= 0x1000000u;
     else
-        form->formFlags &= ~0x1000000u;
+        formFlags &= ~0x1000000u;
 }
 }   // namespace ns_TESForm_SetDestructible
 
@@ -3192,14 +3229,16 @@ public:
     uint32_t formID;
     uint16_t inGameFormFlags;
     uint8_t formType;
+public:
+    void SetHasResults(bool enabled);
 };
 
-void TESForm_SetHasResults(TESForm* form, bool enabled)
+void TESForm::SetHasResults(bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x2000u;
+        formFlags |= 0x2000u;
     else
-        form->formFlags &= ~0x2000u;
+        formFlags &= ~0x2000u;
 }
 }   // namespace ns_TESForm_SetHasResults
 
@@ -3311,13 +3350,15 @@ public:
 	virtual void V68();
 	virtual void V69();
 	virtual unsigned __int64 V70();
+public:
+    void LoadSoundTagComponent(unsigned __int64 auiArg1);
 };
 
 void BGSSoundTagComponent_Load(unsigned __int64, unsigned __int64);
 
-void TESForm_LoadSoundTagComponent(TESForm* apThis, unsigned __int64 auiArg1)
+void TESForm::LoadSoundTagComponent(unsigned __int64 auiArg1)
 {
-	unsigned __int64 r0 = apThis->V70();
+	unsigned __int64 r0 = V70();
 	unsigned __int64 v0 = r0;
 	if (v0)
 	{
@@ -3508,24 +3549,25 @@ struct TESForm
     void**        table;   // 0x00 its own table; the slot at +0x68 is what this hands the object to
     unsigned char gap_08[0x10];
     uint16_t      sInGameFormFlags;    // 0x18
+    bool SetInGameFormFlags(uint16_t mask, bool setNotClear);
 };
 
 // What that slot is called with: the object, and a flag this function passes as 1.  Whatever it
 // answers becomes this function's answer unchanged.
 typedef bool (*Handoff)(TESForm* self, uint32_t flag);
 
-bool TESForm_SetInGameFormFlags(TESForm* self, uint16_t mask, bool setNotClear)
+bool TESForm::SetInGameFormFlags(uint16_t mask, bool setNotClear)
 {
     if (setNotClear)
     {
-        self->sInGameFormFlags |= mask;
+        sInGameFormFlags |= mask;
     }
     else
     {
-        self->sInGameFormFlags &= (uint16_t)~mask;
+        sInGameFormFlags &= (uint16_t)~mask;
     }
 
-    return ((Handoff)self->table[0x68 / sizeof(void*)])(self, 1);
+    return ((Handoff)table[0x68 / sizeof(void*)])(this, 1);
 }
 }   // namespace ns_TESForm_SetInGameFormFlags
 
@@ -3642,6 +3684,7 @@ struct TESForm {
     void* unk10;
     uint16_t sInGameFormFlags;
     uint8_t formType;
+    void* GetFormComponent(uint32_t signature, void* request);
 };
 
 typedef void* (*FormComponentFactory)(TESForm* form, uint32_t signature, void* request);
@@ -3653,10 +3696,10 @@ static inline FormComponentFactory& GetFactory(uint32_t type)
     return pComponentAccessFuncA[type];
 }
 
-void* TESForm_GetFormComponent(TESForm* form, uint32_t signature, void* request)
+void* TESForm::GetFormComponent(uint32_t signature, void* request)
 {
-    if (GetFactory(form->formType))
-        return GetFactory(form->formType)(form, signature, request);
+    if (GetFactory(formType))
+        return GetFactory(formType)(this, signature, request);
     return 0;
 }
 }   // namespace ns_TESForm_GetFormComponent
@@ -6773,9 +6816,10 @@ namespace ns_TESDataHandler_GetActiveFile {
 struct TESDataHandler {
     char m_pad_0x0[0xfa8];
     void* pActiveFile;
+    void* GetActiveFile();
 };
 
-void* TESDataHandler_GetActiveFile(TESDataHandler* self) { return self->pActiveFile; }
+void* TESDataHandler::GetActiveFile() { return pActiveFile; }
 }   // namespace ns_TESDataHandler_GetActiveFile
 
 // @f4 0x1401581d0
@@ -7710,13 +7754,15 @@ void TESFileContainer_RemoveLast(uint64_t self)
 
 // @f4 0x140158f50
 namespace ns_TESFileContainer_RemoveNonMasters {
-struct TESFileContainer { void* p0; };
+    struct TESFileContainer { void* p0;
+    void RemoveNonMasters();
+};
 void* TESFileArray_RemoveNonMasters(void* p);
 // Refreshes the held pointer in place when present.
-void TESFileContainer_RemoveNonMasters(TESFileContainer* self)
+void TESFileContainer::RemoveNonMasters()
 {
-    if (self->p0)
-        self->p0 = TESFileArray_RemoveNonMasters(self->p0);
+    if (p0)
+        p0 = TESFileArray_RemoveNonMasters(p0);
 }
 }   // namespace ns_TESFileContainer_RemoveNonMasters
 

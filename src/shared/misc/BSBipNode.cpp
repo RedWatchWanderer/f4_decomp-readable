@@ -201,16 +201,17 @@ struct BSTransCon {
   NiBlendTransformInterpolator *m_pkBlendInterps;
   NiAVObject **m_ppkTargets;
   unsigned short m_usNumInterps;
+    void UpdateAllButTarget(float time, bool normalPass);
 };
-void BSTransCon_UpdateAllButTarget(BSTransCon *controller, float time,
+void BSTransCon::UpdateAllButTarget(float time,
                    bool normalPass) {
-  if (!controller->active() || !controller->m_usNumInterps)
+  if (!active() || !m_usNumInterps)
     return;
   NiQuatTransform value;
-  int last = controller->m_usNumInterps - 1;
+  int last = m_usNumInterps - 1;
   int i = 0;
   for (; i < last; ++i) {
-    NiAVObject *target = controller->m_ppkTargets[i];
+    NiAVObject *target = m_ppkTargets[i];
     if (!target)
       continue;
     if (!normalPass) {
@@ -218,14 +219,14 @@ void BSTransCon_UpdateAllButTarget(BSTransCon *controller, float time,
         continue;
     } else if (target->selective())
       continue;
-    if (controller->m_pkBlendInterps[i].methods->update(
-            &controller->m_pkBlendInterps[i], time, target, &value))
+    if (m_pkBlendInterps[i].methods->update(
+            &m_pkBlendInterps[i], time, target, &value))
       value.apply(*target);
   }
-  NiAVObject *target = controller->m_ppkTargets[i];
+  NiAVObject *target = m_ppkTargets[i];
   if (target && (normalPass || target->selective())) {
-    if (controller->m_pkBlendInterps[i].methods->update(
-            &controller->m_pkBlendInterps[i], time, target, &value))
+    if (m_pkBlendInterps[i].methods->update(
+            &m_pkBlendInterps[i], time, target, &value))
       value.apply(*target);
   }
 }

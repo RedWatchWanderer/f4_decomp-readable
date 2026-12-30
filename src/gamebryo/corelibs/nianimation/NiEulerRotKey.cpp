@@ -131,6 +131,7 @@ struct NiEulerRotKey {
     uint8_t kind[3];
     uint8_t unk2f;
     void* data[3];
+    void LoadBinary(NiStream* stream);
 };
 
 static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
@@ -139,17 +140,17 @@ static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
     r->m_uiAbsoluteCurrentPos += r->Read(buffer, size);
 }
 
-void NiEulerRotKey_LoadBinary(NiEulerRotKey* self, NiStream* stream)
+void NiEulerRotKey::LoadBinary(NiStream* stream)
 {
     for (int i = 0; i < 3; ++i) {
-        ReadBytes(stream, &self->count[i], 4);
-        if (self->count[i] > 0) {
+        ReadBytes(stream, &count[i], 4);
+        if (count[i] > 0) {
             int type;
             ReadBytes(stream, &type, 4);
-            self->type[i] = type;
-            self->kind[i] = lambda_1472f570_operator_call_helper[0x5c0b7e0 + type];
+            this->type[i] = type;
+            kind[i] = lambda_1472f570_operator_call_helper[0x5c0b7e0 + type];
             MakeFunc make = reinterpret_cast<MakeFunc*>(&lambda_1472f570_operator_call_helper[0x5c0aa60])[type];
-            self->data[i] = make(stream, self->count[i]);
+            data[i] = make(stream, count[i]);
         }
     }
 }

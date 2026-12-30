@@ -110,14 +110,15 @@ struct hknpGunProjectile {
     virtual void Unused2();
     virtual void Unused3();
     virtual void Activate();
+    void destroy();
 };
 
 // Activates the operator once: calls its fifth virtual function unless bit 0 of +0x10 is set, then sets the bit.
-void hknpGunProjectile_destroy(hknpGunProjectile* object)
+void hknpGunProjectile::destroy()
 {
-    char* bytes = reinterpret_cast<char*>(object);
+    char* bytes = reinterpret_cast<char*>(this);
     if (!(bytes[0x10] & 1)) {
-        object->Activate();
+        Activate();
         bytes[0x10] |= 1;
     }
 }

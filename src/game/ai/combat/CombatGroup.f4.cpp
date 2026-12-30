@@ -1876,12 +1876,13 @@ struct ReadGuard {
 struct CombatGroup {
     uint8_t unk00[0x120];
     uint8_t lock[8];
+    bool IsMember(void* key);
 };
 
-bool CombatGroup_IsMember(CombatGroup* self, void* key)
+bool CombatGroup::IsMember(void* key)
 {
-    ReadGuard guard(self->lock);
-    return CombatGroup_GetCombatMemberForActor_2(self, key) != 0;
+    ReadGuard guard(lock);
+    return CombatGroup_GetCombatMemberForActor_2(this, key) != 0;
 }
 }   // namespace ns_CombatGroup_IsMember
 
@@ -4878,15 +4879,16 @@ struct CombatEventSource {
         }
         return found;
     }
+    bool IsRegistered(void* argument);
 };
 
-bool CombatEventSource_IsRegistered_CombatActorKilledEvent(CombatEventSource* table, void* argument)
+bool CombatEventSource::IsRegistered(void* argument)
 {
-    ScopedSpinLock guard(&table->lock);
+    ScopedSpinLock guard(&lock);
     uint32_t key = CombatEventT_CombatActorKilledEvent_uiEventID;
     bool result = false;
     void* value;
-    if (table->GetAt(key, value)) {
+    if (GetAt(key, value)) {
         result = IsInArray_CombatDelegateBase(value, argument);
     }
     return result;
@@ -4962,15 +4964,16 @@ struct CombatEventSource {
         }
         return found;
     }
+    bool IsRegistered(void* argument);
 };
 
-bool CombatEventSource_IsRegistered_CombatGroupMergedEvent(CombatEventSource* table, void* argument)
+bool CombatEventSource::IsRegistered(void* argument)
 {
-    ScopedSpinLock guard(&table->lock);
+    ScopedSpinLock guard(&lock);
     uint32_t key = CombatEventT_CombatGroupMergedEvent_uiEventID;
     bool result = false;
     void* value;
-    if (table->GetAt(key, value)) {
+    if (GetAt(key, value)) {
         result = IsInArray_CombatDelegateBase(value, argument);
     }
     return result;

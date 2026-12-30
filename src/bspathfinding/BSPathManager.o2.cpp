@@ -177,6 +177,7 @@ struct PathManagerImpl {
     uint8_t bCancelPaths;      // +0xac
     char padAD[0x0b];
     uint32_t uiRequestPauseCount;     // +0xb8
+    bool Initialize();
 };
 
 void BSThread_Initialize(PathManagerImpl* self, int stackSize, const char* name);
@@ -185,20 +186,20 @@ void BSThread_SetThreadPriority(PathManagerImpl* self, int priority);
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* handle);
 
 // Starts the pathing server thread and resets its work state.  src: reasoned name
-bool PathManagerImpl_Initialize(PathManagerImpl* self)
+bool PathManagerImpl::Initialize()
 {
-    BSThread_Initialize(self, 0x10000, "Pathing Server");
-    BSThread_SetThreadPriority(self, -1);
+    BSThread_Initialize(this, 0x10000, "Pathing Server");
+    BSThread_SetThreadPriority(this, -1);
 
-    if (!self->Server_bOpen) {
-        ResetEvent(self->Server_WorkComplete);
-        self->Server_bOpen = 1;
+    if (!Server_bOpen) {
+        ResetEvent(Server_WorkComplete);
+        Server_bOpen = 1;
     }
 
-    self->pending98 = 0;
-    self->iCurrentTaskCount = 0;
-    self->bCancelPaths = 0;
-    self->uiRequestPauseCount = 0;
+    pending98 = 0;
+    iCurrentTaskCount = 0;
+    bCancelPaths = 0;
+    uiRequestPauseCount = 0;
     return true;
 }
 }   // namespace ns_PathManagerImpl_Initialize
@@ -1223,19 +1224,20 @@ struct BSPathManager
 	char pad00[0x8];
 	unsigned __int64 UpdateTimer_iStartTime;
 	unsigned __int64 UpdateTimer_iTargetTime;
+    void SetUpdateTime(float afArg1);
 };
 
 extern float BSPrecisionTimer_fFrequencyMS;
 unsigned __int64 BSPrecisionTimer_GetTimer();
 
-void BSPathManager_SetUpdateTime(BSPathManager* apThis, float afArg1)
+void BSPathManager::SetUpdateTime(float afArg1)
 {
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
 	unsigned __int64 v0 = timer;
-	apThis->UpdateTimer_iStartTime = v0;
+	UpdateTimer_iStartTime = v0;
 	unsigned __int64 v1 = (__int64)(BSPrecisionTimer_fFrequencyMS * afArg1);
 	float v2 = BSPrecisionTimer_fFrequencyMS * afArg1;
-	apThis->UpdateTimer_iTargetTime = v1;
+	UpdateTimer_iTargetTime = v1;
 }
 }   // namespace ns_BSPathManager_SetUpdateTime
 

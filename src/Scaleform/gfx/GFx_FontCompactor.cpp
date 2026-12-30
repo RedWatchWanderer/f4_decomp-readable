@@ -2680,33 +2680,34 @@ struct FontCompactor {
     uint64_t unkd0;
     uint64_t unkd8;
     uint64_t fieldE0;
+    void Clear();
 };
 
-void Scaleform_GFx_FontCompactor_Clear(FontCompactor* object)
+void FontCompactor::Clear()
 {
-    object->inner->value = 0;
-    object->field38 = 0;
-    (&object->field60)[0] = 0;
+    inner->value = 0;
+    field38 = 0;
+    (&field60)[0] = 0;
 
-    if (object->table)
+    if (this->table)
     {
-        uint64_t last = object->table->lastIndex;
+        uint64_t last = this->table->lastIndex;
         for (uint64_t index = 0; index <= last; ++index)
         {
-            Table* table = object->table;
+            Table* table = this->table;
             if (table->entries[index].key != -2)
                 table->entries[index].key = -2;
         }
-        if (object->table)
+        if (this->table)
         {
             HandleManager* manager = Scaleform_Memory_pGlobalHeap;
-            ((Manager*)manager)->unk60(object->table);
+            ((Manager*)manager)->unk60(this->table);
         }
-        object->table = 0;
+        this->table = 0;
     }
 
-    object->fieldB8 = 0;
-    object->fieldE0 = 0;
+    fieldB8 = 0;
+    fieldE0 = 0;
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_Clear
 
@@ -3103,15 +3104,16 @@ struct FontCompactor
 {
 	char pad00[0xb8];
 	unsigned int ub8;
+    void EndGlyph(unsigned int auiArg1, unsigned int auiArg2, unsigned char auiArg3);
 };
 
 void Scaleform_GFx_FontCompactor_EndGlyph(FontCompactor*, unsigned int);
 void Scaleform_GFx_FontCompactor_AssignGlyphInfo(FontCompactor*, unsigned int, unsigned int, unsigned int);
 
-void Scaleform_GFx_FontCompactor_EndGlyph_uint(FontCompactor* apThis, unsigned int auiArg1, unsigned int auiArg2, unsigned char auiArg3)
+void FontCompactor::EndGlyph(unsigned int auiArg1, unsigned int auiArg2, unsigned char auiArg3)
 {
-	Scaleform_GFx_FontCompactor_EndGlyph(apThis, (unsigned char)auiArg3);
-	Scaleform_GFx_FontCompactor_AssignGlyphInfo(apThis, apThis->ub8 - 1, (unsigned int)auiArg1, (unsigned int)auiArg2);
+	Scaleform_GFx_FontCompactor_EndGlyph(this, (unsigned char)auiArg3);
+	Scaleform_GFx_FontCompactor_AssignGlyphInfo(this, ub8 - 1, (unsigned int)auiArg1, (unsigned int)auiArg2);
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_EndGlyph_uint
 
@@ -3555,23 +3557,24 @@ struct FontCompactor {
     uint8_t unk00[0x30];
     BlockQueue<DrawCommand> commands;
     BlockQueue<DrawRange> ranges;
+    void MoveTo(uint16_t offset, uint16_t value);
 };
 
 void Scaleform_GFx_FontCompactor_normalizeLastContour(FontCompactor* list);
 
 // Starts a new range at the current command and appends the command (offset doubled).
-void Scaleform_GFx_FontCompactor_MoveTo(FontCompactor* list, uint16_t offset, uint16_t value) {
-    if (list->ranges.count) {
-        Scaleform_GFx_FontCompactor_normalizeLastContour(list);
+void FontCompactor::MoveTo(uint16_t offset, uint16_t value) {
+    if (ranges.count) {
+        Scaleform_GFx_FontCompactor_normalizeLastContour(this);
     }
     DrawRange range;
-    range.start = static_cast<uint32_t>(list->commands.count);
+    range.start = static_cast<uint32_t>(commands.count);
     range.count = 1;
-    PushBack(&list->ranges, range);
+    PushBack(&ranges, range);
     DrawCommand command;
     command.offset = offset * 2;
     command.value = value;
-    PushBack(&list->commands, command);
+    PushBack(&commands, command);
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_MoveTo
 
@@ -4159,13 +4162,14 @@ struct ArrayPagedBytes  // src: PDB 1.10.155
 struct PathDataEncoder  // src: PDB 1.10.155
 {
     ArrayPagedBytes* Data;
+    unsigned __int64 WriteUInt15(unsigned int v);
 };
 
 void Scaleform_ArrayPagedBase_allocatePage_uchar(ArrayPagedBytes* pages, unsigned __int64 pageIndex);
 
-unsigned __int64 Scaleform_GFx_PathDataEncoder_WriteUInt15(PathDataEncoder* encoder, unsigned int v)
+unsigned __int64 PathDataEncoder::WriteUInt15(unsigned int v)
 {
-    ArrayPagedBytes* data = encoder->Data;
+    ArrayPagedBytes* data = Data;
     unsigned __int64 written;
     if (v <= 0x7F)
     {
@@ -4185,10 +4189,10 @@ unsigned __int64 Scaleform_GFx_PathDataEncoder_WriteUInt15(PathDataEncoder* enco
         unsigned int high = v >> 7;
         data->Pages[page][data->Size & 0xFFF] = low;
         ++data->Size;
-        data = encoder->Data;
-        unsigned __int64 page2 = encoder->Data->Size >> 12;
-        if (page2 >= encoder->Data->NumPages)
-            Scaleform_ArrayPagedBase_allocatePage_uchar(encoder->Data, encoder->Data->Size >> 12);
+        data = Data;
+        unsigned __int64 page2 = Data->Size >> 12;
+        if (page2 >= Data->NumPages)
+            Scaleform_ArrayPagedBase_allocatePage_uchar(Data, Data->Size >> 12);
         data->Pages[page2][data->Size & 0xFFF] = (unsigned char)high;
         written = 2;
     }

@@ -903,6 +903,7 @@ struct BSParticleSystemManager
     Element** m_kChildren_m_pBase;
     uint16_t m_kChildren_m_usMaxSize;
     uint16_t m_kChildren_m_usSize;
+    void UpdateAll(void* context);
 };
 
 extern uint8_t ParticleSystemManagerLock;
@@ -912,21 +913,21 @@ void BSReadWriteLock_UnlockRead(void* lock);
 int BSMasterParticleSystem_GetChildParticleCount(Element* element);
 void NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(void* target, uint32_t index, uint64_t* value);
 
-void BSParticleSystemManager_UpdateAll(BSParticleSystemManager* owner, void* context)
+void BSParticleSystemManager::UpdateAll(void* context)
 {
     BSReadWriteLock_LockForRead(&ParticleSystemManagerLock);
 
-    uint16_t count = owner->m_kChildren_m_usSize;
+    uint16_t count = m_kChildren_m_usSize;
     for (uint32_t index = 0; index < count; ++index)
     {
-        Element* element = owner->m_kChildren_m_pBase[index];
+        Element* element = m_kChildren_m_pBase[index];
         if (element == 0)
             continue;
 
         if (element->flag != 0 && element->type <= 2 && BSMasterParticleSystem_GetChildParticleCount(element) == 0)
         {
             uint64_t value = 0;
-            NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(&owner->subObject, index, &value);
+            NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(&subObject, index, &value);
         }
         else
         {
@@ -934,7 +935,7 @@ void BSParticleSystemManager_UpdateAll(BSParticleSystemManager* owner, void* con
         }
     }
 
-    owner->unk210(context);
+    unk210(context);
     return BSReadWriteLock_UnlockRead(&ParticleSystemManagerLock);
 }
 }   // namespace ns_BSParticleSystemManager_UpdateAll
@@ -1301,9 +1302,10 @@ struct BSParticleSystemManager
     void** m_kChildren_m_pBase;
     uint8_t pad130[0x2];
     unsigned short m_kChildren_m_usSize;
+    unsigned int FindChildIndex(void* apChild);
 };
 
-unsigned int BSParticleSystemManager_FindChildIndex(BSParticleSystemManager* apManager, void* apChild)
+unsigned int BSParticleSystemManager::FindChildIndex(void* apChild)
 {
     unsigned int index;
     unsigned int count;
@@ -1312,10 +1314,10 @@ unsigned int BSParticleSystemManager_FindChildIndex(BSParticleSystemManager* apM
     BSReadWriteLock_LockForRead(ParticleSystemManagerLock);
 
     index = 0;
-    count = apManager->m_kChildren_m_usSize;
+    count = m_kChildren_m_usSize;
     if (count != 0)
     {
-        child = apManager->m_kChildren_m_pBase;
+        child = m_kChildren_m_pBase;
         do
         {
             if (*child == apChild)
@@ -2326,12 +2328,13 @@ public:
 struct NiParticles {
     char unk000[0x160];
     NiParticlesData* m_spModelData;  // 160
+    unsigned int GetActiveVertexCount() const;
 };
 
 // src: reasoned; the inner object slot 41 value, widened. Name unknown.
-unsigned int NiParticles_GetActiveVertexCount(const NiParticles* object)
+unsigned int NiParticles::GetActiveVertexCount() const
 {
-    return object->m_spModelData->Slot41();
+    return m_spModelData->Slot41();
 }
 }   // namespace ns_NiParticles_GetActiveVertexCount
 

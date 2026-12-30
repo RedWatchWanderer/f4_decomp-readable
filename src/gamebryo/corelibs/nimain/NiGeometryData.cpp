@@ -679,21 +679,22 @@ struct NiGeometryData
 {
 	char pad00[0x40];
 	unsigned __int64 ColorA;
+    void ClearColors();
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void NiGeometryData_ClearColors(NiGeometryData* apThis)
+void NiGeometryData::ClearColors()
 {
-	unsigned __int64 u402 = apThis->ColorA;
+	unsigned __int64 u402 = ColorA;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u402, true);
-	apThis->ColorA = 0;
+	ColorA = 0;
 }
 }   // namespace ns_NiGeometryData_ClearColors
 
@@ -763,17 +764,18 @@ struct NiGeometryData {
     uint64_t NormalA;
     uint64_t ColorA;
     void** TextureA;
+    void CreateTextures(bool clear);
 };
 
 // Allocates the slot table on first use (marking it owned) and optionally clears it.
-void NiGeometryData_CreateTextures(NiGeometryData* block, bool clear) {
-    if (!block->TextureA) {
-        uint32_t size = block->m_usVertices * 8;
-        block->TextureA = static_cast<void**>(GetMemoryManager().Allocate(size, 4, true));
-        block->m_usDataFlags |= 1;
+void NiGeometryData::CreateTextures(bool clear) {
+    if (!TextureA) {
+        uint32_t size = m_usVertices * 8;
+        TextureA = static_cast<void**>(GetMemoryManager().Allocate(size, 4, true));
+        m_usDataFlags |= 1;
     }
     if (clear) {
-        memset(block->TextureA, 0, block->m_usVertices * sizeof(void*));
+        memset(TextureA, 0, m_usVertices * sizeof(void*));
     }
 }
 }   // namespace ns_NiGeometryData_CreateTextures
@@ -964,15 +966,16 @@ struct NiGeometryData {
     unsigned short m_usDirtyFlags;      // 14
     char unk16[0x4a];
     NiAdditionalGeometryData* m_spAdditionalGeomData;  // 60
+    void SetConsistency(unsigned short bits);
 };
 
 // src: reasoned; replaces bits 12-14 of the flags unless the linked record is locked. Name unknown.
-void NiGeometryData_SetConsistency(NiGeometryData* object, unsigned short bits)
+void NiGeometryData::SetConsistency(unsigned short bits)
 {
-    NiAdditionalGeometryData* record = object->m_spAdditionalGeomData;
+    NiAdditionalGeometryData* record = m_spAdditionalGeomData;
     if (!record || !record->bIsBSPackedAGD) {
-        object->m_usDirtyFlags &= 0x8fff;
-        object->m_usDirtyFlags |= bits;
+        m_usDirtyFlags &= 0x8fff;
+        m_usDirtyFlags |= bits;
     }
 }
 }   // namespace ns_NiGeometryData_SetConsistency
@@ -1064,13 +1067,15 @@ public:
     char _pad50[0x18];                      // 0x50 - BSReadWriteLock etc., not used here
 
     typedef unsigned short DataFlags;
+public:
+    void SetData(unsigned short usVertices, TPtrAllocation<NiPoint3> pkVertex, TPtrAllocation<NiPoint3> pkNormal, TPtrAllocation<NiColorA> pkColor, TPtrAllocation<NiPoint2> pkTexture, unsigned short usNumTextureSets, NiGeometryData::DataFlags eNBTMethod);
 };
 
 void NiBound_ComputeFromData(NiBound *bound, unsigned short count, NiPoint3 *vertices);
 
 // src: PDB 1.10.155 NiGeometryData::SetData
-void NiGeometryData_SetData(
-    NiGeometryData *self,
+void NiGeometryData::SetData(
+
     unsigned short usVertices,
     TPtrAllocation<NiPoint3> pkVertex,
     TPtrAllocation<NiPoint3> pkNormal,
@@ -1082,18 +1087,18 @@ void NiGeometryData_SetData(
     unsigned short v9;
     NiPoint3 *Ptr;
 
-    self->m_usVertices = usVertices;
-    self->ColorA = pkColor;
-    self->VertexA = pkVertex;
-    self->TextureA = pkTexture;
-    self->NormalA = pkNormal;
-    self->m_usDataFlags &= 0xFFEu;
-    self->m_usDataFlags |= (unsigned short)eNBTMethod | (usNumTextureSets & 1);
-    v9 = ((unsigned short (__fastcall *)(NiGeometryData *))(*(void ***)self)[0x148 / 8])(self);
+    m_usVertices = usVertices;
+    ColorA = pkColor;
+    VertexA = pkVertex;
+    TextureA = pkTexture;
+    NormalA = pkNormal;
+    m_usDataFlags &= 0xFFEu;
+    m_usDataFlags |= (unsigned short)eNBTMethod | (usNumTextureSets & 1);
+    v9 = ((unsigned short (__fastcall *)(NiGeometryData *))(*(void ***)this)[0x148 / 8])(this);
     if (v9 != 0) {
-        Ptr = self->VertexA.Ptr;
+        Ptr = VertexA.Ptr;
         if (Ptr != 0) {
-            NiBound_ComputeFromData(&self->m_kBound, v9, Ptr);
+            NiBound_ComputeFromData(&m_kBound, v9, Ptr);
         }
     }
 }
@@ -1737,10 +1742,11 @@ struct NiGeometryData {
     uint64_t VBLock;
     uint64_t unk58;
     void* m_spAdditionalGeomData;
+    void* GetAdditionalGeometryData();
 };
 
-void* NiGeometryData_GetAdditionalGeometryData(NiGeometryData* self) {
-    return self->m_spAdditionalGeomData;
+void* NiGeometryData::GetAdditionalGeometryData() {
+    return m_spAdditionalGeomData;
 }
 }   // namespace ns_NiGeometryData_GetAdditionalGeometryData
 
@@ -1762,10 +1768,11 @@ struct NiGeometryData {
     uint64_t m_spAdditionalGeomData;
     uint8_t m_ucKeepFlags;
     uint8_t m_ucCompressFlags;
+    unsigned int GetCompressFlags();
 };
 
-unsigned int NiGeometryData_GetCompressFlags(NiGeometryData* self) {
-    return self->m_ucCompressFlags;
+unsigned int NiGeometryData::GetCompressFlags() {
+    return m_ucCompressFlags;
 }
 }   // namespace ns_NiGeometryData_GetCompressFlags
 
@@ -1793,10 +1800,11 @@ struct NiGeometryData {
     uint64_t unk58;
     uint64_t m_spAdditionalGeomData;
     uint8_t m_ucKeepFlags;
+    unsigned int GetKeepFlags();
 };
 
-unsigned int NiGeometryData_GetKeepFlags(NiGeometryData* self) {
-    return self->m_ucKeepFlags;
+unsigned int NiGeometryData::GetKeepFlags() {
+    return m_ucKeepFlags;
 }
 }   // namespace ns_NiGeometryData_GetKeepFlags
 
@@ -1808,12 +1816,13 @@ struct NiGeometryData
 {
 	char pad00[0x16];
 	unsigned short m_usDataFlags;
+    unsigned int GetNormalBinormalTangentMethod();
 };
 
-unsigned int NiGeometryData_GetNormalBinormalTangentMethod(NiGeometryData* apThis)
+unsigned int NiGeometryData::GetNormalBinormalTangentMethod()
 {
 
-	return apThis->m_usDataFlags & 0xf000;
+	return m_usDataFlags & 0xf000;
 }
 }   // namespace ns_NiGeometryData_GetNormalBinormalTangentMethod
 
@@ -1861,10 +1870,11 @@ struct NiAdditionalGeometryData {
     uint16_t m_usVertexCount;
     uint8_t m_uiDataStreamCount;
     uint8_t bIsBSPackedAGD;
+    unsigned int GetVBReady();
 };
 
-unsigned int NiAdditionalGeometryData_GetVBReady(NiAdditionalGeometryData* self) {
-    return self->bIsBSPackedAGD;
+unsigned int NiAdditionalGeometryData::GetVBReady() {
+    return bIsBSPackedAGD;
 }
 }   // namespace ns_NiAdditionalGeometryData_GetVBReady
 
@@ -1874,10 +1884,11 @@ struct NiGeometryData {
     uint64_t unk00;
     uint64_t unk08;
     uint16_t m_usVertices;
+    unsigned int GetVertexCount();
 };
 
-unsigned int NiGeometryData_GetVertexCount(NiGeometryData* self) {
-    return self->m_usVertices;
+unsigned int NiGeometryData::GetVertexCount() {
+    return m_usVertices;
 }
 }   // namespace ns_NiGeometryData_GetVertexCount
 
@@ -2094,12 +2105,13 @@ struct NiGeometryData
 {
 	char pad00[0x16];
 	unsigned short m_usDataFlags;
+    void SetNormalBinormalTangentMethod(unsigned short auiArg1);
 };
 
-void NiGeometryData_SetNormalBinormalTangentMethod(NiGeometryData* apThis, unsigned short auiArg1)
+void NiGeometryData::SetNormalBinormalTangentMethod(unsigned short auiArg1)
 {
-	apThis->m_usDataFlags = apThis->m_usDataFlags & 0xfff;
-	apThis->m_usDataFlags = apThis->m_usDataFlags | (unsigned short)auiArg1;
+	m_usDataFlags = m_usDataFlags & 0xfff;
+	m_usDataFlags = m_usDataFlags | (unsigned short)auiArg1;
 }
 }   // namespace ns_NiGeometryData_SetNormalBinormalTangentMethod
 

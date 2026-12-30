@@ -935,15 +935,16 @@ extern "C" void Scaleform_HeapMH_AllocEngineMH_Alloc_2(void* handler, void* requ
 struct MemoryHeapMH {
     char pad00[0xc8];
     void* handler;   // +0x0c8
+    void allocMem(void* parentInfo, void* thisPtr, void* request, void* unused, uint8_t flag);
 };
 
 // Runs one request through the owner's handler, passing a scratch buffer.
 // src: reasoned name
-void Scaleform_MemoryHeapMH_allocMem_HeapMH_PageInfoMH_HeapMH_MemoryHeap_2(MemoryHeapMH* self, void* parentInfo, void* thisPtr, void* request,
+void MemoryHeapMH::allocMem(void* parentInfo, void* thisPtr, void* request,
                    void* unused, uint8_t flag)
 {
     char storage[0x20];
-    Scaleform_HeapMH_AllocEngineMH_Alloc_2(self->handler, request, storage, flag);
+    Scaleform_HeapMH_AllocEngineMH_Alloc_2(handler, request, storage, flag);
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_allocMem_HeapMH_PageInfoMH_HeapMH_MemoryHeap_2
 

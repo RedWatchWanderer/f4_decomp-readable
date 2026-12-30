@@ -133,14 +133,15 @@ struct ContainerItemExtra {
     TESNPC* pOwnerForm;
     void* pOwnerGlobal;
     float fHealthMult;
+    TESNPC* GetOwnerNPC();
 };
 struct ObjInt {
     TESNPC* unk00;
     int value08;
 };
-TESNPC* ContainerItemExtra_GetOwnerNPC(ContainerItemExtra* self)
+TESNPC* ContainerItemExtra::GetOwnerNPC()
 {
-    TESNPC* p = self->pOwnerForm;
+    TESNPC* p = pOwnerForm;
     if (p && p->cFormType == 0x2d)
         return p;
     return nullptr;
@@ -153,19 +154,21 @@ struct TESForm {
     void* unk00; void* unk08; unsigned short unk10; unsigned short unk12;
     unsigned short unk14; unsigned short unk16; unsigned short unk18; unsigned char type;
 };
-struct ContainerItemExtra { TESForm* unk00; void* unk08; float unk10; };
-void ContainerItemExtra_SetOwnerNPC(ContainerItemExtra* self, void* value)
+    struct ContainerItemExtra { TESForm* unk00; void* unk08; float unk10;
+    void SetOwnerNPC(void* value);
+};
+void ContainerItemExtra::SetOwnerNPC(void* value)
 {
-    TESForm* old = self->unk00;
+    TESForm* old = unk00;
     if (old) {
         if (old->type == 0x2d)
-            self->unk00 = (TESForm*)value;
+            unk00 = (TESForm*)value;
         else {
-            self->unk08 = nullptr;
-            self->unk00 = (TESForm*)value;
+            unk08 = nullptr;
+            unk00 = (TESForm*)value;
         }
     } else {
-        self->unk00 = (TESForm*)value;
+        unk00 = (TESForm*)value;
     }
 }
 }   // namespace ns_ContainerItemExtra_SetOwnerNPC
@@ -186,15 +189,16 @@ struct ContainerItemExtra {
     TESForm* unk00;
     void* pOwnerGlobal;
     float fHealthMult;
+    void* GetOwnerGlobal();
 };
 struct ObjInt {
     TESForm* unk00;
     int value08;
 };
-void* ContainerItemExtra_GetOwnerGlobal(ContainerItemExtra* self)
+void* ContainerItemExtra::GetOwnerGlobal()
 {
-    if (self->unk00 && self->unk00->type == 0x2d)
-        return self->pOwnerGlobal;
+    if (unk00 && unk00->type == 0x2d)
+        return pOwnerGlobal;
     return nullptr;
 }
 }   // namespace ns_ContainerItemExtra_GetOwnerGlobal
@@ -215,15 +219,16 @@ struct ContainerItemExtra {
     TESForm* unk00;
     void* pOwnerGlobal;
     float fHealthMult;
+    void SetOwnerGlobal(void* value);
 };
 struct ObjInt {
     TESForm* unk00;
     int value08;
 };
-void ContainerItemExtra_SetOwnerGlobal(ContainerItemExtra* self, void* value)
+void ContainerItemExtra::SetOwnerGlobal(void* value)
 {
-    if (self->unk00 && self->unk00->type == 0x2d)
-        self->pOwnerGlobal = value;
+    if (unk00 && unk00->type == 0x2d)
+        pOwnerGlobal = value;
 }
 }   // namespace ns_ContainerItemExtra_SetOwnerGlobal
 
@@ -243,14 +248,15 @@ struct ContainerItemExtra {
     TESFaction* pOwnerForm;
     void* pOwnerGlobal;
     float fHealthMult;
+    TESFaction* GetOwnerFaction();
 };
 struct ObjInt {
     TESFaction* unk00;
     int value08;
 };
-TESFaction* ContainerItemExtra_GetOwnerFaction(ContainerItemExtra* self)
+TESFaction* ContainerItemExtra::GetOwnerFaction()
 {
-    TESFaction* p = self->pOwnerForm;
+    TESFaction* p = pOwnerForm;
     if (p && p->cFormType == 0xe)
         return p;
     return nullptr;
@@ -263,19 +269,21 @@ struct TESForm {
     void* unk00; void* unk08; unsigned short unk10; unsigned short unk12;
     unsigned short unk14; unsigned short unk16; unsigned short unk18; unsigned char type;
 };
-struct ContainerItemExtra { TESForm* unk00; void* unk08; float unk10; };
-void ContainerItemExtra_SetOwnerFaction(ContainerItemExtra* self, void* value)
+    struct ContainerItemExtra { TESForm* unk00; void* unk08; float unk10;
+    void SetOwnerFaction(void* value);
+};
+void ContainerItemExtra::SetOwnerFaction(void* value)
 {
-    TESForm* old = self->unk00;
+    TESForm* old = unk00;
     if (old) {
         if (old->type == 0xe)
-            self->unk00 = (TESForm*)value;
+            unk00 = (TESForm*)value;
         else {
-            self->unk08 = nullptr;
-            self->unk00 = (TESForm*)value;
+            unk08 = nullptr;
+            unk00 = (TESForm*)value;
         }
     } else {
-        self->unk00 = (TESForm*)value;
+        unk00 = (TESForm*)value;
     }
 }
 }   // namespace ns_ContainerItemExtra_SetOwnerFaction
@@ -297,12 +305,13 @@ struct ContainerItemExtra
 {
     const TESForm* pOwnerForm;
     int32_t iOwnerRank;
+    int32_t GetOwnerFactionRank() const;
 };
 
-int32_t ContainerItemExtra_GetOwnerFactionRank(const ContainerItemExtra* entry)
+int32_t ContainerItemExtra::GetOwnerFactionRank() const
 {
-    if (entry->pOwnerForm && entry->pOwnerForm->formType == 0x0e)
-        return entry->iOwnerRank;
+    if (pOwnerForm && pOwnerForm->formType == 0x0e)
+        return iOwnerRank;
     return -1;
 }
 }   // namespace ns_ContainerItemExtra_GetOwnerFactionRank
@@ -327,11 +336,12 @@ struct Obj {
 struct ContainerItemExtra {
     TESForm* unk00;
     int iOwnerRank;
+    void SetOwnerFactionRank(int value);
 };
-void ContainerItemExtra_SetOwnerFactionRank(ContainerItemExtra* self, int value)
+void ContainerItemExtra::SetOwnerFactionRank(int value)
 {
-    if (self->unk00 && self->unk00->type == 0xe)
-        self->iOwnerRank = value;
+    if (unk00 && unk00->type == 0xe)
+        iOwnerRank = value;
 }
 }   // namespace ns_ContainerItemExtra_SetOwnerFactionRank
 

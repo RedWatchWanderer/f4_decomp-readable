@@ -181,6 +181,7 @@ struct BGSMusicTrack
 {
 	char pad00[0x10];
 	unsigned __int64 pConditions;
+    void LoadConditions(unsigned __int64 auiArg1);
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -190,9 +191,9 @@ void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 TESCondition_ctor(unsigned __int64);
 void TESCondition_LoadCompact(unsigned __int64, unsigned __int64);
 
-void BGSMusicTrack_LoadConditions(BGSMusicTrack* apThis, unsigned __int64 auiArg1)
+void BGSMusicTrack::LoadConditions(unsigned __int64 auiArg1)
 {
-	unsigned __int64 u102 = apThis->pConditions;
+	unsigned __int64 u102 = pConditions;
 	if (u102)
 	{
 	TESCondition_dtor(u102);
@@ -214,7 +215,7 @@ void BGSMusicTrack_LoadConditions(BGSMusicTrack* apThis, unsigned __int64 auiArg
 	unsigned __int64 r5 = TESCondition_ctor(r4);
 	v1 = r5;
 	}
-	apThis->pConditions = v1;
+	pConditions = v1;
 	TESCondition_LoadCompact(v1, auiArg1);
 }
 }   // namespace ns_BGSMusicTrack_LoadConditions

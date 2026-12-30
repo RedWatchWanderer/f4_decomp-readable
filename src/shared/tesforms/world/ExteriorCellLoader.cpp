@@ -1013,6 +1013,7 @@ struct ExteriorCellLoader
     char lock[0x10];
     char map[0x20];
     void* table;
+    void TryCancelInterior(unsigned int key);
 };
 
 void BSReadWriteLock_LockForWrite(void* lock);
@@ -1020,11 +1021,11 @@ void BSReadWriteLock_UnlockWrite(void* lock);
 void BSCRC32_GenerateCRC_2(unsigned int& out, unsigned int key, unsigned int extra);
 void BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchExtractValueFunctor(void* map, void* table, unsigned int hash, const unsigned int& key, Functor& f);
 
-void ExteriorCellLoader_TryCancelInterior(ExteriorCellLoader* self, unsigned int key)
+void ExteriorCellLoader::TryCancelInterior(unsigned int key)
 {
     unsigned int k = key;
-    Map* m = (Map*)self->map;
-    BSReadWriteLock_LockForWrite(self);
+    Map* m = (Map*)map;
+    BSReadWriteLock_LockForWrite(this);
     unsigned int crc;
     Task* task = 0;
     BSCRC32_GenerateCRC_2(crc, k, 0);
@@ -1037,7 +1038,7 @@ void ExteriorCellLoader_TryCancelInterior(ExteriorCellLoader* self, unsigned int
         if (t && _InterlockedDecrement(&t->refCount) == 0)
             ((void (*)(Task*, int))t->vtbl[0])(t, 1);
     }
-    if (self) BSReadWriteLock_UnlockWrite(self);
+    if (this) BSReadWriteLock_UnlockWrite(this);
 }
 }   // namespace ns_ExteriorCellLoader_TryCancelInterior
 
@@ -1060,12 +1061,13 @@ struct ExteriorCellLoader
     uint8_t  m_auGap00[0x14];
     uint32_t QueuedCellMap_uiSize;  // 0x14
     uint32_t QueuedCellMap_uiFree;  // 0x18
+    void FinishLoadingAllQueuedCells();
 };
 
 // src: reasoned name — drains the queue until the two indices meet.
-void ExteriorCellLoader_FinishLoadingAllQueuedCells(ExteriorCellLoader* self)
+void ExteriorCellLoader::FinishLoadingAllQueuedCells()
 {
-    while ((self->QueuedCellMap_uiSize - self->QueuedCellMap_uiFree) != 0)
+    while ((QueuedCellMap_uiSize - QueuedCellMap_uiFree) != 0)
         IOManager_LoadQueuedPriority(pIOManager_2, 0);
 }
 }   // namespace ns_ExteriorCellLoader_FinishLoadingAllQueuedCells

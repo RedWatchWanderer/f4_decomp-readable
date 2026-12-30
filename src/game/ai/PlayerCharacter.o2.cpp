@@ -1293,6 +1293,7 @@ namespace ns_MemoryLevelManager_OnMemoryFree_lambda_7cb54840 {
 struct MemoryLevelManager
 {
     uint8_t pad000[8];
+    void OnMemoryFree(void* unused);
 };
 
 // The status block shared by the setup and teardown calls.  src: reasoned name
@@ -1311,13 +1312,13 @@ extern "C" void MemoryLevelManager_EndMemoryFree(MemoryLevelManager* self, MEM_F
 extern "C" void* tes_2;
 
 // Reinitialises the subsystem and its status block.  src: reasoned name
-void MemoryLevelManager_OnMemoryFree_lambda_7cb54840(MemoryLevelManager* self, void* unused)
+void MemoryLevelManager::OnMemoryFree(void* unused)
 {
     MEM_FREE_DATA status;
-    MemoryLevelManager_BeginMemoryFree(self, &status, false, true);
+    MemoryLevelManager_BeginMemoryFree(this, &status, false, true);
     TES_ClearAllCells(tes_2, false, true);
-    MemoryLevelManager_FreeReleasedObjects(self);
-    MemoryLevelManager_EndMemoryFree(self, &status);
+    MemoryLevelManager_FreeReleasedObjects(this);
+    MemoryLevelManager_EndMemoryFree(this, &status);
 }
 }   // namespace ns_MemoryLevelManager_OnMemoryFree_lambda_7cb54840
 

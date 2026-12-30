@@ -310,12 +310,13 @@ struct BSSystemUtility
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
+    void AuthenticateUser();
 };
 
 
-void BSSystemUtility_AuthenticateUser(BSSystemUtility* apArg1)
+void BSSystemUtility::AuthenticateUser()
 {
-    apArg1->vf22();
+    vf22();
 }
 }   // namespace ns_BSSystemUtility_AuthenticateUser
 
@@ -542,12 +543,13 @@ struct BSSystemUtility
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
+    void GetAdditionalContentIsDownloaded();
 };
 
 
-void BSSystemUtility_GetAdditionalContentIsDownloaded(BSSystemUtility* apArg1)
+void BSSystemUtility::GetAdditionalContentIsDownloaded()
 {
-    apArg1->vf16();
+    vf16();
 }
 }   // namespace ns_BSSystemUtility_GetAdditionalContentIsDownloaded
 
@@ -575,12 +577,13 @@ struct BSSystemUtility
     virtual void vf15();
     virtual void vf16();
     virtual void vf17();
+    void DeleteAdditionalContent();
 };
 
 
-void BSSystemUtility_DeleteAdditionalContent(BSSystemUtility* apArg1)
+void BSSystemUtility::DeleteAdditionalContent()
 {
-    apArg1->vf17();
+    vf17();
 }
 }   // namespace ns_BSSystemUtility_DeleteAdditionalContent
 
@@ -609,12 +612,13 @@ struct BSSystemUtility
     virtual void vf16();
     virtual void vf17();
     virtual void vf18();
+    void GetAdditionalContentDataPrefix();
 };
 
 
-void BSSystemUtility_GetAdditionalContentDataPrefix(BSSystemUtility* apArg1)
+void BSSystemUtility::GetAdditionalContentDataPrefix()
 {
-    apArg1->vf18();
+    vf18();
 }
 }   // namespace ns_BSSystemUtility_GetAdditionalContentDataPrefix
 
@@ -645,12 +649,13 @@ struct BSSystemUtility
     virtual void vf18();
     virtual void vf19();
     virtual void vf20();
+    void SetUserFromController();
 };
 
 
-void BSSystemUtility_SetUserFromController(BSSystemUtility* apArg1)
+void BSSystemUtility::SetUserFromController()
 {
-    apArg1->vf20();
+    vf20();
 }
 }   // namespace ns_BSSystemUtility_SetUserFromController
 
@@ -682,12 +687,13 @@ struct BSSystemUtility
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
+    void ResumeDeferredSignOut();
 };
 
 
-void BSSystemUtility_ResumeDeferredSignOut(BSSystemUtility* apArg1)
+void BSSystemUtility::ResumeDeferredSignOut()
 {
-    apArg1->vf21();
+    vf21();
 }
 }   // namespace ns_BSSystemUtility_ResumeDeferredSignOut
 
@@ -736,13 +742,15 @@ public:
     virtual void SetActive(bool active);  // slot 19
     char pad08[0xd8];
     int32_t iRequireMinimumProcessor;  // E0
+public:
+    void RequireMinimumProcessorResources(bool add);
 };
 
 // Adds or removes a user and reports whether any are left (slot 19).
-void BSSystemUtility_RequireMinimumProcessorResources(BSSystemUtility* object, bool add)
+void BSSystemUtility::RequireMinimumProcessorResources(bool add)
 {
-    object->iRequireMinimumProcessor += add ? 1 : -1;
-    object->SetActive(object->iRequireMinimumProcessor > 0);
+    iRequireMinimumProcessor += add ? 1 : -1;
+    SetActive(iRequireMinimumProcessor > 0);
 }
 }   // namespace ns_BSSystemUtility_RequireMinimumProcessorResources
 

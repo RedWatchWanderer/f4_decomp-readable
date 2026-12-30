@@ -12711,6 +12711,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -12733,8 +12734,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_0f881832(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0f881832(&owner->DataA, value);
@@ -12773,6 +12774,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -12795,8 +12797,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_5fbeff62(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_5fbeff62(&owner->DataA, value);
@@ -12835,6 +12837,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -12857,8 +12860,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_9bab4bf8(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9bab4bf8(&owner->DataA, value);
@@ -12897,6 +12900,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -12919,8 +12923,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_b7609155(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7609155(&owner->DataA, value);
@@ -12959,6 +12963,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -12981,8 +12986,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_bbb8598a(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bbb8598a(&owner->DataA, value);
@@ -13021,6 +13026,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -13043,8 +13049,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_ddde4887(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ddde4887(&owner->DataA, value);
@@ -13083,6 +13089,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -13105,8 +13112,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_MiscItemFinder(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_MiscItemFinder(&owner->DataA, value);
@@ -14591,27 +14598,28 @@ struct RemoveUsedCountFunc
     uint8_t pad48[4];
     uint32_t uiCurrentlyProvided;         // +0x4c
     uint32_t iFilter;           // +0x50
+    void Visit(unsigned int index, Scaleform::GFx::Value* entry);
 };
 
-void RemoveUsedCountFunc_Visit(RemoveUsedCountFunc* state, unsigned int index, Scaleform::GFx::Value* entry)
+void RemoveUsedCountFunc::Visit(unsigned int index, Scaleform::GFx::Value* entry)
 {
     Scaleform::GFx::Value filterFlag;
-    if (entry->GetMember("filterFlag", &filterFlag) && (state->iFilter & filterFlag.GetUInt()))
+    if (entry->GetMember("filterFlag", &filterFlag) && (iFilter & filterFlag.GetUInt()))
     {
         Scaleform::GFx::Value invCount;
         Scaleform::GFx::Value usedCount;
         Scaleform::GFx::Value accountedFor;
         Scaleform::GFx::Value element;
-        state->ItemList.GetElement(index, &element);
+        ItemList.GetElement(index, &element);
         entry->GetMember("invCount", &invCount);
         entry->GetMember("usedCount", &usedCount);
         invCount.SetUInt(invCount.GetUInt() + usedCount.GetUInt());
         usedCount.SetUInt(0);
-        state->Root.GetMember("accountedFor", &accountedFor);
-        accountedFor.SetUInt(accountedFor.GetUInt() - state->uiCurrentlyProvided);
+        Root.GetMember("accountedFor", &accountedFor);
+        accountedFor.SetUInt(accountedFor.GetUInt() - uiCurrentlyProvided);
         element.SetMember("usedCount", usedCount);
         element.SetMember("invCount", invCount);
-        state->Root.SetMember("accountedFor", accountedFor);
+        Root.SetMember("accountedFor", accountedFor);
     }
 }
 }   // namespace ns_RemoveUsedCountFunc_Visit

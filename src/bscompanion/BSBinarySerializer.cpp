@@ -14,12 +14,13 @@ void BSByteBuffer_Write(void* object, void* data, unsigned long long size);
 
 struct BSBinarySerializer {
     void* rByteBuffer;  // 00
+    unsigned long long Serialize(void* data, unsigned long long length) const;
 };
 
 // src: reasoned; BSByteBuffer_Write with one more byte than the length (the terminator), returning that size. Name unknown.
-unsigned long long BSBinarySerializer_Serialize(const BSBinarySerializer* holder, void* data, unsigned long long length)
+unsigned long long BSBinarySerializer::Serialize(void* data, unsigned long long length) const
 {
     unsigned long long size = length + 1;
-    BSByteBuffer_Write(holder->rByteBuffer, data, size);
+    BSByteBuffer_Write(rByteBuffer, data, size);
     return size;
 }

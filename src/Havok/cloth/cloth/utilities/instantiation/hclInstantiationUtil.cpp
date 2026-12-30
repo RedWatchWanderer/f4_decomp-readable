@@ -103,6 +103,8 @@ public:
     uint64_t unk08;
     ClothData** m_input;   // +0x10
     int32_t* m_output;    // +0x18
+public:
+    void instantiateBuffers();
 };
 
 RefObject* hclSimClothInstance_createCurrentPositionsPlug(void* src);
@@ -139,12 +141,12 @@ static inline void* AllocBlock(int size)
     return tm->allocator->BlockAlloc(size);
 }
 
-void hclInstantiationUtil_instantiateBuffers(hclInstantiationUtil* self)
+void hclInstantiationUtil::instantiateBuffers()
 {
-    self->Begin();
-    ClothData* data = *self->m_input;
+    Begin();
+    ClothData* data = *m_input;
     BufferDefList* setup = data->setup;
-    *self->m_output = 0;
+    *m_output = 0;
     for (int i = 0; i < setup->count; ++i) {
         BufferDef* def = setup->defs[i];
         RefObject* buffer;
@@ -152,40 +154,40 @@ void hclInstantiationUtil_instantiateBuffers(hclInstantiationUtil* self)
         case 1:
             buffer = hclSimClothInstance_createCurrentPositionsPlug(data->sources[def->index]);
             if (def->Accept(buffer).value) {
-                hclInstantiationUtil_addCurrentPositionsBuffer(self, i, buffer);
+                hclInstantiationUtil_addCurrentPositionsBuffer(this, i, buffer);
             } else {
-                self->Rejected(i);
+                Rejected(i);
                 RemoveRef(buffer);
             }
             break;
         case 2:
             buffer = hclSimClothInstance_createPreviousPositionsPlug(data->sources[def->index]);
             if (def->Accept(buffer).value) {
-                hclInstantiationUtil_addCurrentPositionsBuffer(self, i, buffer);
+                hclInstantiationUtil_addCurrentPositionsBuffer(this, i, buffer);
             } else {
-                self->Rejected(i);
+                Rejected(i);
                 RemoveRef(buffer);
             }
             break;
         case 4:
-            buffer = self->FindBufferA(def);
+            buffer = FindBufferA(def);
             if (!buffer) {
-                self->Missing(i);
+                Missing(i);
             } else if (def->Accept(buffer).value) {
-                self->SetBufferA(i, buffer);
+                SetBufferA(i, buffer);
             } else {
-                self->Rejected(i);
+                Rejected(i);
                 hkReferencedObject_removeReference(buffer);
             }
             break;
         case 5:
-            buffer = self->FindBufferB(def);
+            buffer = FindBufferB(def);
             if (!buffer) {
-                self->Missing(i);
+                Missing(i);
             } else if (def->Accept(buffer).value) {
-                self->SetBufferB(i, buffer);
+                SetBufferB(i, buffer);
             } else {
-                self->Rejected(i);
+                Rejected(i);
                 hkReferencedObject_removeReference(buffer);
             }
             break;
@@ -193,9 +195,9 @@ void hclInstantiationUtil_instantiateBuffers(hclInstantiationUtil* self)
             void* mem = AllocBlock(0x120);
             buffer = mem ? hclScratchBuffer_ctor(mem, def) : 0;
             if (def->Accept(buffer).value) {
-                hclInstantiationUtil_addScratchBuffer(self, i, buffer);
+                hclInstantiationUtil_addScratchBuffer(this, i, buffer);
             } else {
-                self->Rejected(i);
+                Rejected(i);
                 RemoveRef(buffer);
             }
             break;
@@ -204,11 +206,11 @@ void hclInstantiationUtil_instantiateBuffers(hclInstantiationUtil* self)
             void* mem = AllocBlock(0x120);
             buffer = mem ? hclShadowBuffer_ctor(mem, def) : 0;
             if (!buffer) {
-                self->Missing(i);
+                Missing(i);
             } else if (def->Accept(buffer).value) {
-                hclInstantiationUtil_addShadowBuffer(self, i, buffer);
+                hclInstantiationUtil_addShadowBuffer(this, i, buffer);
             } else {
-                self->Rejected(i);
+                Rejected(i);
                 hkReferencedObject_removeReference(buffer);
             }
             break;
@@ -217,11 +219,11 @@ void hclInstantiationUtil_instantiateBuffers(hclInstantiationUtil* self)
             void* mem = AllocBlock(0x110);
             buffer = mem ? hclStaticShadowBuffer_ctor(mem, def) : 0;
             if (!buffer) {
-                self->Missing(i);
+                Missing(i);
             } else if (def->Accept(buffer).value) {
-                hclInstantiationUtil_addShadowBuffer(self, i, buffer);
+                hclInstantiationUtil_addShadowBuffer(this, i, buffer);
             } else {
-                self->Rejected(i);
+                Rejected(i);
                 hkReferencedObject_removeReference(buffer);
             }
             break;
@@ -233,12 +235,12 @@ void hclInstantiationUtil_instantiateBuffers(hclInstantiationUtil* self)
             hkOstream_operator_shl_char_2(stream, str_Unknown_buffer_type_Can_t_instantiate_cl);
             hkError_messageWarning(0xabba38ad, buf, str_Utilities_Instantiation_hclInstantiation, 0x156);
             hkErrStream_dtor(stream);
-            *self->m_output = 1;
+            *m_output = 1;
             break;
         }
         }
     }
-    self->End();
+    End();
 }
 }   // namespace ns_hclInstantiationUtil_instantiateBuffers
 

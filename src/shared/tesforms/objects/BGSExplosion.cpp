@@ -145,8 +145,10 @@ void BGSExplosion_dtor(uint8_t *self)
 
 // @f4 0x1402ed3c0
 namespace ns_BGSExplosion_GetData {
-struct BGSExplosion { char m_pad[1]; };
-BGSExplosion* BGSExplosion_GetData(BGSExplosion* self) { return (BGSExplosion*)((char*)self + 0xd8); }
+    struct BGSExplosion { char m_pad[1];
+    BGSExplosion* GetData();
+};
+BGSExplosion* BGSExplosion::GetData() { return (BGSExplosion*)((char*)this + 0xd8); }
 }   // namespace ns_BGSExplosion_GetData
 
 // @f4 0x1402ed3d0
@@ -1216,9 +1218,10 @@ namespace ns_BGSExplosion_GetImpactDataSet {
 struct BGSExplosion {
     char m_pad_0x0[0xf0];
     void* Data_pImpactDataSet;
+    void* GetImpactDataSet();
 };
 
-void* BGSExplosion_GetImpactDataSet(BGSExplosion* self) { return self->Data_pImpactDataSet; }
+void* BGSExplosion::GetImpactDataSet() { return Data_pImpactDataSet; }
 }   // namespace ns_BGSExplosion_GetImpactDataSet
 
 // @f4 0x1402ee330

@@ -39,6 +39,7 @@ struct BGSSaveLoadChangesMap {
     uint8_t unk18[0x10];
     Entry32* pTable;
     BSReadWriteLock lock30;
+    void RemoveAllChanges();
 };
 
 extern "C" {
@@ -47,11 +48,11 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* p);
 }
 
-void BGSSaveLoadChangesMap_RemoveAllChanges(BGSSaveLoadChangesMap* self) {
-    AutoWriteLock guard(&self->lock30);
-    Entry32* it = self->pTable;
+void BGSSaveLoadChangesMap::RemoveAllChanges() {
+    AutoWriteLock guard(&lock30);
+    Entry32* it = pTable;
     if (it) {
-        uint32_t n = self->uiSize;
+        uint32_t n = uiSize;
         while (n != 0) {
             --n;
             if (it->ptr18) {
@@ -66,11 +67,11 @@ void BGSSaveLoadChangesMap_RemoveAllChanges(BGSSaveLoadChangesMap* self) {
             ++it;
         }
     } else {
-        self->uiSize = 0;
+        uiSize = 0;
     }
-    uint32_t cap = self->uiSize;
-    self->uiFree = cap;
-    self->uiLastFree = cap;
+    uint32_t cap = uiSize;
+    uiFree = cap;
+    uiLastFree = cap;
 }
 }   // namespace ns_BGSSaveLoadChangesMap_RemoveAllChanges
 
@@ -99,6 +100,7 @@ struct BGSSaveLoadChangesMap {
     uint8_t unk20[8];
     Slot* pTable;      // 0x28
     uint8_t lock[8];            // 0x30
+    bool HasChanges(uint32_t key);
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
@@ -138,11 +140,11 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-bool BGSSaveLoadChangesMap_HasChanges(BGSSaveLoadChangesMap* table, uint32_t key)
+bool BGSSaveLoadChangesMap::HasChanges(uint32_t key)
 {
-    ReadGuard guard(table->lock);
+    ReadGuard guard(lock);
     BGSFormChanges value;
-    return Find(table, key, &value);
+    return Find(this, key, &value);
 }
 }   // namespace ns_BGSSaveLoadChangesMap_HasChanges
 
@@ -159,6 +161,7 @@ struct BGSSaveLoadChangesMap {
     uint8_t unk00[8];
     uint8_t inner[0x28];
     uint8_t lock[8];            // 0x30
+    bool GetChanges(uint32_t key, BGSFormChanges* value);
 };
 
 void BSReadWriteLock_LockForRead(void* lock);
@@ -171,10 +174,10 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-bool BGSSaveLoadChangesMap_GetChanges(BGSSaveLoadChangesMap* table, uint32_t key, BGSFormChanges* value)
+bool BGSSaveLoadChangesMap::GetChanges(uint32_t key, BGSFormChanges* value)
 {
-    ReadGuard guard(table->lock);
-    return BSTScatterTableBase_GetAtImpl_uint_BGSFormChanges(table->inner, &key, value);
+    ReadGuard guard(lock);
+    return BSTScatterTableBase_GetAtImpl_uint_BGSFormChanges(inner, &key, value);
 }
 }   // namespace ns_BGSSaveLoadChangesMap_GetChanges
 

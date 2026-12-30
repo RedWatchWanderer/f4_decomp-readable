@@ -35,14 +35,16 @@ public:
     BGSSaveLoadFormHeader Header;
     uint8_t unknown021[7];
     TESForm* pForm;
+public:
+    void SetHeader(unsigned int formID, BGSChangeFlags changeFlags, ENUM_FORM_ID formType, uint8_t version);
 };
 
 #include <poppack.h>
 
-void BGSSaveFormBuffer_SetHeader(BGSSaveFormBuffer* object, unsigned int formID, BGSChangeFlags changeFlags, ENUM_FORM_ID formType, uint8_t version)
+void BGSSaveFormBuffer::SetHeader(unsigned int formID, BGSChangeFlags changeFlags, ENUM_FORM_ID formType, uint8_t version)
 {
-    object->Header.NumericIDIndex.SetNumericID(formID);
-    object->Header.ChangeFlags = changeFlags;
-    object->Header.FormInfo.SetFormType(formType);
-    object->Header.Version = version;
+    Header.NumericIDIndex.SetNumericID(formID);
+    Header.ChangeFlags = changeFlags;
+    Header.FormInfo.SetFormType(formType);
+    Header.Version = version;
 }

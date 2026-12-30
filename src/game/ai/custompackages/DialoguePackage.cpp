@@ -393,6 +393,7 @@ struct DialoguePackage
     int hTargetActor_iBits; // +0xd4
     uint8_t padd8[0xc];
     unsigned char bSceneGenerated; // +0xe4
+    void SetSceneGenerated(unsigned char abFlag);
 };
 
 struct Object2
@@ -687,7 +688,7 @@ void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSPro
 void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void*, void*);
 void* Actor_StopMoving(void*, float);
 
-void DialoguePackage_SetSceneGenerated(DialoguePackage* apThis, unsigned char abFlag)
+void DialoguePackage::SetSceneGenerated(unsigned char abFlag)
 {
     Object2* tmp;
     Object3* tmp2;
@@ -712,11 +713,11 @@ void DialoguePackage_SetSceneGenerated(DialoguePackage* apThis, unsigned char ab
     Object7* sub2;
     long result7;
     void* result8;
-    apThis->bSceneGenerated = abFlag;
+    bSceneGenerated = abFlag;
     tmp = 0;
-    result = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&apThis->md0, &tmp);
-    tmp3 = apThis->hTargetActor_iBits;
-    value2 = apThis->hTargetActor_iBits;
+    result = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&md0, &tmp);
+    tmp3 = hTargetActor_iBits;
+    value2 = hTargetActor_iBits;
     tmp2 = 0;
     result2 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp3, &tmp2);
     value10 = tmp;
@@ -734,7 +735,7 @@ void DialoguePackage_SetSceneGenerated(DialoguePackage* apThis, unsigned char ab
         {
             value4 = tmp;
             value5 = tmp2;
-            result3 = tmp2->vf250(apThis, 0, 1, 0);
+            result3 = tmp2->vf250(this, 0, 1, 0);
             result4 = Actor_StopMoving(value5, 1.0f);
             value8 = value4;
             value9 = value5;

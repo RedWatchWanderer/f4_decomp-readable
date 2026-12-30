@@ -7,18 +7,19 @@ struct NiColor {
     float r;
     float g;
     float b;
+    void Clamp();
 };
 
 // src: reasoned; clamps each channel to at most 1. Name unknown.
-void NiColor_Clamp(NiColor* color)
+void NiColor::Clamp()
 {
-    if (color->r > 1.0f) {
-        color->r = 1.0f;
+    if (r > 1.0f) {
+        r = 1.0f;
     }
-    if (color->g > 1.0f) {
-        color->g = 1.0f;
+    if (g > 1.0f) {
+        g = 1.0f;
     }
-    if (color->b > 1.0f) {
-        color->b = 1.0f;
+    if (b > 1.0f) {
+        b = 1.0f;
     }
 }

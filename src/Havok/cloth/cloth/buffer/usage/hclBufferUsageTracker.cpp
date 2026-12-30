@@ -365,12 +365,13 @@ namespace ns_hclBufferUsageTracker_getClothData {
 struct hclBufferUsageTracker
 {
     uint64_t value; // 0x00
+    uint64_t getClothData() const;
 };
 
 // Returns the 64-bit field at offset 0x0.
-uint64_t hclBufferUsageTracker_getClothData(const hclBufferUsageTracker* object)
+uint64_t hclBufferUsageTracker::getClothData() const
 {
-    return object->value;
+    return value;
 }
 }   // namespace ns_hclBufferUsageTracker_getClothData
 

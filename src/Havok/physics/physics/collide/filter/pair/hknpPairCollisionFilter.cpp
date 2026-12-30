@@ -529,13 +529,14 @@ struct hknpPairCollisionFilter
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void clearAll();
 };
 
 void hkMapBase_clear_hknpPairCollisionFilter(void*);
 
-void hknpPairCollisionFilter_clearAll(hknpPairCollisionFilter* apArg1)
+void hknpPairCollisionFilter::clearAll()
 {
-    hkMapBase_clear_hknpPairCollisionFilter(&apArg1->m18);
+    hkMapBase_clear_hknpPairCollisionFilter(&m18);
 }
 }   // namespace ns_hknpPairCollisionFilter_clearAll
 

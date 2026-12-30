@@ -1100,12 +1100,13 @@ struct NiTriStripsData {
     unsigned short m_usTriangles;    // 70
     char unk72[0xe];
     unsigned short m_usStrips;   // 80
+    int GetStripLengthSum() const;
 };
 
 // src: reasoned; the base count plus two per pair. Name unknown.
-int NiTriStripsData_GetStripLengthSum(const NiTriStripsData* object)
+int NiTriStripsData::GetStripLengthSum() const
 {
-    return object->m_usTriangles + object->m_usStrips * 2;
+    return m_usTriangles + m_usStrips * 2;
 }
 }   // namespace ns_NiTriStripsData_GetStripLengthSum
 

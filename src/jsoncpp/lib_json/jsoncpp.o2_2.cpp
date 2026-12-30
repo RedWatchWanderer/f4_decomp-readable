@@ -14,12 +14,13 @@ bool Json_Value_isUInt64(void* value);
 struct Value {
     void* value;         // 00
     unsigned char type;  // 08
+    bool isDouble();
 };
 
 // src: reasoned; true for type 3 (real) or when either test holds (a numeric check). Name unknown.
-bool Json_Value_isDouble(Value* value)
+bool Value::isDouble()
 {
-    return value->type == 3 || Json_Value_isInt64(value) || Json_Value_isUInt64(value);
+    return type == 3 || Json_Value_isInt64(this) || Json_Value_isUInt64(this);
 }
 }   // namespace ns_Json_Value_isDouble
 

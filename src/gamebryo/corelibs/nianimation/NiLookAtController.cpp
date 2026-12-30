@@ -720,12 +720,13 @@ struct NiLookAtController
 {
     char reserved[0x48];
     unsigned short flags;
+    void SetAxis(unsigned short axis);
 };
 
-void NiLookAtController_SetAxis(NiLookAtController *controller, unsigned short axis)
+void NiLookAtController::SetAxis(unsigned short axis)
 {
-    controller->flags &= 0xfff9u;
-    controller->flags |= (unsigned short)(axis * 2u);
+    flags &= 0xfff9u;
+    flags |= (unsigned short)(axis * 2u);
 }
 }   // namespace ns_NiLookAtController_SetAxis
 
@@ -795,15 +796,16 @@ struct NiLookAtController
 {
     char _pad0[0x48];
     NiTFlags m_uFlags;
+    void SetFlip(bool bFlip);
 };
 
 // NiLookAtController::SetFlip  // src: PDB 1.10.155
-void NiLookAtController_SetFlip(NiLookAtController* this_, bool bFlip)
+void NiLookAtController::SetFlip(bool bFlip)
 {
     if (bFlip)
-        this_->m_uFlags.Flags |= 1u;
+        m_uFlags.Flags |= 1u;
     else
-        this_->m_uFlags.Flags &= ~1u;
+        m_uFlags.Flags &= ~1u;
 }
 }   // namespace ns_NiLookAtController_SetFlip
 

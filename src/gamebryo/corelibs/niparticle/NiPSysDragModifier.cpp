@@ -87,6 +87,7 @@ struct NiPSysDragModifier
 	unsigned int u44;
 	unsigned int u48;
 	unsigned int m_fFalloff;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -102,15 +103,15 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void NiPSysDragModifier_CopyMembers(NiPSysDragModifier* apThis, Arg1* apArg1)
+void NiPSysDragModifier::CopyMembers(Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
-	apArg1->u38 = apThis->u38;
-	apArg1->u3c = apThis->u3c;
-	apArg1->u40 = apThis->u40;
-	apArg1->u44 = apThis->u44;
-	apArg1->u48 = apThis->u48;
-	unsigned int u4c2 = apThis->m_fFalloff;
+	apArg1->u38 = u38;
+	apArg1->u3c = u3c;
+	apArg1->u40 = u40;
+	apArg1->u44 = u44;
+	apArg1->u48 = u48;
+	unsigned int u4c2 = m_fFalloff;
 	apArg1->u4c = u4c2;
 }
 }   // namespace ns_NiPSysDragModifier_CopyMembers

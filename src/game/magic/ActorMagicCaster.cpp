@@ -1334,6 +1334,7 @@ struct ActorMagicCaster
 	BGSArtObjectCloneTask* pb0;
 	char padb8[0x40];
 	unsigned int uf8;
+    void DetachCastingArt(unsigned char auiArg1);
 };
 
 class BGSArtObjectCloneTask
@@ -1353,30 +1354,30 @@ void IAnimationGraphManagerHolder_ClearAnimationGraphManager(void*);
 void ActorMagicCaster_DetachEnchantmentVisuals(ActorMagicCaster*);
 void IOManager_TryCancelTask(unsigned __int64, BGSArtObjectCloneTask*, unsigned int);
 
-void ActorMagicCaster_DetachCastingArt(ActorMagicCaster* apThis, unsigned char auiArg1)
+void ActorMagicCaster::DetachCastingArt(unsigned char auiArg1)
 {
-	if (((unsigned char)(apThis->uf8 >> 3) & 1))
+	if (((unsigned char)(uf8 >> 3) & 1))
 	{
 	ActorMagicCaster_DetachLight();
-	BGSAttachTechniques_DetachItem(&apThis->k68);
-	apThis->uf8 = apThis->uf8 & 0xfffffff7;
+	BGSAttachTechniques_DetachItem(&k68);
+	uf8 = uf8 & 0xfffffff7;
 	}
 	if ((unsigned char)((unsigned char)auiArg1))
 	{
-	apThis->k68.V1();
-	SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(&apThis->k48);
-	IAnimationGraphManagerHolder_ClearAnimationGraphManager(&apThis->k48);
+	k68.V1();
+	SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(&k48);
+	IAnimationGraphManagerHolder_ClearAnimationGraphManager(&k48);
 	}
-	ActorMagicCaster_DetachEnchantmentVisuals(apThis);
-	BGSArtObjectCloneTask* pb02 = apThis->pb0;
+	ActorMagicCaster_DetachEnchantmentVisuals(this);
+	BGSArtObjectCloneTask* pb02 = pb0;
 	if (pb02)
 	{
 	IOManager_TryCancelTask(pIOManager_2, pb02, 0);
 	}
-	BGSArtObjectCloneTask* pb03 = apThis->pb0;
+	BGSArtObjectCloneTask* pb03 = pb0;
 	if (pb03)
 	{
-	apThis->pb0 = 0;
+	pb0 = 0;
 	if (!_InterlockedDecrement(&pb03->u30))
 	{
 	pb03->V0(1);
@@ -2145,14 +2146,15 @@ struct ActorMagicCaster
 {
     unsigned char reserved[0xf4];
     unsigned int eCastingSource;
+    void* GetReleaseEvent() const;
 };
 
 // ActorMagicCaster::GetReleaseEvent  // src: PDB 1.10.155
 // Returns the release event name for the current casting hand; the shared
 // empty string covers the remaining casting sources.
-void* ActorMagicCaster_GetReleaseEvent(const ActorMagicCaster* pThis)
+void* ActorMagicCaster::GetReleaseEvent() const
 {
-    unsigned int source = pThis->eCastingSource;
+    unsigned int source = eCastingSource;
     switch (source)
     {
     case 0:

@@ -405,13 +405,14 @@ struct BSGFxDisplayObject
 	unsigned __int64 pObjectInterface;
 	char pad10[0x8];
 	unsigned __int64 mValue;
+    void GotoAndPlay(unsigned __int64 auiArg1);
 };
 
 void Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_char(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
 
-void BSGFxDisplayObject_GotoAndPlay(BSGFxDisplayObject* apThis, unsigned __int64 auiArg1)
+void BSGFxDisplayObject::GotoAndPlay(unsigned __int64 auiArg1)
 {
-	Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_char(apThis->pObjectInterface, apThis->mValue, auiArg1, 0);
+	Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_char(pObjectInterface, mValue, auiArg1, 0);
 }
 }   // namespace ns_BSGFxDisplayObject_GotoAndPlay
 
@@ -446,13 +447,14 @@ struct BSGFxDisplayObject
 	unsigned __int64 pObjectInterface;
 	char pad10[0x8];
 	unsigned __int64 mValue;
+    void GotoAndPlayI(unsigned int auiArg1);
 };
 
 void Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_uint(unsigned __int64, unsigned __int64, unsigned int, unsigned int);
 
-void BSGFxDisplayObject_GotoAndPlayI(BSGFxDisplayObject* apThis, unsigned int auiArg1)
+void BSGFxDisplayObject::GotoAndPlayI(unsigned int auiArg1)
 {
-	Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_uint(apThis->pObjectInterface, apThis->mValue, (unsigned int)auiArg1, 0);
+	Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_uint(pObjectInterface, mValue, (unsigned int)auiArg1, 0);
 }
 }   // namespace ns_BSGFxDisplayObject_GotoAndPlayI
 
@@ -541,6 +543,7 @@ struct BSGFxDisplayObject
     void* pObjectInterface; // +0x8
     uint8_t pad10[0x8];
     void* mValue; // +0x18
+    int SetTextHTML(Object* apArg2);
 };
 
 struct Object3
@@ -564,14 +567,14 @@ unsigned char Scaleform_GFx_Value_ObjectInterface_SetMember(void*, void*, const 
 int Scaleform_GFx_Value_ObjectInterface_SetText(void*, void*, const char*, unsigned char);
 void* BSGFxObject_CreateManagedString(void*, void*, Object*);
 
-int BSGFxDisplayObject_SetTextHTML(BSGFxDisplayObject* apArg1, Object* apArg2)
+int BSGFxDisplayObject::SetTextHTML(Object* apArg2)
 {
     {
         StackObj30 tmp;
         if (apArg2 != 0 && apArg2->m0 != 0)
         {
-            void* result = BSGFxObject_CreateManagedString(&apArg1->pObjectInterface, &tmp, apArg2);
-            Object3* sub = (Object3*)&apArg1->pObjectInterface;
+            void* result = BSGFxObject_CreateManagedString(&pObjectInterface, &tmp, apArg2);
+            Object3* sub = (Object3*)&pObjectInterface;
             unsigned char result2 = Scaleform_GFx_Value_ObjectInterface_SetMember(sub->m0, sub->m10, "htmlText", result, ((sub->m8 & 0x8f) == 0xa));
             if ((((uint8_t)(tmp.m8 >> 6) & 1)) != 0)
             {
@@ -580,7 +583,7 @@ int BSGFxDisplayObject_SetTextHTML(BSGFxDisplayObject* apArg1, Object* apArg2)
             return result2;
         }
     }
-    return Scaleform_GFx_Value_ObjectInterface_SetText(apArg1->pObjectInterface, apArg1->mValue, " ", 1);
+    return Scaleform_GFx_Value_ObjectInterface_SetText(pObjectInterface, mValue, " ", 1);
 }
 }   // namespace ns_BSGFxDisplayObject_SetTextHTML
 
@@ -811,15 +814,16 @@ struct BSGFxDisplayObjectScopedUpdate {
     double DisplayInfoUpdate_Rotation;   // +0x100
     uint8_t m_pad108[0xbc];
     uint16_t DisplayInfoUpdate_VarsSet; // +0x1c4
+    void SetRotation(float value);
 };
 
 // Updates the cached value when it changes by more than the tolerance.
 // src: reasoned name
-void BSGFxDisplayObjectScopedUpdate_SetRotation(BSGFxDisplayObjectScopedUpdate* self, float value)
+void BSGFxDisplayObjectScopedUpdate::SetRotation(float value)
 {
-    if (Abs(value - (float)self->BeginningDisplayInfo_Rotation) > real_38d1b717) {
-        self->DisplayInfoUpdate_VarsSet |= 4;
-        self->DisplayInfoUpdate_Rotation = value;
+    if (Abs(value - (float)BeginningDisplayInfo_Rotation) > real_38d1b717) {
+        DisplayInfoUpdate_VarsSet |= 4;
+        DisplayInfoUpdate_Rotation = value;
     }
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetRotation
@@ -853,17 +857,18 @@ struct BSGFxDisplayObjectScopedUpdate
     double DisplayInfoUpdate_XRotation;
     uint8_t unknown130[0x94];
     uint16_t DisplayInfoUpdate_VarsSet;
+    void SetXRotation(float secondValue);
 };
 
-void BSGFxDisplayObjectScopedUpdate_SetXRotation(BSGFxDisplayObjectScopedUpdate* object, float secondValue)
+void BSGFxDisplayObjectScopedUpdate::SetXRotation(float secondValue)
 {
-    double firstValue = object->BeginningDisplayInfo_XRotation;
+    double firstValue = BeginningDisplayInfo_XRotation;
     float diff = secondValue - (float)firstValue;
     diff = diff < 0 ? -diff : diff;
     if (diff > real_38d1b717)
     {
-        object->DisplayInfoUpdate_VarsSet |= 0x100;
-        object->DisplayInfoUpdate_XRotation = secondValue;
+        DisplayInfoUpdate_VarsSet |= 0x100;
+        DisplayInfoUpdate_XRotation = secondValue;
     }
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetXRotation
@@ -1043,12 +1048,13 @@ struct Value
 	unsigned __int64 pObjectInterface;
 	char pad08[0x8];
 	unsigned __int64 mValue;
+    void AttachMovie(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5);
 };
 
 void Scaleform_GFx_Value_ObjectInterface_AttachMovie(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 
-void Scaleform_GFx_Value_AttachMovie(Value* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
+void Value::AttachMovie(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_GFx_Value_ObjectInterface_AttachMovie(apThis->pObjectInterface, apThis->mValue, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	Scaleform_GFx_Value_ObjectInterface_AttachMovie(pObjectInterface, mValue, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
 }
 }   // namespace ns_Scaleform_GFx_Value_AttachMovie

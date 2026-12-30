@@ -134,15 +134,16 @@ struct UIBlurManager {
     char prefix[0x18];
     void* pBlurEffect;
     uint32_t uiBlurCount;
+    void EndSaveGame() const;
 };
 
 struct Node;
 Node* ImageSpaceModifierInstanceForm_Trigger(void* handle, float scale, void* argument);
 
-void UIBlurManager_EndSaveGame(const UIBlurManager* source)
+void UIBlurManager::EndSaveGame() const
 {
-    if (source->uiBlurCount > 0)
-        ImageSpaceModifierInstanceForm_Trigger(source->pBlurEffect, 1.0f, 0);
+    if (uiBlurCount > 0)
+        ImageSpaceModifierInstanceForm_Trigger(pBlurEffect, 1.0f, 0);
 }
 }   // namespace ns_UIBlurManager_EndSaveGame
 
@@ -159,15 +160,16 @@ struct UIBlurManager
     uint64_t unk10;
     void* pBlurEffect;
     uint32_t uiBlurCount;
+    void IncrementBlurCount();
 };
 
-void UIBlurManager_IncrementBlurCount(UIBlurManager* owner)
+void UIBlurManager::IncrementBlurCount()
 {
-    if (owner->uiBlurCount == 0)
+    if (uiBlurCount == 0)
     {
-        ImageSpaceModifierInstanceForm_Trigger(owner->pBlurEffect, real_3f800000, false);
+        ImageSpaceModifierInstanceForm_Trigger(pBlurEffect, real_3f800000, false);
     }
-    owner->uiBlurCount++;
+    uiBlurCount++;
 }
 }   // namespace ns_UIBlurManager_IncrementBlurCount
 

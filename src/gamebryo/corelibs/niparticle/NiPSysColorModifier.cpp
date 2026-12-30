@@ -153,14 +153,16 @@ public:
     ColorDataPtr colorData;
     uint32_t firstKey;
     uint32_t lastKey;
+public:
+    void CopyMembers(NiPSysColorModifier* clone);
 };
 
 void NiPSysModifier_CopyMembers(NiPSysColorModifier* self, NiPSysColorModifier* clone);
 
-void NiPSysColorModifier_CopyMembers(NiPSysColorModifier* self, NiPSysColorModifier* clone)
+void NiPSysColorModifier::CopyMembers(NiPSysColorModifier* clone)
 {
-    NiPSysModifier_CopyMembers(self, clone);
-    clone->colorData = self->colorData.p;
+    NiPSysModifier_CopyMembers(this, clone);
+    clone->colorData = colorData.p;
     clone->firstKey = 0;
     clone->lastKey = 0;
     NiColorData* c = clone->colorData.p;

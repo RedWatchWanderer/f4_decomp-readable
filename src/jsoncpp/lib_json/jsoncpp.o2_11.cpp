@@ -24,16 +24,17 @@ struct BuiltStyledStreamWriter {
     void* indentation___Bx__Ptr;
     void* field58;
     void* indentation___Mysize;
+    void writeIndent();
 };
 
 extern "C" void* std_operator_cast_std_char_traits_char_jsoncpp(void* p, char c);
 extern "C" void std_operator_cast_char_std_char_traits_char_std_allocator_char(void* p, void* sub);
 
 // Runs the second-stage handler on the embedded subobject when the object is active.
-void Json_BuiltStyledStreamWriter_writeIndent(BuiltStyledStreamWriter* self)
+void BuiltStyledStreamWriter::writeIndent()
 {
-    if (self->indentation___Mysize)
-        std_operator_cast_char_std_char_traits_char_std_allocator_char(std_operator_cast_std_char_traits_char_jsoncpp(self->sout_, 10), &self->indentString_);
+    if (indentation___Mysize)
+        std_operator_cast_char_std_char_traits_char_std_allocator_char(std_operator_cast_std_char_traits_char_jsoncpp(sout_, 10), &indentString_);
 }
 }   // namespace ns_Json_BuiltStyledStreamWriter_writeIndent
 

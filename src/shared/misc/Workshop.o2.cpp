@@ -12055,6 +12055,7 @@ struct PowerGrid
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
+    void CollectGridSaveArray(void* apArg2);
 };
 
 struct Object2
@@ -12077,7 +12078,7 @@ struct StackObj20
 extern unsigned char std_Func_impl_vftable_lambda_a3113fde[];
 void* BSTScatterTableBase_ForEachImpl_BSTSet(void*, void*);
 
-void PowerUtils_PowerGrid_CollectGridSaveArray(PowerGrid* apArg1, void* apArg2)
+void PowerGrid::CollectGridSaveArray(void* apArg2)
 {
     StackObj20 tmp;
     void* tmp2;
@@ -12085,7 +12086,7 @@ void PowerUtils_PowerGrid_CollectGridSaveArray(PowerGrid* apArg1, void* apArg2)
     tmp.m0 = std_Func_impl_vftable_lambda_a3113fde;
     tmp.m18 = (Object2*)&tmp;
     tmp2 = &tmp;
-    BSTScatterTableBase_ForEachImpl_BSTSet(&apArg1->m8, &tmp2);
+    BSTScatterTableBase_ForEachImpl_BSTSet(&m8, &tmp2);
     if (tmp.m18 != 0)
     {
         tmp.m18->vf4((tmp.m18 != (void*)&tmp));
@@ -13444,11 +13445,12 @@ extern "C" void TESForm_GetFormByNumericID(int);
 
 struct GridAdjacencyMapNode {
     int uiFormID;
+    void GetObjectReference();
 };
 
-void PowerUtils_GridAdjacencyMapNode_GetObjectReference(GridAdjacencyMapNode* self)
+void GridAdjacencyMapNode::GetObjectReference()
 {
-    TESForm_GetFormByNumericID(self->uiFormID);
+    TESForm_GetFormByNumericID(uiFormID);
 }
 }   // namespace ns_PowerUtils_GridAdjacencyMapNode_GetObjectReference
 
@@ -13523,9 +13525,10 @@ namespace ns_TESObjectREFR_GetRelevantWaterType {
 struct TESObjectREFR {
     char m_pad_0x0[0xf0];
     char* pLoadedData;
+    void* GetRelevantWaterType();
 };
 
-void* TESObjectREFR_GetRelevantWaterType(TESObjectREFR* self) { return self->pLoadedData ? *(void**)(self->pLoadedData + 0x10) : 0; }
+void* TESObjectREFR::GetRelevantWaterType() { return pLoadedData ? *(void**)(pLoadedData + 0x10) : 0; }
 }   // namespace ns_TESObjectREFR_GetRelevantWaterType
 
 // @f4 0x140243a70
@@ -13533,9 +13536,10 @@ namespace ns_NiAVObject_GetWorldBoundRadius {
 struct NiAVObject {
     char m_pad_0x0[0xbc];
     float m_kWorldBound_m_fRadius;
+    float GetWorldBoundRadius();
 };
 
-float NiAVObject_GetWorldBoundRadius(NiAVObject* self) { return self->m_kWorldBound_m_fRadius; }
+float NiAVObject::GetWorldBoundRadius() { return m_kWorldBound_m_fRadius; }
 }   // namespace ns_NiAVObject_GetWorldBoundRadius
 
 // @f4 0x140243a80
@@ -14456,16 +14460,17 @@ struct PowerGrid {
     uint64_t unk38;
     uint64_t unk40;
     uint32_t LoadElement;
+    void LoadNode(void* src);
 };
 
 void TESFile_GetChunkData_uint(void* dest, void* src, uint32_t size);
 
-void PowerUtils_PowerGrid_LoadNode(PowerGrid* list, void* src)
+void PowerGrid::LoadNode(void* src)
 {
-    uint32_t index = list->LoadElement;
-    Entry* slot = list->LoadGameDataA_pBuffer + index;
+    uint32_t index = LoadElement;
+    Entry* slot = LoadGameDataA_pBuffer + index;
     TESFile_GetChunkData_uint(src, slot, 12);
-    list->LoadElement++;
+    LoadElement++;
 }
 }   // namespace ns_PowerUtils_PowerGrid_LoadNode
 

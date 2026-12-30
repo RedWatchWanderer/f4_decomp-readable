@@ -1428,12 +1428,13 @@ struct IMovementState
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
+    void GetSprinting();
 };
 
 
-void IMovementState_GetSprinting(IMovementState* apArg1)
+void IMovementState::GetSprinting()
 {
-    apArg1->vf31();
+    vf31();
 }
 }   // namespace ns_IMovementState_GetSprinting
 

@@ -82,15 +82,16 @@ struct NiPSysAirFieldModifier
 {
 	char pad00[0x60];
 	NiPoint3 m_kDirection;
+    void CopyMembers(unsigned __int64 auiArg1);
 };
 
 void NiPSysFieldModifier_CopyMembers();
 void NiPSysAirFieldModifier_SetDirection(unsigned __int64, void*);
 
-void NiPSysAirFieldModifier_CopyMembers(NiPSysAirFieldModifier* apThis, unsigned __int64 auiArg1)
+void NiPSysAirFieldModifier::CopyMembers(unsigned __int64 auiArg1)
 {
 	NiPSysFieldModifier_CopyMembers();
-	NiPSysAirFieldModifier_SetDirection(auiArg1, &apThis->m_kDirection);
+	NiPSysAirFieldModifier_SetDirection(auiArg1, &m_kDirection);
 }
 }   // namespace ns_NiPSysAirFieldModifier_CopyMembers
 

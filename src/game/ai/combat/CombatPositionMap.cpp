@@ -89,15 +89,16 @@ struct CombatPosition {
     float Location_y;
     float Location_z;
     float fRadius;
+    void SaveGame(Writer* writer);
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(void* writer, uint32_t size);
 
-void CombatPosition_SaveGame(CombatPosition* value, Writer* writer)
+void CombatPosition::SaveGame(Writer* writer)
 {
-    float x = value->Location_x;
-    float y = value->Location_y;
-    float z = value->Location_z;
+    float x = Location_x;
+    float y = Location_y;
+    float z = Location_z;
 
     uint32_t end = writer->used + 12;
     if (end > writer->capacity)
@@ -109,7 +110,7 @@ void CombatPosition_SaveGame(CombatPosition* value, Writer* writer)
     at[2] = z;
     writer->used = end;
 
-    float w = value->fRadius;
+    float w = fRadius;
     end = writer->used + 4;
     if (end > writer->capacity)
         BGSSaveGameBuffer_ExpandBuffer(writer, end);
@@ -2555,12 +2556,13 @@ namespace ns_PlayerCharacter_QBulletAutoAim {
 struct PlayerCharacter {
     char unk00[0x720];
     char member[1];  // 720
+    void* QBulletAutoAim();
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* PlayerCharacter_QBulletAutoAim(PlayerCharacter* owner)
+void* PlayerCharacter::QBulletAutoAim()
 {
-    return owner->member;
+    return member;
 }
 }   // namespace ns_PlayerCharacter_QBulletAutoAim
 
@@ -2669,11 +2671,13 @@ char BSTScatterTableBase_QContainsKeyImpl_CombatPositionMap(HashMap* map, Key* k
 
 // @f4 0x1408c3f30
 namespace ns_CombatInventory_QRawMaxRange {
-struct CombatInventory { unsigned char unknown[0x1b0]; float first; float unknown2[2]; float second; };
+    struct CombatInventory { unsigned char unknown[0x1b0]; float first; float unknown2[2]; float second;
+    float QRawMaxRange() const;
+};
 
-float CombatInventory_QRawMaxRange(const CombatInventory* self)
+float CombatInventory::QRawMaxRange() const
 {
-    return self->first - self->second;
+    return first - second;
 }
 }   // namespace ns_CombatInventory_QRawMaxRange
 

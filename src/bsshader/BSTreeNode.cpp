@@ -552,17 +552,18 @@ struct BSTreeNode
 	unsigned int kTrunkBones_iSize;
 	char pad204[0x14];
 	unsigned int kBranchBones_iSize;
+    unsigned int KillSkinnedTreeData();
 };
 
-unsigned int BSTreeNode_KillSkinnedTreeData(BSTreeNode* apThis)
+unsigned int BSTreeNode::KillSkinnedTreeData()
 {
-	apThis->uiNumBranchesToAnimate = 0;
-	if (apThis->kTrunkBones_pBuffer)
+	uiNumBranchesToAnimate = 0;
+	if (kTrunkBones_pBuffer)
 	{
-	apThis->kTrunkBones_iSize = 0;
+	kTrunkBones_iSize = 0;
 	}
-	apThis->kTrunkBones_iSize = 0;
-	apThis->kBranchBones_iSize = 0;
+	kTrunkBones_iSize = 0;
+	kBranchBones_iSize = 0;
 	return 0;
 }
 }   // namespace ns_BSTreeNode_KillSkinnedTreeData
@@ -721,6 +722,7 @@ struct BSTreeNode {
     char pad00[0x1f0];
     char first[0x18];   // 1F0
     char second[1];     // 208
+    void* FindBones(void* target);
 };
 struct Pair {
     void* first;
@@ -729,11 +731,11 @@ struct Pair {
 void* BSVisit_TraverseScenegraphAVObjects_DoFindBones(void* target, Pair* pair);
 
 // Calls BSVisit_TraverseScenegraphAVObjects_DoFindBones for the target with the object's two members at +0x1f0 and +0x208.
-void* BSTreeNode_FindBones(BSTreeNode* object, void* target)
+void* BSTreeNode::FindBones(void* target)
 {
     Pair pair;
-    pair.first = object->first;
-    pair.second = object->second;
+    pair.first = first;
+    pair.second = second;
     return BSVisit_TraverseScenegraphAVObjects_DoFindBones(target, &pair);
 }
 }   // namespace ns_BSTreeNode_FindBones
@@ -1134,15 +1136,16 @@ namespace ns_BSFadeNode_SetMeshLODUseBoundScale {
 struct BSFadeNode {
     char pad00[0x108];
     uint64_t m_uFlags;  // 108
+    void SetMeshLODUseBoundScale(bool set);
 };
 
 // Sets or clears bit 32 of the flags at +0x108.
-void BSFadeNode_SetMeshLODUseBoundScale(BSFadeNode* object, bool set)
+void BSFadeNode::SetMeshLODUseBoundScale(bool set)
 {
     if (set) {
-        object->m_uFlags |= 0x100000000ull;
+        m_uFlags |= 0x100000000ull;
     } else {
-        object->m_uFlags &= ~0x100000000ull;
+        m_uFlags &= ~0x100000000ull;
     }
 }
 }   // namespace ns_BSFadeNode_SetMeshLODUseBoundScale

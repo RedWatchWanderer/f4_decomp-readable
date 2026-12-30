@@ -490,13 +490,15 @@ int BSString::Format(char* fmt, va_list args) {
 namespace ns_BSSystemFile_Write {
 extern "C" uint32_t BSSystemFile_DoWrite();
 
-struct BSSystemFile { uint32_t v; };
+    struct BSSystemFile { uint32_t v;
+    void Write();
+};
 
-void BSSystemFile_Write(BSSystemFile* self)
+void BSSystemFile::Write()
 {
     uint32_t r = BSSystemFile_DoWrite();
-    self->v &= 0x80000000;
-    self->v |= r;
+    v &= 0x80000000;
+    v |= r;
 }
 }   // namespace ns_BSSystemFile_Write
 

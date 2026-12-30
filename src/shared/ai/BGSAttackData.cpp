@@ -1971,8 +1971,9 @@ struct BGSAttackDataMap {
     char m_pad_0x0[0x1c];
     int AttackDataMap_uiSize;
     int AttackDataMap_uiFree;
+    int QAttackDataCount();
 };
-int BGSAttackDataMap_QAttackDataCount(BGSAttackDataMap* self) { return self->AttackDataMap_uiSize - self->AttackDataMap_uiFree; }
+int BGSAttackDataMap::QAttackDataCount() { return AttackDataMap_uiSize - AttackDataMap_uiFree; }
 }   // namespace ns_BGSAttackDataMap_QAttackDataCount
 
 // @f4 0x1406a64c0
@@ -1983,10 +1984,11 @@ struct BGSAttackData {
     uint64_t Event;
     uint64_t unk18;
     void* Data_pAttackSpell;
+    void* QAttackSpell();
 };
 
-void* BGSAttackData_QAttackSpell(BGSAttackData* self) {
-    return self->Data_pAttackSpell;
+void* BGSAttackData::QAttackSpell() {
+    return Data_pAttackSpell;
 }
 }   // namespace ns_BGSAttackData_QAttackSpell
 
@@ -2039,10 +2041,11 @@ struct BGSAttackData {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
+    void* QEvent();
 };
 
-void* BGSAttackData_QEvent(BGSAttackData* self) {
-    return &self->unk10;
+void* BGSAttackData::QEvent() {
+    return &unk10;
 }
 }   // namespace ns_BGSAttackData_QEvent
 
@@ -2072,10 +2075,11 @@ struct ClipGeneratorData {
     uint64_t unk08;
     uint8_t EventCount;
     uint8_t Mirrored;
+    unsigned int QMirrored();
 };
 
-unsigned int ClipGeneratorData_QMirrored(ClipGeneratorData* self) {
-    return self->Mirrored;
+unsigned int ClipGeneratorData::QMirrored() {
+    return Mirrored;
 }
 }   // namespace ns_ClipGeneratorData_QMirrored
 
@@ -2100,10 +2104,11 @@ struct BGSAttackData {
     uint64_t unk48;
     uint64_t pWeaponEquipSlot;
     void* pRequiredEquipSlot;
+    void* QRequiredEquipSlot();
 };
 
-void* BGSAttackData_QRequiredEquipSlot(BGSAttackData* self) {
-    return self->pRequiredEquipSlot;
+void* BGSAttackData::QRequiredEquipSlot() {
+    return pRequiredEquipSlot;
 }
 }   // namespace ns_BGSAttackData_QRequiredEquipSlot
 
@@ -2156,10 +2161,11 @@ namespace ns_BoundAnimationData_QTranslation {
 struct BoundAnimationData {
     uint64_t unk00;
     uint8_t unk08;
+    void* QTranslation();
 };
 
-void* BoundAnimationData_QTranslation(BoundAnimationData* self) {
-    return &self->unk08;
+void* BoundAnimationData::QTranslation() {
+    return &unk08;
 }
 }   // namespace ns_BoundAnimationData_QTranslation
 
@@ -2201,10 +2207,11 @@ struct BGSAttackData {
     uint64_t unk40;
     uint64_t unk48;
     void* pWeaponEquipSlot;
+    void* QWeaponEquipSlot();
 };
 
-void* BGSAttackData_QWeaponEquipSlot(BGSAttackData* self) {
-    return self->pWeaponEquipSlot;
+void* BGSAttackData::QWeaponEquipSlot() {
+    return pWeaponEquipSlot;
 }
 }   // namespace ns_BGSAttackData_QWeaponEquipSlot
 

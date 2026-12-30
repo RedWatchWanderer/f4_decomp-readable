@@ -1104,6 +1104,7 @@ struct SortKey
 {
 	SortKeyInterface* pImpl;
 	unsigned __int64 Data;
+    void UpdateBundleEntry(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4);
 };
 
 class SortKeyInterface
@@ -1117,9 +1118,9 @@ public:
 	virtual void V4(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 };
 
-void Scaleform_Render_SortKey_UpdateBundleEntry(SortKey* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+void SortKey::UpdateBundleEntry(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
-	apThis->pImpl->V4(apThis->Data, auiArg1, auiArg2, auiArg3, auiArg4);
+	pImpl->V4(Data, auiArg1, auiArg2, auiArg3, auiArg4);
 }
 }   // namespace ns_Scaleform_Render_SortKey_UpdateBundleEntry
 

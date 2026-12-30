@@ -96,6 +96,7 @@ struct NiBSPNode
 	unsigned int u144;
 	unsigned int u148;
 	unsigned int m_kModelPlane_m_fConstant;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -109,13 +110,13 @@ struct Arg1
 
 void NiNode_CopyMembers();
 
-void NiBSPNode_CopyMembers(NiBSPNode* apThis, Arg1* apArg1)
+void NiBSPNode::CopyMembers(Arg1* apArg1)
 {
 	NiNode_CopyMembers();
-	apArg1->u140 = apThis->u140;
-	apArg1->u144 = apThis->u144;
-	apArg1->u148 = apThis->u148;
-	unsigned int u14c2 = apThis->m_kModelPlane_m_fConstant;
+	apArg1->u140 = u140;
+	apArg1->u144 = u144;
+	apArg1->u148 = u148;
+	unsigned int u14c2 = m_kModelPlane_m_fConstant;
 	apArg1->u14c = u14c2;
 }
 }   // namespace ns_NiBSPNode_CopyMembers

@@ -3383,10 +3383,11 @@ struct RawProfileCallQuery {
     uint64_t sScriptName;
     uint64_t sStateName;
     uint8_t unk28;
+    void* GetFunctionName();
 };
 
-void* GameScript_RawProfileCallQuery_GetFunctionName(RawProfileCallQuery* self) {
-    return &self->unk28;
+void* RawProfileCallQuery::GetFunctionName() {
+    return &unk28;
 }
 }   // namespace ns_GameScript_RawProfileCallQuery_GetFunctionName
 
@@ -3538,10 +3539,11 @@ struct RawProfileCallQuery {
     uint64_t kSelfVar_VarType;
     uint64_t kSelfVar_uiValue;
     uint8_t unk18;
+    void* GetScriptName();
 };
 
-void* GameScript_RawProfileCallQuery_GetScriptName(RawProfileCallQuery* self) {
-    return &self->unk18;
+void* RawProfileCallQuery::GetScriptName() {
+    return &unk18;
 }
 }   // namespace ns_GameScript_RawProfileCallQuery_GetScriptName
 
@@ -3568,10 +3570,11 @@ namespace ns_GameScript_RawProfileCallQuery_GetSelfVariable {
 struct RawProfileCallQuery {
     char m_pad_0[0x8];
     char m_arr[1];
+    void GetSelfVariable(unsigned __int64 a);
 };
 
 extern "C" void BSScript_Variable_Assign(unsigned __int64, void*);
-void GameScript_RawProfileCallQuery_GetSelfVariable(RawProfileCallQuery* self, unsigned __int64 a) { BSScript_Variable_Assign(a, self->m_arr); }
+void RawProfileCallQuery::GetSelfVariable(unsigned __int64 a) { BSScript_Variable_Assign(a, m_arr); }
 }   // namespace ns_GameScript_RawProfileCallQuery_GetSelfVariable
 
 // @f4 0x141347f20
@@ -3594,10 +3597,11 @@ struct RawProfileCallQuery {
     uint64_t kSelfVar_uiValue;
     uint64_t sScriptName;
     uint8_t unk20;
+    void* GetStateName();
 };
 
-void* GameScript_RawProfileCallQuery_GetStateName(RawProfileCallQuery* self) {
-    return &self->unk20;
+void* RawProfileCallQuery::GetStateName() {
+    return &unk20;
 }
 }   // namespace ns_GameScript_RawProfileCallQuery_GetStateName
 

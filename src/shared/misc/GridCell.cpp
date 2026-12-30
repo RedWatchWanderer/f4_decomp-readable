@@ -206,11 +206,12 @@ struct CellGrid {
 struct GridCellArray {
     uint8_t pad00[0x10];
     CellGrid grid;
+    bool GetAttached(uint32_t x, uint32_t y);
 };
 
-bool GridCellArray_GetAttached(GridCellArray* self, uint32_t x, uint32_t y)
+bool GridCellArray::GetAttached(uint32_t x, uint32_t y)
 {
-    TESObjectCELL* cell = *self->grid.GetSlot(x, y);
+    TESObjectCELL* cell = *grid.GetSlot(x, y);
     if (cell != 0) {
         return cell->cellState == 8;
     }
@@ -256,11 +257,12 @@ struct GridCellArray
     uint32_t QueuedAttachA_iSize;
     uint8_t unknown03c[0x14];
     uint32_t QueuedDetachA_iSize;
+    bool HasPendingAttachDetach();
 };
 
-bool GridCellArray_HasPendingAttachDetach(GridCellArray* object)
+bool GridCellArray::HasPendingAttachDetach()
 {
-    if (object->QueuedDetachA_iSize == 0 && object->QueuedAttachA_iSize == 0)
+    if (QueuedDetachA_iSize == 0 && QueuedAttachA_iSize == 0)
         return false;
     return true;
 }
@@ -513,22 +515,23 @@ struct GridCellArray {
     uint32_t iDimension;
     uint8_t unk14[4];
     void** pGridCellA;
+    void UpdateDistantLandBlending();
 };
 
 void* TESObjectCELL_GetLand(void* object);
 void TESObjectLAND_InitDistantTextureBlending(void* object);
 
-void GridCellArray_UpdateDistantLandBlending(GridCellArray* grid)
+void GridCellArray::UpdateDistantLandBlending()
 {
-    uint32_t size = grid->iDimension;
+    uint32_t size = iDimension;
     for (uint32_t row = 0; row < size; ++row)
     {
         for (uint32_t col = 0; col < size; ++col)
         {
-            uint32_t count = grid->iDimension;
+            uint32_t count = iDimension;
             if (row >= count || col >= count)
                 continue;
-            void** cell = &grid->pGridCellA[row * count + col];
+            void** cell = &pGridCellA[row * count + col];
             if (cell == 0)
                 continue;
             void* object = *cell;
@@ -562,19 +565,20 @@ struct GridCellArray
             return NULL;
         return &pGridCellA[iRow * iDimension + iColumn];
     }
+    void RunReferenceMovement(void* pArg);
 };
 
 // Applies the grid node to the argument.  src: reasoned name
 extern "C" void TESObjectCELL_RunReferenceMovement(GridNode* pNode, void* pArg);
 
 // Visits every populated cell of the square grid.  src: reasoned name
-void GridCellArray_RunReferenceMovement(GridCellArray* pGrid, void* pArg)
+void GridCellArray::RunReferenceMovement(void* pArg)
 {
-    for (uint32_t iRow = 0; iRow < pGrid->iDimension; ++iRow)
+    for (uint32_t iRow = 0; iRow < iDimension; ++iRow)
     {
-        for (uint32_t iColumn = 0; iColumn < pGrid->iDimension; ++iColumn)
+        for (uint32_t iColumn = 0; iColumn < iDimension; ++iColumn)
         {
-            GridNode** ppCell = pGrid->Get(iRow, iColumn);
+            GridNode** ppCell = Get(iRow, iColumn);
             if (ppCell != NULL && *ppCell != NULL)
                 TESObjectCELL_RunReferenceMovement(*ppCell, pArg);
         }
@@ -722,22 +726,23 @@ struct GridCellArray
 {
 	char pad00[0x20];
 	unsigned int CellAttachDetachQueueDisabled;
+    void EnableQueuedCellAttachDetach(unsigned char auiArg1);
 };
 
 void GridCellArray_PerformQueuedCellAttachDetach(GridCellArray*, unsigned char);
 
-void GridCellArray_EnableQueuedCellAttachDetach(GridCellArray* apThis, unsigned char auiArg1)
+void GridCellArray::EnableQueuedCellAttachDetach(unsigned char auiArg1)
 {
 	if ((unsigned char)auiArg1)
 	{
-	--apThis->CellAttachDetachQueueDisabled;
+	--CellAttachDetachQueueDisabled;
 	return;
 	}
-	if (!apThis->CellAttachDetachQueueDisabled)
+	if (!CellAttachDetachQueueDisabled)
 	{
-	GridCellArray_PerformQueuedCellAttachDetach(apThis, 1);
+	GridCellArray_PerformQueuedCellAttachDetach(this, 1);
 	}
-	++apThis->CellAttachDetachQueueDisabled;
+	++CellAttachDetachQueueDisabled;
 }
 }   // namespace ns_GridCellArray_EnableQueuedCellAttachDetach
 

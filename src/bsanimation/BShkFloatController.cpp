@@ -22,14 +22,15 @@ struct FloatValueContext {
 struct BShkFloatController {
     uint8_t pad00[0x8];
     uint32_t uiSource;
+    float GetRawValue(const FloatValueContext* context) const;
 };
 
-float BShkFloatController_GetRawValue(const BShkFloatController* controller, const FloatValueContext* context) {
+float BShkFloatController::GetRawValue(const FloatValueContext* context) const {
     const FloatValueTable* table = context->table;
-    if (controller->uiSource < static_cast<uint32_t>(table->count)) {
+    if (uiSource < static_cast<uint32_t>(table->count)) {
         const float* values = reinterpret_cast<const float*>(
             reinterpret_cast<const char*>(table) + table->valuesOffset);
-        return values[controller->uiSource];
+        return values[uiSource];
     }
     return 0.0f;
 }
@@ -42,12 +43,13 @@ struct TrackHeader {
 
 struct hkbGeneratorOutput {
     TrackHeader* m_tracks;  // 00
+    TrackHeader* accessTrackHeader(int i) const;
 };
 
 // src: reasoned; address of element i + 1 (the first element is a header). Name unknown.
-TrackHeader* hkbGeneratorOutput_accessTrackHeader(const hkbGeneratorOutput* array, int i)
+TrackHeader* hkbGeneratorOutput::accessTrackHeader(int i) const
 {
-    return array->m_tracks + i + 1;
+    return m_tracks + i + 1;
 }
 
 // @f4 0x1416e6f20

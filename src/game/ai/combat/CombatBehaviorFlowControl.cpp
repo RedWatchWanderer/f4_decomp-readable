@@ -601,10 +601,11 @@ typedef float (*VFunc)(void* self);
 struct RandomChoiceChildSelector
 {
     uint8_t m_auGap00[8];
+    int SelectChild(CombatBehaviorTreeNode* object);
 };
 
 // src: reasoned name — compares the object's value with the global one.
-int RandomChoiceChildSelector_SelectChild(RandomChoiceChildSelector* self, CombatBehaviorTreeNode* object)
+int RandomChoiceChildSelector::SelectChild(CombatBehaviorTreeNode* object)
 {
     float a = ((VFunc*)*(void***)object)[10](object);
     float b = BSRandom_Float0To1();
@@ -1201,15 +1202,16 @@ struct CombatBehaviorSpawnParallel
 {
 	char pad00[0x20];
 	Member20_Object k20;
+    void LoadGame(unsigned __int64 auiArg1);
 };
 
 void CombatBehaviorParallel_LoadGame();
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void CombatBehaviorSpawnParallel_LoadGame(CombatBehaviorSpawnParallel* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorSpawnParallel::LoadGame(unsigned __int64 auiArg1)
 {
 	CombatBehaviorParallel_LoadGame();
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k20, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k20, 4, 4);
 }
 }   // namespace ns_CombatBehaviorSpawnParallel_LoadGame
 
@@ -1458,6 +1460,7 @@ struct CombatBehaviorDynamicConditionalNode
 {
 	unsigned __int64 pChildThread;
 	Member8_Object k8;
+    void LoadGame(unsigned __int64 auiArg1);
 };
 
 struct Type
@@ -1477,9 +1480,9 @@ unsigned __int64 CombatBehaviorThread_ctor(unsigned __int64, unsigned __int64, T
 void CombatBehaviorThread_Descend_CombatBehaviorTreeNode(unsigned __int64, unsigned __int64);
 void CombatBehaviorThread_Load(unsigned __int64, unsigned __int64);
 
-void CombatBehaviorDynamicConditionalNode_LoadGame(CombatBehaviorDynamicConditionalNode* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorDynamicConditionalNode::LoadGame(unsigned __int64 auiArg1)
 {
-	AITimer_LoadGame(&apThis->k8);
+	AITimer_LoadGame(&k8);
 	Type* v0 = (Type*)CombatBehaviorController_pCurrentThread;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -1493,9 +1496,9 @@ void CombatBehaviorDynamicConditionalNode_LoadGame(CombatBehaviorDynamicConditio
 	unsigned __int64 r3 = CombatBehaviorThread_ctor(r2, v0->u158, v0);
 	v1 = r3;
 	}
-	apThis->pChildThread = v1;
+	pChildThread = v1;
 	CombatBehaviorThread_Descend_CombatBehaviorTreeNode(v1, v0->u138);
-	CombatBehaviorThread_Load(auiArg1, apThis->pChildThread);
+	CombatBehaviorThread_Load(auiArg1, pChildThread);
 }
 }   // namespace ns_CombatBehaviorDynamicConditionalNode_LoadGame
 
@@ -1696,12 +1699,13 @@ struct CombatBehaviorIdle
 {
     float Timer_fStartTime;
     float Timer_fTargetTime;
+    void Update();
 };
 
-void CombatBehaviorIdle_Update(CombatBehaviorIdle* timer)
+void CombatBehaviorIdle::Update()
 {
-    float remaining = AITimer_fTimer - timer->Timer_fStartTime;
-    if (remaining >= timer->Timer_fTargetTime)
+    float remaining = AITimer_fTimer - Timer_fStartTime;
+    if (remaining >= Timer_fTargetTime)
         CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }
 }   // namespace ns_CombatBehaviorIdle_Update

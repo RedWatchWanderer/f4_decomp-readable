@@ -351,13 +351,14 @@ struct Calendar
 {
     char pad[0x28];
     TESGlobal* pGameDaysPassed;
+    float GetHoursPassedExact();
 };
 
 // Returns the optional child's value scaled by the global factor, with a unit fallback.
-float Calendar_GetHoursPassedExact(Calendar* self)
+float Calendar::GetHoursPassedExact()
 {
-    if (self->pGameDaysPassed) {
-        __m128 value = _mm_load_ss(&self->pGameDaysPassed->fValue);
+    if (pGameDaysPassed) {
+        __m128 value = _mm_load_ss(&pGameDaysPassed->fValue);
         __m128 scale = _mm_load_ss(&real_41c00000);
         return _mm_cvtss_f32(_mm_mul_ss(value, scale));
     }
@@ -405,12 +406,13 @@ struct Calendar
 {
     uint8_t unknown000[0x28];
     TESGlobal* pGameDaysPassed;
+    uint32_t GetDayOfTheWeek() const;
 };
 
-uint32_t Calendar_GetDayOfTheWeek(const Calendar* object)
+uint32_t Calendar::GetDayOfTheWeek() const
 {
     float value;
-    TESGlobal* data = object->pGameDaysPassed;
+    TESGlobal* data = pGameDaysPassed;
     if (data != NULL)
         value = data->fValue;
     else
@@ -432,6 +434,7 @@ struct Calendar
 {
     uint8_t unknown000[0x28];
     TESGlobal* pGameDaysPassed;
+    const char* GetDayOfWeekString();
 };
 
 struct DayEntry
@@ -443,9 +446,9 @@ struct DayEntry
 extern float real_3f800000;
 extern DayEntry* pGSDay[];
 
-const char* Calendar_GetDayOfWeekString(Calendar* object)
+const char* Calendar::GetDayOfWeekString()
 {
-    TESGlobal* holder = object->pGameDaysPassed;
+    TESGlobal* holder = pGameDaysPassed;
     float value;
     if (holder != 0)
         value = holder->fValue;

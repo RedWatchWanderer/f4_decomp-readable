@@ -838,9 +838,10 @@ struct hkgpCgoInternal
 {
     uint8_t pad0[0x100];
     void* m_triangles_m_data;
+    void setEdgeInfo(Edge* apArg2, EdgeInfo* apArg3);
 };
 
-void hkgpCgoInternal_setEdgeInfo(hkgpCgoInternal* apArg1, Edge* apArg2, EdgeInfo* apArg3)
+void hkgpCgoInternal::setEdgeInfo(Edge* apArg2, EdgeInfo* apArg3)
 {
     if (apArg3 != 0)
     {
@@ -849,7 +850,7 @@ void hkgpCgoInternal_setEdgeInfo(hkgpCgoInternal* apArg1, Edge* apArg2, EdgeInfo
     __int64 m40 = *(int*)((uint8_t*)apArg2->m0 + 0x40);
     __int64 m8 = apArg2->m8;
     __int64 index = m40 * 8 + m8;
-    ((void**)((uint8_t*)apArg1->m_triangles_m_data + 0x10))[index] = apArg3;
+    ((void**)((uint8_t*)m_triangles_m_data + 0x10))[index] = apArg3;
 
     void* element = (uint8_t*)apArg2->m0 + (__int64)apArg2->m8 * 8;
     unsigned __int64 qword = *(unsigned __int64*)((uint8_t*)element + 0x28);
@@ -857,7 +858,7 @@ void hkgpCgoInternal_setEdgeInfo(hkgpCgoInternal* apArg1, Edge* apArg2, EdgeInfo
     {
         MeshThing* ptr = (MeshThing*)(qword & 0xfffffffffffffffc);
         int flags = *(int*)((uint8_t*)element + 0x28) & 3;
-        ((void**)((uint8_t*)apArg1->m_triangles_m_data + 0x10))[ptr->m40 * 8 + flags] = 0;
+        ((void**)((uint8_t*)m_triangles_m_data + 0x10))[ptr->m40 * 8 + flags] = 0;
     }
 }
 }   // namespace ns_hkgpCgoInternal_setEdgeInfo
@@ -896,13 +897,14 @@ struct hkgpCgoInternal {
     uint8_t unk150pad[0x150 - 0x120 - 0x20];
     PtrArray m_invalidEdges;
     uint32_t unk158;
+    void invalidateEdgeInfo(EdgeInfo* entry);
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,LocalPtrArray*,int32_t);
 void hkSortedTree_removeNode_hkgpCgoInternal(Pool* pool, int32_t index);
 
-void hkgpCgoInternal_invalidateEdgeInfo(hkgpCgoInternal* owner, EdgeInfo* entry)
+void hkgpCgoInternal::invalidateEdgeInfo(EdgeInfo* entry)
 {
     if (entry == 0)
         return;
@@ -910,9 +912,9 @@ void hkgpCgoInternal_invalidateEdgeInfo(hkgpCgoInternal* owner, EdgeInfo* entry)
     if (entry->unk2c != -1)
         return;
 
-    entry->unk2c = owner->m_invalidEdges.size;
+    entry->unk2c = m_invalidEdges.size;
 
-    PtrArray* array = &owner->m_invalidEdges;
+    PtrArray* array = &m_invalidEdges;
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (LocalPtrArray*)array, 8);
 
@@ -922,7 +924,7 @@ void hkgpCgoInternal_invalidateEdgeInfo(hkgpCgoInternal* owner, EdgeInfo* entry)
     int32_t index = entry->unk28;
     if (index != 0)
     {
-        Pool* pool = &owner->m_edgesTree;
+        Pool* pool = &m_edgesTree;
         hkSortedTree_removeNode_hkgpCgoInternal(pool, index);
         uint32_t freeHead = pool->unk18;
         uint64_t* slot = (uint64_t*)pool->unk00;

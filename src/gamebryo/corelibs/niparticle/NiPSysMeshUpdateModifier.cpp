@@ -764,11 +764,12 @@ struct NiParticlesData {
     long long unk48;
     long long unk50;
     void* m_pfRotationAngles;
+    void* GetRotationAngles();
 };
 
-void* NiParticlesData_GetRotationAngles(NiParticlesData* self)
+void* NiParticlesData::GetRotationAngles()
 {
-    return self->m_pfRotationAngles;
+    return m_pfRotationAngles;
 }
 }   // namespace ns_NiParticlesData_GetRotationAngles
 

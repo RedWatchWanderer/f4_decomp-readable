@@ -201,22 +201,23 @@ bool StringHolder::NiString_IsEmpty() const
 namespace ns_NiString_Empty {
 struct NiString {
     char* m_kHandle;
+    void Empty();
 };
 void NiFree_NiMemoryDefines(void* block);
 
 // Releases the shared text (reference count 16 bytes before it), freeing its block (24 bytes before) on the last one.
-void NiString_Empty(NiString* holder)
+void NiString::Empty()
 {
-    char* text = holder->m_kHandle;
+    char* text = m_kHandle;
     if (text) {
         _InterlockedDecrement64(reinterpret_cast<long long*>(text - 0x10));
         if (*reinterpret_cast<long long*>(text - 0x10) == 0) {
-            if (holder->m_kHandle) {
-                NiFree_NiMemoryDefines(holder->m_kHandle - 0x18);
-                holder->m_kHandle = 0;
+            if (m_kHandle) {
+                NiFree_NiMemoryDefines(m_kHandle - 0x18);
+                m_kHandle = 0;
             }
         }
-        holder->m_kHandle = 0;
+        m_kHandle = 0;
     }
 }
 }   // namespace ns_NiString_Empty
@@ -444,16 +445,17 @@ unsigned int NiString::Find(char c, unsigned int uiStart) const
 namespace ns_NiString_Find_2 {
 struct NiString {
     char* m_kHandle;
+    int Find(const char* sub, uint32_t start);
 };
 
-int NiString_Find(NiString* self, const char* sub, uint32_t start)
+int NiString::Find(const char* sub, uint32_t start)
 {
-    if (!self->m_kHandle || start >= *(uint32_t*)(self->m_kHandle - 8) || !sub || !*sub)
+    if (!m_kHandle || start >= *(uint32_t*)(m_kHandle - 8) || !sub || !*sub)
         return -1;
-    char* found = strstr(self->m_kHandle + start, sub);
+    char* found = strstr(m_kHandle + start, sub);
     if (!found)
         return -1;
-    int index = (int)(found - self->m_kHandle);
+    int index = (int)(found - m_kHandle);
     if (index < 0)
         index = -1;
     return index;

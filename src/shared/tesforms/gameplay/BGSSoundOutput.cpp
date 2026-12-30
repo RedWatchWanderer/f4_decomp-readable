@@ -1687,23 +1687,24 @@ struct OLD_ATTN_DATA {
     uint8_t b;
     uint8_t c;
     uint8_t d;
+    void ConvertToNewData(DynamicAttenuationCharacteristics& arNewData);
 };
 extern void SetupDoubleFade(DataType*, float, float, uint8_t, uint8_t);
 
 // src: PC_PDB_2019 0x1404c1560
-void OLD_ATTN_DATA_ConvertToNewData(OLD_ATTN_DATA* self, DynamicAttenuationCharacteristics& arNewData)
+void OLD_ATTN_DATA::ConvertToNewData(DynamicAttenuationCharacteristics& arNewData)
 {
-    if (self->bNew == 0) {
-        SetupDoubleFade(&arNewData.Data, self->fMin, self->fMax, self->a, self->c);
+    if (bNew == 0) {
+        SetupDoubleFade(&arNewData.Data, fMin, fMax, a, c);
         return;
     }
 
-    uint8_t value10 = self->d;
-    uint8_t value0f = self->c;
-    uint8_t value0e = self->b;
-    uint8_t value0d = self->a;
-    float fMax2 = self->fMax;
-    float fMin2 = self->fMin;
+    uint8_t value10 = d;
+    uint8_t value0f = c;
+    uint8_t value0e = b;
+    uint8_t value0d = a;
+    float fMax2 = fMax;
+    float fMin2 = fMin;
 
     arNewData.Data.fFadeInStart = 0;
     arNewData.Data.fFadeInEnd = 0;
@@ -1874,11 +1875,12 @@ struct BGSSoundOutput
 {
 	char pad00[0x40];
 	unsigned int uiFlags;
+    unsigned int QCanRumble() const;
 };
 
-unsigned int BGSSoundOutput_QCanRumble(const BGSSoundOutput* apThis)
+unsigned int BGSSoundOutput::QCanRumble() const
 {
-	return (apThis->uiFlags >> 1) & 0x1;
+	return (uiFlags >> 1) & 0x1;
 }
 }   // namespace ns_BGSSoundOutput_QCanRumble
 
@@ -1911,10 +1913,11 @@ struct BGSSoundOutput
     unsigned __int64 pEffectChain;
     unsigned int uiFlags;
     unsigned int eMode;
+    bool QHasSpeakerBias() const;
 };
-bool BGSSoundOutput_QHasSpeakerBias(const BGSSoundOutput* record)
+bool BGSSoundOutput::QHasSpeakerBias() const
 {
-    return record->eMode == 0x1u;
+    return eMode == 0x1u;
 }
 }   // namespace ns_BGSSoundOutput_QHasSpeakerBias
 
@@ -1931,10 +1934,11 @@ struct BGSSoundOutput
     unsigned __int64 pSpeakerOutputArrays;
     unsigned __int64 pEffectChain;
     unsigned int uiFlags;
+    unsigned char QPlayThroughController() const;
 };
-unsigned char BGSSoundOutput_QPlayThroughController(const BGSSoundOutput* record)
+unsigned char BGSSoundOutput::QPlayThroughController() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->uiFlags >> 5);
+    unsigned char bits = static_cast<unsigned char>(uiFlags >> 5);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BGSSoundOutput_QPlayThroughController
@@ -1953,10 +1957,11 @@ struct BGSSoundOutput {
     uint16_t unk40;
     uint8_t unk42;
     uint8_t unk43;
+    unsigned int QReverbSendLevel();
 };
 
-unsigned int BGSSoundOutput_QReverbSendLevel(BGSSoundOutput* self) {
-    return self->unk43;
+unsigned int BGSSoundOutput::QReverbSendLevel() {
+    return unk43;
 }
 }   // namespace ns_BGSSoundOutput_QReverbSendLevel
 
@@ -1976,11 +1981,12 @@ struct BGSSoundOutput
 {
 	char pad00[0x40];
 	unsigned int uiFlags;
+    unsigned int QUseDoppler() const;
 };
 
-unsigned int BGSSoundOutput_QUseDoppler(const BGSSoundOutput* apThis)
+unsigned int BGSSoundOutput::QUseDoppler() const
 {
-	return (apThis->uiFlags >> 2) & 0x1;
+	return (uiFlags >> 2) & 0x1;
 }
 }   // namespace ns_BGSSoundOutput_QUseDoppler
 
@@ -1990,11 +1996,12 @@ struct BGSSoundOutput
 {
 	char pad00[0x40];
 	unsigned int uiFlags;
+    unsigned int QUseSoSDelay() const;
 };
 
-unsigned int BGSSoundOutput_QUseSoSDelay(const BGSSoundOutput* apThis)
+unsigned int BGSSoundOutput::QUseSoSDelay() const
 {
-	return (apThis->uiFlags >> 3) & 0x1;
+	return (uiFlags >> 3) & 0x1;
 }
 }   // namespace ns_BGSSoundOutput_QUseSoSDelay
 

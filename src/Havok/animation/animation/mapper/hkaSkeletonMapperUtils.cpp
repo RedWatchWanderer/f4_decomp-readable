@@ -2395,16 +2395,17 @@ struct hkaSkeleton
     uint8_t unknown000[0x78];
     Partition* partitions;
     int partitionCount;
+    short getPartitionIndexForBone(short boneIndex) const;
 };
 
-short hkaSkeleton_getPartitionIndexForBone(const hkaSkeleton* object, short boneIndex)
+short hkaSkeleton::getPartitionIndexForBone(short boneIndex) const
 {
     int zero = 0;
     short index = (short)zero;
-    int count = object->partitionCount;
+    int count = partitionCount;
     if (count > 0)
     {
-        Partition* partitions = object->partitions;
+        Partition* partitions = this->partitions;
         int target = boneIndex;
         for (; (int)index < count; ++index)
         {

@@ -480,18 +480,19 @@ struct CustomEventHandler {
     BSSpinLock lock;
     uint8_t unk20[8];
     uint8_t list28;
+    void UnregisterForAllCustomEvents(void** item);
 };
 
-void GameScript_CustomEventHandler_UnregisterForAllCustomEvents(CustomEventHandler* holder, void** item)
+void CustomEventHandler::UnregisterForAllCustomEvents(void** item)
 {
     if (*item == 0)
         return;
 
-    BSSpinLock* lock = &holder->lock;
+    BSSpinLock* lock = &this->lock;
     lock->Lock(0);
 
     void* local = item;
-    BSTScatterTableBase_ConditionalRemoveImpl_CustomEventRelay(&holder->list28, &local);
+    BSTScatterTableBase_ConditionalRemoveImpl_CustomEventRelay(&list28, &local);
 
     if (lock != 0)
     {
@@ -1356,9 +1357,10 @@ struct CustomEventRelay {
         Entry* last = entries + capacity;
         return TableIterator(last, last);
     }
+    int DumpEventInformationToLog(uint64_t a, uint64_t b, uint64_t c, uint64_t d, uint64_t e);
 };
 
-int GameScript_Internal_CustomEventRelay_DumpEventInformationToLog(CustomEventRelay* table, uint64_t a, uint64_t b, uint64_t c, uint64_t d, uint64_t e)
+int CustomEventRelay::DumpEventInformationToLog(uint64_t a, uint64_t b, uint64_t c, uint64_t d, uint64_t e)
 {
     Params p;
     p.a = a;
@@ -1367,8 +1369,8 @@ int GameScript_Internal_CustomEventRelay_DumpEventInformationToLog(CustomEventRe
     p.d = d;
     p.e = e;
 
-    TableIterator it = table->begin();
-    TableIterator last = table->end();
+    TableIterator it = begin();
+    TableIterator last = end();
     int result = 1;
     while (it != last && result == 1) {
         result = BGSGameScriptCustomEventHandler_lambda_c1605bc3_operator_call(&p, &it.cur->key, &it.cur->value);
@@ -4124,6 +4126,8 @@ public:
     virtual void Slot3B();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
+public:
+    void PostErrorToLogger(char* text, uint32_t flags);
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
@@ -4133,14 +4137,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_49_BGSGameScriptCustomEventHandler(IVirtualMachine* target, char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     message.text = text;
     BSFixedString_ctor(&message.name);
-    target->Report(&message, flags);
+    Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -4218,6 +4222,8 @@ public:
     virtual void Slot3B();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
+public:
+    void PostErrorToLogger(char* text, uint32_t flags);
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_a57a479d_vftable;
@@ -4227,14 +4233,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_a57a479d(IVirtualMachine* target, char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_a57a479d_vftable;
     message.text = text;
     BSFixedString_ctor(&message.name);
-    target->Report(&message, flags);
+    Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -4312,6 +4318,8 @@ public:
     virtual void Slot3B();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
+public:
+    void PostErrorToLogger(char* text, uint32_t flags);
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_ba104fb8_vftable;
@@ -4321,14 +4329,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_ba104fb8(IVirtualMachine* target, char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_ba104fb8_vftable;
     message.text = text;
     BSFixedString_ctor(&message.name);
-    target->Report(&message, flags);
+    Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }

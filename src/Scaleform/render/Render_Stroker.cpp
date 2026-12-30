@@ -2178,11 +2178,12 @@ struct StrokePath
     uint64_t count;
     uint8_t unknown010[0x10];
     StrokeVertex** Path_Pages;
+    StrokeVertex* GetVertexNext(uint64_t index);
 };
 
-StrokeVertex* Scaleform_Render_StrokePath_GetVertexNext(StrokePath* container, uint64_t index)
+StrokeVertex* StrokePath::GetVertexNext(uint64_t index)
 {
-    uint64_t size = container->count;
+    uint64_t size = count;
     ++index;
     if (index >= size)
     {
@@ -2190,7 +2191,7 @@ StrokeVertex* Scaleform_Render_StrokePath_GetVertexNext(StrokePath* container, u
     }
     uint64_t blockIndex = index >> 4;
     uint64_t slot = index & 0xf;
-    StrokeVertex* block = container->Path_Pages[blockIndex];
+    StrokeVertex* block = Path_Pages[blockIndex];
     return &block[slot];
 }
 }   // namespace ns_Scaleform_Render_StrokePath_GetVertexNext

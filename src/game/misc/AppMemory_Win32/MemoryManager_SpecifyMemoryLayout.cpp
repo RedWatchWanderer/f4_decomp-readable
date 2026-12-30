@@ -17,6 +17,7 @@ struct MemoryManager {
     MemoryHeap** ppHeaps;
     MemoryHeap** pAllowOtherContextAllocs;
     MemoryHeap* contexts[127];
+    void SpecifyMemoryLayout();
 };
 
 static inline void* allocateHeapMemory(MemoryManager& heap, size_t size)
@@ -31,51 +32,51 @@ inline void* operator new[](size_t size, MemoryManager& heap)
     return allocateHeapMemory(heap, size);
 }
 
-void MemoryManager_SpecifyMemoryLayout(MemoryManager* manager)
+void MemoryManager::SpecifyMemoryLayout()
 {
-    memset(manager->contexts, 0, sizeof(manager->contexts));
-    manager->iNumHeaps = 3;
-    manager->ppHeaps = new (MemoryManager_Instance_cbuffer) MemoryHeap*[manager->iNumHeaps];
+    memset(contexts, 0, sizeof(contexts));
+    iNumHeaps = 3;
+    ppHeaps = new (MemoryManager_Instance_cbuffer) MemoryHeap*[iNumHeaps];
 
     void* memory = allocateHeapMemory(MemoryManager_Instance_cbuffer, 0x2b0);
-    manager->ppHeaps[0] = memory ? MemoryHeap_ctor_bool(memory, 0x80000000, 0x5500000, "Default Heap", false, true) : 0;
-    manager->contexts[2] = manager->ppHeaps[0];
+    ppHeaps[0] = memory ? MemoryHeap_ctor_bool(memory, 0x80000000, 0x5500000, "Default Heap", false, true) : 0;
+    contexts[2] = ppHeaps[0];
 
     memory = allocateHeapMemory(MemoryManager_Instance_cbuffer, 0x38);
-    manager->ppHeaps[1] = memory ? ZeroOverheadHeap_ctor(memory, 0x200000, "Static Heap", false) : 0;
-    manager->contexts[1] = manager->ppHeaps[1];
-    manager->contexts[99] = manager->ppHeaps[1];
-    manager->contexts[3] = manager->ppHeaps[1];
+    ppHeaps[1] = memory ? ZeroOverheadHeap_ctor(memory, 0x200000, "Static Heap", false) : 0;
+    contexts[1] = ppHeaps[1];
+    contexts[99] = ppHeaps[1];
+    contexts[3] = ppHeaps[1];
 
     memory = allocateHeapMemory(MemoryManager_Instance_cbuffer, 0x2b0);
-    manager->ppHeaps[2] = memory ? MemoryHeap_ctor_bool(memory, 0x20000000, 0x200000, "File Heap", false, true) : 0;
-    manager->contexts[9] = manager->ppHeaps[2];
-    manager->contexts[79] = manager->ppHeaps[2];
-    manager->contexts[80] = manager->ppHeaps[2];
-    manager->contexts[78] = manager->ppHeaps[2];
-    manager->contexts[77] = manager->ppHeaps[2];
-    manager->contexts[9] = manager->ppHeaps[2];
-    manager->contexts[14] = manager->ppHeaps[2];
-    manager->contexts[10] = manager->ppHeaps[2];
-    manager->contexts[16] = manager->ppHeaps[2];
-    manager->contexts[103] = manager->ppHeaps[2];
-    manager->contexts[98] = manager->ppHeaps[2];
-    manager->contexts[95] = manager->ppHeaps[2];
-    manager->contexts[97] = manager->ppHeaps[2];
-    manager->contexts[108] = manager->ppHeaps[2];
-    manager->contexts[100] = manager->ppHeaps[2];
-    manager->contexts[88] = manager->ppHeaps[2];
-    manager->contexts[105] = manager->ppHeaps[2];
-    manager->contexts[104] = manager->ppHeaps[2];
-    manager->contexts[115] = manager->ppHeaps[2];
-    manager->contexts[82] = manager->ppHeaps[2];
-    manager->contexts[81] = manager->ppHeaps[2];
-    manager->contexts[67] = manager->ppHeaps[2];
-    manager->contexts[70] = manager->ppHeaps[2];
-    manager->contexts[68] = manager->ppHeaps[2];
-    manager->contexts[71] = manager->ppHeaps[2];
-    manager->contexts[72] = manager->ppHeaps[2];
-    manager->contexts[73] = manager->ppHeaps[2];
-    manager->contexts[75] = manager->ppHeaps[2];
-    manager->iNumPhysicalHeaps = 0;
+    ppHeaps[2] = memory ? MemoryHeap_ctor_bool(memory, 0x20000000, 0x200000, "File Heap", false, true) : 0;
+    contexts[9] = ppHeaps[2];
+    contexts[79] = ppHeaps[2];
+    contexts[80] = ppHeaps[2];
+    contexts[78] = ppHeaps[2];
+    contexts[77] = ppHeaps[2];
+    contexts[9] = ppHeaps[2];
+    contexts[14] = ppHeaps[2];
+    contexts[10] = ppHeaps[2];
+    contexts[16] = ppHeaps[2];
+    contexts[103] = ppHeaps[2];
+    contexts[98] = ppHeaps[2];
+    contexts[95] = ppHeaps[2];
+    contexts[97] = ppHeaps[2];
+    contexts[108] = ppHeaps[2];
+    contexts[100] = ppHeaps[2];
+    contexts[88] = ppHeaps[2];
+    contexts[105] = ppHeaps[2];
+    contexts[104] = ppHeaps[2];
+    contexts[115] = ppHeaps[2];
+    contexts[82] = ppHeaps[2];
+    contexts[81] = ppHeaps[2];
+    contexts[67] = ppHeaps[2];
+    contexts[70] = ppHeaps[2];
+    contexts[68] = ppHeaps[2];
+    contexts[71] = ppHeaps[2];
+    contexts[72] = ppHeaps[2];
+    contexts[73] = ppHeaps[2];
+    contexts[75] = ppHeaps[2];
+    iNumPhysicalHeaps = 0;
 }

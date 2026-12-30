@@ -348,14 +348,15 @@ struct NiBSplineTransformInterpolator {
     NiQuatTransform m_kTransformValue;   // 30
     char unk3c[0x14];
     unsigned int m_kTransCPHandle;      // 50
+    void SetPoseTranslate(const NiQuatTransform* value);
 };
 
 // src: reasoned; stores the pose point and invalidates the cache when there is key data. Name unknown.
-void NiBSplineTransformInterpolator_SetPoseTranslate(NiBSplineTransformInterpolator* interpolator, const NiQuatTransform* value)
+void NiBSplineTransformInterpolator::SetPoseTranslate(const NiQuatTransform* value)
 {
-    interpolator->m_kTransformValue = *value;
-    if (interpolator->m_spData) {
-        interpolator->m_kTransCPHandle = 0xffff;
+    m_kTransformValue = *value;
+    if (m_spData) {
+        m_kTransCPHandle = 0xffff;
     }
 }
 }   // namespace ns_NiBSplineTransformInterpolator_SetPoseTranslate
@@ -385,14 +386,15 @@ struct NiBSplineTransformInterpolator {
     NiQuaternion m_kTransformValue_m_kRotate;   // 3c
     char unk4c[8];
     unsigned int m_kRotCPHandle;      // 54
+    void SetPoseRotate(const NiQuaternion* value);
 };
 
 // src: reasoned; stores the pose colour and invalidates the cache when there is key data. Name unknown.
-void NiBSplineTransformInterpolator_SetPoseRotate(NiBSplineTransformInterpolator* interpolator, const NiQuaternion* value)
+void NiBSplineTransformInterpolator::SetPoseRotate(const NiQuaternion* value)
 {
-    interpolator->m_kTransformValue_m_kRotate = *value;
-    if (interpolator->m_spData) {
-        interpolator->m_kRotCPHandle = 0xffff;
+    m_kTransformValue_m_kRotate = *value;
+    if (m_spData) {
+        m_kRotCPHandle = 0xffff;
     }
 }
 }   // namespace ns_NiBSplineTransformInterpolator_SetPoseRotate

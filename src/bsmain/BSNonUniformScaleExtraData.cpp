@@ -31,6 +31,7 @@ struct BSNonUniformScaleExtraData
 	unsigned int u18;
 	unsigned int u1c;
 	unsigned int Scale_z;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -43,12 +44,12 @@ struct Arg1
 
 void NiExtraData_CopyMembers();
 
-void BSNonUniformScaleExtraData_CopyMembers(BSNonUniformScaleExtraData* apThis, Arg1* apArg1)
+void BSNonUniformScaleExtraData::CopyMembers(Arg1* apArg1)
 {
 	NiExtraData_CopyMembers();
-	apArg1->u18 = apThis->u18;
-	apArg1->u1c = apThis->u1c;
-	unsigned int u202 = apThis->Scale_z;
+	apArg1->u18 = u18;
+	apArg1->u1c = u1c;
+	unsigned int u202 = Scale_z;
 	apArg1->u20 = u202;
 }
 }   // namespace ns_BSNonUniformScaleExtraData_CopyMembers

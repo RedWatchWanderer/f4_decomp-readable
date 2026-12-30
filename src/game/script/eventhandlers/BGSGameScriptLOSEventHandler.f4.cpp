@@ -1277,6 +1277,7 @@ struct LOSEventHandler {
     uint64_t pVM;
     uint64_t LOSLock;
     ArrayHolder LOSEventA;
+    void RegisterForDetectLOSEventsImpl(FuncObject* func, void* aViewer, void* aTarget, uint8_t aeType);
 };
 
 struct CallArgs {
@@ -1311,7 +1312,7 @@ struct LocalRef {
     }
 };
 
-void GameScript_LOSEventHandler_RegisterForDetectLOSEventsImpl(LOSEventHandler* container, FuncObject* func,
+void LOSEventHandler::RegisterForDetectLOSEventsImpl(FuncObject* func,
                    void* aViewer, void* aTarget, uint8_t aeType)
 {
     if (aeType >= 2)
@@ -1325,7 +1326,7 @@ void GameScript_LOSEventHandler_RegisterForDetectLOSEventsImpl(LOSEventHandler* 
     args.arg5 = &aeType;
     args.handled = &handled;
 
-    ArrayHolder* holder = &container->LOSEventA;
+    ArrayHolder* holder = &LOSEventA;
     BSTArray_ConditionalRemove_lambda_c89ef14c(holder, &args, true);
     if (handled)
         return;

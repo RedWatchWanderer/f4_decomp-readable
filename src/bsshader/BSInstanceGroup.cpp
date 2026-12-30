@@ -521,24 +521,25 @@ struct BSInstanceGroup {
   bool filter;
   __declspec(align(16)) float transforms[5400];
   unsigned count;
+    RenderPassArray * GetRenderPasses(unsigned technique, void *context);
 };
 // src: instance transform copy and shader pass selection.
-RenderPassArray *BSInstanceGroup_GetRenderPasses(BSInstanceGroup *group, unsigned technique,
+RenderPassArray *BSInstanceGroup::GetRenderPasses(unsigned technique,
                         void *context) {
   MemoryContext memory(30);
   RenderPassArray *result = 0;
-  if (group->count > 0) {
-    if (group->filter) {
+  if (count > 0) {
+    if (filter) {
       unsigned i = 1;
-      while (!group->geometries[0] || !group->geometries[0]->extraData)
-        group->geometries[1] = group->geometries[i++];
+      while (!geometries[0] || !geometries[0]->extraData)
+        geometries[1] = geometries[i++];
     }
-    BSGeometry *selected = group->geometries[0];
+    BSGeometry *selected = geometries[0];
     if (technique >= 13 && technique <= 17)
-      result = group->property->methods->special(group->property, selected,
+      result = property->methods->special(property, selected,
                                                  technique, context);
     else
-      result = group->property->methods->normal(group->property, selected,
+      result = property->methods->normal(property, selected,
                                                 technique, context);
     if (result) {
       for (BSRenderPass *p = result->head; p; p = p->next) {
@@ -553,16 +554,16 @@ RenderPassArray *BSInstanceGroup_GetRenderPasses(BSInstanceGroup *group, unsigne
           break;
         }
         p->flags |= flags;
-        p->geometry = group->geometries[0];
+        p->geometry = geometries[0];
         if (!p->instance) {
-          p->instance = new BSInstanceGroupPass(group, type);
+          p->instance = new BSInstanceGroupPass(this, type);
           p->instance->pass = p;
         }
-        p->instance->count = group->count;
-        p->renderData = group->geometries[0]->renderData;
+        p->instance->count = count;
+        p->renderData = geometries[0]->renderData;
         p->owner = 0;
         memcpy_s(p->instance->transforms, sizeof(p->instance->transforms),
-                 group->transforms, sizeof(float) * (group->count * 36));
+                 transforms, sizeof(float) * (count * 36));
       }
     }
   }

@@ -420,6 +420,7 @@ struct BSBizIntEventManager
     uint32_t menuType;
     uint8_t didInitial;
     uint8_t unk85[3];
+    void HandleBNetLogin(const char* accountId);
 };
 
 extern "C" void GenerateUuid(BSBizIntEventManager* manager, uint32_t mode);
@@ -428,15 +429,15 @@ extern "C" bool BSStringT_char_1_DynamicMemoryManagementPol_Set(AccountIdString*
 extern "C" void LogClientEventToBNet_InternalEventType_BSPlatform(uint32_t eventType, BSBizIntEventManager* manager, const char* label);
 
 // src: PC_PDB_2019 0x1425b0fa0
-void BSPlatform_BSBizIntEventManager_HandleBNetLogin(BSBizIntEventManager* manager, const char* accountId)
+void BSBizIntEventManager::HandleBNetLogin(const char* accountId)
 {
-    if (manager->session.length == 0)
-        GenerateUuid(manager, 0);
+    if (session.length == 0)
+        GenerateUuid(this, 0);
 
-    if (manager->persistent.length == 0)
-        GetPersistentUuid(&manager->persistent);
+    if (persistent.length == 0)
+        GetPersistentUuid(&persistent);
 
-    char* raw = manager->accountId.data;
+    char* raw = this->accountId.data;
     const char* current = str_empty;
     if (raw)
         current = raw;
@@ -448,20 +449,20 @@ void BSPlatform_BSBizIntEventManager_HandleBNetLogin(BSBizIntEventManager* manag
         goto skipReset;
     }
 
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&manager->accountId, str_empty, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&this->accountId, str_empty, 0);
 
 skipReset:
     uint32_t eventType;
     const char* label;
-    if (manager->accountId.length == 0) {
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(&manager->accountId, accountId, 0);
+    if (this->accountId.length == 0) {
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(&this->accountId, accountId, 0);
         label = str_BI_Event_Login_Initial;
         eventType = 2;
     } else {
         label = str_BI_Event_Login_Refresh;
         eventType = 3;
     }
-    return LogClientEventToBNet_InternalEventType_BSPlatform(eventType, manager, label);
+    return LogClientEventToBNet_InternalEventType_BSPlatform(eventType, this, label);
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleBNetLogin
 

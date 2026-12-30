@@ -1165,12 +1165,14 @@ public:
     Element** elements;
     uint8_t unknown018[0x8];
     uint32_t count;
+public:
+    void PostCleanupAllQueues();
 };
 
-void DDQueueCollection_PostCleanupAllQueues(DDQueueCollection* object)
+void DDQueueCollection::PostCleanupAllQueues()
 {
-    Element** current = object->count == 0 ? 0 : object->elements;
-    Element** end = object->count == 0 ? 0 : object->elements + object->count;
+    Element** current = count == 0 ? 0 : elements;
+    Element** end = count == 0 ? 0 : elements + count;
     for (; current != end; ++current)
         (*current)->unknown030();
 }
@@ -11100,41 +11102,42 @@ struct BSTObjectArena
     char* pCurrAddPos;    // 20
     char* pCurrHeadPos;   // 28
     unsigned int Size;    // 30
+    void ClearFront(bool abFreeMemory);
 };
 
-void BSTObjectArena_ClearFront_BSPointerHandle(BSTObjectArena* apArena, bool abFreeMemory)
+void BSTObjectArena::ClearFront(bool abFreeMemory)
 {
-    apArena->pCurrHeadPos += 4;
-    BSTObjectArena::Page* pHead = apArena->pHead;
-    if (apArena->pCurrHeadPos < (char*)&pHead->pNext)
+    pCurrHeadPos += 4;
+    BSTObjectArena::Page* pHead = this->pHead;
+    if (pCurrHeadPos < (char*)&pHead->pNext)
     {
-        --apArena->Size;
+        --Size;
         return;
     }
     BSTObjectArena::Page* pNext = pHead->pNext;
-    if (pHead == apArena->pCurr)
+    if (pHead == pCurr)
     {
-        apArena->ppTail = (BSTObjectArena::Page**)apArena;
-        apArena->pCurrAddPos = nullptr;
-        apArena->pCurrHeadPos = nullptr;
-        apArena->pCurr = nullptr;
+        ppTail = (BSTObjectArena::Page**)this;
+        pCurrAddPos = nullptr;
+        pCurrHeadPos = nullptr;
+        pCurr = nullptr;
     }
     else
     {
-        apArena->pCurrHeadPos = (char*)pNext;
+        pCurrHeadPos = (char*)pNext;
     }
     if (abFreeMemory)
     {
-        BSTObjectArenaHeapAlloc_Deallocate(apArena, pHead);
-        --apArena->Size;
-        apArena->pHead = pNext;
+        BSTObjectArenaHeapAlloc_Deallocate(this, pHead);
+        --Size;
+        this->pHead = pNext;
         return;
     }
-    pHead->pNext = apArena->pAvail;
-    BSTObjectArena::Page* oldHead = apArena->pHead;
-    apArena->pHead = pNext;
-    apArena->pAvail = oldHead;
-    --apArena->Size;
+    pHead->pNext = pAvail;
+    BSTObjectArena::Page* oldHead = this->pHead;
+    this->pHead = pNext;
+    pAvail = oldHead;
+    --Size;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc
 
@@ -12920,6 +12923,7 @@ struct DDQueueCollection
 {
 	char pad00[0x80];
 	unsigned char cNotifying;
+    unsigned char IsDeletingDefferred();
 };
 
 struct Type
@@ -12930,9 +12934,9 @@ struct Type
 
 extern Type* pSaveLoadGame;
 
-unsigned char DDQueueCollection_IsDeletingDefferred(DDQueueCollection* apThis)
+unsigned char DDQueueCollection::IsDeletingDefferred()
 {
-	if (apThis->cNotifying)
+	if (cNotifying)
 	{
 	Type* v0 = pSaveLoadGame;
 	unsigned int v1 = v0->u360 >> 1;

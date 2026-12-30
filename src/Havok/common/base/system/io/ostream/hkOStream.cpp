@@ -861,6 +861,7 @@ struct hkOstream
 {
     uint8_t pad0[0x10];
     hkStreamWriter* m_writer; // +0x10
+    void write();
 };
 
 struct hkStreamWriter
@@ -874,9 +875,9 @@ struct hkStreamWriter
 };
 
 
-void hkOstream_write(hkOstream* apArg1)
+void hkOstream::write()
 {
-    apArg1->m_writer->vf5();
+    m_writer->vf5();
 }
 }   // namespace ns_hkOstream_write
 
@@ -1580,11 +1581,12 @@ namespace ns_hkSimdDouble64_getReal {
 struct hkSimdDouble64
 {
     double f;
+    double getReal();
 };
 
-double hkSimdDouble64_getReal(hkSimdDouble64* p)
+double hkSimdDouble64::getReal()
 {
-    return p->f;
+    return f;
 }
 }   // namespace ns_hkSimdDouble64_getReal
 
@@ -1635,11 +1637,12 @@ struct hkMemoryTrack
     int m_numBytesRead;
     int m_numSectorsUnloaded;
     hkArray m_sectors;
+    int getSize() const;
 };
 
-int hkMemoryTrack_getSize(const hkMemoryTrack* object)
+int hkMemoryTrack::getSize() const
 {
-    return (object->m_numSectorsUnloaded - 1 + object->m_sectors.unknown008) * object->m_numBytesPerSector + object->m_numBytesLastSector;
+    return (m_numSectorsUnloaded - 1 + m_sectors.unknown008) * m_numBytesPerSector + m_numBytesLastSector;
 }
 }   // namespace ns_hkMemoryTrack_getSize
 
@@ -1692,12 +1695,13 @@ struct hkArrayStreamWriter
     uint64_t unk08;
     LocalHashTable* m_arr;
     void* m_allocator;
+    void nullTerminate();
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-void hkArrayStreamWriter_nullTerminate(hkArrayStreamWriter* container)
+void hkArrayStreamWriter::nullTerminate()
 {
-    LocalHashTable* table = container->m_arr;
+    LocalHashTable* table = m_arr;
     int needed = table->size + 1;
     const int capacity = table->capacity & 0x3FFFFFFF;
 
@@ -1707,10 +1711,10 @@ void hkArrayStreamWriter_nullTerminate(hkArrayStreamWriter* container)
         const int doubled = capacity + capacity;
         if (needed < doubled)
             needed = doubled;
-        hkArrayUtil_reserve((HashSlot*)&slot, container->m_allocator, (HashTable*)table, needed, 1);
+        hkArrayUtil_reserve((HashSlot*)&slot, m_allocator, (HashTable*)table, needed, 1);
     }
 
-    container->m_arr->data[container->m_arr->size] = 0;
+    m_arr->data[m_arr->size] = 0;
 }
 }   // namespace ns_hkArrayStreamWriter_nullTerminate
 

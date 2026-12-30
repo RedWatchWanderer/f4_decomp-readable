@@ -3352,20 +3352,21 @@ struct TESObjectWEAP
     RangedData* WeaponData_pRangedData;   // 0x230
     char pad238[0x28];
     float WeaponData_fSpeed;     // 0x260
+    float GetFireTime(InstanceData* apData);
 };
 
 // Picks the value and divides it by the matching scale.
 // src: reasoned name
-float TESObjectWEAP_GetFireTime(TESObjectWEAP* self, InstanceData* apData)
+float TESObjectWEAP::GetFireTime(InstanceData* apData)
 {
     float v = TESObjectWEAP_fDefaultFireSeconds;
 
     if (apData != NULL && apData->pRangedData != NULL)
         v = apData->pRangedData->fFireSeconds;
-    else if (self->WeaponData_pRangedData != NULL)
-        v = self->WeaponData_pRangedData->fFireSeconds;
+    else if (WeaponData_pRangedData != NULL)
+        v = WeaponData_pRangedData->fFireSeconds;
 
-    float d = (apData != NULL) ? apData->fSpeed : self->WeaponData_fSpeed;
+    float d = (apData != NULL) ? apData->fSpeed : WeaponData_fSpeed;
     return v / d;
 }
 }   // namespace ns_TESObjectWEAP_GetFireTime
@@ -4872,11 +4873,12 @@ struct CombatState
 {
     unsigned char unknown[0x21];
     unsigned char bTargetLost;
+    unsigned char QTargetLost() const;
 };
 
-unsigned char CombatState_QTargetLost(const CombatState* self)
+unsigned char CombatState::QTargetLost() const
 {
-    return self->bTargetLost;
+    return bTargetLost;
 }
 }   // namespace ns_CombatState_QTargetLost
 

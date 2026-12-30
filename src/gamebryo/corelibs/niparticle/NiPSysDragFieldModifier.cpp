@@ -88,6 +88,7 @@ struct NiPSysDragFieldModifier
 	unsigned int u54;
 	unsigned int u58;
 	unsigned int u5c;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -102,13 +103,13 @@ struct Arg1
 
 void NiPSysFieldModifier_CopyMembers();
 
-void NiPSysDragFieldModifier_CopyMembers(NiPSysDragFieldModifier* apThis, Arg1* apArg1)
+void NiPSysDragFieldModifier::CopyMembers(Arg1* apArg1)
 {
 	NiPSysFieldModifier_CopyMembers();
-	apArg1->u50 = (unsigned char)apThis->u50;
-	apArg1->u54 = apThis->u54;
-	apArg1->u58 = apThis->u58;
-	unsigned int u5c2 = apThis->u5c;
+	apArg1->u50 = (unsigned char)u50;
+	apArg1->u54 = u54;
+	apArg1->u58 = u58;
+	unsigned int u5c2 = u5c;
 	apArg1->u5c = u5c2;
 }
 }   // namespace ns_NiPSysDragFieldModifier_CopyMembers

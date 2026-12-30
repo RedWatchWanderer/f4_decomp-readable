@@ -893,26 +893,27 @@ struct BipedAnim
     void* slot6;
     uint8_t unk0d58[0x50];
     void* slot7;
+    uint8_t GetGearedUpWeaponCount();
 };
 
-uint8_t BipedAnim_GetGearedUpWeaponCount(BipedAnim* holder)
+uint8_t BipedAnim::GetGearedUpWeaponCount()
 {
     uint8_t count = 0;
-    if (holder->slot0 != 0)
+    if (slot0 != 0)
         count = 1;
-    if (holder->slot1 != 0)
+    if (slot1 != 0)
         ++count;
-    if (holder->slot2 != 0)
+    if (slot2 != 0)
         ++count;
-    if (holder->slot3 != 0)
+    if (slot3 != 0)
         ++count;
-    if (holder->slot4 != 0)
+    if (slot4 != 0)
         ++count;
-    if (holder->slot5 != 0)
+    if (slot5 != 0)
         ++count;
-    if (holder->slot6 != 0)
+    if (slot6 != 0)
         ++count;
-    if (holder->slot7 != 0)
+    if (slot7 != 0)
         ++count;
     return count;
 }
@@ -976,6 +977,7 @@ struct BipedAnim {
     BIPOBJECT object[44];
     char pad1e50[0x1e50 - 0x10 - 44 * 0x58];
     uint32_t hActorRef;
+    BIPOBJECT* GetShieldObject();
 };
 
 // BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer
@@ -983,14 +985,14 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 // TESObjectREFR::GetBodyObject
 int TESObjectREFR_GetShieldObject(LocalTESObjectREFR* ref) throw();
 
-BIPOBJECT* BipedAnim_GetShieldObject(BipedAnim* self) {
+BIPOBJECT* BipedAnim::GetShieldObject() {
     BIPOBJECT* result = 0;
     LocalTESObjectREFR* pRef = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hActorRef, pRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hActorRef, pRef);
     LocalNiPointer<LocalTESObjectREFR> spactorRef;
     spactorRef.m_pObject = pRef;
     int index = spactorRef.m_pObject ? TESObjectREFR_GetShieldObject(spactorRef.m_pObject) : -1;
-    BIPOBJECT* body = index != -1 ? &self->object[index] : 0;
+    BIPOBJECT* body = index != -1 ? &object[index] : 0;
     if (index == -1 || (body->parent && body->parent->cFormType == 0x1d)) {
         result = body;
     } else {
@@ -1041,6 +1043,7 @@ struct BipedAnim {
     BIPOBJECT object[44];
     char pad1e50[0x1e50 - 0x10 - 44 * 0x58];
     uint32_t hActorRef;
+    BIPOBJECT* GetBodyObject();
 };
 
 // BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer
@@ -1048,14 +1051,14 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 // TESObjectREFR::GetBodyObject
 int TESObjectREFR_GetBodyObject(LocalTESObjectREFR* ref) throw();
 
-BIPOBJECT* BipedAnim_GetBodyObject(BipedAnim* self) {
+BIPOBJECT* BipedAnim::GetBodyObject() {
     BIPOBJECT* result = 0;
     LocalTESObjectREFR* pRef = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hActorRef, pRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hActorRef, pRef);
     LocalNiPointer<LocalTESObjectREFR> spactorRef;
     spactorRef.m_pObject = pRef;
     int index = spactorRef.m_pObject ? TESObjectREFR_GetBodyObject(spactorRef.m_pObject) : -1;
-    BIPOBJECT* body = index != -1 ? &self->object[index] : 0;
+    BIPOBJECT* body = index != -1 ? &object[index] : 0;
     if (index == -1 || (body->parent && body->parent->cFormType == 0x1d)) {
         result = body;
     } else {
@@ -1284,14 +1287,15 @@ struct BipedAnim {
     uint64_t unk00;
     uint64_t pRoot;
     BIPOBJECT entries[1];
+    bool SetBipObjectGraphVar(int index, void* argument, float value);
 };
 
 bool IAnimationGraphManagerHolder_SetGraphVariable_float(void* target, void* argument, float value);
 
 // BipedAnim_SetBipObjectGraphVar_float: forwards to the target of an indexed entry, or fails when there is none.  src: reasoned name (placeholder kept)
-bool BipedAnim_SetBipObjectGraphVar_float(BipedAnim* table, int index, void* argument, float value)
+bool BipedAnim::SetBipObjectGraphVar(int index, void* argument, float value)
 {
-    BIPOBJECT* entry = &table->entries[index];
+    BIPOBJECT* entry = &entries[index];
     if (entry && entry->spObjectGraphManager)
         return IAnimationGraphManagerHolder_SetGraphVariable_float(entry->spObjectGraphManager, argument, value);
     return false;
@@ -6255,14 +6259,15 @@ struct BSFlattenedBoneRef
 {
     void* spBaseObj;
     int32_t iBone;
+    void DemandBoneNode();
 };
 
 void BSFlattenedBoneTree_GetOrCreateBoneNode_int(void* target, int32_t index, bool* flag);
 
-void BSFlattenedBoneRef_DemandBoneNode(BSFlattenedBoneRef* object)
+void BSFlattenedBoneRef::DemandBoneNode()
 {
-    void* target = object->spBaseObj;
-    int32_t index = object->iBone;
+    void* target = spBaseObj;
+    int32_t index = iBone;
     if (index >= 0 && target != nullptr)
     {
         bool flag = false;
@@ -6469,10 +6474,11 @@ struct Instance {
     uint64_t unk38;
     uint64_t spBoneData;
     void* pRootParent;
+    void SetRootParent(void* value);
 };
 
-void BSSkin_Instance_SetRootParent(Instance* self, void* value) {
-    self->pRootParent = value;
+void Instance::SetRootParent(void* value) {
+    pRootParent = value;
 }
 }   // namespace ns_BSSkin_Instance_SetRootParent
 
@@ -6486,13 +6492,14 @@ struct NiCloningProcess
 	float Scale_x;
 	float Scale_y;
 	float Scale_z;
+    void SetScale(float afArg1);
 };
 
-void NiCloningProcess_SetScale(NiCloningProcess* apThis, float afArg1)
+void NiCloningProcess::SetScale(float afArg1)
 {
-	apThis->Scale_z = afArg1;
-	apThis->Scale_y = afArg1;
-	apThis->Scale_x = afArg1;
+	Scale_z = afArg1;
+	Scale_y = afArg1;
+	Scale_x = afArg1;
 }
 }   // namespace ns_NiCloningProcess_SetScale
 

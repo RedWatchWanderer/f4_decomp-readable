@@ -987,20 +987,21 @@ struct hknpTriggerEvent
     uint32_t exitId;
     uint8_t m_source;
     uint8_t m_status;
+    void printCommand(void* unused, void* stream);
 };
 
 extern "C" void* hkOstream_operator_shl_char_2(void* stream, const char* text);
 extern "C" void* hkOstream_operator_shl_uint(void* stream, uint32_t value);
 
-void hknpTriggerEvent_printCommand(hknpTriggerEvent* event, void* unused, void* stream)
+void hknpTriggerEvent::printCommand(void* unused, void* stream)
 {
-    uint32_t exitId = event->exitId;
-    uint32_t enterId = event->enterId;
+    uint32_t exitId = this->exitId;
+    uint32_t enterId = this->enterId;
     void* result = hkOstream_operator_shl_char_2(stream, str_TriggerEvent_bodyIds);
     result = hkOstream_operator_shl_uint(result, enterId);
     result = hkOstream_operator_shl_char_2(result, str_empty_14);
     result = hkOstream_operator_shl_uint(result, exitId);
-    if (event->m_status == 0)
+    if (m_status == 0)
         hkOstream_operator_shl_char_2(stream, str_Status_Entered);
     else
         hkOstream_operator_shl_char_2(stream, str_Status_Exited);

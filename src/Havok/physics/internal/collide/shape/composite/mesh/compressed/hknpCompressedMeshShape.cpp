@@ -230,6 +230,7 @@ struct hknpCompressedMeshShape
 {
     uint8_t pad0[0x60];
     hknpCompressedMeshShapeData* m_data; // +0x60
+    void optimizeForSpeed(unsigned char apArg2);
 };
 
 struct hknpCompressedMeshShapeData
@@ -243,12 +244,12 @@ struct hknpCompressedMeshShapeData
 void hkcdStaticMeshTree_buildSimdTree(void*, void*);
 void hkcdSimdTree_clear(void*, unsigned char);
 
-void hknpCompressedMeshShape_optimizeForSpeed(hknpCompressedMeshShape* apArg1, unsigned char apArg2)
+void hknpCompressedMeshShape::optimizeForSpeed(unsigned char apArg2)
 {
-    hkcdSimdTree_clear(&apArg1->m_data->mb0, apArg2);
+    hkcdSimdTree_clear(&m_data->mb0, apArg2);
     if (apArg2 != 0)
     {
-        hkcdStaticMeshTree_buildSimdTree(&apArg1->m_data->m10, &apArg1->m_data->mb0);
+        hkcdStaticMeshTree_buildSimdTree(&m_data->m10, &m_data->mb0);
     }
 }
 }   // namespace ns_hknpCompressedMeshShape_optimizeForSpeed
@@ -1309,6 +1310,7 @@ struct hknpCompressedMeshShape
 {
     uint8_t pad0[0x60];
     hknpCompressedMeshShapeData* m_data; // +0x60
+    void* getAabb();
 };
 
 struct hknpCompressedMeshShapeData
@@ -1318,9 +1320,9 @@ struct hknpCompressedMeshShapeData
 };
 
 
-void* hknpCompressedMeshShape_getAabb(hknpCompressedMeshShape* apArg1)
+void* hknpCompressedMeshShape::getAabb()
 {
-    return &apArg1->m_data->m20;
+    return &m_data->m20;
 }
 }   // namespace ns_hknpCompressedMeshShape_getAabb
 
@@ -10895,6 +10897,7 @@ struct hknpCompressedMeshShapeTreeDataRunData;
 struct GeometryProvider
 {
     hknpCompressedMeshShapeCinfo* m0; // +0x0
+    void getCustomPrimitiveData(void* apArg2, hknpCompressedMeshShapeTreeDataRunData* apArg3);
 };
 
 struct hknpCompressedMeshShapeCinfo
@@ -10916,9 +10919,9 @@ struct hknpCompressedMeshShapeTreeDataRunData
 };
 
 
-void hknpCompressedMeshShapeInternals_GeometryProvider_getCustomPrimitiveData(GeometryProvider* apArg1, void* apArg2, hknpCompressedMeshShapeTreeDataRunData* apArg3)
+void GeometryProvider::getCustomPrimitiveData(void* apArg2, hknpCompressedMeshShapeTreeDataRunData* apArg3)
 {
-    apArg3->m0 = apArg1->m0->vf8(apArg2, apArg3);
+    apArg3->m0 = m0->vf8(apArg2, apArg3);
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_getCustomPrimitiveData
 
@@ -10971,6 +10974,7 @@ struct hknpCompressedMeshShapeTreeDataRunData;
 struct GeometryProvider
 {
     hknpCompressedMeshShapeCinfo* m0; // +0x0
+    void getTriangleData(void* apArg2, hknpCompressedMeshShapeTreeDataRunData* apArg3);
 };
 
 struct hknpCompressedMeshShapeCinfo
@@ -10989,9 +10993,9 @@ struct hknpCompressedMeshShapeTreeDataRunData
 };
 
 
-void hknpCompressedMeshShapeInternals_GeometryProvider_getTriangleData(GeometryProvider* apArg1, void* apArg2, hknpCompressedMeshShapeTreeDataRunData* apArg3)
+void GeometryProvider::getTriangleData(void* apArg2, hknpCompressedMeshShapeTreeDataRunData* apArg3)
 {
-    apArg3->m0 = apArg1->m0->vf5(apArg2, apArg3);
+    apArg3->m0 = m0->vf5(apArg2, apArg3);
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_getTriangleData
 
@@ -22136,6 +22140,7 @@ struct GetClosestPointsToHeightFieldQueryUnscaled
     char m_pad2[0x60];
     void* m_transform;
     void* m_shape;
+    unsigned int processNode(void* aabb);
 };
 
 struct Res
@@ -22144,9 +22149,9 @@ struct Res
 };
 
 // src: PC_PDB_2019 0x1415bac40
-unsigned int hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryUnscaled_processNode(GetClosestPointsToHeightFieldQueryUnscaled* self, void* aabb)
+unsigned int GetClosestPointsToHeightFieldQueryUnscaled::processNode(void* aabb)
 {
-    hknpCollisionQueryCollector* v = self->m_vec;
+    hknpCollisionQueryCollector* v = m_vec;
     __m128 x = _mm_max_ps(g_vectorfConstants_2_m128_f32_0, _mm_load_ps(v->m_v));
     x = _mm_mul_ps(x, x);
     __m128 extent;
@@ -22154,8 +22159,8 @@ unsigned int hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQuery
 
     Res result;
     __m128 aabbOut[2];
-    hkAabbUtil_calcAabb_hkTransformf((char*)self + 0x160, aabb, aabbOut);
-    return hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimate(*(void**)((char*)self + 0xb0), aabbOut, &extent, &result);
+    hkAabbUtil_calcAabb_hkTransformf((char*)this + 0x160, aabb, aabbOut);
+    return hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimate(*(void**)((char*)this + 0xb0), aabbOut, &extent, &result);
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryUnscaled_processNode_hknpCompressedMeshShapeTree
 

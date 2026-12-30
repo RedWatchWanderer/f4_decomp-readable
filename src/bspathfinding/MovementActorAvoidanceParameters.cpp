@@ -356,6 +356,7 @@ struct MovementActorAvoidanceParameters
         uint32_t* Actors_ExtendedBuffer_Core_Buffer;
     };
     BSTArrayBase base;
+    void RemoveActor(uint32_t value);
 };
 
 void BSTArrayBase_MoveItems(BSTArrayBase* array, void* items, uint32_t destIndex, uint32_t srcIndex, uint32_t count, uint32_t itemSize);
@@ -365,25 +366,25 @@ __forceinline uint32_t* Entries(MovementActorAvoidanceParameters* array)
     return array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->Actors_ExtendedBuffer_Core_Buffer;
 }
 
-void MovementActorAvoidanceParameters_RemoveActor(MovementActorAvoidanceParameters* array, uint32_t value)
+void MovementActorAvoidanceParameters::RemoveActor(uint32_t value)
 {
-    uint32_t count = array->base.size;
+    uint32_t count = base.size;
     uint32_t found = ~0u;
     for (uint32_t index = 0; index < count && found == ~0u; ++index)
     {
-        if (Entries(array)[index] == value)
+        if (Entries(this)[index] == value)
             found = index;
     }
 
     if (found != ~0u)
     {
         uint32_t moveCount = 1;
-        uint32_t tail = array->base.size - found - 1;
+        uint32_t tail = base.size - found - 1;
         if (tail < moveCount)
             moveCount = tail;
-        uint32_t source = array->base.size - moveCount;
-        BSTArrayBase_MoveItems(&array->base, Entries(array), found, source, moveCount, sizeof(uint32_t));
-        --array->base.size;
+        uint32_t source = base.size - moveCount;
+        BSTArrayBase_MoveItems(&base, Entries(this), found, source, moveCount, sizeof(uint32_t));
+        --base.size;
     }
 }
 }   // namespace ns_MovementActorAvoidanceParameters_RemoveActor

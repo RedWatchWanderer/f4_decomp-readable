@@ -839,16 +839,17 @@ struct PlayerCharacter {
     BSSpinLock lock;  // 628
     char unk630[0x650];
     char part[8];  // C80
+    void ForEachActorToDisplayOnTheHUD(void* argument);
 };
 
 void BSTArray_ForEach_lambda_67e68ebd(void* part, void* argument) throw();  // the work done under the lock
 
 // src: reasoned name (one instance of a template). Runs 0x140a3d2f0 on the part at +0xc80 with the argument while
 // holding the object's lock.
-void PlayerCharacter_ForEachActorToDisplayOnTheHUD_lambda_67e68ebd(PlayerCharacter* owner, void* argument)
+void PlayerCharacter::ForEachActorToDisplayOnTheHUD(void* argument)
 {
-    BSAutoSpinLock locker(&owner->lock);
-    BSTArray_ForEach_lambda_67e68ebd(owner->part, argument);
+    BSAutoSpinLock locker(&lock);
+    BSTArray_ForEach_lambda_67e68ebd(part, argument);
 }
 }   // namespace ns_PlayerCharacter_ForEachActorToDisplayOnTheHUD_lambda_67e68ebd
 

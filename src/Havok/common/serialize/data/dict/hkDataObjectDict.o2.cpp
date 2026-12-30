@@ -869,6 +869,7 @@ struct StructArrayImplementation
 {
 	char pad00[0x20];
 	hkDataClassDict* m_class;
+    unsigned __int64 intern(unsigned __int64 auiArg1);
 };
 
 struct hkDataClassDict
@@ -885,9 +886,9 @@ struct hkDataWorldDict
 
 void hkDataWorldDict_ObjectTracker_intern(unsigned __int64);
 
-unsigned __int64 StructArrayImplementation_intern(StructArrayImplementation* apThis, unsigned __int64 auiArg1)
+unsigned __int64 StructArrayImplementation::intern(unsigned __int64 auiArg1)
 {
-	hkDataWorldDict_ObjectTracker_intern(apThis->m_class->m_world->m_tracker);
+	hkDataWorldDict_ObjectTracker_intern(m_class->m_world->m_tracker);
 	return auiArg1;
 }
 }   // namespace ns_StructArrayImplementation_intern
@@ -904,14 +905,15 @@ struct hkDataClassDict {
     void* unk00;             // 00
     void* unk08;             // 08
     hkDataWorldDict* m_world;  // 10
+    void* intern(void* result) const;
 };
 
 void hkDataWorldDict_ObjectTracker_intern(void* data, void* result);
 
 // src: reasoned; hkDataWorldDict_ObjectTracker_intern on the inner object +0x10 data into *result; returns result. Name unknown.
-void* hkDataClassDict_intern(const hkDataClassDict* view, void* result)
+void* hkDataClassDict::intern(void* result) const
 {
-    hkDataWorldDict_ObjectTracker_intern(view->m_world->m_tracker, result);
+    hkDataWorldDict_ObjectTracker_intern(m_world->m_tracker, result);
     return result;
 }
 }   // namespace ns_hkDataClassDict_intern
@@ -926,6 +928,7 @@ struct hkDataObjectDict
 {
 	char pad00[0x10];
 	hkDataClassDict* p10;
+    unsigned __int64 intern(unsigned __int64 auiArg1);
 };
 
 struct hkDataClassDict
@@ -942,9 +945,9 @@ struct hkDataWorldDict
 
 void hkDataWorldDict_ObjectTracker_intern(unsigned __int64);
 
-unsigned __int64 hkDataObjectDict_intern(hkDataObjectDict* apThis, unsigned __int64 auiArg1)
+unsigned __int64 hkDataObjectDict::intern(unsigned __int64 auiArg1)
 {
-	hkDataWorldDict_ObjectTracker_intern(apThis->p10->p10->u10);
+	hkDataWorldDict_ObjectTracker_intern(p10->p10->u10);
 	return auiArg1;
 }
 }   // namespace ns_hkDataObjectDict_intern
@@ -1051,14 +1054,15 @@ struct hkDataClassDict {
     void* unk00;             // 00
     void* unk08;             // 08
     hkDataWorldDict* m_world;  // 10
+    void* internClassNameHandle(void* result) const;
 };
 
 void hkDataWorldDict_ObjectTracker_internClassNameHandle(void* data, void* result);
 
 // src: reasoned; hkDataWorldDict_ObjectTracker_internClassNameHandle on the inner object +0x10 data into *result; returns result. Name unknown.
-void* hkDataClassDict_internClassNameHandle(const hkDataClassDict* view, void* result)
+void* hkDataClassDict::internClassNameHandle(void* result) const
 {
-    hkDataWorldDict_ObjectTracker_internClassNameHandle(view->m_world->m_tracker, result);
+    hkDataWorldDict_ObjectTracker_internClassNameHandle(m_world->m_tracker, result);
     return result;
 }
 }   // namespace ns_hkDataClassDict_internClassNameHandle
@@ -2353,6 +2357,7 @@ struct ObjectTracker
 {
 	char pad00[0x90];
 	Member90_Object k90;
+    void replaceClassNameInInternHandle(unsigned __int64 auiArg1, unsigned __int64 auiArg2);
 };
 
 struct Local10
@@ -2370,15 +2375,15 @@ Result0* hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, unsigned
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_uint64(void*, void*, unsigned __int64);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*, unsigned __int64, Result0*);
 
-void hkDataWorldDict_ObjectTracker_replaceClassNameInInternHandle(ObjectTracker* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void ObjectTracker::replaceClassNameInInternHandle(unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	Local10 kLocal10;
 	if (auiArg1 != auiArg2)
 	{
-	Result0* hkContainerHeapAllocator = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apThis->k90, auiArg1, 0);
-	hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_uint64(&apThis->k90, &kLocal10, auiArg1);
+	Result0* hkContainerHeapAllocator = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&k90, auiArg1, 0);
+	hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_uint64(&k90, &kLocal10, auiArg1);
 	hkContainerHeapAllocator->u10 = auiArg2;
-	hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&apThis->k90, auiArg2, hkContainerHeapAllocator);
+	hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&k90, auiArg2, hkContainerHeapAllocator);
 	}
 }
 }   // namespace ns_hkDataWorldDict_ObjectTracker_replaceClassNameInInternHandle
@@ -3382,6 +3387,7 @@ struct hkDataClassDict
     void* m_memberInfo_m_data;
     int m_memberInfo_m_size;
     int m_memberInfo_m_capacityAndFlags;
+    void selfDestruct();
 };
 
 struct hkDataWorldDict
@@ -3424,26 +3430,26 @@ extern int hkMemoryRouter_s_memoryRouter;
 void InternedStringHandle_clear(void*);
 extern "C" __declspec(dllimport) Object5* __stdcall TlsGetValue(int);
 
-void hkDataClassDict_selfDestruct(hkDataClassDict* apArg1)
+void hkDataClassDict::selfDestruct()
 {
-    int value2 = apArg1->m_memberInfo_m_capacityAndFlags;
-    hkMemoryAllocator* value3 = apArg1->m10->m18;
+    int value2 = m_memberInfo_m_capacityAndFlags;
+    hkMemoryAllocator* value3 = m10->m18;
     int value4 = 0;
-    apArg1->m_memberInfo_m_size = value4;
+    m_memberInfo_m_size = value4;
     if (value2 >= 0)
     {
-        value3->vf4(apArg1->m_memberInfo_m_data, (value2 & 0x3fffffff) * 0x20);
+        value3->vf4(m_memberInfo_m_data, (value2 & 0x3fffffff) * 0x20);
     }
-    apArg1->m_memberInfo_m_data = 0;
-    apArg1->m_memberInfo_m_capacityAndFlags = 0x80000000;
+    m_memberInfo_m_data = 0;
+    m_memberInfo_m_capacityAndFlags = 0x80000000;
     int index = 0;
-    if (apArg1->m_enums_m_size > 0)
+    if (m_enums_m_size > 0)
     {
         __int64 cur = 0;
         Object4* sub;
         do
         {
-            sub = (Object4*)(*(void**)((uint8_t*)apArg1->m_enums_m_data + cur));
+            sub = (Object4*)(*(void**)((uint8_t*)m_enums_m_data + cur));
             int value9 = sub->m14;
             sub->m10 = 0;
             if (value9 >= 0)
@@ -3456,17 +3462,17 @@ void hkDataClassDict_selfDestruct(hkDataClassDict* apArg1)
             result3->m58->vf2(sub, 0x18);
             cur = cur + 8;
             index = index + 1;
-        } while (index < apArg1->m_enums_m_size);
+        } while (index < m_enums_m_size);
     }
-    int value14 = apArg1->m_enums_m_capacityAndFlags;
-    apArg1->m_enums_m_size = 0;
+    int value14 = m_enums_m_capacityAndFlags;
+    m_enums_m_size = 0;
     if (value14 >= 0)
     {
-        value3->vf4(apArg1->m_enums_m_data, (value14 & 0x3fffffff) * 8);
+        value3->vf4(m_enums_m_data, (value14 & 0x3fffffff) * 8);
     }
-    apArg1->m_enums_m_data = 0;
-    apArg1->m_enums_m_capacityAndFlags = 0x80000000;
-    InternedStringHandle_clear(&apArg1->m18);
+    m_enums_m_data = 0;
+    m_enums_m_capacityAndFlags = 0x80000000;
+    InternedStringHandle_clear(&m18);
 }
 }   // namespace ns_hkDataClassDict_selfDestruct
 
@@ -5247,6 +5253,7 @@ struct hkDataClassDict
     uint8_t pad0[0x40];
     void* m_memberInfo_m_data;
     int m_memberInfo_m_size;
+    void setMemberDefault(void* name, void* valuePtr);
 };
 
 struct Object2
@@ -5254,7 +5261,7 @@ struct Object2
     void* m0;
 };
 
-void hkDataClassDict_setMemberDefault(hkDataClassDict* apThis, void* name, void* valuePtr)
+void hkDataClassDict::setMemberDefault(void* name, void* valuePtr)
 {
     int value7;
     int value;
@@ -5264,9 +5271,9 @@ void hkDataClassDict_setMemberDefault(hkDataClassDict* apThis, void* name, void*
     __int64 cur2;
     Object2* cur3;
     void* value8;
-    value = apThis->m_memberInfo_m_size - 1;
+    value = m_memberInfo_m_size - 1;
     value2 = (__int64)value;
-    value3 = (uint8_t*)apThis->m_memberInfo_m_data + (value2 << 5);
+    value3 = (uint8_t*)m_memberInfo_m_data + (value2 << 5);
     if (value >= 0)
     {
         cur = value;
@@ -5286,7 +5293,7 @@ void hkDataClassDict_setMemberDefault(hkDataClassDict* apThis, void* name, void*
     }
     value7 = -1;
 L_35: ;
-    value8 = apThis->m_memberInfo_m_data;
+    value8 = m_memberInfo_m_data;
     (*(void**)((uint8_t*)value8 + ((__int64)value7 << 5) + 0x18)) = valuePtr;
 }
 }   // namespace ns_hkDataClassDict_setMemberDefault
@@ -6257,12 +6264,13 @@ struct hkDataClassDict
 {
     uint8_t unk00[0x20];
     uint32_t m_version; // 0x20
+    void setVersion(uint32_t value);
 };
 
 // Sets the 32-bit field at offset 0x20.
-void hkDataClassDict_setVersion(hkDataClassDict* object, uint32_t value)
+void hkDataClassDict::setVersion(uint32_t value)
 {
-    object->m_version = value;
+    m_version = value;
 }
 }   // namespace ns_hkDataClassDict_setVersion
 
@@ -6581,14 +6589,15 @@ struct ObjectTracker
     unsigned char unk00[0x48];
     hkDataObjectDict* m_topLevelObject;
     ClassMap map;
+    void trackObject(hkDataObjectDict* obj);
 };
 
-void hkDataWorldDict_ObjectTracker_trackObject(ObjectTracker* self, hkDataObjectDict* obj)
+void ObjectTracker::trackObject(hkDataObjectDict* obj)
 {
     hkDataObjectDict* o = obj;
-    self->map.insert(obj->getClass(), obj);
-    if (self->m_topLevelObject == 0)
-        self->m_topLevelObject = o;
+    map.insert(obj->getClass(), obj);
+    if (m_topLevelObject == 0)
+        m_topLevelObject = o;
 }
 }   // namespace ns_hkDataWorldDict_ObjectTracker_trackObject
 
@@ -6616,6 +6625,7 @@ struct ObjectTracker
 {
     uint8_t unk00[0xa8];
     uint8_t table[1];
+    void* trackStructArray(hkDataArrayImpl* key);
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -6624,10 +6634,10 @@ extern char hkContainerHeapAllocator_s_alloc;
 void* hkMapBase_getWithDefault_uint64(void* map, void* key, uint32_t flags);
 void* hkMapBase_insert_uint64(void* map, void* keyType, void* key, Object* entry);
 
-void* hkDataWorldDict_ObjectTracker_trackStructArray(ObjectTracker* map, hkDataArrayImpl* key)
+void* ObjectTracker::trackStructArray(hkDataArrayImpl* key)
 {
     void* hash = key->unk30();
-    Object* entry = (Object*)hkMapBase_getWithDefault_uint64(map->table, hash, 0);
+    Object* entry = (Object*)hkMapBase_getWithDefault_uint64(table, hash, 0);
 
     if (entry == 0)
     {
@@ -6648,7 +6658,7 @@ void* hkDataWorldDict_ObjectTracker_trackStructArray(ObjectTracker* map, hkDataA
             entry = 0;
         }
 
-        hkMapBase_insert_uint64(map->table, &hkContainerHeapAllocator_s_alloc, hash, entry);
+        hkMapBase_insert_uint64(table, &hkContainerHeapAllocator_s_alloc, hash, entry);
     }
 
     return hkMapBase_insert_uint64(entry, &hkContainerHeapAllocator_s_alloc, key, 0);
@@ -6686,11 +6696,12 @@ struct ObjectTracker
 {
     char pad[0xa8];
     PointerMap m_arraysFromClass;
+    void untrackStructArray(hkDataArrayImpl* obj);
 };
 
-void hkDataWorldDict_ObjectTracker_untrackStructArray(ObjectTracker* self, hkDataArrayImpl* obj)
+void ObjectTracker::untrackStructArray(hkDataArrayImpl* obj)
 {
-    PointerMap* inner = (PointerMap*)self->m_arraysFromClass.hkMapBase_getWithDefault_uint64(obj->getKey(), 0);
+    PointerMap* inner = (PointerMap*)m_arraysFromClass.hkMapBase_getWithDefault_uint64(obj->getKey(), 0);
     inner->hkMapBase_remove_uint64_hkMapOperations((unsigned __int64)obj);
 }
 }   // namespace ns_hkDataWorldDict_ObjectTracker_untrackStructArray

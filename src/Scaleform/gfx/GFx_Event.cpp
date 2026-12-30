@@ -320,13 +320,14 @@ struct KeyboardState
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void GetQueueEntry();
 };
 
 void Scaleform_GFx_KeyboardState_KeyQueue_Get(void*);
 
-void Scaleform_GFx_KeyboardState_GetQueueEntry(KeyboardState* apArg1)
+void KeyboardState::GetQueueEntry()
 {
-    Scaleform_GFx_KeyboardState_KeyQueue_Get(&apArg1->m18);
+    Scaleform_GFx_KeyboardState_KeyQueue_Get(&m18);
 }
 }   // namespace ns_Scaleform_GFx_KeyboardState_GetQueueEntry
 
@@ -658,22 +659,23 @@ struct KeyQueue
     unsigned int m640; // +0x640
     uint8_t pad644[0x4];
     unsigned int m648; // +0x648
+    void Put(unsigned short apArg2, unsigned char apArg3, int apArg4, int apArg5, unsigned char apArg6);
 };
 
 
-void Scaleform_GFx_KeyboardState_KeyQueue_Put(KeyQueue* apArg1, unsigned short apArg2, unsigned char apArg3, int apArg4, int apArg5, unsigned char apArg6)
+void KeyQueue::Put(unsigned short apArg2, unsigned char apArg3, int apArg4, int apArg5, unsigned char apArg6)
 {
-    if (apArg1->m648 < 0x64)
+    if (m648 < 0x64)
     {
-        (*(unsigned short*)((uint8_t*)apArg1 + (((unsigned __int64)(unsigned int)apArg1->m640) + ((unsigned __int64)(unsigned int)apArg1->m640)) * 8 + 0x4)) = apArg2;
-        (*(unsigned char*)((uint8_t*)apArg1 + (((unsigned __int64)(unsigned int)apArg1->m640) + ((unsigned __int64)(unsigned int)apArg1->m640)) * 8 + 0xc)) = apArg3;
-        (*(int*)((uint8_t*)apArg1 + (((unsigned __int64)(unsigned int)apArg1->m640) + ((unsigned __int64)(unsigned int)apArg1->m640)) * 8)) = apArg4;
-        (*(int*)((uint8_t*)apArg1 + (((unsigned __int64)(unsigned int)apArg1->m640) + ((unsigned __int64)(unsigned int)apArg1->m640)) * 8 + 0x8)) = apArg5;
-        (*(unsigned char*)((uint8_t*)apArg1 + (((unsigned __int64)(unsigned int)apArg1->m640) + ((unsigned __int64)(unsigned int)apArg1->m640)) * 8 + 0xd)) = apArg6;
-        ++apArg1->m640;
-        int value2 = (apArg1->m640 >= 0x64 ? 0 : apArg1->m640);
-        ++apArg1->m648;
-        apArg1->m640 = value2;
+        (*(unsigned short*)((uint8_t*)this + (((unsigned __int64)(unsigned int)m640) + ((unsigned __int64)(unsigned int)m640)) * 8 + 0x4)) = apArg2;
+        (*(unsigned char*)((uint8_t*)this + (((unsigned __int64)(unsigned int)m640) + ((unsigned __int64)(unsigned int)m640)) * 8 + 0xc)) = apArg3;
+        (*(int*)((uint8_t*)this + (((unsigned __int64)(unsigned int)m640) + ((unsigned __int64)(unsigned int)m640)) * 8)) = apArg4;
+        (*(int*)((uint8_t*)this + (((unsigned __int64)(unsigned int)m640) + ((unsigned __int64)(unsigned int)m640)) * 8 + 0x8)) = apArg5;
+        (*(unsigned char*)((uint8_t*)this + (((unsigned __int64)(unsigned int)m640) + ((unsigned __int64)(unsigned int)m640)) * 8 + 0xd)) = apArg6;
+        ++m640;
+        int value2 = (m640 >= 0x64 ? 0 : m640);
+        ++m648;
+        m640 = value2;
     }
 }
 }   // namespace ns_Scaleform_GFx_KeyboardState_KeyQueue_Put
@@ -687,15 +689,16 @@ struct KeyQueue
     uint8_t pad0[0x640];
     void* m640; // +0x640
     int m648; // +0x648
+    void ResetState();
 };
 
 void memset_2(KeyQueue*, int, int);
 
-void Scaleform_GFx_KeyboardState_KeyQueue_ResetState(KeyQueue* apArg1)
+void KeyQueue::ResetState()
 {
-    apArg1->m640 = 0;
-    apArg1->m648 = 0;
-    memset_2(apArg1, 0, 0x640);
+    m640 = 0;
+    m648 = 0;
+    memset_2(this, 0, 0x640);
 }
 }   // namespace ns_Scaleform_GFx_KeyboardState_KeyQueue_ResetState
 
@@ -850,20 +853,21 @@ struct KeyboardState
     uint8_t field682;
     uint8_t field683;
     uint8_t field684;
+    void SetKeyToggled(int type, uint8_t value);
 };
 
-void Scaleform_GFx_KeyboardState_SetKeyToggled(KeyboardState* object, int type, uint8_t value)
+void KeyboardState::SetKeyToggled(int type, uint8_t value)
 {
     switch (type)
     {
     case 0x14:
-        object->field683 = value;
+        field683 = value;
         break;
     case 0x90:
-        object->field682 = value;
+        field682 = value;
         break;
     case 0x91:
-        object->field684 = value;
+        field684 = value;
         break;
     }
 }

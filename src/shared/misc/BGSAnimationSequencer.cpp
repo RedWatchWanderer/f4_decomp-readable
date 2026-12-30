@@ -746,6 +746,7 @@ struct ActionOutput
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
+    void ClearAnimEvent();
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -756,7 +757,7 @@ void* BSFixedString_operator_assign(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void ActionOutput_ClearAnimEvent(ActionOutput* apArg1)
+void ActionOutput::ClearAnimEvent()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -764,14 +765,14 @@ void ActionOutput_ClearAnimEvent(ActionOutput* apArg1)
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(apArg1, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(this, BSFixedString_QEmptyString_empty);
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(&apArg1->m8, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&m8, BSFixedString_QEmptyString_empty);
 }
 }   // namespace ns_ActionOutput_ClearAnimEvent
 

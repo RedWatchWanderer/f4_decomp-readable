@@ -42,11 +42,12 @@ struct NiFilename
     char drive[3];
     char extension[0x100];
     char filename[0x100];
+    void Splitpath(const char* path);
 };
 
-void NiFilename_Splitpath(NiFilename* parts, const char* path)
+void NiFilename::Splitpath(const char* path)
 {
-    _splitpath_s(path, parts->drive, 3, parts->directory, 0x100, parts->filename, 0x100, parts->extension, 0x100);
+    _splitpath_s(path, drive, 3, directory, 0x100, filename, 0x100, extension, 0x100);
 }
 }   // namespace ns_NiFilename_Splitpath
 

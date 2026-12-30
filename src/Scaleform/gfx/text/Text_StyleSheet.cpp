@@ -1367,6 +1367,7 @@ struct StyleManager
     Object2 styles;
     StyleKey tempKey;
     uint64_t unk28;
+    void ClearStyle(int type, const String* name);
 };
 
 struct Allocator
@@ -1396,11 +1397,11 @@ void Scaleform_Render_Text_TextFormat_dtor(void* textFormat);
 void Scaleform_HashSetBase_RemoveAlt_StyleKey(Object2* set, const StyleKey* key);
 
 // src: PC_PDB_2019 0x1424548b0
-void Scaleform_GFx_Text_StyleManager_ClearStyle_String(StyleManager* manager, int type, const String* name)
+void StyleManager::ClearStyle(int type, const String* name)
 {
-    manager->tempKey.type = type;
+    tempKey.type = type;
 
-    Scaleform_String_operator_assign_SF_String(&manager->tempKey.name, name);
+    Scaleform_String_operator_assign_SF_String(&tempKey.name, name);
 
     uintptr_t stringBlock = (uintptr_t)name->data & ~(uintptr_t)3;
     uint64_t rawLength = *(const uint64_t*)stringBlock;
@@ -1408,15 +1409,15 @@ void Scaleform_GFx_Text_StyleManager_ClearStyle_String(StyleManager* manager, in
     uint64_t length = rawLength & 0x7fffffffffffffffULL;
     uint64_t nameHash = Scaleform_String_BernsteinHashFunction(stringChars, length, 0x1505);
 
-    int64_t combinedHash = (int64_t)manager->tempKey.type + (int64_t)nameHash;
-    (&manager->tempKey.hash)[0] = combinedHash;
+    int64_t combinedHash = (int64_t)tempKey.type + (int64_t)nameHash;
+    (&tempKey.hash)[0] = combinedHash;
 
-    HashTable* table = manager->styles.table;
+    HashTable* table = styles.table;
     if (table == nullptr)
         return;
 
     uint64_t mask = table->mask;
-    int64_t index = Scaleform_HashSetBase_findIndexCore_StyleKey(&manager->styles, &manager->tempKey, mask & (uint64_t)combinedHash);
+    int64_t index = Scaleform_HashSetBase_findIndexCore_StyleKey(&styles, &tempKey, mask & (uint64_t)combinedHash);
     if (index < 0)
         return;
 
@@ -1435,7 +1436,7 @@ void Scaleform_GFx_Text_StyleManager_ClearStyle_String(StyleManager* manager, in
         (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->unk60(style);
     }
 
-    Scaleform_HashSetBase_RemoveAlt_StyleKey(&manager->styles, &manager->tempKey);
+    Scaleform_HashSetBase_RemoveAlt_StyleKey(&styles, &tempKey);
 }
 }   // namespace ns_Scaleform_GFx_Text_StyleManager_ClearStyle_String
 
@@ -2063,10 +2064,11 @@ namespace ns_Scaleform_GFx_Text_StyleManager_GetStyles {
 struct StyleManager {
     uint64_t unk00;
     uint8_t unk08;
+    void* GetStyles();
 };
 
-void* Scaleform_GFx_Text_StyleManager_GetStyles(StyleManager* self) {
-    return &self->unk08;
+void* StyleManager::GetStyles() {
+    return &unk08;
 }
 }   // namespace ns_Scaleform_GFx_Text_StyleManager_GetStyles
 

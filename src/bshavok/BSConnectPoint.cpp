@@ -878,12 +878,13 @@ struct Parent {
   float rotation[4];
   NiPoint3 translation;
   float scale;
+    void ConnectChild(ConnectData &record, bool bake);
 };
 extern NiNode *BSConnectPoint_Parent_FindParent(Parent *, NiAVObject *, void *, NiNode *);
 extern void NiQuaternion_ToRotation(const float *, NiMatrix3 *);
 extern void NiObjectNET_SetName(NiAVObject *, void **);
 extern void NiNode_ForEachChild_lambda_c623097b(NiAVObject *, NiTransform *const &);
-void BSConnectPoint_Parent_ConnectChild(Parent *marker, ConnectData &record, bool bake) {
+void Parent::ConnectChild(ConnectData &record, bool bake) {
   NiNode *root = 0;
   NiAVObject *cursor = record.parent;
   while (!root && cursor) {
@@ -895,15 +896,15 @@ void BSConnectPoint_Parent_ConnectChild(Parent *marker, ConnectData &record, boo
     } else
       cursor = cursor->parent;
   }
-  NiNode *destination = BSConnectPoint_Parent_FindParent(marker, record.parent, record.key, root);
+  NiNode *destination = BSConnectPoint_Parent_FindParent(this, record.parent, record.key, root);
   if (!destination)
     return;
   NiTransform transform;
   transform.scale = 1.0f;
-  NiQuaternion_ToRotation(marker->rotation, &transform.rotate);
-  transform.translate = marker->translation;
-  transform.scale = marker->scale;
-  NiObjectNET_SetName(record.object, &marker->Name);
+  NiQuaternion_ToRotation(rotation, &transform.rotate);
+  transform.translate = translation;
+  transform.scale = scale;
+  NiObjectNET_SetName(record.object, &Name);
   destination->methods->attach(destination, record.object, true);
   if (bake) {
     if (record.object) {
@@ -5933,14 +5934,15 @@ struct BSTScatterTableEntry { // src: PDB 1.10.155
 struct BSTScatterTableKernel { // src: PDB 1.10.155
     char pad00[4];
     unsigned int uiSize; // src: PDB 1.10.155
+    const BSTScatterTableEntry* HashToEntry(const BSTScatterTableEntry* apTable, unsigned int auiHashValue) const;
 };
 
 // Returns the entry that a hash value maps to in the table.
-const BSTScatterTableEntry* BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint_2(const BSTScatterTableKernel* aKernel, // src: PDB 1.10.155
+const BSTScatterTableEntry* BSTScatterTableKernel::HashToEntry( // src: PDB 1.10.155
                                           const BSTScatterTableEntry* apTable,  // src: PDB 1.10.155
-                                          unsigned int auiHashValue)            // src: PDB 1.10.155
+                                          unsigned int auiHashValue) const            // src: PDB 1.10.155
 {
-    return &apTable[auiHashValue & (aKernel->uiSize - 1)];
+    return &apTable[auiHashValue & (uiSize - 1)];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint_2
 

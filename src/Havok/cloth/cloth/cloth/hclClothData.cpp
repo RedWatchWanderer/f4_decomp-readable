@@ -122,14 +122,15 @@ struct hclClothData
     char pad[0x58];
     hclClothState** m_clothStateDatas_m_data;   // 0x58
     int m_clothStateDatas_m_size;                   // 0x60
+    int findClothState(void* ctx);
 };
 
 int hkString_strCasecmp(void* ctx, uint64_t value);
 
-int hclClothData_findClothState(hclClothData* self, void* ctx)
+int hclClothData::findClothState(void* ctx)
 {
-    for (int i = 0; i < self->m_clothStateDatas_m_size; ++i) {
-        if (!hkString_strCasecmp(ctx, self->m_clothStateDatas_m_data[i]->m_name & ~1ull))
+    for (int i = 0; i < m_clothStateDatas_m_size; ++i) {
+        if (!hkString_strCasecmp(ctx, m_clothStateDatas_m_data[i]->m_name & ~1ull))
             return i;
     }
     return -1;
@@ -171,6 +172,7 @@ struct hclClothData
 {
     uint8_t    m_auGap00[0x68];
     ObjectList m_actions;        // +0x68
+    void addAction(hclAction* pObject);
 };
 
 // The shared allocator the list grows through.  src: reasoned name
@@ -193,12 +195,12 @@ static __forceinline void IncrementRef16(volatile long* pCounter)
 
 // Keeps a reference on the object and appends it to the owner's list.
 // src: reasoned name
-void hclClothData_addAction(hclClothData* self, hclAction* pObject)
+void hclClothData::addAction(hclAction* pObject)
 {
     if (pObject->m_count.m_parts.m_sFlags != 0)
         IncrementRef16(&pObject->m_count.m_iWord);
 
-    ObjectList* pList = &self->m_actions;
+    ObjectList* pList = &m_actions;
     if (pList->m_iSize == (int32_t)(pList->m_uiCapacity & 0x3fffffff))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, pList, 8);
 

@@ -2041,14 +2041,15 @@ struct TargetList {
 struct TESNPC {
     uint8_t unk00[0x2f0];
     TargetList* pRelationshipA;
+    void RemoveRelationship(Target* target);
 };
 
 void BSTArray_BGSRelationship_BSTArrayHeapAllocator_Remove(TargetList* list, uint32_t index, uint32_t count);
 void BSTArray_BGSRelationship_BSTArrayHeapAllocator_scalar_deleting_dtor(TargetList* list, int flags);
 
-void TESNPC_RemoveRelationship(TESNPC* owner, Target* target)
+void TESNPC::RemoveRelationship(Target* target)
 {
-    TargetList* list = owner->pRelationshipA;
+    TargetList* list = pRelationshipA;
     if (list) {
         uint32_t found = 0xFFFFFFFF;
         uint32_t size = list->size;
@@ -2058,10 +2059,10 @@ void TESNPC_RemoveRelationship(TESNPC* owner, Target* target)
         }
         if (found != 0xFFFFFFFF) {
             BSTArray_BGSRelationship_BSTArrayHeapAllocator_Remove(list, found, 1);
-            if (owner->pRelationshipA->size == 0) {
-                if (owner->pRelationshipA)
-                    BSTArray_BGSRelationship_BSTArrayHeapAllocator_scalar_deleting_dtor(owner->pRelationshipA, 1);
-                owner->pRelationshipA = 0;
+            if (pRelationshipA->size == 0) {
+                if (pRelationshipA)
+                    BSTArray_BGSRelationship_BSTArrayHeapAllocator_scalar_deleting_dtor(pRelationshipA, 1);
+                pRelationshipA = 0;
             }
         }
     }
@@ -3332,11 +3333,12 @@ struct TESNPC
     uint64_t unk2e8;
     uint64_t pRelationshipA;
     Table* pMorphSliderValues;
+    float GetMorphSliderValue(uint32_t key);
 };
 
-float TESNPC_GetMorphSliderValue(TESNPC* object, uint32_t key)
+float TESNPC::GetMorphSliderValue(uint32_t key)
 {
-    Table* table = object->pMorphSliderValues;
+    Table* table = pMorphSliderValues;
     if (table == nullptr)
         return 0.0f;
 
@@ -3952,11 +3954,12 @@ struct TESNPC {
     void* pHeadPartsA;
     void* pMorphRegionSliderValuesA;
     Table* pFacialBoneRegionSliderValues;
+    void ResetFacialBoneValues();
 };
 void BSTScatterTableKernel_NoOpFunctor_Transform(Entry*, uint32_t*);
-void TESNPC_ResetFacialBoneValues(TESNPC* owner)
+void TESNPC::ResetFacialBoneValues()
 {
-    Table* table = owner->pFacialBoneRegionSliderValues;
+    Table* table = pFacialBoneRegionSliderValues;
     if (table) {
         Entry* entry = table->entries;
         if (entry) {
@@ -4002,12 +4005,14 @@ public:
 	virtual void V13(unsigned int);
 	char pad08[0x2a8];
 	unsigned __int64 pDefOutfit;
+public:
+    void SetDefaultOutfit(unsigned __int64 auiArg1);
 };
 
-void TESNPC_SetDefaultOutfit(TESNPC* apThis, unsigned __int64 auiArg1)
+void TESNPC::SetDefaultOutfit(unsigned __int64 auiArg1)
 {
-	apThis->pDefOutfit = auiArg1;
-	apThis->V13(0x1000);
+	pDefOutfit = auiArg1;
+	V13(0x1000);
 }
 }   // namespace ns_TESNPC_SetDefaultOutfit
 
@@ -4035,12 +4040,14 @@ public:
 	virtual void V13(unsigned int);
 	char pad08[0x2b0];
 	unsigned __int64 pSleepOutfit;
+public:
+    void SetSleepOutfit(unsigned __int64 auiArg1);
 };
 
-void TESNPC_SetSleepOutfit(TESNPC* apThis, unsigned __int64 auiArg1)
+void TESNPC::SetSleepOutfit(unsigned __int64 auiArg1)
 {
-	apThis->pSleepOutfit = auiArg1;
-	apThis->V13(0x2000);
+	pSleepOutfit = auiArg1;
+	V13(0x2000);
 }
 }   // namespace ns_TESNPC_SetSleepOutfit
 
@@ -4096,12 +4103,14 @@ public:
 	virtual void V13(unsigned int);
 	char pad08[0x238];
 	unsigned __int64 pCl;
+public:
+    void SetClass(unsigned __int64 auiArg1);
 };
 
-void TESNPC_SetClass(TESNPC* apThis, unsigned __int64 auiArg1)
+void TESNPC::SetClass(unsigned __int64 auiArg1)
 {
-	apThis->pCl = auiArg1;
-	apThis->V13(0x400);
+	pCl = auiArg1;
+	V13(0x400);
 }
 }   // namespace ns_TESNPC_SetClass
 
@@ -4283,6 +4292,7 @@ struct TESNPC
 {
 	char pad00[0x248];
 	HeadRelatedData* pHeadRelatedData;
+    HeadRelatedData* SetHairColor(unsigned __int64 auiArg1);
 };
 
 struct HeadRelatedData
@@ -4301,9 +4311,9 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-HeadRelatedData* TESNPC_SetHairColor(TESNPC* apThis, unsigned __int64 auiArg1)
+HeadRelatedData* TESNPC::SetHairColor(unsigned __int64 auiArg1)
 {
-	if (!apThis->pHeadRelatedData)
+	if (!pHeadRelatedData)
 	{
 	if (auiArg1)
 	{
@@ -4324,10 +4334,10 @@ HeadRelatedData* TESNPC_SetHairColor(TESNPC* apThis, unsigned __int64 auiArg1)
 	{
 	v0 = 0;
 	}
-	apThis->pHeadRelatedData = (HeadRelatedData*)v0;
+	pHeadRelatedData = (HeadRelatedData*)v0;
 	}
 	}
-	HeadRelatedData* p2482 = apThis->pHeadRelatedData;
+	HeadRelatedData* p2482 = pHeadRelatedData;
 	if (p2482)
 	{
 	p2482->u0 = auiArg1;
@@ -4409,6 +4419,7 @@ struct TESNPC
 {
     uint8_t pad000[0x248];
     void*   pHeadRelatedData;   // +0x248
+    void SetFacialHairColor(void* argument);
 };
 
 // The lazily allocated record.  src: reasoned name
@@ -4427,9 +4438,9 @@ extern "C" void MemoryManager_UpdateInitState(void* heap, void* info);
 extern "C" void* MemoryManager_Allocate(void* heap, uint32_t size, uint32_t flags, uint32_t align);
 
 // Allocates the record on first use and stores the argument.  src: reasoned name
-void TESNPC_SetFacialHairColor(TESNPC* self, void* argument)
+void TESNPC::SetFacialHairColor(void* argument)
 {
-    if (self->pHeadRelatedData == NULL && argument != NULL)
+    if (pHeadRelatedData == NULL && argument != NULL)
     {
         if (*(int32_t*)MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
@@ -4445,10 +4456,10 @@ void TESNPC_SetFacialHairColor(TESNPC* self, void* argument)
         {
             entry = NULL;
         }
-        self->pHeadRelatedData = entry;
+        pHeadRelatedData = entry;
     }
 
-    Entry* entry = (Entry*)self->pHeadRelatedData;
+    Entry* entry = (Entry*)pHeadRelatedData;
     if (entry != NULL)
         entry->field8 = argument;
 }
@@ -4958,11 +4969,12 @@ void BSFixedStringCS_operator_assign(void* dst, void* src);
 struct TESNPC {
     uint8_t pad0[0x14];
     uint32_t iFormID;
+    bool GetActivateOverrideText(void* dst);
 };
 
-bool TESNPC_GetActivateOverrideText(TESNPC* src, void* dst)
+bool TESNPC::GetActivateOverrideText(void* dst)
 {
-    uint32_t key = src->iFormID;
+    uint32_t key = iFormID;
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     HashEntry* found = 0;
@@ -5139,29 +5151,30 @@ struct TESNPC {
     TESRace* pFormRace;
     uint8_t unk1c0[0x68];
     uint8_t list228;
+    void UpdateAttachPointsFromRace(TESRace* source);
 };
 
 void* BGSKeyword_GetTypedKeywordByIndex(int kind, uint16_t id);
 void BGSTypedKeywordValueArray_2_RemoveKeyword(void* list, void* item);
 void BGSTypedKeywordValueArray_2_AddKeyword(void* list, void* item);
 
-void TESNPC_UpdateAttachPointsFromRace(TESNPC* target, TESRace* source)
+void TESNPC::UpdateAttachPointsFromRace(TESRace* source)
 {
-    TESRace* previous = target->pFormRace;
+    TESRace* previous = pFormRace;
     if (previous == source)
         return;
 
     if (source != 0) {
         for (uint32_t i = 0; i < source->AttachParents_uiSize; ++i) {
             void* item = BGSKeyword_GetTypedKeywordByIndex(2, source->AttachParents_pArray[i]);
-            BGSTypedKeywordValueArray_2_RemoveKeyword(&target->list228, item);
+            BGSTypedKeywordValueArray_2_RemoveKeyword(&list228, item);
         }
     }
 
     if (previous != 0) {
         for (uint32_t i = 0; i < previous->AttachParents_uiSize; ++i) {
             void* item = BGSKeyword_GetTypedKeywordByIndex(2, previous->AttachParents_pArray[i]);
-            BGSTypedKeywordValueArray_2_AddKeyword(&target->list228, item);
+            BGSTypedKeywordValueArray_2_AddKeyword(&list228, item);
         }
     }
 }
@@ -5811,18 +5824,19 @@ struct TESNPC
     char pad000[0x2d0];
     char payload2d0[0x18];
     uint8_t uiNumHeadParts;
+    void CopyHeadPartsFrom(Source* source);
 };
 
 void TESNPC_CopyHeadPartsFrom_uint(void* owner, void* data, uint32_t count, void* target, uint32_t* flag);
 
-void TESNPC_CopyHeadPartsFrom_BSScrapArray(TESNPC* owner, Source* source)
+void TESNPC::CopyHeadPartsFrom(Source* source)
 {
     if (source->count18 == 0)
         return;
 
-    uint32_t flag = owner->uiNumHeadParts;
-    TESNPC_CopyHeadPartsFrom_uint(owner, source->data08, source->count18, &owner->payload2d0, &flag);
-    owner->uiNumHeadParts = (uint8_t)flag;
+    uint32_t flag = uiNumHeadParts;
+    TESNPC_CopyHeadPartsFrom_uint(this, source->data08, source->count18, &payload2d0, &flag);
+    uiNumHeadParts = (uint8_t)flag;
 }
 }   // namespace ns_TESNPC_CopyHeadPartsFrom_BSScrapArray
 
@@ -5844,13 +5858,14 @@ struct TESNPC
 {
 	char pad00[0x2e9];
 	unsigned char ucSoundLevel;
+    void GetSoundLevelValue();
 };
 
 void AiFormulas_GetSoundLevelValue(unsigned int, float);
 
-void TESNPC_GetSoundLevelValue(TESNPC* apThis)
+void TESNPC::GetSoundLevelValue()
 {
-	AiFormulas_GetSoundLevelValue(apThis->ucSoundLevel, 1.0f);
+	AiFormulas_GetSoundLevelValue(ucSoundLevel, 1.0f);
 }
 }   // namespace ns_TESNPC_GetSoundLevelValue
 
@@ -6034,13 +6049,15 @@ namespace ns_TESNPC_GetRaceHeight {
 extern "C" float real_3f800000;
 extern "C" int TESActorBase_GetSex(void* npc);
 struct TESRace { char pad[0x180]; float heights[2]; };
-struct TESNPC { char pad[0x14]; int kind; char pad2[0x102]; TESRace* race; };
-float TESNPC_GetRaceHeight(TESNPC* self, TESRace* overrideRace) {
+    struct TESNPC { char pad[0x14]; int kind; char pad2[0x102]; TESRace* race;
+    float GetRaceHeight(TESRace* overrideRace);
+};
+float TESNPC::GetRaceHeight(TESRace* overrideRace) {
     float result = real_3f800000;
-    if (self->kind != 7) {
-        TESRace* race = overrideRace ? overrideRace : *(TESRace* *)&((fields::TESNPC *)self)->pFormRace;
+    if (kind != 7) {
+        TESRace* race = overrideRace ? overrideRace : *(TESRace* *)&((fields::TESNPC *)this)->pFormRace;
         if (race) {
-            int sex = TESActorBase_GetSex(self);
+            int sex = TESActorBase_GetSex(this);
             if ((unsigned int)sex <= 1) result = race->heights[sex];
             else result = 0.0f;
         }
@@ -6306,24 +6323,25 @@ struct TESNPCData {
 
 struct TESNPC {
     TESNPCData data;
+    __int64 ModAutoCalcActorValue(const ActorValueInfo* arInfo, int aiAmount, bool* abCapped);
 };
 
 // src: PDB 1.10.155
 extern "C" ActorValueSingleton* BSTSingletonImplicit_ActorValue_QInstance();
 
 // src: PDB 1.10.155 - TESNPC::ModAutoCalcActorValue
-__int64 TESNPC_ModAutoCalcActorValue(TESNPC* pNpc, const ActorValueInfo* arInfo, int aiAmount, bool* abCapped)
+__int64 TESNPC::ModAutoCalcActorValue(const ActorValueInfo* arInfo, int aiAmount, bool* abCapped)
 {
     *abCapped = false;
     if (aiAmount > 0)
     {
         if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->pHEALTH)
         {
-            pNpc->data.sAutoCalcHealth += aiAmount;
+            data.sAutoCalcHealth += aiAmount;
             return 0;
         }
         if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->pACTION_POINTS)
-            pNpc->data.sAutoCalcActionPoints += aiAmount;
+            data.sAutoCalcActionPoints += aiAmount;
     }
     return 0;
 }
@@ -7499,6 +7517,7 @@ struct TESNPC {
     TESRace* pFormRace;          // 1B8
     char unk1C0[0x140];        // 1C0
     Entries* pTintingData;            // 300
+    void SetTintingData(uint16_t unk1, float unk2, uint32_t unk3);
 };
 
 int32_t TESActorBase_GetSex(TESNPC* reference);                                     // the reference's kind
@@ -7508,13 +7527,13 @@ void BGSCharacterTint_Entries_scalar_deleting_dtor(Entries* list, uint32_t flags
 // src: reasoned name (rebuilds a reference's list; the real name is not known yet).
 // When the owner has a holder for the reference's kind: makes the reference's list on first use, fills it from the
 // holder's first entry, and deletes it again when it stays empty.
-void TESNPC_SetTintingData(TESNPC* reference, uint16_t unk1, float unk2, uint32_t unk3)
+void TESNPC::SetTintingData(uint16_t unk1, float unk2, uint32_t unk3)
 {
-    TESRace* owner = reference->pFormRace;
+    TESRace* owner = pFormRace;
     if (!owner) {
         return;
     }
-    FaceRelatedData* holder = owner->holders[TESActorBase_GetSex(reference)];
+    FaceRelatedData* holder = owner->holders[TESActorBase_GetSex(this)];
     if (!holder) {
         return;
     }
@@ -7522,19 +7541,19 @@ void TESNPC_SetTintingData(TESNPC* reference, uint16_t unk1, float unk2, uint32_
     if (!first) {
         return;
     }
-    if (!reference->pTintingData) {
+    if (!pTintingData) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Entries), 0, false);
-        reference->pTintingData = memory ? new (memory) Entries : NULL;
+        pTintingData = memory ? new (memory) Entries : NULL;
     }
-    if (reference->pTintingData) {
-        BGSCharacterTint_Entries_SetEntryData(reference->pTintingData, first, unk1, unk2, unk3);
+    if (pTintingData) {
+        BGSCharacterTint_Entries_SetEntryData(pTintingData, first, unk1, unk2, unk3);
     }
-    if (reference->pTintingData && !reference->pTintingData->base.size) {
-        BGSCharacterTint_Entries_scalar_deleting_dtor(reference->pTintingData, 1);
-        reference->pTintingData = NULL;
+    if (pTintingData && !pTintingData->base.size) {
+        BGSCharacterTint_Entries_scalar_deleting_dtor(pTintingData, 1);
+        pTintingData = NULL;
     }
 }
 }   // namespace ns_TESNPC_SetTintingData
@@ -15085,12 +15104,14 @@ public:
     BGSHeadPart** ExtraParts_pBuffer;
     uint8_t unknown080[0x8];
     uint32_t ExtraParts_iSize;
+public:
+    void ForEachExtraHeadPart(TESNPC* const& character);
 };
 
-void BGSHeadPart_ForEachExtraHeadPart_lambda_b294399e(BGSHeadPart* object, TESNPC* const& character)
+void BGSHeadPart::ForEachExtraHeadPart(TESNPC* const& character)
 {
-    BGSHeadPart** current = object->ExtraParts_iSize == 0 ? 0 : object->ExtraParts_pBuffer;
-    BGSHeadPart** end = object->ExtraParts_iSize == 0 ? 0 : object->ExtraParts_pBuffer + object->ExtraParts_iSize;
+    BGSHeadPart** current = ExtraParts_iSize == 0 ? 0 : ExtraParts_pBuffer;
+    BGSHeadPart** end = ExtraParts_iSize == 0 ? 0 : ExtraParts_pBuffer + ExtraParts_iSize;
     for (; current != end; ++current)
         character->RemoveHeadPart(*current, true);
 }
@@ -15163,12 +15184,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int AddNpcsToListFunctor_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_AddNpcsToListFunctor(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && AddNpcsToListFunctor_operator_call(context, item) == 0) {
             break;
@@ -15385,6 +15407,7 @@ struct TESNPC {
     void** pHeadPartsA;
     uint8_t pad2d8[0x10];
     uint8_t uiNumHeadParts;
+    void ForEachHeadPart(void* target);
 };
 
 bool TESNPC_QUsingAlternateHeadPartList(TESNPC* c);
@@ -15392,14 +15415,14 @@ void** TESNPC_GetAlternateHeadPartList(TESNPC* c);
 uint32_t TESNPC_GetAlternateHeadPartListSize(TESNPC* c);
 uint32_t TESNPCHelper_MergeHeadPartsFunctor_operator_call(void* target, void* item);
 
-void TESNPC_ForEachHeadPart_TESNPCHelper_MergeHeadPartsFunctor(TESNPC* c, void* target)
+void TESNPC::ForEachHeadPart(void* target)
 {
-    void** items = c->pHeadPartsA;
-    uint32_t count = c->uiNumHeadParts;
-    if (TESNPC_QUsingAlternateHeadPartList(c))
+    void** items = pHeadPartsA;
+    uint32_t count = uiNumHeadParts;
+    if (TESNPC_QUsingAlternateHeadPartList(this))
     {
-        items = TESNPC_GetAlternateHeadPartList(c);
-        count = TESNPC_GetAlternateHeadPartListSize(c);
+        items = TESNPC_GetAlternateHeadPartList(this);
+        count = TESNPC_GetAlternateHeadPartListSize(this);
     }
     uint32_t ok = 1;
     uint32_t i = 0;

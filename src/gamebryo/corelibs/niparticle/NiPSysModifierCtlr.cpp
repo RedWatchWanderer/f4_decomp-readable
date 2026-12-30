@@ -31,6 +31,7 @@ struct NiPSysModifierCtlr
 {
 	char pad00[0x50];
 	Member50_Object k50;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct BSFixedString
@@ -47,10 +48,10 @@ struct Arg1
 void NiSingleInterpController_CopyMembers();
 void BSFixedString_operator_assign(void*, void*);
 
-void NiPSysModifierCtlr_CopyMembers(NiPSysModifierCtlr* apThis, Arg1* apArg1)
+void NiPSysModifierCtlr::CopyMembers(Arg1* apArg1)
 {
 	NiSingleInterpController_CopyMembers();
-	BSFixedString_operator_assign(&apArg1->k50, &apThis->k50);
+	BSFixedString_operator_assign(&apArg1->k50, &k50);
 }
 }   // namespace ns_NiPSysModifierCtlr_CopyMembers
 
@@ -777,13 +778,14 @@ struct NiPSysModifierCtlr
 {
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
+    void SetModifierName();
 };
 
 void BSFixedString_operator_assign(void*);
 
-void NiPSysModifierCtlr_SetModifierName(NiPSysModifierCtlr* apArg1)
+void NiPSysModifierCtlr::SetModifierName()
 {
-    BSFixedString_operator_assign(&apArg1->m50);
+    BSFixedString_operator_assign(&m50);
 }
 }   // namespace ns_NiPSysModifierCtlr_SetModifierName
 

@@ -150,6 +150,7 @@ public:
 struct BSSoundCategoryHandle
 {
     BSISoundCategory* pCategory;   // 0x00
+    void SetVolume();
 };
 
 extern char NiPoint3_ZERO;
@@ -158,11 +159,11 @@ void* BSAudioManager_QInstance();
 void BSAudioManager_ComposeMessage(void* manager, uint32_t type, void* first, void* second, void* third, void* fourth, void* source);
 
 // Detaches the held target and posts event 0x11 from NiPoint3_ZERO to the manager.
-void BSSoundCategoryHandle_SetVolume(BSSoundCategoryHandle* holder)
+void BSSoundCategoryHandle::SetVolume()
 {
-    if (holder->pCategory)
+    if (pCategory)
     {
-        holder->pCategory->Detach();
+        pCategory->Detach();
         BSAudioManager_ComposeMessage(BSAudioManager_QInstance(), 0x11, 0, 0, 0, 0, &NiPoint3_ZERO);
     }
 }

@@ -1333,22 +1333,23 @@ struct BGSScene
     uint8_t unk00[0xB0];
     void* pTemplateScene;
     uint32_t uiFlags;
+    uint32_t QAllowDialogueCamera();
 };
 
-uint32_t BGSScene_QAllowDialogueCamera(BGSScene* self)
+uint32_t BGSScene::QAllowDialogueCamera()
 {
     bool flag;
-    if (self->pTemplateScene != 0)
-        flag = BGSScene_QPlayerDialogueScene(self->pTemplateScene);
+    if (pTemplateScene != 0)
+        flag = BGSScene_QPlayerDialogueScene(pTemplateScene);
     else
-        flag = ((self->uiFlags >> 5) & 1) != 0;
+        flag = ((uiFlags >> 5) & 1) != 0;
 
     if (flag)
     {
-        uint8_t inverted = (uint8_t)~(uint8_t)(self->uiFlags >> 11);
+        uint8_t inverted = (uint8_t)~(uint8_t)(uiFlags >> 11);
         return inverted & 1;
     }
-    return (self->uiFlags >> 11) & 1;
+    return (uiFlags >> 11) & 1;
 }
 }   // namespace ns_BGSScene_QAllowDialogueCamera
 

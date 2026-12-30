@@ -580,13 +580,14 @@ struct TESLoadScreen
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
+    void GetLoadingText();
 };
 
 void BGSLocalizedString_QString(void*);
 
-void TESLoadScreen_GetLoadingText(TESLoadScreen* apArg1)
+void TESLoadScreen::GetLoadingText()
 {
-    BGSLocalizedString_QString(&apArg1->m30);
+    BGSLocalizedString_QString(&m30);
 }
 }   // namespace ns_TESLoadScreen_GetLoadingText
 

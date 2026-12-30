@@ -629,15 +629,16 @@ struct hkRelocationInfo
     uint32_t unk24;
     uint32_t m_finish_m_size;
     uint32_t m_finish_m_capacityAndFlags;
+    void addFinish(uint32_t first, uint64_t second);
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,ElementArray*,uint32_t);
 
-void hkRelocationInfo_addFinish(hkRelocationInfo* owner, uint32_t first, uint64_t second)
+void hkRelocationInfo::addFinish(uint32_t first, uint64_t second)
 {
-    uint32_t capacity = owner->m_finish_m_capacityAndFlags;
-    PairArray* array = (PairArray*)&owner->unk20;
+    uint32_t capacity = m_finish_m_capacityAndFlags;
+    PairArray* array = (PairArray*)&unk20;
 
     FirstValue key;
     key.low = first;

@@ -607,13 +607,14 @@ struct BSEffectShaderPropertyFloatController {
     Inner* m_pkTarget;  // 38
     char pad40[0x10];
     uint32_t uiType;           // 50
+    uint32_t* QTarget();
 };
 
 // The inner object's 32-bit element the table at 0x1467332a0 gives for the kind.
-uint32_t* BSEffectShaderPropertyFloatController_QTarget(BSEffectShaderPropertyFloatController* object)
+uint32_t* BSEffectShaderPropertyFloatController::QTarget()
 {
-    uint32_t index = BSEffectShaderPropertyFloatController_uiFloatOffsetTableA[object->uiType];
-    return &object->m_pkTarget->base[index];
+    uint32_t index = BSEffectShaderPropertyFloatController_uiFloatOffsetTableA[uiType];
+    return &m_pkTarget->base[index];
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_QTarget
 
@@ -631,10 +632,11 @@ struct BSEffectShaderPropertyFloatController {
     uint64_t m_spNext;
     uint64_t m_spInterpolator;
     int uiType;
+    int QType();
 };
 
-int BSEffectShaderPropertyFloatController_QType(BSEffectShaderPropertyFloatController* self) {
-    return self->uiType;
+int BSEffectShaderPropertyFloatController::QType() {
+    return uiType;
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_QType
 
@@ -652,10 +654,11 @@ struct BSEffectShaderPropertyFloatController {
     uint64_t m_spNext;
     uint64_t m_spInterpolator;
     int uiType;
+    void SetType(int value);
 };
 
-void BSEffectShaderPropertyFloatController_SetType(BSEffectShaderPropertyFloatController* self, int value) {
-    self->uiType = value;
+void BSEffectShaderPropertyFloatController::SetType(int value) {
+    uiType = value;
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_SetType
 

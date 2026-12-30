@@ -659,12 +659,13 @@ namespace ns_Scaleform_Render_FileHeaderReaderImpl_GetPtr {
 struct FileHeaderReaderImpl
 {
     uint64_t pHeader; // 0x00
+    uint64_t GetPtr() const;
 };
 
 // Returns the 64-bit field at offset 0x0.
-uint64_t Scaleform_Render_FileHeaderReaderImpl_GetPtr(const FileHeaderReaderImpl* object)
+uint64_t FileHeaderReaderImpl::GetPtr() const
 {
-    return object->pHeader;
+    return pHeader;
 }
 }   // namespace ns_Scaleform_Render_FileHeaderReaderImpl_GetPtr
 
@@ -789,6 +790,7 @@ struct LibPNGInput
     uint8_t pad18[0x180];
     File* m198; // +0x198
     unsigned char m1a0; // +0x1a0
+    bool StartImage();
 };
 
 struct File
@@ -820,35 +822,35 @@ void* png_create_read_struct(const char*, void*, void (*)(), int);
 void* png_destroy_read_struct(void*, void*, int);
 void* png_set_read_fn(void*, void*, void (*)());
 
-bool Scaleform_Render_PNG_LibPNGInput_StartImage(LibPNGInput* apThis)
+bool LibPNGInput::StartImage()
 {
-    if (apThis->m1a0 != 0)
+    if (m1a0 != 0)
     {
         return true;
     }
-    apThis->m198->vf16();
-    apThis->m198->vf11(8);
-    void* result3 = png_create_read_struct("1.5.13", &apThis->m8, Scaleform_Render_PNG_png_error_handler, 0);
-    apThis->m8 = result3;
+    m198->vf16();
+    m198->vf11(8);
+    void* result3 = png_create_read_struct("1.5.13", &m8, Scaleform_Render_PNG_png_error_handler, 0);
+    m8 = result3;
     if (result3 == 0)
     {
         return 0;
     }
     void* result4 = png_create_info_struct(result3);
-    apThis->m10 = result4;
+    m10 = result4;
     if (result4 == 0)
     {
-        png_destroy_read_struct(&apThis->m8, 0, 0);
+        png_destroy_read_struct(&m8, 0, 0);
         return false;
     }
-    png_set_read_fn(apThis->m8, apThis->m198, Scaleform_Render_PNG_png_read_data);
-    int result7 = Scaleform_Render_PNG_GFxPngReadInfo(&apThis->m8);
+    png_set_read_fn(m8, m198, Scaleform_Render_PNG_png_read_data);
+    int result7 = Scaleform_Render_PNG_GFxPngReadInfo(&m8);
     if (result7 == 0)
     {
-        png_destroy_read_struct(&apThis->m8, &apThis->m10, 0);
+        png_destroy_read_struct(&m8, &m10, 0);
         return false;
     }
-    apThis->m1a0 = 1;
+    m1a0 = 1;
     return true;
 }
 }   // namespace ns_Scaleform_Render_PNG_LibPNGInput_StartImage

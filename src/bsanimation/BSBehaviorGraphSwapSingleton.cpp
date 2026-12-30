@@ -1775,6 +1775,8 @@ class IDDQueueCollection
 
 public:
 	virtual unsigned char V0();
+public:
+    void AddToQueue(unsigned __int64 auiArg1, Arg2* apArg2);
 };
 
 struct Member80_Arg2
@@ -1792,9 +1794,9 @@ extern __declspec(thread) unsigned int etMemContextS;
 void QueueWithOverflow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_64_Push(void*, unsigned __int64);
 void CleanupQueue_CleanupNow_GlobalTransitionDataQueuePolicy(Arg2*, unsigned __int64);
 
-void IDDQueueCollection_AddToQueue_hkRefPtr(IDDQueueCollection* apThis, unsigned __int64 auiArg1, Arg2* apArg2)
+void IDDQueueCollection::AddToQueue(unsigned __int64 auiArg1, Arg2* apArg2)
 {
-	unsigned char r0 = apThis->V0();
+	unsigned char r0 = V0();
 	if ((unsigned char)r0)
 	{
 	unsigned int v0 = etMemContextS;
@@ -7255,11 +7257,13 @@ class hkbBehaviorGraph
 public:
     uint8_t unknown000[0xf0];
     hkbSymbolIdMap* m_eventIdMap;
+public:
+    uint32_t getExternalEventId(uint32_t value);
 };
 
-uint32_t hkbBehaviorGraph_getExternalEventId(hkbBehaviorGraph* object, uint32_t value)
+uint32_t hkbBehaviorGraph::getExternalEventId(uint32_t value)
 {
-    hkbSymbolIdMap* target = object->m_eventIdMap;
+    hkbSymbolIdMap* target = m_eventIdMap;
     if (target == NULL)
         return value;
     return target->unknown020(value);
@@ -7295,11 +7299,12 @@ struct hkbBehaviorGraph
 {
     uint8_t unknown000[0xf0];
     hkbSymbolIdMap* m_eventIdMap;
+    uint32_t getInternalEventId(uint32_t value);
 };
 
-uint32_t hkbBehaviorGraph_getInternalEventId(hkbBehaviorGraph* object, uint32_t value)
+uint32_t hkbBehaviorGraph::getInternalEventId(uint32_t value)
 {
-    hkbSymbolIdMap* node = object->m_eventIdMap;
+    hkbSymbolIdMap* node = m_eventIdMap;
     if (node == NULL)
         return value;
     return node->unknown028();
@@ -7393,9 +7398,10 @@ namespace ns_hkbStateMachine_getNumStates {
 struct hkbStateMachine {
     char m_pad[0xd8];
     int m_states_m_size;
+    int getNumStates();
 };
 
-int hkbStateMachine_getNumStates(hkbStateMachine* self) { return self->m_states_m_size; }
+int hkbStateMachine::getNumStates() { return m_states_m_size; }
 }   // namespace ns_hkbStateMachine_getNumStates
 
 // @f4 0x1416fc730
@@ -7403,9 +7409,10 @@ namespace ns_hkbBehaviorGraph_getRootGenerator {
 struct hkbBehaviorGraph {
     char m_pad_0x0[0xc0];
     void* m_rootGenerator;
+    void* getRootGenerator();
 };
 
-void* hkbBehaviorGraph_getRootGenerator(hkbBehaviorGraph* self) { return self->m_rootGenerator; }
+void* hkbBehaviorGraph::getRootGenerator() { return m_rootGenerator; }
 }   // namespace ns_hkbBehaviorGraph_getRootGenerator
 
 // @f4 0x1416fc740
@@ -7481,10 +7488,11 @@ struct StateInfo
     int unk60;
     int unk64;
     int m_stateId;
+    int getStateId() const;
 };
-int hkbStateMachine_StateInfo_getStateId(const StateInfo* record)
+int StateInfo::getStateId() const
 {
-    return record->m_stateId;
+    return m_stateId;
 }
 }   // namespace ns_hkbStateMachine_StateInfo_getStateId
 
@@ -7503,12 +7511,13 @@ struct hkbStateMachine // src: PDB 1.10.155
 {
     char _pad[0xd0];
     const hkbStateMachine__StateInfo **m_states;
+    const hkbStateMachine__StateInfo * getStateInfoByIndex(int stateIndex);
 };
 
 /* hkbStateMachine::getStateInfoByIndex // src: PDB 1.10.155 */
-const hkbStateMachine__StateInfo *hkbStateMachine_getStateInfoByIndex(hkbStateMachine *pThis, int stateIndex)
+const hkbStateMachine__StateInfo *hkbStateMachine::getStateInfoByIndex(int stateIndex)
 {
-    return pThis->m_states[stateIndex];
+    return m_states[stateIndex];
 }
 }   // namespace ns_hkbStateMachine_getStateInfoByIndex
 
@@ -7525,9 +7534,10 @@ namespace ns_hkbBehaviorGraph_getVariableIdMap {
 struct hkbBehaviorGraph {
     char m_pad_0x0[0x100];
     void* m_variableIdMap;
+    void* getVariableIdMap();
 };
 
-void* hkbBehaviorGraph_getVariableIdMap(hkbBehaviorGraph* self) { return self->m_variableIdMap; }
+void* hkbBehaviorGraph::getVariableIdMap() { return m_variableIdMap; }
 }   // namespace ns_hkbBehaviorGraph_getVariableIdMap
 
 // @f4 0x1416fc7b0
@@ -7632,10 +7642,11 @@ struct hkbStateMachine
     unsigned __int64 m_stateIdToIndexMap;
     unsigned __int64 m_activeTransitions_m_data;
     int m_activeTransitions_m_size;
+    unsigned int isInTransition() const;
 };
-unsigned int hkbStateMachine_isInTransition(const hkbStateMachine* record)
+unsigned int hkbStateMachine::isInTransition() const
 {
-    return record->m_activeTransitions_m_size > 0;
+    return m_activeTransitions_m_size > 0;
 }
 }   // namespace ns_hkbStateMachine_isInTransition
 

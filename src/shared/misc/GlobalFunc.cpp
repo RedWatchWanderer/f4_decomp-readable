@@ -3643,10 +3643,11 @@ namespace ns_NiTextKey_GetText {
 struct NiTextKey {
     uint64_t unk00;
     uint8_t unk08;
+    void* GetText();
 };
 
-void* NiTextKey_GetText(NiTextKey* self) {
-    return &self->unk08;
+void* NiTextKey::GetText() {
+    return &unk08;
 }
 }   // namespace ns_NiTextKey_GetText
 
@@ -3661,10 +3662,11 @@ struct NiControllerSequence {
     uint64_t m_pkIDTagArray;
     uint64_t unk30;
     void* m_spTextKeys;
+    void* GetTextKeys();
 };
 
-void* NiControllerSequence_GetTextKeys(NiControllerSequence* self) {
-    return self->m_spTextKeys;
+void* NiControllerSequence::GetTextKeys() {
+    return m_spTextKeys;
 }
 }   // namespace ns_NiControllerSequence_GetTextKeys
 
@@ -3672,10 +3674,11 @@ void* NiControllerSequence_GetTextKeys(NiControllerSequence* self) {
 namespace ns_NiTextKey_GetTime {
 struct NiTextKey {
     float m_fTime;
+    float GetTime();
 };
 
-float NiTextKey_GetTime(NiTextKey* self) {
-    return self->m_fTime;
+float NiTextKey::GetTime() {
+    return m_fTime;
 }
 }   // namespace ns_NiTextKey_GetTime
 
@@ -3697,10 +3700,11 @@ struct BSEffectShaderData {
     uint64_t unk00;
     uint64_t pNodeFilterFunction;
     void* spBaseTexture;
+    void* QBaseTexture();
 };
 
-void* BSEffectShaderData_QBaseTexture(BSEffectShaderData* self) {
-    return self->spBaseTexture;
+void* BSEffectShaderData::QBaseTexture() {
+    return spBaseTexture;
 }
 }   // namespace ns_BSEffectShaderData_QBaseTexture
 
@@ -3736,10 +3740,11 @@ struct BSShaderProperty {
     uint64_t kDebugRenderPassList;
     uint64_t pFadeNode;
     void* pEffectData;
+    void* QEffectShaderData();
 };
 
-void* BSShaderProperty_QEffectShaderData(BSShaderProperty* self) {
-    return self->pEffectData;
+void* BSShaderProperty::QEffectShaderData() {
+    return pEffectData;
 }
 }   // namespace ns_BSShaderProperty_QEffectShaderData
 
@@ -3753,10 +3758,11 @@ struct BSEffectShaderData {
     uint64_t spBlockOutTexture;
     uint32_t eTextureClampMode;
     uint8_t unk2C;
+    void* QFillColor();
 };
 
-void* BSEffectShaderData_QFillColor(BSEffectShaderData* self) {
-    return &self->unk2C;
+void* BSEffectShaderData::QFillColor() {
+    return &unk2C;
 }
 }   // namespace ns_BSEffectShaderData_QFillColor
 
@@ -3850,14 +3856,15 @@ struct NiAlphaProperty
 {
     uint8_t unknown000[0x28];
     uint16_t m_uFlags;
+    void SetBit(bool enable, uint16_t mask);
 };
 
-void NiAlphaProperty_SetBit(NiAlphaProperty* object, bool enable, uint16_t mask)
+void NiAlphaProperty::SetBit(bool enable, uint16_t mask)
 {
     if (enable)
-        object->m_uFlags |= mask;
+        m_uFlags |= mask;
     else
-        object->m_uFlags &= ~mask;
+        m_uFlags &= ~mask;
 }
 }   // namespace ns_NiAlphaProperty_SetBit
 
@@ -3867,13 +3874,14 @@ struct NiAlphaProperty
 {
     uint8_t unknown000[0x28];
     uint16_t m_uFlags;
+    void SetDestBlendMode(uint16_t value);
 };
 
-void NiAlphaProperty_SetDestBlendMode(NiAlphaProperty* object, uint16_t value)
+void NiAlphaProperty::SetDestBlendMode(uint16_t value)
 {
     value <<= 5;
-    object->m_uFlags &= 0xfe1f;
-    object->m_uFlags |= value;
+    m_uFlags &= 0xfe1f;
+    m_uFlags |= value;
 }
 }   // namespace ns_NiAlphaProperty_SetDestBlendMode
 
@@ -3931,11 +3939,12 @@ struct NiAlphaProperty
 {
     uint8_t unknown000[0x28];
     uint16_t m_uFlags;
+    void SetTestMode(uint16_t bits);
 };
 
-void NiAlphaProperty_SetTestMode(NiAlphaProperty* object, uint16_t bits)
+void NiAlphaProperty::SetTestMode(uint16_t bits)
 {
-    object->m_uFlags = (object->m_uFlags & 0xe3ff) | (bits << 0xa);
+    m_uFlags = (m_uFlags & 0xe3ff) | (bits << 0xa);
 }
 }   // namespace ns_NiAlphaProperty_SetTestMode
 

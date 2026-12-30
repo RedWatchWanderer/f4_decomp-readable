@@ -910,16 +910,17 @@ struct ParameterArray {
     uint32_t ParametersA_iAllocSize;
     uint32_t unk0c;
     uint32_t ParametersA_iSize;
+    void SetParamByUID(uint32_t index, uint8_t value);
 };
 
 void BSTArray_SetSize_BGSProcedureBase(ParameterArray* storage, uint32_t newCount);
 
-void BGSProcedureBase_ParameterArray_SetParamByUID(ParameterArray* storage, uint32_t index, uint8_t value)
+void ParameterArray::SetParamByUID(uint32_t index, uint8_t value)
 {
-    if (storage->ParametersA_iSize <= index)
-        BSTArray_SetSize_BGSProcedureBase(storage, index + 1);
+    if (ParametersA_iSize <= index)
+        BSTArray_SetSize_BGSProcedureBase(this, index + 1);
 
-    storage->ParametersA_pBuffer[index].value = value;
+    ParametersA_pBuffer[index].value = value;
 }
 }   // namespace ns_BGSProcedureBase_ParameterArray_SetParamByUID
 
@@ -1869,10 +1870,11 @@ struct BGSProcessParams
 struct BGSProcessContext
 {
     BGSProcessParams* rParams;
+    void SetPackageDone(unsigned char value);
 };
-void BGSProcessContext_SetPackageDone(BGSProcessContext* record, unsigned char value)
+void BGSProcessContext::SetPackageDone(unsigned char value)
 {
-    record->rParams->bPackageDone = value;
+    rParams->bPackageDone = value;
 }
 }   // namespace ns_BGSProcessContext_SetPackageDone
 
@@ -1888,11 +1890,12 @@ struct BGSProcessParams
     uint64_t rVisitor;   // 20
     uint64_t unk28;   // 28
     uint8_t bPackageDone;   // 30
+    void SetPackageDone(uint8_t value);
 };
 
-void BGSProcessParams_SetPackageDone(BGSProcessParams* target, uint8_t value)
+void BGSProcessParams::SetPackageDone(uint8_t value)
 {
-    target->bPackageDone = value;
+    bPackageDone = value;
 }
 }   // namespace ns_BGSProcessParams_SetPackageDone
 

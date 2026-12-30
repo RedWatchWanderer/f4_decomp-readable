@@ -643,13 +643,14 @@ struct ItemArray {
 struct TESDataHandler {
     uint8_t unk00[0x68];
     ItemArray arrays[1];
+    void* GetFormOfTypeAtIndex(uint8_t category, uint32_t index);
 };
 
 // The item at the index in the category's array, or nothing past its end.
-void* TESDataHandler_GetFormOfTypeAtIndex(TESDataHandler* owner, uint8_t category, uint32_t index)
+void* TESDataHandler::GetFormOfTypeAtIndex(uint8_t category, uint32_t index)
 {
-    if (index < owner->arrays[category].size)
-        return owner->arrays[category].items[index];
+    if (index < arrays[category].size)
+        return arrays[category].items[index];
     return nullptr;
 }
 }   // namespace ns_TESDataHandler_GetFormOfTypeAtIndex
@@ -801,6 +802,7 @@ struct TESDataHandler
 {
     uint8_t pad0[0xf70];
     AddonNodeArray arrayAddonNodes; // 0xf70
+    void RemoveAddonNode(BGSAddonNode* apAddonNode);
 };
 
 // Saves the current node tag for the scope and marks a removal.  // src: PDB 1.10.155
@@ -812,14 +814,14 @@ struct NodeTagScope
 };
 
 // TESDataHandler::RemoveAddonNode  // src: PDB 1.10.155
-void TESDataHandler_RemoveAddonNode(TESDataHandler* self, BGSAddonNode* apAddonNode)
+void TESDataHandler::RemoveAddonNode(BGSAddonNode* apAddonNode)
 {
     if (apAddonNode == nullptr)
         return;
 
     NodeTagScope scope;
 
-    AddonNodeArray& nodes = self->arrayAddonNodes;
+    AddonNodeArray& nodes = arrayAddonNodes;
     uint32_t iIndex = apAddonNode->iIndex;
     if (iIndex < nodes.m_usSize)
     {
@@ -1313,6 +1315,7 @@ struct TESDataHandler
 {
     uint8_t m_auGap00[0x10];
     void* m_pField10;  // 0x10
+    void UnloadCell(int16_t first, int16_t second, void* object);
 };
 
 // Saves and restores the thread heap flag.  src: reasoned name
@@ -1328,7 +1331,7 @@ struct ThreadFlagGuard
 };
 
 // src: reasoned name — resolves or builds the entry for the packed key pair.
-void TESDataHandler_UnloadCell_short(TESDataHandler* self, int16_t first, int16_t second, void* object)
+void TESDataHandler::UnloadCell(int16_t first, int16_t second, void* object)
 {
     ThreadFlagGuard flag(0x67);
 
@@ -1344,7 +1347,7 @@ void TESDataHandler_UnloadCell_short(TESDataHandler* self, int16_t first, int16_
             if (TESDataHandler_bSaveLoad != 0)
                 result = NULL;
             else
-                result = TESDataHandler_NewCell(self, "", firstValue, secondValue, object);
+                result = TESDataHandler_NewCell(this, "", firstValue, secondValue, object);
         }
     }
     else
@@ -1352,7 +1355,7 @@ void TESDataHandler_UnloadCell_short(TESDataHandler* self, int16_t first, int16_
         result = NULL;
     }
 
-    TESDataHandler_UnloadCell_TESObjectCELL(self, result);
+    TESDataHandler_UnloadCell_TESObjectCELL(this, result);
 }
 }   // namespace ns_TESDataHandler_UnloadCell_short
 
@@ -1995,16 +1998,17 @@ extern "C" void TESFile_DeleteFileList(void* self);
 struct TESDataHandler
 {
     char pad000[0xfb0];
+    void ClearFileList();
 };
 
 // Runs the update under a temporary thread-local value.
 // src: reasoned name
-void TESDataHandler_ClearFileList(TESDataHandler* self)
+void TESDataHandler::ClearFileList()
 {
     int old = etMemContextS;
     etMemContextS = 0x56;
 
-    TESFile_DeleteFileList((char*)self + 0xfb0);
+    TESFile_DeleteFileList((char*)this + 0xfb0);
 
     etMemContextS = old;
 }
@@ -2248,13 +2252,14 @@ struct EntryNode {
 struct TESDataHandler {
   unsigned char state[0xfb0];
   EntryNode listFiles;
+    void MoveFileAfterFileInFileList(Entry *argument, Entry *after);
 };
 
-void TESDataHandler_MoveFileAfterFileInFileList(TESDataHandler *owner, Entry *argument, Entry *after) {
+void TESDataHandler::MoveFileAfterFileInFileList(Entry *argument, Entry *after) {
   Entry *const entry = argument;
   EntryNode *previous = 0;
   bool removed = false;
-  EntryNode *node = &owner->listFiles;
+  EntryNode *node = &listFiles;
   while (node) {
     if (node->item == entry) {
       if (previous) {
@@ -3857,6 +3862,7 @@ struct FormRange {
 struct TESDataHandler {
     uint8_t unk00[0x68];
     FormArray formArrays[0x9f];
+    void InitAllForms();
 };
 
 struct Player {
@@ -3951,13 +3957,13 @@ static inline void HeapFree(void* block)
     MemoryManager_Instance_cbuffer.Deallocate(block, false);
 }
 
-void TESDataHandler_InitAllForms(TESDataHandler* handler)
+void TESDataHandler::InitAllForms()
 {
     Main_OnInitAllFormsStart();
     BGSAnimationSubGraphDataSingleton_InitializeSubGraphData(BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton);
 
     {
-        FormRange range(handler->formArrays[0x6f]);
+        FormRange range(formArrays[0x6f]);
         for (Form** it = range.first; it != range.last; ++it) {
             if (*it)
                 TESForm_InitItem(*it);
@@ -3965,21 +3971,21 @@ void TESDataHandler_InitAllForms(TESDataHandler* handler)
     }
     TESForm_InitItem(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance());
     {
-        FormRange range(handler->formArrays[0x5e]);
+        FormRange range(formArrays[0x5e]);
         for (Form** it = range.first; it != range.last; ++it) {
             if (*it)
                 TESForm_InitItem(*it);
         }
     }
     {
-        FormRange range(handler->formArrays[0x80]);
+        FormRange range(formArrays[0x80]);
         for (Form** it = range.first; it != range.last; ++it) {
             if (*it)
                 TESForm_InitItem(*it);
         }
     }
     {
-        FormRange range(handler->formArrays[0x90]);
+        FormRange range(formArrays[0x90]);
         for (Form** it = range.first; it != range.last; ++it) {
             if (*it)
                 TESForm_InitItem(*it);
@@ -3995,13 +4001,13 @@ void TESDataHandler_InitAllForms(TESDataHandler* handler)
     IOManager_LoadQueuedPriority(pIOManager_2, 5);
 
     {
-        FormRange range(handler->formArrays[0x50]);
+        FormRange range(formArrays[0x50]);
         for (Form** it = range.first; it != range.last; ++it) {
             if (*it)
                 TESQuest_InitSearchTables(*it);
         }
     }
-    InitJL_Init(handler);
+    InitJL_Init(this);
 
     BSJobs_JobList_AddJob(InitJL_spInitJL, InitJL_DoInits, 0x38, "InitsJob");
     BSJobs_JobList_InsertSyncPoint(InitJL_spInitJL, 1);
@@ -4080,7 +4086,7 @@ void TESDataHandler_InitAllForms(TESDataHandler* handler)
     TESForm_InitItem(BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance());
     TESForm_InitItem(BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance());
 
-    FormArray* sorted = &handler->formArrays[0x11];
+    FormArray* sorted = &formArrays[0x11];
     if (sorted->size > 1) {
         uint32_t high = sorted->size - 1;
         if (0 < high) {
@@ -7001,18 +7007,19 @@ struct GridCellArray
     TESObjectCELL*** rows;
     void* storage;
     uint32_t iDimension;
+    uint32_t ForEachAttachedCell(void* context, TESObjectCELL* selected);
 };
 
 TESObjectCELL** GridCellArray_Get(GridCellArray* matrix, uint32_t row, uint32_t column);
 void TESObjectCELL_AddObstaclesAndDoors(TESObjectCELL* form);
 
-uint32_t GridCellArray_ForEachAttachedCell_ObstacleAdder(GridCellArray* matrix, void* context, TESObjectCELL* selected)
+uint32_t GridCellArray::ForEachAttachedCell(void* context, TESObjectCELL* selected)
 {
-    for (uint32_t row = 0; row < matrix->iDimension; ++row)
+    for (uint32_t row = 0; row < iDimension; ++row)
     {
-        for (uint32_t column = 0; column < matrix->iDimension; ++column)
+        for (uint32_t column = 0; column < iDimension; ++column)
         {
-            TESObjectCELL* form = *GridCellArray_Get(matrix, row, column);
+            TESObjectCELL* form = *GridCellArray_Get(this, row, column);
             if (form && form->cCellState == 8)
             {
                 if (!selected)
@@ -7047,18 +7054,19 @@ struct GridCellArray
 {
     uint8_t unknown000[0x10];
     uint32_t iDimension;
+    uint32_t ForEachAttachedCell(void* context, TESObjectCELL* start);
 };
 
 TESObjectCELL** GridCellArray_Get(GridCellArray* grid, uint32_t column, uint32_t row);
 void TESObjectCELL_RemoveObstaclesAndDoors(TESObjectCELL* occupant);
 
-uint32_t GridCellArray_ForEachAttachedCell_ObstacleRemover(GridCellArray* grid, void* context, TESObjectCELL* start)
+uint32_t GridCellArray::ForEachAttachedCell(void* context, TESObjectCELL* start)
 {
-    for (uint32_t column = 0; column < grid->iDimension; ++column)
+    for (uint32_t column = 0; column < iDimension; ++column)
     {
-        for (uint32_t row = 0; row < grid->iDimension; ++row)
+        for (uint32_t row = 0; row < iDimension; ++row)
         {
-            TESObjectCELL* occupant = *GridCellArray_Get(grid, column, row);
+            TESObjectCELL* occupant = *GridCellArray_Get(this, column, row);
             if (occupant && occupant->cCellState == 8)
             {
                 if (start)
@@ -7442,28 +7450,31 @@ namespace ns_TESFileCollection_ForEachFile_lambda_ad328526 {
 struct TESFileCollection {
     uint8_t unknown000[0x18];
     uint8_t unknown018;
+    int ForEachFile(void* value);
 };
 
 int BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_ad328526(void* object, void* value);
 
-int TESFileCollection_ForEachFile_lambda_ad328526(TESFileCollection* object, void* value)
+int TESFileCollection::ForEachFile(void* value)
 {
-    int result = BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_ad328526(object, value);
+    int result = BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_ad328526(this, value);
     if (result == 1)
-        result = BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_ad328526(&object->unknown018, value);
+        result = BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_ad328526(&unknown018, value);
     return result;
 }
 }   // namespace ns_TESFileCollection_ForEachFile_lambda_ad328526
 
 // @f4 0x140120f30
 namespace ns_TESFileCollection_ForEachFile_lambda_cdd53177 {
-struct TESFileCollection { uint8_t unknown0[0x18]; void* f18; };
+    struct TESFileCollection { uint8_t unknown0[0x18]; void* f18;
+    void ForEachFile(void* b);
+};
 int BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_cdd53177(void* a, void* b);
 // Queries the object, and on a positive result queries its sub-slot.
-void TESFileCollection_ForEachFile_lambda_cdd53177(TESFileCollection* a, void* b)
+void TESFileCollection::ForEachFile(void* b)
 {
-    if (BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_cdd53177(a, b) == 1)
-        BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_cdd53177(&a->f18, b);
+    if (BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_cdd53177(this, b) == 1)
+        BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_cdd53177(&f18, b);
 }
 }   // namespace ns_TESFileCollection_ForEachFile_lambda_cdd53177
 
@@ -7797,6 +7808,7 @@ struct TESObjectREFR
 {
     uint8_t headerData[0xf8];
     BGSInventoryList* pInventoryList;  // 0xf8
+    void ForEachInventoryItem(QueuedItem* item, bool silent);
 };
 
 // The event handed to the manager when there is no pending storage.
@@ -7814,9 +7826,9 @@ EventSource* BGSInventoryItem_GetScratchItem();
 void TESContainer_ForEachContainerObject_lambda_b1ab4beb(EventManager* manager, ItemEvent* event);
 
 // Queues item on the owner's pending storage, or reports it to the event manager when there is none.
-void TESObjectREFR_ForEachInventoryItem_BarterFindFunctor(TESObjectREFR* owner, QueuedItem* item, bool silent)
+void TESObjectREFR::ForEachInventoryItem(QueuedItem* item, bool silent)
 {
-    BGSInventoryList* pending = owner->pInventoryList;
+    BGSInventoryList* pending = pInventoryList;
     if (pending)
     {
         BSReadWriteLock* lock = &pending->RWLock;
@@ -8318,15 +8330,16 @@ struct TESFileCollection
         }
         return entry;
     }
+    uint32_t ForEachNormalFile() const;
 };
 
 void TESFile_RemoveFromOwnedIDMap(RegisteredObject* object);
 void TESFile_ClearCompileIndex(RegisteredObject* object);
 
-uint32_t TESFileCollection_ForEachNormalFile_lambda_ea7eb199(const TESFileCollection* objects)
+uint32_t TESFileCollection::ForEachNormalFile() const
 {
-    RegisteredObject** current = objects->GetIterator(0);
-    RegisteredObject** end = objects->GetIterator(objects->FileA_iSize);
+    RegisteredObject** current = GetIterator(0);
+    RegisteredObject** end = GetIterator(FileA_iSize);
     for (; current != end; ++current)
     {
         if (RegisteredObject* object = *current)
@@ -14959,17 +14972,18 @@ struct BGSLoadGameBuffer
 	unsigned int Buffer_uiSize;
 	char pad1c[0x4];
 	unsigned __int64 u20;
+    void DeleteBuffer();
 };
 
 void ScrapHeap_Deallocate(unsigned __int64, unsigned __int64);
 
-void BGSLoadGameBuffer_DeleteBuffer(BGSLoadGameBuffer* apThis)
+void BGSLoadGameBuffer::DeleteBuffer()
 {
-	ScrapHeap_Deallocate(apThis->Buffer_pScrapHeap, apThis->Buffer_pBuffer);
-	apThis->Buffer_pBuffer = 0;
-	apThis->Buffer_pScrapHeap = 0;
-	apThis->Buffer_uiSize = 0;
-	apThis->u20 = 0;
+	ScrapHeap_Deallocate(Buffer_pScrapHeap, Buffer_pBuffer);
+	Buffer_pBuffer = 0;
+	Buffer_pScrapHeap = 0;
+	Buffer_uiSize = 0;
+	u20 = 0;
 }
 }   // namespace ns_BGSLoadGameBuffer_DeleteBuffer
 

@@ -99,9 +99,10 @@ namespace ns_QuestPathingRequest_SetStraightLinePath {
 struct QuestPathingRequest {
     char m_pad[0x139];
     unsigned char bRequiresPathStartIdle;
+    void SetStraightLinePath(unsigned char v);
 };
 
-void QuestPathingRequest_SetStraightLinePath(QuestPathingRequest* self, unsigned char v) { self->bRequiresPathStartIdle = v; }
+void QuestPathingRequest::SetStraightLinePath(unsigned char v) { bRequiresPathStartIdle = v; }
 }   // namespace ns_QuestPathingRequest_SetStraightLinePath
 
 // @f4 0x140288a40
@@ -1237,16 +1238,17 @@ struct BSPathingSolution
 {
 	char pad00[0x8];
 	Member8_Object k8;
+    void AddVirtualPathingNode();
 };
 
 unsigned __int64 BSPathingLocation_ctor_2(void*);
 void BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(void*, unsigned __int64);
 
-void BSPathingSolution_AddVirtualPathingNode_BSPathingLocation(BSPathingSolution* apThis)
+void BSPathingSolution::AddVirtualPathingNode()
 {
 	Localm38 kLocalm38;
 	unsigned __int64 r0 = BSPathingLocation_ctor_2(&kLocalm38);
-	BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(&apThis->k8, r0);
+	BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(&k8, r0);
 }
 }   // namespace ns_BSPathingSolution_AddVirtualPathingNode_BSPathingLocation
 
@@ -1402,8 +1404,10 @@ void BSTScatterTableKernel_DestructEntry_IPathBuilderFactoryBase(void* rcx)
 
 // @f4 0x14028a210
 namespace ns_BSPathingRequest_GetActorLockData {
-struct BSPathingRequest { char m_pad[1]; };
-BSPathingRequest* BSPathingRequest_GetActorLockData(BSPathingRequest* self) { return (BSPathingRequest*)((char*)self + 0xd0); }
+    struct BSPathingRequest { char m_pad[1];
+    BSPathingRequest* GetActorLockData();
+};
+BSPathingRequest* BSPathingRequest::GetActorLockData() { return (BSPathingRequest*)((char*)this + 0xd0); }
 }   // namespace ns_BSPathingRequest_GetActorLockData
 
 // @f4 0x14028a220

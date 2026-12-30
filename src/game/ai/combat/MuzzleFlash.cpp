@@ -222,6 +222,7 @@ struct MuzzleFlash
 {
 	char pad00[0x10];
 	unsigned __int64 spAVObject;
+    void Init(unsigned __int64 auiArg1);
 };
 
 struct Localm28
@@ -241,24 +242,24 @@ void MuzzleFlash_AttachLight(MuzzleFlash*);
 void NiTimeController_StartAnimations(unsigned __int64);
 void NiAVObject_Update(unsigned __int64, void*);
 
-void MuzzleFlash_Init(MuzzleFlash* apThis, unsigned __int64 auiArg1)
+void MuzzleFlash::Init(unsigned __int64 auiArg1)
 {
 	Localm28 kLocalm28;
-	unsigned __int64 u102 = apThis->spAVObject;
+	unsigned __int64 u102 = spAVObject;
 	if (u102)
 	{
 	bhkUtilFunctions_RemoveHavokFromSceneGraph(u102);
-	MuzzleFlash_Position3D(apThis, auiArg1, 0);
-	MuzzleFlash_AttachLight(apThis);
-	NiTimeController_StartAnimations(apThis->spAVObject);
-	unsigned __int64 u103 = apThis->spAVObject;
+	MuzzleFlash_Position3D(this, auiArg1, 0);
+	MuzzleFlash_AttachLight(this);
+	NiTimeController_StartAnimations(spAVObject);
+	unsigned __int64 u103 = spAVObject;
 	float v2 = fCellAppTime - 0.033f;
 	kLocalm28.u8 = 0;
 	kLocalm28.u10 = 1;
 	kLocalm28.f0 = v2;
 	kLocalm28.u18 = 0;
 	NiAVObject_Update(u103, &kLocalm28);
-	unsigned __int64 u104 = apThis->spAVObject;
+	unsigned __int64 u104 = spAVObject;
 	float v4 = fCellAppTime;
 	kLocalm28.f0 = v4;
 	NiAVObject_Update(u104, &kLocalm28);

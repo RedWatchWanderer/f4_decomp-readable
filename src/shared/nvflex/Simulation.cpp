@@ -447,20 +447,21 @@ struct Simulation {
     uint8_t unk00[0x738];
     NiPoint3* unk738;
     NiPoint3* unk740;
+    void computeBounds(Point4Pair* result);
 };
 
-void NVFlex_Simulation_computeBounds(Simulation* object, Point4Pair* result)
+void Simulation::computeBounds(Point4Pair* result)
 {
     float scale = fBS2HkScaleSC_Simulation;
 
-    NiPoint3* first = object->unk738;
+    NiPoint3* first = unk738;
     Point4Pair computed;
     computed.first.x = scale * first->x;
     computed.first.y = scale * first->y;
     computed.first.z = scale * first->z;
     computed.first.w = 0.0f;
 
-    NiPoint3* second = object->unk740;
+    NiPoint3* second = unk740;
     computed.second.x = scale * second->x;
     computed.second.y = scale * second->y;
     computed.second.z = scale * second->z;
@@ -785,6 +786,7 @@ struct Simulation
     uint8_t pad581[0x1b7];
     NiPoint3* simLower;
     NiPoint3* simUpper;
+    void tick(float dt);
 };
 
 extern void* pPlayer_2;
@@ -808,54 +810,54 @@ void flexSetFence();
 void flexWaitFence();
 }
 
-void NVFlex_Simulation_tick(Simulation* apThis, float dt)
+void Simulation::tick(float dt)
 {
     unsigned char t[24];
     unsigned char t2[24];
     NVFlex_Timer_NVFlex_timer_CPU_ctor(t, "tick");
-    flexSetParticles(apThis->m0, apThis->m340, apThis->m360, 2);
-    flexSetVelocities(apThis->m0, apThis->m350, apThis->m360, 2);
-    flexSetPhases(apThis->m0, apThis->m348, apThis->m360, 2);
-    flexSetActive(apThis->m0, apThis->m358, apThis->m360, 2);
-    if (apThis->m220) {
-        flexSetRigids(apThis->m0, apThis->m1e0, apThis->m1f8, apThis->m228, nullptr, apThis->m210, apThis->m258, apThis->m270, apThis->m220, 2);
+    flexSetParticles(m0, m340, m360, 2);
+    flexSetVelocities(m0, m350, m360, 2);
+    flexSetPhases(m0, m348, m360, 2);
+    flexSetActive(m0, m358, m360, 2);
+    if (m220) {
+        flexSetRigids(m0, m1e0, m1f8, m228, nullptr, m210, m258, m270, m220, 2);
     } else {
-        flexSetRigids(apThis->m0, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0, 2);
+        flexSetRigids(m0, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0, 2);
     }
-    if (apThis->m318) {
-        flexExtSetForceFields(apThis->m8, apThis->m308, apThis->m318, 2);
+    if (m318) {
+        flexExtSetForceFields(m8, m308, m318, 2);
     } else {
-        flexExtSetForceFields(apThis->m8, nullptr, 0, 2);
+        flexExtSetForceFields(m8, nullptr, 0, 2);
     }
-    flexUpdateSolver(apThis->m0, dt, 2, 0);
-    flexGetParticles(apThis->m0, apThis->m340, apThis->m360, 2);
-    flexGetVelocities(apThis->m0, apThis->m350, apThis->m360, 2);
-    flexGetBounds(apThis->m0, apThis->simLower, apThis->simUpper, 2);
-    if (apThis->m330) {
-        flexGetRigidTransforms(apThis->m0, apThis->m258, apThis->m270, 2);
+    flexUpdateSolver(m0, dt, 2, 0);
+    flexGetParticles(m0, m340, m360, 2);
+    flexGetVelocities(m0, m350, m360, 2);
+    flexGetBounds(m0, simLower, simUpper, 2);
+    if (m330) {
+        flexGetRigidTransforms(m0, m258, m270, 2);
     }
     NVFlex_Timer_NVFlex_timer_CPU_ctor(t2, "waitTime");
     flexSetFence();
     flexWaitFence();
-    NVFlex_CollisionGeometryCache_TrimTriangleMeshes(&apThis->m580);
+    NVFlex_CollisionGeometryCache_TrimTriangleMeshes(&m580);
     NVFlex_Timer_NVFlex_timer_CPU_dtor(t2);
-    if (apThis->m360 == 0) {
+    if (m360 == 0) {
         GlobalData* g = (GlobalData*)pPlayer_2;
-        NiPoint3* u = apThis->simUpper;
+        NiPoint3* u = simUpper;
         u->x = g->m700;
         u->y = g->m704;
         u->z = g->m708;
-        NiPoint3* l = apThis->simLower;
+        NiPoint3* l = simLower;
         l->x = u->x;
         l->y = u->y;
         l->z = u->z;
     }
-    NiPoint3* l = apThis->simLower;
-    float margin = NVFlex_maxSpeed * apThis->m194;
+    NiPoint3* l = simLower;
+    float margin = NVFlex_maxSpeed * m194;
     l->x -= margin;
     l->y -= margin;
     l->z -= margin;
-    NiPoint3* u = apThis->simUpper;
+    NiPoint3* u = simUpper;
     u->x = margin + u->x;
     u->y = margin + u->y;
     u->z = margin + u->z;

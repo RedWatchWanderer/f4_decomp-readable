@@ -107,14 +107,15 @@ struct VATS {
     uint64_t unk88;
     uint64_t spVATSTarget;
     Actor* spVATSAttacker;
+    void GetTargetPos(NiPoint3* out);
 };
 
 NiPoint3* BGSCameraShot_GetTargetPos(void* source, NiPoint3* temp);
 extern "C" float Actor_GetEyeLevel(Actor* effect);
 
-void VATS_GetTargetPos(VATS* object, NiPoint3* out)
+void VATS::GetTargetPos(NiPoint3* out)
 {
-    VATSCameraContext* reference = object->rCameraContext;
+    VATSCameraContext* reference = rCameraContext;
     out->x = NiPoint3_INFINITY_POINT3;
     out->y = NiPoint3_INFINITY_POINT3_y;
     out->z = NiPoint3_INFINITY_POINT3_z;
@@ -128,9 +129,9 @@ void VATS_GetTargetPos(VATS* object, NiPoint3* out)
     if (NiPoint3_INFINITY_POINT3 != out->x || NiPoint3_INFINITY_POINT3_y != out->y || NiPoint3_INFINITY_POINT3_z != out->z)
         return;
 
-    if (object->spVATSAttacker != 0) {
-        float offsetDelta = Actor_GetEyeLevel(object->spVATSAttacker);
-        Actor* effect = object->spVATSAttacker;
+    if (spVATSAttacker != 0) {
+        float offsetDelta = Actor_GetEyeLevel(spVATSAttacker);
+        Actor* effect = spVATSAttacker;
         __m128 addend;
         addend.m128_f32[0] = 0.0f;
         addend.m128_f32[1] = 0.0f;

@@ -89,14 +89,15 @@ struct BSResourceReloadManager
 	char pad00[0x18];
 	Member18_Object k18;
 	Member20_Object k20;
+    void Shutdown();
 };
 
 void BSDirectoryMonitor_StopMonitoring(void*);
 
-void BSResourceReloadManager_Shutdown(BSResourceReloadManager* apThis)
+void BSResourceReloadManager::Shutdown()
 {
-	BSDirectoryMonitor_StopMonitoring(&apThis->k18);
-	BSDirectoryMonitor_StopMonitoring(&apThis->k20);
+	BSDirectoryMonitor_StopMonitoring(&k18);
+	BSDirectoryMonitor_StopMonitoring(&k20);
 }
 }   // namespace ns_BSResourceReloadManager_Shutdown
 

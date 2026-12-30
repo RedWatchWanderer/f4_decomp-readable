@@ -1681,11 +1681,12 @@ struct ShapeSwfReader {
     uint64_t header3;   // 0x18
     uint64_t header4;   // 0x20
     StrokeStyleType* table;  // 0x28
+    StrokeStyleType* GetStrokeStyle(size_t index);
 };
 
 // Scaleform_GFx_ShapeSwfReader_GetStrokeStyle: returns the entry at the given index in the owner's table.
-StrokeStyleType* Scaleform_GFx_ShapeSwfReader_GetStrokeStyle(ShapeSwfReader* owner, size_t index) {
-    return &owner->table[index];
+StrokeStyleType* ShapeSwfReader::GetStrokeStyle(size_t index) {
+    return &table[index];
 }
 }   // namespace ns_Scaleform_GFx_ShapeSwfReader_GetStrokeStyle
 
@@ -1731,6 +1732,7 @@ struct ComplexFill;
 struct FillStyleSwfReader
 {
 	FillStyleType* p0;
+    unsigned char HasTextureFill();
 };
 
 struct FillStyleType
@@ -1747,10 +1749,10 @@ struct ComplexFill
 	unsigned int BindIndex;
 };
 
-unsigned char Scaleform_GFx_FillStyleSwfReader_HasTextureFill(FillStyleSwfReader* apThis)
+unsigned char FillStyleSwfReader::HasTextureFill()
 {
-	ComplexFill* v0 = apThis->p0->p8;
-	FillStyleType* v1 = apThis->p0;
+	ComplexFill* v0 = p0->p8;
+	FillStyleType* v1 = p0;
 	if (v0)
 	{
 	if (v0->pImage || v0->BindIndex != 0xffffffff)
@@ -1771,6 +1773,7 @@ struct ComplexFill;
 struct StrokeStyleSwfReader
 {
 	StrokeStyleType* StrokeStyle;
+    unsigned char HasTextureFill();
 };
 
 struct StrokeStyleType
@@ -1787,10 +1790,10 @@ struct ComplexFill
 	unsigned int BindIndex;
 };
 
-unsigned char Scaleform_GFx_StrokeStyleSwfReader_HasTextureFill(StrokeStyleSwfReader* apThis)
+unsigned char StrokeStyleSwfReader::HasTextureFill()
 {
-	ComplexFill* p182 = apThis->StrokeStyle->p18;
-	StrokeStyleType* v1 = apThis->StrokeStyle;
+	ComplexFill* p182 = StrokeStyle->p18;
+	StrokeStyleType* v1 = StrokeStyle;
 	if (p182)
 	{
 	if (p182->u10 || p182->BindIndex != 0xffffffff)
@@ -1871,6 +1874,7 @@ struct ComplexFill;
 struct StrokeStyleSwfReader
 {
 	StrokeStyleType* p0;
+    unsigned char NeedsResolving();
 };
 
 struct StrokeStyleType
@@ -1885,10 +1889,10 @@ struct ComplexFill
 	unsigned int u44;
 };
 
-unsigned char Scaleform_GFx_StrokeStyleSwfReader_NeedsResolving(StrokeStyleSwfReader* apThis)
+unsigned char StrokeStyleSwfReader::NeedsResolving()
 {
-	ComplexFill* p182 = apThis->p0->p18;
-	StrokeStyleType* v1 = apThis->p0;
+	ComplexFill* p182 = p0->p18;
+	StrokeStyleType* v1 = p0;
 	if (p182)
 	{
 	if (p182->u44 != 0xffffffff)

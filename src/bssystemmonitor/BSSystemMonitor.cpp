@@ -122,6 +122,7 @@ namespace ns_BSSystemMonitor_SetVersionString {
 struct BSSystemMonitor {
     char pad00[0x90];
     char name[1];  // 90
+    void SetVersionString();
 };
 struct Name {
     void* data;
@@ -131,10 +132,10 @@ void BSFixedString_operator_assign_2(void* to, void* from);
 void BSFixedString_dtor(Name* name);
 
 // Assigns a freshly built name to the member at +0x90.
-void BSSystemMonitor_SetVersionString(BSSystemMonitor* object)
+void BSSystemMonitor::SetVersionString()
 {
     Name name;
-    BSFixedString_operator_assign_2(object->name, BSFixedString_ctor_char(&name));
+    BSFixedString_operator_assign_2(this->name, BSFixedString_ctor_char(&name));
     BSFixedString_dtor(&name);
 }
 }   // namespace ns_BSSystemMonitor_SetVersionString
@@ -370,15 +371,16 @@ struct BSSystemMonitor {
     char pad10[8];
     char first[0x80];      // 18
     char second[1];        // 98
+    void TerminateThreads();
 };
 void BSThread_Close(void* member);
 
 // Signals the worker's event, then runs BSThread_Close on its members at +0x98 and +0x18.
-void BSSystemMonitor_TerminateThreads(BSSystemMonitor* worker)
+void BSSystemMonitor::TerminateThreads()
 {
-    SetEvent(worker->event);
-    BSThread_Close(worker->second);
-    BSThread_Close(worker->first);
+    SetEvent(event);
+    BSThread_Close(second);
+    BSThread_Close(first);
 }
 }   // namespace ns_BSSystemMonitor_TerminateThreads
 

@@ -2292,13 +2292,14 @@ struct hknpWorld
 {
     uint8_t pad0[0x690];
     unsigned char m690; // +0x690
+    void setThreadSafetyAccessChecksEnabled();
 };
 
 void hknpThreadSafetyCheck_setEnabled(void*);
 
-void hknpWorld_setThreadSafetyAccessChecksEnabled(hknpWorld* apArg1)
+void hknpWorld::setThreadSafetyAccessChecksEnabled()
 {
-    hknpThreadSafetyCheck_setEnabled(&apArg1->m690);
+    hknpThreadSafetyCheck_setEnabled(&m690);
 }
 }   // namespace ns_hknpWorld_setThreadSafetyAccessChecksEnabled
 
@@ -22320,12 +22321,13 @@ struct hknpSimulationThreadContext {
 struct hknpSimulationContext {
     char header[0x10];
     hknpSimulationThreadContext entries[1];  // 10
+    hknpSimulationThreadContext* getThreadContext(int i);
 };
 
 // src: reasoned; address of entry i. Name unknown.
-hknpSimulationThreadContext* hknpSimulationContext_getThreadContext_int(hknpSimulationContext* table, int i)
+hknpSimulationThreadContext* hknpSimulationContext::getThreadContext(int i)
 {
-    return &table->entries[i];
+    return &entries[i];
 }
 }   // namespace ns_hknpSimulationContext_getThreadContext_int
 
@@ -22417,12 +22419,13 @@ struct hknpConstraint {
     unsigned char bit0 : 1;  // 16
     unsigned char bit1 : 1;
     unsigned char bit2 : 1;
+    bool isEnabled() const;
 };
 
 // src: reasoned; true when bit 2 of the +0x16 byte is clear. Name unknown.
-bool hknpConstraint_isEnabled(const hknpConstraint* flags)
+bool hknpConstraint::isEnabled() const
 {
-    return !flags->bit2;
+    return !bit2;
 }
 }   // namespace ns_hknpConstraint_isEnabled
 

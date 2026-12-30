@@ -323,8 +323,10 @@ BGSHazard::~BGSHazard() throw()
 
 // @f4 0x1402eea60
 namespace ns_BGSHazard_GetData {
-struct BGSHazard { char m_pad[1]; };
-BGSHazard* BGSHazard_GetData(BGSHazard* self) { return (BGSHazard*)(self + 0xc0); }
+    struct BGSHazard { char m_pad[1];
+    BGSHazard* GetData();
+};
+BGSHazard* BGSHazard::GetData() { return (BGSHazard*)(this + 0xc0); }
 }   // namespace ns_BGSHazard_GetData
 
 // @f4 0x1402eea70
@@ -1168,9 +1170,10 @@ namespace ns_BGSHazard_QImpactDataSet {
 struct BGSHazard {
     char m_pad_0x0[0xe8];
     void* Data_pImpactDataSet;
+    void* QImpactDataSet();
 };
 
-void* BGSHazard_QImpactDataSet(BGSHazard* self) { return self->Data_pImpactDataSet; }
+void* BGSHazard::QImpactDataSet() { return Data_pImpactDataSet; }
 }   // namespace ns_BGSHazard_QImpactDataSet
 
 // @f4 0x1429c1690

@@ -231,13 +231,14 @@ struct BSActorPathingMessageQueue {
     uint8_t unk00[8];
     uint8_t sub8[0x28];
     BSSpinLock lock;
+    bool Push(void* arg);
 };
 
 extern "C" void BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add(void* sub, void* arg);
 
-bool BSActorPathingMessageQueue_Push(BSActorPathingMessageQueue* self, void* arg) {
-    LockGuard guard(&self->lock);
-    BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add(self->sub8, arg);
+bool BSActorPathingMessageQueue::Push(void* arg) {
+    LockGuard guard(&lock);
+    BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add(sub8, arg);
     return true;
 }
 }   // namespace ns_BSActorPathingMessageQueue_Push
@@ -477,16 +478,17 @@ struct BSPathManager;
 struct BSPathManager
 {
 	unsigned __int64 pImpl;
+    void GetRayCastPath(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4);
 };
 
 extern __declspec(thread) unsigned int etMemContextS;
 void PathManagerImpl_GetRayCastPath(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-void BSPathManager_GetRayCastPath(BSPathManager* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+void BSPathManager::GetRayCastPath(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x4a;
-	PathManagerImpl_GetRayCastPath(apThis->pImpl, auiArg1, auiArg2, auiArg3, auiArg4);
+	PathManagerImpl_GetRayCastPath(pImpl, auiArg1, auiArg2, auiArg3, auiArg4);
 	etMemContextS = v0;
 }
 }   // namespace ns_BSPathManager_GetRayCastPath
@@ -498,16 +500,17 @@ struct BSPathManager;
 struct BSPathManager
 {
 	unsigned __int64 pImpl;
+    void GetRayCastPathToNavMesh(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned char auiArg5);
 };
 
 extern __declspec(thread) unsigned int etMemContextS;
 void PathManagerImpl_GetRayCastPathToNavmesh(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char);
 
-void BSPathManager_GetRayCastPathToNavMesh(BSPathManager* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned char auiArg5)
+void BSPathManager::GetRayCastPathToNavMesh(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned char auiArg5)
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x4a;
-	PathManagerImpl_GetRayCastPathToNavmesh(apThis->pImpl, auiArg1, auiArg2, auiArg3, auiArg4, (unsigned char)((unsigned char)auiArg5));
+	PathManagerImpl_GetRayCastPathToNavmesh(pImpl, auiArg1, auiArg2, auiArg3, auiArg4, (unsigned char)((unsigned char)auiArg5));
 	etMemContextS = v0;
 }
 }   // namespace ns_BSPathManager_GetRayCastPathToNavMesh
@@ -1410,13 +1413,14 @@ struct PathManagerImpl {
     uint32_t iPauseRetryCount;
     BSSpinLock lock;
     uint32_t iCurrentTaskCount;
+    bool TaskTryLock();
 };
 
-bool PathManagerImpl_TaskTryLock(PathManagerImpl* self) {
-    LockGuard guard(&self->lock);
-    bool empty = (self->eState == 0);
+bool PathManagerImpl::TaskTryLock() {
+    LockGuard guard(&lock);
+    bool empty = (eState == 0);
     if (empty) {
-        ++self->iCurrentTaskCount;
+        ++iCurrentTaskCount;
     }
     return empty;
 }
@@ -1440,11 +1444,12 @@ struct PathManagerImpl {
     uint8_t unk00[0xa0];
     BSSpinLock lock;
     int32_t iCurrentTaskCount;
+    void TaskUnlock();
 };
 
-void PathManagerImpl_TaskUnlock(PathManagerImpl* self) {
-    LockGuard guard(&self->lock);
-    --self->iCurrentTaskCount;
+void PathManagerImpl::TaskUnlock() {
+    LockGuard guard(&lock);
+    --iCurrentTaskCount;
 }
 }   // namespace ns_PathManagerImpl_TaskUnlock
 

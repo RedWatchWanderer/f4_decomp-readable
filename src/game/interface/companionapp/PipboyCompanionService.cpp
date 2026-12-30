@@ -479,16 +479,17 @@ struct PipboyCompanionService
     uint8_t sourceState[0x1f];
     const void* pCachedMapData;
     uint32_t pCachedMapMemorySize;
+    void SendCachedMapData();
 };
 
-void PipboyCompanionService_SendCachedMapData(PipboyCompanionService* update)
+void PipboyCompanionService::SendCachedMapData()
 {
-    if (update->pCachedMapData && update->pCachedMapMemorySize > 0)
+    if (pCachedMapData && pCachedMapMemorySize > 0)
     {
         UpdateGuard guard;
-        guard.Enter(&update->ConnectionLock);
-        if (update->pConnection && !update->updatesDisabled)
-            BSCompanionConnection_QueueMessageNoCopy(update->pConnection, update->pCachedMapData, update->pCachedMapMemorySize, 4);
+        guard.Enter(&ConnectionLock);
+        if (pConnection && !updatesDisabled)
+            BSCompanionConnection_QueueMessageNoCopy(pConnection, pCachedMapData, pCachedMapMemorySize, 4);
         guard.Leave();
     }
 }

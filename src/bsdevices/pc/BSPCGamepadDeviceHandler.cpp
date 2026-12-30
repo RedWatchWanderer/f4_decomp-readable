@@ -668,9 +668,10 @@ namespace ns_BSPCGamepadDeviceDelegate_SetConnectedState {
 struct BSPCGamepadDeviceDelegate {
     char m_pad[0xac];
     unsigned char bConnected;
+    void SetConnectedState(unsigned char v);
 };
 
-void BSPCGamepadDeviceDelegate_SetConnectedState(BSPCGamepadDeviceDelegate* self, unsigned char v) { self->bConnected = v; }
+void BSPCGamepadDeviceDelegate::SetConnectedState(unsigned char v) { bConnected = v; }
 }   // namespace ns_BSPCGamepadDeviceDelegate_SetConnectedState
 
 // @f4 0x141b32320
@@ -679,12 +680,13 @@ struct BSPCGamepadDeviceDelegate
 {
     uint8_t unk00[0xC];
     uint32_t _DeviceID; // 0x0C
+    void SetDeviceID(uint32_t value);
 };
 
 // Sets the 32-bit field at offset 0xC.
-void BSPCGamepadDeviceDelegate_SetDeviceID(BSPCGamepadDeviceDelegate* object, uint32_t value)
+void BSPCGamepadDeviceDelegate::SetDeviceID(uint32_t value)
 {
-    object->_DeviceID = value;
+    _DeviceID = value;
 }
 }   // namespace ns_BSPCGamepadDeviceDelegate_SetDeviceID
 
@@ -693,9 +695,10 @@ namespace ns_BSPCGamepadDeviceDelegate_SetGamepadDeviceHandler {
 struct BSPCGamepadDeviceDelegate {
     char m_pad_0x0[0xb0];
     void* pGamepadDeviceHandler;
+    void SetGamepadDeviceHandler(void* v);
 };
 
-void BSPCGamepadDeviceDelegate_SetGamepadDeviceHandler(BSPCGamepadDeviceDelegate* self, void* v) { self->pGamepadDeviceHandler = v; }
+void BSPCGamepadDeviceDelegate::SetGamepadDeviceHandler(void* v) { pGamepadDeviceHandler = v; }
 }   // namespace ns_BSPCGamepadDeviceDelegate_SetGamepadDeviceHandler
 
 // @f4 0x141b32340

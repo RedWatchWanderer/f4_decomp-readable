@@ -139,16 +139,17 @@ struct hkDisplayCone
     int32_t m_numSegments;
     float m_coneAngle;
     float m_coneHeight;
+    void setParameters(float first, float second, int value, const hkVector4f& firstVector, const hkVector4f& secondVector);
 };
 
-void hkDisplayCone_setParameters(hkDisplayCone* object, float first, float second, int value,
+void hkDisplayCone::setParameters(float first, float second, int value,
                    const hkVector4f& firstVector, const hkVector4f& secondVector)
 {
-    object->m_coneAngle = first;
-    object->unknown070.components = secondVector.components;
-    object->unknown080.components = firstVector.components;
-    object->m_coneHeight = second;
-    object->m_numSegments = value;
+    m_coneAngle = first;
+    unknown070.components = secondVector.components;
+    unknown080.components = firstVector.components;
+    m_coneHeight = second;
+    m_numSegments = value;
 }
 }   // namespace ns_hkDisplayCone_setParameters
 
@@ -262,12 +263,13 @@ struct hkDisplayCone
 {
     uint8_t pad0[0x98];
     float m_coneHeight; // +0x98
+    float getHeight();
 };
 
 
-float hkDisplayCone_getHeight(hkDisplayCone* apArg1)
+float hkDisplayCone::getHeight()
 {
-    return apArg1->m_coneHeight;
+    return m_coneHeight;
 }
 }   // namespace ns_hkDisplayCone_getHeight
 
@@ -279,12 +281,13 @@ struct hkDisplayCone
 {
     uint8_t pad0[0x94];
     float m_coneAngle; // +0x94
+    float getAngle();
 };
 
 
-float hkDisplayCone_getAngle(hkDisplayCone* apArg1)
+float hkDisplayCone::getAngle()
 {
-    return apArg1->m_coneAngle;
+    return m_coneAngle;
 }
 }   // namespace ns_hkDisplayCone_getAngle
 

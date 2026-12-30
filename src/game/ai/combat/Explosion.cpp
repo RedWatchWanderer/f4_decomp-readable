@@ -328,6 +328,7 @@ struct Record {
 struct Manager {
     uint8_t unk00[0x28];
     Record* records;
+    void LoadGame(void* stream);
 };
 
 uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* stream);
@@ -335,13 +336,13 @@ void BSTArray_SetSize_Explosion(Record** array, uint32_t count);
 void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void* stream, Record* record);
 void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* destination, uint32_t size, uint32_t count);
 
-void Explosion_Manager_LoadGame(Manager* owner, void* stream)
+void Manager::LoadGame(void* stream)
 {
     uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
-    BSTArray_SetSize_Explosion(&owner->records, count);
+    BSTArray_SetSize_Explosion(&records, count);
     for (uint32_t i = 0; i < count; i++)
     {
-        Record* record = &owner->records[i];
+        Record* record = &records[i];
         BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(stream, record);
         BGSLoadGameBuffer_LoadDataEndian(stream, &record->second, 4, 4);
     }
@@ -801,20 +802,22 @@ public:
 	virtual unsigned int V40(unsigned char);
 	char pad08[0x8];
 	unsigned int iFormFlags;
+public:
+    unsigned int Kill();
 };
 
 extern unsigned __int64 TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueSet3DNull(unsigned __int64, Explosion*);
 
-unsigned int Explosion_Kill(Explosion* apThis)
+unsigned int Explosion::Kill()
 {
-	if (!((unsigned char)(apThis->iFormFlags >> 5) & 1))
+	if (!((unsigned char)(iFormFlags >> 5) & 1))
 	{
-	TaskQueueInterface_QueueSet3DNull(TaskQueueInterface_pInstance, apThis);
-	return apThis->V40(1);
+	TaskQueueInterface_QueueSet3DNull(TaskQueueInterface_pInstance, this);
+	return V40(1);
 
 	}
-	return apThis->iFormFlags >> 5;
+	return iFormFlags >> 5;
 }
 }   // namespace ns_Explosion_Kill
 
@@ -989,6 +992,8 @@ public:
 	virtual void V138();
 	virtual void V139();
 	virtual unsigned __int64 V140();
+public:
+    void AttachDistant();
 };
 
 class Type
@@ -1061,9 +1066,9 @@ extern Type* BGSTerrainManager_spLODRoot;
 unsigned __int64 TES_GetWorldSpace(unsigned __int64);
 unsigned __int64 TESWorldSpace_GetTerrainManager(unsigned __int64, unsigned int);
 
-void Explosion_AttachDistant(Explosion* apThis)
+void Explosion::AttachDistant()
 {
-	unsigned __int64 r0 = apThis->V140();
+	unsigned __int64 r0 = V140();
 	if (r0)
 	{
 	unsigned __int64 worldSpace = TES_GetWorldSpace(tes_2);
@@ -1622,6 +1627,7 @@ struct Explosion
 {
     uint8_t pad0[0x590];
     unsigned char m590; // +0x590
+    void* GetOwnerActor();
 };
 
 struct Object2
@@ -1643,10 +1649,10 @@ struct Object3
 extern "C" void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
 
 // src: PC_PDB_2019 0x140fad0d0
-void* Explosion_GetOwnerActor(Explosion* apArg1)
+void* Explosion::GetOwnerActor()
 {
     Object2* tmp = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&apArg1->m590, &tmp);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&m590, &tmp);
     Object2* value6;
     if (tmp != 0)
     {
@@ -1691,11 +1697,12 @@ struct Explosion
 {
 	char pad00[0xd0];
 	NiPoint3A data_Location;
+    void PushActor(Actor* apArg1, float afArg2);
 };
 
 void AIProcess_KnockExplosion(unsigned __int64, Actor*, void*, float);
 
-void Explosion_PushActor(Explosion* apThis, Actor* apArg1, float afArg2)
+void Explosion::PushActor(Actor* apArg1, float afArg2)
 {
 	if (apArg1)
 	{
@@ -1704,7 +1711,7 @@ void Explosion_PushActor(Explosion* apThis, Actor* apArg1, float afArg2)
 	{
 	if (afArg2 > 0.15f)
 	{
-	AIProcess_KnockExplosion(u3002, apArg1, &apThis->data_Location, 0.0f);
+	AIProcess_KnockExplosion(u3002, apArg1, &data_Location, 0.0f);
 	return;
 	}
 	}
@@ -2207,19 +2214,20 @@ public:
 struct Explosion {
     uint8_t unknown000[0x588];
     NiLight* spLight;
+    void DetachLight();
 };
 
 extern void* BSShaderManager_St;
 void ShadowSceneNode_RemoveLight_NiLight(void* manager, NiLight* object);
 
 // src: reasoned name (unregisters the attached object from its manager and drops the owner's reference)
-void Explosion_DetachLight(Explosion* owner)
+void Explosion::DetachLight()
 {
-    if (owner->spLight) {
-        ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, owner->spLight);
-        NiLight* object = owner->spLight;
+    if (spLight) {
+        ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, spLight);
+        NiLight* object = spLight;
         if (object) {
-            owner->spLight = nullptr;
+            spLight = nullptr;
             if (_InterlockedDecrement(&object->refCount) == 0) {
                 object->DeleteThis();
             }

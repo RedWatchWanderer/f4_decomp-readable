@@ -1727,13 +1727,14 @@ struct Hairliner
 	char pad00[0x10];
 	unsigned int u10;
 	unsigned int u14;
+    void SetToleranceParam(ToleranceParams* apArg1);
 };
 
-void Scaleform_Render_Hairliner_SetToleranceParam(Hairliner* apThis, ToleranceParams* apArg1)
+void Hairliner::SetToleranceParam(ToleranceParams* apArg1)
 {
-	apThis->u10 = apArg1->Epsilon;
+	u10 = apArg1->Epsilon;
 	unsigned int v0 = apArg1->IntersectionEpsilon;
-	apThis->u14 = v0;
+	u14 = v0;
 }
 }   // namespace ns_Scaleform_Render_Hairliner_SetToleranceParam
 

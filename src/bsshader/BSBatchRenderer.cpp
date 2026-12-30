@@ -2075,18 +2075,19 @@ struct BSRenderPass {
 struct BSBatchRenderer {
     uint8_t pad[0x410];
     void* fallback;
+    void RegisterAlphaPass(BSRenderPass* argument);
 };
 
 void BSShader_SetupBoneMatrices(void* first, void* second, uint32_t a, uint32_t b, uint32_t c);
 void BSBatchRenderer_RegisterGeometryGroupPass(BSBatchRenderer* handler, BSRenderPass* argument, int32_t index, void* context, uint8_t flag);
 
-void BSBatchRenderer_RegisterAlphaPass(BSBatchRenderer* handler, BSRenderPass* argument)
+void BSBatchRenderer::RegisterAlphaPass(BSRenderPass* argument)
 {
     BSShader_SetupBoneMatrices(argument->pShader, argument->pGeometry, 0, 0, 0);
     if (BSBatchRenderer_iGroupingAlphas > 0)
-        BSBatchRenderer_RegisterGeometryGroupPass(handler, argument, -1, BSBatchRenderer_pCurrentAlphaGroup, 0);
+        BSBatchRenderer_RegisterGeometryGroupPass(this, argument, -1, BSBatchRenderer_pCurrentAlphaGroup, 0);
     else
-        BSBatchRenderer_RegisterGeometryGroupPass(handler, argument, -1, handler->fallback, 0);
+        BSBatchRenderer_RegisterGeometryGroupPass(this, argument, -1, fallback, 0);
 }
 }   // namespace ns_BSBatchRenderer_RegisterAlphaPass
 
@@ -2103,13 +2104,14 @@ struct BSBatchRenderer {
     uint32_t uiGroupingAlphasGroupCount;   // 418
     char pad41c[4];
     void* pGroupingAlphasGroup;    // 420
+    void SortGroupingAlphaGroups();
 };
 int GroupingAlphaCompare(const void* a, const void* b);
 
 // Sorts the 0x28-byte entries with the comparison at 0x142882280.
-void BSBatchRenderer_SortGroupingAlphaGroups(BSBatchRenderer* object)
+void BSBatchRenderer::SortGroupingAlphaGroups()
 {
-    qsort(object->pGroupingAlphasGroup, object->uiGroupingAlphasGroupCount, 0x28, GroupingAlphaCompare);
+    qsort(pGroupingAlphasGroup, uiGroupingAlphasGroupCount, 0x28, GroupingAlphaCompare);
 }
 }   // namespace ns_BSBatchRenderer_SortGroupingAlphaGroups
 
@@ -2129,21 +2131,22 @@ struct BSBatchRenderer
     uint8_t unk000[0x418];
     uint32_t count;
     GeometryGroup* entries;
+    GeometryGroup* GetNextGroupingAlphasGroup();
 };
 
-GeometryGroup* BSBatchRenderer_GetNextGroupingAlphasGroup(BSBatchRenderer* self)
+GeometryGroup* BSBatchRenderer::GetNextGroupingAlphasGroup()
 {
-    uint32_t index = self->count;
+    uint32_t index = count;
     if (index < 0x1ff)
     {
         uint32_t next = index + 1;
         uint32_t limit = 0x1ff;
-        self->count = next;
+        count = next;
         if (next < limit)
             limit = next;
         index = limit;
     }
-    return &self->entries[index - 1];
+    return &entries[index - 1];
 }
 }   // namespace ns_BSBatchRenderer_GetNextGroupingAlphasGroup
 

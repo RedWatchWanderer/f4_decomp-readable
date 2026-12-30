@@ -64,14 +64,15 @@ namespace ns_HUDCompassMarkerBase_SetCompassMarkerColor {
 struct HUDCompassMarkerBase {
     char unk00[0xb0];
     uint8_t bShowHUDWarningColor;  // b0
+    void SetCompassMarkerColor();
 };
 
 void BSGFxShaderFXTarget_SetToHUDColor(HUDCompassMarkerBase* object, uint8_t value);  // takes the object and the byte
 
 // src: reasoned name (one instance of a forwarding template). Calls 0x1420f1d40 with the object and its byte at +0xb0.
-void HUDCompassMarkerBase_SetCompassMarkerColor(HUDCompassMarkerBase* object)
+void HUDCompassMarkerBase::SetCompassMarkerColor()
 {
-    BSGFxShaderFXTarget_SetToHUDColor(object, object->bShowHUDWarningColor);
+    BSGFxShaderFXTarget_SetToHUDColor(this, bShowHUDWarningColor);
 }
 }   // namespace ns_HUDCompassMarkerBase_SetCompassMarkerColor
 

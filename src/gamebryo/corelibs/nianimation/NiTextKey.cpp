@@ -56,13 +56,14 @@ struct NiTextKey
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
+    void SetText();
 };
 
 void BSFixedString_operator_assign(void*);
 
-void NiTextKey_SetText(NiTextKey* apArg1)
+void NiTextKey::SetText()
 {
-    BSFixedString_operator_assign(&apArg1->m8);
+    BSFixedString_operator_assign(&m8);
 }
 }   // namespace ns_NiTextKey_SetText
 
@@ -211,10 +212,11 @@ struct NiTextKey
 {
     uint8_t unknown000[0x8];
     uint8_t unknown008;
+    void RegisterStreamables(NiStream* object);
 };
 
-void NiTextKey_RegisterStreamables(NiTextKey* source, NiStream* object)
+void NiTextKey::RegisterStreamables(NiStream* object)
 {
-    object->unknown038(&source->unknown008);
+    object->unknown038(&unknown008);
 }
 }   // namespace ns_NiTextKey_RegisterStreamables

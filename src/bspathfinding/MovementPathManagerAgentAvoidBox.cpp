@@ -648,6 +648,7 @@ struct MovementPathManagerAgentAvoidBox  // src: PDB 1.10.155
     BSTSmartPointer<BSPathingLockData> spLockData;           // 0xa0
     BSTSmartPointer<BSPathingSolution> spPathingSolution;     // 0xa8
     bool bCanOpenDoors;                                      // 0xb0
+    bool ProcessDoorOnPath(BSTSmartPointer<BSPathingDoor>* aspDoor, IMovementQueryPathFollowing* apPathFollowing);
 };
 
 extern void* IsTeleportDoorOnPath_vftable[];   // IsTeleportDoorOnPath vtable
@@ -657,22 +658,22 @@ extern MovementMessageActivateDoor* MovementMessageActivateDoor_ctor(void* pMem,
 extern void BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh(BSTSmartPointer<BSPathingDoor>* spThis, BSTSmartPointer<BSPathingDoor>* aspDoor);  // BSTSmartPointer<BSPathingDoor,...>::operator=
 extern void* operator_new(unsigned __int64 uiSize);  // operator new
 
-bool MovementPathManagerAgentAvoidBox_ProcessDoorOnPath(MovementPathManagerAgentAvoidBox* this_,
+bool MovementPathManagerAgentAvoidBox::ProcessDoorOnPath(
                    BSTSmartPointer<BSPathingDoor>* aspDoor,
                    IMovementQueryPathFollowing* apPathFollowing)
 {
     bool bResult = false;
     if (aspDoor->pPtr != nullptr
         && ((bool(__fastcall*)(BSPathingDoor*))aspDoor->pPtr->__vftable[7])(aspDoor->pPtr)
-        && aspDoor->pPtr != this_->spLastDoor.pPtr
-        && this_->bCanOpenDoors)
+        && aspDoor->pPtr != spLastDoor.pPtr
+        && bCanOpenDoors)
     {
         bool commandMode = false;
         float ignoreCost = 0.0f;
-        if (this_->spLockData.pPtr == nullptr
-            || (((bool(__fastcall*)(BSPathingLockData*, BSTSmartPointer<BSPathingDoor>*, float*, bool*))this_->spLockData.pPtr->__vftable[2])(
-                    this_->spLockData.pPtr, aspDoor, &ignoreCost, &commandMode)
-                && (!commandMode || this_->spLockData.pPtr == nullptr)))
+        if (spLockData.pPtr == nullptr
+            || (((bool(__fastcall*)(BSPathingLockData*, BSTSmartPointer<BSPathingDoor>*, float*, bool*))spLockData.pPtr->__vftable[2])(
+                    spLockData.pPtr, aspDoor, &ignoreCost, &commandMode)
+                && (!commandMode || spLockData.pPtr == nullptr)))
         {
             BSTSmartPointer<BSPathingDoor> spDoorHit;
             spDoorHit.pPtr = nullptr;
@@ -692,7 +693,7 @@ bool MovementPathManagerAgentAvoidBox_ProcessDoorOnPath(MovementPathManagerAgent
             }
             if (bActivate)
             {
-                IMovementControllerRegisterInterface* pRegisterInterface = this_->pRegisterInterface;
+                IMovementControllerRegisterInterface* pRegisterInterface = this->pRegisterInterface;
                 if (pRegisterInterface != nullptr)
                 {
                     IMovementMessageInterface* pMessageInterface = (IMovementMessageInterface*)(
@@ -717,7 +718,7 @@ bool MovementPathManagerAgentAvoidBox_ProcessDoorOnPath(MovementPathManagerAgent
                         MovementMessageActivateDoor* pSent = spMessage.pPtr;
                         if (pSent != nullptr && _InterlockedDecrement(&pSent->uiRefCount) == 0)
                             ((void(__fastcall*)(MovementMessageActivateDoor*, int))pSent->__vftable[0])(pSent, 1);
-                        BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh(&this_->spLastDoor, aspDoor);
+                        BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh(&spLastDoor, aspDoor);
                         bResult = true;
                         if (pMessage != nullptr && _InterlockedDecrement(&pMessage->uiRefCount) == 0)
                             ((void(__fastcall*)(MovementMessageActivateDoor*, int))pMessage->__vftable[0])(pMessage, 1);
@@ -1647,18 +1648,19 @@ struct MovementAvoidBoxResultSignal {
     uint32_t pad04;         // +0x04
     BSPathingDoor* object;     // +0x08
     uint32_t eState;         // +0x10
+    bool TryGet(Result* result);
 };
 
 // Copies the slot while its state word is free, returning whether it did.
 // src: reasoned name
-bool MovementAvoidBoxResultSignal_TryGet(MovementAvoidBoxResultSignal* self, Result* result)
+bool MovementAvoidBoxResultSignal::TryGet(Result* result)
 {
-    bool taken = _InterlockedCompareExchange((long*)&self->eState, -1, 1) == 1;
+    bool taken = _InterlockedCompareExchange((long*)&eState, -1, 1) == 1;
 
     if (taken) {
-        result->id = self->id;
+        result->id = id;
 
-        BSPathingDoor* object = self->object;
+        BSPathingDoor* object = this->object;
         BSPathingDoor* previous = result->object;
         if (object != previous) {
             if (object != NULL)
@@ -1670,7 +1672,7 @@ bool MovementAvoidBoxResultSignal_TryGet(MovementAvoidBoxResultSignal* self, Res
                 previous->DeleteThis(1);
         }
 
-        _InterlockedExchange((long*)&self->eState, 0);
+        _InterlockedExchange((long*)&eState, 0);
     }
 
     return taken;

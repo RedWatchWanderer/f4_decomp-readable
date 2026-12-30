@@ -153,18 +153,19 @@ struct BGSPlayerMusicChanger
 {
     char reserved[0x18];
     void* pLastCellMusic;    // +0x18
+    void Revert();
 };
 
-void BGSPlayerMusicChanger_Revert(BGSPlayerMusicChanger* owner)
+void BGSPlayerMusicChanger::Revert()
 {
-    void* target = owner->pLastCellMusic;
+    void* target = pLastCellMusic;
     if (target) {
         ReleaseArgs args;
         args.object = (char*)target + 0x20;
         args.reason = 2;
         args.info = str_empty;
         BSMusicEvent_ProcessEvent(&args);
-        owner->pLastCellMusic = 0;
+        pLastCellMusic = 0;
     }
 }
 }   // namespace ns_BGSPlayerMusicChanger_Revert

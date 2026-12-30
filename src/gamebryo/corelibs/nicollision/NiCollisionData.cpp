@@ -434,17 +434,18 @@ struct NiCollisionData
     unsigned short m_usNumVertices;
     unsigned short m_usNumTriangles;
     bool m_bAuxCallbacks;
+    void DestroyWorldNormals();
 };
 
 // NiCollisionData::DestroyWorldNormals  // src: PDB 1.10.155
-void NiCollisionData_DestroyWorldNormals(NiCollisionData* self)
+void NiCollisionData::DestroyWorldNormals()
 {
-    void* worldNormal = self->m_pkWorldNormal;
+    void* worldNormal = m_pkWorldNormal;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)&MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, (__int64)worldNormal, 0);
-    self->m_pkWorldNormal = nullptr;
-    self->m_bWorldNormalsNeedUpdate = false;
+    m_pkWorldNormal = nullptr;
+    m_bWorldNormalsNeedUpdate = false;
 }
 }   // namespace ns_NiCollisionData_DestroyWorldNormals
 
@@ -717,12 +718,13 @@ namespace ns_NiCollisionData_TestCollisionProcessing {
 struct NiCollisionData {
     char unk00[0x76];
     bool m_bAuxCallbacks;  // 76
+    int TestCollisionProcessing(unsigned int width, unsigned int height) const;
 };
 
 // src: reasoned; 1 when forced or when both counts exceed 1. Name unknown.
-int NiCollisionData_TestCollisionProcessing(const NiCollisionData* object, unsigned int width, unsigned int height)
+int NiCollisionData::TestCollisionProcessing(unsigned int width, unsigned int height) const
 {
-    return object->m_bAuxCallbacks || (width > 1 && height > 1);
+    return m_bAuxCallbacks || (width > 1 && height > 1);
 }
 }   // namespace ns_NiCollisionData_TestCollisionProcessing
 
@@ -761,15 +763,16 @@ public:
 struct NiCollisionData {
     char unk00[0x48];
     NiOBBRoot* m_pkOBBRoot;  // 48
+    void DestroyOBB();
 };
 
 // src: reasoned; deletes the owned object and clears the pointer. Name unknown.
-void NiCollisionData_DestroyOBB(NiCollisionData* owner)
+void NiCollisionData::DestroyOBB()
 {
-    if (owner->m_pkOBBRoot) {
-        owner->m_pkOBBRoot->DeletingDestructor(1);
+    if (m_pkOBBRoot) {
+        m_pkOBBRoot->DeletingDestructor(1);
     }
-    owner->m_pkOBBRoot = 0;
+    m_pkOBBRoot = 0;
 }
 }   // namespace ns_NiCollisionData_DestroyOBB
 
@@ -853,16 +856,17 @@ struct NiCollisionData {
     float z;
     uint8_t unk30[0x18];
     NiOBBRoot* m_pkOBBRoot;
+    void FindOBBCollisions(float radius, NiCollisionData* second, void* c, void* d, void* e, NiAVObject* body, uint32_t g, uint32_t h, void* i);
 };
 
 // Prepares both shapes and runs the collector.
-void NiCollisionData_FindOBBCollisions(NiCollisionData* first, float radius, NiCollisionData* second, void* c, void* d, void* e, NiAVObject* body, uint32_t g, uint32_t h, void* i) {
-    NiOBBRoot* shape = first->m_pkOBBRoot;
-    void* transform = first->m_pkSceneObject->transform;
+void NiCollisionData::FindOBBCollisions(float radius, NiCollisionData* second, void* c, void* d, void* e, NiAVObject* body, uint32_t g, uint32_t h, void* i) {
+    NiOBBRoot* shape = m_pkOBBRoot;
+    void* transform = m_pkSceneObject->transform;
     shape->m_fDeltaTime = radius;
-    shape->x = first->x;
-    shape->y = first->y;
-    shape->z = first->z;
+    shape->x = x;
+    shape->y = y;
+    shape->z = z;
     NiOBBRoot_Transform(shape, transform);
     shape = second->m_pkOBBRoot;
     shape->m_fDeltaTime = radius;
@@ -870,7 +874,7 @@ void NiCollisionData_FindOBBCollisions(NiCollisionData* first, float radius, NiC
     shape->y = second->y;
     shape->z = second->z;
     NiOBBRoot_Transform(shape, body->transform);
-    reinterpret_cast<Collector*>(first->m_pkOBBRoot)->Collide(second->m_pkOBBRoot, c, d, e, body, g, h, i);
+    reinterpret_cast<Collector*>(m_pkOBBRoot)->Collide(second->m_pkOBBRoot, c, d, e, body, g, h, i);
 }
 }   // namespace ns_NiCollisionData_FindOBBCollisions
 
@@ -1352,10 +1356,11 @@ struct NiCollisionData {
     uint64_t m_pkWorldNormal;
     uint8_t m_bWorldVerticesNeedUpdate;
     uint8_t m_bWorldNormalsNeedUpdate;
+    void MarkNormalsAsChanged();
 };
 
-void NiCollisionData_MarkNormalsAsChanged(NiCollisionData* self) {
-    self->m_bWorldNormalsNeedUpdate = 1;
+void NiCollisionData::MarkNormalsAsChanged() {
+    m_bWorldNormalsNeedUpdate = 1;
 }
 }   // namespace ns_NiCollisionData_MarkNormalsAsChanged
 
@@ -1377,10 +1382,11 @@ struct NiCollisionData {
     uint64_t m_pkWorldVertex;
     uint64_t m_pkWorldNormal;
     uint8_t m_bWorldVerticesNeedUpdate;
+    void MarkVerticesAsChanged();
 };
 
-void NiCollisionData_MarkVerticesAsChanged(NiCollisionData* self) {
-    self->m_bWorldVerticesNeedUpdate = 1;
+void NiCollisionData::MarkVerticesAsChanged() {
+    m_bWorldVerticesNeedUpdate = 1;
 }
 }   // namespace ns_NiCollisionData_MarkVerticesAsChanged
 
@@ -1390,12 +1396,13 @@ struct NiCollisionData
 {
     uint8_t unk00[0x34];
     uint32_t m_eCollisionMode; // 0x34
+    void SetCollisionMode(uint32_t value);
 };
 
 // Sets the 32-bit field at offset 0x34.
-void NiCollisionData_SetCollisionMode(NiCollisionData* object, uint32_t value)
+void NiCollisionData::SetCollisionMode(uint32_t value)
 {
-    object->m_eCollisionMode = value;
+    m_eCollisionMode = value;
 }
 }   // namespace ns_NiCollisionData_SetCollisionMode
 
@@ -1417,12 +1424,13 @@ struct NiCollisionData
 {
     uint8_t unk00[0x30];
     uint32_t m_ePropagationMode; // 0x30
+    void SetPropagationMode(uint32_t value);
 };
 
 // Sets the 32-bit field at offset 0x30.
-void NiCollisionData_SetPropagationMode(NiCollisionData* object, uint32_t value)
+void NiCollisionData::SetPropagationMode(uint32_t value)
 {
-    object->m_ePropagationMode = value;
+    m_ePropagationMode = value;
 }
 }   // namespace ns_NiCollisionData_SetPropagationMode
 

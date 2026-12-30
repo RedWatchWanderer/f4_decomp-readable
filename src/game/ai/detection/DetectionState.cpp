@@ -187,37 +187,38 @@ struct DetectionState
     int fDetectionRunTimeStamp;
     unsigned int DetectionLevel;
     int m50;
+    void Clear();
 };
 
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-void DetectionState_Clear(DetectionState* apArg1)
+void DetectionState::Clear()
 {
     float fLast360LOSTimeStamp = -3.4028234663852886e+38f;
 
-    apArg1->DetectionLevel = 0xfc18fc18;
-    (&apArg1->m50)[0] &= -0x80;
+    DetectionLevel = 0xfc18fc18;
+    (&m50)[0] &= -0x80;
 
-    apArg1->fLast360LOSTimeStamp = *(int*)&fLast360LOSTimeStamp;
+    this->fLast360LOSTimeStamp = *(int*)&fLast360LOSTimeStamp;
     fLast360LOSTimeStamp = -3.4028234663852886e+38f;
-    apArg1->fLastDetectedTimeStamp = *(int*)&fLast360LOSTimeStamp;
+    fLastDetectedTimeStamp = *(int*)&fLast360LOSTimeStamp;
     fLast360LOSTimeStamp = -3.4028234663852886e+38f;
-    apArg1->fDetectionRunTimeStamp = *(int*)&fLast360LOSTimeStamp;
+    fDetectionRunTimeStamp = *(int*)&fLast360LOSTimeStamp;
 
-    apArg1->Last360LOSLocation_x = NiPoint3_ZERO;
-    apArg1->Last360LOSLocation_y = NiPoint3_ZERO_y;
-    apArg1->Last360LOSLocation_z = NiPoint3_ZERO_z;
-    apArg1->LastVisibleLocation_x = NiPoint3_ZERO;
-    apArg1->LastVisibleLocation_y = NiPoint3_ZERO_y;
-    apArg1->LastVisibleLocation_z = NiPoint3_ZERO_z;
-    apArg1->LastDetectedLocation_x = NiPoint3_ZERO;
-    apArg1->LastDetectedLocation_y = NiPoint3_ZERO_y;
-    apArg1->LastDetectedLocation_z = NiPoint3_ZERO_z;
-    apArg1->DetectedEventLocation_x = NiPoint3_ZERO;
-    apArg1->DetectedEventLocation_y = NiPoint3_ZERO_y;
-    apArg1->DetectedEventLocation_z = NiPoint3_ZERO_z;
+    Last360LOSLocation_x = NiPoint3_ZERO;
+    Last360LOSLocation_y = NiPoint3_ZERO_y;
+    Last360LOSLocation_z = NiPoint3_ZERO_z;
+    LastVisibleLocation_x = NiPoint3_ZERO;
+    LastVisibleLocation_y = NiPoint3_ZERO_y;
+    LastVisibleLocation_z = NiPoint3_ZERO_z;
+    LastDetectedLocation_x = NiPoint3_ZERO;
+    LastDetectedLocation_y = NiPoint3_ZERO_y;
+    LastDetectedLocation_z = NiPoint3_ZERO_z;
+    DetectedEventLocation_x = NiPoint3_ZERO;
+    DetectedEventLocation_y = NiPoint3_ZERO_y;
+    DetectedEventLocation_z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_DetectionState_Clear
 

@@ -1138,13 +1138,14 @@ struct DisplayObjectBase
 {
     uint8_t unk00[0x6d];
     uint8_t count;
+    void BindAvmObj(uint8_t* end);
 };
 
-void Scaleform_GFx_DisplayObjectBase_BindAvmObj(DisplayObjectBase* object, uint8_t* end)
+void DisplayObjectBase::BindAvmObj(uint8_t* end)
 {
-    uint8_t* start = (uint8_t*)object;
+    uint8_t* start = (uint8_t*)this;
     uint64_t diff = (uint64_t)(end - start) + 3;
-    object->count = (uint8_t)(diff >> 2);
+    count = (uint8_t)(diff >> 2);
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_BindAvmObj
 
@@ -1557,6 +1558,7 @@ struct MovieImpl
 {
     uint8_t pad0[0x18];
     ASMovieRootBase* m18; // +0x18
+    void FindTarget();
 };
 
 struct ASMovieRootBase
@@ -1573,9 +1575,9 @@ struct ASMovieRootBase
 };
 
 
-void Scaleform_GFx_MovieImpl_FindTarget(MovieImpl* apArg1)
+void MovieImpl::FindTarget()
 {
-    apArg1->m18->vf8();
+    m18->vf8();
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_FindTarget
 
@@ -1608,12 +1610,13 @@ struct CharacterHandle
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void ForceResolveCharacter(MovieImpl* apArg2);
 };
 
 
-void Scaleform_GFx_CharacterHandle_ForceResolveCharacter(CharacterHandle* apArg1, MovieImpl* apArg2)
+void CharacterHandle::ForceResolveCharacter(MovieImpl* apArg2)
 {
-    apArg2->m18->vf8(&apArg1->m18, apArg1);
+    apArg2->m18->vf8(&m18, this);
 }
 }   // namespace ns_Scaleform_GFx_CharacterHandle_ForceResolveCharacter
 
@@ -2041,13 +2044,14 @@ struct HeapPageLookup {
 struct DisplayObjectBase {
     uint8_t unk00[0x48];
     void* block;
+    void* GetCxform();
 };
 
 extern uint8_t Scaleform_Render_Cxform_Identity;
 
-void* Scaleform_GFx_DisplayObjectBase_GetCxform(DisplayObjectBase* object)
+void* DisplayObjectBase::GetCxform()
 {
-    void* block = object->block;
+    void* block = this->block;
     if (block != 0)
     {
         uintptr_t address = (uintptr_t)block;
@@ -2375,16 +2379,17 @@ struct DisplayObject
     virtual unsigned char vf78();
     uint8_t pad8[0x70];
     void* m78; // +0x78
+    void* GetMask();
 };
 
 
-void* Scaleform_GFx_DisplayObject_GetMask(DisplayObject* apArg1)
+void* DisplayObject::GetMask()
 {
-    if (apArg1->m78 != 0)
+    if (m78 != 0)
     {
-        if (apArg1->vf78() == 0)
+        if (vf78() == 0)
         {
-            return apArg1->m78;
+            return m78;
         }
     }
     return 0;
@@ -2478,16 +2483,17 @@ struct DisplayObject
     virtual unsigned char vf78();
     uint8_t pad8[0x70];
     void* m78; // +0x78
+    void* GetMaskOwner();
 };
 
 
-void* Scaleform_GFx_DisplayObject_GetMaskOwner(DisplayObject* apArg1)
+void* DisplayObject::GetMaskOwner()
 {
-    if (apArg1->m78 != 0)
+    if (m78 != 0)
     {
-        if (apArg1->vf78() != 0)
+        if (vf78() != 0)
         {
-            return apArg1->m78;
+            return m78;
         }
     }
     return 0;
@@ -2813,6 +2819,7 @@ struct DisplayObjectBase
 {
     uint8_t pad0[0x20];
     ASMovieRootBase* m20; // +0x20
+    void* GetMovieImpl();
 };
 
 struct ASMovieRootBase
@@ -2822,9 +2829,9 @@ struct ASMovieRootBase
 };
 
 
-void* Scaleform_GFx_DisplayObjectBase_GetMovieImpl(DisplayObjectBase* apArg1)
+void* DisplayObjectBase::GetMovieImpl()
 {
-    return apArg1->m20->m10;
+    return m20->m10;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetMovieImpl
 
@@ -3844,6 +3851,7 @@ struct DisplayObjectBase
 {
     uint8_t pad0[0x20];
     ASMovieRootBase* m20; // +0x20
+    void* GetRenderContext();
 };
 
 struct ASMovieRootBase
@@ -3859,9 +3867,9 @@ struct MovieImpl
 };
 
 
-void* Scaleform_GFx_DisplayObjectBase_GetRenderContext(DisplayObjectBase* apArg1)
+void* DisplayObjectBase::GetRenderContext()
 {
-    return &apArg1->m20->m10->m2fe0;
+    return &m20->m10->m2fe0;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetRenderContext
 
@@ -4540,12 +4548,13 @@ struct MovieImpl
 {
     uint8_t pad0[0xf0];
     unsigned char mf0; // +0xf0
+    void* GetVisibleFrameRectInTwips();
 };
 
 
-void* Scaleform_GFx_MovieImpl_GetVisibleFrameRectInTwips(MovieImpl* apArg1)
+void* MovieImpl::GetVisibleFrameRectInTwips()
 {
-    return &apArg1->mf0;
+    return &mf0;
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetVisibleFrameRectInTwips
 
@@ -5929,11 +5938,12 @@ namespace ns_Scaleform_GFx_DisplayObjectBase_InvalidateHitResult {
 struct DisplayObjectBase {
     uint8_t unk00[0x6a];
     uint16_t flags;
+    void InvalidateHitResult();
 };
 
-void Scaleform_GFx_DisplayObjectBase_InvalidateHitResult(DisplayObjectBase* obj)
+void DisplayObjectBase::InvalidateHitResult()
 {
-    obj->flags &= 0xfff3;
+    flags &= 0xfff3;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_InvalidateHitResult
 
@@ -6070,6 +6080,7 @@ struct DisplayObject
 {
     uint8_t pad0[0x20];
     ASMovieRootBase* m20; // +0x20
+    bool IsAVM1();
 };
 
 struct ASMovieRootBase
@@ -6079,9 +6090,9 @@ struct ASMovieRootBase
 };
 
 
-bool Scaleform_GFx_DisplayObject_IsAVM1(DisplayObject* apArg1)
+bool DisplayObject::IsAVM1()
 {
-    return (apArg1->m20->m20 == 1);
+    return (m20->m20 == 1);
 }
 }   // namespace ns_Scaleform_GFx_DisplayObject_IsAVM1
 
@@ -6720,25 +6731,26 @@ struct CharacterHandle
     void* unk08;
     ASStringNode* first;
     ASStringNode* second;
+    void ResetName(ASStringManager* source);
 };
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 
-void Scaleform_GFx_CharacterHandle_ResetName(CharacterHandle* self, ASStringManager* source)
+void CharacterHandle::ResetName(ASStringManager* source)
 {
     ASStringNode* object = &source->EmptyStringNode;
     object->refCount += 2;
-    ASStringNode* oldFirst = self->first;
+    ASStringNode* oldFirst = first;
     if (--oldFirst->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefCounted*)oldFirst);
-    self->first = object;
+    first = object;
     if (--object->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefCounted*)object);
-    object = self->first;
+    object = first;
     ++object->refCount;
-    ASStringNode* oldSecond = self->second;
+    ASStringNode* oldSecond = second;
     if (--oldSecond->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefCounted*)oldSecond);
-    self->second = object;
+    second = object;
 }
 }   // namespace ns_Scaleform_GFx_CharacterHandle_ResetName
 
@@ -8081,27 +8093,28 @@ struct DisplayObject
     void*   unk78_field;
     uint8_t unk80_pad[0x8];
     uint16_t flags;
+    void SetMaskOwner(void* value);
 };
 
 void Scaleform_GFx_DisplayObject_SetMask(DisplayObject* self, int arg);
 
-void Scaleform_GFx_DisplayObject_SetMaskOwner(DisplayObject* self, void* value)
+void DisplayObject::SetMaskOwner(void* value)
 {
-    if (self->unk78_field != 0)
+    if (unk78_field != 0)
     {
-        if (!self->unk270())
+        if (!unk270())
         {
-            if (self->unk78_field != 0)
-                Scaleform_GFx_DisplayObject_SetMask(self, 0);
+            if (unk78_field != 0)
+                Scaleform_GFx_DisplayObject_SetMask(this, 0);
         }
     }
 
-    self->unk78_field = value;
+    unk78_field = value;
 
     if (value != 0)
-        self->flags |= 4;
+        flags |= 4;
     else
-        self->flags &= 0xFFFB;
+        flags &= 0xFFFB;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObject_SetMaskOwner
 

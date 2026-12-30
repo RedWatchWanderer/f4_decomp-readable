@@ -2591,9 +2591,10 @@ namespace ns_BSXAudio2Graph_QChannelMask {
 struct BSXAudio2Graph {
     char m_pad[0x128];
     int uiMasterChannelMask;
+    int QChannelMask();
 };
 
-int BSXAudio2Graph_QChannelMask(BSXAudio2Graph* self) { return self->uiMasterChannelMask; }
+int BSXAudio2Graph::QChannelMask() { return uiMasterChannelMask; }
 }   // namespace ns_BSXAudio2Graph_QChannelMask
 
 // @f4 0x141af4200
@@ -2601,10 +2602,11 @@ namespace ns_BSAudioMonitor_Request_QID {
 struct Request {
     uint32_t fSendLevel;
     uint16_t usMonitorID;
+    unsigned int QID();
 };
 
-unsigned int BSAudioMonitor_Request_QID(Request* self) {
-    return self->usMonitorID;
+unsigned int Request::QID() {
+    return usMonitorID;
 }
 }   // namespace ns_BSAudioMonitor_Request_QID
 
@@ -2614,10 +2616,11 @@ struct BSXAudio2Graph {
     uint64_t unk00;
     uint64_t pXAudio2;
     void* pMasteringVoice;
+    void* QMasteringVoice();
 };
 
-void* BSXAudio2Graph_QMasteringVoice(BSXAudio2Graph* self) {
-    return self->pMasteringVoice;
+void* BSXAudio2Graph::QMasteringVoice() {
+    return pMasteringVoice;
 }
 }   // namespace ns_BSXAudio2Graph_QMasteringVoice
 
@@ -2680,9 +2683,10 @@ namespace ns_BSXAudio2Graph_QOutputChannels {
 struct BSXAudio2Graph {
     char m_pad[0x12c];
     int uiOutputChannels;
+    int QOutputChannels();
 };
 
-int BSXAudio2Graph_QOutputChannels(BSXAudio2Graph* self) { return self->uiOutputChannels; }
+int BSXAudio2Graph::QOutputChannels() { return uiOutputChannels; }
 }   // namespace ns_BSXAudio2Graph_QOutputChannels
 
 // @f4 0x141af42a0
@@ -2707,10 +2711,11 @@ void* GetTypedTableEntry_141af42b0(void* base, uint8_t type)
 namespace ns_BSAudioMonitor_Request_QSendLevel {
 struct Request {
     float fSendLevel;
+    float QSendLevel();
 };
 
-float BSAudioMonitor_Request_QSendLevel(Request* self) {
-    return self->fSendLevel;
+float Request::QSendLevel() {
+    return fSendLevel;
 }
 }   // namespace ns_BSAudioMonitor_Request_QSendLevel
 
@@ -2741,10 +2746,11 @@ namespace ns_BSXAudio2Graph_QXAudio2Instance {
 struct BSXAudio2Graph {
     uint64_t unk00;
     void* pXAudio2;
+    void* QXAudio2Instance();
 };
 
-void* BSXAudio2Graph_QXAudio2Instance(BSXAudio2Graph* self) {
-    return self->pXAudio2;
+void* BSXAudio2Graph::QXAudio2Instance() {
+    return pXAudio2;
 }
 }   // namespace ns_BSXAudio2Graph_QXAudio2Instance
 

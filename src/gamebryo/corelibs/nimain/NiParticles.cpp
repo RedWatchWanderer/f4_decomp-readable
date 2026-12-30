@@ -985,9 +985,10 @@ namespace ns_NiAVObject_QFlags {
 struct NiAVObject {
     char m_pad_0x0[0x108];
     void* m_uFlags;
+    void* QFlags();
 };
 
-void* NiAVObject_QFlags(NiAVObject* self) { return self->m_uFlags; }
+void* NiAVObject::QFlags() { return m_uFlags; }
 }   // namespace ns_NiAVObject_QFlags
 
 // @f4 0x141bb73f0
@@ -1020,9 +1021,10 @@ namespace ns_NiAVObject_SetFlags {
 struct NiAVObject {
     char m_pad_0x0[0x108];
     void* m_uFlags;
+    void SetFlags(void* v);
 };
 
-void NiAVObject_SetFlags(NiAVObject* self, void* v) { self->m_uFlags = v; }
+void NiAVObject::SetFlags(void* v) { m_uFlags = v; }
 }   // namespace ns_NiAVObject_SetFlags
 
 // @f4 0x141bb7420

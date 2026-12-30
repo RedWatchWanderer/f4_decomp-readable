@@ -1259,12 +1259,13 @@ struct TESRegion
 {
     uint8_t unknown000[0x28];
     Node* pPointLists;
+    float GetRegionMaxX();
 };
 
-float TESRegion_GetRegionMaxX(TESRegion* object)
+float TESRegion::GetRegionMaxX()
 {
     float best = real_ff7fffff;
-    for (Node* node = object->pPointLists; node; node = node->unknown008) {
+    for (Node* node = pPointLists; node; node = node->unknown008) {
         void* entry = node->unknown000;
         if (!entry)
             break;
@@ -1848,13 +1849,14 @@ struct TESRegionDataWeather
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void GetRandomWeather();
 };
 
 void TESWeatherList_GetRandomWeather(void*);
 
-void TESRegionDataWeather_GetRandomWeather(TESRegionDataWeather* apArg1)
+void TESRegionDataWeather::GetRandomWeather()
 {
-    TESWeatherList_GetRandomWeather(&apArg1->m10);
+    TESWeatherList_GetRandomWeather(&m10);
 }
 }   // namespace ns_TESRegionDataWeather_GetRandomWeather
 
@@ -1866,10 +1868,11 @@ struct TESRegion {
     uint64_t unk10;
     uint64_t unk18;
     void* pDataList;
+    void* GetRegionDataList();
 };
 
-void* TESRegion_GetRegionDataList(TESRegion* self) {
-    return self->pDataList;
+void* TESRegion::GetRegionDataList() {
+    return pDataList;
 }
 }   // namespace ns_TESRegion_GetRegionDataList
 
@@ -1890,10 +1893,11 @@ struct TESRegion {
     uint64_t unk18;
     uint64_t pDataList;
     void* pPointLists;
+    void* GetRegionPointLists();
 };
 
-void* TESRegion_GetRegionPointLists(TESRegion* self) {
-    return self->pPointLists;
+void* TESRegion::GetRegionPointLists() {
+    return pPointLists;
 }
 }   // namespace ns_TESRegion_GetRegionPointLists
 
@@ -1905,13 +1909,14 @@ struct TESRegionDataWeather
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void GetWeatherOfType();
 };
 
 void TESWeatherList_GetWeatherOfType(void*);
 
-void TESRegionDataWeather_GetWeatherOfType(TESRegionDataWeather* apArg1)
+void TESRegionDataWeather::GetWeatherOfType()
 {
-    TESWeatherList_GetWeatherOfType(&apArg1->m10);
+    TESWeatherList_GetWeatherOfType(&m10);
 }
 }   // namespace ns_TESRegionDataWeather_GetWeatherOfType
 
@@ -1925,10 +1930,11 @@ struct TESRegion {
     uint64_t pDataList;
     uint64_t pPointLists;
     void* pWorldSpace;
+    void* GetWorldSpace();
 };
 
-void* TESRegion_GetWorldSpace(TESRegion* self) {
-    return self->pWorldSpace;
+void* TESRegion::GetWorldSpace() {
+    return pWorldSpace;
 }
 }   // namespace ns_TESRegion_GetWorldSpace
 

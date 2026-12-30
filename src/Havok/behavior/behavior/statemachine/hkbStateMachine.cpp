@@ -1236,15 +1236,16 @@ struct TransitionInfoArray
     uint64_t unk08;
     TransitionInfo* items;
     int32_t count;
+    bool hasEventlessTransitions();
 };
 
-bool hkbStateMachine_TransitionInfoArray_hasEventlessTransitions(TransitionInfoArray* owner)
+bool TransitionInfoArray::hasEventlessTransitions()
 {
     bool result = false;
-    int32_t count = owner->count;
+    int32_t count = this->count;
     for (int32_t i = 0; i < count; ++i)
     {
-        result |= (owner->items[i].flag == -1);
+        result |= (items[i].flag == -1);
     }
     return result;
 }
@@ -1328,6 +1329,7 @@ struct StateInfo
 {
     uint8_t pad0[0x58];
     void* m58; // +0x58
+    void setGenerator(void* apArg2);
 };
 
 struct HkReferencedObject
@@ -1373,17 +1375,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbStateMachine_StateInfo_setGenerator(StateInfo* apArg1, void* apArg2)
+void StateInfo::setGenerator(void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->m58 != 0)
+    if (m58 != 0)
     {
-        HkRemoveReference(apArg1->m58);
+        HkRemoveReference(m58);
     }
-    apArg1->m58 = apArg2;
+    m58 = apArg2;
 }
 }   // namespace ns_hkbStateMachine_StateInfo_setGenerator
 
@@ -1435,12 +1437,13 @@ struct StateInfo {
     uint64_t unk28;
     hkbStateListener** listeners;
     int32_t listenerCount;
+    void onUpdate(void* context, float value, void* sm);
 };
 
-void hkbStateMachine_StateInfo_onUpdate(StateInfo* container, void* context, float value, void* sm)
+void StateInfo::onUpdate(void* context, float value, void* sm)
 {
-    for (int32_t i = 0; i < container->listenerCount; ++i) {
-        hkbStateListener* listener = container->listeners[i];
+    for (int32_t i = 0; i < listenerCount; ++i) {
+        hkbStateListener* listener = listeners[i];
         listener->unk28(context, value, sm);
     }
 }
@@ -3369,22 +3372,23 @@ struct hkbStateMachine {
     char runtimeState[0x5c];
     unsigned short m_sCurrentStateIndexAndEntered;
 
+    void beginGlobalTransition(const hkbContext& context, ProspectiveTransitionInfo& transition);
 };
-void hkbStateMachine_beginGlobalTransition(hkbStateMachine* machine, const hkbContext& context, ProspectiveTransitionInfo& transition) {
+void hkbStateMachine::beginGlobalTransition(const hkbContext& context, ProspectiveTransitionInfo& transition) {
     Array<TransitionInfoReference> state;
-    hkbStateMachine_findBestTransitions(machine, 0, machine->m_sCurrentStateIndexAndEntered >> 1, -1, transition.destination, true, false, false, context, state);
+    hkbStateMachine_findBestTransitions(this, 0, m_sCurrentStateIndexAndEntered >> 1, -1, transition.destination, true, false, false, context, state);
     Array<TransitionInfoReference> global;
-    hkbStateMachine_findBestTransitions(machine, 0, -1, -1, transition.destination, true, false, true, context, global);
+    hkbStateMachine_findBestTransitions(this, 0, -1, -1, transition.destination, true, false, true, context, global);
     Graph* root = context.root ? context.root : context.character->behavior;
     Info* localInfo;
     if (!state.size) localInfo = 0;
     else {
         const TransitionInfoReference& candidate = state.data[0];
         if (candidate.state == -1) {
-            hkbStateMachine* owner = candidate.machine == -1 ? machine : hkMapBase_getWithDefault_uint64(root->data->nodeMap, (unsigned short)candidate.machine, 0);
+            hkbStateMachine* owner = candidate.machine == -1 ? this : hkMapBase_getWithDefault_uint64(root->data->nodeMap, (unsigned short)candidate.machine, 0);
             localInfo = &owner->m_wildcardTransitions->entries[candidate.index];
         } else {
-            localInfo = &machine->m_states_m_data[candidate.state]->transitions->entries[candidate.index];
+            localInfo = &m_states_m_data[candidate.state]->transitions->entries[candidate.index];
         }
     }
     Info* globalInfo;
@@ -3392,20 +3396,20 @@ void hkbStateMachine_beginGlobalTransition(hkbStateMachine* machine, const hkbCo
     else {
         const TransitionInfoReference& candidate = global.data[0];
         if (candidate.state == -1) {
-            hkbStateMachine* owner = candidate.machine == -1 ? machine : hkMapBase_getWithDefault_uint64(root->data->nodeMap, (unsigned short)candidate.machine, 0);
+            hkbStateMachine* owner = candidate.machine == -1 ? this : hkMapBase_getWithDefault_uint64(root->data->nodeMap, (unsigned short)candidate.machine, 0);
             globalInfo = &owner->m_wildcardTransitions->entries[candidate.index];
         } else {
-            globalInfo = &machine->m_states_m_data[candidate.state]->transitions->entries[candidate.index];
+            globalInfo = &m_states_m_data[candidate.state]->transitions->entries[candidate.index];
         }
     }
     Info* active;
     {
         const TransitionInfoReference& candidate = transition.transition;
         if (candidate.state == -1) {
-            hkbStateMachine* owner = candidate.machine == -1 ? machine : hkMapBase_getWithDefault_uint64(root->data->nodeMap, (unsigned short)candidate.machine, 0);
+            hkbStateMachine* owner = candidate.machine == -1 ? this : hkMapBase_getWithDefault_uint64(root->data->nodeMap, (unsigned short)candidate.machine, 0);
             active = &owner->m_wildcardTransitions->entries[candidate.index];
         } else {
-            active = &machine->m_states_m_data[candidate.state]->transitions->entries[candidate.index];
+            active = &m_states_m_data[candidate.state]->transitions->entries[candidate.index];
         }
     }
     if (globalInfo && (!localInfo || globalInfo->priority > localInfo->priority)) {
@@ -3426,7 +3430,7 @@ void hkbStateMachine_beginGlobalTransition(hkbStateMachine* machine, const hkbCo
     ProspectiveTransitionInfo* slot = requests.data + requests.size;
     if (slot) *slot = transition;
     ++requests.size;
-    hkbStateMachine_requestTransitions(machine, context, requests, active->event, false, false, true);
+    hkbStateMachine_requestTransitions(this, context, requests, active->event, false, false, true);
 
     char* start = reinterpret_cast<char*>(requests.local);
     if (start == reinterpret_cast<char*>(requests.data)) requests.size = 0;
@@ -4603,6 +4607,7 @@ struct hkbStateMachine
     int m_timeInState;
     uint8_t pad134[0x4];
     int m_previousStateId;
+    void setStateInternal(int apArg2, unsigned char apArg3, void* apArg4);
 };
 
 struct StateInfo
@@ -4617,29 +4622,29 @@ void hkbStateMachine_sendCurrentStateOnEnter(void*, void*);
 void hkbStateMachine_sendCurrentStateOnExit(void*, void*);
 void hkbStateMachine_setCurrentStateID(void*, int);
 
-void hkbStateMachine_setStateInternal(hkbStateMachine* apArg1, int apArg2, unsigned char apArg3, void* apArg4)
+void hkbStateMachine::setStateInternal(int apArg2, unsigned char apArg3, void* apArg4)
 {
-    int idx = hkbStateMachine_getStateIndex(apArg1, apArg2);
-    hkbStateMachine_initTransitionIntervals(apArg1, apArg1->m_states_m_data[idx]->m50, &apArg1->m100);
-    if (apArg1->m_wildcardTransitions != 0)
+    int idx = hkbStateMachine_getStateIndex(this, apArg2);
+    hkbStateMachine_initTransitionIntervals(this, m_states_m_data[idx]->m50, &m100);
+    if (m_wildcardTransitions != 0)
     {
-        hkbStateMachine_initTransitionIntervals(apArg1, apArg1->m_wildcardTransitions, &apArg1->m110);
+        hkbStateMachine_initTransitionIntervals(this, m_wildcardTransitions, &m110);
     }
-    if (apArg1->m_isActive != 0)
+    if (m_isActive != 0)
     {
-        hkbStateMachine_sendCurrentStateOnExit(apArg1, apArg4);
+        hkbStateMachine_sendCurrentStateOnExit(this, apArg4);
     }
     if (apArg3 != 0)
     {
-        apArg1->m_previousStateId = apArg2;
+        m_previousStateId = apArg2;
     }
     else
     {
-        apArg1->m_previousStateId = apArg1->m_currentStateId;
+        m_previousStateId = m_currentStateId;
     }
-    hkbStateMachine_setCurrentStateID(apArg1, apArg2);
-    apArg1->m_timeInState = 0;
-    hkbStateMachine_sendCurrentStateOnEnter(apArg1, apArg4);
+    hkbStateMachine_setCurrentStateID(this, apArg2);
+    m_timeInState = 0;
+    hkbStateMachine_sendCurrentStateOnEnter(this, apArg4);
 }
 }   // namespace ns_hkbStateMachine_setStateInternal
 

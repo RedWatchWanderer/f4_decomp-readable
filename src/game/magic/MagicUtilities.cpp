@@ -1605,14 +1605,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_CountActorValueEffects(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_CountActorValueEffects(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_CountActorValueEffects(node, arg);
         --node->busy;

@@ -410,19 +410,21 @@ class NiStream {
 public:
     NiBinaryStream* GetStream() const { return *(NiBinaryStream**)(this + 0x398); }
     BSFixedString* GetStrings() const { return *(BSFixedString**)(this + 0x380); }
+public:
+    void LoadFixedString(BSFixedString& out);
 };
 
-void NiStream_LoadFixedString(NiStream* self, BSFixedString& out)
+void NiStream::LoadFixedString(BSFixedString& out)
 {
     uint32_t index;
-    NiBinaryStream* stream = self->GetStream();
+    NiBinaryStream* stream = GetStream();
     size_t bytesRead = stream->Read(&index, 4);
     stream->position += bytesRead;
     if (index == (uint32_t)-1) {
         out = BSFixedString(nullptr);
         return;
     }
-    out = self->GetStrings()[index];
+    out = GetStrings()[index];
 }
 }   // namespace ns_NiStream_LoadFixedString
 

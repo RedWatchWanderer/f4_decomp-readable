@@ -12166,13 +12166,14 @@ struct PerspectiveProjection
 {
     char pad000[0x48];
     double m_d48;  // 0x48
+    double CalculateFOV(float stageWidth);
 };
 
 // Reports the angle in degrees from the ratio.
 // src: reasoned name
-double Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_CalculateFOV(PerspectiveProjection* self, float stageWidth)
+double PerspectiveProjection::CalculateFOV(float stageWidth)
 {
-    return atan((double)stageWidth / (self->m_d48 * 2.0)) * 114.59155902616465;
+    return atan((double)stageWidth / (m_d48 * 2.0)) * 114.59155902616465;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_CalculateFOV
 
@@ -14333,11 +14334,13 @@ void Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_angleBetween(void* unused, doubl
 
 // @f4 0x1423cd3c0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomGet {
-struct Rectangle { unsigned char unknown[0x40]; double origin; double unknown2[2]; double extent; };
+    struct Rectangle { unsigned char unknown[0x40]; double origin; double unknown2[2]; double extent;
+    void bottomGet(double* result) const;
+};
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomGet(const Rectangle* self, double* result)
+void Rectangle::bottomGet(double* result) const
 {
-    *result = self->origin + self->extent;
+    *result = origin + extent;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomGet
 
@@ -14490,24 +14493,25 @@ struct Point {
     uint64_t unk38;
     double x;
     double y;
+    void clone(void* arg);
 };
 
 extern "C" char str_flash_geom_Point;
 
 void Scaleform_GFx_AS3_VM_constructBuiltinObject(void* obj, void* output, void* arg, const char* className, uint32_t count, Value* values);
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Point_clone(Point* holder, void* arg)
+void Point::clone(void* arg)
 {
     Value values[2];
     values[0].type = 4;
     values[0].data = 0;
-    values[0].number = holder->x;
+    values[0].number = x;
     values[1].type = 4;
     values[1].data = 0;
-    values[1].number = holder->y;
+    values[1].number = y;
 
     void* result;
-    Scaleform_GFx_AS3_VM_constructBuiltinObject(holder->inner->target, &result, arg, &str_flash_geom_Point, 2, values);
+    Scaleform_GFx_AS3_VM_constructBuiltinObject(inner->target, &result, arg, &str_flash_geom_Point, 2, values);
 
     Value* p = values + 2;
     for (int i = 1; i >= 0; --i) {
@@ -14694,6 +14698,7 @@ struct Rectangle
     double m48; // +0x48
     double m50; // +0x50
     double m58; // +0x58
+    void contains(Object2* apArg2, double apArg3, double apArg4);
 };
 
 struct Object2
@@ -14702,15 +14707,15 @@ struct Object2
 };
 
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_contains(Rectangle* apArg1, Object2* apArg2, double apArg3, double apArg4)
+void Rectangle::contains(Object2* apArg2, double apArg3, double apArg4)
 {
-    if ((apArg1->m50 + apArg1->m48) > apArg3)
+    if ((m50 + m48) > apArg3)
     {
-        if (apArg3 >= apArg1->m50)
+        if (apArg3 >= m50)
         {
-            if ((apArg1->m58 + apArg1->m40) > apArg4)
+            if ((m58 + m40) > apArg4)
             {
-                if (apArg4 >= apArg1->m58)
+                if (apArg4 >= m58)
                 {
                     apArg2->m0 = 1;
                     return;
@@ -15185,6 +15190,7 @@ struct Status {
 struct Matrix3D {
     char pad[0x28];
     void* ptr;
+    void decompose();
 };
 
 struct Holder {
@@ -15196,9 +15202,9 @@ Status* Scaleform_GFx_AS3_VM_Error_ctor(Status* out, int code, void* obj);
 void Scaleform_GFx_AS3_VM_ThrowError(void* a, Status* b);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefObj* obj);
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_SPtr(Matrix3D* src) {
+void Matrix3D::decompose() {
     Status st;
-    void* o = ((Holder*)src->ptr)->obj;
+    void* o = ((Holder*)ptr)->obj;
     Scaleform_GFx_AS3_VM_ThrowError(o, Scaleform_GFx_AS3_VM_Error_ctor(&st, 1001, o));
     RefObj* obj = st.obj;
     if (--obj->refCount == 0)
@@ -15219,6 +15225,7 @@ struct Vector3D {
     void* unk28;
     uint8_t unk30[0x10];
     Vec3 position;
+    void decrementBy(void* unused, Vector3D* other);
 };
 
 struct Ref {
@@ -15235,11 +15242,11 @@ void* Scaleform_GFx_AS3_VM_Error_ctor(void* out, int type, void* arg);
 void Scaleform_GFx_AS3_VM_ThrowTypeError(void* arg, void* result);
 void Scaleform_GFx_ASStringNode_ReleaseNode(Ref* ref);
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_decrementBy(Vector3D* obj, void* unused, Vector3D* other)
+void Vector3D::decrementBy(void* unused, Vector3D* other)
 {
     if (other == 0)
     {
-        void* inner = *(void**)((uint8_t*)obj->unk28 + 0x80);
+        void* inner = *(void**)((uint8_t*)unk28 + 0x80);
         Holder holder;
         void* result = Scaleform_GFx_AS3_VM_Error_ctor(&holder, 0x3f1, inner);
         Scaleform_GFx_AS3_VM_ThrowTypeError(inner, result);
@@ -15249,9 +15256,9 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_decrementBy(Vector3D* obj, voi
     }
     else
     {
-        obj->position.x -= other->position.x;
-        obj->position.y -= other->position.y;
-        obj->position.z -= other->position.z;
+        position.x -= other->position.x;
+        position.y -= other->position.y;
+        position.z -= other->position.z;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_decrementBy
@@ -15823,11 +15830,12 @@ struct PerspectiveProjection
 {
     unsigned char unknown[0x50];
     unsigned __int64 focalLength;
+    void fieldOfViewGet(unsigned __int64* result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_fieldOfViewGet(const PerspectiveProjection* self, unsigned __int64* result)
+void PerspectiveProjection::fieldOfViewGet(unsigned __int64* result) const
 {
-    *result = self->focalLength;
+    *result = focalLength;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_fieldOfViewGet
 
@@ -15837,11 +15845,12 @@ struct PerspectiveProjection
 {
     unsigned char unknown[0x48];
     unsigned __int64 value;
+    void focalLengthGet(unsigned __int64* result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_focalLengthGet(const PerspectiveProjection* self, unsigned __int64* result)
+void PerspectiveProjection::focalLengthGet(unsigned __int64* result) const
 {
-    *result = self->value;
+    *result = value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_focalLengthGet
 
@@ -16064,6 +16073,7 @@ struct Traits {
 struct Matrix3D {
     char pad00[0x28];
     Traits* pTraits;  // +0x28
+    void interpolate();
 };
 
 extern "C" LookupEntry* Scaleform_GFx_AS3_VM_Error_ctor(LookupEntry* entry, uint32_t id, void* owner);
@@ -16072,9 +16082,9 @@ extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(RefObject* object);
 
 // Resolves the table's entry 1001, stores it and releases the temporary
 // reference.  src: reasoned name
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_interpolate(Matrix3D* self)
+void Matrix3D::interpolate()
 {
-    void* owner = self->pTraits->owner;
+    void* owner = pTraits->owner;
     LookupEntry entry;
     LookupEntry* resolved = Scaleform_GFx_AS3_VM_Error_ctor(&entry, 0x3e9, owner);
     Scaleform_GFx_AS3_VM_ThrowError(owner, resolved);
@@ -16109,15 +16119,16 @@ struct Matrix3D
 {
     uint8_t actionFields[0x28];
     Traits* pTraits;
+    void interpolateTo();
 };
 
 MovieValue* Scaleform_GFx_AS3_VM_Error_ctor(MovieValue*, uint32_t, Movie*);
 void Scaleform_GFx_AS3_VM_ThrowError(Movie*, MovieValue*);
 void Scaleform_GFx_ASStringNode_ReleaseNode(ValueStorage*);
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_interpolateTo(Matrix3D* action)
+void Matrix3D::interpolateTo()
 {
-    Movie* movie = action->pTraits->movie;
+    Movie* movie = pTraits->movie;
     MovieValue value;
     Scaleform_GFx_AS3_VM_ThrowError(movie, Scaleform_GFx_AS3_VM_Error_ctor(&value, 1001, movie));
     ValueStorage* storage = value.storage;
@@ -16191,11 +16202,13 @@ void Matrix::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_invert()
 
 // @f4 0x1423d07e0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_isEmpty {
-struct Rectangle { unsigned char unknown[0x40]; double width, height; };
+    struct Rectangle { unsigned char unknown[0x40]; double width, height;
+    void isEmpty(bool* result) const;
+};
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_isEmpty(const Rectangle* self, bool* result)
+void Rectangle::isEmpty(bool* result) const
 {
-    *result = self->height <= 0.0 || self->width <= 0.0;
+    *result = height <= 0.0 || width <= 0.0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_isEmpty
 
@@ -16205,11 +16218,12 @@ struct Rectangle
 {
     unsigned char unknown[0x50];
     unsigned __int64 value;
+    void leftGet(unsigned __int64* result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_leftGet(const Rectangle* self, unsigned __int64* result)
+void Rectangle::leftGet(unsigned __int64* result) const
 {
-    *result = self->value;
+    *result = value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_leftGet
 
@@ -16236,13 +16250,14 @@ struct Point
     char pad000[0x40];
     double m_d40;  // 0x40
     double m_d48;  // 0x48
+    void lengthGet(double* out);
 };
 
 // Reports the length of the two components.
 // src: reasoned name
-void Scaleform_GFx_AS3_Instances_fl_geom_Point_lengthGet(Point* self, double* out)
+void Point::lengthGet(double* out)
 {
-    *out = sqrt(self->m_d40 * self->m_d40 + self->m_d48 * self->m_d48);
+    *out = sqrt(m_d40 * m_d40 + m_d48 * m_d48);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_lengthGet
 
@@ -16279,6 +16294,7 @@ struct Vector3D
     double m40; // +0x40
     double m48; // +0x48
     double m50; // +0x50
+    double lengthSquaredGet(Object2* apArg2);
 };
 
 struct Object2
@@ -16287,10 +16303,10 @@ struct Object2
 };
 
 
-double Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_lengthSquaredGet(Vector3D* apArg1, Object2* apArg2)
+double Vector3D::lengthSquaredGet(Object2* apArg2)
 {
-    double value = apArg1->m48 * apArg1->m48;
-    apArg2->m0 = ((apArg1->m40 * apArg1->m40) + (apArg1->m48 * apArg1->m48)) + (apArg1->m50 * apArg1->m50);
+    double value = m48 * m48;
+    apArg2->m0 = ((m40 * m40) + (m48 * m48)) + (m50 * m50);
     return value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_lengthSquaredGet
@@ -16456,24 +16472,25 @@ struct Point {
     uint64_t unk38;
     double x;
     double y;
+    void normalize(double reservedA, double scale);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Point_normalize(Point* state, double reservedA, double scale)
+void Point::normalize(double reservedA, double scale)
 {
-    double vx = state->x;
-    if (vx == 0.0 && state->y == 0.0)
+    double vx = x;
+    if (vx == 0.0 && y == 0.0)
     {
-        state->x = 0.0;
-        state->y = 0.0;
+        x = 0.0;
+        y = 0.0;
         return;
     }
 
-    double vy = state->y;
+    double vy = y;
     double length = sqrt(vx * vx + vy * vy);
     double numerators[2] = { vx * scale, vy * scale };
     double results[2] = { numerators[0] / length, numerators[1] / length };
-    state->y = results[1];
-    state->x = results[0];
+    y = results[1];
+    x = results[0];
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_normalize
 
@@ -16500,12 +16517,14 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_normalize(uint64_t self, uint6
 
 // @f4 0x1423d1690
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_offset {
-struct Point { unsigned char unknown[0x40]; double x, y; };
+    struct Point { unsigned char unknown[0x40]; double x, y;
+    void offset(void*, double dx, double dy);
+};
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Point_offset(Point* self, void*, double dx, double dy)
+void Point::offset(void*, double dx, double dy)
 {
-    self->x += dx;
-    self->y += dy;
+    x += dx;
+    y += dy;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_offset
 
@@ -16679,11 +16698,12 @@ struct Point
 {
     char pad0[0x28];
     Traits* movie;    // 0x28
+    void polar(void* out, double scale, double angle);
 };
 
 void Scaleform_GFx_AS3_VM_constructBuiltinObject(void* holder, Dummy* result, void* out, const char* name, uint32_t count, Value* args) throw();
 
-void Scaleform_GFx_AS3_Classes_fl_geom_Point_polar(Point* self, void* out, double scale, double angle)
+void Point::polar(void* out, double scale, double angle)
 {
     Value args[2];
     args[0].Init();
@@ -16692,7 +16712,7 @@ void Scaleform_GFx_AS3_Classes_fl_geom_Point_polar(Point* self, void* out, doubl
     args[1].Init();
     args[1].number = sin(angle) * scale;
     Dummy result;
-    Scaleform_GFx_AS3_VM_constructBuiltinObject(self->movie->holder, &result, out, "flash.geom.Point", 2, args);
+    Scaleform_GFx_AS3_VM_constructBuiltinObject(movie->holder, &result, out, "flash.geom.Point", 2, args);
     Value* p = args + 2;
     for (int i = 1; i >= 0; --i)
     {
@@ -16728,17 +16748,18 @@ struct Vector3D
     double m48; // +0x48
     double m50; // +0x50
     double m58; // +0x58
+    double project();
 };
 
 
-double Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_project(Vector3D* apArg1)
+double Vector3D::project()
 {
-    double value = apArg1->m58;
-    double value2 = apArg1->m48 / apArg1->m58;
-    apArg1->m40 = apArg1->m40 / apArg1->m58;
-    double value3 = apArg1->m50;
-    apArg1->m48 = value2;
-    apArg1->m50 = value3 / value;
+    double value = m58;
+    double value2 = m48 / m58;
+    m40 = m40 / m58;
+    double value3 = m50;
+    m48 = value2;
+    m50 = value3 / value;
     return value3 / value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_project
@@ -16956,11 +16977,13 @@ void Matrix3D::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_recompose()
 
 // @f4 0x1423d3ab0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_rightGet {
-struct Rectangle { unsigned char unknown[0x48]; double origin; double extent; };
+    struct Rectangle { unsigned char unknown[0x48]; double origin; double extent;
+    void rightGet(double* result) const;
+};
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_rightGet(const Rectangle* self, double* result)
+void Rectangle::rightGet(double* result) const
 {
-    *result = self->origin + self->extent;
+    *result = origin + extent;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_rightGet
 
@@ -18077,11 +18100,12 @@ struct Rectangle
 {
     unsigned char unknown[0x58];
     unsigned __int64 y;
+    void topGet(unsigned __int64* result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topGet(const Rectangle* self, unsigned __int64* result)
+void Rectangle::topGet(unsigned __int64* result) const
 {
-    *result = self->y;
+    *result = y;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topGet
 
@@ -18114,6 +18138,7 @@ struct Rectangle
     double width;
     double x;
     double y;
+    void topLeftSet(void* apArg2, Point* apArg3);
 };
 
 struct Traits
@@ -18145,12 +18170,12 @@ extern "C" void* Scaleform_GFx_AS3_VM_Error_ctor(void*, int, void*);
 extern "C" void Scaleform_GFx_AS3_VM_ThrowTypeError(void*, void*);
 void Scaleform_GFx_ASStringNode_ReleaseNode(Object3*);
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftSet(Rectangle* apArg1, void* apArg2, Point* apArg3)
+void Rectangle::topLeftSet(void* apArg2, Point* apArg3)
 {
     StackObj20 tmp;
     if (apArg3 == nullptr)
     {
-        void* vm = apArg1->pTraits->pVM;
+        void* vm = pTraits->pVM;
         Scaleform_GFx_AS3_VM_ThrowTypeError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&tmp, 0x3f1, vm));
         Object3* node = tmp.m8;
         if (--node->m18 == 0)
@@ -18159,10 +18184,10 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftSet(Rectangle* apArg1,
         }
         return;
     }
-    apArg1->width = apArg1->x - apArg3->x + apArg1->width;
-    apArg1->height = apArg1->y - apArg3->y + apArg1->height;
-    apArg1->x = apArg3->x;
-    apArg1->y = apArg3->y;
+    width = x - apArg3->x + width;
+    height = y - apArg3->y + height;
+    x = apArg3->x;
+    y = apArg3->y;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftSet
 
@@ -18731,11 +18756,12 @@ struct Vector3D
 {
     unsigned char unknown[0x58];
     unsigned __int64 w;
+    void wGet(unsigned __int64* result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_wGet(const Vector3D* self, unsigned __int64* result)
+void Vector3D::wGet(unsigned __int64* result) const
 {
-    *result = self->w;
+    *result = w;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_wGet
 
@@ -18759,11 +18785,12 @@ struct Vector3D
 {
     unsigned char unknown[0x40];
     unsigned __int64 x;
+    void xGet(unsigned __int64* result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_xGet(const Vector3D* self, unsigned __int64* result)
+void Vector3D::xGet(unsigned __int64* result) const
 {
-    *result = self->x;
+    *result = x;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_xGet
 
@@ -18787,11 +18814,12 @@ struct Vector3D
 {
     unsigned char unknown[0x48];
     unsigned __int64 y;
+    void yGet(unsigned __int64* result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_yGet(const Vector3D* self, unsigned __int64* result)
+void Vector3D::yGet(unsigned __int64* result) const
 {
-    *result = self->y;
+    *result = y;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_yGet
 
@@ -18815,11 +18843,12 @@ struct Vector3D
 {
     unsigned char unknown[0x50];
     unsigned __int64 z;
+    void zGet(unsigned __int64* result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_zGet(const Vector3D* self, unsigned __int64* result)
+void Vector3D::zGet(unsigned __int64* result) const
 {
-    *result = self->z;
+    *result = z;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_zGet
 

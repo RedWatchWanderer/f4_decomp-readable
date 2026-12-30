@@ -196,12 +196,13 @@ struct hkDisplaySemiCircle
 {
     uint8_t pad0[0xa0];
     float m_thetaMin; // +0xa0
+    float getThetaMin();
 };
 
 
-float hkDisplaySemiCircle_getThetaMin(hkDisplaySemiCircle* apArg1)
+float hkDisplaySemiCircle::getThetaMin()
 {
-    return apArg1->m_thetaMin;
+    return m_thetaMin;
 }
 }   // namespace ns_hkDisplaySemiCircle_getThetaMin
 
@@ -213,12 +214,13 @@ struct hkDisplaySemiCircle
 {
     uint8_t pad0[0xa4];
     float m_thetaMax; // +0xa4
+    float getThetaMax();
 };
 
 
-float hkDisplaySemiCircle_getThetaMax(hkDisplaySemiCircle* apArg1)
+float hkDisplaySemiCircle::getThetaMax()
 {
-    return apArg1->m_thetaMax;
+    return m_thetaMax;
 }
 }   // namespace ns_hkDisplaySemiCircle_getThetaMax
 
@@ -230,12 +232,13 @@ struct hkDisplaySemiCircle
 {
     uint8_t pad0[0xa8];
     float m_radius; // +0xa8
+    float getRadius();
 };
 
 
-float hkDisplaySemiCircle_getRadius(hkDisplaySemiCircle* apArg1)
+float hkDisplaySemiCircle::getRadius()
 {
-    return apArg1->m_radius;
+    return m_radius;
 }
 }   // namespace ns_hkDisplaySemiCircle_getRadius
 

@@ -177,14 +177,15 @@ struct hkcdStaticAabbTree
 {
     uint8_t pad0[0x18];
     void* m_treePtr; // +0x18
+    void queryAabb(void* apArg2, void* apArg3);
 };
 
 void hkcdAabbTree_queryAabbHits_hkcdStaticTree_DefaultTreeStorage6(void*, void*, void*, void*);
 
-void hkcdStaticAabbTree_queryAabb(hkcdStaticAabbTree* apArg1, void* apArg2, void* apArg3)
+void hkcdStaticAabbTree::queryAabb(void* apArg2, void* apArg3)
 {
     __int64 tmp;
-    hkcdAabbTree_queryAabbHits_hkcdStaticTree_DefaultTreeStorage6(&tmp, apArg1->m_treePtr, apArg2, apArg3);
+    hkcdAabbTree_queryAabbHits_hkcdStaticTree_DefaultTreeStorage6(&tmp, m_treePtr, apArg2, apArg3);
 }
 }   // namespace ns_hkcdStaticAabbTree_queryAabb
 

@@ -734,16 +734,17 @@ namespace ns_Scaleform_String_StripProtocol {
 struct String
 {
     uintptr_t unk00;
+    String* StripProtocol();
 };
 
 char* Scaleform_ScanPathProtocol(uintptr_t key);
 void Scaleform_String_AssignString(String* self, const char* text, size_t length);
 
-String* Scaleform_String_StripProtocol(String* self)
+String* String::StripProtocol()
 {
-    char* text = Scaleform_ScanPathProtocol((self->unk00 & ~3ull) + 0xc);
+    char* text = Scaleform_ScanPathProtocol((unk00 & ~3ull) + 0xc);
     if (text != 0)
-        Scaleform_String_AssignString(self, text, strlen(text));
-    return self;
+        Scaleform_String_AssignString(this, text, strlen(text));
+    return this;
 }
 }   // namespace ns_Scaleform_String_StripProtocol

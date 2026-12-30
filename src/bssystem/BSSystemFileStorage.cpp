@@ -110,12 +110,13 @@ struct BSSystemFileStorage {
     unsigned int TheFile_uiFlags;  // 20
     char unk24[0xe];
     bool FileIsGood;         // 32
+    bool IsGood() const;
 };
 
 // src: reasoned; true when active and the 30-bit count is zero. Name unknown.
-bool BSSystemFileStorage_IsGood(const BSSystemFileStorage* object)
+bool BSSystemFileStorage::IsGood() const
 {
-    return object->FileIsGood && (object->TheFile_uiFlags & 0x3fffffff) == 0;
+    return FileIsGood && (TheFile_uiFlags & 0x3fffffff) == 0;
 }
 }   // namespace ns_BSSystemFileStorage_IsGood
 

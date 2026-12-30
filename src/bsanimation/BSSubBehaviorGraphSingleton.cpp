@@ -1310,13 +1310,15 @@ class QueuedHandles {
 public:
     uint8_t m_unknown0[0x88];
     SmallArray<QueuedHandle, 2> m_handles;   // 0x88: flags, storage at 0x90, size at 0xc0
+public:
+    int ForEachLoadedHandle(void* functor);
 };
 
-int BShkbHkxDB_QueuedHandles_ForEachLoadedHandle_LoadAppropriateDataFunctor(QueuedHandles* self, void* functor)
+int QueuedHandles::ForEachLoadedHandle(void* functor)
 {
     int result = 1;
-    for (uint32_t i = 0; i < self->m_handles.GetSize() && result == 1; ++i) {
-        result = LoadAppropriateDataFunctor_operator_call(functor, &self->m_handles[i].field_08, &self->m_handles[i].field_00);
+    for (uint32_t i = 0; i < m_handles.GetSize() && result == 1; ++i) {
+        result = LoadAppropriateDataFunctor_operator_call(functor, &m_handles[i].field_08, &m_handles[i].field_00);
     }
     return result;
 }

@@ -2630,16 +2630,17 @@ struct NiParticleSystem {
     Node* m_kModifierList_m_pkHead;
     Node* m_kModifierList_m_pkTail;
     uint32_t m_kModifierList_m_kAllocator;
+    void* GetModifierAt(uint32_t index);
 };
 
 // Returns the item at the given position in the owner's list, or null.
-void* NiParticleSystem_GetModifierAt(NiParticleSystem* owner, uint32_t index)
+void* NiParticleSystem::GetModifierAt(uint32_t index)
 {
-    if (index >= owner->m_kModifierList_m_kAllocator) {
+    if (index >= m_kModifierList_m_kAllocator) {
         return 0;
     }
     uint32_t i = 0;
-    for (Node* node = owner->m_kModifierList_m_pkHead; node;) {
+    for (Node* node = m_kModifierList_m_pkHead; node;) {
         void* const& item = (&node->item)[0];
         node = node->next;
         void* value = item;

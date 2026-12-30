@@ -71,6 +71,7 @@ struct hkbCharacter
     hkbWorld* source;
     uint8_t unka8[0x18];
     uint64_t handle;
+    void rebuildLuaScripts();
 };
 
 void hkbContext_ctor_hkbCharacter(hkbContext* context, hkbCharacter* task, uint64_t arg3, uint64_t arg4);
@@ -82,24 +83,24 @@ uint64_t hkbLuaBase_initLua();
 void hkbCharacter_initScriptFiles(hkbCharacter* task);
 bool hkbCharacter_connectLuaDebugger(Outer*);
 
-void hkbCharacter_rebuildLuaScripts(hkbCharacter* task)
+void hkbCharacter::rebuildLuaScripts()
 {
-    if (task->handle == 0)
+    if (handle == 0)
         return;
 
     hkbContext context;
 
     uint64_t arg3 = 0;
     uint64_t arg4 = 0;
-    hkbWorld* source = task->source;
+    hkbWorld* source = this->source;
     if (source != 0) {
         arg4 = source->m_attachmentManager;
         arg3 = source->m_physicsInterface;
     }
-    hkbContext_ctor_hkbCharacter(&context, task, arg3, arg4);
+    hkbContext_ctor_hkbCharacter(&context, this, arg3, arg4);
 
     bool flag;
-    hkbBehaviorGraph* listener = task->listener;
+    hkbBehaviorGraph* listener = this->listener;
     if (listener != 0 && listener->m_isActive != 0) {
         flag = true;
         listener->unk50(&context);
@@ -107,17 +108,17 @@ void hkbCharacter_rebuildLuaScripts(hkbCharacter* task)
         flag = false;
     }
 
-    bool changed = hkbCharacter_isLuaDebuggerConnected(reinterpret_cast<LocalObject*>(task));
-    hkbCharacter_disconnectLuaDebugger(reinterpret_cast<Object*>(task));
-    hkbCharacter_clearLuaState(task);
-    task->handle = hkbLuaBase_initLua();
-    hkbCharacter_initScriptFiles(task);
+    bool changed = hkbCharacter_isLuaDebuggerConnected(reinterpret_cast<LocalObject*>(this));
+    hkbCharacter_disconnectLuaDebugger(reinterpret_cast<Object*>(this));
+    hkbCharacter_clearLuaState(this);
+    handle = hkbLuaBase_initLua();
+    hkbCharacter_initScriptFiles(this);
 
     if (changed)
-        hkbCharacter_connectLuaDebugger(reinterpret_cast<Outer*>(task));
+        hkbCharacter_connectLuaDebugger(reinterpret_cast<Outer*>(this));
 
     if (flag)
-        task->listener->unk38(&context);
+        this->listener->unk38(&context);
 
     hkbContext_dtor(&context);
 }
@@ -221,6 +222,7 @@ namespace ns_hkbCharacter_getLineNumberFromFunction {
 struct hkbCharacter {
     uint8_t unk00[0xc0];
     void* container;
+    int getLineNumberFromFunction(uint64_t* keyPtr);
 };
 
 struct LookupResult {
@@ -232,16 +234,16 @@ void hkStringPtr_ctor(LookupResult* result);
 void hkStringPtr_dtor(LookupResult* result);
 int hkbLuaBase_getFileInfoFromFunction(void* container, uint64_t key, LookupResult* result);
 
-int hkbCharacter_getLineNumberFromFunction(hkbCharacter* context, uint64_t* keyPtr)
+int hkbCharacter::getLineNumberFromFunction(uint64_t* keyPtr)
 {
-    if (context->container == 0)
+    if (container == 0)
         return -1;
 
     LookupResult result;
     hkStringPtr_ctor(&result);
 
     uint64_t key = *keyPtr & 0xfffffffffffffffe;
-    if (hkbLuaBase_getFileInfoFromFunction(context->container, key, &result))
+    if (hkbLuaBase_getFileInfoFromFunction(container, key, &result))
     {
         uint32_t value = result.value08;
         hkStringPtr_dtor(&result);
@@ -265,6 +267,7 @@ struct hkbCharacter
     void* linkB;
     uint8_t unk90[0x30];
     uint64_t active;
+    void activateInternal(void* argument);
 };
 
 struct ChainA
@@ -314,25 +317,25 @@ uint64_t* hkbCharacter_getName(hkbCharacter* source, Scratch* scratch);
 void hkStringPtr_dtor(LookupResult*);
 void hkbLuaBase_callLua(EventData* data, uint32_t first, uint32_t second);
 
-void hkbCharacter_activateInternal(hkbCharacter* source, void* argument)
+void hkbCharacter::activateInternal(void* argument)
 {
-    hkbCharacter_initializeLua(source, argument);
-    if (source->active == 0)
+    hkbCharacter_initializeLua(this, argument);
+    if (active == 0)
         return;
 
     EventData data;
     hkbLuaBase_LuaOptions_ctor(&data, argument);
 
-    uint64_t first = ((ChainC*)((ChainB*)((ChainA*)source->linkA)->next)->next)->taggedValue;
+    uint64_t first = ((ChainC*)((ChainB*)((ChainA*)linkA)->next)->next)->taggedValue;
     data.first = first & ~1ULL;
 
-    ChainE* chain = (ChainE*)((ChainD*)source->linkB)->next;
+    ChainE* chain = (ChainE*)((ChainD*)linkB)->next;
     Scratch scratch;
     uint64_t second = chain->taggedValue;
     data.code = 0x7344ee80;
     data.second = second & ~1ULL;
 
-    uint64_t* result = hkbCharacter_getName(source, &scratch);
+    uint64_t* result = hkbCharacter_getName(this, &scratch);
     data.third = *result & ~1ULL;
 
     hkStringPtr_dtor((LookupResult*)&scratch);

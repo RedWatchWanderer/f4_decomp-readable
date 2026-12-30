@@ -44,13 +44,15 @@ public:
     virtual void Unk01();
     virtual void Notify();  // slot 2
     uint32_t eLanguage;  // 08
+public:
+    void Destroy();
 };
 
 // Sets the state to 20 and calls slot 2.
-void BSSysInfoSystemUtility_Destroy(BSSysInfoSystemUtility* object)
+void BSSysInfoSystemUtility::Destroy()
 {
-    object->eLanguage = 20;
-    object->Notify();
+    eLanguage = 20;
+    Notify();
 }
 }   // namespace ns_BSSysInfoSystemUtility_Destroy
 

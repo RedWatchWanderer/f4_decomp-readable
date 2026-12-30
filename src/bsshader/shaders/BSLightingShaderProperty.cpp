@@ -1960,10 +1960,11 @@ struct BSEffectShaderData {
     uint64_t unk68;
     uint32_t eSrcBlend;
     int eDestBlend;
+    int QAlphaDestBlend();
 };
 
-int BSEffectShaderData_QAlphaDestBlend(BSEffectShaderData* self) {
-    return self->eDestBlend;
+int BSEffectShaderData::QAlphaDestBlend() {
+    return eDestBlend;
 }
 }   // namespace ns_BSEffectShaderData_QAlphaDestBlend
 
@@ -1997,10 +1998,11 @@ struct BSEffectShaderData {
     uint64_t spBaseTexture;
     uint64_t spPaletteTexture;
     void* spBlockOutTexture;
+    void* QBlockOutTexture();
 };
 
-void* BSEffectShaderData_QBlockOutTexture(BSEffectShaderData* self) {
-    return self->spBlockOutTexture;
+void* BSEffectShaderData::QBlockOutTexture() {
+    return spBlockOutTexture;
 }
 }   // namespace ns_BSEffectShaderData_QBlockOutTexture
 
@@ -2021,9 +2023,10 @@ namespace ns_BSLightingShaderMaterialEnvmap_QEnvTexture {
 struct BSLightingShaderMaterialEnvmap {
     char m_pad_0x0[0xc0];
     void* spEnvTexture;
+    void* QEnvTexture();
 };
 
-void* BSLightingShaderMaterialEnvmap_QEnvTexture(BSLightingShaderMaterialEnvmap* self) { return self->spEnvTexture; }
+void* BSLightingShaderMaterialEnvmap::QEnvTexture() { return spEnvTexture; }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_QEnvTexture
 
 // @f4 0x1427d0230
@@ -2142,9 +2145,10 @@ namespace ns_BSShadowLight_QMapCount {
 struct BSShadowLight {
     char m_pad_0x0[0x190];
     int uiShadowMapCount;
+    int QMapCount();
 };
 
-int BSShadowLight_QMapCount(BSShadowLight* self) { return self->uiShadowMapCount; }
+int BSShadowLight::QMapCount() { return uiShadowMapCount; }
 }   // namespace ns_BSShadowLight_QMapCount
 
 // @f4 0x1427d0290
@@ -2187,11 +2191,13 @@ class BSShaderPropertyLightData
 public:
     int32_t uiLightListFence;
     int32_t uiShadowAccumFlags;
+public:
+    int32_t QShadowAccumFlags();
 };
 
-int32_t BSShaderPropertyLightData_QShadowAccumFlags(BSShaderPropertyLightData *self)
+int32_t BSShaderPropertyLightData::QShadowAccumFlags()
 {
-    return self->uiShadowAccumFlags;
+    return uiShadowAccumFlags;
 }
 }   // namespace ns_BSShaderPropertyLightData_QShadowAccumFlags
 
@@ -2205,12 +2211,13 @@ struct Inner {
 struct BSLightingShaderProperty {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
     Inner* pMaterial; // 0x58
+    float QSmoothness();
 };
 
 // src: reasoned - reads a float at +0x88 of the object held at +0x58.
-float BSLightingShaderProperty_QSmoothness(BSLightingShaderProperty* self)
+float BSLightingShaderProperty::QSmoothness()
 {
-    return self->pMaterial->value;
+    return pMaterial->value;
 }
 }   // namespace ns_BSLightingShaderProperty_QSmoothness
 
@@ -2230,6 +2237,7 @@ struct BSLightingShaderProperty
     int m30; // +0x30
     uint8_t pad34[0x84];
     void* pEmitColor; // +0xb8
+    void ReplaceEmitColor(void* apArg2);
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -2238,21 +2246,21 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void BSShaderProperty_SetFlag(BSLightingShaderProperty*, int, int);
 
-void BSLightingShaderProperty_ReplaceEmitColor(BSLightingShaderProperty* apArg1, void* apArg2)
+void BSLightingShaderProperty::ReplaceEmitColor(void* apArg2)
 {
-    if ((unsigned __int64)(apArg1->m30 & 0x400000) > 0)
+    if ((unsigned __int64)(m30 & 0x400000) > 0)
     {
-        void* value3 = apArg1->pEmitColor;
+        void* value3 = pEmitColor;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            void* value = apArg1->pEmitColor;
+            void* value = pEmitColor;
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             value3 = value;
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
     }
-    apArg1->pEmitColor = apArg2;
-    BSShaderProperty_SetFlag(apArg1, 0 + 0x16, 0);
+    pEmitColor = apArg2;
+    BSShaderProperty_SetFlag(this, 0 + 0x16, 0);
 }
 }   // namespace ns_BSLightingShaderProperty_ReplaceEmitColor
 

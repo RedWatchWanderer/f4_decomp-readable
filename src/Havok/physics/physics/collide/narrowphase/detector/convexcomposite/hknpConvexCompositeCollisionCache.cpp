@@ -170,14 +170,15 @@ struct hknpCompositeCollisionCache
     unsigned char m_nmpTimeToLive; // +0x14
     uint8_t pad15[0x1b];
     unsigned char m30; // +0x30
+    void resetNmpState();
 };
 
 void hknpQueryAabbNmpUtil_clearNmp(void*);
 
-void hknpCompositeCollisionCache_resetNmpState(hknpCompositeCollisionCache* apArg1)
+void hknpCompositeCollisionCache::resetNmpState()
 {
-    hknpQueryAabbNmpUtil_clearNmp(&apArg1->m30);
-    apArg1->m_nmpTimeToLive = 0;
-    apArg1->m_numHits = 0;
+    hknpQueryAabbNmpUtil_clearNmp(&m30);
+    m_nmpTimeToLive = 0;
+    m_numHits = 0;
 }
 }   // namespace ns_hknpCompositeCollisionCache_resetNmpState

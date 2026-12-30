@@ -215,11 +215,12 @@ struct hkbCharacterControllerDriver
 {
     uint8_t unknown000[0x10];
     hkbCharacterController* controller;
+    bool isIntegratedWithPhysics() const;
 };
 
-bool hkbCharacterControllerDriver_isIntegratedWithPhysics(const hkbCharacterControllerDriver* object)
+bool hkbCharacterControllerDriver::isIntegratedWithPhysics() const
 {
-    hkbCharacterController* controller = object->controller;
+    hkbCharacterController* controller = this->controller;
     if (controller != NULL && controller->isIntegratedWithPhysics())
         return true;
     return false;
@@ -238,14 +239,15 @@ struct hkbCharacterControllerDriver
     hkbCharacterController* m_controller_m_pntr;
     uint8_t unknown018[0x58];
     hkVector4f unknown070;
+    hkVector4f const& getLinearVelocity() const;
 };
 
 extern hkVector4f g_vectorfConstants_2_m128_f32_0;
 
-hkVector4f const& hkbCharacterControllerDriver_getLinearVelocity(hkbCharacterControllerDriver const* object)
+hkVector4f const& hkbCharacterControllerDriver::getLinearVelocity() const
 {
-    if (object->m_controller_m_pntr != nullptr)
-        return object->unknown070;
+    if (m_controller_m_pntr != nullptr)
+        return unknown070;
     return g_vectorfConstants_2_m128_f32_0;
 }
 }   // namespace ns_hkbCharacterControllerDriver_getLinearVelocity
@@ -258,12 +260,13 @@ struct hkbCharacterControllerDriver
 {
     uint8_t pad0[0x44];
     unsigned char m_isSupported; // +0x44
+    bool isSupported();
 };
 
 
-bool hkbCharacterControllerDriver_isSupported(hkbCharacterControllerDriver* apArg1)
+bool hkbCharacterControllerDriver::isSupported()
 {
-    return (apArg1->m_isSupported != 0);
+    return (m_isSupported != 0);
 }
 }   // namespace ns_hkbCharacterControllerDriver_isSupported
 

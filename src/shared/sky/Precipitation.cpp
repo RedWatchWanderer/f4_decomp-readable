@@ -335,6 +335,7 @@ struct Precipitation
     uint8_t pad0[0x70];
     void* WaterEnvMapName;
     unsigned char m78;
+    void SetWetnessEnvMap(BSFixedString* apArg2);
 };
 
 struct BSFixedString
@@ -369,12 +370,12 @@ void* BSFixedString_QString(void*);
 int BSFixedString_QLength(void*);
 void* BSTextureDB_Request_char(void*, void*, unsigned char, unsigned char, int, int, unsigned char, unsigned char, unsigned char);
 
-void Precipitation_SetWetnessEnvMap(Precipitation* apArg1, BSFixedString* apArg2)
+void Precipitation::SetWetnessEnvMap(BSFixedString* apArg2)
 {
-    if (apArg2->pData != apArg1->WaterEnvMapName)
+    if (apArg2->pData != WaterEnvMapName)
     {
-        BSFixedString_operator_assign(&apArg1->WaterEnvMapName, apArg2);
-        BSResource_RHandleType_operator_assign_TESDataHandler(&apArg1->m78, 0);
+        BSFixedString_operator_assign(&WaterEnvMapName, apArg2);
+        BSResource_RHandleType_operator_assign_TESDataHandler(&m78, 0);
         Object3* value1 = BSShaderManager_St;
         Object4* value2 = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
         Object5* value3 = value1->m320;
@@ -396,9 +397,9 @@ void Precipitation_SetWetnessEnvMap(Precipitation* apArg1, BSFixedString* apArg2
                 }
             }
         }
-        if (BSFixedString_QLength(&apArg1->WaterEnvMapName) != 0)
+        if (BSFixedString_QLength(&WaterEnvMapName) != 0)
         {
-            BSTextureDB_Request_char((BSFixedString_QString(&apArg1->WaterEnvMapName)), &apArg1->m78, 1, 1, 0, 0, 0, 1, 1);
+            BSTextureDB_Request_char((BSFixedString_QString(&WaterEnvMapName)), &m78, 1, 1, 0, 0, 0, 1, 1);
         }
     }
 }
@@ -422,6 +423,7 @@ struct SourceObject {
 struct Precipitation {
     uint8_t unk00[0x78];
     SourceObject* hWaterEnvMapTexture;
+    void UpdateWetnessEnvMap();
 };
 
 struct Globals {
@@ -433,10 +435,10 @@ extern void* BSShaderManager_St;
 
 void BSResource_RHandleType_operator_assign_TESDataHandler(SourceObject** field, int32_t arg);
 
-void Precipitation_UpdateWetnessEnvMap(Precipitation* object)
+void Precipitation::UpdateWetnessEnvMap()
 {
-    SourceObject* __restrict source = object->hWaterEnvMapTexture;
-    SourceObject** field = &object->hWaterEnvMapTexture;
+    SourceObject* __restrict source = hWaterEnvMapTexture;
+    SourceObject** field = &hWaterEnvMapTexture;
 
     if (!source)
         return;
@@ -2263,14 +2265,15 @@ struct BSParticleShaderCubeEmitter
     __m128 data1;
     __m128 data2;
     __m128 data3;
+    void SetOcclusionWorldViewProj(const XMMATRIX* source);
 };
 
-void BSParticleShaderCubeEmitter_SetOcclusionWorldViewProj(BSParticleShaderCubeEmitter* object, const XMMATRIX* source)
+void BSParticleShaderCubeEmitter::SetOcclusionWorldViewProj(const XMMATRIX* source)
 {
-    object->data0 = source->data0;
-    object->data1 = source->data1;
-    object->data2 = source->data2;
-    object->data3 = source->data3;
+    data0 = source->data0;
+    data1 = source->data1;
+    data2 = source->data2;
+    data3 = source->data3;
 }
 }   // namespace ns_BSParticleShaderCubeEmitter_SetOcclusionWorldViewProj
 
@@ -2307,9 +2310,10 @@ namespace ns_NiCullingProcess_SetUseCustomCullPlanes {
 struct NiCullingProcess {
     char m_pad[0x11f];
     unsigned char bCustomCullPlanes;
+    void SetUseCustomCullPlanes(unsigned char v);
 };
 
-void NiCullingProcess_SetUseCustomCullPlanes(NiCullingProcess* self, unsigned char v) { self->bCustomCullPlanes = v; }
+void NiCullingProcess::SetUseCustomCullPlanes(unsigned char v) { bCustomCullPlanes = v; }
 }   // namespace ns_NiCullingProcess_SetUseCustomCullPlanes
 
 // @f4 0x14064b940
@@ -2326,19 +2330,20 @@ struct ShadowSceneNode
 {
     uint8_t unk000[0x320];
     NiTexture* spWetnessEnvMap;
+    void SetWetnessEnvMap(NiTexture** source);
 };
 
-void ShadowSceneNode_SetWetnessEnvMap(ShadowSceneNode* holder, NiTexture** source)
+void ShadowSceneNode::SetWetnessEnvMap(NiTexture** source)
 {
     NiTexture* incoming = *source;
-    NiTexture* previous = holder->spWetnessEnvMap;
+    NiTexture* previous = spWetnessEnvMap;
 
     if (previous != incoming)
     {
         if (incoming != 0)
             _InterlockedIncrement(&incoming->m_uiRefCount);
 
-        holder->spWetnessEnvMap = incoming;
+        spWetnessEnvMap = incoming;
 
         if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
             previous->Release();
@@ -2397,11 +2402,12 @@ struct BSCullingGroup  // src: PDB 1.10.155
     BSCuller* pCurP2;
     char pad158[0x12];
     bool bIgnorePrecull;
+    void StartAdding(const void* apCamera);
 };
 
-void BSCullingGroup_StartAdding(BSCullingGroup* group, const void* apCamera)
+void BSCullingGroup::StartAdding(const void* apCamera)
 {
-    BSCuller* culler = BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Reserve(&group->kNodeCuller);
+    BSCuller* culler = BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Reserve(&kNodeCuller);
     if (culler != nullptr)
     {
         int i = 511;
@@ -2425,9 +2431,9 @@ void BSCullingGroup_StartAdding(BSCullingGroup* group, const void* apCamera)
     {
         culler = nullptr;
     }
-    group->pCurN = culler;
+    pCurN = culler;
 
-    culler = BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Reserve(&group->kP1GeomCuller);
+    culler = BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Reserve(&kP1GeomCuller);
     if (culler != nullptr)
     {
         int i = 511;
@@ -2451,9 +2457,9 @@ void BSCullingGroup_StartAdding(BSCullingGroup* group, const void* apCamera)
     {
         culler = nullptr;
     }
-    group->pCurP1 = culler;
+    pCurP1 = culler;
 
-    culler = BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Reserve(&group->kP2GeomCuller);
+    culler = BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Reserve(&kP2GeomCuller);
     if (culler != nullptr)
     {
         int i = 511;
@@ -2477,12 +2483,12 @@ void BSCullingGroup_StartAdding(BSCullingGroup* group, const void* apCamera)
     {
         culler = nullptr;
     }
-    group->pCurP2 = culler;
+    pCurP2 = culler;
 
-    group->pCurN->bIgnorePrecull = group->bIgnorePrecull;
-    group->pCurP1->bIgnorePrecull = group->bIgnorePrecull;
-    group->pCurP2->bIgnorePrecull = group->bIgnorePrecull;
-    BSCullingGroup_SetCamera(group, apCamera);
+    pCurN->bIgnorePrecull = bIgnorePrecull;
+    pCurP1->bIgnorePrecull = bIgnorePrecull;
+    pCurP2->bIgnorePrecull = bIgnorePrecull;
+    BSCullingGroup_SetCamera(this, apCamera);
 }
 }   // namespace ns_BSCullingGroup_StartAdding
 

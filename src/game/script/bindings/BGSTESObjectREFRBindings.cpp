@@ -1113,6 +1113,7 @@ struct RemoveComponentFunctor
     uint32_t ComponentFormID;
     uint32_t Count;
     uint8_t Silent;
+    bool LoadImpl(BSStorage* source, void* unused, void* fourth);
 };
 
 struct Global
@@ -1147,17 +1148,17 @@ extern LocalGlobal* BSTSingletonSDMBase_pinstanceS_GameVM;
 bool GameScript_LoadObjectReferenceHandle(BSStorage* source, uint32_t* out, void* arg);
 bool GameScript_ReadFormIDFromSave(Reader*,void*);
 
-bool GameScript_RemoveComponentFunctor_LoadImpl(RemoveComponentFunctor* target, BSStorage* source, void* unused, void* fourth)
+bool RemoveComponentFunctor::LoadImpl(BSStorage* source, void* unused, void* fourth)
 {
     bool success;
-    if (GameScript_LoadObjectReferenceHandle(source, &target->hContainer, fourth))
+    if (GameScript_LoadObjectReferenceHandle(source, &hContainer, fourth))
     {
-        if (GameScript_ReadFormIDFromSave((Reader*)source, (void*)&target->ComponentFormID))
+        if (GameScript_ReadFormIDFromSave((Reader*)source, (void*)&ComponentFormID))
         {
             uint32_t value;
             if (source->unk20(4, &value) == 0)
             {
-                target->Count = value;
+                Count = value;
                 success = true;
             }
             else
@@ -1184,16 +1185,16 @@ bool GameScript_RemoveComponentFunctor_LoadImpl(RemoveComponentFunctor* target, 
     }
     else
         flag = false;
-    (&target->Silent)[0] = (byteValue != 0);
+    (&Silent)[0] = (byteValue != 0);
 
     Global* global = (*reinterpret_cast<Global**>(&BSTSingletonSDMBase_pinstanceS_GameVM));
-    Object* oldPtr = target->pVM;
+    Object* oldPtr = pVM;
     Object* newPtr = global->assigned;
     if (newPtr != oldPtr)
     {
         if (newPtr)
             _InterlockedIncrement(&newPtr->refCount);
-        target->pVM = newPtr;
+        pVM = newPtr;
         if (oldPtr)
         {
             if (_InterlockedDecrement(&oldPtr->refCount) == 0)
@@ -1771,42 +1772,43 @@ struct MoveToFunctor {
     unsigned target;
     NiPoint3 position, rotation;
     unsigned char matchRotation, useTargetCoordinates;
+    bool SaveImpl(BSStorage* stream) const;
 };
 extern bool GameScript_MoveToBaseFunctor_SaveBaseData(const MoveToFunctor*, BSStorage*);
 extern bool GameScript_SaveObjectReferenceHandle(BSStorage*, const unsigned&);
 
-bool GameScript_MoveToFunctor_SaveImpl(const MoveToFunctor* move, BSStorage* stream) {
-    if (!GameScript_MoveToBaseFunctor_SaveBaseData(move, stream) || !GameScript_SaveObjectReferenceHandle(stream,move->target)) return false;
+bool MoveToFunctor::SaveImpl(BSStorage* stream) const {
+    if (!GameScript_MoveToBaseFunctor_SaveBaseData(this, stream) || !GameScript_SaveObjectReferenceHandle(stream,target)) return false;
     {
-        float value = move->position.x;
+        float value = position.x;
         if (stream->put(value)) return false;
     }
     {
-        float value = move->position.y;
+        float value = position.y;
         if (stream->put(value)) return false;
     }
     {
-        float value = move->position.z;
+        float value = position.z;
         if (stream->put(value)) return false;
     }
     {
-        float value = move->rotation.x;
+        float value = rotation.x;
         if (stream->put(value)) return false;
     }
     {
-        float value = move->rotation.y;
+        float value = rotation.y;
         if (stream->put(value)) return false;
     }
     {
-        float value = move->rotation.z;
+        float value = rotation.z;
         if (stream->put(value)) return false;
     }
     {
-        unsigned char value = move->matchRotation != 0;
+        unsigned char value = matchRotation != 0;
         if (stream->put(value)) return false;
     }
     {
-        unsigned char value = move->useTargetCoordinates != 0;
+        unsigned char value = useTargetCoordinates != 0;
         if (stream->put(value)) return false;
     }
     return true;
@@ -2839,6 +2841,7 @@ struct SetPositionFunctor
     float NewPosition_x;
     float NewPosition_y;
     float NewPosition_z;
+    bool LoadImpl(BSStorage* apArg2, int apArg3);
 };
 
 struct Object2
@@ -2872,30 +2875,30 @@ extern "C" Object2* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern "C" unsigned char GameScript_ReadFormIDFromSave(void*, void*, int);
 extern "C" unsigned char GameScript_MoveToBaseFunctor_LoadBaseData(void*, void*, int);
 
-bool GameScript_SetPositionFunctor_LoadImpl(SetPositionFunctor* apArg1, BSStorage* apArg2, int apArg3)
+bool SetPositionFunctor::LoadImpl(BSStorage* apArg2, int apArg3)
 {
     int tmp;
     float tmp2[4];
     unsigned char value9;
     if ((unsigned int)apArg3 >= 7)
     {
-        value9 = GameScript_MoveToBaseFunctor_LoadBaseData(apArg1, apArg2, apArg3);
+        value9 = GameScript_MoveToBaseFunctor_LoadBaseData(this, apArg2, apArg3);
     }
     else
     {
         tmp = 0;
         value9 = GameScript_ReadFormIDFromSave(apArg2, &tmp, apArg3);
-        apArg1->UniqueID = 0;
-        (&apArg1->RefOrContainer)[0] = tmp;
+        UniqueID = 0;
+        (&RefOrContainer)[0] = tmp;
         Object3* newRef = BSTSingletonSDMBase_pinstanceS_GameVM->mb0;
-        IVirtualMachine* oldRef = apArg1->spVM;
+        IVirtualMachine* oldRef = spVM;
         if (newRef != (Object3*)oldRef)
         {
             if (newRef != 0)
             {
                 _InterlockedIncrement((long*)&newRef->m8);
             }
-            apArg1->spVM = (IVirtualMachine*)newRef;
+            spVM = (IVirtualMachine*)newRef;
             if (oldRef != 0)
             {
                 long result3 = _InterlockedExchangeAdd((long*)&oldRef->m8, -1);
@@ -2905,22 +2908,22 @@ bool GameScript_SetPositionFunctor_LoadImpl(SetPositionFunctor* apArg1, BSStorag
                 }
             }
         }
-        apArg1->DoneRunning = 0;
+        DoneRunning = 0;
     }
     if (value9 != 0)
     {
         int result5 = apArg2->vf4(4, &tmp2[0]);
         if (result5 == 0)
         {
-            apArg1->NewPosition_x = tmp2[0];
+            NewPosition_x = tmp2[0];
             int result6 = apArg2->vf4(4, &tmp2[2]);
             if (result6 == 0)
             {
-                apArg1->NewPosition_y = tmp2[2];
+                NewPosition_y = tmp2[2];
                 int result7 = apArg2->vf4(4, &tmp2[4]);
                 if (result7 == 0)
                 {
-                    apArg1->NewPosition_z = tmp2[4];
+                    NewPosition_z = tmp2[4];
                     return true;
                 }
             }
@@ -3082,6 +3085,7 @@ struct SetAngleFunctor
     float NewAngle_x;
     float NewAngle_y;
     float NewAngle_z;
+    bool LoadImpl(BSStorage* apArg2, int apArg3);
 };
 
 struct Object2
@@ -3115,30 +3119,30 @@ extern "C" Object2* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern "C" unsigned char GameScript_ReadFormIDFromSave(void*, void*, int);
 extern "C" unsigned char GameScript_MoveToBaseFunctor_LoadBaseData(void*, void*, int);
 
-bool GameScript_SetAngleFunctor_LoadImpl(SetAngleFunctor* apArg1, BSStorage* apArg2, int apArg3)
+bool SetAngleFunctor::LoadImpl(BSStorage* apArg2, int apArg3)
 {
     int tmp;
     float tmp2[4];
     unsigned char value9;
     if ((unsigned int)apArg3 >= 7)
     {
-        value9 = GameScript_MoveToBaseFunctor_LoadBaseData(apArg1, apArg2, apArg3);
+        value9 = GameScript_MoveToBaseFunctor_LoadBaseData(this, apArg2, apArg3);
     }
     else
     {
         tmp = 0;
         value9 = GameScript_ReadFormIDFromSave(apArg2, &tmp, apArg3);
-        apArg1->UniqueID = 0;
-        (&apArg1->RefOrContainer)[0] = tmp;
+        UniqueID = 0;
+        (&RefOrContainer)[0] = tmp;
         Object3* newRef = BSTSingletonSDMBase_pinstanceS_GameVM->mb0;
-        Object4* oldRef = apArg1->spVM;
+        Object4* oldRef = spVM;
         if (newRef != (Object3*)oldRef)
         {
             if (newRef != 0)
             {
                 _InterlockedIncrement((long*)&newRef->m8);
             }
-            apArg1->spVM = (Object4*)newRef;
+            spVM = (Object4*)newRef;
             if (oldRef != 0)
             {
                 long result3 = _InterlockedExchangeAdd((long*)&oldRef->m8, -1);
@@ -3148,22 +3152,22 @@ bool GameScript_SetAngleFunctor_LoadImpl(SetAngleFunctor* apArg1, BSStorage* apA
                 }
             }
         }
-        apArg1->DoneRunning = 0;
+        DoneRunning = 0;
     }
     if (value9 != 0)
     {
         int result5 = apArg2->vf4(4, &tmp2[0]);
         if (result5 == 0)
         {
-            apArg1->NewAngle_x = tmp2[0];
+            NewAngle_x = tmp2[0];
             int result6 = apArg2->vf4(4, &tmp2[2]);
             if (result6 == 0)
             {
-                apArg1->NewAngle_y = tmp2[2];
+                NewAngle_y = tmp2[2];
                 int result7 = apArg2->vf4(4, &tmp2[4]);
                 if (result7 == 0)
                 {
-                    apArg1->NewAngle_z = tmp2[4];
+                    NewAngle_z = tmp2[4];
                     return true;
                 }
             }
@@ -3196,18 +3200,19 @@ struct DropObjectFunctor {
     uint32_t uiItemToDropFormID;
     uint32_t uiCountToDrop;
     uint8_t bIninitiallyDisabled;
+    bool SaveImpl(BSStorage* stream);
 };
 
 int BSStorage_PrepareStreamBuffer(BSStorage* s, uint64_t size);
 bool GameScript_SaveObjectReferenceHandle(BSStorage* s, void* data);
 bool GameScript_WriteFormIDToSave(BSStorage* s, uint32_t value);
 
-bool GameScript_DropObjectFunctor_SaveImpl(DropObjectFunctor* self, BSStorage* stream)
+bool DropObjectFunctor::SaveImpl(BSStorage* stream)
 {
-    if (GameScript_SaveObjectReferenceHandle(stream, &self->hkDropper)) {
-        if (GameScript_WriteFormIDToSave(stream, self->uiItemToDropFormID)) {
+    if (GameScript_SaveObjectReferenceHandle(stream, &hkDropper)) {
+        if (GameScript_WriteFormIDToSave(stream, uiItemToDropFormID)) {
             {
-                uint32_t word = self->uiCountToDrop;
+                uint32_t word = uiCountToDrop;
                 if (stream->UseStreamBuffer && stream->upStreamBuffer) {
                     if (BSStorage_PrepareStreamBuffer(stream, 4))
                         return false;
@@ -3220,7 +3225,7 @@ bool GameScript_DropObjectFunctor_SaveImpl(DropObjectFunctor* self, BSStorage* s
                 }
             }
             {
-                uint8_t byte = self->bIninitiallyDisabled;
+                uint8_t byte = bIninitiallyDisabled;
                 if (stream->UseStreamBuffer && stream->upStreamBuffer) {
                     if (BSStorage_PrepareStreamBuffer(stream, 1))
                         return false;
@@ -3888,16 +3893,17 @@ struct ResetFunctor
 	char pad00[0x10];
 	Member10_Object hkObjectToReset;
 	Member14_Object hkTargetObject;
+    unsigned char SaveImpl(unsigned __int64 auiArg1);
 };
 
 unsigned char GameScript_SaveObjectReferenceHandle(unsigned __int64, void*);
 
-unsigned char GameScript_ResetFunctor_SaveImpl(ResetFunctor* apThis, unsigned __int64 auiArg1)
+unsigned char ResetFunctor::SaveImpl(unsigned __int64 auiArg1)
 {
-	unsigned char k102 = GameScript_SaveObjectReferenceHandle(auiArg1, &apThis->hkObjectToReset);
+	unsigned char k102 = GameScript_SaveObjectReferenceHandle(auiArg1, &hkObjectToReset);
 	if ((unsigned char)k102)
 	{
-	unsigned char k142 = GameScript_SaveObjectReferenceHandle(auiArg1, &apThis->hkTargetObject);
+	unsigned char k142 = GameScript_SaveObjectReferenceHandle(auiArg1, &hkTargetObject);
 	unsigned __int64 v0 = k142;
 	if ((unsigned char)v0)
 	{
@@ -3948,6 +3954,7 @@ struct ResetFunctor
     unsigned int hkObjectToReset;  // 10
     unsigned int hkTargetObject;   // 14
     SmartVMPointer pVM;            // 18
+    bool LoadImpl(const BSStorage* apStorage, unsigned int aScriptSaveVersion, bool* apDataValid);
 };
 
 extern "C" GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;  // GameVM::pinstanceS, src: PDB 1.10.155
@@ -3955,19 +3962,19 @@ extern "C" GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;  // GameVM::pinstanceS
 // Reads one object reference handle from the save data.
 extern "C" bool GameScript_LoadObjectReferenceHandle(const BSStorage* apStorage, unsigned int* apHandle, bool* apDataValid);
 
-bool GameScript_ResetFunctor_LoadImpl(ResetFunctor* this_, const BSStorage* apStorage, unsigned int aScriptSaveVersion, bool* apDataValid)
+bool ResetFunctor::LoadImpl(const BSStorage* apStorage, unsigned int aScriptSaveVersion, bool* apDataValid)
 {
-    bool valid = GameScript_LoadObjectReferenceHandle(apStorage, &this_->hkObjectToReset, apDataValid) &&
-                 GameScript_LoadObjectReferenceHandle(apStorage, &this_->hkTargetObject, apDataValid);
+    bool valid = GameScript_LoadObjectReferenceHandle(apStorage, &hkObjectToReset, apDataValid) &&
+                 GameScript_LoadObjectReferenceHandle(apStorage, &hkTargetObject, apDataValid);
 
     GameVM* gameVM = BSTSingletonSDMBase_pinstanceS_GameVM;
-    IVirtualMachine* pOldVM = this_->pVM.pPtr;
+    IVirtualMachine* pOldVM = pVM.pPtr;
     IVirtualMachine* pNewVM = gameVM->impl.pPtr;
     if (pNewVM != pOldVM)
     {
         if (pNewVM != nullptr)
             _InterlockedIncrement(&pNewVM->refCount);
-        this_->pVM.pPtr = pNewVM;
+        pVM.pPtr = pNewVM;
         if (pOldVM != nullptr && _InterlockedDecrement(&pOldVM->refCount) == 0)
             delete pOldVM;
     }
@@ -4212,10 +4219,11 @@ namespace ns_GameScript_ClearDestructionFunctor_SaveImpl {
 struct ClearDestructionFunctor {
     char m_pad_0[0x10];
     char m_arr[1];
+    void SaveImpl(unsigned __int64 a);
 };
 
 extern "C" void GameScript_SaveObjectReferenceHandle(unsigned __int64, void*);
-void GameScript_ClearDestructionFunctor_SaveImpl(ClearDestructionFunctor* self, unsigned __int64 a) { GameScript_SaveObjectReferenceHandle(a, self->m_arr); }
+void ClearDestructionFunctor::SaveImpl(unsigned __int64 a) { GameScript_SaveObjectReferenceHandle(a, m_arr); }
 }   // namespace ns_GameScript_ClearDestructionFunctor_SaveImpl
 
 // @f4 0x1414028d0
@@ -11326,6 +11334,7 @@ struct SetScaleFunctor
     uint8_t pad11[0x3];
     float fScale; // +0x14
     Object5* spVM; // +0x18
+    unsigned char LoadImpl(BSStorage* apArg2, void* apArg3, void* apArg4);
 };
 
 struct BSStorage
@@ -11359,7 +11368,7 @@ struct Object5
 extern Object3* BSTSingletonSDMBase_pinstanceS_GameVM;
 unsigned char GameScript_LoadObjectReferenceHandle(void*, void*, void*);
 
-unsigned char GameScript_SetScaleFunctor_LoadImpl(SetScaleFunctor* apArg1, BSStorage* apArg2, void* apArg3, void* apArg4)
+unsigned char SetScaleFunctor::LoadImpl(BSStorage* apArg2, void* apArg3, void* apArg4)
 {
     float tmp;
     int value3;
@@ -11370,7 +11379,7 @@ unsigned char GameScript_SetScaleFunctor_LoadImpl(SetScaleFunctor* apArg1, BSSto
     void* value6;
     void* value7;
     void* result3;
-    result = GameScript_LoadObjectReferenceHandle(apArg2, &apArg1->m10, apArg4);
+    result = GameScript_LoadObjectReferenceHandle(apArg2, &m10, apArg4);
     unsigned char value5;
     if (result != 0)
     {
@@ -11380,7 +11389,7 @@ unsigned char GameScript_SetScaleFunctor_LoadImpl(SetScaleFunctor* apArg1, BSSto
             value3 = result2;
             goto L_49;
         }
-        apArg1->fScale = tmp;
+        fScale = tmp;
         value5 = 1;
     }
     else
@@ -11389,19 +11398,19 @@ unsigned char GameScript_SetScaleFunctor_LoadImpl(SetScaleFunctor* apArg1, BSSto
         L_49: ;
         value5 = 0;
     }
-    if ((void*)BSTSingletonSDMBase_pinstanceS_GameVM->mb0 != (void*)apArg1->spVM)
+    if ((void*)BSTSingletonSDMBase_pinstanceS_GameVM->mb0 != (void*)spVM)
     {
         value8 = BSTSingletonSDMBase_pinstanceS_GameVM->mb0;
-        value9 = apArg1->spVM;
+        value9 = spVM;
         if (BSTSingletonSDMBase_pinstanceS_GameVM->mb0 != 0)
         {
-            value6 = apArg1->spVM;
+            value6 = spVM;
             value7 = BSTSingletonSDMBase_pinstanceS_GameVM->mb0;
             _InterlockedIncrement((long*)&BSTSingletonSDMBase_pinstanceS_GameVM->mb0->m8);
             value8 = value7;
             value9 = (Object5*)value6;
         }
-        apArg1->spVM = (Object5*)value8;
+        spVM = (Object5*)value8;
         if (value9 != 0)
         {
             if (_InterlockedDecrement((long*)&value9->m8) == 0)
@@ -16459,6 +16468,7 @@ struct BGSInventoryList {
     char header[0x58];
     char entries[0x20];
     BSSpinLock lock;
+    void ForEach(void* entry);
 };
 
 // Keeps the lock pointer for one protected operation.
@@ -16472,11 +16482,11 @@ struct LockScope {
     }
 };
 
-void BGSInventoryList_ForEach_lambda_4ccff2b4(BGSInventoryList* owner, void* entry) {
+void BGSInventoryList::ForEach(void* entry) {
     LockScope scope;
-    scope.lock = &owner->lock;
+    scope.lock = &lock;
     scope.Lock();
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4ccff2b4(&owner->entries, entry);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4ccff2b4(&entries, entry);
     scope.Unlock();
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_4ccff2b4
@@ -18169,6 +18179,7 @@ struct TESContainer
     void* allocator;
     ContainerObject** pContainerObjectsA;
     uint32_t uiNumContainerObjects;
+    uint32_t ForEachContainerObject(InventoryTraversal& traversal) const;
 };
 
 uint32_t BGSTESObjectREFRBindings_lambda_4ccff2b4_operator_call(InventoryVisitor* visitor, BGSInventoryItem* selection);
@@ -18184,17 +18195,17 @@ inline uint32_t VisitEntry(InventoryTraversal& traversal, const ContainerObject*
     return result;
 }
 
-uint32_t TESContainer_ForEachContainerObject_lambda_636e3314(const TESContainer* inventory, InventoryTraversal& traversal)
+uint32_t TESContainer::ForEachContainerObject(InventoryTraversal& traversal) const
 {
     const uint32_t continueTraversal = 1;
     uint32_t result = continueTraversal;
-    for (uint32_t index = 0; index < inventory->uiNumContainerObjects; ++index)
+    for (uint32_t index = 0; index < uiNumContainerObjects; ++index)
     {
-        const ContainerObject* entry = inventory->pContainerObjectsA[index];
+        const ContainerObject* entry = pContainerObjectsA[index];
         const uint32_t visited = VisitEntry(traversal, entry);
         result = visited;
         if (visited != continueTraversal)
-            index = inventory->uiNumContainerObjects;
+            index = uiNumContainerObjects;
     }
     return result;
 }
@@ -18505,6 +18516,7 @@ struct BGSListForm
     unsigned int ArrayOfForms_iSize;
     uint8_t pad34[0x4];
     Object5* pScriptAddedTempFormA;
+    void ForEachIDAndItemInList(Object3* apArg2);
 };
 
 struct Object2
@@ -18539,16 +18551,16 @@ struct Object6
 Object6* TESForm_GetFormByNumericID(int);
 Object4* BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(void*);
 
-void BGSListForm_ForEachIDAndItemInList_lambda_547439b2(BGSListForm* apArg1, Object3* apArg2)
+void BGSListForm::ForEachIDAndItemInList(Object3* apArg2)
 {
     int value4 = 0;
     int cur = value4;
-    if (apArg1->ArrayOfForms_iSize > (unsigned int)value4)
+    if (ArrayOfForms_iSize > (unsigned int)value4)
     {
         Object2* sub;
         do
         {
-            sub = (Object2*)(((void**)apArg1->ArrayOfForms_pBuffer)[(unsigned int)cur]);
+            sub = (Object2*)(((void**)ArrayOfForms_pBuffer)[(unsigned int)cur]);
             if (sub != 0 && sub->m1a == 4)
             {
                 Object4* result = (Object4*)BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(apArg2->m0);
@@ -18558,11 +18570,11 @@ void BGSListForm_ForEachIDAndItemInList_lambda_547439b2(BGSListForm* apArg1, Obj
                 }
             }
             cur = cur + 1;
-        } while (((unsigned int)cur) < apArg1->ArrayOfForms_iSize);
+        } while (((unsigned int)cur) < ArrayOfForms_iSize);
     }
-    if (apArg1->pScriptAddedTempFormA != 0 && apArg1->pScriptAddedTempFormA->m10 > (unsigned int)value4)
+    if (pScriptAddedTempFormA != 0 && pScriptAddedTempFormA->m10 > (unsigned int)value4)
     {
-        Object5* cur2 = apArg1->pScriptAddedTempFormA;
+        Object5* cur2 = pScriptAddedTempFormA;
         int cur3 = value4;
         Object6* result2;
         do
@@ -18576,7 +18588,7 @@ void BGSListForm_ForEachIDAndItemInList_lambda_547439b2(BGSListForm* apArg1, Obj
                     result3->m0 = result2;
                 }
             }
-            cur2 = apArg1->pScriptAddedTempFormA;
+            cur2 = pScriptAddedTempFormA;
             cur3 = cur3 + 1;
         } while (((unsigned int)cur3) < cur2->m10);
     }
@@ -18878,12 +18890,13 @@ struct BGSListForm
 
     void** begin() { return ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer; }
     void** end() { return ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize; }
+    void ForEachInList(void* visitor);
 };
 
-void BGSListForm_ForEachInList_lambda_740c9704(BGSListForm* list, void* visitor)
+void BGSListForm::ForEachInList(void* visitor)
 {
-    void** it = list->begin();
-    void** last = list->end();
+    void** it = begin();
+    void** last = end();
     for (; it != last; ++it)
     {
         if (BGSTESObjectREFRBindings_lambda_740c9704_operator_call(visitor, *it) == 0)
@@ -19430,7 +19443,9 @@ uint32_t BGSInventoryItem_ForEachStack_lambda_47568879(BGSInventoryItem* self, C
 namespace ns_BGSInventoryItem_ForEachStack_lambda_5dee284a {
 struct Target { uint16_t id; uint8_t unk02[6]; void**** result; };
 struct Node { uint64_t unk00; uint64_t unk08; Node* next; void* object; };
-struct BGSInventoryItem { uint64_t unk00; Node* head; };
+    struct BGSInventoryItem { uint64_t unk00; Node* head;
+    uint32_t ForEachStack(Target* target);
+};
 void ExtraDataList_GetUniqueID(void* object, uint16_t* found, uint32_t* extra);
 void* ResolveType41FormFromExtraData(const void* object);
 static inline void StoreResult(void* object, void**** result)
@@ -19438,9 +19453,9 @@ static inline void StoreResult(void* object, void**** result)
     void*** cell = *result;
     **cell = ResolveType41FormFromExtraData(object);
 }
-uint32_t BGSInventoryItem_ForEachStack_lambda_5dee284a(BGSInventoryItem* container, Target* target)
+uint32_t BGSInventoryItem::ForEachStack(Target* target)
 {
-    Node* node = container->head;
+    Node* node = head;
     uint32_t status = 1;
     while (node != 0)
     {
@@ -19898,6 +19913,8 @@ public:
     virtual void Slot3B();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
+public:
+    void PostErrorToLogger(char* text, uint32_t flags);
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
@@ -19907,14 +19924,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_23(IVirtualMachine* target, char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     message.text = text;
     BSFixedString_ctor(&message.name);
-    target->Report(&message, flags);
+    Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -19964,12 +19981,13 @@ typedef void (*ReportError)(IVirtualMachine*, CachedErrorMessage*, uint32_t, uin
 struct IVirtualMachine
 {
     ReportError* dispatch;
+    void PostErrorToLogger(const ScriptErrorContext* context, uint32_t stackId, uint32_t severity);
 };
 
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_9b68ddba(IVirtualMachine* machine, const ScriptErrorContext* context, uint32_t stackId, uint32_t severity)
+void IVirtualMachine::PostErrorToLogger(const ScriptErrorContext* context, uint32_t stackId, uint32_t severity)
 {
     CachedErrorMessage error(context);
-    machine->dispatch[60](machine, &error, stackId, severity);
+    dispatch[60](this, &error, stackId, severity);
     error.Release();
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_9b68ddba

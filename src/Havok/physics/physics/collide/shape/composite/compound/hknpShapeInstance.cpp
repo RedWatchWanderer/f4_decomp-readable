@@ -157,14 +157,15 @@ struct hknpShapeInstance {
     __m128 unknown020;
     __m128 unknown030;
     __m128 unknown040;
+    void getFullTransform(hkTransformf& transform) const;
 };
 
-void hknpShapeInstance_getFullTransform(const hknpShapeInstance* object, hkTransformf& transform)
+void hknpShapeInstance::getFullTransform(hkTransformf& transform) const
 {
-    transform.unknown000 = _mm_mul_ps(_mm_shuffle_ps(object->unknown040, object->unknown040, 0), object->unknown000);
-    transform.unknown010 = _mm_mul_ps(_mm_shuffle_ps(object->unknown040, object->unknown040, 0x55), object->unknown010);
-    transform.unknown020 = _mm_mul_ps(_mm_shuffle_ps(object->unknown040, object->unknown040, 0xaa), object->unknown020);
-    transform.unknown030 = object->unknown030;
+    transform.unknown000 = _mm_mul_ps(_mm_shuffle_ps(unknown040, unknown040, 0), unknown000);
+    transform.unknown010 = _mm_mul_ps(_mm_shuffle_ps(unknown040, unknown040, 0x55), unknown010);
+    transform.unknown020 = _mm_mul_ps(_mm_shuffle_ps(unknown040, unknown040, 0xaa), unknown020);
+    transform.unknown030 = unknown030;
 }
 }   // namespace ns_hknpShapeInstance_getFullTransform
 

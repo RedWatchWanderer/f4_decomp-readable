@@ -489,6 +489,7 @@ struct StaticTexture
     uint32_t single;   // +0x54
     uint32_t first;    // +0x58
     uint32_t second;   // +0x5C
+    bool PollLoadSlices() const;
 };
 
 // BSTextureArray_StaticTexture_PollLoadSlices  // src: unknown
@@ -497,11 +498,11 @@ struct StaticTexture
 // stored beside each other, against the whole. The comparison is made on the summed parts, so the
 // answer says nothing about how much is missing when it is no. Nothing is written and nothing is
 // called; the yes or no is the only result.
-bool BSTextureArray_StaticTexture_PollLoadSlices(const StaticTexture* parts)
+bool StaticTexture::PollLoadSlices() const
 {
-    const uint32_t* pair = &parts->first;
+    const uint32_t* pair = &first;
 
-    return parts->single + pair[0] + pair[1] == parts->whole;
+    return single + pair[0] + pair[1] == whole;
 }
 }   // namespace ns_BSTextureArray_StaticTexture_PollLoadSlices
 
@@ -875,6 +876,7 @@ struct StaticTextureIndexed {
     unsigned int uiLooseLoadedCount;
     unsigned int uiFailureCount;
     ContainedIDsArray ContainedIDs;
+    void CopyFrom(StaticTextureIndexed* source, bool shareMemory);
 };
 
 void BSTArray_AppendTo_BSResource(ContainedIDsArray* destination, ContainedIDsArray* source);
@@ -883,43 +885,43 @@ void BSGraphics_Renderer_IncRef_Texture(void* renderer, void* texture);
 void BSGraphics_Renderer_DecRef_Texture(void* renderer, void* texture);
 
 // BSTextureArray::StaticTextureIndexed::CopyFrom  // src: PDB 1.10.155
-void BSTextureArray_StaticTextureIndexed_CopyFrom(StaticTextureIndexed* self, StaticTextureIndexed* source, bool shareMemory)
+void StaticTextureIndexed::CopyFrom(StaticTextureIndexed* source, bool shareMemory)
 {
-    if (source == self)
+    if (source == this)
         return;
 
     if (shareMemory) {
-        ContainedIDsArray& selfIDs = self->ContainedIDs;
+        ContainedIDsArray& selfIDs = ContainedIDs;
         if (selfIDs.data != 0)
             selfIDs.size = 0;
         BSTArray_AppendTo_BSResource(&source->ContainedIDs, &selfIDs);
 
-        void* oldTexture = self->pRendererTexture;
+        void* oldTexture = pRendererTexture;
         if (oldTexture != 0)
             BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer, oldTexture);
 
-        self->uiSliceCount = source->uiSliceCount;
-        self->uiMipCount = source->uiMipCount;
-        self->uiLoadCount = source->uiLoadCount;
-        self->uiStreamLoadedCount = source->uiStreamLoadedCount;
-        self->uiLooseLoadedCount = source->uiLooseLoadedCount;
-        self->uiFailureCount = source->uiFailureCount;
-        self->uiFlags = source->uiFlags;
-        BSTSmartPointer_operator_assign_BSResource_TESDataHandler(&self->spStream, &source->spStream);
+        uiSliceCount = source->uiSliceCount;
+        uiMipCount = source->uiMipCount;
+        uiLoadCount = source->uiLoadCount;
+        uiStreamLoadedCount = source->uiStreamLoadedCount;
+        uiLooseLoadedCount = source->uiLooseLoadedCount;
+        uiFailureCount = source->uiFailureCount;
+        uiFlags = source->uiFlags;
+        BSTSmartPointer_operator_assign_BSResource_TESDataHandler(&spStream, &source->spStream);
 
         void* texture = source->pRendererTexture;
-        self->pRendererTexture = texture;
+        pRendererTexture = texture;
         BSGraphics_Renderer_IncRef_Texture(&BSGraphics_gRenderer, texture);
 
-        self->DesiredDegradeLevel = source->DesiredDegradeLevel;
-        StaticTextureIndexed* dst = self;
+        DesiredDegradeLevel = source->DesiredDegradeLevel;
+        StaticTextureIndexed* dst = this;
         const StaticTextureIndexed* srcTex = source;
         dst->m_bIsDDX = srcTex->m_bIsDDX;
         dst->m_bIsSRGB = srcTex->m_bIsSRGB;
     }
     else {
-        self->uiMipCount = source->uiMipCount;
-        self->uiSliceCount = 0;
+        uiMipCount = source->uiMipCount;
+        uiSliceCount = 0;
         LoadDesc* descs = new LoadDesc[source->uiLoadCount];
 
         uint32_t i;
@@ -932,7 +934,7 @@ void BSTextureArray_StaticTextureIndexed_CopyFrom(StaticTextureIndexed* self, St
             descs[i].success = false;
         }
 
-        self->vtbl->StartLoadSlices(self, descs, source->uiLoadCount, i);
+        vtbl->StartLoadSlices(this, descs, source->uiLoadCount, i);
         delete[] descs;
     }
 }
@@ -5388,31 +5390,32 @@ struct MasterTexture {
     PhysicalEntry* head;
     uint8_t unk180[0x19c - 0x180];
     int32_t count;
+    void DeallocateEntry(PhysicalEntry* node);
 };
 
 void BSGraphics_Renderer_RemoveTextureArraySlice(void* g, void* f38, uint16_t idx);
 
-void BSTextureArray_MasterTexture_DeallocateEntry(MasterTexture* self, PhysicalEntry* node) {
-    Slot* s = &self->slots[node->idx];
+void MasterTexture::DeallocateEntry(PhysicalEntry* node) {
+    Slot* s = &slots[node->idx];
     s->f10 = 0;
     s->f18 = 0x7FFFFFFF;
-    PhysicalEntry* head = self->head;
+    PhysicalEntry* head = this->head;
     if (head) {
         node->prev = head;
-        node->next = self->head->next;
-        self->head->next->prev = node;
-        self->head->next = node;
-        self->head = node;
+        node->next = this->head->next;
+        this->head->next->prev = node;
+        this->head->next = node;
+        this->head = node;
     } else {
         node->prev = node;
         node->next = node;
-        self->head = node;
+        this->head = node;
     }
     node->idx = (uint32_t)-1;
-    if (self->f38) {
-        BSGraphics_Renderer_RemoveTextureArraySlice(&BSGraphics_gRenderer, self->f38, (uint16_t)(node - self->base));
+    if (f38) {
+        BSGraphics_Renderer_RemoveTextureArraySlice(&BSGraphics_gRenderer, f38, (uint16_t)(node - base));
     }
-    --self->count;
+    --count;
 }
 }   // namespace ns_BSTextureArray_MasterTexture_DeallocateEntry
 

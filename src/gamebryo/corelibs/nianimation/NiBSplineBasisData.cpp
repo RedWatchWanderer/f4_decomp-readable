@@ -302,6 +302,7 @@ struct NiBSplineBasisData
 	unsigned int u24;
 	unsigned int u28;
 	unsigned int m_kBasisDegree3_m_iMax;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -319,17 +320,17 @@ struct Arg1
 
 void NiObject_CopyMembers();
 
-void NiBSplineBasisData_CopyMembers(NiBSplineBasisData* apThis, Arg1* apArg1)
+void NiBSplineBasisData::CopyMembers(Arg1* apArg1)
 {
 	NiObject_CopyMembers();
-	apArg1->u10 = apThis->u10;
-	apArg1->u14 = apThis->u14;
-	apArg1->u18 = apThis->u18;
-	apArg1->u1c = apThis->u1c;
-	apArg1->u20 = apThis->u20;
-	apArg1->u24 = apThis->u24;
-	apArg1->u28 = apThis->u28;
-	unsigned int u2c2 = apThis->m_kBasisDegree3_m_iMax;
+	apArg1->u10 = u10;
+	apArg1->u14 = u14;
+	apArg1->u18 = u18;
+	apArg1->u1c = u1c;
+	apArg1->u20 = u20;
+	apArg1->u24 = u24;
+	apArg1->u28 = u28;
+	unsigned int u2c2 = m_kBasisDegree3_m_iMax;
 	apArg1->u2c = u2c2;
 }
 }   // namespace ns_NiBSplineBasisData_CopyMembers

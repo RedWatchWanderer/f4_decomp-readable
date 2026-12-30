@@ -4916,9 +4916,10 @@ void* BSTBTreePolicy_Node_QLeftEntryNode_uint64(void* object, unsigned int index
 namespace ns_BSPathSmootherPOV_QLeftVert {
 struct BSPathSmootherPOV {
     int eType;
+    bool QLeftVert();
 };
 
-bool BSPathSmootherPOV_QLeftVert(BSPathSmootherPOV* self) { return self->eType == 0; }
+bool BSPathSmootherPOV::QLeftVert() { return eType == 0; }
 }   // namespace ns_BSPathSmootherPOV_QLeftVert
 
 // @f4 0x1424d5ae0

@@ -349,6 +349,7 @@ struct hknpMultithreadedSimulation
     int m_reactivatedConstraintGroups_m_capacityAndFlags; // +0x144
     uint8_t pad148[0x8];
     void* m150; // +0x150
+    void* collideStage3(hknpSimulationThreadContext* apArg2, void* apArg3);
 };
 
 struct hknpWorld
@@ -394,7 +395,7 @@ void* hknpMultithreadedSimulation_process2ndRoundNarrowPhaseResults(void*, void*
 void* hknpConstraintAtomSolverSetup_ConstraintStates_clearAndDeallocate(void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void* hknpMultithreadedSimulation_collideStage3(hknpMultithreadedSimulation* apArg1, hknpSimulationThreadContext* apArg2, void* apArg3)
+void* hknpMultithreadedSimulation::collideStage3(hknpSimulationThreadContext* apArg2, void* apArg3)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -407,8 +408,8 @@ void* hknpMultithreadedSimulation_collideStage3(hknpMultithreadedSimulation* apA
     }
     hknpWorld* value3 = apArg2->m_world;
     hknpCollisionCacheManager* value4 = apArg2->m_world->m1f0;
-    hknpMultithreadedSimulation_processNarrowPhaseResults(apArg1, apArg3, apArg2->m_world->m1f0, apArg1->m150);
-    hknpMultithreadedSimulation_process2ndRoundNarrowPhaseResults(apArg1, apArg3, value4, apArg1->m150);
+    hknpMultithreadedSimulation_processNarrowPhaseResults(this, apArg3, apArg2->m_world->m1f0, m150);
+    hknpMultithreadedSimulation_process2ndRoundNarrowPhaseResults(this, apArg3, value4, m150);
     hknpThreadSafetyCheck_acquireReadAccess(&value3->m690);
     hknpThreadSafetyCheck_releaseReadAccess(&value3->m690);
     if (value4->m_crossGridCacheStream_m_numTotalElements != 0)
@@ -418,24 +419,24 @@ void* hknpMultithreadedSimulation_collideStage3(hknpMultithreadedSimulation* apA
         hkBlockStreamBase_Stream_reset(&value4->ma00, apArg2->m_heapAllocator);
         hkBlockStreamBase_Stream_reset(&value4->mb00, apArg2->m_heapAllocator);
     }
-    hknpConstraintAtomSolverSetup_ConstraintStates_clearAndDeallocate(&apArg1->m110);
-    int value14 = apArg1->m_activeConstraintGroups_m_capacityAndFlags;
-    apArg1->m_activeConstraintGroups_m_size = 0;
+    hknpConstraintAtomSolverSetup_ConstraintStates_clearAndDeallocate(&m110);
+    int value14 = m_activeConstraintGroups_m_capacityAndFlags;
+    m_activeConstraintGroups_m_size = 0;
     if (value14 >= 0)
     {
-        ((Object7*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_activeConstraintGroups_m_data, ((value14 & 0x3fffffff) + (value14 & 0x3fffffff) * 2) * 4);
+        ((Object7*)hkContainerHeapAllocator_s_alloc)->vf4(m_activeConstraintGroups_m_data, ((value14 & 0x3fffffff) + (value14 & 0x3fffffff) * 2) * 4);
     }
-    apArg1->m_activeConstraintGroups_m_data = 0;
-    apArg1->m_activeConstraintGroups_m_capacityAndFlags = 0x80000000;
-    int value16 = (&apArg1->m_reactivatedConstraintGroups_m_capacityAndFlags)[0];
-    apArg1->m_reactivatedConstraintGroups_m_size = 0;
+    m_activeConstraintGroups_m_data = 0;
+    m_activeConstraintGroups_m_capacityAndFlags = 0x80000000;
+    int value16 = (&m_reactivatedConstraintGroups_m_capacityAndFlags)[0];
+    m_reactivatedConstraintGroups_m_size = 0;
     if (value16 >= 0)
     {
-        ((Object7*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_reactivatedConstraintGroups_m_data, ((value16 & 0x3fffffff) + (value16 & 0x3fffffff) * 2) * 4);
+        ((Object7*)hkContainerHeapAllocator_s_alloc)->vf4(m_reactivatedConstraintGroups_m_data, ((value16 & 0x3fffffff) + (value16 & 0x3fffffff) * 2) * 4);
     }
-    apArg1->m_reactivatedConstraintGroups_m_data = 0;
-    apArg1->m_reactivatedConstraintGroups_m_capacityAndFlags = 0x80000000;
-    apArg1->m_nextStage = 3;
+    m_reactivatedConstraintGroups_m_data = 0;
+    m_reactivatedConstraintGroups_m_capacityAndFlags = 0x80000000;
+    m_nextStage = 3;
     if (result->m8 < result->m18)
     {
         Object2* value18 = result->m8;
@@ -443,7 +444,7 @@ void* hknpMultithreadedSimulation_collideStage3(hknpMultithreadedSimulation* apA
         value18->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value18->m10;
     }
-    return apArg1->m150;
+    return m150;
 }
 }   // namespace ns_hknpMultithreadedSimulation_collideStage3
 
@@ -484,6 +485,7 @@ struct hknpMultithreadedSimulation
     int m_nextStage; // +0x8
     uint8_t padc[0x184];
     void* m_solverTask; // +0x190
+    void solveStage1(void* apArg2, void* apArg3, void* apArg4);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -510,7 +512,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hknpMultithreadedSimulation_solveStage1(hknpMultithreadedSimulation* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void hknpMultithreadedSimulation::solveStage1(void* apArg2, void* apArg3, void* apArg4)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -532,12 +534,12 @@ void hknpMultithreadedSimulation_solveStage1(hknpMultithreadedSimulation* apArg1
     {
         value7 = 0;
     }
-    if (apArg1->m_solverTask != 0 && apArg1->m_solverTask != value7)
+    if (m_solverTask != 0 && m_solverTask != value7)
     {
-        HkRemoveReference(apArg1->m_solverTask);
+        HkRemoveReference(m_solverTask);
     }
-    apArg1->m_solverTask = value7;
-    apArg1->m_nextStage = 4;
+    m_solverTask = value7;
+    m_nextStage = 4;
     if (result->m8 < result->m18)
     {
         Object2* value8 = result->m8;

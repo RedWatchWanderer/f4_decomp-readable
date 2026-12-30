@@ -98,12 +98,13 @@ struct NiObject
     virtual void Unk1E();
     virtual void Unk1F();
     virtual void Unk20(RequestData& data);
+    void* Clone();
 };
 
-void* NiObject_Clone(NiObject* target)
+void* NiObject::Clone()
 {
     RequestData data;
-    void* result = target->Unk1A(data);
-    target->Unk20(data);
+    void* result = Unk1A(data);
+    Unk20(data);
     return result;
 }

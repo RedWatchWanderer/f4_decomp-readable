@@ -193,6 +193,7 @@ struct BSRotAccumTransfInterpolator
 	unsigned int u4c;
 	unsigned int u50;
 	unsigned int PrevKeyRot_m_fZ;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -206,13 +207,13 @@ struct Arg1
 
 void NiTransformInterpolator_CopyMembers();
 
-void BSRotAccumTransfInterpolator_CopyMembers(BSRotAccumTransfInterpolator* apThis, Arg1* apArg1)
+void BSRotAccumTransfInterpolator::CopyMembers(Arg1* apArg1)
 {
 	NiTransformInterpolator_CopyMembers();
-	apArg1->u48 = apThis->u48;
-	apArg1->u4c = apThis->u4c;
-	apArg1->u50 = apThis->u50;
-	unsigned int u542 = apThis->PrevKeyRot_m_fZ;
+	apArg1->u48 = u48;
+	apArg1->u4c = u4c;
+	apArg1->u50 = u50;
+	unsigned int u542 = PrevKeyRot_m_fZ;
 	apArg1->u54 = u542;
 }
 }   // namespace ns_BSRotAccumTransfInterpolator_CopyMembers

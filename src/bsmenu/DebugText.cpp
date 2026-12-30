@@ -1387,14 +1387,15 @@ struct Color
 	unsigned char Channels_Green;
 	unsigned char Channels_Red;
 	unsigned char Channels_Alpha;
+    void SetRGBAFloat(float afArg1, float afArg2, float afArg3, float afArg4);
 };
 
-void Scaleform_Render_Color_SetRGBAFloat(Color* apThis, float afArg1, float afArg2, float afArg3, float afArg4)
+void Color::SetRGBAFloat(float afArg1, float afArg2, float afArg3, float afArg4)
 {
-	apThis->Channels_Red = (unsigned char)((__int64)(afArg1 * 255.0f));
-	apThis->Channels_Green = (unsigned char)((__int64)(afArg2 * 255.0f));
-	apThis->Channels_Blue = (unsigned char)((__int64)(afArg3 * 255.0f));
-	apThis->Channels_Alpha = (unsigned char)((__int64)(afArg4 * 255.0f));
+	Channels_Red = (unsigned char)((__int64)(afArg1 * 255.0f));
+	Channels_Green = (unsigned char)((__int64)(afArg2 * 255.0f));
+	Channels_Blue = (unsigned char)((__int64)(afArg3 * 255.0f));
+	Channels_Alpha = (unsigned char)((__int64)(afArg4 * 255.0f));
 }
 }   // namespace ns_Scaleform_Render_Color_SetRGBAFloat
 
@@ -1407,13 +1408,14 @@ struct Color
 	unsigned char Channels_Blue;
 	unsigned char Channels_Green;
 	unsigned char Channels_Red;
+    void SetRGBFloat(float afArg1, float afArg2, float afArg3);
 };
 
-void Scaleform_Render_Color_SetRGBFloat(Color* apThis, float afArg1, float afArg2, float afArg3)
+void Color::SetRGBFloat(float afArg1, float afArg2, float afArg3)
 {
-	apThis->Channels_Red = (unsigned char)((__int64)(afArg1 * 255.0f));
-	apThis->Channels_Green = (unsigned char)((__int64)(afArg2 * 255.0f));
-	apThis->Channels_Blue = (unsigned char)((__int64)(afArg3 * 255.0f));
+	Channels_Red = (unsigned char)((__int64)(afArg1 * 255.0f));
+	Channels_Green = (unsigned char)((__int64)(afArg2 * 255.0f));
+	Channels_Blue = (unsigned char)((__int64)(afArg3 * 255.0f));
 }
 }   // namespace ns_Scaleform_Render_Color_SetRGBFloat
 

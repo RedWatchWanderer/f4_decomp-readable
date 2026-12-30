@@ -105,15 +105,16 @@ struct BGSSaveLoadThread {
     bool busy;
     uint8_t unk52[0x2e];
     TaskQueue queue;
+    void ExecuteTask();
 };
 
-void BGSSaveLoadThread_ExecuteTask(BGSSaveLoadThread* self)
+void BGSSaveLoadThread::ExecuteTask()
 {
-    self->busy = true;
+    busy = true;
 
     Task task;
 
-    while (self->queue.GetTask(&task)) {
+    while (queue.GetTask(&task)) {
         uint32_t op = task.op;
         bool closed = false;
         bool deleteFile = false;
@@ -148,7 +149,7 @@ void BGSSaveLoadThread_ExecuteTask(BGSSaveLoadThread* self)
         }
     }
 
-    self->busy = false;
+    busy = false;
 }
 }   // namespace ns_BGSSaveLoadThread_ExecuteTask
 

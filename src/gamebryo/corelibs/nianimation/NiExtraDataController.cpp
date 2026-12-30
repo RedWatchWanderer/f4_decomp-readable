@@ -46,6 +46,7 @@ struct NiExtraDataController
 {
 	char pad00[0x50];
 	Member50_Object k50;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct BSFixedString
@@ -62,10 +63,10 @@ struct Arg1
 void NiSingleInterpController_CopyMembers();
 void BSFixedString_operator_assign(void*, void*);
 
-void NiExtraDataController_CopyMembers(NiExtraDataController* apThis, Arg1* apArg1)
+void NiExtraDataController::CopyMembers(Arg1* apArg1)
 {
 	NiSingleInterpController_CopyMembers();
-	BSFixedString_operator_assign(&apArg1->k50, &apThis->k50);
+	BSFixedString_operator_assign(&apArg1->k50, &k50);
 }
 }   // namespace ns_NiExtraDataController_CopyMembers
 
@@ -816,19 +817,20 @@ struct NiExtraDataController {
     uint8_t unk40[0x10];
     void* m_kExtraDataName;
     NiExtraData* m_spExtraData;
+    void GetExtraDataPointerFromName();
 };
 
-void NiExtraDataController_GetExtraDataPointerFromName(NiExtraDataController* holder)
+void NiExtraDataController::GetExtraDataPointerFromName()
 {
-    NiExtraData* found = (NiExtraData*)NiObjectNET_GetExtraData(holder->m_pkTarget, &holder->m_kExtraDataName);
-    NiExtraData* previous = holder->m_spExtraData;
+    NiExtraData* found = (NiExtraData*)NiObjectNET_GetExtraData(m_pkTarget, &m_kExtraDataName);
+    NiExtraData* previous = m_spExtraData;
 
     if (previous != found)
     {
         if (found != 0)
             _InterlockedIncrement(&found->m_uiRefCount);
 
-        holder->m_spExtraData = found;
+        m_spExtraData = found;
 
         if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
             previous->unk08();
@@ -860,13 +862,14 @@ struct NiExtraDataController
 {
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
+    void SetExtraDataName();
 };
 
 void BSFixedString_operator_assign(void*);
 
-void NiExtraDataController_SetExtraDataName(NiExtraDataController* apArg1)
+void NiExtraDataController::SetExtraDataName()
 {
-    BSFixedString_operator_assign(&apArg1->m50);
+    BSFixedString_operator_assign(&m50);
 }
 }   // namespace ns_NiExtraDataController_SetExtraDataName
 

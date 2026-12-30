@@ -282,15 +282,16 @@ struct KinectEvent {
     bool bDisabled;        // 34
     char unk35[3];
     char second[8];      // 38
+    void Init(void* first, void* second);
 };
 
 // src: reasoned; resets the event value, copies both names (BSFixedString_operator_assign) and clears the handled flag. Name unknown.
-void KinectEvent_Init(KinectEvent* event, void* first, void* second)
+void KinectEvent::Init(void* first, void* second)
 {
-    event->eHandled = 0;
-    BSFixedString_operator_assign(event->first, first);
-    BSFixedString_operator_assign(event->second, second);
-    event->bDisabled = false;
+    eHandled = 0;
+    BSFixedString_operator_assign(this->first, first);
+    BSFixedString_operator_assign(this->second, second);
+    bDisabled = false;
 }
 }   // namespace ns_KinectEvent_Init
 
@@ -433,6 +434,7 @@ namespace ns_BSInputEventQueue_AddThumbstickEvent {
 struct BSInputEventQueue {
     uint8_t unk00[0xbd8];
     uint8_t unkBD8[8];
+    void AddThumbstickEvent(int a, int b, float x, float y, int c, int d);
 };
 
 struct Item;
@@ -441,13 +443,13 @@ Item* BSInputEventQueue_GetCachedEvent_ThumbstickEvent(BSInputEventQueue* owner,
 void ThumbstickEvent_Init(Item* item, int a, int b, float x, float y, int c, int d);
 void BSInputEventQueue_PushOntoInputQueue(BSInputEventQueue* owner, Item* item);
 
-void BSInputEventQueue_AddThumbstickEvent(BSInputEventQueue* owner, int a, int b, float x, float y, int c, int d)
+void BSInputEventQueue::AddThumbstickEvent(int a, int b, float x, float y, int c, int d)
 {
-    Item* item = BSInputEventQueue_GetCachedEvent_ThumbstickEvent(owner, 4, owner->unkBD8, 6);
+    Item* item = BSInputEventQueue_GetCachedEvent_ThumbstickEvent(this, 4, unkBD8, 6);
     if (item)
     {
         ThumbstickEvent_Init(item, a, b, x, y, c, d);
-        BSInputEventQueue_PushOntoInputQueue(owner, item);
+        BSInputEventQueue_PushOntoInputQueue(this, item);
     }
 }
 }   // namespace ns_BSInputEventQueue_AddThumbstickEvent
@@ -510,6 +512,7 @@ struct BSInputEventQueue
 {
 	char pad00[0xe18];
 	KinectEvent ke18;
+    void AddKinectEvent(unsigned __int64 auiArg1, unsigned __int64 auiArg2);
 };
 
 struct Member28_Result0
@@ -536,16 +539,16 @@ Result0* BSInputEventQueue_GetCachedEvent_KinectEvent(BSInputEventQueue*, unsign
 void BSFixedString_operator_assign(void*, unsigned __int64);
 void BSInputEventQueue_PushOntoInputQueue(BSInputEventQueue*, Result0*);
 
-void BSInputEventQueue_AddKinectEvent(BSInputEventQueue* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void BSInputEventQueue::AddKinectEvent(unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	Result0* kinectEvent = BSInputEventQueue_GetCachedEvent_KinectEvent(apThis, 6, &apThis->ke18, 3);
+	Result0* kinectEvent = BSInputEventQueue_GetCachedEvent_KinectEvent(this, 6, &ke18, 3);
 	if (kinectEvent)
 	{
 	kinectEvent->u24 = 0;
 	BSFixedString_operator_assign(&kinectEvent->k28, auiArg1);
 	BSFixedString_operator_assign(&kinectEvent->k38, auiArg2);
 	kinectEvent->u34 = 0;
-	BSInputEventQueue_PushOntoInputQueue(apThis, kinectEvent);
+	BSInputEventQueue_PushOntoInputQueue(this, kinectEvent);
 	}
 }
 }   // namespace ns_BSInputEventQueue_AddKinectEvent

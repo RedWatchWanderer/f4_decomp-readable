@@ -337,6 +337,7 @@ public:
 struct RootMH
 {
 	SysAlloc* p0;
+    void DestroyHeap(MemoryHeapMH* apArg1);
 };
 
 class SysAlloc
@@ -352,12 +353,12 @@ public:
 
 void Scaleform_HeapMH_AllocEngineMH_FreeAll(unsigned __int64);
 
-void Scaleform_HeapMH_RootMH_DestroyHeap(RootMH* apThis, MemoryHeapMH* apArg1)
+void RootMH::DestroyHeap(MemoryHeapMH* apArg1)
 {
 	unsigned __int64 u182 = apArg1->SelfSize;
 	Scaleform_HeapMH_AllocEngineMH_FreeAll(apArg1->pEngine);
 	apArg1->V0(0);
-	apThis->p0->V4(apArg1, u182, 8);
+	p0->V4(apArg1, u182, 8);
 }
 }   // namespace ns_Scaleform_HeapMH_RootMH_DestroyHeap
 

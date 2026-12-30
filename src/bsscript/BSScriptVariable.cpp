@@ -311,6 +311,7 @@ struct StructPtr {
 struct Variable {
     TypeInfo VarType;
     uint64_t uiValue;
+    void FromStruct(const StructPtr* apValue);
 };
 
 extern __declspec(thread) int etMemContextS[1];
@@ -320,15 +321,15 @@ extern "C" void BSScript_Variable_Cleanup(Variable* self);
 
 struct GuardHolder { int saved; };
 
-void BSScript_Variable_FromStruct(Variable* self, const StructPtr* apValue)
+void Variable::FromStruct(const StructPtr* apValue)
 {
-    if (BSScript_TypeInfo_GetRawType(&self->VarType) == 7) {
+    if (BSScript_TypeInfo_GetRawType(&VarType) == 7) {
         GuardHolder holder;
         holder.saved = etMemContextS[0];
         etMemContextS[0] = 0x12;
-        BSScript_Variable_Cleanup(self);
-        if (&self->uiValue) {
-            self->uiValue = reinterpret_cast<uint64_t>(apValue->pPtr);
+        BSScript_Variable_Cleanup(this);
+        if (&uiValue) {
+            uiValue = reinterpret_cast<uint64_t>(apValue->pPtr);
             Struct* value = apValue->pPtr;
             if (value)
                 _InterlockedIncrement(&value->refCount);
@@ -737,12 +738,13 @@ struct Variable {
     return !raw ||
            ((type.isArray() || raw == 1 || raw == 6 || raw == 7) && !data);
   }
+    unsigned CountRefsToRef(const void *target, VisitedSet &visited, unsigned depth) const;
 };
 // src: Script variable reference traversal through objects, structures and
 // arrays.
-unsigned BSScript_Variable_CountRefsToRef(const Variable *input, const void *target,
-                       VisitedSet &visited, unsigned depth) {
-  const Variable &value = *input;
+unsigned Variable::CountRefsToRef(const void *target,
+                       VisitedSet &visited, unsigned depth) const {
+  const Variable &value = *this;
   unsigned count = 0;
   if (!value.isNone()) {
     unsigned raw = value.type.rawType();
@@ -1274,6 +1276,8 @@ public:
     virtual void Slot3B();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
+public:
+    void PostErrorToLogger(char* text, uint32_t flags);
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_312354d4_vftable;
@@ -1283,14 +1287,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_312354d4(IVirtualMachine* target, char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_312354d4_vftable;
     message.text = text;
     BSFixedString_ctor(&message.name);
-    target->Report(&message, flags);
+    Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -1368,6 +1372,8 @@ public:
     virtual void Slot3B();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
+public:
+    void PostErrorToLogger(char* text, uint32_t flags);
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_37f85511_vftable;
@@ -1377,14 +1383,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_37f85511(IVirtualMachine* target, char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_37f85511_vftable;
     message.text = text;
     BSFixedString_ctor(&message.name);
-    target->Report(&message, flags);
+    Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -1462,6 +1468,8 @@ public:
     virtual void Slot3B();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
+public:
+    void PostErrorToLogger(char* text, uint32_t flags);
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_vftable;
@@ -1471,14 +1479,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_4db643e3(IVirtualMachine* target, char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_vftable;
     message.text = text;
     BSFixedString_ctor(&message.name);
-    target->Report(&message, flags);
+    Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -1556,6 +1564,8 @@ public:
     virtual void Slot3B();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
+public:
+    void PostErrorToLogger(char* text, uint32_t flags);
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_659ba9f0_vftable;
@@ -1565,14 +1575,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_659ba9f0(IVirtualMachine* target, char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_659ba9f0_vftable;
     message.text = text;
     BSFixedString_ctor(&message.name);
-    target->Report(&message, flags);
+    Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -1650,6 +1660,8 @@ public:
     virtual void Slot3B();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
+public:
+    void PostErrorToLogger(char* text, uint32_t flags);
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_vftable;
@@ -1659,14 +1671,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_e0c11438(IVirtualMachine* target, char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_vftable;
     message.text = text;
     BSFixedString_ctor(&message.name);
-    target->Report(&message, flags);
+    Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }

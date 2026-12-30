@@ -824,12 +824,13 @@ struct PlayerControls
 	char pad00[0x254];
 	float CameraAutoRotationX;
 	float CameraAutoRotationY;
+    void SetCameraAutoRotation(float afArg1, float afArg2);
 };
 
-void PlayerControls_SetCameraAutoRotation(PlayerControls* apThis, float afArg1, float afArg2)
+void PlayerControls::SetCameraAutoRotation(float afArg1, float afArg2)
 {
-	apThis->CameraAutoRotationX = afArg1;
-	apThis->CameraAutoRotationY = afArg2;
+	CameraAutoRotationX = afArg1;
+	CameraAutoRotationY = afArg2;
 }
 }   // namespace ns_PlayerControls_SetCameraAutoRotation
 
@@ -963,6 +964,8 @@ public:
     uint8_t unk0000[0x1C0];   // 0x000, fields this function does not touch
     IdArray ActionInterestedActorA;              // 0x1C0
     BSSpinLock lock;          // 0x1D8
+public:
+    void RegisterActor(uint32_t const& id);
 };
 
 // Holds the spin lock for the length of one operation.  src: reasoned name
@@ -997,11 +1000,11 @@ public:
     }
 };
 
-void PlayerControls_RegisterActor(PlayerControls* collection, uint32_t const& id)
+void PlayerControls::RegisterActor(uint32_t const& id)
 {
     LockScope scope;
-    scope.Enter(collection->lock);
-    collection->ActionInterestedActorA.Append(id);
+    scope.Enter(lock);
+    ActionInterestedActorA.Append(id);
     scope.Leave();
 }
 }   // namespace ns_PlayerControls_RegisterActor
@@ -1192,6 +1195,7 @@ struct PlayerControls
 	char pad1f8[0x28];
 	AttackBlockHandler* pAttackHandler;
 	RunHandler* pRunHandler;
+    void Revert();
 };
 
 class SprintHandler
@@ -1248,11 +1252,11 @@ public:
 	virtual void V11(unsigned int);
 };
 
-void PlayerControls_Revert(PlayerControls* apThis)
+void PlayerControls::Revert()
 {
-	apThis->pSprintHandler->V11(0);
-	apThis->pAttackHandler->V11(0);
-	apThis->pRunHandler->V11(0);
+	pSprintHandler->V11(0);
+	pAttackHandler->V11(0);
+	pRunHandler->V11(0);
 }
 }   // namespace ns_PlayerControls_Revert
 
@@ -2775,6 +2779,8 @@ class AIProcess {
 public:
     uint32_t f00;       // +0x00
     long refc;          // +0x04
+public:
+    int ForEachEquippedWeapon(void* arFunctor);
 };
 
 extern void* AIProcess_GetEquippedItemArrayLock(void*);
@@ -2782,16 +2788,16 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1e2adfbd(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_165fdcca(AIProcess* self, void* arFunctor)
+int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 {
     void* q = arFunctor;
     char c = '+';
-    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(self);
+    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(this);
     if (obj) {
         BSSpinLock_Lock(obj, 0);
     }
     int res;
-    void* t = AIProcess_GetEquippedItemArray(self);
+    void* t = AIProcess_GetEquippedItemArray(this);
     if (t) {
         void* pr[2] = { &c, &q };
         res = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1e2adfbd(t, pr);
@@ -5667,10 +5673,11 @@ struct PlayerInputHandler
     int unk10;
     int unk14;
     unsigned char InQuickContainer;
+    void SetInQuickContainer(unsigned char value);
 };
-void PlayerInputHandler_SetInQuickContainer(PlayerInputHandler* record, unsigned char value)
+void PlayerInputHandler::SetInQuickContainer(unsigned char value)
 {
-    record->InQuickContainer = value;
+    InQuickContainer = value;
 }
 }   // namespace ns_PlayerInputHandler_SetInQuickContainer
 
@@ -5681,10 +5688,11 @@ struct BSInputEventUser
     int unk00;
     int unk04;
     unsigned char InputEventHandlingEnabled;
+    void SetInputEventHandlingEnabled(unsigned char value);
 };
-void BSInputEventUser_SetInputEventHandlingEnabled(BSInputEventUser* record, unsigned char value)
+void BSInputEventUser::SetInputEventHandlingEnabled(unsigned char value)
 {
-    record->InputEventHandlingEnabled = value;
+    InputEventHandlingEnabled = value;
 }
 }   // namespace ns_BSInputEventUser_SetInputEventHandlingEnabled
 
@@ -5709,10 +5717,11 @@ struct HeldStateHandler
     int unk1c;
     unsigned char bHeldStateActive;
     unsigned char bTriggerReleaseEvent;
+    void SetTriggerForceRelease(unsigned char value);
 };
-void HeldStateHandler_SetTriggerForceRelease(HeldStateHandler* record, unsigned char value)
+void HeldStateHandler::SetTriggerForceRelease(unsigned char value)
 {
-    record->bTriggerReleaseEvent = value;
+    bTriggerReleaseEvent = value;
 }
 }   // namespace ns_HeldStateHandler_SetTriggerForceRelease
 

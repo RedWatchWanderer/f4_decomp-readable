@@ -1438,6 +1438,7 @@ struct BSScaleformAllocatorPaged
 {
     uint8_t pad0[0x18];
     SysAllocMapper* pAllocator; // +0x18
+    void Alloc();
 };
 
 struct SysAllocMapper
@@ -1450,9 +1451,9 @@ struct SysAllocMapper
 };
 
 
-void BSScaleformAllocatorPaged_Alloc(BSScaleformAllocatorPaged* apArg1)
+void BSScaleformAllocatorPaged::Alloc()
 {
-    apArg1->pAllocator->vf4();
+    pAllocator->vf4();
 }
 }   // namespace ns_BSScaleformAllocatorPaged_Alloc
 
@@ -1680,6 +1681,7 @@ struct BSScaleformAllocatorPaged
 {
     uint8_t pad0[0x18];
     SysAllocMapper* pAllocator; // +0x18
+    void Free();
 };
 
 struct SysAllocMapper
@@ -1693,9 +1695,9 @@ struct SysAllocMapper
 };
 
 
-void BSScaleformAllocatorPaged_Free(BSScaleformAllocatorPaged* apArg1)
+void BSScaleformAllocatorPaged::Free()
 {
-    apArg1->pAllocator->vf5();
+    pAllocator->vf5();
 }
 }   // namespace ns_BSScaleformAllocatorPaged_Free
 
@@ -1796,6 +1798,7 @@ struct BSScaleformAllocatorPaged
 {
     uint8_t pad0[0x18];
     SysAllocMapper* pAllocator; // +0x18
+    void GetFootprint();
 };
 
 struct SysAllocMapper
@@ -1815,9 +1818,9 @@ struct SysAllocMapper
 };
 
 
-void BSScaleformAllocatorPaged_GetFootprint(BSScaleformAllocatorPaged* apArg1)
+void BSScaleformAllocatorPaged::GetFootprint()
 {
-    apArg1->pAllocator->vf11();
+    pAllocator->vf11();
 }
 }   // namespace ns_BSScaleformAllocatorPaged_GetFootprint
 
@@ -1830,6 +1833,7 @@ struct BSScaleformAllocatorPaged
 {
     uint8_t pad0[0x18];
     SysAllocMapper* pAllocator; // +0x18
+    void GetInfo();
 };
 
 struct SysAllocMapper
@@ -1841,9 +1845,9 @@ struct SysAllocMapper
 };
 
 
-void BSScaleformAllocatorPaged_GetInfo(BSScaleformAllocatorPaged* apArg1)
+void BSScaleformAllocatorPaged::GetInfo()
 {
-    apArg1->pAllocator->vf3();
+    pAllocator->vf3();
 }
 }   // namespace ns_BSScaleformAllocatorPaged_GetInfo
 
@@ -2009,6 +2013,7 @@ struct BSScaleformAllocatorPaged
 {
     uint8_t pad0[0x18];
     SysAllocMapper* pAllocator; // +0x18
+    void GetUsedSpace();
 };
 
 struct SysAllocMapper
@@ -2029,9 +2034,9 @@ struct SysAllocMapper
 };
 
 
-void BSScaleformAllocatorPaged_GetUsedSpace(BSScaleformAllocatorPaged* apArg1)
+void BSScaleformAllocatorPaged::GetUsedSpace()
 {
-    apArg1->pAllocator->vf12();
+    pAllocator->vf12();
 }
 }   // namespace ns_BSScaleformAllocatorPaged_GetUsedSpace
 
@@ -2156,12 +2161,13 @@ struct BSScaleformAllocatorPaged
     __int64 m_f1;
     __int64 Mapper;
     SysAllocMapper* pAllocator;
+    bool ReallocInPlace(void* p, unsigned __int64 a, unsigned __int64 b, unsigned __int64 c);
 };
 
 // src: PC_PDB_2019 0x142113670
-bool BSScaleformAllocatorPaged_ReallocInPlace(BSScaleformAllocatorPaged* self, void* p, unsigned __int64 a, unsigned __int64 b, unsigned __int64 c)
+bool BSScaleformAllocatorPaged::ReallocInPlace(void* p, unsigned __int64 a, unsigned __int64 b, unsigned __int64 c)
 {
-    return self->pAllocator->ReallocInPlace(p, a, b, c);
+    return pAllocator->ReallocInPlace(p, a, b, c);
 }
 }   // namespace ns_BSScaleformAllocatorPaged_ReallocInPlace
 
@@ -2267,12 +2273,13 @@ struct StateBag
     virtual void vf0();
     virtual void vf1();
     virtual void vf2(int, void*);
+    void SetAS3Support(void* apArg2);
 };
 
 
-void Scaleform_GFx_StateBag_SetAS3Support(StateBag* apArg1, void* apArg2)
+void StateBag::SetAS3Support(void* apArg2)
 {
-    apArg1->vf2(0x27, apArg2);
+    vf2(0x27, apArg2);
 }
 }   // namespace ns_Scaleform_GFx_StateBag_SetAS3Support
 
@@ -2338,12 +2345,13 @@ struct StateBag
     virtual void vf0();
     virtual void vf1();
     virtual void vf2(int, void*);
+    void SetFontLib(void* apArg2);
 };
 
 
-void Scaleform_GFx_StateBag_SetFontLib(StateBag* apArg1, void* apArg2)
+void StateBag::SetFontLib(void* apArg2)
 {
-    apArg1->vf2(0x14, apArg2);
+    vf2(0x14, apArg2);
 }
 }   // namespace ns_Scaleform_GFx_StateBag_SetFontLib
 
@@ -2356,12 +2364,13 @@ struct StateBag
     virtual void vf0();
     virtual void vf1();
     virtual void vf2(int, void*);
+    void SetFontMap(void* apArg2);
 };
 
 
-void Scaleform_GFx_StateBag_SetFontMap(StateBag* apArg1, void* apArg2)
+void StateBag::SetFontMap(void* apArg2)
 {
-    apArg1->vf2(0x17, apArg2);
+    vf2(0x17, apArg2);
 }
 }   // namespace ns_Scaleform_GFx_StateBag_SetFontMap
 
@@ -2374,12 +2383,13 @@ struct StateBag
     virtual void vf0();
     virtual void vf1();
     virtual void vf2(int, void*);
+    void SetImageCreator(void* apArg2);
 };
 
 
-void Scaleform_GFx_StateBag_SetImageCreator(StateBag* apArg1, void* apArg2)
+void StateBag::SetImageCreator(void* apArg2)
 {
-    apArg1->vf2(0xe, apArg2);
+    vf2(0xe, apArg2);
 }
 }   // namespace ns_Scaleform_GFx_StateBag_SetImageCreator
 
@@ -2392,12 +2402,13 @@ struct StateBag
     virtual void vf0();
     virtual void vf1();
     virtual void vf2(int, void*);
+    void SetTranslator(void* apArg2);
 };
 
 
-void Scaleform_GFx_StateBag_SetTranslator(StateBag* apArg1, void* apArg2)
+void StateBag::SetTranslator(void* apArg2)
 {
-    apArg1->vf2(1, apArg2);
+    vf2(1, apArg2);
 }
 }   // namespace ns_Scaleform_GFx_StateBag_SetTranslator
 

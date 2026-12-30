@@ -217,6 +217,7 @@ struct BSNavmeshBounds
     void* pVertices; // +0x20
     unsigned short uiNumTriangles; // +0x28
     unsigned short uiNumVertices; // +0x2a
+    void Clear();
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -225,36 +226,36 @@ void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 void ScrapHeap_Deallocate(void*, void*);
 
-void BSNavmeshBounds_Clear(BSNavmeshBounds* apArg1)
+void BSNavmeshBounds::Clear()
 {
-    apArg1->BoundingBoxMin_x = 0xff7fffff;
-    apArg1->BoundingBoxMin_y = 0xff7fffff;
-    (&apArg1->BoundingBoxMin_z)[0] = 0xff7fffff;
-    apArg1->BoundingBoxMax_x = 0x7f7fffff;
-    apArg1->BoundingBoxMax_y = 0x7f7fffff;
-    (&apArg1->BoundingBoxMax_z)[0] = 0x7f7fffff;
-    if (apArg1->pTriangles != 0)
+    BoundingBoxMin_x = 0xff7fffff;
+    BoundingBoxMin_y = 0xff7fffff;
+    (&BoundingBoxMin_z)[0] = 0xff7fffff;
+    BoundingBoxMax_x = 0x7f7fffff;
+    BoundingBoxMax_y = 0x7f7fffff;
+    (&BoundingBoxMax_z)[0] = 0x7f7fffff;
+    if (pTriangles != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* result2 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-        ScrapHeap_Deallocate(result2, apArg1->pTriangles);
-        apArg1->pTriangles = 0;
+        ScrapHeap_Deallocate(result2, pTriangles);
+        pTriangles = 0;
     }
-    apArg1->uiNumTriangles = 0;
-    if (apArg1->pVertices != 0)
+    uiNumTriangles = 0;
+    if (pVertices != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* result5 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-        ScrapHeap_Deallocate(result5, apArg1->pVertices);
-        apArg1->pVertices = 0;
+        ScrapHeap_Deallocate(result5, pVertices);
+        pVertices = 0;
     }
-    apArg1->uiNumVertices = 0;
+    uiNumVertices = 0;
 }
 }   // namespace ns_BSNavmeshBounds_Clear
 
@@ -286,6 +287,7 @@ struct BSNavmeshBounds
     void* pVertices;
     uint16_t uiNumTriangles;
     uint16_t uiNumVertices;
+    void CopyTo(BSNavmeshBounds* dest) const;
 };
 
 static inline ScrapHeap* GetScrapHeap()
@@ -296,14 +298,14 @@ static inline ScrapHeap* GetScrapHeap()
     return MemoryManager_Instance_cbuffer.GetThreadScrapHeap();
 }
 
-void BSNavmeshBounds_CopyTo(const BSNavmeshBounds* source, BSNavmeshBounds* dest)
+void BSNavmeshBounds::CopyTo(BSNavmeshBounds* dest) const
 {
-    dest->BoundingBoxMin_x = source->BoundingBoxMin_x;
-    dest->BoundingBoxMin_y = source->BoundingBoxMin_y;
-    dest->BoundingBoxMin_z = source->BoundingBoxMin_z;
-    dest->BoundingBoxMax_x = source->BoundingBoxMax_x;
-    dest->BoundingBoxMax_y = source->BoundingBoxMax_y;
-    dest->BoundingBoxMax_z = source->BoundingBoxMax_z;
+    dest->BoundingBoxMin_x = BoundingBoxMin_x;
+    dest->BoundingBoxMin_y = BoundingBoxMin_y;
+    dest->BoundingBoxMin_z = BoundingBoxMin_z;
+    dest->BoundingBoxMax_x = BoundingBoxMax_x;
+    dest->BoundingBoxMax_y = BoundingBoxMax_y;
+    dest->BoundingBoxMax_z = BoundingBoxMax_z;
 
     if (dest->pVertices) {
         ScrapHeap_Deallocate(GetScrapHeap(), dest->pVertices);
@@ -314,18 +316,18 @@ void BSNavmeshBounds_CopyTo(const BSNavmeshBounds* source, BSNavmeshBounds* dest
         dest->pTriangles = 0;
     }
 
-    dest->uiNumTriangles = source->uiNumTriangles;
-    if (source->uiNumTriangles) {
-        uint32_t size = source->uiNumTriangles * 6;
+    dest->uiNumTriangles = uiNumTriangles;
+    if (uiNumTriangles) {
+        uint32_t size = uiNumTriangles * 6;
         dest->pTriangles = ScrapHeap_Allocate(GetScrapHeap(), size, 8);
-        memcpy_s(dest->pTriangles, size, source->pTriangles, size);
+        memcpy_s(dest->pTriangles, size, pTriangles, size);
     }
 
-    dest->uiNumVertices = source->uiNumVertices;
-    if (source->uiNumVertices) {
-        uint32_t size = source->uiNumTriangles * 12;
+    dest->uiNumVertices = uiNumVertices;
+    if (uiNumVertices) {
+        uint32_t size = uiNumTriangles * 12;
         dest->pVertices = ScrapHeap_Allocate(GetScrapHeap(), size, 8);
-        memcpy_s(dest->pVertices, size, source->pVertices, size);
+        memcpy_s(dest->pVertices, size, pVertices, size);
     }
 }
 }   // namespace ns_BSNavmeshBounds_CopyTo
@@ -562,29 +564,30 @@ struct BSCompressedNavmeshBounds {
     void* pVertices;
     uint8_t uiNumTriangles;
     uint8_t uiNumVertices;
+    void CopyTo(BSCompressedNavmeshBounds* dest);
 };
 
-void BSCompressedNavmeshBounds_CopyTo(BSCompressedNavmeshBounds* source, BSCompressedNavmeshBounds* dest)
+void BSCompressedNavmeshBounds::CopyTo(BSCompressedNavmeshBounds* dest)
 {
-    dest->BoundingBoxMin_x = source->BoundingBoxMin_x;
-    dest->BoundingBoxMin_y = source->BoundingBoxMin_y;
-    dest->BoundingBoxMin_z = source->BoundingBoxMin_z;
-    dest->BoundingBoxMax_x = source->BoundingBoxMax_x;
-    dest->BoundingBoxMax_y = source->BoundingBoxMax_y;
-    dest->BoundingBoxMax_z = source->BoundingBoxMax_z;
+    dest->BoundingBoxMin_x = BoundingBoxMin_x;
+    dest->BoundingBoxMin_y = BoundingBoxMin_y;
+    dest->BoundingBoxMin_z = BoundingBoxMin_z;
+    dest->BoundingBoxMax_x = BoundingBoxMax_x;
+    dest->BoundingBoxMax_y = BoundingBoxMax_y;
+    dest->BoundingBoxMax_z = BoundingBoxMax_z;
 
-    dest->uiNumTriangles = source->uiNumTriangles;
-    if (source->uiNumTriangles != 0) {
-        Element* first = new Element[source->uiNumTriangles];
+    dest->uiNumTriangles = uiNumTriangles;
+    if (uiNumTriangles != 0) {
+        Element* first = new Element[uiNumTriangles];
         dest->pTriangles = first;
-        memcpy_s(first, source->uiNumTriangles * sizeof(Element), source->pTriangles, source->uiNumTriangles * sizeof(Element));
+        memcpy_s(first, uiNumTriangles * sizeof(Element), pTriangles, uiNumTriangles * sizeof(Element));
     }
 
-    dest->uiNumVertices = source->uiNumVertices;
-    if (source->uiNumVertices != 0) {
-        Element* second = new Element[source->uiNumVertices];
+    dest->uiNumVertices = uiNumVertices;
+    if (uiNumVertices != 0) {
+        Element* second = new Element[uiNumVertices];
         dest->pVertices = second;
-        memcpy_s(second, source->uiNumVertices * sizeof(Element), source->pVertices, source->uiNumVertices * sizeof(Element));
+        memcpy_s(second, uiNumVertices * sizeof(Element), pVertices, uiNumVertices * sizeof(Element));
     }
 }
 }   // namespace ns_BSCompressedNavmeshBounds_CopyTo
@@ -1204,9 +1207,11 @@ class EditorNavMeshBounds {
 public:
     BSScrapArray<EditorNavMeshBoundsVertex*> m_Vertices;
     BSScrapArray<EditorNavMeshBoundsTriangle*> m_Triangles;
+public:
+    bool IsOutsideVert(EditorNavMeshBoundsVertex const* apVertex);
 };
 
-bool EditorNavMeshBounds_IsOutsideVert(EditorNavMeshBounds* pThis, EditorNavMeshBoundsVertex const* apVertex)
+bool EditorNavMeshBounds::IsOutsideVert(EditorNavMeshBoundsVertex const* apVertex)
 {
     for (unsigned int i = 0; i < apVertex->m_Triangles.GetSize(); ++i)
     {
@@ -1957,14 +1962,15 @@ struct BSPathingStreamWrite {
     virtual void Unused4();
     virtual void Unused5();
     virtual void WriteUInt16(uint16_t value);
+    bool Write(const uint16_t* values);
 };
 
 // Writes the three 16-bit values to the stream (its seventh virtual function); answers true.
-bool BSPathingStreamWrite_Write_BSNavmeshBounds_NavMeshBoundsTriangle(BSPathingStreamWrite* stream, const uint16_t* values)
+bool BSPathingStreamWrite::Write(const uint16_t* values)
 {
-    stream->WriteUInt16(values[0]);
-    stream->WriteUInt16(values[1]);
-    stream->WriteUInt16(values[2]);
+    WriteUInt16(values[0]);
+    WriteUInt16(values[1]);
+    WriteUInt16(values[2]);
     return true;
 }
 }   // namespace ns_BSPathingStreamWrite_Write_BSNavmeshBounds_NavMeshBoundsTriangle

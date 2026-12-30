@@ -419,16 +419,17 @@ struct VertexData {
     unsigned int m_uint16Stride;
     unsigned int m_uint8Stride;
 
+    void setSize(int n);
 };
 
-void hkxVertexBuffer_VertexData_setSize(VertexData* self, int n)
+void VertexData::setSize(int n)
 {
-    self->m_numVerts = n;
-    setSizeRaw(&self->m_uint8Data, self->m_uint8Stride * n, 1);
-    setSizeRaw(&self->m_uint16Data, (self->m_uint16Stride * n) >> 1, 2);
-    setSizeRaw(&self->m_uint32Data, (self->m_uint32Stride * n) >> 2, 4);
-    setSizeRaw(&self->m_floatData, (self->m_floatStride * n) >> 2, 4);
-    setSizeRaw(&self->m_vectorData, (self->m_vectorStride * n) >> 2, 4);
+    m_numVerts = n;
+    setSizeRaw(&m_uint8Data, m_uint8Stride * n, 1);
+    setSizeRaw(&m_uint16Data, (m_uint16Stride * n) >> 1, 2);
+    setSizeRaw(&m_uint32Data, (m_uint32Stride * n) >> 2, 4);
+    setSizeRaw(&m_floatData, (m_floatStride * n) >> 2, 4);
+    setSizeRaw(&m_vectorData, (m_vectorStride * n) >> 2, 4);
 }
 }   // namespace ns_hkxVertexBuffer_VertexData_setSize
 
@@ -448,16 +449,17 @@ struct VertexData
     unsigned int m_uint32Stride;            // 0x5c
     unsigned int m_uint16Stride;            // 0x60
     unsigned int m_uint8Stride;             // 0x64
+    void expandBy(int n);
 };
 
-void hkxVertexBuffer_VertexData_expandBy(VertexData* self, int n)
+void VertexData::expandBy(int n)
 {
-    self->m_numVerts += n;
-    self->m_uint8Data.expandBy(self->m_uint8Stride * n);
-    self->m_uint16Data.expandBy(self->m_uint16Stride * n / 2);
-    self->m_uint32Data.expandBy(self->m_uint32Stride * n / 4);
-    self->m_floatData.expandBy(self->m_floatStride * n / 4);
-    self->m_vectorData.expandBy(self->m_vectorStride * n / 4);
+    m_numVerts += n;
+    m_uint8Data.expandBy(m_uint8Stride * n);
+    m_uint16Data.expandBy(m_uint16Stride * n / 2);
+    m_uint32Data.expandBy(m_uint32Stride * n / 4);
+    m_floatData.expandBy(m_floatStride * n / 4);
+    m_vectorData.expandBy(m_vectorStride * n / 4);
 }
 }   // namespace ns_hkxVertexBuffer_VertexData_expandBy
 

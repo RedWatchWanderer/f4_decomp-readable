@@ -625,14 +625,15 @@ struct DialogueCameraState {
     float CamRotation_x;  // 1f4
     float CamRotation_y;  // 1f8
     float CamRotation_z;  // 1fc
+    void SetCameraRotation(float x, float y, float z);
 };
 
 // src: reasoned name. Stores the three floats at +0x1f4.
-void DialogueCameraState_SetCameraRotation(DialogueCameraState* record, float x, float y, float z)
+void DialogueCameraState::SetCameraRotation(float x, float y, float z)
 {
-    record->CamRotation_x = x;
-    record->CamRotation_y = y;
-    record->CamRotation_z = z;
+    CamRotation_x = x;
+    CamRotation_y = y;
+    CamRotation_z = z;
 }
 }   // namespace ns_DialogueCameraState_SetCameraRotation
 
@@ -700,15 +701,16 @@ namespace ns_DialogueCameraState_SetPlayOpening {
 struct DialogueCameraState {
     char unk0[0x219];
     bool bPlayOpening;  // 219
+    void SetPlayOpening(bool flag);
 };
 
 extern bool bDialgoueCameraPlayShootCameras_uValue_str;  // whether the flag may change
 
 // src: reasoned name. Stores the flag at +0x219 while bDialgoueCameraPlayShootCameras_uValue_str allows it.
-void DialogueCameraState_SetPlayOpening(DialogueCameraState* record, bool flag)
+void DialogueCameraState::SetPlayOpening(bool flag)
 {
     if (bDialgoueCameraPlayShootCameras_uValue_str) {
-        record->bPlayOpening = flag;
+        bPlayOpening = flag;
     }
 }
 }   // namespace ns_DialogueCameraState_SetPlayOpening
@@ -1822,21 +1824,22 @@ struct DialogueCameraState {
     ReleasedTarget* pCamera;    // 148
     char unk150[0x78];
     void* pCameraPath;        // 1C8
+    void ClearCurrentCamera(bool full);
 };
 
 void BGSCameraShot_FreeCamera(ReleasedTarget* target);  // lets the target go
 
 // src: reasoned name. Lets the target go and clears it with its data; a full reset also clears the extra fields.
-void DialogueCameraState_ClearCurrentCamera(DialogueCameraState* carrier, bool full)
+void DialogueCameraState::ClearCurrentCamera(bool full)
 {
-    if (carrier->pCamera) {
-        BGSCameraShot_FreeCamera(carrier->pCamera);
+    if (pCamera) {
+        BGSCameraShot_FreeCamera(pCamera);
     }
-    carrier->pCamera = 0;
-    carrier->targetData = 0;
+    pCamera = 0;
+    targetData = 0;
     if (full) {
-        carrier->pCameraPath = 0;
-        carrier->pCameraList = 0;
+        pCameraPath = 0;
+        pCameraList = 0;
     }
 }
 }   // namespace ns_DialogueCameraState_ClearCurrentCamera

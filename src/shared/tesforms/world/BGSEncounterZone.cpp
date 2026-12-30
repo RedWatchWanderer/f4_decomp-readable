@@ -392,12 +392,14 @@ public:
 	virtual void V13(unsigned int);
 	char pad08[0x30];
 	unsigned int GameData_iDetachTime;
+public:
+    void SetDetachTime(unsigned int auiArg1);
 };
 
-void BGSEncounterZone_SetDetachTime(BGSEncounterZone* apThis, unsigned int auiArg1)
+void BGSEncounterZone::SetDetachTime(unsigned int auiArg1)
 {
-	apThis->GameData_iDetachTime = (unsigned int)auiArg1;
-	apThis->V13(0x80000000);
+	GameData_iDetachTime = (unsigned int)auiArg1;
+	V13(0x80000000);
 }
 }   // namespace ns_BGSEncounterZone_SetDetachTime
 
@@ -479,20 +481,21 @@ struct BGSEncounterZone
     uint32_t GameData_iDetachTime;
     uint32_t GameData_iAttachTime;
     uint32_t GameData_iResetTime;
+    void SetAttachTime(uint32_t value);
 };
 
 
 bool TESObjectCELL_CheckShouldReset(uint32_t requested, uint32_t previous, uint32_t mode);
 
-void BGSEncounterZone_SetAttachTime(BGSEncounterZone* display, uint32_t value)
+void BGSEncounterZone::SetAttachTime(uint32_t value)
 {
-    BGSLocation* source = display->Data_pLocation;
-    display->GameData_iAttachTime = value;
-    if (TESObjectCELL_CheckShouldReset(value, display->GameData_iDetachTime, source ? source->bCleared : 0))
+    BGSLocation* source = Data_pLocation;
+    GameData_iAttachTime = value;
+    if (TESObjectCELL_CheckShouldReset(value, GameData_iDetachTime, source ? source->bCleared : 0))
     {
-        display->GameData_iResetTime = value;
+        GameData_iResetTime = value;
     }
-    return display->vtable->refresh(display, 0x80000000u);
+    return vtable->refresh(this, 0x80000000u);
 }
 }   // namespace ns_BGSEncounterZone_SetAttachTime
 
@@ -534,12 +537,14 @@ public:
 	virtual void V13(unsigned int);
 	char pad08[0x3c];
 	unsigned short GameData_sZoneLevel;
+public:
+    void SetZoneLevel(unsigned short auiArg1);
 };
 
-void BGSEncounterZone_SetZoneLevel(BGSEncounterZone* apThis, unsigned short auiArg1)
+void BGSEncounterZone::SetZoneLevel(unsigned short auiArg1)
 {
-	apThis->GameData_sZoneLevel = (unsigned short)auiArg1;
-	apThis->V13(0x80000000);
+	GameData_sZoneLevel = (unsigned short)auiArg1;
+	V13(0x80000000);
 }
 }   // namespace ns_BGSEncounterZone_SetZoneLevel
 
@@ -621,6 +626,7 @@ struct BGSEncounterZone
     uint32_t GameData_iDetachTime;
     uint8_t unk3C[8];
     uint16_t GameData_sZoneLevel;
+    bool ShouldReset();
 };
 
 struct EntryContext;
@@ -631,16 +637,16 @@ extern EntryContext* BSTSingletonSDMBase_pinstanceS_Calendar;
 uint32_t Calendar_GetHoursPassed(EntryContext* context);
 bool TESObjectCELL_CheckShouldReset(uint32_t key, uint32_t value, uint8_t ownerValue);
 
-bool BGSEncounterZone_ShouldReset(BGSEncounterZone* entry)
+bool BGSEncounterZone::ShouldReset()
 {
-    if (entry != BGSEncounterZone_pNoZone)
+    if (this != BGSEncounterZone_pNoZone)
     {
-        if (entry->Data_cFlags & 1)
+        if (Data_cFlags & 1)
             return false;
-        if (entry->GameData_sZoneLevel != 0)
+        if (GameData_sZoneLevel != 0)
         {
-            uint32_t ownerValue = entry->Data_pLocation ? entry->Data_pLocation->bCleared : 0;
-            uint32_t value = entry->GameData_iDetachTime;
+            uint32_t ownerValue = Data_pLocation ? Data_pLocation->bCleared : 0;
+            uint32_t value = GameData_iDetachTime;
             return TESObjectCELL_CheckShouldReset(Calendar_GetHoursPassed(BSTSingletonSDMBase_pinstanceS_Calendar), value, static_cast<uint8_t>(ownerValue));
         }
     }
@@ -1325,10 +1331,11 @@ struct BGSEncounterZone {
     uint16_t unk30;
     uint8_t Data_cFlags;
     uint8_t Data_cMaxLevel;
+    unsigned int QMaxLevel();
 };
 
-unsigned int BGSEncounterZone_QMaxLevel(BGSEncounterZone* self) {
-    return self->Data_cMaxLevel;
+unsigned int BGSEncounterZone::QMaxLevel() {
+    return Data_cMaxLevel;
 }
 }   // namespace ns_BGSEncounterZone_QMaxLevel
 
@@ -1343,10 +1350,11 @@ struct BGSEncounterZone {
     uint64_t Data_pLocation;
     uint8_t Data_iOwnerRank;
     uint8_t Data_cMinLevel;
+    unsigned int QMinLevel();
 };
 
-unsigned int BGSEncounterZone_QMinLevel(BGSEncounterZone* self) {
-    return self->Data_cMinLevel;
+unsigned int BGSEncounterZone::QMinLevel() {
+    return Data_cMinLevel;
 }
 }   // namespace ns_BGSEncounterZone_QMinLevel
 
@@ -1405,10 +1413,11 @@ struct BGSEncounterZone
     unsigned char Data_iOwnerRank;
     unsigned char Data_cMinLevel;
     bool flag : 1;
+    bool QNeverReset() const;
 };
-bool BGSEncounterZone_QNeverReset(const BGSEncounterZone* record)
+bool BGSEncounterZone::QNeverReset() const
 {
-    return record->flag;
+    return flag;
 }
 }   // namespace ns_BGSEncounterZone_QNeverReset
 
@@ -1429,10 +1438,11 @@ struct BGSLocation {
     uint64_t pUnreportedCrimeFaction;
     uint64_t pMusicType;
     void* pZone;
+    void SetEncounterZone(void* value);
 };
 
-void BGSLocation_SetEncounterZone(BGSLocation* self, void* value) {
-    self->pZone = value;
+void BGSLocation::SetEncounterZone(void* value) {
+    pZone = value;
 }
 }   // namespace ns_BGSLocation_SetEncounterZone
 

@@ -1248,6 +1248,7 @@ struct UIMessageQueue {
     char field_000[8];
     SmallArray MessagesA;
     BSSpinLock lock;
+    void AddMessage(void* source, int count, Object** objectSlot);
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, int spin);
@@ -1265,13 +1266,13 @@ struct SpinLockGuard {
 };
 
 // Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue_AddMessage_LoadingMenuData(UIMessageQueue* self, void* source, int count, Object** objectSlot)
+void UIMessageQueue::AddMessage(void* source, int count, Object** objectSlot)
 {
-    SpinLockGuard guard(&self->lock);
+    SpinLockGuard guard(&lock);
     UIMessage_SetMenuAndType(*objectSlot, source, count);
     Object* object = *objectSlot;
     *objectSlot = 0;
-    SmallArray* array = &self->MessagesA;
+    SmallArray* array = &MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
     Object** data = (array->allocator.capacity & 0x80000000) ? reinterpret_cast<Object**>(&array->allocator.localData) : static_cast<Object**>(array->allocator.heapData);
@@ -1308,6 +1309,7 @@ struct UIMessageQueue {
     char field_000[8];
     SmallArray MessagesA;
     BSSpinLock lock;
+    void AddMessage(void* source, int count, Object** objectSlot);
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, int spin);
@@ -1325,13 +1327,13 @@ struct SpinLockGuard {
 };
 
 // Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue_AddMessage_RefHandleUIData(UIMessageQueue* self, void* source, int count, Object** objectSlot)
+void UIMessageQueue::AddMessage(void* source, int count, Object** objectSlot)
 {
-    SpinLockGuard guard(&self->lock);
+    SpinLockGuard guard(&lock);
     UIMessage_SetMenuAndType(*objectSlot, source, count);
     Object* object = *objectSlot;
     *objectSlot = 0;
-    SmallArray* array = &self->MessagesA;
+    SmallArray* array = &MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
     Object** data = (array->allocator.capacity & 0x80000000) ? reinterpret_cast<Object**>(&array->allocator.localData) : static_cast<Object**>(array->allocator.heapData);
@@ -1368,6 +1370,7 @@ struct UIMessageQueue {
     char field_000[8];
     SmallArray MessagesA;
     BSSpinLock lock;
+    void AddMessage(void* source, int count, Object** objectSlot);
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, int spin);
@@ -1385,13 +1388,13 @@ struct SpinLockGuard {
 };
 
 // Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue_AddMessage_TESFormUIData(UIMessageQueue* self, void* source, int count, Object** objectSlot)
+void UIMessageQueue::AddMessage(void* source, int count, Object** objectSlot)
 {
-    SpinLockGuard guard(&self->lock);
+    SpinLockGuard guard(&lock);
     UIMessage_SetMenuAndType(*objectSlot, source, count);
     Object* object = *objectSlot;
     *objectSlot = 0;
-    SmallArray* array = &self->MessagesA;
+    SmallArray* array = &MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
     Object** data = (array->allocator.capacity & 0x80000000) ? reinterpret_cast<Object**>(&array->allocator.localData) : static_cast<Object**>(array->allocator.heapData);

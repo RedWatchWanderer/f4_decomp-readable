@@ -175,10 +175,11 @@ struct hclClothInstance
     void* m_simClothInstances[2];              // 0x20
     void* m_buffers[2];                        // 0x30
     hkArray<hclTransformSet*> m_transformSets; // 0x40
+    void setTransformSet(int index, hclTransformSet* transformSet);
 };
 
 // hclClothInstance::setTransformSet  // src: PDB 1.10.155
-void hclClothInstance_setTransformSet(hclClothInstance* self, int index, hclTransformSet* transformSet)
+void hclClothInstance::setTransformSet(int index, hclTransformSet* transformSet)
 {
     if (transformSet->m_count.m_bits.m_memSize != 0)
     {
@@ -192,7 +193,7 @@ void hclClothInstance_setTransformSet(hclClothInstance* self, int index, hclTran
         while (_InterlockedCompareExchange(&transformSet->m_count.m_memSizeAndRefCount, updated, previous) != previous);
     }
 
-    hclTransformSet* previousSet = self->m_transformSets.m_data[index];
+    hclTransformSet* previousSet = m_transformSets.m_data[index];
 
     if (previousSet != nullptr && previousSet->m_count.m_bits.m_memSize != 0)
     {
@@ -209,7 +210,7 @@ void hclClothInstance_setTransformSet(hclClothInstance* self, int index, hclTran
             previousSet->vtable->deleteThisReferencedObject(previousSet);
     }
 
-    self->m_transformSets.m_data[index] = transformSet;
+    m_transformSets.m_data[index] = transformSet;
 }
 }   // namespace ns_hclClothInstance_setTransformSet
 

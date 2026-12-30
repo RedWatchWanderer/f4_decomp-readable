@@ -161,17 +161,18 @@ struct NiNode
     void** m_kChildren_m_pBase;
     uint8_t unk130[0x2];
     uint16_t m_kChildren_m_usSize;
+    uint32_t ForEachChild(void* context);
 };
 
-uint32_t NiNode_ForEachChild_CELLJobs_TransUpdateFunctor(NiNode* container, void* context)
+uint32_t NiNode::ForEachChild(void* context)
 {
     uint32_t index = 0;
     uint32_t result = 1;
     do
     {
-        if (index >= container->m_kChildren_m_usSize)
+        if (index >= m_kChildren_m_usSize)
             break;
-        void* entry = container->m_kChildren_m_pBase[index];
+        void* entry = m_kChildren_m_pBase[index];
         if (entry != 0)
             result = CELLJobs_TransUpdateFunctor_operator_call(context, entry);
         ++index;
@@ -1132,16 +1133,17 @@ struct TESObjectCELL {
     BSTArrayBase entryCount;
     uint8_t field_84[0x3c];
     BSSpinLock lock;
+    int ForEachReference(void* context);
 };
 
-int TESObjectCELL_ForEachReference_BuildTeleportDoorsA(TESObjectCELL* owner, void* context)
+int TESObjectCELL::ForEachReference(void* context)
 {
-    BSSpinLock* lock = &owner->lock;
+    BSSpinLock* lock = &this->lock;
     BSSpinLock_Lock(lock, NULL);
 
     int result = 1;
-    for (uint32_t i = owner->entryCount.size - 1; static_cast<int>(i) >= 0 && result == 1; --i) {
-        void** entries = static_cast<void**>(owner->entries.data);
+    for (uint32_t i = entryCount.size - 1; static_cast<int>(i) >= 0 && result == 1; --i) {
+        void** entries = static_cast<void**>(this->entries.data);
         result = BuildTeleportDoorsA_operator_call(context, &entries[i]);
     }
 
@@ -1215,6 +1217,7 @@ struct TESObjectCELL
     ReferenceArray ReferencesA;
     uint8_t collectionMetadata[0x38];
     BSSpinLock kSpinLock;
+    VisitResult ForEachReference(ReferenceVisitor* visitor);
 };
 
 struct ReferenceLockScope
@@ -1233,13 +1236,13 @@ struct ReferenceLockScope
     }
 };
 
-VisitResult TESObjectCELL_ForEachReference_PickRandomTeleportDoorInSpaceFunctor(TESObjectCELL* collection, ReferenceVisitor* visitor)
+VisitResult TESObjectCELL::ForEachReference(ReferenceVisitor* visitor)
 {
     ReferenceLockScope scope;
-    scope.Enter(&collection->kSpinLock);
+    scope.Enter(&kSpinLock);
     VisitResult result = Continue;
-    for (int32_t index = collection->ReferencesA.count - 1; index >= 0 && result == Continue; --index)
-        result = PickRandomTeleportDoorInSpaceFunctor_operator_call(visitor, collection->ReferencesA.At(index));
+    for (int32_t index = ReferencesA.count - 1; index >= 0 && result == Continue; --index)
+        result = PickRandomTeleportDoorInSpaceFunctor_operator_call(visitor, ReferencesA.At(index));
     scope.Leave();
     return result;
 }
@@ -1256,16 +1259,17 @@ struct TESObjectCELL {
     BSTArrayBase entryCount;
     uint8_t field_84[0x3c];
     BSSpinLock lock;
+    int ForEachReference(void* context);
 };
 
-int TESObjectCELL_ForEachReference_TestRefs(TESObjectCELL* owner, void* context)
+int TESObjectCELL::ForEachReference(void* context)
 {
-    BSSpinLock* lock = &owner->lock;
+    BSSpinLock* lock = &this->lock;
     BSSpinLock_Lock(lock, NULL);
 
     int result = 1;
-    for (uint32_t i = owner->entryCount.size - 1; static_cast<int>(i) >= 0 && result == 1; --i) {
-        void** entries = static_cast<void**>(owner->entries.data);
+    for (uint32_t i = entryCount.size - 1; static_cast<int>(i) >= 0 && result == 1; --i) {
+        void** entries = static_cast<void**>(this->entries.data);
         result = TestRefs_operator_call(context, &entries[i]);
     }
 
@@ -8307,11 +8311,12 @@ struct TESObjectCELL
 {
     uint8_t unknown000[0xd0];
     LOADED_CELL_DATA* pLoadedData;
+    TESObjectCELL* ActorNode();
 };
 
-TESObjectCELL* TESObjectCELL_ActorNode(TESObjectCELL* object)
+TESObjectCELL* TESObjectCELL::ActorNode()
 {
-    LOADED_CELL_DATA* inner = object->pLoadedData;
+    LOADED_CELL_DATA* inner = pLoadedData;
     TESObjectCELL* result = nullptr;
     if (inner != nullptr && inner->spCell3D != nullptr)
     {
@@ -11728,12 +11733,13 @@ struct TESObjectCELL
 {
     uint8_t unk00[0x40];
     FlagBits unk40;       // 0x40
+    uint8_t GetFullySeen() const;
 };
 
 // Reports whether the low flag bit is set.
-uint8_t TESObjectCELL_GetFullySeen(const TESObjectCELL* self)
+uint8_t TESObjectCELL::GetFullySeen() const
 {
-    return self->unk40.unkbit0;
+    return unk40.unkbit0;
 }
 }   // namespace ns_TESObjectCELL_GetFullySeen
 
@@ -11755,10 +11761,11 @@ struct TESForm
     unsigned __int64 unk00;
     unsigned __int64 SourceFiles;
     unsigned int iFormFlags;
+    unsigned char GetInPlaceableWater() const;
 };
-unsigned char TESForm_GetInPlaceableWater(const TESForm* record)
+unsigned char TESForm::GetInPlaceableWater() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->iFormFlags >> 6);
+    unsigned char bits = static_cast<unsigned char>(iFormFlags >> 6);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESForm_GetInPlaceableWater
@@ -11827,9 +11834,10 @@ namespace ns_TESWaterSystem_GetLastWaterCell {
 struct TESWaterSystem {
     char m_pad_0x0[0x110];
     void* pLastWaterCell;
+    void* GetLastWaterCell();
 };
 
-void* TESWaterSystem_GetLastWaterCell(TESWaterSystem* self) { return self->pLastWaterCell; }
+void* TESWaterSystem::GetLastWaterCell() { return pLastWaterCell; }
 }   // namespace ns_TESWaterSystem_GetLastWaterCell
 
 // @f4 0x1403dafe0
@@ -11837,9 +11845,10 @@ namespace ns_TESObjectCELL_GetLoadedData {
 struct TESObjectCELL {
     char m_pad_0x0[0xd0];
     void* pLoadedData;
+    void* GetLoadedData();
 };
 
-void* TESObjectCELL_GetLoadedData(TESObjectCELL* self) { return self->pLoadedData; }
+void* TESObjectCELL::GetLoadedData() { return pLoadedData; }
 }   // namespace ns_TESObjectCELL_GetLoadedData
 
 // @f4 0x1403daff0
@@ -12228,12 +12237,13 @@ struct Data
 {
     char unk00[0x60];
     NiNode* PhysicsNode;
+    void GetPhysicsNode(NiNode** slot);
 };
 
-void BGSCombinedCellGeometryDB_Data_GetPhysicsNode(Data* holder, NiNode** slot)
+void Data::GetPhysicsNode(NiNode** slot)
 {
     NiNode* previous = *slot;
-    NiNode* incoming = holder->PhysicsNode;
+    NiNode* incoming = PhysicsNode;
 
     if (previous != incoming)
     {
@@ -12288,6 +12298,7 @@ struct Data
 {
 	char pad00[0x38];
 	Member38_Object k38;
+    void GetRootNode(unsigned int auiArg1, unsigned __int64 auiArg2);
 };
 
 struct Local8
@@ -12299,9 +12310,9 @@ struct Local8
 void BSCRC32_GenerateCRC_2(void*, unsigned int, unsigned int);
 void BSTScatterTableKernel_GetAt_NiPointer_NiNode(void*, unsigned __int64, unsigned int, void*, unsigned __int64);
 
-void BGSCombinedCellGeometryDB_Data_GetRootNode(Data* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+void Data::GetRootNode(unsigned int auiArg1, unsigned __int64 auiArg2)
 {
-	Member38_Object* t = &apThis->k38;
+	Member38_Object* t = &k38;
 	Local8 kLocal8;
 	BSCRC32_GenerateCRC_2(&kLocal8, auiArg1, 0);
 	BSTScatterTableKernel_GetAt_NiPointer_NiNode(t, t->u20, kLocal8.u0, &auiArg1, auiArg2);

@@ -268,23 +268,24 @@ struct CombatMovementRequest {
 // The owner holding one reference-counted slot.  src: reasoned name
 struct CombatBehaviorContextMovementRequest {
     CombatMovementRequest* spRequest;       // +0x00
+    void LoadGame(void* arg);
 };
 
 extern "C" void CombatStaticBlackboard_LoadGame_CombatBehaviorContextMovementRequest(CombatBehaviorContextMovementRequest* self);
 extern "C" void* CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(void* arg);
 
 // Rebinds the owner's reference-counted object.  src: reasoned name
-void CombatBehaviorContextMovementRequest_LoadGame(CombatBehaviorContextMovementRequest* self, void* arg)
+void CombatBehaviorContextMovementRequest::LoadGame(void* arg)
 {
-    CombatStaticBlackboard_LoadGame_CombatBehaviorContextMovementRequest(self);
+    CombatStaticBlackboard_LoadGame_CombatBehaviorContextMovementRequest(this);
 
     CombatMovementRequest* object = (CombatMovementRequest*)CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(arg);
-    CombatMovementRequest* previous = self->spRequest;
+    CombatMovementRequest* previous = spRequest;
     if (previous != object) {
         if (object != NULL)
             _InterlockedIncrement((long*)&object->m_uiRefCount);
 
-        self->spRequest = object;
+        spRequest = object;
 
         if (previous != NULL) {
             long count = _InterlockedDecrement((long*)&previous->m_uiRefCount);
@@ -1978,13 +1979,14 @@ struct CombatBehaviorStack {
     char* pBuffer;     // 00
     uint32_t uiBufferSize;  // 08
     uint32_t uiSize;   // 0c
+    void Deallocate();
 };
 
 // src: reasoned name (one instance of a stack pop template). Destroys the top 0x18-byte element and pops it.
-void CombatBehaviorStack_Deallocate_CombatBehaviorAcquireResource(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<StackElement*>(stack->pBuffer + (stack->uiSize - 0x18))->CombatBehaviorAcquireResource_dtor();
-    stack->uiSize -= 0x18;
+    reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x18))->CombatBehaviorAcquireResource_dtor();
+    uiSize -= 0x18;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAcquireResource
 
@@ -2037,6 +2039,7 @@ struct CombatBehaviorStack {
     char* pBuffer;      // 00
     uint32_t uiBufferSize;  // 08
     uint32_t uiSize;    // 0C  byte offset past the top entry
+    void Deallocate();
 };
 
 // src: reasoned name. A stack entry whose first field holds a reference to an object; destroying it releases that
@@ -2055,10 +2058,10 @@ struct ObjectStackEntry {
 
 // src: reasoned name (one instance of a template). Destroys the top 0x8-byte entry, which releases the object it
 // holds, then pops it.
-void CombatBehaviorStack_Deallocate_CombatBehaviorMovementRequest(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<ObjectStackEntry*>(stack->pBuffer + (stack->uiSize - 0x8))->~ObjectStackEntry();
-    stack->uiSize -= 0x8;
+    reinterpret_cast<ObjectStackEntry*>(pBuffer + (uiSize - 0x8))->~ObjectStackEntry();
+    uiSize -= 0x8;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorMovementRequest
 
@@ -2069,15 +2072,16 @@ struct CombatBehaviorStack {
     char* pBuffer;      // 00
     uint32_t uiBufferSize;  // 08
     uint32_t uiSize;    // 0C  byte offset past the top entry
+    void Deallocate();
 };
 
 void CombatBehaviorWaitForMovementRequest_scalar_deleting_dtor(void* entry, uint32_t unk);  // destroys one 0x8-byte entry
 
 // src: reasoned name (one instance of a template). Destroys the top 0x8-byte entry and pops it.
-void CombatBehaviorStack_Deallocate_CombatBehaviorWaitForMovementRequest(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    CombatBehaviorWaitForMovementRequest_scalar_deleting_dtor(stack->pBuffer + (stack->uiSize - 0x8), 0);
-    stack->uiSize -= 0x8;
+    CombatBehaviorWaitForMovementRequest_scalar_deleting_dtor(pBuffer + (uiSize - 0x8), 0);
+    uiSize -= 0x8;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorWaitForMovementRequest
 

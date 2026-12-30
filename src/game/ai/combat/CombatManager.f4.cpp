@@ -155,6 +155,7 @@ struct CombatManager {
     uint16_t CombatGroups_m_usSize;
     char pad3[0x30 - 0x1c];
     BSReadWriteLock CombatGroupLock;
+    void Update(bool skip);
 };
 
 extern __declspec(thread) int etMemContextS;
@@ -201,13 +202,13 @@ inline void ApplyScaled(void* target, void* source, float factor)
     PlayerCharacter_UpdatePlayerCombat(target, VATS_GetPlayerUpdateMult(source) * factor);
 }
 
-void CombatManager_Update(CombatManager* container, bool skip)
+void CombatManager::Update(bool skip)
 {
     AllocationTagScope tag(0x71);
     if (!skip) {
-        LockGuard guard(&container->CombatGroupLock);
-        for (uint32_t index = 0; index < container->CombatGroups_m_usSize; ++index) {
-            Child* child = container->CombatGroups_m_pBase[index];
+        LockGuard guard(&CombatGroupLock);
+        for (uint32_t index = 0; index < CombatGroups_m_usSize; ++index) {
+            Child* child = CombatGroups_m_pBase[index];
             if (child && !CombatGroup_IsEmpty(child)) {
                 CombatGroup_Update(child);
             }

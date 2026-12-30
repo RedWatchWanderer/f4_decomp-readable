@@ -1762,9 +1762,10 @@ namespace ns_PathingRequestFlyAction_SetActionType {
 struct PathingRequestFlyAction {
     char m_pad[0x160];
     int eActionType;
+    void SetActionType(int v);
 };
 
-void PathingRequestFlyAction_SetActionType(PathingRequestFlyAction* self, int v) { self->eActionType = v; }
+void PathingRequestFlyAction::SetActionType(int v) { eActionType = v; }
 }   // namespace ns_PathingRequestFlyAction_SetActionType
 
 // @f4 0x1406da380
@@ -1773,12 +1774,13 @@ struct BGSVisitProceduresInitActorLocation
 {
     uint8_t unk00[0x20];
     uint8_t bAllowMovingToSafePos; // 0x20
+    void SetAllowMovingToSafePos(uint8_t value);
 };
 
 // Sets the 8-bit field at offset 0x20.
-void BGSVisitProceduresInitActorLocation_SetAllowMovingToSafePos(BGSVisitProceduresInitActorLocation* object, uint8_t value)
+void BGSVisitProceduresInitActorLocation::SetAllowMovingToSafePos(uint8_t value)
 {
-    object->bAllowMovingToSafePos = value;
+    bAllowMovingToSafePos = value;
 }
 }   // namespace ns_BGSVisitProceduresInitActorLocation_SetAllowMovingToSafePos
 
@@ -1787,9 +1789,10 @@ namespace ns_PathingRequestFlyAction_SetDisableCollisionChecks {
 struct PathingRequestFlyAction {
     char m_pad[0x190];
     unsigned char bDisableCollisionChecks;
+    void SetDisableCollisionChecks(unsigned char v);
 };
 
-void PathingRequestFlyAction_SetDisableCollisionChecks(PathingRequestFlyAction* self, unsigned char v) { self->bDisableCollisionChecks = v; }
+void PathingRequestFlyAction::SetDisableCollisionChecks(unsigned char v) { bDisableCollisionChecks = v; }
 }   // namespace ns_PathingRequestFlyAction_SetDisableCollisionChecks
 
 // @f4 0x1406da3a0

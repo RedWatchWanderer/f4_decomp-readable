@@ -779,9 +779,10 @@ namespace ns_PipboyPlayerInfoData_QDataObject {
 struct PipboyPlayerInfoData {
     char m_pad_0x0[0x100];
     void* rPlayerInfoObject;
+    void* QDataObject();
 };
 
-void* PipboyPlayerInfoData_QDataObject(PipboyPlayerInfoData* self) { return self->rPlayerInfoObject; }
+void* PipboyPlayerInfoData::QDataObject() { return rPlayerInfoObject; }
 }   // namespace ns_PipboyPlayerInfoData_QDataObject
 
 // @f4 0x140c3bd10

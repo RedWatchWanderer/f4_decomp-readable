@@ -1589,16 +1589,17 @@ struct WaitConditionImpl
 {
     uint8_t unk00[0x28];
     EventPoolEntry* freeList;
+    EventPoolEntry* GetNewEvent();
 };
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-EventPoolEntry* Scaleform_WaitConditionImpl_GetNewEvent(WaitConditionImpl* pool)
+EventPoolEntry* WaitConditionImpl::GetNewEvent()
 {
-    EventPoolEntry* node = pool->freeList;
+    EventPoolEntry* node = freeList;
     if (node != 0)
     {
-        pool->freeList = node->next;
+        freeList = node->next;
         return node;
     }
 
@@ -2064,13 +2065,14 @@ struct WaitCondition;
 struct WaitCondition
 {
     void* pImpl; // +0x0
+    void NotifyAll();
 };
 
 void Scaleform_WaitConditionImpl_NotifyAll(void*);
 
-void Scaleform_WaitCondition_NotifyAll(WaitCondition* apArg1)
+void WaitCondition::NotifyAll()
 {
-    Scaleform_WaitConditionImpl_NotifyAll(apArg1->pImpl);
+    Scaleform_WaitConditionImpl_NotifyAll(pImpl);
 }
 }   // namespace ns_Scaleform_WaitCondition_NotifyAll
 
@@ -2948,11 +2950,12 @@ struct Mutex
     uint64_t unk10;
     uint64_t unk18;
     MutexImpl* lock;
+    bool TryLock();
 };
 
-bool Scaleform_Mutex_TryLock(Mutex* owner)
+bool Mutex::TryLock()
 {
-    MutexImpl* lock = owner->lock;
+    MutexImpl* lock = this->lock;
     if (WaitForSingleObject(lock->handle, 0) != WAIT_OBJECT_0)
         return false;
     ++lock->count;
@@ -2990,13 +2993,14 @@ struct Mutex
 {
     uint8_t pad0[0x20];
     void* m20; // +0x20
+    void Unlock();
 };
 
 void Scaleform_MutexImpl_Unlock(void*, void*);
 
-void Scaleform_Mutex_Unlock(Mutex* apArg1)
+void Mutex::Unlock()
 {
-    Scaleform_MutexImpl_Unlock(apArg1->m20, apArg1);
+    Scaleform_MutexImpl_Unlock(m20, this);
 }
 }   // namespace ns_Scaleform_Mutex_Unlock
 
@@ -3045,13 +3049,14 @@ struct WaitCondition;
 struct WaitCondition
 {
     void* m0; // +0x0
+    void Wait();
 };
 
 void Scaleform_WaitConditionImpl_Wait(void*);
 
-void Scaleform_WaitCondition_Wait(WaitCondition* apArg1)
+void WaitCondition::Wait()
 {
-    Scaleform_WaitConditionImpl_Wait(apArg1->m0);
+    Scaleform_WaitConditionImpl_Wait(m0);
 }
 }   // namespace ns_Scaleform_WaitCondition_Wait
 

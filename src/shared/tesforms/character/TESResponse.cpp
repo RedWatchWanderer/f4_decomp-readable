@@ -905,13 +905,14 @@ struct TESResponse
 {
 	char pad00[0x14];
 	unsigned short FaceArchetype;
+    void GetAnimFaceArchType();
 };
 
 void BGSKeyword_GetTypedKeywordByIndex(unsigned int, unsigned int);
 
-void TESResponse_GetAnimFaceArchType(TESResponse* apThis)
+void TESResponse::GetAnimFaceArchType()
 {
-	BGSKeyword_GetTypedKeywordByIndex(0xf, apThis->FaceArchetype);
+	BGSKeyword_GetTypedKeywordByIndex(0xf, FaceArchetype);
 }
 }   // namespace ns_TESResponse_GetAnimFaceArchType
 
@@ -923,15 +924,16 @@ struct TESResponse
 {
 	char pad00[0x14];
 	unsigned short FaceArchetype;
+    void SetAnimFaceArchType(unsigned __int64 auiArg1);
 };
 
 unsigned short BGSKeyword_GetIndexForTypedKeyword(unsigned __int64, unsigned int);
 
-void TESResponse_SetAnimFaceArchType(TESResponse* apThis, unsigned __int64 auiArg1)
+void TESResponse::SetAnimFaceArchType(unsigned __int64 auiArg1)
 {
 	unsigned short indexForTypedKeyword = BGSKeyword_GetIndexForTypedKeyword(auiArg1, 0xf);
 	unsigned __int64 v0 = indexForTypedKeyword;
-	apThis->FaceArchetype = (unsigned short)v0;
+	FaceArchetype = (unsigned short)v0;
 }
 }   // namespace ns_TESResponse_SetAnimFaceArchType
 
@@ -5430,10 +5432,11 @@ struct TESTopicInfo {
     uint64_t pParentTopic;
     uint64_t pResetGlobal;
     void* pDataInfo;
+    void* QDataInfo();
 };
 
-void* TESTopicInfo_QDataInfo(TESTopicInfo* self) {
-    return self->pDataInfo;
+void* TESTopicInfo::QDataInfo() {
+    return pDataInfo;
 }
 }   // namespace ns_TESTopicInfo_QDataInfo
 
@@ -5482,10 +5485,11 @@ namespace ns_TESResponse_QNext {
 struct TESResponse {
     uint64_t ResponseText;
     void* pNext;
+    void* QNext();
 };
 
-void* TESResponse_QNext(TESResponse* self) {
-    return self->pNext;
+void* TESResponse::QNext() {
+    return pNext;
 }
 }   // namespace ns_TESResponse_QNext
 

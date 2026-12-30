@@ -586,6 +586,7 @@ struct TESQuest
 	Type1_70* pAliasesA_pBuffer;
 	char pad78[0x40];
 	unsigned __int64 hAliasedHandlesA_pBuffer;
+    void ForEachRefInCollection(unsigned __int64 auiArg1, unsigned int auiArg2);
 };
 
 struct Type1_70
@@ -612,19 +613,19 @@ extern unsigned __int64 BGSRefAlias_CollType;
 unsigned int TESQuest_GetAliasIndex_uint(TESQuest*, unsigned int);
 void BSTArray_ForEach_lambda_1a7bc838(unsigned __int64, unsigned __int64);
 
-void TESQuest_ForEachRefInCollection_lambda_1a7bc838(TESQuest* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
+void TESQuest::ForEachRefInCollection(unsigned __int64 auiArg1, unsigned int auiArg2)
 {
-	unsigned int uint = TESQuest_GetAliasIndex_uint(apThis, (unsigned int)auiArg2);
+	unsigned int uint = TESQuest_GetAliasIndex_uint(this, (unsigned int)auiArg2);
 	if ((unsigned int)uint != 0xffffffff)
 	{
 	unsigned int v0 = (unsigned int)uint;
-	Elem2_0* v1 = apThis->pAliasesA_pBuffer->a0[(unsigned __int64)(v0)];
+	Elem2_0* v1 = pAliasesA_pBuffer->a0[(unsigned __int64)(v0)];
 	if (v1)
 	{
 	Result1* r1 = v1->V3();
 	if (r1->u0 == BGSRefAlias_CollType)
 	{
-	BSTArray_ForEach_lambda_1a7bc838(apThis->hAliasedHandlesA_pBuffer + (((unsigned __int64)v0 * 3) * 8), auiArg1);
+	BSTArray_ForEach_lambda_1a7bc838(hAliasedHandlesA_pBuffer + (((unsigned __int64)v0 * 3) * 8), auiArg1);
 	}
 	}
 	}
@@ -644,6 +645,7 @@ struct TESQuest
 	Type1_70* pAliasesA_pBuffer;
 	char pad78[0x40];
 	unsigned __int64 hAliasedHandlesA_pBuffer;
+    void ForEachRefInCollection(unsigned __int64 auiArg1, unsigned int auiArg2);
 };
 
 struct Type1_70
@@ -670,19 +672,19 @@ extern unsigned __int64 BGSRefAlias_CollType;
 unsigned int TESQuest_GetAliasIndex_uint(TESQuest*, unsigned int);
 void BSTArray_ForEach_lambda_d437f942(unsigned __int64, unsigned __int64);
 
-void TESQuest_ForEachRefInCollection_lambda_d437f942(TESQuest* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
+void TESQuest::ForEachRefInCollection(unsigned __int64 auiArg1, unsigned int auiArg2)
 {
-	unsigned int uint = TESQuest_GetAliasIndex_uint(apThis, (unsigned int)auiArg2);
+	unsigned int uint = TESQuest_GetAliasIndex_uint(this, (unsigned int)auiArg2);
 	if ((unsigned int)uint != 0xffffffff)
 	{
 	unsigned int v0 = (unsigned int)uint;
-	Elem2_0* v1 = apThis->pAliasesA_pBuffer->a0[(unsigned __int64)(v0)];
+	Elem2_0* v1 = pAliasesA_pBuffer->a0[(unsigned __int64)(v0)];
 	if (v1)
 	{
 	Result1* r1 = v1->V3();
 	if (r1->u0 == BGSRefAlias_CollType)
 	{
-	BSTArray_ForEach_lambda_d437f942(apThis->hAliasedHandlesA_pBuffer + (((unsigned __int64)v0 * 3) * 8), auiArg1);
+	BSTArray_ForEach_lambda_d437f942(hAliasedHandlesA_pBuffer + (((unsigned __int64)v0 * 3) * 8), auiArg1);
 	}
 	}
 	}

@@ -158,6 +158,7 @@ struct hkaSkeletonMapper
 {
     uint8_t pad0[0xb4];
     int m_mapping_m_mappingType; // +0xb4
+    void mapPose(void* apArg2, void* apArg3, int apArg4);
 };
 
 struct Object2
@@ -187,25 +188,25 @@ Object2* hkaPose_getSyncedPoseModelSpace(void*, void*, void*, int);
 Object5* hkaPose_accessSyncedPoseLocalSpace(void*);
 Object4* hkaPose_accessSyncedPoseModelSpace(void*);
 
-void hkaSkeletonMapper_mapPose_hkaPose(hkaSkeletonMapper* apArg1, void* apArg2, void* apArg3, int apArg4)
+void hkaSkeletonMapper::mapPose(void* apArg2, void* apArg3, int apArg4)
 {
-    if (apArg1->m_mapping_m_mappingType == 0)
+    if (m_mapping_m_mappingType == 0)
     {
         Object2* result = (Object2*)(hkaPose_getSyncedPoseModelSpace(apArg2, apArg2, apArg3, apArg4));
         void* value2 = result->m0;
         Object3* result2 = hkaPose_getSyncedPoseLocalSpace(apArg3);
         void* value4 = result2->m0;
         Object4* result3 = hkaPose_accessSyncedPoseModelSpace(apArg3);
-        hkaSkeletonMapper_mapPose_hkQsTransformf(apArg1, value2, value4, result3->m0, apArg4);
+        hkaSkeletonMapper_mapPose_hkQsTransformf(this, value2, value4, result3->m0, apArg4);
     }
     else
     {
-        if (apArg1->m_mapping_m_mappingType == 1)
+        if (m_mapping_m_mappingType == 1)
         {
             Object3* result5 = hkaPose_getSyncedPoseLocalSpace(apArg2);
             void* value8 = result5->m0;
             Object5* result6 = hkaPose_accessSyncedPoseLocalSpace(apArg3);
-            hkaSkeletonMapper_mapPoseLocalSpace(apArg1, value8, result6->m0, 0);
+            hkaSkeletonMapper_mapPoseLocalSpace(this, value8, result6->m0, 0);
         }
     }
 }
@@ -221,13 +222,14 @@ struct hkaSkeletonMapper
     unsigned char m80; // +0x80
     uint8_t pad81[0x33];
     int mb4; // +0xb4
+    void mapExtractedMotion(void* apArg2, void* apArg3);
 };
 
 void hkaSkeletonMapper_setMulWithScaling(int, void*, void*, void*);
 
-void hkaSkeletonMapper_mapExtractedMotion(hkaSkeletonMapper* apArg1, void* apArg2, void* apArg3)
+void hkaSkeletonMapper::mapExtractedMotion(void* apArg2, void* apArg3)
 {
-    hkaSkeletonMapper_setMulWithScaling(apArg1->mb4, apArg3, &apArg1->m80, apArg2);
+    hkaSkeletonMapper_setMulWithScaling(mb4, apArg3, &m80, apArg2);
 }
 }   // namespace ns_hkaSkeletonMapper_mapExtractedMotion
 

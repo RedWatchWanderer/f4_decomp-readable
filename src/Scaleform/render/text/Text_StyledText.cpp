@@ -7565,16 +7565,17 @@ struct TextBuffer
     void* m0; // +0x0
     void* m8; // +0x8
     void* m10; // +0x10
+    int Free();
 };
 
 extern Object* Scaleform_Memory_pGlobalHeap;
 
-int Scaleform_Render_Text_Paragraph_TextBuffer_Free(TextBuffer* apArg1)
+int TextBuffer::Free()
 {
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m0);
-    apArg1->m0 = 0;
-    apArg1->m10 = 0;
-    apArg1->m8 = 0;
+    Scaleform_Memory_pGlobalHeap->vf12(m0);
+    m0 = 0;
+    m10 = 0;
+    m8 = 0;
     return 0;
 }
 }   // namespace ns_Scaleform_Render_Text_Paragraph_TextBuffer_Free
@@ -7606,16 +7607,17 @@ struct Paragraph
     void* m0; // +0x0
     void* m8; // +0x8
     void* m10; // +0x10
+    int FreeText();
 };
 
 extern Object* Scaleform_Memory_pGlobalHeap;
 
-int Scaleform_Render_Text_Paragraph_FreeText(Paragraph* apArg1)
+int Paragraph::FreeText()
 {
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m0);
-    apArg1->m0 = 0;
-    apArg1->m10 = 0;
-    apArg1->m8 = 0;
+    Scaleform_Memory_pGlobalHeap->vf12(m0);
+    m0 = 0;
+    m10 = 0;
+    m8 = 0;
     return 0;
 }
 }   // namespace ns_Scaleform_Render_Text_Paragraph_FreeText
@@ -7852,12 +7854,13 @@ struct StyledText
 {
     uint8_t unknown000[0x18];
     Scaleform_Render_Text_StyledText_GetLastParagraph_Array array;
+    uint64_t GetLastParagraph();
 };
 
-uint64_t Scaleform_Render_Text_StyledText_GetLastParagraph_2(StyledText* object)
+uint64_t StyledText::GetLastParagraph()
 {
-    int64_t index = object->array.count - 1;
-    Scaleform_Render_Text_StyledText_GetLastParagraph_Array* array = &object->array;
+    int64_t index = this->array.count - 1;
+    Scaleform_Render_Text_StyledText_GetLastParagraph_Array* array = &this->array;
     if (array != nullptr && index >= 0 && index < (int32_t)array->count)
         return array->entries[index].value;
     return 0;
@@ -7880,13 +7883,14 @@ struct Paragraph
             return 0;
         return &pText[pos];
     }
+    uint64_t GetLength() const;
 };
 
-uint64_t Scaleform_Render_Text_Paragraph_GetLength(const Paragraph* self)
+uint64_t Paragraph::GetLength() const
 {
-    uint64_t len = self->Size;
-    if (len && *self->GetCharPtrAt(len - 1) == 0)
-        return self->Size - 1;
+    uint64_t len = Size;
+    if (len && *GetCharPtrAt(len - 1) == 0)
+        return Size - 1;
     return len;
 }
 }   // namespace ns_Scaleform_Render_Text_Paragraph_GetLength
@@ -8383,20 +8387,21 @@ struct CharactersIterator
     uint8_t  pad00[0x30];
     TextBuffer*   pText;    // +0x30
     uint64_t CurTextIndex;    // +0x38
+    wchar_t const* GetRemainingTextPtr(uint64_t* out) const;
 };
 
-wchar_t const* Scaleform_Render_Text_Paragraph_CharactersIterator_GetRemainingTextPtr(CharactersIterator const* self, uint64_t* out)
+wchar_t const* CharactersIterator::GetRemainingTextPtr(uint64_t* out) const
 {
-    if (self->pText == 0 || self->CurTextIndex >= self->pText->m_len)
+    if (pText == 0 || CurTextIndex >= pText->m_len)
     {
         *out = 0;
         return 0;
     }
 
     if (out)
-        *out = self->pText->m_len - self->CurTextIndex;
+        *out = pText->m_len - CurTextIndex;
 
-    return self->pText->m_data + self->CurTextIndex;
+    return pText->m_data + CurTextIndex;
 }
 }   // namespace ns_Scaleform_Render_Text_Paragraph_CharactersIterator_GetRemainingTextPtr
 
@@ -9535,13 +9540,14 @@ struct Paragraph
     uint8_t unk00[0x20];
     uint8_t unk20[0x24];
     uint16_t count;
+    void InsertString(void* context, const wchar_t* text, const wchar_t* name, int64_t length);
 };
 
 wchar_t* Scaleform_Render_Text_Paragraph_TextBuffer_CreatePosition(void* table, void* context, const wchar_t* name, int64_t length);
 void Scaleform_RangeDataArray_ExpandRange_Ptr(void* entries, const wchar_t* name, int64_t length);
 extern "C" void Scaleform_Render_Text_Paragraph_SetTermNullFormat(TextBuffer*);
 
-void Scaleform_Render_Text_Paragraph_InsertString(Paragraph* table, void* context, const wchar_t* text, const wchar_t* name, int64_t length)
+void Paragraph::InsertString(void* context, const wchar_t* text, const wchar_t* name, int64_t length)
 {
     if (length == 0)
         return;
@@ -9557,15 +9563,15 @@ void Scaleform_Render_Text_Paragraph_InsertString(Paragraph* table, void* contex
     if (length == 0)
         return;
 
-    wchar_t* buffer = Scaleform_Render_Text_Paragraph_TextBuffer_CreatePosition(table, context, name, length);
-    Scaleform_RangeDataArray_ExpandRange_Ptr(table->unk20, name, length);
-    ++table->count;
+    wchar_t* buffer = Scaleform_Render_Text_Paragraph_TextBuffer_CreatePosition(this, context, name, length);
+    Scaleform_RangeDataArray_ExpandRange_Ptr(unk20, name, length);
+    ++count;
 
     if (buffer != 0)
     {
         memcpy(buffer, text, (size_t)(length * 2));
-        Scaleform_Render_Text_Paragraph_SetTermNullFormat(reinterpret_cast<TextBuffer*>(table));
-        ++table->count;
+        Scaleform_Render_Text_Paragraph_SetTermNullFormat(reinterpret_cast<TextBuffer*>(this));
+        ++count;
     }
 }
 }   // namespace ns_Scaleform_Render_Text_Paragraph_InsertString_Text_StyledText
@@ -10637,12 +10643,13 @@ struct StyledText
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
+    int NewLineChar();
 };
 
 
-int Scaleform_Render_Text_StyledText_NewLineChar(StyledText* apArg1)
+int StyledText::NewLineChar()
 {
-    return ((apArg1->m40 & 2) != 0 ? 0xd : 0xa);
+    return ((m40 & 2) != 0 ? 0xd : 0xa);
 }
 }   // namespace ns_Scaleform_Render_Text_StyledText_NewLineChar
 
@@ -10792,13 +10799,14 @@ struct Paragraph
     uint64_t unk38;
     uint32_t unk40;
     uint16_t revision;
+    void Remove(size_t index, size_t count);
 };
 
 extern "C" void Scaleform_RangeDataArray_RemoveRange(TextOperation* operation, size_t index, size_t count);
 extern "C" void Scaleform_Render_Text_Paragraph_SetTermNullFormat(Paragraph* buffer);
 extern "C" void memmove_2(void* dest, const void* src, size_t count);
 
-void Scaleform_Render_Text_Paragraph_Remove(Paragraph* buffer, size_t index, size_t count)
+void Paragraph::Remove(size_t index, size_t count)
 {
     size_t removeCount = count;
     if (count == (size_t)-1)
@@ -10810,23 +10818,23 @@ void Scaleform_Render_Text_Paragraph_Remove(Paragraph* buffer, size_t index, siz
             return;
     }
 
-    size_t length = buffer->length;
+    size_t length = this->length;
     if (index < length)
     {
         size_t end = index + removeCount;
         if (end >= length)
-            buffer->length = index;
+            this->length = index;
         else
         {
-            uint16_t* text = buffer->text;
+            uint16_t* text = this->text;
             memmove_2(text + index, text + end, (length - removeCount - index) * 2);
-            buffer->length -= removeCount;
+            this->length -= removeCount;
         }
     }
 
-    Scaleform_RangeDataArray_RemoveRange(&buffer->operation, index, removeCount);
-    Scaleform_Render_Text_Paragraph_SetTermNullFormat(buffer);
-    ++buffer->revision;
+    Scaleform_RangeDataArray_RemoveRange(&operation, index, removeCount);
+    Scaleform_Render_Text_Paragraph_SetTermNullFormat(this);
+    ++revision;
 }
 }   // namespace ns_Scaleform_Render_Text_Paragraph_Remove
 
@@ -10838,24 +10846,25 @@ struct TextBuffer
 {
     uint16_t* data;
     uint64_t count;
+    void Remove(uint64_t index, uint64_t removeCount);
 };
 
 void memmove_2(void* destination, const void* source, uint64_t count);
 
-void Scaleform_Render_Text_Paragraph_TextBuffer_Remove(TextBuffer* object, uint64_t index, uint64_t removeCount)
+void TextBuffer::Remove(uint64_t index, uint64_t removeCount)
 {
-    if (index < object->count)
+    if (index < count)
     {
         uint64_t end = index + removeCount;
-        if (end >= object->count)
+        if (end >= count)
         {
-            object->count = index;
+            count = index;
             return;
         }
-        uint16_t* data = object->data;
-        uint64_t remaining = (object->count - index - removeCount) * 2;
+        uint16_t* data = this->data;
+        uint64_t remaining = (count - index - removeCount) * 2;
         memmove_2(data + index, data + end, remaining);
-        object->count -= removeCount;
+        count -= removeCount;
     }
 }
 }   // namespace ns_Scaleform_Render_Text_Paragraph_TextBuffer_Remove
@@ -11283,6 +11292,7 @@ struct StyledText
     virtual void vf3();
     virtual void vf4();
     virtual void vf5(void*, void*);
+    void RemoveParagraph(Object4* apArg2, Paragraph* apArg3);
 };
 
 struct Object2
@@ -11324,9 +11334,9 @@ struct Object5
 extern Object2* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ArrayBase_RemoveAt_StyledText(void*, void*);
 
-void Scaleform_Render_Text_StyledText_RemoveParagraph(StyledText* apArg1, Object4* apArg2, Paragraph* apArg3)
+void StyledText::RemoveParagraph(Object4* apArg2, Paragraph* apArg3)
 {
-    apArg1->vf5(apArg3, apArg3);
+    vf5(apArg3, apArg3);
     Scaleform_Memory_pGlobalHeap->vf12(apArg3->m0);
     apArg3->m0 = 0;
     apArg3->m10 = 0;
@@ -11692,6 +11702,7 @@ struct Style
     void* mTextFormat_FontList_pHeap;
     uint8_t pad20[0x30];
     unsigned char m50;
+    void Reset();
 };
 
 struct StackObj20
@@ -11711,18 +11722,18 @@ void Scaleform_Render_Text_TextFormat_dtor(RefCountedBlock*);
 void* Scaleform_Render_Text_ParagraphFormat_operator_assign(void*, void*);
 void* Scaleform_Render_Text_TextFormat_operator_assign(Style*, void*);
 
-void Scaleform_Render_Text_Style_Reset(Style* apArg1)
+void Style::Reset()
 {
     __unaligned StackObj20 tmp;
-    void* result = Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(&tmp, apArg1->mTextFormat_FontList_pHeap);
-    Scaleform_Render_Text_TextFormat_operator_assign(apArg1, result);
+    void* result = Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(&tmp, mTextFormat_FontList_pHeap);
+    Scaleform_Render_Text_TextFormat_operator_assign(this, result);
     Scaleform_Render_Text_TextFormat_dtor((RefCountedBlock*)&tmp);
     tmp.m0 = 0;
     tmp.m8 = 1;
     tmp.m10 = 0;
     tmp.m18 = 0;
     tmp.m20 = 0;
-    Scaleform_Render_Text_ParagraphFormat_operator_assign(&apArg1->m50, &tmp);
+    Scaleform_Render_Text_ParagraphFormat_operator_assign(&m50, &tmp);
     Scaleform_Render_Text_ParagraphFormat_dtor((RefCountedBlock*)&tmp);
 }
 }   // namespace ns_Scaleform_Render_Text_Style_Reset

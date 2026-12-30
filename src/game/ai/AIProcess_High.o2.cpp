@@ -6914,6 +6914,8 @@ class AIProcess {
 public:
     uint32_t f00;       // +0x00
     long refc;          // +0x04
+public:
+    int ForEachEquippedWeapon(void* arFunctor);
 };
 
 extern void* AIProcess_GetEquippedItemArrayLock(void*);
@@ -6921,16 +6923,16 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_898fbaca(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_6073d2ea(AIProcess* self, void* arFunctor)
+int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 {
     void* q = arFunctor;
     char c = '+';
-    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(self);
+    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(this);
     if (obj) {
         BSSpinLock_Lock(obj, 0);
     }
     int res;
-    void* t = AIProcess_GetEquippedItemArray(self);
+    void* t = AIProcess_GetEquippedItemArray(this);
     if (t) {
         void* pr[2] = { &c, &q };
         res = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_898fbaca(t, pr);
@@ -7022,13 +7024,14 @@ void BoundAnimationData_ForEachEvent_lambda_2b9d4475(void* a, void* b);
 struct UtilsClipData {
     void* pClipData;   // offset 0
     void* pAnimData;  // offset 8
+    void ForEachEvent(void* arg);
 };
 
-void AnimationSystemUtils_UtilsClipData_ForEachEvent_lambda_2b9d4475(UtilsClipData* self, void* arg) {
-    if (self->pClipData)
-        ClipGeneratorData_ForEachEvent_lambda_2b9d4475(self->pClipData);
-    if (self->pAnimData)
-        BoundAnimationData_ForEachEvent_lambda_2b9d4475(self->pAnimData, arg);
+void UtilsClipData::ForEachEvent(void* arg) {
+    if (pClipData)
+        ClipGeneratorData_ForEachEvent_lambda_2b9d4475(pClipData);
+    if (pAnimData)
+        BoundAnimationData_ForEachEvent_lambda_2b9d4475(pAnimData, arg);
 }
 }   // namespace ns_AnimationSystemUtils_UtilsClipData_ForEachEvent_lambda_2b9d4475
 
@@ -11936,19 +11939,20 @@ struct Actor
 	unsigned int m_uFlags;
 	char pad2d4[0x2c];
 	unsigned __int64 pCurrentProcess;
+    unsigned char ShouldAIProcessActor();
 };
 
-unsigned char Actor_ShouldAIProcessActor(Actor* apThis)
+unsigned char Actor::ShouldAIProcessActor()
 {
-	unsigned int u2d02 = apThis->m_uFlags;
+	unsigned int u2d02 = m_uFlags;
 	if (!((unsigned char)(u2d02 >> 9) & 1))
 	{
-	unsigned int v1 = apThis->iFormFlags >> 0x15;
+	unsigned int v1 = iFormFlags >> 0x15;
 	if (!((unsigned char)(v1) & 1))
 	{
 	if (((unsigned char)(u2d02 >> 1) & 1))
 	{
-	if (apThis->pCurrentProcess)
+	if (pCurrentProcess)
 	{
 	return 1;
 	}

@@ -4423,6 +4423,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -4445,8 +4446,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_309542c3(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_309542c3(&owner->DataA, value);
@@ -4494,6 +4495,7 @@ struct TESObjectCELL {
     uint32_t ReferencesA_iSize;
     uint8_t unk84[0xc0 - 0x84];
     BSSpinLock lock;
+    int ForEachReference();
 };
 
 extern void* tes_2;
@@ -4501,10 +4503,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern bool TES_IsCellLoaded(void* a, void* b, uint32_t c);
 extern void ModelLoader_QueueReference(void* a, TESObjectREFR* item, uint32_t b, uint32_t c);
 
-int TESObjectCELL_ForEachReference_lambda_573b1479(TESObjectCELL* self) {
-    LockGuard guard(&self->lock);
-    for (int64_t i = static_cast<int32_t>(self->ReferencesA_iSize) - 1; i >= 0; --i) {
-        TESObjectREFR* item = self->ReferencesA_pBuffer[i];
+int TESObjectCELL::ForEachReference() {
+    LockGuard guard(&lock);
+    for (int64_t i = static_cast<int32_t>(ReferencesA_iSize) - 1; i >= 0; --i) {
+        TESObjectREFR* item = ReferencesA_pBuffer[i];
         if (item) {
             item->Call588(0);
             TESObjectREFR* checked = (item->cFormType == 0x41) ? item : 0;

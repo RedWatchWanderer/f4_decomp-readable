@@ -54,10 +54,11 @@ namespace ns_BGSLightingTemplate_GetDataAmbient {
 struct BGSLightingTemplate {
     uint8_t unknown0[32];
     int Data_iAmbient;
+    int GetDataAmbient();
 };
 
 // Reads the value through argument 1.
-int BGSLightingTemplate_GetDataAmbient(BGSLightingTemplate* p) { return p->Data_iAmbient; }
+int BGSLightingTemplate::GetDataAmbient() { return Data_iAmbient; }
 }   // namespace ns_BGSLightingTemplate_GetDataAmbient
 
 // @f4 0x140378c50
@@ -94,10 +95,11 @@ namespace ns_BGSLightingTemplate_SetDataAmbient {
 struct BGSLightingTemplate {
     uint8_t unknown0[32];
     int Data_iAmbient;
+    void SetDataAmbient(int value);
 };
 
 // Stores the incoming value into the object's field.
-void BGSLightingTemplate_SetDataAmbient(BGSLightingTemplate* p, int value) { p->Data_iAmbient = value; }
+void BGSLightingTemplate::SetDataAmbient(int value) { Data_iAmbient = value; }
 }   // namespace ns_BGSLightingTemplate_SetDataAmbient
 
 // @f4 0x140378cc0
@@ -106,10 +108,11 @@ namespace ns_BGSLightingTemplate_GetDataDirectional {
 struct BGSLightingTemplate {
     uint8_t unknown0[36];
     int Data_iDirectional;
+    int GetDataDirectional();
 };
 
 // Reads the value through argument 1.
-int BGSLightingTemplate_GetDataDirectional(BGSLightingTemplate* p) { return p->Data_iDirectional; }
+int BGSLightingTemplate::GetDataDirectional() { return Data_iDirectional; }
 }   // namespace ns_BGSLightingTemplate_GetDataDirectional
 
 // @f4 0x140378cd0
@@ -148,10 +151,11 @@ namespace ns_BGSLightingTemplate_SetDataDirectional {
 struct BGSLightingTemplate {
     uint8_t unknown0[36];
     int Data_iDirectional;
+    void SetDataDirectional(int value);
 };
 
 // Stores the incoming value into the object's field.
-void BGSLightingTemplate_SetDataDirectional(BGSLightingTemplate* p, int value) { p->Data_iDirectional = value; }
+void BGSLightingTemplate::SetDataDirectional(int value) { Data_iDirectional = value; }
 }   // namespace ns_BGSLightingTemplate_SetDataDirectional
 
 // @f4 0x140378d40
@@ -160,10 +164,11 @@ namespace ns_BGSLightingTemplate_GetDataDirectionalXY {
 struct BGSLightingTemplate {
     uint8_t unknown0[52];
     int Data_iDirectionalXY;
+    int GetDataDirectionalXY();
 };
 
 // Reads the value through argument 1.
-int BGSLightingTemplate_GetDataDirectionalXY(BGSLightingTemplate* p) { return p->Data_iDirectionalXY; }
+int BGSLightingTemplate::GetDataDirectionalXY() { return Data_iDirectionalXY; }
 }   // namespace ns_BGSLightingTemplate_GetDataDirectionalXY
 
 // @f4 0x140378d50
@@ -238,11 +243,12 @@ struct BGSLightingTemplate
     uint64_t unk30; // 30
     float Data_iDirectionalZ;    // 38
     float Data_fDirectionalFade;    // 3C
+    void SetDataDirectionalFade(float ratio);
 };
 
-void BGSLightingTemplate_SetDataDirectionalFade(BGSLightingTemplate* owner, float ratio)
+void BGSLightingTemplate::SetDataDirectionalFade(float ratio)
 {
-    owner->Data_fDirectionalFade = ratio;
+    Data_fDirectionalFade = ratio;
 }
 }   // namespace ns_BGSLightingTemplate_SetDataDirectionalFade
 
@@ -252,10 +258,11 @@ namespace ns_BGSLightingTemplate_GetDataFogNear {
 struct BGSLightingTemplate {
     uint8_t unknown0[40];
     int Data_iFogColorNear;
+    int GetDataFogNear();
 };
 
 // Reads the value through argument 1.
-int BGSLightingTemplate_GetDataFogNear(BGSLightingTemplate* p) { return p->Data_iFogColorNear; }
+int BGSLightingTemplate::GetDataFogNear() { return Data_iFogColorNear; }
 }   // namespace ns_BGSLightingTemplate_GetDataFogNear
 
 // @f4 0x140378dd0
@@ -264,10 +271,11 @@ namespace ns_BGSLightingTemplate_GetDataFogFar {
 struct BGSLightingTemplate {
     uint8_t unknown0[104];
     int Data_iFogColorFar;
+    int GetDataFogFar();
 };
 
 // Reads the value through argument 1.
-int BGSLightingTemplate_GetDataFogFar(BGSLightingTemplate* p) { return p->Data_iFogColorFar; }
+int BGSLightingTemplate::GetDataFogFar() { return Data_iFogColorFar; }
 }   // namespace ns_BGSLightingTemplate_GetDataFogFar
 
 // @f4 0x140378de0
@@ -321,11 +329,12 @@ struct BGSLightingTemplate {
     long long unk78;
     long long unk80;
     unsigned int Data_iFogColorHighFar;
+    unsigned int GetDataFogHighFar();
 };
 
-unsigned int BGSLightingTemplate_GetDataFogHighFar(BGSLightingTemplate* self)
+unsigned int BGSLightingTemplate::GetDataFogHighFar()
 {
-    return self->Data_iFogColorHighFar;
+    return Data_iFogColorHighFar;
 }
 }   // namespace ns_BGSLightingTemplate_GetDataFogHighFar
 
@@ -339,12 +348,13 @@ struct BGSLightingTemplate
 {
     char pad[0x28];
     unsigned int iFogColorNear;
+    void GetDataFogColorNear(NiColor* acolColor);
 };
 
 // src: PDB 1.10.155 BGSLightingTemplate::GetDataFogColorNear
-void BGSLightingTemplate_GetDataFogColorNear(BGSLightingTemplate* this_ptr, NiColor* acolColor)
+void BGSLightingTemplate::GetDataFogColorNear(NiColor* acolColor)
 {
-    unsigned int iFogColorNear = this_ptr->iFogColorNear;
+    unsigned int iFogColorNear = this->iFogColorNear;
     float scale = real_3b808081;
     acolColor->r = (float)(unsigned char)(iFogColorNear) * scale;
     acolColor->g = (float)(unsigned char)((unsigned short)iFogColorNear >> 8) * scale;
@@ -361,13 +371,14 @@ extern float real_3b808081;
 struct BGSLightingTemplate {
     char reserved[0x68];
     uint32_t Data_iFogColorFar;
+    void GetDataFogColorFar(float* out) const;
 };
 
 // Expands the three packed colour channels into normalised floating-point
 // components, writing the result to out.
-void BGSLightingTemplate_GetDataFogColorFar(const BGSLightingTemplate* source, float* out)
+void BGSLightingTemplate::GetDataFogColorFar(float* out) const
 {
-    uint32_t packed = source->Data_iFogColorFar;
+    uint32_t packed = Data_iFogColorFar;
     float scale = real_3b808081;
 
     uint8_t red = uint8_t(packed);
@@ -426,10 +437,11 @@ namespace ns_BGSLightingTemplate_SetDataFogNear {
 struct BGSLightingTemplate {
     uint8_t unknown0[40];
     int Data_iFogColorNear;
+    void SetDataFogNear(int value);
 };
 
 // Stores the incoming value into the object's field.
-void BGSLightingTemplate_SetDataFogNear(BGSLightingTemplate* p, int value) { p->Data_iFogColorNear = value; }
+void BGSLightingTemplate::SetDataFogNear(int value) { Data_iFogColorNear = value; }
 }   // namespace ns_BGSLightingTemplate_SetDataFogNear
 
 // @f4 0x140378f90
@@ -438,10 +450,11 @@ namespace ns_BGSLightingTemplate_SetDataFogFar {
 struct BGSLightingTemplate {
     uint8_t unknown0[104];
     int Data_iFogColorFar;
+    void SetDataFogFar(int value);
 };
 
 // Stores the incoming value into the object's field.
-void BGSLightingTemplate_SetDataFogFar(BGSLightingTemplate* p, int value) { p->Data_iFogColorFar = value; }
+void BGSLightingTemplate::SetDataFogFar(int value) { Data_iFogColorFar = value; }
 }   // namespace ns_BGSLightingTemplate_SetDataFogFar
 
 // @f4 0x140378fa0
@@ -449,9 +462,10 @@ namespace ns_BGSLightingTemplate_SetDataFogHighNear {
 struct BGSLightingTemplate {
     char m_pad[0x84];
     int Data_iFogColorHighNear;
+    void SetDataFogHighNear(int v);
 };
 
-void BGSLightingTemplate_SetDataFogHighNear(BGSLightingTemplate* self, int v) { self->Data_iFogColorHighNear = v; }
+void BGSLightingTemplate::SetDataFogHighNear(int v) { Data_iFogColorHighNear = v; }
 }   // namespace ns_BGSLightingTemplate_SetDataFogHighNear
 
 // @f4 0x140378fb0
@@ -459,9 +473,10 @@ namespace ns_BGSLightingTemplate_SetDataFogHighFar {
 struct BGSLightingTemplate {
     char m_pad[0x88];
     int Data_iFogColorHighFar;
+    void SetDataFogHighFar(int v);
 };
 
-void BGSLightingTemplate_SetDataFogHighFar(BGSLightingTemplate* self, int v) { self->Data_iFogColorHighFar = v; }
+void BGSLightingTemplate::SetDataFogHighFar(int v) { Data_iFogColorHighFar = v; }
 }   // namespace ns_BGSLightingTemplate_SetDataFogHighFar
 
 // @f4 0x140378fc0
@@ -552,11 +567,12 @@ struct BGSLightingTemplate
     uint64_t unk20; // 20
     uint32_t Data_iFogColorNear; // 28
     float Data_fFogNear;   // 2C
+    void SetDataFogNearPlane(float length);
 };
 
-void BGSLightingTemplate_SetDataFogNearPlane(BGSLightingTemplate* owner, float length)
+void BGSLightingTemplate::SetDataFogNearPlane(float length)
 {
-    owner->Data_fFogNear = length;
+    Data_fFogNear = length;
 }
 }   // namespace ns_BGSLightingTemplate_SetDataFogNearPlane
 
@@ -588,12 +604,13 @@ namespace ns_BGSLightingTemplate_SetDataFogFarPlane {
 struct BGSLightingTemplate {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028;
     float Data_fFogFar;
+    void SetDataFogFarPlane(float value);
 };
 
 // src: reasoned - field accessor at offset 0x30
-void BGSLightingTemplate_SetDataFogFarPlane(BGSLightingTemplate* self, float value)
+void BGSLightingTemplate::SetDataFogFarPlane(float value)
 {
-    self->Data_fFogFar = value;
+    Data_fFogFar = value;
 }
 }   // namespace ns_BGSLightingTemplate_SetDataFogFarPlane
 
@@ -635,12 +652,13 @@ namespace ns_BGSLightingTemplate_SetDataFogHeightMid {
 struct BGSLightingTemplate {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; int f078;
     float Data_fFogHeightMid;
+    void SetDataFogHeightMid(float value);
 };
 
 // src: reasoned - field accessor at offset 0x7c
-void BGSLightingTemplate_SetDataFogHeightMid(BGSLightingTemplate* self, float value)
+void BGSLightingTemplate::SetDataFogHeightMid(float value)
 {
-    self->Data_fFogHeightMid = value;
+    Data_fFogHeightMid = value;
 }
 }   // namespace ns_BGSLightingTemplate_SetDataFogHeightMid
 
@@ -713,12 +731,13 @@ namespace ns_BGSLightingTemplate_SetDataFogPower {
 struct BGSLightingTemplate {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; int f040;
     float Data_fFogPower;
+    void SetDataFogPower(float value);
 };
 
 // src: reasoned - field accessor at offset 0x44
-void BGSLightingTemplate_SetDataFogPower(BGSLightingTemplate* self, float value)
+void BGSLightingTemplate::SetDataFogPower(float value)
 {
-    self->Data_fFogPower = value;
+    Data_fFogPower = value;
 }
 }   // namespace ns_BGSLightingTemplate_SetDataFogPower
 
@@ -727,12 +746,13 @@ namespace ns_BGSLightingTemplate_GetDataFogClamp {
 struct BGSLightingTemplate {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; int f068;
     float Data_fFogClamp;
+    float GetDataFogClamp();
 };
 
 // src: reasoned - field accessor at offset 0x6c
-float BGSLightingTemplate_GetDataFogClamp(BGSLightingTemplate* self)
+float BGSLightingTemplate::GetDataFogClamp()
 {
-    return self->Data_fFogClamp;
+    return Data_fFogClamp;
 }
 }   // namespace ns_BGSLightingTemplate_GetDataFogClamp
 
@@ -741,12 +761,13 @@ namespace ns_BGSLightingTemplate_SetDataFogClamp {
 struct BGSLightingTemplate {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; int f068;
     float Data_fFogClamp;
+    void SetDataFogClamp(float value);
 };
 
 // src: reasoned - field accessor at offset 0x6c
-void BGSLightingTemplate_SetDataFogClamp(BGSLightingTemplate* self, float value)
+void BGSLightingTemplate::SetDataFogClamp(float value)
 {
-    self->Data_fFogClamp = value;
+    Data_fFogClamp = value;
 }
 }   // namespace ns_BGSLightingTemplate_SetDataFogClamp
 
@@ -771,12 +792,13 @@ namespace ns_BGSLightingTemplate_GetDataClipDist {
 struct BGSLightingTemplate {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038;
     float Data_fClipDist;
+    float GetDataClipDist();
 };
 
 // src: reasoned - field accessor at offset 0x40
-float BGSLightingTemplate_GetDataClipDist(BGSLightingTemplate* self)
+float BGSLightingTemplate::GetDataClipDist()
 {
-    return self->Data_fClipDist;
+    return Data_fClipDist;
 }
 }   // namespace ns_BGSLightingTemplate_GetDataClipDist
 
@@ -785,12 +807,13 @@ namespace ns_BGSLightingTemplate_SetDataClipDist {
 struct BGSLightingTemplate {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038;
     float Data_fClipDist;
+    void SetDataClipDist(float value);
 };
 
 // src: reasoned - field accessor at offset 0x40
-void BGSLightingTemplate_SetDataClipDist(BGSLightingTemplate* self, float value)
+void BGSLightingTemplate::SetDataClipDist(float value)
 {
-    self->Data_fClipDist = value;
+    Data_fClipDist = value;
 }
 }   // namespace ns_BGSLightingTemplate_SetDataClipDist
 
@@ -799,12 +822,13 @@ namespace ns_BGSLightingTemplate_GetDataLightFadeStart {
 struct BGSLightingTemplate {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068;
     float Data_fLightFadeStart;
+    float GetDataLightFadeStart();
 };
 
 // src: reasoned - field accessor at offset 0x70
-float BGSLightingTemplate_GetDataLightFadeStart(BGSLightingTemplate* self)
+float BGSLightingTemplate::GetDataLightFadeStart()
 {
-    return self->Data_fLightFadeStart;
+    return Data_fLightFadeStart;
 }
 }   // namespace ns_BGSLightingTemplate_GetDataLightFadeStart
 
@@ -813,12 +837,13 @@ namespace ns_BGSLightingTemplate_SetDataLightFadeStart {
 struct BGSLightingTemplate {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068;
     float Data_fLightFadeStart;
+    void SetDataLightFadeStart(float value);
 };
 
 // src: reasoned - field accessor at offset 0x70
-void BGSLightingTemplate_SetDataLightFadeStart(BGSLightingTemplate* self, float value)
+void BGSLightingTemplate::SetDataLightFadeStart(float value)
 {
-    self->Data_fLightFadeStart = value;
+    Data_fLightFadeStart = value;
 }
 }   // namespace ns_BGSLightingTemplate_SetDataLightFadeStart
 
@@ -827,12 +852,13 @@ namespace ns_BGSLightingTemplate_GetDataLightFadeEnd {
 struct BGSLightingTemplate {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; int f070;
     float Data_fLightFadeEnd;
+    float GetDataLightFadeEnd();
 };
 
 // src: reasoned - field accessor at offset 0x74
-float BGSLightingTemplate_GetDataLightFadeEnd(BGSLightingTemplate* self)
+float BGSLightingTemplate::GetDataLightFadeEnd()
 {
-    return self->Data_fLightFadeEnd;
+    return Data_fLightFadeEnd;
 }
 }   // namespace ns_BGSLightingTemplate_GetDataLightFadeEnd
 
@@ -841,12 +867,13 @@ namespace ns_BGSLightingTemplate_SetDataLightFadeEnd {
 struct BGSLightingTemplate {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; int f070;
     float Data_fLightFadeEnd;
+    void SetDataLightFadeEnd(float value);
 };
 
 // src: reasoned - field accessor at offset 0x74
-void BGSLightingTemplate_SetDataLightFadeEnd(BGSLightingTemplate* self, float value)
+void BGSLightingTemplate::SetDataLightFadeEnd(float value)
 {
-    self->Data_fLightFadeEnd = value;
+    Data_fLightFadeEnd = value;
 }
 }   // namespace ns_BGSLightingTemplate_SetDataLightFadeEnd
 
@@ -1265,12 +1292,13 @@ namespace ns_BGSDirectionalAmbientLightingColors_QFresnel {
 struct BGSDirectionalAmbientLightingColors {
     void* f000; void* f008; void* f010; int f018;
     float fFresnelPower;
+    float QFresnel();
 };
 
 // src: reasoned - field accessor at offset 0x1c
-float BGSDirectionalAmbientLightingColors_QFresnel(BGSDirectionalAmbientLightingColors* self)
+float BGSDirectionalAmbientLightingColors::QFresnel()
 {
-    return self->fFresnelPower;
+    return fFresnelPower;
 }
 }   // namespace ns_BGSDirectionalAmbientLightingColors_QFresnel
 

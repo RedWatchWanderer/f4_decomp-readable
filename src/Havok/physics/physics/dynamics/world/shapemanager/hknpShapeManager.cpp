@@ -1515,6 +1515,7 @@ struct MutableShapeInfo
     void* m8; // +0x8
     uint8_t pad10[0x10];
     unsigned char m20; // +0x20
+    void init(hknpShape* apArg2);
 };
 
 struct hknpShape
@@ -1540,13 +1541,13 @@ void hknpShapeManager_MutableShapeInfo_onShapeDestroyed();
 void hkSignal1_subscribe_uchar(Object3*, MutableShapeInfo*, void (*)(), const char*);
 void hkSignal0_subscribe(void*, MutableShapeInfo*, void (*)(), const char*);
 
-void hknpShapeManager_MutableShapeInfo_init(MutableShapeInfo* apArg1, hknpShape* apArg2)
+void MutableShapeInfo::init(hknpShape* apArg2)
 {
-    apArg1->m8 = apArg2;
-    apArg1->m20 = 0;
+    m8 = apArg2;
+    m20 = 0;
     Object3* result = apArg2->vf7(apArg2);
-    hkSignal1_subscribe_uchar(result, apArg1, hknpShapeManager_MutableShapeInfo_onShapeMutated, "hknpShapeManager");
-    hkSignal0_subscribe(&result->m8, apArg1, hknpShapeManager_MutableShapeInfo_onShapeDestroyed, "hknpShapeManager");
+    hkSignal1_subscribe_uchar(result, this, hknpShapeManager_MutableShapeInfo_onShapeMutated, "hknpShapeManager");
+    hkSignal0_subscribe(&result->m8, this, hknpShapeManager_MutableShapeInfo_onShapeDestroyed, "hknpShapeManager");
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_init
 

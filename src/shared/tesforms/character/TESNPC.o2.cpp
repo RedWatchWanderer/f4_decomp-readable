@@ -2261,8 +2261,10 @@ int TESActorBase_GetCombatStyle(const TESActorBase*)
 
 // @f4 0x1405cfdc0
 namespace ns_TESNPC_GetData {
-struct TESNPC { char m_pad[1]; };
-TESNPC* TESNPC_GetData(TESNPC* self) { return (TESNPC*)((char*)self + 0x238); }
+    struct TESNPC { char m_pad[1];
+    TESNPC* GetData();
+};
+TESNPC* TESNPC::GetData() { return (TESNPC*)((char*)this + 0x238); }
 }   // namespace ns_TESNPC_GetData
 
 // @f4 0x1405cfdd0
@@ -2309,9 +2311,10 @@ namespace ns_TESNPC_GetFarSkin {
 struct TESNPC {
     char m_pad_0x0[0x2a0];
     void* pFarSkin;
+    void* GetFarSkin();
 };
 
-void* TESNPC_GetFarSkin(TESNPC* self) { return self->pFarSkin; }
+void* TESNPC::GetFarSkin() { return pFarSkin; }
 }   // namespace ns_TESNPC_GetFarSkin
 
 // @f4 0x1405cfe00
@@ -2324,10 +2327,11 @@ struct ActorPackage
     unsigned __int64 unk18;
     unsigned int fPackageStartTime;
     unsigned int iModifiedPackageFlag;
+    unsigned char GetForceUnequipWeapon() const;
 };
-unsigned char ActorPackage_GetForceUnequipWeapon(const ActorPackage* record)
+unsigned char ActorPackage::GetForceUnequipWeapon() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->iModifiedPackageFlag >> 21);
+    unsigned char bits = static_cast<unsigned char>(iModifiedPackageFlag >> 21);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_ActorPackage_GetForceUnequipWeapon
@@ -2405,10 +2409,11 @@ struct TESActorBaseData
 {
     unsigned __int64 unk00;
     unsigned int actorData_iActorBaseFlags;
+    unsigned char GetIsBleedoutOverridden() const;
 };
-unsigned char TESActorBaseData_GetIsBleedoutOverridden(const TESActorBaseData* record)
+unsigned char TESActorBaseData::GetIsBleedoutOverridden() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->actorData_iActorBaseFlags >> 18);
+    unsigned char bits = static_cast<unsigned char>(actorData_iActorBaseFlags >> 18);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESActorBaseData_GetIsBleedoutOverridden
@@ -2817,10 +2822,11 @@ struct NiAVObject {
     uint64_t m_spControllers;
     uint64_t pExtra;
     void* m_pkParent;
+    void* GetParent();
 };
 
-void* NiAVObject_GetParent_TESNPC(NiAVObject* self) {
-    return self->m_pkParent;
+void* NiAVObject::GetParent() {
+    return m_pkParent;
 }
 }   // namespace ns_NiAVObject_GetParent_TESNPC
 
@@ -5626,9 +5632,10 @@ namespace ns_PlayerCharacter_SetCharGenRace {
 struct PlayerCharacter {
     char m_pad_0x0[0xd10];
     void* pCharGenRace;
+    void SetCharGenRace(void* v);
 };
 
-void PlayerCharacter_SetCharGenRace(PlayerCharacter* self, void* v) { self->pCharGenRace = v; }
+void PlayerCharacter::SetCharGenRace(void* v) { pCharGenRace = v; }
 }   // namespace ns_PlayerCharacter_SetCharGenRace
 
 // @f4 0x1405d3580
@@ -5651,9 +5658,10 @@ namespace ns_TESNPC_SetCrimeFaction {
 struct TESNPC {
     char m_pad_0x0[0x2c8];
     void* pCrimeFaction;
+    void SetCrimeFaction(void* v);
 };
 
-void TESNPC_SetCrimeFaction(TESNPC* self, void* v) { self->pCrimeFaction = v; }
+void TESNPC::SetCrimeFaction(void* v) { pCrimeFaction = v; }
 }   // namespace ns_TESNPC_SetCrimeFaction
 
 // @f4 0x1405d35a0
@@ -5661,9 +5669,10 @@ namespace ns_TESNPC_SetFaceNPC {
 struct TESNPC {
     char m_pad_0x0[0x270];
     void* pFaceNPC;
+    void SetFaceNPC(void* v);
 };
 
-void TESNPC_SetFaceNPC(TESNPC* self, void* v) { self->pFaceNPC = v; }
+void TESNPC::SetFaceNPC(void* v) { pFaceNPC = v; }
 }   // namespace ns_TESNPC_SetFaceNPC
 
 // @f4 0x1405d35b0
@@ -5845,10 +5854,11 @@ namespace ns_BSGeometrySegmentData_SetSegToZeroMap {
 struct BSGeometrySegmentData {
     uint8_t unknown0[56];
     int uiSegToZeroMap;
+    void SetSegToZeroMap(int value);
 };
 
 // Stores the incoming value into the object's field.
-void BSGeometrySegmentData_SetSegToZeroMap(BSGeometrySegmentData* p, int value) { p->uiSegToZeroMap = value; }
+void BSGeometrySegmentData::SetSegToZeroMap(int value) { uiSegToZeroMap = value; }
 }   // namespace ns_BSGeometrySegmentData_SetSegToZeroMap
 
 // @f4 0x1405d3700

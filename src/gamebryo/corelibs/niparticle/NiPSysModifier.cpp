@@ -27,6 +27,7 @@ struct NiPSysModifier
 	unsigned int u18;
 	char pad1c[0xc];
 	unsigned char m_bActive;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct BSFixedString
@@ -46,12 +47,12 @@ struct Arg1
 void NiObject_CopyMembers();
 void BSFixedString_operator_assign(void*, void*);
 
-void NiPSysModifier_CopyMembers(NiPSysModifier* apThis, Arg1* apArg1)
+void NiPSysModifier::CopyMembers(Arg1* apArg1)
 {
 	NiObject_CopyMembers();
-	BSFixedString_operator_assign(&apArg1->k10, &apThis->k10);
-	apArg1->u18 = apThis->u18;
-	unsigned char u282 = apThis->m_bActive;
+	BSFixedString_operator_assign(&apArg1->k10, &k10);
+	apArg1->u18 = u18;
+	unsigned char u282 = m_bActive;
 	apArg1->u28 = (unsigned char)u282;
 }
 }   // namespace ns_NiPSysModifier_CopyMembers
@@ -644,13 +645,14 @@ struct NiPSysModifier
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void SetName();
 };
 
 void BSFixedString_operator_assign(void*);
 
-void NiPSysModifier_SetName(NiPSysModifier* apArg1)
+void NiPSysModifier::SetName()
 {
-    BSFixedString_operator_assign(&apArg1->m10);
+    BSFixedString_operator_assign(&m10);
 }
 }   // namespace ns_NiPSysModifier_SetName
 

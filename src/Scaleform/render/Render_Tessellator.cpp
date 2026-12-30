@@ -5011,17 +5011,18 @@ void Scaleform_Render_ArrayPaged_allocPage_StrokerEdgeType(LinkQueue* queue, uin
 struct Tessellator {
     char unknown000[0x4c0];
     LinkQueue links;
+    void addStrokerEdge(uint32_t from, uint32_t to);
 };
 
 // Queues a link between two different IDs.  src: reasoned name
-void Scaleform_Render_Tessellator_addStrokerEdge(Tessellator* graph, uint32_t from, uint32_t to)
+void Tessellator::addStrokerEdge(uint32_t from, uint32_t to)
 {
     StrokerEdgeType link;
     link.from = from & 0xfffffff;
     link.to = to & 0xfffffff;
     if (link.from == link.to)
         return;
-    LinkQueue* queue = &graph->links;
+    LinkQueue* queue = &links;
     uint64_t block = queue->size >> 4;
     if (block >= queue->blockCount)
         Scaleform_Render_ArrayPaged_allocPage_StrokerEdgeType(queue, block);

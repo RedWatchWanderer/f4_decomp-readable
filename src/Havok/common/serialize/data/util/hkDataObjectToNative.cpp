@@ -1335,14 +1335,15 @@ struct CopyInfoOut
     uint64_t unk00;
     uint64_t unk08;
     LocalEntryArray array;
+    void addAlloc(void* ptr, uint32_t value);
 };
 
 extern uint8_t hkContainerTempAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*, EntryArray*, uint32_t);
 
-void hkDataObjectToNative_CopyInfoOut_addAlloc(CopyInfoOut* owner, void* ptr, uint32_t value)
+void CopyInfoOut::addAlloc(void* ptr, uint32_t value)
 {
-    LocalEntryArray* array = &owner->array;
+    LocalEntryArray* array = &this->array;
 
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, reinterpret_cast<EntryArray*>(array), 0x10);
@@ -1568,6 +1569,7 @@ struct hkDataObject_Value
 {
     hkDataObjectImpl* m_impl; // +0x0
     void* m_handle; // +0x8
+    int isSet();
 };
 
 struct hkDataObjectImpl
@@ -1602,11 +1604,11 @@ struct hkDataObjectImpl
 };
 
 
-int hkDataObject_Value_isSet(hkDataObject_Value* apArg1)
+int hkDataObject_Value::isSet()
 {
-    if (apArg1->m_impl != 0)
+    if (m_impl != 0)
     {
-        if (apArg1->m_impl->vf26(apArg1->m_handle) != 0)
+        if (m_impl->vf26(m_handle) != 0)
         {
             return 1;
         }

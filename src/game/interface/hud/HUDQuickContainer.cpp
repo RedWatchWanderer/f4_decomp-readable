@@ -630,6 +630,7 @@ struct HUDQuickContainer
     uint64_t XButton_DynamicMovieClipName;
     uint64_t unk540;
     uint64_t YButton_pObjectInterface;
+    void RefreshRolloverIconsFromMappings();
 };
 
 extern BSFixedString UserEvents_QActivate_ActivateStr;
@@ -663,7 +664,7 @@ static inline void InitActionName(uint32_t* flag, BSFixedString* name, const cha
     }
 }
 
-void HUDQuickContainer_RefreshRolloverIconsFromMappings(HUDQuickContainer* object)
+void HUDQuickContainer::RefreshRolloverIconsFromMappings()
 {
     BSFixedStringCS temp38;
     BSFixedStringCS temp30;
@@ -673,15 +674,15 @@ void HUDQuickContainer_RefreshRolloverIconsFromMappings(HUDQuickContainer* objec
 
     InitActionName(&UserEvents_QActivate_local_static_guard, &UserEvents_QActivate_ActivateStr, &str_Activate, &atexit_UserEvents_QActivate_ActivateStr);
     UIUtils_GetAllButtonsForUserEvent(&UserEvents_QActivate_ActivateStr, &temp38, &temp30);
-    ButtonHintData_SetButtonIcons(&object->AButton_pObjectInterface, &temp38, &temp30, &temp30);
+    ButtonHintData_SetButtonIcons(&AButton_pObjectInterface, &temp38, &temp30, &temp30);
 
     InitActionName(&UserEvents_QReadyWeapon_local_static_guard, &UserEvents_QReadyWeapon_ReadyWeaponStr, &str_ReadyWeapon, &atexit_UserEvents_QReadyWeapon_ReadyWeaponStr);
     UIUtils_GetAllButtonsForUserEvent(&UserEvents_QReadyWeapon_ReadyWeaponStr, &temp38, &temp30);
-    ButtonHintData_SetButtonIcons(&object->XButton_pObjectInterface, &temp38, &temp30, &temp30);
+    ButtonHintData_SetButtonIcons(&XButton_pObjectInterface, &temp38, &temp30, &temp30);
 
     InitActionName(&UserEvents_QJump_local_static_guard, &UserEvents_QJump_JumpStr, &str_Jump, &atexit_UserEvents_QJump_JumpStr);
     UIUtils_GetAllButtonsForUserEvent(&UserEvents_QJump_JumpStr, &temp38, &temp30);
-    ButtonHintData_SetButtonIcons(&object->YButton_pObjectInterface, &temp38, &temp30, &temp30);
+    ButtonHintData_SetButtonIcons(&YButton_pObjectInterface, &temp38, &temp30, &temp30);
 
     BSFixedStringCS_dtor(&temp30);
     BSFixedStringCS_dtor(&temp38);

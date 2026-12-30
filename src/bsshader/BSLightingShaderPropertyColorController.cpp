@@ -73,14 +73,15 @@ struct BSLightingShaderPropertyColorController
 {
     char pad[0x50];
     uint32_t uiType;
+    void CopyMembers(BSLightingShaderPropertyColorController* to);
 };
 
 void NiPoint3InterpController_CopyMembers(BSLightingShaderPropertyColorController* from, BSLightingShaderPropertyColorController* to);
 
-void BSLightingShaderPropertyColorController_CopyMembers(BSLightingShaderPropertyColorController* from, BSLightingShaderPropertyColorController* to)
+void BSLightingShaderPropertyColorController::CopyMembers(BSLightingShaderPropertyColorController* to)
 {
-    NiPoint3InterpController_CopyMembers(from, to);
-    to->uiType = from->uiType;
+    NiPoint3InterpController_CopyMembers(this, to);
+    to->uiType = uiType;
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_CopyMembers
 
@@ -634,12 +635,13 @@ struct BSLightingShaderPropertyColorController {
     Inner* m_pkTarget;  // 38
     char pad40[0x10];
     uint32_t uiType;           // 50
+    char* QTarget();
 };
 
 // The inner object's base (+0x58) plus the offset the table at 0x146733288 gives for the kind.
-char* BSLightingShaderPropertyColorController_QTarget(BSLightingShaderPropertyColorController* object)
+char* BSLightingShaderPropertyColorController::QTarget()
 {
-    return object->m_pkTarget->base + BSLightingShaderPropertyColorController_uiOffsetTableA[object->uiType];
+    return m_pkTarget->base + BSLightingShaderPropertyColorController_uiOffsetTableA[uiType];
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_QTarget
 
@@ -657,10 +659,11 @@ struct BSLightingShaderPropertyColorController {
     uint64_t m_spNext;
     uint64_t m_spInterpolator;
     int uiType;
+    int QType();
 };
 
-int BSLightingShaderPropertyColorController_QType(BSLightingShaderPropertyColorController* self) {
-    return self->uiType;
+int BSLightingShaderPropertyColorController::QType() {
+    return uiType;
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_QType
 
@@ -678,10 +681,11 @@ struct BSLightingShaderPropertyColorController {
     uint64_t m_spNext;
     uint64_t m_spInterpolator;
     int uiType;
+    void SetType(int value);
 };
 
-void BSLightingShaderPropertyColorController_SetType(BSLightingShaderPropertyColorController* self, int value) {
-    self->uiType = value;
+void BSLightingShaderPropertyColorController::SetType(int value) {
+    uiType = value;
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_SetType
 

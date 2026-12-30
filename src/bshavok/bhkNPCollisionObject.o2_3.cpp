@@ -42,18 +42,19 @@ struct bhkNPCollisionObject
     uint8_t m_auGap00[0x20];
     void* spSystem;    // 0x20
     uint32_t uiSystemBodyIdx; // 0x28
+    bool GetAabb(void* argument);
 };
 
 // src: reasoned name — looks the value up and applies it.
-bool bhkNPCollisionObject_GetAabb(bhkNPCollisionObject* self, void* argument)
+bool bhkNPCollisionObject::GetAabb(void* argument)
 {
-    if (bhkPhysicsSystem_getWorld(self->spSystem))
+    if (bhkPhysicsSystem_getWorld(spSystem))
     {
         int32_t value;
         int32_t* result;
-        if (self->spSystem)
+        if (spSystem)
         {
-            result = bhkPhysicsSystem_GetBodyId(self->spSystem, &value, self->uiSystemBodyIdx);
+            result = bhkPhysicsSystem_GetBodyId(spSystem, &value, uiSystemBodyIdx);
         }
         else
         {
@@ -62,7 +63,7 @@ bool bhkNPCollisionObject_GetAabb(bhkNPCollisionObject* self, void* argument)
         }
 
         int32_t applied = *result;
-        hknpWorld_getBodyAabb(bhkPhysicsSystem_getWorld(self->spSystem), applied, argument);
+        hknpWorld_getBodyAabb(bhkPhysicsSystem_getWorld(spSystem), applied, argument);
         return true;
     }
 
@@ -101,25 +102,26 @@ struct bhkNPCollisionObject {
     void* unused3;
     void* spSystem;
     uint32_t uiSystemBodyIdx;
+    bool RemoveProperty(uint16_t flags);
 };
 
 uint32_t* bhkPhysicsSystem_GetBodyId(void* table, uint32_t* out, uint32_t key);
 void* bhkPhysicsSystem_accessWorld(void* table);
 void hknpBSWorld_clearBodyProperty(void* target, uint32_t value, uint32_t flags);
 
-bool bhkNPCollisionObject_RemoveProperty(bhkNPCollisionObject* self, uint16_t flags)
+bool bhkNPCollisionObject::RemoveProperty(uint16_t flags)
 {
     uint32_t tmp;
     uint32_t* result;
-    if (self->spSystem) {
-        result = bhkPhysicsSystem_GetBodyId(self->spSystem, &tmp, self->uiSystemBodyIdx);
+    if (spSystem) {
+        result = bhkPhysicsSystem_GetBodyId(spSystem, &tmp, uiSystemBodyIdx);
     } else {
         tmp = 0x7fffffff;
         result = &tmp;
     }
     uint32_t value = *result;
     if (value != 0x7fffffff) {
-        void* target = bhkPhysicsSystem_accessWorld(self->spSystem);
+        void* target = bhkPhysicsSystem_accessWorld(spSystem);
         hknpBSWorld_clearBodyProperty(target, value, flags);
         return true;
     }

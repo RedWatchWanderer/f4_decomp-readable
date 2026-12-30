@@ -509,16 +509,17 @@ struct AnimationSpeedInformation
     uint64_t SpeedCountours_pTerminator;
     uint64_t unk20;
     void*    SpeedCountours_pTable;
+    bool GetContourForStateMachine(void** key, void** out);
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, void* key, int zero);
 bool BSTScatterTableKernel_GetAt_AnimationSpeedInformation(AnimationSpeedInformation* container, void* unk, uint32_t count, void* key, void* out);
 
-bool AnimationSpeedInformation_GetContourForStateMachine(AnimationSpeedInformation* container, void** key, void** out)
+bool AnimationSpeedInformation::GetContourForStateMachine(void** key, void** out)
 {
     void** keyArg = key;
     void* keyValue = *key;
-    AnimationSpeedInformation* base = (AnimationSpeedInformation*)((uint8_t*)container + 8);
+    AnimationSpeedInformation* base = (AnimationSpeedInformation*)((uint8_t*)this + 8);
     void** outArg = out;
 
     uint32_t count;

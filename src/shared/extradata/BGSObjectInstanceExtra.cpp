@@ -169,6 +169,7 @@ namespace ns_BGSObjectInstanceExtra_GetItem {
 struct BGSObjectInstanceExtra {
     uint8_t prefix[0x20];
     uint16_t usItemIndex;
+    void* GetItem(void* source) const;
 };
 
 struct ObjectRecord {
@@ -179,12 +180,12 @@ struct ObjectRecord {
 
 extern "C" ObjectRecord* TESForm_GetFormComponent(void* source, uint32_t type);
 
-void* BGSObjectInstanceExtra_GetItem(const BGSObjectInstanceExtra* self, void* source)
+void* BGSObjectInstanceExtra::GetItem(void* source) const
 {
-    if (self->usItemIndex != 0xffff) {
+    if (usItemIndex != 0xffff) {
         const ObjectRecord* record = TESForm_GetFormComponent(source, 0x544a424f);
         if (record) {
-            const uint32_t index = self->usItemIndex;
+            const uint32_t index = usItemIndex;
             if (index < record->objectCount.size)
                 return static_cast<void* const*>(record->objects.data)[index];
         }
@@ -5617,13 +5618,14 @@ struct Blob {
 struct BGSObjectInstanceExtra {
     uint8_t pad0[0x18];
     Blob* pValues;
+    void ForEachModIndexData(void* context);
 };
 
 extern "C" int BGSObjectInstanceExtra_lambda_77bb5691_operator_call(void* a, void* b);
 
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_77bb5691(BGSObjectInstanceExtra* self, void* context)
+void BGSObjectInstanceExtra::ForEachModIndexData(void* context)
 {
-    Blob* b = self->pValues;
+    Blob* b = pValues;
     if (b) {
         uint8_t* base = b->data;
         uint32_t count;
@@ -6300,18 +6302,19 @@ struct BGSSaveGameBuffer {
     char* Buffer;
     uint32_t iBufferSize;
     uint32_t iBufferPosition;
+    void SaveSimpleData(uint8_t v);
 };
 
-void BGSSaveGameBuffer_SaveSimpleData_unsigned_char(BGSSaveGameBuffer* self, uint8_t v)
+void BGSSaveGameBuffer::SaveSimpleData(uint8_t v)
 {
-    uint32_t pos = self->iBufferPosition;
+    uint32_t pos = iBufferPosition;
     uint32_t n = pos + 1;
-    if (n > self->iBufferSize)
-        BGSSaveGameBuffer_ExpandBuffer(self, n);
-    uint32_t p = self->iBufferPosition;
-    char* data = self->Buffer;
+    if (n > iBufferSize)
+        BGSSaveGameBuffer_ExpandBuffer(this, n);
+    uint32_t p = iBufferPosition;
+    char* data = Buffer;
     *(uint8_t*)(p + data) = v;
-    self->iBufferPosition = n;
+    iBufferPosition = n;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_unsigned_char
 
@@ -6323,17 +6326,18 @@ struct BGSSaveGameBuffer
     uint8_t* Buffer;
     uint32_t iBufferSize;
     uint32_t iBufferPosition;
+    void SaveSimpleData(uint16_t value);
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t capacity);
 
-void BGSSaveGameBuffer_SaveSimpleData_unsigned_short(BGSSaveGameBuffer* buffer, uint16_t value)
+void BGSSaveGameBuffer::SaveSimpleData(uint16_t value)
 {
-    const uint32_t newLength = buffer->iBufferPosition + sizeof(value);
-    if (newLength > buffer->iBufferSize)
-        BGSSaveGameBuffer_ExpandBuffer(buffer, newLength);
-    memcpy(buffer->Buffer + buffer->iBufferPosition, &value, sizeof(value));
-    buffer->iBufferPosition = newLength;
+    const uint32_t newLength = iBufferPosition + sizeof(value);
+    if (newLength > iBufferSize)
+        BGSSaveGameBuffer_ExpandBuffer(this, newLength);
+    memcpy(Buffer + iBufferPosition, &value, sizeof(value));
+    iBufferPosition = newLength;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_unsigned_short
 
@@ -6347,17 +6351,18 @@ struct BGSSaveGameBuffer {
     char* Buffer;          // 0x08
     uint32_t iBufferSize;       // 0x10
     uint32_t iBufferPosition;   // 0x14
+    void SaveSimpleData(uint32_t value);
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t newSize);
 
-void BGSSaveGameBuffer_SaveSimpleData_unsigned_int(BGSSaveGameBuffer* buffer, uint32_t value)
+void BGSSaveGameBuffer::SaveSimpleData(uint32_t value)
 {
-    uint32_t newPosition = buffer->iBufferPosition + 4;
-    if (newPosition > buffer->iBufferSize)
-        BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
-    *reinterpret_cast<uint32_t*>(buffer->Buffer + buffer->iBufferPosition) = value;
-    buffer->iBufferPosition = newPosition;
+    uint32_t newPosition = iBufferPosition + 4;
+    if (newPosition > iBufferSize)
+        BGSSaveGameBuffer_ExpandBuffer(this, newPosition);
+    *reinterpret_cast<uint32_t*>(Buffer + iBufferPosition) = value;
+    iBufferPosition = newPosition;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_unsigned_int
 
@@ -8597,10 +8602,11 @@ struct NiObjectNET {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
+    void* GetName();
 };
 
-void* NiObjectNET_GetName(NiObjectNET* self) {
-    return &self->unk10;
+void* NiObjectNET::GetName() {
+    return &unk10;
 }
 }   // namespace ns_NiObjectNET_GetName
 
@@ -8649,13 +8655,14 @@ struct BSGeometrySegmentData {
     uint32_t uiNumSegments;
     uint8_t unk30[0xd];
     uint8_t bIgnoreSegments;
+    uint32_t GetNumSegments();
 };
 
-uint32_t BSGeometrySegmentData_GetNumSegments(BSGeometrySegmentData* self)
+uint32_t BSGeometrySegmentData::GetNumSegments()
 {
-    if (self->bIgnoreSegments != 0)
+    if (bIgnoreSegments != 0)
         return 1;
-    return self->uiNumSegments;
+    return uiNumSegments;
 }
 }   // namespace ns_BSGeometrySegmentData_GetNumSegments
 
@@ -8690,9 +8697,10 @@ namespace ns_Actor_GetRace {
 struct Actor {
     char m_pad_0x0[0x418];
     void* pRace;
+    void* GetRace();
 };
 
-void* Actor_GetRace(Actor* self) { return self->pRace; }
+void* Actor::GetRace() { return pRace; }
 }   // namespace ns_Actor_GetRace
 
 // @f4 0x140043860
@@ -8727,10 +8735,11 @@ struct NiAVObject {
     uint64_t unk60;
     uint64_t unk68;
     uint8_t unk70;
+    void* GetWorldTransform();
 };
 
-void* NiAVObject_GetWorldTransform(NiAVObject* self) {
-    return &self->unk70;
+void* NiAVObject::GetWorldTransform() {
+    return &unk70;
 }
 }   // namespace ns_NiAVObject_GetWorldTransform
 
@@ -8739,9 +8748,10 @@ namespace ns_TESObjectREFR_Has3D {
 struct TESObjectREFR {
     char m_pad_0x0[0xf0];
     void* pLoadedData;
+    bool Has3D();
 };
 
-bool TESObjectREFR_Has3D(TESObjectREFR* self) { return self->pLoadedData != 0; }
+bool TESObjectREFR::Has3D() { return pLoadedData != 0; }
 }   // namespace ns_TESObjectREFR_Has3D
 
 // @f4 0x140043890
@@ -8953,17 +8963,20 @@ struct Item {
     uint32_t unk30;
     uint16_t unk34;
     uint8_t cAltLevelsPerTier;
+    unsigned int QAltLevelsPerTier();
 };
 
-unsigned int BGSMod_Template_Item_QAltLevelsPerTier(Item* self) {
-    return self->cAltLevelsPerTier;
+unsigned int Item::QAltLevelsPerTier() {
+    return cAltLevelsPerTier;
 }
 }   // namespace ns_BGSMod_Template_Item_QAltLevelsPerTier
 
 // @f4 0x140043b10
 namespace ns_BGSMod_Attachment_Mod_QAttachPoint {
-struct Mod { char m_pad[1]; };
-Mod* BGSMod_Attachment_Mod_QAttachPoint(Mod* self) { return (Mod*)(self + 0xc0); }
+    struct Mod { char m_pad[1];
+    Mod* QAttachPoint();
+};
+Mod* Mod::QAttachPoint() { return (Mod*)(this + 0xc0); }
 }   // namespace ns_BGSMod_Attachment_Mod_QAttachPoint
 
 // @f4 0x140043b20
@@ -9013,12 +9026,13 @@ struct BGSDefaultObject
 {
     uint8_t unk00[0x20];
     uint64_t pForm; // 0x20
+    uint64_t QForm() const;
 };
 
 // Returns the 64-bit field at offset 0x20.
-uint64_t BGSDefaultObject_QForm(const BGSDefaultObject* object)
+uint64_t BGSDefaultObject::QForm() const
 {
-    return object->pForm;
+    return pForm;
 }
 }   // namespace ns_BGSDefaultObject_QForm
 
@@ -9063,10 +9077,11 @@ struct FlattenedGeometryData {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
+    void* QGeometry();
 };
 
-void* BSFadeNode_FlattenedGeometryData_QGeometry(FlattenedGeometryData* self) {
-    return &self->unk10;
+void* FlattenedGeometryData::QGeometry() {
+    return &unk10;
 }
 }   // namespace ns_BSFadeNode_FlattenedGeometryData_QGeometry
 
@@ -9083,10 +9098,11 @@ struct BGSBodyPart {
     uint64_t RuntimeHitReactionData_VariableZ;
     uint64_t PartName;
     uint8_t unk48;
+    void* QGoreObjectName();
 };
 
-void* BGSBodyPart_QGoreObjectName(BGSBodyPart* self) {
-    return &self->unk48;
+void* BGSBodyPart::QGoreObjectName() {
+    return &unk48;
 }
 }   // namespace ns_BGSBodyPart_QGoreObjectName
 
@@ -9134,11 +9150,12 @@ struct ChildOrigin
     uint64_t unk18;   // 18
     uint64_t pOrigin;   // 20
     uint32_t uiID;   // 28
+    uint32_t QID();
 };
 
-uint32_t BSConnectPoint_ChildOrigin_QID(ChildOrigin* self)
+uint32_t ChildOrigin::QID()
 {
-    return self->uiID;
+    return uiID;
 }
 }   // namespace ns_BSConnectPoint_ChildOrigin_QID
 
@@ -9152,10 +9169,11 @@ struct ChildOrigin {
     uint64_t pOrigin;
     uint32_t uiID;
     uint8_t cIndex;
+    unsigned int QIndex();
 };
 
-unsigned int BSConnectPoint_ChildOrigin_QIndex(ChildOrigin* self) {
-    return self->cIndex;
+unsigned int ChildOrigin::QIndex() {
+    return cIndex;
 }
 }   // namespace ns_BSConnectPoint_ChildOrigin_QIndex
 
@@ -9207,12 +9225,13 @@ struct BGSInstanceNamingRulesForm
 {
     uint8_t unk00[0x8];
     uint64_t pInstanceNamingRules; // 0x08
+    uint64_t QInstanceNamingRules() const;
 };
 
 // Returns the 64-bit field at offset 0x8.
-uint64_t BGSInstanceNamingRulesForm_QInstanceNamingRules(const BGSInstanceNamingRulesForm* object)
+uint64_t BGSInstanceNamingRulesForm::QInstanceNamingRules() const
 {
-    return object->pInstanceNamingRules;
+    return pInstanceNamingRules;
 }
 }   // namespace ns_BGSInstanceNamingRulesForm_QInstanceNamingRules
 
@@ -9268,10 +9287,11 @@ struct Item {
     uint16_t usParent;
     uint8_t cLevelMin;
     uint8_t cLevelMax;
+    unsigned int QLevelMax();
 };
 
-unsigned int BGSMod_Template_Item_QLevelMax(Item* self) {
-    return self->cLevelMax;
+unsigned int Item::QLevelMax() {
+    return cLevelMax;
 }
 }   // namespace ns_BGSMod_Template_Item_QLevelMax
 
@@ -9286,10 +9306,11 @@ struct Item {
     uint64_t pNameKeywordA;
     uint16_t usParent;
     uint8_t cLevelMin;
+    unsigned int QLevelMin();
 };
 
-unsigned int BGSMod_Template_Item_QLevelMin(Item* self) {
-    return self->cLevelMin;
+unsigned int Item::QLevelMin() {
+    return cLevelMin;
 }
 }   // namespace ns_BGSMod_Template_Item_QLevelMin
 
@@ -9332,12 +9353,13 @@ struct ChildOrigin
 {
     uint8_t unk00[0x20];
     uint64_t pOrigin; // 0x20
+    uint64_t QOrigin() const;
 };
 
 // Returns the 64-bit field at offset 0x20.
-uint64_t BSConnectPoint_ChildOrigin_QOrigin(const ChildOrigin* object)
+uint64_t ChildOrigin::QOrigin() const
 {
-    return object->pOrigin;
+    return pOrigin;
 }
 }   // namespace ns_BSConnectPoint_ChildOrigin_QOrigin
 
@@ -9347,12 +9369,13 @@ struct Item
 {
     uint8_t unk00[0x20];
     uint64_t pParentTemplate; // 0x20
+    uint64_t QParentTemplate() const;
 };
 
 // Returns the 64-bit field at offset 0x20.
-uint64_t BGSMod_Template_Item_QParentTemplate(const Item* object)
+uint64_t Item::QParentTemplate() const
 {
-    return object->pParentTemplate;
+    return pParentTemplate;
 }
 }   // namespace ns_BGSMod_Template_Item_QParentTemplate
 
@@ -9364,10 +9387,11 @@ struct ExtraDataList {
     uint64_t ExtraData_ppTail;
     uint64_t ExtraData_pFlags;
     uint8_t unk20;
+    void* QReadWriteLock();
 };
 
-void* ExtraDataList_QReadWriteLock(ExtraDataList* self) {
-    return &self->unk20;
+void* ExtraDataList::QReadWriteLock() {
+    return &unk20;
 }
 }   // namespace ns_ExtraDataList_QReadWriteLock
 
@@ -9433,10 +9457,11 @@ struct Item {
     uint32_t unk30;
     uint8_t cKeywords;
     uint8_t cTierStartLevel;
+    unsigned int QTierStartLevel();
 };
 
-unsigned int BGSMod_Template_Item_QTierStartLevel(Item* self) {
-    return self->cTierStartLevel;
+unsigned int Item::QTierStartLevel() {
+    return cTierStartLevel;
 }
 }   // namespace ns_BGSMod_Template_Item_QTierStartLevel
 
@@ -9482,9 +9507,10 @@ namespace ns_TESRace_QUseSubsegmentDamage {
 struct TESRace {
     char m_pad_0x0[0x1d8];
     unsigned Data_uiFlags2;
+    unsigned QUseSubsegmentDamage();
 };
 
-unsigned TESRace_QUseSubsegmentDamage(TESRace* self) { return (self->Data_uiFlags2 >> 12) & 1; }
+unsigned TESRace::QUseSubsegmentDamage() { return (Data_uiFlags2 >> 12) & 1; }
 }   // namespace ns_TESRace_QUseSubsegmentDamage
 
 // @f4 0x140043d90
@@ -9614,6 +9640,7 @@ struct BGSSaveGameBuffer
     BGSSaveLoadBuffer Buffer;
     uint32_t iBufferSize;
     uint32_t iBufferPosition;
+    void SaveData(char* data, uint32_t size, uint32_t meta);
 };
 
 // Grows the buffer to the requested capacity.
@@ -9623,64 +9650,68 @@ void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t newSize)
 void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buffer, char* data, uint32_t size, uint32_t dataType, uint32_t meta);
 
 // Writes one byte directly, or hands a larger block to the typed writer.
-void BGSSaveGameBuffer_SaveData_uchar(BGSSaveGameBuffer* buffer, char* data, uint32_t size, uint32_t meta)
+void BGSSaveGameBuffer::SaveData(char* data, uint32_t size, uint32_t meta)
 {
     if (size == 1)
     {
         char value = *data;
-        uint32_t next = buffer->iBufferPosition + 1;
-        if (next > buffer->iBufferSize)
-            BGSSaveGameBuffer_ExpandBuffer(reinterpret_cast<BGSSaveGameBuffer*>(buffer), next);
-        buffer->Buffer.pBuffer[buffer->iBufferPosition] = value;
-        buffer->iBufferPosition = next;
+        uint32_t next = iBufferPosition + 1;
+        if (next > iBufferSize)
+            BGSSaveGameBuffer_ExpandBuffer(reinterpret_cast<BGSSaveGameBuffer*>(this), next);
+        Buffer.pBuffer[iBufferPosition] = value;
+        iBufferPosition = next;
     }
     else
     {
-        BGSSaveGameBuffer_SaveDataEndian(reinterpret_cast<BGSSaveGameBuffer*>(buffer), data, size, 1, meta);
+        BGSSaveGameBuffer_SaveDataEndian(reinterpret_cast<BGSSaveGameBuffer*>(this), data, size, 1, meta);
     }
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveData_uchar
 
 // @f4 0x140043f70
 namespace ns_BGSSaveGameBuffer_SaveData_ushort {
-struct BGSSaveGameBuffer { char pad[8]; char* data; uint32_t cap; uint32_t pos; };
+    struct BGSSaveGameBuffer { char pad[8]; char* data; uint32_t cap; uint32_t pos;
+    void SaveData(void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg);
+};
 
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* self, uint32_t n);
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, void* arg2, uint32_t type, uint32_t n, uint32_t arg5);
 
-void BGSSaveGameBuffer_SaveData_ushort(BGSSaveGameBuffer* self, void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg)
+void BGSSaveGameBuffer::SaveData(void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg)
 {
     if (type == 2) {
         uint16_t value = *(uint16_t*)apData;
-        uint32_t n = self->pos + type;
-        if (n > self->cap)
-            BGSSaveGameBuffer_ExpandBuffer(self, n);
-        *(uint16_t*)(self->data + self->pos) = value;
-        self->pos = n;
+        uint32_t n = pos + type;
+        if (n > cap)
+            BGSSaveGameBuffer_ExpandBuffer(this, n);
+        *(uint16_t*)(data + pos) = value;
+        pos = n;
     } else {
-        BGSSaveGameBuffer_SaveDataEndian(self, apData, type, 2, aiUnusuedMetaDataArg);
+        BGSSaveGameBuffer_SaveDataEndian(this, apData, type, 2, aiUnusuedMetaDataArg);
     }
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveData_ushort
 
 // @f4 0x140043fe0
 namespace ns_BGSSaveGameBuffer_SaveData_BGSObjectInstanceExtra {
-struct BGSSaveGameBuffer { char pad[8]; char* data; uint32_t cap; uint32_t pos; };
+    struct BGSSaveGameBuffer { char pad[8]; char* data; uint32_t cap; uint32_t pos;
+    void SaveData(void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg);
+};
 
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* self, uint32_t n);
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, void* arg2, uint32_t type, uint32_t n, uint32_t arg5);
 
-void BGSSaveGameBuffer_SaveData_BGSObjectInstanceExtra(BGSSaveGameBuffer* self, void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg)
+void BGSSaveGameBuffer::SaveData(void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg)
 {
     if (type == 4) {
         uint32_t value = *(uint32_t*)apData;
-        uint32_t n = self->pos + type;
-        if (n > self->cap)
-            BGSSaveGameBuffer_ExpandBuffer(self, n);
-        *(uint32_t*)(self->data + self->pos) = value;
-        self->pos = n;
+        uint32_t n = pos + type;
+        if (n > cap)
+            BGSSaveGameBuffer_ExpandBuffer(this, n);
+        *(uint32_t*)(data + pos) = value;
+        pos = n;
     } else {
-        BGSSaveGameBuffer_SaveDataEndian(self, apData, type, 4, aiUnusuedMetaDataArg);
+        BGSSaveGameBuffer_SaveDataEndian(this, apData, type, 4, aiUnusuedMetaDataArg);
     }
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveData_BGSObjectInstanceExtra

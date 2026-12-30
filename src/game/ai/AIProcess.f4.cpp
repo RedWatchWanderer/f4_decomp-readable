@@ -2220,6 +2220,7 @@ struct AIProcess {
     char evaluation[0x24];
     int iNumberItemsActivate;
     PackageNode ObjectList;
+    void UpdateMiddleLow(Actor* actor);
 };
 extern Reference* pPlayer_2;
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -2314,84 +2315,84 @@ static bool EnsureObject(AIProcess* process,Actor* actor,RefPtr& object) {
     return object!=0;
 }
 
-void AIProcess_UpdateMiddleLow(AIProcess* process,Actor* actor) {
+void AIProcess::UpdateMiddleLow(Actor* actor) {
     if (!actor) return;
     if ((Field<uint32_t>(actor,0x130)&0x1e0000)!=0x60000) {
     bool changed=false;
-    if (AIProcess_CheckforNewPackage(process,actor,false)) {
+    if (AIProcess_CheckforNewPackage(this,actor,false)) {
         changed=true;
-        AIProcess_ClearCurrentDataforProcess(process,actor);
+        AIProcess_ClearCurrentDataforProcess(this,actor);
         Actor_AlertAccompanyToPackageChange(actor);
-        AIProcess_SetLocationForPackage(process,actor,0);
+        AIProcess_SetLocationForPackage(this,actor,0);
     }
-    TESPackage* package=process->CurrentPackage_pPackage;
+    TESPackage* package=CurrentPackage_pPackage;
     if (package && Field<int>(package,0xc0)!=-1 && !(Field<unsigned char>(package,0x22)&1)) {
-        AIProcess_ResetTarget(process,actor);
-        void* location=Field<void*>(process->CurrentPackage_pPackage,0x38);
+        AIProcess_ResetTarget(this,actor);
+        void* location=Field<void*>(CurrentPackage_pPackage,0x38);
         RefPtr object;
-        RefHandles::GetSmartPointer(Field<BSPointerHandle<TESObjectREFR> >(process,0xbc),object);
+        RefHandles::GetSmartPointer(Field<BSPointerHandle<TESObjectREFR> >(this,0xbc),object);
         RefPtr destination;
-        RefHandles::GetSmartPointer(Field<BSPointerHandle<TESObjectREFR> >(process,0xc0),destination);
-        if (AIProcess_CanProcessPackage(process,actor,process->CurrentPackage_pPackage)) {
-            switch (Procedure(process,process->CurrentPackage_pPackage)) {
+        RefHandles::GetSmartPointer(Field<BSPointerHandle<TESObjectREFR> >(this,0xc0),destination);
+        if (AIProcess_CanProcessPackage(this,actor,CurrentPackage_pPackage)) {
+            switch (Procedure(this,CurrentPackage_pPackage)) {
             case 0: {
                 Reference* target=0;
                 Point points[2];
                 if (location) target=PackageLocation_GetLocReference(location);
                 if (!target) target=destination;
-                if (!AtDestination(process->CurrentPackage_pPackage,actor) && !Actor_IsPathing(actor)) {
+                if (!AtDestination(CurrentPackage_pPackage,actor) && !Actor_IsPathing(actor)) {
                     TESForm_GetFormByNumericID(0x3a);
                     Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
-                    float range=TESPackage_GetPackageRadiusActorToLocation((&process->CurrentPackage_pPackage)[0],actor,0);
-                    TESPackage* current=process->CurrentPackage_pPackage;
+                    float range=TESPackage_GetPackageRadiusActorToLocation((&CurrentPackage_pPackage)[0],actor,0);
+                    TESPackage* current=CurrentPackage_pPackage;
                     if (Field<unsigned char>(current,0x24)==5) range=0;
                     void* world=TESPackage_GetLocationWorld(current,actor);
                     void* cell=TESPackage_GetLocationCell(current,actor);
                     Actor_SetPathfindingGoal_NiPoint3(actor,TESPackage_GetLocationCoord(current,&points[0],actor),cell,world,range,0);
                 }
-                if (Actor_GetProcessLevel(actor)==2 && AtDestination(process->CurrentPackage_pPackage,actor)) {
-                    if (UsesHeading(target) || HasLocationType3(process->CurrentPackage_pPackage)) {
+                if (Actor_GetProcessLevel(actor)==2 && AtDestination(CurrentPackage_pPackage,actor)) {
+                    if (UsesHeading(target) || HasLocationType3(CurrentPackage_pPackage)) {
                         Actor_SetHeading_float(actor,target ? Field<float>(target,0xc8) : actor->GetRotation(&points[1])->z);
                     }
-                    AIProcess_AddToProcedureIndexRunning(process,actor,1);
+                    AIProcess_AddToProcedureIndexRunning(this,actor,1);
                 }
                 break;
             }
-            case 0x1b: case 0x31: AIProcess_ProcessUseItem_Low_Generic(process,actor); break;
+            case 0x1b: case 0x31: AIProcess_ProcessUseItem_Low_Generic(this,actor); break;
             case 0xb: Actor_EndInterruptPackage(actor,0); break;
             case 0x30:
                 if (object) {
                     Reference* form=Field<unsigned char>(object,0x1a)==0x41 ? object.m_pObject : 0;
                     if (form) {
-                        if (TESPackage_GetPackageSecondLocation(process->CurrentPackage_pPackage) && !process->CurrentPackage_pPackage->CanUse(form,actor,0,-1.0f,true)) break;
-                        AIProcess_ProcessActivate_Low(process,actor,true);
+                        if (TESPackage_GetPackageSecondLocation(CurrentPackage_pPackage) && !CurrentPackage_pPackage->CanUse(form,actor,0,-1.0f,true)) break;
+                        AIProcess_ProcessActivate_Low(this,actor,true);
                     }
                 }
                 break;
-            case 2: AIProcess_ProcessActivate_Low(process,actor,true); break;
+            case 2: AIProcess_ProcessActivate_Low(this,actor,true); break;
             case 0x10:
-                if (EnsureObject(process,actor,object) && object.m_pObject!=pPlayer_2) AIProcess_CreateFollowforEscort(process,actor,package);
-                AIProcess_AddToProcedureIndexRunning(process,actor,1);
+                if (EnsureObject(this,actor,object) && object.m_pObject!=pPlayer_2) AIProcess_CreateFollowforEscort(this,actor,package);
+                AIProcess_AddToProcedureIndexRunning(this,actor,1);
                 break;
-            case 0x28: AIProcess_AddToProcedureIndexRunning(process,actor,2); break;
-            case 0x19: AIProcess_ProcessNotify(process,actor); break;
-            case 9: AIProcess_ProcessFlee(process,actor); break;
-            case 0x21: AIProcess_ProcessFleeNonCombat_Low(process,actor); break;
-            case 0x1d: AIProcess_ProcessAmbushWait_Low(process,actor); break;
-            case 0xd: AIProcess_ProcessActivate_Low(process,actor,false); break;
-            case 3: AIProcess_ProcessAcquire_Low(process,actor); break;
-            case 8: AIProcess_ProcessAlarm_Low(process,actor); break;
+            case 0x28: AIProcess_AddToProcedureIndexRunning(this,actor,2); break;
+            case 0x19: AIProcess_ProcessNotify(this,actor); break;
+            case 9: AIProcess_ProcessFlee(this,actor); break;
+            case 0x21: AIProcess_ProcessFleeNonCombat_Low(this,actor); break;
+            case 0x1d: AIProcess_ProcessAmbushWait_Low(this,actor); break;
+            case 0xd: AIProcess_ProcessActivate_Low(this,actor,false); break;
+            case 3: AIProcess_ProcessAcquire_Low(this,actor); break;
+            case 8: AIProcess_ProcessAlarm_Low(this,actor); break;
             case 0xe:
-                if (process->pMiddleHigh) AIProcess_ProcessPursue_MiddleHigh(process,actor,0);
-                else AIProcess_ProcessPursue_Low(process,actor,0);
+                if (pMiddleHigh) AIProcess_ProcessPursue_MiddleHigh(this,actor,0);
+                else AIProcess_ProcessPursue_Low(this,actor,0);
                 break;
             case 1:
-                if (Field<int>(process->CurrentPackage_pPackage,0xc0)==0x18) AIProcess_AddToProcedureIndexRunning(process,actor,-1);
+                if (Field<int>(CurrentPackage_pPackage,0xc0)==0x18) AIProcess_AddToProcedureIndexRunning(this,actor,-1);
                 break;
-            case 6: case 0x1a: AIProcess_ProcessFollow_Low(process,actor); break;
-            case 0x32: AIProcess_ProcessMovementBlocked(process,actor); break;
+            case 6: case 0x1a: AIProcess_ProcessFollow_Low(this,actor); break;
+            case 0x32: AIProcess_ProcessMovementBlocked(this,actor); break;
             case 0xc:
-                if (!EnsureObject(process,actor,object)) { AIProcess_AddToProcedureIndexRunning(process,actor,1); break; }
+                if (!EnsureObject(this,actor,object)) { AIProcess_AddToProcedureIndexRunning(this,actor,1); break; }
                 if (!(bool)((Field<unsigned>(object.m_pObject,0x10)>>5)&1)) {
                     if (Field<unsigned char>(package,0x22)&1) {
                         if (PlayerCharacter_IsPlayerFollower(pPlayer_2,actor)) break;
@@ -2408,7 +2409,7 @@ void AIProcess_UpdateMiddleLow(AIProcess* process,Actor* actor) {
                             distance=TESObjectREFR_GetDistanceSqFromReference(actor,object,0,0,true);
                             limit*=limit;
                         } else {
-                            PackageTarget_GetTargValue(Field<void*>((&process->CurrentPackage_pPackage)[0],0x40));
+                            PackageTarget_GetTargValue(Field<void*>((&CurrentPackage_pPackage)[0],0x40));
                             void* extra=Field<void*>(actor,0xb8);
                             limit=(extra && (Field<unsigned char>(extra,0x40)&1)) ? fAIEscortWaitDistanceInterior_uValue_str : fAIEscortWaitDistanceExterior_uValue_str;
                             distance=TESObjectREFR_GetDistanceSqFromReference(actor,object,0,0,true);
@@ -2417,42 +2418,42 @@ void AIProcess_UpdateMiddleLow(AIProcess* process,Actor* actor) {
                         if (distance>limit) break;
                     }
                 }
-            case 0x26: case 0x35: AIProcess_AddToProcedureIndexRunning(process,actor,1); break;
-            case 7: AIProcess_ProcessEscort_Low(process,actor); break;
-            case 0x2e: AIProcess_ProcessGuard(process,actor); break;
-            case 0x34: AIProcess_ProcessCustom(process,actor,changed,false,appTimer_fDelta); break;
-            case 0x37: AIProcess_ProcessCustom(process,actor,changed,true,appTimer_fDelta); break;
+            case 0x26: case 0x35: AIProcess_AddToProcedureIndexRunning(this,actor,1); break;
+            case 7: AIProcess_ProcessEscort_Low(this,actor); break;
+            case 0x2e: AIProcess_ProcessGuard(this,actor); break;
+            case 0x34: AIProcess_ProcessCustom(this,actor,changed,false,appTimer_fDelta); break;
+            case 0x37: AIProcess_ProcessCustom(this,actor,changed,true,appTimer_fDelta); break;
             }
         }
-        if (Actor_GetCurrentProcessType(actor)==2 && process->CurrentPackage_pPackage && Procedure(process,process->CurrentPackage_pPackage)==0x37) {
-            if (!(Field<unsigned char>(process,0xde)&0x20)) {
-                AIProcess_PackageDone(process,actor,process->CurrentPackage_pPackage);
-                Field<unsigned char>(process,0xde)|=0x20;
+        if (Actor_GetCurrentProcessType(actor)==2 && CurrentPackage_pPackage && Procedure(this,CurrentPackage_pPackage)==0x37) {
+            if (!(Field<unsigned char>(this,0xde)&0x20)) {
+                AIProcess_PackageDone(this,actor,CurrentPackage_pPackage);
+                Field<unsigned char>(this,0xde)|=0x20;
             }
-            TESPackage* current=process->CurrentPackage_pPackage;
-            Field<unsigned char>(process,0xde)&=~4;
+            TESPackage* current=CurrentPackage_pPackage;
+            Field<unsigned char>(this,0xde)&=~4;
             if (current && Field<int>(current,0xc0)==0 && !AtDestination(current,actor)) {
-                AIProcess_AddToProcedureIndexRunning(process,actor,-1);
+                AIProcess_AddToProcedureIndexRunning(this,actor,-1);
                 return;
             }
-            if (process->CurrentPackage_pPackage && TESPackage_GetOncePerDay(process->CurrentPackage_pPackage)) {
-                TESPackage* owned=process->CurrentPackage_pPackage;
+            if (CurrentPackage_pPackage && TESPackage_GetOncePerDay(CurrentPackage_pPackage)) {
+                TESPackage* owned=CurrentPackage_pPackage;
                 Actor_SetRunOnceExtraPackage(actor,owned,Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
             }
-            if (process->CurrentPackage_pPackage && TESPackage_GetIsCreated(process->CurrentPackage_pPackage))
+            if (CurrentPackage_pPackage && TESPackage_GetIsCreated(CurrentPackage_pPackage))
                 Actor_EndInterruptPackage(actor,0);
-            Owner*& owner=Field<Owner*>(process,0x88);
+            Owner*& owner=Field<Owner*>(this,0x88);
             if (owner) ReleaseOwner(owner,1);
             owner=0;
-            while (!process->ObjectList.IsEmpty()) {
-                void* task=process->ObjectList.value;
+            while (!ObjectList.IsEmpty()) {
+                void* task=ObjectList.value;
                 if (task) ReleaseOwner(static_cast<Owner*>(task),1);
-                BSSimpleList_ObjectstoAcquire_Remove(&process->ObjectList,&task,0,0);
+                BSSimpleList_ObjectstoAcquire_Remove(&ObjectList,&task,0,0);
             }
-            TESPackage* previous=process->CurrentPackage_pPackage;
+            TESPackage* previous=CurrentPackage_pPackage;
             if (previous && !Field<int>(previous,0x58)) {
-                AIProcess_CheckforNewPackage(process,actor,true);
-                if (previous!=process->CurrentPackage_pPackage) AIProcess_SetProcedureIndexRunning(process,0);
+                AIProcess_CheckforNewPackage(this,actor,true);
+                if (previous!=CurrentPackage_pPackage) AIProcess_SetProcedureIndexRunning(this,0);
             }
         }
     }
@@ -3237,6 +3238,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -3259,8 +3261,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_AIProcessPriv_AddIfHelper(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_AIProcessPriv(&owner->DataA, value);
@@ -3298,6 +3300,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -3320,8 +3323,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_BuildMultiTargetObjectListFunctor(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_BuildMultiTargetObjectListFunctor(&owner->DataA, value);
@@ -3359,6 +3362,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -3381,8 +3385,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_EvaluateInventoryFunctor(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_EvaluateInventoryFunctor(&owner->DataA, value);

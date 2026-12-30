@@ -369,15 +369,16 @@ struct BSTAlignedHeapArrayAllocatorBase
 {
 	unsigned __int64 pBuffer;
 	unsigned int iAllocSize;
+    void Deallocate();
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSTAlignedHeapArrayAllocatorBase_Deallocate(BSTAlignedHeapArrayAllocatorBase* apThis)
+void BSTAlignedHeapArrayAllocatorBase::Deallocate()
 {
-	unsigned __int64 v0 = apThis->pBuffer;
+	unsigned __int64 v0 = pBuffer;
 	if (v0)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -385,12 +386,12 @@ void BSTAlignedHeapArrayAllocatorBase_Deallocate(BSTAlignedHeapArrayAllocatorBas
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, true);
-	apThis->pBuffer = 0;
-	apThis->iAllocSize = 0;
+	pBuffer = 0;
+	iAllocSize = 0;
 	return;
 	}
-	apThis->pBuffer = 0;
-	apThis->iAllocSize = 0;
+	pBuffer = 0;
+	iAllocSize = 0;
 }
 }   // namespace ns_BSTAlignedHeapArrayAllocatorBase_Deallocate
 
@@ -514,15 +515,16 @@ struct BSTAlignedScrapArrayAllocatorBase
 	unsigned __int64 pScrapHeap;
 	unsigned __int64 pBuffer;
 	unsigned int iAllocSize;
+    void Deallocate();
 };
 
 void ScrapHeap_Deallocate(unsigned __int64, unsigned __int64);
 
-void BSTAlignedScrapArrayAllocatorBase_Deallocate(BSTAlignedScrapArrayAllocatorBase* apThis)
+void BSTAlignedScrapArrayAllocatorBase::Deallocate()
 {
-	ScrapHeap_Deallocate(apThis->pScrapHeap, apThis->pBuffer);
-	apThis->pBuffer = 0;
-	apThis->iAllocSize = 0;
+	ScrapHeap_Deallocate(pScrapHeap, pBuffer);
+	pBuffer = 0;
+	iAllocSize = 0;
 }
 }   // namespace ns_BSTAlignedScrapArrayAllocatorBase_Deallocate
 

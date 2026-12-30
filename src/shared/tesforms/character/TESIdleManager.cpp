@@ -264,12 +264,13 @@ struct Member {
 struct TESIdleManager {
     uint8_t pad00[0x30];
     Member LoadedIdleArray;   // 0x30
+    void RemoveLoadedIdle(void* item);
 };
 void RemoveFirstEqual_TESIdleForm_BSTArrayHeapAllocator_TESIdleForm(Member* member, void* const* item);
 
-void TESIdleManager_RemoveLoadedIdle(TESIdleManager* owner, void* item)
+void TESIdleManager::RemoveLoadedIdle(void* item)
 {
-    RemoveFirstEqual_TESIdleForm_BSTArrayHeapAllocator_TESIdleForm(&owner->LoadedIdleArray, &item);
+    RemoveFirstEqual_TESIdleForm_BSTArrayHeapAllocator_TESIdleForm(&LoadedIdleArray, &item);
 }
 }   // namespace ns_TESIdleManager_RemoveLoadedIdle
 

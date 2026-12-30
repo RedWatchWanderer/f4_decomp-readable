@@ -119,6 +119,8 @@ public:
 	unsigned char u10;
 	char pad11[0x1];
 	unsigned short u12;
+public:
+    void Copy(Arg1* apArg1);
 };
 
 struct Arg1
@@ -129,12 +131,12 @@ struct Arg1
 	unsigned short u12;
 };
 
-void MapMarkerData_Copy(MapMarkerData* apThis, Arg1* apArg1)
+void MapMarkerData::Copy(Arg1* apArg1)
 {
-	apThis->V6();
-	apThis->u10 = (unsigned char)apArg1->u10;
+	V6();
+	u10 = (unsigned char)apArg1->u10;
 	unsigned short u122 = apArg1->u12;
-	apThis->u12 = (unsigned short)u122;
+	u12 = (unsigned short)u122;
 }
 }   // namespace ns_MapMarkerData_Copy
 
@@ -230,11 +232,12 @@ struct MapMarkerData
 	char pad00[0x10];
 	unsigned char ucLow : 1;
 	unsigned char ucField : 1;
+    bool GetTravelLoc() const;
 };
 
-bool MapMarkerData_GetTravelLoc(const MapMarkerData* apThis)
+bool MapMarkerData::GetTravelLoc() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_MapMarkerData_GetTravelLoc
 
@@ -267,11 +270,12 @@ struct MapMarkerData
 	char pad00[0x10];
 	unsigned char ucLow : 2;
 	unsigned char ucField : 1;
+    bool GetHidden() const;
 };
 
-bool MapMarkerData_GetHidden(const MapMarkerData* apThis)
+bool MapMarkerData::GetHidden() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_MapMarkerData_GetHidden
 

@@ -3032,15 +3032,16 @@ namespace ns_MagicCaster_ReleaseSound {
 struct MagicCaster {
     uintptr_t header;
     uint64_t* hSounds_pBuffer;
+    void ReleaseSound(uint32_t index);
 };
 
 extern bool BSSoundHandle_IsValid(const uint64_t* handle);
 extern bool BSSoundHandle_Release(uint64_t* handle, bool release);
 
-void MagicCaster_ReleaseSound(MagicCaster* table, uint32_t index)
+void MagicCaster::ReleaseSound(uint32_t index)
 {
-    if (BSSoundHandle_IsValid(&table->hSounds_pBuffer[index])) {
-        BSSoundHandle_Release(&table->hSounds_pBuffer[index], true);
+    if (BSSoundHandle_IsValid(&hSounds_pBuffer[index])) {
+        BSSoundHandle_Release(&hSounds_pBuffer[index], true);
     }
 }
 }   // namespace ns_MagicCaster_ReleaseSound
@@ -4242,14 +4243,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_6aec5a6b(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_6aec5a6b(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_6aec5a6b(node, arg);
         --node->busy;

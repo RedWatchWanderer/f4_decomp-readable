@@ -896,10 +896,11 @@ namespace ns_TESProduceForm_SetHarvestSound {
 struct TESProduceForm {
     uint64_t unk00;
     void* pHarvestSound;
+    void SetHarvestSound(void* value);
 };
 
-void TESProduceForm_SetHarvestSound(TESProduceForm* self, void* value) {
-    self->pHarvestSound = value;
+void TESProduceForm::SetHarvestSound(void* value) {
+    pHarvestSound = value;
 }
 }   // namespace ns_TESProduceForm_SetHarvestSound
 

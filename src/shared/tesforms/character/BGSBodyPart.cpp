@@ -404,16 +404,17 @@ struct BGSBodyPart
     void* pOnCrippleBloodImpactMaterial;
     void* pMeatCapTextureSet;
     void* pMeatCollarTextureSet;
+    void InitializeData();
 };
 
-void BGSBodyPart_InitializeData(BGSBodyPart* object)
+void BGSBodyPart::InitializeData()
 {
-    object->ExplosionSpecialDebris.unknown010();
-    object->pBloodImpactMaterial = nullptr;
-    object->pOnCrippleBloodImpactMaterial = nullptr;
-    object->pDismemberBlood = nullptr;
-    object->pMeatCapTextureSet = nullptr;
-    object->pMeatCollarTextureSet = nullptr;
+    ExplosionSpecialDebris.unknown010();
+    pBloodImpactMaterial = nullptr;
+    pOnCrippleBloodImpactMaterial = nullptr;
+    pDismemberBlood = nullptr;
+    pMeatCapTextureSet = nullptr;
+    pMeatCollarTextureSet = nullptr;
 }
 }   // namespace ns_BGSBodyPart_InitializeData
 
@@ -440,14 +441,15 @@ struct BGSBodyPart
     uint8_t pad058[0xe8];
     uint64_t pMeatCapTextureSet;  // +0x140
     uint64_t pMeatCollarTextureSet;  // +0x148
+    void ClearData();
 };
 
 // Calls the sub-object's slot and clears two pointers.  src: reasoned name
-void BGSBodyPart_ClearData(BGSBodyPart* self)
+void BGSBodyPart::ClearData()
 {
-    self->ExplosionSpecialDebris.m_pVtable->slot3(&self->ExplosionSpecialDebris);
-    self->pMeatCapTextureSet = 0;
-    self->pMeatCollarTextureSet = 0;
+    ExplosionSpecialDebris.m_pVtable->slot3(&ExplosionSpecialDebris);
+    pMeatCapTextureSet = 0;
+    pMeatCollarTextureSet = 0;
 }
 }   // namespace ns_BGSBodyPart_ClearData
 

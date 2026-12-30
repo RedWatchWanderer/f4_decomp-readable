@@ -14882,15 +14882,16 @@ struct TextField
 	unsigned __int64 ue0;
 	char pade8[0x14];
 	unsigned int ufc;
+    void AppendText();
 };
 
 unsigned __int64 Scaleform_Render_Text_DocView_AppendText(unsigned __int64);
 
-void Scaleform_GFx_TextField_AppendText(TextField* apThis)
+void TextField::AppendText()
 {
-	unsigned __int64 ue02 = Scaleform_Render_Text_DocView_AppendText(apThis->ue0);
+	unsigned __int64 ue02 = Scaleform_Render_Text_DocView_AppendText(ue0);
 	unsigned __int64 v0 = ue02;
-	apThis->ufc = apThis->ufc | 0x10000;
+	ufc = ufc | 0x10000;
 }
 }   // namespace ns_Scaleform_GFx_TextField_AppendText
 
@@ -15398,15 +15399,16 @@ struct TextField
 {
     uint8_t unknown000[0xe0];
     uint64_t unknown0e0;
+    double GetHScrollOffset();
 };
 
 extern double real_3fa999999999999a;
 
 uint32_t Scaleform_Render_Text_DocView_GetHScrollOffset(uint64_t value);
 
-double Scaleform_GFx_TextField_GetHScrollOffset(TextField* object)
+double TextField::GetHScrollOffset()
 {
-    return (double)Scaleform_Render_Text_DocView_GetHScrollOffset(object->unknown0e0) * real_3fa999999999999a;
+    return (double)Scaleform_Render_Text_DocView_GetHScrollOffset(unknown0e0) * real_3fa999999999999a;
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetHScrollOffset
 
@@ -15504,6 +15506,7 @@ struct TextFormat {
     TextValue mIndent, mKerning, mLeading, mLeftMargin, mRightMargin, mLetterSpacing, mSize;
     TabStopsArray* mTabStops;
     TextValue mTarget, mUnderline, mUrl;
+    void GetTextFormat(ParagraphFormat* parafmt, RenderTextFormat* fmt);
 };
 
 
@@ -15527,15 +15530,15 @@ extern void Scaleform_Render_Text_TextFormat_SetUrl_char(RenderTextFormat*, cons
 
 // Scaleform::GFx::AS3::Instances::fl_text::TextFormat::GetTextFormat
 // src: PC_PDB_2019 0x1423aff30
-void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTextFormat(TextFormat* format, ParagraphFormat* parafmt, RenderTextFormat* fmt)
+void TextFormat::GetTextFormat(ParagraphFormat* parafmt, RenderTextFormat* fmt)
 {
     size_t tabIndex = 0;
-    AS3StringManager* strings = format->pTraits->pVM->StringManagerRef;
+    AS3StringManager* strings = pTraits->pVM->StringManagerRef;
     CheckResult result;
-    if (format->mAlign.HasValue()) {
+    if (mAlign.HasValue()) {
         ASStringNode* value = &strings->pStringManager->EmptyStringNode;
         ++value->RefCount;
-        Scaleform_GFx_AS3_Value_Convert2String_ASString(&format->mAlign, &result, &value);
+        Scaleform_GFx_AS3_Value_Convert2String_ASString(&mAlign, &result, &value);
         ASStringNode* node = value;
         const char* text = node->pData;
         if (strcmp(text, "left") == 0) {
@@ -15558,9 +15561,9 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTextFormat(TextFormat* fo
 
     const int maximumIndent = 720;
     const int minimumIndent = -720;
-    if (format->mBlockIndent.HasValue()) {
+    if (mBlockIndent.HasValue()) {
         int value;
-        Scaleform_GFx_AS3_Value_Convert2Int32(&format->mBlockIndent, &result, &value);
+        Scaleform_GFx_AS3_Value_Convert2Int32(&mBlockIndent, &result, &value);
         const int clamped = value < 0 ? 0 : (value > maximumIndent ? maximumIndent : value);
         parafmt->PresentMask |= 2;
         parafmt->BlockIndent = static_cast<unsigned short>(clamped);
@@ -15569,26 +15572,26 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTextFormat(TextFormat* fo
         parafmt->BlockIndent = 0;
     }
 
-    if (format->mBold.HasValue())
-        Scaleform_Render_Text_TextFormat_SetBold(fmt, Scaleform_GFx_AS3_Value_Convert2Boolean(&format->mBold));
+    if (mBold.HasValue())
+        Scaleform_Render_Text_TextFormat_SetBold(fmt, Scaleform_GFx_AS3_Value_Convert2Boolean(&mBold));
     else {
         fmt->FormatFlags &= 0xfe;
         fmt->PresentMask &= 0xffef;
     }
-    if (format->mItalic.HasValue())
-        Scaleform_Render_Text_TextFormat_SetItalic(fmt, Scaleform_GFx_AS3_Value_Convert2Boolean(&format->mItalic));
+    if (mItalic.HasValue())
+        Scaleform_Render_Text_TextFormat_SetItalic(fmt, Scaleform_GFx_AS3_Value_Convert2Boolean(&mItalic));
     else {
         fmt->FormatFlags &= 0xfd;
         fmt->PresentMask &= 0xffdf;
     }
-    if (format->mUnderline.HasValue())
-        Scaleform_Render_Text_TextFormat_SetUnderline(fmt, Scaleform_GFx_AS3_Value_Convert2Boolean(&format->mUnderline));
+    if (mUnderline.HasValue())
+        Scaleform_Render_Text_TextFormat_SetUnderline(fmt, Scaleform_GFx_AS3_Value_Convert2Boolean(&mUnderline));
     else {
         fmt->FormatFlags &= 0xfb;
         fmt->PresentMask &= 0xffbf;
     }
-    if (format->mBullet.HasValue()) {
-        if (Scaleform_GFx_AS3_Value_Convert2Boolean(&format->mBullet))
+    if (mBullet.HasValue()) {
+        if (Scaleform_GFx_AS3_Value_Convert2Boolean(&mBullet))
             parafmt->PresentMask |= 0x8000;
         else
             parafmt->PresentMask &= 0x7fff;
@@ -15596,9 +15599,9 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTextFormat(TextFormat* fo
     } else {
         parafmt->PresentMask &= 0x7f7f;
     }
-    if (format->mColor.HasValue()) {
+    if (mColor.HasValue()) {
         unsigned value;
-        Scaleform_GFx_AS3_Value_Convert2UInt32(&format->mColor, &result, &value);
+        Scaleform_GFx_AS3_Value_Convert2UInt32(&mColor, &result, &value);
         fmt->Color &= 0xff000000;
         fmt->Color |= value & 0xffffff;
         fmt->PresentMask |= 1;
@@ -15606,10 +15609,10 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTextFormat(TextFormat* fo
         fmt->Color = 0xff000000;
         fmt->PresentMask &= 0xfffe;
     }
-    if (format->mFont.HasValue()) {
+    if (mFont.HasValue()) {
         ASStringNode* value = &strings->pStringManager->EmptyStringNode;
         ++value->RefCount;
-        Scaleform_GFx_AS3_Value_Convert2String_ASString(&format->mFont, &result, &value);
+        Scaleform_GFx_AS3_Value_Convert2String_ASString(&mFont, &result, &value);
         Scaleform_Render_Text_TextFormat_SetFontList_char(fmt, value->pData, size_t(-1));
         ASStringNode* node = value;
         if (--node->RefCount == 0)
@@ -15617,9 +15620,9 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTextFormat(TextFormat* fo
     } else {
         fmt->PresentMask &= 0xeffb;
     }
-    if (format->mIndent.HasValue()) {
+    if (mIndent.HasValue()) {
         int value;
-        Scaleform_GFx_AS3_Value_Convert2Int32(&format->mIndent, &result, &value);
+        Scaleform_GFx_AS3_Value_Convert2Int32(&mIndent, &result, &value);
         const int clamped = value < minimumIndent ? minimumIndent : (value > maximumIndent ? maximumIndent : value);
         parafmt->PresentMask |= 4;
         parafmt->Indent = static_cast<short>(clamped);
@@ -15627,9 +15630,9 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTextFormat(TextFormat* fo
         parafmt->Indent = 0;
         parafmt->PresentMask &= 0xfffb;
     }
-    if (format->mLeading.HasValue()) {
+    if (mLeading.HasValue()) {
         int value;
-        Scaleform_GFx_AS3_Value_Convert2Int32(&format->mLeading, &result, &value);
+        Scaleform_GFx_AS3_Value_Convert2Int32(&mLeading, &result, &value);
         int leading = minimumIndent;
         if (value >= minimumIndent)
             leading = value > maximumIndent ? maximumIndent : value;
@@ -15639,9 +15642,9 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTextFormat(TextFormat* fo
         parafmt->PresentMask &= 0xfff7;
         parafmt->Leading = 0;
     }
-    if (format->mLeftMargin.HasValue()) {
+    if (mLeftMargin.HasValue()) {
         int value;
-        Scaleform_GFx_AS3_Value_Convert2Int32(&format->mLeftMargin, &result, &value);
+        Scaleform_GFx_AS3_Value_Convert2Int32(&mLeftMargin, &result, &value);
         const int clamped = value < 0 ? 0 : (value > maximumIndent ? maximumIndent : value);
         parafmt->PresentMask |= 0x10;
         parafmt->LeftMargin = static_cast<unsigned short>(clamped);
@@ -15649,9 +15652,9 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTextFormat(TextFormat* fo
         parafmt->LeftMargin = 0;
         parafmt->PresentMask &= 0xffef;
     }
-    if (format->mRightMargin.HasValue()) {
+    if (mRightMargin.HasValue()) {
         int value;
-        Scaleform_GFx_AS3_Value_Convert2Int32(&format->mRightMargin, &result, &value);
+        Scaleform_GFx_AS3_Value_Convert2Int32(&mRightMargin, &result, &value);
         const int clamped = value < 0 ? 0 : (value > maximumIndent ? maximumIndent : value);
         parafmt->PresentMask |= 0x20;
         parafmt->RightMargin = static_cast<unsigned short>(clamped);
@@ -15659,9 +15662,9 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTextFormat(TextFormat* fo
         parafmt->RightMargin = 0;
         parafmt->PresentMask &= 0xffdf;
     }
-    if (format->mSize.HasValue()) {
+    if (mSize.HasValue()) {
         int value;
-        Scaleform_GFx_AS3_Value_Convert2Int32(&format->mSize, &result, &value);
+        Scaleform_GFx_AS3_Value_Convert2Int32(&mSize, &result, &value);
         if (value >= 0) {
             if (value < 128) {
                 float pixels = static_cast<float>(static_cast<unsigned>(value));
@@ -15677,10 +15680,10 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTextFormat(TextFormat* fo
         fmt->FontSize = 0;
         fmt->PresentMask &= 0xfff7;
     }
-    if (format->mUrl.HasValue()) {
+    if (mUrl.HasValue()) {
         ASStringNode* value = &strings->pStringManager->EmptyStringNode;
         ++value->RefCount;
-        Scaleform_GFx_AS3_Value_Convert2String_ASString(&format->mUrl, &result, &value);
+        Scaleform_GFx_AS3_Value_Convert2String_ASString(&mUrl, &result, &value);
         Scaleform_Render_Text_TextFormat_SetUrl_char(fmt, value->pData, size_t(-1));
         ASStringNode* node = value;
         if (--node->RefCount == 0)
@@ -15689,9 +15692,9 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTextFormat(TextFormat* fo
         Scaleform_String_Clear(&fmt->Url);
         fmt->PresentMask &= 0xfeff;
     }
-    if (format->mLetterSpacing.HasValue()) {
+    if (mLetterSpacing.HasValue()) {
         double value;
-        Scaleform_GFx_AS3_Value_Convert2Number(&format->mLetterSpacing, &result, &value);
+        Scaleform_GFx_AS3_Value_Convert2Number(&mLetterSpacing, &result, &value);
         const double minimum = real_c086800000000000;
         double pixels = value;
         if (minimum > pixels)
@@ -15704,19 +15707,19 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTextFormat(TextFormat* fo
         fmt->LetterSpacing = 0;
         fmt->PresentMask &= 0xfffd;
     }
-    if (format->mKerning.HasValue())
-        Scaleform_Render_Text_TextFormat_SetKerning(fmt, Scaleform_GFx_AS3_Value_Convert2Boolean(&format->mKerning));
+    if (mKerning.HasValue())
+        Scaleform_Render_Text_TextFormat_SetKerning(fmt, Scaleform_GFx_AS3_Value_Convert2Boolean(&mKerning));
     else {
         fmt->FormatFlags &= 0xf7;
         fmt->PresentMask &= 0xff7f;
     }
-    if (format->mTabStops) {
-        size_t length = format->mTabStops->values.Length;
+    if (mTabStops) {
+        size_t length = mTabStops->values.Length;
         Scaleform_Render_Text_ParagraphFormat_AllocTabStops(parafmt, static_cast<unsigned>(length));
         parafmt->PresentMask |= 0x40;
         for (; tabIndex < length; ++tabIndex) {
             double value;
-            Scaleform_GFx_AS3_Value_Convert2Number(Scaleform_GFx_AS3_Impl_SparseArray_At(&format->mTabStops->values, tabIndex), &result, &value);
+            Scaleform_GFx_AS3_Value_Convert2Number(Scaleform_GFx_AS3_Impl_SparseArray_At(&mTabStops->values, tabIndex), &result, &value);
             Scaleform_Render_Text_ParagraphFormat_SetTabStopsElement(parafmt, static_cast<unsigned>(tabIndex), static_cast<__int64>(value));
         }
     } else {
@@ -16796,15 +16799,16 @@ struct ParagraphFormat
 {
 	char pad00[0x22];
 	unsigned short PresentMask;
+    void SetTabStopsNum();
 };
 
 unsigned __int64 Scaleform_Render_Text_ParagraphFormat_AllocTabStops();
 
-void Scaleform_Render_Text_ParagraphFormat_SetTabStopsNum(ParagraphFormat* apThis)
+void ParagraphFormat::SetTabStopsNum()
 {
 	unsigned __int64 allocTabStops = Scaleform_Render_Text_ParagraphFormat_AllocTabStops();
 	unsigned __int64 v0 = allocTabStops;
-	apThis->PresentMask = apThis->PresentMask | 0x40;
+	PresentMask = PresentMask | 0x40;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_SetTabStopsNum
 
@@ -17087,11 +17091,13 @@ void TextFormat::alignSet(const Value&, const ASString& value)
 // @f4 0x1423b3230
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_alwaysShowSelectionGet {
 struct Data { unsigned char unknown[0xfc]; unsigned flags; };
-struct TextField { unsigned char unknown[0x60]; Data* data; };
+    struct TextField { unsigned char unknown[0x60]; Data* data;
+    void alwaysShowSelectionGet(unsigned char* result) const;
+};
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_alwaysShowSelectionGet(const TextField* self, unsigned char* result)
+void TextField::alwaysShowSelectionGet(unsigned char* result) const
 {
-    *result = (self->data->flags & 0x200u) != 0;
+    *result = (data->flags & 0x200u) != 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_alwaysShowSelectionGet
 
@@ -17106,6 +17112,7 @@ struct TextField
 {
     uint8_t pad0[0x60];
     Object2* m60; // +0x60
+    void* alwaysShowSelectionSet(void* apArg2, unsigned char apArg3);
 };
 
 struct Object2
@@ -17115,16 +17122,16 @@ struct Object2
 };
 
 
-void* Scaleform_GFx_AS3_Instances_fl_text_TextField_alwaysShowSelectionSet(TextField* apArg1, void* apArg2, unsigned char apArg3)
+void* TextField::alwaysShowSelectionSet(void* apArg2, unsigned char apArg3)
 {
     if (apArg3 != 0)
     {
-        void* value = apArg1->m60;
-        apArg1->m60->mfc |= 0x200;
+        void* value = m60;
+        m60->mfc |= 0x200;
         return value;
     }
-    void* value2 = apArg1->m60;
-    apArg1->m60->mfc &= -0x201;
+    void* value2 = m60;
+    m60->mfc &= -0x201;
     return value2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_alwaysShowSelectionSet
@@ -17235,6 +17242,7 @@ struct TextField {
     Traits* unk28;
     uint8_t unk30[0x30];
     Node* unk60;
+    void autoSizeGet(ASStringNode** out);
 };
 
 ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* heap, const char* text, uint32_t length, uint32_t flags);
@@ -17263,21 +17271,21 @@ static inline void AssignText(TextField* widget, ASStringNode** out, const char*
         Scaleform_GFx_ASStringNode_ReleaseNode(result.object);
 }
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_autoSizeGet(TextField* widget, ASStringNode** out)
+void TextField::autoSizeGet(ASStringNode** out)
 {
-    if (!(widget->unk60->unkFC & 1)) {
-        AssignText(widget, out, "none", 4);
+    if (!(unk60->unkFC & 1)) {
+        AssignText(this, out, "none", 4);
         return;
     }
-    switch (widget->unk60->unkE0->unk149 & 3) {
+    switch (unk60->unkE0->unk149 & 3) {
     case 0:
-        AssignText(widget, out, "left", 4);
+        AssignText(this, out, "left", 4);
         break;
     case 1:
-        AssignText(widget, out, "right", 5);
+        AssignText(this, out, "right", 5);
         break;
     case 2:
-        AssignText(widget, out, "center", 6);
+        AssignText(this, out, "center", 6);
         break;
     }
 }
@@ -17644,11 +17652,12 @@ struct TextFormat
 {
     unsigned char unknown[0x60];
     Scaleform::GFx::AS3::Value value;
+    void blockIndentGet(Scaleform::GFx::AS3::Value& result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_blockIndentGet(const TextFormat* self, Scaleform::GFx::AS3::Value& result)
+void TextFormat::blockIndentGet(Scaleform::GFx::AS3::Value& result) const
 {
-    result.Assign(self->value);
+    result.Assign(value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_blockIndentGet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
@@ -17696,11 +17705,12 @@ struct TextFormat
 {
     unsigned char unknown[0xa0];
     Scaleform::GFx::AS3::Value value;
+    void boldGet(Scaleform::GFx::AS3::Value& result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_boldGet(const TextFormat* self, Scaleform::GFx::AS3::Value& result)
+void TextFormat::boldGet(Scaleform::GFx::AS3::Value& result) const
 {
-    result.Assign(self->value);
+    result.Assign(value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_boldGet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
@@ -17968,13 +17978,14 @@ struct TextFormat
 {
     uint8_t pad0[0x80];
     unsigned char m80;
+    void bulletGet(void* apArg2);
 };
 
 void Scaleform_GFx_AS3_Value_Assign_AS3_All(void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_bulletGet(TextFormat* apArg1, void* apArg2)
+void TextFormat::bulletGet(void* apArg2)
 {
-    Scaleform_GFx_AS3_Value_Assign_AS3_All(apArg2, &apArg1->m80);
+    Scaleform_GFx_AS3_Value_Assign_AS3_All(apArg2, &m80);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_bulletGet
 
@@ -18024,10 +18035,11 @@ struct TextField {
     uint64_t unk_field_11;
     uint64_t unk_field_12;
     void* member;
+    void caretIndexGet(void* out_ptr);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_caretIndexGet(TextField* self, void* out_ptr) {
-    void* target = *(void**)((uint8_t*)self + 0x60);
+void TextField::caretIndexGet(void* out_ptr) {
+    void* target = *(void**)((uint8_t*)this + 0x60);
     int32_t result = Scaleform_GFx_TextField_GetCaretIndex(target);
     *(int32_t*)out_ptr = result;
 }
@@ -18062,13 +18074,14 @@ struct StyleSheet
 {
     uint8_t pad0[0x58];
     unsigned char m58;
+    void clear();
 };
 
 void Scaleform_GFx_Text_StyleManager_ClearStyles(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_clear(StyleSheet* apArg1)
+void StyleSheet::clear()
 {
-    Scaleform_GFx_Text_StyleManager_ClearStyles(&apArg1->m58);
+    Scaleform_GFx_Text_StyleManager_ClearStyles(&m58);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_clear
 
@@ -18089,11 +18102,12 @@ struct TextFormat
 {
     unsigned char unknown[0xc0];
     Scaleform::GFx::AS3::Value value;
+    void colorGet(Scaleform::GFx::AS3::Value& result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_colorGet(const TextFormat* self, Scaleform::GFx::AS3::Value& result)
+void TextFormat::colorGet(Scaleform::GFx::AS3::Value& result) const
 {
-    result.Assign(self->value);
+    result.Assign(value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_colorGet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
@@ -18127,11 +18141,13 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_colorSet(Binding* self, void
 // @f4 0x1423b3870
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_condenseWhiteGet {
 struct Data { unsigned char unknown[0xfc]; unsigned flags; };
-struct TextField { unsigned char unknown[0x60]; Data* data; };
+    struct TextField { unsigned char unknown[0x60]; Data* data;
+    void condenseWhiteGet(unsigned char* result) const;
+};
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_condenseWhiteGet(const TextField* self, unsigned char* result)
+void TextField::condenseWhiteGet(unsigned char* result) const
 {
-    *result = (self->data->flags & 0x10u) != 0;
+    *result = (data->flags & 0x10u) != 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_condenseWhiteGet
 
@@ -18158,12 +18174,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct TextField { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct TextField { unsigned char unknown[0x28]; Runtime* runtime;
+    void contextMenuGet() const;
+};
 extern const char str_The_method_instance_TextField_contextMen[];
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_contextMenuGet(const TextField* binding)
+void TextField::contextMenuGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_instance_TextField_contextMen);
+    runtime->services->log->Write(2, str_The_method_instance_TextField_contextMen);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_contextMenuGet
 
@@ -18251,6 +18269,7 @@ struct TextField
 	Traits* p28;
 	char pad30[0x30];
 	Type1_60* p60;
+    void defaultTextFormatGet(Arg1* apArg1);
 };
 
 struct Type1_60
@@ -18292,11 +18311,11 @@ struct Arg1
 void Scaleform_GFx_AS3_ASVM_constructInstance(Type5_80*, Arg1*, unsigned __int64, unsigned int, unsigned __int64);
 void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_SetTextFormat(unsigned __int64, unsigned __int64, unsigned __int64);
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatGet_SPtr(TextField* apThis, Arg1* apArg1)
+void TextField::defaultTextFormatGet(Arg1* apArg1)
 {
-	unsigned __int64 u382 = apThis->p60->pe0->p10->u38;
-	unsigned __int64 u302 = apThis->p60->pe0->p10->u30;
-	Scaleform_GFx_AS3_ASVM_constructInstance(apThis->p28->pVM, apArg1, apThis->p28->pVM->u3a0, 0, 0);
+	unsigned __int64 u382 = p60->pe0->p10->u38;
+	unsigned __int64 u302 = p60->pe0->p10->u30;
+	Scaleform_GFx_AS3_ASVM_constructInstance(p28->pVM, apArg1, p28->pVM->u3a0, 0, 0);
 	Scaleform_GFx_AS3_Instances_fl_text_TextFormat_SetTextFormat(apArg1->u0, u302, u382);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatGet_SPtr
@@ -18304,11 +18323,13 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatGet_SPtr(Tex
 // @f4 0x1423b3b10
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_displayAsPasswordGet {
 struct Data { unsigned char unknown[0xfc]; unsigned flags; };
-struct TextField { unsigned char unknown[0x60]; Data* data; };
+    struct TextField { unsigned char unknown[0x60]; Data* data;
+    void displayAsPasswordGet(unsigned char* result) const;
+};
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_displayAsPasswordGet(const TextField* self, unsigned char* result)
+void TextField::displayAsPasswordGet(unsigned char* result) const
 {
-    *result = (self->data->flags & 0x4u) != 0;
+    *result = (data->flags & 0x4u) != 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_displayAsPasswordGet
 
@@ -18407,10 +18428,12 @@ void TextField::displayAsPasswordSet(const Value&, bool value)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsGet {
 struct Style { unsigned char unknown[0x148]; unsigned char value; };
 struct Field { unsigned char unknown[0xe0]; Style* style; };
-struct TextField { unsigned char unknown[0x60]; Field* field; };
+    struct TextField { unsigned char unknown[0x60]; Field* field;
+    void embedFontsGet(bool* result) const;
+};
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsGet(const TextField* self, bool* result)
+void TextField::embedFontsGet(bool* result) const
 {
-    *result = (self->field->style->value & 32) == 0;
+    *result = (field->style->value & 32) == 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsGet

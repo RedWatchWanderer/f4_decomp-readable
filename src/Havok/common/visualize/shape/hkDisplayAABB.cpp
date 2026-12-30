@@ -258,12 +258,13 @@ struct hkDisplayAABB
 {
     uint8_t pad0[0x80];
     unsigned char m80; // +0x80
+    void* getMaxExtent();
 };
 
 
-void* hkDisplayAABB_getMaxExtent(hkDisplayAABB* apArg1)
+void* hkDisplayAABB::getMaxExtent()
 {
-    return &apArg1->m80;
+    return &m80;
 }
 }   // namespace ns_hkDisplayAABB_getMaxExtent
 

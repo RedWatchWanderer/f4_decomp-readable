@@ -999,10 +999,11 @@ struct IMEManagerBase {
     uint64_t unk48;
     uint64_t MovieASIMEManagerHash;
     uint8_t bCheckIMEExists;
+    unsigned int CheckCandListExists();
 };
 
-unsigned int Scaleform_GFx_IMEManagerBase_CheckCandListExists(IMEManagerBase* self) {
-    return self->bCheckIMEExists;
+unsigned int IMEManagerBase::CheckCandListExists() {
+    return bCheckIMEExists;
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_CheckCandListExists
 
@@ -1316,13 +1317,14 @@ struct IMEManager
 	unsigned __int64 pMovie;
 	char pad28[0x58];
 	unsigned __int64 pTextField;
+    void Reset();
 };
 
 
-void Scaleform_GFx_AS3_IMEManager_Reset(IMEManager* apThis)
+void IMEManager::Reset()
 {
-	apThis->pTextField = 0;
-	apThis->pMovie = 0;
+	pTextField = 0;
+	pMovie = 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_Reset
 
@@ -1390,13 +1392,14 @@ struct IMEEventEx
 {
     uint8_t pad0[0x60];
     unsigned char m60; // +0x60
+    void SetMessage();
 };
 
 void Scaleform_GFx_ASString_operator_assign_char(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_gfx_IMEEventEx_SetMessage(IMEEventEx* apArg1)
+void IMEEventEx::SetMessage()
 {
-    Scaleform_GFx_ASString_operator_assign_char(&apArg1->m60);
+    Scaleform_GFx_ASString_operator_assign_char(&m60);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_IMEEventEx_SetMessage
 

@@ -20398,13 +20398,14 @@ struct Table {};
 struct IDDQueueCollection {
     char prefix[8];
     Table QueuesToPumpA;
+    void* UnregisterQueue(void* key);
 };
 
 void* RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue(Table* table, void* const* key);
 
-void* IDDQueueCollection_UnregisterQueue(IDDQueueCollection* owner, void* key)
+void* IDDQueueCollection::UnregisterQueue(void* key)
 {
-    return RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue(&owner->QueuesToPumpA, &key);
+    return RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue(&QueuesToPumpA, &key);
 }
 }   // namespace ns_IDDQueueCollection_UnregisterQueue
 

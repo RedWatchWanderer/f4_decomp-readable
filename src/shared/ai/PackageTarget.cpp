@@ -432,11 +432,12 @@ namespace ns_PackageTarget_GetTargType {
 // Stand-in for the object whose byte field at 0x0 is read.
 struct PackageTarget {
     uint8_t eTargType;
+    uint8_t GetTargType();
 };
 
-uint8_t PackageTarget_GetTargType(PackageTarget* self)
+uint8_t PackageTarget::GetTargType()
 {
-    return self->eTargType;
+    return eTargType;
 }
 }   // namespace ns_PackageTarget_GetTargType
 
@@ -446,9 +447,10 @@ struct PackageTarget {
     unsigned char eTargType;
     char m_pad_0x1[0x7];
     void* pObject;
+    void* GetTargObject();
 };
 
-void* PackageTarget_GetTargObject(PackageTarget* self) { return self->eTargType == 1 ? self->pObject : 0; }
+void* PackageTarget::GetTargObject() { return eTargType == 1 ? pObject : 0; }
 }   // namespace ns_PackageTarget_GetTargObject
 
 // @f4 0x140729550
@@ -536,9 +538,10 @@ struct PackageTarget {
     unsigned char eTargType;
     char m_pad_0x1[0x7];
     void* pObject;
+    void* GetTargLinkedRefKeyword();
 };
 
-void* PackageTarget_GetTargLinkedRefKeyword(PackageTarget* self) { return self->eTargType == 3 ? self->pObject : 0; }
+void* PackageTarget::GetTargLinkedRefKeyword() { return eTargType == 3 ? pObject : 0; }
 }   // namespace ns_PackageTarget_GetTargLinkedRefKeyword
 
 // @f4 0x140729600
@@ -547,9 +550,10 @@ struct PackageTarget {
     unsigned char eTargType;
     char m_pad_0x1[0x7];
     void* pObject;
+    void* GetTargKeyword();
 };
 
-void* PackageTarget_GetTargKeyword(PackageTarget* self) { return self->eTargType == 7 ? self->pObject : 0; }
+void* PackageTarget::GetTargKeyword() { return eTargType == 7 ? pObject : 0; }
 }   // namespace ns_PackageTarget_GetTargKeyword
 
 // @f4 0x140729620
@@ -768,11 +772,12 @@ struct PackageTarget {
     uint64_t unk00;
     uint64_t pObject;
     int iValue;
+    void SetTargValue(int value);
 };
 
-void PackageTarget_SetTargValue(PackageTarget* self, int value)
+void PackageTarget::SetTargValue(int value)
 {
-    self->iValue = value;
+    iValue = value;
 }
 }   // namespace ns_PackageTarget_SetTargValue
 

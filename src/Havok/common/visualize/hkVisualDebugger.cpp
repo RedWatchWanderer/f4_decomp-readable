@@ -135,17 +135,18 @@ struct hkVisualDebugger {
     uint64_t unk18;
     hkVisualDebuggerClient* slots;
     uint32_t count;
+    void endCapture();
 };
 
 void hkVisualDebugger_deleteClient(hkVisualDebugger* container, int index);
 
-void hkVisualDebugger_endCapture(hkVisualDebugger* container)
+void hkVisualDebugger::endCapture()
 {
-    int index = static_cast<int>(container->count) - 1;
+    int index = static_cast<int>(count) - 1;
     for (; index >= 0; --index)
     {
-        if (container->slots[index].m_socket == 0)
-            hkVisualDebugger_deleteClient(container, index);
+        if (slots[index].m_socket == 0)
+            hkVisualDebugger_deleteClient(this, index);
     }
 }
 }   // namespace ns_hkVisualDebugger_endCapture
@@ -276,6 +277,7 @@ struct hkVisualDebugger
 {
     uint8_t pad0[0x78];
     unsigned char m78; // +0x78
+    void addDefaultProcess(void* apArg2);
 };
 
 struct Object2
@@ -290,9 +292,9 @@ void hkStringPtr_ctor(void*);
 void hkStringPtr_operator_assign_char(void*, void*);
 void hkArrayUtil_reserveMore(void*, Object2*, int);
 
-void hkVisualDebugger_addDefaultProcess(hkVisualDebugger* apArg1, void* apArg2)
+void hkVisualDebugger::addDefaultProcess(void* apArg2)
 {
-    Object2* sub = (Object2*)&apArg1->m78;
+    Object2* sub = (Object2*)&m78;
     if (sub->m8 == (sub->mc & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, sub, 8);
@@ -328,11 +330,12 @@ struct Object {
 struct hkVisualDebugger {
     uint8_t unk00[0x88];
     Object array;
+    void addRequiredProcess(void* source);
 };
 
-void hkVisualDebugger_addRequiredProcess(hkVisualDebugger* owner, void* source)
+void hkVisualDebugger::addRequiredProcess(void* source)
 {
-    Object* array = &owner->array;
+    Object* array = &this->array;
 
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (ElementArray*)array, 8);
@@ -1856,17 +1859,18 @@ struct hkStopwatch {
     uint64_t m_ticks_total;
     uint8_t unk10[0x10];
     uint8_t m_running_flag;
+    uint64_t getElapsedTicks();
 };
 
 uint64_t hkStopwatch_getTickCounter();
 
-uint64_t hkStopwatch_getElapsedTicks(hkStopwatch* source)
+uint64_t hkStopwatch::getElapsedTicks()
 {
-    uint64_t result = source->m_ticks_total;
-    if (source->m_running_flag)
+    uint64_t result = m_ticks_total;
+    if (m_running_flag)
     {
         uint64_t now = hkStopwatch_getTickCounter();
-        result = now - source->m_ticks_at_start + result;
+        result = now - m_ticks_at_start + result;
     }
     return result;
 }

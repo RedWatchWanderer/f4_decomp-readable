@@ -1469,6 +1469,7 @@ struct BackgroundProcessThread
     void* m_ThreadHandle;
     void* m_ParentHandle;
     int m_ThreadID;
+    void Pause();
 };
 
 extern int (*imp_GetCurrentThreadId)();
@@ -1476,13 +1477,13 @@ extern void (*imp_WaitForSingleObjectEx)(void* target, int index, int value);
 
 void BSTaskThread_SignalTask(void* self);
 
-void BackgroundProcessThread_Pause(BackgroundProcessThread* self)
+void BackgroundProcessThread::Pause()
 {
-    int saved = self->m_ThreadID;
+    int saved = m_ThreadID;
     if (saved != imp_GetCurrentThreadId())
     {
-        BSTaskThread_SignalTask(self);
-        imp_WaitForSingleObjectEx(*(void* *)&((fields::BackgroundProcessThread *)self)->PauseEvent_hEvent, -1, 0);
+        BSTaskThread_SignalTask(this);
+        imp_WaitForSingleObjectEx(*(void* *)&((fields::BackgroundProcessThread *)this)->PauseEvent_hEvent, -1, 0);
     }
 }
 }   // namespace ns_BackgroundProcessThread_Pause
@@ -1821,6 +1822,7 @@ struct ModelLoader
 {
     uint8_t pad0[0x80];
     unsigned char m80; // +0x80
+    bool UpdateAttachDistant3DQueue();
 };
 
 struct Object2
@@ -1836,7 +1838,7 @@ struct Object2
 
 void IOManager_ProcessQueue_Pop(void*, void*);
 
-bool ModelLoader_UpdateAttachDistant3DQueue(ModelLoader* apThis)
+bool ModelLoader::UpdateAttachDistant3DQueue()
 {
 #ifdef __clang__
     void* task;
@@ -1846,7 +1848,7 @@ bool ModelLoader_UpdateAttachDistant3DQueue(ModelLoader* apThis)
     void** taskSlot = &dummy + 1;
 #endif
     *taskSlot = 0;
-    IOManager_ProcessQueue_Pop(&apThis->m80, taskSlot);
+    IOManager_ProcessQueue_Pop(&m80, taskSlot);
     if (*taskSlot != 0)
     {
         void* value2 = *taskSlot;
@@ -1854,7 +1856,7 @@ bool ModelLoader_UpdateAttachDistant3DQueue(ModelLoader* apThis)
         do
         {
             cur->vf6();
-            IOManager_ProcessQueue_Pop(&apThis->m80, taskSlot);
+            IOManager_ProcessQueue_Pop(&m80, taskSlot);
             cur = (Object2*)*taskSlot;
         } while (cur != 0);
     }
@@ -2014,6 +2016,7 @@ struct IOManager {
 struct ModelLoader {
     char pad00[0x1300];
     BackgroundProcessThread* pBackgroundProcessThread;        // +0x1300
+    void Shutdown();
 };
 
 // src: reasoned name
@@ -2026,19 +2029,19 @@ extern "C" void BSTaskThread_SignalTask(BackgroundProcessThread* worker);
 extern "C" void IOManager_UnregisterAllResourceDB(IOManager* state);
 
 // Wakes the save worker and clears the pending save state.
-void ModelLoader_Shutdown(ModelLoader* self)
+void ModelLoader::Shutdown()
 {
-    ModelLoader_CancelAllFiles(self);
+    ModelLoader_CancelAllFiles(this);
 
-    self->pBackgroundProcessThread->bExit = 1;
-    BackgroundProcessThread* worker = self->pBackgroundProcessThread;
+    pBackgroundProcessThread->bExit = 1;
+    BackgroundProcessThread* worker = pBackgroundProcessThread;
     uint32_t threadId = worker->m_ThreadID;
     if (threadId != GetCurrentThreadId()) {
         BSTaskThread_SignalTask(worker);
         SetEvent(worker->PauseEvent);
     }
 
-    BSThread_Close(self->pBackgroundProcessThread);
+    BSThread_Close(pBackgroundProcessThread);
 
     if (pIOManager_2 != NULL) {
         IOManager_UnregisterAllResourceDB(pIOManager_2);
@@ -10291,6 +10294,7 @@ struct ModelLoader
 {
     uint8_t pad0[0x1300];
     BackgroundProcessThread* pBackgroundProcessThread; // +0x1300
+    void AddBackgroundProcessTask();
 };
 
 struct BackgroundProcessThread
@@ -10302,10 +10306,10 @@ struct BackgroundProcessThread
 void BSTaskThread_SignalTask(void*);
 void IOManager_ProcessQueue_Push(void*);
 
-void ModelLoader_AddBackgroundProcessTask(ModelLoader* apArg1)
+void ModelLoader::AddBackgroundProcessTask()
 {
-    void* value = apArg1->pBackgroundProcessThread;
-    IOManager_ProcessQueue_Push(&apArg1->pBackgroundProcessThread->m100);
+    void* value = pBackgroundProcessThread;
+    IOManager_ProcessQueue_Push(&pBackgroundProcessThread->m100);
     BSTaskThread_SignalTask(value);
 }
 }   // namespace ns_ModelLoader_AddBackgroundProcessTask
@@ -11590,15 +11594,18 @@ namespace ns_TESObjectWEAP_Get1stPersonModel {
 struct TESObjectWEAP {
     char m_pad_0x0[0x2d0];
     void* p1stPersonModel;
+    void* Get1stPersonModel();
 };
 
-void* TESObjectWEAP_Get1stPersonModel(TESObjectWEAP* self) { return self->p1stPersonModel; }
+void* TESObjectWEAP::Get1stPersonModel() { return p1stPersonModel; }
 }   // namespace ns_TESObjectWEAP_Get1stPersonModel
 
 // @f4 0x1400eeab0
 namespace ns_BSFaceGenNiNode_GetAnimationData {
-struct BSFaceGenNiNode { char m_pad[1]; };
-BSFaceGenNiNode* BSFaceGenNiNode_GetAnimationData(BSFaceGenNiNode* self) { return (BSFaceGenNiNode*)(self + 0x170); }
+    struct BSFaceGenNiNode { char m_pad[1];
+    BSFaceGenNiNode* GetAnimationData();
+};
+BSFaceGenNiNode* BSFaceGenNiNode::GetAnimationData() { return (BSFaceGenNiNode*)(this + 0x170); }
 }   // namespace ns_BSFaceGenNiNode_GetAnimationData
 
 // @f4 0x1400eeac0
@@ -11799,15 +11806,16 @@ struct TESRace
     uint64_t metadata18;
     uint64_t metadata20;
     uint64_t strFullName;
+    TESRace* GetTESModel(int32_t index, bool alternate);
 };
 
 uint32_t BSFixedString_QLength(const BSFixedString* text);
 
-TESRace* TESRace_GetTESModel_ModelLoader(TESRace* entries, int32_t index, bool alternate)
+TESRace* TESRace::GetTESModel(int32_t index, bool alternate)
 {
     const ptrdiff_t entryIndex = index;
-    TESRace* entry = entries + (alternate ? entryIndex + 6 : entryIndex + 4);
-    return !BSFixedString_QLength(&entry->SourceFiles) ? entries + 4 : entry;
+    TESRace* entry = this + (alternate ? entryIndex + 6 : entryIndex + 4);
+    return !BSFixedString_QLength(&entry->SourceFiles) ? this + 4 : entry;
 }
 }   // namespace ns_TESRace_GetTESModel_ModelLoader
 
@@ -15696,19 +15704,20 @@ struct BSPrecisionTimer
 {
 	unsigned __int64 iStartTime;
 	unsigned __int64 iTargetTime;
+    void Reset(float afArg1);
 };
 
 extern float BSPrecisionTimer_fFrequencyMS;
 unsigned __int64 BSPrecisionTimer_GetTimer();
 
-void BSPrecisionTimer_Reset(BSPrecisionTimer* apThis, float afArg1)
+void BSPrecisionTimer::Reset(float afArg1)
 {
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
 	unsigned __int64 v0 = timer;
-	apThis->iStartTime = v0;
+	iStartTime = v0;
 	unsigned __int64 v1 = (__int64)(BSPrecisionTimer_fFrequencyMS * afArg1);
 	float v2 = BSPrecisionTimer_fFrequencyMS * afArg1;
-	apThis->iTargetTime = v1;
+	iTargetTime = v1;
 }
 }   // namespace ns_BSPrecisionTimer_Reset
 

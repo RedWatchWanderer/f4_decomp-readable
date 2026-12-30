@@ -328,15 +328,16 @@ struct RenderQueueProcessor
 	unsigned __int64 u48;
 	char pad50[0xb8];
 	unsigned __int64 u108;
+    void Flush();
 };
 
 void Scaleform_Render_RenderQueueProcessor_ProcessQueue(RenderQueueProcessor*, unsigned int);
 
-void Scaleform_Render_RenderQueueProcessor_Flush(RenderQueueProcessor* apThis)
+void RenderQueueProcessor::Flush()
 {
-	Scaleform_Render_RenderQueueProcessor_ProcessQueue(apThis, 2);
-	apThis->u48 = 0;
-	apThis->u108 = 0;
+	Scaleform_Render_RenderQueueProcessor_ProcessQueue(this, 2);
+	u48 = 0;
+	u108 = 0;
 }
 }   // namespace ns_Scaleform_Render_RenderQueueProcessor_Flush
 
@@ -623,17 +624,18 @@ struct RenderQueue
 {
     uint8_t unknown000[8];
     void* unknown008;
+    void Shutdown();
 };
 
 extern VirtualObject* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Render_RenderQueue_Shutdown(RenderQueue* holder)
+void RenderQueue::Shutdown()
 {
-    void* object = holder->unknown008;
+    void* object = unknown008;
     if (object != NULL)
     {
         Scaleform_Memory_pGlobalHeap->unknown060(object);
-        holder->unknown008 = NULL;
+        unknown008 = NULL;
     }
 }
 }   // namespace ns_Scaleform_Render_RenderQueue_Shutdown

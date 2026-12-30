@@ -1476,6 +1476,7 @@ struct Stack
     void* unk88;
     void* callback;                  // 0x90
     void* objectToUnbind;            // 0x98
+    void DumpBaseDebugInfo(void* logger) const;
 };
 
 int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
@@ -1492,27 +1493,27 @@ static inline void Report(void* logger, const BSScript::LocalICachedErrorMessage
 }
 
 // Writes a script stack's summary to the error logger, one line per property.
-void BSScript_Stack_DumpBaseDebugInfo(const Stack* stack, void* logger)
+void Stack::DumpBaseDebugInfo(void* logger) const
 {
     using BSScript::Internal::CachedErrorMessageImpl;
     char text[1024];
-    BSsprintf_char_uint64(text, sizeof(text), "Dumping stack %u:", stack->stackID);
+    BSsprintf_char_uint64(text, sizeof(text), "Dumping stack %u:", stackID);
     Report(logger, CachedErrorMessageImpl<char*>(text));
-    BSsprintf_char_uint64(text, sizeof(text), "\tFrame count: %u (Page count: %u)", stack->frameCount, stack->pageCount);
+    BSsprintf_char_uint64(text, sizeof(text), "\tFrame count: %u (Page count: %u)", frameCount, pageCount);
     Report(logger, CachedErrorMessageImpl<char*>(text));
 
     const char* freeze = "<invalid freeze state>";
-    switch (stack->freezeState)
+    switch (freezeState)
     {
     case 0: freeze = "Unfrozen"; break;
     case 1: freeze = "Freezing"; break;
     case 2: freeze = "Frozen"; break;
     }
-    BSsprintf_char_uint64(text, sizeof(text), "\tState: %s (Freeze state: %s)", BSScript_StackStateToString(stack->state), freeze);
+    BSsprintf_char_uint64(text, sizeof(text), "\tState: %s (Freeze state: %s)", BSScript_StackStateToString(state), freeze);
     Report(logger, CachedErrorMessageImpl<char*>(text));
 
     const char* type = sInvalidC;
-    switch (stack->stackType)
+    switch (stackType)
     {
     case 0: type = sNormalC; break;
     case 1: type = sPropInitC; break;
@@ -1522,12 +1523,12 @@ void BSScript_Stack_DumpBaseDebugInfo(const Stack* stack, void* logger)
     Report(logger, CachedErrorMessageImpl<char*>(text));
 
     char value[1024];
-    BSScript_Variable_CastToString(&stack->returnValue, value, sizeof(value), true, false);
+    BSScript_Variable_CastToString(&returnValue, value, sizeof(value), true, false);
     BSsprintf_char_uint64(text, sizeof(text), "\tReturn register: %s", value);
     Report(logger, CachedErrorMessageImpl<char*>(text));
-    BSsprintf_char_uint64(text, sizeof(text), "\tHas stack callback: %s", stack->callback ? "Yes" : "No");
+    BSsprintf_char_uint64(text, sizeof(text), "\tHas stack callback: %s", callback ? "Yes" : "No");
     Report(logger, CachedErrorMessageImpl<char*>(text));
-    BSsprintf_char_uint64(text, sizeof(text), "\tHas unbind object: %s", stack->objectToUnbind ? "Yes" : "No");
+    BSsprintf_char_uint64(text, sizeof(text), "\tHas unbind object: %s", objectToUnbind ? "Yes" : "No");
     Report(logger, CachedErrorMessageImpl<char*>(text));
     Report(logger, CachedErrorMessageImpl<const char*>("\tStack trace:"));
 }

@@ -14767,13 +14767,14 @@ struct BSWin32TaskletManager {
     char unk00[0x2c];
     unsigned int uiNumThreadsCreated;   // 2c
     void* threads[1];     // 30
+    void ResumeTaskletThreads();
 };
 
 // src: Windows import (ResumeThread); resumes every worker thread. Name unknown.
-void BSWin32TaskletManager_ResumeTaskletThreads(BSWin32TaskletManager* manager)
+void BSWin32TaskletManager::ResumeTaskletThreads()
 {
-    for (unsigned int i = 0; i < manager->uiNumThreadsCreated; ++i) {
-        ResumeThread(manager->threads[i]);
+    for (unsigned int i = 0; i < uiNumThreadsCreated; ++i) {
+        ResumeThread(threads[i]);
     }
 }
 }   // namespace ns_BSWin32TaskletManager_ResumeTaskletThreads
@@ -14958,13 +14959,14 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(voi
 struct BSCountedSemaphore {
     void* hSemaphore;             // 00
     volatile long count;      // 08
+    void Wait();
 };
 
 // src: Windows import (WaitForSingleObject, INFINITE); takes one unit of the semaphore and counts it. Name unknown.
-void BSCountedSemaphore_Wait(BSCountedSemaphore* semaphore)
+void BSCountedSemaphore::Wait()
 {
-    if (WaitForSingleObject(semaphore->hSemaphore, 0xffffffff) == 0) {
-        _InterlockedDecrement(&semaphore->count);
+    if (WaitForSingleObject(hSemaphore, 0xffffffff) == 0) {
+        _InterlockedDecrement(&count);
     }
 }
 }   // namespace ns_BSCountedSemaphore_Wait

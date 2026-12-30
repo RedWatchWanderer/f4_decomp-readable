@@ -402,13 +402,14 @@ struct PipboyMapMenu
 {
     char pad000[0x30];
     Value MapPageObj;            // 0x30
+    void ClearMapPageObj();
 };
 
 // Releases the sub-record's object and marks the sub-record ready.
 // src: reasoned name
-void PipboyMapMenu_ClearMapPageObj(PipboyMapMenu* self)
+void PipboyMapMenu::ClearMapPageObj()
 {
-    Value* sub = &self->MapPageObj;
+    Value* sub = &MapPageObj;
     bool release = sub->m_flags.b6;
     if (release)
     {
@@ -4152,9 +4153,10 @@ namespace ns_PipboyMapData_GetLocalMapExtents {
 struct PipboyMapData {
     char m_pad_0x0[0x230];
     void* pLocalMapExtents;
+    void* GetLocalMapExtents();
 };
 
-void* PipboyMapData_GetLocalMapExtents(PipboyMapData* self) { return self->pLocalMapExtents; }
+void* PipboyMapData::GetLocalMapExtents() { return pLocalMapExtents; }
 }   // namespace ns_PipboyMapData_GetLocalMapExtents
 
 // @f4 0x140b8bdd0
@@ -4204,9 +4206,10 @@ namespace ns_PipboyMapData_GetWorldMapExtents {
 struct PipboyMapData {
     char m_pad_0x0[0x228];
     void* pWorldMapExtents;
+    void* GetWorldMapExtents();
 };
 
-void* PipboyMapData_GetWorldMapExtents(PipboyMapData* self) { return self->pWorldMapExtents; }
+void* PipboyMapData::GetWorldMapExtents() { return pWorldMapExtents; }
 }   // namespace ns_PipboyMapData_GetWorldMapExtents
 
 // @f4 0x140b8be20

@@ -1358,15 +1358,16 @@ struct BSShader {
     HashEntry* ComputeShaderMap_pTerminator;
     uint8_t unk100[0x08];
     HashEntry* ComputeShaderMap_pTable;
+    bool BeginTechniqueCS(uint32_t key);
 };
 
 extern uint32_t* BSShader_pCurrentComputeShader;
 
-bool BSShader_BeginTechniqueCS(BSShader* table, uint32_t key)
+bool BSShader::BeginTechniqueCS(uint32_t key)
 {
     HashEntry* found = 0;
-    if (table->ComputeShaderMap_pTable != 0) {
-        HashEntry* entry = &table->ComputeShaderMap_pTable[(table->ComputeShaderMap_uiSize - 1) & key];
+    if (ComputeShaderMap_pTable != 0) {
+        HashEntry* entry = &ComputeShaderMap_pTable[(ComputeShaderMap_uiSize - 1) & key];
         if (entry != 0 && entry->next != 0) {
             do {
                 if (*entry->key == key) {
@@ -1374,7 +1375,7 @@ bool BSShader_BeginTechniqueCS(BSShader* table, uint32_t key)
                     break;
                 }
                 entry = entry->next;
-            } while (entry != 0 && entry != table->ComputeShaderMap_pTerminator);
+            } while (entry != 0 && entry != ComputeShaderMap_pTerminator);
         }
     }
     bool ok = found != 0;

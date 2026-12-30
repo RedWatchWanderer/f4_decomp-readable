@@ -28,6 +28,7 @@ struct BSOrderedNode
 	unsigned int u148;
 	float StaticBound_m_fRadius;
 	unsigned char bHasStaticBound;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -42,15 +43,15 @@ struct Arg1
 
 void BSNiNode_CopyMembers();
 
-void BSOrderedNode_CopyMembers(BSOrderedNode* apThis, Arg1* apArg1)
+void BSOrderedNode::CopyMembers(Arg1* apArg1)
 {
 	BSNiNode_CopyMembers();
-	float f14c2 = apThis->StaticBound_m_fRadius;
-	apArg1->u140 = apThis->u140;
-	apArg1->u144 = apThis->u144;
-	apArg1->u148 = apThis->u148;
+	float f14c2 = StaticBound_m_fRadius;
+	apArg1->u140 = u140;
+	apArg1->u144 = u144;
+	apArg1->u148 = u148;
 	apArg1->f14c = f14c2;
-	unsigned char u1502 = apThis->bHasStaticBound;
+	unsigned char u1502 = bHasStaticBound;
 	apArg1->u150 = (unsigned char)u1502;
 }
 }   // namespace ns_BSOrderedNode_CopyMembers
@@ -397,14 +398,15 @@ struct BSGeometryListCullingProcess
 	unsigned int uiAlphaGroupIndex;
 	unsigned char bAlphaGroupZPrePass;
 	unsigned char bGroupingAlphas;
+    void StartGroupingAlphas(unsigned __int64 auiArg1, unsigned char auiArg2);
 };
 
-void BSGeometryListCullingProcess_StartGroupingAlphas(BSGeometryListCullingProcess* apThis, unsigned __int64 auiArg1, unsigned char auiArg2)
+void BSGeometryListCullingProcess::StartGroupingAlphas(unsigned __int64 auiArg1, unsigned char auiArg2)
 {
-	apThis->uiAlphaGroupIndex = 0xffffffff;
-	apThis->bGroupingAlphas = 1;
-	apThis->pAlphaGroupBound = auiArg1;
-	apThis->bAlphaGroupZPrePass = (unsigned char)auiArg2;
+	uiAlphaGroupIndex = 0xffffffff;
+	bGroupingAlphas = 1;
+	pAlphaGroupBound = auiArg1;
+	bAlphaGroupZPrePass = (unsigned char)auiArg2;
 }
 }   // namespace ns_BSGeometryListCullingProcess_StartGroupingAlphas
 

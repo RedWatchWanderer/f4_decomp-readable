@@ -5724,12 +5724,13 @@ struct ComplexMesh
 {
     uint8_t pad0[0xb8];
     void* mb8; // +0xb8
+    void* GetCacheItem();
 };
 
 
-void* Scaleform_Render_ComplexMesh_GetCacheItem(ComplexMesh* apArg1)
+void* ComplexMesh::GetCacheItem()
 {
-    return apArg1->mb8;
+    return mb8;
 }
 }   // namespace ns_Scaleform_Render_ComplexMesh_GetCacheItem
 
@@ -5973,12 +5974,13 @@ struct ShaderInterface
 {
     uint8_t pad0[0x1150];
     unsigned char m1150; // +0x1150
+    void* GetCurrentShaders();
 };
 
 
-void* Scaleform_Render_D3D1x_ShaderInterface_GetCurrentShaders(ShaderInterface* apArg1)
+void* ShaderInterface::GetCurrentShaders()
 {
-    return &apArg1->m1150;
+    return &m1150;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_ShaderInterface_GetCurrentShaders
 
@@ -6339,12 +6341,13 @@ struct ComplexMesh
 {
     uint8_t pad0[0x108];
     void* m108; // +0x108
+    void* GetFillMatrixCache();
 };
 
 
-void* Scaleform_Render_ComplexMesh_GetFillMatrixCache(ComplexMesh* apArg1)
+void* ComplexMesh::GetFillMatrixCache()
 {
-    return apArg1->m108;
+    return m108;
 }
 }   // namespace ns_Scaleform_Render_ComplexMesh_GetFillMatrixCache
 
@@ -6458,12 +6461,13 @@ struct ComplexMesh
 {
     uint8_t pad0[0xf0];
     void* mf0; // +0xf0
+    void* GetFillRecords();
 };
 
 
-void* Scaleform_Render_ComplexMesh_GetFillRecords(ComplexMesh* apArg1)
+void* ComplexMesh::GetFillRecords()
 {
-    return apArg1->mf0;
+    return mf0;
 }
 }   // namespace ns_Scaleform_Render_ComplexMesh_GetFillRecords
 
@@ -7306,12 +7310,13 @@ struct RenderQueueProcessor
 {
     uint64_t pHAL; // 000
     uint64_t unk08; // 008
+    uint64_t* GetQueueCachesRef();
 };
 
 // Returns the address of the object's field at 0x08.
-uint64_t* Scaleform_Render_RenderQueueProcessor_GetQueueCachesRef(RenderQueueProcessor* object)
+uint64_t* RenderQueueProcessor::GetQueueCachesRef()
 {
-    return &object->unk08;
+    return &unk08;
 }
 }   // namespace ns_Scaleform_Render_RenderQueueProcessor_GetQueueCachesRef
 
@@ -7549,11 +7554,12 @@ struct RenderTarget
 {
     char pad[48];
     char f;
+    void* GetRect();
 };
 
-void* Scaleform_Render_RenderTarget_GetRect(RenderTarget* p)
+void* RenderTarget::GetRect()
 {
-    return &p->f;
+    return &f;
 }
 }   // namespace ns_Scaleform_Render_RenderTarget_GetRect
 
@@ -8288,12 +8294,13 @@ struct ComplexMesh
 {
     uint8_t pad0[0xd0];
     unsigned char md0; // +0xd0
+    void* GetVertexMatrix();
 };
 
 
-void* Scaleform_Render_ComplexMesh_GetVertexMatrix(ComplexMesh* apArg1)
+void* ComplexMesh::GetVertexMatrix()
 {
-    return &apArg1->md0;
+    return &md0;
 }
 }   // namespace ns_Scaleform_Render_ComplexMesh_GetVertexMatrix
 
@@ -9252,15 +9259,16 @@ struct HAL {
     uint8_t unk20[0x258];
     Holder** holders;
     uint64_t holderCount;
+    void PrepareForReset();
 };
 
-void Scaleform_Render_D3D1x_HAL_PrepareForReset(HAL* object)
+void HAL::PrepareForReset()
 {
-    if (object->flags & 0x2000)
+    if (flags & 0x2000)
         return;
 
-    if (object->holderCount > 0) {
-        Holder* holder = object->holders[0];
+    if (holderCount > 0) {
+        Holder* holder = holders[0];
         if (holder != 0) {
             Child* child = holder->child;
             if (child != 0) {
@@ -9276,15 +9284,15 @@ void Scaleform_Render_D3D1x_HAL_PrepareForReset(HAL* object)
         }
     }
 
-    HALNotify* node = *(HALNotify**)((uint8_t*)object + 0x20);
-    HALNotify** self = &object->listHead;
+    HALNotify* node = *(HALNotify**)((uint8_t*)this + 0x20);
+    HALNotify** self = &listHead;
     while (node != (self ? (HALNotify*)((uint8_t*)self - 8) : 0)) {
         HALNotify* next = *(HALNotify**)((uint8_t*)node + 0x10);
         node->unk08(2);
         node = next;
     }
 
-    object->flags |= 0x2000;
+    flags |= 0x2000;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_PrepareForReset
 
@@ -9521,13 +9529,14 @@ struct PrimitiveFill
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void RequiresBlend();
 };
 
 void Scaleform_Render_PrimitiveFillData_RequiresBlend(void*);
 
-void Scaleform_Render_PrimitiveFill_RequiresBlend(PrimitiveFill* apArg1)
+void PrimitiveFill::RequiresBlend()
 {
-    Scaleform_Render_PrimitiveFillData_RequiresBlend(&apArg1->m10);
+    Scaleform_Render_PrimitiveFillData_RequiresBlend(&m10);
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFill_RequiresBlend
 
@@ -10024,6 +10033,7 @@ struct HAL
     uint64_t count;
     uint8_t unk288[0x38408];
     ID3D11DeviceContext* manager;
+    bool RestoreAfterReset();
 };
 
 static inline HALNotify* End(uint64_t* marker)
@@ -10031,17 +10041,17 @@ static inline HALNotify* End(uint64_t* marker)
     return marker ? reinterpret_cast<HALNotify*>(marker - 1) : 0;
 }
 
-bool Scaleform_Render_D3D1x_HAL_RestoreAfterReset(HAL* object)
+bool HAL::RestoreAfterReset()
 {
-    if (!object->unk20())
+    if (!unk20())
         return false;
 
-    if (object->flags & 0x2000)
+    if (flags & 0x2000)
     {
-        if (object->count > 0)
+        if (count > 0)
         {
-            ID3D11DeviceContext* manager = object->manager;
-            Holder* holder = object->holder;
+            ID3D11DeviceContext* manager = this->manager;
+            Holder* holder = this->holder;
             void* first;
             void* second;
             manager->unk2c8(1, &first, &second);
@@ -10056,15 +10066,15 @@ bool Scaleform_Render_D3D1x_HAL_RestoreAfterReset(HAL* object)
             }
         }
 
-        HALNotify* node = object->head;
-        while (node != End(&object->marker))
+        HALNotify* node = head;
+        while (node != End(&marker))
         {
             HALNotify* next = node->pNext;
             node->unk08(3);
             node = next;
         }
 
-        object->flags &= ~0x2000u;
+        flags &= ~0x2000u;
     }
 
     return true;
@@ -12811,6 +12821,7 @@ struct RenderBuffer
 {
     uint8_t pad0[0x20];
     RenderTargetData* pRenderTargetData; // +0x20
+    void destroyRenderTargetData();
 };
 
 struct RenderTargetData
@@ -12819,12 +12830,12 @@ struct RenderTargetData
 };
 
 
-void Scaleform_Render_RenderBuffer_destroyRenderTargetData(RenderBuffer* apArg1)
+void RenderBuffer::destroyRenderTargetData()
 {
-    if (apArg1->pRenderTargetData != 0)
+    if (pRenderTargetData != 0)
     {
-        apArg1->pRenderTargetData->vf0(1);
-        apArg1->pRenderTargetData = 0;
+        pRenderTargetData->vf0(1);
+        pRenderTargetData = 0;
     }
 }
 }   // namespace ns_Scaleform_Render_RenderBuffer_destroyRenderTargetData

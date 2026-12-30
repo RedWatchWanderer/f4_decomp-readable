@@ -201,6 +201,7 @@ struct SoundCallbackMgr {
   Entry *sentinel;
   void *allocator;
   Entry *entries;
+    bool SaveGame(BSStorage *output);
 };
 inline Iterator::Iterator(const SoundCallbackMgr &t, Position position)
     : entry(0), limit(0) {
@@ -245,13 +246,13 @@ inline StorageError flush(BSStorage *output) {
   return error;
 }
 extern bool GameScript_SaveSuspendedScriptArray(BSStorage *, void *const *);
-bool GameScript_SoundCallbackMgr_SaveGame(SoundCallbackMgr *table, BSStorage *output) {
-  ScopedLock locker(table->lock);
-  bool success = output->put(table->capacity - table->freeCount) == Written;
+bool SoundCallbackMgr::SaveGame(BSStorage *output) {
+  ScopedLock locker(lock);
+  bool success = output->put(capacity - freeCount) == Written;
   if (success) {
     bool completed = true;
-    Iterator current(*table, Iterator::First);
-    Iterator end(*table, Iterator::End);
+    Iterator current(*this, Iterator::First);
+    Iterator end(*this, Iterator::End);
     enum VisitResult { Stop, Continue };
     VisitResult action = Continue;
     auto reserve = [output](StorageSize count) -> StorageError {
@@ -330,6 +331,7 @@ struct WaitingOnSoundScripts
     Object5* m8;
     uint8_t pad10[0x8];
     unsigned int m18;
+    void ResumeAllScripts(void* apArg2);
 };
 
 struct Object2
@@ -419,24 +421,24 @@ struct Object7
 
 void BSTArrayHeapAllocator_Deallocate(Object4*);
 
-void GameScript_SoundMgrInternal_WaitingOnSoundScripts_ResumeAllScripts(WaitingOnSoundScripts* apArg1, void* apArg2)
+void WaitingOnSoundScripts::ResumeAllScripts(void* apArg2)
 {
-    for (unsigned int index = 0; index < apArg1->m18; ++index)
+    for (unsigned int index = 0; index < m18; ++index)
     {
-        Object2* sub = (Object2*)((uint8_t*)apArg1->m8 + (((unsigned __int64)index) << 4));
+        Object2* sub = (Object2*)((uint8_t*)m8 + (((unsigned __int64)index) << 4));
         sub->m8->unk188(sub->m0, apArg2);
     }
-    Object6* value12 = (Object6*)apArg1->m8;
-    Object4* value13 = (Object4*)&apArg1->m8;
-    unsigned __int64 value14 = (unsigned __int64)apArg1;
-    if (apArg1->m8 != 0)
+    Object6* value12 = (Object6*)m8;
+    Object4* value13 = (Object4*)&m8;
+    unsigned __int64 value14 = (unsigned __int64)this;
+    if (m8 != 0)
     {
-        Object4* sub2 = (Object4*)&apArg1->m8;
-        Object6* value10 = (Object6*)apArg1->m8;
-        unsigned __int64 value11 = (unsigned __int64)apArg1;
+        Object4* sub2 = (Object4*)&m8;
+        Object6* value10 = (Object6*)m8;
+        unsigned __int64 value11 = (unsigned __int64)this;
         if (sub2->m10 != 0)
         {
-            void* value5 = &apArg1->m8->m8;
+            void* value5 = &m8->m8;
             int value6 = sub2->m10;
             Object6* cur2 = (Object6*)value5;
             unsigned __int64 cur3 = (unsigned int)value6;

@@ -996,6 +996,7 @@ struct Main
 	unsigned char bFreezeTime;
 	char pad2b[0x1a5];
 	unsigned char bInMenuMode;
+    void PostSwapProcess();
 };
 
 extern float appTimer_fDelta;
@@ -1003,11 +1004,11 @@ void EyeTrackingService_UpdateEyeTracking(float);
 unsigned __int64 PendingHeadTrackQueue_Update(float);
 void NonMorphFaceManagement_Update(float);
 
-void Main_PostSwapProcess(Main* apThis)
+void Main::PostSwapProcess()
 {
-	if (!apThis->bInMenuMode)
+	if (!bInMenuMode)
 	{
-	if (!apThis->bFreezeTime)
+	if (!bFreezeTime)
 	{
 	float v0 = appTimer_fDelta;
 	EyeTrackingService_UpdateEyeTracking(v0);

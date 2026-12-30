@@ -73,14 +73,15 @@ struct SeenData {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t words[1];
+    bool IsSeenBitTrue(int index);
 };
 
-bool SeenData_IsSeenBitTrue_2(SeenData* bitset, int index)
+bool SeenData::IsSeenBitTrue(int index)
 {
     int wordIndex = (int)((uint32_t)index >> 5);
     int bitIndex = (int)(index - ((uint32_t)wordIndex << 5));
 
-    return (bitset->words[wordIndex] & (1 << bitIndex)) != 0;
+    return (words[wordIndex] & (1 << bitIndex)) != 0;
 }
 }   // namespace ns_SeenData_IsSeenBitTrue_2
 

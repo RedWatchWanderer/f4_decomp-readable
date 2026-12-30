@@ -2349,13 +2349,14 @@ struct PathingRequestClosePoint
 {
     uint8_t pad0[0x148];
     unsigned char m8; // +0x8
+    void SetMinDistanceLocation();
 };
 
 void BSPathingLocation_operator_assign(void*);
 
-void PathingRequestClosePoint_SetMinDistanceLocation(PathingRequestClosePoint* apArg1)
+void PathingRequestClosePoint::SetMinDistanceLocation()
 {
-    BSPathingLocation_operator_assign(&apArg1->m8);
+    BSPathingLocation_operator_assign(&m8);
 }
 }   // namespace ns_PathingRequestClosePoint_SetMinDistanceLocation
 
@@ -2366,14 +2367,15 @@ struct PathingRequestClosePoint
     uint8_t unknown000[0x180];
     uint8_t bPreferredTrisOnly;
     uint8_t NonPreferredTrisOnly;
+    void SetNonPreferredTrisOnly(uint8_t value);
 };
 
-void PathingRequestClosePoint_SetNonPreferredTrisOnly(PathingRequestClosePoint* object, uint8_t value)
+void PathingRequestClosePoint::SetNonPreferredTrisOnly(uint8_t value)
 {
-    object->NonPreferredTrisOnly = value;
+    NonPreferredTrisOnly = value;
     if (value != 0)
     {
-        object->bPreferredTrisOnly = 0;
+        bPreferredTrisOnly = 0;
     }
 }
 }   // namespace ns_PathingRequestClosePoint_SetNonPreferredTrisOnly
@@ -2385,13 +2387,14 @@ struct PathingRequestClosePoint
     uint8_t unknown000[0x180];
     uint8_t bPreferredTrisOnly;
     uint8_t NonPreferredTrisOnly;
+    void SetPreferredTrisOnly(uint8_t value);
 };
 
-void PathingRequestClosePoint_SetPreferredTrisOnly(PathingRequestClosePoint* object, uint8_t value)
+void PathingRequestClosePoint::SetPreferredTrisOnly(uint8_t value)
 {
-    object->bPreferredTrisOnly = value;
+    bPreferredTrisOnly = value;
     if (value != 0)
-        object->NonPreferredTrisOnly = 0;
+        NonPreferredTrisOnly = 0;
 }
 }   // namespace ns_PathingRequestClosePoint_SetPreferredTrisOnly
 
@@ -2400,9 +2403,10 @@ namespace ns_PathingRequestClosePoint_SetStochasticGoalSearch {
 struct PathingRequestClosePoint {
     char m_pad[0x182];
     unsigned char bStochastic;
+    void SetStochasticGoalSearch(unsigned char v);
 };
 
-void PathingRequestClosePoint_SetStochasticGoalSearch(PathingRequestClosePoint* self, unsigned char v) { self->bStochastic = v; }
+void PathingRequestClosePoint::SetStochasticGoalSearch(unsigned char v) { bStochastic = v; }
 }   // namespace ns_PathingRequestClosePoint_SetStochasticGoalSearch
 
 // @f4 0x142a61fc0

@@ -44,6 +44,7 @@ struct BSPathBuilder {
     uint8_t unk00[0x38];
     BSPathingRequest* spRequest;
     BSPathingSolution* spSolution;
+    bool BuildDetailedPathForLoadedVirtualNodes();
 };
 
 struct VirtualNodeSegment {
@@ -70,7 +71,7 @@ static inline IPathBuilderTracker* GetTracker(BSPathBuilder* builder)
     return builder->spRequest ? BSPathingRequest_GetPathBuilderTracker(builder->spRequest) : BSTSingletonImplicit_NullPathBuilderTracker_QInstance();
 }
 
-bool BSPathBuilder_BuildDetailedPathForLoadedVirtualNodes(BSPathBuilder* builder)
+bool BSPathBuilder::BuildDetailedPathForLoadedVirtualNodes()
 {
     Functor functor;
     SegmentArray array;
@@ -86,11 +87,11 @@ bool BSPathBuilder_BuildDetailedPathForLoadedVirtualNodes(BSPathBuilder* builder
     BSTArrayBase_InitialReserve(&array.base, functor, 0, 12);
 
     bool result;
-    if (!BSPathBuilder_FindVirtualNodeSegments(builder, &array))
+    if (!BSPathBuilder_FindVirtualNodeSegments(this, &array))
         goto failure;
 
     {
-        bool detailed = (builder->spRequest->flagBA >> 1) & 1;
+        bool detailed = (spRequest->flagBA >> 1) & 1;
         for (uint32_t index = 0; index < array.base.size; ++index)
         {
             VirtualNodeSegment* data = static_cast<VirtualNodeSegment*>(array.allocator.pBuffer);
@@ -105,18 +106,18 @@ bool BSPathBuilder_BuildDetailedPathForLoadedVirtualNodes(BSPathBuilder* builder
                 goto setWaypointFlag;
         navMeshPath:
             {
-                IPathBuilderTracker* tracker = GetTracker(builder);
+                IPathBuilderTracker* tracker = GetTracker(this);
                 IPathBuilderTracker_Message(tracker, str_Using_navmeshes_to_build_detailed_path_b, segment->start, segment->end);
-                if (BSPathBuilder_BuildNavMeshPathForVirtualNodes(builder, segment->start, segment->end))
+                if (BSPathBuilder_BuildNavMeshPathForVirtualNodes(this, segment->start, segment->end))
                     continue;
                 if (!detailed)
                     goto failure;
             }
         straightPath:
             {
-                IPathBuilderTracker* tracker = GetTracker(builder);
+                IPathBuilderTracker* tracker = GetTracker(this);
                 IPathBuilderTracker_Warning(tracker, str_Using_dummy_nodes_to_build_detailed_path, segment->start, segment->end);
-                if (!BSPathBuilder_BuildStraightPathForVirtualNodes(builder, segment->start, segment->end))
+                if (!BSPathBuilder_BuildStraightPathForVirtualNodes(this, segment->start, segment->end))
                     goto failure;
             }
         }
@@ -126,7 +127,7 @@ bool BSPathBuilder_BuildDetailedPathForLoadedVirtualNodes(BSPathBuilder* builder
 
 setWaypointFlag:
     {
-        BSPathingSolution* waypoint = builder->spSolution;
+        BSPathingSolution* waypoint = spSolution;
         waypoint->bIncompletePath = waypoint->CurrentPathingNodes_iSize > 1;
     }
 

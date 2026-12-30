@@ -388,13 +388,14 @@ struct BSBoneMap
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
+    void GetBone();
 };
 
 void BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(void*);
 
-void BSBoneMap_GetBone(BSBoneMap* apArg1)
+void BSBoneMap::GetBone()
 {
-    BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(&apArg1->m20);
+    BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(&m20);
 }
 }   // namespace ns_BSBoneMap_GetBone
 
@@ -419,15 +420,16 @@ struct BSBoneMap
 {
     uint8_t pad0[0x20]; // +0x0
     ScatterTable m20; // +0x20
+    bool RemoveBone(BSFixedString* apArg2);
 };
 
 void BSCRC32_GenerateCRC_uint64(void*, void*, int);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchFunctor(void*, void*, int, void*, void*);
 
-bool BSBoneMap_RemoveBone(BSBoneMap* apArg1, BSFixedString* apArg2)
+bool BSBoneMap::RemoveBone(BSFixedString* apArg2)
 {
     uint64_t tmp;
-    ScatterTable* table = &apArg1->m20;
+    ScatterTable* table = &m20;
 #ifdef __clang__
     // The original compiler put the hash in a separate stack slot.
     // tmp + 16 bytes overlaps the saved actor register under Clang.
@@ -458,11 +460,12 @@ void BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(SceneNode* node, Chi
 struct BSBoneMap {
     uint8_t unk00[0x18];
     uint8_t children[8];
+    void AddBone(SceneNode* node);
 };
 
 // Collects node's children (recursively) into the owner's set.
-void BSBoneMap_AddBone(BSBoneMap* owner, SceneNode* node) {
-    ChildCollector collector = { reinterpret_cast<ChildSet*>(owner->children), true };
+void BSBoneMap::AddBone(SceneNode* node) {
+    ChildCollector collector = { reinterpret_cast<ChildSet*>(children), true };
     BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(node, &collector);
 }
 }   // namespace ns_BSBoneMap_AddBone

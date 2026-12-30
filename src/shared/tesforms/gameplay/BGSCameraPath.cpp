@@ -993,11 +993,12 @@ struct BGSCameraPath
 	char pad00[0x38];
 	unsigned char ucLow : 6;
 	unsigned char ucField : 1;
+    bool GetRandomPaths() const;
 };
 
-bool BGSCameraPath_GetRandomPaths(const BGSCameraPath* apThis)
+bool BGSCameraPath::GetRandomPaths() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_BGSCameraPath_GetRandomPaths
 
@@ -1016,12 +1017,13 @@ namespace ns_BGSCameraPath_GetZoomDefault {
 struct BGSCameraPath {
     uint8_t unk00[0x38];
     uint8_t data;
+    bool GetZoomDefault();
 };
 
 // True when neither of the two low flag bits is set.
-bool BGSCameraPath_GetZoomDefault(BGSCameraPath* object)
+bool BGSCameraPath::GetZoomDefault()
 {
-    return !(object->data & 1) && !(object->data & 2);
+    return !(data & 1) && !(data & 2);
 }
 }   // namespace ns_BGSCameraPath_GetZoomDefault
 
@@ -1094,10 +1096,11 @@ struct BGSCameraPath
     unsigned char unk36;
     unsigned char unk37;
     bool flag : 1;
+    bool GetZoomDisable() const;
 };
-bool BGSCameraPath_GetZoomDisable(const BGSCameraPath* record)
+bool BGSCameraPath::GetZoomDisable() const
 {
-    return record->flag;
+    return flag;
 }
 }   // namespace ns_BGSCameraPath_GetZoomDisable
 
@@ -1126,11 +1129,12 @@ struct BGSCameraPath
 	char pad00[0x38];
 	unsigned char ucLow : 1;
 	unsigned char ucField : 1;
+    bool GetZoomShotList() const;
 };
 
-bool BGSCameraPath_GetZoomShotList(const BGSCameraPath* apThis)
+bool BGSCameraPath::GetZoomShotList() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_BGSCameraPath_GetZoomShotList
 
@@ -1548,12 +1552,13 @@ typedef BSSimpleList<Entry *> EntryList;
 struct BGSCameraPath {
   char recordState[0x28];
   EntryList entries;
+    void InsertShotAfter(Entry *item, Entry *after);
 };
-void BGSCameraPath_InsertShotAfter(BGSCameraPath *collection, Entry *item, Entry *after) {
+void BGSCameraPath::InsertShotAfter(Entry *item, Entry *after) {
   if (!item)
     return;
   if (!after) {
-    EntryList *head = &collection->entries;
+    EntryList *head = &entries;
     if (head->item) {
       ensureMemoryManager();
       EntryList *displaced = new EntryList(head->item);
@@ -1565,7 +1570,7 @@ void BGSCameraPath_InsertShotAfter(BGSCameraPath *collection, Entry *item, Entry
     }
     return;
   }
-  EntryList *first = &collection->entries;
+  EntryList *first = &entries;
   bool found = false;
   for (EntryList *node = first; node && !node->atEnd() && !found;
        node = node->next) {
@@ -2336,10 +2341,11 @@ struct BGSCameraPath {
     uint64_t unk38;
     uint64_t pChildPaths;
     void* pParentPath;
+    void* GetParentPath();
 };
 
-void* BGSCameraPath_GetParentPath(BGSCameraPath* self) {
-    return self->pParentPath;
+void* BGSCameraPath::GetParentPath() {
+    return pParentPath;
 }
 }   // namespace ns_BGSCameraPath_GetParentPath
 
@@ -2357,10 +2363,11 @@ struct BGSCameraPath {
     uint64_t pChildPaths;
     uint64_t pParentPath;
     void* pPrevPath;
+    void* GetPrevPath();
 };
 
-void* BGSCameraPath_GetPrevPath(BGSCameraPath* self) {
-    return self->pPrevPath;
+void* BGSCameraPath::GetPrevPath() {
+    return pPrevPath;
 }
 }   // namespace ns_BGSCameraPath_GetPrevPath
 
@@ -2373,10 +2380,11 @@ struct BGSCameraPath {
     uint64_t unk18;
     uint64_t Conditions;
     uint8_t unk28;
+    void* GetShotList();
 };
 
-void* BGSCameraPath_GetShotList(BGSCameraPath* self) {
-    return &self->unk28;
+void* BGSCameraPath::GetShotList() {
+    return &unk28;
 }
 }   // namespace ns_BGSCameraPath_GetShotList
 

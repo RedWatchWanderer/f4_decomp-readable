@@ -274,6 +274,7 @@ struct CombatRayCastPath {
     BSPathingLocation EndLocation;
     int eResult;
     HeapArray PathNodeArray;
+    bool BuildPath(const BSPathingLocation& arStart, const BSPathingLocation& arEnd);
 };
 
 class BSPathingRequest;
@@ -308,10 +309,10 @@ void BSPathingNode_dtor(void*);
 }
 extern "C" int __cdecl atexit(void (__cdecl*)(void));
 
-bool CombatRayCastPath_BuildPath_BSPathingLocation(CombatRayCastPath* this_, const BSPathingLocation& arStart, const BSPathingLocation& arEnd)
+bool CombatRayCastPath::BuildPath(const BSPathingLocation& arStart, const BSPathingLocation& arEnd)
 {
-    BSPathingLocation_operator_assign(&this_->StartLocation, (void*)&arStart);
-    BSPathingLocation_operator_assign(&this_->EndLocation, (void*)&arEnd);
+    BSPathingLocation_operator_assign(&StartLocation, (void*)&arStart);
+    BSPathingLocation_operator_assign(&EndLocation, (void*)&arEnd);
 
     if (BSPathManagerUtils_QIsTaskletThread())
     {
@@ -320,7 +321,7 @@ bool CombatRayCastPath_BuildPath_BSPathingLocation(CombatRayCastPath* this_, con
         nodeArray.data = 0;
         nodeArray.capacity = 0;
         BSTArrayBase_ctor(&nodeArray.size);
-        void* spRequest = this_->spRequest;
+        void* spRequest = this->spRequest;
         if (spRequest != 0)
         {
             _InterlockedIncrement((long*)((uint8_t*)spRequest + 8));
@@ -331,7 +332,7 @@ bool CombatRayCastPath_BuildPath_BSPathingLocation(CombatRayCastPath* this_, con
             BSPathManager_ctor((uint64_t)(uintptr_t)&BSPathManager_QInstance_instance);
             atexit((void(__cdecl*)(void))&atexit_BSPathManager_QInstance_instance);
         }
-        this_->eResult = BSPathManager_GetRayCastPath(&BSPathManager_QInstance_instance, &spRequest, &this_->StartLocation, &this_->EndLocation, &nodeArray);
+        eResult = BSPathManager_GetRayCastPath(&BSPathManager_QInstance_instance, &spRequest, &StartLocation, &EndLocation, &nodeArray);
         RefObject* oldRequest = (RefObject*)spRequest;
         if (oldRequest != 0)
         {
@@ -340,7 +341,7 @@ bool CombatRayCastPath_BuildPath_BSPathingLocation(CombatRayCastPath* this_, con
                 oldRequest->Destroy(1);
             }
         }
-        BSTArray_CopyTo_BSPathingNode_BSScrapArrayAllocator_CombatPathBuilder(&nodeArray, &this_->PathNodeArray);
+        BSTArray_CopyTo_BSPathingNode_BSScrapArrayAllocator_CombatPathBuilder(&nodeArray, &PathNodeArray);
         if (nodeArray.data != 0)
         {
             uint32_t count = nodeArray.size;
@@ -368,7 +369,7 @@ bool CombatRayCastPath_BuildPath_BSPathingLocation(CombatRayCastPath* this_, con
         BSTArrayBase_ctor(&rayCastRequest.PathNodeArray.size);
         BSPathingLocation_operator_assign(&rayCastRequest.StartLocation, (void*)&arStart);
         BSPathingLocation_operator_assign(&rayCastRequest.EndLocation, (void*)&arEnd);
-        void* req = this_->spRequest;
+        void* req = this->spRequest;
         void* old = rayCastRequest.spRequest;
         rayCastRequest.eType = 2;
         if (req != 0)
@@ -384,7 +385,7 @@ bool CombatRayCastPath_BuildPath_BSPathingLocation(CombatRayCastPath* this_, con
                 oldPtr->Destroy(1);
             }
         }
-        CombatRayCastPath_BuildPath_BSRayCastPathRequest(this_, &rayCastRequest);
+        CombatRayCastPath_BuildPath_BSRayCastPathRequest(this, &rayCastRequest);
         if (rayCastRequest.PathNodeArray.data != 0)
         {
             BSTArrayHeapAllocator_Deallocate(&rayCastRequest.PathNodeArray);
@@ -404,7 +405,7 @@ bool CombatRayCastPath_BuildPath_BSPathingLocation(CombatRayCastPath* this_, con
         }
     }
 
-    return this_->eResult != 0;
+    return eResult != 0;
 }
 }   // namespace ns_CombatRayCastPath_BuildPath_BSPathingLocation
 
@@ -2159,14 +2160,15 @@ struct CombatPathBuilder
     const void* dispatch;
     const CombatPathingRequest* spRequest;
     const BSPathingSolution* spSolution;
+    float GetTargetHeight() const;
 };
 
-float CombatPathBuilder_GetTargetHeight(const CombatPathBuilder* query)
+float CombatPathBuilder::GetTargetHeight() const
 {
-    if (query->spSolution->useDefault) {
+    if (spSolution->useDefault) {
         return 10.0f;
     }
-    return query->spRequest->configuredValue;
+    return spRequest->configuredValue;
 }
 }   // namespace ns_CombatPathBuilder_GetTargetHeight
 
@@ -3469,13 +3471,14 @@ struct CombatNavmeshSearch {
 
     char field_08[0x1a0];
     PlacementArray WaypointArray;
+    Record* AddWaypoint(Record* source);
 };
 
 void AStarSearch_ClearSearchData_CombatNavmeshSearchNode(CombatNavmeshSearch* owner);
 
-Record* CombatNavmeshSearch_AddWaypoint(CombatNavmeshSearch* owner, Record* source)
+Record* CombatNavmeshSearch::AddWaypoint(Record* source)
 {
-    AStarSearch_ClearSearchData_CombatNavmeshSearchNode(owner);
+    AStarSearch_ClearSearchData_CombatNavmeshSearchNode(this);
     Placement placement;
     placement.target = source->target;
     placement.flags = source->flags;
@@ -3486,12 +3489,12 @@ Record* CombatNavmeshSearch_AddWaypoint(CombatNavmeshSearch* owner, Record* sour
     placement.group = source->group;
     placement.kind = source->kind;
     placement.mode = source->mode;
-    Record* created = owner->Create(&placement, 0.0f);
+    Record* created = Create(&placement, 0.0f);
     created->extra = source->extra;
     created->data = source->data;
     created->dataFlags = source->dataFlags;
     created->dataValue = source->dataValue;
-    PlacementArray& array = owner->WaypointArray;
+    PlacementArray& array = WaypointArray;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array.allocator);
     uint32_t index = array.base.AddUninitialized(functor, array.allocator.capacity, sizeof(Placement));
     if (index != 0xFFFFFFFF) {
@@ -7324,13 +7327,14 @@ struct CheckNavmeshPathFilter
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
+    void CanCrossEdge();
 };
 
 void CombatPathingSearchPolicyStandard_CanCrossEdge(void*);
 
-void CheckNavmeshPathFilter_CanCrossEdge(CheckNavmeshPathFilter* apArg1)
+void CheckNavmeshPathFilter::CanCrossEdge()
 {
-    CombatPathingSearchPolicyStandard_CanCrossEdge(&apArg1->m8);
+    CombatPathingSearchPolicyStandard_CanCrossEdge(&m8);
 }
 }   // namespace ns_CheckNavmeshPathFilter_CanCrossEdge
 
@@ -8128,10 +8132,11 @@ struct BSVirtualPathingNode {
     uint64_t Location_spCell;
     uint64_t unk28;
     uint8_t unk30;
+    void* GetActionAtNode();
 };
 
-void* BSVirtualPathingNode_GetActionAtNode_CombatPathBuilder(BSVirtualPathingNode* self) {
-    return &self->unk30;
+void* BSVirtualPathingNode::GetActionAtNode() {
+    return &unk30;
 }
 }   // namespace ns_BSVirtualPathingNode_GetActionAtNode_CombatPathBuilder
 
@@ -8314,12 +8319,13 @@ namespace ns_BSPathingAvoidNode_GetRadius {
 struct BSPathingAvoidNode {
     void* f000; void* f008; void* f010;
     float fRadius;
+    float GetRadius();
 };
 
 // src: reasoned - float accessor at offset 0x18
-float BSPathingAvoidNode_GetRadius(BSPathingAvoidNode* self)
+float BSPathingAvoidNode::GetRadius()
 {
-    return self->fRadius;
+    return fRadius;
 }
 }   // namespace ns_BSPathingAvoidNode_GetRadius
 
@@ -8476,11 +8482,12 @@ struct BSPrecisionTimer
 {
     long long m_u0;
     long long m_u8;
+    float RemainingTime();
 };
 
-float BSPrecisionTimer_RemainingTime(BSPrecisionTimer* self)
+float BSPrecisionTimer::RemainingTime()
 {
-    return (float)(self->m_u8 + self->m_u0 - BSPrecisionTimer_GetTimer()) * BSPrecisionTimer_fFrequencyMSRecip;
+    return (float)(m_u8 + m_u0 - BSPrecisionTimer_GetTimer()) * BSPrecisionTimer_fFrequencyMSRecip;
 }
 }   // namespace ns_BSPrecisionTimer_RemainingTime
 

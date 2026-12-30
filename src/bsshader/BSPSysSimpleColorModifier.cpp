@@ -36,6 +36,7 @@ struct BSPSysSimpleColorModifier
 	unsigned int u6c;
 	unsigned int u70;
 	unsigned int fColor3StartPct;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -63,27 +64,27 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void BSPSysSimpleColorModifier_CopyMembers(BSPSysSimpleColorModifier* apThis, Arg1* apArg1)
+void BSPSysSimpleColorModifier::CopyMembers(Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
-	apArg1->u30 = apThis->u30;
-	apArg1->u34 = apThis->u34;
-	apArg1->u38 = apThis->u38;
-	apArg1->u3c = apThis->u3c;
-	apArg1->u40 = apThis->u40;
-	apArg1->u44 = apThis->u44;
-	apArg1->u48 = apThis->u48;
-	apArg1->u4c = apThis->u4c;
-	apArg1->u50 = apThis->u50;
-	apArg1->u54 = apThis->u54;
-	apArg1->u58 = apThis->u58;
-	apArg1->u5c = apThis->u5c;
-	apArg1->u60 = apThis->u60;
-	apArg1->u64 = apThis->u64;
-	apArg1->u68 = apThis->u68;
-	apArg1->u6c = apThis->u6c;
-	apArg1->u70 = apThis->u70;
-	unsigned int u742 = apThis->fColor3StartPct;
+	apArg1->u30 = u30;
+	apArg1->u34 = u34;
+	apArg1->u38 = u38;
+	apArg1->u3c = u3c;
+	apArg1->u40 = u40;
+	apArg1->u44 = u44;
+	apArg1->u48 = u48;
+	apArg1->u4c = u4c;
+	apArg1->u50 = u50;
+	apArg1->u54 = u54;
+	apArg1->u58 = u58;
+	apArg1->u5c = u5c;
+	apArg1->u60 = u60;
+	apArg1->u64 = u64;
+	apArg1->u68 = u68;
+	apArg1->u6c = u6c;
+	apArg1->u70 = u70;
+	unsigned int u742 = fColor3StartPct;
 	apArg1->u74 = u742;
 }
 }   // namespace ns_BSPSysSimpleColorModifier_CopyMembers

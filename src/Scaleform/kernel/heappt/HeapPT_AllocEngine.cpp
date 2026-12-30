@@ -586,12 +586,13 @@ struct AllocEngine
 {
     uint8_t pad0[0x718];
     void* m718; // +0x718
+    void* GetFootprint();
 };
 
 
-void* Scaleform_HeapPT_AllocEngine_GetFootprint(AllocEngine* apArg1)
+void* AllocEngine::GetFootprint()
 {
-    return apArg1->m718;
+    return m718;
 }
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_GetFootprint
 
@@ -632,18 +633,19 @@ struct AllocEngine {
     uint64_t shift;
     uint8_t unk20[0x28 - 0x20];
     uint8_t tail28;
+    uint64_t GetUsableSize(HeapSegment* param);
 };
 
 extern uint64_t Scaleform_HeapPT_AllocBitSet2_GetUsableSize(void* arg);
 
-uint64_t Scaleform_HeapPT_AllocEngine_GetUsableSize(AllocEngine* ctx, HeapSegment* param)
+uint64_t AllocEngine::GetUsableSize(HeapSegment* param)
 {
     uint32_t kind = param->kind;
     if (kind <= 7)
-        return (uint64_t)(kind + 1) << ctx->shift;
+        return (uint64_t)(kind + 1) << shift;
 
     if (kind == 0xa)
-        return Scaleform_HeapPT_AllocBitSet2_GetUsableSize(&ctx->tail28);
+        return Scaleform_HeapPT_AllocBitSet2_GetUsableSize(&tail28);
 
     return param->value;
 }
@@ -966,6 +968,7 @@ struct AllocEngine
     uint8_t pad29[0x707];
     HeapSegment* m730; // +0x730
     Object3* m738; // +0x738
+    int ReleaseCachedMem();
 };
 
 struct HeapSegment
@@ -984,25 +987,25 @@ void Scaleform_HeapPT_AllocEngine_freeSegment(AllocEngine*, void*);
 void Scaleform_HeapPT_AllocEngine_freeSegmentTiny(AllocEngine*, void*);
 void Scaleform_HeapPT_AllocBitSet2_ReleaseSegment(void*, void*);
 
-int Scaleform_HeapPT_AllocEngine_ReleaseCachedMem(AllocEngine* apArg1)
+int AllocEngine::ReleaseCachedMem()
 {
-    if (apArg1->m730 != 0)
+    if (m730 != 0)
     {
-        if (apArg1->m730->m20 == 0)
+        if (m730->m20 == 0)
         {
-            Scaleform_HeapPT_AllocBitSet2_ReleaseSegment(&apArg1->m28, apArg1->m730);
-            Scaleform_HeapPT_AllocEngine_freeSegment(apArg1, apArg1->m730);
+            Scaleform_HeapPT_AllocBitSet2_ReleaseSegment(&m28, m730);
+            Scaleform_HeapPT_AllocEngine_freeSegment(this, m730);
         }
     }
-    if (apArg1->m738 != 0)
+    if (m738 != 0)
     {
-        if (apArg1->m738->m20 == 0)
+        if (m738->m20 == 0)
         {
-            Scaleform_HeapPT_AllocEngine_freeSegmentTiny(apArg1, apArg1->m738);
+            Scaleform_HeapPT_AllocEngine_freeSegmentTiny(this, m738);
         }
     }
-    apArg1->m730 = 0;
-    apArg1->m738 = 0;
+    m730 = 0;
+    m738 = 0;
     return 0;
 }
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_ReleaseCachedMem
@@ -1483,19 +1486,20 @@ namespace ns_Scaleform_HeapPT_AllocEngine_allocSegmentBitSet_2 {
 struct AllocEngine {
     uint8_t unk000[0x6f8];
     void* unk6f8;
+    void* allocSegmentBitSet(void* size, void* alignSize, uint8_t* flag);
 };
 
 void* Scaleform_HeapPT_AllocEngine_calcDynaSize(void* self);
 void* Scaleform_HeapPT_AllocEngine_allocSegmentBitSet(void* self, void* arg2, void* arg3, void* arg4, uint8_t* flag);
 
-void* Scaleform_HeapPT_AllocEngine_allocSegmentBitSet_2(AllocEngine* self, void* size, void* alignSize, uint8_t* flag)
+void* AllocEngine::allocSegmentBitSet(void* size, void* alignSize, uint8_t* flag)
 {
-    void* result = Scaleform_HeapPT_AllocEngine_calcDynaSize(self);
-    void* found = Scaleform_HeapPT_AllocEngine_allocSegmentBitSet(self, size, alignSize, result, flag);
+    void* result = Scaleform_HeapPT_AllocEngine_calcDynaSize(this);
+    void* found = Scaleform_HeapPT_AllocEngine_allocSegmentBitSet(this, size, alignSize, result, flag);
     if (found != 0)
         return found;
     if (*flag != 0)
-        return Scaleform_HeapPT_AllocEngine_allocSegmentBitSet(self, size, alignSize, self->unk6f8, flag);
+        return Scaleform_HeapPT_AllocEngine_allocSegmentBitSet(this, size, alignSize, unk6f8, flag);
     return 0;
 }
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_allocSegmentBitSet_2

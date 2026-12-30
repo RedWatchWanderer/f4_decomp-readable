@@ -343,17 +343,18 @@ struct TESFileArray {
 
 struct TESFileContainer {
     TESFileArray* pArray;
+    void* GetMaster(bool requireMatch);
 };
 
 bool TESFile_GetMaster(void* item);
 
-void* TESFileContainer_GetMaster(TESFileContainer* list, bool requireMatch)
+void* TESFileContainer::GetMaster(bool requireMatch)
 {
     void* found = 0;
-    if (list->pArray != 0) {
+    if (pArray != 0) {
         uint32_t index = 0;
-        while (index < list->pArray->uiNumElements) {
-            void* item = list->pArray->pElements[index];
+        while (index < pArray->uiNumElements) {
+            void* item = pArray->pElements[index];
             if (item != 0 && TESFile_GetMaster(item)) {
                 found = item;
                 if (requireMatch)

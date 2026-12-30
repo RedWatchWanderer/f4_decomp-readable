@@ -1181,38 +1181,39 @@ struct BSEntitlement {
     uint32_t pad;
     char first[0x10];
     char second[0x10];
+    void SetEntitlement(const Item* src);
 };
 
-void BSPlatform_BSEntitlement_SetEntitlement(BSEntitlement* self, const Item* src)
+void BSEntitlement::SetEntitlement(const Item* src)
 {
-    *(uint64_t*)&self->a = 0;
-    self->eStatus = 3;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self->first, str_empty, 0);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self->second, str_empty, 0);
-    self->a = src->a;
-    self->b = src->b;
+    *(uint64_t*)&a = 0;
+    eStatus = 3;
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(first, str_empty, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(second, str_empty, 0);
+    a = src->a;
+    b = src->b;
     switch (src->mode) {
     case 0:
-        self->eStatus = 0;
+        eStatus = 0;
         break;
     case 1:
-        self->eStatus = 1;
+        eStatus = 1;
         break;
     case 2:
-        self->eStatus = 2;
+        eStatus = 2;
         break;
     default:
-        self->eStatus = 3;
+        eStatus = 3;
         break;
     }
     const char* n1 = src->name1;
     if (src->end1 == n1)
         n1 = src->buf1;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self->first, n1, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(first, n1, 0);
     const char* n2 = src->name2;
     if (src->end2 == n2)
         n2 = src->buf2;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self->second, n2, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(second, n2, 0);
 
 }
 }   // namespace ns_BSPlatform_BSEntitlement_SetEntitlement
@@ -1240,16 +1241,17 @@ struct BSEntitlement {
     char padding[4];
     BSStringT<char, -1, DynamicMemoryManagementPol> first;
     BSStringT<char, -1, DynamicMemoryManagementPol> second;
+    bool Clear();
 };
 
 // BSPlatform_BSEntitlement_Clear
-bool BSPlatform_BSEntitlement_Clear(BSEntitlement* self)
+bool BSEntitlement::Clear()
 {
-    self->iEntitlementId = 0;
-    self->iMappingId = 0;
-    self->eStatus = 3;
-    self->first.Set(str_empty, 0);
-    return self->second.Set(str_empty, 0);
+    iEntitlementId = 0;
+    iMappingId = 0;
+    eStatus = 3;
+    first.Set(str_empty, 0);
+    return second.Set(str_empty, 0);
 }
 }   // namespace ns_BSPlatform_BSEntitlement_Clear
 

@@ -104,25 +104,26 @@ struct ThumbstickDirectionHandler
     float fShortRepeatRate;
     uint8_t unknown00c[0x4];
     uint32_t uiNumRepeats;
+    bool ShouldSendRepeatEvent(float threshold);
 };
 
-bool ThumbstickDirectionHandler_ShouldSendRepeatEvent(ThumbstickDirectionHandler* object, float threshold)
+bool ThumbstickDirectionHandler::ShouldSendRepeatEvent(float threshold)
 {
-    float current = object->fRepeatTimer;
+    float current = fRepeatTimer;
     if (threshold > current)
     {
         float factor;
         if (uRepeatsUntilShort_uValue_str > 0)
         {
-            ++object->uiNumRepeats;
-            float ratio = (float)object->uiNumRepeats / (float)uRepeatsUntilShort_uValue_str;
+            ++uiNumRepeats;
+            float ratio = (float)uiNumRepeats / (float)uRepeatsUntilShort_uValue_str;
             factor = ratio < real_3f800000 ? ratio : real_3f800000;
         }
         else
         {
             factor = real_3f800000;
         }
-        object->fRepeatTimer = (object->fShortRepeatRate - object->fLongRepeatRate) * factor + object->fLongRepeatRate + current;
+        fRepeatTimer = (fShortRepeatRate - fLongRepeatRate) * factor + fLongRepeatRate + current;
         return true;
     }
     return false;

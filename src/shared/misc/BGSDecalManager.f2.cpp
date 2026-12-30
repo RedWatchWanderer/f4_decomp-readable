@@ -10,6 +10,7 @@ struct BSTempEffectScreenSpaceDecal {
     float endTime;
     char gap_24[0x14];
     void* decal;
+    bool Update();
 };
 
 struct ScreenSpaceDecalState {
@@ -21,16 +22,16 @@ extern float real_3f800000;
 
 bool BSTempEffect_Update(BSTempEffectScreenSpaceDecal* self);
 
-bool BSTempEffectScreenSpaceDecal_Update(BSTempEffectScreenSpaceDecal* self)
+bool BSTempEffectScreenSpaceDecal::Update()
 {
-    if (self->decal == nullptr)
+    if (decal == nullptr)
         return false;
 
-    bool result = BSTempEffect_Update(self);
+    bool result = BSTempEffect_Update(this);
     if (!result) {
-        float elapsed = self->endTime - self->startTime;
+        float elapsed = endTime - startTime;
         if (elapsed >= 0.0f && elapsed <= real_3f800000) {
-            static_cast<ScreenSpaceDecalState*>(self->decal)->lifetimeFraction = real_3f800000 - elapsed;
+            static_cast<ScreenSpaceDecalState*>(decal)->lifetimeFraction = real_3f800000 - elapsed;
             result = true;
         }
     }

@@ -506,15 +506,17 @@ namespace Scaleform
 
 // @f4 0x142366480
 namespace ns_Scaleform_Render_Color_SetHSI {
-struct Color { uint8_t b, g, r; };
+    struct Color { uint8_t b, g, r;
+    void SetHSI(float h, float s, float v);
+};
 void Scaleform_Render_Color_ConvertHSIToRGB(double a, double b, double c, double* o1, double* o2, double* o3);
-void Scaleform_Render_Color_SetHSI(Color* self, float h, float s, float v)
+void Color::SetHSI(float h, float s, float v)
 {
     double r, g, b;
     Scaleform_Render_Color_ConvertHSIToRGB(h, s, v, &r, &g, &b);
-    self->r = (uint8_t)((float)r * 255.0f);
-    self->g = (uint8_t)((float)g * 255.0f);
-    self->b = (uint8_t)((float)b * 255.0f);
+    this->r = (uint8_t)((float)r * 255.0f);
+    this->g = (uint8_t)((float)g * 255.0f);
+    this->b = (uint8_t)((float)b * 255.0f);
 }
 }   // namespace ns_Scaleform_Render_Color_SetHSI
 

@@ -219,26 +219,27 @@ struct ContainerObject
 	char pad04[0x4];
 	unsigned __int64 pObj;
 	unsigned __int64 pItemExtra;
+    unsigned char Compare(Arg1* apArg1);
 };
 
 unsigned char ContainerItemExtra_IsDefault(unsigned __int64);
 unsigned char ContainerItemExtra_Compare(unsigned __int64, unsigned __int64);
 
-unsigned char ContainerObject_Compare(ContainerObject* apThis, Arg1* apArg1)
+unsigned char ContainerObject::Compare(Arg1* apArg1)
 {
 	if (!apArg1)
 	{
 	return 1;
 	}
-	if (apThis->i_count != apArg1->u0)
+	if (i_count != apArg1->u0)
 	{
 	return 1;
 	}
-	if (apThis->pObj != apArg1->u8)
+	if (pObj != apArg1->u8)
 	{
 	return 1;
 	}
-	unsigned __int64 u102 = apThis->pItemExtra;
+	unsigned __int64 u102 = pItemExtra;
 	if (u102)
 	{
 	unsigned char r0 = ContainerItemExtra_IsDefault(u102);
@@ -250,7 +251,7 @@ unsigned char ContainerObject_Compare(ContainerObject* apThis, Arg1* apArg1)
 	}
 	}
 	}
-	if (!apThis->pItemExtra)
+	if (!pItemExtra)
 	{
 	unsigned __int64 u103 = apArg1->u10;
 	if (u103)
@@ -262,7 +263,7 @@ unsigned char ContainerObject_Compare(ContainerObject* apThis, Arg1* apArg1)
 	}
 	}
 	}
-	unsigned __int64 u104 = apThis->pItemExtra;
+	unsigned __int64 u104 = pItemExtra;
 	if (u104)
 	{
 	unsigned __int64 u105 = apArg1->u10;
@@ -524,18 +525,19 @@ struct TESContainer
     uint8_t unknown000[0x8];
     ContainerObject** pContainerObjectsA;
     uint32_t uiNumContainerObjects;
+    bool HasObject(TESObject* target);
 };
 
-bool TESContainer_HasObject_TESObject(TESContainer* object, TESObject* target)
+bool TESContainer::HasObject(TESObject* target)
 {
     if (target != 0)
     {
-        uint32_t count = object->uiNumContainerObjects;
+        uint32_t count = uiNumContainerObjects;
         uint32_t wanted = target->iFormID;
         bool found = false;
         for (uint32_t index = 0; index < count; ++index)
         {
-            ContainerObject* wrapper = object->pContainerObjectsA[index];
+            ContainerObject* wrapper = pContainerObjectsA[index];
             if (wrapper->pObj->iFormID == wanted)
             {
                 found = true;
@@ -559,6 +561,7 @@ struct TESContainer {
     uint8_t unk00[0x08];
     void** pContainerObjectsA;
     uint32_t uiNumContainerObjects;
+    bool HasObject(uint32_t key);
 };
 
 struct DataWithKey {
@@ -566,20 +569,20 @@ struct DataWithKey {
     uint32_t key;
 };
 
-bool TESContainer_HasObject_uint(TESContainer* list, uint32_t key)
+bool TESContainer::HasObject(uint32_t key)
 {
     bool found = false;
     uint32_t i = 0;
-    if (list->uiNumContainerObjects != 0) {
+    if (uiNumContainerObjects != 0) {
         do {
-            KeyedEntry* entry = (KeyedEntry*)list->pContainerObjectsA[i];
+            KeyedEntry* entry = (KeyedEntry*)pContainerObjectsA[i];
             DataWithKey* data = (DataWithKey*)entry->data;
             if (data->key == key) {
                 found = true;
-                i = list->uiNumContainerObjects;
+                i = uiNumContainerObjects;
             }
             ++i;
-        } while (i < list->uiNumContainerObjects);
+        } while (i < uiNumContainerObjects);
     }
     return found;
 }
@@ -606,13 +609,14 @@ struct TESContainer {
     uint64_t unk00;
     ContainerObject** pContainerObjectsA;
     uint32_t uiNumContainerObjects;
+    float GetContainerWeight();
 };
 
 // The total weight of the list: each live form's value times its absolute count.
-float TESContainer_GetContainerWeight(TESContainer* list) {
+float TESContainer::GetContainerWeight() {
     float total = 0.0f;
-    for (uint32_t i = 0; i < list->uiNumContainerObjects; ++i) {
-        ContainerObject* entry = list->pContainerObjectsA[i];
+    for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
+        ContainerObject* entry = pContainerObjectsA[i];
         if (!entry->pObj->IsDeleted()) {
             total += TESWeightForm_GetFormWeight(entry->pObj, 0) * static_cast<float>(abs(entry->i_count));
         }

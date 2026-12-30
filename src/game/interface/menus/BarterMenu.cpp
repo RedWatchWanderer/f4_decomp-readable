@@ -4067,20 +4067,21 @@ struct InventoryUserUIInterface {
     uint32_t StackedEntriesA_iSize;
     uint8_t pad_74[0x4];
     bool bEntriesInvalid;
+    void ForEachEntry(void* context);
 };
 
 int BarterMenu_lambda_86793691_operator_call(void* context, Entry32* entry);
 
-void InventoryUserUIInterface_ForEachEntry_lambda_86793691(InventoryUserUIInterface* container, void* context)
+void InventoryUserUIInterface::ForEachEntry(void* context)
 {
     Entry32* end = 0;
     Entry32* begin = 0;
-    if (container->StackedEntriesA_iSize != 0) {
-        begin = container->StackedEntriesA_pBuffer;
-        end = begin + container->StackedEntriesA_iSize;
+    if (StackedEntriesA_iSize != 0) {
+        begin = StackedEntriesA_pBuffer;
+        end = begin + StackedEntriesA_iSize;
     }
     for (Entry32* it = begin; it != end; ++it) {
-        if (container->bEntriesInvalid)
+        if (bEntriesInvalid)
             break;
         if (BarterMenu_lambda_86793691_operator_call(context, it) == 0)
             break;
@@ -4101,20 +4102,21 @@ struct InventoryUserUIInterface {
     uint32_t StackedEntriesA_iSize;
     uint8_t pad_74[0x4];
     bool bEntriesInvalid;
+    void ForEachEntry(void* context);
 };
 
 int BarterMenu_lambda_b0379038_operator_call(void* context, Entry32* entry);
 
-void InventoryUserUIInterface_ForEachEntry_lambda_b0379038(InventoryUserUIInterface* container, void* context)
+void InventoryUserUIInterface::ForEachEntry(void* context)
 {
     Entry32* end = 0;
     Entry32* begin = 0;
-    if (container->StackedEntriesA_iSize != 0) {
-        begin = container->StackedEntriesA_pBuffer;
-        end = begin + container->StackedEntriesA_iSize;
+    if (StackedEntriesA_iSize != 0) {
+        begin = StackedEntriesA_pBuffer;
+        end = begin + StackedEntriesA_iSize;
     }
     for (Entry32* it = begin; it != end; ++it) {
-        if (container->bEntriesInvalid)
+        if (bEntriesInvalid)
             break;
         if (BarterMenu_lambda_b0379038_operator_call(context, it) == 0)
             break;
@@ -4135,20 +4137,21 @@ struct InventoryUserUIInterface {
     uint32_t StackedEntriesA_iSize;
     uint8_t pad_74[0x4];
     bool bEntriesInvalid;
+    void ForEachEntry(void* context);
 };
 
 int BarterMenu_lambda_e3a3b7fb_operator_call(void* context, Entry32* entry);
 
-void InventoryUserUIInterface_ForEachEntry_lambda_e3a3b7fb(InventoryUserUIInterface* container, void* context)
+void InventoryUserUIInterface::ForEachEntry(void* context)
 {
     Entry32* end = 0;
     Entry32* begin = 0;
-    if (container->StackedEntriesA_iSize != 0) {
-        begin = container->StackedEntriesA_pBuffer;
-        end = begin + container->StackedEntriesA_iSize;
+    if (StackedEntriesA_iSize != 0) {
+        begin = StackedEntriesA_pBuffer;
+        end = begin + StackedEntriesA_iSize;
     }
     for (Entry32* it = begin; it != end; ++it) {
-        if (container->bEntriesInvalid)
+        if (bEntriesInvalid)
             break;
         if (BarterMenu_lambda_e3a3b7fb_operator_call(context, it) == 0)
             break;
@@ -5634,15 +5637,16 @@ struct BGSInventoryItem
 {
     uint64_t pObject;
     Stack* spStackData;
+    int ForEachStack(State* state);
 };
 
 extern "C" uint8_t ContainerExcludeOriginalRefQualifier;
 
 extern "C" bool ExtraDataList_CompareList(void* first, void* second, const void* options);
 
-int BGSInventoryItem_ForEachStack_lambda_e2ab53a6(BGSInventoryItem* context, State* state)
+int BGSInventoryItem::ForEachStack(State* state)
 {
-    Stack* node = context->spStackData;
+    Stack* node = spStackData;
     int result = 1;
     uint16_t mask = 0xffe8;
 
@@ -7882,14 +7886,15 @@ struct Value
     unsigned int Type;    // 0x08
     char pad00c[0x04];
     void* mValue;          // 0x10
+    void Invoke(void* name, void* presult, void* pargs, void* nargs);
 };
 
 // Runs the operation with the state flag.
 // src: reasoned name
-void Scaleform_GFx_Value_Invoke_uint64(Value* self, void* name, void* presult, void* pargs, void* nargs)
+void Value::Invoke(void* name, void* presult, void* pargs, void* nargs)
 {
-    bool flag = (self->Type & 0x8f) == 0xa;
-    Scaleform_GFx_Value_ObjectInterface_Invoke(self->pObjectInterface, self->mValue, presult, name, pargs, nargs, flag);
+    bool flag = (Type & 0x8f) == 0xa;
+    Scaleform_GFx_Value_ObjectInterface_Invoke(pObjectInterface, mValue, presult, name, pargs, nargs, flag);
 }
 }   // namespace ns_Scaleform_GFx_Value_Invoke_uint64
 

@@ -99,11 +99,12 @@ struct BSPCKeyboardDevice
 {
     uint8_t unk00[0x170];
     uint8_t keys[0x100];
+    void ProcessWinPCRawInput(const tagRAWINPUT* input);
 };
 
 extern uint32_t (*imp_MapVirtualKeyA)(uint32_t code, uint32_t mapType);
 
-void BSPCKeyboardDevice_ProcessWinPCRawInput(BSPCKeyboardDevice* keyboard, const tagRAWINPUT* input)
+void BSPCKeyboardDevice::ProcessWinPCRawInput(const tagRAWINPUT* input)
 {
     uint32_t key = input->data_mouse_usButtonData;
     uint32_t flags = input->data_keyboard_Flags;
@@ -181,7 +182,7 @@ void BSPCKeyboardDevice_ProcessWinPCRawInput(BSPCKeyboardDevice* keyboard, const
     if (key >= 0x100)
         goto done;
 store:
-    keyboard->keys[key] = static_cast<uint8_t>(~flags & 1);
+    keys[key] = static_cast<uint8_t>(~flags & 1);
 done:
     ;
 }

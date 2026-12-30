@@ -1903,6 +1903,7 @@ struct DICommandQueue
     Object3* md8;
     uint8_t pade0[0x4];
     int me4;
+    void* allocPage();
 };
 
 struct Object2
@@ -1972,25 +1973,25 @@ struct Object10
 
 extern Object6* Scaleform_Memory_pGlobalHeap;
 
-void* Scaleform_Render_DICommandQueue_allocPage(DICommandQueue* apArg1)
+void* DICommandQueue::allocPage()
 {
     int tmp;
-    Object2* sub = (Object2*)&apArg1->md0;
+    Object2* sub = (Object2*)&md0;
     Object9* value7;
     if (sub->m8 != sub)
     {
-        Object3* value2 = apArg1->md8;
-        apArg1->md8->m0->m8 = apArg1->md8->m8;
+        Object3* value2 = md8;
+        md8->m0->m8 = md8->m8;
         value2->m8->m0 = value2->m0;
         (*(__int64*)&value2->m0) = -1;
         (*(__int64*)&value2->m8) = -1;
-        --apArg1->me4;
+        --me4;
         value7 = (Object9*)value2;
     }
     else
     {
         tmp = 2;
-        Object7* result = (Object7*)(Scaleform_Memory_pGlobalHeap->vf14(apArg1, 0x208, &tmp));
+        Object7* result = (Object7*)(Scaleform_Memory_pGlobalHeap->vf14(this, 0x208, &tmp));
         if (result != 0)
         {
             result->m200 = 0;
@@ -2004,7 +2005,7 @@ void* Scaleform_Render_DICommandQueue_allocPage(DICommandQueue* apArg1)
     Object9* result = value7;
     if (result != 0)
     {
-        Object8* sub2 = (Object8*)&apArg1->ma0;
+        Object8* sub2 = (Object8*)&ma0;
         void* value10 = sub2->m0;
         result->m8 = sub2;
         result->m0 = value10;

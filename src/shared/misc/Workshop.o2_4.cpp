@@ -2964,6 +2964,7 @@ struct ExtraData  // Workshop::ExtraData  // src: PDB 1.10.155
     unsigned char pad0[0x18];
     PowerGrid* pCurrentPowerGrid;  // src: PDB 1.10.155
     PowerGridArray PowerGridA;     // src: PDB 1.10.155
+    bool UpdateWirelessConnection(TESObjectREFR* arRefr);
 };
 
 struct UpdateWirelessConnectionFunc  // UpdateWirelessConnection::<lambda>  // src: PDB 1.10.155
@@ -2993,7 +2994,7 @@ void PowerUtils_ConnectToRadiator(TESObjectREFR* apRadiator, TESObjectREFR* arRe
 
 // Finds the power radiator feeding arRefr through this workshop's power grids,
 // then through the workshop's linked children when the grids have none.
-bool Workshop_ExtraData_UpdateWirelessConnection(ExtraData* extraData, TESObjectREFR* arRefr)
+bool ExtraData::UpdateWirelessConnection(TESObjectREFR* arRefr)
 {
     if (!PowerUtils_ItemIsPowerReceiver(arRefr) || Workshop_IsPowered(arRefr))
         return false;
@@ -3001,8 +3002,8 @@ bool Workshop_ExtraData_UpdateWirelessConnection(ExtraData* extraData, TESObject
     TESObjectREFR* ppowerRadiator = nullptr;
     WorkshopSmartPointer spworkshop;
     PowerGridIterator it[1];
-    it[0] = extraData->PowerGridA.begin();
-    PowerGrid* const* itEnd = extraData->PowerGridA.end();
+    it[0] = PowerGridA.begin();
+    PowerGrid* const* itEnd = PowerGridA.end();
 
     for (; it[0].pCurrent != itEnd; ++it[0].pCurrent)
     {
@@ -3023,7 +3024,7 @@ bool Workshop_ExtraData_UpdateWirelessConnection(ExtraData* extraData, TESObject
     {
         UpdateWirelessConnectionFunc func;
         func.ppowerRadiator = &ppowerRadiator;
-        func.__this = extraData;
+        func.__this = this;
         func.arRefr = arRefr;
         ExtraDataList_ForEachLinkedRefChild_lambda_c37305b3(m_pObject->spExtraList.pPtr, &func, Workshop_WorkshopItemKeyword_pForm);
         m_pObject->BSHandleRefObject.DecRefHandle();
@@ -3032,7 +3033,7 @@ bool Workshop_ExtraData_UpdateWirelessConnection(ExtraData* extraData, TESObject
     if (ppowerRadiator != nullptr)
     {
 connectToRadiator:
-        PowerUtils_ConnectToRadiator(ppowerRadiator, arRefr, extraData);
+        PowerUtils_ConnectToRadiator(ppowerRadiator, arRefr, this);
         return true;
     }
     return false;
@@ -3078,12 +3079,13 @@ struct ExtraData {
     void* base;
     uint8_t pad[0x38 - 0x8];
     EntryArray entries;
+    uint32_t FindDeletedItem(uint32_t id);
 };
 
-uint32_t Workshop_ExtraData_FindDeletedItem_uint(ExtraData* self, uint32_t id)
+uint32_t ExtraData::FindDeletedItem(uint32_t id)
 {
     uint32_t index = 0;
-    EntryArray* arr = &self->entries;
+    EntryArray* arr = &entries;
     Entry** it = arr->size == 0 ? 0 : arr->data;
     Entry** last = arr->size == 0 ? 0 : arr->data + arr->size;
     for (; it != last; ++it, ++index) {

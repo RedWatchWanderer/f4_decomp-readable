@@ -74,6 +74,7 @@ struct BSOcclusionPlane
 {
 	char pad00[0x60];
 	unsigned __int64 kHalfExtents;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -86,10 +87,10 @@ struct Arg1
 
 void BSOcclusionShape_CopyMembers();
 
-void BSOcclusionPlane_CopyMembers(BSOcclusionPlane* apThis, Arg1* apArg1)
+void BSOcclusionPlane::CopyMembers(Arg1* apArg1)
 {
 	BSOcclusionShape_CopyMembers();
-	unsigned __int64 u602 = apThis->kHalfExtents;
+	unsigned __int64 u602 = kHalfExtents;
 	apArg1->u54 = 1;
 	apArg1->u60 = u602;
 }
@@ -352,14 +353,15 @@ struct BSOcclusionPlane
 {
 	char pad00[0x68];
 	NiFrustumPlanes kCachedPlanes;
+    void* GetFrustumPlanes();
 };
 
 void BSOcclusionPlane_UpdateFrustumPlanes();
 
-void* BSOcclusionPlane_GetFrustumPlanes(BSOcclusionPlane* apThis)
+void* BSOcclusionPlane::GetFrustumPlanes()
 {
 	BSOcclusionPlane_UpdateFrustumPlanes();
-	return &apThis->kCachedPlanes;
+	return &kCachedPlanes;
 }
 }   // namespace ns_BSOcclusionPlane_GetFrustumPlanes
 
@@ -405,14 +407,15 @@ struct BSOcclusionPlane {
     void *portal;
     NiPoint3 corners[4];
     bool clippedEdges[4];
+    bool WithinFrustumFullTest(const NiFrustumPlanes &frustum);
 };
 extern void BSOcclusionPlane_UpdateVertices(BSOcclusionPlane *plane);
 
 // src: The BSOcclusionPlane corner cache supplies the four vertices.
-bool BSOcclusionPlane_WithinFrustumFullTest(BSOcclusionPlane *plane, const NiFrustumPlanes &frustum) {
-    BSOcclusionPlane_UpdateVertices(plane);
+bool BSOcclusionPlane::WithinFrustumFullTest(const NiFrustumPlanes &frustum) {
+    BSOcclusionPlane_UpdateVertices(this);
     NiPoint3 corners[4];
-    memcpy_s(corners, sizeof(corners), plane->corners, sizeof(corners));
+    memcpy_s(corners, sizeof(corners), this->corners, sizeof(corners));
     const unsigned &active = frustum.active;
     unsigned outside[4];
     outside[0] = outside[1] = outside[2] = outside[3] = 0;
@@ -431,10 +434,10 @@ bool BSOcclusionPlane_WithinFrustumFullTest(BSOcclusionPlane *plane, const NiFru
                 visible = false;
         }
     }
-    plane->clippedEdges[0] = (outside[0] & outside[1]) != 0;
-    plane->clippedEdges[1] = (outside[2] & outside[3]) != 0;
-    plane->clippedEdges[2] = (outside[0] & outside[3]) != 0;
-    plane->clippedEdges[3] = (outside[1] & outside[2]) != 0;
+    clippedEdges[0] = (outside[0] & outside[1]) != 0;
+    clippedEdges[1] = (outside[2] & outside[3]) != 0;
+    clippedEdges[2] = (outside[0] & outside[3]) != 0;
+    clippedEdges[3] = (outside[1] & outside[2]) != 0;
     return visible;
 }
 }   // namespace ns_BSOcclusionPlane_WithinFrustumFullTest

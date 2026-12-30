@@ -16,6 +16,7 @@ struct TESObjectREFR {
     void* valueSource;   // +0xe0
     char pad1[0x18];
     void* readSource;    // +0x100
+    float GetCurrentCharge();
 };
 
 extern "C" float real_bf800000;
@@ -23,11 +24,11 @@ extern "C" float real_bf800000;
 extern "C" float ExtraDataList_GetCurrentCharge(void* source);
 extern "C" uint16_t TESEnchantableForm_GetFormBaseCharge(void* valueSource, void* readSource);
 
-float TESObjectREFR_GetCurrentCharge(TESObjectREFR* self)
+float TESObjectREFR::GetCurrentCharge()
 {
-    float value = ExtraDataList_GetCurrentCharge(self->readSource);
+    float value = ExtraDataList_GetCurrentCharge(readSource);
     if (value == real_bf800000)
-        return static_cast<float>(TESEnchantableForm_GetFormBaseCharge(self->valueSource, self->readSource));
+        return static_cast<float>(TESEnchantableForm_GetFormBaseCharge(valueSource, readSource));
     return value;
 }
 }   // namespace ns_TESObjectREFR_GetCurrentCharge

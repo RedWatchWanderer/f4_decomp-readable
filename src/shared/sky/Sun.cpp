@@ -68,6 +68,7 @@ struct Sun
 {
     uint8_t pad0[0x50];
     BSShaderAccumulator* spSunAccumulator; // +0x50
+    float GetSunOcclusionPercent();
 };
 
 struct BSShaderAccumulator
@@ -78,13 +79,13 @@ struct BSShaderAccumulator
 
 extern __declspec(thread) int etMemContextS;
 
-float Sun_GetSunOcclusionPercent(Sun* apArg1)
+float Sun::GetSunOcclusionPercent()
 {
     int value = etMemContextS;
     etMemContextS = 0x5a;
-    if (apArg1->spSunAccumulator != 0)
+    if (spSunAccumulator != 0)
     {
-        float value3 = apArg1->spSunAccumulator->fPercentSunOccludedStored;
+        float value3 = spSunAccumulator->fPercentSunOccludedStored;
         etMemContextS = value;
         return value3;
     }
@@ -396,13 +397,14 @@ struct BSTriShape {
 struct Sun {
     char padding[0x30];
     BSTriShape* spSunGlare;
+    float GetIntensity();
 };
 
-float Sun_GetIntensity(Sun* self) {
-    if (self->spSunGlare->queryable != nullptr &&
-        self->spSunGlare->queryable->getType() == &BSSkyShaderProperty_ms_RTTI &&
-        self->spSunGlare->queryable != nullptr)
-        return self->spSunGlare->queryable->value;
+float Sun::GetIntensity() {
+    if (spSunGlare->queryable != nullptr &&
+        spSunGlare->queryable->getType() == &BSSkyShaderProperty_ms_RTTI &&
+        spSunGlare->queryable != nullptr)
+        return spSunGlare->queryable->value;
     return 0.0f;
 }
 }   // namespace ns_Sun_GetIntensity
@@ -459,6 +461,7 @@ struct Sun {
     BSTriShape* spSunBase;
     uint8_t pad28[0x8];
     BSTriShape* spSunGlare;
+    void RemoveTextures();
 };
 
 static __forceinline bool IsMatchingType(Holder* holder)
@@ -497,10 +500,10 @@ static __forceinline void ProcessHolder(Holder* holder)
     }
 }
 
-void Sun_RemoveTextures(Sun* object)
+void Sun::RemoveTextures()
 {
-    ProcessHolder(object->spSunBase->target);
-    ProcessHolder(object->spSunGlare->target);
+    ProcessHolder(spSunBase->target);
+    ProcessHolder(spSunGlare->target);
 }
 }   // namespace ns_Sun_RemoveTextures
 

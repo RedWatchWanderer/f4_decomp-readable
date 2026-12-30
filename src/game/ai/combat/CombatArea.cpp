@@ -2896,13 +2896,14 @@ struct CombatController {
     BSSpinLock lock;
     uint8_t unk38[8];
     void* pCombatGroup;
+    void NotifyGroupMembers(void* a, void* b);
 };
 
 extern "C" void CombatGroup_NotifyMembers_CombatHoldPositionAreaInvalidatedEvent(void* p, void* a, void* b);
 
-void CombatController_NotifyGroupMembers(CombatController* self, void* a, void* b) {
-    UnlockGuard guard(&self->lock);
-    CombatGroup_NotifyMembers_CombatHoldPositionAreaInvalidatedEvent(self->pCombatGroup, a, b);
+void CombatController::NotifyGroupMembers(void* a, void* b) {
+    UnlockGuard guard(&lock);
+    CombatGroup_NotifyMembers_CombatHoldPositionAreaInvalidatedEvent(pCombatGroup, a, b);
 }
 }   // namespace ns_CombatController_NotifyGroupMembers
 

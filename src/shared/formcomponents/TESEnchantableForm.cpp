@@ -351,10 +351,11 @@ struct TESEnchantableForm {
     uint64_t pFormEnchanting;
     uint16_t eCastingType;
     uint16_t iAmountofEnchantment;
+    unsigned int QBaseCharge();
 };
 
-unsigned int TESEnchantableForm_QBaseCharge(TESEnchantableForm* self) {
-    return self->iAmountofEnchantment;
+unsigned int TESEnchantableForm::QBaseCharge() {
+    return iAmountofEnchantment;
 }
 }   // namespace ns_TESEnchantableForm_QBaseCharge
 
@@ -363,10 +364,11 @@ namespace ns_TESEnchantableForm_QBaseEnchanting {
 struct TESEnchantableForm {
     uint64_t unk00;
     void* pFormEnchanting;
+    void* QBaseEnchanting();
 };
 
-void* TESEnchantableForm_QBaseEnchanting(TESEnchantableForm* self) {
-    return self->pFormEnchanting;
+void* TESEnchantableForm::QBaseEnchanting() {
+    return pFormEnchanting;
 }
 }   // namespace ns_TESEnchantableForm_QBaseEnchanting
 
@@ -377,10 +379,11 @@ struct TESEnchantableForm {
     uint64_t pFormEnchanting;
     uint16_t eCastingType;
     uint16_t iAmountofEnchantment;
+    void SetBaseCharge(uint16_t value);
 };
 
-void TESEnchantableForm_SetBaseCharge(TESEnchantableForm* self, uint16_t value) {
-    self->iAmountofEnchantment = value;
+void TESEnchantableForm::SetBaseCharge(uint16_t value) {
+    iAmountofEnchantment = value;
 }
 }   // namespace ns_TESEnchantableForm_SetBaseCharge
 
@@ -389,10 +392,11 @@ namespace ns_TESEnchantableForm_SetBaseEnchanting {
 struct TESEnchantableForm {
     uint64_t unk00;
     void* pFormEnchanting;
+    void SetBaseEnchanting(void* value);
 };
 
-void TESEnchantableForm_SetBaseEnchanting(TESEnchantableForm* self, void* value) {
-    self->pFormEnchanting = value;
+void TESEnchantableForm::SetBaseEnchanting(void* value) {
+    pFormEnchanting = value;
 }
 }   // namespace ns_TESEnchantableForm_SetBaseEnchanting
 
@@ -402,10 +406,11 @@ struct TESEnchantableForm {
     uint64_t unk00;
     uint64_t pFormEnchanting;
     uint16_t eCastingType;
+    void SetCastingType(uint16_t value);
 };
 
-void TESEnchantableForm_SetCastingType(TESEnchantableForm* self, uint16_t value) {
-    self->eCastingType = value;
+void TESEnchantableForm::SetCastingType(uint16_t value) {
+    eCastingType = value;
 }
 }   // namespace ns_TESEnchantableForm_SetCastingType
 

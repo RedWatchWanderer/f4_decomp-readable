@@ -942,13 +942,14 @@ struct TESRace
 {
     uint8_t pad0[0x380];
     unsigned char m8; // +0x8
+    void GetSoundForTag();
 };
 
 void BGSSoundTagComponent_LookupTag(void*);
 
-void TESRace_GetSoundForTag(TESRace* apArg1)
+void TESRace::GetSoundForTag()
 {
-    BGSSoundTagComponent_LookupTag(&apArg1->m8);
+    BGSSoundTagComponent_LookupTag(&m8);
 }
 }   // namespace ns_TESRace_GetSoundForTag
 
@@ -1509,14 +1510,15 @@ struct TESRace {
     uint64_t unk688;
     uint64_t unk690;
     FaceRelatedData* records[1]; // indexed by slot
+    void SetDefaultHeadPart(int32_t slot, uint32_t index, Unknown_Item* item);
 };
 
 // Stores item at index in the item array of the record for slot, creating the record and the array when missing and
 // growing the array when it is too short.
-void TESRace_SetDefaultHeadPart(TESRace* owner, int32_t slot, uint32_t index, Unknown_Item* item)
+void TESRace::SetDefaultHeadPart(int32_t slot, uint32_t index, Unknown_Item* item)
 {
     if (item) {
-        FaceRelatedData*& entry = owner->records[slot];
+        FaceRelatedData*& entry = records[slot];
         FaceRelatedData* record = entry;
         if (!record) {
             void* block = Unknown_Allocate(0x68);
@@ -1681,6 +1683,7 @@ struct FaceRelatedData {
 struct TESRace {
     char unk000[0x698];        // 000
     FaceRelatedData* holders[1];   // 698
+    void AddAvailableHairColor(int32_t kind, void* item);
 };
 
 FaceRelatedData* TESRace_FaceRelatedData_ctor(void* memory);  // constructs a holder
@@ -1696,12 +1699,12 @@ __forceinline void* L31C0Allocate(size_t size)
 
 // src: reasoned name (adds an item to a kind's list; the real name is not known yet).
 // Makes the kind's holder and its item list on first use, then appends the item.
-void TESRace_AddAvailableHairColor(TESRace* owner, int32_t kind, void* item)
+void TESRace::AddAvailableHairColor(int32_t kind, void* item)
 {
     if (!item) {
         return;
     }
-    FaceRelatedData*& slot = owner->holders[kind];
+    FaceRelatedData*& slot = holders[kind];
     FaceRelatedData* holder = slot;
     if (!holder) {
         void* memory = L31C0Allocate(sizeof(FaceRelatedData));
@@ -1985,6 +1988,7 @@ struct TESRace {
     char unk1DC[0x10C];          // 1DC
     BGSBehaviorGraphModel models[2];        // 2E8
     BSFixedString names[2];          // 348
+    void InitializeRootBehaviorGraphNames();
 };
 
 void FilePathUtilities_SplitPath(const char* path, P3780Path* folder, P3780Path* file);          // splits a path
@@ -2001,17 +2005,17 @@ inline bool P3780Bit(uint32_t flags, int bit)
 // src: reasoned name (rebuilds the model names; the real name is not known yet).
 // For each of the two models (the first for both when flag 9 is set): splits its path and stores the name built
 // from the parts in the object's names at +0x348.
-void TESRace_InitializeRootBehaviorGraphNames(TESRace* object)
+void TESRace::InitializeRootBehaviorGraphNames()
 {
     for (uint32_t i = 0; i < 2; ++i) {
         P3780Path built;
         P3780Path folder;
         P3780Path file;
-        const int32_t index = P3780Bit(object->flags, 9) ? 0 : static_cast<int32_t>(i);
-        FilePathUtilities_SplitPath(object->models[index].GetModelPath(), &folder, &file);
+        const int32_t index = P3780Bit(flags, 9) ? 0 : static_cast<int32_t>(i);
+        FilePathUtilities_SplitPath(models[index].GetModelPath(), &folder, &file);
         if (AnimationSystemUtils_GetRootBehaviorFilenameFromProject(folder.c_str(), file.c_str(), &built)) {
             BSFixedString name;
-            BSFixedString_operator_assign_2(&object->names[i], BSFixedString_ctor_char(&name, built.c_str()));
+            BSFixedString_operator_assign_2(&names[i], BSFixedString_ctor_char(&name, built.c_str()));
             BSFixedString_dtor(&name);
         }
     }
@@ -2816,11 +2820,12 @@ namespace ns_TESRace_QCanUseWeaponType {
 struct TESRace {
     uint8_t unk00[0x5f0];
     int uiValidEquipTypes;
+    bool QCanUseWeaponType(int bit) const;
 };
 
-bool TESRace_QCanUseWeaponType(const TESRace* holder, int bit)
+bool TESRace::QCanUseWeaponType(int bit) const
 {
-    return (holder->uiValidEquipTypes & (1 << bit)) != 0;
+    return (uiValidEquipTypes & (1 << bit)) != 0;
 }
 }   // namespace ns_TESRace_QCanUseWeaponType
 
@@ -2830,12 +2835,13 @@ namespace ns_TESRace_QCanUseWeapons {
 struct TESRace {
     char pad00[0x5f0];
     uint32_t uiValidEquipTypes;     // +0x5f0
+    bool QCanUseWeapons();
 };
 
 // Tells whether any of the low selection bits is set.  src: reasoned name
-bool TESRace_QCanUseWeapons(TESRace* self)
+bool TESRace::QCanUseWeapons()
 {
-    return (self->uiValidEquipTypes & 0x1fe) > 0;
+    return (uiValidEquipTypes & 0x1fe) > 0;
 }
 }   // namespace ns_TESRace_QCanUseWeapons
 
@@ -2885,11 +2891,12 @@ namespace ns_TESRace_QCanUseEquipType {
 struct TESRace {
     uint8_t unk00[0x5f0];
     int uiValidEquipTypes;
+    bool QCanUseEquipType(int bit) const;
 };
 
-bool TESRace_QCanUseEquipType(const TESRace* holder, int bit)
+bool TESRace::QCanUseEquipType(int bit) const
 {
-    return (holder->uiValidEquipTypes & (1 << bit)) != 0;
+    return (uiValidEquipTypes & (1 << bit)) != 0;
 }
 }   // namespace ns_TESRace_QCanUseEquipType
 
@@ -4272,14 +4279,15 @@ namespace ns_TESRace_GetBipedObjectCount {
 struct TESRace {
     unsigned char prefix[0x3d8];
     void* slots[32];
+    uint32_t GetBipedObjectCount();
 };
 
 int BSFixedString_QLength(void** slot);
 
-uint32_t TESRace_GetBipedObjectCount(TESRace* table) {
+uint32_t TESRace::GetBipedObjectCount() {
     uint32_t matches = 0;
     for (uint32_t index = 0; index < 32; ++index) {
-        if (BSFixedString_QLength(&table->slots[index]) != 0) {
+        if (BSFixedString_QLength(&slots[index]) != 0) {
             ++matches;
         }
     }
@@ -4305,6 +4313,7 @@ struct TESRace
 {
     uint8_t pad0[0x698];
     FaceRelatedData* pFaceRelatedData[2];
+    void SetFaceDetailsTextureSet(int aeSex, uint32_t auiIndex, BGSTextureSet* apTextureSet);
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -4325,12 +4334,12 @@ static inline BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>& MakeFunctor(
     return *(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>*)*outPtr;
 }
 
-void TESRace_SetFaceDetailsTextureSet(TESRace* apThis, int aeSex, uint32_t auiIndex, BGSTextureSet* apTextureSet)
+void TESRace::SetFaceDetailsTextureSet(int aeSex, uint32_t auiIndex, BGSTextureSet* apTextureSet)
 {
     if (apTextureSet == 0)
         return;
 
-    FaceRelatedData* faceData = apThis->pFaceRelatedData[aeSex];
+    FaceRelatedData* faceData = pFaceRelatedData[aeSex];
     if (faceData == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4342,7 +4351,7 @@ void TESRace_SetFaceDetailsTextureSet(TESRace* apThis, int aeSex, uint32_t auiIn
         else
             faceData = 0;
 
-        apThis->pFaceRelatedData[aeSex] = faceData;
+        pFaceRelatedData[aeSex] = faceData;
     }
 
     if (faceData->pTextureSets == 0)
@@ -4497,18 +4506,19 @@ struct TESRace
 {
     char pad000[0x80];
     Inner m_inner;   // 0x80
+    bool GetIsVampire();
 };
 
 // Checks whether the sub-object accepts the singleton's value.
 // src: reasoned name
-bool TESRace_GetIsVampire(TESRace* self)
+bool TESRace::GetIsVampire()
 {
     BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     Singleton* p = (Singleton*)BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     if (p->m_p8b0 == NULL)
         goto fail;
 
-    Inner* inner = (Inner*)((char*)self + 0x80);
+    Inner* inner = (Inner*)((char*)this + 0x80);
     if (!inner->m_pVtbl->m_pfn8(inner, p->m_p8b0, 0))
         goto fail;
 
@@ -7836,6 +7846,7 @@ struct TESFile {
     uint16_t count;
     uint8_t unk2B2[0x6];
     uint32_t m_actualChunkSize;
+    bool GetChunkDataStructStream(Output* output);
 };
 
 
@@ -7845,14 +7856,14 @@ bool TESFile_GetChunkData_uint(TESFile* object, void* data, uint32_t size);
 void RACE_DATA_LoadFrom(Output* output, ScrapBuffer* buffer);
 
 // Writes the object into a scratch buffer and, if that worked, hands the buffer to the output.
-bool TESFile_GetChunkDataStructStream_RACE_DATA(TESFile* object, Output* output)
+bool TESFile::GetChunkDataStructStream(Output* output)
 {
     ScrapBuffer buffer;
-    buffer.size = object->m_actualChunkSize;
+    buffer.size = m_actualChunkSize;
     BSStreamer_ScrapAllocator_Allocate(&buffer);
     buffer.cursor = buffer.data;
-    buffer.count = object->count;
-    bool written = TESFile_GetChunkData_uint(object, buffer.data, buffer.size);
+    buffer.count = count;
+    bool written = TESFile_GetChunkData_uint(this, buffer.data, buffer.size);
     if (written)
         RACE_DATA_LoadFrom(output, &buffer);
     BSStreamer_ScrapAllocator_Free(&buffer);
@@ -13284,10 +13295,11 @@ namespace ns_AnimationClipDataSingleton_AnimationClipData_QAnimData {
 struct AnimationClipData {
     uint64_t pClipData;
     void* pAnimData;
+    void* QAnimData();
 };
 
-void* AnimationClipDataSingleton_AnimationClipData_QAnimData(AnimationClipData* self) {
-    return self->pAnimData;
+void* AnimationClipData::QAnimData() {
+    return pAnimData;
 }
 }   // namespace ns_AnimationClipDataSingleton_AnimationClipData_QAnimData
 
@@ -13302,11 +13314,12 @@ struct BGSAttackData
     uint64_t Event;    // 10
     uint32_t Data_fDamageMult;    // 18
     float Data_fAttackChance;       // 1C
+    float QAttackChance();
 };
 
-float BGSAttackData_QAttackChance(BGSAttackData* self)
+float BGSAttackData::QAttackChance()
 {
-    return self->Data_fAttackChance;
+    return Data_fAttackChance;
 }
 }   // namespace ns_BGSAttackData_QAttackChance
 
@@ -13326,9 +13339,10 @@ namespace ns_BGSBodyPart_QBloodImpactMaterial {
 struct BGSBodyPart {
     char m_pad_0x0[0x130];
     void* pBloodImpactMaterial;
+    void* QBloodImpactMaterial();
 };
 
-void* BGSBodyPart_QBloodImpactMaterial(BGSBodyPart* self) { return self->pBloodImpactMaterial; }
+void* BGSBodyPart::QBloodImpactMaterial() { return pBloodImpactMaterial; }
 }   // namespace ns_BGSBodyPart_QBloodImpactMaterial
 
 // @f4 0x14060fc40
@@ -13343,10 +13357,11 @@ struct FacialBoneRegion {
     uint64_t cAssociatedMorphGroupName;
     uint64_t unk38;
     uint8_t unk40;
+    void* QBoneMinMaxMap();
 };
 
-void* BGSCharacterMorph_FacialBoneRegion_QBoneMinMaxMap(FacialBoneRegion* self) {
-    return &self->unk40;
+void* FacialBoneRegion::QBoneMinMaxMap() {
+    return &unk40;
 }
 }   // namespace ns_BGSCharacterMorph_FacialBoneRegion_QBoneMinMaxMap
 
@@ -13359,10 +13374,11 @@ struct BGSMovementType {
     uint64_t unk18;
     uint64_t MovementTypeData_TypeName;
     uint8_t unk28;
+    void* QDefaultMaxSpeeds();
 };
 
-void* BGSMovementType_QDefaultMaxSpeeds(BGSMovementType* self) {
-    return &self->unk28;
+void* BGSMovementType::QDefaultMaxSpeeds() {
+    return &unk28;
 }
 }   // namespace ns_BGSMovementType_QDefaultMaxSpeeds
 
@@ -13371,9 +13387,10 @@ namespace ns_BGSBodyPart_QDismemberBloodArt {
 struct BGSBodyPart {
     char m_pad_0x0[0x128];
     void* pDismemberBlood;
+    void* QDismemberBloodArt();
 };
 
-void* BGSBodyPart_QDismemberBloodArt(BGSBodyPart* self) { return self->pDismemberBlood; }
+void* BGSBodyPart::QDismemberBloodArt() { return pDismemberBlood; }
 }   // namespace ns_BGSBodyPart_QDismemberBloodArt
 
 // @f4 0x14060fc70
@@ -13389,11 +13406,12 @@ struct BoundAnimationData
     uint64_t unk20;    // 20
     uint64_t AnimationFilepath;    // 28
     float Duration;       // 30
+    float QDuration();
 };
 
-float BoundAnimationData_QDuration(BoundAnimationData* self)
+float BoundAnimationData::QDuration()
 {
-    return self->Duration;
+    return Duration;
 }
 }   // namespace ns_BoundAnimationData_QDuration
 
@@ -13412,10 +13430,11 @@ struct BGSAttackData
     unsigned int unk20;
     unsigned int unk24;
     unsigned int Data_uiFlags;
+    bool QFlag(unsigned int mask) const;
 };
-bool BGSAttackData_QFlag(const BGSAttackData* record, unsigned int mask)
+bool BGSAttackData::QFlag(unsigned int mask) const
 {
-    return (record->Data_uiFlags & mask) != 0;
+    return (Data_uiFlags & mask) != 0;
 }
 }   // namespace ns_BGSAttackData_QFlag
 
@@ -13443,10 +13462,11 @@ namespace ns_BGSCharacterMorph_Slider_QID {
 struct Slider {
     uint8_t unknown0[16];
     int uiUniqueID;
+    int QID();
 };
 
 // Reads the value through argument 1.
-int BGSCharacterMorph_Slider_QID(Slider* p) { return p->uiUniqueID; }
+int Slider::QID() { return uiUniqueID; }
 }   // namespace ns_BGSCharacterMorph_Slider_QID
 
 // @f4 0x14060fcc0
@@ -14896,16 +14916,18 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* MemoryManager_Instance_cbuffer;
 
 struct FaceData { uint8_t pad[0x50]; float a, b, c; };
-struct TESRace { uint8_t pad[0x698]; FaceData* slots[2]; };
+    struct TESRace { uint8_t pad[0x698]; FaceData* slots[2];
+    void SetNeckFatAdjustmentScales(int32_t sex, const NiPoint3& scales);
+};
 
-void TESRace_SetNeckFatAdjustmentScales(TESRace* self, int32_t sex, const NiPoint3& scales)
+void TESRace::SetNeckFatAdjustmentScales(int32_t sex, const NiPoint3& scales)
 {
-    FaceData* d = self->slots[sex];
+    FaceData* d = slots[sex];
     if (!d) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x68, 0, false);
         d = mem ? (FaceData*)TESRace_FaceRelatedData_ctor(mem) : nullptr;
-        { FaceData** slot = &self->slots[sex]; *slot = d; }
+        { FaceData** slot = &slots[sex]; *slot = d; }
     }
     d->a = scales.x;
     d->b = scales.y;

@@ -12787,15 +12787,16 @@ struct XMLList {
     char pad1[0x28];
     void **children;
     unsigned long long count;
+    void AS3addNamespace(void *first, void *second);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3addNamespace_SPtr(XMLList *self, void *first, void *second)
+void XMLList::AS3addNamespace(void *first, void *second)
 {
-    if (self->count != 1) {
-        VM *vm = self->holder->vm;
+    if (count != 1) {
+        VM *vm = holder->vm;
         vm->ThrowUninitializedError(VM::Error(VM::eUninitializedError, *vm));
     } else {
-        Scaleform_GFx_AS3_Instances_fl_XML_AS3addNamespace(*self->children, first, second);
+        Scaleform_GFx_AS3_Instances_fl_XML_AS3addNamespace(*children, first, second);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_AS3addNamespace_SPtr
@@ -13235,17 +13236,18 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3childIndex {
 struct XML
 {
     void** m_pVtable;
+    void AS3childIndex(int* result);
 };
 
 // addr: 0x142172460
 // src: reasoned name
-void Scaleform_GFx_AS3_Instances_fl_XML_AS3childIndex(XML* self, int* result)
+void XML::AS3childIndex(int* result)
 {
     *result = -1;
     char found;
     int value;
     typedef char* (__fastcall* QueryFunc)(XML*, char*, int*);
-    char* status = ((QueryFunc)(self->m_pVtable[38]))(self, &found, &value);
+    char* status = ((QueryFunc)(m_pVtable[38]))(this, &found, &value);
     if (*status != 0)
     {
         *result = value;
@@ -13984,11 +13986,12 @@ struct XML
     virtual void unkc8() = 0;
     virtual void unkd0() = 0;
     virtual int unkd8(void* arg) = 0;
+    void AS3contains(bool* out, Value* data);
 };
 
 bool Scaleform_GFx_AS3_IsXMLObject_Object(void* arg);
 
-void Scaleform_GFx_AS3_Instances_fl_XML_AS3contains(XML* obj, bool* out, Value* data)
+void XML::AS3contains(bool* out, Value* data)
 {
     *out = false;
     switch (data->kind & 0x1f)
@@ -13998,7 +14001,7 @@ void Scaleform_GFx_AS3_Instances_fl_XML_AS3contains(XML* obj, bool* out, Value* 
     case 14:
     case 15:
         if (Scaleform_GFx_AS3_IsXMLObject_Object(data->target))
-            *out = obj->unkd8(data->target) == 1;
+            *out = unkd8(data->target) == 1;
         break;
     }
 }
@@ -15432,6 +15435,7 @@ struct XML
     virtual void vf27();
     virtual void vf28();
     virtual unsigned char vf29(void*, void*);
+    void AS3hasOwnProperty(Object2* apArg2, void* apArg3);
 };
 
 struct Object2
@@ -15440,9 +15444,9 @@ struct Object2
 };
 
 
-void Scaleform_GFx_AS3_Instances_fl_XML_AS3hasOwnProperty(XML* apArg1, Object2* apArg2, void* apArg3)
+void XML::AS3hasOwnProperty(Object2* apArg2, void* apArg3)
 {
-    apArg2->m0 = apArg1->vf29(apArg3, apArg3);
+    apArg2->m0 = vf29(apArg3, apArg3);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3hasOwnProperty
 
@@ -15482,6 +15486,7 @@ struct XML
     virtual void vf26();
     virtual void vf27();
     virtual unsigned char vf28(void*);
+    void AS3hasSimpleContent(Object2* apArg2);
 };
 
 struct Object2
@@ -15490,9 +15495,9 @@ struct Object2
 };
 
 
-void Scaleform_GFx_AS3_Instances_fl_XML_AS3hasSimpleContent(XML* apArg1, Object2* apArg2)
+void XML::AS3hasSimpleContent(Object2* apArg2)
 {
-    apArg2->m0 = apArg1->vf28(apArg2);
+    apArg2->m0 = vf28(apArg2);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3hasSimpleContent
 
@@ -15691,15 +15696,16 @@ struct XMLList {
     char pad1[0x28];
     void **children;
     unsigned long long count;
+    void AS3inScopeNamespaces(void *first, void *second);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3inScopeNamespaces_SPtr(XMLList *self, void *first, void *second)
+void XMLList::AS3inScopeNamespaces(void *first, void *second)
 {
-    if (self->count != 1) {
-        VM *vm = self->holder->vm;
+    if (count != 1) {
+        VM *vm = holder->vm;
         vm->ThrowUninitializedError(VM::Error(VM::eUninitializedError, *vm));
     } else {
-        Scaleform_GFx_AS3_Instances_fl_XML_AS3inScopeNamespaces_SPtr(*self->children, first, second);
+        Scaleform_GFx_AS3_Instances_fl_XML_AS3inScopeNamespaces_SPtr(*children, first, second);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_AS3inScopeNamespaces_SPtr
@@ -15991,15 +15997,16 @@ struct XMLList {
     char pad1[0x28];
     void **children;
     unsigned long long count;
+    void AS3insertChildBefore(void *first, void *second);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3insertChildBefore(XMLList *self, void *first, void *second)
+void XMLList::AS3insertChildBefore(void *first, void *second)
 {
-    if (self->count != 1) {
-        VM *vm = self->holder->vm;
+    if (count != 1) {
+        VM *vm = holder->vm;
         vm->ThrowUninitializedError(VM::Error(VM::eUninitializedError, *vm));
     } else {
-        Scaleform_GFx_AS3_Instances_fl_XML_AS3insertChildBefore(*self->children, first, second);
+        Scaleform_GFx_AS3_Instances_fl_XML_AS3insertChildBefore(*children, first, second);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_AS3insertChildBefore
@@ -16087,13 +16094,14 @@ struct XML
     uint64_t unk30;
     uint64_t unk38;
     ASStringNode* target;
+    void AS3localName(ASStringNode** slot);
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
 
-void Scaleform_GFx_AS3_Instances_fl_XML_AS3localName(XML* owner, ASStringNode** slot)
+void XML::AS3localName(ASStringNode** slot)
 {
-    ASStringNode* incoming = owner->target;
+    ASStringNode* incoming = target;
     ++incoming->refCount;
 
     ASStringNode* previous = *slot;
@@ -16327,15 +16335,16 @@ struct XMLList {
     char pad1[0x28];
     void **children;
     unsigned long long count;
+    void AS3name(void *first, void *second);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3name_SPtr(XMLList *self, void *first, void *second)
+void XMLList::AS3name(void *first, void *second)
 {
-    if (self->count != 1) {
-        VM *vm = self->holder->vm;
+    if (count != 1) {
+        VM *vm = holder->vm;
         vm->ThrowUninitializedError(VM::Error(VM::eUninitializedError, *vm));
     } else {
-        Scaleform_GFx_AS3_Instances_fl_XML_AS3name_SPtr(*self->children, first, second);
+        Scaleform_GFx_AS3_Instances_fl_XML_AS3name_SPtr(*children, first, second);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_AS3name_SPtr
@@ -16458,15 +16467,16 @@ struct XMLList {
     char pad1[0x28];
     void **children;
     unsigned long long count;
+    void AS3namespaceDeclarations(void *first, void *second);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3namespaceDeclarations_SPtr(XMLList *self, void *first, void *second)
+void XMLList::AS3namespaceDeclarations(void *first, void *second)
 {
-    if (self->count != 1) {
-        VM *vm = self->holder->vm;
+    if (count != 1) {
+        VM *vm = holder->vm;
         vm->ThrowUninitializedError(VM::Error(VM::eUninitializedError, *vm));
     } else {
-        Scaleform_GFx_AS3_Instances_fl_XML_AS3namespaceDeclarations_SPtr(*self->children, first, second);
+        Scaleform_GFx_AS3_Instances_fl_XML_AS3namespaceDeclarations_SPtr(*children, first, second);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_AS3namespaceDeclarations_SPtr
@@ -16617,15 +16627,16 @@ struct XMLList {
     char pad1[0x28];
     void **children;
     unsigned long long count;
+    void AS3nodeKind(void *first, void *second);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3nodeKind(XMLList *self, void *first, void *second)
+void XMLList::AS3nodeKind(void *first, void *second)
 {
-    if (self->count != 1) {
-        VM *vm = self->holder->vm;
+    if (count != 1) {
+        VM *vm = holder->vm;
         vm->ThrowUninitializedError(VM::Error(VM::eUninitializedError, *vm));
     } else {
-        Scaleform_GFx_AS3_Instances_fl_XML_AS3nodeKind(*self->children, first, second);
+        Scaleform_GFx_AS3_Instances_fl_XML_AS3nodeKind(*children, first, second);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_AS3nodeKind
@@ -16715,15 +16726,16 @@ struct XML
 {
     uint8_t unk00[0x48];
     void* unk48;
+    void AS3parent(uint32_t* value);
 };
 
 void Scaleform_GFx_AS3_Value_Assign_Object(uint32_t* value, void* delegate);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(uint32_t* value);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(uint32_t* value);
 
-void Scaleform_GFx_AS3_Instances_fl_XML_AS3parent(XML* state, uint32_t* value)
+void XML::AS3parent(uint32_t* value)
 {
-    void* delegate = state->unk48;
+    void* delegate = unk48;
     if (delegate == 0)
     {
         uint32_t flags = *value;
@@ -17445,15 +17457,16 @@ struct Array
     uint64_t unk30;
     uint64_t unk38;
     SparseArray list;
+    void AS3pop(void* arg);
 };
 
 void* Scaleform_GFx_AS3_Impl_SparseArray_At(SparseArray* list, uint64_t index);
 void Scaleform_GFx_AS3_Value_Assign_AS3_All(void* arg, void* element);
 void Scaleform_GFx_AS3_Impl_SparseArray_RemoveMultipleAt(SparseArray* list, uint64_t index, uint32_t arg3, uint32_t arg4);
 
-void Scaleform_GFx_AS3_Instances_fl_Array_AS3pop(Array* self, void* arg)
+void Array::AS3pop(void* arg)
 {
-    SparseArray* list = &self->list;
+    SparseArray* list = &this->list;
 
     uint64_t count = list->count;
     if (count != 0)
@@ -18848,15 +18861,16 @@ struct XMLList {
     char pad1[0x28];
     void **children;
     unsigned long long count;
+    void AS3replace(void *first, void *second);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3replace_SPtr(XMLList *self, void *first, void *second)
+void XMLList::AS3replace(void *first, void *second)
 {
-    if (self->count != 1) {
-        VM *vm = self->holder->vm;
+    if (count != 1) {
+        VM *vm = holder->vm;
         vm->ThrowUninitializedError(VM::Error(VM::eUninitializedError, *vm));
     } else {
-        Scaleform_GFx_AS3_Instances_fl_XML_AS3replace(*self->children, first, second);
+        Scaleform_GFx_AS3_Instances_fl_XML_AS3replace(*children, first, second);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_AS3replace_SPtr
@@ -18869,15 +18883,16 @@ struct Array
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
+    void AS3reverse(void* apArg2);
 };
 
 void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array_SetPtr(void*, void*);
 void Scaleform_GFx_AS3_Impl_SparseArray_Reverse(void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_Array_AS3reverse(Array* apArg1, void* apArg2)
+void Array::AS3reverse(void* apArg2)
 {
-    Scaleform_GFx_AS3_Impl_SparseArray_Reverse(&apArg1->m40, apArg2);
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array_SetPtr(apArg2, apArg1);
+    Scaleform_GFx_AS3_Impl_SparseArray_Reverse(&m40, apArg2);
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array_SetPtr(apArg2, this);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Array_AS3reverse
 
@@ -19284,6 +19299,8 @@ public:
     uint64_t unk30;
     uint64_t unk38;
     ASStringNode* counted;
+public:
+    void AS3setLocalName(void* unused, Value* source);
 };
 
 bool Scaleform_GFx_AS3_IsQNameObject(Value* source);
@@ -19293,29 +19310,29 @@ void* Scaleform_GFx_AS3_VM_Error_ctor(void*, uint32_t, void*);
 void Scaleform_GFx_AS3_VM_ThrowTypeError(void* inner, void* value);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 
-void Scaleform_GFx_AS3_Instances_fl_XML_AS3setLocalName(XML* context, void* unused, Value* source)
+void XML::AS3setLocalName(void* unused, Value* source)
 {
     Local local;
 
-    uint32_t kind = context->getType();
+    uint32_t kind = getType();
     if (kind == 2 || kind == 3)
         return;
 
-    void* inner = context->outer->inner;
+    void* inner = outer->inner;
 
     if (Scaleform_GFx_AS3_IsQNameObject(source)) {
         ASStringNode* newCounted = source->holder->counted;
         ++newCounted->refCount;
-        ASStringNode* oldCounted = context->counted;
+        ASStringNode* oldCounted = this->counted;
         if (--oldCounted->refCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(reinterpret_cast<RefCounted*>(oldCounted));
-        context->counted = newCounted;
+        this->counted = newCounted;
     } else {
         if (source->flags & 0x1f)
-            Scaleform_GFx_AS3_Value_Convert2String_ASString(source, &local, &context->counted);
+            Scaleform_GFx_AS3_Value_Convert2String_ASString(source, &local, &this->counted);
     }
 
-    if (Scaleform_GFx_AS3_IsValidName(&local, &context->counted)->flag == 0) {
+    if (Scaleform_GFx_AS3_IsValidName(&local, &this->counted)->flag == 0) {
         TempResult temp;
         void* value = Scaleform_GFx_AS3_VM_Error_ctor(&temp, 0x45d, inner);
         Scaleform_GFx_AS3_VM_ThrowTypeError(inner, value);
@@ -19556,15 +19573,16 @@ struct XMLList {
     char pad1[0x28];
     void **children;
     unsigned long long count;
+    void AS3setName(void *first, void *second);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setName(XMLList *self, void *first, void *second)
+void XMLList::AS3setName(void *first, void *second)
 {
-    if (self->count != 1) {
-        VM *vm = self->holder->vm;
+    if (count != 1) {
+        VM *vm = holder->vm;
         vm->ThrowUninitializedError(VM::Error(VM::eUninitializedError, *vm));
     } else {
-        Scaleform_GFx_AS3_Instances_fl_XML_AS3setName_AS3_Obj_All(*self->children, first, second);
+        Scaleform_GFx_AS3_Instances_fl_XML_AS3setName_AS3_Obj_All(*children, first, second);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setName
@@ -19611,15 +19629,16 @@ struct XMLList {
     char pad1[0x28];
     void **children;
     unsigned long long count;
+    void AS3setNamespace(void *first, void *second);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setNamespace(XMLList *self, void *first, void *second)
+void XMLList::AS3setNamespace(void *first, void *second)
 {
-    if (self->count != 1) {
-        VM *vm = self->holder->vm;
+    if (count != 1) {
+        VM *vm = holder->vm;
         vm->ThrowUninitializedError(VM::Error(VM::eUninitializedError, *vm));
     } else {
-        Scaleform_GFx_AS3_Instances_fl_XML_AS3setNamespace(*self->children, first, second);
+        Scaleform_GFx_AS3_Instances_fl_XML_AS3setNamespace(*children, first, second);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setNamespace
@@ -20721,14 +20740,15 @@ struct QName {
     uint8_t unk00[0x40];
     ASStringNode* base;
     Namespace* choice;
+    void AS3toString(ASStringNode** out);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_QName_AS3toString(QName* source, ASStringNode** out)
+void QName::AS3toString(ASStringNode** out)
 {
-    Namespace* choice = source->choice;
+    Namespace* choice = this->choice;
     if (choice == 0)
     {
-        ASStringNode* base = source->base;
+        ASStringNode* base = this->base;
         void* baseData = base->data;
         uint32_t baseFlag = base->flag;
         String holder58;
@@ -20756,7 +20776,7 @@ void Scaleform_GFx_AS3_Instances_fl_QName_AS3toString(QName* source, ASStringNod
     ASStringNode* selected = choice->value;
     if (selected->flag == 0)
     {
-        ASStringNode* base = source->base;
+        ASStringNode* base = this->base;
         ++base->refCount;
         ReleaseValue(*out);
         *out = base;
@@ -20767,7 +20787,7 @@ void Scaleform_GFx_AS3_Instances_fl_QName_AS3toString(QName* source, ASStringNod
     ReleaseValue(*out);
     *out = selected;
     Scaleform_GFx_ASString_Append_char(out, &str_empty_61, 2);
-    Scaleform_GFx_ASString_Append(out, (const ASStringNode *)(&source->base));
+    Scaleform_GFx_ASString_Append(out, (const ASStringNode *)(&this->base));
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_QName_AS3toString
 
@@ -20858,6 +20878,8 @@ public:
     uint64_t field18;
     uint64_t field20;
     Traits* field28;
+public:
+    void AS3toString(RefObject** outSlot);
 };
 
 extern char str_empty[];
@@ -20873,14 +20895,14 @@ static inline void ReleaseRef(RefObject* object)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefCounted*)object);
 }
 
-void Scaleform_GFx_AS3_Instances_fl_XML_AS3toString(XML* context, RefObject** outSlot)
+void XML::AS3toString(RefObject** outSlot)
 {
-    Traits* intermediate = context->field28;
+    Traits* intermediate = field28;
     VM* sub = intermediate->unk80;
 
     StringBuffer local;
     Scaleform_StringBuffer_ctor_SF_String_2(&local, sub->unk30);
-    context->unkc0(&local, 0);
+    unkc0(&local, 0);
 
     char* name = local.first ? local.first : str_empty;
     void* tag = local.second;
@@ -22232,33 +22254,34 @@ struct SparseArray {
     uint64_t unk48;
     uint64_t unk50;
     Object* collection;
+    void AdjustValueHLowInd();
 };
 
 int64_t Scaleform_HashSetBase_findIndexAlt_uint64(Object** collection, uint64_t* index);
 void Scaleform_HashSetBase_RemoveAlt_uint64(Object** collection, uint64_t* index);
 void Scaleform_GFx_AS3_Value_Assign_AS3_All(Variant* out, Variant* in);
 
-void Scaleform_GFx_AS3_Impl_SparseArray_AdjustValueHLowInd(SparseArray* owner)
+void SparseArray::AdjustValueHLowInd()
 {
     int bits = 0;
     Variant variant;
     variant.bits = bits;
     variant.value = 0;
 
-    while (owner->index <= owner->limit) {
-        int64_t pos = Scaleform_HashSetBase_findIndexAlt_uint64(&owner->collection, &owner->index);
+    while (index <= limit) {
+        int64_t pos = Scaleform_HashSetBase_findIndexAlt_uint64(&collection, &index);
         if (pos >= 0) {
-            Element* element = &owner->collection->elements[pos];
+            Element* element = &collection->elements[pos];
             if (element) {
                 Scaleform_GFx_AS3_Value_Assign_AS3_All(&variant, &element->variant);
                 bits = variant.bits;
                 if (((uint8_t)bits & 0x1f) != 0)
                     break;
-                Scaleform_HashSetBase_RemoveAlt_uint64(&owner->collection, &owner->index);
+                Scaleform_HashSetBase_RemoveAlt_uint64(&collection, &index);
                 bits = variant.bits;
             }
         }
-        ++owner->index;
+        ++index;
     }
 
     if ((bits & 0x1f) > 9) {

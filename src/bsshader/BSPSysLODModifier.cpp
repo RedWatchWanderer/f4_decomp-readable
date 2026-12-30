@@ -18,6 +18,7 @@ struct BSPSysLODModifier
 	unsigned int u34;
 	unsigned int u38;
 	unsigned int fEndSizeScale;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -31,13 +32,13 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void BSPSysLODModifier_CopyMembers(BSPSysLODModifier* apThis, Arg1* apArg1)
+void BSPSysLODModifier::CopyMembers(Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
-	apArg1->u30 = apThis->u30;
-	apArg1->u34 = apThis->u34;
-	apArg1->u38 = apThis->u38;
-	unsigned int u3c2 = apThis->fEndSizeScale;
+	apArg1->u30 = u30;
+	apArg1->u34 = u34;
+	apArg1->u38 = u38;
+	unsigned int u3c2 = fEndSizeScale;
 	apArg1->u3c = u3c2;
 }
 }   // namespace ns_BSPSysLODModifier_CopyMembers

@@ -6181,13 +6181,14 @@ struct Mod
 {
     uint8_t pad0[0xb0];
     unsigned char mb0; // +0xb0
+    void HasFilterKeyword();
 };
 
 void BGSTypedKeywordValueArray_4_HasKeyword(void*);
 
-void BGSMod_Attachment_Mod_HasFilterKeyword(Mod* apArg1)
+void Mod::HasFilterKeyword()
 {
-    BGSTypedKeywordValueArray_4_HasKeyword(&apArg1->mb0);
+    BGSTypedKeywordValueArray_4_HasKeyword(&mb0);
 }
 }   // namespace ns_BGSMod_Attachment_Mod_HasFilterKeyword
 
@@ -6495,11 +6496,12 @@ struct Mod
     unsigned __int64 unkb8;
     unsigned int unkc0;
     unsigned char cLvlsPerTierScaledOffset;
+    unsigned char QLvlsPerTierScaledOffset() const;
 };
 
-unsigned char BGSMod_Attachment_Mod_QLvlsPerTierScaledOffset(const Mod* record)
+unsigned char Mod::QLvlsPerTierScaledOffset() const
 {
-    return record->cLvlsPerTierScaledOffset;
+    return cLvlsPerTierScaledOffset;
 }
 }   // namespace ns_BGSMod_Attachment_Mod_QLvlsPerTierScaledOffset
 
@@ -6549,10 +6551,11 @@ struct BSQueuedResourceCollectionBase {
     uint64_t unk38;
     uint64_t unk40;
     void* spParent;
+    void* QParent();
 };
 
-void* BSQueuedResourceCollectionBase_QParent(BSQueuedResourceCollectionBase* self) {
-    return self->spParent;
+void* BSQueuedResourceCollectionBase::QParent() {
+    return spParent;
 }
 }   // namespace ns_BSQueuedResourceCollectionBase_QParent
 

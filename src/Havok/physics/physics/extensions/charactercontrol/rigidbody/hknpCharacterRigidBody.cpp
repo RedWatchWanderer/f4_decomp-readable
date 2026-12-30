@@ -1801,6 +1801,7 @@ struct hknpCharacterRigidBody
 {
     uint8_t pad0[0x28];
     hknpCharacterRigidBodyListener* m_listener; // +0x28
+    void onPostSolveSignal();
 };
 
 struct hknpCharacterRigidBodyListener
@@ -1815,11 +1816,11 @@ struct hknpCharacterRigidBodyListener
 };
 
 
-void hknpCharacterRigidBody_onPostSolveSignal(hknpCharacterRigidBody* apArg1)
+void hknpCharacterRigidBody::onPostSolveSignal()
 {
-    if (apArg1->m_listener != 0)
+    if (m_listener != 0)
     {
-        apArg1->m_listener->vf6(apArg1);
+        m_listener->vf6(this);
         return;
     }
 }

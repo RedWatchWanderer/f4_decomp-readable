@@ -663,6 +663,7 @@ struct CodeTasklet
     uint64_t unk08;
     void* data;
     void* object;
+    bool ReturnFromFunction(void* unused, void* arg);
 };
 
 struct Data
@@ -677,11 +678,11 @@ bool BSScript_Internal_VirtualMachine_AttemptFunctionReturn(void* object, void* 
 void BSScript_Internal_CodeTasklet_SetupFromStack(void* context, void* arg);
 void BSScript_Internal_CodeTasklet_CompleteFunctionCall(void* context, void* arg);
 
-bool BSScript_Internal_CodeTasklet_ReturnFromFunction(CodeTasklet* context, void* unused, void* arg)
+bool CodeTasklet::ReturnFromFunction(void* unused, void* arg)
 {
-    BSScript_Variable_Assign((uint8_t*)context->data + 0x70);
-    Data* data = (Data*)context->data;
-    void* object = context->object;
+    BSScript_Variable_Assign((uint8_t*)this->data + 0x70);
+    Data* data = (Data*)this->data;
+    void* object = this->object;
     if (data->state <= 1)
     {
         BSScript_Internal_VirtualMachine_QueueReturn(object, data);
@@ -689,8 +690,8 @@ bool BSScript_Internal_CodeTasklet_ReturnFromFunction(CodeTasklet* context, void
     }
     if (BSScript_Internal_VirtualMachine_AttemptFunctionReturn(object, data, 1, 1))
     {
-        BSScript_Internal_CodeTasklet_SetupFromStack(context, arg);
-        BSScript_Internal_CodeTasklet_CompleteFunctionCall(context, arg);
+        BSScript_Internal_CodeTasklet_SetupFromStack(this, arg);
+        BSScript_Internal_CodeTasklet_CompleteFunctionCall(this, arg);
         return true;
     }
     return false;

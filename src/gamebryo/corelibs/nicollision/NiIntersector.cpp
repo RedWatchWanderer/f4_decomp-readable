@@ -78,12 +78,13 @@ struct NiIntersector
 {
     uint8_t unk00[0x1C];
     uint32_t m_eIntersectionType; // 0x1C
+    uint32_t GetIntersectionType() const;
 };
 
 // Returns the 32-bit field at offset 0x1C.
-uint32_t NiIntersector_GetIntersectionType(const NiIntersector* object)
+uint32_t NiIntersector::GetIntersectionType() const
 {
-    return object->m_eIntersectionType;
+    return m_eIntersectionType;
 }
 }   // namespace ns_NiIntersector_GetIntersectionType
 
@@ -108,10 +109,11 @@ struct NiIntersector {
     uint64_t unk18;
     uint32_t m_fContactTime;
     uint8_t unk24;
+    void* GetContactPoint();
 };
 
-void* NiIntersector_GetContactPoint(NiIntersector* self) {
-    return &self->unk24;
+void* NiIntersector::GetContactPoint() {
+    return &unk24;
 }
 }   // namespace ns_NiIntersector_GetContactPoint
 
@@ -125,10 +127,11 @@ struct NiIntersector {
     uint64_t unk20;
     uint64_t unk28;
     uint8_t unk30;
+    void* GetContactNormal();
 };
 
-void* NiIntersector_GetContactNormal(NiIntersector* self) {
-    return &self->unk30;
+void* NiIntersector::GetContactNormal() {
+    return &unk30;
 }
 }   // namespace ns_NiIntersector_GetContactNormal
 

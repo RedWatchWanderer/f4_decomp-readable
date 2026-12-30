@@ -17,12 +17,13 @@ struct Mod
     uint32_t pad04;
     uint32_t flags;
     int16_t step;
+    float StepValue(float a, float b, uint8_t index) const;
 };
 
-float BGSMod_Property_Mod_StepValue_float(const Mod* mod, float a, float b, uint8_t index)
+float Mod::StepValue(float a, float b, uint8_t index) const
 {
-    float value = (float)mod->step * 0.01f * (float)(index ? index - 1 : 0) + mod->base;
-    switch ((uint8_t)(mod->flags >> 11) & 3)
+    float value = (float)step * 0.01f * (float)(index ? index - 1 : 0) + base;
+    switch ((uint8_t)(flags >> 11) & 3)
     {
     case 0:
         a = value;

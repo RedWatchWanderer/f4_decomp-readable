@@ -313,17 +313,18 @@ struct CombatBehaviorFleeToCover
 	unsigned __int64 spCoverLocation;
 	unsigned __int64 spCoverSearch;
 	unsigned __int64 spCoverSearchResult;
+    void SaveGame(unsigned __int64 auiArg1);
 };
 
 void CombatObjectT_Save_CombatObject(unsigned __int64, unsigned __int64);
 
-void CombatBehaviorFleeToCover_SaveGame(CombatBehaviorFleeToCover* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorFleeToCover::SaveGame(unsigned __int64 auiArg1)
 {
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spPath);
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spAimController);
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spCoverLocation);
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spCoverSearch);
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spCoverSearchResult);
+	CombatObjectT_Save_CombatObject(auiArg1, spPath);
+	CombatObjectT_Save_CombatObject(auiArg1, spAimController);
+	CombatObjectT_Save_CombatObject(auiArg1, spCoverLocation);
+	CombatObjectT_Save_CombatObject(auiArg1, spCoverSearch);
+	CombatObjectT_Save_CombatObject(auiArg1, spCoverSearchResult);
 }
 }   // namespace ns_CombatBehaviorFleeToCover_SaveGame
 
@@ -3850,18 +3851,19 @@ struct CombatBehaviorStack {
     void* pBuffer;
     uint32_t uiBufferSize;
     uint32_t uiSize;
+    void Deallocate();
 };
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorFaceAngle(CombatBehaviorStack* self) {
-    uint32_t val = self->uiSize;
+void CombatBehaviorStack::Deallocate() {
+    uint32_t val = uiSize;
     val -= 0x10;
 
-    void* base = self->pBuffer;
+    void* base = pBuffer;
     void* param = (uint8_t*)base + val;
 
     CombatBehaviorFaceAngle_dtor(param);
 
-    self->uiSize -= 0x10;
+    uiSize -= 0x10;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFaceAngle
 
@@ -3877,6 +3879,7 @@ struct CombatBehaviorStack
     void* pBuffer; // +0x0
     uint8_t pad8[0x4];
     int uiSize; // +0xc
+    void Deallocate();
 };
 
 struct Object2
@@ -3899,9 +3902,9 @@ struct Object4
     int m8; // +0x8
 };
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorFlee(CombatBehaviorStack* apArg1)
+void CombatBehaviorStack::Deallocate()
 {
-    Object2* sub = (Object2*)((uint8_t*)apArg1->pBuffer + ((unsigned __int64)(unsigned int)(apArg1->uiSize - 0x18)));
+    Object2* sub = (Object2*)((uint8_t*)pBuffer + ((unsigned __int64)(unsigned int)(uiSize - 0x18)));
     if (sub->m8 != 0)
     {
         Object3* value2 = sub->m8;
@@ -3919,7 +3922,7 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorFlee(CombatBehaviorStack* apAr
             value3->vf1();
         }
     }
-    apArg1->uiSize += -0x18;
+    uiSize += -0x18;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFlee
 
@@ -3957,15 +3960,16 @@ struct CombatBehaviorStack {
     char* pBuffer;
     uint32_t uiBufferSize;
     uint32_t uiSize;
+    void Deallocate();
 };
 
 // Pops the last record from a byte-counted stack, releasing the two objects it
 // holds, then drops the stack's used byte count.
-void CombatBehaviorStack_Deallocate_CombatBehaviorFleeThroughDoor(CombatBehaviorStack* self) {
-    StackRecord* record = (StackRecord*)(self->pBuffer + (self->uiSize - 16));
+void CombatBehaviorStack::Deallocate() {
+    StackRecord* record = (StackRecord*)(pBuffer + (uiSize - 16));
     ReleaseObject(record->second);
     ReleaseObject(record->first);
-    self->uiSize -= 16;
+    uiSize -= 16;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFleeThroughDoor
 
@@ -4003,15 +4007,16 @@ struct CombatBehaviorStack {
     char* pBuffer;
     uint32_t uiBufferSize;
     uint32_t uiSize;
+    void Deallocate();
 };
 
 // Pops the last record from a byte-counted stack, releasing the two objects it
 // holds, then drops the stack's used byte count.
-void CombatBehaviorStack_Deallocate_CombatBehaviorFleeToAlly(CombatBehaviorStack* self) {
-    StackRecord* record = (StackRecord*)(self->pBuffer + (self->uiSize - 16));
+void CombatBehaviorStack::Deallocate() {
+    StackRecord* record = (StackRecord*)(pBuffer + (uiSize - 16));
     ReleaseObject(record->second);
     ReleaseObject(record->first);
-    self->uiSize -= 16;
+    uiSize -= 16;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFleeToAlly
 
@@ -4029,13 +4034,14 @@ struct CombatBehaviorStack {
     char* pBuffer;     // 00
     uint32_t uiBufferSize;  // 08
     uint32_t uiSize;   // 0c
+    void Deallocate();
 };
 
 // src: reasoned name (one instance of a stack pop template). Destroys the top 0x28-byte element and pops it.
-void CombatBehaviorStack_Deallocate_CombatBehaviorFleeToCover(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<StackElement*>(stack->pBuffer + (stack->uiSize - 0x28))->CombatBehaviorFleeToCover_dtor();
-    stack->uiSize -= 0x28;
+    reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x28))->CombatBehaviorFleeToCover_dtor();
+    uiSize -= 0x28;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFleeToCover
 

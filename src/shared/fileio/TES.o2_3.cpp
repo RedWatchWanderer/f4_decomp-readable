@@ -237,22 +237,23 @@ struct TES
 {
     uint8_t unk00[0x60];
     void** pInteriorBuffer;
+    void MoveInteriorCellToBufferPosition(void* value, uint32_t index);
 };
 
-void TES_MoveInteriorCellToBufferPosition(TES* table, void* value, uint32_t index)
+void TES::MoveInteriorCellToBufferPosition(void* value, uint32_t index)
 {
     uint32_t count = iInteriorBufferSize_uValue_str;
     if (index >= count)
         return;
 
-    if (table->pInteriorBuffer[index] == value)
+    if (pInteriorBuffer[index] == value)
         return;
 
     for (uint32_t i = 0; i < count; ++i) {
-        if (table->pInteriorBuffer[i] == value) {
+        if (pInteriorBuffer[i] == value) {
             if (i != index) {
-                table->pInteriorBuffer[i] = table->pInteriorBuffer[index];
-                table->pInteriorBuffer[index] = value;
+                pInteriorBuffer[i] = pInteriorBuffer[index];
+                pInteriorBuffer[index] = value;
             }
             break;
         }
@@ -316,7 +317,9 @@ namespace ns_TES_LineIntersectsLoadedCells {
 struct NiPoint3 { float x; float y; };
 struct tagRECT { int a; int b; int c; int d; };
 struct Flag { char pad[0x58]; void* active; };
-struct TES { char pad0[0x48]; int cellX; int cellY; char pad1[0x88]; void* extra; };
+    struct TES { char pad0[0x48]; int cellX; int cellY; char pad1[0x88]; void* extra;
+    void* LineIntersectsLoadedCells(void* a, void* b, NiPoint3* pos, float margin);
+};
 
 extern Flag* tes_2;
 extern int uGridsToLoad_uValue_str;
@@ -325,20 +328,20 @@ extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 bool TES_LineVsRect(tagRECT* r, void* a, void* b, NiPoint3* pos);
 void* TESDataHandler_GetCellFromWorldCoord(void* world, float x, float y, void* extra, uint8_t flag);
 
-void* TES_LineIntersectsLoadedCells(TES* self, void* a, void* b, NiPoint3* pos, float margin)
+void* TES::LineIntersectsLoadedCells(void* a, void* b, NiPoint3* pos, float margin)
 {
     if (tes_2->active)
         return 0;
     int m = (int)margin;
     int half = (unsigned)uGridsToLoad_uValue_str >> 1;
     tagRECT r;
-    r.a = ((self->cellX - half) << 12) + m;
-    r.d = ((self->cellY - half) << 12) + m;
-    r.c = ((half + 1 + self->cellX) << 12) - m;
-    r.b = ((half + 1 + self->cellY) << 12) - m;
+    r.a = ((cellX - half) << 12) + m;
+    r.d = ((cellY - half) << 12) + m;
+    r.c = ((half + 1 + cellX) << 12) - m;
+    r.b = ((half + 1 + cellY) << 12) - m;
     void* result = 0;
     if (TES_LineVsRect(&r, a, b, pos))
-        result = TESDataHandler_GetCellFromWorldCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pos->x, pos->y, self->extra, 0);
+        result = TESDataHandler_GetCellFromWorldCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pos->x, pos->y, extra, 0);
     return result;
 }
 }   // namespace ns_TES_LineIntersectsLoadedCells
@@ -348,11 +351,12 @@ namespace ns_TES_GetWorldSpace {
 struct TES {
     uint8_t pad0[0xd8];
     void* pWorldSpace;
+    void* GetWorldSpace();
 };
 
-void* TES_GetWorldSpace(TES* obj)
+void* TES::GetWorldSpace()
 {
-    return obj->pWorldSpace;
+    return pWorldSpace;
 }
 }   // namespace ns_TES_GetWorldSpace
 

@@ -1015,6 +1015,7 @@ struct InteractiveObject
 {
     uint8_t pad0[0x20];
     ASMovieRootBase* m20; // +0x20
+    void GetStringManager();
 };
 
 struct ASMovieRootBase
@@ -1095,9 +1096,9 @@ struct Object4
 };
 
 
-void Scaleform_GFx_InteractiveObject_GetStringManager(InteractiveObject* apArg1)
+void InteractiveObject::GetStringManager()
 {
-    apArg1->m20->m10->m18->vf60();
+    m20->m10->m18->vf60();
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_GetStringManager
 
@@ -1928,12 +1929,13 @@ struct InteractiveObject
     uint16_t Flags;
     uint8_t unk6c[0x34];
     uint64_t pPlayNextOpt;
+    void SetNextUnloaded(uint64_t value);
 };
 
-void Scaleform_GFx_InteractiveObject_SetNextUnloaded(InteractiveObject* object, uint64_t value)
+void InteractiveObject::SetNextUnloaded(uint64_t value)
 {
-    object->Flags |= 0x10;
-    object->pPlayNextOpt = value;
+    Flags |= 0x10;
+    pPlayNextOpt = value;
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_SetNextUnloaded
 

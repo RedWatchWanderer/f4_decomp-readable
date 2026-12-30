@@ -2553,13 +2553,14 @@ struct hkContentPredicate {
     void* unk00;                                       // 00
     void* m_predicateName;                                       // 08
     void* (*function)(const __m128* value);            // 10
+    void* applyPredicate(const Vector4* value) const;
 };
 
 // src: reasoned; calls the stored callback with a local copy of the value. Name unknown.
-void* hkContentPredicate_applyPredicate(const hkContentPredicate* callback, const Vector4* value)
+void* hkContentPredicate::applyPredicate(const Vector4* value) const
 {
     __m128 copy = _mm_loadu_ps(&value->x);
-    return callback->function(&copy);
+    return function(&copy);
 }
 }   // namespace ns_hkContentPredicate_applyPredicate
 
@@ -3153,13 +3154,15 @@ public:
     virtual void unknown000(int flags) const;
     mutable uint16_t externalReferences;
     mutable uint32_t referenceCount;
+public:
+    void removeExternalReference() const;
 };
 
-void hkDataRefCounted_removeExternalReference(const hkDataRefCounted* object)
+void hkDataRefCounted::removeExternalReference() const
 {
-    object->externalReferences += 0xffff;
-    if (--object->referenceCount == 0)
-        object->unknown000(1);
+    externalReferences += 0xffff;
+    if (--referenceCount == 0)
+        unknown000(1);
 }
 }   // namespace ns_hkDataRefCounted_removeExternalReference
 
@@ -3172,12 +3175,13 @@ struct hkDataRefCounted
     virtual void unknown000(int flags) const;
     uint8_t unknown008[0x4];
     mutable uint32_t refCount;
+    void removeReference() const;
 };
 
-void hkDataRefCounted_removeReference(const hkDataRefCounted* object)
+void hkDataRefCounted::removeReference() const
 {
-    if (--object->refCount == 0)
-        object->unknown000(1);
+    if (--refCount == 0)
+        unknown000(1);
 }
 }   // namespace ns_hkDataRefCounted_removeReference
 

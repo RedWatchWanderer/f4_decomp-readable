@@ -19,6 +19,7 @@ struct NiBSplineCompColorInterpolator
 	char pad00[0x48];
 	unsigned int u48;
 	unsigned int u4c;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -30,11 +31,11 @@ struct Arg1
 
 void NiBSplineColorInterpolator_CopyMembers();
 
-void NiBSplineCompColorInterpolator_CopyMembers(NiBSplineCompColorInterpolator* apThis, Arg1* apArg1)
+void NiBSplineCompColorInterpolator::CopyMembers(Arg1* apArg1)
 {
 	NiBSplineColorInterpolator_CopyMembers();
-	apArg1->u48 = apThis->u48;
-	unsigned int u4c2 = apThis->u4c;
+	apArg1->u48 = u48;
+	unsigned int u4c2 = u4c;
 	apArg1->u4c = u4c2;
 }
 }   // namespace ns_NiBSplineCompColorInterpolator_CopyMembers

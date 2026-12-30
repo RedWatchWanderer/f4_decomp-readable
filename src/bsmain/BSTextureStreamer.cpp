@@ -235,14 +235,15 @@ struct TextureDescHeader
     int            unk08;
     unsigned short unk0C;
     unsigned short unk0E;
+    unsigned char* QChunkA();
 };
 
 static_assert(offsetof(TextureDescHeader, unk0E) == 0xE, "");
 
 // Returns the entry's record buffer.
-unsigned char* BSTextureStreamer_TextureDescHeader_QChunkA_2(TextureDescHeader* entry)
+unsigned char* TextureDescHeader::QChunkA()
 {
-    return (unsigned char*)entry + entry->unk0E;
+    return (unsigned char*)this + unk0E;
 }
 }   // namespace ns_BSTextureStreamer_TextureDescHeader_QChunkA_2
 
@@ -5495,19 +5496,20 @@ struct Index
 	unsigned int uiNumDataFiles;
 	unsigned char pad34[4];
 	ID DataFileNameIDA[256];
+    void AddDataFile(const SmartPtr* arspStream, const ID* aNameID, unsigned int aDataFileIndex);
 };
 
 void BSTArray_Add_Stream(StreamArray* a_array, const SmartPtr* a_stream);
 SmartPtr* BSTSmartPointer_operator_assign_BSResource_TESDataHandler(SmartPtr* a_this, const SmartPtr* a_other);
 
 // src: PC_PDB_2019 0x141cb4060
-void BSTextureIndex_Index_AddDataFile(Index* a_this, const SmartPtr* arspStream,
+void Index::AddDataFile(const SmartPtr* arspStream,
 	const ID* aNameID, unsigned int aDataFileIndex)
 {
-	if (aDataFileIndex == a_this->uiNumDataFiles)
+	if (aDataFileIndex == uiNumDataFiles)
 	{
-		BSTArray_Add_Stream(&a_this->DataFileA, arspStream);
-		ID& dst = a_this->DataFileNameIDA[aDataFileIndex];
+		BSTArray_Add_Stream(&DataFileA, arspStream);
+		ID& dst = DataFileNameIDA[aDataFileIndex];
 		dst.uiDir = aNameID->uiDir;
 		unsigned long long packed = ((unsigned long long)aNameID->unk04 << 32) | aNameID->unk00;
 		*(unsigned int*)&dst.unk00 = (unsigned int)packed;
@@ -5515,7 +5517,7 @@ void BSTextureIndex_Index_AddDataFile(Index* a_this, const SmartPtr* arspStream,
 	}
 	else
 	{
-		SmartPtr* dataFiles = (SmartPtr*)a_this->DataFileA.pData;
+		SmartPtr* dataFiles = (SmartPtr*)DataFileA.pData;
 		BSTSmartPointer_operator_assign_BSResource_TESDataHandler(dataFiles + aDataFileIndex, arspStream);
 	}
 }
@@ -8432,6 +8434,7 @@ struct LocalHeap
     FreeBlock* root;
     uint32_t freeCount;
     uint32_t allocatedCount;
+    void Deallocate(uint8_t* memory);
 };
 
 struct FreeBlock
@@ -8456,7 +8459,7 @@ static inline FreeBlock* NextBlock(LocalHeap* allocator, FreeBlock* block, uint6
 }
 
 // src: PC_PDB_2019 0x141cb60b0
-void BSTextureStreamer_LocalHeap_Deallocate(LocalHeap* allocator, uint8_t* memory)
+void LocalHeap::Deallocate(uint8_t* memory)
 {
     BlockPrefix* prefix = reinterpret_cast<BlockPrefix*>(memory - offsetof(FreeBlock, unk10));
     FreeBlock* block = reinterpret_cast<FreeBlock*>(prefix);
@@ -8466,7 +8469,7 @@ void BSTextureStreamer_LocalHeap_Deallocate(LocalHeap* allocator, uint8_t* memor
 
     while (previous != 0 && (previous->size & allocatedBit) == 0)
     {
-        BSTextureStreamer_LocalHeap_RemoveFreeBlock(allocator, previous);
+        BSTextureStreamer_LocalHeap_RemoveFreeBlock(this, previous);
         uint64_t mergedSize = (block->size & sizeMask) + 0x10;
         previous->size += mergedSize;
         block = previous;
@@ -8474,7 +8477,7 @@ void BSTextureStreamer_LocalHeap_Deallocate(LocalHeap* allocator, uint8_t* memor
     }
 
     uint64_t header = block->size;
-    FreeBlock* following = NextBlock(allocator, block, header);
+    FreeBlock* following = NextBlock(this, block, header);
     while (following != 0)
     {
         if ((following->size & allocatedBit) != 0)
@@ -8484,15 +8487,15 @@ void BSTextureStreamer_LocalHeap_Deallocate(LocalHeap* allocator, uint8_t* memor
         }
         uint64_t followingSize = following->size & sizeMask;
         block->size = header + 0x10 + followingSize;
-        BSTextureStreamer_LocalHeap_RemoveFreeBlock(allocator, following);
+        BSTextureStreamer_LocalHeap_RemoveFreeBlock(this, following);
         header = block->size;
-        following = NextBlock(allocator, block, header);
+        following = NextBlock(this, block, header);
     }
 
     block->size &= 0x7fffffffffffffffULL;
 
     FreeBlock* treeRoot = 0;
-    BSTIntrusiveRBTree_Insert_LocalHeap(&allocator->root, block, &treeRoot);
+    BSTIntrusiveRBTree_Insert_LocalHeap(&root, block, &treeRoot);
     FreeBlock* found = treeRoot;
 
     if (found == block)
@@ -8509,8 +8512,8 @@ void BSTextureStreamer_LocalHeap_Deallocate(LocalHeap* allocator, uint8_t* memor
         found->listNext = block;
     }
 
-    ++allocator->freeCount;
-    --allocator->allocatedCount;
+    ++freeCount;
+    --allocatedCount;
 }
 }   // namespace ns_BSTextureStreamer_LocalHeap_Deallocate
 
@@ -11611,13 +11614,14 @@ struct Manager
     unsigned char unk00[0x98d90];
     uint64_t unk98d90;
     TextureRequest* current;
+    void Schedule(TextureRequest* entry);
 };
 
 void BSTIntrusiveRBTree_Insert_TextureRequest(void* slot, void* value, uint64_t* key);
 
-void BSTextureStreamer_Manager_Schedule(Manager* holder, TextureRequest* entry)
+void Manager::Schedule(TextureRequest* entry)
 {
-    TextureRequest* current = holder->current;
+    TextureRequest* current = this->current;
 
     if (current != 0)
     {
@@ -11625,15 +11629,15 @@ void BSTextureStreamer_Manager_Schedule(Manager* holder, TextureRequest* entry)
         uint64_t entryKey   = ((uint64_t)((int64_t)entry->key2 << 0x1c) | entry->key0) << 0x20 | entry->key1;
 
         if (entryKey < currentKey)
-            holder->current = entry;
+            this->current = entry;
     }
     else
     {
-        holder->current = entry;
+        this->current = entry;
     }
 
     uint64_t key;
-    BSTIntrusiveRBTree_Insert_TextureRequest(&holder->unk98d90, entry, &key);
+    BSTIntrusiveRBTree_Insert_TextureRequest(&unk98d90, entry, &key);
 }
 }   // namespace ns_BSTextureStreamer_Manager_Schedule
 
@@ -13411,17 +13415,18 @@ struct Manager
 {
 	char pad00[0x98d98];
 	unsigned __int64 u98d98;
+    void Unschedule(unsigned __int64 auiArg1);
 };
 
 unsigned __int64 BSTIntrusiveRBTree_Iterate_BSTextureStreamer(unsigned __int64);
 void BSTIntrusiveRBTree_Remove_BSTextureStreamer(unsigned __int64);
 
-void BSTextureStreamer_Manager_Unschedule(Manager* apThis, unsigned __int64 auiArg1)
+void Manager::Unschedule(unsigned __int64 auiArg1)
 {
-	if (auiArg1 == apThis->u98d98)
+	if (auiArg1 == u98d98)
 	{
 	unsigned __int64 bSTextureStreamer = BSTIntrusiveRBTree_Iterate_BSTextureStreamer(auiArg1);
-	apThis->u98d98 = bSTextureStreamer;
+	u98d98 = bSTextureStreamer;
 	}
 	BSTIntrusiveRBTree_Remove_BSTextureStreamer(auiArg1);
 }

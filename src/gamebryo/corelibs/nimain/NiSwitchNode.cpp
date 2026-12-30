@@ -52,6 +52,7 @@ struct NiSwitchNode
 	unsigned int m_iIndex;
 	char pad148[0x1a];
 	unsigned short m_kChildRevID_m_usSize;
+    void CopyMembers(Arg1* apArg1, unsigned __int64 auiArg2);
 };
 
 struct Member150_Arg1
@@ -72,12 +73,12 @@ struct Arg1
 void NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(void*, unsigned int);
 void NiNode_CopyMembers(NiSwitchNode*, Arg1*, unsigned __int64);
 
-void NiSwitchNode_CopyMembers(NiSwitchNode* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
+void NiSwitchNode::CopyMembers(Arg1* apArg1, unsigned __int64 auiArg2)
 {
-	NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(&apArg1->k150, apThis->m_kChildRevID_m_usSize);
-	NiNode_CopyMembers(apThis, apArg1, auiArg2);
-	apArg1->u140 = (unsigned short)apThis->u140;
-	unsigned int u1442 = apThis->m_iIndex;
+	NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(&apArg1->k150, m_kChildRevID_m_usSize);
+	NiNode_CopyMembers(this, apArg1, auiArg2);
+	apArg1->u140 = (unsigned short)u140;
+	unsigned int u1442 = m_iIndex;
 	apArg1->u144 = u1442;
 }
 }   // namespace ns_NiSwitchNode_CopyMembers

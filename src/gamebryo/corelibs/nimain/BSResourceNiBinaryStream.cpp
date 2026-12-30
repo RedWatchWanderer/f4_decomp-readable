@@ -303,9 +303,10 @@ namespace ns_BSResourceNiBinaryStream_GetSize {
 struct BSResourceNiBinaryStream {
     char m_pad_0x0[0x10];
     char* spStream;
+    int GetSize();
 };
 
-int BSResourceNiBinaryStream_GetSize(BSResourceNiBinaryStream* self) { return self->spStream ? *(int*)(self->spStream + 0x8) : 0; }
+int BSResourceNiBinaryStream::GetSize() { return spStream ? *(int*)(spStream + 0x8) : 0; }
 }   // namespace ns_BSResourceNiBinaryStream_GetSize
 
 // @f4 0x141b93d00

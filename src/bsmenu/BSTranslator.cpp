@@ -21,13 +21,14 @@ struct BSTranslator
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
+    void AddTranslation();
 };
 
 void BSTScatterTableBase_SetAtImpl_BSFixedStringWCS_BSTScatterTableHeapAllocator(void*);
 
-void BSTranslator_AddTranslation(BSTranslator* apArg1)
+void BSTranslator::AddTranslation()
 {
-    BSTScatterTableBase_SetAtImpl_BSFixedStringWCS_BSTScatterTableHeapAllocator(&apArg1->m8);
+    BSTScatterTableBase_SetAtImpl_BSFixedStringWCS_BSTScatterTableHeapAllocator(&m8);
 }
 }   // namespace ns_BSTranslator_AddTranslation
 
@@ -38,14 +39,15 @@ struct Inner;
 struct BSTranslator {
     void* unk00;
     uint8_t inner[0x8];
+    void GetTranslation(void* first, void* second);
 };
 
 void BSTScatterTableBase_GetAtImpl_BSFixedStringWCS(void* inner, void* second, void* first);
 
 // Forwards to the inner object with the two arguments in its order.
-void BSTranslator_GetTranslation(BSTranslator* outer, void* first, void* second)
+void BSTranslator::GetTranslation(void* first, void* second)
 {
-    BSTScatterTableBase_GetAtImpl_BSFixedStringWCS(outer->inner, second, first);
+    BSTScatterTableBase_GetAtImpl_BSFixedStringWCS(inner, second, first);
 }
 }   // namespace ns_BSTranslator_GetTranslation
 

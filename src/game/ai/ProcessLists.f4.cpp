@@ -12446,6 +12446,7 @@ struct ProcessLists
     BSSpinLock lock;
     uint8_t unk1d0[0x18];
     ReferenceArray SyncPositionQueue;
+    void AddToSyncQueue(const ReferenceHandle& handle);
 };
 
 extern __declspec(thread) int32_t etMemContextS;
@@ -12465,16 +12466,16 @@ struct AllocationContext
 
 void BSTArray_Add_SyncQueueObj(ReferenceArray* array, const ReferenceHandle& handle);
 
-void ProcessLists_AddToSyncQueue(ProcessLists* object, const ReferenceHandle& handle)
+void ProcessLists::AddToSyncQueue(const ReferenceHandle& handle)
 {
-    BSAutoLock<BSSpinLock> guard(object->lock);
+    BSAutoLock<BSSpinLock> guard(lock);
 
     AllocationContext scope;
     scope.Enter(0x70);
 
-    uint32_t index = object->SyncPositionQueue.Find(handle);
+    uint32_t index = SyncPositionQueue.Find(handle);
     if (index == UINT32_MAX)
-        BSTArray_Add_SyncQueueObj(&object->SyncPositionQueue, handle);
+        BSTArray_Add_SyncQueueObj(&SyncPositionQueue, handle);
 
     scope.Leave();
 }

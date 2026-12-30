@@ -411,12 +411,13 @@ extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* semaphore,
 struct BSCompanionConnection {
     char unk00[0x38];
     void* SendSemaphore;  // 38
+    int End() const;
 };
 
 // src: Windows import (ReleaseSemaphore); releases the semaphore once. Name unknown.
-int BSCompanionConnection_End(const BSCompanionConnection* object)
+int BSCompanionConnection::End() const
 {
-    return ReleaseSemaphore(object->SendSemaphore, 1, 0);
+    return ReleaseSemaphore(SendSemaphore, 1, 0);
 }
 }   // namespace ns_BSCompanionConnection_End
 
@@ -657,21 +658,22 @@ struct BSCompanionConnection
     RequestNode* ReceptionQueueLock;
     void* ReceptionQueue;
     void* SendSemaphore;
+    int QueueMessageNoCopy(Request* request, RequestContext* context, bool highPriority);
 };
 
 bool BSTList_AddBack_BSCompanionConnection(RequestNode** pending, const BSCompanionMessage* request);
 
-int BSCompanionConnection_QueueMessageNoCopy(BSCompanionConnection* queue, Request* request, RequestContext* context,
+int BSCompanionConnection::QueueMessageNoCopy(Request* request, RequestContext* context,
                   bool highPriority)
 {
     QueueGuard guard;
-    guard.Enter(&queue->SendQueueLock);
+    guard.Enter(&SendQueueLock);
     {
         BSCompanionMessage entry = {request, context, highPriority, false};
-        BSTList_AddBack_BSCompanionConnection(&queue->SendQueue, &entry);
+        BSTList_AddBack_BSCompanionConnection(&SendQueue, &entry);
     }
     guard.Leave();
-    return ReleaseSemaphore(queue->SendSemaphore, 1, 0);
+    return ReleaseSemaphore(SendSemaphore, 1, 0);
 }
 }   // namespace ns_BSCompanionConnection_QueueMessageNoCopy
 
@@ -696,12 +698,13 @@ struct BSCompanionConnection
     virtual void unk18();
     virtual void unk20();
     virtual void unk28(void* data, uint64_t size);
+    void SyncSendMessage(void* data, uint64_t size, uint8_t flag);
 };
 
 void MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* holder, uint32_t count, uint32_t itemSize);
 void MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* holder);
 
-void BSCompanionConnection_SyncSendMessage(BSCompanionConnection* object, void* data, uint64_t size, uint8_t flag)
+void BSCompanionConnection::SyncSendMessage(void* data, uint64_t size, uint8_t flag)
 {
     AutoScrapBuffer holder;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&holder, 5, 8);
@@ -710,9 +713,9 @@ void BSCompanionConnection_SyncSendMessage(BSCompanionConnection* object, void* 
     buffer->unk04 = flag;
     packed = (uint32_t)size;
     memcpy_s(buffer, 5, &packed, 4);
-    object->unk28(buffer, 5);
+    unk28(buffer, 5);
     if (size != 0 && data != 0)
-        object->unk28(data, size);
+        unk28(data, size);
     MemoryManager_AutoScrapBuffer_dtor(&holder);
 }
 }   // namespace ns_BSCompanionConnection_SyncSendMessage
@@ -1034,13 +1037,14 @@ struct BSCompanionConnection // src: PDB 1.10.155
     char Pad18[0x30];                 // 0x18
     BSByteBuffer ReceiveBuffer;       // 0x48
     FunctionObject ReceiveCoreFunc;   // 0x78
+    void Receive();
 };
 
-void BSCompanionConnection_Receive(BSCompanionConnection* apConnection) // src: PC_PDB_2019 0x141b0b610
+void BSCompanionConnection::Receive() // src: PC_PDB_2019 0x141b0b610
 {
-    BSByteBuffer_Clear(&apConnection->ReceiveBuffer);
+    BSByteBuffer_Clear(&ReceiveBuffer);
 
-    FunctionObject* coreFunc = &apConnection->ReceiveCoreFunc;
+    FunctionObject* coreFunc = &ReceiveCoreFunc;
     FuncImpl* impl = (FuncImpl*)coreFunc->Impl;
     FunctionObject source;
     if (impl == nullptr)
@@ -1056,10 +1060,10 @@ void BSCompanionConnection_Receive(BSCompanionConnection* apConnection) // src: 
         source.Impl = impl->VTable->Copy(impl, nullptr);
     }
 
-    if (!BSByteBuffer_Write_function(&apConnection->ReceiveBuffer, &source, 5))
+    if (!BSByteBuffer_Write_function(&ReceiveBuffer, &source, 5))
         return;
 
-    unsigned char* pData = apConnection->ReceiveBuffer.pData;
+    unsigned char* pData = ReceiveBuffer.pData;
     unsigned char messageType = pData[4];
     MessageSizeStorage sizeStorage;
     memcpy_s(&sizeStorage, sizeof(sizeStorage), pData, 4);
@@ -1067,30 +1071,30 @@ void BSCompanionConnection_Receive(BSCompanionConnection* apConnection) // src: 
 
     if (messageSize > iMaxIncomingMessageSize_uValue_str)
     {
-        ((void (**)(BSCompanionConnection*))apConnection->VTable)[2](apConnection);
+        ((void (**)(BSCompanionConnection*))VTable)[2](this);
         return;
     }
 
     float timeout = fKeepAliveReceiveTimeoutMs_uValue_str;
-    apConnection->StartTime = BSPrecisionTimer_GetTimer();
-    apConnection->TargetTime = (int64_t)(float)(BSPrecisionTimer_fFrequencyMS * timeout);
+    StartTime = BSPrecisionTimer_GetTimer();
+    TargetTime = (int64_t)(float)(BSPrecisionTimer_fFrequencyMS * timeout);
 
     if (messageType == 0)
         return;
 
     if (messageType == 5)
     {
-        BSByteBuffer_Clear(&apConnection->ReceiveBuffer);
-        void* copied = std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_ctor(&source, &apConnection->ReceiveCoreFunc);
-        if (BSByteBuffer_Write_function(&apConnection->ReceiveBuffer, copied, messageSize))
+        BSByteBuffer_Clear(&ReceiveBuffer);
+        void* copied = std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_ctor(&source, &ReceiveCoreFunc);
+        if (BSByteBuffer_Write_function(&ReceiveBuffer, copied, messageSize))
         {
-            BSCompanionConnection_QueueReceivedMessage(apConnection, apConnection->ReceiveBuffer.pData,
-                          apConnection->ReceiveBuffer.pData + apConnection->ReceiveBuffer.Offset);
+            BSCompanionConnection_QueueReceivedMessage(this, ReceiveBuffer.pData,
+                          ReceiveBuffer.pData + ReceiveBuffer.Offset);
             return;
         }
     }
 
-    ((void (**)(BSCompanionConnection*))apConnection->VTable)[2](apConnection);
+    ((void (**)(BSCompanionConnection*))VTable)[2](this);
 }
 }   // namespace ns_BSCompanionConnection_Receive
 

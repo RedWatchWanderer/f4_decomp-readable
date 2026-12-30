@@ -707,28 +707,29 @@ struct BGSDialogueBranch
 	unsigned __int64 pQuest;
 	char pad30[0x8];
 	unsigned int eType;
+    void SetQuest(unsigned __int64 auiArg1);
 };
 
 void TESQuest_RemoveBranch(unsigned __int64, unsigned int, BGSDialogueBranch*);
 void TESQuest_AddBranch(unsigned __int64, unsigned int, BGSDialogueBranch*);
 
-void BGSDialogueBranch_SetQuest(BGSDialogueBranch* apThis, unsigned __int64 auiArg1)
+void BGSDialogueBranch::SetQuest(unsigned __int64 auiArg1)
 {
-	if (!((unsigned char)(apThis->iFormFlags >> 0xe) & 1))
+	if (!((unsigned char)(iFormFlags >> 0xe) & 1))
 	{
-	unsigned __int64 u282 = apThis->pQuest;
+	unsigned __int64 u282 = pQuest;
 	if (u282)
 	{
-	TESQuest_RemoveBranch(u282, apThis->eType, apThis);
+	TESQuest_RemoveBranch(u282, eType, this);
 	}
 	}
-	unsigned int u102 = apThis->iFormFlags;
-	apThis->pQuest = auiArg1;
+	unsigned int u102 = iFormFlags;
+	pQuest = auiArg1;
 	if (!((unsigned char)(u102 >> 0xe) & 1))
 	{
 	if (auiArg1)
 	{
-	TESQuest_AddBranch(auiArg1, apThis->eType, apThis);
+	TESQuest_AddBranch(auiArg1, eType, this);
 	}
 	}
 }
@@ -744,10 +745,11 @@ struct BGSDialogueBranch {
     uint64_t unk20;
     uint64_t pQuest;
     void* pStartingTopic;
+    void SetStartingTopic(void* value);
 };
 
-void BGSDialogueBranch_SetStartingTopic(BGSDialogueBranch* self, void* value) {
-    self->pStartingTopic = value;
+void BGSDialogueBranch::SetStartingTopic(void* value) {
+    pStartingTopic = value;
 }
 }   // namespace ns_BGSDialogueBranch_SetStartingTopic
 
@@ -1043,10 +1045,11 @@ struct BGSDialogueBranch {
     uint64_t unk18;
     uint64_t unk20;
     void* pQuest;
+    void* QQuest();
 };
 
-void* BGSDialogueBranch_QQuest(BGSDialogueBranch* self) {
-    return self->pQuest;
+void* BGSDialogueBranch::QQuest() {
+    return pQuest;
 }
 }   // namespace ns_BGSDialogueBranch_QQuest
 

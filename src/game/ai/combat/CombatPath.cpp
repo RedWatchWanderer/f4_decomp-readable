@@ -394,6 +394,8 @@ public:
 	virtual Result0* V17();
 	char pad08[0xc];
 	unsigned int eState;
+public:
+    unsigned char QBuildingFailed();
 };
 
 struct Result0
@@ -402,10 +404,10 @@ struct Result0
 	unsigned int u144;
 };
 
-unsigned char CombatPath_QBuildingFailed(CombatPath* apThis)
+unsigned char CombatPath::QBuildingFailed()
 {
-	Result0* r0 = apThis->V17();
-	if (apThis->eState == 6)
+	Result0* r0 = V17();
+	if (eState == 6)
 	{
 	unsigned int v0 = r0->u144 >> 1;
 	if (!r0 || !((unsigned char)(v0) & 1))
@@ -1293,6 +1295,7 @@ struct CombatPath
     uint32_t eState;
     uint8_t pad18[0x20];
     uint32_t Flags;
+    void Restart();
 };
 
 struct Object2
@@ -1315,31 +1318,31 @@ struct Object3
 void CombatPath_UpdateRequest(CombatPath*);
 void CombatPath_SetState(CombatPath*, int);
 
-void CombatPath_Restart(CombatPath* apArg1)
+void CombatPath::Restart()
 {
-    CombatPath_UpdateRequest(apArg1);
-    uint32_t* flags = &apArg1->Flags;
+    CombatPath_UpdateRequest(this);
+    uint32_t* flags = &Flags;
     *flags &= 0xfffffffe;
-    Object2* value2 = ((Object2* (*)(CombatPath*))((void**)apArg1->m0)[0x88 / 8])(apArg1);
+    Object2* value2 = ((Object2* (*)(CombatPath*))((void**)m0)[0x88 / 8])(this);
     value2->m144 &= 0xfffffffe;
-    int value3 = apArg1->eState;
+    int value3 = eState;
     uint32_t value4 = (uint32_t)(value3 - 5);
     if ((value4 & 0xfffffffc) != 0 || value3 == 7)
     {
-        CombatPath_SetState(apArg1, value3);
+        CombatPath_SetState(this, value3);
     }
     else
     {
-        CombatPath_SetState(apArg1, 0);
+        CombatPath_SetState(this, 0);
     }
-    ((void (*)(CombatPath*))((void**)apArg1->m0)[0xb8 / 8])(apArg1);
-    if (apArg1->eState == 9)
+    ((void (*)(CombatPath*))((void**)m0)[0xb8 / 8])(this);
+    if (eState == 9)
     {
-        ((void (*)(CombatPath*))((void**)apArg1->m0)[0x30 / 8])(apArg1);
+        ((void (*)(CombatPath*))((void**)m0)[0x30 / 8])(this);
     }
     else
     {
-        ((void (*)(CombatPath*))((void**)apArg1->m0)[0x38 / 8])(apArg1);
+        ((void (*)(CombatPath*))((void**)m0)[0x38 / 8])(this);
     }
 }
 }   // namespace ns_CombatPath_Restart
@@ -2133,14 +2136,15 @@ struct CombatPath
     OwnerVtbl* m_pVtbl;  // 0x00
     char pad008[0x14];
     int eSpeed;           // 0x1C
+    void ResetSpeed();
 };
 
 // Passes the computed value to the owner's virtual function.
 // src: reasoned name
-void CombatPath_ResetSpeed(CombatPath* self)
+void CombatPath::ResetSpeed()
 {
-    float value = CombatPath_CalculateSpeed(self, self->eSpeed);
-    self->m_pVtbl->m_pfn68(self, value);
+    float value = CombatPath_CalculateSpeed(this, eSpeed);
+    m_pVtbl->m_pfn68(this, value);
 }
 }   // namespace ns_CombatPath_ResetSpeed
 
@@ -2312,6 +2316,8 @@ public:
 	virtual void V15();
 	virtual void V16();
 	virtual Result0* V17();
+public:
+    void SetSearchRadius(float afArg1);
 };
 
 struct Result0
@@ -2320,9 +2326,9 @@ struct Result0
 	float f14c;
 };
 
-void CombatPath_SetSearchRadius(CombatPath* apThis, float afArg1)
+void CombatPath::SetSearchRadius(float afArg1)
 {
-	Result0* r0 = apThis->V17();
+	Result0* r0 = V17();
 	Result0* v0 = r0;
 	r0->f14c = afArg1;
 }
@@ -3219,6 +3225,7 @@ struct CombatPathRequestWeightedMultiGoal
 {
     void* spRequest;
     IDArray CostArray;
+    void LoadGame(RecordReader* reader);
 };
 
 void CombatPathRequest_CombatPathingRequestMultiGoal_LoadGame(CombatPathRequestWeightedMultiGoal* saved);
@@ -3226,14 +3233,14 @@ uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(RecordReader* reader);
 void BSTArray_float_BSTArrayHeapAllocator_SetSize(IDArray* ids, uint32_t count);
 void BGSLoadGameBuffer_LoadDataEndian(RecordReader* reader, uint32_t* entry, uint32_t size, uint32_t chunkSize);
 
-void CombatPathRequestWeightedMultiGoal_LoadGame(CombatPathRequestWeightedMultiGoal* saved, RecordReader* reader)
+void CombatPathRequestWeightedMultiGoal::LoadGame(RecordReader* reader)
 {
-    CombatPathRequest_CombatPathingRequestMultiGoal_LoadGame(saved);
+    CombatPathRequest_CombatPathingRequestMultiGoal_LoadGame(this);
     const uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(reader);
-    BSTArray_float_BSTArrayHeapAllocator_SetSize(&saved->CostArray, count);
+    BSTArray_float_BSTArrayHeapAllocator_SetSize(&CostArray, count);
     for (uint32_t index = 0; index < count; ++index)
     {
-        BGSLoadGameBuffer_LoadDataEndian(reader, &saved->CostArray.entries[index], sizeof(uint32_t), sizeof(uint32_t));
+        BGSLoadGameBuffer_LoadDataEndian(reader, &CostArray.entries[index], sizeof(uint32_t), sizeof(uint32_t));
     }
 }
 }   // namespace ns_CombatPathRequestWeightedMultiGoal_LoadGame
@@ -3475,15 +3482,16 @@ struct CombatPathRequestOrbit
 {
 	char pad00[0x8];
 	Member8_Object k8;
+    void LoadGame(unsigned __int64 auiArg1);
 };
 
 void CombatPathRequest_CombatPathingRequestAdapter_LoadGame();
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void CombatPathRequestOrbit_LoadGame(CombatPathRequestOrbit* apThis, unsigned __int64 auiArg1)
+void CombatPathRequestOrbit::LoadGame(unsigned __int64 auiArg1)
 {
 	CombatPathRequest_CombatPathingRequestAdapter_LoadGame();
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k8, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k8, 4, 4);
 }
 }   // namespace ns_CombatPathRequestOrbit_LoadGame
 
@@ -3556,19 +3564,20 @@ struct CombatPathRequestLanding
 	Memberc_Object kc;
 	Member10_Object k10;
 	Member14_Object k14;
+    void LoadGame(unsigned __int64 auiArg1);
 };
 
 void CombatPathRequest_CombatPathingRequestAdapter_LoadGame();
 void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsigned __int64, void*);
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void CombatPathRequestLanding_LoadGame(CombatPathRequestLanding* apThis, unsigned __int64 auiArg1)
+void CombatPathRequestLanding::LoadGame(unsigned __int64 auiArg1)
 {
 	CombatPathRequest_CombatPathingRequestAdapter_LoadGame();
-	BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(auiArg1, &apThis->hLandingRef);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->kc, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k10, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k14, 4, 4);
+	BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(auiArg1, &hLandingRef);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &kc, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k10, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k14, 4, 4);
 }
 }   // namespace ns_CombatPathRequestLanding_LoadGame
 
@@ -3736,6 +3745,7 @@ struct CombatPathRequestHover
 {
     PathRootRef root;
     PathEntries entries;
+    void SaveGame(PathBuffer* buffer) const;
 };
 
 PathingStream* PathingStreamSaveGame_ctor(PathingStream* stream, PathBuffer* buffer);
@@ -3743,13 +3753,13 @@ void PathingStreamSaveGame_dtor(PathingStream* stream);
 void BGSSaveGameBuffer_SaveVariableSizedValue(PathBuffer* buffer, uint32_t count);
 void BSPathingGoal_Write(const PathEntry* entry, PathingStream* stream);
 
-void CombatPathRequestHover_SaveGame(const CombatPathRequestHover* snapshot, PathBuffer* buffer)
+void CombatPathRequestHover::SaveGame(PathBuffer* buffer) const
 {
     {
         PathingStream stream;
         PathingStreamSaveGame_ctor(&stream, buffer);
         PathRootRef root;
-        root.Attach(snapshot->root);
+        root.Attach(this->root);
         stream.dispatchTable->writeRoot(&stream, &root);
         root.Release();
         PathingStreamSaveGame_dtor(&stream);
@@ -3757,8 +3767,8 @@ void CombatPathRequestHover_SaveGame(const CombatPathRequestHover* snapshot, Pat
 
     PathingStream stream;
     PathingStreamSaveGame_ctor(&stream, buffer);
-    const PathEntries* entries = &snapshot->entries;
-    const uint32_t count = entries ? snapshot->entries.count : 0;
+    const PathEntries* entries = &this->entries;
+    const uint32_t count = entries ? this->entries.count : 0;
     BGSSaveGameBuffer_SaveVariableSizedValue(buffer, count);
     if (count)
     {
@@ -3792,6 +3802,7 @@ struct DestinationArray_t : BSTArrayHeapAllocator, BSTArrayBase {
 struct CombatPathRequestHover {
     CombatPathingRequest* spRequest;
     DestinationArray_t DestinationArray;
+    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 };
 
 extern void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(CombatPathRequestHover* aThis, BGSLoadGameBuffer* apLoadGameBuffer);
@@ -3801,18 +3812,18 @@ extern void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetSize(DestinationArra
 extern void BSPathingGoal_Read(BSPathingGoal* aGoal, PathingStreamLoadGame* aStream);
 extern void PathingStreamLoadGame_dtor(PathingStreamLoadGame* aStream);
 
-void CombatPathRequestHover_LoadGame(CombatPathRequestHover* aThis, BGSLoadGameBuffer* apLoadGameBuffer)
+void CombatPathRequestHover::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    CombatPathRequest_CombatPathingRequestAdapter_LoadGame(aThis, apLoadGameBuffer);
+    CombatPathRequest_CombatPathingRequestAdapter_LoadGame(this, apLoadGameBuffer);
     PathingStreamLoadGame stream;
     PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
     unsigned int count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-    BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetSize(&aThis->DestinationArray, count);
+    BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetSize(&DestinationArray, count);
     if (count != 0) {
         __int64 offset = 0;
         __int64 i = count;
         do {
-            BSPathingGoal_Read((BSPathingGoal*)((char*)aThis->DestinationArray.data + offset), &stream);
+            BSPathingGoal_Read((BSPathingGoal*)((char*)DestinationArray.data + offset), &stream);
             offset += 0x50;
         } while (--i != 0);
     }
@@ -3929,15 +3940,16 @@ struct CombatPathRequestFlyingAttack
 {
     ReferencePtr spRequest;
     uint32_t hTarget;
+    bool LoadGame(ReferenceSource* source);
 };
 
 void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(ReferencePtr* reference);
 bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(ReferenceSource* source, uint32_t* handle);
 
-bool CombatPathRequestFlyingAttack_LoadGame(CombatPathRequestFlyingAttack* selection, ReferenceSource* source)
+bool CombatPathRequestFlyingAttack::LoadGame(ReferenceSource* source)
 {
-    CombatPathRequest_CombatPathingRequestAdapter_LoadGame(&selection->spRequest);
-    return BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(source, &selection->hTarget);
+    CombatPathRequest_CombatPathingRequestAdapter_LoadGame(&spRequest);
+    return BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(source, &hTarget);
 }
 }   // namespace ns_CombatPathRequestFlyingAttack_LoadGame
 
@@ -4106,15 +4118,16 @@ struct FormReference
 struct CombatPathDestinationLocation : FormReference
 {
     uint32_t fRadius;
+    void LoadGame(RecordReader* reader);
 };
 
 void BGSWorldLocation_LoadGame(FormReference* reference, RecordReader* reader);
 void BGSLoadGameBuffer_LoadDataEndian(RecordReader* reader, void* destination, uint32_t size, uint32_t chunkSize);
 
-void CombatPathDestinationLocation_LoadGame(CombatPathDestinationLocation* reference, RecordReader* reader)
+void CombatPathDestinationLocation::LoadGame(RecordReader* reader)
 {
-    BGSWorldLocation_LoadGame(reference, reader);
-    return BGSLoadGameBuffer_LoadDataEndian(reader, &reference->fRadius, sizeof(reference->fRadius), sizeof(uint32_t));
+    BGSWorldLocation_LoadGame(this, reader);
+    return BGSLoadGameBuffer_LoadDataEndian(reader, &fRadius, sizeof(fRadius), sizeof(uint32_t));
 }
 }   // namespace ns_CombatPathDestinationLocation_LoadGame
 
@@ -4162,6 +4175,7 @@ struct CombatPathDestinationLocations
     void* DestinationArray_pBuffer;
     char pad8[0x8];
     int DestinationArray_iSize;
+    void SetupRequest(CombatPath* apArg2);
 };
 
 struct Object4
@@ -4176,7 +4190,7 @@ void* BSTArray_Add_CombatPathingLocationWeightedGoal(void*, void*, float, float)
 void* BSPathingLocation_ctor_2(void*, void*);
 void* BSPathingLocation_dtor(void*);
 
-void CombatPathDestinationLocations_SetupRequest(CombatPathDestinationLocations* apArg1, CombatPath* apArg2)
+void CombatPathDestinationLocations::SetupRequest(CombatPath* apArg2)
 {
     unsigned char tmp[48];
     unsigned char tmp2[48];
@@ -4185,10 +4199,10 @@ void CombatPathDestinationLocations_SetupRequest(CombatPathDestinationLocations*
     {
         void* value3 = 0;
         void* value2 = 0;
-        if (apArg1->DestinationArray_iSize != 0)
+        if (DestinationArray_iSize != 0)
         {
-            value2 = apArg1->DestinationArray_pBuffer;
-            value3 = (uint8_t*)value2 + (((unsigned __int64)(uint32_t)apArg1->DestinationArray_iSize) << 5);
+            value2 = DestinationArray_pBuffer;
+            value3 = (uint8_t*)value2 + (((unsigned __int64)(uint32_t)DestinationArray_iSize) << 5);
         }
         Object4* cur = (Object4*)value2;
         if ((void*)value2 != (void*)value3)
@@ -4932,12 +4946,13 @@ struct CombatPathDestinationActor {
     uint64_t unk28;
     uint64_t unk30;
     float fHeight;
+    void SaveGame(BGSSaveGameBuffer* arr);
 };
 
-void CombatPathDestinationActor_SaveGame(CombatPathDestinationActor* self, BGSSaveGameBuffer* arr)
+void CombatPathDestinationActor::SaveGame(BGSSaveGameBuffer* arr)
 {
-    CombatPathDestinationRef_SaveGame(self);
-    float value = self->fHeight;
+    CombatPathDestinationRef_SaveGame(this);
+    float value = fHeight;
     uint32_t need = arr->iBufferPosition + 4;
     if (need > arr->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(arr, need);
@@ -5194,17 +5209,18 @@ struct CombatPathDestinationFollowActor {
     float fHeight;  // 38
     uint32_t unk03C;  // 3C
     float fAimHeading;  // 40
+    void SaveGame(BGSSaveGameBuffer* buffer);
 };
 
 void CombatPathDestinationRef_SaveGame(CombatPathDestinationFollowActor* object, BGSSaveGameBuffer* buffer);  // the base object's save
 
 // src: the function's name is not known (vtable slot; the owner's RTTI is not known). Saves the base object, then
 // its two floats at +0x38 and +0x40.
-void CombatPathDestinationFollowActor_SaveGame(CombatPathDestinationFollowActor* object, BGSSaveGameBuffer* buffer)
+void CombatPathDestinationFollowActor::SaveGame(BGSSaveGameBuffer* buffer)
 {
-    CombatPathDestinationRef_SaveGame(object, buffer);
-    TwoFloatSaveWrite(buffer, object->fHeight);
-    TwoFloatSaveWrite(buffer, object->fAimHeading);
+    CombatPathDestinationRef_SaveGame(this, buffer);
+    TwoFloatSaveWrite(buffer, fHeight);
+    TwoFloatSaveWrite(buffer, fAimHeading);
 }
 }   // namespace ns_CombatPathDestinationFollowActor_SaveGame
 
@@ -5216,15 +5232,16 @@ struct CombatPathDestinationFollowActor
 {
 	char pad00[0x40];
 	Member40_Object k40;
+    void LoadGame(unsigned __int64 auiArg1);
 };
 
 void CombatPathDestinationActor_LoadGame();
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void CombatPathDestinationFollowActor_LoadGame(CombatPathDestinationFollowActor* apThis, unsigned __int64 auiArg1)
+void CombatPathDestinationFollowActor::LoadGame(unsigned __int64 auiArg1)
 {
 	CombatPathDestinationActor_LoadGame();
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k40, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k40, 4, 4);
 }
 }   // namespace ns_CombatPathDestinationFollowActor_LoadGame
 
@@ -7048,6 +7065,7 @@ struct CombatPath
 {
     uint8_t field00[0x30];
     CombatPathController* spPathController;
+    void ForEachPathController(void** arg);
 };
 
 class CombatPathController
@@ -7067,9 +7085,9 @@ public:
     CombatPathController* spNextController;
 };
 
-void CombatPath_ForEachPathController_lambda_46fd67cf(CombatPath* container, void** arg)
+void CombatPath::ForEachPathController(void** arg)
 {
-    CombatPathController* current = container->spPathController;
+    CombatPathController* current = spPathController;
     if (current == 0)
         return;
     CombatPathController* next;
@@ -7174,12 +7192,13 @@ struct CombatPathController {
 struct CombatPath {
     char pad000[0x30];
     CombatPathController* spPathController;  // +0x30
+    void ForEachPathController(void** value);
 };
 
 // Visits every node of the owner's list with the value held by the argument.  src: reasoned name
-void CombatPath_ForEachPathController_lambda_fedd8e83(CombatPath* self, void** value)
+void CombatPath::ForEachPathController(void** value)
 {
-    CombatPathController* node = self->spPathController;
+    CombatPathController* node = spPathController;
     if (node != NULL) {
         do {
             CombatPathController* next = node->spNextController;
@@ -8591,9 +8610,10 @@ namespace ns_CombatPathingRequestAdapter_GetAdaptedRequest {
 struct CombatPathingRequestAdapter {
     char m_pad_0x0[0x168];
     void* spRequest;
+    void* GetAdaptedRequest();
 };
 
-void* CombatPathingRequestAdapter_GetAdaptedRequest(CombatPathingRequestAdapter* self) { return self->spRequest; }
+void* CombatPathingRequestAdapter::GetAdaptedRequest() { return spRequest; }
 }   // namespace ns_CombatPathingRequestAdapter_GetAdaptedRequest
 
 // @f4 0x1411e19f0
@@ -8956,10 +8976,11 @@ struct CombatPathController {
     uint64_t unk00;
     uint64_t unk08;
     void* spNextController;
+    void* QNextController();
 };
 
-void* CombatPathController_QNextController(CombatPathController* self) {
-    return self->spNextController;
+void* CombatPathController::QNextController() {
+    return spNextController;
 }
 }   // namespace ns_CombatPathController_QNextController
 
@@ -9008,12 +9029,13 @@ struct CombatPath {
     void* f08;
     int hActor;
     int eState;
+    bool QStarted();
 };
 
 // src: reasoned - true when the dword field at 0x14 is non-zero
-bool CombatPath_QStarted(CombatPath* self)
+bool CombatPath::QStarted()
 {
-    return self->eState != 0;
+    return eState != 0;
 }
 }   // namespace ns_CombatPath_QStarted
 
@@ -9591,12 +9613,13 @@ struct IMovementState
     virtual void vf23();
     virtual void vf24();
     virtual void vf25();
+    void UpdatePathingRequest();
 };
 
 
-void IMovementState_UpdatePathingRequest(IMovementState* apArg1)
+void IMovementState::UpdatePathingRequest()
 {
-    apArg1->vf25();
+    vf25();
 }
 }   // namespace ns_IMovementState_UpdatePathingRequest
 

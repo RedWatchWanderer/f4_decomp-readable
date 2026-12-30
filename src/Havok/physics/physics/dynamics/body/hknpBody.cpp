@@ -553,14 +553,15 @@ struct hkVector4f {
 struct hkTransformf {
     uint8_t unk00[0x30];
     hkVector4f m_translation;
+    void set(void* unused, const hkVector4f* value);
 };
 
 void hkRotationf_set(hkTransformf* self);
 
-void hkTransformf_set(hkTransformf* self, void* unused, const hkVector4f* value)
+void hkTransformf::set(void* unused, const hkVector4f* value)
 {
-    hkRotationf_set(self);
+    hkRotationf_set(this);
     __m128 v = *(__m128*)value;
-    *(__m128*)&self->m_translation = v;
+    *(__m128*)&m_translation = v;
 }
 }   // namespace ns_hkTransformf_set

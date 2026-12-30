@@ -1207,6 +1207,7 @@ struct BSTScatterTableBase : BSTScatterTableKernel
 {
 	char gap18;
 	BSTScatterTableEntry* pTable;
+    void ForEachImpl(BSScript::ErrorLogger::TotalFatalFunctor* functor) const;
 };
 
 // Walks the occupied slots of a scatter table.  src: reasoned
@@ -1258,11 +1259,11 @@ static ScatterIterator tableEnd(BSTScatterTableEntry* entries, unsigned int uiSi
 }
 
 // Adds the fatal count of every occupied entry to the functor's running total.
-void BSTScatterTableBase_ForEachImpl_PerThreadErrorCounts(const BSTScatterTableBase* table, BSScript::ErrorLogger::TotalFatalFunctor* functor)
+void BSTScatterTableBase::ForEachImpl(BSScript::ErrorLogger::TotalFatalFunctor* functor) const
 {
-	BSTScatterTableEntry* pTable = table->pTable;
-	ScatterIterator current = tableBegin(pTable, table->uiSize);
-	ScatterIterator last = tableEnd(pTable, table->uiSize);
+	BSTScatterTableEntry* pTable = this->pTable;
+	ScatterIterator current = tableBegin(pTable, uiSize);
+	ScatterIterator last = tableEnd(pTable, uiSize);
 
 	if (current.entry != last.entry)
 	{

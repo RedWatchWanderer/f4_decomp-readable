@@ -185,13 +185,14 @@ struct BSCompanionAutodiscover {
     char unk00[0x18];
     char thread[0x60];  // 18
     bool bShouldRun;       // 78
+    void* Initialize();
 };
 
 // src: a string in the executable ("Auto-discover"); starts the discovery thread. Name unknown.
-void* BSCompanionAutodiscover_Initialize(BSCompanionAutodiscover* discovery)
+void* BSCompanionAutodiscover::Initialize()
 {
-    discovery->bShouldRun = true;
-    return BSCompanionThread_Start(discovery->thread, BSCompanionAutodiscover_sRun, discovery, "Auto-discover");
+    bShouldRun = true;
+    return BSCompanionThread_Start(thread, BSCompanionAutodiscover_sRun, this, "Auto-discover");
 }
 }   // namespace ns_BSCompanionAutodiscover_Initialize
 
@@ -204,13 +205,14 @@ struct BSCompanionAutodiscover {
     char unk00[0x18];
     char thread[0x60];  // 18
     bool bShouldRun;       // 78
+    void Shutdown();
 };
 
 // src: reasoned; clears the running flag and stops the discovery thread. Name unknown.
-void BSCompanionAutodiscover_Shutdown(BSCompanionAutodiscover* discovery)
+void BSCompanionAutodiscover::Shutdown()
 {
-    discovery->bShouldRun = false;
-    BSCompanionThread_Close(discovery->thread);
+    bShouldRun = false;
+    BSCompanionThread_Close(thread);
 }
 }   // namespace ns_BSCompanionAutodiscover_Shutdown
 

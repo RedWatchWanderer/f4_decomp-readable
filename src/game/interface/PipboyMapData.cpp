@@ -109,18 +109,19 @@ struct PipboyMapData
 	char pad00[0x208];
 	unsigned __int64 pLocalCustomMarker;
 	unsigned __int64 pWorldCustomMarker;
+    unsigned __int64 GetCustomMarker(unsigned int auiArg1);
 };
 
-unsigned __int64 PipboyMapData_GetCustomMarker(PipboyMapData* apThis, unsigned int auiArg1)
+unsigned __int64 PipboyMapData::GetCustomMarker(unsigned int auiArg1)
 {
 	unsigned __int64 uResult = 0;
 	switch (auiArg1)
 	{
 	case 0:
-		uResult = apThis->pWorldCustomMarker;
+		uResult = pWorldCustomMarker;
 		break;
 	case 1:
-		uResult = apThis->pLocalCustomMarker;
+		uResult = pLocalCustomMarker;
 		break;
 	}
 	return uResult;
@@ -1474,7 +1475,9 @@ struct Weighted {               // a weight plus a small-buffer callable (40 byt
 };
 struct Frame { Weighted a; Weighted b; };
 
-struct PipboyMapData { char pad[136]; __int64 world; };   // +0x88
+    struct PipboyMapData { char pad[136]; __int64 world;
+    __int64 CreatePlayerMarker(__int64 parent, float value);
+};   // +0x88
 
 extern unsigned char std_Func_impl_vftable_lambda_c0f98d04[];
 extern unsigned char std_Func_impl_vftable_lambda_b1f3e94a[];
@@ -1505,14 +1508,14 @@ static inline void Destroy(Weighted* w)
         impl->vtbl->Destroy(impl, impl != (Impl*)w->storage);
 }
 
-__int64 PipboyMapData_CreatePlayerMarker(PipboyMapData* self, __int64 parent, float value)
+__int64 PipboyMapData::CreatePlayerMarker(__int64 parent, float value)
 {
     Frame f;
     void* mem = Allocate(152);
     __int64 node = mem ? PipboyObject_ctor(mem, parent) : 0;
     PipboyObject_AddMember(parent, PipboyMapData_PlayerMarkerKeySC, node);
 
-    __int64 world = self->world;
+    __int64 world = this->world;
     float v = value;
     f.a.weight = real_43a6aa3d;
     f.a.storage[0] = std_Func_impl_vftable_lambda_c0f98d04;
@@ -1523,13 +1526,13 @@ __int64 PipboyMapData_CreatePlayerMarker(PipboyMapData* self, __int64 parent, fl
         child = PipboyPrimitiveThrottledValue_float_ctor((void*)child, world, 0.0f, node, &f.a);
     PipboyObject_AddMember(node, PipboyMapData_MarkerPositionXKeySC, child);
 
-    world = self->world;
+    world = this->world;
     child = (__int64)Allocate(112);
     if (child)
         child = PipboyPrimitiveThrottledValue_float_ctor((void*)child, world, 0.0f, node, &f.a);
     PipboyObject_AddMember(node, PipboyMapData_MarkerPositionYKeySC, child);
 
-    world = self->world;
+    world = this->world;
     f.b.weight = real_43a6aa3d;
     f.b.storage[0] = std_Func_impl_vftable_lambda_b1f3e94a;
     f.b.impl = (Impl*)f.b.storage;
@@ -3470,22 +3473,23 @@ struct BGSLocation
     ItemList SpecialRefsA;
     uint8_t gap1[0x38];
     PairList NewSpecialRefsA;
+    int ForEachSpecialRef(void* context);
 };
 
 extern int PipboyMapData_lambda_ab494eda_operator_call(void* context, const void* item);
 
 // Passes every element of two lists to a callee, stopping at the first result that is not 1.
-int BGSLocation_ForEachSpecialRef_lambda_ab494eda(BGSLocation* container, void* context)
+int BGSLocation::ForEachSpecialRef(void* context)
 {
     int result = 1;
-    uint32_t count = container->SpecialRefsA.base.size;
+    uint32_t count = SpecialRefsA.base.size;
     for (uint32_t index = 0; index < count && result == 1; ++index) {
-        Item* entries = static_cast<Item*>(container->SpecialRefsA.allocator.data);
+        Item* entries = static_cast<Item*>(SpecialRefsA.allocator.data);
         result = PipboyMapData_lambda_ab494eda_operator_call(context, entries + index);
     }
     if (result == 1) {
         Item item = { 0, 0, 0, 0x7fff7fff };
-        for (Pair* pair = container->NewSpecialRefsA.begin(), *end = container->NewSpecialRefsA.end(); pair != end; ++pair) {
+        for (Pair* pair = NewSpecialRefsA.begin(), *end = NewSpecialRefsA.end(); pair != end; ++pair) {
             item.first = pair->first;
             item.second = pair->second;
             result = PipboyMapData_lambda_ab494eda_operator_call(context, &item);
@@ -3535,22 +3539,23 @@ struct BGSLocation
     ItemList SpecialRefsA;
     uint8_t gap1[0x38];
     PairList NewSpecialRefsA;
+    int ForEachSpecialRef(void* context);
 };
 
 extern int PipboyMapData_lambda_dce3c2e4_operator_call(void* context, const void* item);
 
 // Passes every element of two lists to a callee, stopping at the first result that is not 1.
-int BGSLocation_ForEachSpecialRef_lambda_dce3c2e4(BGSLocation* container, void* context)
+int BGSLocation::ForEachSpecialRef(void* context)
 {
     int result = 1;
-    uint32_t count = container->SpecialRefsA.base.size;
+    uint32_t count = SpecialRefsA.base.size;
     for (uint32_t index = 0; index < count && result == 1; ++index) {
-        Item* entries = static_cast<Item*>(container->SpecialRefsA.allocator.data);
+        Item* entries = static_cast<Item*>(SpecialRefsA.allocator.data);
         result = PipboyMapData_lambda_dce3c2e4_operator_call(context, entries + index);
     }
     if (result == 1) {
         Item item = { 0, 0, 0, 0x7fff7fff };
-        for (Pair* pair = container->NewSpecialRefsA.begin(), *end = container->NewSpecialRefsA.end(); pair != end; ++pair) {
+        for (Pair* pair = NewSpecialRefsA.begin(), *end = NewSpecialRefsA.end(); pair != end; ++pair) {
             item.first = pair->first;
             item.second = pair->second;
             result = PipboyMapData_lambda_dce3c2e4_operator_call(context, &item);

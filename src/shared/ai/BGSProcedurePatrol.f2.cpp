@@ -1319,14 +1319,15 @@ struct BGSProcedurePatrolExecState
     float fStandardPatrolPointRadius;                     // 0x08
     char pad0c[4];
     void* pPatrolData;                 // 0x10
+    float GetPatrolPointRadius();
 };
 
-float BGSProcedurePatrolExecState_GetPatrolPointRadius(BGSProcedurePatrolExecState* execState)
+float BGSProcedurePatrolExecState::GetPatrolPointRadius()
 {
-    float result = execState->fStandardPatrolPointRadius;
+    float result = fStandardPatrolPointRadius;
     uint32_t handle;
     SmartPtr sp;
-    const uint32_t* resolved = PatrolActorPackageData_GetCurrentReference(execState->pPatrolData, &handle);
+    const uint32_t* resolved = PatrolActorPackageData_GetCurrentReference(pPatrolData, &handle);
     sp.ptr = 0;
     ResolveHandle(resolved, sp);
     TESObjectREFR* refr = sp.ptr;

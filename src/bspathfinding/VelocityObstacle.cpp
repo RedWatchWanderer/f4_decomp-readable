@@ -367,6 +367,7 @@ struct ObstacleMovingSphere
 	float f10;
 	float f14;
 	float f18;
+    void CreateDebugGeometry(unsigned __int64 auiArg1, unsigned __int64 auiArg2);
 };
 
 struct Localm18
@@ -380,16 +381,16 @@ struct Localm18
 extern char NiMatrix3_IDENTITY[];
 void BSGeometryConstructor_AddCircle(unsigned __int64, float, void*, unsigned __int64, void*);
 
-void VelocityObstacle_ObstacleMovingSphere_CreateDebugGeometry(ObstacleMovingSphere* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void ObstacleMovingSphere::CreateDebugGeometry(unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	Localm18 kLocalm18;
-	BSGeometryConstructor_AddCircle(auiArg1, apThis->fc, apThis, auiArg2, NiMatrix3_IDENTITY);
-	float v0 = apThis->f14 + apThis->f4;
-	kLocalm18.f0 = apThis->f10 + apThis->f0;
-	float f182 = apThis->f18;
+	BSGeometryConstructor_AddCircle(auiArg1, fc, this, auiArg2, NiMatrix3_IDENTITY);
+	float v0 = f14 + f4;
+	kLocalm18.f0 = f10 + f0;
+	float f182 = f18;
 	kLocalm18.f4 = v0;
-	float v2 = f182 + apThis->f8;
-	float v3 = apThis->fc;
+	float v2 = f182 + f8;
+	float v3 = fc;
 	kLocalm18.f8 = v2;
 	BSGeometryConstructor_AddCircle(auiArg1, v3, &kLocalm18, auiArg2, NiMatrix3_IDENTITY);
 }

@@ -1268,11 +1268,12 @@ struct BGSProjectile
 {
     uint8_t unk00[0xc0];
     uint32_t Data_iFlags;
+    int GetProjectileRefFormType();
 };
 
-int BGSProjectile_GetProjectileRefFormType(BGSProjectile* object)
+int BGSProjectile::GetProjectileRefFormType()
 {
-    int value = object->Data_iFlags & 0x7f0000;
+    int value = Data_iFlags & 0x7f0000;
     int result;
 
     switch (value)
@@ -1334,13 +1335,14 @@ struct BGSProjectile
 {
 	char pad00[0x180];
 	unsigned int eSoundLevel;
+    void GetSoundLevelValue();
 };
 
 void AiFormulas_GetSoundLevelValue(unsigned int, float);
 
-void BGSProjectile_GetSoundLevelValue(BGSProjectile* apThis)
+void BGSProjectile::GetSoundLevelValue()
 {
-	AiFormulas_GetSoundLevelValue(apThis->eSoundLevel, 1.0f);
+	AiFormulas_GetSoundLevelValue(eSoundLevel, 1.0f);
 }
 }   // namespace ns_BGSProjectile_GetSoundLevelValue
 
@@ -2298,10 +2300,11 @@ struct BGSProjectile
     unsigned char unkbe;
     unsigned char unkbf;
     bool flag : 1;
+    bool GetHitScan() const;
 };
-bool BGSProjectile_GetHitScan(const BGSProjectile* record)
+bool BGSProjectile::GetHitScan() const
 {
-    return record->flag;
+    return flag;
 }
 }   // namespace ns_BGSProjectile_GetHitScan
 
@@ -2328,6 +2331,7 @@ struct TESObjectWEAP
 {
 	char pad00[0x230];
 	Type3_230* WeaponData_pRangedData;
+    unsigned int GetNumProjectiles(InstanceData* apArg1);
 };
 
 struct Type3_230
@@ -2338,7 +2342,7 @@ struct Type3_230
 
 extern unsigned char TESObjectWEAP_ucDefaultNumProjectiles;
 
-unsigned int TESObjectWEAP_GetNumProjectiles(TESObjectWEAP* apThis, InstanceData* apArg1)
+unsigned int TESObjectWEAP::GetNumProjectiles(InstanceData* apArg1)
 {
 	if (apArg1)
 	{
@@ -2348,9 +2352,9 @@ unsigned int TESObjectWEAP_GetNumProjectiles(TESObjectWEAP* apThis, InstanceData
 	return p982->cNumProjectiles;
 	}
 	}
-	if (apThis->WeaponData_pRangedData)
+	if (WeaponData_pRangedData)
 	{
-	return apThis->WeaponData_pRangedData->u2c;
+	return WeaponData_pRangedData->u2c;
 	}
 	return TESObjectWEAP_ucDefaultNumProjectiles;
 }
@@ -2419,10 +2423,11 @@ struct BGSProjectile
     unsigned __int64 unkb0;
     unsigned __int64 pData;
     unsigned int Data_iFlags;
+    unsigned char GetPassThroughSmTransp() const;
 };
-unsigned char BGSProjectile_GetPassThroughSmTransp(const BGSProjectile* record)
+unsigned char BGSProjectile::GetPassThroughSmTransp() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->Data_iFlags >> 9);
+    unsigned char bits = static_cast<unsigned char>(Data_iFlags >> 9);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BGSProjectile_GetPassThroughSmTransp
@@ -2432,9 +2437,10 @@ namespace ns_BGSProjectile_GetSoundLevel {
 struct BGSProjectile {
     char m_pad[0x180];
     int eSoundLevel;
+    int GetSoundLevel();
 };
 
-int BGSProjectile_GetSoundLevel(BGSProjectile* self) { return self->eSoundLevel; }
+int BGSProjectile::GetSoundLevel() { return eSoundLevel; }
 }   // namespace ns_BGSProjectile_GetSoundLevel
 
 // @f4 0x1402fbbd0
@@ -2449,9 +2455,10 @@ namespace ns_Projectile_QAmmoSource {
 struct Projectile {
     char m_pad_0x0[0x248];
     void* pAmmoSource;
+    void* QAmmoSource();
 };
 
-void* Projectile_QAmmoSource(Projectile* self) { return self->pAmmoSource; }
+void* Projectile::QAmmoSource() { return pAmmoSource; }
 }   // namespace ns_Projectile_QAmmoSource
 
 // @f4 0x1402fbbf0
@@ -2483,9 +2490,10 @@ namespace ns_BGSProjectile_QRelaunchInterval {
 struct BGSProjectile {
     char m_pad_0x0[0x12c];
     float Data_fRelaunchInterval;
+    float QRelaunchInterval();
 };
 
-float BGSProjectile_QRelaunchInterval(BGSProjectile* self) { return self->Data_fRelaunchInterval; }
+float BGSProjectile::QRelaunchInterval() { return Data_fRelaunchInterval; }
 }   // namespace ns_BGSProjectile_QRelaunchInterval
 
 // @f4 0x1402fbc20
@@ -2493,9 +2501,10 @@ namespace ns_Projectile_QSpell {
 struct Projectile {
     char m_pad_0x0[0x1c8];
     void* pSpell;
+    void* QSpell();
 };
 
-void* Projectile_QSpell(Projectile* self) { return self->pSpell; }
+void* Projectile::QSpell() { return pSpell; }
 }   // namespace ns_Projectile_QSpell
 
 // @f4 0x1402fbc30
@@ -2503,9 +2512,10 @@ namespace ns_Projectile_SetClonePoolKey {
 struct Projectile {
     char m_pad_0x0[0x210];
     void* pClonePoolKey;
+    void SetClonePoolKey(void* v);
 };
 
-void Projectile_SetClonePoolKey(Projectile* self, void* v) { self->pClonePoolKey = v; }
+void Projectile::SetClonePoolKey(void* v) { pClonePoolKey = v; }
 }   // namespace ns_Projectile_SetClonePoolKey
 
 // @f4 0x1402fbc40
@@ -2513,9 +2523,10 @@ namespace ns_BGSProjectile_SetExplosion {
 struct BGSProjectile {
     char m_pad_0x0[0xe8];
     void* Data_pExplosionType;
+    void SetExplosion(void* v);
 };
 
-void BGSProjectile_SetExplosion(BGSProjectile* self, void* v) { self->Data_pExplosionType = v; }
+void BGSProjectile::SetExplosion(void* v) { Data_pExplosionType = v; }
 }   // namespace ns_BGSProjectile_SetExplosion
 
 // @f4 0x1429c22e0

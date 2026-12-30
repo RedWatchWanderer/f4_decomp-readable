@@ -82,12 +82,13 @@ struct BSSaveDataSystemUtility
     virtual void vf17();
     virtual void vf18();
     virtual void vf19();
+    void GetCanSave();
 };
 
 
-void BSSaveDataSystemUtility_GetCanSave(BSSaveDataSystemUtility* apArg1)
+void BSSaveDataSystemUtility::GetCanSave()
 {
-    apArg1->vf19();
+    vf19();
 }
 }   // namespace ns_BSSaveDataSystemUtility_GetCanSave
 
@@ -118,12 +119,13 @@ struct BSSaveDataSystemUtility
     virtual void vf18();
     virtual void vf19();
     virtual void vf20();
+    void ValidateUser();
 };
 
 
-void BSSaveDataSystemUtility_ValidateUser(BSSaveDataSystemUtility* apArg1)
+void BSSaveDataSystemUtility::ValidateUser()
 {
-    apArg1->vf20();
+    vf20();
 }
 }   // namespace ns_BSSaveDataSystemUtility_ValidateUser
 
@@ -155,12 +157,13 @@ struct BSSaveDataSystemUtility
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
+    void ValidateUserAsync();
 };
 
 
-void BSSaveDataSystemUtility_ValidateUserAsync(BSSaveDataSystemUtility* apArg1)
+void BSSaveDataSystemUtility::ValidateUserAsync()
 {
-    apArg1->vf21();
+    vf21();
 }
 }   // namespace ns_BSSaveDataSystemUtility_ValidateUserAsync
 
@@ -193,12 +196,13 @@ struct BSSaveDataSystemUtility
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
+    void GetFreeSpaceSize();
 };
 
 
-void BSSaveDataSystemUtility_GetFreeSpaceSize(BSSaveDataSystemUtility* apArg1)
+void BSSaveDataSystemUtility::GetFreeSpaceSize()
 {
-    apArg1->vf22();
+    vf22();
 }
 }   // namespace ns_BSSaveDataSystemUtility_GetFreeSpaceSize
 
@@ -215,13 +219,14 @@ namespace ns_BSSaveDataSystemUtility_GetMostRecentlyAccessedSaveDataEntry {
 struct BSSaveDataSystemUtility {
     char pad00[0x28];
     char name[0x104];  // 28
+    bool GetMostRecentlyAccessedSaveDataEntry(char* out);
 };
 
 // Copies the name into out (MAX_PATH bytes); false when it is empty.
-bool BSSaveDataSystemUtility_GetMostRecentlyAccessedSaveDataEntry(BSSaveDataSystemUtility* object, char* out)
+bool BSSaveDataSystemUtility::GetMostRecentlyAccessedSaveDataEntry(char* out)
 {
-    if (strlen(object->name)) {
-        strcpy_s(out, 0x104, object->name);
+    if (strlen(name)) {
+        strcpy_s(out, 0x104, name);
         return true;
     }
     return false;

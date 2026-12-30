@@ -386,6 +386,7 @@ struct BGSSceneActionPlayerDialogue
 {
     uint8_t pad[0x20]; // +0x0
     void* topics[4]; // +0x20
+    void ResetSpeechChallengeInfo();
 };
 
 static inline bool HasMore(uint32_t index, uint32_t count)
@@ -393,13 +394,13 @@ static inline bool HasMore(uint32_t index, uint32_t count)
     return index < count && index <= count;
 }
 
-void BGSSceneActionPlayerDialogue_ResetSpeechChallengeInfo(BGSSceneActionPlayerDialogue* obj)
+void BGSSceneActionPlayerDialogue::ResetSpeechChallengeInfo()
 {
     uint32_t count = 4;
     uint32_t index = 0;
     while (HasMore(index, count))
     {
-        void* topic = obj->topics[index];
+        void* topic = topics[index];
         if (topic != 0)
         {
             TESTopic_ResetChallengeInfos((__int64)topic);

@@ -2025,13 +2025,14 @@ namespace ns_GrenadeProjectile_KillDecalGroup {
 struct GrenadeProjectile {
     char pad00[0x270];
     void* pTarget;
+    void KillDecalGroup();
 };
 
 void BGSDecalGroup_RemoveAllDecals(GrenadeProjectile* object);
 
-void GrenadeProjectile_KillDecalGroup(GrenadeProjectile* object)
+void GrenadeProjectile::KillDecalGroup()
 {
-    GrenadeProjectile* target = (GrenadeProjectile*)object->pTarget;
+    GrenadeProjectile* target = (GrenadeProjectile*)pTarget;
     if (target != 0)
         BGSDecalGroup_RemoveAllDecals(target);
 }
@@ -2669,15 +2670,17 @@ public:
 	virtual unsigned char V210();
 	char pad08[0x1c0];
 	unsigned __int64 pSpell;
+public:
+    unsigned char IsRune();
 };
 
-unsigned char Projectile_IsRune(Projectile* apThis)
+unsigned char Projectile::IsRune()
 {
-	unsigned char r0 = apThis->V210();
+	unsigned char r0 = V210();
 	unsigned __int64 v0 = r0;
 	if ((unsigned char)v0)
 	{
-	if (apThis->pSpell)
+	if (pSpell)
 	{
 	return 1;
 	}

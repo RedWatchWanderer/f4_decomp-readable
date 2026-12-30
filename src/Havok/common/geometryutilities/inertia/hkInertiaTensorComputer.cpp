@@ -1368,18 +1368,19 @@ struct hkVector4f
     float y;
     float z;
     float w;
+    void setSelect(const hkVector4f& a, const hkVector4f& b);
 };
 
 extern const __m128 hkVector4fComparison_maskToComparison_36_hkInertiaTensorComputer;
 
-void hkVector4f_setSelect_9(hkVector4f* out, const hkVector4f& a, const hkVector4f& b)
+void hkVector4f::setSelect(const hkVector4f& a, const hkVector4f& b)
 {
     __m128 selector = hkVector4fComparison_maskToComparison_36_hkInertiaTensorComputer;
     __m128 first = _mm_load_ps(&a.x);
     __m128 fromSecond = _mm_andnot_ps(selector, _mm_load_ps(&b.x));
     __m128 fromFirst = _mm_and_ps(first, hkVector4fComparison_maskToComparison_36_hkInertiaTensorComputer);
     __m128 combined = _mm_or_ps(fromSecond, fromFirst);
-    _mm_store_ps(&out->x, combined);
+    _mm_store_ps(&x, combined);
 }
 }   // namespace ns_hkVector4f_setSelect_9
 
@@ -1418,11 +1419,13 @@ namespace ns_hkSimdFloat32_sqrt_0_1 {
 // addr: 0x141768e80
 // src: reasoned from instruction sequence
 
-struct hkSimdFloat32 { __m128 m_quad; };
+    struct hkSimdFloat32 { __m128 m_quad;
+    hkSimdFloat32* sqrt(hkSimdFloat32* out) const;
+};
 
-hkSimdFloat32* hkSimdFloat32_sqrt_0_1(const hkSimdFloat32* in, hkSimdFloat32* out)
+hkSimdFloat32* hkSimdFloat32::sqrt(hkSimdFloat32* out) const
 {
-    __m128 v = _mm_load_ps((const float*)in);
+    __m128 v = _mm_load_ps((const float*)this);
     __m128 m = _mm_cmple_ps(v, _mm_setzero_ps());
     __m128 s = _mm_sqrt_ps(v);
     __m128& mask = m;

@@ -100,25 +100,26 @@ struct BSShaderPropertyLightData {
     int32_t uiShadowAccumFlags;
     int64_t unk08;
     Arr lLightList;
+    void RemoveFromLights(void* arg);
 };
 
 void BSLight_RemoveFadeNode(void* item, void* arg);
 
-void BSShaderPropertyLightData_RemoveFromLights(BSShaderPropertyLightData* self, void* arg)
+void BSShaderPropertyLightData::RemoveFromLights(void* arg)
 {
     if (!arg)
         return;
 
-    void** items = self->lLightList.first();
-    void** end = self->lLightList.last();
+    void** items = lLightList.first();
+    void** end = lLightList.last();
 
     for (void** it = items; it != end; ++it) {
         BSLight_RemoveFadeNode(*it, arg);
-        self->uiLightListFence = -1;
+        uiLightListFence = -1;
     }
 
-    if (self->lLightList.heap.data)
-        self->lLightList.base.size = 0;
+    if (lLightList.heap.data)
+        lLightList.base.size = 0;
 }
 }   // namespace ns_BSShaderPropertyLightData_RemoveFromLights
 

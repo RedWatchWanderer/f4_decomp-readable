@@ -3678,17 +3678,18 @@ struct hknpClosestConnectPointCollector
     unsigned int CandidatesA_iSize;                        // 0x430
     char pad434[0xc];
     MatchingConnectPoint ClosestConnectPoint;   // 0x440
+    bool getSnappedToPoint(ParentPtr& arSnappedToPoint, unsigned int aCandidateIndex) const;
 };
 
-bool Workshop_hknpClosestConnectPointCollector_getSnappedToPoint(const hknpClosestConnectPointCollector* apThis, ParentPtr& arSnappedToPoint, unsigned int aCandidateIndex)
+bool hknpClosestConnectPointCollector::getSnappedToPoint(ParentPtr& arSnappedToPoint, unsigned int aCandidateIndex) const
 {
     bool result = false;
-    if (3.402823466e+38F != apThis->ClosestConnectPoint.fDistance) {
+    if (3.402823466e+38F != ClosestConnectPoint.fDistance) {
         const MatchingConnectPoint* pPoint;
-        if (aCandidateIndex != 0 && aCandidateIndex <= apThis->CandidatesA_iSize)
-            pPoint = apThis->CandidatesA_pBuffer[aCandidateIndex - 1];
+        if (aCandidateIndex != 0 && aCandidateIndex <= CandidatesA_iSize)
+            pPoint = CandidatesA_pBuffer[aCandidateIndex - 1];
         else
-            pPoint = &apThis->ClosestConnectPoint;
+            pPoint = &ClosestConnectPoint;
         if (pPoint) {
             BSTSmartPointer_operator_assign_Workshop(&arSnappedToPoint, pPoint->spConnectPoint);
             result = true;

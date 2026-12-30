@@ -2053,6 +2053,7 @@ struct Manager {
     ItemList LimitedA;
     ItemList PendingA;
     BSSpinLock lock;
+    void ForEachProjectile(void* item, bool flag1, bool flag2, bool flag3);
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t flags);
@@ -2072,19 +2073,19 @@ struct LockGuard {
     }
 };
 
-void Projectile_Manager_ForEachProjectile_lambda_0e8115cd(Manager* self, void* item, bool flag1, bool flag2, bool flag3) {
-    LockGuard guard(&self->lock);
+void Manager::ForEachProjectile(void* item, bool flag1, bool flag2, bool flag3) {
+    LockGuard guard(&lock);
 
     void* value = item;
 
     if (flag1) {
-        BSTArray_ForEach_lambda_95bba1a9(&self->UnlimitedA, &value);
+        BSTArray_ForEach_lambda_95bba1a9(&UnlimitedA, &value);
     }
     if (flag2) {
-        BSTArray_ForEach_lambda_95bba1a9(&self->LimitedA, &value);
+        BSTArray_ForEach_lambda_95bba1a9(&LimitedA, &value);
     }
     if (flag3) {
-        BSTArray_ForEach_lambda_95bba1a9(&self->PendingA, &value);
+        BSTArray_ForEach_lambda_95bba1a9(&PendingA, &value);
     }
 }
 }   // namespace ns_Projectile_Manager_ForEachProjectile_lambda_0e8115cd
@@ -2104,6 +2105,7 @@ struct Manager {
     ItemList list2;
     ItemList list3;
     BSSpinLock lock;
+    void ForEachProjectile(void* item, bool flag1, bool flag2, bool flag3);
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t flags);
@@ -2123,19 +2125,19 @@ struct LockGuard {
     }
 };
 
-void Projectile_Manager_ForEachProjectile_lambda_e70009a0(Manager* self, void* item, bool flag1, bool flag2, bool flag3) {
-    LockGuard guard(&self->lock);
+void Manager::ForEachProjectile(void* item, bool flag1, bool flag2, bool flag3) {
+    LockGuard guard(&lock);
 
     void* value = item;
 
     if (flag1) {
-        BSTArray_ForEach_lambda_2022b34b(&self->list1, &value);
+        BSTArray_ForEach_lambda_2022b34b(&list1, &value);
     }
     if (flag2) {
-        BSTArray_ForEach_lambda_2022b34b(&self->list2, &value);
+        BSTArray_ForEach_lambda_2022b34b(&list2, &value);
     }
     if (flag3) {
-        BSTArray_ForEach_lambda_2022b34b(&self->list3, &value);
+        BSTArray_ForEach_lambda_2022b34b(&list3, &value);
     }
 }
 }   // namespace ns_Projectile_Manager_ForEachProjectile_lambda_e70009a0

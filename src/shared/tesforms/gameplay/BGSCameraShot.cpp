@@ -1819,10 +1819,11 @@ struct BGSCameraShot
     unsigned char unk6a;
     unsigned char unk6b;
     bool flag : 1;
+    bool GetPosFollowsTarget() const;
 };
-bool BGSCameraShot_GetPosFollowsTarget(const BGSCameraShot* record)
+bool BGSCameraShot::GetPosFollowsTarget() const
 {
-    return record->flag;
+    return flag;
 }
 }   // namespace ns_BGSCameraShot_GetPosFollowsTarget
 
@@ -1929,10 +1930,11 @@ struct BGSCameraShot
     unsigned __int64 unk60;
     unsigned int Data_eTarget;
     unsigned int Data_iFlags;
+    unsigned char GetStartAtTimeZero() const;
 };
-unsigned char BGSCameraShot_GetStartAtTimeZero(const BGSCameraShot* record)
+unsigned char BGSCameraShot::GetStartAtTimeZero() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->Data_iFlags >> 5);
+    unsigned char bits = static_cast<unsigned char>(Data_iFlags >> 5);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BGSCameraShot_GetStartAtTimeZero

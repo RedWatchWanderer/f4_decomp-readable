@@ -1667,11 +1667,12 @@ namespace ns_LOADED_REF_DATA_GetFlag {
 struct LOADED_REF_DATA {
     char pad[0x20];
     uint16_t iFlags;
+    bool GetFlag(uint32_t mask) const;
 };
 
-bool LOADED_REF_DATA_GetFlag(const LOADED_REF_DATA* self, uint32_t mask)
+bool LOADED_REF_DATA::GetFlag(uint32_t mask) const
 {
-    return (mask & self->iFlags) != 0;
+    return (mask & iFlags) != 0;
 }
 }   // namespace ns_LOADED_REF_DATA_GetFlag
 
@@ -1684,10 +1685,11 @@ struct LOADED_REF_DATA {
 struct TESObjectREFR {
     char pad[0xf0];
     LOADED_REF_DATA* pLoadedData;
+    bool GetLoadedDataFlag(uint32_t mask);
 };
 
-bool TESObjectREFR_GetLoadedDataFlag(TESObjectREFR* self, uint32_t mask) {
-    LOADED_REF_DATA* s = self->pLoadedData;
+bool TESObjectREFR::GetLoadedDataFlag(uint32_t mask) {
+    LOADED_REF_DATA* s = pLoadedData;
     bool result = false;
     if (s)
         result = (mask & s->iFlags) != 0;
@@ -1705,10 +1707,11 @@ struct NiAVObject {
     uint64_t pExtra;
     uint64_t m_pkParent;
     uint8_t unk30;
+    void* GetLocalTransform();
 };
 
-void* NiAVObject_GetLocalTransform(NiAVObject* self) {
-    return &self->unk30;
+void* NiAVObject::GetLocalTransform() {
+    return &unk30;
 }
 }   // namespace ns_NiAVObject_GetLocalTransform
 
@@ -1874,13 +1877,14 @@ void hknpBSWorld_markForWrite(void* p);
 struct bhkAutoWorldMark {
     void* pWorld;
     uint32_t eMark;
+    void MarkWorld();
 };
 
-void bhkAutoWorldMark_MarkWorld(bhkAutoWorldMark* self) {
-    void* p = self->pWorld;
+void bhkAutoWorldMark::MarkWorld() {
+    void* p = pWorld;
     if (!p)
         return;
-    if (self->eMark == 0)
+    if (eMark == 0)
         return hknpBSWorld_markForRead(p);
     return hknpBSWorld_markForWrite(p);
 }
@@ -2796,19 +2800,21 @@ namespace ns_bhkAutoWorldMark_UnmarkWorld {
 extern "C" void hknpBSWorld_unmarkForRead(void*);
 extern "C" void hknpBSWorld_unmarkForWrite(void*);
 
-struct bhkAutoWorldMark { void* f0; int f8; };
+    struct bhkAutoWorldMark { void* f0; int f8;
+    void UnmarkWorld();
+};
 
-void bhkAutoWorldMark_UnmarkWorld(bhkAutoWorldMark* self)
+void bhkAutoWorldMark::UnmarkWorld()
 {
-    void* p = self->f0;
+    void* p = f0;
     if (!p)
         return;
-    if (self->f8 == 0)
+    if (f8 == 0)
         hknpBSWorld_unmarkForRead(p);
     else
         hknpBSWorld_unmarkForWrite(p);
-    self->f0 = 0;
-    self->f8 = 2;
+    f0 = 0;
+    f8 = 2;
 }
 }   // namespace ns_bhkAutoWorldMark_UnmarkWorld
 
@@ -2837,6 +2843,7 @@ struct hknpWorld {
     void* m_materialLibrary;   // +0x5c8
     uint8_t m_pad5d0[0xc0];
     hknpThreadSafetyCheck m_threadSafetyCheck;        // +0x690
+    void* accessMaterialLibrary();
 };
 
 // A handle to the sub-object; the struct wrapper pins the register colouring.
@@ -2846,16 +2853,16 @@ struct SubHandle {
 };
 
 // Resets the four sub-systems and returns the saved field.  src: reasoned name
-void* hknpWorld_accessMaterialLibrary(hknpWorld* self)
+void* hknpWorld::accessMaterialLibrary()
 {
     SubHandle handle;
-    handle.m_pSub = &self->m_threadSafetyCheck;
+    handle.m_pSub = &m_threadSafetyCheck;
 
     hknpThreadSafetyCheck_acquireWriteAccess(handle.m_pSub);
     hknpThreadSafetyCheck_acquireReadAccess(handle.m_pSub);
     hknpThreadSafetyCheck_releaseReadAccess(handle.m_pSub);
 
-    void* r = self->m_materialLibrary;
+    void* r = m_materialLibrary;
 
     hknpThreadSafetyCheck_releaseWriteAccess(handle.m_pSub);
     return r;
@@ -2868,19 +2875,20 @@ struct hkReferencedObject
 {
     uint8_t unknown000[0x8];
     uint32_t m_memSizeAndRefCount;
+    void addReference();
 };
 
-void hkReferencedObject_addReference(hkReferencedObject* object)
+void hkReferencedObject::addReference()
 {
-    if (((object->m_memSizeAndRefCount >> 16) & 0xFFFF) != 0)
+    if (((m_memSizeAndRefCount >> 16) & 0xFFFF) != 0)
     {
-        _m_prefetchw(&object->m_memSizeAndRefCount);
-        long* address = reinterpret_cast<long*>(&object->m_memSizeAndRefCount);
+        _m_prefetchw(&m_memSizeAndRefCount);
+        long* address = reinterpret_cast<long*>(&m_memSizeAndRefCount);
         uint32_t previous;
         uint32_t updated;
         do
         {
-            previous = object->m_memSizeAndRefCount;
+            previous = m_memSizeAndRefCount;
             updated = previous ^ ((previous ^ (previous + 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(address, updated, previous) != static_cast<long>(previous));
     }

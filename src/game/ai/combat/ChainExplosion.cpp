@@ -311,9 +311,11 @@ public:
     uint8_t unk0000[0x618];   // 0x000, fields this function does not touch
     HandleArray hPastTargetsA;      // 0x618
     uint32_t hCurrentTarget;   // 0x630
+public:
+    void SetCurrentTarget(Actor* reference);
 };
 
-void ChainExplosion_SetCurrentTarget(ChainExplosion* tracker, Actor* reference)
+void ChainExplosion::SetCurrentTarget(Actor* reference)
 {
     uint32_t handle;
     if (reference != 0 && (reference->m_uiRefCount & 0x3FF) == 0)
@@ -325,17 +327,17 @@ void ChainExplosion_SetCurrentTarget(ChainExplosion* tracker, Actor* reference)
         handle = resolved;
     }
 
-    tracker->hCurrentTarget = handle;
+    hCurrentTarget = handle;
     if (handle != BSUntypedPointerHandle_21_5_hNull)
     {
-        HandleArray* array = &tracker->hPastTargetsA;
+        HandleArray* array = &hPastTargetsA;
         HeapAllocatorFunctor allocator(array);
         uint32_t index = array->base.AddUninitialized(allocator, array->capacity, sizeof(uint32_t));
         if (index != UINT32_MAX)
         {
             uint32_t* slot = static_cast<uint32_t*>(array->data) + index;
             if (slot)
-                *slot = tracker->hCurrentTarget;
+                *slot = hCurrentTarget;
         }
     }
 }

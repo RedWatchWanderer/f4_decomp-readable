@@ -1266,14 +1266,15 @@ struct SceneChannel
     char pad0[8];                        // 0x00
     SceneMap map;              // 0x08
     char pad30[8];                       // 0x30
+    void GetBestHandles(Handles* arOutHandles);
 };
 
 bool BSTScatterTableBase_GetAtImpl_Handles(SceneMap* map, void* key, Handles* out);
 
-void SceneChannel_GetBestHandles(SceneChannel* self, Handles* arOutHandles)
+void SceneChannel::GetBestHandles(Handles* arOutHandles)
 {
-    SceneMap* map = &self->map;
-    if (BSTScatterTableBase_GetAtImpl_Handles(map, self->pad30, arOutHandles)) return;
+    SceneMap* map = &this->map;
+    if (BSTScatterTableBase_GetAtImpl_Handles(map, pad30, arOutHandles)) return;
     if (map->capacity == map->free) return;
     SceneEntry* it = map->entries;
     if (!it) return;

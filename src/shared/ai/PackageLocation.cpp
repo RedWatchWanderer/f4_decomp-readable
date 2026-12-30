@@ -209,10 +209,11 @@ namespace ns_PackageLocation_GetLocType {
 struct PackageLocation {
     uint64_t unk00;
     int8_t eLocType;
+    int GetLocType();
 };
 
-int PackageLocation_GetLocType(PackageLocation* self) {
-    return self->eLocType;
+int PackageLocation::GetLocType() {
+    return eLocType;
 }
 }   // namespace ns_PackageLocation_GetLocType
 
@@ -314,13 +315,14 @@ struct PackageLocation {
     int8_t eLocType;
     uint8_t pad9[0x3];
     uint32_t iRad;
+    void SetRadius(uint32_t val);
 };
 
-void PackageLocation_SetRadius(PackageLocation* obj, uint32_t val)
+void PackageLocation::SetRadius(uint32_t val)
 {
-    int8_t t = obj->eLocType;
+    int8_t t = eLocType;
     if (t != -1 && t != 1 && t != 13) {
-        obj->iRad = val;
+        iRad = val;
     }
 }
 }   // namespace ns_PackageLocation_SetRadius
@@ -376,9 +378,10 @@ struct PackageLocation {
     unsigned char eLocType;
     char m_pad_0x9[0xf];
     void* pObject;
+    void* GetLocCell();
 };
 
-void* PackageLocation_GetLocCell(PackageLocation* self) { return self->eLocType == 1 ? self->pObject : 0; }
+void* PackageLocation::GetLocCell() { return eLocType == 1 ? pObject : 0; }
 }   // namespace ns_PackageLocation_GetLocCell
 
 // @f4 0x1407267b0
@@ -388,9 +391,10 @@ struct PackageLocation {
     unsigned char eLocType;
     char m_pad_0x9[0xf];
     void* pObject;
+    void* GetLocObject();
 };
 
-void* PackageLocation_GetLocObject(PackageLocation* self) { return self->eLocType == 4 ? self->pObject : 0; }
+void* PackageLocation::GetLocObject() { return eLocType == 4 ? pObject : 0; }
 }   // namespace ns_PackageLocation_GetLocObject
 
 // @f4 0x1407267d0
@@ -426,9 +430,10 @@ struct PackageLocation {
     unsigned char eLocType;
     char m_pad_0x9[0xf];
     int eObjType;
+    int GetLocObjectType();
 };
 
-int PackageLocation_GetLocObjectType(PackageLocation* self) { return self->eLocType == 5 ? self->eObjType : 0; }
+int PackageLocation::GetLocObjectType() { return eLocType == 5 ? eObjType : 0; }
 }   // namespace ns_PackageLocation_GetLocObjectType
 
 // @f4 0x140726830
@@ -438,9 +443,10 @@ struct PackageLocation {
     unsigned char eLocType;
     char m_pad_0x9[0xf];
     void* pObject;
+    void* GetLocLinkedRefKeyword();
 };
 
-void* PackageLocation_GetLocLinkedRefKeyword(PackageLocation* self) { return self->eLocType == 6 ? self->pObject : 0; }
+void* PackageLocation::GetLocLinkedRefKeyword() { return eLocType == 6 ? pObject : 0; }
 }   // namespace ns_PackageLocation_GetLocLinkedRefKeyword
 
 // @f4 0x140726850
@@ -573,13 +579,14 @@ struct PackageLocation
 	unsigned int uiRefCollectionIndex;
 	char pad14[0x4];
 	unsigned int eObjType;
+    void SetRefCollectionAlias(unsigned int auiArg1, unsigned int auiArg2);
 };
 
-void PackageLocation_SetRefCollectionAlias(PackageLocation* apThis, unsigned int auiArg1, unsigned int auiArg2)
+void PackageLocation::SetRefCollectionAlias(unsigned int auiArg1, unsigned int auiArg2)
 {
-	apThis->eLocType = 0xe;
-	apThis->eObjType = (unsigned int)auiArg1;
-	apThis->uiRefCollectionIndex = (unsigned int)auiArg2;
+	eLocType = 0xe;
+	eObjType = (unsigned int)auiArg1;
+	uiRefCollectionIndex = (unsigned int)auiArg2;
 }
 }   // namespace ns_PackageLocation_SetRefCollectionAlias
 
@@ -596,14 +603,15 @@ struct PackageLocation {
     int uiRefCollectionIndex;
     int unk14;
     int eObjType;
+    void SetLocAlias(int v);
 };
 
 static_assert(offsetof(PackageLocation, eLocType) == 0x08, "");
 static_assert(offsetof(PackageLocation, eObjType) == 0x18, "");
 
-void PackageLocation_SetLocAlias(PackageLocation* p, int v) {
-    p->eLocType = 9;
-    p->eObjType = v;
+void PackageLocation::SetLocAlias(int v) {
+    eLocType = 9;
+    eObjType = v;
 }
 }   // namespace ns_PackageLocation_SetLocAlias
 
@@ -1939,6 +1947,7 @@ struct PackageLocation {
         uint32_t eObjType;     // 18 (types 5, 8-10, 14)
         uint8_t uiPackDataUID;        // 18 (type 11)
     };
+    void LoadGame(L8860Loader* loader);
 };
 
 void BGSLoadGameBuffer_LoadDataEndian(L8860Loader* loader, void* value, uint32_t size, uint32_t count);  // reads raw values
@@ -1949,15 +1958,15 @@ BF40Form* TESForm_GetFormByNumericID(uint32_t formID);                          
 // src: reasoned name (loads a typed value; the real name is not known yet).
 // Reads the value's type and header, then its payload as the type asks: a reference handle, a form (by id), a
 // number, two numbers or a byte.
-void PackageLocation_LoadGame(PackageLocation* value, L8860Loader* loader)
+void PackageLocation::LoadGame(L8860Loader* loader)
 {
-    BGSLoadGameBuffer_LoadDataEndian(loader, &value->eLocType, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(loader, &value->iRad, 4, 4);
-    switch (value->eLocType) {
+    BGSLoadGameBuffer_LoadDataEndian(loader, &eLocType, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(loader, &iRad, 4, 4);
+    switch (eLocType) {
     case 0: {
         uint32_t handle = 0;
         BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(loader, &handle);
-        value->handle = handle;
+        this->handle = handle;
         break;
     }
     case 1:
@@ -1967,21 +1976,21 @@ void PackageLocation_LoadGame(PackageLocation* value, L8860Loader* loader)
     case 13: {
         uint32_t formID = 0;
         BGSLoadGameBuffer_LoadFormID(loader, &formID);
-        value->pObject = TESForm_GetFormByNumericID(formID);
+        pObject = TESForm_GetFormByNumericID(formID);
         break;
     }
     case 5:
     case 8:
     case 9:
     case 10:
-        BGSLoadGameBuffer_LoadDataEndian(loader, &value->eObjType, 4, 4);
+        BGSLoadGameBuffer_LoadDataEndian(loader, &eObjType, 4, 4);
         break;
     case 14:
-        BGSLoadGameBuffer_LoadDataEndian(loader, &value->eObjType, 4, 4);
-        BGSLoadGameBuffer_LoadDataEndian(loader, &value->uiRefCollectionIndex, 4, 4);
+        BGSLoadGameBuffer_LoadDataEndian(loader, &eObjType, 4, 4);
+        BGSLoadGameBuffer_LoadDataEndian(loader, &uiRefCollectionIndex, 4, 4);
         break;
     case 11:
-        BGSLoadGameBuffer_LoadDataEndian(loader, &value->uiPackDataUID, 1, 1);
+        BGSLoadGameBuffer_LoadDataEndian(loader, &uiPackDataUID, 1, 1);
         break;
     }
 }
@@ -1994,17 +2003,18 @@ struct PackageLocation {
     int8_t eLocType;
     uint8_t pad9[0x3];
     uint32_t iRad;
+    uint32_t GetRadius();
 };
 
-uint32_t PackageLocation_GetRadius(PackageLocation* obj)
+uint32_t PackageLocation::GetRadius()
 {
-    switch (obj->eLocType) {
+    switch (eLocType) {
     case -1:
     case 1:
     case 0xd:
         return 0;
     default:
-        return obj->iRad;
+        return iRad;
     }
 }
 }   // namespace ns_PackageLocation_GetRadius
@@ -2284,10 +2294,11 @@ namespace ns_AIWorldLocationContext_QPackageData {
 struct AIWorldLocationContext {
     uint64_t rUser;
     void* rPackageData;
+    void* QPackageData();
 };
 
-void* AIWorldLocationContext_QPackageData(AIWorldLocationContext* self) {
-    return self->rPackageData;
+void* AIWorldLocationContext::QPackageData() {
+    return rPackageData;
 }
 }   // namespace ns_AIWorldLocationContext_QPackageData
 

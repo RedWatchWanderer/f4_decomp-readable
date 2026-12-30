@@ -1615,6 +1615,7 @@ struct hknpScaledConvexShapeScaleAndTransformCollector
 {
     uint8_t pad0[0x58];
     hknpCollisionQueryCollector* m_childCollector; // +0x58
+    void getHits();
 };
 
 struct hknpCollisionQueryCollector
@@ -1629,9 +1630,9 @@ struct hknpCollisionQueryCollector
 };
 
 
-void hknpScaledConvexShapeScaleAndTransformCollector_getHits(hknpScaledConvexShapeScaleAndTransformCollector* apArg1)
+void hknpScaledConvexShapeScaleAndTransformCollector::getHits()
 {
-    apArg1->m_childCollector->vf6();
+    m_childCollector->vf6();
 }
 }   // namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_getHits
 
@@ -1644,6 +1645,7 @@ struct hknpScaledConvexShapeScaleAndTransformCollector
 {
     uint8_t pad0[0x58];
     hknpCollisionQueryCollector* m_childCollector; // +0x58
+    void getNumHits();
 };
 
 struct hknpCollisionQueryCollector
@@ -1657,9 +1659,9 @@ struct hknpCollisionQueryCollector
 };
 
 
-void hknpScaledConvexShapeScaleAndTransformCollector_getNumHits(hknpScaledConvexShapeScaleAndTransformCollector* apArg1)
+void hknpScaledConvexShapeScaleAndTransformCollector::getNumHits()
 {
-    apArg1->m_childCollector->vf5();
+    m_childCollector->vf5();
 }
 }   // namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_getNumHits
 
@@ -1685,6 +1687,7 @@ struct hknpScaledConvexShapeScaleAndTransformCollector
 {
     uint8_t pad0[0x58];
     hknpCollisionQueryCollector* m_childCollector; // +0x58
+    void hasHit();
 };
 
 struct hknpCollisionQueryCollector
@@ -1697,9 +1700,9 @@ struct hknpCollisionQueryCollector
 };
 
 
-void hknpScaledConvexShapeScaleAndTransformCollector_hasHit(hknpScaledConvexShapeScaleAndTransformCollector* apArg1)
+void hknpScaledConvexShapeScaleAndTransformCollector::hasHit()
 {
-    apArg1->m_childCollector->vf4();
+    m_childCollector->vf4();
 }
 }   // namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_hasHit
 
@@ -1820,6 +1823,7 @@ struct hknpScaledConvexShapeScaleAndTransformCollector
 {
     uint8_t pad0[0x58];
     hknpCollisionQueryCollector* m_childCollector; // +0x58
+    void reset();
 };
 
 struct hknpCollisionQueryCollector
@@ -1830,9 +1834,9 @@ struct hknpCollisionQueryCollector
 };
 
 
-void hknpScaledConvexShapeScaleAndTransformCollector_reset(hknpScaledConvexShapeScaleAndTransformCollector* apArg1)
+void hknpScaledConvexShapeScaleAndTransformCollector::reset()
 {
-    apArg1->m_childCollector->vf2();
+    m_childCollector->vf2();
 }
 }   // namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_reset
 

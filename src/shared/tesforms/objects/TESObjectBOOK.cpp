@@ -1266,20 +1266,21 @@ extern "C" void OBJ_BOOK_SetFlag(OBJ_BOOK* data, BookFlag eFlag, bool bSet);
 struct TESObjectBOOK {
     uint8_t pad[0x170];
     OBJ_BOOK Data;
+    void SetTeaches(SpellItem* apSpell);
 };
 
-void TESObjectBOOK_SetTeaches(TESObjectBOOK* self, SpellItem* apSpell) {
+void TESObjectBOOK::SetTeaches(SpellItem* apSpell) {
     if (apSpell) {
-        self->Data.uTeaches = apSpell;
-        self->Data.cFlags |= 4;
+        Data.uTeaches = apSpell;
+        Data.cFlags |= 4;
         for (int i = 0; i < BOOKFLAG_COUNT; ++i) {
             if (i == BOOKFLAG_0 || i == BOOKFLAG_4) {
-                OBJ_BOOK_SetFlag(&self->Data, (BookFlag)i, false);
+                OBJ_BOOK_SetFlag(&Data, (BookFlag)i, false);
             }
         }
-    } else if (self->Data.cFlags & 4) {
-        self->Data.uTeaches = 0;
-        self->Data.cFlags &= ~4;
+    } else if (Data.cFlags & 4) {
+        Data.uTeaches = 0;
+        Data.cFlags &= ~4;
     }
 }
 }   // namespace ns_TESObjectBOOK_SetTeaches
@@ -1293,30 +1294,31 @@ struct TESObjectBOOK {
     uint8_t Data_cFlags;
     uint8_t unk171[0x7];
     void* Data_uTeaches;
+    void SetPerkToAdd(void* target);
 };
 
-void TESObjectBOOK_SetPerkToAdd(TESObjectBOOK* controller, void* target)
+void TESObjectBOOK::SetPerkToAdd(void* target)
 {
     if (target != 0)
     {
-        controller->Data_uTeaches = target;
-        controller->Data_cFlags |= 0x10;
+        Data_uTeaches = target;
+        Data_cFlags |= 0x10;
         for (int index = 0; index < 5; ++index)
         {
             if ((index & ~2) == 0)
             {
-                OBJ_BOOK_SetFlag(&controller->Data_cFlags, index, 0);
+                OBJ_BOOK_SetFlag(&Data_cFlags, index, 0);
             }
         }
     }
     else
     {
-        uint8_t flags = controller->Data_cFlags;
+        uint8_t flags = Data_cFlags;
         if (flags & 0x10)
         {
-            controller->Data_uTeaches = 0;
+            Data_uTeaches = 0;
             flags &= 0xEF;
-            controller->Data_cFlags = flags;
+            Data_cFlags = flags;
         }
     }
 }
@@ -3200,16 +3202,17 @@ namespace ns_OBJ_BOOK_TurnOffTeachingFlagsExcept {
 struct OBJ_BOOK
 {
     uint8_t cFlags;
+    void TurnOffTeachingFlagsExcept(int32_t keepMode);
 };
 
 void OBJ_BOOK_SetFlag(OBJ_BOOK* flags, int32_t mode, bool enable);
 
-void OBJ_BOOK_TurnOffTeachingFlagsExcept(OBJ_BOOK* flags, int32_t keepMode)
+void OBJ_BOOK::TurnOffTeachingFlagsExcept(int32_t keepMode)
 {
     for (int32_t mode = 0; mode < 5; ++mode)
     {
         if ((mode == 0 || mode == 2 || mode == 4) && mode != keepMode)
-            OBJ_BOOK_SetFlag(flags, mode, false);
+            OBJ_BOOK_SetFlag(this, mode, false);
     }
 }
 }   // namespace ns_OBJ_BOOK_TurnOffTeachingFlagsExcept

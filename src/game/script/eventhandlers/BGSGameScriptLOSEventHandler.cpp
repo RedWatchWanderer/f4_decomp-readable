@@ -2169,6 +2169,8 @@ public:
     virtual void Slot3B();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
+public:
+    void PostErrorToLogger(char* text, uint32_t flags);
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
@@ -2178,14 +2180,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_19(IVirtualMachine* target, char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     message.text = text;
     BSFixedString_ctor(&message.name);
-    target->Report(&message, flags);
+    Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -2263,6 +2265,8 @@ public:
     virtual void Slot3B();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
+public:
+    void PostErrorToLogger(char* text, uint32_t flags);
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_4713f507_vftable;
@@ -2272,14 +2276,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_4713f507(IVirtualMachine* target, char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_4713f507_vftable;
     message.text = text;
     BSFixedString_ctor(&message.name);
-    target->Report(&message, flags);
+    Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -2357,6 +2361,8 @@ public:
     virtual void Slot3B();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
+public:
+    void PostErrorToLogger(char* text, uint32_t flags);
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_5ae089e4_vftable;
@@ -2366,14 +2372,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_5ae089e4(IVirtualMachine* target, char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_5ae089e4_vftable;
     message.text = text;
     BSFixedString_ctor(&message.name);
-    target->Report(&message, flags);
+    Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -2451,6 +2457,8 @@ public:
     virtual void Slot3B();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
+public:
+    void PostErrorToLogger(char* text, uint32_t flags);
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_vftable;
@@ -2460,14 +2468,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_89635543(IVirtualMachine* target, char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_vftable;
     message.text = text;
     BSFixedString_ctor(&message.name);
-    target->Report(&message, flags);
+    Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -3793,16 +3801,17 @@ struct LOSDirectEventData {
     uint8_t m_pad000[0x30];
     uint8_t m_kField30[8];   // +0x30
     uint8_t m_kField38[8];   // +0x38
+    void ChangeNodes(void* pFirst, void* pSecond);
 };
 
 // Copies the two fixed strings into the object.  src: reasoned name
 //
 // The second source is saved in rdi across the first assignment, and the
 // second assignment becomes the tail `lea rcx,[rbx+0x38]; mov rdx,rdi; jmp`.
-void GameScript_Internal_LOSDirectEventData_ChangeNodes(LOSDirectEventData* self, void* pFirst, void* pSecond)
+void LOSDirectEventData::ChangeNodes(void* pFirst, void* pSecond)
 {
-    BSFixedString_operator_assign(&self->m_kField30, pFirst);
-    BSFixedString_operator_assign(&self->m_kField38, pSecond);
+    BSFixedString_operator_assign(&m_kField30, pFirst);
+    BSFixedString_operator_assign(&m_kField38, pSecond);
 }
 }   // namespace ns_GameScript_Internal_LOSDirectEventData_ChangeNodes
 
@@ -4248,16 +4257,17 @@ struct LOSEventData
 	unsigned __int64 pObject;
 	unsigned __int64 ViewerHandle;
 	unsigned __int64 TargetHandle;
+    unsigned char Matches(Arg1* apArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3);
 };
 
-unsigned char GameScript_Internal_LOSEventData_Matches_uint64(LOSEventData* apThis, Arg1* apArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+unsigned char LOSEventData::Matches(Arg1* apArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
 	unsigned __int64 v0 = apArg1->u0;
-	if (apThis->pObject == v0)
+	if (pObject == v0)
 	{
-	if (apThis->ViewerHandle == auiArg2)
+	if (ViewerHandle == auiArg2)
 	{
-	if (apThis->TargetHandle == auiArg3)
+	if (TargetHandle == auiArg3)
 	{
 	return 1;
 	}

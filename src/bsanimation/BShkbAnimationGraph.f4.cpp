@@ -4030,6 +4030,7 @@ struct BShkbAnimationGraph
     hkbBehaviorGraph* sphkbBehaviorGraph;                // +0x378
     uint8_t  m_auGap380[0x3b8 - 0x380];
     bhkWorld*   pPhysicsWorld;                  // +0x3b8
+    bool DeactivateImpl(void* pArg);
 };
 
 extern "C" void BShkbAnimationGraph_ResetGeneratingInternals(BShkbAnimationGraph* self);
@@ -4039,22 +4040,22 @@ extern "C" void BShkbAnimationGraph_UseContextEventQueue(BShkbAnimationGraph* se
 
 // Runs the pending script call through the handler, guarded by the thread flag.
 // src: reasoned name
-bool BShkbAnimationGraph_DeactivateImpl(BShkbAnimationGraph* self, void* pArg)
+bool BShkbAnimationGraph::DeactivateImpl(void* pArg)
 {
     TlsGuard guard(0x73);
 
-    if (self->sphkbBehaviorGraph != 0 && self->sphkbBehaviorGraph->m_isActive != 0)
+    if (sphkbBehaviorGraph != 0 && sphkbBehaviorGraph->m_isActive != 0)
     {
-        BShkbAnimationGraph_ResetGeneratingInternals(self);
+        BShkbAnimationGraph_ResetGeneratingInternals(this);
 
-        bhkWorld* pExtra = self->pPhysicsWorld;
+        bhkWorld* pExtra = pPhysicsWorld;
         void* pObject = pExtra != 0 ? pExtra->spBehaviorInterface : 0;
 
         hkbContext stack;
-        hkbContext_ctor_hkbCharacter(&stack, self->m_object1c8, pObject, 0);
+        hkbContext_ctor_hkbCharacter(&stack, m_object1c8, pObject, 0);
 
-        self->sphkbBehaviorGraph->v50(&stack);
-        BShkbAnimationGraph_UseContextEventQueue(self, &stack, pArg);
+        sphkbBehaviorGraph->v50(&stack);
+        BShkbAnimationGraph_UseContextEventQueue(this, &stack, pArg);
         hkbContext_dtor(&stack);
     }
 

@@ -44,13 +44,14 @@ struct BGSPropertySheet
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
+    void SetPropertyValue();
 };
 
 void BGSTypedFormValuePair_SetFormValueFloat(void*);
 
-void BGSPropertySheet_SetPropertyValue(BGSPropertySheet* apArg1)
+void BGSPropertySheet::SetPropertyValue()
 {
-    BGSTypedFormValuePair_SetFormValueFloat(&apArg1->m8);
+    BGSTypedFormValuePair_SetFormValueFloat(&m8);
 }
 }   // namespace ns_BGSPropertySheet_SetPropertyValue
 

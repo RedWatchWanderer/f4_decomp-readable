@@ -767,15 +767,16 @@ struct ImageCreateArgs
 {
     uint8_t unknown000[8];
     void* pHeap;
+    void* GetHeap();
 };
 
 extern void* Scaleform_Memory_pGlobalHeap;
 
-void* Scaleform_Render_ImageCreateArgs_GetHeap(ImageCreateArgs* object)
+void* ImageCreateArgs::GetHeap()
 {
     void* result = Scaleform_Memory_pGlobalHeap;
-    if (object->pHeap != nullptr)
-        result = object->pHeap;
+    if (pHeap != nullptr)
+        result = pHeap;
     return result;
 }
 }   // namespace ns_Scaleform_Render_ImageCreateArgs_GetHeap
@@ -794,10 +795,11 @@ struct ImageScanlineBufferImpl {
     void* f00;
     void* f08;
     void* value10;
+    void* GetReadBuffer();
 };
 
-void* Scaleform_Render_ImageScanlineBufferImpl_GetReadBuffer(ImageScanlineBufferImpl* self) {
-    return self->value10;
+void* ImageScanlineBufferImpl::GetReadBuffer() {
+    return value10;
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBufferImpl_GetReadBuffer
 
@@ -811,10 +813,11 @@ struct ImageScanlineBufferImpl {
     void* f10;
     void* f18;
     void* value20;
+    void* GetReadSize();
 };
 
-void* Scaleform_Render_ImageScanlineBufferImpl_GetReadSize(ImageScanlineBufferImpl* self) {
-    return self->value20;
+void* ImageScanlineBufferImpl::GetReadSize() {
+    return value20;
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBufferImpl_GetReadSize
 

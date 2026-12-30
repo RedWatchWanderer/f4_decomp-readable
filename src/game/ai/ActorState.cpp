@@ -293,12 +293,13 @@ namespace ns_ActorState_DoGetMoveMode {
 struct ActorState {
     void* f00;
     unsigned int value;
+    unsigned int DoGetMoveMode();
 };
 
 // src: reasoned — 14-bit field read
-unsigned int ActorState_DoGetMoveMode(ActorState* self)
+unsigned int ActorState::DoGetMoveMode()
 {
-    return self->value & 0x3fff;
+    return value & 0x3fff;
 }
 }   // namespace ns_ActorState_DoGetMoveMode
 

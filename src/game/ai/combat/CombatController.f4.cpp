@@ -5663,15 +5663,16 @@ struct CombatEventSource {
         }
         return found;
     }
+    bool IsRegistered(void* argument);
 };
 
-bool CombatEventSource_IsRegistered_CombatAreaChangedEvent(CombatEventSource* table, void* argument)
+bool CombatEventSource::IsRegistered(void* argument)
 {
-    ScopedSpinLock guard(&table->lock);
+    ScopedSpinLock guard(&lock);
     uint32_t key = CombatEventT_CombatAreaChangedEvent_uiEventID;
     bool result = false;
     void* value;
-    if (table->GetAt(key, value)) {
+    if (GetAt(key, value)) {
         result = IsInArray_CombatDelegateBase(value, argument);
     }
     return result;

@@ -347,6 +347,7 @@ struct BSBethesdaPlatform {
     void* contentManager;
     void* coreServices;
     uint8_t eventManager[8];
+    void Shutdown();
 };
 
 void BSPlatform_BSBizIntEventManager_HandleBNetShutdown(void* eventManager);
@@ -361,24 +362,24 @@ void BSPlatform_BSModsManager_dtor(void* manager);
 void BSPlatform_BSBNetAccountManager_dtor(void* manager);
 
 // Shuts down the platform services, then destroys and frees each manager.
-void BSPlatform_BSBethesdaPlatform_Shutdown(BSBethesdaPlatform* services)
+void BSBethesdaPlatform::Shutdown()
 {
-    BSPlatform_BSBizIntEventManager_HandleBNetShutdown(services->eventManager);
-    if (services->coreServices) {
-        BSPlatform_BSCoreServicesManager_Shutdown(services->coreServices);
+    BSPlatform_BSBizIntEventManager_HandleBNetShutdown(eventManager);
+    if (this->coreServices) {
+        BSPlatform_BSCoreServicesManager_Shutdown(this->coreServices);
     }
-    if (services->contentManager) {
-        BSPlatform_BSCreationClubManager_Shutdown(services->contentManager);
+    if (this->contentManager) {
+        BSPlatform_BSCreationClubManager_Shutdown(this->contentManager);
     }
-    if (services->modsManager) {
-        BSPlatform_BSModsManager_Shutdown(services->modsManager);
+    if (this->modsManager) {
+        BSPlatform_BSModsManager_Shutdown(this->modsManager);
     }
-    if (services->accountManager) {
-        BSPlatform_BSBNetAccountManager_Shutdown(services->accountManager);
+    if (this->accountManager) {
+        BSPlatform_BSBNetAccountManager_Shutdown(this->accountManager);
     }
     bnet_BNet_Terminate();
 
-    void* coreServices = services->coreServices;
+    void* coreServices = this->coreServices;
     if (coreServices) {
         BSPlatform_BSCoreServicesManager_dtor(coreServices);
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -386,8 +387,8 @@ void BSPlatform_BSBethesdaPlatform_Shutdown(BSBethesdaPlatform* services)
         }
         MemoryManager_Instance_cbuffer.Deallocate(coreServices, false);
     }
-    void* contentManager = services->contentManager;
-    services->coreServices = 0;
+    void* contentManager = this->contentManager;
+    this->coreServices = 0;
     if (contentManager) {
         BSPlatform_BSCreationClubManager_dtor(contentManager);
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -395,8 +396,8 @@ void BSPlatform_BSBethesdaPlatform_Shutdown(BSBethesdaPlatform* services)
         }
         MemoryManager_Instance_cbuffer.Deallocate(contentManager, false);
     }
-    void* modsManager = services->modsManager;
-    services->contentManager = 0;
+    void* modsManager = this->modsManager;
+    this->contentManager = 0;
     if (modsManager) {
         BSPlatform_BSModsManager_dtor(modsManager);
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -404,8 +405,8 @@ void BSPlatform_BSBethesdaPlatform_Shutdown(BSBethesdaPlatform* services)
         }
         MemoryManager_Instance_cbuffer.Deallocate(modsManager, false);
     }
-    void* accountManager = services->accountManager;
-    services->modsManager = 0;
+    void* accountManager = this->accountManager;
+    this->modsManager = 0;
     if (accountManager) {
         BSPlatform_BSBNetAccountManager_dtor(accountManager);
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -413,7 +414,7 @@ void BSPlatform_BSBethesdaPlatform_Shutdown(BSBethesdaPlatform* services)
         }
         MemoryManager_Instance_cbuffer.Deallocate(accountManager, false);
     }
-    services->accountManager = 0;
+    this->accountManager = 0;
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_Shutdown
 
@@ -431,6 +432,7 @@ struct BSBethesdaPlatform
 	unsigned __int64 ua8;
 	unsigned __int64 ub0;
 	unsigned __int64 ub8;
+    void Update();
 };
 
 void bnet_BNet_Pump();
@@ -439,29 +441,29 @@ void BSPlatform_BSModsManager_Update(unsigned __int64);
 void BSPlatform_BSCreationClubManager_Update(unsigned __int64);
 void BSPlatform_BSCoreServicesManager_Update(unsigned __int64);
 
-void BSPlatform_BSBethesdaPlatform_Update(BSBethesdaPlatform* apThis)
+void BSBethesdaPlatform::Update()
 {
-	if (apThis->u9)
+	if (u9)
 	{
-	if (apThis->ua)
+	if (ua)
 	{
 	bnet_BNet_Pump();
-	unsigned __int64 ua02 = apThis->ua0;
+	unsigned __int64 ua02 = ua0;
 	if (ua02)
 	{
 	BSPlatform_BSBNetAccountManager_Update(ua02);
 	}
-	unsigned __int64 ua82 = apThis->ua8;
+	unsigned __int64 ua82 = ua8;
 	if (ua82)
 	{
 	BSPlatform_BSModsManager_Update(ua82);
 	}
-	unsigned __int64 ub02 = apThis->ub0;
+	unsigned __int64 ub02 = ub0;
 	if (ub02)
 	{
 	BSPlatform_BSCreationClubManager_Update(ub02);
 	}
-	unsigned __int64 ub82 = apThis->ub8;
+	unsigned __int64 ub82 = ub8;
 	if (ub82)
 	{
 	BSPlatform_BSCoreServicesManager_Update(ub82);
@@ -729,6 +731,7 @@ struct BSBethesdaPlatform
     uint8_t unk00[0x80];
     const char* name;
     uint16_t nameLength;
+    bool GetDefaultNewsOptIn();
 };
 
 static inline const char* nameOf(BSBethesdaPlatform* form)
@@ -736,11 +739,11 @@ static inline const char* nameOf(BSBethesdaPlatform* form)
     return form->name != 0 ? form->name : &str_empty;
 }
 
-bool BSPlatform_BSBethesdaPlatform_GetDefaultNewsOptIn(BSBethesdaPlatform* form)
+bool BSBethesdaPlatform::GetDefaultNewsOptIn()
 {
     bool result = false;
-    if (form->nameLength != 0) {
-        if (_stricmp(nameOf(form), bnet_CountryEnumToString(0xe2)) == 0 || _stricmp(nameOf(form), bnet_CountryEnumToString(0x1d)) == 0 || _stricmp(nameOf(form), bnet_CountryEnumToString(0xaf)) == 0 || _stricmp(nameOf(form), bnet_CountryEnumToString(0xd9)) == 0)
+    if (nameLength != 0) {
+        if (_stricmp(nameOf(this), bnet_CountryEnumToString(0xe2)) == 0 || _stricmp(nameOf(this), bnet_CountryEnumToString(0x1d)) == 0 || _stricmp(nameOf(this), bnet_CountryEnumToString(0xaf)) == 0 || _stricmp(nameOf(this), bnet_CountryEnumToString(0xd9)) == 0)
             result = true;
     }
     return result;
@@ -2235,16 +2238,17 @@ struct BSBethesdaPlatform
     uint8_t creationClubReady;                           // +0x09
     uint8_t gap000a[0xa6];                               // +0x0a
     BSPlatform::BSCreationClubManager* creationManager;  // +0xb0
+    uint64_t GetCreationAsync(const char* name, std::function<void(BSPlatform::BNetResult, uint64_t, const BSPlatform::BSCreation&)> callback);
 };
 
-uint64_t BSPlatform_BSBethesdaPlatform_GetCreationAsync(
-    BSBethesdaPlatform* platform,
+uint64_t BSBethesdaPlatform::GetCreationAsync(
+
     const char* name,
     std::function<void(BSPlatform::BNetResult, uint64_t, const BSPlatform::BSCreation&)> callback)
 {
     uint64_t result = static_cast<uint64_t>(-1);
-    if (platform->creationClubReady && platform->creationManager)
-        result = platform->creationManager->GetCreationAsync(name, callback);
+    if (creationClubReady && creationManager)
+        result = creationManager->GetCreationAsync(name, callback);
     return result;
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetCreationAsync
@@ -3474,13 +3478,14 @@ struct BSBethesdaPlatform
 {
     uint8_t pad0[0xc0];
     unsigned char mc0; // +0xc0
+    void SubmitBizIntClientTrackingEvent();
 };
 
 void BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent(void*);
 
-void BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent(BSBethesdaPlatform* apArg1)
+void BSBethesdaPlatform::SubmitBizIntClientTrackingEvent()
 {
-    BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent(&apArg1->mc0);
+    BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent(&mc0);
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent
 

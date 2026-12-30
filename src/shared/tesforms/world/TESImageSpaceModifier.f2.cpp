@@ -39,6 +39,7 @@ struct TESImageSpaceModifier {
     NiFloatInterpolator* hdr[9][2]; NiFloatInterpolator* unusedHdr[16]; NiFloatInterpolator* cinema[3][2]; NiFloatInterpolator* unusedCinema[2];
     NiFloatInterpolator *blur, *doubleVision, *tint, *fade, *radialStrength, *rampUp, *startRadius, *rampDown, *downStart;
     NiFloatInterpolator *focusStrength, *focusX, *focusY, *focusDistance, *focusRange, *focusRadius;
+    void Apply(float elapsed, float weight, NiAVObject* camera);
 };
 struct Effects {
     Tint fade; float blur, doubleVision, radialStrength, rampUp, startRadius, rampDown, downStart;
@@ -73,56 +74,56 @@ inline void SampleTint(NiFloatInterpolator* track, float time, float weight, Col
 
 // Samples the two image-space modifier layers and applies their weighted camera effects.
 // src: reasoned from the HDR, tint, radial blur and focus tracks
-void TESImageSpaceModifier_Apply(TESImageSpaceModifier* modifier, float elapsed, float weight, NiAVObject* camera) {
-    if (modifier->animated) {
-        elapsed /= modifier->duration;
+void TESImageSpaceModifier::Apply(float elapsed, float weight, NiAVObject* camera) {
+    if (animated) {
+        elapsed /= duration;
         if (elapsed > 1.0f) elapsed = 1.0f;
         else if (elapsed < 0.0f) elapsed = 0.0f;
     } else elapsed = 0.0f;
     ImageLayer layers[2];
     for (int i = 0; i < 9; ++i) {
         for (int layer = 0; layer < 2; ++layer) {
-            NiFloatInterpolator* track = modifier->hdr[i][layer];
+            NiFloatInterpolator* track = hdr[i][layer];
             if (track) track->methods->FloatAt(track, elapsed, 0, &layers[layer].hdr[i]);
             else layers[layer].hdr[i] = TESImageSpaceModifier_fOpDefault[layer];
         }
     }
     for (int i = 0; i < 3; ++i) {
         for (int layer = 0; layer < 2; ++layer) {
-            NiFloatInterpolator* track = modifier->cinema[i][layer];
+            NiFloatInterpolator* track = cinema[i][layer];
             if (track) track->methods->FloatAt(track, elapsed, 0, &layers[layer].cinema[i]);
             else layers[layer].cinema[i] = TESImageSpaceModifier_fOpDefault[layer];
         }
     }
     Color color = {0.0f, 0.0f, 0.0f, 0.0f};
     Effects effects;
-    SampleTint(modifier->tint, elapsed, weight, color, layers[0].tint);
-    SampleTint(modifier->fade, elapsed, weight, color, effects.fade);
+    SampleTint(tint, elapsed, weight, color, layers[0].tint);
+    SampleTint(fade, elapsed, weight, color, effects.fade);
     float blur, doubleVision, radialStrength, rampUp, startRadius, rampDown, downStart;
     float focusStrength, focusX, focusY, focusDistance, focusRange, focusRadius;
-    NiFloatInterpolator::Sample(modifier->blur, elapsed, blur);
-    NiFloatInterpolator::Sample(modifier->doubleVision, elapsed, doubleVision);
-    NiFloatInterpolator::Sample(modifier->radialStrength, elapsed, radialStrength);
-    NiFloatInterpolator::Sample(modifier->rampUp, elapsed, rampUp);
-    NiFloatInterpolator::Sample(modifier->startRadius, elapsed, startRadius);
-    NiFloatInterpolator::Sample(modifier->rampDown, elapsed, rampDown);
-    NiFloatInterpolator::Sample(modifier->downStart, elapsed, downStart);
-    NiFloatInterpolator::Sample(modifier->focusStrength, elapsed, focusStrength);
-    NiFloatInterpolator::Sample(modifier->focusX, elapsed, focusX);
-    NiFloatInterpolator::Sample(modifier->focusY, elapsed, focusY);
-    NiFloatInterpolator::Sample(modifier->focusDistance, elapsed, focusDistance);
-    NiFloatInterpolator::Sample(modifier->focusRange, elapsed, focusRange);
-    NiFloatInterpolator::Sample(modifier->focusRadius, elapsed, focusRadius);
+    NiFloatInterpolator::Sample(this->blur, elapsed, blur);
+    NiFloatInterpolator::Sample(this->doubleVision, elapsed, doubleVision);
+    NiFloatInterpolator::Sample(this->radialStrength, elapsed, radialStrength);
+    NiFloatInterpolator::Sample(this->rampUp, elapsed, rampUp);
+    NiFloatInterpolator::Sample(this->startRadius, elapsed, startRadius);
+    NiFloatInterpolator::Sample(this->rampDown, elapsed, rampDown);
+    NiFloatInterpolator::Sample(this->downStart, elapsed, downStart);
+    NiFloatInterpolator::Sample(this->focusStrength, elapsed, focusStrength);
+    NiFloatInterpolator::Sample(this->focusX, elapsed, focusX);
+    NiFloatInterpolator::Sample(this->focusY, elapsed, focusY);
+    NiFloatInterpolator::Sample(this->focusDistance, elapsed, focusDistance);
+    NiFloatInterpolator::Sample(this->focusRange, elapsed, focusRange);
+    NiFloatInterpolator::Sample(this->focusRadius, elapsed, focusRadius);
     blur *= weight;
     if (blur > 7.0f) blur = 7.0f;
     else if (blur < 0.0f) blur = 0.0f;
     effects.blur = blur;
     effects.doubleVision = doubleVision * weight;
-    Point center = modifier->center;
-    if (modifier->useTarget && camera) {
+    Point center = this->center;
+    if (useTarget && camera) {
         camera->methods->Update(camera);
         ImageSpaceManager_GetRadialBlurCenterFromWorldBound(&camera->projection, &center);
-    } else if (modifier->useTarget) {
+    } else if (useTarget) {
         Point middle = {0.5f, 0.5f};
         center = middle;
     }
@@ -135,19 +136,19 @@ void TESImageSpaceModifier_Apply(TESImageSpaceModifier* modifier, float elapsed,
     effects.center.y = center.y;
     Point focus = {focusX, focusY};
     center = focus;
-    if (modifier->useFocusTarget && camera) {
+    if (useFocusTarget && camera) {
         camera->methods->Update(camera);
         Projection& p = camera->projection;
         if ((p.position[0] != NiPoint3_ZERO || p.position[1] != NiPoint3_ZERO_y || p.position[2] != NiPoint3_ZERO_z)
             && p.scale != 0.0f && !PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12)) ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(&p, &center);
         else ImageSpaceManager_GetDepthOfFieldParamsFromPoint(&camera->view, &center);
-    } else if (modifier->useFocusTarget) {
+    } else if (useFocusTarget) {
         Point bottom = {0.0f, 1.0f};
         center = bottom;
         focusStrength = 0.0f;
     }
     effects.focusStrength = focusStrength * weight;
-    effects.flags = static_cast<float>(modifier->flags);
+    effects.flags = static_cast<float>(flags);
     effects.focus.x = center.x;
     effects.focus.y = center.y;
     effects.focusDistance = focusDistance;

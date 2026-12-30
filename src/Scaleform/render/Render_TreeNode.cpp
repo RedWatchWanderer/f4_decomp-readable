@@ -19,6 +19,7 @@ struct Object4;
 struct Context
 {
     MemoryHeap* m0; // +0x0
+    void CreateEntry(Object3* apArg2);
 };
 
 struct MemoryHeap
@@ -53,9 +54,9 @@ extern unsigned char Scaleform_Render_TreeContainer_NodeData_vftable[];
 void Scaleform_Render_ContextImpl_Context_createEntryHelper(void*, Object4*);
 void* Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(Object4*, void*);
 
-void Scaleform_Render_ContextImpl_Context_CreateEntry_TreeContainer_NonlocalCloneArg(Context* apArg1, Object3* apArg2)
+void Context::CreateEntry(Object3* apArg2)
 {
-    Object4* result = (Object4*)(apArg1->m0->vf10(0xa0, 0));
+    Object4* result = (Object4*)(m0->vf10(0xa0, 0));
     {
         void* tmp;
         if (result != 0)
@@ -67,7 +68,7 @@ void Scaleform_Render_ContextImpl_Context_CreateEntry_TreeContainer_NonlocalClon
             result->m90 = 0;
         }
     }
-    Scaleform_Render_ContextImpl_Context_createEntryHelper(apArg1, result);
+    Scaleform_Render_ContextImpl_Context_createEntryHelper(this, result);
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_TreeContainer_NonlocalCloneArg
 

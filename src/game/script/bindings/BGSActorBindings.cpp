@@ -2957,10 +2957,11 @@ struct MoveToPackLocFunctor
     char pad00[0x10];
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;      // 0x10
     IVirtualMachine* pVM;                                                   // 0x18
+    bool LoadImpl(const BSStorage& aStorage, uint32_t, bool& arDataValid);
 };
 
 // src: PC_PDB_2019 0x141389e50
-bool GameScript_MoveToPackLocFunctor_LoadImpl(MoveToPackLocFunctor* self, const BSStorage& aStorage, uint32_t, bool& arDataValid)
+bool MoveToPackLocFunctor::LoadImpl(const BSStorage& aStorage, uint32_t, bool& arDataValid)
 {
     uint32_t formID = 0;
     bool bRead = GameScript::ReadFormIDFromSave(aStorage, formID);
@@ -2971,19 +2972,19 @@ bool GameScript_MoveToPackLocFunctor_LoadImpl(MoveToPackLocFunctor* self, const 
         if (form && form->formType == 0x41)
         {
             bFound = true;
-            self->hActor = static_cast<Actor*>(form)->GetActorHandle();
+            hActor = static_cast<Actor*>(form)->GetActorHandle();
         }
         else
             bFound = false;
         arDataValid = arDataValid && bFound;
     }
     IVirtualMachine* newVM = BSTSingletonSDMBase_pinstanceS_GameVM->spField;
-    IVirtualMachine* oldVM = self->pVM;
+    IVirtualMachine* oldVM = pVM;
     if (newVM != oldVM)
     {
         if (newVM)
             _InterlockedIncrement(&newVM->refCount);
-        self->pVM = newVM;
+        pVM = newVM;
         if (oldVM && AtomicDecrement(&oldVM->refCount) == 0)
             delete oldVM;
     }
@@ -9748,6 +9749,7 @@ struct ScriptLogDispatch
 struct IVirtualMachine
 {
     const ScriptLogDispatch* dispatchTable;
+    void PostErrorToLogger(const char* text, uint32_t severity, uint32_t stackId);
 };
 
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
@@ -9756,14 +9758,14 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* message);
 void BSFixedString_ctor(const char** text);
 void BSFixedString_dtor(const char** text);
 
-void BSScript_IVirtualMachine_PostErrorToLogger_char_39_uint(IVirtualMachine* log, const char* text, uint32_t severity, uint32_t stackId)
+void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t stackId)
 {
     CachedErrorMessage message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.dispatchTable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     message.text = text;
     BSFixedString_ctor(&message.cachedText);
-    log->dispatchTable->reportError(log, &message, severity, stackId);
+    dispatchTable->reportError(this, &message, severity, stackId);
     BSFixedString_dtor(&message.cachedText);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -9789,6 +9791,7 @@ struct CachedErrorMessage
 struct IVirtualMachine
 {
     void** __vftable;  // +0x00
+    void PostErrorToLogger(const char* aFunctorOrString, unsigned int aStackID, int aSeverity);
 };
 
 // vftable of CachedErrorMessageImpl<char const *>.  // src: PDB 1.10.155
@@ -9801,7 +9804,7 @@ void BSFixedString_ctor(BSFixedString* self);           // BSFixedString ctor  /
 void BSFixedString_dtor(BSFixedString* self);           // BSFixedString dtor  // src: PDB 1.10.155
 }
 
-void BSScript_IVirtualMachine_PostErrorToLogger_char_45_uint(IVirtualMachine* self, const char* aFunctorOrString, unsigned int aStackID, int aSeverity)
+void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, unsigned int aStackID, int aSeverity)
 {
     CachedErrorMessage msg;
     BSScript_ICachedErrorMessage_ctor(&msg);
@@ -9810,8 +9813,8 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_45_uint(IVirtualMachine* se
     BSFixedString_ctor(&msg.sCachedValue);
 
     // PostCachedErrorToLogger is virtual, at slot 0x1e0 / 8 = 60.  // src: PDB 1.10.155
-    ((void(__fastcall*)(IVirtualMachine*, const CachedErrorMessage*, unsigned int, int))self->__vftable[60])(
-        self, &msg, aStackID, aSeverity);
+    ((void(__fastcall*)(IVirtualMachine*, const CachedErrorMessage*, unsigned int, int))__vftable[60])(
+        this, &msg, aStackID, aSeverity);
 
     BSFixedString_dtor(&msg.sCachedValue);
     BSScript_ICachedErrorMessage_dtor(&msg);
@@ -10031,14 +10034,15 @@ struct IVirtualMachine {
     virtual void slot58() = 0;
     virtual void slot59() = 0;
     virtual void report(MessageStorage* msg, int code, int flags) = 0;
+    void PostErrorToLogger(const char* message, int code, int flags);
 };
 
-void BSScript_IVirtualMachine_PostErrorToLogger_char_54_uint(IVirtualMachine* self, const char* message, int code, int flags) {
+void IVirtualMachine::PostErrorToLogger(const char* message, int code, int flags) {
     MessageStorage storage;
     BSScript_ICachedErrorMessage_ctor(&storage);
     new (&storage) BSScript::Internal::CachedErrorMessageImpl<const char*>(message);
     BSFixedString_ctor(&storage.cached);
-    self->report(&storage, code, flags);
+    report(&storage, code, flags);
     BSFixedString_dtor(&storage.cached);
     BSScript_ICachedErrorMessage_dtor(&storage);
 }

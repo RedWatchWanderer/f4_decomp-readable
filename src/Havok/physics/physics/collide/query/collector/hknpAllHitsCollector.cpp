@@ -32,11 +32,12 @@ struct hknpAllHitsCollector
     char pad[0x20];
     hknpCollisionResult* m_hits_m_data;
     int32_t m_hits_m_size;
+    void sortHits();
 };
 
-void hknpAllHitsCollector_sortHits(hknpAllHitsCollector* list)
+void hknpAllHitsCollector::sortHits()
 {
-    hkAlgorithm::sort<hknpCollisionResult>(list->m_hits_m_data, list->m_hits_m_size);
+    hkAlgorithm::sort<hknpCollisionResult>(m_hits_m_data, m_hits_m_size);
 }
 }   // namespace ns_hknpAllHitsCollector_sortHits
 

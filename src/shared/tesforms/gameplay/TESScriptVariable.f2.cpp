@@ -12,20 +12,21 @@ struct ScriptVariable {
     uint8_t data_bIsInteger;        // +0x08
     uint8_t m_pad009[7];
     uint8_t m_subField10[0x10]; // +0x10
+    bool Compare(ScriptVariable* other);
 };
 
 // Reports whether the objects differ.  src: reasoned name
-bool ScriptVariable_Compare(ScriptVariable* self, ScriptVariable* other)
+bool ScriptVariable::Compare(ScriptVariable* other)
 {
     if (!other)
         return true;
 
-    if (self->data_bIsInteger != other->data_bIsInteger)
+    if (data_bIsInteger != other->data_bIsInteger)
         return true;
-    if (self->data_uiID != other->data_uiID)
+    if (data_uiID != other->data_uiID)
         return true;
-    if (self->data_fValue != other->data_fValue)
+    if (data_fValue != other->data_fValue)
         return true;
 
-    return BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable(self->m_subField10, other->m_subField10) != 0;
+    return BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable(m_subField10, other->m_subField10) != 0;
 }

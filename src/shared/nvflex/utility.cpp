@@ -2783,6 +2783,7 @@ struct hknpShapeCollector {
     int32_t m_shapeTagPath_m_size;
     uint8_t unk184[0x28c];
     uint16_t entries[1];
+    void reset(const hkTransformf* source, int count);
 };
 
 extern __m128 g_vectorfConstants_3_m128_f32_0;
@@ -2792,43 +2793,43 @@ extern uint8_t g_vectorfConstants_29_m128_f32_0;
 
 bool hkMatrix3f_isApproximatelyEqualSimd(const hkTransformf* source, const uint8_t* param, hkSimdFloat32* local);
 
-void hknpShapeCollector_reset(hknpShapeCollector* object, const hkTransformf* source, int count)
+void hknpShapeCollector::reset(const hkTransformf* source, int count)
 {
-    object->m_shapeOut = 0;
-    (&object->m_parentShape)[0] = 0;
-    object->m_parentShapeKeyPath_m_key = -1;
-    object->m_parentShapeKeyPath_m_size = 0;
+    m_shapeOut = 0;
+    (&m_parentShape)[0] = 0;
+    m_parentShapeKeyPath_m_key = -1;
+    m_parentShapeKeyPath_m_size = 0;
 
     hkSimdFloat32 local;
     hkSimdFloat32* localArg = &local;
 
-    object->unk00 = source->unk00;
-    object->unk10 = source->unk10;
-    object->unk20 = source->unk20;
+    unk00 = source->unk00;
+    unk10 = source->unk10;
+    unk20 = source->unk20;
     __m128 last = source->unk30;
     const uint8_t* param = &g_vectorfConstants_29_m128_f32_0;
-    object->unk30 = last;
+    unk30 = last;
     __m128 vec4 = g_vectorfConstants_3_m128_f32_0;
-    object->m_shapeTagPath_m_size = 0;
-    object->m_flags = 8;
-    object->unk40 = vec4;
+    m_shapeTagPath_m_size = 0;
+    m_flags = 8;
+    unk40 = vec4;
 
     __m128 localValue = g_vectorfConstants_35_m128_f32_0;
     local.value = localValue;
 
     if (hkMatrix3f_isApproximatelyEqualSimd(source, param, localArg))
     {
-        object->m_flags |= 4;
+        m_flags |= 4;
         __m128 diff = _mm_sub_ps(source->unk30, g_vectorfConstants_2_m128_f32_0);
         __m128 absdiff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(diff), 1), 1));
         __m128 mask = _mm_cmple_ps(absdiff, g_vectorfConstants_35_m128_f32_0);
         if ((_mm_movemask_ps(mask) & 7) == 7)
-            object->m_flags |= 1;
+            m_flags |= 1;
     }
 
     uint16_t fill = 0xffff;
     for (int i = 0; i < count; ++i)
-        object->entries[i] = fill;
+        entries[i] = fill;
 }
 }   // namespace ns_hknpShapeCollector_reset
 

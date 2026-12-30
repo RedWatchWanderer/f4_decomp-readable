@@ -209,6 +209,8 @@ class bhkPhysicsSystem {
 public:
     char unk00[0x18];
     hknpPhysicsSystem* spSystemInstance; // 0x18
+public:
+    void ForEachBody();
 };
 
 class bhkNPCollisionObject {
@@ -246,16 +248,16 @@ struct BodyFunctor {
     }
 };
 
-void bhkPhysicsSystem_ForEachBody_lambda_d0384080(bhkPhysicsSystem* arSystem)
+void bhkPhysicsSystem::ForEachBody()
 {
-    hknpPhysicsSystem* system = arSystem->spSystemInstance;
+    hknpPhysicsSystem* system = spSystemInstance;
     if (!system)
         return;
     BodyFunctor functor;
     for (int i = 0; i < system->m_bodyIds.m_size; i++)
     {
         const hknpBodyId& id = system->m_bodyIds.m_data[i];
-        hknpBSWorld* pWorld = arSystem->spSystemInstance->m_world;
+        hknpBSWorld* pWorld = spSystemInstance->m_world;
         bhkNPCollisionObject* object = pWorld ? bhkNPCollisionObject::Getbhk(pWorld, id) : 0;
         functor(object);
     }

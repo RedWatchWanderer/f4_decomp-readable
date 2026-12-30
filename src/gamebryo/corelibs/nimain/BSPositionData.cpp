@@ -630,10 +630,11 @@ struct BSPositionData {
     uint64_t unk08;
     uint64_t m_kName;
     void* pData;
+    void* QDataForWrite();
 };
 
-void* BSPositionData_QDataForWrite(BSPositionData* self) {
-    return self->pData;
+void* BSPositionData::QDataForWrite() {
+    return pData;
 }
 }   // namespace ns_BSPositionData_QDataForWrite
 
@@ -645,10 +646,11 @@ struct BSPositionData {
     uint64_t m_kName;
     uint64_t pData;
     void* pSkinningData;
+    void* QSkinningDataForWrite();
 };
 
-void* BSPositionData_QSkinningDataForWrite(BSPositionData* self) {
-    return self->pSkinningData;
+void* BSPositionData::QSkinningDataForWrite() {
+    return pSkinningData;
 }
 }   // namespace ns_BSPositionData_QSkinningDataForWrite
 

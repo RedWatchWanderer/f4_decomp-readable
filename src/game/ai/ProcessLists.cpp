@@ -1809,14 +1809,15 @@ struct ProcessLists {
     BSSpinLock lock;
     uint8_t unk1d0[0x18];
     uint8_t sub1e8[8];
+    void ProcessSyncPositionQueue();
 };
 
 extern "C" void BSTArray_ConditionalRemove_SyncQueueObj(void* sub, uint64_t* out, uint8_t flag);
 
-void ProcessLists_ProcessSyncPositionQueue(ProcessLists* self) {
-    LockGuard guard(&self->lock);
+void ProcessLists::ProcessSyncPositionQueue() {
+    LockGuard guard(&lock);
     uint64_t val;
-    BSTArray_ConditionalRemove_SyncQueueObj(self->sub1e8, &val, 1);
+    BSTArray_ConditionalRemove_SyncQueueObj(sub1e8, &val, 1);
 }
 }   // namespace ns_ProcessLists_ProcessSyncPositionQueue
 
@@ -2315,11 +2316,12 @@ struct ProcessLists
 {
     uint8_t unknown000[0x1a0];
     Node RandomDialogueActorList;
+    bool IsInRandomDialogueActorList(const uint32_t& value);
 };
 
-bool ProcessLists_IsInRandomDialogueActorList(ProcessLists* object, const uint32_t& value)
+bool ProcessLists::IsInRandomDialogueActorList(const uint32_t& value)
 {
-    Node* node = &object->RandomDialogueActorList;
+    Node* node = &RandomDialogueActorList;
     if (node != nullptr)
     {
         uint32_t target = value;
@@ -4027,23 +4029,24 @@ struct ProcessLists {
     uint8_t pad0[0x118];
     ValueList MagicEffectA;
     BSSpinLock lock;
+    void UpdateMagicEffects(float afDeltaTime);
 };
 
 // src: PC_PDB_2019 0x140f0dc80
-void ProcessLists_UpdateMagicEffects(ProcessLists* self, float afDeltaTime)
+void ProcessLists::UpdateMagicEffects(float afDeltaTime)
 {
     float localValue = afDeltaTime;
     const uint32_t tid = imp_GetCurrentThreadId();
-    if (self->lock.owningThread == tid)
+    if (lock.owningThread == tid)
     {
-        _InterlockedIncrement((long*)&self->lock.lockCount);
+        _InterlockedIncrement((long*)&lock.lockCount);
     }
     else
     {
-        const bool acquired = _InterlockedCompareExchange((long*)&self->lock.lockCount, 1, 0) == 0;
+        const bool acquired = _InterlockedCompareExchange((long*)&lock.lockCount, 1, 0) == 0;
         if (acquired)
         {
-            self->lock.owningThread = tid;
+            lock.owningThread = tid;
             _mm_mfence();
         }
         else
@@ -4054,7 +4057,7 @@ void ProcessLists_UpdateMagicEffects(ProcessLists* self, float afDeltaTime)
 
     ReferenceEffect_bUpdating = 1;
 
-    ValueList* list = &self->MagicEffectA;
+    ValueList* list = &MagicEffectA;
     float* valuePtr = &localValue;
     BSTArray_ConditionalRemove_lambda_c12dc436(list, &valuePtr, true);
 
@@ -4065,7 +4068,7 @@ void ProcessLists_UpdateMagicEffects(ProcessLists* self, float afDeltaTime)
         BSTArrayBase_SetAllocSize(&list->base, functor, list->allocator.capacity, size, 8);
     }
 
-    self->lock.Unlock();
+    lock.Unlock();
     ReferenceEffect_bUpdating = 0;
 }
 }   // namespace ns_ProcessLists_UpdateMagicEffects
@@ -4802,6 +4805,7 @@ struct ProcessLists
     ActorHandle* HighActorHandleArray_pBuffer;   // 40
     uint64_t highActorCapacity;                // 48
     uint32_t HighActorHandleArray_iSize;                   // 50
+    void ClearCachedFactionFightReactions() const;
 };
 
 extern Actor* pPlayer_2;   // the player singleton
@@ -4811,10 +4815,10 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 // Actor::ClearCachedFactionFightReaction
 void Actor_ClearCachedFactionFightReaction_bool(Actor* apActor, bool abUnused);
 
-void ProcessLists_ClearCachedFactionFightReactions(const ProcessLists* apThis)
+void ProcessLists::ClearCachedFactionFightReactions() const
 {
-    ActorHandle* it = !apThis->HighActorHandleArray_iSize ? 0 : apThis->HighActorHandleArray_pBuffer;
-    ActorHandle* last = !apThis->HighActorHandleArray_iSize ? 0 : apThis->HighActorHandleArray_pBuffer + apThis->HighActorHandleArray_iSize;
+    ActorHandle* it = !HighActorHandleArray_iSize ? 0 : HighActorHandleArray_pBuffer;
+    ActorHandle* last = !HighActorHandleArray_iSize ? 0 : HighActorHandleArray_pBuffer + HighActorHandleArray_iSize;
     for (; it != last; ++it) {
         ActorHandle hactor = *it;
         ActorPtr spactor;
@@ -5709,15 +5713,16 @@ struct ProcessLists
     uint32_t* InitPackageLocationsQueue_pBuffer;
     uint8_t unk1b8[8];
     uint32_t InitPackageLocationsQueue_iSize;
+    bool QInInitPackageLocationQueue(const uint32_t* value) const;
 };
 
-bool ProcessLists_QInInitPackageLocationQueue(const ProcessLists* list, const uint32_t* value)
+bool ProcessLists::QInInitPackageLocationQueue(const uint32_t* value) const
 {
-    uint32_t count = list->InitPackageLocationsQueue_iSize;
+    uint32_t count = InitPackageLocationsQueue_iSize;
     uint32_t index = ~0u;
     for (uint32_t i = 0; i < count && index == ~0u; ++i)
     {
-        if (list->InitPackageLocationsQueue_pBuffer[i] == *value)
+        if (InitPackageLocationsQueue_pBuffer[i] == *value)
             index = i;
     }
     return index != ~0u;
@@ -5732,15 +5737,16 @@ struct ProcessLists
     uint32_t* InitAnimPositionQueue_pBuffer;
     uint8_t unk1d8[8];
     uint32_t InitAnimPositionQueue_iSize;
+    bool QInInitAnimationPositionQueue(const uint32_t* value) const;
 };
 
-bool ProcessLists_QInInitAnimationPositionQueue(const ProcessLists* list, const uint32_t* value)
+bool ProcessLists::QInInitAnimationPositionQueue(const uint32_t* value) const
 {
-    uint32_t count = list->InitAnimPositionQueue_iSize;
+    uint32_t count = InitAnimPositionQueue_iSize;
     uint32_t index = ~0u;
     for (uint32_t i = 0; i < count && index == ~0u; ++i)
     {
-        if (list->InitAnimPositionQueue_pBuffer[i] == *value)
+        if (InitAnimPositionQueue_pBuffer[i] == *value)
             index = i;
     }
     return index != ~0u;
@@ -6182,14 +6188,15 @@ struct ProcessLists {
     uint32_t fullyEnabledHighActorCount;  // 0x24
     uint8_t pad28[0x18];                  // 0x28
     ProcessHandleArray highActorHandles;  // 0x40
+    void CountFullyEnabledHighProcessActors();
 };
 
-void ProcessLists_CountFullyEnabledHighProcessActors(ProcessLists* list)
+void ProcessLists::CountFullyEnabledHighProcessActors()
 {
-    list->fullyEnabledHighActorCount = 0;
+    fullyEnabledHighActorCount = 0;
 
-    ActorHandle* it = list->highActorHandles.begin();
-    ActorHandle* end = list->highActorHandles.end();
+    ActorHandle* it = highActorHandles.begin();
+    ActorHandle* end = highActorHandles.end();
     while (it != end) {
         ActorHandle handle = *it;
         NiPointer<Actor> smart;
@@ -6203,7 +6210,7 @@ void ProcessLists_CountFullyEnabledHighProcessActors(ProcessLists* list)
                 && actor->IsHighProcess()
                 && actor->IsFullyEnabled())
             {
-                ++list->fullyEnabledHighActorCount;
+                ++fullyEnabledHighActorCount;
             }
             actor->refObject.DecRefCount();
         }
@@ -10229,16 +10236,17 @@ extern BSSpinLock ExtraInteraction_Lock;  // the lock these calls share
 struct ExtraInteraction {
     char unk00[0x18];
     char part[8];  // 18
+    void ForEach(void* argument);
 };
 
 void BSTArray_ForEach_lambda_4ce17ca0(void* part, void* argument) throw();  // the work done under the lock
 
 // src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
-void ExtraInteraction_ForEach_lambda_4ce17ca0(ExtraInteraction* owner, void* argument)
+void ExtraInteraction::ForEach(void* argument)
 {
     BSAutoSpinLock locker(&ExtraInteraction_Lock);
-    BSTArray_ForEach_lambda_4ce17ca0(owner->part, argument);
+    BSTArray_ForEach_lambda_4ce17ca0(part, argument);
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_4ce17ca0
 
@@ -10531,6 +10539,7 @@ struct ProcessLists {
     unsigned char unknown000[0xf8];
     unsigned char body[0x18];  // 0xf8
     BSSpinLock lock;           // 0x110
+    void ForEachGlobalEffect(void* argument);
 };
 
 // Takes the lock.  src: traced callee
@@ -10575,10 +10584,10 @@ struct ScopedLock
 };
 
 // Reloads the owner's body under its lock.  src: reasoned name
-void ProcessLists_ForEachGlobalEffect_lambda_3d53259c(ProcessLists* self, void* argument)
+void ProcessLists::ForEachGlobalEffect(void* argument)
 {
-    ScopedLock guard(&self->lock);
-    BSTArray_ForEach_lambda_3d53259c(&self->body, argument);
+    ScopedLock guard(&lock);
+    BSTArray_ForEach_lambda_3d53259c(&body, argument);
 }
 }   // namespace ns_ProcessLists_ForEachGlobalEffect_lambda_3d53259c
 
@@ -10657,6 +10666,7 @@ struct ProcessLists
     uint8_t recordState[0x118];
     RecordList MagicEffectA;
     BSSpinLock MagicEffectsLock;
+    void ForEachMagicTempEffect(const Record& record);
 };
 
 struct LockScope
@@ -10689,11 +10699,11 @@ struct LockScope
     }
 };
 
-void ProcessLists_ForEachMagicTempEffect_FindTempEffectFunctor(ProcessLists* owner, const Record& record)
+void ProcessLists::ForEachMagicTempEffect(const Record& record)
 {
     LockScope scope;
-    scope.Enter(owner->MagicEffectsLock);
-    BSTArray_ForEach_NiPointer_BSTempEffect_FindTempEffectFunctor_ProcessLists_2(&owner->MagicEffectA, record);
+    scope.Enter(MagicEffectsLock);
+    BSTArray_ForEach_NiPointer_BSTempEffect_FindTempEffectFunctor_ProcessLists_2(&MagicEffectA, record);
     scope.Leave();
 }
 }   // namespace ns_ProcessLists_ForEachMagicTempEffect_FindTempEffectFunctor
@@ -10782,16 +10792,17 @@ struct TESObjectCELL {
     BSTArrayBase entryCount;
     uint8_t field_84[0x3c];
     BSSpinLock lock;
+    int ForEachReference(void* context);
 };
 
-int TESObjectCELL_ForEachReference_ChangeProcessLevelFunctor(TESObjectCELL* owner, void* context)
+int TESObjectCELL::ForEachReference(void* context)
 {
-    BSSpinLock* lock = &owner->lock;
+    BSSpinLock* lock = &this->lock;
     BSSpinLock_Lock(lock, NULL);
 
     int result = 1;
-    for (uint32_t i = owner->entryCount.size - 1; static_cast<int>(i) >= 0 && result == 1; --i) {
-        void** entries = static_cast<void**>(owner->entries.data);
+    for (uint32_t i = entryCount.size - 1; static_cast<int>(i) >= 0 && result == 1; --i) {
+        void** entries = static_cast<void**>(this->entries.data);
         result = ChangeProcessLevelFunctor_operator_call(context, &entries[i]);
     }
 
@@ -10820,16 +10831,17 @@ struct TESObjectCELL {
     BSTArrayBase entryCount;
     uint8_t field_84[0x3c];
     BSSpinLock lock;
+    int ForEachReference(void* context);
 };
 
-int TESObjectCELL_ForEachReference_ProcessActorsAnimationPoseFunctor(TESObjectCELL* owner, void* context)
+int TESObjectCELL::ForEachReference(void* context)
 {
-    BSSpinLock* lock = &owner->lock;
+    BSSpinLock* lock = &this->lock;
     BSSpinLock_Lock(lock, NULL);
 
     int result = 1;
-    for (uint32_t i = owner->entryCount.size - 1; static_cast<int>(i) >= 0 && result == 1; --i) {
-        void** entries = static_cast<void**>(owner->entries.data);
+    for (uint32_t i = entryCount.size - 1; static_cast<int>(i) >= 0 && result == 1; --i) {
+        void** entries = static_cast<void**>(this->entries.data);
         result = ProcessActorsAnimationPoseFunctor_operator_call(context, &entries[i]);
     }
 
@@ -14075,9 +14087,10 @@ namespace ns_Actor_ForceLastSeenTime {
 struct Actor {
     char m_pad[0x478];
     int iLastSeenTime;
+    void ForceLastSeenTime(int v);
 };
 
-void Actor_ForceLastSeenTime(Actor* self, int v) { self->iLastSeenTime = v; }
+void Actor::ForceLastSeenTime(int v) { iLastSeenTime = v; }
 }   // namespace ns_Actor_ForceLastSeenTime
 
 // @f4 0x140f1ac00

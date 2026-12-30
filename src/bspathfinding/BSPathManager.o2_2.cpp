@@ -828,17 +828,18 @@ struct BSPathManager
 	char pad00[0x8];
 	unsigned __int64 UpdateTimer_iStartTime;
 	unsigned __int64 UpdateTimer_iTargetTime;
+    unsigned char CheckUpdateTime();
 };
 
 unsigned __int64 BSPrecisionTimer_GetTimer();
 
-unsigned char BSPathManager_CheckUpdateTime(BSPathManager* apThis)
+unsigned char BSPathManager::CheckUpdateTime()
 {
-	if (apThis->UpdateTimer_iTargetTime)
+	if (UpdateTimer_iTargetTime)
 	{
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
-	unsigned __int64 v0 = timer - apThis->UpdateTimer_iStartTime;
-	if ((__int64)(v0) > (__int64)apThis->UpdateTimer_iTargetTime)
+	unsigned __int64 v0 = timer - UpdateTimer_iStartTime;
+	if ((__int64)(v0) > (__int64)UpdateTimer_iTargetTime)
 	{
 	return 1;
 	}

@@ -562,6 +562,7 @@ struct BGSDecalManager
     uint32_t uiSkinnedDecalsThisFrame;                // 0x08
     char pad0c[0x2180 - 0x0c];
     Table DecalEmitterA;          // 0x2180
+    void UpdateDecals();
 };
 
 void BSTArray_ConditionalRemove_lambda_71b4343a(Table* table, BGSDecalManager** out, bool flag) throw();
@@ -575,10 +576,10 @@ inline void Reset(BGSDecalManager* self)
     BSTArray_ConditionalRemove_lambda_71b4343a(&self->DecalEmitterA, &result, true);
 }
 
-void BGSDecalManager_UpdateDecals(BGSDecalManager* self)
+void BGSDecalManager::UpdateDecals()
 {
-    Reset(self);
-    BGSDecalManager_UpdateDecalNodeA(self);
+    Reset(this);
+    BGSDecalManager_UpdateDecalNodeA(this);
 }
 }   // namespace ns_BGSDecalManager_UpdateDecals
 
@@ -779,6 +780,7 @@ struct BGSDecalManager
 {
     uint8_t unk00[0x21b8];
     void* kDecalA_pBuffer;
+    void RemoveStaticDecalsIntersecting(Holder* holder);
 };
 
 struct HandlePair
@@ -789,7 +791,7 @@ struct HandlePair
 
 void BSTArray_ConditionalRemove_lambda_b048149b(void* component, HandlePair* pair, bool flag);
 
-void BGSDecalManager_RemoveStaticDecalsIntersecting(BGSDecalManager* owner, Holder* holder)
+void BGSDecalManager::RemoveStaticDecalsIntersecting(Holder* holder)
 {
     TESObjectREFR* ref = holder->reference;
     uint32_t handle;
@@ -802,7 +804,7 @@ void BGSDecalManager_RemoveStaticDecalsIntersecting(BGSDecalManager* owner, Hold
     pair.first = TESObjectREFR_GetMultiBound(&handle);
     pair.second = holder->reference->unk460();
 
-    BSTArray_ConditionalRemove_lambda_b048149b(&owner->kDecalA_pBuffer, &pair, true);
+    BSTArray_ConditionalRemove_lambda_b048149b(&kDecalA_pBuffer, &pair, true);
 }
 }   // namespace ns_BGSDecalManager_RemoveStaticDecalsIntersecting
 
@@ -1124,21 +1126,22 @@ struct BGSDecalManager
 	Member2180_Object DecalEmitterA;
 	Member21b8_Object kDecalA;
 	Member21d8_Object kPermanentDecalA;
+    void RemoveAllDecalsFromCell(unsigned __int64 auiArg1);
 };
 
 void BSTArray_ConditionalRemove_lambda_c8617226(void*, void*, unsigned char);
 void BSTArray_ConditionalRemove_lambda_1a4c5243(void*, void*, unsigned char);
 void BSTArray_ConditionalRemove_lambda_5b5d2d1a(void*, void*, unsigned char);
 
-void BGSDecalManager_RemoveAllDecalsFromCell(BGSDecalManager* apThis, unsigned __int64 auiArg1)
+void BGSDecalManager::RemoveAllDecalsFromCell(unsigned __int64 auiArg1)
 {
 	Local8 kLocal8;
 	kLocal8.p0 = &auiArg1;
-	BSTArray_ConditionalRemove_lambda_c8617226(&apThis->kDecalA, &kLocal8, 1);
+	BSTArray_ConditionalRemove_lambda_c8617226(&kDecalA, &kLocal8, 1);
 	kLocal8.p0 = &auiArg1;
-	BSTArray_ConditionalRemove_lambda_1a4c5243(&apThis->kPermanentDecalA, &kLocal8, 1);
+	BSTArray_ConditionalRemove_lambda_1a4c5243(&kPermanentDecalA, &kLocal8, 1);
 	kLocal8.p0 = &auiArg1;
-	BSTArray_ConditionalRemove_lambda_5b5d2d1a(&apThis->DecalEmitterA, &kLocal8, 1);
+	BSTArray_ConditionalRemove_lambda_5b5d2d1a(&DecalEmitterA, &kLocal8, 1);
 }
 }   // namespace ns_BGSDecalManager_RemoveAllDecalsFromCell
 
@@ -1158,14 +1161,15 @@ struct BGSDecalManager {
 
     Item** begin() { return DecalNodeA_iSize == 0 ? 0 : DecalNodeA_pBuffer; }
     Item** end() { return DecalNodeA_iSize == 0 ? 0 : DecalNodeA_pBuffer + DecalNodeA_iSize; }
+    void FadeOldestSkinnedDecal();
 };
 
-void BGSDecalManager_FadeOldestSkinnedDecal(BGSDecalManager* self) {
+void BGSDecalManager::FadeOldestSkinnedDecal() {
     Item* best = 0;
     int bestValue = 0;
     uint32_t bestKey = 0xffffffff;
-    Item** it = self->begin();
-    Item** last = self->end();
+    Item** it = begin();
+    Item** last = end();
     for (; it != last; ++it) {
         uint32_t key = 0xffffffff;
         int value = BGSDecalNode_GetOldestSkinnedDecalCreationFrameIndex(*it, &key);
@@ -5727,12 +5731,13 @@ struct BSTempEffect {
     uint64_t unk10;
     uint64_t pCell;
     float fAge;
+    float GetAge();
 };
 
 // Returns the float at offset 0x20.
-float BSTempEffect_GetAge(BSTempEffect* self)
+float BSTempEffect::GetAge()
 {
-    return self->fAge;
+    return fAge;
 }
 }   // namespace ns_BSTempEffect_GetAge
 
@@ -5743,11 +5748,12 @@ struct BGSImpactData
 	char pad00[0xb5];
 	unsigned char ucLow : 1;
 	unsigned char ucField : 1;
+    bool GetAlphaBlending() const;
 };
 
-bool BGSImpactData_GetAlphaBlending(const BGSImpactData* apThis)
+bool BGSImpactData::GetAlphaBlending() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_BGSImpactData_GetAlphaBlending
 
@@ -5758,11 +5764,12 @@ struct DecalData
 	char pad00[0x1d];
 	unsigned char ucLow : 1;
 	unsigned char ucField : 1;
+    bool GetAlphaBlending() const;
 };
 
-bool DecalData_GetAlphaBlending(const DecalData* apThis)
+bool DecalData::GetAlphaBlending() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_DecalData_GetAlphaBlending
 
@@ -5790,11 +5797,12 @@ struct BGSImpactData
 	char pad00[0xb5];
 	unsigned char ucLow : 2;
 	unsigned char ucField : 1;
+    bool GetAlphaTesting() const;
 };
 
-bool BGSImpactData_GetAlphaTesting(const BGSImpactData* apThis)
+bool BGSImpactData::GetAlphaTesting() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_BGSImpactData_GetAlphaTesting
 
@@ -5805,11 +5813,12 @@ struct DecalData
 	char pad00[0x1d];
 	unsigned char ucLow : 2;
 	unsigned char ucField : 1;
+    bool GetAlphaTesting() const;
 };
 
-bool DecalData_GetAlphaTesting(const DecalData* apThis)
+bool DecalData::GetAlphaTesting() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_DecalData_GetAlphaTesting
 
@@ -5893,10 +5902,11 @@ struct BSTempEffect {
     uint64_t unk08;
     uint64_t unk10;
     void* pCell;
+    void* GetCell();
 };
 
-void* BSTempEffect_GetCell(BSTempEffect* self) {
-    return self->pCell;
+void* BSTempEffect::GetCell() {
+    return pCell;
 }
 }   // namespace ns_BSTempEffect_GetCell
 
@@ -5950,12 +5960,13 @@ struct BGSImpactData {
     uint64_t unk48;
     uint64_t unk50;
     float Data_fAngleThreshold;
+    float GetDecalAngleThreshold();
 };
 
 // Returns the float at offset 0x58.
-float BGSImpactData_GetDecalAngleThreshold(BGSImpactData* self)
+float BGSImpactData::GetDecalAngleThreshold()
 {
-    return self->Data_fAngleThreshold;
+    return Data_fAngleThreshold;
 }
 }   // namespace ns_BGSImpactData_GetDecalAngleThreshold
 
@@ -5964,9 +5975,10 @@ namespace ns_BGSImpactData_GetDecalColor {
 struct BGSImpactData {
     char m_pad[0xb8];
     int DData_Data_iColor;
+    int GetDecalColor();
 };
 
-int BGSImpactData_GetDecalColor(BGSImpactData* self) { return self->DData_Data_iColor; }
+int BGSImpactData::GetDecalColor() { return DData_Data_iColor; }
 }   // namespace ns_BGSImpactData_GetDecalColor
 
 // @f4 0x140187560
@@ -5975,10 +5987,11 @@ namespace ns_DecalData_GetDecalColor {
 struct DecalData {
     uint8_t unknown0[32];
     int Data_iColor;
+    int GetDecalColor();
 };
 
 // Reads the value through argument 1.
-int DecalData_GetDecalColor(DecalData* p) { return p->Data_iColor; }
+int DecalData::GetDecalColor() { return Data_iColor; }
 }   // namespace ns_DecalData_GetDecalColor
 
 // @f4 0x140187570
@@ -5997,11 +6010,12 @@ struct DecalData
 {
     uint32_t Data_fDecalMinWidth; // 00
     float Data_fDecalMaxWidth;    // 04
+    float GetDecalMaxWidth();
 };
 
-float DecalData_GetDecalMaxWidth(DecalData* object)
+float DecalData::GetDecalMaxWidth()
 {
-    return object->Data_fDecalMaxWidth;
+    return Data_fDecalMaxWidth;
 }
 }   // namespace ns_DecalData_GetDecalMaxWidth
 
@@ -6010,19 +6024,21 @@ namespace ns_BGSImpactData_GetDecalMinWidth {
 struct BGSImpactData {
     char m_pad_0x0[0x98];
     float DData_Data_fDecalMinWidth;
+    float GetDecalMinWidth();
 };
 
-float BGSImpactData_GetDecalMinWidth(BGSImpactData* self) { return self->DData_Data_fDecalMinWidth; }
+float BGSImpactData::GetDecalMinWidth() { return DData_Data_fDecalMinWidth; }
 }   // namespace ns_BGSImpactData_GetDecalMinWidth
 
 // @f4 0x1401875a0
 namespace ns_DecalData_GetDecalMinWidth {
 struct DecalData {
     float Data_fDecalMinWidth;
+    float GetDecalMinWidth();
 };
 
-float DecalData_GetDecalMinWidth(DecalData* self) {
-    return self->Data_fDecalMinWidth;
+float DecalData::GetDecalMinWidth() {
+    return Data_fDecalMinWidth;
 }
 }   // namespace ns_DecalData_GetDecalMinWidth
 
@@ -6044,10 +6060,11 @@ struct DecalData {
     uint64_t unk10;
     uint32_t Data_fParallaxScale;
     uint8_t Data_cParallaxPasses;
+    unsigned int GetDecalParallaxPasses();
 };
 
-unsigned int DecalData_GetDecalParallaxPasses(DecalData* self) {
-    return self->Data_cParallaxPasses;
+unsigned int DecalData::GetDecalParallaxPasses() {
+    return Data_cParallaxPasses;
 }
 }   // namespace ns_DecalData_GetDecalParallaxPasses
 
@@ -6058,12 +6075,13 @@ struct BGSImpactData {
     long long unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98;
     long long unkA0, unkA8;
     float DData_Data_fParallaxScale; // 0xB0
+    float GetDecalParallaxScale();
 };
 
 // src: reasoned â€” reads the float member at +0xB0.
-float BGSImpactData_GetDecalParallaxScale(BGSImpactData* self)
+float BGSImpactData::GetDecalParallaxScale()
 {
-    return self->DData_Data_fParallaxScale;
+    return DData_Data_fParallaxScale;
 }
 }   // namespace ns_BGSImpactData_GetDecalParallaxScale
 
@@ -6081,9 +6099,10 @@ namespace ns_BGSImpactData_GetDecalShininess {
 struct BGSImpactData {
     char m_pad_0x0[0xac];
     float DData_Data_fShininess;
+    float GetDecalShininess();
 };
 
-float BGSImpactData_GetDecalShininess(BGSImpactData* self) { return self->DData_Data_fShininess; }
+float BGSImpactData::GetDecalShininess() { return DData_Data_fShininess; }
 }   // namespace ns_BGSImpactData_GetDecalShininess
 
 // @f4 0x140187600
@@ -6112,10 +6131,11 @@ struct BGSImpactData {
     uint64_t unk58;
     uint64_t unk60;
     void* pDecalTextureSet;
+    void* GetDecalTextureSet();
 };
 
-void* BGSImpactData_GetDecalTextureSet(BGSImpactData* self) {
-    return self->pDecalTextureSet;
+void* BGSImpactData::GetDecalTextureSet() {
+    return pDecalTextureSet;
 }
 }   // namespace ns_BGSImpactData_GetDecalTextureSet
 
@@ -6126,11 +6146,12 @@ struct DecalData
 	char pad00[0x1d];
 	unsigned char ucLow : 3;
 	unsigned char ucField : 1;
+    bool GetDoNotSubdivide() const;
 };
 
-bool DecalData_GetDoNotSubdivide(const DecalData* apThis)
+bool DecalData::GetDoNotSubdivide() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_DecalData_GetDoNotSubdivide
 
@@ -6139,10 +6160,11 @@ namespace ns_BGSDecalEmitter_GetFinished {
 struct BGSDecalEmitter {
     uint32_t iDecalsToEmit;
     uint8_t bFinished;
+    unsigned int GetFinished();
 };
 
-unsigned int BGSDecalEmitter_GetFinished(BGSDecalEmitter* self) {
-    return self->bFinished;
+unsigned int BGSDecalEmitter::GetFinished() {
+    return bFinished;
 }
 }   // namespace ns_BGSDecalEmitter_GetFinished
 
@@ -6188,11 +6210,12 @@ struct BGSImpactData
 	char pad00[0xb5];
 	unsigned char ucLow : 4;
 	unsigned char ucField : 1;
+    bool GetMultiplicativeBlending() const;
 };
 
-bool BGSImpactData_GetMultiplicativeBlending(const BGSImpactData* apThis)
+bool BGSImpactData::GetMultiplicativeBlending() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_BGSImpactData_GetMultiplicativeBlending
 
@@ -6202,10 +6225,11 @@ namespace ns_NiAVObject_GetNoDecals {
 struct NiAVObject {
     char pad[0x108];
     uint64_t m_uFlags;
+    bool GetNoDecals();
 };
 
-bool NiAVObject_GetNoDecals(NiAVObject* holder) {
-    return ((holder->m_uFlags >> 10) & 1) != 0;
+bool NiAVObject::GetNoDecals() {
+    return ((m_uFlags >> 10) & 1) != 0;
 }
 }   // namespace ns_NiAVObject_GetNoDecals
 
@@ -6265,10 +6289,11 @@ struct BSTempEffectParticle {
     uint64_t unk20;
     uint64_t unk28;
     void* spParticleObject;
+    void* GetParticleObject();
 };
 
-void* BSTempEffectParticle_GetParticleObject(BSTempEffectParticle* self) {
-    return self->spParticleObject;
+void* BSTempEffectParticle::GetParticleObject() {
+    return spParticleObject;
 }
 }   // namespace ns_BSTempEffectParticle_GetParticleObject
 
@@ -6344,10 +6369,11 @@ struct BGSImpactData {
     uint64_t unk60;
     uint64_t pDecalTextureSet;
     void* pDecalTextureSet2;
+    void* GetSecondaryDecalTextureSet();
 };
 
-void* BGSImpactData_GetSecondaryDecalTextureSet(BGSImpactData* self) {
-    return self->pDecalTextureSet2;
+void* BGSImpactData::GetSecondaryDecalTextureSet() {
+    return pDecalTextureSet2;
 }
 }   // namespace ns_BGSImpactData_GetSecondaryDecalTextureSet
 
@@ -6388,8 +6414,10 @@ float BSTempEffectScreenSpaceDecal::BSTempEffectScreenSpaceDecal_GetWidth() cons
 
 // @f4 0x140187790
 namespace ns_NiAVObject_GetWorldBound {
-struct NiAVObject { char m_pad[1]; };
-NiAVObject* NiAVObject_GetWorldBound(NiAVObject* self) { return (NiAVObject*)((char*)self + 0xb0); }
+    struct NiAVObject { char m_pad[1];
+    NiAVObject* GetWorldBound();
+};
+NiAVObject* NiAVObject::GetWorldBound() { return (NiAVObject*)((char*)this + 0xb0); }
 }   // namespace ns_NiAVObject_GetWorldBound
 
 // @f4 0x1401877a0
@@ -6469,12 +6497,13 @@ namespace ns_DecalData_HasParallaxShadows {
 struct DecalData {
     void* f000; void* f008; void* f010; int f018; char f01c;
     unsigned char Data_cFlags;
+    bool HasParallaxShadows();
 };
 
 // src: reasoned - low bit of the byte at 0x1d
-bool DecalData_HasParallaxShadows(DecalData* self)
+bool DecalData::HasParallaxShadows()
 {
-    if (self->Data_cFlags & 1)
+    if (Data_cFlags & 1)
         return true;
     return false;
 }
@@ -6951,8 +6980,10 @@ void* BSResource_Entry_QData_NiPointer(UnkObject* self) {
 
 // @f4 0x140188170
 namespace ns_BGSDecalNode_QDecalA {
-struct BGSDecalNode { char m_pad[1]; };
-BGSDecalNode* BGSDecalNode_QDecalA(BGSDecalNode* self) { return (BGSDecalNode*)(self + 0x140); }
+    struct BGSDecalNode { char m_pad[1];
+    BGSDecalNode* QDecalA();
+};
+BGSDecalNode* BGSDecalNode::QDecalA() { return (BGSDecalNode*)(this + 0x140); }
 }   // namespace ns_BGSDecalNode_QDecalA
 
 // @f4 0x140188180
@@ -6960,9 +6991,10 @@ namespace ns_BSDeferredDecal_BSDFDecal_QDecalDepth {
 struct BSDFDecal {
     char m_pad_0x0[0xb8];
     float fDecalDepth;
+    float QDecalDepth();
 };
 
-float BSDeferredDecal_BSDFDecal_QDecalDepth(BSDFDecal* self) { return self->fDecalDepth; }
+float BSDFDecal::QDecalDepth() { return fDecalDepth; }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_QDecalDepth
 
 // @f4 0x140188190
@@ -6972,11 +7004,12 @@ struct BGSImpactData
 	char pad00[0xb5];
 	unsigned char ucLow : 3;
 	unsigned char ucField : 1;
+    bool QDecalDoNotSubdivide() const;
 };
 
-bool BGSImpactData_QDecalDoNotSubdivide(const BGSImpactData* apThis)
+bool BGSImpactData::QDecalDoNotSubdivide() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_BGSImpactData_QDecalDoNotSubdivide
 
@@ -6985,9 +7018,10 @@ namespace ns_BSDeferredDecal_BSDFDecal_QDecalHeight {
 struct BSDFDecal {
     char m_pad_0x0[0xb4];
     float fDecalHeight;
+    float QDecalHeight();
 };
 
-float BSDeferredDecal_BSDFDecal_QDecalHeight(BSDFDecal* self) { return self->fDecalHeight; }
+float BSDFDecal::QDecalHeight() { return fDecalHeight; }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_QDecalHeight
 
 // @f4 0x1401881b0
@@ -7006,10 +7040,11 @@ struct BSTempEffectGeometryDecal {
     uint64_t pOldIndex;
     uint64_t spParent;
     void* spDecalParent;
+    void* QDecalParent();
 };
 
-void* BSTempEffectGeometryDecal_QDecalParent(BSTempEffectGeometryDecal* self) {
-    return self->spDecalParent;
+void* BSTempEffectGeometryDecal::QDecalParent() {
+    return spDecalParent;
 }
 }   // namespace ns_BSTempEffectGeometryDecal_QDecalParent
 
@@ -7018,9 +7053,10 @@ namespace ns_BSDeferredDecal_BSDFDecal_QDecalWidth {
 struct BSDFDecal {
     char m_pad_0x0[0xb0];
     float fDecalWidth;
+    float QDecalWidth();
 };
 
-float BSDeferredDecal_BSDFDecal_QDecalWidth(BSDFDecal* self) { return self->fDecalWidth; }
+float BSDFDecal::QDecalWidth() { return fDecalWidth; }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_QDecalWidth
 
 // @f4 0x1401881d0
@@ -7066,10 +7102,11 @@ namespace ns_BSTempEffect_QEffectID {
 struct BSTempEffect {
     uint8_t unknown0[40];
     int uiEffectID;
+    int QEffectID();
 };
 
 // Reads the value through argument 1.
-int BSTempEffect_QEffectID(BSTempEffect* p) { return p->uiEffectID; }
+int BSTempEffect::QEffectID() { return uiEffectID; }
 }   // namespace ns_BSTempEffect_QEffectID
 
 // @f4 0x140188210
@@ -7078,10 +7115,11 @@ namespace ns_BSResource_FileID_QExt {
 struct FileID {
     uint8_t unknown0[4];
     int uiExt;
+    int QExt();
 };
 
 // Reads the value through argument 1.
-int BSResource_FileID_QExt(FileID* p) { return p->uiExt; }
+int FileID::QExt() { return uiExt; }
 }   // namespace ns_BSResource_FileID_QExt
 
 // @f4 0x140188220
@@ -7097,10 +7135,11 @@ struct BSShaderProperty {
     uint64_t kRenderPassList;
     uint64_t kDebugRenderPassList;
     void* pFadeNode;
+    void* QFadeNode();
 };
 
-void* BSShaderProperty_QFadeNode(BSShaderProperty* self) {
-    return self->pFadeNode;
+void* BSShaderProperty::QFadeNode() {
+    return pFadeNode;
 }
 }   // namespace ns_BSShaderProperty_QFadeNode
 
@@ -7153,11 +7192,12 @@ struct NiTexture
 	char pad00[0x42];
 	unsigned char ucLow : 1;
 	unsigned char ucField : 1;
+    bool QIsSRGB() const;
 };
 
-bool NiTexture_QIsSRGB(const NiTexture* apThis)
+bool NiTexture::QIsSRGB() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_NiTexture_QIsSRGB
 
@@ -7193,18 +7233,21 @@ struct DecalData {
     uint8_t lowNibble : 4;
     uint8_t flagBit4 : 1;
     uint8_t highBits : 3;
+    uint8_t QMultiplicativeBlending();
 };
 
 // Returns bit 4 of the flags byte.
-uint8_t DecalData_QMultiplicativeBlending(DecalData* object) {
-    return object->flagBit4;
+uint8_t DecalData::QMultiplicativeBlending() {
+    return flagBit4;
 }
 }   // namespace ns_DecalData_QMultiplicativeBlending
 
 // @f4 0x1401882c0
 namespace ns_BSDeferredDecal_BSDFDecal_QOrigin {
-struct BSDFDecal { char m_pad[1]; };
-BSDFDecal* BSDeferredDecal_BSDFDecal_QOrigin(BSDFDecal* self) { return (BSDFDecal*)((char*)self + 0xa0); }
+    struct BSDFDecal { char m_pad[1];
+    BSDFDecal* QOrigin();
+};
+BSDFDecal* BSDFDecal::QOrigin() { return (BSDFDecal*)((char*)this + 0xa0); }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_QOrigin
 
 // @f4 0x1401882d0
@@ -7213,10 +7256,11 @@ struct BGSDecalEmitter {
     uint64_t unk00;
     uint64_t pDecalImpactData;
     void* spParticleData;
+    void* QParticleData();
 };
 
-void* BGSDecalEmitter_QParticleData(BGSDecalEmitter* self) {
-    return self->spParticleData;
+void* BGSDecalEmitter::QParticleData() {
+    return spParticleData;
 }
 }   // namespace ns_BGSDecalEmitter_QParticleData
 
@@ -7238,10 +7282,11 @@ struct BSDFDecal {
     uint64_t spDynamicObject;
     uint64_t pMultibound;
     uint8_t unk70;
+    void* QProjection();
 };
 
-void* BSDeferredDecal_BSDFDecal_QProjection(BSDFDecal* self) {
-    return &self->unk70;
+void* BSDFDecal::QProjection() {
+    return &unk70;
 }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_QProjection
 
@@ -7250,9 +7295,10 @@ namespace ns_BSGeometry_QSkinInstance {
 struct BSGeometry {
     char m_pad_0x0[0x140];
     void* spSkinInstance;
+    void* QSkinInstance();
 };
 
-void* BSGeometry_QSkinInstance(BSGeometry* self) { return self->spSkinInstance; }
+void* BSGeometry::QSkinInstance() { return spSkinInstance; }
 }   // namespace ns_BSGeometry_QSkinInstance
 
 // @f4 0x140188300
@@ -7284,6 +7330,7 @@ struct BSTempEffectScreenSpaceDecal
 {
 	char pad00[0x38];
 	BSDFDecal* p38;
+    unsigned int QStencilRef();
 };
 
 struct BSDFDecal
@@ -7292,10 +7339,10 @@ struct BSDFDecal
 	unsigned short uiStencilRef;
 };
 
-unsigned int BSTempEffectScreenSpaceDecal_QStencilRef(BSTempEffectScreenSpaceDecal* apThis)
+unsigned int BSTempEffectScreenSpaceDecal::QStencilRef()
 {
 
-	return apThis->p38->uiStencilRef;
+	return p38->uiStencilRef;
 }
 }   // namespace ns_BSTempEffectScreenSpaceDecal_QStencilRef
 
@@ -7305,10 +7352,11 @@ namespace ns_BSGeometrySegmentData_QTotalNumPrimitives {
 struct BSGeometrySegmentData {
     uint8_t unknown0[52];
     int uiTotalNumPrimitives;
+    int QTotalNumPrimitives();
 };
 
 // Reads the value through argument 1.
-int BSGeometrySegmentData_QTotalNumPrimitives(BSGeometrySegmentData* p) { return p->uiTotalNumPrimitives; }
+int BSGeometrySegmentData::QTotalNumPrimitives() { return uiTotalNumPrimitives; }
 }   // namespace ns_BSGeometrySegmentData_QTotalNumPrimitives
 
 // @f4 0x140188340
@@ -7359,11 +7407,12 @@ struct BSTriShape {
     long long unk150;
     long long unk158;
     unsigned int TriangleCount;
+    unsigned int QTriangleCount();
 };
 
-unsigned int BSTriShape_QTriangleCount(BSTriShape* self)
+unsigned int BSTriShape::QTriangleCount()
 {
-    return self->TriangleCount;
+    return TriangleCount;
 }
 }   // namespace ns_BSTriShape_QTriangleCount
 
@@ -9163,10 +9212,11 @@ struct hknpRayCastQueryResult {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
+    void* getSurfaceNormal();
 };
 
-void* hknpRayCastQueryResult_getSurfaceNormal(hknpRayCastQueryResult* self) {
-    return &self->unk10;
+void* hknpRayCastQueryResult::getSurfaceNormal() {
+    return &unk10;
 }
 }   // namespace ns_hknpRayCastQueryResult_getSurfaceNormal
 

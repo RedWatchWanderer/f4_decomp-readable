@@ -33,12 +33,13 @@ struct hkbWorld
 {
     uint8_t pad0[0xe0];
     unsigned char me0; // +0xe0
+    void* getUp();
 };
 
 
-void* hkbWorld_getUp(hkbWorld* apArg1)
+void* hkbWorld::getUp()
 {
-    return &apArg1->me0;
+    return &me0;
 }
 }   // namespace ns_hkbWorld_getUp
 
@@ -256,15 +257,16 @@ struct PtrArray {
 struct hkbWorld {
     uint8_t unk00[0x30];
     PtrArray array;
+    void addListener(void* value);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, PtrArray* array, uint32_t allocatorTag);
 
-void hkbWorld_addListener(hkbWorld* owner, void* value)
+void hkbWorld::addListener(void* value)
 {
-    PtrArray* array = &owner->array;
+    PtrArray* array = &this->array;
 
     if (array->size == (array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
@@ -973,13 +975,14 @@ struct hkbWorld
 {
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
+    void getEventId(void* apArg2);
 };
 
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, __int64);
 
-void hkbWorld_getEventId(hkbWorld* apArg1, void* apArg2)
+void hkbWorld::getEventId(void* apArg2)
 {
-    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apArg1->m50, apArg2, -1);
+    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&m50, apArg2, -1);
 }
 }   // namespace ns_hkbWorld_getEventId
 
@@ -997,13 +1000,14 @@ struct hkbWorld
     uint64_t unk38;
     uint64_t* m_eventLinker_m_idToNameMap_m_data;
     int32_t m_eventLinker_m_idToNameMap_m_size;
+    uint64_t getEventName(int32_t index) const;
 };
 
-uint64_t hkbWorld_getEventName(const hkbWorld* array, int32_t index)
+uint64_t hkbWorld::getEventName(int32_t index) const
 {
-    if (index < 0 || index >= array->m_eventLinker_m_idToNameMap_m_size)
+    if (index < 0 || index >= m_eventLinker_m_idToNameMap_m_size)
         return 0;
-    return array->m_eventLinker_m_idToNameMap_m_data[index] & 0xfffffffffffffffe;
+    return m_eventLinker_m_idToNameMap_m_data[index] & 0xfffffffffffffffe;
 }
 }   // namespace ns_hkbWorld_getEventName
 
@@ -1064,13 +1068,14 @@ struct hkbWorld
     uint64_t unk60;
     uint64_t* m_variableLinker_m_idToNameMap_m_data;
     int32_t m_variableLinker_m_idToNameMap_m_size;
+    uint64_t getVariableName(int32_t index);
 };
 
-uint64_t hkbWorld_getVariableName(hkbWorld* array, int32_t index)
+uint64_t hkbWorld::getVariableName(int32_t index)
 {
-    if (index < 0 || index >= array->m_variableLinker_m_idToNameMap_m_size)
+    if (index < 0 || index >= m_variableLinker_m_idToNameMap_m_size)
         return 0;
-    return array->m_variableLinker_m_idToNameMap_m_data[index] & 0xfffffffffffffffe;
+    return m_variableLinker_m_idToNameMap_m_data[index] & 0xfffffffffffffffe;
 }
 }   // namespace ns_hkbWorld_getVariableName
 

@@ -470,11 +470,12 @@ struct hkcdDynamicAabbTree {
     uint64_t unk08;
     uint64_t unk10;
     Inner* m_treePtr;
+    void clear();
 };
 
-void hkcdDynamicAabbTree_clear(hkcdDynamicAabbTree* outer)
+void hkcdDynamicAabbTree::clear()
 {
-    Inner* inner = outer->m_treePtr;
+    Inner* inner = m_treePtr;
     int32_t count = inner->count;
     inner->size = 0;
     if (count >= 0)
@@ -515,11 +516,12 @@ struct hkcdDynamicAabbTree
 {
     char unk00[0x18];
     const void* m_treePtr;
+    void* queryAabb(void* out, hkArray<unsigned int, hkContainerTempAllocator>& arr);
 };
 
-void* hkcdDynamicAabbTree_queryAabb(hkcdDynamicAabbTree* src, void* out, hkArray<unsigned int, hkContainerTempAllocator>& arr)
+void* hkcdDynamicAabbTree::queryAabb(void* out, hkArray<unsigned int, hkContainerTempAllocator>& arr)
 {
-    const void* tree = src->m_treePtr;
+    const void* tree = m_treePtr;
     if (!tree)
     {
         *(int*)out = 1;

@@ -86,15 +86,16 @@ struct BSBoneLODTuple
 {
     uint32_t uiDistance;
     BSFixedString BoneName;
+    void LoadBinary(NiStream* reader);
 };
 
 void NiStream_LoadFixedString(NiStream* reader, BSFixedString* name);
 
-void BSBoneLODTuple_LoadBinary(BSBoneLODTuple* record, NiStream* reader)
+void BSBoneLODTuple::LoadBinary(NiStream* reader)
 {
     BinaryInput* input = reader->Input();
-    input->bytesRead += input->Read(&record->uiDistance, sizeof(record->uiDistance));
-    NiStream_LoadFixedString(reader, &record->BoneName);
+    input->bytesRead += input->Read(&uiDistance, sizeof(uiDistance));
+    NiStream_LoadFixedString(reader, &BoneName);
 }
 }   // namespace ns_BSBoneLODTuple_LoadBinary
 

@@ -603,6 +603,7 @@ struct CombatCoverLocation
 {
     unsigned char gap_00[0xa8];                 // +0x00: never looked at here
     unsigned int eActorStance;                      // +0xa8: the only storage this function reaches
+    bool HasCoverStance() const;
 };
 
 // Asks whether the stored value sits inside the closed range 2 through 5.  The value is read once and the
@@ -615,9 +616,9 @@ struct CombatCoverLocation
 // out by hand instead - even at the same length - lands the load in a different register and subtracts the
 // other way round.  Which side of the range the value comes from is not part of the question: read as a
 // signed number the same two ends fold the same way, so nothing here says how the field was declared.
-bool CombatCoverLocation_HasCoverStance(const CombatCoverLocation *self)
+bool CombatCoverLocation::HasCoverStance() const
 {
-    unsigned int value = self->eActorStance;
+    unsigned int value = eActorStance;
 
     return value >= 2 && value <= 5;
 }
@@ -993,9 +994,10 @@ namespace ns_CombatCoverLocation_QActive {
 struct CombatCoverLocation {
     char m_pad_0x0[0xac];
     unsigned Flags;
+    unsigned QActive();
 };
 
-unsigned CombatCoverLocation_QActive(CombatCoverLocation* self) { return (self->Flags >> 13) & 1; }
+unsigned CombatCoverLocation::QActive() { return (Flags >> 13) & 1; }
 }   // namespace ns_CombatCoverLocation_QActive
 
 // @f4 0x1410205e0
@@ -1172,12 +1174,13 @@ struct CombatCoverEdgeSegment
 	char pad00[0x8];
 	float f8;
 	float fc;
+    float QCenter();
 };
 
-float CombatCoverEdgeSegment_QCenter(CombatCoverEdgeSegment* apThis)
+float CombatCoverEdgeSegment::QCenter()
 {
 
-	return (apThis->fc + apThis->f8) * 0.5f;
+	return (fc + f8) * 0.5f;
 }
 }   // namespace ns_CombatCoverEdgeSegment_QCenter
 
@@ -1189,11 +1192,12 @@ extern uint32_t BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask;
 struct BSNavmeshCoverEdge {
     int usVertexArray;
     uint32_t uiData;
+    uint32_t QContinuous() const;
 };
 
-uint32_t BSNavmeshCoverEdge_QContinuous_CombatCoverUtilities(const BSNavmeshCoverEdge* holder)
+uint32_t BSNavmeshCoverEdge::QContinuous() const
 {
-    return (BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask | BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) & holder->uiData;
+    return (BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask | BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) & uiData;
 }
 }   // namespace ns_BSNavmeshCoverEdge_QContinuous_CombatCoverUtilities
 
@@ -1271,10 +1275,11 @@ struct CombatNavmeshCoverEdge {
     uint64_t unk28;
     uint32_t uiCoverKey;
     uint16_t usCoverEdgeIndex;
+    unsigned int QCoverEdgeIndex();
 };
 
-unsigned int CombatNavmeshCoverEdge_QCoverEdgeIndex(CombatNavmeshCoverEdge* self) {
-    return self->usCoverEdgeIndex;
+unsigned int CombatNavmeshCoverEdge::QCoverEdgeIndex() {
+    return usCoverEdgeIndex;
 }
 }   // namespace ns_CombatNavmeshCoverEdge_QCoverEdgeIndex
 
@@ -1366,10 +1371,11 @@ namespace ns_CombatCoverEdgeLocation_QCoverEdgeSegmentIndex {
 struct CombatCoverEdgeLocation {
     uint16_t usCoverEdgeIndex;
     uint16_t usCoverEdgeSegmentIndex;
+    unsigned int QCoverEdgeSegmentIndex();
 };
 
-unsigned int CombatCoverEdgeLocation_QCoverEdgeSegmentIndex(CombatCoverEdgeLocation* self) {
-    return self->usCoverEdgeSegmentIndex;
+unsigned int CombatCoverEdgeLocation::QCoverEdgeSegmentIndex() {
+    return usCoverEdgeSegmentIndex;
 }
 }   // namespace ns_CombatCoverEdgeLocation_QCoverEdgeSegmentIndex
 
@@ -1390,10 +1396,11 @@ struct CombatNavmeshCoverEdge
     int hEdge_iEdgeIndex;
     int unk2c;
     int uiCoverKey;
+    int QCoverKey() const;
 };
-int CombatNavmeshCoverEdge_QCoverKey(const CombatNavmeshCoverEdge* record)
+int CombatNavmeshCoverEdge::QCoverKey() const
 {
-    return record->uiCoverKey;
+    return uiCoverKey;
 }
 }   // namespace ns_CombatNavmeshCoverEdge_QCoverKey
 
@@ -1470,10 +1477,11 @@ struct CombatCoverSearchData {
     uint16_t unk2C;
     uint8_t ucActorStandCoverHeight;
     uint8_t ucActorCrouchCoverHeight;
+    unsigned int QCrouchCoverHeight();
 };
 
-unsigned int CombatCoverSearchData_QCrouchCoverHeight(CombatCoverSearchData* self) {
-    return self->ucActorCrouchCoverHeight;
+unsigned int CombatCoverSearchData::QCrouchCoverHeight() {
+    return ucActorCrouchCoverHeight;
 }
 }   // namespace ns_CombatCoverSearchData_QCrouchCoverHeight
 
@@ -1540,10 +1548,11 @@ struct CombatNavmeshCoverEdge {
     uint64_t unk08;
     uint64_t unk10;
     uint8_t unk18;
+    void* QEdge();
 };
 
-void* CombatNavmeshCoverEdge_QEdge(CombatNavmeshCoverEdge* self) {
-    return &self->unk18;
+void* CombatNavmeshCoverEdge::QEdge() {
+    return &unk18;
 }
 }   // namespace ns_CombatNavmeshCoverEdge_QEdge
 
@@ -1553,10 +1562,11 @@ struct CoverSegment {
     uint64_t unk00;
     uint16_t usStartIndex;
     uint16_t usEndIndex;
+    unsigned int QEndIndex();
 };
 
-unsigned int CoverSegment_QEndIndex(CoverSegment* self) {
-    return self->usEndIndex;
+unsigned int CoverSegment::QEndIndex() {
+    return usEndIndex;
 }
 }   // namespace ns_CoverSegment_QEndIndex
 
@@ -1807,11 +1817,12 @@ extern uint32_t BSNavmeshCoverEdgeBase_LOS_MASK_1_uiMask;
 struct BSNavmeshCoverEdge {
     int usVertexArray;
     uint32_t uiData;
+    uint32_t QHasLOS() const;
 };
 
-uint32_t BSNavmeshCoverEdge_QHasLOS_CombatCoverUtilities(const BSNavmeshCoverEdge* holder)
+uint32_t BSNavmeshCoverEdge::QHasLOS() const
 {
-    return (BSNavmeshCoverEdgeBase_LOS_MASK_1_uiMask | BSNavmeshCoverEdgeBase_LOS_MASK) & holder->uiData;
+    return (BSNavmeshCoverEdgeBase_LOS_MASK_1_uiMask | BSNavmeshCoverEdgeBase_LOS_MASK) & uiData;
 }
 }   // namespace ns_BSNavmeshCoverEdge_QHasLOS_CombatCoverUtilities
 
@@ -1826,10 +1837,11 @@ struct CombatCoverSearchData {
     uint32_t unk28;
     uint8_t ucActorMidCoverHeight;
     uint8_t ucActorHighCoverHeight;
+    unsigned int QHighCoverHeight();
 };
 
-unsigned int CombatCoverSearchData_QHighCoverHeight(CombatCoverSearchData* self) {
-    return self->ucActorHighCoverHeight;
+unsigned int CombatCoverSearchData::QHighCoverHeight() {
+    return ucActorHighCoverHeight;
 }
 }   // namespace ns_CombatCoverSearchData_QHighCoverHeight
 
@@ -1874,10 +1886,11 @@ struct CombatCoverSearchData {
     uint64_t unk20;
     uint16_t unk28;
     uint8_t ucActorLowCoverHeight;
+    unsigned int QLowCoverHeight();
 };
 
-unsigned int CombatCoverSearchData_QLowCoverHeight(CombatCoverSearchData* self) {
-    return self->ucActorLowCoverHeight;
+unsigned int CombatCoverSearchData::QLowCoverHeight() {
+    return ucActorLowCoverHeight;
 }
 }   // namespace ns_CombatCoverSearchData_QLowCoverHeight
 
@@ -1892,10 +1905,11 @@ struct CombatCoverSearchData {
     uint16_t unk28;
     uint8_t ucActorLowCoverHeight;
     uint8_t ucActorLowNarrowCoverHeight;
+    unsigned int QLowNarrowCoverHeight();
 };
 
-unsigned int CombatCoverSearchData_QLowNarrowCoverHeight(CombatCoverSearchData* self) {
-    return self->ucActorLowNarrowCoverHeight;
+unsigned int CombatCoverSearchData::QLowNarrowCoverHeight() {
+    return ucActorLowNarrowCoverHeight;
 }
 }   // namespace ns_CombatCoverSearchData_QLowNarrowCoverHeight
 
@@ -1937,10 +1951,11 @@ struct CombatCoverData {
     uint32_t eCoverType;
     uint8_t ucMinCoverHeight;
     uint8_t ucMaxCoverHeight;
+    unsigned int QMaxCoverHeight();
 };
 
-unsigned int CombatCoverData_QMaxCoverHeight(CombatCoverData* self) {
-    return self->ucMaxCoverHeight;
+unsigned int CombatCoverData::QMaxCoverHeight() {
+    return ucMaxCoverHeight;
 }
 }   // namespace ns_CombatCoverData_QMaxCoverHeight
 
@@ -1961,10 +1976,11 @@ struct CombatCoverSearchData {
     uint64_t unk20;
     uint32_t unk28;
     uint8_t ucActorMidCoverHeight;
+    unsigned int QMidCoverHeight();
 };
 
-unsigned int CombatCoverSearchData_QMidCoverHeight(CombatCoverSearchData* self) {
-    return self->ucActorMidCoverHeight;
+unsigned int CombatCoverSearchData::QMidCoverHeight() {
+    return ucActorMidCoverHeight;
 }
 }   // namespace ns_CombatCoverSearchData_QMidCoverHeight
 
@@ -1973,10 +1989,11 @@ namespace ns_CombatCoverData_QMinCoverHeight {
 struct CombatCoverData {
     uint32_t eCoverType;
     uint8_t ucMinCoverHeight;
+    unsigned int QMinCoverHeight();
 };
 
-unsigned int CombatCoverData_QMinCoverHeight(CombatCoverData* self) {
-    return self->ucMinCoverHeight;
+unsigned int CombatCoverData::QMinCoverHeight() {
+    return ucMinCoverHeight;
 }
 }   // namespace ns_CombatCoverData_QMinCoverHeight
 
@@ -1989,10 +2006,11 @@ struct CombatCoverSearchData {
     uint64_t unk18;
     uint64_t unk20;
     uint8_t ucActorMinCoverHeight;
+    unsigned int QMinCoverHeight();
 };
 
-unsigned int CombatCoverSearchData_QMinCoverHeight(CombatCoverSearchData* self) {
-    return self->ucActorMinCoverHeight;
+unsigned int CombatCoverSearchData::QMinCoverHeight() {
+    return ucActorMinCoverHeight;
 }
 }   // namespace ns_CombatCoverSearchData_QMinCoverHeight
 
@@ -2046,10 +2064,11 @@ struct CombatNavmeshCoverEdge {
     uint64_t unk08;
     uint64_t unk10;
     void* hEdge_pNavMesh;
+    void* QNavmesh();
 };
 
-void* CombatNavmeshCoverEdge_QNavmesh(CombatNavmeshCoverEdge* self) {
-    return self->hEdge_pNavMesh;
+void* CombatNavmeshCoverEdge::QNavmesh() {
+    return hEdge_pNavMesh;
 }
 }   // namespace ns_CombatNavmeshCoverEdge_QNavmesh
 
@@ -2063,10 +2082,11 @@ struct CombatCoverEdge {
     uint64_t unk20;
     uint64_t unk28;
     uint8_t unk30;
+    void* QNormal();
 };
 
-void* CombatCoverEdge_QNormal(CombatCoverEdge* self) {
-    return &self->unk30;
+void* CombatCoverEdge::QNormal() {
+    return &unk30;
 }
 }   // namespace ns_CombatCoverEdge_QNormal
 
@@ -2075,9 +2095,10 @@ namespace ns_CombatCoverLocation_QPartialCover {
 struct CombatCoverLocation {
     char m_pad_0x0[0xac];
     unsigned Flags;
+    unsigned QPartialCover();
 };
 
-unsigned CombatCoverLocation_QPartialCover(CombatCoverLocation* self) { return (self->Flags >> 10) & 1; }
+unsigned CombatCoverLocation::QPartialCover() { return (Flags >> 10) & 1; }
 }   // namespace ns_CombatCoverLocation_QPartialCover
 
 // @f4 0x141020ae0
@@ -2189,10 +2210,11 @@ struct CombatCoverSearchData {
     uint64_t unk48;
     uint64_t unk50;
     uint8_t unk58;
+    void* QSecondaryThreatArray();
 };
 
-void* CombatCoverSearchData_QSecondaryThreatArray(CombatCoverSearchData* self) {
-    return &self->unk58;
+void* CombatCoverSearchData::QSecondaryThreatArray() {
+    return &unk58;
 }
 }   // namespace ns_CombatCoverSearchData_QSecondaryThreatArray
 
@@ -2230,10 +2252,11 @@ struct CombatController
     int hTarget;
     int hLastTarget;
     int eCurrentStance;
+    int QStance() const;
 };
-int CombatController_QStance(const CombatController* record)
+int CombatController::QStance() const
 {
-    return record->eCurrentStance;
+    return eCurrentStance;
 }
 }   // namespace ns_CombatController_QStance
 
@@ -2242,10 +2265,11 @@ namespace ns_CoverSegment_QStartIndex {
 struct CoverSegment {
     uint64_t unk00;
     uint16_t usStartIndex;
+    unsigned int QStartIndex();
 };
 
-unsigned int CoverSegment_QStartIndex(CoverSegment* self) {
-    return self->usStartIndex;
+unsigned int CoverSegment::QStartIndex() {
+    return usStartIndex;
 }
 }   // namespace ns_CoverSegment_QStartIndex
 
@@ -2262,10 +2286,11 @@ struct CombatCoverSearchData {
     uint64_t unk38;
     uint64_t unk40;
     uint8_t unk48;
+    void* QThreatAimLocation();
 };
 
-void* CombatCoverSearchData_QThreatAimLocation(CombatCoverSearchData* self) {
-    return &self->unk48;
+void* CombatCoverSearchData::QThreatAimLocation() {
+    return &unk48;
 }
 }   // namespace ns_CombatCoverSearchData_QThreatAimLocation
 
@@ -2304,10 +2329,11 @@ struct CombatNavmeshSearchNode {
     uint64_t unk18;
     uint32_t fDistance;
     uint16_t usUserData;
+    unsigned int QUserData();
 };
 
-unsigned int CombatNavmeshSearchNode_QUserData(CombatNavmeshSearchNode* self) {
-    return self->usUserData;
+unsigned int CombatNavmeshSearchNode::QUserData() {
+    return usUserData;
 }
 }   // namespace ns_CombatNavmeshSearchNode_QUserData
 
@@ -2355,10 +2381,11 @@ struct CombatCoverSearchData {
     uint64_t unk20;
     uint8_t ucActorMinCoverHeight;
     uint8_t ucActorVeryLowCoverHeight;
+    unsigned int QVeryLowCoverHeight();
 };
 
-unsigned int CombatCoverSearchData_QVeryLowCoverHeight(CombatCoverSearchData* self) {
-    return self->ucActorVeryLowCoverHeight;
+unsigned int CombatCoverSearchData::QVeryLowCoverHeight() {
+    return ucActorVeryLowCoverHeight;
 }
 }   // namespace ns_CombatCoverSearchData_QVeryLowCoverHeight
 

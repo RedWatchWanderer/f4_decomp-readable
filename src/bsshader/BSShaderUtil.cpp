@@ -3641,16 +3641,17 @@ struct BSFadeNode
     Entry* kGeomArray_pBuffer;
     uint8_t unknown170[0x8];
     uint32_t kGeomArray_iSize;
+    void ForEachGeometry(const uint64_t& value);
 };
 
-void BSFadeNode_ForEachGeometry_lambda_0e61fceb(BSFadeNode* object, const uint64_t& value)
+void BSFadeNode::ForEachGeometry(const uint64_t& value)
 {
-    uint32_t count = object->kGeomArray_iSize;
+    uint32_t count = kGeomArray_iSize;
     Entry* last = 0;
     Entry* first = last;
     if (count != 0)
     {
-        first = object->kGeomArray_pBuffer;
+        first = kGeomArray_pBuffer;
         last = first + count;
     }
     for (Entry* entry = first; entry != last; ++entry)
@@ -5746,12 +5747,13 @@ struct GeometryGroup {
 struct BSBatchRenderer {
     char pad00[0x358];
     GeometryGroup* entries[1];  // 358
+    uint32_t GetGroupCount(int32_t index);
 };
 
 // The value at +0x1c of entry index of the pointer array at +0x358.
-uint32_t BSBatchRenderer_GetGroupCount(BSBatchRenderer* object, int32_t index)
+uint32_t BSBatchRenderer::GetGroupCount(int32_t index)
 {
-    return object->entries[index]->uiCount;
+    return entries[index]->uiCount;
 }
 }   // namespace ns_BSBatchRenderer_GetGroupCount
 
@@ -5760,12 +5762,13 @@ namespace ns_BSCombinedTriShape_GetNiTexture {
 struct BSCombinedTriShape {
     char pad00[0x198];
     void* entries[1];  // 198
+    void* GetNiTexture(uint32_t index);
 };
 
 // Returns entry index of the pointer array at +0x198.
-void* BSCombinedTriShape_GetNiTexture(BSCombinedTriShape* object, uint32_t index)
+void* BSCombinedTriShape::GetNiTexture(uint32_t index)
 {
-    return object->entries[index];
+    return entries[index];
 }
 }   // namespace ns_BSCombinedTriShape_GetNiTexture
 
@@ -5774,9 +5777,10 @@ namespace ns_BSShaderAccumulator_GetRenderMode {
 struct BSShaderAccumulator {
     char m_pad_0x0[0x560];
     int eRenderMode;
+    int GetRenderMode();
 };
 
-int BSShaderAccumulator_GetRenderMode(BSShaderAccumulator* self) { return self->eRenderMode; }
+int BSShaderAccumulator::GetRenderMode() { return eRenderMode; }
 }   // namespace ns_BSShaderAccumulator_GetRenderMode
 
 // @f4 0x142824bb0
@@ -5830,8 +5834,10 @@ void BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialSetup(uint64_t se
 
 // @f4 0x142824cc0
 namespace ns_NiCullingProcess_QCustomCullPlanes_BSShaderUtil {
-struct NiCullingProcess { char m_pad[1]; };
-NiCullingProcess* NiCullingProcess_QCustomCullPlanes_BSShaderUtil(NiCullingProcess* self) { return (NiCullingProcess*)(self + 0xac); }
+    struct NiCullingProcess { char m_pad[1];
+    NiCullingProcess* QCustomCullPlanes();
+};
+NiCullingProcess* NiCullingProcess::QCustomCullPlanes() { return (NiCullingProcess*)(this + 0xac); }
 }   // namespace ns_NiCullingProcess_QCustomCullPlanes_BSShaderUtil
 
 // @f4 0x142824cd0
@@ -5856,9 +5862,10 @@ namespace ns_BSLightingShaderMaterialGlowmap_QGlowTexture {
 struct BSLightingShaderMaterialGlowmap {
     char m_pad_0x0[0xc0];
     void* spGlowTexture;
+    void* QGlowTexture();
 };
 
-void* BSLightingShaderMaterialGlowmap_QGlowTexture(BSLightingShaderMaterialGlowmap* self) { return self->spGlowTexture; }
+void* BSLightingShaderMaterialGlowmap::QGlowTexture() { return spGlowTexture; }
 }   // namespace ns_BSLightingShaderMaterialGlowmap_QGlowTexture
 
 // @f4 0x142824cf0
@@ -5878,10 +5885,11 @@ struct BSLightingShaderMaterialBase {
     uint64_t spRimSoftLightingTexture;
     uint64_t spSmoothnessSpecMaskTexture;
     void* spLookupTexture;
+    void* QLookupTexture();
 };
 
-void* BSLightingShaderMaterialBase_QLookupTexture(BSLightingShaderMaterialBase* self) {
-    return self->spLookupTexture;
+void* BSLightingShaderMaterialBase::QLookupTexture() {
+    return spLookupTexture;
 }
 }   // namespace ns_BSLightingShaderMaterialBase_QLookupTexture
 
@@ -6022,10 +6030,11 @@ uint8_t BSCullingProcess::BSCullingProcess_QRecurseToGeometry()
 namespace ns_FindBloodDecalGeometryVisitor_QResult {
 struct FindBloodDecalGeometryVisitor {
     void* pResult;
+    void* QResult();
 };
 
-void* FindBloodDecalGeometryVisitor_QResult(FindBloodDecalGeometryVisitor* self) {
-    return self->pResult;
+void* FindBloodDecalGeometryVisitor::QResult() {
+    return pResult;
 }
 }   // namespace ns_FindBloodDecalGeometryVisitor_QResult
 
@@ -6034,9 +6043,10 @@ namespace ns_BSDFCompositeShader_QScreenTriShape {
 struct BSDFCompositeShader {
     char m_pad_0x0[0x120];
     void* spScreenTriShape;
+    void* QScreenTriShape();
 };
 
-void* BSDFCompositeShader_QScreenTriShape(BSDFCompositeShader* self) { return self->spScreenTriShape; }
+void* BSDFCompositeShader::QScreenTriShape() { return spScreenTriShape; }
 }   // namespace ns_BSDFCompositeShader_QScreenTriShape
 
 // @f4 0x142824d50
@@ -6149,11 +6159,12 @@ struct BSShadowLight {
     __int64 pLensFlare;
     __int64 unk190;
     Record* lShadowMapData_pBuffer;  // 0x198
+    int QShadowMap(uint32_t index);
 };
 
 // Returns the value field of the indexed record.  src: indexed table, stride 0xf0.
-int BSShadowLight_QShadowMap(BSShadowLight* self, uint32_t index) {
-    return self->lShadowMapData_pBuffer[index].value;
+int BSShadowLight::QShadowMap(uint32_t index) {
+    return lShadowMapData_pBuffer[index].value;
 }
 }   // namespace ns_BSShadowLight_QShadowMap
 
@@ -6162,9 +6173,10 @@ namespace ns_BSDFLightShader_QSphereShape {
 struct BSDFLightShader {
     char m_pad_0x0[0x128];
     void* spSphereShape;
+    void* QSphereShape();
 };
 
-void* BSDFLightShader_QSphereShape(BSDFLightShader* self) { return self->spSphereShape; }
+void* BSDFLightShader::QSphereShape() { return spSphereShape; }
 }   // namespace ns_BSDFLightShader_QSphereShape
 
 // @f4 0x142824d80

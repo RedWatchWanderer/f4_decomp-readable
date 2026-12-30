@@ -250,19 +250,20 @@ struct ExtraAnimGraphManager
     uint64_t pNext;
     uint64_t unk10;
     BSAnimationGraphManager* spAnimGraphMgr;
+    void SetAnimationGraphManager(BSAnimationGraphManager** source);
 };
 
-void ExtraAnimGraphManager_SetAnimationGraphManager(ExtraAnimGraphManager* holder, BSAnimationGraphManager** source)
+void ExtraAnimGraphManager::SetAnimationGraphManager(BSAnimationGraphManager** source)
 {
     BSAnimationGraphManager* incoming = *source;
-    BSAnimationGraphManager* previous = holder->spAnimGraphMgr;
+    BSAnimationGraphManager* previous = spAnimGraphMgr;
 
     if (incoming != previous)
     {
         if (incoming != 0)
             _InterlockedIncrement(&incoming->uiRefCount);
 
-        holder->spAnimGraphMgr = incoming;
+        spAnimGraphMgr = incoming;
 
         if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0)
             previous->Release(1);
@@ -432,23 +433,24 @@ struct ExtraDismemberedLimbs {
     EntryPayload** DismemberedLimbs_pBuffer;  // +0x20
     char pad28[8];
     uint32_t DismemberedLimbs_iSize;        // +0x30
+    bool CheckDismemberedLimbsIdentical(ExtraDismemberedLimbs* right);
 };
 
 // Reports whether two entry lists hold the same entries in the same order.
 // src: reasoned name
-bool ExtraDismemberedLimbs_CheckDismemberedLimbsIdentical(ExtraDismemberedLimbs* left, ExtraDismemberedLimbs* right)
+bool ExtraDismemberedLimbs::CheckDismemberedLimbsIdentical(ExtraDismemberedLimbs* right)
 {
-    if (right->sLimbs != left->sLimbs)
+    if (right->sLimbs != sLimbs)
         return false;
 
-    uint32_t count = left->DismemberedLimbs_iSize;
+    uint32_t count = DismemberedLimbs_iSize;
     if (right->DismemberedLimbs_iSize != count)
         return false;
 
     uint32_t i = 0;
     if (count != 0) {
         EntryPayload** pb = right->DismemberedLimbs_pBuffer;
-        EntryPayload** pa = left->DismemberedLimbs_pBuffer;
+        EntryPayload** pa = DismemberedLimbs_pBuffer;
         for (; i < count; ++i) {
             EntryPayload* a = pa[i];
             EntryPayload* b = pb[i];
@@ -1027,15 +1029,16 @@ struct REFR_LOCK {
     unsigned char unk00[0x10];
     unsigned char cFlags;  // 0x10
     unsigned int uiNumTries;   // 0x14
+    void SetLocked(bool set);
 };
 
-void REFR_LOCK_SetLocked(REFR_LOCK* self, bool set)
+void REFR_LOCK::SetLocked(bool set)
 {
     if (set) {
-        self->cFlags |= 1;
+        cFlags |= 1;
     } else {
-        self->cFlags &= 0xfe;
-        self->uiNumTries = 0;
+        cFlags &= 0xfe;
+        uiNumTries = 0;
     }
 }
 }   // namespace ns_REFR_LOCK_SetLocked
@@ -1645,20 +1648,21 @@ struct ExtraOwnership
 {
 	unsigned char base[0x18];
 	OWNERSHIP_DATA Data; // 0x18
+    void SetOwner(TESForm* apOwner);
 };
 
 // src: PDB 1.10.155 ExtraOwnership::SetOwner
-void ExtraOwnership_SetOwner(ExtraOwnership* apThis, TESForm* apOwner)
+void ExtraOwnership::SetOwner(TESForm* apOwner)
 {
 	if (apOwner != nullptr && apOwner->vtable->IsReference_2(apOwner) != nullptr)
 	{
-		apThis->Data.pOwner = nullptr;
-		apThis->Data.uiRefOwnerID = apOwner->iFormID;
+		Data.pOwner = nullptr;
+		Data.uiRefOwnerID = apOwner->iFormID;
 	}
 	else
 	{
-		apThis->Data.pOwner = apOwner;
-		apThis->Data.uiRefOwnerID = 0;
+		Data.pOwner = apOwner;
+		Data.uiRefOwnerID = 0;
 	}
 }
 }   // namespace ns_ExtraOwnership_SetOwner
@@ -1670,12 +1674,13 @@ struct ExtraOwnership
 	char pad00[0x18];
 	unsigned __int64 Data_pOwner;
 	int Data_uiRefOwnerID;
+    void SetOwnerFormID(unsigned int auiValue);
 };
 
-void ExtraOwnership_SetOwnerFormID(ExtraOwnership* apThis, unsigned int auiValue)
+void ExtraOwnership::SetOwnerFormID(unsigned int auiValue)
 {
-	apThis->Data_uiRefOwnerID = 0;
-	apThis->Data_pOwner = auiValue;
+	Data_uiRefOwnerID = 0;
+	Data_pOwner = auiValue;
 }
 }   // namespace ns_ExtraOwnership_SetOwnerFormID
 
@@ -2894,11 +2899,12 @@ struct ExtraUsedMarkers
     unsigned __int64 UsedMarkerArray_pBuffer;
     unsigned __int64 unk20;
     unsigned int UsedMarkerArray_iSize;
+    unsigned int HasUsedMarker() const;
 };
 
-unsigned int ExtraUsedMarkers_HasUsedMarker(const ExtraUsedMarkers* record)
+unsigned int ExtraUsedMarkers::HasUsedMarker() const
 {
-    return record->UsedMarkerArray_iSize > 0u;
+    return UsedMarkerArray_iSize > 0u;
 }
 }   // namespace ns_ExtraUsedMarkers_HasUsedMarker
 
@@ -3333,13 +3339,14 @@ struct ExtraData
 struct ExtraDistantData : ExtraData
 {
     NiPoint3 LandNormal;
+    void UpdateFromLand(NavigationMesh* mesh, const NavigationQuery& query);
 };
 
 bool TESObjectLAND_IsLoaded(const NavigationMesh* mesh);
 bool TESObjectLAND_GetLandNormal_TESLand(NavigationMesh* mesh, const NavigationQuery& query, NiPoint3* position,
                    NiPoint3* alternatePosition);
 
-void ExtraDistantData_UpdateFromLand(ExtraDistantData* placement, NavigationMesh* mesh, const NavigationQuery& query)
+void ExtraDistantData::UpdateFromLand(NavigationMesh* mesh, const NavigationQuery& query)
 {
     if (mesh && TESObjectLAND_IsLoaded(mesh))
     {
@@ -3347,9 +3354,9 @@ void ExtraDistantData_UpdateFromLand(ExtraDistantData* placement, NavigationMesh
         NiPoint3 alternatePosition;
         if (TESObjectLAND_GetLandNormal_TESLand(mesh, query, &position, &alternatePosition))
         {
-            placement->LandNormal.x = position.x;
-            placement->LandNormal.y = position.y;
-            placement->LandNormal.z = position.z;
+            LandNormal.x = position.x;
+            LandNormal.y = position.y;
+            LandNormal.z = position.z;
         }
     }
 }
@@ -3669,10 +3676,12 @@ namespace ns_ExtraLinkedRef_LinkedRef_IsTransient {
 extern void* WorkshopStackedItemParentObject_pForm;
 extern void* WorkshopAcousticSpaceKeyword_DO_pForm;
 
-struct LinkedRef { void* ptr; };
+    struct LinkedRef { void* ptr;
+    bool IsTransient();
+};
 
-bool ExtraLinkedRef_LinkedRef_IsTransient(LinkedRef* self) {
-    void* p = self->ptr;
+bool LinkedRef::IsTransient() {
+    void* p = ptr;
     void* a = WorkshopStackedItemParentObject_pForm;
     void* b = WorkshopAcousticSpaceKeyword_DO_pForm;
     if ((a && p == a) || (b && p == b))
@@ -4689,25 +4698,26 @@ struct ExtraReflectedRefs {
     uint32_t RefList_iAllocSize;
     uint32_t pad24;
     uint32_t RefList_iSize;
+    void AddReference(void* b);
 };
 
-void ExtraReflectedRefs_AddReference(ExtraReflectedRefs* a, void* b)
+void ExtraReflectedRefs::AddReference(void* b)
 {
     ContextGuard guard(0x5e);
     if (b) {
         uint64_t tmp;
         int* key = TESObjectREFR_GetHandle(b, &tmp);
         uint32_t found = 0xffffffff;
-        uint32_t n = a->RefList_iSize;
+        uint32_t n = RefList_iSize;
         for (uint32_t i = 0; i < n; i++) {
             if (found != 0xffffffff)
                 break;
-            if (a->RefList_pBuffer[i] == (uint32_t)*key)
+            if (RefList_pBuffer[i] == (uint32_t)*key)
                 found = i;
         }
         if (found == 0xffffffff) {
             int* k2 = TESObjectREFR_GetHandle(b, &tmp);
-            BSTArray_Add_ExtraDataObjects((uint8_t*)a + 0x18, k2);
+            BSTArray_Add_ExtraDataObjects((uint8_t*)this + 0x18, k2);
         }
     }
 }
@@ -5078,16 +5088,17 @@ struct ExtraWaterLightRefs
 {
 	char pad00[0x18];
 	Member18_Object k18;
+    void RemoveReference(unsigned __int64 auiArg1);
 };
 
 extern __declspec(thread) unsigned int etMemContextS;
 void BSSimpleList_TESObjectREFR_Remove(void*, void*, unsigned int, unsigned int);
 
-void ExtraWaterLightRefs_RemoveReference(ExtraWaterLightRefs* apThis, unsigned __int64 auiArg1)
+void ExtraWaterLightRefs::RemoveReference(unsigned __int64 auiArg1)
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x5e;
-	BSSimpleList_TESObjectREFR_Remove(&apThis->k18, &auiArg1, 0, 0);
+	BSSimpleList_TESObjectREFR_Remove(&k18, &auiArg1, 0, 0);
 	etMemContextS = v0;
 }
 }   // namespace ns_ExtraWaterLightRefs_RemoveReference
@@ -5270,6 +5281,7 @@ struct ExtraLitWaterRefs {
     uint64_t pNext;                     // +0x08
     uint64_t unk10;                     // +0x10
     ListEntry RefList;        // +0x18: list head
+    void RemoveReference(uint64_t key);
 };
 
 // Per-thread guard: .tls + 0x9c0 (template VA 0x146a8c9c0).
@@ -5280,11 +5292,11 @@ extern __declspec(thread) int etMemContextS[1];
 extern void BSSimpleList_TESObjectREFR_Remove(void* list, const void* key, void (*callback)(void*, void*), void* context);
 
 // src: reasoned name (guard-wrapped list removal, no RTTI provenance)
-void ExtraLitWaterRefs_RemoveReference(ExtraLitWaterRefs* self, uint64_t key)
+void ExtraLitWaterRefs::RemoveReference(uint64_t key)
 {
     int saved = etMemContextS[0];
     etMemContextS[0] = 0x5e;
-    BSSimpleList_TESObjectREFR_Remove(&self->RefList, &key, 0, 0);
+    BSSimpleList_TESObjectREFR_Remove(&RefList, &key, 0, 0);
     etMemContextS[0] = saved;
 }
 }   // namespace ns_ExtraLitWaterRefs_RemoveReference
@@ -5468,11 +5480,12 @@ struct Record380 {
 struct ExtraLevCreaModifier {
     unsigned char pad[0x18];
     int           eModifier; // 0x18
+    float GetMultiplier();
 };
 
 // src: value-type table lookup, with a default for out-of-range indices
-float ExtraLevCreaModifier_GetMultiplier_ExtraDataObjects(ExtraLevCreaModifier* self) {
-    int idx = self->eModifier;
+float ExtraLevCreaModifier::GetMultiplier() {
+    int idx = eModifier;
     Record380** table = (Record380**)pLevCreaModMult;
     if ((unsigned)idx <= 3) return table[idx]->f08;
     return real_3f800000;
@@ -5485,11 +5498,12 @@ namespace ns_ExtraLevCreaModifier_GetAllBelowForce {
 struct ExtraLevCreaModifier {
     unsigned char pad[0x18];
     int           eModifier; // 0x18
+    int GetAllBelowForce();
 };
 
 // src: map the value-type selector to a compact code
-int ExtraLevCreaModifier_GetAllBelowForce(ExtraLevCreaModifier* self) {
-    switch (self->eModifier) {
+int ExtraLevCreaModifier::GetAllBelowForce() {
+    switch (eModifier) {
     case 0: return 1;
     case 3: return 2;
     case 4: return 0;
@@ -5560,10 +5574,11 @@ struct ExtraPoison {
     uint64_t unk10;
     uint64_t unk18;
     void* pPoison;
+    void* QPoison();
 };
 
-void* ExtraPoison_QPoison(ExtraPoison* self) {
-    return self->pPoison;
+void* ExtraPoison::QPoison() {
+    return pPoison;
 }
 }   // namespace ns_ExtraPoison_QPoison
 
@@ -5576,6 +5591,7 @@ struct ExtraPoison
 {
 	char pad00[0x20];
 	unsigned __int64 pPoison;
+    void SetPoison(unsigned __int64 auiArg1);
 };
 
 struct Type
@@ -5590,9 +5606,9 @@ unsigned char TESForm_IsCreated(unsigned __int64);
 void BGSCreatedObjectManager_DecrementRef(unsigned __int64, unsigned __int64);
 void BGSCreatedObjectManager_IncrementRef(unsigned __int64, unsigned __int64);
 
-void ExtraPoison_SetPoison(ExtraPoison* apThis, unsigned __int64 auiArg1)
+void ExtraPoison::SetPoison(unsigned __int64 auiArg1)
 {
-	unsigned __int64 u202 = apThis->pPoison;
+	unsigned __int64 u202 = pPoison;
 	if (auiArg1 != u202)
 	{
 	if (u202)
@@ -5603,11 +5619,11 @@ void ExtraPoison_SetPoison(ExtraPoison* apThis, unsigned __int64 auiArg1)
 	Type* v1 = pSaveLoadGame;
 	if (!v1 || !((unsigned char)(v1->u360 >> 1) & 1))
 	{
-	BGSCreatedObjectManager_DecrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, apThis->pPoison);
+	BGSCreatedObjectManager_DecrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, pPoison);
 	}
 	}
 	}
-	apThis->pPoison = auiArg1;
+	pPoison = auiArg1;
 	if (auiArg1)
 	{
 	unsigned char created2 = TESForm_IsCreated(auiArg1);
@@ -5616,7 +5632,7 @@ void ExtraPoison_SetPoison(ExtraPoison* apThis, unsigned __int64 auiArg1)
 	Type* v2 = pSaveLoadGame;
 	if (!v2 || !((unsigned char)(pSaveLoadGame->u360 >> 1) & 1))
 	{
-	BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, apThis->pPoison);
+	BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, pPoison);
 	}
 	}
 	}
@@ -5694,13 +5710,14 @@ struct ExtraLastFinishedSequence
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void ReplaceSequenceName();
 };
 
 void BSFixedString_operator_shl(void*);
 
-void ExtraLastFinishedSequence_ReplaceSequenceName(ExtraLastFinishedSequence* apArg1)
+void ExtraLastFinishedSequence::ReplaceSequenceName()
 {
-    BSFixedString_operator_shl(&apArg1->m18);
+    BSFixedString_operator_shl(&m18);
 }
 }   // namespace ns_ExtraLastFinishedSequence_ReplaceSequenceName
 
@@ -6248,15 +6265,17 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void MemoryManager_Deallocate(void*, void*, void*);
-struct ExtraSavedAnimation { char pad[0x18]; void* field18; };
+    struct ExtraSavedAnimation { char pad[0x18]; void* field18;
+    void DeleteBuffer();
+};
 
-void ExtraSavedAnimation_DeleteBuffer(ExtraSavedAnimation* self)
+void ExtraSavedAnimation::DeleteBuffer()
 {
-    void* p = self->field18;
+    void* p = field18;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, nullptr);
-    self->field18 = nullptr;
+    field18 = nullptr;
 }
 }   // namespace ns_ExtraSavedAnimation_DeleteBuffer
 
@@ -6275,15 +6294,17 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void MemoryManager_Deallocate(void*, void*, void*);
-struct ExtraSavedHavokData { char pad[0x18]; void* field18; };
+    struct ExtraSavedHavokData { char pad[0x18]; void* field18;
+    void DeleteBuffer();
+};
 
-void ExtraSavedHavokData_DeleteBuffer(ExtraSavedHavokData* self)
+void ExtraSavedHavokData::DeleteBuffer()
 {
-    void* p = self->field18;
+    void* p = field18;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, nullptr);
-    self->field18 = nullptr;
+    field18 = nullptr;
 }
 }   // namespace ns_ExtraSavedHavokData_DeleteBuffer
 
@@ -6295,17 +6316,18 @@ struct ExtraFriendHits
 {
 	char pad00[0x28];
 	unsigned int Hits_iSize;
+    unsigned int GetHitCount();
 };
 
 extern __declspec(thread) unsigned int etMemContextS;
 void ExtraFriendHits_RemoveOldHits(ExtraFriendHits*);
 
-unsigned int ExtraFriendHits_GetHitCount(ExtraFriendHits* apThis)
+unsigned int ExtraFriendHits::GetHitCount()
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x5e;
-	ExtraFriendHits_RemoveOldHits(apThis);
-	unsigned int u282 = apThis->Hits_iSize;
+	ExtraFriendHits_RemoveOldHits(this);
+	unsigned int u282 = Hits_iSize;
 	etMemContextS = v0;
 	return u282;
 }
@@ -7041,17 +7063,18 @@ struct ExtraFactionChanges
     Entry* FactionChangesA_pBuffer;   // +0x20
     unsigned char pad28[8];     // +0x28..+0x2f
     unsigned int FactionChangesA_iSize;         // +0x30
+    bool GetIsInFaction(unsigned long long key);
 };
 
-bool ExtraFactionChanges_GetIsInFaction(ExtraFactionChanges* self, unsigned long long key)
+bool ExtraFactionChanges::GetIsInFaction(unsigned long long key)
 {
-    unsigned int count = self->FactionChangesA_iSize;
+    unsigned int count = FactionChangesA_iSize;
     Entry* end = 0;
     Entry* p = end;
 
     if (count != 0)
     {
-        p = self->FactionChangesA_pBuffer;
+        p = FactionChangesA_pBuffer;
         end = p + count;
     }
 
@@ -7128,16 +7151,17 @@ struct ExtraFactionChanges {
 
     Element* begin() const { return FactionChangesA_iSize ? FactionChangesA_pBuffer : nullptr; }
     Element* end() const { return FactionChangesA_iSize ? FactionChangesA_pBuffer + FactionChangesA_iSize : nullptr; }
+    bool GetFactionRank(const void* key, int* out) const;
 };
 
 // Looks up `key` and stores the element's value, or -1 when there is no such element.
-bool ExtraFactionChanges_GetFactionRank(const ExtraFactionChanges* self, const void* key, int* out) {
+bool ExtraFactionChanges::GetFactionRank(const void* key, int* out) const {
     *out = -1;
     Element* end = nullptr;
     Element* it = nullptr;
-    if (self->FactionChangesA_iSize) {
-        it = self->FactionChangesA_pBuffer;
-        end = self->FactionChangesA_pBuffer + self->FactionChangesA_iSize;
+    if (FactionChangesA_iSize) {
+        it = FactionChangesA_pBuffer;
+        end = FactionChangesA_pBuffer + FactionChangesA_iSize;
     }
     bool found = false;
     for (; it != end; ++it) {
@@ -7270,16 +7294,17 @@ struct RADIO_DATA
     uint32_t fMinWeakSignalRange;
     uint32_t fMaxWeakSignalRange;
     uint8_t bIgnoreDistanceCheck;
+    void Copy(RADIO_DATA* src);
 };
 
-void RADIO_DATA_Copy(RADIO_DATA* dst, RADIO_DATA* src)
+void RADIO_DATA::Copy(RADIO_DATA* src)
 {
     if (src)
     {
-        dst->fRadioStation = src->fRadioStation;
-        dst->fMinWeakSignalRange = src->fMinWeakSignalRange;
-        dst->fMaxWeakSignalRange = src->fMaxWeakSignalRange;
-        dst->bIgnoreDistanceCheck = src->bIgnoreDistanceCheck;
+        fRadioStation = src->fRadioStation;
+        fMinWeakSignalRange = src->fMinWeakSignalRange;
+        fMaxWeakSignalRange = src->fMaxWeakSignalRange;
+        bIgnoreDistanceCheck = src->bIgnoreDistanceCheck;
     }
 }
 }   // namespace ns_RADIO_DATA_Copy
@@ -8065,9 +8090,10 @@ namespace ns_ExtraGuardedRefData_IsEmpty {
 struct ExtraGuardedRefData {
     char m_pad_0x0[0x28];
     int Guards_iSize;
+    bool IsEmpty();
 };
 
-bool ExtraGuardedRefData_IsEmpty(ExtraGuardedRefData* self) { return self->Guards_iSize == 0; }
+bool ExtraGuardedRefData::IsEmpty() { return Guards_iSize == 0; }
 }   // namespace ns_ExtraGuardedRefData_IsEmpty
 
 // @f4 0x1400be3c0
@@ -8117,6 +8143,7 @@ struct ExtraGuardedRefData
     void* pNext;
     PendingActorUpdateStorage storage;
     uint32_t Guards_iSize;
+    void NotifyGuardsAboutActivation(UpdateContext* context, TESObjectREFR* target) const;
 };
 
 extern uint64_t appTimer_uiLastTime;
@@ -8124,11 +8151,11 @@ extern uint64_t appTimer_uiLastTime;
 TESObjectREFR* TESForm_GetFormByNumericID(uint32_t formId);
 void AIProcess_NotifyGuardAboutActivation(ActorState* state, Actor* actor, TESObjectREFR* target, UpdateContext* context, bool forceUpdate);
 
-void ExtraGuardedRefData_NotifyGuardsAboutActivation(const ExtraGuardedRefData* updates, UpdateContext* context, TESObjectREFR* target)
+void ExtraGuardedRefData::NotifyGuardsAboutActivation(UpdateContext* context, TESObjectREFR* target) const
 {
-    for (uint32_t index = 0; index < updates->Guards_iSize; ++index)
+    for (uint32_t index = 0; index < Guards_iSize; ++index)
     {
-        const PendingActorUpdate& update = updates->storage.entries[index];
+        const PendingActorUpdate& update = storage.entries[index];
         if (update.timestamp - appTimer_uiLastTime < 500 || update.forceUpdate)
         {
             TESObjectREFR* form = TESForm_GetFormByNumericID(update.formId);
@@ -8203,13 +8230,14 @@ struct GuardInfo
     uint32_t GuardFormID;
     uint64_t iGuardActiveTimeStamp;
     uint8_t bOldStyleGuardPackage;
+    void SaveGame(BGSSaveFormBuffer* buffer) const;
 };
 
-void ExtraGuardedRefData_GuardInfo_SaveGame(const GuardInfo* reference, BGSSaveFormBuffer* buffer)
+void GuardInfo::SaveGame(BGSSaveFormBuffer* buffer) const
 {
-    BGSSaveGameBuffer_SaveFormID(buffer, reference->GuardFormID, 0);
-    buffer->Write(reference->iGuardActiveTimeStamp);
-    buffer->Write(reference->bOldStyleGuardPackage);
+    BGSSaveGameBuffer_SaveFormID(buffer, GuardFormID, 0);
+    buffer->Write(iGuardActiveTimeStamp);
+    buffer->Write(bOldStyleGuardPackage);
 }
 }   // namespace ns_ExtraGuardedRefData_GuardInfo_SaveGame
 
@@ -8533,10 +8561,11 @@ struct ExtraSayToTopicInfo {
     uint64_t pNext;
     uint64_t unk10;
     void* pTopic;
+    void SetTopic(void* value);
 };
 
-void ExtraSayToTopicInfo_SetTopic(ExtraSayToTopicInfo* self, void* value) {
-    self->pTopic = value;
+void ExtraSayToTopicInfo::SetTopic(void* value) {
+    pTopic = value;
 }
 }   // namespace ns_ExtraSayToTopicInfo_SetTopic
 
@@ -8819,10 +8848,11 @@ struct ExtraFollowerSwimBreadcrumbs {
     uint64_t unk20;
     uint64_t unk28;
     void* CrumbList_m_item;
+    void* GetFirstCrumb();
 };
 
-void* ExtraFollowerSwimBreadcrumbs_GetFirstCrumb(ExtraFollowerSwimBreadcrumbs* self) {
-    return self->CrumbList_m_item;
+void* ExtraFollowerSwimBreadcrumbs::GetFirstCrumb() {
+    return CrumbList_m_item;
 }
 }   // namespace ns_ExtraFollowerSwimBreadcrumbs_GetFirstCrumb
 
@@ -8996,17 +9026,18 @@ struct ExtraAliasInstanceArray {
     char header[0x18];
     char items[0x18];
     BSReadWriteLock lock;
+    void RemoveAlias(void* item);
 };
 
 void BSTArray_ConditionalRemove_BGSRefAliasInstanceData(void* items, void** item, uint32_t flags) throw();
 
 // src: reasoned name (adds an item to the list under its write lock, in memory context 0x5e)
-void ExtraAliasInstanceArray_RemoveAlias(ExtraAliasInstanceArray* list, void* item)
+void ExtraAliasInstanceArray::RemoveAlias(void* item)
 {
     ScopedMemoryContext context(0x5e);
-    BSWriteLockerB0 locker(&list->lock);
+    BSWriteLockerB0 locker(&lock);
     void* entry = item;
-    BSTArray_ConditionalRemove_BGSRefAliasInstanceData(list->items, &entry, 0);
+    BSTArray_ConditionalRemove_BGSRefAliasInstanceData(items, &entry, 0);
 }
 }   // namespace ns_ExtraAliasInstanceArray_RemoveAlias
 
@@ -10255,6 +10286,7 @@ struct ExtraTextDisplayData
     void* pOwnerQuest;           // 0x28
     uint32_t uiOwnerInstance;        // 0x30
     void* pTextPairA;          // 0x38
+    void ReplaceTagsInString(void* target);
 };
 
 extern "C" void BGSQuestInstanceText_ParseString(void* target, void* payload, uint32_t flags);
@@ -10262,14 +10294,14 @@ extern "C" void ReplaceTagsWithText_TextPairParserFunc(void* target, void* paylo
 
 // Forwards both payloads of the owner to the given target.
 // src: reasoned name
-void ExtraTextDisplayData_ReplaceTagsInString(ExtraTextDisplayData* self, void* target)
+void ExtraTextDisplayData::ReplaceTagsInString(void* target)
 {
-    if (self->pOwnerQuest != NULL)
-        BGSQuestInstanceText_ParseString(target, self->pOwnerQuest, self->uiOwnerInstance);
+    if (pOwnerQuest != NULL)
+        BGSQuestInstanceText_ParseString(target, pOwnerQuest, uiOwnerInstance);
 
-    if (self->pTextPairA != NULL)
+    if (pTextPairA != NULL)
     {
-        void* payload = self->pTextPairA;
+        void* payload = pTextPairA;
         ReplaceTagsWithText_TextPairParserFunc(target, &payload);
     }
 }
@@ -10292,12 +10324,13 @@ struct Array {
 struct ExtraTextDisplayData {
     uint8_t pad0[0x38];
     Array* pTextPairA;
+    void* GetTextPairValue(void** key);
 };
 
-void* ExtraTextDisplayData_GetTextPairValue(ExtraTextDisplayData* holder, void** key)
+void* ExtraTextDisplayData::GetTextPairValue(void** key)
 {
     void* result = 0;
-    Array* arr = holder->pTextPairA;
+    Array* arr = pTextPairA;
     if (arr) {
         Item* it = arr->size == 0 ? 0 : arr->data;
         Item* last = arr->size == 0 ? 0 : arr->data + arr->size;
@@ -10789,20 +10822,21 @@ struct ExtraAttachedArrows3D
     uint8_t unknown02c[0x4];
     uint16_t usNextStorage;
     uint16_t usOldestStorage;
+    void Add(uint32_t flags, uint32_t source);
 };
 
 bool ExtraAttachedArrows3D_DataItem_ReplaceWith(DataItem* element, uint32_t flags, uint32_t source);
 
-void ExtraAttachedArrows3D_Add(ExtraAttachedArrows3D* object, uint32_t flags, uint32_t source)
+void ExtraAttachedArrows3D::Add(uint32_t flags, uint32_t source)
 {
-    DataItem* element = &object->DataArray_pBuffer[object->usNextStorage];
+    DataItem* element = &DataArray_pBuffer[usNextStorage];
     if (ExtraAttachedArrows3D_DataItem_ReplaceWith(element, flags, source))
     {
-        if (++object->usOldestStorage == object->DataArray_iSize)
-            object->usOldestStorage = 0;
+        if (++usOldestStorage == DataArray_iSize)
+            usOldestStorage = 0;
     }
-    if (++object->usNextStorage == object->DataArray_iSize)
-        object->usNextStorage = 0;
+    if (++usNextStorage == DataArray_iSize)
+        usNextStorage = 0;
 }
 }   // namespace ns_ExtraAttachedArrows3D_Add
 
@@ -10821,6 +10855,7 @@ struct ExtraAttachedArrows3D
     uint8_t pad2c[0x4];
     unsigned short usNextStorage; // +0x30
     unsigned short usOldestStorage; // +0x32
+    void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
 struct Object2
@@ -10840,12 +10875,12 @@ void* ExtraAttachedArrows3D_DataItem_SaveGame(void*, void*);
 void* BGSSaveGameBuffer_SaveVariableSizedValue(void*, int);
 void* BGSSaveGameBuffer_ExpandBuffer(void*, int);
 
-void ExtraAttachedArrows3D_SaveGame(ExtraAttachedArrows3D* apThis, BGSSaveFormBuffer* apSaveGameBuffer)
+void ExtraAttachedArrows3D::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     int value;
-    if (&apThis->m18 != 0)
+    if (&m18 != 0)
     {
-        value = apThis->m28;
+        value = m28;
     }
     else
     {
@@ -10860,7 +10895,7 @@ void ExtraAttachedArrows3D_SaveGame(ExtraAttachedArrows3D* apThis, BGSSaveFormBu
         unsigned __int64 cur2 = (unsigned int)value;
         do
         {
-            Object2* sub = (Object2*)&apThis->m18;
+            Object2* sub = (Object2*)&m18;
             ExtraAttachedArrows3D_DataItem_SaveGame((uint8_t*)sub->m0 + cur, apSaveGameBuffer);
             cur = cur + 0x18;
             cur2 = cur2 - 1;
@@ -10869,11 +10904,11 @@ void ExtraAttachedArrows3D_SaveGame(ExtraAttachedArrows3D* apThis, BGSSaveFormBu
         value8 = cur2;
     }
     int value12 = apSaveGameBuffer->m14 + 2;
-    int value13 = apThis->usNextStorage;
+    int value13 = usNextStorage;
     if (((unsigned int)(apSaveGameBuffer->m14 + 2)) > apSaveGameBuffer->m10)
     {
         int value9 = apSaveGameBuffer->m14 + 2;
-        int usNextStorage2 = apThis->usNextStorage;
+        int usNextStorage2 = usNextStorage;
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, apSaveGameBuffer->m14 + 2);
         value12 = value9;
         value13 = usNextStorage2;
@@ -10881,10 +10916,10 @@ void ExtraAttachedArrows3D_SaveGame(ExtraAttachedArrows3D* apThis, BGSSaveFormBu
     void* value15 = apSaveGameBuffer->m8;
     (*(unsigned short*)((uint8_t*)apSaveGameBuffer->m8 + ((unsigned int)apSaveGameBuffer->m14))) = value13;
     apSaveGameBuffer->m14 = value12;
-    int value18 = apThis->usOldestStorage;
+    int value18 = usOldestStorage;
     if (((unsigned int)(value12 + 2)) > apSaveGameBuffer->m10)
     {
-        int usOldestStorage2 = apThis->usOldestStorage;
+        int usOldestStorage2 = usOldestStorage;
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, value12 + 2);
         value18 = usOldestStorage2;
     }
@@ -10907,6 +10942,7 @@ struct ExtraAttachedArrows3D {
     char pad20[0x10];
     uint16_t usNextStorage;     // +0x30
     uint16_t usOldestStorage;     // +0x32
+    void LoadGame(void* reader);
 };
 
 extern "C" int32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* reader);
@@ -10916,22 +10952,22 @@ extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* reader, void* destination
 
 // Reads the element array and the two trailing words from the stream.
 // src: reasoned name
-void ExtraAttachedArrows3D_LoadGame(ExtraAttachedArrows3D* self, void* reader)
+void ExtraAttachedArrows3D::LoadGame(void* reader)
 {
     uint32_t count = (uint32_t)BGSLoadGameBuffer_LoadVariableSizedValue(reader);
-    BSTArray_ExtraAttachedArrows3D_DataItem_BSTArrayHeapAllocator_SetSize(&self->DataArray_pBuffer, count);
+    BSTArray_ExtraAttachedArrows3D_DataItem_BSTArrayHeapAllocator_SetSize(&DataArray_pBuffer, count);
 
     if (count != 0) {
         uint64_t offset = 0;
         uint64_t remaining = count;
         do {
-            ExtraAttachedArrows3D_DataItem_LoadGame((DataItem*)((char*)self->DataArray_pBuffer + offset), reader);
+            ExtraAttachedArrows3D_DataItem_LoadGame((DataItem*)((char*)DataArray_pBuffer + offset), reader);
             offset += sizeof(DataItem);
         } while (--remaining != 0);
     }
 
-    BGSLoadGameBuffer_LoadDataEndian(reader, &self->usNextStorage, 2, 2);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &self->usOldestStorage, 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &usNextStorage, 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &usOldestStorage, 2, 2);
 }
 }   // namespace ns_ExtraAttachedArrows3D_LoadGame
 
@@ -11051,11 +11087,12 @@ extern float real_447a0000;
 struct DataItem {
     void* unk00;
     unsigned __int64 lastTick;   // offset 8
+    bool IsExpired();
 };
 
-bool ExtraAttachedArrows3D_DataItem_IsExpired(DataItem* tracker)
+bool DataItem::IsExpired()
 {
-    __int64 delta = (__int64)(GetTickCount64() - tracker->lastTick);
+    __int64 delta = (__int64)(GetTickCount64() - lastTick);
     float elapsed = (float)delta;
     if (delta < 0)
         elapsed += real_5f800000;
@@ -11090,12 +11127,13 @@ struct NiAVObject
 struct DataItem
 {
     NiAVObject* m_pObject;
+    void FadeOut();
 };
 
 // ExtraAttachedArrows3D::DataItem::FadeOut  // src: PDB 1.10.155
-void ExtraAttachedArrows3D_DataItem_FadeOut(DataItem* item)
+void DataItem::FadeOut()
 {
-    NiAVObject* pObject = item->m_pObject;
+    NiAVObject* pObject = m_pObject;
     if (pObject != nullptr)
     {
         unsigned __int64 flags = pObject->m_uFlags.Flags64;
@@ -11866,12 +11904,14 @@ bool ExtraUniqueID_CompareImpl(S_2620* a, S_2620* b)
 namespace ns_ExtraFlags_LoadGame {
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* a, void* b, uint32_t c, uint32_t d);
 
-struct ExtraFlags { char pad[0x18]; uint32_t flags; };
+    struct ExtraFlags { char pad[0x18]; uint32_t flags;
+    void LoadGame(void* arg);
+};
 
-void ExtraFlags_LoadGame(ExtraFlags* self, void* arg)
+void ExtraFlags::LoadGame(void* arg)
 {
-    BGSLoadGameBuffer_LoadDataEndian(arg, (char*)self + 0x18, 4, 4);
-    self->flags &= 0xfffffffd;
+    BGSLoadGameBuffer_LoadDataEndian(arg, (char*)this + 0x18, 4, 4);
+    flags &= 0xfffffffd;
 }
 }   // namespace ns_ExtraFlags_LoadGame
 
@@ -12258,6 +12298,7 @@ struct ExtraInteraction
 {
 	char pad00[0x18];
 	Member18_Object k18;
+    unsigned char ShouldSave(unsigned __int64 auiArg1);
 };
 
 struct Local18
@@ -12267,7 +12308,7 @@ struct Local18
 
 void BSTArray_ForEach_lambda_4842ca24(void*, void*);
 
-unsigned char ExtraInteraction_ShouldSave(ExtraInteraction* apThis, unsigned __int64 auiArg1)
+unsigned char ExtraInteraction::ShouldSave(unsigned __int64 auiArg1)
 {
 	Localm18 kLocalm18;
 	Local18 kLocal18;
@@ -12276,7 +12317,7 @@ unsigned char ExtraInteraction_ShouldSave(ExtraInteraction* apThis, unsigned __i
 	kLocalm18.p0 = &auiArg1;
 	kLocal18.u0 = 1;
 	kLocalm18.p8 = &kLocal18;
-	BSTArray_ForEach_lambda_4842ca24(&apThis->k18, &kLocalm18);
+	BSTArray_ForEach_lambda_4842ca24(&k18, &kLocalm18);
 	return (unsigned char)kLocal18.u0;
 	}
 	return 0;
@@ -13221,6 +13262,7 @@ struct ExtraScriptedAnimDependence
     uint64_t* DependentManagerA_pBuffer;
     char unk20[0x08];
     uint32_t DependentManagerA_iSize;
+    void FinishLoadGame(TESObjectREFR* holder);
 };
 
 struct ReferenceSlot
@@ -13238,7 +13280,7 @@ static inline void ReleaseManager(BSAnimationGraphManager* manager)
 }
 
 // src: PC_PDB_2019 0x1400c4860
-void ExtraScriptedAnimDependence_FinishLoadGame(ExtraScriptedAnimDependence* dependence, TESObjectREFR* holder)
+void ExtraScriptedAnimDependence::FinishLoadGame(TESObjectREFR* holder)
 {
     ReferenceSlot referenceSlot;
     BSAnimationGraphManager* selfManager = 0;
@@ -13247,12 +13289,12 @@ void ExtraScriptedAnimDependence_FinishLoadGame(ExtraScriptedAnimDependence* dep
     if (holder->provider.unk20(selfManager))
     {
         uint32_t index = 0;
-        if (index < dependence->DependentManagerA_iSize)
+        if (index < DependentManagerA_iSize)
         {
             do
             {
                 referenceSlot.pointer = 0;
-                BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&dependence->DependentManagerA_pBuffer[index], referenceSlot.pointer);
+                BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&DependentManagerA_pBuffer[index], referenceSlot.pointer);
                 ReferenceObject* refr = referenceSlot.pointer;
                 if (refr != 0)
                 {
@@ -13270,7 +13312,7 @@ void ExtraScriptedAnimDependence_FinishLoadGame(ExtraScriptedAnimDependence* dep
                     }
                 }
                 ++index;
-            } while (index < dependence->DependentManagerA_iSize);
+            } while (index < DependentManagerA_iSize);
         }
     }
 
@@ -13297,13 +13339,14 @@ struct ExtraScriptedAnimDependence {
     uint64_t pNext;
     uint64_t unk10;
     EntryArray DependentManagerA;
+    void AddScriptedDependentManager(uint32_t* key);
 };
 
 void BSTArray_Add_BSPointerHandle_int(EntryArray* array, uint32_t* key, int flags);
 
-void ExtraScriptedAnimDependence_AddScriptedDependentManager(ExtraScriptedAnimDependence* table, uint32_t* key)
+void ExtraScriptedAnimDependence::AddScriptedDependentManager(uint32_t* key)
 {
-    EntryArray* array = &table->DependentManagerA;
+    EntryArray* array = &DependentManagerA;
     uint32_t count = array->count;
     uint32_t found = 0xffffffff;
     uint32_t i = 0;
@@ -14299,6 +14342,7 @@ struct ExtraPowerArmor
     uint64_t pArmorRace;
     uint8_t cState;
     bool bAllowExit;
+    void LoadGame(BGSLoadFormBuffer* reader);
 };
 
 Actor* BGSLoadFormData_GetActor(BGSLoadFormData* state);
@@ -14306,18 +14350,18 @@ bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSL
 void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* reader, void* destination, uint32_t length, uint32_t count);
 void PowerArmor_LoadGame(Actor* actor);
 
-void ExtraPowerArmor_LoadGame(ExtraPowerArmor* state, BGSLoadFormBuffer* reader)
+void ExtraPowerArmor::LoadGame(BGSLoadFormBuffer* reader)
 {
     Actor* actor = BGSLoadFormData_GetActor(&reader->formState);
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(reader, &state->hArmorFurniture);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &state->cState, 1, 1);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(reader, &hArmorFurniture);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &cState, 1, 1);
     if (reader->GetVersion() >= 0x10 && reader->GetVersion() < 0x3d)
     {
         uint8_t legacyMode;
         BGSLoadGameBuffer_LoadDataEndian(reader, &legacyMode, 1, 1);
     }
-    state->bAllowExit = true;
-    if (actor && state->cState == 2)
+    bAllowExit = true;
+    if (actor && cState == 2)
     {
         PowerArmor_LoadGame(actor);
     }
@@ -14515,21 +14559,22 @@ struct ExtraInputEnableLayer {
     uint64_t pNext;
     uint64_t unk10;
     void* pLayer;
+    void LoadGame(void* source);
 };
 
-void ExtraInputEnableLayer_LoadGame(ExtraInputEnableLayer* holder, void* source)
+void ExtraInputEnableLayer::LoadGame(void* source)
 {
     int id = -1;
     BGSLoadGameBuffer_LoadDataEndian(source, &id, 4, 4);
 
     if (id != -1) {
-        BSInputEnableManager_GetLayerFromIDAlways(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, id, &holder->pLayer);
+        BSInputEnableManager_GetLayerFromIDAlways(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, id, &pLayer);
         return;
     }
 
-    void* block = holder->pLayer;
+    void* block = pLayer;
     if (block) {
-        holder->pLayer = 0;
+        pLayer = 0;
         if (!BSInputEnableLayer_DecRef(block)) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -14579,10 +14624,11 @@ namespace ns_ExtraDirectAtTarget_LoadGame {
 struct ExtraDirectAtTarget {
     char m_pad_0[0x18];
     char m_arr[1];
+    void LoadGame(unsigned __int64 a);
 };
 
 extern "C" void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsigned __int64, void*);
-void ExtraDirectAtTarget_LoadGame(ExtraDirectAtTarget* self, unsigned __int64 a) { BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(a, self->m_arr); }
+void ExtraDirectAtTarget::LoadGame(unsigned __int64 a) { BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(a, m_arr); }
 }   // namespace ns_ExtraDirectAtTarget_LoadGame
 
 // @f4 0x1400c6150
@@ -14659,6 +14705,7 @@ struct ExtraRadioReceiver
     float Data_fFrequency;              // 0x20
     float Data_fVolume;              // 0x24
     uint8_t Data_bActive;            // 0x28
+    void SaveGame(BGSSaveFormBuffer* writer);
 };
 
 // Appends one value to the buffer.  src: reasoned name
@@ -14676,13 +14723,13 @@ static inline void WriteValue(BGSSaveFormBuffer* writer, T value)
 }
 
 // src: reasoned name — serialises the payload.
-void ExtraRadioReceiver_SaveGame(ExtraRadioReceiver* self, BGSSaveFormBuffer* writer)
+void ExtraRadioReceiver::SaveGame(BGSSaveFormBuffer* writer)
 {
-    WriteValue(writer, self->Data_fFrequency);
-    WriteValue(writer, self->Data_fVolume);
-    WriteValue(writer, self->Data_bActive);
+    WriteValue(writer, Data_fFrequency);
+    WriteValue(writer, Data_fVolume);
+    WriteValue(writer, Data_bActive);
 
-    uint32_t value = self->Data_pOutputOverride ? self->Data_pOutputOverride->iFormID : 0;
+    uint32_t value = Data_pOutputOverride ? Data_pOutputOverride->iFormID : 0;
     BGSSaveGameBuffer_SaveFormID(writer, value, 0);
 }
 }   // namespace ns_ExtraRadioReceiver_SaveGame
@@ -14740,6 +14787,7 @@ struct ExtraRadioRepeater
     uint32_t InnerRadius;
     uint32_t OuterRadius;
     uint8_t UnlimitedRange;
+    void LoadGame(SaveReader* reader);
 };
 
 bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(SaveReader* reader, uint32_t* handle);
@@ -14751,12 +14799,12 @@ inline void ReadSavedValue(SaveReader* reader, Value& value)
     BGSLoadGameBuffer_LoadDataEndian(reader, &value, sizeof(value), sizeof(value));
 }
 
-void ExtraRadioRepeater_LoadGame(ExtraRadioRepeater* state, SaveReader* reader)
+void ExtraRadioRepeater::LoadGame(SaveReader* reader)
 {
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(reader, &state->TransmitterToRepeat);
-    ReadSavedValue(reader, state->InnerRadius);
-    ReadSavedValue(reader, state->OuterRadius);
-    ReadSavedValue(reader, state->UnlimitedRange);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(reader, &TransmitterToRepeat);
+    ReadSavedValue(reader, InnerRadius);
+    ReadSavedValue(reader, OuterRadius);
+    ReadSavedValue(reader, UnlimitedRange);
 }
 }   // namespace ns_ExtraRadioRepeater_LoadGame
 
@@ -15296,13 +15344,14 @@ struct ExtraActorValueStorage
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void SaveGame();
 };
 
 void ActorValueStorage_SaveGame(void*);
 
-void ExtraActorValueStorage_SaveGame(ExtraActorValueStorage* apArg1)
+void ExtraActorValueStorage::SaveGame()
 {
-    ActorValueStorage_SaveGame(&apArg1->m18);
+    ActorValueStorage_SaveGame(&m18);
 }
 }   // namespace ns_ExtraActorValueStorage_SaveGame
 
@@ -15314,13 +15363,14 @@ struct ExtraActorValueStorage
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void LoadGame();
 };
 
 void ActorValueStorage_LoadGame(void*);
 
-void ExtraActorValueStorage_LoadGame(ExtraActorValueStorage* apArg1)
+void ExtraActorValueStorage::LoadGame()
 {
-    ActorValueStorage_LoadGame(&apArg1->m18);
+    ActorValueStorage_LoadGame(&m18);
 }
 }   // namespace ns_ExtraActorValueStorage_LoadGame
 
@@ -15332,13 +15382,14 @@ struct ExtraActorValueStorage
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void Revert();
 };
 
 void ActorValueStorage_Revert(void*);
 
-void ExtraActorValueStorage_Revert(ExtraActorValueStorage* apArg1)
+void ExtraActorValueStorage::Revert()
 {
-    ActorValueStorage_Revert(&apArg1->m18);
+    ActorValueStorage_Revert(&m18);
 }
 }   // namespace ns_ExtraActorValueStorage_Revert
 
@@ -16596,14 +16647,15 @@ struct ExtraObjectSavedUnrecoverableSubgraphs
 	char pad00[0x18];
 	Member18_Object SavedActiveButReleasedSubgraphA;
 	Memberb0_Object SavedLoadedButToBeReplacedSubgraphA;
+    void StoreSavedUnrecoverableSubgraphs(unsigned __int64 auiArg1, unsigned __int64 auiArg2);
 };
 
 void BSTObjectArena_CopyTo_SubGraphData(unsigned __int64, void*);
 
-void ExtraObjectSavedUnrecoverableSubgraphs_StoreSavedUnrecoverableSubgraphs(ExtraObjectSavedUnrecoverableSubgraphs* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void ExtraObjectSavedUnrecoverableSubgraphs::StoreSavedUnrecoverableSubgraphs(unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	BSTObjectArena_CopyTo_SubGraphData(auiArg1, &apThis->SavedActiveButReleasedSubgraphA);
-	BSTObjectArena_CopyTo_SubGraphData(auiArg2, &apThis->SavedLoadedButToBeReplacedSubgraphA);
+	BSTObjectArena_CopyTo_SubGraphData(auiArg1, &SavedActiveButReleasedSubgraphA);
+	BSTObjectArena_CopyTo_SubGraphData(auiArg2, &SavedLoadedButToBeReplacedSubgraphA);
 }
 }   // namespace ns_ExtraObjectSavedUnrecoverableSubgraphs_StoreSavedUnrecoverableSubgraphs
 
@@ -16612,10 +16664,11 @@ namespace ns_ExtraObjectSavedUnrecoverableSubgraphs_StoreSavedActiveButReleasedS
 struct ExtraObjectSavedUnrecoverableSubgraphs {
     char m_pad_0[0x98];
     char m_arr[1];
+    void StoreSavedActiveButReleasedSubgraphHandles(unsigned __int64 a);
 };
 
 extern "C" void BSTObjectArena_CopyTo_SubgraphHandle(unsigned __int64, void*);
-void ExtraObjectSavedUnrecoverableSubgraphs_StoreSavedActiveButReleasedSubgraphHandles(ExtraObjectSavedUnrecoverableSubgraphs* self, unsigned __int64 a) { BSTObjectArena_CopyTo_SubgraphHandle(a, self->m_arr); }
+void ExtraObjectSavedUnrecoverableSubgraphs::StoreSavedActiveButReleasedSubgraphHandles(unsigned __int64 a) { BSTObjectArena_CopyTo_SubgraphHandle(a, m_arr); }
 }   // namespace ns_ExtraObjectSavedUnrecoverableSubgraphs_StoreSavedActiveButReleasedSubgraphHandles
 
 // @f4 0x1400c8140
@@ -16737,6 +16790,7 @@ struct ExtraInteriorLODWorldspace {
     uint8_t first[4];
     uint8_t second[4];
     uint8_t third[4];
+    void LoadFrom(ScrapStreamer* stream);
 };
 
 static inline void ReadFour(ScrapStreamer* stream, uint8_t* dest)
@@ -16747,14 +16801,14 @@ static inline void ReadFour(ScrapStreamer* stream, uint8_t* dest)
     dest[3] = *stream->pLoc++;
 }
 
-void ExtraInteriorLODWorldspace_LoadFrom(ExtraInteriorLODWorldspace* record, ScrapStreamer* stream)
+void ExtraInteriorLODWorldspace::LoadFrom(ScrapStreamer* stream)
 {
     uint32_t value = 0;
     ReadFour(stream, (uint8_t*)&value);
-    ReadFour(stream, record->first);
-    ReadFour(stream, record->second);
-    ReadFour(stream, record->third);
-    record->pWorldSpace = value;
+    ReadFour(stream, first);
+    ReadFour(stream, second);
+    ReadFour(stream, third);
+    pWorldSpace = value;
 }
 }   // namespace ns_ExtraInteriorLODWorldspace_LoadFrom
 

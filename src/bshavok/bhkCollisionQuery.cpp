@@ -855,15 +855,16 @@ struct hknpCollisionResult {
 struct bhkCollisionQueryResult {
     hknpCollisionResult* pCollisionResultA;
     uint32_t uiResultSize;
+    bool HasHit() const;
 };
 
 // Answers whether any item of the array is active (+0x58).
-bool bhkCollisionQueryResult_HasHit(const bhkCollisionQueryResult* array)
+bool bhkCollisionQueryResult::HasHit() const
 {
     bool found = false;
-    if (array->uiResultSize && array->pCollisionResultA) {
-        for (uint32_t i = 0; i < array->uiResultSize && !found; ++i) {
-            found = array->pCollisionResultA[i].active != 0;
+    if (uiResultSize && pCollisionResultA) {
+        for (uint32_t i = 0; i < uiResultSize && !found; ++i) {
+            found = pCollisionResultA[i].active != 0;
         }
     }
     return found;

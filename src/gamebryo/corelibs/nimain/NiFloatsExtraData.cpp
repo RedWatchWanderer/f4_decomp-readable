@@ -321,13 +321,14 @@ struct NiFloatsExtraData {
     unsigned int m_uiSize;  // 18
     unsigned int unk1c;  // 1c
     float* m_pfValue;       // 20
+    bool SetValue(unsigned int i, float value);
 };
 
 // src: reasoned; stores value i when it is in range; true on success. Name unknown.
-bool NiFloatsExtraData_SetValue(NiFloatsExtraData* array, unsigned int i, float value)
+bool NiFloatsExtraData::SetValue(unsigned int i, float value)
 {
-    if (i < array->m_uiSize) {
-        array->m_pfValue[i] = value;
+    if (i < m_uiSize) {
+        m_pfValue[i] = value;
         return true;
     }
     return false;
@@ -341,13 +342,14 @@ struct NiFloatsExtraData {
     unsigned int m_uiSize;  // 18
     unsigned int unk1c;  // 1c
     float* m_pfValue;       // 20
+    float GetValue(unsigned int i) const;
 };
 
 // src: reasoned; value i, or 0 out of range. Name unknown.
-float NiFloatsExtraData_GetValue(const NiFloatsExtraData* array, unsigned int i)
+float NiFloatsExtraData::GetValue(unsigned int i) const
 {
-    if (i < array->m_uiSize) {
-        return array->m_pfValue[i];
+    if (i < m_uiSize) {
+        return m_pfValue[i];
     }
     return 0.0f;
 }

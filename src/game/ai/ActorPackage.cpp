@@ -416,45 +416,46 @@ struct ActorPackage {
     uint16_t iModifiedInterruptFlag;  // 0x28
     uint8_t ucActorPackageFlags;      // 0x2a
     uint8_t ucPreferredSpeed;         // 0x2b
+    void InitLoadGame(BGSLoadFormBuffer* loadBuffer);
 };
 
 // ActorPackage::InitLoadGame  // src: PDB 1.10.155
-void ActorPackage_InitLoadGame(ActorPackage* thisPtr, BGSLoadFormBuffer* loadBuffer)
+void ActorPackage::InitLoadGame(BGSLoadFormBuffer* loadBuffer)
 {
-    thisPtr->PackageLock.Lock();
+    PackageLock.Lock();
 
-    if ((thisPtr->ucActorPackageFlags & 1) != 0) {
-        uint32_t changedId = BGSSaveLoadGame_GetChangedFormID(pSaveLoadGame, (uint32_t)thisPtr->pPackage);
+    if ((ucActorPackageFlags & 1) != 0) {
+        uint32_t changedId = BGSSaveLoadGame_GetChangedFormID(pSaveLoadGame, (uint32_t)pPackage);
         TESForm* form = (TESForm*)TESForm_GetFormByNumericID(changedId);
         if (form != nullptr && form->cFormType == 0x52) {
-            thisPtr->pPackage = (TESPackage*)form;
+            pPackage = (TESPackage*)form;
             _InterlockedIncrement(&form->uiRefCount);
         } else {
-            thisPtr->pPackage = nullptr;
+            pPackage = nullptr;
         }
     } else {
-        TESPackage* package = thisPtr->pPackage;
+        TESPackage* package = pPackage;
         if (package != nullptr && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, package->iFormID)) {
-            ((void (**)(TESPackage*, BGSLoadFormBuffer*))thisPtr->pPackage->vtable)[0x13](thisPtr->pPackage, loadBuffer);
+            ((void (**)(TESPackage*, BGSLoadFormBuffer*))pPackage->vtable)[0x13](pPackage, loadBuffer);
         }
     }
 
-    TESPackage* package = thisPtr->pPackage;
+    TESPackage* package = pPackage;
     if (package != nullptr) {
         if (package->ePROCEDURE_TYPE == -1)
             TESPackage_CalculateProcedureType(package, nullptr);
-        int procedureCount = Procedure_GetProcedureCount(thisPtr->pPackage->ePROCEDURE_TYPE);
-        if (thisPtr->iCurrentProcedureIndex >= procedureCount)
-            thisPtr->iCurrentProcedureIndex = procedureCount - 1;
+        int procedureCount = Procedure_GetProcedureCount(pPackage->ePROCEDURE_TYPE);
+        if (iCurrentProcedureIndex >= procedureCount)
+            iCurrentProcedureIndex = procedureCount - 1;
     }
 
-    if (thisPtr->pData != nullptr) {
+    if (pData != nullptr) {
         ActorPackageLoadFormBuffer loadGameBuffer;
-        ActorPackageLoadFormBuffer_ctor_TESPackage(&loadGameBuffer, loadBuffer, thisPtr->pPackage);
-        ((void (**)(ActorPackageData*, ActorPackageLoadFormBuffer*))thisPtr->pData->vtable)[7](thisPtr->pData, &loadGameBuffer);
+        ActorPackageLoadFormBuffer_ctor_TESPackage(&loadGameBuffer, loadBuffer, pPackage);
+        ((void (**)(ActorPackageData*, ActorPackageLoadFormBuffer*))pData->vtable)[7](pData, &loadGameBuffer);
     }
 
-    thisPtr->PackageLock.Unlock();
+    PackageLock.Unlock();
 }
 }   // namespace ns_ActorPackage_InitLoadGame
 

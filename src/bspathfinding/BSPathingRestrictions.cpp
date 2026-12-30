@@ -31,19 +31,20 @@ struct BSPathingStreamWrite {
 struct BSPathingRestrictions {
     BSPathingAvoidNodeArray* spAvoidNodeArray;
     BSPathingSearchAreaRestrictions AreaRestrictions;
+    void Write(BSPathingStreamWrite* arStream);
 };
 
 extern void BSPathingAvoidNode_Write(BSPathingAvoidNode* node, BSPathingStreamWrite* arStream);
 extern void BSPathingSearchAreaRestrictions_Write(BSPathingSearchAreaRestrictions* area, BSPathingStreamWrite* arStream);
 
 // BSPathingRestrictions::Write  // src: PDB 1.10.155
-void BSPathingRestrictions_Write(BSPathingRestrictions* restrictions, BSPathingStreamWrite* arStream)
+void BSPathingRestrictions::Write(BSPathingStreamWrite* arStream)
 {
     __int64 byteOffset = 0;
     uint32_t count;
 
-    if (restrictions->spAvoidNodeArray != nullptr)
-        count = restrictions->spAvoidNodeArray->size;
+    if (spAvoidNodeArray != nullptr)
+        count = spAvoidNodeArray->size;
     else
         count = 0;
 
@@ -52,14 +53,14 @@ void BSPathingRestrictions_Write(BSPathingRestrictions* restrictions, BSPathingS
     if (count != 0) {
         size_t remaining = count;
         do {
-            BSPathingAvoidNode* node = (BSPathingAvoidNode*)((char*)restrictions->spAvoidNodeArray->data + byteOffset);
+            BSPathingAvoidNode* node = (BSPathingAvoidNode*)((char*)spAvoidNodeArray->data + byteOffset);
             BSPathingAvoidNode_Write(node, arStream);
             byteOffset += 36;
             --remaining;
         } while (remaining != 0);
     }
 
-    BSPathingSearchAreaRestrictions_Write(&restrictions->AreaRestrictions, arStream);
+    BSPathingSearchAreaRestrictions_Write(&AreaRestrictions, arStream);
 }
 
 // @f4 0x1425623e0

@@ -3199,10 +3199,11 @@ namespace ns_BGSProcessContext_QExecState {
 struct BGSProcessContext {
     uint64_t rParams;
     void* rExecState;
+    void* QExecState();
 };
 
-void* BGSProcessContext_QExecState(BGSProcessContext* self) {
-    return self->rExecState;
+void* BGSProcessContext::QExecState() {
+    return rExecState;
 }
 }   // namespace ns_BGSProcessContext_QExecState
 

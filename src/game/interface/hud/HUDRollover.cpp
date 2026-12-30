@@ -59,6 +59,7 @@ struct HUDRollover
     unsigned char m3e0;
     uint8_t pad3e1[0x97];
     unsigned char m478;
+    void ShowRollover(ShowRolloverParameters* arRolloverParams);
 };
 
 extern unsigned char str_PLAY[];
@@ -76,75 +77,75 @@ void* BSGFxDisplayObjectScopedUpdate_ctor(void*, void*);
 void BSGFxDisplayObjectScopedUpdate_dtor(void*);
 void BSGFxDisplayObjectScopedUpdate_SetVisible(void*, unsigned char);
 
-void HUDRollover_ShowRollover(HUDRollover* apThis, ShowRolloverParameters* arRolloverParams)
+void HUDRollover::ShowRollover(ShowRolloverParameters* arRolloverParams)
 {
-    HUDComponentBase_EnableWidgetDisplay(apThis, arRolloverParams);
+    HUDComponentBase_EnableWidgetDisplay(this, arRolloverParams);
     uint32_t result2 = BSFixedString_QLength(&arRolloverParams->m8);
     {
         __int64 tmp;
         unsigned char tmp2[464];
         if (result2 == 0)
         {
-            ButtonHintData_SetButtonVisible(&apThis->m3e0, 0);
+            ButtonHintData_SetButtonVisible(&m3e0, 0);
         }
         else
         {
             void* result4 = BSFixedString_QString(&arRolloverParams->m8);
-            ButtonHintData_SetButtonVisible(&apThis->m3e0, 1);
+            ButtonHintData_SetButtonVisible(&m3e0, 1);
             void* result6 = BSFixedStringCS_ctor_char(&tmp, result4);
-            ButtonHintData_SetButtonText(&apThis->m3e0, result6);
+            ButtonHintData_SetButtonText(&m3e0, result6);
             BSFixedStringCS_dtor(&tmp);
-            ButtonHintData_SetButtonDisabled(&apThis->m3e0, (arRolloverParams->ActivateButtonEnabled == 0));
+            ButtonHintData_SetButtonDisabled(&m3e0, (arRolloverParams->ActivateButtonEnabled == 0));
         }
         uint32_t result10 = BSFixedString_QLength(arRolloverParams);
         if (result10 == 0)
         {
-            BSGFxDisplayObjectScopedUpdate_ctor(tmp2, &apThis->mf8);
+            BSGFxDisplayObjectScopedUpdate_ctor(tmp2, &mf8);
             BSGFxDisplayObjectScopedUpdate_SetVisible(tmp2, 0);
         }
         else
         {
             void* result13 = BSFixedString_QString(arRolloverParams);
-            BSGFxDisplayObjectScopedUpdate_ctor(tmp2, &apThis->mf8);
+            BSGFxDisplayObjectScopedUpdate_ctor(tmp2, &mf8);
             BSGFxDisplayObjectScopedUpdate_SetVisible(tmp2, 1);
-            UIUtils_SetText(&apThis->m100, result13, 0, true);
+            UIUtils_SetText(&m100, result13, 0, true);
         }
         BSGFxDisplayObjectScopedUpdate_dtor(tmp2);
         uint32_t result18 = BSFixedString_QLength(&arRolloverParams->m10);
         if (result18 != 0)
         {
             void* result19 = BSFixedString_QString(&arRolloverParams->m10);
-            ButtonHintData_SetButtonVisible(&apThis->m478, 1);
+            ButtonHintData_SetButtonVisible(&m478, 1);
             void* result21 = BSFixedStringCS_ctor_char(&tmp, result19);
-            ButtonHintData_SetButtonText(&apThis->m478, result21);
+            ButtonHintData_SetButtonText(&m478, result21);
             BSFixedStringCS_dtor(&tmp);
-            ButtonHintData_SetButtonDisabled(&apThis->m478, (arRolloverParams->SecondaryButtonEnabled == 0));
+            ButtonHintData_SetButtonDisabled(&m478, (arRolloverParams->SecondaryButtonEnabled == 0));
         }
         else
         {
             if (arRolloverParams->Holotape != 0)
             {
-                ButtonHintData_SetButtonVisible(&apThis->m478, 1);
+                ButtonHintData_SetButtonVisible(&m478, 1);
                 void* result26 = BSFixedStringCS_ctor_char(&tmp, str_PLAY);
-                ButtonHintData_SetButtonText(&apThis->m478, result26);
+                ButtonHintData_SetButtonText(&m478, result26);
                 BSFixedStringCS_dtor(&tmp);
-                ButtonHintData_SetButtonDisabled(&apThis->m478, (arRolloverParams->ActivateButtonEnabled == 0));
+                ButtonHintData_SetButtonDisabled(&m478, (arRolloverParams->ActivateButtonEnabled == 0));
             }
             else
             {
-                ButtonHintData_SetButtonVisible(&apThis->m478, 0);
+                ButtonHintData_SetButtonVisible(&m478, 0);
             }
         }
         uint8_t value35 = arRolloverParams->Legendary;
-        BSGFxDisplayObjectScopedUpdate_ctor(tmp2, &apThis->m280);
+        BSGFxDisplayObjectScopedUpdate_ctor(tmp2, &m280);
         BSGFxDisplayObjectScopedUpdate_SetVisible(tmp2, value35);
         BSGFxDisplayObjectScopedUpdate_dtor(tmp2);
         uint8_t value39 = arRolloverParams->TaggedForSearch;
-        BSGFxDisplayObjectScopedUpdate_ctor(tmp2, &apThis->m330);
+        BSGFxDisplayObjectScopedUpdate_ctor(tmp2, &m330);
         BSGFxDisplayObjectScopedUpdate_SetVisible(tmp2, value39);
         BSGFxDisplayObjectScopedUpdate_dtor(tmp2);
     }
-    BSGFxObject_Invoke(&apThis->m8, "AdjustRolloverPositions", 0);
+    BSGFxObject_Invoke(&m8, "AdjustRolloverPositions", 0);
 }
 }   // namespace ns_HUDRollover_ShowRollover
 
@@ -167,23 +168,24 @@ struct HUDRollover {
     char first[8];     // 3E0
     char unk3E8[0x90];
     char second[8];    // 478
+    void HideRollover();
 };
 
 void ButtonHintData_SetButtonVisible(void* part, bool shown);  // shows or hides a part
 void HUDComponentBase_DisableWidgetDisplay(HUDRollover* panel);      // finishes hiding the panel
 
 // src: reasoned name. Hides the panel's display (through a temporary view) and both parts, then finishes hiding it.
-void HUDRollover_HideRollover(HUDRollover* panel)
+void HUDRollover::HideRollover()
 {
     {
         DisplayObjectView view;
-        BSGFxDisplayObjectScopedUpdate_ctor(&view, panel->display);
+        BSGFxDisplayObjectScopedUpdate_ctor(&view, display);
         BSGFxDisplayObjectScopedUpdate_SetVisible(&view, false);
         BSGFxDisplayObjectScopedUpdate_dtor(&view);
     }
-    ButtonHintData_SetButtonVisible(panel->first, false);
-    ButtonHintData_SetButtonVisible(panel->second, false);
-    HUDComponentBase_DisableWidgetDisplay(panel);
+    ButtonHintData_SetButtonVisible(first, false);
+    ButtonHintData_SetButtonVisible(second, false);
+    HUDComponentBase_DisableWidgetDisplay(this);
 }
 }   // namespace ns_HUDRollover_HideRollover
 
@@ -201,6 +203,7 @@ struct HUDRollover
 {
 	char pad00[0x3e0];
 	ButtonHintData ActivateButton;
+    void ShowActivateButton(unsigned __int64 auiArg1);
 };
 
 struct Local8
@@ -213,12 +216,12 @@ unsigned __int64 BSFixedStringCS_ctor_char(void*, unsigned __int64);
 void ButtonHintData_SetButtonText(void*, unsigned __int64);
 void BSFixedStringCS_dtor(void*);
 
-void HUDRollover_ShowActivateButton(HUDRollover* apThis, unsigned __int64 auiArg1)
+void HUDRollover::ShowActivateButton(unsigned __int64 auiArg1)
 {
 	Local8 kLocal8;
-	ButtonHintData_SetButtonVisible(&apThis->ActivateButton, 1);
+	ButtonHintData_SetButtonVisible(&ActivateButton, 1);
 	unsigned __int64 r1 = BSFixedStringCS_ctor_char(&kLocal8, auiArg1);
-	ButtonHintData_SetButtonText(&apThis->ActivateButton, r1);
+	ButtonHintData_SetButtonText(&ActivateButton, r1);
 	BSFixedStringCS_dtor(&kLocal8);
 }
 }   // namespace ns_HUDRollover_ShowActivateButton
@@ -237,6 +240,7 @@ struct HUDRollover
 {
 	char pad00[0x478];
 	ButtonHintData SecondaryButton;
+    void ShowSecondaryButton(unsigned __int64 auiArg1);
 };
 
 struct Local8
@@ -249,12 +253,12 @@ unsigned __int64 BSFixedStringCS_ctor_char(void*, unsigned __int64);
 void ButtonHintData_SetButtonText(void*, unsigned __int64);
 void BSFixedStringCS_dtor(void*);
 
-void HUDRollover_ShowSecondaryButton(HUDRollover* apThis, unsigned __int64 auiArg1)
+void HUDRollover::ShowSecondaryButton(unsigned __int64 auiArg1)
 {
 	Local8 kLocal8;
-	ButtonHintData_SetButtonVisible(&apThis->SecondaryButton, 1);
+	ButtonHintData_SetButtonVisible(&SecondaryButton, 1);
 	unsigned __int64 r1 = BSFixedStringCS_ctor_char(&kLocal8, auiArg1);
-	ButtonHintData_SetButtonText(&apThis->SecondaryButton, r1);
+	ButtonHintData_SetButtonText(&SecondaryButton, r1);
 	BSFixedStringCS_dtor(&kLocal8);
 }
 }   // namespace ns_HUDRollover_ShowSecondaryButton
@@ -275,13 +279,14 @@ void BSGFxDisplayObjectScopedUpdate_SetVisible(DisplayObjectView* view, bool vis
 struct HUDRollover {
     char unk000[0x280];
     char member[8];  // 280
+    void SetLegendaryIconVisible(bool visible);
 };
 
 // src: reasoned name (one instance of a template). Shows or hides the display member through a temporary view.
-void HUDRollover_SetLegendaryIconVisible(HUDRollover* owner, bool visible)
+void HUDRollover::SetLegendaryIconVisible(bool visible)
 {
     DisplayObjectView view;
-    BSGFxDisplayObjectScopedUpdate_ctor(&view, owner->member);
+    BSGFxDisplayObjectScopedUpdate_ctor(&view, member);
     BSGFxDisplayObjectScopedUpdate_SetVisible(&view, visible);
     BSGFxDisplayObjectScopedUpdate_dtor(&view);
 }
@@ -303,13 +308,14 @@ void BSGFxDisplayObjectScopedUpdate_SetVisible(DisplayObjectView* view, bool vis
 struct HUDRollover {
     char unk000[0x330];
     char member[8];  // 330
+    void SetTaggedForSearchIconVisible(bool visible);
 };
 
 // src: reasoned name (one instance of a template). Shows or hides the display member through a temporary view.
-void HUDRollover_SetTaggedForSearchIconVisible(HUDRollover* owner, bool visible)
+void HUDRollover::SetTaggedForSearchIconVisible(bool visible)
 {
     DisplayObjectView view;
-    BSGFxDisplayObjectScopedUpdate_ctor(&view, owner->member);
+    BSGFxDisplayObjectScopedUpdate_ctor(&view, member);
     BSGFxDisplayObjectScopedUpdate_SetVisible(&view, visible);
     BSGFxDisplayObjectScopedUpdate_dtor(&view);
 }
@@ -331,17 +337,18 @@ struct HUDRollover {
     char unk000[0xf8];
     char display[8];  // 0F8
     char text[8];     // 100
+    void ShowRolloverNoun(const void* source);
 };
 
 void UIUtils_SetText(void* text, const void* source, void* extra, bool update);  // sets the text
 
 // src: reasoned name. Shows the panel's display and, while the view is held, sets its text from the source.
-void HUDRollover_ShowRolloverNoun(HUDRollover* panel, const void* source)
+void HUDRollover::ShowRolloverNoun(const void* source)
 {
     DisplayObjectView view;
-    BSGFxDisplayObjectScopedUpdate_ctor(&view, panel->display);
+    BSGFxDisplayObjectScopedUpdate_ctor(&view, display);
     BSGFxDisplayObjectScopedUpdate_SetVisible(&view, true);
-    UIUtils_SetText(panel->text, source, 0, true);
+    UIUtils_SetText(text, source, 0, true);
     BSGFxDisplayObjectScopedUpdate_dtor(&view);
 }
 }   // namespace ns_HUDRollover_ShowRolloverNoun
@@ -362,13 +369,14 @@ void BSGFxDisplayObjectScopedUpdate_SetVisible(DisplayObjectView* view, bool vis
 struct HUDRollover {
     char unk000[0xf8];
     char member[8];  // F8
+    void HideRolloverNoun();
 };
 
 // src: reasoned name. Hides the display member through a temporary view.
-void HUDRollover_HideRolloverNoun(HUDRollover* owner)
+void HUDRollover::HideRolloverNoun()
 {
     DisplayObjectView view;
-    BSGFxDisplayObjectScopedUpdate_ctor(&view, owner->member);
+    BSGFxDisplayObjectScopedUpdate_ctor(&view, member);
     BSGFxDisplayObjectScopedUpdate_SetVisible(&view, false);
     BSGFxDisplayObjectScopedUpdate_dtor(&view);
 }

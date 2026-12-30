@@ -216,6 +216,7 @@ struct Src;
 struct ActiveEffectList
 {
     ActiveEffect** DataA_pBuffer;
+    void Load(Src* src);
 };
 
 void ActiveEffectList_Revert(ActiveEffectList* self);
@@ -223,14 +224,14 @@ uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(Src* src);
 void BSTArray_SetSize_ActiveEffect(ActiveEffectList* self, uint32_t n);
 ActiveEffect* ActiveEffect_LoadActiveEffect(Src* src);
 
-void ActiveEffectList_Load(ActiveEffectList* self, Src* src)
+void ActiveEffectList::Load(Src* src)
 {
-    ActiveEffectList_Revert(self);
+    ActiveEffectList_Revert(this);
     uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(src);
-    BSTArray_SetSize_ActiveEffect(self, count);
+    BSTArray_SetSize_ActiveEffect(this, count);
     for (uint32_t i = 0; i < count; ++i)
     {
-        ActiveEffect** slot = &self->DataA_pBuffer[i];
+        ActiveEffect** slot = &DataA_pBuffer[i];
         ActiveEffect* newObj = ActiveEffect_LoadActiveEffect(src);
         ActiveEffect* old = *slot;
         if (newObj != old)
@@ -263,6 +264,7 @@ struct ActiveEffectList
 {
     BSTPointerArray DataA;
     uint8_t ucIterating;
+    void FinishLoad(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 struct Flag
@@ -276,19 +278,19 @@ void ActiveEffect::FinishLoad(BGSLoadFormBuffer* apLoadGameBuffer)
 {
 }
 
-void ActiveEffectList_FinishLoad(ActiveEffectList* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
+void ActiveEffectList::FinishLoad(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     uint32_t iterating = 0;
     Flag flag;
     flag.value = iterating;
 
-    void** iter = apThis->DataA.size == 0 ? 0 : (void**)apThis->DataA.data;
+    void** iter = DataA.size == 0 ? 0 : (void**)DataA.data;
 
     while (1)
     {
-        uint32_t count = apThis->DataA.size;
+        uint32_t count = DataA.size;
         iterating |= 1;
-        void** end = count == 0 ? 0 : (void**)((uint8_t*)apThis->DataA.data + (uint64_t)count * 8);
+        void** end = count == 0 ? 0 : (void**)((uint8_t*)DataA.data + (uint64_t)count * 8);
         {
             bool more = iter != end;
             if ((iterating & 1) != 0)
@@ -304,9 +306,9 @@ void ActiveEffectList_FinishLoad(ActiveEffectList* apThis, BGSLoadFormBuffer* ap
         }
         else
         {
-            uint64_t index = ((uint8_t*)iter - (uint8_t*)apThis->DataA.data) >> 3;
-            BSTArray_Remove_ActiveEffect(&apThis->DataA, (uint32_t)index, 1);
-            iter = (&apThis->DataA.size)[0] == 0 ? 0 : (void**)((uint8_t*)apThis->DataA.data + (uint64_t)(uint32_t)index * 8);
+            uint64_t index = ((uint8_t*)iter - (uint8_t*)DataA.data) >> 3;
+            BSTArray_Remove_ActiveEffect(&DataA, (uint32_t)index, 1);
+            iter = (&DataA.size)[0] == 0 ? 0 : (void**)((uint8_t*)DataA.data + (uint64_t)(uint32_t)index * 8);
         }
     }
 }
@@ -1251,6 +1253,8 @@ public:
 	virtual void V5();
 	virtual void V6();
 	virtual Result0* V7();
+public:
+    unsigned __int64 Dispel(unsigned __int64 auiArg1, unsigned __int64 auiArg2);
 };
 
 struct Localm28
@@ -1269,13 +1273,13 @@ struct Result0
 
 unsigned __int64 BSTArray_ForEach_lambda_aeb720c5(Result0*, void*);
 
-unsigned __int64 MagicTarget_Dispel_EffectSetting(MagicTarget* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+unsigned __int64 MagicTarget::Dispel(unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	Localm28 kLocalm28;
-	kLocalm28.p10 = apThis;
+	kLocalm28.p10 = this;
 	kLocalm28.p0 = &auiArg2;
 	kLocalm28.p8 = &auiArg1;
-	Result0* r0 = apThis->V7();
+	Result0* r0 = V7();
 	unsigned __int64 v0;
 	v0 = (unsigned __int64)r0;
 	if (r0)
@@ -1399,6 +1403,8 @@ public:
 	virtual void V5();
 	virtual void V6();
 	virtual Result0* V7();
+public:
+    unsigned __int64 Dispel(unsigned int auiArg1, unsigned __int64 auiArg2);
 };
 
 struct Localm28
@@ -1417,13 +1423,13 @@ struct Result0
 
 unsigned __int64 BSTArray_ForEach_lambda_f184e560(Result0*, void*);
 
-unsigned __int64 MagicTarget_Dispel_EffectArchetypes(MagicTarget* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+unsigned __int64 MagicTarget::Dispel(unsigned int auiArg1, unsigned __int64 auiArg2)
 {
 	Localm28 kLocalm28;
-	kLocalm28.p10 = apThis;
+	kLocalm28.p10 = this;
 	kLocalm28.p0 = &auiArg2;
 	kLocalm28.p8 = &auiArg1;
-	Result0* r0 = apThis->V7();
+	Result0* r0 = V7();
 	unsigned __int64 v0;
 	v0 = (unsigned __int64)r0;
 	if (r0)
@@ -1829,6 +1835,7 @@ struct MagicTarget
     virtual RefObject* GetHitManager();
 
     uint8_t m_auGap08[0x20];  // 0x08
+    bool IsLastEffect(void* target, ActiveEffect* entry);
 };
 
 // The filter state the hit manager walks with.  src: reasoned name
@@ -1844,7 +1851,7 @@ extern "C" void BSTArray_ForEach_lambda_fcde67ea(RefObject* hitManager, void** f
 
 // Applies the entry's effect through the hit manager unless its settings match.
 // src: reasoned name
-bool MagicTarget_IsLastEffect(MagicTarget* self, void* target, ActiveEffect* entry)
+bool MagicTarget::IsLastEffect(void* target, ActiveEffect* entry)
 {
     bool result = false;
 
@@ -1858,7 +1865,7 @@ bool MagicTarget_IsLastEffect(MagicTarget* self, void* target, ActiveEffect* ent
     filter.m_ppEntry = &entry;
     filter.m_pResult = &result;
 
-    RefObject* hitManager = self->GetHitManager();
+    RefObject* hitManager = GetHitManager();
 
     if (hitManager != NULL)
     {
@@ -2469,15 +2476,16 @@ struct MagicTarget {
     virtual LocalActiveEffectList* GetActiveEffectList();
     virtual void V08();
     virtual void OnEffectAdded(ActiveEffect* apEffect);
+    void HandleAddActiveEffect(ActiveEffectPtr& arspEffect);
 };
 
 // ActiveEffectList::Insert
 extern void ActiveEffectList_Insert(LocalActiveEffectList* apList, ActiveEffect& arEffect);
 
-void MagicTarget_HandleAddActiveEffect(MagicTarget* self, ActiveEffectPtr& arspEffect) {
+void MagicTarget::HandleAddActiveEffect(ActiveEffectPtr& arspEffect) {
     if (arspEffect.p) {
-        arspEffect.p->SetTarget(self);
-        LocalActiveEffectList* pList = self->GetActiveEffectList();
+        arspEffect.p->SetTarget(this);
+        LocalActiveEffectList* pList = GetActiveEffectList();
         if (pList) {
             ActiveEffect* pEffect = arspEffect.p;
             unsigned int uiIndex = 0xFFFFFFFF;
@@ -2490,7 +2498,7 @@ void MagicTarget_HandleAddActiveEffect(MagicTarget* self, ActiveEffectPtr& arspE
                 ActiveEffectList_Insert(pList, *pEffect);
             }
         }
-        self->OnEffectAdded(arspEffect.p);
+        OnEffectAdded(arspEffect.p);
     }
 }
 }   // namespace ns_MagicTarget_HandleAddActiveEffect
@@ -3598,12 +3606,14 @@ public:
     virtual void Entry05();
     virtual void Entry06();
     virtual EntryList* Slot7();
+public:
+    void EvaluateSpellConditions();
 };
 
 // Calls a virtual slot with 0.0f and true on every entry of the provider's list while marking the list as updating.
-void MagicTarget_EvaluateSpellConditions(MagicTarget* provider)
+void MagicTarget::EvaluateSpellConditions()
 {
-    EntryList* list = provider->Slot7();
+    EntryList* list = Slot7();
     if (!list)
         return;
 
@@ -3925,6 +3935,8 @@ public:
 	virtual void V5();
 	virtual void V6();
 	virtual Result0* V7();
+public:
+    unsigned __int64 FindEffect(unsigned int auiArg1, unsigned char auiArg2);
 };
 
 struct Result0
@@ -3935,7 +3947,7 @@ struct Result0
 
 void BSTArray_ForEach_lambda_02bc31ec(Result0*, void*);
 
-unsigned __int64 MagicTarget_FindEffect(MagicTarget* apThis, unsigned int auiArg1, unsigned char auiArg2)
+unsigned __int64 MagicTarget::FindEffect(unsigned int auiArg1, unsigned char auiArg2)
 {
 	Localm28 kLocalm28;
 	Local8 kLocal8;
@@ -3943,7 +3955,7 @@ unsigned __int64 MagicTarget_FindEffect(MagicTarget* apThis, unsigned int auiArg
 	kLocalm28.p0 = &auiArg1;
 	kLocalm28.p8 = &auiArg2;
 	kLocalm28.p10 = &kLocal8;
-	Result0* r0 = apThis->V7();
+	Result0* r0 = V7();
 	if (r0)
 	{
 	++r0->u18;
@@ -8065,16 +8077,18 @@ class ActiveEffectList
 public:
     BSTArray<BSTSmartPointer<ActiveEffect> > DataA;
     unsigned char ucIterating;
+public:
+    void ForEach(const Lambda& arFunctor);
 };
 // src: PC_PDB_2019 0x140c704e0
-void ActiveEffectList_ForEach_lambda_7d23c849(ActiveEffectList* list, const Lambda& arFunctor)
+void ActiveEffectList::ForEach(const Lambda& arFunctor)
 {
-    ++list->ucIterating;
-    BSTSmartPointer<ActiveEffect>* it = list->DataA.begin();
-    BSTSmartPointer<ActiveEffect>* last = list->DataA.end();
+    ++ucIterating;
+    BSTSmartPointer<ActiveEffect>* it = DataA.begin();
+    BSTSmartPointer<ActiveEffect>* last = DataA.end();
     for (; it != last; ++it)
         arFunctor(*it);
-    --list->ucIterating;
+    --ucIterating;
 }
 }   // namespace ns_ActiveEffectList_ForEach_lambda_7d23c849
 
@@ -9951,14 +9965,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_MagicTarget(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_MagicTarget_DispelFromBoundObject(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_MagicTarget(node, arg);
         --node->busy;
@@ -9985,14 +10000,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_HasSameUsageEffect(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_HasSameUsageEffect(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_HasSameUsageEffect(node, arg);
         --node->busy;
@@ -10019,14 +10035,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_ResetElapsedTimeMatchingEffects(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_ResetElapsedTimeMatchingEffects(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_ResetElapsedTimeMatchingEffects(node, arg);
         --node->busy;
@@ -10053,14 +10070,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_0269be6f(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_0269be6f(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_0269be6f(node, arg);
         --node->busy;
@@ -10087,14 +10105,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_02bc31ec(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_02bc31ec(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_02bc31ec(node, arg);
         --node->busy;
@@ -10121,14 +10140,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_05ee6a9e(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_05ee6a9e(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_05ee6a9e(node, arg);
         --node->busy;
@@ -10155,14 +10175,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_1b8a4bc1(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_1b8a4bc1(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_1b8a4bc1(node, arg);
         --node->busy;
@@ -10189,14 +10210,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_31314e80(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_31314e80(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_31314e80(node, arg);
         --node->busy;
@@ -10223,14 +10245,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_3cfa351a(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_3cfa351a(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_3cfa351a(node, arg);
         --node->busy;
@@ -10257,14 +10280,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_4204faf8(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_4204faf8(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_4204faf8(node, arg);
         --node->busy;
@@ -10291,14 +10315,16 @@ public:
     virtual void Unknown28();
     virtual void Unknown30();
     virtual Target* GetTarget();   // 0x38
+public:
+    void ForEachActiveEffect(void* argument);
 };
 
 void BSTArray_ForEach_lambda_46f3ff28(Target* target, void* argument);
 
 // Runs BSTArray_ForEach_lambda_46f3ff28 on the source's target with its nesting depth raised for the duration of the call.
-void MagicTarget_ForEachActiveEffect_lambda_46f3ff28(MagicTarget* source, void* argument)
+void MagicTarget::ForEachActiveEffect(void* argument)
 {
-    Target* target = source->GetTarget();
+    Target* target = GetTarget();
     if (target)
     {
         ++target->depth;
@@ -10332,11 +10358,12 @@ struct MagicTarget {
     virtual void* slot5() = 0;
     virtual void* slot6() = 0;
     virtual GuardRecord* findRecord(void* arg) = 0;  // +0x38
+    void ForEachActiveEffect(void* arg);
 };
 
-void MagicTarget_ForEachActiveEffect_lambda_52cab948(MagicTarget* self, void* arg)
+void MagicTarget::ForEachActiveEffect(void* arg)
 {
-    GuardRecord* record = self->findRecord(arg);
+    GuardRecord* record = findRecord(arg);
     if (record) {
         ++record->useCount;
         BSTArray_ForEach_lambda_52cab948(record, arg);
@@ -10364,14 +10391,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_592734d0(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_592734d0(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_592734d0(node, arg);
         --node->busy;
@@ -10434,14 +10462,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_777eb10d(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_777eb10d(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_777eb10d(node, arg);
         --node->busy;
@@ -10489,12 +10518,14 @@ public:
     virtual void Entry05();
     virtual void Entry06();
     virtual EntryList* List();
+public:
+    void ForEachActiveEffect();
 };
 
 // Applies a zero value, visible, to every entry of the provider's list while marking the list as updating.
-void MagicTarget_ForEachActiveEffect_lambda_7d23c849(MagicTarget* provider)
+void MagicTarget::ForEachActiveEffect()
 {
-    EntryList* list = provider->List();
+    EntryList* list = List();
     if (!list)
         return;
 
@@ -10532,14 +10563,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_871b7014(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_871b7014(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_871b7014(node, arg);
         --node->busy;
@@ -10561,14 +10593,15 @@ struct MagicTarget
     virtual void Slot05();
     virtual void Slot06();
     virtual ResolvedTarget* GetTarget();
+    void ForEachActiveEffect(void* arg);
 };
 
 void ActiveEffectList_ForEach_lambda_88b924a5(ResolvedTarget* target, void* arg);
 
 // Forwards the argument to the source's target, if it has one.
-void MagicTarget_ForEachActiveEffect_lambda_88b924a5(MagicTarget* source, void* arg)
+void MagicTarget::ForEachActiveEffect(void* arg)
 {
-    ResolvedTarget* target = source->GetTarget();
+    ResolvedTarget* target = GetTarget();
     if (target)
         ActiveEffectList_ForEach_lambda_88b924a5(target, arg);
 }
@@ -10593,14 +10626,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_aeb720c5(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_aeb720c5(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_aeb720c5(node, arg);
         --node->busy;
@@ -10627,14 +10661,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_b6c43b3c(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_b6c43b3c(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_b6c43b3c(node, arg);
         --node->busy;
@@ -10661,14 +10696,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_b810f9f5(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_b810f9f5(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_b810f9f5(node, arg);
         --node->busy;
@@ -10695,14 +10731,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_cadb6cdd(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_cadb6cdd(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_cadb6cdd(node, arg);
         --node->busy;
@@ -10729,14 +10766,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_d76a7a8e(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_d76a7a8e(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_d76a7a8e(node, arg);
         --node->busy;
@@ -10763,14 +10801,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_eaaee81e(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_eaaee81e(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_eaaee81e(node, arg);
         --node->busy;
@@ -10797,14 +10836,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_f184e560(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_f184e560(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_f184e560(node, arg);
         --node->busy;
@@ -10831,14 +10871,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_f674adc1(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_f674adc1(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_f674adc1(node, arg);
         --node->busy;
@@ -10865,14 +10906,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_fcde67ea(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_fcde67ea(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_fcde67ea(node, arg);
         --node->busy;
@@ -10899,14 +10941,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_DispelEffectFunctor(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_DispelEffectFunctor(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_DispelEffectFunctor(node, arg);
         --node->busy;
@@ -10933,14 +10976,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_DoneEffectGatherFunctor(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_DoneEffectGatherFunctor(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_DoneEffectGatherFunctor(node, arg);
         --node->busy;
@@ -10967,14 +11011,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_FindActiveEffectByIDFunctor(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_FindActiveEffectByIDFunctor(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_FindActiveEffectByIDFunctor(node, arg);
         --node->busy;
@@ -11001,14 +11046,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_FindEffectKeywordOnTargetFunctor(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_FindEffectKeywordOnTargetFunctor(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_FindEffectKeywordOnTargetFunctor(node, arg);
         --node->busy;
@@ -11047,12 +11093,14 @@ public:
     virtual void InvalidateCommandedActorEffect(void* apEffect) = 0;
     virtual bool CanAddActiveEffect() const = 0;
     virtual ActiveEffectList* GetActiveEffectList() = 0;
+public:
+    void ForEachActiveEffect(IsSpellTargetFunctor& arFunc);
 };
 
 // MagicTarget::ForEachActiveEffect<IsSpellTargetFunctor>  src: PDB 1.10.155
-void MagicTarget_ForEachActiveEffect_IsSpellTargetFunctor(MagicTarget* apTarget, IsSpellTargetFunctor& arFunc)
+void MagicTarget::ForEachActiveEffect(IsSpellTargetFunctor& arFunc)
 {
-    ActiveEffectList* pEffectList = apTarget->GetActiveEffectList();
+    ActiveEffectList* pEffectList = GetActiveEffectList();
     if (pEffectList != nullptr)
     {
         ++pEffectList->ucIterating;
@@ -11081,14 +11129,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_IsSpellTypeTargetFunctor(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_IsSpellTypeTargetFunctor(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_IsSpellTypeTargetFunctor(node, arg);
         --node->busy;
@@ -11115,14 +11164,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_KeywordDispelFunctor(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_KeywordDispelFunctor(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_KeywordDispelFunctor(node, arg);
         --node->busy;
@@ -11149,14 +11199,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_SpellEffectGatherFunctor(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_SpellEffectGatherFunctor(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_SpellEffectGatherFunctor(node, arg);
         --node->busy;
@@ -12533,9 +12584,10 @@ namespace ns_EffectSetting_HasConditions {
 struct EffectSetting {
     char m_pad_0x0[0x1a8];
     void* Conditions;
+    bool HasConditions();
 };
 
-bool EffectSetting_HasConditions(EffectSetting* self) { return self->Conditions != 0; }
+bool EffectSetting::HasConditions() { return Conditions != 0; }
 }   // namespace ns_EffectSetting_HasConditions
 
 // @f4 0x140c72de0

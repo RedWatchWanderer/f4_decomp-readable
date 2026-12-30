@@ -2817,6 +2817,7 @@ class NiAllocator;
 struct NiMemManager
 {
 	NiAllocator* m_pkAllocator;
+    void Allocate(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4, unsigned __int64 auiArg5, unsigned int auiArg6, unsigned __int64 auiArg7);
 };
 
 class NiAllocator
@@ -2827,9 +2828,9 @@ public:
 	virtual void V1(void*, void*, unsigned __int64, unsigned char, unsigned __int64, unsigned int, unsigned __int64);
 };
 
-void NiMemManager_Allocate(NiMemManager* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4, unsigned __int64 auiArg5, unsigned int auiArg6, unsigned __int64 auiArg7)
+void NiMemManager::Allocate(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4, unsigned __int64 auiArg5, unsigned int auiArg6, unsigned __int64 auiArg7)
 {
-	apThis->m_pkAllocator->V1(&auiArg1, &auiArg2, auiArg3, (unsigned char)((unsigned char)auiArg4), auiArg5, (unsigned int)auiArg6, auiArg7);
+	m_pkAllocator->V1(&auiArg1, &auiArg2, auiArg3, (unsigned char)((unsigned char)auiArg4), auiArg5, (unsigned int)auiArg6, auiArg7);
 }
 }   // namespace ns_NiMemManager_Allocate
 
@@ -2864,6 +2865,7 @@ class NiAllocator;
 struct NiMemManager
 {
 	NiAllocator* m_pkAllocator;
+    void Reallocate(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned char auiArg5, unsigned __int64 auiArg6, unsigned __int64 auiArg7, unsigned int auiArg8, unsigned __int64 auiArg9);
 };
 
 class NiAllocator
@@ -2876,9 +2878,9 @@ public:
 	virtual void V3(unsigned __int64, void*, void*, unsigned int, unsigned char, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 };
 
-void NiMemManager_Reallocate(NiMemManager* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned char auiArg5, unsigned __int64 auiArg6, unsigned __int64 auiArg7, unsigned int auiArg8, unsigned __int64 auiArg9)
+void NiMemManager::Reallocate(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned char auiArg5, unsigned __int64 auiArg6, unsigned __int64 auiArg7, unsigned int auiArg8, unsigned __int64 auiArg9)
 {
-	apThis->m_pkAllocator->V3(auiArg1, &auiArg2, &auiArg3, (unsigned int)auiArg4, (unsigned char)((unsigned char)auiArg5), auiArg6, auiArg7, (unsigned int)auiArg8, auiArg9);
+	m_pkAllocator->V3(auiArg1, &auiArg2, &auiArg3, (unsigned int)auiArg4, (unsigned char)((unsigned char)auiArg5), auiArg6, auiArg7, (unsigned int)auiArg8, auiArg9);
 }
 }   // namespace ns_NiMemManager_Reallocate
 
@@ -2890,6 +2892,7 @@ class NiAllocator;
 struct NiMemManager
 {
 	NiAllocator* m_pkAllocator;
+    void ReallocateExternal(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned char auiArg5, unsigned __int64 auiArg6, unsigned __int64 auiArg7, unsigned int auiArg8, unsigned __int64 auiArg9);
 };
 
 class NiAllocator
@@ -2905,8 +2908,8 @@ public:
 	virtual void V6(unsigned __int64, void*, void*, unsigned int, unsigned char, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 };
 
-void NiMemManager_ReallocateExternal(NiMemManager* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned char auiArg5, unsigned __int64 auiArg6, unsigned __int64 auiArg7, unsigned int auiArg8, unsigned __int64 auiArg9)
+void NiMemManager::ReallocateExternal(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned char auiArg5, unsigned __int64 auiArg6, unsigned __int64 auiArg7, unsigned int auiArg8, unsigned __int64 auiArg9)
 {
-	apThis->m_pkAllocator->V6(auiArg1, &auiArg2, &auiArg3, (unsigned int)auiArg4, (unsigned char)((unsigned char)auiArg5), auiArg6, auiArg7, (unsigned int)auiArg8, auiArg9);
+	m_pkAllocator->V6(auiArg1, &auiArg2, &auiArg3, (unsigned int)auiArg4, (unsigned char)((unsigned char)auiArg5), auiArg6, auiArg7, (unsigned int)auiArg8, auiArg9);
 }
 }   // namespace ns_NiMemManager_ReallocateExternal

@@ -335,6 +335,7 @@ struct CombatBehaviorSearchLocation
     float SearchLocation_fRadius;
     uint8_t unk58[8];
     uint8_t unk60[0x20];
+    bool CheckSearchLocationSeen(const Actor* source);
 };
 
 extern float fCombatSearchLocationCheckDistance_uValue_str;
@@ -344,17 +345,17 @@ float BGSWorldLocation_GetDistanceSquared(const CombatSearchLocation* left, cons
 void BSPathingLocation_ClearTriangleData(uint8_t* entry);
 bool CombatUtilities_CheckNavmeshLineOfSight(uint8_t* entry, const CombatSearchLocation* bounds);
 
-bool CombatBehaviorSearchLocation_CheckSearchLocationSeen(CombatBehaviorSearchLocation* object, const Actor* source)
+bool CombatBehaviorSearchLocation::CheckSearchLocationSeen(const Actor* source)
 {
     bool changed = false;
     CombatSearchLocation bounds;
     TESObjectREFR_GetWorldLocation(source, &bounds);
-    float limit = fCombatSearchLocationCheckDistance_uValue_str + object->SearchLocation_fRadius;
-    float distance = BGSWorldLocation_GetDistanceSquared(&bounds, &object->SearchLocation);
+    float limit = fCombatSearchLocationCheckDistance_uValue_str + SearchLocation_fRadius;
+    float distance = BGSWorldLocation_GetDistanceSquared(&bounds, &SearchLocation);
     if (distance < limit * limit)
     {
-        BSPathingLocation_ClearTriangleData(object->unk60);
-        if (CombatUtilities_CheckNavmeshLineOfSight(object->unk60, &bounds))
+        BSPathingLocation_ClearTriangleData(unk60);
+        if (CombatUtilities_CheckNavmeshLineOfSight(unk60, &bounds))
             changed = true;
     }
     return changed;

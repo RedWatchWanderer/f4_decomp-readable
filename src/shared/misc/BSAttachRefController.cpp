@@ -663,11 +663,12 @@ struct NiAVObject
 {
 	char pad00[0x108];
 	unsigned __int64 m_uFlags;
+    unsigned int GetTransIsIdentity() const;
 };
 
-unsigned int NiAVObject_GetTransIsIdentity(const NiAVObject* apThis)
+unsigned int NiAVObject::GetTransIsIdentity() const
 {
-	return static_cast<unsigned int>((apThis->m_uFlags >> 45) & 0x1);
+	return static_cast<unsigned int>((m_uFlags >> 45) & 0x1);
 }
 }   // namespace ns_NiAVObject_GetTransIsIdentity
 

@@ -55,6 +55,8 @@ public:
         hkpConeLimitConstraintAtom m_planesLimit;   // 0xb0
     };
     hkpRagdollLimitsData::Atoms m_atoms;   // 0x20
+public:
+    void setInWorldSpace(hkTransformf const & bodyATransform, hkTransformf const & bodyBTransform, hkVector4f const & twistAxisW, hkVector4f const & planeAxisW);
 };
 
 
@@ -92,7 +94,7 @@ static __forceinline void rotateInversePoints(const hkRotationf& t, const hkVect
 }
 
 // src: PC_PDB_2019 0x14192c4a0
-void hkpRagdollLimitsData_setInWorldSpace(hkpRagdollLimitsData* self, hkTransformf const & bodyATransform, hkTransformf const & bodyBTransform, hkVector4f const & twistAxisW, hkVector4f const & planeAxisW)
+void hkpRagdollLimitsData::setInWorldSpace(hkTransformf const & bodyATransform, hkTransformf const & bodyBTransform, hkVector4f const & twistAxisW, hkVector4f const & planeAxisW)
 {
     hkVector4f constraintBaseInW[3];
     constraintBaseInW[0] = twistAxisW;
@@ -100,8 +102,8 @@ void hkpRagdollLimitsData_setInWorldSpace(hkpRagdollLimitsData* self, hkTransfor
     constraintBaseInW[1] = planeAxisW;
     constraintBaseInW[1].normalize<3>();
     constraintBaseInW[2].setCross(constraintBaseInW[0], constraintBaseInW[1]);
-    rotateInversePoints(bodyATransform.getRotation(), constraintBaseInW, 3, &self->m_atoms.m_rotations.m_rotationA.getColumn<0>());
-    rotateInversePoints(bodyBTransform.getRotation(), constraintBaseInW, 3, &self->m_atoms.m_rotations.m_rotationB.getColumn<0>());
+    rotateInversePoints(bodyATransform.getRotation(), constraintBaseInW, 3, &m_atoms.m_rotations.m_rotationA.getColumn<0>());
+    rotateInversePoints(bodyBTransform.getRotation(), constraintBaseInW, 3, &m_atoms.m_rotations.m_rotationB.getColumn<0>());
 }
 
 }   // namespace ns_hkpRagdollLimitsData_setInWorldSpace
@@ -185,13 +187,15 @@ class hkpRagdollLimitsData
 public:
     uint8_t unknown000[0xb6];
     uint8_t m_atoms_m_coneLimit_m_memOffsetToAngleOffset;
+public:
+    void setConeLimitStabilization(uint8_t enabled);
 };
 
-void hkpRagdollLimitsData_setConeLimitStabilization(hkpRagdollLimitsData* object, uint8_t enabled)
+void hkpRagdollLimitsData::setConeLimitStabilization(uint8_t enabled)
 {
     uint8_t value = (enabled != 0);
     value <<= 4;
-    object->m_atoms_m_coneLimit_m_memOffsetToAngleOffset = value;
+    m_atoms_m_coneLimit_m_memOffsetToAngleOffset = value;
 }
 }   // namespace ns_hkpRagdollLimitsData_setConeLimitStabilization
 

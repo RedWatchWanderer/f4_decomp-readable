@@ -290,6 +290,7 @@ struct ThirdPersonState
     uint8_t unk000[0xd0];
     void* p3rdPersonCameraObj;
     void* p3rdPersonFOVControl;
+    void Init3D(void* arg);
 };
 
 struct NiAVObject
@@ -307,18 +308,18 @@ extern uint8_t FixedStrings_strCameraControlNode;
 void* ActorUtils_GetBodyPart3D_Actor_NiAVObject(void* allocator, void* arg, uint32_t* local, uint32_t zero);
 NiAVObject* BSUtilities_GetObjectByName(void* arg, void* data, bool flag1, bool flag2);
 
-void ThirdPersonState_Init3D(ThirdPersonState* owner, void* arg)
+void ThirdPersonState::Init3D(void* arg)
 {
     uint32_t local = 0x15;
     void* created = ActorUtils_GetBodyPart3D_Actor_NiAVObject(pPlayer_2, arg, &local, 0);
-    owner->p3rdPersonCameraObj = created;
+    p3rdPersonCameraObj = created;
 
     bool enabled = true;
     NiAVObject* found = BSUtilities_GetObjectByName(arg, &FixedStrings_strCameraControlNode, enabled, enabled);
     if (found != 0)
-        owner->p3rdPersonFOVControl = found->unk20();
+        p3rdPersonFOVControl = found->unk20();
     else
-        owner->p3rdPersonFOVControl = 0;
+        p3rdPersonFOVControl = 0;
 }
 }   // namespace ns_ThirdPersonState_Init3D
 
@@ -1060,6 +1061,7 @@ struct ThirdPersonState {
     uint8_t unke8[0x30];
     float fAnimationBlend;
     float fAnimationBlendDirection;
+    void SetAnimatedBone(NiAVObject* incoming, bool flag);
 };
 
 extern Object BSFixedString_QEmptyString_empty;
@@ -1073,19 +1075,19 @@ void BSFixedString_ctor_char(Object* name, const char* text);
 void atexit_atonexit(void* arg);
 void BSFixedString_operator_assign(void* target, const Object* name);
 
-void ThirdPersonState_SetAnimatedBone(ThirdPersonState* self, NiAVObject* incoming, bool flag)
+void ThirdPersonState::SetAnimatedBone(NiAVObject* incoming, bool flag)
 {
-    NiAVObject* previous = self->spAnimatedBone;
+    NiAVObject* previous = spAnimatedBone;
     if (previous != incoming)
     {
         if (incoming != 0)
             _InterlockedIncrement(&incoming->m_uiRefCount);
-        self->spAnimatedBone = incoming;
+        spAnimatedBone = incoming;
         if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
             previous->unk08();
     }
 
-    NiAVObject* current = self->spAnimatedBone;
+    NiAVObject* current = spAnimatedBone;
     const Object* name;
     if (current != 0)
     {
@@ -1102,18 +1104,18 @@ void ThirdPersonState_SetAnimatedBone(ThirdPersonState* self, NiAVObject* incomi
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
     }
-    BSFixedString_operator_assign(&self->AnimatedBoneName, name);
+    BSFixedString_operator_assign(&AnimatedBoneName, name);
 
-    current = self->spAnimatedBone;
+    current = spAnimatedBone;
     float one = real_3f800000;
-    self->fAnimationBlendDirection = (current != 0) ? one : real_bf800000;
+    fAnimationBlendDirection = (current != 0) ? one : real_bf800000;
     if (!flag)
     {
-        self->fAnimationBlend = (current != 0) ? one : 0.0f;
+        fAnimationBlend = (current != 0) ? one : 0.0f;
     }
     else if (current != 0)
     {
-        self->fAnimationBlend = 0.0f;
+        fAnimationBlend = 0.0f;
     }
 }
 }   // namespace ns_ThirdPersonState_SetAnimatedBone

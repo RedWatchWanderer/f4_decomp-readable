@@ -3665,6 +3665,7 @@ struct CodeGenerator
 {
     uint8_t pad0[0x7dd0];
     FunctionGenerationState* m7dd0; // +0x7dd0
+    void* getTopBlock();
 };
 
 struct FunctionGenerationState
@@ -3674,9 +3675,9 @@ struct FunctionGenerationState
 };
 
 
-void* hkbInternal_hks_CodeGenerator_getTopBlock(CodeGenerator* apArg1)
+void* CodeGenerator::getTopBlock()
 {
-    return apArg1->m7dd0->m390;
+    return m7dd0->m390;
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_getTopBlock
 
@@ -4152,14 +4153,15 @@ struct CodeGenerator {
     uint64_t unk10;
     uint64_t unk18;
     CompilerStateInterface* inner;
+    void appendCodeLiteral(int index);
 };
 
 void hkbInternal_hks_CodeGenerator_appendCode(CodeGenerator* self, int index, int value);
 
-void hkbInternal_hks_CodeGenerator_appendCodeLiteral(CodeGenerator* self, int index)
+void CodeGenerator::appendCodeLiteral(int index)
 {
-    int value = self->inner->unk28();
-    hkbInternal_hks_CodeGenerator_appendCode(self, index, value);
+    int value = inner->unk28();
+    hkbInternal_hks_CodeGenerator_appendCode(this, index, value);
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_appendCodeLiteral
 
@@ -7596,18 +7598,19 @@ struct CodeGenerator
     int32_t counter;
     uint8_t unk1[0x240];
     uint32_t limit;
+    void freeTempRegister(uint32_t index);
 };
 
 CodeGenerator* hkbInternal_hks_CodeGenerator_getTopFun(CodeGenerator* target);
 
-void hkbInternal_hks_CodeGenerator_freeTempRegister(CodeGenerator* target, uint32_t index)
+void CodeGenerator::freeTempRegister(uint32_t index)
 {
     if (index & 0x100)
         return;
-    CodeGenerator* state = hkbInternal_hks_CodeGenerator_getTopFun(target);
+    CodeGenerator* state = hkbInternal_hks_CodeGenerator_getTopFun(this);
     if (index < state->limit)
         return;
-    state = hkbInternal_hks_CodeGenerator_getTopFun(target);
+    state = hkbInternal_hks_CodeGenerator_getTopFun(this);
     --state->counter;
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_freeTempRegister
@@ -11687,15 +11690,16 @@ public:
 struct Action {
   unsigned int m_type; unsigned int m_currentLine; unsigned int m_lastLine; unsigned int pad;
   CompilerToken m_token; unsigned long long m_arg1; unsigned long long m_arg2;
+    void initStringString(unsigned int type, CompilerStateInterface* si, unsigned long long arg1, unsigned long long arg2);
 };
-void hkbInternal_hks_Preprocessor_Action_initStringString(Action* self, unsigned int type, CompilerStateInterface* si, unsigned long long arg1, unsigned long long arg2)
+void Action::initStringString(unsigned int type, CompilerStateInterface* si, unsigned long long arg1, unsigned long long arg2)
 {
-  self->m_type = type;
-  self->m_currentLine = si->Slot3();
-  self->m_lastLine = si->Slot5();
-  self->m_token = *si->Slot7();
-  self->m_arg1 = arg1;
-  self->m_arg2 = arg2;
+  m_type = type;
+  m_currentLine = si->Slot3();
+  m_lastLine = si->Slot5();
+  m_token = *si->Slot7();
+  m_arg1 = arg1;
+  m_arg2 = arg2;
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_Action_initStringString
 
@@ -11717,15 +11721,16 @@ public:
 struct Action {
   unsigned int m_type; unsigned int m_currentLine; unsigned int m_lastLine; unsigned int pad;
   CompilerToken m_token; unsigned long long m_arg1; unsigned int m_arg2;
+    void initUint64Tid(unsigned int type, CompilerStateInterface* si, unsigned long long arg1, int arg2);
 };
-void hkbInternal_hks_Preprocessor_Action_initUint64Tid(Action* self, unsigned int type, CompilerStateInterface* si, unsigned long long arg1, int arg2)
+void Action::initUint64Tid(unsigned int type, CompilerStateInterface* si, unsigned long long arg1, int arg2)
 {
-  self->m_type = type;
-  self->m_currentLine = si->Slot3();
-  self->m_lastLine = si->Slot5();
-  self->m_token = *si->Slot7();
-  self->m_arg1 = arg1;
-  self->m_arg2 = arg2;
+  m_type = type;
+  m_currentLine = si->Slot3();
+  m_lastLine = si->Slot5();
+  m_token = *si->Slot7();
+  m_arg1 = arg1;
+  m_arg2 = arg2;
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_Action_initUint64Tid
 
@@ -18830,6 +18835,7 @@ struct Object3;
 struct Serializer
 {
     lua_State* m0; // +0x0
+    void* unpersistLightUserData();
 };
 
 struct lua_State
@@ -18848,13 +18854,13 @@ struct Object3
 
 void hkbInternal_hks_Serializer_read(void*, void*, int);
 
-void* hkbInternal_hks_Serializer_unpersistLightUserData(Serializer* apArg1)
+void* Serializer::unpersistLightUserData()
 {
     void* tmp;
-    hkbInternal_hks_Serializer_read(apArg1, &tmp, 8);
-    lua_State* value = apArg1->m0;
-    Object3* value2 = apArg1->m0->m_apistack_top;
-    apArg1->m0->m_apistack_top->m8 = tmp;
+    hkbInternal_hks_Serializer_read(this, &tmp, 8);
+    lua_State* value = m0;
+    Object3* value2 = m0->m_apistack_top;
+    m0->m_apistack_top->m8 = tmp;
     value2->m0 = 2;
     value->m_apistack_top = (Object3*)&value2->m10;
     return &value2->m10;
@@ -20395,13 +20401,14 @@ struct lua_State {
 
 struct Serializer {
     lua_State* m_state;
+    void persistLightUserData();
 };
 
 void hkbInternal_hks_Serializer_write(Serializer* context, void** value, uint32_t size);
 
-void hkbInternal_hks_Serializer_persistLightUserData(Serializer* context)
+void Serializer::persistLightUserData()
 {
-    lua_State* stack = context->m_state;
+    lua_State* stack = m_state;
     ScriptValue* value = (ScriptValue*)((uint8_t*)stack->stackTop - 0x10);
     void* result;
 
@@ -20418,7 +20425,7 @@ void hkbInternal_hks_Serializer_persistLightUserData(Serializer* context)
     }
 
     void* local = result;
-    hkbInternal_hks_Serializer_write(context, &local, 8);
+    hkbInternal_hks_Serializer_write(this, &local, 8);
 }
 }   // namespace ns_hkbInternal_hks_Serializer_persistLightUserData
 
@@ -20444,21 +20451,22 @@ struct lua_State
 struct Serializer
 {
     lua_State* inner;
+    void persistNumber();
 };
 
 float hkbInternal_hks_obj_tonumber(lua_State* inner, uint64_t value);
 void hkbInternal_hks_Serializer_write(ScriptContext*,void**,uint32_t);
 
-void hkbInternal_hks_Serializer_persistNumber(Serializer* outer)
+void Serializer::persistNumber()
 {
-    lua_State* inner = outer->inner;
+    lua_State* inner = this->inner;
     uint64_t adjusted = inner->m_apistack_top - 0x10;
     float value;
     if (adjusted < inner->m_apistack_base)
         value = 0.0f;
     else
         value = hkbInternal_hks_obj_tonumber(inner, adjusted);
-    hkbInternal_hks_Serializer_write((ScriptContext*)outer, (void**)&value, 4);
+    hkbInternal_hks_Serializer_write((ScriptContext*)this, (void**)&value, 4);
 }
 }   // namespace ns_hkbInternal_hks_Serializer_persistNumber
 
@@ -20863,6 +20871,7 @@ struct Serializer {
     void* unk10;
     void* unk18;
     void* unk20;
+    void persistMethod();
 };
 
 extern const char str_Error_saving_lua_function[];
@@ -20875,9 +20884,9 @@ void hkbInternal_hks_Serializer_write(Serializer* context, uint32_t* code, int c
 int hkbInternal_hksi_lua_dump(lua_State* state, void* first, void* second);
 void hkbInternal_hksi_luaL_error(lua_State* state, const char* message);
 
-void hkbInternal_hks_Serializer_persistMethod(Serializer* context)
+void Serializer::persistMethod()
 {
-    lua_State* state = context->state;
+    lua_State* state = this->state;
     HksObject* slot = state->stackTop;
     LuaFunction* function = static_cast<LuaFunction*>(slot[-1].value);
     void* payload = function->unk10;
@@ -20885,19 +20894,19 @@ void hkbInternal_hks_Serializer_persistMethod(Serializer* context)
     slot->value = payload;
     state->stackTop = slot + 1;
 
-    void* result = hkbInternal_hks_Serializer_getReference(context, function, slot, state);
+    void* result = hkbInternal_hks_Serializer_getReference(this, function, slot, state);
     if (result != 0) {
-        context->state->stackTop -= 1;
-        hkbInternal_hks_Serializer_persistReference(context, result);
+        this->state->stackTop -= 1;
+        hkbInternal_hks_Serializer_persistReference(this, result);
     } else {
-        hkbInternal_hks_Serializer_createPersistReference(context);
+        hkbInternal_hks_Serializer_createPersistReference(this);
         uint32_t code;
         uint32_t* codePtr = &code;
-        context->state->stackTop -= 1;
+        this->state->stackTop -= 1;
         code = 0x11;
-        hkbInternal_hks_Serializer_write(context, codePtr, 4);
-        if (hkbInternal_hksi_lua_dump(context->state, context->unk10, context->unk20) != 0)
-            hkbInternal_hksi_luaL_error(context->state, str_Error_saving_lua_function);
+        hkbInternal_hks_Serializer_write(this, codePtr, 4);
+        if (hkbInternal_hksi_lua_dump(this->state, unk10, unk20) != 0)
+            hkbInternal_hksi_luaL_error(this->state, str_Error_saving_lua_function);
     }
 }
 }   // namespace ns_hkbInternal_hks_Serializer_persistMethod

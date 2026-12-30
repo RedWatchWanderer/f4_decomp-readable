@@ -5161,12 +5161,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int RobotModMenu_lambda_9b253986_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_9b253986(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && RobotModMenu_lambda_9b253986_operator_call(context, item) == 0) {
             break;
@@ -5243,12 +5244,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int RobotModMenu_lambda_c1e4ca27_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_c1e4ca27(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && RobotModMenu_lambda_c1e4ca27_operator_call(context, item) == 0) {
             break;
@@ -5326,15 +5328,16 @@ struct BGSListForm {
     uint32_t ArrayOfForms_iAllocSize;   // 28
     uint32_t pad2C;      // 2C
     uint32_t ArrayOfForms_iSize;       // 30
+    void ForEachInList(WalkVisitor* visitor);
 };
 
 uint32_t RobotModMenu_lambda_6230ca1a_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
 // src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
-void BGSListForm_ForEachInList_lambda_6230ca1a(BGSListForm* owner, WalkVisitor* visitor)
+void BGSListForm::ForEachInList(WalkVisitor* visitor)
 {
-    WalkItem** it = owner->ArrayOfForms_iSize == 0 ? 0 : owner->ArrayOfForms_pBuffer;
-    WalkItem** end = owner->ArrayOfForms_iSize == 0 ? 0 : owner->ArrayOfForms_pBuffer + owner->ArrayOfForms_iSize;
+    WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
+    WalkItem** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (; it != end; ++it) {
         if (!RobotModMenu_lambda_6230ca1a_operator_call(visitor, *it)) {
             break;
@@ -5355,15 +5358,16 @@ struct BGSListForm {
     uint32_t ArrayOfForms_iAllocSize;   // 28
     uint32_t pad2C;      // 2C
     uint32_t ArrayOfForms_iSize;       // 30
+    void ForEachInList(WalkVisitor* visitor);
 };
 
 uint32_t RobotModMenu_lambda_ffce3b7b_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
 // src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
-void BGSListForm_ForEachInList_lambda_ffce3b7b(BGSListForm* owner, WalkVisitor* visitor)
+void BGSListForm::ForEachInList(WalkVisitor* visitor)
 {
-    WalkItem** it = owner->ArrayOfForms_iSize == 0 ? 0 : owner->ArrayOfForms_pBuffer;
-    WalkItem** end = owner->ArrayOfForms_iSize == 0 ? 0 : owner->ArrayOfForms_pBuffer + owner->ArrayOfForms_iSize;
+    WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
+    WalkItem** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (; it != end; ++it) {
         if (!RobotModMenu_lambda_ffce3b7b_operator_call(visitor, *it)) {
             break;
@@ -5396,6 +5400,7 @@ struct BGSInventoryList {
 struct TESObjectREFR {
     uint8_t padF8[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* arg, bool flag);
 };
 
 struct ArgPair {
@@ -5403,9 +5408,9 @@ struct ArgPair {
     void* second;
 };
 
-void TESObjectREFR_ForEachInventoryItem_lambda_1b9e4786(TESObjectREFR* self, void* arg, bool flag)
+void TESObjectREFR::ForEachInventoryItem(void* arg, bool flag)
 {
-    BGSInventoryList* sub = self->pInventoryList;
+    BGSInventoryList* sub = pInventoryList;
     if (sub) {
         void* array = &sub->field78;
         BSReadWriteLock_LockForRead(array);
@@ -8185,16 +8190,17 @@ struct FavoriteMissingComponentsConfirmCallback
     Entry* RequiredItems_pBuffer;
     uint64_t unk18;
     uint32_t RequiredItems_iSize;
+    void OnAccept();
 };
 
-void FavoriteMissingComponentsConfirmCallback_OnAccept(FavoriteMissingComponentsConfirmCallback* container)
+void FavoriteMissingComponentsConfirmCallback::OnAccept()
 {
     Entry* end = 0;
     Entry* begin = end;
-    if (container->RequiredItems_iSize != 0)
+    if (RequiredItems_iSize != 0)
     {
-        begin = container->RequiredItems_pBuffer;
-        end = begin + container->RequiredItems_iSize;
+        begin = RequiredItems_pBuffer;
+        end = begin + RequiredItems_iSize;
     }
     for (Entry* entry = begin; entry != end; ++entry)
     {

@@ -2721,11 +2721,12 @@ struct MovieBindProcess
 {
     char pad[88];
     __int64 pTempBindData;
+    __int64 GetTempBindData();
 };
 
-__int64 Scaleform_GFx_MovieBindProcess_GetTempBindData(MovieBindProcess* p)
+__int64 MovieBindProcess::GetTempBindData()
 {
-    return p->pTempBindData;
+    return pTempBindData;
 }
 }   // namespace ns_Scaleform_GFx_MovieBindProcess_GetTempBindData
 
@@ -3677,22 +3678,23 @@ struct LoadProcess
 {
     uint8_t pad0[0x30];
     void* pBindProcess; // +0x30
+    void SetBindProcess(void* apArg2);
 };
 
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void Scaleform_GFx_LoadProcess_SetBindProcess(LoadProcess* apArg1, void* apArg2)
+void LoadProcess::SetBindProcess(void* apArg2)
 {
     if (apArg2 != 0)
     {
         Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
     }
-    if (apArg1->pBindProcess != 0)
+    if (pBindProcess != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->pBindProcess);
+        Scaleform_RefCountImpl_Release(pBindProcess);
     }
-    apArg1->pBindProcess = apArg2;
+    pBindProcess = apArg2;
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_SetBindProcess
 

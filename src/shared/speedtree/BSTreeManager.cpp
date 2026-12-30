@@ -120,10 +120,11 @@ namespace ns_BSTreeManager_SetCullingCamera {
 struct BSTreeManager {
     uint64_t unk00;
     void* pICamera;
+    void SetCullingCamera(void* value);
 };
 
-void BSTreeManager_SetCullingCamera(BSTreeManager* self, void* value) {
-    self->pICamera = value;
+void BSTreeManager::SetCullingCamera(void* value) {
+    pICamera = value;
 }
 }   // namespace ns_BSTreeManager_SetCullingCamera
 
@@ -276,10 +277,11 @@ namespace ns_BSTreeManager_SetTreesEnabled {
 struct BSTreeManager {
     uint8_t unknown0[1];
     bool bTreesEnabled;
+    void SetTreesEnabled(bool value);
 };
 
 // Stores the incoming value into the object's field.
-void BSTreeManager_SetTreesEnabled(BSTreeManager* p, bool value) { p->bTreesEnabled = value; }
+void BSTreeManager::SetTreesEnabled(bool value) { bTreesEnabled = value; }
 }   // namespace ns_BSTreeManager_SetTreesEnabled
 
 // @f4 0x140696120
@@ -1421,15 +1423,16 @@ struct BSPrecisionTimer;
 struct BSPrecisionTimer
 {
 	unsigned __int64 iStartTime;
+    float ElapsedTime();
 };
 
 extern float BSPrecisionTimer_fFrequencyMSRecip;
 unsigned __int64 BSPrecisionTimer_GetTimer();
 
-float BSPrecisionTimer_ElapsedTime(BSPrecisionTimer* apThis)
+float BSPrecisionTimer::ElapsedTime()
 {
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
-	return (float)((__int64)(timer - apThis->iStartTime)) * BSPrecisionTimer_fFrequencyMSRecip;
+	return (float)((__int64)(timer - iStartTime)) * BSPrecisionTimer_fFrequencyMSRecip;
 }
 }   // namespace ns_BSPrecisionTimer_ElapsedTime
 
@@ -1449,9 +1452,10 @@ namespace ns_TESObjectTREE_GetTreeType {
 struct TESObjectTREE {
     char m_pad[0x110];
     int eType;
+    int GetTreeType();
 };
 
-int TESObjectTREE_GetTreeType(TESObjectTREE* self) { return self->eType; }
+int TESObjectTREE::GetTreeType() { return eType; }
 }   // namespace ns_TESObjectTREE_GetTreeType
 
 // @f4 0x1406986b0

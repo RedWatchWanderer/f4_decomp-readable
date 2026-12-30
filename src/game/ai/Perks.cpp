@@ -680,6 +680,7 @@ struct Perks {
     PerkArray* pPerkRankA;   // 00
     PerkArray* pPermanentPerksA;       // 08
     PerkArray* pTemporaryPerksA;  // 10
+    void LoadGame(void* stream);
 };
 
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -737,11 +738,11 @@ static inline PerkRankEntry* NewEntry()
     return entry;
 }
 
-void Perks_LoadGame(Perks* lists, void* stream)
+void Perks::LoadGame(void* stream)
 {
     uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
     if (count) {
-        PerkArray* array = lists->pPerkRankA;
+        PerkArray* array = pPerkRankA;
         if (!array) {
             array = (PerkArray*)HeapAllocate(sizeof(PerkArray));
             if (array) {
@@ -753,10 +754,10 @@ void Perks_LoadGame(Perks* lists, void* stream)
                 array = 0;
             }
         }
-        lists->pPerkRankA = array;
+        pPerkRankA = array;
         SetSize(array, count);
         for (uint32_t i = 0; i < count; ++i) {
-            PerkRankEntry** data = (PerkRankEntry**)lists->pPerkRankA->data;
+            PerkRankEntry** data = (PerkRankEntry**)pPerkRankA->data;
             PerkRankEntry*& slot = data[i];
             PerkRankEntry* entry = NewEntry();
             slot = entry;
@@ -768,7 +769,7 @@ void Perks_LoadGame(Perks* lists, void* stream)
 
     count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
     if (count) {
-        PerkArray* array = lists->pPermanentPerksA;
+        PerkArray* array = pPermanentPerksA;
         if (!array) {
             array = (PerkArray*)HeapAllocate(sizeof(PerkArray));
             if (array) {
@@ -780,10 +781,10 @@ void Perks_LoadGame(Perks* lists, void* stream)
                 array = 0;
             }
         }
-        lists->pPermanentPerksA = array;
+        pPermanentPerksA = array;
         SetSize(array, count);
         for (uint32_t i = 0; i < count; ++i) {
-            BGSPerk** data = (BGSPerk**)lists->pPermanentPerksA->data;
+            BGSPerk** data = (BGSPerk**)pPermanentPerksA->data;
             BGSPerk*& slot = data[i];
             uint32_t formID = ReadFormID(stream);
             slot = dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(formID));
@@ -792,7 +793,7 @@ void Perks_LoadGame(Perks* lists, void* stream)
 
     count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
     if (count) {
-        PerkArray* array = lists->pTemporaryPerksA;
+        PerkArray* array = pTemporaryPerksA;
         if (!array) {
             array = (PerkArray*)HeapAllocate(sizeof(PerkArray));
             if (array) {
@@ -804,10 +805,10 @@ void Perks_LoadGame(Perks* lists, void* stream)
                 array = 0;
             }
         }
-        lists->pTemporaryPerksA = array;
+        pTemporaryPerksA = array;
         BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_SetSize(array, count);
         for (uint32_t i = 0; i < count; ++i) {
-            PerkValueEntry* data = (PerkValueEntry*)lists->pTemporaryPerksA->data;
+            PerkValueEntry* data = (PerkValueEntry*)pTemporaryPerksA->data;
             PerkValueEntry& e = data[i];
             uint32_t formID = ReadFormID(stream);
             e.perk = dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(formID));

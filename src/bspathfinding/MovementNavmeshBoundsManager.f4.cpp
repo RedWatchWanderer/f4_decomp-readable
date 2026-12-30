@@ -113,6 +113,7 @@ struct MovementNavmeshBoundsManager {
     BSSpinLock lock;
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
+    void Update();
 };
 
 struct AllocationContextScope {
@@ -133,19 +134,19 @@ static inline void EnsureMemoryManager()
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 }
 
-void MovementNavmeshBoundsManager_Update(MovementNavmeshBoundsManager* manager)
+void MovementNavmeshBoundsManager::Update()
 {
     AllocationContextScope context;
     (&etMemContextS)[0] = 0x47;
     uint32_t index = 0u;
-    BSAutoLock<BSSpinLock> autoLock(manager->lock);
+    BSAutoLock<BSSpinLock> autoLock(lock);
 
-    while (manager->base.size != 0u)
+    while (base.size != 0u)
     {
         if (index >= iMaxObstacleBuildPerFrame_uValue_str)
             break;
 
-        BuildOperation* operation = *static_cast<BuildOperation**>(manager->allocator.data);
+        BuildOperation* operation = *static_cast<BuildOperation**>(allocator.data);
         if (operation)
             _InterlockedIncrement(&operation->refCount);
 
@@ -153,7 +154,7 @@ void MovementNavmeshBoundsManager_Update(MovementNavmeshBoundsManager* manager)
         VelocityObstacle_Utilities_BuildVOsFromNavmeshEdges(operation->location, operation->unk2f0, operation->unk2f4,
                       operation->obstacles);
         operation->unk2b8 = 0u;
-        BSTArray_Remove_NavmeshBoundsBuildObstacleOperation(&manager->allocator, 0, 1);
+        BSTArray_Remove_NavmeshBoundsBuildObstacleOperation(&allocator, 0, 1);
 
         if (_InterlockedDecrement(&operation->refCount) == 0)
         {

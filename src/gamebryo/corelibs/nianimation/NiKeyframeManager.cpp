@@ -171,15 +171,16 @@ struct NiKeyframeManager
 {
     uint8_t m_auGap00[0x48];
     uint8_t m_kField48[8];  // 0x48
+    bool Add(NiSequence* object);
 };
 
 // src: reasoned name — adds a referenced value to the container at +0x48.
-bool NiKeyframeManager_Add(NiKeyframeManager* self, NiSequence* object)
+bool NiKeyframeManager::Add(NiSequence* object)
 {
     void* value = object->m_pcName;
     NiSequence* ref = object;
     _InterlockedIncrement(&object->m_uiRefCount);
-    NiTStringTemplateMap_SetAt_NiPointer(&self->m_kField48, value, (void**)&ref);
+    NiTStringTemplateMap_SetAt_NiPointer(&m_kField48, value, (void**)&ref);
     return true;
 }
 }   // namespace ns_NiKeyframeManager_Add_NiSequence

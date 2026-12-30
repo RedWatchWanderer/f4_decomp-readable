@@ -739,32 +739,33 @@ struct hknpBodyManager {
     uint32_t m_firstFreeBodyId;
     uint8_t unk28[0x38];
     uint32_t m_peakBodyIndex;
+    void rebuildFreeList();
 };
 
-void hknpBodyManager_rebuildFreeList(hknpBodyManager* table)
+void hknpBodyManager::rebuildFreeList()
 {
-    uint32_t* maxSlot = &table->m_firstFreeBodyId;
+    uint32_t* maxSlot = &m_firstFreeBodyId;
     *maxSlot = 0x7fffffff;
-    uint32_t limit = table->m_bodies_m_capacityAndFlags & 0x3fffffff;
+    uint32_t limit = m_bodies_m_capacityAndFlags & 0x3fffffff;
     int index = 0;
-    table->m_peakBodyIndex = 0;
+    m_peakBodyIndex = 0;
 
     for (uint32_t i = 1; i < limit; ++i) {
-        if ((table->m_bodies_m_data[i].flags & 3) != 0) {
-            table->m_peakBodyIndex = i;
+        if ((m_bodies_m_data[i].flags & 3) != 0) {
+            m_peakBodyIndex = i;
             continue;
         }
 
-        if (table->m_firstFreeBodyId != 0x7fffffff)
-            table->m_bodies_m_data[index].next = i;
+        if (m_firstFreeBodyId != 0x7fffffff)
+            m_bodies_m_data[index].next = i;
         else
-            table->m_firstFreeBodyId = i;
+            m_firstFreeBodyId = i;
 
         index = (int)i;
     }
 
     if (index != 0)
-        table->m_bodies_m_data[index].next = 0x7fffffff;
+        m_bodies_m_data[index].next = 0x7fffffff;
 }
 }   // namespace ns_hknpBodyManager_rebuildFreeList
 
@@ -971,6 +972,7 @@ struct Key {
 struct hknpBodyManager {
     uint8_t unk00[0x48];
     uint8_t lookup[1];
+    void clearPropertyFromAllBodies(uint16_t key);
 };
 
 struct PropertyBuffer {
@@ -981,14 +983,14 @@ Key* hkMapBase_get(void* table, uint32_t* keyOut, uint16_t key, PropertyBuffer**
 void hkMapBase_remove_ushort_hknpBodyManager_PropertyBuffer_hkMapOperations(void* table, uint32_t* keyOut, uint16_t key);
 void hknpBodyManager_PropertyBuffer_destruct(PropertyBuffer* entry);
 
-void hknpBodyManager_clearPropertyFromAllBodies(hknpBodyManager* table, uint16_t key)
+void hknpBodyManager::clearPropertyFromAllBodies(uint16_t key)
 {
     uint32_t keyValue;
     PropertyBuffer* entry;
 
-    Key* found = hkMapBase_get(&table->lookup, &keyValue, key, &entry);
+    Key* found = hkMapBase_get(&lookup, &keyValue, key, &entry);
     if (found->unk00 == 0) {
-        hkMapBase_remove_ushort_hknpBodyManager_PropertyBuffer_hkMapOperations(&table->lookup, &keyValue, key);
+        hkMapBase_remove_ushort_hknpBodyManager_PropertyBuffer_hkMapOperations(&lookup, &keyValue, key);
         hknpBodyManager_PropertyBuffer_destruct(entry);
     }
 }
@@ -1105,15 +1107,16 @@ struct hknpBodyManager
     uint8_t unknown018[0x50];
     uint32_t* m_activeBodyIds_m_data;
     int32_t m_activeBodyIds_m_size;
+    void prefetchActiveBodies();
 };
 
-void hknpBodyManager_prefetchActiveBodies(hknpBodyManager* object)
+void hknpBodyManager::prefetchActiveBodies()
 {
-    int64_t remaining = object->m_activeBodyIds_m_size;
-    hknpBody* array = object->m_bodies_m_data;
+    int64_t remaining = m_activeBodyIds_m_size;
+    hknpBody* array = m_bodies_m_data;
     if (remaining <= 0)
         return;
-    uint32_t* indices = object->m_activeBodyIds_m_data;
+    uint32_t* indices = m_activeBodyIds_m_data;
     do
     {
         uint32_t index = *indices;
@@ -1142,21 +1145,22 @@ struct hknpBodyManager {
     uint8_t unk1c[0x4c];
     int32_t* m_activeBodyIds_m_data;
     int32_t m_activeBodyIds_m_size;
+    void rebuildActiveBodyArray();
 };
 
-void hknpBodyManager_rebuildActiveBodyArray(hknpBodyManager* table)
+void hknpBodyManager::rebuildActiveBodyArray()
 {
-    table->m_activeBodyIds_m_size = 0;
-    for (int32_t i = 0; i < table->m_bodies_m_size; ++i)
+    m_activeBodyIds_m_size = 0;
+    for (int32_t i = 0; i < m_bodies_m_size; ++i)
     {
-        hknpBody* entry = &table->m_bodies_m_data[i];
+        hknpBody* entry = &m_bodies_m_data[i];
         if (entry->m_broadPhaseId + 1 != 0 && (entry->flags & 8))
         {
-            entry->m_indexIntoActiveListOrDeactivatedIslandId = table->m_activeBodyIds_m_size;
-            int32_t* slot = &table->m_activeBodyIds_m_data[table->m_activeBodyIds_m_size];
+            entry->m_indexIntoActiveListOrDeactivatedIslandId = m_activeBodyIds_m_size;
+            int32_t* slot = &m_activeBodyIds_m_data[m_activeBodyIds_m_size];
             if (slot)
                 *slot = i;
-            ++table->m_activeBodyIds_m_size;
+            ++m_activeBodyIds_m_size;
         }
     }
 }
@@ -1336,14 +1340,15 @@ struct ScheduledBodyChange
 	volatile unsigned short u4;
 	char pad06[0x2];
 	volatile unsigned int u8;
+    void clear();
 };
 
 
-void hknpBodyManager_ScheduledBodyChange_clear(ScheduledBodyChange* apThis)
+void ScheduledBodyChange::clear()
 {
-	apThis->u0 = 0x7fffffff;
-	apThis->u8 = 0x7fffffff;
-	apThis->u4 = 0;
+	u0 = 0x7fffffff;
+	u8 = 0x7fffffff;
+	u4 = 0;
 }
 }   // namespace ns_hknpBodyManager_ScheduledBodyChange_clear
 
@@ -1916,26 +1921,27 @@ struct hknpBodyManager
     int32_t m_scheduledBodyChanges_m_size;
     uint8_t unk94[4];
     int32_t* m_scheduledBodyChangeIndices_m_data;
+    void clearAllScheduledBodyChanges();
 };
 
-void hknpBodyManager_clearAllScheduledBodyChanges(hknpBodyManager* node)
+void hknpBodyManager::clearAllScheduledBodyChanges()
 {
-    int64_t count = node->m_scheduledBodyChanges_m_size;
+    int64_t count = m_scheduledBodyChanges_m_size;
     if (count > 0)
     {
         int32_t i = 0;
         do
         {
-            int32_t index = *(int32_t*)((uint8_t*)node->m_scheduledBodyChanges_m_data + i);
-            node->m_scheduledBodyChangeIndices_m_data[index] = 0x7fffffff;
+            int32_t index = *(int32_t*)((uint8_t*)m_scheduledBodyChanges_m_data + i);
+            m_scheduledBodyChangeIndices_m_data[index] = 0x7fffffff;
             i += 0xc;
             --count;
         } while (count != 0);
-        node->m_scheduledBodyChanges_m_size = (int32_t)count;
+        m_scheduledBodyChanges_m_size = (int32_t)count;
     }
     else
     {
-        node->m_scheduledBodyChanges_m_size = 0;
+        m_scheduledBodyChanges_m_size = 0;
     }
 }
 }   // namespace ns_hknpBodyManager_clearAllScheduledBodyChanges

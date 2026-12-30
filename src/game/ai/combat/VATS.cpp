@@ -2256,12 +2256,13 @@ struct VATS {
     void* f00; void* f08; void* f10; void* f18; void* f20;
     void* CommandsA_pBuffer; void* f30; void* f38; void* f40;
     VATSCameraContext* rCameraContext;
+    void* GetCurrentCamera();
 };
 
 // src: reasoned — returns a pointer held by a sub-object
-void* VATS_GetCurrentCamera(VATS* self)
+void* VATS::GetCurrentCamera()
 {
-    return self->rCameraContext->pCamera;
+    return rCameraContext->pCamera;
 }
 }   // namespace ns_VATS_GetCurrentCamera
 
@@ -2349,21 +2350,22 @@ struct VATS {
     uint32_t fVATSCommandTimer;
     uint8_t bProjectileNearTarget;
     bool consumed;
+    bool ApplyCritical();
 };
 
 bool VATS_IsValidForCritical(PendingEntry* entry);
 
 // Tries to consume the next pending entry, updating the owner's consumed flag.
-bool VATS_ApplyCritical(VATS* owner)
+bool VATS::ApplyCritical()
 {
-    bool wasConsumed = owner->isConsumed();
-    if (!owner->consumed) {
-        PendingEntry** begin = owner->begin();
-        PendingEntry** end = owner->end();
+    bool wasConsumed = isConsumed();
+    if (!consumed) {
+        PendingEntry** begin = this->begin();
+        PendingEntry** end = this->end();
         for (PendingEntry** it = begin; it != end; ++it) {
             PendingEntry* entry = *it;
             const bool taken = VATS_IsValidForCritical(entry);
-            owner->consumed = taken;
+            consumed = taken;
             if (taken)
                 break;
             const unsigned char reasons = (*it)->flags;
@@ -2373,7 +2375,7 @@ bool VATS_ApplyCritical(VATS* owner)
                 break;
         }
     }
-    return !wasConsumed && owner->consumed != 0;
+    return !wasConsumed && consumed != 0;
 }
 }   // namespace ns_VATS_ApplyCritical
 
@@ -2388,6 +2390,7 @@ struct VATS
 {
     uint8_t pad0[0x78];
     BSLight* spVATSLight; // +0x78
+    void CreateVATSLight();
 };
 
 struct Object2
@@ -2475,9 +2478,9 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* NiPointLight_ctor(void*);
 Object2* ShadowSceneNode_AddLight_NiLight(void*, void*, unsigned char);
 
-void VATS_CreateVATSLight(VATS* apArg1)
+void VATS::CreateVATSLight()
 {
-    if (apArg1->spVATSLight == 0)
+    if (spVATSLight == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
@@ -2495,16 +2498,16 @@ void VATS_CreateVATSLight(VATS* apArg1)
             value5 = 0;
         }
         Object2* result4 = (Object2*)(ShadowSceneNode_AddLight_NiLight(BSShaderManager_St, value5, 1));
-        if ((void*)apArg1->spVATSLight != (void*)result4)
+        if ((void*)spVATSLight != (void*)result4)
         {
-            BSLight* value8 = apArg1->spVATSLight;
+            BSLight* value8 = spVATSLight;
             if (result4 != 0)
             {
-                void* value7 = apArg1->spVATSLight;
+                void* value7 = spVATSLight;
                 _InterlockedIncrement((long*)&result4->m8);
                 value8 = (BSLight*)value7;
             }
-            apArg1->spVATSLight = (BSLight*)result4;
+            spVATSLight = (BSLight*)result4;
             if (value8 != 0)
             {
                 long count0 = _InterlockedDecrement((long*)&value8->m_uiRefCount);
@@ -3326,26 +3329,27 @@ struct VATS
 {
     uint8_t ownerData[0xa8];
     Projectile* spPredictionProjectile;
+    void KillPredictionProjectile();
 };
 
 void Projectile_Kill(Projectile* reference);
 uint32_t* TESObjectREFR_GetHandle(Projectile* reference, uint32_t* handle);
 void DeferredDeleter_Add_BSPointerHandle(const uint32_t* handle);
 
-void VATS_KillPredictionProjectile(VATS* owner)
+void VATS::KillPredictionProjectile()
 {
-    if (owner->spPredictionProjectile)
+    if (spPredictionProjectile)
     {
-        Projectile_Kill(owner->spPredictionProjectile);
+        Projectile_Kill(spPredictionProjectile);
         {
             uint32_t handle;
-            DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(owner->spPredictionProjectile, &handle));
+            DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(spPredictionProjectile, &handle));
         }
 
-        if (owner->spPredictionProjectile)
+        if (spPredictionProjectile)
         {
-            ReferenceCount* references = &owner->spPredictionProjectile->references;
-            owner->spPredictionProjectile = 0;
+            ReferenceCount* references = &spPredictionProjectile->references;
+            spPredictionProjectile = 0;
             if (!(_InterlockedDecrement(&references->count) & 0x3ff))
                 return references->DeleteThis();
         }
@@ -5773,21 +5777,22 @@ struct CombatManager {
     Item** CombatGroups_m_pBase;
     uint8_t pad18[0x2];
     uint16_t CombatGroups_m_usSize;
+    int ForEachCombatGroupTargetingActor(void* visitor, void* arg);
 };
 
 bool CombatGroup_IsTarget(Item* item, void* arg);
 int IdentifyNearestCombatantFunctor_operator_call(void* visitor, Item* item);
 
-int CombatManager_ForEachCombatGroupTargetingActor_IdentifyNearestCombatantFunctor(CombatManager* self, void* visitor, void* arg)
+int CombatManager::ForEachCombatGroupTargetingActor(void* visitor, void* arg)
 {
     int result = 1;
-    for (uint32_t i = 0; i < self->CombatGroups_m_usSize; i++)
+    for (uint32_t i = 0; i < CombatGroups_m_usSize; i++)
     {
         if (result != 1)
         {
             break;
         }
-        Item* item = self->CombatGroups_m_pBase[i];
+        Item* item = CombatGroups_m_pBase[i];
         if (item && CombatGroup_IsTarget(item, arg))
         {
             result = IdentifyNearestCombatantFunctor_operator_call(visitor, item);
@@ -5810,21 +5815,22 @@ struct CombatManager {
     Item** CombatGroups_m_pBase;
     uint8_t pad18[0x2];
     uint16_t CombatGroups_m_usSize;
+    int ForEachCombatGroupTargetingActor(void* visitor, void* arg);
 };
 
 bool CombatGroup_IsTarget(Item* item, void* arg);
 int WouldKillAllCombatantsAlreadyHaveTargetFunctor_operator_call(void* visitor, Item* item);
 
-int CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsAlreadyHaveTargetFunctor(CombatManager* self, void* visitor, void* arg)
+int CombatManager::ForEachCombatGroupTargetingActor(void* visitor, void* arg)
 {
     int result = 1;
-    for (uint32_t i = 0; i < self->CombatGroups_m_usSize; i++)
+    for (uint32_t i = 0; i < CombatGroups_m_usSize; i++)
     {
         if (result != 1)
         {
             break;
         }
-        Item* item = self->CombatGroups_m_pBase[i];
+        Item* item = CombatGroups_m_pBase[i];
         if (item && CombatGroup_IsTarget(item, arg))
         {
             result = WouldKillAllCombatantsAlreadyHaveTargetFunctor_operator_call(visitor, item);
@@ -5847,21 +5853,22 @@ struct CombatManager {
     Item** CombatGroups_m_pBase;
     uint8_t pad18[0x2];
     uint16_t CombatGroups_m_usSize;
+    int ForEachCombatGroupTargetingActor(void* visitor, void* arg);
 };
 
 bool CombatGroup_IsTarget(Item* item, void* arg);
 int WouldKillAllCombatantsIdentifyNearestTargetFunctor_operator_call(void* visitor, Item* item);
 
-int CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsIdentifyNearestTargetFunctor(CombatManager* self, void* visitor, void* arg)
+int CombatManager::ForEachCombatGroupTargetingActor(void* visitor, void* arg)
 {
     int result = 1;
-    for (uint32_t i = 0; i < self->CombatGroups_m_usSize; i++)
+    for (uint32_t i = 0; i < CombatGroups_m_usSize; i++)
     {
         if (result != 1)
         {
             break;
         }
-        Item* item = self->CombatGroups_m_pBase[i];
+        Item* item = CombatGroups_m_pBase[i];
         if (item && CombatGroup_IsTarget(item, arg))
         {
             result = WouldKillAllCombatantsIdentifyNearestTargetFunctor_operator_call(visitor, item);
@@ -7291,12 +7298,13 @@ struct BGSCameraShot {
     int Data_eTarget;
     unsigned int low : 4;
     unsigned int value : 1;
+    bool GetNoTracer();
 };
 
 // src: reasoned - flag bit 4 of the dword at 0x6c
-bool BGSCameraShot_GetNoTracer(BGSCameraShot* self)
+bool BGSCameraShot::GetNoTracer()
 {
-    return self->value ? true : false;
+    return value ? true : false;
 }
 }   // namespace ns_BGSCameraShot_GetNoTracer
 

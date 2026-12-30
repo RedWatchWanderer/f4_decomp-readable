@@ -360,18 +360,19 @@ struct TESCameraState {
 struct TESCamera {
     void* reserved[5];
     TESCameraState* spCurrentState;
+    void SetState(TESCameraState** pending);
 };
 
-void TESCamera_SetState_BSTSmartPointer(TESCamera* self, TESCameraState** pending) {
+void TESCamera::SetState(TESCameraState** pending) {
     TESCameraState* incoming = *pending;
-    if (self->spCurrentState) self->spCurrentState->OnDetach();
-    if (incoming != self->spCurrentState) {
-        TESCameraState* old = self->spCurrentState;
+    if (spCurrentState) spCurrentState->OnDetach();
+    if (incoming != spCurrentState) {
+        TESCameraState* old = spCurrentState;
         if (incoming) _InterlockedIncrement(&incoming->refCount);
-        self->spCurrentState = incoming;
+        spCurrentState = incoming;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->Release(1);
     }
-    if (self->spCurrentState) self->spCurrentState->OnAttach();
+    if (spCurrentState) spCurrentState->OnAttach();
 }
 }   // namespace ns_TESCamera_SetState_BSTSmartPointer

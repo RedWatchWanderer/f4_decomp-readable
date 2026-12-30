@@ -2841,12 +2841,13 @@ struct LoadProcess
 	unsigned int u3b8;
 	char pad3bc[0x4];
 	unsigned __int64 u3c0;
+    void EnterSpriteDef(unsigned __int64 auiArg1);
 };
 
-void Scaleform_GFx_LoadProcess_EnterSpriteDef(LoadProcess* apThis, unsigned __int64 auiArg1)
+void LoadProcess::EnterSpriteDef(unsigned __int64 auiArg1)
 {
-	apThis->u3b8 = 1;
-	apThis->u3c0 = auiArg1;
+	u3b8 = 1;
+	u3c0 = auiArg1;
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_EnterSpriteDef
 
@@ -3263,6 +3264,7 @@ struct LoadProcess
 {
 	char pad00[0x38];
 	LoadTaskData* p38;
+    unsigned __int64 GetFileURL();
 };
 
 struct LoadTaskData
@@ -3271,10 +3273,10 @@ struct LoadTaskData
 	unsigned __int64 FileURL;
 };
 
-unsigned __int64 Scaleform_GFx_LoadProcess_GetFileURL(LoadProcess* apThis)
+unsigned __int64 LoadProcess::GetFileURL()
 {
 
-	return (apThis->p38->FileURL & 0xfffffffffffffffc) + 0xc;
+	return (p38->FileURL & 0xfffffffffffffffc) + 0xc;
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_GetFileURL
 
@@ -3832,12 +3834,13 @@ struct CharPosInfoFlags;
 struct CharPosInfoFlags
 {
 	unsigned short u0;
+    unsigned int HasClipDepth();
 };
 
-unsigned int Scaleform_GFx_CharPosInfoFlags_HasClipDepth(CharPosInfoFlags* apThis)
+unsigned int CharPosInfoFlags::HasClipDepth()
 {
 
-	return (apThis->u0 >> 6) & 1;
+	return (u0 >> 6) & 1;
 }
 }   // namespace ns_Scaleform_GFx_CharPosInfoFlags_HasClipDepth
 
@@ -3886,14 +3889,15 @@ struct SpriteDef
 	unsigned int u30;
 	char pad34[0x4];
 	Member38_Object k38;
+    void InitEmptyClipDef();
 };
 
 void Scaleform_ArrayData_Resize_TimelineDef_264(void*, unsigned int);
 
-void Scaleform_GFx_SpriteDef_InitEmptyClipDef(SpriteDef* apThis)
+void SpriteDef::InitEmptyClipDef()
 {
-	apThis->u30 = 1;
-	Scaleform_ArrayData_Resize_TimelineDef_264(&apThis->k38, 1);
+	u30 = 1;
+	Scaleform_ArrayData_Resize_TimelineDef_264(&k38, 1);
 }
 }   // namespace ns_Scaleform_GFx_SpriteDef_InitEmptyClipDef
 

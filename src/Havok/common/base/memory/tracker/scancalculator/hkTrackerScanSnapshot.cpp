@@ -250,15 +250,16 @@ struct hkTrackerScanSnapshot {
     void* table;
     char unk120[0x8];
     uint8_t* base;
+    uint8_t* getTraceText(const char* key);
 };
 
 int hkMapBase_getWithDefault_uint64(void* container, const char* key, uint64_t length);
 
-uint8_t* hkTrackerScanSnapshot_getTraceText(hkTrackerScanSnapshot* table, const char* key)
+uint8_t* hkTrackerScanSnapshot::getTraceText(const char* key)
 {
-    int index = hkMapBase_getWithDefault_uint64(&table->table, key, (uint64_t)-1);
+    int index = hkMapBase_getWithDefault_uint64(&this->table, key, (uint64_t)-1);
     if (index >= 0)
-        return table->base + index;
+        return base + index;
     return 0;
 }
 }   // namespace ns_hkTrackerScanSnapshot_getTraceText
@@ -312,16 +313,17 @@ struct hkTrackerScanSnapshot
     uint8_t pad0[0x148];
     void* m_memSysStatistics_m_data; // +0x148
     int m_memSysStatistics_m_size; // +0x150
+    void* getMemorySystemStatistics();
 };
 
 
-void* hkTrackerScanSnapshot_getMemorySystemStatistics(hkTrackerScanSnapshot* apArg1)
+void* hkTrackerScanSnapshot::getMemorySystemStatistics()
 {
-    if (apArg1->m_memSysStatistics_m_size == 0)
+    if (m_memSysStatistics_m_size == 0)
     {
         return 0;
     }
-    return apArg1->m_memSysStatistics_m_data;
+    return m_memSysStatistics_m_data;
 }
 }   // namespace ns_hkTrackerScanSnapshot_getMemorySystemStatistics
 

@@ -280,12 +280,13 @@ struct PlayerActiveEffectIcons {
     uint64_t word1;  // 8
     uint64_t word2;  // 10
     uint64_t word3;  // 18
+    bool HasIcons() const;
 };
 
 // src: reasoned name. Whether any of the four words has a bit set.
-bool PlayerActiveEffectIcons_HasIcons(const PlayerActiveEffectIcons* record)
+bool PlayerActiveEffectIcons::HasIcons() const
 {
-    return (record->word3 | record->word2 | record->word1 | record->word0) != 0;
+    return (word3 | word2 | word1 | word0) != 0;
 }
 }   // namespace ns_PlayerActiveEffectIcons_HasIcons
 
@@ -297,12 +298,13 @@ struct PlayerActiveEffectIcons {
     uint64_t word1;  // 8
     uint64_t word2;  // 10
     uint64_t word3;  // 18
+    uint64_t GetMergedField() const;
 };
 
 // src: reasoned name. Returns the four words or-ed together.
-uint64_t PlayerActiveEffectIcons_GetMergedField(const PlayerActiveEffectIcons* record)
+uint64_t PlayerActiveEffectIcons::GetMergedField() const
 {
-    return record->word3 | record->word2 | record->word1 | record->word0;
+    return word3 | word2 | word1 | word0;
 }
 }   // namespace ns_PlayerActiveEffectIcons_GetMergedField
 
@@ -636,15 +638,16 @@ struct HUDActiveEffectsModel
     void* allocator;
     EntryList PlayerActiveEffectsA;
     BSSpinLock PlayerActiveEffectsLock;
+    void AddActiveEffect(EntryKey* const& key);
 };
 
-void HUDActiveEffectsModel_AddActiveEffect(HUDActiveEffectsModel* registry, EntryKey* const& key)
+void HUDActiveEffectsModel::AddActiveEffect(EntryKey* const& key)
 {
     EntryLockScope scope;
-    scope.Enter(&registry->PlayerActiveEffectsLock);
-    if (registry->PlayerActiveEffectsA.Find(key) == -1)
+    scope.Enter(&PlayerActiveEffectsLock);
+    if (PlayerActiveEffectsA.Find(key) == -1)
     {
-        BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add(&registry->PlayerActiveEffectsA, key);
+        BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add(&PlayerActiveEffectsA, key);
     }
     scope.Leave();
 }
@@ -1227,14 +1230,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_7136aa7d(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_7136aa7d(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_7136aa7d(node, arg);
         --node->busy;
@@ -2479,21 +2483,22 @@ struct EffectSetting {
 struct EffectItem {
     char unk00[0x10];
     EffectSetting* pEffectSetting;  // 10
+    float GetFullDuration();
 };
 
 int32_t EffectItem_GetDuration(EffectItem* object);  // the whole-number part
 
 // src: reasoned name. The whole-number part plus the record's base value (none when flags 0x600 are set).
-float EffectItem_GetFullDuration(EffectItem* object)
+float EffectItem::GetFullDuration()
 {
-    EffectSetting* record = object->pEffectSetting;
+    EffectSetting* record = pEffectSetting;
     float base;
     if (!(record->data_iFlags & 0x600)) {
         base = record->data_fTaperDuration;
     } else {
         base = 0.0f;
     }
-    return (float)EffectItem_GetDuration(object) + base;
+    return (float)EffectItem_GetDuration(this) + base;
 }
 }   // namespace ns_EffectItem_GetFullDuration
 

@@ -117,6 +117,7 @@ struct Node
 struct TESRegionDataList : Node
 {
     uint8_t bOwnsDataMemory;
+    bool RemoveRDL(TESRegionData* object);
 };
 
 extern "C" {
@@ -129,14 +130,14 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_Deallocate(void*,void*,bool);
 void MemoryManager_UpdateInitState(void*,int*);
 
-bool TESRegionDataList_RemoveRDL(TESRegionDataList* list, TESRegionData* object)
+bool TESRegionDataList::RemoveRDL(TESRegionData* object)
 {
     if (object == 0)
         return false;
 
     TESRegionData* target = object;
-    Node* it = list;
-    if (list != 0)
+    Node* it = this;
+    if (this != 0)
     {
         do
         {
@@ -145,26 +146,26 @@ bool TESRegionDataList_RemoveRDL(TESRegionDataList* list, TESRegionData* object)
             it = it->next;
         } while (it != 0);
     }
-    target = TESRegionDataList_Find(list, object->unk18());
+    target = TESRegionDataList_Find(this, object->unk18());
 found:
     if (target == 0)
         return false;
 
-    Node* firstNode = list->next;
-    if (firstNode != 0 || list->object != 0)
+    Node* firstNode = next;
+    if (firstNode != 0 || this->object != 0)
     {
-        Node* current = list;
-        Node* prev = list;
+        Node* current = this;
+        Node* prev = this;
         while (current != 0)
         {
             if (current->object == target)
             {
-                if (current == list)
+                if (current == this)
                 {
                     if (firstNode != 0)
                     {
-                        list->next = firstNode->next;
-                        list->object = firstNode->object;
+                        next = firstNode->next;
+                        this->object = firstNode->object;
                         firstNode->next = 0;
                         BSSimpleList_TESRegionData_RemoveAll(firstNode, 0, 0);
                         if (MemoryManager_Instance_uiinitFence != 2)
@@ -173,7 +174,7 @@ found:
                     }
                     else
                     {
-                        list->object = 0;
+                        this->object = 0;
                     }
                 }
                 else
@@ -192,7 +193,7 @@ found:
         }
     }
 
-    if (list->bOwnsDataMemory != 0)
+    if (bOwnsDataMemory != 0)
         target->unk00(1);
     return true;
 }
@@ -345,6 +346,7 @@ struct TESRegionDataList
     TESRegionData* m_item; // +0x0
     void* m_pkNext; // +0x8
     unsigned char bOwnsDataMemory; // +0x10
+    void* Copy(void* apCopyIntoList);
 };
 
 struct Object2
@@ -380,7 +382,7 @@ unsigned char TESRegionDataList_Add(void*, void*);
 Object2* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* TESRegionDataList_Copy(TESRegionDataList* apThis, void* apCopyIntoList)
+void* TESRegionDataList::Copy(void* apCopyIntoList)
 {
     Object3* value6;
     void* result;
@@ -402,7 +404,7 @@ void* TESRegionDataList_Copy(TESRegionDataList* apThis, void* apCopyIntoList)
         Object2* value5;
         if (result2 != 0)
         {
-            value3 = apThis->bOwnsDataMemory;
+            value3 = bOwnsDataMemory;
             result2->m0 = 0;
             result2->m8 = 0;
             result2->m10 = value3;
@@ -414,7 +416,7 @@ void* TESRegionDataList_Copy(TESRegionDataList* apThis, void* apCopyIntoList)
         }
         value6 = (Object3*)value5;
     }
-    cur = apThis;
+    cur = this;
     while (cur != 0)
     {
         unsigned char value12;
@@ -493,19 +495,20 @@ public:
 struct TESRegionDataList
 {
     TESRegionData* m_item;
+    bool Validate();
 };
 
-bool TESRegionDataList_Validate(TESRegionDataList* container)
+bool TESRegionDataList::Validate()
 {
-    if (container == 0)
+    if (this == 0)
         return true;
 
     bool again = true;
     do
     {
-        if (container->m_item == 0)
+        if (m_item == 0)
             return true;
-        again = container->m_item->unk38();
+        again = m_item->unk38();
     } while (again);
 
     return false;

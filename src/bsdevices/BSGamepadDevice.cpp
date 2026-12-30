@@ -748,12 +748,13 @@ struct ThumbstickDirectionHandler {
     unsigned int fRepeatTimer;  // 00
     float fLongRepeatRate;        // 04
     float fShortRepeatRate;         // 08
+    void SetRepeatRates(float first, float second);
 };
 
 // src: reasoned; stores the two values (the first at +8, the second at +4). Name unknown.
-void ThumbstickDirectionHandler_SetRepeatRates(ThumbstickDirectionHandler* object, float first, float second)
+void ThumbstickDirectionHandler::SetRepeatRates(float first, float second)
 {
-    object->fShortRepeatRate = first;
-    object->fLongRepeatRate = second;
+    fShortRepeatRate = first;
+    fLongRepeatRate = second;
 }
 }   // namespace ns_ThumbstickDirectionHandler_SetRepeatRates

@@ -366,6 +366,7 @@ struct BSVirtualPathingNode
 {
     uint8_t pad0[0x30];
     MovementMessage* spActionAtNode;
+    Object2* Copy();
 };
 
 struct Object2
@@ -394,7 +395,7 @@ __forceinline void Help_1(Object2*& result2, MovementMessage*& action)
     }
 }
 
-Object2* BSVirtualPathingNode_Copy(BSVirtualPathingNode* apArg1)
+Object2* BSVirtualPathingNode::Copy()
 {
     Object2* ret_p2;
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -404,8 +405,8 @@ Object2* BSVirtualPathingNode_Copy(BSVirtualPathingNode* apArg1)
     Object2* result2 = (Object2*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
     if (result2 != 0)
     {
-        BSPathingLocation_ctor_2(result2, apArg1);
-        Help_1(result2, ((&apArg1->spActionAtNode)[0]));
+        BSPathingLocation_ctor_2(result2, this);
+        Help_1(result2, ((&spActionAtNode)[0]));
         { ret_p2 = result2; goto exit_p2;
         }
         return result2;

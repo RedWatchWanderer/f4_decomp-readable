@@ -3471,13 +3471,14 @@ struct BSPathingGoal
 {
 	char pad00[0x10];
 	Member10_Object k10;
+    void GetGoalAngleToFace(float afArg1);
 };
 
 void BSPathingGoal_GetZAngle(BSPathingGoal*, void*, float);
 
-void BSPathingGoal_GetGoalAngleToFace(BSPathingGoal* apThis, float afArg1)
+void BSPathingGoal::GetGoalAngleToFace(float afArg1)
 {
-	BSPathingGoal_GetZAngle(apThis, &apThis->k10, afArg1);
+	BSPathingGoal_GetZAngle(this, &k10, afArg1);
 }
 }   // namespace ns_BSPathingGoal_GetGoalAngleToFace
 

@@ -253,6 +253,7 @@ struct CombatBehaviorContextThrow
 	Member8_Object Weapon;
 	BGSEquipIndex EquipIndex;
 	AITimeStamp fLastThrowTimeStamp;
+    void SaveGame(unsigned __int64 auiArg1);
 };
 
 void CombatStaticBlackboard_SaveGame_CombatBehaviorContextThrow();
@@ -261,13 +262,13 @@ void BGSObjectInstance_SaveGame_BGSSaveFormBuffer(void*, unsigned __int64);
 void BGSEquipIndex_SaveGame(void*, unsigned __int64);
 void AITimeStamp_SaveGame(void*, unsigned __int64);
 
-void CombatBehaviorContextThrow_SaveGame(CombatBehaviorContextThrow* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorContextThrow::SaveGame(unsigned __int64 auiArg1)
 {
 	CombatStaticBlackboard_SaveGame_CombatBehaviorContextThrow();
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spAimController);
-	BGSObjectInstance_SaveGame_BGSSaveFormBuffer(&apThis->Weapon, auiArg1);
-	BGSEquipIndex_SaveGame(&apThis->EquipIndex, auiArg1);
-	AITimeStamp_SaveGame(&apThis->fLastThrowTimeStamp, auiArg1);
+	CombatObjectT_Save_CombatObject(auiArg1, spAimController);
+	BGSObjectInstance_SaveGame_BGSSaveFormBuffer(&Weapon, auiArg1);
+	BGSEquipIndex_SaveGame(&EquipIndex, auiArg1);
+	AITimeStamp_SaveGame(&fLastThrowTimeStamp, auiArg1);
 }
 }   // namespace ns_CombatBehaviorContextThrow_SaveGame
 
@@ -1131,6 +1132,7 @@ struct CombatBehaviorStack
     uint8_t* pBuffer;
     uint8_t unknown008[4];
     uint32_t uiSize;
+    void Deallocate();
 };
 
 struct Info
@@ -1143,14 +1145,14 @@ Info* BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
 
 void CombatBehaviorContextThrow_dtor(void* buffer);
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorContextThrow(CombatBehaviorStack* object)
+void CombatBehaviorStack::Deallocate()
 {
     Info* info = BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
     uint32_t blockSize = (info->length + 3) & 0xfffffffc;
     blockSize += 0x20;
-    void* buffer = object->pBuffer + (object->uiSize - blockSize);
+    void* buffer = pBuffer + (uiSize - blockSize);
     CombatBehaviorContextThrow_dtor(buffer);
-    object->uiSize -= (blockSize + 3) & 0xfffffffc;
+    uiSize -= (blockSize + 3) & 0xfffffffc;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextThrow
 

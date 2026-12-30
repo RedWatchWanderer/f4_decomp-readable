@@ -753,9 +753,10 @@ struct Builder
 {
     unsigned char pad[0x60];
     unsigned char Data[1024 + 16];
+    void ChangeColor(unsigned int color);
 };
 
-void Scaleform_Render_TextLayout_Builder_ChangeColor(Builder *self, unsigned int color)
+void Builder::ChangeColor(unsigned int color)
 {
     unsigned int rec[2];
     rec[0] = 1;
@@ -763,7 +764,7 @@ void Scaleform_Render_TextLayout_Builder_ChangeColor(Builder *self, unsigned int
     const unsigned char *p = reinterpret_cast<const unsigned char *>(rec);
     for (unsigned int n = 8; n != 0; --n, ++p)
     {
-        Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_PushBack(self->Data, p);
+        Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_PushBack(Data, p);
     }
 }
 }   // namespace ns_Scaleform_Render_TextLayout_Builder_ChangeColor

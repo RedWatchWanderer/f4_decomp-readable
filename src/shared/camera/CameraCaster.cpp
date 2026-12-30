@@ -117,6 +117,7 @@ struct CameraCollisionRig;
 struct CameraCollisionRig
 {
 	unsigned __int64 pImpl;
+    void Init();
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -124,7 +125,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 CameraCollisionRigImpl_ctor(unsigned __int64);
 
-void CameraCollisionRig_Init(CameraCollisionRig* apThis)
+void CameraCollisionRig::Init()
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -134,10 +135,10 @@ void CameraCollisionRig_Init(CameraCollisionRig* apThis)
 	if (r1)
 	{
 	unsigned __int64 r2 = CameraCollisionRigImpl_ctor(r1);
-	apThis->pImpl = r2;
+	pImpl = r2;
 	return;
 	}
-	apThis->pImpl = 0;
+	pImpl = 0;
 }
 }   // namespace ns_CameraCollisionRig_Init
 
@@ -150,15 +151,16 @@ void CameraCollisionRigImpl_scalar_deleting_dtor(OwnedHeldObject* object, uint32
 // src: reasoned name. A holder owning one object.
 struct CameraCollisionRig {
     OwnedHeldObject* pImpl;  // 00
+    void Destroy();
 };
 
 // src: reasoned name (one instance of a template). Deletes the held object when there is one and forgets it.
-void CameraCollisionRig_Destroy(CameraCollisionRig* holder)
+void CameraCollisionRig::Destroy()
 {
-    if (holder->pImpl) {
-        CameraCollisionRigImpl_scalar_deleting_dtor(holder->pImpl, 1);
+    if (pImpl) {
+        CameraCollisionRigImpl_scalar_deleting_dtor(pImpl, 1);
     }
-    holder->pImpl = 0;
+    pImpl = 0;
 }
 }   // namespace ns_CameraCollisionRig_Destroy
 
@@ -244,12 +246,13 @@ struct CameraCollisionRigImpl {
 // src: reasoned name. A handle holding the object (may be empty).
 struct CameraCollisionRig {
     CameraCollisionRigImpl* pImpl;  // 00
+    void Reset();
 };
 
 // src: reasoned name. Restarts the held object's stamps at now with a rate of one.
-void CameraCollisionRig_Reset(CameraCollisionRig* handle)
+void CameraCollisionRig::Reset()
 {
-    CameraCollisionRigImpl* object = handle->pImpl;
+    CameraCollisionRigImpl* object = pImpl;
     if (object) {
         object->AdjustmentSpring_Position = NiPoint2_ZERO;
         object->AdjustmentSpring_Velocity = NiPoint2_ZERO;

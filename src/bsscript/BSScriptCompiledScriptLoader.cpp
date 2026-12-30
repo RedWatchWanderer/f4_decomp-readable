@@ -194,6 +194,7 @@ struct CompiledScriptLoader
     void* rErrorHandler; // +0x8
     IStore* pScriptStore; // +0x10
     unsigned char m18; // +0x18
+    int ReadStringTable();
 };
 
 struct IStore
@@ -225,17 +226,17 @@ void* BSScript_ICachedErrorMessage_dtor(void*);
 void* BSScript_ErrorLogger_PostCachedError_char(void*, void*, void*, int);
 unsigned char BSScript_Internal_ReadableStringTable_Init(void*, void*, int);
 
-int BSScript_CompiledScriptLoader_ReadStringTable(CompiledScriptLoader* apArg1)
+int CompiledScriptLoader::ReadStringTable()
 {
     StackObj20 tmp;
     unsigned char tmp2[16];
-    unsigned char result = BSScript_Internal_ReadableStringTable_Init(&apArg1->m18, apArg1->pScriptStore, 0);
-    void* value10 = apArg1;
+    unsigned char result = BSScript_Internal_ReadableStringTable_Init(&m18, pScriptStore, 0);
+    void* value10 = this;
     if (result == 0)
     {
-        void* result2 = apArg1->pScriptStore->vf8();
+        void* result2 = pScriptStore->vf8();
         void* result3 = BSFixedString_QString(result2);
-        void* value4 = apArg1->rErrorHandler;
+        void* value4 = rErrorHandler;
         BSScript_ICachedErrorMessage_ctor(&tmp);
         tmp.m0 = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         tmp.m8 = str_Failed_to_read_string_table;
@@ -11561,6 +11562,7 @@ struct FunctionDebugInfo
     int m30; // +0x30
     uint8_t pad34[0x4];
     int m38; // +0x38
+    void Swap(Object2* apArg2);
 };
 
 struct Object2
@@ -11584,37 +11586,37 @@ void BSFixedString_ctor_3(void*, void*);
 void BSFixedString_dtor(void*);
 void BSFixedString_operator_assign_2(void*, void*);
 
-void BSScript_UnlinkedTypes_FunctionDebugInfo_Swap(FunctionDebugInfo* apArg1, Object2* apArg2)
+void FunctionDebugInfo::Swap(Object2* apArg2)
 {
     __int64 tmp;
     int value = apArg2->m0;
-    apArg2->m0 = apArg1->m0;
-    apArg1->m0 = value;
+    apArg2->m0 = m0;
+    m0 = value;
     BSFixedString_ctor_3(&tmp, &apArg2->m8);
-    BSFixedString_operator_assign_2(&apArg2->m8, &apArg1->m8);
-    BSFixedString_operator_assign_2(&apArg1->m8, &tmp);
+    BSFixedString_operator_assign_2(&apArg2->m8, &m8);
+    BSFixedString_operator_assign_2(&m8, &tmp);
     BSFixedString_dtor(&tmp);
     BSFixedString_ctor_3(&tmp, &apArg2->m10);
-    BSFixedString_operator_assign_2(&apArg2->m10, &apArg1->m10);
-    BSFixedString_operator_assign_2(&apArg1->m10, &tmp);
+    BSFixedString_operator_assign_2(&apArg2->m10, &m10);
+    BSFixedString_operator_assign_2(&m10, &tmp);
     BSFixedString_dtor(&tmp);
     BSFixedString_ctor_3(&tmp, &apArg2->m18);
-    BSFixedString_operator_assign_2(&apArg2->m18, &apArg1->m18);
-    BSFixedString_operator_assign_2(&apArg1->m18, &tmp);
+    BSFixedString_operator_assign_2(&apArg2->m18, &m18);
+    BSFixedString_operator_assign_2(&m18, &tmp);
     BSFixedString_dtor(&tmp);
     int value3 = apArg2->m38;
-    apArg2->m38 = apArg1->m38;
-    apArg1->m38 = value3;
+    apArg2->m38 = m38;
+    m38 = value3;
     void* value5 = (&apArg2->m20)[0];
-    (&apArg2->m20)[0] = (&apArg1->m20)[0];
-    (&apArg1->m20)[0] = value5;
+    (&apArg2->m20)[0] = (&m20)[0];
+    (&m20)[0] = value5;
     void* value7 = apArg2->m28;
-    apArg2->m28 = apArg1->m28;
-    apArg1->m28 = value7;
+    apArg2->m28 = m28;
+    m28 = value7;
     int value9 = apArg2->m30;
-    apArg2->m30 = (&apArg1->m30)[0];
-    int value10 = apArg1->m30;
-    apArg1->m30 = value9;
+    apArg2->m30 = (&m30)[0];
+    int value10 = m30;
+    m30 = value9;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_FunctionDebugInfo_Swap
 
@@ -11673,11 +11675,12 @@ struct CompiledScriptLoader
     char pad[0x30];
     uint8_t ucFileMajorVersion;
     uint8_t ucFileMinorVersion;
+    bool VersionOlderThan(uint8_t major, uint8_t minor);
 };
 
-bool BSScript_CompiledScriptLoader_VersionOlderThan(CompiledScriptLoader* self, uint8_t major, uint8_t minor)
+bool CompiledScriptLoader::VersionOlderThan(uint8_t major, uint8_t minor)
 {
-    if (self->ucFileMajorVersion < major || (self->ucFileMajorVersion == major && self->ucFileMinorVersion < minor)) return true;
+    if (ucFileMajorVersion < major || (ucFileMajorVersion == major && ucFileMinorVersion < minor)) return true;
     return false;
 }
 }   // namespace ns_BSScript_CompiledScriptLoader_VersionOlderThan

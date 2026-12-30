@@ -481,13 +481,14 @@ struct hclSimClothInstance {
     hclCollidable* m_landscapePlanes;
     void* m_landscapeTriangles;
     void* m_landscapeConvexes;
+    void removeLandscapeCollision();
 };
 
 void hclSimClothInstance_enableCollisionAabbsUpdate(hclSimClothInstance* owner, uint32_t mode);
 
-void hclSimClothInstance_removeLandscapeCollision(hclSimClothInstance* owner)
+void hclSimClothInstance::removeLandscapeCollision()
 {
-    hclCollidable* guard = owner->m_landscapePlanes;
+    hclCollidable* guard = m_landscapePlanes;
     if (guard->waiterCount != 0) {
         uint32_t observed;
         uint32_t desired;
@@ -501,10 +502,10 @@ void hclSimClothInstance_removeLandscapeCollision(hclSimClothInstance* owner)
         }
     }
 
-    owner->m_landscapePlanes = nullptr;
-    owner->m_landscapeTriangles = nullptr;
-    owner->m_landscapeConvexes = nullptr;
-    hclSimClothInstance_enableCollisionAabbsUpdate(owner, 0);
+    m_landscapePlanes = nullptr;
+    m_landscapeTriangles = nullptr;
+    m_landscapeConvexes = nullptr;
+    hclSimClothInstance_enableCollisionAabbsUpdate(this, 0);
 }
 }   // namespace ns_hclSimClothInstance_removeLandscapeCollision
 

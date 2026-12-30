@@ -5280,6 +5280,7 @@ struct Indenter
     Object2* m0;
     int m_indent_m_size;
     int m_indent_m_capacityAndFlags;
+    void clear();
 };
 
 struct Object2
@@ -5290,15 +5291,15 @@ struct Object2
 extern unsigned char hkContainerDebugAllocator_s_alloc[];
 void hkArrayUtil_reserve(void*, void*, Indenter*, int, int);
 
-void Indenter_clear(Indenter* apArg1)
+void Indenter::clear()
 {
     __int64 tmp;
-    if (((int)(apArg1->m_indent_m_capacityAndFlags & 0x3fffffff)) < 1)
+    if (((int)(m_indent_m_capacityAndFlags & 0x3fffffff)) < 1)
     {
-        hkArrayUtil_reserve(&tmp, hkContainerDebugAllocator_s_alloc, apArg1, (((int)((apArg1->m_indent_m_capacityAndFlags & 0x3fffffff) + (apArg1->m_indent_m_capacityAndFlags & 0x3fffffff))) > 1 ? (apArg1->m_indent_m_capacityAndFlags & 0x3fffffff) + (apArg1->m_indent_m_capacityAndFlags & 0x3fffffff) : 1), 1);
+        hkArrayUtil_reserve(&tmp, hkContainerDebugAllocator_s_alloc, this, (((int)((m_indent_m_capacityAndFlags & 0x3fffffff) + (m_indent_m_capacityAndFlags & 0x3fffffff))) > 1 ? (m_indent_m_capacityAndFlags & 0x3fffffff) + (m_indent_m_capacityAndFlags & 0x3fffffff) : 1), 1);
     }
-    (&apArg1->m_indent_m_size)[0] = 1;
-    apArg1->m0->m0 = 0;
+    (&m_indent_m_size)[0] = 1;
+    m0->m0 = 0;
 }
 }   // namespace ns_Indenter_clear
 

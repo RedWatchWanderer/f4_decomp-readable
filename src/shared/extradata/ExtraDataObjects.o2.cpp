@@ -993,6 +993,7 @@ namespace ns_BGSLoadGameSubBuffer_DeleteBuffer {
 struct BGSLoadGameSubBuffer
 {
     void* Buffer;
+    void DeleteBuffer();
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1001,13 +1002,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(unsigned char* manager, int* counter);
 void MemoryManager_Deallocate(unsigned char* manager, void* link, void* context);
 
-void BGSLoadGameSubBuffer_DeleteBuffer(BGSLoadGameSubBuffer* object)
+void BGSLoadGameSubBuffer::DeleteBuffer()
 {
-    void* link = object->Buffer;
+    void* link = Buffer;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, link, NULL);
-    object->Buffer = NULL;
+    Buffer = NULL;
 }
 }   // namespace ns_BGSLoadGameSubBuffer_DeleteBuffer
 
@@ -1810,11 +1811,12 @@ struct ActorState
 {
 	char pad00[0x8];
 	unsigned int uiFlags;
+    unsigned int GetLifeState() const;
 };
 
-unsigned int ActorState_GetLifeState(const ActorState* apThis)
+unsigned int ActorState::GetLifeState() const
 {
-	return (apThis->uiFlags >> 17) & 0xf;
+	return (uiFlags >> 17) & 0xf;
 }
 }   // namespace ns_ActorState_GetLifeState
 

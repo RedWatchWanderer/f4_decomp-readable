@@ -818,15 +818,16 @@ namespace ns_hkThreadMemory_FreeList_get {
 struct FreeList {
     void** head;
     int count;
+    void** get();
 };
 
 // Pops a block off the free list (null when it is empty).
-void** hkThreadMemory_FreeList_get(FreeList* list)
+void** FreeList::get()
 {
-    void** block = list->head;
+    void** block = head;
     if (block) {
-        --list->count;
-        list->head = static_cast<void**>(*block);
+        --count;
+        head = static_cast<void**>(*block);
         return block;
     }
     return block;

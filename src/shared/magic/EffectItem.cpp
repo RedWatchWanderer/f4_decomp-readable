@@ -421,17 +421,18 @@ struct EffectItem
     uint8_t baseData[0x8];
     SavedReference* pEffectSetting;  // 0x10
     float fRawCost;                // 0x18
+    void SaveGame(BGSSaveGameBuffer* buffer);
 };
 
 void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, SavedReference* reference, int flags);
 void EffectItemData_SaveGame(EffectItem* record, BGSSaveGameBuffer* buffer);
 
 // Writes the record: its reference, the shared part, then its value.
-void EffectItem_SaveGame(EffectItem* record, BGSSaveGameBuffer* buffer)
+void EffectItem::SaveGame(BGSSaveGameBuffer* buffer)
 {
-    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, record->pEffectSetting, 0);
-    EffectItemData_SaveGame(record, buffer);
-    buffer->WriteFloat(record->fRawCost);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, pEffectSetting, 0);
+    EffectItemData_SaveGame(this, buffer);
+    buffer->WriteFloat(fRawCost);
 }
 }   // namespace ns_EffectItem_SaveGame
 
@@ -459,15 +460,16 @@ struct EffectItem
     uint32_t unk0c;
     EffectSetting* pEffectSetting;
     uint32_t fRawCost;
+    void LoadGame(Reader* reader);
 };
 
-void EffectItem_LoadGame(EffectItem* data, Reader* reader)
+void EffectItem::LoadGame(Reader* reader)
 {
-    data->pEffectSetting = dynamic_cast<EffectSetting*>(ReadForm(reader));
-    BGSLoadGameBuffer_LoadDataEndian(reader, data, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->data_iDuration, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->data_iArea, 4, 4);
-    return BGSLoadGameBuffer_LoadDataEndian(reader, &data->fRawCost, 4, 4);
+    pEffectSetting = dynamic_cast<EffectSetting*>(ReadForm(reader));
+    BGSLoadGameBuffer_LoadDataEndian(reader, this, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &data_iDuration, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &data_iArea, 4, 4);
+    return BGSLoadGameBuffer_LoadDataEndian(reader, &fRawCost, 4, 4);
 }
 }   // namespace ns_EffectItem_LoadGame
 
@@ -482,15 +484,16 @@ struct EffectItem {
     float data_fMagnitude;
     char pad0[0xc];
     EffectSetting* pEffectSetting;
+    float GetMagnitude();
 };
 
-float EffectItem_GetMagnitude(EffectItem* self)
+float EffectItem::GetMagnitude()
 {
-    unsigned int bits = self->pEffectSetting->data_iFlags;
+    unsigned int bits = pEffectSetting->data_iFlags;
     unsigned char bit = (unsigned char)(bits >> 10);
     if (bit & 1)
         return 0.0f;
-    return self->data_fMagnitude;
+    return data_fMagnitude;
 }
 }   // namespace ns_EffectItem_GetMagnitude
 
@@ -538,15 +541,16 @@ struct EffectItem {
     int data_iArea;
     char pad1[8];
     EffectSetting* pEffectSetting;
+    int GetArea();
 };
 
-int EffectItem_GetArea(EffectItem* self)
+int EffectItem::GetArea()
 {
-    unsigned int bits = self->pEffectSetting->data_iFlags;
+    unsigned int bits = pEffectSetting->data_iFlags;
     unsigned char bit = (unsigned char)(bits >> 11);
     if (bit & 1)
         return 0;
-    return self->data_iArea;
+    return data_iArea;
 }
 }   // namespace ns_EffectItem_GetArea
 
@@ -594,15 +598,16 @@ struct EffectItem {
     int data_iDuration;
     char pad1[4];
     EffectSetting* pEffectSetting;
+    int GetDuration();
 };
 
-int EffectItem_GetDuration(EffectItem* self)
+int EffectItem::GetDuration()
 {
-    unsigned int bits = self->pEffectSetting->data_iFlags;
+    unsigned int bits = pEffectSetting->data_iFlags;
     unsigned char bit = (unsigned char)(bits >> 9);
     if (bit & 1)
         return 0;
-    return self->data_iDuration;
+    return data_iDuration;
 }
 }   // namespace ns_EffectItem_GetDuration
 
@@ -1093,14 +1098,15 @@ namespace ns_BGSLoadGameBuffer_LoadFormID_EffectSetting {
 struct BGSLoadGameBuffer
 {
     bool BGSLoadGameBuffer_LoadFormID(uint32_t* value) throw();
+    bool LoadFormID(EffectSetting** result);
 };
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formId) throw();
 
-bool BGSLoadGameBuffer_LoadFormID_EffectSetting(BGSLoadGameBuffer* stream, EffectSetting** result)
+bool BGSLoadGameBuffer::LoadFormID(EffectSetting** result)
 {
     uint32_t formId = 0;
-    bool ok = stream->BGSLoadGameBuffer_LoadFormID(&formId);
+    bool ok = BGSLoadGameBuffer_LoadFormID(&formId);
     *result = dynamic_cast<EffectSetting*>(TESForm_GetFormByNumericID(formId));
     return ok;
 }
@@ -1419,13 +1425,14 @@ struct EffectSetting
 {
     uint8_t pad0[0x198];
     unsigned char m8; // +0x8
+    void QMagicItemDescription();
 };
 
 void BGSLocalizedString_QString(void*);
 
-void EffectSetting_QMagicItemDescription(EffectSetting* apArg1)
+void EffectSetting::QMagicItemDescription()
 {
-    BGSLocalizedString_QString(&apArg1->m8);
+    BGSLocalizedString_QString(&m8);
 }
 }   // namespace ns_EffectSetting_QMagicItemDescription
 
@@ -1434,11 +1441,12 @@ namespace ns_EffectSetting_QPrimaryAV {
 struct EffectSetting {
     uint8_t pad0[0xd8];
     void* data_pPrimaryAV;
+    void* QPrimaryAV();
 };
 
-void* EffectSetting_QPrimaryAV(EffectSetting* obj)
+void* EffectSetting::QPrimaryAV()
 {
-    return obj->data_pPrimaryAV;
+    return data_pPrimaryAV;
 }
 }   // namespace ns_EffectSetting_QPrimaryAV
 
@@ -1451,8 +1459,9 @@ struct EffectItem {
     void* f08;
     void* pEffectSetting;
     float fRawCost;
+    float QRawCost();
 };
-float EffectItem_QRawCost(EffectItem* self) { return self->fRawCost; }
+float EffectItem::QRawCost() { return fRawCost; }
 }   // namespace ns_EffectItem_QRawCost
 
 // @f4 0x14006e480

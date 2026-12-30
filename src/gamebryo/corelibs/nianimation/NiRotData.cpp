@@ -352,6 +352,7 @@ struct NiRotData
     uint8_t pad14[0x4];
     void* m_pkKeys;
     int m_eType;
+    void GetSequenceData(float apArg2, float apArg3, Object3* apArg4);
 };
 
 struct Object3
@@ -377,27 +378,27 @@ extern "C" void NiObject_CreateDeepCopy(NiRotData*, Object**, float, void*);
 extern "C" void NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*, void*);
 extern "C" void NiRotData_ReplaceAnim(Object*, void*, int, int);
 
-void NiRotData_GetSequenceData(NiRotData* apArg1, float apArg2, float apArg3, Object3* apArg4)
+void NiRotData::GetSequenceData(float apArg2, float apArg3, Object3* apArg4)
 {
     Object* tmp;
     int tmp2;
     void* tmp3;
     (&tmp)[0] = 0;
-    NiObject_CreateDeepCopy(apArg1, &tmp, apArg3, apArg4);
+    NiObject_CreateDeepCopy(this, &tmp, apArg3, apArg4);
     Object* value8 = tmp;
     if (value8 != 0)
     {
         _InterlockedIncrement((long*)&value8->m8);
     }
-    if (apArg1->m_uiNumKeys != 0)
+    if (m_uiNumKeys != 0)
     {
-        int value2 = apArg1->m_uiNumKeys;
-        void* value3 = apArg1->m_pkKeys;
-        int value4 = apArg1->m_eType;
+        int value2 = m_uiNumKeys;
+        void* value3 = m_pkKeys;
+        int value4 = m_eType;
         (&tmp3)[0] = 0;
         (&tmp2)[0] = 0;
         NiAnimationKey_CopySequence(2, value4, value3, value2, apArg2, apArg3, &tmp3, &tmp2);
-        NiRotData_ReplaceAnim(value8, tmp3, tmp2, apArg1->m_eType);
+        NiRotData_ReplaceAnim(value8, tmp3, tmp2, m_eType);
     }
     if ((void*)apArg4->m0 != (void*)value8)
     {

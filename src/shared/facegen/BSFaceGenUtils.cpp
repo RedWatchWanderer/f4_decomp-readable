@@ -154,9 +154,10 @@ struct FaceGenData
 {
     void* m_unknown;
     Obj* m_pages[4];
+    int FindLayer(const ID* keys);
 };
 
-int BSFaceGenUtils_FaceGenData_FindLayer(FaceGenData* self, const ID* keys)
+int FaceGenData::FindLayer(const ID* keys)
 {
     for (unsigned int i = 0; i < 0x80; ++i)
     {
@@ -164,7 +165,7 @@ int BSFaceGenUtils_FaceGenData_FindLayer(FaceGenData* self, const ID* keys)
         unsigned long long offset = (unsigned long long)i * 0xc;
 
         const unsigned int* k = &keys[0].m_value;
-        Obj** page = self->m_pages;
+        Obj** page = m_pages;
 
         for (int j = 0; j < 4; ++j, k += 3, ++page)
         {
@@ -6444,6 +6445,7 @@ struct TESNPC
     void* pHeadPartsA;
     uint8_t pad2d8[0x10];
     unsigned char uiNumHeadParts;
+    void ForEachHeadPart(CopyOutHeadParts* apArg1);
 };
 
 struct CopyOutHeadParts
@@ -6483,18 +6485,18 @@ void* TESNPC_GetAlternateHeadPartList(TESNPC*);
 int TESNPC_GetAlternateHeadPartListSize(TESNPC*);
 int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 
-void TESNPC_ForEachHeadPart_BSFaceGenUtils_CopyOutHeadParts(TESNPC* t, CopyOutHeadParts* apArg1)
+void TESNPC::ForEachHeadPart(CopyOutHeadParts* apArg1)
 {
     StackObj20 tmp;
-    void* value = t->pHeadPartsA;
-    int value2 = t->uiNumHeadParts;
-    unsigned char result = TESNPC_QUsingAlternateHeadPartList(t, apArg1);
+    void* value = pHeadPartsA;
+    int value2 = uiNumHeadParts;
+    unsigned char result = TESNPC_QUsingAlternateHeadPartList(this, apArg1);
     void* value6 = value;
     int value7 = value2;
     if (result != 0)
     {
-        void* result2 = TESNPC_GetAlternateHeadPartList(t);
-        int result3 = TESNPC_GetAlternateHeadPartListSize(t);
+        void* result2 = TESNPC_GetAlternateHeadPartList(this);
+        int result3 = TESNPC_GetAlternateHeadPartListSize(this);
         value6 = result2;
         value7 = result3;
     }
@@ -6550,6 +6552,7 @@ struct TESNPC {
     Entry* pHeadPartsA;
     uint8_t unk2d8[0x10];
     uint8_t uiNumHeadParts;
+    void ForEachHeadPart(Source* source);
 };
 
 bool TESNPC_QUsingAlternateHeadPartList(TESNPC* owner);
@@ -6557,14 +6560,14 @@ Entry* TESNPC_GetAlternateHeadPartList(TESNPC* owner);
 uint32_t TESNPC_GetAlternateHeadPartListSize(TESNPC* owner);
 void BSFaceGenUtils_PreparePreprocessedHeadPart(uint64_t first, uint64_t second, uint64_t value);
 
-void TESNPC_ForEachHeadPart_lambda_a03f22cc(TESNPC* owner, Source* source)
+void TESNPC::ForEachHeadPart(Source* source)
 {
-    Entry* entries = owner->pHeadPartsA;
-    uint32_t count = owner->uiNumHeadParts;
+    Entry* entries = pHeadPartsA;
+    uint32_t count = uiNumHeadParts;
 
-    if (TESNPC_QUsingAlternateHeadPartList(owner)) {
-        entries = TESNPC_GetAlternateHeadPartList(owner);
-        count = TESNPC_GetAlternateHeadPartListSize(owner);
+    if (TESNPC_QUsingAlternateHeadPartList(this)) {
+        entries = TESNPC_GetAlternateHeadPartList(this);
+        count = TESNPC_GetAlternateHeadPartListSize(this);
     }
 
     for (uint32_t i = 0; i < count; ++i)
@@ -8422,12 +8425,13 @@ struct NiExtraDataContainer
 {
     char pad00[0x18];
     void* Lock;
+    void* GetAt(uint32_t index);
 };
 
-void* NiExtraDataContainer_GetAt(NiExtraDataContainer* owner, uint32_t index)
+void* NiExtraDataContainer::GetAt(uint32_t index)
 {
-    LookupTable* table = (LookupTable*)owner;
-    ScopedReadLock guard(&owner->Lock);
+    LookupTable* table = (LookupTable*)this;
+    ScopedReadLock guard(&Lock);
 
     return table->entries[index];
 }
@@ -8452,6 +8456,7 @@ struct NiObjectNET {
     uint64_t m_kName;
     uint64_t m_spControllers;
     NiExtraDataContainer* pExtra;
+    void* GetExtraDataAt(uint16_t index);
 };
 
 // Holds the container's spin lock for as long as the guard lives; the lock is
@@ -8464,8 +8469,8 @@ struct SpinLockGuard {
 };
 
 // Looks up an entry in the container's pointer table by index, under its lock.
-void* NiObjectNET_GetExtraDataAt(NiObjectNET* self, uint16_t index) {
-    NiExtraDataContainer* c = self->pExtra;
+void* NiObjectNET::GetExtraDataAt(uint16_t index) {
+    NiExtraDataContainer* c = pExtra;
     void* result = 0;
     if (c) {
         SpinLockGuard guard(&c->lock);

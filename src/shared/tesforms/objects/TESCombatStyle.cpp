@@ -487,9 +487,10 @@ namespace ns_TESCombatStyle_QFallbackMult {
 struct TESCombatStyle {
     char m_pad_0x0[0x80];
     float CloseRangeData_fFallbackMult;
+    float QFallbackMult();
 };
 
-float TESCombatStyle_QFallbackMult(TESCombatStyle* self) { return self->CloseRangeData_fFallbackMult; }
+float TESCombatStyle::QFallbackMult() { return CloseRangeData_fFallbackMult; }
 }   // namespace ns_TESCombatStyle_QFallbackMult
 
 // @f4 0x14030eab0
@@ -497,9 +498,10 @@ namespace ns_TESCombatStyle_QFlankDistanceMult {
 struct TESCombatStyle {
     char m_pad_0x0[0x84];
     float CloseRangeData_fFlankDistanceMult;
+    float QFlankDistanceMult();
 };
 
-float TESCombatStyle_QFlankDistanceMult(TESCombatStyle* self) { return self->CloseRangeData_fFlankDistanceMult; }
+float TESCombatStyle::QFlankDistanceMult() { return CloseRangeData_fFlankDistanceMult; }
 }   // namespace ns_TESCombatStyle_QFlankDistanceMult
 
 // @f4 0x14030eac0
@@ -507,9 +509,10 @@ namespace ns_TESCombatStyle_QFlankVarianceMult {
 struct TESCombatStyle {
     char m_pad_0x0[0xa4];
     float CloseRangeData_fFlankVarianceMult;
+    float QFlankVarianceMult();
 };
 
-float TESCombatStyle_QFlankVarianceMult(TESCombatStyle* self) { return self->CloseRangeData_fFlankVarianceMult; }
+float TESCombatStyle::QFlankVarianceMult() { return CloseRangeData_fFlankVarianceMult; }
 }   // namespace ns_TESCombatStyle_QFlankVarianceMult
 
 // @f4 0x14030ead0
@@ -517,9 +520,10 @@ namespace ns_TESCombatStyle_QStalkTimeMult {
 struct TESCombatStyle {
     char m_pad_0x0[0x88];
     float CloseRangeData_fStalkTimeMult;
+    float QStalkTimeMult();
 };
 
-float TESCombatStyle_QStalkTimeMult(TESCombatStyle* self) { return self->CloseRangeData_fStalkTimeMult; }
+float TESCombatStyle::QStalkTimeMult() { return CloseRangeData_fStalkTimeMult; }
 }   // namespace ns_TESCombatStyle_QStalkTimeMult
 
 // @f4 0x14030eae0
@@ -527,9 +531,10 @@ namespace ns_TESCombatStyle_QStrafeMult {
 struct TESCombatStyle {
     char m_pad_0x0[0xa8];
     float LongRangeData_fStrafeMult;
+    float QStrafeMult();
 };
 
-float TESCombatStyle_QStrafeMult(TESCombatStyle* self) { return self->LongRangeData_fStrafeMult; }
+float TESCombatStyle::QStrafeMult() { return LongRangeData_fStrafeMult; }
 }   // namespace ns_TESCombatStyle_QStrafeMult
 
 // @f4 0x14030eaf0
@@ -537,9 +542,10 @@ namespace ns_TESCombatStyle_QAdjustRangeMult {
 struct TESCombatStyle {
     char m_pad_0x0[0xac];
     float LongRangeData_fAdjustRangeMult;
+    float QAdjustRangeMult();
 };
 
-float TESCombatStyle_QAdjustRangeMult(TESCombatStyle* self) { return self->LongRangeData_fAdjustRangeMult; }
+float TESCombatStyle::QAdjustRangeMult() { return LongRangeData_fAdjustRangeMult; }
 }   // namespace ns_TESCombatStyle_QAdjustRangeMult
 
 // @f4 0x14030eb00
@@ -547,9 +553,10 @@ namespace ns_TESCombatStyle_QCrouchMult {
 struct TESCombatStyle {
     char m_pad_0x0[0xb0];
     float LongRangeData_fCrouchMult;
+    float QCrouchMult();
 };
 
-float TESCombatStyle_QCrouchMult(TESCombatStyle* self) { return self->LongRangeData_fCrouchMult; }
+float TESCombatStyle::QCrouchMult() { return LongRangeData_fCrouchMult; }
 }   // namespace ns_TESCombatStyle_QCrouchMult
 
 // @f4 0x14030eb10
@@ -557,9 +564,10 @@ namespace ns_TESCombatStyle_QWaitMult {
 struct TESCombatStyle {
     char m_pad_0x0[0xb4];
     float LongRangeData_fWaitMult;
+    float QWaitMult();
 };
 
-float TESCombatStyle_QWaitMult(TESCombatStyle* self) { return self->LongRangeData_fWaitMult; }
+float TESCombatStyle::QWaitMult() { return LongRangeData_fWaitMult; }
 }   // namespace ns_TESCombatStyle_QWaitMult
 
 // @f4 0x14030eb20
@@ -567,9 +575,10 @@ namespace ns_TESCombatStyle_QRangeMult {
 struct TESCombatStyle {
     char m_pad_0x0[0xb8];
     float LongRangeData_fRangeMult;
+    float QRangeMult();
 };
 
-float TESCombatStyle_QRangeMult(TESCombatStyle* self) { return self->LongRangeData_fRangeMult; }
+float TESCombatStyle::QRangeMult() { return LongRangeData_fRangeMult; }
 }   // namespace ns_TESCombatStyle_QRangeMult
 
 // @f4 0x14030eb30
@@ -577,9 +586,10 @@ namespace ns_TESCombatStyle_QCoverSearchDistanceMult {
 struct TESCombatStyle {
     char m_pad_0x0[0xbc];
     float CoverData;
+    float QCoverSearchDistanceMult();
 };
 
-float TESCombatStyle_QCoverSearchDistanceMult(TESCombatStyle* self) { return self->CoverData; }
+float TESCombatStyle::QCoverSearchDistanceMult() { return CoverData; }
 }   // namespace ns_TESCombatStyle_QCoverSearchDistanceMult
 
 // @f4 0x14030eb40
@@ -587,9 +597,10 @@ namespace ns_TESCombatStyle_QHoverChance {
 struct TESCombatStyle {
     char m_pad_0x0[0xc0];
     float FlightData_fHoverChance;
+    float QHoverChance();
 };
 
-float TESCombatStyle_QHoverChance(TESCombatStyle* self) { return self->FlightData_fHoverChance; }
+float TESCombatStyle::QHoverChance() { return FlightData_fHoverChance; }
 }   // namespace ns_TESCombatStyle_QHoverChance
 
 // @f4 0x14030eb50
@@ -597,9 +608,10 @@ namespace ns_TESCombatStyle_QDiveBombChance {
 struct TESCombatStyle {
     char m_pad_0x0[0xc4];
     float FlightData_fDiveBombChance;
+    float QDiveBombChance();
 };
 
-float TESCombatStyle_QDiveBombChance(TESCombatStyle* self) { return self->FlightData_fDiveBombChance; }
+float TESCombatStyle::QDiveBombChance() { return FlightData_fDiveBombChance; }
 }   // namespace ns_TESCombatStyle_QDiveBombChance
 
 // @f4 0x14030eb60
@@ -607,9 +619,10 @@ namespace ns_TESCombatStyle_QGroundAttackChance {
 struct TESCombatStyle {
     char m_pad_0x0[0xc8];
     float FlightData_fGroundAttackChance;
+    float QGroundAttackChance();
 };
 
-float TESCombatStyle_QGroundAttackChance(TESCombatStyle* self) { return self->FlightData_fGroundAttackChance; }
+float TESCombatStyle::QGroundAttackChance() { return FlightData_fGroundAttackChance; }
 }   // namespace ns_TESCombatStyle_QGroundAttackChance
 
 // @f4 0x14030eb70
@@ -617,9 +630,10 @@ namespace ns_TESCombatStyle_QHoverTimeMult {
 struct TESCombatStyle {
     char m_pad_0x0[0xcc];
     float FlightData_fHoverTimeMult;
+    float QHoverTimeMult();
 };
 
-float TESCombatStyle_QHoverTimeMult(TESCombatStyle* self) { return self->FlightData_fHoverTimeMult; }
+float TESCombatStyle::QHoverTimeMult() { return FlightData_fHoverTimeMult; }
 }   // namespace ns_TESCombatStyle_QHoverTimeMult
 
 // @f4 0x14030eb80
@@ -627,9 +641,10 @@ namespace ns_TESCombatStyle_QGroundAttackTimeMult {
 struct TESCombatStyle {
     char m_pad_0x0[0xd0];
     float FlightData_fGroundAttackTimeMult;
+    float QGroundAttackTimeMult();
 };
 
-float TESCombatStyle_QGroundAttackTimeMult(TESCombatStyle* self) { return self->FlightData_fGroundAttackTimeMult; }
+float TESCombatStyle::QGroundAttackTimeMult() { return FlightData_fGroundAttackTimeMult; }
 }   // namespace ns_TESCombatStyle_QGroundAttackTimeMult
 
 // @f4 0x14030eb90
@@ -637,9 +652,10 @@ namespace ns_TESCombatStyle_QPerchAttackChance {
 struct TESCombatStyle {
     char m_pad_0x0[0xd4];
     float FlightData_fPerchAttackChance;
+    float QPerchAttackChance();
 };
 
-float TESCombatStyle_QPerchAttackChance(TESCombatStyle* self) { return self->FlightData_fPerchAttackChance; }
+float TESCombatStyle::QPerchAttackChance() { return FlightData_fPerchAttackChance; }
 }   // namespace ns_TESCombatStyle_QPerchAttackChance
 
 // @f4 0x14030eba0
@@ -647,9 +663,10 @@ namespace ns_TESCombatStyle_QPerchAttackTimeMult {
 struct TESCombatStyle {
     char m_pad_0x0[0xd8];
     float FlightData_fPerchAttackTimeMult;
+    float QPerchAttackTimeMult();
 };
 
-float TESCombatStyle_QPerchAttackTimeMult(TESCombatStyle* self) { return self->FlightData_fPerchAttackTimeMult; }
+float TESCombatStyle::QPerchAttackTimeMult() { return FlightData_fPerchAttackTimeMult; }
 }   // namespace ns_TESCombatStyle_QPerchAttackTimeMult
 
 // @f4 0x14030ebb0
@@ -1744,17 +1761,20 @@ struct TESCombatStyle {
     uint64_t unk70;
     uint32_t RangedData;
     uint8_t unk7C;
+    void* QCloseRangeData();
 };
 
-void* TESCombatStyle_QCloseRangeData(TESCombatStyle* self) {
-    return &self->unk7C;
+void* TESCombatStyle::QCloseRangeData() {
+    return &unk7C;
 }
 }   // namespace ns_TESCombatStyle_QCloseRangeData
 
 // @f4 0x14030fdc0
 namespace ns_TESCombatStyle_QCoverData {
-struct TESCombatStyle { char m_pad[1]; };
-TESCombatStyle* TESCombatStyle_QCoverData(TESCombatStyle* self) { return (TESCombatStyle*)((char*)self + 0xbc); }
+    struct TESCombatStyle { char m_pad[1];
+    TESCombatStyle* QCoverData();
+};
+TESCombatStyle* TESCombatStyle::QCoverData() { return (TESCombatStyle*)((char*)this + 0xbc); }
 }   // namespace ns_TESCombatStyle_QCoverData
 
 // @f4 0x14030fdd0
@@ -1768,15 +1788,18 @@ namespace ns_TESCombatStyle_QFlags {
 struct TESCombatStyle {
     char m_pad[0xe0];
     int uiFlags;
+    int QFlags();
 };
 
-int TESCombatStyle_QFlags(TESCombatStyle* self) { return self->uiFlags; }
+int TESCombatStyle::QFlags() { return uiFlags; }
 }   // namespace ns_TESCombatStyle_QFlags
 
 // @f4 0x14030fdf0
 namespace ns_TESCombatStyle_QFlightData {
-struct TESCombatStyle { char m_pad[1]; };
-TESCombatStyle* TESCombatStyle_QFlightData(TESCombatStyle* self) { return (TESCombatStyle*)((char*)self + 0xc0); }
+    struct TESCombatStyle { char m_pad[1];
+    TESCombatStyle* QFlightData();
+};
+TESCombatStyle* TESCombatStyle::QFlightData() { return (TESCombatStyle*)((char*)this + 0xc0); }
 }   // namespace ns_TESCombatStyle_QFlightData
 
 // @f4 0x14030fe00
@@ -1787,17 +1810,20 @@ struct TESCombatStyle {
     uint64_t unk10;
     uint64_t unk18;
     uint8_t unk20;
+    void* QGeneralData();
 };
 
-void* TESCombatStyle_QGeneralData(TESCombatStyle* self) {
-    return &self->unk20;
+void* TESCombatStyle::QGeneralData() {
+    return &unk20;
 }
 }   // namespace ns_TESCombatStyle_QGeneralData
 
 // @f4 0x14030fe10
 namespace ns_TESCombatStyle_QLongRangeData {
-struct TESCombatStyle { char m_pad[1]; };
-TESCombatStyle* TESCombatStyle_QLongRangeData(TESCombatStyle* self) { return (TESCombatStyle*)((char*)self + 0xa8); }
+    struct TESCombatStyle { char m_pad[1];
+    TESCombatStyle* QLongRangeData();
+};
+TESCombatStyle* TESCombatStyle::QLongRangeData() { return (TESCombatStyle*)((char*)this + 0xa8); }
 }   // namespace ns_TESCombatStyle_QLongRangeData
 
 // @f4 0x14030fe20
@@ -1814,10 +1840,11 @@ struct TESCombatStyle {
     uint64_t unk40;
     uint64_t unk48;
     uint8_t unk50;
+    void* QMeleeData();
 };
 
-void* TESCombatStyle_QMeleeData(TESCombatStyle* self) {
-    return &self->unk50;
+void* TESCombatStyle::QMeleeData() {
+    return &unk50;
 }
 }   // namespace ns_TESCombatStyle_QMeleeData
 
@@ -1840,10 +1867,11 @@ struct TESCombatStyle {
     uint64_t unk68;
     uint64_t unk70;
     uint8_t unk78;
+    void* QRangedData();
 };
 
-void* TESCombatStyle_QRangedData(TESCombatStyle* self) {
-    return &self->unk78;
+void* TESCombatStyle::QRangedData() {
+    return &unk78;
 }
 }   // namespace ns_TESCombatStyle_QRangedData
 

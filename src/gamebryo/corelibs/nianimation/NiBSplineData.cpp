@@ -322,11 +322,13 @@ public:
     void* vtable;
     unsigned int refCount;
     float* controlPoints;
+public:
+    void GetValueDegree3(float t, float* out, unsigned int dimension, NiBSplineBasisData* basisData, unsigned int handle);
 };
 
 // Evaluates a degree 3 B-spline of `dimension` floats at time t into out.
 // handle is the offset of this curve's control points in the shared float array.
-void NiBSplineData_GetValueDegree3(NiBSplineData* self, float t, float* out, unsigned int dimension,
+void NiBSplineData::GetValueDegree3(float t, float* out, unsigned int dimension,
                    NiBSplineBasisData* basisData, unsigned int handle)
 {
     int minIndex = 0;
@@ -334,7 +336,7 @@ void NiBSplineData_GetValueDegree3(NiBSplineData* self, float t, float* out, uns
     CubicSplineBasis* basis = NiBSplineBasisData_GetDegree3Basis(basisData);
     basis->ComputeBasisWeights(t, minIndex, maxIndex);
 
-    const float* src = self->controlPoints + handle + minIndex * dimension;
+    const float* src = controlPoints + handle + minIndex * dimension;
     float weight = basis->values[0];
     for (unsigned int i = 0; i < dimension; ++i)
         out[i] = weight * *src++;

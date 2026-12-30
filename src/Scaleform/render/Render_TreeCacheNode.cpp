@@ -824,13 +824,14 @@ struct TransformArgs
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void AppendMatrix3D();
 };
 
 void Scaleform_Render_Matrix3x4_float_Append_GFx_PlayerImpl(void*);
 
-void Scaleform_Render_TransformArgs_AppendMatrix3D(TransformArgs* apArg1)
+void TransformArgs::AppendMatrix3D()
 {
-    Scaleform_Render_Matrix3x4_float_Append_GFx_PlayerImpl(&apArg1->m10);
+    Scaleform_Render_Matrix3x4_float_Append_GFx_PlayerImpl(&m10);
 }
 }   // namespace ns_Scaleform_Render_TransformArgs_AppendMatrix3D
 
@@ -1239,11 +1240,12 @@ namespace ns_Scaleform_Render_TreeCacheNode_GetMatrixPool {
 struct TreeCacheNode {
     char pad[0x28];
     char* block;     // 0x28
+    void* GetMatrixPool();
 };
 
-void* Scaleform_Render_TreeCacheNode_GetMatrixPool(TreeCacheNode* self)
+void* TreeCacheNode::GetMatrixPool()
 {
-    return self->block + 0xd48;
+    return block + 0xd48;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheNode_GetMatrixPool
 
@@ -2766,15 +2768,16 @@ struct SortKey
 {
     Target* pImpl;
     uint64_t Data;
+    bool MatchSingleItemOverlap(SortKey* right);
 };
 
-bool Scaleform_Render_SortKey_MatchSingleItemOverlap(SortKey* left, SortKey* right)
+bool SortKey::MatchSingleItemOverlap(SortKey* right)
 {
-    Target* target = left->pImpl;
+    Target* target = pImpl;
     uint32_t flags = target->unknown00c;
     if (flags & 0x8000)
         return false;
-    return left->Data == right->Data && target == right->pImpl && (flags & 0x4000) != 0;
+    return Data == right->Data && target == right->pImpl && (flags & 0x4000) != 0;
 }
 }   // namespace ns_Scaleform_Render_SortKey_MatchSingleItemOverlap
 

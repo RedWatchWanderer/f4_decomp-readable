@@ -2825,13 +2825,14 @@ struct CombatCoverLocation
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void GetCoverEdgeOffset();
 };
 
 void CombatCoverEdge_GetOffset(void*);
 
-void CombatCoverLocation_GetCoverEdgeOffset(CombatCoverLocation* apArg1)
+void CombatCoverLocation::GetCoverEdgeOffset()
 {
-    CombatCoverEdge_GetOffset(&apArg1->m10);
+    CombatCoverEdge_GetOffset(&m10);
 }
 }   // namespace ns_CombatCoverLocation_GetCoverEdgeOffset
 

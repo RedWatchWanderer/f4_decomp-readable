@@ -134,19 +134,20 @@ struct CONDITION_ITEM_DATA
 	Member10_Object k10;
 	unsigned char u28;
 	unsigned char u29;
+    void Copy(Arg1* apArg1);
 };
 
 void TESParameters_Copy(void*, void*);
 
-void CONDITION_ITEM_DATA_Copy(CONDITION_ITEM_DATA* apThis, Arg1* apArg1)
+void CONDITION_ITEM_DATA::Copy(Arg1* apArg1)
 {
-	apThis->u0 = apArg1->u0;
-	apThis->u8 = apArg1->u8;
-	apThis->uc = apArg1->uc;
-	TESParameters_Copy(&apArg1->k10, &apThis->k10);
-	apThis->u28 = (unsigned char)apArg1->u28;
+	u0 = apArg1->u0;
+	u8 = apArg1->u8;
+	uc = apArg1->uc;
+	TESParameters_Copy(&apArg1->k10, &k10);
+	u28 = (unsigned char)apArg1->u28;
 	unsigned char u292 = apArg1->u29;
-	apThis->u29 = (unsigned char)u292;
+	u29 = (unsigned char)u292;
 }
 }   // namespace ns_CONDITION_ITEM_DATA_Copy
 
@@ -209,15 +210,16 @@ struct CONDITION_ITEM_DATA
     uint32_t m_uField0c;  // 0x0c
     uint8_t  m_auGap10[0x19];
     uint8_t  m_byte29;    // 0x29
+    BGSKeyword* GetLinkedKeyword();
 };
 
 // src: reasoned name
-BGSKeyword* CONDITION_ITEM_DATA_GetLinkedKeyword(CONDITION_ITEM_DATA* self)
+BGSKeyword* CONDITION_ITEM_DATA::GetLinkedKeyword()
 {
     BGSKeyword* result = NULL;
-    if (self->m_byte29 == 4)
+    if (m_byte29 == 4)
     {
-        BGSKeyword* candidate = (BGSKeyword*)TESForm_GetFormByNumericID(self->m_uField0c);
+        BGSKeyword* candidate = (BGSKeyword*)TESForm_GetFormByNumericID(m_uField0c);
         if (candidate && candidate->cFormType == 4)
             result = candidate;
     }
@@ -510,6 +512,7 @@ struct TESConditionItem {
     char unk18[0x18];        // 18
     int8_t flags;            // 30 (bit 1, bit 2: has a form, bit 3)
     uint8_t kind;            // 31
+    void InitItem(BF40Loader* loader);
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the invalid handle
@@ -533,16 +536,16 @@ inline bool BF40Bit(uint32_t flags, int bit)
 // src: reasoned name (fixes up loaded data; the real name is not known yet).
 // After loading: fixes up the part at +0x18, turns the target id into a handle (invalid when it does not name a
 // reference), remaps the extra id for kind 4 and resolves the form id (kept only for type 0x0B forms).
-void TESConditionItem_InitItem(TESConditionItem* data, BF40Loader* loader)
+void TESConditionItem::InitItem(BF40Loader* loader)
 {
     uint32_t mode = 0;
-    if (BF40Bit(data->flags, 1)) {
+    if (BF40Bit(flags, 1)) {
         mode = 1;
-    } else if (BF40Bit(data->flags, 3)) {
+    } else if (BF40Bit(flags, 3)) {
         mode = 2;
     }
-    TESParameters_InitItem(loader, data->unk18, mode);
-    uint32_t targetID = data->target.value;
+    TESParameters_InitItem(loader, unk18, mode);
+    uint32_t targetID = target.value;
     if (targetID) {
         TESForm_AddCompileIndex(&targetID, TESForm_GetFile(loader, -1));
         TESGlobal* form = TESForm_GetFormByNumericID(targetID);
@@ -552,16 +555,16 @@ void TESConditionItem_InitItem(TESConditionItem* data, BF40Loader* loader)
                                       ? *reinterpret_cast<BF40Handle*>(
                                             TESObjectREFR_GetHandle(reference, reinterpret_cast<T93F0Handle*>(&found)))
                                       : BF40Handle(BSUntypedPointerHandle_21_5_hNull);
-        data->target = handle;
+        target = handle;
     }
-    if (data->kind == 4 && data->extraID - 1 <= 0xFFFFFFFD) {
-        TESForm_AddCompileIndex(&data->extraID, TESForm_GetFile(loader, -1));
+    if (kind == 4 && extraID - 1 <= 0xFFFFFFFD) {
+        TESForm_AddCompileIndex(&extraID, TESForm_GetFile(loader, -1));
     }
-    if (BF40Bit(data->flags, 2) && data->form) {
-        uint32_t formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(data->form));
+    if (BF40Bit(flags, 2) && this->form) {
+        uint32_t formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this->form));
         TESForm_AddCompileIndex(&formID, TESForm_GetFile(loader, -1));
         TESGlobal* form = TESForm_GetFormByNumericID(formID);
-        data->form = form && form->cFormType == 0x0B ? form : NULL;
+        this->form = form && form->cFormType == 0x0B ? form : NULL;
     }
 }
 }   // namespace ns_TESConditionItem_InitItem
@@ -630,25 +633,26 @@ struct TESConditionItem
 	Member18_Object k18;
 	unsigned char u30;
 	unsigned char u31;
+    unsigned char Compare(Arg1* apArg1);
 };
 
 unsigned char TESParameters_Compare(void*, void*, Arg1*);
 
-unsigned char TESConditionItem_Compare(TESConditionItem* apThis, Arg1* apArg1)
+unsigned char TESConditionItem::Compare(Arg1* apArg1)
 {
 	if (apArg1)
 	{
-	if (apThis->u30 == (unsigned char)apArg1->u30)
+	if (u30 == (unsigned char)apArg1->u30)
 	{
-	if (apThis->u8 == apArg1->u8)
+	if (u8 == apArg1->u8)
 	{
-	if (apThis->u31 == (unsigned char)apArg1->u31)
+	if (u31 == (unsigned char)apArg1->u31)
 	{
-	if (apThis->u10 == apArg1->u10)
+	if (u10 == apArg1->u10)
 	{
-	if (apThis->u14 == apArg1->u14)
+	if (u14 == apArg1->u14)
 	{
-	unsigned char compare = TESParameters_Compare(&apArg1->k18, &apThis->k18, apArg1);
+	unsigned char compare = TESParameters_Compare(&apArg1->k18, &k18, apArg1);
 	if (!(unsigned char)compare)
 	{
 	return (unsigned char)compare;
@@ -779,11 +783,12 @@ struct TESConditionItem
     void* volatile m_p20;  // 0x20
     void* volatile m_p28;  // 0x28
     char Data_iFlags;            // 0x30
+    void SetHasAliasParams(unsigned char abVal);
 };
 
-void TESConditionItem_SetHasAliasParams(TESConditionItem* self, unsigned char abVal)
+void TESConditionItem::SetHasAliasParams(unsigned char abVal)
 {
-    int flags = self->Data_iFlags;
+    int flags = Data_iFlags;
     unsigned char bit = (unsigned char)(((unsigned int)flags >> 1) & 1);
     if (abVal == bit)
         return;
@@ -791,16 +796,16 @@ void TESConditionItem_SetHasAliasParams(TESConditionItem* self, unsigned char ab
     if (abVal)
     {
         flags |= 2;
-        self->Data_iFlags = (char)flags;
-        self->m_p20 = NULL;
-        self->m_p28 = NULL;
+        Data_iFlags = (char)flags;
+        m_p20 = NULL;
+        m_p28 = NULL;
         return;
     }
 
     flags &= ~2;
-    self->Data_iFlags = (char)flags;
-    self->m_p20 = NULL;
-    self->m_p28 = NULL;
+    Data_iFlags = (char)flags;
+    m_p20 = NULL;
+    m_p28 = NULL;
 }
 }   // namespace ns_TESConditionItem_SetHasAliasParams
 
@@ -813,13 +818,14 @@ struct TESConditionItem
     void* volatile m_p20;  // 0x20
     void* volatile m_p28;  // 0x28
     char m_b30;   // 0x30
+    void SetHasPackDataParams(unsigned char abVal);
 };
 
 // Sets or clears the third state bit and resets the two pointers.
 // src: reasoned name
-void TESConditionItem_SetHasPackDataParams(TESConditionItem* self, unsigned char abVal)
+void TESConditionItem::SetHasPackDataParams(unsigned char abVal)
 {
-    int flags = self->m_b30;
+    int flags = m_b30;
     unsigned char bit = (unsigned char)(((unsigned int)flags >> 3) & 1);
     if (abVal == bit)
         return;
@@ -827,16 +833,16 @@ void TESConditionItem_SetHasPackDataParams(TESConditionItem* self, unsigned char
     if (abVal)
     {
         flags |= 8;
-        self->m_b30 = (char)flags;
-        self->m_p20 = NULL;
-        self->m_p28 = NULL;
+        m_b30 = (char)flags;
+        m_p20 = NULL;
+        m_p28 = NULL;
         return;
     }
 
     flags &= ~8;
-    self->m_b30 = (char)flags;
-    self->m_p20 = NULL;
-    self->m_p28 = NULL;
+    m_b30 = (char)flags;
+    m_p20 = NULL;
+    m_p28 = NULL;
 }
 }   // namespace ns_TESConditionItem_SetHasPackDataParams
 
@@ -848,11 +854,12 @@ struct TESConditionItem
     void* unknown008;
     uint8_t unknown010[0x20];
     uint8_t flags;
+    void SetValueIsGlobal(uint8_t value);
 };
 
-void TESConditionItem_SetValueIsGlobal(TESConditionItem* object, uint8_t value)
+void TESConditionItem::SetValueIsGlobal(uint8_t value)
 {
-    int8_t flags = object->flags;
+    int8_t flags = this->flags;
     uint8_t bit = (static_cast<uint32_t>(flags) >> 2) & 1;
     if (value != bit)
     {
@@ -864,8 +871,8 @@ void TESConditionItem_SetValueIsGlobal(TESConditionItem* object, uint8_t value)
         {
             flags &= ~4;
         }
-        object->unknown008 = nullptr;
-        object->flags = flags;
+        unknown008 = nullptr;
+        this->flags = flags;
     }
 }
 }   // namespace ns_TESConditionItem_SetValueIsGlobal

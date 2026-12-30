@@ -866,11 +866,12 @@ struct BGSSaveLoadStatsMap
 {
     uint8_t unknown000[0x30];
     BSFile* pFile;
+    void WriteFile(const char* source);
 };
 
-void BGSSaveLoadStatsMap_WriteFile(BGSSaveLoadStatsMap* object, const char* source)
+void BGSSaveLoadStatsMap::WriteFile(const char* source)
 {
-    BSFile* stream = object->pFile;
+    BSFile* stream = pFile;
     if (stream == NULL)
         return;
     size_t length = strlen(source);
@@ -916,14 +917,15 @@ struct EntryNode {
 struct BGSSaveLoadStatsMap {
     char header[32];
     EntryNode MiscSaveStats;
+    void AddMiscSaveStat(const char* name, unsigned first, unsigned second);
 };
 
-void BGSSaveLoadStatsMap_AddMiscSaveStat(BGSSaveLoadStatsMap* list, const char* name, unsigned first, unsigned second) {
+void BGSSaveLoadStatsMap::AddMiscSaveStat(const char* name, unsigned first, unsigned second) {
     MiscSaveStat* entry = static_cast<MiscSaveStat*>(allocate(sizeof(MiscSaveStat)));
     strcpy_s(entry->path, sizeof(entry->path), name);
     entry->first = first;
     entry->second = second;
-    EntryNode* firstNode = &list->MiscSaveStats;
+    EntryNode* firstNode = &MiscSaveStats;
     bool inserted = false;
     EntryNode* node = firstNode;
     EntryNode* previous = 0;
@@ -3238,17 +3240,18 @@ struct BSTScatterTableBase
 	BSTScatterTableEntry* pTerminator;
 	void* unk18;
 	BSTScatterTableEntry* pTable;
+    bool GetAtImpl(const uint32_t& a_key, BGSFormChanges& a_value);
 };
 
-bool BSTScatterTableBase_GetAtImpl_BGSFormChanges_BSTScatterTableScrapAllocator(BSTScatterTableBase* a_this, const uint32_t& a_key, BGSFormChanges& a_value)
+bool BSTScatterTableBase::GetAtImpl(const uint32_t& a_key, BGSFormChanges& a_value)
 {
 	uint32_t hash;
 	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
 
 	BSTScatterTableEntry* found = nullptr;
-	if (a_this->pTable != nullptr)
+	if (pTable != nullptr)
 	{
-		BSTScatterTableEntry* entry = &a_this->pTable[hash & (a_this->uiSize - 1)];
+		BSTScatterTableEntry* entry = &pTable[hash & (uiSize - 1)];
 		if (entry != nullptr && entry->pNext != nullptr)
 		{
 		scan:
@@ -3259,7 +3262,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSFormChanges_BSTScatterTableScrapAllocator(
 			else
 			{
 				entry = entry->pNext;
-				if (entry != nullptr && entry != a_this->pTerminator)
+				if (entry != nullptr && entry != pTerminator)
 				{
 					goto scan;
 				}

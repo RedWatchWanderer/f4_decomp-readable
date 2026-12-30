@@ -2409,13 +2409,14 @@ struct MagicItem
 {
     uint8_t pad0[0x98];
     unsigned char m98; // +0x98
+    void Traverse();
 };
 
 void BSTArray_ForEach_EffectItem(void*);
 
-void MagicItem_Traverse(MagicItem* apArg1)
+void MagicItem::Traverse()
 {
-    BSTArray_ForEach_EffectItem(&apArg1->m98);
+    BSTArray_ForEach_EffectItem(&m98);
 }
 }   // namespace ns_MagicItem_Traverse
 
@@ -4386,8 +4387,10 @@ uint32_t MagicItem_GetCostOverride(VirtualObject* object)
 // @f4 0x14007b3e0
 namespace ns_EffectSetting_IsSummonCreatureEffect {
 extern "C" uint32_t EffectArchetypes_GetAssociatedFormType(uint32_t id);
-struct EffectSetting { char pad[0xd0]; uint32_t f0d0; };
-bool EffectSetting_IsSummonCreatureEffect(EffectSetting* self) { return EffectArchetypes_GetAssociatedFormType(self->f0d0) == 0x2d; }
+    struct EffectSetting { char pad[0xd0]; uint32_t f0d0;
+    bool IsSummonCreatureEffect();
+};
+bool EffectSetting::IsSummonCreatureEffect() { return EffectArchetypes_GetAssociatedFormType(f0d0) == 0x2d; }
 }   // namespace ns_EffectSetting_IsSummonCreatureEffect
 
 // @f4 0x14007b400
@@ -4524,9 +4527,10 @@ namespace ns_EffectSetting_QCastingArt {
 struct EffectSetting {
     char m_pad_0x0[0x100];
     void* data_pCastingArt;
+    void* QCastingArt();
 };
 
-void* EffectSetting_QCastingArt(EffectSetting* self) { return self->data_pCastingArt; }
+void* EffectSetting::QCastingArt() { return data_pCastingArt; }
 }   // namespace ns_EffectSetting_QCastingArt
 
 // @f4 0x14007b500
@@ -4534,12 +4538,13 @@ namespace ns_MagicItem_Data_QCostOverride {
 // Stand-in for the owner class until include/ defines it.
 struct Data {
     int iCostOverride;
+    int QCostOverride();
 };
 
 // Returns the object's leading value field.
-int MagicItem_Data_QCostOverride(Data* self)
+int Data::QCostOverride()
 {
-    return self->iCostOverride;
+    return iCostOverride;
 }
 }   // namespace ns_MagicItem_Data_QCostOverride
 
@@ -4567,10 +4572,11 @@ namespace ns_LongestDurationFunctor_QDuration {
 struct LongestDurationFunctor {
     uint8_t unknown0[8];
     int result_i;
+    int QDuration();
 };
 
 // Reads the value through argument 1.
-int LongestDurationFunctor_QDuration(LongestDurationFunctor* p) { return p->result_i; }
+int LongestDurationFunctor::QDuration() { return result_i; }
 }   // namespace ns_LongestDurationFunctor_QDuration
 
 // @f4 0x14007b540
@@ -4620,10 +4626,11 @@ namespace ns_MagicItemFindFunctor_QFoundIndex {
 struct MagicItemFindFunctor {
     uint8_t unknown0[8];
     int result_i;
+    int QFoundIndex();
 };
 
 // Reads the value through argument 1.
-int MagicItemFindFunctor_QFoundIndex(MagicItemFindFunctor* p) { return p->result_i; }
+int MagicItemFindFunctor::QFoundIndex() { return result_i; }
 }   // namespace ns_MagicItemFindFunctor_QFoundIndex
 
 // @f4 0x14007b570
@@ -4632,10 +4639,11 @@ namespace ns_MagicItemTraversalFunctor_QIntResult {
 struct MagicItemTraversalFunctor {
     uint8_t unknown0[8];
     int result_i;
+    int QIntResult();
 };
 
 // Reads the value through argument 1.
-int MagicItemTraversalFunctor_QIntResult(MagicItemTraversalFunctor* p) { return p->result_i; }
+int MagicItemTraversalFunctor::QIntResult() { return result_i; }
 }   // namespace ns_MagicItemTraversalFunctor_QIntResult
 
 // @f4 0x14007b580
@@ -4644,10 +4652,11 @@ namespace ns_MagicItemTraversalFunctor_QUIntResult {
 struct MagicItemTraversalFunctor {
     uint8_t unknown0[8];
     int result_i;
+    int QUIntResult();
 };
 
 // Reads the value through argument 1.
-int MagicItemTraversalFunctor_QUIntResult(MagicItemTraversalFunctor* p) { return p->result_i; }
+int MagicItemTraversalFunctor::QUIntResult() { return result_i; }
 }   // namespace ns_MagicItemTraversalFunctor_QUIntResult
 
 // @f4 0x14007b590
@@ -4711,12 +4720,13 @@ namespace ns_PreloadCountVisitor_VisitModel {
 struct PreloadCountVisitor {
     uint8_t unknown0[8];
     int uiCount;
+    void VisitModel();
 };
 
 // Advances the object's counter.
-void PreloadCountVisitor_VisitModel(PreloadCountVisitor* p)
+void PreloadCountVisitor::VisitModel()
 {
-    p->uiCount++;
+    uiCount++;
 }
 }   // namespace ns_PreloadCountVisitor_VisitModel
 

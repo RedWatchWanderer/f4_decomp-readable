@@ -267,12 +267,13 @@ struct BGSPreviewTransform
 {
     uint8_t unk00[0x8];
     uint64_t pTransform; // 0x08
+    uint64_t QTransform() const;
 };
 
 // Returns the 64-bit field at offset 0x8.
-uint64_t BGSPreviewTransform_QTransform(const BGSPreviewTransform* object)
+uint64_t BGSPreviewTransform::QTransform() const
 {
-    return object->pTransform;
+    return pTransform;
 }
 }   // namespace ns_BGSPreviewTransform_QTransform
 

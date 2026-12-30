@@ -250,6 +250,7 @@ struct ButtonHintData
 {
 	char pad00[0x40];
 	Member40_Object k40;
+    void SetButtonText();
 };
 
 extern char str_ButtonText[];
@@ -257,12 +258,12 @@ unsigned __int64 BSFixedStringCS_operator_assign(void*);
 unsigned __int64 BSFixedStringCS_QString(void*);
 void BSGFxObject_SetMemberString(ButtonHintData*, void*, unsigned __int64);
 
-void ButtonHintData_SetButtonText(ButtonHintData* apThis)
+void ButtonHintData::SetButtonText()
 {
-	unsigned __int64 k402 = BSFixedStringCS_operator_assign(&apThis->k40);
+	unsigned __int64 k402 = BSFixedStringCS_operator_assign(&k40);
 	unsigned __int64 v0 = k402;
-	unsigned __int64 k403 = BSFixedStringCS_QString(&apThis->k40);
-	BSGFxObject_SetMemberString(apThis, str_ButtonText, k403);
+	unsigned __int64 k403 = BSFixedStringCS_QString(&k40);
+	BSGFxObject_SetMemberString(this, str_ButtonText, k403);
 }
 }   // namespace ns_ButtonHintData_SetButtonText
 

@@ -84,6 +84,7 @@ struct SkyObject
 {
     uint8_t pad0[0x8];
     NiNode* m8; // +0x8
+    void InitSkyObj(Object4* apArg2);
 };
 
 struct Object2
@@ -171,7 +172,7 @@ void* MemoryManager_Allocate(void*, int, int, unsigned char);
 void* MemoryManager_UpdateInitState(void*, void*);
 Object2* NiNode_ctor(void*, int);
 
-void SkyObject_InitSkyObj(SkyObject* apArg1, Object4* apArg2)
+void SkyObject::InitSkyObj(Object4* apArg2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -184,16 +185,16 @@ void SkyObject_InitSkyObj(SkyObject* apArg1, Object4* apArg2)
         Object2* result3 = (Object2*)(NiNode_ctor(result2, 0));
         value4 = result3;
     }
-    if ((void*)apArg1->m8 != (void*)value4)
+    if ((void*)m8 != (void*)value4)
     {
-        NiNode* value6 = apArg1->m8;
+        NiNode* value6 = m8;
         if (value4 != 0)
         {
-            void* value5 = apArg1->m8;
+            void* value5 = m8;
             _InterlockedIncrement((long*)&value4->m8);
             value6 = (NiNode*)value5;
         }
-        apArg1->m8 = (NiNode*)value4;
+        m8 = (NiNode*)value4;
         if (value6 != 0)
         {
             long count0 = _InterlockedDecrement((long*)&value6->m_uiRefCount);
@@ -203,11 +204,11 @@ void SkyObject_InitSkyObj(SkyObject* apArg1, Object4* apArg2)
             }
         }
     }
-    apArg1->m8->m_uFlags |= 2;
-    apArg1->m8->m_uFlags |= 0x20;
+    m8->m_uFlags |= 2;
+    m8->m_uFlags |= 0x20;
     if (apArg2 != 0)
     {
-        apArg2->vf58(apArg1->m8, 1);
+        apArg2->vf58(m8, 1);
     }
 }
 }   // namespace ns_SkyObject_InitSkyObj

@@ -143,14 +143,15 @@ public:
 
 struct hkDataClass {
     hkDataClassImpl* m_impl;
+    void getAllDeclaredMemberInfo(hkArrayBase_hkDataClass_MemberInfo& minfos) const;
 };
 
 // hkDataClass_getAllDeclaredMemberInfo: copy every declared member descriptor of a class into minfos.
-void hkDataClass_getAllDeclaredMemberInfo(const hkDataClass* self, hkArrayBase_hkDataClass_MemberInfo& minfos)
+void hkDataClass::getAllDeclaredMemberInfo(hkArrayBase_hkDataClass_MemberInfo& minfos) const
 {
-    const int count = self->m_impl->getNumDeclaredMembers();
+    const int count = m_impl->getNumDeclaredMembers();
     for (int i = 0; i < count; ++i) {
-        self->m_impl->getDeclaredMemberInfo(i, minfos.m_data + i);
+        m_impl->getDeclaredMemberInfo(i, minfos.m_data + i);
     }
 }
 }   // namespace ns_hkDataClass_getAllDeclaredMemberInfo

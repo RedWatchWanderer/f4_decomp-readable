@@ -2360,10 +2360,11 @@ struct MeshBufferSet {
     void* f28;
     void* f30;
     void* value38;
+    void* GetGranularity();
 };
 
-void* Scaleform_Render_D3D1x_MeshBufferSet_GetGranularity(MeshBufferSet* self) {
-    return self->value38;
+void* MeshBufferSet::GetGranularity() {
+    return value38;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBufferSet_GetGranularity
 
@@ -2377,10 +2378,11 @@ struct MeshBuffer {
     void* f20;
     void* f28;
     void* value30;
+    void* GetIndex();
 };
 
-void* Scaleform_Render_D3D1x_MeshBuffer_GetIndex(MeshBuffer* self) {
-    return self->value30;
+void* MeshBuffer::GetIndex() {
+    return value30;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBuffer_GetIndex
 
@@ -2397,10 +2399,11 @@ struct MeshBaseContent
     int unk00;
     int unk04;
     int unk08;
+    int GetMeshCount() const;
 };
-int Scaleform_Render_MeshCacheItem_MeshBaseContent_GetMeshCount(const MeshBaseContent* record)
+int MeshBaseContent::GetMeshCount() const
 {
-    return record->unk08;
+    return unk08;
 }
 }   // namespace ns_Scaleform_Render_MeshCacheItem_MeshBaseContent_GetMeshCount
 
@@ -2442,10 +2445,11 @@ struct PrimitiveBatch {
     void* pFormat;
     void* f38;
     void* pPrimitive;
+    void* GetPrimitive();
 };
 
-void* Scaleform_Render_PrimitiveBatch_GetPrimitive(PrimitiveBatch* self) {
-    return self->pPrimitive;
+void* PrimitiveBatch::GetPrimitive() {
+    return pPrimitive;
 }
 }   // namespace ns_Scaleform_Render_PrimitiveBatch_GetPrimitive
 
@@ -2494,10 +2498,11 @@ struct MeshBuffer {
     void* f10;
     void* f18;
     void* value20;
+    void* GetSize();
 };
 
-void* Scaleform_Render_MeshBuffer_GetSize(MeshBuffer* self) {
-    return self->value20;
+void* MeshBuffer::GetSize() {
+    return value20;
 }
 }   // namespace ns_Scaleform_Render_MeshBuffer_GetSize
 
@@ -2509,12 +2514,13 @@ struct MeshCacheListSet
 	void* m_object;  // 00
 	void* m_unk08;   // 08
 	void* m_unk10;   // 10
+    void** GetSlot(int a_index);
 };
 
 // The address of the second member of the record at the index.
-void** Scaleform_Render_MeshCacheListSet_GetSlot(MeshCacheListSet* a_records, int a_index)
+void** MeshCacheListSet::GetSlot(int a_index)
 {
-	return &a_records[a_index].m_unk08;
+	return &this[a_index].m_unk08;
 }
 }   // namespace ns_Scaleform_Render_MeshCacheListSet_GetSlot
 
@@ -2526,12 +2532,13 @@ struct MeshCacheListSet
 	void* m_object;  // 00
 	void* m_unk08;   // 08
 	void* m_unk10;   // 10
+    void* GetSlotSize(int a_index);
 };
 
 // The object of the record after the one at the index.
-void* Scaleform_Render_MeshCacheListSet_GetSlotSize(MeshCacheListSet* a_records, int a_index)
+void* MeshCacheListSet::GetSlotSize(int a_index)
 {
-	return a_records[a_index + 1].m_object;
+	return this[a_index + 1].m_object;
 }
 }   // namespace ns_Scaleform_Render_MeshCacheListSet_GetSlotSize
 
@@ -2540,10 +2547,11 @@ namespace ns_Scaleform_Render_MeshCacheListSet_GetSlots {
 struct MeshCacheListSet {
     void* f00;
     char value08;
+    void* GetSlots();
 };
 
-void* Scaleform_Render_MeshCacheListSet_GetSlots(MeshCacheListSet* self) {
-    return &self->value08;
+void* MeshCacheListSet::GetSlots() {
+    return &value08;
 }
 }   // namespace ns_Scaleform_Render_MeshCacheListSet_GetSlots
 

@@ -203,13 +203,14 @@ struct VatsEffectTarget
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
+    void AddTargetObject();
 };
 
 void BSTArray_NiPointer_NiAVObject_BSTSmallArrayHeapAllocator_32_Add(void*);
 
-void VatsEffectTarget_AddTargetObject(VatsEffectTarget* apArg1)
+void VatsEffectTarget::AddTargetObject()
 {
-    BSTArray_NiPointer_NiAVObject_BSTSmallArrayHeapAllocator_32_Add(&apArg1->m8);
+    BSTArray_NiPointer_NiAVObject_BSTSmallArrayHeapAllocator_32_Add(&m8);
 }
 }   // namespace ns_VatsEffectTarget_AddTargetObject
 
@@ -247,12 +248,13 @@ struct VatsEffectTarget
     uint8_t unk00[0x88];
     void* objects[2];
     uint32_t results[2];
+    void RetrieveOcclusionResults();
 };
 
-void VatsEffectTarget_RetrieveOcclusionResults(VatsEffectTarget* entry)
+void VatsEffectTarget::RetrieveOcclusionResults()
 {
-    void** objectSlot = entry->objects;
-    uint32_t* resultSlot = entry->results;
+    void** objectSlot = objects;
+    uint32_t* resultSlot = results;
     uint64_t remaining = 2;
     while (remaining != 0)
     {
@@ -4953,6 +4955,7 @@ struct VatsEffectTarget
 	char pad00[0x38];
 	BSGeometrySegmentFlagData Parts;
 	unsigned char bPartiallyLit;
+    void HighlightPart(unsigned int auiArg1, unsigned int auiArg2);
 };
 
 extern char BSGeometrySegmentFlagData_SegmentBoneDisabledC[];
@@ -4960,15 +4963,15 @@ extern char BSGeometrySegmentFlagData_SegmentBoneDefaultC[];
 void BSGeometrySegmentFlagData_SetAllSegmentBoneNames(void*, void*);
 unsigned __int64 BSGeometrySegmentFlagData_SetSegmentBoneName(void*, unsigned int, void*);
 
-void VatsEffectTarget_HighlightPart_VatsEffectControl(VatsEffectTarget* apThis, unsigned int auiArg1, unsigned int auiArg2)
+void VatsEffectTarget::HighlightPart(unsigned int auiArg1, unsigned int auiArg2)
 {
-	if (!apThis->bPartiallyLit)
+	if (!bPartiallyLit)
 	{
-	BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&apThis->Parts, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
+	BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&Parts, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
 	}
-	unsigned __int64 setSegmentBoneName = BSGeometrySegmentFlagData_SetSegmentBoneName(&apThis->Parts, (((unsigned char)((unsigned int)auiArg1) << 8) | (unsigned char)((unsigned int)auiArg2)) << 8, BSGeometrySegmentFlagData_SegmentBoneDefaultC);
+	unsigned __int64 setSegmentBoneName = BSGeometrySegmentFlagData_SetSegmentBoneName(&Parts, (((unsigned char)((unsigned int)auiArg1) << 8) | (unsigned char)((unsigned int)auiArg2)) << 8, BSGeometrySegmentFlagData_SegmentBoneDefaultC);
 	unsigned __int64 v0 = setSegmentBoneName;
-	apThis->bPartiallyLit = 1;
+	bPartiallyLit = 1;
 }
 }   // namespace ns_VatsEffectTarget_HighlightPart_VatsEffectControl
 
@@ -5036,8 +5039,10 @@ unsigned int BSTSmallArrayHeapAllocator_32_QAllocSize(const unsigned int* value)
 
 // @f4 0x1401ed410
 namespace ns_BSShaderAccumulator_QBatchRenderer {
-struct BSShaderAccumulator { char m_pad[1]; };
-BSShaderAccumulator* BSShaderAccumulator_QBatchRenderer(BSShaderAccumulator* self) { return (BSShaderAccumulator*)(self + 0xc8); }
+    struct BSShaderAccumulator { char m_pad[1];
+    BSShaderAccumulator* QBatchRenderer();
+};
+BSShaderAccumulator* BSShaderAccumulator::QBatchRenderer() { return (BSShaderAccumulator*)(this + 0xc8); }
 }   // namespace ns_BSShaderAccumulator_QBatchRenderer
 
 // @f4 0x1401ed420
@@ -5048,8 +5053,9 @@ struct OldScreenEffectControl {
     void* UVOffset;
     int fBurstAmount;
     float fBrightness;
+    float QBrightness();
 };
-float OldScreenEffectControl_QBrightness(OldScreenEffectControl* self) { return self->fBrightness; }
+float OldScreenEffectControl::QBrightness() { return fBrightness; }
 }   // namespace ns_OldScreenEffectControl_QBrightness
 
 // @f4 0x1401ed430
@@ -5078,8 +5084,9 @@ namespace ns_OldScreenEffectControl_QBurstAmount {
 struct OldScreenEffectControl {
     void* UVOffset;
     float fBurstAmount;
+    float QBurstAmount();
 };
-float OldScreenEffectControl_QBurstAmount(OldScreenEffectControl* self) { return self->fBurstAmount; }
+float OldScreenEffectControl::QBurstAmount() { return fBurstAmount; }
 }   // namespace ns_OldScreenEffectControl_QBurstAmount
 
 // @f4 0x1401ed460
@@ -5093,10 +5100,11 @@ struct VatsEffectTarget {
     uint64_t unk28;
     uint64_t unk30;
     uint8_t unk38;
+    void* QEnabledParts();
 };
 
-void* VatsEffectTarget_QEnabledParts(VatsEffectTarget* self) {
-    return &self->unk38;
+void* VatsEffectTarget::QEnabledParts() {
+    return &unk38;
 }
 }   // namespace ns_VatsEffectTarget_QEnabledParts
 
@@ -5107,11 +5115,12 @@ struct VatsEffectTarget
     uint8_t unknown000[0x88];
     uint64_t unknown088;
     uint64_t unknown090;
+    bool QHasOcclusionQueries();
 };
 
-bool VatsEffectTarget_QHasOcclusionQueries(VatsEffectTarget* object)
+bool VatsEffectTarget::QHasOcclusionQueries()
 {
-    if (object->unknown088 == 0 && object->unknown090 == 0)
+    if (unknown088 == 0 && unknown090 == 0)
         return false;
     return true;
 }
@@ -5146,10 +5155,11 @@ namespace ns_VatsEffectTarget_QObjects {
 struct VatsEffectTarget {
     uint64_t unk00;
     uint8_t unk08;
+    void* QObjects();
 };
 
-void* VatsEffectTarget_QObjects(VatsEffectTarget* self) {
-    return &self->unk08;
+void* VatsEffectTarget::QObjects() {
+    return &unk08;
 }
 }   // namespace ns_VatsEffectTarget_QObjects
 
@@ -5537,16 +5547,17 @@ struct VatsEffectTarget
 	char pad00[0x38];
 	BSGeometrySegmentFlagData Parts;
 	unsigned char bPartiallyLit;
+    void UnhighlightAll();
 };
 
 extern char BSGeometrySegmentFlagData_SegmentBoneDisabledC[];
 unsigned __int64 BSGeometrySegmentFlagData_SetAllSegmentBoneNames(void*, void*);
 
-void VatsEffectTarget_UnhighlightAll(VatsEffectTarget* apThis)
+void VatsEffectTarget::UnhighlightAll()
 {
-	unsigned __int64 setAllSegmentBoneNames = BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&apThis->Parts, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
+	unsigned __int64 setAllSegmentBoneNames = BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&Parts, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
 	unsigned __int64 v0 = setAllSegmentBoneNames;
-	apThis->bPartiallyLit = 0;
+	bPartiallyLit = 0;
 }
 }   // namespace ns_VatsEffectTarget_UnhighlightAll
 

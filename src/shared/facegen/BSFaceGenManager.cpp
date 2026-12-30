@@ -424,16 +424,17 @@ struct BSFaceGenManager {
     unsigned int CachedNPCsA_iSize;
     unsigned int pad3494;
     unsigned int uiCurrentPresetPreloading;
+    void UnloadPresetsTextures();
 };
 
-void BSFaceGenManager_UnloadPresetsTextures(BSFaceGenManager* self) {
-    if (self->CachedNPCsA_pBuffer) {
-        self->CachedNPCsA_iSize = 0;
+void BSFaceGenManager::UnloadPresetsTextures() {
+    if (CachedNPCsA_pBuffer) {
+        CachedNPCsA_iSize = 0;
     }
-    self->uiCurrentPresetPreloading = 0xFFFFFFFF;
-    self->pCachedNPC = 0;
+    uiCurrentPresetPreloading = 0xFFFFFFFF;
+    pCachedNPC = 0;
 
-    FaceGenDataPtr* holder = &self->spCachedFaceGenData;
+    FaceGenDataPtr* holder = &spCachedFaceGenData;
     FaceGenData* p = holder->ptr;
     if (p) {
         holder->ptr = 0;
@@ -4226,10 +4227,11 @@ struct BSFaceGenModel {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
+    void* GetModelMeshData();
 };
 
-void* BSFaceGenModel_GetModelMeshData(BSFaceGenModel* self) {
-    return &self->unk10;
+void* BSFaceGenModel::GetModelMeshData() {
+    return &unk10;
 }
 }   // namespace ns_BSFaceGenModel_GetModelMeshData
 
@@ -4513,9 +4515,10 @@ namespace ns_TESNPC_QFaceDetails {
 struct TESNPC {
     char m_pad_0x0[0x248];
     char* pHeadRelatedData;
+    void* QFaceDetails();
 };
 
-void* TESNPC_QFaceDetails(TESNPC* self) { return self->pHeadRelatedData ? *(void**)(self->pHeadRelatedData + 0x10) : 0; }
+void* TESNPC::QFaceDetails() { return pHeadRelatedData ? *(void**)(pHeadRelatedData + 0x10) : 0; }
 }   // namespace ns_TESNPC_QFaceDetails
 
 // @f4 0x14067e3a0

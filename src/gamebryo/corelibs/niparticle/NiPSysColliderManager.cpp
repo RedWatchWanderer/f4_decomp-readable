@@ -684,18 +684,19 @@ struct NiPSysCollider
 {
     uint8_t unknown000[0x38];
     RefCounted* m_spNext;
+    void SetNext(RefCounted* source);
 };
 
-void NiPSysCollider_SetNext(NiPSysCollider* object, RefCounted* source)
+void NiPSysCollider::SetNext(RefCounted* source)
 {
-    RefCounted* previous = object->m_spNext;
+    RefCounted* previous = m_spNext;
     if (previous != source)
     {
         if (source != NULL)
         {
             _InterlockedIncrement(&source->refCount);
         }
-        object->m_spNext = source;
+        m_spNext = source;
         if (previous != NULL)
         {
             if (_InterlockedDecrement(&previous->refCount) == 0)

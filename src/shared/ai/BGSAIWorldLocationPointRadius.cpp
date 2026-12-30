@@ -825,12 +825,13 @@ struct BGSWorldLocation
 {
     uint8_t unk00[0x10];
     uint64_t pSpace; // 0x10
+    uint64_t GetSpace() const;
 };
 
 // Returns the 64-bit field at offset 0x10.
-uint64_t BGSWorldLocation_GetSpace(const BGSWorldLocation* object)
+uint64_t BGSWorldLocation::GetSpace() const
 {
-    return object->pSpace;
+    return pSpace;
 }
 }   // namespace ns_BGSWorldLocation_GetSpace
 
@@ -880,26 +881,27 @@ struct BGSSaveGameBuffer
     unsigned char* Buffer;
     uint32_t iBufferSize;
     uint32_t iBufferPosition;
+    void SaveData(const float& source, uint32_t byteCount, uint32_t writeFlags);
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t requiredCapacity);
 void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buffer, const void* source, uint32_t byteCount,
                    uint32_t elementSize, uint32_t writeFlags);
 
-void BGSSaveGameBuffer_SaveData_BGSAIWorldLocationPointRadius(BGSSaveGameBuffer* buffer, const float& source, uint32_t byteCount, uint32_t writeFlags)
+void BGSSaveGameBuffer::SaveData(const float& source, uint32_t byteCount, uint32_t writeFlags)
 {
     if (byteCount == sizeof(float))
     {
         const float value = source;
-        const uint32_t newSize = buffer->iBufferPosition + byteCount;
-        if (newSize > buffer->iBufferSize)
-            BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
-        *reinterpret_cast<float __unaligned*>(buffer->Buffer + buffer->iBufferPosition) = value;
-        buffer->iBufferPosition = newSize;
+        const uint32_t newSize = iBufferPosition + byteCount;
+        if (newSize > iBufferSize)
+            BGSSaveGameBuffer_ExpandBuffer(this, newSize);
+        *reinterpret_cast<float __unaligned*>(Buffer + iBufferPosition) = value;
+        iBufferPosition = newSize;
     }
     else
     {
-        BGSSaveGameBuffer_SaveDataEndian(buffer, &source, byteCount, sizeof(float), writeFlags);
+        BGSSaveGameBuffer_SaveDataEndian(this, &source, byteCount, sizeof(float), writeFlags);
     }
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveData_BGSAIWorldLocationPointRadius

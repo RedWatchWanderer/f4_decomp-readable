@@ -97,13 +97,14 @@ struct BSTaskThread {
     unsigned long m_ThreadID;  // 40
     char unk44[0x44];
     void* TaskEvent;             // 88
+    void SignalTask();
 };
 
 // src: Windows imports (GetCurrentThreadId, SetEvent); wakes the thread unless called from it. Name unknown.
-void BSTaskThread_SignalTask(BSTaskThread* thread)
+void BSTaskThread::SignalTask()
 {
-    if (GetCurrentThreadId() != thread->m_ThreadID) {
-        SetEvent(thread->TaskEvent);
+    if (GetCurrentThreadId() != m_ThreadID) {
+        SetEvent(TaskEvent);
     }
 }
 }   // namespace ns_BSTaskThread_SignalTask
@@ -228,12 +229,13 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(v
 struct BSTaskThread {
     char unk00[0x88];
     void* TaskEvent;  // 88
+    unsigned long WaitTask(unsigned long milliseconds) const;
 };
 
 // src: Windows import (WaitForSingleObjectEx); waits on the thread handle, not alertable. Name unknown.
-unsigned long BSTaskThread_WaitTask(const BSTaskThread* thread, unsigned long milliseconds)
+unsigned long BSTaskThread::WaitTask(unsigned long milliseconds) const
 {
-    return WaitForSingleObjectEx(thread->TaskEvent, milliseconds, 0);
+    return WaitForSingleObjectEx(TaskEvent, milliseconds, 0);
 }
 }   // namespace ns_BSTaskThread_WaitTask
 
@@ -1253,9 +1255,10 @@ namespace ns_IOManager_GetThreadID {
 struct IOManager {
     char m_pad[0x1420];
     int iIOManagerThreadID;
+    int GetThreadID();
 };
 
-int IOManager_GetThreadID(IOManager* self) { return self->iIOManagerThreadID; }
+int IOManager::GetThreadID() { return iIOManagerThreadID; }
 }   // namespace ns_IOManager_GetThreadID
 
 // @f4 0x141ca4160
@@ -1292,13 +1295,14 @@ struct IOManager
 {
     uint8_t pad0[0x1380];
     unsigned char m1380; // +0x1380
+    void RegisterResourceDB();
 };
 
 void BSTArray_Add_IOManager(void*);
 
-void IOManager_RegisterResourceDB(IOManager* apArg1)
+void IOManager::RegisterResourceDB()
 {
-    BSTArray_Add_IOManager(&apArg1->m1380);
+    BSTArray_Add_IOManager(&m1380);
 }
 }   // namespace ns_IOManager_RegisterResourceDB
 
@@ -1309,13 +1313,14 @@ struct IOManager {
     void* ResourceDBA_pBuffer;        // 1380
     char unk1388[8];
     unsigned int ResourceDBA_iSize;  // 1390
+    void UnregisterAllResourceDB();
 };
 
 // src: reasoned; clears the count when there is a buffer. Name unknown.
-void IOManager_UnregisterAllResourceDB(IOManager* object)
+void IOManager::UnregisterAllResourceDB()
 {
-    if (object->ResourceDBA_pBuffer) {
-        object->ResourceDBA_iSize = 0;
+    if (ResourceDBA_pBuffer) {
+        ResourceDBA_iSize = 0;
     }
 }
 }   // namespace ns_IOManager_UnregisterAllResourceDB
@@ -1337,13 +1342,14 @@ struct IOManager
 {
     void* vtable;
     BSSpinLock mLock;
+    void Notify(EventCode event);
 };
 
 void BSTEventSource_BSTaskManagerWaitAction_Notify(BSSpinLock* source, const EventCode& event);
 
-void IOManager_Notify(IOManager* owner, EventCode event)
+void IOManager::Notify(EventCode event)
 {
-    BSTEventSource_BSTaskManagerWaitAction_Notify(&owner->mLock, event);
+    BSTEventSource_BSTaskManagerWaitAction_Notify(&mLock, event);
 }
 }   // namespace ns_IOManager_Notify
 
@@ -1909,23 +1915,24 @@ struct IOManager
     CriticalSection lock;
     std::aligned_storage<0x20, 8>::type queueState;
     IOSystemTask* pSystemTasks;
+    void InstallSystemTask(IOSystemTask* entry);
 };
 
-void IOManager_InstallSystemTask(IOManager* registry, IOSystemTask* entry)
+void IOManager::InstallSystemTask(IOSystemTask* entry)
 {
     LockScope scope;
-    scope.Enter(&registry->lock);
+    scope.Enter(&lock);
     _InterlockedIncrement(&entry->references);
-    if (registry->pSystemTasks)
+    if (pSystemTasks)
     {
-        entry->pRight = registry->pSystemTasks;
-        entry->pLeft = registry->pSystemTasks->pRight;
-        registry->pSystemTasks->pLeft->pRight = entry;
-        registry->pSystemTasks->pLeft = entry;
+        entry->pRight = pSystemTasks;
+        entry->pLeft = pSystemTasks->pRight;
+        pSystemTasks->pLeft->pRight = entry;
+        pSystemTasks->pLeft = entry;
     }
     else
     {
-        registry->pSystemTasks = entry;
+        pSystemTasks = entry;
         entry->pLeft = entry;
         entry->pRight = entry;
     }

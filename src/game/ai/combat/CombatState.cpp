@@ -292,17 +292,18 @@ struct CombatState {
     uint32_t UnreachableTargetArray_iAllocSize;
     uint32_t pad;
     uint32_t UnreachableTargetArray_iSize;
+    void ChangeProcessLevel(int unused, int release);
 };
 
 void BSTArrayHeapAllocator_Deallocate(CombatState* array);
 
 // Frees the array storage when requested and resets the element count.
-void CombatState_ChangeProcessLevel(CombatState* array, int unused, int release)
+void CombatState::ChangeProcessLevel(int unused, int release)
 {
     if (release) {
-        if (array->UnreachableTargetArray_pBuffer) {
-            BSTArrayHeapAllocator_Deallocate(array);
-            array->UnreachableTargetArray_iSize = 0;
+        if (UnreachableTargetArray_pBuffer) {
+            BSTArrayHeapAllocator_Deallocate(this);
+            UnreachableTargetArray_iSize = 0;
         }
     }
 }
@@ -382,14 +383,15 @@ struct CombatState {
     uint64_t unk48;
     uint64_t unk50;
     float fLastAttackTimeStamp;
+    void FiredProjectile();
 };
 
 extern float AITimer_fTimer;
 
-void CombatState_FiredProjectile(CombatState* holder)
+void CombatState::FiredProjectile()
 {
     float temp = AITimer_fTimer;
-    *(int*)&holder->fLastAttackTimeStamp = (int)*(int*)&temp;
+    *(int*)&fLastAttackTimeStamp = (int)*(int*)&temp;
 }
 }   // namespace ns_CombatState_FiredProjectile
 
@@ -414,14 +416,15 @@ struct CombatState {
     uint64_t unk48;
     uint64_t unk50;
     float fLastAttackTimeStamp;
+    void PerformedMeleeAttack();
 };
 
 extern float AITimer_fTimer;
 
-void CombatState_PerformedMeleeAttack(CombatState* holder)
+void CombatState::PerformedMeleeAttack()
 {
     float temp = AITimer_fTimer;
-    *(int*)&holder->fLastAttackTimeStamp = (int)*(int*)&temp;
+    *(int*)&fLastAttackTimeStamp = (int)*(int*)&temp;
 }
 }   // namespace ns_CombatState_PerformedMeleeAttack
 
@@ -1306,17 +1309,18 @@ struct BGSWorldLocation {
 struct CombatState {
     char beforeSubObject[0x98];
     CalcBlock UnreachableLocations;
+    void AddUnreachableLocation(const BGSWorldLocation* input);
 };
 
 extern void BSTArray_Add_UnreachableLocation(void* subObject, CalcBlock* block, float factor);
 
-void CombatState_AddUnreachableLocation(CombatState* self, const BGSWorldLocation* input) {
+void CombatState::AddUnreachableLocation(const BGSWorldLocation* input) {
     CalcBlock block;
     block.f0 = input->f0;
     block.f4 = input->f4;
     block.f8 = input->f8;
     block.ptr = input->ptr;
-    BSTArray_Add_UnreachableLocation(&self->UnreachableLocations, &block, AITimer_fTimer);
+    BSTArray_Add_UnreachableLocation(&UnreachableLocations, &block, AITimer_fTimer);
 }
 }   // namespace ns_CombatState_AddUnreachableLocation
 
@@ -1352,18 +1356,19 @@ struct CombatState
 	float fLastAttackedTimeStamp;
 	char pad60[0x18];
 	float fContinuousDamageTaken;
+    float GetContinuousDamageTaken();
 };
 
 extern float AITimer_fTimer;
 
-float CombatState_GetContinuousDamageTaken(CombatState* apThis)
+float CombatState::GetContinuousDamageTaken()
 {
-	float f5c2 = AITimer_fTimer - apThis->fLastAttackedTimeStamp;
+	float f5c2 = AITimer_fTimer - fLastAttackedTimeStamp;
 	if ((f5c2) >= 1.0f)
 	{
 	return 0.0f;
 	}
-	return apThis->fContinuousDamageTaken;
+	return fContinuousDamageTaken;
 }
 }   // namespace ns_CombatState_GetContinuousDamageTaken
 
@@ -1384,6 +1389,7 @@ struct CombatState
     unsigned char cCurrentConfidence;
     float fThreatRatio;
     float fConfidenceModifier;
+    bool CheckShouldFlee();
 };
 
 struct CombatController
@@ -1566,7 +1572,7 @@ struct StackPair1
     int tmp3;
 };
 
-bool CombatState_CheckShouldFlee(CombatState* apThis)
+bool CombatState::CheckShouldFlee()
 {
     StackPair1 pair1;
     int32_t tmp;
@@ -1584,10 +1590,10 @@ bool CombatState_CheckShouldFlee(CombatState* apThis)
     Object6* sub2;
     long result5;
     void* result6;
-    if (apThis->pCombatController->hTarget != 0)
+    if (pCombatController->hTarget != 0)
     {
-        tmp = apThis->pCombatController->hAttacker;
-        value = apThis->pCombatController->spCachedAttacker;
+        tmp = pCombatController->hAttacker;
+        value = pCombatController->spCachedAttacker;
         sub = (value != 0) ? (Object3*)&BSUntypedPointerHandle_21_5_hNull : (Object3*)&tmp;
         value3 = sub->m0;
         pair1.tmp2.m10 = value;
@@ -1608,17 +1614,17 @@ bool CombatState_CheckShouldFlee(CombatState* apThis)
             result2 = value6->vf126();
             if (result2 == 0)
             {
-                auto t1 = apThis->pCombatController->pCombatInventory;
+                auto t1 = pCombatController->pCombatInventory;
                 result3 = CombatInventory_CalculateMaximumDPS(t1, 0);
                 if (result3 > 0.0f)
                 {
-                    value10 = (float)apThis->cCurrentConfidence;
-                    if ((apThis->cCurrentConfidence & 0xfb) != 0)
+                    value10 = (float)cCurrentConfidence;
+                    if ((cCurrentConfidence & 0xfb) != 0)
                     {
-                        value10 = value10 + apThis->fConfidenceModifier;
+                        value10 = value10 + fConfidenceModifier;
                     }
                     result4 = TESAIForm_GetConfidenceLevel_float(value10);
-                    fThreatRatio2 = (result4 > apThis->fThreatRatio);
+                    fThreatRatio2 = (result4 > fThreatRatio);
                     goto L_cc;
                 }
             }
@@ -3646,14 +3652,15 @@ struct CombatGroup
 {
 	char pad00[0x88];
 	float fMemberCombatStrength;
+    float GetMemberCombatStrength();
 };
 
 void CombatGroup_UpdateCombatStrength();
 
-float CombatGroup_GetMemberCombatStrength(CombatGroup* apThis)
+float CombatGroup::GetMemberCombatStrength()
 {
 	CombatGroup_UpdateCombatStrength();
-	return apThis->fMemberCombatStrength;
+	return fMemberCombatStrength;
 }
 }   // namespace ns_CombatGroup_GetMemberCombatStrength
 
@@ -3665,14 +3672,15 @@ struct CombatGroup
 {
 	char pad00[0x94];
 	float fTargetCombatStrength;
+    float GetTargetCombatStrength();
 };
 
 void CombatGroup_UpdateCombatStrength();
 
-float CombatGroup_GetTargetCombatStrength(CombatGroup* apThis)
+float CombatGroup::GetTargetCombatStrength()
 {
 	CombatGroup_UpdateCombatStrength();
-	return apThis->fTargetCombatStrength;
+	return fTargetCombatStrength;
 }
 }   // namespace ns_CombatGroup_GetTargetCombatStrength
 

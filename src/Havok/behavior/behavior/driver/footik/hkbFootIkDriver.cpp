@@ -1292,13 +1292,14 @@ void hkbCharacter_clearUnsupportedBits(void* object, unsigned int* flags, void* 
 struct hkbCharacter {
     char unk00[0xd4];
     unsigned int m_effectiveCapabilities;  // d4
+    unsigned int getCapabilities();
 };
 
 // src: reasoned; the flags after hkbCharacter_clearUnsupportedBits updates a copy. Name unknown.
-unsigned int hkbCharacter_getCapabilities(hkbCharacter* object)
+unsigned int hkbCharacter::getCapabilities()
 {
-    unsigned int flags = object->m_effectiveCapabilities;
-    hkbCharacter_clearUnsupportedBits(object, &flags, 0);
+    unsigned int flags = m_effectiveCapabilities;
+    hkbCharacter_clearUnsupportedBits(this, &flags, 0);
     return flags;
 }
 }   // namespace ns_hkbCharacter_getCapabilities
@@ -1310,13 +1311,14 @@ void hkbCharacter_clearUnsupportedBits(void* object, unsigned int* flags, void* 
 struct hkbCharacter {
     char unk00[0xd4];
     unsigned int m_effectiveCapabilities;  // d4
+    bool isCapableOf(unsigned int mask);
 };
 
 // src: reasoned; true when all the mask bits are set in the flags hkbCharacter_clearUnsupportedBits computes. Name unknown.
-bool hkbCharacter_isCapableOf(hkbCharacter* object, unsigned int mask)
+bool hkbCharacter::isCapableOf(unsigned int mask)
 {
-    unsigned int flags = object->m_effectiveCapabilities;
-    hkbCharacter_clearUnsupportedBits(object, &flags, 0);
+    unsigned int flags = m_effectiveCapabilities;
+    hkbCharacter_clearUnsupportedBits(this, &flags, 0);
     return (flags & mask) == mask;
 }
 }   // namespace ns_hkbCharacter_isCapableOf

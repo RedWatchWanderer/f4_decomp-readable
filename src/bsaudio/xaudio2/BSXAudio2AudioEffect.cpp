@@ -1054,15 +1054,16 @@ struct BSStateVariableFilter_XAPO
 	float f78;
 	char pad7c[0x4];
 	unsigned int u80;
+    void DoApplyParams(Arg1* apArg1);
 };
 
-void BSStateVariableFilter_XAPO_DoApplyParams(BSStateVariableFilter_XAPO* apThis, Arg1* apArg1)
+void BSStateVariableFilter_XAPO::DoApplyParams(Arg1* apArg1)
 {
-	apThis->u70 = apArg1->u8;
+	u70 = apArg1->u8;
 	float v0 = 1.0f / apArg1->fc;
-	apThis->f78 = v0;
+	f78 = v0;
 	unsigned int u102 = apArg1->u10;
-	apThis->u80 = u102;
+	u80 = u102;
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_DoApplyParams
 
@@ -1812,14 +1813,15 @@ struct BSDelayEffect_XAPO {
     char* pBufCur;            // 9638
     char unk9640[0xc];
     unsigned int ChannelCount;     // 964c
+    void ResetState();
 };
 
 // src: reasoned; clears the pool storage and resets the allocation cursor. Name unknown.
-void BSDelayEffect_XAPO_ResetState(BSDelayEffect_XAPO* pool)
+void BSDelayEffect_XAPO::ResetState()
 {
-    memset(pool->storage, 0, 0x9600);
-    pool->pBufCur = pool->storage;
-    pool->ChannelCount = 0;
+    memset(storage, 0, 0x9600);
+    pBufCur = storage;
+    ChannelCount = 0;
 }
 }   // namespace ns_BSDelayEffect_XAPO_ResetState
 
@@ -1921,13 +1923,14 @@ struct BSStateVariableFilter_XAPO
 {
     char pad000[0x74];
     float fFrequencyControl;  // 0x74
+    void SetFrequencyControl(float afCenterFreq, float afSampleRate);
 };
 
 // Stores the scaled sine of the ratio.
 // src: reasoned name
-void BSStateVariableFilter_XAPO_SetFrequencyControl(BSStateVariableFilter_XAPO* self, float afCenterFreq, float afSampleRate)
+void BSStateVariableFilter_XAPO::SetFrequencyControl(float afCenterFreq, float afSampleRate)
 {
-    self->fFrequencyControl = sinf(afCenterFreq * 3.14159274f / afSampleRate) * 2.0f;
+    fFrequencyControl = sinf(afCenterFreq * 3.14159274f / afSampleRate) * 2.0f;
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_SetFrequencyControl
 

@@ -1337,13 +1337,14 @@ namespace ns_Scaleform_GFx_IMEManagerBase_ClearComposition {
 struct IMEManagerBase {
     char pad00[0x30];
     void* pTarget;
+    void ClearComposition();
 };
 
 void Scaleform_GFx_TextField_ClearCompositionString(void* target);
 
-void Scaleform_GFx_IMEManagerBase_ClearComposition(IMEManagerBase* object)
+void IMEManagerBase::ClearComposition()
 {
-    void* target = object->pTarget;
+    void* target = pTarget;
     if (target != 0)
         Scaleform_GFx_TextField_ClearCompositionString(target);
 }
@@ -1382,18 +1383,19 @@ struct IMEManagerBase
     virtual void vf24();
     uint8_t pad8[0x28];
     void* m30; // +0x30
+    void DoFinalize();
 };
 
 void Scaleform_RefCountNTSImpl_Release(void*);
 
-void Scaleform_GFx_IMEManagerBase_DoFinalize(IMEManagerBase* apArg1)
+void IMEManagerBase::DoFinalize()
 {
-    apArg1->vf24();
-    if (apArg1->m30 != 0)
+    vf24();
+    if (m30 != 0)
     {
-        Scaleform_RefCountNTSImpl_Release(apArg1->m30);
+        Scaleform_RefCountNTSImpl_Release(m30);
     }
-    apArg1->m30 = 0;
+    m30 = 0;
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_DoFinalize
 
@@ -1788,13 +1790,14 @@ struct IMEManagerBase
     uint64_t unk10;
     uint64_t unk18;
     void* unk20;
+    bool GetCandidateListStyle();
 };
 
 void Scaleform_GFx_MovieImpl_GetIMECandidateListStyle(void* object);
 
-bool Scaleform_GFx_IMEManagerBase_GetCandidateListStyle(IMEManagerBase* holder)
+bool IMEManagerBase::GetCandidateListStyle()
 {
-    void* object = holder->unk20;
+    void* object = unk20;
     if (object != 0)
     {
         Scaleform_GFx_MovieImpl_GetIMECandidateListStyle(object);
@@ -2224,11 +2227,12 @@ struct IMEManagerBase
 {
     uint8_t unknown000[0x18];
     CandidateList* candidateList;
+    bool IsCandidateListLoaded();
 };
 
-bool Scaleform_GFx_IMEManagerBase_IsCandidateListLoaded(IMEManagerBase* object)
+bool IMEManagerBase::IsCandidateListLoaded()
 {
-    CandidateList* candidateList = object->candidateList;
+    CandidateList* candidateList = this->candidateList;
     if (candidateList != nullptr)
         return candidateList->unknown068();
     return false;
@@ -2448,24 +2452,25 @@ struct IMEManagerBase
     virtual unsigned char vf30(void*, void*, void*);
     uint8_t pad8[0x28];
     void* m30; // +0x30
+    void OnMouseDown(void* apArg2, void* apArg3, void* apArg4);
 };
 
 void Scaleform_RefCountNTSImpl_Release(void*);
 
-void Scaleform_GFx_IMEManagerBase_OnMouseDown(IMEManagerBase* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void IMEManagerBase::OnMouseDown(void* apArg2, void* apArg3, void* apArg4)
 {
-    if ((apArg1->vf30(apArg2, apArg3, apArg4)) != 0)
+    if ((vf30(apArg2, apArg3, apArg4)) != 0)
     {
-        if (apArg1->m30 != 0)
+        if (m30 != 0)
         {
-            if (apArg4 == apArg1->m30)
+            if (apArg4 == m30)
             {
-                apArg1->vf24();
-                if (apArg1->m30 != 0)
+                vf24();
+                if (m30 != 0)
                 {
-                    Scaleform_RefCountNTSImpl_Release(apArg1->m30);
+                    Scaleform_RefCountNTSImpl_Release(m30);
                 }
-                apArg1->m30 = 0;
+                m30 = 0;
             }
         }
     }
@@ -2492,13 +2497,14 @@ namespace ns_Scaleform_GFx_IMEManagerBase_ReleaseComposition {
 struct IMEManagerBase {
     char pad00[0x30];
     void* pTarget;
+    void ReleaseComposition();
 };
 
 void Scaleform_GFx_TextField_ReleaseCompositionString(void* target);
 
-void Scaleform_GFx_IMEManagerBase_ReleaseComposition(IMEManagerBase* object)
+void IMEManagerBase::ReleaseComposition()
 {
-    void* target = object->pTarget;
+    void* target = pTarget;
     if (target != 0)
         Scaleform_GFx_TextField_ReleaseCompositionString(target);
 }
@@ -2523,18 +2529,19 @@ struct IMEManagerBase
     void* m20; // +0x20
     uint8_t pad28[0x8];
     void* m30; // +0x30
+    int Reset();
 };
 
 void Scaleform_RefCountNTSImpl_Release(void*);
 
-int Scaleform_GFx_IMEManagerBase_Reset(IMEManagerBase* apArg1)
+int IMEManagerBase::Reset()
 {
-    if (apArg1->m30 != 0)
+    if (m30 != 0)
     {
-        Scaleform_RefCountNTSImpl_Release(apArg1->m30);
+        Scaleform_RefCountNTSImpl_Release(m30);
     }
-    apArg1->m30 = 0;
-    apArg1->m20 = 0;
+    m30 = 0;
+    m20 = 0;
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_Reset
@@ -3130,13 +3137,14 @@ namespace ns_Scaleform_GFx_IMEManagerBase_SetCursorInComposition {
 struct IMEManagerBase {
     char pad00[0x30];
     void* pTextField;
+    void SetCursorInComposition();
 };
 
 void Scaleform_GFx_TextField_SetCursorInCompositionString(void* target);
 
-void Scaleform_GFx_IMEManagerBase_SetCursorInComposition(IMEManagerBase* object)
+void IMEManagerBase::SetCursorInComposition()
 {
-    void* target = object->pTextField;
+    void* target = pTextField;
     if (target != 0)
         Scaleform_GFx_TextField_SetCursorInCompositionString(target);
 }
@@ -3157,12 +3165,13 @@ struct ASIMEManager
 {
     uint8_t pad0[0x80];
     void* pTextField; // +0x80
+    void SetTextFieldPtr(void* apArg2);
 };
 
 
-void Scaleform_GFx_ASIMEManager_SetTextFieldPtr(ASIMEManager* apArg1, void* apArg2)
+void ASIMEManager::SetTextFieldPtr(void* apArg2)
 {
-    apArg1->pTextField = apArg2;
+    pTextField = apArg2;
 }
 }   // namespace ns_Scaleform_GFx_ASIMEManager_SetTextFieldPtr
 
@@ -3171,13 +3180,14 @@ namespace ns_Scaleform_GFx_IMEManagerBase_SetWideCursor {
 struct IMEManagerBase {
     char pad00[0x30];
     void* pTextField;
+    void SetWideCursor();
 };
 
 void Scaleform_GFx_TextField_SetWideCursor(void* target);
 
-void Scaleform_GFx_IMEManagerBase_SetWideCursor(IMEManagerBase* object)
+void IMEManagerBase::SetWideCursor()
 {
-    void* target = object->pTextField;
+    void* target = pTextField;
     if (target != 0)
         Scaleform_GFx_TextField_SetWideCursor(target);
 }

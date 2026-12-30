@@ -241,16 +241,17 @@ struct SendPlayerToJailFunctor
     uint64_t unk08;
     uint32_t id;
     uint8_t byteValue;
+    bool SaveImpl(BSStorage* target);
 };
 
 bool GameScript_WriteFormIDToSave(BSStorage* target, uint32_t id);
 int BSStorage_PrepareStreamBuffer(BSStorage* target, int arg);
 
-bool GameScript_SendPlayerToJailFunctor_SaveImpl(SendPlayerToJailFunctor* source, BSStorage* target)
+bool SendPlayerToJailFunctor::SaveImpl(BSStorage* target)
 {
-    if (GameScript_WriteFormIDToSave(target, source->id))
+    if (GameScript_WriteFormIDToSave(target, id))
     {
-        uint8_t value = source->byteValue;
+        uint8_t value = byteValue;
         if (target->UseStreamBuffer && target->upStreamBuffer)
         {
             if (BSStorage_PrepareStreamBuffer(target, 1) != 0)

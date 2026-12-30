@@ -30,13 +30,14 @@ struct Stream
     uint8_t* pBuffer;
     uint32_t BufferSize;
     uint8_t inlineBuffer[0x200];
+    bool PopulateBuffer(int32_t requested);
 };
 
-bool Scaleform_GFx_Stream_PopulateBuffer(Stream* self, int32_t requested)
+bool Stream::PopulateBuffer(int32_t requested)
 {
-    Stream* stream = self;
+    Stream* stream = this;
 
-    if (self->DataSize == 0)
+    if (DataSize == 0)
     {
         File* initialSource = stream->pInput;
         if (initialSource != nullptr)

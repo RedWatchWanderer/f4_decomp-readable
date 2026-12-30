@@ -349,14 +349,15 @@ extern float real_bf800000;
 struct TESRegionPoint {
     float Point_x;
     float Point_y;
+    float GetDistanceSquared(const TESRegionPoint* b) const;
 };
 
-float TESRegionPoint_GetDistanceSquared(const TESRegionPoint* a, const TESRegionPoint* b)
+float TESRegionPoint::GetDistanceSquared(const TESRegionPoint* b) const
 {
     if (!b)
         return real_bf800000;
-    float dx = a->Point_x - b->Point_x;
-    float dy = a->Point_y - b->Point_y;
+    float dx = Point_x - b->Point_x;
+    float dy = Point_y - b->Point_y;
     return dy * dy + dx * dx;
 }
 }   // namespace ns_TESRegionPoint_GetDistanceSquared

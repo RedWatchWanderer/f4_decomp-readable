@@ -303,17 +303,18 @@ struct CategoryFadeDesc
     float fTargetAtten;
     float fElapsedMS;
     float fFadeEndMS;
+    int64_t CalcCurrentAtten();
 };
 
-int64_t CategoryFadeDesc_CalcCurrentAtten(CategoryFadeDesc* range)
+int64_t CategoryFadeDesc::CalcCurrentAtten()
 {
-    if (range->fElapsedMS < range->fFadeEndMS)
+    if (fElapsedMS < fFadeEndMS)
     {
-        float t = range->fElapsedMS / range->fFadeEndMS;
-        float v = (range->fTargetAtten - range->fStartAtten) * t + range->fStartAtten;
+        float t = fElapsedMS / fFadeEndMS;
+        float v = (fTargetAtten - fStartAtten) * t + fStartAtten;
         return (int64_t)v;
     }
-    return (int64_t)range->fTargetAtten;
+    return (int64_t)fTargetAtten;
 }
 
 // @f4 0x141ae41d0

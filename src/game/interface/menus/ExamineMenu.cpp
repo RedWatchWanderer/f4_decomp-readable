@@ -1861,6 +1861,7 @@ struct ExamineMenu {
     void* MenuObj_mValue;
     uint8_t unk38[0x5eb - 0x38];
     uint8_t bTextEntry;
+    void ShowConfirmMenu(void* apData, void* apCallback);
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
@@ -1871,15 +1872,15 @@ void* InterfaceStrings_QExamineConfirmMenu();
 void BSUIMessageData_SendUIPtrMessage(void* target, int mode, void* arg);
 void ExamineConfirmMenu_SetConfirmCallback(void* arg);
 
-void ExamineMenu_ShowConfirmMenu(ExamineMenu* menu, void* apData, void* apCallback)
+void ExamineMenu::ShowConfirmMenu(void* apData, void* apCallback)
 {
-    if (menu->bTextEntry)
+    if (bTextEntry)
     {
         MovieValue value;
         value.objectInterface = 0;
         value.type = 2;
         value.data.boolean = false;
-        Scaleform_GFx_Value_ObjectInterface_SetMember(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, "enteringText", (LocalMovieValue*)&value, (menu->MenuObj_Type & 0x8F) == 0xA);
+        Scaleform_GFx_Value_ObjectInterface_SetMember(MenuObj_pObjectInterface, MenuObj_mValue, "enteringText", (LocalMovieValue*)&value, (MenuObj_Type & 0x8F) == 0xA);
         if ((uint8_t)(value.type >> 6) & 1)
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.objectInterface, (LocalMovieValue*)&value, value.data.string);
         ControlMap_SetTextEntryMode(BSTSingletonSDMBase_pinstanceS_ControlMap, 0);
@@ -9122,20 +9123,21 @@ struct InventoryUserUIInterface {
     uint32_t StackedEntriesA_iSize;
     uint8_t pad_74[0x4];
     bool bEntriesInvalid;
+    void ForEachEntry(void* context);
 };
 
 int ExamineMenu_lambda_543015b2_operator_call(void* context, Entry32* entry);
 
-void InventoryUserUIInterface_ForEachEntry_lambda_543015b2(InventoryUserUIInterface* container, void* context)
+void InventoryUserUIInterface::ForEachEntry(void* context)
 {
     Entry32* end = 0;
     Entry32* begin = 0;
-    if (container->StackedEntriesA_iSize != 0) {
-        begin = container->StackedEntriesA_pBuffer;
-        end = begin + container->StackedEntriesA_iSize;
+    if (StackedEntriesA_iSize != 0) {
+        begin = StackedEntriesA_pBuffer;
+        end = begin + StackedEntriesA_iSize;
     }
     for (Entry32* it = begin; it != end; ++it) {
-        if (container->bEntriesInvalid)
+        if (bEntriesInvalid)
             break;
         if (ExamineMenu_lambda_543015b2_operator_call(context, it) == 0)
             break;
@@ -9156,20 +9158,21 @@ struct InventoryUserUIInterface {
     uint32_t StackedEntriesA_iSize;
     uint8_t pad_74[0x4];
     bool bEntriesInvalid;
+    void ForEachEntry(void* context);
 };
 
 int ExamineMenu_lambda_ff017d03_operator_call(void* context, Entry32* entry);
 
-void InventoryUserUIInterface_ForEachEntry_lambda_ff017d03(InventoryUserUIInterface* container, void* context)
+void InventoryUserUIInterface::ForEachEntry(void* context)
 {
     Entry32* end = 0;
     Entry32* begin = 0;
-    if (container->StackedEntriesA_iSize != 0) {
-        begin = container->StackedEntriesA_pBuffer;
-        end = begin + container->StackedEntriesA_iSize;
+    if (StackedEntriesA_iSize != 0) {
+        begin = StackedEntriesA_pBuffer;
+        end = begin + StackedEntriesA_iSize;
     }
     for (Entry32* it = begin; it != end; ++it) {
-        if (container->bEntriesInvalid)
+        if (bEntriesInvalid)
             break;
         if (ExamineMenu_lambda_ff017d03_operator_call(context, it) == 0)
             break;
@@ -9495,12 +9498,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int ExamineMenu_lambda_86f9aa59_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_86f9aa59(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && ExamineMenu_lambda_86f9aa59_operator_call(context, item) == 0) {
             break;
@@ -9520,12 +9524,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int ExamineMenu_lambda_b6ecc8c1_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_b6ecc8c1(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && ExamineMenu_lambda_b6ecc8c1_operator_call(context, item) == 0) {
             break;
@@ -9545,12 +9550,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int ExamineMenu_lambda_f03d3a35_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_f03d3a35(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && ExamineMenu_lambda_f03d3a35_operator_call(context, item) == 0) {
             break;
@@ -14562,19 +14568,20 @@ struct ComponentBuilderFunctor
     BSTArrayBase base;            // 0x10
     void* pObject;                  // 0x18
     unsigned int uiIndex;           // 0x20
+    void ResetItems(void* apObject);
 };
 
 // Resets the array and stores the new value.
 // src: reasoned name
-void ExamineMenu_ComponentBuilderFunctor_ResetItems(ComponentBuilderFunctor* self, void* apObject)
+void ComponentBuilderFunctor::ResetItems(void* apObject)
 {
-    self->pObject = apObject;
-    self->uiIndex = 0;
-    BSTArrayHeapAllocator* alloc = &self->alloc;
+    pObject = apObject;
+    uiIndex = 0;
+    BSTArrayHeapAllocator* alloc = &this->alloc;
     if (alloc->data != NULL)
     {
         alloc->Deallocate();
-        self->base.size = 0;
+        base.size = 0;
     }
 }
 }   // namespace ns_ExamineMenu_ComponentBuilderFunctor_ResetItems
@@ -14948,16 +14955,17 @@ struct ComponentCountVerifyFunc {
     uint32_t uiComponentSatisfiedCount;
     Value CategoryList;
     Value ComponentsEntryList;
+    void Visit(void* context, Value* source);
 };
-void ComponentCountVerifyFunc_Visit(ComponentCountVerifyFunc* recipe, void* context, Value* source) {
+void ComponentCountVerifyFunc::Visit(void* context, Value* source) {
     Value filter, usedCount, text;
     source->Get("filterFlag", filter);
     source->Get("text", text);
     source->Get("usedCount", usedCount);
-    for (uint32_t i = 0; i < recipe->CategoryList.Size(); ++i) {
+    for (uint32_t i = 0; i < CategoryList.Size(); ++i) {
         if ((filter.data.integer & (1u << i)) && usedCount.data.integer > 0) {
             Value accounted, component, required;
-            recipe->CategoryList.At(i, component);
+            CategoryList.At(i, component);
             component.Get("accountedFor", accounted);
             uint32_t previous = accounted.data.integer;
             uint32_t used = usedCount.data.integer;
@@ -14970,11 +14978,11 @@ void ComponentCountVerifyFunc_Visit(ComponentCountVerifyFunc* recipe, void* cont
             accounted.data.integer = accountedBeforeUpdate + used;
             component.Get("requiredCount", required);
             if (previous < required.data.integer && accounted.data.integer >= required.data.integer)
-                ++recipe->uiComponentSatisfiedCount;
+                ++uiComponentSatisfiedCount;
             component.Set("accountedFor", accounted);
-            Scaleform_GFx_Value_ObjectInterface_SetElement(recipe->CategoryList.objectInterface, recipe->CategoryList.data.object, i, &component);
+            Scaleform_GFx_Value_ObjectInterface_SetElement(CategoryList.objectInterface, CategoryList.data.object, i, &component);
             Value entry;
-            recipe->ComponentsEntryList.At(i, entry);
+            ComponentsEntryList.At(i, entry);
             entry.Set("accountedFor", accounted);
             entry.Clear();
             multiplier.Clear();
@@ -15021,6 +15029,7 @@ struct FindFormFunc
     Value      Item;           // 08
     TESForm*                 pForm;          // 28
     bool                     bfound;         // 30
+    void Visit(uint32_t idx, const Value* val);
 };
 
 // Globals
@@ -15041,7 +15050,7 @@ void Scaleform_GFx_Value_operator_assign(Value* dst,
                    const Value* src);
 
 // FindFormFunc_Visit: `anonymous namespace'::FindFormFunc::Visit // src: PDB 1.10.155
-void FindFormFunc_Visit(FindFormFunc* thisPtr,
+void FindFormFunc::Visit(
                    uint32_t idx,
                    const Value* val)
 {
@@ -15062,10 +15071,10 @@ void FindFormFunc_Visit(FindFormFunc* thisPtr,
                   &formID,
                   isDObj);
 
-    if (formID.mValue.IValue == thisPtr->pForm->iFormID)
+    if (formID.mValue.IValue == pForm->iFormID)
     {
-        thisPtr->bfound = true;
-        Scaleform_GFx_Value_operator_assign(&thisPtr->Item, val);
+        bfound = true;
+        Scaleform_GFx_Value_operator_assign(&Item, val);
     }
 
     if ((unsigned char)(formID.Type >> 6) & 1)

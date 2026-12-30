@@ -655,6 +655,7 @@ struct CombatEquipment
     unsigned char m24;
     uint8_t pad25[0x3];
     unsigned char m28;
+    void LoadGame(void* apArg2);
 };
 
 struct Object2
@@ -696,17 +697,17 @@ extern "C" void BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_Rem
 extern "C" void BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_SetSize(void*, int);
 extern "C" Object3* CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(void*);
 
-void CombatEquipment_LoadGame(CombatEquipment* apArg1, void* apArg2)
+void CombatEquipment::LoadGame(void* apArg2)
 {
     int count = BGSLoadGameBuffer_LoadVariableSizedValue(apArg2);
-    BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_SetSize(apArg1, count);
+    BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_SetSize(this, count);
     int remaining = count;
     int index = 0;
     if (remaining != 0)
     {
         do
         {
-            Object2* item = (Object2*)((uint8_t*)apArg1->ItemArray_pBuffer + ((unsigned __int64)(unsigned int)index) * 8);
+            Object2* item = (Object2*)((uint8_t*)ItemArray_pBuffer + ((unsigned __int64)(unsigned int)index) * 8);
             Object3* loaded = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apArg2);
             if ((void*)item->m0 != (void*)loaded)
             {
@@ -727,18 +728,18 @@ void CombatEquipment_LoadGame(CombatEquipment* apArg1, void* apArg2)
             }
             if (item->m0->vf16() == 0)
             {
-                BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_Remove(apArg1, index, 1);
+                BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_Remove(this, index, 1);
                 remaining--;
                 index--;
             }
             index++;
         } while ((unsigned int)index < (unsigned int)remaining);
     }
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, &apArg1->m28, 2, 2);
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, &apArg1->m18, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, &apArg1->m1c, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, &apArg1->m20, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, &apArg1->m24, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apArg2, &m28, 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(apArg2, &m18, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apArg2, &m1c, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apArg2, &m20, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apArg2, &m24, 4, 4);
 }
 }   // namespace ns_CombatEquipment_LoadGame
 
@@ -1165,6 +1166,7 @@ struct CombatInventory {
     CombatEquipment DesiredEquipment;
     CombatEquipment CurrentEquipment;
     PtrArray EquippedItemArray;
+    void Clear();
 };
 
 static inline void Release(Counted* c)
@@ -1195,14 +1197,14 @@ static inline void ClearElems(PtrArray* a)
     }
 }
 
-void CombatInventory_Clear(CombatInventory* self)
+void CombatInventory::Clear()
 {
-    CombatEquipment_Clear(&self->DesiredEquipment);
-    CombatEquipment_Clear(&self->CurrentEquipment);
-    ClearElems<Elem16>(&self->EquippedItemArray);
+    CombatEquipment_Clear(&DesiredEquipment);
+    CombatEquipment_Clear(&CurrentEquipment);
+    ClearElems<Elem16>(&EquippedItemArray);
     size_t i = 0;
     do {
-        ClearElems<Elem8>(&self->lists[i]);
+        ClearElems<Elem8>(&lists[i]);
         ++i;
     } while (i < 7);
 }
@@ -1448,13 +1450,14 @@ struct Table {
 struct CombatInventory {
     uint8_t pad00[0x190];
     Table EquippedItemArray;   // 0x190
+    bool IsItemEquipped(void* b, void* c);
 };
 int Find_FindEquippedItemFunctor2(Table* table, void* key, void* hint, void* out);
 
-bool CombatInventory_IsItemEquipped_BGSObjectInstance(CombatInventory* owner, void* b, void* c)
+bool CombatInventory::IsItemEquipped(void* b, void* c)
 {
     uint64_t out;
-    return Find_FindEquippedItemFunctor2(&owner->EquippedItemArray, b, NULL, &out) != -1;
+    return Find_FindEquippedItemFunctor2(&EquippedItemArray, b, NULL, &out) != -1;
 }
 }   // namespace ns_CombatInventory_IsItemEquipped_BGSObjectInstance
 
@@ -2193,6 +2196,7 @@ struct CombatInventory {
     float weights[12];
     unsigned uiItemRestrictions;
     unsigned short selected, previous, category;
+    void SaveGame(BGSSaveFormBuffer* writer);
 };
 struct WriteContext { BGSSaveFormBuffer* writer; };
 struct MapVisitor {
@@ -2210,60 +2214,60 @@ void BGSObjectInstance_SaveGame_BGSSaveFormBuffer(Record*, BGSSaveFormBuffer*);
 void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveFormBuffer*, Form*, bool);
 void BSTScatterTableBase_ForEachImpl_lambda_e5e79c06(ItemMap*, MapVisitor);
 
-void CombatInventory_SaveGame(CombatInventory* inventory, BGSSaveFormBuffer* writer) {
-    writer->Write(inventory->weights[0]);
-    writer->Write(inventory->weights[1]);
-    writer->Write(inventory->weights[2]);
-    writer->Write(inventory->weights[3]);
-    writer->Write(inventory->weights[4]);
-    writer->Write(inventory->weights[5]);
-    writer->Write(inventory->weights[6]);
-    writer->Write(inventory->weights[7]);
-    writer->Write(inventory->weights[8]);
-    writer->Write(inventory->weights[9]);
-    writer->Write(inventory->weights[10]);
-    writer->Write(inventory->weights[11]);
-    writer->Write(inventory->uiItemRestrictions);
-    writer->Write(inventory->selected);
-    writer->Write(inventory->previous);
-    AITimer_SaveGame(&inventory->UpdateTimer,writer);
-    CombatFlagsT_short_SaveGame(&inventory->category,writer);
+void CombatInventory::SaveGame(BGSSaveFormBuffer* writer) {
+    writer->Write(weights[0]);
+    writer->Write(weights[1]);
+    writer->Write(weights[2]);
+    writer->Write(weights[3]);
+    writer->Write(weights[4]);
+    writer->Write(weights[5]);
+    writer->Write(weights[6]);
+    writer->Write(weights[7]);
+    writer->Write(weights[8]);
+    writer->Write(weights[9]);
+    writer->Write(weights[10]);
+    writer->Write(weights[11]);
+    writer->Write(uiItemRestrictions);
+    writer->Write(selected);
+    writer->Write(previous);
+    AITimer_SaveGame(&UpdateTimer,writer);
+    CombatFlagsT_short_SaveGame(&category,writer);
     for (unsigned group=0; group<7; ++group) {
-        Array<InventoryItem*>* current = &inventory->equipment[group];
-        unsigned count = current ? inventory->equipment[group].size : 0;
+        Array<InventoryItem*>* current = &equipment[group];
+        unsigned count = current ? equipment[group].size : 0;
         BGSSaveGameBuffer_SaveVariableSizedValue(writer, count);
         for (unsigned index=0; index<count; ++index)
-            CombatObjectT_Save_CombatFormObject(writer, inventory->equipment[group].entries[index]);
+            CombatObjectT_Save_CombatFormObject(writer, equipment[group].entries[index]);
     }
-    CombatEquipment_SaveGame(&inventory->groups[0],writer);
-    CombatEquipment_SaveGame(&inventory->groups[1],writer);
-    Array<TimedItem>* timedArray = &inventory->timed;
-    unsigned count = timedArray ? inventory->timed.size : 0;
+    CombatEquipment_SaveGame(&groups[0],writer);
+    CombatEquipment_SaveGame(&groups[1],writer);
+    Array<TimedItem>* timedArray = &timed;
+    unsigned count = timedArray ? timed.size : 0;
     BGSSaveGameBuffer_SaveVariableSizedValue(writer,count);
     for (unsigned index = 0; index < count; ++index) {
-        TimedItem& item = inventory->timed.entries[index];
+        TimedItem& item = timed.entries[index];
         CombatObjectT_Save_CombatFormObject(writer,item.item);
         AITimeStamp_SaveGame(&item.timestamp,writer);
     }
-    Array<Record>* recordsArray = &inventory->records;
-    count = recordsArray ? inventory->records.size : 0;
+    Array<Record>* recordsArray = &records;
+    count = recordsArray ? records.size : 0;
     BGSSaveGameBuffer_SaveVariableSizedValue(writer,count);
     for (unsigned index = 0; index < count; ++index)
-        BGSObjectInstance_SaveGame_BGSSaveFormBuffer(&inventory->records.entries[index],writer);
-    Array<Form*>* formsArray = &inventory->forms;
-    count = formsArray ? inventory->forms.size : 0;
+        BGSObjectInstance_SaveGame_BGSSaveFormBuffer(&records.entries[index],writer);
+    Array<Form*>* formsArray = &forms;
+    count = formsArray ? forms.size : 0;
     BGSSaveGameBuffer_SaveVariableSizedValue(writer,count);
     for (unsigned index = 0; index < count; ++index)
-        BGSSaveGameBuffer_SaveFormID_TESForm(writer,inventory->forms.entries[index],false);
+        BGSSaveGameBuffer_SaveFormID_TESForm(writer,forms.entries[index],false);
     WriteContext context = { writer };
-    ItemMap& itemMap = inventory->map;
+    ItemMap& itemMap = map;
     BGSSaveGameBuffer_SaveVariableSizedValue(writer,itemMap.capacity - itemMap.freeSlots);
     BSTScatterTableBase_ForEachImpl_lambda_e5e79c06(&itemMap, MapVisitor(&context));
-    Array<Record>* pendingArray = &inventory->pending;
-    count = pendingArray ? inventory->pending.size : 0;
+    Array<Record>* pendingArray = &pending;
+    count = pendingArray ? pending.size : 0;
     BGSSaveGameBuffer_SaveVariableSizedValue(writer,count);
     for (unsigned index = 0; index < count; ++index)
-        BGSObjectInstance_SaveGame_BGSSaveFormBuffer(&inventory->pending.entries[index],writer);
+        BGSObjectInstance_SaveGame_BGSSaveFormBuffer(&pending.entries[index],writer);
 }
 }   // namespace ns_CombatInventory_SaveGame
 
@@ -2832,13 +2836,14 @@ struct CombatInventory {
     uint32_t PrimaryItemArray_iSize;
     uint32_t field_c4;
     ListenerArray SecondaryItemArray;
+    bool AddSecondaryItem(Listener* listener);
 };
 
 bool CombatInventory_AddCompositeItem(CombatInventory* owner, BGSObjectInstance* watcher, Listener* listener);
 
-bool CombatInventory_AddSecondaryItem(CombatInventory* owner, Listener* listener)
+bool CombatInventory::AddSecondaryItem(Listener* listener)
 {
-    ListenerArray& array = owner->SecondaryItemArray;
+    ListenerArray& array = SecondaryItemArray;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array.allocator);
     uint32_t index = array.base.AddUninitialized(functor, array.allocator.capacity, 8);
     if (index != 0xFFFFFFFF) {
@@ -2849,12 +2854,12 @@ bool CombatInventory_AddSecondaryItem(CombatInventory* owner, Listener* listener
     }
     BGSObjectInstance* end = 0;
     BGSObjectInstance* begin = end;
-    if (owner->PrimaryItemArray_iSize) {
-        begin = owner->PrimaryItemArray_pBuffer;
-        end = begin + owner->PrimaryItemArray_iSize;
+    if (PrimaryItemArray_iSize) {
+        begin = PrimaryItemArray_pBuffer;
+        end = begin + PrimaryItemArray_iSize;
     }
     for (BGSObjectInstance* it = begin; it != end; ++it) {
-        CombatInventory_AddCompositeItem(owner, it, listener);
+        CombatInventory_AddCompositeItem(this, it, listener);
     }
     return true;
 }
@@ -3392,21 +3397,22 @@ struct Slot {
 
 struct CombatInventory {
     Slot slots[1];
+    float CalculateMaximumOptimalRange(int index);
 };
 
 uint8_t CombatInventory_IsItemValid(CombatInventory* self, void* item);
 float CombatInventory_CalculateModifiedOptimalRange(CombatInventory* self, void* item);
 
-float CombatInventory_CalculateMaximumOptimalRange(CombatInventory* self, int index)
+float CombatInventory::CalculateMaximumOptimalRange(int index)
 {
     float best = 0.0f;
-    Slot* slot = &self->slots[index];
+    Slot* slot = &slots[index];
     for (uint32_t i = 0; i < *(uint32_t*)((uint8_t*)slot + 0x18); i++)
     {
         void* item = slot->items[i];
-        if (CombatInventory_IsItemValid(self, item))
+        if (CombatInventory_IsItemValid(this, item))
         {
-            float v = CombatInventory_CalculateModifiedOptimalRange(self, item);
+            float v = CombatInventory_CalculateModifiedOptimalRange(this, item);
             if (!(best > v))
             {
                 best = v;
@@ -5827,15 +5833,16 @@ struct TESContainer {
     void* vtbl;
     ContainerObject** pContainerObjectsA;
     uint32_t uiNumContainerObjects;
+    uint32_t ForEachContainerObject(const Func& arFunc);
 };
 
 void BGSInventoryItem_ForEachStack_lambda_be1f6e86(BGSInventoryItem*, StackFunc*);
 
 // src: PC_PDB_2019 0x141047f10
-uint32_t TESContainer_ForEachContainerObject_lambda_53770f84(TESContainer* self, const Func& arFunc)
+uint32_t TESContainer::ForEachContainerObject(const Func& arFunc)
 {
-    for (uint32_t i = 0; i < self->uiNumContainerObjects; ++i) {
-        ContainerObject* obj = self->pContainerObjectsA[i];
+    for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
+        ContainerObject* obj = pContainerObjectsA[i];
         if (obj) {
             uint32_t count = obj->uiCount;
             BGSInventoryItem* item = arFunc.pItem;
@@ -10456,12 +10463,13 @@ struct CombatInventoryItem {
     uint32_t unk1c;
     uint32_t fScore;
     uint32_t Flags;
+    uint32_t QCategory();
 };
 
 // Low nibble of the flags word at 0x24.
-uint32_t CombatInventoryItem_QCategory(CombatInventoryItem* obj)
+uint32_t CombatInventoryItem::QCategory()
 {
-    return obj->Flags & 0xf;
+    return Flags & 0xf;
 }
 }   // namespace ns_CombatInventoryItem_QCategory
 
@@ -10486,14 +10494,15 @@ struct CombatEquippedItem
 {
 	char pad00[0x8];
 	float fEquippedTimeStamp;
+    float QEquipTime();
 };
 
 extern float AITimer_fTimer;
 
-float CombatEquippedItem_QEquipTime(CombatEquippedItem* apThis)
+float CombatEquippedItem::QEquipTime()
 {
 
-	return AITimer_fTimer - apThis->fEquippedTimeStamp;
+	return AITimer_fTimer - fEquippedTimeStamp;
 }
 }   // namespace ns_CombatEquippedItem_QEquipTime
 
@@ -10508,11 +10517,12 @@ struct CombatEquipment {
     unsigned char pad1a;
     unsigned char pad1b;
     float fEquipmentMaxRange;
+    float QEquipmentMaxRange();
 };
 
-float CombatEquipment_QEquipmentMaxRange(CombatEquipment* self)
+float CombatEquipment::QEquipmentMaxRange()
 {
-    return self->fEquipmentMaxRange;
+    return fEquipmentMaxRange;
 }
 }   // namespace ns_CombatEquipment_QEquipmentMaxRange
 
@@ -10521,12 +10531,13 @@ namespace ns_CombatEquipment_QEquipmentOptimalRange {
 struct CombatEquipment {
     void* ItemArray_pBuffer; void* f008; void* f010; void* f018;
     float fEquipmentOptimalRange;
+    float QEquipmentOptimalRange();
 };
 
 // src: reasoned - float accessor at offset 0x20
-float CombatEquipment_QEquipmentOptimalRange(CombatEquipment* self)
+float CombatEquipment::QEquipmentOptimalRange()
 {
-    return self->fEquipmentOptimalRange;
+    return fEquipmentOptimalRange;
 }
 }   // namespace ns_CombatEquipment_QEquipmentOptimalRange
 
@@ -10537,11 +10548,12 @@ struct CombatEquipment {
     long long unk08;
     long long unk10;
     float fEquipmentScore;
+    float QEquipmentScore();
 };
 
-float CombatEquipment_QEquipmentScore(CombatEquipment* self)
+float CombatEquipment::QEquipmentScore()
 {
-    return self->fEquipmentScore;
+    return fEquipmentScore;
 }
 }   // namespace ns_CombatEquipment_QEquipmentScore
 
@@ -11340,6 +11352,7 @@ struct CombatInventoryItemDataMap
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
+    void SetCount(void* apArg2, int apArg3);
 };
 
 struct Object2
@@ -11352,11 +11365,11 @@ unsigned char BSTScatterTableKernel_SetAt_BGSObjectInstance_NoOpPreviousValueFun
 void BSTScatterTableBase_Rehash_BGSObjectInstance_uint(Object2*);
 void BSCRC32_GenerateCRC(void*, void*, int, int);
 
-void CombatInventoryItemDataMap_SetCount(CombatInventoryItemDataMap* apArg1, void* apArg2, int apArg3)
+void CombatInventoryItemDataMap::SetCount(void* apArg2, int apArg3)
 {
     int tmp;
     char tmp2;
-    Object2* sub = (Object2*)&apArg1->m8;
+    Object2* sub = (Object2*)&m8;
     BSCRC32_GenerateCRC(&tmp, apArg2, 0 + 0x10, 0);
     int value2 = tmp;
     if ((BSTScatterTableKernel_SetAt_BGSObjectInstance_NoOpPreviousValueFunctor(sub, sub->m20, tmp, apArg2, &apArg3, &tmp2)) == 0)

@@ -5760,11 +5760,12 @@ struct HolderSlot {
 struct BSLightingShaderProperty {
     uint64_t unk00[11];
     HolderSlot* pMaterial;
+    void SetDiffuseTexture(NiTexture* object);
 };
 
-void BSLightingShaderProperty_SetDiffuseTexture(BSLightingShaderProperty* holder, NiTexture* object)
+void BSLightingShaderProperty::SetDiffuseTexture(NiTexture* object)
 {
-    HolderSlot* slot = holder->pMaterial;
+    HolderSlot* slot = pMaterial;
     NiTexture* previous = slot->current;
 
     if (previous != object) {

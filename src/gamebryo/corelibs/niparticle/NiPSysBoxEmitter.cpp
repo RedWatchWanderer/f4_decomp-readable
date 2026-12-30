@@ -27,6 +27,7 @@ struct NiPSysBoxEmitter
 	unsigned int u78;
 	unsigned int u7c;
 	unsigned int m_fEmitterDepth;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -39,12 +40,12 @@ struct Arg1
 
 void NiPSysVolumeEmitter_CopyMembers();
 
-void NiPSysBoxEmitter_CopyMembers(NiPSysBoxEmitter* apThis, Arg1* apArg1)
+void NiPSysBoxEmitter::CopyMembers(Arg1* apArg1)
 {
 	NiPSysVolumeEmitter_CopyMembers();
-	apArg1->u78 = apThis->u78;
-	apArg1->u7c = apThis->u7c;
-	unsigned int u802 = apThis->m_fEmitterDepth;
+	apArg1->u78 = u78;
+	apArg1->u7c = u7c;
+	unsigned int u802 = m_fEmitterDepth;
 	apArg1->u80 = u802;
 }
 }   // namespace ns_NiPSysBoxEmitter_CopyMembers

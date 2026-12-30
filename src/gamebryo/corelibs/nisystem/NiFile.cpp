@@ -201,10 +201,11 @@ struct NiFile {
     uint64_t m_uiPos;
     uint64_t m_uiCurrentFilePos;
     void* m_pBuffer;
+    void* GetBuffer();
 };
 
-void* NiFile_GetBuffer(NiFile* self) {
-    return self->m_pBuffer;
+void* NiFile::GetBuffer() {
+    return m_pBuffer;
 }
 }   // namespace ns_NiFile_GetBuffer
 

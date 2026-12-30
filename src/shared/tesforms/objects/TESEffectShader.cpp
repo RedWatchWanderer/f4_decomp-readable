@@ -1109,12 +1109,13 @@ struct TESEffectShader
     float Data_fEdgeAlphaFadeInTime;
     float Data_fEdgeAlphaFullTime;
     float Data_fEdgeAlphaFadeOutTime;
+    float GetFullEffectTime() const;
 };
 
-float TESEffectShader_GetFullEffectTime(const TESEffectShader* bounds)
+float TESEffectShader::GetFullEffectTime() const
 {
-    float maxSum = bounds->Data_fEdgeAlphaFullTime + bounds->Data_fEdgeAlphaFadeInTime + bounds->Data_fEdgeAlphaFadeOutTime;
-    float minSum = bounds->Data_fFillAlphaFullTime + bounds->Data_fFillAlphaFadeInTime + bounds->Data_fFillAlphaFadeOutTime;
+    float maxSum = Data_fEdgeAlphaFullTime + Data_fEdgeAlphaFadeInTime + Data_fEdgeAlphaFadeOutTime;
+    float minSum = Data_fFillAlphaFullTime + Data_fFillAlphaFadeInTime + Data_fFillAlphaFadeOutTime;
     if (maxSum > minSum)
         return maxSum;
     return minSum;
@@ -1130,13 +1131,14 @@ struct TESEffectShader {
     uint8_t unk68[0x20];
     float Data_fEdgeAlphaFadeInTime;
     float Data_fEdgeAlphaFullTime;
+    float GetFadeInTime();
 };
 
 // The larger of the two sums.
-float TESEffectShader_GetFadeInTime(TESEffectShader* bounds)
+float TESEffectShader::GetFadeInTime()
 {
-    float second = bounds->Data_fEdgeAlphaFullTime + bounds->Data_fEdgeAlphaFadeInTime;
-    float first = bounds->Data_fFillAlphaFullTime + bounds->Data_fFillAlphaFadeInTime;
+    float second = Data_fEdgeAlphaFullTime + Data_fEdgeAlphaFadeInTime;
+    float first = Data_fFillAlphaFullTime + Data_fFillAlphaFadeInTime;
     return second > first ? second : first;
 }
 }   // namespace ns_TESEffectShader_GetFadeInTime
@@ -1642,10 +1644,11 @@ namespace ns_TESEffectShader_GetTextureBlendModeSource {
 struct TESEffectShader {
     uint8_t unknown0[80];
     int Data_eTextureBlendModeSource;
+    int GetTextureBlendModeSource();
 };
 
 // Reads the value through argument 1.
-int TESEffectShader_GetTextureBlendModeSource(TESEffectShader* p) { return p->Data_eTextureBlendModeSource; }
+int TESEffectShader::GetTextureBlendModeSource() { return Data_eTextureBlendModeSource; }
 }   // namespace ns_TESEffectShader_GetTextureBlendModeSource
 
 // @f4 0x140313270
@@ -1654,10 +1657,11 @@ namespace ns_TESEffectShader_GetTextureZTestFunction {
 struct TESEffectShader {
     uint8_t unknown0[88];
     int Data_eTextureZTestFunction;
+    int GetTextureZTestFunction();
 };
 
 // Reads the value through argument 1.
-int TESEffectShader_GetTextureZTestFunction(TESEffectShader* p) { return p->Data_eTextureZTestFunction; }
+int TESEffectShader::GetTextureZTestFunction() { return Data_eTextureZTestFunction; }
 }   // namespace ns_TESEffectShader_GetTextureZTestFunction
 
 // @f4 0x140313280
@@ -1687,9 +1691,10 @@ namespace ns_TESEffectShader_QAmbientSound {
 struct TESEffectShader {
     char m_pad_0x0[0xc0];
     void* Data_pAmbientSound;
+    void* QAmbientSound();
 };
 
-void* TESEffectShader_QAmbientSound(TESEffectShader* self) { return self->Data_pAmbientSound; }
+void* TESEffectShader::QAmbientSound() { return Data_pAmbientSound; }
 }   // namespace ns_TESEffectShader_QAmbientSound
 
 // @f4 0x1403132c0
@@ -1742,10 +1747,11 @@ namespace ns_BSEffectShaderData_QNodeFilterFunction {
 struct BSEffectShaderData {
     uint64_t unk00;
     void* pNodeFilterFunction;
+    void* QNodeFilterFunction();
 };
 
-void* BSEffectShaderData_QNodeFilterFunction(BSEffectShaderData* self) {
-    return self->pNodeFilterFunction;
+void* BSEffectShaderData::QNodeFilterFunction() {
+    return pNodeFilterFunction;
 }
 }   // namespace ns_BSEffectShaderData_QNodeFilterFunction
 
@@ -1802,9 +1808,10 @@ namespace ns_BSEffectShaderData_SetAlpha {
 struct BSEffectShaderData {
     char m_pad[0x83];
     unsigned char bAlpha;
+    void SetAlpha(unsigned char v);
 };
 
-void BSEffectShaderData_SetAlpha(BSEffectShaderData* self, unsigned char v) { self->bAlpha = v; }
+void BSEffectShaderData::SetAlpha(unsigned char v) { bAlpha = v; }
 }   // namespace ns_BSEffectShaderData_SetAlpha
 
 // @f4 0x140313320
@@ -1813,10 +1820,11 @@ namespace ns_BSEffectShaderData_SetAlphaDestBlend {
 struct BSEffectShaderData {
     uint8_t unknown0[116];
     int eDestBlend;
+    void SetAlphaDestBlend(int value);
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData_SetAlphaDestBlend(BSEffectShaderData* p, int value) { p->eDestBlend = value; }
+void BSEffectShaderData::SetAlphaDestBlend(int value) { eDestBlend = value; }
 }   // namespace ns_BSEffectShaderData_SetAlphaDestBlend
 
 // @f4 0x140313330
@@ -1825,10 +1833,11 @@ namespace ns_BSEffectShaderData_SetAlphaSrcBlend {
 struct BSEffectShaderData {
     uint8_t unknown0[112];
     int eSrcBlend;
+    void SetAlphaSrcBlend(int value);
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData_SetAlphaSrcBlend(BSEffectShaderData* p, int value) { p->eSrcBlend = value; }
+void BSEffectShaderData::SetAlphaSrcBlend(int value) { eSrcBlend = value; }
 }   // namespace ns_BSEffectShaderData_SetAlphaSrcBlend
 
 // @f4 0x140313340
@@ -1837,10 +1846,11 @@ namespace ns_BSEffectShaderData_SetAlphaTestRef {
 struct BSEffectShaderData {
     uint8_t unknown0[124];
     bool ucAlphaTestRef;
+    void SetAlphaTestRef(bool value);
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData_SetAlphaTestRef(BSEffectShaderData* p, bool value) { p->ucAlphaTestRef = value; }
+void BSEffectShaderData::SetAlphaTestRef(bool value) { ucAlphaTestRef = value; }
 }   // namespace ns_BSEffectShaderData_SetAlphaTestRef
 
 // @f4 0x140313350
@@ -1859,8 +1869,9 @@ struct BSEffectShaderData {
     void* f40;
     void* f48;
     float fBaseFillAlpha;
+    void SetBaseFillAlpha(float v);
 };
-void BSEffectShaderData_SetBaseFillAlpha(BSEffectShaderData* self, float v) { self->fBaseFillAlpha = v; }
+void BSEffectShaderData::SetBaseFillAlpha(float v) { fBaseFillAlpha = v; }
 }   // namespace ns_BSEffectShaderData_SetBaseFillAlpha
 
 // @f4 0x140313360
@@ -1879,8 +1890,9 @@ struct BSEffectShaderData {
     void* f40;
     int RimColor_a;
     float fBaseFillScale;
+    void SetBaseFillScale(float v);
 };
-void BSEffectShaderData_SetBaseFillScale(BSEffectShaderData* self, float v) { self->fBaseFillScale = v; }
+void BSEffectShaderData::SetBaseFillScale(float v) { fBaseFillScale = v; }
 }   // namespace ns_BSEffectShaderData_SetBaseFillScale
 
 // @f4 0x140313370
@@ -1900,8 +1912,9 @@ struct BSEffectShaderData {
     void* f48;
     int fBaseFillAlpha;
     float fBaseRimAlpha;
+    void SetBaseRimAlpha(float v);
 };
-void BSEffectShaderData_SetBaseRimAlpha(BSEffectShaderData* self, float v) { self->fBaseRimAlpha = v; }
+void BSEffectShaderData::SetBaseRimAlpha(float v) { fBaseRimAlpha = v; }
 }   // namespace ns_BSEffectShaderData_SetBaseRimAlpha
 
 // @f4 0x140313380
@@ -1909,9 +1922,10 @@ namespace ns_BSEffectShaderData_SetBaseTextureProjectedUVs {
 struct BSEffectShaderData {
     char m_pad[0x80];
     unsigned char bBaseTextureProjectedUVs;
+    void SetBaseTextureProjectedUVs(unsigned char v);
 };
 
-void BSEffectShaderData_SetBaseTextureProjectedUVs(BSEffectShaderData* self, unsigned char v) { self->bBaseTextureProjectedUVs = v; }
+void BSEffectShaderData::SetBaseTextureProjectedUVs(unsigned char v) { bBaseTextureProjectedUVs = v; }
 }   // namespace ns_BSEffectShaderData_SetBaseTextureProjectedUVs
 
 // @f4 0x140313390
@@ -1978,8 +1992,9 @@ struct BSEffectShaderData {
     void* f60;
     int fEdgeExponent;
     float fBoundDiameter;
+    void SetBoundDiameter(float v);
 };
-void BSEffectShaderData_SetBoundDiameter(BSEffectShaderData* self, float v) { self->fBoundDiameter = v; }
+void BSEffectShaderData::SetBoundDiameter(float v) { fBoundDiameter = v; }
 }   // namespace ns_BSEffectShaderData_SetBoundDiameter
 
 // @f4 0x1403133d0
@@ -2001,8 +2016,9 @@ struct BSEffectShaderData {
     void* f58;
     void* f60;
     float fEdgeExponent;
+    void SetEdgeExponent(float v);
 };
-void BSEffectShaderData_SetEdgeExponent(BSEffectShaderData* self, float v) { self->fEdgeExponent = v; }
+void BSEffectShaderData::SetEdgeExponent(float v) { fEdgeExponent = v; }
 }   // namespace ns_BSEffectShaderData_SetEdgeExponent
 
 // @f4 0x1403133e0
@@ -2018,8 +2034,9 @@ struct BSEffectShaderData {
     void* f28;
     void* f30;
     float FillColor_a;
+    void SetFillAlpha(float v);
 };
-void BSEffectShaderData_SetFillAlpha(BSEffectShaderData* self, float v) { self->FillColor_a = v; }
+void BSEffectShaderData::SetFillAlpha(float v) { FillColor_a = v; }
 }   // namespace ns_BSEffectShaderData_SetFillAlpha
 
 // @f4 0x1403133f0
@@ -2028,10 +2045,11 @@ namespace ns_BSEffectShaderData_SetGrayscaleToAlpha {
 struct BSEffectShaderData {
     uint8_t unknown0[126];
     bool bGrayscaleToAlpha;
+    void SetGrayscaleToAlpha(bool value);
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData_SetGrayscaleToAlpha(BSEffectShaderData* p, bool value) { p->bGrayscaleToAlpha = value; }
+void BSEffectShaderData::SetGrayscaleToAlpha(bool value) { bGrayscaleToAlpha = value; }
 }   // namespace ns_BSEffectShaderData_SetGrayscaleToAlpha
 
 // @f4 0x140313400
@@ -2040,10 +2058,11 @@ namespace ns_BSEffectShaderData_SetGrayscaleToColor {
 struct BSEffectShaderData {
     uint8_t unknown0[125];
     bool bGrayscaleToColor;
+    void SetGrayscaleToColor(bool value);
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData_SetGrayscaleToColor(BSEffectShaderData* p, bool value) { p->bGrayscaleToColor = value; }
+void BSEffectShaderData::SetGrayscaleToColor(bool value) { bGrayscaleToColor = value; }
 }   // namespace ns_BSEffectShaderData_SetGrayscaleToColor
 
 // @f4 0x140313410
@@ -2051,9 +2070,10 @@ namespace ns_BSEffectShaderData_SetIgnoreBaseGeometryTextureAlpha {
 struct BSEffectShaderData {
     char m_pad[0x81];
     unsigned char bIgnoreBaseGeomTexAlpha;
+    void SetIgnoreBaseGeometryTextureAlpha(unsigned char v);
 };
 
-void BSEffectShaderData_SetIgnoreBaseGeometryTextureAlpha(BSEffectShaderData* self, unsigned char v) { self->bIgnoreBaseGeomTexAlpha = v; }
+void BSEffectShaderData::SetIgnoreBaseGeometryTextureAlpha(unsigned char v) { bIgnoreBaseGeomTexAlpha = v; }
 }   // namespace ns_BSEffectShaderData_SetIgnoreBaseGeometryTextureAlpha
 
 // @f4 0x140313420
@@ -2062,10 +2082,11 @@ namespace ns_BSEffectShaderData_SetIgnoreTextureAlpha {
 struct BSEffectShaderData {
     uint8_t unknown0[127];
     bool bIgnoreTextureAlpha;
+    void SetIgnoreTextureAlpha(bool value);
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData_SetIgnoreTextureAlpha(BSEffectShaderData* p, bool value) { p->bIgnoreTextureAlpha = value; }
+void BSEffectShaderData::SetIgnoreTextureAlpha(bool value) { bIgnoreTextureAlpha = value; }
 }   // namespace ns_BSEffectShaderData_SetIgnoreTextureAlpha
 
 // @f4 0x140313430
@@ -2073,9 +2094,10 @@ namespace ns_BSEffectShaderData_SetLighting {
 struct BSEffectShaderData {
     char m_pad[0x82];
     unsigned char bLighting;
+    void SetLighting(unsigned char v);
 };
 
-void BSEffectShaderData_SetLighting(BSEffectShaderData* self, unsigned char v) { self->bLighting = v; }
+void BSEffectShaderData::SetLighting(unsigned char v) { bLighting = v; }
 }   // namespace ns_BSEffectShaderData_SetLighting
 
 // @f4 0x140313440
@@ -2124,8 +2146,9 @@ struct BSEffectShaderData {
     void* f38;
     void* f40;
     float RimColor_a;
+    void SetRimAlpha(float v);
 };
-void BSEffectShaderData_SetRimAlpha(BSEffectShaderData* self, float v) { self->RimColor_a = v; }
+void BSEffectShaderData::SetRimAlpha(float v) { RimColor_a = v; }
 }   // namespace ns_BSEffectShaderData_SetRimAlpha
 
 // @f4 0x140313480
@@ -2154,8 +2177,9 @@ struct BSEffectShaderData {
     void* f48;
     void* f50;
     float fUOffset;
+    void SetUOffset(float v);
 };
-void BSEffectShaderData_SetUOffset(BSEffectShaderData* self, float v) { self->fUOffset = v; }
+void BSEffectShaderData::SetUOffset(float v) { fUOffset = v; }
 }   // namespace ns_BSEffectShaderData_SetUOffset
 
 // @f4 0x1403134b0
@@ -2176,8 +2200,9 @@ struct BSEffectShaderData {
     void* f50;
     void* f58;
     float fUScale;
+    void SetUScale(float v);
 };
-void BSEffectShaderData_SetUScale(BSEffectShaderData* self, float v) { self->fUScale = v; }
+void BSEffectShaderData::SetUScale(float v) { fUScale = v; }
 }   // namespace ns_BSEffectShaderData_SetUScale
 
 // @f4 0x1403134c0
@@ -2198,8 +2223,9 @@ struct BSEffectShaderData {
     void* f50;
     int fUOffset;
     float fVOffset;
+    void SetVOffset(float v);
 };
-void BSEffectShaderData_SetVOffset(BSEffectShaderData* self, float v) { self->fVOffset = v; }
+void BSEffectShaderData::SetVOffset(float v) { fVOffset = v; }
 }   // namespace ns_BSEffectShaderData_SetVOffset
 
 // @f4 0x1403134d0
@@ -2230,10 +2256,11 @@ namespace ns_BSEffectShaderData_SetZTestFunc {
 struct BSEffectShaderData {
     uint8_t unknown0[120];
     int eZTestFunc;
+    void SetZTestFunc(int value);
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData_SetZTestFunc(BSEffectShaderData* p, int value) { p->eZTestFunc = value; }
+void BSEffectShaderData::SetZTestFunc(int value) { eZTestFunc = value; }
 }   // namespace ns_BSEffectShaderData_SetZTestFunc
 
 // @f4 0x1429c3380

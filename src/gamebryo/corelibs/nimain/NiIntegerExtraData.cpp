@@ -85,6 +85,7 @@ struct NiIntegerExtraData
 {
 	char pad00[0x18];
 	unsigned int m_iValue;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -95,10 +96,10 @@ struct Arg1
 
 void NiExtraData_CopyMembers();
 
-void NiIntegerExtraData_CopyMembers(NiIntegerExtraData* apThis, Arg1* apArg1)
+void NiIntegerExtraData::CopyMembers(Arg1* apArg1)
 {
 	NiExtraData_CopyMembers();
-	unsigned int u182 = apThis->m_iValue;
+	unsigned int u182 = m_iValue;
 	apArg1->u18 = u182;
 }
 }   // namespace ns_NiIntegerExtraData_CopyMembers

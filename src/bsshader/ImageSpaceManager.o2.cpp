@@ -1332,14 +1332,15 @@ struct ImageSpaceManager {
     char pad00[0x130];
     char inlineData[0x70];  // 130
     void* pOverrideLUTData;             // 1A0
+    void* GetLUTData();
 };
 
 // The data pointer at +0x1a0, or the inline storage at +0x130 when it is null.
-void* ImageSpaceManager_GetLUTData(ImageSpaceManager* object)
+void* ImageSpaceManager::GetLUTData()
 {
-    void* data = object->pOverrideLUTData;
+    void* data = pOverrideLUTData;
     if (!data) {
-        data = object->inlineData;
+        data = inlineData;
     }
     return data;
 }
@@ -1878,13 +1879,14 @@ struct BSShadowFrustumLight {
     char pad00[0x200];
     uint32_t fNearClip;   // 200
     uint32_t fFarClip;  // 204
+    void QNearAndFarClip(uint32_t* width, uint32_t* height);
 };
 
 // Reads the two values at +0x200 and +0x204.
-void BSShadowFrustumLight_QNearAndFarClip(BSShadowFrustumLight* object, uint32_t* width, uint32_t* height)
+void BSShadowFrustumLight::QNearAndFarClip(uint32_t* width, uint32_t* height)
 {
-    *width = object->fNearClip;
-    *height = object->fFarClip;
+    *width = fNearClip;
+    *height = fFarClip;
 }
 }   // namespace ns_BSShadowFrustumLight_QNearAndFarClip
 

@@ -208,16 +208,17 @@ struct BSSystemFile;
 struct BSSystemFile
 {
 	unsigned int uiFlags;
+    void WriteAsync(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4);
 };
 
 unsigned __int64 BSSystemFile_DoWriteAsync(BSSystemFile*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-void BSSystemFile_WriteAsync(BSSystemFile* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+void BSSystemFile::WriteAsync(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
-	unsigned __int64 doWriteAsync = BSSystemFile_DoWriteAsync(apThis, auiArg1, auiArg2, auiArg3, auiArg4);
+	unsigned __int64 doWriteAsync = BSSystemFile_DoWriteAsync(this, auiArg1, auiArg2, auiArg3, auiArg4);
 	unsigned __int64 v0 = doWriteAsync;
-	apThis->uiFlags = apThis->uiFlags & 0x80000000;
-	apThis->uiFlags = apThis->uiFlags | (unsigned int)v0;
+	uiFlags = uiFlags & 0x80000000;
+	uiFlags = uiFlags | (unsigned int)v0;
 }
 }   // namespace ns_BSSystemFile_WriteAsync
 

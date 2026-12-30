@@ -1231,10 +1231,11 @@ struct BSIMusicType
     unsigned int unk00;
     unsigned int unk04;
     unsigned int uiFlags;
+    bool GetFlag(unsigned int mask) const;
 };
-bool BSIMusicType_GetFlag(const BSIMusicType* record, unsigned int mask)
+bool BSIMusicType::GetFlag(unsigned int mask) const
 {
-    return (record->uiFlags & mask) != 0;
+    return (uiFlags & mask) != 0;
 }
 }   // namespace ns_BSIMusicType_GetFlag
 
@@ -1335,10 +1336,11 @@ struct BSIMusicType
 {
     unsigned __int64 unk00;
     unsigned int uiFlags;
+    unsigned char QCycleTracks() const;
 };
-unsigned char BSIMusicType_QCycleTracks(const BSIMusicType* record)
+unsigned char BSIMusicType::QCycleTracks() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->uiFlags >> 2);
+    unsigned char bits = static_cast<unsigned char>(uiFlags >> 2);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BSIMusicType_QCycleTracks
@@ -1374,10 +1376,11 @@ struct BSIMusicType
     unsigned char unk06;
     unsigned char unk07;
     bool flag : 1;
+    bool QPlaysOnce() const;
 };
-bool BSIMusicType_QPlaysOnce(const BSIMusicType* record)
+bool BSIMusicType::QPlaysOnce() const
 {
-    return record->flag;
+    return flag;
 }
 }   // namespace ns_BSIMusicType_QPlaysOnce
 
@@ -1387,10 +1390,11 @@ struct BSIMusicType
 {
     unsigned __int64 unk00;
     unsigned int uiFlags;
+    unsigned char QUseTrackOrder() const;
 };
-unsigned char BSIMusicType_QUseTrackOrder(const BSIMusicType* record)
+unsigned char BSIMusicType::QUseTrackOrder() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->uiFlags >> 3);
+    unsigned char bits = static_cast<unsigned char>(uiFlags >> 3);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BSIMusicType_QUseTrackOrder

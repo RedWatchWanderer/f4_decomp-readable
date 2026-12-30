@@ -855,16 +855,17 @@ struct Array {
 struct WritableTypeTable {
     Array* pObjTypeMap;
     Array* pStructTypeMap;
+    bool QEmpty();
 };
 
 // True when either array is missing or empty.
-bool BSScript_Internal_WritableTypeTable_QEmpty(WritableTypeTable* pair)
+bool WritableTypeTable::QEmpty()
 {
-    Array* first = pair->pObjTypeMap;
+    Array* first = pObjTypeMap;
     if (!first || !first->Count()) {
         return true;
     }
-    Array* second = pair->pStructTypeMap;
+    Array* second = pStructTypeMap;
     if (!second || !second->Count()) {
         return true;
     }
@@ -1098,10 +1099,11 @@ struct PreSaveFunctor {
     uint64_t rSaveLoadInterface;
     uint64_t TheVM;
     int uiObjectCount;
+    int QObjectCount();
 };
 
-int BSScript_Internal_PreSaveFunctor_QObjectCount(PreSaveFunctor* self) {
-    return self->uiObjectCount;
+int PreSaveFunctor::QObjectCount() {
+    return uiObjectCount;
 }
 }   // namespace ns_BSScript_Internal_PreSaveFunctor_QObjectCount
 
@@ -1110,9 +1112,10 @@ namespace ns_BSScript_Stack_QOwningTasklet {
 struct Stack {
     char m_pad_0x0[0x88];
     void* m_value;
+    void* QOwningTasklet();
 };
 
-void* BSScript_Stack_QOwningTasklet(Stack* self) { return self->m_value; }
+void* Stack::QOwningTasklet() { return m_value; }
 }   // namespace ns_BSScript_Stack_QOwningTasklet
 
 // @f4 0x142768490
@@ -1305,9 +1308,10 @@ namespace ns_BSScript_Stack_QStackType {
 struct Stack {
     char m_pad_0x0[0x84];
     int m_value;
+    int QStackType();
 };
 
-int BSScript_Stack_QStackType(Stack* self) { return self->m_value; }
+int Stack::QStackType() { return m_value; }
 }   // namespace ns_BSScript_Stack_QStackType
 
 // @f4 0x1427685e0
@@ -1327,10 +1331,11 @@ struct Stack {
     uint64_t unk58;
     uint64_t unk60;
     int unk68;
+    int QState();
 };
 
-int BSScript_Stack_QState(Stack* self) {
-    return self->unk68;
+int Stack::QState() {
+    return unk68;
 }
 }   // namespace ns_BSScript_Stack_QState
 
@@ -1342,11 +1347,12 @@ struct PreSaveFunctor
     uint64_t TheVM;
     uint32_t uiObjectCount;
     uint32_t uiStructCount;
+    uint32_t QStructCount();
 };
 
-uint32_t BSScript_Internal_PreSaveFunctor_QStructCount(PreSaveFunctor* self)
+uint32_t PreSaveFunctor::QStructCount()
 {
-    return self->uiStructCount;
+    return uiStructCount;
 }
 }   // namespace ns_BSScript_Internal_PreSaveFunctor_QStructCount
 
@@ -1357,10 +1363,11 @@ struct WriteArrayTableFunctor {
     uint64_t SaveLoadInterface;
     uint64_t TheVM;
     uint8_t bSuccess;
+    unsigned int QSuccess();
 };
 
-unsigned int BSScript_Internal_WriteArrayTableFunctor_QSuccess(WriteArrayTableFunctor* self) {
-    return self->bSuccess;
+unsigned int WriteArrayTableFunctor::QSuccess() {
+    return bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteArrayTableFunctor_QSuccess
 
@@ -1371,10 +1378,11 @@ struct WriteArraysFunctor {
     uint64_t kSaveLoadInterface;
     uint64_t kVM;
     uint8_t bSuccess;
+    unsigned int QSuccess();
 };
 
-unsigned int BSScript_Internal_WriteArraysFunctor_QSuccess(WriteArraysFunctor* self) {
-    return self->bSuccess;
+unsigned int WriteArraysFunctor::QSuccess() {
+    return bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteArraysFunctor_QSuccess
 
@@ -1385,10 +1393,11 @@ struct WriteDetachedObjectTableFunctor {
     uint64_t kSaveLoadInterface;
     uint64_t kVM;
     uint8_t bSuccess;
+    unsigned int QSuccess();
 };
 
-unsigned int BSScript_Internal_WriteDetachedObjectTableFunctor_QSuccess(WriteDetachedObjectTableFunctor* self) {
-    return self->bSuccess;
+unsigned int WriteDetachedObjectTableFunctor::QSuccess() {
+    return bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteDetachedObjectTableFunctor_QSuccess
 
@@ -1399,10 +1408,11 @@ struct WriteEventRelayFunctor {
     uint64_t kHandleReaderWriter;
     uint64_t kSaveLoadInterface;
     uint8_t bSuccess;
+    unsigned int QSuccess();
 };
 
-unsigned int BSScript_Internal_WriteEventRelayFunctor_QSuccess(WriteEventRelayFunctor* self) {
-    return self->bSuccess;
+unsigned int WriteEventRelayFunctor::QSuccess() {
+    return bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteEventRelayFunctor_QSuccess
 
@@ -1412,10 +1422,11 @@ struct WriteFunctionMsgFunctor {
     uint64_t rkStorage;
     uint64_t kSaveLoadInterface;
     uint8_t bSuccess;
+    unsigned int QSuccess();
 };
 
-unsigned int BSScript_Internal_WriteFunctionMsgFunctor_QSuccess(WriteFunctionMsgFunctor* self) {
-    return self->bSuccess;
+unsigned int WriteFunctionMsgFunctor::QSuccess() {
+    return bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteFunctionMsgFunctor_QSuccess
 
@@ -1429,10 +1440,11 @@ struct WriteObjectTableEntryFunctor {
     uint64_t kVM;
     uint64_t kObjHandle;
     uint8_t bSuccess;
+    unsigned int QSuccess();
 };
 
-unsigned int BSScript_Internal_WriteObjectTableEntryFunctor_QSuccess(WriteObjectTableEntryFunctor* self) {
-    return self->bSuccess;
+unsigned int WriteObjectTableEntryFunctor::QSuccess() {
+    return bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteObjectTableEntryFunctor_QSuccess
 
@@ -1445,10 +1457,11 @@ struct WriteObjectTableFunctor {
     uint64_t kSaveLoadInterface;
     uint64_t kVM;
     uint8_t bSuccess;
+    unsigned int QSuccess();
 };
 
-unsigned int BSScript_Internal_WriteObjectTableFunctor_QSuccess(WriteObjectTableFunctor* self) {
-    return self->bSuccess;
+unsigned int WriteObjectTableFunctor::QSuccess() {
+    return bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteObjectTableFunctor_QSuccess
 
@@ -1460,10 +1473,11 @@ struct WriteObjectsFunctor {
     uint64_t kVM;
     uint64_t kSaveLoadInterface;
     uint8_t bSuccess;
+    unsigned int QSuccess();
 };
 
-unsigned int BSScript_Internal_WriteObjectsFunctor_QSuccess(WriteObjectsFunctor* self) {
-    return self->bSuccess;
+unsigned int WriteObjectsFunctor::QSuccess() {
+    return bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteObjectsFunctor_QSuccess
 
@@ -1476,10 +1490,11 @@ struct WriteSingleObjectFunctor {
     uint64_t kVM;
     uint64_t kObjHandle;
     uint8_t bSuccess;
+    unsigned int QSuccess();
 };
 
-unsigned int BSScript_Internal_WriteSingleObjectFunctor_QSuccess(WriteSingleObjectFunctor* self) {
-    return self->bSuccess;
+unsigned int WriteSingleObjectFunctor::QSuccess() {
+    return bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteSingleObjectFunctor_QSuccess
 
@@ -1489,10 +1504,11 @@ struct WriteStackTableFunctor {
     uint64_t rkStorage;
     uint64_t kVM;
     uint8_t bSuccess;
+    unsigned int QSuccess();
 };
 
-unsigned int BSScript_Internal_WriteStackTableFunctor_QSuccess(WriteStackTableFunctor* self) {
-    return self->bSuccess;
+unsigned int WriteStackTableFunctor::QSuccess() {
+    return bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteStackTableFunctor_QSuccess
 
@@ -1505,10 +1521,11 @@ struct WriteStacksFunctor {
     uint64_t kVM;
     uint64_t rkStackCallbackSaveInterface;
     uint8_t bSuccess;
+    unsigned int QSuccess();
 };
 
-unsigned int BSScript_Internal_WriteStacksFunctor_QSuccess(WriteStacksFunctor* self) {
-    return self->bSuccess;
+unsigned int WriteStacksFunctor::QSuccess() {
+    return bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteStacksFunctor_QSuccess
 
@@ -1518,10 +1535,11 @@ struct WriteSuspendedStackFunctor {
     uint64_t rkStorage;
     uint64_t kSaveLoadInterface;
     uint8_t bSuccess;
+    unsigned int QSuccess();
 };
 
-unsigned int BSScript_Internal_WriteSuspendedStackFunctor_QSuccess(WriteSuspendedStackFunctor* self) {
-    return self->bSuccess;
+unsigned int WriteSuspendedStackFunctor::QSuccess() {
+    return bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteSuspendedStackFunctor_QSuccess
 
@@ -1722,10 +1740,11 @@ namespace ns_BSScript_Array_QType {
 struct Array {
     uint64_t unk00;
     uint8_t unk08;
+    void* QType();
 };
 
-void* BSScript_Array_QType(Array* self) {
-    return &self->unk08;
+void* Array::QType() {
+    return &unk08;
 }
 }   // namespace ns_BSScript_Array_QType
 

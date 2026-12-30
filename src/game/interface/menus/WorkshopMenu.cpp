@@ -304,6 +304,7 @@ struct WorkshopMenu
 {
 	char pad00[0x42e];
 	unsigned char bInEditMode;
+    void ResetOnInput();
 };
 
 extern unsigned __int64 pPlayer_2;
@@ -316,7 +317,7 @@ void Workshop_ToggleEditMode(void*);
 unsigned char Workshop_HasActiveEditItem();
 void Workshop_CancelActiveEdit(void*);
 
-void WorkshopMenu_ResetOnInput(WorkshopMenu* apThis)
+void WorkshopMenu::ResetOnInput()
 {
 	Localm38 kLocalm38;
 	Workshop_ContextData_ctor(&kLocalm38, pPlayer_2);
@@ -333,7 +334,7 @@ void WorkshopMenu_ResetOnInput(WorkshopMenu* apThis)
 	Workshop_CancelActiveEdit(&kLocalm38);
 	}
 	}
-	apThis->bInEditMode = 0;
+	bInEditMode = 0;
 	unsigned int v0 = BSUntypedPointerHandle_21_5_hNull;
 	Workshop_bMenuModeFlag = 0;
 	Workshop_hPlacementItem = v0;
@@ -741,18 +742,19 @@ struct WorkshopMenu {
     void* MenuObj_pObjectInterface;
     uint32_t MenuObj_Type;
     void* MenuObj_mValue;
+    void SetItemIsNew(uint32_t id);
 };
 
 void Scaleform_GFx_Value_ObjectInterface_Invoke(void* vm, void* object, void* result, const char* name, Value* args, int64_t count, bool flag);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* value, Value* arg, ValueUnion extra);
 
-void WorkshopMenu_SetItemIsNew(WorkshopMenu* self, uint32_t id) {
+void WorkshopMenu::SetItemIsNew(uint32_t id) {
     Value arg;
     arg.value = 0;
     arg.kind = 4;
     arg.handle.IValue = id;
-    bool flag = (self->MenuObj_Type & 0x8f) == 10;
-    Scaleform_GFx_Value_ObjectInterface_Invoke(self->MenuObj_pObjectInterface, self->MenuObj_mValue, 0, "SetItemIsNew", &arg, 1, flag);
+    bool flag = (MenuObj_Type & 0x8f) == 10;
+    Scaleform_GFx_Value_ObjectInterface_Invoke(MenuObj_pObjectInterface, MenuObj_mValue, 0, "SetItemIsNew", &arg, 1, flag);
     if (arg.NeedsCleanup()) Scaleform_GFx_Value_ObjectInterface_ObjectRelease(arg.value, &arg, arg.handle);
 }
 }   // namespace ns_WorkshopMenu_SetItemIsNew
@@ -4713,15 +4715,16 @@ struct FormArray {
 struct TESDataHandler {
     uint8_t unknown00[0x68];
     FormArray formArrays[1];
+    void ForEachFormOfType(ENUM_FORM_ID aeType, WorkshopLambda const& arFunc);
 };
 
 bool Workshop_GetIsWireArt(void* object);
 void WorkshopMenu_lambda_f900566a_operator_call(void* a1, void* item, uint16_t a3, uint32_t a4, uint32_t a5, uint8_t a6);
 
 // src: PC_PDB_2019 0x140bfc540
-void TESDataHandler_ForEachFormOfType_lambda_039ecf35(TESDataHandler* handler, ENUM_FORM_ID aeType, WorkshopLambda const& arFunc)
+void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, WorkshopLambda const& arFunc)
 {
-    FormArray& array = handler->formArrays[static_cast<int32_t>(aeType)];
+    FormArray& array = formArrays[static_cast<int32_t>(aeType)];
     void** current = array.base.size == 0 ? nullptr : static_cast<void**>(array.allocator.data);
     void** end = array.base.size == 0 ? nullptr : static_cast<void**>(array.allocator.data) + array.base.size;
     for (; current != end; ++current) {
@@ -4869,12 +4872,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int WorkshopMenu_lambda_0ff4a838_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_0ff4a838(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && WorkshopMenu_lambda_0ff4a838_operator_call(context, item) == 0) {
             break;
@@ -4894,12 +4898,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int WorkshopMenu_lambda_15081e6c_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_15081e6c(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && WorkshopMenu_lambda_15081e6c_operator_call(context, item) == 0) {
             break;
@@ -5026,12 +5031,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int WorkshopMenu_lambda_6041d409_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_6041d409(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && WorkshopMenu_lambda_6041d409_operator_call(context, item) == 0) {
             break;
@@ -5051,12 +5057,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int WorkshopMenu_lambda_6287f404_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_6287f404(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && WorkshopMenu_lambda_6287f404_operator_call(context, item) == 0) {
             break;
@@ -5076,12 +5083,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int WorkshopMenu_lambda_9d17101f_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_9d17101f(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && WorkshopMenu_lambda_9d17101f_operator_call(context, item) == 0) {
             break;
@@ -5160,12 +5168,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int WorkshopMenu_lambda_d1ab9ddc_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_d1ab9ddc(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && WorkshopMenu_lambda_d1ab9ddc_operator_call(context, item) == 0) {
             break;

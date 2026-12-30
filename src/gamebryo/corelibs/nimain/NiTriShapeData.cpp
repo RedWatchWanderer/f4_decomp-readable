@@ -785,15 +785,16 @@ struct NiTriShapeData
     uint32_t m_uiTriListLength;
     uint8_t unknown084[0x4];
     void* m_pusTriList;
+    void Replace(uint32_t value, void* pointer);
 };
 
-void NiTriShapeData_Replace(NiTriShapeData* object, uint32_t value, void* pointer)
+void NiTriShapeData::Replace(uint32_t value, void* pointer)
 {
-    void* previous = (void*)_InterlockedExchange64((int64_t*)&object->m_pusTriList, (int64_t)pointer);
+    void* previous = (void*)_InterlockedExchange64((int64_t*)&m_pusTriList, (int64_t)pointer);
     if (pointer != previous && previous != NULL)
         NiFree(previous);
-    object->m_usTriangles = value;
-    object->m_uiTriListLength = value * 3;
+    m_usTriangles = value;
+    m_uiTriListLength = value * 3;
 }
 }   // namespace ns_NiTriShapeData_Replace
 

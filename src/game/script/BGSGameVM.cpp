@@ -519,13 +519,14 @@ struct GameVM
 {
     uint8_t pad0[0x288];
     unsigned char m288; // +0x288
+    void FinalizeScriptLoad();
 };
 
 void GameScript_ObjectBindPolicy_ResolveScriptProperties(void*);
 
-void GameVM_FinalizeScriptLoad(GameVM* apArg1)
+void GameVM::FinalizeScriptLoad()
 {
-    GameScript_ObjectBindPolicy_ResolveScriptProperties(&apArg1->m288);
+    GameScript_ObjectBindPolicy_ResolveScriptProperties(&m288);
 }
 }   // namespace ns_GameVM_FinalizeScriptLoad
 
@@ -548,6 +549,7 @@ struct GameVM {
     BSSpinLock lock;
     uint8_t unk60c[8];
     int32_t uiCurrentGameTime;
+    void UpdateGameTime();
 };
 
 extern "C" {
@@ -555,10 +557,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
 float Calendar_GetDaysPassedExact(void* p);
 }
 
-void GameVM_UpdateGameTime(GameVM* self) {
-    LockGuard guard(&self->lock);
+void GameVM::UpdateGameTime() {
+    LockGuard guard(&lock);
     float f = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar) * 1000.0f;
-    self->uiCurrentGameTime = static_cast<int32_t>(static_cast<int64_t>(f));
+    uiCurrentGameTime = static_cast<int32_t>(static_cast<int64_t>(f));
 }
 }   // namespace ns_GameVM_UpdateGameTime
 
@@ -601,6 +603,7 @@ struct GameVM {
     BSSpinLock lockA;
     void* pRenderSafeQueueToReadFrom;
     void* pRenderSafeQueueToWriteTo;
+    void DispatchRenderSafeCalls(float f);
 };
 
 static inline void Swap(void*& x, void*& y)
@@ -610,22 +613,22 @@ static inline void Swap(void*& x, void*& y)
     y = t;
 }
 
-void GameVM_DispatchRenderSafeCalls(GameVM* self, float f)
+void GameVM::DispatchRenderSafeCalls(float f)
 {
-    BSSpinLock* a = &self->lockA;
+    BSSpinLock* a = &lockA;
     {
         SpinGuard g(a);
-        Swap(self->pRenderSafeQueueToWriteTo, self->pRenderSafeQueueToReadFrom);
+        Swap(pRenderSafeQueueToWriteTo, pRenderSafeQueueToReadFrom);
     }
     uint8_t flag;
     {
-        SpinGuard g(&self->lockB);
-        flag = self->bFrozen;
+        SpinGuard g(&lockB);
+        flag = bFrozen;
     }
     if (!flag) {
         if (!(f > 0.0f))
             f = real_3d4ccccd * fVMUpdateBudgetMS_uValue_str;
-        GameVM_DispatchFunctors(self, &self->pRenderSafeQueueToReadFrom, &self->pRenderSafeQueueToWriteTo, a, f);
+        GameVM_DispatchFunctors(this, &pRenderSafeQueueToReadFrom, &pRenderSafeQueueToWriteTo, a, f);
     }
 }
 }   // namespace ns_GameVM_DispatchRenderSafeCalls
@@ -656,6 +659,7 @@ struct GameVM {
     BSSpinLock lockA;
     void* pPostRenderQueueToReadFrom;
     void* pPostRenderQueueToWriteTo;
+    void DispatchPostRenderCalls(float f);
 };
 
 static inline void Swap(void*& x, void*& y)
@@ -665,22 +669,22 @@ static inline void Swap(void*& x, void*& y)
     y = t;
 }
 
-void GameVM_DispatchPostRenderCalls(GameVM* self, float f)
+void GameVM::DispatchPostRenderCalls(float f)
 {
-    BSSpinLock* a = &self->lockA;
+    BSSpinLock* a = &lockA;
     {
         SpinGuard g(a);
-        Swap(self->pPostRenderQueueToWriteTo, self->pPostRenderQueueToReadFrom);
+        Swap(pPostRenderQueueToWriteTo, pPostRenderQueueToReadFrom);
     }
     uint8_t flag;
     {
-        SpinGuard g(&self->lockB);
-        flag = self->bFrozen;
+        SpinGuard g(&lockB);
+        flag = bFrozen;
     }
     if (!flag) {
         if (!(f > 0.0f))
             f = real_3d4ccccd * fVMUpdateBudgetMS_uValue_str;
-        GameVM_DispatchFunctors(self, &self->pPostRenderQueueToReadFrom, &self->pPostRenderQueueToWriteTo, a, f);
+        GameVM_DispatchFunctors(this, &pPostRenderQueueToReadFrom, &pPostRenderQueueToWriteTo, a, f);
     }
 }
 }   // namespace ns_GameVM_DispatchPostRenderCalls
@@ -1037,12 +1041,13 @@ struct GameVM
     uint8_t unknown000[0x5f8];
     BSSpinLock lock;
     bool bFrozen;
+    bool IsFrozen();
 };
 
-bool GameVM_IsFrozen(GameVM* object)
+bool GameVM::IsFrozen()
 {
-    AutoLock guard(object->lock);
-    return object->bFrozen;
+    AutoLock guard(lock);
+    return bFrozen;
 }
 }   // namespace ns_GameVM_IsFrozen
 
@@ -1426,17 +1431,18 @@ struct GameVM
 	char pad00[0x288];
 	ObjectBindPolicy kObjectBindPolicy;
 	unsigned char bSaveLoad;
+    void StartSaveLoad();
 };
 void GameVM_FreezeAndWait(GameVM* apThis);
 void GameScript_ObjectBindPolicy_StartSaveLoad(void* apThis);
 void GameVM_UnregisterForAllGameEvents(GameVM* apThis);
 
-void GameVM_StartSaveLoad(GameVM* apThis)
+void GameVM::StartSaveLoad()
 {
-	GameVM_FreezeAndWait(apThis);
-	GameScript_ObjectBindPolicy_StartSaveLoad(&apThis->kObjectBindPolicy);
-	apThis->bSaveLoad = 1;
-	GameVM_UnregisterForAllGameEvents(apThis);
+	GameVM_FreezeAndWait(this);
+	GameScript_ObjectBindPolicy_StartSaveLoad(&kObjectBindPolicy);
+	bSaveLoad = 1;
+	GameVM_UnregisterForAllGameEvents(this);
 }
 }   // namespace ns_GameVM_StartSaveLoad
 
@@ -1464,6 +1470,7 @@ struct GameVM
     uint8_t bFrozen;
     uint8_t unk601[0x18];
     uint8_t bSaveLoad;
+    void EndSaveLoad();
 };
 
 void GameVM_RegisterForAllGameEvents(GameVM* object);
@@ -1471,24 +1478,24 @@ void GameScript_HandlePolicy_DropSaveLoadRemapData(void* sub);
 void GameScript_ObjectBindPolicy_EndSaveLoad(void* sub);
 void GameScript_HandlePolicy_UpdatePersistence(void* sub);
 
-void GameVM_EndSaveLoad(GameVM* object)
+void GameVM::EndSaveLoad()
 {
-    IVMSaveLoadInterface* sub = object->pSaveLoadInterface;
+    IVMSaveLoadInterface* sub = pSaveLoadInterface;
     if (sub) {
         sub->unk30();
-        sub = object->pSaveLoadInterface;
+        sub = pSaveLoadInterface;
         sub->unk28();
     }
 
-    GameVM_RegisterForAllGameEvents(object);
-    object->bSaveLoad = 0;
-    GameScript_HandlePolicy_DropSaveLoadRemapData(&object->unk1e0);
-    GameScript_ObjectBindPolicy_EndSaveLoad(&object->unk288);
-    GameScript_HandlePolicy_UpdatePersistence(&object->unk1e0);
+    GameVM_RegisterForAllGameEvents(this);
+    bSaveLoad = 0;
+    GameScript_HandlePolicy_DropSaveLoadRemapData(&unk1e0);
+    GameScript_ObjectBindPolicy_EndSaveLoad(&unk288);
+    GameScript_HandlePolicy_UpdatePersistence(&unk1e0);
 
-    BSSpinLock* lock = &object->lock;
+    BSSpinLock* lock = &this->lock;
     lock->Lock(0);
-    object->bFrozen = 0;
+    bFrozen = 0;
     if (lock)
         lock->Unlock();
 }
@@ -1549,6 +1556,7 @@ struct IVMDebugInterface {
 struct GameVM {
     char pad00[0xC0];
     IVMDebugInterface* pDebugInterface;  // +0xC0
+    void GetStackFrame(int first, int second, BSFixedString* name);
 };
 
 // Registers the static's destructor.  src: atexit
@@ -1565,7 +1573,7 @@ extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
 
 // Fills the caller's name from the static "." and forwards the request to the
 // owner's handler.  src: reasoned name
-void GameVM_GetStackFrame(GameVM* self, int first, int second, BSFixedString* name)
+void GameVM::GetStackFrame(int first, int second, BSFixedString* name)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -1576,7 +1584,7 @@ void GameVM_GetStackFrame(GameVM* self, int first, int second, BSFixedString* na
 
     *name = *reinterpret_cast<BSFixedString*>(&BSFixedString_QEmptyString_empty);
 
-    IVMDebugInterface* handler = self->pDebugInterface;
+    IVMDebugInterface* handler = pDebugInterface;
     if (handler != NULL)
         handler->Dispatch(first, second, 0, name);
 }
@@ -1668,6 +1676,7 @@ struct GameVM
     ErrorLogger logger;
     uint8_t unk140[0xa0];
     HandlePolicy stateObject;
+    void DumpPersistenceInformationToLog(uint64_t arg);
 };
 
 extern float BSPrecisionTimer_fFrequencyMS;
@@ -1707,27 +1716,27 @@ extern void* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
 extern void* BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler;
 extern void* BSTSingletonSDMBase_pinstanceS_WaitEventHandler;
 
-void GameVM_DumpPersistenceInformationToLog(GameVM* vm, uint64_t arg)
+void GameVM::DumpPersistenceInformationToLog(uint64_t arg)
 {
-    if (arg == vm->stateObject.unk30())
+    if (arg == stateObject.unk30())
         return;
-    if (!vm->dumpObject)
+    if (!dumpObject)
         return;
 
     ErrorOrCapture errorOrCapture;
-    GameVM_Freeze(vm, true);
+    GameVM_Freeze(this, true);
     int64_t startTime = BSPrecisionTimer_GetTimer();
     int64_t timeout = (int64_t)(real_46ea6000 * BSPrecisionTimer_fFrequencyMS);
     bool timedOut = false;
 
-    if (!GameVM_IsCompletelyFrozen(vm))
+    if (!GameVM_IsCompletelyFrozen(this))
     {
         do
         {
             if (timedOut)
                 break;
-            GameVM_Update(vm, 0.0f);
-            vm->tickObject->unk20(0.0f);
+            GameVM_Update(this, 0.0f);
+            tickObject->unk20(0.0f);
             if (BSPrecisionTimer_GetTimer() - startTime > timeout)
             {
                 BSFixedString str;
@@ -1735,12 +1744,12 @@ void GameVM_DumpPersistenceInformationToLog(GameVM* vm, uint64_t arg)
                 errorOrCapture.message.vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
                 errorOrCapture.message.data = str_error_VM_timed_out_while_waiting_to_free_2;
                 BSFixedString_ctor(&str);
-                BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&vm->logger, &errorOrCapture.message, 2);
+                BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &errorOrCapture.message, 2);
                 BSFixedString_dtor(&str);
                 BSScript_ICachedErrorMessage_dtor(&errorOrCapture.message);
                 timedOut = true;
             }
-        } while (!GameVM_IsCompletelyFrozen(vm));
+        } while (!GameVM_IsCompletelyFrozen(this));
         if (timedOut)
             goto skipDumps;
     }
@@ -1748,44 +1757,44 @@ void GameVM_DumpPersistenceInformationToLog(GameVM* vm, uint64_t arg)
     {
         MessageOrString mos;
         errorOrCapture.capture.arg = arg;
-        errorOrCapture.capture.self = vm;
+        errorOrCapture.capture.self = this;
         BSScript_ICachedErrorMessage_ctor(&mos.first.message);
         mos.first.message.vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_381c7b3e_vftable;
         mos.first.message.data = &errorOrCapture.capture;
         BSFixedString_ctor((BSFixedString*)&mos.words[3]);
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&vm->logger, &mos.first.message, 0);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &mos.first.message, 0);
         BSFixedString_dtor((BSFixedString*)&mos.words[3]);
         BSScript_ICachedErrorMessage_dtor(&mos.first.message);
     }
 
-    vm->dumpObject->unk20(str_empty_25, arg);
+    dumpObject->unk20(str_empty_25, arg);
     void* animMgr = BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
-    GameScript_AnimCallbackMgr_DumpEventInformationToLog(animMgr, str_empty_25, arg, BSFixedString_QEmptyString(), vm->logger);
-    void* tick = vm->tickObject;
+    GameScript_AnimCallbackMgr_DumpEventInformationToLog(animMgr, str_empty_25, arg, BSFixedString_QEmptyString(), logger);
+    void* tick = tickObject;
     void* mgr1 = BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
     GameScript_CombatEventHandler_DumpEventInformationToLog(mgr1, str_empty_25, arg, BSFixedString_QEmptyString(), tick);
-    GameScript_CustomEventHandler_DumpPersistenceInformationToLog(BSTSingletonSDMBase_pinstanceS_CustomEventHandler, str_empty_25, arg, vm->logger);
+    GameScript_CustomEventHandler_DumpPersistenceInformationToLog(BSTSingletonSDMBase_pinstanceS_CustomEventHandler, str_empty_25, arg, logger);
     void* mgr3 = BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
-    GameScript_DistanceEventHandler_DumpEventInformationToLog(mgr3, str_empty_25, arg, BSFixedString_QEmptyString(), vm->logger);
+    GameScript_DistanceEventHandler_DumpEventInformationToLog(mgr3, str_empty_25, arg, BSFixedString_QEmptyString(), logger);
     void* mgr4 = BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;
-    GameScript_InventoryEventHandler_DumpEventInformationToLog(mgr4, str_empty_25, arg, BSFixedString_QEmptyString(), vm->logger);
+    GameScript_InventoryEventHandler_DumpEventInformationToLog(mgr4, str_empty_25, arg, BSFixedString_QEmptyString(), logger);
     void* mgr5 = BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
-    GameScript_LOSEventHandler_DumpEventInformationToLog(mgr5, str_empty_25, arg, BSFixedString_QEmptyString(), vm->logger);
+    GameScript_LOSEventHandler_DumpEventInformationToLog(mgr5, str_empty_25, arg, BSFixedString_QEmptyString(), logger);
     void* mgr6 = BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
-    GameScript_MenuEventHandler_DumpEventInformationToLog(mgr6, str_empty_25, arg, BSFixedString_QEmptyString(), vm->logger);
+    GameScript_MenuEventHandler_DumpEventInformationToLog(mgr6, str_empty_25, arg, BSFixedString_QEmptyString(), logger);
     void* mgr7 = BSTSingletonSDMBase_pinstanceS_SleepEventHandler;
-    GameScript_SleepEventHandler_DumpEventInformationToLog(mgr7, str_empty_25, arg, BSFixedString_QEmptyString(), vm->logger);
+    GameScript_SleepEventHandler_DumpEventInformationToLog(mgr7, str_empty_25, arg, BSFixedString_QEmptyString(), logger);
     void* mgr8 = BSTSingletonSDMBase_pinstanceS_TeleportEventHandler;
-    GameScript_TeleportEventHandler_DumpEventInformationToLog(mgr8, str_empty_25, arg, BSFixedString_QEmptyString(), vm->logger);
+    GameScript_TeleportEventHandler_DumpEventInformationToLog(mgr8, str_empty_25, arg, BSFixedString_QEmptyString(), logger);
     void* mgr9 = BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
-    GameScript_TimerEventHandler_DumpEventInformationToLog(mgr9, str_empty_25, arg, BSFixedString_QEmptyString(), vm->logger);
+    GameScript_TimerEventHandler_DumpEventInformationToLog(mgr9, str_empty_25, arg, BSFixedString_QEmptyString(), logger);
     void* mgr10 = BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler;
-    GameScript_TrackedStatsEventHandler_DumpEventInformationToLog(mgr10, str_empty_25, arg, BSFixedString_QEmptyString(), vm->logger);
+    GameScript_TrackedStatsEventHandler_DumpEventInformationToLog(mgr10, str_empty_25, arg, BSFixedString_QEmptyString(), logger);
     void* mgr11 = BSTSingletonSDMBase_pinstanceS_WaitEventHandler;
-    GameScript_WaitEventHandler_DumpEventInformationToLog(mgr11, str_empty_25, arg, BSFixedString_QEmptyString(), vm->logger);
+    GameScript_WaitEventHandler_DumpEventInformationToLog(mgr11, str_empty_25, arg, BSFixedString_QEmptyString(), logger);
 
 skipDumps:
-    GameVM_Freeze(vm, false);
+    GameVM_Freeze(this, false);
 }
 }   // namespace ns_GameVM_DumpPersistenceInformationToLog
 
@@ -1883,11 +1892,12 @@ struct GameVM {
     uint8_t unk00[0x604];
     BSSpinLock lock;
     uint32_t uiCurrentTime;
+    uint32_t GetCurrentVMTime();
 };
 
-uint32_t GameVM_GetCurrentVMTime(GameVM* self) {
-    LockGuard guard(&self->lock);
-    return self->uiCurrentTime;
+uint32_t GameVM::GetCurrentVMTime() {
+    LockGuard guard(&lock);
+    return uiCurrentTime;
 }
 }   // namespace ns_GameVM_GetCurrentVMTime
 
@@ -1910,11 +1920,12 @@ struct GameVM {
     BSSpinLock lock;
     uint32_t uiCurrentTime;
     uint32_t uiCurrentMenuModeTime;
+    uint32_t GetCurrentVMMenuModeTime();
 };
 
-uint32_t GameVM_GetCurrentVMMenuModeTime(GameVM* self) {
-    LockGuard guard(&self->lock);
-    return self->uiCurrentMenuModeTime;
+uint32_t GameVM::GetCurrentVMMenuModeTime() {
+    LockGuard guard(&lock);
+    return uiCurrentMenuModeTime;
 }
 }   // namespace ns_GameVM_GetCurrentVMMenuModeTime
 
@@ -1968,13 +1979,14 @@ struct GameVM
     uint32_t uiCurrentTime;
     uint32_t uiCurrentMenuModeTime;
     uint32_t uiCurrentGameTime;
+    uint32_t GetCurrentVMGameTime();
 };
 
-uint32_t GameVM_GetCurrentVMGameTime(GameVM* script)
+uint32_t GameVM::GetCurrentVMGameTime()
 {
     LockScope scope;
-    scope.Enter(&script->kVMTimeLock);
-    const uint32_t state = script->uiCurrentGameTime;
+    scope.Enter(&kVMTimeLock);
+    const uint32_t state = uiCurrentGameTime;
     scope.Leave();
     return state;
 }
@@ -1991,6 +2003,7 @@ struct GameVM
 {
 	char pad00[0xb0];
 	IVirtualMachine* pImpl;
+    unsigned __int64 SendEventToObjectAndRelated(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, Arg5* apArg5);
 };
 
 struct Arg5
@@ -2061,15 +2074,15 @@ public:
 
 unsigned __int64 GameVM_SendEventToRelated(GameVM*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, Arg5*);
 
-unsigned __int64 GameVM_SendEventToObjectAndRelated(GameVM* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, Arg5* apArg5)
+unsigned __int64 GameVM::SendEventToObjectAndRelated(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, Arg5* apArg5)
 {
 	IStackCallbackFunctor* v0 = apArg5->p0;
 	if (v0)
 	{
 	v0->V3();
 	}
-	apThis->pImpl->V43(auiArg1, auiArg2, auiArg3, auiArg4, apArg5);
-	unsigned __int64 sendEventToRelated = GameVM_SendEventToRelated(apThis, auiArg1, auiArg2, auiArg3, auiArg4, apArg5);
+	pImpl->V43(auiArg1, auiArg2, auiArg3, auiArg4, apArg5);
+	unsigned __int64 sendEventToRelated = GameVM_SendEventToRelated(this, auiArg1, auiArg2, auiArg3, auiArg4, apArg5);
 	IStackCallbackFunctor* v1 = apArg5->p0;
 	unsigned __int64 v2;
 	v2 = sendEventToRelated;
@@ -4095,6 +4108,7 @@ struct GameVM {
     HandlePolicy kHandlePolicy;          // 0x1E0
     uint8_t unk1E8[0x308];
     uint8_t tracker[0x10];              // 0x4F0
+    void HandleChanged(uint64_t first, uint64_t second);
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
@@ -4106,14 +4120,14 @@ void GameScript_CombatEventHandler_HandleChanged(void* target, uint64_t first, u
 void GameScript_DistanceEventHandler_HandleChanged(void* target, uint64_t first, uint64_t second);
 void GameScript_LOSEventHandler_HandleChanged(void* target, uint64_t first, uint64_t second);
 
-void GameVM_HandleChanged(GameVM* controller, uint64_t first, uint64_t second)
+void GameVM::HandleChanged(uint64_t first, uint64_t second)
 {
-    if (first == controller->kHandlePolicy.GetCurrent())
+    if (first == kHandlePolicy.GetCurrent())
         return;
-    if (second == controller->kHandlePolicy.GetCurrent())
+    if (second == kHandlePolicy.GetCurrent())
         return;
-    GameScript_Profiler_HandleObjectMove(controller->tracker, first, second);
-    controller->pImpl->Changed(first, second);
+    GameScript_Profiler_HandleObjectMove(tracker, first, second);
+    pImpl->Changed(first, second);
     GameScript_CombatEventHandler_HandleChanged(BSTSingletonSDMBase_pinstanceS_CombatEventHandler, first, second);
     GameScript_DistanceEventHandler_HandleChanged(BSTSingletonSDMBase_pinstanceS_DistanceEventHandler, first, second);
     GameScript_LOSEventHandler_HandleChanged(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, first, second);
@@ -4135,6 +4149,7 @@ extern "C" const float real_447a0000;
 struct GameVM {
     uint8_t m_pad000[0x614];
     int32_t uiCurrentGameTime;   // +0x614
+    void UpdateGameTimeImpl();
 };
 
 // Stores the current game time in milliseconds.  src: reasoned name
@@ -4143,9 +4158,9 @@ struct GameVM {
 // `cvttss2si rax, xmm0` and then stores the low dword.  Keeping the
 // multiplication inside the assignment lets cl fold the constant into the
 // `mulss xmm0, [real_447a0000]` memory operand.
-void GameVM_UpdateGameTimeImpl(GameVM* self)
+void GameVM::UpdateGameTimeImpl()
 {
-    self->uiCurrentGameTime =
+    uiCurrentGameTime =
         (int32_t)(int64_t)(Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar) * real_447a0000);
 }
 }   // namespace ns_GameVM_UpdateGameTimeImpl
@@ -4595,13 +4610,14 @@ struct EventCallbackAdapter
 {
     char pad0[0x30];
     IEventCallback* m_pTarget;  // +0x30
+    bool SaveImpl();
 };
 
 // Asks the held target, or answers false when there is none.
 // src: reasoned name
-bool EventCallbackAdapter_SaveImpl(EventCallbackAdapter* self)
+bool EventCallbackAdapter::SaveImpl()
 {
-    IEventCallback* target = self->m_pTarget;
+    IEventCallback* target = m_pTarget;
     if (target != NULL)
         return (target->m_pVtable)->m_pQuery(target);
     return false;
@@ -4613,10 +4629,11 @@ namespace ns_EventCallbackAdapter_LoadImpl {
 struct EventCallbackAdapter {
     char m_pad_0[0x30];
     char m_arr[1];
+    void LoadImpl(unsigned __int64 a);
 };
 
 extern "C" void REFREventCallbacks_IEventCallback_LoadAndCreate(unsigned __int64, void*);
-void EventCallbackAdapter_LoadImpl(EventCallbackAdapter* self, unsigned __int64 a) { REFREventCallbacks_IEventCallback_LoadAndCreate(a, self->m_arr); }
+void EventCallbackAdapter::LoadImpl(unsigned __int64 a) { REFREventCallbacks_IEventCallback_LoadAndCreate(a, m_arr); }
 }   // namespace ns_EventCallbackAdapter_LoadImpl
 
 // @f4 0x141378310
@@ -6469,14 +6486,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_EffectEventRelayFunctor(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_EffectEventRelayFunctor(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_EffectEventRelayFunctor(node, arg);
         --node->busy;
@@ -6610,6 +6628,7 @@ struct ForEachReferenceFunc {
 struct TES {
     char pad[0x18];
     void* pGridCellA;
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
 extern "C" void* tes_2;
@@ -6617,15 +6636,15 @@ extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d92
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_d9281a0a(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_d9281a0a(TES* self, ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
     int iResult;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
     if (pInterior) {
         iResult = TESObjectCELL_ForEachReference_lambda_d9281a0a(pInterior, arFunc);
     } else {
-        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a(self->pGridCellA, arFunc);
+        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a(pGridCellA, arFunc);
         if (iResult == 1) {
-            TESObjectCELL* pSky = TES_GetSkyCell(self);
+            TESObjectCELL* pSky = TES_GetSkyCell(this);
             if (pSky && pSky->cCellState == 8)
                 iResult = TESObjectCELL_ForEachReference_lambda_d9281a0a(pSky, arFunc);
         }
@@ -14675,10 +14694,11 @@ struct SimpleAllocMemoryPagePolicy
     int kDataLock_OwningThread;
     int kDataLock_uiLockCount;
     int uiCurrentMemorySize;
+    int GetCurrentMemorySize() const;
 };
-int BSScript_SimpleAllocMemoryPagePolicy_GetCurrentMemorySize(const SimpleAllocMemoryPagePolicy* record)
+int SimpleAllocMemoryPagePolicy::GetCurrentMemorySize() const
 {
-    return record->uiCurrentMemorySize;
+    return uiCurrentMemorySize;
 }
 }   // namespace ns_BSScript_SimpleAllocMemoryPagePolicy_GetCurrentMemorySize
 
@@ -15100,13 +15120,14 @@ struct HandlePolicy
     uint32_t growth;
     uint32_t kPersistRefCount_uiSize;
     uint32_t kPersistRefCount_uiFree;
+    uint32_t GetPersistCount();
 };
 
-uint32_t GameScript_HandlePolicy_GetPersistCount(HandlePolicy* table)
+uint32_t HandlePolicy::GetPersistCount()
 {
     SpinLockScope scope;
-    scope.Enter(&table->kPersistLock);
-    const uint32_t used = table->kPersistRefCount_uiSize - table->kPersistRefCount_uiFree;
+    scope.Enter(&kPersistLock);
+    const uint32_t used = kPersistRefCount_uiSize - kPersistRefCount_uiFree;
     scope.Leave();
     return used;
 }
@@ -15191,10 +15212,11 @@ struct SimpleAllocMemoryPagePolicy
     int uiMaxAllocatedMemoryC;
     int MaxStackDepthC;
     unsigned char bIgnoreMemoryLimit;
+    void IgnoreUpperMemoryLimit(unsigned char value);
 };
-void BSScript_SimpleAllocMemoryPagePolicy_IgnoreUpperMemoryLimit(SimpleAllocMemoryPagePolicy* record, unsigned char value)
+void SimpleAllocMemoryPagePolicy::IgnoreUpperMemoryLimit(unsigned char value)
 {
-    record->bIgnoreMemoryLimit = value;
+    bIgnoreMemoryLimit = value;
 }
 }   // namespace ns_BSScript_SimpleAllocMemoryPagePolicy_IgnoreUpperMemoryLimit
 
@@ -15212,14 +15234,15 @@ struct BSTFreeList {
     volatile long uiLock;
     unsigned int m_pad0;
     BSTFreeListElem* pFree;
+    void Init(unsigned int auiNumElem, BSTFreeListElem* apElem);
 };
 
 // src: PDB 1.10.155  BSTFreeList<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >::Init
-void BSTFreeList_Init(BSTFreeList* aThis, unsigned int auiNumElem, BSTFreeListElem* apElem)
+void BSTFreeList::Init(unsigned int auiNumElem, BSTFreeListElem* apElem)
 {
-    aThis->pFree = apElem;
+    pFree = apElem;
 
-    while (_InterlockedCompareExchange(&aThis->uiLock, 1, 0) != 0)
+    while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0)
         ;
 
     _mm_mfence();
@@ -15239,7 +15262,7 @@ void BSTFreeList_Init(BSTFreeList* aThis, unsigned int auiNumElem, BSTFreeListEl
     apElem->pNext = nullptr;
 
     _mm_mfence();
-    _InterlockedCompareExchange(&aThis->uiLock, 0, 1);
+    _InterlockedCompareExchange(&uiLock, 0, 1);
 }
 }   // namespace ns_BSTFreeList_Init
 

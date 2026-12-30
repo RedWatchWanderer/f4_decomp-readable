@@ -267,17 +267,18 @@ struct BGSIdleCollection {
     TESIdleForm** pIdleArray;
     float fTimerCheckForIdle;
     char pad1c[4];
+    unsigned int GetIdlesForActor(void* apActor, TESObjectREFR* apTargetRef, ScrapArray* apOutIdleArray);
 };
 
-unsigned int BGSIdleCollection_GetIdlesForActor(BGSIdleCollection* apCollection, void* apActor,
+unsigned int BGSIdleCollection::GetIdlesForActor(void* apActor,
     TESObjectREFR* apTargetRef, ScrapArray* apOutIdleArray)
 {
     unsigned int count = 0;
     while (true) {
         if (!apActor)
             break;
-        for (int i = 0; i < apCollection->cIdleCount; ++i) {
-            TESIdleForm* idle = apCollection->pIdleArray[i];
+        for (int i = 0; i < cIdleCount; ++i) {
+            TESIdleForm* idle = pIdleArray[i];
             if (!idle)
                 continue;
             if (!Actor_CanUseIdle(apActor, idle))

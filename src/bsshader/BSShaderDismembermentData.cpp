@@ -157,12 +157,13 @@ struct BSShaderDismembermentExtraData
 {
     char reserved[0x18];  // 0x00
     BladeArray kHitData;  // 0x18
+    void AddHitData(const Blade* arHitData);
 };
 
 // BSDismember::BSShaderDismembermentExtraData::AddHitData  // src: PDB 1.10.155
-void BSDismember_BSShaderDismembermentExtraData_AddHitData(BSShaderDismembermentExtraData* self, const Blade* arHitData)
+void BSShaderDismembermentExtraData::AddHitData(const Blade* arHitData)
 {
-    BladeArray* pArray = &self->kHitData;
+    BladeArray* pArray = &kHitData;
     uint32_t capacity = pArray->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&pArray->allocator);
     uint32_t index = pArray->base.AddUninitialized(functor, capacity, 0xE0u);
@@ -181,12 +182,13 @@ struct Entry {
 struct BSShaderDismembermentExtraData {
     char pad00[0x18];
     Entry* kHitData_pBuffer;  // 18
+    void ChangeHitBone(uint32_t index, void* value);
 };
 
 // Stores the value in entry index (0xe0 bytes each) at +0xc0.
-void BSDismember_BSShaderDismembermentExtraData_ChangeHitBone(BSShaderDismembermentExtraData* object, uint32_t index, void* value)
+void BSShaderDismembermentExtraData::ChangeHitBone(uint32_t index, void* value)
 {
-    object->kHitData_pBuffer[index].value = value;
+    kHitData_pBuffer[index].value = value;
 }
 }   // namespace ns_BSDismember_BSShaderDismembermentExtraData_ChangeHitBone
 

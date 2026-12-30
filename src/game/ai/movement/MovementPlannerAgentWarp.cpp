@@ -1642,9 +1642,10 @@ namespace ns_BSPathingRequest_QAllowWarpOnConsecutiveFailure {
 struct BSPathingRequest {
     char m_pad_0x0[0xd8];
     unsigned ActorAttributes_uiData;
+    unsigned QAllowWarpOnConsecutiveFailure();
 };
 
-unsigned BSPathingRequest_QAllowWarpOnConsecutiveFailure(BSPathingRequest* self) { return (self->ActorAttributes_uiData >> 10) & 1; }
+unsigned BSPathingRequest::QAllowWarpOnConsecutiveFailure() { return (ActorAttributes_uiData >> 10) & 1; }
 }   // namespace ns_BSPathingRequest_QAllowWarpOnConsecutiveFailure
 
 // @f4 0x142aaf880

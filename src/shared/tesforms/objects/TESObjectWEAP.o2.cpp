@@ -322,10 +322,11 @@ namespace ns_BGSAimModel_GetData {
 struct BGSAimModel {
     char m_pad_0[0x20];
     char m_arr[1];
+    void GetData(unsigned __int64 a);
 };
 
 extern "C" void BGSAimModel_Data_operator_assign(unsigned __int64, void*);
-void BGSAimModel_GetData(BGSAimModel* self, unsigned __int64 a) { BGSAimModel_Data_operator_assign(a, self->m_arr); }
+void BGSAimModel::GetData(unsigned __int64 a) { BGSAimModel_Data_operator_assign(a, m_arr); }
 }   // namespace ns_BGSAimModel_GetData
 
 // @f4 0x1403597c0
@@ -454,9 +455,10 @@ namespace ns_TESObjectWEAP_GetFiringRumblePeriod {
 struct TESObjectWEAP {
     char m_pad_0x0[0x230];
     char* WeaponData_pRangedData;
+    int GetFiringRumblePeriod();
 };
 
-int TESObjectWEAP_GetFiringRumblePeriod(TESObjectWEAP* self) { return self->WeaponData_pRangedData ? *(int*)(self->WeaponData_pRangedData + 0x24) : 0; }
+int TESObjectWEAP::GetFiringRumblePeriod() { return WeaponData_pRangedData ? *(int*)(WeaponData_pRangedData + 0x24) : 0; }
 }   // namespace ns_TESObjectWEAP_GetFiringRumblePeriod
 
 // @f4 0x140359860
@@ -1009,6 +1011,7 @@ struct TESObjectWEAP
 {
 	char pad00[0x230];
 	Type3_230* WeaponData_pRangedData;
+    float GetReloadSeconds(InstanceData* apArg1);
 };
 
 struct Type3_230
@@ -1017,7 +1020,7 @@ struct Type3_230
 	float f18;
 };
 
-float TESObjectWEAP_GetReloadSeconds(TESObjectWEAP* apThis, InstanceData* apArg1)
+float TESObjectWEAP::GetReloadSeconds(InstanceData* apArg1)
 {
 	if (apArg1)
 	{
@@ -1027,7 +1030,7 @@ float TESObjectWEAP_GetReloadSeconds(TESObjectWEAP* apThis, InstanceData* apArg1
 	return p982->fReloadSeconds;
 	}
 	}
-	Type3_230* p2302 = apThis->WeaponData_pRangedData;
+	Type3_230* p2302 = WeaponData_pRangedData;
 	if (p2302)
 	{
 	return p2302->f18;

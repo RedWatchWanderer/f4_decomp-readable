@@ -28,6 +28,7 @@ struct LoadProcess
 {
     uint8_t pad0[0x38];
     LoadTaskData* m38; // +0x38
+    void* AllocTag();
 };
 
 struct LoadTaskData
@@ -52,21 +53,21 @@ struct Object4
 extern unsigned char Scaleform_GFx_AS3_DoAbc_vftable[];
 void* Scaleform_GFx_DataAllocator_OverflowAlloc(void*, int, void*);
 
-void* Scaleform_GFx_LoadProcess_AllocTag_Scaleform_GFx_AS3_DoAbc(LoadProcess* apArg1)
+void* LoadProcess::AllocTag()
 {
     Object4* value6;
-    if ((unsigned __int64)((unsigned __int64)apArg1->m38->m18) >= 0x10)
+    if ((unsigned __int64)((unsigned __int64)m38->m18) >= 0x10)
     {
-        LoadTaskData* value = apArg1->m38;
-        void* value2 = apArg1->m38->m18;
-        void* value3 = apArg1->m38->m10;
-        apArg1->m38->m10 = (Object3*)&apArg1->m38->m10->m10;
+        LoadTaskData* value = m38;
+        void* value2 = m38->m18;
+        void* value3 = m38->m10;
+        m38->m10 = (Object3*)&m38->m10->m10;
         value->m18 = ((uint8_t*)value2 - 0x10);
         value6 = (Object4*)value3;
     }
     else
     {
-        void* result = Scaleform_GFx_DataAllocator_OverflowAlloc(&apArg1->m38->m10, 0x10, apArg1->m38);
+        void* result = Scaleform_GFx_DataAllocator_OverflowAlloc(&m38->m10, 0x10, m38);
         value6 = (Object4*)result;
     }
     if (value6 != 0)

@@ -1466,13 +1466,14 @@ namespace ns_Scaleform_Waitable_CallWaitHandlers {
 struct Waitable {
     char pad00[0x10];
     void* pTarget;
+    void CallWaitHandlers();
 };
 
 void Scaleform_Waitable_HandlerArray_CallWaitHandlers(void* target);
 
-void Scaleform_Waitable_CallWaitHandlers(Waitable* object)
+void Waitable::CallWaitHandlers()
 {
-    void* target = object->pTarget;
+    void* target = pTarget;
     if (target != 0)
         Scaleform_Waitable_HandlerArray_CallWaitHandlers(target);
 }
@@ -1775,6 +1776,7 @@ struct Waitable
 {
     uint8_t pad0[0x10];
     HandlerArray* m10; // +0x10
+    void GetCallableHandlers(CallableHandlers* apArg2);
 };
 
 struct HandlerArray
@@ -1817,13 +1819,13 @@ struct Object5
 extern Object5* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Lock_dtor(void*, CallableHandlers*);
 
-void Scaleform_Waitable_GetCallableHandlers(Waitable* apArg1, CallableHandlers* apArg2)
+void Waitable::GetCallableHandlers(CallableHandlers* apArg2)
 {
-    void* value8 = apArg1->m10;
-    if (apArg1->m10 != 0)
+    void* value8 = m10;
+    if (m10 != 0)
     {
-        void* value = apArg1->m10;
-        _InterlockedExchangeAdd((long*)&apArg1->m10->m0, 1);
+        void* value = m10;
+        _InterlockedExchangeAdd((long*)&m10->m0, 1);
         void* value7 = apArg2->m0;
         if (apArg2->m0 != 0)
         {
@@ -2178,16 +2180,17 @@ struct HandlerArray
 {
     long refCount;
     void* next;
+    void Release();
 };
 
-void Scaleform_Waitable_HandlerArray_Release(HandlerArray* object)
+void HandlerArray::Release()
 {
-    if (_InterlockedDecrement(&object->refCount) != 0 || object == 0)
+    if (_InterlockedDecrement(&refCount) != 0 || this == 0)
         return;
 
-    Scaleform_Lock_dtor((uint8_t*)object + 0x20);
+    Scaleform_Lock_dtor((uint8_t*)this + 0x20);
 
-    void* next = object->next;
+    void* next = this->next;
     if (next != 0)
     {
         Recycler* recycler = (Recycler*)Scaleform_Memory_pGlobalHeap;
@@ -2195,7 +2198,7 @@ void Scaleform_Waitable_HandlerArray_Release(HandlerArray* object)
     }
 
     Recycler* recycler = (Recycler*)Scaleform_Memory_pGlobalHeap;
-    recycler->unk60(object);
+    recycler->unk60(this);
 }
 }   // namespace ns_Scaleform_Waitable_HandlerArray_Release
 
@@ -2494,17 +2497,18 @@ struct Event
     volatile bool Temporary;
     bool pad22[0x6];
     unsigned char m28;
+    void ResetEvent();
 };
 
 extern "C" void Scaleform_Mutex_DoLock(void*);
 extern "C" void Scaleform_Mutex_Unlock(void*);
 
-void Scaleform_Event_ResetEvent(Event* apArg1)
+void Event::ResetEvent()
 {
-    Scaleform_Mutex_DoLock((uint8_t*)apArg1 + 0x28);
-    apArg1->State = false;
-    apArg1->Temporary = false;
-    Scaleform_Mutex_Unlock((uint8_t*)apArg1 + 0x28);
+    Scaleform_Mutex_DoLock((uint8_t*)this + 0x28);
+    State = false;
+    Temporary = false;
+    Scaleform_Mutex_Unlock((uint8_t*)this + 0x28);
 }
 }   // namespace ns_Scaleform_Event_ResetEvent
 

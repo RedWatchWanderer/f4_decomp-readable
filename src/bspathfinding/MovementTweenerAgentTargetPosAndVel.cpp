@@ -1123,22 +1123,23 @@ struct StateData
 	float PreviousEuler_y;
 	float PreviousEuler_z;
 	unsigned int fCurrentTime;
+    void Init();
 };
 
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-void MovementTweenerAgentTargetPosAndVel_StateData_Init(StateData* apThis)
+void StateData::Init()
 {
-	apThis->fCurrentTime = 0;
-	apThis->PreviousLocation_x = NiPoint3_ZERO;
-	apThis->PreviousLocation_y = NiPoint3_ZERO_y;
-	apThis->PreviousLocation_z = NiPoint3_ZERO_z;
-	apThis->PreviousEuler_x = NiPoint3_ZERO;
+	fCurrentTime = 0;
+	PreviousLocation_x = NiPoint3_ZERO;
+	PreviousLocation_y = NiPoint3_ZERO_y;
+	PreviousLocation_z = NiPoint3_ZERO_z;
+	PreviousEuler_x = NiPoint3_ZERO;
 	float v0 = NiPoint3_ZERO_y;
-	apThis->PreviousEuler_y = v0;
-	apThis->PreviousEuler_z = NiPoint3_ZERO_z;
+	PreviousEuler_y = v0;
+	PreviousEuler_z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_StateData_Init
 

@@ -89,6 +89,7 @@ struct NiMeshParticleSystem
 	char pad00[0x1a0];
 	unsigned int u1a0;
 	unsigned char m_bUpdateControllers;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -100,11 +101,11 @@ struct Arg1
 
 void NiParticleSystem_CopyMembers();
 
-void NiMeshParticleSystem_CopyMembers(NiMeshParticleSystem* apThis, Arg1* apArg1)
+void NiMeshParticleSystem::CopyMembers(Arg1* apArg1)
 {
 	NiParticleSystem_CopyMembers();
-	apArg1->u1a0 = apThis->u1a0;
-	unsigned char u1a42 = apThis->m_bUpdateControllers;
+	apArg1->u1a0 = u1a0;
+	unsigned char u1a42 = m_bUpdateControllers;
 	apArg1->u1a4 = (unsigned char)u1a42;
 }
 }   // namespace ns_NiMeshParticleSystem_CopyMembers

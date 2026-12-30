@@ -618,15 +618,16 @@ struct PlayerRegionState
     TESRegion* MyData_pLastKnownWeatherRegion;
     char pad50[0x18];
     void* MyDataLock;
+    void SaveGame(void* arg);
 };
 
-void PlayerRegionState_SaveGame(PlayerRegionState* self, void* arg)
+void PlayerRegionState::SaveGame(void* arg)
 {
-    ScopedLock lock((void*)&self->MyDataLock);
+    ScopedLock lock((void*)&MyDataLock);
 
-    BGSSaveGameBuffer_SaveFormID_TESForm(arg, self->MyData_pLastKnownWeatherRegion, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(arg, MyData_pLastKnownWeatherRegion, 0);
 
-    TESRegion* object = self->MyData_pLastKnownWeatherRegion;
+    TESRegion* object = MyData_pLastKnownWeatherRegion;
     if (object != 0)
         object = object->pCurrentWeather;
     BGSSaveGameBuffer_SaveFormID_TESForm(arg, object, 0);

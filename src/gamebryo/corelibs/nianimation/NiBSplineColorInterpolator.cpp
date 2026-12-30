@@ -23,6 +23,7 @@ struct NiBSplineColorInterpolator
 	unsigned int u38;
 	unsigned int u3c;
 	unsigned int m_kColorACPHandle;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -37,14 +38,14 @@ struct Arg1
 
 void NiBSplineInterpolator_CopyMembers();
 
-void NiBSplineColorInterpolator_CopyMembers(NiBSplineColorInterpolator* apThis, Arg1* apArg1)
+void NiBSplineColorInterpolator::CopyMembers(Arg1* apArg1)
 {
 	NiBSplineInterpolator_CopyMembers();
-	apArg1->u30 = apThis->u30;
-	apArg1->u34 = apThis->u34;
-	apArg1->u38 = apThis->u38;
-	apArg1->u3c = apThis->u3c;
-	unsigned int u402 = apThis->m_kColorACPHandle;
+	apArg1->u30 = u30;
+	apArg1->u34 = u34;
+	apArg1->u38 = u38;
+	apArg1->u3c = u3c;
+	unsigned int u402 = m_kColorACPHandle;
 	apArg1->u40 = u402;
 }
 }   // namespace ns_NiBSplineColorInterpolator_CopyMembers

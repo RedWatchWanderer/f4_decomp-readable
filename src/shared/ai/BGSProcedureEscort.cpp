@@ -2773,9 +2773,10 @@ namespace ns_BSPathingRequest_SetTraversalFlags {
 struct BSPathingRequest {
     char m_pad[0xdc];
     unsigned char ActorAttributes_ucTraversalFlags;
+    void SetTraversalFlags(unsigned char v);
 };
 
-void BSPathingRequest_SetTraversalFlags(BSPathingRequest* self, unsigned char v) { self->ActorAttributes_ucTraversalFlags = v; }
+void BSPathingRequest::SetTraversalFlags(unsigned char v) { ActorAttributes_ucTraversalFlags = v; }
 }   // namespace ns_BSPathingRequest_SetTraversalFlags
 
 // @f4 0x1406d1a10

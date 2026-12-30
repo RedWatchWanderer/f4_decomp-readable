@@ -859,16 +859,18 @@ void* TESObjectACTI_GetConditions(uint8_t* self)
 // @f4 0x140328b50
 namespace ns_TESObjectACTI_GetConditions_2 {
 struct Entry { uint32_t id; void* value; Entry* next; };
-struct TESObjectACTI { uint64_t u0; uint32_t u8, uC, u10; uint32_t key; };
+    struct TESObjectACTI { uint64_t u0; uint32_t u8, uC, u10; uint32_t key;
+    void* GetConditions();
+};
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 extern Entry* ConditionsMap_pTable;
 extern uint32_t ConditionsMap_uiSize;
 extern Entry* ConditionsMap_pTerminator;
 
 // src: PC_PDB_2019 0x140328b50
-void* TESObjectACTI_GetConditions_2(TESObjectACTI* self)
+void* TESObjectACTI::GetConditions()
 {
-    uint32_t key = self->key;
+    uint32_t key = this->key;
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     void* value = 0;
@@ -1876,6 +1878,7 @@ struct TESObjectACTI
 {
 	char pad00[0x14];
 	unsigned int iFormID;
+    void QReceiverData(RadioReceiverData* apArg1);
 };
 
 
@@ -1888,9 +1891,9 @@ struct RadioReceiverData
 
 extern HashTable0 RadioReceiverDataMap;
 
-void TESObjectACTI_QReceiverData(TESObjectACTI* apThis, RadioReceiverData* apArg1)
+void TESObjectACTI::QReceiverData(RadioReceiverData* apArg1)
 {
-	unsigned int u142 = apThis->iFormID;
+	unsigned int u142 = iFormID;
 	RadioReceiverData* hv0;
 	bool r0 = Get(RadioReceiverDataMap, u142, hv0);
 	if (r0)
@@ -2069,6 +2072,7 @@ struct TESObjectACTI
 {
     uint8_t  m_auGap00[0x14];
     uint32_t iFormID;      // +0x14
+    bool QRadioStartsActive();
 };
 
 // The value a map row points at: its enabled flag sits at +0x10.
@@ -2109,9 +2113,9 @@ static __forceinline bool FindEntry(uint32_t uiHash, uint32_t uiKey, MapEntry** 
 
 // Returns the enabled flag of the row this object names, true when absent.
 // src: reasoned name
-bool TESObjectACTI_QRadioStartsActive(TESObjectACTI* self)
+bool TESObjectACTI::QRadioStartsActive()
 {
-    uint32_t uiKey = self->iFormID;
+    uint32_t uiKey = iFormID;
 
     uint32_t uiHash;
     BSCRC32_GenerateCRC_2(&uiHash, uiKey, 0);
@@ -2194,6 +2198,7 @@ struct TESObjectACTI
 {
 	char pad00[0x14];
 	unsigned int iFormID;
+    unsigned char GetRadioDoesntPlayStatic();
 };
 
 struct Value1
@@ -2204,9 +2209,9 @@ struct Value1
 
 extern HashTable0 RadioReceiverDataMap;
 
-unsigned char TESObjectACTI_GetRadioDoesntPlayStatic(TESObjectACTI* apThis)
+unsigned char TESObjectACTI::GetRadioDoesntPlayStatic()
 {
-	unsigned int u142 = apThis->iFormID;
+	unsigned int u142 = iFormID;
 	Value1* hv0;
 	bool r0 = Get(RadioReceiverDataMap, u142, hv0);
 	if (r0)
@@ -2287,6 +2292,7 @@ struct TESObjectACTI
 {
 	char pad00[0x14];
 	unsigned int iFormID;
+    unsigned __int64 QRadioOutputOverride();
 };
 
 struct Value1
@@ -2296,9 +2302,9 @@ struct Value1
 
 extern HashTable0 RadioReceiverDataMap;
 
-unsigned __int64 TESObjectACTI_QRadioOutputOverride(TESObjectACTI* apThis)
+unsigned __int64 TESObjectACTI::QRadioOutputOverride()
 {
-	unsigned int u142 = apThis->iFormID;
+	unsigned int u142 = iFormID;
 	Value1* hv0;
 	bool r0 = Get(RadioReceiverDataMap, u142, hv0);
 	if (r0)
@@ -5762,12 +5768,13 @@ struct TESObjectACTI
 {
 	char pad00[0x140];
 	unsigned short uiFlags;
+    unsigned int QIsRadio();
 };
 
-unsigned int TESObjectACTI_QIsRadio(TESObjectACTI* apThis)
+unsigned int TESObjectACTI::QIsRadio()
 {
 
-	return (apThis->uiFlags >> 4) & 1;
+	return (uiFlags >> 4) & 1;
 }
 }   // namespace ns_TESObjectACTI_QIsRadio
 

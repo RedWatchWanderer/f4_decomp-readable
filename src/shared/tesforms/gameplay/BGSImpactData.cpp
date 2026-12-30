@@ -1257,10 +1257,11 @@ struct BGSImpactData {
     uint64_t unk58;
     uint64_t unk60;
     void* pDecalTextureSet;
+    void SetDecalTextureSet(void* value);
 };
 
-void BGSImpactData_SetDecalTextureSet(BGSImpactData* self, void* value) {
-    self->pDecalTextureSet = value;
+void BGSImpactData::SetDecalTextureSet(void* value) {
+    pDecalTextureSet = value;
 }
 }   // namespace ns_BGSImpactData_SetDecalTextureSet
 
@@ -1269,9 +1270,10 @@ namespace ns_BGSImpactData_SetExplosion {
 struct BGSImpactData {
     char m_pad_0x0[0x88];
     void* pExplosion;
+    void SetExplosion(void* v);
 };
 
-void BGSImpactData_SetExplosion(BGSImpactData* self, void* v) { self->pExplosion = v; }
+void BGSImpactData::SetExplosion(void* v) { pExplosion = v; }
 }   // namespace ns_BGSImpactData_SetExplosion
 
 // @f4 0x1404ac6c0
@@ -1279,9 +1281,10 @@ namespace ns_BGSImpactData_SetHazard {
 struct BGSImpactData {
     char m_pad_0x0[0x90];
     void* pHazard;
+    void SetHazard(void* v);
 };
 
-void BGSImpactData_SetHazard(BGSImpactData* self, void* v) { self->pHazard = v; }
+void BGSImpactData::SetHazard(void* v) { pHazard = v; }
 }   // namespace ns_BGSImpactData_SetHazard
 
 // @f4 0x1404ac6d0
@@ -1302,10 +1305,11 @@ struct BGSImpactData {
     uint64_t unk60;
     uint64_t pDecalTextureSet;
     void* pDecalTextureSet2;
+    void SetSecondaryDecalTextureSet(void* value);
 };
 
-void BGSImpactData_SetSecondaryDecalTextureSet(BGSImpactData* self, void* value) {
-    self->pDecalTextureSet2 = value;
+void BGSImpactData::SetSecondaryDecalTextureSet(void* value) {
+    pDecalTextureSet2 = value;
 }
 }   // namespace ns_BGSImpactData_SetSecondaryDecalTextureSet
 
@@ -1328,10 +1332,11 @@ struct BGSImpactData {
     uint64_t pDecalTextureSet;
     uint64_t pDecalTextureSet2;
     void* pSound1;
+    void SetSound1(void* value);
 };
 
-void BGSImpactData_SetSound1(BGSImpactData* self, void* value) {
-    self->pSound1 = value;
+void BGSImpactData::SetSound1(void* value) {
+    pSound1 = value;
 }
 }   // namespace ns_BGSImpactData_SetSound1
 
@@ -1340,9 +1345,10 @@ namespace ns_BGSImpactData_SetSound2 {
 struct BGSImpactData {
     char m_pad_0x0[0x80];
     void* pSound2;
+    void SetSound2(void* v);
 };
 
-void BGSImpactData_SetSound2(BGSImpactData* self, void* v) { self->pSound2 = v; }
+void BGSImpactData::SetSound2(void* v) { pSound2 = v; }
 }   // namespace ns_BGSImpactData_SetSound2
 
 // @f4 0x1429cfd70

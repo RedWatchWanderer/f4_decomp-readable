@@ -676,10 +676,11 @@ struct TESActorBaseData {
     uint64_t pDeathItem;
     uint64_t pVoiceType;
     void* pBaseTemplateForm;
+    void* QBaseTemplateForm();
 };
 
-void* TESActorBaseData_QBaseTemplateForm(TESActorBaseData* self) {
-    return self->pBaseTemplateForm;
+void* TESActorBaseData::QBaseTemplateForm() {
+    return pBaseTemplateForm;
 }
 }   // namespace ns_TESActorBaseData_QBaseTemplateForm
 
@@ -695,20 +696,21 @@ struct TESActorBaseData
     char pad018[0x18];
     void* pBaseTemplateForm;
     void** ppTemplateFormA;
+    void* GetTemplateForm(int aeFlag);
 };
 
-void* TESActorBaseData_GetTemplateForm(TESActorBaseData* self, int aeFlag)
+void* TESActorBaseData::GetTemplateForm(int aeFlag)
 {
     void* p = NULL;
     bool ok = true;
     if (aeFlag >= 0)
-        ok = (self->actorData_sTemplateUseFlags & (uint16_t)(1 << aeFlag)) != 0;
+        ok = (actorData_sTemplateUseFlags & (uint16_t)(1 << aeFlag)) != 0;
     if (ok)
     {
-        if (self->ppTemplateFormA)
-            p = self->ppTemplateFormA[aeFlag];
+        if (ppTemplateFormA)
+            p = ppTemplateFormA[aeFlag];
         if (!p)
-            p = self->pBaseTemplateForm;
+            p = pBaseTemplateForm;
     }
     return p;
 }
@@ -724,10 +726,11 @@ struct TESActorBaseData {
     uint64_t pDeathItem;
     uint64_t pVoiceType;
     void* pBaseTemplateForm;
+    void SetBaseTemplateForm(void* value);
 };
 
-void TESActorBaseData_SetBaseTemplateForm(TESActorBaseData* self, void* value) {
-    self->pBaseTemplateForm = value;
+void TESActorBaseData::SetBaseTemplateForm(void* value) {
+    pBaseTemplateForm = value;
 }
 }   // namespace ns_TESActorBaseData_SetBaseTemplateForm
 
@@ -963,6 +966,7 @@ struct TESActorBaseData
     char pad[0x40];
     TESGlobal* pLegendChance;   // 0x40
     void* pLegendTemplate;                // 0x48
+    bool ShouldCalcLegendary();
 };
 
 extern uint32_t uLegendaryRarity_uValue_str;
@@ -973,12 +977,12 @@ uint32_t PlayerCharacter_GetDifficultyLevel(void* p);
 void GamePlayFormulas_GetDifficultyLegendaryMultipliers(uint32_t id, float* a, float* b);
 uint32_t BSRandom_UnsignedInt_uint_2(uint32_t lo, uint32_t hi);
 
-bool TESActorBaseData_ShouldCalcLegendary(TESActorBaseData* self)
+bool TESActorBaseData::ShouldCalcLegendary()
 {
     float base = (float)uLegendaryRarity_uValue_str;
     float chance;
-    if (self->pLegendChance)
-        chance = self->pLegendChance->fValue;
+    if (pLegendChance)
+        chance = pLegendChance->fValue;
     else
         chance = 0.0f;
     float a = 1.0f;
@@ -988,7 +992,7 @@ bool TESActorBaseData_ShouldCalcLegendary(TESActorBaseData* self)
     ++uimundanecount;
     if (uimundanecount > (uint32_t)(int64_t)(b * base))
     {
-        if (self->pLegendTemplate && self->pLegendChance)
+        if (pLegendTemplate && pLegendChance)
         {
             if (!((float)BSRandom_UnsignedInt_uint_2(0, 100) >= chance))
             {
@@ -1777,12 +1781,13 @@ namespace ns_TESActorBaseData_AddChangeFlags {
 struct TESActorBaseData {
     uint8_t unknown0[0x1c];
     int iChangeFlags;
+    void AddChangeFlags(int value);
 };
 
 // Merges the incoming flags into the object's field.
-void TESActorBaseData_AddChangeFlags(TESActorBaseData* p, int value)
+void TESActorBaseData::AddChangeFlags(int value)
 {
-    p->iChangeFlags |= value;
+    iChangeFlags |= value;
 }
 }   // namespace ns_TESActorBaseData_AddChangeFlags
 
@@ -1795,12 +1800,13 @@ struct TESActorBaseData {
     uint64_t unk10;   // 0x10
     uint32_t unk18;   // 0x18
     uint32_t iChangeFlags;   // 0x1c
+    void RemoveChangeFlags(uint32_t mask);
 };
 
 // Clears the given flag bits.
-void TESActorBaseData_RemoveChangeFlags(TESActorBaseData* self, uint32_t mask)
+void TESActorBaseData::RemoveChangeFlags(uint32_t mask)
 {
-    self->iChangeFlags &= ~mask;
+    iChangeFlags &= ~mask;
 }
 }   // namespace ns_TESActorBaseData_RemoveChangeFlags
 
@@ -2042,15 +2048,16 @@ struct TESActorBaseData {
     uint32_t FactionsA_iAllocSize;
     uint32_t pad2;
     uint32_t FactionsA_iSize;
+    bool IsInFaction(uint64_t key);
 };
 
-bool TESActorBaseData_IsInFaction(TESActorBaseData* self, uint64_t key)
+bool TESActorBaseData::IsInFaction(uint64_t key)
 {
     Entry* last = 0;
     Entry* it = last;
-    uint32_t n = self->FactionsA_iSize;
+    uint32_t n = FactionsA_iSize;
     if (n != 0) {
-        it = self->FactionsA_pBuffer;
+        it = FactionsA_pBuffer;
         last = it + n;
     }
     bool found = false;
@@ -4116,10 +4123,11 @@ struct TESActorBaseData {
     uint32_t actorData_iActorBaseFlags;
     uint16_t actorData_sXPValueOffset;
     uint16_t actorData_sLevel;
+    unsigned int GetLevelExact();
 };
 
-unsigned int TESActorBaseData_GetLevelExact(TESActorBaseData* self) {
-    return self->actorData_sLevel;
+unsigned int TESActorBaseData::GetLevelExact() {
+    return actorData_sLevel;
 }
 }   // namespace ns_TESActorBaseData_GetLevelExact
 
@@ -4408,10 +4416,11 @@ struct TESActorBaseData {
     uint64_t unk00;
     uint32_t actorData_iActorBaseFlags;
     uint16_t actorData_sXPValueOffset;
+    unsigned int QXPValueOffset();
 };
 
-unsigned int TESActorBaseData_QXPValueOffset(TESActorBaseData* self) {
-    return self->actorData_sXPValueOffset;
+unsigned int TESActorBaseData::QXPValueOffset() {
+    return actorData_sXPValueOffset;
 }
 }   // namespace ns_TESActorBaseData_QXPValueOffset
 

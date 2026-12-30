@@ -618,10 +618,11 @@ namespace ns_TESLeveledList_SetChanceNone {
 struct TESLeveledList {
     uint8_t unknown0[42];
     bool cChanceNone;
+    void SetChanceNone(bool value);
 };
 
 // Stores the incoming value into the object's field.
-void TESLeveledList_SetChanceNone(TESLeveledList* p, bool value) { p->cChanceNone = value; }
+void TESLeveledList::SetChanceNone(bool value) { cChanceNone = value; }
 }   // namespace ns_TESLeveledList_SetChanceNone
 
 // @f4 0x14015b7a0
@@ -1248,6 +1249,7 @@ struct TESLeveledList
     void* pLeveledListA;
     void* pScriptAddedListA;
     uint8_t ucScriptListCount;
+    void LoadGame(BGSLoadFormBuffer* stream);
 };
 
 void TESLeveledList_RemoveAllScriptAddedLeveledObjects(TESLeveledList* table);
@@ -1258,12 +1260,12 @@ SavedForm* BGSLoadFormData_GetForm(BGSLoadFormData* reference);
 void TESLeveledList_AddScriptAddedLeveledObject(TESLeveledList* table, SavedForm* owner, uint16_t firstIndex,
                   uint16_t secondIndex, SavedForm* form);
 
-void TESLeveledList_LoadGame(TESLeveledList* table, BGSLoadFormBuffer* stream)
+void TESLeveledList::LoadGame(BGSLoadFormBuffer* stream)
 {
     if (stream->owner.iChangeFlags & 0x80000000u)
     {
-        if (table->ucScriptListCount > 0)
-            TESLeveledList_RemoveAllScriptAddedLeveledObjects(table);
+        if (ucScriptListCount > 0)
+            TESLeveledList_RemoveAllScriptAddedLeveledObjects(this);
 
         uint8_t remaining = 0;
         BGSLoadGameBuffer_LoadDataEndian(stream, &remaining, sizeof(remaining), sizeof(remaining));
@@ -1279,7 +1281,7 @@ void TESLeveledList_LoadGame(TESLeveledList* table, BGSLoadFormBuffer* stream)
             BGSLoadGameBuffer_LoadDataEndian(stream, &firstIndex, sizeof(firstIndex), sizeof(firstIndex));
             BGSLoadGameBuffer_LoadDataEndian(stream, &secondIndex, sizeof(secondIndex), sizeof(secondIndex));
             if (form)
-                TESLeveledList_AddScriptAddedLeveledObject(table, BGSLoadFormData_GetForm(&stream->owner), firstIndex, secondIndex, form);
+                TESLeveledList_AddScriptAddedLeveledObject(this, BGSLoadFormData_GetForm(&stream->owner), firstIndex, secondIndex, form);
         }
     }
 }
@@ -3068,10 +3070,11 @@ struct TESLeveledList {
     uint64_t unk00;
     uint64_t pChanceGlobal;
     void* pKeywordChanceA;
+    void* QKeywordChanceData();
 };
 
-void* TESLeveledList_QKeywordChanceData(TESLeveledList* self) {
-    return self->pKeywordChanceA;
+void* TESLeveledList::QKeywordChanceData() {
+    return pKeywordChanceA;
 }
 }   // namespace ns_TESLeveledList_QKeywordChanceData
 
@@ -3085,10 +3088,11 @@ struct TESLeveledList {
     uint64_t pScriptAddedListA;
     uint8_t ucScriptListCount;
     uint8_t ucBaseListCount;
+    unsigned int QLeveledListSize();
 };
 
-unsigned int TESLeveledList_QLeveledListSize(TESLeveledList* self) {
-    return self->ucBaseListCount;
+unsigned int TESLeveledList::QLeveledListSize() {
+    return ucBaseListCount;
 }
 }   // namespace ns_TESLeveledList_QLeveledListSize
 
@@ -3108,10 +3112,11 @@ struct TESLeveledList {
     uint64_t pLeveledListA;
     uint64_t pScriptAddedListA;
     uint8_t ucScriptListCount;
+    unsigned int QScriptAddedListSize();
 };
 
-unsigned int TESLeveledList_QScriptAddedListSize(TESLeveledList* self) {
-    return self->ucScriptListCount;
+unsigned int TESLeveledList::QScriptAddedListSize() {
+    return ucScriptListCount;
 }
 }   // namespace ns_TESLeveledList_QScriptAddedListSize
 

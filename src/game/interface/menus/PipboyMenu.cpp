@@ -1479,13 +1479,14 @@ struct GlobalState {
 struct PipboyMenu {
     uint8_t unk000[0x258];
     uint8_t DisableInputCounter;
+    bool ShouldProcessInput();
 };
 
 extern GlobalState* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 
-bool PipboyMenu_ShouldProcessInput(PipboyMenu* obj)
+bool PipboyMenu::ShouldProcessInput()
 {
-    if (obj->DisableInputCounter > 0)
+    if (DisableInputCounter > 0)
         goto fail;
 
     {

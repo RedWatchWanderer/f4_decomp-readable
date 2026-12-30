@@ -3363,12 +3363,13 @@ namespace ns_Scaleform_Render_RenderQueueItem_GetInterface {
 struct RenderQueueItem
 {
     uint64_t pImpl; // 0x00
+    uint64_t GetInterface() const;
 };
 
 // Returns the 64-bit field at offset 0x0.
-uint64_t Scaleform_Render_RenderQueueItem_GetInterface(const RenderQueueItem* object)
+uint64_t RenderQueueItem::GetInterface() const
 {
-    return object->pImpl;
+    return pImpl;
 }
 }   // namespace ns_Scaleform_Render_RenderQueueItem_GetInterface
 
@@ -3433,10 +3434,11 @@ struct HAL {
     void* f20;
     void* f28;
     char value30;
+    void* GetProfiler();
 };
 
-void* Scaleform_Render_HAL_GetProfiler(HAL* self) {
-    return &self->value30;
+void* HAL::GetProfiler() {
+    return &value30;
 }
 }   // namespace ns_Scaleform_Render_HAL_GetProfiler
 
@@ -3596,12 +3598,14 @@ public:
 	virtual void V9();
 	char pad08[0x1f8];
 	Member200_Object k200;
+public:
+    void* GetUVP();
 };
 
-void* Scaleform_Render_MatrixState_GetUVP_Render_HAL(MatrixState* apThis)
+void* MatrixState::GetUVP()
 {
-	apThis->V9();
-	return &apThis->k200;
+	V9();
+	return &k200;
 }
 }   // namespace ns_Scaleform_Render_MatrixState_GetUVP_Render_HAL
 
@@ -4595,13 +4599,14 @@ struct HAL
     MatrixState* target;
     uint8_t unk030[0x1c0];
     void* unk1f0;
+    void PushView3D(SourceData* source);
 };
 
 void Scaleform_ArrayData_PushBack_Matrix3x4(void* arg);
 
-void Scaleform_Render_HAL_PushView3D(HAL* owner, SourceData* source)
+void HAL::PushView3D(SourceData* source)
 {
-    MatrixState* target = owner->target;
+    MatrixState* target = this->target;
     target->values[0] = source->values[0];
     target->values[1] = source->values[1];
     target->values[2] = source->values[2];
@@ -4615,10 +4620,10 @@ void Scaleform_Render_HAL_PushView3D(HAL* owner, SourceData* source)
     target->values[10] = source->values[10];
     target->values[11] = source->values[11];
 
-    void* other = *(void**)((char*)owner + 0x28);
+    void* other = *(void**)((char*)this + 0x28);
     ((MatrixState*)other)->flag280 = 1;
 
-    Scaleform_ArrayData_PushBack_Matrix3x4(&owner->unk1f0);
+    Scaleform_ArrayData_PushBack_Matrix3x4(&unk1f0);
 }
 }   // namespace ns_Scaleform_Render_HAL_PushView3D
 
@@ -6380,12 +6385,13 @@ struct RenderQueueProcessor
     void*    Queue;   // 0x20
     uint32_t QueueMode;   // 0x28
     uint32_t QueuePrepareFilter;   // 0x2c
+    void SetQueuePrepareFilter(uint32_t value);
 };
 
 // Stores the given state word.
-void Scaleform_Render_RenderQueueProcessor_SetQueuePrepareFilter(RenderQueueProcessor* self, uint32_t value)
+void RenderQueueProcessor::SetQueuePrepareFilter(uint32_t value)
 {
-    self->QueuePrepareFilter = value;
+    QueuePrepareFilter = value;
 }
 }   // namespace ns_Scaleform_Render_RenderQueueProcessor_SetQueuePrepareFilter
 
@@ -6401,28 +6407,29 @@ struct Viewport
     int32_t Height;
     uint8_t unknown018[0x10];
     uint32_t Flags;
+    void SetStereoViewport(uint32_t type);
 };
 
-void Scaleform_Render_Viewport_SetStereoViewport(Viewport* object, uint32_t type)
+void Viewport::SetStereoViewport(uint32_t type)
 {
-    switch (object->Flags & 0xc0)
+    switch (Flags & 0xc0)
     {
     case 0x40:
-        object->Height >>= 1;
-        object->Top >>= 1;
+        Height >>= 1;
+        Top >>= 1;
         if (type == 2)
         {
-            int32_t half = object->BufferHeight >> 1;
-            object->Top += half;
+            int32_t half = BufferHeight >> 1;
+            Top += half;
         }
         break;
     case 0x80:
-        object->Width >>= 1;
-        object->Left >>= 1;
+        Width >>= 1;
+        Left >>= 1;
         if (type == 2)
         {
-            int32_t half = object->BufferWidth >> 1;
-            object->Left += half;
+            int32_t half = BufferWidth >> 1;
+            Left += half;
         }
         break;
     }
@@ -7160,13 +7167,14 @@ struct HAL
     uint8_t unk00[0x240];
     Object* entries;
     uint64_t count;
+    uint32_t getLastBlendModeOrDefault();
 };
 
-uint32_t Scaleform_Render_HAL_getLastBlendModeOrDefault(HAL* owner)
+uint32_t HAL::getLastBlendModeOrDefault()
 {
-    const uint64_t* __restrict countPtr = &owner->count;
+    const uint64_t* __restrict countPtr = &count;
     if (*countPtr >= 1)
-        return ((Object*)((uint8_t*)(owner->count << 5) + (uintptr_t)owner->entries - 0x20))->object->value;
+        return ((Object*)((uint8_t*)(count << 5) + (uintptr_t)entries - 0x20))->object->value;
     return 1;
 }
 }   // namespace ns_Scaleform_Render_HAL_getLastBlendModeOrDefault
@@ -7404,28 +7412,29 @@ struct MatrixState
     uint8_t interpolationState[0x164];
     uint32_t S3DDisplay;
     StereoImplBase* S3DImpl;
+    Transform* updateStereoProjection(float time);
 };
 
-Transform* Scaleform_Render_MatrixState_updateStereoProjection(MatrixState* animation, float time)
+Transform* MatrixState::updateStereoProjection(float time)
 {
-    if (animation->S3DDisplay && animation->S3DImpl)
+    if (S3DDisplay && S3DImpl)
     {
-        StereoImplBase* evaluator = animation->S3DImpl;
-        float offset = -animation->timeOffset;
-        if (animation->S3DDisplay == 1)
+        StereoImplBase* evaluator = S3DImpl;
+        float offset = -timeOffset;
+        if (S3DDisplay == 1)
         {
-            Transform* output = &animation->Proj3DLeft;
-            evaluator->methods->Evaluate(evaluator, &animation->Proj3D, offset, output, 0, time);
+            Transform* output = &Proj3DLeft;
+            evaluator->methods->Evaluate(evaluator, &Proj3D, offset, output, 0, time);
             return output;
         }
-        if (animation->S3DDisplay == 2)
+        if (S3DDisplay == 2)
         {
-            Transform* output = &animation->Proj3DRight;
-            evaluator->methods->Evaluate(evaluator, &animation->Proj3D, offset, 0, output, time);
+            Transform* output = &Proj3DRight;
+            evaluator->methods->Evaluate(evaluator, &Proj3D, offset, 0, output, time);
             return output;
         }
     }
-    return &animation->Proj3D;
+    return &Proj3D;
 }
 }   // namespace ns_Scaleform_Render_MatrixState_updateStereoProjection
 

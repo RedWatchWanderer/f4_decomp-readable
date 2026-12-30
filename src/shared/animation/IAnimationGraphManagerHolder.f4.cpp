@@ -1097,6 +1097,7 @@ struct BSAnimationGraphManager {
     SmallPtrArray spGraphA;
     char pad1[0xc8 - 0x40 - sizeof(SmallPtrArray)];
     BSSpinLock lock;
+    void ForEachAnimationGraph(SetValueFunctor* functor);
 };
 
 extern __declspec(thread) int etMemContextS;
@@ -1114,11 +1115,11 @@ struct ContextScope {
     int saved;
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_int(BSAnimationGraphManager* manager, SetValueFunctor* functor) {
+void BSAnimationGraphManager::ForEachAnimationGraph(SetValueFunctor* functor) {
     ContextScope scope;
-    LockGuard guard(&manager->lock);
-    for (uint32_t i = 0; i < manager->spGraphA.size; ++i) {
-        GraphObject* graph = manager->spGraphA.begin()[i];
+    LockGuard guard(&lock);
+    for (uint32_t i = 0; i < spGraphA.size; ++i) {
+        GraphObject* graph = spGraphA.begin()[i];
         if (graph) {
             bool result = BShkbAnimationGraph_SetVariableImpl_int(graph, functor, functor->value);
             functor->changed = result || functor->changed;

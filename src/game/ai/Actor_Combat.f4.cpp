@@ -4207,11 +4207,12 @@ struct Actor {
     uint64_t pEditorLocForm;
     uint64_t pEditorLocation;
     void* pCurrentProcess;
+    uint32_t ForEachAttackState(void* target);
 };
 
-uint32_t Actor_ForEachAttackState_lambda_96379718(Actor* self, void* target)
+uint32_t Actor::ForEachAttackState(void* target)
 {
-    void* table = self->pCurrentProcess;
+    void* table = pCurrentProcess;
     bool found = false;
     EntryFilter filter = { &found, target };
     uint8_t kind = 0x2b;
@@ -4231,9 +4232,9 @@ uint32_t Actor_ForEachAttackState_lambda_96379718(Actor* self, void* target)
     if (lock) {
         lock->Unlock();
     }
-    if (result == 1 && !found && (self->flags & 0xe000000)) {
+    if (result == 1 && !found && (flags & 0xe000000)) {
         TypeHandle_BGSObjectInstance_ctor_TESForm handle(0, 0);
-        switch ((self->flags >> 25) & 7) {
+        switch ((flags >> 25) & 7) {
         case 8: case 9: case 10: case 11: case 12:
         case 13: case 14: case 15: case 16: case 17:
             return 0;

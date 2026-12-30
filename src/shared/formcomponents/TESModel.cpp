@@ -740,6 +740,7 @@ struct TESModel
     void* pMaterialsA;             // +0x18
     char pad20[0x0B];
     unsigned char NumMaterials;   // +0x2B
+    void QueueMaterials(BuildContext* ctx);
 };
 
 void* BSMaterialDB_QueuedHandles_ctor(void* aObject, int aValue, void* aSource);
@@ -753,9 +754,9 @@ void BSMaterialDB_QueuedHandles_AddRequest(void* aObject, void* aElement, bool a
 
 // Builds one cached object for each entry and feeds it the element.
 // src: reasoned name
-void TESModel_QueueMaterials(TESModel* self, BuildContext* ctx)
+void TESModel::QueueMaterials(BuildContext* ctx)
 {
-    for (unsigned int i = 0; i < self->NumMaterials; ++i)
+    for (unsigned int i = 0; i < NumMaterials; ++i)
     {
         if (!ctx->m_pCached)
         {
@@ -780,7 +781,7 @@ void TESModel_QueueMaterials(TESModel* self, BuildContext* ctx)
                 }
             }
         }
-        BSMaterialDB_QueuedHandles_AddRequest(ctx->m_pCached, &((Element12*)self->pMaterialsA)[i], 1);
+        BSMaterialDB_QueuedHandles_AddRequest(ctx->m_pCached, &((Element12*)pMaterialsA)[i], 1);
     }
 }
 }   // namespace ns_TESModel_QueueMaterials

@@ -412,8 +412,9 @@ struct NiDefaultAVObjectPalette {
     char m_pad_0x0[0x1c];
     int m_kHash_uiSize;
     int m_kHash_uiFree;
+    int GetObjectCount();
 };
-int NiDefaultAVObjectPalette_GetObjectCount(NiDefaultAVObjectPalette* self) { return self->m_kHash_uiSize - self->m_kHash_uiFree; }
+int NiDefaultAVObjectPalette::GetObjectCount() { return m_kHash_uiSize - m_kHash_uiFree; }
 }   // namespace ns_NiDefaultAVObjectPalette_GetObjectCount
 
 // @f4 0x141bc0940

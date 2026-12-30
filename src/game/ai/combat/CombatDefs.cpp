@@ -77,21 +77,22 @@ struct BGSSaveGameBuffer {
 struct CombatRange {
     float fMinRange;
     float fMaxRange;
+    void SaveGame(BGSSaveGameBuffer* buffer);
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t newSize);
 
-void CombatRange_SaveGame(CombatRange* pair, BGSSaveGameBuffer* buffer)
+void CombatRange::SaveGame(BGSSaveGameBuffer* buffer)
 {
     uint32_t newPosition = buffer->iBufferPosition + 4;
-    float x = pair->fMinRange;
+    float x = fMinRange;
     if (newPosition > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
     *reinterpret_cast<float*>(buffer->Buffer + buffer->iBufferPosition) = x;
     buffer->iBufferPosition = newPosition;
 
     newPosition += 4;
-    float y = pair->fMaxRange;
+    float y = fMaxRange;
     if (newPosition > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
     *reinterpret_cast<float*>(buffer->Buffer + buffer->iBufferPosition) = y;
@@ -105,15 +106,16 @@ namespace ns_CombatRange_LoadGame {
 struct CombatRange {
     uint32_t fMinRange;   // 00
     uint32_t fMaxRange;  // 04
+    void LoadGame(void* stream);
 };
 
 void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, uint32_t size, uint32_t count);  // writes the data
 
 // src: reasoned name (one instance of a save template). Writes both 4-byte values to the stream.
-void CombatRange_LoadGame(CombatRange* values, void* stream)
+void CombatRange::LoadGame(void* stream)
 {
-    BGSLoadGameBuffer_LoadDataEndian(stream, &values->fMinRange, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &values->fMaxRange, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &fMinRange, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &fMaxRange, 4, 4);
 }
 }   // namespace ns_CombatRange_LoadGame
 

@@ -101,25 +101,26 @@ struct BGSAIOperationsMeter
     uint32_t uiEnumRefsDeniedThisFrame;
     uint32_t uiEnumRefsDeniedTotal;
     uint32_t uiUpdateDetectionsAllowedThisFrame;
+    void NewFrame();
 };
 
-void BGSAIOperationsMeter_NewFrame(BGSAIOperationsMeter* state)
+void BGSAIOperationsMeter::NewFrame()
 {
-    uint32_t high = state->uiPathRequestsAllowedThisFrame;
-    if (state->uiMaxPathRequestsAllowed > high)
-        high = state->uiMaxPathRequestsAllowed;
-    state->uiMaxPathRequestsAllowed = high;
+    uint32_t high = uiPathRequestsAllowedThisFrame;
+    if (uiMaxPathRequestsAllowed > high)
+        high = uiMaxPathRequestsAllowed;
+    uiMaxPathRequestsAllowed = high;
 
-    if (state->uiPathRequestsDeniedThisFrame > 0)
-        ++state->uiPathRequestsAllowedPerFrame;
+    if (uiPathRequestsDeniedThisFrame > 0)
+        ++uiPathRequestsAllowedPerFrame;
     else
-        state->uiPathRequestsAllowedPerFrame = iPathRequestsAllowedPerFrame_uValue_str;
+        uiPathRequestsAllowedPerFrame = iPathRequestsAllowedPerFrame_uValue_str;
 
-    state->uiPathRequestsAllowedThisFrame = 0;
-    state->uiPathRequestsDeniedThisFrame = 0;
-    state->uiEnumRefsAllowedThisFrame = 0;
-    state->uiEnumRefsDeniedThisFrame = 0;
-    state->uiUpdateDetectionsAllowedThisFrame = 0;
+    uiPathRequestsAllowedThisFrame = 0;
+    uiPathRequestsDeniedThisFrame = 0;
+    uiEnumRefsAllowedThisFrame = 0;
+    uiEnumRefsDeniedThisFrame = 0;
+    uiUpdateDetectionsAllowedThisFrame = 0;
 }
 }   // namespace ns_BGSAIOperationsMeter_NewFrame
 
@@ -155,10 +156,11 @@ namespace ns_BGSAIOperationsMeter_LogPathing {
 struct BGSAIOperationsMeter {
     uint8_t unknown0[4];
     int uiPathRequestsAllowedThisFrame;
+    void LogPathing();
 };
 
 // Updates the object's field in place.
-void BGSAIOperationsMeter_LogPathing(BGSAIOperationsMeter* p) { p->uiPathRequestsAllowedThisFrame++; }
+void BGSAIOperationsMeter::LogPathing() { uiPathRequestsAllowedThisFrame++; }
 }   // namespace ns_BGSAIOperationsMeter_LogPathing
 
 // @f4 0x1406a2e00
@@ -170,17 +172,18 @@ struct BGSAIOperationsMeter {
     uint32_t uiPathRequestsDeniedThisFrame;
     uint8_t pad10[0x4];
     uint32_t uiPathRequestsDeniedTotal;
+    bool CheckAndLogPermissionForPathing();
 };
 
-bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(BGSAIOperationsMeter* obj)
+bool BGSAIOperationsMeter::CheckAndLogPermissionForPathing()
 {
-    uint32_t cur = obj->uiPathRequestsAllowedThisFrame;
-    bool ok = cur < obj->uiPathRequestsAllowedPerFrame;
+    uint32_t cur = uiPathRequestsAllowedThisFrame;
+    bool ok = cur < uiPathRequestsAllowedPerFrame;
     if (ok) {
-        obj->uiPathRequestsAllowedThisFrame = cur + 1;
+        uiPathRequestsAllowedThisFrame = cur + 1;
     } else {
-        obj->uiPathRequestsDeniedThisFrame++;
-        obj->uiPathRequestsDeniedTotal++;
+        uiPathRequestsDeniedThisFrame++;
+        uiPathRequestsDeniedTotal++;
     }
     return ok;
 }
@@ -195,15 +198,16 @@ struct BGSAIOperationsMeter
     uint32_t uiEnumRefsAllowedPerFrame;
     uint32_t uiEnumRefsDeniedThisFrame;
     uint32_t uiEnumRefsDeniedTotal;
+    bool CheckPermissionForEnumRefs();
 };
 
-bool BGSAIOperationsMeter_CheckPermissionForEnumRefs(BGSAIOperationsMeter* counter)
+bool BGSAIOperationsMeter::CheckPermissionForEnumRefs()
 {
-    bool limitExceeded = counter->uiEnumRefsAllowedThisFrame < counter->uiEnumRefsAllowedPerFrame;
+    bool limitExceeded = uiEnumRefsAllowedThisFrame < uiEnumRefsAllowedPerFrame;
     if (!limitExceeded)
     {
-        ++counter->uiEnumRefsDeniedThisFrame;
-        ++counter->uiEnumRefsDeniedTotal;
+        ++uiEnumRefsDeniedThisFrame;
+        ++uiEnumRefsDeniedTotal;
     }
     return limitExceeded;
 }
@@ -215,10 +219,11 @@ namespace ns_BGSAIOperationsMeter_LogEnumRefs {
 struct BGSAIOperationsMeter {
     uint8_t unknown0[28];
     int uiEnumRefsAllowedThisFrame;
+    void LogEnumRefs();
 };
 
 // Updates the object's field in place.
-void BGSAIOperationsMeter_LogEnumRefs(BGSAIOperationsMeter* p) { p->uiEnumRefsAllowedThisFrame++; }
+void BGSAIOperationsMeter::LogEnumRefs() { uiEnumRefsAllowedThisFrame++; }
 }   // namespace ns_BGSAIOperationsMeter_LogEnumRefs
 
 // @f4 0x1406a2e50
@@ -256,10 +261,11 @@ namespace ns_BGSAIOperationsMeter_LogUpdateDetection {
 struct BGSAIOperationsMeter {
     uint8_t unknown0[44];
     int uiUpdateDetectionsAllowedThisFrame;
+    void LogUpdateDetection();
 };
 
 // Updates the object's field in place.
-void BGSAIOperationsMeter_LogUpdateDetection(BGSAIOperationsMeter* p) { p->uiUpdateDetectionsAllowedThisFrame++; }
+void BGSAIOperationsMeter::LogUpdateDetection() { uiUpdateDetectionsAllowedThisFrame++; }
 }   // namespace ns_BGSAIOperationsMeter_LogUpdateDetection
 
 // @f4 0x1406a2e80

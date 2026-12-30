@@ -238,6 +238,7 @@ struct BSGrabIKNote
 	unsigned int u18;
 	unsigned int u1c;
 	unsigned int eState;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -250,12 +251,12 @@ struct Arg1
 
 void BSAnimNote_CopyMembers();
 
-void BSGrabIKNote_CopyMembers(BSGrabIKNote* apThis, Arg1* apArg1)
+void BSGrabIKNote::CopyMembers(Arg1* apArg1)
 {
 	BSAnimNote_CopyMembers();
-	apArg1->u18 = apThis->u18;
-	apArg1->u1c = apThis->u1c;
-	unsigned int u202 = apThis->eState;
+	apArg1->u18 = u18;
+	apArg1->u1c = u1c;
+	unsigned int u202 = eState;
 	apArg1->u20 = u202;
 }
 }   // namespace ns_BSGrabIKNote_CopyMembers

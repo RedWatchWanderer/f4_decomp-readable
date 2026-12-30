@@ -499,6 +499,7 @@ struct StaticAvoidNodeManager {
   char mapState[0x14];
   Entry *entries;
   BSSpinLock lock;
+    bool IsLocationInAvoidNode(const NiPoint3 &point);
 };
 inline Iterator::Iterator(const StaticAvoidNodeManager &t, Position position)
     : entry(0), limit(0) {
@@ -514,12 +515,12 @@ inline Iterator::Iterator(const StaticAvoidNodeManager &t, Position position)
   }
 }
 
-bool StaticAvoidNodeManager_IsLocationInAvoidNode(StaticAvoidNodeManager *table, const NiPoint3 &point) {
+bool StaticAvoidNodeManager::IsLocationInAvoidNode(const NiPoint3 &point) {
   bool found = false;
-  if (table->capacity - table->freeCount) {
-    TableGuard guard(table->lock);
-    for (Iterator it(*table, Iterator::First);
-         it != Iterator(*table, Iterator::End) && !found; ++it) {
+  if (capacity - freeCount) {
+    TableGuard guard(lock);
+    for (Iterator it(*this, Iterator::First);
+         it != Iterator(*this, Iterator::End) && !found; ++it) {
       StaticAvoidNodeArray *set = 0;
       if (it.operator->())
         set = it->spheres;

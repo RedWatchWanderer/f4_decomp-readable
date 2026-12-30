@@ -195,13 +195,14 @@ struct FleePackage
 {
     uint8_t pad0[0xc8];
     unsigned char mc8; // +0xc8
+    void AddAvoidedRef();
 };
 
 void AddUnique_BSPointerHandle_TESObjectREFR(void*);
 
-void FleePackage_AddAvoidedRef(FleePackage* apArg1)
+void FleePackage::AddAvoidedRef()
 {
-    AddUnique_BSPointerHandle_TESObjectREFR(&apArg1->mc8);
+    AddUnique_BSPointerHandle_TESObjectREFR(&mc8);
 }
 }   // namespace ns_FleePackage_AddAvoidedRef
 

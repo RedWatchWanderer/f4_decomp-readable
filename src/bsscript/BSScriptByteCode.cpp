@@ -95,6 +95,7 @@ struct Argument
 {
     int m0; // +0x0
     unsigned char m4; // +0x4
+    void GetVarName(void* apArg2);
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -105,9 +106,9 @@ void BSFixedString_operator_assign(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void BSScript_ByteCode_Argument_GetVarName(Argument* apArg1, void* apArg2)
+void Argument::GetVarName(void* apArg2)
 {
-    if (apArg1->m0 != 1)
+    if (m0 != 1)
     {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
@@ -118,7 +119,7 @@ void BSScript_ByteCode_Argument_GetVarName(Argument* apArg1, void* apArg2)
         BSFixedString_operator_assign(apArg2, BSFixedString_QEmptyString_empty);
         return;
     }
-    BSFixedString_operator_assign(apArg2, &apArg1->m4);
+    BSFixedString_operator_assign(apArg2, &m4);
 }
 }   // namespace ns_BSScript_ByteCode_Argument_GetVarName
 
@@ -156,6 +157,7 @@ struct Argument
 {
     int m0; // +0x0
     unsigned char m4; // +0x4
+    void GetTypeName(void* apArg2);
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -166,9 +168,9 @@ void BSFixedString_operator_assign(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void BSScript_ByteCode_Argument_GetTypeName(Argument* apArg1, void* apArg2)
+void Argument::GetTypeName(void* apArg2)
 {
-    if (apArg1->m0 != 8)
+    if (m0 != 8)
     {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
@@ -179,7 +181,7 @@ void BSScript_ByteCode_Argument_GetTypeName(Argument* apArg1, void* apArg2)
         BSFixedString_operator_assign(apArg2, BSFixedString_QEmptyString_empty);
         return;
     }
-    BSFixedString_operator_assign(apArg2, &apArg1->m4);
+    BSFixedString_operator_assign(apArg2, &m4);
 }
 }   // namespace ns_BSScript_ByteCode_Argument_GetTypeName
 
@@ -188,15 +190,16 @@ namespace ns_BSScript_ByteCode_Argument_GetIntLiteral {
 struct Argument {
     uint32_t type;   // 00
     uint32_t value;  // 04
+    void GetIntLiteral(uint32_t* result) const;
 };
 
 // The value when the variant holds type 3, otherwise 0.
-void BSScript_ByteCode_Argument_GetIntLiteral(const Argument* variant, uint32_t* result)
+void Argument::GetIntLiteral(uint32_t* result) const
 {
-    if (variant->type != 3) {
+    if (type != 3) {
         *result = 0;
     } else {
-        *result = variant->value;
+        *result = value;
     }
 }
 }   // namespace ns_BSScript_ByteCode_Argument_GetIntLiteral
@@ -206,15 +209,16 @@ namespace ns_BSScript_ByteCode_Argument_GetFloatLiteral {
 struct Argument {
     uint32_t type;   // 00
     uint32_t value;  // 04
+    void GetFloatLiteral(uint32_t* result) const;
 };
 
 // The value when the variant holds type 4, otherwise 0.
-void BSScript_ByteCode_Argument_GetFloatLiteral(const Argument* variant, uint32_t* result)
+void Argument::GetFloatLiteral(uint32_t* result) const
 {
-    if (variant->type != 4) {
+    if (type != 4) {
         *result = 0;
     } else {
-        *result = variant->value;
+        *result = value;
     }
 }
 }   // namespace ns_BSScript_ByteCode_Argument_GetFloatLiteral
@@ -224,12 +228,13 @@ namespace ns_BSScript_ByteCode_Argument_GetBoolLiteral {
 struct Argument {
     uint32_t kType;   // 00
     uint32_t value;  // 04
+    void GetBoolLiteral(bool* result) const;
 };
 
 // True when the variant holds type 5 with a non-zero value.
-void BSScript_ByteCode_Argument_GetBoolLiteral(const Argument* variant, bool* result)
+void Argument::GetBoolLiteral(bool* result) const
 {
-    if (variant->kType == 5 && variant->value) {
+    if (kType == 5 && value) {
         *result = true;
         return;
     }
@@ -242,13 +247,14 @@ namespace ns_BSScript_ByteCode_Argument_GetLocalVarIndex {
 struct Argument {
     uint32_t type;   // 00
     uint32_t value;  // 04
+    void GetLocalVarIndex(uint32_t* result) const;
 };
 
 // The value when the variant holds type 6, otherwise -1.
-void BSScript_ByteCode_Argument_GetLocalVarIndex(const Argument* variant, uint32_t* result)
+void Argument::GetLocalVarIndex(uint32_t* result) const
 {
-    if (variant->type == 6) {
-        *result = variant->value;
+    if (type == 6) {
+        *result = value;
         return;
     }
     *result = 0xFFFFFFFF;
@@ -260,13 +266,14 @@ namespace ns_BSScript_ByteCode_Argument_GetMemberVarIndex {
 struct Argument {
     uint32_t type;   // 00
     uint32_t value;  // 04
+    void GetMemberVarIndex(uint32_t* result) const;
 };
 
 // The value when the variant holds type 7, otherwise -1.
-void BSScript_ByteCode_Argument_GetMemberVarIndex(const Argument* variant, uint32_t* result)
+void Argument::GetMemberVarIndex(uint32_t* result) const
 {
-    if (variant->type == 7) {
-        *result = variant->value;
+    if (type == 7) {
+        *result = value;
         return;
     }
     *result = 0xFFFFFFFF;

@@ -3370,14 +3370,15 @@ struct BSFlattenedBoneRef
 {
     Owner* spBaseObj;
     int iBone;
+    char* GetWorldTransform();
 };
 
-char* BSFlattenedBoneRef_GetWorldTransform(BSFlattenedBoneRef* self)
+char* BSFlattenedBoneRef::GetWorldTransform()
 {
-    Owner* p = self->spBaseObj;
+    Owner* p = spBaseObj;
     if (p != NULL)
     {
-        int index = self->iBone;
+        int index = iBone;
         if (index >= 0)
         {
             Entry* e = (Entry*)(p->m_pTable + (long long)index * 0xA0);
@@ -4211,19 +4212,21 @@ public:
     void* unk00;
     void* spRoot;
     NiAVObject* spAttaching;
+public:
+    void SetAttaching(NiAVObject* nextObj);
 };
 
-void BSAttachTechniques_AttachTechniqueInput_SetAttaching(AttachTechniqueInput* self, NiAVObject* nextObj)
+void AttachTechniqueInput::SetAttaching(NiAVObject* nextObj)
 {
     if (nextObj != NULL)
         _InterlockedIncrement(&nextObj->refCount);
 
-    NiAVObject* prevObj = self->spAttaching;
+    NiAVObject* prevObj = spAttaching;
     if (prevObj != nextObj)
     {
         if (nextObj != NULL)
             _InterlockedIncrement(&nextObj->refCount);
-        self->spAttaching = nextObj;
+        spAttaching = nextObj;
         if (prevObj != NULL)
         {
             uint32_t newCount = _InterlockedDecrement(&prevObj->refCount);

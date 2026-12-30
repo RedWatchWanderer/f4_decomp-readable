@@ -950,10 +950,11 @@ namespace ns_BGSCraftingUseSound_SetCraftingUseSound {
 struct BGSCraftingUseSound {
     uint64_t unk00;
     void* pCraftingUseSound;
+    void SetCraftingUseSound(void* value);
 };
 
-void BGSCraftingUseSound_SetCraftingUseSound(BGSCraftingUseSound* self, void* value) {
-    self->pCraftingUseSound = value;
+void BGSCraftingUseSound::SetCraftingUseSound(void* value) {
+    pCraftingUseSound = value;
 }
 }   // namespace ns_BGSCraftingUseSound_SetCraftingUseSound
 

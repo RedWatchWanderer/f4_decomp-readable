@@ -7093,6 +7093,7 @@ struct CombatPathT
     void* pUnk80;                // +0x80
     void* pUnk88;                // +0x88
     BSTSmartPointer<BSPathingRequest> spRequest;  // +0x90
+    bool QueueRequest();
 };
 
 
@@ -7105,13 +7106,13 @@ extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;  // 
 // src: PDB 1.10.155
 // CombatPathT<CombatPath,CombatPathRequestWeightedMultiGoal,CombatPathDestinationRefs>::QueueRequest:
 // hands a copy of the pathing request to the manager and reports whether it was queued.
-bool CombatPathT_QueueRequest_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(CombatPathT* apPath)
+bool CombatPathT::QueueRequest()
 {
-    BSPathingRequest* pRequest = apPath->spRequest.pPtr;
+    BSPathingRequest* pRequest = spRequest.pPtr;
     if (pRequest != nullptr) {
         _InterlockedIncrement((long*)&pRequest->m_uiRefCount);
     }
-    bool bQueued = CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath,
+    bool bQueued = CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this,
                                  (const BSTSmartPointer<BSPathingRequest>*)&pRequest);
     if (pRequest != nullptr) {
         BSPathingRequest* pQueued = pRequest;

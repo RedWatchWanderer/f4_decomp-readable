@@ -752,14 +752,15 @@ struct BSLightingShaderPropertyFloatController {
     void* m_spNext;
     void* m_spInterpolator;
     uint32_t uiType;
+    float* QTarget();
 };
 
 extern uint32_t BSLightingShaderPropertyFloatController_uiFloatOffsetTableA[];
 
 // The value of this controller's type inside its target's value block.
-float* BSLightingShaderPropertyFloatController_QTarget(BSLightingShaderPropertyFloatController* self)
+float* BSLightingShaderPropertyFloatController::QTarget()
 {
-    return self->m_pkTarget->values + BSLightingShaderPropertyFloatController_uiFloatOffsetTableA[self->uiType];
+    return m_pkTarget->values + BSLightingShaderPropertyFloatController_uiFloatOffsetTableA[uiType];
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_QTarget
 
@@ -798,12 +799,13 @@ struct BSLightingShaderPropertyFloatController
     int unk48;
     int unk4C;
     int uiType;
+    int QType();
 };
 
 // Returns the integer held at offset 0x50.
-int BSLightingShaderPropertyFloatController_QType(BSLightingShaderPropertyFloatController* self)
+int BSLightingShaderPropertyFloatController::QType()
 {
-    return self->uiType;
+    return uiType;
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_QType
 

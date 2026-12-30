@@ -203,6 +203,7 @@ struct ShaderTable {
 struct BSComputeShader {
   unsigned char header[0x28];
   ShaderTable shaders;
+    unsigned LoadTechniquesFromStream(BSIStream *input);
 };
 struct ShaderManager;
 extern ShaderManager BSGraphics_gRenderer;
@@ -257,7 +258,7 @@ inline bool insertRecord(ShaderTable &table, ShaderRecord *record,
   return true;
 }
 
-unsigned BSComputeShader_LoadTechniquesFromStream(BSComputeShader *cache, BSIStream *input) {
+unsigned BSComputeShader::LoadTechniquesFromStream(BSIStream *input) {
 
   if (input->spStream.available) {
     unsigned version = 0, flags = 0, platform = 0, type = 0, count = 0;
@@ -270,13 +271,13 @@ unsigned BSComputeShader_LoadTechniquesFromStream(BSComputeShader *cache, BSIStr
       ShaderRecord *record = BSGraphics_Renderer_CreateComputeShaderFromStream(&BSGraphics_gRenderer, input);
       if (!record)
         continue;
-      ShaderTable &table = cache->shaders;
+      ShaderTable &table = shaders;
       unsigned hash = record->id;
       while (!insertRecord(table, record, hash))
         BSTScatterTableBase_Rehash_ComputeShader(&table);
     }
   }
-  return cache->shaders.capacity - cache->shaders.available;
+  return shaders.capacity - shaders.available;
 }
 }   // namespace ns_BSComputeShader_LoadTechniquesFromStream
 
@@ -322,15 +323,16 @@ struct BSComputeShader {
     void* unk18;
     const char* pFXPFilename;
     ComputeShaderMapType ComputeShaderMap;
+    void FreeComputeShaders();
 };
 
 // BSComputeShader::FreeComputeShaders  // src: PDB 1.10.155
-void BSComputeShader_FreeComputeShaders(BSComputeShader* self)
+void BSComputeShader::FreeComputeShaders()
 {
-    ComputeShaderEntry* entry = self->ComputeShaderMap.pTable;
+    ComputeShaderEntry* entry = ComputeShaderMap.pTable;
     if (entry != nullptr)
     {
-        for (unsigned int count = self->ComputeShaderMap.uiSize; count != 0; ++entry)
+        for (unsigned int count = ComputeShaderMap.uiSize; count != 0; ++entry)
         {
             --count;
             if (entry->next != nullptr)
@@ -342,12 +344,12 @@ void BSComputeShader_FreeComputeShaders(BSComputeShader* self)
     }
     else
     {
-        self->ComputeShaderMap.uiSize = 0;
+        ComputeShaderMap.uiSize = 0;
     }
 
-    unsigned int size = self->ComputeShaderMap.uiSize;
-    self->ComputeShaderMap.uiFree = size;
-    self->ComputeShaderMap.uiLastFree = size;
+    unsigned int size = ComputeShaderMap.uiSize;
+    ComputeShaderMap.uiFree = size;
+    ComputeShaderMap.uiLastFree = size;
 }
 }   // namespace ns_BSComputeShader_FreeComputeShaders
 

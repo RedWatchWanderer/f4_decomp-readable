@@ -75,15 +75,17 @@ public:
     hkMultiMap<unsigned __int64, unsigned __int64,
                hkMultiMapOperations<unsigned __int64>, hkContainerHeapAllocator> m_commandMap;
     bool m_haveClientVersion;
+public:
+    void unregisterProcess(hkProcess* handler);
 };
 
-void hkCommandRouter_unregisterProcess(hkCommandRouter* self, hkProcess* handler)
+void hkCommandRouter::unregisterProcess(hkProcess* handler)
 {
     const unsigned char* commands = 0;
     int numCommands = 0;
     handler->getCommands(commands, numCommands);
     for (int i = 0; i < numCommands; ++i) {
-        self->m_commandMap.remove(commands[i], reinterpret_cast<unsigned __int64>(handler));
+        m_commandMap.remove(commands[i], reinterpret_cast<unsigned __int64>(handler));
     }
 }
 }   // namespace ns_hkCommandRouter_unregisterProcess

@@ -97,15 +97,16 @@ struct ShapeDataFloatMP
 {
 	char pad00[0x88];
 	unsigned __int64 pData;
+    void CountLayers();
 };
 
 void Scaleform_Render_ShapeDataFloatTempl_EndShape_Array(unsigned __int64);
 void Scaleform_Render_ShapeMeshProvider_AttachShape(ShapeDataFloatMP*, unsigned __int64, unsigned int);
 
-void Scaleform_Render_ShapeDataFloatMP_CountLayers(ShapeDataFloatMP* apThis)
+void ShapeDataFloatMP::CountLayers()
 {
-	Scaleform_Render_ShapeDataFloatTempl_EndShape_Array(apThis->pData);
-	Scaleform_Render_ShapeMeshProvider_AttachShape(apThis, apThis->pData, 0);
+	Scaleform_Render_ShapeDataFloatTempl_EndShape_Array(pData);
+	Scaleform_Render_ShapeMeshProvider_AttachShape(this, pData, 0);
 }
 }   // namespace ns_Scaleform_Render_ShapeDataFloatMP_CountLayers
 

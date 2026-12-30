@@ -827,20 +827,21 @@ struct OwnedController
 {
     uint8_t unknown000[0x20];
     uint32_t hTarget;
+    void SetTargetReference(const TESObjectREFR* source);
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* result);
 
-void OwnedController_SetTargetReference(OwnedController* object, const TESObjectREFR* source)
+void OwnedController::SetTargetReference(const TESObjectREFR* source)
 {
     uint32_t field;
     if (source && (source->m_uiRefCount & 0x3ff) == 0)
         field = BSUntypedPointerHandle_21_5_hNull;
     else
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&field);
-    object->hTarget = field;
+    hTarget = field;
 }
 }   // namespace ns_OwnedController_SetTargetReference
 
@@ -2855,13 +2856,14 @@ struct ActiveEffect
 {
 	char pad00[0x68];
 	unsigned __int64 pHitEffects;
+    void RemoveHitEffect(unsigned __int64 auiArg1);
 };
 
 void BSSimpleList_ReferenceEffect_Remove(unsigned __int64, void*, unsigned int, unsigned int);
 
-void ActiveEffect_RemoveHitEffect(ActiveEffect* apThis, unsigned __int64 auiArg1)
+void ActiveEffect::RemoveHitEffect(unsigned __int64 auiArg1)
 {
-	unsigned __int64 u682 = apThis->pHitEffects;
+	unsigned __int64 u682 = pHitEffects;
 	if (u682)
 	{
 	BSSimpleList_ReferenceEffect_Remove(u682, &auiArg1, 0, 0);

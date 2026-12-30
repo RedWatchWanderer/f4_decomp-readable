@@ -80,6 +80,7 @@ struct ButtonHintBar {
     char unk00[0xb0];
     char part[0x21];  // B0
     bool bIsTopButtonBar;   // D1
+    void Redirect_SetButtonHintData(const Params* event);
 };
 
 void Scaleform_GFx_Value_operator_assign(void* part, void* value);  // updates the part
@@ -87,13 +88,13 @@ void nsButtonBarMenu_SetButtonHintData(ButtonHintBar* updater);   // the alterna
 void nsButtonBarMenu_HideButtons(ButtonHintBar* updater);   // the normal step
 
 // src: reasoned name. Updates the part with the event's value, then runs the alternate or the normal step.
-void ButtonHintBar_Redirect_SetButtonHintData(ButtonHintBar* updater, const Params* event)
+void ButtonHintBar::Redirect_SetButtonHintData(const Params* event)
 {
-    Scaleform_GFx_Value_operator_assign(updater->part, event->pArgs);
-    if (updater->bIsTopButtonBar) {
-        nsButtonBarMenu_SetButtonHintData(updater);
+    Scaleform_GFx_Value_operator_assign(part, event->pArgs);
+    if (bIsTopButtonBar) {
+        nsButtonBarMenu_SetButtonHintData(this);
     } else {
-        nsButtonBarMenu_HideButtons(updater);
+        nsButtonBarMenu_HideButtons(this);
     }
 }
 }   // namespace ns_ButtonHintBar_Redirect_SetButtonHintData
@@ -605,15 +606,16 @@ struct Value {
     void* pObjectInterface;  // 0
     char unk8[0x8];
     void* mValue;  // 10
+    void ReleaseManagedValue();
 };
 
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* handle, Value* record, void* context);  // closes the handle
 
 // src: reasoned name. Closes the handle with the record and its context, then forgets it.
-void Scaleform_GFx_Value_ReleaseManagedValue(Value* record)
+void Value::ReleaseManagedValue()
 {
-    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(record->pObjectInterface, record, record->mValue);
-    record->pObjectInterface = 0;
+    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue);
+    pObjectInterface = 0;
 }
 }   // namespace ns_Scaleform_GFx_Value_ReleaseManagedValue
 

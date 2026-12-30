@@ -390,6 +390,7 @@ struct PipboyDataManager
     uint8_t m_subBe0[0xcc0 - 0xbe0];            // +0xbe0
     void* m_apSlots[11];                        // +0xcc0
     uint8_t m_subD18[8];                        // +0xd18
+    void Update();
 };
 
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -403,24 +404,24 @@ extern "C" void PipboyStatusData_Update(void* object);
 extern "C" void PipboyThrottleManager_Update(void* object);
 
 // Tears down the eleven slots and the owned subsystems.  src: reasoned name
-void PipboyDataManager_Update(PipboyDataManager* self)
+void PipboyDataManager::Update()
 {
     for (int i = 0; i < 11; ++i)
-        PipboyDataGroup_LockDataGroup(self->m_apSlots[i]);
+        PipboyDataGroup_LockDataGroup(m_apSlots[i]);
 
     UI_BeginMenuStateChange(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
-    PipboyStatusData_Update(self->m_subBe0);
-    PipboyThrottleManager_Update(self->m_subD18);
+    PipboyStatusData_Update(m_subBe0);
+    PipboyThrottleManager_Update(m_subD18);
 
     for (int i = 0; i < 11; ++i)
-        PipboyDataGroup_DispatchChanges(self->m_apSlots[i]);
+        PipboyDataGroup_DispatchChanges(m_apSlots[i]);
 
-    ((Sub8Vtbl*)self->RootObject.m_pVtbl)->m_pfn8(&self->RootObject);
+    ((Sub8Vtbl*)RootObject.m_pVtbl)->m_pfn8(&RootObject);
 
     UI_EndMenuStateChange(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
 
     for (int i = 0; i < 11; ++i)
-        PipboyDataGroup_UnlockDataGroup(self->m_apSlots[i]);
+        PipboyDataGroup_UnlockDataGroup(m_apSlots[i]);
 }
 }   // namespace ns_PipboyDataManager_Update
 
@@ -466,13 +467,14 @@ struct PipboyDataManager
 {
     uint8_t pad0[0xbe0];
     unsigned char mbe0; // +0xbe0
+    void IsDataAvailable();
 };
 
 void PipboyStatusData_IsDataAvailable(void*);
 
-void PipboyDataManager_IsDataAvailable(PipboyDataManager* apArg1)
+void PipboyDataManager::IsDataAvailable()
 {
-    PipboyStatusData_IsDataAvailable(&apArg1->mbe0);
+    PipboyStatusData_IsDataAvailable(&mbe0);
 }
 }   // namespace ns_PipboyDataManager_IsDataAvailable
 
@@ -484,13 +486,14 @@ struct PipboyDataManager
 {
     uint8_t pad0[0xbe0];
     unsigned char mbe0; // +0xbe0
+    void IsReadOnly();
 };
 
 void PipboyStatusData_IsReadOnly(void*);
 
-void PipboyDataManager_IsReadOnly(PipboyDataManager* apArg1)
+void PipboyDataManager::IsReadOnly()
 {
-    PipboyStatusData_IsReadOnly(&apArg1->mbe0);
+    PipboyStatusData_IsReadOnly(&mbe0);
 }
 }   // namespace ns_PipboyDataManager_IsReadOnly
 
@@ -506,14 +509,15 @@ struct PipboyDataManager
 {
     uint8_t unknown000[0xcc0];
     PipboyDataGroup* unknowncc0[0xb];
+    void RegisterSink(uint64_t context, int index);
 };
 
 void BSTEventSource_PipboyValueChangedEvent_RegisterSink(uint8_t* field);
 
-void PipboyDataManager_RegisterSink(PipboyDataManager* object, uint64_t context, int index)
+void PipboyDataManager::RegisterSink(uint64_t context, int index)
 {
     if (index < 0xb)
-        BSTEventSource_PipboyValueChangedEvent_RegisterSink(&object->unknowncc0[index]->unknown008);
+        BSTEventSource_PipboyValueChangedEvent_RegisterSink(&unknowncc0[index]->unknown008);
 }
 }   // namespace ns_PipboyDataManager_RegisterSink
 
@@ -529,14 +533,15 @@ struct PipboyDataManager
 {
     uint8_t unknown000[0xcc0];
     PipboyDataGroup* unknowncc0[0xb];
+    void UnregisterSink(uint64_t context, int index);
 };
 
 void BSTEventSource_PipboyValueChangedEvent_UnregisterSink(uint8_t* field);
 
-void PipboyDataManager_UnregisterSink(PipboyDataManager* object, uint64_t context, int index)
+void PipboyDataManager::UnregisterSink(uint64_t context, int index)
 {
     if (index < 0xb)
-        BSTEventSource_PipboyValueChangedEvent_UnregisterSink(&object->unknowncc0[index]->unknown008);
+        BSTEventSource_PipboyValueChangedEvent_UnregisterSink(&unknowncc0[index]->unknown008);
 }
 }   // namespace ns_PipboyDataManager_UnregisterSink
 

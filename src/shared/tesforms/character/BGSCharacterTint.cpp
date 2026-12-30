@@ -2050,14 +2050,16 @@ float BGSCharacterTint_Template_Palette_GetDefaultValue(Palette* self)
 // @f4 0x1402a63e0
 namespace ns_BGSCharacterTint_Template_Palette_GetDefaultColor {
 struct Obj { char pad0[0x30]; uint32_t id; char pad34[0xc]; uint8_t flags; };
-struct Palette { char pad0[0x28]; uint32_t idx; char pad2c[4]; Obj** base; char pad38[8]; uint32_t count; };
-uint32_t BGSCharacterTint_Template_Palette_GetDefaultColor(Palette* self)
+    struct Palette { char pad0[0x28]; uint32_t idx; char pad2c[4]; Obj** base; char pad38[8]; uint32_t count;
+    uint32_t GetDefaultColor();
+};
+uint32_t Palette::GetDefaultColor()
 {
-    uint32_t i = self->idx;
+    uint32_t i = idx;
     uint32_t r = 0xffffff;
-    if (i < self->count) {
+    if (i < count) {
         uint64_t k = (uint64_t)i + (uint64_t)i * 2;
-        Obj* o = self->base[k];
+        Obj* o = base[k];
         if (o) r = (o->flags & 2) ? 0 : o->id;
     }
     return r;
@@ -2115,14 +2117,15 @@ struct Palette
     Elem*    m_pField30;
     uint8_t  m_auGap38[8];
     uint32_t m_uField40;
+    int GetTintingSwatchIndex(uint16_t key);
 };
 
-int BGSCharacterTint_Template_Palette_GetTintingSwatchIndex(Palette* self, uint16_t key)
+int Palette::GetTintingSwatchIndex(uint16_t key)
 {
-    uint32_t count = self->m_uField40;
+    uint32_t count = m_uField40;
     int result = -1;
     uint32_t i = 0;
-    Elem*& arr = self->m_pField30;
+    Elem*& arr = m_pField30;
     do
     {
         if (i >= count)
@@ -6788,10 +6791,11 @@ struct Palette {
     uint64_t cMaskTextureName;
     uint64_t unk28;
     uint8_t unk30;
+    void* QColorValues();
 };
 
-void* BGSCharacterTint_Template_Palette_QColorValues(Palette* self) {
-    return &self->unk30;
+void* Palette::QColorValues() {
+    return &unk30;
 }
 }   // namespace ns_BGSCharacterTint_Template_Palette_QColorValues
 
@@ -6805,10 +6809,11 @@ struct Group {
     uint64_t Name;
     uint64_t unk08;
     uint8_t unk10;
+    void* QEntriesA();
 };
 
-void* BGSCharacterTint_Template_Group_QEntriesA(Group* self) {
-    return &self->unk10;
+void* Group::QEntriesA() {
+    return &unk10;
 }
 }   // namespace ns_BGSCharacterTint_Template_Group_QEntriesA
 
@@ -6820,10 +6825,11 @@ struct Entry {
     uint64_t ChargenConditions;
     uint32_t eSlot;
     uint16_t usUniqueID;
+    unsigned int QID();
 };
 
-unsigned int BGSCharacterTint_Template_Entry_QID(Entry* self) {
-    return self->usUniqueID;
+unsigned int Entry::QID() {
+    return usUniqueID;
 }
 }   // namespace ns_BGSCharacterTint_Template_Entry_QID
 
@@ -6833,12 +6839,13 @@ struct Entry
 {
     uint8_t unk00[0x10];
     uint16_t usIDLink; // 0x10
+    uint32_t QIDLink() const;
 };
 
 // Returns the 16-bit field at offset 0x10.
-uint32_t BGSCharacterTint_Entry_QIDLink(const Entry* object)
+uint32_t Entry::QIDLink() const
 {
-    return object->usIDLink;
+    return usIDLink;
 }
 }   // namespace ns_BGSCharacterTint_Entry_QIDLink
 
@@ -6862,11 +6869,12 @@ struct Entry
     unsigned int eSlot;
     unsigned short usUniqueID;
     unsigned char cFlags;
+    bool QOnOffOnly() const;
 };
 
-bool BGSCharacterTint_Template_Entry_QOnOffOnly(const Entry* record)
+bool Entry::QOnOffOnly() const
 {
-    return (record->cFlags & 1u) > 0u;
+    return (cFlags & 1u) > 0u;
 }
 }   // namespace ns_BGSCharacterTint_Template_Entry_QOnOffOnly
 
@@ -6876,10 +6884,11 @@ namespace ns_BGSCharacterTint_Entries_QSize {
 struct Entries {
     uint8_t unknown0[16];
     int EntriesA_iSize;
+    int QSize();
 };
 
 // Reads the value through argument 1.
-int BGSCharacterTint_Entries_QSize(Entries* p) { return p->EntriesA_iSize; }
+int Entries::QSize() { return EntriesA_iSize; }
 }   // namespace ns_BGSCharacterTint_Entries_QSize
 
 // @f4 0x1402aaf70
@@ -6888,10 +6897,11 @@ namespace ns_BGSCharacterTint_Template_Entry_QSlot {
 struct Entry {
     uint8_t unknown0[24];
     int eSlot;
+    int QSlot();
 };
 
 // Reads the value through argument 1.
-int BGSCharacterTint_Template_Entry_QSlot(Entry* p) { return p->eSlot; }
+int Entry::QSlot() { return eSlot; }
 }   // namespace ns_BGSCharacterTint_Template_Entry_QSlot
 
 // @f4 0x1402aaf80
@@ -6912,10 +6922,11 @@ namespace ns_BGSCharacterTint_PaletteEntry_QTintingColor {
 struct PaletteEntry {
     uint8_t unknown0[24];
     int uiTintingColor;
+    int QTintingColor();
 };
 
 // Reads the value through argument 1.
-int BGSCharacterTint_PaletteEntry_QTintingColor(PaletteEntry* p) { return p->uiTintingColor; }
+int PaletteEntry::QTintingColor() { return uiTintingColor; }
 }   // namespace ns_BGSCharacterTint_PaletteEntry_QTintingColor
 
 // @f4 0x1402aafa0

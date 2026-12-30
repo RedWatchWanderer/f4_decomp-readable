@@ -136,32 +136,33 @@ struct NiBlendAccumTransformInterpolator
     float m_kAccumulatedTransformValue_m_fScale;  // 0x64
     uint8_t m_auGap68[8];
     volatile uint8_t m_uField70; // 0x70
+    void SetAccumulatedTransform(NiQuatTransform* source);
 };
 
 // src: reasoned name — copies the set values, skipping the unset sentinel.
-void NiBlendAccumTransformInterpolator_SetAccumulatedTransform(NiBlendAccumTransformInterpolator* self, NiQuatTransform* source)
+void NiBlendAccumTransformInterpolator::SetAccumulatedTransform(NiQuatTransform* source)
 {
     float fField00 = source->m_kTranslate_x;
     float sentinel = real_ff7fffff;
     if (fField00 != sentinel)
     {
-        self->m_kAccumulatedTransformValue_m_kTranslate_x = fField00;
-        self->m_kAccumulatedTransformValue_m_kTranslate_y = source->m_kTranslate_y;
-        self->m_kAccumulatedTransformValue_m_kTranslate_z = source->m_kTranslate_z;
+        m_kAccumulatedTransformValue_m_kTranslate_x = fField00;
+        m_kAccumulatedTransformValue_m_kTranslate_y = source->m_kTranslate_y;
+        m_kAccumulatedTransformValue_m_kTranslate_z = source->m_kTranslate_z;
     }
 
     if (source->m_kRotate_m_fX != sentinel)
     {
-        self->m_kAccumulatedTransformValue_m_kRotate_m_fW = source->m_kRotate_m_fW;
-        self->m_kAccumulatedTransformValue_m_kRotate_m_fX = source->m_kRotate_m_fX;
-        self->m_kAccumulatedTransformValue_m_kRotate_m_fY = source->m_kRotate_m_fY;
-        self->m_kAccumulatedTransformValue_m_kRotate_m_fZ = source->m_kRotate_m_fZ;
+        m_kAccumulatedTransformValue_m_kRotate_m_fW = source->m_kRotate_m_fW;
+        m_kAccumulatedTransformValue_m_kRotate_m_fX = source->m_kRotate_m_fX;
+        m_kAccumulatedTransformValue_m_kRotate_m_fY = source->m_kRotate_m_fY;
+        m_kAccumulatedTransformValue_m_kRotate_m_fZ = source->m_kRotate_m_fZ;
     }
 
     if (source->m_fScale != sentinel)
-        self->m_kAccumulatedTransformValue_m_fScale = source->m_fScale;
+        m_kAccumulatedTransformValue_m_fScale = source->m_fScale;
 
-    self->m_uField70 = 1;
+    m_uField70 = 1;
 }
 
 // @f4 0x142af0790

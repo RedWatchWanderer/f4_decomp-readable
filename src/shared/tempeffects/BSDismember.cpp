@@ -12017,11 +12017,13 @@ namespace ns_BSDismembermentExtraData_AddObjectForBodyPart {
 
 struct NiAVObject { uint8_t pad[8]; long refs; };
 struct Group : public BSTArrayHeapAllocator { BSTArrayBase base; };
-struct BSDismembermentExtraData { uint8_t pad[0x18]; Group groups[1]; };
+    struct BSDismembermentExtraData { uint8_t pad[0x18]; Group groups[1];
+    void AddObjectForBodyPart(int32_t limb, NiAVObject* obj);
+};
 
-void BSDismembermentExtraData_AddObjectForBodyPart(BSDismembermentExtraData* self, int32_t limb, NiAVObject* obj)
+void BSDismembermentExtraData::AddObjectForBodyPart(int32_t limb, NiAVObject* obj)
 {
-    Group* g = &self->groups[limb];
+    Group* g = &groups[limb];
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(g);
     uint32_t index = g->base.AddUninitialized(functor, g->capacity, 8);
     if (index != 0xffffffff) {
@@ -13439,14 +13441,15 @@ namespace ns_NiMatrix3_GetRow_NiPoint3 {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
+    void GetRow(uint32_t column, NiPoint3* out) const;
 };
 
 // Copies one column of the matrix into the point.
-void NiMatrix3_GetRow_NiPoint3(const NiMatrix3* matrix, uint32_t column, NiPoint3* out)
+void NiMatrix3::GetRow(uint32_t column, NiPoint3* out) const
 {
-    out->x = matrix->entry[0][column];
-    out->y = matrix->entry[1][column];
-    out->z = matrix->entry[2][column];
+    out->x = entry[0][column];
+    out->y = entry[1][column];
+    out->z = entry[2][column];
 }
 }   // namespace ns_NiMatrix3_GetRow_NiPoint3
 
@@ -13456,10 +13459,11 @@ namespace ns_BGSCameraShot_GetTargetObject {
 struct BGSCameraShot {
     uint8_t unknown0[104];
     int Data_eTarget;
+    int GetTargetObject();
 };
 
 // Reads the value through argument 1.
-int BGSCameraShot_GetTargetObject(BGSCameraShot* p) { return p->Data_eTarget; }
+int BGSCameraShot::GetTargetObject() { return Data_eTarget; }
 }   // namespace ns_BGSCameraShot_GetTargetObject
 
 // @f4 0x1402bf280
@@ -13468,10 +13472,11 @@ namespace ns_BSDismembermentLimbExtraData_GetValue {
 struct BSDismembermentLimbExtraData {
     uint8_t unknown0[24];
     int iValue;
+    int GetValue();
 };
 
 // Reads the value through argument 1.
-int BSDismembermentLimbExtraData_GetValue(BSDismembermentLimbExtraData* p) { return p->iValue; }
+int BSDismembermentLimbExtraData::GetValue() { return iValue; }
 }   // namespace ns_BSDismembermentLimbExtraData_GetValue
 
 // @f4 0x1402bf290
@@ -13592,19 +13597,20 @@ struct NiTransform
     NiMatrix3 m_Rotate;
     Vector3 translation;
     float m_fScale;
+    void InvertNonUniform(NiTransform* inverse) const;
 };
 
 void NiMatrix3_Inverse_Workshop(const NiMatrix3* input, NiMatrix3* inverse);
 
-void NiTransform_InvertNonUniform(const NiTransform* input, NiTransform* inverse)
+void NiTransform::InvertNonUniform(NiTransform* inverse) const
 {
-    NiMatrix3_Inverse_Workshop(&input->m_Rotate, &inverse->m_Rotate);
-    const float inverseScale = 1.0f / input->m_fScale;
+    NiMatrix3_Inverse_Workshop(&m_Rotate, &inverse->m_Rotate);
+    const float inverseScale = 1.0f / m_fScale;
     inverse->m_fScale = inverseScale;
 
-    const float x = -input->translation.x;
-    const float y = -input->translation.y;
-    const float z = -input->translation.z;
+    const float x = -translation.x;
+    const float y = -translation.y;
+    const float z = -translation.z;
     const NiMatrix3& matrix = inverse->m_Rotate;
 
     AlignedVector3 rotated;
@@ -13851,10 +13857,11 @@ namespace ns_BSTAlignedHeapArrayAllocatorBase_QAllocSize {
 struct BSTAlignedHeapArrayAllocatorBase {
     uint8_t unknown0[8];
     int iAllocSize;
+    int QAllocSize();
 };
 
 // Reads the value through argument 1.
-int BSTAlignedHeapArrayAllocatorBase_QAllocSize(BSTAlignedHeapArrayAllocatorBase* p) { return p->iAllocSize; }
+int BSTAlignedHeapArrayAllocatorBase::QAllocSize() { return iAllocSize; }
 }   // namespace ns_BSTAlignedHeapArrayAllocatorBase_QAllocSize
 
 // @f4 0x1402bf7e0
@@ -13863,10 +13870,11 @@ struct Instance {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
+    void* QBones();
 };
 
-void* BSSkin_Instance_QBones(Instance* self) {
-    return &self->unk10;
+void* Instance::QBones() {
+    return &unk10;
 }
 }   // namespace ns_BSSkin_Instance_QBones
 
@@ -13875,10 +13883,11 @@ namespace ns_BSTAlignedHeapArrayAllocatorBase_QBuffer_BSDismember {
 // Stand-in for the pointed-to type until include/ defines it.
 struct BSTAlignedHeapArrayAllocatorBase {
     uint64_t pBuffer;
+    uint64_t QBuffer();
 };
 
 // Reads the value through argument 1.
-uint64_t BSTAlignedHeapArrayAllocatorBase_QBuffer_BSDismember(BSTAlignedHeapArrayAllocatorBase* p) { return p->pBuffer; }
+uint64_t BSTAlignedHeapArrayAllocatorBase::QBuffer() { return pBuffer; }
 }   // namespace ns_BSTAlignedHeapArrayAllocatorBase_QBuffer_BSDismember
 
 // @f4 0x1402bf800
@@ -13886,9 +13895,10 @@ namespace ns_BGSDismembermentManager_DismemberStateRing_QCommitted {
 struct DismemberStateRing {
     char m_pad_0x0[0x8240];
     void* Committed;
+    void* QCommitted();
 };
 
-void* BGSDismembermentManager_DismemberStateRing_QCommitted(DismemberStateRing* self) { return self->Committed; }
+void* DismemberStateRing::QCommitted() { return Committed; }
 }   // namespace ns_BGSDismembermentManager_DismemberStateRing_QCommitted
 
 // @f4 0x1402bf810

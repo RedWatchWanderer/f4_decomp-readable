@@ -1996,42 +1996,43 @@ struct DuckingModeManager
     uint32_t CooldownMS;     // 08
     uint32_t DuckingType;        // 0C
     bool CurrentlyDucking;          // 10
+    void Update(int32_t force);
 };
 
 void BSReadWriteLock_LockForWrite(BSSpinLock* lock);
 void BSReadWriteLock_UnlockWrite(BSSpinLock* lock);
 void TESAudio_DuckingMgmt_AddRemoveCategoryDucking(uint32_t mode, bool active);
 
-void TESAudio_VoiceCategoryMgmt_DuckingModeManager_Update(DuckingModeManager* state, int32_t force)
+void DuckingModeManager::Update(int32_t force)
 {
     bool active = force != 0;
     if (active) {
-        if (state->CooldownStartTick != 0)
-            state->CooldownStartTick = 0;
+        if (CooldownStartTick != 0)
+            CooldownStartTick = 0;
     } else {
-        if (state->CooldownStartTick == 0) {
-            state->CooldownStartTick = GetTickCount64();
+        if (CooldownStartTick == 0) {
+            CooldownStartTick = GetTickCount64();
             active = true;
-        } else if (state->CurrentlyDucking) {
-            uint64_t elapsed = GetTickCount64() - state->CooldownStartTick;
-            if (elapsed < state->CooldownMS)
+        } else if (CurrentlyDucking) {
+            uint64_t elapsed = GetTickCount64() - CooldownStartTick;
+            if (elapsed < CooldownMS)
                 active = true;
         }
     }
 
-    if (state->CurrentlyDucking == active)
+    if (CurrentlyDucking == active)
         return;
 
     if (active) {
-        if (state->DuckingType == 2) {
+        if (DuckingType == 2) {
             BSReadWriteLock_LockForWrite(&TESAudio_DuckingMgmt_DuckingLock);
             TESAudio_DuckingMgmt_DialogueMenuDuckingQueued = true;
             BSReadWriteLock_UnlockWrite(&TESAudio_DuckingMgmt_DuckingLock);
         } else {
-            TESAudio_DuckingMgmt_AddRemoveCategoryDucking(state->DuckingType, true);
+            TESAudio_DuckingMgmt_AddRemoveCategoryDucking(DuckingType, true);
         }
     } else {
-        uint32_t mode = state->DuckingType;
+        uint32_t mode = DuckingType;
         if (mode == 2) {
             BSReadWriteLock_LockForWrite(&TESAudio_DuckingMgmt_DuckingLock);
             TESAudio_DuckingMgmt_DialogueMenuDuckingQueued = false;
@@ -2039,7 +2040,7 @@ void TESAudio_VoiceCategoryMgmt_DuckingModeManager_Update(DuckingModeManager* st
         }
         TESAudio_DuckingMgmt_AddRemoveCategoryDucking(mode, false);
     }
-    state->CurrentlyDucking = active;
+    CurrentlyDucking = active;
 }
 }   // namespace ns_TESAudio_VoiceCategoryMgmt_DuckingModeManager_Update
 

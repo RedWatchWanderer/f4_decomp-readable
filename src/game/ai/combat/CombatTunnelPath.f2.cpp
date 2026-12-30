@@ -71,14 +71,15 @@ namespace ns_AITimer_IsForced {
 struct AITimer {
     char unk0[0x4];
     float fTargetTime;  // 4
+    bool IsForced() const;
 };
 
 extern float real_ff7fffff;  // the lower bound
 
 // src: reasoned name. Whether the value lies between real_ff7fffff and 0.
-bool AITimer_IsForced(const AITimer* record)
+bool AITimer::IsForced() const
 {
-    float value = record->fTargetTime;
+    float value = fTargetTime;
     if (value > real_ff7fffff && value < 0.0f) {
         return true;
     }

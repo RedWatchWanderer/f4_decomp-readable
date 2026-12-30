@@ -6286,12 +6286,13 @@ struct ExtraDataList {
     uint64_t ExtraData_ppTail;
     uint64_t ExtraData_pFlags;
     uint64_t ExtraRWLock;
+    void ClearFurnitureEntryData();
 };
 
-void ExtraDataList_ClearFurnitureEntryData(ExtraDataList* self)
+void ExtraDataList::ClearFurnitureEntryData()
 {
-    LockScope scope(&self->ExtraRWLock);
-    BaseExtraList_RemoveExtra_uchar(&self->ExtraData_pHead, 0xd4);
+    LockScope scope(&ExtraRWLock);
+    BaseExtraList_RemoveExtra_uchar(&ExtraData_pHead, 0xd4);
 }
 }   // namespace ns_ExtraDataList_ClearFurnitureEntryData
 

@@ -117,18 +117,19 @@ struct InvMarkerData
     uint16_t usXRot;     // 0x04
     uint16_t usYRot;     // 0x06
     uint16_t usZRot;     // 0x08
+    void LoadBinary(NiStream* context);
 };
 
-void InvMarkerData_LoadBinary(InvMarkerData* record, NiStream* context)
+void InvMarkerData::LoadBinary(NiStream* context)
 {
     NiBinaryStream* s = context->m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Write(&record->usXRot, 2);
+    s->m_uiAbsoluteCurrentPos += s->Write(&usXRot, 2);
     s = context->m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Write(&record->usYRot, 2);
+    s->m_uiAbsoluteCurrentPos += s->Write(&usYRot, 2);
     s = context->m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Write(&record->usZRot, 2);
+    s->m_uiAbsoluteCurrentPos += s->Write(&usZRot, 2);
     s = context->m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Write(&record->fScale, 4);
+    s->m_uiAbsoluteCurrentPos += s->Write(&fScale, 4);
 }
 }   // namespace ns_InvMarkerData_LoadBinary
 
@@ -513,15 +514,16 @@ struct BSInvMarker
 	unsigned short Mark_usXRot;
 	unsigned short Mark_usYRot;
 	unsigned short Mark_usZRot;
+    void SetMark(InvMarkerData* apArg1);
 };
 
-void BSInvMarker_SetMark(BSInvMarker* apThis, InvMarkerData* apArg1)
+void BSInvMarker::SetMark(InvMarkerData* apArg1)
 {
-	apThis->Mark_usXRot = (unsigned short)apArg1->usXRot;
-	apThis->Mark_usYRot = (unsigned short)apArg1->usYRot;
-	apThis->Mark_usZRot = (unsigned short)apArg1->usZRot;
+	Mark_usXRot = (unsigned short)apArg1->usXRot;
+	Mark_usYRot = (unsigned short)apArg1->usYRot;
+	Mark_usZRot = (unsigned short)apArg1->usZRot;
 	unsigned int v0 = apArg1->fScale;
-	apThis->Mark_fScale = v0;
+	Mark_fScale = v0;
 }
 }   // namespace ns_BSInvMarker_SetMark
 

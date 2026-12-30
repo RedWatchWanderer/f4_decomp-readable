@@ -1202,14 +1202,15 @@ struct InstructionBuilder {
     void* target;    // 00
     char pad08[4];
     uint32_t uiNumArguments;  // 0C
+    void AddArgument();
 };
 void BSScript_UnlinkedTypes_InstructionStream_AddArgument(void* target);
 
 // Runs BSScript_UnlinkedTypes_InstructionStream_AddArgument on the target and counts the call.
-void BSScript_UnlinkedTypes_InstructionBuilder_AddArgument(InstructionBuilder* object)
+void InstructionBuilder::AddArgument()
 {
-    BSScript_UnlinkedTypes_InstructionStream_AddArgument(object->target);
-    ++object->uiNumArguments;
+    BSScript_UnlinkedTypes_InstructionStream_AddArgument(target);
+    ++uiNumArguments;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_InstructionBuilder_AddArgument
 
@@ -1609,6 +1610,7 @@ struct Function
     ScrapArray LocalNamesA;
     ScrapArray LocalTypesA;
     uint8_t FunctionCode;
+    void AddToStringTable(void* arStringTable);
 };
 
 struct Functor
@@ -1624,34 +1626,34 @@ void BSFixedString_operator_assign(void*, void*);
 extern "C" void BSScript_Internal_WritableStringTable_AddToStringTable(void* a, void* b);
 void BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction(void*, void*);
 
-void BSScript_UnlinkedTypes_Function_AddToStringTable(Function* apArg1, void* arStringTable)
+void Function::AddToStringTable(void* arStringTable)
 {
     FixedString stype;
     FixedString sname;
 
-    BSScript_Internal_WritableStringTable_AddToStringTable(arStringTable, apArg1);
-    BSScript_Internal_WritableStringTable_AddToStringTable(arStringTable, &apArg1->sDocString);
+    BSScript_Internal_WritableStringTable_AddToStringTable(arStringTable, this);
+    BSScript_Internal_WritableStringTable_AddToStringTable(arStringTable, &sDocString);
 
-    for (uint32_t i = 0; i < apArg1->ArgumentNamesA.size; i++)
+    for (uint32_t i = 0; i < ArgumentNamesA.size; i++)
     {
         BSFixedString_ctor(&stype);
         BSFixedString_ctor(&sname);
-        BSFixedString_operator_assign(&stype, &apArg1->ArgumentNamesA.data[i]);
-        BSFixedString_operator_assign(&sname, &apArg1->ArgumentTypesA.data[i]);
+        BSFixedString_operator_assign(&stype, &ArgumentNamesA.data[i]);
+        BSFixedString_operator_assign(&sname, &ArgumentTypesA.data[i]);
         BSScript_Internal_WritableStringTable_AddToStringTable(arStringTable, &stype);
         BSScript_Internal_WritableStringTable_AddToStringTable(arStringTable, &sname);
         BSFixedString_dtor(&sname);
         BSFixedString_dtor(&stype);
     }
 
-    if (apArg1->bNative == 0)
+    if (bNative == 0)
     {
-        for (uint32_t i = 0; i < apArg1->LocalNamesA.size; i++)
+        for (uint32_t i = 0; i < LocalNamesA.size; i++)
         {
             BSFixedString_ctor(&stype);
             BSFixedString_ctor(&sname);
-            BSFixedString_operator_assign(&stype, &apArg1->LocalNamesA.data[i]);
-            BSFixedString_operator_assign(&sname, &apArg1->LocalTypesA.data[i]);
+            BSFixedString_operator_assign(&stype, &LocalNamesA.data[i]);
+            BSFixedString_operator_assign(&sname, &LocalTypesA.data[i]);
             BSScript_Internal_WritableStringTable_AddToStringTable(arStringTable, &stype);
             BSScript_Internal_WritableStringTable_AddToStringTable(arStringTable, &sname);
             BSFixedString_dtor(&sname);
@@ -1660,7 +1662,7 @@ void BSScript_UnlinkedTypes_Function_AddToStringTable(Function* apArg1, void* ar
         Functor functor;
         functor.vftable = BSScript_UnlinkedTypes_CollectStringsFunctor_vftable;
         functor.stringTable = arStringTable;
-        BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction(&apArg1->FunctionCode, &functor);
+        BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction(&FunctionCode, &functor);
     }
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Function_AddToStringTable
@@ -7084,13 +7086,14 @@ namespace ns_BSBitReader_Peek {
 struct BSBitReader {
     const uint64_t* pPtr;  // 00
     uint64_t uiBitOffset;         // 08
+    uint64_t Peek(uint64_t count) const;
 };
 
 // The next count bits at the reader's position (spanning into the following word when needed).
-uint64_t BSBitReader_Peek(const BSBitReader* reader, uint64_t count)
+uint64_t BSBitReader::Peek(uint64_t count) const
 {
-    const uint64_t* words = reader->pPtr;
-    uint64_t shift = reader->uiBitOffset;
+    const uint64_t* words = pPtr;
+    uint64_t shift = uiBitOffset;
     uint64_t value = words[0] >> shift;
     if (shift + count > 0x40) {
         value += words[1] << static_cast<uint8_t>(0x40 - shift);

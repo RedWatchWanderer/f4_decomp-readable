@@ -63,15 +63,16 @@ struct hknpHybridBroadPhase {
     uint64_t unk48;
     uint64_t m_isTreeVolatile;
     uint8_t state[1];
+    void updateVolatileTree(void* bodies, int index);
 };
 
-void hknpHybridBroadPhase_updateVolatileTree(hknpHybridBroadPhase* array, void* bodies, int index)
+void hknpHybridBroadPhase::updateVolatileTree(void* bodies, int index)
 {
     PushTrace((TraceState*)TlsGetValue(hkMonitorStream_m_instance), "TtUpdateVolatileTree");
 
-    Item* item = array->items[index];
+    Item* item = items[index];
     hknpHybridBroadPhaseUtils_update(0, item, bodies, 0, false, item->field24);
-    array->state[index] = 0;
+    state[index] = 0;
 
     PushTrace((TraceState*)TlsGetValue(hkMonitorStream_m_instance), &str_Et);
 }

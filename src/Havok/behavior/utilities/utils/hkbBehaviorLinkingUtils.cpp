@@ -1104,16 +1104,17 @@ struct hkbVariableValueSet {
     uint32_t unk10;
     uint32_t unk14;
     uint32_t m_wordVariableValues_m_size;
+    uint32_t addWord(int32_t value);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, IntArray* array, uint32_t allocatorTag);
 
-uint32_t hkbVariableValueSet_addWord_int(hkbVariableValueSet* owner, int32_t value)
+uint32_t hkbVariableValueSet::addWord(int32_t value)
 {
-    uint32_t previous = owner->m_wordVariableValues_m_size;
-    IntArray* array = (IntArray*)&owner->unk10;
+    uint32_t previous = m_wordVariableValues_m_size;
+    IntArray* array = (IntArray*)&unk10;
 
     if (array->unk08 == (array->unk0c & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);

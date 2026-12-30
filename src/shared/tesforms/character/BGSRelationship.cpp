@@ -640,10 +640,11 @@ struct BGSRelationship
     unsigned __int64 pNPC2;
     unsigned __int64 pAssocType;
     unsigned int uiPackedData;
+    unsigned int GetRelationshipLevel() const;
 };
-unsigned int BGSRelationship_GetRelationshipLevel(const BGSRelationship* record)
+unsigned int BGSRelationship::GetRelationshipLevel() const
 {
-    return record->uiPackedData & 0x7fffffffu;
+    return uiPackedData & 0x7fffffffu;
 }
 }   // namespace ns_BGSRelationship_GetRelationshipLevel
 
@@ -671,13 +672,15 @@ public:
 	virtual void V13(unsigned int);
 	char pad08[0x30];
 	unsigned int uiPackedData;
+public:
+    void SetRelationshipLevel(unsigned int auiArg1);
 };
 
-void BGSRelationship_SetRelationshipLevel(BGSRelationship* apThis, unsigned int auiArg1)
+void BGSRelationship::SetRelationshipLevel(unsigned int auiArg1)
 {
-	apThis->uiPackedData = apThis->uiPackedData & 0x80000000;
-	apThis->uiPackedData = apThis->uiPackedData | (unsigned int)auiArg1;
-	apThis->V13(2);
+	uiPackedData = uiPackedData & 0x80000000;
+	uiPackedData = uiPackedData | (unsigned int)auiArg1;
+	V13(2);
 }
 }   // namespace ns_BGSRelationship_SetRelationshipLevel
 
@@ -700,10 +703,11 @@ struct BGSRelationship
     unsigned int unk30;
     unsigned int unk34;
     unsigned int uiPackedData;
+    unsigned int GetSecret() const;
 };
-unsigned int BGSRelationship_GetSecret(const BGSRelationship* record)
+unsigned int BGSRelationship::GetSecret() const
 {
-    return record->uiPackedData >> 0x1fu;
+    return uiPackedData >> 0x1fu;
 }
 }   // namespace ns_BGSRelationship_GetSecret
 
@@ -2026,10 +2030,11 @@ struct BGSAssociationType
     unsigned int unk38;
     unsigned int unk3c;
     unsigned int uiFlags;
+    unsigned int QFamilyAssociation() const;
 };
-unsigned int BGSAssociationType_QFamilyAssociation(const BGSAssociationType* record)
+unsigned int BGSAssociationType::QFamilyAssociation() const
 {
-    return record->uiFlags & 0x1u;
+    return uiFlags & 0x1u;
 }
 }   // namespace ns_BGSAssociationType_QFamilyAssociation
 

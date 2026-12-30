@@ -650,6 +650,7 @@ struct bhkNPCollisionObject
     uint8_t pad0[0x20];
     void* spSystem;
     int uiSystemBodyIdx;
+    bool GetLinearVelocity(hkVector4f* apArg2);
 };
 
 struct Object2
@@ -671,16 +672,16 @@ Object3* hknpWorld_getBodyLinearVelocity(void*, int);
 Object2* bhkPhysicsSystem_GetBodyId(void*, void*, int);
 void* bhkPhysicsSystem_getWorld(void*);
 
-bool bhkNPCollisionObject_GetLinearVelocity(bhkNPCollisionObject* apArg1, hkVector4f* apArg2)
+bool bhkNPCollisionObject::GetLinearVelocity(hkVector4f* apArg2)
 {
     int tmp;
-    void* result = bhkPhysicsSystem_getWorld(apArg1->spSystem);
+    void* result = bhkPhysicsSystem_getWorld(spSystem);
     if (result != 0)
     {
         Object2* value4;
-        if (apArg1->spSystem != 0)
+        if (spSystem != 0)
         {
-            Object2* result2 = (Object2*)(bhkPhysicsSystem_GetBodyId(apArg1->spSystem, &tmp, apArg1->uiSystemBodyIdx));
+            Object2* result2 = (Object2*)(bhkPhysicsSystem_GetBodyId(spSystem, &tmp, uiSystemBodyIdx));
             value4 = result2;
         }
         else
@@ -689,7 +690,7 @@ bool bhkNPCollisionObject_GetLinearVelocity(bhkNPCollisionObject* apArg1, hkVect
             value4 = (Object2*)&tmp;
         }
         int value5 = value4->m0;
-        void* result3 = bhkPhysicsSystem_getWorld(apArg1->spSystem);
+        void* result3 = bhkPhysicsSystem_getWorld(spSystem);
         Object3* result4 = (Object3*)(hknpWorld_getBodyLinearVelocity(result3, value5));
         apArg2->m0 = result4->m0;
         return true;
@@ -800,23 +801,24 @@ struct bhkNPCollisionObject {
     uint8_t pad00[0x20];
     void* spSystem;     // +0x20
     int uiSystemBodyIdx;  // +0x28
+    bool SetAngularVelocity(const void* velocity);
 };
 
-bool bhkNPCollisionObject_SetAngularVelocity(bhkNPCollisionObject* self, const void* velocity)
+bool bhkNPCollisionObject::SetAngularVelocity(const void* velocity)
 {
-    if (bhkPhysicsSystem_getWorld(self->spSystem))
+    if (bhkPhysicsSystem_getWorld(spSystem))
     {
         int fallback;
         int* id;
-        if (self->spSystem)
-            id = bhkPhysicsSystem_GetBodyId(self->spSystem, &fallback, self->uiSystemBodyIdx);
+        if (spSystem)
+            id = bhkPhysicsSystem_GetBodyId(spSystem, &fallback, uiSystemBodyIdx);
         else {
             fallback = 0x7fffffff;
             id = &fallback;
         }
         int bodyId = *id;
 
-        hknpBSWorld_setBodyAngularVelocity(bhkPhysicsSystem_accessWorld(self->spSystem), bodyId, velocity);
+        hknpBSWorld_setBodyAngularVelocity(bhkPhysicsSystem_accessWorld(spSystem), bodyId, velocity);
         return true;
     }
     return false;
@@ -898,14 +900,15 @@ struct bhkNPCollisionObject
     uint64_t unk18;
     bhkPhysicsSystem* spSystem;  // 20
     uint32_t uiSystemBodyIdx;  // 28
+    bool SetVelocity(void* arLinVel, void* arAngVel);
 };
 
-bool bhkNPCollisionObject_SetVelocity(bhkNPCollisionObject* self, void* arLinVel, void* arAngVel)
+bool bhkNPCollisionObject::SetVelocity(void* arLinVel, void* arAngVel)
 {
-    if (bhkPhysicsSystem_getWorld(self->spSystem))
+    if (bhkPhysicsSystem_getWorld(spSystem))
     {
-        uint32_t id = (self->spSystem ? self->spSystem->bhkPhysicsSystem_GetBodyId(self->uiSystemBodyIdx) : ObjectID()).value;
-        hknpBSWorld_setBodyVelocity(bhkPhysicsSystem_accessWorld(self->spSystem), id, arLinVel, arAngVel);
+        uint32_t id = (spSystem ? spSystem->bhkPhysicsSystem_GetBodyId(uiSystemBodyIdx) : ObjectID()).value;
+        hknpBSWorld_setBodyVelocity(bhkPhysicsSystem_accessWorld(spSystem), id, arLinVel, arAngVel);
         return true;
     }
     return false;
@@ -1160,6 +1163,7 @@ struct bhkNPCollisionObject
     uint8_t pad0[0x20];
     void* spSystem;
     int uiSystemBodyIdx;
+    bool ApplyLinearImpulse(void* apArg2);
 };
 
 struct Object2
@@ -1172,16 +1176,16 @@ Object2* bhkPhysicsSystem_GetBodyId(void*, void*, int);
 void* bhkPhysicsSystem_accessWorld(void*);
 void* bhkPhysicsSystem_getWorld(void*);
 
-bool bhkNPCollisionObject_ApplyLinearImpulse(bhkNPCollisionObject* apArg1, void* apArg2)
+bool bhkNPCollisionObject::ApplyLinearImpulse(void* apArg2)
 {
     int tmp;
-    void* result = bhkPhysicsSystem_getWorld(apArg1->spSystem);
+    void* result = bhkPhysicsSystem_getWorld(spSystem);
     if (result != 0)
     {
         Object2* value4;
-        if (apArg1->spSystem != 0)
+        if (spSystem != 0)
         {
-            Object2* result2 = (Object2*)(bhkPhysicsSystem_GetBodyId(apArg1->spSystem, &tmp, apArg1->uiSystemBodyIdx));
+            Object2* result2 = (Object2*)(bhkPhysicsSystem_GetBodyId(spSystem, &tmp, uiSystemBodyIdx));
             value4 = result2;
         }
         else
@@ -1190,7 +1194,7 @@ bool bhkNPCollisionObject_ApplyLinearImpulse(bhkNPCollisionObject* apArg1, void*
             value4 = (Object2*)&tmp;
         }
         int value5 = value4->m0;
-        void* result3 = bhkPhysicsSystem_accessWorld(apArg1->spSystem);
+        void* result3 = bhkPhysicsSystem_accessWorld(spSystem);
         hknpBSWorld_applyBodyLinearImpulse(result3, value5, apArg2);
         return true;
     }
@@ -1270,14 +1274,15 @@ struct bhkNPCollisionObject
     uint64_t unk18;
     bhkPhysicsSystem* spSystem;  // 20
     uint32_t uiSystemBodyIdx;  // 28
+    bool ApplyPointImpulseAt(void* arImpulse, void* arPoint);
 };
 
-bool bhkNPCollisionObject_ApplyPointImpulseAt(bhkNPCollisionObject* self, void* arImpulse, void* arPoint)
+bool bhkNPCollisionObject::ApplyPointImpulseAt(void* arImpulse, void* arPoint)
 {
-    if (bhkPhysicsSystem_getWorld(self->spSystem))
+    if (bhkPhysicsSystem_getWorld(spSystem))
     {
-        uint32_t id = (self->spSystem ? self->spSystem->bhkPhysicsSystem_GetBodyId(self->uiSystemBodyIdx) : ObjectID()).value;
-        hknpBSWorld_applyBodyImpulseAt(bhkPhysicsSystem_accessWorld(self->spSystem), id, arImpulse, arPoint);
+        uint32_t id = (spSystem ? spSystem->bhkPhysicsSystem_GetBodyId(uiSystemBodyIdx) : ObjectID()).value;
+        hknpBSWorld_applyBodyImpulseAt(bhkPhysicsSystem_accessWorld(spSystem), id, arImpulse, arPoint);
         return true;
     }
     return false;

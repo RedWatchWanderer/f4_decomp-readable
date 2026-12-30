@@ -2824,12 +2824,13 @@ struct Sub {
 struct VatsMenuObj {
     uint8_t unk00[0x1578];
     Sub sub;
+    void OnCritAnimationComplete();
 };
 
 extern "C" void BSTValueEventSource_ShowingVATSCritAnim_BroadcastEvent(Sub* sub);
 
-void VATSMenuPrivate_VatsMenuObj_OnCritAnimationComplete(VatsMenuObj* self) {
-    Sub* sub = &self->sub;
+void VatsMenuObj::OnCritAnimationComplete() {
+    Sub* sub = &this->sub;
     LockGuard guard(&sub->lock);
     if (sub->flag9) {
         sub->flag8 = 0;
@@ -2951,6 +2952,7 @@ struct VatsMenuObj {
   uint8_t parts[0x129c];
   float totalTimer;
   float queryTimer;
+    void UpdateOcclusionQueries(float deltaTime);
 };
 
 extern float fVATSOcclusionQueryIssueSec_uValue_str;
@@ -2984,13 +2986,13 @@ void BSTArray_ForEach_PartInfo(void* rawArray, const OcclusionQueryFunctor&)
   }
 }
 
-void VATSMenuPrivate_VatsMenuObj_UpdateOcclusionQueries(VatsMenuObj* self, float deltaTime)
+void VatsMenuObj::UpdateOcclusionQueries(float deltaTime)
 {
-  self->totalTimer += deltaTime;
-  self->queryTimer += deltaTime;
-  if (self->queryTimer >= fVATSOcclusionQueryIssueSec_uValue_str) {
-    self->queryTimer = 0.0f;
-    BSTArray_ForEach_PartInfo(&self->parts, OcclusionQueryFunctor());
+  totalTimer += deltaTime;
+  queryTimer += deltaTime;
+  if (queryTimer >= fVATSOcclusionQueryIssueSec_uValue_str) {
+    queryTimer = 0.0f;
+    BSTArray_ForEach_PartInfo(&parts, OcclusionQueryFunctor());
   }
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_UpdateOcclusionQueries
@@ -5000,6 +5002,7 @@ struct Camera
 {
 	char pad00[0x80];
 	BaseState* pCurrentState;
+    void ActivateState(unsigned __int64 auiArg1, float afArg2);
 };
 
 class BaseState
@@ -5016,17 +5019,17 @@ unsigned __int64 VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState(Came
 void VATSCamera_ActorLookCameraState_Activate(unsigned __int64, unsigned __int64);
 void VATSCamera_BaseCamera_SetCurrentState(Camera*, unsigned __int64, float);
 
-void VATSCamera_Camera_ActivateState_ActorLookCameraState(Camera* apThis, unsigned __int64 auiArg1, float afArg2)
+void Camera::ActivateState(unsigned __int64 auiArg1, float afArg2)
 {
-	BaseState* p802 = apThis->pCurrentState;
+	BaseState* p802 = pCurrentState;
 	if (p802)
 	{
 	p802->V3();
 	}
-	unsigned __int64 actorLookCameraState = VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState(apThis);
+	unsigned __int64 actorLookCameraState = VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState(this);
 	unsigned __int64 v1 = actorLookCameraState;
 	VATSCamera_ActorLookCameraState_Activate(v1, auiArg1);
-	VATSCamera_BaseCamera_SetCurrentState(apThis, v1, afArg2);
+	VATSCamera_BaseCamera_SetCurrentState(this, v1, afArg2);
 }
 }   // namespace ns_VATSCamera_Camera_ActivateState_ActorLookCameraState
 
@@ -5039,6 +5042,7 @@ struct Camera
 {
 	char pad00[0x80];
 	BaseState* pCurrentState;
+    void ActivateState(unsigned __int64 auiArg1, float afArg2);
 };
 
 class BaseState
@@ -5055,17 +5059,17 @@ unsigned __int64 VATSCamera_Camera_GetState_VATSCamera_LookAtCameraState(Camera*
 void VATSCamera_LookAtCameraState_Activate(unsigned __int64, unsigned __int64);
 void VATSCamera_BaseCamera_SetCurrentState(Camera*, unsigned __int64, float);
 
-void VATSCamera_Camera_ActivateState_LookAtCameraState(Camera* apThis, unsigned __int64 auiArg1, float afArg2)
+void Camera::ActivateState(unsigned __int64 auiArg1, float afArg2)
 {
-	BaseState* p802 = apThis->pCurrentState;
+	BaseState* p802 = pCurrentState;
 	if (p802)
 	{
 	p802->V3();
 	}
-	unsigned __int64 lookAtCameraState = VATSCamera_Camera_GetState_VATSCamera_LookAtCameraState(apThis);
+	unsigned __int64 lookAtCameraState = VATSCamera_Camera_GetState_VATSCamera_LookAtCameraState(this);
 	unsigned __int64 v1 = lookAtCameraState;
 	VATSCamera_LookAtCameraState_Activate(v1, auiArg1);
-	VATSCamera_BaseCamera_SetCurrentState(apThis, v1, afArg2);
+	VATSCamera_BaseCamera_SetCurrentState(this, v1, afArg2);
 }
 }   // namespace ns_VATSCamera_Camera_ActivateState_LookAtCameraState
 
@@ -7664,16 +7668,17 @@ struct ProcessLists
     uint32_t* HighActorHandleArray_pBuffer;
     uint8_t unknown048[0x8];
     uint32_t HighActorHandleArray_iSize;
+    void ForHighProcessArray(uint8_t** result);
 };
 
 bool VATSMenuPrivate_IsValidVATSTarget_Actor(const uint32_t* item, bool flag);
 
-void ProcessLists_ForHighProcessArray_lambda_7290c9d2(ProcessLists* object, uint8_t** result)
+void ProcessLists::ForHighProcessArray(uint8_t** result)
 {
     bool keepGoing = true;
-    for (uint32_t index = 0; index < object->HighActorHandleArray_iSize && keepGoing; ++index)
+    for (uint32_t index = 0; index < HighActorHandleArray_iSize && keepGoing; ++index)
     {
-        uint32_t item = object->HighActorHandleArray_pBuffer[index];
+        uint32_t item = HighActorHandleArray_pBuffer[index];
         **result = VATSMenuPrivate_IsValidVATSTarget_Actor(&item, true);
         keepGoing = **result == 0;
     }
@@ -12558,6 +12563,7 @@ struct ThumbstickInputHandler
     uint64_t Input;
     float fHeldTimeSec;
     bool bInputAllowed;
+    void Process(float x, float y);
 };
 
 struct Components
@@ -12566,7 +12572,7 @@ struct Components
     float y;
 };
 
-void VATSMenuPrivate_ThumbstickInputHandler_Process(ThumbstickInputHandler* object, float x, float y)
+void ThumbstickInputHandler::Process(float x, float y)
 {
     Components components;
     components.x = x;
@@ -12575,17 +12581,17 @@ void VATSMenuPrivate_ThumbstickInputHandler_Process(ThumbstickInputHandler* obje
     float limit = fDirectionalDeadzone_uValue_str * fDirectionalDeadzone_uValue_str;
     if (lengthSquared >= limit)
     {
-        float distance = appTimer_fRealTimeDelta + object->fHeldTimeSec;
-        uint64_t* source = object->bInputAllowed == 0 ? &NiPoint2_ZERO : (uint64_t*)&components;
-        object->fHeldTimeSec = distance;
-        object->Input = *source;
+        float distance = appTimer_fRealTimeDelta + fHeldTimeSec;
+        uint64_t* source = bInputAllowed == 0 ? &NiPoint2_ZERO : (uint64_t*)&components;
+        fHeldTimeSec = distance;
+        Input = *source;
     }
     else
     {
-        object->fHeldTimeSec = 0.0f;
+        fHeldTimeSec = 0.0f;
         uint64_t initial = NiPoint2_ZERO;
-        object->bInputAllowed = true;
-        object->Input = initial;
+        bInputAllowed = true;
+        Input = initial;
     }
 }
 }   // namespace ns_VATSMenuPrivate_ThumbstickInputHandler_Process

@@ -173,13 +173,14 @@ void TESObjectREFR_Events_RegisterForWaitStopEvent(void* part);
 struct WaitEventHandler {
     void* unk00;   // 00
     char part[8];  // 08
+    void RegisterForAllGameEvents();
 };
 
 // src: reasoned; TESObjectREFR_Events_RegisterForWaitStartEvent on the object, then TESObjectREFR_Events_RegisterForWaitStopEvent on its +8 base part (null-safe). Name unknown.
-void GameScript_WaitEventHandler_RegisterForAllGameEvents(WaitEventHandler* object)
+void WaitEventHandler::RegisterForAllGameEvents()
 {
-    TESObjectREFR_Events_RegisterForWaitStartEvent(object);
-    TESObjectREFR_Events_RegisterForWaitStopEvent(object ? object->part : 0);
+    TESObjectREFR_Events_RegisterForWaitStartEvent(this);
+    TESObjectREFR_Events_RegisterForWaitStopEvent(this ? part : 0);
 }
 }   // namespace ns_GameScript_WaitEventHandler_RegisterForAllGameEvents
 
@@ -191,13 +192,14 @@ void TESObjectREFR_Events_UnregisterForWaitStopEvent(void* part);
 struct WaitEventHandler {
     void* unk00;   // 00
     char part[8];  // 08
+    void UnregisterForAllGameEvents();
 };
 
 // src: reasoned; TESObjectREFR_Events_UnregisterForWaitStartEvent on the object, then TESObjectREFR_Events_UnregisterForWaitStopEvent on its +8 base part (null-safe). Name unknown.
-void GameScript_WaitEventHandler_UnregisterForAllGameEvents(WaitEventHandler* object)
+void WaitEventHandler::UnregisterForAllGameEvents()
 {
-    TESObjectREFR_Events_UnregisterForWaitStartEvent(object);
-    TESObjectREFR_Events_UnregisterForWaitStopEvent(object ? object->part : 0);
+    TESObjectREFR_Events_UnregisterForWaitStartEvent(this);
+    TESObjectREFR_Events_UnregisterForWaitStopEvent(this ? part : 0);
 }
 }   // namespace ns_GameScript_WaitEventHandler_UnregisterForAllGameEvents
 
@@ -209,13 +211,14 @@ struct WaitEventHandler
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
+    void DropAllRunningData();
 };
 
 void GameScript_Internal_BroadcastEventManager_DropAllRunningData(void*);
 
-void GameScript_WaitEventHandler_DropAllRunningData(WaitEventHandler* apArg1)
+void WaitEventHandler::DropAllRunningData()
 {
-    GameScript_Internal_BroadcastEventManager_DropAllRunningData(&apArg1->m20);
+    GameScript_Internal_BroadcastEventManager_DropAllRunningData(&m20);
 }
 }   // namespace ns_GameScript_WaitEventHandler_DropAllRunningData
 
@@ -227,13 +230,14 @@ struct WaitEventHandler
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
+    void SaveGame();
 };
 
 void GameScript_Internal_BroadcastEventManager_SaveGame(void*);
 
-void GameScript_WaitEventHandler_SaveGame(WaitEventHandler* apArg1)
+void WaitEventHandler::SaveGame()
 {
-    GameScript_Internal_BroadcastEventManager_SaveGame(&apArg1->m20);
+    GameScript_Internal_BroadcastEventManager_SaveGame(&m20);
 }
 }   // namespace ns_GameScript_WaitEventHandler_SaveGame
 
@@ -246,14 +250,15 @@ struct WaitEventHandler
 	char pad00[0x18];
 	unsigned __int64 spVM;
 	Member20_Object k20;
+    void LoadGame(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3);
 };
 
 extern char str_wait[];
 void GameScript_Internal_BroadcastEventManager_LoadGame(void*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
 
-void GameScript_WaitEventHandler_LoadGame(WaitEventHandler* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+void WaitEventHandler::LoadGame(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
-	GameScript_Internal_BroadcastEventManager_LoadGame(&apThis->k20, auiArg1, auiArg2, auiArg3, str_wait, apThis->spVM);
+	GameScript_Internal_BroadcastEventManager_LoadGame(&k20, auiArg1, auiArg2, auiArg3, str_wait, spVM);
 }
 }   // namespace ns_GameScript_WaitEventHandler_LoadGame
 
@@ -265,13 +270,14 @@ struct WaitEventHandler
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
+    void RegisterObjForEvents();
 };
 
 void GameScript_Internal_BroadcastEventManager_Register(void*);
 
-void GameScript_WaitEventHandler_RegisterObjForEvents(WaitEventHandler* apArg1)
+void WaitEventHandler::RegisterObjForEvents()
 {
-    GameScript_Internal_BroadcastEventManager_Register(&apArg1->m20);
+    GameScript_Internal_BroadcastEventManager_Register(&m20);
 }
 }   // namespace ns_GameScript_WaitEventHandler_RegisterObjForEvents
 
@@ -283,13 +289,14 @@ struct WaitEventHandler
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
+    void UnregisterObjForEvents();
 };
 
 void GameScript_Internal_BroadcastEventManager_Unregister(void*);
 
-void GameScript_WaitEventHandler_UnregisterObjForEvents(WaitEventHandler* apArg1)
+void WaitEventHandler::UnregisterObjForEvents()
 {
-    GameScript_Internal_BroadcastEventManager_Unregister(&apArg1->m20);
+    GameScript_Internal_BroadcastEventManager_Unregister(&m20);
 }
 }   // namespace ns_GameScript_WaitEventHandler_UnregisterObjForEvents
 

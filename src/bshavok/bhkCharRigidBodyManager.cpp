@@ -379,19 +379,20 @@ struct bhkCharRigidBodyManager
     uint32_t mRigidBodyControllerIndex_uiLastFree;
     uint8_t unknown040[0x10];
     Item* mRigidBodyControllerIndex_pTable;
+    void UnregisterAllCharRigidBodyControllers();
 };
 
 void BSTScatterTableKernel_NoOpFunctor_bhkCharRigidBodyController(Item* item, void** data);
 
-void bhkCharRigidBodyManager_UnregisterAllCharRigidBodyControllers(bhkCharRigidBodyManager* object)
+void bhkCharRigidBodyManager::UnregisterAllCharRigidBodyControllers()
 {
-    if (object->RigidBodyControllersA_pBuffer != 0)
-        object->RigidBodyControllersA_iSize = 0;
+    if (RigidBodyControllersA_pBuffer != 0)
+        RigidBodyControllersA_iSize = 0;
 
-    Item* items = object->mRigidBodyControllerIndex_pTable;
+    Item* items = mRigidBodyControllerIndex_pTable;
     if (items != NULL)
     {
-        uint32_t remaining = object->mRigidBodyControllerIndex_uiSize;
+        uint32_t remaining = mRigidBodyControllerIndex_uiSize;
         while (remaining--)
         {
             if (items->unknown010 != 0)
@@ -404,12 +405,12 @@ void bhkCharRigidBodyManager_UnregisterAllCharRigidBodyControllers(bhkCharRigidB
     }
     else
     {
-        object->mRigidBodyControllerIndex_uiSize = 0;
+        mRigidBodyControllerIndex_uiSize = 0;
     }
 
-    uint32_t finalCount = object->mRigidBodyControllerIndex_uiSize;
-    object->mRigidBodyControllerIndex_uiFree = finalCount;
-    object->mRigidBodyControllerIndex_uiLastFree = finalCount;
+    uint32_t finalCount = mRigidBodyControllerIndex_uiSize;
+    mRigidBodyControllerIndex_uiFree = finalCount;
+    mRigidBodyControllerIndex_uiLastFree = finalCount;
 }
 }   // namespace ns_bhkCharRigidBodyManager_UnregisterAllCharRigidBodyControllers
 

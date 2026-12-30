@@ -816,12 +816,13 @@ struct TESAIForm
 {
 	char pad00[0x14];
 	unsigned int u14;
+    void SetNoSlowApproachAggroRadius(unsigned char auiArg1);
 };
 
-void TESAIForm_SetNoSlowApproachAggroRadius(TESAIForm* apThis, unsigned char auiArg1)
+void TESAIForm::SetNoSlowApproachAggroRadius(unsigned char auiArg1)
 {
-	apThis->u14 = apThis->u14 & 0xfffffffe;
-	apThis->u14 = apThis->u14 | ((unsigned char)auiArg1 & 1);
+	u14 = u14 & 0xfffffffe;
+	u14 = u14 | ((unsigned char)auiArg1 & 1);
 }
 }   // namespace ns_TESAIForm_SetNoSlowApproachAggroRadius
 
@@ -860,13 +861,14 @@ struct TESAIForm
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void HasPackage();
 };
 
 void PackageList_HasPackage(void*);
 
-void TESAIForm_HasPackage(TESAIForm* apArg1)
+void TESAIForm::HasPackage()
 {
-    PackageList_HasPackage(&apArg1->m18);
+    PackageList_HasPackage(&m18);
 }
 }   // namespace ns_TESAIForm_HasPackage
 
@@ -890,13 +892,14 @@ struct TESAIForm
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void MovePackage();
 };
 
 void PackageList_MovePackage(void*);
 
-void TESAIForm_MovePackage(TESAIForm* apArg1)
+void TESAIForm::MovePackage()
 {
-    PackageList_MovePackage(&apArg1->m18);
+    PackageList_MovePackage(&m18);
 }
 }   // namespace ns_TESAIForm_MovePackage
 
@@ -908,13 +911,14 @@ struct TESAIForm
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void InsertPackageAt();
 };
 
 void PackageList_InsertPackageAt(void*);
 
-void TESAIForm_InsertPackageAt(TESAIForm* apArg1)
+void TESAIForm::InsertPackageAt()
 {
-    PackageList_InsertPackageAt(&apArg1->m18);
+    PackageList_InsertPackageAt(&m18);
 }
 }   // namespace ns_TESAIForm_InsertPackageAt
 
@@ -926,13 +930,14 @@ struct TESAIForm
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void DeletePackage();
 };
 
 void PackageList_RemovePackage(void*);
 
-void TESAIForm_DeletePackage(TESAIForm* apArg1)
+void TESAIForm::DeletePackage()
 {
-    PackageList_RemovePackage(&apArg1->m18);
+    PackageList_RemovePackage(&m18);
 }
 }   // namespace ns_TESAIForm_DeletePackage
 

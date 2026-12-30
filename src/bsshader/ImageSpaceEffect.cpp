@@ -821,9 +821,10 @@ struct ImageSpaceEffect
     uint16_t pEffectInputs_m_usMaxSize;             // +0x80
     uint16_t pEffectInputs_m_usSize;          // +0x82
     uint16_t pEffectInputs_m_usESize;              // +0x84
+    void SetEffectInputs(uint32_t index, uint32_t value1, uint32_t value2, uint32_t value3, uint32_t value4);
 };
 
-void ImageSpaceEffect_SetEffectInputs_2(ImageSpaceEffect* self, uint32_t index, uint32_t value1,
+void ImageSpaceEffect::SetEffectInputs(uint32_t index, uint32_t value1,
                    uint32_t value2, uint32_t value3, uint32_t value4)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -835,17 +836,17 @@ void ImageSpaceEffect_SetEffectInputs_2(ImageSpaceEffect* self, uint32_t index, 
     entry->unk08 = value2;
     entry->unk0c = value4;
 
-    if (index >= self->pEffectInputs_m_usSize)
+    if (index >= pEffectInputs_m_usSize)
     {
-        self->pEffectInputs_m_usSize = (uint16_t)(index + 1);
-        ++self->pEffectInputs_m_usESize;
+        pEffectInputs_m_usSize = (uint16_t)(index + 1);
+        ++pEffectInputs_m_usESize;
     }
-    else if (self->pEffectInputs_m_pBase[index] == nullptr)
+    else if (pEffectInputs_m_pBase[index] == nullptr)
     {
-        ++self->pEffectInputs_m_usESize;
+        ++pEffectInputs_m_usESize;
     }
 
-    self->pEffectInputs_m_pBase[index] = entry;
+    pEffectInputs_m_pBase[index] = entry;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffectInputs_2
 
@@ -863,6 +864,7 @@ struct ImageSpaceEffect {
     uint8_t unk80[2];
     uint16_t pEffectInputs_m_usSize;
     uint16_t pEffectInputs_m_usESize;
+    void SetEffectInputs(uint32_t index, uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t f);
 };
 
 struct Entry {
@@ -874,7 +876,7 @@ struct Entry {
     uint32_t unk14;
 };
 
-void ImageSpaceEffect_SetEffectInputs_3(ImageSpaceEffect* table, uint32_t index, uint32_t a, uint32_t b, uint32_t c,
+void ImageSpaceEffect::SetEffectInputs(uint32_t index, uint32_t a, uint32_t b, uint32_t c,
                    uint32_t d, uint32_t e, uint32_t f)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -888,17 +890,17 @@ void ImageSpaceEffect_SetEffectInputs_3(ImageSpaceEffect* table, uint32_t index,
     entry->unk10 = c;
     entry->unk14 = f;
 
-    uint16_t capacity = table->pEffectInputs_m_usSize;
+    uint16_t capacity = pEffectInputs_m_usSize;
     if (index >= capacity) {
-        table->pEffectInputs_m_usSize = (uint16_t)(index + 1);
+        pEffectInputs_m_usSize = (uint16_t)(index + 1);
     } else {
-        if (table->pEffectInputs_m_pBase[index] != 0)
+        if (pEffectInputs_m_pBase[index] != 0)
             goto store;
     }
-    ++table->pEffectInputs_m_usESize;
+    ++pEffectInputs_m_usESize;
 
 store:
-    table->pEffectInputs_m_pBase[index] = entry;
+    pEffectInputs_m_pBase[index] = entry;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffectInputs_3
 
@@ -1052,10 +1054,11 @@ struct ImageSpaceEffect
     EffectInputArray pTextures;        // +0x40
     EffectInputArray pVSTextures;      // +0x58
     EffectInputArray pEffectInputs;    // +0x70
+    void SetEffectInputs(unsigned int aiEffectIndex, int aiInput1, int aiInput2, int aiInput3, int aiInput4, int aiInput5, int aiFilterMode1, int aiFilterMode2, int aiFilterMode3, int aiFilterMode4, int aiFilterMode5);
 };
 
 // ImageSpaceEffect::SetEffectInputs  // src: PDB 1.10.155
-void ImageSpaceEffect_SetEffectInputs_5(ImageSpaceEffect* effect, unsigned int aiEffectIndex,
+void ImageSpaceEffect::SetEffectInputs(unsigned int aiEffectIndex,
                    int aiInput1, int aiInput2, int aiInput3, int aiInput4, int aiInput5,
                    int aiFilterMode1, int aiFilterMode2, int aiFilterMode3,
                    int aiFilterMode4, int aiFilterMode5)
@@ -1075,16 +1078,16 @@ void ImageSpaceEffect_SetEffectInputs_5(ImageSpaceEffect* effect, unsigned int a
     inputs[4].iTexIndex = aiInput5;
     inputs[4].iFilterMode = aiFilterMode5;
 
-    if (aiEffectIndex >= effect->pEffectInputs.m_usSize)
+    if (aiEffectIndex >= pEffectInputs.m_usSize)
     {
-        effect->pEffectInputs.m_usSize = static_cast<unsigned short>(aiEffectIndex + 1);
-        ++effect->pEffectInputs.m_usESize;
+        pEffectInputs.m_usSize = static_cast<unsigned short>(aiEffectIndex + 1);
+        ++pEffectInputs.m_usESize;
     }
-    else if (effect->pEffectInputs.m_pBase[aiEffectIndex] == nullptr)
+    else if (pEffectInputs.m_pBase[aiEffectIndex] == nullptr)
     {
-        ++effect->pEffectInputs.m_usESize;
+        ++pEffectInputs.m_usESize;
     }
-    effect->pEffectInputs.m_pBase[aiEffectIndex] = inputs;
+    pEffectInputs.m_pBase[aiEffectIndex] = inputs;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffectInputs_5
 
@@ -1206,29 +1209,30 @@ struct ImageSpaceEffect {
     uint16_t pTextures_m_usMaxSize;
     uint16_t pTextures_m_usSize;
     uint16_t pTextures_m_usESize;
+    void SetTexture(uint32_t index, void* object, uint32_t arg);
 };
 
 void ImageSpaceTexture_SetFilterMode(void* object, uint32_t index);
 
-void ImageSpaceEffect_SetTexture(ImageSpaceEffect* table, uint32_t index, void* object, uint32_t arg)
+void ImageSpaceEffect::SetTexture(uint32_t index, void* object, uint32_t arg)
 {
-    uint16_t highWater = table->pTextures_m_usSize;
+    uint16_t highWater = pTextures_m_usSize;
     if (index >= highWater) {
-        table->pTextures_m_usSize = (uint16_t)(index + 1);
+        pTextures_m_usSize = (uint16_t)(index + 1);
         if (object != 0)
-            ++table->pTextures_m_usESize;
+            ++pTextures_m_usESize;
     } else {
-        void** slot = &table->pTextures_m_pBase[index];
+        void** slot = &pTextures_m_pBase[index];
         if (object != 0) {
             if (*slot == 0)
-                ++table->pTextures_m_usESize;
+                ++pTextures_m_usESize;
         } else {
             if (*slot != 0)
-                table->pTextures_m_usESize += 0xffff;
+                pTextures_m_usESize += 0xffff;
         }
     }
 
-    table->pTextures_m_pBase[index] = object;
+    pTextures_m_pBase[index] = object;
 
     if (object != 0)
         ImageSpaceTexture_SetFilterMode(object, arg);

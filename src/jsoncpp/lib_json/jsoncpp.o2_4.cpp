@@ -631,6 +631,7 @@ struct OurReader  // src: PDB 1.10.155
         current_ += patternLength;
         return true;
     }
+    char readToken(Token* token);
 };
 
 extern "C" const char str_json_rue[];  // NUL marker, then "rue"
@@ -661,11 +662,11 @@ char OurReader::getNextChar()
     return *current_++;
 }
 
-char Json_OurReader_readToken(OurReader* reader, Token* token)
+char OurReader::readToken(Token* token)
 {
-    reader->skipSpaces();
-    token->start_ = reader->current_;
-    char c = reader->getNextChar();
+    skipSpaces();
+    token->start_ = current_;
+    char c = getNextChar();
     bool ok = true;
 
     switch (c)
@@ -684,19 +685,19 @@ char Json_OurReader_readToken(OurReader* reader, Token* token)
         break;
     case '"':
         token->type_ = Token::tokenString;
-        ok = Json_OurReader_readString(reader);
+        ok = Json_OurReader_readString(this);
         break;
     case '\'':
-        if (reader->features_.allowSingleQuotes_)
+        if (features_.allowSingleQuotes_)
         {
             token->type_ = Token::tokenString;
-            ok = Json_OurReader_readStringSingleQuote(reader);
+            ok = Json_OurReader_readStringSingleQuote(this);
             break;
         }
         // fall through
     case '/':
         token->type_ = Token::tokenComment;
-        ok = Json_OurReader_readComment(reader);
+        ok = Json_OurReader_readComment(this);
         break;
     case '0':
     case '1':
@@ -710,19 +711,19 @@ char Json_OurReader_readToken(OurReader* reader, Token* token)
     case '9':
     case '-':
         token->type_ = Token::tokenNumber;
-        Json_OurReader_readNumber(reader);
+        Json_OurReader_readNumber(this);
         break;
     case 't':
         token->type_ = Token::tokenTrue;
-        ok = reader->match(str_json_rue, 3);
+        ok = match(str_json_rue, 3);
         break;
     case 'f':
         token->type_ = Token::tokenFalse;
-        ok = reader->match(String2_part, 4);
+        ok = match(String2_part, 4);
         break;
     case 'n':
         token->type_ = Token::tokenNull;
-        ok = reader->match(str_json_ull, 3);
+        ok = match(str_json_ull, 3);
         break;
     case ',':
         token->type_ = Token::tokenArraySeparator;
@@ -740,7 +741,7 @@ char Json_OurReader_readToken(OurReader* reader, Token* token)
 
     if (!ok)
         token->type_ = Token::tokenError;
-    token->end_ = reader->current_;
+    token->end_ = current_;
     return 1;
 }
 }   // namespace ns_Json_OurReader_readToken

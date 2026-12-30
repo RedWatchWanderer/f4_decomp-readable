@@ -2755,10 +2755,11 @@ struct TESForm
     unsigned __int64 unk00;
     unsigned __int64 SourceFiles;
     unsigned int iFormFlags;
+    unsigned char GetNoAIAcquire() const;
 };
-unsigned char TESForm_GetNoAIAcquire(const TESForm* record)
+unsigned char TESForm::GetNoAIAcquire() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->iFormFlags >> 25);
+    unsigned char bits = static_cast<unsigned char>(iFormFlags >> 25);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESForm_GetNoAIAcquire

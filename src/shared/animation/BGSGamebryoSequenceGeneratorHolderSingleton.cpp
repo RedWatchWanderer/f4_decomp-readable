@@ -705,10 +705,11 @@ struct hkbEventBase
 // hkbEventProperty : hkbEventBase // src: PDB 1.10.155
 struct hkbEventProperty : hkbEventBase
 {
+    void setPayload(hkbEventPayload* payload);
 };
 
 // hkbEventProperty::setPayload // src: PDB 1.10.155
-void hkbEventProperty_setPayload(hkbEventProperty* self, hkbEventPayload* payload)
+void hkbEventProperty::setPayload(hkbEventPayload* payload)
 {
     if (payload != nullptr && payload->m_count.m_bits.m_memSize != 0)
     {
@@ -722,7 +723,7 @@ void hkbEventProperty_setPayload(hkbEventProperty* self, hkbEventPayload* payloa
                  previous);
     }
 
-    hkbEventPayload* oldPayload = self->m_payload;
+    hkbEventPayload* oldPayload = m_payload;
     if (oldPayload != nullptr && oldPayload->m_count.m_bits.m_memSize != 0)
     {
         long previous;
@@ -737,7 +738,7 @@ void hkbEventProperty_setPayload(hkbEventProperty* self, hkbEventPayload* payloa
             oldPayload->vtable->deleteThisReferencedObject(oldPayload);
     }
 
-    self->m_payload = payload;
+    m_payload = payload;
 }
 }   // namespace ns_hkbEventProperty_setPayload
 

@@ -92,11 +92,12 @@ struct BGSStoryEvent
 {
     uint64_t header;     // +0x00
     void*    entries[1]; // +0x08
+    void* QForm(uint32_t index);
 };
 
-void* BGSStoryEvent_QForm(BGSStoryEvent* table, uint32_t index)
+void* BGSStoryEvent::QForm(uint32_t index)
 {
-    return table->entries[index];
+    return entries[index];
 }
 }   // namespace ns_BGSStoryEvent_QForm
 
@@ -107,11 +108,12 @@ struct BGSStoryEvent
 {
     uint64_t header;     // +0x00
     void*    entries[1]; // +0x08
+    void* QLocation(uint32_t index);
 };
 
-void* BGSStoryEvent_QLocation(BGSStoryEvent* table, uint32_t index)
+void* BGSStoryEvent::QLocation(uint32_t index)
 {
-    return table->entries[index];
+    return entries[index];
 }
 }   // namespace ns_BGSStoryEvent_QLocation
 
@@ -121,10 +123,11 @@ struct BGSStoryEvent
 {
     unsigned int uiID;
     unsigned int uiIndex;
+    unsigned int QValue(unsigned int index) const;
 };
-unsigned int BGSStoryEvent_QValue(const BGSStoryEvent* values, unsigned int index)
+unsigned int BGSStoryEvent::QValue(unsigned int index) const
 {
-    return values[static_cast<unsigned __int64>(index) + 1].uiID;
+    return this[static_cast<unsigned __int64>(index) + 1].uiID;
 }
 }   // namespace ns_BGSStoryEvent_QValue
 
@@ -135,11 +138,12 @@ struct BGSStoryEvent
 {
     uint64_t header;     // +0x00
     void*    entries[1]; // +0x08
+    void* QKeyword(uint32_t index);
 };
 
-void* BGSStoryEvent_QKeyword(BGSStoryEvent* table, uint32_t index)
+void* BGSStoryEvent::QKeyword(uint32_t index)
 {
-    return table->entries[index];
+    return entries[index];
 }
 }   // namespace ns_BGSStoryEvent_QKeyword
 
@@ -150,11 +154,12 @@ struct BGSStoryEvent
 {
     uint64_t header;     // +0x00
     void*    entries[1]; // +0x08
+    void* QBaseForm(uint32_t index);
 };
 
-void* BGSStoryEvent_QBaseForm(BGSStoryEvent* table, uint32_t index)
+void* BGSStoryEvent::QBaseForm(uint32_t index)
 {
-    return table->entries[index];
+    return entries[index];
 }
 }   // namespace ns_BGSStoryEvent_QBaseForm
 

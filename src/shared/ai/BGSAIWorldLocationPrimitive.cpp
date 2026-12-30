@@ -1610,12 +1610,13 @@ namespace ns_BSHandleRefObject_QHandleEntryIndex {
 struct BSHandleRefObject {
     void* f000;
     unsigned int m_uiRefCount;
+    unsigned int QHandleEntryIndex();
 };
 
 // src: reasoned - shift of the dword at 0x8
-unsigned int BSHandleRefObject_QHandleEntryIndex(BSHandleRefObject* self)
+unsigned int BSHandleRefObject::QHandleEntryIndex()
 {
-    return self->m_uiRefCount >> 0xb;
+    return m_uiRefCount >> 0xb;
 }
 }   // namespace ns_BSHandleRefObject_QHandleEntryIndex
 
@@ -1670,12 +1671,13 @@ struct BGSPrimitive
 {
     uint8_t unk00[0xC];
     uint8_t value; // 0x0C
+    uint8_t* QRadii();
 };
 
 // Returns the address of the member at offset 0xC.
-uint8_t* BGSPrimitive_QRadii(BGSPrimitive* object)
+uint8_t* BGSPrimitive::QRadii()
 {
-    return &object->value;
+    return &value;
 }
 }   // namespace ns_BGSPrimitive_QRadii
 

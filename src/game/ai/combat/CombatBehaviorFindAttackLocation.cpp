@@ -496,26 +496,27 @@ struct CombatPathingGoalPolicyFindAttackLocation {
   ActorSlot owner, opponent;
   NiPoint3 LOSLocationOffset;
   void CombatPathingGoalPolicyLocation_SetupGoal(void *) throw();
+    void Setup(CombatNavmeshSearch *runtime);
 };
-void CombatPathingGoalPolicyFindAttackLocation_Setup(CombatPathingGoalPolicyFindAttackLocation *state, CombatNavmeshSearch *runtime) {
-  state->pSearch = runtime;
-  state->CombatPathingGoalPolicyLocation_SetupGoal(runtime->spRequest);
+void CombatPathingGoalPolicyFindAttackLocation::Setup(CombatNavmeshSearch *runtime) {
+  pSearch = runtime;
+  CombatPathingGoalPolicyLocation_SetupGoal(runtime->spRequest);
   {
-    ResolvedActor resolved(state->spAimController->owner());
-    state->owner.assign(resolved.actor);
+    ResolvedActor resolved(spAimController->owner());
+    owner.assign(resolved.actor);
   }
   {
-    ResolvedActor resolved(state->spAimController->CombatAimController_GetTarget().primary);
-    state->opponent.assign(resolved.actor);
+    ResolvedActor resolved(spAimController->CombatAimController_GetTarget().primary);
+    opponent.assign(resolved.actor);
   }
-  if (!state->owner.actor) {
+  if (!owner.actor) {
     runtime->eState = 2;
   } else {
     AimQuery query = {0, 0};
-    if (!state->owner.actor->Actor_GetStanceLocationOffset(0, query, state->LOSLocationOffset)) {
-      CombatActor *actor = state->owner.actor;
+    if (!owner.actor->Actor_GetStanceLocationOffset(0, query, LOSLocationOffset)) {
+      CombatActor *actor = owner.actor;
       NiPoint3 point;
-      state->LOSLocationOffset =
+      LOSLocationOffset =
           *actor->methods->getPoint(actor, &point, true) - actor->position;
     }
   }
@@ -537,16 +538,17 @@ struct CombatPathingGoalPolicyFindAttackLocation
 	unsigned __int64 spAimController;
 	CombatRange OptimalRange;
 	Member38_Object k38;
+    void SaveGame(unsigned __int64 auiArg1);
 };
 
 void CombatObjectT_Save_CombatObject(unsigned __int64, unsigned __int64);
 void CombatRange_SaveGame(void*, unsigned __int64);
 
-void CombatPathingGoalPolicyFindAttackLocation_SaveGame(CombatPathingGoalPolicyFindAttackLocation* apThis, unsigned __int64 auiArg1)
+void CombatPathingGoalPolicyFindAttackLocation::SaveGame(unsigned __int64 auiArg1)
 {
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spAimController);
-	CombatRange_SaveGame(&apThis->OptimalRange, auiArg1);
-	CombatRange_SaveGame(&apThis->k38, auiArg1);
+	CombatObjectT_Save_CombatObject(auiArg1, spAimController);
+	CombatRange_SaveGame(&OptimalRange, auiArg1);
+	CombatRange_SaveGame(&k38, auiArg1);
 }
 }   // namespace ns_CombatPathingGoalPolicyFindAttackLocation_SaveGame
 
@@ -2607,14 +2609,15 @@ struct CombatBehaviorStack {
     uint8_t* pBuffer;       // 00
     uint32_t uiBufferSize;   // 08
     uint32_t uiSize;       // 0C
+    void Deallocate();
 };
 
 // src: the function's name is not known. Pops the stack's last 16-byte element: releases its pointer and shrinks the
 // size.
-void CombatBehaviorStack_Deallocate_CombatBehaviorFindAllyAttackLocation(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement16*>(stack->pBuffer + static_cast<uint32_t>(stack->uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
-    stack->uiSize -= sizeof(PopStackElement16);
+    reinterpret_cast<PopStackElement16*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
+    uiSize -= sizeof(PopStackElement16);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFindAllyAttackLocation
 
@@ -2630,6 +2633,7 @@ struct CombatBehaviorStack
     void* pBuffer; // +0x0
     uint8_t pad8[0x4];
     int uiSize; // +0xc
+    void Deallocate();
 };
 
 struct Object2
@@ -2652,9 +2656,9 @@ struct Object4
     int m8; // +0x8
 };
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorFindAttackLocation(CombatBehaviorStack* apArg1)
+void CombatBehaviorStack::Deallocate()
 {
-    Object2* sub = (Object2*)((uint8_t*)apArg1->pBuffer + ((unsigned __int64)(unsigned int)(apArg1->uiSize - 0x18)));
+    Object2* sub = (Object2*)((uint8_t*)pBuffer + ((unsigned __int64)(unsigned int)(uiSize - 0x18)));
     if (sub->m8 != 0)
     {
         Object3* value2 = sub->m8;
@@ -2672,7 +2676,7 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorFindAttackLocation(CombatBehav
             value3->vf1();
         }
     }
-    apArg1->uiSize += -0x18;
+    uiSize += -0x18;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFindAttackLocation
 
@@ -2697,14 +2701,15 @@ struct CombatBehaviorStack {
     uint8_t* pBuffer;       // 00
     uint32_t uiBufferSize;   // 08
     uint32_t uiSize;       // 0C
+    void Deallocate();
 };
 
 // src: the function's name is not known. Pops the stack's last 16-byte element: releases its pointer and shrinks the
 // size.
-void CombatBehaviorStack_Deallocate_CombatBehaviorFindHoldPositionAttackLocation(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement16*>(stack->pBuffer + static_cast<uint32_t>(stack->uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
-    stack->uiSize -= sizeof(PopStackElement16);
+    reinterpret_cast<PopStackElement16*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
+    uiSize -= sizeof(PopStackElement16);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFindHoldPositionAttackLocation
 
@@ -2720,6 +2725,7 @@ struct CombatBehaviorStack
     void* pBuffer; // +0x0
     uint8_t pad8[0x4];
     int uiSize; // +0xc
+    void Deallocate();
 };
 
 struct Object2
@@ -2742,9 +2748,9 @@ struct Object4
     int m8; // +0x8
 };
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorFindLateralAttackLocation(CombatBehaviorStack* apArg1)
+void CombatBehaviorStack::Deallocate()
 {
-    Object2* sub = (Object2*)((uint8_t*)apArg1->pBuffer + ((unsigned __int64)(unsigned int)(apArg1->uiSize - 0x18)));
+    Object2* sub = (Object2*)((uint8_t*)pBuffer + ((unsigned __int64)(unsigned int)(uiSize - 0x18)));
     if (sub->m8 != 0)
     {
         Object3* value2 = sub->m8;
@@ -2762,7 +2768,7 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorFindLateralAttackLocation(Comb
             value3->vf1();
         }
     }
-    apArg1->uiSize += -0x18;
+    uiSize += -0x18;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFindLateralAttackLocation
 

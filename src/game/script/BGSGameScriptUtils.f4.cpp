@@ -2810,13 +2810,15 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+public:
+    void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_49_uint(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
-    handler->Report(&message, severity, flags);
+    Report(&message, severity, flags);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_49_uint
 
@@ -2918,13 +2920,15 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+public:
+    void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_50_uint(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
-    handler->Report(&message, severity, flags);
+    Report(&message, severity, flags);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_50_uint
 
@@ -3026,13 +3030,15 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+public:
+    void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_68(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
-    handler->Report(&message, severity, flags);
+    Report(&message, severity, flags);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_68
 
@@ -3134,13 +3140,15 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+public:
+    void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_4ae70dc3(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
-    handler->Report(&message, severity, flags);
+    Report(&message, severity, flags);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_4ae70dc3
 
@@ -3242,13 +3250,15 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+public:
+    void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_7294799d(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
-    handler->Report(&message, severity, flags);
+    Report(&message, severity, flags);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_7294799d
 
@@ -3350,13 +3360,15 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+public:
+    void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_d889a3e5(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
-    handler->Report(&message, severity, flags);
+    Report(&message, severity, flags);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_d889a3e5
 

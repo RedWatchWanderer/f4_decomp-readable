@@ -373,24 +373,25 @@ struct Highlighter {
     uint64_t unk28;
     uint8_t unk30;
     uint8_t unk30_hi;
+    HighlightDesc* CreateHighlighter(HighlightDesc* item);
 };
 
 void* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(Highlighter* container, uint32_t key);
 void Scaleform_ArrayBase_InsertAt_HighlightDesc(Highlighter* container, int64_t index, HighlightDesc* item);
 
-HighlightDesc* Scaleform_Render_Text_Highlighter_CreateHighlighter(Highlighter* container, HighlightDesc* item)
+HighlightDesc* Highlighter::CreateHighlighter(HighlightDesc* item)
 {
-    container->unk30 = 0x0; container->unk30_hi = 0x0;
+    unk30 = 0x0; unk30_hi = 0x0;
     uint32_t key = item->key;
-    if (!Scaleform_Render_Text_Highlighter_GetHighlighterPtr(container, key))
+    if (!Scaleform_Render_Text_Highlighter_GetHighlighterPtr(this, key))
     {
-        int64_t count = container->count;
+        int64_t count = this->count;
         int64_t low = 0;
         while (count > 0)
         {
             int64_t half = count >> 1;
             int64_t mid = half + low;
-            if ((int32_t)(container->entries[mid].key - key) < 0)
+            if ((int32_t)(entries[mid].key - key) < 0)
             {
                 low = mid + 1;
                 count = count - half - 1;
@@ -400,8 +401,8 @@ HighlightDesc* Scaleform_Render_Text_Highlighter_CreateHighlighter(Highlighter* 
                 count = half;
             }
         }
-        Scaleform_ArrayBase_InsertAt_HighlightDesc(container, low, item);
-        return &container->entries[low];
+        Scaleform_ArrayBase_InsertAt_HighlightDesc(this, low, item);
+        return &entries[low];
     }
     return 0;
 }
@@ -1642,15 +1643,16 @@ struct Highlighter
 {
     HighlightDesc* entries;
     uint64_t count;
+    bool IsAnyCharSelected(uint64_t position, uint64_t size);
 };
 
-bool Scaleform_Render_Text_Highlighter_IsAnyCharSelected(Highlighter* object, uint64_t position, uint64_t size)
+bool Highlighter::IsAnyCharSelected(uint64_t position, uint64_t size)
 {
-    uint64_t count = object->count;
+    uint64_t count = this->count;
     uint64_t index = 0;
     if (count != 0)
     {
-        HighlightDesc* entry = object->entries;
+        HighlightDesc* entry = entries;
         do
         {
             uint64_t start = entry->start;
@@ -3084,6 +3086,7 @@ struct HighlightInfo
 	char pad00[0x8];
 	unsigned int u8;
 	unsigned char uc;
+    void SetUnderlineColor(Color* apArg1);
 };
 
 struct Color
@@ -3091,11 +3094,11 @@ struct Color
 	unsigned int u0;
 };
 
-void Scaleform_Render_Text_HighlightInfo_SetUnderlineColor(HighlightInfo* apThis, Color* apArg1)
+void HighlightInfo::SetUnderlineColor(Color* apArg1)
 {
-	apThis->uc = apThis->uc | 0x20;
+	uc = uc | 0x20;
 	unsigned int v0 = apArg1->u0;
-	apThis->u8 = v0;
+	u8 = v0;
 }
 }   // namespace ns_Scaleform_Render_Text_HighlightInfo_SetUnderlineColor
 

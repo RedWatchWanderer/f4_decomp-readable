@@ -12469,21 +12469,22 @@ struct MoveToBaseFunctor
     uint32_t RefOrContainer;        // 0x18
     uint16_t UniqueID;       // 0x1c
     uint8_t DoneRunning;      // 0x1e
+    void BaseDataLoaded(uint32_t type, uint16_t flags);
 };
 
 // src: reasoned name — assigns the shared reference and clears the dirty byte.
-void GameScript_MoveToBaseFunctor_BaseDataLoaded(MoveToBaseFunctor* self, uint32_t type, uint16_t flags)
+void MoveToBaseFunctor::BaseDataLoaded(uint32_t type, uint16_t flags)
 {
-    self->RefOrContainer = type;
-    self->UniqueID = flags;
+    RefOrContainer = type;
+    UniqueID = flags;
 
-    IVirtualMachine* old = self->spVM;
+    IVirtualMachine* old = spVM;
     IVirtualMachine* next = BSTSingletonSDMBase_pinstanceS_GameVM->m_pRef;
     if (next != old)
     {
         if (next)
             _InterlockedIncrement(&next->m_uRefCount);
-        self->spVM = next;
+        spVM = next;
         if (old)
         {
             if (_InterlockedDecrement(&old->m_uRefCount) == 0)
@@ -12491,7 +12492,7 @@ void GameScript_MoveToBaseFunctor_BaseDataLoaded(MoveToBaseFunctor* self, uint32
         }
     }
 
-    self->DoneRunning = 0;
+    DoneRunning = 0;
 }
 }   // namespace ns_GameScript_MoveToBaseFunctor_BaseDataLoaded
 

@@ -690,13 +690,14 @@ struct hkbManualSelectorGenerator
     uint16_t unk9a;
     uint32_t unk9c;
     void* target;
+    void getSelectedGeneratorIndex(void* context);
 };
 
 void hkbCustomIdSelector_computeId_short(void* target, void* arg2, void* owner, int flags, uint16_t word, uint32_t index);
 
-void hkbManualSelectorGenerator_getSelectedGeneratorIndex(hkbManualSelectorGenerator* owner, void* context)
+void hkbManualSelectorGenerator::getSelectedGeneratorIndex(void* context)
 {
-    hkbCustomIdSelector_computeId_short(owner->target, context, owner, -1, owner->word, owner->count - 1);
+    hkbCustomIdSelector_computeId_short(target, context, this, -1, word, count - 1);
 }
 }   // namespace ns_hkbManualSelectorGenerator_getSelectedGeneratorIndex
 

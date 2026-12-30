@@ -2806,17 +2806,18 @@ struct MagicEffectApplyFilterSet
 {
     uint8_t unk00[8];
     EntryArray entries;
+    void AddFilter(void* key, TESForm* source, bool flag);
 };
 
-void GameScript_MagicEffectApplyFilterSet_AddFilter(MagicEffectApplyFilterSet* registry, void* key, TESForm* source, bool flag)
+void MagicEffectApplyFilterSet::AddFilter(void* key, TESForm* source, bool flag)
 {
     uint32_t id = source ? source->iFormID : 0;
     Entry value;
     value.key = key;
     value.info.id = id;
     value.info.flag = flag;
-    if (registry->entries.Find(value) == UINT32_MAX)
-        registry->entries.Push(value);
+    if (entries.Find(value) == UINT32_MAX)
+        entries.Push(value);
 }
 }   // namespace ns_GameScript_MagicEffectApplyFilterSet_AddFilter
 
@@ -3229,6 +3230,7 @@ struct HitRegistrationList
 {
     uint8_t unknown000[8];
     uint8_t unknown008;
+    void RemoveRegistration(void* context, void* first, void* second, void* third, void* fourth, void* fifth, void* sixth, void* seventh, void* eighth);
 };
 
 struct ArgList
@@ -3245,7 +3247,7 @@ struct ArgList
 
 void GameScript_GetFromMapCallAndClear_HitFilterSet(void* object, void* context, ArgList* args);
 
-void GameScript_Internal_HitRegistrationList_RemoveRegistration(HitRegistrationList* object, void* context, void* first, void* second, void* third, void* fourth, void* fifth, void* sixth, void* seventh, void* eighth)
+void HitRegistrationList::RemoveRegistration(void* context, void* first, void* second, void* third, void* fourth, void* fifth, void* sixth, void* seventh, void* eighth)
 {
     ArgList args;
     args.unknown000 = &first;
@@ -3256,7 +3258,7 @@ void GameScript_Internal_HitRegistrationList_RemoveRegistration(HitRegistrationL
     args.unknown028 = &sixth;
     args.unknown030 = &seventh;
     args.unknown038 = &eighth;
-    GameScript_GetFromMapCallAndClear_HitFilterSet(&object->unknown008, context, &args);
+    GameScript_GetFromMapCallAndClear_HitFilterSet(&unknown008, context, &args);
 }
 }   // namespace ns_GameScript_Internal_HitRegistrationList_RemoveRegistration
 
@@ -4077,6 +4079,7 @@ struct MagicEffectApplyRegistrationList
 {
     uint8_t unknown000[8];
     uint8_t unknown008;
+    void AddRegistration(void* context, void* first, void* second, void* third);
 };
 
 struct ArgList
@@ -4088,13 +4091,13 @@ struct ArgList
 
 extern "C" void GameScript_AddToMapAndCall_MagicEffectApplyFilterSet(void* object, void* context, ArgList* args);
 
-void GameScript_Internal_MagicEffectApplyRegistrationList_AddRegistration(MagicEffectApplyRegistrationList* object, void* context, void* first, void* second, void* third)
+void MagicEffectApplyRegistrationList::AddRegistration(void* context, void* first, void* second, void* third)
 {
     ArgList args;
     args.unknown000 = &first;
     args.unknown008 = &second;
     args.unknown010 = &third;
-    GameScript_AddToMapAndCall_MagicEffectApplyFilterSet(&object->unknown008, context, &args);
+    GameScript_AddToMapAndCall_MagicEffectApplyFilterSet(&unknown008, context, &args);
 }
 }   // namespace ns_GameScript_Internal_MagicEffectApplyRegistrationList_AddRegistration
 
@@ -4112,6 +4115,7 @@ struct MagicEffectApplyRegistrationList
     {
         return reinterpret_cast<EventRegistry*>(this + 1);
     }
+    void RemoveRegistration(const FixedString& name, EventListener* listener, EventContext* context, bool removeAll);
 };
 
 struct ListenerRemoval
@@ -4123,11 +4127,11 @@ struct ListenerRemoval
 
 void GameScript_GetFromMapCallAndClear_MagicEffectApplyFilterSet(EventRegistry* registry, const FixedString& name, const ListenerRemoval& removal);
 
-void GameScript_Internal_MagicEffectApplyRegistrationList_RemoveRegistration(MagicEffectApplyRegistrationList* owner, const FixedString& name, EventListener* listener,
+void MagicEffectApplyRegistrationList::RemoveRegistration(const FixedString& name, EventListener* listener,
                     EventContext* context, bool removeAll)
 {
     const ListenerRemoval removal = {&listener, &context, &removeAll};
-    GameScript_GetFromMapCallAndClear_MagicEffectApplyFilterSet(owner->Registry(), name, removal);
+    GameScript_GetFromMapCallAndClear_MagicEffectApplyFilterSet(Registry(), name, removal);
 }
 }   // namespace ns_GameScript_Internal_MagicEffectApplyRegistrationList_RemoveRegistration
 
@@ -4214,19 +4218,20 @@ struct MagicEffectApplyRegistrationList
 {
 	char pad00[0x8];
 	Member8_Object k8;
+    void Load(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4);
 };
 
 extern __declspec(thread) unsigned int etMemContextS;
 void GameScript_LoadMap_MagicEffectApplyFilterSet(void*, void*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-void GameScript_Internal_MagicEffectApplyRegistrationList_Load(MagicEffectApplyRegistrationList* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+void MagicEffectApplyRegistrationList::Load(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
 	Localm18 kLocalm18;
 	kLocalm18.u0 = auiArg3;
 	unsigned int v0 = etMemContextS;
 	kLocalm18.u8 = auiArg1;
 	etMemContextS = 0x12;
-	GameScript_LoadMap_MagicEffectApplyFilterSet(&apThis->k8, &kLocalm18, auiArg1, auiArg2, auiArg3, auiArg4);
+	GameScript_LoadMap_MagicEffectApplyFilterSet(&k8, &kLocalm18, auiArg1, auiArg2, auiArg3, auiArg4);
 	etMemContextS = v0;
 }
 }   // namespace ns_GameScript_Internal_MagicEffectApplyRegistrationList_Load
@@ -4284,12 +4289,13 @@ struct MagicEffectApplyRegistrationList {
     uint64_t unk00;
     uint64_t unk08;
     void** table;
+    void DumpEventInformationToLog(void* apLinePrefix, void* aEventTarget, void* aObjToFind, void* aScriptName, void* aVM);
 };
 
-void GameScript_Internal_MagicEffectApplyRegistrationList_DumpEventInformationToLog(MagicEffectApplyRegistrationList* owner, void* apLinePrefix, void* aEventTarget, void* aObjToFind, void* aScriptName, void* aVM)
+void MagicEffectApplyRegistrationList::DumpEventInformationToLog(void* apLinePrefix, void* aEventTarget, void* aObjToFind, void* aScriptName, void* aVM)
 {
     void* args[5] = { apLinePrefix, aEventTarget, aObjToFind, aScriptName, aVM };
-    BSTScatterTableBase_ForEachImpl_lambda_0468405c(&owner->table, args);
+    BSTScatterTableBase_ForEachImpl_lambda_0468405c(&table, args);
 }
 }   // namespace ns_GameScript_Internal_MagicEffectApplyRegistrationList_DumpEventInformationToLog
 
@@ -4672,6 +4678,7 @@ struct RadiationDamageRegistrationList
     uint64_t unk00;                  // 0x00
     uint64_t unk08;                  // 0x08
     Table table;           // 0x10
+    bool RemoveRegistration(const uint64_t* key);
 };
 
 // Hashes a 64-bit key.
@@ -4681,9 +4688,9 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(Table
                    uint8_t* removed);
 
 // Removes key from the owner's table.
-bool GameScript_Internal_RadiationDamageRegistrationList_RemoveRegistration(RadiationDamageRegistrationList* owner, const uint64_t* key)
+bool RadiationDamageRegistrationList::RemoveRegistration(const uint64_t* key)
 {
-    Table* table = &owner->table;
+    Table* table = &this->table;
     uint8_t removed;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
@@ -4742,10 +4749,11 @@ struct RadiationDamageRegistrationList
     unsigned int uiLastFree;
     uint8_t pad_20[0x10];
     RegistrationEntry* pTable;
+    void HandleEvent(BSScriptObject* aVM, const TESObjectREFR* aTarget, bool abIngested);
 };
 
 // GameScript::Internal::RadiationDamageRegistrationList::HandleEvent  // src: PDB 1.10.155
-void GameScript_Internal_RadiationDamageRegistrationList_HandleEvent(RadiationDamageRegistrationList* aList, BSScriptObject* aVM,
+void RadiationDamageRegistrationList::HandleEvent(BSScriptObject* aVM,
                    const TESObjectREFR* aTarget, bool abIngested)
 {
     TagScope tagScope(18);
@@ -4757,19 +4765,19 @@ void GameScript_Internal_RadiationDamageRegistrationList_HandleEvent(RadiationDa
 
     RegistrationEntry* cursor = nullptr;
 
-    RegistrationEntry* pTable = aList->pTable;
+    RegistrationEntry* pTable = this->pTable;
     RegistrationEntry* scanEnd = nullptr;
     if (pTable != nullptr)
     {
         cursor = pTable;
-        scanEnd = pTable + aList->uiSize;
+        scanEnd = pTable + this->uiSize;
         while (IsEmptySlot(cursor, scanEnd))
             ++cursor;
     }
 
     RegistrationEntry* cursorEnd = nullptr;
-    if (aList->pTable != nullptr)
-        cursorEnd = aList->pTable + aList->uiSize;
+    if (this->pTable != nullptr)
+        cursorEnd = this->pTable + this->uiSize;
     else
         cursorEnd = nullptr;
 
@@ -4785,10 +4793,10 @@ void GameScript_Internal_RadiationDamageRegistrationList_HandleEvent(RadiationDa
         } while (cursor < scanEnd && cursor->pNext == nullptr);
     }
 
-    RegistrationEntry* entry = aList->pTable;
+    RegistrationEntry* entry = this->pTable;
     if (entry != nullptr)
     {
-        for (unsigned int i = aList->uiSize; i != 0; ++entry)
+        for (unsigned int i = this->uiSize; i != 0; ++entry)
         {
             --i;
             if (entry->pNext != nullptr)
@@ -4808,12 +4816,12 @@ void GameScript_Internal_RadiationDamageRegistrationList_HandleEvent(RadiationDa
     }
     else
     {
-        aList->uiSize = 0;
+        this->uiSize = 0;
     }
 
-    unsigned int uiSize = aList->uiSize;
-    aList->uiFree = uiSize;
-    aList->uiLastFree = uiSize;
+    unsigned int uiSize = this->uiSize;
+    uiFree = uiSize;
+    uiLastFree = uiSize;
     etMemContextS = tagScope.saved;
 }
 }   // namespace ns_GameScript_Internal_RadiationDamageRegistrationList_HandleEvent
@@ -4950,11 +4958,12 @@ struct Args
 struct RadiationDamageRegistrationList
 {
     char pad000[0x10];
+    void DumpEventInformationToLog(void* apLinePrefix, void* aEventTarget, void* aObjToFind, void* aScriptName, void* aVM);
 };
 
 // Applies the six arguments.
 // src: reasoned name
-void GameScript_Internal_RadiationDamageRegistrationList_DumpEventInformationToLog(RadiationDamageRegistrationList* self, void* apLinePrefix, void* aEventTarget, void* aObjToFind, void* aScriptName, void* aVM)
+void RadiationDamageRegistrationList::DumpEventInformationToLog(void* apLinePrefix, void* aEventTarget, void* aObjToFind, void* aScriptName, void* aVM)
 {
     Args args;
     args.m_p0 = apLinePrefix;
@@ -4964,7 +4973,7 @@ void GameScript_Internal_RadiationDamageRegistrationList_DumpEventInformationToL
     args.m_p4 = aVM;
 
     Args* p = &args;
-    BSTScatterTableBase_ForEachImpl_lambda_469a9070((char*)self + 0x10, &p);
+    BSTScatterTableBase_ForEachImpl_lambda_469a9070((char*)this + 0x10, &p);
 }
 }   // namespace ns_GameScript_Internal_RadiationDamageRegistrationList_DumpEventInformationToLog
 
@@ -13327,6 +13336,8 @@ public:
     virtual void Slot3B();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
+public:
+    void PostErrorToLogger(char* text, uint32_t flags);
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_vftable;
@@ -13336,14 +13347,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_06ae5809(IVirtualMachine* target, char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_vftable;
     message.text = text;
     BSFixedString_ctor(&message.name);
-    target->Report(&message, flags);
+    Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -13421,6 +13432,8 @@ public:
     virtual void Slot3B();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
+public:
+    void PostErrorToLogger(char* text, uint32_t flags);
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_vftable;
@@ -13430,14 +13443,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_12ff1bd3(IVirtualMachine* target, char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_vftable;
     message.text = text;
     BSFixedString_ctor(&message.name);
-    target->Report(&message, flags);
+    Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -13515,6 +13528,8 @@ public:
     virtual void Slot3B();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
+public:
+    void PostErrorToLogger(char* text, uint32_t flags);
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_5f801f6d_vftable;
@@ -13524,14 +13539,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_5f801f6d(IVirtualMachine* target, char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_5f801f6d_vftable;
     message.text = text;
     BSFixedString_ctor(&message.name);
-    target->Report(&message, flags);
+    Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -20087,12 +20102,13 @@ namespace ns_GameScript_HitFilterSet_QEmpty {
 struct HitFilterSet {
     void* f00; void* f08; void* f10;
     unsigned int Filters_iSize;
+    bool QEmpty();
 };
 
 // src: reasoned — true when the dword field at 0x18 is zero
-bool GameScript_HitFilterSet_QEmpty(HitFilterSet* self)
+bool HitFilterSet::QEmpty()
 {
-    return !self->Filters_iSize;
+    return !Filters_iSize;
 }
 }   // namespace ns_GameScript_HitFilterSet_QEmpty
 

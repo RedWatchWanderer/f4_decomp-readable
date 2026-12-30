@@ -18,16 +18,17 @@ struct PinnedArrayAllocator
 {
     void* m_p0;  // 0x00
     int m_i8;    // 0x08
+    bool Allocate(int auiMinNewSize, int auiElemSize);
 };
 
 // Allocates the element buffer and records its stride.
 // src: reasoned name
-bool NVFlex_PinnedArrayAllocator_Allocate(PinnedArrayAllocator* self, int auiMinNewSize, int auiElemSize)
+bool PinnedArrayAllocator::Allocate(int auiMinNewSize, int auiElemSize)
 {
-    self->m_p0 = flexAlloc(auiMinNewSize * auiElemSize);
-    if (self->m_p0 != NULL)
+    m_p0 = flexAlloc(auiMinNewSize * auiElemSize);
+    if (m_p0 != NULL)
     {
-        self->m_i8 = auiMinNewSize;
+        m_i8 = auiMinNewSize;
         return true;
     }
     return false;

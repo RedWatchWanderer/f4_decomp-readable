@@ -6586,10 +6586,11 @@ namespace ns_BGSSaveGameBuffer_GetBufferPosition {
 struct BGSSaveGameBuffer {
     uint8_t unknown0[20];
     int iBufferPosition;
+    int GetBufferPosition();
 };
 
 // Reads the value through argument 1.
-int BGSSaveGameBuffer_GetBufferPosition(BGSSaveGameBuffer* p) { return p->iBufferPosition; }
+int BGSSaveGameBuffer::GetBufferPosition() { return iBufferPosition; }
 }   // namespace ns_BGSSaveGameBuffer_GetBufferPosition
 
 // @f4 0x14042b080
@@ -6598,10 +6599,11 @@ namespace ns_ExtraDismemberedLimbs_GetCauseofDeath {
 struct ExtraDismemberedLimbs {
     uint8_t unknown0[64];
     int eCauseofDeath;
+    int GetCauseofDeath();
 };
 
 // Reads the value through argument 1.
-int ExtraDismemberedLimbs_GetCauseofDeath(ExtraDismemberedLimbs* p) { return p->eCauseofDeath; }
+int ExtraDismemberedLimbs::GetCauseofDeath() { return eCauseofDeath; }
 }   // namespace ns_ExtraDismemberedLimbs_GetCauseofDeath
 
 // @f4 0x14042b090
@@ -6784,9 +6786,10 @@ namespace ns_PlayerCharacter_GetCurrentCommandTarget {
 struct PlayerCharacter {
     char m_pad_0x0[0xd28];
     void* pCommandTarget;
+    void* GetCurrentCommandTarget();
 };
 
-void* PlayerCharacter_GetCurrentCommandTarget(PlayerCharacter* self) { return self->pCommandTarget; }
+void* PlayerCharacter::GetCurrentCommandTarget() { return pCommandTarget; }
 }   // namespace ns_PlayerCharacter_GetCurrentCommandTarget
 
 // @f4 0x14042b0d0
@@ -6797,10 +6800,11 @@ struct AIProcess {
     uint64_t pHigh;
     uint64_t CurrentPackage_PackageLock;
     void* CurrentPackage_pPackage;
+    void* GetCurrentPackage();
 };
 
-void* AIProcess_GetCurrentPackage(AIProcess* self) {
-    return self->CurrentPackage_pPackage;
+void* AIProcess::GetCurrentPackage() {
+    return CurrentPackage_pPackage;
 }
 }   // namespace ns_AIProcess_GetCurrentPackage
 
@@ -7048,10 +7052,11 @@ struct DialogueResponse {
     uint64_t cText;
     uint64_t pAnimFaceArchType;
     uint16_t uiPercent;
+    unsigned int GetInterruptPercent();
 };
 
-unsigned int DialogueResponse_GetInterruptPercent(DialogueResponse* self) {
-    return self->uiPercent;
+unsigned int DialogueResponse::GetInterruptPercent() {
+    return uiPercent;
 }
 }   // namespace ns_DialogueResponse_GetInterruptPercent
 
@@ -7082,10 +7087,11 @@ namespace ns_ExtraDismemberedLimbs_GetLastHitLimb {
 struct ExtraDismemberedLimbs {
     uint8_t unknown0[68];
     int eLastHitLimb;
+    int GetLastHitLimb();
 };
 
 // Reads the value through argument 1.
-int ExtraDismemberedLimbs_GetLastHitLimb(ExtraDismemberedLimbs* p) { return p->eLastHitLimb; }
+int ExtraDismemberedLimbs::GetLastHitLimb() { return eLastHitLimb; }
 }   // namespace ns_ExtraDismemberedLimbs_GetLastHitLimb
 
 // @f4 0x14042b310
@@ -7104,14 +7110,15 @@ struct NiControllerSequence {
     float m_fBeginKeyTime;
     float m_fEndKeyTime;
     float m_fLastTime;
+    float GetLastTime() const;
 };
 
 static_assert(offsetof(NiControllerSequence, m_fLastTime) == 0x50, "field offset");
 
 // Returns the float stored at offset 0x50.
-float NiControllerSequence_GetLastTime(const NiControllerSequence* obj)
+float NiControllerSequence::GetLastTime() const
 {
-    return obj->m_fLastTime;
+    return m_fLastTime;
 }
 }   // namespace ns_NiControllerSequence_GetLastTime
 
@@ -7133,11 +7140,12 @@ struct NiControllerSequence {
     unsigned char pad52;
     unsigned char pad53;
     float m_fWeightedLastTime;
+    float GetLastWeightedTime();
 };
 
-float NiControllerSequence_GetLastWeightedTime(NiControllerSequence* self)
+float NiControllerSequence::GetLastWeightedTime()
 {
-    return self->m_fWeightedLastTime;
+    return m_fWeightedLastTime;
 }
 }   // namespace ns_NiControllerSequence_GetLastWeightedTime
 
@@ -7151,12 +7159,13 @@ struct NiControllerSequence
 	float m_fFrequency;
 	float m_fBeginKeyTime;
 	float m_fEndKeyTime;
+    float GetLength();
 };
 
-float NiControllerSequence_GetLength(NiControllerSequence* apThis)
+float NiControllerSequence::GetLength()
 {
 
-	return (apThis->m_fEndKeyTime - apThis->m_fBeginKeyTime) / apThis->m_fFrequency;
+	return (m_fEndKeyTime - m_fBeginKeyTime) / m_fFrequency;
 }
 }   // namespace ns_NiControllerSequence_GetLength
 
@@ -7165,11 +7174,12 @@ namespace ns_BGSMovableStatic_GetLoopingSound {
 struct BGSMovableStatic {
     uint8_t pad0[0x118];
     void* pSoundLoop;
+    void* GetLoopingSound();
 };
 
-void* BGSMovableStatic_GetLoopingSound(BGSMovableStatic* obj)
+void* BGSMovableStatic::GetLoopingSound()
 {
-    return obj->pSoundLoop;
+    return pSoundLoop;
 }
 }   // namespace ns_BGSMovableStatic_GetLoopingSound
 
@@ -7178,9 +7188,10 @@ namespace ns_TESObjectACTI_GetLoopingSound {
 struct TESObjectACTI {
     char m_pad_0x0[0x128];
     void* pSoundLoop;
+    void* GetLoopingSound();
 };
 
-void* TESObjectACTI_GetLoopingSound(TESObjectACTI* self) { return self->pSoundLoop; }
+void* TESObjectACTI::GetLoopingSound() { return pSoundLoop; }
 }   // namespace ns_TESObjectACTI_GetLoopingSound
 
 // @f4 0x14042b360
@@ -7216,10 +7227,11 @@ struct TESForm
     unsigned __int64 unk00;
     unsigned __int64 SourceFiles;
     unsigned int iFormFlags;
+    unsigned char GetMustBeVisibleDistant() const;
 };
-unsigned char TESForm_GetMustBeVisibleDistant(const TESForm* record)
+unsigned char TESForm::GetMustBeVisibleDistant() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->iFormFlags >> 15);
+    unsigned char bits = static_cast<unsigned char>(iFormFlags >> 15);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESForm_GetMustBeVisibleDistant
@@ -7423,10 +7435,11 @@ struct DialogueItem {
     uint64_t pInfo;
     uint64_t pTopic;
     void* pQuest;
+    void* GetQuest();
 };
 
-void* DialogueItem_GetQuest(DialogueItem* self) {
-    return self->pQuest;
+void* DialogueItem::GetQuest() {
+    return pQuest;
 }
 }   // namespace ns_DialogueItem_GetQuest
 
@@ -7437,11 +7450,12 @@ struct TESObjectREFR
 	char pad00[0x18];
 	unsigned char ucLow : 6;
 	unsigned char ucField : 1;
+    bool GetRefOriginalPersistent() const;
 };
 
-bool TESObjectREFR_GetRefOriginalPersistent(const TESObjectREFR* apThis)
+bool TESObjectREFR::GetRefOriginalPersistent() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_TESObjectREFR_GetRefOriginalPersistent
 
@@ -7452,12 +7466,13 @@ struct TESObjectREFR
 {
     unsigned char reserved[0x18];
     unsigned short sInGameFormFlags;
+    unsigned char GetRefPermanentlyDeleted() const;
 };
 
 // Bit 7 of the flag word, widened to 0 or 1.
-unsigned char TESObjectREFR_GetRefPermanentlyDeleted(const TESObjectREFR* owner)
+unsigned char TESObjectREFR::GetRefPermanentlyDeleted() const
 {
-    return ((owner->sInGameFormFlags >> 7) & 1) != 0;
+    return ((sInGameFormFlags >> 7) & 1) != 0;
 }
 }   // namespace ns_TESObjectREFR_GetRefPermanentlyDeleted
 
@@ -7496,10 +7511,11 @@ struct TESForm
     unsigned __int64 unk00;
     unsigned __int64 SourceFiles;
     unsigned int iFormFlags;
+    unsigned char GetResetDestruct() const;
 };
-unsigned char TESForm_GetResetDestruct(const TESForm* record)
+unsigned char TESForm::GetResetDestruct() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->iFormFlags >> 13);
+    unsigned char bits = static_cast<unsigned char>(iFormFlags >> 13);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESForm_GetResetDestruct
@@ -7510,10 +7526,11 @@ struct TESActorBaseData
 {
     unsigned __int64 unk00;
     unsigned int actorData_iActorBaseFlags;
+    unsigned char GetRespawn() const;
 };
-unsigned char TESActorBaseData_GetRespawn(const TESActorBaseData* record)
+unsigned char TESActorBaseData::GetRespawn() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->actorData_iActorBaseFlags >> 3);
+    unsigned char bits = static_cast<unsigned char>(actorData_iActorBaseFlags >> 3);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESActorBaseData_GetRespawn
@@ -7542,11 +7559,12 @@ struct BGSLoadFormData
 	char pad00[0x20];
 	unsigned char ucLow : 2;
 	unsigned char ucField : 1;
+    bool GetRevertOnly() const;
 };
 
-bool BGSLoadFormData_GetRevertOnly(const BGSLoadFormData* apThis)
+bool BGSLoadFormData::GetRevertOnly() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_BGSLoadFormData_GetRevertOnly
 
@@ -7663,10 +7681,11 @@ struct BGSSaveLoadGame
     unsigned __int64 pChangesMap;
     unsigned __int64 pOldChangesMap;
     unsigned int iGlobalFlags;
+    unsigned char GetSaveGameSaving() const;
 };
-unsigned char BGSSaveLoadGame_GetSaveGameSaving(const BGSSaveLoadGame* record)
+unsigned char BGSSaveLoadGame::GetSaveGameSaving() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->iGlobalFlags >> 2);
+    unsigned char bits = static_cast<unsigned char>(iGlobalFlags >> 2);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BGSSaveLoadGame_GetSaveGameSaving
@@ -7799,9 +7818,10 @@ namespace ns_BGSAddonNode_GetSound {
 struct BGSAddonNode {
     char m_pad_0x0[0xb0];
     void* pSound;
+    void* GetSound();
 };
 
-void* BGSAddonNode_GetSound(BGSAddonNode* self) { return self->pSound; }
+void* BGSAddonNode::GetSound() { return pSound; }
 }   // namespace ns_BGSAddonNode_GetSound
 
 // @f4 0x14042b670
@@ -7809,9 +7829,10 @@ namespace ns_TESObjectLIGH_GetSound {
 struct TESObjectLIGH {
     char m_pad_0x0[0x188];
     void* pSound;
+    void* GetSound();
 };
 
-void* TESObjectLIGH_GetSound(TESObjectLIGH* self) { return self->pSound; }
+void* TESObjectLIGH::GetSound() { return pSound; }
 }   // namespace ns_TESObjectLIGH_GetSound
 
 // @f4 0x14042b680
@@ -7819,10 +7840,11 @@ namespace ns_ActorPackage_GetTESPackage {
 struct ActorPackage {
     uint64_t PackageLock;
     void* pPackage;
+    void* GetTESPackage();
 };
 
-void* ActorPackage_GetTESPackage(ActorPackage* self) {
-    return self->pPackage;
+void* ActorPackage::GetTESPackage() {
+    return pPackage;
 }
 }   // namespace ns_ActorPackage_GetTESPackage
 
@@ -7905,10 +7927,11 @@ struct TESForm
     unsigned __int64 unk00;
     unsigned __int64 SourceFiles;
     unsigned int iFormFlags;
+    unsigned char GetVATSTargetOverride() const;
 };
-unsigned char TESForm_GetVATSTargetOverride(const TESForm* record)
+unsigned char TESForm::GetVATSTargetOverride() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->iFormFlags >> 26);
+    unsigned char bits = static_cast<unsigned char>(iFormFlags >> 26);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESForm_GetVATSTargetOverride
@@ -7921,10 +7944,11 @@ struct BGSSaveFormBuffer {
     uint64_t unk10;
     uint64_t unk18;
     uint8_t Header_cVersion;
+    unsigned int GetVersion();
 };
 
-unsigned int BGSSaveFormBuffer_GetVersion(BGSSaveFormBuffer* self) {
-    return self->Header_cVersion;
+unsigned int BGSSaveFormBuffer::GetVersion() {
+    return Header_cVersion;
 }
 }   // namespace ns_BGSSaveFormBuffer_GetVersion
 
@@ -7935,10 +7959,11 @@ struct DialogueResponse {
     uint64_t pAnimFaceArchType;
     uint64_t unk10;
     uint8_t unk18;
+    void* GetVoice();
 };
 
-void* DialogueResponse_GetVoice(DialogueResponse* self) {
-    return &self->unk18;
+void* DialogueResponse::GetVoice() {
+    return &unk18;
 }
 }   // namespace ns_DialogueResponse_GetVoice
 
@@ -7952,10 +7977,11 @@ struct DialogueResponse {
     uint64_t pSpeakerIdle;
     uint64_t pListenIdle;
     void* pVoiceSound;
+    void* GetVoiceSound();
 };
 
-void* DialogueResponse_GetVoiceSound(DialogueResponse* self) {
-    return self->pVoiceSound;
+void* DialogueResponse::GetVoiceSound() {
+    return pVoiceSound;
 }
 }   // namespace ns_DialogueResponse_GetVoiceSound
 
@@ -8025,9 +8051,10 @@ namespace ns_BGSTextureSet_HasDecalData {
 struct BGSTextureSet {
     char m_pad_0x0[0x100];
     void* pDecalData;
+    bool HasDecalData();
 };
 
-bool BGSTextureSet_HasDecalData(BGSTextureSet* self) { return self->pDecalData != 0; }
+bool BGSTextureSet::HasDecalData() { return pDecalData != 0; }
 }   // namespace ns_BGSTextureSet_HasDecalData
 
 // @f4 0x14042b790
@@ -8126,11 +8153,12 @@ namespace ns_BSAudioManager_IsAudioRunningDisabled {
 struct BSAudioManager {
     char unk00[0x20c];
     uint32_t uiStateFlags;
+    uint32_t IsAudioRunningDisabled();
 };
 
 // Returns bit 5 of the flags word.  // src: reasoned name (flag test getter)
-uint32_t BSAudioManager_IsAudioRunningDisabled(BSAudioManager* self) {
-    return (self->uiStateFlags >> 5) & 1;
+uint32_t BSAudioManager::IsAudioRunningDisabled() {
+    return (uiStateFlags >> 5) & 1;
 }
 }   // namespace ns_BSAudioManager_IsAudioRunningDisabled
 
@@ -9091,12 +9119,13 @@ struct ExtraInitActions
     uint32_t unk10;
     uint32_t unk14;
     InitActionI* upHead;
+    void OnDetach(void* arg);
 };
 
 // Hands arg to every node of the list.
-void ExtraInitActions_OnDetach(ExtraInitActions* owner, void* arg)
+void ExtraInitActions::OnDetach(void* arg)
 {
-    for (InitActionI* node = owner->upHead; node != 0; node = node->upNext)
+    for (InitActionI* node = upHead; node != 0; node = node->upNext)
         node->Unk10(arg);
 }
 }   // namespace ns_ExtraInitActions_OnDetach
@@ -9120,11 +9149,12 @@ struct ExtraInitActions {
     int unk10;
     int unk14;
     InitActionI* upHead;
+    void OnInit(void* arg);
 };
 
-void ExtraInitActions_OnInit(ExtraInitActions* chain, void* arg)
+void ExtraInitActions::OnInit(void* arg)
 {
-    InitActionI* node = chain->upHead;
+    InitActionI* node = upHead;
     while (node != 0) {
         node->visit(arg);
         node = node->upNext;
@@ -9259,10 +9289,11 @@ struct BGSBendableSpline {
     uint64_t SoundTagComponent;
     uint64_t unk68;
     uint8_t unk70;
+    void* QColor();
 };
 
-void* BGSBendableSpline_QColor(BGSBendableSpline* self) {
-    return &self->unk70;
+void* BGSBendableSpline::QColor() {
+    return &unk70;
 }
 }   // namespace ns_BGSBendableSpline_QColor
 
@@ -9271,9 +9302,10 @@ namespace ns_PlayerCharacter_QCommandType {
 struct PlayerCharacter {
     char m_pad[0xb28];
     int PlayerCurrentCommandType_OptionalValue_AlignedBuffer;
+    int QCommandType();
 };
 
-int PlayerCharacter_QCommandType(PlayerCharacter* self) { return self->PlayerCurrentCommandType_OptionalValue_AlignedBuffer; }
+int PlayerCharacter::QCommandType() { return PlayerCurrentCommandType_OptionalValue_AlignedBuffer; }
 }   // namespace ns_PlayerCharacter_QCommandType
 
 // @f4 0x14042cea0
@@ -9286,6 +9318,7 @@ struct TESContainer
 	char pad00[0x8];
 	unsigned __int64 pContainerObjectsA;
 	unsigned int uiNumContainerObjects;
+    unsigned __int64 QContainerObjectsA(Arg1* apArg1);
 };
 
 struct Arg1
@@ -9293,10 +9326,10 @@ struct Arg1
 	unsigned int u0;
 };
 
-unsigned __int64 TESContainer_QContainerObjectsA(TESContainer* apThis, Arg1* apArg1)
+unsigned __int64 TESContainer::QContainerObjectsA(Arg1* apArg1)
 {
-	apArg1->u0 = apThis->uiNumContainerObjects;
-	return apThis->pContainerObjectsA;
+	apArg1->u0 = uiNumContainerObjects;
+	return pContainerObjectsA;
 }
 }   // namespace ns_TESContainer_QContainerObjectsA
 
@@ -9562,6 +9595,7 @@ struct TESObjectREFR
     LoadedReference* pLoadedData;
     InventoryList* pInventoryList;
     ExtraDataList* spExtraList;
+    bool QHasExtra(uint8_t extraType) const;
 };
 
 bool BaseExtraList_HasExtra(const BaseExtraList* records, uint8_t type);
@@ -9588,9 +9622,9 @@ struct ExtraDataReadScope
 static_assert(offsetof(TESObjectREFR, spExtraList) == 0x100, "extra data offset");
 static_assert(offsetof(ExtraDataList, lock) == 0x20, "extra data lock offset");
 
-bool TESObjectREFR_QHasExtra(const TESObjectREFR* reference, uint8_t extraType)
+bool TESObjectREFR::QHasExtra(uint8_t extraType) const
 {
-    ExtraDataList* extras = reference->spExtraList;
+    ExtraDataList* extras = spExtraList;
     ExtraDataReadScope scope;
     scope.Enter(extras->lock);
     const bool present = BaseExtraList_HasExtra(&extras->records, extraType);
@@ -10215,13 +10249,14 @@ struct ExtraDataList {
     uint8_t m_pad000[8];
     uint8_t m_field8[0x18];
     BSReadWriteLock m_lock;   // +0x20
+    void RemoveAllDefault(bool abDelete);
 };
 
 // Updates the object under its write lock.  src: reasoned name
-void ExtraDataList_RemoveAllDefault(ExtraDataList* self, bool abDelete)
+void ExtraDataList::RemoveAllDefault(bool abDelete)
 {
-    LockGuard guard(&self->m_lock);
-    BaseExtraList_RemoveAllDefault(self->m_field8, abDelete);
+    LockGuard guard(&m_lock);
+    BaseExtraList_RemoveAllDefault(m_field8, abDelete);
 }
 }   // namespace ns_ExtraDataList_RemoveAllDefault
 
@@ -10660,13 +10695,14 @@ struct CurrentPlaneCollector
 {
 	char pad00[0x20];
 	unsigned __int64 spRoot;
+    void Run();
 };
 
 void BSVisit_TraverseScenegraphAVObjects_CurrentPlaneCollector(unsigned __int64, CurrentPlaneCollector*);
 
-void CurrentPlaneCollector_Run(CurrentPlaneCollector* apThis)
+void CurrentPlaneCollector::Run()
 {
-	BSVisit_TraverseScenegraphAVObjects_CurrentPlaneCollector(apThis->spRoot, apThis);
+	BSVisit_TraverseScenegraphAVObjects_CurrentPlaneCollector(spRoot, this);
 }
 }   // namespace ns_CurrentPlaneCollector_Run
 
@@ -10838,10 +10874,11 @@ namespace ns_bhkPhysicsSystem_SetActivateOnAdd {
 struct bhkPhysicsSystem {
     uint8_t unknown0[32];
     bool ActivateOnAdd;
+    void SetActivateOnAdd(bool value);
 };
 
 // Stores the incoming value into the object's field.
-void bhkPhysicsSystem_SetActivateOnAdd(bhkPhysicsSystem* p, bool value) { p->ActivateOnAdd = value; }
+void bhkPhysicsSystem::SetActivateOnAdd(bool value) { ActivateOnAdd = value; }
 }   // namespace ns_bhkPhysicsSystem_SetActivateOnAdd
 
 // @f4 0x14042e850
@@ -11121,10 +11158,11 @@ struct DialogueItem {
     uint32_t CurrentResponse;
     uint8_t bEndResponse;
     uint8_t bCanSkip;
+    void SetCanSkip();
 };
 
-void DialogueItem_SetCanSkip(DialogueItem* self) {
-    self->bCanSkip = 1;
+void DialogueItem::SetCanSkip() {
+    bCanSkip = 1;
 }
 }   // namespace ns_DialogueItem_SetCanSkip
 
@@ -11134,10 +11172,11 @@ namespace ns_ExtraDismemberedLimbs_SetCauseofDeath {
 struct ExtraDismemberedLimbs {
     uint8_t unknown0[64];
     int eCauseofDeath;
+    void SetCauseofDeath(int value);
 };
 
 // Stores the incoming value into the object's field.
-void ExtraDismemberedLimbs_SetCauseofDeath(ExtraDismemberedLimbs* p, int value) { p->eCauseofDeath = value; }
+void ExtraDismemberedLimbs::SetCauseofDeath(int value) { eCauseofDeath = value; }
 }   // namespace ns_ExtraDismemberedLimbs_SetCauseofDeath
 
 // @f4 0x14042edc0
@@ -11151,10 +11190,11 @@ struct ExtraDismemberedLimbs {
     uint64_t unk28;
     uint64_t unk30;
     void* pDeathObject;
+    void SetDeathObject(void* value);
 };
 
-void ExtraDismemberedLimbs_SetDeathObject(ExtraDismemberedLimbs* self, void* value) {
-    self->pDeathObject = value;
+void ExtraDismemberedLimbs::SetDeathObject(void* value) {
+    pDeathObject = value;
 }
 }   // namespace ns_ExtraDismemberedLimbs_SetDeathObject
 
@@ -11164,10 +11204,11 @@ namespace ns_MenuTopicManager_SetDialogueMenuOpen {
 struct MenuTopicManager {
     uint8_t unknown0[76];
     bool bMenuOpen;
+    void SetDialogueMenuOpen(bool value);
 };
 
 // Stores the incoming value into the object's field.
-void MenuTopicManager_SetDialogueMenuOpen(MenuTopicManager* p, bool value) { p->bMenuOpen = value; }
+void MenuTopicManager::SetDialogueMenuOpen(bool value) { bMenuOpen = value; }
 }   // namespace ns_MenuTopicManager_SetDialogueMenuOpen
 
 // @f4 0x14042ede0
@@ -11176,10 +11217,11 @@ namespace ns_MenuTopicManager_SetDialogueMenuSlow {
 struct MenuTopicManager {
     uint8_t unknown0[80];
     bool bMenuSlow;
+    void SetDialogueMenuSlow(bool value);
 };
 
 // Stores the incoming value into the object's field.
-void MenuTopicManager_SetDialogueMenuSlow(MenuTopicManager* p, bool value) { p->bMenuSlow = value; }
+void MenuTopicManager::SetDialogueMenuSlow(bool value) { bMenuSlow = value; }
 }   // namespace ns_MenuTopicManager_SetDialogueMenuSlow
 
 // @f4 0x14042edf0
@@ -11248,9 +11290,10 @@ namespace ns_PlayerCharacter_SetHolotape {
 struct PlayerCharacter {
     char m_pad_0x0[0xa40];
     void* pCurrHolotape;
+    void SetHolotape(void* v);
 };
 
-void PlayerCharacter_SetHolotape(PlayerCharacter* self, void* v) { self->pCurrHolotape = v; }
+void PlayerCharacter::SetHolotape(void* v) { pCurrHolotape = v; }
 }   // namespace ns_PlayerCharacter_SetHolotape
 
 // @f4 0x14042eea0
@@ -11258,9 +11301,10 @@ namespace ns_bhkPickData_SetIncrementPickTime {
 struct bhkPickData {
     char m_pad[0xdc];
     unsigned char IncrementPickTime;
+    void SetIncrementPickTime(unsigned char v);
 };
 
-void bhkPickData_SetIncrementPickTime(bhkPickData* self, unsigned char v) { self->IncrementPickTime = v; }
+void bhkPickData::SetIncrementPickTime(unsigned char v) { IncrementPickTime = v; }
 }   // namespace ns_bhkPickData_SetIncrementPickTime
 
 // @f4 0x14042eeb0
@@ -11269,10 +11313,11 @@ namespace ns_ExtraDismemberedLimbs_SetLastHitLimb {
 struct ExtraDismemberedLimbs {
     uint8_t unknown0[68];
     int eLastHitLimb;
+    void SetLastHitLimb(int value);
 };
 
 // Stores the incoming value into the object's field.
-void ExtraDismemberedLimbs_SetLastHitLimb(ExtraDismemberedLimbs* p, int value) { p->eLastHitLimb = value; }
+void ExtraDismemberedLimbs::SetLastHitLimb(int value) { eLastHitLimb = value; }
 }   // namespace ns_ExtraDismemberedLimbs_SetLastHitLimb
 
 // @f4 0x14042eec0
@@ -11287,10 +11332,12 @@ void BSStringT_char_256_FixedLengthMemoryManagementPol_SetLength(S* self, uint64
 
 // @f4 0x14042eee0
 namespace ns_BSFadeNode_SetMandatoryUpdate {
-struct BSFadeNode { char pad[0x108]; uint64_t flags; };
-void BSFadeNode_SetMandatoryUpdate(BSFadeNode* self, bool set) {
-    if (set) self->flags |= 0x10000000ull;
-    else self->flags &= ~0x10000000ull;
+    struct BSFadeNode { char pad[0x108]; uint64_t flags;
+    void SetMandatoryUpdate(bool set);
+};
+void BSFadeNode::SetMandatoryUpdate(bool set) {
+    if (set) flags |= 0x10000000ull;
+    else flags &= ~0x10000000ull;
 }
 }   // namespace ns_BSFadeNode_SetMandatoryUpdate
 
@@ -11319,9 +11366,10 @@ namespace ns_BSLight_SetOccluded {
 struct BSLight {
     char m_pad[0x17c];
     unsigned char bOccluded;
+    void SetOccluded(unsigned char v);
 };
 
-void BSLight_SetOccluded(BSLight* self, unsigned char v) { self->bOccluded = v; }
+void BSLight::SetOccluded(unsigned char v) { bOccluded = v; }
 }   // namespace ns_BSLight_SetOccluded
 
 // @f4 0x14042ef40
@@ -11329,10 +11377,11 @@ namespace ns_TESObjectREFR_AddOutfitFunctor_SetOutfit {
 struct AddOutfitFunctor {
     uint64_t pRef;
     void* pOutfit;
+    void SetOutfit(void* value);
 };
 
-void TESObjectREFR_AddOutfitFunctor_SetOutfit(AddOutfitFunctor* self, void* value) {
-    self->pOutfit = value;
+void AddOutfitFunctor::SetOutfit(void* value) {
+    pOutfit = value;
 }
 }   // namespace ns_TESObjectREFR_AddOutfitFunctor_SetOutfit
 
@@ -11395,19 +11444,23 @@ void TESObjectREFR_HandleOutfitItemsFunctor_SetSecondDataAsStackIndex(void*, int
 
 // @f4 0x14042efb0
 namespace ns_NiAVObject_SetSelectiveUpdate {
-struct NiAVObject { char pad[0x108]; uint64_t flags; };
-void NiAVObject_SetSelectiveUpdate(NiAVObject* self, bool set) {
-    if (set) self->flags |= 2;
-    else self->flags &= ~2ull;
+    struct NiAVObject { char pad[0x108]; uint64_t flags;
+    void SetSelectiveUpdate(bool set);
+};
+void NiAVObject::SetSelectiveUpdate(bool set) {
+    if (set) flags |= 2;
+    else flags &= ~2ull;
 }
 }   // namespace ns_NiAVObject_SetSelectiveUpdate
 
 // @f4 0x14042efd0
 namespace ns_NiAVObject_SetSelectiveUpdateRigid {
-struct NiAVObject { char pad[0x108]; uint64_t flags; };
-void NiAVObject_SetSelectiveUpdateRigid(NiAVObject* self, bool set) {
-    if (set) self->flags |= 0x10;
-    else self->flags &= ~0x10ull;
+    struct NiAVObject { char pad[0x108]; uint64_t flags;
+    void SetSelectiveUpdateRigid(bool set);
+};
+void NiAVObject::SetSelectiveUpdateRigid(bool set) {
+    if (set) flags |= 0x10;
+    else flags &= ~0x10ull;
 }
 }   // namespace ns_NiAVObject_SetSelectiveUpdateRigid
 
@@ -11420,10 +11473,12 @@ void NiAVObject_SetSelectiveUpdateTransforms(S* self, bool set) {
 
 // @f4 0x14042f010
 namespace ns_bhkNPCollisionObjectBase_SetSetLocal {
-struct bhkNPCollisionObjectBase { char pad[0x18]; uint16_t flags; };
-void bhkNPCollisionObjectBase_SetSetLocal(bhkNPCollisionObjectBase* self, bool set) {
-    if (set) self->flags |= 8;
-    else self->flags = (uint16_t)(self->flags & (uint16_t)~8);
+    struct bhkNPCollisionObjectBase { char pad[0x18]; uint16_t flags;
+    void SetSetLocal(bool set);
+};
+void bhkNPCollisionObjectBase::SetSetLocal(bool set) {
+    if (set) flags |= 8;
+    else flags = (uint16_t)(flags & (uint16_t)~8);
 }
 }   // namespace ns_bhkNPCollisionObjectBase_SetSetLocal
 
@@ -11469,12 +11524,13 @@ struct ActorState
     virtual void vf33();
     virtual void vf34();
     virtual void vf35();
+    void SetSitSleepState();
 };
 
 
-void ActorState_SetSitSleepState(ActorState* apArg1)
+void ActorState::SetSitSleepState()
 {
-    apArg1->vf35();
+    vf35();
 }
 }   // namespace ns_ActorState_SetSitSleepState
 
@@ -11554,10 +11610,12 @@ void TESObjectREFR_SetTemplateActorBase()
 
 // @f4 0x14042f140
 namespace ns_BSValueNode_SetUsePlayerAdjust {
-struct BSValueNode { char pad[0x140]; uint8_t flags; };
-void BSValueNode_SetUsePlayerAdjust(BSValueNode* self, bool set) {
-    if (set) self->flags |= 2;
-    else self->flags &= 0xfd;
+    struct BSValueNode { char pad[0x140]; uint8_t flags;
+    void SetUsePlayerAdjust(bool set);
+};
+void BSValueNode::SetUsePlayerAdjust(bool set) {
+    if (set) flags |= 2;
+    else flags &= 0xfd;
 }
 }   // namespace ns_BSValueNode_SetUsePlayerAdjust
 
@@ -11681,10 +11739,11 @@ struct BGSWaterUpdateI {
     uint64_t unk20;
     uint64_t pNext;
     void* pWaterType;
+    void SetWaterType(void* value);
 };
 
-void BGSWaterCollisionManager_BGSWaterUpdateI_SetWaterType(BGSWaterUpdateI* self, void* value) {
-    self->pWaterType = value;
+void BGSWaterUpdateI::SetWaterType(void* value) {
+    pWaterType = value;
 }
 }   // namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_SetWaterType
 

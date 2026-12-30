@@ -252,25 +252,26 @@ struct Array {
 struct BSGeometryListCullingProcess {
     char pad00[0x1a0];
     Array arrays[5];  // 1A0
+    void ClearCollectedGeometry();
 };
 
 // Empties the five arrays at +0x1a0 that have storage.
-void BSGeometryListCullingProcess_ClearCollectedGeometry(BSGeometryListCullingProcess* object)
+void BSGeometryListCullingProcess::ClearCollectedGeometry()
 {
-    if (object->arrays[0].data) {
-        object->arrays[0].size = 0;
+    if (arrays[0].data) {
+        arrays[0].size = 0;
     }
-    if (object->arrays[1].data) {
-        object->arrays[1].size = 0;
+    if (arrays[1].data) {
+        arrays[1].size = 0;
     }
-    if (object->arrays[2].data) {
-        object->arrays[2].size = 0;
+    if (arrays[2].data) {
+        arrays[2].size = 0;
     }
-    if (object->arrays[3].data) {
-        object->arrays[3].size = 0;
+    if (arrays[3].data) {
+        arrays[3].size = 0;
     }
-    if (object->arrays[4].data) {
-        object->arrays[4].size = 0;
+    if (arrays[4].data) {
+        arrays[4].size = 0;
     }
 }
 }   // namespace ns_BSGeometryListCullingProcess_ClearCollectedGeometry

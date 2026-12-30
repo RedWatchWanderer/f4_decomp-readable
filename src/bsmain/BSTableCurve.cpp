@@ -97,6 +97,7 @@ struct BSTableCurve
     uint8_t field00[0x10];
     uint32_t* pfTableA;   // 10
     uint32_t uiTableSize;     // 18
+    void LoadBinary(NiStream* stream);
 };
 
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -122,11 +123,11 @@ static inline void ReadBytes(NiStream* stream, void* buffer, uint64_t size)
     r->m_uiAbsoluteCurrentPos += r->unk28(buffer, size);
 }
 
-void BSTableCurve_LoadBinary(BSTableCurve* self, NiStream* stream)
+void BSTableCurve::LoadBinary(NiStream* stream)
 {
-    ReadBytes(stream, &self->uiTableSize, 4);
-    self->pfTableA = (uint32_t*)new ArrayItem[self->uiTableSize];
-    ReadBytes(stream, self->pfTableA, (uint64_t)self->uiTableSize * 4);
+    ReadBytes(stream, &uiTableSize, 4);
+    pfTableA = (uint32_t*)new ArrayItem[uiTableSize];
+    ReadBytes(stream, pfTableA, (uint64_t)uiTableSize * 4);
 }
 }   // namespace ns_BSTableCurve_LoadBinary
 

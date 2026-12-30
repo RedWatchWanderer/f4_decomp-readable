@@ -519,20 +519,21 @@ struct hkbCharacter
     uint8_t pad0[0xd0];
     int m_capabilities; // +0xd0
     int m_effectiveCapabilities; // +0xd4
+    void setCapabilities(int apArg2);
 };
 
 void hkbCharacter_ensureDriversSupportCapabilities(hkbCharacter*, int);
 void hkbCharacter_refreshOutput(hkbCharacter*);
 
-void hkbCharacter_setCapabilities(hkbCharacter* apArg1, int apArg2)
+void hkbCharacter::setCapabilities(int apArg2)
 {
-    int value = apArg1->m_effectiveCapabilities;
-    apArg1->m_capabilities = apArg2;
-    apArg1->m_effectiveCapabilities = apArg2;
-    hkbCharacter_ensureDriversSupportCapabilities(apArg1, apArg2);
-    if (value != apArg1->m_effectiveCapabilities)
+    int value = m_effectiveCapabilities;
+    m_capabilities = apArg2;
+    m_effectiveCapabilities = apArg2;
+    hkbCharacter_ensureDriversSupportCapabilities(this, apArg2);
+    if (value != m_effectiveCapabilities)
     {
-        hkbCharacter_refreshOutput(apArg1);
+        hkbCharacter_refreshOutput(this);
     }
 }
 }   // namespace ns_hkbCharacter_setCapabilities
@@ -564,6 +565,7 @@ struct hkbCharacter
 {
     uint8_t pad0[0xc8];
     void* m_assetManager; // +0xc8
+    void setAssetManager(void* apArg2);
 };
 
 void hkbProjectAssetManager_unloadCharacterInstanceInternal(void*, void*);
@@ -602,20 +604,20 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbCharacter_setAssetManager(hkbCharacter* apArg1, void* apArg2)
+void hkbCharacter::setAssetManager(void* apArg2)
 {
-    if (apArg1->m_assetManager != apArg2)
+    if (m_assetManager != apArg2)
     {
         if (apArg2 != 0)
         {
             HkAddReference(apArg2);
         }
-        if (apArg1->m_assetManager != 0)
+        if (m_assetManager != 0)
         {
-            hkbProjectAssetManager_unloadCharacterInstanceInternal(apArg1->m_assetManager, apArg1);
-            HkRemoveReference(apArg1->m_assetManager);
+            hkbProjectAssetManager_unloadCharacterInstanceInternal(m_assetManager, this);
+            HkRemoveReference(m_assetManager);
         }
-        apArg1->m_assetManager = apArg2;
+        m_assetManager = apArg2;
     }
 }
 }   // namespace ns_hkbCharacter_setAssetManager
@@ -748,6 +750,7 @@ struct hkbCharacter
     uint8_t pad0[0x40];
     void* m_ragdollDriver; // +0x40
     void* m_ragdollInterface; // +0x48
+    void setRagdollInterface(void* apArg2);
 };
 
 
@@ -798,22 +801,22 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbCharacter_setRagdollInterface(hkbCharacter* apArg1, void* apArg2)
+void hkbCharacter::setRagdollInterface(void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->m_ragdollInterface != 0)
+    if (m_ragdollInterface != 0)
     {
-        HkRemoveReference(apArg1->m_ragdollInterface);
+        HkRemoveReference(m_ragdollInterface);
     }
-    (&apArg1->m_ragdollInterface)[0] = apArg2;
-    if (apArg1->m_ragdollDriver != 0)
+    (&m_ragdollInterface)[0] = apArg2;
+    if (m_ragdollDriver != 0)
     {
-        hkbRagdollDriver_setRagdollInterface(apArg1->m_ragdollDriver, apArg2);
+        hkbRagdollDriver_setRagdollInterface(m_ragdollDriver, apArg2);
     }
-    hkbCharacter_refreshOutput(apArg1);
+    hkbCharacter_refreshOutput(this);
 }
 }   // namespace ns_hkbCharacter_setRagdollInterface
 
@@ -825,12 +828,13 @@ struct hkbCharacter
 {
     uint8_t pad0[0xc0];
     void* m_characterLuaState; // +0xc0
+    void* getLuaState();
 };
 
 
-void* hkbCharacter_getLuaState(hkbCharacter* apArg1)
+void* hkbCharacter::getLuaState()
 {
-    return apArg1->m_characterLuaState;
+    return m_characterLuaState;
 }
 }   // namespace ns_hkbCharacter_getLuaState
 

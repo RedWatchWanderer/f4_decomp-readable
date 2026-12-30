@@ -621,23 +621,24 @@ struct hkStringBuf
     void* m_string_m_data;
     int m_string_m_size;
     int m_string_m_capacityAndFlags;
+    void setLength(int apArg2);
 };
 
 extern unsigned char hkContainerTempAllocator_s_alloc[];
 void hkArrayUtil_reserve(void*, void*, hkStringBuf*, int, int);
 
-void hkStringBuf_setLength(hkStringBuf* apArg1, int apArg2)
+void hkStringBuf::setLength(int apArg2)
 {
     int tmp;
     int newSize = apArg2 + 1;
-    int capacity = apArg1->m_string_m_capacityAndFlags & 0x3fffffff;
+    int capacity = m_string_m_capacityAndFlags & 0x3fffffff;
     if (capacity < newSize)
     {
         int doubled = capacity + capacity;
-        hkArrayUtil_reserve(&tmp, hkContainerTempAllocator_s_alloc, apArg1, (newSize < doubled ? doubled : newSize), 1);
+        hkArrayUtil_reserve(&tmp, hkContainerTempAllocator_s_alloc, this, (newSize < doubled ? doubled : newSize), 1);
     }
-    (&apArg1->m_string_m_size)[0] = newSize;
-    void* data = apArg1->m_string_m_data;
+    (&m_string_m_size)[0] = newSize;
+    void* data = m_string_m_data;
     ((unsigned char*)data)[(__int64)apArg2] = 0;
 }
 }   // namespace ns_hkStringBuf_setLength

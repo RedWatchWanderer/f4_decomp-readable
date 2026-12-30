@@ -347,17 +347,18 @@ struct NiPSysMeshEmitter
 {
     uint8_t unk00[0xc8];
     void* listener;
+    void AddNiGeometryEmitter(NiGeometry* object);
 };
 
 void NiTArray_AddFirstEmpty_NiGeometry(void* self, NiGeometry** object);
 
-void NiPSysMeshEmitter_AddNiGeometryEmitter(NiPSysMeshEmitter* owner, NiGeometry* object)
+void NiPSysMeshEmitter::AddNiGeometryEmitter(NiGeometry* object)
 {
     if (object != 0)
     {
         NiGeometry* current = object;
         _InterlockedIncrement(&object->m_uiRefCount);
-        NiTArray_AddFirstEmpty_NiGeometry((uint8_t*)owner + 0xc8, &current);
+        NiTArray_AddFirstEmpty_NiGeometry((uint8_t*)this + 0xc8, &current);
         if (_InterlockedDecrement(&object->m_uiRefCount) == 0)
             object->unk08();
     }

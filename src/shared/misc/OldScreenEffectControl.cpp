@@ -13,60 +13,61 @@ struct OldScreenEffectControl {
     float intervalMin, intervalMax, reserved, impulse, decay, waveTime;
     float interval, toggleTime, delay, amplitude, duration, delayRate, elapsed;
     bool bFlickering;
+    void Update();
 };
 extern float appTimer_fRealTimeDelta;
 extern float BSRandom_Float(float minimum, float maximum);
 extern float BSRandom_Float0To1();
 extern float BSNoise1D_Noise(float angle);
 
-void OldScreenEffectControl_Update(OldScreenEffectControl *state) {
+void OldScreenEffectControl::Update() {
     const float dt = appTimer_fRealTimeDelta;
-    state->elapsed += dt;
-    if (state->impulse > 0.0f)
-        state->impulse -= dt * state->decay;
-    if (state->impulse < 0.0f)
-        state->impulse = 0.0f;
-    if (state->interval <= 0.0f) {
-        state->interval = BSRandom_Float(state->intervalMin, state->intervalMax);
-        state->phase = -0.5f;
+    elapsed += dt;
+    if (impulse > 0.0f)
+        impulse -= dt * decay;
+    if (impulse < 0.0f)
+        impulse = 0.0f;
+    if (interval <= 0.0f) {
+        interval = BSRandom_Float(intervalMin, intervalMax);
+        phase = -0.5f;
     }
-    if (state->phase >= -0.5f) {
-        state->phase += dt * state->phaseRate;
-        if (state->phase > 1.5f)
-            state->phase = -1.0f;
+    if (phase >= -0.5f) {
+        phase += dt * phaseRate;
+        if (phase > 1.5f)
+            phase = -1.0f;
     } else {
-        state->interval -= dt;
+        interval -= dt;
     }
-    state->toggleTime -= dt;
-    if (state->toggleTime <= 0.0f) {
-        state->bFlickering = !state->bFlickering;
-        state->toggleTime = state->bFlickering ? BSRandom_Float(state->longMin, state->longMax)
-                                              : BSRandom_Float(state->shortMin, state->shortMax);
-        if (!state->bFlickering && BSRandom_Float0To1() < 0.15f) {
-            state->impulse = 0.25f;
-            state->decay = 2.0f;
+    toggleTime -= dt;
+    if (toggleTime <= 0.0f) {
+        bFlickering = !bFlickering;
+        toggleTime = bFlickering ? BSRandom_Float(longMin, longMax)
+                                              : BSRandom_Float(shortMin, shortMax);
+        if (!bFlickering && BSRandom_Float0To1() < 0.15f) {
+            impulse = 0.25f;
+            decay = 2.0f;
         }
     }
-    if (state->waveTime >= 0.0f)
-        state->waveTime += dt * 64.0f;
-    if (state->waveTime >= state->duration)
-        state->waveTime = -1.0f;
-    if (state->delay > 0.0f) {
-        state->delay -= dt * state->delayRate;
-        if (state->delay <= 0.0f) {
-            state->waveTime = 0.0f;
-            state->amplitude = 0.2f;
-            state->duration = 16.0f;
-            state->delay = 0.0f;
+    if (waveTime >= 0.0f)
+        waveTime += dt * 64.0f;
+    if (waveTime >= duration)
+        waveTime = -1.0f;
+    if (delay > 0.0f) {
+        delay -= dt * delayRate;
+        if (delay <= 0.0f) {
+            waveTime = 0.0f;
+            amplitude = 0.2f;
+            duration = 16.0f;
+            delay = 0.0f;
         }
     }
-    state->impulseOutput = state->impulse * 4.0f;
-    float y = fmodf(state->delay, 1.0f);
-    if (state->waveTime >= 0.0f)
-        y -= sinf(state->waveTime) * (state->duration - state->waveTime) / state->duration * state->amplitude;
+    impulseOutput = impulse * 4.0f;
+    float y = fmodf(delay, 1.0f);
+    if (waveTime >= 0.0f)
+        y -= sinf(waveTime) * (duration - waveTime) / duration * amplitude;
     NiPoint2 offset = {0.0f, y};
-    state->UVOffset = offset;
-    state->scale = 1.0f + BSNoise1D_Noise(state->waveFrequency * state->elapsed) * state->waveAmplitude;
-    if (state->bFlickering)
-        state->scale += BSNoise1D_Noise(state->extraFrequency * state->elapsed) + state->extraBias;
+    UVOffset = offset;
+    scale = 1.0f + BSNoise1D_Noise(waveFrequency * elapsed) * waveAmplitude;
+    if (bFlickering)
+        scale += BSNoise1D_Noise(extraFrequency * elapsed) + extraBias;
 }

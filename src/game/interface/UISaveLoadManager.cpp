@@ -887,13 +887,14 @@ struct UISaveLoadManager {
     uint64_t uiLastBatchUpdateTime;
     uint8_t byBatchSize;
     uint8_t bLoadingSaves;
+    void DeleteSave(int32_t index);
 };
 
 extern GlobalItemList* pSaveLoadManager;
 
 void BGSSaveLoadFileEntry_DeleteGame(void* item);
 
-void UISaveLoadManager_DeleteSave(UISaveLoadManager* owner, int32_t index)
+void UISaveLoadManager::DeleteSave(int32_t index)
 {
     if (index < 0)
         return;
@@ -910,8 +911,8 @@ void UISaveLoadManager_DeleteSave(UISaveLoadManager* owner, int32_t index)
 
     BGSSaveLoadFileEntry_DeleteGame(item);
 
-    if (owner->bLoadingSaves != 0)
-        owner->uiCurrIndex--;
+    if (bLoadingSaves != 0)
+        uiCurrIndex--;
 }
 }   // namespace ns_UISaveLoadManager_DeleteSave
 

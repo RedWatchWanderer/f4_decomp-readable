@@ -61,22 +61,23 @@ struct hkMonitorStream {
     char* m_capacity;
     char* m_capacityMinus16;
     uint8_t m_isBufferAllocatedOnTheHeap;
+    void setStaticBuffer(char* data, int length, bool release);
 };
 
-void hkMonitorStream_setStaticBuffer(hkMonitorStream* self, char* data, int length, bool release)
+void hkMonitorStream::setStaticBuffer(char* data, int length, bool release)
 {
     if (release) {
-        hkMonitorStream_clear(self);
+        hkMonitorStream_clear(this);
     }
 
-    uint8_t& flagRef = self->m_isBufferAllocatedOnTheHeap;
+    uint8_t& flagRef = m_isBufferAllocatedOnTheHeap;
     flagRef = 0;
 
     char* last = data + length;
-    self->m_capacity = last;
-    self->m_capacityMinus16 = last + -0x20;
-    self->m_start = data;
-    self->m_end = data;
+    m_capacity = last;
+    m_capacityMinus16 = last + -0x20;
+    m_start = data;
+    m_end = data;
 }
 }   // namespace ns_hkMonitorStream_setStaticBuffer
 

@@ -224,21 +224,22 @@ struct NiPSysData
 {
 	char pad00[0x90];
 	unsigned __int64 m_pkParticleInfo;
+    void Replace(unsigned __int64 auiArg1);
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void NiPSysData_Replace(NiPSysData* apThis, unsigned __int64 auiArg1)
+void NiPSysData::Replace(unsigned __int64 auiArg1)
 {
-	unsigned __int64 u902 = apThis->m_pkParticleInfo;
+	unsigned __int64 u902 = m_pkParticleInfo;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u902, false);
-	apThis->m_pkParticleInfo = auiArg1;
+	m_pkParticleInfo = auiArg1;
 }
 }   // namespace ns_NiPSysData_Replace
 
@@ -562,12 +563,13 @@ struct NiParticlesData
 {
 	char pad00[0x8c];
 	unsigned short usFlags;
+    unsigned int QInitialRotationFromVelocity();
 };
 
-unsigned int NiParticlesData_QInitialRotationFromVelocity(NiParticlesData* apThis)
+unsigned int NiParticlesData::QInitialRotationFromVelocity()
 {
 
-	return (apThis->usFlags >> 1) & 1;
+	return (usFlags >> 1) & 1;
 }
 }   // namespace ns_NiParticlesData_QInitialRotationFromVelocity
 
@@ -579,12 +581,13 @@ struct NiParticlesData
 {
 	char pad00[0x8c];
 	unsigned short usFlags;
+    unsigned int QSpeedToAspectEnabled();
 };
 
-unsigned int NiParticlesData_QSpeedToAspectEnabled(NiParticlesData* apThis)
+unsigned int NiParticlesData::QSpeedToAspectEnabled()
 {
 
-	return (apThis->usFlags >> 8) & 1;
+	return (usFlags >> 8) & 1;
 }
 }   // namespace ns_NiParticlesData_QSpeedToAspectEnabled
 
@@ -596,12 +599,13 @@ struct NiParticlesData
 {
 	char pad00[0x8c];
 	unsigned short usFlags;
+    unsigned int QVelocityOrientation();
 };
 
-unsigned int NiParticlesData_QVelocityOrientation(NiParticlesData* apThis)
+unsigned int NiParticlesData::QVelocityOrientation()
 {
 
-	return apThis->usFlags & 1;
+	return usFlags & 1;
 }
 }   // namespace ns_NiParticlesData_QVelocityOrientation
 

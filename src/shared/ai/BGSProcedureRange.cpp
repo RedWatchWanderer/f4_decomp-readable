@@ -1953,15 +1953,16 @@ void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void*, void*
 struct RangeLeaderInfo {
     char pad[8];
     int* FollowersA_pBuffer;
+    void LoadGame(void* apLoadGameBuffer);
 };
 
-void RangeLeaderInfo_LoadGame(RangeLeaderInfo* self, void* apLoadGameBuffer)
+void RangeLeaderInfo::LoadGame(void* apLoadGameBuffer)
 {
-    AITimeStamp_LoadGame(self, apLoadGameBuffer);
+    AITimeStamp_LoadGame(this, apLoadGameBuffer);
     uint32_t n = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-    BSTArray_SetSize_Actor(&self->FollowersA_pBuffer, n);
+    BSTArray_SetSize_Actor(&FollowersA_pBuffer, n);
     for (uint32_t i = 0; i < n; i++)
-        BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &self->FollowersA_pBuffer[i]);
+        BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &FollowersA_pBuffer[i]);
 }
 }   // namespace ns_RangeLeaderInfo_LoadGame
 
@@ -3499,14 +3500,16 @@ struct Result {
 };
 extern Result* BGSProcedureBase_ParameterArray_GetParam_2(void*, uint32_t, void*, uint32_t);
 
-struct BGSProcedureBase { char pad[8]; char a; };
+    struct BGSProcedureBase { char pad[8]; char a;
+    uint32_t GetParam(void** pp, uint32_t auiParamIndex, uint32_t def);
+};
 struct Obj { char pad[0x10]; char b; };
 
-uint32_t BGSProcedureBase_GetParam_BGSPackageDataInt_int(BGSProcedureBase* self, void** pp, uint32_t auiParamIndex, uint32_t def)
+uint32_t BGSProcedureBase::GetParam(void** pp, uint32_t auiParamIndex, uint32_t def)
 {
     Obj* obj = (Obj*)*pp;
     void* x = *(void**)((char*)obj + 0x10);
-    Result* r = BGSProcedureBase_ParameterArray_GetParam_2((char*)self + 8, auiParamIndex, x, def);
+    Result* r = BGSProcedureBase_ParameterArray_GetParam_2((char*)this + 8, auiParamIndex, x, def);
     if (r)
         return r->val;
     return def;
@@ -4096,17 +4099,18 @@ struct BGSSaveGameBuffer {
     char* Buffer;          // 0x08
     uint32_t iBufferSize;       // 0x10
     uint32_t iBufferPosition;   // 0x14
+    void SaveSimpleData(uint32_t value);
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t newSize);
 
-void BGSSaveGameBuffer_SaveSimpleData_int(BGSSaveGameBuffer* buffer, uint32_t value)
+void BGSSaveGameBuffer::SaveSimpleData(uint32_t value)
 {
-    uint32_t newPosition = buffer->iBufferPosition + 4;
-    if (newPosition > buffer->iBufferSize)
-        BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
-    *reinterpret_cast<uint32_t*>(buffer->Buffer + buffer->iBufferPosition) = value;
-    buffer->iBufferPosition = newPosition;
+    uint32_t newPosition = iBufferPosition + 4;
+    if (newPosition > iBufferSize)
+        BGSSaveGameBuffer_ExpandBuffer(this, newPosition);
+    *reinterpret_cast<uint32_t*>(Buffer + iBufferPosition) = value;
+    iBufferPosition = newPosition;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_int
 
@@ -8893,10 +8897,11 @@ struct TESForm
     unsigned __int64 unk00;
     unsigned __int64 SourceFiles;
     unsigned int iFormFlags;
+    unsigned char GetDeleted() const;
 };
-unsigned char TESForm_GetDeleted(const TESForm* record)
+unsigned char TESForm::GetDeleted() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->iFormFlags >> 5);
+    unsigned char bits = static_cast<unsigned char>(iFormFlags >> 5);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESForm_GetDeleted
@@ -8907,12 +8912,13 @@ struct BSPathingRequest
 {
     uint8_t unk00[0x58];
     uint8_t value; // 0x58
+    uint8_t* GetDestination();
 };
 
 // Returns the address of the member at offset 0x58.
-uint8_t* BSPathingRequest_GetDestination(BSPathingRequest* object)
+uint8_t* BSPathingRequest::GetDestination()
 {
-    return &object->value;
+    return &value;
 }
 }   // namespace ns_BSPathingRequest_GetDestination
 
@@ -8923,11 +8929,12 @@ struct TESForm
     unsigned __int64 unk00;
     unsigned __int64 SourceFiles;
     unsigned int iFormFlags;
+    unsigned char GetDisabled() const;
 };
 
-unsigned char TESForm_GetDisabled(const TESForm* record)
+unsigned char TESForm::GetDisabled() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->iFormFlags >> 11);
+    unsigned char bits = static_cast<unsigned char>(iFormFlags >> 11);
     return static_cast<unsigned char>(bits & 1ULL);
 }
 }   // namespace ns_TESForm_GetDisabled
@@ -8953,13 +8960,14 @@ struct BSPathingSolution {
     void* CurrentPathingNodes_pBuffer;             // +0x90
     uint64_t gap;              // +0x98: intervening field
     uint32_t CurrentPathingNodes_iSize;            // +0xA0
+    void* GetFirstNode();
 };
 
-void* BSPathingSolution_GetFirstNode_BGSProcedureRange(BSPathingSolution* self)
+void* BSPathingSolution::GetFirstNode()
 {
-    if (self->CurrentPathingNodes_iSize == 0)
+    if (CurrentPathingNodes_iSize == 0)
         return nullptr;
-    return self->CurrentPathingNodes_pBuffer;
+    return CurrentPathingNodes_pBuffer;
 }
 }   // namespace ns_BSPathingSolution_GetFirstNode_BGSProcedureRange
 
@@ -8992,11 +9000,12 @@ struct TESForm
     uint32_t unk0c;
     uint32_t iFormFlags;
     uint32_t iFormID;
+    uint32_t GetFormID();
 };
 
-uint32_t TESForm_GetFormID(TESForm* self)
+uint32_t TESForm::GetFormID()
 {
-    return self->iFormID;
+    return iFormID;
 }
 }   // namespace ns_TESForm_GetFormID
 
@@ -9005,10 +9014,11 @@ namespace ns_CFilter_GetGroup {
 struct CFilter {
     uint16_t unk00;
     uint16_t unk02;
+    unsigned int GetGroup();
 };
 
-unsigned int CFilter_GetGroup(CFilter* self) {
-    return self->unk02;
+unsigned int CFilter::GetGroup() {
+    return unk02;
 }
 }   // namespace ns_CFilter_GetGroup
 
@@ -9516,12 +9526,13 @@ namespace ns_BSNavmesh_GetVertex {
 struct BSNavmesh {
     char pad0000[0x10];
     int (*records)[3];           // 0x10
+    int* GetVertex(unsigned short index);
 };
 
 // Addresses the record at the given index.
-int* BSNavmesh_GetVertex(BSNavmesh* self, unsigned short index)
+int* BSNavmesh::GetVertex(unsigned short index)
 {
-    return &self->records[index][0];
+    return &records[index][0];
 }
 }   // namespace ns_BSNavmesh_GetVertex
 
@@ -9853,17 +9864,18 @@ struct Actor
 {
     uint8_t actorHeader[0x128];
     ActorState state;
+    bool IsSneaking();
 };
 
 bool ActorState_DoGetMoveModeBits(const ActorState* state, uint16_t mask);
 bool PowerArmor_QActorInPowerArmor(Actor* actor);
 bool Actor_IsOnMount(Actor* actor);
 
-bool Actor_IsSneaking(Actor* actor)
+bool Actor::IsSneaking()
 {
-    if ((actor->state.actionFlags & 0x3800) == 0x800 &&
-        (!ActorState_DoGetMoveModeBits(&actor->state, 0x400) || PowerArmor_QActorInPowerArmor(actor)) &&
-        !Actor_IsOnMount(actor))
+    if ((state.actionFlags & 0x3800) == 0x800 &&
+        (!ActorState_DoGetMoveModeBits(&state, 0x400) || PowerArmor_QActorInPowerArmor(this)) &&
+        !Actor_IsOnMount(this))
     {
         return true;
     }
@@ -10060,11 +10072,12 @@ struct BSTArrayHeapAllocator
 {
     void* pBuffer;      // 00
     uint32_t iAllocSize;   // 08
+    uint32_t QAllocSize();
 };
 
-uint32_t BSTArrayHeapAllocator_QAllocSize(BSTArrayHeapAllocator* self)
+uint32_t BSTArrayHeapAllocator::QAllocSize()
 {
-    return self->iAllocSize;
+    return iAllocSize;
 }
 }   // namespace ns_BSTArrayHeapAllocator_QAllocSize
 
@@ -10073,9 +10086,10 @@ namespace ns_TESRace_QAngleTolerance {
 struct TESRace {
     char m_pad_0x0[0x1d4];
     float Data_fAngleTolerance;
+    float QAngleTolerance();
 };
 
-float TESRace_QAngleTolerance(TESRace* self) { return self->Data_fAngleTolerance; }
+float TESRace::QAngleTolerance() { return Data_fAngleTolerance; }
 }   // namespace ns_TESRace_QAngleTolerance
 
 // @f4 0x1400248f0
@@ -10084,11 +10098,12 @@ namespace ns_BSTArrayHeapAllocator_QBuffer_BGSProcedureRange {
 struct BSTArrayHeapAllocator
 {
     void* pBuffer;
+    void* QBuffer();
 };
 
-void* BSTArrayHeapAllocator_QBuffer_BGSProcedureRange(BSTArrayHeapAllocator* self)
+void* BSTArrayHeapAllocator::QBuffer()
 {
-    return self->pBuffer;
+    return pBuffer;
 }
 }   // namespace ns_BSTArrayHeapAllocator_QBuffer_BGSProcedureRange
 
@@ -10187,12 +10202,13 @@ struct BSPathingRequest
 {
     uint8_t unk00[0x48];
     uint8_t value; // 0x48
+    uint8_t* QGoal();
 };
 
 // Returns the address of the member at offset 0x48.
-uint8_t* BSPathingRequest_QGoal(BSPathingRequest* object)
+uint8_t* BSPathingRequest::QGoal()
 {
-    return &object->value;
+    return &value;
 }
 }   // namespace ns_BSPathingRequest_QGoal
 
@@ -11512,22 +11528,24 @@ bool BSTScatterTableBase_RemoveImpl_RangeFollowerInfo(ScatterTable* self, const 
 
 // @f4 0x140025db0
 namespace ns_BGSSaveGameBuffer_SaveData_int {
-struct BGSSaveGameBuffer { char pad[8]; char* data; uint32_t cap; uint32_t pos; };
+    struct BGSSaveGameBuffer { char pad[8]; char* data; uint32_t cap; uint32_t pos;
+    void SaveData(void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg);
+};
 
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* self, uint32_t n);
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, void* arg2, uint32_t type, uint32_t n, uint32_t arg5);
 
-void BGSSaveGameBuffer_SaveData_int(BGSSaveGameBuffer* self, void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg)
+void BGSSaveGameBuffer::SaveData(void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg)
 {
     if (type == 4) {
         uint32_t value = *(uint32_t*)apData;
-        uint32_t n = self->pos + type;
-        if (n > self->cap)
-            BGSSaveGameBuffer_ExpandBuffer(self, n);
-        *(uint32_t*)(self->data + self->pos) = value;
-        self->pos = n;
+        uint32_t n = pos + type;
+        if (n > cap)
+            BGSSaveGameBuffer_ExpandBuffer(this, n);
+        *(uint32_t*)(data + pos) = value;
+        pos = n;
     } else {
-        BGSSaveGameBuffer_SaveDataEndian(self, apData, type, 4, aiUnusuedMetaDataArg);
+        BGSSaveGameBuffer_SaveDataEndian(this, apData, type, 4, aiUnusuedMetaDataArg);
     }
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveData_int

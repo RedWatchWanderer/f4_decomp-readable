@@ -448,6 +448,7 @@ struct BGSTerrainNode {
     uint8_t unk44[4];
     int16_t sBaseCellX;
     int16_t sBaseCellY;
+    void CheckIntersectsLoadedRange();
 };
 
 extern View* tes_2;
@@ -455,26 +456,26 @@ extern uint32_t BGSTerrainNode_Settings_uGridsToLoad;
 extern int32_t uGridsToLoad_uValue_str;
 void* TES_GetWorldSpace(View* view);
 
-void BGSTerrainNode_CheckIntersectsLoadedRange(BGSTerrainNode* item)
+void BGSTerrainNode::CheckIntersectsLoadedRange()
 {
-    void* key = item->pManager->key;
+    void* key = pManager->key;
     if (key != TES_GetWorldSpace(tes_2) || tes_2->blocker != 0) {
-        item->uiNodeState &= 0xffffbfff;
+        uiNodeState &= 0xffffbfff;
         return;
     }
     View* view = tes_2;
     int32_t left = view->extent;
     int32_t top = view->origin;
-    uint32_t flags = item->uiNodeState;
+    uint32_t flags = uiNodeState;
     int32_t margin = BGSTerrainNode_Settings_uGridsToLoad >> 1;
     int32_t span = (flags >> 0x15) & 0x3fc;
     left -= margin;
     top -= margin;
-    if (uGridsToLoad_uValue_str + left < item->sBaseCellX || left > item->sBaseCellX + span || uGridsToLoad_uValue_str + top < item->sBaseCellY || top > item->sBaseCellY + span)
+    if (uGridsToLoad_uValue_str + left < sBaseCellX || left > sBaseCellX + span || uGridsToLoad_uValue_str + top < sBaseCellY || top > sBaseCellY + span)
         flags &= ~0x4000u;
     else
         flags |= 0x4000;
-    item->uiNodeState = flags;
+    uiNodeState = flags;
 }
 }   // namespace ns_BGSTerrainNode_CheckIntersectsLoadedRange
 

@@ -2888,12 +2888,13 @@ struct Actor
 {
     uint8_t unknown000[0x418];
     TESRace* pRace;
+    float GetNormalizedAcceleration();
 };
 
-float Actor_GetNormalizedAcceleration(Actor* object)
+float Actor::GetNormalizedAcceleration()
 {
     float result = real_3f800000;
-    TESRace* target = object->pRace;
+    TESRace* target = pRace;
     if (target != nullptr)
     {
         if (target->Data_fAccelerate != 0.0f)
@@ -2917,14 +2918,15 @@ struct Actor
 {
     uint8_t unknown000[0x418];
     TESRace* pRace;
+    float GetNormalizedDeceleration();
 };
 
 extern float real_3f800000;
 
-float Actor_GetNormalizedDeceleration(Actor* object)
+float Actor::GetNormalizedDeceleration()
 {
     float result = real_3f800000;
-    TESRace* child = object->pRace;
+    TESRace* child = pRace;
     if (child != nullptr && child->Data_fDecelerate != 0.0f)
     {
         result /= child->Data_fDecelerate;
@@ -2945,14 +2947,15 @@ struct Actor
 {
     uint8_t unknown000[0x418];
     TESRace* unknown418;
+    float GetNormalizedAngleAcceleration();
 };
 
 extern float real_3f800000;
 
-float Actor_GetNormalizedAngleAcceleration(Actor* object)
+float Actor::GetNormalizedAngleAcceleration()
 {
     float result = real_3f800000;
-    TESRace* value = object->unknown418;
+    TESRace* value = unknown418;
     if (value != NULL)
     {
         float divisor = value->Data_fAngleAccelerate;
@@ -3287,6 +3290,7 @@ struct Actor
 {
     char pad000[0x418];
     TESRace* m_p418;   // 0x418
+    float SetBanking(float x);
 };
 
 // Applies the value.  src: reasoned name
@@ -3294,11 +3298,11 @@ extern "C" float TESObjectREFR_SetAngleOnReferenceY(Actor* self, float a2);
 
 // Clamps the input to the scaled range and applies it.
 // src: reasoned name
-float Actor_SetBanking(Actor* self, float x)
+float Actor::SetBanking(float x)
 {
     float v;
-    if (self->m_p418 != NULL)
-        v = self->m_p418->Data_fMaxRoll;
+    if (m_p418 != NULL)
+        v = m_p418->Data_fMaxRoll;
     else
         v = real_42b40000;
     v *= DEG_TO_RAD_Actor;
@@ -3309,7 +3313,7 @@ float Actor_SetBanking(Actor* self, float x)
     else if (x < lo)
         x = lo;
 
-    return TESObjectREFR_SetAngleOnReferenceY(self, x);
+    return TESObjectREFR_SetAngleOnReferenceY(this, x);
 }
 }   // namespace ns_Actor_SetBanking
 
@@ -5500,6 +5504,7 @@ struct Actor
     AIProcess* m300; // +0x300
     uint8_t pad308[0x16c];
     float m474; // +0x474
+    void DoTriggerPain(unsigned char apArg2, unsigned char apArg3);
 };
 
 struct AIProcess
@@ -5535,25 +5540,25 @@ float AIProcess_GetVoiceTimer(void*);
 void* CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(void*, Actor*, int, int, int, unsigned char, float);
 void* Rumble_AddDiscreteRumble(int, float, float);
 
-void Actor_DoTriggerPain(Actor* apArg1, unsigned char apArg2, unsigned char apArg3)
+void Actor::DoTriggerPain(unsigned char apArg2, unsigned char apArg3)
 {
-    unsigned char result = apArg1->vf192(0, apArg3);
+    unsigned char result = vf192(0, apArg3);
     if (result == 0)
     {
-        if ((((unsigned int)apArg1->m130 >> 0x15) & 0xf) == 0 || (((unsigned int)apArg1->m130 >> 0x15) & 0xf) == 7)
+        if ((((unsigned int)m130 >> 0x15) & 0xf) == 0 || (((unsigned int)m130 >> 0x15) & 0xf) == 7)
         {
-            if (((apArg1->m130 & 0x1e0000) != 0x80000 && apArg1->m300 != 0) && apArg1->m300->ucProcessLevel == 0)
+            if (((m130 & 0x1e0000) != 0x80000 && m300 != 0) && m300->ucProcessLevel == 0)
             {
-                float result2 = AIProcess_GetVoiceTimer(apArg1->m300);
-                if (apArg1->m474 < result2)
+                float result2 = AIProcess_GetVoiceTimer(m300);
+                if (m474 < result2)
                 {
-                    if (apArg1->m474 > (result2 - fPainDelay_uValue_str))
+                    if (m474 > (result2 - fPainDelay_uValue_str))
                     {
                         return;
                     }
                 }
-                AIProcess_SetVoiceTimer(apArg1->m300, apArg1->m474 + fPainDelay_uValue_str, fPainDelay_uValue_str);
-                if ((void*)apArg1 == (void*)TESObjectREFR_pPlayerRefr)
+                AIProcess_SetVoiceTimer(m300, m474 + fPainDelay_uValue_str, fPainDelay_uValue_str);
+                if ((void*)this == (void*)TESObjectREFR_pPlayerRefr)
                 {
                     if (apArg3 != 0 && BSTSingletonSDMBase_pinstanceS_VATS->m40 == 0)
                     {
@@ -5567,7 +5572,7 @@ void Actor_DoTriggerPain(Actor* apArg1, unsigned char apArg2, unsigned char apAr
                 }
                 if (apArg2 != 0)
                 {
-                    CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_CombatDialogueManager, apArg1, 0, 3, 0x1c, 0, -1.0f);
+                    CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_CombatDialogueManager, this, 0, 3, 0x1c, 0, -1.0f);
                 }
             }
         }

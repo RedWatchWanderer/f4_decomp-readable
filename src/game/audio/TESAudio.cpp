@@ -2133,6 +2133,7 @@ struct ScriptedMusicState {
     uint64_t unk00;
     uint64_t unk08;
     InlineArray array;
+    void Remove(void* item);
 };
 
 
@@ -2148,9 +2149,9 @@ extern "C" uint8_t str_empty;
 void EraseOrderedInlineRangeOfItemSize8(uint8_t* data, uint32_t index, uint32_t count);
 void BSMusicEvent_ProcessEvent(BSMusicEvent* holder);
 
-void TESAudio_ScriptedMusicState_Remove(ScriptedMusicState* container, void* item)
+void ScriptedMusicState::Remove(void* item)
 {
-    InlineArray* array = &container->array;
+    InlineArray* array = &this->array;
     uint32_t found = UINT32_MAX;
     uint32_t count = array->count;
     for (uint32_t i = 0; i < count && found == UINT32_MAX; ++i)
@@ -6520,12 +6521,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int TESAudio_lambda_b8533e12_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_b8533e12(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && TESAudio_lambda_b8533e12_operator_call(context, item) == 0) {
             break;
@@ -6690,12 +6692,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int TESAudio_lambda_7d06f4ab_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_7d06f4ab(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && TESAudio_lambda_7d06f4ab_operator_call(context, item) == 0) {
             break;
@@ -6715,12 +6718,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int TESAudio_lambda_cb8c165d_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_cb8c165d(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && TESAudio_lambda_cb8c165d_operator_call(context, item) == 0) {
             break;
@@ -13037,16 +13041,17 @@ struct SpeechEntry
 	char pad00[0x8];
 	Member8_Object k8;
 	unsigned __int64 u10;
+    unsigned char CheckExpired();
 };
 
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 unsigned char BSSoundHandle_IsValid(void*);
 
-unsigned char TESAudio_VoiceCategoryMgmt_SpeechEntry_CheckExpired(SpeechEntry* apThis)
+unsigned char SpeechEntry::CheckExpired()
 {
 	unsigned __int64 r0 = GetTickCount64();
-	unsigned __int64 u102 = r0 - apThis->u10;
-	unsigned char r1 = BSSoundHandle_IsValid(&apThis->k8);
+	unsigned __int64 u102 = r0 - u10;
+	unsigned char r1 = BSSoundHandle_IsValid(&k8);
 	if (!(unsigned char)r1)
 	{
 	if ((__int64)u102 >= 0)
@@ -14106,10 +14111,11 @@ namespace ns_NonDialogSubCategory_GetDebugID {
 struct NonDialogSubCategory {
     uint64_t unk00;
     void* pDebugID;
+    void* GetDebugID();
 };
 
-void* NonDialogSubCategory_GetDebugID(NonDialogSubCategory* self) {
-    return self->pDebugID;
+void* NonDialogSubCategory::GetDebugID() {
+    return pDebugID;
 }
 }   // namespace ns_NonDialogSubCategory_GetDebugID
 
@@ -14660,10 +14666,11 @@ struct BGSAcousticSpace {
     uint64_t SoundTagComponent;
     uint64_t pLoopingSound;
     void* pSoundRegion;
+    void* GetRegion();
 };
 
-void* BGSAcousticSpace_GetRegion(BGSAcousticSpace* self) {
-    return self->pSoundRegion;
+void* BGSAcousticSpace::GetRegion() {
+    return pSoundRegion;
 }
 }   // namespace ns_BGSAcousticSpace_GetRegion
 
@@ -14686,10 +14693,11 @@ struct BGSAcousticSpace {
     uint64_t pLoopingSound;
     uint64_t pSoundRegion;
     void* pReverbType;
+    void* GetReverbType();
 };
 
-void* BGSAcousticSpace_GetReverbType(BGSAcousticSpace* self) {
-    return self->pReverbType;
+void* BGSAcousticSpace::GetReverbType() {
+    return pReverbType;
 }
 }   // namespace ns_BGSAcousticSpace_GetReverbType
 

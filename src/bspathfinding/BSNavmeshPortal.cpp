@@ -233,14 +233,15 @@ struct BSNavmeshTriangleDoorPortal
 {
     uint64_t spDoor;
     uint16_t iOwningTriangleIndex;
+    bool IsValid();
 };
 
-bool BSNavmeshTriangleDoorPortal_IsValid(BSNavmeshTriangleDoorPortal* object)
+bool BSNavmeshTriangleDoorPortal::IsValid()
 {
     bool result = true;
-    if (object->spDoor == 0)
+    if (spDoor == 0)
         return false;
-    if (object->iOwningTriangleIndex == 0xffff)
+    if (iOwningTriangleIndex == 0xffff)
         result = false;
     return result;
 }

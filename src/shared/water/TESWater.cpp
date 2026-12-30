@@ -1299,14 +1299,15 @@ struct TESWaterSystem
 	char pad00[0xcc];
 	unsigned int fTimeSinceLastRipplePlaced;
 	Memberd0_Object WadingWaterMap;
+    void ResetWaterDisplacementSimulation();
 };
 
 void NiTMapBase_RemoveAll_Actor(void*);
 
-void TESWaterSystem_ResetWaterDisplacementSimulation(TESWaterSystem* apThis)
+void TESWaterSystem::ResetWaterDisplacementSimulation()
 {
-	apThis->fTimeSinceLastRipplePlaced = 0x41200000;
-	NiTMapBase_RemoveAll_Actor(&apThis->WadingWaterMap);
+	fTimeSinceLastRipplePlaced = 0x41200000;
+	NiTMapBase_RemoveAll_Actor(&WadingWaterMap);
 }
 }   // namespace ns_TESWaterSystem_ResetWaterDisplacementSimulation
 
@@ -1482,9 +1483,10 @@ namespace ns_TESWaterSystem_GetWaterRoot {
 struct TESWaterSystem {
     char m_pad_0x0[0x88];
     void* spWaterRoot;
+    void* GetWaterRoot();
 };
 
-void* TESWaterSystem_GetWaterRoot(TESWaterSystem* self) { return self->spWaterRoot; }
+void* TESWaterSystem::GetWaterRoot() { return spWaterRoot; }
 }   // namespace ns_TESWaterSystem_GetWaterRoot
 
 // @f4 0x1407df730
@@ -1524,9 +1526,10 @@ namespace ns_TESWaterSystem_SetCurrentWaterType {
 struct TESWaterSystem {
     char m_pad_0x0[0x90];
     void* pCurrentWaterType;
+    void SetCurrentWaterType(void* v);
 };
 
-void TESWaterSystem_SetCurrentWaterType(TESWaterSystem* self, void* v) { self->pCurrentWaterType = v; }
+void TESWaterSystem::SetCurrentWaterType(void* v) { pCurrentWaterType = v; }
 }   // namespace ns_TESWaterSystem_SetCurrentWaterType
 
 // @f4 0x1407df7b0
@@ -2056,13 +2059,14 @@ struct TESWaterSystem
 {
     char pad[0x30];
     Arr WaterReflections;
+    TESWaterReflections* FindWaterReflectionCubeMap(bool alt);
 };
 
-TESWaterReflections* TESWaterSystem_FindWaterReflectionCubeMap(TESWaterSystem* self, bool alt)
+TESWaterReflections* TESWaterSystem::FindWaterReflectionCubeMap(bool alt)
 {
-    for (uint32_t i = 0; i < self->WaterReflections.size; ++i) {
-        uint8_t bit = !alt ? self->WaterReflections[i]->flags >> 2 : self->WaterReflections[i]->flags >> 1;
-        if (bit & 1) return self->WaterReflections[i];
+    for (uint32_t i = 0; i < WaterReflections.size; ++i) {
+        uint8_t bit = !alt ? WaterReflections[i]->flags >> 2 : WaterReflections[i]->flags >> 1;
+        if (bit & 1) return WaterReflections[i];
     }
     return 0;
 }
@@ -2082,15 +2086,16 @@ struct TESWaterSystem
     TESWaterNormals** WaterNormals_pBuffer;
     uint8_t unknown050[0x8];
     uint32_t WaterNormals_iSize;
+    TESWaterNormals* FindWaterNormals(void* value);
 };
 
-TESWaterNormals* TESWaterSystem_FindWaterNormals(TESWaterSystem* object, void* value)
+TESWaterNormals* TESWaterSystem::FindWaterNormals(void* value)
 {
-    uint32_t count = object->WaterNormals_iSize;
+    uint32_t count = WaterNormals_iSize;
     for (uint32_t index = 0; index < count; ++index)
     {
-        if (object->WaterNormals_pBuffer[index]->pWaterType == value)
-            return object->WaterNormals_pBuffer[index];
+        if (WaterNormals_pBuffer[index]->pWaterType == value)
+            return WaterNormals_pBuffer[index];
     }
     return 0;
 }
@@ -2575,6 +2580,7 @@ struct TESWaterSystem
 {
     uint8_t unk00[0xcc];
     uint32_t fTimeSinceLastRipplePlaced;
+    void AddRipple(const NiPoint3& position, float extent);
 };
 
 struct PointArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -2598,7 +2604,7 @@ extern PointArray ImageSpaceEffectWaterDisplacement_fLastDisplaceOffset;
 // Records the start and the far corner of an area around position at the two
 // points queued for the next update, unless position is outside the current
 // world origin's radius.
-void TESWaterSystem_AddRipple(TESWaterSystem* context, const NiPoint3& position, float extent)
+void TESWaterSystem::AddRipple(const NiPoint3& position, float extent)
 {
     if (!TESWaterSystem_bUseBulletWaterDisplacements_uValue_str)
         return;
@@ -2610,7 +2616,7 @@ void TESWaterSystem_AddRipple(TESWaterSystem* context, const NiPoint3& position,
     if (deltaX * deltaX + deltaY * deltaY > TESWaterSystem_fWadingWaterQuadSize_uValue_str * TESWaterSystem_fWadingWaterQuadSize_uValue_str)
         return;
 
-    context->fTimeSinceLastRipplePlaced = 0;
+    fTimeSinceLastRipplePlaced = 0;
     const WorldOrigin* world = pPlayer_2;
     const float startX = (position.x - world->position.x - (-512.0f)) * 0.0009765625f - 0.5f;
     const float startY = (position.y - world->position.y - (-512.0f)) * 0.0009765625f - 0.5f;
@@ -2666,22 +2672,23 @@ struct TESWaterSystem
     Item** WaterDisplacements_pBuffer;
     uint8_t unknown068[0x8];
     uint32_t WaterDisplacements_iSize;
+    void ResetAllStencilBits();
 };
 
 extern uint32_t TESWaterDisplacement_uiCurrentStencilBit;
 
-void TESWaterSystem_ResetAllStencilBits(TESWaterSystem* object)
+void TESWaterSystem::ResetAllStencilBits()
 {
     uint32_t index = 0;
     TESWaterDisplacement_uiCurrentStencilBit = 0;
-    if (object->WaterDisplacements_iSize > index)
+    if (WaterDisplacements_iSize > index)
     {
         do
         {
-            Item* item = object->WaterDisplacements_pBuffer[index];
+            Item* item = WaterDisplacements_pBuffer[index];
             item->unknown024 = 0;
             ++index;
-        } while (index < object->WaterDisplacements_iSize);
+        } while (index < WaterDisplacements_iSize);
     }
 }
 }   // namespace ns_TESWaterSystem_ResetAllStencilBits
@@ -7097,9 +7104,10 @@ namespace ns_BSPortal_QMultiBoundRoomLeft {
 struct BSPortal {
     char m_pad_0x0[0x130];
     void* m_value;
+    void* QMultiBoundRoomLeft();
 };
 
-void* BSPortal_QMultiBoundRoomLeft(BSPortal* self) { return self->m_value; }
+void* BSPortal::QMultiBoundRoomLeft() { return m_value; }
 }   // namespace ns_BSPortal_QMultiBoundRoomLeft
 
 // @f4 0x1407e58c0
@@ -7447,9 +7455,10 @@ namespace ns_BSPortalSharedNode_QPortal {
 struct BSPortalSharedNode {
     char m_pad_0x0[0x158];
     void* pPortal;
+    void* QPortal();
 };
 
-void* BSPortalSharedNode_QPortal(BSPortalSharedNode* self) { return self->pPortal; }
+void* BSPortalSharedNode::QPortal() { return pPortal; }
 }   // namespace ns_BSPortalSharedNode_QPortal
 
 // @f4 0x1407e5940
@@ -7585,10 +7594,11 @@ struct BSWaterShaderMaterial {
     uint64_t unk28;
     uint64_t unk30;
     void* spStaticReflectionMap;
+    void* QStaticReflectionTexture();
 };
 
-void* BSWaterShaderMaterial_QStaticReflectionTexture(BSWaterShaderMaterial* self) {
-    return self->spStaticReflectionMap;
+void* BSWaterShaderMaterial::QStaticReflectionTexture() {
+    return spStaticReflectionMap;
 }
 }   // namespace ns_BSWaterShaderMaterial_QStaticReflectionTexture
 
@@ -7609,10 +7619,11 @@ struct BSPortalGraphEntry {
     uint64_t unk58;
     uint64_t kVisibilityMap_pTable;
     uint8_t unk68;
+    void* QUnboundCompoundFrustum();
 };
 
-void* BSPortalGraphEntry_QUnboundCompoundFrustum(BSPortalGraphEntry* self) {
-    return &self->unk68;
+void* BSPortalGraphEntry::QUnboundCompoundFrustum() {
+    return &unk68;
 }
 }   // namespace ns_BSPortalGraphEntry_QUnboundCompoundFrustum
 
@@ -7764,9 +7775,10 @@ namespace ns_TESWaterForm_QWaterMaterial {
 struct TESWaterForm {
     char m_pad_0x0[0x1f8];
     void* pWaterShaderMaterial;
+    void* QWaterMaterial();
 };
 
-void* TESWaterForm_QWaterMaterial(TESWaterForm* self) { return self->pWaterShaderMaterial; }
+void* TESWaterForm::QWaterMaterial() { return pWaterShaderMaterial; }
 }   // namespace ns_TESWaterForm_QWaterMaterial
 
 // @f4 0x1407e59d0
@@ -7784,10 +7796,11 @@ struct BSWaterShaderProperty {
     uint64_t pFadeNode;
     uint64_t pEffectData;
     void* pMaterial;
+    void* QWaterShaderMaterial();
 };
 
-void* BSWaterShaderProperty_QWaterShaderMaterial_TESWater(BSWaterShaderProperty* self) {
-    return self->pMaterial;
+void* BSWaterShaderProperty::QWaterShaderMaterial() {
+    return pMaterial;
 }
 }   // namespace ns_BSWaterShaderProperty_QWaterShaderMaterial_TESWater
 

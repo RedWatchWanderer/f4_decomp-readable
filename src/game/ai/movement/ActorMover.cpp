@@ -811,6 +811,7 @@ struct ActorMover
 {
     uint8_t pad0[0x8];
     void* pActor;
+    uint8_t DidPathingFail();
 };
 
 struct Object2
@@ -844,10 +845,10 @@ struct Object4
 extern unsigned char IMovementQueryPathingState_TypeString[];
 Object2* Actor_QMovementControllerNPC(void*);
 
-uint8_t ActorMover_DidPathingFail(ActorMover* apArg1)
+uint8_t ActorMover::DidPathingFail()
 {
     uint8_t value8 = 0;
-    Object2* result = Actor_QMovementControllerNPC(apArg1->pActor);
+    Object2* result = Actor_QMovementControllerNPC(pActor);
     Object3* value9 = result->m0;
     if (result->m0 != 0)
     {
@@ -881,6 +882,7 @@ struct ActorMover
 {
     uint8_t pad0[0x8];
     void* pActor;
+    uint8_t IsPathingComplete();
 };
 
 struct Object2
@@ -915,10 +917,10 @@ struct Object4
 extern uint8_t IMovementQueryPathingState_TypeString[];
 extern "C" Object2* Actor_QMovementControllerNPC(void*);
 
-uint8_t ActorMover_IsPathingComplete(ActorMover* a)
+uint8_t ActorMover::IsPathingComplete()
 {
     uint8_t result = 1;
-    Object2* controller = Actor_QMovementControllerNPC(a->pActor);
+    Object2* controller = Actor_QMovementControllerNPC(pActor);
     Object3* movement = controller->m0;
     if (controller->m0 != 0)
     {
@@ -1137,6 +1139,7 @@ struct ActorMover
 {
     uint8_t pad0[0x8];
     void* pActor; // +0x8
+    unsigned char IsPathing();
 };
 
 struct Object2
@@ -1173,7 +1176,7 @@ struct Object4
 extern unsigned char IMovementQueryPathingState_TypeString[];
 Object2* Actor_QMovementControllerNPC(void*);
 
-unsigned char ActorMover_IsPathing(ActorMover* apArg1)
+unsigned char ActorMover::IsPathing()
 {
     Object2* result;
     Object3* value3;
@@ -1181,7 +1184,7 @@ unsigned char ActorMover_IsPathing(ActorMover* apArg1)
     Object4* result2;
     unsigned char result3;
     void* result4;
-    result = Actor_QMovementControllerNPC(apArg1->pActor);
+    result = Actor_QMovementControllerNPC(pActor);
     value3 = result->m0;
     if (result->m0 != 0)
     {
@@ -1544,6 +1547,7 @@ struct ActorMover
 {
     uint64_t unk00;
     void* pActor;
+    bool SetFlee(RefObject** source);
 };
 
 struct LookupResult
@@ -1558,7 +1562,7 @@ static inline void ReleaseRef(RefObject* object)
 }
 LocalLookupResult* Actor_QMovementControllerNPC(void*, LocalRefObject**);
 
-bool ActorMover_SetFlee(ActorMover* context, RefObject** source)
+bool ActorMover::SetFlee(RefObject** source)
 {
     RefObject* held = *source;
     if (held != 0)
@@ -1566,7 +1570,7 @@ bool ActorMover_SetFlee(ActorMover* context, RefObject** source)
 
     bool found = false;
 
-    LookupResult* result = reinterpret_cast<LookupResult*>(Actor_QMovementControllerNPC(context->pActor, reinterpret_cast<LocalRefObject**>(source)));
+    LookupResult* result = reinterpret_cast<LookupResult*>(Actor_QMovementControllerNPC(pActor, reinterpret_cast<LocalRefObject**>(source)));
     RefObject* current = result->current;
 
     if (result->current != 0)
@@ -1605,6 +1609,7 @@ struct ActorMover
 {
     uint64_t unk00;
     void* pActor;
+    bool SetHide(LocalRefObject** source);
 };
 
 struct LocalLookupResult
@@ -1620,7 +1625,7 @@ static inline void ReleaseRef(LocalRefObject* object)
 
 LocalLookupResult* Actor_QMovementControllerNPC(void* resolver, LocalRefObject** source);
 
-bool ActorMover_SetHide(ActorMover* context, LocalRefObject** source)
+bool ActorMover::SetHide(LocalRefObject** source)
 {
     LocalRefObject* held = *source;
     if (held != 0)
@@ -1628,7 +1633,7 @@ bool ActorMover_SetHide(ActorMover* context, LocalRefObject** source)
 
     bool found = false;
 
-    LocalLookupResult* result = Actor_QMovementControllerNPC(context->pActor, source);
+    LocalLookupResult* result = Actor_QMovementControllerNPC(pActor, source);
     LocalRefObject* current = result->current;
 
     if (result->current != 0)

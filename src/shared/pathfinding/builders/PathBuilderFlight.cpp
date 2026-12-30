@@ -1733,23 +1733,24 @@ struct BSPathingSolution {
     uint64_t unk88;
     BSTArrayHeapAllocator allocator;
     uint32_t CurrentPathingNodes_iSize;
+    void ClearCurrentDetailedPath();
 };
 
 void BSPathingNode_dtor(Element* element);
 void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* allocator);
 
-void BSPathingSolution_ClearCurrentDetailedPath(BSPathingSolution* owner)
+void BSPathingSolution::ClearCurrentDetailedPath()
 {
-    Element* data = (Element*)owner->allocator.data;
+    Element* data = (Element*)allocator.data;
     if (data != 0)
     {
-        uint32_t count = owner->CurrentPathingNodes_iSize;
+        uint32_t count = CurrentPathingNodes_iSize;
         for (uint32_t i = 0; i < count; i++)
             BSPathingNode_dtor(&data[i]);
-        BSTArrayHeapAllocator_Deallocate(&owner->allocator);
-        owner->CurrentPathingNodes_iSize = 0;
+        BSTArrayHeapAllocator_Deallocate(&allocator);
+        CurrentPathingNodes_iSize = 0;
     }
-    owner->unk88 = 0xffffffffffffffff;
+    unk88 = 0xffffffffffffffff;
 }
 }   // namespace ns_BSPathingSolution_ClearCurrentDetailedPath
 

@@ -1547,10 +1547,11 @@ struct Range {
     uint16_t m_startByteLocation;
     uint16_t m_startBlockNumElements;
     int32_t m_numElements;
+    void setStartPointExclusive(Writer* source);
 };
 void hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Data*);
 
-void hkBlockStreamBase_Range_setStartPointExclusive(Range* result, Writer* source)
+void Range::setStartPointExclusive(Writer* source)
 {
     if (source->m_currentByteLocation != 0)
     {
@@ -1561,9 +1562,9 @@ void hkBlockStreamBase_Range_setStartPointExclusive(Range* result, Writer* sourc
     int32_t offset = *(int32_t*)((uint8_t*)*(void**)source + 8);
     offset += source->m_currentBlockNumElems;
 
-    result->m_startBlock = source->m_currentBlock;
-    result->m_startByteLocation = (uint16_t)source->m_currentByteLocation;
-    result->m_startBlockNumElements = (uint16_t)source->m_currentBlockNumElems;
-    result->m_numElements = -offset;
+    m_startBlock = source->m_currentBlock;
+    m_startByteLocation = (uint16_t)source->m_currentByteLocation;
+    m_startBlockNumElements = (uint16_t)source->m_currentBlockNumElems;
+    m_numElements = -offset;
 }
 }   // namespace ns_hkBlockStreamBase_Range_setStartPointExclusive

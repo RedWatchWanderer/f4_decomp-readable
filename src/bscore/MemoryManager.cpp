@@ -311,14 +311,15 @@ namespace ns_MemoryManager_BeginBatchDeallocateCompactable {
 struct MemoryManager {
     char unk000[0x438];
     void* handler;  // 438
+    void BeginBatchDeallocateCompactable(void* value) const;
 };
 
 void CompactingStore_Store_BeginBatchDeallocate(void* handler, void* a, void* b, void* value);
 
 // src: reasoned; CompactingStore_Store_BeginBatchDeallocate on the handler (two null arguments, then the value) when there is one. Name unknown.
-void MemoryManager_BeginBatchDeallocateCompactable(const MemoryManager* owner, void* value)
+void MemoryManager::BeginBatchDeallocateCompactable(void* value) const
 {
-    void* handler = owner->handler;
+    void* handler = this->handler;
     if (handler) {
         CompactingStore_Store_BeginBatchDeallocate(handler, 0, 0, value);
     }
@@ -371,9 +372,10 @@ namespace ns_MemoryManager_SetExternalHavokAllocator {
 struct MemoryManager {
     char m_pad_0x0[0x440];
     void* m_value;
+    void SetExternalHavokAllocator(void* v);
 };
 
-void MemoryManager_SetExternalHavokAllocator(MemoryManager* self, void* v) { self->m_value = v; }
+void MemoryManager::SetExternalHavokAllocator(void* v) { m_value = v; }
 }   // namespace ns_MemoryManager_SetExternalHavokAllocator
 
 // @f4 0x141b0e300
@@ -389,12 +391,13 @@ public:
 struct MemoryManager {
     char unk000[0x440];
     IMemoryHeap* provider;  // 440
+    void GetExternalHavokAllocatorStats(void** result) const;
 };
 
 // src: reasoned; asks the provider (slot 2) for *result, or stores null without one. Name unknown.
-void MemoryManager_GetExternalHavokAllocatorStats(const MemoryManager* owner, void** result)
+void MemoryManager::GetExternalHavokAllocatorStats(void** result) const
 {
-    IMemoryHeap* provider = owner->provider;
+    IMemoryHeap* provider = this->provider;
     if (provider) {
         provider->Slot02(result);
         return;
@@ -408,9 +411,10 @@ namespace ns_MemoryManager_QExternalHavokAllocator {
 struct MemoryManager {
     char m_pad_0x0[0x440];
     void* m_value;
+    void* QExternalHavokAllocator();
 };
 
-void* MemoryManager_QExternalHavokAllocator(MemoryManager* self) { return self->m_value; }
+void* MemoryManager::QExternalHavokAllocator() { return m_value; }
 }   // namespace ns_MemoryManager_QExternalHavokAllocator
 
 // @f4 0x141b0e340
@@ -471,14 +475,15 @@ void CompactingStore_Store_RequestFullCompact(void* session);
 struct MemoryManager {
     char unk000[0x438];
     void* pCompactingStore;  // 438
+    void CompactCompactingStore() const;
 };
 
 // src: reasoned; CompactingStore_Store_FlushBatchDeallocates then CompactingStore_Store_RequestFullCompact on the session when there is one. Name unknown.
-void MemoryManager_CompactCompactingStore(const MemoryManager* owner)
+void MemoryManager::CompactCompactingStore() const
 {
-    if (owner->pCompactingStore) {
-        CompactingStore_Store_FlushBatchDeallocates(owner->pCompactingStore);
-        CompactingStore_Store_RequestFullCompact(owner->pCompactingStore);
+    if (pCompactingStore) {
+        CompactingStore_Store_FlushBatchDeallocates(pCompactingStore);
+        CompactingStore_Store_RequestFullCompact(pCompactingStore);
     }
 }
 }   // namespace ns_MemoryManager_CompactCompactingStore
@@ -491,14 +496,15 @@ void CompactingStore_Store_RequestStepMerge(void* session);
 struct MemoryManager {
     char unk000[0x438];
     void* session;  // 438
+    void StepCompactingStoreMerge() const;
 };
 
 // src: reasoned; CompactingStore_Store_FlushBatchDeallocates then CompactingStore_Store_RequestStepMerge on the session when there is one. Name unknown.
-void MemoryManager_StepCompactingStoreMerge(const MemoryManager* owner)
+void MemoryManager::StepCompactingStoreMerge() const
 {
-    if (owner->session) {
-        CompactingStore_Store_FlushBatchDeallocates(owner->session);
-        CompactingStore_Store_RequestStepMerge(owner->session);
+    if (session) {
+        CompactingStore_Store_FlushBatchDeallocates(session);
+        CompactingStore_Store_RequestStepMerge(session);
     }
 }
 }   // namespace ns_MemoryManager_StepCompactingStoreMerge
@@ -657,12 +663,13 @@ void CompactingStore_Store_GetHeapStats(void* session, void* value, bool flag);
 struct MemoryManager {
     char unk000[0x438];
     void* pCompactingStore;  // 438
+    bool GetCompactingStoreHeapStats(bool flag, void* value) const;
 };
 
 // src: reasoned; CompactingStore_Store_GetHeapStats on the session with the value and flag; true when there is a session. Name unknown.
-bool MemoryManager_GetCompactingStoreHeapStats(const MemoryManager* owner, bool flag, void* value)
+bool MemoryManager::GetCompactingStoreHeapStats(bool flag, void* value) const
 {
-    void* session = owner->pCompactingStore;
+    void* session = pCompactingStore;
     bool ok = session != 0;
     if (ok) {
         CompactingStore_Store_GetHeapStats(session, value, flag);
@@ -683,12 +690,13 @@ public:
 struct MemoryManager {
     char unk000[0x438];
     Store* session;  // 438
+    bool GetCompactingStoreMemoryStats(void** result) const;
 };
 
 // src: reasoned; asks the session (slot 2) for *result, or stores null; true when there is a session. Name unknown.
-bool MemoryManager_GetCompactingStoreMemoryStats(const MemoryManager* owner, void** result)
+bool MemoryManager::GetCompactingStoreMemoryStats(void** result) const
 {
-    Store* session = owner->session;
+    Store* session = this->session;
     bool ok = session != 0;
     if (ok) {
         session->Slot02(result);
@@ -856,17 +864,18 @@ struct MemoryManager {
     void** localItems;        // 08
     char unk010[0x408];
     void** remoteItems;       // 418
+    void* GetHeapByIndex(unsigned int i) const;
 };
 
 // src: reasoned; item i from the first list, then from the second, or null past both. Name unknown.
-void* MemoryManager_GetHeapByIndex(const MemoryManager* table, unsigned int i)
+void* MemoryManager::GetHeapByIndex(unsigned int i) const
 {
-    if (i < table->local) {
-        return table->localItems[i];
+    if (i < local) {
+        return localItems[i];
     }
-    i -= table->local;
-    if (i < table->remote) {
-        return table->remoteItems[i];
+    i -= local;
+    if (i < remote) {
+        return remoteItems[i];
     }
     return 0;
 }
@@ -1035,16 +1044,17 @@ struct MemoryManager
 {
 	char pad00[0x430];
 	unsigned __int64 u430;
+    void CreatePoolStore();
 };
 
 extern char cpoolStoreBuffer[];
 unsigned __int64 BSSmallBlockAllocator_ctor(void*);
 
-void MemoryManager_CreatePoolStore(MemoryManager* apThis)
+void MemoryManager::CreatePoolStore()
 {
 	unsigned __int64 r0 = BSSmallBlockAllocator_ctor(cpoolStoreBuffer);
 	unsigned __int64 v0 = r0;
-	apThis->u430 = v0;
+	u430 = v0;
 }
 }   // namespace ns_MemoryManager_CreatePoolStore
 
@@ -1057,12 +1067,13 @@ void* CompactingStore_Store_ctor(void* manager, unsigned long long a, unsigned l
 struct MemoryManager {
     char unk000[0x438];
     void* session;  // 438
+    void CreateCompactingStore(unsigned int a, unsigned int b);
 };
 
 // src: reasoned; creates the session through the global manager (CompactingStore_Store_ctor with the two widened values). Name unknown.
-void MemoryManager_CreateCompactingStore(MemoryManager* owner, unsigned int a, unsigned int b)
+void MemoryManager::CreateCompactingStore(unsigned int a, unsigned int b)
 {
-    owner->session = CompactingStore_Store_ctor(&ccompactingStoreBuffer, a, b);
+    session = CompactingStore_Store_ctor(&ccompactingStoreBuffer, a, b);
 }
 }   // namespace ns_MemoryManager_CreateCompactingStore
 
@@ -1077,17 +1088,18 @@ struct MemoryManager
     ~MemoryManager() throw() {}
     __forceinline MemoryManager(const MemoryManager& rhs_) { bInitialized = (&rhs_.bInitialized)[0]; }
     MemoryManager() {}
+    void Initialize();
 };
 
 extern __declspec(thread) volatile uint32_t etMemContextS;
 void MemoryManager_SpecifyPools(void*);
 void MemoryManager_SpecifyMemoryLayout(void*);
 
-void MemoryManager_Initialize(MemoryManager* apThis)
+void MemoryManager::Initialize()
 {
-    MemoryManager_SpecifyMemoryLayout(apThis);
-    (&apThis->bInitialized)[0] = 1;
-    MemoryManager_SpecifyPools(apThis);
+    MemoryManager_SpecifyMemoryLayout(this);
+    (&bInitialized)[0] = 1;
+    MemoryManager_SpecifyPools(this);
     etMemContextS = etMemContextS;
 }
 }   // namespace ns_MemoryManager_Initialize

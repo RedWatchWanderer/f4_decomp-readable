@@ -976,18 +976,19 @@ struct Node {
     uint8_t unk00[8];
     Edge* items;
     int32_t count;
+    Edge* findEdge(int32_t key);
 };
 
-Edge* hkGeometryUtils_Node_findEdge(Node* table, int32_t key)
+Edge* Node::findEdge(int32_t key)
 {
-    int64_t count = table->count;
+    int64_t count = this->count;
     int32_t index = 0;
     int64_t i = 0;
     if (count > 0) {
-        Edge* item = table->items;
+        Edge* item = items;
         do {
             if (item->key == key)
-                return &table->items[index];
+                return &items[index];
             ++i;
             ++index;
             item = (Edge*)((uint8_t*)item + 0x38);
@@ -1011,14 +1012,15 @@ struct Node
     char unk00[8];
     Edge* entries;
     int count;
+    bool checkForNonManifoldGeometry();
 };
 
-bool hkGeometryUtils_Node_checkForNonManifoldGeometry(Node* container)
+bool Node::checkForNonManifoldGeometry()
 {
-    int64_t count = container->count;
+    int64_t count = this->count;
     int64_t index = 0;
     if (count > 0) {
-        Edge* entry = container->entries;
+        Edge* entry = entries;
         do {
             if (entry->flag != 0)
                 return false;

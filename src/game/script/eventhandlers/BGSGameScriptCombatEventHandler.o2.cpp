@@ -1104,6 +1104,7 @@ struct HitRegistrationList
     uint64_t unk00;                  // 0x00
     uint64_t unk08;                  // 0x08
     Table table;           // 0x10
+    bool RemoveAllRegistrations(const uint64_t* key);
 };
 
 // Hashes a 64-bit key.
@@ -1113,9 +1114,9 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet(Table* table, TableE
                    uint8_t* removed);
 
 // Removes key from the owner's table.
-bool GameScript_Internal_HitRegistrationList_RemoveAllRegistrations(HitRegistrationList* owner, const uint64_t* key)
+bool HitRegistrationList::RemoveAllRegistrations(const uint64_t* key)
 {
-    Table* table = &owner->table;
+    Table* table = &this->table;
     uint8_t removed;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
@@ -1143,6 +1144,7 @@ struct MagicEffectApplyRegistrationList
     uint64_t unk00;                  // 0x00
     uint64_t unk08;                  // 0x08
     Table table;           // 0x10
+    bool RemoveAllRegistrations(const uint64_t* key);
 };
 
 // Hashes a 64-bit key.
@@ -1152,9 +1154,9 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet(Table* 
                    uint8_t* removed);
 
 // Removes key from the owner's table.
-bool GameScript_Internal_MagicEffectApplyRegistrationList_RemoveAllRegistrations(MagicEffectApplyRegistrationList* owner, const uint64_t* key)
+bool MagicEffectApplyRegistrationList::RemoveAllRegistrations(const uint64_t* key)
 {
-    Table* table = &owner->table;
+    Table* table = &this->table;
     uint8_t removed;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
@@ -1182,6 +1184,7 @@ struct RadiationDamageRegistrationList
     uint64_t unk00;                  // 0x00
     uint64_t unk08;                  // 0x08
     Table table;           // 0x10
+    bool RemoveAllRegistrations(const uint64_t* key);
 };
 
 // Hashes a 64-bit key.
@@ -1191,9 +1194,9 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(Table
                    uint8_t* removed);
 
 // Removes key from the owner's table.
-bool GameScript_Internal_RadiationDamageRegistrationList_RemoveAllRegistrations(RadiationDamageRegistrationList* owner, const uint64_t* key)
+bool RadiationDamageRegistrationList::RemoveAllRegistrations(const uint64_t* key)
 {
-    Table* table = &owner->table;
+    Table* table = &this->table;
     uint8_t removed;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *key, 0);

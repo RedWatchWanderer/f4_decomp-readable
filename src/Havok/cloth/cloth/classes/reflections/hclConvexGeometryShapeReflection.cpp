@@ -146,26 +146,28 @@ void hclConvexGeometryShape_createTransformedShapeVirtual(void)
 
 // @f4 0x141dfadd0
 namespace ns_hclConvexGeometryShape_getClosestPoint4 {
-struct hclConvexGeometryShape {};
+struct hclConvexGeometryShape {
+    void getClosestPoint4(const __m128* input, const __m128* values, const uint16_t* indices, const __m128* first, const __m128* second, __m128* result);
+};
 
 void hclConvexGeometryShape_getClosestPoint(hclConvexGeometryShape* context, const __m128* input, const __m128* lane, uint16_t index,
                    const __m128* first, const __m128* second, __m128* output);
 
 // Runs the helper once per lane of a four-wide vector and gathers the first component of each output.
-void hclConvexGeometryShape_getClosestPoint4(hclConvexGeometryShape* context, const __m128* input, const __m128* values, const uint16_t* indices,
+void hclConvexGeometryShape::getClosestPoint4(const __m128* input, const __m128* values, const uint16_t* indices,
                    const __m128* first, const __m128* second, __m128* result)
 {
     __m128 lane;
     __m128 output[4];
 
     lane = _mm_shuffle_ps(*values, *values, _MM_SHUFFLE(0, 0, 0, 0));
-    hclConvexGeometryShape_getClosestPoint(context, input, &lane, indices[0], first, second, &output[0]);
+    hclConvexGeometryShape_getClosestPoint(this, input, &lane, indices[0], first, second, &output[0]);
     lane = _mm_shuffle_ps(*values, *values, _MM_SHUFFLE(1, 1, 1, 1));
-    hclConvexGeometryShape_getClosestPoint(context, input + 1, &lane, indices[1], first + 1, second + 1, &output[1]);
+    hclConvexGeometryShape_getClosestPoint(this, input + 1, &lane, indices[1], first + 1, second + 1, &output[1]);
     lane = _mm_shuffle_ps(*values, *values, _MM_SHUFFLE(2, 2, 2, 2));
-    hclConvexGeometryShape_getClosestPoint(context, input + 2, &lane, indices[2], first + 2, second + 2, &output[2]);
+    hclConvexGeometryShape_getClosestPoint(this, input + 2, &lane, indices[2], first + 2, second + 2, &output[2]);
     lane = _mm_shuffle_ps(*values, *values, _MM_SHUFFLE(3, 3, 3, 3));
-    hclConvexGeometryShape_getClosestPoint(context, input + 3, &lane, indices[3], first + 3, second + 3, &output[3]);
+    hclConvexGeometryShape_getClosestPoint(this, input + 3, &lane, indices[3], first + 3, second + 3, &output[3]);
     *result = _mm_movelh_ps(_mm_unpacklo_ps(output[0], output[1]), _mm_unpacklo_ps(output[2], output[3]));
 }
 }   // namespace ns_hclConvexGeometryShape_getClosestPoint4

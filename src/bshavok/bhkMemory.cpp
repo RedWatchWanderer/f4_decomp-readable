@@ -1178,11 +1178,12 @@ struct hkMemoryRouter {
     long long unk60;
     long long unk68;
     void* m_userData;
+    void setUserData(void* value);
 };
 
-void hkMemoryRouter_setUserData(hkMemoryRouter* self, void* value)
+void hkMemoryRouter::setUserData(void* value)
 {
-    self->m_userData = value;
+    m_userData = value;
 }
 }   // namespace ns_hkMemoryRouter_setUserData
 

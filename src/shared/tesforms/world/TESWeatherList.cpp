@@ -73,24 +73,25 @@ struct TESWeatherList
 {
     WeatherEntry* m_item;
     TESWeatherList* m_pkNext;
+    void* GetRandomWeather();
 };
 
-void* TESWeatherList_GetRandomWeather(TESWeatherList* list)
+void* TESWeatherList::GetRandomWeather()
 {
     uint32_t total = 0;
-    for (TESWeatherList* n = list; n; n = n->m_pkNext)
+    for (TESWeatherList* n = this; n; n = n->m_pkNext)
     {
         if (n->m_item)
             total += n->m_item->GetWeightOf();
     }
-    if (!list || total == 0)
+    if (!this || total == 0)
         return 0;
 
     uint32_t roll = BSRandom_UnsignedInt_uint(0xffffffff) % total;
     uint32_t low = 0;
     uint32_t high = 0xffffffff;
     WeatherEntry* item;
-    for (TESWeatherList* n = list; n; n = n->m_pkNext)
+    for (TESWeatherList* n = this; n; n = n->m_pkNext)
     {
         item = n->m_item;
         uint32_t w = WeatherEntry::GetWeight(item);
@@ -131,16 +132,17 @@ struct TESWeatherList
 {
     WeatherEntry* m_item;     // +0x00
     TESWeatherList* m_pkNext; // +0x08
+    TESWeather* GetWeatherOfType(int auiFlagNum);
 };
 
 // Picks the lowest-value weather of the requested type from a list chain.
 // src: PDB 1.10.155 TESWeatherList::GetWeatherOfType
-TESWeather* TESWeatherList_GetWeatherOfType(TESWeatherList* pList, int auiFlagNum)
+TESWeather* TESWeatherList::GetWeatherOfType(int auiFlagNum)
 {
     TESWeather* pBestWeather = nullptr;
     unsigned int uiBestValue = 0xFFFFFFFFu;
 
-    for (TESWeatherList* pNode = pList; pNode != nullptr; pNode = pNode->m_pkNext)
+    for (TESWeatherList* pNode = this; pNode != nullptr; pNode = pNode->m_pkNext)
     {
         WeatherEntry* pEntry = pNode->m_item;
         if (pEntry == nullptr)

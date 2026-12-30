@@ -127,6 +127,7 @@ struct BSByteBuffer
 	BSFixedString Name;
 	unsigned __int64 pData;
 	unsigned __int64 Capacity;
+    void ExpandBy(unsigned __int64 auiArg1);
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -137,24 +138,24 @@ extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*
 unsigned __int64 BSFixedString_QString(void*);
 void BSCoreMessage_Warning(void*, unsigned __int64);
 
-void BSByteBuffer_ExpandBy(BSByteBuffer* apThis, unsigned __int64 auiArg1)
+void BSByteBuffer::ExpandBy(unsigned __int64 auiArg1)
 {
-	unsigned __int64 v0 = apThis->Capacity + auiArg1;
+	unsigned __int64 v0 = Capacity + auiArg1;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(v0, 0, false);
-	memcpy_s((void*)r1, v0, (const void*)apThis->pData, apThis->Capacity);
-	unsigned __int64 u182 = apThis->pData;
+	memcpy_s((void*)r1, v0, (const void*)pData, Capacity);
+	unsigned __int64 u182 = pData;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u182, false);
-	apThis->pData = r1;
-	apThis->Capacity = v0;
-	unsigned __int64 r5 = BSFixedString_QString(&apThis->Name);
+	pData = r1;
+	Capacity = v0;
+	unsigned __int64 r5 = BSFixedString_QString(&Name);
 	BSCoreMessage_Warning(str_ByteBuffer_s_was_expanded_consider_incre, r5);
 }
 }   // namespace ns_BSByteBuffer_ExpandBy

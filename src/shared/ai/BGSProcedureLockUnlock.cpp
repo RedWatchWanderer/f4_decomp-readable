@@ -2315,10 +2315,11 @@ namespace ns_LockUtils_FindActorToWarn_QActorToWarn {
 struct FindActorToWarn {
     uint64_t pActor;
     void* pActorToWarn;
+    void* QActorToWarn();
 };
 
-void* LockUtils_FindActorToWarn_QActorToWarn(FindActorToWarn* self) {
-    return self->pActorToWarn;
+void* FindActorToWarn::QActorToWarn() {
+    return pActorToWarn;
 }
 }   // namespace ns_LockUtils_FindActorToWarn_QActorToWarn
 
@@ -2428,10 +2429,11 @@ struct FindActorToWarn {
     uint64_t pActor;
     uint64_t pActorToWarn;
     uint8_t bNeedToRepeat;
+    unsigned int QNeedToRepeat();
 };
 
-unsigned int LockUtils_FindActorToWarn_QNeedToRepeat(FindActorToWarn* self) {
-    return self->bNeedToRepeat;
+unsigned int FindActorToWarn::QNeedToRepeat() {
+    return bNeedToRepeat;
 }
 }   // namespace ns_LockUtils_FindActorToWarn_QNeedToRepeat
 

@@ -818,6 +818,7 @@ struct Date
     Object2* m28;
     uint8_t pad30[0x18];
     double m48;
+    void AS3toDateString(ASString* apArg2);
 };
 
 struct Object2
@@ -860,12 +861,12 @@ extern "C" void* Scaleform_GFx_AS3_Instances_fl_Date_formatDateTimeString(void*,
 extern "C" Object5* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(void*, void*, void*);
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_Date_AS3toDateString(Date* apArg1, ASString* apArg2)
+void Date::AS3toDateString(ASString* apArg2)
 {
     char out[128];
-    int localTZA = Scaleform_GFx_AS3_Instances_fl_Date_GetLocalTZA(apArg1, apArg2);
-    uint64_t len = (uint64_t)(Scaleform_GFx_AS3_Instances_fl_Date_formatDateTimeString(out, 0x80, apArg1->m48, localTZA, true, false, false));
-    Object5* node = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(apArg1->m28->m80->m10->m208, out, (void*)len);
+    int localTZA = Scaleform_GFx_AS3_Instances_fl_Date_GetLocalTZA(this, apArg2);
+    uint64_t len = (uint64_t)(Scaleform_GFx_AS3_Instances_fl_Date_formatDateTimeString(out, 0x80, m48, localTZA, true, false, false));
+    Object5* node = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(m28->m80->m10->m208, out, (void*)len);
     node->m18 += 2;
     ASStringNode* oldNode = apArg2->m0;
     if (--oldNode->m18 == 0)

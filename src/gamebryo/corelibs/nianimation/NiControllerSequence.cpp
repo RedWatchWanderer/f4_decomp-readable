@@ -993,22 +993,23 @@ struct NiControllerSequence {
     char reserved0[0x20];
     InterpArrayItem* m_pkInterpArray;
     IDTag* m_pkIDTagArray;
+    void GetObjectNameAt(uint32_t index, char* out);
 };
 
 // Builds the display text for the indexed entry into the caller's buffer.
 // src: Fallout 4 PC 1.10.163 executable, layout from the access pattern
-void NiControllerSequence_GetObjectNameAt(NiControllerSequence* self, uint32_t index, char* out)
+void NiControllerSequence::GetObjectNameAt(uint32_t index, char* out)
 {
     if (out == nullptr) {
         return;
     }
 
-    if (self->m_pkInterpArray[index].present == 0) {
+    if (m_pkInterpArray[index].present == 0) {
         *out = 0;
         return;
     }
 
-    IDTag* entry = &self->m_pkIDTagArray[index];
+    IDTag* entry = &m_pkIDTagArray[index];
     size_t size = strlen(BSFixedString_QString(&entry->first)) + 1;
 
     if (BSFixedString_QString(&entry->second) != nullptr) {
@@ -1099,18 +1100,19 @@ struct IDTag
     uint64_t field10;           // 0x10
     uint64_t field18;           // 0x18
     uint64_t field20;           // 0x20
+    void SaveBinary(void* stream);
 };
 
 void NiStream_SaveFixedString(void* stream, uint64_t* value);
 
 // Streams the five 64-bit fields in order.
-void NiControllerSequence_IDTag_SaveBinary(IDTag* fields, void* stream)
+void IDTag::SaveBinary(void* stream)
 {
-    NiStream_SaveFixedString(stream, &fields->field00);
-    NiStream_SaveFixedString(stream, &fields->field08);
-    NiStream_SaveFixedString(stream, &fields->field10);
-    NiStream_SaveFixedString(stream, &fields->field18);
-    NiStream_SaveFixedString(stream, &fields->field20);
+    NiStream_SaveFixedString(stream, &field00);
+    NiStream_SaveFixedString(stream, &field08);
+    NiStream_SaveFixedString(stream, &field10);
+    NiStream_SaveFixedString(stream, &field18);
+    NiStream_SaveFixedString(stream, &field20);
 }
 }   // namespace ns_NiControllerSequence_IDTag_SaveBinary
 
@@ -1220,6 +1222,7 @@ struct NiControllerSequence {
     uint32_t m_uiArrayGrowBy;
     InterpArrayItem* m_pkInterpArray;
     IDTag* m_pkIDTagArray;
+    int AddInterpolator(NiInterpolator* interpolator, IDTag* tag, uint8_t priority);
 };
 
 extern "C" bool NiControllerSequence_ReallocateArrays(NiControllerSequence* sequence);
@@ -1233,21 +1236,21 @@ static inline void DecRefCount(NiInterpolator* object)
 }
 
 // src: PC_PDB_2019 0x141c14b70
-int NiControllerSequence_AddInterpolator(NiControllerSequence* sequence, NiInterpolator* interpolator, IDTag* tag, uint8_t priority)
+int NiControllerSequence::AddInterpolator(NiInterpolator* interpolator, IDTag* tag, uint8_t priority)
 {
-    uint32_t count = sequence->m_uiArraySize;
+    uint32_t count = m_uiArraySize;
     uint32_t index = 0;
 
-    while (index < count && sequence->m_pkInterpArray[index].m_pkBlendInterp != 0)
+    while (index < count && m_pkInterpArray[index].m_pkBlendInterp != 0)
         ++index;
 
     if (index == count)
     {
-        if (!NiControllerSequence_ReallocateArrays(sequence))
+        if (!NiControllerSequence_ReallocateArrays(this))
             return -1;
     }
 
-    InterpArrayItem* items = sequence->m_pkInterpArray;
+    InterpArrayItem* items = m_pkInterpArray;
     NiInterpolator* previous = items[index].m_pkBlendInterp;
     if (previous != interpolator)
     {
@@ -1258,14 +1261,14 @@ int NiControllerSequence_AddInterpolator(NiControllerSequence* sequence, NiInter
             DecRefCount(previous);
     }
 
-    IDTag* destTag = &sequence->m_pkIDTagArray[index];
+    IDTag* destTag = &m_pkIDTagArray[index];
     BSFixedString_operator_assign((Slot*)&destTag->name, (const Slot*)&tag->name);
     BSFixedString_operator_assign((Slot*)&destTag->unk08, (const Slot*)&tag->unk08);
     BSFixedString_operator_assign((Slot*)&destTag->unk10, (const Slot*)&tag->unk10);
     BSFixedString_operator_assign((Slot*)&destTag->unk18, (const Slot*)&tag->unk18);
     BSFixedString_operator_assign((Slot*)&destTag->unk20, (const Slot*)&tag->unk20);
 
-    sequence->m_pkInterpArray[index].priority = priority;
+    m_pkInterpArray[index].priority = priority;
     return (int)index;
 }
 }   // namespace ns_NiControllerSequence_AddInterpolator_IDTag
@@ -1747,6 +1750,7 @@ struct NiControllerSequence
     void* m_pkInterpArray;
     uint8_t pad28[0x40];
     int m_eState;
+    void ClearTargets(void* extra1, void* extra2, void* extra3);
 };
 
 struct Object2
@@ -1756,25 +1760,25 @@ struct Object2
     long m8;
 };
 
-void NiControllerSequence_ClearTargets(NiControllerSequence* seq, void* extra1, void* extra2, void* extra3)
+void NiControllerSequence::ClearTargets(void* extra1, void* extra2, void* extra3)
 {
-    if (seq->m_eState != 0)
+    if (m_eState != 0)
     {
-        seq->vf40(0.0f, 0);
+        vf40(0.0f, 0);
     }
-    for (unsigned int cur = 0; cur < seq->m_uiArraySize; cur++)
+    for (unsigned int cur = 0; cur < m_uiArraySize; cur++)
     {
-        Object2* target = (Object2*)(*(void**)((uint8_t*)seq->m_pkInterpArray + ((uint64_t)cur << 5) + 0x8));
+        Object2* target = (Object2*)(*(void**)((uint8_t*)m_pkInterpArray + ((uint64_t)cur << 5) + 0x8));
         if (target != 0)
         {
-            (*(void**)((uint8_t*)seq->m_pkInterpArray + ((uint64_t)cur << 5) + 0x8)) = 0;
+            (*(void**)((uint8_t*)m_pkInterpArray + ((uint64_t)cur << 5) + 0x8)) = 0;
             long count = _InterlockedDecrement(&target->m8);
             if (count == 0)
             {
                 target->vf1();
             }
         }
-        (*(void**)((uint8_t*)seq->m_pkInterpArray + ((uint64_t)cur << 5) + 0x10)) = 0;
+        (*(void**)((uint8_t*)m_pkInterpArray + ((uint64_t)cur << 5) + 0x10)) = 0;
     }
 }
 }   // namespace ns_NiControllerSequence_ClearTargets
@@ -1976,6 +1980,7 @@ struct NiControllerSequence
     uint8_t pad8[0x58];
     void* m_pkOwner;
     int m_eState;
+    bool StartMorph(Object2* apArg2, float apArg3, int apArg4, float apArg5, float apArg6);
 };
 
 struct Object2
@@ -2000,10 +2005,10 @@ extern "C" unsigned char NiControllerSequence_Activate(NiControllerSequence*, un
 extern "C" void NiControllerSequence_AttachInterpolators(Object2*, unsigned char);
 extern "C" void NiControllerManager_NotifySequenceActivate(void*, NiControllerSequence*);
 
-bool NiControllerSequence_StartMorph(NiControllerSequence* apArg1, Object2* apArg2, float apArg3, int apArg4, float apArg5, float apArg6)
+bool NiControllerSequence::StartMorph(Object2* apArg2, float apArg3, int apArg4, float apArg5, float apArg6)
 {
-    apArg1->vf40(0.0f, 1, apArg4);
-    if (NiControllerSequence_Activate(apArg1, (unsigned char)apArg4, 0, apArg5, apArg3, apArg2, 1) == 0 || apArg2->m68 != 0)
+    vf40(0.0f, 1, apArg4);
+    if (NiControllerSequence_Activate(this, (unsigned char)apArg4, 0, apArg5, apArg3, apArg2, 1) == 0 || apArg2->m68 != 0)
     {
         return false;
     }
@@ -2034,11 +2039,11 @@ bool NiControllerSequence_StartMorph(NiControllerSequence* apArg1, Object2* apAr
     apArg2->m6c = 0xff7fffff;
     apArg2->m50 = 0xff7fffff;
     apArg2->m58 = 0;
-    unsigned char oldState2 = (unsigned char)(apArg1->m_eState == 0);
-    apArg1->m_eState = 6;
+    unsigned char oldState2 = (unsigned char)(m_eState == 0);
+    m_eState = 6;
     if (oldState2 != 0)
     {
-        NiControllerManager_NotifySequenceActivate(apArg1->m_pkOwner, apArg1);
+        NiControllerManager_NotifySequenceActivate(m_pkOwner, this);
     }
     return true;
 }
@@ -2583,6 +2588,7 @@ struct InterpArrayItem
 {
 	NiInterpolator* p0;
 	NiInterpController* p8;
+    void RegisterStreamables(unsigned __int64 auiArg1);
 };
 
 class NiInterpolator
@@ -2657,14 +2663,14 @@ public:
 	virtual void V29(unsigned __int64);
 };
 
-void NiControllerSequence_InterpArrayItem_RegisterStreamables(InterpArrayItem* apThis, unsigned __int64 auiArg1)
+void InterpArrayItem::RegisterStreamables(unsigned __int64 auiArg1)
 {
-	NiInterpolator* v0 = apThis->p0;
+	NiInterpolator* v0 = p0;
 	if (v0)
 	{
 	v0->V29();
 	}
-	NiInterpController* v1 = apThis->p8;
+	NiInterpController* v1 = p8;
 	if (v1)
 	{
 	v1->V29(auiArg1);
@@ -4579,6 +4585,7 @@ struct IDTag
 {
 	char pad00[0x10];
 	Member10_Object k10;
+    unsigned char IsTransformController();
 };
 
 struct Result0
@@ -4591,9 +4598,9 @@ struct Result0
 
 Result0* BSFixedString_QString(void*);
 
-unsigned char NiControllerSequence_IDTag_IsTransformController(IDTag* apThis)
+unsigned char IDTag::IsTransformController()
 {
-	Result0* k102 = BSFixedString_QString(&apThis->k10);
+	Result0* k102 = BSFixedString_QString(&k10);
 	Result0* v0 = k102;
 	if (v0)
 	{
@@ -4783,20 +4790,21 @@ struct NiControllerSequence
     uint32_t m_eState;
     uint32_t m_fOffset;
     uint32_t m_fStartTime;
+    void SetState(uint32_t mode);
 };
 
 void NiControllerManager_NotifySequenceActivate(void* target, NiControllerSequence* owner);
 
-void NiControllerSequence_SetState(NiControllerSequence* owner, uint32_t mode)
+void NiControllerSequence::SetState(uint32_t mode)
 {
-    bool changed = owner->m_eState == 0 && mode != 0;
-    owner->m_eState = mode;
+    bool changed = m_eState == 0 && mode != 0;
+    m_eState = mode;
 
     if (changed)
-        NiControllerManager_NotifySequenceActivate(owner->m_pkOwner, owner);
+        NiControllerManager_NotifySequenceActivate(m_pkOwner, this);
 
     if (mode == 1)
-        owner->m_fStartTime = 0;
+        m_fStartTime = 0;
 }
 }   // namespace ns_NiControllerSequence_SetState
 

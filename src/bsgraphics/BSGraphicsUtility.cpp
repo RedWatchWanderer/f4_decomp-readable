@@ -5377,15 +5377,16 @@ struct NiObjectNET {
 
     uint32_t GetItemCount() { return list ? list->GetCount() : 0; }
     Item* GetItem(uint16_t index) { return list ? list->GetAt(index) : nullptr; }
+    uint32_t ForEachExtraData(Sink*** sink);
 };
 
 void NiObjectNET_AddExtraData(Sink* sink, Item* item);
 
 // Hands every item in the owner's list to the sink.
-uint32_t NiObjectNET_ForEachExtraData_lambda_8494ca67(NiObjectNET* owner, Sink*** sink)
+uint32_t NiObjectNET::ForEachExtraData(Sink*** sink)
 {
-    for (uint16_t i = 0; i < static_cast<uint16_t>(owner->GetItemCount()); ++i) {
-        Item* item = owner->GetItem(i);
+    for (uint16_t i = 0; i < static_cast<uint16_t>(GetItemCount()); ++i) {
+        Item* item = GetItem(i);
         if (item)
             NiObjectNET_AddExtraData(**sink, item);
     }
@@ -6552,12 +6553,13 @@ struct Instance
 	unsigned __int64 pvBoneMatrices;
 	char pada8[0x10];
 	unsigned int uiAllocatedSize;
+    void SetBoneMatrixCache(unsigned __int64 auiArg1, unsigned int auiArg2);
 };
 
-void BSSkin_Instance_SetBoneMatrixCache(Instance* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
+void Instance::SetBoneMatrixCache(unsigned __int64 auiArg1, unsigned int auiArg2)
 {
-	apThis->pvBoneMatrices = auiArg1;
-	apThis->uiAllocatedSize = (unsigned int)auiArg2;
+	pvBoneMatrices = auiArg1;
+	uiAllocatedSize = (unsigned int)auiArg2;
 }
 }   // namespace ns_BSSkin_Instance_SetBoneMatrixCache
 
@@ -6570,12 +6572,13 @@ struct Instance
 	char pad00[0xb0];
 	unsigned int uiNumMatrices;
 	unsigned int uiNumRegisters;
+    void SetBoneMatrixInfo(unsigned int auiArg1, unsigned int auiArg2);
 };
 
-void BSSkin_Instance_SetBoneMatrixInfo(Instance* apThis, unsigned int auiArg1, unsigned int auiArg2)
+void Instance::SetBoneMatrixInfo(unsigned int auiArg1, unsigned int auiArg2)
 {
-	apThis->uiNumMatrices = (unsigned int)auiArg1;
-	apThis->uiNumRegisters = (unsigned int)auiArg2;
+	uiNumMatrices = (unsigned int)auiArg1;
+	uiNumRegisters = (unsigned int)auiArg2;
 }
 }   // namespace ns_BSSkin_Instance_SetBoneMatrixInfo
 
@@ -6584,9 +6587,10 @@ namespace ns_BSSkin_Instance_SetFrameID {
 struct Instance {
     char m_pad[0xbc];
     int uiFrameID;
+    void SetFrameID(int v);
 };
 
-void BSSkin_Instance_SetFrameID(Instance* self, int v) { self->uiFrameID = v; }
+void Instance::SetFrameID(int v) { uiFrameID = v; }
 }   // namespace ns_BSSkin_Instance_SetFrameID
 
 // @f4 0x141d306b0
@@ -6624,9 +6628,10 @@ namespace ns_BSSkin_Instance_SetPreviousBoneMatrixCache {
 struct Instance {
     char m_pad_0x0[0xa8];
     void* pvPrevBoneMatrices;
+    void SetPreviousBoneMatrixCache(void* v);
 };
 
-void BSSkin_Instance_SetPreviousBoneMatrixCache(Instance* self, void* v) { self->pvPrevBoneMatrices = v; }
+void Instance::SetPreviousBoneMatrixCache(void* v) { pvPrevBoneMatrices = v; }
 }   // namespace ns_BSSkin_Instance_SetPreviousBoneMatrixCache
 
 // @f4 0x141d30700

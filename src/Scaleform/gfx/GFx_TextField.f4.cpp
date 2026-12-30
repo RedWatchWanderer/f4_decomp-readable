@@ -2037,15 +2037,16 @@ struct TextField {
   DocView *doc;
   char state[0x20];
   Holder *css;
+    void CollectUrlZones();
 };
 // Rebuild the clickable URL ranges from the document's format runs.
-void Scaleform_GFx_TextField_CollectUrlZones(TextField *field) {
-  if (!field->css)
+void TextField::CollectUrlZones() {
+  if (!css)
     return;
-  memset(field->css->MouseState, 0, sizeof(field->css->MouseState));
-  ZoneArray &zones = field->css->zones;
+  memset(css->MouseState, 0, sizeof(css->MouseState));
+  ZoneArray &zones = css->zones;
   Scaleform_ArrayDataBase_ResizeNoConstruct_TextField(&zones, &zones, 0);
-  StyledText *doc = field->doc->GetStyledText();
+  StyledText *doc = this->doc->GetStyledText();
   UrlString current;
   Scaleform_String_ctor_SF_String_2(&current);
   size_t start = 0, length = 0;
@@ -2066,8 +2067,8 @@ void Scaleform_GFx_TextField_CollectUrlZones(TextField *field) {
           length += Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).length;
         else {
           StyledText *copy =
-              Scaleform_Render_Text_StyledText_CopyStyledText(field->doc->GetStyledText(), start, start + length);
-          ZoneArray &zones = field->css->zones;
+              Scaleform_Render_Text_StyledText_CopyStyledText(this->doc->GetStyledText(), start, start + length);
+          ZoneArray &zones = css->zones;
           Scaleform_RangeDataArray_ExpandRange_GFx(&zones, start, length);
           {
             UrlRange range;
@@ -2094,8 +2095,8 @@ void Scaleform_GFx_TextField_CollectUrlZones(TextField *field) {
   }
   if (!current.empty()) {
     StyledText *copy =
-        Scaleform_Render_Text_StyledText_CopyStyledText(field->doc->GetStyledText(), start, start + length);
-    ZoneArray &zones = field->css->zones;
+        Scaleform_Render_Text_StyledText_CopyStyledText(this->doc->GetStyledText(), start, start + length);
+    ZoneArray &zones = css->zones;
     Scaleform_RangeDataArray_ExpandRange_GFx(&zones, start, length);
     {
       UrlRange range;
@@ -3878,6 +3879,7 @@ struct TextField {
     uint64_t unkf0;
     uint32_t unkf8;
     uint32_t flags;
+    void SetTextColor(uint32_t rgb);
 };
 
 struct Provider {
@@ -3934,20 +3936,20 @@ static inline void UpdateColor(ColorState* state, uint32_t rgb)
     state->color = (color & 0xff000000) | (rgb & 0xffffff);
 }
 
-void Scaleform_GFx_TextField_SetTextColor(TextField* object, uint32_t rgb)
+void TextField::SetTextColor(uint32_t rgb)
 {
-    ColorState state((*reinterpret_cast<Provider**>(&Scaleform_Memory_pGlobalHeap))->unk78(object));
+    ColorState state((*reinterpret_cast<Provider**>(&Scaleform_Memory_pGlobalHeap))->unk78(this));
 
     UpdateColor(&state, rgb);
-    Scaleform_Render_Text_DocView_SetTextFormat(object->component, &state, 0, -1);
+    Scaleform_Render_Text_DocView_SetTextFormat(component, &state, 0, -1);
 
-    Scaleform_Render_Text_TextFormat_operator_assign(&state, object->component->sub->data);
+    Scaleform_Render_Text_TextFormat_operator_assign(&state, component->sub->data);
 
     UpdateColor(&state, rgb);
-    Scaleform_Render_Text_StyledText_SetDefaultTextFormat(object->component->sub, &state);
+    Scaleform_Render_Text_StyledText_SetDefaultTextFormat(component->sub, &state);
 
-    object->flags |= 0x10000;
-    Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode(reinterpret_cast<Outer*>(object)));
+    flags |= 0x10000;
+    Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode(reinterpret_cast<Outer*>(this)));
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetTextColor
 

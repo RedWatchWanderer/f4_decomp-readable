@@ -3596,12 +3596,14 @@ struct HAL {     virtual void v0();
     virtual void v31();
     virtual void v32();
     virtual void Visit(Pair* p); };
-struct UserDataBundle { char pad[0x38]; Part part38; Part part48; };
+    struct UserDataBundle { char pad[0x38]; Part part38; Part part48;
+    void Draw(HAL* t);
+};
 
-void Scaleform_Render_UserDataBundle_Draw(UserDataBundle* self, HAL* t)
+void UserDataBundle::Draw(HAL* t)
 {
-    Part* p = &self->part38;
-    if (p) p = &self->part48;
+    Part* p = &part38;
+    if (p) p = &part48;
     Pair pr;
     pr.a = p;
     pr.b = 0;
@@ -5179,10 +5181,11 @@ namespace ns_Scaleform_Render_RenderQueueProcessor_GetMeshCache {
 struct RenderQueueProcessor {
     uint64_t pHAL;
     void* unk08;
+    void* GetMeshCache();
 };
 
-void* Scaleform_Render_RenderQueueProcessor_GetMeshCache(RenderQueueProcessor* self) {
-    return self->unk08;
+void* RenderQueueProcessor::GetMeshCache() {
+    return unk08;
 }
 }   // namespace ns_Scaleform_Render_RenderQueueProcessor_GetMeshCache
 
@@ -5199,10 +5202,11 @@ struct RenderQueueProcessor {
     uint64_t CurrentItem_pQueue;
     uint64_t unk40;
     uint8_t unk48;
+    void* GetPrepareItemBuffer();
 };
 
-void* Scaleform_Render_RenderQueueProcessor_GetPrepareItemBuffer(RenderQueueProcessor* self) {
-    return &self->unk48;
+void* RenderQueueProcessor::GetPrepareItemBuffer() {
+    return &unk48;
 }
 }   // namespace ns_Scaleform_Render_RenderQueueProcessor_GetPrepareItemBuffer
 
@@ -5211,10 +5215,11 @@ namespace ns_Scaleform_Render_SortKey_GetPrimitiveFill {
 struct SortKey {
     uint64_t unk00;
     void* unk08;
+    void* GetPrimitiveFill();
 };
 
-void* Scaleform_Render_SortKey_GetPrimitiveFill(SortKey* self) {
-    return self->unk08;
+void* SortKey::GetPrimitiveFill() {
+    return unk08;
 }
 }   // namespace ns_Scaleform_Render_SortKey_GetPrimitiveFill
 
@@ -5234,10 +5239,11 @@ struct RenderQueueProcessor
     int unk24;
     int QueueMode;
     int QueuePrepareFilter;
+    int GetQueuePrepareFilter() const;
 };
-int Scaleform_Render_RenderQueueProcessor_GetQueuePrepareFilter(const RenderQueueProcessor* record)
+int RenderQueueProcessor::GetQueuePrepareFilter() const
 {
-    return record->QueuePrepareFilter;
+    return QueuePrepareFilter;
 }
 }   // namespace ns_Scaleform_Render_RenderQueueProcessor_GetQueuePrepareFilter
 

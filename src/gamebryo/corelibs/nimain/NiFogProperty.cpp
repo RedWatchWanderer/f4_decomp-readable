@@ -99,6 +99,7 @@ struct NiFogProperty
 	unsigned int u3c;
 	unsigned int u40;
 	unsigned int m_kFarColor_b;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -117,17 +118,17 @@ struct Arg1
 
 void NiProperty_CopyMembers();
 
-void NiFogProperty_CopyMembers(NiFogProperty* apThis, Arg1* apArg1)
+void NiFogProperty::CopyMembers(Arg1* apArg1)
 {
 	NiProperty_CopyMembers();
-	apArg1->u28 = (unsigned short)apThis->u28;
-	apArg1->u2c = apThis->u2c;
-	apArg1->u30 = apThis->u30;
-	apArg1->u34 = apThis->u34;
-	apArg1->u38 = apThis->u38;
-	apArg1->u3c = apThis->u3c;
-	apArg1->u40 = apThis->u40;
-	unsigned int u442 = apThis->m_kFarColor_b;
+	apArg1->u28 = (unsigned short)u28;
+	apArg1->u2c = u2c;
+	apArg1->u30 = u30;
+	apArg1->u34 = u34;
+	apArg1->u38 = u38;
+	apArg1->u3c = u3c;
+	apArg1->u40 = u40;
+	unsigned int u442 = m_kFarColor_b;
 	apArg1->u44 = u442;
 }
 }   // namespace ns_NiFogProperty_CopyMembers
@@ -599,13 +600,14 @@ namespace ns_NiFogProperty_SetField {
 struct NiFogProperty {
     char unk00[0x28];
     unsigned short m_uFlags;  // 28
+    NiFogProperty* SetField(unsigned short value, unsigned short mask, unsigned char shift);
 };
 
 // src: reasoned; replaces the masked bits of the +0x28 flags with value << shift, returning the object. Name unknown.
-NiFogProperty* NiFogProperty_SetField(NiFogProperty* object, unsigned short value, unsigned short mask, unsigned char shift)
+NiFogProperty* NiFogProperty::SetField(unsigned short value, unsigned short mask, unsigned char shift)
 {
-    object->m_uFlags = (value << shift) | (object->m_uFlags & ~mask);
-    return object;
+    m_uFlags = (value << shift) | (m_uFlags & ~mask);
+    return this;
 }
 }   // namespace ns_NiFogProperty_SetField
 
@@ -615,13 +617,14 @@ namespace ns_NiFogProperty_SetFogFunction {
 struct NiFogProperty {
     char unk00[0x28];
     unsigned short m_uFlags;  // 28
+    void SetFogFunction(unsigned short value);
 };
 
 // src: reasoned; stores the two-bit value in bits 1-2 of the flags. Name unknown.
-void NiFogProperty_SetFogFunction(NiFogProperty* object, unsigned short value)
+void NiFogProperty::SetFogFunction(unsigned short value)
 {
-    object->m_uFlags &= 0xfff9;
-    object->m_uFlags |= value << 1;
+    m_uFlags &= 0xfff9;
+    m_uFlags |= value << 1;
 }
 }   // namespace ns_NiFogProperty_SetFogFunction
 

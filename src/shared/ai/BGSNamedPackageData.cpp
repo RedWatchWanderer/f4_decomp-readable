@@ -388,13 +388,14 @@ struct BGSPackageDataList
     IPackageData**        items;
     unsigned __int64 unknown08;
     unsigned short   uiDataSize;
+    void RemapInterruptData(unsigned int a, unsigned int b, const unsigned int* value);
 };
 
-void BGSPackageDataList_RemapInterruptData(BGSPackageDataList* list, unsigned int a, unsigned int b, const unsigned int* value)
+void BGSPackageDataList::RemapInterruptData(unsigned int a, unsigned int b, const unsigned int* value)
 {
-    for (unsigned int index = 0; index < list->uiDataSize; ++index)
+    for (unsigned int index = 0; index < uiDataSize; ++index)
     {
-        IPackageData* element = list->items[index];
+        IPackageData* element = items[index];
         if (element != 0)
         {
             unsigned int argument = *value;
@@ -429,18 +430,19 @@ struct BGSPackageDataList
     Entry** entries;
     uint8_t unknown008[0x8];
     uint16_t count;
+    bool QUsesCurrLoc();
 };
 
-bool BGSPackageDataList_QUsesCurrLoc(BGSPackageDataList* array)
+bool BGSPackageDataList::QUsesCurrLoc()
 {
     uint32_t index = 0;
     bool found = false;
-    while (index < array->count)
+    while (index < count)
     {
-        Entry* entry = array->entries[index];
+        Entry* entry = entries[index];
         if (entry && entry->unknown060())
         {
-            index = array->count;
+            index = count;
             found = true;
         }
         ++index;
@@ -719,6 +721,7 @@ struct BGSPackageDataList {
     IPackageData** objects;      // 00
     uint8_t* types;              // 08
     uint16_t count;              // 10
+    void LoadGame(void* stream);
 };
 
 // A pooled name (BSFixedString).
@@ -759,7 +762,7 @@ inline FactoryEntry* FactoryFind(FactoryRegistry* registry, const LoadedObjectNa
 // src: reasoned name (loads an owner's objects; the real name is not known yet).
 // Reads the object count, then for each a type byte and a factory name: makes the object with that factory, loads
 // it, and either replaces the owner's object of the same type (deleting the old one) or adds it.
-void BGSPackageDataList_LoadGame(BGSPackageDataList* owner, void* stream)
+void BGSPackageDataList::LoadGame(void* stream)
 {
     const uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
     if (count) {
@@ -778,18 +781,18 @@ void BGSPackageDataList_LoadGame(BGSPackageDataList* owner, void* stream)
             object->Load(stream);
             bool replaced = false;
             const uint8_t objectType = type;
-            for (uint32_t i = 0; i < owner->count; ++i) {
-                if (owner->types[i] == objectType) {
-                    if (owner->objects[i]) {
-                        owner->objects[i]->DeleteThis(1);
+            for (uint32_t i = 0; i < this->count; ++i) {
+                if (types[i] == objectType) {
+                    if (objects[i]) {
+                        objects[i]->DeleteThis(1);
                     }
-                    owner->objects[i] = object;
+                    objects[i] = object;
                     replaced = true;
-                    i = owner->count;
+                    i = this->count;
                 }
             }
             if (!replaced) {
-                BGSPackageDataList_Add(owner, object, type);
+                BGSPackageDataList_Add(this, object, type);
             }
             BSFixedString_dtor(&name);
         } while (--remaining);

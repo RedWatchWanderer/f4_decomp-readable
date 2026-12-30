@@ -16,6 +16,8 @@ public:
     float fHeading;
     uint32_t eLandingType;
     float fSearchRadius;
+public:
+    void SetupRequest(CombatPath* apPath);
 };
 
 class CombatObject
@@ -67,7 +69,7 @@ __forceinline void SetupRequestImpl(CombatPathRequestLanding* initial, CombatPat
 }
 
 // src: PC_PDB_2019 0x1411dcdf0  CombatPathRequestLanding::SetupRequest(CombatPath* apPath)
-void CombatPathRequestLanding_SetupRequest(CombatPathRequestLanding* initial, CombatPath* apPath)
+void CombatPathRequestLanding::SetupRequest(CombatPath* apPath)
 {
-    SetupRequestImpl(initial, apPath, initial);
+    SetupRequestImpl(this, apPath, this);
 }

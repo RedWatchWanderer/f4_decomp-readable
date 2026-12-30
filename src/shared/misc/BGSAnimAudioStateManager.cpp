@@ -1203,6 +1203,8 @@ class AIProcess {
 public:
     uint32_t f00;       // +0x00
     long refc;          // +0x04
+public:
+    int ForEachEquippedWeapon(void* arFunctor);
 };
 
 extern void* AIProcess_GetEquippedItemArrayLock(void*);
@@ -1210,16 +1212,16 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e7548c45(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_d652fd56(AIProcess* self, void* arFunctor)
+int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 {
     void* q = arFunctor;
     char c = '+';
-    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(self);
+    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(this);
     if (obj) {
         BSSpinLock_Lock(obj, 0);
     }
     int res;
-    void* t = AIProcess_GetEquippedItemArray(self);
+    void* t = AIProcess_GetEquippedItemArray(this);
     if (t) {
         void* pr[2] = { &c, &q };
         res = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e7548c45(t, pr);

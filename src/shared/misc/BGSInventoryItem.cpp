@@ -1035,13 +1035,14 @@ struct BGSInventoryItem
 {
     void* unknown000;
     Stack* unknown008;
+    void ShareWith(BGSInventoryItem* destination);
 };
 
-void BGSInventoryItem_ShareWith(BGSInventoryItem* source, BGSInventoryItem* destination)
+void BGSInventoryItem::ShareWith(BGSInventoryItem* destination)
 {
-    destination->unknown000 = source->unknown000;
+    destination->unknown000 = unknown000;
 
-    Stack* newValue = source->unknown008;
+    Stack* newValue = unknown008;
     Stack* oldValue = destination->unknown008;
 
     if (newValue == oldValue)
@@ -1072,6 +1073,7 @@ struct Stack {
 struct BGSInventoryItem {
   uint8_t pad00[0x08];
   Stack* stack;
+    uint32_t SumStackCounts() const;
 };
 
 struct Sum {
@@ -1086,10 +1088,10 @@ static bool HasNext(const Stack* stack)
   return false;
 }
 
-uint32_t BGSInventoryItem_SumStackCounts(const BGSInventoryItem* item)
+uint32_t BGSInventoryItem::SumStackCounts() const
 {
   Sum total = { 0 };
-  const Stack* cur = item->stack;
+  const Stack* cur = stack;
   while (HasNext(cur)) {
     total.value += cur->count;
     cur = cur->next;
@@ -1168,14 +1170,15 @@ struct BGSInventoryItem
 {
     void* unk00;
     Stack* head;
+    int GetInstanceDataStack(void* a_target);
 };
 
 void* ExtraDataList_GetInstanceData(void* a_entry);
 
-int BGSInventoryItem_GetInstanceDataStack(BGSInventoryItem* a_list, void* a_target)
+int BGSInventoryItem::GetInstanceDataStack(void* a_target)
 {
     int index = 0;
-    for (Stack* node = a_list->head; node != 0; node = node->spNextStack) {
+    for (Stack* node = head; node != 0; node = node->spNextStack) {
         if (ExtraDataList_GetInstanceData(node->entry) == a_target) {
             return index;
         }
@@ -1733,6 +1736,7 @@ struct Stack {
 struct BGSInventoryItem {
     void* pObject;
     Stack* pStack;
+    void LoadGame(BGSLoadFormBuffer* loadBuffer);
 };
 
 static void ReleaseStack(Stack* stack) {
@@ -1740,16 +1744,16 @@ static void ReleaseStack(Stack* stack) {
 }
 
 // BGSInventoryItem::LoadGame  // src: PDB 1.10.155
-void BGSInventoryItem_LoadGame(BGSInventoryItem* thisPtr, BGSLoadFormBuffer* loadBuffer) {
+void BGSInventoryItem::LoadGame(BGSLoadFormBuffer* loadBuffer) {
     unsigned int formId = 0;
     BGSLoadGameBuffer_LoadFormID(loadBuffer, &formId);
     void* boundObject = (void*)RTDynamicCast((__int64)TESForm_GetFormByNumericID(formId), 0,
                                             (__int64)TESForm_RTTI_Type_Descriptor,
                                             (__int64)TESBoundObject_RTTI_Type_Descriptor, 0);
     unsigned int stackCount = 0;
-    thisPtr->pObject = boundObject;
+    pObject = boundObject;
     BGSLoadGameBuffer_LoadDataEndian(loadBuffer, &stackCount, 4, 4);
-    loadBuffer->pForm = thisPtr->pObject;
+    loadBuffer->pForm = pObject;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1771,16 +1775,16 @@ void BGSInventoryItem_LoadGame(BGSInventoryItem* thisPtr, BGSLoadFormBuffer* loa
         firstStack = nullptr;
     }
 
-    Stack* oldStack = thisPtr->pStack;
+    Stack* oldStack = pStack;
     if (firstStack != oldStack) {
         if (firstStack != nullptr)
             _InterlockedIncrement(&firstStack->refCount);
-        thisPtr->pStack = firstStack;
+        pStack = firstStack;
         if (oldStack != nullptr && _InterlockedDecrement(&oldStack->refCount) == 0)
             ReleaseStack(oldStack);
     }
 
-    for (Stack* stack = thisPtr->pStack; stack != nullptr; stack = stack->next) {
+    for (Stack* stack = pStack; stack != nullptr; stack = stack->next) {
         BGSInventoryItem_Stack_LoadGame(stack, loadBuffer);
         if (--stackCount != 0) {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -2208,6 +2212,7 @@ struct BGSInventoryItem
 {
     const Form* form;
     InventoryStack* stacks;
+    int32_t GetEquippedStackID() const;
 };
 
 struct EquippedStackSearch
@@ -2220,10 +2225,10 @@ struct EquippedStackSearch
 
 void BGSInventoryItem_ForEachStack_BGSInventoryItem_GetEquippedStackFunctor(const BGSInventoryItem* item, EquippedStackSearch* search);
 
-int32_t BGSInventoryItem_GetEquippedStackID(const BGSInventoryItem* item)
+int32_t BGSInventoryItem::GetEquippedStackID() const
 {
-    EquippedStackSearch search = { 0, 0, item->form, 0 };
-    BGSInventoryItem_ForEachStack_BGSInventoryItem_GetEquippedStackFunctor(item, &search);
+    EquippedStackSearch search = { 0, 0, form, 0 };
+    BGSInventoryItem_ForEachStack_BGSInventoryItem_GetEquippedStackFunctor(this, &search);
     return search.match ? search.index : -1;
 }
 }   // namespace ns_BGSInventoryItem_GetEquippedStackID
@@ -2549,6 +2554,7 @@ struct Stack {
 struct BGSInventoryItem {
     __int64 owner;              // +0x00
     Stack* head;                 // +0x08
+    void SetQuickkeyIndex(int id, unsigned char arg);
 };
 
 struct Visitor;
@@ -2581,7 +2587,7 @@ __int64 BGSInventoryItem_MergeStacks(BGSInventoryItem*);
 void BGSInventoryItem_WriteStackData(BGSInventoryItem*, Stack**, Applier*);
 __int64 TaskQueueInterface_QueueInventoryItemStackUpdated(__int64, int*, __int64);
 
-void BGSInventoryItem_SetQuickkeyIndex(BGSInventoryItem* self, int id, unsigned char arg)
+void BGSInventoryItem::SetQuickkeyIndex(int id, unsigned char arg)
 {
     Frame f;
     f.ap.done = false;
@@ -2589,16 +2595,16 @@ void BGSInventoryItem_SetQuickkeyIndex(BGSInventoryItem* self, int id, unsigned 
     f.ap.arg = arg;
     f.ap.vtbl = &SetFavoriteFunctor_vftable;
     if (id == -1) {
-        for (Stack* n = self->head; n; n = n->next) {
-            __int64 owner = self->owner;
+        for (Stack* n = head; n; n = n->next) {
+            __int64 owner = this->owner;
             imp_EnterCriticalSection(BGSInventoryItem_InventoryCS);
             f.ap.vtbl->Apply(&f.ap, owner, n);
             imp_LeaveCriticalSection(BGSInventoryItem_InventoryCS);
         }
-        BGSInventoryItem_MergeStacks(self);
+        BGSInventoryItem_MergeStacks(this);
         return;
     }
-    Stack* n = self->head;
+    Stack* n = head;
     f.vis.id = id;
     f.vis.vtbl = &BGSInventoryItem_CheckStackIDFunctor_vftable_global;
     int stamp = BSUntypedPointerHandle_21_5_hNull_global;
@@ -2608,17 +2614,17 @@ void BGSInventoryItem_SetQuickkeyIndex(BGSInventoryItem* self, int id, unsigned 
     }
     if (!n) {
         if (f.vis.vtbl->Fallback(&f.vis))
-            n = self->head;
+            n = head;
         if (!n)
             return;
     }
     Stack* held = n;
     if (held)
         _InterlockedIncrement(&held->refCount);
-    BGSInventoryItem_WriteStackData(self, &held, &f.ap);
-    BGSInventoryItem_MergeStacks(self);
+    BGSInventoryItem_WriteStackData(this, &held, &f.ap);
+    BGSInventoryItem_MergeStacks(this);
     if (stamp != BSUntypedPointerHandle_21_5_hNull_global)
-        TaskQueueInterface_QueueInventoryItemStackUpdated(TaskQueueInterface_pInstance_global, &stamp, self->owner);
+        TaskQueueInterface_QueueInventoryItemStackUpdated(TaskQueueInterface_pInstance_global, &stamp, this->owner);
 }
 }   // namespace ns_BGSInventoryItem_SetQuickkeyIndex
 
@@ -2854,11 +2860,13 @@ struct Node {
     Node* next;
     unsigned __int64 payload;
 };
-struct BGSInventoryItem { unsigned __int64 unk00; Node* head; };
+    struct BGSInventoryItem { unsigned __int64 unk00; Node* head;
+    unsigned __int64 GetOwnerForm();
+};
 extern "C" unsigned __int64 ExtraDataList_GetOwner(unsigned __int64 arg);
 
-unsigned __int64 BGSInventoryItem_GetOwnerForm(BGSInventoryItem* ctx) {
-    Node* node = ctx->head;
+unsigned __int64 BGSInventoryItem::GetOwnerForm() {
+    Node* node = head;
     unsigned __int64 result = 0;
 loop_head:
     if (!node) goto done;
@@ -2952,6 +2960,7 @@ struct BGSInventoryItem
 {
     void* pObject;                  // 00
     Stack* spStackData;   // 08
+    void Poison(void* apPoison, unsigned int auiUses);
 };
 
 struct StackPtr
@@ -3001,9 +3010,9 @@ void BGSInventoryItem_WriteStackData(BGSInventoryItem* a_this, StackPtr* a_stack
 void BGSInventoryItem_MergeStacks(BGSInventoryItem* a_this);
 void TaskQueueInterface_QueueInventoryItemStackUpdated(void* a_taskQueue, Handle* a_handle, void* a_object);
 
-void BGSInventoryItem_Poison(BGSInventoryItem* self, void* apPoison, unsigned int auiUses)
+void BGSInventoryItem::Poison(void* apPoison, unsigned int auiUses)
 {
-    Stack* pStack = self->spStackData;
+    Stack* pStack = spStackData;
     CompareFunctor useTopStack;
     useTopStack.vtable = &BGSInventoryItem_CheckStackIDFunctor_vftable;
     useTopStack.targetIndex = 0;
@@ -3025,17 +3034,17 @@ void BGSInventoryItem_Poison(BGSInventoryItem* self, void* apPoison, unsigned in
     }
 
     if (pStack == NULL && useTopStack.vtable->UseDefaultStackIfNoMatch(&useTopStack))
-        pStack = self->spStackData;
+        pStack = spStackData;
 
     if (pStack != NULL) {
         StackPtr spStack;
         spStack.pPtr = pStack;
         if (spStack.pPtr != NULL)
             _InterlockedIncrement(&spStack.pPtr->refCount);
-        BGSInventoryItem_WriteStackData(self, &spStack, &writeData);
-        BGSInventoryItem_MergeStacks(self);
+        BGSInventoryItem_WriteStackData(this, &spStack, &writeData);
+        BGSInventoryItem_MergeStacks(this);
         if (stackHandle.iBits != BSUntypedPointerHandle_21_5_hNull)
-            TaskQueueInterface_QueueInventoryItemStackUpdated(TaskQueueInterface_pInstance, &stackHandle, self->pObject);
+            TaskQueueInterface_QueueInventoryItemStackUpdated(TaskQueueInterface_pInstance, &stackHandle, pObject);
     }
 }
 }   // namespace ns_BGSInventoryItem_Poison

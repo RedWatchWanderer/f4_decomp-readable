@@ -278,15 +278,16 @@ namespace ns_hkStringBuf_indexOf_2 {
 struct hkStringBuf
 {
     char* m_string_m_data;
+    int indexOf(int unused, int offset);
 };
 
 void* hkString_strStr(char* ptr);
 
-int hkStringBuf_indexOf_2(hkStringBuf* buffer, int unused, int offset)
+int hkStringBuf::indexOf(int unused, int offset)
 {
-    char* result = (char*)hkString_strStr(buffer->m_string_m_data + offset);
+    char* result = (char*)hkString_strStr(m_string_m_data + offset);
     if (result != 0)
-        return (int)(result - buffer->m_string_m_data);
+        return (int)(result - m_string_m_data);
     return -1;
 }
 }   // namespace ns_hkStringBuf_indexOf_2
@@ -378,13 +379,14 @@ struct hkStringBuf;
 struct hkStringBuf
 {
     void* m_string_m_data; // +0x0
+    void compareToIgnoreCase();
 };
 
 void hkString_strCasecmp(void*);
 
-void hkStringBuf_compareToIgnoreCase(hkStringBuf* apArg1)
+void hkStringBuf::compareToIgnoreCase()
 {
-    hkString_strCasecmp(apArg1->m_string_m_data);
+    hkString_strCasecmp(m_string_m_data);
 }
 }   // namespace ns_hkStringBuf_compareToIgnoreCase
 
@@ -543,6 +545,7 @@ namespace ns_hkStringBuf_endsWithCase {
 struct hkStringBuf {
     char* m_string_m_data;
     int32_t m_string_m_size;
+    int endsWithCase(const char* text);
 };
 uint32_t hkString_strLen(const void*);
 
@@ -553,10 +556,10 @@ static inline int lower(char c)
     return (int)(int8_t)c;
 }
 
-int hkStringBuf_endsWithCase(hkStringBuf* str, const char* text)
+int hkStringBuf::endsWithCase(const char* text)
 {
     int start = hkString_strLen(text);
-    int length = str->m_string_m_size;
+    int length = m_string_m_size;
     if (start > length - 1)
         return 0;
 
@@ -566,7 +569,7 @@ int hkStringBuf_endsWithCase(hkStringBuf* str, const char* text)
 
     for (int64_t i = 0; i < limit; ++i)
     {
-        if ((char)lower(str->m_string_m_data[skip + i]) != (char)lower(text[i]))
+        if ((char)lower(m_string_m_data[skip + i]) != (char)lower(text[i]))
             return 0;
     }
     return 1;

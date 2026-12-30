@@ -36,14 +36,16 @@ public:
     virtual void DoGetRotationSpeed();
     virtual void GetEulerAngles(NiPoint3& angles);
     virtual bool GetCurrentMaxSpeeds(MaxSpeeds& speeds);
+public:
+    bool GetCurrentWalkRunPercent(float& walkPercent, float& runPercent);
 };
 
-bool IMovementState_GetCurrentWalkRunPercent(IMovementState* self, float& walkPercent, float& runPercent)
+bool IMovementState::GetCurrentWalkRunPercent(float& walkPercent, float& runPercent)
 {
     MaxSpeeds speeds;
-    if (self->GetCurrentMaxSpeeds(speeds)) {
+    if (GetCurrentMaxSpeeds(speeds)) {
         NiPoint3 euler;
-        self->GetEulerAngles(euler);
+        GetEulerAngles(euler);
 
         if (euler.z > real_40afede0) {
             euler.z = fmodf(euler.z - real_bf490fdb, real_40c90fdb) - real_3f490fdb;
@@ -51,7 +53,7 @@ bool IMovementState_GetCurrentWalkRunPercent(IMovementState* self, float& walkPe
             euler.z = fmodf(euler.z - real_bf490fdb, real_40c90fdb) + real_40afede0;
         }
 
-        float speed = self->GetMovementSpeed();
+        float speed = GetMovementSpeed();
         int index;
         if (euler.z < real_3f490fdb) {
             index = 2;

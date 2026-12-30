@@ -3365,10 +3365,11 @@ struct NavMeshInfo {
     uint64_t pNavMesh;
     uint64_t pBounds;
     void* spCell;
+    void* QCell();
 };
 
-void* NavMeshInfo_QCell(NavMeshInfo* self) {
-    return self->spCell;
+void* NavMeshInfo::QCell() {
+    return spCell;
 }
 }   // namespace ns_NavMeshInfo_QCell
 
@@ -3379,12 +3380,13 @@ struct PathingCellInfo
 {
     uint32_t WorldSpaceID;
     uint32_t iCellKey;   // 0x04
+    uint32_t QCellKey();
 };
 
 // Reads the object's 32-bit field at 0x04.
-uint32_t PathingCellInfo_QCellKey(PathingCellInfo* target)
+uint32_t PathingCellInfo::QCellKey()
 {
-    return target->iCellKey;
+    return iCellKey;
 }
 }   // namespace ns_PathingCellInfo_QCellKey
 

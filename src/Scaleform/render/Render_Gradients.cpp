@@ -709,10 +709,11 @@ struct GradientData {
     void* f08;
     unsigned char f10;
     unsigned char value11;
+    unsigned char GetGradientType();
 };
 
-unsigned char Scaleform_Render_GradientData_GetGradientType(GradientData* self) {
-    return self->value11;
+unsigned char GradientData::GetGradientType() {
+    return value11;
 }
 }   // namespace ns_Scaleform_Render_GradientData_GetGradientType
 
@@ -830,10 +831,11 @@ struct GradientData {
     void* f08;
     void* f10;
     void* value18;
+    void* GetRecords();
 };
 
-void* Scaleform_Render_GradientData_GetRecords(GradientData* self) {
-    return self->value18;
+void* GradientData::GetRecords() {
+    return value18;
 }
 }   // namespace ns_Scaleform_Render_GradientData_GetRecords
 

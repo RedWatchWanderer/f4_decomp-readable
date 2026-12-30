@@ -250,6 +250,7 @@ struct TESRegionObject {
 
   TESRegionObjectList *children;
   TESRegionObject *parent;
+    TESRegionObject * Copy(unsigned char copyChildren, TESRegionObject *dest);
 };
 static int clampAngle(short v, short lo, short hi) {
   if (v < lo)
@@ -264,7 +265,7 @@ static void setAngles(TESRegionObject *dest, short x, short y, short z) {
   dest->angleZ = clampAngle(z, -180, 180);
 }
 // src: TESRegionObject constructor and its child list
-TESRegionObject *TESRegionObject_Copy(TESRegionObject *source,
+TESRegionObject *TESRegionObject::Copy(
                                unsigned char copyChildren,
                                TESRegionObject *dest) {
   if (!dest) {
@@ -272,22 +273,22 @@ TESRegionObject *TESRegionObject_Copy(TESRegionObject *source,
       MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void *storage =
         MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESRegionObject), 0, false);
-    dest = storage ? TESRegionObject_ctor_TESForm(storage, source->parent, source->form,
-                                   source->parentRadius)
+    dest = storage ? TESRegionObject_ctor_TESForm(storage, parent, form,
+                                   parentRadius)
                    : 0;
   }
-  float density = source->density;
+  float density = this->density;
   if (density >= 0 && density <= 100 && density != dest->density) {
     dest->density = density;
     TESRegionObject_ConstrainData(dest);
   }
-  unsigned char clustering = source->clustering;
+  unsigned char clustering = this->clustering;
   if (clustering <= 100 && clustering != dest->clustering) {
     dest->clustering = clustering;
     TESRegionObject_ConstrainData(dest);
   }
   {
-    unsigned char value = source->minSlope;
+    unsigned char value = minSlope;
     if (dest->parent)
       value = dest->parent->minSlope > value ? dest->parent->minSlope : value;
     if (value <= 90 && value <= dest->maxSlope && value != dest->minSlope) {
@@ -306,7 +307,7 @@ TESRegionObject *TESRegionObject_Copy(TESRegionObject *source,
     }
   }
   {
-    unsigned char value = source->maxSlope;
+    unsigned char value = maxSlope;
     if (dest->parent)
       value = dest->parent->maxSlope < value ? dest->parent->maxSlope : value;
     if (value <= 90 && value >= dest->minSlope && value != dest->maxSlope) {
@@ -324,38 +325,38 @@ TESRegionObject *TESRegionObject_Copy(TESRegionObject *source,
       }
     }
   }
-  if (source->parentRadius != dest->parentRadius) {
-    dest->parentRadius = source->parentRadius;
+  if (parentRadius != dest->parentRadius) {
+    dest->parentRadius = parentRadius;
     TESRegionObject_ConstrainData(dest);
   }
-  if (source->radius >= dest->parentRadius && source->radius != dest->radius) {
-    dest->radius = source->radius;
+  if (radius >= dest->parentRadius && radius != dest->radius) {
+    dest->radius = radius;
     TESRegionObject_ConstrainData(dest);
   }
-  if (source->minHeight != dest->minHeight &&
-      source->minHeight <= dest->maxHeight) {
-    dest->minHeight = source->minHeight;
+  if (minHeight != dest->minHeight &&
+      minHeight <= dest->maxHeight) {
+    dest->minHeight = minHeight;
     TESRegionObject_ConstrainData(dest);
   }
-  if (source->maxHeight != dest->maxHeight &&
-      source->maxHeight >= dest->minHeight) {
-    dest->maxHeight = source->maxHeight;
+  if (maxHeight != dest->maxHeight &&
+      maxHeight >= dest->minHeight) {
+    dest->maxHeight = maxHeight;
     TESRegionObject_ConstrainData(dest);
   }
-  dest->sink = source->sink;
-  float variance = source->sizeVariance;
+  dest->sink = sink;
+  float variance = sizeVariance;
   if (variance > 100)
     variance = 100;
   else if (variance < -100)
     variance = -100;
   dest->sizeVariance = variance;
-  dest->sinkVariance = fabsf(source->sinkVariance);
-  dest->flags = source->flags;
-  dest->setRGB(source->rgb());
-  dest->setAlpha(source->alpha());
-  setAngles(dest, source->angleX, source->angleY, source->angleZ);
+  dest->sinkVariance = fabsf(sinkVariance);
+  dest->flags = flags;
+  dest->setRGB(rgb());
+  dest->setAlpha(alpha());
+  setAngles(dest, angleX, angleY, angleZ);
   if (copyChildren == 1)
-    TESRegionObjectList_Copy(source->children, dest->children);
+    TESRegionObjectList_Copy(children, dest->children);
   RegionLink *link = dest->children ? &dest->children->head : 0;
   for (; link && link->item; link = link->next)
     link->item->parent = dest;

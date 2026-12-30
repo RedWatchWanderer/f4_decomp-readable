@@ -22,14 +22,15 @@ struct hkAabb
 {
     hkVector4f m_min;
     hkVector4f m_max;
+    bool isValid() const;
 };
 
-bool hkAabb_isValid(const hkAabb* object)
+bool hkAabb::isValid() const
 {
-    __m128 lower = _mm_load_ps(&object->m_min.x);
+    __m128 lower = _mm_load_ps(&m_min.x);
     if ((_mm_movemask_ps(_mm_cmpord_ps(lower, lower)) & 7) == 7)
     {
-        __m128 upper = _mm_load_ps(&object->m_max.x);
+        __m128 upper = _mm_load_ps(&m_max.x);
         if ((_mm_movemask_ps(_mm_cmpord_ps(upper, upper)) & 7) == 7)
         {
             if ((_mm_movemask_ps(_mm_cmple_ps(lower, upper)) & 7) == 7)

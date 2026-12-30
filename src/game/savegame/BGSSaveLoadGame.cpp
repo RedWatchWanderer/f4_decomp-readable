@@ -733,6 +733,7 @@ struct BGSSaveLoadGame
     std::aligned_storage<0xe0, 8>::type saveState;
     std::aligned_storage<0x280, 8>::type formIndex;
     uint32_t iGlobalFlags;
+    void LoadCell(SaveForm* form, LoadContext* context);
 };
 
 extern __declspec(thread) int32_t etMemContextS;
@@ -758,16 +759,16 @@ struct AllocationContext
     void Leave() { etMemContextS = previous; }
 };
 
-void BGSSaveLoadGame_LoadCell(BGSSaveLoadGame* save, SaveForm* form, LoadContext* context)
+void BGSSaveLoadGame::LoadCell(SaveForm* form, LoadContext* context)
 {
     AllocationContext allocation;
     allocation.Enter(0x67);
-    if (!(static_cast<uint8_t>(save->iGlobalFlags >> 1) & 1))
+    if (!(static_cast<uint8_t>(iGlobalFlags >> 1) & 1))
     {
-        BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(save, form, context);
+        BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(this, form, context);
         BGSReconstructFormsInAllFilesMap queue;
         BGSReconstructFormsInAllFilesMap_ctor(&queue);
-        BGSSaveLoadReferencesMap_LoadReferencesForCell(&save->formIndex, form, &queue);
+        BGSSaveLoadReferencesMap_LoadReferencesForCell(&formIndex, form, &queue);
         BGSSaveLoadGame_iThreadSpecificFlags |= 2;
         BGSReconstructFormsInAllFilesMap_ReconstructForms(&queue, true);
         BGSSaveLoadGame_iThreadSpecificFlags &= ~2u;
@@ -787,13 +788,14 @@ struct BGSSaveLoadGame
 {
     uint8_t pad0[0xe0];
     unsigned char me0; // +0xe0
+    void HasReferenceChangedCells();
 };
 
 void BGSSaveLoadReferencesMap_GetMovedReference(void*);
 
-void BGSSaveLoadGame_HasReferenceChangedCells(BGSSaveLoadGame* apArg1)
+void BGSSaveLoadGame::HasReferenceChangedCells()
 {
-    BGSSaveLoadReferencesMap_GetMovedReference(&apArg1->me0);
+    BGSSaveLoadReferencesMap_GetMovedReference(&me0);
 }
 }   // namespace ns_BGSSaveLoadGame_HasReferenceChangedCells
 
@@ -1243,13 +1245,14 @@ struct BGSSaveLoadGame
 {
     uint8_t pad0[0x228];
     unsigned char m228; // +0x228
+    void QueueSubBuffer();
 };
 
 void BGSSaveLoadQueuedSubBufferMap_QueueSubBuffer(void*);
 
-void BGSSaveLoadGame_QueueSubBuffer(BGSSaveLoadGame* apArg1)
+void BGSSaveLoadGame::QueueSubBuffer()
 {
-    BGSSaveLoadQueuedSubBufferMap_QueueSubBuffer(&apArg1->m228);
+    BGSSaveLoadQueuedSubBufferMap_QueueSubBuffer(&m228);
 }
 }   // namespace ns_BGSSaveLoadGame_QueueSubBuffer
 
@@ -1695,13 +1698,14 @@ struct BGSSaveLoadGame
 {
 	char pad00[0x178];
 	HashTable0 ChangedFormIDMap;
+    unsigned int GetChangedFormID(unsigned int auiArg1);
 };
 #pragma pack(pop)
 
-unsigned int BGSSaveLoadGame_GetChangedFormID(BGSSaveLoadGame* apThis, unsigned int auiArg1)
+unsigned int BGSSaveLoadGame::GetChangedFormID(unsigned int auiArg1)
 {
 	unsigned int hv0;
-	bool r0 = Get(apThis->ChangedFormIDMap, (unsigned int)auiArg1, hv0);
+	bool r0 = Get(ChangedFormIDMap, (unsigned int)auiArg1, hv0);
 	if (r0)
 	{
 	return hv0;
@@ -1893,13 +1897,14 @@ struct BGSSaveLoadGame
 {
     uint8_t pad0[0x320];
     unsigned char m8; // +0x8
+    void SaveGameWarningFunction();
 };
 
 void BGSSaveLoadHistory_AddNoteVarArgs(void*);
 
-void BGSSaveLoadGame_SaveGameWarningFunction(BGSSaveLoadGame* apArg1)
+void BGSSaveLoadGame::SaveGameWarningFunction()
 {
-    BGSSaveLoadHistory_AddNoteVarArgs(&apArg1->m8);
+    BGSSaveLoadHistory_AddNoteVarArgs(&m8);
 }
 }   // namespace ns_BGSSaveLoadGame_SaveGameWarningFunction
 
@@ -1974,13 +1979,14 @@ struct BGSSaveLoadGame
 {
     uint8_t pad0[0x228];
     unsigned char m228; // +0x228
+    void ClearSubBuffersForForm();
 };
 
 void BGSSaveLoadQueuedSubBufferMap_ClearQueuedSubBuffer(void*);
 
-void BGSSaveLoadGame_ClearSubBuffersForForm(BGSSaveLoadGame* apArg1)
+void BGSSaveLoadGame::ClearSubBuffersForForm()
 {
-    BGSSaveLoadQueuedSubBufferMap_ClearQueuedSubBuffer(&apArg1->m228);
+    BGSSaveLoadQueuedSubBufferMap_ClearQueuedSubBuffer(&m228);
 }
 }   // namespace ns_BGSSaveLoadGame_ClearSubBuffersForForm
 
@@ -5350,10 +5356,11 @@ struct BGSLoadFormData
     unsigned char unk1e;
     unsigned char unk1f;
     bool flag : 1;
+    bool GetSkipForm() const;
 };
-bool BGSLoadFormData_GetSkipForm(const BGSLoadFormData* record)
+bool BGSLoadFormData::GetSkipForm() const
 {
-    return record->flag;
+    return flag;
 }
 }   // namespace ns_BGSLoadFormData_GetSkipForm
 
@@ -5568,12 +5575,13 @@ namespace ns_ExpiredCellMapEntry_QKey {
 struct ExpiredCellMapEntry
 {
     void* iKey;
+    void* QKey();
 };
 
 // Returns the first stored pointer.
-void* ExpiredCellMapEntry_QKey(ExpiredCellMapEntry* self)
+void* ExpiredCellMapEntry::QKey()
 {
-    return self->iKey;
+    return iKey;
 }
 }   // namespace ns_ExpiredCellMapEntry_QKey
 
@@ -5679,12 +5687,13 @@ struct ExpiredCellMapEntry
 {
     __int64 iKey;
     int iValue;
+    int QValue();
 };
 
 // Returns the 32-bit value stored at offset 8.
-int ExpiredCellMapEntry_QValue(ExpiredCellMapEntry* self)
+int ExpiredCellMapEntry::QValue()
 {
-    return self->iValue;
+    return iValue;
 }
 }   // namespace ns_ExpiredCellMapEntry_QValue
 

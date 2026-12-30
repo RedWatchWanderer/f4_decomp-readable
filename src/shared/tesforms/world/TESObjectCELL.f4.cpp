@@ -1971,6 +1971,7 @@ struct TESObjectCELL {
     unsigned char flags;
     char pad41[7];
     ExtraDataList* spExtraList;
+    void SetRegionList(TESRegionList* list);
 };
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1981,17 +1982,17 @@ extern "C" void TESRegionList_Clear(TESRegionList* region);
 struct ScopeState { unsigned int saved; ScopeState() { saved = etMemContextS; etMemContextS = 0x62; }
     ~ScopeState() { etMemContextS = saved; } };
 
-void TESObjectCELL_SetRegionList(TESObjectCELL* self, TESRegionList* list)
+void TESObjectCELL::SetRegionList(TESRegionList* list)
 {
     ScopeState guard;
-    if (!(self->flags & 1)) {
-        TESRegionList* cur = ExtraDataList_GetRegionList(self->spExtraList);
+    if (!(flags & 1)) {
+        TESRegionList* cur = ExtraDataList_GetRegionList(spExtraList);
         if (cur != list) {
             if (cur) {
                 TESRegionList_Clear(cur);
                 delete cur;
             }
-            ExtraDataList_SetRegionList(self->spExtraList, list);
+            ExtraDataList_SetRegionList(spExtraList, list);
         }
     }
 }
@@ -6753,11 +6754,12 @@ struct TESObjectCELL
 {
     char pad[0xd0];
     LOADED_CELL_DATA* pLoadedData;
+    NiNode* LightMarkerNode();
 };
 
-NiNode* TESObjectCELL_LightMarkerNode(TESObjectCELL* self)
+NiNode* TESObjectCELL::LightMarkerNode()
 {
-    LOADED_CELL_DATA* inner = self->pLoadedData;
+    LOADED_CELL_DATA* inner = pLoadedData;
     return inner ? Handle(inner->spLightMarkerNode) : Handle();
 }
 }   // namespace ns_TESObjectCELL_LightMarkerNode
@@ -12946,6 +12948,7 @@ struct TESObjectCELL {
     ItemArray ReferencesA;
     char field_88[0x38];
     BSSpinLock lock;
+    int ForEachReference(void* context);
 };
 
 struct SpinLockGuard {
@@ -12964,12 +12967,12 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_lambda_40eac6fc(TESObjectCELL* container, void* context)
+int TESObjectCELL::ForEachReference(void* context)
 {
-    SpinLockGuard guard(&container->lock);
+    SpinLockGuard guard(&lock);
     int result = 1;
-    for (int64_t index = static_cast<int>(container->ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
-        void* item = static_cast<void**>(container->ReferencesA.allocator.data)[index];
+    for (int64_t index = static_cast<int>(ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
+        void* item = static_cast<void**>(ReferencesA.allocator.data)[index];
         result = TESObjectCELL_lambda_40eac6fc_operator_call(context, item);
     }
     return result;
@@ -12991,6 +12994,7 @@ struct TESObjectCELL {
     ItemArray ReferencesA;
     char field_88[0x38];
     BSSpinLock lock;
+    int ForEachReference(void* context);
 };
 
 struct SpinLockGuard {
@@ -13009,12 +13013,12 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_lambda_47e2fdd8(TESObjectCELL* container, void* context)
+int TESObjectCELL::ForEachReference(void* context)
 {
-    SpinLockGuard guard(&container->lock);
+    SpinLockGuard guard(&lock);
     int result = 1;
-    for (int64_t index = static_cast<int>(container->ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
-        void* item = static_cast<void**>(container->ReferencesA.allocator.data)[index];
+    for (int64_t index = static_cast<int>(ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
+        void* item = static_cast<void**>(ReferencesA.allocator.data)[index];
         result = TESObjectCELL_lambda_47e2fdd8_operator_call(context, item);
     }
     return result;
@@ -13036,6 +13040,7 @@ struct TESObjectCELL {
     ItemArray ReferencesA;
     char field_88[0x38];
     BSSpinLock lock;
+    int ForEachReference(void* context);
 };
 
 struct SpinLockGuard {
@@ -13054,12 +13059,12 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_lambda_e34f493e(TESObjectCELL* container, void* context)
+int TESObjectCELL::ForEachReference(void* context)
 {
-    SpinLockGuard guard(&container->lock);
+    SpinLockGuard guard(&lock);
     int result = 1;
-    for (int64_t index = static_cast<int>(container->ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
-        void* item = static_cast<void**>(container->ReferencesA.allocator.data)[index];
+    for (int64_t index = static_cast<int>(ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
+        void* item = static_cast<void**>(ReferencesA.allocator.data)[index];
         result = TESObjectCELL_lambda_e34f493e_operator_call(context, item);
     }
     return result;

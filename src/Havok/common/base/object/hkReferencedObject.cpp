@@ -638,16 +638,17 @@ struct hkReferencedObjectLock {
     int m_lockCount;            // 14
     char unk18[0x10];
     char section[0x28];   // 28
+    void unlock();
 };
 
 // src: Windows import (LeaveCriticalSection); drops one level and leaves the section at zero, clearing the thread marker. Name unknown.
-void hkReferencedObjectLock_unlock(hkReferencedObjectLock* lock)
+void hkReferencedObjectLock::unlock()
 {
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    --lock->m_lockCount;
-    if (lock->m_lockCount <= 0) {
+    --m_lockCount;
+    if (m_lockCount <= 0) {
         context->owned = 0;
-        LeaveCriticalSection(lock->section);
+        LeaveCriticalSection(section);
     }
 }
 }   // namespace ns_hkReferencedObjectLock_unlock

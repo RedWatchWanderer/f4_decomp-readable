@@ -799,12 +799,13 @@ struct NiOBBNode
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
+    void TransformBox();
 };
 
 void NiOBBox_Transform(void*);
 
-void NiOBBNode_TransformBox(NiOBBNode* apArg1)
+void NiOBBNode::TransformBox()
 {
-    NiOBBox_Transform(&apArg1->m8);
+    NiOBBox_Transform(&m8);
 }
 }   // namespace ns_NiOBBNode_TransformBox

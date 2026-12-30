@@ -1590,13 +1590,14 @@ struct StateBag {
     virtual void unk08() = 0;
     virtual void unk10() = 0;
     virtual void* unk18(int index) = 0;
+    void* GetDefaultFontLibName();
 };
 
 void* Scaleform_RefCountImpl_Release(void* obj);
 
-void* Scaleform_GFx_StateBag_GetDefaultFontLibName(StateBag* iface)
+void* StateBag::GetDefaultFontLibName()
 {
-    void* result = iface->unk18(0x15);
+    void* result = unk18(0x15);
     if (result != 0) {
         uint64_t flags = *(uint64_t*)((char*)result + 0x18) & 0xfffffffffffffffc;
         Scaleform_RefCountImpl_Release(result);
@@ -1633,19 +1634,20 @@ struct FontLibImpl {
 struct FontLib {
     uint8_t pad[0x18];
     FontLibImpl* array;
+    void LoadFonts(void* context);
 };
 
 void Scaleform_GFx_MovieDataDef_LoadTaskData_WaitForLoadFinish(void* object);
 void Scaleform_HashSetBase_Set_GFx_FontLib(void* context, void* contextAgain, void* data);
 
-void Scaleform_GFx_FontLib_LoadFonts(FontLib* self, void* context)
+void FontLib::LoadFonts(void* context)
 {
-    if (self->array == 0)
+    if (array == 0)
         return;
 
-    for (uint32_t i = 0; i < self->array->FontMovies_Data_Size; ++i)
+    for (uint32_t i = 0; i < array->FontMovies_Data_Size; ++i)
     {
-        Element* element = self->array->FontMovies_Data_Data[i];
+        Element* element = array->FontMovies_Data_Data[i];
         Scaleform_GFx_MovieDataDef_LoadTaskData_WaitForLoadFinish(element->middle);
         ChainNode* node = element->middle->head;
         while (node != 0)

@@ -23,19 +23,20 @@ struct BSTimer
     uint64_t uiDisabledLastTime;
     uint64_t uiDisabledFirstTime;
     uint32_t uiDisableCounter;
+    void Enable();
 };
 
-void BSTimer_Enable(BSTimer* scope)
+void BSTimer::Enable()
 {
-    if (scope->uiDisableCounter != 0)
+    if (uiDisableCounter != 0)
     {
-        scope->uiDisableCounter--;
-        if (scope->uiDisableCounter == 0)
+        uiDisableCounter--;
+        if (uiDisableCounter == 0)
         {
             uint64_t now = BSTimer_GetHighPrecisionTime();
-            uint32_t ticks = (uint32_t)(((now - scope->iHighPrecisionInitTime) * 1000) / BSTimer_uiFrequency);
-            scope->uiLastTime = (uint32_t)ticks - scope->uiDisabledLastTime;
-            scope->uiFirstTime = ticks - scope->uiDisabledFirstTime;
+            uint32_t ticks = (uint32_t)(((now - iHighPrecisionInitTime) * 1000) / BSTimer_uiFrequency);
+            uiLastTime = (uint32_t)ticks - uiDisabledLastTime;
+            uiFirstTime = ticks - uiDisabledFirstTime;
         }
     }
 }
@@ -57,18 +58,19 @@ struct BSTimer {
     uint64_t uiDisabledLastTime;      // +0x28  newest elapsed-millisecond sample A
     uint64_t uiDisabledFirstTime;      // +0x30  newest elapsed-millisecond sample B
     uint32_t uiDisableCounter;     // +0x38  number of calls made so far
+    void Disable();
 };
 
-void BSTimer_Disable(BSTimer* self)
+void BSTimer::Disable()
 {
-    uint32_t count = self->uiDisableCounter;
-    self->uiDisableCounter = count + 1;
+    uint32_t count = uiDisableCounter;
+    uiDisableCounter = count + 1;
     if (count == 0) {
         uint64_t now = BSTimer_GetHighPrecisionTime();
-        uint64_t elapsed = (now - self->iHighPrecisionInitTime) * 1000 / BSTimer_uiFrequency;
+        uint64_t elapsed = (now - iHighPrecisionInitTime) * 1000 / BSTimer_uiFrequency;
         uint32_t ms = (uint32_t)elapsed;
-        self->uiDisabledLastTime = (uint64_t)ms - self->uiLastTime;
-        self->uiDisabledFirstTime = (uint64_t)ms - self->uiFirstTime;
+        uiDisabledLastTime = (uint64_t)ms - uiLastTime;
+        uiDisabledFirstTime = (uint64_t)ms - uiFirstTime;
     }
 }
 }   // namespace ns_BSTimer_Disable

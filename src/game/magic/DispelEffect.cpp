@@ -384,14 +384,16 @@ public:
     virtual void Slot05();
     virtual void Slot06();
     virtual ProcessedNode* GetNode();
+public:
+    void ForEachActiveEffect(UpdateArgs* args);
 };
 
 void BSTArray_ForEach_DispelAppropriateEffectsVisitor(ProcessedNode* node, UpdateArgs* args);
 
 // Updates the owner's node, marking it as in progress for the duration.
-void MagicTarget_ForEachActiveEffect_DispelAppropriateEffectsVisitor(MagicTarget* owner, UpdateArgs* args)
+void MagicTarget::ForEachActiveEffect(UpdateArgs* args)
 {
-    ProcessedNode* node = owner->GetNode();
+    ProcessedNode* node = GetNode();
     if (node)
     {
         ++node->depth;

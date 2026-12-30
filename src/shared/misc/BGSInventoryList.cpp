@@ -4247,6 +4247,7 @@ struct BGSInventoryItem
 {
     void* pObject;      // +0x0
     Stack* spStackData; // +0x8
+    uint32_t ForEachStack(const Functor& arFunctor) const;
 };
 
 extern "C" void BGSInventoryList_AddItem_Stack(void*, void*, Stack*, uint64_t*, uint64_t*);
@@ -4256,10 +4257,10 @@ static inline bool HasStack(Stack* p, Stack* q)
     return p != 0 && q != 0;
 }
 
-uint32_t BGSInventoryItem_ForEachStack_lambda_b62d4203(const BGSInventoryItem* apItem, const Functor& arFunctor)
+uint32_t BGSInventoryItem::ForEachStack(const Functor& arFunctor) const
 {
     uint64_t* pCount = 0;
-    Stack* stack = apItem->spStackData;
+    Stack* stack = spStackData;
     while (HasStack(stack, stack))
     {
         pCount = 0;
@@ -5363,10 +5364,11 @@ struct ProcessWeaponStrikeMagicFunctor {
     uint64_t unk08;
     uint64_t unk10;
     void* pEnchantmentOUT;
+    void* QFoundEnchantment();
 };
 
-void* ProcessWeaponStrikeMagicFunctor_QFoundEnchantment(ProcessWeaponStrikeMagicFunctor* self) {
-    return self->pEnchantmentOUT;
+void* ProcessWeaponStrikeMagicFunctor::QFoundEnchantment() {
+    return pEnchantmentOUT;
 }
 }   // namespace ns_ProcessWeaponStrikeMagicFunctor_QFoundEnchantment
 
@@ -5378,10 +5380,11 @@ struct ProcessWeaponStrikeMagicFunctor {
     uint64_t unk10;
     uint64_t pEnchantmentOUT;
     void* pPoisonOUT;
+    void* QFoundPoison();
 };
 
-void* ProcessWeaponStrikeMagicFunctor_QFoundPoison(ProcessWeaponStrikeMagicFunctor* self) {
-    return self->pPoisonOUT;
+void* ProcessWeaponStrikeMagicFunctor::QFoundPoison() {
+    return pPoisonOUT;
 }
 }   // namespace ns_ProcessWeaponStrikeMagicFunctor_QFoundPoison
 

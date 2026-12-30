@@ -1650,12 +1650,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int CookingMenu_lambda_2dae0f16_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_2dae0f16(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && CookingMenu_lambda_2dae0f16_operator_call(context, item) == 0) {
             break;
@@ -2549,9 +2550,10 @@ namespace ns_WorkbenchMenuBase_QWorkbenchRef {
 struct WorkbenchMenuBase {
     char m_pad_0x0[0x2f8];
     void* spWorkbenchRef;
+    void* QWorkbenchRef();
 };
 
-void* WorkbenchMenuBase_QWorkbenchRef(WorkbenchMenuBase* self) { return self->spWorkbenchRef; }
+void* WorkbenchMenuBase::QWorkbenchRef() { return spWorkbenchRef; }
 }   // namespace ns_WorkbenchMenuBase_QWorkbenchRef
 
 // @f4 0x140b14840

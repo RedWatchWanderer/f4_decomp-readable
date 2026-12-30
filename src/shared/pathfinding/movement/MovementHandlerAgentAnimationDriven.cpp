@@ -610,13 +610,14 @@ struct BSPathingStreamRead {
     virtual void Slot2();
     virtual void Slot3();
     virtual void* GetValue(uint32_t* value);
+    void* ReadEnum(uint32_t* value);
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentAnimationDriven(BSPathingStreamRead* source, uint32_t* value)
+void* BSPathingStreamRead::ReadEnum(uint32_t* value)
 {
     uint32_t result;
-    void* status = source->GetValue(&result);
+    void* status = GetValue(&result);
     *value = result;
     return status;
 }
@@ -1513,14 +1514,15 @@ void MovementUtils_ComputeDirectionFromEulerAngles();
 struct MovementVector {
     char unk00[0x10];
     float fSpeed;
+    void MakeVector(Vector3* vector);
 };
 
-void MovementVector_MakeVector(MovementVector* scaler, Vector3* vector)
+void MovementVector::MakeVector(Vector3* vector)
 {
-    if (!(0.0f >= scaler->fSpeed))
+    if (!(0.0f >= fSpeed))
     {
         MovementUtils_ComputeDirectionFromEulerAngles();
-        float s = scaler->fSpeed;
+        float s = fSpeed;
         vector->x *= s;
         vector->y *= s;
         vector->z *= s;

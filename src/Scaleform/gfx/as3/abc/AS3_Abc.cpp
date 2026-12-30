@@ -1338,24 +1338,25 @@ struct ClassTable
     void* Info_Data_Data;
     uint64_t Info_Data_Size;
     uint64_t Info_Data_Policy;
+    void Clear();
 };
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_AS3_Abc_ClassTable_Clear(ClassTable* object)
+void ClassTable::Clear()
 {
-    if (object->Info_Data_Size <= 0ull || (object->Info_Data_Policy & ~1ull) <= 0ull)
+    if (Info_Data_Size <= 0ull || (Info_Data_Policy & ~1ull) <= 0ull)
     {
-        object->Info_Data_Size = 0ull;
+        Info_Data_Size = 0ull;
         return;
     }
-    if (object->Info_Data_Data != NULL)
+    if (Info_Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->Info_Data_Data);
-        object->Info_Data_Data = NULL;
+        Scaleform_Memory_pGlobalHeap->unknown060(Info_Data_Data);
+        Info_Data_Data = NULL;
     }
-    object->Info_Data_Policy = 0ull;
-    object->Info_Data_Size = 0ull;
+    Info_Data_Policy = 0ull;
+    Info_Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_ClassTable_Clear
 
@@ -1604,24 +1605,25 @@ struct MetadataTable
     void* Info_Data_Data;
     uint64_t Info_Data_Size;
     uint64_t Info_Data_Policy;
+    void Clear();
 };
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_AS3_Abc_MetadataTable_Clear(MetadataTable* object)
+void MetadataTable::Clear()
 {
-    if (object->Info_Data_Size <= 0ull || (object->Info_Data_Policy & ~1ull) <= 0ull)
+    if (Info_Data_Size <= 0ull || (Info_Data_Policy & ~1ull) <= 0ull)
     {
-        object->Info_Data_Size = 0ull;
+        Info_Data_Size = 0ull;
         return;
     }
-    if (object->Info_Data_Data != NULL)
+    if (Info_Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->Info_Data_Data);
-        object->Info_Data_Data = NULL;
+        Scaleform_Memory_pGlobalHeap->unknown060(Info_Data_Data);
+        Info_Data_Data = NULL;
     }
-    object->Info_Data_Policy = 0ull;
-    object->Info_Data_Size = 0ull;
+    Info_Data_Policy = 0ull;
+    Info_Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MetadataTable_Clear
 
@@ -1649,24 +1651,25 @@ struct MethodBodyTable
     void* Info_Data_Data;
     uint64_t Info_Data_Size;
     uint64_t Info_Data_Policy;
+    void Clear();
 };
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_AS3_Abc_MethodBodyTable_Clear(MethodBodyTable* object)
+void MethodBodyTable::Clear()
 {
-    if (object->Info_Data_Size <= 0ull || (object->Info_Data_Policy & ~1ull) <= 0ull)
+    if (Info_Data_Size <= 0ull || (Info_Data_Policy & ~1ull) <= 0ull)
     {
-        object->Info_Data_Size = 0ull;
+        Info_Data_Size = 0ull;
         return;
     }
-    if (object->Info_Data_Data != NULL)
+    if (Info_Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->Info_Data_Data);
-        object->Info_Data_Data = NULL;
+        Scaleform_Memory_pGlobalHeap->unknown060(Info_Data_Data);
+        Info_Data_Data = NULL;
     }
-    object->Info_Data_Policy = 0ull;
-    object->Info_Data_Size = 0ull;
+    Info_Data_Policy = 0ull;
+    Info_Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyTable_Clear
 
@@ -1694,24 +1697,25 @@ struct MethodTable
     void* Info_Data_Data;
     uint64_t Info_Data_Size;
     uint64_t Info_Data_Policy;
+    void Clear();
 };
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_AS3_Abc_MethodTable_Clear(MethodTable* object)
+void MethodTable::Clear()
 {
-    if (object->Info_Data_Size <= 0ull || (object->Info_Data_Policy & ~1ull) <= 0ull)
+    if (Info_Data_Size <= 0ull || (Info_Data_Policy & ~1ull) <= 0ull)
     {
-        object->Info_Data_Size = 0ull;
+        Info_Data_Size = 0ull;
         return;
     }
-    if (object->Info_Data_Data != NULL)
+    if (Info_Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->Info_Data_Data);
-        object->Info_Data_Data = NULL;
+        Scaleform_Memory_pGlobalHeap->unknown060(Info_Data_Data);
+        Info_Data_Data = NULL;
     }
-    object->Info_Data_Policy = 0ull;
-    object->Info_Data_Size = 0ull;
+    Info_Data_Policy = 0ull;
+    Info_Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodTable_Clear
 
@@ -1739,24 +1743,25 @@ struct ScriptTable
     void* Info_Data_Data;
     uint64_t Info_Data_Size;
     uint64_t Info_Data_Policy;
+    void Clear();
 };
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_AS3_Abc_ScriptTable_Clear(ScriptTable* object)
+void ScriptTable::Clear()
 {
-    if (object->Info_Data_Size <= 0ull || (object->Info_Data_Policy & ~1ull) <= 0ull)
+    if (Info_Data_Size <= 0ull || (Info_Data_Policy & ~1ull) <= 0ull)
     {
-        object->Info_Data_Size = 0ull;
+        Info_Data_Size = 0ull;
         return;
     }
-    if (object->Info_Data_Data != NULL)
+    if (Info_Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->Info_Data_Data);
-        object->Info_Data_Data = NULL;
+        Scaleform_Memory_pGlobalHeap->unknown060(Info_Data_Data);
+        Info_Data_Data = NULL;
     }
-    object->Info_Data_Policy = 0ull;
-    object->Info_Data_Size = 0ull;
+    Info_Data_Policy = 0ull;
+    Info_Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_ScriptTable_Clear
 
@@ -1784,24 +1789,25 @@ struct TraitTable
     void* TraitInfos_Data_Data;
     uint64_t TraitInfos_Data_Size;
     uint64_t TraitInfos_Data_Policy;
+    void Clear();
 };
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_AS3_Abc_TraitTable_Clear(TraitTable* object)
+void TraitTable::Clear()
 {
-    if (object->TraitInfos_Data_Size <= 0ull || (object->TraitInfos_Data_Policy & ~1ull) <= 0ull)
+    if (TraitInfos_Data_Size <= 0ull || (TraitInfos_Data_Policy & ~1ull) <= 0ull)
     {
-        object->TraitInfos_Data_Size = 0ull;
+        TraitInfos_Data_Size = 0ull;
         return;
     }
-    if (object->TraitInfos_Data_Data != NULL)
+    if (TraitInfos_Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->TraitInfos_Data_Data);
-        object->TraitInfos_Data_Data = NULL;
+        Scaleform_Memory_pGlobalHeap->unknown060(TraitInfos_Data_Data);
+        TraitInfos_Data_Data = NULL;
     }
-    object->TraitInfos_Data_Policy = 0ull;
-    object->TraitInfos_Data_Size = 0ull;
+    TraitInfos_Data_Policy = 0ull;
+    TraitInfos_Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_TraitTable_Clear
 

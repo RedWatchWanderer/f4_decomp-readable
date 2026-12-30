@@ -210,20 +210,21 @@ struct ExtraAttachedArrows3D {
     Tick now = GetTickCount64();
     return float(now - first[i].queued) >= fAttachedArrowAgeMax_uValue_str * 1000.0f;
   }
+    void Update(bool checkFade);
 };
 
-void ExtraAttachedArrows3D_Update(ExtraAttachedArrows3D *queue, bool checkFade) {
-  unsigned short index = queue->head;
+void ExtraAttachedArrows3D::Update(bool checkFade) {
+  unsigned short index = head;
   const unsigned short start = index;
-  while (queue->expired(index)) {
-    if (!checkFade || queue->DataArray_pBuffer[index].complete()) {
-      ExtraAttachedArrows3D_DataItem_ReplaceWithNULL(&queue->DataArray_pBuffer[index]);
-      if (++queue->head == queue->DataArray_iSize)
-        queue->head = 0;
-    } else if (!queue->DataArray_pBuffer[index].transitioning()) {
-      queue->DataArray_pBuffer[index].beginFade();
+  while (expired(index)) {
+    if (!checkFade || DataArray_pBuffer[index].complete()) {
+      ExtraAttachedArrows3D_DataItem_ReplaceWithNULL(&DataArray_pBuffer[index]);
+      if (++head == DataArray_iSize)
+        head = 0;
+    } else if (!DataArray_pBuffer[index].transitioning()) {
+      DataArray_pBuffer[index].beginFade();
     }
-    if (++index == queue->DataArray_iSize)
+    if (++index == DataArray_iSize)
       index = 0;
     if (index == start)
       break;
@@ -540,58 +541,59 @@ struct ExtraRefrPath {
     PathEndpoint start, end;
     float duration, limit, elapsed;
     unsigned int eType;
+    void SetupSpline(const NiPoint3& startPosition, const NiPoint3& startAngles, const NiPoint3& endPosition, const NiPoint3& endAngles, float scale, float duration, float limit);
 };
 
-void ExtraRefrPath_SetupSpline(ExtraRefrPath* segment, const NiPoint3& startPosition,
+void ExtraRefrPath::SetupSpline(const NiPoint3& startPosition,
                    const NiPoint3& startAngles, const NiPoint3& endPosition,
                    const NiPoint3& endAngles, float scale, float duration, float limit) {
-    segment->start.position = startPosition;
-    segment->end.position = endPosition;
-    segment->start.angles = startAngles;
-    segment->end.angles = endAngles;
+    this->start.position = startPosition;
+    this->end.position = endPosition;
+    this->start.angles = startAngles;
+    this->end.angles = endAngles;
 
     const float pi = 3.14159265358979323846f;
     const float lower = -pi;
-    float& startX = segment->start.angles.axis[0];
+    float& startX = this->start.angles.axis[0];
     if (startX > pi)
         startX = fmodf(startX - lower, 2.0f * pi) - pi;
     else if (startX < lower)
         startX = fmodf(startX - lower, 2.0f * pi) + pi;
-    float& startY = segment->start.angles.axis[1];
+    float& startY = this->start.angles.axis[1];
     if (startY > pi)
         startY = fmodf(startY - lower, 2.0f * pi) - pi;
     else if (startY < lower)
         startY = fmodf(startY - lower, 2.0f * pi) + pi;
-    float& startZ = segment->start.angles.axis[2];
+    float& startZ = this->start.angles.axis[2];
     if (startZ > pi)
         startZ = fmodf(startZ - lower, 2.0f * pi) - pi;
     else if (startZ < lower)
         startZ = fmodf(startZ - lower, 2.0f * pi) + pi;
-    float& endX = segment->end.angles.axis[0];
+    float& endX = this->end.angles.axis[0];
     if (endX > pi)
         endX = fmodf(endX - lower, 2.0f * pi) - pi;
     else if (endX < lower)
         endX = fmodf(endX - lower, 2.0f * pi) + pi;
-    float& endY = segment->end.angles.axis[1];
+    float& endY = this->end.angles.axis[1];
     if (endY > pi)
         endY = fmodf(endY - lower, 2.0f * pi) - pi;
     else if (endY < lower)
         endY = fmodf(endY - lower, 2.0f * pi) + pi;
-    float& endZ = segment->end.angles.axis[2];
+    float& endZ = this->end.angles.axis[2];
     if (endZ > pi)
         endZ = fmodf(endZ - lower, 2.0f * pi) - pi;
     else if (endZ < lower)
         endZ = fmodf(endZ - lower, 2.0f * pi) + pi;
 
     NiMatrix3 start, end;
-    NiMatrix3_FromEulerAnglesXYZ(&start, segment->start.angles.axis[0], segment->start.angles.axis[1], segment->start.angles.axis[2]);
-    segment->start.tangent.SetScaled(start.rows[1], scale);
-    NiMatrix3_FromEulerAnglesXYZ(&end, segment->end.angles.axis[0], segment->end.angles.axis[1], segment->end.angles.axis[2]);
-    segment->end.tangent.SetScaled(end.rows[1], scale);
-    segment->duration = duration;
-    segment->limit = limit == 0.0f ? FLT_MAX : limit;
-    segment->elapsed = 0.0f;
-    segment->eType = 1;
+    NiMatrix3_FromEulerAnglesXYZ(&start, this->start.angles.axis[0], this->start.angles.axis[1], this->start.angles.axis[2]);
+    this->start.tangent.SetScaled(start.rows[1], scale);
+    NiMatrix3_FromEulerAnglesXYZ(&end, this->end.angles.axis[0], this->end.angles.axis[1], this->end.angles.axis[2]);
+    this->end.tangent.SetScaled(end.rows[1], scale);
+    this->duration = duration;
+    this->limit = limit == 0.0f ? FLT_MAX : limit;
+    elapsed = 0.0f;
+    eType = 1;
 }
 }   // namespace ns_ExtraRefrPath_SetupSpline
 
@@ -652,16 +654,17 @@ struct ExtraBendableSplineParams
     float Data_HalfExtents_y;
     float Data_HalfExtents_z;
     uint8_t Data_bEndDetached;
+    bool IsDefault();
 };
 
-bool ExtraBendableSplineParams_IsDefault(ExtraBendableSplineParams* object)
+bool ExtraBendableSplineParams::IsDefault()
 {
-    if (fabsf(object->Data_fSlack) <= real_38d1b717 &&
-        fabsf(object->Data_fThickness - real_41200000) <= real_38d1b717 &&
-        NiPoint3_ZERO == object->Data_HalfExtents_x &&
-        NiPoint3_ZERO_y == object->Data_HalfExtents_y &&
-        NiPoint3_ZERO_z == object->Data_HalfExtents_z &&
-        object->Data_bEndDetached == 0)
+    if (fabsf(Data_fSlack) <= real_38d1b717 &&
+        fabsf(Data_fThickness - real_41200000) <= real_38d1b717 &&
+        NiPoint3_ZERO == Data_HalfExtents_x &&
+        NiPoint3_ZERO_y == Data_HalfExtents_y &&
+        NiPoint3_ZERO_z == Data_HalfExtents_z &&
+        Data_bEndDetached == 0)
         return true;
     return false;
 }

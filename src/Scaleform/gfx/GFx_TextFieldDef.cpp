@@ -1528,20 +1528,21 @@ struct TextFieldDef
     Color ColorV;
     uint8_t unk58[0x28];
     uint16_t Flags;
+    void InitEmptyTextDef();
 };
 
-void Scaleform_GFx_TextFieldDef_InitEmptyTextDef(TextFieldDef* target)
+void TextFieldDef::InitEmptyTextDef()
 {
     uint16_t flag = 0x800;
     Color value;
     value.unk01 = 0;
     value.unk02 = 0;
     value.unk00 = 0;
-    target->Flags |= flag;
+    Flags |= flag;
     value.unk03 = 0xff;
-    (&target->ColorV)[0] = value;
-    target->TextHeight = 240.0f;
-    target->Flags |= 0x528;
+    (&ColorV)[0] = value;
+    TextHeight = 240.0f;
+    Flags |= 0x528;
 }
 }   // namespace ns_Scaleform_GFx_TextFieldDef_InitEmptyTextDef
 
@@ -1648,16 +1649,17 @@ struct Clipboard
 {
     uint8_t pad0[0x38];
     void* m38; // +0x38
+    void ReleaseStyledText();
 };
 
 void Scaleform_RefCountNTSImpl_Release(void*);
 
-void Scaleform_GFx_Clipboard_ReleaseStyledText(Clipboard* apArg1)
+void Clipboard::ReleaseStyledText()
 {
-    if (apArg1->m38 != 0)
+    if (m38 != 0)
     {
-        Scaleform_RefCountNTSImpl_Release(apArg1->m38);
-        apArg1->m38 = 0;
+        Scaleform_RefCountNTSImpl_Release(m38);
+        m38 = 0;
     }
 }
 }   // namespace ns_Scaleform_GFx_Clipboard_ReleaseStyledText
@@ -1977,25 +1979,26 @@ struct Clipboard {
     uint64_t field28;
     uint64_t field30;
     void* ptr38;
+    void SetText(Arg* arg);
 };
 
-void Scaleform_GFx_Clipboard_SetText_String(Clipboard* object, Arg* arg)
+void Clipboard::SetText(Arg* arg)
 {
-    if (object->ptr38)
+    if (ptr38)
     {
-        Scaleform_RefCountNTSImpl_Release(object->ptr38);
-        object->ptr38 = 0;
+        Scaleform_RefCountNTSImpl_Release(ptr38);
+        ptr38 = 0;
     }
 
     uint64_t count = Scaleform_String_GetLength(arg) + 1;
-    Scaleform_WStringBuffer_Resize((void*)&object->buffer, count);
+    Scaleform_WStringBuffer_Resize((void*)&buffer, count);
 
     void* src = (void*)(*(uint64_t*)arg & 0xfffffffffffffffc);
     uint64_t len = *(uint64_t*)src & 0x7fffffffffffffff;
-    Scaleform_UTF8Util_DecodeString(object->buffer, (char*)src + 0xc, len);
+    Scaleform_UTF8Util_DecodeString(buffer, (char*)src + 0xc, len);
 
-    const char* str = object->buffer ? (const char*)object->buffer : str_empty_69;
-    object->unk38(str, object->length);
+    const char* str = buffer ? (const char*)buffer : str_empty_69;
+    unk38(str, length);
 }
 }   // namespace ns_Scaleform_GFx_Clipboard_SetText_String
 

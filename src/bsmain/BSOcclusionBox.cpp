@@ -72,6 +72,7 @@ struct BSOcclusionBox
 	unsigned int u60;
 	unsigned int u64;
 	unsigned int kHalfExtents_z;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -86,12 +87,12 @@ struct Arg1
 
 void BSOcclusionShape_CopyMembers();
 
-void BSOcclusionBox_CopyMembers(BSOcclusionBox* apThis, Arg1* apArg1)
+void BSOcclusionBox::CopyMembers(Arg1* apArg1)
 {
 	BSOcclusionShape_CopyMembers();
-	apArg1->u60 = apThis->u60;
-	apArg1->u64 = apThis->u64;
-	unsigned int u682 = apThis->kHalfExtents_z;
+	apArg1->u60 = u60;
+	apArg1->u64 = u64;
+	unsigned int u682 = kHalfExtents_z;
 	apArg1->u68 = u682;
 	apArg1->u54 = 1;
 }
@@ -148,17 +149,18 @@ struct BSOcclusionBox
     uint8_t unk00[0x70];
     NiFrustumPlanes unk70;   // 0x70
     NiFrustumPlanes unke0;   // 0xe0
+    bool GetFrustumPlanes(void* argument, NiFrustumPlanes* first, NiFrustumPlanes* second);
 };
 
 bool BSOcclusionBox_UpdateFrustumPlanes(BSOcclusionBox* self, void* argument);
 
 // Updates the object, then hands out copies of both value blocks; returns what the update returned.
-bool BSOcclusionBox_GetFrustumPlanes(BSOcclusionBox* self, void* argument, NiFrustumPlanes* first,
+bool BSOcclusionBox::GetFrustumPlanes(void* argument, NiFrustumPlanes* first,
                    NiFrustumPlanes* second)
 {
-    bool result = BSOcclusionBox_UpdateFrustumPlanes(self, argument);
-    *first = self->unk70;
-    *second = self->unke0;
+    bool result = BSOcclusionBox_UpdateFrustumPlanes(this, argument);
+    *first = unk70;
+    *second = unke0;
     return result;
 }
 }   // namespace ns_BSOcclusionBox_GetFrustumPlanes

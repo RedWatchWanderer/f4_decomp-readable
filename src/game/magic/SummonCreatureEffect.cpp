@@ -2621,11 +2621,12 @@ namespace ns_SummonPlacementEffect_QObject {
 struct SummonPlacementEffect {
     uint8_t pad0[0x80];
     void* spArtObject3D;
+    void* QObject();
 };
 
-void* SummonPlacementEffect_QObject(SummonPlacementEffect* obj)
+void* SummonPlacementEffect::QObject()
 {
-    return obj->spArtObject3D;
+    return spArtObject3D;
 }
 }   // namespace ns_SummonPlacementEffect_QObject
 

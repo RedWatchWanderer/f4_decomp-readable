@@ -115,13 +115,14 @@ struct BSMagicShaderParticles
     Flagged* spProtoSystem;
     char     unused[0x08];       // nothing between the two used here is modelled
     bool     bHasData;
+    bool QReady();
 };
 
-bool BSMagicShaderParticles_QReady(BSMagicShaderParticles* owner)
+bool BSMagicShaderParticles::QReady()
 {
-    if (owner->bHasData)
+    if (bHasData)
     {
-        Flagged* flagged = owner->spProtoSystem;
+        Flagged* flagged = spProtoSystem;
         if (flagged != 0)
         {
             switch (flagged->flags & 0x70000000)
@@ -332,6 +333,7 @@ struct BSMagicShaderParticles {
     void* spParticlesRoot;
     void* third;
     void* pFilter;
+    void Update3D(void* target);
 };
 
 struct Context {
@@ -347,17 +349,17 @@ void SetupMSTarget_NiAVObject_BSTArray(void*, BSTPointerArray2*, void*);
 void BSTArrayBase_dtor(BSTArrayBase*);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 
-void BSMagicShaderParticles_Update3D(BSMagicShaderParticles* self, void* target)
+void BSMagicShaderParticles::Update3D(void* target)
 {
     BSTPointerArray2 arr;
     BSTArrayHeapAllocator_ctor(&arr);
     BSTArrayBase_ctor(&arr);
     Context ctx;
-    ctx.owner = self;
+    ctx.owner = this;
     ctx.arr = &arr;
     ctx.target = target;
-    BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(self->spParticlesRoot, &ctx);
-    SetupMSTarget_NiAVObject_BSTArray(target, &arr, self->pFilter);
+    BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(spParticlesRoot, &ctx);
+    SetupMSTarget_NiAVObject_BSTArray(target, &arr, pFilter);
     if (arr.data != 0)
     {
         arr.Deallocate();
@@ -380,6 +382,7 @@ struct BSMagicShaderParticles
     uint8_t pad10[0x1];
     unsigned char bAttached;
     unsigned char bStopped;
+    void Remove();
 };
 
 struct NiNode;
@@ -484,25 +487,25 @@ extern "C" FlagsObj* BSXFlags_Find(void*);
 extern "C" RefObj* BSFadeNode_FindParentFadeNode(void*);
 extern "C" void* BSFadeNode_AtomicUpdateGeomArray(RefObj*, int);
 
-void BSMagicShaderParticles_Remove(BSMagicShaderParticles* apThis)
+void BSMagicShaderParticles::Remove()
 {
-    if (apThis->bAttached != 0)
+    if (bAttached != 0)
     {
-        void* value = apThis->spParticlesRoot_m_pObject;
+        void* value = spParticlesRoot_m_pObject;
         StopFlag flag = {};
         BSVisit_TraverseScenegraphAVObjects_lambda_4d73cf71(value, flag.stopped);
-        NodeBase* value9 = (NodeBase *)(apThis->spParticlesRoot_m_pObject->m28);
-        if (apThis->spParticlesRoot_m_pObject->m28 != 0)
+        NodeBase* value9 = (NodeBase *)(spParticlesRoot_m_pObject->m28);
+        if (spParticlesRoot_m_pObject->m28 != 0)
         {
-            NiNode* value3 = apThis->spParticlesRoot_m_pObject->m28;
-            FlagsObj* result2 = BSXFlags_Find(apThis->spParticlesRoot_m_pObject->m28);
+            NiNode* value3 = spParticlesRoot_m_pObject->m28;
+            FlagsObj* result2 = BSXFlags_Find(spParticlesRoot_m_pObject->m28);
             result2->m18 &= -0x401;
-            RefObj* result3 = BSFadeNode_FindParentFadeNode(apThis->spParticlesRoot_m_pObject);
+            RefObj* result3 = BSFadeNode_FindParentFadeNode(spParticlesRoot_m_pObject);
             if (result3 != 0)
             {
                 _InterlockedIncrement((long*)&result3->m8);
             }
-            value3->vf61(apThis->spParticlesRoot_m_pObject);
+            value3->vf61(spParticlesRoot_m_pObject);
             if (result3 != 0)
             {
                 result3->m108 &= -0x40000001;
@@ -516,18 +519,18 @@ void BSMagicShaderParticles_Remove(BSMagicShaderParticles* apThis)
             value9 = (NodeBase *)(value3);
         }
     }
-    if (apThis->spParticlesRoot_m_pObject != 0)
+    if (spParticlesRoot_m_pObject != 0)
     {
-        NodeBase* value10 = apThis->spParticlesRoot_m_pObject;
-        apThis->spParticlesRoot_m_pObject = 0;
+        NodeBase* value10 = spParticlesRoot_m_pObject;
+        spParticlesRoot_m_pObject = 0;
         long count1 = _InterlockedDecrement((long*)&value10->m8);
         if (count1 == 0)
         {
             value10->vf1();
         }
     }
-    apThis->bAttached = 0;
-    apThis->bStopped = 0;
+    bAttached = 0;
+    bStopped = 0;
 }
 }   // namespace ns_BSMagicShaderParticles_Remove
 

@@ -162,6 +162,7 @@ struct BSAnimNote
 	char pad00[0x10];
 	unsigned int u10;
 	unsigned int fTime;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -173,11 +174,11 @@ struct Arg1
 
 void NiObject_CopyMembers();
 
-void BSAnimNote_CopyMembers(BSAnimNote* apThis, Arg1* apArg1)
+void BSAnimNote::CopyMembers(Arg1* apArg1)
 {
 	NiObject_CopyMembers();
-	apArg1->u10 = apThis->u10;
-	unsigned int u142 = apThis->fTime;
+	apArg1->u10 = u10;
+	unsigned int u142 = fTime;
 	apArg1->u14 = u142;
 }
 }   // namespace ns_BSAnimNote_CopyMembers

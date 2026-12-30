@@ -20,6 +20,7 @@ struct BSPSysMultiTargetEmitterCtlr
 {
 	char pad00[0x88];
 	unsigned short usMaxFullEmitters;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -30,10 +31,10 @@ struct Arg1
 
 void NiPSysEmitterCtlr_CopyMembers();
 
-void BSPSysMultiTargetEmitterCtlr_CopyMembers(BSPSysMultiTargetEmitterCtlr* apThis, Arg1* apArg1)
+void BSPSysMultiTargetEmitterCtlr::CopyMembers(Arg1* apArg1)
 {
 	NiPSysEmitterCtlr_CopyMembers();
-	unsigned short u882 = apThis->usMaxFullEmitters;
+	unsigned short u882 = usMaxFullEmitters;
 	apArg1->u88 = (unsigned short)u882;
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_CopyMembers

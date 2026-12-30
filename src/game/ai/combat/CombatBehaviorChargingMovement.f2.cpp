@@ -1970,6 +1970,7 @@ struct CombatNavmeshSearchT { // CombatNavmeshSearchT<CombatPathingGoalPolicyWit
                               // CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyWithdraw> > // src: PDB 1.10.155
 	char pad0000[0x1F8];
 	CombatPathingSearchPolicyWithdraw Policy; // 0x1F8
+    AStarNode* AddNode(const CombatNavmeshSearchNode* arNode, const BSFastNavmeshEdgeHandle* arLink, AStarNode* apParentNode, float afCostMult);
 };
 
 extern float fCombatPathingAddNodeMaxCost_uValue_str; // fCombatPathingAddNodeMaxCost // src: PDB 1.10.155
@@ -1981,11 +1982,11 @@ float CombatPathingSearchPolicyWithdraw_CalculateCost(CombatPathingSearchPolicyW
 AStarNode* AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(CombatNavmeshSearchT* pSearch, uint32_t uiKey, const CombatNavmeshSearchNode* arNode,
                          float afCost, float afHeuristic); // AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode // src: PDB 1.10.155
 
-AStarNode* CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyWithdraw(CombatNavmeshSearchT* pSearch, const CombatNavmeshSearchNode* arNode,
+AStarNode* CombatNavmeshSearchT::AddNode(const CombatNavmeshSearchNode* arNode,
                          const BSFastNavmeshEdgeHandle* arLink, AStarNode* apParentNode, float afCostMult)
 {
 	CombatNavmeshSearchNode* pPrevNode = &apParentNode->NodeData;
-	CombatPathingSearchPolicyWithdraw* pPolicy = &pSearch->Policy;
+	CombatPathingSearchPolicyWithdraw* pPolicy = &Policy;
 	float dx = pPrevNode->Location.x - arNode->Location.x;
 	float dy = pPrevNode->Location.y - arNode->Location.y;
 	float dz = pPrevNode->Location.z - arNode->Location.z;
@@ -2006,7 +2007,7 @@ AStarNode* CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyWithdraw(CombatNa
 	uint32_t uiNavmeshID = arNode->pNavMesh->QNavmeshID();
 	uint32_t uiKey = (uint32_t)arNode->usTriangle | (uiNavmeshID << 16);
 
-	AStarNode* result = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(pSearch, uiKey, arNode, fStepCost * afCostMult + fCost,
+	AStarNode* result = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(this, uiKey, arNode, fStepCost * afCostMult + fCost,
 	                                  0.0f);
 	if (result != nullptr) {
 		result->pParentAStarNode = apParentNode;

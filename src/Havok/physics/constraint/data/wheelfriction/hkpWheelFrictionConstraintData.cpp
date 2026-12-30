@@ -101,12 +101,13 @@ struct hkpWheelFrictionConstraintData {
     hkVector4f m_atoms_m_transforms_m_transformB_m_rotation_m_col1;
     hkVector4f m_atoms_m_transforms_m_transformB_m_rotation_m_col2;
     hkVector4f m_atoms_m_transforms_m_transformB_m_translation;
+    void setInWorldSpace(void* context1, void* context2, void* extra, const hkVector4f* a, const hkVector4f* b);
 };
 
 void hkVector4f_setRotatedInverseDir_hkMatrix3f(void* dest, void* context, const hkVector4f* value);
 void hkVector4f_setTransformedInversePos_hkTransformf(void* dest, void* context, void* value);
 
-void hkpWheelFrictionConstraintData_setInWorldSpace(hkpWheelFrictionConstraintData* result, void* context1, void* context2, void* extra, const hkVector4f* a, const hkVector4f* b)
+void hkpWheelFrictionConstraintData::setInWorldSpace(void* context1, void* context2, void* extra, const hkVector4f* a, const hkVector4f* b)
 {
     __m128 crossed;
     __m128 va = _mm_load_ps(&a->x);
@@ -118,13 +119,13 @@ void hkpWheelFrictionConstraintData_setInWorldSpace(hkpWheelFrictionConstraintDa
     temp = _mm_sub_ps(temp, other);
     crossed = _mm_shuffle_ps(temp, temp, 0xc9);
 
-    hkVector4f_setRotatedInverseDir_hkMatrix3f(&result->m_atoms_m_transforms_m_transformA, context1, (const hkVector4f*)&crossed);
-    hkVector4f_setRotatedInverseDir_hkMatrix3f(&result->m_atoms_m_transforms_m_transformA_m_rotation_m_col1, context1, a);
-    hkVector4f_setRotatedInverseDir_hkMatrix3f(&result->m_atoms_m_transforms_m_transformA_m_rotation_m_col2, context1, b);
-    hkVector4f_setTransformedInversePos_hkTransformf(&result->m_atoms_m_transforms_m_transformA_m_translation, context1, extra);
-    hkVector4f_setRotatedInverseDir_hkMatrix3f(&result->m_atoms_m_transforms_m_transformB, context2, (const hkVector4f*)&crossed);
-    hkVector4f_setRotatedInverseDir_hkMatrix3f(&result->m_atoms_m_transforms_m_transformB_m_rotation_m_col1, context2, a);
-    hkVector4f_setRotatedInverseDir_hkMatrix3f(&result->m_atoms_m_transforms_m_transformB_m_rotation_m_col2, context2, b);
-    hkVector4f_setTransformedInversePos_hkTransformf(&result->m_atoms_m_transforms_m_transformB_m_translation, context2, extra);
+    hkVector4f_setRotatedInverseDir_hkMatrix3f(&m_atoms_m_transforms_m_transformA, context1, (const hkVector4f*)&crossed);
+    hkVector4f_setRotatedInverseDir_hkMatrix3f(&m_atoms_m_transforms_m_transformA_m_rotation_m_col1, context1, a);
+    hkVector4f_setRotatedInverseDir_hkMatrix3f(&m_atoms_m_transforms_m_transformA_m_rotation_m_col2, context1, b);
+    hkVector4f_setTransformedInversePos_hkTransformf(&m_atoms_m_transforms_m_transformA_m_translation, context1, extra);
+    hkVector4f_setRotatedInverseDir_hkMatrix3f(&m_atoms_m_transforms_m_transformB, context2, (const hkVector4f*)&crossed);
+    hkVector4f_setRotatedInverseDir_hkMatrix3f(&m_atoms_m_transforms_m_transformB_m_rotation_m_col1, context2, a);
+    hkVector4f_setRotatedInverseDir_hkMatrix3f(&m_atoms_m_transforms_m_transformB_m_rotation_m_col2, context2, b);
+    hkVector4f_setTransformedInversePos_hkTransformf(&m_atoms_m_transforms_m_transformB_m_translation, context2, extra);
 }
 }   // namespace ns_hkpWheelFrictionConstraintData_setInWorldSpace

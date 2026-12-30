@@ -1607,15 +1607,16 @@ struct LocationRotationInterpolator
 {
     uint8_t unk00[0x18];
     NiQuaternion rotations[2];
+    void GetRotation(NiQuaternion* out);
 };
 
 float LocationRotationInterpolator_GetPercent(LocationRotationInterpolator* interpolator);
 void NiQuaternion_Slerp(NiQuaternion* result, float percent, NiQuaternion* from, NiQuaternion* to);
 
 // Interpolates the rotation between the two stored quaternions, at the fraction LocationRotationInterpolator_GetPercent returns.
-void LocationRotationInterpolator_GetRotation(LocationRotationInterpolator* self, NiQuaternion* out)
+void LocationRotationInterpolator::GetRotation(NiQuaternion* out)
 {
-    NiQuaternion_Slerp(out, LocationRotationInterpolator_GetPercent(self), &self->rotations[0], &self->rotations[1]);
+    NiQuaternion_Slerp(out, LocationRotationInterpolator_GetPercent(this), &rotations[0], &rotations[1]);
 }
 }   // namespace ns_LocationRotationInterpolator_GetRotation
 

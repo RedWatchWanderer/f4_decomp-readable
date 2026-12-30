@@ -2507,10 +2507,11 @@ void* BSTScrapSet_Entry_QKey_BSTriShape(void* self) {
 namespace ns_MeshOffsetsEntry_QKey {
 struct MeshOffsetsEntry {
     void* pKey;
+    void* QKey();
 };
 
-void* MeshOffsetsEntry_QKey(MeshOffsetsEntry* self) {
-    return self->pKey;
+void* MeshOffsetsEntry::QKey() {
+    return pKey;
 }
 }   // namespace ns_MeshOffsetsEntry_QKey
 
@@ -2553,12 +2554,13 @@ namespace ns_BSMeshLODTriShape_QNumPrimitivesAtLevel {
 struct BSMeshLODTriShape {
     char pad00[0x170];
     uint32_t values[1];  // 170
+    uint32_t QNumPrimitivesAtLevel(uint32_t index);
 };
 
 // Returns entry index of the array at +0x170.
-uint32_t BSMeshLODTriShape_QNumPrimitivesAtLevel(BSMeshLODTriShape* object, uint32_t index)
+uint32_t BSMeshLODTriShape::QNumPrimitivesAtLevel(uint32_t index)
 {
-    return object->values[index];
+    return values[index];
 }
 }   // namespace ns_BSMeshLODTriShape_QNumPrimitivesAtLevel
 
@@ -2566,10 +2568,11 @@ uint32_t BSMeshLODTriShape_QNumPrimitivesAtLevel(BSMeshLODTriShape* object, uint
 namespace ns_BSMeshCombinerUtility_AutoBuffer_QPtr {
 struct AutoBuffer {
     void* pBuffer;
+    void* QPtr();
 };
 
-void* BSMeshCombinerUtility_AutoBuffer_QPtr(AutoBuffer* self) {
-    return self->pBuffer;
+void* AutoBuffer::QPtr() {
+    return pBuffer;
 }
 }   // namespace ns_BSMeshCombinerUtility_AutoBuffer_QPtr
 
@@ -2709,11 +2712,12 @@ struct MeshOffsetsEntry {
     uint32_t unk00;  // +0x00
     uint32_t unk04;  // +0x04
     uint16_t usValue; // +0x08
+    uint16_t QValue();
 };
 
-uint16_t MeshOffsetsEntry_QValue(MeshOffsetsEntry* self)
+uint16_t MeshOffsetsEntry::QValue()
 {
-    return self->usValue;
+    return usValue;
 }
 }   // namespace ns_MeshOffsetsEntry_QValue
 

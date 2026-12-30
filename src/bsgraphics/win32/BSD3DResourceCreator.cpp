@@ -707,6 +707,7 @@ struct BSD3DResourceCreator
     void* RequestAvailable;
     void* RequestAdded;
     int64_t CurrentEventFlagIndex;
+    void AddDeferredTextureCopy(Texture* apArg2, int32_t apArg3, void* apArg4);
 };
 
 struct Object2
@@ -744,15 +745,15 @@ void BSGraphics_Renderer_IncRef_Texture(void*, void*);
 Object3* BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_40_BSGraphics(void*);
 void BSTLocklessQueue_PtrMultiProdCons_Add_Request(void*, Object2*);
 Object2* BSTLocklessQueue_PtrMultiProdCons_Next_Request(void*) throw();
-void BSD3DResourceCreator_AddDeferredTextureCopy(BSD3DResourceCreator* apArg1, Texture* apArg2, int32_t apArg3, void* apArg4)
+void BSD3DResourceCreator::AddDeferredTextureCopy(Texture* apArg2, int32_t apArg3, void* apArg4)
 {
     Object2* result2;
-    auto t2 = apArg1->RequestAvailable;
+    auto t2 = RequestAvailable;
     WaitForSingleObject((((t2))), 0xffffffffu);
-    auto t4 = (int8_t*)apArg1;
+    auto t4 = (int8_t*)this;
     result2 = BSTLocklessQueue_PtrMultiProdCons_Next_Request((t4) + 0x48300);
     (&result2->m0)[0] = 4;
-    auto t1 = apArg1->DeferredTextureCopyCache_pAlloc;
+    auto t1 = DeferredTextureCopyCache_pAlloc;
     Object3* __restrict result3 = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_40_BSGraphics(((t1)));
     BSGraphics_Renderer_IncRef_Texture(BSGraphics_gRenderer, apArg2);
     result3->m0 = apArg2;
@@ -762,17 +763,17 @@ void BSD3DResourceCreator_AddDeferredTextureCopy(BSD3DResourceCreator* apArg1, T
     result3->m10 = 0;
     (&result2->m18)[0] = result3;
     int64_t exchangeResult;
-    exchangeResult = _InterlockedExchangeAdd64(&apArg1->CurrentEventFlagIndex, (int)1);
+    exchangeResult = _InterlockedExchangeAdd64(&CurrentEventFlagIndex, (int)1);
     void** eventArray;
-    eventArray = apArg1->pEventFlagsA;
+    eventArray = pEventFlagsA;
     void** eventSlot = &eventArray[0xfff & (1 + exchangeResult)];
     ResetEvent(*eventSlot);
     (&apArg2->m20)[0] = (void*)eventSlot;
     _InterlockedIncrement((long*)&apArg2->m30);
     (&result2->m8)[0] = apArg2->m20;
-    auto t5 = (uint8_t*)apArg1;
+    auto t5 = (uint8_t*)this;
     BSTLocklessQueue_PtrMultiProdCons_Add_Request((t5) + 0x38100, result2);
-    auto t3 = apArg1->RequestAdded;
+    auto t3 = RequestAdded;
     SetEvent((((t3))));
 }
 }   // namespace ns_BSD3DResourceCreator_AddDeferredTextureCopy
@@ -888,6 +889,7 @@ struct BSD3DResourceCreator
     void* RequestAvailable;
     void* RequestAdded;
     volatile __int64 m99158;
+    void AddUAVToCreate(Buffer* apArg2);
 };
 
 struct Object2
@@ -907,22 +909,22 @@ struct Buffer
     volatile long m44;
 };
 
-void BSD3DResourceCreator_AddUAVToCreate_Buffer(BSD3DResourceCreator* apArg1, Buffer* apArg2)
+void BSD3DResourceCreator::AddUAVToCreate(Buffer* apArg2)
 {
-    imp_WaitForSingleObject(apArg1->RequestAvailable, -1);
-    Object2* result2 = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&apArg1->m48300);
+    imp_WaitForSingleObject(RequestAvailable, -1);
+    Object2* result2 = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&m48300);
     result2->m0 = 6;
     result2->m18 = apArg2;
-    uint64_t ticket = (uint64_t)_InterlockedExchangeAdd64(&apArg1->m99158, 1);
+    uint64_t ticket = (uint64_t)_InterlockedExchangeAdd64(&m99158, 1);
     uint64_t nextIndex = ticket + 1;
     nextIndex &= 0xfff;
-    void** eventSlot = (void**)apArg1->pEventFlagsA + nextIndex;
+    void** eventSlot = (void**)pEventFlagsA + nextIndex;
     imp_ResetEvent(*eventSlot);
     apArg2->m28 = eventSlot;
     _InterlockedIncrement(&apArg2->m44);
     result2->m8 = eventSlot;
-    BSTLocklessQueue_PtrMultiProdCons_Add_Request(&apArg1->m38100, result2);
-    imp_SetEvent(apArg1->RequestAdded);
+    BSTLocklessQueue_PtrMultiProdCons_Add_Request(&m38100, result2);
+    imp_SetEvent(RequestAdded);
 }
 }   // namespace ns_BSD3DResourceCreator_AddUAVToCreate_Buffer
 
@@ -1032,6 +1034,7 @@ struct BSD3DResourceCreator
     void* RequestAvailable;
     void* RequestAdded;
     uint64_t CurrentEventFlagIndex;
+    void AddUAVToCreate(Texture* apArg2);
 };
 
 struct Object2
@@ -1059,23 +1062,23 @@ extern "C" __declspec(dllimport) void* __stdcall WaitForSingleObject(void*, int)
 extern "C" __declspec(dllimport) void* __stdcall ResetEvent(void*);
 extern "C" __declspec(dllimport) void __stdcall SetEvent(void*);
 
-void BSD3DResourceCreator_AddUAVToCreate_Texture(BSD3DResourceCreator* apArg1, Texture* apArg2)
+void BSD3DResourceCreator::AddUAVToCreate(Texture* apArg2)
 {
     BSGraphics_Renderer_IncRef_Texture(BSGraphics_gRenderer, apArg2);
-    WaitForSingleObject(apArg1->RequestAvailable, -1);
-    Object2* request = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&apArg1->m48300);
+    WaitForSingleObject(RequestAvailable, -1);
+    Object2* request = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&m48300);
     request->m0 = 8;
     request->m18 = apArg2;
-    uint64_t index = _InterlockedExchangeAdd64((__int64*)&apArg1->CurrentEventFlagIndex, 1);
+    uint64_t index = _InterlockedExchangeAdd64((__int64*)&CurrentEventFlagIndex, 1);
     uint64_t slotIndex = (index + 1) & 0xfff;
-    void** slots = (void**)apArg1->pEventFlagsA;
+    void** slots = (void**)pEventFlagsA;
     void* event = slots[slotIndex];
     ResetEvent(event);
     apArg2->m20 = &slots[slotIndex];
     _InterlockedIncrement((long*)&apArg2->PendingRequests);
     request->m8 = &slots[slotIndex];
-    BSTLocklessQueue_PtrMultiProdCons_Add_Request(&apArg1->m38100, request);
-    SetEvent(apArg1->RequestAdded);
+    BSTLocklessQueue_PtrMultiProdCons_Add_Request(&m38100, request);
+    SetEvent(RequestAdded);
 }
 }   // namespace ns_BSD3DResourceCreator_AddUAVToCreate_Texture
 
@@ -1239,6 +1242,7 @@ struct BSD3DResourceCreator
     uint8_t unk48300[0x50e48];
     HANDLE waitHandle;
     HANDLE signalEvent;
+    void AddTextureToRelease(void* payload);
 };
 
 
@@ -1246,21 +1250,21 @@ QueueEntry* BSTLocklessQueue_PtrMultiProdCons_Next_Request(void* queue);
 void BSTLocklessQueue_PtrMultiProdCons_Add_Request(void* queue, QueueEntry* entry);
 void BSD3DResourceCreator_ReleaseTextureRequested(BSD3DResourceCreator* queue, void* payload);
 
-void BSD3DResourceCreator_AddTextureToRelease(BSD3DResourceCreator* queue, void* payload)
+void BSD3DResourceCreator::AddTextureToRelease(void* payload)
 {
-    if (GetCurrentThreadId() != queue->m_ThreadID)
+    if (GetCurrentThreadId() != m_ThreadID)
     {
-        WaitForSingleObject(queue->waitHandle, 0xFFFFFFFF);
-        QueueEntry* entry = BSTLocklessQueue_PtrMultiProdCons_Next_Request(queue->unk48300);
+        WaitForSingleObject(waitHandle, 0xFFFFFFFF);
+        QueueEntry* entry = BSTLocklessQueue_PtrMultiProdCons_Next_Request(unk48300);
         entry->type = 0xc;
         entry->unk08 = 0;
         entry->payload = payload;
-        BSTLocklessQueue_PtrMultiProdCons_Add_Request(queue->queue38100, entry);
-        SetEvent(queue->signalEvent);
+        BSTLocklessQueue_PtrMultiProdCons_Add_Request(queue38100, entry);
+        SetEvent(signalEvent);
         return;
     }
 
-    BSD3DResourceCreator_ReleaseTextureRequested(queue, payload);
+    BSD3DResourceCreator_ReleaseTextureRequested(this, payload);
 }
 }   // namespace ns_BSD3DResourceCreator_AddTextureToRelease
 
@@ -1315,6 +1319,7 @@ struct BSD3DResourceCreator
 	Member48300_Object ResourceRequestQueue_Free;
 	unsigned __int64 RequestAvailable;
 	unsigned __int64 RequestAdded;
+    void AddSRVToRelease(unsigned __int64 auiArg1);
 };
 
 struct Result1
@@ -1331,15 +1336,15 @@ Result1* BSTLocklessQueue_PtrMultiProdCons_Next_Request(void*);
 void BSTLocklessQueue_PtrMultiProdCons_Add_Request(void*, Result1*);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 
-void BSD3DResourceCreator_AddSRVToRelease_Buffer(BSD3DResourceCreator* apThis, unsigned __int64 auiArg1)
+void BSD3DResourceCreator::AddSRVToRelease(unsigned __int64 auiArg1)
 {
-	WaitForSingleObject((void*)apThis->RequestAvailable, (unsigned int)auiArg1 | 0xffffffff);
-	Result1* k483002 = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&apThis->ResourceRequestQueue_Free);
+	WaitForSingleObject((void*)RequestAvailable, (unsigned int)auiArg1 | 0xffffffff);
+	Result1* k483002 = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&ResourceRequestQueue_Free);
 	k483002->u0 = 0xe;
 	k483002->u8 = 0;
 	k483002->u18 = auiArg1;
-	BSTLocklessQueue_PtrMultiProdCons_Add_Request(&apThis->ResourceRequestQueue_Queued, k483002);
-	SetEvent((void*)apThis->RequestAdded);
+	BSTLocklessQueue_PtrMultiProdCons_Add_Request(&ResourceRequestQueue_Queued, k483002);
+	SetEvent((void*)RequestAdded);
 }
 }   // namespace ns_BSD3DResourceCreator_AddSRVToRelease_Buffer
 
@@ -1451,6 +1456,7 @@ struct BSD3DResourceCreator
 	Member48300_Object ResourceRequestQueue_Free;
 	unsigned __int64 RequestAvailable;
 	unsigned __int64 RequestAdded;
+    void AddUAVToRelease(unsigned __int64 auiArg1);
 };
 
 struct Result1
@@ -1469,16 +1475,16 @@ void BSGraphics_Renderer_IncRef_Texture(void*, unsigned __int64);
 void BSTLocklessQueue_PtrMultiProdCons_Add_Request(void*, Result1*);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 
-void BSD3DResourceCreator_AddUAVToRelease_Texture(BSD3DResourceCreator* apThis, unsigned __int64 auiArg1)
+void BSD3DResourceCreator::AddUAVToRelease(unsigned __int64 auiArg1)
 {
-	WaitForSingleObject((void*)apThis->RequestAvailable, (unsigned int)auiArg1 | 0xffffffff);
-	Result1* k483002 = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&apThis->ResourceRequestQueue_Free);
+	WaitForSingleObject((void*)RequestAvailable, (unsigned int)auiArg1 | 0xffffffff);
+	Result1* k483002 = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&ResourceRequestQueue_Free);
 	k483002->u0 = 0x11;
 	k483002->u8 = 0;
 	k483002->u18 = auiArg1;
 	BSGraphics_Renderer_IncRef_Texture(BSGraphics_gRenderer, auiArg1);
-	BSTLocklessQueue_PtrMultiProdCons_Add_Request(&apThis->ResourceRequestQueue_Queued, k483002);
-	SetEvent((void*)apThis->RequestAdded);
+	BSTLocklessQueue_PtrMultiProdCons_Add_Request(&ResourceRequestQueue_Queued, k483002);
+	SetEvent((void*)RequestAdded);
 }
 }   // namespace ns_BSD3DResourceCreator_AddUAVToRelease_Texture
 
@@ -3792,10 +3798,11 @@ struct BSD3DResourceCreator {
   } copyQueue;
   char producerState[0x1c0];
   void *available, *RequestAdded;
+    void ProcessDeferredTextureCopies(ID3D11DeviceContext *context);
 };
 // src: REASONED, copy queued mip ranges before replacing a streamed texture.
-void BSD3DResourceCreator_ProcessDeferredTextureCopies(BSD3DResourceCreator *creator, ID3D11DeviceContext *context) {
-  CopyJob *job = creator->copyQueue.pop();
+void BSD3DResourceCreator::ProcessDeferredTextureCopies(ID3D11DeviceContext *context) {
+  CopyJob *job = copyQueue.pop();
   if (!job)
     return;
   unsigned done = 0;
@@ -3838,15 +3845,15 @@ void BSD3DResourceCreator_ProcessDeferredTextureCopies(BSD3DResourceCreator *cre
       texture->targetMipLevel = static_cast<unsigned char>(job->firstMip);
       job->view = view;
     }
-    WaitForSingleObject(creator->available, ~0ul);
+    WaitForSingleObject(available, ~0ul);
     Request *request =
-        BSTLocklessQueue_PtrMultiProdCons_Next_Request(reinterpret_cast<Pool *>(creator->requestPool));
+        BSTLocklessQueue_PtrMultiProdCons_Next_Request(reinterpret_cast<Pool *>(requestPool));
     request->kind = 13;
     request->owner = 0;
     request->job = job;
-    BSTLocklessQueue_PtrMultiProdCons_Add_Request(reinterpret_cast<JobQueue *>(creator->queue), request);
-    SetEvent(creator->RequestAdded);
-  } while (++done < iMaxNumberOfCopiesPerFrame_uValue_str && (job = creator->copyQueue.pop()) != 0);
+    BSTLocklessQueue_PtrMultiProdCons_Add_Request(reinterpret_cast<JobQueue *>(queue), request);
+    SetEvent(RequestAdded);
+  } while (++done < iMaxNumberOfCopiesPerFrame_uValue_str && (job = copyQueue.pop()) != 0);
 }
 }   // namespace ns_BSD3DResourceCreator_ProcessDeferredTextureCopies
 

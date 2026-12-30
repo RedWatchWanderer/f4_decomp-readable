@@ -200,13 +200,14 @@ struct MovementPlannerAgentDirectControl
     BSSpinLock lock30;   // +0x30
     uint8_t    pad038[0x08];
     uint8_t    field40;  // +0x40
+    uint8_t* GetTargetDirection();
 };
 
 // Locks the object and returns the field at +0x40.  src: reasoned name
-uint8_t* MovementPlannerAgentDirectControl_GetTargetDirection(MovementPlannerAgentDirectControl* self)
+uint8_t* MovementPlannerAgentDirectControl::GetTargetDirection()
 {
-    LockGuard guard(self->lock30);
-    return &self->field40;
+    LockGuard guard(lock30);
+    return &field40;
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_GetTargetDirection
 
@@ -237,13 +238,14 @@ struct MovementPlannerAgentDirectControl
     void* Lock;
     char pad38[0x50 - 0x38];
     float TargetVector_fSpeed;
+    float GetTargetSpeed();
 };
 
-float MovementPlannerAgentDirectControl_GetTargetSpeed(MovementPlannerAgentDirectControl* self)
+float MovementPlannerAgentDirectControl::GetTargetSpeed()
 {
-    ScopedLock lock((void*)&self->Lock);
+    ScopedLock lock((void*)&Lock);
 
-    return self->TargetVector_fSpeed;
+    return TargetVector_fSpeed;
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_GetTargetSpeed
 
@@ -300,13 +302,14 @@ struct MovementPlannerAgentDirectControl
     void* Lock;
     char pad38[0x18];
     float TargetVector_fSpeed;
+    void SetTargetSpeed(float value);
 };
 
-void MovementPlannerAgentDirectControl_SetTargetSpeed(MovementPlannerAgentDirectControl* self, float value)
+void MovementPlannerAgentDirectControl::SetTargetSpeed(float value)
 {
-    ScopedWriteLock lock((void*)&self->Lock);
+    ScopedWriteLock lock((void*)&Lock);
 
-    self->TargetVector_fSpeed = value;
+    TargetVector_fSpeed = value;
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_SetTargetSpeed
 
@@ -1012,15 +1015,16 @@ struct MovementVector
 	unsigned int EulerAngles_z;
 	char pad0c[0x4];
 	float fSpeed;
+    void SetEulerAnglesAndSpeed(NiPoint3* apArg1, float afArg2);
 };
 
-void MovementVector_SetEulerAnglesAndSpeed(MovementVector* apThis, NiPoint3* apArg1, float afArg2)
+void MovementVector::SetEulerAnglesAndSpeed(NiPoint3* apArg1, float afArg2)
 {
-	apThis->u0 = apArg1->u0;
-	apThis->u4 = apArg1->u4;
+	u0 = apArg1->u0;
+	u4 = apArg1->u4;
 	unsigned int v0 = apArg1->z;
-	apThis->EulerAngles_z = v0;
-	apThis->fSpeed = afArg2;
+	EulerAngles_z = v0;
+	fSpeed = afArg2;
 }
 }   // namespace ns_MovementVector_SetEulerAnglesAndSpeed
 

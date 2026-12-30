@@ -424,12 +424,13 @@ struct hknpAtomSolverForceClippedCommand {
     uint32_t unk04;
     uint32_t m_bodyId;
     float m_impulseFactor;
+    void printCommand(void* unused, void* stream);
 };
 
-void hknpAtomSolverForceClippedCommand_printCommand(hknpAtomSolverForceClippedCommand* self, void* unused, void* stream)
+void hknpAtomSolverForceClippedCommand::printCommand(void* unused, void* stream)
 {
     void* result = hkOstream_operator_shl_char_2(stream, "hknpAtomSolverForceClippedCommand factor=");
-    hkOstream_operator_shl_float(result, self->m_impulseFactor);
+    hkOstream_operator_shl_float(result, m_impulseFactor);
 }
 }   // namespace ns_hknpAtomSolverForceClippedCommand_printCommand
 
@@ -468,15 +469,16 @@ struct hknpValidateTriggerEventCommand
     uint32_t unk04;
     uint32_t id0;
     uint32_t id1;
+    void printCommand(void* unused, void* stream) const;
 };
 
 void* hkOstream_operator_shl_char_2(void* stream, const char* text);
 void* hkOstream_operator_shl_uint(void* stream, uint32_t value);
 
-void hknpValidateTriggerEventCommand_printCommand(const hknpValidateTriggerEventCommand* event, void* unused, void* stream)
+void hknpValidateTriggerEventCommand::printCommand(void* unused, void* stream) const
 {
-    uint32_t id1 = event->id1;
-    uint32_t id0 = event->id0;
+    uint32_t id1 = this->id1;
+    uint32_t id0 = this->id0;
     void* result = hkOstream_operator_shl_char_2(stream, str_hknpValidateTriggerEventCommand_id_0);
     result = hkOstream_operator_shl_uint(result, id0);
     result = hkOstream_operator_shl_char_2(result, str_id_1);

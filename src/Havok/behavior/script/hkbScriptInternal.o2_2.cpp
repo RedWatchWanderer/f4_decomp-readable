@@ -12847,18 +12847,19 @@ struct Reader
     uint64_t m_stringbuffer;
     uint64_t m_stringbuffersize;
     uint64_t m_offset;
+    int readBytes(uint64_t unused, uint64_t count);
 };
 
 void hkbInternal_hks_BytecodeReader_Reader_getMore(Reader* stream);
 void hkbInternal_hks_BytecodeReader_Reader_signalError(Reader* stream, const char* message);
 
-int hkbInternal_hks_BytecodeReader_Reader_readBytes_0(Reader* stream, uint64_t unused, uint64_t count)
+int Reader::readBytes(uint64_t unused, uint64_t count)
 {
-    uint64_t available = stream->m_bytesRemaining;
+    uint64_t available = m_bytesRemaining;
     if (available >= count) {
-        stream->m_bufferPos += count;
-        stream->m_bytesRemaining = available - count;
-        stream->m_offset += count;
+        m_bufferPos += count;
+        m_bytesRemaining = available - count;
+        m_offset += count;
         return 1;
     }
 
@@ -12866,21 +12867,21 @@ int hkbInternal_hks_BytecodeReader_Reader_readBytes_0(Reader* stream, uint64_t u
         return 1;
 
     for (;;) {
-        uint64_t remaining = stream->m_bytesRemaining;
+        uint64_t remaining = m_bytesRemaining;
         if (remaining != 0) {
             uint64_t chunk = remaining;
             if (chunk > count)
                 chunk = count;
-            stream->m_bufferPos += chunk;
-            stream->m_offset += chunk;
-            stream->m_bytesRemaining = remaining - chunk;
+            m_bufferPos += chunk;
+            m_offset += chunk;
+            m_bytesRemaining = remaining - chunk;
             count -= chunk;
             if (count == 0)
                 return 1;
         }
-        hkbInternal_hks_BytecodeReader_Reader_getMore(stream);
-        if (stream->m_streamState == 1) {
-            hkbInternal_hks_BytecodeReader_Reader_signalError(stream, "unexpected end");
+        hkbInternal_hks_BytecodeReader_Reader_getMore(this);
+        if (m_streamState == 1) {
+            hkbInternal_hks_BytecodeReader_Reader_signalError(this, "unexpected end");
             return 0;
         }
         if (count == 0)
@@ -13054,15 +13055,16 @@ struct Visitor
     virtual void vf129();
     virtual void vf130();
     virtual void vf131(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_Entry(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf53(apArg2);
-    apArg1->vf92(apArg2);
-    apArg1->vf14(apArg2);
-    apArg1->vf131(apArg2);
+    vf53(apArg2);
+    vf92(apArg2);
+    vf14(apArg2);
+    vf131(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_Entry
 
@@ -13210,15 +13212,16 @@ struct Visitor
     virtual void vf135();
     virtual void vf136();
     virtual void vf137(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_hksInstruction(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf59(apArg2);
-    apArg1->vf98(apArg2);
-    apArg1->vf20(apArg2);
-    apArg1->vf137(apArg2);
+    vf59(apArg2);
+    vf98(apArg2);
+    vf20(apArg2);
+    vf137(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_hksInstruction
 
@@ -13353,15 +13356,16 @@ struct Visitor
     virtual void vf122();
     virtual void vf123();
     virtual void vf124(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_uint(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf46(apArg2);
-    apArg1->vf85(apArg2);
-    apArg1->vf7(apArg2);
-    apArg1->vf124(apArg2);
+    vf46(apArg2);
+    vf85(apArg2);
+    vf7(apArg2);
+    vf124(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_uint
 
@@ -13507,15 +13511,16 @@ struct Visitor
     virtual void vf133();
     virtual void vf134();
     virtual void vf135(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_Method_Array(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf57(apArg2);
-    apArg1->vf96(apArg2);
-    apArg1->vf18(apArg2);
-    apArg1->vf135(apArg2);
+    vf57(apArg2);
+    vf96(apArg2);
+    vf18(apArg2);
+    vf135(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_Method_Array
 
@@ -13649,15 +13654,16 @@ struct Visitor
     virtual void vf121();
     virtual void vf122();
     virtual void vf123(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_InternString(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf45(apArg2);
-    apArg1->vf84(apArg2);
-    apArg1->vf6(apArg2);
-    apArg1->vf123(apArg2);
+    vf45(apArg2);
+    vf84(apArg2);
+    vf6(apArg2);
+    vf123(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_InternString
 
@@ -13804,15 +13810,16 @@ struct Visitor
     virtual void vf134();
     virtual void vf135();
     virtual void vf136(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_HksObject(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf58(apArg2);
-    apArg1->vf97(apArg2);
-    apArg1->vf19(apArg2);
-    apArg1->vf136(apArg2);
+    vf58(apArg2);
+    vf97(apArg2);
+    vf19(apArg2);
+    vf136(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_HksObject
 
@@ -13945,15 +13952,16 @@ struct Visitor
     virtual void vf120();
     virtual void vf121();
     virtual void vf122(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_LocalInfo(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf44(apArg2);
-    apArg1->vf83(apArg2);
-    apArg1->vf5(apArg2);
-    apArg1->vf122(apArg2);
+    vf44(apArg2);
+    vf83(apArg2);
+    vf5(apArg2);
+    vf122(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_LocalInfo
 
@@ -14097,15 +14105,16 @@ struct Visitor
     virtual void vf131();
     virtual void vf132();
     virtual void vf133(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_CallStack(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf55(apArg2);
-    apArg1->vf94(apArg2);
-    apArg1->vf16(apArg2);
-    apArg1->vf133(apArg2);
+    vf55(apArg2);
+    vf94(apArg2);
+    vf16(apArg2);
+    vf133(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_CallStack
 
@@ -14257,15 +14266,16 @@ struct Visitor
     virtual void vf139();
     virtual void vf140();
     virtual void vf141(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ApiStack(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf63(apArg2);
-    apArg1->vf102(apArg2);
-    apArg1->vf24(apArg2);
-    apArg1->vf141(apArg2);
+    vf63(apArg2);
+    vf102(apArg2);
+    vf24(apArg2);
+    vf141(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ApiStack
 
@@ -14691,15 +14701,16 @@ struct Visitor
     virtual void vf144();
     virtual void vf145();
     virtual void vf146(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_GreyStack(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf68(apArg2);
-    apArg1->vf107(apArg2);
-    apArg1->vf30(apArg2);
-    apArg1->vf146(apArg2);
+    vf68(apArg2);
+    vf107(apArg2);
+    vf30(apArg2);
+    vf146(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_GreyStack
 
@@ -15657,15 +15668,16 @@ struct Visitor
     virtual void vf138();
     virtual void vf139();
     virtual void vf140(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_hkbInternal_HksObject(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf62(apArg2);
-    apArg1->vf101(apArg2);
-    apArg1->vf23(apArg2);
-    apArg1->vf140(apArg2);
+    vf62(apArg2);
+    vf101(apArg2);
+    vf23(apArg2);
+    vf140(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_HksObject
 
@@ -15797,15 +15809,16 @@ struct Visitor
     virtual void vf119();
     virtual void vf120();
     virtual void vf121(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_Method_LocalInfo(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf43(apArg2);
-    apArg1->vf82(apArg2);
-    apArg1->vf4(apArg2);
-    apArg1->vf121(apArg2);
+    vf43(apArg2);
+    vf82(apArg2);
+    vf4(apArg2);
+    vf121(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_Method_LocalInfo
 
@@ -16169,15 +16182,16 @@ struct Visitor
     virtual void vf136();
     virtual void vf137();
     virtual void vf138(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_HksClosure(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf60(apArg2);
-    apArg1->vf99(apArg2);
-    apArg1->vf21(apArg2);
-    apArg1->vf138(apArg2);
+    vf60(apArg2);
+    vf99(apArg2);
+    vf21(apArg2);
+    vf138(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_HksClosure
 
@@ -16307,15 +16321,16 @@ struct Visitor
     virtual void vf117();
     virtual void vf118();
     virtual void vf119(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ProtoList(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf41(apArg2);
-    apArg1->vf80(apArg2);
-    apArg1->vf2(apArg2);
-    apArg1->vf119(apArg2);
+    vf41(apArg2);
+    vf80(apArg2);
+    vf2(apArg2);
+    vf119(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ProtoList
 
@@ -16453,15 +16468,16 @@ struct Visitor
     virtual void vf125();
     virtual void vf126();
     virtual void vf127(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_CClosure(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf49(apArg2);
-    apArg1->vf88(apArg2);
-    apArg1->vf10(apArg2);
-    apArg1->vf127(apArg2);
+    vf49(apArg2);
+    vf88(apArg2);
+    vf10(apArg2);
+    vf127(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_CClosure
 
@@ -16615,15 +16631,16 @@ struct Visitor
     virtual void vf128();
     virtual void vf129();
     virtual void vf130(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_State(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf52(apArg2);
-    apArg1->vf91(apArg2);
-    apArg1->vf13(apArg2);
-    apArg1->vf130(apArg2);
+    vf52(apArg2);
+    vf91(apArg2);
+    vf13(apArg2);
+    vf130(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_State
 
@@ -16763,15 +16780,16 @@ struct Visitor
     virtual void vf127();
     virtual void vf128();
     virtual void vf129(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_Table(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf51(apArg2);
-    apArg1->vf90(apArg2);
-    apArg1->vf12(apArg2);
-    apArg1->vf129(apArg2);
+    vf51(apArg2);
+    vf90(apArg2);
+    vf12(apArg2);
+    vf129(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_Table
 
@@ -16908,15 +16926,16 @@ struct Visitor
     virtual void vf124();
     virtual void vf125();
     virtual void vf126(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_Userdata(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf48(apArg2);
-    apArg1->vf87(apArg2);
-    apArg1->vf9(apArg2);
-    apArg1->vf126(apArg2);
+    vf48(apArg2);
+    vf87(apArg2);
+    vf9(apArg2);
+    vf126(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_Userdata
 
@@ -17059,15 +17078,16 @@ struct Visitor
     virtual void vf130();
     virtual void vf131();
     virtual void vf132(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_ResumeStack(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf54(apArg2);
-    apArg1->vf93(apArg2);
-    apArg1->vf15(apArg2);
-    apArg1->vf132(apArg2);
+    vf54(apArg2);
+    vf93(apArg2);
+    vf15(apArg2);
+    vf132(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_ResumeStack
 
@@ -17494,15 +17514,16 @@ struct Visitor
     virtual void vf145();
     virtual void vf146();
     virtual void vf147(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_WeakStack(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf69(apArg2);
-    apArg1->vf108(apArg2);
-    apArg1->vf31(apArg2);
-    apArg1->vf147(apArg2);
+    vf69(apArg2);
+    vf108(apArg2);
+    vf31(apArg2);
+    vf147(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_WeakStack
 
@@ -18407,15 +18428,16 @@ struct Visitor
     virtual void vf132();
     virtual void vf133();
     virtual void vf134(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_CallStack(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf56(apArg2);
-    apArg1->vf95(apArg2);
-    apArg1->vf17(apArg2);
-    apArg1->vf134(apArg2);
+    vf56(apArg2);
+    vf95(apArg2);
+    vf17(apArg2);
+    vf134(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_CallStack
 
@@ -18568,15 +18590,16 @@ struct Visitor
     virtual void vf140();
     virtual void vf141();
     virtual void vf142(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_GarbageCollector(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf64(apArg2);
-    apArg1->vf103(apArg2);
-    apArg1->vf25(apArg2);
-    apArg1->vf142(apArg2);
+    vf64(apArg2);
+    vf103(apArg2);
+    vf25(apArg2);
+    vf142(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_GarbageCollector
 
@@ -19229,15 +19252,16 @@ struct Visitor
     virtual void vf141();
     virtual void vf142();
     virtual void vf143(void*);
+    void visit_item(void* apArg2);
 };
 
 
-void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_MemoryManager(Visitor* apArg1, void* apArg2)
+void Visitor::visit_item(void* apArg2)
 {
-    apArg1->vf65(apArg2);
-    apArg1->vf104(apArg2);
-    apArg1->vf26(apArg2);
-    apArg1->vf143(apArg2);
+    vf65(apArg2);
+    vf104(apArg2);
+    vf26(apArg2);
+    vf143(apArg2);
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_MemoryManager
 
@@ -23316,17 +23340,18 @@ struct Breakpoint
 {
     uint8_t pad0[0x420];
     int m_line; // +0x420
+    bool Matches(void* apArg2, int apArg3);
 };
 
 unsigned char hkbInternal_hks_Breakpoint_SameFileAs(Breakpoint*, void*, int);
 
-bool hkbInternal_hks_Breakpoint_Matches(Breakpoint* apArg1, void* apArg2, int apArg3)
+bool Breakpoint::Matches(void* apArg2, int apArg3)
 {
-    if (apArg3 != apArg1->m_line)
+    if (apArg3 != m_line)
     {
         return 0;
     }
-    return ((hkbInternal_hks_Breakpoint_SameFileAs(apArg1, apArg2, apArg3)) != 0);
+    return ((hkbInternal_hks_Breakpoint_SameFileAs(this, apArg2, apArg3)) != 0);
 }
 }   // namespace ns_hkbInternal_hks_Breakpoint_Matches
 
@@ -23372,15 +23397,16 @@ struct LuaTableIterator
     void* m_table_m_state; // +0x0
     uint8_t pad8[0x20];
     unsigned char m28; // +0x28
+    void Reset();
 };
 
 void hkbInternal_LuaPlus_LuaObject_AssignNil(void*, void*);
 void hkbInternal_LuaPlus_LuaTableIterator_Next(void*);
 
-void hkbInternal_LuaPlus_LuaTableIterator_Reset(LuaTableIterator* apArg1)
+void LuaTableIterator::Reset()
 {
-    hkbInternal_LuaPlus_LuaObject_AssignNil(&apArg1->m28, apArg1->m_table_m_state);
-    hkbInternal_LuaPlus_LuaTableIterator_Next(apArg1);
+    hkbInternal_LuaPlus_LuaObject_AssignNil(&m28, m_table_m_state);
+    hkbInternal_LuaPlus_LuaTableIterator_Next(this);
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaTableIterator_Reset
 
@@ -24116,16 +24142,17 @@ struct CompilerFuncObject
     uint8_t pad0[0xae10];
     void* m_acceptor; // +0xae10
     unsigned char mae18; // +0xae18
+    void compile(void* apArg2);
 };
 
 void hkbInternal_hks_runProtectedAndFixStack(void*, void (*)(), void*, int);
 void hkbInternal_hks_CompilerFuncInner();
 
-void hkbInternal_hks_CompilerFuncObject_compile(CompilerFuncObject* apArg1, void* apArg2)
+void CompilerFuncObject::compile(void* apArg2)
 {
     StackObj20 tmp;
-    tmp.m0 = &apArg1->mae18;
-    tmp.m8 = apArg1->m_acceptor;
+    tmp.m0 = &mae18;
+    tmp.m8 = m_acceptor;
     hkbInternal_hks_runProtectedAndFixStack(apArg2, hkbInternal_hks_CompilerFuncInner, &tmp, 1);
 }
 }   // namespace ns_hkbInternal_hks_CompilerFuncObject_compile
@@ -25592,11 +25619,12 @@ struct lua_State
 struct NodeB
 {
     void* nodes[14];
+    void destroy(lua_State* state);
 };
 
-void hkbInternal_hks_GettableProfiler_NodeB_destroy(NodeB* object, lua_State* state)
+void NodeB::destroy(lua_State* state)
 {
-    void** slot = object->nodes;
+    void** slot = nodes;
     uint64_t count = 14;
     do
     {

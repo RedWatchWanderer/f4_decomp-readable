@@ -2812,12 +2812,13 @@ struct MagicCaster
 {
     uint8_t unk00[0x30];
     uint32_t eState; // 0x30
+    uint32_t QMagicCasterState() const;
 };
 
 // Returns the 32-bit field at offset 0x30.
-uint32_t MagicCaster_QMagicCasterState(const MagicCaster* object)
+uint32_t MagicCaster::QMagicCasterState() const
 {
-    return object->eState;
+    return eState;
 }
 }   // namespace ns_MagicCaster_QMagicCasterState
 

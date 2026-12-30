@@ -46,6 +46,7 @@ struct NiStringExtraData
 {
 	char pad00[0x18];
 	Member18_Object k18;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct BSFixedString
@@ -62,10 +63,10 @@ struct Arg1
 void NiExtraData_CopyMembers();
 void BSFixedString_operator_assign(void*, void*);
 
-void NiStringExtraData_CopyMembers(NiStringExtraData* apThis, Arg1* apArg1)
+void NiStringExtraData::CopyMembers(Arg1* apArg1)
 {
 	NiExtraData_CopyMembers();
-	BSFixedString_operator_assign(&apArg1->k18, &apThis->k18);
+	BSFixedString_operator_assign(&apArg1->k18, &k18);
 }
 }   // namespace ns_NiStringExtraData_CopyMembers
 

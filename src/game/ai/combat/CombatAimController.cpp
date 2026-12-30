@@ -839,20 +839,22 @@ public:
     int32_t hTarget;
     uint8_t pad28[0xc];
     uint32_t Flags;
+public:
+    void TargetChanged();
 };
 
-void CombatAimController_TargetChanged(CombatAimController* self)
+void CombatAimController::TargetChanged()
 {
-    if (self->hTarget != 0)
+    if (hTarget != 0)
         return;
 
-    uint32_t value = self->Flags;
+    uint32_t value = Flags;
     if ((static_cast<uint8_t>(~(value >> 1)) & 1) == 0)
         return;
 
-    uint32_t& flagsRef = self->Flags;
+    uint32_t& flagsRef = Flags;
     flagsRef = value & 0xffffffdf;
-    self->OnFlagsCleared();
+    OnFlagsCleared();
 }
 }   // namespace ns_CombatAimController_TargetChanged
 
@@ -864,15 +866,16 @@ class ForwardTarget;
 struct CombatAimController {
     uint8_t unk00[0x10];
     ForwardTarget* pCombatController;   // 10
+    void Register();
 };
 
 void CombatController_AddAimController(ForwardTarget* target, CombatAimController* owner);   // the target's handling of the owner
 
 // src: the function's name is not known. Passes the owner to its +0x10 target (CombatController_AddAimController) when it has one.
-void CombatAimController_Register(CombatAimController* owner)
+void CombatAimController::Register()
 {
-    if (owner->pCombatController) {
-        CombatController_AddAimController(owner->pCombatController, owner);
+    if (pCombatController) {
+        CombatController_AddAimController(pCombatController, this);
     }
 }
 }   // namespace ns_CombatAimController_Register
@@ -885,15 +888,16 @@ class ForwardTarget;
 struct CombatAimController {
     uint8_t unk00[0x10];
     ForwardTarget* pCombatController;   // 10
+    void Unregister();
 };
 
 void CombatController_RemoveAimController(ForwardTarget* target, CombatAimController* owner);   // the target's handling of the owner
 
 // src: the function's name is not known. Passes the owner to its +0x10 target (CombatController_RemoveAimController) when it has one.
-void CombatAimController_Unregister(CombatAimController* owner)
+void CombatAimController::Unregister()
 {
-    if (owner->pCombatController) {
-        CombatController_RemoveAimController(owner->pCombatController, owner);
+    if (pCombatController) {
+        CombatController_RemoveAimController(pCombatController, this);
     }
 }
 }   // namespace ns_CombatAimController_Unregister
@@ -2773,30 +2777,31 @@ struct CombatProjectileAimController {
   char varianceState[0x10];
   float fAimVariance;
   bool hasFlag(unsigned bit) const { return ((Flags >> bit) & 1) != 0; }
+    void CalculateAimOffset(Actor *actor, const NiPoint3 &location, int slot);
 };
-void CombatProjectileAimController_CalculateAimOffset(CombatProjectileAimController *aim, Actor *actor, const NiPoint3 &location,
+void CombatProjectileAimController::CalculateAimOffset(Actor *actor, const NiPoint3 &location,
                    int slot) {
-  if (aim->hasFlag(6))
+  if (hasFlag(6))
     return;
-  aim->AimOffset = NiPoint3_ZERO;
-  if (!actor || aim->fAimVariance <= 0.0f)
+  AimOffset = NiPoint3_ZERO;
+  if (!actor || fAimVariance <= 0.0f)
     return;
   float scale = pCombatAimProjectileVarianceMultArray[slot]->value;
-  if (slot && !aim->hasFlag(15) &&
-      (aim->target - aim->origin).lengthSquared() >
+  if (slot && !hasFlag(15) &&
+      (target - origin).lengthSquared() >
           fCombatAimProjectileAdjacentLocationDistance_uValue_str * fCombatAimProjectileAdjacentLocationDistance_uValue_str) {
     int adjacent = 3;
     if (slot == 3)
       adjacent = BSRandom_UnsignedInt() < 0x7fffffffu ? 2 : 4;
     NiPoint3 adjacentPoint = CombatUtilities_GetTargetAttackOffset(actor, adjacent);
     NiPoint3 delta = adjacentPoint - location;
-    float blend = BSRandom_Float(0.0f, fCombatAimProjectileVarianceLocationMult_uValue_str * aim->fAimVariance);
+    float blend = BSRandom_Float(0.0f, fCombatAimProjectileVarianceLocationMult_uValue_str * fAimVariance);
     float weight = 1.0f - blend;
-    aim->AimOffset += delta * blend;
+    AimOffset += delta * blend;
     scale = weight * scale + blend * pCombatAimProjectileVarianceMultArray[adjacent]->value;
   }
-  float spread = Actor_GetWidth(actor) * (scale * aim->fAimVariance) * 0.5f;
-  aim->AimOffset +=
+  float spread = Actor_GetWidth(actor) * (scale * fAimVariance) * 0.5f;
+  AimOffset +=
       NiPoint3(BSRandom_Float(-spread, spread), BSRandom_Float(-spread, spread),
                BSRandom_Float(-spread, spread));
 }
@@ -8593,10 +8598,11 @@ struct CombatTargetPtr {
     uint64_t spObject;
     uint64_t pObject;
     void* pActor;
+    void* QActor();
 };
 
-void* CombatTargetPtr_QActor(CombatTargetPtr* self) {
-    return self->pActor;
+void* CombatTargetPtr::QActor() {
+    return pActor;
 }
 }   // namespace ns_CombatTargetPtr_QActor
 
@@ -8605,12 +8611,13 @@ namespace ns_CombatInventory_QActorExtents {
 struct CombatInventory {
     void* pCombatController; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; int f1b8;
     float fActorExtents;
+    float QActorExtents();
 };
 
 // src: reasoned - field accessor at offset 0x1bc
-float CombatInventory_QActorExtents(CombatInventory* self)
+float CombatInventory::QActorExtents()
 {
-    return self->fActorExtents;
+    return fActorExtents;
 }
 }   // namespace ns_CombatInventory_QActorExtents
 
@@ -8667,10 +8674,11 @@ struct CombatState {
     uint64_t pCombatController;
     uint32_t unk20;
     uint8_t bTargetInvestigated;
+    unsigned int QTargetInvestigated();
 };
 
-unsigned int CombatState_QTargetInvestigated(CombatState* self) {
-    return self->bTargetInvestigated;
+unsigned int CombatState::QTargetInvestigated() {
+    return bTargetInvestigated;
 }
 }   // namespace ns_CombatState_QTargetInvestigated
 
@@ -8705,10 +8713,11 @@ struct CombatState {
     uint64_t unk20;
     uint64_t unk28;
     uint8_t unk30;
+    void* QTargetLastSeenLocation();
 };
 
-void* CombatState_QTargetLastSeenLocation(CombatState* self) {
-    return &self->unk30;
+void* CombatState::QTargetLastSeenLocation() {
+    return &unk30;
 }
 }   // namespace ns_CombatState_QTargetLastSeenLocation
 
@@ -8724,10 +8733,11 @@ struct CombatState {
     uint64_t unk30;
     uint32_t TargetLastSeenLocation_z;
     uint8_t unk3C;
+    void* QTargetLastVisibleLocation();
 };
 
-void* CombatState_QTargetLastVisibleLocation(CombatState* self) {
-    return &self->unk3C;
+void* CombatState::QTargetLastVisibleLocation() {
+    return &unk3C;
 }
 }   // namespace ns_CombatState_QTargetLastVisibleLocation
 
@@ -8741,10 +8751,11 @@ struct CombatState {
     uint16_t unk20;
     uint8_t bTargetKnown;
     uint8_t bTargetSuspected;
+    unsigned int QTargetSuspected();
 };
 
-unsigned int CombatState_QTargetSuspected(CombatState* self) {
-    return self->bTargetSuspected;
+unsigned int CombatState::QTargetSuspected() {
+    return bTargetSuspected;
 }
 }   // namespace ns_CombatState_QTargetSuspected
 

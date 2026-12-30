@@ -159,13 +159,14 @@ struct hknpTyremarksWheel
     int32_t currentEntry;
     int32_t numEntries;
     hknpTyremarkPoint* entries;
+    void addTyremarkPoint(hknpTyremarkPoint& point);
 };
 
-void hknpTyremarksWheel_addTyremarkPoint(hknpTyremarksWheel* object, hknpTyremarkPoint& point)
+void hknpTyremarksWheel::addTyremarkPoint(hknpTyremarkPoint& point)
 {
-    int32_t count = object->numEntries;
-    int32_t index = object->currentEntry;
-    hknpTyremarkPoint* entries = object->entries;
+    int32_t count = numEntries;
+    int32_t index = currentEntry;
+    hknpTyremarkPoint* entries = this->entries;
     __m128 zero = _mm_setzero_ps();
     int32_t slot = ((count - 1) + index) % count;
     hknpTyremarkPoint& previous = entries[slot];
@@ -181,7 +182,7 @@ void hknpTyremarksWheel_addTyremarkPoint(hknpTyremarksWheel* object, hknpTyremar
     hknpTyremarkPoint& destination = entries[index];
     destination.unknown000 = point.unknown000;
     destination.unknown010 = point.unknown010;
-    object->currentEntry = (object->currentEntry + 1) % object->numEntries;
+    currentEntry = (currentEntry + 1) % numEntries;
 }
 }   // namespace ns_hknpTyremarksWheel_addTyremarkPoint
 
@@ -200,12 +201,13 @@ struct hknpTyremarksWheel
     int32_t m_currentPosition;
     int32_t m_numPoints;
     hknpTyremarkPoint* m_tyremarkPoints;
+    const hknpTyremarkPoint& getTyremarkPoint(int point) const;
 };
 
-const hknpTyremarkPoint& hknpTyremarksWheel_getTyremarkPoint(const hknpTyremarksWheel* wheel, int point)
+const hknpTyremarkPoint& hknpTyremarksWheel::getTyremarkPoint(int point) const
 {
-    int32_t index = (wheel->m_currentPosition + point) % wheel->m_numPoints;
-    return wheel->m_tyremarkPoints[index];
+    int32_t index = (m_currentPosition + point) % m_numPoints;
+    return m_tyremarkPoints[index];
 }
 }   // namespace ns_hknpTyremarksWheel_getTyremarkPoint
 

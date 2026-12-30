@@ -206,11 +206,12 @@ struct BGSTerrainManager {
     void* unk00;
     void* pWorld;
     SearchNode* pRootNode;
+    void* GetDiffuseTextureForPoint(void* context);
 };
 
 // Resolves the owner's primary node through the lookup helper and reads its payload.
-void* BGSTerrainManager_GetDiffuseTextureForPoint(BGSTerrainManager* owner, void* context) {
-    SearchNode* node = owner->pRootNode;
+void* BGSTerrainManager::GetDiffuseTextureForPoint(void* context) {
+    SearchNode* node = pRootNode;
     if (node) {
         SearchNode* found = BGSTerrainNode_GetChunkForPoint(node, context, false);
         if (found) {
@@ -229,14 +230,15 @@ struct BGSTerrainManager
 {
 	char pad00[0x10];
 	unsigned __int64 pRootNode;
+    unsigned int GetNormalTextureForPoint(unsigned __int64 auiArg1);
 };
 
 unsigned __int64 BGSTerrainNode_GetChunkForPoint(unsigned __int64, unsigned __int64, unsigned int);
 unsigned int BGSTerrainChunk_GetTexture(unsigned __int64, unsigned int);
 
-unsigned int BGSTerrainManager_GetNormalTextureForPoint(BGSTerrainManager* apThis, unsigned __int64 auiArg1)
+unsigned int BGSTerrainManager::GetNormalTextureForPoint(unsigned __int64 auiArg1)
 {
-	unsigned __int64 u102 = apThis->pRootNode;
+	unsigned __int64 u102 = pRootNode;
 	if (u102)
 	{
 	unsigned __int64 chunkForPoint = BGSTerrainNode_GetChunkForPoint(u102, auiArg1, 0);
@@ -259,11 +261,12 @@ struct BGSTerrainManager
 {
     uint8_t unknown000[0x10];
     void* pRootNode;
+    void* GetChunkForPoint();
 };
 
-void* BGSTerrainManager_GetChunkForPoint(BGSTerrainManager* object)
+void* BGSTerrainManager::GetChunkForPoint()
 {
-    void* field = object->pRootNode;
+    void* field = pRootNode;
     if (field)
         return BGSTerrainNode_GetChunkForPoint(field);
     return nullptr;
@@ -279,6 +282,7 @@ struct BGSTerrainManager
 {
 	char pad00[0x10];
 	unsigned __int64 pRootNode;
+    unsigned int GetNodeForPoint(unsigned __int64 auiArg1, Arg2* apArg2);
 };
 
 struct Arg2
@@ -288,9 +292,9 @@ struct Arg2
 
 unsigned int BGSTerrainNode_GetNodeForPoint(unsigned __int64, unsigned __int64, unsigned int);
 
-unsigned int BGSTerrainManager_GetNodeForPoint(BGSTerrainManager* apThis, unsigned __int64 auiArg1, Arg2* apArg2)
+unsigned int BGSTerrainManager::GetNodeForPoint(unsigned __int64 auiArg1, Arg2* apArg2)
 {
-	unsigned __int64 u102 = apThis->pRootNode;
+	unsigned __int64 u102 = pRootNode;
 	if (u102)
 	{
 	return BGSTerrainNode_GetNodeForPoint(u102, auiArg1, apArg2->u0);
@@ -308,11 +312,12 @@ struct BGSTerrainManager
 {
     uint8_t unknown000[0x10];
     void* pRootNode;
+    void* GetTreeBlockForPoint();
 };
 
-void* BGSTerrainManager_GetTreeBlockForPoint(BGSTerrainManager* object)
+void* BGSTerrainManager::GetTreeBlockForPoint()
 {
-    void* field = object->pRootNode;
+    void* field = pRootNode;
     if (field)
         return BGSTerrainNode_GetTreeBlockForPoint(field);
     return nullptr;
@@ -414,6 +419,7 @@ struct BGSTerrainManager
 {
 	char pad00[0x10];
 	unsigned __int64 pRootNode;
+    void UpdateMultiBoundVisibility(NiCamera* apArg1);
 };
 
 struct Localm1a8
@@ -441,13 +447,13 @@ void BGSTerrainChunk_UpdateMultiBoundVisibility(NiCamera*, void*);
 void BGSDistantObjectBlock_UpdateMultiBoundVisibility(NiCamera*, void*);
 void BSCullingProcess_dtor(void*);
 
-void BGSTerrainManager_UpdateMultiBoundVisibility(BGSTerrainManager* apThis, NiCamera* apArg1)
+void BGSTerrainManager::UpdateMultiBoundVisibility(NiCamera* apArg1)
 {
 	Localm1a8 kLocalm1a8;
 	unsigned char enabled = BSPreCulledObjects_QEnabled();
 	if (!(unsigned char)enabled)
 	{
-	if (apThis->pRootNode)
+	if (pRootNode)
 	{
 	BSCullingProcess_ctor(&kLocalm1a8, 0);
 	kLocalm1a8.p18 = apArg1;
@@ -698,17 +704,18 @@ struct BGSTerrainManager
 {
 	char pad00[0x10];
 	unsigned __int64 pRootNode;
+    void LoadMap();
 };
 
 void BGSTerrainNode_RefreshSettings();
 unsigned __int64 BGSTerrainChunk_AllocateStaticData();
 void BGSTerrainNode_LoadMapData(unsigned __int64);
 
-void BGSTerrainManager_LoadMap(BGSTerrainManager* apThis)
+void BGSTerrainManager::LoadMap()
 {
 	BGSTerrainNode_RefreshSettings();
 	unsigned __int64 allocateStaticData = BGSTerrainChunk_AllocateStaticData();
-	unsigned __int64 u102 = apThis->pRootNode;
+	unsigned __int64 u102 = pRootNode;
 	if (u102)
 	{
 	unsigned __int64 v1 = allocateStaticData;
@@ -931,19 +938,20 @@ struct BGSTerrainManager
 	unsigned int u35;
 	unsigned char ActiveCullState_bCullInstanced;
 	unsigned char bCullActive;
+    void RestoreCullState();
 };
 #pragma pack(pop)
 
 unsigned __int64 BGSTerrainManager_SetupActiveCullState();
 
-void BGSTerrainManager_RestoreCullState(BGSTerrainManager* apThis)
+void BGSTerrainManager::RestoreCullState()
 {
-	apThis->u35 = apThis->u30;
-	apThis->ActiveCullState_bCullInstanced = (unsigned char)apThis->SavedCullState_bCullInstanced;
-	unsigned char u342 = apThis->SavedCullState_bCullInstanced;
+	u35 = u30;
+	ActiveCullState_bCullInstanced = (unsigned char)SavedCullState_bCullInstanced;
+	unsigned char u342 = SavedCullState_bCullInstanced;
 	unsigned __int64 setupActiveCullState = BGSTerrainManager_SetupActiveCullState();
 	unsigned __int64 v1 = setupActiveCullState;
-	apThis->bCullActive = 0;
+	bCullActive = 0;
 }
 }   // namespace ns_BGSTerrainManager_RestoreCullState
 
@@ -1002,11 +1010,12 @@ struct BGSTerrainManager
     uint64_t pChildNodeBufferStart;
     uint8_t unknown0c0[0x8];
     uint64_t pChildNodeBufferEnd;
+    bool QNodeIsFromBuffer(uint64_t value) const;
 };
 
-bool BGSTerrainManager_QNodeIsFromBuffer(const BGSTerrainManager* object, uint64_t value)
+bool BGSTerrainManager::QNodeIsFromBuffer(uint64_t value) const
 {
-    if (value >= object->pChildNodeBufferStart && value < object->pChildNodeBufferEnd)
+    if (value >= pChildNodeBufferStart && value < pChildNodeBufferEnd)
         return true;
     return false;
 }
@@ -1260,12 +1269,13 @@ struct BGSTerrainManager {
     uint8_t* pChildNodeBufferStart;     // +0xb8
     uint8_t* pChildNodeBufferCurr;    // +0xc0
     uint8_t* pChildNodeBufferEnd;    // +0xc8
+    uint8_t* InitChildNodeBuffer();
 };
 
-uint8_t* BGSTerrainManager_InitChildNodeBuffer(BGSTerrainManager* self)
+uint8_t* BGSTerrainManager::InitChildNodeBuffer()
 {
-    uint32_t size = self->iRootLevel;
-    uint32_t cap = self->iMinLevel;
+    uint32_t size = iRootLevel;
+    uint32_t cap = iMinLevel;
     uint32_t d = 4;
     uint32_t n = d - 3;
     if (size > cap) {
@@ -1275,13 +1285,13 @@ uint8_t* BGSTerrainManager_InitChildNodeBuffer(BGSTerrainManager* self)
             d <<= 2;
         } while (size > cap);
     }
-    self->uiTotalChildNodes = n;
+    uiTotalChildNodes = n;
     uint32_t bytes = n * 5 * 16;
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     uint8_t* p = (uint8_t*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
-    self->pChildNodeBufferStart = p;
-    self->pChildNodeBufferCurr = p + 0x50;
-    self->pChildNodeBufferEnd = p + bytes;
+    pChildNodeBufferStart = p;
+    pChildNodeBufferCurr = p + 0x50;
+    pChildNodeBufferEnd = p + bytes;
     return p;
 }
 }   // namespace ns_BGSTerrainManager_InitChildNodeBuffer

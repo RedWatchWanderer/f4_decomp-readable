@@ -406,6 +406,7 @@ struct Manager {
     uint8_t m_pad00[0x08];
     BSTArrayHeapAllocator m_kAllocator;   // +0x08
     BSTArrayBase m_kBase;                 // +0x18
+    void RemoveAtChecked(uint32_t index);
 };
 
 // Saves the thread's allocation tag for the duration of the call.
@@ -416,23 +417,23 @@ struct TagScope {
 
 // Erases the element at the given index, compacting the tail.
 // src: reasoned name
-void Hazard_Manager_RemoveAtChecked(Manager* self, uint32_t index)
+void Manager::RemoveAtChecked(uint32_t index)
 {
     TagScope scope;
     scope.savedTag = etMemContextS;
     etMemContextS = 0x5b;
 
-    BSPointerHandleManagerInterface_Hazard_HandleManager_Destroy(&((Element*)self->m_kAllocator.data)[index].m_uHandle);
+    BSPointerHandleManagerInterface_Hazard_HandleManager_Destroy(&((Element*)m_kAllocator.data)[index].m_uHandle);
 
-    uint32_t size = self->m_kBase.size;
+    uint32_t size = m_kBase.size;
     uint32_t count = 1;
     uint32_t remaining = size - index - 1;
     if (remaining < count)
         count = remaining;
 
-    self->m_kBase.MoveItems(self->m_kAllocator.data, index, size - count, count,
+    m_kBase.MoveItems(m_kAllocator.data, index, size - count, count,
                             sizeof(Element));
-    --self->m_kBase.size;
+    --m_kBase.size;
 
     etMemContextS = scope.savedTag;
 }
@@ -938,6 +939,7 @@ struct Hazard {
 
     inline bool IsBit1() const { return (flags.raw >> 1) & 1; }
     inline bool IsFlag20() const { return (flags10 >> 5) & 1; }
+    void Update(float afDelta);
 };
 
 struct VTable {
@@ -946,45 +948,45 @@ struct VTable {
 };
 
 // src: PC_PDB_2019 0x140fbb980
-void Hazard_Update(Hazard* self, float afDelta)
+void Hazard::Update(float afDelta)
 {
-    if (!Hazard_CheckInit3D(self))
+    if (!Hazard_CheckInit3D(this))
         return;
 
-    if (self->IsBit1()) {
-        if (self->IsFlag20())
+    if (IsBit1()) {
+        if (IsFlag20())
             return;
-        VTable* vt = *(VTable**)self;
-        vt->Virtual(self, true);
+        VTable* vt = *(VTable**)this;
+        vt->Virtual(this, true);
         return;
     }
 
-    TaskQueueInterface_QueueUpdateHazardLight(TaskQueueInterface_pInstance, self, afDelta);
+    TaskQueueInterface_QueueUpdateHazardLight(TaskQueueInterface_pInstance, this, afDelta);
 
-    if ((bool)(self->flags.raw & 1)) {
-        self->fAge += afDelta;
-        if (self->fAge > self->fLifetime)
-            self->flags.bits.bit1 = 1;
+    if ((bool)(flags.raw & 1)) {
+        fAge += afDelta;
+        if (fAge > fLifetime)
+            flags.bits.bit1 = 1;
         return;
     }
 
-    if (self->fLifetime > 0.0f && !(self->fLifetime >= self->fAge))
-        Hazard_Kill(self);
+    if (fLifetime > 0.0f && !(fLifetime >= fAge))
+        Hazard_Kill(this);
 
     float delta = afDelta;
-    self->fAge = delta + self->fAge;
-    self->fTargetTimer = delta + self->fTargetTimer;
+    fAge = delta + fAge;
+    fTargetTimer = delta + fTargetTimer;
 
-    if (!(self->fTargetTimer >= *(float*)((char*)self->pHazard + 0xd0)))
+    if (!(fTargetTimer >= *(float*)((char*)pHazard + 0xd0)))
         return;
 
-    void* cell = self->pParentCell;
+    void* cell = pParentCell;
     if (!cell)
         return;
     if (*(uint8_t*)((char*)cell + 0x44) != 8)
         return;
-    self->fTargetTimer = 0.0f;
-    Hazard_FindTargets(self);
+    fTargetTimer = 0.0f;
+    Hazard_FindTargets(this);
 }
 }   // namespace ns_Hazard_Update
 
@@ -1851,6 +1853,7 @@ struct Hazard
     BGSHazard* pHazard; // +0x130
     uint8_t pad138[0x10];
     unsigned int uiFlags; // +0x148
+    void HandleInitializeHazard3D();
 };
 
 struct BGSHazard
@@ -1945,22 +1948,22 @@ static inline void ReleaseRef(hkReferencedObject* obj)
 
 typedef Object3* (*Get3DFn)(Hazard*);
 
-void Hazard_HandleInitializeHazard3D(Hazard* apThis)
+void Hazard::HandleInitializeHazard3D()
 {
-    apThis->uiFlags |= 4;
-    Hazard* cell = apThis->pParentCell;
-    Object3* p3D = ((Get3DFn)(*(void***)apThis)[0x8c])(apThis);
+    uiFlags |= 4;
+    Hazard* cell = pParentCell;
+    Object3* p3D = ((Get3DFn)(*(void***)this)[0x8c])(this);
     if (cell == 0 || p3D == 0)
     {
         return;
     }
-    BGSHazard* pData = BGSHazard_GetData(apThis->pHazard);
+    BGSHazard* pData = BGSHazard_GetData(pHazard);
     if (((uint8_t)(pData->iFormID >> 4) & 1) != 0)
     {
         Point location;
-        location.x = apThis->data_Location_x;
-        location.y = apThis->data_Location_y;
-        location.z = apThis->data_Location_z;
+        location.x = data_Location_x;
+        location.y = data_Location_y;
+        location.z = data_Location_z;
         Point from;
         from.x = location.x;
         from.y = location.y;
@@ -1979,7 +1982,7 @@ void Hazard_HandleInitializeHazard3D(Hazard* apThis)
             location.x = Reduce(hit, hkVector4fComparison_maskToComparison_4_Hazard) * fHk2BSScaleSC_Hazard;
             location.y = Reduce(hit, hkVector4fComparison_maskToComparison_8_Hazard) * fHk2BSScaleSC_Hazard;
             location.z = Reduce(hit, hkVector4fComparison_maskToComparison_16_Hazard) * fHk2BSScaleSC_Hazard;
-            TESObjectREFR_SetLocationOnReference(apThis, &location);
+            TESObjectREFR_SetLocationOnReference(this, &location);
             p3D->m60 = location.x;
             p3D->m64 = location.y;
             (&p3D->m68)[0] = location.z;
@@ -1995,11 +1998,11 @@ void Hazard_HandleInitializeHazard3D(Hazard* apThis)
             ReleaseRef(pd.mc0);
         }
     }
-    TES_AttachModel(tes_2, apThis, cell, 0, false, 0);
-    TaskQueueInterface_QueueAttachHazardLight(TaskQueueInterface_pInstance, apThis);
+    TES_AttachModel(tes_2, this, cell, 0, false, 0);
+    TaskQueueInterface_QueueAttachHazardLight(TaskQueueInterface_pInstance, this);
     if (((uint8_t)(pSaveLoadGame->m360 >> 1) & 1) == 0)
     {
-        Hazard_StartSounds(apThis);
+        Hazard_StartSounds(this);
     }
 }
 }   // namespace ns_Hazard_HandleInitializeHazard3D

@@ -26,6 +26,7 @@ struct hknpBSCharacterRigidBody
     void* m_world; // +0x20
     uint8_t pad28[0x80];
     unsigned char m_subscribedToWorld; // +0xa8
+    void setWorld(void* apArg2);
 };
 
 void* hknpBSCharacterRigidBody_removeWorldSubscriptions(hknpBSCharacterRigidBody*, void*);
@@ -64,19 +65,19 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hknpBSCharacterRigidBody_setWorld(hknpBSCharacterRigidBody* apArg1, void* apArg2)
+void hknpBSCharacterRigidBody::setWorld(void* apArg2)
 {
-    if (apArg1->m_world != (void*)apArg2)
+    if (m_world != (void*)apArg2)
     {
-        if (apArg1->m_world != 0)
+        if (m_world != 0)
         {
-            if (apArg1->m_subscribedToWorld != 0)
+            if (m_subscribedToWorld != 0)
             {
-                hknpBSCharacterRigidBody_removeWorldSubscriptions(apArg1, apArg2);
+                hknpBSCharacterRigidBody_removeWorldSubscriptions(this, apArg2);
             }
-            HkRemoveReference(apArg1->m_world);
+            HkRemoveReference(m_world);
         }
-        apArg1->m_world = apArg2;
+        m_world = apArg2;
         if (apArg2 != 0)
         {
             HkAddReference(apArg2);

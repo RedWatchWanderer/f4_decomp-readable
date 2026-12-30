@@ -734,6 +734,7 @@ struct hkTaskQueue
     unsigned char m28;
     uint8_t pad29[0x5f];
     unsigned char m88;
+    void finishTask(PrioritizedTask* apArg2);
 };
 
 struct Object3
@@ -748,27 +749,27 @@ void hkTaskQueueEx_addAvailableTasksInGraph(void*, unsigned char, int);
 uint32_t hkTaskScheduler_finishTask(void*, uint16_t);
 void hkSemaphore_release_hkWin32Semaphore(void*, int);
 
-void hkTaskQueue_finishTask(hkTaskQueue* __restrict apArg1, PrioritizedTask* apArg2)
+void hkTaskQueue::finishTask(PrioritizedTask* apArg2)
 {
     unsigned char graphId = apArg2->m4;
     uint16_t taskId = apArg2->m0;
-    Object3* task = (Object3*)((uint8_t*)apArg1->m_graphInfos_m_elements_m_data + ((uint64_t)graphId * 0x58));
-    ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&apArg1->m88);
+    Object3* task = (Object3*)((uint8_t*)m_graphInfos_m_elements_m_data + ((uint64_t)graphId * 0x58));
+    ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&m88);
     if (hkTaskScheduler_finishTask(task, taskId) != 0)
     {
         if (task->m48 == 3)
         {
-            ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&apArg1->m88);
+            ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&m88);
             return;
         }
         task->m48 = 3;
-        hkSemaphore_release_hkWin32Semaphore((uint8_t*)&apArg1->m28 + ((uint64_t)apArg2->m4) * 8, 1);
+        hkSemaphore_release_hkWin32Semaphore((uint8_t*)&m28 + ((uint64_t)apArg2->m4) * 8, 1);
     }
     else
     {
-        hkTaskQueueEx_addAvailableTasksInGraph(apArg1, apArg2->m4, 0);
+        hkTaskQueueEx_addAvailableTasksInGraph(this, apArg2->m4, 0);
     }
-    ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&apArg1->m88);
+    ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&m88);
 }
 }   // namespace ns_hkTaskQueue_finishTask
 

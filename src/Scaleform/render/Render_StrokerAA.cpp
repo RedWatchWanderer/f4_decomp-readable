@@ -1819,16 +1819,17 @@ struct StrokePath
     uint64_t count;
     uint8_t unknown010[0x10];
     uint32_t** buckets;
+    uint32_t* GetVertexForw(uint64_t index);
 };
 
-uint32_t* Scaleform_Render_StrokePath_GetVertexForw(StrokePath* object, uint64_t index)
+uint32_t* StrokePath::GetVertexForw(uint64_t index)
 {
-    uint64_t count = object->count;
+    uint64_t count = this->count;
     index += 2;
     if (index >= count)
         index -= count;
     uint64_t bucket = index >> 4;
-    return &object->buckets[bucket][(index & 0xf) * 3];
+    return &buckets[bucket][(index & 0xf) * 3];
 }
 }   // namespace ns_Scaleform_Render_StrokePath_GetVertexForw
 

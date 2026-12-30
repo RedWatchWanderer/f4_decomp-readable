@@ -9728,6 +9728,7 @@ struct Stack
 {
     uint64_t unk00[20];
     RefCountedBlock* block;
+    void ClearNext();
 };
 
 void BSScript_Stack_dtor(RefCountedBlock* object);
@@ -9736,13 +9737,13 @@ void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Detaches the held block; the last owner runs its finaliser and hands the
 // block to the default allocator.
-void BSScript_Stack_ClearNext(Stack* owner)
+void Stack::ClearNext()
 {
-    RefCountedBlock* object = owner->block;
+    RefCountedBlock* object = block;
     if (object == nullptr)
         return;
 
-    owner->block = nullptr;
+    block = nullptr;
     if (_InterlockedDecrement(&object->refCount) != 0)
         return;
 

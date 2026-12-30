@@ -2046,6 +2046,7 @@ struct SceneActionResultsCallBack
     uint8_t pad0[0x10];
     int m10; // +0x10
     int m14; // +0x14
+    bool Load(BSStorage* akStorage);
 };
 
 struct StackObj30
@@ -2058,7 +2059,7 @@ struct StackObj30
 unsigned char REFREventCallbacks_IEventCallback_Load(void*, void*);
 int BGSNumericIDIndex_GetNumericID(void*);
 
-bool SceneActionResultsCallBack_Load(SceneActionResultsCallBack* apThis, BSStorage* akStorage)
+bool SceneActionResultsCallBack::Load(BSStorage* akStorage)
 {
     StackObj30 tmp;
     int tmp2;
@@ -2067,7 +2068,7 @@ bool SceneActionResultsCallBack_Load(SceneActionResultsCallBack* apThis, BSStora
     int result2;
     int result3;
     int result4;
-    result = REFREventCallbacks_IEventCallback_Load(apThis, akStorage);
+    result = REFREventCallbacks_IEventCallback_Load(this, akStorage);
     tmp.m0 = 0x0; tmp.m0_hi = 0x0;
     tmp.m2 = 0;
     unsigned char value5;
@@ -2088,13 +2089,13 @@ bool SceneActionResultsCallBack_Load(SceneActionResultsCallBack* apThis, BSStora
         value5 = 0;
     }
     result3 = BGSNumericIDIndex_GetNumericID(&tmp);
-    apThis->m10 = result3;
+    m10 = result3;
     if (value5 != 0)
     {
         result4 = akStorage->vf4(4, &tmp2);
         if (result4 == 0)
         {
-            apThis->m14 = tmp2;
+            m14 = tmp2;
             return true;
         }
     }
@@ -2131,11 +2132,12 @@ struct BGSSceneActionTimer
     uint64_t unk20;    // 20
     uint64_t unk28;    // 28
     float fCurrentSeconds;       // 30
+    float QSeconds();
 };
 
-float BGSSceneActionTimer_QSeconds(BGSSceneActionTimer* self)
+float BGSSceneActionTimer::QSeconds()
 {
-    return self->fCurrentSeconds;
+    return fCurrentSeconds;
 }
 }   // namespace ns_BGSSceneActionTimer_QSeconds
 

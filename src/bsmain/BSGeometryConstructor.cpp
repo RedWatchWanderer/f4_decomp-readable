@@ -454,14 +454,15 @@ public:
 
 struct BSGeometryConstructor {
     uint8_t unk00;
+    void AddArrow(const NiPoint3* from, const NiPoint3* to, float width, void* arColor, void* arOrientation);
 };
 
 void BSGeometryConstructor_AddShape(BSGeometryConstructor* self, BSShapeConstructor* shape, const NiPoint3* from, void* arg5, void* arg6) throw();
 
-void BSGeometryConstructor_AddArrow(BSGeometryConstructor* self, const NiPoint3* from, const NiPoint3* to, float width, void* arColor, void* arOrientation)
+void BSGeometryConstructor::AddArrow(const NiPoint3* from, const NiPoint3* to, float width, void* arColor, void* arOrientation)
 {
     BSArrowConstructor arrow(width, NiPoint3(*from, *to));
-    BSGeometryConstructor_AddShape(self, &arrow, from, arColor, arOrientation);
+    BSGeometryConstructor_AddShape(this, &arrow, from, arColor, arOrientation);
 }
 }   // namespace ns_BSGeometryConstructor_AddArrow
 
@@ -861,6 +862,7 @@ struct BSGeometryConstructor
 {
     unsigned char stateBeforeLines[0x28];
     BSNiLinesConstructor LinesConstructor;
+    void AddLine(const NiPoint3& start, const NiPoint3& end, const NiColorA& startColor, const NiColorA& endColor);
 };
 
 struct Transform;
@@ -872,15 +874,15 @@ void BSGeometryConstructor_TransformVertices(BSGeometryConstructor* state, NiPoi
 void BSNiLinesConstructor_AddLine(BSNiLinesConstructor* batch, const NiPoint3& start, const NiPoint3& end,
                    const NiColorA& startColor, const NiColorA& endColor);
 
-void BSGeometryConstructor_AddLine(BSGeometryConstructor* state, const NiPoint3& start, const NiPoint3& end,
+void BSGeometryConstructor::AddLine(const NiPoint3& start, const NiPoint3& end,
                    const NiColorA& startColor, const NiColorA& endColor)
 {
     NiPoint3 points[] = {
         NiPoint3(start.x, start.y, start.z),
         NiPoint3(end.x, end.y, end.z)
     };
-    BSGeometryConstructor_TransformVertices(state, points, 2, NiPoint3_ZERO, NiMatrix3_IDENTITY);
-    BSNiLinesConstructor_AddLine(&state->LinesConstructor, points[0], points[1], startColor, endColor);
+    BSGeometryConstructor_TransformVertices(this, points, 2, NiPoint3_ZERO, NiMatrix3_IDENTITY);
+    BSNiLinesConstructor_AddLine(&LinesConstructor, points[0], points[1], startColor, endColor);
 }
 }   // namespace ns_BSGeometryConstructor_AddLine_2
 
@@ -892,15 +894,16 @@ struct BSGeometryConstructor
 {
 	char pad00[0x28];
 	Member28_Object k28;
+    void Flush();
 };
 
 void BSNiTriShapeConstructor_Flush();
 void BSNiLinesConstructor_Flush(void*);
 
-void BSGeometryConstructor_Flush(BSGeometryConstructor* apThis)
+void BSGeometryConstructor::Flush()
 {
 	BSNiTriShapeConstructor_Flush();
-	BSNiLinesConstructor_Flush(&apThis->k28);
+	BSNiLinesConstructor_Flush(&k28);
 }
 }   // namespace ns_BSGeometryConstructor_Flush
 

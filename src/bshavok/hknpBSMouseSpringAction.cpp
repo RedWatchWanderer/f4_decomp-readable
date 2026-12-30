@@ -118,11 +118,12 @@ struct hknpBSMouseSpringAction
 {
     uint8_t unk00[0x90];
     __m128 value;
+    void setWorldPosition(const __m128* value);
 };
 
-void hknpBSMouseSpringAction_setWorldPosition(hknpBSMouseSpringAction* object, const __m128* value)
+void hknpBSMouseSpringAction::setWorldPosition(const __m128* value)
 {
-    object->value = *value;
+    this->value = *value;
 }
 }   // namespace ns_hknpBSMouseSpringAction_setWorldPosition
 
@@ -174,12 +175,13 @@ struct hknpBSMouseSpringAction
 {
     uint8_t pad0[0x90];
     unsigned char m90; // +0x90
+    void* getWorldPosition();
 };
 
 
-void* hknpBSMouseSpringAction_getWorldPosition(hknpBSMouseSpringAction* apArg1)
+void* hknpBSMouseSpringAction::getWorldPosition()
 {
-    return &apArg1->m90;
+    return &m90;
 }
 }   // namespace ns_hknpBSMouseSpringAction_getWorldPosition
 
@@ -191,12 +193,13 @@ struct hknpBSMouseSpringAction
 {
     uint8_t pad0[0xa0];
     unsigned char ma0; // +0xa0
+    void* getLocalPosition();
 };
 
 
-void* hknpBSMouseSpringAction_getLocalPosition(hknpBSMouseSpringAction* apArg1)
+void* hknpBSMouseSpringAction::getLocalPosition()
 {
-    return &apArg1->ma0;
+    return &ma0;
 }
 }   // namespace ns_hknpBSMouseSpringAction_getLocalPosition
 

@@ -381,6 +381,7 @@ struct UI {
     Entry* MenuMap_pTerminator;       // +0x1C0 end-of-chain sentinel
     char pad1C8[0x08];
     Entry* MenuMap_pTable;        // +0x1D0 bucket array
+    int GetMenuOpen(__int64* keyArg);
 };
 struct It { Entry* e; Entry* end; };
 
@@ -406,9 +407,9 @@ inline It Find(UI* owner, const __int64* keyPtr, unsigned int hash)
     return r;
 }
 
-int UI_GetMenuOpen_BSFixedString(UI* ownerArg, __int64* keyArg)
+int UI::GetMenuOpen(__int64* keyArg)
 {
-    UI* owner = ownerArg; // Q14: copying the parameters frees their home slots for the hash local
+    UI* owner = this; // Q14: copying the parameters frees their home slots for the hash local
     __int64* keyPtr = keyArg;
     int hash;
     Item* item = 0;
@@ -1708,21 +1709,22 @@ struct Item {
 struct UI {
     uint8_t data[0x190];
     uint8_t* MenuStack_pBuffer;
+    bool RemoveFromMenuStack(Item* item);
 };
 
-bool UI_RemoveFromMenuStack(UI* self, Item* item)
+bool UI::RemoveFromMenuStack(Item* item)
 {
     void* found;
-    bool result = UI_GetMenuOpen_BSTArrayIterator(self, item->base, &found);
+    bool result = UI_GetMenuOpen_BSTArrayIterator(this, item->base, &found);
     if (result)
     {
         BSReadWriteLock_LockForWrite(&MenuStackRWLock);
-        uint8_t** arr = &self->MenuStack_pBuffer;
+        uint8_t** arr = &MenuStack_pBuffer;
         BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Remove(arr, ((uint8_t*)found - *arr) >> 3, 1);
         MenuStackRWLock.UnlockWrite();
         ItemBase* b = item->base;
         ((void(*)(ItemBase*))b->vtbl[12])(b);
-        UI_OnMenuStackChanged(self);
+        UI_OnMenuStackChanged(this);
     }
     if (item->base)
     {

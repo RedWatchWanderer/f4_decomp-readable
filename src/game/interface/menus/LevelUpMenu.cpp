@@ -541,24 +541,25 @@ struct LevelUpMenu {
     void* MenuObj_mValue;      // +0x30
     char pad038[0x152];
     uint8_t bPerkAdded;   // +0x18a
+    void SelectPerk(void* unused, int32_t firstRank);
 };
 
 // Selects the perk menu screen and publishes the perk count to it.
 // src: reasoned name ("perkCount", "UIPerkMenuChoosePerk")
-void LevelUpMenu_SelectPerk(LevelUpMenu* self, void* unused, int32_t firstRank)
+void LevelUpMenu::SelectPerk(void* unused, int32_t firstRank)
 {
     PlayerCharacter_SelectPerk(pPlayer_2);
 
     void* ui = pPlayer_2;
     uint8_t count = *(static_cast<char*>(ui) + 0xcf1);
-    bool first = (self->MenuObj_Type & 0x8f) == 0xa;
+    bool first = (MenuObj_Type & 0x8f) == 0xa;
 
     PerkValue value;
     value.first = NULL;
     value.type = 4;
     value.payload.value32 = count;
 
-    Scaleform_GFx_Value_ObjectInterface_SetMember(self->MenuObj_pObjectInterface, self->MenuObj_mValue, str_perkCount, &value, first);
+    Scaleform_GFx_Value_ObjectInterface_SetMember(MenuObj_pObjectInterface, MenuObj_mValue, str_perkCount, &value, first);
 
     uint8_t flags = static_cast<uint8_t>(static_cast<uint32_t>(value.type) >> 6);
     if ((flags & 1) != 0)
@@ -567,7 +568,7 @@ void LevelUpMenu_SelectPerk(LevelUpMenu* self, void* unused, int32_t firstRank)
     const char* menu = firstRank == 0 ? str_UIPerkMenuChoosePerkFirstRank : str_UIPerkMenuChoosePerk;
     UIUtils_PlayMenuSound_char(menu);
 
-    self->bPerkAdded = 1;
+    bPerkAdded = 1;
 }
 }   // namespace ns_LevelUpMenu_SelectPerk
 
@@ -1664,12 +1665,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int PerkAccumulatorFunc_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_PerkAccumulatorFunc(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && PerkAccumulatorFunc_operator_call(context, item) == 0) {
             break;

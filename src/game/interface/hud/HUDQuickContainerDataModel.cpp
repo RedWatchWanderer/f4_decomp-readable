@@ -223,12 +223,13 @@ namespace ns_QuickContainerStateData_IsStealingMode {
 struct QuickContainerStateData {
     char unk00[0xac];
     uint32_t eMode;  // ac
+    bool IsStealingMode() const;
 };
 
 // src: reasoned name (one instance of a test template). Whether the kind is 6 or 7.
-bool QuickContainerStateData_IsStealingMode(const QuickContainerStateData* object)
+bool QuickContainerStateData::IsStealingMode() const
 {
-    return object->eMode - 6 <= 1;
+    return eMode - 6 <= 1;
 }
 }   // namespace ns_QuickContainerStateData_IsStealingMode
 
@@ -270,12 +271,13 @@ namespace ns_QuickContainerStateData_IsBasicContainer {
 struct QuickContainerStateData {
     char unk0[0xac];
     uint32_t eMode;  // ac
+    bool IsBasicContainer() const;
 };
 
 // src: reasoned name. Whether the kind is 6 or 0.
-bool QuickContainerStateData_IsBasicContainer(const QuickContainerStateData* record)
+bool QuickContainerStateData::IsBasicContainer() const
 {
-    uint32_t kind = record->eMode;
+    uint32_t kind = eMode;
     if (kind == 6 || kind == 0) {
         return true;
     }
@@ -289,12 +291,13 @@ namespace ns_QuickContainerStateData_ShouldHideItemList {
 struct QuickContainerStateData {
     char unk00[0xac];
     uint32_t eMode;  // ac
+    bool ShouldHideItemList() const;
 };
 
 // src: reasoned name (one instance of a test template). Whether the kind is 4 or 5.
-bool QuickContainerStateData_ShouldHideItemList(const QuickContainerStateData* object)
+bool QuickContainerStateData::ShouldHideItemList() const
 {
-    return object->eMode - 4 <= 1;
+    return eMode - 4 <= 1;
 }
 }   // namespace ns_QuickContainerStateData_ShouldHideItemList
 
@@ -1195,13 +1198,14 @@ struct HUDQuickContainerDataModel {
     bool RolloverSuppressed_OptionalValue_AlignedBuffer;            // 118
     char pad[0x3];
     BSSpinLock lock;      // 11c
+    bool GetRolloverSuppressed();
 };
 
 // src: reasoned name (one instance of a template). Reads the flag under the lock.
-bool HUDQuickContainerDataModel_GetRolloverSuppressed(HUDQuickContainerDataModel* object)
+bool HUDQuickContainerDataModel::GetRolloverSuppressed()
 {
-    BSAutoSpinLock locker(&object->lock);
-    return object->RolloverSuppressed_OptionalValue_AlignedBuffer;
+    BSAutoSpinLock locker(&lock);
+    return RolloverSuppressed_OptionalValue_AlignedBuffer;
 }
 }   // namespace ns_HUDQuickContainerDataModel_GetRolloverSuppressed
 
@@ -6218,14 +6222,15 @@ struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock lock;  // 78
+    void ForEach(LockedVisitor& visitor);
 };
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_6e1e0665(BGSInventoryList* owner, LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& visitor)
 {
-    BSAutoReadLock locker(&owner->lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6e1e0665(reinterpret_cast<LockedContainer*>(owner->container), visitor);
+    BSAutoReadLock locker(&lock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6e1e0665(reinterpret_cast<LockedContainer*>(container), visitor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_6e1e0665
 
@@ -6352,14 +6357,15 @@ struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock lock;  // 78
+    void ForEach(LockedVisitor& visitor);
 };
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_HealthiestBatteryCollector(BGSInventoryList* owner, LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& visitor)
 {
-    BSAutoReadLock locker(&owner->lock);
-    BSTArray_ForEach_HealthiestBatteryCollector(reinterpret_cast<LockedContainer*>(owner->container), visitor);
+    BSAutoReadLock locker(&lock);
+    BSTArray_ForEach_HealthiestBatteryCollector(reinterpret_cast<LockedContainer*>(container), visitor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_HealthiestBatteryCollector
 
@@ -6779,16 +6785,17 @@ struct InventoryUserUIInterfaceEntry
     Handle hInvHandle;
     uint8_t usStackIndexA[24];
 
+    void ForEachEntryStack(const void* arFunctor) const;
 };
 
-void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_b0f377e1(const InventoryUserUIInterfaceEntry* self, const void* arFunctor)
+void InventoryUserUIInterfaceEntry::ForEachEntryStack(const void* arFunctor) const
 {
-    const BGSInventoryItem* item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, self->hInvHandle);
+    const BGSInventoryItem* item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hInvHandle);
     if (item) {
         uint32_t uiitemStackID = 0;
         uint32_t uiourStackID = 0;
         lambda_9e6bff8b1a74fabc665ec2088b6c2eac functor;
-        functor.handle = &self->hInvHandle;
+        functor.handle = &hInvHandle;
         functor.itemStackID = &uiitemStackID;
         functor.ourStackID = &uiourStackID;
         functor.functor = arFunctor;
@@ -8214,18 +8221,19 @@ struct InventoryUserUIInterface
 {
 	char pad00[0x78];
 	unsigned char bEntriesInvalid;
+    void UpdateInventory_Full(unsigned __int64 auiArg1, unsigned __int64 auiArg2);
 };
 
 unsigned __int64 InventoryUserUIInterface_ClearEntries();
 unsigned __int64 InventoryUserUIInterface_AddEntries_lambda_c8b619b8(InventoryUserUIInterface*, unsigned __int64, unsigned __int64);
 
-void InventoryUserUIInterface_UpdateInventory_Full_lambda_c8b619b8(InventoryUserUIInterface* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void InventoryUserUIInterface::UpdateInventory_Full(unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	unsigned __int64 clearEntries = InventoryUserUIInterface_ClearEntries();
 	unsigned __int64 v0 = clearEntries;
-	unsigned __int64 c8b619b = InventoryUserUIInterface_AddEntries_lambda_c8b619b8(apThis, auiArg1, auiArg2);
+	unsigned __int64 c8b619b = InventoryUserUIInterface_AddEntries_lambda_c8b619b8(this, auiArg1, auiArg2);
 	unsigned __int64 v1 = c8b619b;
-	apThis->bEntriesInvalid = 0;
+	bEntriesInvalid = 0;
 }
 }   // namespace ns_InventoryUserUIInterface_UpdateInventory_Full_lambda_c8b619b8
 

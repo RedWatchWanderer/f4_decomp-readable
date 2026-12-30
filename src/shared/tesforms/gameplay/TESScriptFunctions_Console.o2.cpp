@@ -4994,6 +4994,7 @@ struct ReplaceHeadTask
 {
     uint64_t updateState[13];
     ReferenceHandle actorHandle;
+    void PostProcess();
 };
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ReferenceHandle* handle, TESObjectREFR** result);
@@ -5002,9 +5003,9 @@ void AIProcess_SetFaceSkinnedNode(ActorProcess* process, SceneObject* replacemen
 void BSFaceGenPendingHeadData_Attach_TESObjectREFR(ReplaceHeadTask* update, TESObjectREFR* reference);
 void NiAVObject_Update(SceneObject* root, SceneUpdate* update);
 
-void Script_ModifyFaceGen_ReplaceHeadTask_PostProcess(ReplaceHeadTask* update)
+void ReplaceHeadTask::PostProcess()
 {
-    ReferenceHandle handle = update->actorHandle;
+    ReferenceHandle handle = actorHandle;
     TESObjectREFR* resolved = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &resolved);
     TESObjectREFR* reference = resolved;
@@ -5027,7 +5028,7 @@ void Script_ModifyFaceGen_ReplaceHeadTask_PostProcess(ReplaceHeadTask* update)
                 }
             }
 
-            BSFaceGenPendingHeadData_Attach_TESObjectREFR(update, reference);
+            BSFaceGenPendingHeadData_Attach_TESObjectREFR(this, reference);
             if (root)
             {
                 SceneUpdate scene;
@@ -10031,11 +10032,12 @@ struct ProcessLists
 {
     uint8_t unknown000[0xa0];
     ValueArray* arrays[1];
+    uint32_t ForAllActorsInProcessLevel(void* const& target, int32_t index);
 };
 
-uint32_t ProcessLists_ForAllActorsInProcessLevel_lambda_c929359e(ProcessLists* object, void* const& target, int32_t index)
+uint32_t ProcessLists::ForAllActorsInProcessLevel(void* const& target, int32_t index)
 {
-    ValueArray* data = object->arrays[index];
+    ValueArray* data = arrays[index];
     uint32_t* current = data->count == 0 ? 0 : data->values;
     uint32_t* end = data->count == 0 ? 0 : data->values + data->count;
     for (; current != end; ++current)
@@ -10059,11 +10061,12 @@ struct ProcessLists
 {
     uint8_t unknown000[0xa0];
     ValueArray* arrays[1];
+    uint32_t ForAllActorsInProcessLevel(void* const& target, int32_t index);
 };
 
-uint32_t ProcessLists_ForAllActorsInProcessLevel_lambda_cb2327f1(ProcessLists* object, void* const& target, int32_t index)
+uint32_t ProcessLists::ForAllActorsInProcessLevel(void* const& target, int32_t index)
 {
-    ValueArray* data = object->arrays[index];
+    ValueArray* data = arrays[index];
     uint32_t* current = data->count == 0 ? 0 : data->values;
     uint32_t* end = data->count == 0 ? 0 : data->values + data->count;
     for (; current != end; ++current)
@@ -11612,15 +11615,16 @@ struct ActiveEffectList
 {
     uint8_t unknown000[0x18];
     uint8_t ucIterating;
+    void ForEach();
 };
 
 void BSTArray_ForEach_PrintPapyrusObjectsOnMagicEffectToConsole(ActiveEffectList* object);
 
-void ActiveEffectList_ForEach_PrintPapyrusObjectsOnMagicEffectToConsole(ActiveEffectList* object)
+void ActiveEffectList::ForEach()
 {
-    ++object->ucIterating;
-    BSTArray_ForEach_PrintPapyrusObjectsOnMagicEffectToConsole(object);
-    --object->ucIterating;
+    ++ucIterating;
+    BSTArray_ForEach_PrintPapyrusObjectsOnMagicEffectToConsole(this);
+    --ucIterating;
 }
 }   // namespace ns_ActiveEffectList_ForEach_PrintPapyrusObjectsOnMagicEffectToConsole
 
@@ -11642,13 +11646,14 @@ struct MagicTarget
     virtual void* unknown028() = 0;
     virtual void* unknown030() = 0;
     virtual Target* unknown038() = 0;
+    void ForEachActiveEffect(void* context);
 };
 
 void BSTArray_ForEach_PrintPapyrusObjectsOnMagicEffectToConsole(Target* target, void* context);
 
-void MagicTarget_ForEachActiveEffect_PrintPapyrusObjectsOnMagicEffectToConsole(MagicTarget* object, void* context)
+void MagicTarget::ForEachActiveEffect(void* context)
 {
-    Target* target = object->unknown038();
+    Target* target = unknown038();
     if (target != NULL)
     {
         ++target->counter;
@@ -12822,6 +12827,7 @@ struct ForEachReferenceFunc {
 struct TES {
     char pad[0x18];
     void* pGridCellA;
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
 extern "C" void* tes_2;
@@ -12829,15 +12835,15 @@ extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b1
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_0b13e2fc(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_0b13e2fc(TES* self, ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
     int iResult;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
     if (pInterior) {
         iResult = TESObjectCELL_ForEachReference_lambda_0b13e2fc(pInterior, arFunc);
     } else {
-        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(self->pGridCellA, arFunc);
+        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(pGridCellA, arFunc);
         if (iResult == 1) {
-            TESObjectCELL* pSky = TES_GetSkyCell(self);
+            TESObjectCELL* pSky = TES_GetSkyCell(this);
             if (pSky && pSky->cCellState == 8)
                 iResult = TESObjectCELL_ForEachReference_lambda_0b13e2fc(pSky, arFunc);
         }
@@ -12859,6 +12865,7 @@ struct ForEachReferenceFunc {
 struct TES {
     char pad[0x18];
     void* pGridCellA;
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
 extern "C" void* tes_2;
@@ -12866,15 +12873,15 @@ extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_573b1479(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_573b1479(TES* self, ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
     int iResult;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
     if (pInterior) {
         iResult = TESObjectCELL_ForEachReference_lambda_573b1479(pInterior, arFunc);
     } else {
-        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(self->pGridCellA, arFunc);
+        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(pGridCellA, arFunc);
         if (iResult == 1) {
-            TESObjectCELL* pSky = TES_GetSkyCell(self);
+            TESObjectCELL* pSky = TES_GetSkyCell(this);
             if (pSky && pSky->cCellState == 8)
                 iResult = TESObjectCELL_ForEachReference_lambda_573b1479(pSky, arFunc);
         }
@@ -12896,6 +12903,7 @@ struct ForEachReferenceFunc {
 struct TES {
     char pad[0x18];
     void* pGridCellA;
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
 extern "C" void* tes_2;
@@ -12903,15 +12911,15 @@ extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_a5f
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_a5f6bec2(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_a5f6bec2(TES* self, ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
     int iResult;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
     if (pInterior) {
         iResult = TESObjectCELL_ForEachReference_lambda_a5f6bec2(pInterior, arFunc);
     } else {
-        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_a5f6bec2(self->pGridCellA, arFunc);
+        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_a5f6bec2(pGridCellA, arFunc);
         if (iResult == 1) {
-            TESObjectCELL* pSky = TES_GetSkyCell(self);
+            TESObjectCELL* pSky = TES_GetSkyCell(this);
             if (pSky && pSky->cCellState == 8)
                 iResult = TESObjectCELL_ForEachReference_lambda_a5f6bec2(pSky, arFunc);
         }

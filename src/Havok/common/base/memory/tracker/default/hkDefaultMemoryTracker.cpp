@@ -320,14 +320,15 @@ struct hkDefaultMemoryTracker
     unsigned char m10; // +0x10
     uint8_t pad11[0xf];
     unsigned char m20; // +0x20
+    void clearTrackingHistory();
 };
 
 void hkMapBase_clear_uint64(void*);
 
-void hkDefaultMemoryTracker_clearTrackingHistory(hkDefaultMemoryTracker* apArg1)
+void hkDefaultMemoryTracker::clearTrackingHistory()
 {
-    hkMapBase_clear_uint64(&apArg1->m10);
-    hkMapBase_clear_uint64(&apArg1->m20);
+    hkMapBase_clear_uint64(&m10);
+    hkMapBase_clear_uint64(&m20);
 }
 }   // namespace ns_hkDefaultMemoryTracker_clearTrackingHistory
 

@@ -601,16 +601,17 @@ struct InstanceData {
     LocalVT* vt;
     void* f08; void* f10; void* f18; void* f20; void* f28;
     void* f30; void* f38;
+    void Clear();
 };
 
-void TESObjectARMO_InstanceData_Clear(InstanceData* self)
+void InstanceData::Clear()
 {
-    self->vt->s5(self);
-    self->vt->s8(self);
-    self->vt->s11(self);
-    self->vt->s2(self);
-    BGSTypedFormValuePair_Clear(&self->f30);
-    BGSTypedFormValuePair_Clear(&self->f38);
+    vt->s5(this);
+    vt->s8(this);
+    vt->s11(this);
+    vt->s2(this);
+    BGSTypedFormValuePair_Clear(&f30);
+    BGSTypedFormValuePair_Clear(&f38);
 }
 }   // namespace ns_TESObjectARMO_InstanceData_Clear
 
@@ -636,6 +637,7 @@ struct InstanceData
     volatile uint8_t field55;   // +0x55
     volatile uint8_t field56;   // +0x56
     volatile uint8_t field57;   // +0x57
+    void Load(TESFile* stream);
 };
 
 // The local read buffer, its cursor and a trailing word.  src: reasoned name
@@ -649,24 +651,24 @@ struct Reader
 extern "C" void TESFile_GetChunkData_uint(TESFile* stream, uint8_t* buffer, uint32_t size);
 
 // Reads the serialized bytes into the object.  src: reasoned name
-void TESObjectARMO_InstanceData_Load(InstanceData* self, TESFile* stream)
+void InstanceData::Load(TESFile* stream)
 {
     Reader reader;
     reader.field = 0;
     reader.cursor = reader.buffer;
     TESFile_GetChunkData_uint(stream, reader.buffer, 0x58);
 
-    self->field54 = *reader.cursor++;
-    self->field55 = *reader.cursor++;
-    self->field56 = *reader.cursor++;
-    self->field57 = *reader.cursor++;
+    field54 = *reader.cursor++;
+    field55 = *reader.cursor++;
+    field56 = *reader.cursor++;
+    field57 = *reader.cursor++;
 
     if (stream->m_currentform_sFormVersion >= 0x63)
     {
-        self->field50 = *reader.cursor++;
-        self->field51 = *reader.cursor++;
-        self->field52 = *reader.cursor++;
-        self->field53 = *reader.cursor++;
+        field50 = *reader.cursor++;
+        field51 = *reader.cursor++;
+        field52 = *reader.cursor++;
+        field53 = *reader.cursor++;
     }
 }
 }   // namespace ns_TESObjectARMO_InstanceData_Load
@@ -2157,15 +2159,16 @@ struct TESObjectARMO {
     ChildEntry* ModelArray_pBuffer;
     uint8_t unk2b0[0x8];
     uint32_t ModelArray_iSize;
+    bool UseArmor(void* arg);
 };
 
 bool TESObjectARMA_UseModel(void* item, void* arg);
 
-bool TESObjectARMO_UseArmor(TESObjectARMO* list, void* arg)
+bool TESObjectARMO::UseArmor(void* arg)
 {
     bool found = false;
-    for (uint32_t i = 0; i < list->ModelArray_iSize && !found; ++i) {
-        void* item = list->ModelArray_pBuffer[i].item;
+    for (uint32_t i = 0; i < ModelArray_iSize && !found; ++i) {
+        void* item = ModelArray_pBuffer[i].item;
         if (item != 0 && TESObjectARMA_UseModel(item, arg)) {
             found = true;
         } else {
@@ -2208,9 +2211,10 @@ struct Base {
 struct TESObjectARMO {
     char m_pad_0[0x1e0];
     Base m_base;
+    void GetShield();
 };
 
-void TESObjectARMO_GetShield(TESObjectARMO* self) { self->m_base.target(); }
+void TESObjectARMO::GetShield() { m_base.target(); }
 }   // namespace ns_TESObjectARMO_GetShield
 
 // @f4 0x140332e80

@@ -811,13 +811,14 @@ struct NiLookAtInterpolator
 {
     uint8_t pad0[0x28];
     unsigned char m28; // +0x28
+    void SetLookAtName();
 };
 
 void BSFixedString_operator_assign(void*);
 
-void NiLookAtInterpolator_SetLookAtName(NiLookAtInterpolator* apArg1)
+void NiLookAtInterpolator::SetLookAtName()
 {
-    BSFixedString_operator_assign(&apArg1->m28);
+    BSFixedString_operator_assign(&m28);
 }
 }   // namespace ns_NiLookAtInterpolator_SetLookAtName
 
@@ -969,12 +970,13 @@ namespace ns_NiLookAtInterpolator_GetRollInterpolator {
 struct NiLookAtInterpolator {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
     long long value;
+    long long GetRollInterpolator();
 };
 
 // src: reasoned - trivial 8-byte field getter at offset 0x58
-long long NiLookAtInterpolator_GetRollInterpolator(NiLookAtInterpolator* self)
+long long NiLookAtInterpolator::GetRollInterpolator()
 {
-    return self->value;
+    return value;
 }
 }   // namespace ns_NiLookAtInterpolator_GetRollInterpolator
 
@@ -984,12 +986,13 @@ struct NiLookAtInterpolator {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48;
     long long unk50, unk58;
     void* value; // 0x60
+    void* GetScaleInterpolator();
 };
 
 // src: reasoned â€” returns the pointer member at +0x60.
-void* NiLookAtInterpolator_GetScaleInterpolator(NiLookAtInterpolator* self)
+void* NiLookAtInterpolator::GetScaleInterpolator()
 {
-    return self->value;
+    return value;
 }
 }   // namespace ns_NiLookAtInterpolator_GetScaleInterpolator
 

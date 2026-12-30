@@ -7780,6 +7780,7 @@ struct TESObjectCELL {
     ItemArray ReferencesA;
     char field_88[0x38];
     BSSpinLock lock;
+    int ForEachReference(void* context);
 };
 
 struct SpinLockGuard {
@@ -7798,12 +7799,12 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(TESObjectCELL* container, void* context)
+int TESObjectCELL::ForEachReference(void* context)
 {
-    SpinLockGuard guard(&container->lock);
+    SpinLockGuard guard(&lock);
     int result = 1;
-    for (int64_t index = static_cast<int>(container->ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
-        void* item = static_cast<void**>(container->ReferencesA.allocator.data)[index];
+    for (int64_t index = static_cast<int>(ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
+        void* item = static_cast<void**>(ReferencesA.allocator.data)[index];
         result = CheckRefAgainstConditionsFunc_operator_call_TESQuest(context, item);
     }
     return result;

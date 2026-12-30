@@ -390,9 +390,10 @@ namespace ns_hkQuaternionf_setMul {
 struct hkQuaternionf
 {
     __m128 m_vec;    // 0x00
+    void setMul(const hkQuaternionf* q0, const hkQuaternionf* q1);
 };
 
-void hkQuaternionf_setMul(hkQuaternionf* self, const hkQuaternionf* q0, const hkQuaternionf* q1)
+void hkQuaternionf::setMul(const hkQuaternionf* q0, const hkQuaternionf* q1)
 {
     const __m128 a = q0->m_vec;
     const __m128 b = q1->m_vec;
@@ -406,7 +407,7 @@ void hkQuaternionf_setMul(hkQuaternionf* self, const hkQuaternionf* q0, const hk
     const __m128 x2 = _mm_mul_ps(b, a);
     const __m128 d = _mm_add_ps(_mm_add_ps(_mm_shuffle_ps(x2, x2, 0x55), _mm_shuffle_ps(x2, x2, 0)), _mm_shuffle_ps(x2, x2, 0xaa));
     const __m128 w = _mm_sub_ps(_mm_mul_ps(bw, aw), d);
-    self->m_vec = _mm_shuffle_ps(v, _mm_unpackhi_ps(v, w), 0xc4);
+    m_vec = _mm_shuffle_ps(v, _mm_unpackhi_ps(v, w), 0xc4);
 }
 }   // namespace ns_hkQuaternionf_setMul
 

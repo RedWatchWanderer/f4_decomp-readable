@@ -163,8 +163,9 @@ struct CombatState {
     void* UnreachableTargetArray_pBuffer; void* f08; void* f10; void* f18; void* f20; void* f28; void* f30; void* f38;
     void* f40; void* f48; void* f50; void* f58; void* f60; void* f68; void* f70; void* f78;
     char value80;
+    void* QAnticipatedThreatArray();
 };
-void* CombatState_QAnticipatedThreatArray(CombatState* self) { return &self->value80; }
+void* CombatState::QAnticipatedThreatArray() { return &value80; }
 }   // namespace ns_CombatState_QAnticipatedThreatArray
 
 // @f4 0x141083620
@@ -173,10 +174,11 @@ struct CombatAimController {
     uint64_t unk00;
     uint64_t unk08;
     void* pCombatController;
+    void* QCombatController();
 };
 
-void* CombatAimController_QCombatController(CombatAimController* self) {
-    return self->pCombatController;
+void* CombatAimController::QCombatController() {
+    return pCombatController;
 }
 }   // namespace ns_CombatAimController_QCombatController
 
@@ -185,12 +187,13 @@ namespace ns_CombatInventoryItemMagic_QCost {
 struct CombatInventoryItemMagic {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040;
     float fCost;
+    float QCost();
 };
 
 // src: reasoned - float accessor at offset 0x48
-float CombatInventoryItemMagic_QCost(CombatInventoryItemMagic* self)
+float CombatInventoryItemMagic::QCost()
 {
-    return self->fCost;
+    return fCost;
 }
 }   // namespace ns_CombatInventoryItemMagic_QCost
 
@@ -199,9 +202,10 @@ namespace ns_CombatInventoryItemMagic_QDuration {
 struct CombatInventoryItemMagic {
     char m_pad[0x40];
     float fDuration;
+    float QDuration();
 };
 
-float CombatInventoryItemMagic_QDuration(CombatInventoryItemMagic* self) { return self->fDuration; }
+float CombatInventoryItemMagic::QDuration() { return fDuration; }
 }   // namespace ns_CombatInventoryItemMagic_QDuration
 
 // @f4 0x141083650
@@ -215,10 +219,11 @@ struct CombatInventoryItemMagic {
     uint64_t Slot_pEquipSlot;
     uint64_t unk30;
     void* pEffect;
+    void* QEffect();
 };
 
-void* CombatInventoryItemMagic_QEffect(CombatInventoryItemMagic* self) {
-    return self->pEffect;
+void* CombatInventoryItemMagic::QEffect() {
+    return pEffect;
 }
 }   // namespace ns_CombatInventoryItemMagic_QEffect
 
@@ -228,10 +233,11 @@ struct CheckForHostileCasterFunctor {
     uint32_t fDistanceSquared;
     uint8_t bCheckCharge;
     uint8_t bHostileCaster;
+    unsigned int QHostileCaster();
 };
 
-unsigned int CheckForHostileCasterFunctor_QHostileCaster(CheckForHostileCasterFunctor* self) {
-    return self->bHostileCaster;
+unsigned int CheckForHostileCasterFunctor::QHostileCaster() {
+    return bHostileCaster;
 }
 }   // namespace ns_CheckForHostileCasterFunctor_QHostileCaster
 
@@ -289,10 +295,11 @@ struct CombatMagicItemData {
     uint64_t unk00;
     uint64_t result;
     void* pMagic;
+    void* QMagic();
 };
 
-void* CombatMagicItemData_QMagic(CombatMagicItemData* self) {
-    return self->pMagic;
+void* CombatMagicItemData::QMagic() {
+    return pMagic;
 }
 }   // namespace ns_CombatMagicItemData_QMagic
 
@@ -301,9 +308,10 @@ namespace ns_CombatInventoryItemMagic_QMagnitude {
 struct CombatInventoryItemMagic {
     char m_pad[0x44];
     float fMagnitude;
+    float QMagnitude();
 };
 
-float CombatInventoryItemMagic_QMagnitude(CombatInventoryItemMagic* self) { return self->fMagnitude; }
+float CombatInventoryItemMagic::QMagnitude() { return fMagnitude; }
 }   // namespace ns_CombatInventoryItemMagic_QMagnitude
 
 // @f4 0x1410836e0
@@ -315,10 +323,11 @@ struct CombatMagicItemData {
     uint64_t pCombatController;
     uint64_t spAttacker;
     uint8_t unk28;
+    void* QTarget();
 };
 
-void* CombatMagicItemData_QTarget(CombatMagicItemData* self) {
-    return &self->unk28;
+void* CombatMagicItemData::QTarget() {
+    return &unk28;
 }
 }   // namespace ns_CombatMagicItemData_QTarget
 
@@ -330,10 +339,11 @@ struct CombatState {
     uint64_t unk10;
     uint64_t pCombatController;
     uint8_t bTargetDetected;
+    unsigned int QTargetDetected();
 };
 
-unsigned int CombatState_QTargetDetected(CombatState* self) {
-    return self->bTargetDetected;
+unsigned int CombatState::QTargetDetected() {
+    return bTargetDetected;
 }
 }   // namespace ns_CombatState_QTargetDetected
 

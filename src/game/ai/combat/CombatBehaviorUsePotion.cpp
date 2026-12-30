@@ -268,15 +268,16 @@ struct CombatBehaviorContextUsePotion
 {
 	char pad00[0x20];
 	unsigned __int64 pPotion;
+    void SaveGame(unsigned __int64 auiArg1);
 };
 
 void CombatBehaviorContextMagic_SaveGame();
 void BGSSaveGameBuffer_SaveFormID_TESForm(unsigned __int64, unsigned __int64, unsigned int);
 
-void CombatBehaviorContextUsePotion_SaveGame(CombatBehaviorContextUsePotion* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorContextUsePotion::SaveGame(unsigned __int64 auiArg1)
 {
 	CombatBehaviorContextMagic_SaveGame();
-	BGSSaveGameBuffer_SaveFormID_TESForm(auiArg1, apThis->pPotion, 0);
+	BGSSaveGameBuffer_SaveFormID_TESForm(auiArg1, pPotion, 0);
 }
 }   // namespace ns_CombatBehaviorContextUsePotion_SaveGame
 
@@ -1032,6 +1033,7 @@ struct CombatBehaviorStack
     uint64_t pBuffer;
     uint8_t unknown008[4];
     uint32_t uiSize;
+    void Deallocate();
 };
 
 struct AllocationInfo
@@ -1044,15 +1046,15 @@ const AllocationInfo* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic(
 
 void CombatBehaviorContextMagic_dtor(uint64_t destination);
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorContextUsePotion(CombatBehaviorStack* object)
+void CombatBehaviorStack::Deallocate()
 {
     const AllocationInfo* info = BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
     uint32_t block = (info->blockSize + 3) & 0xfffffffc;
     block += 0x28;
-    uint64_t destination = object->pBuffer + (object->uiSize - block);
+    uint64_t destination = pBuffer + (uiSize - block);
     CombatBehaviorContextMagic_dtor(destination);
     uint32_t shrink = (block + 3) & 0xfffffffc;
-    object->uiSize -= shrink;
+    uiSize -= shrink;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextUsePotion
 

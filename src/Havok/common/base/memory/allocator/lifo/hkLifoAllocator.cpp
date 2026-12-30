@@ -70,9 +70,10 @@ struct hkLifoAllocator
     uint64_t m_slabAllocator;
     uint64_t m_largeAllocator;
     hkMemoryAllocator* m_internalAllocator;
+    void init(uint64_t a, uint64_t b, hkMemoryAllocator* allocator);
 };
 
-void hkLifoAllocator_init(hkLifoAllocator* result, uint64_t a, uint64_t b, hkMemoryAllocator* allocator)
+void hkLifoAllocator::init(uint64_t a, uint64_t b, hkMemoryAllocator* allocator)
 {
     Implementation* buffer = (Implementation*)allocator->unk08(0x28);
 
@@ -91,14 +92,14 @@ void hkLifoAllocator_init(hkLifoAllocator* result, uint64_t a, uint64_t b, hkMem
         buffer = 0;
     }
 
-    result->m_slabAllocator = a;
-    result->m_largeAllocator = b;
-    result->m_impl = buffer;
-    result->m_cur = 0;
-    result->m_end = 0;
-    result->m_firstNonLifoEnd = 0;
-    result->m_cachedEmptySlab = 0;
-    result->m_internalAllocator = allocator;
+    m_slabAllocator = a;
+    m_largeAllocator = b;
+    m_impl = buffer;
+    m_cur = 0;
+    m_end = 0;
+    m_firstNonLifoEnd = 0;
+    m_cachedEmptySlab = 0;
+    m_internalAllocator = allocator;
 }
 }   // namespace ns_hkLifoAllocator_init
 

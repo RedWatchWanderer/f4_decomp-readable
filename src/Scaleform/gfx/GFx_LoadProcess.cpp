@@ -2696,24 +2696,25 @@ struct LoadProcess
     uint8_t unk50[0x280];
     uint8_t unk2d0[0x80];
     uint16_t sourceValue;
+    bool BeginSWFLoading(void* passthrough);
 };
 
 bool Scaleform_GFx_SWFProcessInfo_Initialize(SWFProcessInfo* condition, void* passthrough, void* data18, void* data40, void* data20, bool flag);
 void Scaleform_GFx_MovieDataDef_LoadTaskData_BeginSWFLoading(LoadTaskData* component, void* dataBuffer);
 
-bool Scaleform_GFx_LoadProcess_BeginSWFLoading(LoadProcess* object, void* passthrough)
+bool LoadProcess::BeginSWFLoading(void* passthrough)
 {
-    LoadStates* context = object->context;
+    LoadStates* context = this->context;
 
     void* data18 = context->data18;
     void* data20 = context->data20;
     void* data40 = context->data40;
 
-    if (!Scaleform_GFx_SWFProcessInfo_Initialize((SWFProcessInfo*)((char*)object + 0x50), passthrough, data18, data40, data20, true))
+    if (!Scaleform_GFx_SWFProcessInfo_Initialize((SWFProcessInfo*)((char*)this + 0x50), passthrough, data18, data40, data20, true))
         return false;
 
-    object->component->configValue = object->sourceValue;
-    Scaleform_GFx_MovieDataDef_LoadTaskData_BeginSWFLoading(object->component, object->unk2d0);
+    component->configValue = sourceValue;
+    Scaleform_GFx_MovieDataDef_LoadTaskData_BeginSWFLoading(component, unk2d0);
     return true;
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_BeginSWFLoading
@@ -3328,6 +3329,7 @@ struct LoadStates
     void* unk50;
     void* unk58;
     void* unk60;
+    LoadStates* CloneForImport();
 };
 
 struct Factory
@@ -3361,13 +3363,13 @@ static inline void AssignRefField(void*& destField, void* const& incoming)
     destField = incoming;
 }
 
-LoadStates* Scaleform_GFx_LoadStates_CloneForImport(LoadStates* source)
+LoadStates* LoadStates::CloneForImport()
 {
     void* finder = Scaleform_Memory_pGlobalHeap->unk50(0x50, 0);
     LoadStates* dest = 0;
     void* converted;
     if (finder)
-        converted = Scaleform_GFx_MovieDefBindStates_ctor(finder, source->unk10);
+        converted = Scaleform_GFx_MovieDefBindStates_ctor(finder, unk10);
     else
         converted = 0;
 
@@ -3378,16 +3380,16 @@ LoadStates* Scaleform_GFx_LoadStates_CloneForImport(LoadStates* source)
         if (dest)
         {
             AssignRefField(dest->unk10, converted);
-            AssignRefField(dest->unk60, source->unk60);
-            AssignRefField(dest->unk18, source->unk18);
-            AssignRefField(dest->unk28, source->unk28);
-            AssignRefField(dest->unk30, source->unk30);
-            AssignRefField(dest->unk20, source->unk20);
-            AssignRefField(dest->unk58, source->unk58);
-            AssignRefField(dest->unk38, source->unk38);
-            AssignRefField(dest->unk40, source->unk40);
-            AssignRefField(dest->unk48, source->unk48);
-            AssignRefField(dest->unk50, source->unk50);
+            AssignRefField(dest->unk60, unk60);
+            AssignRefField(dest->unk18, unk18);
+            AssignRefField(dest->unk28, unk28);
+            AssignRefField(dest->unk30, unk30);
+            AssignRefField(dest->unk20, unk20);
+            AssignRefField(dest->unk58, unk58);
+            AssignRefField(dest->unk38, unk38);
+            AssignRefField(dest->unk40, unk40);
+            AssignRefField(dest->unk48, unk48);
+            AssignRefField(dest->unk50, unk50);
         }
     }
 
@@ -3816,12 +3818,13 @@ struct LoadTaskData
 {
     uint8_t pad0[0xf8];
     void* pFrameUpdate; // +0xf8
+    void* GetFrameUpdateSync();
 };
 
 
-void* Scaleform_GFx_MovieDataDef_LoadTaskData_GetFrameUpdateSync(LoadTaskData* apArg1)
+void* LoadTaskData::GetFrameUpdateSync()
 {
-    return apArg1->pFrameUpdate;
+    return pFrameUpdate;
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_GetFrameUpdateSync
 
@@ -3834,6 +3837,7 @@ struct LoadStates
 {
     uint8_t pad0[0x10];
     MovieDefBindStates* m10; // +0x10
+    void* GetImageCreator();
 };
 
 struct MovieDefBindStates
@@ -3843,9 +3847,9 @@ struct MovieDefBindStates
 };
 
 
-void* Scaleform_GFx_LoadStates_GetImageCreator(LoadStates* apArg1)
+void* LoadStates::GetImageCreator()
 {
-    return apArg1->m10->m20;
+    return m10->m20;
 }
 }   // namespace ns_Scaleform_GFx_LoadStates_GetImageCreator
 
@@ -4431,6 +4435,7 @@ struct LoadStates
 {
     uint8_t pad0[0x30];
     TaskManager* pTaskManager; // +0x30
+    bool SubmitBackgroundTask();
 };
 
 struct TaskManager
@@ -4440,13 +4445,13 @@ struct TaskManager
 };
 
 
-bool Scaleform_GFx_LoadStates_SubmitBackgroundTask(LoadStates* apArg1)
+bool LoadStates::SubmitBackgroundTask()
 {
-    if (apArg1->pTaskManager == 0)
+    if (pTaskManager == 0)
     {
         return 0;
     }
-    return (apArg1->pTaskManager->vf1() != 0);
+    return (pTaskManager->vf1() != 0);
 }
 }   // namespace ns_Scaleform_GFx_LoadStates_SubmitBackgroundTask
 

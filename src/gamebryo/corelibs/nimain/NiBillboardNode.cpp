@@ -88,6 +88,7 @@ struct NiBillboardNode
 {
 	char pad00[0x140];
 	unsigned short m_uFlags;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -98,10 +99,10 @@ struct Arg1
 
 void NiNode_CopyMembers();
 
-void NiBillboardNode_CopyMembers(NiBillboardNode* apThis, Arg1* apArg1)
+void NiBillboardNode::CopyMembers(Arg1* apArg1)
 {
 	NiNode_CopyMembers();
-	unsigned short u1402 = apThis->m_uFlags;
+	unsigned short u1402 = m_uFlags;
 	apArg1->u140 = (unsigned short)u1402;
 }
 }   // namespace ns_NiBillboardNode_CopyMembers

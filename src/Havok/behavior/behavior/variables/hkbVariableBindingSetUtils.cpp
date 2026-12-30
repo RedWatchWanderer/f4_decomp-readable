@@ -797,13 +797,14 @@ struct hkbVariableValueSet
     int32_t* m_wordVariableValues_m_data;
     uint8_t unknown018[0x18];
     hkRefVariant* m_variantVariableValues_m_data;
+    hkRefVariant& accessObject(int index);
 };
 
-hkRefVariant& hkbVariableValueSet_accessObject(hkbVariableValueSet* object, int index)
+hkRefVariant& hkbVariableValueSet::accessObject(int index)
 {
-    int32_t* values = object->m_wordVariableValues_m_data;
+    int32_t* values = m_wordVariableValues_m_data;
     uint64_t offset = (uint64_t)(int64_t)values[index];
-    return object->m_variantVariableValues_m_data[offset];
+    return m_variantVariableValues_m_data[offset];
 }
 }   // namespace ns_hkbVariableValueSet_accessObject
 

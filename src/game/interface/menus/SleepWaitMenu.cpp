@@ -211,6 +211,7 @@ struct SleepWaitMenu
     int MenuObj_Type;
     uint8_t pad2c[0x4];
     void* MenuObj_mValue;
+    void UpdateCurrentTime();
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -239,18 +240,18 @@ struct StackObj40
     }
 };
 
-void SleepWaitMenu_UpdateCurrentTime(SleepWaitMenu* apArg1)
+void SleepWaitMenu::UpdateCurrentTime()
 {
     unsigned char tmp[272];
-    if (((unsigned int)((apArg1->MenuObj_Type & 0x8f) - 8)) <= 3)
+    if (((unsigned int)((MenuObj_Type & 0x8f) - 8)) <= 3)
     {
         Calendar_GetTimeDateString(BSTSingletonSDMBase_pinstanceS_Calendar, tmp, 0x104, 0);
-        void* value2 = apArg1->MenuObj_mValue;
-        void* value3 = apArg1->MenuObj_pObjectInterface;
+        void* value2 = MenuObj_mValue;
+        void* value3 = MenuObj_pObjectInterface;
         StackObj40 tmp2;
         tmp2.m0 = 0;
         tmp2.m10 = tmp;
-        int value4 = apArg1->MenuObj_Type;
+        int value4 = MenuObj_Type;
         tmp2.m8 = 6;
         Scaleform_GFx_Value_ObjectInterface_Invoke(value3, value2, 0, "SetCurrentTime", &tmp2, 1, ((value4 & 0x8f) == 0xa));
     }

@@ -6139,16 +6139,17 @@ extern BSSpinLock ExtraInteraction_Lock;  // the lock these calls share
 struct ExtraInteraction {
     char unk00[0x18];
     char part[8];  // 18
+    void ForEach(void* argument);
 };
 
 void BSTArray_ForEach_lambda_0b4ea719(void* part, void* argument) throw();  // the work done under the lock
 
 // src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
-void ExtraInteraction_ForEach_lambda_0b4ea719(ExtraInteraction* owner, void* argument)
+void ExtraInteraction::ForEach(void* argument)
 {
     BSAutoSpinLock locker(&ExtraInteraction_Lock);
-    BSTArray_ForEach_lambda_0b4ea719(owner->part, argument);
+    BSTArray_ForEach_lambda_0b4ea719(part, argument);
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_0b4ea719
 
@@ -8027,6 +8028,7 @@ struct BGSInventoryList {
     float fCachedWeight;
     uint32_t hOwner;
     BSReadWriteLock RWLock;
+    void ForEach(const InventoryForEachFunctor* arFunctor);
 };
 
 // Callees.  src: PDB 1.10.155
@@ -8041,10 +8043,10 @@ struct ReadLockScope {
 };
 
 // BGSInventoryList::ForEach<lambda_47a53347c5ef0374903a448eff2a5f04>  src: PDB 1.10.155
-void BGSInventoryList_ForEach_lambda_47a53347(BGSInventoryList* self, const InventoryForEachFunctor* arFunctor)
+void BGSInventoryList::ForEach(const InventoryForEachFunctor* arFunctor)
 {
-    ReadLockScope guard(&self->RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_47a53347(&self->DataA, arFunctor);
+    ReadLockScope guard(&RWLock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_47a53347(&DataA, arFunctor);
     if (guard.lock != nullptr)
         BSReadWriteLock_UnlockRead(guard.lock);
 }
@@ -8965,16 +8967,17 @@ extern BSSpinLock ExtraInteraction_Lock;  // the lock these calls share
 struct ExtraInteraction {
     char unk00[0x18];
     char part[8];  // 18
+    void ForEach(void* argument);
 };
 
 void BSTArray_ForEach_lambda_9a100de1(void* part, void* argument) throw();  // the work done under the lock
 
 // src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
-void ExtraInteraction_ForEach_lambda_9a100de1(ExtraInteraction* owner, void* argument)
+void ExtraInteraction::ForEach(void* argument)
 {
     BSAutoSpinLock locker(&ExtraInteraction_Lock);
-    BSTArray_ForEach_lambda_9a100de1(owner->part, argument);
+    BSTArray_ForEach_lambda_9a100de1(part, argument);
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_9a100de1
 
@@ -9290,16 +9293,17 @@ struct ExtraInteraction
 {
     char pad000[0x18];
     Part part;        // 0x18
+    void ForEach(void* argument);
 };
 
 extern BSSpinLock ExtraInteraction_Lock;
 
 void BSTArray_ForEach_lambda_b23d0e6b(Part* part, void* argument) throw();
 
-void ExtraInteraction_ForEach_lambda_b23d0e6b(ExtraInteraction* self, void* argument)
+void ExtraInteraction::ForEach(void* argument)
 {
     BSAutoLock guard(&ExtraInteraction_Lock);
-    BSTArray_ForEach_lambda_b23d0e6b(&self->part, argument);
+    BSTArray_ForEach_lambda_b23d0e6b(&part, argument);
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_b23d0e6b
 
@@ -9781,16 +9785,17 @@ extern BSSpinLock ExtraInteraction_Lock;  // the lock these calls share
 struct ExtraInteraction {
     char unk00[0x18];
     char part[8];  // 18
+    void ForEach(void* argument);
 };
 
 void BSTArray_ForEach_lambda_f2f103e8(void* part, void* argument) throw();  // the work done under the lock
 
 // src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
-void ExtraInteraction_ForEach_lambda_f2f103e8(ExtraInteraction* owner, void* argument)
+void ExtraInteraction::ForEach(void* argument)
 {
     BSAutoSpinLock locker(&ExtraInteraction_Lock);
-    BSTArray_ForEach_lambda_f2f103e8(owner->part, argument);
+    BSTArray_ForEach_lambda_f2f103e8(part, argument);
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_f2f103e8
 
@@ -11380,15 +11385,16 @@ struct IAnimationGraphManagerHolder {
     virtual void Slot2();
     virtual void Slot3();
     virtual bool GetObject(Counted** out);
+    void ForEachAnimationGraph(void* context);
 };
 
 void BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollInWorldCacheValue(Counted* object, void* context);
 
 // Fetches an object from the source, hands it to BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollInWorldCacheValue when available, then releases it.
-void IAnimationGraphManagerHolder_ForEachAnimationGraph_SetRagdollInWorldCacheValue(IAnimationGraphManagerHolder* source, void* context)
+void IAnimationGraphManagerHolder::ForEachAnimationGraph(void* context)
 {
     Counted* object = nullptr;
-    if (source->GetObject(&object)) {
+    if (GetObject(&object)) {
         BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollInWorldCacheValue(object, context);
     }
     Counted* held = object;
@@ -12526,16 +12532,17 @@ struct TESContainer
 	void* unk00;
 	ContainerObject** pContainerObjectsA;
 	uint32_t uiNumContainerObjects;
+    uint32_t ForEachContainerObject(ItemVisitor* visitor);
 };
 
 // Visits every entry, stopping as soon as the functor does not ask to continue (1).
-uint32_t TESContainer_ForEachContainerObject_lambda_f674fdb0(TESContainer* entries, ItemVisitor* visitor)
+uint32_t TESContainer::ForEachContainerObject(ItemVisitor* visitor)
 {
 	uint32_t result = 1;
-	for (uint32_t i = 0; i < entries->uiNumContainerObjects; ++i)
+	for (uint32_t i = 0; i < uiNumContainerObjects; ++i)
 	{
 		uint32_t visit = 1;
-		ContainerObject* entry = entries->pContainerObjectsA[i];
+		ContainerObject* entry = pContainerObjectsA[i];
 		if (entry)
 		{
 			uint32_t count = entry->count;
@@ -12547,7 +12554,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_f674fdb0(TESContainer* entri
 		}
 		result = visit;
 		if (result != 1)
-			i = entries->uiNumContainerObjects;
+			i = uiNumContainerObjects;
 	}
 	return result;
 }
@@ -13909,6 +13916,7 @@ struct TESObjectREFR
     {
         return *reinterpret_cast<Inventory**>(reinterpret_cast<uint8_t*>(this) + 0xf8);
     }
+    void ForEachEquippedItem(InventoryEntry* entry);
 };
 
 struct InventoryReadScope
@@ -13928,9 +13936,9 @@ struct InventoryReadScope
     }
 };
 
-void TESObjectREFR_ForEachEquippedItem_lambda_ce679d6a(TESObjectREFR* owner, InventoryEntry* entry)
+void TESObjectREFR::ForEachEquippedItem(InventoryEntry* entry)
 {
-    Inventory* inventory = owner->GetInventory();
+    Inventory* inventory = GetInventory();
     if (inventory)
     {
         InventoryEntry* entryToAdd = entry;
@@ -14518,6 +14526,8 @@ class AIProcess {
 public:
     uint32_t f00;       // +0x00
     long refc;          // +0x04
+public:
+    int ForEachEquippedWeapon(void* arFunctor);
 };
 
 extern void* AIProcess_GetEquippedItemArrayLock(void*);
@@ -14525,16 +14535,16 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_333b013a(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_299ca26b(AIProcess* self, void* arFunctor)
+int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 {
     void* q = arFunctor;
     char c = '+';
-    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(self);
+    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(this);
     if (obj) {
         BSSpinLock_Lock(obj, 0);
     }
     int res;
-    void* t = AIProcess_GetEquippedItemArray(self);
+    void* t = AIProcess_GetEquippedItemArray(this);
     if (t) {
         void* pr[2] = { &c, &q };
         res = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_333b013a(t, pr);
@@ -14589,6 +14599,8 @@ class AIProcess {
 public:
     uint32_t f00;       // +0x00
     long refc;          // +0x04
+public:
+    int ForEachEquippedWeapon(void* arFunctor);
 };
 
 extern void* AIProcess_GetEquippedItemArrayLock(void*);
@@ -14596,16 +14608,16 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1bb1f159(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_3c1d99f4(AIProcess* self, void* arFunctor)
+int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 {
     void* q = arFunctor;
     char c = '+';
-    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(self);
+    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(this);
     if (obj) {
         BSSpinLock_Lock(obj, 0);
     }
     int res;
-    void* t = AIProcess_GetEquippedItemArray(self);
+    void* t = AIProcess_GetEquippedItemArray(this);
     if (t) {
         void* pr[2] = { &c, &q };
         res = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1bb1f159(t, pr);
@@ -14647,6 +14659,8 @@ class AIProcess {
 public:
     uint32_t f00;       // +0x00
     long refc;          // +0x04
+public:
+    int ForEachEquippedWeapon(void* arFunctor);
 };
 
 extern void* AIProcess_GetEquippedItemArrayLock(void*);
@@ -14654,16 +14668,16 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7207c04f(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_5f10216f(AIProcess* self, void* arFunctor)
+int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 {
     void* q = arFunctor;
     char c = '+';
-    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(self);
+    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(this);
     if (obj) {
         BSSpinLock_Lock(obj, 0);
     }
     int res;
-    void* t = AIProcess_GetEquippedItemArray(self);
+    void* t = AIProcess_GetEquippedItemArray(this);
     if (t) {
         void* pr[2] = { &c, &q };
         res = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7207c04f(t, pr);
@@ -14716,6 +14730,8 @@ class AIProcess {
 public:
     uint32_t f00;       // +0x00
     long refc;          // +0x04
+public:
+    int ForEachEquippedWeapon(void* arFunctor);
 };
 
 extern void* AIProcess_GetEquippedItemArrayLock(void*);
@@ -14723,16 +14739,16 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6952106a(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_765c7404(AIProcess* self, void* arFunctor)
+int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 {
     void* q = arFunctor;
     char c = '+';
-    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(self);
+    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(this);
     if (obj) {
         BSSpinLock_Lock(obj, 0);
     }
     int res;
-    void* t = AIProcess_GetEquippedItemArray(self);
+    void* t = AIProcess_GetEquippedItemArray(this);
     if (t) {
         void* pr[2] = { &c, &q };
         res = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6952106a(t, pr);
@@ -15038,11 +15054,12 @@ struct TESDataHandler
 {
     uint8_t cellState[0x68];
     FormArray lists[1];
+    void ForEachFormOfType(int32_t category, ReferenceVisitor* visitor) const;
 };
 
-void TESDataHandler_ForEachFormOfType_FindNPCActorInFactionFunctor(const TESDataHandler* cell, int32_t category, ReferenceVisitor* visitor)
+void TESDataHandler::ForEachFormOfType(int32_t category, ReferenceVisitor* visitor) const
 {
-    const FormArray& list = cell->lists[category];
+    const FormArray& list = lists[category];
     Form** current = list.GetIterator(0);
     Form** end = list.GetIterator(list.count);
     while (current != end)
@@ -15507,11 +15524,12 @@ struct ActorMagicCaster {
 struct Actor {
     char pad000[0x3c8];
     ActorMagicCaster* subsystems[4];
+    void ForEachMagicCaster();
 };
 
-void Actor_ForEachMagicCaster_ClearMagicNodeVisitor(Actor* host)
+void Actor::ForEachMagicCaster()
 {
-    ActorMagicCaster** slot = host->subsystems;
+    ActorMagicCaster** slot = subsystems;
     uint64_t remaining = 4;
     do {
         ActorMagicCaster* subsystem = *slot;
@@ -15565,13 +15583,14 @@ struct Actor
 {
     uint8_t unk000[0x3c8];
     ActorMagicCaster* handlers[4];
+    void ForEachMagicCaster(void** event);
 };
 
-void Actor_ForEachMagicCaster_FinishLoadGameMagicCasterVisitor(Actor* self, void** event)
+void Actor::ForEachMagicCaster(void** event)
 {
     for (int i = 0; i < 4; ++i)
     {
-        ActorMagicCaster* handler = self->handlers[i];
+        ActorMagicCaster* handler = handlers[i];
         if (handler != 0)
             handler->unkd8(*event);
     }

@@ -19914,6 +19914,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -19936,8 +19937,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_e8bbcd97(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e8bbcd97(&owner->DataA, value);
@@ -19975,6 +19976,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -19997,8 +19999,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_ca0d0b9c(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ca0d0b9c(&owner->DataA, value);
@@ -20036,6 +20038,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -20058,8 +20061,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_e419f8ef(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e419f8ef(&owner->DataA, value);
@@ -20097,6 +20100,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -20119,8 +20123,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_4856fa62(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4856fa62(&owner->DataA, value);
@@ -20158,6 +20162,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -20180,8 +20185,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_356215e0(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_356215e0(&owner->DataA, value);
@@ -20219,6 +20224,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -20241,8 +20247,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_ec1a0ce4(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ec1a0ce4(&owner->DataA, value);
@@ -20314,6 +20320,7 @@ struct ExtraDataList
     uint8_t field_00[8];
     uint8_t field_08[0x18];
     BSSpinLock lock;
+    void ForEachLinkedRefChild(void* target, uint64_t key);
 };
 
 extern void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -20329,12 +20336,12 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_GetWorkshopResourceObjectsLinkedRefChildVisitor(ExtraDataList* container, void* target, uint64_t key)
+void ExtraDataList::ForEachLinkedRefChild(void* target, uint64_t key)
 {
     Record* record;
     {
-        LockScope scope(&container->lock);
-        record = BaseExtraList_GetExtraData(&container->field_08, 0x51);
+        LockScope scope(&lock);
+        record = BaseExtraList_GetExtraData(&field_08, 0x51);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -20889,13 +20896,15 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+public:
+    void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_17(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
-    handler->Report(&message, severity, flags);
+    Report(&message, severity, flags);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_17
 
@@ -20996,13 +21005,15 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+public:
+    void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_31(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
-    handler->Report(&message, severity, flags);
+    Report(&message, severity, flags);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_31
 
@@ -21103,13 +21114,15 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+public:
+    void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_73(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
-    handler->Report(&message, severity, flags);
+    Report(&message, severity, flags);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_73
 
@@ -21210,13 +21223,15 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+public:
+    void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_86(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
-    handler->Report(&message, severity, flags);
+    Report(&message, severity, flags);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_86
 
@@ -21317,13 +21332,15 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+public:
+    void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_89(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
-    handler->Report(&message, severity, flags);
+    Report(&message, severity, flags);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_89
 
@@ -21424,13 +21441,15 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+public:
+    void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_97_uint(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
-    handler->Report(&message, severity, flags);
+    Report(&message, severity, flags);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_97_uint
 
@@ -21531,13 +21550,15 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+public:
+    void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_100(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
-    handler->Report(&message, severity, flags);
+    Report(&message, severity, flags);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_100
 
@@ -21638,13 +21659,15 @@ public:
     virtual void Slot3A();
     virtual void Slot3B();
     virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+public:
+    void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_7e875a23(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
-    handler->Report(&message, severity, flags);
+    Report(&message, severity, flags);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_7e875a23
 

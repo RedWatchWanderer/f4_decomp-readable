@@ -220,15 +220,16 @@ struct CombatBehaviorContextRangedMovement;
 struct CombatBehaviorContextRangedMovement
 {
 	unsigned __int64 spAimController;
+    void SaveGame(unsigned __int64 auiArg1);
 };
 
 void CombatStaticBlackboard_SaveGame_CombatBehaviorContextRangedMovement();
 void CombatObjectT_Save_CombatObject(unsigned __int64, unsigned __int64);
 
-void CombatBehaviorContextRangedMovement_SaveGame(CombatBehaviorContextRangedMovement* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorContextRangedMovement::SaveGame(unsigned __int64 auiArg1)
 {
 	CombatStaticBlackboard_SaveGame_CombatBehaviorContextRangedMovement();
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spAimController);
+	CombatObjectT_Save_CombatObject(auiArg1, spAimController);
 }
 }   // namespace ns_CombatBehaviorContextRangedMovement_SaveGame
 
@@ -496,19 +497,20 @@ struct CombatPath
 struct CombatBehaviorStrafe
 {
     CombatPath* spPath;
+    void LoadGame(void* source);
 };
 
 CombatPath* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* source);
 
-void CombatBehaviorStrafe_LoadGame(CombatBehaviorStrafe* holder, void* source)
+void CombatBehaviorStrafe::LoadGame(void* source)
 {
     CombatPath* newObject = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(source);
-    CombatPath* oldObject = holder->spPath;
+    CombatPath* oldObject = spPath;
     if (oldObject == newObject)
         return;
     if (newObject != NULL)
         _InterlockedIncrement(&newObject->m_uiRefCount);
-    holder->spPath = newObject;
+    spPath = newObject;
     if (oldObject != NULL)
     {
         if (_InterlockedDecrement(&oldObject->m_uiRefCount) == 0)
@@ -1093,19 +1095,20 @@ struct CombatPath
 struct CombatBehaviorAdjustRange
 {
     CombatPath* spPath;
+    void LoadGame(void* source);
 };
 
 CombatPath* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* source);
 
-void CombatBehaviorAdjustRange_LoadGame(CombatBehaviorAdjustRange* holder, void* source)
+void CombatBehaviorAdjustRange::LoadGame(void* source)
 {
     CombatPath* newObject = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(source);
-    CombatPath* oldObject = holder->spPath;
+    CombatPath* oldObject = spPath;
     if (oldObject == newObject)
         return;
     if (newObject != NULL)
         _InterlockedIncrement(&newObject->m_uiRefCount);
-    holder->spPath = newObject;
+    spPath = newObject;
     if (oldObject != NULL)
     {
         if (_InterlockedDecrement(&oldObject->m_uiRefCount) == 0)
@@ -3185,14 +3188,15 @@ struct CombatBehaviorStack {
     uint8_t* pBuffer;       // 00
     uint32_t uiBufferSize;   // 08
     uint32_t uiSize;       // 0C
+    void Deallocate();
 };
 
 // src: the function's name is not known. Pops the stack's last 16-byte element: releases its pointer and shrinks the
 // size.
-void CombatBehaviorStack_Deallocate_CombatBehaviorAcquireOptimalRange(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement16*>(stack->pBuffer + static_cast<uint32_t>(stack->uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
-    stack->uiSize -= sizeof(PopStackElement16);
+    reinterpret_cast<PopStackElement16*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
+    uiSize -= sizeof(PopStackElement16);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAcquireOptimalRange
 
@@ -3216,14 +3220,15 @@ struct CombatBehaviorStack {
     uint8_t* pBuffer;       // 00
     uint32_t uiBufferSize;   // 08
     uint32_t uiSize;       // 0C
+    void Deallocate();
 };
 
 // src: the function's name is not known. Pops the stack's last 8-byte element: releases its pointer and shrinks the
 // size.
-void CombatBehaviorStack_Deallocate_CombatBehaviorAdjustRange(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement8*>(stack->pBuffer + static_cast<uint32_t>(stack->uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
-    stack->uiSize -= sizeof(PopStackElement8);
+    reinterpret_cast<PopStackElement8*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
+    uiSize -= sizeof(PopStackElement8);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAdjustRange
 
@@ -3248,14 +3253,15 @@ struct CombatBehaviorStack {
     uint8_t* pBuffer;       // 00
     uint32_t uiBufferSize;   // 08
     uint32_t uiSize;       // 0C
+    void Deallocate();
 };
 
 // src: the function's name is not known. Pops the stack's last 16-byte element: releases its pointer and shrinks the
 // size.
-void CombatBehaviorStack_Deallocate_CombatBehaviorChangeResourcePriority(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement16*>(stack->pBuffer + static_cast<uint32_t>(stack->uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
-    stack->uiSize -= sizeof(PopStackElement16);
+    reinterpret_cast<PopStackElement16*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
+    uiSize -= sizeof(PopStackElement16);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorChangeResourcePriority
 
@@ -3349,14 +3355,15 @@ struct CombatBehaviorStack {
     uint8_t* pBuffer;       // 00
     uint32_t uiBufferSize;   // 08
     uint32_t uiSize;       // 0C
+    void Deallocate();
 };
 
 // src: the function's name is not known. Pops the stack's last 8-byte element: releases its pointer and shrinks the
 // size.
-void CombatBehaviorStack_Deallocate_CombatBehaviorStrafe(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement8*>(stack->pBuffer + static_cast<uint32_t>(stack->uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
-    stack->uiSize -= sizeof(PopStackElement8);
+    reinterpret_cast<PopStackElement8*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
+    uiSize -= sizeof(PopStackElement8);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorStrafe
 

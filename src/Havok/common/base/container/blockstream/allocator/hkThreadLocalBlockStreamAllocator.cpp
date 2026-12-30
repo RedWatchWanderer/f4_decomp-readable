@@ -24,20 +24,21 @@ struct hkThreadLocalBlockStreamAllocator
     hkBlockStreamAllocator* allocator;
     int32_t count;
     void* objects[6];
+    void* blockAlloc();
 };
 
-void* hkThreadLocalBlockStreamAllocator_blockAlloc(hkThreadLocalBlockStreamAllocator* pool)
+void* hkThreadLocalBlockStreamAllocator::blockAlloc()
 {
-    int32_t count = pool->count;
+    int32_t count = this->count;
     if (count > 0)
     {
         --count;
-        pool->count = count;
-        return pool->objects[count];
+        this->count = count;
+        return objects[count];
     }
-    pool->allocator->unk20(pool->objects, 6);
-    pool->count = 5;
-    return pool->objects[5];
+    allocator->unk20(objects, 6);
+    this->count = 5;
+    return objects[5];
 }
 }   // namespace ns_hkThreadLocalBlockStreamAllocator_blockAlloc
 
@@ -128,6 +129,7 @@ struct hkThreadLocalBlockStreamAllocator
     int m_numFreeBlocks; // +0x10
     uint8_t pad14[0x4];
     unsigned char m18; // +0x18
+    void clear();
 };
 
 struct hkBlockStreamAllocator
@@ -141,12 +143,12 @@ struct hkBlockStreamAllocator
 };
 
 
-void hkThreadLocalBlockStreamAllocator_clear(hkThreadLocalBlockStreamAllocator* apArg1)
+void hkThreadLocalBlockStreamAllocator::clear()
 {
-    if (apArg1->m_numFreeBlocks != 0)
+    if (m_numFreeBlocks != 0)
     {
-        apArg1->m_blockStreamAllocator->vf5(&apArg1->m18, apArg1->m_numFreeBlocks);
-        apArg1->m_numFreeBlocks = 0;
+        m_blockStreamAllocator->vf5(&m18, m_numFreeBlocks);
+        m_numFreeBlocks = 0;
     }
 }
 }   // namespace ns_hkThreadLocalBlockStreamAllocator_clear

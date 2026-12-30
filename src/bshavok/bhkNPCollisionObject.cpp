@@ -506,6 +506,7 @@ struct bhkNPCollisionObject {
     uint8_t pad0[0x20];
     void* spSystem;
     uint32_t uiSystemBodyIdx;
+    bool IsBodyConstrained();
 };
 
 struct Entry {
@@ -514,18 +515,18 @@ struct Entry {
     uint32_t b;
 };
 
-bool bhkNPCollisionObject_IsBodyConstrained(bhkNPCollisionObject* h)
+bool bhkNPCollisionObject::IsBodyConstrained()
 {
-    if (h->spSystem)
+    if (spSystem)
     {
-        uint32_t n = bhkPhysicsSystem_GetNumConstraintCinfo(h->spSystem);
+        uint32_t n = bhkPhysicsSystem_GetNumConstraintCinfo(spSystem);
         uint32_t i = 0;
         if (n != 0)
         {
             do
             {
-                Entry* e = (Entry*)bhkPhysicsSystem_GetConstraintCinfo(h->spSystem, i);
-                uint32_t k = h->uiSystemBodyIdx;
+                Entry* e = (Entry*)bhkPhysicsSystem_GetConstraintCinfo(spSystem, i);
+                uint32_t k = uiSystemBodyIdx;
                 if (e->a == k || e->b == k)
                 {
                     typedef int (*Fn)(void*);

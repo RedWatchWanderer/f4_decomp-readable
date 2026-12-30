@@ -3075,10 +3075,11 @@ struct FindActorToWarn {
     uint64_t rActor;
     uint64_t pQuest;
     void* pActorToWarn;
+    void* QActorToWarn();
 };
 
-void* GuardUtils_FindActorToWarn_QActorToWarn(FindActorToWarn* self) {
-    return self->pActorToWarn;
+void* FindActorToWarn::QActorToWarn() {
+    return pActorToWarn;
 }
 }   // namespace ns_GuardUtils_FindActorToWarn_QActorToWarn
 
@@ -3089,10 +3090,11 @@ struct BGSProcedureGuardExecState {
     uint64_t pWarnOnlyArea;
     uint64_t pWarnAndAttackArea;
     void* pAttackImmediatelyArea;
+    void* QAttackImmediatelyArea();
 };
 
-void* BGSProcedureGuardExecState_QAttackImmediatelyArea(BGSProcedureGuardExecState* self) {
-    return self->pAttackImmediatelyArea;
+void* BGSProcedureGuardExecState::QAttackImmediatelyArea() {
+    return pAttackImmediatelyArea;
 }
 }   // namespace ns_BGSProcedureGuardExecState_QAttackImmediatelyArea
 
@@ -3299,10 +3301,11 @@ struct BGSProcedureGuardExecState {
     uint64_t unk00;
     uint64_t pWarnOnlyArea;
     void* pWarnAndAttackArea;
+    void* QWarnAndAttackArea();
 };
 
-void* BGSProcedureGuardExecState_QWarnAndAttackArea(BGSProcedureGuardExecState* self) {
-    return self->pWarnAndAttackArea;
+void* BGSProcedureGuardExecState::QWarnAndAttackArea() {
+    return pWarnAndAttackArea;
 }
 }   // namespace ns_BGSProcedureGuardExecState_QWarnAndAttackArea
 
@@ -3311,10 +3314,11 @@ namespace ns_BGSProcedureGuardExecState_QWarnOnlyArea {
 struct BGSProcedureGuardExecState {
     uint64_t unk00;
     void* pWarnOnlyArea;
+    void* QWarnOnlyArea();
 };
 
-void* BGSProcedureGuardExecState_QWarnOnlyArea(BGSProcedureGuardExecState* self) {
-    return self->pWarnOnlyArea;
+void* BGSProcedureGuardExecState::QWarnOnlyArea() {
+    return pWarnOnlyArea;
 }
 }   // namespace ns_BGSProcedureGuardExecState_QWarnOnlyArea
 

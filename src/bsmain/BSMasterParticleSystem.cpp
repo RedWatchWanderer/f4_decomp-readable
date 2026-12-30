@@ -34,6 +34,7 @@ struct BSMasterParticleSystem
 {
 	char pad00[0x17a];
 	unsigned short usMaxEmitterObj;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -44,10 +45,10 @@ struct Arg1
 
 void NiNode_CopyMembers();
 
-void BSMasterParticleSystem_CopyMembers(BSMasterParticleSystem* apThis, Arg1* apArg1)
+void BSMasterParticleSystem::CopyMembers(Arg1* apArg1)
 {
 	NiNode_CopyMembers();
-	unsigned short u17a2 = apThis->usMaxEmitterObj;
+	unsigned short u17a2 = usMaxEmitterObj;
 	apArg1->u17a = (unsigned short)u17a2;
 }
 }   // namespace ns_BSMasterParticleSystem_CopyMembers
@@ -448,6 +449,7 @@ struct BSMasterParticleSystem
     unsigned char m140; // +0x140
     uint8_t pad141[0x37];
     unsigned short usActiveEmitterObjCount; // +0x178
+    void ClearAllEmitterObj();
 };
 
 struct Object2
@@ -472,10 +474,10 @@ struct Object4
 
 void BSTArrayHeapAllocator_Deallocate(Object2*);
 
-void BSMasterParticleSystem_ClearAllEmitterObj(BSMasterParticleSystem* apArg1)
+void BSMasterParticleSystem::ClearAllEmitterObj()
 {
-    apArg1->usActiveEmitterObjCount = 0;
-    Object2* sub = (Object2*)&apArg1->m140;
+    usActiveEmitterObjCount = 0;
+    Object2* sub = (Object2*)&m140;
     Object3* value10 = (Object3*)sub->m0;
     if (sub->m0 != 0)
     {
@@ -523,14 +525,15 @@ struct BSMasterParticleSystem
     FlagHolder** ChildParticles_pBuffer;
     uint8_t unknown160[0x8];
     uint32_t ChildParticles_iSize;
+    void ClearAllParticles();
 };
 
-void BSMasterParticleSystem_ClearAllParticles(BSMasterParticleSystem* object)
+void BSMasterParticleSystem::ClearAllParticles()
 {
-    uint32_t count = object->ChildParticles_iSize;
+    uint32_t count = ChildParticles_iSize;
     for (uint32_t i = 0; i < count; ++i)
     {
-        FlagHolder* holder = object->ChildParticles_pBuffer[i];
+        FlagHolder* holder = ChildParticles_pBuffer[i];
         if (holder)
             holder->flag19c = 1;
     }
@@ -550,17 +553,18 @@ struct BSMasterParticleSystem
 {
     char pad00[0x158];
     Slot ChildParticles;    // 0x158
+    void UpdateParticleSystemList();
 };
 
 void BSVisit_TraverseScenegraphAVObjects_FindNiParticlesFunctor(BSMasterParticleSystem* owner, Slot** slot);
 
-void BSMasterParticleSystem_UpdateParticleSystemList(BSMasterParticleSystem* owner)
+void BSMasterParticleSystem::UpdateParticleSystemList()
 {
-    Slot* p = &owner->ChildParticles;
+    Slot* p = &ChildParticles;
     if (p->object)
         p->state = 0;
     Slot* slot = p;
-    BSVisit_TraverseScenegraphAVObjects_FindNiParticlesFunctor(owner, &slot);
+    BSVisit_TraverseScenegraphAVObjects_FindNiParticlesFunctor(this, &slot);
 }
 }   // namespace ns_BSMasterParticleSystem_UpdateParticleSystemList
 

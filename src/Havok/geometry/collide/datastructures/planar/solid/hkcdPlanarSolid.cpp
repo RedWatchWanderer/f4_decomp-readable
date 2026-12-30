@@ -698,6 +698,7 @@ struct hkcdPlanarSolid
     NodeStorage* m18; // +0x18
     uint8_t pad20[0x8];
     unsigned int m_rootNodeId; // +0x28
+    void* clear();
 };
 
 struct NodeStorage
@@ -709,12 +710,12 @@ struct NodeStorage
 };
 
 
-void* hkcdPlanarSolid_clear(hkcdPlanarSolid* apArg1)
+void* hkcdPlanarSolid::clear()
 {
-    NodeStorage* value = apArg1->m18;
-    apArg1->m18->m18 = 0;
+    NodeStorage* value = m18;
+    m18->m18 = 0;
     value->m20 = 0xffffffff;
-    apArg1->m_rootNodeId = 0xffffffff;
+    m_rootNodeId = 0xffffffff;
     return value;
 }
 }   // namespace ns_hkcdPlanarSolid_clear
@@ -4530,13 +4531,14 @@ struct NodeStorage
     unsigned char m10; // +0x10
     uint8_t pad11[0xf];
     unsigned int m_firstFreeNodeId; // +0x20
+    void swapStorage();
 };
 
 void hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_swap(void*);
 
-void hkcdPlanarSolid_NodeStorage_swapStorage(NodeStorage* apArg1)
+void NodeStorage::swapStorage()
 {
-    hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_swap(&apArg1->m10);
-    apArg1->m_firstFreeNodeId = 0xffffffff;
+    hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_swap(&m10);
+    m_firstFreeNodeId = 0xffffffff;
 }
 }   // namespace ns_hkcdPlanarSolid_NodeStorage_swapStorage

@@ -1949,15 +1949,16 @@ struct DisplayObjContainer
 {
     uint8_t pad0[0xd8];
     unsigned char md8; // +0xd8
+    void MoveDisplayObject(void* apArg2);
 };
 
 void Scaleform_GFx_DisplayObjectBase_SetDirtyFlag(void*);
 void Scaleform_GFx_DisplayList_MoveDisplayObject(void*, void*, void*);
 
-void Scaleform_GFx_DisplayObjContainer_MoveDisplayObject(DisplayObjContainer* apArg1, void* apArg2)
+void DisplayObjContainer::MoveDisplayObject(void* apArg2)
 {
-    Scaleform_GFx_DisplayList_MoveDisplayObject(&apArg1->md8, apArg1, apArg2);
-    Scaleform_GFx_DisplayObjectBase_SetDirtyFlag(apArg1);
+    Scaleform_GFx_DisplayList_MoveDisplayObject(&md8, this, apArg2);
+    Scaleform_GFx_DisplayObjectBase_SetDirtyFlag(this);
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_MoveDisplayObject
 

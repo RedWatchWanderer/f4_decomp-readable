@@ -883,12 +883,13 @@ struct NiRTTI
 {
     uint8_t unk00[0x8];
     uint64_t m_pkBaseRTTI; // 0x08
+    uint64_t GetBaseRTTI() const;
 };
 
 // Returns the 64-bit field at offset 0x8.
-uint64_t NiRTTI_GetBaseRTTI(const NiRTTI* object)
+uint64_t NiRTTI::GetBaseRTTI() const
 {
-    return object->m_pkBaseRTTI;
+    return m_pkBaseRTTI;
 }
 }   // namespace ns_NiRTTI_GetBaseRTTI
 
@@ -953,12 +954,13 @@ struct BSShaderProperty
 {
     uint8_t unk00[0x58];
     uint64_t pMaterial; // 0x58
+    uint64_t GetWritableMaterial() const;
 };
 
 // Returns the 64-bit field at offset 0x58.
-uint64_t BSShaderProperty_GetWritableMaterial(const BSShaderProperty* object)
+uint64_t BSShaderProperty::GetWritableMaterial() const
 {
-    return object->pMaterial;
+    return pMaterial;
 }
 }   // namespace ns_BSShaderProperty_GetWritableMaterial
 
@@ -1099,12 +1101,13 @@ struct BSLightingShaderProperty
 {
     uint8_t unk00[0x58];
     uint64_t pMaterial; // 0x58
+    uint64_t QWritableLightingShaderMaterial() const;
 };
 
 // Returns the 64-bit field at offset 0x58.
-uint64_t BSLightingShaderProperty_QWritableLightingShaderMaterial(const BSLightingShaderProperty* object)
+uint64_t BSLightingShaderProperty::QWritableLightingShaderMaterial() const
 {
-    return object->pMaterial;
+    return pMaterial;
 }
 }   // namespace ns_BSLightingShaderProperty_QWritableLightingShaderMaterial
 

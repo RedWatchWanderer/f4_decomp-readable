@@ -967,6 +967,7 @@ struct BSLensFlareSpriteRenderData
     bool pad0[0x40];
     Object2* hTexture;
     Object4* spLoadedTexture;
+    void* GetLoadedTexture();
 };
 
 struct Object2
@@ -992,28 +993,28 @@ struct Object4
     int m18;
 };
 
-void* BSLensFlareSpriteRenderData_GetLoadedTexture(BSLensFlareSpriteRenderData* apArg1)
+void* BSLensFlareSpriteRenderData::GetLoadedTexture()
 {
-    if (apArg1->hTexture != 0)
+    if (hTexture != 0)
     {
-        int hoist0 = apArg1->hTexture->mc & 0x70000000;
+        int hoist0 = hTexture->mc & 0x70000000;
         hoist0 = hoist0 + 0xd0000000;
         if ((hoist0 & 0xefffffff) == 0)
         {
-            NiTexture* hoist1 = apArg1->hTexture->m20;
-            if ((void*)apArg1->spLoadedTexture != (void*)hoist1)
+            NiTexture* hoist1 = hTexture->m20;
+            if ((void*)spLoadedTexture != (void*)hoist1)
             {
                 void* value4 = hoist1;
-                __declspec(align(16)) Object4* value5 = apArg1->spLoadedTexture;
+                __declspec(align(16)) Object4* value5 = spLoadedTexture;
                 if (hoist1 != 0)
                 {
-                    void* value2 = (&apArg1->spLoadedTexture)[0];
-                    void* value3 = (&apArg1->hTexture->m20)[0];
-                    _InterlockedIncrement((long*)&apArg1->hTexture->m20->m_uiRefCount);
+                    void* value2 = (&spLoadedTexture)[0];
+                    void* value3 = (&hTexture->m20)[0];
+                    _InterlockedIncrement((long*)&hTexture->m20->m_uiRefCount);
                     value5 = (Object4*)value2;
                     value4 = value3;
                 }
-                (&apArg1->spLoadedTexture)[0] = (Object4*)value4;
+                (&spLoadedTexture)[0] = (Object4*)value4;
                 if (value5 != 0)
                 {
                     if (_InterlockedDecrement((long*)&value5->m8) == 0)
@@ -1022,12 +1023,12 @@ void* BSLensFlareSpriteRenderData_GetLoadedTexture(BSLensFlareSpriteRenderData* 
                     }
                 }
             }
-            (apArg1->spLoadedTexture->m18) &= -0x41;
+            (spLoadedTexture->m18) &= -0x41;
             goto tail_p2;
         }
     }
     tail_p2:
-    return &apArg1->spLoadedTexture;
+    return &spLoadedTexture;
 }
 }   // namespace ns_BSLensFlareSpriteRenderData_GetLoadedTexture
 

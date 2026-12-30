@@ -861,6 +861,7 @@ struct HUDMenu
     uint64_t unke8;
     SmallArray HUDObjectsA;
     Buffer HUDModesA;
+    void OnHUDModeChanged();
 };
 
 extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
@@ -877,13 +878,13 @@ extern "C" void* BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(void* 
 extern "C" void BSTEventSource_PickRefStateChangedEvent_Notify(void* sink, uint16_t* flags);
 
 // src: PC_PDB_2019 0x141279770
-void HUDMenu_OnHUDModeChanged(HUDMenu* self)
+void HUDMenu::OnHUDModeChanged()
 {
-    Buffer* buffer = &self->HUDModesA;
+    Buffer* buffer = &HUDModesA;
     HUDModes_OnHUDModesChanged(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry + 0x140, buffer);
 
-    Node** it = self->HUDObjectsA.begin();
-    Node** end = self->HUDObjectsA.end();
+    Node** it = HUDObjectsA.begin();
+    Node** end = HUDObjectsA.end();
     for (; it != end; ++it)
         (*it)->unk28(buffer);
 
@@ -1685,12 +1686,13 @@ struct PowerArmorGeometry
 {
 	char pad00[0x15c];
 	unsigned char ValidHUDModes_bCanBeVisible;
+    unsigned char GetPowerArmorShouldBeVisible();
 };
 
 extern Type* pPlayer_2;
 unsigned __int64 PowerArmor_GetPowerArmorRace();
 
-unsigned char PowerArmorGeometry_GetPowerArmorShouldBeVisible(PowerArmorGeometry* apThis)
+unsigned char PowerArmorGeometry::GetPowerArmorShouldBeVisible()
 {
 	unsigned __int64 r0 = pPlayer_2->V145();
 	unsigned __int64 v0 = r0;
@@ -1698,7 +1700,7 @@ unsigned char PowerArmorGeometry_GetPowerArmorShouldBeVisible(PowerArmorGeometry
 	unsigned __int64 v1 = powerArmorRace;
 	if (v0 == v1)
 	{
-	if (apThis->ValidHUDModes_bCanBeVisible)
+	if (ValidHUDModes_bCanBeVisible)
 	{
 	return 1;
 	}
@@ -1763,6 +1765,7 @@ struct PowerArmorGeometry : QueryObject
     {
         return *reinterpret_cast<RenderController**>(reinterpret_cast<char*>(this) + 0xf0);
     }
+    void ShowPipboyPAGeometry();
 };
 
 struct ViewService
@@ -1777,16 +1780,16 @@ extern ViewService* pPlayer_2;
 void ImageSpaceModifierInstanceForm_Trigger(RenderState* state, float scale, void* options);
 void BSAnimationGraphManager_AddDependentManager(BSAnimationGraphManager* service, ObjectReference* view, bool enabled);
 
-void PowerArmorGeometry_ShowPipboyPAGeometry(PowerArmorGeometry* view)
+void PowerArmorGeometry::ShowPipboyPAGeometry()
 {
-    if (RenderController* controller = view->GetController())
+    if (RenderController* controller = GetController())
         controller->SetEnabled(false);
-    ImageSpaceModifierInstanceForm_Trigger(view->GetState(), 1.0f, 0);
+    ImageSpaceModifierInstanceForm_Trigger(GetState(), 1.0f, 0);
 
     QueryObject* service = pPlayer_2->GetQuery();
     ObjectReference serviceObject = {};
     ObjectReference viewObject = {};
-    if (service->Query(&serviceObject) && view->Query(&viewObject))
+    if (service->Query(&serviceObject) && Query(&viewObject))
         BSAnimationGraphManager_AddDependentManager(serviceObject.object, &viewObject, true);
     viewObject.Release();
     serviceObject.Release();
@@ -1816,6 +1819,8 @@ public:
 	unsigned __int64 pPAPipboyEffect;
 	char pade8[0x8];
 	NiNode* spPipboyPAGlass;
+public:
+    void HidePipboyPAGeometry();
 };
 
 class NiNode
@@ -1916,22 +1921,22 @@ extern Type* pPlayer_2;
 void ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(unsigned __int64);
 void BSAnimationGraphManager_RemoveDependentManager(Type4_0*, void*);
 
-void PowerArmorGeometry_HidePipboyPAGeometry(PowerArmorGeometry* apThis)
+void PowerArmorGeometry::HidePipboyPAGeometry()
 {
 	Local8 kLocal8;
 	Local10 kLocal10;
-	NiNode* pf02 = (NiNode*)apThis->spPipboyPAGlass;
+	NiNode* pf02 = (NiNode*)spPipboyPAGlass;
 	if (pf02)
 	{
 	pf02->V45(1);
 	}
-	ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(apThis->pPAPipboyEffect);
+	ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(pPAPipboyEffect);
 	kLocal10.p0 = 0;
 	kLocal8.p0 = 0;
 	unsigned char r2 = pPlayer_2->k48.V4(&kLocal10);
 	if ((unsigned char)r2)
 	{
-	unsigned char r3 = apThis->V4(&kLocal8);
+	unsigned char r3 = V4(&kLocal8);
 	if ((unsigned char)r3)
 	{
 	BSAnimationGraphManager_RemoveDependentManager(kLocal10.p0, &kLocal8);
@@ -1958,8 +1963,10 @@ void PowerArmorGeometry_HidePipboyPAGeometry(PowerArmorGeometry* apThis)
 
 // @f4 0x14127ac70
 namespace ns_PowerArmorGeometry_GetPipboyPAGeometry {
-struct PowerArmorGeometry { char m_pad[1]; };
-PowerArmorGeometry* PowerArmorGeometry_GetPipboyPAGeometry(PowerArmorGeometry* self) { return (PowerArmorGeometry*)((char*)self + 0xf0); }
+    struct PowerArmorGeometry { char m_pad[1];
+    PowerArmorGeometry* GetPipboyPAGeometry();
+};
+PowerArmorGeometry* PowerArmorGeometry::GetPipboyPAGeometry() { return (PowerArmorGeometry*)((char*)this + 0xf0); }
 }   // namespace ns_PowerArmorGeometry_GetPipboyPAGeometry
 
 // @f4 0x14127ac80
@@ -4239,18 +4246,19 @@ struct HUDMenu {
     BSGFxShaderFXTarget* pFilterHolder;
     char field_90[0x60];
     IndicatorArray HUDObjectsA;
+    void AddHUDObject(void* arg);
 };
 
-void HUDMenu_AddHUDObject_HUDActionPointMeter(HUDMenu* owner, void* arg)
+void HUDMenu::AddHUDObject(void* arg)
 {
-    void* parentField = owner->pFilterHolder->field_08;
+    void* parentField = pFilterHolder->field_08;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x4e0, 0, false);
     HitIndicator* indicator = memory ? HUDActionPointMeter_ctor(memory, parentField, arg) : 0;
 
-    IndicatorArray& list = owner->HUDObjectsA;
+    IndicatorArray& list = HUDObjectsA;
     uint32_t index = list.base.AddUninitialized(BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<256> >(&list.allocator), list.allocator.capacity & 0x7fffffff, 8);
     HitIndicator** slot = &static_cast<HitIndicator**>(list.allocator.Data())[index];
     if (slot) {
@@ -4260,7 +4268,7 @@ void HUDMenu_AddHUDObject_HUDActionPointMeter(HUDMenu* owner, void* arg)
     }
     HitIndicator* last = static_cast<HitIndicator**>(list.allocator.Data())[list.base.size - 1];
 
-    ActiveArray& active = owner->ShaderFXObjectsA;
+    ActiveArray& active = ShaderFXObjectsA;
     uint32_t activeIndex = active.base.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&active.allocator), active.allocator.capacity, 8);
     if (activeIndex != 0xFFFFFFFF) {
         HitIndicator** activeSlot = &static_cast<HitIndicator**>(active.allocator.data)[activeIndex];

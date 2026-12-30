@@ -736,15 +736,18 @@ namespace ns_PathingRequestFly_QIdle {
 struct PathingRequestFly {
     char m_pad_0x0[0x148];
     void* pIdle;
+    void* QIdle();
 };
 
-void* PathingRequestFly_QIdle(PathingRequestFly* self) { return self->pIdle; }
+void* PathingRequestFly::QIdle() { return pIdle; }
 }   // namespace ns_PathingRequestFly_QIdle
 
 // @f4 0x140792fa0
 namespace ns_PathingRequestFly_QRef {
-struct PathingRequestFly { char m_pad[1]; };
-PathingRequestFly* PathingRequestFly_QRef(PathingRequestFly* self) { return (PathingRequestFly*)(self + 0x140); }
+    struct PathingRequestFly { char m_pad[1];
+    PathingRequestFly* QRef();
+};
+PathingRequestFly* PathingRequestFly::QRef() { return (PathingRequestFly*)(this + 0x140); }
 }   // namespace ns_PathingRequestFly_QRef
 
 // @f4 0x140792fb0

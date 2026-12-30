@@ -382,6 +382,7 @@ struct NavmeshInfoIndexMap {
 struct BSPrecomputedNavmeshInfoPathMap {
     NavmeshInfoPathList AllPaths;        // 0x00
     NavmeshInfoIndexMap InfoToIndexMap;  // 0x18
+    bool Read(BSPathingStreamRead* arStream);
 };
 
 // BSTArrayHeapAllocator::Deallocate  src: PDB 1.10.155
@@ -395,28 +396,28 @@ extern "C" void BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocat
 // BSPathingStream::Trait<BSTHashMap<BSNavmeshInfo const*, unsigned int, BSTDefaultScatterTable>>::Read  src: PDB 1.10.155
 extern "C" bool BSPathingStream_Trait_Read_BSNavmeshInfo(BSPathingStreamRead* apStream, NavmeshInfoIndexMap* apMap);
 
-bool BSPrecomputedNavmeshInfoPathMap_Read(BSPrecomputedNavmeshInfoPathMap* self, BSPathingStreamRead* arStream)
+bool BSPrecomputedNavmeshInfoPathMap::Read(BSPathingStreamRead* arStream)
 {
     {
         unsigned int uiCount;
 
-        BSTArray_ForEach_BSPrecomputedNavmeshInfoPath(&self->AllPaths, (ArrayElementDeleter*)&uiCount);
+        BSTArray_ForEach_BSPrecomputedNavmeshInfoPath(&AllPaths, (ArrayElementDeleter*)&uiCount);
 
         unsigned int uiIndex = 0;
-        if (self->AllPaths.data != nullptr) {
-            BSTArrayHeapAllocator_Deallocate(&self->AllPaths);
-            self->AllPaths.size = 0;
+        if (AllPaths.data != nullptr) {
+            BSTArrayHeapAllocator_Deallocate(&AllPaths);
+            AllPaths.size = 0;
         }
 
         arStream->vtable->DoRead_5(arStream, &uiCount);
-        BSTArray_SetSize_BSNavmeshInfo(&self->AllPaths, uiCount);
+        BSTArray_SetSize_BSNavmeshInfo(&AllPaths, uiCount);
 
         for (uiIndex = 0; uiIndex < uiCount; ++uiIndex) {
-            BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Read(arStream, (NavmeshInfoPathArray**)self->AllPaths.data + uiIndex);
+            BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Read(arStream, (NavmeshInfoPathArray**)AllPaths.data + uiIndex);
         }
     }
 
-    return BSPathingStream_Trait_Read_BSNavmeshInfo(arStream, &self->InfoToIndexMap);
+    return BSPathingStream_Trait_Read_BSNavmeshInfo(arStream, &InfoToIndexMap);
 }
 }   // namespace ns_BSPrecomputedNavmeshInfoPathMap_Read
 

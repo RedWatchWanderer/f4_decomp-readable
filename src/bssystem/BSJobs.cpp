@@ -101,12 +101,13 @@ struct JobListLocal {
 
 struct JobList {
     JobListLocal* pJob;  // 00
+    void SetConcurrencyParameters(unsigned char mode, unsigned int count) const;
 };
 
 // src: reasoned; sets the mode and the count (capped at 32). Name unknown.
-void BSJobs_JobList_SetConcurrencyParameters(const JobList* handle, unsigned char mode, unsigned int count)
+void JobList::SetConcurrencyParameters(unsigned char mode, unsigned int count) const
 {
-    JobListLocal* state = handle->pJob;
+    JobListLocal* state = pJob;
     state->mode = mode;
     state->count = count < 0x20 ? count : 0x20;
 }
@@ -122,12 +123,13 @@ struct JobListLocal {
 
 struct JobList {
     JobListLocal* state;  // 00
+    int GetSingleThreaded() const;
 };
 
 // src: reasoned; 1 when the count is zero. Name unknown.
-int BSJobs_JobList_GetSingleThreaded(const JobList* handle)
+int JobList::GetSingleThreaded() const
 {
-    return handle->state->count == 0;
+    return state->count == 0;
 }
 }   // namespace ns_BSJobs_JobList_GetSingleThreaded
 
@@ -162,6 +164,7 @@ struct JobListLocal;
 struct JobList
 {
 	JobListLocal* p0;
+    unsigned int GetNumUsedThreads();
 };
 
 struct JobListLocal
@@ -170,10 +173,10 @@ struct JobListLocal
 	unsigned int uc4;
 };
 
-unsigned int BSJobs_JobList_GetNumUsedThreads(JobList* apThis)
+unsigned int JobList::GetNumUsedThreads()
 {
 
-	return apThis->p0->uc4;
+	return p0->uc4;
 }
 }   // namespace ns_BSJobs_JobList_GetNumUsedThreads
 
@@ -212,12 +215,13 @@ bool BSJobs_JobListLocal_TryWait(void* state);
 
 struct JobList {
     void* state;  // 00
+    bool TryWait() const;
 };
 
 // src: reasoned; BSJobs_JobListLocal_TryWait on the state, or true without one. Name unknown.
-bool BSJobs_JobList_TryWait(const JobList* handle)
+bool JobList::TryWait() const
 {
-    void* state = handle->state;
+    void* state = this->state;
     if (state) {
         return BSJobs_JobListLocal_TryWait(state);
     }
@@ -247,11 +251,12 @@ struct JobListLocal
 struct JobList
 {
     JobListLocal* object;
+    bool IsSubmitted() const;
 };
 
-bool BSJobs_JobList_IsSubmitted(const JobList* wrapper)
+bool JobList::IsSubmitted() const
 {
-    JobListLocal* object = wrapper->object;
+    JobListLocal* object = this->object;
     uint32_t flags = object->flags;
     flags >>= 1;
     return (uint8_t)~flags & 1;
@@ -2178,12 +2183,13 @@ namespace ns_BSJobs_JobThread_SubmitRingBuffer_BufferAt {
 // src: reasoned; a 64-byte entry
 struct SubmitRingBuffer {
     char data[0x40];
+    SubmitRingBuffer* BufferAt(unsigned char i);
 };
 
 // src: reasoned; address of entry i (a byte index). Name unknown.
-SubmitRingBuffer* BSJobs_JobThread_SubmitRingBuffer_BufferAt(SubmitRingBuffer* table, unsigned char i)
+SubmitRingBuffer* SubmitRingBuffer::BufferAt(unsigned char i)
 {
-    return &table[i];
+    return &this[i];
 }
 }   // namespace ns_BSJobs_JobThread_SubmitRingBuffer_BufferAt
 
@@ -2552,21 +2558,22 @@ struct SubmitRingBuffer
     uint64_t Cursor[8]; // +0x4000
     volatile uint64_t Committed; // +0x4040
     uint64_t Claimed; // +0x4080
+    SubmitJobDesc* Next(uint64_t* arLocalCursor);
 };
 
-SubmitJobDesc* BSJobs_JobThread_SubmitRingBuffer_Next(SubmitRingBuffer* this_, uint64_t* arLocalCursor)
+SubmitJobDesc* SubmitRingBuffer::Next(uint64_t* arLocalCursor)
 {
     SubmitJobDesc* result = 0;
     BSJobs_JobThread_SubmitRingBuffer_AdvanceCursor();
-    uint64_t committed = this_->Committed;
+    uint64_t committed = Committed;
     while (*arLocalCursor != committed && result == 0)
     {
         uint64_t cursor = *arLocalCursor;
-        if (this_->BufferA[(uint8_t)cursor].count > 0)
-            result = &this_->BufferA[(uint8_t)cursor];
+        if (BufferA[(uint8_t)cursor].count > 0)
+            result = &BufferA[(uint8_t)cursor];
         else
             *arLocalCursor = cursor + 1;
-        committed = this_->Committed;
+        committed = Committed;
     }
     return result;
 }

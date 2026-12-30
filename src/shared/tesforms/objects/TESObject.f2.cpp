@@ -78,6 +78,7 @@ struct NiNPShortPoint3 {
 struct TESBoundObject {
   char formState[0x20];
   NiNPShortPoint3 low, high;
+    void SetBoundMinMax(NiAVObject *node);
 };
 extern BSFixedString BSBound_TagS;
 extern NiRTTI BSBound_ms_RTTI;
@@ -89,11 +90,11 @@ extern NiExtraData *NiObjectNET_GetExtraData(NiAVObject *, const BSFixedString &
 extern bool TESBoundObject_CalcBoundingBox(TESBoundObject *, NiAVObject *, NiPoint3 &,
                           NiPoint3 &, const NiPoint3 &, const NiMatrix3 &,
                           const float &);
-void TESBoundObject_SetBoundMinMax(TESBoundObject *object, NiAVObject *node) {
+void TESBoundObject::SetBoundMinMax(NiAVObject *node) {
   if (!node)
     return;
-  if (object->low.x != -32768) {
-    if (!(object->low == object->high))
+  if (low.x != -32768) {
+    if (!(low == high))
       return;
     if (!(NiNPShortPoint3_GetZERO_local_static_guard & 1)) {
       NiNPShortPoint3_GetZERO_local_static_guard |= 1;
@@ -101,7 +102,7 @@ void TESBoundObject_SetBoundMinMax(TESBoundObject *object, NiAVObject *node) {
       NiNPShortPoint3_GetZERO_ZERO.y = 0;
       NiNPShortPoint3_GetZERO_ZERO.z = 0;
     }
-    if (!(object->low == NiNPShortPoint3_GetZERO_ZERO))
+    if (!(low == NiNPShortPoint3_GetZERO_ZERO))
       return;
   }
   NiPoint3 lo, hi;
@@ -117,14 +118,14 @@ void TESBoundObject_SetBoundMinMax(TESBoundObject *object, NiAVObject *node) {
     lo -= bound->extents;
     hi = bound->center;
     hi += bound->extents;
-  } else if (!TESBoundObject_CalcBoundingBox(object, node, lo, hi, NiPoint3_ZERO, NiMatrix3_IDENTITY,
+  } else if (!TESBoundObject_CalcBoundingBox(this, node, lo, hi, NiPoint3_ZERO, NiMatrix3_IDENTITY,
                             1.0f)) {
     lo = NiPoint3_ZERO;
     hi = NiPoint3_ZERO;
   }
   if (lo.fitsShort() && hi.fitsShort()) {
-    object->low.set(lo);
-    object->high.set(hi);
+    low.set(lo);
+    high.set(hi);
   }
 }
 }   // namespace ns_TESBoundObject_SetBoundMinMax
@@ -401,15 +402,16 @@ struct TESBoundObject
     uint16_t BoundData_BoundMax_x;
     uint16_t BoundData_BoundMax_y;
     uint16_t BoundData_BoundMax_z;
+    float GetBoundSize() const;
 };
 
 extern float real_3f000000;
 
-float TESBoundObject_GetBoundSize(const TESBoundObject* object)
+float TESBoundObject::GetBoundSize() const
 {
-    int16_t deltaX = object->BoundData_BoundMin_x - object->BoundData_BoundMax_x;
-    int16_t deltaY = object->BoundData_BoundMin_y - object->BoundData_BoundMax_y;
-    int16_t deltaZ = object->BoundData_BoundMin_z - object->BoundData_BoundMax_z;
+    int16_t deltaX = BoundData_BoundMin_x - BoundData_BoundMax_x;
+    int16_t deltaY = BoundData_BoundMin_y - BoundData_BoundMax_y;
+    int16_t deltaZ = BoundData_BoundMin_z - BoundData_BoundMax_z;
     int squaredDistance = deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ;
     return sqrtf((float)squaredDistance) * real_3f000000;
 }
@@ -428,13 +430,14 @@ struct TESBoundObject
     uint16_t BoundData_BoundMin_z;  // 0x24
     uint16_t BoundData_BoundMax_x;  // 0x26
     uint16_t BoundData_BoundMax_y;  // 0x28
+    float GetBoundXYSize();
 };
 
 // src: reasoned name — the length of the 2-D difference, scaled.
-float TESBoundObject_GetBoundXYSize(TESBoundObject* self)
+float TESBoundObject::GetBoundXYSize()
 {
-    int16_t dx = (int16_t)(self->BoundData_BoundMin_x - self->BoundData_BoundMax_x);
-    int16_t dy = (int16_t)(self->BoundData_BoundMin_y - self->BoundData_BoundMax_y);
+    int16_t dx = (int16_t)(BoundData_BoundMin_x - BoundData_BoundMax_x);
+    int16_t dy = (int16_t)(BoundData_BoundMin_y - BoundData_BoundMax_y);
     int d2 = dx * dx + dy * dy;
     return sqrtf((float)d2) * real_3f000000;
 }

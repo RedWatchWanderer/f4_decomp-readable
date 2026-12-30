@@ -220,21 +220,22 @@ struct BGSQuestObjective
 	unsigned short usIndex;
 	unsigned short u1e;
 	unsigned int uiFlags;
+    void InitializeData();
 };
 
 extern char str_empty[];
 unsigned __int64 BGSLocalizedString_SetString(BGSQuestObjective*, void*);
 
-void BGSQuestObjective_InitializeData(BGSQuestObjective* apThis)
+void BGSQuestObjective::InitializeData()
 {
-	apThis->usIndex = 0;
-	unsigned __int64 setString = BGSLocalizedString_SetString(apThis, str_empty);
+	usIndex = 0;
+	unsigned __int64 setString = BGSLocalizedString_SetString(this, str_empty);
 	unsigned __int64 v0 = setString;
-	apThis->u1e = 0;
-	apThis->pOwnerQuest = 0;
-	apThis->uiFlags = 0;
-	apThis->uiNumTargets = 0;
-	apThis->pTargetsA = 0;
+	u1e = 0;
+	pOwnerQuest = 0;
+	uiFlags = 0;
+	uiNumTargets = 0;
+	pTargetsA = 0;
 }
 }   // namespace ns_BGSQuestObjective_InitializeData
 
@@ -248,18 +249,19 @@ struct BGSQuestObjective
     uint32_t uiNumTargets;
     uint8_t unknown01c[0x2];
     uint8_t bInitialized;
+    void InitItem(void* value);
 };
 
 void TESQuestTarget_InitItem(void* item, void* value);
 
-void BGSQuestObjective_InitItem(BGSQuestObjective* object, void* value)
+void BGSQuestObjective::InitItem(void* value)
 {
-    if (object->bInitialized == 0)
+    if (bInitialized == 0)
     {
-        object->pOwnerQuest = value;
-        for (uint32_t i = 0; i < object->uiNumTargets; ++i)
-            TESQuestTarget_InitItem(object->pTargetsA[i], value);
-        object->bInitialized = 1;
+        pOwnerQuest = value;
+        for (uint32_t i = 0; i < uiNumTargets; ++i)
+            TESQuestTarget_InitItem(pTargetsA[i], value);
+        bInitialized = 1;
     }
 }
 }   // namespace ns_BGSQuestObjective_InitItem

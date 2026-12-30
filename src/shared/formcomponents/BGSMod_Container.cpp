@@ -241,14 +241,16 @@ void Data::Load(ScrapStreamer& arStream)
 // @f4 0x14004a490
 namespace ns_BGSMod_Container_Data_GetSaveSize {
 extern "C" void BGSMod_Container_Data_ForEachAttachment_lambda_cb3a2497(void*, void**);
-struct Data { char pad[8]; void* f8; char pad2[4]; uint32_t f14; };
-uint32_t BGSMod_Container_Data_GetSaveSize(Data* self)
+    struct Data { char pad[8]; void* f8; char pad2[4]; uint32_t f14;
+    uint32_t GetSaveSize();
+};
+uint32_t Data::GetSaveSize()
 {
     uint32_t v = 8;
     void* p = &v;
-    BGSMod_Container_Data_ForEachAttachment_lambda_cb3a2497(self, &p);
-    if (self->f8 && self->f14) {
-        uint32_t n3 = self->f14 + self->f14 * 2;
+    BGSMod_Container_Data_ForEachAttachment_lambda_cb3a2497(this, &p);
+    if (f8 && f14) {
+        uint32_t n3 = f14 + f14 * 2;
         return v + n3 * 8;
     }
     return v;

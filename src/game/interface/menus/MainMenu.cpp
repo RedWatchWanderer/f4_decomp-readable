@@ -536,6 +536,7 @@ struct MainMenu {
     uint32_t MenuObj_Type;
     char pad2[4];
     void* MenuObj_mValue;
+    void UpdateDLCList(bool flag);
 };
 
 union ArgSlot {
@@ -548,15 +549,15 @@ void Scaleform_GFx_Value_ObjectInterface_Invoke(void* movie, void* object, void*
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* data, MovieValue* value, uint64_t arg);
 
 // Calls the "updateDLCList" movie method with the given flag.
-void MainMenu_UpdateDLCList(MainMenu* self, bool flag)
+void MainMenu::UpdateDLCList(bool flag)
 {
     ArgSlot arg;
     arg.flag = flag;
     MovieValue result;
     result.data = 0;
     result.type = 2;
-    bool isBool = (self->MenuObj_Type & 0x8f) == 10;
-    Scaleform_GFx_Value_ObjectInterface_Invoke(self->MenuObj_pObjectInterface, self->MenuObj_mValue, 0, "updateDLCList", &result, 1, isBool);
+    bool isBool = (MenuObj_Type & 0x8f) == 10;
+    Scaleform_GFx_Value_ObjectInterface_Invoke(MenuObj_pObjectInterface, MenuObj_mValue, 0, "updateDLCList", &result, 1, isBool);
     if (result.NeedsRelease()) {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(result.data, &result, arg.raw);
     }
@@ -625,6 +626,7 @@ struct MainMenu
 	unsigned int eMainMenuExitCondition;
 	char pad234[0x40];
 	unsigned char bChoseContinue;
+    void ContinueLastSavedGame();
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
@@ -637,13 +639,13 @@ unsigned __int64 InterfaceStrings_QMainMenu();
 void BSUIMessageData_SendUIStringBoolMessage(unsigned __int64, unsigned int, unsigned __int64, unsigned char);
 void UISaveLoadManager_ResetSaveList(unsigned __int64);
 
-void MainMenu_ContinueLastSavedGame(MainMenu* apThis)
+void MainMenu::ContinueLastSavedGame()
 {
-	apThis->bChoseContinue = 1;
+	bChoseContinue = 1;
 	unsigned char continueLastSavedGame = UISaveLoadManager_ContinueLastSavedGame(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
 	if ((unsigned char)continueLastSavedGame)
 	{
-	apThis->eMainMenuExitCondition = 2;
+	eMainMenuExitCondition = 2;
 	AppResourceCaching_Pause();
 	unsigned __int64 doBeforeNewOrLoad = Main_DoBeforeNewOrLoad();
 	unsigned __int64 v0 = doBeforeNewOrLoad;
@@ -675,6 +677,7 @@ struct Player {
 struct MainMenu {
     uint8_t unk000[0x230];
     uint32_t eMainMenuExitCondition;                 // 0x230
+    void StartNewGame();
 };
 
 extern const char* sCharGenQuest_G_uValue_str;
@@ -693,9 +696,9 @@ bool TESDataHandler_CheckModsLoaded(void* manager, void* unused);
 void BGSSaveLoadManager_CreateNewPlayerID(void* object);
 void SendHUDMessage_ShowHUD();
 
-void MainMenu_StartNewGame(MainMenu* screen)
+void MainMenu::StartNewGame()
 {
-    Main_DoBeforeNewOrLoad(screen);
+    Main_DoBeforeNewOrLoad(this);
     Main_bGameSystemsShouldUpdate = 1;
     uint32_t formId = 0;
     sscanf_s(sCharGenQuest_G_uValue_str, str_x_2, &formId);
@@ -707,7 +710,7 @@ void MainMenu_StartNewGame(MainMenu* screen)
             player->flagged = TESDataHandler_CheckModsLoaded(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0);
             BGSSaveLoadManager_CreateNewPlayerID(pSaveLoadManager);
             SendHUDMessage_ShowHUD();
-            screen->eMainMenuExitCondition = 1;
+            eMainMenuExitCondition = 1;
         }
     }
     MainMenu_bNewGameSelected = 1;

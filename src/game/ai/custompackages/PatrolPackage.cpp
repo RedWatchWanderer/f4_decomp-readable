@@ -265,12 +265,13 @@ namespace ns_PatrolActorPackageData_QHasPatrolPoints {
 struct PatrolActorPackageData {
     void* f00; void* f08; void* f10; void* f18; void* f20;
     int References_iSize;
+    bool QHasPatrolPoints();
 };
 
 // src: reasoned — tests a dword field for non-zero
-bool PatrolActorPackageData_QHasPatrolPoints(PatrolActorPackageData* self)
+bool PatrolActorPackageData::QHasPatrolPoints()
 {
-    return !(self->References_iSize == 0);
+    return !(References_iSize == 0);
 }
 }   // namespace ns_PatrolActorPackageData_QHasPatrolPoints
 

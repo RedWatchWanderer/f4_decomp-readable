@@ -851,58 +851,60 @@ struct FullName { FullNameMethods* methods; };
 struct ActorBase { unsigned char actorBaseData[0x120]; FullName name; };
 ActorBase* Actor_GetNPC(Player*);
 ActorValues* BSTSingletonImplicit_ActorValue_QInstance();
-struct SPECIALMenu { unsigned char menuBase[0xe8]; MovieValue entries; };
+    struct SPECIALMenu { unsigned char menuBase[0xe8]; MovieValue entries;
+    void UpdateMenu();
+};
 
-void SPECIALMenu_UpdateMenu(SPECIALMenu* menu) {
-    if (menu->entries.Type() != MovieValue::Array) return;
+void SPECIALMenu::UpdateMenu() {
+    if (entries.Type() != MovieValue::Array) return;
     MovieValue entry, value;
-    menu->entries.At(0, entry);
+    entries.At(0, entry);
     FullName& name = Actor_GetNPC(pPlayer_2)->name;
     value.AssignString(name.methods->getName(&name));
     entry.Set("text", value);
-    menu->entries.At(1, entry);
+    entries.At(1, entry);
     {
         ActorValueOwner& owner = pPlayer_2->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->strength;
         value.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
     }
     entry.Set("value", value);
-    menu->entries.At(2, entry);
+    entries.At(2, entry);
     {
         ActorValueOwner& owner = pPlayer_2->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->perception;
         value.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
     }
     entry.Set("value", value);
-    menu->entries.At(3, entry);
+    entries.At(3, entry);
     {
         ActorValueOwner& owner = pPlayer_2->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->endurance;
         value.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
     }
     entry.Set("value", value);
-    menu->entries.At(4, entry);
+    entries.At(4, entry);
     {
         ActorValueOwner& owner = pPlayer_2->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->charisma;
         value.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
     }
     entry.Set("value", value);
-    menu->entries.At(5, entry);
+    entries.At(5, entry);
     {
         ActorValueOwner& owner = pPlayer_2->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->intelligence;
         value.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
     }
     entry.Set("value", value);
-    menu->entries.At(6, entry);
+    entries.At(6, entry);
     {
         ActorValueOwner& owner = pPlayer_2->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->agility;
         value.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
     }
     entry.Set("value", value);
-    menu->entries.At(7, entry);
+    entries.At(7, entry);
     {
         ActorValueOwner& owner = pPlayer_2->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->luck;
@@ -923,6 +925,7 @@ struct SPECIALMenu
 {
     uint8_t pad0[0x108];
     unsigned char m108; // +0x108
+    void PlayPerkSound(void* apArg2);
 };
 
 struct Object2
@@ -937,14 +940,14 @@ void BSSoundHandle_Stop(void*);
 void* BSAudioManager_QInstance();
 void BSAudioManager_GetSoundHandle(void*, void*, void*, float, int, __int64);
 
-void SPECIALMenu_PlayPerkSound(SPECIALMenu* __restrict apArg1, void* apArg2)
+void SPECIALMenu::PlayPerkSound(void* apArg2)
 {
     Object2* result = (Object2*)(BGSAudio_GetSoundDescriptor_char(apArg2, apArg2));
-    BSSoundHandle_Stop(&apArg1->m108);
+    BSSoundHandle_Stop(&m108);
     if (result != 0)
     {
-        BSAudioManager_GetSoundHandle((BSAudioManager_QInstance()), &apArg1->m108, &result->m20, 0.0f, 0x10u, 0);
-        BSSoundHandle_Play(&apArg1->m108);
+        BSAudioManager_GetSoundHandle((BSAudioManager_QInstance()), &m108, &result->m20, 0.0f, 0x10u, 0);
+        BSSoundHandle_Play(&m108);
     }
 }
 }   // namespace ns_SPECIALMenu_PlayPerkSound

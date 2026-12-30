@@ -362,18 +362,19 @@ struct AIProcess
 {
     uint8_t unk00[0x20];
     void* CurrentPackage_pPackage;
+    Vector3* GetCurrentPackageLocation(Vector3* out);
 };
 
 Vector3* TESPackage_GetLocationCoord(void* target, Vector3* out);
 
-Vector3* AIProcess_GetCurrentPackageLocation(AIProcess* owner, Vector3* out)
+Vector3* AIProcess::GetCurrentPackageLocation(Vector3* out)
 {
     Vector3* source;
     Vector3 fallback;
 
-    if (owner->CurrentPackage_pPackage != 0)
+    if (CurrentPackage_pPackage != 0)
     {
-        source = TESPackage_GetLocationCoord(owner->CurrentPackage_pPackage, &fallback);
+        source = TESPackage_GetLocationCoord(CurrentPackage_pPackage, &fallback);
     }
     else
     {
@@ -491,6 +492,7 @@ struct AIProcess
 	float fHourLastProcessed;
 	unsigned int fTimeAdjustmentsMade;
 	unsigned int iDateLastProcessed;
+    void ComputeLastTimeProcessed();
 };
 
 extern float AIProcess_fCurrentGameHour;
@@ -498,13 +500,13 @@ extern unsigned int AIProcess_iCurrentGameYear;
 extern signed char AIProcess_cCurrentGameDay;
 extern unsigned int AIProcess_eCurrentGameMonth;
 
-void AIProcess_ComputeLastTimeProcessed(AIProcess* apThis)
+void AIProcess::ComputeLastTimeProcessed()
 {
 	float v0 = AIProcess_fCurrentGameHour;
-	apThis->fTimeAdjustmentsMade = 0;
-	apThis->fHourLastProcessed = v0;
+	fTimeAdjustmentsMade = 0;
+	fHourLastProcessed = v0;
 	unsigned int v1 = AIProcess_cCurrentGameDay;
-	apThis->iDateLastProcessed = (((AIProcess_iCurrentGameYear << 4) | AIProcess_eCurrentGameMonth) << 9) | v1;
+	iDateLastProcessed = (((AIProcess_iCurrentGameYear << 4) | AIProcess_eCurrentGameMonth) << 9) | v1;
 }
 }   // namespace ns_AIProcess_ComputeLastTimeProcessed
 
@@ -521,6 +523,7 @@ struct AIProcess
 	TESPackage* CurrentPackage_pPackage;
 	char pad28[0xc];
 	unsigned int CurrentPackage_iCurrentProcedureIndex;
+    unsigned char IsWandering();
 };
 
 struct TESPackage
@@ -543,9 +546,9 @@ extern Glob Procedure_Action;
 unsigned __int64 AIProcess_GetRunOncePackage_AIProcess_MiddleHigh();
 unsigned int AIProcess_GetRunOnceProcedureIndex(AIProcess*);
 
-unsigned char AIProcess_IsWandering(AIProcess* apThis)
+unsigned char AIProcess::IsWandering()
 {
-	TESPackage* p202 = apThis->CurrentPackage_pPackage;
+	TESPackage* p202 = CurrentPackage_pPackage;
 	Elem3_0* v4;
 	v4 = (Elem3_0*)p202;
 	if (p202)
@@ -555,12 +558,12 @@ unsigned char AIProcess_IsWandering(AIProcess* apThis)
 	unsigned int v2;
 	if (middleHigh)
 	{
-	unsigned int runOnceProcedureIndex = AIProcess_GetRunOnceProcedureIndex(apThis);
+	unsigned int runOnceProcedureIndex = AIProcess_GetRunOnceProcedureIndex(this);
 	v2 = (unsigned int)runOnceProcedureIndex;
 	}
 	else
 	{
-	v2 = apThis->CurrentPackage_iCurrentProcedureIndex;
+	v2 = CurrentPackage_iCurrentProcedureIndex;
 	}
 	Elem3_0* v3 = (Elem3_0*)Procedure_Action.a0[uc02];
 	if (v3->a0[(int)v2] == 1)
@@ -602,12 +605,13 @@ struct AIProcess {
     void* pMiddleLow; void* f08; void* f10; void* f18; void* f20;
     void* CurrentPackage_pData; void* f30; void* f38; void* f40; void* f48;
     unsigned int iDateLastProcessed;
+    unsigned int GetProcessedDay();
 };
 
 // src: reasoned — 9-bit field read at offset 0x50
-unsigned int AIProcess_GetProcessedDay(AIProcess* self)
+unsigned int AIProcess::GetProcessedDay()
 {
-    return self->iDateLastProcessed & 0x1ff;
+    return iDateLastProcessed & 0x1ff;
 }
 }   // namespace ns_AIProcess_GetProcessedDay
 
@@ -687,6 +691,7 @@ struct AIProcess
     uint8_t unk28[0x98];
     uint32_t hGenericLocation;
     uint32_t hGenericSecondLocation;
+    TESObjectREFR* SetLocationForPackage(void* arg, uint8_t flag);
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -694,12 +699,12 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* handle, TESObjectREFR* reference);
 TESObjectREFR* AIProcess_GetLocationForPackage(AIProcess* object, void* arg, void* ptr, uint8_t flag);
 
-TESObjectREFR* AIProcess_SetLocationForPackage(AIProcess* object, void* arg, uint8_t flag)
+TESObjectREFR* AIProcess::SetLocationForPackage(void* arg, uint8_t flag)
 {
-    void* ptr = object->CurrentPackage_pPackage;
+    void* ptr = CurrentPackage_pPackage;
     if (ptr)
     {
-        TESObjectREFR* reference = AIProcess_GetLocationForPackage(object, arg, ptr, flag);
+        TESObjectREFR* reference = AIProcess_GetLocationForPackage(this, arg, ptr, flag);
         if (!flag)
         {
             uint32_t handle;
@@ -711,7 +716,7 @@ TESObjectREFR* AIProcess_SetLocationForPackage(AIProcess* object, void* arg, uin
                 BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, reference);
                 handle = resolved;
             }
-            object->hGenericLocation = handle;
+            hGenericLocation = handle;
             return reference;
         }
         else
@@ -725,7 +730,7 @@ TESObjectREFR* AIProcess_SetLocationForPackage(AIProcess* object, void* arg, uin
                 BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, reference);
                 handle = resolved;
             }
-            object->hGenericSecondLocation = handle;
+            hGenericSecondLocation = handle;
             return reference;
         }
     }
@@ -1095,9 +1100,10 @@ namespace ns_AIProcess_SetIgnoringCombat {
 struct AIProcess {
     char m_pad[0xe1];
     unsigned char bIgnoringCombat;
+    void SetIgnoringCombat(unsigned char v);
 };
 
-void AIProcess_SetIgnoringCombat(AIProcess* self, unsigned char v) { self->bIgnoringCombat = v; }
+void AIProcess::SetIgnoringCombat(unsigned char v) { bIgnoringCombat = v; }
 }   // namespace ns_AIProcess_SetIgnoringCombat
 
 // @f4 0x140e2a1b0
@@ -1119,12 +1125,13 @@ namespace ns_AIProcess_GetEssentialDownTimer {
 struct AIProcess {
     void* pMiddleLow; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090;
     float fEssentialDownTimer;
+    float GetEssentialDownTimer();
 };
 
 // src: reasoned - field accessor at offset 0x98
-float AIProcess_GetEssentialDownTimer(AIProcess* self)
+float AIProcess::GetEssentialDownTimer()
 {
-    return self->fEssentialDownTimer;
+    return fEssentialDownTimer;
 }
 }   // namespace ns_AIProcess_GetEssentialDownTimer
 
@@ -1133,12 +1140,13 @@ namespace ns_AIProcess_SetEssentialDownTimer {
 struct AIProcess {
     void* pMiddleLow; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090;
     float fEssentialDownTimer;
+    void SetEssentialDownTimer(float value);
 };
 
 // src: reasoned - field accessor at offset 0x98
-void AIProcess_SetEssentialDownTimer(AIProcess* self, float value)
+void AIProcess::SetEssentialDownTimer(float value)
 {
-    self->fEssentialDownTimer = value;
+    fEssentialDownTimer = value;
 }
 }   // namespace ns_AIProcess_SetEssentialDownTimer
 
@@ -1336,12 +1344,13 @@ struct AIProcess {
     void* fa0; void* fa8; void* fb0; void* fb8; void* fc0;
     void* pTargetFormList; void* fd0;
     int hIdleTarget;
+    void SetIdleTarget(const int* src);
 };
 
 // src: reasoned — copies a 32-bit value into the field at 0xd8
-void AIProcess_SetIdleTarget(AIProcess* self, const int* src)
+void AIProcess::SetIdleTarget(const int* src)
 {
-    self->hIdleTarget = *src;
+    hIdleTarget = *src;
 }
 }   // namespace ns_AIProcess_SetIdleTarget
 
@@ -1357,9 +1366,10 @@ namespace ns_AIProcess_SetEscortingPlayer {
 struct AIProcess {
     char m_pad[0xe3];
     unsigned char bEscortingPlayer;
+    void SetEscortingPlayer(unsigned char v);
 };
 
-void AIProcess_SetEscortingPlayer(AIProcess* self, unsigned char v) { self->bEscortingPlayer = v; }
+void AIProcess::SetEscortingPlayer(unsigned char v) { bEscortingPlayer = v; }
 }   // namespace ns_AIProcess_SetEscortingPlayer
 
 // @f4 0x140e2a310
@@ -1390,9 +1400,10 @@ namespace ns_AIProcess_SetUpdateEditorDeadActorModel {
 struct AIProcess {
     char m_pad[0xe4];
     unsigned char bUpdateEditorDeadModel;
+    void SetUpdateEditorDeadActorModel(unsigned char v);
 };
 
-void AIProcess_SetUpdateEditorDeadActorModel(AIProcess* self, unsigned char v) { self->bUpdateEditorDeadModel = v; }
+void AIProcess::SetUpdateEditorDeadActorModel(unsigned char v) { bUpdateEditorDeadModel = v; }
 }   // namespace ns_AIProcess_SetUpdateEditorDeadActorModel
 
 // @f4 0x140e2a340
@@ -1408,9 +1419,10 @@ namespace ns_AIProcess_SetEditorDeadActorActive {
 struct AIProcess {
     char m_pad[0xe5];
     unsigned char bEditorDeadActive;
+    void SetEditorDeadActorActive(unsigned char v);
 };
 
-void AIProcess_SetEditorDeadActorActive(AIProcess* self, unsigned char v) { self->bEditorDeadActive = v; }
+void AIProcess::SetEditorDeadActorActive(unsigned char v) { bEditorDeadActive = v; }
 }   // namespace ns_AIProcess_SetEditorDeadActorActive
 
 // @f4 0x140e2a360
@@ -1438,12 +1450,13 @@ struct AIProcess
     uint64_t unk50;
     uint64_t pCachedValues;
     int32_t iNumberItemsActivate;
+    int32_t GetNumberOfItemsActivated() const;
 };
 
 // Reads the value kept at 0x60.
-int32_t AIProcess_GetNumberOfItemsActivated(const AIProcess* holder)
+int32_t AIProcess::GetNumberOfItemsActivated() const
 {
-    return holder->iNumberItemsActivate;
+    return iNumberItemsActivate;
 }
 }   // namespace ns_AIProcess_GetNumberOfItemsActivated
 
@@ -1592,9 +1605,10 @@ namespace ns_AIProcess_SetItemBeingUsed {
 struct AIProcess {
     char m_pad_0x0[0xa8];
     void* pItemBeingUsed;
+    void SetItemBeingUsed(void* v);
 };
 
-void AIProcess_SetItemBeingUsed(AIProcess* self, void* v) { self->pItemBeingUsed = v; }
+void AIProcess::SetItemBeingUsed(void* v) { pItemBeingUsed = v; }
 }   // namespace ns_AIProcess_SetItemBeingUsed
 
 // @f4 0x140e2a520
@@ -1606,15 +1620,16 @@ struct AIProcess
 	char pad00[0xb0];
 	float fCombatDelayTimer_fStartTime;
 	float fCombatDelayTimer_fTargetTime;
+    void SetCombatDelayTimer(float afArg1);
 };
 
 extern float AITimer_fTimer;
 
-void AIProcess_SetCombatDelayTimer(AIProcess* apThis, float afArg1)
+void AIProcess::SetCombatDelayTimer(float afArg1)
 {
 	float v0 = AITimer_fTimer;
-	apThis->fCombatDelayTimer_fTargetTime = afArg1;
-	apThis->fCombatDelayTimer_fStartTime = v0;
+	fCombatDelayTimer_fTargetTime = afArg1;
+	fCombatDelayTimer_fStartTime = v0;
 }
 }   // namespace ns_AIProcess_SetCombatDelayTimer
 
@@ -1714,13 +1729,14 @@ struct AIProcess
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void ClearCurrentPackage();
 };
 
 void ActorPackage_Clear(void*);
 
-void AIProcess_ClearCurrentPackage(AIProcess* apArg1)
+void AIProcess::ClearCurrentPackage()
 {
-    ActorPackage_Clear(&apArg1->m18);
+    ActorPackage_Clear(&m18);
 }
 }   // namespace ns_AIProcess_ClearCurrentPackage
 
@@ -1762,10 +1778,11 @@ struct AIProcess
     int unk2c;
     int CurrentPackage_hTarget;
     int CurrentPackage_iCurrentProcedureIndex;
+    int GetCurrentProcedureIndex() const;
 };
-int AIProcess_GetCurrentProcedureIndex(const AIProcess* record)
+int AIProcess::GetCurrentProcedureIndex() const
 {
-    return record->CurrentPackage_iCurrentProcedureIndex;
+    return CurrentPackage_iCurrentProcedureIndex;
 }
 }   // namespace ns_AIProcess_GetCurrentProcedureIndex
 
@@ -1787,10 +1804,11 @@ struct AIProcess
     int unk2c;
     int CurrentPackage_hTarget;
     int CurrentPackage_iCurrentProcedureIndex;
+    void AddToCurrentProcedureIndex(int value);
 };
-void AIProcess_AddToCurrentProcedureIndex(AIProcess* record, int value)
+void AIProcess::AddToCurrentProcedureIndex(int value)
 {
-    record->CurrentPackage_iCurrentProcedureIndex += value;
+    CurrentPackage_iCurrentProcedureIndex += value;
 }
 }   // namespace ns_AIProcess_AddToCurrentProcedureIndex
 
@@ -1802,20 +1820,21 @@ struct AIProcess
 {
 	char pad00[0x28];
 	unsigned __int64 CurrentPackage_pData;
+    unsigned __int64 GetInstanceDataThatIsRunning();
 };
 
 unsigned __int64 AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2();
 unsigned __int64 AIProcess_GetRunOncePackageInstanceData(AIProcess*);
 
-unsigned __int64 AIProcess_GetInstanceDataThatIsRunning(AIProcess* apThis)
+unsigned __int64 AIProcess::GetInstanceDataThatIsRunning()
 {
 	unsigned __int64 middleHigh = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2();
 	if (middleHigh)
 	{
-	return AIProcess_GetRunOncePackageInstanceData(apThis);
+	return AIProcess_GetRunOncePackageInstanceData(this);
 
 	}
-	return apThis->CurrentPackage_pData;
+	return CurrentPackage_pData;
 }
 }   // namespace ns_AIProcess_GetInstanceDataThatIsRunning
 
@@ -1829,12 +1848,13 @@ struct AIProcess {
     uint64_t pMiddleLow;
     uint64_t pMiddleHigh;
     void* pHigh;
+    void* GetPackageThatIsRunning();
 };
 
-void* AIProcess_GetPackageThatIsRunning(AIProcess* self) {
-    void* result = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(self);
+void* AIProcess::GetPackageThatIsRunning() {
+    void* result = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(this);
     if (result == nullptr) {
-        result = *(void* *)&((fields::AIProcess *)self)->CurrentPackage_pPackage;
+        result = *(void* *)&((fields::AIProcess *)this)->CurrentPackage_pPackage;
     }
     return result;
 }
@@ -1850,12 +1870,13 @@ struct AIProcess {
     uint64_t pMiddleLow;
     uint64_t pMiddleHigh;
     void* pHigh;
+    void* GetPackageThatIsRunning();
 };
 
-void* AIProcess_GetPackageThatIsRunning_2(AIProcess* self) {
-    void* result = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self);
+void* AIProcess::GetPackageThatIsRunning() {
+    void* result = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this);
     if (result == nullptr) {
-        result = *(void* *)&((fields::AIProcess *)self)->CurrentPackage_pPackage;
+        result = *(void* *)&((fields::AIProcess *)this)->CurrentPackage_pPackage;
     }
     return result;
 }
@@ -1869,20 +1890,21 @@ struct AIProcess
 {
 	char pad00[0x34];
 	unsigned int CurrentPackage_iCurrentProcedureIndex;
+    unsigned int GetProcedureIndexRunning();
 };
 
 unsigned __int64 AIProcess_GetRunOncePackage_AIProcess_MiddleHigh();
 unsigned int AIProcess_GetRunOnceProcedureIndex(AIProcess*);
 
-unsigned int AIProcess_GetProcedureIndexRunning(AIProcess* apThis)
+unsigned int AIProcess::GetProcedureIndexRunning()
 {
 	unsigned __int64 middleHigh = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh();
 	if (middleHigh)
 	{
-	return AIProcess_GetRunOnceProcedureIndex(apThis);
+	return AIProcess_GetRunOnceProcedureIndex(this);
 
 	}
-	return apThis->CurrentPackage_iCurrentProcedureIndex;
+	return CurrentPackage_iCurrentProcedureIndex;
 }
 }   // namespace ns_AIProcess_GetProcedureIndexRunning
 
@@ -2018,6 +2040,7 @@ struct AIProcess {
     TESPackage* CurrentPackage_pPackage;
     char pad1[0x34 - 0x28];
     int CurrentPackage_iCurrentProcedureIndex;
+    int GetProcedureThatIsRunning();
 };
 
 extern int* Procedure_Action[];
@@ -2025,14 +2048,14 @@ extern int* Procedure_Action[];
 TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(AIProcess* self);
 int AIProcess_GetRunOnceProcedureIndex(AIProcess* self);
 
-int AIProcess_GetProcedureThatIsRunning(AIProcess* self)
+int AIProcess::GetProcedureThatIsRunning()
 {
-    TESPackage* info = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(self);
-    if (!info) info = self->CurrentPackage_pPackage;
+    TESPackage* info = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(this);
+    if (!info) info = CurrentPackage_pPackage;
     int result = -1;
     if (info) {
         int row = info->ePROCEDURE_TYPE;
-        int col = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(self) ? AIProcess_GetRunOnceProcedureIndex(self) : self->CurrentPackage_iCurrentProcedureIndex;
+        int col = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(this) ? AIProcess_GetRunOnceProcedureIndex(this) : CurrentPackage_iCurrentProcedureIndex;
         result = Procedure_Action[row][col];
     }
     return result;
@@ -3221,12 +3244,13 @@ namespace ns_AIProcess_SetDeathTime {
 struct AIProcess {
     void* pMiddleLow; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; int f098;
     float fDeathTime;
+    void SetDeathTime(float value);
 };
 
 // src: reasoned - field accessor at offset 0x9c
-void AIProcess_SetDeathTime(AIProcess* self, float value)
+void AIProcess::SetDeathTime(float value)
 {
-    self->fDeathTime = value;
+    fDeathTime = value;
 }
 }   // namespace ns_AIProcess_SetDeathTime
 
@@ -3708,9 +3732,10 @@ namespace ns_AIProcess_SetEndAlarm {
 struct AIProcess {
     char m_pad[0xe2];
     unsigned char bEndAlarmOnActor;
+    void SetEndAlarm(unsigned char v);
 };
 
-void AIProcess_SetEndAlarm(AIProcess* self, unsigned char v) { self->bEndAlarmOnActor = v; }
+void AIProcess::SetEndAlarm(unsigned char v) { bEndAlarmOnActor = v; }
 }   // namespace ns_AIProcess_SetEndAlarm
 
 // @f4 0x140e2cc80
@@ -3809,6 +3834,7 @@ struct AIProcess
     void* CurrentPackage_pPackage;
     uint8_t pad28[0x94];
     int hTarget;
+    void ResetTarget(void* apArg2);
 };
 
 struct Object2
@@ -3846,13 +3872,13 @@ Object3* PackageTarget_GetTargReference(void*, void*);
 int AIProcess_SetTarget_MiddleHigh(void*, void*, void*);
 void* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(void*);
 
-void AIProcess_ResetTarget(AIProcess* apArg1, void* apArg2)
+void AIProcess::ResetTarget(void* apArg2)
 {
     unsigned char tmp[4];
     int tmp2;
     Object4* tmp3;
     int tmp4;
-    void* result = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(apArg1);
+    void* result = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this);
     Object2* value2;
     if (result != 0)
     {
@@ -3860,7 +3886,7 @@ void AIProcess_ResetTarget(AIProcess* apArg1, void* apArg2)
     }
     else
     {
-        value2 = (Object2*)apArg1->CurrentPackage_pPackage;
+        value2 = (Object2*)CurrentPackage_pPackage;
     }
     void* value16 = value2;
     if (value2 != 0 && value2->m40 != 0)
@@ -3876,19 +3902,19 @@ void AIProcess_ResetTarget(AIProcess* apArg1, void* apArg2)
             if (tmp3 != 0)
             {
                 Object5* value10 = (Object5*)tmp3;
-                if ((((uint8_t)(tmp3->m10 >> 5) & 1)) == 0 && tmp2 != apArg1->hTarget)
+                if ((((uint8_t)(tmp3->m10 >> 5) & 1)) == 0 && tmp2 != hTarget)
                 {
                     void* value9;
-                    if (apArg1->pMiddleHigh != 0)
+                    if (pMiddleHigh != 0)
                     {
                         tmp4 = tmp2;
                         void* value6 = tmp3;
-                        AIProcess_SetTarget_MiddleHigh(apArg1, apArg2, &tmp4);
+                        AIProcess_SetTarget_MiddleHigh(this, apArg2, &tmp4);
                         value9 = value6;
                     }
                     else
                     {
-                        apArg1->hTarget = tmp2;
+                        hTarget = tmp2;
                         value9 = tmp3;
                     }
                     value10 = (Object5*)value9;
@@ -4267,11 +4293,12 @@ struct AIProcess
 {
     uint8_t unknown000[0x68];
     ListNode ObjectList;
+    void SortObjectListByType();
 };
 
-void AIProcess_SortObjectListByType(AIProcess* owner)
+void AIProcess::SortObjectListByType()
 {
-    ListNode* list = &owner->ObjectList;
+    ListNode* list = &ObjectList;
     if (list == NULL)
         return;
 
@@ -4739,22 +4766,23 @@ struct AIProcess
 {
     char pad00[0x20];
     TESPackage* CurrentPackage_pPackage;
+    bool ProcessUseItem_Low_Generic(void* arg);
 };
 
-bool AIProcess_ProcessUseItem_Low_Generic(AIProcess* self, void* arg)
+bool AIProcess::ProcessUseItem_Low_Generic(void* arg)
 {
-    TESPackage* sub = self->CurrentPackage_pPackage;
+    TESPackage* sub = CurrentPackage_pPackage;
     if (sub != 0)
     {
         if (!sub->unk250(arg, 0, real_bf800000, 0))
         {
-            AIProcess_AddToProcedureIndexRunning(self, arg, -1);
+            AIProcess_AddToProcedureIndexRunning(this, arg, -1);
             return false;
         }
     }
 
-    if ((uint8_t)(((Inner*)self->CurrentPackage_pPackage)->flags >> 2) & 1)
-        AIProcess_AddToProcedureIndexRunning(self, arg, 1);
+    if ((uint8_t)(((Inner*)CurrentPackage_pPackage)->flags >> 2) & 1)
+        AIProcess_AddToProcedureIndexRunning(this, arg, 1);
 
     return false;
 }
@@ -6344,16 +6372,17 @@ extern BSSpinLock ExtraInteraction_Lock;  // the lock these calls share
 struct ExtraInteraction {
     char unk00[0x18];
     char part[8];  // 18
+    void ForEach(void* argument);
 };
 
 void BSTArray_ForEach_lambda_643ddb6f(void* part, void* argument) throw();  // the work done under the lock
 
 // src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
-void ExtraInteraction_ForEach_lambda_643ddb6f(ExtraInteraction* owner, void* argument)
+void ExtraInteraction::ForEach(void* argument)
 {
     BSAutoSpinLock locker(&ExtraInteraction_Lock);
-    BSTArray_ForEach_lambda_643ddb6f(owner->part, argument);
+    BSTArray_ForEach_lambda_643ddb6f(part, argument);
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_643ddb6f
 

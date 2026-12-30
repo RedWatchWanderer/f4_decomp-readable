@@ -6477,41 +6477,42 @@ struct GraphPhysicsStepListener
     hkQsTransformf* DeferredMovesA_pBuffer;
     uint8_t unk130[8];
     uint32_t DeferredMovesA_iSize;
+    void AfterWholePhysicsUpdate_FinishImpl();
 };
 
-void GraphPhysicsStepListener_AfterWholePhysicsUpdate_FinishImpl(GraphPhysicsStepListener* state)
+void GraphPhysicsStepListener::AfterWholePhysicsUpdate_FinishImpl()
 {
     ThreadLog* log = static_cast<ThreadLog*>(imp_TlsGetValue(hkMonitorStream_m_instance));
     PushProfileEntry(log, &str_TtGraphPhysicsStepListener_AfterWholePhy_2);
 
-    uint32_t pendingCount = state->GraphOverflowA_iSize;
+    uint32_t pendingCount = GraphOverflowA_iSize;
 
-    for (uint32_t index = 0; index < state->uiCurrIndex; ++index)
+    for (uint32_t index = 0; index < uiCurrIndex; ++index)
     {
-        AnimationGraph* graph = state->activeGraphs[index];
-        BShkbAnimationGraph_MoveCharacter(graph, state->DeferredMovesA_pBuffer[index]);
+        AnimationGraph* graph = activeGraphs[index];
+        BShkbAnimationGraph_MoveCharacter(graph, DeferredMovesA_pBuffer[index]);
         graph->character->animated = 0;
-        AnimationGraph* stored = state->activeGraphs[index];
+        AnimationGraph* stored = activeGraphs[index];
         if (stored != 0)
         {
-            state->activeGraphs[index] = 0;
+            activeGraphs[index] = 0;
             ReleaseGraph(stored);
         }
     }
 
     for (uint32_t index = 0; index < pendingCount; ++index)
     {
-        AnimationGraph* graph = static_cast<AnimationGraph**>(state->pendingGraphs.data)[index];
-        BShkbAnimationGraph_MoveCharacter(graph, state->DeferredMovesA_pBuffer[state->uiCurrIndex + index]);
+        AnimationGraph* graph = static_cast<AnimationGraph**>(pendingGraphs.data)[index];
+        BShkbAnimationGraph_MoveCharacter(graph, DeferredMovesA_pBuffer[uiCurrIndex + index]);
         graph->character->animated = 0;
     }
 
-    (&state->uiCurrIndex)[0] = 0;
+    (&uiCurrIndex)[0] = 0;
 
-    if (state->pendingGraphs.data != 0)
+    if (pendingGraphs.data != 0)
     {
-        AnimationGraph** slots = static_cast<AnimationGraph**>(state->pendingGraphs.data);
-        uint32_t count = state->GraphOverflowA_iSize;
+        AnimationGraph** slots = static_cast<AnimationGraph**>(pendingGraphs.data);
+        uint32_t count = GraphOverflowA_iSize;
         if (count != 0)
         {
             for (size_t remaining = count; remaining != 0; --remaining)
@@ -6522,12 +6523,12 @@ void GraphPhysicsStepListener_AfterWholePhysicsUpdate_FinishImpl(GraphPhysicsSte
                 ++slots;
             }
         }
-        state->pendingGraphs.Deallocate();
-        state->GraphOverflowA_iSize = 0;
+        pendingGraphs.Deallocate();
+        GraphOverflowA_iSize = 0;
     }
 
-    if (state->DeferredMovesA_pBuffer != 0)
-        state->DeferredMovesA_iSize = 0;
+    if (DeferredMovesA_pBuffer != 0)
+        DeferredMovesA_iSize = 0;
 
     PushProfileEntry(log, &str_Et);
 }
@@ -12353,15 +12354,16 @@ struct PushedSpeedContourInfo
 {
 	unsigned __int64 Identifier;
 	Member8_Object k8;
+    unsigned char QIsValid();
 };
 
 unsigned int BSFixedString_QLength(void*);
 
-unsigned char BShkbAnimationGraph_PushedSpeedContourInfo_QIsValid(PushedSpeedContourInfo* apThis)
+unsigned char PushedSpeedContourInfo::QIsValid()
 {
-	if (apThis->Identifier)
+	if (Identifier)
 	{
-	unsigned int r0 = BSFixedString_QLength(&apThis->k8);
+	unsigned int r0 = BSFixedString_QLength(&k8);
 	unsigned __int64 v0 = r0;
 	if ((unsigned int)v0)
 	{

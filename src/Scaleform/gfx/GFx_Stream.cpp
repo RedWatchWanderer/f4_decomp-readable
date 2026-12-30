@@ -382,15 +382,16 @@ struct Stream {
 struct StringReader {
     uint8_t unk00[0x08];
     Stream* pStream;
+    void InitString(uint8_t* output, uint64_t count);
 };
 
 void Scaleform_GFx_Stream_PopulateBuffer(void* stream, int amount);
 
-void Scaleform_GFx_Stream_ReadStringWithLength_StringReader_InitString(StringReader* reader, uint8_t* output, uint64_t count)
+void StringReader::InitString(uint8_t* output, uint64_t count)
 {
     for (uint64_t i = 0; i < count; ++i)
     {
-        Stream* stream = reader->pStream;
+        Stream* stream = pStream;
         uint32_t endPos = stream->endPos;
         stream->flag = 0;
         int available = (int)(endPos - stream->readPos);
@@ -3139,21 +3140,22 @@ struct Stream
     void* pInput; // +0x20
     uint8_t pad28[0x8];
     unsigned char m30; // +0x30
+    int ShutDown();
 };
 
 void Scaleform_RefCountImpl_Release(void*);
 void Scaleform_String_Clear(void*);
 
-int Scaleform_GFx_Stream_ShutDown(Stream* apArg1)
+int Stream::ShutDown()
 {
-    Scaleform_String_Clear(&apArg1->m30);
-    if (apArg1->pInput != 0)
+    Scaleform_String_Clear(&m30);
+    if (pInput != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->pInput);
+        Scaleform_RefCountImpl_Release(pInput);
     }
-    apArg1->pInput = 0;
-    apArg1->pLog = 0;
-    apArg1->pParseControl = 0;
+    pInput = 0;
+    pLog = 0;
+    pParseControl = 0;
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_Stream_ShutDown
@@ -3190,17 +3192,18 @@ struct Stream
     uint32_t unknown04c;
     uint32_t unknown050;
     uint32_t unknown054;
+    void SyncFileStream();
 };
 
-void Scaleform_GFx_Stream_SyncFileStream(Stream* object)
+void Stream::SyncFileStream()
 {
-    File* file = object->unknown020;
-    int result = file->unknown070(object->unknown054 - object->unknown050 + object->unknown04c, 0);
+    File* file = unknown020;
+    int result = file->unknown070(unknown054 - unknown050 + unknown04c, 0);
     if (result != -1)
     {
-        object->unknown04c = 0;
-        object->unknown050 = 0;
-        object->unknown054 = result;
+        unknown04c = 0;
+        unknown050 = 0;
+        unknown054 = result;
     }
 }
 }   // namespace ns_Scaleform_GFx_Stream_SyncFileStream

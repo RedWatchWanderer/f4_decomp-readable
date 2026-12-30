@@ -4939,10 +4939,11 @@ struct BSShaderMaterial {
 struct BSEffectShaderProperty {
     char m_pad_0[0x58];
     BSShaderMaterial* pMaterial;
+    void SetBaseTextureFilename();
 };
 
 extern "C" void BSFixedString_operator_assign(void*);
-void BSEffectShaderProperty_SetBaseTextureFilename(BSEffectShaderProperty* self) { BSFixedString_operator_assign(&self->pMaterial->m_arr[0x88]); }
+void BSEffectShaderProperty::SetBaseTextureFilename() { BSFixedString_operator_assign(&pMaterial->m_arr[0x88]); }
 }   // namespace ns_BSEffectShaderProperty_SetBaseTextureFilename
 
 // @f4 0x1427ca050
@@ -5039,10 +5040,11 @@ struct BSShaderMaterial {
 struct BSEffectShaderProperty {
     char m_pad_0[0x58];
     BSShaderMaterial* pMaterial;
+    void SetEnvmapMaskTextureFilename();
 };
 
 extern "C" void BSFixedString_operator_assign(void*);
-void BSEffectShaderProperty_SetEnvmapMaskTextureFilename(BSEffectShaderProperty* self) { BSFixedString_operator_assign(&self->pMaterial->m_arr[0xa0]); }
+void BSEffectShaderProperty::SetEnvmapMaskTextureFilename() { BSFixedString_operator_assign(&pMaterial->m_arr[0xa0]); }
 }   // namespace ns_BSEffectShaderProperty_SetEnvmapMaskTextureFilename
 
 // @f4 0x1427ca0a0
@@ -5061,10 +5063,11 @@ struct BSShaderMaterial {
 struct BSEffectShaderProperty {
     char m_pad_0[0x58];
     BSShaderMaterial* pMaterial;
+    void SetEnvmapTextureFilename();
 };
 
 extern "C" void BSFixedString_operator_assign(void*);
-void BSEffectShaderProperty_SetEnvmapTextureFilename(BSEffectShaderProperty* self) { BSFixedString_operator_assign(&self->pMaterial->m_arr[0x98]); }
+void BSEffectShaderProperty::SetEnvmapTextureFilename() { BSFixedString_operator_assign(&pMaterial->m_arr[0x98]); }
 }   // namespace ns_BSEffectShaderProperty_SetEnvmapTextureFilename
 
 // @f4 0x1427ca0c0
@@ -5139,10 +5142,11 @@ struct BSShaderMaterial {
 struct BSEffectShaderProperty {
     char m_pad_0[0x58];
     BSShaderMaterial* pMaterial;
+    void SetGrayscaleTextureFilename();
 };
 
 extern "C" void BSFixedString_operator_assign(void*);
-void BSEffectShaderProperty_SetGrayscaleTextureFilename(BSEffectShaderProperty* self) { BSFixedString_operator_assign(&self->pMaterial->m_arr[0x90]); }
+void BSEffectShaderProperty::SetGrayscaleTextureFilename() { BSFixedString_operator_assign(&pMaterial->m_arr[0x90]); }
 }   // namespace ns_BSEffectShaderProperty_SetGrayscaleTextureFilename
 
 // @f4 0x1427ca100
@@ -5154,6 +5158,7 @@ struct BSEffectShaderProperty
 {
 	char pad00[0x58];
 	Type1_58* pMaterial;
+    void SetLightingInfluence(float afArg1);
 };
 
 struct Type1_58
@@ -5162,10 +5167,10 @@ struct Type1_58
 	unsigned char ub5;
 };
 
-void BSEffectShaderProperty_SetLightingInfluence(BSEffectShaderProperty* apThis, float afArg1)
+void BSEffectShaderProperty::SetLightingInfluence(float afArg1)
 {
-	Type1_58* p582 = apThis->pMaterial;
-	apThis->pMaterial->ub5 = (unsigned char)((__int64)(afArg1 * 255.0f));
+	Type1_58* p582 = pMaterial;
+	pMaterial->ub5 = (unsigned char)((__int64)(afArg1 * 255.0f));
 }
 }   // namespace ns_BSEffectShaderProperty_SetLightingInfluence
 
@@ -5174,15 +5179,16 @@ namespace ns_NiAVObject_SetNoOcclusion {
 struct NiAVObject {
     char pad00[0x108];
     uint64_t m_uFlags;  // 108
+    void SetNoOcclusion(bool set);
 };
 
 // Sets or clears bit 48 of the flags at +0x108.
-void NiAVObject_SetNoOcclusion(NiAVObject* object, bool set)
+void NiAVObject::SetNoOcclusion(bool set)
 {
     if (set) {
-        object->m_uFlags |= 0x1000000000000ull;
+        m_uFlags |= 0x1000000000000ull;
     } else {
-        object->m_uFlags &= ~0x1000000000000ull;
+        m_uFlags &= ~0x1000000000000ull;
     }
 }
 }   // namespace ns_NiAVObject_SetNoOcclusion
@@ -5259,13 +5265,14 @@ struct BSLightingShaderProperty
 {
     uint8_t pad0[0xc0];
     unsigned char mc0; // +0xc0
+    void SetRootName();
 };
 
 void BSFixedString_operator_assign(void*);
 
-void BSLightingShaderProperty_SetRootName(BSLightingShaderProperty* apArg1)
+void BSLightingShaderProperty::SetRootName()
 {
-    BSFixedString_operator_assign(&apArg1->mc0);
+    BSFixedString_operator_assign(&mc0);
 }
 }   // namespace ns_BSLightingShaderProperty_SetRootName
 
@@ -5506,13 +5513,14 @@ struct BSGrassShaderProperty
 {
     uint8_t pad0[0xe8];
     unsigned char me8; // +0xe8
+    void SetTextureFile();
 };
 
 void BSFixedString_operator_assign(void*);
 
-void BSGrassShaderProperty_SetTextureFile(BSGrassShaderProperty* apArg1)
+void BSGrassShaderProperty::SetTextureFile()
 {
-    BSFixedString_operator_assign(&apArg1->me8);
+    BSFixedString_operator_assign(&me8);
 }
 }   // namespace ns_BSGrassShaderProperty_SetTextureFile
 
@@ -5531,12 +5539,13 @@ struct Data {
 struct BSLightingShaderProperty {
     char pad00[0x58];
     Data* pMaterial;  // 58
+    void SetTextureSet(BSTextureSet* object);
 };
 
 // Sets the reference-counted object at +0x78 of the data.
-void BSLightingShaderProperty_SetTextureSet(BSLightingShaderProperty* owner, BSTextureSet* object)
+void BSLightingShaderProperty::SetTextureSet(BSTextureSet* object)
 {
-    Data* data = owner->pMaterial;
+    Data* data = pMaterial;
     BSTextureSet* old = data->object;
     if (old != object) {
         if (object) {

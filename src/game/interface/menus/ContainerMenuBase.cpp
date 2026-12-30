@@ -840,6 +840,7 @@ struct ContainerMenuBase {
     uint8_t unk000[0xf0];
     uint8_t first[0x3c];            // f0
     uint8_t second[4];              // 12c
+    void UpdateList_Helper(InventoryUserUIInterface* target, PointerArray* array, Value* source, uint64_t key, bool useFirst);
 };
 
 void InventoryUserUIInterface_UpdateInventory_Partial_ContainerMenuBase(InventoryUserUIInterface* target, PointerArray* array, uint64_t key, void* slot);
@@ -847,17 +848,17 @@ void Scaleform_GFx_Value_ObjectInterface_RemoveElements(void* first, uint64_t se
 void InventoryUserUIInterface_ClearEntries(InventoryUserUIInterface* target);
 void InventoryUserUIInterface_AddEntries_ContainerMenuBase(InventoryUserUIInterface* target, uint64_t key, void* slot);
 
-void ContainerMenuBase_UpdateList_Helper(ContainerMenuBase* context, InventoryUserUIInterface* target, PointerArray* array, Value* source, uint64_t key, bool useFirst)
+void ContainerMenuBase::UpdateList_Helper(InventoryUserUIInterface* target, PointerArray* array, Value* source, uint64_t key, bool useFirst)
 {
     if (array->base.size != 0) {
-        InventoryUserUIInterface_UpdateInventory_Partial_ContainerMenuBase(target, array, key, useFirst ? context->first : context->second);
+        InventoryUserUIInterface_UpdateInventory_Partial_ContainerMenuBase(target, array, key, useFirst ? first : second);
         if (array->allocator.data) {
             array->allocator.Deallocate();
             array->base.size = 0;
         }
     } else {
         Scaleform_GFx_Value_ObjectInterface_RemoveElements(source->first, source->second, 0, 0xffffffff);
-        void* slot = useFirst ? context->first : context->second;
+        void* slot = useFirst ? first : second;
         InventoryUserUIInterface_ClearEntries(target);
         InventoryUserUIInterface_AddEntries_ContainerMenuBase(target, key, slot);
         target->bEntriesInvalid = 0;
@@ -3266,6 +3267,7 @@ namespace ns_Inventory3DManager_ClearInterface3DRenderer {
 struct Inventory3DManager {
     char pad00[0xc0];
     char fieldC0;   // +0xc0
+    void ClearInterface3DRenderer();
 };
 
 // The static fixed string storage and its guard.  src: reasoned name
@@ -3281,7 +3283,7 @@ void atexit_atonexit(void* destructor);
 void BSFixedString_operator_assign(void* destination, void* source);
 
 // Assigns the shared static name to the owner's field.  src: reasoned name
-void Inventory3DManager_ClearInterface3DRenderer(Inventory3DManager* self)
+void Inventory3DManager::ClearInterface3DRenderer()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -3289,7 +3291,7 @@ void Inventory3DManager_ClearInterface3DRenderer(Inventory3DManager* self)
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
 
-    BSFixedString_operator_assign(&self->fieldC0, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&fieldC0, BSFixedString_QEmptyString_empty);
 }
 }   // namespace ns_Inventory3DManager_ClearInterface3DRenderer
 

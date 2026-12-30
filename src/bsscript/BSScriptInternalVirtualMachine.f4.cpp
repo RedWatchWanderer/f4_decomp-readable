@@ -15310,6 +15310,7 @@ struct VirtualMachine {
     methods->postError(this, BSScript::Internal::CachedErrorMessageImpl<T>(msg),
                        2);
   }
+    bool LoadArrays(IStore *store, unsigned count, bool *arraysValid);
 };
 bool BSScript_Array_LoadArray(ArrayData *, unsigned, IStore *, SaveInterface *, VirtualMachine *,
                    bool *);
@@ -15323,12 +15324,12 @@ struct MemoryContext {
   void restore() { etMemContextS = previous; }
 };
 // Reads the saved array handles and loads each array, reporting arrays that are missing or fail to load.
-bool BSScript_Internal_VirtualMachine_LoadArrays(VirtualMachine *vm, IStore *store, unsigned count, bool *arraysValid) {
+bool VirtualMachine::LoadArrays(IStore *store, unsigned count, bool *arraysValid) {
   MemoryContext context(20);
   bool success = true;
   ArrayHandle handle = 0;
   {
-    BSAutoLock<BSSpinLock> guard(vm->arrayLock);
+    BSAutoLock<BSSpinLock> guard(arrayLock);
     unsigned i = 0;
     for (; i < count && success; ++i) {
       ArrayHandle input;
@@ -15342,20 +15343,20 @@ bool BSScript_Internal_VirtualMachine_LoadArrays(VirtualMachine *vm, IStore *sto
         array.object.ptr = 0;
         unsigned arrayType = 0;
         array.type = 0;
-        if (vm->arrays.find(handle, array)) {
+        if (arrays.find(handle, array)) {
           selected = array.object.ptr;
           arrayType = array.type;
         }
         bool valid = true;
-        success = BSScript_Array_LoadArray(selected, arrayType, store, vm ? &vm->saver : 0,
-                                vm, &valid);
+        success = BSScript_Array_LoadArray(selected, arrayType, store, this ? &saver : 0,
+                                this, &valid);
         if (selected) {
           if (!success || !valid) {
             char message[1024];
             BSsprintf_char_uint64(message, sizeof(message),
                           "Unable to load array 0x%016I64X from save game",
                           handle);
-            vm->report(message);
+            report(message);
             *arraysValid = false;
           }
           if (!(_InterlockedExchangeAdd(&selected->references, -1) - 1)) {
@@ -15369,11 +15370,11 @@ bool BSScript_Internal_VirtualMachine_LoadArrays(VirtualMachine *vm, IStore *sto
           char message[1024];
           BSsprintf_char_uint64(message, sizeof(message),
                         "Array 0x%016I64X not found on load", handle);
-          vm->report(message);
+          report(message);
           *arraysValid = false;
         }
       } else {
-        vm->report("Unable to load array handle from save game");
+        report("Unable to load array handle from save game");
       }
     }
   }

@@ -810,16 +810,17 @@ struct NiFloatInterpolator
 {
     uint8_t unknown000[0x20];
     NiFloatData* m_spFloatData;
+    void SetFloatData(NiFloatData* object);
 };
 
-void NiFloatInterpolator_SetFloatData(NiFloatInterpolator* holder, NiFloatData* object)
+void NiFloatInterpolator::SetFloatData(NiFloatData* object)
 {
-    NiFloatData* oldObject = holder->m_spFloatData;
+    NiFloatData* oldObject = m_spFloatData;
     if (oldObject != object)
     {
         if (object != NULL)
             _InterlockedIncrement(&object->m_uiRefCount);
-        holder->m_spFloatData = object;
+        m_spFloatData = object;
         if (oldObject != NULL)
         {
             if (_InterlockedDecrement(&oldObject->m_uiRefCount) == 0)

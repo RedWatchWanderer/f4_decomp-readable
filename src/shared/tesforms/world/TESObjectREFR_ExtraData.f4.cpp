@@ -770,6 +770,7 @@ struct TESObjectREFR {
     virtual void v68(uint32_t flag);
     uint8_t unk08[0xf8];
     uint8_t* spExtraList;
+    int32_t SetFirstFreeMarkerUsed(void* arActor, bool abIgnoreReservations);
 };
 
 extern "C" {
@@ -777,12 +778,12 @@ int32_t TESObjectREFR_GetFirstFreeMarkerIndex(TESObjectREFR* self, void* arg2, b
 void TESObjectREFR_SetMarkerUsed(TESObjectREFR* self, int32_t idx, void* arg2, bool arg4, bool arg5);
 }
 
-int32_t TESObjectREFR_SetFirstFreeMarkerUsed(TESObjectREFR* self, void* arActor, bool abIgnoreReservations) {
-    AutoWriteLock guard(reinterpret_cast<BSReadWriteLock*>(self->spExtraList + 0x20));
-    self->v68(0x80000000u);
-    int32_t idx = TESObjectREFR_GetFirstFreeMarkerIndex(self, arActor, abIgnoreReservations);
+int32_t TESObjectREFR::SetFirstFreeMarkerUsed(void* arActor, bool abIgnoreReservations) {
+    AutoWriteLock guard(reinterpret_cast<BSReadWriteLock*>(spExtraList + 0x20));
+    v68(0x80000000u);
+    int32_t idx = TESObjectREFR_GetFirstFreeMarkerIndex(this, arActor, abIgnoreReservations);
     if (idx != -1) {
-        TESObjectREFR_SetMarkerUsed(self, idx, arActor, true, true);
+        TESObjectREFR_SetMarkerUsed(this, idx, arActor, true, true);
     }
     return idx;
 }
@@ -822,6 +823,7 @@ struct TESObjectREFR {
     virtual void v68(uint32_t flag);
     uint8_t unk08[0xf8];
     uint8_t* spExtraList;
+    int32_t SetFirstFreeMarkerReserved(void* apActor, bool abIgnoreReservations);
 };
 
 extern "C" {
@@ -829,12 +831,12 @@ int32_t TESObjectREFR_GetFirstFreeMarkerIndex(TESObjectREFR* self, void* arg2, b
 void TESObjectREFR_SetMarkerReserved(TESObjectREFR* self, int32_t idx, void* arg2, bool arg4, bool arg5);
 }
 
-int32_t TESObjectREFR_SetFirstFreeMarkerReserved(TESObjectREFR* self, void* apActor, bool abIgnoreReservations) {
-    AutoWriteLock guard(reinterpret_cast<BSReadWriteLock*>(self->spExtraList + 0x20));
-    self->v68(0x80000000u);
-    int32_t idx = TESObjectREFR_GetFirstFreeMarkerIndex(self, apActor, abIgnoreReservations);
+int32_t TESObjectREFR::SetFirstFreeMarkerReserved(void* apActor, bool abIgnoreReservations) {
+    AutoWriteLock guard(reinterpret_cast<BSReadWriteLock*>(spExtraList + 0x20));
+    v68(0x80000000u);
+    int32_t idx = TESObjectREFR_GetFirstFreeMarkerIndex(this, apActor, abIgnoreReservations);
     if (idx != -1) {
-        TESObjectREFR_SetMarkerReserved(self, idx, apActor, true, false);
+        TESObjectREFR_SetMarkerReserved(this, idx, apActor, true, false);
     }
     return idx;
 }
@@ -2137,6 +2139,7 @@ struct TESObjectREFR {
     BSHandleRefObject handleRefObject;   // +0x20
     char pad30[0x100 - 0x30];                      // +0x30
     ExtraDataList* spExtraList;            // +0x100
+    void RemoveLock();
 };
 
 struct NiPointer {
@@ -2159,9 +2162,9 @@ bool ExtraDataList_RemoveLockPtr(ExtraDataList* list) throw();
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(uint32_t* handle, NiPointer* out) throw();
 void TESObjectREFR_Events_SendLockChanged(NiPointer* sp) throw();
 
-void TESObjectREFR_RemoveLock(TESObjectREFR* self)
+void TESObjectREFR::RemoveLock()
 {
-    TESObjectREFR* refr = self;
+    TESObjectREFR* refr = this;
     if (ExtraDataList_GetLock(refr->spExtraList))
     {
         ExtraDataList_RemoveLockPtr(refr->spExtraList);

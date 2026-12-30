@@ -107,6 +107,7 @@ struct HUDScreenModel
     unsigned char m10;
     uint8_t pad11[0x7];
     Object2* hModel_pEntry;
+    void InitModel();
 };
 
 struct Object2
@@ -168,10 +169,10 @@ extern "C" void Interface3D_Renderer_Offscreen_SetDisplayMode(Object5*, int, int
 extern "C" void Interface3D_Renderer_Offscreen_SetPostEffect(Object5*, int);
 extern "C" void NiAVObject_Update(Object4*, void*);
 
-void HUDScreenModel_InitModel(HUDScreenModel* apThis)
+void HUDScreenModel::InitModel()
 {
     StackObj20 data;
-    Object4* result = apThis->hModel_pEntry->m20->vf4();
+    Object4* result = hModel_pEntry->m20->vf4();
     if (result != 0)
     {
         _InterlockedIncrement((long*)&result->m8);
@@ -187,7 +188,7 @@ void HUDScreenModel_InitModel(HUDScreenModel* apThis)
     data.m18 = 0;
     data.m0 = 0.0f;
     NiAVObject_Update(result, &data);
-    Object5* renderer = Interface3D_Renderer_GetByName(&apThis->m10);
+    Object5* renderer = Interface3D_Renderer_GetByName(&m10);
     Interface3D_Renderer_MainScreen_SetScreenAttached3D(renderer, result);
     Interface3D_Renderer_Offscreen_SetDisplayMode(renderer, 2, 0, sFlatModelMaterial_uValue_str);
     Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking(renderer, sFlatModelMesh_Shadow_uValue_str, sFlatModelMaterial_Shadow_uValue_str);

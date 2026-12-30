@@ -1577,10 +1577,11 @@ struct Parent {
     uint64_t unk18;
     uint64_t unk20;
     uint8_t unk28;
+    void* QPos();
 };
 
-void* BSConnectPoint_Parent_QPos(Parent* self) {
-    return &self->unk28;
+void* Parent::QPos() {
+    return &unk28;
 }
 }   // namespace ns_BSConnectPoint_Parent_QPos
 

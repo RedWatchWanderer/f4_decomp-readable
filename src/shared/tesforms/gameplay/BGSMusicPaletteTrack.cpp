@@ -485,18 +485,19 @@ struct BGSMusicPaletteTrack
     uint8_t unknown000[0x18];
     Entry entries[3];
     uint32_t indices[3];
+    void ForEachPlayingSubTrack(const FinishFunctor* source);
 };
 
-void BGSMusicPaletteTrack_ForEachPlayingSubTrack_FinishFunctor(BGSMusicPaletteTrack* object, const FinishFunctor* source)
+void BGSMusicPaletteTrack::ForEachPlayingSubTrack(const FinishFunctor* source)
 {
     for (uint32_t i = 0; i < 3; ++i)
     {
-        uint32_t index = object->indices[i];
+        uint32_t index = indices[i];
         if ((int32_t)index >= 0)
         {
             uint8_t flag = source->bImmediate;
             float value = source->fFadeTime;
-            Entry* entry = &object->entries[i];
+            Entry* entry = &entries[i];
             Element* element = entry->elements[index];
             element->unknown020(flag, value);
         }
@@ -638,6 +639,7 @@ struct BGSMusicPaletteTrack
 {
     MusicTrack track;
     TrackArray layers[3];
+    void ForEachSubTrack(const InitTrackFunctor* context);
 };
 
 PluginFile* TESForm_GetFile(void* fileGroup, int32_t fileIndex);
@@ -655,11 +657,11 @@ inline MusicTrackForm* ResolveTrack(MusicTrackForm* form, void* fileGroup)
     return form;
 }
 
-void BGSMusicPaletteTrack_ForEachSubTrack_InitTrackFunctor(BGSMusicPaletteTrack* collection, const InitTrackFunctor* context)
+void BGSMusicPaletteTrack::ForEachSubTrack(const InitTrackFunctor* context)
 {
     for (size_t layer = 0; layer < 3; ++layer)
     {
-        const TrackArray& tracks = collection->layers[layer];
+        const TrackArray& tracks = layers[layer];
         MusicTrack** entry = tracks.Begin();
         MusicTrack** end = tracks.End();
         for (; entry != end; ++entry)

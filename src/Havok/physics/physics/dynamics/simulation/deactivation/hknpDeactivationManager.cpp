@@ -74,14 +74,15 @@ struct hknpDeactivatedIsland
     int m_inactiveCaches_m_numElements; // +0xc
     uint8_t pad10[0x38];
     int m_bodyPairsWithoutCache_m_size; // +0x48
+    int deleteAllCaches();
 };
 
 
-int hknpDeactivatedIsland_deleteAllCaches(hknpDeactivatedIsland* apArg1)
+int hknpDeactivatedIsland::deleteAllCaches()
 {
-    apArg1->m_inactiveCaches_m_startBlock = 0;
-    apArg1->m_inactiveCaches_m_numElements = 0;
-    apArg1->m_bodyPairsWithoutCache_m_size = 0;
+    m_inactiveCaches_m_startBlock = 0;
+    m_inactiveCaches_m_numElements = 0;
+    m_bodyPairsWithoutCache_m_size = 0;
     return 0;
 }
 }   // namespace ns_hknpDeactivatedIsland_deleteAllCaches
@@ -110,15 +111,16 @@ struct hknpDeactivatedIsland
     uint64_t unk28;
     ActivationInfo* m_activationListeners_m_data;
     int32_t m_activationListeners_m_size;
+    uint32_t findActivationInfo(const Key* key);
 };
 
-uint32_t hknpDeactivatedIsland_findActivationInfo(hknpDeactivatedIsland* array, const Key* key)
+uint32_t hknpDeactivatedIsland::findActivationInfo(const Key* key)
 {
-    int64_t count = array->m_activationListeners_m_size;
+    int64_t count = m_activationListeners_m_size;
     uint32_t index = 0;
     for (int64_t i = 0; i < count; ++i)
     {
-        if (array->m_activationListeners_m_data[i].first == key->first && array->m_activationListeners_m_data[i].second == key->second)
+        if (m_activationListeners_m_data[i].first == key->first && m_activationListeners_m_data[i].second == key->second)
             return index;
         ++index;
     }
@@ -6826,11 +6828,12 @@ struct hknpDeactivationStepInfo
 {
     uint8_t unknown000[0x10];
     hknpDeactivationThreadData threadData[1];
+    hknpDeactivationThreadData& getThreadData(int index);
 };
 
-hknpDeactivationThreadData& hknpDeactivationStepInfo_getThreadData(hknpDeactivationStepInfo* info, int index)
+hknpDeactivationThreadData& hknpDeactivationStepInfo::getThreadData(int index)
 {
-    return info->threadData[index];
+    return threadData[index];
 }
 }   // namespace ns_hknpDeactivationStepInfo_getThreadData
 
@@ -8922,6 +8925,7 @@ struct hkUnionFind;
 struct hknpDeactivationStepInfo
 {
     hkUnionFind* m_unionFind; // +0x0
+    void* addActiveBodyPairsBegin();
 };
 
 struct hkUnionFind
@@ -8931,10 +8935,10 @@ struct hkUnionFind
 };
 
 
-void* hknpDeactivationStepInfo_addActiveBodyPairsBegin(hknpDeactivationStepInfo* apArg1)
+void* hknpDeactivationStepInfo::addActiveBodyPairsBegin()
 {
-    void* value = apArg1->m_unionFind;
-    apArg1->m_unionFind->m_isCollapsed = 0;
+    void* value = m_unionFind;
+    m_unionFind->m_isCollapsed = 0;
     return value;
 }
 }   // namespace ns_hknpDeactivationStepInfo_addActiveBodyPairsBegin
@@ -9047,12 +9051,13 @@ struct hknpDeactivationStepInfo
 {
     uint8_t pad0[0x198];
     unsigned char m_canAddEdges; // +0x198
+    void addActiveBodyPairsEnd();
 };
 
 
-void hknpDeactivationStepInfo_addActiveBodyPairsEnd(hknpDeactivationStepInfo* apArg1)
+void hknpDeactivationStepInfo::addActiveBodyPairsEnd()
 {
-    apArg1->m_canAddEdges = 0;
+    m_canAddEdges = 0;
 }
 }   // namespace ns_hknpDeactivationStepInfo_addActiveBodyPairsEnd
 

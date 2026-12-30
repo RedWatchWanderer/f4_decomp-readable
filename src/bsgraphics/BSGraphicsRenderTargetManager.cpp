@@ -3067,9 +3067,10 @@ namespace ns_BSGraphics_RenderTargetManager_SetUseDynamicResolutionViewportAsDef
 struct RenderTargetManager {
     char m_pad[0xfa7];
     unsigned char m_value;
+    void SetUseDynamicResolutionViewportAsDefaultViewport(unsigned char v);
 };
 
-void BSGraphics_RenderTargetManager_SetUseDynamicResolutionViewportAsDefaultViewport(RenderTargetManager* self, unsigned char v) { self->m_value = v; }
+void RenderTargetManager::SetUseDynamicResolutionViewportAsDefaultViewport(unsigned char v) { m_value = v; }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetUseDynamicResolutionViewportAsDefaultViewport
 
 // @f4 0x141d31e20
@@ -7987,15 +7988,16 @@ struct RenderTargetManager
 {
     uint8_t unknown000[0xdc4];
     uint32_t unknownDC4[1];
+    void CopyRenderTargetToClipboard(int index);
 };
 
 extern unsigned char BSGraphics_gRenderer[];
 
 void BSGraphics_Renderer_CopyRenderTargetToClipboard(unsigned char*, uint32_t);
 
-void BSGraphics_RenderTargetManager_CopyRenderTargetToClipboard(RenderTargetManager* object, int index)
+void RenderTargetManager::CopyRenderTargetToClipboard(int index)
 {
-    BSGraphics_Renderer_CopyRenderTargetToClipboard(BSGraphics_gRenderer, object->unknownDC4[index]);
+    BSGraphics_Renderer_CopyRenderTargetToClipboard(BSGraphics_gRenderer, unknownDC4[index]);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_CopyRenderTargetToClipboard
 
@@ -8046,19 +8048,20 @@ struct RenderTargetManager {
     RenderTargetProperties unknown000[1];
     uint8_t unknown020[0xda4];
     uint32_t unknown0dc4[1];
+    void AcquireRenderTarget(int index);
 };
 
 extern "C" void BSGraphics_RenderTargetManager_AcquireTarget_RenderTargetProperties(RenderTargetManager* object, int index, uint16_t size, RenderTargetProperties* source, uint32_t* dest, uint64_t* table, uint64_t value);
 
-void BSGraphics_RenderTargetManager_AcquireRenderTarget(RenderTargetManager* object, int index)
+void RenderTargetManager::AcquireRenderTarget(int index)
 {
     int64_t wideIndex = index;
     uint64_t value = lambda_1472f570_operator_call_helper.unknown65422d0[wideIndex];
-    RenderTargetProperties* source = &object->unknown000[wideIndex];
-    uint32_t* dest = &object->unknown0dc4[wideIndex];
+    RenderTargetProperties* source = &unknown000[wideIndex];
+    uint32_t* dest = &unknown0dc4[wideIndex];
     uint64_t* table = &lambda_1472f570_operator_call_helper.unknown6542660[wideIndex];
     uint16_t size = lambda_1472f570_operator_call_helper.unknown65429e0[wideIndex];
-    BSGraphics_RenderTargetManager_AcquireTarget_RenderTargetProperties(object, index, size, source, dest, table, value);
+    BSGraphics_RenderTargetManager_AcquireTarget_RenderTargetProperties(this, index, size, source, dest, table, value);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_AcquireRenderTarget
 
@@ -8128,6 +8131,7 @@ struct RenderTargetManager
     uint8_t unknownc80[1][0x18];
     uint8_t unknownc98[0x2bc];
     uint32_t unknownf54[1];
+    void AcquireDepthStencil(int index);
 };
 
 struct Table
@@ -8144,10 +8148,10 @@ extern Table lambda_1472f570_operator_call_helper;
 
 void BSGraphics_RenderTargetManager_AcquireTarget_DepthStencilTargetProperties(RenderTargetManager* object, int index, uint16_t value, void* elements, void* entries, void* tablePointer, uint64_t tableValue);
 
-void BSGraphics_RenderTargetManager_AcquireDepthStencil(RenderTargetManager* object, int index)
+void RenderTargetManager::AcquireDepthStencil(int index)
 {
-    BSGraphics_RenderTargetManager_AcquireTarget_DepthStencilTargetProperties(object, index, lambda_1472f570_operator_call_helper.unknown6542aa8[index],
-                  &object->unknownc80[index], &object->unknownf54[index],
+    BSGraphics_RenderTargetManager_AcquireTarget_DepthStencilTargetProperties(this, index, lambda_1472f570_operator_call_helper.unknown6542aa8[index],
+                  &unknownc80[index], &unknownf54[index],
                   &lambda_1472f570_operator_call_helper.unknown6542980[index],
                   lambda_1472f570_operator_call_helper.unknown65425f0[index]);
 }
@@ -8215,6 +8219,7 @@ struct RenderTargetManager
     uint32_t unknown000[1];
     uint8_t unknown004[0xf80];
     uint32_t unknownF84[1];
+    void AcquireCubemap(int32_t index);
 };
 
 struct DataTable
@@ -8230,17 +8235,17 @@ extern DataTable lambda_1472f570_operator_call_helper;
 
 extern "C" void BSGraphics_RenderTargetManager_AcquireTarget_CubeMapRenderTargetProperties(void* object, int32_t count, uint16_t value, void* third, void* first, void* second, uint64_t stored);
 
-void BSGraphics_RenderTargetManager_AcquireCubemap(RenderTargetManager* object, int32_t index)
+void RenderTargetManager::AcquireCubemap(int32_t index)
 {
     uint64_t i = (uint64_t)index;
     DataTable* table = &lambda_1472f570_operator_call_helper;
-    void* first = &object->unknownF84[i];
+    void* first = &unknownF84[i];
     uint64_t offset = i + (i + 0x6d) * 8;
     void* second = &table->unknown6542658[i];
-    void* third = &object->unknown000[offset];
+    void* third = &unknown000[offset];
     uint64_t stored = table->unknown6542650[i];
     uint16_t value = table->unknown6542ac0[i];
-    BSGraphics_RenderTargetManager_AcquireTarget_CubeMapRenderTargetProperties(object, index, value, third, first, second, stored);
+    BSGraphics_RenderTargetManager_AcquireTarget_CubeMapRenderTargetProperties(this, index, value, third, first, second, stored);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_AcquireCubemap
 
@@ -8307,12 +8312,13 @@ namespace ns_BSGraphics_RenderTargetManager_QIsAcquiredRenderTarget {
 struct RenderTargetManager {
     char unk000[0xdc4];
     int ids[1];  // dc4
+    bool QIsAcquiredRenderTarget(int i) const;
 };
 
 // src: reasoned; true when id i is set (not -1). Name unknown.
-bool BSGraphics_RenderTargetManager_QIsAcquiredRenderTarget(const RenderTargetManager* object, int i)
+bool RenderTargetManager::QIsAcquiredRenderTarget(int i) const
 {
-    return object->ids[i] != -1;
+    return ids[i] != -1;
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_QIsAcquiredRenderTarget
 
@@ -8321,12 +8327,13 @@ namespace ns_BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil {
 struct RenderTargetManager {
     char unk000[0xf54];
     int ids[1];  // f54
+    bool QIsAcquiredDepthStencil(int i) const;
 };
 
 // src: reasoned; true when id i of the second table is set (not -1). Name unknown.
-bool BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(const RenderTargetManager* object, int i)
+bool RenderTargetManager::QIsAcquiredDepthStencil(int i) const
 {
-    return object->ids[i] != -1;
+    return ids[i] != -1;
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil
 
@@ -8335,12 +8342,13 @@ namespace ns_BSGraphics_RenderTargetManager_QIsAcquiredCubemap {
 struct RenderTargetManager {
     char unk000[0xf84];
     int ids[1];  // f84
+    bool QIsAcquiredCubemap(int i) const;
 };
 
 // src: reasoned; true when id i of the third table is set (not -1). Name unknown.
-bool BSGraphics_RenderTargetManager_QIsAcquiredCubemap(const RenderTargetManager* object, int i)
+bool RenderTargetManager::QIsAcquiredCubemap(int i) const
 {
-    return object->ids[i] != -1;
+    return ids[i] != -1;
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_QIsAcquiredCubemap
 
@@ -11077,12 +11085,13 @@ namespace ns_BSGraphics_RendererShadowState_SetCSTextureDirty {
 struct RendererShadowState {
     char unk00[0x1c];
     unsigned int mask;  // 1c
+    void SetCSTextureDirty(unsigned int n);
 };
 
 // src: reasoned; sets bit n of the +0x1c mask. Name unknown.
-void BSGraphics_RendererShadowState_SetCSTextureDirty(RendererShadowState* object, unsigned int n)
+void RendererShadowState::SetCSTextureDirty(unsigned int n)
 {
-    object->mask |= 1 << n;
+    mask |= 1 << n;
 }
 }   // namespace ns_BSGraphics_RendererShadowState_SetCSTextureDirty
 
@@ -12523,12 +12532,13 @@ namespace ns_BSGraphics_RendererShadowState_SetCSTextureStateDirty {
 struct RendererShadowState {
     char unk00[0x20];
     unsigned int mask;  // 20
+    void SetCSTextureStateDirty(unsigned int n);
 };
 
 // src: reasoned; sets bit n of the +0x20 mask. Name unknown.
-void BSGraphics_RendererShadowState_SetCSTextureStateDirty(RendererShadowState* object, unsigned int n)
+void RendererShadowState::SetCSTextureStateDirty(unsigned int n)
 {
-    object->mask |= 1 << n;
+    mask |= 1 << n;
 }
 }   // namespace ns_BSGraphics_RendererShadowState_SetCSTextureStateDirty
 
@@ -12537,12 +12547,13 @@ namespace ns_BSGraphics_RendererShadowState_SetCSUAVDirty {
 struct RendererShadowState {
     char unk00[0x24];
     unsigned int mask;  // 24
+    void SetCSUAVDirty(unsigned int n);
 };
 
 // src: reasoned; sets bit n of the +0x24 mask. Name unknown.
-void BSGraphics_RendererShadowState_SetCSUAVDirty(RendererShadowState* object, unsigned int n)
+void RendererShadowState::SetCSUAVDirty(unsigned int n)
 {
-    object->mask |= 1 << n;
+    mask |= 1 << n;
 }
 }   // namespace ns_BSGraphics_RendererShadowState_SetCSUAVDirty
 
@@ -16636,6 +16647,7 @@ struct Slot {
 struct Renderer {
     char unknown00[0xa80];
     Slot slots[1];
+    void SetVSTextureRenderTarget(uint32_t index, int slotIndex, bool useSecond);
 };
 
 struct RenderState {
@@ -16655,9 +16667,9 @@ struct Context {
 extern __declspec(thread) Context* BSGraphics_pCurContext;
 extern Context* BSGraphics_pDefaultContext;
 
-void BSGraphics_Renderer_SetVSTextureRenderTarget(Renderer* source, uint32_t index, int slotIndex, bool useSecond)
+void Renderer::SetVSTextureRenderTarget(uint32_t index, int slotIndex, bool useSecond)
 {
-    void* resource = useSecond ? source->slots[slotIndex].second : source->slots[slotIndex].first;
+    void* resource = useSecond ? slots[slotIndex].second : slots[slotIndex].first;
     RenderState& s = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
     if (s.resources[index] != resource)
     {
@@ -16677,12 +16689,13 @@ namespace ns_BSGraphics_RendererShadowState_SetVSTextureStateDirty {
 struct RendererShadowState {
     void* unk00;        // 00
     unsigned int uiVSTextureStateDirty;  // 08
+    void SetVSTextureStateDirty(unsigned int n);
 };
 
 // src: reasoned; sets bit n of the +8 mask. Name unknown.
-void BSGraphics_RendererShadowState_SetVSTextureStateDirty(RendererShadowState* object, unsigned int n)
+void RendererShadowState::SetVSTextureStateDirty(unsigned int n)
 {
-    object->uiVSTextureStateDirty |= 1 << n;
+    uiVSTextureStateDirty |= 1 << n;
 }
 }   // namespace ns_BSGraphics_RendererShadowState_SetVSTextureStateDirty
 

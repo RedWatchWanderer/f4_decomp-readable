@@ -9036,14 +9036,18 @@ void CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathin
 
 // @f4 0x1411b3110
 namespace ns_CombatGroup_GetSearchCenter {
-struct CombatGroup { char m_pad[1]; };
-CombatGroup* CombatGroup_GetSearchCenter(CombatGroup* self) { return (CombatGroup*)(self + 0xc0); }
+    struct CombatGroup { char m_pad[1];
+    CombatGroup* GetSearchCenter();
+};
+CombatGroup* CombatGroup::GetSearchCenter() { return (CombatGroup*)(this + 0xc0); }
 }   // namespace ns_CombatGroup_GetSearchCenter
 
 // @f4 0x1411b3120
 namespace ns_CombatGroup_GetSearchLOSGridMap {
-struct CombatGroup { char m_pad[1]; };
-CombatGroup* CombatGroup_GetSearchLOSGridMap(CombatGroup* self) { return (CombatGroup*)(self + 0xa0); }
+    struct CombatGroup { char m_pad[1];
+    CombatGroup* GetSearchLOSGridMap();
+};
+CombatGroup* CombatGroup::GetSearchLOSGridMap() { return (CombatGroup*)(this + 0xa0); }
 }   // namespace ns_CombatGroup_GetSearchLOSGridMap
 
 // @f4 0x1411b3130
@@ -13443,11 +13447,12 @@ struct CombatBehaviorContextSearch
 {
     char pad[44];
     int uiCurrentSearchPriority;
+    int QCurrentSearchPriority();
 };
 
-int CombatBehaviorContextSearch_QCurrentSearchPriority(CombatBehaviorContextSearch* p)
+int CombatBehaviorContextSearch::QCurrentSearchPriority()
 {
-    return p->uiCurrentSearchPriority;
+    return uiCurrentSearchPriority;
 }
 }   // namespace ns_CombatBehaviorContextSearch_QCurrentSearchPriority
 
@@ -13564,11 +13569,12 @@ extern bool CombatPathManager_QueuePath(unsigned __int64 manager, void* path, Co
 struct CombatPathRequest  // src: PDB 1.10.155
 {
     CombatPathingRequest* spRequestPtr;  // 0x00: spRequest.pPtr
+    bool Queue(void* apPath);
 };
 
-bool CombatPathRequest_Queue_CombatPathingGoalPolicySearchWander(CombatPathRequest* self, void* apPath)
+bool CombatPathRequest::Queue(void* apPath)
 {
-    CombatPathingRequest* request = self->spRequestPtr;
+    CombatPathingRequest* request = spRequestPtr;
     CombatPathingRequest* held = request;
     if (request != nullptr)
         _InterlockedIncrement(&request->m_uiRefCount);

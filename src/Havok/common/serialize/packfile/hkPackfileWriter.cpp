@@ -546,6 +546,7 @@ struct hkPackfileWriter
     void* m_knownClasses_m_map_m_elem;
     uint8_t unk58[0x10];
     void* m_replacements_m_map_m_elem;
+    int notDuplicateMetaData(void* metadata, void* candidate);
 };
 
 struct Message
@@ -553,11 +554,11 @@ struct Message
     uint8_t unk00[0x20];
 };
 
-int hkPackfileWriter_notDuplicateMetaData(hkPackfileWriter* writer, void* metadata, void* candidate)
+int hkPackfileWriter::notDuplicateMetaData(void* metadata, void* candidate)
 {
     if (!hkString_strCmp(hkClass_getName(candidate), &str_hkClass))
     {
-        void* found = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&writer->m_knownClasses_m_map_m_elem, hkClass_getName(metadata), 0);
+        void* found = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&m_knownClasses_m_map_m_elem, hkClass_getName(metadata), 0);
         if (found != 0)
         {
             uint32_t existing = hkClass_getSignature(found, 0);
@@ -575,12 +576,12 @@ int hkPackfileWriter_notDuplicateMetaData(hkPackfileWriter* writer, void* metada
                     __debugbreak();
                 hkErrStream_dtor(&message);
             }
-            int index = hkMapBase_getWithDefault_uint64(&writer->m_knownObjects_m_map_m_elem, found, -1);
-            hkMapBase_insert_uint64(&writer->m_knownObjects_m_map_m_elem, (void *)(&hkContainerHeapAllocator_s_alloc), metadata, (int64_t)index);
-            hkMapBase_insert_uint64(&writer->m_replacements_m_map_m_elem, (void *)(&hkContainerHeapAllocator_s_alloc), metadata, (int64_t)found);
+            int index = hkMapBase_getWithDefault_uint64(&m_knownObjects_m_map_m_elem, found, -1);
+            hkMapBase_insert_uint64(&m_knownObjects_m_map_m_elem, (void *)(&hkContainerHeapAllocator_s_alloc), metadata, (int64_t)index);
+            hkMapBase_insert_uint64(&m_replacements_m_map_m_elem, (void *)(&hkContainerHeapAllocator_s_alloc), metadata, (int64_t)found);
             return 0;
         }
-        hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&writer->m_knownClasses_m_map_m_elem, hkClass_getName(metadata), metadata);
+        hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&m_knownClasses_m_map_m_elem, hkClass_getName(metadata), metadata);
         return 1;
     }
     return 1;

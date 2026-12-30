@@ -418,15 +418,16 @@ struct bhkCharRigidBodyController {
     virtual void Unused68();
     virtual void Unused69();
     virtual bool IsSupported();
+    void BeforeWholePhysicsUpdate();
 };
 
 // Keeps the previous velocity (+0x160 into +0x170) and clears the proxy's state (+0x70 of +0x470) when the controller
 // reports no support (its virtual function 70).
-void bhkCharRigidBodyController_BeforeWholePhysicsUpdate(bhkCharRigidBodyController* object)
+void bhkCharRigidBodyController::BeforeWholePhysicsUpdate()
 {
-    char* bytes = reinterpret_cast<char*>(object);
+    char* bytes = reinterpret_cast<char*>(this);
     *reinterpret_cast<__m128*>(bytes + 0x170) = *reinterpret_cast<__m128*>(bytes + 0x160);
-    if (!object->IsSupported()) {
+    if (!IsSupported()) {
         *reinterpret_cast<uint32_t*>(*reinterpret_cast<char**>(bytes + 0x470) + 0x70) = 0;
     }
 }
@@ -525,6 +526,7 @@ struct bhkCharRigidBodyController
     virtual Object4* vf64();
     uint8_t pad8[0x468];
     void* CharRigidBody_spCharRigidObject;
+    void BetweenPhysicsCollideAndSolve(void* apArg2, void* apArg3);
 };
 
 struct Object4
@@ -557,7 +559,7 @@ extern "C" void* (*imp_TlsGetValue)(int);
 void bhkCharRigidBodyController_PostCollide(void*, void*, void*, void*, void*);
 void* hknpBSCharacterRigidBody_BetweenPhysicsCollideAndSolve(void*, void*, void*, void*);
 
-void bhkCharRigidBodyController_BetweenPhysicsCollideAndSolve(bhkCharRigidBodyController* apArg1, void* apArg2, void* apArg3)
+void bhkCharRigidBodyController::BetweenPhysicsCollideAndSolve(void* apArg2, void* apArg3)
 {
     StackObj30 tmp;
     Object* result = (Object*)imp_TlsGetValue(hkMonitorStream_m_instance);
@@ -568,18 +570,18 @@ void bhkCharRigidBodyController_BetweenPhysicsCollideAndSolve(bhkCharRigidBodyCo
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
-    Object4* result2 = apArg1->vf64();
+    Object4* result2 = vf64();
     if (result2 != 0)
     {
         void* value9 = result2->m60;
         if (result2->m60 != 0)
         {
             void* value4 = result2->m60;
-            void* value5 = apArg1->CharRigidBody_spCharRigidObject;
+            void* value5 = CharRigidBody_spCharRigidObject;
             tmp.m0 = 0;
             tmp.m8 = 0;
             tmp.mc = 0x80000000;
-            bhkCharRigidBodyController_PostCollide(apArg1, value5, apArg2, &tmp, apArg3);
+            bhkCharRigidBodyController_PostCollide(this, value5, apArg2, &tmp, apArg3);
             hknpBSCharacterRigidBody_BetweenPhysicsCollideAndSolve(value5, value4, apArg2, &tmp);
             tmp.m8 = 0;
             if ((int)tmp.mc >= 0)
@@ -707,6 +709,8 @@ public:
     virtual void* unk200();
 
     ObjectData data;
+public:
+    void AddDynamicBodyContact(ContactPointInfo* record);
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
@@ -714,21 +718,21 @@ extern Allocator hkContainerHeapAllocator_s_alloc;
 bool bhkWorld_IsCharacterRegisteredForNextUpdate(void* context, bhkCharRigidBodyController* object);
 void hkArrayUtil_reserveMore(void*,void*,int);
 
-void bhkCharRigidBodyController_AddDynamicBodyContact(bhkCharRigidBodyController* object, ContactPointInfo* record)
+void bhkCharRigidBodyController::AddDynamicBodyContact(ContactPointInfo* record)
 {
-    uint8_t flagBit = (uint8_t)(object->data.flags >> 17);
+    uint8_t flagBit = (uint8_t)(data.flags >> 17);
     if (flagBit & 1)
         return;
-    if (!object->data.container)
+    if (!data.container)
         return;
-    if (!object->unk200())
+    if (!unk200())
         return;
-    void* context = object->unk200();
-    if (!bhkWorld_IsCharacterRegisteredForNextUpdate(context, object))
+    void* context = unk200();
+    if (!bhkWorld_IsCharacterRegisteredForNextUpdate(context, this))
         return;
     if (record->unk20 == 0x7fffffff)
         return;
-    Object2* array = &object->data.container->array;
+    Object2* array = &data.container->array;
     if (array->count == (array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc), array, 0x40);
     ContactPointInfo* dest = array->items + array->count;
@@ -1446,6 +1450,8 @@ public:
 	virtual void V65(void*);
 	char pad08[0x468];
 	Type2_470* CharRigidBody_spCharRigidObject;
+public:
+    void SyncCharRB();
 };
 
 struct Local8
@@ -1463,15 +1469,15 @@ struct Type2_470
 unsigned __int64 bhkNPCollisionObject_AccessWorld();
 void hknpBSCharacterRigidBody_setWorld(Type2_470*, unsigned __int64);
 
-void bhkCharRigidBodyController_SyncCharRB(bhkCharRigidBodyController* apThis)
+void bhkCharRigidBodyController::SyncCharRB()
 {
 	Local8 kLocal8;
-	Type2_470* p4702 = apThis->CharRigidBody_spCharRigidObject;
+	Type2_470* p4702 = CharRigidBody_spCharRigidObject;
 	unsigned __int64 accessWorld = bhkNPCollisionObject_AccessWorld();
 	hknpBSCharacterRigidBody_setWorld(p4702, accessWorld);
-	apThis->V65(&kLocal8);
+	V65(&kLocal8);
 	unsigned int v1 = kLocal8.u0;
-	apThis->CharRigidBody_spCharRigidObject->u10 = v1;
+	CharRigidBody_spCharRigidObject->u10 = v1;
 }
 }   // namespace ns_bhkCharRigidBodyController_SyncCharRB
 
@@ -4466,9 +4472,10 @@ namespace ns_hknpBSCharacterRigidBody_getDeferredCommandsBuffer {
 struct hknpBSCharacterRigidBody {
     char m_pad_0x0[0xb0];
     void* pDeferredCommands;
+    void* getDeferredCommandsBuffer();
 };
 
-void* hknpBSCharacterRigidBody_getDeferredCommandsBuffer(hknpBSCharacterRigidBody* self) { return self->pDeferredCommands; }
+void* hknpBSCharacterRigidBody::getDeferredCommandsBuffer() { return pDeferredCommands; }
 }   // namespace ns_hknpBSCharacterRigidBody_getDeferredCommandsBuffer
 
 // @f4 0x141dcd9e0
@@ -4860,10 +4867,11 @@ struct bhkCharacterPointCollector
     int unk3e8;
     int unk3ec;
     int CharBodyId;
+    void setCharBody(int value);
 };
-void bhkCharacterPointCollector_setCharBody(bhkCharacterPointCollector* record, int value)
+void bhkCharacterPointCollector::setCharBody(int value)
 {
-    record->CharBodyId = value;
+    CharBodyId = value;
 }
 }   // namespace ns_bhkCharacterPointCollector_setCharBody
 

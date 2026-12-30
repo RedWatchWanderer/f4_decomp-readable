@@ -602,13 +602,14 @@ struct Object {
     uint64_t unk08;
     uint64_t unk10;
     void* value;
+    bool TryLockForRunning(Stack* value);
 };
 
 // BSScript_Object_TryLockForRunning: installs a value in an empty slot (taking a reference), or reports whether the slot already holds it
 // (plain or with the low tag bit).  src: reasoned name (placeholder kept)
-bool BSScript_Object_TryLockForRunning(Object* slot, Stack* value)
+bool Object::TryLockForRunning(Stack* value)
 {
-    Stack* previous = (Stack*)_InterlockedCompareExchangePointer(&slot->value, value, 0);
+    Stack* previous = (Stack*)_InterlockedCompareExchangePointer(&this->value, value, 0);
     if (previous == 0) {
         if (value)
             _InterlockedIncrement(&value->uiRefCount);
@@ -675,15 +676,16 @@ namespace ns_BSScript_Object_LockForReset {
 struct Object {
     char pad00[0x18];
     volatile long flags;  // 18
+    void LockForReset();
 };
 
 // Sets bit 0 of the flags at +0x18 atomically.
-void BSScript_Object_LockForReset(Object* object)
+void Object::LockForReset()
 {
     long old;
     do {
-        old = object->flags;
-    } while (_InterlockedCompareExchange(&object->flags, old | 1, old) != old);
+        old = flags;
+    } while (_InterlockedCompareExchange(&flags, old | 1, old) != old);
 }
 }   // namespace ns_BSScript_Object_LockForReset
 
@@ -692,15 +694,16 @@ namespace ns_BSScript_Object_UnlockForReset {
 struct Object {
     char pad00[0x18];
     volatile long flags;  // 18
+    void UnlockForReset();
 };
 
 // Clears bit 0 of the flags at +0x18 atomically.
-void BSScript_Object_UnlockForReset(Object* object)
+void Object::UnlockForReset()
 {
     long old;
     do {
-        old = object->flags;
-    } while (_InterlockedCompareExchange(&object->flags, old & ~1, old) != old);
+        old = flags;
+    } while (_InterlockedCompareExchange(&flags, old & ~1, old) != old);
 }
 }   // namespace ns_BSScript_Object_UnlockForReset
 
@@ -1681,19 +1684,20 @@ struct ObjectTypeInfo {
 	unsigned int stateCounts;      // uiEmptyStateMemberFunctionCount(11), uiNamedStateCount(7), uiInitialState(7)
 	char pad1[4];
 	void* pData;
+    const BSFixedString* QInitialState();
 };
 
 // BSScript::ObjectTypeInfo::QInitialState  // src: PDB 1.10.155
-const BSFixedString* BSScript_ObjectTypeInfo_QInitialState(ObjectTypeInfo* this_)
+const BSFixedString* ObjectTypeInfo::QInitialState()
 {
-	if ((this_->linkedFlags & 3u) == 3u)
+	if ((linkedFlags & 3u) == 3u)
 	{
-		unsigned int states = this_->stateCounts;
+		unsigned int states = stateCounts;
 		if (((states >> 7) & 0x3f800u) < (states & 0x3f800u))
 		{
-			unsigned int counts = this_->functionCounts;
-			unsigned int userFlagCount = (this_->linkedFlags >> 3) & 0x1fu;
-			unsigned int variableCount = (this_->linkedFlags >> 8) & 0x3ffu;
+			unsigned int counts = functionCounts;
+			unsigned int userFlagCount = (linkedFlags >> 3) & 0x1fu;
+			unsigned int variableCount = (linkedFlags >> 8) & 0x3ffu;
 			unsigned int propertyCount = (counts >> 10) & 0x3ffu;
 			unsigned int initialValueCount = counts & 0x3ffu;
 			unsigned int staticFunctionCount = (counts >> 20) & 0x1ffu;
@@ -1702,7 +1706,7 @@ const BSFixedString* BSScript_ObjectTypeInfo_QInitialState(ObjectTypeInfo* this_
 			unsigned __int64 index = 3ull * (3ull * propertyCount + variableCount + initialValueCount)
 				+ 2ull * initialState
 				+ userFlagCount + staticFunctionCount + emptyStateMemberFunctionCount;
-			return (const BSFixedString*)this_->pData + index;
+			return (const BSFixedString*)pData + index;
 		}
 	}
 	if ((BSFixedString_QEmptyString_local_static_guard & 1u) == 0)

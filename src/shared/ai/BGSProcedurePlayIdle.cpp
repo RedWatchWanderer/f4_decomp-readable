@@ -1828,9 +1828,10 @@ namespace ns_Actor_GetShouldRotateToTrack {
 struct Actor {
     char m_pad_0x0[0x2d0];
     unsigned m_uFlags;
+    unsigned GetShouldRotateToTrack();
 };
 
-unsigned Actor_GetShouldRotateToTrack(Actor* self) { return (self->m_uFlags >> 22) & 1; }
+unsigned Actor::GetShouldRotateToTrack() { return (m_uFlags >> 22) & 1; }
 }   // namespace ns_Actor_GetShouldRotateToTrack
 
 // @f4 0x140014700

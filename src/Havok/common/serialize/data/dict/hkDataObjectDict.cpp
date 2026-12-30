@@ -10208,6 +10208,7 @@ struct InternedStringRefCounted
 struct InternedStringHandle
 {
     InternedStringRefCounted* m_pField0;  // 0x00
+    void clear();
 };
 
 extern "C" InternedStringRefCounted InternedNullRefCounted;
@@ -10238,12 +10239,12 @@ inline long DecrementRef(volatile long* word)
 }
 
 // src: reasoned name — releases the held object and stores the empty sentinel.
-void InternedStringHandle_clear(InternedStringHandle* self)
+void InternedStringHandle::clear()
 {
     if (InternedNullRefCounted.m_uRef.m_uFlags != 0)
         IncrementRef(&InternedNullRefCounted.m_uRef.m_iWord);
 
-    InternedStringRefCounted* target = self->m_pField0;
+    InternedStringRefCounted* target = m_pField0;
     if (target && target->m_uRef.m_uFlags != 0)
     {
         long next = DecrementRef(&target->m_uRef.m_iWord);
@@ -10251,7 +10252,7 @@ void InternedStringHandle_clear(InternedStringHandle* self)
             target->m_vfunc18();
     }
 
-    self->m_pField0 = &InternedNullRefCounted;
+    m_pField0 = &InternedNullRefCounted;
 }
 }   // namespace ns_InternedStringHandle_clear
 
@@ -12891,10 +12892,11 @@ namespace ns_hkDataRefCounted_getExternalReferenceCount {
 struct hkDataRefCounted {
     uint64_t unk00;
     uint16_t unk08;
+    unsigned int getExternalReferenceCount();
 };
 
-unsigned int hkDataRefCounted_getExternalReferenceCount(hkDataRefCounted* self) {
-    return self->unk08;
+unsigned int hkDataRefCounted::getExternalReferenceCount() {
+    return unk08;
 }
 }   // namespace ns_hkDataRefCounted_getExternalReferenceCount
 
@@ -13057,12 +13059,13 @@ namespace ns_hkDataClass_getImplementation_hkDataObjectDict_2 {
 struct hkDataClass
 {
     uint64_t m_impl; // 0x00
+    uint64_t getImplementation() const;
 };
 
 // Returns the 64-bit field at offset 0x0.
-uint64_t hkDataClass_getImplementation_hkDataObjectDict_2(const hkDataClass* object)
+uint64_t hkDataClass::getImplementation() const
 {
-    return object->m_impl;
+    return m_impl;
 }
 }   // namespace ns_hkDataClass_getImplementation_hkDataObjectDict_2
 
@@ -13782,6 +13785,7 @@ struct hkDataClassImpl;
 struct hkDataClass
 {
     hkDataClassImpl* m_impl; // +0x0
+    void getNumDeclaredMembers();
 };
 
 struct hkDataClassImpl
@@ -13796,9 +13800,9 @@ struct hkDataClassImpl
 };
 
 
-void hkDataClass_getNumDeclaredMembers(hkDataClass* apArg1)
+void hkDataClass::getNumDeclaredMembers()
 {
-    apArg1->m_impl->vf6();
+    m_impl->vf6();
 }
 }   // namespace ns_hkDataClass_getNumDeclaredMembers
 

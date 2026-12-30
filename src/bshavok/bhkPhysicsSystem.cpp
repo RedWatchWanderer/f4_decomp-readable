@@ -432,9 +432,10 @@ namespace ns_bhkPhysicsSystem_getWorld {
 struct bhkPhysicsSystem {
     char m_pad_0x0[0x18];
     char* spSystemInstance;
+    void* getWorld();
 };
 
-void* bhkPhysicsSystem_getWorld(bhkPhysicsSystem* self) { return self->spSystemInstance ? *(void**)(self->spSystemInstance + 0x18) : 0; }
+void* bhkPhysicsSystem::getWorld() { return spSystemInstance ? *(void**)(spSystemInstance + 0x18) : 0; }
 }   // namespace ns_bhkPhysicsSystem_getWorld
 
 // @f4 0x141d83e00
@@ -685,9 +686,10 @@ namespace ns_bhkPhysicsSystem_GetNumBodies {
 struct bhkPhysicsSystem {
     char m_pad_0x0[0x10];
     char* spSystemData;
+    int GetNumBodies();
 };
 
-int bhkPhysicsSystem_GetNumBodies(bhkPhysicsSystem* self) { return self->spSystemData ? *(int*)(self->spSystemData + 0x48) : 0; }
+int bhkPhysicsSystem::GetNumBodies() { return spSystemData ? *(int*)(spSystemData + 0x48) : 0; }
 }   // namespace ns_bhkPhysicsSystem_GetNumBodies
 
 // @f4 0x141d84050
@@ -695,9 +697,10 @@ namespace ns_bhkPhysicsSystem_GetNumConstraintCinfo {
 struct bhkPhysicsSystem {
     char m_pad_0x0[0x10];
     char* spSystemData;
+    int GetNumConstraintCinfo();
 };
 
-int bhkPhysicsSystem_GetNumConstraintCinfo(bhkPhysicsSystem* self) { return self->spSystemData ? *(int*)(self->spSystemData + 0x58) : 0; }
+int bhkPhysicsSystem::GetNumConstraintCinfo() { return spSystemData ? *(int*)(spSystemData + 0x58) : 0; }
 }   // namespace ns_bhkPhysicsSystem_GetNumConstraintCinfo
 
 // @f4 0x141d84070
@@ -705,9 +708,10 @@ namespace ns_bhkPhysicsSystem_GetNumMotionCinfo {
 struct bhkPhysicsSystem {
     char m_pad_0x0[0x10];
     char* spSystemData;
+    int GetNumMotionCinfo();
 };
 
-int bhkPhysicsSystem_GetNumMotionCinfo(bhkPhysicsSystem* self) { return self->spSystemData ? *(int*)(self->spSystemData + 0x38) : 0; }
+int bhkPhysicsSystem::GetNumMotionCinfo() { return spSystemData ? *(int*)(spSystemData + 0x38) : 0; }
 }   // namespace ns_bhkPhysicsSystem_GetNumMotionCinfo
 
 // @f4 0x141d84ef0

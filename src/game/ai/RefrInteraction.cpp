@@ -207,16 +207,17 @@ struct RefrInteraction
 {
 	char pad00[0x14];
 	unsigned int hTargetRefr;
+    unsigned char IsInteractionTarget(Arg1* apArg1);
 };
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
-unsigned char RefrInteraction_IsInteractionTarget_BSPointerHandle(RefrInteraction* apThis, Arg1* apArg1)
+unsigned char RefrInteraction::IsInteractionTarget(Arg1* apArg1)
 {
 	unsigned int v0 = apArg1->u0;
 	if (v0 != BSUntypedPointerHandle_21_5_hNull)
 	{
-	if (v0 == apThis->hTargetRefr)
+	if (v0 == hTargetRefr)
 	{
 	return 1;
 	}
@@ -460,6 +461,7 @@ struct RefrInteraction
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    bool GetActor(Object2* apArg2);
 };
 
 struct Object2
@@ -498,11 +500,11 @@ struct Object6
 
 void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void*, void*);
 
-bool RefrInteraction_GetActor(RefrInteraction* apArg1, Object2* apArg2)
+bool RefrInteraction::GetActor(Object2* apArg2)
 {
     Object3* tmp;
     tmp = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&apArg1->m10, &tmp);
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&m10, &tmp);
     if ((void*)apArg2->m0 != (void*)tmp)
     {
         Actor* value3 = apArg2->m0;
@@ -2206,14 +2208,15 @@ struct ExtraInteraction
 {
     char pad00[0x18];
     char member[8];
+    void ForEach(void* arg);
 };
 
 void BSTArray_ForEach_lambda_e333792d(void* member, void* arg) throw();
 
-void ExtraInteraction_ForEach_lambda_e333792d(ExtraInteraction* self, void* arg)
+void ExtraInteraction::ForEach(void* arg)
 {
     BSAutoLock guard(&ExtraInteraction_Lock);
-    BSTArray_ForEach_lambda_e333792d(self->member, arg);
+    BSTArray_ForEach_lambda_e333792d(member, arg);
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_e333792d
 

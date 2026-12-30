@@ -375,12 +375,13 @@ public:
 struct BSMultiBound {
     char unk00[0x18];
     BSMultiBoundShape* spShape;  // 18
+    bool GetPointWithin() const;
 };
 
 // src: reasoned; slot 47 of the target, or false without one. Name unknown.
-bool BSMultiBound_GetPointWithin(const BSMultiBound* object)
+bool BSMultiBound::GetPointWithin() const
 {
-    BSMultiBoundShape* target = object->spShape;
+    BSMultiBoundShape* target = spShape;
     if (target) {
         return target->Slot47();
     }
@@ -481,12 +482,13 @@ struct BSMultiBound
 {
     uint8_t unk00[0x10];
     uint32_t uiBoundFrameCount; // 0x10
+    uint32_t QBoundFrameCount() const;
 };
 
 // Returns the 32-bit field at offset 0x10.
-uint32_t BSMultiBound_QBoundFrameCount(const BSMultiBound* object)
+uint32_t BSMultiBound::QBoundFrameCount() const
 {
-    return object->uiBoundFrameCount;
+    return uiBoundFrameCount;
 }
 }   // namespace ns_BSMultiBound_QBoundFrameCount
 

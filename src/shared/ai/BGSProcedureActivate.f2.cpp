@@ -55,25 +55,26 @@ struct BSPathingSpline
     float SplineDelta_y;  // 0x34
     float SplineDelta_z;  // 0x38
     float fOneOverDeltaSqrXYLength;   // 0x3c
+    void Interpolate(float t, float* out) const;
 };
 
 // src: reasoned name — evaluates the curve at t and writes the point plus offset.
-void BSPathingSpline_Interpolate(const BSPathingSpline* self, float t, float* out)
+void BSPathingSpline::Interpolate(float t, float* out) const
 {
-    float x = ((self->c3.x * t + self->c2.x) * t + self->c1.x) * t;
-    float y = ((self->c3.y * t + self->c2.y) * t + self->c1.y) * t;
-    float z = ((self->c3.z * t + self->c2.z) * t + self->c1.z) * t;
+    float x = ((c3.x * t + c2.x) * t + c1.x) * t;
+    float y = ((c3.y * t + c2.y) * t + c1.y) * t;
+    float z = ((c3.z * t + c2.z) * t + c1.z) * t;
 
     out[0] = x;
     out[1] = y;
     out[2] = z;
 
-    if (self->fOneOverDeltaSqrXYLength != FLT_MAX)
-        out[2] = (y * self->SplineDelta_y + x * self->SplineDelta_x) * self->SplineDelta_z * self->fOneOverDeltaSqrXYLength;
+    if (fOneOverDeltaSqrXYLength != FLT_MAX)
+        out[2] = (y * SplineDelta_y + x * SplineDelta_x) * SplineDelta_z * fOneOverDeltaSqrXYLength;
 
-    out[0] = x + self->c0.x;
-    out[1] = y + self->c0.y;
-    out[2] = self->c0.z + out[2];
+    out[0] = x + c0.x;
+    out[1] = y + c0.y;
+    out[2] = c0.z + out[2];
 }
 
 // @f4 0x1406c8120
@@ -87,19 +88,20 @@ struct BSPathingRequest
     float   Goal_fTargetAngleTolerance;  // 54
     char    pad58[0x2b];
     uint8_t Goal_Location_uiClientData;     // 83
+    void SetGoalAngleToFace(float value, float secondary);
 };
 
-void BSPathingRequest_SetGoalAngleToFace(BSPathingRequest* owner, float value, float secondary)
+void BSPathingRequest::SetGoalAngleToFace(float value, float secondary)
 {
-    owner->Goal_Location_uiClientData &= ~8;
-    owner->Goal_Location_uiClientData |= 4;
+    Goal_Location_uiClientData &= ~8;
+    Goal_Location_uiClientData |= 4;
     if (secondary != real_00800000)
     {
-        owner->Goal_TargetPoint_x = value;
-        owner->Goal_fTargetAngleTolerance = secondary;
+        Goal_TargetPoint_x = value;
+        Goal_fTargetAngleTolerance = secondary;
     }
     else
     {
-        owner->Goal_TargetPoint_x = value;
+        Goal_TargetPoint_x = value;
     }
 }

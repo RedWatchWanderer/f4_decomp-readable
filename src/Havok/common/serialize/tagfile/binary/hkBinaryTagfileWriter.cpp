@@ -1418,6 +1418,7 @@ struct hkDataObjectImpl;
 struct hkDataObject
 {
     hkDataObjectImpl* m_impl; // +0x0
+    void* getMemberValue(void* apArg2);
 };
 
 struct hkDataObjectImpl
@@ -1435,9 +1436,9 @@ struct hkDataObjectImpl
 };
 
 
-void* hkDataObject_getMemberValue(hkDataObject* apArg1, void* apArg2)
+void* hkDataObject::getMemberValue(void* apArg2)
 {
-    apArg1->m_impl->vf9(apArg2);
+    m_impl->vf9(apArg2);
     return apArg2;
 }
 }   // namespace ns_hkDataObject_getMemberValue
@@ -1492,18 +1493,19 @@ struct Writer
 {
     char unk00[0x38];
     long long unk38;
+    long long getWrittenClassId(LookupSource** source);
 };
 
 long long hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(long long* slot, long long key, long long notFound);
 
-long long Writer_getWrittenClassId(Writer* context, LookupSource** source)
+long long Writer::getWrittenClassId(LookupSource** source)
 {
     LookupSource* provider = *source;
     if (provider == 0)
         return 0;
 
     long long key = provider->unk10();
-    return hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&context->unk38, key, -1);
+    return hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&unk38, key, -1);
 }
 }   // namespace ns_Writer_getWrittenClassId
 

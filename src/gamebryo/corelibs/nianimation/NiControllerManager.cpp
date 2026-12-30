@@ -643,6 +643,7 @@ struct NiControllerManager
 {
 	char pad00[0x70];
 	HashTable0 m_kStringMap;
+    void RemoveSequence(BSFixedString* apArg1, Arg2* apArg2);
 };
 #pragma pack(pop)
 
@@ -662,13 +663,13 @@ public:
 
 void NiControllerManager_RemoveSequence_NiPointer(NiControllerManager*, unsigned __int64, Arg2*);
 
-void NiControllerManager_RemoveSequence_BSFixedString(NiControllerManager* apThis, BSFixedString* apArg1, Arg2* apArg2)
+void NiControllerManager::RemoveSequence(BSFixedString* apArg1, Arg2* apArg2)
 {
 	unsigned __int64 hv0;
-	bool r0 = Get(apThis->m_kStringMap, apArg1->pData, hv0);
+	bool r0 = Get(m_kStringMap, apArg1->pData, hv0);
 	if (r0)
 	{
-	NiControllerManager_RemoveSequence_NiPointer(apThis, hv0, apArg2);
+	NiControllerManager_RemoveSequence_NiPointer(this, hv0, apArg2);
 	return;
 	}
 	NiControllerSequence* v0 = (NiControllerSequence*)apArg2->p0;
@@ -3432,24 +3433,25 @@ struct NiControllerManager
     NiControllerSequence** m_pBase;
     uint8_t padb8[0x4];
     uint32_t m_uiUsed;
+    void RemoveTempBlendSequences();
 };
 
 void NiControllerManager_RemoveSequence_NiPointer(void*, NiControllerSequence*, NiPointer*);
 
-void NiControllerManager_RemoveTempBlendSequences(NiControllerManager* manager)
+void NiControllerManager::RemoveTempBlendSequences()
 {
     uint32_t i = 0;
-    if (i < manager->m_uiUsed)
+    if (i < m_uiUsed)
     {
         do
         {
-            NiControllerSequence* sequence = manager->m_pBase[i];
+            NiControllerSequence* sequence = m_pBase[i];
             if (sequence->m_eState != 0)
             {
                 sequence->Deactivate(0.0f, 0);
             }
             NiPointer removed;
-            NiControllerManager_RemoveSequence_NiPointer(manager, sequence, &removed);
+            NiControllerManager_RemoveSequence_NiPointer(this, sequence, &removed);
             if (removed)
             {
                 long count0 = _InterlockedDecrement(&removed.m_pObject->m_uiRefCount);
@@ -3461,9 +3463,9 @@ void NiControllerManager_RemoveTempBlendSequences(NiControllerManager* manager)
                 }
             }
             ++i;
-        } while (i < manager->m_uiUsed);
+        } while (i < m_uiUsed);
     }
-    manager->m_uiUsed = 0;
+    m_uiUsed = 0;
 }
 }   // namespace ns_NiControllerManager_RemoveTempBlendSequences
 

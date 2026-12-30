@@ -335,9 +335,10 @@ namespace ns_BGSTalkingActivator_GetTempRef {
 struct BGSTalkingActivator {
     char m_pad_0x0[0x148];
     void* pTempRef;
+    void* GetTempRef();
 };
 
-void* BGSTalkingActivator_GetTempRef(BGSTalkingActivator* self) { return self->pTempRef; }
+void* BGSTalkingActivator::GetTempRef() { return pTempRef; }
 }   // namespace ns_BGSTalkingActivator_GetTempRef
 
 // @f4 0x140306390
@@ -944,10 +945,11 @@ struct TESTopic {
     uint64_t unk30;
     uint64_t pOwnerBranch;
     void* pOwnerQuest;
+    void* GetOwnerQuest();
 };
 
-void* TESTopic_GetOwnerQuest(TESTopic* self) {
-    return self->pOwnerQuest;
+void* TESTopic::GetOwnerQuest() {
+    return pOwnerQuest;
 }
 }   // namespace ns_TESTopic_GetOwnerQuest
 

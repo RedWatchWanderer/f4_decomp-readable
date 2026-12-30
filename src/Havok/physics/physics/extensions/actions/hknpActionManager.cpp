@@ -2199,17 +2199,18 @@ struct hknpWorld
     unsigned int m_bodyManager_m_bodies_m_capacityAndFlags;   // 0x2c
     char pad030[0x660];
     char m_sub690[0x08];  // 0x690
+    unsigned int getBodyCapacity();
 };
 
 // Rebuilds the sub-object and returns the masked flags.
 // src: reasoned name
-unsigned int hknpWorld_getBodyCapacity(hknpWorld* self)
+unsigned int hknpWorld::getBodyCapacity()
 {
     struct SubHandle { void* m_pSub; };
     SubHandle handle;
-    handle.m_pSub = (char*)self + 0x690;
+    handle.m_pSub = (char*)this + 0x690;
     hknpThreadSafetyCheck_acquireReadAccess(handle.m_pSub);
-    unsigned int flags = self->m_bodyManager_m_bodies_m_capacityAndFlags & 0x3fffffff;
+    unsigned int flags = m_bodyManager_m_bodies_m_capacityAndFlags & 0x3fffffff;
     hknpThreadSafetyCheck_releaseReadAccess(handle.m_pSub);
     return flags;
 }

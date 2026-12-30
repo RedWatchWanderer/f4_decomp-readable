@@ -579,14 +579,15 @@ struct BSFaceGenBaseMorphExtraData
     NiPoint3* pBaseVerts;
     unsigned int iVertsCount;
     unsigned int iVertsModelCount;
+    void AllocateBaseVerts();
 };
 
-void BSFaceGenBaseMorphExtraData_AllocateBaseVerts(BSFaceGenBaseMorphExtraData* self)
+void BSFaceGenBaseMorphExtraData::AllocateBaseVerts()
 {
-    if (self->iVertsCount)
-        self->pBaseVerts = new NiPoint3[self->iVertsCount];
+    if (iVertsCount)
+        pBaseVerts = new NiPoint3[iVertsCount];
     else
-        self->pBaseVerts = 0;
+        pBaseVerts = 0;
 }
 }   // namespace ns_BSFaceGenBaseMorphExtraData_AllocateBaseVerts
 #pragma pop_macro("LocalMemoryManager")
@@ -777,10 +778,11 @@ struct BSFaceGenBaseMorphExtraData {
     uint64_t unk08;
     uint64_t m_kName;
     void* pBaseVerts;
+    void* AccessBaseVerts();
 };
 
-void* BSFaceGenBaseMorphExtraData_AccessBaseVerts(BSFaceGenBaseMorphExtraData* self) {
-    return self->pBaseVerts;
+void* BSFaceGenBaseMorphExtraData::AccessBaseVerts() {
+    return pBaseVerts;
 }
 }   // namespace ns_BSFaceGenBaseMorphExtraData_AccessBaseVerts
 
@@ -1581,10 +1583,11 @@ namespace ns_FffTriFileDataS_NumAdditionalVerts {
 struct FffTriFileDataS {
     uint8_t unknown0[64];
     int AdditionalVertA_iSize;
+    int NumAdditionalVerts();
 };
 
 // Reads the value through argument 1.
-int FffTriFileDataS_NumAdditionalVerts(FffTriFileDataS* p) { return p->AdditionalVertA_iSize; }
+int FffTriFileDataS::NumAdditionalVerts() { return AdditionalVertA_iSize; }
 }   // namespace ns_FffTriFileDataS_NumAdditionalVerts
 
 // @f4 0x140685110

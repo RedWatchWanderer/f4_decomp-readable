@@ -431,13 +431,14 @@ struct TESReactionForm
 {
     uint8_t unknown000[8];
     Link m_reactionList;
+    uint32_t GetReaction(void* key);
 };
 
-uint32_t TESReactionForm_GetReaction(TESReactionForm* object, void* key)
+uint32_t TESReactionForm::GetReaction(void* key)
 {
     if (key == nullptr)
         return 0;
-    Link* link = &object->m_reactionList;
+    Link* link = &m_reactionList;
     while (link != nullptr)
     {
         GROUP_REACTION* node = link->node;
@@ -587,13 +588,14 @@ struct TESReactionForm
 {
     uint8_t unknown000[8];
     Node m_reactionList;
+    uint32_t GetFactionCombatRelation(void* key);
 };
 
-uint32_t TESReactionForm_GetFactionCombatRelation(TESReactionForm* object, void* key)
+uint32_t TESReactionForm::GetFactionCombatRelation(void* key)
 {
     if (key == nullptr)
         return 0;
-    Node* node = &object->m_reactionList;
+    Node* node = &m_reactionList;
     while (node != nullptr)
     {
         GROUP_REACTION* entry = node->unknown000;

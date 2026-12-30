@@ -836,6 +836,7 @@ struct LockpickingMenu
     NiControllerSequence*       pLockRotateAnim;
     char       pad2[0x168 - 0x138];
     Forwarder* hLockModel;
+    void RotateLockModel(float angle);
 };
 struct Request
 {
@@ -845,11 +846,11 @@ struct Request
     uint32_t f18;
 };
 
-void LockpickingMenu_RotateLockModel(LockpickingMenu* self, float angle)
+void LockpickingMenu::RotateLockModel(float angle)
 {
-    if (!self->hLockModel || !self->hLockModel->target)
+    if (!hLockModel || !hLockModel->target)
         return;
-    NiControllerSequence* seq = self->pLockRotateAnim;
+    NiControllerSequence* seq = pLockRotateAnim;
     Request req;
     *(float*)((char*)&req + 0x00) = 0.0f;
     *(uint64_t*)((char*)&req + 0x08) = 0;
@@ -860,7 +861,7 @@ void LockpickingMenu_RotateLockModel(LockpickingMenu* self, float angle)
     float ratio = angle / fLockMaxAngle_uValue_str;
     float phase = (seq->m_fEndKeyTime - seq->m_fBeginKeyTime) * ratio + seq->m_fBeginKeyTime;
     NiControllerSequence_SetPhase(seq, phase, false);
-    NiAVObject_Update(self->hLockModel->target, &req);
+    NiAVObject_Update(hLockModel->target, &req);
 }
 }   // namespace ns_LockpickingMenu_RotateLockModel
 

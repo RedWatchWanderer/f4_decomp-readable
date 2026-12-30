@@ -1821,10 +1821,11 @@ struct BGSMovementType {
     uint64_t unk10;
     uint64_t unk18;
     uint8_t unk20;
+    void* QTypeName();
 };
 
-void* BGSMovementType_QTypeName(BGSMovementType* self) {
-    return &self->unk20;
+void* BGSMovementType::QTypeName() {
+    return &unk20;
 }
 }   // namespace ns_BGSMovementType_QTypeName
 

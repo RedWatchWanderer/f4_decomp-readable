@@ -229,14 +229,15 @@ void Interface3D_Renderer_Disable(void* part);    // handles the part
 struct BackgroundScreenModel {
     char unk00[0x20];
     bool bShowing;  // 20
+    void Hide();
 };
 
 // src: reasoned name. Handles the pending work once and clears the flag.
-void BackgroundScreenModel_Hide(BackgroundScreenModel* owner)
+void BackgroundScreenModel::Hide()
 {
-    if (owner->bShowing) {
+    if (bShowing) {
         Interface3D_Renderer_Disable(Interface3D_Renderer_GetByName(InterfaceStrings_QBackgroundScreenModel()));
-        owner->bShowing = false;
+        bShowing = false;
     }
 }
 }   // namespace ns_BackgroundScreenModel_Hide

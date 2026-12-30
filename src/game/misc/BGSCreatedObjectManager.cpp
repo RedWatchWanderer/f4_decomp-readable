@@ -774,6 +774,7 @@ struct BGSCreatedObjectManager {
     uint8_t unk00[8];
     uint8_t sub8[0xc0];
     BSSpinLock lock;
+    void* AddWeaponEnchantment(void* arg);
 };
 
 extern "C" {
@@ -781,9 +782,9 @@ void MagicItemCreationHelpers_CreateNewEnchantment();
 void* MagicItemCreationHelpers_AddCreatedItem_EnchantmentItem(void* sub8, void* arg, void (*cb)(), uint8_t flag);
 }
 
-void* BGSCreatedObjectManager_AddWeaponEnchantment(BGSCreatedObjectManager* self, void* arg) {
-    LockGuard guard(&self->lock);
-    return MagicItemCreationHelpers_AddCreatedItem_EnchantmentItem(self->sub8, arg, MagicItemCreationHelpers_CreateNewEnchantment, 1);
+void* BGSCreatedObjectManager::AddWeaponEnchantment(void* arg) {
+    LockGuard guard(&lock);
+    return MagicItemCreationHelpers_AddCreatedItem_EnchantmentItem(sub8, arg, MagicItemCreationHelpers_CreateNewEnchantment, 1);
 }
 }   // namespace ns_BGSCreatedObjectManager_AddWeaponEnchantment
 
@@ -805,6 +806,7 @@ struct BGSCreatedObjectManager {
     uint8_t unk00[0x20];
     uint8_t sub20[0xa8];
     BSSpinLock lock;
+    void* AddArmorEnchantment(void* arg);
 };
 
 extern "C" {
@@ -812,9 +814,9 @@ void MagicItemCreationHelpers_CreateNewEnchantment();
 void* MagicItemCreationHelpers_AddCreatedItem_EnchantmentItem(void* sub20, void* arg, void (*cb)(), uint8_t flag);
 }
 
-void* BGSCreatedObjectManager_AddArmorEnchantment(BGSCreatedObjectManager* self, void* arg) {
-    LockGuard guard(&self->lock);
-    return MagicItemCreationHelpers_AddCreatedItem_EnchantmentItem(self->sub20, arg, MagicItemCreationHelpers_CreateNewEnchantment, 0);
+void* BGSCreatedObjectManager::AddArmorEnchantment(void* arg) {
+    LockGuard guard(&lock);
+    return MagicItemCreationHelpers_AddCreatedItem_EnchantmentItem(sub20, arg, MagicItemCreationHelpers_CreateNewEnchantment, 0);
 }
 }   // namespace ns_BGSCreatedObjectManager_AddArmorEnchantment
 
@@ -836,6 +838,7 @@ struct BGSCreatedObjectManager {
     uint8_t unk00[0x38];
     uint8_t sub38[0x90];
     BSSpinLock lock;
+    void AddPotion(void* aspCreatedItem, void* arEffectDataA);
 };
 
 extern "C" {
@@ -843,9 +846,9 @@ void MagicItemCreationHelpers_CreateNewPotion();
 void MagicItemCreationHelpers_AddCreatedItem(void* arg1, void* sub38, void* arg2, void (*cb)(), bool flag);
 }
 
-void BGSCreatedObjectManager_AddPotion(BGSCreatedObjectManager* self, void* aspCreatedItem, void* arEffectDataA) {
-    LockGuard guard(&self->lock);
-    MagicItemCreationHelpers_AddCreatedItem(aspCreatedItem, self->sub38, arEffectDataA, MagicItemCreationHelpers_CreateNewPotion, false);
+void BGSCreatedObjectManager::AddPotion(void* aspCreatedItem, void* arEffectDataA) {
+    LockGuard guard(&lock);
+    MagicItemCreationHelpers_AddCreatedItem(aspCreatedItem, sub38, arEffectDataA, MagicItemCreationHelpers_CreateNewPotion, false);
 }
 }   // namespace ns_BGSCreatedObjectManager_AddPotion
 
@@ -867,6 +870,7 @@ struct BGSCreatedObjectManager {
     uint8_t unk00[0x68];
     uint8_t sub68[0x60];
     BSSpinLock lock;
+    void AddPoison(void* aspCreatedItem, void* arEffectDataA);
 };
 
 extern "C" {
@@ -874,9 +878,9 @@ void MagicItemCreationHelpers_CreateNewPotion();
 void MagicItemCreationHelpers_AddCreatedItem(void* arg1, void* sub68, void* arg2, void (*cb)(), bool flag);
 }
 
-void BGSCreatedObjectManager_AddPoison(BGSCreatedObjectManager* self, void* aspCreatedItem, void* arEffectDataA) {
-    LockGuard guard(&self->lock);
-    MagicItemCreationHelpers_AddCreatedItem(aspCreatedItem, self->sub68, arEffectDataA, MagicItemCreationHelpers_CreateNewPotion, true);
+void BGSCreatedObjectManager::AddPoison(void* aspCreatedItem, void* arEffectDataA) {
+    LockGuard guard(&lock);
+    MagicItemCreationHelpers_AddCreatedItem(aspCreatedItem, sub68, arEffectDataA, MagicItemCreationHelpers_CreateNewPotion, true);
 }
 }   // namespace ns_BGSCreatedObjectManager_AddPoison
 

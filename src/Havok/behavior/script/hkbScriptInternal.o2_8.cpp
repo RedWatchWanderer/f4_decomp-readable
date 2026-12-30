@@ -430,6 +430,7 @@ struct BytecodeWriter
     uint8_t pad24[0x4];
     void* m28; // +0x28
     int m30; // +0x30
+    int dumpFunction(Method* apArg2);
 };
 
 struct Method
@@ -443,19 +444,19 @@ void hkbInternal_hksi_luaL_error(void*, const char*);
 void hkbInternal_hks_BytecodeWriter_dumpHeader(void*, void*);
 void hkbInternal_hks_BytecodeWriter_dumpMethod(void*, void*, int);
 
-int hkbInternal_hks_BytecodeWriter_dumpFunction(BytecodeWriter* apArg1, Method* apArg2)
+int BytecodeWriter::dumpFunction(Method* apArg2)
 {
-    hkbInternal_hks_BytecodeWriter_dumpHeader(apArg1, apArg2);
-    hkbInternal_hks_BytecodeWriter_dumpMethod(apArg1, apArg2, 0);
-    if (apArg1->m30 != 0)
+    hkbInternal_hks_BytecodeWriter_dumpHeader(this, apArg2);
+    hkbInternal_hks_BytecodeWriter_dumpMethod(this, apArg2, 0);
+    if (m30 != 0)
     {
         if (apArg2->m10 > 0)
         {
-            hkbInternal_hksi_luaL_error(apArg1->m0, "Attempt to dump a function that uses structures, and references upvalues outside its scope is not supported.");
+            hkbInternal_hksi_luaL_error(m0, "Attempt to dump a function that uses structures, and references upvalues outside its scope is not supported.");
         }
     }
-    hkbInternal_hks_StructProto_dumpPrototypes(apArg1->m0, apArg1->m28, apArg1, apArg1->m30);
-    return apArg1->m20;
+    hkbInternal_hks_StructProto_dumpPrototypes(m0, m28, this, m30);
+    return m20;
 }
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpFunction
 

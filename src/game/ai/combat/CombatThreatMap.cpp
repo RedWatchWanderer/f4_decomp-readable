@@ -353,20 +353,21 @@ struct CombatThreat {
     float CachedLinearVelocity_z;
     float CachedLinearVelocityTimer_fStartTime;
     float CachedLinearVelocityTimer_fTargetTime;
+    void UpdateCachedLinearVelocity(TESObjectREFR* target);
 };
 
-void CombatThreat_UpdateCachedLinearVelocity(CombatThreat* self, TESObjectREFR* target)
+void CombatThreat::UpdateCachedLinearVelocity(TESObjectREFR* target)
 {
-    if (AITimer_fTimer - self->CachedLinearVelocityTimer_fStartTime >= self->CachedLinearVelocityTimer_fTargetTime) {
-        self->CachedLinearVelocity_x = NiPoint3_ZERO;
-        self->CachedLinearVelocity_y = NiPoint3_ZERO_y;
-        self->CachedLinearVelocity_z = NiPoint3_ZERO_z;
-        ((void (*)(CombatThreat*))self->vtable[10])(self);
+    if (AITimer_fTimer - CachedLinearVelocityTimer_fStartTime >= CachedLinearVelocityTimer_fTargetTime) {
+        CachedLinearVelocity_x = NiPoint3_ZERO;
+        CachedLinearVelocity_y = NiPoint3_ZERO_y;
+        CachedLinearVelocity_z = NiPoint3_ZERO_z;
+        ((void (*)(CombatThreat*))vtable[10])(this);
         void* r = ((void* (*)(TESObjectREFR*))target->vtable[0xb6])(target);
         float v = (r != 0) ? fCombatThreatProjectileCacheVelocityTime_uValue_str : fCombatThreatCacheVelocityTime_uValue_str;
         float now = AITimer_fTimer;
-        self->CachedLinearVelocityTimer_fTargetTime = v;
-        self->CachedLinearVelocityTimer_fStartTime = now;
+        CachedLinearVelocityTimer_fTargetTime = v;
+        CachedLinearVelocityTimer_fStartTime = now;
     }
 }
 }   // namespace ns_CombatThreat_UpdateCachedLinearVelocity
@@ -2298,6 +2299,7 @@ struct Wrapper
 struct CombatThreatMap
 {
     float FindThreats(Actor* actor, const Shape& shape, float a3, float a4, ScrapArray& out, const CombatThreat* threat) const;
+    float CalculateThreatScore(Actor* actor, const Shape& shape, float afStartTime, float afEndTime, const CombatThreat* threat);
 };
 
 struct CombatThreat
@@ -2308,7 +2310,7 @@ struct CombatThreat
 };
 
 // src: PC_PDB_2019 0x1410a8ea0
-float CombatThreatMap_CalculateThreatScore_CombatMathUtilities(CombatThreatMap* self, Actor* actor, const Shape& shape, float afStartTime, float afEndTime, const CombatThreat* threat)
+float CombatThreatMap::CalculateThreatScore(Actor* actor, const Shape& shape, float afStartTime, float afEndTime, const CombatThreat* threat)
 {
     Wrapper w;
     ScrapArray* threats = &w.threats;
@@ -2317,7 +2319,7 @@ float CombatThreatMap_CalculateThreatScore_CombatMathUtilities(CombatThreatMap* 
     threats->p2 = 0;
     BSTArrayBase_ctor(&threats->base);
 
-    float score = self->FindThreats(actor, shape, afStartTime, afEndTime, *threats, threat);
+    float score = FindThreats(actor, shape, afStartTime, afEndTime, *threats, threat);
 
     CombatThreat** p = threats->data;
     if (p) {
@@ -8170,12 +8172,13 @@ namespace ns_CombatThreat_QDamage {
 struct CombatThreat {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; int f030;
     float fDamage;
+    float QDamage();
 };
 
 // src: reasoned - float accessor at offset 0x34
-float CombatThreat_QDamage(CombatThreat* self)
+float CombatThreat::QDamage()
 {
-    return self->fDamage;
+    return fDamage;
 }
 }   // namespace ns_CombatThreat_QDamage
 
@@ -8193,12 +8196,13 @@ struct CombatThreat {
     uint64_t unk40;
     uint64_t unk48;
     uint32_t Flags;
+    bool QFlag(uint32_t mask);
 };
 
 // True when any bit of the mask is set in the word at 0x50.
-bool CombatThreat_QFlag(CombatThreat* obj, uint32_t mask)
+bool CombatThreat::QFlag(uint32_t mask)
 {
-    return (obj->Flags & mask) != 0;
+    return (Flags & mask) != 0;
 }
 }   // namespace ns_CombatThreat_QFlag
 
@@ -8219,12 +8223,13 @@ namespace ns_CombatThreat_QRadius {
 struct CombatThreat {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028;
     float fRadius;
+    float QRadius();
 };
 
 // src: reasoned - float accessor at offset 0x30
-float CombatThreat_QRadius(CombatThreat* self)
+float CombatThreat::QRadius()
 {
-    return self->fRadius;
+    return fRadius;
 }
 }   // namespace ns_CombatThreat_QRadius
 
@@ -8283,10 +8288,11 @@ struct CombatThreat {
     uint64_t unk50;
     uint32_t hTarget;
     uint8_t unk5C;
+    void* QThreatLinearVelocity();
 };
 
-void* CombatThreat_QThreatLinearVelocity(CombatThreat* self) {
-    return &self->unk5C;
+void* CombatThreat::QThreatLinearVelocity() {
+    return &unk5C;
 }
 }   // namespace ns_CombatThreat_QThreatLinearVelocity
 
@@ -8297,10 +8303,11 @@ struct CombatThreat {
     uint64_t unk08;
     uint64_t unk10;
     uint8_t unk18;
+    void* QThreatLocation();
 };
 
-void* CombatThreat_QThreatLocation(CombatThreat* self) {
-    return &self->unk18;
+void* CombatThreat::QThreatLocation() {
+    return &unk18;
 }
 }   // namespace ns_CombatThreat_QThreatLocation
 

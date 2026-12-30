@@ -128,17 +128,18 @@ struct TESQuestStage
 {
     BSTArrayHeapAllocator storage;  // 0x00
     BSTArrayBase base;              // 0x10
+    void AddStageItem(void* value);
 };
 
 // Appends one pointer, growing the array first when it is full.
-void TESQuestStage_AddStageItem(TESQuestStage* array, void* value)
+void TESQuestStage::AddStageItem(void* value)
 {
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
+    const uint32_t capacity = storage.capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&storage);
+    const uint32_t index = base.AddUninitialized(allocator, capacity, sizeof(void*));
     if (index != UINT32_MAX)
     {
-        new (static_cast<void**>(array->storage.data) + index) void*(value);
+        new (static_cast<void**>(storage.data) + index) void*(value);
     }
 }
 }   // namespace ns_TESQuestStage_AddStageItem
@@ -510,6 +511,7 @@ struct TESQuestStageItem
 	unsigned __int64 m_pNextQuest;
 	char pad10[0x4];
 	Member14_Object k14;
+    unsigned char Load(unsigned __int64 auiArg1);
 };
 
 struct Local10
@@ -522,7 +524,7 @@ unsigned int TESFile_GetTESChunk(unsigned __int64);
 void TESFile_GetChunkData_uint(unsigned __int64, void*, unsigned int);
 unsigned char TESFile_NextChunk(unsigned __int64);
 
-unsigned char TESQuestStageItem_Load(TESQuestStageItem* apThis, unsigned __int64 auiArg1)
+unsigned char TESQuestStageItem::Load(unsigned __int64 auiArg1)
 {
 	Local10 kLocal10;
 	if (!auiArg1)
@@ -532,7 +534,7 @@ unsigned char TESQuestStageItem_Load(TESQuestStageItem* apThis, unsigned __int64
 	unsigned int tESChunk = TESFile_GetTESChunk(auiArg1);
 	if ((unsigned int)tESChunk == 0x54445351)
 	{
-	TESFile_GetChunkData_uint(auiArg1, &apThis->k14, 1);
+	TESFile_GetChunkData_uint(auiArg1, &k14, 1);
 	}
 	unsigned char nextChunk = TESFile_NextChunk(auiArg1);
 	if (!(unsigned char)nextChunk)
@@ -545,7 +547,7 @@ unsigned char TESQuestStageItem_Load(TESQuestStageItem* apThis, unsigned __int64
 	if ((unsigned int)tESChunk2 == 0x304d414e)
 	{
 	TESFile_GetChunkData_uint(auiArg1, &kLocal10, 4);
-	apThis->m_pNextQuest = (unsigned __int64)kLocal10.u0;
+	m_pNextQuest = (unsigned __int64)kLocal10.u0;
 	unsigned char nextChunk2 = TESFile_NextChunk(auiArg1);
 	if (!(unsigned char)nextChunk2)
 	{
@@ -565,13 +567,14 @@ struct TESQuestStageItem
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void LoadLogEntry();
 };
 
 void BGSLocalizedStringDL_LoadChunk(void*);
 
-void TESQuestStageItem_LoadLogEntry(TESQuestStageItem* apArg1)
+void TESQuestStageItem::LoadLogEntry()
 {
-    BGSLocalizedStringDL_LoadChunk(&apArg1->m10);
+    BGSLocalizedStringDL_LoadChunk(&m10);
 }
 }   // namespace ns_TESQuestStageItem_LoadLogEntry
 
@@ -627,21 +630,22 @@ struct TESCondition
 struct TESQuestStageItem
 {
     char pad000[0x50];
+    void SetConditions(const TESCondition* apCond);
 };
 
 // Assigns the value, defaulting it when absent.
 // src: reasoned name
-void TESQuestStageItem_SetConditions(TESQuestStageItem* self, const TESCondition* apCond)
+void TESQuestStageItem::SetConditions(const TESCondition* apCond)
 {
     if (apCond != NULL)
     {
-        TESCondition_Copy(self, apCond, 0);
+        TESCondition_Copy(this, apCond, 0);
     }
     else
     {
         TESCondition local;
         TESCondition_ctor(&local);
-        TESCondition_Copy(self, &local, 0);
+        TESCondition_Copy(this, &local, 0);
         TESCondition_dtor(&local);
     }
 }
@@ -1865,6 +1869,7 @@ struct StageItemFinishedCallback
     int m10; // +0x10
     unsigned short m14; // +0x14
     unsigned char m16; // +0x16
+    bool Load(BSStorage* akStorage);
 };
 
 struct StackObj40
@@ -1877,7 +1882,7 @@ struct StackObj40
 unsigned char REFREventCallbacks_IEventCallback_Load(void*, void*);
 int BGSNumericIDIndex_GetNumericID(void*);
 
-bool StageItemFinishedCallback_Load(StageItemFinishedCallback* apThis, BSStorage* akStorage)
+bool StageItemFinishedCallback::Load(BSStorage* akStorage)
 {
     StackObj40 tmp;
     unsigned short tmp2;
@@ -1887,7 +1892,7 @@ bool StageItemFinishedCallback_Load(StageItemFinishedCallback* apThis, BSStorage
     int result3;
     int result4;
     int result5;
-    result = REFREventCallbacks_IEventCallback_Load(apThis, akStorage);
+    result = REFREventCallbacks_IEventCallback_Load(this, akStorage);
     tmp.m0 = 0x0; tmp.m0_hi = 0x0;
     tmp.m2 = 0;
     unsigned char value5;
@@ -1908,17 +1913,17 @@ bool StageItemFinishedCallback_Load(StageItemFinishedCallback* apThis, BSStorage
         value5 = 0;
     }
     result3 = BGSNumericIDIndex_GetNumericID(&tmp);
-    apThis->m10 = result3;
+    m10 = result3;
     if (value5 != 0)
     {
         result4 = akStorage->vf4(2, &tmp2);
         if (result4 == 0)
         {
-            apThis->m14 = tmp2;
+            m14 = tmp2;
             result5 = akStorage->vf4(1, &tmp2);
             if (result5 == 0)
             {
-                apThis->m16 = (*(unsigned char*)&tmp2);
+                m16 = (*(unsigned char*)&tmp2);
                 return true;
             }
         }

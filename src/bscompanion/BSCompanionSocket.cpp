@@ -50,13 +50,14 @@ struct BSCompanionSocket
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void RegisterOnDisconnect();
 };
 
 void BSTEventSource_OnCompanionDisconnected_Event_RegisterSink(void*);
 
-void BSCompanionSocket_RegisterOnDisconnect(BSCompanionSocket* apArg1)
+void BSCompanionSocket::RegisterOnDisconnect()
 {
-    BSTEventSource_OnCompanionDisconnected_Event_RegisterSink(&apArg1->m10);
+    BSTEventSource_OnCompanionDisconnected_Event_RegisterSink(&m10);
 }
 }   // namespace ns_BSCompanionSocket_RegisterOnDisconnect
 
@@ -68,13 +69,14 @@ struct BSCompanionSocket
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void UnregisterOnDisconnect();
 };
 
 void BSTEventSource_OnCompanionDisconnected_Event_UnregisterSink(void*);
 
-void BSCompanionSocket_UnregisterOnDisconnect(BSCompanionSocket* apArg1)
+void BSCompanionSocket::UnregisterOnDisconnect()
 {
-    BSTEventSource_OnCompanionDisconnected_Event_UnregisterSink(&apArg1->m10);
+    BSTEventSource_OnCompanionDisconnected_Event_UnregisterSink(&m10);
 }
 }   // namespace ns_BSCompanionSocket_UnregisterOnDisconnect
 
@@ -253,12 +255,13 @@ struct Member {
 struct BSCompanionSocket {
     uint8_t pad00[0x10];
     Member onDisconnectedEventSource;   // 10
+    void NotifyOnDisconnect();
 };
 void BSTEventSource_OnCompanionDisconnected_Event_Notify(Member* member, const Tag& tag);
 
-void BSCompanionSocket_NotifyOnDisconnect(BSCompanionSocket* owner)
+void BSCompanionSocket::NotifyOnDisconnect()
 {
-    BSTEventSource_OnCompanionDisconnected_Event_Notify(&owner->onDisconnectedEventSource, Tag());
+    BSTEventSource_OnCompanionDisconnected_Event_Notify(&onDisconnectedEventSource, Tag());
 }
 }   // namespace ns_BSCompanionSocket_NotifyOnDisconnect
 

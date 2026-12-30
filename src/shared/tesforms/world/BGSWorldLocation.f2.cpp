@@ -17,17 +17,18 @@ struct BGSWorldLocation {
     float Point_z;            // +0x08
     uint8_t m_pad00c[4];
     void* pSpace;      // +0x10
+    float GetDistance(BGSWorldLocation* b);
 };
 
 // Returns the distance between two points that share a parent.  src: reasoned name
-float BGSWorldLocation_GetDistance(BGSWorldLocation* a, BGSWorldLocation* b)
+float BGSWorldLocation::GetDistance(BGSWorldLocation* b)
 {
-    if (a->pSpace != b->pSpace)
+    if (pSpace != b->pSpace)
         return real_7f7fffff;
 
-    float dx = b->Point_x - a->Point_x;
-    float dy = b->Point_y - a->Point_y;
-    float dz = b->Point_z - a->Point_z;
+    float dx = b->Point_x - Point_x;
+    float dy = b->Point_y - Point_y;
+    float dz = b->Point_z - Point_z;
     return sqrtf(dx*dx + dy*dy + dz*dz);
 }
 }   // namespace ns_BGSWorldLocation_GetDistance

@@ -467,12 +467,13 @@ void* CombatState_Disarmed(ForwardTarget* target);  // the forwarded call
 struct CombatController {
     char unk00[0x48];
     ForwardTarget* pCombatState;  // 48
+    void* Disarmed();
 };
 
 // src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void* CombatController_Disarmed(CombatController* owner)
+void* CombatController::Disarmed()
 {
-    return CombatState_Disarmed(owner->pCombatState);
+    return CombatState_Disarmed(pCombatState);
 }
 }   // namespace ns_CombatController_Disarmed
 
@@ -831,12 +832,13 @@ void* CombatState_DamagedByAttacker(ForwardTarget* target);  // the forwarded ca
 struct CombatController {
     char unk00[0x48];
     ForwardTarget* pCombatState;  // 48
+    void* DamagedByAttacker();
 };
 
 // src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void* CombatController_DamagedByAttacker(CombatController* owner)
+void* CombatController::DamagedByAttacker()
 {
-    return CombatState_DamagedByAttacker(owner->pCombatState);
+    return CombatState_DamagedByAttacker(pCombatState);
 }
 }   // namespace ns_CombatController_DamagedByAttacker
 
@@ -1341,16 +1343,17 @@ struct CombatController
     uint8_t unknown000[0x100];
     uint8_t unknown100[0x20];
     void* pActiveTargetSelector;
+    void RemoveTargetSelector(void* element);
 };
 
 void RemoveFirstEqual_CombatTargetSelector(void* object, void** element);
 
-void CombatController_RemoveTargetSelector(CombatController* object, void* element)
+void CombatController::RemoveTargetSelector(void* element)
 {
     void* original = element;
-    RemoveFirstEqual_CombatTargetSelector(&object->unknown100, &element);
-    if (original == object->pActiveTargetSelector)
-        object->pActiveTargetSelector = 0;
+    RemoveFirstEqual_CombatTargetSelector(&unknown100, &element);
+    if (original == pActiveTargetSelector)
+        pActiveTargetSelector = 0;
 }
 }   // namespace ns_CombatController_RemoveTargetSelector
 
@@ -1406,15 +1409,16 @@ struct CombatController {
     void* unk68;
     void* unk70;
     int   eDesiredStance;
+    bool ChangeStance(int value);
 };
 static_assert(offsetof(CombatController, eDesiredStance) == 0x78, "unk78 offset");
 
 bool CombatController_UpdateStance(CombatController* obj);
 
 // CombatController_ChangeStance: store the value, then hand off to the update routine.
-bool CombatController_ChangeStance(CombatController* obj, int value) {
-    obj->eDesiredStance = value;
-    return CombatController_UpdateStance(obj);
+bool CombatController::ChangeStance(int value) {
+    eDesiredStance = value;
+    return CombatController_UpdateStance(this);
 }
 }   // namespace ns_CombatController_ChangeStance
 
@@ -1439,9 +1443,10 @@ namespace ns_CombatController_ClearStance {
 struct CombatController {
     char m_pad_0x0[0x78];
     int eDesiredStance;
+    void ClearStance();
 };
 
-void CombatController_ClearStance(CombatController* self) { self->eDesiredStance = 0; }
+void CombatController::ClearStance() { eDesiredStance = 0; }
 }   // namespace ns_CombatController_ClearStance
 
 // @f4 0x14089ef30
@@ -1577,17 +1582,18 @@ struct CombatController {
     void* pBehaviorController;  // 60
     char unk68[0x123];
     bool bPaused;  // 18b
+    void PauseCombat();
 };
 
 void CombatBehaviorController_Abort(void* part);  // tears the part down
 void CombatController_UpdateStance(CombatController* record);  // the follow-up
 
 // src: reasoned name. Sets the flag at +0x18b, tears the object at +0x60 down and runs 0x14089ed70.
-void CombatController_PauseCombat(CombatController* record)
+void CombatController::PauseCombat()
 {
-    record->bPaused = true;
-    CombatBehaviorController_Abort(record->pBehaviorController);
-    CombatController_UpdateStance(record);
+    bPaused = true;
+    CombatBehaviorController_Abort(pBehaviorController);
+    CombatController_UpdateStance(this);
 }
 }   // namespace ns_CombatController_PauseCombat
 
@@ -1597,15 +1603,16 @@ namespace ns_CombatController_UnPauseCombat {
 struct CombatController {
     char unk0[0x18b];
     bool bPaused;  // 18b
+    void UnPauseCombat();
 };
 
 void CombatController_StartBehaviorController(CombatController* record);  // the follow-up
 
 // src: reasoned name. Clears the flag at +0x18b, then runs 0x1408a2680.
-void CombatController_UnPauseCombat(CombatController* record)
+void CombatController::UnPauseCombat()
 {
-    record->bPaused = false;
-    CombatController_StartBehaviorController(record);
+    bPaused = false;
+    CombatController_StartBehaviorController(this);
 }
 }   // namespace ns_CombatController_UnPauseCombat
 
@@ -1615,16 +1622,17 @@ namespace ns_CombatController_ShutdownCombat {
 struct CombatController {
     char unk0[0x60];
     void* pBehaviorController;  // 60
+    void ShutdownCombat();
 };
 
 void CombatBehaviorController_Abort(void* part);  // tears the part down
 void CombatController_StartBehaviorController(CombatController* record);  // the follow-up
 
 // src: reasoned name. Tears the object at +0x60 down, then runs 0x1408a2680.
-void CombatController_ShutdownCombat(CombatController* record)
+void CombatController::ShutdownCombat()
 {
-    CombatBehaviorController_Abort(record->pBehaviorController);
-    CombatController_StartBehaviorController(record);
+    CombatBehaviorController_Abort(pBehaviorController);
+    CombatController_StartBehaviorController(this);
 }
 }   // namespace ns_CombatController_ShutdownCombat
 
@@ -1659,20 +1667,21 @@ struct CombatController {
     EntryStore AimControllerArray;
     Entry* pActiveAimController;
     Entry* pCurrentAimController;
+    void RemoveAimController(Entry* entry);
 };
 
 void BSSpinLock_Lock(BSSpinLock*, unsigned int);
 void RemoveFirstEqual_CombatAimController(EntryStore*, Entry* const*);
 void CombatController_UpdateAimLocation(CombatController*);
 
-void CombatController_RemoveAimController(CombatController* state, Entry* entry)
+void CombatController::RemoveAimController(Entry* entry)
 {
-    BSSpinLock* lock = &state->lock;
+    BSSpinLock* lock = &this->lock;
     Entry* removed = entry;
     BSSpinLock_Lock(lock, 0);
-    RemoveFirstEqual_CombatAimController(&state->AimControllerArray, &entry);
-    if (removed == state->pActiveAimController || removed == state->pCurrentAimController)
-        CombatController_UpdateAimLocation(state);
+    RemoveFirstEqual_CombatAimController(&AimControllerArray, &entry);
+    if (removed == pActiveAimController || removed == pCurrentAimController)
+        CombatController_UpdateAimLocation(this);
     if (lock) {
         const long count = lock->lockCount;
         const long remaining = count - 1;
@@ -2133,6 +2142,7 @@ struct CombatController
     CombatAimController* pActiveAimController; // +0xb0
     uint8_t padb8[0xc0];
     Actor* spCachedAttacker_m_pObject; // +0x178
+    int CheckAim(void* arLocation, void* arTargetLocation);
 };
 
 struct Object2
@@ -2185,7 +2195,7 @@ struct StackPair3
     int tmp3;
 };
 
-int CombatController_CheckAim_2(CombatController* apThis, void* arLocation, void* arTargetLocation)
+int CombatController::CheckAim(void* arLocation, void* arTargetLocation)
 {
     int tmp;
     StackPair3 pair3;
@@ -2202,8 +2212,8 @@ int CombatController_CheckAim_2(CombatController* apThis, void* arLocation, void
     Object5* sub2;
     long result5;
     void* result6;
-    tmp = apThis->hAttacker_iBits;
-    value = apThis->spCachedAttacker_m_pObject;
+    tmp = hAttacker_iBits;
+    value = spCachedAttacker_m_pObject;
     pair3.tmp2.m10 = value;
     sub = (Object2*)(value != 0 ? (void*)(BSUntypedPointerHandle_21_5_hNull) : (void*)(&tmp));
     value3 = sub->m0;
@@ -2220,19 +2230,19 @@ int CombatController_CheckAim_2(CombatController* apThis, void* arLocation, void
     pair3.tmp2.m8 = value6;
     result2 = Actor_GetFullStance(value6, &tmp4);
     unsigned char value10;
-    if ((&apThis->pActiveAimController)[0] != 0)
+    if ((&pActiveAimController)[0] != 0)
     {
-        if ((((uint8_t)(apThis->pActiveAimController->Flags >> 11) & 1)) == 0)
+        if ((((uint8_t)(pActiveAimController->Flags >> 11) & 1)) == 0)
         {
             goto L_9a;
         }
-        result3 = (&apThis->pActiveAimController)[0]->vf6(result2, arLocation, arTargetLocation);
+        result3 = (&pActiveAimController)[0]->vf6(result2, arLocation, arTargetLocation);
         value10 = result3;
     }
     else
     {
         L_9a: ;
-        result4 = CombatController_CheckLOS_2(apThis, result2, arLocation, arTargetLocation);
+        result4 = CombatController_CheckLOS_2(this, result2, arLocation, arTargetLocation);
         value10 = result4;
     }
     if (value5 != 0)
@@ -2336,16 +2346,17 @@ struct CombatController {
     uint8_t m_pad000[0xc0];
     uint8_t m_subField0c0[0x18];
     void* pActiveViewController;   // +0xd8
+    void RemoveViewController(void* arg);
 };
 
 // Passes the argument by address and resets when it matches.  src: reasoned name
-void CombatController_RemoveViewController(CombatController* self, void* arg)
+void CombatController::RemoveViewController(void* arg)
 {
     void* saved = arg;
-    RemoveFirstEqual_CombatViewController((char*)self + 0xc0, &arg);
+    RemoveFirstEqual_CombatViewController((char*)this + 0xc0, &arg);
 
-    if (saved == self->pActiveViewController)
-        CombatController_UpdateActiveViewController(self);
+    if (saved == pActiveViewController)
+        CombatController_UpdateActiveViewController(this);
 }
 }   // namespace ns_CombatController_RemoveViewController
 
@@ -2405,14 +2416,15 @@ struct CombatController
 {
     uint8_t unk000[0xf8];
     CombatArea* pActiveCombatArea;
+    bool CheckCombatArea(void* arg);
 };
 
 float Actor_GetRadius(void* arg);
 void* TESObjectREFR_GetWorldLocation(void* arg, Local* local);
 
-bool CombatController_CheckCombatArea(CombatController* object, void* arg)
+bool CombatController::CheckCombatArea(void* arg)
 {
-    CombatArea* component = object->pActiveCombatArea;
+    CombatArea* component = pActiveCombatArea;
     bool result = true;
     if (component)
     {
@@ -2420,7 +2432,7 @@ bool CombatController_CheckCombatArea(CombatController* object, void* arg)
         float value = Actor_GetRadius(arg);
         Local local;
         void* data = TESObjectREFR_GetWorldLocation(arg, &local);
-        if (!vtable->unk30(object->pActiveCombatArea, data, value))
+        if (!vtable->unk30(pActiveCombatArea, data, value))
             result = false;
     }
     return result;
@@ -2484,20 +2496,21 @@ struct CombatController {
     Entry** CombatAreaArray_pBuffer;
     uint64_t unkE8;
     uint32_t CombatAreaArray_iSize;
+    void ForceUpdateCombatArea();
 };
 
 extern float AITimer_fTimer;
 void CombatController_UpdateActiveCombatArea(CombatController* group);
 
-void CombatController_ForceUpdateCombatArea(CombatController* self)
+void CombatController::ForceUpdateCombatArea()
 {
-    for (uint32_t i = 0; i < self->CombatAreaArray_iSize; ++i) {
-        self->CombatAreaArray_pBuffer[i]->mark = -1.0f;
-        Entry* e = self->CombatAreaArray_pBuffer[i];
+    for (uint32_t i = 0; i < CombatAreaArray_iSize; ++i) {
+        CombatAreaArray_pBuffer[i]->mark = -1.0f;
+        Entry* e = CombatAreaArray_pBuffer[i];
         if (AITimer_fTimer - e->elapsed >= e->mark && e->active)
             e->Update();
     }
-    CombatController_UpdateActiveCombatArea(self);
+    CombatController_UpdateActiveCombatArea(this);
 }
 }   // namespace ns_CombatController_ForceUpdateCombatArea
 
@@ -2673,13 +2686,14 @@ struct CombatController
 {
     uint8_t unknown000[0x128];
     EntryArray CombatObjectArray;
+    void RemoveCombatObject(void* value);
 };
 
 void BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_Remove(EntryArray* list, uint32_t index, int flag);
 
-void CombatController_RemoveCombatObject(CombatController* object, void* value)
+void CombatController::RemoveCombatObject(void* value)
 {
-    EntryArray* list = &object->CombatObjectArray;
+    EntryArray* list = &CombatObjectArray;
     uint32_t index = 0;
     uint32_t count = list->count;
     uint32_t found = -1;
@@ -9936,11 +9950,13 @@ BSFixedStringCombatBehaviorTreeEntry* BSFixedStringCombatBehaviorTreeEntryKernel
 
 // @f4 0x1408a9290
 namespace ns_CombatGroup_IsSearching {
-struct CombatGroup { unsigned char unknown[0x98]; unsigned count; };
+    struct CombatGroup { unsigned char unknown[0x98]; unsigned count;
+    bool IsSearching() const;
+};
 
-bool CombatGroup_IsSearching(const CombatGroup* self)
+bool CombatGroup::IsSearching() const
 {
-    return self->count > 0;
+    return count > 0;
 }
 }   // namespace ns_CombatGroup_IsSearching
 
@@ -10119,6 +10135,7 @@ namespace ns_CombatAimController_QAimEnabled {
 struct CombatAimController {
     char unk00[0x34];
     uint32_t Flags;  // 34
+    bool QAimEnabled();
 };
 
 // Whether flag bit 1 is clear.
@@ -10141,10 +10158,10 @@ inline bool HasFailed(uint32_t flags)
 
 // src: reasoned name. Whether the request is started (bit 0) and neither finished (bit 1), paused (bit 14) nor
 // failed (bit 4).
-bool CombatAimController_QAimEnabled(CombatAimController* request)
+bool CombatAimController::QAimEnabled()
 {
-    uint32_t flags = request->Flags;
-    if (IsNotFinished(request) && (flags & 1) && !IsPaused(flags) && !HasFailed(flags)) {
+    uint32_t flags = Flags;
+    if (IsNotFinished(this) && (flags & 1) && !IsPaused(flags) && !HasFailed(flags)) {
         return true;
     }
     return false;
@@ -10315,12 +10332,13 @@ namespace ns_AITimer_QEndTime {
 struct AITimer {
     float fStartTime;  // 0
     float fTargetTime;  // 4
+    float QEndTime() const;
 };
 
 // src: reasoned name. Returns the sum of the two floats.
-float AITimer_QEndTime(const AITimer* record)
+float AITimer::QEndTime() const
 {
-    return record->fTargetTime + record->fStartTime;
+    return fTargetTime + fStartTime;
 }
 }   // namespace ns_AITimer_QEndTime
 

@@ -75,6 +75,7 @@ struct NiPSysAgeDeathModifier
 {
 	char pad00[0x30];
 	unsigned char m_bSpawnOnDeath;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -85,10 +86,10 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void NiPSysAgeDeathModifier_CopyMembers(NiPSysAgeDeathModifier* apThis, Arg1* apArg1)
+void NiPSysAgeDeathModifier::CopyMembers(Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
-	unsigned char u302 = apThis->m_bSpawnOnDeath;
+	unsigned char u302 = m_bSpawnOnDeath;
 	apArg1->u30 = (unsigned char)u302;
 }
 }   // namespace ns_NiPSysAgeDeathModifier_CopyMembers

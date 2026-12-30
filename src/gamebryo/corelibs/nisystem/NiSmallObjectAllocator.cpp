@@ -11,14 +11,15 @@ struct Chunk {
     uint8_t* data;
     uint8_t unk08;
     uint8_t count;
+    void Init(size_t stride, uint8_t count);
 };
 
-void NiFixedAllocator_Chunk_Init(Chunk* self, size_t stride, uint8_t count)
+void Chunk::Init(size_t stride, uint8_t count)
 {
     uint8_t* data = (uint8_t*)NiExternalAlignedMalloc((size_t)count * stride, 8);
-    self->unk08 = 0;
-    self->count = count;
-    self->data = data;
+    unk08 = 0;
+    this->count = count;
+    this->data = data;
 
     uint8_t index = 0;
     uint8_t* slot = data;

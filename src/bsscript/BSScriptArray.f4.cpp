@@ -535,12 +535,13 @@ struct Array {
     uint64_t unk20;
     uint32_t ElementsA_iSize;
     uint32_t unk2c;
+    void DumpToLogIfObjIs(void* logger, void* condFunc, void* reportFunc);
 };
 
-void BSScript_Array_DumpToLogIfObjIs(Array* array, void* logger, void* condFunc, void* reportFunc)
+void Array::DumpToLogIfObjIs(void* logger, void* condFunc, void* reportFunc)
 {
     uint32_t index = 0;
-    uint32_t type = array->ElementType.BSScript_TypeInfo_GetRawType();
+    uint32_t type = ElementType.BSScript_TypeInfo_GetRawType();
     if (type != 1 && type != 6 && type != 7)
         return;
 
@@ -548,8 +549,8 @@ void BSScript_Array_DumpToLogIfObjIs(Array* array, void* logger, void* condFunc,
     FunctorImpl lambda;
     lambda.index = &index;
     lambda.callback = reportFunc;
-    BSAutoLock<BSSpinLock> autoLock(array->lock);
-    for (; index < array->ElementsA_iSize; ++index)
+    BSAutoLock<BSSpinLock> autoLock(lock);
+    for (; index < ElementsA_iSize; ++index)
     {
         lambda.vtable = (void**)&std_Func_impl_vftable_lambda_2f5407eb;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -562,7 +563,7 @@ void BSScript_Array_DumpToLogIfObjIs(Array* array, void* logger, void* condFunc,
             impl = 0;
         ThreadScrapFunction func;
         func.impl = impl;
-        array->ElementsA_pBuffer[index].BSScript_Variable_DumpToLogIfObjIs(logger, condFunc, func);
+        ElementsA_pBuffer[index].BSScript_Variable_DumpToLogIfObjIs(logger, condFunc, func);
         FunctorImpl* held = (FunctorImpl*)func.impl;
         if (held)
             ((void (__cdecl *)(void*, bool))held->vtable[4])(held, held != (void*)&func);

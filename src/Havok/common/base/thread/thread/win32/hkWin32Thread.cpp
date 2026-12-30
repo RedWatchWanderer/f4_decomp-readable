@@ -83,11 +83,12 @@ namespace ns_hkThread_getStatus {
 struct hkThread
 {
     void* m_thread;
+    uint32_t getStatus();
 };
 
-uint32_t hkThread_getStatus(hkThread* state)
+uint32_t hkThread::getStatus()
 {
-    void* handle = state->m_thread;
+    void* handle = m_thread;
     if (handle == 0)
         return (uint32_t)handle + 2;
 

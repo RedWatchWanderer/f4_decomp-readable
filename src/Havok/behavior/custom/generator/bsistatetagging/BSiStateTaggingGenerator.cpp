@@ -1402,6 +1402,7 @@ struct hkbNode
 {
     uint8_t pad0[0x48];
     hkbNodeInfo* m48; // +0x48
+    void discardNodeInfo();
 };
 
 struct hkbNodeInfo
@@ -1438,13 +1439,13 @@ extern int hkMemoryRouter_s_memoryRouter;
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 extern "C" __declspec(dllimport) Object4* __stdcall TlsGetValue(int);
 
-void hkbNode_discardNodeInfo(hkbNode* apArg1)
+void hkbNode::discardNodeInfo()
 {
-    if (apArg1->m48 != 0)
+    if (m48 != 0)
     {
-        hkbNodeInfo* value = apArg1->m48;
-        int value2 = apArg1->m48->m_activeChildren_m_capacityAndFlags;
-        apArg1->m48->m_activeChildren_m_size = 0;
+        hkbNodeInfo* value = m48;
+        int value2 = m48->m_activeChildren_m_capacityAndFlags;
+        m48->m_activeChildren_m_size = 0;
         if (value2 >= 0)
         {
             ((Object3*)hkContainerHeapAllocator_s_alloc)->vf4(value->m_activeChildren_m_data, ((value2 & 0x3fffffff) + (value2 & 0x3fffffff) * 2) * 8);
@@ -1453,10 +1454,10 @@ void hkbNode_discardNodeInfo(hkbNode* apArg1)
         value->m_activeChildren_m_capacityAndFlags = 0x80000000;
         Object4* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result2->m58->vf2(value, 0x40);
-        apArg1->m48 = 0;
+        m48 = 0;
         return;
     }
-    apArg1->m48 = 0;
+    m48 = 0;
 }
 }   // namespace ns_hkbNode_discardNodeInfo
 
@@ -1599,12 +1600,13 @@ struct hkbNode
 {
     uint8_t pad0[0x48];
     void* m48; // +0x48
+    bool hasNodeInfo();
 };
 
 
-bool hkbNode_hasNodeInfo(hkbNode* apArg1)
+bool hkbNode::hasNodeInfo()
 {
-    return (apArg1->m48 != 0);
+    return (m48 != 0);
 }
 }   // namespace ns_hkbNode_hasNodeInfo
 

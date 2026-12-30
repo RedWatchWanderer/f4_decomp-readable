@@ -2559,10 +2559,11 @@ namespace ns_NiControllerSequence_GetState {
 struct NiControllerSequence {
     uint8_t unknown0[104];
     int m_eState;
+    int GetState();
 };
 
 // Reads the value through argument 1.
-int NiControllerSequence_GetState(NiControllerSequence* p) { return p->m_eState; }
+int NiControllerSequence::GetState() { return m_eState; }
 }   // namespace ns_NiControllerSequence_GetState
 
 // @f4 0x1401451e0
@@ -3180,6 +3181,7 @@ struct BSAutoCloseController
 {
     uint8_t unknown000[0x38];
     NiObjectNET* m_pkTarget;
+    bool TargetIsRequiredType();
 };
 
 struct Node
@@ -3190,9 +3192,9 @@ struct Node
 
 extern Node NiNode_ms_RTTI;
 
-bool BSAutoCloseController_TargetIsRequiredType(BSAutoCloseController* object)
+bool BSAutoCloseController::TargetIsRequiredType()
 {
-    NiObjectNET* child = object->m_pkTarget;
+    NiObjectNET* child = m_pkTarget;
     if (child == nullptr)
         return false;
     Node* node = child->unknown010();

@@ -212,10 +212,11 @@ struct BSPlayerDistanceCheckController {
     uint64_t fCheckDistance;
     uint64_t unk50;
     void* pfnCallback;
+    void* GetCallback();
 };
 
-void* BSPlayerDistanceCheckController_GetCallback(BSPlayerDistanceCheckController* self) {
-    return self->pfnCallback;
+void* BSPlayerDistanceCheckController::GetCallback() {
+    return pfnCallback;
 }
 }   // namespace ns_BSPlayerDistanceCheckController_GetCallback
 
@@ -234,10 +235,11 @@ struct BSPlayerDistanceCheckController {
     uint64_t fCheckDistance;
     uint64_t unk50;
     void* pfnCallback;
+    void SetCallback(void* value);
 };
 
-void BSPlayerDistanceCheckController_SetCallback(BSPlayerDistanceCheckController* self, void* value) {
-    self->pfnCallback = value;
+void BSPlayerDistanceCheckController::SetCallback(void* value) {
+    pfnCallback = value;
 }
 }   // namespace ns_BSPlayerDistanceCheckController_SetCallback
 

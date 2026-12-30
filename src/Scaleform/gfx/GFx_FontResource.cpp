@@ -8948,10 +8948,11 @@ struct Font
     unsigned int unk14;
     unsigned int unk18;
     unsigned int unk1c;
+    unsigned int GetCodePage() const;
 };
-unsigned int Scaleform_Render_Font_GetCodePage(const Font* record)
+unsigned int Font::GetCodePage() const
 {
-    return record->unk1c & 0x300u;
+    return unk1c & 0x300u;
 }
 }   // namespace ns_Scaleform_Render_Font_GetCodePage
 
@@ -8971,10 +8972,11 @@ struct FontDataCompactedGfx {
     void* Container_Size;
     void* Container_Capacity;
     char  value50;
+    void* GetCompactedFont();
 };
 
-void* Scaleform_GFx_FontDataCompactedGfx_GetCompactedFont(FontDataCompactedGfx* self) {
-    return &self->value50;
+void* FontDataCompactedGfx::GetCompactedFont() {
+    return &value50;
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetCompactedFont
 
@@ -8996,10 +8998,11 @@ struct FontDataCompactedSwf {
     void* Container_MaxPages;
     void* Container_Pages;
     char  value60;
+    void* GetCompactedFont();
 };
 
-void* Scaleform_GFx_FontDataCompactedSwf_GetCompactedFont(FontDataCompactedSwf* self) {
-    return &self->value60;
+void* FontDataCompactedSwf::GetCompactedFont() {
+    return &value60;
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetCompactedFont
 
@@ -9016,10 +9019,11 @@ struct FontDataCompactedGfx {
     void* hRef_pManager;
     void* hRef_pFontHandle;
     char  value38;
+    void* GetContainer();
 };
 
-void* Scaleform_GFx_FontDataCompactedGfx_GetContainer(FontDataCompactedGfx* self) {
-    return &self->value38;
+void* FontDataCompactedGfx::GetContainer() {
+    return &value38;
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetContainer
 
@@ -9036,10 +9040,11 @@ struct FontDataCompactedSwf {
     void* hRef_pManager;
     void* hRef_pFontHandle;
     char  value38;
+    void* GetContainer();
 };
 
-void* Scaleform_GFx_FontDataCompactedSwf_GetContainer(FontDataCompactedSwf* self) {
-    return &self->value38;
+void* FontDataCompactedSwf::GetContainer() {
+    return &value38;
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetContainer
 
@@ -9077,10 +9082,11 @@ struct Stream {
     void* f20;
     void* f28;
     char  value30;
+    void* GetFileName();
 };
 
-void* Scaleform_GFx_Stream_GetFileName(Stream* self) {
-    return &self->value30;
+void* Stream::GetFileName() {
+    return &value30;
 }
 }   // namespace ns_Scaleform_GFx_Stream_GetFileName
 
@@ -10613,12 +10619,13 @@ struct FontCompactorParams
 {
     uint8_t unk00[0x18];
     uint32_t NominalSize; // 0x18
+    uint32_t GetNominalSize() const;
 };
 
 // Returns the 32-bit field at offset 0x18.
-uint32_t Scaleform_GFx_FontCompactorParams_GetNominalSize(const FontCompactorParams* object)
+uint32_t FontCompactorParams::GetNominalSize() const
 {
-    return object->NominalSize;
+    return NominalSize;
 }
 }   // namespace ns_Scaleform_GFx_FontCompactorParams_GetNominalSize
 
@@ -10631,10 +10638,11 @@ struct TextureGlyphData
     int unk08;
     int unk0c;
     int unk10;
+    int GetNominalSize() const;
 };
-int Scaleform_GFx_TextureGlyphData_GetNominalSize(const TextureGlyphData* record)
+int TextureGlyphData::GetNominalSize() const
 {
-    return record->unk10;
+    return unk10;
 }
 }   // namespace ns_Scaleform_GFx_TextureGlyphData_GetNominalSize
 
@@ -11347,11 +11355,12 @@ struct TextureGlyphData
 {
     uint8_t unknown000[0x10];
     int32_t PackTextureConfig_NominalSize;
+    float GetTextureGlyphScale() const;
 };
 
-float Scaleform_GFx_TextureGlyphData_GetTextureGlyphScale(const TextureGlyphData* object)
+float TextureGlyphData::GetTextureGlyphScale() const
 {
-    return Scaleform_GFx_FontPackParams_GlyphBoundBox / (float)object->PackTextureConfig_NominalSize;
+    return Scaleform_GFx_FontPackParams_GlyphBoundBox / (float)PackTextureConfig_NominalSize;
 }
 }   // namespace ns_Scaleform_GFx_TextureGlyphData_GetTextureGlyphScale
 
@@ -11401,11 +11410,13 @@ public:
     virtual void unknown048();
     virtual void unknown050();
     virtual void* unknown058();
+public:
+    bool HasTextureGlyphs();
 };
 
-bool Scaleform_Render_Font_HasTextureGlyphs(Font* object)
+bool Font::HasTextureGlyphs()
 {
-    return object->unknown058() != nullptr;
+    return unknown058() != nullptr;
 }
 }   // namespace ns_Scaleform_Render_Font_HasTextureGlyphs
 
@@ -12630,51 +12641,52 @@ struct GlyphPathIterator
     unsigned int NumEdges;
     unsigned int EdgePos;
     bool JumpToPos;
+    void ReadEdge(int* edge);
 };
 
 // Scaleform::GFx::PathDataDecoder<...>::ReadEdge(unsigned int, int*)  // src: PDB 1.10.155
 extern unsigned int Scaleform_GFx_PathDataDecoder_ReadEdge(PathDataDecoder* pdecoder, unsigned int pos, int* edge);
 
-void Scaleform_GFx_GlyphPathIterator_ReadEdge(GlyphPathIterator* this_, int* edge)
+void GlyphPathIterator::ReadEdge(int* edge)
 {
-    this_->EdgePos += Scaleform_GFx_PathDataDecoder_ReadEdge(&this_->Data, this_->EdgePos, edge);
+    EdgePos += Scaleform_GFx_PathDataDecoder_ReadEdge(&Data, EdgePos, edge);
     switch (*edge)
     {
     case 0:
-        this_->MoveX += edge[1];
+        MoveX += edge[1];
         *edge = 2;
-        edge[1] = this_->MoveX;
-        edge[2] = this_->MoveY;
+        edge[1] = MoveX;
+        edge[2] = MoveY;
         break;
     case 1:
-        this_->MoveY += edge[1];
+        MoveY += edge[1];
         *edge = 2;
-        edge[1] = this_->MoveX;
-        edge[2] = this_->MoveY;
+        edge[1] = MoveX;
+        edge[2] = MoveY;
         break;
     case 2:
-        this_->MoveX += edge[1];
-        this_->MoveY += edge[2];
-        edge[1] = this_->MoveX;
-        edge[2] = this_->MoveY;
+        MoveX += edge[1];
+        MoveY += edge[2];
+        edge[1] = MoveX;
+        edge[2] = MoveY;
         break;
     case 3:
-        this_->MoveX += edge[1];
-        this_->MoveY += edge[2];
-        edge[1] = this_->MoveX;
-        edge[2] = this_->MoveY;
-        this_->MoveX += edge[3];
-        this_->MoveY += edge[4];
-        edge[3] = this_->MoveX;
-        edge[4] = this_->MoveY;
+        MoveX += edge[1];
+        MoveY += edge[2];
+        edge[1] = MoveX;
+        edge[2] = MoveY;
+        MoveX += edge[3];
+        MoveY += edge[4];
+        edge[3] = MoveX;
+        edge[4] = MoveY;
         break;
     default:
         break;
     }
-    if (this_->NumEdges)
-        this_->NumEdges--;
-    if (!this_->NumEdges && this_->JumpToPos)
-        this_->Pos = this_->EdgePos;
+    if (NumEdges)
+        NumEdges--;
+    if (!NumEdges && JumpToPos)
+        Pos = EdgePos;
 }
 }   // namespace ns_Scaleform_GFx_GlyphPathIterator_ReadEdge_ArrayUnsafeLH_POD
 
@@ -13797,6 +13809,7 @@ struct FontResource
 	char pad00[0x18];
 	Font* pFont;
 	unsigned __int64 pBinding;
+    void ResolveTextureGlyphs();
 };
 
 class Font
@@ -13848,31 +13861,31 @@ extern Type* Scaleform_Memory_pGlobalHeap;
 unsigned __int64 Scaleform_GFx_FontDataBound_ctor(unsigned __int64, Font*, unsigned __int64);
 void Scaleform_RefCountImpl_Release(Font*);
 
-void Scaleform_GFx_FontResource_ResolveTextureGlyphs(FontResource* apThis)
+void FontResource::ResolveTextureGlyphs()
 {
 	Local8 kLocal8;
-	unsigned __int64 r0 = apThis->pFont->V11();
+	unsigned __int64 r0 = pFont->V11();
 	if (r0)
 	{
 	Type* v0 = Scaleform_Memory_pGlobalHeap;
 	kLocal8.u0 = 0x4b;
-	unsigned __int64 r1 = v0->V14(apThis, 0x48, &kLocal8);
+	unsigned __int64 r1 = v0->V14(this, 0x48, &kLocal8);
 	unsigned __int64 v1;
 	if (r1)
 	{
-	unsigned __int64 u202 = Scaleform_GFx_FontDataBound_ctor(r1, apThis->pFont, apThis->pBinding);
+	unsigned __int64 u202 = Scaleform_GFx_FontDataBound_ctor(r1, pFont, pBinding);
 	v1 = u202;
 	}
 	else
 	{
 	v1 = 0;
 	}
-	Font* p182 = apThis->pFont;
+	Font* p182 = pFont;
 	if (p182)
 	{
 	Scaleform_RefCountImpl_Release(p182);
 	}
-	apThis->pFont = (Font*)v1;
+	pFont = (Font*)v1;
 	}
 }
 }   // namespace ns_Scaleform_GFx_FontResource_ResolveTextureGlyphs
@@ -14166,15 +14179,16 @@ inline void Iterator::operator ++ ()
 struct TextureGlyphData {
     uint8_t reserved[0x38];
     Hash    glyphsTextures;
+    void VisitTextures(TexturesVisitor* pvisitor, ResourceBinding* pbinding);
 };
 
 void* Scaleform_GFx_ResourceHandle_GetResource(const ResourceHandle* handle, const ResourceBinding* binding);
 
 // src: the executable's symbol map names this TextureGlyphData::VisitTextures.
-void Scaleform_GFx_TextureGlyphData_VisitTextures(TextureGlyphData* self, TexturesVisitor* pvisitor, ResourceBinding* pbinding)
+void TextureGlyphData::VisitTextures(TexturesVisitor* pvisitor, ResourceBinding* pbinding)
 {
     Iterator iter;
-    iter = self->glyphsTextures.Begin();
+    iter = glyphsTextures.Begin();
     for (; !iter.IsEnd(); ++iter) {
         void* pres = Scaleform_GFx_ResourceHandle_GetResource(&iter.pHash->pTable->entries[iter.Index].Second, pbinding);
         uint32_t id = iter.pHash->pTable->entries[iter.Index].First.id;

@@ -687,13 +687,14 @@ struct BSPathingStreamRead {
     virtual void Slot2();
     virtual void Slot3();
     virtual void* GetValue(uint32_t* value);
+    void* ReadEnum(uint32_t* value);
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementPathManagerAgentStaticAvoider_STATE(BSPathingStreamRead* source, uint32_t* value)
+void* BSPathingStreamRead::ReadEnum(uint32_t* value)
 {
     uint32_t result;
-    void* status = source->GetValue(&result);
+    void* status = GetValue(&result);
     *value = result;
     return status;
 }
@@ -1311,9 +1312,10 @@ namespace ns_MovementErrorTracker_QError {
 struct MovementErrorTracker {
     char m_pad[0x20];
     float fTotalError;
+    float QError();
 };
 
-float MovementErrorTracker_QError(MovementErrorTracker* self) { return self->fTotalError; }
+float MovementErrorTracker::QError() { return fTotalError; }
 }   // namespace ns_MovementErrorTracker_QError
 
 // @f4 0x14252f550
@@ -1321,9 +1323,10 @@ namespace ns_MovementErrorTracker_QPredictedDisplacement {
 struct MovementErrorTracker {
     char m_pad[0x28];
     float fTotalPredictedDisplacement;
+    float QPredictedDisplacement();
 };
 
-float MovementErrorTracker_QPredictedDisplacement(MovementErrorTracker* self) { return self->fTotalPredictedDisplacement; }
+float MovementErrorTracker::QPredictedDisplacement() { return fTotalPredictedDisplacement; }
 }   // namespace ns_MovementErrorTracker_QPredictedDisplacement
 
 // @f4 0x14252f560

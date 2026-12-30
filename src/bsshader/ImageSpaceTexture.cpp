@@ -22,14 +22,15 @@ struct ImageSpaceTexture
 	unsigned __int64 pTexture;
 	unsigned int iRenderTarget;
 	unsigned __int64 u14;
+    void SetTextureRenderTarget(unsigned int auiArg1);
 };
 #pragma pack(pop)
 
-void ImageSpaceTexture_SetTextureRenderTarget(ImageSpaceTexture* apThis, unsigned int auiArg1)
+void ImageSpaceTexture::SetTextureRenderTarget(unsigned int auiArg1)
 {
-	apThis->iRenderTarget = (unsigned int)auiArg1;
-	apThis->pTexture = 0;
-	apThis->u14 = 0xffffffffffffffff;
+	iRenderTarget = (unsigned int)auiArg1;
+	pTexture = 0;
+	u14 = 0xffffffffffffffff;
 }
 }   // namespace ns_ImageSpaceTexture_SetTextureRenderTarget
 
@@ -41,15 +42,16 @@ struct ImageSpaceTexture {
     int32_t iRenderTarget;   // 10
     uint32_t iDepthBuffer;   // 14
     int32_t iStencilBuffer;  // 18
+    void SetTextureDepthBuffer(uint32_t kind);
 };
 
 // Initializes to the kind with no data and two invalid indices.
-void ImageSpaceTexture_SetTextureDepthBuffer(ImageSpaceTexture* object, uint32_t kind)
+void ImageSpaceTexture::SetTextureDepthBuffer(uint32_t kind)
 {
-    object->iRenderTarget = -1;
-    object->iStencilBuffer = -1;
-    object->pTexture = 0;
-    object->iDepthBuffer = kind;
+    iRenderTarget = -1;
+    iStencilBuffer = -1;
+    pTexture = 0;
+    iDepthBuffer = kind;
 }
 }   // namespace ns_ImageSpaceTexture_SetTextureDepthBuffer
 
@@ -63,13 +65,14 @@ struct ImageSpaceTexture
 	unsigned __int64 pTexture;
 	unsigned __int64 u10;
 	unsigned int iStencilBuffer;
+    void SetTextureStencilBuffer(unsigned int auiArg1);
 };
 
-void ImageSpaceTexture_SetTextureStencilBuffer(ImageSpaceTexture* apThis, unsigned int auiArg1)
+void ImageSpaceTexture::SetTextureStencilBuffer(unsigned int auiArg1)
 {
-	apThis->u10 = 0xffffffffffffffff;
-	apThis->pTexture = 0;
-	apThis->iStencilBuffer = (unsigned int)auiArg1;
+	u10 = 0xffffffffffffffff;
+	pTexture = 0;
+	iStencilBuffer = (unsigned int)auiArg1;
 }
 }   // namespace ns_ImageSpaceTexture_SetTextureStencilBuffer
 
@@ -80,14 +83,15 @@ struct ImageSpaceTexture {
     void* pTexture;      // 08
     int64_t handle;  // 10
     int32_t iStencilBuffer;   // 18
+    void SetTexture(void* data);
 };
 
 // Initializes with the data, an invalid handle and an invalid index.
-void ImageSpaceTexture_SetTexture(ImageSpaceTexture* object, void* data)
+void ImageSpaceTexture::SetTexture(void* data)
 {
-    object->pTexture = data;
-    object->handle = -1;
-    object->iStencilBuffer = -1;
+    pTexture = data;
+    handle = -1;
+    iStencilBuffer = -1;
 }
 }   // namespace ns_ImageSpaceTexture_SetTexture
 
@@ -101,36 +105,37 @@ struct ImageSpaceTexture {
     int32_t iRenderTarget;
     int32_t iDepthBuffer;
     int32_t iStencilBuffer;
+    void GetDimensions(int32_t* outFirst, int32_t* outSecond);
 };
 
-void ImageSpaceTexture_GetDimensions(ImageSpaceTexture* table, int32_t* outFirst, int32_t* outSecond)
+void ImageSpaceTexture::GetDimensions(int32_t* outFirst, int32_t* outSecond)
 {
-    if (table->pTexture != 0)
+    if (pTexture != 0)
         return;
 
-    if (table->iRenderTarget >= 0)
+    if (iRenderTarget >= 0)
     {
-        int64_t index = (int64_t)table->iRenderTarget;
+        int64_t index = (int64_t)iRenderTarget;
         *outFirst = BSGraphics_gRenderTargetManager[index * 8];
-        index = (int64_t)table->iRenderTarget;
+        index = (int64_t)iRenderTarget;
         *outSecond = BSGraphics_gRenderTargetManager[index * 8 + 1];
         return;
     }
 
-    if (table->iDepthBuffer >= 0)
+    if (iDepthBuffer >= 0)
     {
-        int64_t index = (int64_t)table->iDepthBuffer;
+        int64_t index = (int64_t)iDepthBuffer;
         *outFirst = BSGraphics_gRenderTargetManager[index * 6 + 800];
-        index = (int64_t)table->iDepthBuffer;
+        index = (int64_t)iDepthBuffer;
         *outSecond = BSGraphics_gRenderTargetManager[index * 6 + 801];
         return;
     }
 
-    if (table->iStencilBuffer >= 0)
+    if (iStencilBuffer >= 0)
     {
-        int64_t index = (int64_t)table->iStencilBuffer;
+        int64_t index = (int64_t)iStencilBuffer;
         *outFirst = BSGraphics_gRenderTargetManager[index * 6 + 800];
-        index = (int64_t)table->iStencilBuffer;
+        index = (int64_t)iStencilBuffer;
         *outSecond = BSGraphics_gRenderTargetManager[index * 6 + 801];
     }
 }
@@ -149,10 +154,11 @@ struct ImageSpaceTexture {
     uint64_t unk00;
     uint64_t pTexture;
     int iRenderTarget;
+    int GetRenderTarget();
 };
 
-int ImageSpaceTexture_GetRenderTarget(ImageSpaceTexture* self) {
-    return self->iRenderTarget;
+int ImageSpaceTexture::GetRenderTarget() {
+    return iRenderTarget;
 }
 }   // namespace ns_ImageSpaceTexture_GetRenderTarget
 
@@ -163,10 +169,11 @@ struct ImageSpaceTexture {
     uint64_t pTexture;
     uint32_t iRenderTarget;
     int iDepthBuffer;
+    int GetDepthBuffer();
 };
 
-int ImageSpaceTexture_GetDepthBuffer(ImageSpaceTexture* self) {
-    return self->iDepthBuffer;
+int ImageSpaceTexture::GetDepthBuffer() {
+    return iDepthBuffer;
 }
 }   // namespace ns_ImageSpaceTexture_GetDepthBuffer
 
@@ -177,10 +184,11 @@ struct ImageSpaceTexture {
     uint64_t pTexture;
     uint64_t unk10;
     int iStencilBuffer;
+    int GetStencilBuffer();
 };
 
-int ImageSpaceTexture_GetStencilBuffer(ImageSpaceTexture* self) {
-    return self->iStencilBuffer;
+int ImageSpaceTexture::GetStencilBuffer() {
+    return iStencilBuffer;
 }
 }   // namespace ns_ImageSpaceTexture_GetStencilBuffer
 
@@ -193,16 +201,17 @@ struct ImageSpaceTexture {
     int64_t handle;  // 10
     int32_t iStencilBuffer;   // 18
     void* extra;     // 1C
+    void ClearTexture();
 };
 #pragma pack(pop)
 
 // Initializes with no data, an invalid handle and index, and no extra data.
-void ImageSpaceTexture_ClearTexture(ImageSpaceTexture* object)
+void ImageSpaceTexture::ClearTexture()
 {
-    object->handle = -1;
-    object->iStencilBuffer = -1;
-    object->pTexture = 0;
-    object->extra = 0;
+    handle = -1;
+    iStencilBuffer = -1;
+    pTexture = 0;
+    extra = 0;
 }
 }   // namespace ns_ImageSpaceTexture_ClearTexture
 
@@ -214,10 +223,11 @@ struct ImageSpaceTexture {
     uint64_t unk10;
     uint32_t iStencilBuffer;
     int iFilterMode;
+    void SetFilterMode(int value);
 };
 
-void ImageSpaceTexture_SetFilterMode(ImageSpaceTexture* self, int value) {
-    self->iFilterMode = value;
+void ImageSpaceTexture::SetFilterMode(int value) {
+    iFilterMode = value;
 }
 }   // namespace ns_ImageSpaceTexture_SetFilterMode
 
@@ -229,10 +239,11 @@ struct ImageSpaceTexture {
     uint64_t unk10;
     uint64_t unk18;
     int iClampMode;
+    void SetClampMode(int value);
 };
 
-void ImageSpaceTexture_SetClampMode(ImageSpaceTexture* self, int value) {
-    self->iClampMode = value;
+void ImageSpaceTexture::SetClampMode(int value) {
+    iClampMode = value;
 }
 }   // namespace ns_ImageSpaceTexture_SetClampMode
 
@@ -1438,6 +1449,7 @@ struct ImageSpaceTexture
     int iFilterMode;                // 0x1C  // src: PDB 1.10.155
     int iClampMode;                 // 0x20  // src: PDB 1.10.155
     bool AcquiredTarget;            // 0x24  // src: PDB 1.10.155
+    void SetCSTextureToDevice(unsigned int auiStage);
 };
 
 struct BSGraphicsRendererShadowState
@@ -1455,10 +1467,10 @@ struct BSGraphicsRenderer
     BSGraphicsRendererShadowState shadowState; // 0x1B70  // src: PDB 1.10.155
 };
 
-void ImageSpaceTexture_SetCSTextureToDevice(ImageSpaceTexture* thisPtr, unsigned int auiStage)
+void ImageSpaceTexture::SetCSTextureToDevice(unsigned int auiStage)
 {
-    int iFilterMode = thisPtr->iFilterMode;
-    int iClampMode = thisPtr->iClampMode;
+    int iFilterMode = this->iFilterMode;
+    int iClampMode = this->iClampMode;
     BSGraphicsRendererShadowState* shadowState;
     if (BSGraphics_pCurContext != nullptr)
         shadowState = &((BSGraphicsRenderer*)BSGraphics_pCurContext)->shadowState;
@@ -1476,21 +1488,21 @@ void ImageSpaceTexture_SetCSTextureToDevice(ImageSpaceTexture* thisPtr, unsigned
         shadowState->uiCSTextureStateDirty |= 1 << auiStage;
     }
 
-    int iRenderTarget = thisPtr->iRenderTarget;
+    int iRenderTarget = this->iRenderTarget;
     if (iRenderTarget >= 0)
     {
         BSGraphics_RenderTargetManager_SetCSTextureRenderTarget(BSGraphics_gRenderTargetManager, auiStage, iRenderTarget, false);
     }
     else
     {
-        int iDepthBuffer = thisPtr->iDepthBuffer;
+        int iDepthBuffer = this->iDepthBuffer;
         if (iDepthBuffer >= 0)
         {
             BSGraphics_RenderTargetManager_SetCSTextureDepthStencil(BSGraphics_gRenderTargetManager, auiStage, iDepthBuffer);
         }
         else
         {
-            BSGraphics_Renderer_SetCSTexture(BSGraphics_gRenderer, auiStage, thisPtr->pTexture->pRendererTexture);
+            BSGraphics_Renderer_SetCSTexture(BSGraphics_gRenderer, auiStage, pTexture->pRendererTexture);
         }
     }
 }

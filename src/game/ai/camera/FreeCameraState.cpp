@@ -156,6 +156,7 @@ struct FreeCameraState
 	char pad00[0x34];
 	Member34_Object Rotation;
 	Member38_Object k38;
+    void SetRotation(unsigned __int64 auiArg1);
 };
 
 struct Local8
@@ -166,12 +167,12 @@ struct Local8
 void NiQuaternion_ToRotation(unsigned __int64, void*);
 void NiMatrix3_ToEulerAnglesZXY(void*, void*, void*, void*);
 
-void FreeCameraState_SetRotation(FreeCameraState* apThis, unsigned __int64 auiArg1)
+void FreeCameraState::SetRotation(unsigned __int64 auiArg1)
 {
 	Localm38 kLocalm38;
 	Local8 kLocal8;
 	NiQuaternion_ToRotation(auiArg1, &kLocalm38);
-	NiMatrix3_ToEulerAnglesZXY(&kLocalm38, &apThis->k38, &apThis->Rotation, &kLocal8);
+	NiMatrix3_ToEulerAnglesZXY(&kLocalm38, &k38, &Rotation, &kLocal8);
 }
 }   // namespace ns_FreeCameraState_SetRotation
 

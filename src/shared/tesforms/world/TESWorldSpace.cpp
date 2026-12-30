@@ -1096,9 +1096,10 @@ namespace ns_TESWorldSpace_SetClimate {
 struct TESWorldSpace {
     char m_pad_0x0[0x80];
     void* pClimate;
+    void SetClimate(void* v);
 };
 
-void TESWorldSpace_SetClimate(TESWorldSpace* self, void* v) { self->pClimate = v; }
+void TESWorldSpace::SetClimate(void* v) { pClimate = v; }
 }   // namespace ns_TESWorldSpace_SetClimate
 
 // @f4 0x140493160
@@ -1108,11 +1109,12 @@ struct TESWorldSpace
 	char pad00[0x88];
 	unsigned char ucLow : 1;
 	unsigned char ucField : 1;
+    bool CantTravelFrom() const;
 };
 
-bool TESWorldSpace_CantTravelFrom(const TESWorldSpace* apThis)
+bool TESWorldSpace::CantTravelFrom() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_TESWorldSpace_CantTravelFrom
 
@@ -1197,11 +1199,12 @@ struct TESWorldSpace
 	char pad00[0x88];
 	unsigned char ucLow : 2;
 	unsigned char ucField : 1;
+    bool GetHasBorderRegion() const;
 };
 
-bool TESWorldSpace_GetHasBorderRegion(const TESWorldSpace* apThis)
+bool TESWorldSpace::GetHasBorderRegion() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_TESWorldSpace_GetHasBorderRegion
 
@@ -1338,11 +1341,12 @@ struct TESWorldSpace
 	char pad00[0x88];
 	unsigned char ucLow : 3;
 	unsigned char ucField : 1;
+    bool GetNoLODWater() const;
 };
 
-bool TESWorldSpace_GetNoLODWater(const TESWorldSpace* apThis)
+bool TESWorldSpace::GetNoLODWater() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_TESWorldSpace_GetNoLODWater
 
@@ -1613,14 +1617,15 @@ struct TESWorldSpace
     uint8_t unknown08a;
     uint8_t unknown08b[0xfd];
     void* pParentWorld;
+    void* GetParentWorld(uint32_t index);
 };
 
-void* TESWorldSpace_GetParentWorld(TESWorldSpace* object, uint32_t index)
+void* TESWorldSpace::GetParentWorld(uint32_t index)
 {
-    void* result = object->pParentWorld;
+    void* result = pParentWorld;
     if (result != nullptr && index <= 6) {
         uint8_t mask = 1 << index;
-        if ((object->unknown08a & mask) == 0)
+        if ((unknown08a & mask) == 0)
             return nullptr;
     }
     return result;
@@ -1632,9 +1637,10 @@ namespace ns_TESWorldSpace_GetParentWorldSimple {
 struct TESWorldSpace {
     char m_pad_0x0[0x188];
     void* pParentWorld;
+    void* GetParentWorldSimple();
 };
 
-void* TESWorldSpace_GetParentWorldSimple(TESWorldSpace* self) { return self->pParentWorld; }
+void* TESWorldSpace::GetParentWorldSimple() { return pParentWorld; }
 }   // namespace ns_TESWorldSpace_GetParentWorldSimple
 
 // @f4 0x1404935f0
@@ -1866,9 +1872,10 @@ namespace ns_TESWorldSpace_SetWaterType {
 struct TESWorldSpace {
     char m_pad_0x0[0x198];
     void* pWorldWater;
+    void SetWaterType(void* v);
 };
 
-void TESWorldSpace_SetWaterType(TESWorldSpace* self, void* v) { self->pWorldWater = v; }
+void TESWorldSpace::SetWaterType(void* v) { pWorldWater = v; }
 }   // namespace ns_TESWorldSpace_SetWaterType
 
 // @f4 0x140493970
@@ -1930,9 +1937,10 @@ namespace ns_TESWorldSpace_SetLODWaterType {
 struct TESWorldSpace {
     char m_pad_0x0[0x1a0];
     void* pLODWater;
+    void SetLODWaterType(void* v);
 };
 
-void TESWorldSpace_SetLODWaterType(TESWorldSpace* self, void* v) { self->pLODWater = v; }
+void TESWorldSpace::SetLODWaterType(void* v) { pLODWater = v; }
 }   // namespace ns_TESWorldSpace_SetLODWaterType
 
 // @f4 0x1404939d0
@@ -1940,9 +1948,10 @@ namespace ns_TESWorldSpace_GetMusicType {
 struct TESWorldSpace {
     char m_pad_0x0[0x1d0];
     void* pMusicType;
+    void* GetMusicType();
 };
 
-void* TESWorldSpace_GetMusicType(TESWorldSpace* self) { return self->pMusicType; }
+void* TESWorldSpace::GetMusicType() { return pMusicType; }
 }   // namespace ns_TESWorldSpace_GetMusicType
 
 // @f4 0x1404939e0
@@ -1950,9 +1959,10 @@ namespace ns_TESWorldSpace_SetMusicType {
 struct TESWorldSpace {
     char m_pad_0x0[0x1d0];
     void* pMusicType;
+    void SetMusicType(void* v);
 };
 
-void TESWorldSpace_SetMusicType(TESWorldSpace* self, void* v) { self->pMusicType = v; }
+void TESWorldSpace::SetMusicType(void* v) { pMusicType = v; }
 }   // namespace ns_TESWorldSpace_SetMusicType
 
 // @f4 0x140493d80
@@ -2240,8 +2250,9 @@ struct TESWorldSpace {
     char m_pad_0x0[0x4c];
     int CellMap_uiSize;
     int CellMap_uiFree;
+    int GetCellCount();
 };
-int TESWorldSpace_GetCellCount(TESWorldSpace* self) { return self->CellMap_uiSize - self->CellMap_uiFree; }
+int TESWorldSpace::GetCellCount() { return CellMap_uiSize - CellMap_uiFree; }
 }   // namespace ns_TESWorldSpace_GetCellCount
 
 // @f4 0x1404940f0
@@ -2603,9 +2614,10 @@ namespace ns_TESWorldSpace_GetPortalGraph {
 struct TESWorldSpace {
     char m_pad_0x0[0x160];
     void* spPortalGraph;
+    void* GetPortalGraph();
 };
 
-void* TESWorldSpace_GetPortalGraph(TESWorldSpace* self) { return self->spPortalGraph; }
+void* TESWorldSpace::GetPortalGraph() { return spPortalGraph; }
 }   // namespace ns_TESWorldSpace_GetPortalGraph
 
 // @f4 0x1404949d0
@@ -2684,6 +2696,7 @@ struct TESWorldSpace {
   NiPointer<BSPortalGraph> portalGraph;
   BoundMap *multiboundRefMap, *refMultiboundMap;
   NiPointer<NiNode> multiboundNode, portalSharedNode;
+    BSPortalGraph * CreatePortalGraph();
 };
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -2693,37 +2706,37 @@ struct MemoryContext {
   }
   void restore() const { etMemContextS = previous; }
 };
-BSPortalGraph *TESWorldSpace_CreatePortalGraph(TESWorldSpace *world) {
+BSPortalGraph *TESWorldSpace::CreatePortalGraph() {
   MemoryContext category(24);
-  if (!world->portalGraph.value) {
+  if (!portalGraph.value) {
     void *block = allocate(0xc8);
-    world->portalGraph.reset(block ? BSPortalGraph_ctor(block) : 0);
-    world->portalGraph.value->worldID = world->formID;
-    if (!world->multiboundRefMap)
-      world->multiboundRefMap =
+    portalGraph.reset(block ? BSPortalGraph_ctor(block) : 0);
+    portalGraph.value->worldID = formID;
+    if (!multiboundRefMap)
+      multiboundRefMap =
           new (allocate(sizeof(BoundMap))) BoundMap(&BSTScatterTableKernel_deadbeef_BSPointerHandle_BSMultiBoundNode);
-    if (!world->refMultiboundMap)
-      world->refMultiboundMap =
+    if (!refMultiboundMap)
+      refMultiboundMap =
           new (allocate(sizeof(BoundMap))) BoundMap(&BSTScatterTableKernel_deadbeef_BSMultiBoundNode_BSPointerHandle);
     block = allocate(0x140, 16);
-    world->multiboundNode.reset(block ? NiNode_ctor(block, 0) : 0);
-    NiNode *multi = world->multiboundNode.value;
+    multiboundNode.reset(block ? NiNode_ctor(block, 0) : 0);
+    NiNode *multi = multiboundNode.value;
     FixedString multiName;
     NiObjectNET_SetName_2(multi, BSFixedString_ctor_char(&multiName, "MultiBoundNode Node"));
     BSFixedString_dtor(&multiName);
     BSShaderManager_St->methods->setNode(BSShaderManager_St, 8,
-                                    world->multiboundNode.value);
+                                    multiboundNode.value);
     block = allocate(0x140, 16);
-    world->portalSharedNode.reset(block ? NiNode_ctor(block, 0) : 0);
-    NiNode *shared = world->portalSharedNode.value;
+    portalSharedNode.reset(block ? NiNode_ctor(block, 0) : 0);
+    NiNode *shared = portalSharedNode.value;
     FixedString sharedName;
     NiObjectNET_SetName_2(shared, BSFixedString_ctor_char(&sharedName, "Portal-shared Node"));
     BSFixedString_dtor(&sharedName);
     BSShaderManager_St->methods->setNode(BSShaderManager_St, 9,
-                                    world->portalSharedNode.value);
-    world->portalGraph.value->sharedNode.reset(world->portalSharedNode.value);
+                                    portalSharedNode.value);
+    portalGraph.value->sharedNode.reset(portalSharedNode.value);
   }
-  BSPortalGraph *graph = world->portalGraph.value;
+  BSPortalGraph *graph = portalGraph.value;
   category.restore();
   return graph;
 }
@@ -2751,16 +2764,17 @@ struct TESWorldSpace {
     char pad[0x178];
     void* spMultiboundNode;
     void* spPortalSharedNode;
+    void AttachPortalGraph();
 };
 
-void TESWorldSpace_AttachPortalGraph(TESWorldSpace* self)
+void TESWorldSpace::AttachPortalGraph()
 {
-    void* a = self->spMultiboundNode;
+    void* a = spMultiboundNode;
     if (a) {
         Manager* manager = BSShaderManager_St;
         manager->table->dispatch(manager, 8, a);
     }
-    void* b = self->spPortalSharedNode;
+    void* b = spPortalSharedNode;
     if (b) {
         Manager* manager = BSShaderManager_St;
         manager->table->dispatch(manager, 9, b);
@@ -3013,10 +3027,11 @@ struct TESWorldSpace {
     uint64_t unk60;
     uint64_t CellMap_pTable;
     void* pPersistentCell;
+    void* GetPersistentCell();
 };
 
-void* TESWorldSpace_GetPersistentCell(TESWorldSpace* self) {
-    return self->pPersistentCell;
+void* TESWorldSpace::GetPersistentCell() {
+    return pPersistentCell;
 }
 }   // namespace ns_TESWorldSpace_GetPersistentCell
 
@@ -4033,9 +4048,10 @@ namespace ns_TESWorldSpace_QHasMaxHeightData {
 struct TESWorldSpace {
     char m_pad_0x0[0x2c8];
     void* pMaxHeightData;
+    bool QHasMaxHeightData();
 };
 
-bool TESWorldSpace_QHasMaxHeightData(TESWorldSpace* self) { return self->pMaxHeightData != 0; }
+bool TESWorldSpace::QHasMaxHeightData() { return pMaxHeightData != 0; }
 }   // namespace ns_TESWorldSpace_QHasMaxHeightData
 
 // @f4 0x1404974f0
@@ -5476,12 +5492,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int AddSkyCellDataToArrayFunctor_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_AddSkyCellDataToArrayFunctor(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && AddSkyCellDataToArrayFunctor_operator_call(context, item) == 0) {
             break;
@@ -5870,17 +5887,18 @@ struct TESObjectCELL // src: PDB 1.10.155
     ReferenceList ReferencesA; // 0x70
     char pad88[0xC0 - 0x88];
     BSSpinLock kSpinLock; // 0xC0
+    int ForEachReference(const LargeRefDataUpdateFunc* apFunc);
 };
 
 // TESObjectCELL::ForEachReference<LargeRefDataUpdateFunc>  // src: PDB 1.10.155
 // Walks the cell's references under its lock, newest first.
-int TESObjectCELL_ForEachReference_LargeRefDataUpdateFunc(TESObjectCELL* apCell, const LargeRefDataUpdateFunc* apFunc)
+int TESObjectCELL::ForEachReference(const LargeRefDataUpdateFunc* apFunc)
 {
-    CellLock lock(&apCell->kSpinLock);
+    CellLock lock(&kSpinLock);
 
-    for (__int64 i = (int)apCell->ReferencesA.size - 1; i >= 0; --i)
+    for (__int64 i = (int)ReferencesA.size - 1; i >= 0; --i)
     {
-        TESObjectREFR* pRef = apCell->ReferencesA.Item(i);
+        TESObjectREFR* pRef = ReferencesA.Item(i);
         if (pRef != nullptr)
             BGSLargeRefData_AddOverlapDataForRef(apFunc->pData, pRef);
     }
@@ -9419,9 +9437,10 @@ namespace ns_TESWorldSpace_GetMaxHeightCellDims {
 struct TESWorldSpace {
     char m_pad_0x0[0x2c8];
     void* pMaxHeightData;
+    void* GetMaxHeightCellDims();
 };
 
-void* TESWorldSpace_GetMaxHeightCellDims(TESWorldSpace* self) { return self->pMaxHeightData; }
+void* TESWorldSpace::GetMaxHeightCellDims() { return pMaxHeightData; }
 }   // namespace ns_TESWorldSpace_GetMaxHeightCellDims
 
 // @f4 0x14049cf30
@@ -9784,10 +9803,11 @@ struct FindClosestLandingZoneFunctor {
     uint64_t pClosestLandMarker;
     uint64_t unk18;
     void* pClosestCrashMarker;
+    void* QClosestCrashMarker();
 };
 
-void* FindClosestLandingZoneFunctor_QClosestCrashMarker(FindClosestLandingZoneFunctor* self) {
-    return self->pClosestCrashMarker;
+void* FindClosestLandingZoneFunctor::QClosestCrashMarker() {
+    return pClosestCrashMarker;
 }
 }   // namespace ns_FindClosestLandingZoneFunctor_QClosestCrashMarker
 
@@ -9813,10 +9833,11 @@ struct FindClosestLandingZoneFunctor {
     uint64_t unk00;
     uint64_t unk08;
     void* pClosestLandMarker;
+    void* QClosestLandMarker();
 };
 
-void* FindClosestLandingZoneFunctor_QClosestLandMarker(FindClosestLandingZoneFunctor* self) {
-    return self->pClosestLandMarker;
+void* FindClosestLandingZoneFunctor::QClosestLandMarker() {
+    return pClosestLandMarker;
 }
 }   // namespace ns_FindClosestLandingZoneFunctor_QClosestLandMarker
 
@@ -9829,11 +9850,13 @@ public:
     uint64_t unk00;
     float StartLocation_z;
     float fClosestLandMarkerDistanceSquared;
+public:
+    float QClosestLandMarkerDistanceSquared();
 };
 
-float FindClosestLandingZoneFunctor_QClosestLandMarkerDistanceSquared(FindClosestLandingZoneFunctor* object)
+float FindClosestLandingZoneFunctor::QClosestLandMarkerDistanceSquared()
 {
-    return object->fClosestLandMarkerDistanceSquared;
+    return fClosestLandMarkerDistanceSquared;
 }
 }   // namespace ns_FindClosestLandingZoneFunctor_QClosestLandMarkerDistanceSquared
 
@@ -9843,10 +9866,11 @@ struct FindClosestPerchFunctor {
     uint64_t unk00;
     uint64_t unk08;
     void* pClosestPerch;
+    void* QClosestPerch();
 };
 
-void* FindClosestPerchFunctor_QClosestPerch(FindClosestPerchFunctor* self) {
-    return self->pClosestPerch;
+void* FindClosestPerchFunctor::QClosestPerch() {
+    return pClosestPerch;
 }
 }   // namespace ns_FindClosestPerchFunctor_QClosestPerch
 
@@ -9857,11 +9881,12 @@ struct TESObjectREFR
 	char pad00[0x18];
 	unsigned char ucLow : 4;
 	unsigned char ucField : 1;
+    bool QDragonCrashMarkerUsed() const;
 };
 
-bool TESObjectREFR_QDragonCrashMarkerUsed(const TESObjectREFR* apThis)
+bool TESObjectREFR::QDragonCrashMarkerUsed() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_TESObjectREFR_QDragonCrashMarkerUsed
 

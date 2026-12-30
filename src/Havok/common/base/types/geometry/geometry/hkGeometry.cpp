@@ -33,13 +33,14 @@ struct hkGeometry
     int m18; // +0x18
     uint8_t pad1c[0xc];
     int m28; // +0x28
+    int clear();
 };
 
 
-int hkGeometry_clear(hkGeometry* apArg1)
+int hkGeometry::clear()
 {
-    apArg1->m28 = 0;
-    apArg1->m18 = 0;
+    m28 = 0;
+    m18 = 0;
     return 0;
 }
 }   // namespace ns_hkGeometry_clear

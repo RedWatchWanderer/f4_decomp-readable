@@ -1314,11 +1314,12 @@ struct ListBin
 {
     uint64_t bitmask;
     BinLNode* buckets[1];
+    void PushNode(uint64_t index, BinLNode* node);
 };
 
-void Scaleform_HeapPT_ListBin_PushNode(ListBin* head, uint64_t index, BinLNode* node)
+void ListBin::PushNode(uint64_t index, BinLNode* node)
 {
-    BinLNode* existing = head->buckets[index];
+    BinLNode* existing = buckets[index];
 
     if (existing != 0)
     {
@@ -1333,8 +1334,8 @@ void Scaleform_HeapPT_ListBin_PushNode(ListBin* head, uint64_t index, BinLNode* 
         node->prev = node;
     }
 
-    head->buckets[index] = node;
-    head->bitmask |= (uint64_t)1 << index;
+    buckets[index] = node;
+    bitmask |= (uint64_t)1 << index;
 }
 }   // namespace ns_Scaleform_HeapPT_ListBin_PushNode
 
@@ -1470,19 +1471,20 @@ struct FreeBin
     unsigned char m418; // +0x418
     uint8_t pad419[0x1ff];
     void* m618; // +0x618
+    void Reset();
 };
 
 void memset_2(void*, int, int);
 
-void Scaleform_HeapPT_FreeBin_Reset(FreeBin* apArg1)
+void FreeBin::Reset()
 {
-    apArg1->m0 = 0;
-    memset_2(&apArg1->m8, 0, 0x200);
-    apArg1->m208 = 0;
-    memset_2(&apArg1->m210, 0, 0x200);
-    apArg1->m410 = 0;
-    memset_2(&apArg1->m418, 0, 0x200);
-    apArg1->m618 = 0;
+    m0 = 0;
+    memset_2(&m8, 0, 0x200);
+    m208 = 0;
+    memset_2(&m210, 0, 0x200);
+    m410 = 0;
+    memset_2(&m418, 0, 0x200);
+    m618 = 0;
 }
 }   // namespace ns_Scaleform_HeapPT_FreeBin_Reset
 

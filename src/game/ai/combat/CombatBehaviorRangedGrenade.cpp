@@ -2484,6 +2484,7 @@ struct CombatGroup {
     uint32_t TargetArray_iAllocSize;             // +0x10
     uint32_t unk14;             // +0x14
     uint32_t TargetArray_iSize;              // +0x18
+    uint32_t ForEachTargetT(void* context, void* skip);
 };
 
 // Scratch result of one lookup: the raw out-pointer and the typed object.
@@ -2495,15 +2496,15 @@ struct LookupResult {
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint32_t* key, void** out);
 extern "C" uint32_t CombatBehaviorRangedGrenade_lambda_e926cdb3_operator_call(void* context, FoundObject* found);
 
-uint32_t CombatGroup_ForEachTargetT_lambda_e926cdb3(CombatGroup* owner, void* context, void* skip)
+uint32_t CombatGroup::ForEachTargetT(void* context, void* skip)
 {
     uint32_t result = 1;
-    for (uint32_t i = 0; i < owner->TargetArray_iSize; ++i)
+    for (uint32_t i = 0; i < TargetArray_iSize; ++i)
     {
         if (result != 1)
             break;
 
-        uint32_t key = owner->TargetArray_pBuffer[i].key;
+        uint32_t key = TargetArray_pBuffer[i].key;
         LookupResult r;
         r.ptr = nullptr;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&key, &r.ptr);
@@ -6553,11 +6554,13 @@ void Array::BSTArray_InitialReserve_Actor_NiPoint3(uint32_t count)
 
 // @f4 0x14088d520
 namespace ns_ActorState_IsInCover {
-struct ActorState { unsigned char unknown[12]; unsigned flags; };
+    struct ActorState { unsigned char unknown[12]; unsigned flags;
+    bool IsInCover() const;
+};
 
-bool ActorState_IsInCover(const ActorState* self)
+bool ActorState::IsInCover() const
 {
-    unsigned char kind = (self->flags >> 11) & 7;
+    unsigned char kind = (flags >> 11) & 7;
     return kind - 2u <= 3u;
 }
 }   // namespace ns_ActorState_IsInCover
@@ -6803,12 +6806,13 @@ namespace ns_CombatBehaviorContextGrenade_QAimController {
 struct CombatBehaviorContextGrenade {
     char unk00[0x8];
     char member[1];  // 8
+    void* QAimController();
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatBehaviorContextGrenade_QAimController(CombatBehaviorContextGrenade* owner)
+void* CombatBehaviorContextGrenade::QAimController()
 {
-    return owner->member;
+    return member;
 }
 }   // namespace ns_CombatBehaviorContextGrenade_QAimController
 
@@ -6818,12 +6822,13 @@ namespace ns_CombatGroup_QCombatBlackboard {
 struct CombatGroup {
     char unk00[0x78];
     void* pCombatBlackboard;  // 78
+    void* QCombatBlackboard() const;
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-void* CombatGroup_QCombatBlackboard(const CombatGroup* holder)
+void* CombatGroup::QCombatBlackboard() const
 {
-    return holder->pCombatBlackboard;
+    return pCombatBlackboard;
 }
 }   // namespace ns_CombatGroup_QCombatBlackboard
 
@@ -6872,12 +6877,13 @@ namespace ns_CombatInventory_QEffectiveDistanceMin {
 struct CombatInventory {
     char unk00[0x1c4];
     float fEffectiveDistanceMin;  // 1c4
+    float QEffectiveDistanceMin() const;
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-float CombatInventory_QEffectiveDistanceMin(const CombatInventory* holder)
+float CombatInventory::QEffectiveDistanceMin() const
 {
-    return holder->fEffectiveDistanceMin;
+    return fEffectiveDistanceMin;
 }
 }   // namespace ns_CombatInventory_QEffectiveDistanceMin
 
@@ -6887,12 +6893,13 @@ namespace ns_CombatAimController_QEnabled {
 struct CombatAimController {
     char unk00[0x34];
     uint32_t Flags;  // 34
+    uint32_t QEnabled() const;
 };
 
 // src: reasoned name (one instance of a flag-test template). 1 when bit 1 of the flags is clear.
-uint32_t CombatAimController_QEnabled(const CombatAimController* object)
+uint32_t CombatAimController::QEnabled() const
 {
-    return (uint8_t)~(object->Flags >> 1) & 1;
+    return (uint8_t)~(Flags >> 1) & 1;
 }
 }   // namespace ns_CombatAimController_QEnabled
 
@@ -6927,12 +6934,13 @@ namespace ns_CombatInventoryItemSlot_QEquipSlot {
 // src: reasoned name. An object with a void* field at +0x0.
 struct CombatInventoryItemSlot {
     void* pEquipSlot;  // 0
+    void* QEquipSlot() const;
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-void* CombatInventoryItemSlot_QEquipSlot(const CombatInventoryItemSlot* holder)
+void* CombatInventoryItemSlot::QEquipSlot() const
 {
-    return holder->pEquipSlot;
+    return pEquipSlot;
 }
 }   // namespace ns_CombatInventoryItemSlot_QEquipSlot
 
@@ -6968,12 +6976,13 @@ namespace ns_CombatBehaviorContextGrenade_QExplosionRadius {
 struct CombatBehaviorContextGrenade {
     char unk00[0x24];
     float fExplosionRadius;  // 24
+    float QExplosionRadius() const;
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-float CombatBehaviorContextGrenade_QExplosionRadius(const CombatBehaviorContextGrenade* holder)
+float CombatBehaviorContextGrenade::QExplosionRadius() const
 {
-    return holder->fExplosionRadius;
+    return fExplosionRadius;
 }
 }   // namespace ns_CombatBehaviorContextGrenade_QExplosionRadius
 
@@ -6984,12 +6993,13 @@ struct CombatAimController
 {
     uint8_t unk00[0x34];
     uint32_t Flags;                 // 0x34
+    bool QFlag(uint32_t mask) const;
 };
 
 // Reports whether any of the masked flag bits is set.
-bool CombatAimController_QFlag(const CombatAimController* self, uint32_t mask)
+bool CombatAimController::QFlag(uint32_t mask) const
 {
-    return (self->Flags & mask) != 0;
+    return (Flags & mask) != 0;
 }
 }   // namespace ns_CombatAimController_QFlag
 
@@ -7000,12 +7010,13 @@ struct CombatSuppressiveFireRequest
 {
     uint8_t unk00[0x4c];
     uint32_t Flags;                 // 0x4c
+    bool QFlag(uint32_t mask) const;
 };
 
 // Reports whether any of the masked flag bits is set.
-bool CombatSuppressiveFireRequest_QFlag(const CombatSuppressiveFireRequest* self, uint32_t mask)
+bool CombatSuppressiveFireRequest::QFlag(uint32_t mask) const
 {
-    return (self->Flags & mask) != 0;
+    return (Flags & mask) != 0;
 }
 }   // namespace ns_CombatSuppressiveFireRequest_QFlag
 
@@ -7015,12 +7026,13 @@ namespace ns_CombatProjectileAimController_QImpactLocation {
 struct CombatProjectileAimController {
     char unk00[0x80];
     char member[1];  // 80
+    void* QImpactLocation();
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatProjectileAimController_QImpactLocation(CombatProjectileAimController* owner)
+void* CombatProjectileAimController::QImpactLocation()
 {
-    return owner->member;
+    return member;
 }
 }   // namespace ns_CombatProjectileAimController_QImpactLocation
 
@@ -7030,12 +7042,13 @@ namespace ns_CombatProjectileAimController_QImpactTime {
 struct CombatProjectileAimController {
     char unk00[0xa4];
     float fImpactTime;  // a4
+    float QImpactTime() const;
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-float CombatProjectileAimController_QImpactTime(const CombatProjectileAimController* holder)
+float CombatProjectileAimController::QImpactTime() const
 {
-    return holder->fImpactTime;
+    return fImpactTime;
 }
 }   // namespace ns_CombatProjectileAimController_QImpactTime
 
@@ -7517,13 +7530,15 @@ public:
     uint32_t Flags;   // 34
     float UpdateTimer_fStartTime;      // 38
     float UpdateTimer_fTargetTime;   // 3C
+public:
+    void Start();
 };
 
 // src: reasoned name. Acts once the duration has passed since the start, unless finished.
-void CombatAimController_Start(CombatAimController* actor)
+void CombatAimController::Start()
 {
-    if (AITimer_fTimer - actor->UpdateTimer_fStartTime >= actor->UpdateTimer_fTargetTime && actor->IsRunning()) {
-        actor->Act();
+    if (AITimer_fTimer - UpdateTimer_fStartTime >= UpdateTimer_fTargetTime && IsRunning()) {
+        Act();
     }
 }
 }   // namespace ns_CombatAimController_Start

@@ -1500,19 +1500,20 @@ struct BSFlattenedBoneSmartRef
 {
     PartOwner* BaseRef_spBaseObj;
     int BaseRef_iBone;  // 0x08
+    const NiMatrix3* GetWorldRotate() const;
 };
 
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 
 // Transform the handle refers to; the shared default when the handle is empty.
-const NiMatrix3* BSFlattenedBoneSmartRef_GetWorldRotate(const BSFlattenedBoneSmartRef* handle)
+const NiMatrix3* BSFlattenedBoneSmartRef::GetWorldRotate() const
 {
-    PartOwner* owner = handle->BaseRef_spBaseObj;
+    PartOwner* owner = BaseRef_spBaseObj;
     if (owner)
     {
-        if (handle->BaseRef_iBone >= 0)
+        if (BaseRef_iBone >= 0)
         {
-            PartRecord* part = &owner->parts[handle->BaseRef_iBone];
+            PartRecord* part = &owner->parts[BaseRef_iBone];
             return part->attached ? &part->attached->world : &part->local;
         }
         return &owner->world;

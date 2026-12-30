@@ -442,13 +442,14 @@ struct hkpConstraintInfo {
     unsigned int m_uiMaxSchemaSize;     // +0x04
     unsigned int m_uiSchemaSize;        // +0x08
     unsigned int m_uiNumSolverResults;  // +0x0C
+    void add();
 };
 
-void hkpConstraintInfo_add_hkpJacobianSchemaInfo_AngularMotor1D(hkpConstraintInfo* apInfo)
+void hkpConstraintInfo::add()
 {
-    apInfo->m_uiMaxSchemaSize += 0x40;
-    apInfo->m_uiSchemaSize += 2;
-    apInfo->m_uiNumSolverResults += 2;
+    m_uiMaxSchemaSize += 0x40;
+    m_uiSchemaSize += 2;
+    m_uiNumSolverResults += 2;
 }
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_AngularMotor1D
 
@@ -484,13 +485,14 @@ struct hkpConstraintInfo
     uint32_t m_sizeOfSchemas;
     uint32_t m_numSolverResults;
     uint32_t m_numSolverElemTemps;
+    void add();
 };
 
-void hkpConstraintInfo_add_hkpJacobianSchemaInfo_BilateralUserTau1D(hkpConstraintInfo* counter)
+void hkpConstraintInfo::add()
 {
-    counter->m_sizeOfSchemas += 0x40;
-    counter->m_numSolverResults++;
-    counter->m_numSolverElemTemps++;
+    m_sizeOfSchemas += 0x40;
+    m_numSolverResults++;
+    m_numSolverElemTemps++;
 }
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_BilateralUserTau1D
 
@@ -502,13 +504,14 @@ struct hkpConstraintInfo
     uint32_t m_sizeOfSchemas;
     uint32_t m_numSolverResults;
     uint32_t m_numSolverElemTemps;
+    void add();
 };
 
-void hkpConstraintInfo_add_hkpJacobianSchemaInfo_DeformableAngular3D(hkpConstraintInfo* counter)
+void hkpConstraintInfo::add()
 {
-    counter->m_sizeOfSchemas -= 0xFFFFFF80;
-    counter->m_numSolverResults += 3;
-    counter->m_numSolverElemTemps += 3;
+    m_sizeOfSchemas -= 0xFFFFFF80;
+    m_numSolverResults += 3;
+    m_numSolverElemTemps += 3;
 }
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_DeformableAngular3D
 
@@ -520,13 +523,14 @@ struct hkpConstraintInfo
     uint32_t m_sizeOfSchemas;
     uint32_t m_numSolverResults;
     uint32_t m_numSolverElemTemps;
+    void add();
 };
 
-void hkpConstraintInfo_add_hkpJacobianSchemaInfo_DeformableLinear3D(hkpConstraintInfo* counter)
+void hkpConstraintInfo::add()
 {
-    counter->m_sizeOfSchemas -= 0xFFFFFF80;
-    counter->m_numSolverResults += 3;
-    counter->m_numSolverElemTemps += 3;
+    m_sizeOfSchemas -= 0xFFFFFF80;
+    m_numSolverResults += 3;
+    m_numSolverElemTemps += 3;
 }
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_DeformableLinear3D
 
@@ -538,13 +542,14 @@ struct hkpConstraintInfo
     uint32_t m_sizeOfSchemas;
     uint32_t m_numSolverResults;
     uint32_t m_numSolverElemTemps;
+    void add();
 };
 
-void hkpConstraintInfo_add_hkpJacobianSchemaInfo_LinearMotor1D(hkpConstraintInfo* counter)
+void hkpConstraintInfo::add()
 {
-    counter->m_sizeOfSchemas += 0x50;
-    counter->m_numSolverResults += 2;
-    counter->m_numSolverElemTemps += 2;
+    m_sizeOfSchemas += 0x50;
+    m_numSolverResults += 2;
+    m_numSolverElemTemps += 2;
 }
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_LinearMotor1D
 
@@ -556,13 +561,14 @@ struct hkpConstraintInfo
     uint32_t m_sizeOfSchemas;
     uint32_t m_numSolverResults;
     uint32_t m_numSolverElemTemps;
+    void add();
 };
 
-void hkpConstraintInfo_add_hkpJacobianSchemaInfo_Pulley1D(hkpConstraintInfo* counter)
+void hkpConstraintInfo::add()
 {
-    counter->m_sizeOfSchemas += 0x40;
-    counter->m_numSolverResults++;
-    counter->m_numSolverElemTemps++;
+    m_sizeOfSchemas += 0x40;
+    m_numSolverResults++;
+    m_numSolverElemTemps++;
 }
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_Pulley1D
 
@@ -887,9 +893,10 @@ struct hkpConstraintInfo
 struct hkpBallSocketConstraintAtom
 {
     uint8_t unknown000[0x10];
+    void addToConstraintInfo(hkpConstraintInfo& infoOut) const;
 };
 
-void hkpBallSocketConstraintAtom_addToConstraintInfo(const hkpBallSocketConstraintAtom* object, hkpConstraintInfo& infoOut)
+void hkpBallSocketConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
 {
     infoOut.m_sizeOfSchemas += 0x90;
     infoOut.m_numSolverResults += 3;
@@ -1046,9 +1053,10 @@ struct hkpConstraintInfo
 struct hkpRagdollMotorConstraintAtom
 {
     uint8_t unknown000[0x4];
+    void addToConstraintInfo(hkpConstraintInfo& info) const;
 };
 
-void hkpRagdollMotorConstraintAtom_addToConstraintInfo(const hkpRagdollMotorConstraintAtom* object, hkpConstraintInfo& info)
+void hkpRagdollMotorConstraintAtom::addToConstraintInfo(hkpConstraintInfo& info) const
 {
     info.m_sizeOfSchemas += 0xc0;
     info.m_numSolverResults += 6;

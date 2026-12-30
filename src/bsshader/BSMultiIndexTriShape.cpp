@@ -125,15 +125,16 @@ struct BSMultiIndexTriShape {
     char pad[0x170];
     void* pAltIndexBuffer;
     uint32_t uiAltPrimCount;
+    void AddAdditionalTriList(uint32_t value, void* object);
 };
 
-void BSMultiIndexTriShape_AddAdditionalTriList(BSMultiIndexTriShape* self, uint32_t value, void* object)
+void BSMultiIndexTriShape::AddAdditionalTriList(uint32_t value, void* object)
 {
-    if (self->pAltIndexBuffer)
-        BSGraphics_Renderer_DecRef_IndexBuffer(&BSGraphics_gRenderer, self->pAltIndexBuffer);
+    if (pAltIndexBuffer)
+        BSGraphics_Renderer_DecRef_IndexBuffer(&BSGraphics_gRenderer, pAltIndexBuffer);
     BSGraphics_Renderer_IncRef_IndexBuffer(&BSGraphics_gRenderer, object);
-    self->uiAltPrimCount = value;
-    self->pAltIndexBuffer = object;
+    uiAltPrimCount = value;
+    pAltIndexBuffer = object;
 }
 }   // namespace ns_BSMultiIndexTriShape_AddAdditionalTriList
 
@@ -143,15 +144,16 @@ extern char BSGraphics_gRenderer[];
 struct BSMultiIndexTriShape {
     char pad00[0x170];
     void* pAltIndexBuffer;  // 170
+    void RemoveAdditionalTriList();
 };
 void BSGraphics_Renderer_DecRef_IndexBuffer(void* table, void* entry);
 
 // Removes the object's entry (+0x170) from the table at 0x1461e0900 and clears it.
-void BSMultiIndexTriShape_RemoveAdditionalTriList(BSMultiIndexTriShape* object)
+void BSMultiIndexTriShape::RemoveAdditionalTriList()
 {
-    if (object->pAltIndexBuffer) {
-        BSGraphics_Renderer_DecRef_IndexBuffer(BSGraphics_gRenderer, object->pAltIndexBuffer);
-        object->pAltIndexBuffer = 0;
+    if (pAltIndexBuffer) {
+        BSGraphics_Renderer_DecRef_IndexBuffer(BSGraphics_gRenderer, pAltIndexBuffer);
+        pAltIndexBuffer = 0;
     }
 }
 }   // namespace ns_BSMultiIndexTriShape_RemoveAdditionalTriList
@@ -231,6 +233,7 @@ struct BSMultiIndexTriShape
     Object4* m138; // +0x138
     uint8_t pad140[0x80];
     Object9* spAdditionalShaderProperty; // +0x1c0
+    void CloneAdditionalShaderProperty(BSShaderProperty* apArg2);
 };
 
 struct Object4
@@ -282,7 +285,7 @@ Object2* NiObject_Clone(BSShaderProperty*);
 void* BSShaderProperty_SetFlag(Object2*, int, bool);
 void* BSShaderProperty_SetMaterial(Object2*, void*, unsigned char);
 
-void BSMultiIndexTriShape_CloneAdditionalShaderProperty(BSMultiIndexTriShape* apArg1, BSShaderProperty* apArg2)
+void BSMultiIndexTriShape::CloneAdditionalShaderProperty(BSShaderProperty* apArg2)
 {
     if (apArg2 != 0)
     {
@@ -293,14 +296,14 @@ void BSMultiIndexTriShape_CloneAdditionalShaderProperty(BSMultiIndexTriShape* ap
             Object2* result2 = NiObject_Clone(apArg2);
             BSShaderProperty_SetMaterial(result2, result2->m58, 1);
             void* value12 = apArg2;
-            if (apArg1->m138 != 0)
+            if (m138 != 0)
             {
-                void* result4 = apArg1->m138->vf2();
+                void* result4 = m138->vf2();
                 void* value11 = apArg2;
                 if (result4 == BSLightingShaderProperty_ms_RTTI)
                 {
-                    Object4* value5 = apArg1->m138;
-                    BSShaderProperty_SetFlag(result2, 0x25, ((unsigned __int64)(apArg1->m138->m30 & 0x2000000000) > 0));
+                    Object4* value5 = m138;
+                    BSShaderProperty_SetFlag(result2, 0x25, ((unsigned __int64)(m138->m30 & 0x2000000000) > 0));
                     if (value5->m58->m50 != 0 && (void*)result2->m58->m50 != (void*)value5->m58->m50)
                     {
                         Object6* value7 = result2->m58;
@@ -321,12 +324,12 @@ void BSMultiIndexTriShape_CloneAdditionalShaderProperty(BSMultiIndexTriShape* ap
                 }
                 value12 = value11;
             }
-            result2->vf42(apArg1);
-            if ((void*)apArg1->spAdditionalShaderProperty != (void*)result2)
+            result2->vf42(this);
+            if ((void*)spAdditionalShaderProperty != (void*)result2)
             {
-                Object9* value14 = apArg1->spAdditionalShaderProperty;
+                Object9* value14 = spAdditionalShaderProperty;
                 _InterlockedIncrement((long*)&result2->m8);
-                apArg1->spAdditionalShaderProperty = (Object9*)result2;
+                spAdditionalShaderProperty = (Object9*)result2;
                 if (value14 != 0)
                 {
                     if (_InterlockedDecrement((long*)&value14->m8) == 0)
@@ -539,12 +542,13 @@ struct Data {
 struct BSLightingShaderProperty {
     char pad00[0x58];
     Data* pMaterial;  // 58
+    void SetNormalTexture(NiTexture* object);
 };
 
 // Sets the reference-counted object at +0x50 of the data.
-void BSLightingShaderProperty_SetNormalTexture(BSLightingShaderProperty* owner, NiTexture* object)
+void BSLightingShaderProperty::SetNormalTexture(NiTexture* object)
 {
-    Data* data = owner->pMaterial;
+    Data* data = pMaterial;
     NiTexture* old = data->object;
     if (old != object) {
         if (object) {

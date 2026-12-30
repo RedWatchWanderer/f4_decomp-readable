@@ -1641,10 +1641,12 @@ struct Owner {
     void* field130;
     Entry* entry;
 };
-struct BGSTerrainChunk { void* field00; Owner* owner; };
-void* BGSTerrainChunk_GetTexture(BGSTerrainChunk* holder, int index)
+    struct BGSTerrainChunk { void* field00; Owner* owner;
+    void* GetTexture(int index);
+};
+void* BGSTerrainChunk::GetTexture(int index)
 {
-    Owner* owner = holder->owner;
+    Owner* owner = this->owner;
     if (owner) {
         Entry* entry = owner->entry;
         if (entry && entry->GetType() == &BSLightingShaderProperty_ms_RTTI) {
@@ -8479,17 +8481,18 @@ struct CtrlValue
 struct REntryCache
 {
     CtrlValue ctrl;
+    bool TryAcquireWriteOrResetCtrl(BSSafeSleep& sleep);
 };
 
-bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSTerrainChunk(REntryCache* cache, BSSafeSleep& sleep)
+bool REntryCache::TryAcquireWriteOrResetCtrl(BSSafeSleep& sleep)
 {
     CtrlValue writeCtrl = { LONG_MIN };
     CtrlValue soleReaderCtrl = { 1 };
     const bool acquired =
-        _InterlockedCompareExchange(&cache->ctrl.raw, writeCtrl.raw, soleReaderCtrl.raw) == 1;
+        _InterlockedCompareExchange(&ctrl.raw, writeCtrl.raw, soleReaderCtrl.raw) == 1;
     if (!acquired)
     {
-        _InterlockedDecrement(&cache->ctrl.raw);
+        _InterlockedDecrement(&ctrl.raw);
         if (sleep.retryCount < 10000)
         {
             ++sleep.retryCount;

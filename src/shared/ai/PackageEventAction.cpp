@@ -89,14 +89,15 @@ struct PackageEventAction
   TESIdleForm* pIdle;
   int eType;
   BGSTopicSubtypeUnion topicSubtype;
+    void Load(TESFile* apFile);
 };
 
 // PackageEventAction::Load  // src: PDB 1.10.155
-void PackageEventAction_Load(PackageEventAction* aAction, TESFile* apFile)
+void PackageEventAction::Load(TESFile* apFile)
 {
   unsigned int iid;
-  aAction->pIdle = nullptr;
-  BGSTopicSubtypeUnion_SetTopic(&aAction->topicSubtype, nullptr);
+  pIdle = nullptr;
+  BGSTopicSubtypeUnion_SetTopic(&topicSubtype, nullptr);
 
   while (true)
   {
@@ -105,14 +106,14 @@ void PackageEventAction_Load(PackageEventAction* aAction, TESFile* apFile)
     {
     case 0x4d414e49:
       TESFile_GetChunkData_uint(apFile, &iid, 4);
-      aAction->pIdle = reinterpret_cast<TESIdleForm*>(static_cast<size_t>(iid));
+      pIdle = reinterpret_cast<TESIdleForm*>(static_cast<size_t>(iid));
       break;
     case 0x4d414e54:
       TESFile_GetChunkData_uint(apFile, &iid, 4);
-      BGSTopicSubtypeUnion_SetTopic(&aAction->topicSubtype, reinterpret_cast<TESTopic*>(static_cast<size_t>(iid)));
+      BGSTopicSubtypeUnion_SetTopic(&topicSubtype, reinterpret_cast<TESTopic*>(static_cast<size_t>(iid)));
       return;
     case 0x4f544450:
-      BGSTopicSubtypeUnion_Load(&aAction->topicSubtype, apFile);
+      BGSTopicSubtypeUnion_Load(&topicSubtype, apFile);
       return;
     }
     TESFile_NextChunk(apFile);
@@ -198,15 +199,16 @@ struct PackageEventAction
 	unsigned __int64 pIdle;
 	unsigned int eType;
 	Memberc_Object TopicSubtypeUnion;
+    void Copy(Arg1* apArg1);
 };
 
 void BGSTopicSubtypeUnion_Copy(void*, void*);
 
-void PackageEventAction_Copy(PackageEventAction* apThis, Arg1* apArg1)
+void PackageEventAction::Copy(Arg1* apArg1)
 {
-	apThis->pIdle = apArg1->u0;
-	BGSTopicSubtypeUnion_Copy(&apThis->TopicSubtypeUnion, &apArg1->kc);
+	pIdle = apArg1->u0;
+	BGSTopicSubtypeUnion_Copy(&TopicSubtypeUnion, &apArg1->kc);
 	unsigned int v0 = apArg1->u8;
-	apThis->eType = v0;
+	eType = v0;
 }
 }   // namespace ns_PackageEventAction_Copy

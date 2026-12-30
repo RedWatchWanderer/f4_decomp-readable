@@ -153,17 +153,19 @@ public:
     void* pDebris;
     void* unk18;
     BGSModelMaterialSwap* pReplacementModel;
+public:
+    void CheckReplacementModel();
 };
 
-void DestructibleObjectStage_CheckReplacementModel(DestructibleObjectStage* self)
+void DestructibleObjectStage::CheckReplacementModel()
 {
-    if (!self->pReplacementModel)
+    if (!pReplacementModel)
         return;
-    if (BSFixedString_QLength(&self->pReplacementModel->cModel) != 0)
+    if (BSFixedString_QLength(&pReplacementModel->cModel) != 0)
         return;
-    if (self->pReplacementModel)
-        self->pReplacementModel->Release(1);
-    self->pReplacementModel = 0;
+    if (pReplacementModel)
+        pReplacementModel->Release(1);
+    pReplacementModel = 0;
 }
 }   // namespace ns_DestructibleObjectStage_CheckReplacementModel
 
@@ -1447,6 +1449,7 @@ struct BGSDestructibleObjectForm
 {
     uint8_t pad0[0x8];
     DestructibleObjectData* pData; // +0x8
+    void PreloadReplacementModels(void* apObject);
 };
 
 struct DestructibleObjectData
@@ -1482,12 +1485,12 @@ Object3* QueuedFile_ctor(void*, int, int, unsigned char);
 int QueuedFile_GetChildCount(void*);
 extern "C" __declspec(dllimport) void* __stdcall LeaveCriticalSection(void*);
 
-void BGSDestructibleObjectForm_PreloadReplacementModels(BGSDestructibleObjectForm* apThis, void* apObject)
+void BGSDestructibleObjectForm::PreloadReplacementModels(void* apObject)
 {
-    if (apThis->pData != 0)
+    if (pData != 0)
     {
         EnterCriticalSection(Destructible_PreloadedModelLock);
-        if (apThis->pData->spPreloadedReplacementModels == 0)
+        if (pData->spPreloadedReplacementModels == 0)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
             {
@@ -1500,14 +1503,14 @@ void BGSDestructibleObjectForm_PreloadReplacementModels(BGSDestructibleObjectFor
                 Object3* result4 = (Object3*)(QueuedFile_ctor(result3, 0 + 5, 0, 1));
                 value5 = result4;
             }
-            if ((void*)apThis->pData->spPreloadedReplacementModels != (void*)value5)
+            if ((void*)pData->spPreloadedReplacementModels != (void*)value5)
             {
-                DestructibleObjectData* value8 = apThis->pData;
-                QueuedFile* value9 = apThis->pData->spPreloadedReplacementModels;
+                DestructibleObjectData* value8 = pData;
+                QueuedFile* value9 = pData->spPreloadedReplacementModels;
                 if (value5 != 0)
                 {
-                    void* pData2 = apThis->pData;
-                    void* value7 = apThis->pData->spPreloadedReplacementModels;
+                    void* pData2 = pData;
+                    void* value7 = pData->spPreloadedReplacementModels;
                     _InterlockedIncrement((long*)&value5->m30);
                     value8 = (DestructibleObjectData*)pData2;
                     value9 = (QueuedFile*)value7;
@@ -1522,14 +1525,14 @@ void BGSDestructibleObjectForm_PreloadReplacementModels(BGSDestructibleObjectFor
                     }
                 }
             }
-            BGSDestructibleObjectForm_QueueFiles(apThis, apObject, 5, apThis->pData->spPreloadedReplacementModels);
-            if (apThis->pData->spPreloadedReplacementModels != 0)
+            BGSDestructibleObjectForm_QueueFiles(this, apObject, 5, pData->spPreloadedReplacementModels);
+            if (pData->spPreloadedReplacementModels != 0)
             {
-                int result7 = QueuedFile_GetChildCount(apThis->pData->spPreloadedReplacementModels);
-                if (result7 == 0 && apThis->pData->spPreloadedReplacementModels != 0)
+                int result7 = QueuedFile_GetChildCount(pData->spPreloadedReplacementModels);
+                if (result7 == 0 && pData->spPreloadedReplacementModels != 0)
                 {
-                    QueuedFile* value14 = apThis->pData->spPreloadedReplacementModels;
-                    apThis->pData->spPreloadedReplacementModels = 0;
+                    QueuedFile* value14 = pData->spPreloadedReplacementModels;
+                    pData->spPreloadedReplacementModels = 0;
                     if (_InterlockedDecrement((long*)&value14->iRefCount) == 0)
                     {
                         value14->vf0(1);
@@ -1537,9 +1540,9 @@ void BGSDestructibleObjectForm_PreloadReplacementModels(BGSDestructibleObjectFor
                 }
             }
         }
-        if (apThis->pData->spPreloadedReplacementModels != 0)
+        if (pData->spPreloadedReplacementModels != 0)
         {
-            _InterlockedIncrement((long*)&apThis->pData->iReplacementModelRefCount);
+            _InterlockedIncrement((long*)&pData->iReplacementModelRefCount);
         }
         LeaveCriticalSection(Destructible_PreloadedModelLock);
     }
@@ -1625,11 +1628,12 @@ struct DestructibleObjectData {
 struct BGSDestructibleObjectForm {
     uint64_t unk0;
     DestructibleObjectData* pData;
+    float CalculateDangerousExplosionDamage(uint8_t level, float maxV, float minV, void** outItem);
 };
 
-float BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_uchar(BGSDestructibleObjectForm* holder, uint8_t level, float maxV, float minV, void** outItem)
+float BGSDestructibleObjectForm::CalculateDangerousExplosionDamage(uint8_t level, float maxV, float minV, void** outItem)
 {
-    DestructibleObjectData* table = holder->pData;
+    DestructibleObjectData* table = pData;
     float result = real_7f7fffff;
     uint32_t i = 0;
     uint32_t count = table->cNumStages;
@@ -1676,23 +1680,24 @@ struct DestructibleObjectData {
 struct BGSDestructibleObjectForm {
     char pad00[8];
     DestructibleObjectData* pData;   // +0x08
+    void ClearStages();
 };
 
 // Clears the block's flag, returns its payload to the heap manager and drops
 // the block pointer.  src: reasoned name
-void BGSDestructibleObjectForm_ClearStages(BGSDestructibleObjectForm* self)
+void BGSDestructibleObjectForm::ClearStages()
 {
-    if (self->pData == NULL)
+    if (pData == NULL)
         return;
 
-    self->pData->cNumStages = 0;
-    void* payload = self->pData->pStagesArray;
+    pData->cNumStages = 0;
+    void* payload = pData->pStagesArray;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Deallocate(payload, false);
-    self->pData->pStagesArray = NULL;
+    pData->pStagesArray = NULL;
 }
 }   // namespace ns_BGSDestructibleObjectForm_ClearStages
 
@@ -3361,6 +3366,7 @@ struct BGSDestructibleObjectForm
 {
     const void* dispatch;
     OwnedRecord* pData;
+    void RemoveData();
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3377,15 +3383,15 @@ inline void FreeRecordMemory(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-void BGSDestructibleObjectForm_RemoveData(BGSDestructibleObjectForm* owner)
+void BGSDestructibleObjectForm::RemoveData()
 {
-    OwnedRecord* record = owner->pData;
+    OwnedRecord* record = pData;
     if (record)
     {
         DestructibleObjectData_dtor(record);
         FreeRecordMemory(record);
     }
-    owner->pData = 0;
+    pData = 0;
 }
 }   // namespace ns_BGSDestructibleObjectForm_RemoveData
 
@@ -3473,13 +3479,14 @@ struct Explosion
 {
     uint8_t pad0[0x5b0];
     unsigned char m8; // +0x8
+    void SetWeaponSource();
 };
 
 void BGSObjectInstance_operator_assign(void*);
 
-void Explosion_SetWeaponSource(Explosion* apArg1)
+void Explosion::SetWeaponSource()
 {
-    BGSObjectInstance_operator_assign(&apArg1->m8);
+    BGSObjectInstance_operator_assign(&m8);
 }
 }   // namespace ns_Explosion_SetWeaponSource
 

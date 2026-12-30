@@ -2929,12 +2929,13 @@ struct hknpEvent
 {
     uint8_t pad0[0x4];
     unsigned short m_secondaryType; // +0x4
+    bool isBinaryEvent();
 };
 
 
-bool hknpEvent_isBinaryEvent(hknpEvent* apArg1)
+bool hknpEvent::isBinaryEvent()
 {
-    return (apArg1->m_secondaryType < 0xa);
+    return (m_secondaryType < 0xa);
 }
 }   // namespace ns_hknpEvent_isBinaryEvent
 
@@ -2946,12 +2947,13 @@ struct hknpEvent
 {
     uint8_t pad0[0x4];
     unsigned short m_secondaryType; // +0x4
+    bool isUnaryEvent();
 };
 
 
-bool hknpEvent_isUnaryEvent(hknpEvent* apArg1)
+bool hknpEvent::isUnaryEvent()
 {
-    return (((unsigned short)(apArg1->m_secondaryType - 0xb)) <= 8);
+    return (((unsigned short)(m_secondaryType - 0xb)) <= 8);
 }
 }   // namespace ns_hknpEvent_isUnaryEvent
 

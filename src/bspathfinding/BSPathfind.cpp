@@ -830,13 +830,14 @@ struct BSPathing
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
+    void TryLockExpiredNavMeshesForWrite();
 };
 
 unsigned char BSReadWriteLock_TryLockForWrite(void*);
 
-void BSPathing_TryLockExpiredNavMeshesForWrite(BSPathing* apArg1)
+void BSPathing::TryLockExpiredNavMeshesForWrite()
 {
-    BSReadWriteLock_TryLockForWrite(&apArg1->m30);
+    BSReadWriteLock_TryLockForWrite(&m30);
 }
 }   // namespace ns_BSPathing_TryLockExpiredNavMeshesForWrite
 
@@ -848,13 +849,14 @@ struct BSPathing
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
+    void UnlockExpiredNavMeshesForWrite();
 };
 
 void BSReadWriteLock_UnlockWrite(void*);
 
-void BSPathing_UnlockExpiredNavMeshesForWrite(BSPathing* apArg1)
+void BSPathing::UnlockExpiredNavMeshesForWrite()
 {
-    BSReadWriteLock_UnlockWrite(&apArg1->m30);
+    BSReadWriteLock_UnlockWrite(&m30);
 }
 }   // namespace ns_BSPathing_UnlockExpiredNavMeshesForWrite
 
@@ -866,13 +868,14 @@ struct BSPathing
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
+    void LockExpiredNavMeshesForRead();
 };
 
 void BSReadWriteLock_LockForRead(void*);
 
-void BSPathing_LockExpiredNavMeshesForRead(BSPathing* apArg1)
+void BSPathing::LockExpiredNavMeshesForRead()
 {
-    BSReadWriteLock_LockForRead(&apArg1->m30);
+    BSReadWriteLock_LockForRead(&m30);
 }
 }   // namespace ns_BSPathing_LockExpiredNavMeshesForRead
 
@@ -1593,14 +1596,15 @@ struct BSPathingSolution
 	char pad00[0x90];
 	Member90_Object CurrentPathingNodes;
 	unsigned int CurrentPathingNodes_iSize;
+    unsigned int AddPathingNodes(unsigned __int64 auiArg1);
 };
 
 void BSTArray_AppendTo_BSPathingNode(unsigned __int64, void*);
 
-unsigned int BSPathingSolution_AddPathingNodes_BSScrapArrayAllocator(BSPathingSolution* apThis, unsigned __int64 auiArg1)
+unsigned int BSPathingSolution::AddPathingNodes(unsigned __int64 auiArg1)
 {
-	BSTArray_AppendTo_BSPathingNode(auiArg1, &apThis->CurrentPathingNodes);
-	return apThis->CurrentPathingNodes_iSize - 1;
+	BSTArray_AppendTo_BSPathingNode(auiArg1, &CurrentPathingNodes);
+	return CurrentPathingNodes_iSize - 1;
 }
 }   // namespace ns_BSPathingSolution_AddPathingNodes_BSScrapArrayAllocator
 
@@ -5223,24 +5227,25 @@ struct PathSmootherRayCastBuildNodesForLargeZDelta {
     uint8_t b10;
     uint8_t unk11[0x4F];
     uint8_t b60;
+    bool CheckSegmentAgainstNavMesh(void* arStartLocation, void* arEndLocation, void* arReturnLocation, uint32_t* arfRetCost);
 };
 
 extern bool BSNavmeshRaycast_Cast_EdgeTraversal3FunctorWrapper(Pair2* p, uint8_t* b08, Triple* t);
 extern void PathSmootherAddNodeForLargeZDeltaFunctor_GenerateLocationsAndTangents(uint8_t* b10);
 
 // src: reasoned from disassembly
-bool PathSmootherRayCastBuildNodesForLargeZDelta_CheckSegmentAgainstNavMesh(PathSmootherRayCastBuildNodesForLargeZDelta* obj, void* arStartLocation, void* arEndLocation, void* arReturnLocation, uint32_t* arfRetCost) {
+bool PathSmootherRayCastBuildNodesForLargeZDelta::CheckSegmentAgainstNavMesh(void* arStartLocation, void* arEndLocation, void* arReturnLocation, uint32_t* arfRetCost) {
     *arfRetCost = 0;
     Pair2 p;
     p.a = arStartLocation;
     p.b = arEndLocation;
     Triple t;
-    t.a = &obj->EdgeFunctor;
-    t.b = &obj->b10;
-    t.c = &obj->b60;
-    bool ok = BSNavmeshRaycast_Cast_EdgeTraversal3FunctorWrapper(&p, &obj->FindMatchingEdgeFunctor, &t);
+    t.a = &EdgeFunctor;
+    t.b = &b10;
+    t.c = &b60;
+    bool ok = BSNavmeshRaycast_Cast_EdgeTraversal3FunctorWrapper(&p, &FindMatchingEdgeFunctor, &t);
     if (ok) {
-        PathSmootherAddNodeForLargeZDeltaFunctor_GenerateLocationsAndTangents(&obj->b10);
+        PathSmootherAddNodeForLargeZDeltaFunctor_GenerateLocationsAndTangents(&b10);
     }
     return ok;
 }

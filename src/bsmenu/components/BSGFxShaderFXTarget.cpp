@@ -171,6 +171,7 @@ struct BSGFxShaderFXTarget
     int ShaderFX_EnabledStates; // +0x8c
     uint8_t pad90[0x1c];
     int eBackgroundColorType; // +0xac
+    int EnableShadedBackground(NiColor* apArg2, float apArg3);
 };
 
 struct NiColor
@@ -181,19 +182,19 @@ struct NiColor
 };
 
 
-int BSGFxShaderFXTarget_EnableShadedBackground_NiColor(BSGFxShaderFXTarget* apArg1, NiColor* apArg2, float apArg3)
+int BSGFxShaderFXTarget::EnableShadedBackground(NiColor* apArg2, float apArg3)
 {
-    apArg1->eBackgroundColorType = 4;
-    apArg1->ShaderFX_BackgroundColor_r = apArg2->r;
-    apArg1->ShaderFX_BackgroundColor_g = apArg2->g;
+    eBackgroundColorType = 4;
+    ShaderFX_BackgroundColor_r = apArg2->r;
+    ShaderFX_BackgroundColor_g = apArg2->g;
     int value = apArg2->b;
-    apArg1->ShaderFX_BackgroundColor_a = 0;
-    apArg1->ShaderFX_BackgroundColor_b = value;
-    (&apArg1->ShaderFX_BackgroundQuad_m_left)[0] = (1.0f - apArg3) * 0.5f;
-    apArg1->ShaderFX_BackgroundQuad_m_right = 1.0f - ((1.0f - apArg3) * 0.5f);
-    apArg1->ShaderFX_BackgroundQuad_m_top = (1.0f - apArg3) * 0.5f;
-    (&apArg1->ShaderFX_BackgroundQuad_m_bottom)[0] = 1.0f - ((1.0f - apArg3) * 0.5f);
-    apArg1->ShaderFX_EnabledStates |= 1;
+    ShaderFX_BackgroundColor_a = 0;
+    ShaderFX_BackgroundColor_b = value;
+    (&ShaderFX_BackgroundQuad_m_left)[0] = (1.0f - apArg3) * 0.5f;
+    ShaderFX_BackgroundQuad_m_right = 1.0f - ((1.0f - apArg3) * 0.5f);
+    ShaderFX_BackgroundQuad_m_top = (1.0f - apArg3) * 0.5f;
+    (&ShaderFX_BackgroundQuad_m_bottom)[0] = 1.0f - ((1.0f - apArg3) * 0.5f);
+    ShaderFX_EnabledStates |= 1;
     return value;
 }
 }   // namespace ns_BSGFxShaderFXTarget_EnableShadedBackground_NiColor
@@ -275,6 +276,7 @@ struct BSGFxShaderFXTarget
 {
 	char pad00[0xa8];
 	unsigned int eHUDColorType;
+    void CreateAndSetFiltersToHUD(unsigned int auiArg1, float afArg2);
 };
 
 struct Localm28
@@ -285,12 +287,12 @@ struct Localm28
 void BSGFxShaderFXTarget_GetColorMultipliersFromType(BSGFxShaderFXTarget*, void*);
 void BSGFxShaderFXTarget_EnableColorMultipliers(BSGFxShaderFXTarget*, void*, float);
 
-void BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(BSGFxShaderFXTarget* apThis, unsigned int auiArg1, float afArg2)
+void BSGFxShaderFXTarget::CreateAndSetFiltersToHUD(unsigned int auiArg1, float afArg2)
 {
 	Localm28 kLocalm28;
-	apThis->eHUDColorType = (unsigned int)auiArg1;
-	BSGFxShaderFXTarget_GetColorMultipliersFromType(apThis, &kLocalm28);
-	BSGFxShaderFXTarget_EnableColorMultipliers(apThis, &kLocalm28, afArg2);
+	eHUDColorType = (unsigned int)auiArg1;
+	BSGFxShaderFXTarget_GetColorMultipliersFromType(this, &kLocalm28);
+	BSGFxShaderFXTarget_EnableColorMultipliers(this, &kLocalm28, afArg2);
 }
 }   // namespace ns_BSGFxShaderFXTarget_CreateAndSetFiltersToHUD
 
@@ -300,13 +302,14 @@ struct BSGFxShaderFXTarget
 {
 	char pad00[0xa8];
 	unsigned int eHUDColorType;
+    void CreateAndSetFiltersToColor();
 };
 void BSGFxShaderFXTarget_EnableColorMultipliers(BSGFxShaderFXTarget* apThis);
 
-void BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(BSGFxShaderFXTarget* apThis)
+void BSGFxShaderFXTarget::CreateAndSetFiltersToColor()
 {
-	apThis->eHUDColorType = 7;
-	BSGFxShaderFXTarget_EnableColorMultipliers(apThis);
+	eHUDColorType = 7;
+	BSGFxShaderFXTarget_EnableColorMultipliers(this);
 }
 }   // namespace ns_BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor
 
@@ -326,17 +329,18 @@ void BSGFxShaderFXTarget_EnableColorMultipliers(void* target, Color4f* color, fl
 struct BSGFxShaderFXTarget {
     uint8_t unk00[0xa8];
     int eHUDColorType;
+    void CreateAndSetFiltersToColor(uint8_t r, uint8_t g, uint8_t b, float alpha);
 };
 
-void BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint(BSGFxShaderFXTarget* target, uint8_t r, uint8_t g, uint8_t b, float alpha)
+void BSGFxShaderFXTarget::CreateAndSetFiltersToColor(uint8_t r, uint8_t g, uint8_t b, float alpha)
 {
     float scale = real_3b808081;
     Color4f color;
     color.r = (float)r * scale;
-    target->eHUDColorType = 7;
+    eHUDColorType = 7;
     color.g = (float)g * scale;
     color.b = (float)b * scale;
-    BSGFxShaderFXTarget_EnableColorMultipliers(target, &color, alpha);
+    BSGFxShaderFXTarget_EnableColorMultipliers(this, &color, alpha);
 }
 }   // namespace ns_BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint
 

@@ -1703,6 +1703,7 @@ struct CombatCoveredPath
 	float WaitTimer_fTargetTime;
 	char pad30[0x10];
 	unsigned int eInternalState;
+    void RetryPath();
 };
 
 extern float AITimer_fTimer;
@@ -1711,36 +1712,36 @@ void CombatPath_SetState(CombatCoveredPath*, unsigned int);
 unsigned char CombatPath_StartRetryWaitTimer(CombatCoveredPath*);
 void CombatCoveredPath_Repath(CombatCoveredPath*);
 
-void CombatCoveredPath_RetryPath(CombatCoveredPath* apThis)
+void CombatCoveredPath::RetryPath()
 {
-	if (apThis->eInternalState != 9)
+	if (eInternalState != 9)
 	{
 	unsigned char canRetryPath = CombatPath_CanRetryPath();
 	if (!(unsigned char)canRetryPath)
 	{
-	CombatPath_SetState(apThis, 6);
-	apThis->eInternalState = 6;
+	CombatPath_SetState(this, 6);
+	eInternalState = 6;
 	return;
 	}
 	}
-	if (apThis->eInternalState == 7)
+	if (eInternalState == 7)
 	{
-	unsigned char startRetryWaitTimer = CombatPath_StartRetryWaitTimer(apThis);
+	unsigned char startRetryWaitTimer = CombatPath_StartRetryWaitTimer(this);
 	unsigned int v0 = (unsigned char)startRetryWaitTimer ? 9 : 6;
 	unsigned int u142;
 	u142 = 6;
 	if ((v0) != 6)
 	{
-	u142 = apThis->eState;
+	u142 = eState;
 	}
-	CombatPath_SetState(apThis, u142);
-	apThis->eInternalState = v0;
+	CombatPath_SetState(this, u142);
+	eInternalState = v0;
 	return;
 	}
-	float f282 = AITimer_fTimer - apThis->WaitTimer_fStartTime;
-	if ((f282) >= apThis->WaitTimer_fTargetTime)
+	float f282 = AITimer_fTimer - WaitTimer_fStartTime;
+	if ((f282) >= WaitTimer_fTargetTime)
 	{
-	CombatCoveredPath_Repath(apThis);
+	CombatCoveredPath_Repath(this);
 	}
 }
 }   // namespace ns_CombatCoveredPath_RetryPath
@@ -2014,15 +2015,16 @@ struct CombatCoveredPath
 {
     uint8_t unk00[0x40];
     uint32_t eInternalState;  // 0x40
+    void SetStates(void* source, uint32_t value);
 };
 
 void CombatPath_SetState(CombatCoveredPath* record, void* source);
 
 // Fills the record from source, then stores value at 0x40.
-void CombatCoveredPath_SetStates(CombatCoveredPath* record, void* source, uint32_t value)
+void CombatCoveredPath::SetStates(void* source, uint32_t value)
 {
-    CombatPath_SetState(record, source);
-    record->eInternalState = value;
+    CombatPath_SetState(this, source);
+    eInternalState = value;
 }
 }   // namespace ns_CombatCoveredPath_SetStates
 
@@ -9043,17 +9045,18 @@ struct HashMap {
 struct CombatCoverSearch {
     uint8_t pad[0xd8];
     HashMap map;
+    bool AddCoverKey(uint32_t key);
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, int flag);
 bool BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* m, void* buckets, uint32_t hash, uint32_t* a, uint32_t* b, uint8_t* c);
 void BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(HashMap* m);
 
-bool CombatCoverSearch_AddCoverKey(CombatCoverSearch* self, uint32_t key)
+bool CombatCoverSearch::AddCoverKey(uint32_t key)
 {
     uint32_t hash;
     uint8_t found;
-    HashMap* m = &self->map;
+    HashMap* m = &map;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t h = hash;
     bool ok = BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(m, m->buckets, h, &key, &key, &found);
@@ -13233,12 +13236,13 @@ namespace ns_CombatCoveredPathParameters_QStopDistance {
 struct CombatCoveredPathParameters {
     char unk00[0x4];
     float fStopDistance;  // 4
+    float QStopDistance() const;
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-float CombatCoveredPathParameters_QStopDistance(const CombatCoveredPathParameters* holder)
+float CombatCoveredPathParameters::QStopDistance() const
 {
-    return holder->fStopDistance;
+    return fStopDistance;
 }
 }   // namespace ns_CombatCoveredPathParameters_QStopDistance
 
@@ -13250,12 +13254,13 @@ struct CombatState {
     bool bTargetLost;  // 21
     char unk22[0x1];
     bool bTargetSuspected;  // 23
+    bool QTargetUnknown() const;
 };
 
 // src: reasoned name. Whether the record is enabled and not blocked.
-bool CombatState_QTargetUnknown(const CombatState* record)
+bool CombatState::QTargetUnknown() const
 {
-    if (record->bTargetLost && !record->bTargetSuspected) {
+    if (bTargetLost && !bTargetSuspected) {
         return true;
     }
     return false;
@@ -13281,12 +13286,13 @@ namespace ns_CombatCoverSearchData_QThreatLocation {
 struct CombatCoverSearchData {
     char unk00[0x3c];
     char member[1];  // 3c
+    void* QThreatLocation();
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatCoverSearchData_QThreatLocation(CombatCoverSearchData* owner)
+void* CombatCoverSearchData::QThreatLocation()
 {
-    return owner->member;
+    return member;
 }
 }   // namespace ns_CombatCoverSearchData_QThreatLocation
 
@@ -13309,12 +13315,13 @@ namespace ns_CombatSuppressiveFireRequest_QThreatLocation {
 struct CombatSuppressiveFireRequest {
     char unk00[0x2c];
     char member[1];  // 2c
+    void* QThreatLocation();
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatSuppressiveFireRequest_QThreatLocation(CombatSuppressiveFireRequest* owner)
+void* CombatSuppressiveFireRequest::QThreatLocation()
 {
-    return owner->member;
+    return member;
 }
 }   // namespace ns_CombatSuppressiveFireRequest_QThreatLocation
 
@@ -13340,14 +13347,15 @@ struct CombatSuppressiveFireBehavior {
     char unk0C[0x10];
     uint32_t hSuppressor;   // 1C
     uint32_t hRequester;  // 20
+    bool QValid();
 };
 
 // src: reasoned name. Whether there is something and room for one item (two when the counts differ).
-bool CombatSuppressiveFireBehavior_QValid(CombatSuppressiveFireBehavior* buffer)
+bool CombatSuppressiveFireBehavior::QValid()
 {
-    if (buffer->hSuppressor) {
-        uint32_t needed = (buffer->hSuppressor != buffer->hRequester) + 1;
-        if (buffer->m_uiRefCount >= needed) {
+    if (hSuppressor) {
+        uint32_t needed = (hSuppressor != hRequester) + 1;
+        if (m_uiRefCount >= needed) {
             return true;
         }
     }
@@ -15114,15 +15122,16 @@ struct CombatPathingSearchPolicyCovered {
     char unk00[0x18];
     NiPoint3 Start;  // 18
     float fDirection;        // 24
+    void SetData(const NiPoint3* position, const void* direction);
 };
 
 // src: reasoned name. Sets the position and the heading from the direction.
-void CombatPathingSearchPolicyCovered_SetData(CombatPathingSearchPolicyCovered* object, const NiPoint3* position, const void* direction)
+void CombatPathingSearchPolicyCovered::SetData(const NiPoint3* position, const void* direction)
 {
-    object->Start.x = position->x;
-    object->Start.y = position->y;
-    object->Start.z = position->z;
-    object->fDirection = NiPoint3_GetZAngleFromVector(direction);
+    Start.x = position->x;
+    Start.y = position->y;
+    Start.z = position->z;
+    fDirection = NiPoint3_GetZAngleFromVector(direction);
 }
 }   // namespace ns_CombatPathingSearchPolicyCovered_SetData
 

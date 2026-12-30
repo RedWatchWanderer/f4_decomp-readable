@@ -715,24 +715,25 @@ struct TableRecord {
 struct RuleSet {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
+    uint32_t InsertNewData(uint16_t key);
 };
 
 void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Insert(RuleSet* table, uint32_t index);
 
 // Finds where a key belongs in the sorted table, makes room for it and stores
 // the key in the new record. Returns the record index.
-uint32_t BGSInstanceNamingRules_RuleSet_InsertNewData(RuleSet* table, uint16_t key)
+uint32_t RuleSet::InsertNewData(uint16_t key)
 {
     uint32_t index = 0;
 
-    for (; index < table->base.size; ++index)
+    for (; index < base.size; ++index)
     {
-        if (((TableRecord*)table->allocator.data)[index].key > key)
+        if (((TableRecord*)allocator.data)[index].key > key)
             break;
     }
 
-    BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Insert(table, index);
-    ((TableRecord*)table->allocator.data)[index].key = key;
+    BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Insert(this, index);
+    ((TableRecord*)allocator.data)[index].key = key;
     return index;
 }
 }   // namespace ns_BGSInstanceNamingRules_RuleSet_InsertNewData
@@ -2288,12 +2289,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int BGSInstanceNamingRules_lambda_24a47a5a_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_24a47a5a(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && BGSInstanceNamingRules_lambda_24a47a5a_operator_call(context, item) == 0) {
             break;
@@ -2521,6 +2523,7 @@ struct BGSInstanceNamingRules
         group = &groups[index];
         return true;
     }
+    void ForEachRuleSet();
 };
 
 void BGSKeywordForm_dtor(KeywordComponent* keywords);
@@ -2548,11 +2551,11 @@ inline void ClearEntries(RuleSet& group)
     }
 }
 
-void BGSInstanceNamingRules_ForEachRuleSet_lambda_d40a7e52(BGSInstanceNamingRules* form)
+void BGSInstanceNamingRules::ForEachRuleSet()
 {
     uint32_t index = 0;
     RuleSet* group;
-    while (form->GetGroup(index, group))
+    while (GetGroup(index, group))
     {
         ClearEntries(*group);
         ++index;

@@ -309,18 +309,19 @@ struct CombatBehaviorAcquireItem
 	CombatAcquireObject Item;
 	Member38_Object k38;
 	Member40_Object k40;
+    void SaveGame(unsigned __int64 auiArg1);
 };
 
 void CombatObjectT_Save_CombatObject(unsigned __int64, unsigned __int64);
 void CombatAcquireObject_SaveGame(void*, unsigned __int64);
 void AITimer_SaveGame(void*, unsigned __int64);
 
-void CombatBehaviorAcquireItem_SaveGame(CombatBehaviorAcquireItem* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorAcquireItem::SaveGame(unsigned __int64 auiArg1)
 {
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spPath);
-	CombatAcquireObject_SaveGame(&apThis->Item, auiArg1);
-	AITimer_SaveGame(&apThis->k40, auiArg1);
-	AITimer_SaveGame(&apThis->k38, auiArg1);
+	CombatObjectT_Save_CombatObject(auiArg1, spPath);
+	CombatAcquireObject_SaveGame(&Item, auiArg1);
+	AITimer_SaveGame(&k40, auiArg1);
+	AITimer_SaveGame(&k38, auiArg1);
 }
 }   // namespace ns_CombatBehaviorAcquireItem_SaveGame
 
@@ -417,15 +418,16 @@ struct CombatBehaviorAcquireFurniture
 	unsigned __int64 spPath;
 	char pad08[0x8];
 	Member10_Object k10;
+    void SaveGame(unsigned __int64 auiArg1);
 };
 
 void CombatObjectT_Save_CombatObject(unsigned __int64, unsigned __int64);
 void CombatAcquireObject_SaveGame(void*, unsigned __int64);
 
-void CombatBehaviorAcquireFurniture_SaveGame(CombatBehaviorAcquireFurniture* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorAcquireFurniture::SaveGame(unsigned __int64 auiArg1)
 {
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spPath);
-	CombatAcquireObject_SaveGame(&apThis->k10, auiArg1);
+	CombatObjectT_Save_CombatObject(auiArg1, spPath);
+	CombatAcquireObject_SaveGame(&k10, auiArg1);
 }
 }   // namespace ns_CombatBehaviorAcquireFurniture_SaveGame
 
@@ -3091,6 +3093,7 @@ struct CombatBehaviorStack
     void* pBuffer; // +0x0
     uint8_t pad8[0x4];
     int uiSize; // +0xc
+    void Deallocate();
 };
 
 struct Object2
@@ -3113,9 +3116,9 @@ struct Object4
     int m8; // +0x8
 };
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorAcquireItem(CombatBehaviorStack* apArg1)
+void CombatBehaviorStack::Deallocate()
 {
-    Object2* sub = (Object2*)((uint8_t*)apArg1->pBuffer + ((unsigned __int64)(unsigned int)(apArg1->uiSize - 0x48)));
+    Object2* sub = (Object2*)((uint8_t*)pBuffer + ((unsigned __int64)(unsigned int)(uiSize - 0x48)));
     if (sub->m18 != 0)
     {
         Object3* value2 = sub->m18;
@@ -3133,7 +3136,7 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorAcquireItem(CombatBehaviorStac
             value3->vf1();
         }
     }
-    apArg1->uiSize += -0x48;
+    uiSize += -0x48;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAcquireItem
 
@@ -3155,20 +3158,21 @@ struct CombatBehaviorStack
     uint8_t* pBuffer;
     uint32_t uiBufferSize;
     uint32_t uiSize;
+    void Deallocate();
 };
 
 AllocHeader* BSTSingletonImplicit_QInstance_CombatBehaviorContextAcquireObject();
 void CombatBehaviorContextAcquireObject_dtor(uint8_t* address);
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorContextAcquireObject(CombatBehaviorStack* region)
+void CombatBehaviorStack::Deallocate()
 {
     AllocHeader* header = BSTSingletonImplicit_QInstance_CombatBehaviorContextAcquireObject();
     uint32_t blockSize = (header->alignedSize + 3) & 0xfffffffc;
     blockSize += 0x68;
-    uint32_t offset = region->uiSize - blockSize;
-    CombatBehaviorContextAcquireObject_dtor(region->pBuffer + offset);
+    uint32_t offset = uiSize - blockSize;
+    CombatBehaviorContextAcquireObject_dtor(pBuffer + offset);
     uint32_t aligned = (blockSize + 3) & 0xfffffffc;
-    region->uiSize -= aligned;
+    uiSize -= aligned;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextAcquireObject
 
@@ -8814,11 +8818,13 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextAcquireObject
 
 // @f4 0x1410d8d00
 namespace ns_CombatBehaviorContextAcquireObject_QHasSecondaryObject {
-struct CombatBehaviorContextAcquireObject { unsigned char unknown[0x48]; float value; };
+    struct CombatBehaviorContextAcquireObject { unsigned char unknown[0x48]; float value;
+    bool QHasSecondaryObject() const;
+};
 
-bool CombatBehaviorContextAcquireObject_QHasSecondaryObject(const CombatBehaviorContextAcquireObject* self)
+bool CombatBehaviorContextAcquireObject::QHasSecondaryObject() const
 {
-    return !(self->value < 0.0f);
+    return !(value < 0.0f);
 }
 }   // namespace ns_CombatBehaviorContextAcquireObject_QHasSecondaryObject
 
@@ -9151,20 +9157,21 @@ struct CombatBehaviorContextAcquireObject
 	unsigned int u20;
 	unsigned int u24;
 	unsigned int Object_fAngle;
+    void SetObject(CombatAcquireObject* apArg1);
 };
 
 void BGSObjectInstance_operator_assign(void*, void*);
 
-void CombatBehaviorContextAcquireObject_SetObject(CombatBehaviorContextAcquireObject* apThis, CombatAcquireObject* apArg1)
+void CombatBehaviorContextAcquireObject::SetObject(CombatAcquireObject* apArg1)
 {
-	apThis->u0 = apArg1->u0;
-	BGSObjectInstance_operator_assign(&apThis->k8, &apArg1->k8);
-	apThis->u18 = apArg1->u18;
-	apThis->u1c = apArg1->u1c;
-	apThis->u20 = apArg1->u20;
-	apThis->u24 = apArg1->u24;
+	u0 = apArg1->u0;
+	BGSObjectInstance_operator_assign(&k8, &apArg1->k8);
+	u18 = apArg1->u18;
+	u1c = apArg1->u1c;
+	u20 = apArg1->u20;
+	u24 = apArg1->u24;
 	unsigned int u282 = apArg1->fAngle;
-	apThis->Object_fAngle = u282;
+	Object_fAngle = u282;
 }
 }   // namespace ns_CombatBehaviorContextAcquireObject_SetObject
 
@@ -9206,20 +9213,21 @@ struct CombatBehaviorContextAcquireObject
 	unsigned int SecondaryObject_Location_y;
 	unsigned int SecondaryObject_Location_z;
 	unsigned int SecondaryObject_fAngle;
+    void SetSecondaryObject(CombatAcquireObject* apArg1);
 };
 
 void BGSObjectInstance_operator_assign(void*, void*);
 
-void CombatBehaviorContextAcquireObject_SetSecondaryObject(CombatBehaviorContextAcquireObject* apThis, CombatAcquireObject* apArg1)
+void CombatBehaviorContextAcquireObject::SetSecondaryObject(CombatAcquireObject* apArg1)
 {
-	apThis->SecondaryObject_hRef = apArg1->hRef;
-	BGSObjectInstance_operator_assign(&apThis->SecondaryObject_Object, &apArg1->Object);
-	apThis->SecondaryObject_fRadius = apArg1->fRadius;
-	apThis->SecondaryObject_Location_x = apArg1->Location_x;
-	apThis->SecondaryObject_Location_y = apArg1->Location_y;
-	apThis->SecondaryObject_Location_z = apArg1->Location_z;
+	SecondaryObject_hRef = apArg1->hRef;
+	BGSObjectInstance_operator_assign(&SecondaryObject_Object, &apArg1->Object);
+	SecondaryObject_fRadius = apArg1->fRadius;
+	SecondaryObject_Location_x = apArg1->Location_x;
+	SecondaryObject_Location_y = apArg1->Location_y;
+	SecondaryObject_Location_z = apArg1->Location_z;
 	unsigned int u282 = apArg1->fAngle;
-	apThis->SecondaryObject_fAngle = u282;
+	SecondaryObject_fAngle = u282;
 }
 }   // namespace ns_CombatBehaviorContextAcquireObject_SetSecondaryObject
 

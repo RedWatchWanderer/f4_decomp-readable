@@ -934,6 +934,7 @@ struct BSPathingSolution
 	Member90_Object CurrentPathingNodes;
 	unsigned char uac;
 	unsigned char uad;
+    void CopyTo(Arg1* apArg1);
 };
 
 struct Member8_Arg1
@@ -961,16 +962,16 @@ extern __declspec(thread) unsigned int etMemContextS;
 void BSTArray_CopyTo_BSVirtualPathingNode(void*, void*);
 void BSTArray_CopyTo_BSPathingNode_CombatPathBuilder(void*, void*);
 
-void BSPathingSolution_CopyTo(BSPathingSolution* apThis, Arg1* apArg1)
+void BSPathingSolution::CopyTo(Arg1* apArg1)
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x4a;
-	apArg1->u88 = apThis->u88;
-	apArg1->u8c = apThis->u8c;
-	apArg1->uac = (unsigned char)apThis->uac;
-	apArg1->uad = (unsigned char)apThis->uad;
-	BSTArray_CopyTo_BSVirtualPathingNode(&apThis->VirtualPathingNodes, &apArg1->k8);
-	BSTArray_CopyTo_BSPathingNode_CombatPathBuilder(&apThis->CurrentPathingNodes, &apArg1->k90);
+	apArg1->u88 = u88;
+	apArg1->u8c = u8c;
+	apArg1->uac = (unsigned char)uac;
+	apArg1->uad = (unsigned char)uad;
+	BSTArray_CopyTo_BSVirtualPathingNode(&VirtualPathingNodes, &apArg1->k8);
+	BSTArray_CopyTo_BSPathingNode_CombatPathBuilder(&CurrentPathingNodes, &apArg1->k90);
 	etMemContextS = v0;
 }
 }   // namespace ns_BSPathingSolution_CopyTo
@@ -1733,16 +1734,17 @@ struct BSPathingStreamWrite {
     virtual void vfn2() = 0;
     virtual void vfn3() = 0;
     virtual void vfn4(uint32_t n) = 0;
+    bool Write(Arg2* arVal);
 };
 
 extern void BSPathingNode_Write(Item48* it, BSPathingStreamWrite* obj);
 
 // src: reasoned from disassembly
-bool BSPathingStreamWrite_Write_BSTArray_BSPathingNode_BSScrapArrayAllocator(BSPathingStreamWrite* obj, Arg2* arVal) {
+bool BSPathingStreamWrite::Write(Arg2* arVal) {
     uint32_t n = arVal->count;
-    obj->vfn4(n);
+    vfn4(n);
     for (uint32_t i = 0; i < n; ++i) {
-        BSPathingNode_Write(&arVal->items[i], obj);
+        BSPathingNode_Write(&arVal->items[i], this);
     }
     return true;
 }
@@ -2746,14 +2748,15 @@ struct Array {
 struct BSPathingSolution {
     uint8_t pad0[0x90];
     Array CurrentPathingNodes;
+    BSPathingNode* GetLastNode();
 };
 
-BSPathingNode* BSPathingSolution_GetLastNode(BSPathingSolution* container)
+BSPathingNode* BSPathingSolution::GetLastNode()
 {
-    if (container->CurrentPathingNodes.Empty()) {
+    if (CurrentPathingNodes.Empty()) {
         return nullptr;
     }
-    return container->CurrentPathingNodes.Last();
+    return CurrentPathingNodes.Last();
 }
 }   // namespace ns_BSPathingSolution_GetLastNode
 

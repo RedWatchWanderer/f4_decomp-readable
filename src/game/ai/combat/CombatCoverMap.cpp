@@ -224,13 +224,14 @@ struct CombatCoverSegment
 	unsigned __int64 pCoverLocation;
 	float fStart;
 	float fEnd;
+    void SetData(float afArg1, float afArg2, unsigned __int64 auiArg3);
 };
 
-void CombatCoverSegment_SetData(CombatCoverSegment* apThis, float afArg1, float afArg2, unsigned __int64 auiArg3)
+void CombatCoverSegment::SetData(float afArg1, float afArg2, unsigned __int64 auiArg3)
 {
-	apThis->fStart = afArg1;
-	apThis->fEnd = afArg2;
-	apThis->pCoverLocation = auiArg3;
+	fStart = afArg1;
+	fEnd = afArg2;
+	pCoverLocation = auiArg3;
 }
 }   // namespace ns_CombatCoverSegment_SetData
 
@@ -2423,10 +2424,11 @@ struct CombatCoverLocation {
     uint64_t unk58;
     uint64_t unk60;
     uint8_t unk68;
+    void* QCoverEdgeSegment();
 };
 
-void* CombatCoverLocation_QCoverEdgeSegment(CombatCoverLocation* self) {
-    return &self->unk68;
+void* CombatCoverLocation::QCoverEdgeSegment() {
+    return &unk68;
 }
 }   // namespace ns_CombatCoverLocation_QCoverEdgeSegment
 
@@ -2474,12 +2476,13 @@ namespace ns_CombatCoverLocation_QCoverOffset {
 struct CombatCoverLocation {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8;
     float fCoverOffset;
+    float QCoverOffset();
 };
 
 // src: reasoned - field accessor at offset 0xb0
-float CombatCoverLocation_QCoverOffset(CombatCoverLocation* self)
+float CombatCoverLocation::QCoverOffset()
 {
-    return self->fCoverOffset;
+    return fCoverOffset;
 }
 }   // namespace ns_CombatCoverLocation_QCoverOffset
 
@@ -2488,12 +2491,13 @@ namespace ns_CombatCoverSearch_QCurrentCoverOffset {
 struct CombatCoverSearch {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160;
     float fCurrentCoverOffset;
+    float QCurrentCoverOffset();
 };
 
 // src: reasoned - field accessor at offset 0x168
-float CombatCoverSearch_QCurrentCoverOffset(CombatCoverSearch* self)
+float CombatCoverSearch::QCurrentCoverOffset()
 {
-    return self->fCurrentCoverOffset;
+    return fCurrentCoverOffset;
 }
 }   // namespace ns_CombatCoverSearch_QCurrentCoverOffset
 
@@ -2509,10 +2513,11 @@ struct CombatCoverEdge {
     uint64_t unk30;
     uint32_t Normal_z;
     uint8_t unk3C;
+    void* QEdgeVector();
 };
 
-void* CombatCoverEdge_QEdgeVector(CombatCoverEdge* self) {
-    return &self->unk3C;
+void* CombatCoverEdge::QEdgeVector() {
+    return &unk3C;
 }
 }   // namespace ns_CombatCoverEdge_QEdgeVector
 
@@ -2542,12 +2547,13 @@ bool CombatCoverData_QFlag(void* self, unsigned short mask) {
 namespace ns_CombatCoverSegment_QFree {
 struct CombatCoverSegment {
     void* pCoverLocation;
+    bool QFree();
 };
 
 // src: reasoned — true when the pointer field is null
-bool CombatCoverSegment_QFree(CombatCoverSegment* self)
+bool CombatCoverSegment::QFree()
 {
-    return !self->pCoverLocation;
+    return !pCoverLocation;
 }
 }   // namespace ns_CombatCoverSegment_QFree
 
@@ -2646,12 +2652,13 @@ namespace ns_CombatCoverEdgeSegment_QOffset {
 struct CombatCoverEdgeSegment {
     void* f00;
     float value;
+    float QOffset(unsigned int index);
 };
 
 // src: reasoned — indexed float array read
-float CombatCoverEdgeSegment_QOffset(CombatCoverEdgeSegment* self, unsigned int index)
+float CombatCoverEdgeSegment::QOffset(unsigned int index)
 {
-    return (&self->value)[index];
+    return (&value)[index];
 }
 }   // namespace ns_CombatCoverEdgeSegment_QOffset
 

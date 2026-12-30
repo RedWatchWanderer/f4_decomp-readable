@@ -1427,19 +1427,20 @@ struct CompilerToken { int type; int pad; unsigned long long value; };
 struct CompilerLexer {
   char pad0[0x58]; unsigned int m_lineNumber; unsigned int m_lastLineNumber;
   CompilerToken m_curToken; CompilerToken m_nextToken;
+    void readToken();
 };
 CompilerToken* hkbInternal_hks_CompilerLexer_getToken(CompilerLexer* lexer, CompilerToken* out);
-void hkbInternal_hks_CompilerLexer_readToken(CompilerLexer* self)
+void CompilerLexer::readToken()
 {
-  self->m_lastLineNumber = self->m_lineNumber;
-  if (self->m_nextToken.type != 0x400024) {
+  m_lastLineNumber = m_lineNumber;
+  if (m_nextToken.type != 0x400024) {
     CompilerToken empty;
     empty.type = 0x400024;
-    self->m_curToken = self->m_nextToken;
-    self->m_nextToken = empty;
+    m_curToken = m_nextToken;
+    m_nextToken = empty;
   } else {
     CompilerToken tok;
-    self->m_curToken = *hkbInternal_hks_CompilerLexer_getToken(self, &tok);
+    m_curToken = *hkbInternal_hks_CompilerLexer_getToken(this, &tok);
   }
 }
 }   // namespace ns_hkbInternal_hks_CompilerLexer_readToken
@@ -1464,12 +1465,13 @@ struct CompilerLexer
 {
     uint8_t pad0[0x80];
     void* m80; // +0x80
+    void* getSourceName();
 };
 
 
-void* hkbInternal_hks_CompilerLexer_getSourceName(CompilerLexer* apArg1)
+void* CompilerLexer::getSourceName()
 {
-    return apArg1->m80;
+    return m80;
 }
 }   // namespace ns_hkbInternal_hks_CompilerLexer_getSourceName
 
@@ -1494,12 +1496,13 @@ struct CompilerLexer
 {
     uint64_t unk00; // 000
     uint64_t unk08; // 008
+    uint64_t* getCurrentTokBuffer();
 };
 
 // Returns the address of the object's field at 0x08.
-uint64_t* hkbInternal_hks_CompilerLexer_getCurrentTokBuffer(CompilerLexer* object)
+uint64_t* CompilerLexer::getCurrentTokBuffer()
 {
-    return &object->unk08;
+    return &unk08;
 }
 }   // namespace ns_hkbInternal_hks_CompilerLexer_getCurrentTokBuffer
 
@@ -1537,18 +1540,19 @@ struct CompilerToken {
 struct CompilerLexer {
     uint8_t unk00[0x70];
     CompilerToken pair;
+    CompilerToken* peekNextToken();
 };
 
 CompilerToken* hkbInternal_hks_CompilerLexer_getToken(CompilerLexer* self, CompilerToken* out);
 
-CompilerToken* hkbInternal_hks_CompilerLexer_peekNextToken(CompilerLexer* self)
+CompilerToken* CompilerLexer::peekNextToken()
 {
     CompilerToken local;
-    CompilerToken* result = hkbInternal_hks_CompilerLexer_getToken(self, &local);
-    uint64_t* dst = &self->pair.first;
+    CompilerToken* result = hkbInternal_hks_CompilerLexer_getToken(this, &local);
+    uint64_t* dst = &pair.first;
     dst[0] = result->first;
     dst[1] = result->second;
-    return &self->pair;
+    return &pair;
 }
 }   // namespace ns_hkbInternal_hks_CompilerLexer_peekNextToken
 

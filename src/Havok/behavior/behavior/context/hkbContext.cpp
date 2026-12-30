@@ -285,14 +285,15 @@ struct hkbCharacter {
 
 struct hkbContext {
     hkbCharacter* m_character;  // 00
+    void* getWorldUpWS() const;
 };
 
 void* hkbWorld_getUp(void* primary);
 
 // src: reasoned; hkbWorld_getUp on the primary object, or the fallback record's +0x10 value. Name unknown.
-void* hkbContext_getWorldUpWS(const hkbContext* handle)
+void* hkbContext::getWorldUpWS() const
 {
-    hkbCharacter* inner = handle->m_character;
+    hkbCharacter* inner = m_character;
     void* primary = inner->m_world;
     if (primary) {
         return hkbWorld_getUp(primary);
@@ -326,6 +327,7 @@ struct hkbContext
     uint8_t pad0[0x50];
     void* m_physicsInterface; // +0x50
     void* m_attachmentManager; // +0x58
+    void setPhysicsInterface(void* apArg2);
 };
 
 
@@ -374,20 +376,20 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbContext_setPhysicsInterface(hkbContext* apArg1, void* apArg2)
+void hkbContext::setPhysicsInterface(void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->m_physicsInterface != 0)
+    if (m_physicsInterface != 0)
     {
-        HkRemoveReference(apArg1->m_physicsInterface);
+        HkRemoveReference(m_physicsInterface);
     }
-    (&apArg1->m_physicsInterface)[0] = apArg2;
-    if (apArg1->m_attachmentManager != 0)
+    (&m_physicsInterface)[0] = apArg2;
+    if (m_attachmentManager != 0)
     {
-        hkbAttachmentManager_setPhysicsInterface(apArg1->m_attachmentManager, apArg2);
+        hkbAttachmentManager_setPhysicsInterface(m_attachmentManager, apArg2);
     }
 }
 }   // namespace ns_hkbContext_setPhysicsInterface

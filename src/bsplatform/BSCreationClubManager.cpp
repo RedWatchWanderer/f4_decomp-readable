@@ -1521,15 +1521,16 @@ extern "C" void BSPlatform_BSBethesdaPlatform_DeleteRequest(void* manager, unsig
 struct BSCreationClubManager
 {
     void* manager;
+    void OnUpdateCreation(unsigned long long a_id, void* a_unused, void* a_response, void* a_extra);
 };
 
 // Finishes the request a_id: runs the callback if one is registered, then drops
 // the request from the manager.  src: RTTI (the cast in the original).
-void BSPlatform_BSCreationClubManager_OnUpdateCreation(BSCreationClubManager* a_self, unsigned long long a_id, void* a_unused,
+void BSCreationClubManager::OnUpdateCreation(unsigned long long a_id, void* a_unused,
                  void* a_response, void* a_extra)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->manager, a_id);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(manager, a_id);
     if (base) {
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
@@ -1539,7 +1540,7 @@ void BSPlatform_BSCreationClubManager_OnUpdateCreation(BSCreationClubManager* a_
                 request->callback(result, a_id);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->manager, a_id);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(manager, a_id);
     }
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnUpdateCreation
@@ -12960,9 +12961,10 @@ namespace ns_bnet_VCCS_Fulfillment_Details_GetType {
 struct Details {
     char m_pad_0x0[0x238];
     int m_type;
+    int GetType();
 };
 
-int bnet_VCCS_Fulfillment_Details_GetType(Details* self) { return self->m_type; }
+int Details::GetType() { return m_type; }
 }   // namespace ns_bnet_VCCS_Fulfillment_Details_GetType
 
 // @f4 0x1425d62b0
@@ -12970,9 +12972,10 @@ namespace ns_bnet_VCCS_Fulfillment_Item_GetType {
 struct Item {
     char m_pad_0x0[0x270];
     int m_details_m_type;
+    int GetType();
 };
 
-int bnet_VCCS_Fulfillment_Item_GetType(Item* self) { return self->m_details_m_type; }
+int Item::GetType() { return m_details_m_type; }
 }   // namespace ns_bnet_VCCS_Fulfillment_Item_GetType
 
 // @f4 0x1425d62c0
@@ -14061,13 +14064,14 @@ struct UgcCreationInfo
     char reserved[0x1b9a];
     unsigned char m_cc_isCreationClubContent_m_data;
     unsigned char m_cc_isCreationClubContent_m_hasData;
+    void SetCreationClubContent(unsigned char value);
 };
 
 unsigned char* bnet_detail_Optional_bool_GetRefData_BSModsManager(unsigned char* slot);
 
-void bnet_UgcCreationInfo_SetCreationClubContent(UgcCreationInfo* object, unsigned char value)
+void UgcCreationInfo::SetCreationClubContent(unsigned char value)
 {
-    unsigned char* slot = &object->m_cc_isCreationClubContent_m_data;
+    unsigned char* slot = &m_cc_isCreationClubContent_m_data;
     if (slot[1])
     {
         *bnet_detail_Optional_bool_GetRefData_BSModsManager(slot) = value;
@@ -14095,13 +14099,14 @@ struct UgcFilterInfo
     char reserved[0x1250];
     unsigned char m_creationClubContent_m_data;
     unsigned char m_creationClubContent_m_hasData;
+    void SetCreationClubContent(unsigned char value);
 };
 
 unsigned char* bnet_detail_Optional_bool_GetRefData_BSModsManager(unsigned char* slot);
 
-void bnet_detail_UgcFilterInfo_SetCreationClubContent(UgcFilterInfo* object, unsigned char value)
+void UgcFilterInfo::SetCreationClubContent(unsigned char value)
 {
-    unsigned char* slot = &object->m_creationClubContent_m_data;
+    unsigned char* slot = &m_creationClubContent_m_data;
     if (slot[1])
     {
         *bnet_detail_Optional_bool_GetRefData_BSModsManager(slot) = value;
@@ -14129,13 +14134,14 @@ struct UgcCreationInfo
     char reserved[0x1b9c];
     unsigned char m_isBundle_m_data;
     unsigned char m_isBundle_m_hasData;
+    void SetIsBundle(unsigned char value);
 };
 
 unsigned char* bnet_detail_Optional_bool_GetRefData_BSModsManager(unsigned char* slot);
 
-void bnet_UgcCreationInfo_SetIsBundle(UgcCreationInfo* object, unsigned char value)
+void UgcCreationInfo::SetIsBundle(unsigned char value)
 {
-    unsigned char* slot = &object->m_isBundle_m_data;
+    unsigned char* slot = &m_isBundle_m_data;
     if (slot[1])
     {
         *bnet_detail_Optional_bool_GetRefData_BSModsManager(slot) = value;

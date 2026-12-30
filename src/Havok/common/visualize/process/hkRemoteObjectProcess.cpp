@@ -146,12 +146,13 @@ struct hkRemoteObjectProcess
     void* m_displayHandler;
     void* m_processHandler;
     Array m_listeners;  // 40
+    void addListener(void* listener);
 };
 
 // Appends a listener pointer to the owner's array, growing it by one step first when it is full.
-void hkRemoteObjectProcess_addListener(hkRemoteObjectProcess* self, void* listener)
+void hkRemoteObjectProcess::addListener(void* listener)
 {
-    Array& a = self->m_listeners;
+    Array& a = m_listeners;
     int n = a.m_capacity & 0x3fffffff;
     if (a.m_size == n)
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &a, 8);

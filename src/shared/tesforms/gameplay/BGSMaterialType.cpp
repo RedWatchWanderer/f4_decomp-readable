@@ -667,10 +667,11 @@ struct BGSMaterialType {
     uint64_t unk18;
     uint64_t unk20;
     uint8_t unk28;
+    void* GetModelForBreakableFX();
 };
 
-void* BGSMaterialType_GetModelForBreakableFX(BGSMaterialType* self) {
-    return &self->unk28;
+void* BGSMaterialType::GetModelForBreakableFX() {
+    return &unk28;
 }
 }   // namespace ns_BGSMaterialType_GetModelForBreakableFX
 
@@ -1759,10 +1760,11 @@ struct BGSMaterialType {
     uint64_t MaterialName;
     uint32_t uiMaterialID;
     uint8_t unk6C;
+    void* QMaterialColor();
 };
 
-void* BGSMaterialType_QMaterialColor(BGSMaterialType* self) {
-    return &self->unk6C;
+void* BGSMaterialType::QMaterialColor() {
+    return &unk6C;
 }
 }   // namespace ns_BGSMaterialType_QMaterialColor
 

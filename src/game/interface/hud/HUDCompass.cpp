@@ -704,16 +704,17 @@ struct HUDDataModel {
     char part[8];  // 1340
     char unk1348[0x50];
     BSSpinLock lock;  // 1398
+    void CopyOutHUDMarkerData(void* argument);
 };
 
 void BSTObjectArena_CopyTo_HUDMarkerData(void* part, void* argument) throw();  // the work done under the lock
 
 // src: reasoned name (one instance of a template). Runs 0x140a1d620 on the part at +0x1340 with the argument while
 // holding the object's lock.
-void HUDDataModel_CopyOutHUDMarkerData(HUDDataModel* owner, void* argument)
+void HUDDataModel::CopyOutHUDMarkerData(void* argument)
 {
-    BSAutoSpinLock locker(&owner->lock);
-    BSTObjectArena_CopyTo_HUDMarkerData(owner->part, argument);
+    BSAutoSpinLock locker(&lock);
+    BSTObjectArena_CopyTo_HUDMarkerData(part, argument);
 }
 }   // namespace ns_HUDDataModel_CopyOutHUDMarkerData
 

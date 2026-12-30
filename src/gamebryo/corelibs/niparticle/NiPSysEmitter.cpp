@@ -28,6 +28,7 @@ struct NiPSysEmitter
 	unsigned int m_fRadiusVar;
 	unsigned int u64;
 	unsigned int u68;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -51,23 +52,23 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void NiPSysEmitter_CopyMembers(NiPSysEmitter* apThis, Arg1* apArg1)
+void NiPSysEmitter::CopyMembers(Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
-	apArg1->u34 = apThis->u34;
-	apArg1->u38 = apThis->u38;
-	apArg1->u3c = apThis->u3c;
-	apArg1->u40 = apThis->u40;
-	apArg1->u44 = apThis->u44;
-	apArg1->u48 = apThis->u48;
-	apArg1->u4c = apThis->u4c;
-	apArg1->u50 = apThis->u50;
-	apArg1->u54 = apThis->u54;
-	apArg1->u58 = apThis->u58;
-	apArg1->u5c = apThis->u5c;
-	apArg1->u64 = apThis->u64;
-	apArg1->u68 = apThis->u68;
-	unsigned int u602 = apThis->m_fRadiusVar;
+	apArg1->u34 = u34;
+	apArg1->u38 = u38;
+	apArg1->u3c = u3c;
+	apArg1->u40 = u40;
+	apArg1->u44 = u44;
+	apArg1->u48 = u48;
+	apArg1->u4c = u4c;
+	apArg1->u50 = u50;
+	apArg1->u54 = u54;
+	apArg1->u58 = u58;
+	apArg1->u5c = u5c;
+	apArg1->u64 = u64;
+	apArg1->u68 = u68;
+	unsigned int u602 = m_fRadiusVar;
 	apArg1->u60 = u602;
 }
 }   // namespace ns_NiPSysEmitter_CopyMembers
@@ -538,11 +539,12 @@ struct NiParticlesData {
     long long unk38;
     long long unk40;
     void* m_pfRadii;
+    void* GetRadii();
 };
 
-void* NiParticlesData_GetRadii(NiParticlesData* self)
+void* NiParticlesData::GetRadii()
 {
-    return self->m_pfRadii;
+    return m_pfRadii;
 }
 }   // namespace ns_NiParticlesData_GetRadii
 
@@ -601,10 +603,11 @@ struct NiParticlesData
     int unk70;
     int unk74;
     int m_uiSubTextureOffsetCount;
+    int GetSubTextureOffsetCount() const;
 };
-int NiParticlesData_GetSubTextureOffsetCount(const NiParticlesData* record)
+int NiParticlesData::GetSubTextureOffsetCount() const
 {
-    return record->m_uiSubTextureOffsetCount;
+    return m_uiSubTextureOffsetCount;
 }
 }   // namespace ns_NiParticlesData_GetSubTextureOffsetCount
 
@@ -626,11 +629,12 @@ struct NiParticlesData {
     long long unk60;
     long long unk68;
     void* m_pucTextureIndices;
+    void* GetTextureIndices();
 };
 
-void* NiParticlesData_GetTextureIndices(NiParticlesData* self)
+void* NiParticlesData::GetTextureIndices()
 {
-    return self->m_pucTextureIndices;
+    return m_pucTextureIndices;
 }
 }   // namespace ns_NiParticlesData_GetTextureIndices
 
@@ -705,9 +709,10 @@ namespace ns_NiParticles_QModelData {
 struct NiParticles {
     char m_pad_0x0[0x160];
     void* m_spModelData;
+    void* QModelData();
 };
 
-void* NiParticles_QModelData(NiParticles* self) { return self->m_spModelData; }
+void* NiParticles::QModelData() { return m_spModelData; }
 }   // namespace ns_NiParticles_QModelData
 
 // @f4 0x141c637a0
@@ -721,12 +726,13 @@ namespace ns_NiParticleInfo_SetAge {
 struct NiParticleInfo {
     void* f000; int f008;
     float m_fAge;
+    void SetAge(float value);
 };
 
 // src: reasoned - float accessor at offset 0xc
-void NiParticleInfo_SetAge(NiParticleInfo* self, float value)
+void NiParticleInfo::SetAge(float value)
 {
-    self->m_fAge = value;
+    m_fAge = value;
 }
 }   // namespace ns_NiParticleInfo_SetAge
 
@@ -735,12 +741,13 @@ namespace ns_NiParticleInfo_SetLifeSpan {
 struct NiParticleInfo {
     void* f000; void* f008;
     float m_fLifeSpan;
+    void SetLifeSpan(float value);
 };
 
 // src: reasoned - float accessor at offset 0x10
-void NiParticleInfo_SetLifeSpan(NiParticleInfo* self, float value)
+void NiParticleInfo::SetLifeSpan(float value)
 {
-    self->m_fLifeSpan = value;
+    m_fLifeSpan = value;
 }
 }   // namespace ns_NiParticleInfo_SetLifeSpan
 

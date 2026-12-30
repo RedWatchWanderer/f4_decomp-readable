@@ -307,10 +307,11 @@ struct CombatBehaviorTreeNode {
     uint64_t unk00;
     uint64_t Name;
     void* pParent;
+    void SetParent(void* value);
 };
 
-void CombatBehaviorTreeNode_SetParent(CombatBehaviorTreeNode* self, void* value) {
-    self->pParent = value;
+void CombatBehaviorTreeNode::SetParent(void* value) {
+    pParent = value;
 }
 }   // namespace ns_CombatBehaviorTreeNode_SetParent
 

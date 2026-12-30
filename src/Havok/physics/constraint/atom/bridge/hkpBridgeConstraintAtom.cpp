@@ -15,14 +15,16 @@ public:
     uint8_t unknown000[8];
     void* callData;
     hkpConstraintData* constraintData;
+public:
+    void init(hkpConstraintData* constraintData);
 };
 
 void hkBridgeConstraintAtom_callData(class hkpConstraintData*, class hkpConstraintQueryIn const&, class hkpConstraintQueryOut&);
 
-void hkpBridgeConstraintAtom_init(hkpBridgeConstraintAtom* object, hkpConstraintData* constraintData)
+void hkpBridgeConstraintAtom::init(hkpConstraintData* constraintData)
 {
-    object->callData = &hkBridgeConstraintAtom_callData;
-    object->constraintData = constraintData;
+    callData = &hkBridgeConstraintAtom_callData;
+    this->constraintData = constraintData;
 }
 
 // @f4 0x1419e7d60

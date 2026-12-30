@@ -427,14 +427,15 @@ struct hkTrackerLayoutCalculator
 {
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
+    void setTypeSize(void* apArg2, void* apArg3);
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_insert_uint64(void*, void*, void*, void*);
 
-void hkTrackerLayoutCalculator_setTypeSize(hkTrackerLayoutCalculator* apArg1, void* apArg2, void* apArg3)
+void hkTrackerLayoutCalculator::setTypeSize(void* apArg2, void* apArg3)
 {
-    hkMapBase_insert_uint64(&apArg1->m50, hkContainerHeapAllocator_s_alloc, apArg2, apArg3);
+    hkMapBase_insert_uint64(&m50, hkContainerHeapAllocator_s_alloc, apArg2, apArg3);
 }
 }   // namespace ns_hkTrackerLayoutCalculator_setTypeSize
 

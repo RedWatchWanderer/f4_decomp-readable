@@ -62,17 +62,18 @@ struct NiBlendQuaternionInterpolator {
     float m_kQuaternionValue_m_fX;
     float m_kQuaternionValue_m_fY;
     float m_kQuaternionValue_m_fZ;
+    void CopyMembers(NiBlendQuaternionInterpolator* destination) const;
 };
 
 extern "C" void NiBlendInterpolator_CopyMembers(const NiBlendQuaternionInterpolator*, NiBlendQuaternionInterpolator*);
 
-void NiBlendQuaternionInterpolator_CopyMembers(const NiBlendQuaternionInterpolator* source, NiBlendQuaternionInterpolator* destination)
+void NiBlendQuaternionInterpolator::CopyMembers(NiBlendQuaternionInterpolator* destination) const
 {
-    NiBlendInterpolator_CopyMembers(source, destination);
-    destination->m_kQuaternionValue_m_fW = source->m_kQuaternionValue_m_fW;
-    destination->m_kQuaternionValue_m_fX = source->m_kQuaternionValue_m_fX;
-    destination->m_kQuaternionValue_m_fY = source->m_kQuaternionValue_m_fY;
-    destination->m_kQuaternionValue_m_fZ = source->m_kQuaternionValue_m_fZ;
+    NiBlendInterpolator_CopyMembers(this, destination);
+    destination->m_kQuaternionValue_m_fW = m_kQuaternionValue_m_fW;
+    destination->m_kQuaternionValue_m_fX = m_kQuaternionValue_m_fX;
+    destination->m_kQuaternionValue_m_fY = m_kQuaternionValue_m_fY;
+    destination->m_kQuaternionValue_m_fZ = m_kQuaternionValue_m_fZ;
 }
 }   // namespace ns_NiBlendQuaternionInterpolator_CopyMembers
 

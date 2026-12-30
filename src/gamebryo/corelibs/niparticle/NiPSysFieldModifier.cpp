@@ -22,6 +22,7 @@ struct NiPSysFieldModifier
 	char pad41[0x3];
 	unsigned int u44;
 	unsigned int m_fMaxDistanceSqr;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -38,15 +39,15 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void NiPSysFieldModifier_CopyMembers(NiPSysFieldModifier* apThis, Arg1* apArg1)
+void NiPSysFieldModifier::CopyMembers(Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
-	apArg1->u30 = apThis->u30;
-	apArg1->u38 = apThis->u38;
-	apArg1->u3c = apThis->u3c;
-	apArg1->u40 = (unsigned char)apThis->u40;
-	apArg1->u44 = apThis->u44;
-	unsigned int u482 = apThis->m_fMaxDistanceSqr;
+	apArg1->u30 = u30;
+	apArg1->u38 = u38;
+	apArg1->u3c = u3c;
+	apArg1->u40 = (unsigned char)u40;
+	apArg1->u44 = u44;
+	unsigned int u482 = m_fMaxDistanceSqr;
 	apArg1->u48 = u482;
 }
 }   // namespace ns_NiPSysFieldModifier_CopyMembers

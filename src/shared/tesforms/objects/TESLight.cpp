@@ -1525,9 +1525,10 @@ namespace ns_TESObjectLIGH_GetHemiShadow {
 struct TESObjectLIGH {
     char m_pad_0x0[0x154];
     unsigned data_flags;
+    unsigned GetHemiShadow();
 };
 
-unsigned TESObjectLIGH_GetHemiShadow(TESObjectLIGH* self) { return (self->data_flags >> 11) & 1; }
+unsigned TESObjectLIGH::GetHemiShadow() { return (data_flags >> 11) & 1; }
 }   // namespace ns_TESObjectLIGH_GetHemiShadow
 
 // @f4 0x140323210
@@ -1535,9 +1536,10 @@ namespace ns_TESObjectLIGH_GetIgnoreRim {
 struct TESObjectLIGH {
     char m_pad_0x0[0x154];
     unsigned data_flags;
+    unsigned GetIgnoreRim();
 };
 
-unsigned TESObjectLIGH_GetIgnoreRim(TESObjectLIGH* self) { return (self->data_flags >> 19) & 1; }
+unsigned TESObjectLIGH::GetIgnoreRim() { return (data_flags >> 19) & 1; }
 }   // namespace ns_TESObjectLIGH_GetIgnoreRim
 
 // @f4 0x140323220
@@ -1545,9 +1547,10 @@ namespace ns_TESObjectLIGH_GetIgnoreRoughness {
 struct TESObjectLIGH {
     char m_pad_0x0[0x154];
     unsigned data_flags;
+    unsigned GetIgnoreRoughness();
 };
 
-unsigned TESObjectLIGH_GetIgnoreRoughness(TESObjectLIGH* self) { return (self->data_flags >> 18) & 1; }
+unsigned TESObjectLIGH::GetIgnoreRoughness() { return (data_flags >> 18) & 1; }
 }   // namespace ns_TESObjectLIGH_GetIgnoreRoughness
 
 // @f4 0x140323230
@@ -1555,9 +1558,10 @@ namespace ns_TESObjectLIGH_GetLensFlare {
 struct TESObjectLIGH {
     char m_pad_0x0[0x1b0];
     void* pLensFlare;
+    void* GetLensFlare();
 };
 
-void* TESObjectLIGH_GetLensFlare(TESObjectLIGH* self) { return self->pLensFlare; }
+void* TESObjectLIGH::GetLensFlare() { return pLensFlare; }
 }   // namespace ns_TESObjectLIGH_GetLensFlare
 
 // @f4 0x140323240
@@ -1565,9 +1569,10 @@ namespace ns_TESObjectLIGH_GetNearDistance {
 struct TESObjectLIGH {
     char m_pad_0x0[0x160];
     float data_fNearDistance;
+    float GetNearDistance();
 };
 
-float TESObjectLIGH_GetNearDistance(TESObjectLIGH* self) { return self->data_fNearDistance; }
+float TESObjectLIGH::GetNearDistance() { return data_fNearDistance; }
 }   // namespace ns_TESObjectLIGH_GetNearDistance
 
 // @f4 0x140323250
@@ -1577,10 +1582,11 @@ struct TESObjectREFR
     unsigned __int64 unk00;
     unsigned __int64 SourceFiles;
     unsigned int iFormFlags;
+    unsigned char GetNoLandLighting() const;
 };
-unsigned char TESObjectREFR_GetNoLandLighting(const TESObjectREFR* record)
+unsigned char TESObjectREFR::GetNoLandLighting() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->iFormFlags >> 17);
+    unsigned char bits = static_cast<unsigned char>(iFormFlags >> 17);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESObjectREFR_GetNoLandLighting
@@ -1592,10 +1598,11 @@ struct TESObjectREFR
     unsigned __int64 unk00;
     unsigned __int64 SourceFiles;
     unsigned int iFormFlags;
+    unsigned char GetNoWaterLighting() const;
 };
-unsigned char TESObjectREFR_GetNoWaterLighting(const TESObjectREFR* record)
+unsigned char TESObjectREFR::GetNoWaterLighting() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->iFormFlags >> 8);
+    unsigned char bits = static_cast<unsigned char>(iFormFlags >> 8);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESObjectREFR_GetNoWaterLighting
@@ -1637,9 +1644,10 @@ namespace ns_TESObjectLIGH_GetOmniShadow {
 struct TESObjectLIGH {
     char m_pad_0x0[0x154];
     unsigned data_flags;
+    unsigned GetOmniShadow();
 };
 
-unsigned TESObjectLIGH_GetOmniShadow(TESObjectLIGH* self) { return (self->data_flags >> 12) & 1; }
+unsigned TESObjectLIGH::GetOmniShadow() { return (data_flags >> 12) & 1; }
 }   // namespace ns_TESObjectLIGH_GetOmniShadow
 
 // @f4 0x1403232b0
@@ -1647,9 +1655,10 @@ namespace ns_TESObjectLIGH_GetPortalStrict {
 struct TESObjectLIGH {
     char m_pad_0x0[0x154];
     unsigned data_flags;
+    unsigned GetPortalStrict();
 };
 
-unsigned TESObjectLIGH_GetPortalStrict(TESObjectLIGH* self) { return (self->data_flags >> 13) & 1; }
+unsigned TESObjectLIGH::GetPortalStrict() { return (data_flags >> 13) & 1; }
 }   // namespace ns_TESObjectLIGH_GetPortalStrict
 
 // @f4 0x1403232c0
@@ -1657,9 +1666,10 @@ namespace ns_TESObjectLIGH_GetPulse {
 struct TESObjectLIGH {
     char m_pad_0x0[0x154];
     unsigned data_flags;
+    unsigned GetPulse();
 };
 
-unsigned TESObjectLIGH_GetPulse(TESObjectLIGH* self) { return (self->data_flags >> 7) & 1; }
+unsigned TESObjectLIGH::GetPulse() { return (data_flags >> 7) & 1; }
 }   // namespace ns_TESObjectLIGH_GetPulse
 
 // @f4 0x1403232d0
@@ -1667,9 +1677,10 @@ namespace ns_TESObjectLIGH_GetPulseSlow {
 struct TESObjectLIGH {
     char m_pad_0x0[0x154];
     unsigned data_flags;
+    unsigned GetPulseSlow();
 };
 
-unsigned TESObjectLIGH_GetPulseSlow(TESObjectLIGH* self) { return (self->data_flags >> 8) & 1; }
+unsigned TESObjectLIGH::GetPulseSlow() { return (data_flags >> 8) & 1; }
 }   // namespace ns_TESObjectLIGH_GetPulseSlow
 
 // @f4 0x1403232e0
@@ -1680,12 +1691,13 @@ struct TESObjectLIGH
 {
 	char pad00[0x154];
 	unsigned int data_flags;
+    unsigned int GetSpecular();
 };
 
-unsigned int TESObjectLIGH_GetSpecular(TESObjectLIGH* apThis)
+unsigned int TESObjectLIGH::GetSpecular()
 {
 
-	return ~(apThis->data_flags >> 0xf) & 1;
+	return ~(data_flags >> 0xf) & 1;
 }
 }   // namespace ns_TESObjectLIGH_GetSpecular
 
@@ -1694,9 +1706,10 @@ namespace ns_TESObjectLIGH_GetSpotNonShadow {
 struct TESObjectLIGH {
     char m_pad_0x0[0x154];
     unsigned data_flags;
+    unsigned GetSpotNonShadow();
 };
 
-unsigned TESObjectLIGH_GetSpotNonShadow(TESObjectLIGH* self) { return (self->data_flags >> 14) & 1; }
+unsigned TESObjectLIGH::GetSpotNonShadow() { return (data_flags >> 14) & 1; }
 }   // namespace ns_TESObjectLIGH_GetSpotNonShadow
 
 // @f4 0x140323300
@@ -1704,9 +1717,10 @@ namespace ns_TESObjectLIGH_GetSpotShadow {
 struct TESObjectLIGH {
     char m_pad_0x0[0x154];
     unsigned data_flags;
+    unsigned GetSpotShadow();
 };
 
-unsigned TESObjectLIGH_GetSpotShadow(TESObjectLIGH* self) { return (self->data_flags >> 10) & 1; }
+unsigned TESObjectLIGH::GetSpotShadow() { return (data_flags >> 10) & 1; }
 }   // namespace ns_TESObjectLIGH_GetSpotShadow
 
 // @f4 0x140323310
@@ -1759,9 +1773,10 @@ namespace ns_TESObjectLIGH_QGodRayNearClipDistance {
 struct TESObjectLIGH {
     char m_pad_0x0[0x17c];
     float data_GodrayNearClipDistance;
+    float QGodRayNearClipDistance();
 };
 
-float TESObjectLIGH_QGodRayNearClipDistance(TESObjectLIGH* self) { return self->data_GodrayNearClipDistance; }
+float TESObjectLIGH::QGodRayNearClipDistance() { return data_GodrayNearClipDistance; }
 }   // namespace ns_TESObjectLIGH_QGodRayNearClipDistance
 
 // @f4 0x1403233a0
@@ -1769,9 +1784,10 @@ namespace ns_TESObjectLIGH_QGodRays {
 struct TESObjectLIGH {
     char m_pad_0x0[0x1b8];
     void* pGodRays;
+    void* QGodRays();
 };
 
-void* TESObjectLIGH_QGodRays(TESObjectLIGH* self) { return self->pGodRays; }
+void* TESObjectLIGH::QGodRays() { return pGodRays; }
 }   // namespace ns_TESObjectLIGH_QGodRays
 
 // @f4 0x1403233b0
@@ -1861,13 +1877,14 @@ struct NiPointLight
 	float f17c;
 	float f180;
 	float f184;
+    void SetAnimOffsets(float afArg1, float afArg2, float afArg3);
 };
 
-void NiPointLight_SetAnimOffsets(NiPointLight* apThis, float afArg1, float afArg2, float afArg3)
+void NiPointLight::SetAnimOffsets(float afArg1, float afArg2, float afArg3)
 {
-	apThis->f17c = afArg1;
-	apThis->f180 = afArg2;
-	apThis->f184 = afArg3;
+	f17c = afArg1;
+	f180 = afArg2;
+	f184 = afArg3;
 }
 }   // namespace ns_NiPointLight_SetAnimOffsets
 
@@ -2145,9 +2162,10 @@ namespace ns_TESObjectLIGH_SetSound {
 struct TESObjectLIGH {
     char m_pad_0x0[0x188];
     void* pSound;
+    void SetSound(void* v);
 };
 
-void TESObjectLIGH_SetSound(TESObjectLIGH* self, void* v) { self->pSound = v; }
+void TESObjectLIGH::SetSound(void* v) { pSound = v; }
 }   // namespace ns_TESObjectLIGH_SetSound
 
 // @f4 0x1403234a0

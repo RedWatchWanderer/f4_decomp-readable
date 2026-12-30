@@ -26873,12 +26873,14 @@ public:
 	virtual void Slot20();
 	virtual void Slot21();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
+public:
+    void clone(SPtrStub *result);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_clone(ErrorEvent *self, SPtrStub *result)
+void ErrorEvent::clone(SPtrStub *result)
 {
 	TempSPtr temp;
-	SPtrStub *made = self->MakeEvent(&temp);
+	SPtrStub *made = MakeEvent(&temp);
 	Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, made->pObject);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_clone_SPtr
@@ -27109,12 +27111,14 @@ public:
 	virtual void Slot20();
 	virtual void Slot21();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
+public:
+    void clone(SPtrStub *result);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_clone_SPtr(FocusEvent *self, SPtrStub *result)
+void FocusEvent::clone(SPtrStub *result)
 {
 	TempSPtr temp;
-	SPtrStub *made = self->MakeEvent(&temp);
+	SPtrStub *made = MakeEvent(&temp);
 	Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, made->pObject);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_clone_SPtr
@@ -27257,12 +27261,14 @@ public:
 	virtual void Slot20();
 	virtual void Slot21();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
+public:
+    void clone(SPtrStub *result);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_clone_SPtr(GestureEvent *self, SPtrStub *result)
+void GestureEvent::clone(SPtrStub *result)
 {
 	TempSPtr temp;
-	SPtrStub *made = self->MakeEvent(&temp);
+	SPtrStub *made = MakeEvent(&temp);
 	Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, made->pObject);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_clone_SPtr
@@ -27405,12 +27411,14 @@ public:
 	virtual void Slot20();
 	virtual void Slot21();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
+public:
+    void clone(SPtrStub *result);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_clone_SPtr(IOErrorEvent *self, SPtrStub *result)
+void IOErrorEvent::clone(SPtrStub *result)
 {
 	TempSPtr temp;
-	SPtrStub *made = self->MakeEvent(&temp);
+	SPtrStub *made = MakeEvent(&temp);
 	Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, made->pObject);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_clone_SPtr
@@ -27553,12 +27561,14 @@ public:
 	virtual void Slot20();
 	virtual void Slot21();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
+public:
+    void clone(SPtrStub *result);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_clone_SPtr(KeyboardEvent *self, SPtrStub *result)
+void KeyboardEvent::clone(SPtrStub *result)
 {
 	TempSPtr temp;
-	SPtrStub *made = self->MakeEvent(&temp);
+	SPtrStub *made = MakeEvent(&temp);
 	Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, made->pObject);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_clone_SPtr
@@ -27860,12 +27870,14 @@ public:
 	virtual void Slot20();
 	virtual void Slot21();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
+public:
+    void clone(SPtrStub *result);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_clone_SPtr(NetStatusEvent *self, SPtrStub *result)
+void NetStatusEvent::clone(SPtrStub *result)
 {
 	TempSPtr temp;
-	SPtrStub *made = self->MakeEvent(&temp);
+	SPtrStub *made = MakeEvent(&temp);
 	Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, made->pObject);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_clone_SPtr
@@ -28008,12 +28020,14 @@ public:
 	virtual void Slot20();
 	virtual void Slot21();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
+public:
+    void clone(SPtrStub *result);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_clone_SPtr(PressAndTapGestureEvent *self, SPtrStub *result)
+void PressAndTapGestureEvent::clone(SPtrStub *result)
 {
 	TempSPtr temp;
-	SPtrStub *made = self->MakeEvent(&temp);
+	SPtrStub *made = MakeEvent(&temp);
 	Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, made->pObject);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_clone_SPtr
@@ -28167,12 +28181,14 @@ public:
 	virtual void Slot20();
 	virtual void Slot21();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
+public:
+    void clone(SPtrStub *result);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_ProgressEvent_clone(ProgressEvent *self, SPtrStub *result)
+void ProgressEvent::clone(SPtrStub *result)
 {
 	TempSPtr temp;
-	SPtrStub *made = self->MakeEvent(&temp);
+	SPtrStub *made = MakeEvent(&temp);
 	Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, made->pObject);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_ProgressEvent_clone_SPtr
@@ -28315,12 +28331,14 @@ public:
 	virtual void Slot20();
 	virtual void Slot21();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
+public:
+    void clone(SPtrStub *result);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_clone_SPtr(StageOrientationEvent *self, SPtrStub *result)
+void StageOrientationEvent::clone(SPtrStub *result)
 {
 	TempSPtr temp;
-	SPtrStub *made = self->MakeEvent(&temp);
+	SPtrStub *made = MakeEvent(&temp);
 	Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, made->pObject);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_clone_SPtr
@@ -28538,12 +28556,14 @@ public:
 	virtual void Slot20();
 	virtual void Slot21();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
+public:
+    void clone(SPtrStub *result);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TextEvent_clone_SPtr(TextEvent *self, SPtrStub *result)
+void TextEvent::clone(SPtrStub *result)
 {
 	TempSPtr temp;
-	SPtrStub *made = self->MakeEvent(&temp);
+	SPtrStub *made = MakeEvent(&temp);
 	Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, made->pObject);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TextEvent_clone_SPtr

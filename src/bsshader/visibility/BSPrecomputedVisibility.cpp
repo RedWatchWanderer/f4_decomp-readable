@@ -236,9 +236,10 @@ namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_Resume {
 struct MultiCellVisibilityData {
     char m_pad_0x0[0x104];
     unsigned char m_value;
+    void Resume();
 };
 
-void BSPrecomputedVisibility_MultiCellVisibilityData_Resume(MultiCellVisibilityData* self) { self->m_value = 0; }
+void MultiCellVisibilityData::Resume() { m_value = 0; }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_Resume
 
 // @f4 0x1427afbe0
@@ -254,6 +255,7 @@ struct MultiCellVisibilityData
 	unsigned int u80;
 	char pad84[0x5c];
 	unsigned __int64 ue0;
+    unsigned char IsCellVisibilityActive(unsigned int auiArg1);
 };
 
 struct Type1_70
@@ -264,17 +266,17 @@ struct Type1_70
 
 unsigned char BSPrecomputedVisibility_TomeCollection_UsesCellVisibilityData(unsigned __int64);
 
-unsigned char BSPrecomputedVisibility_MultiCellVisibilityData_IsCellVisibilityActive(MultiCellVisibilityData* apThis, unsigned int auiArg1)
+unsigned char MultiCellVisibilityData::IsCellVisibilityActive(unsigned int auiArg1)
 {
-	unsigned __int64 ue02 = apThis->ue0;
+	unsigned __int64 ue02 = ue0;
 	if (ue02)
 	{
 	return BSPrecomputedVisibility_TomeCollection_UsesCellVisibilityData(ue02);
 
 	}
-	if (apThis->u80 == 1)
+	if (u80 == 1)
 	{
-	return apThis->p70->u8 == (unsigned int)auiArg1;
+	return p70->u8 == (unsigned int)auiArg1;
 	}
 	return 0;
 }

@@ -462,6 +462,7 @@ struct BSPathingNode
 {
     uint8_t pad0[0x30];
     MovementMessage* spActionAtNode; // +0x30
+    void SetTeleportDoor(Object* apArg2);
 };
 
 struct Object4
@@ -486,7 +487,7 @@ void* BSPathingLocation_dtor(void*);
 void* BSPathingLocation_SetLocation(void*, void*);
 Object4* MovementMessageActivateDoor_ctor(void*, void*);
 
-void BSPathingNode_SetTeleportDoor(BSPathingNode* apArg1, Object* apArg2)
+void BSPathingNode::SetTeleportDoor(Object* apArg2)
 {
     unsigned char tmp[48];
     BSPathingLocation_ctor(tmp, apArg2);
@@ -495,7 +496,7 @@ void BSPathingNode_SetTeleportDoor(BSPathingNode* apArg1, Object* apArg2)
         unsigned char result2 = apArg2->m0->vf10(tmp);
         if (result2 != 0)
         {
-            BSPathingLocation_SetLocation(apArg1, tmp);
+            BSPathingLocation_SetLocation(this, tmp);
         }
         if (MemoryManager_Instance_uiinitFence != 2)
         {
@@ -508,16 +509,16 @@ void BSPathingNode_SetTeleportDoor(BSPathingNode* apArg1, Object* apArg2)
             Object4* result6 = (Object4*)(MovementMessageActivateDoor_ctor(result5, apArg2));
             value7 = result6;
         }
-        if ((void*)value7 != (void*)apArg1->spActionAtNode)
+        if ((void*)value7 != (void*)spActionAtNode)
         {
-            MovementMessage* value9 = apArg1->spActionAtNode;
+            MovementMessage* value9 = spActionAtNode;
             if (value7 != 0)
             {
-                void* value8 = apArg1->spActionAtNode;
+                void* value8 = spActionAtNode;
                 _InterlockedIncrement((long*)&value7->m8);
                 value9 = (MovementMessage*)value8;
             }
-            apArg1->spActionAtNode = (MovementMessage*)value7;
+            spActionAtNode = (MovementMessage*)value7;
             if (value9 != 0)
             {
                 if (_InterlockedDecrement((long*)&value9->uiRefCount) == 0)

@@ -146,29 +146,30 @@ struct PathFollowerStateFollowPathToParameter {
     unsigned char bActorVectorToPathContributing;
     unsigned char bPassedParameterIsGoal;
     unsigned char bNextNodeSpeedNormalized;
+    void Init(PathFollowerStateUpdateData* arDataC, PathIdleData** aspAnimationAtEndParameterC, float f, bool b1, float f2, void* p, bool b2);
 };
 
 extern void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(PathIdleData* old);
 extern char BSPathingSolution_ComputeLocationFromParameter(void* a, float f, unsigned char* out);
 
 // src: reasoned name (config constructor with refcounted source assign)
-void PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer(PathFollowerStateFollowPathToParameter* self, PathFollowerStateUpdateData* arDataC, PathIdleData** aspAnimationAtEndParameterC, float f, bool b1, float f2, void* p, bool b2)
+void PathFollowerStateFollowPathToParameter::Init(PathFollowerStateUpdateData* arDataC, PathIdleData** aspAnimationAtEndParameterC, float f, bool b1, float f2, void* p, bool b2)
 {
     PathIdleData* n = *aspAnimationAtEndParameterC;
-    PathIdleData* o = self->spAnimationAtEndParameter;
+    PathIdleData* o = spAnimationAtEndParameter;
     if (n != o) {
         if (n)
             _InterlockedIncrement(&n->refs);
-        self->spAnimationAtEndParameter = n;
+        spAnimationAtEndParameter = n;
         BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(o);
     }
-    self->pEndReachedFunctor = p;
-    self->fNextNodeSpeed = f;
-    self->fNextNodeParameter = f2;
-    int r = (b2 && BSPathingSolution_ComputeLocationFromParameter(arDataC->spPath, f2, self->out) != 0);
-    self->bPassedParameterIsGoal = (unsigned char)r;
-    self->bNextNodeSpeedNormalized = b1;
-    self->bActorVectorToPathContributing = 0;
+    pEndReachedFunctor = p;
+    fNextNodeSpeed = f;
+    fNextNodeParameter = f2;
+    int r = (b2 && BSPathingSolution_ComputeLocationFromParameter(arDataC->spPath, f2, out) != 0);
+    bPassedParameterIsGoal = (unsigned char)r;
+    bNextNodeSpeedNormalized = b1;
+    bActorVectorToPathContributing = 0;
 }
 }   // namespace ns_PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer
 

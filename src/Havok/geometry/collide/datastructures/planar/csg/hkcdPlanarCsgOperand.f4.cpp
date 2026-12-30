@@ -498,24 +498,26 @@ class hkcdPlanarCsgOperand : public hkReferencedObject {
 public:
   hkRefPtr<hkcdPlanarGeometry> m_geometry, m_extraGeometry;
   const hkcdPlanarGeometryPlanesCollection *getPlanesCollection() const;
+public:
+    void buildFinalGeometry(hkRefPtr<hkcdPlanarGeometry> &result) const;
 };
-void hkcdPlanarCsgOperand_buildFinalGeometry(const hkcdPlanarCsgOperand *operand,
-                   hkRefPtr<hkcdPlanarGeometry> &result) {
-  if (!operand->m_extraGeometry) {
-    result = operand->m_geometry;
+void hkcdPlanarCsgOperand::buildFinalGeometry(
+                   hkRefPtr<hkcdPlanarGeometry> &result) const {
+  if (!m_extraGeometry) {
+    result = m_geometry;
     return;
   }
   result.setAndDontIncrementRefCount(
       new hkcdPlanarGeometry(const_cast<hkcdPlanarGeometryPlanesCollection *>(
-                                 operand->getPlanesCollection()),
+                                 getPlanesCollection()),
                              0, 0));
   PolygonIds polygons, added;
-  operand->m_geometry->getAllPolygons(polygons);
-  result->appendGeometryPolygons(*operand->m_geometry, polygons, false, added,
+  m_geometry->getAllPolygons(polygons);
+  result->appendGeometryPolygons(*m_geometry, polygons, false, added,
                                  0);
   polygons.setSize(0);
-  operand->m_extraGeometry->getAllPolygons(polygons);
-  result->appendGeometryPolygons(*operand->m_extraGeometry, polygons, false,
+  m_extraGeometry->getAllPolygons(polygons);
+  result->appendGeometryPolygons(*m_extraGeometry, polygons, false,
                                  added, 0);
 }
 }   // namespace ns_hkcdPlanarCsgOperand_buildFinalGeometry

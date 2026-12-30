@@ -713,16 +713,17 @@ struct NiRotData {
 struct NiQuaternionInterpolator {
     uint8_t unk00[0x28];
     NiRotData* m_spQuaternionData;
+    void SetQuaternionData(NiRotData* incoming);
 };
 
-void NiQuaternionInterpolator_SetQuaternionData(NiQuaternionInterpolator* holder, NiRotData* incoming)
+void NiQuaternionInterpolator::SetQuaternionData(NiRotData* incoming)
 {
-    NiRotData* previous = holder->m_spQuaternionData;
+    NiRotData* previous = m_spQuaternionData;
     if (previous != incoming) {
         if (incoming != 0)
             _InterlockedIncrement(&incoming->m_uiRefCount);
 
-        holder->m_spQuaternionData = incoming;
+        m_spQuaternionData = incoming;
 
         if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0) {
             void* vtable = previous->vtable;

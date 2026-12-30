@@ -317,11 +317,13 @@ extern "C" void MemoryHeap_DecommitPages(MemoryHeap* self, uint8_t* obj)
 
 // @f4 0x141b1a550
 namespace ns_MemoryHeap_BlockIsInHeap {
-struct MemoryHeap { void** m_pVtable; };
+    struct MemoryHeap { void** m_pVtable;
+    bool BlockIsInHeap(uint8_t* apPointer);
+};
 typedef bool (*VFunc)(void* self);
-bool MemoryHeap_BlockIsInHeap(MemoryHeap* self, uint8_t* apPointer)
+bool MemoryHeap::BlockIsInHeap(uint8_t* apPointer)
 {
-    if (((VFunc*)*(void***)self)[10](self))
+    if (((VFunc*)*(void***)this)[10](this))
     {
         uint64_t flags = *(uint64_t*)(apPointer - 0x20);
         uint32_t hi = (uint32_t)(flags >> 0x3e);

@@ -668,15 +668,16 @@ struct ProcessLists
     uint32_t* HighActorHandleArray_pBuffer;
     uint8_t unknown048[0x8];
     uint32_t HighActorHandleArray_iSize;
+    void ForHighProcessArray(void* destination);
 };
 
 bool AimModelPlayerComponent_ActorTargetCollector_operator_call(void* destination, uint32_t* element, uint32_t* items);
 
-void ProcessLists_ForHighProcessArray_AimModelPlayerComponent(ProcessLists* object, void* destination)
+void ProcessLists::ForHighProcessArray(void* destination)
 {
     bool keepGoing = true;
-    for (uint32_t index = 0; index < object->HighActorHandleArray_iSize && keepGoing; ++index)
-        keepGoing = AimModelPlayerComponent_ActorTargetCollector_operator_call(destination, &object->HighActorHandleArray_pBuffer[index], object->HighActorHandleArray_pBuffer);
+    for (uint32_t index = 0; index < HighActorHandleArray_iSize && keepGoing; ++index)
+        keepGoing = AimModelPlayerComponent_ActorTargetCollector_operator_call(destination, &HighActorHandleArray_pBuffer[index], HighActorHandleArray_pBuffer);
 }
 }   // namespace ns_ProcessLists_ForHighProcessArray_AimModelPlayerComponent
 

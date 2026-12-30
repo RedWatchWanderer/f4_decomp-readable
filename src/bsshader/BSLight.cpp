@@ -1355,9 +1355,10 @@ namespace ns_BSDFLightShader_QHemisphereShape {
 struct BSDFLightShader {
     char m_pad_0x0[0x130];
     void* spHemisphereShape;
+    void* QHemisphereShape();
 };
 
-void* BSDFLightShader_QHemisphereShape(BSDFLightShader* self) { return self->spHemisphereShape; }
+void* BSDFLightShader::QHemisphereShape() { return spHemisphereShape; }
 }   // namespace ns_BSDFLightShader_QHemisphereShape
 
 // @f4 0x14285f2f0
@@ -1385,10 +1386,11 @@ struct BSLight {
     uint64_t unk50;
     uint64_t unk58;
     uint8_t unk60;
+    void* QShapeRotation();
 };
 
-void* BSLight_QShapeRotation(BSLight* self) {
-    return &self->unk60;
+void* BSLight::QShapeRotation() {
+    return &unk60;
 }
 }   // namespace ns_BSLight_QShapeRotation
 
@@ -2343,27 +2345,28 @@ struct BSLight {
     ListNode* lFadeNodeList_pFence;
     BSSpinLock lock;
     uint64_t kGeomListFence;
+    void InsertUnusedFence();
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t mode);
 
-void BSLight_InsertUnusedFence(BSLight* owner)
+void BSLight::InsertUnusedFence()
 {
-    BSSpinLock* lock = &owner->lock;
+    BSSpinLock* lock = &this->lock;
     BSSpinLock_Lock(lock, 0);
 
-    ListNode* node = owner->lFadeNodeList_pFence;
+    ListNode* node = lFadeNodeList_pFence;
     node->next = 0;
-    node->prev = owner->lFadeNodeList_m_pkHead;
+    node->prev = lFadeNodeList_m_pkHead;
 
-    if (owner->lFadeNodeList_m_pkHead != 0)
-        owner->lFadeNodeList_m_pkHead->next = node;
+    if (lFadeNodeList_m_pkHead != 0)
+        lFadeNodeList_m_pkHead->next = node;
     else
-        owner->lFadeNodeList_m_pkTail = node;
+        lFadeNodeList_m_pkTail = node;
 
-    ++owner->lFadeNodeList_m_kAllocator;
-    owner->lFadeNodeList_m_pkHead = node;
-    owner->kGeomListFence = (uint64_t)node;
+    ++lFadeNodeList_m_kAllocator;
+    lFadeNodeList_m_pkHead = node;
+    kGeomListFence = (uint64_t)node;
 
     if (lock != 0) {
         uint32_t previous = lock->lockCount;

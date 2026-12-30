@@ -1416,10 +1416,11 @@ struct BGSMessage {
     uint64_t unk40;
     uint64_t pIcon;
     void* pOwnerQuest;
+    void* QOwnerQuest();
 };
 
-void* BGSMessage_QOwnerQuest(BGSMessage* self) {
-    return self->pOwnerQuest;
+void* BGSMessage::QOwnerQuest() {
+    return pOwnerQuest;
 }
 }   // namespace ns_BGSMessage_QOwnerQuest
 

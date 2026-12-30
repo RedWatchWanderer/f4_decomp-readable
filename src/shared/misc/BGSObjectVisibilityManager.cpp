@@ -2404,10 +2404,11 @@ struct Box {
     uint64_t unk30;
     uint64_t unk38;
     uint8_t unk40;
+    void* QCenter();
 };
 
-void* CombatMathUtilities_Box_QCenter(Box* self) {
-    return &self->unk40;
+void* Box::QCenter() {
+    return &unk40;
 }
 }   // namespace ns_CombatMathUtilities_Box_QCenter
 
@@ -2416,10 +2417,11 @@ namespace ns_CombatMathUtilities_Shape_QID {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Shape {
     uint16_t usID;
+    uint16_t QID();
 };
 
 // Reads the value through argument 1.
-uint16_t CombatMathUtilities_Shape_QID(Shape* p) { return p->usID; }
+uint16_t Shape::QID() { return usID; }
 }   // namespace ns_CombatMathUtilities_Shape_QID
 
 // @f4 0x1401bb260

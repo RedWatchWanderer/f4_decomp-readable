@@ -224,6 +224,7 @@ struct BSIdleInputWatcher
 {
     char pad000[0x80];
     unsigned char byDisableCount;   // 0x80
+    bool ShouldCheckForIdleness();
 };
 
 // The global state.  src: reasoned name
@@ -237,9 +238,9 @@ extern "C" bool BSInputEnableManager_UserEventEnabled(void* a1, int a2);
 
 // Tests the state.
 // src: reasoned name
-bool BSIdleInputWatcher_ShouldCheckForIdleness(BSIdleInputWatcher* self)
+bool BSIdleInputWatcher::ShouldCheckForIdleness()
 {
-    if (self->byDisableCount != 0)
+    if (byDisableCount != 0)
         goto fail;
 
     {

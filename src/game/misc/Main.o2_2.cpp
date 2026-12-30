@@ -4494,14 +4494,15 @@ struct ProcessLists
     uint32_t* HighActorHandleArray_pBuffer;
     uint8_t unknown048[0x8];
     uint32_t HighActorHandleArray_iSize;
+    void ForHighProcessArray(SwitchToLoadedSetControllerFunctor* sink);
 };
 
-void ProcessLists_ForHighProcessArray_PlayerSleepWaitMovementControllerAdapter(ProcessLists* object, SwitchToLoadedSetControllerFunctor* sink)
+void ProcessLists::ForHighProcessArray(SwitchToLoadedSetControllerFunctor* sink)
 {
     bool keepGoing = true;
-    for (uint32_t index = 0; index < object->HighActorHandleArray_iSize && keepGoing; ++index)
+    for (uint32_t index = 0; index < HighActorHandleArray_iSize && keepGoing; ++index)
     {
-        uint32_t value = object->HighActorHandleArray_pBuffer[index];
+        uint32_t value = HighActorHandleArray_pBuffer[index];
         keepGoing = sink->unknown000(&value);
     }
 }

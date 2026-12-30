@@ -294,18 +294,19 @@ struct Object {
 struct InputEventsQueue {
     uint8_t unk00[0x1f58];
     uint32_t mask;
+    Object* AddMouseButtonEvent(int index, float* pos, int buttonsSt, uint8_t flags);
 };
 
 extern float real_00800000;
 uint8_t* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(RingBuffer*);
 
-Object* Scaleform_GFx_InputEventsQueue_AddMouseButtonEvent(InputEventsQueue* owner, int index, float* pos, int buttonsSt, uint8_t flags)
+Object* InputEventsQueue::AddMouseButtonEvent(int index, float* pos, int buttonsSt, uint8_t flags)
 {
     float x = pos[0];
     if (x != real_00800000)
-        owner->mask &= ~(1 << index);
+        mask &= ~(1 << index);
 
-    Object* entry = reinterpret_cast<Object*>(Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(reinterpret_cast<RingBuffer*>(owner)));
+    Object* entry = reinterpret_cast<Object*>(Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(reinterpret_cast<RingBuffer*>(this)));
     entry->unk00 = 0;
     entry->unk14 = (uint8_t)index;
     entry->unk08 = *(uint32_t*)pos;
@@ -360,16 +361,17 @@ struct Object {
 struct InputEventsQueue {
     uint8_t unk00[0x1f58];
     uint32_t mask;
+    Object* AddMouseWheel(int index, const float* value, int flags);
 };
 uint8_t* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(RingBuffer*);
 
-Object* Scaleform_GFx_InputEventsQueue_AddMouseWheel(InputEventsQueue* owner, int index, const float* value, int flags)
+Object* InputEventsQueue::AddMouseWheel(int index, const float* value, int flags)
 {
     float v = value[0];
     if (v != real_00800000)
-        owner->mask &= ~(1u << index);
+        mask &= ~(1u << index);
 
-    Object* entry = reinterpret_cast<Object*>(Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(reinterpret_cast<RingBuffer*>(owner)));
+    Object* entry = reinterpret_cast<Object*>(Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(reinterpret_cast<RingBuffer*>(this)));
     entry->unk00 = 0;
     entry->unk14 = (uint8_t)index;
     entry->unk08 = *(const uint32_t*)value;
@@ -577,12 +579,13 @@ struct InputEventsQueueEntry
 {
     uint64_t unk00; // 000
     uint64_t u_statusEntry_Code; // 008
+    uint64_t* GetAccelerometerEntry();
 };
 
 // Returns the address of the object's field at 0x08.
-uint64_t* Scaleform_GFx_InputEventsQueueEntry_GetAccelerometerEntry(InputEventsQueueEntry* object)
+uint64_t* InputEventsQueueEntry::GetAccelerometerEntry()
 {
-    return &object->u_statusEntry_Code;
+    return &u_statusEntry_Code;
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetAccelerometerEntry
 
@@ -694,12 +697,13 @@ struct InputEventsQueueEntry
 {
     uint64_t unk00; // 000
     uint64_t u_statusEntry_Code; // 008
+    uint64_t* GetGamePadAnalogEntry();
 };
 
 // Returns the address of the object's field at 0x08.
-uint64_t* Scaleform_GFx_InputEventsQueueEntry_GetGamePadAnalogEntry(InputEventsQueueEntry* object)
+uint64_t* InputEventsQueueEntry::GetGamePadAnalogEntry()
 {
-    return &object->u_statusEntry_Code;
+    return &u_statusEntry_Code;
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetGamePadAnalogEntry
 
@@ -710,12 +714,13 @@ struct InputEventsQueueEntry
 {
     uint64_t unk00; // 000
     uint64_t unk08; // 008
+    uint64_t* GetGeolocationEntry();
 };
 
 // Returns the address of the object's field at 0x08.
-uint64_t* Scaleform_GFx_InputEventsQueueEntry_GetGeolocationEntry(InputEventsQueueEntry* object)
+uint64_t* InputEventsQueueEntry::GetGeolocationEntry()
 {
-    return &object->unk08;
+    return &unk08;
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetGeolocationEntry
 
@@ -726,12 +731,13 @@ struct InputEventsQueueEntry
 {
     uint64_t unk00; // 000
     uint64_t unk08; // 008
+    uint64_t* GetKeyEntry();
 };
 
 // Returns the address of the object's field at 0x08.
-uint64_t* Scaleform_GFx_InputEventsQueueEntry_GetKeyEntry(InputEventsQueueEntry* object)
+uint64_t* InputEventsQueueEntry::GetKeyEntry()
 {
-    return &object->unk08;
+    return &unk08;
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetKeyEntry
 

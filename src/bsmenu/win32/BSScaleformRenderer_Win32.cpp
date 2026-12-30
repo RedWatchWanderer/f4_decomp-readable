@@ -89,12 +89,13 @@ struct BSScaleformRenderer {
     char pad[0x58];
     void* helperArg;
     HAL* sub;
+    void EndFrame();
 };
 
 // Runs the two helpers in sequence, then dispatches the sub-object's vtable slot.
-void BSScaleformRenderer_EndFrame(BSScaleformRenderer* self) {
-    Scaleform_Render_ContextImpl_RenderNotify_EndFrameContextNotify(Scaleform_Render_Renderer2D_GetContextNotify(self->helperArg));
-    self->sub->slot6();
+void BSScaleformRenderer::EndFrame() {
+    Scaleform_Render_ContextImpl_RenderNotify_EndFrameContextNotify(Scaleform_Render_Renderer2D_GetContextNotify(helperArg));
+    sub->slot6();
 }
 }   // namespace ns_BSScaleformRenderer_EndFrame
 
@@ -180,6 +181,7 @@ struct BSScaleformRenderer
 {
 	char pad00[0x60];
 	HAL* p60;
+    void EndScene();
 };
 
 class HAL
@@ -203,10 +205,10 @@ extern char BSGraphics_gRenderer[];
 void BSGraphics_CheckCurrentThread();
 void BSGraphics_Renderer_ResetState(void*);
 
-void BSScaleformRenderer_EndScene(BSScaleformRenderer* apThis)
+void BSScaleformRenderer::EndScene()
 {
 	BSGraphics_CheckCurrentThread();
-	apThis->p60->V10();
+	p60->V10();
 	BSGraphics_Renderer_ResetState(BSGraphics_gRenderer);
 }
 }   // namespace ns_BSScaleformRenderer_EndScene
@@ -614,11 +616,12 @@ struct BSScaleformRenderer {
     HAL* spRenderConfig;                 // +0x60
     char         pad1[0x390 - 0x68];
     bool         bInitialized;               // +0x390
+    void LostDevice();
 };
 
-void BSScaleformRenderer_LostDevice(BSScaleformRenderer* self) {
-    self->spRenderConfig->slot97();
-    self->bInitialized = false;
+void BSScaleformRenderer::LostDevice() {
+    spRenderConfig->slot97();
+    bInitialized = false;
 }
 }   // namespace ns_BSScaleformRenderer_LostDevice
 
@@ -2470,22 +2473,23 @@ struct HALInitParams
 {
     uint8_t pad0[0x18];
     void* pTextureManager; // +0x18
+    void SetTextureManager(void* apArg2);
 };
 
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void Scaleform_Render_D3D1x_HALInitParams_SetTextureManager(HALInitParams* apArg1, void* apArg2)
+void HALInitParams::SetTextureManager(void* apArg2)
 {
     if (apArg2 != 0)
     {
         Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
     }
-    if (apArg1->pTextureManager != 0)
+    if (pTextureManager != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->pTextureManager);
+        Scaleform_RefCountImpl_Release(pTextureManager);
     }
-    apArg1->pTextureManager = apArg2;
+    pTextureManager = apArg2;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HALInitParams_SetTextureManager
 

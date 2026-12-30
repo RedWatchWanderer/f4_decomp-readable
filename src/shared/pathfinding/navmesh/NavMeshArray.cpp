@@ -118,6 +118,7 @@ struct NavMeshArray
     Object** m_pData;      // 0x00
     uint8_t m_auGap08[8];  // 0x08
     uint32_t m_uCount;     // 0x10
+    void RemoveNavMeshByID(int32_t id);
 };
 
 // Finds the index of the object with the given id under the read lock.
@@ -140,13 +141,13 @@ static __forceinline int32_t FindIndex(NavMeshArray* self, int32_t id)
 }
 
 // src: reasoned name — rebinds the object with the given id under the write lock.
-void NavMeshArray_RemoveNavMeshByID(NavMeshArray* self, int32_t id)
+void NavMeshArray::RemoveNavMeshByID(int32_t id)
 {
-    int32_t index = FindIndex(self, id);
+    int32_t index = FindIndex(this, id);
     if (index != -1)
     {
         BSReadWriteLock_LockForWrite(NavMeshArray_ArrayAccessLock);
-        NavMeshArray_RemoveNavMeshByIndexInternal(self, index);
+        NavMeshArray_RemoveNavMeshByIndexInternal(this, index);
         BSReadWriteLock_UnlockWrite(NavMeshArray_ArrayAccessLock);
     }
 }
@@ -373,6 +374,7 @@ struct NavMeshArray
     uint32_t capacity;
     uint32_t growth;
     uint32_t count;
+    bool FindNavmeshForPoint(const char* query, EntryPointer* output);
 };
 
 extern SpinLock NavMeshArray_ArrayAccessLock;
@@ -380,15 +382,15 @@ void BSReadWriteLock_LockForRead(SpinLock* lock);
 void BSReadWriteLock_UnlockRead(SpinLock* lock);
 bool BSNavmesh_IsPointInsideNavmesh(const char* const* key, const char* query);
 
-bool NavMeshArray_FindNavmeshForPoint(NavMeshArray* array, const char* query, EntryPointer* output)
+bool NavMeshArray::FindNavmeshForPoint(const char* query, EntryPointer* output)
 {
     BSReadWriteLock_LockForRead(&NavMeshArray_ArrayAccessLock);
     bool found;
-    for (uint32_t index = 0; index < array->count; ++index)
+    for (uint32_t index = 0; index < count; ++index)
     {
-        if (BSNavmesh_IsPointInsideNavmesh(&array->entries[index]->key, query))
+        if (BSNavmesh_IsPointInsideNavmesh(&entries[index]->key, query))
         {
-            output->Set(array->entries[index]);
+            output->Set(entries[index]);
             found = true;
             goto unlock;
         }
@@ -442,21 +444,22 @@ struct NavMeshArray
     Entry* At(uint32_t i) const { return ((Entry**)data)[i]; }
     uint32_t pad08[2];
     uint32_t size;              // 0x10
+    bool FindNavmeshAndTriangleForPoint(void* key, Entry** out, uint16_t* index);
 };
 
 uint16_t BSNavmesh_FindTriangleForLocation(BSNavmesh* sub, void* key);
 
-bool NavMeshArray_FindNavmeshAndTriangleForPoint(NavMeshArray* list, void* key, Entry** out, uint16_t* index)
+bool NavMeshArray::FindNavmeshAndTriangleForPoint(void* key, Entry** out, uint16_t* index)
 {
     NavMeshArray_ArrayAccessLock.BSReadWriteLock_LockForRead();
     bool found = false;
-    for (uint32_t i = 0; i < list->size && !found; ++i)
+    for (uint32_t i = 0; i < size && !found; ++i)
     {
-        uint16_t idx = BSNavmesh_FindTriangleForLocation(&list->At(i)->sub, key);
+        uint16_t idx = BSNavmesh_FindTriangleForLocation(&At(i)->sub, key);
         *index = idx;
         if (idx != 0xffff)
         {
-            Entry* e = list->At(i);
+            Entry* e = At(i);
             Entry* old = *out;
             if (e != old)
             {

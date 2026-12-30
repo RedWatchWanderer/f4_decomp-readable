@@ -178,6 +178,7 @@ struct HUDActiveEffectsModel
     EffectArray PlayerActiveEffectsA;
     BSSpinLock PlayerActiveEffectsLock;
     EffectIconSource CurrentActiveEffectIcons;
+    void UpdateHUDModel();
 };
 struct EffectsVisitor
 {
@@ -187,30 +188,30 @@ struct EffectsVisitor
 };
 extern unsigned HUDActiveEffectsModel_lambda_f09adf5e_operator_call(const EffectsVisitor* visitor, PlayerActiveEffectData* effect, bool* erase);
 extern void BSTArray_RemoveFast_PlayerActiveEffectData(EffectArray* self, unsigned aiIndex, unsigned aiHowMany);
-void HUDActiveEffectsModel_UpdateHUDModel(HUDActiveEffectsModel* model)
+void HUDActiveEffectsModel::UpdateHUDModel()
 {
-    BSAutoLock<BSSpinLock> update(model->PlayerActiveEffectsLock);
+    BSAutoLock<BSSpinLock> update(PlayerActiveEffectsLock);
     EffectsSummary summary;
-    HUDActiveEffectsModel* owner = model;
-    EffectsVisitor visit = {&summary, &owner, model};
-    EffectIterator iter = model->PlayerActiveEffectsA.begin();
+    HUDActiveEffectsModel* owner = this;
+    EffectsVisitor visit = {&summary, &owner, this};
+    EffectIterator iter = PlayerActiveEffectsA.begin();
     unsigned action = 1;
-    while (iter != model->PlayerActiveEffectsA.end() && action == 1)
+    while (iter != PlayerActiveEffectsA.end() && action == 1)
     {
         bool erase = false;
         action = HUDActiveEffectsModel_lambda_f09adf5e_operator_call(&visit, iter.current, &erase);
         if (erase)
         {
-            unsigned position = static_cast<unsigned>(iter.current - model->PlayerActiveEffectsA.data());
-            BSTArray_RemoveFast_PlayerActiveEffectData(&model->PlayerActiveEffectsA, position, 1);
-            iter = EffectIterator(model->PlayerActiveEffectsA, position);
+            unsigned position = static_cast<unsigned>(iter.current - PlayerActiveEffectsA.data());
+            BSTArray_RemoveFast_PlayerActiveEffectData(&PlayerActiveEffectsA, position, 1);
+            iter = EffectIterator(PlayerActiveEffectsA, position);
         }
         else
         {
             ++iter.current;
         }
     }
-    model->CurrentActiveEffectIcons.SetValue(summary);
+    CurrentActiveEffectIcons.SetValue(summary);
 }
 }   // namespace ns_HUDActiveEffectsModel_UpdateHUDModel
 

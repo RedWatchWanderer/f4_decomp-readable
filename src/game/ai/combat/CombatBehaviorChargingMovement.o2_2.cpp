@@ -4829,12 +4829,13 @@ namespace ns_ActorState_GetMeleeAttackState {
 struct ActorState {
     char unk0[0x8];
     uint32_t bits;  // 8
+    uint32_t GetMeleeAttackState() const;
 };
 
 // src: reasoned name. Returns the 3-bit field at bits 25-27.
-uint32_t ActorState_GetMeleeAttackState(const ActorState* record)
+uint32_t ActorState::GetMeleeAttackState() const
 {
-    return (record->bits >> 25) & 7;
+    return (bits >> 25) & 7;
 }
 }   // namespace ns_ActorState_GetMeleeAttackState
 
@@ -10502,12 +10503,13 @@ namespace ns_CombatBehaviorThread_QAborted {
 struct CombatBehaviorThread {
     char unk0[0x148];
     uint32_t eStatus;  // 148
+    bool QAborted() const;
 };
 
 // src: reasoned name. Whether the state is 2.
-bool CombatBehaviorThread_QAborted(const CombatBehaviorThread* record)
+bool CombatBehaviorThread::QAborted() const
 {
-    return record->eStatus == 2;
+    return eStatus == 2;
 }
 }   // namespace ns_CombatBehaviorThread_QAborted
 
@@ -10614,12 +10616,13 @@ namespace ns_CombatActorHitEvent_QAttacker {
 // src: reasoned name. An object with a void* field at +0x0.
 struct CombatActorHitEvent {
     void* pAttacker;  // 0
+    void* QAttacker() const;
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-void* CombatActorHitEvent_QAttacker(const CombatActorHitEvent* holder)
+void* CombatActorHitEvent::QAttacker() const
 {
-    return holder->pAttacker;
+    return pAttacker;
 }
 }   // namespace ns_CombatActorHitEvent_QAttacker
 
@@ -10628,12 +10631,13 @@ namespace ns_CombatMeleeAttackEvent_QAttacker {
 // src: reasoned name. An object with a void* field at +0x0.
 struct CombatMeleeAttackEvent {
     void* pAttacker;  // 0
+    void* QAttacker() const;
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-void* CombatMeleeAttackEvent_QAttacker(const CombatMeleeAttackEvent* holder)
+void* CombatMeleeAttackEvent::QAttacker() const
 {
-    return holder->pAttacker;
+    return pAttacker;
 }
 }   // namespace ns_CombatMeleeAttackEvent_QAttacker
 
@@ -10724,11 +10728,12 @@ struct CombatPath
 {
     uint8_t header[0x14];
     int32_t eState;       // +0x14
+    bool QBuilding() const;
 };
 
-bool CombatPath_QBuilding(const CombatPath* record)
+bool CombatPath::QBuilding() const
 {
-    return record->eState == 1;
+    return eState == 1;
 }
 }   // namespace ns_CombatPath_QBuilding
 
@@ -10739,11 +10744,12 @@ struct CombatPath
 {
     uint8_t header[0x14];
     int32_t eState;       // +0x14
+    bool QBuilt() const;
 };
 
-bool CombatPath_QBuilt(const CombatPath* record)
+bool CombatPath::QBuilt() const
 {
-    return record->eState == 8;
+    return eState == 8;
 }
 }   // namespace ns_CombatPath_QBuilt
 
@@ -10844,12 +10850,13 @@ namespace ns_CombatBehaviorThread_QCompleted {
 struct CombatBehaviorThread {
     char unk0[0x138];
     void* pCurrentNode;  // 138
+    bool QCompleted() const;
 };
 
 // src: reasoned name. Whether the pointer at +0x138 is null.
-bool CombatBehaviorThread_QCompleted(const CombatBehaviorThread* record)
+bool CombatBehaviorThread::QCompleted() const
 {
-    return record->pCurrentNode == 0;
+    return pCurrentNode == 0;
 }
 }   // namespace ns_CombatBehaviorThread_QCompleted
 

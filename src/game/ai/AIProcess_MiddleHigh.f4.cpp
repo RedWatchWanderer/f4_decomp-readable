@@ -9949,6 +9949,7 @@ struct BSAnimationGraphManager {
     ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
+    void ForEachAnimationGraph(void* context);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -9975,14 +9976,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_ResetRagdollFunctor(BSAnimationGraphManager* container, void* context)
+void BSAnimationGraphManager::ForEachAnimationGraph(void* context)
 {
     TagScope tag(0x73);
     {
-        AutoLock guard(&container->lock);
+        AutoLock guard(&lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_ResetRagdollFunctor_operator_call(context, &container->spGraphA.begin()[index]);
+        for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_ResetRagdollFunctor_operator_call(context, &spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_ResetRagdollFunctor
@@ -10004,6 +10005,7 @@ struct BSAnimationGraphManager {
     ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
+    void ForEachAnimationGraph(void* context);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -10030,14 +10032,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor(BSAnimationGraphManager* container, void* context)
+void BSAnimationGraphManager::ForEachAnimationGraph(void* context)
 {
     TagScope tag(0x73);
     {
-        AutoLock guard(&container->lock);
+        AutoLock guard(&lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor_operator_call(context, &container->spGraphA.begin()[index]);
+        for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor_operator_call(context, &spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor
@@ -10699,6 +10701,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -10721,8 +10724,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_BGSInventoryList(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_CanUnequipObjectFunctor(&owner->DataA, value);
@@ -10760,6 +10763,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -10782,8 +10786,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_SetAmmoItemInfoFunctor(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_SetAmmoItemInfoFunctor(&owner->DataA, value);

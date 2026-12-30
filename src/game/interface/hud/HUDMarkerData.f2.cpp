@@ -416,14 +416,15 @@ struct HUDMarkerData {
     int eMarkerIconType;
     int eRelativeMarker;
     char pad[12];
+    float CalculateLocationMarkerScale() const;
 };
 
-float HUDMarkerData_CalculateLocationMarkerScale(const HUDMarkerData* self)
+float HUDMarkerData::CalculateLocationMarkerScale() const
 {
     float maxDist = HUDMarkerData_fMarkerRevealDistSqr;
     float scale;
     if (maxDist != 0.0f) {
-        float dist = self->fDistanceToPlayerSqr;
+        float dist = fDistanceToPlayerSqr;
         if (dist >= maxDist)
             dist = maxDist;
         float t = (dist - maxDist) / (0.0f - maxDist);

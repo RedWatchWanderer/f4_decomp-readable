@@ -5990,6 +5990,7 @@ struct TESObjectLIGH
 {
     unsigned char space[0x150];
     unsigned int data_color;
+    void SetColor(unsigned char low, unsigned char middle, unsigned char high);
 };
 
 // Packs three bytes into one word and stores it: the first byte lands in bits 0-7, the second
@@ -5999,9 +6000,9 @@ struct TESObjectLIGH
 // src: TESObjectLIGH_SetColor - nothing in the executable names it: no symbol at this address, no string
 // or fourcc loaded here, no cross-reference of any kind to the address (so neither a caller nor
 // a vtable), no unwind record for it either, and no named symbol anywhere in its page block.
-void TESObjectLIGH_SetColor(TESObjectLIGH* triple, unsigned char low, unsigned char middle, unsigned char high)
+void TESObjectLIGH::SetColor(unsigned char low, unsigned char middle, unsigned char high)
 {
-    triple->data_color = (middle * 0x100) | (high * 0x10000) | low;
+    data_color = (middle * 0x100) | (high * 0x10000) | low;
 }
 }   // namespace ns_TESObjectLIGH_SetColor
 
@@ -6066,9 +6067,10 @@ namespace ns_PlayerCamera_SetFreeCameraRotation {
 struct PlayerCamera {
     char m_pad[0x1a6];
     unsigned char bFreeRotationReady;
+    void SetFreeCameraRotation(unsigned char v);
 };
 
-void PlayerCamera_SetFreeCameraRotation(PlayerCamera* self, unsigned char v) { self->bFreeRotationReady = v; }
+void PlayerCamera::SetFreeCameraRotation(unsigned char v) { bFreeRotationReady = v; }
 }   // namespace ns_PlayerCamera_SetFreeCameraRotation
 
 // @f4 0x140ef5520
@@ -6088,10 +6090,11 @@ struct BGSInstancedQuestObjective
     int unk00;
     int unk04;
     int uiInstanceID;
+    void SetInstanceID(int value);
 };
-void BGSInstancedQuestObjective_SetInstanceID(BGSInstancedQuestObjective* record, int value)
+void BGSInstancedQuestObjective::SetInstanceID(int value)
 {
-    record->uiInstanceID = value;
+    uiInstanceID = value;
 }
 }   // namespace ns_BGSInstancedQuestObjective_SetInstanceID
 
@@ -6132,12 +6135,13 @@ namespace ns_ProcessLists_SetPlayerActionsCommentTimer {
 struct ProcessLists {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; void* f1b8; void* f1c0; void* f1c8; void* f1d0; void* f1d8; void* f1e0; void* f1e8; void* f1f0; void* f1f8;
     float fPlayerActionCommentTimer;
+    void SetPlayerActionsCommentTimer(float value);
 };
 
 // src: reasoned - field accessor at offset 0x200
-void ProcessLists_SetPlayerActionsCommentTimer(ProcessLists* self, float value)
+void ProcessLists::SetPlayerActionsCommentTimer(float value)
 {
-    self->fPlayerActionCommentTimer = value;
+    fPlayerActionCommentTimer = value;
 }
 }   // namespace ns_ProcessLists_SetPlayerActionsCommentTimer
 

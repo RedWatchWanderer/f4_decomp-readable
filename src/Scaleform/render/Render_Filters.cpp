@@ -1530,10 +1530,11 @@ struct FilterSet {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t* Filters_Data_Data;
+    uint64_t GetFilter(size_t idx);
 };
 
-uint64_t Scaleform_Render_FilterSet_GetFilter(FilterSet* self, size_t idx) {
-    return self->Filters_Data_Data[idx];
+uint64_t FilterSet::GetFilter(size_t idx) {
+    return Filters_Data_Data[idx];
 }
 }   // namespace ns_Scaleform_Render_FilterSet_GetFilter
 
@@ -1543,12 +1544,13 @@ struct FilterSet
 {
     uint8_t unk00[0x18];
     uint32_t value; // 0x18
+    uint32_t GetFilterCount() const;
 };
 
 // Returns the 32-bit field at offset 0x18.
-uint32_t Scaleform_Render_FilterSet_GetFilterCount(const FilterSet* object)
+uint32_t FilterSet::GetFilterCount() const
 {
-    return object->value;
+    return value;
 }
 }   // namespace ns_Scaleform_Render_FilterSet_GetFilterCount
 
@@ -2119,14 +2121,15 @@ struct FilterSet {
     bool CacheAsBitmap;
     char unused2A, unused2B, unused2C, unused2D, unused2E, unused2F;
     CacheAsBitmapFilter* pCacheAsBitmapFilter;
+    void SetCacheAsBitmap(bool enable);
 };
 
-void Scaleform_Render_FilterSet_SetCacheAsBitmap(FilterSet* self, bool enable) {
-    self->CacheAsBitmap = enable;
+void FilterSet::SetCacheAsBitmap(bool enable) {
+    CacheAsBitmap = enable;
     if (enable) {
-        if (self->state != 0)
+        if (state != 0)
             return;
-        if (!self->pCacheAsBitmapFilter) {
+        if (!pCacheAsBitmapFilter) {
             AllocatorBase* allocator = (AllocatorBase*)Scaleform_Memory_pGlobalHeap;
             void* memory = allocator->Allocate(0x18, 0);
             CacheAsBitmapFilter* object;
@@ -2140,18 +2143,18 @@ void Scaleform_Render_FilterSet_SetCacheAsBitmap(FilterSet* self, bool enable) {
             } else {
                 object = 0;
             }
-            if (self->pCacheAsBitmapFilter)
-                Scaleform_RefCountImpl_Release(self->pCacheAsBitmapFilter);
-            self->pCacheAsBitmapFilter = object;
+            if (pCacheAsBitmapFilter)
+                Scaleform_RefCountImpl_Release(pCacheAsBitmapFilter);
+            pCacheAsBitmapFilter = object;
         }
-        return Scaleform_Render_FilterSet_AddFilter(self, self->pCacheAsBitmapFilter);
+        return Scaleform_Render_FilterSet_AddFilter(this, pCacheAsBitmapFilter);
     }
-    if (self->state != 1)
+    if (state != 1)
         return;
-    Wrapper* wrapper = self->Filters.wrapper;
+    Wrapper* wrapper = Filters.wrapper;
     if (wrapper->obj->Type != 11)
         return;
-    return Scaleform_ArrayBase_RemoveAt_Filter(&self->Filters, 0);
+    return Scaleform_ArrayBase_RemoveAt_Filter(&Filters, 0);
 }
 }   // namespace ns_Scaleform_Render_FilterSet_SetCacheAsBitmap
 

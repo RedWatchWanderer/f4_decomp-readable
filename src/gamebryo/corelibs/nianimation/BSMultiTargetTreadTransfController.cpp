@@ -301,13 +301,14 @@ struct BSMultiTargetTreadTransfController
 {
     uint8_t unknown000[0x58];
     LinkAVObj** pLinksA;
+    void SetInterpolatorTarget(uint16_t index, NiAVObject* source, uint16_t value, void* context);
 };
 
-void BSMultiTargetTreadTransfController_SetInterpolatorTarget_BSTreadTransfInterpolator(BSMultiTargetTreadTransfController* object, uint16_t index, NiAVObject* source, uint16_t value, void* context)
+void BSMultiTargetTreadTransfController::SetInterpolatorTarget(uint16_t index, NiAVObject* source, uint16_t value, void* context)
 {
-    object->pLinksA[index]->pTarget = source;
-    object->pLinksA[index]->pLink = context;
-    object->pLinksA[index]->usBlendIdx = value;
+    pLinksA[index]->pTarget = source;
+    pLinksA[index]->pLink = context;
+    pLinksA[index]->usBlendIdx = value;
     if (source != nullptr)
     {
         source->m_uFlags |= 0x80;
@@ -341,15 +342,16 @@ struct BSMultiTargetTreadTransfController
     uint8_t m_auGap00[0x58];
     LinkAVObj** pLinksA;
     uint16_t usNumLinks;
+    uint16_t GetInterpolatorTargetIndex(void* key);
 };
 
 extern "C" uint16_t NiInterpController_INVALID_INDEX;
 
-uint16_t BSMultiTargetTreadTransfController_GetInterpolatorTargetIndex(BSMultiTargetTreadTransfController* self, void* key)
+uint16_t BSMultiTargetTreadTransfController::GetInterpolatorTargetIndex(void* key)
 {
-    for (uint16_t i = 0; i < self->usNumLinks; ++i)
+    for (uint16_t i = 0; i < usNumLinks; ++i)
     {
-        LinkAVObj** arr = self->pLinksA;
+        LinkAVObj** arr = pLinksA;
         LinkAVObj* e = arr[i];
         if (e->pTarget == key)
             return i;
@@ -1084,12 +1086,13 @@ namespace ns_BSBlendTreadTransfInterpolator_QCurrLerp {
 struct BSBlendTreadTransfInterpolator {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040;
     float fCurrLerp;
+    float QCurrLerp();
 };
 
 // src: reasoned - float accessor at offset 0x48
-float BSBlendTreadTransfInterpolator_QCurrLerp(BSBlendTreadTransfInterpolator* self)
+float BSBlendTreadTransfInterpolator::QCurrLerp()
 {
-    return self->fCurrLerp;
+    return fCurrLerp;
 }
 }   // namespace ns_BSBlendTreadTransfInterpolator_QCurrLerp
 

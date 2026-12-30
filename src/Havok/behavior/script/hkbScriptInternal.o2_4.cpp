@@ -4538,20 +4538,21 @@ struct Serializer {
     uint8_t* base;
     uint64_t limit;
     uint64_t position;
+    uint32_t readInt();
 };
 
 void hkbInternal_hks_Serializer_read(Serializer* reader, uint32_t* out, uint32_t size);
 
-uint32_t hkbInternal_hks_Serializer_readInt(Serializer* reader)
+uint32_t Serializer::readInt()
 {
-    uint64_t position = reader->position;
-    if (position + 4 <= reader->limit) {
-        reader->position = position + 4;
-        return *reinterpret_cast<uint32_t*>(reader->base + position);
+    uint64_t position = this->position;
+    if (position + 4 <= limit) {
+        this->position = position + 4;
+        return *reinterpret_cast<uint32_t*>(base + position);
     }
 
     uint32_t value;
-    hkbInternal_hks_Serializer_read(reader, &value, 4);
+    hkbInternal_hks_Serializer_read(this, &value, 4);
     return value;
 }
 }   // namespace ns_hkbInternal_hks_Serializer_readInt
@@ -4941,12 +4942,13 @@ struct Breakpoint
 {
     uint8_t pad0[0x400];
     void* m_next; // +0x400
+    void setNext(void* apArg2);
 };
 
 
-void hkbInternal_hks_Breakpoint_setNext(Breakpoint* apArg1, void* apArg2)
+void Breakpoint::setNext(void* apArg2)
 {
-    apArg1->m_next = apArg2;
+    m_next = apArg2;
 }
 }   // namespace ns_hkbInternal_hks_Breakpoint_setNext
 
@@ -4976,12 +4978,13 @@ struct Breakpoint
 {
     uint8_t pad0[0x408];
     void* m_nextInChain; // +0x408
+    void setNextInChain(void* apArg2);
 };
 
 
-void hkbInternal_hks_Breakpoint_setNextInChain(Breakpoint* apArg1, void* apArg2)
+void Breakpoint::setNextInChain(void* apArg2)
 {
-    apArg1->m_nextInChain = apArg2;
+    m_nextInChain = apArg2;
 }
 }   // namespace ns_hkbInternal_hks_Breakpoint_setNextInChain
 
@@ -4992,14 +4995,15 @@ struct HashTable
     uint8_t unk00[0x1c];
     uint32_t count;
     void* data;
+    void setNextIterNode(void* pos, void* value);
 };
 
-void hkbInternal_hks_HashTable_setNextIterNode(HashTable* container, void* pos, void* value)
+void HashTable::setNextIterNode(void* pos, void* value)
 {
-    char* data = (char*)container->data;
+    char* data = (char*)this->data;
     int64_t byteDiff = (char*)pos - data;
     int64_t index = byteDiff >> 5;
-    index += (int64_t)(container->count + 1);
+    index += (int64_t)(count + 1);
     char* dest = data - (index * 8);
     *(void**)(dest - 8) = value;
 }
@@ -5076,13 +5080,14 @@ struct GarbageCollector
 {
     uint8_t pad0[0x110];
     int m110; // +0x110
+    int setPause(int apArg2);
 };
 
 
-int hkbInternal_hks_GarbageCollector_setPause(GarbageCollector* apArg1, int apArg2)
+int GarbageCollector::setPause(int apArg2)
 {
-    int value = apArg1->m110;
-    apArg1->m110 = apArg2;
+    int value = m110;
+    m110 = apArg2;
     return value;
 }
 }   // namespace ns_hkbInternal_hks_GarbageCollector_setPause
@@ -5097,13 +5102,14 @@ struct HashTable
     uint32_t unk18;
     uint32_t count;
     uint64_t* data;
+    void setPrevIterNode(uint64_t index, uint64_t value);
 };
 
-void hkbInternal_hks_HashTable_setPrevIterNode(HashTable* container, uint64_t index, uint64_t value)
+void HashTable::setPrevIterNode(uint64_t index, uint64_t value)
 {
-    uint64_t* data = container->data;
+    uint64_t* data = this->data;
     int64_t delta = (int64_t)(index - (uint64_t)data) >> 5;
-    uint64_t offset = (uint64_t)(container->count * 2 + 2) + (uint64_t)delta;
+    uint64_t offset = (uint64_t)(count * 2 + 2) + (uint64_t)delta;
     data[-(int64_t)offset - 1] = value;
 }
 }   // namespace ns_hkbInternal_hks_HashTable_setPrevIterNode
@@ -5114,11 +5120,12 @@ struct ExpDescription
 {
     char pad[16];
     __int64 m_data_d_m_proto;
+    void setProto(__int64 v);
 };
 
-void hkbInternal_hks_CodeGenerator_ExpDescription_setProto(ExpDescription* p, __int64 v)
+void ExpDescription::setProto(__int64 v)
 {
-    p->m_data_d_m_proto = v;
+    m_data_d_m_proto = v;
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_ExpDescription_setProto
 
@@ -5172,12 +5179,13 @@ struct ExpDescription
     uint8_t unknown000[0x18];
     uint64_t first;
     uint64_t m_data_d_m_structIndex_v;
+    void setStructIndex(const HksObject* source);
 };
 
-void hkbInternal_hks_CodeGenerator_ExpDescription_setStructIndex(ExpDescription* object, const HksObject* source)
+void ExpDescription::setStructIndex(const HksObject* source)
 {
-    object->first = source->first;
-    object->m_data_d_m_structIndex_v = source->second;
+    first = source->first;
+    m_data_d_m_structIndex_v = source->second;
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_ExpDescription_setStructIndex
 
@@ -5252,12 +5260,13 @@ struct Node
 {
     unsigned char m_reserved00[0x10];
     HksObject m_value;
+    void setValueObject(const HksObject& v);
 };
 
-void hkbInternal_hks_HashTable_Node_setValueObject(Node* self, const HksObject& v)
+void Node::setValueObject(const HksObject& v)
 {
     HksObject tmp = v;
-    self->m_value = tmp;
+    m_value = tmp;
 }
 }   // namespace ns_hkbInternal_hks_HashTable_Node_setValueObject
 
@@ -5294,15 +5303,16 @@ struct StructInst {
     void* unk00;                        // +0x00
     void* unk08;                        // +0x08
     unsigned char m_slotStorage[128];   // +0x10
+    void setValueType(StructSlot const* slot, int type);
 };
 
 // src: PC_PDB_2019 0x141a5cc90
-void hkbInternal_hks_StructInst_setValueType(StructInst* self, StructSlot const* slot, int type)
+void StructInst::setValueType(StructSlot const* slot, int type)
 {
     unsigned int pos = slot->m_slotPosIndex;
     unsigned long long low = pos & 7;
     unsigned long long high = pos & 0xfffffffffffffff8ULL;
-    self->m_slotStorage[high * 8 + low] = (unsigned char)type;
+    m_slotStorage[high * 8 + low] = (unsigned char)type;
 }
 }   // namespace ns_hkbInternal_hks_StructInst_setValueType
 
@@ -5860,11 +5870,12 @@ struct ApiStack {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
+    int64_t size();
 };
 
-int64_t hkbInternal_hks_ApiStack_size(ApiStack* obj)
+int64_t ApiStack::size()
 {
-    return (int64_t)(obj->unk10 - obj->unk18) >> 4;
+    return (int64_t)(unk10 - unk18) >> 4;
 }
 }   // namespace ns_hkbInternal_hks_ApiStack_size
 
@@ -6065,12 +6076,13 @@ struct GarbageCollector
 {
     uint8_t pad0[0x118];
     unsigned char m118; // +0x118
+    void stop();
 };
 
 
-void hkbInternal_hks_GarbageCollector_stop(GarbageCollector* apArg1)
+void GarbageCollector::stop()
 {
-    apArg1->m118 = 1;
+    m118 = 1;
 }
 }   // namespace ns_hkbInternal_hks_GarbageCollector_stop
 

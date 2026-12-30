@@ -205,20 +205,21 @@ struct NiTriIntersect {
     NiPoint3 otherEdge0, otherEdge1;
     unsigned char motionData[184];
     float m_fTime;
+    bool TestN();
 };
 
-bool NiTriIntersect_TestN(NiTriIntersect* query)
+bool NiTriIntersect::TestN()
 {
-    NiPoint3 normal = query->edge0.Cross(query->edge1);
-    query->m_kN = normal;
-    query->projectedEdge0 = normal.Dot(query->otherEdge0);
-    query->projectedEdge1 = query->m_kN.Dot(query->otherEdge1);
-    query->projectedBase = query->m_kN.Dot(query->m_kD);
-    query->projectedVelocity = query->m_kN.Dot(query->m_kW);
+    NiPoint3 normal = edge0.Cross(edge1);
+    m_kN = normal;
+    projectedEdge0 = normal.Dot(otherEdge0);
+    projectedEdge1 = m_kN.Dot(otherEdge1);
+    projectedBase = m_kN.Dot(m_kD);
+    projectedVelocity = m_kN.Dot(m_kW);
 
-    float a = query->projectedBase;
-    float b = a + query->projectedEdge0;
-    float c = a + query->projectedEdge1;
+    float a = projectedBase;
+    float b = a + projectedEdge0;
+    float c = a + projectedEdge1;
     float low, high;
     if (b <= c) {
         if (a <= b) {
@@ -238,10 +239,10 @@ bool NiTriIntersect_TestN(NiTriIntersect* query)
         }
     }
     if (low > 0.0f) {
-        if (low + query->m_fTime * query->projectedVelocity > 0.0f)
+        if (low + m_fTime * projectedVelocity > 0.0f)
             return false;
     } else if (!(high >= 0.0f)) {
-        if (!(high + query->m_fTime * query->projectedVelocity >= 0.0f))
+        if (!(high + m_fTime * projectedVelocity >= 0.0f))
             return false;
     }
     return true;
@@ -282,21 +283,22 @@ struct NiTriIntersect {
     float m_fMdW;                    // 0x1d8
     unsigned char intervalState[0x70];
     float m_fTime;                             // 0x24c
+    bool TestM();
 };
 
 // src: PC_PDB_2019 0x141bf4e00 (NiTriIntersect::TestM; the TestMxF1 sibling 0x141bf5bc0 also subtracts an extent)
-bool NiTriIntersect_TestM(NiTriIntersect* query)
+bool NiTriIntersect::TestM()
 {
-    NiPoint3 normal = query->edgeA.Cross(query->edgeB);
-    query->m_kM = normal;
-    query->projectedEdge0 = normal.Dot(query->edge0);
-    query->projectedEdge1 = query->m_kM.Dot(query->edge1);
-    query->m_fMdD = query->m_kM.Dot(query->displacement);
-    query->m_fMdW = query->m_kM.Dot(query->velocity);
+    NiPoint3 normal = edgeA.Cross(edgeB);
+    m_kM = normal;
+    projectedEdge0 = normal.Dot(edge0);
+    projectedEdge1 = m_kM.Dot(edge1);
+    m_fMdD = m_kM.Dot(displacement);
+    m_fMdW = m_kM.Dot(velocity);
 
     float a = 0.0f;
-    float b = query->projectedEdge0;
-    float c = query->projectedEdge1;
+    float b = projectedEdge0;
+    float c = projectedEdge1;
     float low, high;
     if (b <= c) {
         if (a <= b) {
@@ -315,12 +317,12 @@ bool NiTriIntersect_TestM(NiTriIntersect* query)
             high = a <= b ? b : a;
         }
     }
-    float nearEnd = query->m_fMdD;
+    float nearEnd = m_fMdD;
     if (nearEnd > high) {
-        if (nearEnd + query->m_fTime * query->m_fMdW > high)
+        if (nearEnd + m_fTime * m_fMdW > high)
             return false;
-    } else if (!(query->m_fMdD >= low)) {
-        if (!(query->m_fMdD + query->m_fTime * query->m_fMdW >= low))
+    } else if (!(m_fMdD >= low)) {
+        if (!(m_fMdD + m_fTime * m_fMdW >= low))
             return false;
     }
     return true;
@@ -431,21 +433,22 @@ struct NiTriIntersect {
     float otherProjections[2];
     unsigned char intervalState[0x48];
     float m_fTime;
+    bool TestMxF0();
 };
 
-bool NiTriIntersect_TestMxF0(NiTriIntersect* query)
+bool NiTriIntersect::TestMxF0()
 {
-    query->m_fMdM = query->m_kM.Dot(query->m_kM);
-    NiPoint3 normal = query->m_kM.Cross(query->otherEdge0);
-    query->sideAxes[0] = normal;
-    query->projectedEdge0 = normal.Dot(query->edge0);
-    query->projectedEdge1 = query->sideAxes[0].Dot(query->edge1);
-    query->m_fMxF0dD = query->sideAxes[0].Dot(query->displacement);
-    query->m_fMxF0dW = query->sideAxes[0].Dot(query->velocity);
+    m_fMdM = m_kM.Dot(m_kM);
+    NiPoint3 normal = m_kM.Cross(otherEdge0);
+    sideAxes[0] = normal;
+    projectedEdge0 = normal.Dot(edge0);
+    projectedEdge1 = sideAxes[0].Dot(edge1);
+    m_fMxF0dD = sideAxes[0].Dot(displacement);
+    m_fMxF0dW = sideAxes[0].Dot(velocity);
 
     float a = 0.0f;
-    float b = query->projectedEdge0;
-    float c = query->projectedEdge1;
+    float b = projectedEdge0;
+    float c = projectedEdge1;
     float low, high;
     if (b <= c) {
         if (a <= b) {
@@ -464,13 +467,13 @@ bool NiTriIntersect_TestMxF0(NiTriIntersect* query)
             high = a <= b ? b : a;
         }
     }
-    float nearEnd = query->m_fMxF0dD;
-    float farEnd = nearEnd + query->m_fMdM;
+    float nearEnd = m_fMxF0dD;
+    float farEnd = nearEnd + m_fMdM;
     if (nearEnd > high) {
-        if (nearEnd + query->m_fTime * query->m_fMxF0dW > high)
+        if (nearEnd + m_fTime * m_fMxF0dW > high)
             return false;
     } else if (!(farEnd >= low)) {
-        if (!(farEnd + query->m_fTime * query->m_fMxF0dW >= low))
+        if (!(farEnd + m_fTime * m_fMxF0dW >= low))
             return false;
     }
     return true;
@@ -514,20 +517,21 @@ struct NiTriIntersect {
     float projectedEdge0, projectedEdge1;
     unsigned char intervalState[0x44];
     float m_fTime;
+    bool TestMxF1();
 };
 
-bool NiTriIntersect_TestMxF1(NiTriIntersect* query)
+bool NiTriIntersect::TestMxF1()
 {
-    NiPoint3 normal = query->otherEdge1.Cross(query->otherEdge0);
-    query->m_kMxF1 = normal;
-    query->projectedEdge0 = normal.Dot(query->edge0);
-    query->projectedEdge1 = query->m_kMxF1.Dot(query->edge1);
-    query->m_fMxF1dD = query->m_kMxF1.Dot(query->displacement);
-    query->m_fMxF1dW = query->m_kMxF1.Dot(query->velocity);
+    NiPoint3 normal = otherEdge1.Cross(otherEdge0);
+    m_kMxF1 = normal;
+    projectedEdge0 = normal.Dot(edge0);
+    projectedEdge1 = m_kMxF1.Dot(edge1);
+    m_fMxF1dD = m_kMxF1.Dot(displacement);
+    m_fMxF1dW = m_kMxF1.Dot(velocity);
 
     float a = 0.0f;
-    float b = query->projectedEdge0;
-    float c = query->projectedEdge1;
+    float b = projectedEdge0;
+    float c = projectedEdge1;
     float low, high;
     if (b <= c) {
         if (a <= b) {
@@ -546,12 +550,12 @@ bool NiTriIntersect_TestMxF1(NiTriIntersect* query)
             high = a <= b ? b : a;
         }
     }
-    float nearEnd = query->m_fMxF1dD - query->m_fMdM;
+    float nearEnd = m_fMxF1dD - m_fMdM;
     if (nearEnd > high) {
-        if (nearEnd + query->m_fTime * query->m_fMxF1dW > high)
+        if (nearEnd + m_fTime * m_fMxF1dW > high)
             return false;
-    } else if (!(query->m_fMxF1dD >= low)) {
-        if (!(query->m_fMxF1dD + query->m_fTime * query->m_fMxF1dW >= low))
+    } else if (!(m_fMxF1dD >= low)) {
+        if (!(m_fMxF1dD + m_fTime * m_fMxF1dW >= low))
             return false;
     }
     return true;
@@ -589,21 +593,22 @@ struct NiTriIntersect {
     NiPoint3 otherEdge0, otherEdge1;
     unsigned char motionData[0xb8];
     float m_fTime;
+    bool TestNxE0();
 };
 
-bool NiTriIntersect_TestNxE0(NiTriIntersect* query)
+bool NiTriIntersect::TestNxE0()
 {
-    query->m_fNdN = query->normal.Dot(query->normal);
-    NiPoint3 normal = query->normal.Cross(query->edge0);
-    query->sideAxes[0] = normal;
-    query->projectedEdge0 = normal.Dot(query->otherEdge0);
-    query->projectedEdge1 = query->sideAxes[0].Dot(query->otherEdge1);
-    query->projectedBase = query->sideAxes[0].Dot(query->displacement);
-    query->projectedVelocity = query->sideAxes[0].Dot(query->velocity);
+    m_fNdN = this->normal.Dot(this->normal);
+    NiPoint3 normal = this->normal.Cross(edge0);
+    sideAxes[0] = normal;
+    projectedEdge0 = normal.Dot(otherEdge0);
+    projectedEdge1 = sideAxes[0].Dot(otherEdge1);
+    projectedBase = sideAxes[0].Dot(displacement);
+    projectedVelocity = sideAxes[0].Dot(velocity);
 
-    float a = query->projectedBase;
-    float b = a + query->projectedEdge0;
-    float c = a + query->projectedEdge1;
+    float a = projectedBase;
+    float b = a + projectedEdge0;
+    float c = a + projectedEdge1;
     float low, high;
     if (b <= c) {
         if (a <= b) {
@@ -622,11 +627,11 @@ bool NiTriIntersect_TestNxE0(NiTriIntersect* query)
             high = a <= b ? b : a;
         }
     }
-    if (low > query->m_fNdN) {
-        if (low + query->m_fTime * query->projectedVelocity > query->m_fNdN)
+    if (low > m_fNdN) {
+        if (low + m_fTime * projectedVelocity > m_fNdN)
             return false;
     } else if (!(high >= 0.0f)) {
-        if (!(high + query->m_fTime * query->projectedVelocity >= 0.0f))
+        if (!(high + m_fTime * projectedVelocity >= 0.0f))
             return false;
     }
     return true;
@@ -665,20 +670,21 @@ struct NiTriIntersect {
     NiPoint3 otherEdge0, otherEdge1;
     unsigned char motionData[0xb8];
     float m_fTime;
+    bool TestNxE1();
 };
 
-bool NiTriIntersect_TestNxE1(NiTriIntersect* query)
+bool NiTriIntersect::TestNxE1()
 {
-    NiPoint3 normal = query->normal.Cross(query->edge1);
-    query->sideAxes[1] = normal;
-    query->projectedEdge0 = normal.Dot(query->otherEdge0);
-    query->projectedEdge1 = query->sideAxes[1].Dot(query->otherEdge1);
-    query->projectedBase = query->sideAxes[1].Dot(query->displacement);
-    query->projectedVelocity = query->sideAxes[1].Dot(query->velocity);
+    NiPoint3 normal = this->normal.Cross(edge1);
+    sideAxes[1] = normal;
+    projectedEdge0 = normal.Dot(otherEdge0);
+    projectedEdge1 = sideAxes[1].Dot(otherEdge1);
+    projectedBase = sideAxes[1].Dot(displacement);
+    projectedVelocity = sideAxes[1].Dot(velocity);
 
-    float a = query->projectedBase;
-    float b = a + query->projectedEdge0;
-    float c = a + query->projectedEdge1;
+    float a = projectedBase;
+    float b = a + projectedEdge0;
+    float c = a + projectedEdge1;
     float low, high;
     if (b <= c) {
         if (a <= b) {
@@ -697,12 +703,12 @@ bool NiTriIntersect_TestNxE1(NiTriIntersect* query)
             high = a <= b ? b : a;
         }
     }
-    float lowerLimit = -query->m_fNdN;
+    float lowerLimit = -m_fNdN;
     if (low > 0.0f) {
-        if (low + query->m_fTime * query->projectedVelocity > 0.0f)
+        if (low + m_fTime * projectedVelocity > 0.0f)
             return false;
     } else if (!(high >= lowerLimit)) {
-        if (!(high + query->m_fTime * query->projectedVelocity >= lowerLimit))
+        if (!(high + m_fTime * projectedVelocity >= lowerLimit))
             return false;
     }
     return true;
@@ -857,44 +863,45 @@ struct NiTriIntersect {
         memcpy_s(movingProjection, sizeof(moving), moving, sizeof(moving));
         memcpy_s(movingOrder, sizeof(order), order, sizeof(order));
     }
+    bool FindN();
 };
 
-bool NiTriIntersect_FindN(NiTriIntersect* sweep) {
+bool NiTriIntersect::FindN() {
     float stationary[3];
     int fixedOrder[3];
     float moving[3];
     int order[3];
-    sweep->firstNormal = sweep->firstEdge.cross(sweep->otherFirstEdge);
-    sweep->firstFaceEdgeDelta = sweep->firstNormal.dot(sweep->secondEdge);
-    sweep->firstFaceOtherEdgeDelta = sweep->firstNormal.dot(sweep->otherSecondEdge);
+    firstNormal = firstEdge.cross(otherFirstEdge);
+    firstFaceEdgeDelta = firstNormal.dot(secondEdge);
+    firstFaceOtherEdgeDelta = firstNormal.dot(otherSecondEdge);
     stationary[0] = 0;
     stationary[1] = 0;
     stationary[2] = 0;
     fixedOrder[0] = 0;
     fixedOrder[1] = 1;
     fixedOrder[2] = 2;
-    sweep->firstFaceOrigin = sweep->firstNormal.dot(sweep->displacement);
-    sweep->firstFaceSpeed = sweep->firstNormal.dot(sweep->relativeVelocity);
-    const float a = sweep->firstFaceOrigin;
-    const float b = a + sweep->firstFaceEdgeDelta;
-    const float c = a + sweep->firstFaceOtherEdgeDelta;
+    firstFaceOrigin = firstNormal.dot(displacement);
+    firstFaceSpeed = firstNormal.dot(relativeVelocity);
+    const float a = firstFaceOrigin;
+    const float b = a + firstFaceEdgeDelta;
+    const float c = a + firstFaceOtherEdgeDelta;
     sortProjections(a, b, c, moving, order);
     if (moving[0] > stationary[2]) {
-        if (moving[0] + sweep->duration * sweep->firstFaceSpeed > stationary[2])
+        if (moving[0] + duration * firstFaceSpeed > stationary[2])
             return false;
-        const float time = (-moving[0]) / sweep->firstFaceSpeed;
-        if (time > sweep->contactTime) {
-            sweep->contactTime = time;
-            sweep->recordContact(1, stationary, fixedOrder, moving, order);
+        const float time = (-moving[0]) / firstFaceSpeed;
+        if (time > contactTime) {
+            contactTime = time;
+            recordContact(1, stationary, fixedOrder, moving, order);
         }
     } else if (!(moving[2] >= stationary[0])) {
-        if (!(moving[2] + sweep->duration * sweep->firstFaceSpeed >= stationary[0]))
+        if (!(moving[2] + duration * firstFaceSpeed >= stationary[0]))
             return false;
         const float distance = -moving[2];
-        const float time = distance / sweep->firstFaceSpeed;
-        if (time > sweep->contactTime) {
-            sweep->contactTime = time;
-            sweep->recordContact(1, stationary, fixedOrder, moving, order);
+        const float time = distance / firstFaceSpeed;
+        if (time > contactTime) {
+            contactTime = time;
+            recordContact(1, stationary, fixedOrder, moving, order);
         }
     }
     return true;
@@ -1901,6 +1908,7 @@ struct NiTriIntersect {
     float firstProjection[3], secondProjection[3];
     int firstOrder[3], secondOrder[3];
     float duration, contactTime;
+    bool FindE2xF2();
 };
 
 static inline void sortProjection(float a, float b, float c, float* projection, int* order)
@@ -1965,15 +1973,15 @@ static inline void saveProjections(NiTriIntersect* sweep, const float (&first)[3
     memcpy_s(sweep->secondOrder, sizeof(secondOrder), secondOrder, sizeof(secondOrder));
 }
 
-bool NiTriIntersect_FindE2xF2(NiTriIntersect* sweep)
+bool NiTriIntersect::FindE2xF2()
 {
-    sweep->positionDelta = sweep->positionEnd - sweep->positionStart;
-    sweep->speedDelta = sweep->speedEnd - sweep->speedStart;
+    positionDelta = positionEnd - positionStart;
+    speedDelta = speedEnd - speedStart;
     float first[3], second[3];
     int firstOrder[3], secondOrder[3];
-    sortProjection(0.0f, sweep->m_fNdF2, sweep->m_fNdF2, first, firstOrder);
-    const float base = sweep->positionDelta;
-    const float other = base - sweep->m_fMdE2;
+    sortProjection(0.0f, m_fNdF2, m_fNdF2, first, firstOrder);
+    const float base = positionDelta;
+    const float other = base - m_fMdE2;
     if (base <= other) {
         second[0] = base;
         second[1] = other;
@@ -1990,20 +1998,20 @@ bool NiTriIntersect_FindE2xF2(NiTriIntersect* sweep)
         secondOrder[2] = 0;
     }
     if (second[0] > first[2]) {
-        if (second[0] + sweep->duration * sweep->speedDelta > first[2])
+        if (second[0] + duration * speedDelta > first[2])
             return false;
-        const float time = (first[2] - second[0]) / sweep->speedDelta;
-        if (time > sweep->contactTime) {
-            sweep->contactTime = time;
-            saveProjections(sweep, first, firstOrder, second, secondOrder);
+        const float time = (first[2] - second[0]) / speedDelta;
+        if (time > contactTime) {
+            contactTime = time;
+            saveProjections(this, first, firstOrder, second, secondOrder);
         }
     } else if (!(second[2] >= first[0])) {
-        if (!(second[2] + sweep->duration * sweep->speedDelta >= first[0]))
+        if (!(second[2] + duration * speedDelta >= first[0]))
             return false;
-        const float time = (first[0] - second[2]) / sweep->speedDelta;
-        if (time > sweep->contactTime) {
-            sweep->contactTime = time;
-            saveProjections(sweep, first, firstOrder, second, secondOrder);
+        const float time = (first[0] - second[2]) / speedDelta;
+        if (time > contactTime) {
+            contactTime = time;
+            saveProjections(this, first, firstOrder, second, secondOrder);
         }
     }
     return true;
@@ -2260,44 +2268,45 @@ struct NiTriIntersect {
         memcpy_s(movingProjection, sizeof(moving), moving, sizeof(moving));
         memcpy_s(movingOrder, sizeof(order), order, sizeof(order));
     }
+    bool FindMxF1();
 };
 
-bool NiTriIntersect_FindMxF1(NiTriIntersect* sweep) {
+bool NiTriIntersect::FindMxF1() {
     float movingValues[3];
     int movingIndices[3];
     float fixedValues[3];
     int fixedIndices[3];
-    sweep->otherSecondSideAxes[0] = sweep->secondNormal.cross(sweep->otherSecondEdge);
-    sweep->otherSecondEdgeDeltas[1] = sweep->otherSecondSideAxes[0].dot(sweep->firstEdge);
-    sweep->otherSecondEdgeDeltas[2] = sweep->otherSecondSideAxes[0].dot(sweep->otherFirstEdge);
+    otherSecondSideAxes[0] = secondNormal.cross(otherSecondEdge);
+    otherSecondEdgeDeltas[1] = otherSecondSideAxes[0].dot(firstEdge);
+    otherSecondEdgeDeltas[2] = otherSecondSideAxes[0].dot(otherFirstEdge);
     movingIndices[0] = 1;
     movingIndices[1] = 0;
     movingIndices[2] = 2;
-    sweep->otherSecondOrigins[0] = sweep->otherSecondSideAxes[0].dot(sweep->displacement);
-    sweep->otherSecondSpeeds[0] = sweep->otherSecondSideAxes[0].dot(sweep->relativeVelocity);
-    movingValues[0] = sweep->otherSecondOrigins[0] - sweep->secondNormalSquared;
-    movingValues[1] = sweep->otherSecondOrigins[0];
-    movingValues[2] = sweep->otherSecondOrigins[0];
+    otherSecondOrigins[0] = otherSecondSideAxes[0].dot(displacement);
+    otherSecondSpeeds[0] = otherSecondSideAxes[0].dot(relativeVelocity);
+    movingValues[0] = otherSecondOrigins[0] - secondNormalSquared;
+    movingValues[1] = otherSecondOrigins[0];
+    movingValues[2] = otherSecondOrigins[0];
     const float a = 0.0f;
-    const float b = sweep->otherSecondEdgeDeltas[1];
-    const float c = sweep->otherSecondEdgeDeltas[2];
+    const float b = otherSecondEdgeDeltas[1];
+    const float c = otherSecondEdgeDeltas[2];
     sortProjections(a, b, c, fixedValues, fixedIndices);
     if (movingValues[0] > fixedValues[2]) {
-        if (movingValues[0] + sweep->duration * sweep->otherSecondSpeeds[0] > fixedValues[2])
+        if (movingValues[0] + duration * otherSecondSpeeds[0] > fixedValues[2])
             return false;
-        const float time = (fixedValues[2] - movingValues[0]) / sweep->otherSecondSpeeds[0];
-        if (time > sweep->contactTime) {
-            sweep->contactTime = time;
-            sweep->recordContact(0x8000, fixedValues, fixedIndices, movingValues, movingIndices);
+        const float time = (fixedValues[2] - movingValues[0]) / otherSecondSpeeds[0];
+        if (time > contactTime) {
+            contactTime = time;
+            recordContact(0x8000, fixedValues, fixedIndices, movingValues, movingIndices);
         }
     } else if (!(movingValues[2] >= fixedValues[0])) {
-        if (!(movingValues[2] + sweep->duration * sweep->otherSecondSpeeds[0] >= fixedValues[0]))
+        if (!(movingValues[2] + duration * otherSecondSpeeds[0] >= fixedValues[0]))
             return false;
         const float distance = fixedValues[0] - movingValues[2];
-        const float time = distance / sweep->otherSecondSpeeds[0];
-        if (time > sweep->contactTime) {
-            sweep->contactTime = time;
-            sweep->recordContact(0x8000, fixedValues, fixedIndices, movingValues, movingIndices);
+        const float time = distance / otherSecondSpeeds[0];
+        if (time > contactTime) {
+            contactTime = time;
+            recordContact(0x8000, fixedValues, fixedIndices, movingValues, movingIndices);
         }
     }
     return true;

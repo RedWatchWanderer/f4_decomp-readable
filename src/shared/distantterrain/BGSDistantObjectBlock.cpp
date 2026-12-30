@@ -7715,6 +7715,7 @@ struct StreamRequest;
 struct Streamer {
     unsigned char pad[0x14490];
     StreamRequest* pLowest;  // src: PDB 1.10.155
+    void UnscheduleRequest(StreamRequest* apReq);
 };
 
 StreamRequest* BSTIntrusiveRBTree_Iterate_BGSDistantObjectBlock(StreamRequest* apReq);
@@ -7723,10 +7724,10 @@ void BSTIntrusiveRBTree_Remove_BGSDistantObjectBlock(StreamRequest* apReq);
 // BSResource::Streamer::UnscheduleRequest  src: PDB 1.10.155
 // Drops a request from the scheduler, re-pointing the lowest entry to the
 // next node when the removed one was it, then removes it from the tree.
-void BSResource_Streamer_UnscheduleRequest_BGSDistantObjectBlock(Streamer* this_, StreamRequest* apReq)
+void Streamer::UnscheduleRequest(StreamRequest* apReq)
 {
-    if (apReq == this_->pLowest)
-        this_->pLowest = BSTIntrusiveRBTree_Iterate_BGSDistantObjectBlock(apReq);
+    if (apReq == pLowest)
+        pLowest = BSTIntrusiveRBTree_Iterate_BGSDistantObjectBlock(apReq);
     BSTIntrusiveRBTree_Remove_BGSDistantObjectBlock(apReq);
 }
 }   // namespace ns_BSResource_Streamer_UnscheduleRequest_BGSDistantObjectBlock

@@ -1105,17 +1105,18 @@ struct BGSModelMaterialSwap {
 struct TESObjectARMA {
     uint8_t m_pad000[0x50];
     BGSModelMaterialSwap m_elements[1];
+    void SetBipedModel(int index, void* pArg);
 };
 
 // The follow-up call.  src: traced callee
 extern "C" void TESObjectARMA_UpdateBipedFacebonesModel(void* pSelf, int index, bool bFlag);
 
 // Applies the element handler and then the follow-up.  src: reasoned name
-void TESObjectARMA_SetBipedModel(TESObjectARMA* self, int index, void* pArg)
+void TESObjectARMA::SetBipedModel(int index, void* pArg)
 {
-    BGSModelMaterialSwap* pElement = &self->m_elements[index];
+    BGSModelMaterialSwap* pElement = &m_elements[index];
     pElement->m_pVTable->Apply(pElement, pArg);
-    TESObjectARMA_UpdateBipedFacebonesModel(self, index, true);
+    TESObjectARMA_UpdateBipedFacebonesModel(this, index, true);
 }
 }   // namespace ns_TESObjectARMA_SetBipedModel
 

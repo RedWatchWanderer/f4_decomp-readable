@@ -790,6 +790,7 @@ struct CombatTargetSelectorStandard
 	unsigned int hTarget;
 	char pad1c[0x10];
 	unsigned int UpdateTimer_fTargetTime;
+    Result0* ProcessEvent(CombatUnreachableTargetAddedEvent* apArg1);
 };
 
 struct Result0
@@ -799,13 +800,13 @@ struct Result0
 
 Result0* Actor_GetActorHandle(unsigned __int64, void*);
 
-Result0* CombatTargetSelectorStandard_ProcessEvent(CombatTargetSelectorStandard* apThis, CombatUnreachableTargetAddedEvent* apArg1)
+Result0* CombatTargetSelectorStandard::ProcessEvent(CombatUnreachableTargetAddedEvent* apArg1)
 {
 	Local8 kLocal8;
 	Result0* actorHandle = Actor_GetActorHandle(apArg1->pUnreachableTarget, &kLocal8);
-	if (actorHandle->u0 == apThis->hTarget)
+	if (actorHandle->u0 == hTarget)
 	{
-	apThis->UpdateTimer_fTargetTime = 0xbf800000;
+	UpdateTimer_fTargetTime = 0xbf800000;
 	}
 	return actorHandle;
 }
@@ -3584,14 +3585,15 @@ struct CombatGroup
 {
 	char pad00[0x80];
 	float fMemberTotalHealth;
+    float GetMemberTotalHealth();
 };
 
 void CombatGroup_UpdateCombatStrength();
 
-float CombatGroup_GetMemberTotalHealth(CombatGroup* apThis)
+float CombatGroup::GetMemberTotalHealth()
 {
 	CombatGroup_UpdateCombatStrength();
-	return apThis->fMemberTotalHealth;
+	return fMemberTotalHealth;
 }
 }   // namespace ns_CombatGroup_GetMemberTotalHealth
 
@@ -3603,14 +3605,15 @@ struct CombatGroup
 {
 	char pad00[0x90];
 	float fTargetWeightedDPS;
+    float GetTargetWeightedDPS();
 };
 
 void CombatGroup_UpdateCombatStrength();
 
-float CombatGroup_GetTargetWeightedDPS(CombatGroup* apThis)
+float CombatGroup::GetTargetWeightedDPS()
 {
 	CombatGroup_UpdateCombatStrength();
-	return apThis->fTargetWeightedDPS;
+	return fTargetWeightedDPS;
 }
 }   // namespace ns_CombatGroup_GetTargetWeightedDPS
 

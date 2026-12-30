@@ -1908,17 +1908,18 @@ struct hknpMxJacobianSorter
     MxJacobianElement elements[128];
     int m_searchOffset;
     int m_numOpenElements;
+    void flushElementRange(int startIndex, int numElementsToFlush);
 };
 
 // src: PC_PDB_2019 0x1417b7dc0
-void hknpMxJacobianSorter_flushElementRange(hknpMxJacobianSorter* sorter, int startIndex, int numElementsToFlush)
+void hknpMxJacobianSorter::flushElementRange(int startIndex, int numElementsToFlush)
 {
-    int numElems = sorter->m_numOpenElements;
+    int numElems = m_numOpenElements;
     if (numElementsToFlush == 0)
         return;
 
     int end = startIndex + numElementsToFlush;
-    MxJacobianElement* first = &sorter->elements[startIndex];
+    MxJacobianElement* first = &elements[startIndex];
     MxJacobianElement* cursor = first;
     int k = startIndex;
     for (; k < end; k++)
@@ -1933,7 +1934,7 @@ void hknpMxJacobianSorter_flushElementRange(hknpMxJacobianSorter* sorter, int st
         *dst++ = *cursor++;
     }
 
-    sorter->m_numOpenElements = numElems - numElementsToFlush;
+    m_numOpenElements = numElems - numElementsToFlush;
 }
 }   // namespace ns_hknpMxJacobianSorter_flushElementRange
 

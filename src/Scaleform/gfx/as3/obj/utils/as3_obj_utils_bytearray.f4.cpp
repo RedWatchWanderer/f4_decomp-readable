@@ -15824,11 +15824,12 @@ struct ByteArray
     uint32_t unk48;
     uint32_t unk4c;
     void* unk50;
+    void writeFile(void* unused, ContextContent** context);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeFile(ByteArray* self, void* unused, ContextContent** context)
+void ByteArray::writeFile(void* unused, ContextContent** context)
 {
-    Traits* holder = self->unk28;
+    Traits* holder = unk28;
     ContextContent* content = *context;
     Resource* resource = holder->unk80;
     uint8_t* tail = content->unk08;
@@ -15858,7 +15859,7 @@ void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeFile(ByteArray* self, v
             owner->unk00->unk60(owner, released);
         }
 
-        if (!ok || arena.unk10->unk00->unk48(arena.unk10, self->unk50, self->unk48) != self->unk48)
+        if (!ok || arena.unk10->unk00->unk48(arena.unk10, unk50, unk48) != unk48)
         {
             SimpleGuard guard;
             void* errorResult = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&guard, 0x5dd, resource);

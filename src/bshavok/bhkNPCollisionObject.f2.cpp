@@ -169,6 +169,7 @@ struct bhkNPCollisionObject {
     uint8_t padding[0x20];
     RecordTable* spSystem;
     uint32_t uiSystemBodyIdx;
+    float GetMassFromSystemData();
 };
 
 extern "C" {
@@ -177,16 +178,16 @@ hknpMotionCinfo* bhkPhysicsSystem_GetMotionCinfo(RecordTable* table, uint32_t in
 
 // Returns the reciprocal of the selected record's value, or zero when the
 // cursor, the record or the value is not usable.
-float bhkNPCollisionObject_GetMassFromSystemData(bhkNPCollisionObject* owner)
+float bhkNPCollisionObject::GetMassFromSystemData()
 {
     float result = 0.0f;
-    uint32_t cursor = owner->uiSystemBodyIdx;
-    hknpBodyCinfo* entry = bhkPhysicsSystem_GetBodyCinfo(owner->spSystem, cursor);
+    uint32_t cursor = uiSystemBodyIdx;
+    hknpBodyCinfo* entry = bhkPhysicsSystem_GetBodyCinfo(spSystem, cursor);
     uint32_t recordIndex = entry->m_motionId;
     if (recordIndex != 0x7fffffffu) {
-        hknpMotionCinfo* record = bhkPhysicsSystem_GetMotionCinfo(owner->spSystem, recordIndex);
+        hknpMotionCinfo* record = bhkPhysicsSystem_GetMotionCinfo(spSystem, recordIndex);
         if (record->m_inverseMass > 0.0f) {
-            record = bhkPhysicsSystem_GetMotionCinfo(owner->spSystem, entry->m_motionId);
+            record = bhkPhysicsSystem_GetMotionCinfo(spSystem, entry->m_motionId);
             result = 1.0f / record->m_inverseMass;
         }
     }

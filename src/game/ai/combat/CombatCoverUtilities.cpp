@@ -583,13 +583,14 @@ struct CombatCoverEdge;
 struct CombatCoverEdge
 {
 	unsigned __int64 hEdge_pNavMeshInfo;
+    unsigned char GetNavMesh();
 };
 
 unsigned char BSNavmeshInfo_GetNavMesh_BSTSmartPointer(unsigned __int64);
 
-unsigned char CombatCoverEdge_GetNavMesh(CombatCoverEdge* apThis)
+unsigned char CombatCoverEdge::GetNavMesh()
 {
-	unsigned __int64 v0 = apThis->hEdge_pNavMeshInfo;
+	unsigned __int64 v0 = hEdge_pNavMeshInfo;
 	if (v0)
 	{
 	unsigned char bSTSmartPointer = BSNavmeshInfo_GetNavMesh_BSTSmartPointer(v0);
@@ -2082,20 +2083,21 @@ struct CombatPathingSearchArea {
 struct CombatCoverSearch {
     unsigned char padding[0x140];
     CombatPathingSearchArea* spSearchArea;
+    void SetSearchArea(CombatPathingSearchArea* newPtr);
 };
 
 // CombatCoverSearch_SetSearchArea: replace the owner's referenced object, retaining the new one
 // and releasing the old one (disposing it through vtable slot 1 at zero refs).
-void CombatCoverSearch_SetSearchArea(CombatCoverSearch* self, CombatPathingSearchArea* newPtr)
+void CombatCoverSearch::SetSearchArea(CombatPathingSearchArea* newPtr)
 {
-    CombatPathingSearchArea* oldPtr = self->spSearchArea;
+    CombatPathingSearchArea* oldPtr = spSearchArea;
     if (oldPtr == newPtr)
         return;
 
     if (newPtr)
         _InterlockedIncrement(&newPtr->refCount);
 
-    self->spSearchArea = newPtr;
+    spSearchArea = newPtr;
 
     if (oldPtr)
     {
@@ -2597,11 +2599,12 @@ struct CombatCoverLocation
     uint8_t unk00[0x10];
     uint8_t sub[0x9c];
     uint32_t Flags;
+    bool CheckValid();
 };
 
-bool CombatCoverLocation_CheckValid(CombatCoverLocation* object)
+bool CombatCoverLocation::CheckValid()
 {
-    uint32_t Flags = object->Flags;
+    uint32_t Flags = this->Flags;
 
     if ((uint8_t)(Flags >> 12) & 1)
     {
@@ -2609,7 +2612,7 @@ bool CombatCoverLocation_CheckValid(CombatCoverLocation* object)
         {
             if ((uint8_t)(Flags >> 9) & 1)
             {
-                if (!CombatCoverUtilities_CheckCoverEdge(&object->sub))
+                if (!CombatCoverUtilities_CheckCoverEdge(&sub))
                     return false;
             }
             return true;
@@ -4554,10 +4557,11 @@ namespace ns_CombatPathingGoalPolicyFindCover_SaveGame {
 struct CombatPathingGoalPolicyFindCover {
     char m_pad_0[0x8];
     void* spCoverSearch;
+    void SaveGame(unsigned __int64 a);
 };
 
 extern "C" void CombatObjectT_Save_CombatObject(unsigned __int64, void*);
-void CombatPathingGoalPolicyFindCover_SaveGame(CombatPathingGoalPolicyFindCover* self, unsigned __int64 a) { CombatObjectT_Save_CombatObject(a, self->spCoverSearch); }
+void CombatPathingGoalPolicyFindCover::SaveGame(unsigned __int64 a) { CombatObjectT_Save_CombatObject(a, spCoverSearch); }
 }   // namespace ns_CombatPathingGoalPolicyFindCover_SaveGame
 
 // @f4 0x1410122c0
@@ -4574,21 +4578,22 @@ struct CombatPathingGoalPolicyFindCover
 {
     uint64_t pSearch;
     CombatCoverSearch* spCoverSearch;
+    void LoadGame(void* source);
 };
 
 CombatCoverSearch* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* source);
 
-void CombatPathingGoalPolicyFindCover_LoadGame(CombatPathingGoalPolicyFindCover* holder, void* source)
+void CombatPathingGoalPolicyFindCover::LoadGame(void* source)
 {
     CombatCoverSearch* incoming = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(source);
-    CombatCoverSearch* previous = holder->spCoverSearch;
+    CombatCoverSearch* previous = spCoverSearch;
 
     if (previous != incoming)
     {
         if (incoming != 0)
             _InterlockedIncrement(&incoming->m_uiRefCount);
 
-        holder->spCoverSearch = incoming;
+        spCoverSearch = incoming;
 
         if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
             previous->unk08();
@@ -8555,6 +8560,7 @@ struct BSPathingStreamRead
     virtual void unknown050();
     virtual void unknown058();
     virtual uint8_t unknown060(uint32_t* outValue);
+    uint8_t Read(void** result);
 };
 
 struct Manager
@@ -8566,10 +8572,10 @@ struct Manager
 
 extern Manager* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
-uint8_t BSPathingStreamRead_Read_BSNavmeshInfo_CombatCoverUtilities(BSPathingStreamRead* object, void** result)
+uint8_t BSPathingStreamRead::Read(void** result)
 {
     uint32_t value = 0;
-    uint8_t success = object->unknown060(&value);
+    uint8_t success = unknown060(&value);
     if (value != 0)
     {
         *result = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->unknown010(value);
@@ -9298,9 +9304,11 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11(unsigned int);
+public:
+    unsigned char Write(BSNavmeshEdgeHandle* apArg1);
 };
 
-unsigned char BSPathingStreamWrite_Write_BSNavmeshEdgeHandle(BSPathingStreamWrite* apThis, BSNavmeshEdgeHandle* apArg1)
+unsigned char BSPathingStreamWrite::Write(BSNavmeshEdgeHandle* apArg1)
 {
 	BSNavmeshInfo* v0 = apArg1->pNavMeshInfo;
 	unsigned int v1;
@@ -9309,9 +9317,9 @@ unsigned char BSPathingStreamWrite_Write_BSNavmeshEdgeHandle(BSPathingStreamWrit
 	{
 	v1 = v0->NavMeshID;
 	}
-	apThis->V11(v1);
-	apThis->V6(apArg1->usTriangle);
-	apThis->V5(apArg1->iEdgeIndex);
+	V11(v1);
+	V6(apArg1->usTriangle);
+	V5(apArg1->iEdgeIndex);
 	return 1;
 }
 }   // namespace ns_BSPathingStreamWrite_Write_BSNavmeshEdgeHandle
@@ -17490,6 +17498,7 @@ struct CombatCoverSearch
 {
     uint8_t pad0[0x108];
     unsigned char m108;
+    void AddCoverLocationKey(void* apArg2);
 };
 
 struct Object2
@@ -17507,11 +17516,11 @@ unsigned char BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPrevio
 void BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(Object2*);
 void BSCRC32_GenerateCRC_uint64(void*, void*, int);
 
-void CombatCoverSearch_AddCoverLocationKey(CombatCoverSearch* apArg1, void* apArg2)
+void CombatCoverSearch::AddCoverLocationKey(void* apArg2)
 {
     StackObj50 tmp;
     char tmp2;
-    Object2* sub = (Object2*)&apArg1->m108;
+    Object2* sub = (Object2*)&m108;
     BSCRC32_GenerateCRC_uint64(&tmp, apArg2, 0);
     int value2 = tmp.m0;
     if ((BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(sub, sub->m20, tmp.m0, &apArg2, &apArg2, &tmp2)) == 0)
@@ -19771,13 +19780,14 @@ struct CombatCoverEdge
     NiPoint3 bounds[2];
     NiPoint3 EdgeVector;
     float fLength;
+    float GetClampedOffset(const NiPoint3& position) const;
 };
 
-float CombatCoverEdge_GetClampedOffset(const CombatCoverEdge* projection, const NiPoint3& position)
+float CombatCoverEdge::GetClampedOffset(const NiPoint3& position) const
 {
-    const NiPoint3 offset = position - projection->origin;
-    const float distance = offset.Dot(projection->EdgeVector);
-    float clamped = projection->fLength;
+    const NiPoint3 offset = position - origin;
+    const float distance = offset.Dot(EdgeVector);
+    float clamped = fLength;
     if (!(distance > clamped))
     {
         clamped = 0.0f;
@@ -20193,13 +20203,14 @@ struct CombatCoverEdge {
     NiPoint3 pos;     // 0x18
     unsigned char pad1[0x3c - 0x24];
     NiPoint3 EdgeVector;     // 0x3c
+    int GetDirection(float t, const NiPoint3* point);
 };
 
-int CombatCoverEdge_GetDirection(CombatCoverEdge* self, float t, const NiPoint3* point)
+int CombatCoverEdge::GetDirection(float t, const NiPoint3* point)
 {
-    NiPoint3 p = self->EdgeVector * t + self->pos;
+    NiPoint3 p = EdgeVector * t + pos;
     NiPoint3 d = *point - p;
-    return self->EdgeVector.Dot(d) > 0.0f;
+    return EdgeVector.Dot(d) > 0.0f;
 }
 }   // namespace ns_CombatCoverEdge_GetDirection
 
@@ -20305,16 +20316,17 @@ struct CombatCoverEdge
     float Normal_x;   // 0x30
     float Normal_y;   // 0x34
     float Normal_z;   // 0x38
+    void GetHeading();
 };
 
 // Applies the negated position.
 // src: reasoned name
-void CombatCoverEdge_GetHeading(CombatCoverEdge* self)
+void CombatCoverEdge::GetHeading()
 {
     Vec3 v;
-    v.x = -self->Normal_x;
-    v.y = -self->Normal_y;
-    v.z = -self->Normal_z;
+    v.x = -Normal_x;
+    v.y = -Normal_y;
+    v.z = -Normal_z;
     NiPoint3_GetZAngleFromVector(&v);
 }
 }   // namespace ns_CombatCoverEdge_GetHeading

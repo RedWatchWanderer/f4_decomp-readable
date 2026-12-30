@@ -258,32 +258,33 @@ struct hclSimClothInstance {
     float dampingFactor;      // +0x10c
     uint8_t unk110[0xc8];
     OverridableSimulationInfo* settings;    // +0x1d8
+    void overrideSimulationInfo(const OverridableSimulationInfo* src);
 };
 
-void hclSimClothInstance_overrideSimulationInfo(hclSimClothInstance* self, const OverridableSimulationInfo* src)
+void hclSimClothInstance::overrideSimulationInfo(const OverridableSimulationInfo* src)
 {
-    if (!self->settings) {
+    if (!settings) {
         ThreadMemory* tm = (ThreadMemory*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* mem = tm->allocator->BlockAlloc(0x20);
-        self->settings = mem ? hclSimClothData_OverridableSimulationInfo_ctor(mem) : 0;
+        settings = mem ? hclSimClothData_OverridableSimulationInfo_ctor(mem) : 0;
     }
-    self->settings->gravity = src->gravity;
-    self->settings->m_collisionTolerance = src->m_collisionTolerance;
-    self->settings->m_globalDampingPerSecond = src->m_globalDampingPerSecond;
-    self->settings->m_subSteps = src->m_subSteps;
-    self->settings->m_landscapeCollisionEnabled = !self->setup->m_simulationInfo_m_landscapeCollisionEnabled ? hkBool(false) : src->m_landscapeCollisionEnabled;
-    self->settings->m_pinchDetectionEnabled = !self->setup->m_simulationInfo_m_pinchDetectionEnabled ? hkBool(false) : src->m_pinchDetectionEnabled;
-    self->settings->m_transferMotionEnabled = !self->setup->m_simulationInfo_m_transferMotionEnabled ? hkBool(false) : src->m_transferMotionEnabled;
-    if (self->collider)
-        self->collider->m_pinchDetectionEnabled = (self->setup->m_landscapeCollisionData_m_pinchDetectionEnabled != 0) & (self->settings->m_pinchDetectionEnabled.value != 0);
-    if (self->timeStep != 0.0f) {
-        float d = self->settings->m_globalDampingPerSecond;
+    settings->gravity = src->gravity;
+    settings->m_collisionTolerance = src->m_collisionTolerance;
+    settings->m_globalDampingPerSecond = src->m_globalDampingPerSecond;
+    settings->m_subSteps = src->m_subSteps;
+    settings->m_landscapeCollisionEnabled = !setup->m_simulationInfo_m_landscapeCollisionEnabled ? hkBool(false) : src->m_landscapeCollisionEnabled;
+    settings->m_pinchDetectionEnabled = !setup->m_simulationInfo_m_pinchDetectionEnabled ? hkBool(false) : src->m_pinchDetectionEnabled;
+    settings->m_transferMotionEnabled = !setup->m_simulationInfo_m_transferMotionEnabled ? hkBool(false) : src->m_transferMotionEnabled;
+    if (collider)
+        collider->m_pinchDetectionEnabled = (setup->m_landscapeCollisionData_m_pinchDetectionEnabled != 0) & (settings->m_pinchDetectionEnabled.value != 0);
+    if (timeStep != 0.0f) {
+        float d = settings->m_globalDampingPerSecond;
         if (d >= 1.0f)
-            self->dampingFactor = 0.0f;
+            dampingFactor = 0.0f;
         else if (d == 0.0f)
-            self->dampingFactor = 1.0f;
+            dampingFactor = 1.0f;
         else
-            self->dampingFactor = powf(1.0f - d, self->timeStep);
+            dampingFactor = powf(1.0f - d, timeStep);
     }
 }
 }   // namespace ns_hclSimClothInstance_overrideSimulationInfo
@@ -347,25 +348,26 @@ struct hclSimClothInstance {
     float dampingFactor;      // +0x10c
     uint8_t unk110[0xc8];
     OverridableSimulationInfo* settings;    // +0x1d8
+    void resetSimulationInfo();
 };
 
-void hclSimClothInstance_resetSimulationInfo(hclSimClothInstance* self)
+void hclSimClothInstance::resetSimulationInfo()
 {
-    OverridableSimulationInfo* s = self->settings;
+    OverridableSimulationInfo* s = settings;
     if (s) {
         ThreadMemory* tm = (ThreadMemory*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         tm->allocator->BlockFree(s, 0x20);
-        self->settings = 0;
-        if (self->collider)
-            self->collider->m_pinchDetectionEnabled = (self->setup->m_landscapeCollisionData_m_pinchDetectionEnabled != 0) & (self->setup->m_simulationInfo_m_pinchDetectionEnabled != 0);
-        if (self->timeStep != 0.0f) {
-            float d = self->setup->m_simulationInfo_m_globalDampingPerSecond;
+        settings = 0;
+        if (collider)
+            collider->m_pinchDetectionEnabled = (setup->m_landscapeCollisionData_m_pinchDetectionEnabled != 0) & (setup->m_simulationInfo_m_pinchDetectionEnabled != 0);
+        if (timeStep != 0.0f) {
+            float d = setup->m_simulationInfo_m_globalDampingPerSecond;
             if (d >= 1.0f)
-                self->dampingFactor = 0.0f;
+                dampingFactor = 0.0f;
             else if (d == 0.0f)
-                self->dampingFactor = 1.0f;
+                dampingFactor = 1.0f;
             else
-                self->dampingFactor = powf(1.0f - d, self->timeStep);
+                dampingFactor = powf(1.0f - d, timeStep);
         }
     }
 }

@@ -1319,14 +1319,15 @@ struct RegisterGeometryGroupPassTask
 	unsigned __int64 pGeometryGroup;
 	unsigned int Group;
 	unsigned char AddToFront;
+    void Execute();
 };
 
 void BSBatchRenderer_RegisterGeometryGroupPass(unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned char);
 
-void BSMTAManager_RegisterGeometryGroupPassTask_Execute(RegisterGeometryGroupPassTask* apThis)
+void RegisterGeometryGroupPassTask::Execute()
 {
-	unsigned char u1c2 = apThis->AddToFront;
-	BSBatchRenderer_RegisterGeometryGroupPass(apThis->pBatchRenderer, apThis->pRenderPass, apThis->Group, apThis->pGeometryGroup, (unsigned char)u1c2);
+	unsigned char u1c2 = AddToFront;
+	BSBatchRenderer_RegisterGeometryGroupPass(pBatchRenderer, pRenderPass, Group, pGeometryGroup, (unsigned char)u1c2);
 }
 }   // namespace ns_BSMTAManager_RegisterGeometryGroupPassTask_Execute
 

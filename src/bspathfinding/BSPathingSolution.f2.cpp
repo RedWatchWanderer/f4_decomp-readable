@@ -220,18 +220,19 @@ struct PathNodes : BSTArrayHeapAllocator, BSTArrayBase {
 struct BSPathingSolution {
     unsigned char pathState[0x90];
     PathNodes nodes;
+    float ComputeDistanceToNode(unsigned endIndex) const;
 };
 
 extern float BSPathingSolution_ComputeDetailedPathLength(const BSPathingSolution* path);
 
-float BSPathingSolution_ComputeDistanceToNode(const BSPathingSolution* path, unsigned endIndex) {
-    if (!path->nodes.size)
+float BSPathingSolution::ComputeDistanceToNode(unsigned endIndex) const {
+    if (!nodes.size)
         return 0.0f;
-    if (endIndex >= path->nodes.size - 1)
-        return BSPathingSolution_ComputeDetailedPathLength(path);
+    if (endIndex >= nodes.size - 1)
+        return BSPathingSolution_ComputeDetailedPathLength(this);
     float length = 0.0f;
     for (unsigned i = 0; i < endIndex; ++i) {
-        length += path->nodes[i].position.distanceTo(path->nodes[i + 1].position);
+        length += nodes[i].position.distanceTo(nodes[i + 1].position);
     }
     return length;
 }

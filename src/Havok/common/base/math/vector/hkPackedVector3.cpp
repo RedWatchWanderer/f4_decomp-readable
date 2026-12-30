@@ -16,11 +16,12 @@ struct hkIntVector
 {
     char pad[3];
     unsigned char f;
+    unsigned char getU8();
 };
 
-unsigned char hkIntVector_getU8_3(hkIntVector* p)
+unsigned char hkIntVector::getU8()
 {
-    return p->f;
+    return f;
 }
 }   // namespace ns_hkIntVector_getU8_3
 

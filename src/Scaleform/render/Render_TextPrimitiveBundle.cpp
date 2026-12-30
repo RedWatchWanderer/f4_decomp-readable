@@ -963,9 +963,10 @@ void TextPrimitiveBundle::Scaleform_Render_TextPrimitiveBundle_EmitToHAL(const v
 namespace ns_Scaleform_Render_TextEmitBuffer_EndEmitting {
 struct TextEmitBuffer {
     void* m_value;
+    void EndEmitting();
 };
 
-void Scaleform_Render_TextEmitBuffer_EndEmitting(TextEmitBuffer* self) { self->m_value = 0; }
+void TextEmitBuffer::EndEmitting() { m_value = 0; }
 }   // namespace ns_Scaleform_Render_TextEmitBuffer_EndEmitting
 
 // @f4 0x142478220
@@ -990,9 +991,10 @@ namespace ns_Scaleform_Render_TextMeshProvider_GetBundle {
 struct TextMeshProvider {
     char m_pad_0x0[0x90];
     void* m_value;
+    void* GetBundle();
 };
 
-void* Scaleform_Render_TextMeshProvider_GetBundle(TextMeshProvider* self) { return self->m_value; }
+void* TextMeshProvider::GetBundle() { return m_value; }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_GetBundle
 
 // @f4 0x142478250
@@ -1778,15 +1780,16 @@ struct ArrayLH {
 struct TextLayerPrimitive {
     char pad_00[0x68];
     ArrayLH Entries;  // 0x68  // src: PDB 1.10.155
+    void UnpinEntryBatches();
 };
 
 // Scaleform::Render::TextLayerPrimitive::UnpinEntryBatches  // src: PDB 1.10.155
-void Scaleform_Render_TextLayerPrimitive_UnpinEntryBatches(TextLayerPrimitive* thisPtr)
+void TextLayerPrimitive::UnpinEntryBatches()
 {
     unsigned __int64 i = 0;
-    while (i < thisPtr->Entries.Data.Size)
+    while (i < Entries.Data.Size)
     {
-        TextMeshProvider* meshProvider = Scaleform_Render_TreeCacheText_GetMeshProvider(thisPtr->Entries.Data.Data[i++]->pSourceNode);
+        TextMeshProvider* meshProvider = Scaleform_Render_TreeCacheText_GetMeshProvider(Entries.Data.Data[i++]->pSourceNode);
         --meshProvider->PinCount;
     }
 }
@@ -2398,16 +2401,17 @@ struct TextPrimitiveBundle {
     uint64_t slot07;
     uint64_t Layers_Size;            // 0x40
     void* Layers_AD_pData;           // 0x48
+    void unpinLayerBatches();
 };
 
-void Scaleform_Render_TextPrimitiveBundle_unpinLayerBatches(TextPrimitiveBundle* self)
+void TextPrimitiveBundle::unpinLayerBatches()
 {
-    for (uint64_t i = 0; i < self->Layers_Size; ++i) {
+    for (uint64_t i = 0; i < Layers_Size; ++i) {
         ItemGroup** groups;
-        if (self->Layers_Size > 2)
-            groups = static_cast<ItemGroup**>(self->Layers_AD_pData);
+        if (Layers_Size > 2)
+            groups = static_cast<ItemGroup**>(Layers_AD_pData);
         else
-            groups = reinterpret_cast<ItemGroup**>(&self->Layers_AD_pData);
+            groups = reinterpret_cast<ItemGroup**>(&Layers_AD_pData);
         ItemGroup* group = groups[i];
 
         for (uint64_t j = 0; j < group->itemCount; ++j) {

@@ -219,14 +219,15 @@ struct hkMatrix3f {
     __m128 c0;  // 00
     __m128 c1;  // 10
     __m128 c2;  // 20
+    void setMul(const __m128* scale, const hkMatrix3f* m);
 };
 
 // src: reasoned; scales each column of the matrix by the vector into the result. Name unknown.
-void hkMatrix3f_setMul_hkSimdFloat32(hkMatrix3f* result, const __m128* scale, const hkMatrix3f* m)
+void hkMatrix3f::setMul(const __m128* scale, const hkMatrix3f* m)
 {
-    result->c0 = _mm_mul_ps(*scale, m->c0);
-    result->c1 = _mm_mul_ps(m->c1, *scale);
-    result->c2 = _mm_mul_ps(m->c2, *scale);
+    c0 = _mm_mul_ps(*scale, m->c0);
+    c1 = _mm_mul_ps(m->c1, *scale);
+    c2 = _mm_mul_ps(m->c2, *scale);
 }
 }   // namespace ns_hkMatrix3f_setMul_hkSimdFloat32
 
@@ -334,6 +335,7 @@ namespace ns_hkMatrix3f_isOk {
 struct hkMatrix3f
 {
     __m128 rows[3];
+    bool isOk() const;
 };
 
 // True when no x, y or z lane of any row is NaN.
@@ -342,9 +344,9 @@ inline bool IsValid3(__m128 v)
     return (_mm_movemask_ps(_mm_cmpord_ps(v, v)) & 7) == 7;
 }
 
-bool hkMatrix3f_isOk(const hkMatrix3f* m)
+bool hkMatrix3f::isOk() const
 {
-    return IsValid3(m->rows[0]) && IsValid3(m->rows[1]) && IsValid3(m->rows[2]);
+    return IsValid3(rows[0]) && IsValid3(rows[1]) && IsValid3(rows[2]);
 }
 }   // namespace ns_hkMatrix3f_isOk
 

@@ -27,6 +27,7 @@ struct int_;
 struct State
 {
 	Tracer* p0;
+    void exec_subtract_i();
 };
 
 struct Tracer
@@ -61,9 +62,9 @@ struct int_
 
 void Scaleform_GFx_AS3_TR_State_RefineOpCodeStack2(State*, unsigned int, unsigned __int64, unsigned int);
 
-void Scaleform_GFx_AS3_TR_State_exec_subtract_i(State* apThis)
+void State::exec_subtract_i()
 {
-	Scaleform_GFx_AS3_TR_State_RefineOpCodeStack2(apThis, 0xc6, apThis->p0->p20->p28->p28->p200->uc8, 0x7a);
+	Scaleform_GFx_AS3_TR_State_RefineOpCodeStack2(this, 0xc6, p0->p20->p28->p28->p200->uc8, 0x7a);
 }
 }   // namespace ns_Scaleform_GFx_AS3_TR_State_exec_subtract_i
 
@@ -254,18 +255,19 @@ struct State;
 struct State
 {
 	unsigned __int64 u0;
+    void exec_swap(unsigned char auiArg1);
 };
 
 void Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(unsigned __int64, unsigned int);
 void Scaleform_GFx_AS3_TR_State_SwapOp(State*);
 
-void Scaleform_GFx_AS3_TR_State_exec_swap(State* apThis, unsigned char auiArg1)
+void State::exec_swap(unsigned char auiArg1)
 {
 	if (!(unsigned char)auiArg1)
 	{
-	Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(apThis->u0, 0x2b);
+	Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(u0, 0x2b);
 	}
-	Scaleform_GFx_AS3_TR_State_SwapOp(apThis);
+	Scaleform_GFx_AS3_TR_State_SwapOp(this);
 }
 }   // namespace ns_Scaleform_GFx_AS3_TR_State_exec_swap
 

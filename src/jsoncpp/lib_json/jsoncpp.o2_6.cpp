@@ -294,13 +294,14 @@ struct BuiltStyledStreamWriter
     String140262570 indentString_;       // 0x28
     char pad48[0x18];
     uint64_t indentation___Mysize;              // 0x60
+    void unindent();
 };
 
-void Json_BuiltStyledStreamWriter_unindent(BuiltStyledStreamWriter* self)
+void BuiltStyledStreamWriter::unindent()
 {
-    if (!(self->indentString_.size >= self->indentation___Mysize))
+    if (!(indentString_.size >= indentation___Mysize))
         _wassert((const wchar_t*)str_indentString_size_indentat, (const wchar_t*)str_src_lib_json_jsoncpp_cpp, 0x1360);
-    self->indentString_.Resize(self->indentString_.size - self->indentation___Mysize, 0);
+    indentString_.Resize(indentString_.size - indentation___Mysize, 0);
 }
 }   // namespace ns_Json_BuiltStyledStreamWriter_unindent
 

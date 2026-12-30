@@ -1476,6 +1476,7 @@ struct EditorKit
 {
 	char pad00[0x28];
 	unsigned __int64 u28;
+    unsigned __int64 CreateCompositionString();
 };
 
 class Type
@@ -1509,28 +1510,28 @@ extern Type* Scaleform_Memory_pGlobalHeap;
 unsigned __int64 Scaleform_GFx_Text_CompositionString_ctor(unsigned __int64, EditorKit*);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 
-unsigned __int64 Scaleform_GFx_Text_EditorKit_CreateCompositionString(EditorKit* apThis)
+unsigned __int64 EditorKit::CreateCompositionString()
 {
 	Local8 kLocal8;
 	Type* v0 = Scaleform_Memory_pGlobalHeap;
 	kLocal8.u0 = 0x4a;
-	unsigned __int64 r0 = v0->V14(apThis, 0x100, &kLocal8);
+	unsigned __int64 r0 = v0->V14(this, 0x100, &kLocal8);
 	unsigned __int64 v1;
 	if (r0)
 	{
-	unsigned __int64 r1 = Scaleform_GFx_Text_CompositionString_ctor(r0, apThis);
+	unsigned __int64 r1 = Scaleform_GFx_Text_CompositionString_ctor(r0, this);
 	v1 = r1;
 	}
 	else
 	{
 	v1 = 0;
 	}
-	unsigned __int64 u282 = apThis->u28;
+	unsigned __int64 u282 = u28;
 	if (u282)
 	{
 	Scaleform_RefCountImpl_Release(u282);
 	}
-	apThis->u28 = v1;
+	u28 = v1;
 	return v1;
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_CreateCompositionString
@@ -1879,10 +1880,11 @@ struct EditorKit {
     uint64_t unk30;
     uint64_t unk38;
     void* unk40;
+    void* GetCursorPos();
 };
 
-void* Scaleform_GFx_Text_EditorKit_GetCursorPos(EditorKit* self) {
-    return self->unk40;
+void* EditorKit::GetCursorPos() {
+    return unk40;
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_GetCursorPos
 
@@ -1904,10 +1906,11 @@ struct CompositionString {
     uint64_t unk60;
     uint64_t unk68;
     void* unk70;
+    void* GetCursorPosition();
 };
 
-void* Scaleform_GFx_Text_CompositionString_GetCursorPosition(CompositionString* self) {
-    return self->unk70;
+void* CompositionString::GetCursorPosition() {
+    return unk70;
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_GetCursorPosition
 
@@ -2099,10 +2102,11 @@ struct EditorKit {
     uint64_t unk00;
     uint64_t unk08;
     void* unk10;
+    void* GetDocument();
 };
 
-void* Scaleform_GFx_Text_EditorKit_GetDocument(EditorKit* self) {
-    return self->unk10;
+void* EditorKit::GetDocument() {
+    return unk10;
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_GetDocument
 
@@ -2218,10 +2222,11 @@ struct DocView {
     uint64_t unk40;
     uint64_t unk48;
     uint8_t unk50;
+    void* GetLineBuffer();
 };
 
-void* Scaleform_Render_Text_DocView_GetLineBuffer(DocView* self) {
-    return &self->unk50;
+void* DocView::GetLineBuffer() {
+    return &unk50;
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_GetLineBuffer
 
@@ -2315,6 +2320,7 @@ struct CompositionString
 
     uint8_t unk10[0x10];
     EditorKit* holder;
+    void* GetSourceParagraph();
 };
 
 struct Result
@@ -2325,11 +2331,11 @@ struct Result
 
 void Scaleform_Render_Text_StyledText_GetParagraphByIndex(void* lookup, Result* result, uint64_t key, int flags);
 
-void* Scaleform_GFx_Text_CompositionString_GetSourceParagraph(CompositionString* source)
+void* CompositionString::GetSourceParagraph()
 {
-    uint64_t key = source->unk08();
+    uint64_t key = unk08();
     Result result;
-    Scaleform_Render_Text_StyledText_GetParagraphByIndex(source->holder->lookup->unk10, &result, key, 0);
+    Scaleform_Render_Text_StyledText_GetParagraphByIndex(holder->lookup->unk10, &result, key, 0);
 
     IndexedArray* array = result.array;
     if (array == 0 || result.index < 0 || result.index >= array->count)
@@ -4257,16 +4263,17 @@ struct EditorKit
 	unsigned int u98;
 	unsigned int u9c;
 	unsigned short Flags;
+    void OnKillFocus();
 };
 
 void Scaleform_Render_Text_DocView_SetSelectionTextColor(unsigned __int64, unsigned int);
 void Scaleform_Render_Text_DocView_SetSelectionBackgroundColor(unsigned __int64, unsigned int);
 
-void Scaleform_GFx_Text_EditorKit_OnKillFocus(EditorKit* apThis)
+void EditorKit::OnKillFocus()
 {
-	Scaleform_Render_Text_DocView_SetSelectionTextColor(apThis->pDocView, apThis->u9c);
-	Scaleform_Render_Text_DocView_SetSelectionBackgroundColor(apThis->pDocView, apThis->u98);
-	apThis->Flags = apThis->Flags & 0xfb9f;
+	Scaleform_Render_Text_DocView_SetSelectionTextColor(pDocView, u9c);
+	Scaleform_Render_Text_DocView_SetSelectionBackgroundColor(pDocView, u98);
+	Flags = Flags & 0xfb9f;
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_OnKillFocus
 
@@ -4420,6 +4427,7 @@ struct EditorKit {
     char pad2[0xa0 - 0x8c];
     volatile unsigned char bits;
     bool Test(int n) const { unsigned char t = (unsigned char)(bits >> n); return (t & 1) != 0; }
+    void OnMouseMove(float x, float y);
 };
 
 float* Scaleform_Render_Text_DocView_GetViewRect(DocView* m);
@@ -4427,19 +4435,19 @@ long long Scaleform_Render_Text_DocView_GetCursorPosAtPoint(DocView* m, float x,
 void Scaleform_GFx_Text_EditorKit_SetCursorPos(EditorKit* v, long long id, bool b);
 void Scaleform_Render_Text_DocView_SetSelection(DocView* m, void* h, long long id, bool b);
 
-void Scaleform_GFx_Text_EditorKit_OnMouseMove(EditorKit* v, float x, float y)
+void EditorKit::OnMouseMove(float x, float y)
 {
-    if (v->Test(5)) {
-        float* origin = Scaleform_Render_Text_DocView_GetViewRect(v->map);
+    if (Test(5)) {
+        float* origin = Scaleform_Render_Text_DocView_GetViewRect(map);
         float cx = floorf(x - origin[0]);
         float cy = floorf(y - origin[1]);
-        v->cellY = cy;
-        v->cellX = cx;
-        long long id = Scaleform_Render_Text_DocView_GetCursorPosAtPoint(v->map, v->cellX, v->cellY);
+        cellY = cy;
+        cellX = cx;
+        long long id = Scaleform_Render_Text_DocView_GetCursorPosAtPoint(map, cellX, cellY);
         if (id != -1) {
-            Scaleform_GFx_Text_EditorKit_SetCursorPos(v, id, v->Test(1));
-            if (v->Test(1))
-                Scaleform_Render_Text_DocView_SetSelection(v->map, v->map->handle, id, true);
+            Scaleform_GFx_Text_EditorKit_SetCursorPos(this, id, Test(1));
+            if (Test(1))
+                Scaleform_Render_Text_DocView_SetSelection(map, map->handle, id, true);
         }
     }
 }
@@ -4475,16 +4483,17 @@ struct EditorKit
 	unsigned int u94;
 	char pad98[0x8];
 	unsigned short ua0;
+    void OnSetFocus();
 };
 
 void Scaleform_Render_Text_DocView_SetSelectionTextColor(unsigned __int64, unsigned int);
 void Scaleform_Render_Text_DocView_SetSelectionBackgroundColor(unsigned __int64, unsigned int);
 
-void Scaleform_GFx_Text_EditorKit_OnSetFocus(EditorKit* apThis)
+void EditorKit::OnSetFocus()
 {
-	Scaleform_Render_Text_DocView_SetSelectionTextColor(apThis->u10, apThis->u94);
-	Scaleform_Render_Text_DocView_SetSelectionBackgroundColor(apThis->u10, apThis->u90);
-	apThis->ua0 = apThis->ua0 | 0x400;
+	Scaleform_Render_Text_DocView_SetSelectionTextColor(u10, u94);
+	Scaleform_Render_Text_DocView_SetSelectionBackgroundColor(u10, u90);
+	ua0 = ua0 | 0x400;
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_OnSetFocus
 
@@ -5148,16 +5157,17 @@ void Scaleform_RefCountImpl_Release(RefObject* object);
 struct DocView {
     uint8_t unk00[0xd8];
     RefObject* pEditorKit;
+    void SetEditorKit(RefObject* object);
 };
 
 // Replaces the held object, taking a reference to the new one and dropping the old one.
-void Scaleform_Render_Text_DocView_SetEditorKit(DocView* owner, RefObject* object)
+void DocView::SetEditorKit(RefObject* object)
 {
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    if (owner->pEditorKit)
-        Scaleform_RefCountImpl_Release(owner->pEditorKit);
-    owner->pEditorKit = object;
+    if (pEditorKit)
+        Scaleform_RefCountImpl_Release(pEditorKit);
+    pEditorKit = object;
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_SetEditorKit
 
@@ -5299,6 +5309,8 @@ public:
 	char pad18[0x10];
 	Member28_Object k28;
 	unsigned __int64 String_Text_Size;
+public:
+    void SetText(unsigned __int64 auiArg1, unsigned __int64 auiArg2);
 };
 
 void Scaleform_GFx_Text_CompositionString_ClearHighlighting();
@@ -5308,20 +5320,20 @@ void Scaleform_Render_Text_Paragraph_SetTextFormat(void*, unsigned __int64, unsi
 void Scaleform_Render_Text_Paragraph_AppendTermNull(void*, unsigned __int64, unsigned __int64);
 void Scaleform_GFx_Text_CompositionString_Reformat(CompositionString*);
 
-void Scaleform_GFx_Text_CompositionString_SetText(CompositionString* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void CompositionString::SetText(unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	Scaleform_GFx_Text_CompositionString_ClearHighlighting();
-	Scaleform_Render_Text_Paragraph_Clear(&apThis->k28);
-	unsigned __int64 r2 = apThis->V5();
-	Scaleform_Render_Text_Paragraph_SetText(&apThis->k28, r2, auiArg1, auiArg2);
-	unsigned __int64 u302 = apThis->String_Text_Size;
-	unsigned __int64 u102 = apThis->pDefaultFormat;
-	unsigned __int64 r4 = apThis->V5();
-	Scaleform_Render_Text_Paragraph_SetTextFormat(&apThis->k28, r4, u102, 0, u302);
-	unsigned __int64 u103 = apThis->pDefaultFormat;
-	unsigned __int64 r6 = apThis->V5();
-	Scaleform_Render_Text_Paragraph_AppendTermNull(&apThis->k28, r6, u103);
-	Scaleform_GFx_Text_CompositionString_Reformat(apThis);
+	Scaleform_Render_Text_Paragraph_Clear(&k28);
+	unsigned __int64 r2 = V5();
+	Scaleform_Render_Text_Paragraph_SetText(&k28, r2, auiArg1, auiArg2);
+	unsigned __int64 u302 = String_Text_Size;
+	unsigned __int64 u102 = pDefaultFormat;
+	unsigned __int64 r4 = V5();
+	Scaleform_Render_Text_Paragraph_SetTextFormat(&k28, r4, u102, 0, u302);
+	unsigned __int64 u103 = pDefaultFormat;
+	unsigned __int64 r6 = V5();
+	Scaleform_Render_Text_Paragraph_AppendTermNull(&k28, r6, u103);
+	Scaleform_GFx_Text_CompositionString_Reformat(this);
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_SetText
 

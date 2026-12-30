@@ -1111,6 +1111,7 @@ struct TerminalMenu
     uint32_t state;               // 240
     uint32_t unk244;
     uint64_t nextUpdateTime;      // 248
+    void OnMenuItemPress();
 };
 
 extern uint64_t appTimer_uiLastTime;
@@ -1130,37 +1131,37 @@ void BSTScatterTableBase_Rehash_TerminalMenu(TerminalTextMap* a_map);
 void TerminalMenu_ActivateList(TerminalMenu* a_menu, uint32_t a_arg);
 void TerminalMenu_UpdateBackButtonText(TerminalMenu* a_menu);
 
-void TerminalMenu_OnMenuItemPress(TerminalMenu* a_menu)
+void TerminalMenu::OnMenuItemPress()
 {
     TerminalTextInserter result;
     uint32_t index;
     uint32_t hash;
     TerminalOwner* key;
-    index = TerminalMenu_GetSelectedIndex(a_menu);
-    if (index < a_menu->itemCount.size) {
+    index = TerminalMenu_GetSelectedIndex(this);
+    if (index < itemCount.size) {
         uint64_t selected = index;
-        TerminalSoundState* sound = a_menu->soundState;
-        MenuItem* entry = static_cast<TerminalMenuItem*>(a_menu->items.data)[selected].entry;
+        TerminalSoundState* sound = soundState;
+        MenuItem* entry = static_cast<TerminalMenuItem*>(items.data)[selected].entry;
         sound->unk10 = TerminalMenuUtils_GetCorrespondingMode(BGSTerminal_MenuItem_GetResultType(entry, 0));
         sound->time18 = appTimer_uiLastTime + 5000;
-        TerminalOwner* owner = static_cast<TerminalMenuItem*>(a_menu->items.data)[selected].owner;
-        TESObjectREFR_Events_SendTerminalMenuItemRun(owner ? owner->formID : TerminalMenuUtils_pTerminalObj->formID, entry->usID, TerminalMenuUtils_spTerminalRef, &a_menu->soundState);
+        TerminalOwner* owner = static_cast<TerminalMenuItem*>(items.data)[selected].owner;
+        TESObjectREFR_Events_SendTerminalMenuItemRun(owner ? owner->formID : TerminalMenuUtils_pTerminalObj->formID, entry->usID, TerminalMenuUtils_spTerminalRef, &soundState);
         UIUtils_PlayMenuSound_char("UITerminalCharEnter");
         UIUtils_PlayMenuSound_char("UITerminalHardDriveA");
         UIUtils_PlayMenuSound_char("UITerminalHardDriveB");
-        a_menu->nextUpdateTime = appTimer_uiLastTime + 500;
+        nextUpdateTime = appTimer_uiLastTime + 500;
         if (!BGSLocalizedString_QEmpty(entry->text)) {
-            TerminalMenu_SetResponseText(a_menu, GetTextAfterLocalizationId(entry->text), 5000);
+            TerminalMenu_SetResponseText(this, GetTextAfterLocalizationId(entry->text), 5000);
         }
         key = TerminalMenuUtils_pTerminalObj;
         BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(key), 0);
         uint32_t keyHash = hash;
-        while (!BSTScatterTableKernel_SetAt_TerminalMenu(&a_menu->textMap, a_menu->textMapKey, keyHash, &key, &index, &result)) {
-            BSTScatterTableBase_Rehash_TerminalMenu(&a_menu->textMap);
+        while (!BSTScatterTableKernel_SetAt_TerminalMenu(&textMap, textMapKey, keyHash, &key, &index, &result)) {
+            BSTScatterTableBase_Rehash_TerminalMenu(&textMap);
         }
-        TerminalMenu_ActivateList(a_menu, 0);
-        a_menu->state = 7;
-        TerminalMenu_UpdateBackButtonText(a_menu);
+        TerminalMenu_ActivateList(this, 0);
+        state = 7;
+        TerminalMenu_UpdateBackButtonText(this);
     }
 }
 }   // namespace ns_TerminalMenu_OnMenuItemPress
@@ -4531,6 +4532,7 @@ struct ExtraLinkedRef
 {
     uint8_t unknown000[0x18];
     uint8_t unknown018;
+    void ForEachPair(void* source, uint8_t flag);
 };
 
 struct CallArgs
@@ -4542,13 +4544,13 @@ struct CallArgs
 
 void BSTArray_ForEach_lambda_9adff059(void* object, CallArgs* args);
 
-void ExtraLinkedRef_ForEachPair_lambda_8a3e806b(ExtraLinkedRef* object, void* source, uint8_t flag)
+void ExtraLinkedRef::ForEachPair(void* source, uint8_t flag)
 {
     CallArgs args;
     args.unknown000 = source;
-    args.unknown008 = object;
+    args.unknown008 = this;
     args.flagPtr = &flag;
-    BSTArray_ForEach_lambda_9adff059(&object->unknown018, &args);
+    BSTArray_ForEach_lambda_9adff059(&unknown018, &args);
 }
 }   // namespace ns_ExtraLinkedRef_ForEachPair_lambda_8a3e806b
 
@@ -7020,10 +7022,11 @@ namespace ns_BGSTerminal_BodyTextItem_QConditions {
 struct BodyTextItem {
     uint64_t ItemText;
     uint8_t unk08;
+    void* QConditions();
 };
 
-void* BGSTerminal_BodyTextItem_QConditions(BodyTextItem* self) {
-    return &self->unk08;
+void* BodyTextItem::QConditions() {
+    return &unk08;
 }
 }   // namespace ns_BGSTerminal_BodyTextItem_QConditions
 
@@ -7034,10 +7037,11 @@ struct MenuItem {
     uint64_t ResponseText;
     uint64_t unSelectionResult;
     uint8_t unk18;
+    void* QConditions();
 };
 
-void* BGSTerminal_MenuItem_QConditions(MenuItem* self) {
-    return &self->unk18;
+void* MenuItem::QConditions() {
+    return &unk18;
 }
 }   // namespace ns_BGSTerminal_MenuItem_QConditions
 
@@ -7096,13 +7100,14 @@ struct BGSTerminal
 {
     uint8_t pad0[0x1d0];
     unsigned char m8; // +0x8
+    void QHeaderTextOverride();
 };
 
 void BGSLocalizedString_QString(void*);
 
-void BGSTerminal_QHeaderTextOverride(BGSTerminal* apArg1)
+void BGSTerminal::QHeaderTextOverride()
 {
-    BGSLocalizedString_QString(&apArg1->m8);
+    BGSLocalizedString_QString(&m8);
 }
 }   // namespace ns_BGSTerminal_QHeaderTextOverride
 
@@ -7181,10 +7186,11 @@ struct MenuItem {
     uint64_t unSelectionResult;
     uint64_t Conditions;
     uint16_t usID;
+    unsigned int QPapyrusID();
 };
 
-unsigned int BGSTerminal_MenuItem_QPapyrusID(MenuItem* self) {
-    return self->usID;
+unsigned int MenuItem::QPapyrusID() {
+    return usID;
 }
 }   // namespace ns_BGSTerminal_MenuItem_QPapyrusID
 
@@ -7193,10 +7199,11 @@ namespace ns_BGSTerminal_MenuItem_QResponseText {
 struct MenuItem {
     uint64_t ItemText;
     uint8_t unk08;
+    void* QResponseText();
 };
 
-void* BGSTerminal_MenuItem_QResponseText(MenuItem* self) {
-    return &self->unk08;
+void* MenuItem::QResponseText() {
+    return &unk08;
 }
 }   // namespace ns_BGSTerminal_MenuItem_QResponseText
 
@@ -7281,13 +7288,14 @@ struct BGSTerminal
 {
     uint8_t pad0[0x1d8];
     unsigned char m8; // +0x8
+    void QWelcomeText();
 };
 
 void BGSLocalizedString_QString(void*);
 
-void BGSTerminal_QWelcomeText(BGSTerminal* apArg1)
+void BGSTerminal::QWelcomeText()
 {
-    BGSLocalizedString_QString(&apArg1->m8);
+    BGSLocalizedString_QString(&m8);
 }
 }   // namespace ns_BGSTerminal_QWelcomeText
 
@@ -7316,11 +7324,12 @@ struct WordBucket
     __int64 DataA_pBuffer;
     __int64 unk10;
     int DataA_iSize;
+    int QWordCount();
 };
 
-int HackingGame_WordBucket_QWordCount(WordBucket* self)
+int WordBucket::QWordCount()
 {
-    return self->DataA_iSize;
+    return DataA_iSize;
 }
 }   // namespace ns_HackingGame_WordBucket_QWordCount
 

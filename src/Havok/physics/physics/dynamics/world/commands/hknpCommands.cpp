@@ -563,14 +563,15 @@ struct hknpActivateBodyCommand {
     uint64_t unk00;
     int m_bodyId;
     uint8_t m_active;
+    void printCommand(void* unusedArg, void* logger) const;
 };
 
-void hknpActivateBodyCommand_printCommand(const hknpActivateBodyCommand* data, void* unusedArg, void* logger)
+void hknpActivateBodyCommand::printCommand(void* unusedArg, void* logger) const
 {
-    int id = data->m_bodyId;
+    int id = m_bodyId;
     void* stream;
 
-    if (data->m_active)
+    if (m_active)
         stream = hkOstream_operator_shl_char_2(logger, str_activateBody_Id);
     else
         stream = hkOstream_operator_shl_char_2(logger, str_deactivateBody_Id);
@@ -630,14 +631,15 @@ struct hknpApplyAngularImpulseCommand {
     int m_bodyId;       // 08
     char unk0c[4];
     __m128 m_impulse;   // 10
+    void printCommand(void* world, hkOstream* out) const;
 };
 
 // src: PC_PDB_2019 0x141770da0 (hknpApplyAngularImpulseCommand::printCommand); the text is the strings in the function.
 // Prints the command: its name, the body id and the vector.
-void hknpApplyAngularImpulseCommand_printCommand(const hknpApplyAngularImpulseCommand* command, void* world, hkOstream* out)
+void hknpApplyAngularImpulseCommand::printCommand(void* world, hkOstream* out) const
 {
-    int id = command->m_bodyId;
-    const __m128* vector = &command->m_impulse;
+    int id = m_bodyId;
+    const __m128* vector = &m_impulse;
     hkOstream_operator_shl_hkVector4f(hkOstream_operator_shl_char_2(hkOstream_operator_shl_uint(hkOstream_operator_shl_char_2(out, "applyAngularImpulse Id="), id), " impulse="), vector);
 }
 }   // namespace ns_hknpApplyAngularImpulseCommand_printCommand
@@ -749,12 +751,13 @@ struct hknpCreateBodyCommand
     uint32_t unk04;
     uint32_t m_bodyId;
     uint32_t m_motionId;
+    void printCommand(void* unused, void* stream);
 };
 
-void hknpCreateBodyCommand_printCommand(hknpCreateBodyCommand* info, void* unused, void* stream)
+void hknpCreateBodyCommand::printCommand(void* unused, void* stream)
 {
-    uint32_t bodyId = info->m_motionId;
-    uint32_t motionId = info->m_bodyId;
+    uint32_t bodyId = m_motionId;
+    uint32_t motionId = m_bodyId;
     void* result = hkOstream_operator_shl_char_2(stream, "createBody Id=");
     result = hkOstream_operator_shl_uint(result, motionId);
     result = hkOstream_operator_shl_char_2(result, " motionId=");
@@ -786,19 +789,20 @@ struct hknpDetachBodyCommand
     uint64_t unk00;
     uint32_t m_bodyId;
     uint32_t m_updateInertia;
+    void printCommand(void* unused, void* stream);
 };
 
 void* hkOstream_operator_shl_char_2(void* stream, const char* text);
 void* hkOstream_operator_shl_uint(void* stream, uint32_t value);
 void hkOstream_operator_shl_int(void* stream, uint32_t value);
 
-void hknpDetachBodyCommand_printCommand(hknpDetachBodyCommand* params, void* unused, void* stream)
+void hknpDetachBodyCommand::printCommand(void* unused, void* stream)
 {
-    uint32_t bodyId = params->m_bodyId;
+    uint32_t bodyId = m_bodyId;
     void* result = hkOstream_operator_shl_char_2(stream, "detachBody Id=");
     result = hkOstream_operator_shl_uint(result, bodyId);
     result = hkOstream_operator_shl_char_2(result, " updateInertia=");
-    hkOstream_operator_shl_int(result, params->m_updateInertia);
+    hkOstream_operator_shl_int(result, m_updateInertia);
 }
 }   // namespace ns_hknpDetachBodyCommand_printCommand
 
@@ -852,15 +856,16 @@ struct hknpReintegrateBodyCommand
     void* unk00;
     uint32_t m_bodyId;
     float m_t;
+    void* printCommand(void* unused, void* logger);
 };
 
-void* hknpReintegrateBodyCommand_printCommand(hknpReintegrateBodyCommand* info, void* unused, void* logger)
+void* hknpReintegrateBodyCommand::printCommand(void* unused, void* logger)
 {
-    uint32_t id = info->m_bodyId;
+    uint32_t id = m_bodyId;
     void* result = hkOstream_operator_shl_char_2(logger, "reintegrateBody Id=");
     result = hkOstream_operator_shl_uint(result, id);
     result = hkOstream_operator_shl_char_2(result, str_t);
-    return hkOstream_operator_shl_float(result, info->m_t);
+    return hkOstream_operator_shl_float(result, m_t);
 }
 }   // namespace ns_hknpReintegrateBodyCommand_printCommand
 
@@ -1050,14 +1055,15 @@ struct hknpSetBodyAngularVelocityCommand {
     int m_bodyId;       // 08
     char unk0c[4];
     __m128 m_angularVelocity;   // 10
+    void printCommand(void* world, hkOstream* out) const;
 };
 
 // src: PC_PDB_2019 0x1417712f0 (hknpSetBodyAngularVelocityCommand::printCommand); the text is the strings in the function.
 // Prints the command: its name, the body id and the vector.
-void hknpSetBodyAngularVelocityCommand_printCommand(const hknpSetBodyAngularVelocityCommand* command, void* world, hkOstream* out)
+void hknpSetBodyAngularVelocityCommand::printCommand(void* world, hkOstream* out) const
 {
-    int id = command->m_bodyId;
-    const __m128* vector = &command->m_angularVelocity;
+    int id = m_bodyId;
+    const __m128* vector = &m_angularVelocity;
     hkOstream_operator_shl_hkVector4f(hkOstream_operator_shl_char_2(hkOstream_operator_shl_uint(hkOstream_operator_shl_char_2(out, "setBodyAngularVelocity Id="), id), " angularVelocity="), vector);
 }
 }   // namespace ns_hknpSetBodyAngularVelocityCommand_printCommand
@@ -1075,14 +1081,15 @@ struct hknpSetBodyCenterOfMassCommand {
     int m_bodyId;       // 08
     char unk0c[4];
     __m128 m_com;   // 10
+    void printCommand(void* world, hkOstream* out) const;
 };
 
 // src: PC_PDB_2019 0x141771340 (hknpSetBodyCenterOfMassCommand::printCommand); the text is the strings in the function.
 // Prints the command: its name, the body id and the vector.
-void hknpSetBodyCenterOfMassCommand_printCommand(const hknpSetBodyCenterOfMassCommand* command, void* world, hkOstream* out)
+void hknpSetBodyCenterOfMassCommand::printCommand(void* world, hkOstream* out) const
 {
-    int id = command->m_bodyId;
-    const __m128* vector = &command->m_com;
+    int id = m_bodyId;
+    const __m128* vector = &m_com;
     hkOstream_operator_shl_hkVector4f(hkOstream_operator_shl_char_2(hkOstream_operator_shl_uint(hkOstream_operator_shl_char_2(out, "setBodyCenterOfMass Id="), id), " com="), vector);
 }
 }   // namespace ns_hknpSetBodyCenterOfMassCommand_printCommand
@@ -1155,14 +1162,15 @@ struct hknpSetBodyLinearVelocityCommand {
     int m_bodyId;       // 08
     char unk0c[4];
     __m128 m_linearVelocity;   // 10
+    void printCommand(void* world, hkOstream* out) const;
 };
 
 // src: PC_PDB_2019 0x141771460 (hknpSetBodyLinearVelocityCommand::printCommand); the text is the strings in the function.
 // Prints the command: its name, the body id and the vector.
-void hknpSetBodyLinearVelocityCommand_printCommand(const hknpSetBodyLinearVelocityCommand* command, void* world, hkOstream* out)
+void hknpSetBodyLinearVelocityCommand::printCommand(void* world, hkOstream* out) const
 {
-    int id = command->m_bodyId;
-    const __m128* vector = &command->m_linearVelocity;
+    int id = m_bodyId;
+    const __m128* vector = &m_linearVelocity;
     hkOstream_operator_shl_hkVector4f(hkOstream_operator_shl_char_2(hkOstream_operator_shl_uint(hkOstream_operator_shl_char_2(out, "setBodyLinearVelocity Id="), id), " linearVelocity="), vector);
 }
 }   // namespace ns_hknpSetBodyLinearVelocityCommand_printCommand
@@ -1251,16 +1259,17 @@ struct hknpSetBodyMotionPropertiesCommand
     uint64_t unk00;
     uint32_t m_bodyId;
     uint16_t m_motionProperties;
+    void printCommand(void* unused, void* stream);
 };
 
 void* hkOstream_operator_shl_char_2(void* stream, const char* text);
 void* hkOstream_operator_shl_uint(void* stream, uint32_t value);
 void hkOstream_operator_shl_ushort(void* stream, uint16_t value);
 
-void hknpSetBodyMotionPropertiesCommand_printCommand(hknpSetBodyMotionPropertiesCommand* record, void* unused, void* stream)
+void hknpSetBodyMotionPropertiesCommand::printCommand(void* unused, void* stream)
 {
-    uint16_t propertiesId = record->m_motionProperties;
-    uint32_t bodyId = record->m_bodyId;
+    uint16_t propertiesId = m_motionProperties;
+    uint32_t bodyId = m_bodyId;
 
     void* result = hkOstream_operator_shl_char_2(stream, "setBodyMotionProperties Id=");
     result = hkOstream_operator_shl_uint(result, bodyId);

@@ -3062,6 +3062,7 @@ struct Resolution
 	unsigned __int64 u20;
 	unsigned __int64 u28;
 	Member30_Object MonitorsA;
+    void CopyTo(Arg1* apArg1);
 };
 
 struct Member30_Arg1
@@ -3085,19 +3086,19 @@ struct Arg1
 
 void BSTArray_CopyTo_BSAudioMonitor(void*, void*, unsigned __int64);
 
-void BSISoundDescriptor_Resolution_CopyTo(Resolution* apThis, Arg1* apArg1)
+void Resolution::CopyTo(Arg1* apArg1)
 {
-	apArg1->u8 = apThis->u8;
-	unsigned __int64 v0 = ((unsigned __int64)apThis->File_uiExt << 0x20) | (unsigned __int64)apThis->File_uiFile;
+	apArg1->u8 = u8;
+	unsigned __int64 v0 = ((unsigned __int64)File_uiExt << 0x20) | (unsigned __int64)File_uiFile;
 	apArg1->u0 = (unsigned int)(v0);
 	apArg1->u4 = (unsigned int)(v0 >> 0x20);
-	apArg1->uc = apThis->uc;
-	apArg1->u10 = apThis->u10;
-	apArg1->u14 = apThis->u14;
-	apArg1->u18 = apThis->u18;
-	apArg1->u20 = apThis->u20;
-	apArg1->u28 = apThis->u28;
-	BSTArray_CopyTo_BSAudioMonitor(&apThis->MonitorsA, &apArg1->k30, v0 >> 0x20);
+	apArg1->uc = uc;
+	apArg1->u10 = u10;
+	apArg1->u14 = u14;
+	apArg1->u18 = u18;
+	apArg1->u20 = u20;
+	apArg1->u28 = u28;
+	BSTArray_CopyTo_BSAudioMonitor(&MonitorsA, &apArg1->k30, v0 >> 0x20);
 }
 }   // namespace ns_BSISoundDescriptor_Resolution_CopyTo
 
@@ -3374,10 +3375,11 @@ namespace ns_AudibilityTestFunctor_QAudible {
 struct AudibilityTestFunctor {
     uint32_t fDistance;
     uint8_t bAudible;
+    unsigned int QAudible();
 };
 
-unsigned int AudibilityTestFunctor_QAudible(AudibilityTestFunctor* self) {
-    return self->bAudible;
+unsigned int AudibilityTestFunctor::QAudible() {
+    return bAudible;
 }
 }   // namespace ns_AudibilityTestFunctor_QAudible
 
@@ -3406,12 +3408,13 @@ struct HasChildFormFunctor
 {
     uint8_t unk00[0xC];
     uint8_t bFound; // 0x0C
+    uint32_t QHasChildForm() const;
 };
 
 // Returns the 8-bit field at offset 0xC.
-uint32_t HasChildFormFunctor_QHasChildForm(const HasChildFormFunctor* object)
+uint32_t HasChildFormFunctor::QHasChildForm() const
 {
-    return object->bFound;
+    return bFound;
 }
 }   // namespace ns_HasChildFormFunctor_QHasChildForm
 
@@ -3427,10 +3430,11 @@ void* BSTSetKeyValuePolicy_BGSSoundDescriptorForm_BGSSoundDescriptorForm_QKey(vo
 namespace ns_MaxAudibleDistanceFunctor_QMaxDistance {
 struct MaxAudibleDistanceFunctor {
     float fMaxDistance;
+    float QMaxDistance();
 };
 
-float MaxAudibleDistanceFunctor_QMaxDistance(MaxAudibleDistanceFunctor* self) {
-    return self->fMaxDistance;
+float MaxAudibleDistanceFunctor::QMaxDistance() {
+    return fMaxDistance;
 }
 }   // namespace ns_MaxAudibleDistanceFunctor_QMaxDistance
 

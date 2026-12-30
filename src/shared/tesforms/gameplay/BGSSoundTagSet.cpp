@@ -845,6 +845,7 @@ struct TagMapTESFileHelper
 {
     void* sTag;
     uint32_t uiDescriptorFormID;
+    void Load(TESFile* source);
 };
 
 void MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint32_t size, uint32_t alignment);
@@ -854,15 +855,15 @@ void BSFixedString_operator_shl(TagMapTESFileHelper* target, const uint8_t* data
 
 // Serializes the source into a temporary buffer, copies its leading 32-bit
 // header into the target and hands the remaining bytes to the target loader.
-void BGSSoundTagSet_TagMapTESFileHelper_Load(TagMapTESFileHelper* target, TESFile* source)
+void TagMapTESFileHelper::Load(TESFile* source)
 {
     uint32_t size = source->m_actualChunkSize;
     ScrapBuffer buffer;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, size, 8);
     uint8_t* data = buffer.data;
     TESFile_GetChunkData_uint(source, data, size);
-    memcpy_s(&target->uiDescriptorFormID, 4, data, 4);
-    BSFixedString_operator_shl(target, data + 4);
+    memcpy_s(&uiDescriptorFormID, 4, data, 4);
+    BSFixedString_operator_shl(this, data + 4);
     MemoryManager_AutoScrapBuffer_dtor(&buffer);
 }
 }   // namespace ns_BGSSoundTagSet_TagMapTESFileHelper_Load
@@ -2039,10 +2040,11 @@ namespace ns_BGSSoundTagSet_TagMapTESFileHelper_QDescriptorAsForm {
 struct TagMapTESFileHelper {
     uint8_t unknown0[8];
     int uiDescriptorFormID;
+    int QDescriptorAsForm();
 };
 
 // Reads the value through argument 1.
-int BGSSoundTagSet_TagMapTESFileHelper_QDescriptorAsForm(TagMapTESFileHelper* p) { return p->uiDescriptorFormID; }
+int TagMapTESFileHelper::QDescriptorAsForm() { return uiDescriptorFormID; }
 }   // namespace ns_BGSSoundTagSet_TagMapTESFileHelper_QDescriptorAsForm
 
 // @f4 0x1402e04d0

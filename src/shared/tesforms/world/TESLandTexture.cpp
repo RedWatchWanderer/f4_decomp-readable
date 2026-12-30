@@ -573,10 +573,11 @@ struct TESLandTexture {
     uint64_t pMaterialType;
     uint64_t unk38;
     uint8_t unk40;
+    void* GetGrassList();
 };
 
-void* TESLandTexture_GetGrassList(TESLandTexture* self) {
-    return &self->unk40;
+void* TESLandTexture::GetGrassList() {
+    return &unk40;
 }
 }   // namespace ns_TESLandTexture_GetGrassList
 
@@ -688,12 +689,13 @@ struct TESLandTexture
 {
     uint8_t pad0[0x20];
     int64_t* pTextureSet;
+    void GetBaseImage(int64_t** aspTexture);
 };
 
-void TESLandTexture_GetBaseImage(TESLandTexture* self, int64_t** aspTexture)
+void TESLandTexture::GetBaseImage(int64_t** aspTexture)
 {
     int64_t* h10 = 0;
-    int64_t* tex = self->pTextureSet;
+    int64_t* tex = pTextureSet;
     if (tex)
     {
         (**(code_t**)(*(int64_t*)((uint8_t*)tex + 0x68) + 0x158))((uint8_t*)tex + 0x68, 0, &h10, 0);
@@ -778,16 +780,17 @@ namespace ns_TESLandTexture_GetHavokRestitutionValue {
 struct TESLandTexture {
     uint8_t unk00[0x29];
     uint8_t HavokData_cRestitution;
+    float GetHavokRestitutionValue();
 };
 
 extern const float real_3ffeb852;
 extern const float real_3c23d70a;
 
 // The level scaled by a constant, capped at the maximum.
-float TESLandTexture_GetHavokRestitutionValue(TESLandTexture* object)
+float TESLandTexture::GetHavokRestitutionValue()
 {
     float maximum = real_3ffeb852;
-    float value = object->HavokData_cRestitution * real_3c23d70a;
+    float value = HavokData_cRestitution * real_3c23d70a;
     if (value > maximum)
         return maximum;
     return value;
@@ -805,10 +808,11 @@ struct TESLandTexture {
     uint64_t unk28;
     uint64_t pMaterialType;
     uint8_t cSpecularExponent;
+    unsigned int GetSpecularExponent();
 };
 
-unsigned int TESLandTexture_GetSpecularExponent(TESLandTexture* self) {
-    return self->cSpecularExponent;
+unsigned int TESLandTexture::GetSpecularExponent() {
+    return cSpecularExponent;
 }
 }   // namespace ns_TESLandTexture_GetSpecularExponent
 
@@ -818,10 +822,11 @@ namespace ns_TESLandTexture_SetSpecularExponent {
 struct TESLandTexture {
     uint8_t unknown0[56];
     bool cSpecularExponent;
+    void SetSpecularExponent(bool value);
 };
 
 // Stores the incoming value into the object's field.
-void TESLandTexture_SetSpecularExponent(TESLandTexture* p, bool value) { p->cSpecularExponent = value; }
+void TESLandTexture::SetSpecularExponent(bool value) { cSpecularExponent = value; }
 }   // namespace ns_TESLandTexture_SetSpecularExponent
 
 // @f4 0x1403ab730

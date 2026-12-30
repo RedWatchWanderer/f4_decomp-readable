@@ -239,6 +239,7 @@ struct BSInputDevice
 {
 	char pad00[0x10];
 	HashTable0 DeviceButtons;
+    unsigned char GetKeyCodeFromID(unsigned int auiArg1, Arg2* apArg2);
 };
 #pragma pack(pop)
 
@@ -253,10 +254,10 @@ struct InputButton
 	unsigned int uc;
 };
 
-unsigned char BSInputDevice_GetKeyCodeFromID(BSInputDevice* apThis, unsigned int auiArg1, Arg2* apArg2)
+unsigned char BSInputDevice::GetKeyCodeFromID(unsigned int auiArg1, Arg2* apArg2)
 {
 	InputButton* hv0;
-	bool r0 = Get(apThis->DeviceButtons, (unsigned int)auiArg1, hv0);
+	bool r0 = Get(DeviceButtons, (unsigned int)auiArg1, hv0);
 	if (r0)
 	{
 	apArg2->u0 = hv0->uc;

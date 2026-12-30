@@ -846,16 +846,17 @@ extern BSSpinLock ExtraInteraction_Lock;  // the lock these calls share
 struct ExtraInteraction {
     char unk00[0x18];
     char part[8];  // 18
+    void ForEach(void* argument);
 };
 
 void BSTArray_ForEach_lambda_7d285814(void* part, void* argument) throw();  // the work done under the lock
 
 // src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
-void ExtraInteraction_ForEach_lambda_7d285814(ExtraInteraction* owner, void* argument)
+void ExtraInteraction::ForEach(void* argument)
 {
     BSAutoSpinLock locker(&ExtraInteraction_Lock);
-    BSTArray_ForEach_lambda_7d285814(owner->part, argument);
+    BSTArray_ForEach_lambda_7d285814(part, argument);
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_7d285814
 

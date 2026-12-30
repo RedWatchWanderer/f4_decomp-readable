@@ -7577,10 +7577,11 @@ namespace ns_BSBoneLODTuple_QBoneName {
 struct BSBoneLODTuple {
     uint64_t unk00;
     uint8_t unk08;
+    void* QBoneName();
 };
 
-void* BSBoneLODTuple_QBoneName(BSBoneLODTuple* self) {
-    return &self->unk08;
+void* BSBoneLODTuple::QBoneName() {
+    return &unk08;
 }
 }   // namespace ns_BSBoneLODTuple_QBoneName
 
@@ -7629,10 +7630,11 @@ struct BSResourceAssetLoader {
     uint64_t unk68;
     uint16_t unk70;
     uint8_t unk72;
+    unsigned int QFoundLastFile();
 };
 
-unsigned int BSResourceAssetLoader_QFoundLastFile(BSResourceAssetLoader* self) {
-    return self->unk72;
+unsigned int BSResourceAssetLoader::QFoundLastFile() {
+    return unk72;
 }
 }   // namespace ns_BSResourceAssetLoader_QFoundLastFile
 
@@ -7676,10 +7678,11 @@ struct CreateStateArrayFunctor
     int unk40;
     int unk44;
     int iMaxID;
+    int QMaxID() const;
 };
-int BShkbUtils_CreateStateArrayFunctor_QMaxID(const CreateStateArrayFunctor* record)
+int CreateStateArrayFunctor::QMaxID() const
 {
-    return record->iMaxID;
+    return iMaxID;
 }
 }   // namespace ns_BShkbUtils_CreateStateArrayFunctor_QMaxID
 
@@ -7757,12 +7760,13 @@ struct BSBoneLODExtraData
 {
     uint8_t unk00[0x28];
     uint32_t BoneLODA_iSize; // 0x28
+    uint32_t QNumBoneLOD() const;
 };
 
 // Returns the 32-bit field at offset 0x28.
-uint32_t BSBoneLODExtraData_QNumBoneLOD(const BSBoneLODExtraData* object)
+uint32_t BSBoneLODExtraData::QNumBoneLOD() const
 {
-    return object->BoneLODA_iSize;
+    return BoneLODA_iSize;
 }
 }   // namespace ns_BSBoneLODExtraData_QNumBoneLOD
 
@@ -7921,10 +7925,11 @@ struct CreateStateArrayFunctor
     int unk30;
     int unk34;
     int Arena_Size;
+    int QSize() const;
 };
-int BShkbUtils_CreateStateArrayFunctor_QSize(const CreateStateArrayFunctor* record)
+int CreateStateArrayFunctor::QSize() const
 {
-    return record->Arena_Size;
+    return Arena_Size;
 }
 }   // namespace ns_BShkbUtils_CreateStateArrayFunctor_QSize
 
@@ -7979,9 +7984,10 @@ namespace ns_BShkbHkxDB_ProjectDBData_QhkbProjectData {
 struct ProjectDBData {
     char m_pad_0x0[0x150];
     void* phkbProjectData;
+    void* QhkbProjectData();
 };
 
-void* BShkbHkxDB_ProjectDBData_QhkbProjectData(ProjectDBData* self) { return self->phkbProjectData; }
+void* ProjectDBData::QhkbProjectData() { return phkbProjectData; }
 }   // namespace ns_BShkbHkxDB_ProjectDBData_QhkbProjectData
 
 // @f4 0x14170e580
@@ -9391,12 +9397,13 @@ int hkbStateMachine_getStateIndex(void* object);
 struct hkbStateMachine {
     char unk00[0xd0];
     void** m_states_m_data;  // d0
+    void* getStateInfoById();
 };
 
 // src: reasoned; the item at the index hkbStateMachine_getStateIndex gives. Name unknown.
-void* hkbStateMachine_getStateInfoById_BShkbUtils(hkbStateMachine* object)
+void* hkbStateMachine::getStateInfoById()
 {
-    return object->m_states_m_data[hkbStateMachine_getStateIndex(object)];
+    return m_states_m_data[hkbStateMachine_getStateIndex(this)];
 }
 }   // namespace ns_hkbStateMachine_getStateInfoById_BShkbUtils
 
@@ -9668,14 +9675,16 @@ public:
     uint32_t unk70;   // +0x70
     uint32_t unk74;   // +0x74
     hkbCharacterSetup* m_setup;   // +0x78
+public:
+    void setSetup(hkbCharacterSetup* object);
 };
 
 // Replaces the owner's child reference with `object`: one reference is added for the
 // new child, the reference the slot held is dropped, and the owner is notified.
-void hkbCharacter_setSetup(hkbCharacter* owner, hkbCharacterSetup* object)
+void hkbCharacter::setSetup(hkbCharacterSetup* object)
 {
     // The slot itself, so the old reference is read once and the slot is written once.
-    hkbCharacterSetup** slot = &owner->m_setup;
+    hkbCharacterSetup** slot = &m_setup;
 
     if (object != 0) {
         if (object->refCount.memSizeAndFlags != 0) {
@@ -9705,7 +9714,7 @@ void hkbCharacter_setSetup(hkbCharacter* owner, hkbCharacterSetup* object)
     }
 
     *slot = object;
-    return hkbCharacter_refreshOutput(owner);
+    return hkbCharacter_refreshOutput(this);
 }
 }   // namespace ns_hkbCharacter_setSetup
 

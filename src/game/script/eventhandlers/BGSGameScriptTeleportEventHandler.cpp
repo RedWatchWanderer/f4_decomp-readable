@@ -119,13 +119,14 @@ struct TeleportEventHandler
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void DropAllRunningData();
 };
 
 void GameScript_Internal_BroadcastEventManager_DropAllRunningData(void*);
 
-void GameScript_TeleportEventHandler_DropAllRunningData(TeleportEventHandler* apArg1)
+void TeleportEventHandler::DropAllRunningData()
 {
-    GameScript_Internal_BroadcastEventManager_DropAllRunningData(&apArg1->m18);
+    GameScript_Internal_BroadcastEventManager_DropAllRunningData(&m18);
 }
 }   // namespace ns_GameScript_TeleportEventHandler_DropAllRunningData
 
@@ -137,13 +138,14 @@ struct TeleportEventHandler
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void SaveGame();
 };
 
 void GameScript_Internal_BroadcastEventManager_SaveGame(void*);
 
-void GameScript_TeleportEventHandler_SaveGame(TeleportEventHandler* apArg1)
+void TeleportEventHandler::SaveGame()
 {
-    GameScript_Internal_BroadcastEventManager_SaveGame(&apArg1->m18);
+    GameScript_Internal_BroadcastEventManager_SaveGame(&m18);
 }
 }   // namespace ns_GameScript_TeleportEventHandler_SaveGame
 
@@ -156,14 +158,15 @@ struct TeleportEventHandler
 	char pad00[0x10];
 	unsigned __int64 u10;
 	Member18_Object k18;
+    void LoadGame(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3);
 };
 
 extern char str_wait[];
 void GameScript_Internal_BroadcastEventManager_LoadGame(void*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
 
-void GameScript_TeleportEventHandler_LoadGame(TeleportEventHandler* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+void TeleportEventHandler::LoadGame(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
-	GameScript_Internal_BroadcastEventManager_LoadGame(&apThis->k18, auiArg1, auiArg2, auiArg3, str_wait, apThis->u10);
+	GameScript_Internal_BroadcastEventManager_LoadGame(&k18, auiArg1, auiArg2, auiArg3, str_wait, u10);
 }
 }   // namespace ns_GameScript_TeleportEventHandler_LoadGame
 
@@ -175,13 +178,14 @@ struct TeleportEventHandler
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void RegisterObjForEvents();
 };
 
 void GameScript_Internal_BroadcastEventManager_Register(void*);
 
-void GameScript_TeleportEventHandler_RegisterObjForEvents(TeleportEventHandler* apArg1)
+void TeleportEventHandler::RegisterObjForEvents()
 {
-    GameScript_Internal_BroadcastEventManager_Register(&apArg1->m18);
+    GameScript_Internal_BroadcastEventManager_Register(&m18);
 }
 }   // namespace ns_GameScript_TeleportEventHandler_RegisterObjForEvents
 
@@ -193,13 +197,14 @@ struct TeleportEventHandler
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void UnregisterObjForEvents();
 };
 
 void GameScript_Internal_BroadcastEventManager_Unregister(void*);
 
-void GameScript_TeleportEventHandler_UnregisterObjForEvents(TeleportEventHandler* apArg1)
+void TeleportEventHandler::UnregisterObjForEvents()
 {
-    GameScript_Internal_BroadcastEventManager_Unregister(&apArg1->m18);
+    GameScript_Internal_BroadcastEventManager_Unregister(&m18);
 }
 }   // namespace ns_GameScript_TeleportEventHandler_UnregisterObjForEvents
 

@@ -363,6 +363,7 @@ struct ActorCause
 	float kOrigin_x;
 	float kOrigin_y;
 	float kOrigin_z;
+    void Invalidate();
 };
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
@@ -370,14 +371,14 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-void ActorCause_Invalidate(ActorCause* apThis)
+void ActorCause::Invalidate()
 {
 	unsigned int v0 = BSUntypedPointerHandle_21_5_hNull;
-	apThis->hActor = v0;
-	apThis->kOrigin_x = NiPoint3_ZERO;
-	apThis->kOrigin_y = NiPoint3_ZERO_y;
+	hActor = v0;
+	kOrigin_x = NiPoint3_ZERO;
+	kOrigin_y = NiPoint3_ZERO_y;
 	float v1 = NiPoint3_ZERO_z;
-	apThis->kOrigin_z = v1;
+	kOrigin_z = v1;
 }
 }   // namespace ns_ActorCause_Invalidate
 

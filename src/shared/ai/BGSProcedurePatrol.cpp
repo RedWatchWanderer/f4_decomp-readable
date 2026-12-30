@@ -1322,13 +1322,14 @@ extern float fAIPatrolMinSecondsAtNormalFurniture_uValue_str;
 struct BGSProcedurePatrol {
     uint64_t unk00;
     ValueTable* Parameters_ParametersA_pBuffer;
+    float GetWaitTimeForPatrolPoint(ValueKey* key, CheckedActor* actor);
 };
 inline ValueTable* Table(BGSProcedurePatrol* source) {
     return reinterpret_cast<ValueTable*>(reinterpret_cast<char*>(source) + 8);
 }
 
 // The actor's value: its own (clamped to 0), else the table entry for key, else a default for eligible actors.
-float BGSProcedurePatrol_GetWaitTimeForPatrolPoint(BGSProcedurePatrol* source, ValueKey* key, CheckedActor* actor) {
+float BGSProcedurePatrol::GetWaitTimeForPatrolPoint(ValueKey* key, CheckedActor* actor) {
     float result = 0.0f;
     if (actor) {
         const float* own = ExtraDataList_GetPatrolRefData(GetData(actor));
@@ -1337,7 +1338,7 @@ float BGSProcedurePatrol_GetWaitTimeForPatrolPoint(BGSProcedurePatrol* source, V
                 result = *own;
             }
         } else {
-            ValueEntry* entry = BGSProcedureBase_ParameterArray_GetParam(Table(source), 6, key);
+            ValueEntry* entry = BGSProcedureBase_ParameterArray_GetParam(Table(this), 6, key);
             if (entry) {
                 result = entry->value;
             } else if (TESObjectREFR_IsFurniture(actor) && GetRace(actor) && !TESFurniture_IsSpecial(GetRace(actor))) {
@@ -2877,10 +2878,11 @@ uint64_t GetPtr_PathingRequest(const Object* object)
 namespace ns_PatrolRefData_GetTimeAtRef {
 struct PatrolRefData {
     float fTimeAtRef;
+    float GetTimeAtRef();
 };
 
-float PatrolRefData_GetTimeAtRef(PatrolRefData* self) {
-    return self->fTimeAtRef;
+float PatrolRefData::GetTimeAtRef() {
+    return fTimeAtRef;
 }
 }   // namespace ns_PatrolRefData_GetTimeAtRef
 
@@ -2973,11 +2975,12 @@ struct BGSProcessParams {
 
 struct BGSProcessContext {
     BGSProcessParams* rParams;
+    uint8_t QLoadIntoFurniture() const;
 };
 
-uint8_t BGSProcessContext_QLoadIntoFurniture(const BGSProcessContext* self)
+uint8_t BGSProcessContext::QLoadIntoFurniture() const
 {
-    return self->rParams->bLoadIntoFurniture;
+    return rParams->bLoadIntoFurniture;
 }
 }   // namespace ns_BGSProcessContext_QLoadIntoFurniture
 
@@ -2992,10 +2995,11 @@ struct BGSProcessParams {
     uint64_t unk28;
     uint32_t unk30;
     uint8_t bLoadIntoFurniture;
+    unsigned int QLoadIntoFurniture();
 };
 
-unsigned int BGSProcessParams_QLoadIntoFurniture(BGSProcessParams* self) {
-    return self->bLoadIntoFurniture;
+unsigned int BGSProcessParams::QLoadIntoFurniture() {
+    return bLoadIntoFurniture;
 }
 }   // namespace ns_BGSProcessParams_QLoadIntoFurniture
 
@@ -3105,10 +3109,11 @@ struct BGSProcessParams {
     uint16_t unk30;
     uint8_t bContinueProcessing;
     uint8_t bProcedureControlsSpeedAtPathEnd;
+    void SetProcedureControlsSpeedAtPathEnd();
 };
 
-void BGSProcessParams_SetProcedureControlsSpeedAtPathEnd(BGSProcessParams* self) {
-    self->bProcedureControlsSpeedAtPathEnd = 1;
+void BGSProcessParams::SetProcedureControlsSpeedAtPathEnd() {
+    bProcedureControlsSpeedAtPathEnd = 1;
 }
 }   // namespace ns_BGSProcessParams_SetProcedureControlsSpeedAtPathEnd
 

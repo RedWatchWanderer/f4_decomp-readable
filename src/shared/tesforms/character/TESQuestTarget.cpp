@@ -139,6 +139,7 @@ struct TESQuestTarget {
     uint32_t uiTargetAlias;        // 0x10
     uint32_t pad014;       // 0x14
     uint64_t pKeyword;    // 0x18
+    void Load(Reader* reader);
 };
 
 // The reader's current record id.  src: traced callee
@@ -148,7 +149,7 @@ extern "C" void TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA(Reader* r
 
 // Parses a QSTA record into the caller's record structure.
 // src: reasoned name (QSTA record parser; 0x41545351 is "QSTA")
-void TESQuestTarget_Load(TESQuestTarget* out, Reader* reader)
+void TESQuestTarget::Load(Reader* reader)
 {
     if (!reader)
         return;
@@ -159,9 +160,9 @@ void TESQuestTarget_Load(TESQuestTarget* out, Reader* reader)
     ParsedRecord parsed = {};
     TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA(reader, &parsed);
 
-    out->cFlags = parsed.flag;
-    out->uiTargetAlias = parsed.value;
-    out->pKeyword = parsed.signature;
+    cFlags = parsed.flag;
+    uiTargetAlias = parsed.value;
+    pKeyword = parsed.signature;
 }
 }   // namespace ns_TESQuestTarget_Load
 
@@ -213,21 +214,22 @@ struct Tmp {
 // The owner.  src: reasoned name
 struct TESQuestTarget {
     uint8_t m_pad000[8];
+    void SetConditions(void* apCond);
 };
 
 // Sets the object, through a temporary when no object is supplied.
 // src: reasoned name
-void TESQuestTarget_SetConditions(TESQuestTarget* self, void* apCond)
+void TESQuestTarget::SetConditions(void* apCond)
 {
     if (apCond)
     {
-        TESCondition_Copy((char*)self + 8, apCond, 0);
+        TESCondition_Copy((char*)this + 8, apCond, 0);
     }
     else
     {
         Tmp tmp;
         TESCondition_ctor(&tmp);
-        TESCondition_Copy((char*)self + 8, &tmp, 0);
+        TESCondition_Copy((char*)this + 8, &tmp, 0);
         TESCondition_dtor(&tmp);
     }
 }
@@ -1635,16 +1637,17 @@ struct BSPathingRequest
 	char pad00[0x58];
 	BSPathingLocation Goal_Location;
 	unsigned char Goal_Location_uiClientData;
+    void SetDestination();
 };
 
 unsigned __int64 BSPathingLocation_operator_assign(void*);
 
-void BSPathingRequest_SetDestination(BSPathingRequest* apThis)
+void BSPathingRequest::SetDestination()
 {
-	unsigned char u832 = apThis->Goal_Location_uiClientData;
-	unsigned __int64 k582 = BSPathingLocation_operator_assign(&apThis->Goal_Location);
+	unsigned char u832 = Goal_Location_uiClientData;
+	unsigned __int64 k582 = BSPathingLocation_operator_assign(&Goal_Location);
 	unsigned __int64 v1 = k582;
-	apThis->Goal_Location_uiClientData = (unsigned char)u832;
+	Goal_Location_uiClientData = (unsigned char)u832;
 }
 }   // namespace ns_BSPathingRequest_SetDestination
 
@@ -1662,16 +1665,17 @@ struct BSPathingGoal
 	char pad00[0x10];
 	BSPathingLocation Location;
 	unsigned char Location_uiClientData;
+    void SetLocation();
 };
 
 unsigned __int64 BSPathingLocation_operator_assign(void*);
 
-void BSPathingGoal_SetLocation(BSPathingGoal* apThis)
+void BSPathingGoal::SetLocation()
 {
-	unsigned char u3b2 = apThis->Location_uiClientData;
-	unsigned __int64 k102 = BSPathingLocation_operator_assign(&apThis->Location);
+	unsigned char u3b2 = Location_uiClientData;
+	unsigned __int64 k102 = BSPathingLocation_operator_assign(&Location);
 	unsigned __int64 v1 = k102;
-	apThis->Location_uiClientData = (unsigned char)u3b2;
+	Location_uiClientData = (unsigned char)u3b2;
 }
 }   // namespace ns_BSPathingGoal_SetLocation
 

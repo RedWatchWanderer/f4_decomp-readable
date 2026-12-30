@@ -18,6 +18,7 @@ struct NiVectorExtraData
 	unsigned int u1c;
 	unsigned int u20;
 	unsigned int u24;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -31,13 +32,13 @@ struct Arg1
 
 void NiExtraData_CopyMembers();
 
-void NiVectorExtraData_CopyMembers(NiVectorExtraData* apThis, Arg1* apArg1)
+void NiVectorExtraData::CopyMembers(Arg1* apArg1)
 {
 	NiExtraData_CopyMembers();
-	apArg1->u18 = apThis->u18;
-	apArg1->u1c = apThis->u1c;
-	apArg1->u20 = apThis->u20;
-	unsigned int u242 = apThis->u24;
+	apArg1->u18 = u18;
+	apArg1->u1c = u1c;
+	apArg1->u20 = u20;
+	unsigned int u242 = u24;
 	apArg1->u24 = u242;
 }
 }   // namespace ns_NiVectorExtraData_CopyMembers

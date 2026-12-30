@@ -26,6 +26,7 @@ struct NiPSysBombModifier
 	unsigned int u48;
 	unsigned int u4c;
 	unsigned int m_eSymmType;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -42,16 +43,16 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void NiPSysBombModifier_CopyMembers(NiPSysBombModifier* apThis, Arg1* apArg1)
+void NiPSysBombModifier::CopyMembers(Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
-	apArg1->u38 = apThis->u38;
-	apArg1->u3c = apThis->u3c;
-	apArg1->u40 = apThis->u40;
-	apArg1->u44 = apThis->u44;
-	apArg1->u48 = apThis->u48;
-	apArg1->u4c = apThis->u4c;
-	unsigned int u502 = apThis->m_eSymmType;
+	apArg1->u38 = u38;
+	apArg1->u3c = u3c;
+	apArg1->u40 = u40;
+	apArg1->u44 = u44;
+	apArg1->u48 = u48;
+	apArg1->u4c = u4c;
+	unsigned int u502 = m_eSymmType;
 	apArg1->u50 = u502;
 }
 }   // namespace ns_NiPSysBombModifier_CopyMembers

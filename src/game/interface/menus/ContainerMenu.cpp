@@ -286,6 +286,7 @@ struct ContainerMenu
     unsigned char m428; // +0x428
     uint8_t pad429[0x14];
     unsigned char bAddedTempItems; // +0x43d
+    void AddTempFusionCore();
 };
 
 struct Object2
@@ -313,12 +314,12 @@ void* TESObjectREFR_AddTemporaryInventoryItem(void*, void*);
 void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void ContainerMenu_AddTempFusionCore(ContainerMenu* apArg1)
+void ContainerMenu::AddTempFusionCore()
 {
     void* tmp;
     unsigned char tmp2[16];
     tmp = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&apArg1->m428, &tmp);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&m428, &tmp);
     void* value15 = 0;
     void* value16 = tmp;
     if (tmp != 0)
@@ -341,7 +342,7 @@ void ContainerMenu_AddTempFusionCore(ContainerMenu* apArg1)
             }
             BGSInventoryItem_ctor_ExtraDataList(tmp2, result2, value7, 1);
             TESObjectREFR_AddTemporaryInventoryItem(value2, tmp2);
-            apArg1->bAddedTempItems = 1;
+            bAddedTempItems = 1;
             BGSInventoryItem_dtor(tmp2);
             value11 = value7;
         }
@@ -2026,18 +2027,19 @@ struct InventoryUserUIInterface
     uint8_t ownerState[0x60];
     EntryArray StackedEntriesA;
     bool bEntriesInvalid;
+    void ForEachEntry(VisitContext* visitor);
 };
 
 uint32_t ContainerMenu_lambda_418c70d6_operator_call(VisitContext* visitor, Entry* entry);
 
-void InventoryUserUIInterface_ForEachEntry_lambda_418c70d6(InventoryUserUIInterface* owner, VisitContext* visitor)
+void InventoryUserUIInterface::ForEachEntry(VisitContext* visitor)
 {
-    const uint32_t count = owner->StackedEntriesA.count;
-    Entry* entry = owner->StackedEntriesA.GetIterator(0, count);
-    Entry* end = owner->StackedEntriesA.GetIterator(count, count);
+    const uint32_t count = StackedEntriesA.count;
+    Entry* entry = StackedEntriesA.GetIterator(0, count);
+    Entry* end = StackedEntriesA.GetIterator(count, count);
     for (; entry != end; ++entry)
     {
-        if (owner->bEntriesInvalid || !ContainerMenu_lambda_418c70d6_operator_call(visitor, entry))
+        if (bEntriesInvalid || !ContainerMenu_lambda_418c70d6_operator_call(visitor, entry))
         {
             break;
         }
@@ -2058,20 +2060,21 @@ struct InventoryUserUIInterface {
     uint32_t StackedEntriesA_iSize;
     uint8_t pad_74[0x4];
     bool bEntriesInvalid;
+    void ForEachEntry(void* context);
 };
 
 int ContainerMenu_lambda_7c9e9ead_operator_call(void* context, Entry32* entry);
 
-void InventoryUserUIInterface_ForEachEntry_lambda_7c9e9ead(InventoryUserUIInterface* container, void* context)
+void InventoryUserUIInterface::ForEachEntry(void* context)
 {
     Entry32* end = 0;
     Entry32* begin = 0;
-    if (container->StackedEntriesA_iSize != 0) {
-        begin = container->StackedEntriesA_pBuffer;
-        end = begin + container->StackedEntriesA_iSize;
+    if (StackedEntriesA_iSize != 0) {
+        begin = StackedEntriesA_pBuffer;
+        end = begin + StackedEntriesA_iSize;
     }
     for (Entry32* it = begin; it != end; ++it) {
-        if (container->bEntriesInvalid)
+        if (bEntriesInvalid)
             break;
         if (ContainerMenu_lambda_7c9e9ead_operator_call(context, it) == 0)
             break;

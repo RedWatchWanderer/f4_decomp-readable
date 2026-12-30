@@ -3612,23 +3612,24 @@ struct InstalledIntersectionTests
     uint32_t pTestsA_iAllocSize;
     uint32_t unk0c;
     uint32_t pTestsA_iSize;
+    uint32_t AddIntersectionTest(void* const& entry);
 };
 
 uint32_t BSTArray_Add_NiCollisionTraversals(InstalledIntersectionTests* array, void* const& entry);
 
-uint32_t NiCollisionTraversals_InstalledIntersectionTests_AddIntersectionTest(InstalledIntersectionTests* array, void* const& entry)
+uint32_t InstalledIntersectionTests::AddIntersectionTest(void* const& entry)
 {
     uint32_t found = UINT32_MAX;
-    for (uint32_t index = 0; index < array->pTestsA_iSize && found == UINT32_MAX; ++index)
+    for (uint32_t index = 0; index < pTestsA_iSize && found == UINT32_MAX; ++index)
     {
-        if (array->pTestsA_pBuffer[index] == entry)
+        if (pTestsA_pBuffer[index] == entry)
             found = index;
     }
 
     if (found != UINT32_MAX)
         return found;
 
-    return BSTArray_Add_NiCollisionTraversals(array, entry);
+    return BSTArray_Add_NiCollisionTraversals(this, entry);
 }
 }   // namespace ns_NiCollisionTraversals_InstalledIntersectionTests_AddIntersectionTest
 
@@ -3927,21 +3928,22 @@ struct InstalledIntersectionTests {
     uint32_t pTestsA_iAllocSize;
     uint32_t unk0c;
     uint32_t pTestsA_iSize;
+    void RemoveIntersectionTest(void** value);
 };
 
 void BSTArray_RemoveFast_NiCollisionTraversals(InstalledIntersectionTests* list, uint32_t index, int count);
 
-void NiCollisionTraversals_InstalledIntersectionTests_RemoveIntersectionTest(InstalledIntersectionTests* list, void** value)
+void InstalledIntersectionTests::RemoveIntersectionTest(void** value)
 {
-    uint32_t count = list->pTestsA_iSize;
+    uint32_t count = pTestsA_iSize;
     uint32_t index = ~0u;
     for (uint32_t i = 0; i < count && index == ~0u; ++i) {
-        if (list->pTestsA_pBuffer[i] == *value)
+        if (pTestsA_pBuffer[i] == *value)
             index = i;
     }
 
     if (index != ~0u)
-        BSTArray_RemoveFast_NiCollisionTraversals(list, index, 1);
+        BSTArray_RemoveFast_NiCollisionTraversals(this, index, 1);
 }
 }   // namespace ns_NiCollisionTraversals_InstalledIntersectionTests_RemoveIntersectionTest
 
@@ -4078,18 +4080,20 @@ class InstalledIntersectionTests
 {
 public:
 	void* pTestsA;
+public:
+    bool TestApplies(NiNode* pkNode, BSTSmartPointer<IFindIntersections, BSTSmartPointerIntrusiveRefCount>& arTestWhichWillApply);
 };
 
 extern "C" void BSTArray_ForEach_NiCollisionTraversals(void* pArray, FindApplicableTest* pFunctor);
 
 // src: PC_PDB_2019 0x141bdf970
-bool NiCollisionTraversals_InstalledIntersectionTests_TestApplies(InstalledIntersectionTests* pTests, NiNode* pkNode,
+bool InstalledIntersectionTests::TestApplies(NiNode* pkNode,
 	BSTSmartPointer<IFindIntersections, BSTSmartPointerIntrusiveRefCount>& arTestWhichWillApply)
 {
 	FindApplicableTest test;
 	test.pNode = pkNode;
 	test.applicableTest.pPtr = nullptr;
-	BSTArray_ForEach_NiCollisionTraversals(pTests, &test);
+	BSTArray_ForEach_NiCollisionTraversals(this, &test);
 
 	if (test.applicableTest.pPtr != nullptr)
 	{

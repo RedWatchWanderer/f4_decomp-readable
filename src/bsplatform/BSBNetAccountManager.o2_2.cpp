@@ -86,20 +86,21 @@ struct BSBNetAccountManager
     uint8_t unknown00c[4];
     void* pointer;
     void (*release)(void*);
+    void Initialize(uint32_t value);
 };
 
-void BSPlatform_BSBNetAccountManager_Initialize(BSBNetAccountManager* holder, uint32_t value)
+void BSBNetAccountManager::Initialize(uint32_t value)
 {
-    uint32_t* valueField = &holder->value;
+    uint32_t* valueField = &this->value;
     *valueField = value;
-    void (*release)(void*) = holder->release;
+    void (*release)(void*) = this->release;
     if (release != NULL)
     {
-        release(holder->pointer);
-        holder->pointer = NULL;
+        release(pointer);
+        pointer = NULL;
         return;
     }
-    holder->pointer = NULL;
+    pointer = NULL;
 }
 }   // namespace ns_BSPlatform_BSBNetAccountManager_Initialize
 
@@ -3699,15 +3700,16 @@ extern "C" void BSPlatform_BSBethesdaPlatform_DeleteRequest(void* manager, unsig
 struct BSBNetAccountManager
 {
     void* pParent;
+    void OnUnlinkAccount(unsigned long long a_id, void* a_unused, void* a_response, void* a_extra);
 };
 
 // Finishes the request a_id: runs the callback if one is registered, then drops
 // the request from the manager.  src: RTTI (the cast in the original).
-void BSPlatform_BSBNetAccountManager_OnUnlinkAccount(BSBNetAccountManager* a_self, unsigned long long a_id, void* a_unused,
+void BSBNetAccountManager::OnUnlinkAccount(unsigned long long a_id, void* a_unused,
                  void* a_response, void* a_extra)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, a_id);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, a_id);
     if (base) {
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
@@ -3717,7 +3719,7 @@ void BSPlatform_BSBNetAccountManager_OnUnlinkAccount(BSBNetAccountManager* a_sel
                 request->callback(result, a_id);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->pParent, a_id);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, a_id);
     }
 }
 }   // namespace ns_BSPlatform_BSBNetAccountManager_OnUnlinkAccount

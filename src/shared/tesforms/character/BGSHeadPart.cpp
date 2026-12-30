@@ -522,10 +522,11 @@ struct BGSHeadPart
     unsigned char unk6e;
     unsigned char unk6f;
     bool flag : 1;
+    bool IsPlayable() const;
 };
-bool BGSHeadPart_IsPlayable(const BGSHeadPart* record)
+bool BGSHeadPart::IsPlayable() const
 {
-    return record->flag;
+    return flag;
 }
 }   // namespace ns_BGSHeadPart_IsPlayable
 
@@ -623,13 +624,14 @@ struct BGSHeadPart
 {
     uint8_t pad0[0x78];
     unsigned char m78; // +0x78
+    void CopyExtraPartsTo();
 };
 
 void BSTArray_CopyTo_BGSHeadPart(void*);
 
-void BGSHeadPart_CopyExtraPartsTo(BGSHeadPart* apArg1)
+void BGSHeadPart::CopyExtraPartsTo()
 {
-    BSTArray_CopyTo_BGSHeadPart(&apArg1->m78);
+    BSTArray_CopyTo_BGSHeadPart(&m78);
 }
 }   // namespace ns_BGSHeadPart_CopyExtraPartsTo
 

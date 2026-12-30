@@ -78,6 +78,7 @@ struct BGSSaveLoadBuffer {
 
 struct BGSUnloadedFormBuffer {
     BGSSaveLoadBuffer Buffer;
+    void Load(Object* file);
 };
 
 struct Header {
@@ -94,7 +95,7 @@ void BGSSaveLoadBuffer_AllocateBuffer(BGSSaveLoadBuffer* buffer, uint32_t size);
 void SaveGameSizeToBuffer(uint8_t* dest, uint32_t size, uint32_t sizeType);
 
 // src: PC_PDB_2019 0x140d0aa30
-void BGSUnloadedFormBuffer_Load(BGSUnloadedFormBuffer* buffer, Object* file)
+void BGSUnloadedFormBuffer::Load(Object* file)
 {
     Header header;
     header.unk00 = 0;
@@ -111,9 +112,9 @@ void BGSUnloadedFormBuffer_Load(BGSUnloadedFormBuffer* buffer, Object* file)
     uint32_t width = LoadGameSizeFromFile(file, uidataSize, sizeType);
     LoadGameSizeFromFile(file, uiuncompressedSize, sizeType);
 
-    BGSSaveLoadBuffer_AllocateBuffer(&buffer->Buffer, uidataSize + 2 + width * 2);
+    BGSSaveLoadBuffer_AllocateBuffer(&Buffer, uidataSize + 2 + width * 2);
 
-    uint8_t* cursor = buffer->Buffer.pBuffer;
+    uint8_t* cursor = Buffer.pBuffer;
     cursor[1] = header.unk07[1];
     cursor[0] = header.unk07[0];
     cursor += 2;
@@ -175,6 +176,7 @@ namespace ns_BGSUnloadedFormBuffer_GetUncompressedSize {
 // The reader: the packed-data pointer at +0x00.  src: reasoned name
 struct BGSUnloadedFormBuffer {
     uint8_t* Buffer;   // +0x00
+    int32_t GetUncompressedSize();
 };
 
 // Reads one typed value at the pointer, returning the number of bytes used and
@@ -183,9 +185,9 @@ extern "C" int32_t LoadGameSizeFromBuffer_char_uint(const uint8_t* pData, int32_
 
 // Reads the pair of typed values and returns the second when set, else the
 // first.  src: reasoned name
-int32_t BGSUnloadedFormBuffer_GetUncompressedSize(BGSUnloadedFormBuffer* pReader)
+int32_t BGSUnloadedFormBuffer::GetUncompressedSize()
 {
-    uint8_t* pData = pReader->Buffer;
+    uint8_t* pData = Buffer;
     if (pData == NULL)
         return 0;
 
@@ -227,13 +229,14 @@ struct BGSSaveFormBuffer
 {
     uint8_t pad0[0x1f];
     unsigned char Header_FormInfo; // +0x8
+    void GetFormType();
 };
 
 void BGSSaveLoadFormInfo_GetFormType(void*);
 
-void BGSSaveFormBuffer_GetFormType(BGSSaveFormBuffer* apArg1)
+void BGSSaveFormBuffer::GetFormType()
 {
-    BGSSaveLoadFormInfo_GetFormType(&apArg1->Header_FormInfo);
+    BGSSaveLoadFormInfo_GetFormType(&Header_FormInfo);
 }
 }   // namespace ns_BGSSaveFormBuffer_GetFormType
 

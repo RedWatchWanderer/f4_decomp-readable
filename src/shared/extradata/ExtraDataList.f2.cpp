@@ -1247,11 +1247,12 @@ struct BGSAwakeSoundData {
     uint32_t uiSoundFormID;
     float fVolume;
     int32_t eState;
+    bool IsDefault();
 };
 
 extern float real_3f800000;
 
-bool BGSAwakeSoundData_IsDefault(BGSAwakeSoundData* s) { return s->hSound_iSoundID == -1 && real_3f800000 == s->fVolume && s->eState == 0; }
+bool BGSAwakeSoundData::IsDefault() { return hSound_iSoundID == -1 && real_3f800000 == fVolume && eState == 0; }
 }   // namespace ns_BGSAwakeSoundData_IsDefault
 
 // @f4 0x1400b3300

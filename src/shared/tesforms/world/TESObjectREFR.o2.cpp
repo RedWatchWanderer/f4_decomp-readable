@@ -9510,6 +9510,7 @@ struct BGSInventoryList
     uint64_t generation;
     RegistryArray DataA;
     ReadWriteLock recordsLock;
+    void ForEach(Visitor* visitor);
 };
 
 
@@ -9534,11 +9535,11 @@ struct ReadScope
     }
 };
 
-void BGSInventoryList_ForEach_lambda_e2729010(BGSInventoryList* registry, Visitor* visitor)
+void BGSInventoryList::ForEach(Visitor* visitor)
 {
     ReadScope scope;
-    scope.Enter(&registry->recordsLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e2729010(&registry->DataA, visitor);
+    scope.Enter(&recordsLock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e2729010(&DataA, visitor);
     scope.Leave();
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_e2729010
@@ -10893,6 +10894,7 @@ struct BGSInventoryList
     DispatchList DataA;
     uint64_t unknown70;
     BSReadWriteLock RWLock;
+    void ForEach(DispatchVisitor* visitor);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -10916,11 +10918,11 @@ struct ReadGuard
     }
 };
 
-void BGSInventoryList_ForEach_GetBestArmorFunctor(BGSInventoryList* table, DispatchVisitor* visitor)
+void BGSInventoryList::ForEach(DispatchVisitor* visitor)
 {
     ReadGuard guard;
-    guard.Enter(&table->RWLock);
-    BSTArray_ForEach_GetBestArmorFunctor(&table->DataA, visitor);
+    guard.Enter(&RWLock);
+    BSTArray_ForEach_GetBestArmorFunctor(&DataA, visitor);
     guard.Leave();
 }
 }   // namespace ns_BGSInventoryList_ForEach_GetBestArmorFunctor
@@ -15705,12 +15707,14 @@ class BGSListForm
 public:
     char pad00[0x20];
     BSTArray<TESForm*> ArrayOfForms;         // +20
+public:
+    void ForEachInList(const CountItemsInListFunctor& arFunc);
 };
 
 // src: BGSListForm::ForEachInList<lambda> (PC_PDB_2019 0x14041ff00)
-void BGSListForm_ForEachInList_lambda_254f362c(BGSListForm* apList, const CountItemsInListFunctor& arFunc)
+void BGSListForm::ForEachInList(const CountItemsInListFunctor& arFunc)
 {
-    for (TESForm* pForm : apList->ArrayOfForms)
+    for (TESForm* pForm : ArrayOfForms)
         arFunc(pForm);
 }
 }   // namespace ns_BGSListForm_ForEachInList_lambda_254f362c
@@ -16150,6 +16154,7 @@ struct TESObjectREFR
     void* data_pObjectReference; // +0xe0
     uint8_t pade8[0x10]; // +0xe8
     void* pInventoryList; // +0xf8
+    void ForEachInventoryItem(void* apArg2, bool abSkipIfOriginalContainer);
 };
 
 struct StackObj20
@@ -16175,16 +16180,16 @@ static inline void ProcessOriginal(void* container, void* functor)
     }
 }
 
-void TESObjectREFR_ForEachInventoryItem_CollectUsedUniqueIDsVisitor(TESObjectREFR* apArg1, void* apArg2, bool abSkipIfOriginalContainer)
+void TESObjectREFR::ForEachInventoryItem(void* apArg2, bool abSkipIfOriginalContainer)
 {
-    void* inventoryList = apArg1->pInventoryList;
+    void* inventoryList = pInventoryList;
     if (inventoryList != 0)
     {
         BGSInventoryList_ForEach_CollectUsedUniqueIDsVisitor(inventoryList, apArg2);
     }
-    else if (!abSkipIfOriginalContainer && apArg1->data_pObjectReference != 0)
+    else if (!abSkipIfOriginalContainer && data_pObjectReference != 0)
     {
-        ProcessOriginal(apArg1->data_pObjectReference, apArg2);
+        ProcessOriginal(data_pObjectReference, apArg2);
     }
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_CollectUsedUniqueIDsVisitor
@@ -17351,18 +17356,19 @@ struct BGSKeywordForm {
     void* reserved;             // 0x8
     void** pKeywordsA;                // 0x10
     uint32_t uiNumKeywords;              // 0x18
+    void ForEachKeyword(void** holder);
 };
 
 // BGSKeywordForm_ForEachKeyword_lambda_7ac7f0f8_TESObjectREFR_2: release every element of the array, then its trailing block.
-void BGSKeywordForm_ForEachKeyword_lambda_7ac7f0f8_TESObjectREFR_2(BGSKeywordForm* self, void** holder)
+void BGSKeywordForm::ForEachKeyword(void** holder)
 {
     void* slot;
-    for (uint32_t i = 0; i < self->uiNumKeywords; ++i) {
-        slot = self->pKeywordsA[i];
+    for (uint32_t i = 0; i < uiNumKeywords; ++i) {
+        slot = pKeywordsA[i];
         if (slot)
             AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(*holder, &slot);
     }
-    void* tail = self->tail();
+    void* tail = this->tail();
     if (tail) {
         slot = tail;
         AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(*holder, &slot);
@@ -17376,6 +17382,7 @@ struct ExtraLinkedRef
 {
     uint8_t unknown000[0x18];
     uint8_t unknown018;
+    void ForEachPair(void* source, uint8_t flag);
 };
 
 struct CallArgs
@@ -17387,13 +17394,13 @@ struct CallArgs
 
 void BSTArray_ForEach_lambda_e4761c29(void* object, CallArgs* args);
 
-void ExtraLinkedRef_ForEachPair_lambda_9109c88b(ExtraLinkedRef* object, void* source, uint8_t flag)
+void ExtraLinkedRef::ForEachPair(void* source, uint8_t flag)
 {
     CallArgs args;
     args.unknown000 = source;
-    args.unknown008 = object;
+    args.unknown008 = this;
     args.flagPtr = &flag;
-    BSTArray_ForEach_lambda_e4761c29(&object->unknown018, &args);
+    BSTArray_ForEach_lambda_e4761c29(&unknown018, &args);
 }
 }   // namespace ns_ExtraLinkedRef_ForEachPair_lambda_9109c88b
 
@@ -18562,6 +18569,7 @@ struct BGSSaveGameBuffer
 	unsigned __int64 Buffer;
 	unsigned int iBufferSize;
 	unsigned int u14;
+    unsigned int SaveSimpleData(Arg1* apArg1);
 };
 
 struct Arg1
@@ -18582,20 +18590,20 @@ struct Blob2
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer*, unsigned int);
 
-unsigned int BGSSaveGameBuffer_SaveSimpleData_NiQuaternion(BGSSaveGameBuffer* apThis, Arg1* apArg1)
+unsigned int BGSSaveGameBuffer::SaveSimpleData(Arg1* apArg1)
 {
-	unsigned int v0 = apThis->u14 + 0x10;
-	if ((v0) > apThis->iBufferSize)
+	unsigned int v0 = u14 + 0x10;
+	if ((v0) > iBufferSize)
 	{
-	BGSSaveGameBuffer_ExpandBuffer(apThis, v0);
+	BGSSaveGameBuffer_ExpandBuffer(this, v0);
 	}
-	Blob2* u142 = (Blob2*)((char*)apThis->Buffer + (unsigned __int64)apThis->u14);
-	(*(Blob2*)((char*)apThis->Buffer + (unsigned __int64)apThis->u14)).u0 = apArg1->u0;
+	Blob2* u142 = (Blob2*)((char*)Buffer + (unsigned __int64)u14);
+	(*(Blob2*)((char*)Buffer + (unsigned __int64)u14)).u0 = apArg1->u0;
 	u142->u4 = apArg1->u4;
 	u142->u8 = apArg1->u8;
 	unsigned int v2 = apArg1->uc;
 	u142->uc = v2;
-	apThis->u14 = v0;
+	u14 = v0;
 	return v2;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_NiQuaternion

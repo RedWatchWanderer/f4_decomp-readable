@@ -397,19 +397,20 @@ struct TESWeather
     float values[1];
     uint8_t unknown66c[0x784];
     uint32_t uiNumCloudLayers;
+    float GetCloudAlpha(uint32_t index, int32_t offset);
 };
 
 extern float real_3f800000;
 
-float TESWeather_GetCloudAlpha(TESWeather* object, uint32_t index, int32_t offset)
+float TESWeather::GetCloudAlpha(uint32_t index, int32_t offset)
 {
-    uint32_t count = object->uiNumCloudLayers;
+    uint32_t count = uiNumCloudLayers;
     if (count != 0)
     {
         if (index >= count)
             index = 0;
         uint64_t position = (uint64_t)offset + (uint64_t)index * 8;
-        return object->values[position];
+        return values[position];
     }
     return real_3f800000;
 }
@@ -765,111 +766,112 @@ struct TESWeather {
     BGSLensFlare* lensFlare;
     float volatility;
     float visibility;
+    void MakeDefault();
 };
 
 extern __declspec(thread) unsigned etMemContextS;
 extern FixedString& BSFixedString_operator_shl(FixedString* name, const char* value);
 
-void TESWeather_MakeDefault(TESWeather* weather)
+void TESWeather::MakeDefault()
 {
-    weather->numCloudLayers = 3;
+    numCloudLayers = 3;
     unsigned previousContext = etMemContextS;
     etMemContextS = 0x62;
-    BSFixedString_operator_shl(&weather->cloudTexture[0].name, "Sky\\WastelandCloudCloudyUpper01.dds");
+    BSFixedString_operator_shl(&cloudTexture[0].name, "Sky\\WastelandCloudCloudyUpper01.dds");
     etMemContextS = 0x62;
-    BSFixedString_operator_shl(&weather->cloudTexture[1].name, "Sky\\WastelandCloudHorizon01.dds");
+    BSFixedString_operator_shl(&cloudTexture[1].name, "Sky\\WastelandCloudHorizon01.dds");
     etMemContextS = 0x62;
-    BSFixedString_operator_shl(&weather->cloudTexture[2].name, "Sky\\WastelandCloudCloudyLower01.dds");
+    BSFixedString_operator_shl(&cloudTexture[2].name, "Sky\\WastelandCloudCloudyLower01.dds");
     etMemContextS = previousContext;
 
-    weather->cloudLayerSpeedY[0] = 51;
-    weather->cloudLayerSpeedX[0] = 51;
-    weather->cloudColor[0][sunrise] = 0x5B4B46;
-    weather->cloudColor[0][day] = 0x9B9B9B;
-    weather->cloudColor[0][sunset] = 0x6C5953;
-    weather->cloudColor[0][night] = 0x1C140F;
-    weather->cloudColor[0][earlySunrise] = 0x3B2F2A;
-    weather->cloudColor[0][lateSunrise] = 0x7B7370;
-    weather->cloudColor[0][earlySunset] = 0x837A77;
-    weather->cloudColor[0][lateSunset] = 0x443631;
-    weather->weatherData[windSpeed] = 51;
-    weather->weatherData[transition] = 255;
-    weather->weatherData[sunGlare] = 255;
-    weather->weatherData[sunDamage] = 255;
-    weather->weatherData[beginPrecip] = 0;
-    weather->weatherData[endPrecip] = 255;
-    weather->weatherData[beginThunder] = 0;
-    weather->weatherData[endThunder] = 255;
-    weather->weatherData[thunderFrequency] = 50;
-    weather->weatherData[weatherFlags] = 0;
-    weather->weatherData[windDirection] = 0;
-    weather->weatherData[windRange] = 0;
-    weather->weatherData[windTurbulence] = 51;
+    cloudLayerSpeedY[0] = 51;
+    cloudLayerSpeedX[0] = 51;
+    cloudColor[0][sunrise] = 0x5B4B46;
+    cloudColor[0][day] = 0x9B9B9B;
+    cloudColor[0][sunset] = 0x6C5953;
+    cloudColor[0][night] = 0x1C140F;
+    cloudColor[0][earlySunrise] = 0x3B2F2A;
+    cloudColor[0][lateSunrise] = 0x7B7370;
+    cloudColor[0][earlySunset] = 0x837A77;
+    cloudColor[0][lateSunset] = 0x443631;
+    weatherData[windSpeed] = 51;
+    weatherData[transition] = 255;
+    weatherData[sunGlare] = 255;
+    weatherData[sunDamage] = 255;
+    weatherData[beginPrecip] = 0;
+    weatherData[endPrecip] = 255;
+    weatherData[beginThunder] = 0;
+    weatherData[endThunder] = 255;
+    weatherData[thunderFrequency] = 50;
+    weatherData[weatherFlags] = 0;
+    weatherData[windDirection] = 0;
+    weatherData[windRange] = 0;
+    weatherData[windTurbulence] = 51;
 
-    weather->fog[0] = weather->fog[2] = 27852.8f;
-    weather->fog[1] = weather->fog[3] = 163840.0f;
-    weather->fog[8] = weather->fog[10] = 0.0f;
-    weather->fog[9] = weather->fog[11] = 10000.0f;
-    weather->fog[14] = weather->fog[16] = 0.0f;
-    weather->fog[15] = weather->fog[17] = 10000.0f;
-    weather->fog[4] = weather->fog[5] = 1.0f;
-    weather->fog[6] = weather->fog[7] = 1.0f;
-    weather->fog[12] = weather->fog[13] = 1.0f;
+    fog[0] = fog[2] = 27852.8f;
+    fog[1] = fog[3] = 163840.0f;
+    fog[8] = fog[10] = 0.0f;
+    fog[9] = fog[11] = 10000.0f;
+    fog[14] = fog[16] = 0.0f;
+    fog[15] = fog[17] = 10000.0f;
+    fog[4] = fog[5] = 1.0f;
+    fog[6] = fog[7] = 1.0f;
+    fog[12] = fog[13] = 1.0f;
 
-    weather->color[7][sunrise] = 0x846C66;
-    weather->color[0][sunrise] = 0x846C66;
-    weather->color[7][day] = 0x71533E;
-    weather->color[0][day] = 0x71533E;
-    weather->color[7][sunset] = 0x846D66;
-    weather->color[0][sunset] = 0x846D66;
-    weather->color[7][night] = 0x100A05;
-    weather->color[0][night] = 0x100A05;
-    weather->color[8][sunrise] = 0x5F6DB6;
-    weather->color[1][sunrise] = 0x5F6DB6;
-    weather->color[12][sunrise] = 0x5F6DB6;
-    weather->color[17][sunrise] = 0x5F6DB6;
-    weather->color[18][sunrise] = 0x5F6DB6;
-    weather->color[8][day] = 0xD19A83;
-    weather->color[1][day] = 0xD19A83;
-    weather->color[12][day] = 0xD19A83;
-    weather->color[17][day] = 0xD19A83;
-    weather->color[18][day] = 0xD19A83;
-    weather->color[8][sunset] = 0x5782A8;
-    weather->color[1][sunset] = 0x5782A8;
-    weather->color[12][sunset] = 0x5782A8;
-    weather->color[17][sunset] = 0x5782A8;
-    weather->color[18][sunset] = 0x5782A8;
-    weather->color[8][night] = 0x261B0F;
-    weather->color[1][night] = 0x261B0F;
-    weather->color[12][night] = 0x261B0F;
-    weather->color[17][night] = 0x261B0F;
-    weather->color[18][night] = 0x261B0F;
-    weather->color[3][sunrise] = 0x252212;
-    weather->color[3][day] = 0x857065;
-    weather->color[3][sunset] = 0x35221A;
-    weather->color[3][night] = 0x281C15;
-    weather->color[4][sunrise] = 0x79A5FF;
-    weather->color[4][day] = 0xCAEDFF;
-    weather->color[4][sunset] = 0x499AE2;
-    weather->color[4][night] = 0x764D34;
-    weather->color[5][sunrise] = 0x779FF2;
-    weather->color[5][day] = 0xBED9DE;
-    weather->color[5][sunset] = 0x9DBDFF;
-    weather->color[5][night] = 0x000000;
-    weather->color[14][sunrise] = 0xFFFFFF;
-    weather->color[14][day] = 0xFFFFFF;
-    weather->color[14][sunset] = 0xFFFFFF;
-    weather->color[14][night] = 0xFFFFFF;
-    weather->color[16][sunrise] = 0xFFFFFF;
-    weather->color[16][day] = 0xFFFFFF;
-    weather->color[16][sunset] = 0xFFFFFF;
-    weather->color[16][night] = 0xFFFFFF;
-    weather->color[15][sunrise] = 0xFFFFFF;
-    weather->color[15][day] = 0xFFFFFF;
-    weather->color[15][sunset] = 0xFFFFFF;
-    weather->color[15][night] = 0xFFFFFF;
-    weather->volatility = 1.0f;
-    weather->visibility = 1.0f;
+    color[7][sunrise] = 0x846C66;
+    color[0][sunrise] = 0x846C66;
+    color[7][day] = 0x71533E;
+    color[0][day] = 0x71533E;
+    color[7][sunset] = 0x846D66;
+    color[0][sunset] = 0x846D66;
+    color[7][night] = 0x100A05;
+    color[0][night] = 0x100A05;
+    color[8][sunrise] = 0x5F6DB6;
+    color[1][sunrise] = 0x5F6DB6;
+    color[12][sunrise] = 0x5F6DB6;
+    color[17][sunrise] = 0x5F6DB6;
+    color[18][sunrise] = 0x5F6DB6;
+    color[8][day] = 0xD19A83;
+    color[1][day] = 0xD19A83;
+    color[12][day] = 0xD19A83;
+    color[17][day] = 0xD19A83;
+    color[18][day] = 0xD19A83;
+    color[8][sunset] = 0x5782A8;
+    color[1][sunset] = 0x5782A8;
+    color[12][sunset] = 0x5782A8;
+    color[17][sunset] = 0x5782A8;
+    color[18][sunset] = 0x5782A8;
+    color[8][night] = 0x261B0F;
+    color[1][night] = 0x261B0F;
+    color[12][night] = 0x261B0F;
+    color[17][night] = 0x261B0F;
+    color[18][night] = 0x261B0F;
+    color[3][sunrise] = 0x252212;
+    color[3][day] = 0x857065;
+    color[3][sunset] = 0x35221A;
+    color[3][night] = 0x281C15;
+    color[4][sunrise] = 0x79A5FF;
+    color[4][day] = 0xCAEDFF;
+    color[4][sunset] = 0x499AE2;
+    color[4][night] = 0x764D34;
+    color[5][sunrise] = 0x779FF2;
+    color[5][day] = 0xBED9DE;
+    color[5][sunset] = 0x9DBDFF;
+    color[5][night] = 0x000000;
+    color[14][sunrise] = 0xFFFFFF;
+    color[14][day] = 0xFFFFFF;
+    color[14][sunset] = 0xFFFFFF;
+    color[14][night] = 0xFFFFFF;
+    color[16][sunrise] = 0xFFFFFF;
+    color[16][day] = 0xFFFFFF;
+    color[16][sunset] = 0xFFFFFF;
+    color[16][night] = 0xFFFFFF;
+    color[15][sunrise] = 0xFFFFFF;
+    color[15][day] = 0xFFFFFF;
+    color[15][sunset] = 0xFFFFFF;
+    color[15][night] = 0xFFFFFF;
+    volatility = 1.0f;
+    visibility = 1.0f;
 }
 }   // namespace ns_TESWeather_MakeDefault
 
@@ -1194,6 +1196,7 @@ struct TESFile
     unsigned short m_currentform_sFormVersion; // +0x2b0
     uint8_t pad2b2[0x6];
     int m_actualChunkSize; // +0x2b8
+    int GetChunkDataStructArrayStream(void* apArg2, int apArg3);
 };
 
 struct StackObj20
@@ -1210,16 +1213,16 @@ void* TESWeather_SpellData_LoadFrom(void*, void*);
 void* BSStreamer_ScrapAllocator_Allocate(void*, void*, int);
 void* BSStreamer_ScrapAllocator_Free(void*);
 
-int TESFile_GetChunkDataStructArrayStream_TESWeather_SpellData(TESFile* apArg1, void* apArg2, int apArg3)
+int TESFile::GetChunkDataStructArrayStream(void* apArg2, int apArg3)
 {
     StackObj20 tmp;
-    tmp.m8 = apArg1->m_actualChunkSize;
+    tmp.m8 = m_actualChunkSize;
     BSStreamer_ScrapAllocator_Allocate(&tmp, apArg2, apArg3);
-    int value2 = apArg1->m_currentform_sFormVersion;
-    int value3 = apArg1->m_actualChunkSize;
+    int value2 = m_currentform_sFormVersion;
+    int value3 = m_actualChunkSize;
     tmp.m10 = tmp.m0;
     tmp.m18 = value2;
-    unsigned char result2 = TESFile_GetChunkData_uint(apArg1, tmp.m0, value3);
+    unsigned char result2 = TESFile_GetChunkData_uint(this, tmp.m0, value3);
     void* value8 = apArg2;
     if (result2 != 0 && apArg3 != 0)
     {

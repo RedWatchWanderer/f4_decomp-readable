@@ -236,14 +236,15 @@ struct BGSProcedureEatExecState
 	unsigned int u10;
 	unsigned char u14;
 	unsigned char u15;
+    void Init(unsigned char auiArg1);
 };
 
-void BGSProcedureEatExecState_Init(BGSProcedureEatExecState* apThis, unsigned char auiArg1)
+void BGSProcedureEatExecState::Init(unsigned char auiArg1)
 {
-	apThis->u14 = 0;
-	apThis->u15 = (unsigned char)auiArg1;
-	apThis->u8 = 0;
-	apThis->u10 = 0xf;
+	u14 = 0;
+	u15 = (unsigned char)auiArg1;
+	u8 = 0;
+	u10 = 0xf;
 }
 }   // namespace ns_BGSProcedureEatExecState_Init
 
@@ -1376,9 +1377,10 @@ namespace ns_AIProcess_GetItemBeingUsed {
 struct AIProcess {
     char m_pad_0x0[0xa8];
     void* pItemBeingUsed;
+    void* GetItemBeingUsed();
 };
 
-void* AIProcess_GetItemBeingUsed(AIProcess* self) { return self->pItemBeingUsed; }
+void* AIProcess::GetItemBeingUsed() { return pItemBeingUsed; }
 }   // namespace ns_AIProcess_GetItemBeingUsed
 
 // @f4 0x1406cd250

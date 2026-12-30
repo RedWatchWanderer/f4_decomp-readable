@@ -1507,9 +1507,10 @@ namespace ns_TESObjectCONT_GetOpenSound {
 struct TESObjectCONT {
     char m_pad_0x0[0x150];
     void* pOpenSound;
+    void* GetOpenSound();
 };
 
-void* TESObjectCONT_GetOpenSound(TESObjectCONT* self) { return self->pOpenSound; }
+void* TESObjectCONT::GetOpenSound() { return pOpenSound; }
 }   // namespace ns_TESObjectCONT_GetOpenSound
 
 // @f4 0x14033ac00
@@ -1532,9 +1533,10 @@ namespace ns_TESObjectCONT_SetCloseSound {
 struct TESObjectCONT {
     char m_pad_0x0[0x158];
     void* pCloseSound;
+    void SetCloseSound(void* v);
 };
 
-void TESObjectCONT_SetCloseSound(TESObjectCONT* self, void* v) { self->pCloseSound = v; }
+void TESObjectCONT::SetCloseSound(void* v) { pCloseSound = v; }
 }   // namespace ns_TESObjectCONT_SetCloseSound
 
 // @f4 0x14033ac20
@@ -1559,9 +1561,10 @@ namespace ns_TESObjectCONT_SetTakeAllSound {
 struct TESObjectCONT {
     char m_pad_0x0[0x160];
     void* pTakeAllSound;
+    void SetTakeAllSound(void* v);
 };
 
-void TESObjectCONT_SetTakeAllSound(TESObjectCONT* self, void* v) { self->pTakeAllSound = v; }
+void TESObjectCONT::SetTakeAllSound(void* v) { pTakeAllSound = v; }
 }   // namespace ns_TESObjectCONT_SetTakeAllSound
 
 // @f4 0x1429c5a30

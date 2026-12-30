@@ -186,6 +186,7 @@ struct hkpPointToPathConstraintData
 {
     uint8_t pad0[0x40];
     void* m_path; // +0x40
+    void setPath(void* apArg2);
 };
 
 static inline void HkAddReference(void* p)
@@ -222,17 +223,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkpPointToPathConstraintData_setPath(hkpPointToPathConstraintData* apArg1, void* apArg2)
+void hkpPointToPathConstraintData::setPath(void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->m_path != 0)
+    if (m_path != 0)
     {
-        HkRemoveReference(apArg1->m_path);
+        HkRemoveReference(m_path);
     }
-    apArg1->m_path = apArg2;
+    m_path = apArg2;
 }
 }   // namespace ns_hkpPointToPathConstraintData_setPath
 

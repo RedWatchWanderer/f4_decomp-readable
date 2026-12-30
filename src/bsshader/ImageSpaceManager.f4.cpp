@@ -246,6 +246,7 @@ struct ImageSpaceManager
 {
     uint8_t pad0[0x38];
     BSTriShape* spDynamicScreenTriShape;
+    void UpdateDynamicGeometry();
 };
 
 struct BSTriShape
@@ -286,10 +287,10 @@ struct TLSGuard {
     ~TLSGuard() throw() { etMemContextS = old; }
 };
 
-void ImageSpaceManager_UpdateDynamicGeometry(ImageSpaceManager* apArg1)
+void ImageSpaceManager::UpdateDynamicGeometry()
 {
     TLSGuard guard(0x1f);
-    void* result = apArg1->spDynamicScreenTriShape->vf11();
+    void* result = spDynamicScreenTriShape->vf11();
     Object3* result2 = BSDynamicTriShape_LockDynamicData(result);
     result2->m0 = 0;
     result2->m4 = 0;

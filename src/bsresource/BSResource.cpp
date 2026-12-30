@@ -886,15 +886,16 @@ struct ReplicateFoundFunctor
 	unsigned __int64 rID;
 	unsigned __int64 rTargetID;
 	Member18_Object k18;
+    void ProcessName(unsigned __int64 auiArg1, unsigned __int64 auiArg2);
 };
 
 void BSResource_SDirectory2_Register(void*, unsigned __int64, unsigned __int64, unsigned __int64);
 void BSResource_SDirectory2_ReplicateTo(void*, unsigned __int64);
 
-void BSResource_ReplicateAt_ReplicateFoundFunctor_ProcessName(ReplicateFoundFunctor* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void ReplicateFoundFunctor::ProcessName(unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	BSResource_SDirectory2_Register(&apThis->k18, apThis->rID, auiArg1, auiArg2);
-	BSResource_SDirectory2_ReplicateTo(&apThis->k18, apThis->rTargetID);
+	BSResource_SDirectory2_Register(&k18, rID, auiArg1, auiArg2);
+	BSResource_SDirectory2_ReplicateTo(&k18, rTargetID);
 }
 }   // namespace ns_BSResource_ReplicateAt_ReplicateFoundFunctor_ProcessName
 
@@ -2431,18 +2432,19 @@ struct GlobalLocations
     BSSpinLock lock;       // 0x014
     uint8_t pad01c[0x04];  // 0x01c
     Entry* pHead;        // 0x020
+    int32_t Traverse(void* arg);
 };
 
 // Runs every handler in the list under the lock until one reports failure.
 // src: reasoned name
-int32_t BSResource_GlobalLocations_Traverse_BSResource_DeleteFunctor(GlobalLocations* self, void* arg)
+int32_t GlobalLocations::Traverse(void* arg)
 {
     Guard guard;
-    guard.lock = &self->lock;
+    guard.lock = &lock;
     BSSpinLock_Lock(guard.lock, 0);
 
     int32_t result = 1;
-    for (Entry* node = self->pHead; node != NULL && result != 0; node = node->pNext)
+    for (Entry* node = pHead; node != NULL && result != 0; node = node->pNext)
         result = node->pLocation->Invoke(arg);
 
     if (guard.lock != NULL)
@@ -2543,15 +2545,16 @@ struct LocationTree
     uint8_t unknown000[0x10];
     Location* first;
     Location* second;
+    int Traverse(void* target);
 };
 
-int BSResource_LocationTree_Traverse_BSResource_DeleteFunctor(LocationTree* object, void* target)
+int LocationTree::Traverse(void* target)
 {
-    Location* first = object->first;
+    Location* first = this->first;
     int result = 0;
     if (!first || (result = first->unknown040(target)) != 0)
     {
-        Location* second = object->second;
+        Location* second = this->second;
         if (second)
             result = second->unknown040(target);
     }
@@ -4242,6 +4245,7 @@ struct NullStream
 	char pad00[0x8];
 	unsigned int u8;
 	unsigned int uc;
+    void DoClone(unsigned __int64 auiArg1);
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -4251,7 +4255,7 @@ extern void* BSResource_DevNull_NullStream_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
 void BSTSmartPointer_operator_assign_BGSLocalizedString(unsigned __int64, Result1*);
 
-void BSResource_DevNull_NullStream_DoClone(NullStream* apThis, unsigned __int64 auiArg1)
+void NullStream::DoClone(unsigned __int64 auiArg1)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -4261,8 +4265,8 @@ void BSResource_DevNull_NullStream_DoClone(NullStream* apThis, unsigned __int64 
 	if (r1)
 	{
 	r1->pVtable = BSResource_StreamBase_vftable;
-	r1->u8 = apThis->u8;
-	r1->uc = apThis->uc & 1;
+	r1->u8 = u8;
+	r1->uc = uc & 1;
 	r1->pVtable = BSResource_DevNull_NullStream_vftable;
 	}
 	BSTSmartPointer_operator_assign_BGSLocalizedString(auiArg1, r1);
@@ -4354,16 +4358,17 @@ struct DevNull {
     char pad00[0x18];
     SmartPtr stream18;  // +0x18
     SmartPtr stream20;  // +0x20
+    int DoCreateStream(void* unused, SmartPtr* dst, DevNull** out, bool upper);
 };
 
 void* BSTSmartPointer_operator_assign_BSResource_TESDataHandler(void* dst, const void* src);
 
 // Copies the selected stream pointer into the destination slot and reports the object.  src: reasoned name
-int BSResource_DevNull_DoCreateStream(DevNull* self, void* unused, SmartPtr* dst, DevNull** out, bool upper)
+int DevNull::DoCreateStream(void* unused, SmartPtr* dst, DevNull** out, bool upper)
 {
-    SmartPtr* src = upper ? &self->stream20 : &self->stream18;
+    SmartPtr* src = upper ? &stream20 : &stream18;
     BSTSmartPointer_operator_assign_BSResource_TESDataHandler(dst, src);
-    *out = self;
+    *out = this;
     return 0;
 }
 }   // namespace ns_BSResource_DevNull_DoCreateStream
@@ -4492,15 +4497,16 @@ struct LocationTree
     uint8_t unknown000[0x10];
     Location* first;
     Location* second;
+    int DoDelete(void* target);
 };
 
-int BSResource_LocationTree_DoDelete(LocationTree* object, void* target)
+int LocationTree::DoDelete(void* target)
 {
-    Location* first = object->first;
+    Location* first = this->first;
     int result = 0;
     if (!first || (result = first->unknown040(target)) != 0)
     {
-        Location* second = object->second;
+        Location* second = this->second;
         if (second)
             result = second->unknown040(target);
     }
@@ -4815,6 +4821,7 @@ struct ExtensionToDB {
     HashNode* chainEnd;    // +0x28
     char pad030[0xc00];
     HashNode* buckets;     // +0xc30
+    bool GetDB(int32_t key, void** out);
 };
 
 // Holds the spin lock for the length of the enclosing scope.  src: reasoned name
@@ -4833,14 +4840,14 @@ public:
 
 // Looks a key up under the table's lock and reports the stored value.
 // src: reasoned name
-bool BSResource_ExtensionToDB_GetDB(ExtensionToDB* self, int32_t key, void** out)
+bool ExtensionToDB::GetDB(int32_t key, void** out)
 {
-    LockGuard guard(self->lock);
+    LockGuard guard(lock);
 
     HashNode* found = NULL;
-    HashNode* buckets = self->buckets;
+    HashNode* buckets = this->buckets;
     if (buckets != NULL) {
-        HashNode* node = &buckets[key & (self->bucketCount - 1)];
+        HashNode* node = &buckets[key & (bucketCount - 1)];
         if (node != NULL) {
             if (node->next != NULL) {
                 do {
@@ -4849,7 +4856,7 @@ bool BSResource_ExtensionToDB_GetDB(ExtensionToDB* self, int32_t key, void** out
                         break;
                     }
                     node = node->next;
-                } while (node != NULL && node != self->chainEnd);
+                } while (node != NULL && node != chainEnd);
             }
         }
     }

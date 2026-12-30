@@ -2142,6 +2142,7 @@ struct BSPathingSolution;
 struct CombatPathingSolution
 {
 	BSPathingSolution* spPath;
+    unsigned char CalculateLocation();
 };
 
 struct BSPathingSolution
@@ -2152,9 +2153,9 @@ struct BSPathingSolution
 
 unsigned char BSPathingSolution_ComputeLocationFromParameter(BSPathingSolution*);
 
-unsigned char CombatPathingSolution_CalculateLocation(CombatPathingSolution* apThis)
+unsigned char CombatPathingSolution::CalculateLocation()
 {
-	BSPathingSolution* v0 = apThis->spPath;
+	BSPathingSolution* v0 = spPath;
 	if (v0)
 	{
 	if (v0->CurrentPathingNodes_iSize >= 2)
@@ -2676,21 +2677,22 @@ struct CombatPathingGoalPolicyFollow {
     float fTargetAimHeading;          // +0x2c
     char pad30[0x58 - 0x30];
     void* TargetPath_spPath;           // +0x58
+    void Update();
 };
 
 // Refreshes the cached value from the object the form id resolves to.
-void CombatPathingGoalPolicyFollow_Update(CombatPathingGoalPolicyFollow* self)
+void CombatPathingGoalPolicyFollow::Update()
 {
-    uint32_t key = self->hTarget;
+    uint32_t key = hTarget;
     ObjectSlot found;
     found.object = NULL;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&key, &found.object);
     void* object = found.object;
 
-    self->fTargetAimHeading = object != NULL ? Actor_GetAimHeading(object) : real_7f7fffff;
+    fTargetAimHeading = object != NULL ? Actor_GetAimHeading(object) : real_7f7fffff;
 
-    if (object == NULL || !CombatPathUtilities_GetCurrentPath(object, &self->TargetPath_spPath))
-        CombatPathingSolution_Clear(&self->TargetPath_spPath);
+    if (object == NULL || !CombatPathUtilities_GetCurrentPath(object, &TargetPath_spPath))
+        CombatPathingSolution_Clear(&TargetPath_spPath);
 
     if (object != NULL) {
         RefObject* ref = reinterpret_cast<RefObject*>(static_cast<char*>(object) + 0x20);

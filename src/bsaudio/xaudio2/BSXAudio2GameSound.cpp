@@ -3219,12 +3219,13 @@ namespace ns_BSGameSound_IsEnvelopeLoop {
 struct BSGameSound {
     char unk00[0x94];
     unsigned int uiSoundTypeFlags;  // 94
+    bool IsEnvelopeLoop() const;
 };
 
 // src: reasoned; true when flag bit 13 or bit 12 is set. Name unknown.
-bool BSGameSound_IsEnvelopeLoop(const BSGameSound* voice)
+bool BSGameSound::IsEnvelopeLoop() const
 {
-    return (voice->uiSoundTypeFlags & 0x2000) != 0 || (voice->uiSoundTypeFlags & 0x1000) != 0;
+    return (uiSoundTypeFlags & 0x2000) != 0 || (uiSoundTypeFlags & 0x1000) != 0;
 }
 }   // namespace ns_BSGameSound_IsEnvelopeLoop
 
@@ -3233,9 +3234,10 @@ namespace ns_BSGameSound_IsInDecay {
 struct BSGameSound {
     char m_pad_0x0[0x98];
     unsigned uiStateFlags;
+    unsigned IsInDecay();
 };
 
-unsigned BSGameSound_IsInDecay(BSGameSound* self) { return (self->uiStateFlags >> 12) & 1; }
+unsigned BSGameSound::IsInDecay() { return (uiStateFlags >> 12) & 1; }
 }   // namespace ns_BSGameSound_IsInDecay
 
 // @f4 0x141b00360
@@ -3292,9 +3294,10 @@ namespace ns_BSXAudio2DataSrc_QDPDSPacketArray {
 struct BSXAudio2DataSrc {
     char m_pad_0x0[0xc0];
     void* pDPDSArray;
+    void* QDPDSPacketArray();
 };
 
-void* BSXAudio2DataSrc_QDPDSPacketArray(BSXAudio2DataSrc* self) { return self->pDPDSArray; }
+void* BSXAudio2DataSrc::QDPDSPacketArray() { return pDPDSArray; }
 }   // namespace ns_BSXAudio2DataSrc_QDPDSPacketArray
 
 // @f4 0x141b003d0
@@ -3302,9 +3305,10 @@ namespace ns_BSXAudio2DataSrc_QDPDSPacketCount {
 struct BSXAudio2DataSrc {
     char m_pad[0x84];
     int RiffData_uiDPDSPackets;
+    int QDPDSPacketCount();
 };
 
-int BSXAudio2DataSrc_QDPDSPacketCount(BSXAudio2DataSrc* self) { return self->RiffData_uiDPDSPackets; }
+int BSXAudio2DataSrc::QDPDSPacketCount() { return RiffData_uiDPDSPackets; }
 }   // namespace ns_BSXAudio2DataSrc_QDPDSPacketCount
 
 // @f4 0x141b003e0
@@ -3346,12 +3350,13 @@ struct XAudio2CompatibleFormat {
 
 struct RiffMetaData {
     XAudio2CompatibleFormat* rFormatData;  // 00
+    bool QIsxWMA() const;
 };
 
 // src: reasoned; true when the record type is 0x161. Name unknown.
-bool RiffFile_RiffMetaData_QIsxWMA(const RiffMetaData* handle)
+bool RiffMetaData::QIsxWMA() const
 {
-    return 0x161 == handle->rFormatData->WavFmt_Format_wFormatTag;
+    return 0x161 == rFormatData->WavFmt_Format_wFormatTag;
 }
 }   // namespace ns_RiffFile_RiffMetaData_QIsxWMA
 
@@ -3363,10 +3368,11 @@ struct StreamPacket
     unsigned int uiPlaybackBufferUtilization;
     unsigned int uiDataOffset;
     unsigned int uiFlags;
+    unsigned int QLastPacket() const;
 };
-unsigned int BSXAudio2DataSrc_StreamPacket_QLastPacket(const StreamPacket* record)
+unsigned int StreamPacket::QLastPacket() const
 {
-    return record->uiFlags & 0x1u;
+    return uiFlags & 0x1u;
 }
 }   // namespace ns_BSXAudio2DataSrc_StreamPacket_QLastPacket
 
@@ -3375,9 +3381,10 @@ namespace ns_BSGameSound_QLastPositionSetTime {
 struct BSGameSound {
     char m_pad_0x0[0x88];
     void* uiLastPositionSetTime;
+    void* QLastPositionSetTime();
 };
 
-void* BSGameSound_QLastPositionSetTime(BSGameSound* self) { return self->uiLastPositionSetTime; }
+void* BSGameSound::QLastPositionSetTime() { return uiLastPositionSetTime; }
 }   // namespace ns_BSGameSound_QLastPositionSetTime
 
 // @f4 0x141b00430
@@ -3393,9 +3400,10 @@ namespace ns_BSGameSound_QProtectedOutput {
 struct BSGameSound {
     char m_pad_0x0[0x94];
     unsigned uiSoundTypeFlags;
+    unsigned QProtectedOutput();
 };
 
-unsigned BSGameSound_QProtectedOutput(BSGameSound* self) { return (self->uiSoundTypeFlags >> 15) & 1; }
+unsigned BSGameSound::QProtectedOutput() { return (uiSoundTypeFlags >> 15) & 1; }
 }   // namespace ns_BSGameSound_QProtectedOutput
 
 // @f4 0x141b00450
@@ -3437,10 +3445,11 @@ struct BSXAudio2DataSrc {
     uint64_t pExtPayload;
     uint16_t XA2Format_WavFmt_Format_wFormatTag;
     uint16_t XA2Format_WavFmt_Format_nChannels;
+    unsigned int QSourceChannels();
 };
 
-unsigned int BSXAudio2DataSrc_QSourceChannels(BSXAudio2DataSrc* self) {
-    return self->XA2Format_WavFmt_Format_nChannels;
+unsigned int BSXAudio2DataSrc::QSourceChannels() {
+    return XA2Format_WavFmt_Format_nChannels;
 }
 }   // namespace ns_BSXAudio2DataSrc_QSourceChannels
 
@@ -3461,10 +3470,11 @@ struct BSXAudio2GameSound {
     uint64_t QueuedMessages_pHead;
     uint64_t QueuedMessages_pTail;
     void* spSource;
+    void* QSrc();
 };
 
-void* BSXAudio2GameSound_QSrc(BSXAudio2GameSound* self) {
-    return self->spSource;
+void* BSXAudio2GameSound::QSrc() {
+    return spSource;
 }
 }   // namespace ns_BSXAudio2GameSound_QSrc
 
@@ -3485,10 +3495,11 @@ struct BSXAudio2GameSound {
     uint64_t QueuedMessages_pHead;
     uint64_t QueuedMessages_pTail;
     void* spSource;
+    void* QSrc();
 };
 
-void* BSXAudio2GameSound_QSrc_2(BSXAudio2GameSound* self) {
-    return self->spSource;
+void* BSXAudio2GameSound::QSrc() {
+    return spSource;
 }
 }   // namespace ns_BSXAudio2GameSound_QSrc_2
 
@@ -3502,13 +3513,14 @@ struct BSXAudio2GameSound
 	unsigned int uiStateFlags;
 	char pad9c[0x18c];
 	unsigned __int64 spStreamState;
+    unsigned char QStreamDriver();
 };
 
-unsigned char BSXAudio2GameSound_QStreamDriver(BSXAudio2GameSound* apThis)
+unsigned char BSXAudio2GameSound::QStreamDriver()
 {
-	if (apThis->spStreamState)
+	if (spStreamState)
 	{
-	unsigned int v0 = apThis->uiStateFlags >> 0x12;
+	unsigned int v0 = uiStateFlags >> 0x12;
 	if (((unsigned char)(v0) & 1))
 	{
 	return 1;
@@ -3541,10 +3553,11 @@ struct BSXAudio2Audio {
     uint64_t pListener;
     uint64_t unk10;
     uint8_t unk18;
+    void* QX3DAudioHandle();
 };
 
-void* BSXAudio2Audio_QX3DAudioHandle(BSXAudio2Audio* self) {
-    return &self->unk18;
+void* BSXAudio2Audio::QX3DAudioHandle() {
+    return &unk18;
 }
 }   // namespace ns_BSXAudio2Audio_QX3DAudioHandle
 

@@ -293,6 +293,7 @@ struct hknpSimulationThreadContext {
     char listHead[0x18];
     char subobject[0x100];
     hkBlockStreamCommandWriter* m_commandWriter;
+    void shutdownThreadContext(void* tempAllocator, void* heapAllocator);
 };
 
 // Frees a single tracked element through the thread-local allocator.
@@ -303,21 +304,21 @@ static void releaseItem(void* item)
     memory->allocator->deallocate(item, 0x58);
 }
 
-void hknpSimulationThreadContext_shutdownThreadContext(hknpSimulationThreadContext* self, void* tempAllocator, void* heapAllocator)
+void hknpSimulationThreadContext::shutdownThreadContext(void* tempAllocator, void* heapAllocator)
 {
-    delete self->m_commandWriter;
-    self->m_commandWriter = nullptr;
-    hkBlockStreamBase_Stream_clear(self->subobject, heapAllocator);
+    delete m_commandWriter;
+    m_commandWriter = nullptr;
+    hkBlockStreamBase_Stream_clear(subobject, heapAllocator);
 
-    if (self->m_tempAllocator != self->m_heapAllocator && self->m_tempAllocator)
-        releaseItem(self->m_tempAllocator);
-    if (self->m_heapAllocator)
-        releaseItem(self->m_heapAllocator);
+    if (m_tempAllocator != m_heapAllocator && m_tempAllocator)
+        releaseItem(m_tempAllocator);
+    if (m_heapAllocator)
+        releaseItem(m_heapAllocator);
 
-    self->m_tempAllocator = nullptr;
-    self->m_heapAllocator = nullptr;
-    self->m_jacobianAllocator = nullptr;
-    self->m_modifierManager->iface->unregister(&self->listHead, 3);
+    m_tempAllocator = nullptr;
+    m_heapAllocator = nullptr;
+    m_jacobianAllocator = nullptr;
+    m_modifierManager->iface->unregister(&listHead, 3);
 }
 }   // namespace ns_hknpSimulationThreadContext_shutdownThreadContext
 

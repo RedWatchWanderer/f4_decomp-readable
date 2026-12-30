@@ -1817,13 +1817,14 @@ void BSFixedString_dtor(BSFixedString* string);                                 
 struct CombatBehaviorTreeNode {
     void* unk00;               // 00
     BSFixedString Name;   // 08
+    void SetName(const char* text);
 };
 
 // src: reasoned name. Sets the name from text, through a temporary BSFixedString.
-void CombatBehaviorTreeNode_SetName(CombatBehaviorTreeNode* object, const char* text)
+void CombatBehaviorTreeNode::SetName(const char* text)
 {
     BSFixedString temporary;
-    BSFixedString_operator_assign_2(&object->Name, BSFixedString_ctor_char(&temporary, text));
+    BSFixedString_operator_assign_2(&Name, BSFixedString_ctor_char(&temporary, text));
     BSFixedString_dtor(&temporary);
 }
 }   // namespace ns_CombatBehaviorTreeNode_SetName
@@ -1913,12 +1914,14 @@ void CombatSharedPathT_CombatPath_SetStates(InitWithValue80* object, void* argum
 
 // @f4 0x14087ddb0
 namespace ns_CombatBehaviorContextChargingMovement_SetTimeUntilChargeRoarAllowed {
-struct CombatBehaviorContextChargingMovement { unsigned char unknown[0x40]; float value; };
+    struct CombatBehaviorContextChargingMovement { unsigned char unknown[0x40]; float value;
+    void SetTimeUntilChargeRoarAllowed(float value);
+};
 extern const float AITimer_fTimer;
 
-void CombatBehaviorContextChargingMovement_SetTimeUntilChargeRoarAllowed(CombatBehaviorContextChargingMovement* self, float value)
+void CombatBehaviorContextChargingMovement::SetTimeUntilChargeRoarAllowed(float value)
 {
-    self->value = AITimer_fTimer + value;
+    this->value = AITimer_fTimer + value;
 }
 }   // namespace ns_CombatBehaviorContextChargingMovement_SetTimeUntilChargeRoarAllowed
 

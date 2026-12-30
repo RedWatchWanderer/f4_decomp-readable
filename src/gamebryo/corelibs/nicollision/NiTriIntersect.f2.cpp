@@ -2543,54 +2543,55 @@ struct NiTriIntersect {
     int m_fTime;
     float m_fIntrTime;
     NiPoint3 m_kIntrPt;
+    void LocateIntersection();
 };
 extern void NiTriIntersect_PEdgeQEdgeIntersect(NiTriIntersect *, const NiPoint3 *, const NiPoint3 *, const NiPoint3 *, const NiPoint3 *);
 extern void NiTriIntersect_PEdgeQFaceIntersect(NiTriIntersect *, const NiPoint3 *, const NiPoint3 *);
 extern void NiTriIntersect_PFaceQEdgeIntersect(NiTriIntersect *, const NiPoint3 *, const NiPoint3 *);
 extern void NiTriIntersect_PFaceQFaceIntersect(NiTriIntersect *);
 
-void NiTriIntersect_LocateIntersection(NiTriIntersect *c) {
-    if (!c->m_uiAxis) {
-        c->m_kN.normalSquared = c->m_kN.normal.squaredLength();
-        c->m_kM.normalSquared = c->m_kM.normal.squaredLength();
-        if (c->m_kN.normalSquared <= c->m_kM.normalSquared)
-            c->m_kIntrPt = c->first.center();
+void NiTriIntersect::LocateIntersection() {
+    if (!m_uiAxis) {
+        m_kN.normalSquared = m_kN.normal.squaredLength();
+        m_kM.normalSquared = m_kM.normal.squaredLength();
+        if (m_kN.normalSquared <= m_kM.normalSquared)
+            m_kIntrPt = first.center();
         else
-            c->m_kIntrPt = c->second.center();
-    } else if (c->secondProjection[0] > c->firstProjection[2]) {
-        if (c->firstProjection[1] < c->firstProjection[2])
-            c->m_kIntrPt = c->first.atTime(c->firstVertex[2], c->m_fIntrTime);
-        else if (c->firstProjection[0] < c->firstProjection[1]) {
-            if (c->secondProjection[0] < c->secondProjection[1])
-                c->m_kIntrPt = c->second.atTime(c->secondVertex[0], c->m_fIntrTime);
-            else if (c->secondProjection[1] < c->secondProjection[2])
-                NiTriIntersect_PEdgeQEdgeIntersect(c, c->first.vertex[c->firstVertex[1]], c->first.vertex[c->firstVertex[2]],
-                              c->second.vertex[c->secondVertex[0]], c->second.vertex[c->secondVertex[1]]);
+            m_kIntrPt = second.center();
+    } else if (secondProjection[0] > firstProjection[2]) {
+        if (firstProjection[1] < firstProjection[2])
+            m_kIntrPt = first.atTime(firstVertex[2], m_fIntrTime);
+        else if (firstProjection[0] < firstProjection[1]) {
+            if (secondProjection[0] < secondProjection[1])
+                m_kIntrPt = second.atTime(secondVertex[0], m_fIntrTime);
+            else if (secondProjection[1] < secondProjection[2])
+                NiTriIntersect_PEdgeQEdgeIntersect(this, first.vertex[firstVertex[1]], first.vertex[firstVertex[2]],
+                              second.vertex[secondVertex[0]], second.vertex[secondVertex[1]]);
             else
-                NiTriIntersect_PEdgeQFaceIntersect(c, c->first.vertex[c->firstVertex[1]], c->first.vertex[c->firstVertex[2]]);
-        } else if (c->secondProjection[0] < c->secondProjection[1])
-            c->m_kIntrPt = c->second.atTime(c->secondVertex[0], c->m_fIntrTime);
-        else if (c->secondProjection[1] < c->secondProjection[2])
-            NiTriIntersect_PFaceQEdgeIntersect(c, c->second.vertex[c->secondVertex[0]], c->second.vertex[c->secondVertex[1]]);
+                NiTriIntersect_PEdgeQFaceIntersect(this, first.vertex[firstVertex[1]], first.vertex[firstVertex[2]]);
+        } else if (secondProjection[0] < secondProjection[1])
+            m_kIntrPt = second.atTime(secondVertex[0], m_fIntrTime);
+        else if (secondProjection[1] < secondProjection[2])
+            NiTriIntersect_PFaceQEdgeIntersect(this, second.vertex[secondVertex[0]], second.vertex[secondVertex[1]]);
         else
-            NiTriIntersect_PFaceQFaceIntersect(c);
-    } else if (c->secondProjection[2] < c->firstProjection[0]) {
-        if (c->firstProjection[0] < c->firstProjection[1])
-            c->m_kIntrPt = c->first.atTime(c->firstVertex[0], c->m_fIntrTime);
-        else if (c->firstProjection[1] < c->firstProjection[2]) {
-            if (c->secondProjection[1] < c->secondProjection[2])
-                c->m_kIntrPt = c->second.atTime(c->secondVertex[2], c->m_fIntrTime);
-            else if (c->secondProjection[0] < c->secondProjection[1])
-                NiTriIntersect_PEdgeQEdgeIntersect(c, c->first.vertex[c->firstVertex[0]], c->first.vertex[c->firstVertex[1]],
-                              c->second.vertex[c->secondVertex[1]], c->second.vertex[c->secondVertex[2]]);
+            NiTriIntersect_PFaceQFaceIntersect(this);
+    } else if (secondProjection[2] < firstProjection[0]) {
+        if (firstProjection[0] < firstProjection[1])
+            m_kIntrPt = first.atTime(firstVertex[0], m_fIntrTime);
+        else if (firstProjection[1] < firstProjection[2]) {
+            if (secondProjection[1] < secondProjection[2])
+                m_kIntrPt = second.atTime(secondVertex[2], m_fIntrTime);
+            else if (secondProjection[0] < secondProjection[1])
+                NiTriIntersect_PEdgeQEdgeIntersect(this, first.vertex[firstVertex[0]], first.vertex[firstVertex[1]],
+                              second.vertex[secondVertex[1]], second.vertex[secondVertex[2]]);
             else
-                NiTriIntersect_PEdgeQFaceIntersect(c, c->first.vertex[c->firstVertex[0]], c->first.vertex[c->firstVertex[1]]);
-        } else if (c->secondProjection[1] < c->secondProjection[2])
-            c->m_kIntrPt = c->second.atTime(c->secondVertex[2], c->m_fIntrTime);
-        else if (c->secondProjection[0] < c->secondProjection[1])
-            NiTriIntersect_PFaceQEdgeIntersect(c, c->second.vertex[c->secondVertex[1]], c->second.vertex[c->secondVertex[2]]);
+                NiTriIntersect_PEdgeQFaceIntersect(this, first.vertex[firstVertex[0]], first.vertex[firstVertex[1]]);
+        } else if (secondProjection[1] < secondProjection[2])
+            m_kIntrPt = second.atTime(secondVertex[2], m_fIntrTime);
+        else if (secondProjection[0] < secondProjection[1])
+            NiTriIntersect_PFaceQEdgeIntersect(this, second.vertex[secondVertex[1]], second.vertex[secondVertex[2]]);
         else
-            NiTriIntersect_PFaceQFaceIntersect(c);
+            NiTriIntersect_PFaceQFaceIntersect(this);
     }
 }
 }   // namespace ns_NiTriIntersect_LocateIntersection

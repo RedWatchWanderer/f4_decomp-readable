@@ -557,6 +557,7 @@ struct Manager {
     BSSpinLock ManagerLock;   // src: PDB 1.10.155
     uint8_t pad[4];
     uint8_t listData[1];      // src: PDB 1.10.155
+    void ForEach(void* functor);
 };
 
 // Holds the manager's spin lock.
@@ -566,11 +567,11 @@ struct LockHolder {
 };
 
 // Explosion::Manager::ForEach<FindExplosionFunctor>  // src: PDB 1.10.155
-void Explosion_Manager_ForEach_FindExplosionFunctor(Manager* manager, void* functor)
+void Manager::ForEach(void* functor)
 {
-    LockHolder holder(manager);
+    LockHolder holder(this);
     BSSpinLock_Lock(holder.lock, nullptr);
-    BSTArray_ForEach_Explosion(&manager->listData, functor);
+    BSTArray_ForEach_Explosion(&listData, functor);
     if (holder.lock != nullptr) {
         holder.lock->Unlock();
     }

@@ -3498,22 +3498,23 @@ struct FontManager
 {
     uint8_t pad0[0x68];
     void* m68; // +0x68
+    void SetIMECandidateFont(void* apArg2);
 };
 
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void Scaleform_GFx_FontManager_SetIMECandidateFont(FontManager* apArg1, void* apArg2)
+void FontManager::SetIMECandidateFont(void* apArg2)
 {
     if (apArg2 != 0)
     {
         Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
     }
-    if (apArg1->m68 != 0)
+    if (m68 != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m68);
+        Scaleform_RefCountImpl_Release(m68);
     }
-    apArg1->m68 = apArg2;
+    m68 = apArg2;
 }
 }   // namespace ns_Scaleform_GFx_FontManager_SetIMECandidateFont
 

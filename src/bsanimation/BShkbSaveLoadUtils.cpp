@@ -4358,6 +4358,7 @@ struct hkbClipGenerator
     uint8_t pad144[0xc];
     uint8_t m_atEnd;
     uint8_t m_ignoreStartTime;
+    void resetInternalStateAfterLoad();
 };
 
 struct hkaDefaultAnimationControl
@@ -4368,21 +4369,21 @@ struct hkaDefaultAnimationControl
 
 extern "C" void hkbClipGenerator_computeBeginAndEndLocalTime(void*, float, void*, void*, void*, void*, void*);
 
-void hkbClipGenerator_resetInternalStateAfterLoad(hkbClipGenerator* apArg1)
+void hkbClipGenerator::resetInternalStateAfterLoad()
 {
     uint8_t btemp;
     int32_t iloops;
     float ftemp;
-    if (0 != apArg1->m_animationControl)
+    if (0 != m_animationControl)
     {
-        apArg1->m_animationControl->m_localTime = apArg1->m_localTime;
-        apArg1->m_atEnd = 0;
-        apArg1->m_ignoreStartTime = 1;
+        m_animationControl->m_localTime = m_localTime;
+        m_atEnd = 0;
+        m_ignoreStartTime = 1;
         ftemp = 0.0f;
         iloops = 0;
         btemp = 0;
-        hkbClipGenerator_computeBeginAndEndLocalTime(apArg1, 0.0f, &ftemp, &ftemp, &ftemp, &iloops, &btemp);
-        apArg1->m_atEnd = btemp;
+        hkbClipGenerator_computeBeginAndEndLocalTime(this, 0.0f, &ftemp, &ftemp, &ftemp, &iloops, &btemp);
+        m_atEnd = btemp;
     }
 }
 }   // namespace ns_hkbClipGenerator_resetInternalStateAfterLoad

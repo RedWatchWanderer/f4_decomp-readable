@@ -691,6 +691,7 @@ struct LoadQueueEntryMT
 {
     uint8_t pad0[0x20];
     LoadQueueEntry* m20; // +0x20
+    void* Cancel();
 };
 
 struct LoadQueueEntry
@@ -700,10 +701,10 @@ struct LoadQueueEntry
 };
 
 
-void* Scaleform_GFx_LoadQueueEntryMT_Cancel(LoadQueueEntryMT* apArg1)
+void* LoadQueueEntryMT::Cancel()
 {
-    void* value = apArg1->m20;
-    apArg1->m20->Canceled = 1;
+    void* value = m20;
+    m20->Canceled = 1;
     return value;
 }
 }   // namespace ns_Scaleform_GFx_LoadQueueEntryMT_Cancel

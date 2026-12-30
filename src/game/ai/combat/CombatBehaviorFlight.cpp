@@ -225,17 +225,18 @@ struct BGSLoadFormBuffer {
 
 struct CombatBehaviorDiveBomb {
     BGSLoadFormBuffer* spPath;       // +0x00
+    void LoadGame(BGSLoadFormBuffer* p);
 };
 
 extern "C" BGSLoadFormBuffer* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadFormBuffer*);
 
-void CombatBehaviorDiveBomb_LoadGame(CombatBehaviorDiveBomb* self, BGSLoadFormBuffer* p)
+void CombatBehaviorDiveBomb::LoadGame(BGSLoadFormBuffer* p)
 {
     BGSLoadFormBuffer* np = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(p);
-    BGSLoadFormBuffer* old = self->spPath;
+    BGSLoadFormBuffer* old = spPath;
     if (old == np) return;
     if (np) _InterlockedIncrement(&np->ref);
-    self->spPath = np;
+    spPath = np;
     if (old) {
         if (_InterlockedDecrement(&old->ref) == 0)
             old->slot1();
@@ -1315,17 +1316,18 @@ struct CombatBehaviorPerchAttack
     ExtraData* spDisableActionController;
     void* WaitTimer;
     void* CheckTargetTimer;
+    void SaveGame(SaveWriter* writer);
 };
 
 void CombatObjectT_Save_CombatObject(SaveWriter* writer, ExtraData* extraData);
 void AITimer_SaveGame(void** transform, SaveWriter* writer);
 
-void CombatBehaviorPerchAttack_SaveGame(CombatBehaviorPerchAttack* state, SaveWriter* writer)
+void CombatBehaviorPerchAttack::SaveGame(SaveWriter* writer)
 {
-    CombatObjectT_Save_CombatObject(writer, state->spPath);
-    CombatObjectT_Save_CombatObject(writer, state->spDisableActionController);
-    AITimer_SaveGame(&state->WaitTimer, writer);
-    return AITimer_SaveGame(&state->CheckTargetTimer, writer);
+    CombatObjectT_Save_CombatObject(writer, spPath);
+    CombatObjectT_Save_CombatObject(writer, spDisableActionController);
+    AITimer_SaveGame(&WaitTimer, writer);
+    return AITimer_SaveGame(&CheckTargetTimer, writer);
 }
 }   // namespace ns_CombatBehaviorPerchAttack_SaveGame
 
@@ -1566,17 +1568,18 @@ struct BGSLoadFormBuffer {
 
 struct CombatBehaviorOrbitDistant {
     BGSLoadFormBuffer* spPath;       // +0x00
+    void LoadGame(BGSLoadFormBuffer* p);
 };
 
 extern "C" BGSLoadFormBuffer* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadFormBuffer*);
 
-void CombatBehaviorOrbitDistant_LoadGame(CombatBehaviorOrbitDistant* self, BGSLoadFormBuffer* p)
+void CombatBehaviorOrbitDistant::LoadGame(BGSLoadFormBuffer* p)
 {
     BGSLoadFormBuffer* np = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(p);
-    BGSLoadFormBuffer* old = self->spPath;
+    BGSLoadFormBuffer* old = spPath;
     if (old == np) return;
     if (np) _InterlockedIncrement(&np->ref);
-    self->spPath = np;
+    spPath = np;
     if (old) {
         if (_InterlockedDecrement(&old->ref) == 0)
             old->slot1();
@@ -4438,6 +4441,7 @@ struct CombatBehaviorStack {
     Entry* pBuffer;
     uint32_t uiBufferSize;
     uint32_t uiSize;
+    void Deallocate();
 };
 
 extern uint32_t CombatBehaviorTrackedFlightAction_uiActiveCount;
@@ -4451,13 +4455,13 @@ static inline void ReleaseObject(RefObject* object)
     }
 }
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorGroundAttack(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    Entry* entry = (Entry*)((char*)stack->pBuffer + (stack->uiSize - 0x18));
+    Entry* entry = (Entry*)((char*)pBuffer + (uiSize - 0x18));
     ReleaseObject(entry->second);
     ReleaseObject(entry->first);
     --CombatBehaviorTrackedFlightAction_uiActiveCount;
-    stack->uiSize -= 0x18;
+    uiSize -= 0x18;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorGroundAttack
 
@@ -4473,6 +4477,7 @@ struct CombatBehaviorStack
     void* pBuffer; // +0x0
     uint8_t pad8[0x4];
     int uiSize; // +0xc
+    void Deallocate();
 };
 
 struct Object2
@@ -4498,9 +4503,9 @@ struct Object4
 
 extern int CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount;
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorHover(CombatBehaviorStack* apArg1)
+void CombatBehaviorStack::Deallocate()
 {
-    Object2* sub = (Object2*)((uint8_t*)apArg1->pBuffer + ((unsigned __int64)(unsigned int)(apArg1->uiSize - 0x20)));
+    Object2* sub = (Object2*)((uint8_t*)pBuffer + ((unsigned __int64)(unsigned int)(uiSize - 0x20)));
     if (sub->m8 != 0)
     {
         Object3* value2 = sub->m8;
@@ -4519,7 +4524,7 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorHover(CombatBehaviorStack* apA
         }
     }
     --CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount;
-    apArg1->uiSize += -0x20;
+    uiSize += -0x20;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorHover
 
@@ -4546,6 +4551,7 @@ struct CombatBehaviorStack {
     Entry* pBuffer;
     uint32_t uiBufferSize;
     uint32_t uiSize;
+    void Deallocate();
 };
 
 extern uint32_t CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
@@ -4559,13 +4565,13 @@ static inline void ReleaseObject(RefObject* object)
     }
 }
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorLand(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    Entry* entry = (Entry*)((char*)stack->pBuffer + (stack->uiSize - 0x18));
+    Entry* entry = (Entry*)((char*)pBuffer + (uiSize - 0x18));
     ReleaseObject(entry->second);
     ReleaseObject(entry->first);
     --CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
-    stack->uiSize -= 0x18;
+    uiSize -= 0x18;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorLand
 
@@ -4592,6 +4598,7 @@ struct CombatBehaviorStack {
     Entry* pBuffer;
     uint32_t uiBufferSize;
     uint32_t uiSize;
+    void Deallocate();
 };
 
 extern uint32_t CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
@@ -4605,13 +4612,13 @@ static inline void ReleaseObject(RefObject* object)
     }
 }
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorLandNearby(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    Entry* entry = (Entry*)((char*)stack->pBuffer + (stack->uiSize - 0x18));
+    Entry* entry = (Entry*)((char*)pBuffer + (uiSize - 0x18));
     ReleaseObject(entry->second);
     ReleaseObject(entry->first);
     --CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
-    stack->uiSize -= 0x18;
+    uiSize -= 0x18;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorLandNearby
 
@@ -4636,14 +4643,15 @@ struct CombatBehaviorStack {
     uint8_t* pBuffer;       // 00
     uint32_t uiBufferSize;   // 08
     uint32_t uiSize;       // 0C
+    void Deallocate();
 };
 
 // src: the function's name is not known. Pops the stack's last 16-byte element: releases its pointer and shrinks the
 // size.
-void CombatBehaviorStack_Deallocate_CombatBehaviorOrbit(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement16*>(stack->pBuffer + static_cast<uint32_t>(stack->uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
-    stack->uiSize -= sizeof(PopStackElement16);
+    reinterpret_cast<PopStackElement16*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
+    uiSize -= sizeof(PopStackElement16);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorOrbit
 
@@ -4667,14 +4675,15 @@ struct CombatBehaviorStack {
     uint8_t* pBuffer;       // 00
     uint32_t uiBufferSize;   // 08
     uint32_t uiSize;       // 0C
+    void Deallocate();
 };
 
 // src: the function's name is not known. Pops the stack's last 8-byte element: releases its pointer and shrinks the
 // size.
-void CombatBehaviorStack_Deallocate_CombatBehaviorOrbitDistant(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement8*>(stack->pBuffer + static_cast<uint32_t>(stack->uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
-    stack->uiSize -= sizeof(PopStackElement8);
+    reinterpret_cast<PopStackElement8*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
+    uiSize -= sizeof(PopStackElement8);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorOrbitDistant
 

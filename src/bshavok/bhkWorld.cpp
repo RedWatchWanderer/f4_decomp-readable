@@ -102,6 +102,7 @@ struct hclBSWorld
     RegisteredObjects m_clothInstances;
     unsigned char pad20[0x80];
     BSSpinLock lock;
+    void RemoveClothInstances(const ObjectList& objects);
 };
 
 struct LockContext
@@ -114,12 +115,12 @@ struct CursorContext
     PhysicsObject* const* current;
 };
 
-void hclBSWorld_RemoveClothInstances(hclBSWorld* registry, const ObjectList& objects)
+void hclBSWorld::RemoveClothInstances(const ObjectList& objects)
 {
     LockContext lockContext;
     CursorContext cursor;
 
-    lockContext.lock = &registry->lock;
+    lockContext.lock = &lock;
     BSReadWriteLock_LockForWrite(lockContext.lock);
 
     cursor.current = objects.Begin();
@@ -128,9 +129,9 @@ void hclBSWorld_RemoveClothInstances(hclBSWorld* registry, const ObjectList& obj
     {
         PhysicsObject* object = *cursor.current;
         int32_t index = -1;
-        for (int32_t scan = 0; scan < registry->m_clothInstances.count; ++scan)
+        for (int32_t scan = 0; scan < m_clothInstances.count; ++scan)
         {
-            if (registry->m_clothInstances.objects[scan] == object)
+            if (m_clothInstances.objects[scan] == object)
             {
                 index = scan;
                 break;
@@ -138,7 +139,7 @@ void hclBSWorld_RemoveClothInstances(hclBSWorld* registry, const ObjectList& obj
         }
         if (index != -1)
         {
-            hclWorld_removeClothInstance(registry, object);
+            hclWorld_removeClothInstance(this, object);
         }
     }
 
@@ -1098,13 +1099,14 @@ struct hknpBSWorld
 {
     uint8_t pad0[0x6d8];
     unsigned char m6d8; // +0x6d8
+    void markForWrite();
 };
 
 void BSReadWriteLock_LockForWrite(void*);
 
-void hknpBSWorld_markForWrite(hknpBSWorld* apArg1)
+void hknpBSWorld::markForWrite()
 {
-    BSReadWriteLock_LockForWrite(&apArg1->m6d8);
+    BSReadWriteLock_LockForWrite(&m6d8);
 }
 }   // namespace ns_hknpBSWorld_markForWrite
 
@@ -1116,13 +1118,14 @@ struct hknpBSWorld
 {
     uint8_t pad0[0x6d8];
     unsigned char m6d8; // +0x6d8
+    void unmarkForWrite();
 };
 
 void BSReadWriteLock_UnlockWrite(void*);
 
-void hknpBSWorld_unmarkForWrite(hknpBSWorld* apArg1)
+void hknpBSWorld::unmarkForWrite()
 {
-    BSReadWriteLock_UnlockWrite(&apArg1->m6d8);
+    BSReadWriteLock_UnlockWrite(&m6d8);
 }
 }   // namespace ns_hknpBSWorld_unmarkForWrite
 
@@ -1134,13 +1137,14 @@ struct hknpBSWorld
 {
     uint8_t pad0[0x6d8];
     unsigned char m6d8; // +0x6d8
+    void markForRead();
 };
 
 void BSReadWriteLock_LockForRead(void*);
 
-void hknpBSWorld_markForRead(hknpBSWorld* apArg1)
+void hknpBSWorld::markForRead()
 {
-    BSReadWriteLock_LockForRead(&apArg1->m6d8);
+    BSReadWriteLock_LockForRead(&m6d8);
 }
 }   // namespace ns_hknpBSWorld_markForRead
 
@@ -1152,13 +1156,14 @@ struct hknpBSWorld
 {
     uint8_t pad0[0x6d8];
     unsigned char m6d8; // +0x6d8
+    void unmarkForRead();
 };
 
 void BSReadWriteLock_UnlockRead(void*);
 
-void hknpBSWorld_unmarkForRead(hknpBSWorld* apArg1)
+void hknpBSWorld::unmarkForRead()
 {
-    BSReadWriteLock_UnlockRead(&apArg1->m6d8);
+    BSReadWriteLock_UnlockRead(&m6d8);
 }
 }   // namespace ns_hknpBSWorld_unmarkForRead
 
@@ -1751,12 +1756,13 @@ void hclWorld_firePostSimulateCallback(void* target, float value);
 struct bhkWorld {
     char unk000[0x148];
     void* spClothWorld;  // 148
+    void FinishClothStep() const;
 };
 
 // src: reasoned; hclWorld_firePostSimulateCallback on the target with 0.016 (one 60 Hz frame), when there is one. Name unknown.
-void bhkWorld_FinishClothStep(const bhkWorld* object)
+void bhkWorld::FinishClothStep() const
 {
-    void* target = object->spClothWorld;
+    void* target = spClothWorld;
     if (target) {
         hclWorld_firePostSimulateCallback(target, 0.016f);
     }
@@ -3104,6 +3110,7 @@ struct bhkWorld
 {
 	char pad00[0x60];
 	unsigned __int64 spWorldNP;
+    unsigned char SaveSnapshot(unsigned __int64 auiArg1);
 };
 
 struct Localm158
@@ -3125,11 +3132,11 @@ void hknpWorldSnapshot_ctor_hknpWorld(void*, unsigned __int64);
 Result1* hknpWorldSnapshot_save_char(void*, void*, unsigned __int64);
 void hknpWorldSnapshot_dtor(void*);
 
-unsigned char bhkWorld_SaveSnapshot(bhkWorld* apThis, unsigned __int64 auiArg1)
+unsigned char bhkWorld::SaveSnapshot(unsigned __int64 auiArg1)
 {
 	Localm158 kLocalm158;
 	Local8 kLocal8;
-	unsigned __int64 u602 = apThis->spWorldNP;
+	unsigned __int64 u602 = spWorldNP;
 	if (u602)
 	{
 	hknpWorldSnapshot_ctor_hknpWorld(&kLocalm158, u602);
@@ -3412,12 +3419,13 @@ struct hknpWorld {
 struct bhkWorld {
     unsigned char reserved[0x60];
     hknpWorld* m_world;
+    void RemovePhysicsSystem(hknpPhysicsSystem* system);
 };
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
-void bhkWorld_RemovePhysicsSystem(bhkWorld* self, hknpPhysicsSystem* system) {
-    hknpWorld* world = self->m_world;
+void bhkWorld::RemovePhysicsSystem(hknpPhysicsSystem* system) {
+    hknpWorld* world = m_world;
     int mode = 1;
     if (!bhkAutoWorldMark_UseEmptyMarks) {
         if (world) {
@@ -3731,6 +3739,7 @@ struct bhkWorld
 	unsigned __int64 spClothWorld;
 	unsigned __int64 pClothStepBuffer;
 	unsigned int iClothStepBufferSize;
+    void ResizeClothBuffer();
 };
 
 struct Result1
@@ -3751,13 +3760,13 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 void hkMemoryRouter_alignedFree(unsigned __int64, unsigned __int64);
 unsigned __int64 hkMemoryRouter_alignedAlloc(unsigned __int64, unsigned int, unsigned int);
 
-void bhkWorld_ResizeClothBuffer(bhkWorld* apThis)
+void bhkWorld::ResizeClothBuffer()
 {
-	unsigned int u1482 = hclWorld_calcStepBufferSize(apThis->spClothWorld);
+	unsigned int u1482 = hclWorld_calcStepBufferSize(spClothWorld);
 	unsigned int v0 = (unsigned int)u1482;
-	if ((int)((unsigned int)u1482) > (int)apThis->iClothStepBufferSize)
+	if ((int)((unsigned int)u1482) > (int)iClothStepBufferSize)
 	{
-	unsigned __int64 u1502 = apThis->pClothStepBuffer;
+	unsigned __int64 u1502 = pClothStepBuffer;
 	if (u1502)
 	{
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -3765,8 +3774,8 @@ void bhkWorld_ResizeClothBuffer(bhkWorld* apThis)
 	}
 	Result3* r3 = (Result3*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	unsigned __int64 alignedAlloc = hkMemoryRouter_alignedAlloc(r3->u58, v0, 0x10);
-	apThis->iClothStepBufferSize = v0;
-	apThis->pClothStepBuffer = alignedAlloc;
+	iClothStepBufferSize = v0;
+	pClothStepBuffer = alignedAlloc;
 	}
 }
 }   // namespace ns_bhkWorld_ResizeClothBuffer
@@ -3798,6 +3807,7 @@ struct bhkPickData
     void* mb8; // +0xb8
     uint8_t padc0[0x10];
     hknpCollisionQueryCollector* pnpCollector; // +0xd0
+    void Reset();
 };
 
 struct hknpCollisionQueryCollector
@@ -3807,25 +3817,25 @@ struct hknpCollisionQueryCollector
     virtual int vf2(int);
 };
 
-void bhkPickData_Reset(bhkPickData* apArg1)
+void bhkPickData::Reset()
 {
-    apArg1->npResult_m_fraction = 0x7f7fffee;
-    (&apArg1->mb8)[0] = 0;
-    apArg1->m60 = _mm_setzero_ps();
-    apArg1->m70 = _mm_setzero_ps();
-    (&apArg1->npResult_m_queryBodyInfo_m_bodyId)[0] = 0x7fffffff;
-    apArg1->npResult_m_queryBodyInfo_m_shapeKey = 0xffffffff;
-    apArg1->npResult_m_queryBodyInfo_m_shapeMaterialId = 0xffff;
-    apArg1->npResult_m_queryBodyInfo_m_shapeCollisionFilterInfo = 0;
-    apArg1->npResult_m_queryBodyInfo_m_shapeUserData = 0;
-    apArg1->npResult_m_hitBodyInfo_m_bodyId = 0x7fffffff;
-    apArg1->npResult_m_hitBodyInfo_m_shapeKey = 0xffffffff;
-    apArg1->npResult_m_hitBodyInfo_m_shapeMaterialId = 0xffff;
-    apArg1->npResult_m_hitBodyInfo_m_shapeCollisionFilterInfo = 0;
-    apArg1->npResult_m_hitBodyInfo_m_shapeUserData = 0;
-    if (apArg1->pnpCollector != 0)
+    npResult_m_fraction = 0x7f7fffee;
+    (&mb8)[0] = 0;
+    m60 = _mm_setzero_ps();
+    m70 = _mm_setzero_ps();
+    (&npResult_m_queryBodyInfo_m_bodyId)[0] = 0x7fffffff;
+    npResult_m_queryBodyInfo_m_shapeKey = 0xffffffff;
+    npResult_m_queryBodyInfo_m_shapeMaterialId = 0xffff;
+    npResult_m_queryBodyInfo_m_shapeCollisionFilterInfo = 0;
+    npResult_m_queryBodyInfo_m_shapeUserData = 0;
+    npResult_m_hitBodyInfo_m_bodyId = 0x7fffffff;
+    npResult_m_hitBodyInfo_m_shapeKey = 0xffffffff;
+    npResult_m_hitBodyInfo_m_shapeMaterialId = 0xffff;
+    npResult_m_hitBodyInfo_m_shapeCollisionFilterInfo = 0;
+    npResult_m_hitBodyInfo_m_shapeUserData = 0;
+    if (pnpCollector != 0)
     {
-        apArg1->pnpCollector->vf2(0); return;
+        pnpCollector->vf2(0); return;
     }
 }
 }   // namespace ns_bhkPickData_Reset
@@ -4010,13 +4020,14 @@ struct bhkPickData {
     char unk00[0xd0];
     hknpCollisionQueryCollector* pnpCollector;  // d0
     int eCollectorType;              // d8
+    void* GetAllCollectorRayHitSize() const;
 };
 
 // src: reasoned; slot 5 of the target unless disabled (then null). Name unknown.
-void* bhkPickData_GetAllCollectorRayHitSize(const bhkPickData* object)
+void* bhkPickData::GetAllCollectorRayHitSize() const
 {
-    if (object->eCollectorType == 0) {
-        return object->pnpCollector->Slot05();
+    if (eCollectorType == 0) {
+        return pnpCollector->Slot05();
     }
     return 0;
 }
@@ -4095,13 +4106,14 @@ struct bhkPickData {
     char unk00[0xd0];
     void* pnpCollector;   // d0
     int eCollectorType;   // d8
+    void SortAllCollectorHits() const;
 };
 
 // src: reasoned; hknpAllHitsCollector_sortHits on the target unless disabled. Name unknown.
-void bhkPickData_SortAllCollectorHits(const bhkPickData* object)
+void bhkPickData::SortAllCollectorHits() const
 {
-    if (object->eCollectorType == 0) {
-        hknpAllHitsCollector_sortHits(object->pnpCollector);
+    if (eCollectorType == 0) {
+        hknpAllHitsCollector_sortHits(pnpCollector);
     }
 }
 }   // namespace ns_bhkPickData_SortAllCollectorHits
@@ -4120,13 +4132,14 @@ struct bhkPickData {
     char unk00[0xd0];
     hknpCollisionQueryCollector* pnpCollector;  // d0
     int eCollectorType;              // d8
+    void AddAllCollectorRayHit() const;
 };
 
 // src: reasoned; slot 3 of the target unless disabled or missing. Name unknown.
-void bhkPickData_AddAllCollectorRayHit(const bhkPickData* object)
+void bhkPickData::AddAllCollectorRayHit() const
 {
-    if (object->eCollectorType == 0) {
-        hknpCollisionQueryCollector* target = object->pnpCollector;
+    if (eCollectorType == 0) {
+        hknpCollisionQueryCollector* target = pnpCollector;
         if (target) {
             target->Slot03();
         }
@@ -14166,18 +14179,19 @@ struct bhkTaskSchedule
     uint8_t unknown000[0x24];
     uint32_t ThreadCount;
     uint32_t InitialRunnable;
+    void SetupThreads(uint32_t value);
 };
 
 extern HANDLE bhkTaskSchedule_TasksAvailSema;
 
-void bhkTaskSchedule_SetupThreads(bhkTaskSchedule* object, uint32_t value)
+void bhkTaskSchedule::SetupThreads(uint32_t value)
 {
-    object->ThreadCount = value;
+    ThreadCount = value;
     if (value == 0)
         return;
     while (WaitForSingleObject(bhkTaskSchedule_TasksAvailSema, 0) != 0x102)
         ;
-    ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, object->InitialRunnable, NULL);
+    ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, InitialRunnable, NULL);
 }
 }   // namespace ns_bhkTaskSchedule_SetupThreads
 
@@ -14239,12 +14253,13 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(v
 struct bhkMultithreadedSystem {
     char unk00[0x38];
     void* JobsComplete;  // 38
+    unsigned long WaitJobsComplete() const;
 };
 
 // src: Windows import (WaitForSingleObjectEx); waits forever on the handle, not alertable. Name unknown.
-unsigned long bhkMultithreadedSystem_WaitJobsComplete(const bhkMultithreadedSystem* thread)
+unsigned long bhkMultithreadedSystem::WaitJobsComplete() const
 {
-    return WaitForSingleObjectEx(thread->JobsComplete, 0xffffffff, 0);
+    return WaitForSingleObjectEx(JobsComplete, 0xffffffff, 0);
 }
 }   // namespace ns_bhkMultithreadedSystem_WaitJobsComplete
 
@@ -14767,10 +14782,11 @@ struct hclClothInstance
     int unk10;
     int unk14;
     int m_currentState;
+    int getCurrentState() const;
 };
-int hclClothInstance_getCurrentState(const hclClothInstance* record)
+int hclClothInstance::getCurrentState() const
 {
-    return record->m_currentState;
+    return m_currentState;
 }
 }   // namespace ns_hclClothInstance_getCurrentState
 

@@ -80,6 +80,7 @@ struct LoadedLandData {
 struct TESObjectLAND {
   char formState[0x40];
   LoadedLandData *data;
+    void InitDistantTextureBlending();
 };
 struct TerrainBlock {
   char blockState[0x40];
@@ -105,10 +106,10 @@ extern NiTexture *BGSTerrainChunk_GetTexture(TerrainTile *, unsigned);
 extern NiTexture *BGSTerrainChunk_QNoiseTexture();
 extern NiTexture *BGSTerrainChunk_QDetailNormalTexture();
 
-void TESObjectLAND_InitDistantTextureBlending(TESObjectLAND *land) {
+void TESObjectLAND::InitDistantTextureBlending() {
   NiPoint3 center = NiPoint3_ZERO;
-  center.x = (land->data->cellX + 0.5f) * 4096.0f;
-  center.y = (land->data->cellY + 0.5f) * 4096.0f;
+  center.x = (this->data->cellX + 0.5f) * 4096.0f;
+  center.y = (this->data->cellY + 0.5f) * 4096.0f;
   TerrainManager *manager =
       TES_GetWorldSpace(tes_2)
           ? TESWorldSpace_GetTerrainManager(TES_GetWorldSpace(tes_2), false)
@@ -119,7 +120,7 @@ void TESObjectLAND_InitDistantTextureBlending(TESObjectLAND *land) {
   NiTexture *noise = BGSTerrainChunk_QDetailNormalTexture();
   NiPoint2 offset = NiPoint2_ZERO;
   for (int i = 0; i < 4; ++i) {
-    NiNode *node = land->data->quadrants[i];
+    NiNode *node = this->data->quadrants[i];
     if (!node || !manager)
       continue;
     SceneObject *child = node->childAt(0);
@@ -154,7 +155,7 @@ void TESObjectLAND_InitDistantTextureBlending(TESObjectLAND *land) {
       break;
     }
     if (tile) {
-      LoadedLandData *data = land->data;
+      LoadedLandData *data = this->data;
       TerrainBlock *block = tile->block;
       float cx = static_cast<float>(data->cellX),
             cy = static_cast<float>(data->cellY);

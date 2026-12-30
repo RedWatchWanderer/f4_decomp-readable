@@ -33,6 +33,7 @@ struct SWFToCodeFunctionHandler
     virtual void vf0();
     virtual void vf1();
     virtual void* vf2();
+    void RegisterCodeObject(void* apArg2, Value* apArg3);
 };
 
 extern unsigned char strCodeObjName[];
@@ -49,7 +50,7 @@ void* Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, void*, void*);
 void* Scaleform_GFx_Movie_Release(void*);
 void* Scaleform_RefCountImpl_AddRef(void*);
 
-void SWFToCodeFunctionHandler_RegisterCodeObject(SWFToCodeFunctionHandler* apArg1, void* apArg2, Value* apArg3)
+void SWFToCodeFunctionHandler::RegisterCodeObject(void* apArg2, Value* apArg3)
 {
     if ((apArg3->Type & 0x8f) != 0)
     {
@@ -69,7 +70,7 @@ void SWFToCodeFunctionHandler_RegisterCodeObject(SWFToCodeFunctionHandler* apArg
                     Scaleform_GFx_Movie_Release(nsSWFFunctionHandler_spMovie);
                 }
                 nsSWFFunctionHandler_spMovie = apArg2;
-                apArg1->vf2();
+                vf2();
                 void* result6 = BSFixedString_QString(strCreateFuncName);
                 unsigned char isDisplayObject2 = ((apArg3->Type & 0x8f) == 0xa) ? 1 : 0;
                 unsigned char result7 = Scaleform_GFx_Value_ObjectInterface_HasMember(apArg3->pObjectInterface, apArg3->mValue, result6, isDisplayObject2);

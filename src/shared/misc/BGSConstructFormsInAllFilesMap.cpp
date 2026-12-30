@@ -651,6 +651,7 @@ struct BGSConstructFormsInFileMap
     uint64_t unknown30;
     BGSConstructWorldSpacesMap* index;
     uint32_t count;
+    void AddCellForm(EntrySource* source, uint32_t first, uint32_t last, EntryContext* context, uint32_t flags, uint32_t mode);
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -667,16 +668,16 @@ inline void* AllocateIndex(size_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-void BGSConstructFormsInFileMap_AddCellForm_TESWorldSpace(BGSConstructFormsInFileMap* registry, EntrySource* source, uint32_t first, uint32_t last,
+void BGSConstructFormsInFileMap::AddCellForm(EntrySource* source, uint32_t first, uint32_t last,
     EntryContext* context, uint32_t flags, uint32_t mode)
 {
-    if (!registry->index)
+    if (!index)
     {
         void* memory = AllocateIndex(sizeof(BGSConstructWorldSpacesMap));
-        registry->index = new (memory) BGSConstructWorldSpacesMap;
+        index = new (memory) BGSConstructWorldSpacesMap;
     }
-    BGSConstructWorldSpacesMap_AddCellForm_TESWorldSpace(registry->index, source, first, last, context, flags, mode);
-    ++registry->count;
+    BGSConstructWorldSpacesMap_AddCellForm_TESWorldSpace(index, source, first, last, context, flags, mode);
+    ++count;
 }
 }   // namespace ns_BGSConstructFormsInFileMap_AddCellForm_TESWorldSpace
 
@@ -5238,19 +5239,20 @@ struct BGSOffsetDataArray {
     uint32_t uiAllocSize;
     uint32_t pad014;
     BSTArrayBase base;
+    void AddOffset(uint32_t first, void* second);
 };
 
-void BGSOffsetDataArray_AddOffset(BGSOffsetDataArray* self, uint32_t first, void* second)
+void BGSOffsetDataArray::AddOffset(uint32_t first, void* second)
 {
     Element item;
     item.first = first;
     item.second = second;
 
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(
-        reinterpret_cast<BSScrapArrayAllocator*>(self));
-    uint32_t index = self->base.AddUninitialized(functor, self->uiAllocSize, sizeof(Element));
+        reinterpret_cast<BSScrapArrayAllocator*>(this));
+    uint32_t index = base.AddUninitialized(functor, uiAllocSize, sizeof(Element));
     if (index != 0xffffffff) {
-        Element* slot = &static_cast<Element*>(self->pBuffer)[index];
+        Element* slot = &static_cast<Element*>(pBuffer)[index];
         if (slot != NULL) {
             *slot = item;
         }
@@ -6462,8 +6464,10 @@ void BSTScatterTableKernel_NoOpFunctor_BGSConstructFormsInFileMap()
 
 // @f4 0x14017ee10
 namespace ns_TESDataHandler_QCompiledFiles {
-struct TESDataHandler { char m_pad[1]; };
-TESDataHandler* TESDataHandler_QCompiledFiles(TESDataHandler* self) { return (TESDataHandler*)(self + 0xfc0); }
+    struct TESDataHandler { char m_pad[1];
+    TESDataHandler* QCompiledFiles();
+};
+TESDataHandler* TESDataHandler::QCompiledFiles() { return (TESDataHandler*)(this + 0xfc0); }
 }   // namespace ns_TESDataHandler_QCompiledFiles
 
 // @f4 0x14017ee20
@@ -6473,11 +6477,12 @@ struct TESObjectREFR
 	char pad00[0x18];
 	unsigned char ucLow : 1;
 	unsigned char ucField : 1;
+    bool QForcedPersistent() const;
 };
 
-bool TESObjectREFR_QForcedPersistent(const TESObjectREFR* apThis)
+bool TESObjectREFR::QForcedPersistent() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_TESObjectREFR_QForcedPersistent
 

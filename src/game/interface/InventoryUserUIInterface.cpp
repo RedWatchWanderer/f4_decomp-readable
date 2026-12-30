@@ -274,6 +274,7 @@ struct InventoryUserUIInterfaceEntry {
     uint32_t flags;
     uint32_t unk0c;
     uint64_t usStackIndexA_ExtendedBuffer_Core_Buffer;
+    void* GetFilterFlag();
 };
 
 struct Object {
@@ -286,12 +287,12 @@ void* BGSInventoryInterface_RequestInventoryItem(void* manager, void* item);
 void* BGSInventoryItem_GetStackAt(void* table, uint16_t key);
 void* PipboyInventoryUtils_GetFilterFlag(void* object, void* result);
 
-void* InventoryUserUIInterfaceEntry_GetFilterFlag(InventoryUserUIInterfaceEntry* item)
+void* InventoryUserUIInterfaceEntry::GetFilterFlag()
 {
-    void* table = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, item);
+    void* table = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, this);
     if (table)
     {
-        Object* key = (Object*)((item->flags & 0x80000000) ? (char*)item + 0x10 : (char*)item->usStackIndexA_ExtendedBuffer_Core_Buffer);
+        Object* key = (Object*)((flags & 0x80000000) ? (char*)this + 0x10 : (char*)usStackIndexA_ExtendedBuffer_Core_Buffer);
         void* result = BGSInventoryItem_GetStackAt(table, key->length);
         if (result)
             return PipboyInventoryUtils_GetFilterFlag(table, result);
@@ -313,19 +314,20 @@ struct InventoryUserUIInterfaceEntry {
     uint8_t m_pad000[8];
     uint32_t m_uFlags8;    // +0x08
     uint8_t m_inline10[1]; // +0x10
+    bool GetIsFavorite();
 };
 
 // Invokes the handler on the first word.  src: reasoned name
-bool InventoryUserUIInterfaceEntry_GetIsFavorite(InventoryUserUIInterfaceEntry* self)
+bool InventoryUserUIInterfaceEntry::GetIsFavorite()
 {
     bool result = false;
 
-    void* p = (self->m_uFlags8 & 0x80000000)
-                  ? (void*)((char*)self + 0x10)
-                  : *(void**)((char*)self + 0x10);
+    void* p = (m_uFlags8 & 0x80000000)
+                  ? (void*)((char*)this + 0x10)
+                  : *(void**)((char*)this + 0x10);
     uint16_t v = *(uint16_t*)p;
 
-    if (BGSInventoryInterface_IsFavorite(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, self, v))
+    if (BGSInventoryInterface_IsFavorite(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, this, v))
         result = true;
 
     return result;
@@ -374,17 +376,18 @@ struct InventoryUserUIInterfaceEntry
         uint16_t* heapData;    // 10
         char inlineData[8];    // 10
     };
+    bool GetIsFeaturedItem();
 };
 
 InventoryItem* BGSInventoryInterface_RequestInventoryItem(InventoryList* list, InventoryUserUIInterfaceEntry* entry);
 Stack* BGSInventoryItem_GetInstanceData(InventoryItem* item, uint16_t stackID);
 HandlerHolder* BGSKeywordForm_GetFormAsKeywordForm(ItemObject* object);
 
-bool InventoryUserUIInterfaceEntry_GetIsFeaturedItem(InventoryUserUIInterfaceEntry* entry)
+bool InventoryUserUIInterfaceEntry::GetIsFeaturedItem()
 {
-    InventoryItem* item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, entry);
+    InventoryItem* item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, this);
     if (item) {
-        Stack* stack = BGSInventoryItem_GetInstanceData(item, entry->GetIDs()[0]);
+        Stack* stack = BGSInventoryItem_GetInstanceData(item, GetIDs()[0]);
         HandlerHolder* holder = BGSKeywordForm_GetFormAsKeywordForm(item->object);
         if (holder)
             return holder->handler.HandleStack(FeaturedItem_DO_pForm, stack);
@@ -806,6 +809,7 @@ struct InventoryItemDisplayData
 	unsigned char IsFavorite;
 	unsigned char IsTaggedForSearch;
 	unsigned char IsBetterThanEquippedItem;
+    void PopulateFlashObject();
 };
 
 extern char str_text[];
@@ -825,19 +829,19 @@ void BSGFxObject_SetMemberBool(void*, void*, unsigned int);
 void BSTArray_dtor_BSGFxFunctionBase(void*);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(unsigned __int64, void*, unsigned __int64);
 
-void InventoryItemDisplayData_PopulateFlashObject(InventoryItemDisplayData* apThis)
+void InventoryItemDisplayData::PopulateFlashObject()
 {
 	Localm48 kLocalm48;
 	BSGFxObject_ctor_Scaleform_Value(&kLocalm48);
-	unsigned __int64 string = BSFixedStringCS_QString(apThis);
+	unsigned __int64 string = BSFixedStringCS_QString(this);
 	BSGFxObject_SetMemberString(&kLocalm48, str_text, string);
-	BSGFxObject_SetMemberUInt(&kLocalm48, str_count, apThis->ItemCount);
-	BSGFxObject_SetMemberUInt(&kLocalm48, str_equipState, apThis->EquipState);
-	BSGFxObject_SetMemberInt(&kLocalm48, str_filterFlag, apThis->FilterFlag);
-	BSGFxObject_SetMemberBool(&kLocalm48, str_favorite, apThis->IsFavorite);
-	BSGFxObject_SetMemberBool(&kLocalm48, str_isLegendary, apThis->IsLegendary);
-	BSGFxObject_SetMemberBool(&kLocalm48, str_taggedForSearch, apThis->IsTaggedForSearch);
-	BSGFxObject_SetMemberBool(&kLocalm48, str_isBetterThanEquippedItem, apThis->IsBetterThanEquippedItem);
+	BSGFxObject_SetMemberUInt(&kLocalm48, str_count, ItemCount);
+	BSGFxObject_SetMemberUInt(&kLocalm48, str_equipState, EquipState);
+	BSGFxObject_SetMemberInt(&kLocalm48, str_filterFlag, FilterFlag);
+	BSGFxObject_SetMemberBool(&kLocalm48, str_favorite, IsFavorite);
+	BSGFxObject_SetMemberBool(&kLocalm48, str_isLegendary, IsLegendary);
+	BSGFxObject_SetMemberBool(&kLocalm48, str_taggedForSearch, IsTaggedForSearch);
+	BSGFxObject_SetMemberBool(&kLocalm48, str_isBetterThanEquippedItem, IsBetterThanEquippedItem);
 	BSTArray_dtor_BSGFxFunctionBase(&kLocalm48.k20);
 	if (((unsigned char)(kLocalm48.u8 >> 6) & 1))
 	{
@@ -979,6 +983,7 @@ struct InventoryUserUIInterface {
     void* StackedEntriesA_pBuffer;  // 60
     char unk68[0x10];
     bool bEntriesInvalid;  // 78
+    void Reset();
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the default value
@@ -986,11 +991,11 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the default value
 void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Clear(void* part, bool flag);  // works on the part
 
 // src: reasoned name. Resets the value, works on the part at +0x60 with true and sets the flag at +0x78.
-void InventoryUserUIInterface_Reset(InventoryUserUIInterface* record)
+void InventoryUserUIInterface::Reset()
 {
-    record->hInventoryRef = BSUntypedPointerHandle_21_5_hNull;
-    BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Clear(&record->StackedEntriesA_pBuffer, true);
-    record->bEntriesInvalid = true;
+    hInventoryRef = BSUntypedPointerHandle_21_5_hNull;
+    BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Clear(&StackedEntriesA_pBuffer, true);
+    bEntriesInvalid = true;
 }
 }   // namespace ns_InventoryUserUIInterface_Reset
 
@@ -5121,14 +5126,15 @@ struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock lock;  // 78
+    void ForEach(LockedVisitor& visitor);
 };
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_356d7052(BGSInventoryList* owner, LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& visitor)
 {
-    BSAutoReadLock locker(&owner->lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_356d7052(reinterpret_cast<LockedContainer*>(owner->container), visitor);
+    BSAutoReadLock locker(&lock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_356d7052(reinterpret_cast<LockedContainer*>(container), visitor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_356d7052
 
@@ -5256,14 +5262,15 @@ struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock lock;  // 78
+    void ForEach(LockedVisitor& visitor);
 };
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_3e9f394c(BGSInventoryList* owner, LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& visitor)
 {
-    BSAutoReadLock locker(&owner->lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3e9f394c(reinterpret_cast<LockedContainer*>(owner->container), visitor);
+    BSAutoReadLock locker(&lock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3e9f394c(reinterpret_cast<LockedContainer*>(container), visitor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_3e9f394c
 
@@ -5329,14 +5336,15 @@ struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock lock;  // 78
+    void ForEach(LockedVisitor& visitor);
 };
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_446b67ed(BGSInventoryList* owner, LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& visitor)
 {
-    BSAutoReadLock locker(&owner->lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_446b67ed(reinterpret_cast<LockedContainer*>(owner->container), visitor);
+    BSAutoReadLock locker(&lock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_446b67ed(reinterpret_cast<LockedContainer*>(container), visitor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_446b67ed
 
@@ -5370,14 +5378,15 @@ struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock lock;  // 78
+    void ForEach(LockedVisitor& visitor);
 };
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_0c8daead(BGSInventoryList* owner, LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& visitor)
 {
-    BSAutoReadLock locker(&owner->lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0c8daead(reinterpret_cast<LockedContainer*>(owner->container), visitor);
+    BSAutoReadLock locker(&lock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0c8daead(reinterpret_cast<LockedContainer*>(container), visitor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_0c8daead
 
@@ -5491,14 +5500,15 @@ struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock lock;  // 78
+    void ForEach(LockedVisitor& visitor);
 };
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_aca54ab5(BGSInventoryList* owner, LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& visitor)
 {
-    BSAutoReadLock locker(&owner->lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_aca54ab5(reinterpret_cast<LockedContainer*>(owner->container), visitor);
+    BSAutoReadLock locker(&lock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_aca54ab5(reinterpret_cast<LockedContainer*>(container), visitor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_aca54ab5
 
@@ -5930,6 +5940,7 @@ struct InventoryUserUIInterface
     uint32_t StackedEntriesA_iSize;     // 0x70
     uint32_t m_uPad74;     // 0x74
     uint8_t bEntriesInvalid;    // 0x78
+    void ForEachEntry(void* context);
 };
 
 struct Range
@@ -5953,13 +5964,13 @@ static inline Range MakeRange(InventoryUserUIInterface* self)
     return range;
 }
 
-void InventoryUserUIInterface_ForEachEntry_lambda_6a92c181(InventoryUserUIInterface* self, void* context)
+void InventoryUserUIInterface::ForEachEntry(void* context)
 {
-    Range range = MakeRange(self);
+    Range range = MakeRange(this);
 
     for (ListElement* it = range.m_pBegin; it != range.m_pEnd; ++it)
     {
-        if (self->bEntriesInvalid)
+        if (bEntriesInvalid)
             return;
 
         if (InventoryUserUIInterface_lambda_6a92c181_operator_call(context, it) == 0)
@@ -6045,6 +6056,8 @@ class InventoryUserUIInterfaceEntry {
 public:
 	Handle hInvHandle; // +0x00
 	unsigned short usStackIndexA[4];     // +0x08
+public:
+    void ForEachEntryStack(const void* arFunctor);
 };
 
 // src: PDB 1.10.155 (capture object of the stack visitor)
@@ -6061,15 +6074,15 @@ extern void* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(void* inventory, unsigned int* uiID);
 __int64 BGSInventoryItem_ForEachStack_lambda_5aacbcfe(BGSInventoryItem* item, EntryStackSearch* arFunctor);
 
-void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_b2a4f8bf(InventoryUserUIInterfaceEntry* self, const void* arFunctor)
+void InventoryUserUIInterfaceEntry::ForEachEntryStack(const void* arFunctor)
 {
-	BGSInventoryItem* item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &self->hInvHandle.uiID);
+	BGSInventoryItem* item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &hInvHandle.uiID);
 	if (item) {
 		EntryStackSearch search;
 		unsigned int uiourStackID = 0;
 		unsigned int uiitemStackID = 0;
 
-		search.entry = self;
+		search.entry = this;
 		search.uiourStackID = &uiourStackID;
 		search.arFunctor = arFunctor;
 		search.uiitemStackID = &uiitemStackID;
@@ -6680,6 +6693,7 @@ namespace ns_InventoryUserUIInterface_RemoveEntries_lambda_9f0262da {
 struct InventoryUserUIInterface {
     char unk00[0x60];
     char list[8];  // 60
+    void RemoveEntries(void* subject);
 };
 
 // src: reasoned name. What the walk is given: the subject, where to count and the owner.
@@ -6692,11 +6706,11 @@ struct CountContext {
 void BSTArray_ConditionalRemove_lambda_af13aa08(void* list, CountContext* context, uint32_t start);  // the walk
 
 // src: reasoned name. Walks the owner's list for the subject, counting into a local.
-void InventoryUserUIInterface_RemoveEntries_lambda_9f0262da(InventoryUserUIInterface* owner, void* subject)
+void InventoryUserUIInterface::RemoveEntries(void* subject)
 {
     uint32_t count = 0;
-    CountContext context = {subject, &count, owner};
-    BSTArray_ConditionalRemove_lambda_af13aa08(owner->list, &context, 0);
+    CountContext context = {subject, &count, this};
+    BSTArray_ConditionalRemove_lambda_af13aa08(list, &context, 0);
 }
 }   // namespace ns_InventoryUserUIInterface_RemoveEntries_lambda_9f0262da
 
@@ -7626,17 +7640,18 @@ struct Value {
     void* data;
 
     bool IsManagedValue() const { return ((flags >> 6) & 1) != 0; }
+    void ChangeType(uint32_t type);
 };
 
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface* objectInterface, Value* value, void* data);
 
 // Changes the value's type, releasing a managed value first.
-void Scaleform_GFx_Value_ChangeType(Value* value, uint32_t type) {
-    if (value->IsManagedValue()) {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value->objectInterface, value, value->data);
-        value->objectInterface = 0;
+void Value::ChangeType(uint32_t type) {
+    if (IsManagedValue()) {
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data);
+        objectInterface = 0;
     }
-    value->flags = type;
+    flags = type;
 }
 }   // namespace ns_Scaleform_GFx_Value_ChangeType
 
@@ -7867,15 +7882,16 @@ struct Value {
     uint32_t unknown008;
     uint8_t unknown00c[4];
     void* unknown010;
+    void GetMember(void* source, void* context);
 };
 
 void Scaleform_GFx_Value_ObjectInterface_GetMember(void* object, void* target, void* source, void* context, bool condition);
 
-void Scaleform_GFx_Value_GetMember(Value* object, void* source, void* context)
+void Value::GetMember(void* source, void* context)
 {
-    uint32_t flags = object->unknown008;
-    void* destination = object->unknown010;
-    void* target = object->unknown000;
+    uint32_t flags = unknown008;
+    void* destination = unknown010;
+    void* target = unknown000;
     Scaleform_GFx_Value_ObjectInterface_GetMember(target, destination, source, context, (flags & 0x8f) == 0xa);
 }
 }   // namespace ns_Scaleform_GFx_Value_GetMember
@@ -8127,15 +8143,16 @@ struct Value
     ObjectInterface* objectInterface;
     enum ValueType { DisplayObject = 10, TypeMask = 0x8f } type;
     void* objectData;
+    bool SetMember(const char* name, Value* result) const;
 };
 
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface* objectInterface, void* objectData,
                    const char* name, Value* result, bool displayObject);
 
-bool Scaleform_GFx_Value_SetMember(const Value* object, const char* name, Value* result)
+bool Value::SetMember(const char* name, Value* result) const
 {
-    const uint32_t type = object->type;
-    return Scaleform_GFx_Value_ObjectInterface_SetMember(object->objectInterface, object->objectData, name, result,
+    const uint32_t type = this->type;
+    return Scaleform_GFx_Value_ObjectInterface_SetMember(objectInterface, objectData, name, result,
                          (type & Value::TypeMask) == Value::DisplayObject);
 }
 }   // namespace ns_Scaleform_GFx_Value_SetMember

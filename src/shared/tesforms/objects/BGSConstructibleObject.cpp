@@ -1236,15 +1236,16 @@ struct BGSConstructibleObject
 {
     uint8_t m_auGap00[0x58];
     void*   Conditions;  // 0x58
+    bool PlayerPassesConditions();
 };
 
 // src: reasoned name
-bool BGSConstructibleObject_PlayerPassesConditions(BGSConstructibleObject* self)
+bool BGSConstructibleObject::PlayerPassesConditions()
 {
-    if (self->Conditions)
+    if (Conditions)
     {
         void* global = pPlayer_2;
-        if (!TESCondition_IsTrue_TESObjectREFR(&self->Conditions, global, global))
+        if (!TESCondition_IsTrue_TESObjectREFR(&Conditions, global, global))
             return false;
     }
 
@@ -3350,10 +3351,11 @@ namespace ns_RecipeFinder_QFound {
 struct RecipeFinder {
     uint64_t pSearch;
     void* pFound;
+    void* QFound();
 };
 
-void* RecipeFinder_QFound(RecipeFinder* self) {
-    return self->pFound;
+void* RecipeFinder::QFound() {
+    return pFound;
 }
 }   // namespace ns_RecipeFinder_QFound
 

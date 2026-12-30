@@ -107,13 +107,14 @@ struct OperationRecord {
 // Reasoned layout: the closure (captures the owner).
 struct NavmeshInjection {
     OperationRecord* pParentRecord;
+    float GetMinHeight() const;
 };
 
 // src: inferred 0x1424e0880 (BSDynamicNavmesh.cpp, no symbol): the smallest entry distance.
-float DynamicNavmesh_BuildThread_InjectNewNavmeshes_NavmeshInjection_GetMinHeight(const NavmeshInjection* apClosure)
+float NavmeshInjection::GetMinHeight() const
 {
     float fMin = real_7f7fffff;
-    BSTArray<NavmeshEntry*, BSTArrayHeapAllocator>& rEntries = apClosure->pParentRecord->Entries;
+    BSTArray<NavmeshEntry*, BSTArrayHeapAllocator>& rEntries = pParentRecord->Entries;
     auto current = rEntries.begin();
     const auto last = rEntries.end();
     for (; current != last; ++current) {

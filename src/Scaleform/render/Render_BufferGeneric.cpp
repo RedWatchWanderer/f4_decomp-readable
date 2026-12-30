@@ -887,10 +887,11 @@ struct CacheData {
     void* f00;
     void* f08;
     void* value10;
+    void* GetRenderTarget();
 };
 
-void* Scaleform_Render_RBGenericImpl_CacheData_GetRenderTarget(CacheData* self) {
-    return self->value10;
+void* CacheData::GetRenderTarget() {
+    return value10;
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_CacheData_GetRenderTarget
 
@@ -2319,23 +2320,24 @@ struct DepthStencilBuffer
 {
 	char pad00[0x58];
 	unsigned __int64 pSurface;
+    void initSurface(unsigned __int64 auiArg1);
 };
 
 void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 
-void Scaleform_Render_RBGenericImpl_DepthStencilBuffer_initSurface(DepthStencilBuffer* apThis, unsigned __int64 auiArg1)
+void DepthStencilBuffer::initSurface(unsigned __int64 auiArg1)
 {
 	if (auiArg1)
 	{
 	Scaleform_RefCountImpl_AddRef(auiArg1);
 	}
-	unsigned __int64 u582 = apThis->pSurface;
+	unsigned __int64 u582 = pSurface;
 	if (u582)
 	{
 	Scaleform_RefCountImpl_Release(u582);
 	}
-	apThis->pSurface = auiArg1;
+	pSurface = auiArg1;
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_DepthStencilBuffer_initSurface
 
@@ -2347,23 +2349,24 @@ struct RenderTarget
 {
 	char pad00[0x68];
 	unsigned __int64 pTexture;
+    void initTexture(unsigned __int64 auiArg1);
 };
 
 void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 
-void Scaleform_Render_RBGenericImpl_RenderTarget_initTexture(RenderTarget* apThis, unsigned __int64 auiArg1)
+void RenderTarget::initTexture(unsigned __int64 auiArg1)
 {
 	if (auiArg1)
 	{
 	Scaleform_RefCountImpl_AddRef(auiArg1);
 	}
-	unsigned __int64 u682 = apThis->pTexture;
+	unsigned __int64 u682 = pTexture;
 	if (u682)
 	{
 	Scaleform_RefCountImpl_Release(u682);
 	}
-	apThis->pTexture = auiArg1;
+	pTexture = auiArg1;
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_initTexture
 
@@ -2383,6 +2386,7 @@ struct RenderTarget
     uint8_t pad28[0x40];
     void* pTexture;
     int RTStatus;
+    int onEvict();
 };
 
 struct RenderTargetData
@@ -2391,24 +2395,24 @@ struct RenderTargetData
 };
 void Scaleform_RefCountImpl_Release(RefObject*);
 
-int Scaleform_Render_RBGenericImpl_RenderTarget_onEvict(RenderTarget* apArg1)
+int RenderTarget::onEvict()
 {
-    if (apArg1->pTexture != 0)
+    if (pTexture != 0)
     {
-        Scaleform_RefCountImpl_Release((RefObject*)apArg1->pTexture);
+        Scaleform_RefCountImpl_Release((RefObject*)pTexture);
     }
-    void** m68Slot = &apArg1->pTexture;
+    void** m68Slot = &pTexture;
     *m68Slot = 0;
-    if (apArg1->pRenderTargetData != 0)
+    if (pRenderTargetData != 0)
     {
-        apArg1->pRenderTargetData->unk0(1);
-        apArg1->pRenderTargetData = 0;
+        pRenderTargetData->unk0(1);
+        pRenderTargetData = 0;
     }
-    int value = apArg1->RefCount;
-    apArg1->RTStatus = 3;
+    int value = RefCount;
+    RTStatus = 3;
     if (value == 0)
     {
-        return apArg1->unk0(1);
+        return unk0(1);
     }
     return value;
 }

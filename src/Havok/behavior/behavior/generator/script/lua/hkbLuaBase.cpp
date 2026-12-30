@@ -8322,16 +8322,18 @@ public:
     hkbSymbolIdMap* m_variableIdMap;
     char pad108[0x8];
     hkbVariableValueSet* m_variableValueSet;
+public:
+    void setVariableValueWord(int externalVariableIndex, bool value, bool clamp);
 };
 
 // src: PC_PDB_2019 0x141a01ef0
-void hkbBehaviorGraph_setVariableValueWord_bool(hkbBehaviorGraph* obj, int externalVariableIndex, bool value, bool clamp)
+void hkbBehaviorGraph::setVariableValueWord(int externalVariableIndex, bool value, bool clamp)
 {
-    int internalVariableIndex = obj->m_variableIdMap->getInternal(externalVariableIndex);
+    int internalVariableIndex = m_variableIdMap->getInternal(externalVariableIndex);
 
-    if (clamp && obj->m_data->m_variableBounds.m_size != 0)
+    if (clamp && m_data->m_variableBounds.m_size != 0)
     {
-        hkbVariableBounds* bounds = &obj->m_data->m_variableBounds.m_data[internalVariableIndex];
+        hkbVariableBounds* bounds = &m_data->m_variableBounds.m_data[internalVariableIndex];
         bool maxValue = bounds->m_max != 0;
         bool minValue = bounds->m_min != 0;
 
@@ -8342,7 +8344,7 @@ void hkbBehaviorGraph_setVariableValueWord_bool(hkbBehaviorGraph* obj, int exter
     }
 
     if (internalVariableIndex != -1)
-        obj->m_variableValueSet->m_wordVariableValues.m_data[internalVariableIndex] = value;
+        m_variableValueSet->m_wordVariableValues.m_data[internalVariableIndex] = value;
 }
 }   // namespace ns_hkbBehaviorGraph_setVariableValueWord_bool
 

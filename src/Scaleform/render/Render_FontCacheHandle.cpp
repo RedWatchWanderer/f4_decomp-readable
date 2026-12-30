@@ -24,6 +24,7 @@ struct FontCacheHandleManager {
 	ListHead lists[1];
 	uint8_t unk48[0x18];
 	void* unk60;
+    void destroyFontList_NTS(int index);
 };
 
 extern void* Scaleform_Memory_pGlobalHeap;
@@ -32,9 +33,9 @@ void Scaleform_RefCountImpl_Release(void*);
 void Scaleform_Render_GlyphCache_CleanUpFont(void* owner, FontCacheHandle* node);
 void Scaleform_Render_GlyphCache_MergeCacheSlots(void* owner);
 
-void Scaleform_Render_FontCacheHandleManager_destroyFontList_NTS(FontCacheHandleManager* owner, int index)
+void FontCacheHandleManager::destroyFontList_NTS(int index)
 {
-	ListHead* head = &owner->lists[index];
+	ListHead* head = &lists[index];
 	FontCacheHandle* node = (FontCacheHandle*)head->prev;
 	if ((ListHead*)node == head)
 		return;
@@ -50,7 +51,7 @@ void Scaleform_Render_FontCacheHandleManager_destroyFontList_NTS(FontCacheHandle
 				Scaleform_RefCountImpl_Release(old);
 			node->unk18 = 0;
 		} else {
-			void* ctx = owner->unk60;
+			void* ctx = unk60;
 			if (ctx != 0) {
 				Scaleform_Render_GlyphCache_CleanUpFont(ctx, node);
 				notified = true;
@@ -66,7 +67,7 @@ void Scaleform_Render_FontCacheHandleManager_destroyFontList_NTS(FontCacheHandle
 	head->next = head;
 	head->prev = head;
 	if (notified)
-		Scaleform_Render_GlyphCache_MergeCacheSlots(owner->unk60);
+		Scaleform_Render_GlyphCache_MergeCacheSlots(unk60);
 }
 }   // namespace ns_Scaleform_Render_FontCacheHandleManager_destroyFontList_NTS
 

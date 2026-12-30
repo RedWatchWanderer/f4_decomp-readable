@@ -1908,13 +1908,14 @@ struct Data
 {
 	unsigned int iCostOverride;
 	unsigned int iFlags;
+    void Initialize();
 };
 
 
-void MagicItem_Data_Initialize(Data* apThis)
+void Data::Initialize()
 {
-	apThis->iCostOverride = 0xffffffff;
-	apThis->iFlags = 0;
+	iCostOverride = 0xffffffff;
+	iFlags = 0;
 }
 }   // namespace ns_MagicItem_Data_Initialize
 
@@ -2244,13 +2245,14 @@ struct Data
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
+    void LoadAddictionName();
 };
 
 void BGSLocalizedString_LoadChunk(void*);
 
-void AlchemyItem_Data_LoadAddictionName(Data* apArg1)
+void Data::LoadAddictionName()
 {
-    BGSLocalizedString_LoadChunk(&apArg1->m20);
+    BGSLocalizedString_LoadChunk(&m20);
 }
 }   // namespace ns_AlchemyItem_Data_LoadAddictionName
 
@@ -2367,12 +2369,13 @@ struct Data
 {
     uint8_t unk00[0x18];
     uint64_t pConsumptionSound; // 0x18
+    uint64_t QConsumptionSound() const;
 };
 
 // Returns the 64-bit field at offset 0x18.
-uint64_t AlchemyItem_Data_QConsumptionSound(const Data* object)
+uint64_t Data::QConsumptionSound() const
 {
-    return object->pConsumptionSound;
+    return pConsumptionSound;
 }
 }   // namespace ns_AlchemyItem_Data_QConsumptionSound
 
@@ -2553,9 +2556,10 @@ namespace ns_AlchemyItem_SetAddictionItem {
 struct AlchemyItem {
     char m_pad_0x0[0x1b0];
     void* data_pAddictionItem;
+    void SetAddictionItem(void* v);
 };
 
-void AlchemyItem_SetAddictionItem(AlchemyItem* self, void* v) { self->data_pAddictionItem = v; }
+void AlchemyItem::SetAddictionItem(void* v) { data_pAddictionItem = v; }
 }   // namespace ns_AlchemyItem_SetAddictionItem
 
 // @f4 0x14006b3a0
@@ -2564,11 +2568,12 @@ struct Data
 {
     uint64_t unk00;
     void*    pAddictionItem;
+    void SetAddictionItem(void* value);
 };
 
-void AlchemyItem_Data_SetAddictionItem(Data* self, void* value)
+void Data::SetAddictionItem(void* value)
 {
-    self->pAddictionItem = value;
+    pAddictionItem = value;
 }
 }   // namespace ns_AlchemyItem_Data_SetAddictionItem
 
@@ -2593,8 +2598,9 @@ struct BGSModelMaterialSwap {
     void* f28;
     void* pSwapForm;
     float fColorRemappingIndex;
+    void SetColorRemappingIndex(float v);
 };
-void BGSModelMaterialSwap_SetColorRemappingIndex(BGSModelMaterialSwap* self, float v) { self->fColorRemappingIndex = v; }
+void BGSModelMaterialSwap::SetColorRemappingIndex(float v) { fColorRemappingIndex = v; }
 }   // namespace ns_BGSModelMaterialSwap_SetColorRemappingIndex
 
 // @f4 0x14006b3d0
@@ -2602,9 +2608,10 @@ namespace ns_AlchemyItem_SetConsumptionSound {
 struct AlchemyItem {
     char m_pad_0x0[0x1c0];
     void* data_pConsumptionSound;
+    void SetConsumptionSound(void* v);
 };
 
-void AlchemyItem_SetConsumptionSound(AlchemyItem* self, void* v) { self->data_pConsumptionSound = v; }
+void AlchemyItem::SetConsumptionSound(void* v) { data_pConsumptionSound = v; }
 }   // namespace ns_AlchemyItem_SetConsumptionSound
 
 // @f4 0x14006b3e0
@@ -2614,10 +2621,11 @@ struct Data {
     uint64_t pAddictionItem;
     uint64_t unk10;
     void* pConsumptionSound;
+    void SetConsumptionSound(void* value);
 };
 
-void AlchemyItem_Data_SetConsumptionSound(Data* self, void* value) {
-    self->pConsumptionSound = value;
+void Data::SetConsumptionSound(void* value) {
+    pConsumptionSound = value;
 }
 }   // namespace ns_AlchemyItem_Data_SetConsumptionSound
 
@@ -2677,10 +2685,11 @@ struct BGSModelMaterialSwap {
     uint64_t pAddonsA;
     uint64_t unk28;
     void* pSwapForm;
+    void SetMaterialSwapForm(void* value);
 };
 
-void BGSModelMaterialSwap_SetMaterialSwapForm(BGSModelMaterialSwap* self, void* value) {
-    self->pSwapForm = value;
+void BGSModelMaterialSwap::SetMaterialSwapForm(void* value) {
+    pSwapForm = value;
 }
 }   // namespace ns_BGSModelMaterialSwap_SetMaterialSwapForm
 
@@ -2698,11 +2707,12 @@ struct BGSPickupPutdownSounds
 {
     void* unk00;
     void* pPickupSound;
+    void SetPickupSound(void* value);
 };
 
-void BGSPickupPutdownSounds_SetPickupSound(BGSPickupPutdownSounds* self, void* value)
+void BGSPickupPutdownSounds::SetPickupSound(void* value)
 {
-    self->pPickupSound = value;
+    pPickupSound = value;
 }
 }   // namespace ns_BGSPickupPutdownSounds_SetPickupSound
 
@@ -2712,10 +2722,11 @@ struct BGSPickupPutdownSounds {
     uint64_t unk00;
     uint64_t pPickupSound;
     void* pPutdownSound;
+    void SetPutdownSound(void* value);
 };
 
-void BGSPickupPutdownSounds_SetPutdownSound(BGSPickupPutdownSounds* self, void* value) {
-    self->pPutdownSound = value;
+void BGSPickupPutdownSounds::SetPutdownSound(void* value) {
+    pPutdownSound = value;
 }
 }   // namespace ns_BGSPickupPutdownSounds_SetPutdownSound
 

@@ -517,28 +517,29 @@ struct ObjectBindPolicy {
     Entry* sentinel;
     uint64_t unkC8;
     Entry* entries;
+    void HandleObjectDeletion(void* key);
 };
 
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* out, void* key, uint32_t seed);
 extern void BSScript_ObjectBindPolicy_ClearBoundInfo(ObjectBindPolicy* self, void* key);
 
-void GameScript_ObjectBindPolicy_HandleObjectDeletion(ObjectBindPolicy* self, void* key) {
-    self->p10->vf38();
-    LockGuard guard(&self->lock);
+void ObjectBindPolicy::HandleObjectDeletion(void* key) {
+    p10->vf38();
+    LockGuard guard(&lock);
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, key, 0);
-    if (self->entries) {
-        Entry* e = &self->entries[h & (self->capacity - 1)];
+    if (entries) {
+        Entry* e = &entries[h & (capacity - 1)];
         if (e && e->next) {
             do {
                 if (e->key == key) {
                     return;
                 }
                 e = e->next;
-            } while (e && e != self->sentinel);
+            } while (e && e != sentinel);
         }
     }
-    BSScript_ObjectBindPolicy_ClearBoundInfo(self, key);
+    BSScript_ObjectBindPolicy_ClearBoundInfo(this, key);
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_HandleObjectDeletion
 

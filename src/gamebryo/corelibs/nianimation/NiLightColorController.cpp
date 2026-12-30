@@ -21,6 +21,7 @@ struct NiLightColorController
 {
 	char pad00[0x50];
 	unsigned short m_uFlags;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -31,10 +32,10 @@ struct Arg1
 
 void NiPoint3InterpController_CopyMembers();
 
-void NiLightColorController_CopyMembers(NiLightColorController* apThis, Arg1* apArg1)
+void NiLightColorController::CopyMembers(Arg1* apArg1)
 {
 	NiPoint3InterpController_CopyMembers();
-	unsigned short u502 = apThis->m_uFlags;
+	unsigned short u502 = m_uFlags;
 	apArg1->u50 = (unsigned short)u502;
 }
 }   // namespace ns_NiLightColorController_CopyMembers

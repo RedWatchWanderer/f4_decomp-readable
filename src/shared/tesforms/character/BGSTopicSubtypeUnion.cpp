@@ -359,21 +359,22 @@ struct Referenced;
 struct BGSTopicSubtypeUnion {
     uint32_t eMode;
     uint32_t eGeneralTopicSubtype;
+    bool Compare(const BGSTopicSubtypeUnion* b) const;
 };
 
 Referenced* TESForm_GetFormByNumericID(uint32_t id);
 
-bool BGSTopicSubtypeUnion_Compare(const BGSTopicSubtypeUnion* a, const BGSTopicSubtypeUnion* b)
+bool BGSTopicSubtypeUnion::Compare(const BGSTopicSubtypeUnion* b) const
 {
-    uint32_t kind = a->eMode;
+    uint32_t kind = eMode;
     bool result = kind != b->eMode;
     if (!result) {
         if (kind == 0) {
-            Referenced* first = TESForm_GetFormByNumericID(a->eGeneralTopicSubtype);
+            Referenced* first = TESForm_GetFormByNumericID(eGeneralTopicSubtype);
             Referenced* second = b->eMode == 0 ? TESForm_GetFormByNumericID(b->eGeneralTopicSubtype) : 0;
             result = first != second;
         } else {
-            result = a->eGeneralTopicSubtype != b->eGeneralTopicSubtype;
+            result = eGeneralTopicSubtype != b->eGeneralTopicSubtype;
         }
     }
     return result;

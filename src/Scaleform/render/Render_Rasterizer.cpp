@@ -618,15 +618,16 @@ struct Rasterizer
 {
 	char pad00[0x34];
 	float f34;
+    void SetGamma1(float afArg1);
 };
 
 unsigned __int64 Scaleform_Render_Rasterizer_setGamma(Rasterizer*, unsigned int, float);
 
-void Scaleform_Render_Rasterizer_SetGamma1(Rasterizer* apThis, float afArg1)
+void Rasterizer::SetGamma1(float afArg1)
 {
-	unsigned __int64 setGamma = Scaleform_Render_Rasterizer_setGamma(apThis, 0, afArg1);
+	unsigned __int64 setGamma = Scaleform_Render_Rasterizer_setGamma(this, 0, afArg1);
 	unsigned __int64 v0 = setGamma;
-	apThis->f34 = afArg1;
+	f34 = afArg1;
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_SetGamma1
 
@@ -638,15 +639,16 @@ struct Rasterizer
 {
 	char pad00[0x38];
 	float f38;
+    void SetGamma2(float afArg1);
 };
 
 unsigned __int64 Scaleform_Render_Rasterizer_setGamma(Rasterizer*, unsigned int, float);
 
-void Scaleform_Render_Rasterizer_SetGamma2(Rasterizer* apThis, float afArg1)
+void Rasterizer::SetGamma2(float afArg1)
 {
-	unsigned __int64 setGamma = Scaleform_Render_Rasterizer_setGamma(apThis, 1, afArg1);
+	unsigned __int64 setGamma = Scaleform_Render_Rasterizer_setGamma(this, 1, afArg1);
 	unsigned __int64 v0 = setGamma;
-	apThis->f38 = afArg1;
+	f38 = afArg1;
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_SetGamma2
 

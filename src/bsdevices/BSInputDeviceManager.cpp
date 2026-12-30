@@ -258,10 +258,11 @@ struct BSInputDeviceManager {
     uint64_t unk08;
     uint64_t unk10;
     void* unk18;
+    void* QGamepad();
 };
 
-void* BSInputDeviceManager_QGamepad(BSInputDeviceManager* self) {
-    return self->unk18;
+void* BSInputDeviceManager::QGamepad() {
+    return unk18;
 }
 }   // namespace ns_BSInputDeviceManager_QGamepad
 
@@ -273,10 +274,11 @@ struct BSInputDeviceManager {
     uint64_t unk10;
     uint64_t unk18;
     void* unk20;
+    void* QDebugGamepad();
 };
 
-void* BSInputDeviceManager_QDebugGamepad(BSInputDeviceManager* self) {
-    return self->unk20;
+void* BSInputDeviceManager::QDebugGamepad() {
+    return unk20;
 }
 }   // namespace ns_BSInputDeviceManager_QDebugGamepad
 
@@ -285,10 +287,11 @@ namespace ns_BSInputDeviceManager_QKeyboard {
 struct BSInputDeviceManager {
     uint64_t unk00;
     void* unk08;
+    void* QKeyboard();
 };
 
-void* BSInputDeviceManager_QKeyboard(BSInputDeviceManager* self) {
-    return self->unk08;
+void* BSInputDeviceManager::QKeyboard() {
+    return unk08;
 }
 }   // namespace ns_BSInputDeviceManager_QKeyboard
 
@@ -301,10 +304,11 @@ struct BSInputDeviceManager {
     uint64_t unk18;
     uint64_t unk20;
     void* unk28;
+    void* QVkeyboard();
 };
 
-void* BSInputDeviceManager_QVkeyboard(BSInputDeviceManager* self) {
-    return self->unk28;
+void* BSInputDeviceManager::QVkeyboard() {
+    return unk28;
 }
 }   // namespace ns_BSInputDeviceManager_QVkeyboard
 
@@ -314,10 +318,11 @@ struct BSInputDeviceManager {
     uint64_t unk00;
     uint64_t unk08;
     void* unk10;
+    void* QMouse();
 };
 
-void* BSInputDeviceManager_QMouse(BSInputDeviceManager* self) {
-    return self->unk10;
+void* BSInputDeviceManager::QMouse() {
+    return unk10;
 }
 }   // namespace ns_BSInputDeviceManager_QMouse
 
@@ -357,14 +362,15 @@ struct BSInputDeviceManager {
     char unk00[0x33];
     unsigned char bQueuedGamepadEnableValue;  // 33
     bool bValueQueued;         // 34
+    void ProcessGamepadEnabledChange();
 };
 
 // src: reasoned; publishes the pending byte to the global once. Name unknown.
-void BSInputDeviceManager_ProcessGamepadEnabledChange(BSInputDeviceManager* object)
+void BSInputDeviceManager::ProcessGamepadEnabledChange()
 {
-    if (object->bValueQueued) {
-        bGamepadEnable_G_uValue_str = object->bQueuedGamepadEnableValue;
-        object->bValueQueued = false;
+    if (bValueQueued) {
+        bGamepadEnable_G_uValue_str = bQueuedGamepadEnableValue;
+        bValueQueued = false;
     }
 }
 }   // namespace ns_BSInputDeviceManager_ProcessGamepadEnabledChange
@@ -409,21 +415,22 @@ struct BSInputDeviceManager {
     uint64_t unk20;
     uint64_t unk28;
     uint8_t flags[3];
+    void SetInputDeviceLightState(int index, bool value);
 };
 
-void BSInputDeviceManager_SetInputDeviceLightState(BSInputDeviceManager* self, int index, bool value)
+void BSInputDeviceManager::SetInputDeviceLightState(int index, bool value)
 {
-    if (self->iface == 0)
+    if (iface == 0)
         return;
 
-    if (!self->iface->unk18())
+    if (!iface->unk18())
         return;
 
-    self->flags[index] = value;
+    flags[index] = value;
 
     int count = 0;
     for (int i = 0; i < 3; ++i) {
-        if (self->flags[i] != 0) {
+        if (flags[i] != 0) {
             ConfigTriple config = {};
             switch (count) {
             case 0:
@@ -442,13 +449,13 @@ void BSInputDeviceManager_SetInputDeviceLightState(BSInputDeviceManager* self, i
                 config.third = iGamepadLight_PipboyLightB_uValue_str;
                 break;
             }
-            self->iface->unk48(&config);
+            iface->unk48(&config);
             return;
         }
         ++count;
     }
 
-    return self->iface->unk50();
+    return iface->unk50();
 }
 }   // namespace ns_BSInputDeviceManager_SetInputDeviceLightState
 

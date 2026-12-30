@@ -409,12 +409,13 @@ struct BGSFootIkRaycastInterfaceDB
 
     Entry* begin() { return CachedRaycastA_iSize == 0 ? 0 : CachedRaycastA_pBuffer; }
     Entry* end() { return CachedRaycastA_iSize == 0 ? 0 : CachedRaycastA_pBuffer + CachedRaycastA_iSize; }
+    void ResetFootIKCastResults();
 };
 
-void BGSFootIkRaycastInterfaceDB_ResetFootIKCastResults(BGSFootIkRaycastInterfaceDB* self)
+void BGSFootIkRaycastInterfaceDB::ResetFootIKCastResults()
 {
-    Entry* it = self->begin();
-    Entry* last = self->end();
+    Entry* it = begin();
+    Entry* last = end();
     for (; it != last; ++it)
     {
         if (!it->skip)
@@ -3521,12 +3522,13 @@ struct BShkbAnimationGraph
 {
     uint8_t pad0[0x3c9];
     unsigned char bFootIKEnabled; // +0x3c9
+    int QFootIKEnabled();
 };
 
 
-int BShkbAnimationGraph_QFootIKEnabled(BShkbAnimationGraph* apArg1)
+int BShkbAnimationGraph::QFootIKEnabled()
 {
-    return apArg1->bFootIKEnabled;
+    return bFootIKEnabled;
 }
 }   // namespace ns_BShkbAnimationGraph_QFootIKEnabled
 
@@ -3547,11 +3549,12 @@ struct CachedRaycastData
 {
     char pad[29];
     unsigned char bFree;
+    unsigned char QFree();
 };
 
-unsigned char CachedRaycastData_QFree(CachedRaycastData* p)
+unsigned char CachedRaycastData::QFree()
 {
-    return p->bFree;
+    return bFree;
 }
 }   // namespace ns_CachedRaycastData_QFree
 

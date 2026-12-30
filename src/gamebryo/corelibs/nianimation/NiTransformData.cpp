@@ -606,22 +606,23 @@ struct NiTransformData
     uint8_t selection;
     uint8_t unknown027[0x11];
     void* pointer;
+    void SetScaleAnim(void* pointer, uint32_t value, int32_t index);
 };
 
-void NiTransformData_SetScaleAnim(NiTransformData* object, void* pointer, uint32_t value, int32_t index)
+void NiTransformData::SetScaleAnim(void* pointer, uint32_t value, int32_t index)
 {
     if (pointer != nullptr && value != 0)
     {
-        object->pointer = pointer;
-        object->value = value;
-        object->index = index;
-        object->selection = NiAnimationKey_ms_keysizes[index];
+        this->pointer = pointer;
+        this->value = value;
+        this->index = index;
+        selection = NiAnimationKey_ms_keysizes[index];
         return;
     }
-    object->value = 0;
-    object->pointer = nullptr;
-    object->index = 0;
-    object->selection = 0;
+    this->value = 0;
+    this->pointer = nullptr;
+    this->index = 0;
+    selection = 0;
 }
 }   // namespace ns_NiTransformData_SetScaleAnim
 

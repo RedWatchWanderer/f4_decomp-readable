@@ -346,6 +346,7 @@ struct ObstacleTaskData
     void* Operations_pBuffer;
     uint8_t pad38[0x8];
     unsigned int Operations_iSize;
+    void PrintDebugText(int apArg2, IDebugText* apText);
 };
 
 struct IDebugText
@@ -368,17 +369,17 @@ extern char str_Navmesh_08x[];
 
 void ObstacleTaskNavMeshOperation_PrintDebugText(void*, int, IDebugText*);
 
-void ObstacleTaskData_PrintDebugText(ObstacleTaskData* apArg1, int apArg2, IDebugText* apText)
+void ObstacleTaskData::PrintDebugText(int apArg2, IDebugText* apText)
 {
-    apText->vf6(apArg2, 1, str_Navmesh_08x, apArg1->pInfo->NavMeshID);
+    apText->vf6(apArg2, 1, str_Navmesh_08x, pInfo->NavMeshID);
     unsigned int i = 0;
-    if (i < apArg1->Operations_iSize)
+    if (i < Operations_iSize)
     {
         do
         {
-            ObstacleTaskNavMeshOperation_PrintDebugText((uint8_t*)apArg1->Operations_pBuffer + (((unsigned __int64)i * 3) * 8), apArg2, apText);
+            ObstacleTaskNavMeshOperation_PrintDebugText((uint8_t*)Operations_pBuffer + (((unsigned __int64)i * 3) * 8), apArg2, apText);
             i++;
-        } while (i < apArg1->Operations_iSize);
+        } while (i < Operations_iSize);
     }
 }
 }   // namespace ns_ObstacleTaskData_PrintDebugText

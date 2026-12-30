@@ -659,15 +659,16 @@ struct ThreadStack {
 struct CombatBehaviorController {
     char pad0[0x48];
     ThreadStack currentThreadStack;
+    void QueueThread(void* thread);
 };
 
 void BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_Remove(ThreadStack* stack, uint32_t index, uint32_t count);
 uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t itemSize);
 
-void CombatBehaviorController_QueueThread(CombatBehaviorController* self, void* thread)
+void CombatBehaviorController::QueueThread(void* thread)
 {
     if (CombatBehaviorController_pCurrentThread != 0) {
-        ThreadStack* stack = &self->currentThreadStack;
+        ThreadStack* stack = &currentThreadStack;
         uint32_t index = 0xffffffff;
         for (uint32_t i = 0; i < stack->base.size && index == 0xffffffff; ++i) {
             if (*(void**)((uint8_t*)stack->allocator.data + (size_t)i * 8) == thread)
@@ -982,13 +983,14 @@ struct Map {
 struct CombatBehaviorController {
     uint8_t m_pad00[0x08];
     Map m_kMap8;   // +0x08
+    void AddResource(CombatBehaviorResource* pEntry);
 };
 
 // Registers the entry in the table, growing it until the insert succeeds.
 // src: reasoned name
-void CombatBehaviorController_AddResource(CombatBehaviorController* self, CombatBehaviorResource* pEntry)
+void CombatBehaviorController::AddResource(CombatBehaviorResource* pEntry)
 {
-    Map* pMap = (Map*)((char*)self + 8);
+    Map* pMap = (Map*)((char*)this + 8);
     bool bInserted;
     uint64_t* pKey = &pEntry->ResourceID;
     uint32_t uiHash;
@@ -1006,14 +1008,15 @@ struct CombatBehaviorResource { char unk00[0x18]; uint64_t value; };
 struct CombatBehaviorController {
     char unk00[8];
     struct Buckets { char unk00[0x20]; void* table; } buckets;
+    bool RemoveResource(CombatBehaviorResource* key);
 };
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t key, uint32_t seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(void* self, void* table, uint32_t tag, void* key, void* context);
 }
-bool CombatBehaviorController_RemoveResource(CombatBehaviorController* map, CombatBehaviorResource* key) {
+bool CombatBehaviorController::RemoveResource(CombatBehaviorResource* key) {
     char ctx; uint32_t tag;
-    CombatBehaviorController::Buckets* buckets = &map->buckets;
+    CombatBehaviorController::Buckets* buckets = &this->buckets;
     BSCRC32_GenerateCRC_uint64(&tag, key->value, 0);
     return BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(buckets, buckets->table, tag, &key->value, &ctx);
 }
@@ -3665,15 +3668,16 @@ struct CombatBehaviorThread {
     uint32_t flags;
     uint32_t pad2;
     void* ChildThreadArray_ExtendedBuffer_Core_Buffer;
+    void* QChildThread(uint32_t index);
 };
 
-void* CombatBehaviorThread_QChildThread(CombatBehaviorThread* obj, uint32_t index)
+void* CombatBehaviorThread::QChildThread(uint32_t index)
 {
     void** base;
-    if (obj->flags & 0x80000000) {
-        base = &obj->ChildThreadArray_ExtendedBuffer_Core_Buffer;
+    if (flags & 0x80000000) {
+        base = &ChildThreadArray_ExtendedBuffer_Core_Buffer;
     } else {
-        base = (void**)obj->ChildThreadArray_ExtendedBuffer_Core_Buffer;
+        base = (void**)ChildThreadArray_ExtendedBuffer_Core_Buffer;
     }
     return base[index];
 }
@@ -3733,11 +3737,12 @@ struct CombatBehaviorThread {
     long long unk180;
     long long unk188;
     unsigned int unk190;
+    unsigned int QChildThreadCount();
 };
 
-unsigned int CombatBehaviorThread_QChildThreadCount(CombatBehaviorThread* self)
+unsigned int CombatBehaviorThread::QChildThreadCount()
 {
-    return self->unk190;
+    return unk190;
 }
 }   // namespace ns_CombatBehaviorThread_QChildThreadCount
 
@@ -3748,10 +3753,11 @@ struct CombatBehaviorResource {
     uint64_t unk08;
     uint64_t pController;
     uint8_t unk18;
+    void* QID();
 };
 
-void* CombatBehaviorResource_QID(CombatBehaviorResource* self) {
-    return &self->unk18;
+void* CombatBehaviorResource::QID() {
+    return &unk18;
 }
 }   // namespace ns_CombatBehaviorResource_QID
 

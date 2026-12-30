@@ -3243,15 +3243,16 @@ struct PtrArray {
 
 struct RingCollector {
     PtrArray* m_ring;
+    void appendTriangle(void* value);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, PtrArray* array, uint32_t itemSize);
 
-void hkgpIndexedMeshInternals_RingCollector_appendTriangle(RingCollector* holder, void* value)
+void RingCollector::appendTriangle(void* value)
 {
-    PtrArray* array = holder->m_ring;
+    PtrArray* array = m_ring;
 
     if (array->size == (array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
@@ -3935,17 +3936,18 @@ struct HashTable
     uint32_t bucketCount;
     uint8_t unknown00c[4];
     uint32_t unknown010;
+    hkgpIndexedMesh::EdgeMatch* insert(int key, const hkgpIndexedMesh::EdgeMatch& value);
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
 void hkArrayUtil_reserveMore(void* allocator, void* array, int elemSize);
 
-hkgpIndexedMesh::EdgeMatch* hkGeometryProcessing_HashTable_insert_hkgpIndexedMesh(HashTable* table, int key, const hkgpIndexedMesh::EdgeMatch& value)
+hkgpIndexedMesh::EdgeMatch* HashTable::insert(int key, const hkgpIndexedMesh::EdgeMatch& value)
 {
-    table->unknown010++;
-    int32_t index = static_cast<uint32_t>(key) % table->bucketCount;
-    Bucket* bucket = table->buckets + index;
+    unknown010++;
+    int32_t index = static_cast<uint32_t>(key) % bucketCount;
+    Bucket* bucket = buckets + index;
     if (bucket->count == (bucket->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, bucket, 0x10);
     hkgpIndexedMesh::EdgeMatch* entry = bucket->data + bucket->count;
@@ -4669,10 +4671,11 @@ struct Triangle
     __int64 unk00;
     __int64 unk08;
     Vertex* m_vertices[1];
+    Vertex* vertex(int i) const;
 };
 
-Vertex* hkgpAbstractMeshDefinitions_Triangle_vertex(const Triangle* p, int i)
+Vertex* Triangle::vertex(int i) const
 {
-    return p->m_vertices[i];
+    return m_vertices[i];
 }
 }   // namespace ns_hkgpAbstractMeshDefinitions_Triangle_vertex

@@ -640,6 +640,7 @@ struct ActiveEffect {
     MagicTarget* pTarget;
     uint8_t unk60[0x10];
     void* pDisplacementSpell;
+    bool CheckDisplacementSpellOnTarget();
 };
 
 struct Local {
@@ -650,14 +651,14 @@ struct Local {
 
 void BSTArray_ForEach_FindAppropriateDisplaceEffect(Result* result, Local* local);
 
-bool ActiveEffect_CheckDisplacementSpellOnTarget(ActiveEffect* owner)
+bool ActiveEffect::CheckDisplacementSpellOnTarget()
 {
-    MagicTarget* node = owner->pTarget;
+    MagicTarget* node = pTarget;
     if (node)
     {
         Local local;
-        local.unk00 = owner->pDisplacementSpell;
-        local.unk08 = owner->pSpell;
+        local.unk00 = pDisplacementSpell;
+        local.unk08 = pSpell;
         bool flag = false;
         local.unk10 = flag;
 
@@ -1959,6 +1960,8 @@ public:
 
     uint64_t unk08;
     ActiveEffectReferenceEffectController HitEffectController;
+public:
+    void StartHitEffects();
 };
 
 bool PlayerCharacter_AllowHitEffects(ActiveEffect* owner);
@@ -1967,11 +1970,11 @@ void TaskQueueInterface_QueueMHEInstantiateHitEffects(void* manager, ActiveEffec
 extern void* TaskQueueInterface_pInstance;
 
 // When the handle holds something and the owner is ready, rebinds the handle to the owner's target and notifies the manager.
-void ActiveEffect_StartHitEffects(ActiveEffect* owner) {
-    if (owner->HitEffectController.GetPrimary() || owner->HitEffectController.GetSecondary()) {
-        if (PlayerCharacter_AllowHitEffects(owner)) {
-            ActiveEffectReferenceEffectController_SetTarget(&owner->HitEffectController, owner->GetTarget());
-            TaskQueueInterface_QueueMHEInstantiateHitEffects(TaskQueueInterface_pInstance, owner);
+void ActiveEffect::StartHitEffects() {
+    if (HitEffectController.GetPrimary() || HitEffectController.GetSecondary()) {
+        if (PlayerCharacter_AllowHitEffects(this)) {
+            ActiveEffectReferenceEffectController_SetTarget(&HitEffectController, GetTarget());
+            TaskQueueInterface_QueueMHEInstantiateHitEffects(TaskQueueInterface_pInstance, this);
         }
     }
 }
@@ -2532,12 +2535,13 @@ struct GetterVtbl
 struct MagicTarget
 {
     GetterVtbl* m_pVtable;  // 0x00
+    void ForEachActiveEffect(void* argument);
 };
 
 // src: reasoned name — calls the getter and applies the argument to a live result.
-void MagicTarget_ForEachActiveEffect_FindAppropriateDisplaceEffect(MagicTarget* self, void* argument)
+void MagicTarget::ForEachActiveEffect(void* argument)
 {
-    RefCounted18* result = self->m_pVtable->m_pfnGet(self);
+    RefCounted18* result = m_pVtable->m_pfnGet(this);
     if (result)
     {
         ++result->m_uRefCount;
@@ -3386,9 +3390,10 @@ namespace ns_ActiveEffect_FromWornEnchantment {
 struct ActiveEffect {
     char m_pad_0x0[0x84];
     unsigned uiFlags;
+    unsigned FromWornEnchantment();
 };
 
-unsigned ActiveEffect_FromWornEnchantment(ActiveEffect* self) { return (self->uiFlags >> 8) & 1; }
+unsigned ActiveEffect::FromWornEnchantment() { return (uiFlags >> 8) & 1; }
 }   // namespace ns_ActiveEffect_FromWornEnchantment
 
 // @f4 0x140c52090
@@ -3488,25 +3493,26 @@ struct CollectUsedUniqueIDsFunctor
     uint16_t* kUsedIDs_pBuffer;       // 0x08
     uint8_t m_auGap10[8];
     uint32_t kUsedIDs_iSize;     // 0x18
+    uint16_t GetUnusedID();
 };
 
 // src: reasoned name — returns the first id that the table does not contain.
-uint16_t CollectUsedUniqueIDsFunctor_GetUnusedID(CollectUsedUniqueIDsFunctor* self)
+uint16_t CollectUsedUniqueIDsFunctor::GetUnusedID()
 {
-    QuickSort_unsigned_short_BSScrapArrayAllocator(self);
+    QuickSort_unsigned_short_BSScrapArrayAllocator(this);
 
     uint16_t result = 0;
     uint16_t highest = 0;
 
-    for (uint32_t i = 0; i < self->kUsedIDs_iSize; ++i)
+    for (uint32_t i = 0; i < kUsedIDs_iSize; ++i)
     {
         if (result != 0)
             break;
 
-        if (self->kUsedIDs_pBuffer[i] > highest + 1)
+        if (kUsedIDs_pBuffer[i] > highest + 1)
             result = highest + 1;
         else
-            highest = self->kUsedIDs_pBuffer[i];
+            highest = kUsedIDs_pBuffer[i];
     }
 
     if (result == 0 && highest < 0xffff)

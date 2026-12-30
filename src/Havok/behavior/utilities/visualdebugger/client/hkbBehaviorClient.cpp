@@ -123,18 +123,19 @@ struct hkbBehaviorClient
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void playAll();
 };
 
 extern unsigned char hkbSimulationControlCommand_vftable[];
 void hkRemoteObjectClientSideListener_sendObject(void*, void*);
 
-void hkbBehaviorClient_playAll(hkbBehaviorClient* apArg1)
+void hkbBehaviorClient::playAll()
 {
     StackObj20 tmp;
     tmp.m8 = 0xffff0001;
     tmp.m10 = 0;
     tmp.m0 = hkbSimulationControlCommand_vftable;
-    hkRemoteObjectClientSideListener_sendObject(&apArg1->m10, &tmp);
+    hkRemoteObjectClientSideListener_sendObject(&m10, &tmp);
 }
 }   // namespace ns_hkbBehaviorClient_playAll
 
@@ -154,18 +155,19 @@ struct hkbBehaviorClient
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void pauseAll();
 };
 
 extern unsigned char hkbSimulationControlCommand_vftable[];
 void hkRemoteObjectClientSideListener_sendObject(void*, void*);
 
-void hkbBehaviorClient_pauseAll(hkbBehaviorClient* apArg1)
+void hkbBehaviorClient::pauseAll()
 {
     StackObj20 tmp;
     tmp.m8 = 0xffff0001;
     tmp.m10 = 1;
     tmp.m0 = hkbSimulationControlCommand_vftable;
-    hkRemoteObjectClientSideListener_sendObject(&apArg1->m10, &tmp);
+    hkRemoteObjectClientSideListener_sendObject(&m10, &tmp);
 }
 }   // namespace ns_hkbBehaviorClient_pauseAll
 
@@ -185,18 +187,19 @@ struct hkbBehaviorClient
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void stopAll();
 };
 
 extern unsigned char hkbSimulationControlCommand_vftable[];
 void hkRemoteObjectClientSideListener_sendObject(void*, void*);
 
-void hkbBehaviorClient_stopAll(hkbBehaviorClient* apArg1)
+void hkbBehaviorClient::stopAll()
 {
     StackObj20 tmp;
     tmp.m8 = 0xffff0001;
     tmp.m10 = 3;
     tmp.m0 = hkbSimulationControlCommand_vftable;
-    hkRemoteObjectClientSideListener_sendObject(&apArg1->m10, &tmp);
+    hkRemoteObjectClientSideListener_sendObject(&m10, &tmp);
 }
 }   // namespace ns_hkbBehaviorClient_stopAll
 
@@ -216,18 +219,19 @@ struct hkbBehaviorClient
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void accumulateMotionAll(unsigned char apArg2);
 };
 
 extern unsigned char hkbSimulationControlCommand_vftable[];
 void hkRemoteObjectClientSideListener_sendObject(void*, void*);
 
-void hkbBehaviorClient_accumulateMotionAll(hkbBehaviorClient* apArg1, unsigned char apArg2)
+void hkbBehaviorClient::accumulateMotionAll(unsigned char apArg2)
 {
     StackObj20 tmp;
     tmp.m0 = hkbSimulationControlCommand_vftable;
     tmp.m8 = 0xffff0001;
     tmp.m10 = (apArg2 == 0) + 4;
-    hkRemoteObjectClientSideListener_sendObject(&apArg1->m10, &tmp);
+    hkRemoteObjectClientSideListener_sendObject(&m10, &tmp);
 }
 }   // namespace ns_hkbBehaviorClient_accumulateMotionAll
 
@@ -256,12 +260,13 @@ struct hkbBehaviorClient
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void enqueueEvent(void* apArg2, Object* apArg3);
 };
 
 extern unsigned char hkbRaiseEventCommand_vftable[];
 void hkRemoteObjectClientSideListener_sendObject(void*, void*, Object*);
 
-void hkbBehaviorClient_enqueueEvent(hkbBehaviorClient* apArg1, void* apArg2, Object* apArg3)
+void hkbBehaviorClient::enqueueEvent(void* apArg2, Object* apArg3)
 {
     StackObj20 tmp;
     tmp.m10 = apArg2;
@@ -270,7 +275,7 @@ void hkbBehaviorClient_enqueueEvent(hkbBehaviorClient* apArg1, void* apArg2, Obj
     tmp.m8 = 0xffff0001;
     tmp.m18 = 0;
     tmp.m1c = value;
-    hkRemoteObjectClientSideListener_sendObject(&apArg1->m10, &tmp, apArg3);
+    hkRemoteObjectClientSideListener_sendObject(&m10, &tmp, apArg3);
 }
 }   // namespace ns_hkbBehaviorClient_enqueueEvent
 
@@ -294,6 +299,7 @@ struct hkbBehaviorClient
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void enqueueEventForAll(Object2* apArg2);
 };
 
 struct Object2
@@ -304,7 +310,7 @@ struct Object2
 extern unsigned char hkbRaiseEventCommand_vftable[];
 void hkRemoteObjectClientSideListener_sendObject(void*, void*);
 
-void hkbBehaviorClient_enqueueEventForAll(hkbBehaviorClient* apArg1, Object2* apArg2)
+void hkbBehaviorClient::enqueueEventForAll(Object2* apArg2)
 {
     StackObj20 tmp;
     tmp.m8 = 0xffff0001;
@@ -313,7 +319,7 @@ void hkbBehaviorClient_enqueueEventForAll(hkbBehaviorClient* apArg1, Object2* ap
     tmp.m10 = 0;
     tmp.m18 = 1;
     tmp.m1c = value;
-    hkRemoteObjectClientSideListener_sendObject(&apArg1->m10, &tmp);
+    hkRemoteObjectClientSideListener_sendObject(&m10, &tmp);
 }
 }   // namespace ns_hkbBehaviorClient_enqueueEventForAll
 
@@ -397,6 +403,7 @@ struct hkbBehaviorClient
     uint64_t unk00;
     uint64_t unk08;
     uint64_t field10;
+    void setVariableValueWordForAll(void* name, const uint32_t* value, uint32_t flag);
 };
 
 extern uint8_t hkbSetWordVariableCommand_vftable;
@@ -406,7 +413,7 @@ void hkStringPtr_operator_assign_char(StringHolder* holder, void* name);
 void hkStringPtr_dtor(void*);
 void hkRemoteObjectClientSideListener_sendObject(CommandBuffer*,CommandData*);
 
-void hkbBehaviorClient_setVariableValueWordForAll(hkbBehaviorClient* target, void* name, const uint32_t* value, uint32_t flag)
+void hkbBehaviorClient::setVariableValueWordForAll(void* name, const uint32_t* value, uint32_t flag)
 {
     Object command;
     command.vtable = &hkbSetWordVariableCommand_vftable;
@@ -417,7 +424,7 @@ void hkbBehaviorClient_setVariableValueWordForAll(hkbBehaviorClient* target, voi
     hkStringPtr_operator_assign_char(&command.variableName, name);
     command.value = *value;
     command.flag = (uint8_t)flag;
-    hkRemoteObjectClientSideListener_sendObject((CommandBuffer*)&target->field10, (CommandData*)&command);
+    hkRemoteObjectClientSideListener_sendObject((CommandBuffer*)&field10, (CommandData*)&command);
     hkStringPtr_dtor((void*)&command.variableName);
 }
 }   // namespace ns_hkbBehaviorClient_setVariableValueWordForAll
@@ -435,6 +442,7 @@ struct hkbBehaviorClient
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
+    void setVariableValueQuad(void* variable, void* context, const __m128* data, uint8_t flag);
 };
 
 struct Sub
@@ -462,7 +470,7 @@ void hkStringPtr_operator_assign_char(StringHolder*, void*);
 void hkStringPtr_dtor(void*);
 void hkRemoteObjectClientSideListener_sendObject(CommandBuffer*, CommandData*);
 
-void hkbBehaviorClient_setVariableValueQuad(hkbBehaviorClient* target, void* variable, void* context, const __m128* data, uint8_t flag)
+void hkbBehaviorClient::setVariableValueQuad(void* variable, void* context, const __m128* data, uint8_t flag)
 {
     Object command;
     hkStringPtr_ctor(reinterpret_cast<StringHolder*>(&command.sub));
@@ -471,7 +479,7 @@ void hkbBehaviorClient_setVariableValueQuad(hkbBehaviorClient* target, void* var
     hkStringPtr_operator_assign_char(reinterpret_cast<StringHolder*>(&command.sub), context);
     command.data = *data;
     command.flag40 = flag;
-    hkRemoteObjectClientSideListener_sendObject(reinterpret_cast<CommandBuffer*>(&target->unk10), reinterpret_cast<CommandData*>(&command));
+    hkRemoteObjectClientSideListener_sendObject(reinterpret_cast<CommandBuffer*>(&unk10), reinterpret_cast<CommandData*>(&command));
     hkStringPtr_dtor(&command.sub);
 }
 }   // namespace ns_hkbBehaviorClient_setVariableValueQuad
@@ -482,6 +490,7 @@ struct hkbBehaviorClient
 {
     uint64_t unk00;
     uint64_t unk08;
+    void setLocalTimeOfClipGenerator(void* generator, uint16_t clipIndex, float time);
 };
 
 struct CommandData
@@ -499,7 +508,7 @@ extern void* hkbSetLocalTimeOfClipGeneratorCommand_vftable;
 
 void hkRemoteObjectClientSideListener_sendObject(hkbBehaviorClient* buffer, CommandData* data);
 
-void hkbBehaviorClient_setLocalTimeOfClipGenerator(hkbBehaviorClient* buffer, void* generator, uint16_t clipIndex, float time)
+void hkbBehaviorClient::setLocalTimeOfClipGenerator(void* generator, uint16_t clipIndex, float time)
 {
     CommandData data;
     data.vtable = &hkbSetLocalTimeOfClipGeneratorCommand_vftable;
@@ -507,7 +516,7 @@ void hkbBehaviorClient_setLocalTimeOfClipGenerator(hkbBehaviorClient* buffer, vo
     data.generator = generator;
     data.time = time;
     data.clipIndex = clipIndex;
-    hkRemoteObjectClientSideListener_sendObject(buffer + 1, &data);
+    hkRemoteObjectClientSideListener_sendObject(this + 1, &data);
 }
 }   // namespace ns_hkbBehaviorClient_setLocalTimeOfClipGenerator
 
@@ -605,15 +614,16 @@ struct PtrArray {
 struct hkbBehaviorClient {
     uint8_t unk00[0x30];
     PtrArray m_listeners;
+    void addListener(void* value);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, PtrArray* array, uint32_t allocatorTag);
 
-void hkbBehaviorClient_addListener(hkbBehaviorClient* owner, void* value)
+void hkbBehaviorClient::addListener(void* value)
 {
-    PtrArray* array = &owner->m_listeners;
+    PtrArray* array = &m_listeners;
 
     if (array->size == (array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
@@ -844,6 +854,7 @@ struct CharacterControlCommand {
 struct hkbBehaviorClient {
     char unk00[16];
     uint64_t unk10;
+    void showCharacter(void* out);
 };
 
 struct CommandDescriptor {
@@ -856,14 +867,14 @@ struct CommandDescriptor {
 extern uint8_t hkbCharacterControlCommand_vftable;
 void hkRemoteObjectClientSideListener_sendObject(CommandBuffer*,CommandData*);
 
-void hkbBehaviorClient_showCharacter(hkbBehaviorClient* source, void* out)
+void hkbBehaviorClient::showCharacter(void* out)
 {
     CommandDescriptor descriptor;
     descriptor.vtable = &hkbCharacterControlCommand_vftable;
     descriptor.type = -65535;
     descriptor.target = out;
     descriptor.enabled = true;
-    hkRemoteObjectClientSideListener_sendObject((CommandBuffer*)&source->unk10, (CommandData*)&descriptor);
+    hkRemoteObjectClientSideListener_sendObject((CommandBuffer*)&unk10, (CommandData*)&descriptor);
 }
 }   // namespace ns_hkbBehaviorClient_showCharacter
 
@@ -875,12 +886,13 @@ struct CommandData;
 struct hkbBehaviorClient {
     char pad00[0x10];
     void* unk10;
+    void hideCharacter(void* arg);
 };
 
 extern uint8_t hkbCharacterControlCommand_vftable;
 void hkRemoteObjectClientSideListener_sendObject(CommandBuffer*,CommandData*);
 
-void hkbBehaviorClient_hideCharacter(hkbBehaviorClient* obj, void* arg)
+void hkbBehaviorClient::hideCharacter(void* arg)
 {
     struct Local {
         void* vtable;
@@ -895,7 +907,7 @@ void hkbBehaviorClient_hideCharacter(hkbBehaviorClient* obj, void* arg)
     local.arg = arg;
     local.field18 = 0;
 
-    void* target = (char*)obj + 0x10;
+    void* target = (char*)this + 0x10;
     hkRemoteObjectClientSideListener_sendObject((CommandBuffer*)target, (CommandData*)&local);
 }
 }   // namespace ns_hkbBehaviorClient_hideCharacter
@@ -930,14 +942,16 @@ class hkbBehaviorClient
 public:
     uint8_t unknown000[0x10];
     hkRemoteObjectClientSideListener listener;
+public:
+    void selectCharacter(uint64_t characterId);
 };
 
-void hkbBehaviorClient_selectCharacter(hkbBehaviorClient* object, uint64_t characterId)
+void hkbBehaviorClient::selectCharacter(uint64_t characterId)
 {
     hkbSetSelectedCharacterCommand command;
     command.m_memSizeAndRefCount = 0xffff0001;
     command.characterId = characterId;
-    object->listener.sendObject(&command);
+    listener.sendObject(&command);
 }
 }   // namespace ns_hkbBehaviorClient_selectCharacter
 

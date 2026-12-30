@@ -733,14 +733,15 @@ namespace ns_Scaleform_ListNode_RemoveNode_MatrixPoolImpl {
 struct ListNode {
     ListNode* prev;
     ListNode* next;
+    void RemoveNode();
 };
 
-void Scaleform_ListNode_RemoveNode_MatrixPoolImpl(ListNode* node)
+void ListNode::RemoveNode()
 {
-    node->prev->next = node->next;
-    node->next->prev = node->prev;
-    node->prev = (ListNode*)-1;
-    node->next = (ListNode*)-1;
+    prev->next = next;
+    next->prev = prev;
+    prev = (ListNode*)-1;
+    next = (ListNode*)-1;
 }
 }   // namespace ns_Scaleform_ListNode_RemoveNode_MatrixPoolImpl
 

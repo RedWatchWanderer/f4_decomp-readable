@@ -5825,10 +5825,12 @@ void BSGeometrySegmentSharedData::BSGeometrySegmentSharedData_ClearValidCutOffse
 
 // @f4 0x1402a1340
 namespace ns_NiPoint3A_CloseEnough {
-struct __declspec(align(16)) NiPoint3A { float x, y, z, w; };
-bool NiPoint3A_CloseEnough(NiPoint3A* a, NiPoint3A* b, float eps)
+    struct __declspec(align(16)) NiPoint3A { float x, y, z, w;
+    bool CloseEnough(NiPoint3A* b, float eps);
+};
+bool NiPoint3A::CloseEnough(NiPoint3A* b, float eps)
 {
-    __m128 av = _mm_load_ps(&a->x);
+    __m128 av = _mm_load_ps(&x);
     __m128 z = _mm_setzero_ps();
     __m128 d = _mm_sub_ps(av, _mm_load_ps(&b->x));
     __m128 ad = _mm_max_ps(_mm_sub_ps(z, d), d);
@@ -5926,6 +5928,7 @@ struct BSFlattenedBoneRef
 {
     Object2* spBaseObj; // +0x0
     int iBone; // +0x8
+    void* GetName();
 };
 
 struct Object2
@@ -5949,7 +5952,7 @@ void* BSFixedString_ctor_char(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void* BSFlattenedBoneRef_GetName(BSFlattenedBoneRef* apArg1)
+void* BSFlattenedBoneRef::GetName()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -5957,13 +5960,13 @@ void* BSFlattenedBoneRef_GetName(BSFlattenedBoneRef* apArg1)
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (apArg1->spBaseObj != 0)
+    if (spBaseObj != 0)
     {
-        if (apArg1->iBone >= 0)
+        if (iBone >= 0)
         {
-            return (uint8_t*)&apArg1->spBaseObj->m148->m90 + ((__int64)apArg1->iBone * 160);
+            return (uint8_t*)&spBaseObj->m148->m90 + ((__int64)iBone * 160);
         }
-        return &apArg1->spBaseObj->m10;
+        return &spBaseObj->m10;
     }
     return BSFixedString_QEmptyString_empty;
 }
@@ -6002,11 +6005,12 @@ struct BGSBodyPart
 	char pad00[0x114];
 	unsigned char ucLow : 4;
 	unsigned char ucField : 1;
+    bool IsMeatCapSeverPart() const;
 };
 
-bool BGSBodyPart_IsMeatCapSeverPart(const BGSBodyPart* apThis)
+bool BGSBodyPart::IsMeatCapSeverPart() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_BGSBodyPart_IsMeatCapSeverPart
 
@@ -6107,12 +6111,13 @@ struct Instance
 {
     uint8_t unk00[0x40];
     uint64_t spBoneData; // 0x40
+    uint64_t QBoneData() const;
 };
 
 // Returns the 64-bit field at offset 0x40.
-uint64_t BSSkin_Instance_QBoneData(const Instance* object)
+uint64_t Instance::QBoneData() const
 {
-    return object->spBoneData;
+    return spBoneData;
 }
 }   // namespace ns_BSSkin_Instance_QBoneData
 
@@ -6121,10 +6126,11 @@ namespace ns_BSTAlignedHeapArrayAllocatorBase_QBuffer_BSDismemberUtils {
 // Stand-in for the pointed-to type until include/ defines it.
 struct BSTAlignedHeapArrayAllocatorBase {
     uint64_t pBuffer;
+    uint64_t QBuffer();
 };
 
 // Reads the value through argument 1.
-uint64_t BSTAlignedHeapArrayAllocatorBase_QBuffer_BSDismemberUtils(BSTAlignedHeapArrayAllocatorBase* p) { return p->pBuffer; }
+uint64_t BSTAlignedHeapArrayAllocatorBase::QBuffer() { return pBuffer; }
 }   // namespace ns_BSTAlignedHeapArrayAllocatorBase_QBuffer_BSDismemberUtils
 
 // @f4 0x1402a1900
@@ -6133,10 +6139,11 @@ namespace ns_BSDismember_FindLoopFunctor_QConnected {
 struct FindLoopFunctor {
     uint8_t unknown0[24];
     int Connected;
+    int QConnected();
 };
 
 // Reads the value through argument 1.
-int BSDismember_FindLoopFunctor_QConnected(FindLoopFunctor* p) { return p->Connected; }
+int FindLoopFunctor::QConnected() { return Connected; }
 }   // namespace ns_BSDismember_FindLoopFunctor_QConnected
 
 // @f4 0x1402a1910
@@ -6224,10 +6231,11 @@ namespace ns_TESModel_QModelAsFixedString {
 struct TESModel {
     uint64_t unk00;
     uint8_t unk08;
+    void* QModelAsFixedString();
 };
 
-void* TESModel_QModelAsFixedString(TESModel* self) {
-    return &self->unk08;
+void* TESModel::QModelAsFixedString() {
+    return &unk08;
 }
 }   // namespace ns_TESModel_QModelAsFixedString
 
@@ -6254,10 +6262,11 @@ namespace ns_BSSkin_Instance_QNumBones {
 struct Instance {
     uint8_t unknown0[56];
     int BoneTransA_iSize;
+    int QNumBones();
 };
 
 // Reads the value through argument 1.
-int BSSkin_Instance_QNumBones(Instance* p) { return p->BoneTransA_iSize; }
+int Instance::QNumBones() { return BoneTransA_iSize; }
 }   // namespace ns_BSSkin_Instance_QNumBones
 
 // @f4 0x1402a19a0
@@ -6265,9 +6274,10 @@ namespace ns_BSSubIndexTriShape_QNumCustomIndices {
 struct BSSubIndexTriShape {
     char m_pad[0x180];
     int uiNumCustomIndices;
+    int QNumCustomIndices();
 };
 
-int BSSubIndexTriShape_QNumCustomIndices(BSSubIndexTriShape* self) { return self->uiNumCustomIndices; }
+int BSSubIndexTriShape::QNumCustomIndices() { return uiNumCustomIndices; }
 }   // namespace ns_BSSubIndexTriShape_QNumCustomIndices
 
 // @f4 0x1402a19b0
@@ -6275,18 +6285,21 @@ namespace ns_BSDismember_DismembermentData_QOriginalTri {
 struct DismembermentData {
     char m_pad_0x0[0x347110];
     void* pOriginalTri;
+    void* QOriginalTri();
 };
 
-void* BSDismember_DismembermentData_QOriginalTri(DismembermentData* self) { return self->pOriginalTri; }
+void* DismembermentData::QOriginalTri() { return pOriginalTri; }
 }   // namespace ns_BSDismember_DismembermentData_QOriginalTri
 
 // @f4 0x1402a19c0
 namespace ns_BSGeometrySegmentData_QProcessedCutOffsets {
 struct LocalO { char pad0[0x60]; uint8_t flag; };
-struct BSGeometrySegmentData { char pad0[0x10]; LocalO* o; };
-uint32_t BSGeometrySegmentData_QProcessedCutOffsets(BSGeometrySegmentData* self)
+    struct BSGeometrySegmentData { char pad0[0x10]; LocalO* o;
+    uint32_t QProcessedCutOffsets();
+};
+uint32_t BSGeometrySegmentData::QProcessedCutOffsets()
 {
-    return self->o ? self->o->flag : 0;
+    return o ? o->flag : 0;
 }
 }   // namespace ns_BSGeometrySegmentData_QProcessedCutOffsets
 
@@ -6303,10 +6316,11 @@ struct Instance {
     uint64_t unk38;
     uint64_t spBoneData;
     void* pRootParent;
+    void* QRootParent();
 };
 
-void* BSSkin_Instance_QRootParent(Instance* self) {
-    return self->pRootParent;
+void* Instance::QRootParent() {
+    return pRootParent;
 }
 }   // namespace ns_BSSkin_Instance_QRootParent
 
@@ -6364,9 +6378,10 @@ namespace ns_BSDismember_DismembermentData_QVertexDesc {
 struct DismembermentData {
     char m_pad_0x0[0x347148];
     void* uiVertDesc;
+    void* QVertexDesc();
 };
 
-void* BSDismember_DismembermentData_QVertexDesc(DismembermentData* self) { return self->uiVertDesc; }
+void* DismembermentData::QVertexDesc() { return uiVertDesc; }
 }   // namespace ns_BSDismember_DismembermentData_QVertexDesc
 
 // @f4 0x1402a1a50
@@ -6374,9 +6389,10 @@ namespace ns_BSDismember_DismembermentData_QVertices {
 struct DismembermentData {
     char m_pad_0x0[0x347128];
     void* pVerts;
+    void* QVertices();
 };
 
-void* BSDismember_DismembermentData_QVertices(DismembermentData* self) { return self->pVerts; }
+void* DismembermentData::QVertices() { return pVerts; }
 }   // namespace ns_BSDismember_DismembermentData_QVertices
 
 // @f4 0x1402a1a60

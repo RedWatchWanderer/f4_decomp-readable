@@ -363,14 +363,16 @@ public:
 	virtual void V1();
 	char pad08[0x30];
 	Member38_Object k38;
+public:
+    void ForEachProperty(unsigned __int64 auiArg1);
 };
 
 void BSTArray_ForEach_NiProperty(void*, unsigned __int64);
 
-void BSMaterialObject_ForEachProperty(BSMaterialObject* apThis, unsigned __int64 auiArg1)
+void BSMaterialObject::ForEachProperty(unsigned __int64 auiArg1)
 {
-	apThis->V1();
-	BSTArray_ForEach_NiProperty(&apThis->k38, auiArg1);
+	V1();
+	BSTArray_ForEach_NiProperty(&k38, auiArg1);
 }
 }   // namespace ns_BSMaterialObject_ForEachProperty
 

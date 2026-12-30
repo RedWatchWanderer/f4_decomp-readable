@@ -4351,13 +4351,14 @@ struct BSAsyncRequestBase
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
+    void CancelRequest();
 };
 
 void bnet_AsyncOperationProxy_Cancel(void*);
 
-void BSPlatform_BSAsyncRequestBase_CancelRequest(BSAsyncRequestBase* apArg1)
+void BSAsyncRequestBase::CancelRequest()
 {
-    bnet_AsyncOperationProxy_Cancel(&apArg1->m8);
+    bnet_AsyncOperationProxy_Cancel(&m8);
 }
 }   // namespace ns_BSPlatform_BSAsyncRequestBase_CancelRequest
 

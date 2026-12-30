@@ -1474,15 +1474,16 @@ struct hknpPhysicsSceneData {
     uint8_t unk00[0x10];
     hknpPhysicsSystemData** m_systemDatas_m_data;
     int32_t m_systemDatas_m_size;
+    hknpPhysicsSystemData* getSystemByName(void* context);
 };
 
 int hkString_strCmp(uint64_t key, void* context);
 
-hknpPhysicsSystemData* hknpPhysicsSceneData_getSystemByName(hknpPhysicsSceneData* container, void* context)
+hknpPhysicsSystemData* hknpPhysicsSceneData::getSystemByName(void* context)
 {
-    for (int index = 0; index < container->m_systemDatas_m_size; ++index)
+    for (int index = 0; index < m_systemDatas_m_size; ++index)
     {
-        hknpPhysicsSystemData* item = container->m_systemDatas_m_data[index];
+        hknpPhysicsSystemData* item = m_systemDatas_m_data[index];
         uint64_t flags = item->m_name & ~1ull;
         int result;
         if (flags != 0)
@@ -1496,7 +1497,7 @@ hknpPhysicsSystemData* hknpPhysicsSceneData_getSystemByName(hknpPhysicsSceneData
             result = context ? -1 : 0;
         }
         if (result == 0)
-            return container->m_systemDatas_m_data[index];
+            return m_systemDatas_m_data[index];
     }
     return 0;
 }

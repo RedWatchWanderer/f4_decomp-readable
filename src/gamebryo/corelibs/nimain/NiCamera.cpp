@@ -53,20 +53,21 @@ struct NiCamera  // src: PDB 1.10.155
     float m_fMaxFarNearRatio;
     NiRectF m_kPort;
     float m_fLODAdjust;
+    void CopyMembers(NiCamera* pkDest, NiCloningProcess* kCloning);
 };
 
 void NiAVObject_CopyMembers(NiCamera* this_, NiCamera* pkDest, NiCloningProcess* kCloning);
 
-void NiCamera_CopyMembers(NiCamera* this_, NiCamera* pkDest, NiCloningProcess* kCloning)
+void NiCamera::CopyMembers(NiCamera* pkDest, NiCloningProcess* kCloning)
 {
-    NiAVObject_CopyMembers(this_, pkDest, kCloning);
-    memcpy_s(pkDest->m_aafWorldToCam, 0x40, this_->m_aafWorldToCam, 0x40);
-    pkDest->m_kWorld.m_Translate = this_->m_kWorld.m_Translate;
-    pkDest->m_kViewFrustum = this_->m_kViewFrustum;
-    pkDest->m_kPort = this_->m_kPort;
-    pkDest->m_fLODAdjust = this_->m_fLODAdjust;
-    pkDest->m_fMinNearPlaneDist = this_->m_fMinNearPlaneDist;
-    pkDest->m_fMaxFarNearRatio = this_->m_fMaxFarNearRatio;
+    NiAVObject_CopyMembers(this, pkDest, kCloning);
+    memcpy_s(pkDest->m_aafWorldToCam, 0x40, m_aafWorldToCam, 0x40);
+    pkDest->m_kWorld.m_Translate = m_kWorld.m_Translate;
+    pkDest->m_kViewFrustum = m_kViewFrustum;
+    pkDest->m_kPort = m_kPort;
+    pkDest->m_fLODAdjust = m_fLODAdjust;
+    pkDest->m_fMinNearPlaneDist = m_fMinNearPlaneDist;
+    pkDest->m_fMaxFarNearRatio = m_fMaxFarNearRatio;
 }
 }   // namespace ns_NiCamera_CopyMembers
 
@@ -503,20 +504,21 @@ struct NiCamera
 	float m_kViewFrustum_m_fRight;
 	float m_kViewFrustum_m_fTop;
 	float m_kViewFrustum_m_fBottom;
+    void AdjustAspectRatio(float afArg1, unsigned char auiArg2);
 };
 
-void NiCamera_AdjustAspectRatio(NiCamera* apThis, float afArg1, unsigned char auiArg2)
+void NiCamera::AdjustAspectRatio(float afArg1, unsigned char auiArg2)
 {
 	if ((unsigned char)auiArg2)
 	{
-	float v0 = ((apThis->m_kViewFrustum_m_fTop + apThis->m_kViewFrustum_m_fBottom) * 0.5f) + (((apThis->m_kViewFrustum_m_fRight - apThis->m_kViewFrustum_m_fLeft) / afArg1) * 0.5f);
-	apThis->m_kViewFrustum_m_fBottom = ((apThis->m_kViewFrustum_m_fTop + apThis->m_kViewFrustum_m_fBottom) * 0.5f) - (((apThis->m_kViewFrustum_m_fRight - apThis->m_kViewFrustum_m_fLeft) / afArg1) * 0.5f);
-	apThis->m_kViewFrustum_m_fTop = v0;
+	float v0 = ((m_kViewFrustum_m_fTop + m_kViewFrustum_m_fBottom) * 0.5f) + (((m_kViewFrustum_m_fRight - m_kViewFrustum_m_fLeft) / afArg1) * 0.5f);
+	m_kViewFrustum_m_fBottom = ((m_kViewFrustum_m_fTop + m_kViewFrustum_m_fBottom) * 0.5f) - (((m_kViewFrustum_m_fRight - m_kViewFrustum_m_fLeft) / afArg1) * 0.5f);
+	m_kViewFrustum_m_fTop = v0;
 	return;
 	}
-	float v1 = ((apThis->m_kViewFrustum_m_fLeft + apThis->m_kViewFrustum_m_fRight) * 0.5f) + (((apThis->m_kViewFrustum_m_fTop - apThis->m_kViewFrustum_m_fBottom) * afArg1) * 0.5f);
-	apThis->m_kViewFrustum_m_fLeft = ((apThis->m_kViewFrustum_m_fLeft + apThis->m_kViewFrustum_m_fRight) * 0.5f) - (((apThis->m_kViewFrustum_m_fTop - apThis->m_kViewFrustum_m_fBottom) * afArg1) * 0.5f);
-	apThis->m_kViewFrustum_m_fRight = v1;
+	float v1 = ((m_kViewFrustum_m_fLeft + m_kViewFrustum_m_fRight) * 0.5f) + (((m_kViewFrustum_m_fTop - m_kViewFrustum_m_fBottom) * afArg1) * 0.5f);
+	m_kViewFrustum_m_fLeft = ((m_kViewFrustum_m_fLeft + m_kViewFrustum_m_fRight) * 0.5f) - (((m_kViewFrustum_m_fTop - m_kViewFrustum_m_fBottom) * afArg1) * 0.5f);
+	m_kViewFrustum_m_fRight = v1;
 }
 }   // namespace ns_NiCamera_AdjustAspectRatio
 

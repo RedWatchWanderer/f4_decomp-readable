@@ -1825,13 +1825,14 @@ struct ActorValueInfo
 {
     uint8_t pad0[0x160];
     unsigned char m8; // +0x8
+    void QAbbreviation();
 };
 
 void BGSLocalizedString_QString(void*);
 
-void ActorValueInfo_QAbbreviation(ActorValueInfo* apArg1)
+void ActorValueInfo::QAbbreviation()
 {
-    BGSLocalizedString_QString(&apArg1->m8);
+    BGSLocalizedString_QString(&m8);
 }
 }   // namespace ns_ActorValueInfo_QAbbreviation
 
@@ -3825,11 +3826,12 @@ struct ActorValueInfo {
     long long unk170;
     long long unk178;
     unsigned int iPermanentCacheIndex;
+    unsigned int QPermanentCacheIndex();
 };
 
-unsigned int ActorValueInfo_QPermanentCacheIndex(ActorValueInfo* self)
+unsigned int ActorValueInfo::QPermanentCacheIndex()
 {
-    return self->iPermanentCacheIndex;
+    return iPermanentCacheIndex;
 }
 }   // namespace ns_ActorValueInfo_QPermanentCacheIndex
 

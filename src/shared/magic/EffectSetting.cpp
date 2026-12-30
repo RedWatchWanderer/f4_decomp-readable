@@ -1025,19 +1025,20 @@ struct EffectSetting
 {
     uint8_t pad0[0x28];
     unsigned char m28; // +0x28
+    void SetEffectName(void* apEffectName);
 };
 
 extern __declspec(thread) int etMemContextS;
 void BGSLocalizedString_SetString(void*, void*);
 unsigned char BGSLocalizedString_GetEquals_char(void*, void*);
 
-void EffectSetting_SetEffectName(EffectSetting* apThis, void* apEffectName)
+void EffectSetting::SetEffectName(void* apEffectName)
 {
-    if (BGSLocalizedString_GetEquals_char(&apThis->m28, apEffectName) == 0)
+    if (BGSLocalizedString_GetEquals_char(&m28, apEffectName) == 0)
     {
         int value = etMemContextS;
         etMemContextS = 0x62;
-        BGSLocalizedString_SetString(&apThis->m28, apEffectName);
+        BGSLocalizedString_SetString(&m28, apEffectName);
         etMemContextS = value;
     }
 }
@@ -1134,17 +1135,18 @@ struct EffectSetting {
     void* data_pResistVariable;
     char pad3[0x40];
     int data_eArchetype;
+    void* GetResistanceVariable();
 };
 
-void* EffectSetting_GetResistanceVariable(EffectSetting* self)
+void* EffectSetting::GetResistanceVariable()
 {
-    if (self->data_eArchetype == 0x2d) {
-        Other* o = self->data_pAssociatedForm;
+    if (data_eArchetype == 0x2d) {
+        Other* o = data_pAssociatedForm;
         if (o)
             return o->field20;
         return 0;
     }
-    return self->data_pResistVariable;
+    return data_pResistVariable;
 }
 }   // namespace ns_EffectSetting_GetResistanceVariable
 
@@ -1248,39 +1250,40 @@ struct EffectSetting
     bool (*validateFilter)(EffectSetting* candidate, void* context);
     void* filterContext;
     EffectSettingData properties;
+    uint8_t FilterCompare(const EffectSetting* filter, bool matchAnyFlag, uint32_t excludedFlags);
 };
 
 // EffectSetting::FilterCompare (this = the candidate); the low byte of the 0/1 result is returned.
 // src: PC_PDB_2019 0x14006fb70
-uint8_t EffectSetting_FilterCompare(EffectSetting* candidate, const EffectSetting* filter,
+uint8_t EffectSetting::FilterCompare(const EffectSetting* filter,
                    bool matchAnyFlag, uint32_t excludedFlags)
 {
     if (!filter)
         return true;
 
     uint32_t accepted = 0;
-    if (!filter->validateFilter || filter->validateFilter(candidate, filter->filterContext))
+    if (!filter->validateFilter || filter->validateFilter(this, filter->filterContext))
     {
         const uint32_t requiredFlags = filter->properties.iFlags;
         bool flagsMatch = true;
         if (requiredFlags)
         {
             if (matchAnyFlag)
-                flagsMatch = (candidate->properties.iFlags & requiredFlags) != 0;
+                flagsMatch = (properties.iFlags & requiredFlags) != 0;
             else
-                flagsMatch = (candidate->properties.iFlags & requiredFlags) == requiredFlags;
+                flagsMatch = (properties.iFlags & requiredFlags) == requiredFlags;
         }
 
         if (flagsMatch)
         {
             uint32_t passesExclusion = 1;
             if (excludedFlags)
-                passesExclusion = (candidate->properties.iFlags & excludedFlags) != excludedFlags;
+                passesExclusion = (properties.iFlags & excludedFlags) != excludedFlags;
 
             if (passesExclusion)
-                accepted = candidate->properties.pAssociatedSkill == filter->properties.pAssociatedSkill &&
-                    candidate->properties.eCastingType == filter->properties.eCastingType &&
-                    candidate->properties.eDelivery == filter->properties.eDelivery;
+                accepted = properties.pAssociatedSkill == filter->properties.pAssociatedSkill &&
+                    properties.eCastingType == filter->properties.eCastingType &&
+                    properties.eDelivery == filter->properties.eDelivery;
         }
     }
     return static_cast<uint8_t>(accepted);
@@ -1331,13 +1334,14 @@ struct EffectSetting {
     void* data_pImpactDataSet;
     char pad2[8];
     BGSDualCastData* data_pDualCastData;
+    void* GetImpactData(bool useAlt, unsigned int c);
 };
 
-void* EffectSetting_GetImpactData(EffectSetting* self, bool useAlt, unsigned int c)
+void* EffectSetting::GetImpactData(bool useAlt, unsigned int c)
 {
-    void* result = self->data_pImpactDataSet;
+    void* result = data_pImpactDataSet;
     if (useAlt) {
-        BGSDualCastData* o = self->data_pDualCastData;
+        BGSDualCastData* o = data_pDualCastData;
         if (o) {
             void* alt = o->Data_pImpactDataSet;
             if (alt)
@@ -1360,11 +1364,12 @@ struct TESForm {
 struct EffectSetting {
     char pad[0x78];
     TESForm* data_pAssociatedForm;
+    void* GetAssociatedKeyword();
 };
 
-void* EffectSetting_GetAssociatedKeyword(EffectSetting* self)
+void* EffectSetting::GetAssociatedKeyword()
 {
-    TESForm* o = self->data_pAssociatedForm;
+    TESForm* o = data_pAssociatedForm;
     if (o && o->cFormType == 4)
         return o;
     return 0;
@@ -1523,13 +1528,14 @@ struct EffectSetting {
     void* data_pProjectileBase;
     char pad2[0x38];
     BGSDualCastData* data_pDualCastData;
+    void* GetProjectile(bool useAlt);
 };
 
-void* EffectSetting_GetProjectile(EffectSetting* self, bool useAlt)
+void* EffectSetting::GetProjectile(bool useAlt)
 {
-    void* result = self->data_pProjectileBase;
+    void* result = data_pProjectileBase;
     if (useAlt) {
-        BGSDualCastData* o = self->data_pDualCastData;
+        BGSDualCastData* o = data_pDualCastData;
         if (o) {
             void* alt = o->Data_pProjectile;
             if (alt)
@@ -1552,13 +1558,14 @@ struct EffectSetting {
     void* data_pExplosion;
     char pad2[0x30];
     BGSDualCastData* data_pDualCastData;
+    void* GetExplosion(bool useAlt);
 };
 
-void* EffectSetting_GetExplosion(EffectSetting* self, bool useAlt)
+void* EffectSetting::GetExplosion(bool useAlt)
 {
-    void* result = self->data_pExplosion;
+    void* result = data_pExplosion;
     if (useAlt) {
-        BGSDualCastData* o = self->data_pDualCastData;
+        BGSDualCastData* o = data_pDualCastData;
         if (o) {
             void* alt = o->Data_pExplosion;
             if (alt)
@@ -1588,17 +1595,18 @@ struct EffectSetting {
     BGSDualCastData* data_pDualCastData;
     char pad3[0x10];
     BGSReferenceEffect* data_pHitVisuals;
+    void* GetEffectShader(bool useAlt);
 };
 
-void* EffectSetting_GetEffectShader(EffectSetting* self, bool useAlt)
+void* EffectSetting::GetEffectShader(bool useAlt)
 {
     void* result;
-    if (self->data_pHitVisuals)
-        result = self->data_pHitVisuals->tData_pEffectShader;
+    if (data_pHitVisuals)
+        result = data_pHitVisuals->tData_pEffectShader;
     else
-        result = self->data_pEffectShader;
+        result = data_pEffectShader;
     if (useAlt) {
-        BGSDualCastData* o = self->data_pDualCastData;
+        BGSDualCastData* o = data_pDualCastData;
         if (o) {
             void* alt = o->Data_pEffectShader;
             if (alt)
@@ -1628,17 +1636,18 @@ struct EffectSetting {
     BGSDualCastData* data_pDualCastData;
     char pad3[0x10];
     BGSReferenceEffect* data_pHitVisuals;
+    void* GetHitEffectArt(bool useAlt);
 };
 
-void* EffectSetting_GetHitEffectArt(EffectSetting* self, bool useAlt)
+void* EffectSetting::GetHitEffectArt(bool useAlt)
 {
     void* result;
-    if (self->data_pHitVisuals)
-        result = self->data_pHitVisuals->tData_pArtObject;
+    if (data_pHitVisuals)
+        result = data_pHitVisuals->tData_pArtObject;
     else
-        result = self->data_pHitEffectArt;
+        result = data_pHitEffectArt;
     if (useAlt) {
-        BGSDualCastData* o = self->data_pDualCastData;
+        BGSDualCastData* o = data_pDualCastData;
         if (o) {
             void* alt = o->Data_pHitEffectArt;
             if (alt)
@@ -1661,13 +1670,14 @@ struct EffectSetting {
     void* data_pImpactDataSet;
     char pad2[8];
     BGSDualCastData* data_pDualCastData;
+    void* GetImpactDataSet(bool useAlt);
 };
 
-void* EffectSetting_GetImpactDataSet(EffectSetting* self, bool useAlt)
+void* EffectSetting::GetImpactDataSet(bool useAlt)
 {
-    void* result = self->data_pImpactDataSet;
+    void* result = data_pImpactDataSet;
     if (useAlt) {
-        BGSDualCastData* o = self->data_pDualCastData;
+        BGSDualCastData* o = data_pDualCastData;
         if (o) {
             void* alt = o->Data_pImpactDataSet;
             if (alt)
@@ -1688,11 +1698,12 @@ struct BGSExplosion {
 struct EffectSetting {
     char pad[0xe8];
     BGSExplosion* data_pExplosion;
+    bool DoesExplosionHandleMagicFindTargets();
 };
 
-bool EffectSetting_DoesExplosionHandleMagicFindTargets(EffectSetting* self)
+bool EffectSetting::DoesExplosionHandleMagicFindTargets()
 {
-    BGSExplosion* o = self->data_pExplosion;
+    BGSExplosion* o = data_pExplosion;
     if (o) {
         unsigned int bits = o->Data_uiFlags;
         unsigned char bit = (unsigned char)(bits >> 7);
@@ -1738,11 +1749,12 @@ struct BGSDualCastData {
 struct EffectSetting {
     char pad[0x120];
     BGSDualCastData* data_pDualCastData;
+    bool IsProjectileScaleOverridden();
 };
 
-bool EffectSetting_IsProjectileScaleOverridden(EffectSetting* self)
+bool EffectSetting::IsProjectileScaleOverridden()
 {
-    BGSDualCastData* o = self->data_pDualCastData;
+    BGSDualCastData* o = data_pDualCastData;
     if (o) {
         if (o->Data_pProjectile) {
             unsigned int bits = o->Data_uiFlags;
@@ -1767,11 +1779,12 @@ struct BGSDualCastData {
 struct EffectSetting {
     char pad[0x120];
     BGSDualCastData* data_pDualCastData;
+    bool IsExplosionScaleOverridden();
 };
 
-bool EffectSetting_IsExplosionScaleOverridden(EffectSetting* self)
+bool EffectSetting::IsExplosionScaleOverridden()
 {
-    BGSDualCastData* o = self->data_pDualCastData;
+    BGSDualCastData* o = data_pDualCastData;
     if (o) {
         if (o->Data_pExplosion) {
             unsigned int bits = o->Data_uiFlags;
@@ -1792,12 +1805,13 @@ bool EffectArchetypes_IsFlagSet(int index, int mask);
 struct EffectSetting {
     uint8_t unknown0[0xd0];
     int data_eArchetype; // selects an entry in the global flag array
+    bool RewardsSkillUseWithoutTarget();
 };
 
 // Tests whether flag 0x100 is set on the entry this object indexes.
-bool EffectSetting_RewardsSkillUseWithoutTarget(EffectSetting* self)
+bool EffectSetting::RewardsSkillUseWithoutTarget()
 {
-    return EffectArchetypes_IsFlagSet(self->data_eArchetype, 0x100);
+    return EffectArchetypes_IsFlagSet(data_eArchetype, 0x100);
 }
 }   // namespace ns_EffectSetting_RewardsSkillUseWithoutTarget
 
@@ -1809,13 +1823,14 @@ struct EffectSetting
 {
     uint8_t pad0[0x1a8];
     unsigned char m8; // +0x8
+    void CheckConditions();
 };
 
 void TESCondition_IsTrue_TESObjectREFR(void*);
 
-void EffectSetting_CheckConditions(EffectSetting* apArg1)
+void EffectSetting::CheckConditions()
 {
-    TESCondition_IsTrue_TESObjectREFR(&apArg1->m8);
+    TESCondition_IsTrue_TESObjectREFR(&m8);
 }
 }   // namespace ns_EffectSetting_CheckConditions
 
@@ -1853,13 +1868,15 @@ int FUN_1400700F0(S1A4* self)
 
 // @f4 0x140070120
 namespace ns_EffectSetting_DecAssociatedItemLoadedCount {
-struct EffectSetting { char pad[0x1a4]; int v; };
+    struct EffectSetting { char pad[0x1a4]; int v;
+    int DecAssociatedItemLoadedCount();
+};
 
-int EffectSetting_DecAssociatedItemLoadedCount(EffectSetting* self)
+int EffectSetting::DecAssociatedItemLoadedCount()
 {
-    int v = self->v;
-    if (v < 0) { v++; self->v = v; return v; }
-    if (v > 0) { v--; self->v = v; }
+    int v = this->v;
+    if (v < 0) { v++; this->v = v; return v; }
+    if (v > 0) { v--; this->v = v; }
     return v;
 }
 }   // namespace ns_EffectSetting_DecAssociatedItemLoadedCount
@@ -1876,13 +1893,15 @@ void EffectSetting_QueueAssociatedItem(char* self)
 
 // @f4 0x140070170
 namespace ns_EffectSetting_QueueAssociatedItemFinished {
-struct EffectSetting { char pad[0x1a4]; int v; };
+    struct EffectSetting { char pad[0x1a4]; int v;
+    int QueueAssociatedItemFinished();
+};
 
-int EffectSetting_QueueAssociatedItemFinished(EffectSetting* self)
+int EffectSetting::QueueAssociatedItemFinished()
 {
-    int v = self->v;
+    int v = this->v;
     v = abs(v);
-    self->v = v;
+    this->v = v;
     return v;
 }
 }   // namespace ns_EffectSetting_QueueAssociatedItemFinished
@@ -1921,38 +1940,44 @@ int FUN_1400701D0(S1A0* self)
 
 // @f4 0x140070200
 namespace ns_EffectSetting_DecEffectLoadedCount {
-struct EffectSetting { char pad[0x1a0]; int v; };
+    struct EffectSetting { char pad[0x1a0]; int v;
+    int DecEffectLoadedCount();
+};
 
-int EffectSetting_DecEffectLoadedCount(EffectSetting* self)
+int EffectSetting::DecEffectLoadedCount()
 {
-    int v = self->v;
-    if (v < 0) { v++; self->v = v; return v; }
-    if (v > 0) { v--; self->v = v; }
+    int v = this->v;
+    if (v < 0) { v++; this->v = v; return v; }
+    if (v > 0) { v--; this->v = v; }
     return v;
 }
 }   // namespace ns_EffectSetting_DecEffectLoadedCount
 
 // @f4 0x140070230
 namespace ns_EffectSetting_QueueEffect {
-struct EffectSetting { char pad[0x1a0]; int v; };
+    struct EffectSetting { char pad[0x1a0]; int v;
+    int QueueEffect();
+};
 
-int EffectSetting_QueueEffect(EffectSetting* self)
+int EffectSetting::QueueEffect()
 {
-    int v = self->v;
-    if (v <= 0) { v--; self->v = v; }
+    int v = this->v;
+    if (v <= 0) { v--; this->v = v; }
     return v;
 }
 }   // namespace ns_EffectSetting_QueueEffect
 
 // @f4 0x140070250
 namespace ns_EffectSetting_QueueEffectFinished {
-struct EffectSetting { char pad[0x1a0]; int v; };
+    struct EffectSetting { char pad[0x1a0]; int v;
+    int QueueEffectFinished();
+};
 
-int EffectSetting_QueueEffectFinished(EffectSetting* self)
+int EffectSetting::QueueEffectFinished()
 {
-    int v = self->v;
+    int v = this->v;
     v = abs(v);
-    self->v = v;
+    this->v = v;
     return v;
 }
 }   // namespace ns_EffectSetting_QueueEffectFinished
@@ -3582,12 +3607,13 @@ bool EffectArchetypes_IsFlagSet(uint32_t index, uint32_t mask);
 struct EffectSetting {
     uint8_t unk000[0xd0];
     uint32_t data_eArchetype;
+    bool IsAssociatedActorValueUsed();
 };
 
 // Whether the entry this object's type index points at has flag 2 set.
-bool EffectSetting_IsAssociatedActorValueUsed(EffectSetting* object)
+bool EffectSetting::IsAssociatedActorValueUsed()
 {
-    return EffectArchetypes_IsFlagSet(object->data_eArchetype, 2);
+    return EffectArchetypes_IsFlagSet(data_eArchetype, 2);
 }
 }   // namespace ns_EffectSetting_IsAssociatedActorValueUsed
 

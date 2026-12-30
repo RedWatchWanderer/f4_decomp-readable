@@ -254,6 +254,7 @@ struct SpectatorThreatInfo
     uint8_t pad8[0x2c];
     unsigned char bHasSource;
     unsigned char bHasTarget;
+    void SetupThreatFromActorToCombatTarget(Actor* aSource);
 };
 
 struct Object3
@@ -288,7 +289,7 @@ void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSPro
 void* TESObjectREFR_SetTargeted(void*, unsigned char);
 void* SpectatorThreatInfo_Update(void*);
 
-void SpectatorThreatInfo_SetupThreatFromActorToCombatTarget(SpectatorThreatInfo* apThis, Actor* aSource)
+void SpectatorThreatInfo::SetupThreatFromActorToCombatTarget(Actor* aSource)
 {
     int tmp;
     void* tmp2;
@@ -304,14 +305,14 @@ void SpectatorThreatInfo_SetupThreatFromActorToCombatTarget(SpectatorThreatInfo*
         BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp, aSource);
         value2 = tmp;
     }
-    apThis->hSource_iBits = value2;
-    apThis->hTarget_iBits = aSource->hCurrentCombatTarget;
+    hSource_iBits = value2;
+    hTarget_iBits = aSource->hCurrentCombatTarget;
     tmp2 = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(apThis, &tmp2);
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(this, &tmp2);
     tmp3 = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&apThis->hTarget_iBits, &tmp3);
-    apThis->bHasSource = (tmp2 != 0);
-    apThis->bHasTarget = (tmp3 != 0);
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&hTarget_iBits, &tmp3);
+    bHasSource = (tmp2 != 0);
+    bHasTarget = (tmp3 != 0);
     Object3* value9 = (Object3*)tmp3;
     void* value10 = tmp2;
     if (tmp2 != 0)
@@ -326,7 +327,7 @@ void SpectatorThreatInfo_SetupThreatFromActorToCombatTarget(SpectatorThreatInfo*
     {
         TESObjectREFR_SetTargeted(value9, 1);
     }
-    SpectatorThreatInfo_Update(apThis);
+    SpectatorThreatInfo_Update(this);
     Object5* value16 = (Object5*)value10;
     if (value9 != 0)
     {
@@ -657,6 +658,7 @@ struct SpectatorThreatInfo
 	Member28_Object LastKnownPosTarget;
 	Member34_Object k34;
 	Member35_Object k35;
+    void LoadGame(unsigned __int64 auiArg1);
 };
 
 struct Local8
@@ -668,21 +670,21 @@ void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, uns
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(unsigned __int64, void*);
 
-void SpectatorThreatInfo_LoadGame(SpectatorThreatInfo* apThis, unsigned __int64 auiArg1)
+void SpectatorThreatInfo::LoadGame(unsigned __int64 auiArg1)
 {
 	Local8 kLocal8;
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k8, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k8, 4, 4);
 	kLocal8.u0 = 0;
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &kLocal8, 8, 8);
 	unsigned __int64 r2 = GetTickCount64();
-	apThis->iLastPerceivedTime = r2 - kLocal8.u0;
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k18, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->LastKnownPosSource, 0xc, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->LastKnownPosTarget, 0xc, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k34, 1, 1);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k35, 1, 1);
-	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(auiArg1, apThis);
-	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(auiArg1, &apThis->hTarget);
+	iLastPerceivedTime = r2 - kLocal8.u0;
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k18, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &LastKnownPosSource, 0xc, 4);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &LastKnownPosTarget, 0xc, 4);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k34, 1, 1);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k35, 1, 1);
+	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(auiArg1, this);
+	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(auiArg1, &hTarget);
 }
 }   // namespace ns_SpectatorThreatInfo_LoadGame
 
@@ -1121,6 +1123,7 @@ struct SpectatorPackage
     void* ThreatInfoList_pBuffer; // +0xf0
     uint8_t padf8[0x8];
     int ThreatInfoList_iSize; // +0x100
+    void AddThreatFromObject(TESObjectREFR* apArg2);
 };
 
 struct Object2
@@ -1155,11 +1158,11 @@ void SpectatorPackage_ComputeCenterPoint(SpectatorPackage*);
 void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize(void*, int);
 extern "C" __declspec(dllimport) void* __stdcall GetTickCount64();
 
-void SpectatorPackage_AddThreatFromObject(SpectatorPackage* apArg1, TESObjectREFR* apArg2)
+void SpectatorPackage::AddThreatFromObject(TESObjectREFR* apArg2)
 {
-    int value = apArg1->ThreatInfoList_iSize;
-    BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize(&apArg1->ThreatInfoList_pBuffer, apArg1->ThreatInfoList_iSize + 1);
-    Object2* sub = (Object2*)((uint8_t*)apArg1->ThreatInfoList_pBuffer + (((unsigned __int64)(unsigned int)value) << 6));
+    int value = ThreatInfoList_iSize;
+    BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize(&ThreatInfoList_pBuffer, ThreatInfoList_iSize + 1);
+    Object2* sub = (Object2*)((uint8_t*)ThreatInfoList_pBuffer + (((unsigned __int64)(unsigned int)value) << 6));
     sub->m0 = BSUntypedPointerHandle_21_5_hNull;
     (&sub->m4)[0] = BSUntypedPointerHandle_21_5_hNull;
     sub->m34 = 0x0; sub->m34_hi = 0x1;
@@ -1172,7 +1175,7 @@ void SpectatorPackage_AddThreatFromObject(SpectatorPackage* apArg1, TESObjectREF
     sub->m24 = apArg2->data_Location_z;
     (&sub->m8)[0] = 3;
     sub->m18 = fAISpectatorThreatDistExplosion_uValue_str;
-    SpectatorPackage_ComputeCenterPoint(apArg1);
+    SpectatorPackage_ComputeCenterPoint(this);
 }
 }   // namespace ns_SpectatorPackage_AddThreatFromObject
 

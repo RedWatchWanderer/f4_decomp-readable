@@ -14384,15 +14384,16 @@ struct hknpCsContactJacRange {
     unsigned long long pad30;
     unsigned long long pad38;
     unsigned long long m_solveStateInfo;  // +0x40
+    void setEndPoint(const hknpCsContactJacWriter* it);
 };
 
 extern void hkBlockStreamBase_Range_setEndPoint(hknpCsContactJacRange* self, const hknpCsContactJacWriter* it);
 
 // src: PC_PDB_2019 0x1416d5fe0
-void hknpCsContactJacRange_setEndPoint(hknpCsContactJacRange* self, const hknpCsContactJacWriter* it)
+void hknpCsContactJacRange::setEndPoint(const hknpCsContactJacWriter* it)
 {
-    hkBlockStreamBase_Range_setEndPoint(self, it);
-    self->m_solveStateInfo = it->m_solveStateInfo;
+    hkBlockStreamBase_Range_setEndPoint(this, it);
+    m_solveStateInfo = it->m_solveStateInfo;
 }
 }   // namespace ns_hknpCsContactJacRange_setEndPoint
 

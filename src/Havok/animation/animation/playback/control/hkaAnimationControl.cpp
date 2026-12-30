@@ -90,6 +90,7 @@ struct hkaAnimationControl
 {
     char pad0[0x38];
     void* m_binding; // +0x38
+    void setAnimationBinding(void* apArg2);
 };
 
 
@@ -138,18 +139,18 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkaAnimationControl_setAnimationBinding(hkaAnimationControl* apArg1, void* apArg2)
+void hkaAnimationControl::setAnimationBinding(void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if ((&apArg1->m_binding)[0] != 0)
+    if ((&m_binding)[0] != 0)
     {
-        HkRemoveReference((apArg1->m_binding));
+        HkRemoveReference((m_binding));
     }
-    apArg1->m_binding = apArg2;
-    hkaAnimationControl_initWeights(apArg1);
+    m_binding = apArg2;
+    hkaAnimationControl_initWeights(this);
 }
 }   // namespace ns_hkaAnimationControl_setAnimationBinding
 
@@ -181,12 +182,13 @@ struct hkaAnimationControl
     void* m_binding;
     Array m_listeners;  // 40
     float m_motionTrackWeight;    // 50
+    void addAnimationControlListener(void* listener);
 };
 
 // Appends a listener pointer to the owner's array, growing it by one step first when it is full.
-void hkaAnimationControl_addAnimationControlListener(hkaAnimationControl* self, void* listener)
+void hkaAnimationControl::addAnimationControlListener(void* listener)
 {
-    Array& a = self->m_listeners;
+    Array& a = m_listeners;
     int n = a.m_capacity & 0x3fffffff;
     if (a.m_size == n)
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &a, 8);

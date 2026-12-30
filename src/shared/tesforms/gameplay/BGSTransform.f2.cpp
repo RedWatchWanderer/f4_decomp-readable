@@ -73,18 +73,20 @@ public:
     NiPoint3 kPosition;
     NiPoint3 kRotation;
     float fScale;
+public:
+    void ApplyTo3D(NiAVObject* ap3D);
 };
 
 void ProcessForwardableRequest(void* a, void* b);
 
-void BGSTransform_ApplyTo3D(BGSTransform* pThis, NiAVObject* ap3D)
+void BGSTransform::ApplyTo3D(NiAVObject* ap3D)
 {
     if (!ap3D) return;
-    ap3D->m_kLocal.m_Translate = pThis->kPosition;
+    ap3D->m_kLocal.m_Translate = kPosition;
     NiMatrix3 rot;
-    rot.FromEulerAnglesXYZ(pThis->kRotation.x, pThis->kRotation.y, pThis->kRotation.z);
+    rot.FromEulerAnglesXYZ(kRotation.x, kRotation.y, kRotation.z);
     ap3D->m_kLocal.m_Rotate = rot;
-    ap3D->m_kLocal.m_fScale = fabsf(pThis->fScale);
+    ap3D->m_kLocal.m_fScale = fabsf(fScale);
     bhkNPCollisionObject::ResetSim(ap3D, true);
     NiUpdateData UpdateData;
     UpdateData.pCamera = 0;

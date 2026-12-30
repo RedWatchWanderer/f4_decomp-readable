@@ -8218,15 +8218,16 @@ struct BGSListForm {
     uint32_t ArrayOfForms_iAllocSize;   // 28
     uint32_t pad2C;      // 2C
     uint32_t ArrayOfForms_iSize;       // 30
+    void ForEachInList(WalkVisitor* visitor);
 };
 
 uint32_t BuildABot_lambda_7f379cf0_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
 // src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
-void BGSListForm_ForEachInList_lambda_7f379cf0(BGSListForm* owner, WalkVisitor* visitor)
+void BGSListForm::ForEachInList(WalkVisitor* visitor)
 {
-    WalkItem** it = owner->ArrayOfForms_iSize == 0 ? 0 : owner->ArrayOfForms_pBuffer;
-    WalkItem** end = owner->ArrayOfForms_iSize == 0 ? 0 : owner->ArrayOfForms_pBuffer + owner->ArrayOfForms_iSize;
+    WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
+    WalkItem** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (; it != end; ++it) {
         if (!BuildABot_lambda_7f379cf0_operator_call(visitor, *it)) {
             break;
@@ -8247,15 +8248,16 @@ struct BGSListForm {
     uint32_t ArrayOfForms_iAllocSize;   // 28
     uint32_t pad2C;      // 2C
     uint32_t ArrayOfForms_iSize;       // 30
+    void ForEachInList(WalkVisitor* visitor);
 };
 
 uint32_t BuildABot_lambda_c21c5f34_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
 // src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
-void BGSListForm_ForEachInList_lambda_c21c5f34(BGSListForm* owner, WalkVisitor* visitor)
+void BGSListForm::ForEachInList(WalkVisitor* visitor)
 {
-    WalkItem** it = owner->ArrayOfForms_iSize == 0 ? 0 : owner->ArrayOfForms_pBuffer;
-    WalkItem** end = owner->ArrayOfForms_iSize == 0 ? 0 : owner->ArrayOfForms_pBuffer + owner->ArrayOfForms_iSize;
+    WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
+    WalkItem** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (; it != end; ++it) {
         if (!BuildABot_lambda_c21c5f34_operator_call(visitor, *it)) {
             break;
@@ -8488,15 +8490,16 @@ struct BGSListForm {
     uint32_t ArrayOfForms_iAllocSize;   // 28
     uint32_t pad2C;      // 2C
     uint32_t ArrayOfForms_iSize;       // 30
+    void ForEachInList(WalkVisitor* visitor);
 };
 
 uint32_t BuildABot_lambda_f060e465_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
 // src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
-void BGSListForm_ForEachInList_lambda_f060e465(BGSListForm* owner, WalkVisitor* visitor)
+void BGSListForm::ForEachInList(WalkVisitor* visitor)
 {
-    WalkItem** it = owner->ArrayOfForms_iSize == 0 ? 0 : owner->ArrayOfForms_pBuffer;
-    WalkItem** end = owner->ArrayOfForms_iSize == 0 ? 0 : owner->ArrayOfForms_pBuffer + owner->ArrayOfForms_iSize;
+    WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
+    WalkItem** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (; it != end; ++it) {
         if (!BuildABot_lambda_f060e465_operator_call(visitor, *it)) {
             break;
@@ -8517,15 +8520,16 @@ struct BGSListForm {
     uint32_t ArrayOfForms_iAllocSize;   // 28
     uint32_t pad2C;      // 2C
     uint32_t ArrayOfForms_iSize;       // 30
+    void ForEachInList(WalkVisitor* visitor);
 };
 
 uint32_t BuildABot_lambda_f3564348_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
 // src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
-void BGSListForm_ForEachInList_lambda_f3564348(BGSListForm* owner, WalkVisitor* visitor)
+void BGSListForm::ForEachInList(WalkVisitor* visitor)
 {
-    WalkItem** it = owner->ArrayOfForms_iSize == 0 ? 0 : owner->ArrayOfForms_pBuffer;
-    WalkItem** end = owner->ArrayOfForms_iSize == 0 ? 0 : owner->ArrayOfForms_pBuffer + owner->ArrayOfForms_iSize;
+    WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
+    WalkItem** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (; it != end; ++it) {
         if (!BuildABot_lambda_f3564348_operator_call(visitor, *it)) {
             break;

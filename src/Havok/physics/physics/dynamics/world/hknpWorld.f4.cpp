@@ -6044,24 +6044,25 @@ struct hknpWorld {
     hknpBroadPhase* m_broadPhase;
     char pad180[0x510];
     hknpThreadSafetyCheck m_threadSafetyCheck;
+    void activateBodiesInAabb(const hkAabb16& aabb, uint32_t collisionFilterInfo, uint8_t broadphaseLayer);
 };
 
 void hknpWorld_activateBodies(hknpWorld*, const BodyIdArray&, uint8_t) throw();
 
 // Activates the bodies whose bounds overlap the box, for the given filter value and layer.
-void hknpWorld_activateBodiesInAabb_hkAabb16(hknpWorld* world, const hkAabb16& aabb, uint32_t collisionFilterInfo, uint8_t broadphaseLayer)
+void hknpWorld::activateBodiesInAabb(const hkAabb16& aabb, uint32_t collisionFilterInfo, uint8_t broadphaseLayer)
 {
-    WriteAccess writeAccess(world->m_threadSafetyCheck);
-    { ReadAccess readAccess(world->m_threadSafetyCheck); }
+    WriteAccess writeAccess(m_threadSafetyCheck);
+    { ReadAccess readAccess(m_threadSafetyCheck); }
     BodyIdArray bodyIds;
     Query query;
     query.aabb = aabb;
-    void* filter = world->getFilter();
-    query.bodies = world->bodies;
+    void* filter = getFilter();
+    query.bodies = bodies;
     query.filter = filter;
     query.filterInfo = collisionFilterInfo;
-    world->m_broadPhase->unk50(query, bodyIds);
-    hknpWorld_activateBodies(world, bodyIds, broadphaseLayer);
+    m_broadPhase->unk50(query, bodyIds);
+    hknpWorld_activateBodies(this, bodyIds, broadphaseLayer);
 }
 }   // namespace ns_hknpWorld_activateBodiesInAabb_uint
 

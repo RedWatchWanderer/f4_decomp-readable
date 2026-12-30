@@ -1087,15 +1087,16 @@ struct Store {
     BSNonReentrantSpinLock Lock;  // 0x08
     unsigned char pad1[0x264];
     unsigned int CurrentThread;   // 0x270
+    unsigned __int64 QSizePinned(unsigned int* apPtr);
 };
 
 // CompactingStore::Store::QSizePinned  src: PDB 1.10.155
-unsigned __int64 CompactingStore_Store_QSizePinned(Store* self, unsigned int* apPtr)
+unsigned __int64 Store::QSizePinned(unsigned int* apPtr)
 {
     unsigned __int64 result = 0;
     if (apPtr != nullptr)
     {
-        BSNonReentrantSpinLock* lock = &self->Lock;
+        BSNonReentrantSpinLock* lock = &Lock;
         for (unsigned int spinCount = 0;
              _InterlockedCompareExchange((long*)&lock->uiLock, 1, 0) != 0; )
         {
@@ -1108,9 +1109,9 @@ unsigned __int64 CompactingStore_Store_QSizePinned(Store* self, unsigned int* ap
                 Sleep(1);
         }
         _mm_mfence();
-        self->CurrentThread = (unsigned int)GetCurrentThreadId();
+        CurrentThread = (unsigned int)GetCurrentThreadId();
         result = apPtr[-4] & 0xFFFFFFFCu;
-        self->CurrentThread = 0;
+        CurrentThread = 0;
         if (lock != nullptr)
         {
             _mm_mfence();
@@ -1620,13 +1621,14 @@ void CompactingStore_Store_ProcessBatchDeallocate(void* store);
 struct Store {
     char unk000[0x298];
     unsigned long tlsIndex;  // 298
+    int EndBatchDeallocate();
 };
 
 // src: Windows import (TlsSetValue); CompactingStore_Store_ProcessBatchDeallocate, then clears this thread slot. Name unknown.
-int CompactingStore_Store_EndBatchDeallocate(Store* store)
+int Store::EndBatchDeallocate()
 {
-    CompactingStore_Store_ProcessBatchDeallocate(store);
-    return TlsSetValue(store->tlsIndex, 0);
+    CompactingStore_Store_ProcessBatchDeallocate(this);
+    return TlsSetValue(tlsIndex, 0);
 }
 }   // namespace ns_CompactingStore_Store_EndBatchDeallocate
 

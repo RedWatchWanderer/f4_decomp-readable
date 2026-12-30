@@ -549,12 +549,13 @@ struct hkbProjectAssetManager
 {
     uint8_t pad0[0xa8];
     void* m_scriptLoader; // +0xa8
+    void* accessScriptAssetLoader();
 };
 
 
-void* hkbProjectAssetManager_accessScriptAssetLoader(hkbProjectAssetManager* apArg1)
+void* hkbProjectAssetManager::accessScriptAssetLoader()
 {
-    return apArg1->m_scriptLoader;
+    return m_scriptLoader;
 }
 }   // namespace ns_hkbProjectAssetManager_accessScriptAssetLoader
 
@@ -1238,13 +1239,14 @@ struct hkbProjectAssetManager
 {
     uint8_t pad0[0x58];
     unsigned char m58; // +0x58
+    void getAnimationBindingSetInfo(void* apArg2);
 };
 
 void hkMapBase_getWithDefault_uint64(void*, void*, int);
 
-void hkbProjectAssetManager_getAnimationBindingSetInfo(hkbProjectAssetManager* apArg1, void* apArg2)
+void hkbProjectAssetManager::getAnimationBindingSetInfo(void* apArg2)
 {
-    hkMapBase_getWithDefault_uint64(&apArg1->m58, apArg2, 0);
+    hkMapBase_getWithDefault_uint64(&m58, apArg2, 0);
 }
 }   // namespace ns_hkbProjectAssetManager_getAnimationBindingSetInfo
 

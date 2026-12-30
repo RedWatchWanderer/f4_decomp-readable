@@ -730,15 +730,16 @@ namespace ns_GameScript_Internal_StatsEventList_Unregister {
 struct StatsEventList {
     void* unk00;   // 00
     char list[8];  // 08
+    void* Unregister(void* item);
 };
 
 void* BSTArray_ConditionalRemove_lambda_ef217828(void* list, void** item, bool flag);
 
 // src: reasoned; passes the address of its second argument to BSTArray_ConditionalRemove_lambda_ef217828 for the list at +8. Name unknown.
-void* GameScript_Internal_StatsEventList_Unregister(StatsEventList* owner, void* item)
+void* StatsEventList::Unregister(void* item)
 {
     void* local = item;
-    return BSTArray_ConditionalRemove_lambda_ef217828(owner->list, &local, true);
+    return BSTArray_ConditionalRemove_lambda_ef217828(list, &local, true);
 }
 }   // namespace ns_GameScript_Internal_StatsEventList_Unregister
 
@@ -757,12 +758,13 @@ void* BSTArray_ConditionalRemove_lambda_1c5c8b85(void* list, const Item& item, b
 struct StatsEventList {
     void* unk00;   // 00
     char list[8];  // 08
+    void* DispatchEvents(void* first, int second, void* third);
 };
 
 // src: reasoned; adds an item built from the three values to the +8 list. Name unknown.
-void* GameScript_Internal_StatsEventList_DispatchEvents(StatsEventList* owner, void* first, int second, void* third)
+void* StatsEventList::DispatchEvents(void* first, int second, void* third)
 {
-    return BSTArray_ConditionalRemove_lambda_1c5c8b85(owner->list, Item(first, second, third), true);
+    return BSTArray_ConditionalRemove_lambda_1c5c8b85(list, Item(first, second, third), true);
 }
 }   // namespace ns_GameScript_Internal_StatsEventList_DispatchEvents
 
@@ -2232,6 +2234,8 @@ public:
     virtual void Slot3B();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
+public:
+    void PostErrorToLogger(char* text, uint32_t flags);
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_256019cf_vftable;
@@ -2241,14 +2245,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_256019cf(IVirtualMachine* target, char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_256019cf_vftable;
     message.text = text;
     BSFixedString_ctor(&message.name);
-    target->Report(&message, flags);
+    Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }

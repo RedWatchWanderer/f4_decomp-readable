@@ -1230,6 +1230,7 @@ struct MsgFormat
     uint8_t depth;  // 0x09
     uint8_t pad0a[0x1e0 - 0xa];
     ScratchArena arena;  // 0x1e0
+    void FormatD1(const uint32_t* kind);
 };
 
 bool Scaleform_MsgFormat_NextFormatter(MsgFormat* builder);
@@ -1237,15 +1238,15 @@ Node* Scaleform_LongFormatter_ctor_MsgFormat_long(void* memory, MsgFormat* build
 void Scaleform_MsgFormat_Bind(MsgFormat* builder, Node* node, bool attach);
 
 // Creates and attaches one node per pending entry, then counts one more level.
-void Scaleform_MsgFormat_FormatD1_long(MsgFormat* builder, const uint32_t* kind)
+void MsgFormat::FormatD1(const uint32_t* kind)
 {
-    while (Scaleform_MsgFormat_NextFormatter(builder))
+    while (Scaleform_MsgFormat_NextFormatter(this))
     {
-        void* memory = builder->arena.Allocate(0x60);
-        Node* node = memory ? Scaleform_LongFormatter_ctor_MsgFormat_long(memory, builder, *kind) : 0;
-        Scaleform_MsgFormat_Bind(builder, node, true);
+        void* memory = arena.Allocate(0x60);
+        Node* node = memory ? Scaleform_LongFormatter_ctor_MsgFormat_long(memory, this, *kind) : 0;
+        Scaleform_MsgFormat_Bind(this, node, true);
     }
-    ++builder->depth;
+    ++depth;
 }
 }   // namespace ns_Scaleform_MsgFormat_FormatD1_long
 

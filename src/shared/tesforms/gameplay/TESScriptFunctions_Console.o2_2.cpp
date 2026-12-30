@@ -5614,6 +5614,7 @@ struct OutputInfoStream {
     uint32_t unk218;
     uint32_t unk21c;
     uint32_t uiPos;
+    uint64_t DoWrite(const uint8_t* data, uint64_t count);
 };
 
 uint32_t BSSystemFile_DoWrite(uint32_t* state, uint8_t* buffer, uint32_t size, uint64_t* out);
@@ -5625,21 +5626,21 @@ static inline void applyFlushResult(uint32_t* state, uint32_t* length, uint32_t 
     *length = 0;
 }
 
-uint64_t OutputInfoStream_DoWrite(OutputInfoStream* writer, const uint8_t* data, uint64_t count)
+uint64_t OutputInfoStream::DoWrite(const uint8_t* data, uint64_t count)
 {
     uint64_t index = 0;
-    uint8_t* dest = writer->buffer + writer->uiPos;
+    uint8_t* dest = buffer + uiPos;
 
     while (count != 0) {
         --count;
-        if (writer->uiPos == 0x200) {
+        if (uiPos == 0x200) {
             uint64_t out = 0;
-            uint32_t result = BSSystemFile_DoWrite(&writer->File_uiFlags, writer->buffer, 0x200, &out);
-            applyFlushResult(&writer->File_uiFlags, &writer->uiPos, result);
+            uint32_t result = BSSystemFile_DoWrite(&File_uiFlags, buffer, 0x200, &out);
+            applyFlushResult(&File_uiFlags, &uiPos, result);
         }
         *dest++ = data[index];
         ++index;
-        ++writer->uiPos;
+        ++uiPos;
     }
 
     return index;
@@ -5879,10 +5880,11 @@ struct NiTexture {
     uint64_t unk18;
     uint64_t m_pkPrev;
     void* m_pkNext;
+    void* GetListNext();
 };
 
-void* NiTexture_GetListNext(NiTexture* self) {
-    return self->m_pkNext;
+void* NiTexture::GetListNext() {
+    return m_pkNext;
 }
 }   // namespace ns_NiTexture_GetListNext
 
@@ -5918,12 +5920,13 @@ struct IMovementState
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
+    void GetLookingHeight();
 };
 
 
-void IMovementState_GetLookingHeight(IMovementState* apArg1)
+void IMovementState::GetLookingHeight()
 {
-    apArg1->vf16();
+    vf16();
 }
 }   // namespace ns_IMovementState_GetLookingHeight
 
@@ -5932,10 +5935,11 @@ namespace ns_NiRTTI_GetName {
 // Stand-in for the pointed-to type until include/ defines it.
 struct NiRTTI {
     uint64_t m_pcName;
+    uint64_t GetName();
 };
 
 // Reads the value through argument 1.
-uint64_t NiRTTI_GetName(NiRTTI* p) { return p->m_pcName; }
+uint64_t NiRTTI::GetName() { return m_pcName; }
 }   // namespace ns_NiRTTI_GetName
 
 // @f4 0x14054f0a0
@@ -5944,10 +5948,11 @@ struct NiTexture {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
+    void* GetName();
 };
 
-void* NiTexture_GetName(NiTexture* self) {
-    return &self->unk10;
+void* NiTexture::GetName() {
+    return &unk10;
 }
 }   // namespace ns_NiTexture_GetName
 
@@ -6085,10 +6090,11 @@ struct TESQuestStageItem {
     uint64_t m_pNextQuest;
     uint64_t unk10;
     void* m_pOwner;
+    void* GetOwner();
 };
 
-void* TESQuestStageItem_GetOwner(TESQuestStageItem* self) {
-    return self->m_pOwner;
+void* TESQuestStageItem::GetOwner() {
+    return m_pOwner;
 }
 }   // namespace ns_TESQuestStageItem_GetOwner
 
@@ -6155,8 +6161,10 @@ uint8_t TESTopic_GetShowConversationStats()
 
 // @f4 0x14054f200
 namespace ns_NiLight_GetSpecularColor {
-struct NiLight { char m_pad[1]; };
-NiLight* NiLight_GetSpecularColor(NiLight* self) { return (NiLight*)(self + 0x138); }
+    struct NiLight { char m_pad[1];
+    NiLight* GetSpecularColor();
+};
+NiLight* NiLight::GetSpecularColor() { return (NiLight*)(this + 0x138); }
 }   // namespace ns_NiLight_GetSpecularColor
 
 // @f4 0x14054f210
@@ -6619,10 +6627,11 @@ struct Renderer {
     uint64_t unk40;
     uint32_t OpacityAlpha;
     uint8_t bEnabled;
+    unsigned int QEnabled();
 };
 
-unsigned int Interface3D_Renderer_QEnabled(Renderer* self) {
-    return self->bEnabled;
+unsigned int Renderer::QEnabled() {
+    return bEnabled;
 }
 }   // namespace ns_Interface3D_Renderer_QEnabled
 
@@ -6636,10 +6645,11 @@ struct TESCamera {
     uint64_t spCameraRoot;
     uint64_t spCurrentState;
     uint8_t bEnabled;
+    unsigned int QEnabled();
 };
 
-unsigned int TESCamera_QEnabled(TESCamera* self) {
-    return self->bEnabled;
+unsigned int TESCamera::QEnabled() {
+    return bEnabled;
 }
 }   // namespace ns_TESCamera_QEnabled
 
@@ -6649,16 +6659,19 @@ namespace ns_BGSStoryEventManager_QEventCount {
 struct BGSStoryEventManager {
     uint8_t unknown0[16];
     int RegisteredEventArray_iSize;
+    int QEventCount();
 };
 
 // Reads the value through argument 1.
-int BGSStoryEventManager_QEventCount(BGSStoryEventManager* p) { return p->RegisteredEventArray_iSize; }
+int BGSStoryEventManager::QEventCount() { return RegisteredEventArray_iSize; }
 }   // namespace ns_BGSStoryEventManager_QEventCount
 
 // @f4 0x14054fa00
 namespace ns_ShadowSceneNode_QEyePosition {
-struct ShadowSceneNode { char m_pad[1]; };
-ShadowSceneNode* ShadowSceneNode_QEyePosition(ShadowSceneNode* self) { return (ShadowSceneNode*)((char*)self + 0x30c); }
+    struct ShadowSceneNode { char m_pad[1];
+    ShadowSceneNode* QEyePosition();
+};
+ShadowSceneNode* ShadowSceneNode::QEyePosition() { return (ShadowSceneNode*)((char*)this + 0x30c); }
 }   // namespace ns_ShadowSceneNode_QEyePosition
 
 // @f4 0x14054fa10
@@ -6708,9 +6721,10 @@ namespace ns_ForceReloadLoadingTask_QHeldActor {
 struct ForceReloadLoadingTask {
     char m_pad_0x0[0x318];
     void* rActor;
+    void* QHeldActor();
 };
 
-void* ForceReloadLoadingTask_QHeldActor(ForceReloadLoadingTask* self) { return self->rActor; }
+void* ForceReloadLoadingTask::QHeldActor() { return rActor; }
 }   // namespace ns_ForceReloadLoadingTask_QHeldActor
 
 // @f4 0x14054fa70
@@ -6718,9 +6732,10 @@ namespace ns_BGSCharacterMorph_FacialBoneRegion_QID {
 struct FacialBoneRegion {
     char m_pad[0x88];
     int uiID;
+    int QID();
 };
 
-int BGSCharacterMorph_FacialBoneRegion_QID(FacialBoneRegion* self) { return self->uiID; }
+int FacialBoneRegion::QID() { return uiID; }
 }   // namespace ns_BGSCharacterMorph_FacialBoneRegion_QID
 
 // @f4 0x14054fa80
@@ -7144,10 +7159,11 @@ namespace ns_BSResourceNiBinaryStream_QLastError {
 struct BSResourceNiBinaryStream {
     uint8_t unknown0[40];
     int eLastError;
+    int QLastError();
 };
 
 // Reads the value through argument 1.
-int BSResourceNiBinaryStream_QLastError(BSResourceNiBinaryStream* p) { return p->eLastError; }
+int BSResourceNiBinaryStream::QLastError() { return eLastError; }
 }   // namespace ns_BSResourceNiBinaryStream_QLastError
 
 // @f4 0x14054fd80
@@ -7214,17 +7230,20 @@ namespace ns_BSScript_PropertyGroupInfo_QName {
 struct PropertyGroupInfo {
     uint64_t unk00;
     uint8_t unk08;
+    void* QName();
 };
 
-void* BSScript_PropertyGroupInfo_QName(PropertyGroupInfo* self) {
-    return &self->unk08;
+void* PropertyGroupInfo::QName() {
+    return &unk08;
 }
 }   // namespace ns_BSScript_PropertyGroupInfo_QName
 
 // @f4 0x14054fe40
 namespace ns_Interface3D_Renderer_QName {
-struct Renderer { char m_pad[1]; };
-Renderer* Interface3D_Renderer_QName(Renderer* self) { return (Renderer*)((char*)self + 0x208); }
+    struct Renderer { char m_pad[1];
+    Renderer* QName();
+};
+Renderer* Renderer::QName() { return (Renderer*)((char*)this + 0x208); }
 }   // namespace ns_Interface3D_Renderer_QName
 
 // @f4 0x14054fe50
@@ -7239,12 +7258,13 @@ struct ObjectTypeInfo
 	unsigned int u48;
 	char pad4c[0x4];
 	unsigned __int64 pData;
+    unsigned __int64 QNamedStates();
 };
 
-unsigned __int64 BSScript_ObjectTypeInfo_QNamedStates(ObjectTypeInfo* apThis)
+unsigned __int64 ObjectTypeInfo::QNamedStates()
 {
 
-	return apThis->pData + (((((((((unsigned __int64)((unsigned int)((unsigned __int64)apThis->u44 >> 0xa) & 0x3ff) * 3) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u40 >> 8) & 0x3ff)) + (unsigned __int64)(apThis->u44 & 0x3ff)) * 3) + (unsigned __int64)(apThis->u48 & 0x7ff)) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u44 >> 0x14) & 0x1ff)) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u40 >> 3) & 0x1f)) * 8);
+	return pData + (((((((((unsigned __int64)((unsigned int)((unsigned __int64)u44 >> 0xa) & 0x3ff) * 3) + (unsigned __int64)((unsigned int)((unsigned __int64)u40 >> 8) & 0x3ff)) + (unsigned __int64)(u44 & 0x3ff)) * 3) + (unsigned __int64)(u48 & 0x7ff)) + (unsigned __int64)((unsigned int)((unsigned __int64)u44 >> 0x14) & 0x1ff)) + (unsigned __int64)((unsigned int)((unsigned __int64)u40 >> 3) & 0x1f)) * 8);
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_QNamedStates
 
@@ -7274,10 +7294,11 @@ namespace ns_BSScript_PropertyTypeInfo_QPermissions {
 struct PropertyTypeInfo {
     uint8_t unknown0[24];
     int ePermissions;
+    int QPermissions();
 };
 
 // Reads the value through argument 1.
-int BSScript_PropertyTypeInfo_QPermissions(PropertyTypeInfo* p) { return p->ePermissions; }
+int PropertyTypeInfo::QPermissions() { return ePermissions; }
 }   // namespace ns_BSScript_PropertyTypeInfo_QPermissions
 
 // @f4 0x14054ff00
@@ -7415,10 +7436,11 @@ struct Object {
     uint64_t unk00;
     uint64_t pType;
     uint8_t unk10;
+    void* QState();
 };
 
-void* BSScript_Object_QState(Object* self) {
-    return &self->unk10;
+void* Object::QState() {
+    return &unk10;
 }
 }   // namespace ns_BSScript_Object_QState
 
@@ -7433,12 +7455,13 @@ struct ObjectTypeInfo
 	unsigned int u44;
 	char pad48[0x8];
 	unsigned __int64 pData;
+    unsigned __int64 QStaticFunctions();
 };
 
-unsigned __int64 BSScript_ObjectTypeInfo_QStaticFunctions(ObjectTypeInfo* apThis)
+unsigned __int64 ObjectTypeInfo::QStaticFunctions()
 {
 
-	return apThis->pData + (((((((unsigned __int64)((unsigned int)((unsigned __int64)apThis->u44 >> 0xa) & 0x3ff) * 3) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u40 >> 8) & 0x3ff)) + (unsigned __int64)(apThis->u44 & 0x3ff)) * 3) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u40 >> 3) & 0x1f)) * 8);
+	return pData + (((((((unsigned __int64)((unsigned int)((unsigned __int64)u44 >> 0xa) & 0x3ff) * 3) + (unsigned __int64)((unsigned int)((unsigned __int64)u40 >> 8) & 0x3ff)) + (unsigned __int64)(u44 & 0x3ff)) * 3) + (unsigned __int64)((unsigned int)((unsigned __int64)u40 >> 3) & 0x1f)) * 8);
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_QStaticFunctions
 
@@ -7469,10 +7492,11 @@ namespace ns_ActionOutput_QTargetAnimEvent {
 struct ActionOutput {
     uint64_t AnimEvent;
     uint8_t unk08;
+    void* QTargetAnimEvent();
 };
 
-void* ActionOutput_QTargetAnimEvent(ActionOutput* self) {
-    return &self->unk08;
+void* ActionOutput::QTargetAnimEvent() {
+    return &unk08;
 }
 }   // namespace ns_ActionOutput_QTargetAnimEvent
 
@@ -7510,10 +7534,11 @@ namespace ns_BSTreeManager_QTreesEnabled {
 struct BSTreeManager {
     uint8_t unk00;
     uint8_t bTreesEnabled;
+    unsigned int QTreesEnabled();
 };
 
-unsigned int BSTreeManager_QTreesEnabled(BSTreeManager* self) {
-    return self->bTreesEnabled;
+unsigned int BSTreeManager::QTreesEnabled() {
+    return bTreesEnabled;
 }
 }   // namespace ns_BSTreeManager_QTreesEnabled
 
@@ -7612,10 +7637,11 @@ struct ActiveEffect
     unsigned __int64 unk80;
     unsigned int eConditionStatus;
     unsigned short usUniqueID;
+    unsigned short QUniqueID() const;
 };
-unsigned short ActiveEffect_QUniqueID(const ActiveEffect* record)
+unsigned short ActiveEffect::QUniqueID() const
 {
-    return record->usUniqueID;
+    return usUniqueID;
 }
 }   // namespace ns_ActiveEffect_QUniqueID
 
@@ -7650,10 +7676,11 @@ struct ObjectTypeInfo {
     uint64_t unk40;
     uint64_t unk48;
     void* pData;
+    void* QUserFlags();
 };
 
-void* BSScript_ObjectTypeInfo_QUserFlags(ObjectTypeInfo* self) {
-    return self->pData;
+void* ObjectTypeInfo::QUserFlags() {
+    return pData;
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_QUserFlags
 
@@ -7773,12 +7800,13 @@ struct ObjectTypeInfo
 	unsigned int u48;
 	char pad4c[0x4];
 	unsigned __int64 pData;
+    unsigned __int64 QVariableUserFlags();
 };
 
-unsigned __int64 BSScript_ObjectTypeInfo_QVariableUserFlags(ObjectTypeInfo* apThis)
+unsigned __int64 ObjectTypeInfo::QVariableUserFlags()
 {
 
-	return apThis->pData + ((((((((((unsigned __int64)((unsigned int)((unsigned __int64)apThis->u44 >> 0xa) & 0x3ff) * 3) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u40 >> 8) & 0x3ff)) + (unsigned __int64)(apThis->u44 & 0x3ff)) * 3) + ((unsigned __int64)((unsigned int)((unsigned __int64)apThis->u48 >> 0xb) & 0x7f) * 2)) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u44 >> 0x14) & 0x1ff)) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u40 >> 3) & 0x1f)) + (unsigned __int64)(apThis->u48 & 0x7ff)) * 8);
+	return pData + ((((((((((unsigned __int64)((unsigned int)((unsigned __int64)u44 >> 0xa) & 0x3ff) * 3) + (unsigned __int64)((unsigned int)((unsigned __int64)u40 >> 8) & 0x3ff)) + (unsigned __int64)(u44 & 0x3ff)) * 3) + ((unsigned __int64)((unsigned int)((unsigned __int64)u48 >> 0xb) & 0x7f) * 2)) + (unsigned __int64)((unsigned int)((unsigned __int64)u44 >> 0x14) & 0x1ff)) + (unsigned __int64)((unsigned int)((unsigned __int64)u40 >> 3) & 0x1f)) + (unsigned __int64)(u48 & 0x7ff)) * 8);
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_QVariableUserFlags
 
@@ -7817,12 +7845,13 @@ struct TESQuest
 {
 	char pad00[0xf4];
 	unsigned short data_usFlags;
+    unsigned int QWantDormant();
 };
 
-unsigned int TESQuest_QWantDormant(TESQuest* apThis)
+unsigned int TESQuest::QWantDormant()
 {
 
-	return (apThis->data_usFlags >> 0xe) & 1;
+	return (data_usFlags >> 0xe) & 1;
 }
 }   // namespace ns_TESQuest_QWantDormant
 
@@ -7901,10 +7930,11 @@ struct ShadowSceneNode
     unsigned int AverageLightPos_z;
     unsigned short unk224;
     unsigned char bWireframe;
+    unsigned char QWireframe() const;
 };
-unsigned char ShadowSceneNode_QWireframe(const ShadowSceneNode* record)
+unsigned char ShadowSceneNode::QWireframe() const
 {
-    return record->bWireframe;
+    return bWireframe;
 }
 }   // namespace ns_ShadowSceneNode_QWireframe
 
@@ -7917,10 +7947,11 @@ struct Main {
     uint64_t unk18;
     uint32_t uiLocalMapRenderDelay;
     uint8_t bQuitGame;
+    void QuitGame();
 };
 
-void Main_QuitGame(Main* self) {
-    self->bQuitGame = 1;
+void Main::QuitGame() {
+    bQuitGame = 1;
 }
 }   // namespace ns_Main_QuitGame
 
@@ -8368,23 +8399,24 @@ struct BSPortalGraph
     ListNode* lOccluderList_m_pkHead;
     uint64_t lOccluderList_m_pkTail;
     uint32_t lOccluderList_m_kAllocator;
+    void RemoveAllOccluders();
 };
 
 extern "C" void BSPointerAllocator_Deallocate(uint32_t* value, ListNode* node);
 
-void BSPortalGraph_RemoveAllOccluders(BSPortalGraph* object)
+void BSPortalGraph::RemoveAllOccluders()
 {
-    ListNode* node = object->lOccluderList_m_pkHead;
+    ListNode* node = lOccluderList_m_pkHead;
     while (node)
     {
         ListNode* current = node;
         node = current->next;
         current->unknown010 = 0;
-        BSPointerAllocator_Deallocate(&object->lOccluderList_m_kAllocator, current);
+        BSPointerAllocator_Deallocate(&lOccluderList_m_kAllocator, current);
     }
-    object->lOccluderList_m_kAllocator = 0;
-    object->lOccluderList_m_pkHead = nullptr;
-    object->lOccluderList_m_pkTail = 0;
+    lOccluderList_m_kAllocator = 0;
+    lOccluderList_m_pkHead = nullptr;
+    lOccluderList_m_pkTail = 0;
 }
 }   // namespace ns_BSPortalGraph_RemoveAllOccluders
 
@@ -8455,14 +8487,15 @@ struct BSInputEnableLayer;
 struct BSInputEnableLayer
 {
 	unsigned int uiLayerID;
+    void Reset();
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_ResetLayer(unsigned __int64, unsigned int);
 
-void BSInputEnableLayer_Reset(BSInputEnableLayer* apThis)
+void BSInputEnableLayer::Reset()
 {
-	BSInputEnableManager_ResetLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apThis->uiLayerID);
+	BSInputEnableManager_ResetLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, uiLayerID);
 }
 }   // namespace ns_BSInputEnableLayer_Reset
 
@@ -8573,15 +8606,16 @@ struct OutputInfoStream
 {
     char pad000[0x210];
     unsigned int File_uiFlags;  // 0x210
+    void Seek(int64_t aOffset);
 };
 
 // Seeks and keeps the high flag bit.
 // src: reasoned name
-void OutputInfoStream_Seek(OutputInfoStream* self, int64_t aOffset)
+void OutputInfoStream::Seek(int64_t aOffset)
 {
     int64_t newPosition;
-    int result = BSSystemFile_DoSeek(&self->File_uiFlags, aOffset, 1, &newPosition);
-    self->File_uiFlags = (self->File_uiFlags & 0x80000000) | result;
+    int result = BSSystemFile_DoSeek(&File_uiFlags, aOffset, 1, &newPosition);
+    File_uiFlags = (File_uiFlags & 0x80000000) | result;
 }
 }   // namespace ns_OutputInfoStream_Seek
 
@@ -8999,9 +9033,10 @@ namespace ns_BSFaceGenManager_SetUseEmotions {
 struct BSFaceGenManager {
     char m_pad[0x34a4];
     unsigned char bEmotions;
+    void SetUseEmotions(unsigned char v);
 };
 
-void BSFaceGenManager_SetUseEmotions(BSFaceGenManager* self, unsigned char v) { self->bEmotions = v; }
+void BSFaceGenManager::SetUseEmotions(unsigned char v) { bEmotions = v; }
 }   // namespace ns_BSFaceGenManager_SetUseEmotions
 
 // @f4 0x140551620
@@ -9009,9 +9044,10 @@ namespace ns_BSFaceGenManager_SetUseProceduralEyeBlinking {
 struct BSFaceGenManager {
     char m_pad[0x34f0];
     unsigned char bUseProceduralEyeBlinking;
+    void SetUseProceduralEyeBlinking(unsigned char v);
 };
 
-void BSFaceGenManager_SetUseProceduralEyeBlinking(BSFaceGenManager* self, unsigned char v) { self->bUseProceduralEyeBlinking = v; }
+void BSFaceGenManager::SetUseProceduralEyeBlinking(unsigned char v) { bUseProceduralEyeBlinking = v; }
 }   // namespace ns_BSFaceGenManager_SetUseProceduralEyeBlinking
 
 // @f4 0x140551630
@@ -9059,11 +9095,12 @@ struct BSTreeManager
     unsigned __int64 unk60;
     unsigned __int64 unk68;
     unsigned __int64 kWindDir;
+    void SetWindDirection(const unsigned __int64* source);
 };
 
-void BSTreeManager_SetWindDirection(BSTreeManager* destination, const unsigned __int64* source)
+void BSTreeManager::SetWindDirection(const unsigned __int64* source)
 {
-    destination->kWindDir = *source;
+    kWindDir = *source;
 }
 }   // namespace ns_BSTreeManager_SetWindDirection
 
@@ -9072,9 +9109,10 @@ namespace ns_ShadowSceneNode_SetWireframe {
 struct ShadowSceneNode {
     char m_pad[0x226];
     unsigned char bWireframe;
+    void SetWireframe(unsigned char v);
 };
 
-void ShadowSceneNode_SetWireframe(ShadowSceneNode* self, unsigned char v) { self->bWireframe = v; }
+void ShadowSceneNode::SetWireframe(unsigned char v) { bWireframe = v; }
 }   // namespace ns_ShadowSceneNode_SetWireframe
 
 // @f4 0x140551690

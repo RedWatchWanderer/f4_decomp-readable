@@ -679,6 +679,7 @@ struct EventRegistrationObjectList
     uint64_t unk00;                  // 0x00
     uint64_t unk08;                  // 0x08
     Table table;           // 0x10
+    bool RemoveRegistration(const uint64_t* key);
 };
 
 // Hashes a 64-bit key.
@@ -688,9 +689,9 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(Table
                    uint8_t* removed);
 
 // Removes key from the owner's table.
-bool GameScript_Internal_EventRegistrationObjectList_RemoveRegistration(EventRegistrationObjectList* owner, const uint64_t* key)
+bool EventRegistrationObjectList::RemoveRegistration(const uint64_t* key)
 {
-    Table* table = &owner->table;
+    Table* table = &this->table;
     uint8_t removed;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
@@ -4499,6 +4500,8 @@ public:
     virtual void Slot3B();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
+public:
+    void PostErrorToLogger(char* text, uint32_t flags);
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_4cddb4c3_vftable;
@@ -4508,14 +4511,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_4cddb4c3(IVirtualMachine* target, char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_4cddb4c3_vftable;
     message.text = text;
     BSFixedString_ctor(&message.name);
-    target->Report(&message, flags);
+    Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -6583,6 +6586,7 @@ struct EventRegistrationObjectList
     uint64_t unk00;                  // 0x00
     uint64_t unk08;                  // 0x08
     LocalTable table;           // 0x10
+    bool RemoveAllRegistrations(const uint64_t* key);
 };
 
 // Hashes a 64-bit key.
@@ -6591,9 +6595,9 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(Table*,TableEntry*,uint32_t,const uint64_t*,uint8_t*);
 
 // Removes key from the owner's table.
-bool GameScript_Internal_EventRegistrationObjectList_RemoveAllRegistrations(EventRegistrationObjectList* owner, const uint64_t* key)
+bool EventRegistrationObjectList::RemoveAllRegistrations(const uint64_t* key)
 {
-    LocalTable* table = &owner->table;
+    LocalTable* table = &this->table;
     uint8_t removed;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *key, 0);

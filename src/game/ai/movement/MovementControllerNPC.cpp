@@ -827,6 +827,7 @@ struct MovementControllerNPC
     virtual void vf1();
     virtual void vf2();
     virtual Object2* vf3(void*);
+    void SetCrippled(unsigned char apArg2);
 };
 
 struct Object2
@@ -843,7 +844,7 @@ void* BSFixedString_ctor_char(void*, const char*);
 void* atexit_atonexit(void (*)());
 void atexit_IMovementSetSprinting_QClassType_typeString();
 
-void MovementControllerNPC_SetCrippled(MovementControllerNPC* apArg1, unsigned char apArg2)
+void MovementControllerNPC::SetCrippled(unsigned char apArg2)
 {
     if ((IMovementSetSprinting_QClassType_local_static_guard & 1) == 0)
     {
@@ -851,7 +852,7 @@ void MovementControllerNPC_SetCrippled(MovementControllerNPC* apArg1, unsigned c
         BSFixedString_ctor_char(IMovementSetSprinting_QClassType_typeString, "IMovementSetSprinting");
         atexit_atonexit(atexit_IMovementSetSprinting_QClassType_typeString);
     }
-    Object2* result3 = apArg1->vf3(IMovementSetSprinting_QClassType_typeString);
+    Object2* result3 = vf3(IMovementSetSprinting_QClassType_typeString);
     if (result3 != 0)
     {
         result3->vf3(apArg2);
@@ -1381,13 +1382,14 @@ struct MovementControllerNPC {
     BSSpinLock lock;
     uint8_t sub158[0x18];
     uint8_t sub170[8];
+    bool ClearPendingMessagesOfType(uint32_t val);
 };
 
 extern "C" bool RemoveMessagesOfType_BSTArrayHeapAllocator(void* a, uint32_t b, void* c);
 
-bool MovementControllerNPC_ClearPendingMessagesOfType(MovementControllerNPC* self, uint32_t val) {
-    LockGuard guard(&self->lock);
-    return RemoveMessagesOfType_BSTArrayHeapAllocator(self->sub158, val, self->sub170);
+bool MovementControllerNPC::ClearPendingMessagesOfType(uint32_t val) {
+    LockGuard guard(&lock);
+    return RemoveMessagesOfType_BSTArrayHeapAllocator(sub158, val, sub170);
 }
 }   // namespace ns_MovementControllerNPC_ClearPendingMessagesOfType
 
@@ -2600,16 +2602,17 @@ struct MovementControllerNPC
 {
     char pad[0x198];
     uint32_t eMovementType;
+    void DoSetStaticPathing();
 };
 
 extern void* BSTSingletonExplicit_pInstanceS_ActiveSetForStaticPathDescription;
 
 bool MovementControllerAI_ActivateSet(MovementControllerNPC* self, void* arg);
 
-void MovementControllerNPC_DoSetStaticPathing(MovementControllerNPC* self)
+void MovementControllerNPC::DoSetStaticPathing()
 {
-    if (MovementControllerAI_ActivateSet(self, BSTSingletonExplicit_pInstanceS_ActiveSetForStaticPathDescription))
-        self->eMovementType = 0xc;
+    if (MovementControllerAI_ActivateSet(this, BSTSingletonExplicit_pInstanceS_ActiveSetForStaticPathDescription))
+        eMovementType = 0xc;
 }
 }   // namespace ns_MovementControllerNPC_DoSetStaticPathing
 
@@ -7877,10 +7880,11 @@ struct MovementControllerAI
     int unk38;
     int unk3c;
     int spAgentsA_iSize;
+    int QAgentCount() const;
 };
-int MovementControllerAI_QAgentCount(const MovementControllerAI* record)
+int MovementControllerAI::QAgentCount() const
 {
-    return record->spAgentsA_iSize;
+    return spAgentsA_iSize;
 }
 }   // namespace ns_MovementControllerAI_QAgentCount
 
@@ -7931,10 +7935,11 @@ struct MovementControllerAI
     int unk20;
     int unk24;
     int spArbitersA_iSize;
+    int QArbiterCount() const;
 };
-int MovementControllerAI_QArbiterCount(const MovementControllerAI* record)
+int MovementControllerAI::QArbiterCount() const
 {
-    return record->spArbitersA_iSize;
+    return spArbitersA_iSize;
 }
 }   // namespace ns_MovementControllerAI_QArbiterCount
 

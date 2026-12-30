@@ -4061,9 +4061,10 @@ namespace ns_NVFlex_CollisionGeometryCache_NumShapes {
 struct CollisionGeometryCache {
     char m_pad[0x100];
     int shapeFlags_iSize;
+    int NumShapes();
 };
 
-int NVFlex_CollisionGeometryCache_NumShapes(CollisionGeometryCache* self) { return self->shapeFlags_iSize; }
+int CollisionGeometryCache::NumShapes() { return shapeFlags_iSize; }
 }   // namespace ns_NVFlex_CollisionGeometryCache_NumShapes
 
 // @f4 0x14025bcc0
@@ -4077,10 +4078,11 @@ namespace ns_NVFlex_PinnedArrayAllocator_QBuffer {
 // Stand-in for the pointed-to type until include/ defines it.
 struct PinnedArrayAllocator {
     uint64_t pBuffer;
+    uint64_t QBuffer();
 };
 
 // Reads the value through argument 1.
-uint64_t NVFlex_PinnedArrayAllocator_QBuffer(PinnedArrayAllocator* p) { return p->pBuffer; }
+uint64_t PinnedArrayAllocator::QBuffer() { return pBuffer; }
 }   // namespace ns_NVFlex_PinnedArrayAllocator_QBuffer
 
 // @f4 0x14025bce0

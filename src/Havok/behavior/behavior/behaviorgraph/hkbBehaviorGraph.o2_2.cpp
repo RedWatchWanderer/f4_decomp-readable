@@ -428,6 +428,7 @@ struct hkbBehaviorGraph
 {
     uint8_t pad0[0xe0];
     Object2* m_activeNodes;
+    void updateSyncOnActiveNodesImplementation(hkbContext* apArg2);
 };
 
 struct Object2
@@ -513,17 +514,17 @@ void hkStringPtr_ctor(void*);
 void hkStringPtr_dtor(void*);
 void* hkbGeneratorSyncInfo_ctor(void*);
 
-void hkbBehaviorGraph_updateSyncOnActiveNodesImplementation_1(hkbBehaviorGraph* apArg1, hkbContext* apArg2)
+void hkbBehaviorGraph::updateSyncOnActiveNodesImplementation(hkbContext* apArg2)
 {
     __int64 errorString;
     hkStringPtr_ctor(&errorString);
-    int count = apArg1->m_activeNodes->m8;
+    int count = m_activeNodes->m8;
     int index = 0;
     if (count > 0)
     {
         do
         {
-            Object3* node = (Object3*)((void**)apArg1->m_activeNodes->m0)[index];
+            Object3* node = (Object3*)((void**)m_activeNodes->m0)[index];
             if (((uint8_t)(((uint32_t)node->m3c) >> 1) & 1) != 0)
             {
                 Object5* clone = node->m8;

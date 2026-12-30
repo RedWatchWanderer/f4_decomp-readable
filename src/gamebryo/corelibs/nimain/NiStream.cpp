@@ -68,20 +68,21 @@ struct NiStream {
     char pad354[4];       // 0x354
     char obj358[0x20];    // 0x358
     char obj378[0x40];    // 0x378
+    void RemoveAllObjects();
 };
 
-void NiStream_RemoveAllObjects(NiStream* ctx)
+void NiStream::RemoveAllObjects()
 {
     EnterCriticalSection(&NiStream_ms_kCleanupCriticalSection);
-    NiTLargeArray_RemoveAll(&ctx->obj358);
-    NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_RemoveAll(&ctx->obj378);
+    NiTLargeArray_RemoveAll(&obj358);
+    NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_RemoveAll(&obj378);
 
-    for (uint32_t i = 0; i < ctx->count; ++i) {
-        ctx->array[i] = 0;
+    for (uint32_t i = 0; i < count; ++i) {
+        array[i] = 0;
     }
 
-    ctx->count = 0;
-    ctx->field_350 = 0;
+    count = 0;
+    field_350 = 0;
 
     LeaveCriticalSection(&NiStream_ms_kCleanupCriticalSection);
 }
@@ -824,6 +825,7 @@ struct NiStream
     void** m_kObjects;      // 0x320 (NiTLargeObjectArray of NiPointer<NiObject>)
     char pad328[0x80];
     unsigned int m_uiLinkIndex;  // 0x3a8
+    void* GetObjectFromLinkID();
 };
 
 // NiPointer<NiObject> wrapper  // src: PDB 1.10.155
@@ -833,10 +835,10 @@ struct NiPointer_NiObject
 };
 
 // NiStream::GetObjectFromLinkID  // src: PDB 1.10.155
-void* NiStream_GetObjectFromLinkID(NiStream* self)
+void* NiStream::GetObjectFromLinkID()
 {
-    unsigned int linkIndex = self->m_uiLinkIndex;
-    self->m_uiLinkIndex = linkIndex + 1;
+    unsigned int linkIndex = m_uiLinkIndex;
+    m_uiLinkIndex = linkIndex + 1;
 
     NiStreamLinkTable* pLinkTable = pLinkIDAS;
     uint32_t* pLinkIDs = pLinkTable->pLinkIDs;
@@ -845,7 +847,7 @@ void* NiStream_GetObjectFromLinkID(NiStream* self)
     if (linkID == 0xffffffff)
         return nullptr;
 
-    NiPointer_NiObject* pObject = &((NiPointer_NiObject*)self->m_kObjects)[linkID];
+    NiPointer_NiObject* pObject = &((NiPointer_NiObject*)m_kObjects)[linkID];
     return pObject->m_pObject;
 }
 }   // namespace ns_NiStream_GetObjectFromLinkID
@@ -2196,15 +2198,16 @@ struct NiStream
     char pad000[0x318];
     char m_sub318[0x90];  // 0x318
     void* m_p3a8;         // 0x3a8
+    void FreeLoadData();
 };
 
 // Resets the sub-object under the global lock.
 // src: reasoned name
-void NiStream_FreeLoadData(NiStream* self)
+void NiStream::FreeLoadData()
 {
     EnterCriticalSection(NiStream_ms_kCleanupCriticalSection);
-    NiTLargeArray_RemoveAll((char*)self + 0x318);
-    memset(&self->m_p3a8, 0, sizeof(self->m_p3a8));
+    NiTLargeArray_RemoveAll((char*)this + 0x318);
+    memset(&m_p3a8, 0, sizeof(m_p3a8));
     LeaveCriticalSection(NiStream_ms_kCleanupCriticalSection);
 }
 }   // namespace ns_NiStream_FreeLoadData

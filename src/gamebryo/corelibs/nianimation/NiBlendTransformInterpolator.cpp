@@ -366,14 +366,15 @@ struct NiQuaternion
     float m_fX;
     float m_fY;
     float m_fZ;
+    void SetValues(float x, float y, float z, float w);
 };
 
-void NiQuaternion_SetValues(NiQuaternion* object, float x, float y, float z, float w)
+void NiQuaternion::SetValues(float x, float y, float z, float w)
 {
-    object->m_fW = x;
-    object->m_fX = y;
-    object->m_fZ = w;
-    object->m_fY = z;
+    m_fW = x;
+    m_fX = y;
+    m_fZ = w;
+    m_fY = z;
 }
 }   // namespace ns_NiQuaternion_SetValues
 

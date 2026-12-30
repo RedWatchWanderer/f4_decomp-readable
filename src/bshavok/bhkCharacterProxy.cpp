@@ -274,13 +274,14 @@ struct bhkCharacterProxy
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
+    void GatherCollectorCollisionObjects();
 };
 
 void bhkCharacterPointCollector_GatherCollisionObjects(void*);
 
-void bhkCharacterProxy_GatherCollectorCollisionObjects(bhkCharacterProxy* apArg1)
+void bhkCharacterProxy::GatherCollectorCollisionObjects()
 {
-    bhkCharacterPointCollector_GatherCollisionObjects(&apArg1->m20);
+    bhkCharacterPointCollector_GatherCollisionObjects(&m20);
 }
 }   // namespace ns_bhkCharacterProxy_GatherCollectorCollisionObjects
 
@@ -292,13 +293,14 @@ struct bhkCharacterProxy
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
+    void ClearCollectorCollisionData();
 };
 
 void bhkCharacterPointCollector_ClearCollisionData(void*);
 
-void bhkCharacterProxy_ClearCollectorCollisionData(bhkCharacterProxy* apArg1)
+void bhkCharacterProxy::ClearCollectorCollisionData()
 {
-    bhkCharacterPointCollector_ClearCollisionData(&apArg1->m20);
+    bhkCharacterPointCollector_ClearCollisionData(&m20);
 }
 }   // namespace ns_bhkCharacterProxy_ClearCollectorCollisionData
 

@@ -572,13 +572,14 @@ struct GlobalLocations
     BSSpinLock m_o14;
     uint32_t m_o1c;
     Entry* m_o20;
+    uint32_t Traverse(void* apPath, GetInfoFunctor* arFunctor);
 };
 
-uint32_t BSResource_GlobalLocations_Traverse_BSResource_GetInfoFunctor(GlobalLocations* self, void* apPath, GetInfoFunctor* arFunctor)
+uint32_t GlobalLocations::Traverse(void* apPath, GetInfoFunctor* arFunctor)
 {
-    S_LockGuard guard(&self->m_o14);
+    S_LockGuard guard(&m_o14);
     uint32_t result = 1;
-    for (Entry* node = self->m_o20; node && result; node = node->m_o0)
+    for (Entry* node = m_o20; node && result; node = node->m_o0)
     {
         result = node->m_o8->VFunc7(apPath, arFunctor->m_o0, arFunctor->m_o8);
     }
@@ -619,12 +620,13 @@ struct GlobalLocations {
     BSSpinLock lock;
     uint8_t unk1c[4];
     Entry* pHead;
+    uint32_t Traverse(void* apPath, void** arFunctor);
 };
 
-uint32_t BSResource_GlobalLocations_Traverse_BSResource_TraversePrefixFunctor(GlobalLocations* self, void* apPath, void** arFunctor) {
-    LockGuard guard(&self->lock);
+uint32_t GlobalLocations::Traverse(void* apPath, void** arFunctor) {
+    LockGuard guard(&lock);
     uint32_t ok = 1;
-    for (Entry* n = self->pHead; n && ok; n = n->pNext) {
+    for (Entry* n = pHead; n && ok; n = n->pNext) {
         ok = n->pLocation->vf28(apPath, *arFunctor);
     }
     return ok;
@@ -1225,12 +1227,13 @@ struct GlobalLocations {
     BSSpinLock lock;
     uint8_t unk1c[4];
     Entry* head;
+    uint32_t DoDelete(void* apPath);
 };
 
-uint32_t BSResource_GlobalLocations_DoDelete(GlobalLocations* self, void* apPath) {
-    LockGuard guard(&self->lock);
+uint32_t GlobalLocations::DoDelete(void* apPath) {
+    LockGuard guard(&lock);
     uint32_t ok = 1;
-    for (Entry* n = self->head; n && ok; n = n->pNext) {
+    for (Entry* n = head; n && ok; n = n->pNext) {
         ok = n->elem->vf40(apPath);
     }
     return ok;
@@ -1338,12 +1341,13 @@ struct GlobalLocations {
     BSSpinLock lock;
     uint8_t unk1c[4];
     Entry* head;
+    uint32_t DoGetInfo(void* apPath, void* arResult, void* apTraverser);
 };
 
-uint32_t BSResource_GlobalLocations_DoGetInfo_LocationTraverser(GlobalLocations* self, void* apPath, void* arResult, void* apTraverser) {
-    LockGuard guard(&self->lock);
+uint32_t GlobalLocations::DoGetInfo(void* apPath, void* arResult, void* apTraverser) {
+    LockGuard guard(&lock);
     uint32_t ok = 1;
-    for (Entry* n = self->head; n && ok; n = n->pNext) {
+    for (Entry* n = head; n && ok; n = n->pNext) {
         ok = n->pLocation->vf38(apPath, arResult, apTraverser);
     }
     return ok;
@@ -1440,12 +1444,13 @@ struct GlobalLocations {
     BSSpinLock lock;
     uint8_t unk1c[4];
     Entry* pHead;
+    uint32_t DoTraversePrefix(void* apPrefix, void* arTraverser);
 };
 
-uint32_t BSResource_GlobalLocations_DoTraversePrefix(GlobalLocations* self, void* apPrefix, void* arTraverser) {
-    LockGuard guard(&self->lock);
+uint32_t GlobalLocations::DoTraversePrefix(void* apPrefix, void* arTraverser) {
+    LockGuard guard(&lock);
     uint32_t ok = 1;
-    for (Entry* n = self->pHead; n && ok; n = n->next) {
+    for (Entry* n = pHead; n && ok; n = n->next) {
         ok = n->elem->vf28(apPrefix, arTraverser);
     }
     return ok;
@@ -1537,6 +1542,7 @@ struct GlobalLocations {
     uint64_t m_o20;
     Entry* m_o28;
     Entry* m_o30;
+    void FlushPendingMounts();
 };
 
 struct LockGuard {
@@ -1553,18 +1559,18 @@ struct LockGuard {
 
 extern void BSResource_GlobalLocations_Insert(GlobalLocations* a1, void* a2, uint32_t a3);
 
-void BSResource_GlobalLocations_FlushPendingMounts(GlobalLocations* self) {
-    if (!self->m_o28) {
+void GlobalLocations::FlushPendingMounts() {
+    if (!m_o28) {
         return;
     }
-    LockGuard guard(&self->m_o14);
-    Entry* node = self->m_o28;
-    self->m_o28 = nullptr;
+    LockGuard guard(&m_o14);
+    Entry* node = m_o28;
+    m_o28 = nullptr;
     while (node) {
         Entry* next = node->m_o00;
-        node->m_o00 = self->m_o30;
-        self->m_o30 = node;
-        BSResource_GlobalLocations_Insert(self, node->m_o08, node->m_o10);
+        node->m_o00 = m_o30;
+        m_o30 = node;
+        BSResource_GlobalLocations_Insert(this, node->m_o08, node->m_o10);
         node = next;
     }
 }

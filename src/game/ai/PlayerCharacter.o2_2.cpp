@@ -3668,10 +3668,11 @@ struct CombatManager {
     uint64_t CombatGroups_m_pBase;
     uint16_t CombatGroups_m_usMaxSize;
     uint16_t CombatGroups_m_usSize;
+    unsigned int GetCombatGroupCount();
 };
 
-unsigned int CombatManager_GetCombatGroupCount(CombatManager* self) {
-    return self->CombatGroups_m_usSize;
+unsigned int CombatManager::GetCombatGroupCount() {
+    return CombatGroups_m_usSize;
 }
 }   // namespace ns_CombatManager_GetCombatGroupCount
 
@@ -3779,6 +3780,7 @@ struct BGSScene {
     char pad00[0xB0];
     void* pTemplateScene;        // +0xB0
     unsigned int uiFlags; // +0xB8
+    float GetMaxDialogueFOV(__int64 argArg);
 };
 struct Entry {
     BGSScene* key;           // +0x00
@@ -3807,9 +3809,9 @@ inline It Find(BGSScene* key, unsigned int hash)
     return r;
 }
 
-float BGSScene_GetMaxDialogueFOV(BGSScene* objArg, __int64 argArg)
+float BGSScene::GetMaxDialogueFOV(__int64 argArg)
 {
-    BGSScene* obj = objArg;    // Q14: copying the parameters frees their home slots for the hash local
+    BGSScene* obj = this;    // Q14: copying the parameters frees their home slots for the hash local
     __int64 arg = argArg;
     int hash;
 
@@ -12591,10 +12593,11 @@ struct PlayerRegionState {
     uint64_t unk58;
     uint8_t MyData_bPlayerCellFullyBorderContained;
     uint8_t MyData_bLastTestInBorderRegion;
+    unsigned int QLastTestInBorderRegion();
 };
 
-unsigned int PlayerRegionState_QLastTestInBorderRegion(PlayerRegionState* self) {
-    return self->MyData_bLastTestInBorderRegion;
+unsigned int PlayerRegionState::QLastTestInBorderRegion() {
+    return MyData_bLastTestInBorderRegion;
 }
 }   // namespace ns_PlayerRegionState_QLastTestInBorderRegion
 
@@ -12611,10 +12614,11 @@ struct PlayerControls {
     uint64_t unk38;
     uint32_t unk40;
     uint8_t unk44;
+    void* QMoveInputVec();
 };
 
-void* PlayerControls_QMoveInputVec(PlayerControls* self) {
-    return &self->unk44;
+void* PlayerControls::QMoveInputVec() {
+    return &unk44;
 }
 }   // namespace ns_PlayerControls_QMoveInputVec
 
@@ -12646,12 +12650,13 @@ namespace ns_ProcessLists_QPlayerActionsCommentTimer {
 struct ProcessLists {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; void* f1b8; void* f1c0; void* f1c8; void* f1d0; void* f1d8; void* f1e0; void* f1e8; void* f1f0; void* f1f8;
     float fPlayerActionCommentTimer;
+    float QPlayerActionsCommentTimer();
 };
 
 // src: reasoned - field accessor at offset 0x200
-float ProcessLists_QPlayerActionsCommentTimer(ProcessLists* self)
+float ProcessLists::QPlayerActionsCommentTimer()
 {
-    return self->fPlayerActionCommentTimer;
+    return fPlayerActionCommentTimer;
 }
 }   // namespace ns_ProcessLists_QPlayerActionsCommentTimer
 
@@ -12701,10 +12706,11 @@ struct MenuTopicManager {
     uint32_t unk50;
     uint16_t unk54;
     uint8_t b3rdPersonCameraReady;
+    unsigned int QReady3rdPersonCamera();
 };
 
-unsigned int MenuTopicManager_QReady3rdPersonCamera(MenuTopicManager* self) {
-    return self->b3rdPersonCameraReady;
+unsigned int MenuTopicManager::QReady3rdPersonCamera() {
+    return b3rdPersonCameraReady;
 }
 }   // namespace ns_MenuTopicManager_QReady3rdPersonCamera
 
@@ -12722,10 +12728,11 @@ struct BSBezierCurve {
     uint64_t unk08;
     uint64_t unk10;
     uint8_t unk18;
+    void* QSamples();
 };
 
-void* BSBezierCurve_QSamples(BSBezierCurve* self) {
-    return &self->unk18;
+void* BSBezierCurve::QSamples() {
+    return &unk18;
 }
 }   // namespace ns_BSBezierCurve_QSamples
 
@@ -12939,12 +12946,13 @@ namespace ns_HitData_QSneakAttackBonus {
 struct HitData {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8;
     float fSneakAttackBonus;
+    float QSneakAttackBonus();
 };
 
 // src: reasoned - field accessor at offset 0xb0
-float HitData_QSneakAttackBonus(HitData* self)
+float HitData::QSneakAttackBonus()
 {
-    return self->fSneakAttackBonus;
+    return fSneakAttackBonus;
 }
 }   // namespace ns_HitData_QSneakAttackBonus
 
@@ -12955,11 +12963,12 @@ struct PlayerCharacter
 	char pad00[0xe00];
 	unsigned char ucLow : 3;
 	unsigned char ucField : 1;
+    bool QSprinting() const;
 };
 
-bool PlayerCharacter_QSprinting(const PlayerCharacter* apThis)
+bool PlayerCharacter::QSprinting() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_PlayerCharacter_QSprinting
 
@@ -12968,9 +12977,10 @@ namespace ns_bhkCharacterController_QSupportCount {
 struct bhkCharacterController {
     char m_pad[0x388];
     int iSupportCount;
+    int QSupportCount();
 };
 
-int bhkCharacterController_QSupportCount(bhkCharacterController* self) { return self->iSupportCount; }
+int bhkCharacterController::QSupportCount() { return iSupportCount; }
 }   // namespace ns_bhkCharacterController_QSupportCount
 
 // @f4 0x140eedbc0

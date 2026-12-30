@@ -749,13 +749,14 @@ struct TESTopic
     uint32_t pad58;
     uint32_t pad5c;
     uint32_t uiNumTopicInfos;
+    void ClearSaidOnceInfos();
 };
 void TESTopicInfo_ResetSaidOnceFlags(TESTopicInfo* item);
-void TESTopic_ClearSaidOnceInfos(TESTopic* self)
+void TESTopic::ClearSaidOnceInfos()
 {
-    for (uint32_t i = 0; i < self->uiNumTopicInfos; ++i)
+    for (uint32_t i = 0; i < uiNumTopicInfos; ++i)
     {
-        TESTopicInfo* item = self->pTopicInfosA[i];
+        TESTopicInfo* item = pTopicInfosA[i];
         if (item && item->IsBit2() && item->bSaidOnce)
             TESTopicInfo_ResetSaidOnceFlags(item);
     }
@@ -855,12 +856,13 @@ struct TESTopic {
     void** pTopicInfosA;
     uint8_t unk58[0x08];
     uint32_t uiNumTopicInfos;
+    void ResetInfoIndexes();
 };
 
-void TESTopic_ResetInfoIndexes(TESTopic* owner)
+void TESTopic::ResetInfoIndexes()
 {
-    for (uint16_t i = 0; i < owner->uiNumTopicInfos; ++i) {
-        void* item = owner->pTopicInfosA[i];
+    for (uint16_t i = 0; i < uiNumTopicInfos; ++i) {
+        void* item = pTopicInfosA[i];
         if (item != 0)
             TESTopicInfo_SetInfoIndex(item, i);
     }
@@ -889,6 +891,7 @@ struct TESTopic {
   InfoSlot *pTopicInfosA;
   void *pInfoTree;
   unsigned count, capacity;
+    bool InsertInfo(TESTopicInfo *info, unsigned after);
 };
 static TESTopicInfo *findForm(TESTopic *topic, unsigned formID) {
   TESTopicInfo *previous = 0;
@@ -924,68 +927,68 @@ static unsigned insertionPoint(TESTopic *topic, TESTopicInfo *previous) {
     position = 0;
   return position;
 }
-bool TESTopic_InsertInfo(TESTopic *topic, TESTopicInfo *info, unsigned after) {
+bool TESTopic::InsertInfo(TESTopicInfo *info, unsigned after) {
   if (!info)
     return false;
   switch (after) {
   case 0: {
-    TESTopic_InsertTopicInfoAt(topic, 0, info);
-    TESTopic_Compact(topic, false);
+    TESTopic_InsertTopicInfoAt(this, 0, info);
+    TESTopic_Compact(this, false);
     break;
   }
   case ~0u: {
     if (info->iInfoIndex == 0xffff) {
 
-      if (topic->capacity) {
-        unsigned index = topic->count;
+      if (capacity) {
+        unsigned index = count;
         while (index &&
-               (index - 1 >= topic->count || !topic->pTopicInfosA[index - 1].info))
+               (index - 1 >= count || !pTopicInfosA[index - 1].info))
           --index;
         TESTopicInfo_SetInfoIndex(info, static_cast<unsigned short>(index));
-        if (index < topic->count)
-          topic->pTopicInfosA[index].info = info;
-        else if (index < topic->capacity) {
-          topic->pTopicInfosA[topic->count].info = info;
-          ++topic->count;
+        if (index < count)
+          pTopicInfosA[index].info = info;
+        else if (index < capacity) {
+          pTopicInfosA[count].info = info;
+          ++count;
         } else {
-          unsigned doubled = topic->capacity * 2;
-          topic->capacity = doubled > 2 ? doubled : 2;
-          InfoSlot *grown = new InfoSlot[topic->capacity];
-          for (unsigned i = 0; i < topic->count; ++i)
-            grown[i].info = topic->pTopicInfosA[i].info;
-          grown[topic->count].info = info;
-          operator_delete_array(topic->pTopicInfosA);
-          ++topic->count;
-          topic->pTopicInfosA = grown;
+          unsigned doubled = capacity * 2;
+          capacity = doubled > 2 ? doubled : 2;
+          InfoSlot *grown = new InfoSlot[capacity];
+          for (unsigned i = 0; i < count; ++i)
+            grown[i].info = pTopicInfosA[i].info;
+          grown[count].info = info;
+          operator_delete_array(pTopicInfosA);
+          ++count;
+          pTopicInfosA = grown;
         }
       } else {
-        topic->pTopicInfosA = new InfoSlot[1];
-        topic->pTopicInfosA[0].info = info;
+        pTopicInfosA = new InfoSlot[1];
+        pTopicInfosA[0].info = info;
         TESTopicInfo_SetInfoIndex(info, 0);
-        topic->capacity = 1;
-        topic->count = 1;
+        capacity = 1;
+        count = 1;
       }
     }
     break;
   }
   default: {
-    if (info->iInfoIndex < topic->count)
-      topic->pTopicInfosA[info->iInfoIndex].info = 0;
-    TESTopicInfo *previous = findForm(topic, after);
+    if (info->iInfoIndex < count)
+      pTopicInfosA[info->iInfoIndex].info = 0;
+    TESTopicInfo *previous = findForm(this, after);
     if (previous) {
-      TESTopic_InsertTopicInfoAt(topic, insertionPoint(topic, previous), info);
+      TESTopic_InsertTopicInfoAt(this, insertionPoint(this, previous), info);
     } else {
-      TESTopic_InsertTopicInfoAt(topic, 0, info);
+      TESTopic_InsertTopicInfoAt(this, 0, info);
     }
-    TESTopic_Compact(topic, false);
+    TESTopic_Compact(this, false);
     break;
   }
   }
-  for (unsigned short i = 0; i < topic->count; ++i) {
-    if (topic->pTopicInfosA[i].info)
-      TESTopicInfo_SetInfoIndex(topic->pTopicInfosA[i].info, i);
+  for (unsigned short i = 0; i < count; ++i) {
+    if (pTopicInfosA[i].info)
+      TESTopicInfo_SetInfoIndex(pTopicInfosA[i].info, i);
   }
-  info->pParentTopic = topic;
+  info->pParentTopic = this;
   return true;
 }
 }   // namespace ns_TESTopic_InsertInfo
@@ -1276,12 +1279,13 @@ struct TESTopic {
     void** pTopicInfosA;
     void* pInfoTree;
     unsigned int uiNumTopicInfos;
+    unsigned int GetTopicChallangeSuccess();
 };
-unsigned int TESTopic_GetTopicChallangeSuccess(TESTopic* self) {
+unsigned int TESTopic::GetTopicChallangeSuccess() {
     int r = -1;
-    for (unsigned int i = 0; i < self->uiNumTopicInfos; i++) {
+    for (unsigned int i = 0; i < uiNumTopicInfos; i++) {
         if (r == 0) break;
-        void* info = self->pTopicInfosA[i];
+        void* info = pTopicInfosA[i];
         if (info && (r == -1 || (int)TESTopicInfo_GetSuccessLevel(info) != -1))
             r = TESTopicInfo_GetSuccessLevel(info);
     }
@@ -3272,10 +3276,11 @@ struct TESTopicInfo {
     uint64_t pDataInfo;
     uint64_t objConditions;
     uint16_t iInfoIndex;
+    unsigned int GetInfoIndex();
 };
 
-unsigned int TESTopicInfo_GetInfoIndex(TESTopicInfo* self) {
-    return self->iInfoIndex;
+unsigned int TESTopicInfo::GetInfoIndex() {
+    return iInfoIndex;
 }
 }   // namespace ns_TESTopicInfo_GetInfoIndex
 
@@ -3516,10 +3521,11 @@ struct TESTopic
     signed char unk2e;
     signed char unk2f;
     signed char m_Data_cFlags;
+    int QDoAllBeforeRepeating() const;
 };
-int TESTopic_QDoAllBeforeRepeating(const TESTopic* record)
+int TESTopic::QDoAllBeforeRepeating() const
 {
-    return record->m_Data_cFlags & 0x1;
+    return m_Data_cFlags & 0x1;
 }
 }   // namespace ns_TESTopic_QDoAllBeforeRepeating
 
@@ -3580,10 +3586,11 @@ namespace ns_TESTopic_InfoTree_QFirstRoot {
 struct InfoTree {
     uint16_t Roots_usLeft;
     uint16_t Roots_usRight;
+    unsigned int QFirstRoot();
 };
 
-unsigned int TESTopic_InfoTree_QFirstRoot(InfoTree* self) {
-    return self->Roots_usRight;
+unsigned int InfoTree::QFirstRoot() {
+    return Roots_usRight;
 }
 }   // namespace ns_TESTopic_InfoTree_QFirstRoot
 
@@ -3661,12 +3668,13 @@ namespace ns_TESTopic_InfoTree_Node_QLeft {
 struct Node
 {
     uint16_t usLeft; // 0x00
+    uint32_t QLeft() const;
 };
 
 // Returns the 16-bit field at offset 0x0.
-uint32_t TESTopic_InfoTree_Node_QLeft(const Node* object)
+uint32_t Node::QLeft() const
 {
-    return object->usLeft;
+    return usLeft;
 }
 }   // namespace ns_TESTopic_InfoTree_Node_QLeft
 
@@ -3699,10 +3707,11 @@ namespace ns_TESTopic_InfoTree_Node_QRight {
 struct Node {
     uint16_t usLeft;
     uint16_t usRight;
+    unsigned int QRight();
 };
 
-unsigned int TESTopic_InfoTree_Node_QRight(Node* self) {
-    return self->usRight;
+unsigned int Node::QRight() {
+    return usRight;
 }
 }   // namespace ns_TESTopic_InfoTree_Node_QRight
 

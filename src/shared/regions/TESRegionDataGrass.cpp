@@ -278,10 +278,11 @@ namespace ns_TESRegionData_GetOverride {
 struct TESRegionData {
     uint64_t unk00;
     uint8_t bOverride;
+    unsigned int GetOverride();
 };
 
-unsigned int TESRegionData_GetOverride(TESRegionData* self) {
-    return self->bOverride;
+unsigned int TESRegionData::GetOverride() {
+    return bOverride;
 }
 }   // namespace ns_TESRegionData_GetOverride
 
@@ -291,9 +292,10 @@ struct TESRegionData {
     uint64_t unk00;
     uint16_t unk08;
     uint8_t cPriority;
+    unsigned int GetPriority();
 };
 
-unsigned int TESRegionData_GetPriority(TESRegionData* self) {
-    return self->cPriority;
+unsigned int TESRegionData::GetPriority() {
+    return cPriority;
 }
 }   // namespace ns_TESRegionData_GetPriority

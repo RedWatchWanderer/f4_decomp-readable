@@ -71,6 +71,7 @@ struct hknpUniqueBodyIdHitCollector
 {
     uint8_t pad0[0x3f0];
     hknpBSWorld* m3f0; // +0x3f0
+    void registerAsLatentCollector(Object3* apArg2);
 };
 
 struct hknpBSWorld
@@ -123,22 +124,22 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hknpUniqueBodyIdHitCollector_registerAsLatentCollector(hknpUniqueBodyIdHitCollector* apArg1, Object3* apArg2)
+void hknpUniqueBodyIdHitCollector::registerAsLatentCollector(Object3* apArg2)
 {
-    if (apArg1->m3f0 != 0)
+    if (m3f0 != 0)
     {
-        hkSignal_unsubscribeAll(&apArg1->m3f0->m4e8, apArg1);
+        hkSignal_unsubscribeAll(&m3f0->m4e8, this);
     }
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->m3f0 != 0)
+    if (m3f0 != 0)
     {
-        HkRemoveReference(apArg1->m3f0);
+        HkRemoveReference(m3f0);
     }
-    apArg1->m3f0 = (hknpBSWorld*)apArg2;
-    hkSignal2_subscribe_hknpUniqueBodyIdHitCollector(&apArg2->m4e8, apArg1, hknpUniqueBodyIdHitCollector_onBodyDestroyedSignal, 0);
+    m3f0 = (hknpBSWorld*)apArg2;
+    hkSignal2_subscribe_hknpUniqueBodyIdHitCollector(&apArg2->m4e8, this, hknpUniqueBodyIdHitCollector_onBodyDestroyedSignal, 0);
 }
 }   // namespace ns_hknpUniqueBodyIdHitCollector_registerAsLatentCollector
 

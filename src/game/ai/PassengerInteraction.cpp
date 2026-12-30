@@ -1217,6 +1217,7 @@ struct PassengerInteraction
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void BeginMountState();
 };
 
 struct Object2
@@ -1275,22 +1276,22 @@ static __forceinline void Help_2(Object6*& sub2, unsigned __int64 value16)
     value16 = result10;
 }
 
-void PassengerInteraction_BeginMountState(PassengerInteraction* apThis)
+void PassengerInteraction::BeginMountState()
 {
     union { Object3* tmp2; unsigned char pad_1[4]; };
 
     void* tmp;
 
     tmp = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&apThis->m10, &tmp);
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&m10, &tmp);
     tmp2 = 0;
 
     void* value17 = tmp;
-    unsigned __int64 value16 = (unsigned __int64)apThis;
+    unsigned __int64 value16 = (unsigned __int64)this;
     if (tmp != 0)
     {
         void* value2 = tmp;
-        unsigned char result2 = RefrInteraction_GetTargetAsActor(apThis, &tmp2);
+        unsigned char result2 = RefrInteraction_GetTargetAsActor(this, &tmp2);
         if (0 != result2)
         {
             void* result3 = Actor_GetCharController(value2);
@@ -2113,16 +2114,17 @@ extern BSSpinLock ExtraInteraction_Lock;  // the lock these calls share
 struct ExtraInteraction {
     char unk00[0x18];
     char part[8];  // 18
+    void ForEach(void* argument);
 };
 
 void BSTArray_ForEach_lambda_6b1d99af(void* part, void* argument) throw();  // the work done under the lock
 
 // src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
-void ExtraInteraction_ForEach_lambda_6b1d99af(ExtraInteraction* owner, void* argument)
+void ExtraInteraction::ForEach(void* argument)
 {
     BSAutoSpinLock locker(&ExtraInteraction_Lock);
-    BSTArray_ForEach_lambda_6b1d99af(owner->part, argument);
+    BSTArray_ForEach_lambda_6b1d99af(part, argument);
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_6b1d99af
 
@@ -2475,16 +2477,17 @@ extern BSSpinLock ExtraInteraction_Lock;  // the lock these calls share
 struct ExtraInteraction {
     char unk00[0x18];
     char part[8];  // 18
+    void ForEach(void* argument);
 };
 
 void BSTArray_ForEach_lambda_dbc67aaa(void* part, void* argument) throw();  // the work done under the lock
 
 // src: reasoned name (one instance of a template). Runs 0x1409c72a0 on the part at +0x18 with the argument while
 // holding the shared lock.
-void ExtraInteraction_ForEach_lambda_dbc67aaa(ExtraInteraction* owner, void* argument)
+void ExtraInteraction::ForEach(void* argument)
 {
     BSAutoSpinLock locker(&ExtraInteraction_Lock);
-    BSTArray_ForEach_lambda_dbc67aaa(owner->part, argument);
+    BSTArray_ForEach_lambda_dbc67aaa(part, argument);
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_dbc67aaa
 
@@ -2650,16 +2653,17 @@ extern BSSpinLock ExtraInteraction_Lock;  // the lock these calls share
 struct ExtraInteraction {
     char unk00[0x18];
     char part[8];  // 18
+    void ForEach(void* argument);
 };
 
 void BSTArray_ForEach_lambda_e152ac11(void* part, void* argument) throw();  // the work done under the lock
 
 // src: reasoned name (one instance of a template). Runs 0x1409c73e0 on the part at +0x18 with the argument while
 // holding the shared lock.
-void ExtraInteraction_ForEach_lambda_e152ac11(ExtraInteraction* owner, void* argument)
+void ExtraInteraction::ForEach(void* argument)
 {
     BSAutoSpinLock locker(&ExtraInteraction_Lock);
-    BSTArray_ForEach_lambda_e152ac11(owner->part, argument);
+    BSTArray_ForEach_lambda_e152ac11(part, argument);
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_e152ac11
 

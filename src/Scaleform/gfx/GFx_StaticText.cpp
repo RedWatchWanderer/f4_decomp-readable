@@ -1492,12 +1492,13 @@ struct StaticTextCharacter
 {
     uint8_t pad0[0x170];
     uint8_t* pHighlight;
+    uint8_t* CreateTextHighlighter();
 };
 
-uint8_t* Scaleform_GFx_StaticTextCharacter_CreateTextHighlighter(StaticTextCharacter* self)
+uint8_t* StaticTextCharacter::CreateTextHighlighter()
 {
-    if (!self->pHighlight) {
-        MemoryHeap* heap = ((MovieImpl*)Scaleform_GFx_DisplayObjectBase_FindMovieImpl((uint8_t*)self))->GetMovieHeap();
+    if (!pHighlight) {
+        MemoryHeap* heap = ((MovieImpl*)Scaleform_GFx_DisplayObjectBase_FindMovieImpl((uint8_t*)this))->GetMovieHeap();
         uint8_t* mem = (uint8_t*)heap->Alloc(0x38, 0);
         uint8_t* p;
         if (mem) {
@@ -1506,9 +1507,9 @@ uint8_t* Scaleform_GFx_StaticTextCharacter_CreateTextHighlighter(StaticTextChara
         } else {
             p = 0;
         }
-        self->pHighlight = p;
+        pHighlight = p;
     }
-    return self->pHighlight;
+    return pHighlight;
 }
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_CreateTextHighlighter
 
@@ -2137,14 +2138,15 @@ struct CharRef {
 struct StaticTextSnapshotData {
     CharRef* data;
     uint64_t size;
+    uint64_t GetCharCount();
 };
 
-uint64_t Scaleform_GFx_StaticTextSnapshotData_GetCharCount(StaticTextSnapshotData* v)
+uint64_t StaticTextSnapshotData::GetCharCount()
 {
     uint64_t total = 0;
-    for (uint64_t i = 0; i < v->size; i++)
+    for (uint64_t i = 0; i < size; i++)
     {
-        total += v->data[i].CharCount;
+        total += data[i].CharCount;
     }
     return total;
 }
@@ -2712,22 +2714,23 @@ struct GlyphEntry {
 
 struct StaticTextRecord {
     GlyphEntry* entries;
+    void Read(void* source, int count, int index, int extra);
 };
 
 void Scaleform_ArrayData_Resize_GlyphEntry(StaticTextRecord* container, int64_t count);
 int Scaleform_GFx_Stream_ReadUInt(void* source, int index);
 int Scaleform_GFx_Stream_ReadSInt(void* source, int index);
 
-void Scaleform_GFx_StaticTextRecord_Read(StaticTextRecord* container, void* source, int count, int index, int extra)
+void StaticTextRecord::Read(void* source, int count, int index, int extra)
 {
-    Scaleform_ArrayData_Resize_GlyphEntry(container, count);
+    Scaleform_ArrayData_Resize_GlyphEntry(this, count);
 
     for (int64_t i = 0; i < count; ++i)
     {
-        GlyphEntry* entries = container->entries;
+        GlyphEntry* entries = this->entries;
         entries[i].value = Scaleform_GFx_Stream_ReadUInt(source, index);
 
-        entries = container->entries;
+        entries = this->entries;
         entries[i].weight = (float)Scaleform_GFx_Stream_ReadSInt(source, extra);
     }
 }

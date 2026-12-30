@@ -229,15 +229,16 @@ struct BSDirectoryMonitorThread {
     HANDLE start;    // 58
     char pad60[0x11];
     bool bSuspended;    // 71
+    void Suspend();
 };
 
 // Signals the worker to start and waits until it is done.
-void BSDirectoryMonitorThread_Suspend(BSDirectoryMonitorThread* object)
+void BSDirectoryMonitorThread::Suspend()
 {
-    object->bSuspended = true;
-    ReleaseSemaphore(object->start, 1, 0);
-    WaitForSingleObject(object->done, INFINITE);
-    object->bSuspended = false;
+    bSuspended = true;
+    ReleaseSemaphore(start, 1, 0);
+    WaitForSingleObject(done, INFINITE);
+    bSuspended = false;
 }
 }   // namespace ns_BSDirectoryMonitorThread_Suspend
 

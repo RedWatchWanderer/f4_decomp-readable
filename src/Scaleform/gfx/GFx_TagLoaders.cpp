@@ -2457,6 +2457,7 @@ struct LoadProcess
 {
     uint8_t pad0[0x38];
     LoadTaskData* m38; // +0x38
+    void* AllocTag();
 };
 
 struct LoadTaskData
@@ -2481,21 +2482,21 @@ struct Object4
 extern unsigned char Scaleform_GFx_GFxInitImportActions_vftable[];
 void* Scaleform_GFx_DataAllocator_OverflowAlloc(void*, int, void*);
 
-void* Scaleform_GFx_LoadProcess_AllocTag_Scaleform_GFx_GFxInitImportActions(LoadProcess* apArg1)
+void* LoadProcess::AllocTag()
 {
     Object4* value6;
-    if ((unsigned __int64)((unsigned __int64)apArg1->m38->TagMemAllocator_BytesLeft) >= 0x10)
+    if ((unsigned __int64)((unsigned __int64)m38->TagMemAllocator_BytesLeft) >= 0x10)
     {
-        LoadTaskData* value = apArg1->m38;
-        void* value2 = apArg1->m38->TagMemAllocator_BytesLeft;
-        void* value3 = apArg1->m38->m10;
-        apArg1->m38->m10 = (Object3*)&apArg1->m38->m10->m10;
+        LoadTaskData* value = m38;
+        void* value2 = m38->TagMemAllocator_BytesLeft;
+        void* value3 = m38->m10;
+        m38->m10 = (Object3*)&m38->m10->m10;
         value->TagMemAllocator_BytesLeft = ((uint8_t*)value2 - 0x10);
         value6 = (Object4*)value3;
     }
     else
     {
-        void* result = Scaleform_GFx_DataAllocator_OverflowAlloc(&apArg1->m38->m10, 0x10, apArg1->m38);
+        void* result = Scaleform_GFx_DataAllocator_OverflowAlloc(&m38->m10, 0x10, m38);
         value6 = (Object4*)result;
     }
     if (value6 != 0)
@@ -2655,11 +2656,12 @@ struct LoadProcess
 {
     uint8_t unk00[0x38];
     LoadTaskData* allocator;
+    void* AllocTag();
 };
 
-void* Scaleform_GFx_LoadProcess_AllocTag_Scaleform_GFx_RemoveObject2Tag(LoadProcess* context)
+void* LoadProcess::AllocTag()
 {
-    LoadTaskData* allocator = context->allocator;
+    LoadTaskData* allocator = this->allocator;
     DataAllocator* pool = &allocator->pool;
     uint64_t remaining = pool->remaining;
     void* result;
@@ -2774,6 +2776,7 @@ struct LoadProcess
 {
     uint8_t pad0[0x38];
     LoadTaskData* pLoadData; // +0x38
+    void* AllocTag();
 };
 
 struct LoadTaskData
@@ -2797,21 +2800,21 @@ struct Object4
 extern unsigned char Scaleform_GFx_SetBackgroundColorTag_vftable[];
 void* Scaleform_GFx_DataAllocator_OverflowAlloc(void*, int, void*);
 
-void* Scaleform_GFx_LoadProcess_AllocTag_Scaleform_GFx_SetBackgroundColorTag(LoadProcess* apArg1)
+void* LoadProcess::AllocTag()
 {
     Object4* value6;
-    if ((unsigned __int64)((unsigned __int64)apArg1->pLoadData->m18) >= 0x10)
+    if ((unsigned __int64)((unsigned __int64)pLoadData->m18) >= 0x10)
     {
-        LoadTaskData* value = apArg1->pLoadData;
-        void* value2 = apArg1->pLoadData->m18;
-        void* value3 = apArg1->pLoadData->m10;
-        apArg1->pLoadData->m10 = (Object3*)&apArg1->pLoadData->m10->m10;
+        LoadTaskData* value = pLoadData;
+        void* value2 = pLoadData->m18;
+        void* value3 = pLoadData->m10;
+        pLoadData->m10 = (Object3*)&pLoadData->m10->m10;
         value->m18 = ((uint8_t*)value2 - 0x10);
         value6 = (Object4*)value3;
     }
     else
     {
-        void* result = Scaleform_GFx_DataAllocator_OverflowAlloc(&apArg1->pLoadData->m10, 0x10, apArg1->pLoadData);
+        void* result = Scaleform_GFx_DataAllocator_OverflowAlloc(&pLoadData->m10, 0x10, pLoadData);
         value6 = (Object4*)result;
     }
     if (value6 != 0)
@@ -5353,6 +5356,7 @@ struct LoadProcess
     void* m38; // +0x38
     uint8_t pad40[0x378];
     int m3b8; // +0x3b8
+    void AddResource(Object2* apArg2);
 };
 
 struct Object2
@@ -5362,12 +5366,12 @@ struct Object2
 
 void Scaleform_GFx_MovieDataDef_LoadTaskData_AddResource(void*, void*);
 
-void Scaleform_GFx_LoadProcess_AddResource(LoadProcess* apArg1, Object2* apArg2)
+void LoadProcess::AddResource(Object2* apArg2)
 {
     int tmp;
-    if (apArg1->m3b8 == 0)
+    if (m3b8 == 0)
     {
-        void* value = apArg1->m38;
+        void* value = m38;
         tmp = apArg2->m0;
         Scaleform_GFx_MovieDataDef_LoadTaskData_AddResource(value, &tmp);
     }
@@ -5389,6 +5393,7 @@ struct ImportData
 {
     Symbol* elements;
     uint64_t count;
+    void AddSymbol(void* value, uint32_t third, uint32_t fourth);
 };
 
 struct Local
@@ -5431,17 +5436,17 @@ static inline void ReleaseRef(void* tagged)
         (*reinterpret_cast<Deleter**>(&Scaleform_Memory_pGlobalHeap))->unk60(object);
 }
 
-void Scaleform_GFx_ImportData_AddSymbol(ImportData* array, void* value, uint32_t third, uint32_t fourth)
+void ImportData::AddSymbol(void* value, uint32_t third, uint32_t fourth)
 {
     Local local;
     Scaleform_String_ctor_SF_String_2(&local);
     Scaleform_String_operator_assign_char(&local, value);
-    uint64_t newCount = array->count + 1;
+    uint64_t newCount = count + 1;
     local.third = third;
     local.fourth = fourth;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_ImportData(array, array, newCount);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ImportData(this, this, newCount);
 
-    Symbol* element = array->elements + array->count - 1;
+    Symbol* element = elements + count - 1;
     if (element != 0)
     {
         reinterpret_cast<void (*)(Symbol*, const Local*)>(&Scaleform_String_ctor_SF_String)(element, &local);
@@ -5734,14 +5739,15 @@ struct LoadProcess
 {
     uint8_t pad0[0x38];
     void* pLoadData; // +0x38
+    void ExportResource(void* apArg2, Object* apArg3);
 };
 
 void Scaleform_GFx_MovieDataDef_LoadTaskData_ExportResource(void*, void*, void*);
 
-void Scaleform_GFx_LoadProcess_ExportResource(LoadProcess* apArg1, void* apArg2, Object* apArg3)
+void LoadProcess::ExportResource(void* apArg2, Object* apArg3)
 {
     int tmp;
-    void* value = apArg1->pLoadData;
+    void* value = pLoadData;
     tmp = apArg3->m0;
     Scaleform_GFx_MovieDataDef_LoadTaskData_ExportResource(value, apArg2, &tmp);
 }
@@ -6018,13 +6024,14 @@ struct LoadTaskData
 {
     uint8_t unknown000[0x80];
     uint32_t unknown080;
+    uint32_t* GetExporterInfo();
 };
 
-uint32_t* Scaleform_GFx_MovieDataDef_LoadTaskData_GetExporterInfo(LoadTaskData* object)
+uint32_t* LoadTaskData::GetExporterInfo()
 {
-    if (object->unknown080 == 0)
+    if (unknown080 == 0)
         return nullptr;
-    return &object->unknown080;
+    return &unknown080;
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_GetExporterInfo
 
@@ -6037,6 +6044,7 @@ struct LoadProcess
 {
     uint8_t pad0[0x38];
     LoadTaskData* m38; // +0x38
+    int GetFileAttributesA();
 };
 
 struct LoadTaskData
@@ -6046,9 +6054,9 @@ struct LoadTaskData
 };
 
 
-int Scaleform_GFx_LoadProcess_GetFileAttributesA(LoadProcess* apArg1)
+int LoadProcess::GetFileAttributesA()
 {
-    return apArg1->m38->md0;
+    return m38->md0;
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_GetFileAttributesA
 
@@ -6182,14 +6190,15 @@ struct LoadProcess
 {
     uint8_t pad0[0x38];
     void* m38; // +0x38
+    void GetFontData(Object* apArg2);
 };
 
 void Scaleform_GFx_MovieDataDef_LoadTaskData_GetFontData(void*, void*);
 
-void Scaleform_GFx_LoadProcess_GetFontData(LoadProcess* apArg1, Object* apArg2)
+void LoadProcess::GetFontData(Object* apArg2)
 {
     int tmp;
-    void* value = apArg1->m38;
+    void* value = m38;
     tmp = apArg2->m0;
     Scaleform_GFx_MovieDataDef_LoadTaskData_GetFontData(value, &tmp);
 }
@@ -6261,14 +6270,15 @@ struct LoadProcess
 {
     uint8_t pad0[0x38];
     void* m38; // +0x38
+    void GetResourceHandle(void* apArg2, Object* apArg3);
 };
 
 void Scaleform_GFx_MovieDataDef_LoadTaskData_GetResourceHandle(void*, void*, void*);
 
-void Scaleform_GFx_LoadProcess_GetResourceHandle(LoadProcess* apArg1, void* apArg2, Object* apArg3)
+void LoadProcess::GetResourceHandle(void* apArg2, Object* apArg3)
 {
     int tmp;
-    void* value = apArg1->m38;
+    void* value = m38;
     tmp = apArg3->m0;
     Scaleform_GFx_MovieDataDef_LoadTaskData_GetResourceHandle(value, apArg2, &tmp);
 }
@@ -6336,15 +6346,16 @@ struct LoadProcess {
     char pad00[0x50];
     char inlineStorage[0x418 - 0x50];
     void* pData;
+    void GetTagEndPosition();
 };
 
 void Scaleform_GFx_Stream_GetTagEndPosition(void* data);
 
-void Scaleform_GFx_LoadProcess_GetTagEndPosition(LoadProcess* object)
+void LoadProcess::GetTagEndPosition()
 {
-    void* data = object->pData;
+    void* data = pData;
     if (data == 0)
-        data = &object->inlineStorage;
+        data = &inlineStorage;
     Scaleform_GFx_Stream_GetTagEndPosition(data);
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_GetTagEndPosition
@@ -6358,6 +6369,7 @@ struct LoadProcess
 {
     uint8_t pad0[0x38];
     LoadTaskData* m38; // +0x38
+    int GetTotalFrames();
 };
 
 struct LoadTaskData
@@ -6367,9 +6379,9 @@ struct LoadTaskData
 };
 
 
-int Scaleform_GFx_LoadProcess_GetTotalFrames(LoadProcess* apArg1)
+int LoadProcess::GetTotalFrames()
 {
-    return apArg1->m38->m74;
+    return m38->m74;
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_GetTotalFrames
 
@@ -6419,15 +6431,16 @@ struct Stream
     void* m20; // +0x20
     uint8_t pad28[0x30];
     unsigned char m58; // +0x58
+    void* GetUnderlyingFile();
 };
 
 void Scaleform_GFx_Stream_SyncFileStream(void*);
 
-void* Scaleform_GFx_Stream_GetUnderlyingFile(Stream* apArg1)
+void* Stream::GetUnderlyingFile()
 {
-    Scaleform_GFx_Stream_SyncFileStream(apArg1);
-    void* value = apArg1->m20;
-    apArg1->m58 = 1;
+    Scaleform_GFx_Stream_SyncFileStream(this);
+    void* value = m20;
+    m58 = 1;
     return value;
 }
 }   // namespace ns_Scaleform_GFx_Stream_GetUnderlyingFile
@@ -7509,19 +7522,20 @@ struct Stream
     uint32_t DataSize;
     uint8_t unk54[0x60 - 0x54];
     uint8_t* pBuffer;
+    uint8_t ReadU8();
 };
 
 void Scaleform_GFx_Stream_PopulateBuffer1(Stream* reader);
 
-uint8_t Scaleform_GFx_Stream_ReadU8(Stream* reader)
+uint8_t Stream::ReadU8()
 {
-    reader->UnusedBits = 0;
-    if ((int)(reader->DataSize - reader->Pos) < 1)
-        Scaleform_GFx_Stream_PopulateBuffer1(reader);
+    UnusedBits = 0;
+    if ((int)(DataSize - Pos) < 1)
+        Scaleform_GFx_Stream_PopulateBuffer1(this);
 
-    uint32_t index = reader->Pos;
-    uint8_t value = reader->pBuffer[index];
-    reader->Pos = index + 1;
+    uint32_t index = Pos;
+    uint8_t value = pBuffer[index];
+    Pos = index + 1;
     return value;
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadU8
@@ -8776,6 +8790,7 @@ struct LoadProcess
 {
     uint8_t pad0[0x38];
     LoadTaskData* pLoadData; // +0x38
+    void* SetFileAttributesA(int apArg2);
 };
 
 struct LoadTaskData
@@ -8785,10 +8800,10 @@ struct LoadTaskData
 };
 
 
-void* Scaleform_GFx_LoadProcess_SetFileAttributesA(LoadProcess* apArg1, int apArg2)
+void* LoadProcess::SetFileAttributesA(int apArg2)
 {
-    void* value = apArg1->pLoadData;
-    apArg1->pLoadData->md0 = apArg2;
+    void* value = pLoadData;
+    pLoadData->md0 = apArg2;
     return value;
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_SetFileAttributesA
@@ -8874,22 +8889,23 @@ struct LoadProcess
 {
     uint8_t pad0[0x360];
     void* pJpegTables; // +0x360
+    void SetJpegHeader(void* apArg2);
 };
 
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void Scaleform_GFx_LoadProcess_SetJpegHeader(LoadProcess* apArg1, void* apArg2)
+void LoadProcess::SetJpegHeader(void* apArg2)
 {
     if (apArg2 != 0)
     {
         Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
     }
-    if (apArg1->pJpegTables != 0)
+    if (pJpegTables != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->pJpegTables);
+        Scaleform_RefCountImpl_Release(pJpegTables);
     }
-    apArg1->pJpegTables = apArg2;
+    pJpegTables = apArg2;
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_SetJpegHeader
 

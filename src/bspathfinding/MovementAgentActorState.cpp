@@ -472,13 +472,14 @@ struct BSPathingStreamRead {
     virtual void Slot2();
     virtual void Slot3();
     virtual void* GetValue(uint32_t* value);
+    void* ReadEnum(uint32_t* value);
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementAgentActorState(BSPathingStreamRead* source, uint32_t* value)
+void* BSPathingStreamRead::ReadEnum(uint32_t* value)
 {
     uint32_t result;
-    void* status = source->GetValue(&result);
+    void* status = GetValue(&result);
     *value = result;
     return status;
 }
@@ -493,13 +494,14 @@ struct BSPathingStreamRead {
     virtual void Slot2();
     virtual void Slot3();
     virtual void* GetValue(uint32_t* value);
+    void* ReadEnum(uint32_t* value);
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementAgentActorState_STATE(BSPathingStreamRead* source, uint32_t* value)
+void* BSPathingStreamRead::ReadEnum(uint32_t* value)
 {
     uint32_t result;
-    void* status = source->GetValue(&result);
+    void* status = GetValue(&result);
     *value = result;
     return status;
 }

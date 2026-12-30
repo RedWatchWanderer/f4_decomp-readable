@@ -2215,12 +2215,13 @@ struct NiGeometryData {
 struct NiGeometry {
     char unk000[0x130];
     NiGeometryData* m_spModelData;  // 130
+    unsigned short GetVertexCount() const;
 };
 
 // src: reasoned; the inner 16-bit value. Name unknown.
-unsigned short NiGeometry_GetVertexCount(const NiGeometry* object)
+unsigned short NiGeometry::GetVertexCount() const
 {
-    return object->m_spModelData->m_usVertices;
+    return m_spModelData->m_usVertices;
 }
 }   // namespace ns_NiGeometry_GetVertexCount
 
@@ -2297,10 +2298,11 @@ struct NiGeometryData {
     uint64_t unk20;
     uint64_t unk28;
     uint8_t unk30;
+    void* GetVertices();
 };
 
-void* NiGeometryData_GetVertices(NiGeometryData* self) {
-    return &self->unk30;
+void* NiGeometryData::GetVertices() {
+    return &unk30;
 }
 }   // namespace ns_NiGeometryData_GetVertices
 
@@ -2402,9 +2404,10 @@ namespace ns_NiGeometry_QNiShadeProperty {
 struct NiGeometry {
     char m_pad_0x0[0x128];
     void* m_value;
+    void* QNiShadeProperty();
 };
 
-void* NiGeometry_QNiShadeProperty(NiGeometry* self) { return self->m_value; }
+void* NiGeometry::QNiShadeProperty() { return m_value; }
 }   // namespace ns_NiGeometry_QNiShadeProperty
 
 // @f4 0x141bc9670

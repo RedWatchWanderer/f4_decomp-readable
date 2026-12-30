@@ -32,43 +32,44 @@ inline void* operator new[](size_t size, SpellAllocation) {
 struct TESSpellList {
     void* vtable;
     SpellData* data;
+    bool AddSpell(SpellItem* spell);
 };
-bool TESSpellList_AddSpell_SpellItem(TESSpellList* list, SpellItem* spell) {
+bool TESSpellList::AddSpell(SpellItem* spell) {
     if (spell) {
         bool found = false;
-        if (list->data) {
-            for (unsigned i = 0; i < list->data->count; ++i) {
-                if (list->data->spells[i] == spell) {
+        if (data) {
+            for (unsigned i = 0; i < data->count; ++i) {
+                if (data->spells[i] == spell) {
                     found = true;
-                    i = list->data->count;
+                    i = data->count;
                 }
             }
         }
         if (found)
             return false;
         bool append = true;
-        if (!list->data)
-            list->data = new SpellData();
-        else if (list->data->spells) {
-            for (unsigned i = 0; i < list->data->count; ++i) {
-                if (!list->data->spells[i]) {
-                    list->data->spells[i] = spell;
-                    i = list->data->count;
+        if (!data)
+            data = new SpellData();
+        else if (data->spells) {
+            for (unsigned i = 0; i < data->count; ++i) {
+                if (!data->spells[i]) {
+                    data->spells[i] = spell;
+                    i = data->count;
                     append = false;
                 }
             }
         }
         if (append) {
-            SpellItem** slots = new (spellArray) SpellItem*[list->data->count + 1];
-            if (list->data->spells) {
-                for (unsigned i = 0; i < list->data->count; ++i)
-                    slots[i] = list->data->spells[i];
+            SpellItem** slots = new (spellArray) SpellItem*[data->count + 1];
+            if (data->spells) {
+                for (unsigned i = 0; i < data->count; ++i)
+                    slots[i] = data->spells[i];
             }
-            slots[list->data->count] = spell;
-            SpellItem** old = list->data->spells;
+            slots[data->count] = spell;
+            SpellItem** old = data->spells;
             spellMemory().MemoryManager_Deallocate(old, false);
-            list->data->spells = slots;
-            ++list->data->count;
+            data->spells = slots;
+            ++data->count;
         }
         return true;
     }

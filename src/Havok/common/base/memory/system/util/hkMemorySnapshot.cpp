@@ -153,13 +153,14 @@ struct hkMemorySnapshot
     void* m0; // +0x0
     uint8_t pad8[0x48];
     void* m50; // +0x50
+    void setAllocator(void* apArg2);
 };
 
 
-void hkMemorySnapshot_setAllocator(hkMemorySnapshot* apArg1, void* apArg2)
+void hkMemorySnapshot::setAllocator(void* apArg2)
 {
-    apArg1->m0 = apArg2;
-    apArg1->m50 = apArg2;
+    m0 = apArg2;
+    m50 = apArg2;
 }
 }   // namespace ns_hkMemorySnapshot_setAllocator
 
@@ -499,19 +500,20 @@ struct hkMemorySnapshot
     uint64_t m_mem;
     void* m_allocations_m_data;
     int32_t m_allocations_m_size;
+    void sort();
 };
 
 extern uint8_t compareAllocations;
 
 void hkAlgorithm_quickSortRecursive_hkMemorySnapshot(void* items, int index, int count, void* callback);
 
-void hkMemorySnapshot_sort(hkMemorySnapshot* container)
+void hkMemorySnapshot::sort()
 {
-    int count = container->m_allocations_m_size;
+    int count = m_allocations_m_size;
     if (count <= 1)
         return;
 
-    hkAlgorithm_quickSortRecursive_hkMemorySnapshot(container->m_allocations_m_data, 0, count - 1, &compareAllocations);
+    hkAlgorithm_quickSortRecursive_hkMemorySnapshot(m_allocations_m_data, 0, count - 1, &compareAllocations);
 }
 }   // namespace ns_hkMemorySnapshot_sort
 

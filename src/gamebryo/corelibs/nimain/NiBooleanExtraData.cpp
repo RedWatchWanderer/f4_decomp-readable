@@ -19,6 +19,7 @@ struct NiBooleanExtraData
 {
 	char pad00[0x18];
 	unsigned char m_bValue;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -29,10 +30,10 @@ struct Arg1
 
 void NiExtraData_CopyMembers();
 
-void NiBooleanExtraData_CopyMembers(NiBooleanExtraData* apThis, Arg1* apArg1)
+void NiBooleanExtraData::CopyMembers(Arg1* apArg1)
 {
 	NiExtraData_CopyMembers();
-	unsigned char u182 = apThis->m_bValue;
+	unsigned char u182 = m_bValue;
 	apArg1->u18 = (unsigned char)u182;
 }
 }   // namespace ns_NiBooleanExtraData_CopyMembers

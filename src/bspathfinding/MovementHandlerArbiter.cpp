@@ -550,10 +550,11 @@ struct MovementHandlerArbiter {
     uint64_t pRegisterInterface;
     uint64_t spDebugGeometry;
     void* pInDataTracker;
+    void SetInDataTracker(void* value);
 };
 
-void MovementHandlerArbiter_SetInDataTracker(MovementHandlerArbiter* self, void* value) {
-    self->pInDataTracker = value;
+void MovementHandlerArbiter::SetInDataTracker(void* value) {
+    pInDataTracker = value;
 }
 }   // namespace ns_MovementHandlerArbiter_SetInDataTracker
 
@@ -576,10 +577,11 @@ struct MovementHandlerArbiter {
     uint64_t spDebugGeometry;
     uint64_t pInDataTracker;
     void* pOutDataTracker;
+    void SetOutDataTracker(void* value);
 };
 
-void MovementHandlerArbiter_SetOutDataTracker(MovementHandlerArbiter* self, void* value) {
-    self->pOutDataTracker = value;
+void MovementHandlerArbiter::SetOutDataTracker(void* value) {
+    pOutDataTracker = value;
 }
 }   // namespace ns_MovementHandlerArbiter_SetOutDataTracker
 

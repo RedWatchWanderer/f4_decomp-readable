@@ -69,14 +69,15 @@ struct TESRegionObjectList {
     ListNode head;
     uint32_t unk18;
     uint32_t iCount;
+    bool Add(void* item);
 };
 
-bool TESRegionObjectList_Add(TESRegionObjectList* owner, void* item)
+bool TESRegionObjectList::Add(void* item)
 {
     if (!item)
         return false;
 
-    ListNode* last = &owner->head;
+    ListNode* last = &head;
     while (last->next)
         last = last->next;
 
@@ -84,7 +85,7 @@ bool TESRegionObjectList_Add(TESRegionObjectList* owner, void* item)
         last->next = new ListNode(item);
     else
         last->item = item;
-    ++owner->iCount;
+    ++iCount;
     return true;
 }
 }   // namespace ns_TESRegionObjectList_Add
@@ -571,12 +572,13 @@ struct TESRegionObject
 {
     void* unk0;
     TESForm* pForm;
+    bool IsFormBoundObject();
 };
 
 // True when the form this holder points at is a TESBoundObject.
-bool TESRegionObject_IsFormBoundObject(TESRegionObject* a_self)
+bool TESRegionObject::IsFormBoundObject()
 {
-    TESForm* form = a_self->pForm;
+    TESForm* form = pForm;
     bool found = false;
     if (form) {
         found = RTDynamicCast(form, 0, TESForm_RTTI_Type_Descriptor,
@@ -602,12 +604,13 @@ struct TESRegionObject
 {
     void* unk0;
     TESForm* pForm;
+    bool IsFormLandTexture();
 };
 
 // True when the form this holder points at is a TESLandTexture.
-bool TESRegionObject_IsFormLandTexture(TESRegionObject* a_self)
+bool TESRegionObject::IsFormLandTexture()
 {
-    TESForm* form = a_self->pForm;
+    TESForm* form = pForm;
     bool found = false;
     if (form) {
         found = RTDynamicCast(form, 0, TESForm_RTTI_Type_Descriptor,

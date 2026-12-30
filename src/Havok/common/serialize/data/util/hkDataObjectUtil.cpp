@@ -1281,15 +1281,16 @@ struct hkPackfileData {
     uint64_t m_packfileClassRegistry;
     uint64_t unk50;
     PointerArray m_memory;
+    void addAllocation(uint64_t value);
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, PointerArray* array, uint32_t allocatorTag);
 
-void hkPackfileData_addAllocation(hkPackfileData* owner, uint64_t value)
+void hkPackfileData::addAllocation(uint64_t value)
 {
-    PointerArray* array = &owner->m_memory;
+    PointerArray* array = &m_memory;
 
     if (array->count == (array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);

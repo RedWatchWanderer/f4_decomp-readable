@@ -694,17 +694,18 @@ struct MoviePlayer
     char  unk00[0x18];
     Movie* pCurrentMovie;   // 0x18
     Movie* pPausedMovie;  // 0x20
+    void Pause();
 };
 
-void MoviePlayer_Pause(MoviePlayer* self)
+void MoviePlayer::Pause()
 {
-    if (self->pCurrentMovie)
+    if (pCurrentMovie)
     {
-        BinkPause(self->pCurrentMovie->pBink, 1);
+        BinkPause(pCurrentMovie->pBink, 1);
 
-        Movie* old = self->pCurrentMovie;
-        self->pCurrentMovie = 0;
-        self->pPausedMovie = old;
+        Movie* old = pCurrentMovie;
+        pCurrentMovie = 0;
+        pPausedMovie = old;
     }
 }
 }   // namespace ns_MoviePlayer_Pause
@@ -763,13 +764,14 @@ struct MoviePlayer
     virtual void unknown040();
     virtual uint32_t unknown048();
     virtual uint32_t unknown050();
+    float CalculateScale(uint32_t firstCount, uint32_t secondCount, bool useFirst);
 };
 
-float MoviePlayer_CalculateScale(MoviePlayer* object, uint32_t firstCount, uint32_t secondCount, bool useFirst)
+float MoviePlayer::CalculateScale(uint32_t firstCount, uint32_t secondCount, bool useFirst)
 {
     if (useFirst)
-        return (float)object->unknown048() / (float)firstCount;
-    return (float)object->unknown050() / (float)secondCount;
+        return (float)unknown048() / (float)firstCount;
+    return (float)unknown050() / (float)secondCount;
 }
 }   // namespace ns_MoviePlayer_CalculateScale
 
@@ -791,15 +793,17 @@ public:
 	virtual void V7();
 	virtual void V8();
 	virtual unsigned int V9();
+public:
+    float CalculateXOffset(float afArg1, unsigned int auiArg2, unsigned char auiArg3);
 };
 
-float MoviePlayer_CalculateXOffset(MoviePlayer* apThis, float afArg1, unsigned int auiArg2, unsigned char auiArg3)
+float MoviePlayer::CalculateXOffset(float afArg1, unsigned int auiArg2, unsigned char auiArg3)
 {
 	if ((unsigned char)auiArg3)
 	{
 	return 0.0f;
 	}
-	unsigned int r0 = apThis->V9();
+	unsigned int r0 = V9();
 	return ((float)((__int64)((unsigned __int64)((unsigned int)r0))) - ((float)((__int64)((unsigned __int64)((unsigned int)auiArg2))) * afArg1)) * 0.5f;
 }
 }   // namespace ns_MoviePlayer_CalculateXOffset
@@ -823,15 +827,17 @@ public:
 	virtual void V8();
 	virtual void V9();
 	virtual unsigned int V10();
+public:
+    float CalculateYOffset(float afArg1, unsigned int auiArg2, unsigned char auiArg3);
 };
 
-float MoviePlayer_CalculateYOffset(MoviePlayer* apThis, float afArg1, unsigned int auiArg2, unsigned char auiArg3)
+float MoviePlayer::CalculateYOffset(float afArg1, unsigned int auiArg2, unsigned char auiArg3)
 {
 	if (!(unsigned char)auiArg3)
 	{
 	return 0.0f;
 	}
-	unsigned int r0 = apThis->V10();
+	unsigned int r0 = V10();
 	return ((float)((__int64)((unsigned __int64)((unsigned int)r0))) - ((float)((__int64)((unsigned __int64)((unsigned int)auiArg2))) * afArg1)) * 0.5f;
 }
 }   // namespace ns_MoviePlayer_CalculateYOffset
@@ -1051,15 +1057,16 @@ struct MoviePlayer
     bool bUseThreadLoadedMovie;
     uint8_t unknown031[0x7];
     void (*callback)(MoviePlayer* object);
+    void SetThreadLoadedMovie(void* source);
 };
 
-void MoviePlayer_SetThreadLoadedMovie(MoviePlayer* object, void* source)
+void MoviePlayer::SetThreadLoadedMovie(void* source)
 {
-    object->pThreadLoadedMovie = source;
-    object->bUseThreadLoadedMovie = source != nullptr;
-    object->hMovieLoadingThreadHandle = 0;
-    object->callback(object);
-    object->callback = nullptr;
+    pThreadLoadedMovie = source;
+    bUseThreadLoadedMovie = source != nullptr;
+    hMovieLoadingThreadHandle = 0;
+    callback(this);
+    callback = nullptr;
 }
 }   // namespace ns_MoviePlayer_SetThreadLoadedMovie
 
@@ -1450,15 +1457,16 @@ struct MoviePlayer
     uint8_t pad000[0x48];
     void*   OpenBinkSema;   // +0x48
     uint8_t bBinkOpenSignaled;    // +0x50
+    void SignalBinkOpen();
 };
 
 // ReleaseSemaphore from the delay-loaded kernel import.  src: reasoned name
 extern "C" int (*imp_ReleaseSemaphore)(void* semaphore, int32_t count, int32_t* previous);
 
 // Releases one count and records that the object was released.  src: reasoned name
-void MoviePlayer_SignalBinkOpen(MoviePlayer* self)
+void MoviePlayer::SignalBinkOpen()
 {
-    imp_ReleaseSemaphore(self->OpenBinkSema, 1, NULL);
-    self->bBinkOpenSignaled = 1;
+    imp_ReleaseSemaphore(OpenBinkSema, 1, NULL);
+    bBinkOpenSignaled = 1;
 }
 }   // namespace ns_MoviePlayer_SignalBinkOpen

@@ -385,16 +385,17 @@ struct CombatBehaviorContextCloseMovement
 {
 	unsigned __int64 spAimController;
 	unsigned __int64 spTargetLocation;
+    void SaveGame(unsigned __int64 auiArg1);
 };
 
 void CombatStaticBlackboard_SaveGame_CombatBehaviorContextCloseMovement();
 void CombatObjectT_Save_CombatObject(unsigned __int64, unsigned __int64);
 
-void CombatBehaviorContextCloseMovement_SaveGame(CombatBehaviorContextCloseMovement* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorContextCloseMovement::SaveGame(unsigned __int64 auiArg1)
 {
 	CombatStaticBlackboard_SaveGame_CombatBehaviorContextCloseMovement();
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spAimController);
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spTargetLocation);
+	CombatObjectT_Save_CombatObject(auiArg1, spAimController);
+	CombatObjectT_Save_CombatObject(auiArg1, spTargetLocation);
 }
 }   // namespace ns_CombatBehaviorContextCloseMovement_SaveGame
 
@@ -694,15 +695,16 @@ struct CombatBehaviorAdvance {
     void* spAimController;
     void* spTargetLocationSearch;
     void* spTargetLocationSearchResult;
+    void SaveGame(void* collector);
 };
 
 // Visit all four values held by this quad with the given collector.
-void CombatBehaviorAdvance_SaveGame(CombatBehaviorAdvance* self, void* collector)
+void CombatBehaviorAdvance::SaveGame(void* collector)
 {
-    CombatObjectT_Save_CombatObject(collector, self->spPath);
-    CombatObjectT_Save_CombatObject(collector, self->spAimController);
-    CombatObjectT_Save_CombatObject(collector, self->spTargetLocationSearch);
-    CombatObjectT_Save_CombatObject(collector, self->spTargetLocationSearchResult);
+    CombatObjectT_Save_CombatObject(collector, spPath);
+    CombatObjectT_Save_CombatObject(collector, spAimController);
+    CombatObjectT_Save_CombatObject(collector, spTargetLocationSearch);
+    CombatObjectT_Save_CombatObject(collector, spTargetLocationSearchResult);
 }
 }   // namespace ns_CombatBehaviorAdvance_SaveGame
 
@@ -799,20 +801,21 @@ public:
 struct CombatBehaviorSurround
 {
     CombatPath* spPath;   // 00
+    void Update();
 };
 
 bool CombatBehavior_CheckTargetChanged(CombatBehaviorSurround* holder);
 
-void CombatBehaviorSurround_Update(CombatBehaviorSurround* holder)
+void CombatBehaviorSurround::Update()
 {
-    holder->spPath->Unk05();
-    if (holder->spPath->eState == 6)
+    spPath->Unk05();
+    if (spPath->eState == 6)
     {
         ScrapStack* stack = CombatBehaviorController_pCurrentThread;
         CombatBehaviorThread_SetFailed(stack, true);
         CombatBehaviorThread_Ascend(stack);
     }
-    else if (!holder->spPath->IsRanged() || CombatBehavior_CheckTargetChanged(holder))
+    else if (!spPath->IsRanged() || CombatBehavior_CheckTargetChanged(this))
     {
         CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
     }
@@ -826,13 +829,14 @@ struct CombatBehaviorSurround;
 struct CombatBehaviorSurround
 {
 	unsigned __int64 spPath;
+    void SaveGame(unsigned __int64 auiArg1);
 };
 
 void CombatObjectT_Save_CombatObject(unsigned __int64, unsigned __int64);
 
-void CombatBehaviorSurround_SaveGame(CombatBehaviorSurround* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorSurround::SaveGame(unsigned __int64 auiArg1)
 {
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spPath);
+	CombatObjectT_Save_CombatObject(auiArg1, spPath);
 }
 }   // namespace ns_CombatBehaviorSurround_SaveGame
 
@@ -851,19 +855,20 @@ struct CombatPath
 struct CombatBehaviorSurround
 {
     CombatPath* spPath;
+    void LoadGame(void* source);
 };
 
 CombatPath* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* source);
 
-void CombatBehaviorSurround_LoadGame(CombatBehaviorSurround* holder, void* source)
+void CombatBehaviorSurround::LoadGame(void* source)
 {
     CombatPath* newObject = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(source);
-    CombatPath* oldObject = holder->spPath;
+    CombatPath* oldObject = spPath;
     if (oldObject == newObject)
         return;
     if (newObject != NULL)
         _InterlockedIncrement(&newObject->m_uiRefCount);
-    holder->spPath = newObject;
+    spPath = newObject;
     if (oldObject != NULL)
     {
         if (_InterlockedDecrement(&oldObject->m_uiRefCount) == 0)
@@ -1720,17 +1725,18 @@ struct BGSLoadFormBuffer {
 
 struct CombatBehaviorCircleDistant {
     BGSLoadFormBuffer* spPath;   // +0x00
+    void LoadGame(BGSLoadFormBuffer* p);
 };
 
 extern "C" BGSLoadFormBuffer* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadFormBuffer*);
 
-void CombatBehaviorCircleDistant_LoadGame(CombatBehaviorCircleDistant* self, BGSLoadFormBuffer* p)
+void CombatBehaviorCircleDistant::LoadGame(BGSLoadFormBuffer* p)
 {
     BGSLoadFormBuffer* np = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(p);
-    BGSLoadFormBuffer* old = self->spPath;
+    BGSLoadFormBuffer* old = spPath;
     if (old == np) return;
     if (np) _InterlockedIncrement(&np->ref);
-    self->spPath = np;
+    spPath = np;
     if (old) {
         if (_InterlockedDecrement(&old->ref) == 0)
             old->slot1();
@@ -3460,14 +3466,15 @@ struct CombatBehaviorStack {
     uint8_t* pBuffer;       // 00
     uint32_t uiBufferSize;   // 08
     uint32_t uiSize;       // 0C
+    void Deallocate();
 };
 
 // src: the function's name is not known. Pops the stack's last 8-byte element: releases its pointer and shrinks the
 // size.
-void CombatBehaviorStack_Deallocate_CombatBehaviorCircleDistant(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement8*>(stack->pBuffer + static_cast<uint32_t>(stack->uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
-    stack->uiSize -= sizeof(PopStackElement8);
+    reinterpret_cast<PopStackElement8*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
+    uiSize -= sizeof(PopStackElement8);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorCircleDistant
 
@@ -3481,6 +3488,7 @@ struct CombatBehaviorStack
 	unsigned __int64 pBuffer;
 	char pad08[0x4];
 	unsigned int uiSize;
+    void Deallocate();
 };
 
 struct Result0
@@ -3492,12 +3500,12 @@ struct Result0
 Result0* BSTSingletonImplicit_QInstance_CombatBehaviorContextCloseMovement();
 void CombatBehaviorContextCloseMovement_dtor(unsigned __int64);
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorContextCloseMovement(CombatBehaviorStack* apThis)
+void CombatBehaviorStack::Deallocate()
 {
 	Result0* combatBehaviorContextCloseMovement = BSTSingletonImplicit_QInstance_CombatBehaviorContextCloseMovement();
 	unsigned int v0 = ((combatBehaviorContextCloseMovement->u18 + 3) & 0xfffffffc) + 0x10;
-	CombatBehaviorContextCloseMovement_dtor((unsigned __int64)(apThis->uiSize - (v0)) + apThis->pBuffer);
-	apThis->uiSize = apThis->uiSize - ((v0 + 3) & 0xfffffffc);
+	CombatBehaviorContextCloseMovement_dtor((unsigned __int64)(uiSize - (v0)) + pBuffer);
+	uiSize = uiSize - ((v0 + 3) & 0xfffffffc);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextCloseMovement
 

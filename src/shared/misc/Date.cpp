@@ -164,13 +164,14 @@ struct Date;
 struct Date
 {
 	unsigned short sDate;
+    unsigned __int64 GetDay();
 };
 
 unsigned __int64 Date_CalculateFullDate(unsigned int);
 
-unsigned __int64 Date_GetDay(Date* apThis)
+unsigned __int64 Date::GetDay()
 {
-	unsigned __int64 r0 = Date_CalculateFullDate(apThis->sDate);
+	unsigned __int64 r0 = Date_CalculateFullDate(sDate);
 	return r0 >> 0x20;
 }
 }   // namespace ns_Date_GetDay

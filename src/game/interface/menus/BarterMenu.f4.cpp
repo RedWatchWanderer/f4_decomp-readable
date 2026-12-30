@@ -3532,6 +3532,7 @@ struct UIMessageQueue {
     char field_000[8];
     SmallArray MessagesA;
     BSSpinLock lock;
+    void AddMessage(void* source, int count, Object** objectSlot);
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, int spin);
@@ -3549,13 +3550,13 @@ struct SpinLockGuard {
 };
 
 // Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue_AddMessage_InventoryUpdateData(UIMessageQueue* self, void* source, int count, Object** objectSlot)
+void UIMessageQueue::AddMessage(void* source, int count, Object** objectSlot)
 {
-    SpinLockGuard guard(&self->lock);
+    SpinLockGuard guard(&lock);
     UIMessage_SetMenuAndType(*objectSlot, source, count);
     Object* object = *objectSlot;
     *objectSlot = 0;
-    SmallArray* array = &self->MessagesA;
+    SmallArray* array = &MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
     Object** data = (array->allocator.capacity & 0x80000000) ? reinterpret_cast<Object**>(&array->allocator.localData) : static_cast<Object**>(array->allocator.heapData);
@@ -3592,6 +3593,7 @@ struct UIMessageQueue {
     char field_000[8];
     SmallArray MessagesA;
     BSSpinLock lock;
+    void AddMessage(void* source, int count, Object** objectSlot);
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, int spin);
@@ -3609,13 +3611,13 @@ struct SpinLockGuard {
 };
 
 // Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue_AddMessage_OpenBarterMenuMessage(UIMessageQueue* self, void* source, int count, Object** objectSlot)
+void UIMessageQueue::AddMessage(void* source, int count, Object** objectSlot)
 {
-    SpinLockGuard guard(&self->lock);
+    SpinLockGuard guard(&lock);
     UIMessage_SetMenuAndType(*objectSlot, source, count);
     Object* object = *objectSlot;
     *objectSlot = 0;
-    SmallArray* array = &self->MessagesA;
+    SmallArray* array = &MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
     Object** data = (array->allocator.capacity & 0x80000000) ? reinterpret_cast<Object**>(&array->allocator.localData) : static_cast<Object**>(array->allocator.heapData);
@@ -3650,6 +3652,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -3672,8 +3675,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_36ca881a(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_36ca881a(&owner->DataA, value);
@@ -3711,6 +3714,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -3733,8 +3737,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_6c362d60(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6c362d60(&owner->DataA, value);

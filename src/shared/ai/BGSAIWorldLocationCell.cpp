@@ -785,12 +785,13 @@ extern "C" __declspec(thread) int etMemContextS_global;  // src: TLS template + 
 struct AutoMemContext  // src: field accessed at offset 0
 {
     int iOldMemContext;
+    void Leave();
 };
 
 // AutoMemContext_Leave: publish the object's location index into thread-local storage.
-void AutoMemContext_Leave(AutoMemContext* self)
+void AutoMemContext::Leave()
 {
-    etMemContextS_global = self->iOldMemContext;
+    etMemContextS_global = iOldMemContext;
 }
 }   // namespace ns_AutoMemContext_Leave
 

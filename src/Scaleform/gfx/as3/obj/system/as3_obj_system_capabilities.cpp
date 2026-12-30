@@ -3463,13 +3463,14 @@ struct ApplicationDomain
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
+    void SetAppDomain();
 };
 
 void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAppDomain_SetPtr(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_SetAppDomain(ApplicationDomain* apArg1)
+void ApplicationDomain::SetAppDomain()
 {
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAppDomain_SetPtr(&apArg1->m40);
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAppDomain_SetPtr(&m40);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_SetAppDomain
 

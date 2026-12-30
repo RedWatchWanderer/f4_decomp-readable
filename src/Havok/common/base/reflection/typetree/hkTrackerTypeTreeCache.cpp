@@ -55,13 +55,14 @@ struct hkTrackerTypeTreeCache
 {
     uint8_t pad0[0x158];
     unsigned char m158; // +0x158
+    void setTypeExpressionTree();
 };
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*);
 
-void hkTrackerTypeTreeCache_setTypeExpressionTree(hkTrackerTypeTreeCache* apArg1)
+void hkTrackerTypeTreeCache::setTypeExpressionTree()
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&apArg1->m158);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&m158);
 }
 }   // namespace ns_hkTrackerTypeTreeCache_setTypeExpressionTree
 
@@ -401,18 +402,19 @@ struct hkTrackerTypeTreeCache
     unsigned char m140; // +0x140
     uint8_t pad141[0x17];
     unsigned char m158; // +0x158
+    void clear();
 };
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_clear(void*);
 void hkStorageStringMap_int_hkContainerHeapAllocator_clear(void*);
 void hkFreeList_freeAllMemory(void*);
 
-void hkTrackerTypeTreeCache_clear(hkTrackerTypeTreeCache* apArg1)
+void hkTrackerTypeTreeCache::clear()
 {
-    hkFreeList_freeAllMemory(&apArg1->mb8);
-    hkStorageStringMap_int_hkContainerHeapAllocator_clear(&apArg1->m128);
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_clear(&apArg1->m158);
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_clear(&apArg1->m140);
+    hkFreeList_freeAllMemory(&mb8);
+    hkStorageStringMap_int_hkContainerHeapAllocator_clear(&m128);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_clear(&m158);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_clear(&m140);
 }
 }   // namespace ns_hkTrackerTypeTreeCache_clear
 

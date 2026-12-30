@@ -255,23 +255,24 @@ struct NiFloatData {
     uint64_t m_pkKeys;
     uint32_t m_eType;
     uint8_t m_ucKeySize;
+    void SetAnim(uint64_t value, uint32_t index, uint32_t count);
 };
 
 extern uint8_t NiAnimationKey_ms_keysizes[];
 
-void NiFloatData_SetAnim(NiFloatData* record, uint64_t value, uint32_t index, uint32_t count)
+void NiFloatData::SetAnim(uint64_t value, uint32_t index, uint32_t count)
 {
     if (value != 0 && index != 0 && count != 0) {
         uint8_t lookup = NiAnimationKey_ms_keysizes[(int32_t)count];
-        record->m_ucKeySize = lookup;
-        record->m_uiNumKeys = index;
-        record->m_pkKeys = value;
-        record->m_eType = count;
+        m_ucKeySize = lookup;
+        m_uiNumKeys = index;
+        m_pkKeys = value;
+        m_eType = count;
     } else {
-        record->m_uiNumKeys = 0;
-        record->m_pkKeys = 0;
-        record->m_eType = 0;
-        record->m_ucKeySize = 0;
+        m_uiNumKeys = 0;
+        m_pkKeys = 0;
+        m_eType = 0;
+        m_ucKeySize = 0;
     }
 }
 }   // namespace ns_NiFloatData_SetAnim
@@ -326,6 +327,7 @@ struct NiFloatData
     uint8_t pad14[0x4];
     void* m_pkKeys;
     int m_eType;
+    void GetSequenceData(float apArg2, float apArg3, Object3* apArg4);
 };
 
 struct Object3
@@ -351,27 +353,27 @@ void* NiObject_CreateDeepCopy(void*, void*, float, void*);
 void* NiFloatData_ReplaceAnim(void*, void*, int, int);
 void* NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*, void*);
 
-void NiFloatData_GetSequenceData(NiFloatData* apArg1, float apArg2, float apArg3, Object3* apArg4)
+void NiFloatData::GetSequenceData(float apArg2, float apArg3, Object3* apArg4)
 {
     Object* tmp;
     int tmp2;
     void* tmp3;
     tmp = 0;
-    NiObject_CreateDeepCopy(apArg1, &tmp, apArg3, apArg4);
+    NiObject_CreateDeepCopy(this, &tmp, apArg3, apArg4);
     Object4* value8 = (Object4*)tmp;
     if (tmp != 0)
     {
         _InterlockedIncrement((long*)&tmp->m8);
     }
-    if (apArg1->m_uiNumKeys != 0)
+    if (m_uiNumKeys != 0)
     {
-        int value2 = apArg1->m_uiNumKeys;
-        void* value3 = apArg1->m_pkKeys;
-        int value4 = apArg1->m_eType;
+        int value2 = m_uiNumKeys;
+        void* value3 = m_pkKeys;
+        int value4 = m_eType;
         tmp3 = 0;
         tmp2 = 0;
         NiAnimationKey_CopySequence(0, value4, value3, value2, apArg2, apArg3, &tmp3, &tmp2);
-        NiFloatData_ReplaceAnim(value8, tmp3, tmp2, apArg1->m_eType);
+        NiFloatData_ReplaceAnim(value8, tmp3, tmp2, m_eType);
     }
     if ((void*)apArg4->m0 != (void*)value8)
     {

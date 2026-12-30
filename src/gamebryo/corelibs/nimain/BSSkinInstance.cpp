@@ -1665,17 +1665,18 @@ struct Instance
 	Member10_Object k10;
 	Member28_Object k28;
 	unsigned __int64 u40;
+    void SetNumBones(unsigned int auiArg1);
 };
 
 void BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance(void*);
 unsigned __int64 BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(void*, unsigned int);
 void BSTArray_SetSize_BSSkin(unsigned __int64, unsigned int);
 
-void BSSkin_Instance_SetNumBones(Instance* apThis, unsigned int auiArg1)
+void Instance::SetNumBones(unsigned int auiArg1)
 {
-	BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance(&apThis->k10);
-	unsigned __int64 setSize = BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(&apThis->k28, (unsigned int)auiArg1);
-	unsigned __int64 u402 = apThis->u40;
+	BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance(&k10);
+	unsigned __int64 setSize = BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(&k28, (unsigned int)auiArg1);
+	unsigned __int64 u402 = u40;
 	if (u402)
 	{
 	unsigned __int64 v1 = setSize;
@@ -2353,19 +2354,20 @@ struct BoneData
     Element* DataA_pBuffer;
     uint8_t unknown018[0x8];
     uint32_t DataA_iSize;
+    void ForEach(void* const& source);
 };
 
 void NiBound_SaveBinary(Element* element, void* source);
 void NiTransform_SaveBinary(uint8_t* field, void* source);
 
-void BSSkin_BoneData_ForEach_lambda_03bbe8c9(BoneData* array, void* const& source)
+void BoneData::ForEach(void* const& source)
 {
-    uint32_t count = array->DataA_iSize;
+    uint32_t count = DataA_iSize;
     Element* last = 0;
     Element* first = 0;
     if (count != 0)
     {
-        first = array->DataA_pBuffer;
+        first = DataA_pBuffer;
         last = first + count;
     }
     for (Element* element = first; element != last; ++element)
@@ -2468,19 +2470,20 @@ struct BoneData
     Element* begin;
     uint8_t unknown018[0x8];
     uint32_t count;
+    void ForEach(void* const& source);
 };
 
 void NiBound_LoadBinary(Element* element, void* source);
 void NiTransform_LoadBinary(uint8_t* field, void* source);
 
-void BSSkin_BoneData_ForEach_lambda_733ccdf0(BoneData* array, void* const& source)
+void BoneData::ForEach(void* const& source)
 {
-    uint32_t count = array->count;
+    uint32_t count = this->count;
     Element* last = 0;
     Element* first = 0;
     if (count != 0)
     {
-        first = array->begin;
+        first = begin;
         last = first + count;
     }
     for (Element* element = first; element != last; ++element)

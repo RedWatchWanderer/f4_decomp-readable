@@ -1383,19 +1383,20 @@ struct BSProceduralLightningController
     float ProcParams_fWidth;
     float ProcParams_fChildWidthMultiplier;
     float ProcParams_fArcOffset;
+    void UpdateProcessParams(float time);
 };
 
-void BSProceduralLightningController_UpdateProcessParams(BSProceduralLightningController* owner, float time)
+void BSProceduralLightningController::UpdateProcessParams(float time)
 {
     float value = 0.0f;
-    if (owner->firstController && owner->firstController->Update(time, nullptr, value))
-        owner->ProcParams_fLength = value;
-    if (owner->secondController && owner->secondController->Update(time, nullptr, value))
-        owner->ProcParams_fLengthVar = value;
-    if (owner->thirdController && owner->thirdController->Update(time, nullptr, value))
-        owner->ProcParams_fWidth = value;
-    if (owner->fourthController && owner->fourthController->Update(time, nullptr, value))
-        owner->ProcParams_fArcOffset = value;
+    if (firstController && firstController->Update(time, nullptr, value))
+        ProcParams_fLength = value;
+    if (secondController && secondController->Update(time, nullptr, value))
+        ProcParams_fLengthVar = value;
+    if (thirdController && thirdController->Update(time, nullptr, value))
+        ProcParams_fWidth = value;
+    if (fourthController && fourthController->Update(time, nullptr, value))
+        ProcParams_fArcOffset = value;
 }
 }   // namespace ns_BSProceduralLightningController_UpdateProcessParams
 
@@ -1529,14 +1530,15 @@ struct BSProceduralLightningController
     char second[0x8];                    // 0x178
     char pad180[0x198 - 0x180];
     Ptr<Created_BSProceduralLightningTasklet_ctor> created;      // 0x198
+    void AddTasklet();
 };
 
-void BSProceduralLightningController_AddTasklet(BSProceduralLightningController* owner)
+void BSProceduralLightningController::AddTasklet()
 {
-    if (!owner->created)
+    if (!created)
     {
-        Created_BSProceduralLightningTasklet_ctor* object = new Created_BSProceduralLightningTasklet_ctor(owner->first, owner->second);
-        owner->created = object;
+        Created_BSProceduralLightningTasklet_ctor* object = new Created_BSProceduralLightningTasklet_ctor(first, second);
+        created = object;
         object->IncRef();
         BSTaskJobber_AttachTask(BSTSingletonSDMBase_pinstanceS_Jobber, object);
     }
@@ -2190,12 +2192,13 @@ struct BSProceduralLightningTasklet
 {
     uint8_t unk00[0x90];
     BSDynamicTriShape* spShape;
+    void GetShape(BSDynamicTriShape** slot);
 };
 
-void BSProceduralLightningTasklet_GetShape(BSProceduralLightningTasklet* holder, BSDynamicTriShape** slot)
+void BSProceduralLightningTasklet::GetShape(BSDynamicTriShape** slot)
 {
     BSDynamicTriShape* previous = *slot;
-    BSDynamicTriShape* incoming = holder->spShape;
+    BSDynamicTriShape* incoming = spShape;
 
     if (previous != incoming)
     {
@@ -2215,12 +2218,13 @@ namespace ns_BSProceduralLightningTasklet_IncRef {
 struct BSProceduralLightningTasklet {
     char unk00[0xbc];
     volatile long refCount;  // bc
+    long IncRef();
 };
 
 // src: reasoned; atomically increments the +0xbc count and returns the new value. Name unknown.
-long BSProceduralLightningTasklet_IncRef(BSProceduralLightningTasklet* object)
+long BSProceduralLightningTasklet::IncRef()
 {
-    return _InterlockedIncrement(&object->refCount);
+    return _InterlockedIncrement(&refCount);
 }
 }   // namespace ns_BSProceduralLightningTasklet_IncRef
 

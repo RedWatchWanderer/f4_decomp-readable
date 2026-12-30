@@ -68,11 +68,12 @@ struct NiInterpolator {
     virtual void unk1C8();
     virtual void unk1D0();
     virtual bool unk1d8();
+    void GetActiveTimeRange(float* minValue, float* maxValue, bool clamp);
 };
 
-void NiInterpolator_GetActiveTimeRange(NiInterpolator* owner, float* minValue, float* maxValue, bool clamp)
+void NiInterpolator::GetActiveTimeRange(float* minValue, float* maxValue, bool clamp)
 {
-    owner->unk1d8();
+    unk1d8();
     if (clamp)
     {
         if (*minValue < 0.0f || *minValue > *maxValue)

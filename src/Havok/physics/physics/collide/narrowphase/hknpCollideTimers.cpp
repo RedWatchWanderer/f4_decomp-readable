@@ -654,6 +654,7 @@ struct hknpCollideTimers
     unsigned char m268; // +0x268
     uint8_t pad269[0x1a7];
     unsigned char m_enabled; // +0x410
+    void exportTimers(void* apArg2);
 };
 
 void hknpCvxCvxDetectorTimers_exportTimers(hknpCollideTimers*, void*);
@@ -661,14 +662,14 @@ void hknpSdfDetectorTimers_exportTimers(void*, void*);
 void hknpCvxCompositeTimers_exportTimers(void*, void*);
 void hknpCompositeCompositeTimers_exportTimers(void*, void*);
 
-void hknpCollideTimers_exportTimers(hknpCollideTimers* apArg1, void* apArg2)
+void hknpCollideTimers::exportTimers(void* apArg2)
 {
-    if (apArg1->m_enabled != 0)
+    if (m_enabled != 0)
     {
-        hknpCvxCvxDetectorTimers_exportTimers(apArg1, apArg2);
-        hknpSdfDetectorTimers_exportTimers(&apArg1->ma8, apArg2);
-        hknpCvxCompositeTimers_exportTimers(&apArg1->md8, apArg2);
-        hknpCompositeCompositeTimers_exportTimers(&apArg1->m268, apArg2);
+        hknpCvxCvxDetectorTimers_exportTimers(this, apArg2);
+        hknpSdfDetectorTimers_exportTimers(&ma8, apArg2);
+        hknpCvxCompositeTimers_exportTimers(&md8, apArg2);
+        hknpCompositeCompositeTimers_exportTimers(&m268, apArg2);
     }
 }
 }   // namespace ns_hknpCollideTimers_exportTimers

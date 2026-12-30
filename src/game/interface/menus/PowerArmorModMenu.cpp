@@ -3372,6 +3372,7 @@ enum ForEachResult {
 struct __declspec(align(8)) Container {
     char* pBuffer;        // +0
     unsigned int uiSize;  // +8
+    ForEachResult ForEachAttachment(const void* arFunctor) const;
 };
 
 // src: PDB 1.10.155
@@ -3384,16 +3385,16 @@ struct __declspec(align(8)) AttachmentInstance {
 extern "C" ForEachResult PowerArmorModMenu_lambda_9189089c_operator_call(const void* apFunctor, const AttachmentInstance* apInstance);
 
 // src: PC_PDB_2019 0x140ba6480
-ForEachResult BGSMod_Container_ForEachAttachment_lambda_9189089c(const Container* thisPtr, const void* arFunctor)
+ForEachResult Container::ForEachAttachment(const void* arFunctor) const
 {
-    char* pBuffer = thisPtr->pBuffer;
+    char* pBuffer = this->pBuffer;
     unsigned int index = 0;
 
     char* pEntry;
     AttachmentInstance* pInstances;
     unsigned int instanceCount;
 
-    if (pBuffer != nullptr && (pEntry = pBuffer + thisPtr->uiSize) != nullptr)
+    if (pBuffer != nullptr && (pEntry = pBuffer + uiSize) != nullptr)
     {
         unsigned int offset = 0;
         unsigned int steps = 0;
@@ -3709,6 +3710,7 @@ struct TESContainer {
     uint64_t pad0;
     ContainerObject** pContainerObjectsA;
     uint32_t uiNumContainerObjects;
+    uint32_t ForEachContainerObject(Context** pctx);
 };
 
 struct Local {
@@ -3722,11 +3724,11 @@ void BGSInventoryItem_ctor(Local* local, Context* ctx);
 void TESObjectREFR_AddTemporaryInventoryItem(void* global, Local* local);
 void BGSInventoryItem_dtor(Local* local);
 
-uint32_t TESContainer_ForEachContainerObject_lambda_ba7a0f48(TESContainer* self, Context** pctx)
+uint32_t TESContainer::ForEachContainerObject(Context** pctx)
 {
-    for (uint32_t i = 0; i < self->uiNumContainerObjects; i++)
+    for (uint32_t i = 0; i < uiNumContainerObjects; i++)
     {
-        ContainerObject* item = self->pContainerObjectsA[i];
+        ContainerObject* item = pContainerObjectsA[i];
         if (item)
         {
             uint32_t val = item->val;
@@ -3763,20 +3765,21 @@ struct InventoryUserUIInterface {
     uint32_t StackedEntriesA_iSize;
     uint8_t pad_74[0x4];
     bool bEntriesInvalid;
+    void ForEachEntry(void* context);
 };
 
 int PowerArmorModMenu_lambda_018e1382_operator_call(void* context, Entry32* entry);
 
-void InventoryUserUIInterface_ForEachEntry_lambda_018e1382(InventoryUserUIInterface* container, void* context)
+void InventoryUserUIInterface::ForEachEntry(void* context)
 {
     Entry32* end = 0;
     Entry32* begin = 0;
-    if (container->StackedEntriesA_iSize != 0) {
-        begin = container->StackedEntriesA_pBuffer;
-        end = begin + container->StackedEntriesA_iSize;
+    if (StackedEntriesA_iSize != 0) {
+        begin = StackedEntriesA_pBuffer;
+        end = begin + StackedEntriesA_iSize;
     }
     for (Entry32* it = begin; it != end; ++it) {
-        if (container->bEntriesInvalid)
+        if (bEntriesInvalid)
             break;
         if (PowerArmorModMenu_lambda_018e1382_operator_call(context, it) == 0)
             break;

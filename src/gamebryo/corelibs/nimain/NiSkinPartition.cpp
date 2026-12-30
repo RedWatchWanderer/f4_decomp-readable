@@ -649,14 +649,15 @@ struct NiSkinPartition {
     int32_t m_uiPartitions;     // 0x10
     uint32_t pad14;    // 0x14
     Partition* m_pkPartitions;     // 0x18
+    void ReplacePartitions(Partition* data, int32_t count);
 };
 
-void NiSkinPartition_ReplacePartitions(NiSkinPartition* self, Partition* data, int32_t count)
+void NiSkinPartition::ReplacePartitions(Partition* data, int32_t count)
 {
-    if (self->m_pkPartitions != NULL) {
-        ArrayBlock* block = (ArrayBlock*)((char*)self->m_pkPartitions - 8);
+    if (m_pkPartitions != NULL) {
+        ArrayBlock* block = (ArrayBlock*)((char*)m_pkPartitions - 8);
         int32_t n = block->count;
-        Partition* end = self->m_pkPartitions + n;
+        Partition* end = m_pkPartitions + n;
         while (--n >= 0) {
             NiSkinPartition_Partition_dtor(--end);
         }
@@ -664,8 +665,8 @@ void NiSkinPartition_ReplacePartitions(NiSkinPartition* self, Partition* data, i
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
     }
-    self->m_uiPartitions = count;
-    self->m_pkPartitions = data;
+    m_uiPartitions = count;
+    m_pkPartitions = data;
 }
 }   // namespace ns_NiSkinPartition_ReplacePartitions
 
@@ -883,6 +884,7 @@ struct BoneSet {
     void* m_pBase;      // +0x00
     char pad08[4];
     uint32_t m_uiUsed;    // +0x0c
+    bool ContainsTriangle(const uint16_t* keys, const VertexInteractions* groups);
 };
 
 extern "C" __declspec(dllimport) void* __cdecl bsearch(const void* key, const void* base, size_t count,
@@ -890,7 +892,7 @@ extern "C" __declspec(dllimport) void* __cdecl bsearch(const void* key, const vo
 
 // Tells whether every key of the three groups is present in the value table.
 // src: reasoned name
-bool NiSkinPartition_BoneSet_ContainsTriangle(BoneSet* self, const uint16_t* keys, const VertexInteractions* groups)
+bool BoneSet::ContainsTriangle(const uint16_t* keys, const VertexInteractions* groups)
 {
     for (uint32_t i = 0; i < 3; ++i) {
         const VertexInteractions* group = &groups[keys[i]];
@@ -901,7 +903,7 @@ bool NiSkinPartition_BoneSet_ContainsTriangle(BoneSet* self, const uint16_t* key
             uint64_t offset = 0;
             do {
                 uint16_t key = *(const uint16_t*)((const char*)group->m_pBase + offset);
-                if (bsearch(&key, self->m_pBase, self->m_uiUsed, 2,
+                if (bsearch(&key, m_pBase, this->m_uiUsed, 2,
                             (int (__cdecl*)(const void*, const void*))(void*)NiSkinPartition_BoneSet_CompareBones) == NULL)
                     return false;
                 ++j;
@@ -1020,21 +1022,22 @@ struct TriangleSet
     uint32_t m_uiUsed;
 
     void NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc(uint32_t newCapacity);
+    void AddTriangles(uint32_t value, const uint32_t* values, uint32_t count);
 };
 
-void NiSkinPartition_TriangleSet_AddTriangles(TriangleSet* self, uint32_t value, const uint32_t* values, uint32_t count)
+void TriangleSet::AddTriangles(uint32_t value, const uint32_t* values, uint32_t count)
 {
     for (uint32_t i = 0; i < count; ++i)
     {
         if (values[i] == value)
         {
-            if (self->m_uiUsed == self->m_uiAlloced)
+            if (m_uiUsed == m_uiAlloced)
             {
-                uint32_t newCapacity = self->m_uiAlloced ? self->m_uiAlloced * 2 : 1;
-                self->NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc(newCapacity);
+                uint32_t newCapacity = m_uiAlloced ? m_uiAlloced * 2 : 1;
+                NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc(newCapacity);
             }
-            self->m_pBase[self->m_uiUsed] = (uint16_t)i;
-            ++self->m_uiUsed;
+            m_pBase[m_uiUsed] = (uint16_t)i;
+            ++m_uiUsed;
         }
     }
 }

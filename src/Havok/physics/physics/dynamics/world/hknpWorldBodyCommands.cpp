@@ -1209,6 +1209,7 @@ struct hknpWorld
     unsigned char signal;
     unsigned char pad539[0x157];
     hknpThreadSafetyCheck threadSafetyCheck;
+    void setBodyVelocityAt(hknpBodyId bodyId, const void* velocity, const void* position);
 };
 
 extern "C" void hknpThreadSafetyCheck_acquireReadAccess(hknpThreadSafetyCheck* check);
@@ -1220,15 +1221,15 @@ extern "C" void hknpWorld_updateBodyAabbOfAcceleratedMotion_hknpWorld_hknpBodyId
 extern "C" void hkSignal2_hknpWorld_hknpBodyId_fire(void* signal, hknpWorld* world, hknpBodyId bodyId);
 extern "C" void hknpMotion_setPointVelocity(hknpMotion* motion, const void* velocity, const void* position);
 
-void hknpWorld_setBodyVelocityAt(hknpWorld* world, hknpBodyId bodyId, const void* velocity, const void* position)
+void hknpWorld::setBodyVelocityAt(hknpBodyId bodyId, const void* velocity, const void* position)
 {
-    hknpThreadSafetyCheck* check = &world->threadSafetyCheck;
+    hknpThreadSafetyCheck* check = &threadSafetyCheck;
     hknpThreadSafetyCheck_acquireWriteAccess(check);
     hknpThreadSafetyCheck_acquireReadAccess(check);
     hknpThreadSafetyCheck_releaseReadAccess(check);
     hknpThreadSafetyCheck_acquireReadAccess(check);
     __int64 index = bodyId.value;
-    hknpBody* body = (hknpBody*)((__int64)world->bodies + ((index + index * 8) << 4));
+    hknpBody* body = (hknpBody*)((__int64)bodies + ((index + index * 8) << 4));
     hknpThreadSafetyCheck_releaseReadAccess(check);
     int flags = (&body->flags)[0];
     if ((flags & 2) != 0)
@@ -1236,15 +1237,15 @@ void hknpWorld_setBodyVelocityAt(hknpWorld* world, hknpBodyId bodyId, const void
         uint32_t activateFlags = flags & 9;
         if (0 == activateFlags)
         {
-            hknpWorld_activateBody(world, bodyId);
+            hknpWorld_activateBody(this, bodyId);
         }
         __int64 motionIndex = body->motionId;
         hknpThreadSafetyCheck_acquireWriteAccess(check);
-        hknpMotion* motion = (hknpMotion*)((__int64)world->motions + (motionIndex << 7));
+        hknpMotion* motion = (hknpMotion*)((__int64)motions + (motionIndex << 7));
         hknpThreadSafetyCheck_releaseWriteAccess(check);
         hknpMotion_setPointVelocity(motion, velocity, position);
-        hknpWorld_updateBodyAabbOfAcceleratedMotion_hknpWorld_hknpBodyId(world, bodyId, *motion);
-        hkSignal2_hknpWorld_hknpBodyId_fire(&world->signal, world, bodyId);
+        hknpWorld_updateBodyAabbOfAcceleratedMotion_hknpWorld_hknpBodyId(this, bodyId, *motion);
+        hkSignal2_hknpWorld_hknpBodyId_fire(&signal, this, bodyId);
     }
     hknpThreadSafetyCheck_releaseWriteAccess(check);
 }
@@ -1272,6 +1273,7 @@ struct hknpWorld
     uint8_t m538;
     uint8_t pad539[0x157];
     unsigned char m690;
+    void applyBodyLinearImpulse(hknpBodyId bodyId, const void* apArg3, Tag);
 };
 
 struct Object2
@@ -1298,25 +1300,25 @@ void* hknpWorld_updateBodyAabbOfAcceleratedMotion_hknpWorld_hknpBodyId(hknpWorld
 void* hkSignal2_hknpWorld_hknpBodyId_fire(void*, hknpWorld*, hknpBodyId);
 void* hknpWorld_activateBody(hknpWorld*, hknpBodyId);
 
-void hknpWorld_applyBodyLinearImpulse(hknpWorld* apArg1, hknpBodyId bodyId, const void* apArg3, Tag)
+void hknpWorld::applyBodyLinearImpulse(hknpBodyId bodyId, const void* apArg3, Tag)
 {
-    unsigned char* check = &apArg1->m690;
+    unsigned char* check = &m690;
     hknpThreadSafetyCheck_acquireWriteAccess(check);
     hknpThreadSafetyCheck_acquireReadAccess(check);
     hknpThreadSafetyCheck_releaseReadAccess(check);
     hknpThreadSafetyCheck_acquireReadAccess(check);
-    Object2* value5 = (Object2*)((uint8_t*)apArg1->m_bodyManager_m_bodies_m_data + (int64_t)bodyId.value * 144);
+    Object2* value5 = (Object2*)((uint8_t*)m_bodyManager_m_bodies_m_data + (int64_t)bodyId.value * 144);
     hknpThreadSafetyCheck_releaseReadAccess(check);
     if (((&value5->m40)[0] & 2) != 0)
     {
         if (0 == (value5->m40 & 9u))
         {
-            hknpWorld_activateBody(apArg1, bodyId);
+            hknpWorld_activateBody(this, bodyId);
         }
         auto t1 = (&value5->m68)[0];
         hknpThreadSafetyCheck_acquireWriteAccess(check);
         __int64 value8 = (__int64)t1;
-        auto t3 = (uint8_t*)apArg1->m_motionManager_m_motions_m_data;
+        auto t3 = (uint8_t*)m_motionManager_m_motions_m_data;
         Object3* value10 = (Object3*)(t3 + (value8 << 7));
         hknpThreadSafetyCheck_releaseWriteAccess(check);
         __m128i xmm0 = _mm_castpd_si128(_mm_load_sd(&value10->m20));
@@ -1327,8 +1329,8 @@ void hknpWorld_applyBodyLinearImpulse(hknpWorld* apArg1, hknpBodyId bodyId, cons
         result = _mm_mul_ps(result, *(__m128*)apArg3);
         result = _mm_add_ps(result, value10->m40);
         value10->m40 = result;
-        hknpWorld_updateBodyAabbOfAcceleratedMotion_hknpWorld_hknpBodyId(apArg1, bodyId, *value10);
-        hkSignal2_hknpWorld_hknpBodyId_fire(&apArg1->m538, apArg1, bodyId);
+        hknpWorld_updateBodyAabbOfAcceleratedMotion_hknpWorld_hknpBodyId(this, bodyId, *value10);
+        hkSignal2_hknpWorld_hknpBodyId_fire(&m538, this, bodyId);
     }
     hknpThreadSafetyCheck_releaseWriteAccess(check);
 }
@@ -4426,15 +4428,16 @@ struct hknpWorld
 {
     uint8_t pad0[0x690];
     unsigned char m690; // +0x690
+    int areConsistencyChecksEnabled();
 };
 
 void hknpThreadSafetyCheck_acquireReadAccess(void*);
 void hknpThreadSafetyCheck_releaseReadAccess(void*);
 
-int hknpWorld_areConsistencyChecksEnabled(hknpWorld* apArg1)
+int hknpWorld::areConsistencyChecksEnabled()
 {
-    hknpThreadSafetyCheck_acquireReadAccess(&apArg1->m690);
-    hknpThreadSafetyCheck_releaseReadAccess(&apArg1->m690);
+    hknpThreadSafetyCheck_acquireReadAccess(&m690);
+    hknpThreadSafetyCheck_releaseReadAccess(&m690);
     return 0;
 }
 }   // namespace ns_hknpWorld_areConsistencyChecksEnabled
@@ -4927,12 +4930,13 @@ struct hknpShape
     virtual void vf5();
     virtual void vf6();
     virtual void* vf7();
+    bool isMutable();
 };
 
 
-bool hknpShape_isMutable(hknpShape* apArg1)
+bool hknpShape::isMutable()
 {
-    return (apArg1->vf7() != 0);
+    return (vf7() != 0);
 }
 }   // namespace ns_hknpShape_isMutable
 

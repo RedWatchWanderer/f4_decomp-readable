@@ -12926,6 +12926,8 @@ public:
     TESPackage* initialPackage;
     char actorValuesAndSpells[0xf0];
     TESRace* race;
+public:
+    void InitPackageLocations(bool abUseInitialPackage, ClosePointPtr* aspRequest);
 };
 
 static_assert(sizeof(PathingRequestClosePoint) == 0x188, "Close-point request layout");
@@ -12998,43 +13000,43 @@ void FindTriangleForLocationTraversableFilter_ctor(FindTriangleForLocationTraver
 }
 
 // Actor::InitPackageLocations  // src: PC_PDB_2019 0x140d88a50
-void Actor_InitPackageLocations_BSTSmartPointer(Actor* pActor, bool abUseInitialPackage, ClosePointPtr* aspRequest)
+void Actor::InitPackageLocations(bool abUseInitialPackage, ClosePointPtr* aspRequest)
 {
     ScopedMemoryContext memoryContext(109);
-    if (!pActor->currentProcess || (static_cast<unsigned char>(pActor->formFlags >> 11) & 1))
+    if (!currentProcess || (static_cast<unsigned char>(formFlags >> 11) & 1))
         return;
-    if (pActor->state.methods->DoGetSitSleepState(&pActor->state) == 3 ||
-        pActor->state.methods->DoGetSitSleepState(&pActor->state) == 7)
+    if (state.methods->DoGetSitSleepState(&state) == 3 ||
+        state.methods->DoGetSitSleepState(&state) == 7)
         return;
     bool immobile = false;
-    if (pActor->race)
-        immobile = pActor->race->IsImmobile();
+    if (race)
+        immobile = race->IsImmobile();
     if (immobile)
         return;
 
     if (!abUseInitialPackage) {
-        AIProcess_ComputeLastTimeProcessed(pActor->currentProcess);
-        if (TESObjectREFR_GetRefPersists(pActor))
-            AIProcess_UpdateMissedPackages(pActor->currentProcess, pActor, false);
-        AIProcess_CheckforNewPackage(pActor->currentProcess, pActor, false);
+        AIProcess_ComputeLastTimeProcessed(currentProcess);
+        if (TESObjectREFR_GetRefPersists(this))
+            AIProcess_UpdateMissedPackages(currentProcess, this, false);
+        AIProcess_CheckforNewPackage(currentProcess, this, false);
     }
-    AIProcess* process = pActor->currentProcess;
+    AIProcess* process = currentProcess;
     TESPackage* package = process->currentPackage;
     if (!appMain->onIdle)
-        pActor->initialPackage = package;
-    if (abUseInitialPackage && pActor->currentProcess) {
-        package = pActor->initialPackage;
-        AIProcess_SetCurrentPackage(pActor->currentProcess, package, pActor);
+        initialPackage = package;
+    if (abUseInitialPackage && currentProcess) {
+        package = initialPackage;
+        AIProcess_SetCurrentPackage(currentProcess, package, this);
     }
 
     if (package) {
-        void* runningPackage = AIProcess_GetActorPackageThatIsRunning(pActor->currentProcess);
+        void* runningPackage = AIProcess_GetActorPackageThatIsRunning(currentProcess);
         const int packageType = package->packageType;
         if (runningPackage && packageType == 18) {
             BGSVisitProceduresInitActorLocation visitor = {
                 BGSVisitProceduresInitActorLocation_vftable, nullptr, nullptr, 0, false, false, false, false, true, false
             };
-            AIProcess_VisitProcedureTree(pActor->currentProcess, pActor, runningPackage, &visitor, appTimer_fDelta, true, false, true);
+            AIProcess_VisitProcedureTree(currentProcess, this, runningPackage, &visitor, appTimer_fDelta, true, false, true);
             if (const IAIWorldLocation* initialLocation = visitor.initialLocation) {
                 NiPoint3 location;
                 const NiPoint3& coordinates = initialLocation->GetLocationCoord();
@@ -13042,7 +13044,7 @@ void Actor_InitPackageLocations_BSTSmartPointer(Actor* pActor, bool abUseInitial
                 location.y = coordinates.y;
                 location.z = coordinates.z;
                 const float heading = initialLocation->GetPathingShouldOrientAtEnd()
-                    ? initialLocation->GetOrientation() : pActor->methods->GetHeading(pActor);
+                    ? initialLocation->GetOrientation() : methods->GetHeading(this);
                 void* cell = initialLocation->GetParentCell();
                 void* world = initialLocation->GetWorldSpace();
                 bool pendingPath = false;
@@ -13050,7 +13052,7 @@ void Actor_InitPackageLocations_BSTSmartPointer(Actor* pActor, bool abUseInitial
                     BSPathingLocation pathLoc;
                     Pathing_MakePathingLocation_TESWorldSpace(BSTSingletonSDMBase_pinstanceS_Pathing, &pathLoc, location, cell, world);
                     FindTriangleForLocationTraversableFilter filter;
-                    FindTriangleForLocationTraversableFilter_ctor(&filter, Actor_GetTraversalFlags(pActor), 0.0f, real_42800000);
+                    FindTriangleForLocationTraversableFilter_ctor(&filter, Actor_GetTraversalFlags(this), 0.0f, real_42800000);
                     const float heightAbove = initialLocation->GetHeight();
                     filter.maxDistAbove = real_7f7fffff;
                     filter.maxDistBelow = heightAbove;
@@ -13079,13 +13081,13 @@ void Actor_InitPackageLocations_BSTSmartPointer(Actor* pActor, bool abUseInitial
                             if (!(radius > maxDistance))
                                 maxDistance = radius;
                             PathingRequestClosePoint* current = request.pPtr;
-                            current->pathingRadius = Actor_GetPathingRadius(pActor);
+                            current->pathingRadius = Actor_GetPathingRadius(this);
                             current = request.pPtr;
-                            current->height = Actor_GetHeight(pActor);
+                            current->height = Actor_GetHeight(this);
                             current = request.pPtr;
-                            current->floatHeight = Actor_GetFloatHeight(pActor);
+                            current->floatHeight = Actor_GetFloatHeight(this);
                             current = request.pPtr;
-                            current->traversalFlags = Actor_GetTraversalFlags(pActor);
+                            current->traversalFlags = Actor_GetTraversalFlags(this);
                             current = request.pPtr;
                             {
                                 BSPathingLocation result;
@@ -13119,52 +13121,52 @@ void Actor_InitPackageLocations_BSTSmartPointer(Actor* pActor, bool abUseInitial
                     BSPathingLocation_dtor(&pathLoc);
                 }
                 if (!pendingPath)
-                    Actor_FinalizeInitPackageLocationsFromPathing(pActor, location, heading, cell, world);
+                    Actor_FinalizeInitPackageLocationsFromPathing(this, location, heading, cell, world);
             } else if (const IAITarget* initialTarget = visitor.initialTarget) {
-                void* instance = AIProcess_GetInstanceDataThatIsRunning(pActor->currentProcess);
+                void* instance = AIProcess_GetInstanceDataThatIsRunning(currentProcess);
                 AIWorldLocationContext context = {
-                    pActor, (static_cast<char*>(instance) + 8), package->ownerQuest
+                    this, (static_cast<char*>(instance) + 8), package->ownerQuest
                 };
                 const IAIWorldLocation* location = initialTarget->AllocateLocation(context);
                 const NiPoint3& coordinates = location->GetLocationCoord();
                 const float heading = location->GetPathingShouldOrientAtEnd()
-                    ? location->GetOrientation() : pActor->methods->GetHeading(pActor);
+                    ? location->GetOrientation() : methods->GetHeading(this);
                 void* cell = location->GetParentCell();
                 void* world = location->GetWorldSpace();
-                ExtraDataList_AddBadPositionExtra(pActor->extraList);
+                ExtraDataList_AddBadPositionExtra(extraList);
                 if (cell || world)
-                    Actor_WarpActorAndFollowers_NiPoint3(pActor, coordinates, heading, 0.0f, cell, world, true, false, false);
+                    Actor_WarpActorAndFollowers_NiPoint3(this, coordinates, heading, 0.0f, cell, world, true, false, false);
                 BGSAIWorldLocationFactory_DestroySafe(location);
-                Actor_UpdatePackageStartLocation(pActor);
+                Actor_UpdatePackageStartLocation(this);
             } else {
                 unsigned handle = visitor.initialRef;
                 TESObjectREFR* reference = nullptr;
                 BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &reference);
                 if (TESObjectREFR* object = reference) {
-                    Actor_WarpActorAndFollowers_TESObjectREFR(pActor, object, true, false, false);
-                    Actor_UpdatePackageStartLocation(pActor);
+                    Actor_WarpActorAndFollowers_TESObjectREFR(this, object, true, false, false);
+                    Actor_UpdatePackageStartLocation(this);
                     BSHandleRefObject* handleRef = &object->handleRef;
                     if ((_InterlockedDecrement(&handleRef->refCount) & 0x3ff) == 0)
                         handleRef->DeleteThis();
                 }
             }
             BGSVisitProceduresInitActorLocation_dtor(&visitor);
-        } else if (packageType > 2 && !package->methods->IsActorAtLocation(package, pActor, false, real_bf800000, false)) {
-            void* cell = TESPackage_GetLocationCell(package, pActor);
-            void* world = TESPackage_GetLocationWorld(package, pActor);
-            ExtraDataList_AddBadPositionExtra(pActor->extraList);
+        } else if (packageType > 2 && !package->methods->IsActorAtLocation(package, this, false, real_bf800000, false)) {
+            void* cell = TESPackage_GetLocationCell(package, this);
+            void* world = TESPackage_GetLocationWorld(package, this);
+            ExtraDataList_AddBadPositionExtra(extraList);
             if (cell || world) {
                 void* location = package->location;
-                if (location && !PackageLocation_GetAsInteriorCell(location, pActor)) {
+                if (location && !PackageLocation_GetAsInteriorCell(location, this)) {
                     NiPoint3 coordinates;
-                    const NiPoint3* destination = TESPackage_GetLocationCoord(package, &coordinates, pActor);
-                    Actor_WarpActorAndFollowers_NiPoint3(pActor, *destination, 0.0f, 0.0f, cell, world, true, false, false);
-                    Actor_UpdatePackageStartLocation(pActor);
+                    const NiPoint3* destination = TESPackage_GetLocationCoord(package, &coordinates, this);
+                    Actor_WarpActorAndFollowers_NiPoint3(this, *destination, 0.0f, 0.0f, cell, world, true, false, false);
+                    Actor_UpdatePackageStartLocation(this);
                 }
             }
         }
     }
-    Actor_UnlockLockDoorsProcedure(pActor);
+    Actor_UnlockLockDoorsProcedure(this);
 }
 }   // namespace ns_Actor_InitPackageLocations_BSTSmartPointer
 
@@ -25470,16 +25472,17 @@ struct Actor
     void* pPerks;
     char unk428[0xc];
     BSReadWriteLock PerkArrayLock;
+    void ForEachPerk(void* value);
 };
 
-void Actor_ForEachPerk(Actor* self, void* value)
+void Actor::ForEachPerk(void* value)
 {
-    ScopedLock scopedLock(&self->PerkArrayLock);
+    ScopedLock scopedLock(&PerkArrayLock);
 
-    BGSPerkRankArray_ForEachPerk(&self->data_pObjectReference->field188, value);
+    BGSPerkRankArray_ForEachPerk(&data_pObjectReference->field188, value);
 
-    if (self->pPerks != 0)
-        Perks_ForEachPerk(self->pPerks, value);
+    if (pPerks != 0)
+        Perks_ForEachPerk(pPerks, value);
 }
 }   // namespace ns_Actor_ForEachPerk
 
@@ -28040,15 +28043,16 @@ struct Actor
 {
     char Unk000[0x300];
     void* pCurrentProcess;
+    bool SetPathfindingGoal(const Ref& aspPathingRequest);
 };
 
 Mover* Actor_GetCurrentActorMover(Actor* self);
 bool ActorMover_SetGoal_BSTSmartPointer(Mover* mover, const Ref& req);
 
-bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor* self, const Ref& aspPathingRequest)
+bool Actor::SetPathfindingGoal(const Ref& aspPathingRequest)
 {
     Scope scope(0x4a);
-    if (aspPathingRequest.pPtr && self->pCurrentProcess)
+    if (aspPathingRequest.pPtr && pCurrentProcess)
     {
         AvoidArray* p = aspPathingRequest.pPtr->Restrictions_spAvoidNodeArray;
         if (p)
@@ -28066,7 +28070,7 @@ bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor* self, const Ref& aspPathing
         if (p)
             BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(p);
     }
-    return ActorMover_SetGoal_BSTSmartPointer(Actor_GetCurrentActorMover(self), aspPathingRequest);
+    return ActorMover_SetGoal_BSTSmartPointer(Actor_GetCurrentActorMover(this), aspPathingRequest);
 }
 }   // namespace ns_Actor_SetPathfindingGoal_BSTSmartPointer
 
@@ -29490,6 +29494,7 @@ struct Actor
     uint64_t pActorMover;
     uint64_t pSpeakingAnimArchType;
     MovementControllerNPC* spMovementController;
+    int OnPathComplete(MovementMessagePathComplete* arg);
 };
 
 extern char IMovementSetWarp_TypeString;
@@ -29508,7 +29513,7 @@ void Actor_StopFlight(Actor* self, int mode);
 void Actor_StartFlightActionEntry(Actor* self);
 void BSPathEventManager_TriggerEvents(void* global, BSPathingRequest* target, bool flag);
 
-int Actor_OnPathComplete(Actor* self, MovementMessagePathComplete* arg)
+int Actor::OnPathComplete(MovementMessagePathComplete* arg)
 {
     Ref_140db1db0 ref;
     void* token = Actor_GetCurrentActorMover();
@@ -29518,15 +29523,15 @@ int Actor_OnPathComplete(Actor* self, MovementMessagePathComplete* arg)
     {
         if (arg->spRequest->unk08() == PathingRequestFlyTakeOff_GetClassType())
         {
-            uint32_t mode = (self->flags >> 14) & 7;
+            uint32_t mode = (flags >> 14) & 7;
             switch (mode)
             {
             case 0:
             case 5:
-                Actor_StartFlight(self, 1);
+                Actor_StartFlight(this, 1);
                 break;
             case 3:
-                Actor_StopHover(self);
+                Actor_StopHover(this);
                 break;
             default:
                 break;
@@ -29534,19 +29539,19 @@ int Actor_OnPathComplete(Actor* self, MovementMessagePathComplete* arg)
         }
         else if (arg->spRequest->unk08() == PathingRequestFlyHover_GetClassType())
         {
-            Actor_StartHover(self);
+            Actor_StartHover(this);
         }
         else if (arg->spRequest->unk08() == PathingRequestFlyLand_GetClassType())
         {
-            Actor_StopFlight(self, 0);
+            Actor_StopFlight(this, 0);
         }
         else if (arg->spRequest->unk08() == PathingRequestFlyAction_GetClassType())
         {
-            Actor_StartFlightActionEntry(self);
+            Actor_StartFlightActionEntry(this);
         }
     }
 
-    MovementControllerNPC* manager = self->spMovementController;
+    MovementControllerNPC* manager = spMovementController;
     BSPathingRequest* found = manager->unk18(&IMovementSetWarp_TypeString);
     if (found != 0)
         found->unk18(&arg->spRequest);
@@ -31751,6 +31756,8 @@ public:
     uint8_t pad08[0x40];
     LocalIAnimationGraphManagerHolder graphHolder;
     BGSMovementType::LocalBaseMoveType GetCurrentMovementType() const;
+public:
+    BGSMovementType* GetMovementType() const;
 };
 
 struct LocalActorVtbl
@@ -31759,7 +31766,7 @@ struct LocalActorVtbl
     LocalTESRace* (*GetVisualsRace)(const Actor*);
 };
 
-BGSMovementType* Actor_GetMovementType(const Actor* actor)
+BGSMovementType* Actor::GetMovementType() const
 {
     BGSMovementType* result = 0;
     BSFixedString currentMovementStateString;
@@ -31767,7 +31774,7 @@ BGSMovementType* Actor_GetMovementType(const Actor* actor)
     {
         LocalBSTSmartPointer_AnimGraph manager;
         manager.pPtr = 0;
-        if (actor->graphHolder.GetAnimationGraphManagerImpl(manager))
+        if (graphHolder.GetAnimationGraphManagerImpl(manager))
         {
             AnimationSystemUtils::LocalGetMotionStateFunctor functor;
             functor.pString = &currentMovementStateString;
@@ -31784,8 +31791,8 @@ BGSMovementType* Actor_GetMovementType(const Actor* actor)
     }
     if (!found || (result = BGSMovementType::GetMovementTypeFromID(currentMovementStateString)) == 0)
     {
-        BGSMovementType::LocalBaseMoveType type = actor->GetCurrentMovementType();
-        LocalTESRace* race = (*(LocalActorVtbl* const*)actor)->GetVisualsRace(actor);
+        BGSMovementType::LocalBaseMoveType type = GetCurrentMovementType();
+        LocalTESRace* race = (*(LocalActorVtbl* const*)this)->GetVisualsRace(this);
         if (!race || (result = race->GetBaseMovementType(type)) == 0)
             BGSMovementType::GetDefaultMovementType(type);
     }
@@ -37671,6 +37678,7 @@ struct BSAnimationGraphManager {
     ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
+    void ForEachAnimationGraph(void* context);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -37697,14 +37705,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollInstanceCreated(BSAnimationGraphManager* container, void* context)
+void BSAnimationGraphManager::ForEachAnimationGraph(void* context)
 {
     TagScope tag(0x73);
     {
-        AutoLock guard(&container->lock);
+        AutoLock guard(&lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_RagdollInstanceCreated_operator_call(context, &container->spGraphA.begin()[index]);
+        for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_RagdollInstanceCreated_operator_call(context, &spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollInstanceCreated
@@ -37726,6 +37734,7 @@ struct BSAnimationGraphManager {
     ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
+    void ForEachAnimationGraph(void* context);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -37752,14 +37761,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_RemoveAttachmentsFromWorldFunctor(BSAnimationGraphManager* container, void* context)
+void BSAnimationGraphManager::ForEachAnimationGraph(void* context)
 {
     TagScope tag(0x73);
     {
-        AutoLock guard(&container->lock);
+        AutoLock guard(&lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor_operator_call(context, &container->spGraphA.begin()[index]);
+        for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor_operator_call(context, &spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RemoveAttachmentsFromWorldFunctor
@@ -37781,6 +37790,7 @@ struct BSAnimationGraphManager {
     ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
+    void ForEachAnimationGraph(void* context);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -37807,14 +37817,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_RemoveRagdollFromWorldFunctor(BSAnimationGraphManager* container, void* context)
+void BSAnimationGraphManager::ForEachAnimationGraph(void* context)
 {
     TagScope tag(0x73);
     {
-        AutoLock guard(&container->lock);
+        AutoLock guard(&lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_RemoveRagdollFromWorldFunctor_operator_call(context, &container->spGraphA.begin()[index]);
+        for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_RemoveRagdollFromWorldFunctor_operator_call(context, &spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RemoveRagdollFromWorldFunctor
@@ -37836,6 +37846,7 @@ struct BSAnimationGraphManager {
     ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
+    void ForEachAnimationGraph(void* context);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -37862,14 +37873,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollGraphSyncFunctor(BSAnimationGraphManager* container, void* context)
+void BSAnimationGraphManager::ForEachAnimationGraph(void* context)
 {
     TagScope tag(0x73);
     {
-        AutoLock guard(&container->lock);
+        AutoLock guard(&lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_SetRagdollGraphSyncFunctor_operator_call(context, &container->spGraphA.begin()[index]);
+        for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_SetRagdollGraphSyncFunctor_operator_call(context, &spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollGraphSyncFunctor
@@ -37891,6 +37902,7 @@ struct BSAnimationGraphManager {
     ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
+    void ForEachAnimationGraph(void* context);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -37917,14 +37929,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollInWorldCacheValue(BSAnimationGraphManager* container, void* context)
+void BSAnimationGraphManager::ForEachAnimationGraph(void* context)
 {
     TagScope tag(0x73);
     {
-        AutoLock guard(&container->lock);
+        AutoLock guard(&lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_SetRagdollInWorldCacheValue_operator_call(context, &container->spGraphA.begin()[index]);
+        for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_SetRagdollInWorldCacheValue_operator_call(context, &spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollInWorldCacheValue
@@ -37946,6 +37958,7 @@ struct BSAnimationGraphManager {
     ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
+    void ForEachAnimationGraph(void* context);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -37972,14 +37985,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraintStateFunctor(BSAnimationGraphManager* container, void* context)
+void BSAnimationGraphManager::ForEachAnimationGraph(void* context)
 {
     TagScope tag(0x73);
     {
-        AutoLock guard(&container->lock);
+        AutoLock guard(&lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_UpdateRagdollConstraintStateFunctor_operator_call(context, &container->spGraphA.begin()[index]);
+        for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_UpdateRagdollConstraintStateFunctor_operator_call(context, &spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraintStateFunctor
@@ -38001,6 +38014,7 @@ struct BSAnimationGraphManager {
     ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
+    void ForEachAnimationGraph(void* context);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -38027,14 +38041,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints(BSAnimationGraphManager* container, void* context)
+void BSAnimationGraphManager::ForEachAnimationGraph(void* context)
 {
     TagScope tag(0x73);
     {
-        AutoLock guard(&container->lock);
+        AutoLock guard(&lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_UpdateRagdollConstraints_operator_call(context, &container->spGraphA.begin()[index]);
+        for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_UpdateRagdollConstraints_operator_call(context, &spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints
@@ -39609,6 +39623,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -39631,8 +39646,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_2a1e788c(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_2a1e788c(&owner->DataA, value);
@@ -39670,6 +39685,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -39692,8 +39708,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_EquipActorOutfitItemsFunctor(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_EquipActorOutfitItemsFunctor(&owner->DataA, value);
@@ -39731,6 +39747,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -39753,8 +39770,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_FindObjRefIDFunctor(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_FindObjRefIDFunctor(&owner->DataA, value);
@@ -39792,6 +39809,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -39814,8 +39832,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_GetBestFoodItemFunctor(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_GetBestFoodItemFunctor(&owner->DataA, value);
@@ -39853,6 +39871,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -39875,8 +39894,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_HasObjectsFunctor(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_HasObjectsFunctor(&owner->DataA, value);
@@ -39914,6 +39933,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -39936,8 +39956,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_BGSInventoryList_IsQuestObjectFunctor(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_IsQuestObjectFunctor(&owner->DataA, value);
@@ -39975,6 +39995,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -39997,8 +40018,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_PutItemInReferenceFunctor(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_PutItemInReferenceFunctor(&owner->DataA, value);
@@ -40959,21 +40980,22 @@ struct CombatEventSource {
         result.found = result.entry != NULL;
         return result;
     }
+    bool NotifyInternal(void* argument);
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatAnimationEvent_Actor(CombatEventSource* table, void* argument)
+bool CombatEventSource::NotifyInternal(void* argument)
 {
     bool called = false;
-    if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatAnimationEvent_uiEventID)) > 0) {
-        ScopedLock guard(&table->lock);
+    if ((uiRegisteredEvents & (1 << CombatEventT_CombatAnimationEvent_uiEventID)) > 0) {
+        ScopedLock guard(&lock);
 
         uint32_t key = CombatEventT_CombatAnimationEvent_uiEventID;
-        uint32_t stamp = table->uiModifiedCount;
+        uint32_t stamp = uiModifiedCount;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
 
-        TableLookup found = table->find(key, hash);
+        TableLookup found = find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
             CallbackArray callbacks;
@@ -40981,7 +41003,7 @@ bool CombatEventSource_NotifyInternal_CombatAnimationEvent_Actor(CombatEventSour
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
-                if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatAnimationEvent_Actor(table, callback)) {
+                if (uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatAnimationEvent_Actor(this, callback)) {
                     callback->function(callback, argument);
                     called = true;
                 }
@@ -41114,21 +41136,22 @@ struct CombatEventSource {
         result.found = result.entry != NULL;
         return result;
     }
+    bool NotifyInternal(void* argument);
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatNonSupportContactEvent(CombatEventSource* table, void* argument)
+bool CombatEventSource::NotifyInternal(void* argument)
 {
     bool called = false;
-    if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatNonSupportContactEvent_uiEventID)) > 0) {
-        ScopedLock guard(&table->lock);
+    if ((uiRegisteredEvents & (1 << CombatEventT_CombatNonSupportContactEvent_uiEventID)) > 0) {
+        ScopedLock guard(&lock);
 
         uint32_t key = CombatEventT_CombatNonSupportContactEvent_uiEventID;
-        uint32_t stamp = table->uiModifiedCount;
+        uint32_t stamp = uiModifiedCount;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
 
-        TableLookup found = table->find(key, hash);
+        TableLookup found = find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
             CallbackArray callbacks;
@@ -41136,7 +41159,7 @@ bool CombatEventSource_NotifyInternal_CombatNonSupportContactEvent(CombatEventSo
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
-                if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatNonSupportContactEvent(table, callback)) {
+                if (uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatNonSupportContactEvent(this, callback)) {
                     callback->function(callback, argument);
                     called = true;
                 }
@@ -41269,21 +41292,22 @@ struct CombatEventSource {
         result.found = result.entry != NULL;
         return result;
     }
+    bool NotifyInternal(void* argument);
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatPathStartedEvent(CombatEventSource* table, void* argument)
+bool CombatEventSource::NotifyInternal(void* argument)
 {
     bool called = false;
-    if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatPathStartedEvent_uiEventID)) > 0) {
-        ScopedLock guard(&table->lock);
+    if ((uiRegisteredEvents & (1 << CombatEventT_CombatPathStartedEvent_uiEventID)) > 0) {
+        ScopedLock guard(&lock);
 
         uint32_t key = CombatEventT_CombatPathStartedEvent_uiEventID;
-        uint32_t stamp = table->uiModifiedCount;
+        uint32_t stamp = uiModifiedCount;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
 
-        TableLookup found = table->find(key, hash);
+        TableLookup found = find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
             CallbackArray callbacks;
@@ -41291,7 +41315,7 @@ bool CombatEventSource_NotifyInternal_CombatPathStartedEvent(CombatEventSource* 
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
-                if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatPathStartedEvent(table, callback)) {
+                if (uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatPathStartedEvent(this, callback)) {
                     callback->function(callback, argument);
                     called = true;
                 }
@@ -41424,21 +41448,22 @@ struct CombatEventSource {
         result.found = result.entry != NULL;
         return result;
     }
+    bool NotifyInternal(void* argument);
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatAnimationEvent_Actor_2(CombatEventSource* table, void* argument)
+bool CombatEventSource::NotifyInternal(void* argument)
 {
     bool called = false;
-    if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatAnimationEvent_uiEventID)) > 0) {
-        ScopedLock guard(&table->lock);
+    if ((uiRegisteredEvents & (1 << CombatEventT_CombatAnimationEvent_uiEventID)) > 0) {
+        ScopedLock guard(&lock);
 
         uint32_t key = CombatEventT_CombatAnimationEvent_uiEventID;
-        uint32_t stamp = table->uiModifiedCount;
+        uint32_t stamp = uiModifiedCount;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
 
-        TableLookup found = table->find(key, hash);
+        TableLookup found = find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
             CallbackArray callbacks;
@@ -41446,7 +41471,7 @@ bool CombatEventSource_NotifyInternal_CombatAnimationEvent_Actor_2(CombatEventSo
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
-                if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatAnimationEvent_Actor_2(table, callback)) {
+                if (uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatAnimationEvent_Actor_2(this, callback)) {
                     callback->function(callback, argument);
                     called = true;
                 }
@@ -41948,6 +41973,7 @@ struct BSAnimationGraphManager {
     BSSpinLock lock;
     uint64_t slDependentManagerLock;
     uint32_t uiActiveGraph;
+    void VisitActiveGraph(void* target);
 };
 
 struct ContextScope {
@@ -41975,13 +42001,13 @@ struct Locker {
     BSSpinLock* lock;
 };
 
-void BSAnimationGraphManager_VisitActiveGraph_GetMotionStateFunctor(BSAnimationGraphManager* self, void* target)
+void BSAnimationGraphManager::VisitActiveGraph(void* target)
 {
     ContextScope context(0x73);
-    Locker locker(&self->lock);
-    uint32_t index = self->uiActiveGraph;
-    if (index < self->spGraphA_iSize) {
-        uint64_t* entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->spGraphA_ExtendedBuffer_Core_Buffer;
+    Locker locker(&lock);
+    uint32_t index = uiActiveGraph;
+    if (index < spGraphA_iSize) {
+        uint64_t* entries = (capacityAndFlags & 0x80000000) ? localEntries : spGraphA_ExtendedBuffer_Core_Buffer;
         AnimationSystemUtils_GetMotionStateFunctor_operator_call(target, &entries[index]);
     }
 }
@@ -42028,6 +42054,7 @@ struct BSAnimationGraphManager {
     BSSpinLock lock;
     uint64_t slDependentManagerLock;
     uint32_t uiActiveGraph;
+    void VisitActiveGraph(void* target);
 };
 
 struct ContextScope {
@@ -42055,13 +42082,13 @@ struct Locker {
     BSSpinLock* lock;
 };
 
-void BSAnimationGraphManager_VisitActiveGraph_RemoveSinksVisitor(BSAnimationGraphManager* self, void* target)
+void BSAnimationGraphManager::VisitActiveGraph(void* target)
 {
     ContextScope context(0x73);
-    Locker locker(&self->lock);
-    uint32_t index = self->uiActiveGraph;
-    if (index < self->spGraphA_iSize) {
-        uint64_t* entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->spGraphA_ExtendedBuffer_Core_Buffer;
+    Locker locker(&lock);
+    uint32_t index = uiActiveGraph;
+    if (index < spGraphA_iSize) {
+        uint64_t* entries = (capacityAndFlags & 0x80000000) ? localEntries : spGraphA_ExtendedBuffer_Core_Buffer;
         RemoveSinksVisitor_operator_call(target, &entries[index]);
     }
 }

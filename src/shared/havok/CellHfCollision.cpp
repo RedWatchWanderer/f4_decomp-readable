@@ -3252,15 +3252,16 @@ struct NiQuaternion {
     float m_fX;
     float m_fY;
     float m_fZ;
+    void FromAngleAxisX(float angle);
 };
 
-void NiQuaternion_FromAngleAxisX(NiQuaternion* quaternion, float angle)
+void NiQuaternion::FromAngleAxisX(float angle)
 {
     float halfAngle = angle * 0.5f;
-    quaternion->m_fX = sinf(halfAngle);
-    quaternion->m_fW = cosf(halfAngle);
-    quaternion->m_fY = 0.0f;
-    quaternion->m_fZ = 0.0f;
+    m_fX = sinf(halfAngle);
+    m_fW = cosf(halfAngle);
+    m_fY = 0.0f;
+    m_fZ = 0.0f;
 }
 }   // namespace ns_NiQuaternion_FromAngleAxisX
 

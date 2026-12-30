@@ -231,27 +231,28 @@ struct TESImageSpace
 	unsigned __int64 u64;
 	char pad6c[0x4];
 	unsigned __int64 u70;
+    void MakeDefaultInterior();
 };
 #pragma pack(pop)
 
-void TESImageSpace_MakeDefaultInterior(TESImageSpace* apThis)
+void TESImageSpace::MakeDefaultInterior()
 {
-	apThis->u20 = 0x40400000;
-	apThis->u24 = 0x40e00000;
-	apThis->u28 = 0x3f19999a;
-	apThis->u2c = 0x3f000000;
-	apThis->u30 = 0x3e19999a;
-	apThis->u54 = 0;
-	apThis->u5c = 0;
-	apThis->u64 = 0;
-	apThis->u70 = 0;
-	apThis->u34 = 0x3e19999a;
-	apThis->u3c = 0x3fc00000;
-	apThis->u38 = 0x3fe66666;
-	apThis->u40 = 0x40400000;
-	apThis->u44 = 0x3f666666;
-	apThis->u48 = 0x3fc00000;
-	apThis->u4c = 0x3f8ccccd;
+	u20 = 0x40400000;
+	u24 = 0x40e00000;
+	u28 = 0x3f19999a;
+	u2c = 0x3f000000;
+	u30 = 0x3e19999a;
+	u54 = 0;
+	u5c = 0;
+	u64 = 0;
+	u70 = 0;
+	u34 = 0x3e19999a;
+	u3c = 0x3fc00000;
+	u38 = 0x3fe66666;
+	u40 = 0x40400000;
+	u44 = 0x3f666666;
+	u48 = 0x3fc00000;
+	u4c = 0x3f8ccccd;
 }
 }   // namespace ns_TESImageSpace_MakeDefaultInterior
 
@@ -278,27 +279,28 @@ struct TESImageSpace
 	unsigned __int64 u64;
 	char pad6c[0x4];
 	unsigned __int64 u70;
+    void MakeDefaultExterior();
 };
 #pragma pack(pop)
 
-void TESImageSpace_MakeDefaultExterior(TESImageSpace* apThis)
+void TESImageSpace::MakeDefaultExterior()
 {
-	apThis->u20 = 0x40400000;
-	apThis->u24 = 0x40e00000;
-	apThis->u28 = 0x3f19999a;
-	apThis->u2c = 0x3f000000;
-	apThis->u30 = 0x3e19999a;
-	apThis->u54 = 0;
-	apThis->u5c = 0;
-	apThis->u64 = 0;
-	apThis->u70 = 0;
-	apThis->u34 = 0x3e19999a;
-	apThis->u3c = 0x3fc00000;
-	apThis->u38 = 0x3fe66666;
-	apThis->u40 = 0x40400000;
-	apThis->u44 = 0x3f666666;
-	apThis->u48 = 0x3fc00000;
-	apThis->u4c = 0x3f8ccccd;
+	u20 = 0x40400000;
+	u24 = 0x40e00000;
+	u28 = 0x3f19999a;
+	u2c = 0x3f000000;
+	u30 = 0x3e19999a;
+	u54 = 0;
+	u5c = 0;
+	u64 = 0;
+	u70 = 0;
+	u34 = 0x3e19999a;
+	u3c = 0x3fc00000;
+	u38 = 0x3fe66666;
+	u40 = 0x40400000;
+	u44 = 0x3f666666;
+	u48 = 0x3fc00000;
+	u4c = 0x3f8ccccd;
 }
 }   // namespace ns_TESImageSpace_MakeDefaultExterior
 

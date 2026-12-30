@@ -3958,8 +3958,10 @@ const NiRTTI* bhkCharacterProxy::GetRTTI() const
 
 // @f4 0x141dc7af0
 namespace ns_bhkCharacterController_GetUp {
-struct bhkCharacterController { char m_pad[1]; };
-bhkCharacterController* bhkCharacterController_GetUp(bhkCharacterController* self) { return (bhkCharacterController*)(self + 0x1d0); }
+    struct bhkCharacterController { char m_pad[1];
+    bhkCharacterController* GetUp();
+};
+bhkCharacterController* bhkCharacterController::GetUp() { return (bhkCharacterController*)(this + 0x1d0); }
 }   // namespace ns_bhkCharacterController_GetUp
 
 // @f4 0x141dc7b00
@@ -4055,14 +4057,15 @@ struct bhkCharacterProxy
     uint64_t unk00;
     uint64_t unk08;
     Target* spProxyNP;
+    hkVector4f* GethkPosition();
 };
 
 extern hkVector4f g_vectorfConstants_2_m128_f32_0;
 
-hkVector4f* bhkCharacterProxy_GethkPosition(bhkCharacterProxy* holder)
+hkVector4f* bhkCharacterProxy::GethkPosition()
 {
-    if (holder->spProxyNP)
-        return &holder->spProxyNP->unk70;
+    if (spProxyNP)
+        return &spProxyNP->unk70;
     return &g_vectorfConstants_2_m128_f32_0;
 }
 }   // namespace ns_bhkCharacterProxy_GethkPosition
@@ -4551,7 +4554,9 @@ struct Node {
     char pad80[48];
     __m128 velocity;            // +0xb0
 };
-struct bhkCharacterProxy { char pad[16]; Node* node; };   // +0x10
+    struct bhkCharacterProxy { char pad[16]; Node* node;
+    void SetPosition(const __m128* pos);
+};   // +0x10
 
 __int64 hknpCharacterProxy_getInternals(Node*);
 void hknpCharacterProxyInternals_updatePhantom(__int64);
@@ -4559,9 +4564,9 @@ void hknpBSWorld_markForWrite(void*);
 void hknpBSWorld_unmarkForWrite(void*);
 void hknpBSWorld_unmarkForRead(void*);
 
-void bhkCharacterProxy_SetPosition(bhkCharacterProxy* self, const __m128* pos)
+void bhkCharacterProxy::SetPosition(const __m128* pos)
 {
-    Node* n = self->node;
+    Node* n = node;
     if (n) {
         void* lock = n->lock;
         unsigned int mode = 1;
@@ -4575,7 +4580,7 @@ void bhkCharacterProxy_SetPosition(bhkCharacterProxy* self, const __m128* pos)
         n->position = *pos;
         if (n->lock)
             hknpCharacterProxyInternals_updatePhantom(hknpCharacterProxy_getInternals(n));
-        self->node->velocity = _mm_setzero_ps();
+        node->velocity = _mm_setzero_ps();
         n->state = 0;
         if (lock) {
             if (mode == 0)
@@ -4786,12 +4791,13 @@ struct hknpBSCharacterProxy
 {
     uint8_t pad0[0x18];
     int m_manifold_m_size; // +0x18
+    void clearManifold();
 };
 
 
-void hknpBSCharacterProxy_clearManifold(hknpBSCharacterProxy* apArg1)
+void hknpBSCharacterProxy::clearManifold()
 {
-    apArg1->m_manifold_m_size = 0;
+    m_manifold_m_size = 0;
 }
 }   // namespace ns_hknpBSCharacterProxy_clearManifold
 
@@ -4976,11 +4982,12 @@ struct hknpBSCharacterProxy
 {
     uint8_t unk00[0xb0];
     __m128 field_b0;
+    void resetLastDisplacement();
 };
 
-void hknpBSCharacterProxy_resetLastDisplacement(hknpBSCharacterProxy* obj)
+void hknpBSCharacterProxy::resetLastDisplacement()
 {
-    obj->field_b0 = _mm_setzero_ps();
+    field_b0 = _mm_setzero_ps();
 }
 }   // namespace ns_hknpBSCharacterProxy_resetLastDisplacement
 
@@ -5115,10 +5122,11 @@ struct hknpBSCharacterProxy
     int m_maxSlopeCosine;
     int m_penetrationRecoverySpeed;
     int m_maxCastIterations;
+    void setMaxCastIterations(int value);
 };
-void hknpBSCharacterProxy_setMaxCastIterations(hknpBSCharacterProxy* record, int value)
+void hknpBSCharacterProxy::setMaxCastIterations(int value)
 {
-    record->m_maxCastIterations = value;
+    m_maxCastIterations = value;
 }
 }   // namespace ns_hknpBSCharacterProxy_setMaxCastIterations
 
@@ -5169,6 +5177,7 @@ struct hknpBSCharacterProxy
     void* m_world; // +0x38
     uint8_t pad40[0xf8];
     unsigned char m_subscribedToWorld; // +0x138
+    void setWorld(void* apArg2);
 };
 
 static inline void HkAddReference(void* p)
@@ -5205,22 +5214,22 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hknpBSCharacterProxy_setWorld(hknpBSCharacterProxy* apArg1, void* apArg2)
+void hknpBSCharacterProxy::setWorld(void* apArg2)
 {
-    if (apArg1->m_world != apArg2)
+    if (m_world != apArg2)
     {
-        if (apArg1->m_world != 0)
+        if (m_world != 0)
         {
-            void* value2 = apArg1->m_world;
-            if (apArg1->m_subscribedToWorld != 0)
+            void* value2 = m_world;
+            if (m_subscribedToWorld != 0)
             {
-                void* value = apArg1->m_world;
-                apArg1->m_subscribedToWorld = 0;
+                void* value = m_world;
+                m_subscribedToWorld = 0;
                 value2 = value;
             }
             HkRemoveReference(value2);
         }
-        apArg1->m_world = apArg2;
+        m_world = apArg2;
         if (apArg2 != 0)
         {
             HkAddReference(apArg2);

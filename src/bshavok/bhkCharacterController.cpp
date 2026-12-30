@@ -1272,12 +1272,13 @@ struct bhkCharacterController
     virtual void vf50();
     virtual void vf51();
     virtual void vf52();
+    void SetPosition();
 };
 
 
-void bhkCharacterController_SetPosition_hkVector4f(bhkCharacterController* apArg1)
+void bhkCharacterController::SetPosition()
 {
-    apArg1->vf52();
+    vf52();
 }
 }   // namespace ns_bhkCharacterController_SetPosition_hkVector4f
 
@@ -1514,12 +1515,13 @@ struct bhkCharacterController
     virtual void vf54();
     virtual void vf55();
     virtual void vf56();
+    void SetTransform();
 };
 
 
-void bhkCharacterController_SetTransform(bhkCharacterController* apArg1)
+void bhkCharacterController::SetTransform()
 {
-    apArg1->vf56();
+    vf56();
 }
 }   // namespace ns_bhkCharacterController_SetTransform
 
@@ -1874,15 +1876,16 @@ struct bhkCharacterController
 	unsigned int eWantState;
 	char pad308[0x1c];
 	float fJumpHeight;
+    void Jump(float afArg1);
 };
 
 extern float fBS2HkScaleSC_bhkCharacterController;
 
-void bhkCharacterController_Jump(bhkCharacterController* apThis, float afArg1)
+void bhkCharacterController::Jump(float afArg1)
 {
 	float v0 = fBS2HkScaleSC_bhkCharacterController;
-	apThis->eWantState = 1;
-	apThis->fJumpHeight = v0 * afArg1;
+	eWantState = 1;
+	fJumpHeight = v0 * afArg1;
 }
 }   // namespace ns_bhkCharacterController_Jump
 
@@ -2147,14 +2150,16 @@ public:
 	virtual void V74();
 	virtual void V75();
 	virtual void V76();
+public:
+    void ReleaseCachedCollisionObjects();
 };
 
 void bhkCharacterController_ClearPreviousStepCachedData();
 
-void bhkCharacterController_ReleaseCachedCollisionObjects(bhkCharacterController* apThis)
+void bhkCharacterController::ReleaseCachedCollisionObjects()
 {
 	bhkCharacterController_ClearPreviousStepCachedData();
-	apThis->V76();
+	V76();
 }
 }   // namespace ns_bhkCharacterController_ReleaseCachedCollisionObjects
 
@@ -2213,6 +2218,7 @@ struct bhkCharacterController
 {
 	char pad00[0x268];
 	bhkICharOrientationController* pOrientationCtrl;
+    void SetSize(float afArg1);
 };
 
 class bhkICharOrientationController
@@ -2223,9 +2229,9 @@ public:
 	virtual void V1(bhkCharacterController*, float);
 };
 
-void bhkCharacterController_SetSize(bhkCharacterController* apThis, float afArg1)
+void bhkCharacterController::SetSize(float afArg1)
 {
-	apThis->pOrientationCtrl->V1(apThis, afArg1);
+	pOrientationCtrl->V1(this, afArg1);
 }
 }   // namespace ns_bhkCharacterController_SetSize
 
@@ -2367,22 +2373,23 @@ struct bhkCharacterController : bhkCharacterController_vtbl {
     hkRefPtr spShapes[2];               // 0x360
     // GetShape is a non-virtual member reached directly
     hknpShape* GetShape();
+    void SetShapeType(SHAPE_TYPES aeType);
 };
 
 // bhkCharacterController::GetShape  (0x14082c130)
 __int64 bhkCharacterController_GetShape(__int64);
 
 // bhkCharacterController::SetShapeType  // src: PDB 1.10.155
-void bhkCharacterController_SetShapeType(bhkCharacterController* controller, SHAPE_TYPES aeType)
+void bhkCharacterController::SetShapeType(SHAPE_TYPES aeType)
 {
-    if (controller->eShapeType != aeType && aeType < 2 && controller->spShapes[aeType].m_pntr != nullptr) {
-        controller->eShapeType = aeType;
+    if (eShapeType != aeType && aeType < 2 && spShapes[aeType].m_pntr != nullptr) {
+        eShapeType = aeType;
 
         hkVector4f hkpos;
-        controller->GetPositionImpl(&hkpos, false);
+        GetPositionImpl(&hkpos, false);
 
-        hknpShape* shape = (hknpShape*)bhkCharacterController_GetShape((__int64)controller);
-        controller->SetShapeImpl(shape, &hkpos);
+        hknpShape* shape = (hknpShape*)bhkCharacterController_GetShape((__int64)this);
+        SetShapeImpl(shape, &hkpos);
     }
 }
 }   // namespace ns_bhkCharacterController_SetShapeType
@@ -2434,12 +2441,13 @@ struct bhkCharacterController
     virtual void vf38();
     virtual void vf39();
     virtual void vf40();
+    void SetNiObject();
 };
 
 
-void bhkCharacterController_SetNiObject(bhkCharacterController* apArg1)
+void bhkCharacterController::SetNiObject()
 {
-    apArg1->vf40();
+    vf40();
 }
 }   // namespace ns_bhkCharacterController_SetNiObject
 
@@ -2711,14 +2719,15 @@ struct bhkCharacterController
     char pad[0x428];
     float StepHeightMod;    // 0x428
     float StepHeightModTimer;    // 0x42c
+    void EnableStepHeightMod();
 };
 
 extern const float fStepHeightModifier_uValue_str;
 
-void bhkCharacterController_EnableStepHeightMod(bhkCharacterController* self)
+void bhkCharacterController::EnableStepHeightMod()
 {
-    self->StepHeightMod = fStepHeightModifier_uValue_str;
-    self->StepHeightModTimer = 4.0f;
+    StepHeightMod = fStepHeightModifier_uValue_str;
+    StepHeightModTimer = 4.0f;
 }
 }   // namespace ns_bhkCharacterController_EnableStepHeightMod
 
@@ -2804,6 +2813,7 @@ struct bhkCharacterController {
     __m128 velocity;
     char unknown190[0x178];
     float fVelocityTime;
+    void SetVelocityModifier(const __m128* input, float time);
 };
 
 extern float real_3f800000;
@@ -2820,15 +2830,15 @@ static inline __m128 SumOfSquares(__m128 v)
 }
 
 // Replaces the stored vector with the scaled, masked input when the input is longer and the time is positive.
-void bhkCharacterController_SetVelocityModifier(bhkCharacterController* object, const __m128* input, float time)
+void bhkCharacterController::SetVelocityModifier(const __m128* input, float time)
 {
     if (time > 0.0f) {
         __m128 scale = _mm_set1_ps(real_3f800000 / time);
         __m128 v = _mm_and_ps(_mm_mul_ps(*input, vBS2HkScaleSC_bhkCharacterController), DirectX_g_XMMask3);
         v = _mm_mul_ps(v, scale);
-        if (_mm_ucomigt_ss(SumOfSquares(v), SumOfSquares(object->velocity))) {
-            object->fVelocityTime = time;
-            object->velocity = v;
+        if (_mm_ucomigt_ss(SumOfSquares(v), SumOfSquares(velocity))) {
+            fVelocityTime = time;
+            velocity = v;
         }
     }
 }
@@ -2901,9 +2911,10 @@ namespace ns_bhkCharacterController_GetSupportBody {
 struct bhkCharacterController {
     char m_pad_0x0[0x390];
     void* spSupportBody;
+    void* GetSupportBody();
 };
 
-void* bhkCharacterController_GetSupportBody(bhkCharacterController* self) { return self->spSupportBody; }
+void* bhkCharacterController::GetSupportBody() { return spSupportBody; }
 }   // namespace ns_bhkCharacterController_GetSupportBody
 
 // @f4 0x141d9a8a0
@@ -2942,9 +2953,10 @@ namespace ns_bhkCharacterController_GetBumpedBody {
 struct bhkCharacterController {
     char m_pad_0x0[0x3a0];
     void* spBumpedBody;
+    void* GetBumpedBody();
 };
 
-void* bhkCharacterController_GetBumpedBody(bhkCharacterController* self) { return self->spBumpedBody; }
+void* bhkCharacterController::GetBumpedBody() { return spBumpedBody; }
 }   // namespace ns_bhkCharacterController_GetBumpedBody
 
 // @f4 0x141d9a8f0
@@ -2983,9 +2995,10 @@ namespace ns_bhkCharacterController_GetBumpedCharacterController {
 struct bhkCharacterController {
     char m_pad_0x0[0x3a8];
     void* spBumpedCharCollisionObject;
+    void* GetBumpedCharacterController();
 };
 
-void* bhkCharacterController_GetBumpedCharacterController(bhkCharacterController* self) { return self->spBumpedCharCollisionObject; }
+void* bhkCharacterController::GetBumpedCharacterController() { return spBumpedCharCollisionObject; }
 }   // namespace ns_bhkCharacterController_GetBumpedCharacterController
 
 // @f4 0x141d9b5c0
@@ -8880,11 +8893,12 @@ struct bhkCharacterControllerCinfo
     int   unk18;
     int   unk1C;
     float fAcrobatics;
+    float QAcrobatics();
 };
 
-float bhkCharacterControllerCinfo_QAcrobatics(bhkCharacterControllerCinfo* object)
+float bhkCharacterControllerCinfo::QAcrobatics()
 {
-    return object->fAcrobatics;
+    return fAcrobatics;
 }
 }   // namespace ns_bhkCharacterControllerCinfo_QAcrobatics
 
@@ -8896,12 +8910,13 @@ struct bhkCharacterController
 {
     uint8_t pad0[0x348];
     float fActorHeight; // +0x348
+    float QActorHeight();
 };
 
 
-float bhkCharacterController_QActorHeight(bhkCharacterController* apArg1)
+float bhkCharacterController::QActorHeight()
 {
-    return apArg1->fActorHeight;
+    return fActorHeight;
 }
 }   // namespace ns_bhkCharacterController_QActorHeight
 
@@ -8955,12 +8970,13 @@ struct bhkCharacterController
 {
     uint8_t pad0[0x398];
     float fBumpedForce; // +0x398
+    float QBumpedForce();
 };
 
 
-float bhkCharacterController_QBumpedForce(bhkCharacterController* apArg1)
+float bhkCharacterController::QBumpedForce()
 {
-    return apArg1->fBumpedForce;
+    return fBumpedForce;
 }
 }   // namespace ns_bhkCharacterController_QBumpedForce
 
@@ -9032,12 +9048,13 @@ struct bhkCharacterControllerCinfo
 {
     uint8_t pad0[0x97];
     unsigned char bCalculateRotationCenter; // +0x97
+    int QCalculateRotationCenter();
 };
 
 
-int bhkCharacterControllerCinfo_QCalculateRotationCenter(bhkCharacterControllerCinfo* apArg1)
+int bhkCharacterControllerCinfo::QCalculateRotationCenter()
 {
-    return apArg1->bCalculateRotationCenter;
+    return bCalculateRotationCenter;
 }
 }   // namespace ns_bhkCharacterControllerCinfo_QCalculateRotationCenter
 
@@ -9057,14 +9074,15 @@ struct bhkCharacterControllerCinfo {
     float eShapeType;
     float iPriority;
     float fCenter;
+    float QCenter() const;
 };
 
 static_assert(offsetof(bhkCharacterControllerCinfo, fCenter) == 0x50, "field offset");
 
 // Returns the float stored at offset 0x50.
-float bhkCharacterControllerCinfo_QCenter(const bhkCharacterControllerCinfo* obj)
+float bhkCharacterControllerCinfo::QCenter() const
 {
-    return obj->fCenter;
+    return fCenter;
 }
 }   // namespace ns_bhkCharacterControllerCinfo_QCenter
 

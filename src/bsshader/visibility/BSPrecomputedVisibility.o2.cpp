@@ -15,17 +15,18 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 struct CellVisibilityData {
     char pad00[8];
     void* pUmbraTome;  // 08
+    void ClearData();
 };
 
 // Frees the block at +8 on the engine heap and clears it.
-void BSPrecomputedVisibility_CellVisibilityData_ClearData(CellVisibilityData* object)
+void CellVisibilityData::ClearData()
 {
-    if (object->pUmbraTome) {
+    if (pUmbraTome) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(object->pUmbraTome, true);
-        object->pUmbraTome = 0;
+        MemoryManager_Instance_cbuffer.Deallocate(pUmbraTome, true);
+        pUmbraTome = 0;
     }
 }
 }   // namespace ns_BSPrecomputedVisibility_CellVisibilityData_ClearData
@@ -38,6 +39,7 @@ struct CellVisibilityData
 {
 	char pad00[0x8];
 	unsigned __int64 pUmbraTome;
+    unsigned char SetUmbraTome(unsigned __int64 auiArg1);
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -45,20 +47,20 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 unsigned int Umbra_Tome_getStatus(unsigned __int64);
 
-unsigned char BSPrecomputedVisibility_CellVisibilityData_SetUmbraTome(CellVisibilityData* apThis, unsigned __int64 auiArg1)
+unsigned char CellVisibilityData::SetUmbraTome(unsigned __int64 auiArg1)
 {
-	if (apThis->pUmbraTome)
+	if (pUmbraTome)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)(apThis->pUmbraTome), true);
-	apThis->pUmbraTome = 0;
+	MemoryManager_Instance_cbuffer.Deallocate((void*)(pUmbraTome), true);
+	pUmbraTome = 0;
 	}
 	if (auiArg1)
 	{
-	apThis->pUmbraTome = auiArg1;
+	pUmbraTome = auiArg1;
 	unsigned int status = Umbra_Tome_getStatus(auiArg1);
 	return !(unsigned int)status;
 	}

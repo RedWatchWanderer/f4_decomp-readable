@@ -1487,16 +1487,17 @@ struct CombatBehaviorGunBurstFire {
     void* UpdateTimer;   // 00
     void* FireTimer;  // 08
     void* CooldownTimer;   // 10
+    void SaveGame(void* argument);
 };
 
 void AITimer_SaveGame(void* part, void* argument);  // handles one part
 
 // src: reasoned name (one instance of a template). Hands each of the three parts and the argument to 0x140e8f060.
-void CombatBehaviorGunBurstFire_SaveGame(CombatBehaviorGunBurstFire* parts, void* argument)
+void CombatBehaviorGunBurstFire::SaveGame(void* argument)
 {
-    AITimer_SaveGame(&parts->UpdateTimer, argument);
-    AITimer_SaveGame(&parts->FireTimer, argument);
-    AITimer_SaveGame(&parts->CooldownTimer, argument);
+    AITimer_SaveGame(&UpdateTimer, argument);
+    AITimer_SaveGame(&FireTimer, argument);
+    AITimer_SaveGame(&CooldownTimer, argument);
 }
 }   // namespace ns_CombatBehaviorGunBurstFire_SaveGame
 
@@ -1507,16 +1508,17 @@ struct CombatBehaviorGunBurstFire {
     void* UpdateTimer;   // 00
     void* FireTimer;  // 08
     void* CooldownTimer;   // 10
+    void LoadGame(void* argument);
 };
 
 void AITimer_LoadGame(void* part, void* argument);  // handles one part
 
 // src: reasoned name (one instance of a template). Hands each of the three parts and the argument to 0x140e8f110.
-void CombatBehaviorGunBurstFire_LoadGame(CombatBehaviorGunBurstFire* parts, void* argument)
+void CombatBehaviorGunBurstFire::LoadGame(void* argument)
 {
-    AITimer_LoadGame(&parts->UpdateTimer, argument);
-    AITimer_LoadGame(&parts->FireTimer, argument);
-    AITimer_LoadGame(&parts->CooldownTimer, argument);
+    AITimer_LoadGame(&UpdateTimer, argument);
+    AITimer_LoadGame(&FireTimer, argument);
+    AITimer_LoadGame(&CooldownTimer, argument);
 }
 }   // namespace ns_CombatBehaviorGunBurstFire_LoadGame
 
@@ -2425,14 +2427,15 @@ struct CombatBehaviorGunFireCharge
 {
     uint8_t unknown000[0x8];
     uint8_t unknown008;
+    void SaveGame(void* data);
 };
 
 void AITimer_SaveGame(void* object, void* data);
 
-void CombatBehaviorGunFireCharge_SaveGame(CombatBehaviorGunFireCharge* object, void* data)
+void CombatBehaviorGunFireCharge::SaveGame(void* data)
 {
-    AITimer_SaveGame(object, data);
-    AITimer_SaveGame(&object->unknown008, data);
+    AITimer_SaveGame(this, data);
+    AITimer_SaveGame(&unknown008, data);
 }
 }   // namespace ns_CombatBehaviorGunFireCharge_SaveGame
 
@@ -4805,18 +4808,19 @@ struct CombatBehaviorStack
     uint8_t* pBuffer;
     uint32_t uiBufferSize;
     uint32_t uiSize;
+    void Deallocate();
 };
 
 Info* BSTSingletonImplicit_QInstance_CombatBehaviorContextGun(CombatBehaviorStack* buffer);
 void CombatBehaviorContextGun_dtor(uint8_t* where);
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorContextGun(CombatBehaviorStack* buffer)
+void CombatBehaviorStack::Deallocate()
 {
-    Info* info = BSTSingletonImplicit_QInstance_CombatBehaviorContextGun(buffer);
+    Info* info = BSTSingletonImplicit_QInstance_CombatBehaviorContextGun(this);
     uint32_t aligned = (info->size + 3) & 0xfffffffc;
     uint32_t reserved = aligned + 0x40;
-    CombatBehaviorContextGun_dtor(buffer->pBuffer + (buffer->uiSize - reserved));
-    buffer->uiSize -= (reserved + 3) & 0xfffffffc;
+    CombatBehaviorContextGun_dtor(pBuffer + (uiSize - reserved));
+    uiSize -= (reserved + 3) & 0xfffffffc;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextGun
 
@@ -4827,15 +4831,16 @@ struct CombatBehaviorStack {
     char* pBuffer;      // 00
     uint32_t uiBufferSize;  // 08
     uint32_t uiSize;    // 0C  byte offset past the top entry
+    void Deallocate();
 };
 
 void CombatBehaviorGunReload_scalar_deleting_dtor(void* entry, uint32_t unk);  // destroys one 0x4-byte entry
 
 // src: reasoned name (one instance of a template). Destroys the top 0x4-byte entry and pops it.
-void CombatBehaviorStack_Deallocate_CombatBehaviorGunReload(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    CombatBehaviorGunReload_scalar_deleting_dtor(stack->pBuffer + (stack->uiSize - 0x4), 0);
-    stack->uiSize -= 0x4;
+    CombatBehaviorGunReload_scalar_deleting_dtor(pBuffer + (uiSize - 0x4), 0);
+    uiSize -= 0x4;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorGunReload
 
@@ -4853,13 +4858,14 @@ struct CombatBehaviorStack {
     char* pBuffer;     // 00
     uint32_t uiBufferSize;  // 08
     uint32_t uiSize;   // 0c
+    void Deallocate();
 };
 
 // src: reasoned name (one instance of a stack pop template). Destroys the top 0x20-byte element and pops it.
-void CombatBehaviorStack_Deallocate_CombatBehaviorGunReloadBehindCover(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<StackElement*>(stack->pBuffer + (stack->uiSize - 0x20))->CombatBehaviorGunReloadBehindCover_dtor();
-    stack->uiSize -= 0x20;
+    reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x20))->CombatBehaviorGunReloadBehindCover_dtor();
+    uiSize -= 0x20;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorGunReloadBehindCover
 
@@ -8946,6 +8952,7 @@ struct CombatAimController {
     void* pCombatController;  // 10
     char unk18[0xc];
     uint32_t id;  // 24
+    bool IsCombatTarget() const;
 };
 
 // src: reasoned name. The target compared by id (+0x6c).
@@ -8955,11 +8962,11 @@ struct IdTarget {
 };
 
 // src: reasoned name. True unless the record names an id that its target does not have.
-bool CombatAimController_IsCombatTarget(const CombatAimController* record)
+bool CombatAimController::IsCombatTarget() const
 {
-    uint32_t id = record->id;
+    uint32_t id = this->id;
     if (id) {
-        const IdTarget* target = static_cast<const IdTarget*>(record->pCombatController);
+        const IdTarget* target = static_cast<const IdTarget*>(pCombatController);
         if (!target || target->id != id) {
             return false;
         }

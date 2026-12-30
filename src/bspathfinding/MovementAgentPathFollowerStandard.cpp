@@ -3040,16 +3040,17 @@ struct MovementAgentPathFollowerStandard {
     float fNextActionSpeed;
     uint8_t unk1ec[0xc];
     uint8_t bNextActionNormalized;
+    void StartMovingTowardsIdlePoint(void* arg, uint8_t extra);
 };
 
 void PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer(void* target, void* arg, void* source, float scale, uint8_t flag, float value, void* output, uint8_t extra);
 
-void MovementAgentPathFollowerStandard_StartMovingTowardsIdlePoint(MovementAgentPathFollowerStandard* self, void* arg, uint8_t extra)
+void MovementAgentPathFollowerStandard::StartMovingTowardsIdlePoint(void* arg, uint8_t extra)
 {
-    self->ParameterReachedFunctor_fParameter = self->fNextActionParameter;
-    PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer(self->embedded90, arg, (uint8_t*)self + 0x1c0, self->fNextActionSpeed, self->bNextActionNormalized, self->fNextActionParameter, self->unk128, extra);
-    self->pCurrentState = self->embedded90;
-    self->eState = 0xd;
+    ParameterReachedFunctor_fParameter = fNextActionParameter;
+    PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer(embedded90, arg, (uint8_t*)this + 0x1c0, fNextActionSpeed, bNextActionNormalized, fNextActionParameter, unk128, extra);
+    pCurrentState = embedded90;
+    eState = 0xd;
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_StartMovingTowardsIdlePoint
 
@@ -3084,6 +3085,7 @@ struct MovementAgentPathFollowerStandard
 	BSPathingRequest* spRequest;
 	char pad1b8[0x20];
 	void* pCurrentState;
+    void StartLoadedPathCompleteState();
 };
 
 struct BSPathingRequest
@@ -3094,13 +3096,13 @@ struct BSPathingRequest
 
 unsigned __int64 PathFollowerStateKeepLastDirection_Init_float(void*, void*, float, void*);
 
-void MovementAgentPathFollowerStandard_StartLoadedPathCompleteState(MovementAgentPathFollowerStandard* apThis)
+void MovementAgentPathFollowerStandard::StartLoadedPathCompleteState()
 {
-	BSPathingRequest* p1b02 = apThis->spRequest;
-	unsigned __int64 k1482 = PathFollowerStateKeepLastDirection_Init_float(&apThis->KeepLastDirectionState, &apThis->LastMovementEuler, apThis->spRequest->Goal_fNormalizedSpeedAtGoal, &apThis->StoppedMovingFunctor);
+	BSPathingRequest* p1b02 = spRequest;
+	unsigned __int64 k1482 = PathFollowerStateKeepLastDirection_Init_float(&KeepLastDirectionState, &LastMovementEuler, spRequest->Goal_fNormalizedSpeedAtGoal, &StoppedMovingFunctor);
 	unsigned __int64 v1 = k1482;
-	apThis->pCurrentState = &apThis->KeepLastDirectionState;
-	apThis->eState = 0xa;
+	pCurrentState = &KeepLastDirectionState;
+	eState = 0xa;
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_StartLoadedPathCompleteState
 
@@ -3132,16 +3134,17 @@ struct MovementAgentPathFollowerStandard
 	unsigned int eState;
 	char pad1ac[0x2c];
 	void* pCurrentState;
+    void StartWaitingForFullStopState();
 };
 
 unsigned __int64 PathFollowerStateKeepLastDirection_Init_float(void*, void*, float, void*);
 
-void MovementAgentPathFollowerStandard_StartWaitingForFullStopState(MovementAgentPathFollowerStandard* apThis)
+void MovementAgentPathFollowerStandard::StartWaitingForFullStopState()
 {
-	unsigned __int64 k1482 = PathFollowerStateKeepLastDirection_Init_float(&apThis->KeepLastDirectionState, &apThis->LastMovementEuler, 0.0f, &apThis->StoppedMovingFunctor);
+	unsigned __int64 k1482 = PathFollowerStateKeepLastDirection_Init_float(&KeepLastDirectionState, &LastMovementEuler, 0.0f, &StoppedMovingFunctor);
 	unsigned __int64 v0 = k1482;
-	apThis->pCurrentState = &apThis->KeepLastDirectionState;
-	apThis->eState = 8;
+	pCurrentState = &KeepLastDirectionState;
+	eState = 8;
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_StartWaitingForFullStopState
 
@@ -3273,16 +3276,17 @@ struct MovementAgentPathFollowerStandard
 	unsigned int eState;
 	char pad1ac[0x2c];
 	void* pCurrentState;
+    void StartWaitForPathUpdateState();
 };
 
 unsigned __int64 PathFollowerStateKeepLastDirection_Init_float(void*, void*, float, void*);
 
-void MovementAgentPathFollowerStandard_StartWaitForPathUpdateState(MovementAgentPathFollowerStandard* apThis)
+void MovementAgentPathFollowerStandard::StartWaitForPathUpdateState()
 {
-	unsigned __int64 k1482 = PathFollowerStateKeepLastDirection_Init_float(&apThis->KeepLastDirectionState, &apThis->LastMovementEuler, 0.0f, &apThis->StoppedMovingFunctor);
+	unsigned __int64 k1482 = PathFollowerStateKeepLastDirection_Init_float(&KeepLastDirectionState, &LastMovementEuler, 0.0f, &StoppedMovingFunctor);
 	unsigned __int64 v0 = k1482;
-	apThis->pCurrentState = &apThis->KeepLastDirectionState;
-	apThis->eState = 0xb;
+	pCurrentState = &KeepLastDirectionState;
+	eState = 0xb;
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_StartWaitForPathUpdateState
 
@@ -3369,21 +3373,22 @@ struct MovementAgentPathFollowerStandard {
     SubObjectB unk28;
     uint8_t unk30[0x168];
     IMovementControllerRegisterInterface* pRegisterInterface;
+    bool ShouldRotateAtGoal();
 };
 
 float MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(MovementAgentPathFollowerStandard* obj);
 bool BSPathingFaceTarget_HasFaceTarget(void* arg);
 
-bool MovementAgentPathFollowerStandard_ShouldRotateAtGoal(MovementAgentPathFollowerStandard* obj)
+bool MovementAgentPathFollowerStandard::ShouldRotateAtGoal()
 {
-    if (obj->pMovementState->unkc0()) {
-        IMovementControllerRegisterInterface* holder = obj->pRegisterInterface;
+    if (pMovementState->unkc0()) {
+        IMovementControllerRegisterInterface* holder = pRegisterInterface;
         InterfaceD* item = 0;
         bool flag = holder != 0 && (item = holder->unk18(&IMovementQueryState_TypeString)) != 0 &&
                     BSPathingFaceTarget_HasFaceTarget(item->unk08());
-        float value = MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(obj);
+        float value = MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(this);
         bool positive = value > 0.0f;
-        if (obj->unk28.unk50() && !positive && !flag)
+        if (unk28.unk50() && !positive && !flag)
             return true;
         return false;
     }
@@ -3792,16 +3797,17 @@ struct MovementAgentPathFollowerStandard
     uint32_t eState;
     uint8_t unknown1ac[0x0c];
     BSPathingSolution* spPath_pPtr;
+    bool IsUsingDetailedPath() const;
 };
 
-bool MovementAgentPathFollowerStandard_IsUsingDetailedPath(const MovementAgentPathFollowerStandard* agent)
+bool MovementAgentPathFollowerStandard::IsUsingDetailedPath() const
 {
-    uint32_t state = agent->eState;
+    uint32_t state = eState;
     if (state == 1 || state == 2 || state == 3 || state == 4 ||
         state == 6 || state == 7 || state == 8 || state == 13 ||
         state == 15 || state == 16 || state == 17)
     {
-        if (agent->spPath_pPtr != NULL && agent->spPath_pPtr->CurrentPathingNodes_iSize != 0)
+        if (spPath_pPtr != NULL && spPath_pPtr->CurrentPathingNodes_iSize != 0)
             return true;
     }
     return false;
@@ -4237,14 +4243,15 @@ namespace ns_BSPathingStreamRead_Read_NiPoint3A {
 struct BSPathingStreamRead {
     virtual void Unused0();
     virtual void Transfer(void* value);
+    bool Read(uint32_t* point);
 };
 
 // Passes the three 32-bit values of the point through the stream's second virtual function; answers true.
-bool BSPathingStreamRead_Read_NiPoint3A(BSPathingStreamRead* stream, uint32_t* point)
+bool BSPathingStreamRead::Read(uint32_t* point)
 {
-    stream->Transfer(point);
-    stream->Transfer(point + 1);
-    stream->Transfer(point + 2);
+    Transfer(point);
+    Transfer(point + 1);
+    Transfer(point + 2);
     return true;
 }
 }   // namespace ns_BSPathingStreamRead_Read_NiPoint3A
@@ -4258,13 +4265,14 @@ struct BSPathingStreamRead {
     virtual void Slot2();
     virtual void Slot3();
     virtual void* GetValue(uint32_t* value);
+    void* ReadEnum(uint32_t* value);
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_CANNED_TURN_STATE(BSPathingStreamRead* source, uint32_t* value)
+void* BSPathingStreamRead::ReadEnum(uint32_t* value)
 {
     uint32_t result;
-    void* status = source->GetValue(&result);
+    void* status = GetValue(&result);
     *value = result;
     return status;
 }
@@ -4279,13 +4287,14 @@ struct BSPathingStreamRead {
     virtual void Slot2();
     virtual void Slot3();
     virtual void* GetValue(uint32_t* value);
+    void* ReadEnum(uint32_t* value);
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerStandard_PATH_FOLLOWER_STATE(BSPathingStreamRead* source, uint32_t* value)
+void* BSPathingStreamRead::ReadEnum(uint32_t* value)
 {
     uint32_t result;
-    void* status = source->GetValue(&result);
+    void* status = GetValue(&result);
     *value = result;
     return status;
 }

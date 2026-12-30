@@ -501,17 +501,18 @@ struct BGSProcedureActivateExecState
 	unsigned int fActivateAnimTimer;
 	unsigned char bActivateAnim;
 	unsigned char bLocationIsExactForFurniture;
+    void Init(unsigned __int64 auiArg1, unsigned int auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned char auiArg5);
 };
 
-void BGSProcedureActivateExecState_Init_IAIWorldLocation(BGSProcedureActivateExecState* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned char auiArg5)
+void BGSProcedureActivateExecState::Init(unsigned __int64 auiArg1, unsigned int auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned char auiArg5)
 {
-	apThis->pActivateItem = auiArg1;
-	apThis->pActivateObject = auiArg3;
-	apThis->pLocation = auiArg4;
-	apThis->iNumToActivate = (unsigned int)auiArg2;
-	apThis->fActivateAnimTimer = 0;
-	apThis->bActivateAnim = 0;
-	apThis->bLocationIsExactForFurniture = (unsigned char)((unsigned char)auiArg5);
+	pActivateItem = auiArg1;
+	pActivateObject = auiArg3;
+	pLocation = auiArg4;
+	iNumToActivate = (unsigned int)auiArg2;
+	fActivateAnimTimer = 0;
+	bActivateAnim = 0;
+	bLocationIsExactForFurniture = (unsigned char)((unsigned char)auiArg5);
 }
 }   // namespace ns_BGSProcedureActivateExecState_Init_IAIWorldLocation
 
@@ -725,10 +726,11 @@ struct BGSProcedureActivateExecState {
     uint64_t DeferredPathHelper_spRequest;
     uint64_t unk28;
     void* pActivateItem;
+    void SetExternalTarget(void* value);
 };
 
-void BGSProcedureActivateExecState_SetExternalTarget(BGSProcedureActivateExecState* self, void* value) {
-    self->pActivateItem = value;
+void BGSProcedureActivateExecState::SetExternalTarget(void* value) {
+    pActivateItem = value;
 }
 }   // namespace ns_BGSProcedureActivateExecState_SetExternalTarget
 
@@ -2854,10 +2856,11 @@ struct TESPackage
     unsigned __int64 unk10;
     unsigned __int64 unk18;
     unsigned int PackData_iPackFlags;
+    unsigned char GetMustComplete() const;
 };
-unsigned char TESPackage_GetMustComplete(const TESPackage* record)
+unsigned char TESPackage::GetMustComplete() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->PackData_iPackFlags >> 2);
+    unsigned char bits = static_cast<unsigned char>(PackData_iPackFlags >> 2);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESPackage_GetMustComplete
@@ -2882,10 +2885,11 @@ struct ActorPackage
     unsigned __int64 unk18;
     unsigned int fPackageStartTime;
     unsigned int iModifiedPackageFlag;
+    unsigned char GetUsePrefSpeed() const;
 };
-unsigned char ActorPackage_GetUsePrefSpeed(const ActorPackage* record)
+unsigned char ActorPackage::GetUsePrefSpeed() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->iModifiedPackageFlag >> 13);
+    unsigned char bits = static_cast<unsigned char>(iModifiedPackageFlag >> 13);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_ActorPackage_GetUsePrefSpeed
@@ -2990,10 +2994,11 @@ namespace ns_CustomActorPackageData_QPackageData {
 struct CustomActorPackageData {
     uint64_t unk00;
     uint8_t unk08;
+    void* QPackageData();
 };
 
-void* CustomActorPackageData_QPackageData(CustomActorPackageData* self) {
-    return &self->unk08;
+void* CustomActorPackageData::QPackageData() {
+    return &unk08;
 }
 }   // namespace ns_CustomActorPackageData_QPackageData
 
@@ -3008,10 +3013,11 @@ struct ActorPackage {
     uint16_t iModifiedInterruptFlag;
     uint8_t ucActorPackageFlags;
     uint8_t ucPreferredSpeed;
+    unsigned int QPreferredSpeed();
 };
 
-unsigned int ActorPackage_QPreferredSpeed(ActorPackage* self) {
-    return self->ucPreferredSpeed;
+unsigned int ActorPackage::QPreferredSpeed() {
+    return ucPreferredSpeed;
 }
 }   // namespace ns_ActorPackage_QPreferredSpeed
 
@@ -3120,13 +3126,14 @@ struct BSPathingRequest
 {
     uint8_t pad0[0x48];
     unsigned char m48; // +0x48
+    void SetGoalPointToFace();
 };
 
 void BSPathingGoal_SetPointToFace(void*);
 
-void BSPathingRequest_SetGoalPointToFace(BSPathingRequest* apArg1)
+void BSPathingRequest::SetGoalPointToFace()
 {
-    BSPathingGoal_SetPointToFace(&apArg1->m48);
+    BSPathingGoal_SetPointToFace(&m48);
 }
 }   // namespace ns_BSPathingRequest_SetGoalPointToFace
 
@@ -3144,11 +3151,12 @@ struct BSPathingGoal
     unsigned short Location_usTriangle;
     unsigned char Location_uiFlags;
     unsigned char Location_uiClientData;
+    void SetHeightType(unsigned char value);
 };
-void BSPathingGoal_SetHeightType(BSPathingGoal* record, unsigned char value)
+void BSPathingGoal::SetHeightType(unsigned char value)
 {
-    record->Location_uiClientData &= 0xefu;
-    record->Location_uiClientData |= value;
+    Location_uiClientData &= 0xefu;
+    Location_uiClientData |= value;
 }
 }   // namespace ns_BSPathingGoal_SetHeightType
 
@@ -3175,11 +3183,12 @@ struct BSPathingGoal
     unsigned short Location_usTriangle;
     unsigned char Location_uiFlags;
     unsigned char Location_uiClientData;
+    void SetTargetType(unsigned char value);
 };
-void BSPathingGoal_SetTargetType(BSPathingGoal* record, unsigned char value)
+void BSPathingGoal::SetTargetType(unsigned char value)
 {
-    record->Location_uiClientData &= 0xf3u;
-    record->Location_uiClientData |= value;
+    Location_uiClientData &= 0xf3u;
+    Location_uiClientData |= value;
 }
 }   // namespace ns_BSPathingGoal_SetTargetType
 

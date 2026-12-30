@@ -779,15 +779,16 @@ struct CombatBehaviorContextMagic {
     ActorMagicCaster* pMagicCaster;       // +0
     char pad008[8];
     CombatMagicCaster* spCaster;     // +0x10
+    float CalcDualCastMagicChance();
 };
 
 // Returns the scaled sample from the thread's world state.  src: reasoned name
-float CombatBehaviorContextMagic_CalcDualCastMagicChance(CombatBehaviorContextMagic* self)
+float CombatBehaviorContextMagic::CalcDualCastMagicChance()
 {
-    ActorMagicCaster* first = self->pMagicCaster;
+    ActorMagicCaster* first = pMagicCaster;
     if (!first->vtable->isReady(first)) {
         float scale = fCombatMagicDualCastChance_uValue_str;
-        CombatMagicCaster* second = self->spCaster;
+        CombatMagicCaster* second = spCaster;
         void* world = CombatBehaviorController_pCurrentThread;
         void* holder = *(void**)((char*)world + 0x158);
         void* context = *(void**)((char*)holder + 0x68);
@@ -1218,15 +1219,16 @@ struct CombatBehaviorCastImmediateSpell
 {
 	char pad00[0x8];
 	Member8_Object k8;
+    void LoadGame(unsigned __int64 auiArg1);
 };
 
 void AITimer_LoadGame();
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void CombatBehaviorCastImmediateSpell_LoadGame(CombatBehaviorCastImmediateSpell* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorCastImmediateSpell::LoadGame(unsigned __int64 auiArg1)
 {
 	AITimer_LoadGame();
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k8, 1, 1);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k8, 1, 1);
 }
 }   // namespace ns_CombatBehaviorCastImmediateSpell_LoadGame
 
@@ -1531,15 +1533,16 @@ struct CombatBehaviorCastConcentrationSpell
 {
 	char pad00[0x8];
 	Member8_Object k8;
+    void LoadGame(unsigned __int64 auiArg1);
 };
 
 void AITimer_LoadGame();
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void CombatBehaviorCastConcentrationSpell_LoadGame(CombatBehaviorCastConcentrationSpell* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorCastConcentrationSpell::LoadGame(unsigned __int64 auiArg1)
 {
 	AITimer_LoadGame();
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k8, 1, 1);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k8, 1, 1);
 }
 }   // namespace ns_CombatBehaviorCastConcentrationSpell_LoadGame
 
@@ -2959,6 +2962,7 @@ struct CombatBehaviorStack
     uint8_t* pBuffer;
     uint8_t unknown008[4];
     uint32_t uiSize;
+    void Deallocate();
 };
 
 struct Info
@@ -2971,14 +2975,14 @@ Info* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
 
 void CombatBehaviorContextMagic_dtor(void* buffer);
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorContextMagic(CombatBehaviorStack* object)
+void CombatBehaviorStack::Deallocate()
 {
     Info* info = BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
     uint32_t blockSize = (info->length + 3) & 0xfffffffc;
     blockSize += 0x20;
-    void* buffer = object->pBuffer + (object->uiSize - blockSize);
+    void* buffer = pBuffer + (uiSize - blockSize);
     CombatBehaviorContextMagic_dtor(buffer);
-    object->uiSize -= (blockSize + 3) & 0xfffffffc;
+    uiSize -= (blockSize + 3) & 0xfffffffc;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextMagic
 

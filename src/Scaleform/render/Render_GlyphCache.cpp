@@ -3749,18 +3749,19 @@ struct GlyphCache
 {
 	char pad00[0x1098];
 	GlyphQueue k1098;
+    unsigned __int64 FindGlyph(unsigned __int64 auiArg1, unsigned __int64 auiArg2);
 };
 
 unsigned __int64 Scaleform_Render_GlyphQueue_FindGlyph(void*, unsigned __int64);
 unsigned __int64 Scaleform_Render_GlyphQueue_CreateNotifier(void*, unsigned __int64, unsigned __int64);
 void Scaleform_Render_TextMeshProvider_AddNotifier(unsigned __int64, unsigned __int64);
 
-unsigned __int64 Scaleform_Render_GlyphCache_FindGlyph(GlyphCache* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+unsigned __int64 GlyphCache::FindGlyph(unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	unsigned __int64 glyph = Scaleform_Render_GlyphQueue_FindGlyph(&apThis->k1098, auiArg2);
+	unsigned __int64 glyph = Scaleform_Render_GlyphQueue_FindGlyph(&k1098, auiArg2);
 	if (glyph)
 	{
-	unsigned __int64 createNotifier = Scaleform_Render_GlyphQueue_CreateNotifier(&apThis->k1098, glyph, auiArg1);
+	unsigned __int64 createNotifier = Scaleform_Render_GlyphQueue_CreateNotifier(&k1098, glyph, auiArg1);
 	Scaleform_Render_TextMeshProvider_AddNotifier(auiArg1, createNotifier);
 	}
 	return glyph;
@@ -3934,26 +3935,27 @@ struct GlyphCache
     uint8_t unk1288[0x18];
     void* unk12a0;
     void* unk12a8;
+    void* GetFill(int selector, uint32_t index);
 };
 
-void* Scaleform_Render_GlyphCache_GetFill(GlyphCache* object, int selector, uint32_t index)
+void* GlyphCache::GetFill(int selector, uint32_t index)
 {
     switch (selector)
     {
-    case 0: return object->unk12a0;
-    case 1: return object->unk12a0;
-    case 2: return object->items[index].unk00;
-    case 3: return object->items[index].unk00;
-    case 4: return object->items[index].unk00;
+    case 0: return unk12a0;
+    case 1: return unk12a0;
+    case 2: return items[index].unk00;
+    case 3: return items[index].unk00;
+    case 4: return items[index].unk00;
     case 5: return 0;
     case 6: return 0;
     case 7: return 0;
-    case 8: return object->unk12a0;
-    case 9: return object->unk12a0;
-    case 10: return object->unk12a0;
-    case 11: return object->unk12a8;
-    case 12: return object->unk12a0;
-    case 13: return object->unk12a0;
+    case 8: return unk12a0;
+    case 9: return unk12a0;
+    case 10: return unk12a0;
+    case 11: return unk12a8;
+    case 12: return unk12a0;
+    case 13: return unk12a0;
     default: return 0;
     }
 }
@@ -3977,10 +3979,11 @@ struct GlyphTextureMapper {
     uint64_t unk60;
     uint64_t unk68;
     void* unk70;
+    void* GetFill();
 };
 
-void* Scaleform_Render_GlyphTextureMapper_GetFill(GlyphTextureMapper* self) {
-    return self->unk70;
+void* GlyphTextureMapper::GetFill() {
+    return unk70;
 }
 }   // namespace ns_Scaleform_Render_GlyphTextureMapper_GetFill
 
@@ -4077,11 +4080,12 @@ namespace ns_Scaleform_Render_Rasterizer_GetGamma1 {
 struct Rasterizer {
     unsigned char pad00[0x34]; // fields before Gamma1 are unused here
     float Gamma1;              // src: PDB 1.10.155
+    float GetGamma1();
 };
 
-float Scaleform_Render_Rasterizer_GetGamma1(Rasterizer* rasterizer)
+float Rasterizer::GetGamma1()
 {
-    return rasterizer->Gamma1;
+    return Gamma1;
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_GetGamma1
 
@@ -4090,9 +4094,10 @@ namespace ns_Scaleform_Render_Rasterizer_GetGamma2 {
 struct Rasterizer {
     char m_pad[0x38];
     float m_value;
+    float GetGamma2();
 };
 
-float Scaleform_Render_Rasterizer_GetGamma2(Rasterizer* self) { return self->m_value; }
+float Rasterizer::GetGamma2() { return m_value; }
 }   // namespace ns_Scaleform_Render_Rasterizer_GetGamma2
 
 // @f4 0x142434f00
@@ -4130,10 +4135,11 @@ struct ImgBlurWrapperX
     int Sy;
     int W;
     int H;
+    int GetHeight() const;
 };
-int Scaleform_Render_ImgBlurWrapperX_GetHeight(const ImgBlurWrapperX* record)
+int ImgBlurWrapperX::GetHeight() const
 {
-    return record->H;
+    return H;
 }
 }   // namespace ns_Scaleform_Render_ImgBlurWrapperX_GetHeight
 
@@ -4147,10 +4153,11 @@ struct ImgBlurWrapperY
     int Sx;
     int Sy;
     int W;
+    int GetHeight() const;
 };
-int Scaleform_Render_ImgBlurWrapperY_GetHeight(const ImgBlurWrapperY* record)
+int ImgBlurWrapperY::GetHeight() const
 {
-    return record->W;
+    return W;
 }
 }   // namespace ns_Scaleform_Render_ImgBlurWrapperY_GetHeight
 
@@ -4189,10 +4196,11 @@ struct GlyphShape
     int unk70;
     int unk74;
     int HintedSize;
+    int GetHintedSize() const;
 };
-int Scaleform_Render_GlyphShape_GetHintedSize(const GlyphShape* record)
+int GlyphShape::GetHintedSize() const
 {
-    return record->HintedSize;
+    return HintedSize;
 }
 }   // namespace ns_Scaleform_Render_GlyphShape_GetHintedSize
 
@@ -4266,17 +4274,18 @@ struct Font
 {
     char reserved[0x20];
     short cachedValue;
+    int GetLowerCaseTop();
 };
 
 void Scaleform_Render_Font_calcLowerUpperTop(Font* object);
 
-int Scaleform_Render_Font_GetLowerCaseTop(Font* object)
+int Font::GetLowerCaseTop()
 {
-    if (object->cachedValue == 0)
-        Scaleform_Render_Font_calcLowerUpperTop(object);
-    if (object->cachedValue <= 0)
+    if (cachedValue == 0)
+        Scaleform_Render_Font_calcLowerUpperTop(this);
+    if (cachedValue <= 0)
         return 0;
-    return object->cachedValue;
+    return cachedValue;
 }
 }   // namespace ns_Scaleform_Render_Font_GetLowerCaseTop
 
@@ -4306,9 +4315,10 @@ namespace ns_Scaleform_Render_Rasterizer_GetMinX {
 struct Rasterizer {
     char m_pad[0x2a8];
     int m_value;
+    int GetMinX();
 };
 
-int Scaleform_Render_Rasterizer_GetMinX(Rasterizer* self) { return self->m_value; }
+int Rasterizer::GetMinX() { return m_value; }
 }   // namespace ns_Scaleform_Render_Rasterizer_GetMinX
 
 // @f4 0x142435060
@@ -4323,10 +4333,11 @@ struct GlyphFitter {
     uint64_t unk30;
     uint64_t unk38;
     void* unk40;
+    void* GetNumContours();
 };
 
-void* Scaleform_Render_GlyphFitter_GetNumContours(GlyphFitter* self) {
-    return self->unk40;
+void* GlyphFitter::GetNumContours() {
+    return unk40;
 }
 }   // namespace ns_Scaleform_Render_GlyphFitter_GetNumContours
 
@@ -4631,9 +4642,10 @@ namespace ns_Scaleform_Render_GlyphFitter_GetUnitsPerPixelY {
 struct GlyphFitter {
     char m_pad_0x0[0x108];
     int m_value;
+    int GetUnitsPerPixelY();
 };
 
-int Scaleform_Render_GlyphFitter_GetUnitsPerPixelY(GlyphFitter* self) { return self->m_value; }
+int GlyphFitter::GetUnitsPerPixelY() { return m_value; }
 }   // namespace ns_Scaleform_Render_GlyphFitter_GetUnitsPerPixelY
 
 // @f4 0x1424351f0
@@ -5027,13 +5039,14 @@ struct GlyphCache
 {
     uint8_t pad0[0x1098];
     unsigned char m1098; // +0x1098
+    void MergeCacheSlots();
 };
 
 void Scaleform_Render_GlyphQueue_MergeEmptySlots(void*);
 
-void Scaleform_Render_GlyphCache_MergeCacheSlots(GlyphCache* apArg1)
+void GlyphCache::MergeCacheSlots()
 {
-    Scaleform_Render_GlyphQueue_MergeEmptySlots(&apArg1->m1098);
+    Scaleform_Render_GlyphQueue_MergeEmptySlots(&m1098);
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_MergeCacheSlots
 
@@ -5126,13 +5139,14 @@ struct GlyphCache
 {
     uint8_t pad0[0x1098];
     unsigned char m1098; // +0x1098
+    void PrintMemStats();
 };
 
 void Scaleform_Render_GlyphQueue_PrintMemStats(void*);
 
-void Scaleform_Render_GlyphCache_PrintMemStats(GlyphCache* apArg1)
+void GlyphCache::PrintMemStats()
 {
-    Scaleform_Render_GlyphQueue_PrintMemStats(&apArg1->m1098);
+    Scaleform_Render_GlyphQueue_PrintMemStats(&m1098);
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_PrintMemStats
 
@@ -8426,13 +8440,14 @@ struct GlyphTextureMapper
     void* pTexMan;
     uint8_t unk10[0x58];
     GlyphTextureImage* pTexImg;
+    bool Update(void* data, uint32_t index);
 };
 
-bool Scaleform_Render_GlyphTextureMapper_Update(GlyphTextureMapper* owner, void* data, uint32_t index)
+bool GlyphTextureMapper::Update(void* data, uint32_t index)
 {
-    if (owner->Method == 1)
+    if (Method == 1)
     {
-        TargetObject* target = owner->pTexImg->unka8(owner->pTexMan);
+        TargetObject* target = pTexImg->unka8(pTexMan);
         if (!target)
             return false;
         return target->unk90(data, index, 0);

@@ -426,13 +426,14 @@ struct NiObjectNET
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void SetName();
 };
 
 void BSFixedString_operator_assign(void*);
 
-void NiObjectNET_SetName(NiObjectNET* apArg1)
+void NiObjectNET::SetName()
 {
-    BSFixedString_operator_assign(&apArg1->m10);
+    BSFixedString_operator_assign(&m10);
 }
 }   // namespace ns_NiObjectNET_SetName
 
@@ -444,13 +445,14 @@ struct NiObjectNET
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void SetName();
 };
 
 void BSFixedString_operator_assign_2(void*);
 
-void NiObjectNET_SetName_2(NiObjectNET* apArg1)
+void NiObjectNET::SetName()
 {
-    BSFixedString_operator_assign_2(&apArg1->m10);
+    BSFixedString_operator_assign_2(&m10);
 }
 }   // namespace ns_NiObjectNET_SetName_2
 

@@ -920,13 +920,14 @@ struct BGSSoundOutput
 {
     uint8_t unknown000[0x28];
     DynamicAttenuationCharacteristics* pAttenuation;
+    float GetMaxAudibleDistance();
 };
 
 extern float real_7f7fffff;
 
-float BGSSoundOutput_GetMaxAudibleDistance(BGSSoundOutput* object)
+float BGSSoundOutput::GetMaxAudibleDistance()
 {
-    DynamicAttenuationCharacteristics* child = object->pAttenuation;
+    DynamicAttenuationCharacteristics* child = pAttenuation;
     if (child != 0)
         return child->unknown008();
     return real_7f7fffff;
@@ -947,10 +948,11 @@ struct BGSStandardSoundDef {
     uint64_t pConditions;
     uint64_t pOutputModel;
     uint32_t uiFlags;
+    bool IsLoop() const;
 };
 
-bool BGSStandardSoundDef_IsLoop(const BGSStandardSoundDef* state) {
-    return (state->uiFlags & 0x3800) != 0;
+bool BGSStandardSoundDef::IsLoop() const {
+    return (uiFlags & 0x3800) != 0;
 }
 }   // namespace ns_BGSStandardSoundDef_IsLoop
 
@@ -959,11 +961,12 @@ namespace ns_BGSStandardSoundDef_QBigRumbleSend {
 struct BGSStandardSoundDef {
     uint8_t pad0[0x50];
     uint32_t uiFlags;
+    uint32_t QBigRumbleSend();
 };
 
-uint32_t BGSStandardSoundDef_QBigRumbleSend(BGSStandardSoundDef* obj)
+uint32_t BGSStandardSoundDef::QBigRumbleSend()
 {
-    uint8_t high = (uint8_t)(obj->uiFlags >> 28);
+    uint8_t high = (uint8_t)(uiFlags >> 28);
     return high & 0xf;
 }
 }   // namespace ns_BGSStandardSoundDef_QBigRumbleSend
@@ -973,10 +976,11 @@ namespace ns_BGSSoundDescriptor_QCategory {
 struct BGSSoundDescriptor {
     uint64_t unk00;
     void* pCategory;
+    void* QCategory();
 };
 
-void* BGSSoundDescriptor_QCategory(BGSSoundDescriptor* self) {
-    return self->pCategory;
+void* BGSSoundDescriptor::QCategory() {
+    return pCategory;
 }
 }   // namespace ns_BGSSoundDescriptor_QCategory
 
@@ -986,12 +990,13 @@ struct BGSStandardSoundDef
 {
     uint8_t unk00[0x50];
     uint32_t uiFlags; // 0x50
+    uint32_t QFlags() const;
 };
 
 // Returns the 32-bit field at offset 0x50.
-uint32_t BGSStandardSoundDef_QFlags(const BGSStandardSoundDef* object)
+uint32_t BGSStandardSoundDef::QFlags() const
 {
-    return object->uiFlags;
+    return uiFlags;
 }
 }   // namespace ns_BGSStandardSoundDef_QFlags
 
@@ -1008,10 +1013,11 @@ struct BGSStandardSoundDef {
     uint64_t unk38;
     uint64_t pConditions;
     void* pOutputModel;
+    void* QOutputModel();
 };
 
-void* BGSStandardSoundDef_QOutputModel(BGSStandardSoundDef* self) {
-    return self->pOutputModel;
+void* BGSStandardSoundDef::QOutputModel() {
+    return pOutputModel;
 }
 }   // namespace ns_BGSStandardSoundDef_QOutputModel
 
@@ -1030,10 +1036,11 @@ struct BGSStandardSoundDef {
     uint64_t pOutputModel;
     uint16_t unk50;
     uint8_t unk52;
+    unsigned int QSidechainSend();
 };
 
-unsigned int BGSStandardSoundDef_QSidechainSend(BGSStandardSoundDef* self) {
-    return self->unk52;
+unsigned int BGSStandardSoundDef::QSidechainSend() {
+    return unk52;
 }
 }   // namespace ns_BGSStandardSoundDef_QSidechainSend
 
@@ -1054,11 +1061,12 @@ struct BGSStandardSoundDef
     unsigned short unk50;
     unsigned char unk52;
     unsigned char flags;
+    unsigned int QSmallRumbleSend() const;
 };
 
-unsigned int BGSStandardSoundDef_QSmallRumbleSend(const BGSStandardSoundDef* record)
+unsigned int BGSStandardSoundDef::QSmallRumbleSend() const
 {
-    return record->flags & 0x0fu;
+    return flags & 0x0fu;
 }
 }   // namespace ns_BGSStandardSoundDef_QSmallRumbleSend
 

@@ -4445,11 +4445,13 @@ class hknpBodyManager {
 public:
     char m_pad[0x48];
     char m_propertyMap[16];
+public:
+    hkLocalFrame** getProperty(hknpBodyId bodyId, unsigned short key) const;
 };
 
-hkLocalFrame** hknpBodyManager_getProperty_hkLocalFrame(const hknpBodyManager* self, hknpBodyId bodyId, unsigned short key)
+hkLocalFrame** hknpBodyManager::getProperty(hknpBodyId bodyId, unsigned short key) const
 {
-    PropBufferView* buf = hkMapBase_getWithDefault_ushort((void*)self->m_propertyMap, key, 0);
+    PropBufferView* buf = hkMapBase_getWithDefault_ushort((void*)m_propertyMap, key, 0);
     unsigned id = bodyId.m_serial;
     if (buf && buf->m_numBits > id) {
         int i = (int)id;
@@ -4481,11 +4483,13 @@ class hknpBodyManager {
 public:
     char m_pad[0x48];
     char m_propertyMap[16];
+public:
+    hkSimplePropertyValue** getProperty(hknpBodyId bodyId, unsigned short key) const;
 };
 
-hkSimplePropertyValue** hknpBodyManager_getProperty_hkSimplePropertyValue(const hknpBodyManager* self, hknpBodyId bodyId, unsigned short key)
+hkSimplePropertyValue** hknpBodyManager::getProperty(hknpBodyId bodyId, unsigned short key) const
 {
-    PropBufferView* buf = hkMapBase_getWithDefault_ushort((void*)self->m_propertyMap, key, 0);
+    PropBufferView* buf = hkMapBase_getWithDefault_ushort((void*)m_propertyMap, key, 0);
     unsigned id = bodyId.m_serial;
     if (buf && buf->m_numBits > id) {
         int i = (int)id;
@@ -5119,6 +5123,7 @@ struct Object
 struct hkObjectResource
 {
     Object3* m0; // +0x0
+    void stealContents();
 };
 
 struct Object3
@@ -5131,13 +5136,13 @@ extern Object* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 void* hkClass_getName(void*);
 void* hkLocalFrame_staticClass();
 
-void hkObjectResource_stealContents_hkLocalFrame(hkObjectResource* apArg1)
+void hkObjectResource::stealContents()
 {
     void* result = hkSingleton_hkBuiltinTypeRegistry_s_instance->vf4();
-    Object3* value2 = apArg1->m0;
+    Object3* value2 = m0;
     void* result2 = hkLocalFrame_staticClass();
     void* result3 = hkClass_getName(result2);
-    ((void (*)(void*, void*, void*))value2->m48)(apArg1, result3, result);
+    ((void (*)(void*, void*, void*))value2->m48)(this, result3, result);
 }
 }   // namespace ns_hkObjectResource_stealContents_hkLocalFrame
 

@@ -181,13 +181,14 @@ struct DoorTeleportData
 {
     void* pTransitionCell;
     ReferenceHandle handle;
+    void GetLinkedDoorPtr(ReferencePtr* result) const;
 };
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ReferenceHandle* handle, ReferencePtr* reference);
 
-void DoorTeleportData_GetLinkedDoorPtr(const DoorTeleportData* record, ReferencePtr* result)
+void DoorTeleportData::GetLinkedDoorPtr(ReferencePtr* result) const
 {
-    ReferenceHandle handle = record->handle;
+    ReferenceHandle handle = this->handle;
     ReferencePtr reference = { 0 };
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &reference);
     result->CopyFrom(reference);
@@ -201,10 +202,11 @@ struct DoorTeleportData {
     uint64_t pTransitionCell;
     uint32_t hLinkedDoor;
     uint8_t unk0C;
+    void* GetTeleportPosition();
 };
 
-void* DoorTeleportData_GetTeleportPosition(DoorTeleportData* self) {
-    return &self->unk0C;
+void* DoorTeleportData::GetTeleportPosition() {
+    return &unk0C;
 }
 }   // namespace ns_DoorTeleportData_GetTeleportPosition
 
@@ -215,10 +217,11 @@ struct DoorTeleportData {
     uint64_t unk08;
     uint64_t unk10;
     uint8_t unk18;
+    void* GetTeleportRotation();
 };
 
-void* DoorTeleportData_GetTeleportRotation(DoorTeleportData* self) {
-    return &self->unk18;
+void* DoorTeleportData::GetTeleportRotation() {
+    return &unk18;
 }
 }   // namespace ns_DoorTeleportData_GetTeleportRotation
 
@@ -1000,20 +1003,21 @@ struct DoorTeleportData
 	unsigned int rotation_y;
 	unsigned int rotation_z;
 	unsigned char cFlags;
+    void Copy(Arg1* apArg1);
 };
 
-void DoorTeleportData_Copy(DoorTeleportData* apThis, Arg1* apArg1)
+void DoorTeleportData::Copy(Arg1* apArg1)
 {
-	apThis->hLinkedDoor = apArg1->u8;
-	apThis->pTransitionCell = apArg1->u0;
-	apThis->position_x = apArg1->uc;
-	apThis->position_y = apArg1->u10;
-	apThis->position_z = apArg1->u14;
-	apThis->rotation_x = apArg1->u18;
-	apThis->rotation_y = apArg1->u1c;
-	apThis->rotation_z = apArg1->u20;
+	hLinkedDoor = apArg1->u8;
+	pTransitionCell = apArg1->u0;
+	position_x = apArg1->uc;
+	position_y = apArg1->u10;
+	position_z = apArg1->u14;
+	rotation_x = apArg1->u18;
+	rotation_y = apArg1->u1c;
+	rotation_z = apArg1->u20;
 	unsigned char u242 = apArg1->u24;
-	apThis->cFlags = (unsigned char)u242;
+	cFlags = (unsigned char)u242;
 }
 }   // namespace ns_DoorTeleportData_Copy
 

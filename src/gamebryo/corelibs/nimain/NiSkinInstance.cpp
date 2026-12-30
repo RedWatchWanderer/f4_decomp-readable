@@ -1999,10 +1999,11 @@ struct NiSkinInstance {
     uint64_t m_spSkinData;
     uint64_t m_spSkinPartition;
     void* m_pkRootParent;
+    void* GetRootParent();
 };
 
-void* NiSkinInstance_GetRootParent(NiSkinInstance* self) {
-    return self->m_pkRootParent;
+void* NiSkinInstance::GetRootParent() {
+    return m_pkRootParent;
 }
 }   // namespace ns_NiSkinInstance_GetRootParent
 
@@ -2012,10 +2013,11 @@ struct NiSkinData {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
+    void* GetRootParentToSkin();
 };
 
-void* NiSkinData_GetRootParentToSkin(NiSkinData* self) {
-    return &self->unk10;
+void* NiSkinData::GetRootParentToSkin() {
+    return &unk10;
 }
 }   // namespace ns_NiSkinData_GetRootParentToSkin
 
@@ -2026,10 +2028,11 @@ struct NiSkinInstance {
     uint64_t unk08;
     uint64_t m_spSkinData;
     void* m_spSkinPartition;
+    void* GetSkinPartition();
 };
 
-void* NiSkinInstance_GetSkinPartition(NiSkinInstance* self) {
-    return self->m_spSkinPartition;
+void* NiSkinInstance::GetSkinPartition() {
+    return m_spSkinPartition;
 }
 }   // namespace ns_NiSkinInstance_GetSkinPartition
 

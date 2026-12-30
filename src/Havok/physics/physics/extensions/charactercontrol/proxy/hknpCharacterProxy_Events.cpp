@@ -45,15 +45,17 @@ class hknpCharacterProxy {
 public:
     char pad[0x100];
     hkArrayL m_listeners;
+public:
+    void addListener(hknpCharacterProxyListener* listener);
 };
-void hknpCharacterProxy_addListener(hknpCharacterProxy* self, hknpCharacterProxyListener* listener)
+void hknpCharacterProxy::addListener(hknpCharacterProxyListener* listener)
 {
-    hkArrayL* a = &self->m_listeners;
+    hkArrayL* a = &m_listeners;
     if (a->size == (a->capAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, a, 8);
     a->data[a->size++] = listener;
     listener->addReference();
-    listener->onAdded(self);
+    listener->onAdded(this);
 }
 }   // namespace ns_hknpCharacterProxy_addListener
 
@@ -93,6 +95,7 @@ struct hknpCharacterProxy
     uint8_t unk00[0x100];
     hknpCharacterProxyListener** m_listeners_m_data;
     uint32_t m_listeners_m_size;
+    void onPostSolveSignal();
 };
 
 class hknpCharacterProxyListener
@@ -111,17 +114,17 @@ public:
     virtual void unk50(hknpCharacterProxy* parent);
 };
 
-void hknpCharacterProxy_onPostSolveSignal(hknpCharacterProxy* parent)
+void hknpCharacterProxy::onPostSolveSignal()
 {
-    uint32_t count = parent->m_listeners_m_size;
+    uint32_t count = m_listeners_m_size;
     if (count == 0)
         return;
 
     int index = (int)(count - 1);
     for (; index >= 0; --index)
     {
-        hknpCharacterProxyListener* child = parent->m_listeners_m_data[index];
-        child->unk50(parent);
+        hknpCharacterProxyListener* child = m_listeners_m_data[index];
+        child->unk50(this);
     }
 }
 }   // namespace ns_hknpCharacterProxy_onPostSolveSignal
@@ -144,18 +147,19 @@ struct hknpCharacterProxyInternals
     uint8_t unk000[0x100];
     hknpCharacterProxyListener** m_listeners_m_data;
     uint32_t m_listeners_m_size;
+    void fireContactAdded(void* arg);
 };
 
-void hknpCharacterProxyInternals_fireContactAdded(hknpCharacterProxyInternals* owner, void* arg)
+void hknpCharacterProxyInternals::fireContactAdded(void* arg)
 {
-    uint32_t count = owner->m_listeners_m_size;
+    uint32_t count = m_listeners_m_size;
     if (count == 0)
         return;
 
     for (int i = (int)(count - 1); i >= 0; --i)
     {
-        hknpCharacterProxyListener* listener = owner->m_listeners_m_data[i];
-        listener->unk28(owner, arg);
+        hknpCharacterProxyListener* listener = m_listeners_m_data[i];
+        listener->unk28(this, arg);
     }
 }
 }   // namespace ns_hknpCharacterProxyInternals_fireContactAdded
@@ -207,19 +211,20 @@ struct hknpCharacterProxyInternals
     char unk000[0x100];
     hknpCharacterProxyListener** m_listeners_m_data;
     uint32_t m_listeners_m_size;
+    void fireConstraintsProcessed(void* manifold, void* input);
 };
 
-void hknpCharacterProxyInternals_fireConstraintsProcessed(hknpCharacterProxyInternals* owner, void* manifold, void* input)
+void hknpCharacterProxyInternals::fireConstraintsProcessed(void* manifold, void* input)
 {
-    uint32_t count = owner->m_listeners_m_size;
+    uint32_t count = m_listeners_m_size;
     if (count == 0)
         return;
 
     int index = (int)(count - 1);
     for (; index >= 0; --index)
     {
-        hknpCharacterProxyListener* listener = owner->m_listeners_m_data[index];
-        listener->unk20(owner, manifold, input);
+        hknpCharacterProxyListener* listener = m_listeners_m_data[index];
+        listener->unk20(this, manifold, input);
     }
 }
 }   // namespace ns_hknpCharacterProxyInternals_fireConstraintsProcessed
@@ -243,19 +248,20 @@ struct hknpCharacterProxyInternals
     char unk000[0x100];
     hknpCharacterProxyListener** m_listeners_m_data;
     uint32_t m_listeners_m_size;
+    void fireCharacterInteraction(void* otherProxy, void* contact);
 };
 
-void hknpCharacterProxyInternals_fireCharacterInteraction(hknpCharacterProxyInternals* owner, void* otherProxy, void* contact)
+void hknpCharacterProxyInternals::fireCharacterInteraction(void* otherProxy, void* contact)
 {
-    uint32_t count = owner->m_listeners_m_size;
+    uint32_t count = m_listeners_m_size;
     if (count == 0)
         return;
 
     int index = (int)(count - 1);
     for (; index >= 0; --index)
     {
-        hknpCharacterProxyListener* listener = owner->m_listeners_m_data[index];
-        listener->unk38(owner, otherProxy, contact);
+        hknpCharacterProxyListener* listener = m_listeners_m_data[index];
+        listener->unk38(this, otherProxy, contact);
     }
 }
 }   // namespace ns_hknpCharacterProxyInternals_fireCharacterInteraction
@@ -278,18 +284,19 @@ struct hknpCharacterProxyInternals {
     char unk00[0x100];
     hknpCharacterProxyListener** m_listeners_m_data;
     uint32_t m_listeners_m_size;
+    void fireObjectInteraction(void* input, void* output);
 };
 
-void hknpCharacterProxyInternals_fireObjectInteraction(hknpCharacterProxyInternals* owner, void* input, void* output)
+void hknpCharacterProxyInternals::fireObjectInteraction(void* input, void* output)
 {
-    uint32_t count = owner->m_listeners_m_size;
+    uint32_t count = m_listeners_m_size;
     if (count == 0)
         return;
 
     int index = (int)(count - 1);
     for (; index >= 0; --index) {
-        hknpCharacterProxyListener* listener = owner->m_listeners_m_data[index];
-        listener->unk40(owner, input, output);
+        hknpCharacterProxyListener* listener = m_listeners_m_data[index];
+        listener->unk40(this, input, output);
     }
 }
 }   // namespace ns_hknpCharacterProxyInternals_fireObjectInteraction
@@ -303,6 +310,7 @@ struct hknpCharacterProxyInternals
     uint8_t field00[0x100];
     hknpCharacterProxyListener** m_listeners_m_data;
     uint32_t m_listeners_m_size;
+    void fireShapeChanged();
 };
 
 class hknpCharacterProxyListener
@@ -320,9 +328,9 @@ public:
     virtual void unk48(hknpCharacterProxyInternals* parent);
 };
 
-void hknpCharacterProxyInternals_fireShapeChanged(hknpCharacterProxyInternals* parent)
+void hknpCharacterProxyInternals::fireShapeChanged()
 {
-    uint32_t count = parent->m_listeners_m_size;
+    uint32_t count = m_listeners_m_size;
     if (count == 0)
         return;
 
@@ -332,8 +340,8 @@ void hknpCharacterProxyInternals_fireShapeChanged(hknpCharacterProxyInternals* p
 
     do
     {
-        hknpCharacterProxyListener* child = parent->m_listeners_m_data[index];
-        child->unk48(parent);
+        hknpCharacterProxyListener* child = m_listeners_m_data[index];
+        child->unk48(this);
         --index;
     } while (index >= 0);
 }
@@ -358,6 +366,7 @@ struct hknpCharacterProxyInternals
     uint8_t unknown000[0x100];
     hknpCharacterProxyListener** entries;
     int triggerCount;
+    void fireTriggerVolumeInteraction(hknpBodyId bodyId, uint32_t index, hknpTriggerEvent::Status status) const;
 };
 
 struct hknpCharacterProxyListener
@@ -376,14 +385,14 @@ struct hknpCharacterProxyListener
     virtual void unknown058(const hknpCharacterProxyInternals* object, hknpBodyId bodyId, uint32_t index, hknpTriggerEvent::Status status);
 };
 
-void hknpCharacterProxyInternals_fireTriggerVolumeInteraction(const hknpCharacterProxyInternals* object, hknpBodyId bodyId, uint32_t index, hknpTriggerEvent::Status status)
+void hknpCharacterProxyInternals::fireTriggerVolumeInteraction(hknpBodyId bodyId, uint32_t index, hknpTriggerEvent::Status status) const
 {
-    int count = object->triggerCount;
+    int count = triggerCount;
     if (count != 0)
     {
         for (int i = count - 1; i >= 0; --i)
         {
-            object->entries[i]->unknown058(object, bodyId, index, status);
+            entries[i]->unknown058(this, bodyId, index, status);
         }
     }
 }

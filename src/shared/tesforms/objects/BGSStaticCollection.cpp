@@ -5513,11 +5513,12 @@ struct HandleArray
 {
     void* unk00;
     OwnedPtrArray HandleA;
+    void AddHandle(OwnedPtr* a_item);
 };
 
-void BGSStaticCollection_RootFacade_HandleArray_AddHandle(HandleArray* a_owner, OwnedPtr* a_item)
+void HandleArray::AddHandle(OwnedPtr* a_item)
 {
-    OwnedPtrArray& items = a_owner->HandleA;
+    OwnedPtrArray& items = HandleA;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&items.allocator);
     unsigned int index = BSTArrayBase_AddUninitialized(&items.base, &functor, items.allocator.capacity, sizeof(OwnedPtr));
     OwnedPtr* slot = static_cast<OwnedPtr*>(items.allocator.data) + index;
@@ -6778,9 +6779,10 @@ namespace ns_NiAVObject_GetWorldScale {
 struct NiAVObject {
     char m_pad_0x0[0xac];
     float m_kWorld_m_fScale;
+    float GetWorldScale();
 };
 
-float NiAVObject_GetWorldScale(NiAVObject* self) { return self->m_kWorld_m_fScale; }
+float NiAVObject::GetWorldScale() { return m_kWorld_m_fScale; }
 }   // namespace ns_NiAVObject_GetWorldScale
 
 // @f4 0x140304ed0
@@ -6972,12 +6974,13 @@ struct bhkNPCollisionObject
 {
     uint8_t unk00[0x20];
     uint64_t spSystem; // 0x20
+    uint64_t QPhysicsSystem() const;
 };
 
 // Returns the 64-bit field at offset 0x20.
-uint64_t bhkNPCollisionObject_QPhysicsSystem(const bhkNPCollisionObject* object)
+uint64_t bhkNPCollisionObject::QPhysicsSystem() const
 {
-    return object->spSystem;
+    return spSystem;
 }
 }   // namespace ns_bhkNPCollisionObject_QPhysicsSystem
 

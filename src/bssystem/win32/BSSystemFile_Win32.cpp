@@ -319,15 +319,16 @@ struct BSSystemFile
 {
 	uint32_t uiFlags;
 	void* hFile;
+    int DoRead(void* buffer, uint32_t size, uint64_t* bytesRead);
 };
 
-int BSSystemFile_DoRead(BSSystemFile* self, void* buffer, uint32_t size, uint64_t* bytesRead)
+int BSSystemFile::DoRead(void* buffer, uint32_t size, uint64_t* bytesRead)
 {
 	int result = 6;
 	*bytesRead = 0;
-	if (!(self->uiFlags & 0x80000000)) {
+	if (!(uiFlags & 0x80000000)) {
 		uint32_t count = 0;
-		if (!ReadFile(self->hFile, buffer, size, &count, 0)) {
+		if (!ReadFile(hFile, buffer, size, &count, 0)) {
 			result = BSTranslateFileError_ulong(GetLastError());
 		} else {
 			*bytesRead = count;
@@ -485,6 +486,7 @@ struct BSSystemFile {
     uint32_t uiFlags;
     uint32_t unk04;
     void* hFile;
+    int DoSeek(int64_t distance, unsigned long method, int64_t* outPos);
 };
 
 extern "C" __declspec(dllimport) int SetFilePointerEx(void* hFile, int64_t distance, int64_t* newPos, unsigned long method);
@@ -494,11 +496,11 @@ int BSTranslateFileError_ulong(unsigned long error);
 
 // Moves the stream's file position and reports the resulting offset.
 // src: reasoned name from the routine's behaviour (SetFilePointerEx wrapper).
-int BSSystemFile_DoSeek(BSSystemFile* self, int64_t distance, unsigned long method, int64_t* outPos)
+int BSSystemFile::DoSeek(int64_t distance, unsigned long method, int64_t* outPos)
 {
-    if (!(self->uiFlags & 0x80000000u)) {
+    if (!(uiFlags & 0x80000000u)) {
         int64_t newPos = 0;
-        if (!SetFilePointerEx(self->hFile, distance, &newPos, method))
+        if (!SetFilePointerEx(hFile, distance, &newPos, method))
             return BSTranslateFileError_ulong(GetLastError());
 
         *outPos = newPos;
@@ -518,12 +520,13 @@ int BSTranslateFileError_ulong(unsigned long error);
 struct BSSystemFile {
     void* unk00;   // 00
     void* hFile;  // 08
+    int DoSetEndOfFile() const;
 };
 
 // src: Windows import (SetEndOfFile, GetLastError); 0 on success, else the translated error (BSTranslateFileError_ulong). Name unknown.
-int BSSystemFile_DoSetEndOfFile(const BSSystemFile* file)
+int BSSystemFile::DoSetEndOfFile() const
 {
-    if (SetEndOfFile(file->hFile)) {
+    if (SetEndOfFile(hFile)) {
         return 0;
     }
     return BSTranslateFileError_ulong(GetLastError());
@@ -558,12 +561,13 @@ extern "C" __declspec(dllimport) int __stdcall FlushFileBuffers(void* file);
 struct BSSystemFile {
     void* unk00;   // 00
     void* hFile;  // 08
+    int DoFlush() const;
 };
 
 // src: Windows import (FlushFileBuffers); 0 when the buffers were flushed, else error 6. Name unknown.
-int BSSystemFile_DoFlush(const BSSystemFile* file)
+int BSSystemFile::DoFlush() const
 {
-    return FlushFileBuffers(file->hFile) ? 0 : 6;
+    return FlushFileBuffers(hFile) ? 0 : 6;
 }
 }   // namespace ns_BSSystemFile_DoFlush
 
@@ -762,12 +766,13 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
 struct BSSystemFile {
     void* unk00;   // 00
     void* hFile;  // 08
+    int DoClose() const;
 };
 
 // src: Windows import (CloseHandle); closes the file handle. Name unknown.
-int BSSystemFile_DoClose(const BSSystemFile* file)
+int BSSystemFile::DoClose() const
 {
-    return CloseHandle(file->hFile);
+    return CloseHandle(hFile);
 }
 }   // namespace ns_BSSystemFile_DoClose
 

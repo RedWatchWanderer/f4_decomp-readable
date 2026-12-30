@@ -612,6 +612,7 @@ struct hkbClipGenerator
     short m_animationBindingIndex; // +0xbc
     uint8_t padbe[0x12];
     void* m_animationControl; // +0xd0
+    void setAnimationControl(void* apArg2);
 };
 
 struct HkReferencedObject
@@ -657,19 +658,19 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbClipGenerator_setAnimationControl(hkbClipGenerator* apArg1, void* apArg2)
+void hkbClipGenerator::setAnimationControl(void* apArg2)
 {
     if (apArg2)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->m_animationControl)
+    if (m_animationControl)
     {
-        auto t1 = apArg1->m_animationControl;
+        auto t1 = m_animationControl;
         HkRemoveReference(t1);
     }
-    (&apArg1->m_animationControl)[0] = apArg2;
-    apArg1->m_animationBindingIndex = 0xffffu;
+    (&m_animationControl)[0] = apArg2;
+    m_animationBindingIndex = 0xffffu;
 }
 }   // namespace ns_hkbClipGenerator_setAnimationControl
 
@@ -833,12 +834,13 @@ struct hkbClipGenerator
 {
     uint8_t pad0[0x140];
     float m_localTime; // +0x140
+    float getLocalLocalTime();
 };
 
 
-float hkbClipGenerator_getLocalLocalTime(hkbClipGenerator* apArg1)
+float hkbClipGenerator::getLocalLocalTime()
 {
-    return apArg1->m_localTime;
+    return m_localTime;
 }
 }   // namespace ns_hkbClipGenerator_getLocalLocalTime
 
@@ -2553,12 +2555,13 @@ struct hkbClipGenerator
 {
     uint8_t pad0[0x151];
     unsigned char m_ignoreStartTime; // +0x151
+    void deactivateInternal();
 };
 
 
-void hkbClipGenerator_deactivateInternal(hkbClipGenerator* apArg1)
+void hkbClipGenerator::deactivateInternal()
 {
-    apArg1->m_ignoreStartTime = 0;
+    m_ignoreStartTime = 0;
 }
 }   // namespace ns_hkbClipGenerator_deactivateInternal
 
@@ -2580,20 +2583,21 @@ struct hkbClipGenerator
     float m_localTime;
     uint8_t unk144[0xc];
     bool m_atEnd;
+    void checkAtEnd();
 };
 float hkbClipGenerator_computeSpeed(ScaleObject*);
 
-void hkbClipGenerator_checkAtEnd(hkbClipGenerator* state)
+void hkbClipGenerator::checkAtEnd()
 {
-    if (!state->m_atEnd)
+    if (!m_atEnd)
         return;
 
-    float value = hkbClipGenerator_computeSpeed(reinterpret_cast<ScaleObject*>(state));
-    float threshold = state->m_animationControl->m_cropStartAmountLocalTime;
-    if (threshold >= state->m_localTime)
-        state->m_atEnd = !(value > 0.0f);
+    float value = hkbClipGenerator_computeSpeed(reinterpret_cast<ScaleObject*>(this));
+    float threshold = m_animationControl->m_cropStartAmountLocalTime;
+    if (threshold >= m_localTime)
+        m_atEnd = !(value > 0.0f);
     else
-        state->m_atEnd = (value >= 0.0f);
+        m_atEnd = (value >= 0.0f);
 }
 }   // namespace ns_hkbClipGenerator_checkAtEnd
 
@@ -4427,12 +4431,13 @@ struct hkaDefaultAnimationControl {
 struct hkbClipGenerator {
     char unk00[0xd0];
     hkaDefaultAnimationControl* m_animationControl;  // d0
+    float getEndOfClipLocalTime();
 };
 
 // src: reasoned; hkbClipGenerator_getDurationLocalTime's value plus the data +0x9c bonus. Name unknown.
-float hkbClipGenerator_getEndOfClipLocalTime(hkbClipGenerator* object)
+float hkbClipGenerator::getEndOfClipLocalTime()
 {
-    return hkbClipGenerator_getDurationLocalTime(object) + object->m_animationControl->m_cropStartAmountLocalTime;
+    return hkbClipGenerator_getDurationLocalTime(this) + m_animationControl->m_cropStartAmountLocalTime;
 }
 }   // namespace ns_hkbClipGenerator_getEndOfClipLocalTime
 

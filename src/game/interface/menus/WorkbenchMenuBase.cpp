@@ -554,6 +554,7 @@ struct WorkbenchMenuBase
     void* uiSoundTimer; // +0x328
     uint8_t pad330[0x6];
     unsigned char bSoundsQueued; // +0x336
+    void StartCraftingSoundLoop(BGSSoundDescriptorForm* apArg2);
 };
 
 struct BGSSoundDescriptorForm
@@ -570,17 +571,17 @@ unsigned char BSSoundHandle_IsValid(void*, void*);
 void* BSAudioManager_QInstance();
 void* BSAudioManager_GetSoundHandle(void*, void*, void*, float, int, __int64);
 
-void WorkbenchMenuBase_StartCraftingSoundLoop(WorkbenchMenuBase* apArg1, BGSSoundDescriptorForm* apArg2)
+void WorkbenchMenuBase::StartCraftingSoundLoop(BGSSoundDescriptorForm* apArg2)
 {
     unsigned char result = BSSoundHandle_IsValid(hCraftingSoundLoop, apArg2);
     if (result != 0)
     {
         BSSoundHandle_Stop(hCraftingSoundLoop);
     }
-    if (apArg1->QueuedCraftingComponentsA_iSize != 0)
+    if (QueuedCraftingComponentsA_iSize != 0)
     {
-        apArg1->bSoundsQueued = 1;
-        apArg1->uiSoundTimer = appTimer_uiLastTime;
+        bSoundsQueued = 1;
+        uiSoundTimer = appTimer_uiLastTime;
         if (0 != apArg2)
         {
             BSAudioManager_GetSoundHandle((BSAudioManager_QInstance()), hCraftingSoundLoop, &apArg2->m20, 0.0f, 0x10, 0);
@@ -1113,6 +1114,7 @@ struct WorkbenchMenuBase
     uint8_t unk250[0x2a8 - 0x250];
     uint8_t unk2a8[0x10];
     uint32_t OptimizedAutoBuildInv_DataA_iSize;
+    void UpdateOptimizedAutoBuildInv();
 };
 
 extern char ItemPriorityFunc;
@@ -1123,13 +1125,13 @@ void TESObjectREFR_CopyInventoryList_BGSInventoryList(void* a, void* b, uint8_t 
 uint32_t ArrayPartitionRecursive_lambda_1285365f(void* self, const char* str, uint32_t a, uint32_t b);
 void ArrayQuickSortRecursive_lambda_1285365f(void* self, const char* str, uint32_t a, uint32_t b);
 
-void WorkbenchMenuBase_UpdateOptimizedAutoBuildInv(WorkbenchMenuBase* self)
+void WorkbenchMenuBase::UpdateOptimizedAutoBuildInv()
 {
-    WorkbenchMenuBase_BuildSharedContainer(self);
-    BGSInventoryList_Clear(self->unk250);
-    TESObjectREFR_CopyInventoryList_BGSInventoryList(self->spSharedContainerRef, self->unk250, 1);
+    WorkbenchMenuBase_BuildSharedContainer(this);
+    BGSInventoryList_Clear(unk250);
+    TESObjectREFR_CopyInventoryList_BGSInventoryList(spSharedContainerRef, unk250, 1);
 
-    uint8_t* list = self->unk2a8;
+    uint8_t* list = unk2a8;
     uint32_t count = *(uint32_t*)(list + 0x10);
     if (count > 1) {
         --count;

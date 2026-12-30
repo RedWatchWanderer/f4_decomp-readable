@@ -685,11 +685,12 @@ struct CombatTargetLocationSearch {
     uint64_t pTargetLocationSearchResult;
     uint8_t unk18[0x58];
     BSSpinLock lock;
+    void ClearSearchResult();
 };
 
-void CombatTargetLocationSearch_ClearSearchResult(CombatTargetLocationSearch* self) {
-    LockGuard guard(&self->lock);
-    self->pTargetLocationSearchResult = 0;
+void CombatTargetLocationSearch::ClearSearchResult() {
+    LockGuard guard(&lock);
+    pTargetLocationSearchResult = 0;
 }
 }   // namespace ns_CombatTargetLocationSearch_ClearSearchResult
 
@@ -1153,15 +1154,16 @@ struct CombatTargetReservation  // src: PDB 1.10.155
 {
     unsigned int uiTargetID;
     CombatTargetArcArray ArcArray;
+    char GetReservedAngle(unsigned int* ahActor, CombatTargetLocationAngle& arAngle);
 };
 
 // Returns the angle reserved for the given actor, if any.  // src: PDB 1.10.155
-char CombatTargetReservation_GetReservedAngle(CombatTargetReservation* self, unsigned int* ahActor, CombatTargetLocationAngle& arAngle)
+char CombatTargetReservation::GetReservedAngle(unsigned int* ahActor, CombatTargetLocationAngle& arAngle)
 {
-    unsigned int iSize = self->ArcArray.base.size;
+    unsigned int iSize = ArcArray.base.size;
     for (unsigned int i = 0; i < iSize; ++i)
     {
-        CombatTargetArc* pArc = (CombatTargetArc*)self->ArcArray.allocator.data + i;
+        CombatTargetArc* pArc = (CombatTargetArc*)ArcArray.allocator.data + i;
         CombatTargetLocation* pTarget = pArc->pTargetLocation;
         if (pTarget != nullptr && pTarget->uiTargetID == *ahActor)
         {
@@ -1526,6 +1528,7 @@ struct CombatPathingGoalPolicyFindTargetLocation
 	unsigned short Goal_usTriangle;
 	char pad12[0x16];
 	unsigned __int64 spTargetLocationSearch;
+    unsigned char IsGoal(CombatNavmeshSearchNode* apArg1);
 };
 
 struct CombatNavmeshSearchNode
@@ -1536,17 +1539,17 @@ struct CombatNavmeshSearchNode
 
 unsigned char CombatTargetLocationSearch_FindGoal(unsigned __int64, CombatNavmeshSearchNode*, unsigned __int64);
 
-unsigned char CombatPathingGoalPolicyFindTargetLocation_IsGoal(CombatPathingGoalPolicyFindTargetLocation* apThis, CombatNavmeshSearchNode* apArg1)
+unsigned char CombatPathingGoalPolicyFindTargetLocation::IsGoal(CombatNavmeshSearchNode* apArg1)
 {
-	unsigned __int64 u282 = apThis->spTargetLocationSearch;
+	unsigned __int64 u282 = spTargetLocationSearch;
 	if (u282)
 	{
-	return CombatTargetLocationSearch_FindGoal(u282, apArg1, apThis->pSearch);
+	return CombatTargetLocationSearch_FindGoal(u282, apArg1, pSearch);
 
 	}
-	if (apArg1->pNavMesh == apThis->Goal_pNavMesh)
+	if (apArg1->pNavMesh == Goal_pNavMesh)
 	{
-	unsigned short u102 = apThis->Goal_usTriangle;
+	unsigned short u102 = Goal_usTriangle;
 	if (apArg1->usTriangle == (unsigned short)u102)
 	{
 	return 1;
@@ -1585,10 +1588,11 @@ namespace ns_CombatPathingGoalPolicyFindTargetLocation_SaveGame {
 struct CombatPathingGoalPolicyFindTargetLocation {
     char m_pad_0[0x28];
     void* spTargetLocationSearch;
+    void SaveGame(unsigned __int64 a);
 };
 
 extern "C" void CombatObjectT_Save_CombatObject(unsigned __int64, void*);
-void CombatPathingGoalPolicyFindTargetLocation_SaveGame(CombatPathingGoalPolicyFindTargetLocation* self, unsigned __int64 a) { CombatObjectT_Save_CombatObject(a, self->spTargetLocationSearch); }
+void CombatPathingGoalPolicyFindTargetLocation::SaveGame(unsigned __int64 a) { CombatObjectT_Save_CombatObject(a, spTargetLocationSearch); }
 }   // namespace ns_CombatPathingGoalPolicyFindTargetLocation_SaveGame
 
 // @f4 0x141096330
@@ -9760,16 +9764,17 @@ struct CombatTargetLocationAngle
 {
     float fAngle;
     float fWidth;
+    bool CheckAngle(const CombatTargetLocationAngle* second) const;
 };
 
 extern "C" float GetAngleDelta_BGSProcedureActivate(float a, float b);
 
 
-bool CombatTargetLocationAngle_CheckAngle_CombatTargetMap(const CombatTargetLocationAngle* first, const CombatTargetLocationAngle* second)
+bool CombatTargetLocationAngle::CheckAngle(const CombatTargetLocationAngle* second) const
 {
-    float center = GetAngleDelta_BGSProcedureActivate(first->fAngle, second->fAngle);
+    float center = GetAngleDelta_BGSProcedureActivate(fAngle, second->fAngle);
     float halfWidth = (center < 0.0f ? -center : center) * 2.0f;
-    float edge = first->fWidth - halfWidth;
+    float edge = fWidth - halfWidth;
     return edge > second->fWidth;
 }
 }   // namespace ns_CombatTargetLocationAngle_CheckAngle_CombatTargetMap
@@ -9786,6 +9791,7 @@ extern "C" float real_3f000000;
 struct CombatTargetLocationAngle {
     float fAngle;   // +0x00
     float fWidth;   // +0x04
+    bool CheckAngle(float a, float b);
 };
 
 // The magnitude of a float.  src: reasoned name
@@ -9795,10 +9801,10 @@ inline float Abs(float value)
 }
 
 // Compares the interpolated value against a scaled tolerance.  src: reasoned name
-bool CombatTargetLocationAngle_CheckAngle_float_CombatTargetMap(CombatTargetLocationAngle* self, float a, float b)
+bool CombatTargetLocationAngle::CheckAngle(float a, float b)
 {
-    float v = GetAngleDelta_BGSProcedureActivate(self->fAngle, a, b);
-    float t = b * self->fWidth * real_3f000000;
+    float v = GetAngleDelta_BGSProcedureActivate(fAngle, a, b);
+    float t = b * fWidth * real_3f000000;
     return t > Abs(v);
 }
 }   // namespace ns_CombatTargetLocationAngle_CheckAngle_float_CombatTargetMap
@@ -12790,10 +12796,11 @@ struct CombatTargetLocation {
     uint64_t unk08;
     uint64_t unk10;
     uint8_t unk18;
+    void* QAngle();
 };
 
-void* CombatTargetLocation_QAngle(CombatTargetLocation* self) {
-    return &self->unk18;
+void* CombatTargetLocation::QAngle() {
+    return &unk18;
 }
 }   // namespace ns_CombatTargetLocation_QAngle
 
@@ -12801,10 +12808,11 @@ void* CombatTargetLocation_QAngle(CombatTargetLocation* self) {
 namespace ns_CombatTargetLocationAngle_QAngle {
 struct CombatTargetLocationAngle {
     float fAngle;
+    float QAngle();
 };
 
-float CombatTargetLocationAngle_QAngle(CombatTargetLocationAngle* self) {
-    return self->fAngle;
+float CombatTargetLocationAngle::QAngle() {
+    return fAngle;
 }
 }   // namespace ns_CombatTargetLocationAngle_QAngle
 
@@ -12823,10 +12831,11 @@ struct CombatTargetLocationSearch {
     uint64_t unk48;
     uint32_t uiTargetID;
     uint8_t unk54;
+    void* QCenter();
 };
 
-void* CombatTargetLocationSearch_QCenter(CombatTargetLocationSearch* self) {
-    return &self->unk54;
+void* CombatTargetLocationSearch::QCenter() {
+    return &unk54;
 }
 }   // namespace ns_CombatTargetLocationSearch_QCenter
 
@@ -12861,12 +12870,13 @@ namespace ns_CombatTargetLocationAngle_QEnd {
 struct CombatTargetLocationAngle {
     void* f000; int f008;
     float fEnd;
+    float QEnd();
 };
 
 // src: reasoned - float accessor at offset 0xc
-float CombatTargetLocationAngle_QEnd(CombatTargetLocationAngle* self)
+float CombatTargetLocationAngle::QEnd()
 {
-    return self->fEnd;
+    return fEnd;
 }
 }   // namespace ns_CombatTargetLocationAngle_QEnd
 
@@ -13070,10 +13080,11 @@ struct CombatTargetLocation {
     uint64_t unk18;
     uint64_t unk20;
     uint8_t unk28;
+    void* QLocationOffset();
 };
 
-void* CombatTargetLocation_QLocationOffset(CombatTargetLocation* self) {
-    return &self->unk28;
+void* CombatTargetLocation::QLocationOffset() {
+    return &unk28;
 }
 }   // namespace ns_CombatTargetLocation_QLocationOffset
 
@@ -13111,10 +13122,11 @@ struct CombatTargetLocationSearch {
     uint64_t unk60;
     uint64_t unk68;
     uint8_t unk70;
+    void* QResultLock();
 };
 
-void* CombatTargetLocationSearch_QResultLock(CombatTargetLocationSearch* self) {
-    return &self->unk70;
+void* CombatTargetLocationSearch::QResultLock() {
+    return &unk70;
 }
 }   // namespace ns_CombatTargetLocationSearch_QResultLock
 
@@ -13162,10 +13174,11 @@ struct CombatTargetLocation
     int unk0c;
     int hOwner;
     int uiTargetID;
+    int QTargetID() const;
 };
-int CombatTargetLocation_QTargetID(const CombatTargetLocation* record)
+int CombatTargetLocation::QTargetID() const
 {
-    return record->uiTargetID;
+    return uiTargetID;
 }
 }   // namespace ns_CombatTargetLocation_QTargetID
 
@@ -13194,10 +13207,11 @@ struct CombatTargetLocationSearch
     int hActor;
     int hTarget;
     int uiTargetID;
+    int QTargetID() const;
 };
-int CombatTargetLocationSearch_QTargetID(const CombatTargetLocationSearch* record)
+int CombatTargetLocationSearch::QTargetID() const
 {
-    return record->uiTargetID;
+    return uiTargetID;
 }
 }   // namespace ns_CombatTargetLocationSearch_QTargetID
 
@@ -13207,10 +13221,11 @@ struct CombatTargetArc {
     uint64_t unk00;
     uint64_t unk08;
     void* pTargetLocation;
+    void* QTargetLocation();
 };
 
-void* CombatTargetArc_QTargetLocation(CombatTargetArc* self) {
-    return self->pTargetLocation;
+void* CombatTargetArc::QTargetLocation() {
+    return pTargetLocation;
 }
 }   // namespace ns_CombatTargetArc_QTargetLocation
 

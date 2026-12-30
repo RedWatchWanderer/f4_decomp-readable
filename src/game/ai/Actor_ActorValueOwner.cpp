@@ -254,38 +254,39 @@ struct Actor
     ActorValueOwner actorValueOwner; // +0x58
     unsigned char pad1[0x2a0];
     AIProcess* pCurrentProcess; // +0x300
+    bool IsActorValueDamaged(const ActorValueInfo* arInfo);
 };
 
 // Actor::IsActorValueDamaged // src: PDB 1.10.155
-bool Actor_IsActorValueDamaged(Actor* apActor, const ActorValueInfo* arInfo)
+bool Actor::IsActorValueDamaged(const ActorValueInfo* arInfo)
 {
     bool damaged = false;
-    if (apActor->pCurrentProcess != nullptr)
+    if (pCurrentProcess != nullptr)
     {
         if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->pHEALTH)
         {
-            CachedValues* cached = apActor->pCurrentProcess->pCachedValues;
+            CachedValues* cached = pCurrentProcess->pCachedValues;
             if (cached == nullptr)
                 goto noCachedValues;
             return ((cached->iFlags >> 0x15) & 1) ? true : false;
         }
         if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->pACTION_POINTS)
         {
-            CachedValues* cached = apActor->pCurrentProcess->pCachedValues;
+            CachedValues* cached = pCurrentProcess->pCachedValues;
             if (cached == nullptr)
                 goto noCachedValues;
             return ((cached->iFlags >> 0x16) & 1) ? true : false;
         }
         if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->pSTAMINA)
         {
-            CachedValues* cached = apActor->pCurrentProcess->pCachedValues;
+            CachedValues* cached = pCurrentProcess->pCachedValues;
             if (cached == nullptr)
                 goto noCachedValues;
             return ((cached->iFlags >> 0x17) & 1) ? true : false;
         }
         if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->pRADS)
         {
-            CachedValues* cached = apActor->pCurrentProcess->pCachedValues;
+            CachedValues* cached = pCurrentProcess->pCachedValues;
             if (cached != nullptr)
                 return (cached->flagBytes[3] & 1) ? true : false;
         }
@@ -296,8 +297,8 @@ bool Actor_IsActorValueDamaged(Actor* apActor, const ActorValueInfo* arInfo)
     noCachedValues:
         return false;
     floatValues:
-        float current = apActor->actorValueOwner.GetActorValue(arInfo);
-        float permanent = apActor->actorValueOwner.GetPermanentActorValue(arInfo);
+        float current = actorValueOwner.GetActorValue(arInfo);
+        float permanent = actorValueOwner.GetPermanentActorValue(arInfo);
         damaged = (permanent > current) ? true : false;
     }
     return damaged;
@@ -4139,14 +4140,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_HoldWardSpellsActiveEffectVisitor(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(node, arg);
         --node->busy;
@@ -4801,12 +4803,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int Actor_ActorValueOwner_lambda_2a9eff19_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_2a9eff19(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && Actor_ActorValueOwner_lambda_2a9eff19_operator_call(context, item) == 0) {
             break;
@@ -4826,12 +4829,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int Actor_ActorValueOwner_lambda_3523f550_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_3523f550(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && Actor_ActorValueOwner_lambda_3523f550_operator_call(context, item) == 0) {
             break;
@@ -5522,13 +5526,14 @@ struct Actor
 {
     uint8_t pad0[0x338];
     unsigned char m8; // +0x8
+    void GetBaseActorValueDirect();
 };
 
 void ActorValueStorage_GetBaseValueAt(void*);
 
-void Actor_GetBaseActorValueDirect(Actor* apArg1)
+void Actor::GetBaseActorValueDirect()
 {
-    ActorValueStorage_GetBaseValueAt(&apArg1->m8);
+    ActorValueStorage_GetBaseValueAt(&m8);
 }
 }   // namespace ns_Actor_GetBaseActorValueDirect
 

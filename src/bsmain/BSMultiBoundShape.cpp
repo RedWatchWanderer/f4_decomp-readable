@@ -77,6 +77,7 @@ struct BSMultiBoundShape
 {
 	char pad00[0x10];
 	unsigned int kCullResult;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -87,10 +88,10 @@ struct Arg1
 
 void NiObject_CopyMembers();
 
-void BSMultiBoundShape_CopyMembers(BSMultiBoundShape* apThis, Arg1* apArg1)
+void BSMultiBoundShape::CopyMembers(Arg1* apArg1)
 {
 	NiObject_CopyMembers();
-	unsigned int u102 = apThis->kCullResult;
+	unsigned int u102 = kCullResult;
 	apArg1->u10 = u102;
 }
 }   // namespace ns_BSMultiBoundShape_CopyMembers

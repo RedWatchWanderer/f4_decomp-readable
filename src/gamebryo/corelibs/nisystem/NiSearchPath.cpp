@@ -70,9 +70,10 @@ void NiPath_Standardize(void*);
 struct NiSearchPath {
     uint8_t pad0[0x110];
     char path[0x104];
+    void SetReferencePath(const char* name);
 };
 
-void NiSearchPath_SetReferencePath(NiSearchPath* obj, const char* name)
+void NiSearchPath::SetReferencePath(const char* name)
 {
     if (name != nullptr && *name != 0)
     {
@@ -80,12 +81,12 @@ void NiSearchPath_SetReferencePath(NiSearchPath* obj, const char* name)
         NiFilename_ctor(buf);
         imp_strcpy_s((char*)buf + 0x203, 0x100, &str_empty);
         imp_strcpy_s((char*)buf + 0x103, 0x100, &str_empty);
-        NiFilename_GetFullPath(buf, obj->path, 0x104);
-        NiPath_Standardize(obj->path);
+        NiFilename_GetFullPath(buf, path, 0x104);
+        NiPath_Standardize(path);
     }
     else
     {
-        obj->path[0] = 0;
+        path[0] = 0;
     }
 }
 }   // namespace ns_NiSearchPath_SetReferencePath

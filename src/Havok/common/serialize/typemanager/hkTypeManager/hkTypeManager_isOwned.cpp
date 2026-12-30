@@ -13,6 +13,8 @@ public:
 
     char pad[0x80];
     hkMultiMap<hkUint64, hkUint64> m_typeMultiMap; // +0x80
+public:
+    hkBool* isOwned(hkBool* out, hkTypeManager::Type* type) const;
 };
 
 template <>
@@ -31,12 +33,12 @@ inline hkMultiMap<hkUint64, hkUint64>::Iterator hkMultiMap<hkUint64, hkUint64>::
     }
 }
 
-hkBool* hkTypeManager_isOwned(const hkTypeManager* self, hkBool* out, hkTypeManager::Type* type)
+hkBool* hkTypeManager::isOwned(hkBool* out, hkTypeManager::Type* type) const
 {
     hkUint32 hash = type->calcHash();
-    const hkMultiMap<hkUint64, hkUint64>* map = &self->m_typeMultiMap;
+    const hkMultiMap<hkUint64, hkUint64>* map = &m_typeMultiMap;
     hkMultiMap<hkUint64, hkUint64>::Iterator it = map->findKey(hash);
-    while (self->m_typeMultiMap.isValid(it))
+    while (m_typeMultiMap.isValid(it))
     {
         if (map->getValue(it) == (hkUint64)type) { *out = true; return out; }
         it = map->getNext(it, hash);

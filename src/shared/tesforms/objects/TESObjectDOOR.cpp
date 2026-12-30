@@ -1768,6 +1768,7 @@ struct TESObjectDOOR
     SoundDescriptor* pLoopSound;
     uint8_t cFlags;
     RandomTeleports randomTeleports;
+    void ClearRandomTeleportList();
 };
 
 void BSTArrayHeapAllocator_Deallocate(TeleportStorage* storage);
@@ -1798,11 +1799,11 @@ struct AllocationContextScope
     }
 };
 
-void TESObjectDOOR_ClearRandomTeleportList(TESObjectDOOR* door)
+void TESObjectDOOR::ClearRandomTeleportList()
 {
     AllocationContextScope scope;
     scope.Enter(0x62);
-    door->randomTeleports.Clear();
+    randomTeleports.Clear();
     scope.Leave();
 }
 }   // namespace ns_TESObjectDOOR_ClearRandomTeleportList
@@ -5646,11 +5647,12 @@ struct DoorTeleportData
 	char pad00[0x24];
 	unsigned char ucLow : 1;
 	unsigned char ucField : 1;
+    bool GetInstant() const;
 };
 
-bool DoorTeleportData_GetInstant(const DoorTeleportData* apThis)
+bool DoorTeleportData::GetInstant() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_DoorTeleportData_GetInstant
 
@@ -5713,11 +5715,12 @@ struct DoorTeleportData
 	char pad00[0x24];
 	unsigned char ucLow : 2;
 	unsigned char ucField : 1;
+    bool GetRelativePosition() const;
 };
 
-bool DoorTeleportData_GetRelativePosition(const DoorTeleportData* apThis)
+bool DoorTeleportData::GetRelativePosition() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_DoorTeleportData_GetRelativePosition
 

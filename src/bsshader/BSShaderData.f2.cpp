@@ -375,14 +375,15 @@ struct BSShaderData {
   char textureControls[0x14];
   BSShaderTextureSet *spTextureSet;
   unsigned char clampMode;
+    void SetupEffectShaderProperty(BSEffectShaderProperty *property);
 };
-void BSShaderData_SetupEffectShaderProperty(BSShaderData *settings, BSEffectShaderProperty *property) {
-  if (settings->spTextureSet) {
+void BSShaderData::SetupEffectShaderProperty(BSEffectShaderProperty *property) {
+  if (spTextureSet) {
     {
       MaterialString path;
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
-          settings->spTextureSet->methods->texturePath(settings->spTextureSet, 0));
+          spTextureSet->methods->texturePath(spTextureSet, 0));
       BSFixedString_operator_assign(&property->material->diffuse, text);
       BSFixedString_dtor(&path);
     }
@@ -390,7 +391,7 @@ void BSShaderData_SetupEffectShaderProperty(BSShaderData *settings, BSEffectShad
       MaterialString path;
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
-          settings->spTextureSet->methods->texturePath(settings->spTextureSet, 1));
+          spTextureSet->methods->texturePath(spTextureSet, 1));
       BSFixedString_operator_assign(&property->material->grayscale, text);
       BSFixedString_dtor(&path);
     }
@@ -398,7 +399,7 @@ void BSShaderData_SetupEffectShaderProperty(BSShaderData *settings, BSEffectShad
       MaterialString path;
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
-          settings->spTextureSet->methods->texturePath(settings->spTextureSet, 2));
+          spTextureSet->methods->texturePath(spTextureSet, 2));
       BSFixedString_operator_assign(&property->material->environment, text);
       BSFixedString_dtor(&path);
     }
@@ -406,7 +407,7 @@ void BSShaderData_SetupEffectShaderProperty(BSShaderData *settings, BSEffectShad
       MaterialString path;
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
-          settings->spTextureSet->methods->texturePath(settings->spTextureSet, 3));
+          spTextureSet->methods->texturePath(spTextureSet, 3));
       BSFixedString_operator_assign(&property->material->normal, text);
       BSFixedString_dtor(&path);
     }
@@ -414,40 +415,40 @@ void BSShaderData_SetupEffectShaderProperty(BSShaderData *settings, BSEffectShad
       MaterialString path;
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
-          settings->spTextureSet->methods->texturePath(settings->spTextureSet, 4));
+          spTextureSet->methods->texturePath(spTextureSet, 4));
       BSFixedString_operator_assign(&property->material->environmentMask, text);
       BSFixedString_dtor(&path);
     }
-    property->material->clampMode = settings->clampMode;
+    property->material->clampMode = clampMode;
   }
-  property->material->falloff = settings->falloff;
-  property->material->baseColor = NiColorA(settings->red, settings->green,
-                                              settings->blue, settings->fAlpha);
-  property->material->colorScale = settings->colorScale;
+  property->material->falloff = falloff;
+  property->material->baseColor = NiColorA(red, green,
+                                              blue, fAlpha);
+  property->material->colorScale = colorScale;
   property->material->alphaReference =
-      static_cast<unsigned char>(settings->alphaReference * 255.0f);
-  property->material->alphaMode = settings->alphaMode;
-  property->material->lightingInfluence = settings->lightingInfluence;
-  property->material->environmentScale = settings->bRefraction
-                                             ? settings->fRefractionPower
-                                             : settings->fEnvironmentMappingMaskScale;
-  for (unsigned int i = 0; i < settings->materialModifiers.size; ++i) {
-    EffectModifier *modifier = settings->materialModifiers[i];
+      static_cast<unsigned char>(alphaReference * 255.0f);
+  property->material->alphaMode = alphaMode;
+  property->material->lightingInfluence = lightingInfluence;
+  property->material->environmentScale = bRefraction
+                                             ? fRefractionPower
+                                             : fEnvironmentMappingMaskScale;
+  for (unsigned int i = 0; i < materialModifiers.size; ++i) {
+    EffectModifier *modifier = materialModifiers[i];
     modifier->methods->apply(modifier, property);
   }
-  for (unsigned int i = 0; i < settings->propertyModifiers.size; ++i) {
-    EffectModifier *modifier = settings->propertyModifiers[i];
+  for (unsigned int i = 0; i < propertyModifiers.size; ++i) {
+    EffectModifier *modifier = propertyModifiers[i];
     modifier->methods->apply(modifier, property);
   }
   EffectMaterial *material = property->material;
-  const NiPoint2 &offset = settings->offset;
+  const NiPoint2 &offset = this->offset;
   if (material->offset[0] == NiPoint2_ZERO &&
       material->offset[1] == NiPoint2_ZERO && offset != NiPoint2_ZERO)
     property->iLastRenderPassState = 0x7fffffff;
   property->material->offset[0] = offset;
   property->material->offset[1] = offset;
-  property->material->scale[0] = settings->scale;
-  property->material->scale[1] = settings->scale;
+  property->material->scale[0] = scale;
+  property->material->scale[1] = scale;
 }
 }   // namespace ns_BSShaderData_SetupEffectShaderProperty
 
@@ -467,6 +468,7 @@ struct BSShaderData
 	float fWetnessControl_FresnelPower_ShaderDataEntry;
 	float fWetnessControl_Metalness_ShaderDataEntry;
 	unsigned char bWetnessControl_ScreenSpaceReflections;
+    void ApplyWetnessMaterialData(BSLightingShaderProperty* apArg1);
 };
 
 struct BSLightingShaderProperty
@@ -488,39 +490,39 @@ struct Type2_58
 	unsigned char ud5;
 };
 
-void BSShaderData_ApplyWetnessMaterialData(BSShaderData* apThis, BSLightingShaderProperty* apArg1)
+void BSShaderData::ApplyWetnessMaterialData(BSLightingShaderProperty* apArg1)
 {
-	float f3c2 = apThis->fWetnessControl_SpecScale_ShaderDataEntry;
+	float f3c2 = fWetnessControl_SpecScale_ShaderDataEntry;
 	if (f3c2 != -1.0f)
 	{
 	apArg1->pMaterial->f94 = f3c2;
 	}
-	float f402 = apThis->fWetnessControl_SpecPowerScale_ShaderDataEntry;
+	float f402 = fWetnessControl_SpecPowerScale_ShaderDataEntry;
 	if (f402 != -1.0f)
 	{
 	apArg1->pMaterial->f98 = f402;
 	}
-	float f442 = apThis->fWetnessControl_SpecMin_ShaderDataEntry;
+	float f442 = fWetnessControl_SpecMin_ShaderDataEntry;
 	if (f442 != -1.0f)
 	{
 	apArg1->pMaterial->f9c = f442;
 	}
-	float f482 = apThis->fWetnessControl_EnvMapScale_ShaderDataEntry;
+	float f482 = fWetnessControl_EnvMapScale_ShaderDataEntry;
 	if (f482 != -1.0f)
 	{
 	apArg1->pMaterial->fa0 = f482;
 	}
-	float f4c2 = apThis->fWetnessControl_FresnelPower_ShaderDataEntry;
+	float f4c2 = fWetnessControl_FresnelPower_ShaderDataEntry;
 	if (f4c2 != -1.0f)
 	{
 	apArg1->pMaterial->fa4 = f4c2;
 	}
-	float f502 = apThis->fWetnessControl_Metalness_ShaderDataEntry;
+	float f502 = fWetnessControl_Metalness_ShaderDataEntry;
 	if (f502 != -1.0f)
 	{
 	apArg1->pMaterial->fa8 = f502;
 	}
-	if (apThis->bWetnessControl_ScreenSpaceReflections == 1)
+	if (bWetnessControl_ScreenSpaceReflections == 1)
 	{
 	Type2_58* p582 = apArg1->pMaterial;
 	apArg1->pMaterial->ud5 = 1;
@@ -568,15 +570,16 @@ struct FloatSink {
 struct BSLightingShaderProperty {
     char pad00[0x58];
     FloatSink* pMaterial;  // +0x58
+    void SetWetnessControl_EnvMapScale(float value);
 };
 
 // Stores the value in the sink unless it still holds the ignored value.
 // src: reasoned name
-void BSLightingShaderProperty_SetWetnessControl_EnvMapScale(BSLightingShaderProperty* self, float value)
+void BSLightingShaderProperty::SetWetnessControl_EnvMapScale(float value)
 {
     if (value == real_bf800000)
         return;
-    self->pMaterial->value = value;
+    pMaterial->value = value;
 }
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_EnvMapScale
 
@@ -590,13 +593,14 @@ struct Target {
 struct BSLightingShaderProperty {
     char pad00[0x58];
     Target* pMaterial;  // 58
+    void SetWetnessControl_FresnelPower(float value);
 };
 
 // Stores the value at +0xa4 of the target unless it is the sentinel at 0x142c4b1f0.
-void BSLightingShaderProperty_SetWetnessControl_FresnelPower(BSLightingShaderProperty* object, float value)
+void BSLightingShaderProperty::SetWetnessControl_FresnelPower(float value)
 {
     if (value != real_bf800000) {
-        object->pMaterial->value = value;
+        pMaterial->value = value;
     }
 }
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_FresnelPower
@@ -611,14 +615,15 @@ struct Inner {
 struct BSLightingShaderProperty {
     char pad[0x58];
     Inner* pMaterial;
+    void SetWetnessControl_Metalness(float v);
 };
 
 extern float real_bf800000;
 
-void BSLightingShaderProperty_SetWetnessControl_Metalness(BSLightingShaderProperty* self, float v)
+void BSLightingShaderProperty::SetWetnessControl_Metalness(float v)
 {
     if (v != real_bf800000)
-        self->pMaterial->value = v;
+        pMaterial->value = v;
 }
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_Metalness
 
@@ -632,13 +637,14 @@ struct Target {
 struct BSLightingShaderProperty {
     char pad00[0x58];
     Target* pMaterial;  // 58
+    void SetWetnessControl_SpecMin(float value);
 };
 
 // Stores the value at +0x9c of the target unless it is the sentinel at 0x142c4b1f0.
-void BSLightingShaderProperty_SetWetnessControl_SpecMin(BSLightingShaderProperty* object, float value)
+void BSLightingShaderProperty::SetWetnessControl_SpecMin(float value)
 {
     if (value != real_bf800000) {
-        object->pMaterial->value = value;
+        pMaterial->value = value;
     }
 }
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_SpecMin
@@ -653,13 +659,14 @@ struct Target {
 struct BSLightingShaderProperty {
     char pad00[0x58];
     Target* pMaterial;  // 58
+    void SetWetnessControl_SpecPowerScale(float value);
 };
 
 // Stores the value at +0x98 of the target unless it is the sentinel at 0x142c4b1f0.
-void BSLightingShaderProperty_SetWetnessControl_SpecPowerScale(BSLightingShaderProperty* object, float value)
+void BSLightingShaderProperty::SetWetnessControl_SpecPowerScale(float value)
 {
     if (value != real_bf800000) {
-        object->pMaterial->value = value;
+        pMaterial->value = value;
     }
 }
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_SpecPowerScale
@@ -674,13 +681,14 @@ struct Target {
 struct BSLightingShaderProperty {
     char pad00[0x58];
     Target* pMaterial;  // 58
+    void SetWetnessControl_SpecScale(float value);
 };
 
 // Stores the value at +0x94 of the target unless it is the sentinel at 0x142c4b1f0.
-void BSLightingShaderProperty_SetWetnessControl_SpecScale(BSLightingShaderProperty* object, float value)
+void BSLightingShaderProperty::SetWetnessControl_SpecScale(float value)
 {
     if (value != real_bf800000) {
-        object->pMaterial->value = value;
+        pMaterial->value = value;
     }
 }
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_SpecScale

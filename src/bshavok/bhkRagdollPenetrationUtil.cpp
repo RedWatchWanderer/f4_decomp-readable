@@ -1101,15 +1101,16 @@ struct bhkRagdollSystem
 {
     uint8_t pad00[0x18];
     hkRefPtr<SystemView> spSystemInstance;                       // 0x18
+    void ForEachBoneIdxAndBody(bool aIncludeBodiesNotInSkeleton, const ForEachBoneLambda& arFunctor);
 };
 
 // src: PC_PDB_2019 0x141db72e0
-void bhkRagdollSystem_ForEachBoneIdxAndBody_lambda_058319d3(
-    bhkRagdollSystem* this_,
+void bhkRagdollSystem::ForEachBoneIdxAndBody(
+
     bool aIncludeBodiesNotInSkeleton,
     const ForEachBoneLambda& arFunctor)
 {
-    SystemView* system = this_->spSystemInstance;
+    SystemView* system = spSystemInstance;
     if (system != 0) {
         int result = 1;
         int i = 0;
@@ -1118,7 +1119,7 @@ void bhkRagdollSystem_ForEachBoneIdxAndBody_lambda_058319d3(
                 if (result != 1)
                     break;
                 bhkNPCollisionObject* body = bhkNPCollisionObject_Getbhk_hknpBSWorld(
-                    this_->spSystemInstance->m_world,
+                    spSystemInstance->m_world,
                     system->m_bodyIds[i]);
                 if (body != 0) {
                     const hknpBodyId bodyId = system->m_bodyIds[i];
@@ -1170,15 +1171,16 @@ struct bhkRagdollSystem
 {
     uint8_t pad00[0x18];
     hkRefPtr<SystemView> spSystemInstance;                       // 0x18
+    void ForEachBoneIdxAndBody(bool aIncludeBodiesNotInSkeleton, const ForEachBoneLambda& arFunctor);
 };
 
 // src: PC_PDB_2019 0x141db72e0
-void bhkRagdollSystem_ForEachBoneIdxAndBody_lambda_b0ca7cc4(
-    bhkRagdollSystem* this_,
+void bhkRagdollSystem::ForEachBoneIdxAndBody(
+
     bool aIncludeBodiesNotInSkeleton,
     const ForEachBoneLambda& arFunctor)
 {
-    SystemView* system = this_->spSystemInstance;
+    SystemView* system = spSystemInstance;
     if (system != 0) {
         int result = 1;
         int i = 0;
@@ -1187,7 +1189,7 @@ void bhkRagdollSystem_ForEachBoneIdxAndBody_lambda_b0ca7cc4(
                 if (result != 1)
                     break;
                 bhkNPCollisionObject* body = bhkNPCollisionObject_Getbhk_hknpBSWorld(
-                    this_->spSystemInstance->m_world,
+                    spSystemInstance->m_world,
                     system->m_bodyIds[i]);
                 if (body != 0) {
                     const hknpBodyId bodyId = system->m_bodyIds[i];

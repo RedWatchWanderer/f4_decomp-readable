@@ -1877,14 +1877,15 @@ struct AllocLite
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
+    void pullNode(DualTNode* source);
 };
 
-void Scaleform_HeapPT_AllocLite_pullNode(AllocLite* self, DualTNode* source)
+void AllocLite::pullNode(DualTNode* source)
 {
     uint64_t delta = source->unk48;
-    self->unk28 -= delta;
-    Scaleform_RadixTreeMulti_Remove_HeapPT(&self->unk18);
-    Scaleform_RadixTree_Remove_DualTNode_AllocLite_AddrAccessor(&self->unk20, source);
+    unk28 -= delta;
+    Scaleform_RadixTreeMulti_Remove_HeapPT(&unk18);
+    Scaleform_RadixTree_Remove_DualTNode_AllocLite_AddrAccessor(&unk20, source);
 }
 }   // namespace ns_Scaleform_HeapPT_AllocLite_pullNode
 

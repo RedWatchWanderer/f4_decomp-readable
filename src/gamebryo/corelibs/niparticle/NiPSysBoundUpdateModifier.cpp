@@ -78,15 +78,16 @@ struct NiPSysBoundUpdateModifier
 {
 	char pad00[0x30];
 	unsigned short m_sUpdateSkip;
+    void CopyMembers(unsigned __int64 auiArg1);
 };
 
 void NiPSysModifier_CopyMembers();
 void NiPSysBoundUpdateModifier_SetUpdateSkip(unsigned __int64, unsigned int);
 
-void NiPSysBoundUpdateModifier_CopyMembers(NiPSysBoundUpdateModifier* apThis, unsigned __int64 auiArg1)
+void NiPSysBoundUpdateModifier::CopyMembers(unsigned __int64 auiArg1)
 {
 	NiPSysModifier_CopyMembers();
-	NiPSysBoundUpdateModifier_SetUpdateSkip(auiArg1, apThis->m_sUpdateSkip);
+	NiPSysBoundUpdateModifier_SetUpdateSkip(auiArg1, m_sUpdateSkip);
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_CopyMembers
 

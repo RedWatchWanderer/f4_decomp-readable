@@ -242,14 +242,15 @@ struct PatrolRefData
 	unsigned int fTimeAtRef;
 	char pad04[0x4];
 	Member8_Object k8;
+    void Copy(Arg1* apArg1);
 };
 
 void PackageEventAction_Copy(void*, void*);
 
-void PatrolRefData_Copy(PatrolRefData* apThis, Arg1* apArg1)
+void PatrolRefData::Copy(Arg1* apArg1)
 {
-	apThis->fTimeAtRef = apArg1->u0;
-	PackageEventAction_Copy(&apThis->k8, &apArg1->k8);
+	fTimeAtRef = apArg1->u0;
+	PackageEventAction_Copy(&k8, &apArg1->k8);
 }
 }   // namespace ns_PatrolRefData_Copy
 
@@ -262,14 +263,15 @@ struct PatrolRefData
 	char pad00[0x8];
 	Member8_Object k8;
 	unsigned int OnPatrol_eType;
+    void InitItem();
 };
 
 void PackageEventAction_InitItem(void*);
 
-void PatrolRefData_InitItem(PatrolRefData* apThis)
+void PatrolRefData::InitItem()
 {
-	apThis->OnPatrol_eType = 3;
-	PackageEventAction_InitItem(&apThis->k8);
+	OnPatrol_eType = 3;
+	PackageEventAction_InitItem(&k8);
 }
 }   // namespace ns_PatrolRefData_InitItem
 
@@ -281,13 +283,14 @@ struct PatrolRefData
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
+    void GetOnPatrolTopicInfo();
 };
 
 void PackageEventAction_GetTopicInfo(void*);
 
-void PatrolRefData_GetOnPatrolTopicInfo(PatrolRefData* apArg1)
+void PatrolRefData::GetOnPatrolTopicInfo()
 {
-    PackageEventAction_GetTopicInfo(&apArg1->m8);
+    PackageEventAction_GetTopicInfo(&m8);
 }
 }   // namespace ns_PatrolRefData_GetOnPatrolTopicInfo
 

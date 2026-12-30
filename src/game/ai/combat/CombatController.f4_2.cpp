@@ -169,21 +169,22 @@ struct CombatEventSource {
         result.found = result.entry != NULL;
         return result;
     }
+    bool NotifyInternal(void* argument);
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatActorHitEvent(CombatEventSource* table, void* argument)
+bool CombatEventSource::NotifyInternal(void* argument)
 {
     bool called = false;
-    if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatActorHitEvent_uiEventID)) > 0) {
-        ScopedLock guard(&table->lock);
+    if ((uiRegisteredEvents & (1 << CombatEventT_CombatActorHitEvent_uiEventID)) > 0) {
+        ScopedLock guard(&lock);
 
         uint32_t key = CombatEventT_CombatActorHitEvent_uiEventID;
-        uint32_t stamp = table->uiModifiedCount;
+        uint32_t stamp = uiModifiedCount;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
 
-        TableLookup found = table->find(key, hash);
+        TableLookup found = find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
             CallbackArray callbacks;
@@ -191,7 +192,7 @@ bool CombatEventSource_NotifyInternal_CombatActorHitEvent(CombatEventSource* tab
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
-                if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatActorHitEvent(table, callback)) {
+                if (uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatActorHitEvent(this, callback)) {
                     callback->function(callback, argument);
                     called = true;
                 }
@@ -324,21 +325,22 @@ struct CombatEventSource {
         result.found = result.entry != NULL;
         return result;
     }
+    bool NotifyInternal(void* argument);
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatAreaChangedEvent(CombatEventSource* table, void* argument)
+bool CombatEventSource::NotifyInternal(void* argument)
 {
     bool called = false;
-    if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatAreaChangedEvent_uiEventID)) > 0) {
-        ScopedLock guard(&table->lock);
+    if ((uiRegisteredEvents & (1 << CombatEventT_CombatAreaChangedEvent_uiEventID)) > 0) {
+        ScopedLock guard(&lock);
 
         uint32_t key = CombatEventT_CombatAreaChangedEvent_uiEventID;
-        uint32_t stamp = table->uiModifiedCount;
+        uint32_t stamp = uiModifiedCount;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
 
-        TableLookup found = table->find(key, hash);
+        TableLookup found = find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
             CallbackArray callbacks;
@@ -346,7 +348,7 @@ bool CombatEventSource_NotifyInternal_CombatAreaChangedEvent(CombatEventSource* 
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
-                if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatAreaChangedEvent(table, callback)) {
+                if (uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatAreaChangedEvent(this, callback)) {
                     callback->function(callback, argument);
                     called = true;
                 }
@@ -479,21 +481,22 @@ struct CombatEventSource {
         result.found = result.entry != NULL;
         return result;
     }
+    bool NotifyInternal(void* argument);
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatMeleeAttackEvent(CombatEventSource* table, void* argument)
+bool CombatEventSource::NotifyInternal(void* argument)
 {
     bool called = false;
-    if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatMeleeAttackEvent_uiEventID)) > 0) {
-        ScopedLock guard(&table->lock);
+    if ((uiRegisteredEvents & (1 << CombatEventT_CombatMeleeAttackEvent_uiEventID)) > 0) {
+        ScopedLock guard(&lock);
 
         uint32_t key = CombatEventT_CombatMeleeAttackEvent_uiEventID;
-        uint32_t stamp = table->uiModifiedCount;
+        uint32_t stamp = uiModifiedCount;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
 
-        TableLookup found = table->find(key, hash);
+        TableLookup found = find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
             CallbackArray callbacks;
@@ -501,7 +504,7 @@ bool CombatEventSource_NotifyInternal_CombatMeleeAttackEvent(CombatEventSource* 
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
-                if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatMeleeAttackEvent(table, callback)) {
+                if (uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatMeleeAttackEvent(this, callback)) {
                     callback->function(callback, argument);
                     called = true;
                 }
@@ -634,21 +637,22 @@ struct CombatEventSource {
         result.found = result.entry != NULL;
         return result;
     }
+    bool NotifyInternal(void* argument);
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatProjectileFiredEvent(CombatEventSource* table, void* argument)
+bool CombatEventSource::NotifyInternal(void* argument)
 {
     bool called = false;
-    if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatProjectileFiredEvent_uiEventID)) > 0) {
-        ScopedLock guard(&table->lock);
+    if ((uiRegisteredEvents & (1 << CombatEventT_CombatProjectileFiredEvent_uiEventID)) > 0) {
+        ScopedLock guard(&lock);
 
         uint32_t key = CombatEventT_CombatProjectileFiredEvent_uiEventID;
-        uint32_t stamp = table->uiModifiedCount;
+        uint32_t stamp = uiModifiedCount;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
 
-        TableLookup found = table->find(key, hash);
+        TableLookup found = find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
             CallbackArray callbacks;
@@ -656,7 +660,7 @@ bool CombatEventSource_NotifyInternal_CombatProjectileFiredEvent(CombatEventSour
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
-                if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatProjectileFiredEvent(table, callback)) {
+                if (uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatProjectileFiredEvent(this, callback)) {
                     callback->function(callback, argument);
                     called = true;
                 }

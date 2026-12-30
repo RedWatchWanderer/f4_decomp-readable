@@ -51,12 +51,13 @@ struct NiAVObject {
 struct BoneAdjustment {
     NiMatrix3 Rotation;
     NiAVObject* pBone;
+    void SampleOrientation(const NiMatrix3& basis);
 };
 void NiMatrix3_MakeRotation_utility(NiMatrix3*, float, float, float, float);
 
-void BSTerrainEffect_BoneAdjustment_SampleOrientation(BoneAdjustment* alignment, const NiMatrix3& basis) {
+void BoneAdjustment::SampleOrientation(const NiMatrix3& basis) {
     NiPoint3 surface, normal;
-    TES_GetLandNormal(tes_2, alignment->pBone->m_kWorld_m_Translate, surface, normal);
+    TES_GetLandNormal(tes_2, pBone->m_kWorld_m_Translate, surface, normal);
     NiPoint3 direction = basis.rotate(normal);
     NiPoint3 axis = direction.cross(NiPoint3_UNIT_Z);
     axis.unitize();
@@ -65,7 +66,7 @@ void BSTerrainEffect_BoneAdjustment_SampleOrientation(BoneAdjustment* alignment,
         dot += direction.y * NiPoint3_UNIT_Z.y;
         dot += direction.z * NiPoint3_UNIT_Z.z;
         float angle = dot > -1.0f ? (dot < 1.0f ? acosf(dot) : 0.0f) : 3.14159274f;
-        NiMatrix3_MakeRotation_utility(&alignment->Rotation, angle, axis.x, axis.y, axis.z);
+        NiMatrix3_MakeRotation_utility(&Rotation, angle, axis.x, axis.y, axis.z);
     }
 }
 }   // namespace ns_BSTerrainEffect_BoneAdjustment_SampleOrientation

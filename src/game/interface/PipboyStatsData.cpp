@@ -1034,6 +1034,7 @@ struct PipboyStatsData {
     uint8_t unk00[0xc8];
     void* rPlayerStatsObject;                // 0xc8
     void* pActiveEffectsArray;                // 0xd0
+    void PopulateActiveEffects();
 };
 
 struct LocalPlayer;
@@ -1048,9 +1049,9 @@ void* PipboyArray_ctor(void* storage, void* owner);
 void PipboyObject_AddMember(void* owner, void* key, void* object);
 void BSTArray_ForEach_PipboyStatsData(PipboyChild* child, PipboyStatsData** owner);
 
-void PipboyStatsData_PopulateActiveEffects(PipboyStatsData* self)
+void PipboyStatsData::PopulateActiveEffects()
 {
-    void* owner = self->rPlayerStatsObject;
+    void* owner = rPlayerStatsObject;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* storage = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x80, 0, false);
@@ -1060,8 +1061,8 @@ void PipboyStatsData_PopulateActiveEffects(PipboyStatsData* self)
     else
         object = 0;
     PipboyObject_AddMember(owner, &PipboyStatsData_ActiveEffectsKeySC, object);
-    self->pActiveEffectsArray = object;
-    PipboyStatsData* target = self;
+    pActiveEffectsArray = object;
+    PipboyStatsData* target = this;
     PipboyChild* child = ((Player*)pPlayer_2)->holder.unk38();
     if (child) {
         ++child->holdCount;
@@ -2441,14 +2442,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_PipboyStatsData(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_PipboyStatsData(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_PipboyStatsData(node, arg);
         --node->busy;

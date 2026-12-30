@@ -305,15 +305,16 @@ struct bhkCharacterController
 	char pad00[0x2a0];
 	hknpCharacterContext Context;
 	unsigned __int64 Context_m_stateManager;
+    void GetCurrentState();
 };
 
 unsigned int hknpCharacterContext_getState(void*);
 void hknpCharacterStateManager_getState(unsigned __int64, unsigned int);
 
-void bhkCharacterController_GetCurrentState(bhkCharacterController* apThis)
+void bhkCharacterController::GetCurrentState()
 {
-	unsigned __int64 u2b82 = apThis->Context_m_stateManager;
-	unsigned int k2a02 = hknpCharacterContext_getState(&apThis->Context);
+	unsigned __int64 u2b82 = Context_m_stateManager;
+	unsigned int k2a02 = hknpCharacterContext_getState(&Context);
 	hknpCharacterStateManager_getState(u2b82, (unsigned int)k2a02);
 }
 }   // namespace ns_bhkCharacterController_GetCurrentState
@@ -361,19 +362,20 @@ struct Actor
 {
     char pad000[0x3ac];
     float fEquippedWeight;  // 0x3ac
+    float GetEquippedWeight();
 };
 
 // Returns the object's value, or a fallback.
 // src: reasoned name
-float Actor_GetEquippedWeight(Actor* self)
+float Actor::GetEquippedWeight()
 {
-    if (Actor_IsOnMount(self))
+    if (Actor_IsOnMount(this))
         return 0.0f;
 
-    if (self->fEquippedWeight >= 0.0f)
-        return self->fEquippedWeight;
+    if (fEquippedWeight >= 0.0f)
+        return fEquippedWeight;
 
-    return Actor_CalcEquippedWeight(self);
+    return Actor_CalcEquippedWeight(this);
 }
 }   // namespace ns_Actor_GetEquippedWeight
 
@@ -409,10 +411,11 @@ struct BGSBodyPart {
     uint64_t PartName;
     uint64_t GoreObjectName;
     uint8_t unk50;
+    void* GetExplosionSpecialDebris();
 };
 
-void* BGSBodyPart_GetExplosionSpecialDebris(BGSBodyPart* self) {
-    return &self->unk50;
+void* BGSBodyPart::GetExplosionSpecialDebris() {
+    return &unk50;
 }
 }   // namespace ns_BGSBodyPart_GetExplosionSpecialDebris
 
@@ -477,10 +480,11 @@ struct ActorPackage
     unsigned char unk27;
     unsigned char unk28;
     bool flag : 1;
+    bool GetFOEnableAvoidRadiationBehavior() const;
 };
-bool ActorPackage_GetFOEnableAvoidRadiationBehavior(const ActorPackage* record)
+bool ActorPackage::GetFOEnableAvoidRadiationBehavior() const
 {
-    return record->flag;
+    return flag;
 }
 }   // namespace ns_ActorPackage_GetFOEnableAvoidRadiationBehavior
 
@@ -545,10 +549,11 @@ struct ActorPackage
     unsigned char unk26;
     unsigned char unk27;
     bool flag : 1;
+    bool GetFOEnableHellosToPlayer() const;
 };
-bool ActorPackage_GetFOEnableHellosToPlayer(const ActorPackage* record)
+bool ActorPackage::GetFOEnableHellosToPlayer() const
 {
-    return record->flag;
+    return flag;
 }
 }   // namespace ns_ActorPackage_GetFOEnableHellosToPlayer
 
@@ -660,12 +665,13 @@ struct IMovementState
     virtual void vf24();
     virtual void vf25();
     virtual void vf26();
+    void GetFaceTargetSource();
 };
 
 
-void IMovementState_GetFaceTargetSource(IMovementState* apArg1)
+void IMovementState::GetFaceTargetSource()
 {
-    apArg1->vf26();
+    vf26();
 }
 }   // namespace ns_IMovementState_GetFaceTargetSource
 
@@ -898,10 +904,11 @@ struct Crime {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t breported;
+    unsigned int GetReportedflag();
 };
 
-unsigned int Crime_GetReportedflag(Crime* self) {
-    return self->breported;
+unsigned int Crime::GetReportedflag() {
+    return breported;
 }
 }   // namespace ns_Crime_GetReportedflag
 
@@ -910,9 +917,10 @@ namespace ns_Actor_GetResetAI {
 struct Actor {
     char m_pad_0x0[0x2d0];
     unsigned m_uFlags;
+    unsigned GetResetAI();
 };
 
-unsigned Actor_GetResetAI(Actor* self) { return (self->m_uFlags >> 17) & 1; }
+unsigned Actor::GetResetAI() { return (m_uFlags >> 17) & 1; }
 }   // namespace ns_Actor_GetResetAI
 
 // @f4 0x140deb780
@@ -973,10 +981,11 @@ struct ActorPackage
     unsigned char unk22;
     unsigned char unk23;
     bool flag : 1;
+    bool GetServicesEnabled() const;
 };
-bool ActorPackage_GetServicesEnabled(const ActorPackage* record)
+bool ActorPackage::GetServicesEnabled() const
 {
-    return record->flag;
+    return flag;
 }
 }   // namespace ns_ActorPackage_GetServicesEnabled
 
@@ -985,9 +994,10 @@ namespace ns_Actor_GetSoundCallbackSuccess {
 struct Actor {
     char m_pad_0x0[0x2d0];
     unsigned m_uFlags;
+    unsigned GetSoundCallbackSuccess();
 };
 
-unsigned Actor_GetSoundCallbackSuccess(Actor* self) { return (self->m_uFlags >> 28) & 1; }
+unsigned Actor::GetSoundCallbackSuccess() { return (m_uFlags >> 28) & 1; }
 }   // namespace ns_Actor_GetSoundCallbackSuccess
 
 // @f4 0x140deb7c0
@@ -1343,11 +1353,12 @@ struct PlayerCharacter {
     long long unk9f8;
     long long unka00;
     unsigned int iNumberofStealWarnings;
+    unsigned int GetStealWarning();
 };
 
-unsigned int PlayerCharacter_GetStealWarning(PlayerCharacter* self)
+unsigned int PlayerCharacter::GetStealWarning()
 {
-    return self->iNumberofStealWarnings;
+    return iNumberofStealWarnings;
 }
 }   // namespace ns_PlayerCharacter_GetStealWarning
 
@@ -1426,11 +1437,12 @@ namespace ns_TrespassPackage_GetTrespassOwner {
 struct TrespassPackage {
     uint8_t pad0[0xd0];
     void* pOwner;
+    void* GetTrespassOwner();
 };
 
-void* TrespassPackage_GetTrespassOwner(TrespassPackage* obj)
+void* TrespassPackage::GetTrespassOwner()
 {
-    return obj->pOwner;
+    return pOwner;
 }
 }   // namespace ns_TrespassPackage_GetTrespassOwner
 
@@ -1479,10 +1491,11 @@ struct DialogueResponse {
     uint64_t pListenIdle;
     uint64_t pVoiceSound;
     uint8_t bUseEmotion;
+    unsigned int GetUseEmotion();
 };
 
-unsigned int DialogueResponse_GetUseEmotion(DialogueResponse* self) {
-    return self->bUseEmotion;
+unsigned int DialogueResponse::GetUseEmotion() {
+    return bUseEmotion;
 }
 }   // namespace ns_DialogueResponse_GetUseEmotion
 
@@ -1554,10 +1567,11 @@ struct TESPackage
     unsigned char unk20;
     unsigned char unk21;
     bool flag : 1;
+    bool GetWaiting() const;
 };
-bool TESPackage_GetWaiting(const TESPackage* record)
+bool TESPackage::GetWaiting() const
 {
-    return record->flag;
+    return flag;
 }
 }   // namespace ns_TESPackage_GetWaiting
 
@@ -1581,13 +1595,14 @@ struct TESRace
 	unsigned int Data_iFlags;
 	char pad1a4[0x34];
 	unsigned int Data_uiFlags2;
+    unsigned char GoesOverWater();
 };
 
-unsigned char TESRace_GoesOverWater(TESRace* apThis)
+unsigned char TESRace::GoesOverWater()
 {
-	if (!((unsigned char)(apThis->Data_iFlags >> 7) & 1))
+	if (!((unsigned char)(Data_iFlags >> 7) & 1))
 	{
-	unsigned int v0 = apThis->Data_uiFlags2 >> 2;
+	unsigned int v0 = Data_uiFlags2 >> 2;
 	if (!((unsigned char)(v0) & 1))
 	{
 	return 0;
@@ -1705,12 +1720,13 @@ struct bhkCharacterController
     virtual void vf68();
     virtual void vf69();
     virtual void vf70();
+    void HasPhysicsStepSubscriptions();
 };
 
 
-void bhkCharacterController_HasPhysicsStepSubscriptions(bhkCharacterController* apArg1)
+void bhkCharacterController::HasPhysicsStepSubscriptions()
 {
-    apArg1->vf70();
+    vf70();
 }
 }   // namespace ns_bhkCharacterController_HasPhysicsStepSubscriptions
 
@@ -2107,10 +2123,11 @@ struct bhkCharacterControllerCinfo
     int fDestRadius;
     int fActorHeight;
     int uiFlags;
+    void MarkFlag(int value);
 };
-void bhkCharacterControllerCinfo_MarkFlag(bhkCharacterControllerCinfo* record, int value)
+void bhkCharacterControllerCinfo::MarkFlag(int value)
 {
-    record->uiFlags |= value;
+    uiFlags |= value;
 }
 }   // namespace ns_bhkCharacterControllerCinfo_MarkFlag
 
@@ -2122,11 +2139,12 @@ struct FleePackage
 {
 	char pad00[0xec];
 	float fFleeTimer;
+    void ModFleeTimer(float afArg1);
 };
 
-void FleePackage_ModFleeTimer(FleePackage* apThis, float afArg1)
+void FleePackage::ModFleeTimer(float afArg1)
 {
-	apThis->fFleeTimer = afArg1 + apThis->fFleeTimer;
+	fFleeTimer = afArg1 + fFleeTimer;
 }
 }   // namespace ns_FleePackage_ModFleeTimer
 
@@ -2191,10 +2209,11 @@ struct TrespassPackage
     int iCrimeNumber;
     int iwarninglevel;
     int iNumberActors;
+    void ModNumberActors(int value);
 };
-void TrespassPackage_ModNumberActors(TrespassPackage* record, int value)
+void TrespassPackage::ModNumberActors(int value)
 {
-    record->iNumberActors += value;
+    iNumberActors += value;
 }
 }   // namespace ns_TrespassPackage_ModNumberActors
 
@@ -2217,27 +2236,28 @@ struct MaxSpeeds
     float m64; // +0x64
     float m68; // +0x68
     float m6c; // +0x6c
+    void ModifyRotationSpeeds(float apArg2);
 };
 
 
-void Movement_MaxSpeeds_ModifyRotationSpeeds(MaxSpeeds* apArg1, float apArg2)
+void MaxSpeeds::ModifyRotationSpeeds(float apArg2)
 {
     if (apArg2 >= 0.0f)
     {
         float value;
-        value = apArg2 * apArg1->m44;
-        (&apArg1->m40)[0] = apArg2 * ((&apArg1->m40)[0]);
-        (&apArg1->m44)[0] = value;
-        apArg1->m48 = apArg2 * apArg1->m48;
-        (&apArg1->m4c)[0] = (apArg2 * (apArg1->m4c));
-        apArg1->m50 = apArg2 * (apArg1->m50);
-        (&apArg1->m54)[0] = apArg2 * (&apArg1->m54)[0];
-        apArg1->m58 = apArg2 * apArg1->m58;
-        (&apArg1->m5c)[0] = apArg2 * (&apArg1->m5c)[0];
-        apArg1->m60 = apArg2 * apArg1->m60;
-        (&apArg1->m64)[0] = apArg2 * (&apArg1->m64)[0];
-        (&apArg1->m68)[0] = apArg2 * apArg1->m68;
-        apArg1->m6c = apArg2 * (&apArg1->m6c)[0];
+        value = apArg2 * m44;
+        (&m40)[0] = apArg2 * ((&m40)[0]);
+        (&m44)[0] = value;
+        m48 = apArg2 * m48;
+        (&m4c)[0] = (apArg2 * (m4c));
+        m50 = apArg2 * (m50);
+        (&m54)[0] = apArg2 * (&m54)[0];
+        m58 = apArg2 * m58;
+        (&m5c)[0] = apArg2 * (&m5c)[0];
+        m60 = apArg2 * m60;
+        (&m64)[0] = apArg2 * (&m64)[0];
+        (&m68)[0] = apArg2 * m68;
+        m6c = apArg2 * (&m6c)[0];
     }
 }
 }   // namespace ns_Movement_MaxSpeeds_ModifyRotationSpeeds
@@ -2264,30 +2284,31 @@ struct MaxSpeeds
     float m34;
     float m38;
     float m3c;
+    void ModifyTranslationSpeeds(float apArg2);
 };
 
-void Movement_MaxSpeeds_ModifyTranslationSpeeds(MaxSpeeds* apArg1, float apArg2)
+void MaxSpeeds::ModifyTranslationSpeeds(float apArg2)
 {
     if (apArg2 >= 0.0f)
     {
         float value;
-        value = apArg2 * apArg1->m4;
-        (&apArg1->m0)[0] = apArg2 * ((&apArg1->m0)[0]);
-        (&apArg1->m4)[0] = value;
-        apArg1->m8 = apArg2 * apArg1->m8;
-        (&apArg1->mc)[0] = (apArg2 * (apArg1->mc));
-        apArg1->m10 = apArg2 * apArg1->m10;
-        apArg1->m14 = apArg2 * (&apArg1->m14)[0];
-        apArg1->m18 = apArg2 * apArg1->m18;
-        (&apArg1->m1c)[0] = apArg2 * (&apArg1->m1c)[0];
-        apArg1->m20 = apArg2 * apArg1->m20;
-        (&apArg1->m24)[0] = (&apArg1->m24)[0] * apArg2;
-        apArg1->m28 = apArg2 * apArg1->m28;
-        (&apArg1->m2c)[0] = apArg2 * (&apArg1->m2c)[0];
-        apArg1->m30 = apArg2 * apArg1->m30;
-        (&apArg1->m34)[0] = apArg2 * (&apArg1->m34)[0];
-        apArg1->m38 = apArg2 * apArg1->m38;
-        apArg1->m3c = apArg2 * (&apArg1->m3c)[0];
+        value = apArg2 * m4;
+        (&m0)[0] = apArg2 * ((&m0)[0]);
+        (&m4)[0] = value;
+        m8 = apArg2 * m8;
+        (&mc)[0] = (apArg2 * (mc));
+        m10 = apArg2 * m10;
+        m14 = apArg2 * (&m14)[0];
+        m18 = apArg2 * m18;
+        (&m1c)[0] = apArg2 * (&m1c)[0];
+        m20 = apArg2 * m20;
+        (&m24)[0] = (&m24)[0] * apArg2;
+        m28 = apArg2 * m28;
+        (&m2c)[0] = apArg2 * (&m2c)[0];
+        m30 = apArg2 * m30;
+        (&m34)[0] = apArg2 * (&m34)[0];
+        m38 = apArg2 * m38;
+        m3c = apArg2 * (&m3c)[0];
     }
 }
 }   // namespace ns_Movement_MaxSpeeds_ModifyTranslationSpeeds
@@ -4904,10 +4925,11 @@ struct DetectionState {
     uint64_t unk10;
     uint32_t Last360LOSLocation_z;
     uint8_t unk1C;
+    void* QLastVisibleLocation();
 };
 
-void* DetectionState_QLastVisibleLocation(DetectionState* self) {
-    return &self->unk1C;
+void* DetectionState::QLastVisibleLocation() {
+    return &unk1C;
 }
 }   // namespace ns_DetectionState_QLastVisibleLocation
 
@@ -4950,10 +4972,11 @@ struct MovementMessageWarpToLocation {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
+    void* QLocation();
 };
 
-void* MovementMessageWarpToLocation_QLocation(MovementMessageWarpToLocation* self) {
-    return &self->unk10;
+void* MovementMessageWarpToLocation::QLocation() {
+    return &unk10;
 }
 }   // namespace ns_MovementMessageWarpToLocation_QLocation
 
@@ -5101,10 +5124,11 @@ struct BSTransformDeltaEvent {
     uint64_t unk30;
     uint64_t unk38;
     uint8_t unk40;
+    void* QStartTransform();
 };
 
-void* BSTransformDeltaEvent_QStartTransform(BSTransformDeltaEvent* self) {
-    return &self->unk40;
+void* BSTransformDeltaEvent::QStartTransform() {
+    return &unk40;
 }
 }   // namespace ns_BSTransformDeltaEvent_QStartTransform
 
@@ -5114,10 +5138,11 @@ struct MovementMessageSetStaticPath {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t bStaticPath;
+    unsigned int QStaticPath();
 };
 
-unsigned int MovementMessageSetStaticPath_QStaticPath(MovementMessageSetStaticPath* self) {
-    return self->bStaticPath;
+unsigned int MovementMessageSetStaticPath::QStaticPath() {
+    return bStaticPath;
 }
 }   // namespace ns_MovementMessageSetStaticPath_QStaticPath
 
@@ -5145,10 +5170,11 @@ struct CreatureSounds {
     uint64_t unk08;
     uint64_t unk10;
     uint8_t StopLoopWhenUnconscious;
+    unsigned int QStopLoopWhenUnconscious();
 };
 
-unsigned int CreatureSounds_QStopLoopWhenUnconscious(CreatureSounds* self) {
-    return self->StopLoopWhenUnconscious;
+unsigned int CreatureSounds::QStopLoopWhenUnconscious() {
+    return StopLoopWhenUnconscious;
 }
 }   // namespace ns_CreatureSounds_QStopLoopWhenUnconscious
 
@@ -5165,10 +5191,11 @@ struct TESTopicInfo {
     uint64_t objConditions;
     uint16_t iInfoIndex;
     uint8_t ucSubtitlePriority;
+    unsigned int QSubtitlePriority();
 };
 
-unsigned int TESTopicInfo_QSubtitlePriority(TESTopicInfo* self) {
-    return self->ucSubtitlePriority;
+unsigned int TESTopicInfo::QSubtitlePriority() {
+    return ucSubtitlePriority;
 }
 }   // namespace ns_TESTopicInfo_QSubtitlePriority
 
@@ -5185,10 +5212,11 @@ struct DialogueItem {
     uint32_t CurrentResponse;
     uint16_t unk3C;
     uint8_t bSubtitle;
+    unsigned int QSubtitleShown();
 };
 
-unsigned int DialogueItem_QSubtitleShown(DialogueItem* self) {
-    return self->bSubtitle;
+unsigned int DialogueItem::QSubtitleShown() {
+    return bSubtitle;
 }
 }   // namespace ns_DialogueItem_QSubtitleShown
 
@@ -5317,10 +5345,11 @@ struct ExtraCanTalkToPlayer {
     uint64_t pNext;
     uint64_t unk10;
     uint8_t bTalk;
+    unsigned int QTalkToPlayer();
 };
 
-unsigned int ExtraCanTalkToPlayer_QTalkToPlayer(ExtraCanTalkToPlayer* self) {
-    return self->bTalk;
+unsigned int ExtraCanTalkToPlayer::QTalkToPlayer() {
+    return bTalk;
 }
 }   // namespace ns_ExtraCanTalkToPlayer_QTalkToPlayer
 
@@ -5382,11 +5411,12 @@ struct PathingRequestFlyAction {
     unsigned char pad192;
     unsigned char pad193;
     unsigned int uiTargetCollisionGroup;
+    unsigned int QTargetCollisionGroup();
 };
 
-unsigned int PathingRequestFlyAction_QTargetCollisionGroup(PathingRequestFlyAction* self)
+unsigned int PathingRequestFlyAction::QTargetCollisionGroup()
 {
-    return self->uiTargetCollisionGroup;
+    return uiTargetCollisionGroup;
 }
 }   // namespace ns_PathingRequestFlyAction_QTargetCollisionGroup
 
@@ -5443,10 +5473,11 @@ struct bhkCharacterStateChangeEvent
 {
     int eFromState;
     int eToState;
+    int QTo() const;
 };
-int bhkCharacterStateChangeEvent_QTo(const bhkCharacterStateChangeEvent* record)
+int bhkCharacterStateChangeEvent::QTo() const
 {
-    return record->eToState;
+    return eToState;
 }
 }   // namespace ns_bhkCharacterStateChangeEvent_QTo
 
@@ -5458,11 +5489,13 @@ class CalcEquippedWeightFunctor
 public:
     uint64_t pOwner;
     float fTotal;
+public:
+    float QTotal();
 };
 
-float CalcEquippedWeightFunctor_QTotal(CalcEquippedWeightFunctor* object)
+float CalcEquippedWeightFunctor::QTotal()
 {
-    return object->fTotal;
+    return fTotal;
 }
 }   // namespace ns_CalcEquippedWeightFunctor_QTotal
 
@@ -5470,10 +5503,11 @@ float CalcEquippedWeightFunctor_QTotal(CalcEquippedWeightFunctor* object)
 namespace ns_GetClothingValueVisitor_QTotal {
 struct GetClothingValueVisitor {
     float fTotal;
+    float QTotal();
 };
 
-float GetClothingValueVisitor_QTotal(GetClothingValueVisitor* self) {
-    return self->fTotal;
+float GetClothingValueVisitor::QTotal() {
+    return fTotal;
 }
 }   // namespace ns_GetClothingValueVisitor_QTotal
 
@@ -5485,12 +5519,13 @@ struct AIProcess {
     void* f50; void* f58; void* f60; void* f68; void* f70;
     void* GenericLocationsList_m_item; void* f80; void* f88; void* f90; void* f98;
     float fTrackedDamage;
+    float QTrackedDamage();
 };
 
 // src: reasoned — float getter at offset 0xa0
-float AIProcess_QTrackedDamage(AIProcess* self)
+float AIProcess::QTrackedDamage()
 {
-    return self->fTrackedDamage;
+    return fTrackedDamage;
 }
 }   // namespace ns_AIProcess_QTrackedDamage
 
@@ -5574,9 +5609,10 @@ namespace ns_TESRace_QUseLowPriorityPushable {
 struct TESRace {
     char m_pad_0x0[0x1d8];
     unsigned Data_uiFlags2;
+    unsigned QUseLowPriorityPushable();
 };
 
-unsigned TESRace_QUseLowPriorityPushable(TESRace* self) { return (self->Data_uiFlags2 >> 21) & 1; }
+unsigned TESRace::QUseLowPriorityPushable() { return (Data_uiFlags2 >> 21) & 1; }
 }   // namespace ns_TESRace_QUseLowPriorityPushable
 
 // @f4 0x140df0470
@@ -5584,9 +5620,10 @@ namespace ns_TESRace_QUseOptimalSpeeds {
 struct TESRace {
     char m_pad_0x0[0x1d8];
     unsigned Data_uiFlags2;
+    unsigned QUseOptimalSpeeds();
 };
 
-unsigned TESRace_QUseOptimalSpeeds(TESRace* self) { return (self->Data_uiFlags2 >> 17) & 1; }
+unsigned TESRace::QUseOptimalSpeeds() { return (Data_uiFlags2 >> 17) & 1; }
 }   // namespace ns_TESRace_QUseOptimalSpeeds
 
 // @f4 0x140df0480
@@ -5619,9 +5656,10 @@ namespace ns_TESRace_QUsesLargeActorPathing {
 struct TESRace {
     char m_pad_0x0[0x1d8];
     unsigned Data_uiFlags2;
+    unsigned QUsesLargeActorPathing();
 };
 
-unsigned TESRace_QUsesLargeActorPathing(TESRace* self) { return (self->Data_uiFlags2 >> 11) & 1; }
+unsigned TESRace::QUsesLargeActorPathing() { return (Data_uiFlags2 >> 11) & 1; }
 }   // namespace ns_TESRace_QUsesLargeActorPathing
 
 // @f4 0x140df04b0
@@ -5730,10 +5768,11 @@ struct TargetEntry {
     uint64_t unk20;
     uint64_t unk28;
     uint8_t unk30;
+    void* QVelocityAtHit();
 };
 
-void* TargetEntry_QVelocityAtHit(TargetEntry* self) {
-    return &self->unk30;
+void* TargetEntry::QVelocityAtHit() {
+    return &unk30;
 }
 }   // namespace ns_TargetEntry_QVelocityAtHit
 
@@ -5742,12 +5781,13 @@ namespace ns_bhkCharacterController_QVelocityTime {
 struct bhkCharacterController {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; void* f1b8; void* f1c0; void* f1c8; void* f1d0; void* f1d8; void* f1e0; void* f1e8; void* f1f0; void* f1f8; void* f200; void* f208; void* f210; void* f218; void* f220; void* f228; void* f230; void* f238; void* f240; void* f248; void* f250; void* f258; void* f260; void* f268; void* f270; void* f278; void* f280; void* f288; void* f290; void* f298; void* f2a0; void* f2a8; void* f2b0; void* f2b8; void* f2c0; void* f2c8; void* f2d0; void* f2d8; void* f2e0; void* f2e8; void* f2f0; void* f2f8; void* f300;
     float fVelocityTime;
+    float QVelocityTime();
 };
 
 // src: reasoned - field accessor at offset 0x308
-float bhkCharacterController_QVelocityTime(bhkCharacterController* self)
+float bhkCharacterController::QVelocityTime()
 {
-    return self->fVelocityTime;
+    return fVelocityTime;
 }
 }   // namespace ns_bhkCharacterController_QVelocityTime
 
@@ -7950,12 +7990,13 @@ namespace ns_bhkCharacterControllerCinfo_SetAcrobatics {
 struct bhkCharacterControllerCinfo {
     void* f000; void* f008; void* f010; void* f018;
     float fAcrobatics;
+    void SetAcrobatics(float value);
 };
 
 // src: reasoned - field accessor at offset 0x20
-void bhkCharacterControllerCinfo_SetAcrobatics(bhkCharacterControllerCinfo* self, float value)
+void bhkCharacterControllerCinfo::SetAcrobatics(float value)
 {
-    self->fAcrobatics = value;
+    fAcrobatics = value;
 }
 }   // namespace ns_bhkCharacterControllerCinfo_SetAcrobatics
 
@@ -7964,12 +8005,13 @@ namespace ns_BSPathingRequest_SetActorFloatHeight {
 struct BSPathingRequest {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0;
     float ActorAttributes_fFloatHeight;
+    void SetActorFloatHeight(float value);
 };
 
 // src: reasoned - field accessor at offset 0xc8
-void BSPathingRequest_SetActorFloatHeight(BSPathingRequest* self, float value)
+void BSPathingRequest::SetActorFloatHeight(float value)
 {
-    self->ActorAttributes_fFloatHeight = value;
+    ActorAttributes_fFloatHeight = value;
 }
 }   // namespace ns_BSPathingRequest_SetActorFloatHeight
 
@@ -7990,12 +8032,13 @@ namespace ns_BSPathingRequest_SetActorHeight {
 struct BSPathingRequest {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; int f0c0;
     float ActorAttributes_fHeight;
+    void SetActorHeight(float value);
 };
 
 // src: reasoned - field accessor at offset 0xc4
-void BSPathingRequest_SetActorHeight(BSPathingRequest* self, float value)
+void BSPathingRequest::SetActorHeight(float value)
 {
-    self->ActorAttributes_fHeight = value;
+    ActorAttributes_fHeight = value;
 }
 }   // namespace ns_BSPathingRequest_SetActorHeight
 
@@ -8074,15 +8117,16 @@ public:
 struct TESIdleForm {
     char pad00[0x50];
     BSFixedString AnimEventName;   // +0x50
+    void SetAnimEventName(const char* text);
 };
 
 extern "C" void BSFixedString_operator_assign_2(BSFixedString* target, const BSFixedString& source);
 
 // Interns the caller's text and stores it into the object's name slot.
 // src: reasoned name
-void TESIdleForm_SetAnimEventName(TESIdleForm* self, const char* text)
+void TESIdleForm::SetAnimEventName(const char* text)
 {
-    BSFixedString_operator_assign_2(&self->AnimEventName, BSFixedString(text));
+    BSFixedString_operator_assign_2(&AnimEventName, BSFixedString(text));
 }
 }   // namespace ns_TESIdleForm_SetAnimEventName
 
@@ -8278,9 +8322,10 @@ namespace ns_FleePackage_SetCombatMode {
 struct FleePackage {
     char m_pad[0xf9];
     unsigned char bCombatMode;
+    void SetCombatMode(unsigned char v);
 };
 
-void FleePackage_SetCombatMode(FleePackage* self, unsigned char v) { self->bCombatMode = v; }
+void FleePackage::SetCombatMode(unsigned char v) { bCombatMode = v; }
 }   // namespace ns_FleePackage_SetCombatMode
 
 // @f4 0x140df3190
@@ -8318,10 +8363,11 @@ struct Crime {
     uint64_t unk50;
     uint64_t unk58;
     void* pCrimeFaction;
+    void SetCrimeFaction(void* value);
 };
 
-void Crime_SetCrimeFaction(Crime* self, void* value) {
-    self->pCrimeFaction = value;
+void Crime::SetCrimeFaction(void* value) {
+    pCrimeFaction = value;
 }
 }   // namespace ns_Crime_SetCrimeFaction
 
@@ -8352,10 +8398,11 @@ struct Crime
     int iCrimeStamp;
     int fCrimeTimeStamp;
     int iCrimeGoldAdded;
+    void SetCrimeGoldAdded(int value);
 };
-void Crime_SetCrimeGoldAdded(Crime* record, int value)
+void Crime::SetCrimeGoldAdded(int value)
 {
-    record->iCrimeGoldAdded = value;
+    iCrimeGoldAdded = value;
 }
 }   // namespace ns_Crime_SetCrimeGoldAdded
 
@@ -8364,9 +8411,10 @@ namespace ns_TrespassPackage_SetCrimeNumber {
 struct TrespassPackage {
     char m_pad[0xd8];
     int iCrimeNumber;
+    void SetCrimeNumber(int v);
 };
 
-void TrespassPackage_SetCrimeNumber(TrespassPackage* self, int v) { self->iCrimeNumber = v; }
+void TrespassPackage::SetCrimeNumber(int v) { iCrimeNumber = v; }
 }   // namespace ns_TrespassPackage_SetCrimeNumber
 
 // @f4 0x140df31f0
@@ -8406,13 +8454,14 @@ namespace ns_DetectionLevels_SetDetectionLevels {
 struct DetectionLevels {
     short sVisualLevel;
     short sSoundLevel;
+    void SetDetectionLevels(short a, short b);
 };
 
 // src: reasoned — writes two 16-bit fields
-void DetectionLevels_SetDetectionLevels(DetectionLevels* self, short a, short b)
+void DetectionLevels::SetDetectionLevels(short a, short b)
 {
-    self->sVisualLevel = a;
-    self->sSoundLevel = b;
+    sVisualLevel = a;
+    sSoundLevel = b;
 }
 }   // namespace ns_DetectionLevels_SetDetectionLevels
 
@@ -8456,12 +8505,13 @@ struct CachedValues {
     void* f00; void* f08; void* f10; void* f18; void* f20;
     int uiBooleanValues;
     unsigned int iFlags;
+    void SetDirty(unsigned int mask);
 };
 
 // src: reasoned — clears the given bits in the field at 0x2c
-void CachedValues_SetDirty(CachedValues* self, unsigned int mask)
+void CachedValues::SetDirty(unsigned int mask)
 {
-    self->iFlags &= ~mask;
+    iFlags &= ~mask;
 }
 }   // namespace ns_CachedValues_SetDirty
 
@@ -8509,10 +8559,11 @@ struct ExtraDismemberedLimbs
     int unk14;
     int unk18;
     unsigned char bEaten;
+    void SetEaten(unsigned char value);
 };
-void ExtraDismemberedLimbs_SetEaten(ExtraDismemberedLimbs* record, unsigned char value)
+void ExtraDismemberedLimbs::SetEaten(unsigned char value)
 {
-    record->bEaten = value;
+    bEaten = value;
 }
 }   // namespace ns_ExtraDismemberedLimbs_SetEaten
 
@@ -8530,10 +8581,11 @@ struct BSSimpleScaleController {
   void *m_spNext;
   uint32_t fStartScale;
   float fEndScale;
+    void SetEndScale(float value);
 };
 
-void BSSimpleScaleController_SetEndScale(BSSimpleScaleController *object, float value) {
-  object->fEndScale = value;
+void BSSimpleScaleController::SetEndScale(float value) {
+  fEndScale = value;
 }
 }   // namespace ns_BSSimpleScaleController_SetEndScale
 
@@ -8549,12 +8601,13 @@ namespace ns_Actor_SetEquippedWeight {
 struct Actor {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; void* f1b8; void* f1c0; void* f1c8; void* f1d0; void* f1d8; void* f1e0; void* f1e8; void* f1f0; void* f1f8; void* f200; void* f208; void* f210; void* f218; void* f220; void* f228; void* f230; void* f238; void* f240; void* f248; void* f250; void* f258; void* f260; void* f268; void* f270; void* f278; void* f280; void* f288; void* f290; void* f298; void* f2a0; void* f2a8; void* f2b0; void* f2b8; void* f2c0; void* f2c8; void* f2d0; void* f2d8; void* f2e0; void* f2e8; void* f2f0; void* f2f8; void* f300; void* f308; void* f310; void* f318; void* f320; void* f328; void* f330; void* f338; void* f340; void* f348; void* f350; void* f358; void* f360; void* f368; void* f370; void* f378; void* f380; void* f388; void* f390; void* f398; void* f3a0; int f3a8;
     float fEquippedWeight;
+    void SetEquippedWeight(float value);
 };
 
 // src: reasoned - field accessor at offset 0x3ac
-void Actor_SetEquippedWeight(Actor* self, float value)
+void Actor::SetEquippedWeight(float value)
 {
-    self->fEquippedWeight = value;
+    fEquippedWeight = value;
 }
 }   // namespace ns_Actor_SetEquippedWeight
 
@@ -8563,9 +8616,10 @@ namespace ns_PlayerCharacter_SetEquippingAmmoCount {
 struct PlayerCharacter {
     char m_pad[0xd88];
     int EquippingAmmoCount;
+    void SetEquippingAmmoCount(int v);
 };
 
-void PlayerCharacter_SetEquippingAmmoCount(PlayerCharacter* self, int v) { self->EquippingAmmoCount = v; }
+void PlayerCharacter::SetEquippingAmmoCount(int v) { EquippingAmmoCount = v; }
 }   // namespace ns_PlayerCharacter_SetEquippingAmmoCount
 
 // @f4 0x140df3340
@@ -8763,10 +8817,11 @@ struct EquippedWeaponData {
     uint64_t pAimModel;
     uint64_t pMuzzleFlash;
     void* pFireNode;
+    void SetFireNode(void* value);
 };
 
-void EquippedWeaponData_SetFireNode(EquippedWeaponData* self, void* value) {
-    self->pFireNode = value;
+void EquippedWeaponData::SetFireNode(void* value) {
+    pFireNode = value;
 }
 }   // namespace ns_EquippedWeaponData_SetFireNode
 
@@ -8835,9 +8890,10 @@ namespace ns_FleePackage_SetFleeSucceeded {
 struct FleePackage {
     char m_pad[0xfa];
     unsigned char bFleeSucceeded;
+    void SetFleeSucceeded(unsigned char v);
 };
 
-void FleePackage_SetFleeSucceeded(FleePackage* self, unsigned char v) { self->bFleeSucceeded = v; }
+void FleePackage::SetFleeSucceeded(unsigned char v) { bFleeSucceeded = v; }
 }   // namespace ns_FleePackage_SetFleeSucceeded
 
 // @f4 0x140df34e0
@@ -8847,11 +8903,12 @@ struct BSPathingActorAttributes
 {
     uint64_t unk00;
     float fFloatHeight;
+    void SetFloatHeight(float value);
 };
 
-void BSPathingActorAttributes_SetFloatHeight(BSPathingActorAttributes* self, float value)
+void BSPathingActorAttributes::SetFloatHeight(float value)
 {
-    self->fFloatHeight = value;
+    fFloatHeight = value;
 }
 }   // namespace ns_BSPathingActorAttributes_SetFloatHeight
 
@@ -8890,12 +8947,13 @@ struct ActorState
     unsigned int m_uiLow : 14;   // bits 0..13
     unsigned int m_uiValue : 3;  // bits 14..16
     unsigned int m_uiHigh : 15;  // bits 17..31
+    bool SetFlyState(unsigned int aValue);
 };
 
 // Stores the three-bit field.  src: reasoned name
-bool ActorState_SetFlyState(ActorState* self, unsigned int aValue)
+bool ActorState::SetFlyState(unsigned int aValue)
 {
-    self->m_uiValue = aValue;
+    m_uiValue = aValue;
     return true;
 }
 }   // namespace ns_ActorState_SetFlyState
@@ -8924,10 +8982,11 @@ struct Crime
     int unk44;
     int iCrimeNumber;
     unsigned char bguardrespond;
+    void SetGuardResponding(unsigned char value);
 };
-void Crime_SetGuardResponding(Crime* record, unsigned char value)
+void Crime::SetGuardResponding(unsigned char value)
 {
-    record->bguardrespond = value;
+    bguardrespond = value;
 }
 }   // namespace ns_Crime_SetGuardResponding
 
@@ -8958,12 +9017,13 @@ namespace ns_BSPathingActorAttributes_SetHeight {
 struct BSPathingActorAttributes {
     int fRadius;
     float fHeight;
+    void SetHeight(float value);
 };
 
 // src: reasoned - field accessor at offset 0x4
-void BSPathingActorAttributes_SetHeight(BSPathingActorAttributes* self, float value)
+void BSPathingActorAttributes::SetHeight(float value)
 {
-    self->fHeight = value;
+    fHeight = value;
 }
 }   // namespace ns_BSPathingActorAttributes_SetHeight
 
@@ -9018,9 +9078,10 @@ namespace ns_bhkCharacterControllerCinfo_SetImmobile {
 struct bhkCharacterControllerCinfo {
     char m_pad[0x98];
     unsigned char bImmobile;
+    void SetImmobile(unsigned char v);
 };
 
-void bhkCharacterControllerCinfo_SetImmobile(bhkCharacterControllerCinfo* self, unsigned char v) { self->bImmobile = v; }
+void bhkCharacterControllerCinfo::SetImmobile(unsigned char v) { bImmobile = v; }
 }   // namespace ns_bhkCharacterControllerCinfo_SetImmobile
 
 // @f4 0x140df35f0
@@ -9050,12 +9111,13 @@ namespace ns_ActorState_SetInWrongProcessLevel {
 struct ActorState {
     char pad[0xc];
     uint32_t flags;
+    bool SetInWrongProcessLevel(bool value);
 };
 
-bool ActorState_SetInWrongProcessLevel(ActorState* self, bool value)
+bool ActorState::SetInWrongProcessLevel(bool value)
 {
-    self->flags &= ~0x400u;
-    self->flags |= (uint32_t)(value & 1) << 10;
+    flags &= ~0x400u;
+    flags |= (uint32_t)(value & 1) << 10;
     return true;
 }
 }   // namespace ns_ActorState_SetInWrongProcessLevel
@@ -9068,12 +9130,13 @@ struct ActorState
 {
 	char pad00[0xc];
 	unsigned int uc;
+    void SetInteractingState(unsigned int auiArg1);
 };
 
-void ActorState_SetInteractingState(ActorState* apThis, unsigned int auiArg1)
+void ActorState::SetInteractingState(unsigned int auiArg1)
 {
-	apThis->uc = apThis->uc & 0xfff3ffff;
-	apThis->uc = apThis->uc | (((unsigned int)auiArg1 & 3) << 0x12);
+	uc = uc & 0xfff3ffff;
+	uc = uc | (((unsigned int)auiArg1 & 3) << 0x12);
 }
 }   // namespace ns_ActorState_SetInteractingState
 
@@ -9098,10 +9161,11 @@ struct GuardActorPackageData
     int unk38;
     int unk3c;
     unsigned char bInterruptMode;
+    void SetInterruptMode(unsigned char value);
 };
-void GuardActorPackageData_SetInterruptMode(GuardActorPackageData* record, unsigned char value)
+void GuardActorPackageData::SetInterruptMode(unsigned char value)
 {
-    record->bInterruptMode = value;
+    bInterruptMode = value;
 }
 }   // namespace ns_GuardActorPackageData_SetInterruptMode
 
@@ -9132,9 +9196,10 @@ namespace ns_bhkCharacterControllerCinfo_SetKeepScaledCharacterStep {
 struct bhkCharacterControllerCinfo {
     char m_pad[0x94];
     unsigned char bKeepScaledCharacterStep;
+    void SetKeepScaledCharacterStep(unsigned char v);
 };
 
-void bhkCharacterControllerCinfo_SetKeepScaledCharacterStep(bhkCharacterControllerCinfo* self, unsigned char v) { self->bKeepScaledCharacterStep = v; }
+void bhkCharacterControllerCinfo::SetKeepScaledCharacterStep(unsigned char v) { bKeepScaledCharacterStep = v; }
 }   // namespace ns_bhkCharacterControllerCinfo_SetKeepScaledCharacterStep
 
 // @f4 0x140df36c0
@@ -9142,9 +9207,10 @@ namespace ns_FleePackage_SetKnowsTarget {
 struct FleePackage {
     char m_pad[0xfb];
     unsigned char bknowstarget;
+    void SetKnowsTarget(unsigned char v);
 };
 
-void FleePackage_SetKnowsTarget(FleePackage* self, unsigned char v) { self->bknowstarget = v; }
+void FleePackage::SetKnowsTarget(unsigned char v) { bknowstarget = v; }
 }   // namespace ns_FleePackage_SetKnowsTarget
 
 // @f4 0x140df36d0
@@ -9308,10 +9374,11 @@ struct bhkCharacterControllerCinfo {
     uint64_t pObject;
     uint64_t unk10;
     void* pWorld;
+    void SetWorld(void* value);
 };
 
-void bhkCharacterControllerCinfo_SetWorld(bhkCharacterControllerCinfo* self, void* value) {
-    self->pWorld = value;
+void bhkCharacterControllerCinfo::SetWorld(void* value) {
+    pWorld = value;
 }
 }   // namespace ns_bhkCharacterControllerCinfo_SetWorld
 
@@ -9370,12 +9437,13 @@ struct IMovementState
     virtual void vf26();
     virtual void vf27();
     virtual void vf28();
+    void ShouldDecelerateToStop();
 };
 
 
-void IMovementState_ShouldDecelerateToStop(IMovementState* apArg1)
+void IMovementState::ShouldDecelerateToStop()
 {
-    apArg1->vf28();
+    vf28();
 }
 }   // namespace ns_IMovementState_ShouldDecelerateToStop
 

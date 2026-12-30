@@ -784,14 +784,15 @@ struct CombatManager
     CombatGroup** groups;
     uint8_t unknown018[0x2];
     uint16_t groupCount;
+    float GetStealthPoints(Actor* target);
 };
 
-float CombatManager_GetStealthPoints(CombatManager* object, Actor* target)
+float CombatManager::GetStealthPoints(Actor* target)
 {
     float result = fCombatStealthPointMax_uValue_str;
-    for (uint32_t index = 0; index < object->groupCount; ++index)
+    for (uint32_t index = 0; index < groupCount; ++index)
     {
-        CombatGroup* group = object->groups[index];
+        CombatGroup* group = groups[index];
         if (group != nullptr)
         {
             float points = group->GetTargetStealthPoints(target);
@@ -1285,13 +1286,14 @@ struct CombatManager {
     uint64_t field_0x48;
     uint32_t CombatMusicUpdateTimer_fTargetTime;
     uint32_t uiCombatantCount;
+    void NotifyCombatGroupAddedMember(void* context, void* value);
 };
 
 // Forwards the value to the dispatch helper, then counts the call on the object.
-void CombatManager_NotifyCombatGroupAddedMember(CombatManager* dispatcher, void* context, void* value)
+void CombatManager::NotifyCombatGroupAddedMember(void* context, void* value)
 {
-    CombatManager_AddLocalActor(dispatcher, value);
-    ++dispatcher->uiCombatantCount;
+    CombatManager_AddLocalActor(this, value);
+    ++uiCombatantCount;
 }
 }   // namespace ns_CombatManager_NotifyCombatGroupAddedMember
 
@@ -2179,7 +2181,9 @@ extern "C" {
 }
 struct CombatMember { BSPointerHandle m_handle; uint8_t pad[0x14]; };
 struct MemberArray { CombatMember* m_pData; uint8_t pad[8]; uint32_t m_uiCount; };
-struct CombatGroup { uint8_t pad0[0x20]; MemberArray m_Members; };
+    struct CombatGroup { uint8_t pad0[0x20]; MemberArray m_Members;
+    unsigned int ForEachMemberT(void const* arFunctor, Actor* apIgnoreMember) const;
+};
 
 extern "C" { extern Actor* pPlayer_2; }
 
@@ -2189,14 +2193,14 @@ struct IndexRef { unsigned int v; };
 struct W2 { unsigned int a; unsigned int b; };
 
 // src: PC_PDB_2019 0x141087f40
-unsigned int CombatGroup_ForEachMemberT_lambda_92949aaf(CombatGroup const* aGroup, void const* arFunctor, Actor* apIgnoreMember)
+unsigned int CombatGroup::ForEachMemberT(void const* arFunctor, Actor* apIgnoreMember) const
 {
     W2 result = { 1, 0 };
     unsigned int i = 0;
-    for (; i < aGroup->m_Members.m_uiCount; ++i)
+    for (; i < m_Members.m_uiCount; ++i)
     {
         if (result.a != 1) break;
-        BSPointerHandle handle = aGroup->m_Members.m_pData[i].m_handle;
+        BSPointerHandle handle = m_Members.m_pData[i].m_handle;
         {
             NiPointer<Actor> spmember;
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, spmember);

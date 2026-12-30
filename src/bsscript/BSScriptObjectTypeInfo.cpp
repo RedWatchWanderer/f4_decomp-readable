@@ -582,29 +582,30 @@ struct ObjectTypeInfo {
     uint32_t flags;
     uint8_t unk44[0xc];
     void* base;
+    bool VariableHasUserFlag(Node* node, void* arg, bool flag);
 };
 
 void* BSFixedString_QString(void* arg);
 void* BSScript_ObjectTypeInfo_LinearSearch(ObjectTypeInfo* container, void* base, uint32_t index, void* arg);
 uint32_t BSScript_ObjectTypeInfo_GetVariableUserFlags(ObjectTypeInfo* container, Node* node, uint8_t flag);
 
-bool BSScript_ObjectTypeInfo_VariableHasUserFlag(ObjectTypeInfo* container, Node* node, void* arg, bool flag)
+bool ObjectTypeInfo::VariableHasUserFlag(Node* node, void* arg, bool flag)
 {
-    uint32_t mode = container->flags & 3;
+    uint32_t mode = flags & 3;
     uint32_t mask = 0;
 
     if (mode == 3 || (!flag && mode == 2)) {
         void* result = BSFixedString_QString(arg);
-        uint32_t index = (container->flags >> 3) & 0x1f;
-        void* found = BSScript_ObjectTypeInfo_LinearSearch(container, container->base, index, result);
+        uint32_t index = (flags >> 3) & 0x1f;
+        void* found = BSScript_ObjectTypeInfo_LinearSearch(this, base, index, result);
         if (found != 0) {
-            int64_t diff = (int64_t)((uintptr_t)found - (uintptr_t)container->base);
+            int64_t diff = (int64_t)((uintptr_t)found - (uintptr_t)base);
             int shift = (int)(diff >> 3);
             mask = 1u << shift;
         }
     }
 
-    uint32_t result = BSScript_ObjectTypeInfo_GetVariableUserFlags(container, node, flag);
+    uint32_t result = BSScript_ObjectTypeInfo_GetVariableUserFlags(this, node, flag);
     return (mask & result) != 0;
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_VariableHasUserFlag
@@ -1163,6 +1164,7 @@ struct ObjectTypeInfo
 {
     uint8_t pad0[0x40];
     int m40; // +0x40
+    bool HasState(BSFixedString* apArg2, unsigned char apArg3);
 };
 
 struct BSFixedString
@@ -1174,11 +1176,11 @@ extern void* sEmptyStateNameC_BSScriptObjectTypeInfo;
 void* BSFixedString_QString(BSFixedString*, BSFixedString*, unsigned char, int);
 void* BSScript_ObjectTypeInfo_FindLinkedState(ObjectTypeInfo*, void*);
 
-bool BSScript_ObjectTypeInfo_HasState(ObjectTypeInfo* apArg1, BSFixedString* apArg2, unsigned char apArg3)
+bool ObjectTypeInfo::HasState(BSFixedString* apArg2, unsigned char apArg3)
 {
-    if ((apArg1->m40 & 3) != 3)
+    if ((m40 & 3) != 3)
     {
-        if (apArg3 != 0 || (apArg1->m40 & 3) != 2)
+        if (apArg3 != 0 || (m40 & 3) != 2)
         {
             return false;
         }
@@ -1187,8 +1189,8 @@ bool BSScript_ObjectTypeInfo_HasState(ObjectTypeInfo* apArg1, BSFixedString* apA
     {
         return true;
     }
-    void* result = BSFixedString_QString(apArg2, apArg2, apArg3, apArg1->m40 & 3);
-    void* result2 = BSScript_ObjectTypeInfo_FindLinkedState(apArg1, result);
+    void* result = BSFixedString_QString(apArg2, apArg2, apArg3, m40 & 3);
+    void* result2 = BSScript_ObjectTypeInfo_FindLinkedState(this, result);
     return (result2 != 0);
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_HasState
@@ -4555,18 +4557,19 @@ struct ObjectTypeInfo {
     uint32_t f48;
     uint32_t unk4C;
     uint64_t* table;
+    void* FindLinkedEmptyStateMemberFunction(void* arg);
 };
 
 extern "C" void* BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(ObjectTypeInfo* self, uint64_t* slot, uint32_t c, void* arg);
 
-void* BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction_BSScriptObjectTypeInfo_2(ObjectTypeInfo* self, void* arg) {
-    uint64_t a = (self->f44 >> 10) & 0x3FF;
-    uint64_t b = (self->f40 >> 8) & 0x3FF;
-    uint64_t c = self->f44 & 0x3FF;
-    uint64_t d = (self->f44 >> 20) & 0x1FF;
-    uint64_t e = (self->f40 >> 3) & 0x1F;
+void* ObjectTypeInfo::FindLinkedEmptyStateMemberFunction(void* arg) {
+    uint64_t a = (f44 >> 10) & 0x3FF;
+    uint64_t b = (f40 >> 8) & 0x3FF;
+    uint64_t c = f44 & 0x3FF;
+    uint64_t d = (f44 >> 20) & 0x1FF;
+    uint64_t e = (f40 >> 3) & 0x1F;
     uint64_t idx = (a * 3 + b + c) * 3 + d + e;
-    return BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(self, &self->table[idx], self->f48 & 0x7FF, arg);
+    return BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(this, &table[idx], f48 & 0x7FF, arg);
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction_BSScriptObjectTypeInfo_2
 
@@ -4645,17 +4648,18 @@ struct ObjectTypeInfo {
     uint32_t f48;
     uint32_t unk4C;
     uint64_t* pData;
+    void* FindLinkedStaticFunction(void* arg);
 };
 
 extern "C" void* BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(ObjectTypeInfo* self, uint64_t* slot, uint32_t d, void* arg);
 
-void* BSScript_ObjectTypeInfo_FindLinkedStaticFunction(ObjectTypeInfo* self, void* arg) {
-    uint64_t a = (self->f44 >> 10) & 0x3FF;
-    uint64_t b = (self->f40 >> 8) & 0x3FF;
-    uint64_t e = (self->f40 >> 3) & 0x1F;
-    uint64_t c = self->f44 & 0x3FF;
+void* ObjectTypeInfo::FindLinkedStaticFunction(void* arg) {
+    uint64_t a = (f44 >> 10) & 0x3FF;
+    uint64_t b = (f40 >> 8) & 0x3FF;
+    uint64_t e = (f40 >> 3) & 0x1F;
+    uint64_t c = f44 & 0x3FF;
     uint64_t idx = (a * 3 + b + c) * 3 + e;
-    return BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(self, &self->pData[idx], (self->f44 >> 20) & 0x1FF, arg);
+    return BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(this, &pData[idx], (f44 >> 20) & 0x1FF, arg);
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_FindLinkedStaticFunction_BSScriptObjectTypeInfo
 

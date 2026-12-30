@@ -789,6 +789,7 @@ struct TESObjectLAND
 {
     char pad000[0x28];
     unsigned int m_uFlags28;  // 0x28
+    void AssignTexture(void* aCoord);
 };
 
 // The record buffer.  src: reasoned name
@@ -799,11 +800,11 @@ struct Record
 
 // Reads the record and marks the object as updated.
 // src: reasoned name
-void TESObjectLAND_AssignTexture(TESObjectLAND* self, void* aCoord)
+void TESObjectLAND::AssignTexture(void* aCoord)
 {
     Record record;
-    if (TESObjectLAND_GetCoordData(self, &record, aCoord, 8))
-        self->m_uFlags28 |= 4;
+    if (TESObjectLAND_GetCoordData(this, &record, aCoord, 8))
+        m_uFlags28 |= 4;
 }
 }   // namespace ns_TESObjectLAND_AssignTexture
 
@@ -2472,6 +2473,7 @@ struct TESObjectLAND {
     void* field20;
     void* field28;
     TESObjectCELL* target;
+    bool GetLandHeight(void* arg, float* out);
 };
 
 bool TESObjectLAND_GetCoordData(TESObjectLAND* self, COORD_DATA* state, void* arg, int32_t mode);
@@ -2479,12 +2481,12 @@ bool TESObjectLAND_GetLandHeight_COORD_DATA(TESObjectLAND* self, COORD_DATA* sta
 float TESWorldSpace_GetDefaultLandHeight(void* detail);
 
 // TESObjectLAND_GetLandHeight_NiPoint3: evaluates the query and, when it fails, writes the default value for the target.
-bool TESObjectLAND_GetLandHeight_NiPoint3(TESObjectLAND* self, void* arg, float* out)
+bool TESObjectLAND::GetLandHeight(void* arg, float* out)
 {
     COORD_DATA state;
-    if (!TESObjectLAND_GetCoordData(self, &state, arg, 0)) {
+    if (!TESObjectLAND_GetCoordData(this, &state, arg, 0)) {
         float value = real_c5000000;
-        TESObjectCELL* target = self->target;
+        TESObjectCELL* target = this->target;
         if (target && !(target->flags & 1)) {
             void* detail = target->pWorldSpace;
             if (detail)
@@ -2493,7 +2495,7 @@ bool TESObjectLAND_GetLandHeight_NiPoint3(TESObjectLAND* self, void* arg, float*
         *out = value;
         return false;
     }
-    return TESObjectLAND_GetLandHeight_COORD_DATA(self, &state, out);
+    return TESObjectLAND_GetLandHeight_COORD_DATA(this, &state, out);
 }
 }   // namespace ns_TESObjectLAND_GetLandHeight_NiPoint3
 
@@ -2945,6 +2947,7 @@ struct TESObjectLAND
 {
 	char pad00[0x28];
 	unsigned char u28;
+    void RunGeometryEnum(NiPoint3* apArg1, float afArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4);
 };
 
 struct NiPoint3
@@ -2964,10 +2967,10 @@ struct Localm18
 
 void TESObjectLAND_RunGeometryEnum_NiBound(float, void*, unsigned __int64, unsigned __int64);
 
-void TESObjectLAND_RunGeometryEnum_NiPoint3(TESObjectLAND* apThis, NiPoint3* apArg1, float afArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+void TESObjectLAND::RunGeometryEnum(NiPoint3* apArg1, float afArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
 	Localm18 kLocalm18;
-	if ((apThis->u28 & 8))
+	if ((u28 & 8))
 	{
 	float v0 = apArg1->y;
 	kLocalm18.f0 = apArg1->f0;
@@ -3396,18 +3399,19 @@ struct LoadedLandData {
 struct TESObjectLAND {
     uint8_t pad00[0x40];
     LoadedLandData* data;
+    void GetNormal(int32_t row, int32_t col, NiPoint3* out) const;
 };
 
-void TESObjectLAND_GetNormal(const TESObjectLAND* land, int32_t row, int32_t col, NiPoint3* out) {
-    if (!land->data) {
+void TESObjectLAND::GetNormal(int32_t row, int32_t col, NiPoint3* out) const {
+    if (!data) {
         out->x = 0.0f;
         out->y = 0.0f;
         out->z = 1.0f;
         return;
     }
-    out->x = static_cast<float>(land->data->normals[row][col].x) * (1.0f / 127.0f);
-    out->y = static_cast<float>(land->data->normals[row][col].y) * (1.0f / 127.0f);
-    out->z = static_cast<float>(land->data->normals[row][col].z) * (1.0f / 127.0f);
+    out->x = static_cast<float>(data->normals[row][col].x) * (1.0f / 127.0f);
+    out->y = static_cast<float>(data->normals[row][col].y) * (1.0f / 127.0f);
+    out->z = static_cast<float>(data->normals[row][col].z) * (1.0f / 127.0f);
     out->Unitize();
 }
 }   // namespace ns_TESObjectLAND_GetNormal
@@ -5156,10 +5160,11 @@ struct TESLandTexture {
     uint64_t unk10;
     uint64_t unk18;
     void* pTextureSet;
+    void* GetTextureSet();
 };
 
-void* TESLandTexture_GetTextureSet(TESLandTexture* self) {
-    return self->pTextureSet;
+void* TESLandTexture::GetTextureSet() {
+    return pTextureSet;
 }
 }   // namespace ns_TESLandTexture_GetTextureSet
 
@@ -5186,10 +5191,11 @@ struct BGSTerrainNode {
     uint64_t pParent;
     uint64_t unk40;
     uint16_t sBaseCellX;
+    unsigned int GetX();
 };
 
-unsigned int BGSTerrainNode_GetX(BGSTerrainNode* self) {
-    return self->sBaseCellX;
+unsigned int BGSTerrainNode::GetX() {
+    return sBaseCellX;
 }
 }   // namespace ns_BGSTerrainNode_GetX
 
@@ -5207,10 +5213,11 @@ struct BGSTerrainNode {
     uint64_t unk40;
     uint16_t sBaseCellX;
     uint16_t sBaseCellY;
+    unsigned int GetY();
 };
 
-unsigned int BGSTerrainNode_GetY(BGSTerrainNode* self) {
-    return self->sBaseCellY;
+unsigned int BGSTerrainNode::GetY() {
+    return sBaseCellY;
 }
 }   // namespace ns_BGSTerrainNode_GetY
 
@@ -5276,10 +5283,11 @@ struct BSMultiBoundAABB {
     uint64_t unk10;
     uint64_t unk18;
     uint8_t unk20;
+    void* QCenter();
 };
 
-void* BSMultiBoundAABB_QCenter(BSMultiBoundAABB* self) {
-    return &self->unk20;
+void* BSMultiBoundAABB::QCenter() {
+    return &unk20;
 }
 }   // namespace ns_BSMultiBoundAABB_QCenter
 
@@ -5293,10 +5301,11 @@ struct BSMultiBoundAABB {
     uint64_t unk20;
     uint64_t unk28;
     uint8_t unk30;
+    void* QHalfExtents();
 };
 
-void* BSMultiBoundAABB_QHalfExtents(BSMultiBoundAABB* self) {
-    return &self->unk30;
+void* BSMultiBoundAABB::QHalfExtents() {
+    return &unk30;
 }
 }   // namespace ns_BSMultiBoundAABB_QHalfExtents
 
@@ -5360,15 +5369,16 @@ struct NiBound
 	unsigned int u4;
 	unsigned int m_kCenter_z;
 	float m_fRadius;
+    void SetCenterAndRadius(NiPoint3* apArg1, float afArg2);
 };
 
-void NiBound_SetCenterAndRadius(NiBound* apThis, NiPoint3* apArg1, float afArg2)
+void NiBound::SetCenterAndRadius(NiPoint3* apArg1, float afArg2)
 {
-	apThis->u0 = apArg1->u0;
-	apThis->u4 = apArg1->u4;
+	u0 = apArg1->u0;
+	u4 = apArg1->u4;
 	unsigned int v0 = apArg1->z;
-	apThis->m_kCenter_z = v0;
-	apThis->m_fRadius = afArg2;
+	m_kCenter_z = v0;
+	m_fRadius = afArg2;
 }
 }   // namespace ns_NiBound_SetCenterAndRadius
 
@@ -5411,10 +5421,11 @@ struct TESLandTexture {
     uint64_t unk10;
     uint64_t unk18;
     void* pTextureSet;
+    void SetTextureSet(void* value);
 };
 
-void TESLandTexture_SetTextureSet(TESLandTexture* self, void* value) {
-    self->pTextureSet = value;
+void TESLandTexture::SetTextureSet(void* value) {
+    pTextureSet = value;
 }
 }   // namespace ns_TESLandTexture_SetTextureSet
 

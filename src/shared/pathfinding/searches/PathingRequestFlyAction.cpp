@@ -873,9 +873,10 @@ namespace ns_PathingRequestFlyAction_QActionFailedIdle {
 struct PathingRequestFlyAction {
     char m_pad_0x0[0x188];
     void* pFormActionFailed;
+    void* QActionFailedIdle();
 };
 
-void* PathingRequestFlyAction_QActionFailedIdle(PathingRequestFlyAction* self) { return self->pFormActionFailed; }
+void* PathingRequestFlyAction::QActionFailedIdle() { return pFormActionFailed; }
 }   // namespace ns_PathingRequestFlyAction_QActionFailedIdle
 
 // @f4 0x140793c70
@@ -883,9 +884,10 @@ namespace ns_PathingRequestFlyAction_QActionIdle {
 struct PathingRequestFlyAction {
     char m_pad_0x0[0x180];
     void* pFormAction;
+    void* QActionIdle();
 };
 
-void* PathingRequestFlyAction_QActionIdle(PathingRequestFlyAction* self) { return self->pFormAction; }
+void* PathingRequestFlyAction::QActionIdle() { return pFormAction; }
 }   // namespace ns_PathingRequestFlyAction_QActionIdle
 
 // @f4 0x140793c80
@@ -893,15 +895,18 @@ namespace ns_PathingRequestFlyAction_QEntryIdle {
 struct PathingRequestFlyAction {
     char m_pad_0x0[0x178];
     void* pFormEntry;
+    void* QEntryIdle();
 };
 
-void* PathingRequestFlyAction_QEntryIdle(PathingRequestFlyAction* self) { return self->pFormEntry; }
+void* PathingRequestFlyAction::QEntryIdle() { return pFormEntry; }
 }   // namespace ns_PathingRequestFlyAction_QEntryIdle
 
 // @f4 0x140793c90
 namespace ns_PathingRequestFlyAction_QTarget {
-struct PathingRequestFlyAction { char m_pad[1]; };
-PathingRequestFlyAction* PathingRequestFlyAction_QTarget(PathingRequestFlyAction* self) { return (PathingRequestFlyAction*)(self + 0x164); }
+    struct PathingRequestFlyAction { char m_pad[1];
+    PathingRequestFlyAction* QTarget();
+};
+PathingRequestFlyAction* PathingRequestFlyAction::QTarget() { return (PathingRequestFlyAction*)(this + 0x164); }
 }   // namespace ns_PathingRequestFlyAction_QTarget
 
 // @f4 0x142a66250

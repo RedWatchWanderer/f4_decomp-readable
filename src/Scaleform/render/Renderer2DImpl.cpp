@@ -1369,15 +1369,16 @@ struct Renderer2DImpl
     void* registry;             // 0x50
     char pad058[0xe28 - 0x58];
     Viewport settings;   // 0xE28
+    void BeginDisplay(const Handle* handle, const Viewport* settings);
 };
 
 void Scaleform_Render_HAL_BeginDisplay(void* registry, Handle handle);
 
 // Registers the handle and stores the settings block.
-void Scaleform_Render_Renderer2DImpl_BeginDisplay(Renderer2DImpl* owner, const Handle* handle, const Viewport* settings)
+void Renderer2DImpl::BeginDisplay(const Handle* handle, const Viewport* settings)
 {
-    Scaleform_Render_HAL_BeginDisplay(owner->registry, *handle);
-    owner->settings = *settings;
+    Scaleform_Render_HAL_BeginDisplay(registry, *handle);
+    this->settings = *settings;
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_BeginDisplay
 
@@ -1418,15 +1419,16 @@ struct Renderer2DImpl
 	unsigned __int64 u50;
 	char pad58[0xcf0];
 	MatrixPool kd48;
+    void EndDisplay();
 };
 
 void Scaleform_Render_HAL_EndDisplay(unsigned __int64);
 void Scaleform_Render_MatrixPoolImpl_MatrixPool_MemorySqueeze(void*, unsigned int);
 
-void Scaleform_Render_Renderer2DImpl_EndDisplay(Renderer2DImpl* apThis)
+void Renderer2DImpl::EndDisplay()
 {
-	Scaleform_Render_HAL_EndDisplay(apThis->u50);
-	Scaleform_Render_MatrixPoolImpl_MatrixPool_MemorySqueeze(&apThis->kd48, 0);
+	Scaleform_Render_HAL_EndDisplay(u50);
+	Scaleform_Render_MatrixPoolImpl_MatrixPool_MemorySqueeze(&kd48, 0);
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_EndDisplay
 

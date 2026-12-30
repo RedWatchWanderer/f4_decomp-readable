@@ -136,6 +136,7 @@ struct HolotapeDataManager
     Object4* HolotapesDataA_pBuffer;
     uint8_t pad18[0x8];
     int HolotapesDataA_iSize;
+    bool QueryHolotapeData(BSFixedString* astrKey, void* val, Tag);
 };
 
 struct BSFixedString
@@ -156,17 +157,17 @@ struct Object4
 
 extern "C" void BSFixedString_operator_assign(void*, void*);
 
-bool HolotapeDataManager_QueryHolotapeData(HolotapeDataManager* apThis, BSFixedString* astrKey, void* val, Tag)
+bool HolotapeDataManager::QueryHolotapeData(BSFixedString* astrKey, void* val, Tag)
 {
     int value;
     Object4* value2;
     void* value3;
     int cur = 0;
     Object3* cur2;
-    value = apThis->HolotapesDataA_iSize;
+    value = HolotapesDataA_iSize;
     if (value != 0)
     {
-        value2 = apThis->HolotapesDataA_pBuffer;
+        value2 = HolotapesDataA_pBuffer;
         value3 = astrKey->pData;
         cur2 = (Object3*)value2;
         do

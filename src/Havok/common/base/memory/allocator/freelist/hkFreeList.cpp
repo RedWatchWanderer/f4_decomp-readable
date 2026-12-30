@@ -71,24 +71,25 @@ struct hkFreeList
     uint8_t pad50[0x10];
     void* m60; // +0x60
     void* m68; // +0x68
+    void freeAllMemory();
 };
 
 void hkFreeList_freeBlocks(hkFreeList*, void*);
 
-void hkFreeList_freeAllMemory(hkFreeList* apArg1)
+void hkFreeList::freeAllMemory()
 {
-    hkFreeList_freeBlocks(apArg1, apArg1->m18);
-    void* value = apArg1->m20;
-    apArg1->m18 = 0;
-    hkFreeList_freeBlocks(apArg1, value);
-    apArg1->m20 = 0;
-    apArg1->m0 = 0;
-    apArg1->m28 = 0;
-    apArg1->m68 = 0;
-    apArg1->m60 = 0;
-    apArg1->m40 = 0;
-    apArg1->m48 = 0;
-    apArg1->m10 = 0;
+    hkFreeList_freeBlocks(this, m18);
+    void* value = m20;
+    m18 = 0;
+    hkFreeList_freeBlocks(this, value);
+    m20 = 0;
+    m0 = 0;
+    m28 = 0;
+    m68 = 0;
+    m60 = 0;
+    m40 = 0;
+    m48 = 0;
+    m10 = 0;
 }
 }   // namespace ns_hkFreeList_freeAllMemory
 
@@ -348,14 +349,15 @@ struct hkFreeList
 {
     uint8_t pad0[0x20];
     void* m20; // +0x20
+    void freeAllFreeBlocks();
 };
 
 void hkFreeList_freeBlocks(hkFreeList*, void*);
 
-void hkFreeList_freeAllFreeBlocks(hkFreeList* apArg1)
+void hkFreeList::freeAllFreeBlocks()
 {
-    hkFreeList_freeBlocks(apArg1, apArg1->m20);
-    apArg1->m20 = 0;
+    hkFreeList_freeBlocks(this, m20);
+    m20 = 0;
 }
 }   // namespace ns_hkFreeList_freeAllFreeBlocks
 

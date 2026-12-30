@@ -400,22 +400,23 @@ struct DialogueItem
     void *pTopic;
     void *pQuest;
     TESObjectREFR *pSpeaker;
+    void RunResult(uint32_t action, bool enabled);
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t *id, TESObjectREFR *form);
 void TESTopicInfo_RunResult(void *target, uint32_t action, uint32_t *id, bool enabled);
 
-void DialogueItem_RunResult(DialogueItem *object, uint32_t action, bool enabled)
+void DialogueItem::RunResult(uint32_t action, bool enabled)
 {
-    if (object->pInfo) {
-        TESObjectREFR *form = object->pSpeaker;
+    if (pInfo) {
+        TESObjectREFR *form = pSpeaker;
         uint32_t id;
         if (form && !(form->m_uiRefCount & 0x3ff))
             id = BSUntypedPointerHandle_21_5_hNull;
         else
             BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&id, form);
-        TESTopicInfo_RunResult(object->pInfo, action, &id, enabled);
+        TESTopicInfo_RunResult(pInfo, action, &id, enabled);
     }
 }
 }   // namespace ns_DialogueItem_RunResult
@@ -496,14 +497,15 @@ struct DialogueItem {
     void** lResponses_pBuffer;
     void* reserved;
     unsigned lResponses_iSize;
+    int GetDialogueResponseIndex(void* target);
 };
 
-int DialogueItem_GetDialogueResponseIndex(DialogueItem* self, void* target) {
+int DialogueItem::GetDialogueResponseIndex(void* target) {
     int found = -1;
-    for (unsigned i = 0; i < self->lResponses_iSize; i++) {
+    for (unsigned i = 0; i < lResponses_iSize; i++) {
         if (found != -1)
             break;
-        if (self->lResponses_pBuffer[i] == target)
+        if (lResponses_pBuffer[i] == target)
             found = i;
     }
     return found == -1 ? 0 : found;

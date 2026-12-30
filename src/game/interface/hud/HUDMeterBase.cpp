@@ -143,14 +143,15 @@ struct HUDMeterBase
 {
 	char pad00[0x1b0];
 	Member1b0_Object k1b0;
+    void SetMeterPercent(float afArg1);
 };
 
 extern char str_Percent[];
 void BSGFxObject_SetMemberFloat(void*, void*, float);
 
-void HUDMeterBase_SetMeterPercent(HUDMeterBase* apThis, float afArg1)
+void HUDMeterBase::SetMeterPercent(float afArg1)
 {
-	BSGFxObject_SetMemberFloat(&apThis->k1b0, str_Percent, afArg1 * 0.01f);
+	BSGFxObject_SetMemberFloat(&k1b0, str_Percent, afArg1 * 0.01f);
 }
 }   // namespace ns_HUDMeterBase_SetMeterPercent
 
@@ -162,12 +163,13 @@ void BSGFxObject_SetMemberFloat(void* target, const char* name, float value);  /
 struct HUDMeterBase {
     char unk000[0x308];
     char* OptionalBarMC;  // 308
+    void SetBackgroundPercent(float percent);
 };
 
 // src: reasoned name. Shows the percentage as a fraction on the display's "Percent" member, if there is a display.
-void HUDMeterBase_SetBackgroundPercent(HUDMeterBase* owner, float percent)
+void HUDMeterBase::SetBackgroundPercent(float percent)
 {
-    char* display = owner->OptionalBarMC;
+    char* display = OptionalBarMC;
     if (display) {
         BSGFxObject_SetMemberFloat(display + 8, "Percent", percent * 0.01f);
     }

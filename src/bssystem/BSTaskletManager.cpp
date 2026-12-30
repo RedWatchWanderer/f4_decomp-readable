@@ -576,13 +576,14 @@ extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* semaphore,
 struct BSCountedSemaphore {
     void* hSemaphore;             // 00
     volatile long count;      // 08
+    void Signal();
 };
 
 // src: Windows import (ReleaseSemaphore); releases one unit of the semaphore and counts it. Name unknown.
-void BSCountedSemaphore_Signal(BSCountedSemaphore* semaphore)
+void BSCountedSemaphore::Signal()
 {
-    if (ReleaseSemaphore(semaphore->hSemaphore, 1, 0)) {
-        _InterlockedIncrement(&semaphore->count);
+    if (ReleaseSemaphore(hSemaphore, 1, 0)) {
+        _InterlockedIncrement(&count);
     }
 }
 }   // namespace ns_BSCountedSemaphore_Signal

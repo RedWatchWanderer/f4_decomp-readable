@@ -19,22 +19,23 @@ struct BSGameSound
 {
     uint8_t unknown000[0x98];
     uint32_t uiStateFlags;
+    bool OpenResult(bool enable);
 };
 
-bool BSGameSound_OpenResult(BSGameSound* object, bool enable)
+bool BSGameSound::OpenResult(bool enable)
 {
-    uint32_t flags = object->uiStateFlags;
+    uint32_t flags = uiStateFlags;
     if (enable)
         flags |= 8;
     else
         flags &= 0xfffffff7;
     flags &= 0xfffffffe;
     flags |= 4;
-    object->uiStateFlags = flags;
+    uiStateFlags = flags;
     if (!enable)
     {
         flags |= 0x400;
-        object->uiStateFlags = flags;
+        uiStateFlags = flags;
     }
     return enable;
 }
@@ -677,12 +678,13 @@ struct BSGameSound
     virtual void vf16();
     virtual void vf17();
     virtual void vf18();
+    void Play();
 };
 
 
-void BSGameSound_Play(BSGameSound* apArg1)
+void BSGameSound::Play()
 {
-    apArg1->vf18();
+    vf18();
 }
 }   // namespace ns_BSGameSound_Play
 
@@ -833,13 +835,15 @@ public:
     virtual void Slot20();
     char unk08[0x90];
     unsigned int uiStateFlags;  // 98
+public:
+    void Stop();
 };
 
 // src: reasoned; clears flag 0x2000 and calls vtable slot 20. Name unknown.
-void BSGameSound_Stop(BSGameSound* sound)
+void BSGameSound::Stop()
 {
-    sound->uiStateFlags &= ~0x2000u;
-    sound->Slot20();
+    uiStateFlags &= ~0x2000u;
+    Slot20();
 }
 }   // namespace ns_BSGameSound_Stop
 
@@ -871,12 +875,13 @@ struct BSGameSound
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
+    void StartSyncedPlayback();
 };
 
 
-void BSGameSound_StartSyncedPlayback(BSGameSound* apArg1)
+void BSGameSound::StartSyncedPlayback()
 {
-    apArg1->vf21();
+    vf21();
 }
 }   // namespace ns_BSGameSound_StartSyncedPlayback
 
@@ -909,12 +914,13 @@ struct BSGameSound
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
+    void StopSyncedPlayback();
 };
 
 
-void BSGameSound_StopSyncedPlayback(BSGameSound* apArg1)
+void BSGameSound::StopSyncedPlayback()
 {
-    apArg1->vf22();
+    vf22();
 }
 }   // namespace ns_BSGameSound_StopSyncedPlayback
 
@@ -1074,13 +1080,15 @@ public:
     virtual void Slot27();
     char unk08[0x34];
     NiPoint3 BackupPosition;  // 3c
+public:
+    void SetEmitterPosition(const NiPoint3* position);
 };
 
 // src: reasoned; stores the position and calls vtable slot 27 to apply it. Name unknown.
-void BSGameSound_SetEmitterPosition(BSGameSound* sound, const NiPoint3* position)
+void BSGameSound::SetEmitterPosition(const NiPoint3* position)
 {
-    sound->BackupPosition = *position;
-    sound->Slot27();
+    BackupPosition = *position;
+    Slot27();
 }
 }   // namespace ns_BSGameSound_SetEmitterPosition
 
@@ -1119,12 +1127,13 @@ struct BSGameSound
     virtual void vf26();
     virtual void vf27();
     virtual void vf28();
+    void GetEmitterPosition();
 };
 
 
-void BSGameSound_GetEmitterPosition(BSGameSound* apArg1)
+void BSGameSound::GetEmitterPosition()
 {
-    apArg1->vf28();
+    vf28();
 }
 }   // namespace ns_BSGameSound_GetEmitterPosition
 
@@ -1154,14 +1163,15 @@ struct BSGameSound
 {
     uint8_t unknown000[0x78];
     BSISoundOutputModel* pOutputModel;
+    float GetMaxDistance();
 };
 
 extern float real_7f7fffff;
 
-float BSGameSound_GetMaxDistance(BSGameSound* object)
+float BSGameSound::GetMaxDistance()
 {
-    if (object->pOutputModel != NULL && object->pOutputModel->unknown020())
-        return object->pOutputModel->unknown048()->unknown008();
+    if (pOutputModel != NULL && pOutputModel->unknown020())
+        return pOutputModel->unknown048()->unknown008();
     return real_7f7fffff;
 }
 }   // namespace ns_BSGameSound_GetMaxDistance
@@ -1751,9 +1761,10 @@ namespace ns_BSGameSound_IsEnvelopeLoopFast {
 struct BSGameSound {
     char m_pad_0x0[0x94];
     unsigned uiSoundTypeFlags;
+    unsigned IsEnvelopeLoopFast();
 };
 
-unsigned BSGameSound_IsEnvelopeLoopFast(BSGameSound* self) { return (self->uiSoundTypeFlags >> 12) & 1; }
+unsigned BSGameSound::IsEnvelopeLoopFast() { return (uiSoundTypeFlags >> 12) & 1; }
 }   // namespace ns_BSGameSound_IsEnvelopeLoopFast
 
 // @f4 0x141aefd50
@@ -1808,9 +1819,10 @@ namespace ns_BSGameSound_QFreqDirty {
 struct BSGameSound {
     char m_pad_0x0[0x98];
     unsigned uiStateFlags;
+    unsigned QFreqDirty();
 };
 
-unsigned BSGameSound_QFreqDirty(BSGameSound* self) { return (self->uiStateFlags >> 15) & 1; }
+unsigned BSGameSound::QFreqDirty() { return (uiStateFlags >> 15) & 1; }
 }   // namespace ns_BSGameSound_QFreqDirty
 
 // @f4 0x141aefdb0
@@ -1844,12 +1856,13 @@ struct BSGameSound
     virtual void vf22();
     virtual void vf23();
     virtual void vf24();
+    void RecalcAttenuationCurve();
 };
 
 
-void BSGameSound_RecalcAttenuationCurve(BSGameSound* apArg1)
+void BSGameSound::RecalcAttenuationCurve()
 {
-    apArg1->vf24();
+    vf24();
 }
 }   // namespace ns_BSGameSound_RecalcAttenuationCurve
 

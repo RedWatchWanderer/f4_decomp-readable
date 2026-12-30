@@ -2544,13 +2544,14 @@ namespace ns_BSDynamicObjectQueryManager_AddFadeNodeToLightTask_Execute {
 struct AddFadeNodeToLightTask {
     void* first;   // 00
     void* second;  // 08
+    void Execute();
 };
 void BSLight_AddFadeNode(void* first, void* second);
 
 // Calls BSLight_AddFadeNode with the object's two pointers.
-void BSDynamicObjectQueryManager_AddFadeNodeToLightTask_Execute(AddFadeNodeToLightTask* object)
+void AddFadeNodeToLightTask::Execute()
 {
-    BSLight_AddFadeNode(object->first, object->second);
+    BSLight_AddFadeNode(first, second);
 }
 }   // namespace ns_BSDynamicObjectQueryManager_AddFadeNodeToLightTask_Execute
 
@@ -2698,22 +2699,23 @@ struct JobData {
     char pad00[0x70];
     HeapArray DynamicObjectA;    // +0x70
     HeapArray DynamicBoundsA;  // +0x88
+    void Kill();
 };
 
 extern "C" void BSDynamicObjectQueryManager_DeferredTasks_Kill(void* self);
 
 // Frees the owner's record arrays.  src: reasoned name
-void BSDynamicObjectQueryManager_JobData_Kill(JobData* self)
+void JobData::Kill()
 {
-    HeapArray* primary = &self->DynamicObjectA;
-    BSDynamicObjectQueryManager_DeferredTasks_Kill(self);
+    HeapArray* primary = &DynamicObjectA;
+    BSDynamicObjectQueryManager_DeferredTasks_Kill(this);
 
     if (primary->allocator.data != NULL) {
         primary->allocator.Deallocate();
         primary->base.size = 0;
     }
 
-    HeapArray* secondary = &self->DynamicBoundsA;
+    HeapArray* secondary = &DynamicBoundsA;
     if (secondary->allocator.data != NULL) {
         secondary->allocator.Deallocate();
         secondary->base.size = 0;
@@ -3031,18 +3033,19 @@ struct JobData {
     void* DynamicBoundsA_pBuffer;         // 88
     char pad90[8];
     uint32_t DynamicBoundsA_iSize; // 98
+    void Reset();
 };
 void BSDynamicObjectQueryManager_DeferredTasks_Reset(JobData* object);
 
 // Runs BSDynamicObjectQueryManager_DeferredTasks_Reset, then zeroes the counts of the arrays that exist.
-void BSDynamicObjectQueryManager_JobData_Reset(JobData* object)
+void JobData::Reset()
 {
-    BSDynamicObjectQueryManager_DeferredTasks_Reset(object);
-    if (object->DynamicObjectA_pBuffer) {
-        object->DynamicObjectA_iSize = 0;
+    BSDynamicObjectQueryManager_DeferredTasks_Reset(this);
+    if (DynamicObjectA_pBuffer) {
+        DynamicObjectA_iSize = 0;
     }
-    if (object->DynamicBoundsA_pBuffer) {
-        object->DynamicBoundsA_iSize = 0;
+    if (DynamicBoundsA_pBuffer) {
+        DynamicBoundsA_iSize = 0;
     }
 }
 }   // namespace ns_BSDynamicObjectQueryManager_JobData_Reset

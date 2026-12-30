@@ -1404,12 +1404,13 @@ struct BSMemStorage
 {
     uint8_t unk00[0x30];
     uint64_t pBuffer; // 0x30
+    uint64_t QBuffer() const;
 };
 
 // Returns the 64-bit field at offset 0x30.
-uint64_t BSMemStorage_QBuffer(const BSMemStorage* object)
+uint64_t BSMemStorage::QBuffer() const
 {
-    return object->pBuffer;
+    return pBuffer;
 }
 }   // namespace ns_BSMemStorage_QBuffer
 

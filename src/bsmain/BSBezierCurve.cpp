@@ -59,13 +59,14 @@ struct BSBezierCurve
 {
 	char pad00[0x18];
 	Member18_Object k18;
+    void GenerateCurve(unsigned __int64 auiArg1, unsigned int auiArg2);
 };
 
 void GenerateCurveHelper_BSTArrayHeapAllocator(unsigned __int64, unsigned int, BSBezierCurve*, void*, BSBezierCurve*);
 
-void BSBezierCurve_GenerateCurve_BSTArray(BSBezierCurve* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
+void BSBezierCurve::GenerateCurve(unsigned __int64 auiArg1, unsigned int auiArg2)
 {
-	GenerateCurveHelper_BSTArrayHeapAllocator(auiArg1, (unsigned int)auiArg2, apThis, &apThis->k18, apThis);
+	GenerateCurveHelper_BSTArrayHeapAllocator(auiArg1, (unsigned int)auiArg2, this, &k18, this);
 }
 }   // namespace ns_BSBezierCurve_GenerateCurve_BSTArray
 
@@ -77,13 +78,14 @@ struct BSBezierCurve
 {
 	char pad00[0x18];
 	Member18_Object k18;
+    void GenerateCurve(unsigned __int64 auiArg1, unsigned int auiArg2);
 };
 
 void GenerateCurveHelper_BSScrapArrayAllocator(unsigned __int64, unsigned int, BSBezierCurve*, void*, BSBezierCurve*);
 
-void BSBezierCurve_GenerateCurve_BSScrapArray(BSBezierCurve* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
+void BSBezierCurve::GenerateCurve(unsigned __int64 auiArg1, unsigned int auiArg2)
 {
-	GenerateCurveHelper_BSScrapArrayAllocator(auiArg1, (unsigned int)auiArg2, apThis, &apThis->k18, apThis);
+	GenerateCurveHelper_BSScrapArrayAllocator(auiArg1, (unsigned int)auiArg2, this, &k18, this);
 }
 }   // namespace ns_BSBezierCurve_GenerateCurve_BSScrapArray
 
@@ -209,13 +211,14 @@ struct BSBezierCurve
 {
     BSTArray<NiPoint3, BSTArrayHeapAllocator> PointsA;
     BSTArray<BSBezierCurveSample, BSTArrayHeapAllocator> SamplesA;
+    float QApproximateLength();
 };
 
 // BSBezierCurve::QApproximateLength  // src: PDB 1.10.155
-float BSBezierCurve_QApproximateLength(BSBezierCurve* curve)
+float BSBezierCurve::QApproximateLength()
 {
-    if (curve->SamplesA.size != 0)
-        return ((BSBezierCurveSample*)curve->SamplesA.data)[curve->SamplesA.size - 1].fApproximateDistance;
+    if (SamplesA.size != 0)
+        return ((BSBezierCurveSample*)SamplesA.data)[SamplesA.size - 1].fApproximateDistance;
 
     return 0.0f;
 }

@@ -119,14 +119,15 @@ struct Pool {
     uint32_t usedCount;         // 0x14
     uint32_t totalBytes;        // 0x18
     uint32_t elementSize;       // 0x1c
+    void AddPageExternal(BlockPage* page);
 };
 
 // BSSmallBlockAllocatorUtil_Pool_AddPageExternal
-void BSSmallBlockAllocatorUtil_Pool_AddPageExternal(Pool* pool, BlockPage* page)
+void Pool::AddPageExternal(BlockPage* page)
 {
     page->pLeft = 0;
     page->pRight = 0;
-    uint32_t size = pool->elementSize;
+    uint32_t size = elementSize;
     uint32_t remaining = 0x1fe0;
     char* element = (char*)page - 0x1fe0;
     void* last = 0;
@@ -141,21 +142,21 @@ void BSSmallBlockAllocatorUtil_Pool_AddPageExternal(Pool* pool, BlockPage* page)
     page->count = count;
     page->total = count;
     page->pBlocks = last;
-    pool->freeCount += count;
-    pool->usedCount += page->count - count;
-    pool->totalBytes += 0x2000;
-    if (pool->head) {
-        page->pRight = pool->head;
-        page->pLeft = pool->head->pLeft;
-        pool->head->pLeft->pRight = page;
-        pool->head->pLeft = page;
+    freeCount += count;
+    usedCount += page->count - count;
+    totalBytes += 0x2000;
+    if (head) {
+        page->pRight = head;
+        page->pLeft = head->pLeft;
+        head->pLeft->pRight = page;
+        head->pLeft = page;
     } else {
         page->pRight = page;
         page->pLeft = page;
     }
-    pool->head = page;
-    if (!pool->tail)
-        pool->tail = page;
+    head = page;
+    if (!tail)
+        tail = page;
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_Pool_AddPageExternal
 
@@ -451,12 +452,13 @@ struct UserPoolBase {
     void* unk00;     // 00
     char part[0x20]; // 08
     void* owner;     // 28
+    void* BaseAllocate();
 };
 
 // src: reasoned; BSSmallBlockAllocator_AllocateFromPool on the owner with the +8 part and true. Name unknown.
-void* BSSmallBlockAllocatorUtil_UserPoolBase_BaseAllocate(UserPoolBase* object)
+void* UserPoolBase::BaseAllocate()
 {
-    return BSSmallBlockAllocator_AllocateFromPool(object->owner, object->part, true);
+    return BSSmallBlockAllocator_AllocateFromPool(owner, part, true);
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_UserPoolBase_BaseAllocate
 
@@ -468,12 +470,13 @@ void* BSSmallBlockAllocator_DeallocateToUserPool(void* owner, void* object, void
 struct UserPoolBase {
     char unk00[0x28];
     void* owner;     // 28
+    void* BaseDeallocate(void* value);
 };
 
 // src: reasoned; BSSmallBlockAllocator_DeallocateToUserPool on the owner with this object and the value. Name unknown.
-void* BSSmallBlockAllocatorUtil_UserPoolBase_BaseDeallocate(UserPoolBase* object, void* value)
+void* UserPoolBase::BaseDeallocate(void* value)
 {
-    return BSSmallBlockAllocator_DeallocateToUserPool(object->owner, object, value);
+    return BSSmallBlockAllocator_DeallocateToUserPool(owner, this, value);
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_UserPoolBase_BaseDeallocate
 

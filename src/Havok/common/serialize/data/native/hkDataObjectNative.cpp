@@ -579,6 +579,7 @@ struct hkDataWorldNative
 {
     char pad0[0x10];
     void* m_reg; // +0x10
+    void setClassRegistry(void* apArg2);
 };
 
 struct HkReferencedObject
@@ -624,17 +625,17 @@ static inline void HkRemoveReference(void* __restrict p)
     }
 }
 
-void hkDataWorldNative_setClassRegistry(hkDataWorldNative* apArg1, void* apArg2)
+void hkDataWorldNative::setClassRegistry(void* apArg2)
 {
     if (0 != apArg2)
     {
         HkAddReference(apArg2);
     }
-    if (0 != (&apArg1->m_reg)[0])
+    if (0 != (&m_reg)[0])
     {
-        HkRemoveReference((&apArg1->m_reg)[0]);
+        HkRemoveReference((&m_reg)[0]);
     }
-    (&apArg1->m_reg)[0] = apArg2;
+    (&m_reg)[0] = apArg2;
 }
 }   // namespace ns_hkDataWorldNative_setClassRegistry
 
@@ -646,6 +647,7 @@ struct hkDataWorldNative
 {
     uint8_t pad0[0x18];
     void* m_vtable; // +0x18
+    void setVtableRegistry(void* apArg2);
 };
 
 struct HkReferencedObject
@@ -691,17 +693,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkDataWorldNative_setVtableRegistry(hkDataWorldNative* apArg1, void* apArg2)
+void hkDataWorldNative::setVtableRegistry(void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->m_vtable)
+    if (m_vtable)
     {
-        HkRemoveReference(apArg1->m_vtable);
+        HkRemoveReference(m_vtable);
     }
-    apArg1->m_vtable = apArg2;
+    m_vtable = apArg2;
 }
 }   // namespace ns_hkDataWorldNative_setVtableRegistry
 
@@ -2480,13 +2482,14 @@ struct hkDataClassNative
 {
     uint8_t pad0[0x18];
     void* m_world; // +0x18
+    void fillMemberInfo(void* apArg2, void* apArg3);
 };
 
 void hkDataClassNative_fillMemberInfo_hkDataClassImpl(hkDataClassNative*, void*, void*, void*);
 
-void hkDataClassNative_fillMemberInfo_hkDataObjectNative(hkDataClassNative* apArg1, void* apArg2, void* apArg3)
+void hkDataClassNative::fillMemberInfo(void* apArg2, void* apArg3)
 {
-    hkDataClassNative_fillMemberInfo_hkDataClassImpl(apArg1, apArg1->m_world, apArg2, apArg3);
+    hkDataClassNative_fillMemberInfo_hkDataClassImpl(this, m_world, apArg2, apArg3);
 }
 }   // namespace ns_hkDataClassNative_fillMemberInfo_hkDataObjectNative
 

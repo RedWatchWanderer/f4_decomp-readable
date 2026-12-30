@@ -229,16 +229,17 @@ struct hkbVariableBindingSet
     int count;
     uint8_t unknown01c[0x4];
     int m_indexOfBindingToEnable;
+    void removeAllBindings();
 };
 
-void hkbVariableBindingSet_removeAllBindings(hkbVariableBindingSet* object)
+void hkbVariableBindingSet::removeAllBindings()
 {
-    Binding* bindings = object->bindings;
-    int count = object->count;
+    Binding* bindings = this->bindings;
+    int count = this->count;
     for (int index = count - 1; index >= 0; --index)
         bindings[index].unknown000.~hkStringPtr();
-    object->m_indexOfBindingToEnable = -1;
-    object->count = 0;
+    m_indexOfBindingToEnable = -1;
+    this->count = 0;
 }
 }   // namespace ns_hkbVariableBindingSet_removeAllBindings
 

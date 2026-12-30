@@ -205,12 +205,13 @@ namespace ns_ImageSpaceShaderParam_SetPixelConstant_3 {
 struct ImageSpaceShaderParam {
     char pad00[0x40];
     uint32_t* pfPixelConstantGroup;  // 40
+    void SetPixelConstant(int32_t row, const void* source, int32_t size);
 };
 
 // Copies size bytes into the data at row index (4 values per row).
-void ImageSpaceShaderParam_SetPixelConstant_3(ImageSpaceShaderParam* object, int32_t row, const void* source, int32_t size)
+void ImageSpaceShaderParam::SetPixelConstant(int32_t row, const void* source, int32_t size)
 {
-    memcpy(&object->pfPixelConstantGroup[row * 4], source, size);
+    memcpy(&pfPixelConstantGroup[row * 4], source, size);
 }
 }   // namespace ns_ImageSpaceShaderParam_SetPixelConstant_3
 
@@ -220,12 +221,13 @@ extern bool BSShaderManager_bSLIMode;
 struct ImageSpaceShaderParam {
     char pad00[0xc];
     bool bClear;  // 0C
+    void SetBlurClearMode();
 };
 
 // Copies the global flag at 0x146721acb into the object's flag at +0xc.
-void ImageSpaceShaderParam_SetBlurClearMode(ImageSpaceShaderParam* object)
+void ImageSpaceShaderParam::SetBlurClearMode()
 {
-    object->bClear = BSShaderManager_bSLIMode != 0;
+    bClear = BSShaderManager_bSLIMode != 0;
 }
 }   // namespace ns_ImageSpaceShaderParam_SetBlurClearMode
 

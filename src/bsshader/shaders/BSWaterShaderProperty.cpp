@@ -89,15 +89,16 @@ struct BSWaterShaderProperty {
     char pad00[0x70];
     uint32_t a;  // 70
     uint32_t b;  // 74
+    void CopyMembers(BSWaterShaderProperty* other);
 };
 void BSShaderProperty_CopyMembers(BSWaterShaderProperty* object, BSWaterShaderProperty* other);
 
 // Copies through BSShaderProperty_CopyMembers, then the two values at +0x70.
-void BSWaterShaderProperty_CopyMembers(BSWaterShaderProperty* object, BSWaterShaderProperty* other)
+void BSWaterShaderProperty::CopyMembers(BSWaterShaderProperty* other)
 {
-    BSShaderProperty_CopyMembers(object, other);
-    other->a = object->a;
-    other->b = object->b;
+    BSShaderProperty_CopyMembers(this, other);
+    other->a = a;
+    other->b = b;
 }
 }   // namespace ns_BSWaterShaderProperty_CopyMembers
 
@@ -1073,10 +1074,11 @@ struct BSWaterShaderMaterial {
     uint64_t unk30;
     uint64_t spStaticReflectionMap;
     void* spNormalMap01;
+    void* QNormalTexture01();
 };
 
-void* BSWaterShaderMaterial_QNormalTexture01(BSWaterShaderMaterial* self) {
-    return self->spNormalMap01;
+void* BSWaterShaderMaterial::QNormalTexture01() {
+    return spNormalMap01;
 }
 }   // namespace ns_BSWaterShaderMaterial_QNormalTexture01
 
@@ -1121,10 +1123,11 @@ struct BSWaterShaderProperty {
     uint64_t pFadeNode;
     uint64_t pEffectData;
     void* pMaterial;
+    void* QWaterShaderMaterial();
 };
 
-void* BSWaterShaderProperty_QWaterShaderMaterial(BSWaterShaderProperty* self) {
-    return self->pMaterial;
+void* BSWaterShaderProperty::QWaterShaderMaterial() {
+    return pMaterial;
 }
 }   // namespace ns_BSWaterShaderProperty_QWaterShaderMaterial
 

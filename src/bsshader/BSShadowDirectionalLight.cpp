@@ -317,9 +317,10 @@ namespace ns_BSShaderAccumulator_SetDepthPassIndex {
 struct BSShaderAccumulator {
     char m_pad_0x0[0x580];
     int uiDepthPassIndex;
+    void SetDepthPassIndex(int v);
 };
 
-void BSShaderAccumulator_SetDepthPassIndex(BSShaderAccumulator* self, int v) { self->uiDepthPassIndex = v; }
+void BSShaderAccumulator::SetDepthPassIndex(int v) { uiDepthPassIndex = v; }
 }   // namespace ns_BSShaderAccumulator_SetDepthPassIndex
 
 // @f4 0x1428cd260
@@ -327,9 +328,10 @@ namespace ns_NiCullingProcess_SetIgnorePreprocess {
 struct NiCullingProcess {
     char m_pad_0x0[0x11e];
     unsigned char bIgnorePreprocess;
+    void SetIgnorePreprocess(unsigned char v);
 };
 
-void NiCullingProcess_SetIgnorePreprocess(NiCullingProcess* self, unsigned char v) { self->bIgnorePreprocess = v; }
+void NiCullingProcess::SetIgnorePreprocess(unsigned char v) { bIgnorePreprocess = v; }
 }   // namespace ns_NiCullingProcess_SetIgnorePreprocess
 
 // @f4 0x1428cd270
@@ -337,9 +339,10 @@ namespace ns_BSCullingProcess_SetRecurseToGeometry {
 struct BSCullingProcess {
     char m_pad_0x0[0x198];
     unsigned char bRecurseToGeometry;
+    void SetRecurseToGeometry(unsigned char v);
 };
 
-void BSCullingProcess_SetRecurseToGeometry(BSCullingProcess* self, unsigned char v) { self->bRecurseToGeometry = v; }
+void BSCullingProcess::SetRecurseToGeometry(unsigned char v) { bRecurseToGeometry = v; }
 }   // namespace ns_BSCullingProcess_SetRecurseToGeometry
 
 // @f4 0x1428cd280

@@ -175,20 +175,21 @@ struct hkDisplayMesh {
     void* m_meshAsTagfile_m_data;
     uint32_t m_meshAsTagfile_m_size;
     int32_t m_meshAsTagfile_m_capacityAndFlags;
+    void freeSerializedMeshData();
 };
 
-void hkDisplayMesh_freeSerializedMeshData(hkDisplayMesh* buffer)
+void hkDisplayMesh::freeSerializedMeshData()
 {
-    int32_t count = buffer->m_meshAsTagfile_m_capacityAndFlags;
-    buffer->m_meshAsTagfile_m_size = 0;
+    int32_t count = m_meshAsTagfile_m_capacityAndFlags;
+    m_meshAsTagfile_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
         Object* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->m_meshAsTagfile_m_data, bytes);
+        allocator->unk20(m_meshAsTagfile_m_data, bytes);
     }
-    buffer->m_meshAsTagfile_m_data = 0;
-    buffer->m_meshAsTagfile_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
+    m_meshAsTagfile_m_data = 0;
+    m_meshAsTagfile_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkDisplayMesh_freeSerializedMeshData
 

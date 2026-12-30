@@ -681,12 +681,13 @@ struct HUDNotificationsModel {
     char unk000[0x230];
     char key[0x10];   // 230
     bool CurrentSyncedXP_hasValue;      // 240
+    bool CanDisplayXPChange(const ExperienceModelData* value);
 };
 
 // src: reasoned name. True when the value is not required, or the matcher has a key equal to it.
-bool HUDNotificationsModel_CanDisplayXPChange(HUDNotificationsModel* matcher, const ExperienceModelData* value)
+bool HUDNotificationsModel::CanDisplayXPChange(const ExperienceModelData* value)
 {
-    return !value->ChangeData_SyncedXP || (matcher->CurrentSyncedXP_hasValue && XPChangeData_operator_eq(matcher->key, value));
+    return !value->ChangeData_SyncedXP || (CurrentSyncedXP_hasValue && XPChangeData_operator_eq(key, value));
 }
 }   // namespace ns_HUDNotificationsModel_CanDisplayXPChange
 
@@ -846,6 +847,7 @@ struct HUDNotificationsModel {
     uint8_t unk259[0x270 - 0x259];
     uint64_t ExperienceSoundCooldownTimer_EndTime;
     uint8_t ExperienceSoundCooldownTimer_IsActive;
+    void OnNextExperienceDisplayed(bool force);
 };
 
 extern uint8_t bCanPlayAnotherSoundIfAlreadyDisplaying_uValue_str;
@@ -853,12 +855,12 @@ extern uint32_t uDelayBeforePlayingXPSoundMS_uValue_str;
 extern uint64_t appTimer_uiLastTime;
 extern float real_3a83126f;
 
-void HUDNotificationsModel_OnNextExperienceDisplayed(HUDNotificationsModel* object, bool force)
+void HUDNotificationsModel::OnNextExperienceDisplayed(bool force)
 {
     if (force) {
         if (bCanPlayAnotherSoundIfAlreadyDisplaying_uValue_str != 0) {
-            if (object->ExperienceSoundCooldownTimer_IsActive != 0) {
-                uint64_t counter = object->ExperienceSoundCooldownTimer_EndTime;
+            if (ExperienceSoundCooldownTimer_IsActive != 0) {
+                uint64_t counter = ExperienceSoundCooldownTimer_EndTime;
                 if (appTimer_uiLastTime < counter)
                     return;
             }
@@ -866,12 +868,12 @@ void HUDNotificationsModel_OnNextExperienceDisplayed(HUDNotificationsModel* obje
             return;
         }
     }
-    if (object->ExperienceSoundDelayTimer_IsActive == 0 || object->ExperienceSoundDelayTimer_TimeRemaining <= 0.0f) {
+    if (ExperienceSoundDelayTimer_IsActive == 0 || ExperienceSoundDelayTimer_TimeRemaining <= 0.0f) {
         uint32_t ticks = uDelayBeforePlayingXPSoundMS_uValue_str;
-        object->ExperienceSoundDelayTimer_IsActive = 1;
+        ExperienceSoundDelayTimer_IsActive = 1;
         float seconds = (float)(int64_t)ticks * real_3a83126f;
-        object->ExperienceSoundDelayTimer_TimeRemaining = seconds;
-        object->ExperienceSoundDelayTimer_CountdownDuration = seconds;
+        ExperienceSoundDelayTimer_TimeRemaining = seconds;
+        ExperienceSoundDelayTimer_CountdownDuration = seconds;
     }
 }
 }   // namespace ns_HUDNotificationsModel_OnNextExperienceDisplayed
@@ -892,22 +894,23 @@ struct HUDNotificationsModel
     float ExperienceDisplayCooldownTimer_TimeRemaining;
     float ExperienceDisplayCooldownTimer_CountdownDuration;
     uint8_t ExperienceDisplayCooldownTimer_IsActive;
+    void SetSyncedXPUpdate(const float* values, unsigned int milliseconds);
 };
 
-void HUDNotificationsModel_SetSyncedXPUpdate(HUDNotificationsModel* self, const float* values, unsigned int milliseconds)
+void HUDNotificationsModel::SetSyncedXPUpdate(const float* values, unsigned int milliseconds)
 {
-    self->CurrentSyncedXP_AlignedBuffer__Val = values[0];
-    self->b = values[1];
-    self->c = values[2];
-    self->d = values[3];
+    CurrentSyncedXP_AlignedBuffer__Val = values[0];
+    b = values[1];
+    c = values[2];
+    d = values[3];
 
-    if (!self->CurrentSyncedXP_hasValue)
-        self->CurrentSyncedXP_hasValue = 1;
+    if (!CurrentSyncedXP_hasValue)
+        CurrentSyncedXP_hasValue = 1;
 
-    self->ExperienceDisplayCooldownTimer_IsActive = 1;
+    ExperienceDisplayCooldownTimer_IsActive = 1;
     float seconds = (float)(int64_t)milliseconds * real_3a83126f;
-    self->ExperienceDisplayCooldownTimer_TimeRemaining = seconds;
-    self->ExperienceDisplayCooldownTimer_CountdownDuration = seconds;
+    ExperienceDisplayCooldownTimer_TimeRemaining = seconds;
+    ExperienceDisplayCooldownTimer_CountdownDuration = seconds;
 }
 }   // namespace ns_HUDNotificationsModel_SetSyncedXPUpdate
 

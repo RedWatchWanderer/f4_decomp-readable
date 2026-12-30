@@ -125,21 +125,22 @@ struct CombatEventSource {
         result.found = result.entry != NULL;
         return result;
     }
+    bool NotifyInternal(void* argument);
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatHoldPositionAreaInvalidatedEvent(CombatEventSource* table, void* argument)
+bool CombatEventSource::NotifyInternal(void* argument)
 {
     bool called = false;
-    if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatHoldPositionAreaInvalidatedEvent_uiEventID)) > 0) {
-        ScopedLock guard(&table->lock);
+    if ((uiRegisteredEvents & (1 << CombatEventT_CombatHoldPositionAreaInvalidatedEvent_uiEventID)) > 0) {
+        ScopedLock guard(&lock);
 
         uint32_t key = CombatEventT_CombatHoldPositionAreaInvalidatedEvent_uiEventID;
-        uint32_t stamp = table->uiModifiedCount;
+        uint32_t stamp = uiModifiedCount;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
 
-        TableLookup found = table->find(key, hash);
+        TableLookup found = find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
             CallbackArray callbacks;
@@ -147,7 +148,7 @@ bool CombatEventSource_NotifyInternal_CombatHoldPositionAreaInvalidatedEvent(Com
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
-                if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatHoldPositionAreaInvalidatedEvent(table, callback)) {
+                if (uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatHoldPositionAreaInvalidatedEvent(this, callback)) {
                     callback->function(callback, argument);
                     called = true;
                 }

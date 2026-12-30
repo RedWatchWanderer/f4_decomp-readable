@@ -115,6 +115,7 @@ struct NiPSysGravityModifier
 	unsigned int u50;
 	unsigned int u54;
 	unsigned char m_bWorldAligned;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -133,18 +134,18 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void NiPSysGravityModifier_CopyMembers(NiPSysGravityModifier* apThis, Arg1* apArg1)
+void NiPSysGravityModifier::CopyMembers(Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
-	apArg1->u38 = apThis->u38;
-	apArg1->u3c = apThis->u3c;
-	apArg1->u40 = apThis->u40;
-	apArg1->u44 = apThis->u44;
-	apArg1->u48 = apThis->u48;
-	apArg1->u4c = apThis->u4c;
-	apArg1->u50 = apThis->u50;
-	apArg1->u54 = apThis->u54;
-	unsigned char u582 = apThis->m_bWorldAligned;
+	apArg1->u38 = u38;
+	apArg1->u3c = u3c;
+	apArg1->u40 = u40;
+	apArg1->u44 = u44;
+	apArg1->u48 = u48;
+	apArg1->u4c = u4c;
+	apArg1->u50 = u50;
+	apArg1->u54 = u54;
+	unsigned char u582 = m_bWorldAligned;
 	apArg1->u58 = (unsigned char)u582;
 }
 }   // namespace ns_NiPSysGravityModifier_CopyMembers
@@ -701,11 +702,12 @@ struct NiParticleInfo {
     unsigned char pad12;
     unsigned char pad13;
     float m_fLastUpdate;
+    float QLastUpdate();
 };
 
-float NiParticleInfo_QLastUpdate(NiParticleInfo* self)
+float NiParticleInfo::QLastUpdate()
 {
-    return self->m_fLastUpdate;
+    return m_fLastUpdate;
 }
 }   // namespace ns_NiParticleInfo_QLastUpdate
 

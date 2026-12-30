@@ -390,6 +390,7 @@ struct hkcdDynamicSimdTree {
     uint64_t unk270;
     uint64_t unk278;
     uint32_t unk280;
+    void clear(bool flag);
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
@@ -397,12 +398,12 @@ extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkcdSimdTree_clear(hkcdDynamicSimdTree* owner);
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-void hkcdDynamicSimdTree_clear(hkcdDynamicSimdTree* owner, bool flag)
+void hkcdDynamicSimdTree::clear(bool flag)
 {
-    hkcdSimdTree_clear(owner);
+    hkcdSimdTree_clear(this);
 
-    owner->unk130 = 0;
-    State* state = (State *)(&owner->state);
+    unk130 = 0;
+    State* state = (State *)(&this->state);
     state->count = 0;
 
     int32_t flags = (&state->flags)[0] & 0x3fffffff;
@@ -422,14 +423,14 @@ void hkcdDynamicSimdTree_clear(hkcdDynamicSimdTree* owner, bool flag)
     buffer[1] = 0;
 
     if (!flag) {
-        owner->arrayCount = 0;
-        owner->unk20 = 0;
+        arrayCount = 0;
+        unk20 = 0;
     }
 
-    for (int32_t i = 0; i < owner->arrayCount; i++)
-        owner->array[i] = 0;
+    for (int32_t i = 0; i < arrayCount; i++)
+        array[i] = 0;
 
-    owner->unk280 = 0;
+    unk280 = 0;
 }
 }   // namespace ns_hkcdDynamicSimdTree_clear
 

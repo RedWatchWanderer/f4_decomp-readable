@@ -2304,18 +2304,19 @@ struct Data
 	unsigned __int64 u14;
 	unsigned int fRange;
 	unsigned __int64 pCastingPerk;
+    void Initialize();
 };
 #pragma pack(pop)
 
-void SpellItem_Data_Initialize(Data* apThis)
+void Data::Initialize()
 {
-	apThis->iCostOverride = 0xffffffff;
-	apThis->eCastingType = 3;
-	apThis->u4 = 0;
-	apThis->fChargeTime = 0;
-	apThis->fRange = 0;
-	apThis->pCastingPerk = 0;
-	apThis->u14 = 5;
+	iCostOverride = 0xffffffff;
+	eCastingType = 3;
+	u4 = 0;
+	fChargeTime = 0;
+	fRange = 0;
+	pCastingPerk = 0;
+	u14 = 5;
 }
 }   // namespace ns_SpellItem_Data_Initialize
 
@@ -2327,10 +2328,11 @@ struct Data {
     uint64_t unk10;
     uint64_t unk18;
     void* pCastingPerk;
+    void* QCastingPerk();
 };
 
-void* SpellItem_Data_QCastingPerk(Data* self) {
-    return self->pCastingPerk;
+void* Data::QCastingPerk() {
+    return pCastingPerk;
 }
 }   // namespace ns_SpellItem_Data_QCastingPerk
 
@@ -2344,12 +2346,13 @@ struct Data
     int eSpellType;                       // 0x08
     int fChargeTime;                       // 0x0c
     int eCastingType;                       // 0x10
+    int QCastingType() const;
 };
 
 // Returns the value stored at offset 0x10 of the object.
-int SpellItem_Data_QCastingType(const Data* object)
+int Data::QCastingType() const
 {
-    return object->eCastingType;
+    return eCastingType;
 }
 }   // namespace ns_SpellItem_Data_QCastingType
 
@@ -2361,12 +2364,13 @@ struct Data {
     uint64_t unk00;
     uint32_t eSpellType;
     float fChargeTime;
+    float QChargeTime();
 };
 
 // Returns the float at offset 0x0c.
-float SpellItem_Data_QChargeTime(Data* self)
+float Data::QChargeTime()
 {
-    return self->fChargeTime;
+    return fChargeTime;
 }
 }   // namespace ns_SpellItem_Data_QChargeTime
 
@@ -2395,12 +2399,13 @@ struct Data
     int iCostOverride;                       // 0x00
     int iFlags;                       // 0x04
     int eSpellType;                       // 0x08
+    int QSpellType() const;
 };
 
 // Returns the stored value.
-int SpellItem_Data_QSpellType(const Data* slot)
+int Data::QSpellType() const
 {
-    return slot->eSpellType;
+    return eSpellType;
 }
 }   // namespace ns_SpellItem_Data_QSpellType
 
@@ -2411,12 +2416,13 @@ struct BGSEquipSlot
 {
     uint8_t unk00[0x38];
     uint32_t uiFlags;                 // 0x38
+    int32_t QUseAllParents() const;
 };
 
 // Reports whether the low flag bit is set.
-int32_t BGSEquipSlot_QUseAllParents(const BGSEquipSlot* self)
+int32_t BGSEquipSlot::QUseAllParents() const
 {
-    return self->uiFlags & 1;
+    return uiFlags & 1;
 }
 }   // namespace ns_BGSEquipSlot_QUseAllParents
 
@@ -2428,10 +2434,11 @@ struct Data {
     uint64_t unk10;
     uint64_t unk18;
     void* pCastingPerk;
+    void SetCastingPerk(void* value);
 };
 
-void SpellItem_Data_SetCastingPerk(Data* self, void* value) {
-    self->pCastingPerk = value;
+void Data::SetCastingPerk(void* value) {
+    pCastingPerk = value;
 }
 }   // namespace ns_SpellItem_Data_SetCastingPerk
 
@@ -2445,12 +2452,13 @@ struct Data
     int eSpellType;                       // 0x08
     int fChargeTime;                       // 0x0c
     int eCastingType;                       // 0x10
+    void SetCastingType(int depth);
 };
 
 // Records the depth the walk reached.
-void SpellItem_Data_SetCastingType(Data* node, int depth)
+void Data::SetCastingType(int depth)
 {
-    node->eCastingType = depth;
+    eCastingType = depth;
 }
 }   // namespace ns_SpellItem_Data_SetCastingType
 

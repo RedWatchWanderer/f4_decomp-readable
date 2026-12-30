@@ -13729,15 +13729,16 @@ struct TextField
 	unsigned __int64 ue0;
 	char pade8[0x14];
 	unsigned int ufc;
+    void AppendHtml(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4);
 };
 
 unsigned __int64 Scaleform_Render_Text_DocView_AppendHtml_char(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-void Scaleform_GFx_TextField_AppendHtml(TextField* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+void TextField::AppendHtml(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
-	unsigned __int64 r0 = Scaleform_Render_Text_DocView_AppendHtml_char(apThis->ue0, auiArg1, auiArg2, auiArg3, auiArg4);
+	unsigned __int64 r0 = Scaleform_Render_Text_DocView_AppendHtml_char(ue0, auiArg1, auiArg2, auiArg3, auiArg4);
 	unsigned __int64 v0 = r0;
-	apThis->ufc = apThis->ufc | 0x10000;
+	ufc = ufc | 0x10000;
 }
 }   // namespace ns_Scaleform_GFx_TextField_AppendHtml
 
@@ -14185,6 +14186,7 @@ struct ASVM
 {
 	char pad00[0x2d0];
 	MovieRoot* pMovieRoot;
+    unsigned __int64 GetHeap();
 };
 
 struct MovieRoot
@@ -14199,10 +14201,10 @@ struct MovieImpl
 	unsigned __int64 u40;
 };
 
-unsigned __int64 Scaleform_GFx_AS3_ASVM_GetHeap(ASVM* apThis)
+unsigned __int64 ASVM::GetHeap()
 {
 
-	return apThis->pMovieRoot->p10->u40;
+	return pMovieRoot->p10->u40;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ASVM_GetHeap
 
@@ -14211,9 +14213,10 @@ namespace ns_Scaleform_GFx_TextField_GetImageDescAssoc {
 struct TextField {
     char m_pad_0x0[0x120];
     void* m_value;
+    void* GetImageDescAssoc();
 };
 
-void* Scaleform_GFx_TextField_GetImageDescAssoc(TextField* self) { return self->m_value; }
+void* TextField::GetImageDescAssoc() { return m_value; }
 }   // namespace ns_Scaleform_GFx_TextField_GetImageDescAssoc
 
 // @f4 0x142412ae0
@@ -14221,9 +14224,10 @@ namespace ns_Scaleform_GFx_Text_EditorKit_GetInactiveSelectionBackgroundColor {
 struct EditorKit {
     char m_pad[0x98];
     int InactiveSelectionBkColor;
+    int GetInactiveSelectionBackgroundColor();
 };
 
-int Scaleform_GFx_Text_EditorKit_GetInactiveSelectionBackgroundColor(EditorKit* self) { return self->InactiveSelectionBkColor; }
+int EditorKit::GetInactiveSelectionBackgroundColor() { return InactiveSelectionBkColor; }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_GetInactiveSelectionBackgroundColor
 
 // @f4 0x142412af0
@@ -14231,9 +14235,10 @@ namespace ns_Scaleform_GFx_Text_EditorKit_GetInactiveSelectionTextColor {
 struct EditorKit {
     char m_pad[0x9c];
     int InactiveSelectionTextColor;
+    int GetInactiveSelectionTextColor();
 };
 
-int Scaleform_GFx_Text_EditorKit_GetInactiveSelectionTextColor(EditorKit* self) { return self->InactiveSelectionTextColor; }
+int EditorKit::GetInactiveSelectionTextColor() { return InactiveSelectionTextColor; }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_GetInactiveSelectionTextColor
 
 // @f4 0x142412b00
@@ -14299,6 +14304,7 @@ struct ASVM
 {
 	char pad00[0x2d0];
 	Type2_2d0* p2d0;
+    unsigned __int64 GetLog();
 };
 
 struct Local8
@@ -14331,10 +14337,10 @@ struct Result0
 Result0* Scaleform_GFx_StateBag_GetLog(void*, void*);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 
-unsigned __int64 Scaleform_GFx_AS3_ASVM_GetLog(ASVM* apThis)
+unsigned __int64 ASVM::GetLog()
 {
 	Local8 kLocal8;
-	Result0* log = Scaleform_GFx_StateBag_GetLog(&apThis->p2d0->p10->k10, &kLocal8);
+	Result0* log = Scaleform_GFx_StateBag_GetLog(&p2d0->p10->k10, &kLocal8);
 	unsigned __int64 v0 = kLocal8.u0;
 	unsigned __int64 v1 = log->u0;
 	if (v0)
@@ -15488,12 +15494,13 @@ struct SystemEx
 {
     uint8_t unknown000[0x28];
     A* unknown028;
+    void actionVerboseSet(uint32_t index, uint8_t value);
 };
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_actionVerboseSet(SystemEx* object, uint32_t index, uint8_t value)
+void SystemEx::actionVerboseSet(uint32_t index, uint8_t value)
 {
-    object->unknown028->unknown080->unknown2d0->unknown010->unknown220(value);
-    object->unknown028->unknown080->unknown020->unknown00c = value;
+    unknown028->unknown080->unknown2d0->unknown010->unknown220(value);
+    unknown028->unknown080->unknown020->unknown00c = value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_actionVerboseSet
 
@@ -15812,6 +15819,7 @@ struct TextFieldEx
 {
     uint8_t pad0[0x28];
     Object2* m28;
+    void appendHtml(void* apArg2, TextField* apArg3, ASString* apArg4);
 };
 
 struct Object2
@@ -15894,13 +15902,13 @@ extern "C" unsigned char Scaleform_GFx_TextField_HasStyleSheet(void*);
 extern "C" void Scaleform_GFx_TextField_ProcessImageTags(void*, void*);
 extern "C" void Scaleform_GFx_TextField_SetDirtyFlag(void*);
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_appendHtml(TextFieldEx* apArg1, void* apArg2, TextField* apArg3, ASString* apArg4)
+void TextFieldEx::appendHtml(void* apArg2, TextField* apArg3, ASString* apArg4)
 {
     StackObj30 tmp;
     if (apArg3 == 0)
     {
-        void* value = apArg1->m28->m80;
-        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, 0x5e3, apArg1->m28->m80);
+        void* value = m28->m80;
+        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, 0x5e3, m28->m80);
         Scaleform_GFx_AS3_VM_ThrowArgumentError(value, result);
         Object3* node = tmp.m8;
         if (--node->m18 == 0)
@@ -15909,7 +15917,7 @@ void Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_appendHtml(TextFieldEx* apArg1
         }
         return;
     }
-    if (apArg1->m28->m80->m3c0 != 0)
+    if (m28->m80->m3c0 != 0)
     {
         Object9* value5 = apArg3->m60;
         unsigned char result4 = Scaleform_GFx_TextField_HasStyleSheet(value5);
@@ -16161,6 +16169,7 @@ struct Traits {
 struct SystemEx {
     char pad00[0x28];
     Traits* table;  // +0x28
+    void describeType(RefObject** dest);
 };
 
 RefObject** Scaleform_GFx_AS3_VM_describeTypeEx(void* table, RefObject** out);
@@ -16174,10 +16183,10 @@ static inline void Release(RefObject* object)
 }
 
 // Points the destination at the first object of the owner's table.  src: reasoned name
-void Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_describeType(SystemEx* self, RefObject** dest)
+void SystemEx::describeType(RefObject** dest)
 {
     RefObject* temp;
-    void* head = self->table->head;
+    void* head = table->head;
     RefObject** slot = Scaleform_GFx_AS3_VM_describeTypeEx(head, &temp);
     RefObject* value = *slot;
     ++value->refCount;
@@ -17558,6 +17567,7 @@ struct TextFieldEx
 {
     uint8_t pad0[0x28];
     Traits* m28;
+    void getInactiveSelectionBkgColor(Object9* apArg2, TextField* apArg3);
 };
 
 struct Traits
@@ -17617,12 +17627,12 @@ void* Scaleform_GFx_AS3_VM_Error_ctor(void*, int, void*);
 void* Scaleform_GFx_AS3_VM_ThrowArgumentError(void*, void*);
 void Scaleform_GFx_ASStringNode_ReleaseNode(Object3*);
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_getInactiveSelectionBkgColor(TextFieldEx* apArg1, Object9* apArg2, TextField* apArg3)
+void TextFieldEx::getInactiveSelectionBkgColor(Object9* apArg2, TextField* apArg3)
 {
     StackObj20 tmp;
     if (apArg3 == 0)
     {
-        Object4* vm = apArg1->m28->m80;
+        Object4* vm = m28->m80;
         Scaleform_GFx_AS3_VM_ThrowArgumentError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&tmp, 0x5e3, vm));
         Object3* node = tmp.m8;
         if (--node->m18 == 0)
@@ -17631,7 +17641,7 @@ void Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_getInactiveSelectionBkgColor(T
         }
         return;
     }
-    if (apArg1->m28->m80->m3c0 && apArg3->m60->me0->md8)
+    if (m28->m80->m3c0 && apArg3->m60->me0->md8)
     {
         apArg2->m0 = apArg3->m60->me0->md8->m98;
     }
@@ -18045,16 +18055,17 @@ struct Traits {
 struct TextFieldEx {
     char pad[0x28];
     Traits* services;
+    void getNoTranslate(uint8_t* out, TextField* source);
 };
 
 Temp* Scaleform_GFx_AS3_VM_Error_ctor(Temp* out, int id, void* arg);
 void Scaleform_GFx_AS3_VM_ThrowArgumentError(void* arg, Temp* text);
 void Scaleform_GFx_ASStringNode_ReleaseNode(Shared* shared);
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_getNoTranslate(TextFieldEx* self, uint8_t* out, TextField* source)
+void TextFieldEx::getNoTranslate(uint8_t* out, TextField* source)
 {
     if (!source) {
-        void* settings = self->services->settings;
+        void* settings = services->settings;
         Temp temp;
         Scaleform_GFx_AS3_VM_ThrowArgumentError(settings, Scaleform_GFx_AS3_VM_Error_ctor(&temp, 0x5e3, settings));
         Shared* shared = temp.shared;
@@ -18313,6 +18324,7 @@ struct TextFieldEx
 {
     uint8_t pad0[0x28];
     Traits* m28;
+    void getSelectionTextColor(Object9* apArg2, TextField* apArg3);
 };
 
 struct Traits
@@ -18372,12 +18384,12 @@ void* Scaleform_GFx_AS3_VM_Error_ctor(void*, int, void*);
 void* Scaleform_GFx_AS3_VM_ThrowArgumentError(void*, void*);
 void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_getSelectionTextColor(TextFieldEx* apArg1, Object9* apArg2, TextField* apArg3)
+void TextFieldEx::getSelectionTextColor(Object9* apArg2, TextField* apArg3)
 {
     StackObj20 tmp;
     if (apArg3 == nullptr)
     {
-        Object4* t2 = apArg1->m28->pVM;
+        Object4* t2 = m28->pVM;
         Scaleform_GFx_AS3_VM_ThrowArgumentError(t2, Scaleform_GFx_AS3_VM_Error_ctor(&tmp, 0x5e3, t2));
         Object3* node = tmp.m8;
         if (--node->m18 == 0)
@@ -18386,7 +18398,7 @@ void Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_getSelectionTextColor(TextFiel
         }
         return;
     }
-    if (apArg1->m28->pVM->m3c0 && apArg3->m60->me0->md8)
+    if (m28->pVM->m3c0 && apArg3->m60->me0->md8)
     {
         apArg2->m0 = apArg3->m60->me0->md8->m94;
     }
@@ -18564,6 +18576,7 @@ struct TextFieldEx
 {
     char pad00[0x28];
     Traits* pTraits;               // 0x28
+    void getVerticalAlign(void* result, TextField* source);
 };
 
 StringHolder* Scaleform_GFx_AS3_VM_Error_ctor(StringHolder* out, uint32_t code, void* handler);
@@ -18576,11 +18589,11 @@ extern const char str_none[];
 extern const char str_center[];
 extern const char str_bottom[];
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_getVerticalAlign(TextFieldEx* env, void* result, TextField* source)
+void TextFieldEx::getVerticalAlign(void* result, TextField* source)
 {
     if (!source)
     {
-        void* handler = env->pTraits->handler;
+        void* handler = pTraits->handler;
         StringHolder text;
         StringHolder* t = Scaleform_GFx_AS3_VM_Error_ctor(&text, 0x5e3, handler);
         Scaleform_GFx_AS3_VM_ThrowArgumentError(handler, t);
@@ -18653,6 +18666,7 @@ struct TextFieldEx
 {
     char pad00[0x28];
     Traits* vm;               // 0x28
+    void getVerticalAutoSize(void* result, TextField* source);
 };
 
 StringHolder* Scaleform_GFx_AS3_VM_Error_ctor(StringHolder* out, uint32_t code, void* handler);
@@ -18662,11 +18676,11 @@ void Scaleform_GFx_ASString_operator_assign_char(void* result, const char* name)
 
 extern const char str_top[];
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_getVerticalAutoSize(TextFieldEx* env, void* result, TextField* source)
+void TextFieldEx::getVerticalAutoSize(void* result, TextField* source)
 {
     if (!source)
     {
-        void* handler = env->vm->handler;
+        void* handler = vm->handler;
         StringHolder text;
         StringHolder* t = Scaleform_GFx_AS3_VM_Error_ctor(&text, 0x5e3, handler);
         Scaleform_GFx_AS3_VM_ThrowArgumentError(handler, t);
@@ -19238,11 +19252,12 @@ struct SystemEx
 {
     char pad[0x28];
     Traits* pTraits;
+    void printObjectsReport(uint32_t unused, bool flag, uint32_t value, void*** ptr);
 };
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_printObjectsReport(SystemEx* self, uint32_t unused, bool flag, uint32_t value, void*** ptr)
+void SystemEx::printObjectsReport(uint32_t unused, bool flag, uint32_t value, void*** ptr)
 {
-    Target* target = self->pTraits->next->next->target;
+    Target* target = pTraits->next->next->target;
     if (flag)
         target->Call188(2);
     target->Call1a0(value, 0, **ptr, 0, 0);
@@ -19263,6 +19278,7 @@ struct SystemEx
 {
     uint8_t pad0[0x28];
     Traits* pTraits; // +0x28
+    void setBackgroundAlpha(void* apArg2, double apArg3);
 };
 
 struct Traits
@@ -19322,9 +19338,9 @@ struct Object5
 };
 
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_setBackgroundAlpha(SystemEx* apArg1, void* apArg2, double apArg3)
+void SystemEx::setBackgroundAlpha(void* apArg2, double apArg3)
 {
-    apArg1->pTraits->m80->m2d0->m10->vf33((float)apArg3);
+    pTraits->m80->m2d0->m10->vf33((float)apArg3);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_setBackgroundAlpha
 
@@ -19405,6 +19421,7 @@ struct FocusManager
 {
 	char pad00[0x28];
 	Traits* p28;
+    void setControllerFocusGroup(Arg1* apArg1, unsigned int auiArg2, unsigned int auiArg3);
 };
 
 struct Traits
@@ -19495,9 +19512,9 @@ struct Arg1
 	unsigned char u0;
 };
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_setControllerFocusGroup(FocusManager* apThis, Arg1* apArg1, unsigned int auiArg2, unsigned int auiArg3)
+void FocusManager::setControllerFocusGroup(Arg1* apArg1, unsigned int auiArg2, unsigned int auiArg3)
 {
-	Type2_80* p802 = apThis->p28->p80;
+	Type2_80* p802 = p28->p80;
 	if (p802->u3c0)
 	{
 	unsigned char r0 = p802->p2d0->p10->V56((unsigned int)auiArg2, (unsigned int)auiArg3);
@@ -19521,19 +19538,20 @@ struct Extensions {
     int EDGEAA_ON;
     int EDGEAA_OFF;
     int EDGEAA_DISABLE;
+    void setEdgeAAMode(void* unused, DisplayObject* src, int id);
 };
 
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(void* handle);
 void Scaleform_Render_TreeNode_SetEdgeAAMode(void* object, int offset);
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_Extensions_setEdgeAAMode(Extensions* self, void* unused, DisplayObject* src, int id)
+void Extensions::setEdgeAAMode(void* unused, DisplayObject* src, int id)
 {
     int offset = 0;
-    if (id == self->EDGEAA_DISABLE)
+    if (id == EDGEAA_DISABLE)
         offset = 12;
-    else if (id == self->EDGEAA_ON)
+    else if (id == EDGEAA_ON)
         offset = 4;
-    else if (id == self->EDGEAA_OFF)
+    else if (id == EDGEAA_OFF)
         offset = 8;
     Scaleform_Render_TreeNode_SetEdgeAAMode(Scaleform_GFx_DisplayObjectBase_GetRenderNode(src->handle), offset);
 }
@@ -20164,6 +20182,7 @@ struct Extensions
 {
     uint8_t pad0[0x28];
     Traits* pTraits; // +0x28
+    void setMouseCursorType(void* apArg2, void* apArg3, int apArg4);
 };
 
 struct Traits
@@ -20180,9 +20199,9 @@ struct Object3
 
 void Scaleform_GFx_AS3_MovieRoot_SetMouseCursorType(void*, void*, int);
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_Extensions_setMouseCursorType(Extensions* apArg1, void* apArg2, void* apArg3, int apArg4)
+void Extensions::setMouseCursorType(void* apArg2, void* apArg3, int apArg4)
 {
-    Scaleform_GFx_AS3_MovieRoot_SetMouseCursorType(apArg1->pTraits->m80->m2d0, apArg3, apArg4);
+    Scaleform_GFx_AS3_MovieRoot_SetMouseCursorType(pTraits->m80->m2d0, apArg3, apArg4);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_Extensions_setMouseCursorType
 

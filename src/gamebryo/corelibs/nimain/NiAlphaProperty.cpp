@@ -90,6 +90,7 @@ struct NiAlphaProperty
 	char pad00[0x28];
 	unsigned short u28;
 	unsigned char m_ucAlphaTestRef;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -101,11 +102,11 @@ struct Arg1
 
 void NiProperty_CopyMembers();
 
-void NiAlphaProperty_CopyMembers(NiAlphaProperty* apThis, Arg1* apArg1)
+void NiAlphaProperty::CopyMembers(Arg1* apArg1)
 {
 	NiProperty_CopyMembers();
-	apArg1->u28 = (unsigned short)apThis->u28;
-	unsigned char u2a2 = apThis->m_ucAlphaTestRef;
+	apArg1->u28 = (unsigned short)u28;
+	unsigned char u2a2 = m_ucAlphaTestRef;
 	apArg1->u2a = (unsigned char)u2a2;
 }
 }   // namespace ns_NiAlphaProperty_CopyMembers

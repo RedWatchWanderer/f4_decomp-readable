@@ -71,30 +71,31 @@ struct BaseExtraList
     BSExtraData* pHead;       // 0x00
     void* ppTail;                 // 0x08
     void* pFlags;               // 0x10
+    void RemoveAll(bool destroy);
 };
 
-void BaseExtraList_RemoveAll(BaseExtraList* list, bool destroy)
+void BaseExtraList::RemoveAll(bool destroy)
 {
     ScopedMemoryContext scope(0x5e);
     if (destroy)
     {
-        BSExtraData* node = list->pHead;
+        BSExtraData* node = pHead;
         while (node)
         {
-            list->pHead = node->pNext;
+            pHead = node->pNext;
             node->Destroy(1);
-            node = list->pHead;
+            node = pHead;
         }
     }
-    void* buffer = list->pFlags;
-    list->pHead = 0;
-    list->ppTail = list;
+    void* buffer = pFlags;
+    pHead = 0;
+    ppTail = this;
     if (buffer)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(buffer, false);
-        list->pFlags = 0;
+        pFlags = 0;
     }
 }
 }   // namespace ns_BaseExtraList_RemoveAll
@@ -421,6 +422,8 @@ class ExtraDataList
 {
 public:
     void SetLeveledItem(uint32_t id);
+public:
+    void AddExtraCopy(BSExtraData* src);
 };
 
 class TESQuest;
@@ -810,7 +813,7 @@ struct EntrySlot
     BSExtraData* e;
 };
 
-void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
+void ExtraDataList::AddExtraCopy(BSExtraData* src)
 {
     uint32_t handle = 0;
     EntrySlot slot;
@@ -825,11 +828,11 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
     {
     case 0x95:
     {
-        ExtraFromAlias* e = (ExtraFromAlias*)ExtraDataList_GetExtraData(list, 0x95);
+        ExtraFromAlias* e = (ExtraFromAlias*)ExtraDataList_GetExtraData(this, 0x95);
         if (!e)
         {
             e = new ExtraFromAlias();
-            ExtraDataList_AddExtra(list, e);
+            ExtraDataList_AddExtra(this, e);
         }
         e->quest = ((ExtraFromAlias*)src)->quest;
         e->alias = ((ExtraFromAlias*)src)->alias;
@@ -837,7 +840,7 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
     }
     case 0x4b:
     {
-        e = ExtraDataList_GetExtraData(list, 0x4b);
+        e = ExtraDataList_GetExtraData(this, 0x4b);
         if (!e)
         {
             void* mem = AllocateDefaultAlignedBytes(0x40);
@@ -845,7 +848,7 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
                 e = ExtraEditorRefMoveData_ctor(mem, 0);
             else
                 e = 0;
-            ExtraDataList_AddExtra(list, e);
+            ExtraDataList_AddExtra(this, e);
         }
         At<uint32_t>(e, 0x30) = At<uint32_t>(src, 0x30);
         At<uint32_t>(e, 0x34) = At<uint32_t>(src, 0x34);
@@ -859,15 +862,15 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
         break;
     }
     case 0xd:
-        ExtraDataList_SetActionFlag(list, At<uint8_t>(src, 0x18));
+        ExtraDataList_SetActionFlag(this, At<uint8_t>(src, 0x18));
         break;
     case 0x21:
     {
-        ExtraOwnership* e = (ExtraOwnership*)ExtraDataList_GetExtraData(list, 0x21);
+        ExtraOwnership* e = (ExtraOwnership*)ExtraDataList_GetExtraData(this, 0x21);
         if (!e)
         {
             e = new ExtraOwnership();
-            ExtraDataList_AddExtra(list, e);
+            ExtraDataList_AddExtra(this, e);
         }
         e->data.owner = ((ExtraOwnership*)src)->data.owner;
         e->data.rank = ((ExtraOwnership*)src)->data.rank;
@@ -875,60 +878,60 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
         break;
     }
     case 0x22:
-        ExtraDataList_SetGlobal(list, At<void*>(src, 0x18));
+        ExtraDataList_SetGlobal(this, At<void*>(src, 0x18));
         break;
     case 0x23:
-        ExtraDataList_SetRank(list, At<uint32_t>(src, 0x18));
+        ExtraDataList_SetRank(this, At<uint32_t>(src, 0x18));
         break;
     case 0xc9:
-        ExtraDataList_SetModRank(list, At<uint32_t>(src, 0x18));
+        ExtraDataList_SetModRank(this, At<uint32_t>(src, 0x18));
         break;
     case 0x9f:
-        ExtraDataList_SetUniqueID(list, At<uint16_t>(src, 0x18), At<uint32_t>(src, 0x1c));
+        ExtraDataList_SetUniqueID(this, At<uint16_t>(src, 0x18), At<uint32_t>(src, 0x1c));
         break;
     case 0x24:
-        ExtraDataList_SetCount(list, At<uint16_t>(src, 0x18));
+        ExtraDataList_SetCount(this, At<uint16_t>(src, 0x18));
         break;
     case 0x6a:
-        ExtraDataList_SetAmmoCount(list, At<uint32_t>(src, 0x18));
+        ExtraDataList_SetAmmoCount(this, At<uint32_t>(src, 0x18));
         break;
     case 0x96:
-        ExtraDataList_SetShouldWear(list, true);
+        ExtraDataList_SetShouldWear(this, true);
         break;
     case 0x49:
-        ExtraDataList_SetFavorite(list, At<uint8_t>(src, 0x18));
+        ExtraDataList_SetFavorite(this, At<uint8_t>(src, 0x18));
         break;
     case 0x8e:
-        if (!ExtraDataList_GetExtraData(list, 0x8e))
-            ExtraDataList_AddExtra(list, new ExtraOutfitItem(At<uint32_t>(src, 0x18)));
+        if (!ExtraDataList_GetExtraData(this, 0x8e))
+            ExtraDataList_AddExtra(this, new ExtraOutfitItem(At<uint32_t>(src, 0x18)));
         break;
     case 0x30:
-        ExtraDataList_SetSeedIndex(list, At<uint8_t>(src, 0x18));
+        ExtraDataList_SetSeedIndex(this, At<uint8_t>(src, 0x18));
         break;
     case 0x2e:
-        list->SetLeveledItem(At<uint32_t>(src, 0x18));
+        SetLeveledItem(At<uint32_t>(src, 0x18));
         break;
     case 0x25:
-        ExtraDataList_SetHealthPerc(list, At<float>(src, 0x18));
+        ExtraDataList_SetHealthPerc(this, At<float>(src, 0x18));
         break;
     case 0x27:
-        ExtraDataList_SetTimeLeft(list, At<float>(src, 0x18));
+        ExtraDataList_SetTimeLeft(this, At<float>(src, 0x18));
         break;
     case 0x28:
-        ExtraDataList_SetCurrentCharge(list, At<float>(src, 0x18));
+        ExtraDataList_SetCurrentCharge(this, At<float>(src, 0x18));
         break;
     case 0x2f:
-        ExtraDataList_SetScale(list, At<float>(src, 0x18));
+        ExtraDataList_SetScale(this, At<float>(src, 0x18));
         break;
     case 0x2a:
     {
         REFR_LOCK* info = new REFR_LOCK();
         *info = *At<REFR_LOCK*>(src, 0x18);
-        ExtraDataList_SetLockPtr(list, info);
+        ExtraDataList_SetLockPtr(this, info);
         break;
     }
     case 0x64:
-        ExtraDataList_SetRadioData(list, &At<void*>(src, 0x18));
+        ExtraDataList_SetRadioData(this, &At<void*>(src, 0x18));
         break;
     case 0x2b:
     {
@@ -937,11 +940,11 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
         if (mem)
             made = DoorTeleportData_ctor(mem);
         DoorTeleportData_Copy(made, At<void*>(src, 0x18));
-        ExtraDataList_SetTeleportPtr(list, made);
+        ExtraDataList_SetTeleportPtr(this, made);
         break;
     }
     case 0xa8:
-        ExtraDataList_SetTeleportNameMessage(list, At<void*>(src, 0x18));
+        ExtraDataList_SetTeleportNameMessage(this, At<void*>(src, 0x18));
         break;
     case 0x2c:
     {
@@ -950,110 +953,110 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
         if (mem)
             made = MapMarkerData_ctor(mem);
         MapMarkerData_Copy(made, At<void*>(src, 0x18));
-        ExtraDataList_SetMapMarkerPtr(list, made);
+        ExtraDataList_SetMapMarkerPtr(this, made);
         break;
     }
     case 0x18:
     {
         TESWorldSpace* world = dynamic_cast<TESWorldSpace*>(At<TESForm*>(src, 0x18));
         TESObjectCELL* cell = dynamic_cast<TESObjectCELL*>(At<TESForm*>(src, 0x18));
-        ExtraDataList_SetPackageStartLocation(list, world, cell, &At<float>(src, 0x20), At<float>(src, 0x2c));
+        ExtraDataList_SetPackageStartLocation(this, world, cell, &At<float>(src, 0x20), At<float>(src, 0x2c));
         break;
     }
     case 0x14:
-        ExtraDataList_SetRagDollDataFromCopy(list, At<void*>(src, 0x18));
+        ExtraDataList_SetRagDollDataFromCopy(this, At<void*>(src, 0x18));
         break;
     case 0x13:
-        ExtraDataList_SetDistantDataNormal(list, &At<void*>(src, 0x18));
+        ExtraDataList_SetDistantDataNormal(this, &At<void*>(src, 0x18));
         break;
     case 0x1d:
-        ExtraDataList_AddFollowersUnchecked(list, src);
+        ExtraDataList_AddFollowersUnchecked(this, src);
         break;
     case 0x26:
-        ExtraDataList_AddOverrideRangeExtra(list, At<float>(src, 0x18), At<float>(src, 0x1c));
+        ExtraDataList_AddOverrideRangeExtra(this, At<float>(src, 0x18), At<float>(src, 0x1c));
         break;
     case 0x45:
         handle = At<uint32_t>(src, 0x18);
-        ExtraDataList_SetHeadTrackTargetExtra(list, &handle);
+        ExtraDataList_SetHeadTrackTargetExtra(this, &handle);
         break;
     case 0x3e:
-        ExtraDataList_SetPoison(list, ExtraPoison_QPoison(src), At<uint32_t>(src, 0x18));
+        ExtraDataList_SetPoison(this, ExtraPoison_QPoison(src), At<uint32_t>(src, 0x18));
         break;
     case 0x9b:
-        ExtraDataList_SetEnchantmentData(list, At<void*>(src, 0x20), At<uint16_t>(src, 0x18), At<uint8_t>(src, 0x1a));
+        ExtraDataList_SetEnchantmentData(this, At<void*>(src, 0x20), At<uint16_t>(src, 0x18), At<uint8_t>(src, 0x1a));
         break;
     case 0x38:
     {
         uint32_t h = At<uint32_t>(src, 0x18);
-        ExtraDataList_SetItemDropper(list, &h);
+        ExtraDataList_SetItemDropper(this, &h);
         break;
     }
     case 0x2:
-        ExtraDataList_SetCell3D(list, At<void*>(src, 0x18));
+        ExtraDataList_SetCell3D(this, At<void*>(src, 0x18));
         break;
     case 0x3:
-        ExtraDataList_SetWaterType(list, At<void*>(src, 0x18));
+        ExtraDataList_SetWaterType(this, At<void*>(src, 0x18));
         break;
     case 0x8b:
     {
-        ExtraDataList_RemoveExtra_uchar(list, 0x8b);
+        ExtraDataList_RemoveExtra_uchar(this, 0x8b);
         ArrayView<void*>* refs = &At<ArrayView<void*> >(src, 0x18);
         for (void** it = refs->begin(), **last = refs->end(); it != last; ++it)
-            ExtraDataList_AddLocationRefType(list, *it);
+            ExtraDataList_AddLocationRefType(this, *it);
         break;
     }
     case 0x90:
-        ExtraDataList_SetLeveledItemBase(list, At<void*>(src, 0x18));
+        ExtraDataList_SetLeveledItemBase(this, At<void*>(src, 0x18));
         break;
     case 0x7:
-        ExtraDataList_SetMusicType(list, At<void*>(src, 0x18));
+        ExtraDataList_SetMusicType(this, At<void*>(src, 0x18));
         break;
     case 0x7d:
-        ExtraDataList_SetAcousticSpace(list, At<void*>(src, 0x18));
+        ExtraDataList_SetAcousticSpace(this, At<void*>(src, 0x18));
         break;
     case 0x8:
-        ExtraDataList_SetSkyRegion(list, At<void*>(src, 0x18));
+        ExtraDataList_SetSkyRegion(this, At<void*>(src, 0x18));
         break;
     case 0x56:
-        ExtraDataList_SetImageSpace(list, At<void*>(src, 0x18));
+        ExtraDataList_SetImageSpace(this, At<void*>(src, 0x18));
         break;
     case 0x1c:
     {
         uint32_t second = At<uint32_t>(src, 0x1c);
         uint32_t first = At<uint32_t>(src, 0x18);
-        ExtraDataList_SetReferenceHandles(list, &first, &second);
+        ExtraDataList_SetReferenceHandles(this, &first, &second);
         break;
     }
     case 0x19:
     {
         uint32_t h = At<uint32_t>(src, 0x24);
-        ExtraDataList_SetPackageExtra(list, At<void*>(src, 0x18), At<uint32_t>(src, 0x20), &h, At<uint8_t>(src, 0x28),
+        ExtraDataList_SetPackageExtra(this, At<void*>(src, 0x18), At<uint32_t>(src, 0x20), &h, At<uint8_t>(src, 0x28),
                       At<uint8_t>(src, 0x29), At<uint8_t>(src, 0x2a));
         break;
     }
     case 0x1a:
-        ExtraDataList_SetTrespassPackageExtra(list, At<void*>(src, 0x18));
+        ExtraDataList_SetTrespassPackageExtra(this, At<void*>(src, 0x18));
         break;
     case 0x1b:
         for (ItemNode* n = At<ItemNode*>(src, 0x18); n; n = n->next)
         {
             ItemEntry* item = n->item;
             if (item)
-                ExtraDataList_SetRunOnceExtraPackage(list, item->item, item->flag);
+                ExtraDataList_SetRunOnceExtraPackage(this, item->item, item->flag);
         }
         break;
     case 0x20:
     {
         uint32_t h = At<uint32_t>(src, 0x18);
-        ExtraDataList_SetOriginalReferenceExtra(list, &h);
+        ExtraDataList_SetOriginalReferenceExtra(this, &h);
         break;
     }
     case 0x36:
     {
         uint32_t h = At<uint32_t>(src, 0x1c);
-        ExtraDataList_SetEnableStateParent(list, &h);
+        ExtraDataList_SetEnableStateParent(this, &h);
         uint8_t state = At<uint8_t>(src, 0x18);
-        BSExtraData* e = ExtraDataList_GetExtraData(list, 0x36);
+        BSExtraData* e = ExtraDataList_GetExtraData(this, 0x36);
         if (e)
             At<uint8_t>(e, 0x18) = state;
         break;
@@ -1061,24 +1064,24 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
     case 0xac:
     {
         uint32_t h = At<uint32_t>(src, 0x18);
-        ExtraDataList_SetAttachRef(list, &h);
+        ExtraDataList_SetAttachRef(this, &h);
         break;
     }
     case 0x3a:
-        ExtraDataList_SetRandomTeleportMarker(list, At<void*>(src, 0x18));
+        ExtraDataList_SetRandomTeleportMarker(this, At<void*>(src, 0x18));
         break;
     case 0x50:
-        ExtraDataList_RemoveExtra_uchar(list, 0x50);
+        ExtraDataList_RemoveExtra_uchar(this, 0x50);
         if (At<uint32_t>(src, 0x30) != 0 || At<uint8_t>(src, 0x38) != 0)
         {
-            ExtraDataList* target = list;
+            ExtraDataList* target = this;
             ExtraLinkedRef_ForEachPair_lambda_92fe5861(src, &target, true);
-            ExtraDataList_SetLinkedRefsTransient(list, At<uint8_t>(src, 0x38));
+            ExtraDataList_SetLinkedRefsTransient(this, At<uint8_t>(src, 0x38));
         }
         break;
     case 0x52:
     {
-        BSExtraData* e = ExtraDataList_GetExtraData(list, 0x52);
+        BSExtraData* e = ExtraDataList_GetExtraData(this, 0x52);
         if (!e)
         {
             void* mem = AllocateDefaultAlignedBytes(0x30);
@@ -1086,14 +1089,14 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
                 e = ExtraActivateRef_ctor(mem);
             else
                 e = 0;
-            ExtraDataList_AddExtra(list, e);
+            ExtraDataList_AddExtra(this, e);
         }
         ExtraActivateRef_Copy(e, src);
         break;
     }
     case 0x61:
     {
-        BSExtraData* e = ExtraDataList_GetExtraData(list, 0x61);
+        BSExtraData* e = ExtraDataList_GetExtraData(this, 0x61);
         if (!e)
         {
             void* mem = AllocateDefaultAlignedBytes(0x30);
@@ -1101,14 +1104,14 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
                 e = ExtraReflectedRefs_ctor(mem);
             else
                 e = 0;
-            ExtraDataList_AddExtra(list, e);
+            ExtraDataList_AddExtra(this, e);
         }
         ExtraReflectedRefs_Copy(e, src);
         break;
     }
     case 0x62:
     {
-        BSExtraData* e = ExtraDataList_GetExtraData(list, 0x62);
+        BSExtraData* e = ExtraDataList_GetExtraData(this, 0x62);
         if (!e)
         {
             void* mem = AllocateDefaultAlignedBytes(0x30);
@@ -1116,29 +1119,29 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
                 e = ExtraReflectorRefs_ctor(mem);
             else
                 e = 0;
-            ExtraDataList_AddExtra(list, e);
+            ExtraDataList_AddExtra(this, e);
         }
         ExtraReflectorRefs_Copy(e, src);
         break;
     }
     case 0x81:
     {
-        BSExtraData* e = ExtraDataList_GetExtraData(list, 0x81);
+        BSExtraData* e = ExtraDataList_GetExtraData(this, 0x81);
         if (!e)
         {
             e = new ExtraLitWaterRefs();
-            ExtraDataList_AddExtra(list, e);
+            ExtraDataList_AddExtra(this, e);
         }
         ExtraLitWaterRefs_Copy(e, src);
         break;
     }
     case 0x80:
     {
-        BSExtraData* e = ExtraDataList_GetExtraData(list, 0x80);
+        BSExtraData* e = ExtraDataList_GetExtraData(this, 0x80);
         if (!e)
         {
             e = new ExtraWaterLightRefs();
-            ExtraDataList_AddExtra(list, e);
+            ExtraDataList_AddExtra(this, e);
         }
         ExtraWaterLightRefs_Copy(e, src);
         break;
@@ -1146,26 +1149,26 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
     case 0x43:
     {
         uint32_t h = At<uint32_t>(src, 0x18);
-        ExtraDataList_SetSpawnContainer(list, &h);
+        ExtraDataList_SetSpawnContainer(this, &h);
         break;
     }
     case 0xbc:
     {
         uint32_t h = At<uint32_t>(src, 0x18);
-        ExtraDataList_SetAcousticParent(list, &h);
+        ExtraDataList_SetAcousticParent(this, &h);
         break;
     }
     case 0x70:
-        ExtraDataList_SetEncounterZone(list, At<void*>(src, 0x18));
+        ExtraDataList_SetEncounterZone(this, At<void*>(src, 0x18));
         break;
     case 0x89:
-        ExtraDataList_SetLocation(list, At<void*>(src, 0x18));
+        ExtraDataList_SetLocation(this, At<void*>(src, 0x18));
         break;
     case 0x63:
-        ExtraDataList_SetEmittanceSource(list, At<void*>(src, 0x18));
+        ExtraDataList_SetEmittanceSource(this, At<void*>(src, 0x18));
         break;
     case 0x60:
-        ExtraDataList_SetMultiBoundRef(list, At<void*>(src, 0x18));
+        ExtraDataList_SetMultiBoundRef(this, At<void*>(src, 0x18));
         break;
     case 0x5f:
     {
@@ -1178,38 +1181,38 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
                 made = MultiBoundMarkerData_ctor(mem);
             MultiBoundMarkerData_Copy(made, from);
         }
-        ExtraDataList_SetMultiBoundData(list, made);
+        ExtraDataList_SetMultiBoundData(this, made);
         break;
     }
     case 0x1e:
-        ExtraDataList_SetLevCreaModifier(list, At<uint32_t>(src, 0x18));
+        ExtraDataList_SetLevCreaModifier(this, At<uint32_t>(src, 0x18));
         break;
     case 0x47:
-        ExtraDataList_SetRefractionPropertyExtra(list, true, At<float>(src, 0x18));
+        ExtraDataList_SetRefractionPropertyExtra(this, true, At<float>(src, 0x18));
         break;
     case 0x3d:
-        ExtraDataList_SetCanNotWear(list, true);
+        ExtraDataList_SetCanNotWear(this, true);
         break;
     case 0x54:
-        ExtraDataList_SetTalkToPlayer(list, At<uint8_t>(src, 0x18));
+        ExtraDataList_SetTalkToPlayer(this, At<uint8_t>(src, 0x18));
         break;
     case 0x59:
-        ExtraDataList_SetRadius(list, At<float>(src, 0x18));
+        ExtraDataList_SetRadius(this, At<float>(src, 0x18));
         break;
     case 0x5b:
-        ExtraDataList_AddFactionChangesExtra_ExtraFactionChanges(list, src);
+        ExtraDataList_AddFactionChangesExtra_ExtraFactionChanges(this, src);
         break;
     case 0x57:
-        ExtraDataList_SetNavMeshPortal(list, src);
+        ExtraDataList_SetNavMeshPortal(this, src);
         break;
     case 0x67:
-        ExtraDataList_SetPrimitive(list, BGSPrimitive_Copy(At<void*>(src, 0x18)));
+        ExtraDataList_SetPrimitive(this, BGSPrimitive_Copy(At<void*>(src, 0x18)));
         break;
     case 0x5e:
-        ExtraDataList_SetMultiBound(list, At<void*>(src, 0x18));
+        ExtraDataList_SetMultiBound(this, At<void*>(src, 0x18));
         break;
     case 0x75:
-        ExtraDataList_SetRoom(list, At<void*>(src, 0x18));
+        ExtraDataList_SetRoom(this, At<void*>(src, 0x18));
         break;
     case 0x6b:
     {
@@ -1218,11 +1221,11 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
         if (mem)
             made = PatrolRefData_ctor_PackageDataPatrol(mem);
         PatrolRefData_Copy(made, At<void*>(src, 0x18));
-        ExtraDataList_SetPatrolRefData(list, made);
+        ExtraDataList_SetPatrolRefData(this, made);
         break;
     }
     case 0x6d:
-        ExtraDataList_SetOcclusionShape(list, At<void*>(src, 0x18));
+        ExtraDataList_SetOcclusionShape(this, At<void*>(src, 0x18));
         break;
     case 0x72:
     {
@@ -1232,7 +1235,7 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
         values->b = from->b;
         values->c = from->c;
         values->d = from->d;
-        ExtraDataList_SetOcclusionPlaneLinkedRefData(list, values);
+        ExtraDataList_SetOcclusionPlaneLinkedRefData(this, values);
         break;
     }
     case 0x73:
@@ -1241,7 +1244,7 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
         for (int i = 0; i < 2; ++i)
         {
             uint32_t h = handles[i];
-            ExtraDataList_SetPortalLinkedRoomRef(list, i, &h);
+            ExtraDataList_SetPortalLinkedRoomRef(this, i, &h);
         }
         break;
     }
@@ -1251,28 +1254,28 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
         for (HandleNode* n = &data->head; n && n->value; n = n->next)
         {
             uint32_t h = n->value;
-            ExtraDataList_AddRoomLinkedRoomRef(list, &h);
+            ExtraDataList_AddRoomLinkedRoomRef(this, &h);
         }
         uint8_t flag = data->flag != 0;
-        BSExtraData* e = ExtraDataList_GetExtraData(list, 0x77);
+        BSExtraData* e = ExtraDataList_GetExtraData(this, 0x77);
         if (e)
             At<LinkData*>(e, 0x18)->flag = flag != 0;
-        ExtraDataList_SetRoomLightingTemplate(list, data->first);
-        ExtraDataList_SetRoomImageSpace(list, data->second);
+        ExtraDataList_SetRoomLightingTemplate(this, data->first);
+        ExtraDataList_SetRoomImageSpace(this, data->second);
         break;
     }
     case 0x6e:
     {
         CollisionData* kind = new CollisionData();
         kind->value = At<CollisionData*>(src, 0x18)->value;
-        ExtraDataList_SetCollisionData(list, kind);
+        ExtraDataList_SetCollisionData(this, kind);
         break;
     }
     case 0x6f:
     {
         RefNode* n = At<RefNode*>(src, 0x18);
         while (n && n->item)
-            ExtraDataList_SetExtraSayTopicInfoOnceADayExtra(list, n->item);
+            ExtraDataList_SetExtraSayTopicInfoOnceADayExtra(this, n->item);
         break;
     }
     case 0x74:
@@ -1284,15 +1287,15 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
             if (_InterlockedDecrement(&obj->refCount) == 0)
                 obj->DeleteThis();
         }
-        ExtraDataList_SetPortal(list, obj);
+        ExtraDataList_SetPortal(this, obj);
         break;
     }
     case 0x7c:
-        ExtraDataList_SetIgnoredBySandbox(list, true);
+        ExtraDataList_SetIgnoredBySandbox(this, true);
         break;
     case 0x87:
     {
-        e = ExtraDataList_GetOrCreateExtraFollowerSwimBreadcrumbs(list);
+        e = ExtraDataList_GetOrCreateExtraFollowerSwimBreadcrumbs(this);
         At<uint32_t>(e, 0x1c) = At<uint32_t>(src, 0x1c);
         At<uint32_t>(e, 0x20) = At<uint32_t>(src, 0x20);
         At<uint32_t>(e, 0x24) = At<uint32_t>(src, 0x24);
@@ -1323,16 +1326,16 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
         break;
     }
     case 0x88:
-        ExtraDataList_RemoveExtra_uchar(list, 0x88);
+        ExtraDataList_RemoveExtra_uchar(this, 0x88);
         for (uint32_t i = 0; i < At<uint32_t>(src, 0x28); ++i)
         {
             Triple* item = &At<Triple*>(src, 0x18)[i];
-            ExtraDataList_AddAliasToExtraInstanceArray(list, item->a, item->b, item->c);
+            ExtraDataList_AddAliasToExtraInstanceArray(this, item->a, item->b, item->c);
         }
         break;
     case 0x99:
     {
-        BSExtraData* e = ExtraDataList_GetExtraData(list, 0x99);
+        BSExtraData* e = ExtraDataList_GetExtraData(this, 0x99);
         if (e)
         {
             CopyLinkFields(e, src);
@@ -1349,64 +1352,64 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
                 made = ExtraTextDisplayData_ctor_BGSMessage(mem, At<void*>(src, 0x20), At<void*>(src, 0x28), At<uint32_t>(src, 0x30));
             ExtraTextDisplayData_SetCustomName_ExtraDataObjects(made, src);
             made->flags |= src->flags;
-            ExtraDataList_AddExtra(list, made);
+            ExtraDataList_AddExtra(this, made);
         }
         break;
     }
     case 0x91:
-        ExtraDataList_SetLightFOV(list, At<float>(src, 0x18));
-        ExtraDataList_SetLightFade(list, At<float>(src, 0x1c));
-        ExtraDataList_SetLightEndDistanceCap(list, At<float>(src, 0x20));
-        ExtraDataList_SetLightShadowDepthBias(list, At<float>(src, 0x24));
-        ExtraDataList_SetLightSpotNearClip(list, At<float>(src, 0x28));
-        ExtraDataList_SetLightVolumetricIntensity(list, At<float>(src, 0x2c));
+        ExtraDataList_SetLightFOV(this, At<float>(src, 0x18));
+        ExtraDataList_SetLightFade(this, At<float>(src, 0x1c));
+        ExtraDataList_SetLightEndDistanceCap(this, At<float>(src, 0x20));
+        ExtraDataList_SetLightShadowDepthBias(this, At<float>(src, 0x24));
+        ExtraDataList_SetLightSpotNearClip(this, At<float>(src, 0x28));
+        ExtraDataList_SetLightVolumetricIntensity(this, At<float>(src, 0x2c));
         break;
     case 0x92:
-        ExtraDataList_SetSceneExtra(list, At<void*>(src, 0x18));
+        ExtraDataList_SetSceneExtra(this, At<void*>(src, 0x18));
         break;
     case 0x94:
-        ExtraDataList_SetHeadTrackingWeight(list, At<float>(src, 0x18));
+        ExtraDataList_SetHeadTrackingWeight(this, At<float>(src, 0x18));
         break;
     case 0x97:
-        ExtraDataList_SetFavorCost(list, At<float>(src, 0x18));
+        ExtraDataList_SetFavorCost(this, At<float>(src, 0x18));
         break;
     case 0x48:
-        ExtraDataList_SetStartingWorldOrCell(list, At<void*>(src, 0x18));
+        ExtraDataList_SetStartingWorldOrCell(this, At<void*>(src, 0x18));
         break;
     case 0x9a:
-        ExtraDataList_SetAlphaCutoff(list, At<uint8_t>(src, 0x18), At<uint8_t>(src, 0x19));
+        ExtraDataList_SetAlphaCutoff(this, At<uint8_t>(src, 0x18), At<uint8_t>(src, 0x19));
         break;
     case 0x7b:
     {
         uint32_t h = At<uint32_t>(src, 0x18);
-        ExtraDataList_SetHorse(list, &h);
+        ExtraDataList_SetHorse(this, &h);
         break;
     }
     case 0x9d:
     {
         uint32_t h = At<uint32_t>(src, 0x18);
-        ExtraDataList_SetForcedTarget(list, &h);
+        ExtraDataList_SetForcedTarget(this, &h);
         break;
     }
     case 0xa3:
-        ExtraDataList_SetLockList(list, At<void*>(src, 0x18));
+        ExtraDataList_SetLockList(this, At<void*>(src, 0x18));
         break;
     case 0xa4:
     {
         uint32_t h = At<uint32_t>(src, 0x18);
-        ExtraDataList_SetForcedLandingMarker(list, &h);
+        ExtraDataList_SetForcedLandingMarker(this, &h);
         break;
     }
     case 0xa6:
-        ExtraDataList_SetWaterEnvMap(list, BSFixedString_QString(&At<void*>(src, 0x20)));
+        ExtraDataList_SetWaterEnvMap(this, BSFixedString_QString(&At<void*>(src, 0x20)));
         break;
     case 0x35:
-        ExtraDataList_AddExtra(list, BGSObjectInstanceExtra_MakeCopy(src));
+        ExtraDataList_AddExtra(this, BGSObjectInstanceExtra_MakeCopy(src));
         break;
     case 0xaa:
     {
-        ExtraDataList_SetWater(list, At<void*>(src, 0x18));
-        BSExtraData* e = ExtraDataList_GetExtraData(list, 0xaa);
+        ExtraDataList_SetWater(this, At<void*>(src, 0x18));
+        BSExtraData* e = ExtraDataList_GetExtraData(this, 0xaa);
         if (!e)
         {
             TextData* text = At<TextData*>(src, 0x20);
@@ -1417,7 +1420,7 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
                 e = ExtraWaterData_ctor(mem, 0);
             else
                 e = 0;
-            ExtraDataList_AddExtra(list, e);
+            ExtraDataList_AddExtra(this, e);
             if (!e)
                 break;
         }
@@ -1438,12 +1441,12 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
         break;
     }
     case 0xb4:
-        ExtraDataList_SetBendableSplineInfo(list, &At<uint32_t>(src, 0x1c), &At<uint32_t>(src, 0x18), &At<uint32_t>(src, 0x20),
+        ExtraDataList_SetBendableSplineInfo(this, &At<uint32_t>(src, 0x1c), &At<uint32_t>(src, 0x18), &At<uint32_t>(src, 0x20),
                       &At<uint32_t>(src, 0x2c));
         break;
     case 0xc:
     {
-        BSExtraData* e = ExtraDataList_GetExtraData(list, 0xc);
+        BSExtraData* e = ExtraDataList_GetExtraData(this, 0xc);
         if (!e)
         {
             void* mem = AllocateDefaultAlignedBytes(0x38);
@@ -1451,17 +1454,17 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
                 e = ExtraKeywords_ctor(mem);
             else
                 e = 0;
-            ExtraDataList_AddExtra(list, e);
+            ExtraDataList_AddExtra(this, e);
         }
         ExtraKeywords_Copy(e, src);
         break;
     }
     case 0xb9:
-        ExtraDataList_SetMaterialSwap(list, At<void*>(src, 0x18));
+        ExtraDataList_SetMaterialSwap(this, At<void*>(src, 0x18));
         break;
     case 0xba:
     {
-        BSExtraData* e = ExtraDataList_GetExtraData(list, 0xba);
+        BSExtraData* e = ExtraDataList_GetExtraData(this, 0xba);
         if (!e)
         {
             void* mem = AllocateDefaultAlignedBytes(0x28);
@@ -1469,58 +1472,58 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
                 e = ExtraInstanceData_ctor_ExtraDataObjects(mem);
             else
                 e = 0;
-            ExtraDataList_AddExtra(list, e);
+            ExtraDataList_AddExtra(this, e);
         }
         ExtraInstanceData_Copy(e, src);
         break;
     }
     case 0xa0:
     {
-        ExtraFlags* e = (ExtraFlags*)ExtraDataList_GetExtraData(list, 0xa0);
+        ExtraFlags* e = (ExtraFlags*)ExtraDataList_GetExtraData(this, 0xa0);
         if (!e)
         {
             e = new ExtraFlags();
-            ExtraDataList_AddExtra(list, e);
+            ExtraDataList_AddExtra(this, e);
         }
         e->value = ((ExtraFlags*)src)->value;
         break;
     }
     case 0xbe:
     {
-        ExtraProjectedDecalData* e = (ExtraProjectedDecalData*)ExtraDataList_GetExtraData(list, 0xbe);
+        ExtraProjectedDecalData* e = (ExtraProjectedDecalData*)ExtraDataList_GetExtraData(this, 0xbe);
         if (!e)
         {
             e = new ExtraProjectedDecalData();
-            ExtraDataList_AddExtra(list, e);
+            ExtraDataList_AddExtra(this, e);
         }
         e->scale = ((ExtraProjectedDecalData*)src)->scale;
         break;
     }
     case 0xc0:
     {
-        ExtraRadioReceiver* e = (ExtraRadioReceiver*)ExtraDataList_GetExtraData(list, 0xc0);
+        ExtraRadioReceiver* e = (ExtraRadioReceiver*)ExtraDataList_GetExtraData(this, 0xc0);
         if (!e)
         {
             e = new ExtraRadioReceiver();
-            ExtraDataList_AddExtra(list, e);
+            ExtraDataList_AddExtra(this, e);
         }
         e->data = ((ExtraRadioReceiver*)src)->data;
         break;
     }
     case 0x82:
     {
-        ExtraRadioRepeater* e = (ExtraRadioRepeater*)ExtraDataList_GetExtraData(list, 0x82);
+        ExtraRadioRepeater* e = (ExtraRadioRepeater*)ExtraDataList_GetExtraData(this, 0x82);
         if (!e)
         {
             e = new ExtraRadioRepeater();
-            ExtraDataList_AddExtra(list, e);
+            ExtraDataList_AddExtra(this, e);
         }
         *e = *(ExtraRadioRepeater*)src;
         break;
     }
     case 0xc1:
     {
-        BSExtraData* e = ExtraDataList_GetExtraData(list, 0xc1);
+        BSExtraData* e = ExtraDataList_GetExtraData(this, 0xc1);
         if (!e)
         {
             void* mem = AllocateDefaultAlignedBytes(0x30);
@@ -1528,7 +1531,7 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
                 e = ExtraCulledBone_ctor_ExtraDataList(mem);
             else
                 e = 0;
-            ExtraDataList_AddExtra(list, e);
+            ExtraDataList_AddExtra(this, e);
         }
         ArrayView<Pair>* pairs = &At<ArrayView<Pair> >(src, 0x18);
         for (Pair* it = pairs->begin(), *last = pairs->end(); it != last; ++it)
@@ -1537,19 +1540,19 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
     }
     case 0xc2:
     {
-        ExtraActorValueStorage* e = (ExtraActorValueStorage*)ExtraDataList_GetExtraData(list, 0xc2);
+        ExtraActorValueStorage* e = (ExtraActorValueStorage*)ExtraDataList_GetExtraData(this, 0xc2);
         if (!e)
         {
             e = new ExtraActorValueStorage();
-            ExtraDataList_AddExtra(list, e);
+            ExtraDataList_AddExtra(this, e);
         }
         e->storage.CopyArraysLocked(((ExtraActorValueStorage*)src)->storage);
         break;
     }
     case 0xca:
     {
-        ExtraDataList_SetInteriorLODWorldSpace(list, At<void*>(src, 0x18));
-        BSExtraData* e = ExtraDataList_GetExtraData(list, 0xca);
+        ExtraDataList_SetInteriorLODWorldSpace(this, At<void*>(src, 0x18));
+        BSExtraData* e = ExtraDataList_GetExtraData(this, 0xca);
         if (e)
         {
             At<uint32_t>(e, 0x20) = At<uint32_t>(src, 0x20);
@@ -1559,7 +1562,7 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
         break;
     }
     case 0x76:
-        ExtraDataList_SetGodRays(list, At<void*>(src, 0x18));
+        ExtraDataList_SetGodRays(this, At<void*>(src, 0x18));
         break;
     }
     save.Restore();
@@ -2835,22 +2838,24 @@ public:
     char pad00[8];
     char chain[0x18];       // 0x08
     BSReadWriteLock lock;   // 0x20
+public:
+    void EndCreatureAwakeSound();
 };
 
 void BSSoundHandle_Stop(void* payload) throw();
 void BSSoundHandle_Release(void* payload, uint8_t flag) throw();
 Removed_140087740* BaseExtraList_UnlinkExtra(void* chain, uint8_t type) throw();
 
-void ExtraDataList_EndCreatureAwakeSound(ExtraDataList* list)
+void ExtraDataList::EndCreatureAwakeSound()
 {
     ScopedMemoryContext_140087740 scope(0x5e);
-    BSExtraData* extra = list->GetByType(0x79);
+    BSExtraData* extra = GetByType(0x79);
     if (extra)
     {
         BSSoundHandle_Stop(extra->payload);
         BSSoundHandle_Release(extra->payload, 1);
-        BSAutoWriteLock_140087740 guard(&list->lock);
-        Removed_140087740* removed = BaseExtraList_UnlinkExtra(list->chain, extra->type);
+        BSAutoWriteLock_140087740 guard(&lock);
+        Removed_140087740* removed = BaseExtraList_UnlinkExtra(chain, extra->type);
         if (removed)
             removed->Delete(1);
     }
@@ -6761,21 +6766,23 @@ public:
     uint8_t pad00[8];
     uint8_t table[0x18];        // 0x08
     BSReadWriteLock lock;       // 0x20
+public:
+    void SetAction(uint32_t value);
 };
 
 Deletable_140096550* BaseExtraList_UnlinkExtra(void* table, uint32_t key) throw();
 void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra) throw();
 
-void ExtraDataList_SetAction(ExtraDataList* list, uint32_t value)
+void ExtraDataList::SetAction(uint32_t value)
 {
-    BSExtraData* extra = list->GetByType(0xd);
+    BSExtraData* extra = GetByType(0xd);
     if (extra)
     {
         uint32_t combined = extra->flags | value;
         if (combined == 1 && extra->target == 0)
         {
-            BSAutoWriteLock_140096550 guard(&list->lock);
-            Deletable_140096550* removed = BaseExtraList_UnlinkExtra(list->table, extra->index);
+            BSAutoWriteLock_140096550 guard(&lock);
+            Deletable_140096550* removed = BaseExtraList_UnlinkExtra(table, extra->index);
             if (removed)
                 removed->Delete(1);
         }
@@ -6790,7 +6797,7 @@ void ExtraDataList_SetAction(ExtraDataList* list, uint32_t value)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x28, 0, false);
         extra = memory ? new (memory) ExtraAction((uint8_t)(value | 1)) : 0;
-        ExtraDataList_AddExtra(list, extra);
+        ExtraDataList_AddExtra(this, extra);
     }
 }
 }   // namespace ns_ExtraDataList_SetAction
@@ -8281,11 +8288,13 @@ class ExtraDataList
 public:
     BSExtraData* GetByType(uint8_t type);
     void AddExtra(BSExtraData* data) throw();
+public:
+    GrassInfo* GetGrassHandleArray(bool create);
 };
 
-GrassInfo* ExtraDataList_GetGrassHandleArray(ExtraDataList* list, bool create)
+GrassInfo* ExtraDataList::GetGrassHandleArray(bool create)
 {
-    ExtraCellGrassData* data = (ExtraCellGrassData*)list->GetByType(0xa7);
+    ExtraCellGrassData* data = (ExtraCellGrassData*)GetByType(0xa7);
     if (!data) {
         if (create) {
             void* block = HeapAllocate(0x38);
@@ -8293,7 +8302,7 @@ GrassInfo* ExtraDataList_GetGrassHandleArray(ExtraDataList* list, bool create)
                 data = new (block) ExtraCellGrassData();
             else
                 data = 0;
-            list->AddExtra(data);
+            AddExtra(data);
         }
         if (!data)
             return 0;
@@ -8851,19 +8860,20 @@ struct ExtraDataList {
     uint64_t pad00;
     BaseExtraList baseExtraList;
     BSReadWriteLock rwLock;
+    void RemoveIgnoredAttractionKeyword(const BGSKeyword* keyword);
 };
 
 extern BSExtraData* BaseExtraList_UnlinkExtra(BaseExtraList*, uint8_t);
 extern bool RemoveFirstEqualFast_BGSKeyword_BSTArrayHeapAllocator_BGSKeyword(void*, const BGSKeyword* const&);
 
-void ExtraDataList_RemoveIgnoredAttractionKeyword(ExtraDataList* self, const BGSKeyword* keyword)
+void ExtraDataList::RemoveIgnoredAttractionKeyword(const BGSKeyword* keyword)
 {
-    ExtraIgnoredAttractionKeywords* extra = (ExtraIgnoredAttractionKeywords*)self->GetByType(0xC8);
+    ExtraIgnoredAttractionKeywords* extra = (ExtraIgnoredAttractionKeywords*)GetByType(0xC8);
     if (extra) {
         RemoveFirstEqualFast_BGSKeyword_BSTArrayHeapAllocator_BGSKeyword(&extra->data, keyword);
         if (extra->size == 0) {
-            BSAutoLock<BSReadWriteLock, BSAutoLockWritePolicy> lock(self->rwLock);
-            BSExtraData* removed = BaseExtraList_UnlinkExtra(&self->baseExtraList, extra->type);
+            BSAutoLock<BSReadWriteLock, BSAutoLockWritePolicy> lock(rwLock);
+            BSExtraData* removed = BaseExtraList_UnlinkExtra(&baseExtraList, extra->type);
             delete removed;
         }
     }

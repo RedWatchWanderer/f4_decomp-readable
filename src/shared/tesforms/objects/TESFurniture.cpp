@@ -544,14 +544,15 @@ namespace ns_TESFurniture_GetMarkerEnabled {
 struct TESFurniture {
     uint8_t unk000[0x17c];
     uint32_t iFurnFlags;
+    bool GetMarkerEnabled(uint32_t index);
 };
 
 // True when bit 'index' (0..21) of the mask is set.
-bool TESFurniture_GetMarkerEnabled(TESFurniture* object, uint32_t index)
+bool TESFurniture::GetMarkerEnabled(uint32_t index)
 {
     bool result = false;
     if (index < 22) {
-        if (object->iFurnFlags & (1 << index))
+        if (iFurnFlags & (1 << index))
             result = true;
     }
     return result;
@@ -880,13 +881,14 @@ struct TESFurniture {
     uint8_t unk000[0x188];
     BSTArrayHeapAllocator entries;
     BSTArrayBase entryCount;
+    void* GetMarkerActorMustHaveKeyword(uint32_t index);
 };
 
 // The value of the entry at the index, or nothing past the end.
-void* TESFurniture_GetMarkerActorMustHaveKeyword(TESFurniture* owner, uint32_t index)
+void* TESFurniture::GetMarkerActorMustHaveKeyword(uint32_t index)
 {
-    if (index < owner->entryCount.size)
-        return static_cast<Entry*>(owner->entries.data)[index].value;
+    if (index < entryCount.size)
+        return static_cast<Entry*>(entries.data)[index].value;
     return nullptr;
 }
 }   // namespace ns_TESFurniture_GetMarkerActorMustHaveKeyword
@@ -1235,14 +1237,15 @@ struct TESFurniture
     uint32_t iFurnFlags;             // 0x17c
 
     bool IsAlwaysTrue() const { return (iFurnFlags >> 28) & 1; }
+    bool ShouldIgnoreNavmeshObstacleCutting();
 };
 
 ConditionTarget* PowerArmor_GetFurnitureKeyword(TESFurniture* object);
 
 // True when the bypass flag is set or the condition passes for the object's target.
-bool TESFurniture_ShouldIgnoreNavmeshObstacleCutting(TESFurniture* object)
+bool TESFurniture::ShouldIgnoreNavmeshObstacleCutting()
 {
-    return object->IsAlwaysTrue() || object->condition.Evaluate(PowerArmor_GetFurnitureKeyword(object), 0);
+    return IsAlwaysTrue() || condition.Evaluate(PowerArmor_GetFurnitureKeyword(this), 0);
 }
 }   // namespace ns_TESFurniture_ShouldIgnoreNavmeshObstacleCutting
 
@@ -4909,10 +4912,11 @@ struct BSFurnitureMarker {
     uint64_t unk00;
     uint64_t unk08;
     void* pActorMustHaveKeyword;
+    void* QActorMustHaveKeyword();
 };
 
-void* BSFurnitureMarker_QActorMustHaveKeyword(BSFurnitureMarker* self) {
-    return self->pActorMustHaveKeyword;
+void* BSFurnitureMarker::QActorMustHaveKeyword() {
+    return pActorMustHaveKeyword;
 }
 }   // namespace ns_BSFurnitureMarker_QActorMustHaveKeyword
 
@@ -5252,11 +5256,12 @@ struct PlayerCharacter {
     long long unka20;
     long long unka28;
     unsigned int iJailSentence;
+    unsigned int QDaysInJail();
 };
 
-unsigned int PlayerCharacter_QDaysInJail(PlayerCharacter* self)
+unsigned int PlayerCharacter::QDaysInJail()
 {
-    return self->iJailSentence;
+    return iJailSentence;
 }
 }   // namespace ns_PlayerCharacter_QDaysInJail
 
@@ -5330,9 +5335,10 @@ namespace ns_TESFurniture_QDropStaticAvoidNode {
 struct TESFurniture {
     char m_pad_0x0[0x17c];
     unsigned iFurnFlags;
+    unsigned QDropStaticAvoidNode();
 };
 
-unsigned TESFurniture_QDropStaticAvoidNode(TESFurniture* self) { return (self->iFurnFlags >> 28) & 1; }
+unsigned TESFurniture::QDropStaticAvoidNode() { return (iFurnFlags >> 28) & 1; }
 }   // namespace ns_TESFurniture_QDropStaticAvoidNode
 
 // @f4 0x14031a170

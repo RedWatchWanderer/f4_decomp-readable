@@ -115,6 +115,7 @@ struct Stars : SkyObject
 {
     NiNode* spStars;
     float fAlpha;
+    void LoadGeometry(const char* apFilename);
 };
 
 // NiNode layout up to the object flags and the detach virtual. // src: PDB 1.10.155
@@ -147,7 +148,7 @@ struct ModelRequestFlags
 };
 
 // Stars::LoadGeometry // src: PDB 1.10.155
-void Stars_LoadGeometry(Stars* aStars, const char* apFilename)
+void Stars::LoadGeometry(const char* apFilename)
 {
     if (apFilename != nullptr && *apFilename != 0)
     {
@@ -159,15 +160,15 @@ void Stars_LoadGeometry(Stars* aStars, const char* apFilename)
 
         BSModelDB_Request(apFilename, hStars, &args, 1);
 
-        aStars->spRoot->Flags |= 0x20;
+        spRoot->Flags |= 0x20;
 
-        NiNode* root = aStars->spRoot;
-        NiNode* stars = aStars->spStars;
+        NiNode* root = spRoot;
+        NiNode* stars = spStars;
         ((NiNodeVTable*)root->VTable)->DetachChild_2(root, stars);
     }
     else
     {
-        aStars->spRoot->Flags &= ~0x20ull;
+        spRoot->Flags &= ~0x20ull;
     }
 }
 }   // namespace ns_Stars_LoadGeometry

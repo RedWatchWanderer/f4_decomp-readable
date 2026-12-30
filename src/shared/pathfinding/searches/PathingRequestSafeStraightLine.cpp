@@ -514,9 +514,10 @@ namespace ns_PathingRequestSafeStraightLine_GetTarget {
 struct PathingRequestSafeStraightLine {
     char m_pad_0x0[0x188];
     void* pTarget;
+    void* GetTarget();
 };
 
-void* PathingRequestSafeStraightLine_GetTarget(PathingRequestSafeStraightLine* self) { return self->pTarget; }
+void* PathingRequestSafeStraightLine::GetTarget() { return pTarget; }
 }   // namespace ns_PathingRequestSafeStraightLine_GetTarget
 
 // @f4 0x140798bb0
@@ -524,9 +525,10 @@ namespace ns_PathingRequestSafeStraightLine_SetTarget {
 struct PathingRequestSafeStraightLine {
     char m_pad_0x0[0x188];
     void* pTarget;
+    void SetTarget(void* v);
 };
 
-void PathingRequestSafeStraightLine_SetTarget(PathingRequestSafeStraightLine* self, void* v) { self->pTarget = v; }
+void PathingRequestSafeStraightLine::SetTarget(void* v) { pTarget = v; }
 }   // namespace ns_PathingRequestSafeStraightLine_SetTarget
 
 // @f4 0x142a665a0

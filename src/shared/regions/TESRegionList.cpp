@@ -293,21 +293,22 @@ struct TESRegionList
     TESRegion* m_item;            // 0x08
     RegionListNode* m_pkNext;     // 0x10
     bool bOwnsRegionMemory;       // 0x18
+    void Clear();
 };
 
-void TESRegionList_Clear(TESRegionList* regionList)
+void TESRegionList::Clear()
 {
-    TESRegion* region = regionList->m_item;
+    TESRegion* region = m_item;
     if (region == nullptr)
         return;
 
-    for (; region != nullptr; region = regionList->m_item)
+    for (; region != nullptr; region = m_item)
     {
-        RegionListNode* node = regionList->m_pkNext;
+        RegionListNode* node = m_pkNext;
         if (node != nullptr)
         {
-            regionList->m_pkNext = node->m_pkNext;
-            regionList->m_item = node->m_item;
+            m_pkNext = node->m_pkNext;
+            m_item = node->m_item;
             node->m_pkNext = nullptr;
             BSSimpleList_TESRegion_RemoveAll(node, nullptr, nullptr);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -316,10 +317,10 @@ void TESRegionList_Clear(TESRegionList* regionList)
         }
         else
         {
-            regionList->m_item = nullptr;
+            m_item = nullptr;
         }
 
-        if (regionList->bOwnsRegionMemory && region != nullptr)
+        if (bOwnsRegionMemory && region != nullptr)
             ((void (*)(TESRegion*, int))region->vtable[0])(region, 1);
     }
 }
@@ -341,14 +342,15 @@ struct ListNode {
 struct TESRegionList {
     void* unk00;
     ListNode items;
+    TESRegion* Find(uint32_t id);
 };
 
 // The item with the id in the owner's list, or nothing.
-TESRegion* TESRegionList_Find_uint(TESRegionList* owner, uint32_t id)
+TESRegion* TESRegionList::Find(uint32_t id)
 {
-    if (!owner)
+    if (!this)
         return nullptr;
-    for (ListNode* node = &owner->items; node; node = node->next) {
+    for (ListNode* node = &items; node; node = node->next) {
         TESRegion* item = node->item;
         if (item && item->iFormID == id)
             return item;

@@ -144,13 +144,14 @@ struct QueuedPromoteReferencesTask
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
+    void AddReference();
 };
 
 void BSTArray_UnloadedRefData_BSTArrayHeapAllocator_Add(void*);
 
-void QueuedPromoteReferencesTask_AddReference(QueuedPromoteReferencesTask* apArg1)
+void QueuedPromoteReferencesTask::AddReference()
 {
-    BSTArray_UnloadedRefData_BSTArrayHeapAllocator_Add(&apArg1->m40);
+    BSTArray_UnloadedRefData_BSTArrayHeapAllocator_Add(&m40);
 }
 }   // namespace ns_QueuedPromoteReferencesTask_AddReference
 
@@ -635,6 +636,7 @@ struct BGSDynamicPersistenceManager {
     char pad[0x18];
     BSSpinLock lock;
     volatile long refCount;
+    void RunQueuedTasks();
 };
 
 void BGSDynamicPersistenceManager_Pause(BGSDynamicPersistenceManager*) throw();
@@ -642,13 +644,13 @@ void BGSDynamicPersistenceManager_QueuePausedTasks(BGSDynamicPersistenceManager*
 void BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator(ScrapPtrArray*, BGSDynamicPersistenceManager*) throw();
 void BSTArrayBase_dtor(BSTArrayBase*) throw();
 
-void BGSDynamicPersistenceManager_RunQueuedTasks(BGSDynamicPersistenceManager* self)
+void BGSDynamicPersistenceManager::RunQueuedTasks()
 {
-    BGSDynamicPersistenceManager_Pause(self);
-    self->lock.Lock(0);
+    BGSDynamicPersistenceManager_Pause(this);
+    lock.Lock(0);
     ScrapPtrArray items;
-    BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator(&items, self);
-    self->lock.Unlock();
+    BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator(&items, this);
+    lock.Unlock();
 
     for (uint32_t i = 0; i < items.base.size; ++i) {
         Item** data = (Item**)items.data;
@@ -658,8 +660,8 @@ void BGSDynamicPersistenceManager_RunQueuedTasks(BGSDynamicPersistenceManager* s
             data[i]->Finish();
         }
     }
-    if (AtomicDecrement(&self->refCount) == 0)
-        BGSDynamicPersistenceManager_QueuePausedTasks(self);
+    if (AtomicDecrement(&refCount) == 0)
+        BGSDynamicPersistenceManager_QueuePausedTasks(this);
 
     if (items.data) {
         Item** p = (Item**)items.data;

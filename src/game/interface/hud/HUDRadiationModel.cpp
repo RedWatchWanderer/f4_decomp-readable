@@ -80,6 +80,7 @@ struct Object3;
 struct PlayerRadiationDamageData
 {
     void* spEffect; // +0x0
+    bool IsRadsEffect();
 };
 
 struct Object2
@@ -99,11 +100,11 @@ struct Object3
 Object3* BSTSingletonImplicit_ActorValue_QInstance();
 Object2* ActiveEffect_QEffectSetting(void*);
 
-bool PlayerRadiationDamageData_IsRadsEffect(PlayerRadiationDamageData* apArg1)
+bool PlayerRadiationDamageData::IsRadsEffect()
 {
-    if (apArg1->spEffect != 0)
+    if (spEffect != 0)
     {
-        Object2* result = ActiveEffect_QEffectSetting(apArg1->spEffect);
+        Object2* result = ActiveEffect_QEffectSetting(spEffect);
         void* value2 = result->md8;
         Object3* result2 = BSTSingletonImplicit_ActorValue_QInstance();
         void* value6 = value2;
@@ -1825,14 +1826,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_5cc831d3(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_5cc831d3(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_5cc831d3(node, arg);
         --node->busy;

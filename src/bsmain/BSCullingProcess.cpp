@@ -707,9 +707,10 @@ struct BSCullingGroup {
   void *context;
   unsigned char options[10];
   bool skipOverride;
+    void Add(NiAVObject *object, const NiBound &bound, unsigned flags);
 };
 
-void BSCullingGroup_Add(BSCullingGroup *manager, NiAVObject *object,
+void BSCullingGroup::Add(NiAVObject *object,
                    const NiBound &bound, unsigned flags) {
   BSGeometry *geometry = object->IsGeometry();
   if (geometry) {
@@ -717,21 +718,21 @@ void BSCullingGroup_Add(BSCullingGroup *manager, NiAVObject *object,
     bool end = (flags & 8) != 0;
     bool marked = (flags & 16) != 0;
     if (!(flags & 1) && geometry->geometry) {
-      if (manager->geometry.current->count >= 512) {
-        manager->geometry.current = BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Allocate(&manager->geometry.pool);
-        manager->geometry.current->skipOverride = manager->skipOverride;
-        manager->geometry.current->planes = manager->planes;
-        manager->geometry.current->context = manager->context;
+      if (this->geometry.current->count >= 512) {
+        this->geometry.current = BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Allocate(&this->geometry.pool);
+        this->geometry.current->skipOverride = skipOverride;
+        this->geometry.current->planes = planes;
+        this->geometry.current->context = context;
       }
       if (start) {
-        manager->geometry.current->beginGroup(marked);
+        this->geometry.current->beginGroup(marked);
       }
-      BSCuller_Add(manager->geometry.current, object, bound, -1);
+      BSCuller_Add(this->geometry.current, object, bound, -1);
     } else if (start) {
-      manager->geometry.current->beginGroup(marked);
+      this->geometry.current->beginGroup(marked);
     }
     if (end) {
-      CullingWork *work = manager->geometry.current;
+      CullingWork *work = this->geometry.current;
       if (work->first) {
         work->first = 0;
         work->third = 0;
@@ -740,13 +741,13 @@ void BSCullingGroup_Add(BSCullingGroup *manager, NiAVObject *object,
       }
     }
   } else {
-    if (manager->objects.current->count >= 512) {
-      manager->objects.current = BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Allocate(&manager->objects.pool);
-      manager->objects.current->skipOverride = manager->skipOverride;
-      manager->objects.current->planes = manager->planes;
-      manager->objects.current->context = manager->context;
+    if (objects.current->count >= 512) {
+      objects.current = BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Allocate(&objects.pool);
+      objects.current->skipOverride = skipOverride;
+      objects.current->planes = planes;
+      objects.current->context = context;
     }
-    BSCuller_Add(manager->objects.current, object, bound, -1);
+    BSCuller_Add(objects.current, object, bound, -1);
   }
 }
 }   // namespace ns_BSCullingGroup_Add
@@ -1159,25 +1160,26 @@ struct BSCullingGroup
 	unsigned __int64 pCurP1;
 	Member118_Object kP2GeomCuller;
 	unsigned __int64 pCurP2;
+    void Cleanup(unsigned char auiArg1, unsigned char auiArg2);
 };
 
 void BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Clear(void*, unsigned char);
 void BSTObjectArena_Clear_CullingJob(void*, unsigned char);
 
-void BSCullingGroup_Cleanup(BSCullingGroup* apThis, unsigned char auiArg1, unsigned char auiArg2)
+void BSCullingGroup::Cleanup(unsigned char auiArg1, unsigned char auiArg2)
 {
 	if ((unsigned char)auiArg1)
 	{
-	BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Clear(&apThis->kNodeCuller, 1);
-	BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Clear(&apThis->kP1GeomCuller, 1);
-	apThis->pCurP1 = 0;
-	apThis->pCurN = 0;
-	BSTObjectArena_Clear_CullingJob(&apThis->kP1SubGroupA, 1);
+	BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Clear(&kNodeCuller, 1);
+	BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Clear(&kP1GeomCuller, 1);
+	pCurP1 = 0;
+	pCurN = 0;
+	BSTObjectArena_Clear_CullingJob(&kP1SubGroupA, 1);
 	}
 	if ((unsigned char)((unsigned char)auiArg2))
 	{
-	BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Clear(&apThis->kP2GeomCuller, 1);
-	apThis->pCurP2 = 0;
+	BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Clear(&kP2GeomCuller, 1);
+	pCurP2 = 0;
 	}
 }
 }   // namespace ns_BSCullingGroup_Cleanup
@@ -1242,11 +1244,12 @@ struct BSCullingGroup {
     unsigned char state[0x60];
     BlockQueue<CullingBatch, 16> batches;
     WorkList lists[3];
+    void Reset();
 };
 
-void BSCullingGroup_Reset(BSCullingGroup* queues) {
+void BSCullingGroup::Reset() {
     {
-        BlockQueue<CullingWork, 1>& queue = queues->lists[0].blocks;
+        BlockQueue<CullingWork, 1>& queue = lists[0].blocks;
         while (queue.count)
             queue.pop();
         while (queue.first)
@@ -1254,7 +1257,7 @@ void BSCullingGroup_Reset(BSCullingGroup* queues) {
         queue.reset();
     }
     {
-        BlockQueue<CullingWork, 1>& queue = queues->lists[1].blocks;
+        BlockQueue<CullingWork, 1>& queue = lists[1].blocks;
         while (queue.count)
             queue.pop();
         while (queue.first)
@@ -1262,7 +1265,7 @@ void BSCullingGroup_Reset(BSCullingGroup* queues) {
         queue.reset();
     }
     {
-        BlockQueue<CullingWork, 1>& queue = queues->lists[2].blocks;
+        BlockQueue<CullingWork, 1>& queue = lists[2].blocks;
         while (queue.count)
             queue.pop();
         while (queue.first)
@@ -1270,16 +1273,16 @@ void BSCullingGroup_Reset(BSCullingGroup* queues) {
         queue.reset();
     }
     {
-        BlockQueue<CullingBatch, 16>& queue = queues->batches;
+        BlockQueue<CullingBatch, 16>& queue = batches;
         while (queue.count)
             queue.pop();
         while (queue.first)
             queue.recycle();
         queue.reset();
     }
-    queues->lists[0].total = 0;
-    queues->lists[1].total = 0;
-    queues->lists[2].total = 0;
+    lists[0].total = 0;
+    lists[1].total = 0;
+    lists[2].total = 0;
 }
 }   // namespace ns_BSCullingGroup_Reset
 
@@ -2034,13 +2037,14 @@ struct BSCullingProcess {
     unsigned int kCullMode;     // 158
     unsigned int saved[10];   // 15c
     unsigned int iCTStackIndex;       // 184
+    void PopCullMode();
 };
 
 // src: reasoned; pops one level and restores the saved value of the level below. Name unknown.
-void BSCullingProcess_PopCullMode(BSCullingProcess* stack)
+void BSCullingProcess::PopCullMode()
 {
-    --stack->iCTStackIndex;
-    stack->kCullMode = stack->saved[stack->iCTStackIndex];
+    --iCTStackIndex;
+    kCullMode = saved[iCTStackIndex];
 }
 }   // namespace ns_BSCullingProcess_PopCullMode
 
@@ -2059,16 +2063,17 @@ struct BSCullingProcess {
     uint32_t kRoomSharedMap_uiLastFree;
     uint8_t unk138[0x10];
     ClearEntry* kRoomSharedMap_pTable;
+    void ClearSharedMap();
 };
 
 void BSTScatterTableKernel_NoOpFunctor_NiAVObject_bool(ClearEntry* entry, void** value);
 
-void BSCullingProcess_ClearSharedMap(BSCullingProcess* table)
+void BSCullingProcess::ClearSharedMap()
 {
-    ClearEntry* entry = table->kRoomSharedMap_pTable;
+    ClearEntry* entry = kRoomSharedMap_pTable;
     uint32_t remaining;
     if (entry != 0) {
-        remaining = table->kRoomSharedMap_uiSize;
+        remaining = kRoomSharedMap_uiSize;
         if (remaining != 0) {
             do {
                 --remaining;
@@ -2081,10 +2086,10 @@ void BSCullingProcess_ClearSharedMap(BSCullingProcess* table)
         }
     } else {
         remaining = 0;
-        table->kRoomSharedMap_uiSize = 0;
+        kRoomSharedMap_uiSize = 0;
     }
-    table->kRoomSharedMap_uiFree = table->kRoomSharedMap_uiSize;
-    table->kRoomSharedMap_uiLastFree = table->kRoomSharedMap_uiSize;
+    kRoomSharedMap_uiFree = kRoomSharedMap_uiSize;
+    kRoomSharedMap_uiLastFree = kRoomSharedMap_uiSize;
 }
 }   // namespace ns_BSCullingProcess_ClearSharedMap
 
@@ -5705,12 +5710,13 @@ struct Entry {
 struct BSCuller {
     char unk0000[0x3062];
     Entry entries[1];  // 3062
+    unsigned char QBeginGroupingAlphas(unsigned int i) const;
 };
 
 // src: reasoned; the first byte of entry i. Name unknown.
-unsigned char BSCuller_QBeginGroupingAlphas(const BSCuller* table, unsigned int i)
+unsigned char BSCuller::QBeginGroupingAlphas(unsigned int i) const
 {
-    return table->entries[i].a;
+    return entries[i].a;
 }
 }   // namespace ns_BSCuller_QBeginGroupingAlphas
 
@@ -5784,15 +5790,18 @@ namespace ns_BSCullingGroup_QCamera {
 struct BSCullingGroup {
     char m_pad_0x0[0x160];
     void* pCamera;
+    void* QCamera();
 };
 
-void* BSCullingGroup_QCamera(BSCullingGroup* self) { return self->pCamera; }
+void* BSCullingGroup::QCamera() { return pCamera; }
 }   // namespace ns_BSCullingGroup_QCamera
 
 // @f4 0x141cd2bd0
 namespace ns_NiCullingProcess_QCustomCullPlanes_BSCullingProcess {
-struct NiCullingProcess { char m_pad[1]; };
-NiCullingProcess* NiCullingProcess_QCustomCullPlanes_BSCullingProcess(NiCullingProcess* self) { return (NiCullingProcess*)(self + 0xac); }
+    struct NiCullingProcess { char m_pad[1];
+    NiCullingProcess* QCustomCullPlanes();
+};
+NiCullingProcess* NiCullingProcess::QCustomCullPlanes() { return (NiCullingProcess*)(this + 0xac); }
 }   // namespace ns_NiCullingProcess_QCustomCullPlanes_BSCullingProcess
 
 // @f4 0x141cd2be0
@@ -5864,12 +5873,13 @@ struct FiveByteEntry {
 struct BSCuller {
     char pad00[0x3063];
     FiveByteEntry entries[1];  // +0x3063
+    uint8_t QEndGroupingAlphas(uint32_t index);
 };
 
 // Returns the first byte of the indexed table entry.  src: reasoned name
-uint8_t BSCuller_QEndGroupingAlphas(BSCuller* self, uint32_t index)
+uint8_t BSCuller::QEndGroupingAlphas(uint32_t index)
 {
-    return (&self->entries[0])[index].bytes[0];
+    return (&entries[0])[index].bytes[0];
 }
 }   // namespace ns_BSCuller_QEndGroupingAlphas
 
@@ -6081,9 +6091,10 @@ namespace ns_BSCuller_QSize {
 struct BSCuller {
     char m_pad[0x3a68];
     int uiSize;
+    int QSize();
 };
 
-int BSCuller_QSize(BSCuller* self) { return self->uiSize; }
+int BSCuller::QSize() { return uiSize; }
 }   // namespace ns_BSCuller_QSize
 
 // @f4 0x141cd2d20
@@ -6143,18 +6154,21 @@ struct BSCuller
 {
     uint8_t unknown000[0x3060];
     GeometryFlags entries[1];
+    uint8_t QVis(uint32_t index);
 };
 
-uint8_t BSCuller_QVis(BSCuller* object, uint32_t index)
+uint8_t BSCuller::QVis(uint32_t index)
 {
-    return object->entries[index].bAlwaysRender | object->entries[index].bCullResults;
+    return entries[index].bAlwaysRender | entries[index].bCullResults;
 }
 }   // namespace ns_BSCuller_QVis
 
 // @f4 0x141cd2d80
 namespace ns_BSCombinedTriShape_QWorldDatas {
-struct BSCombinedTriShape { char m_pad[1]; };
-BSCombinedTriShape* BSCombinedTriShape_QWorldDatas(BSCombinedTriShape* self) { return (BSCombinedTriShape*)(self + 0x1c0); }
+    struct BSCombinedTriShape { char m_pad[1];
+    BSCombinedTriShape* QWorldDatas();
+};
+BSCombinedTriShape* BSCombinedTriShape::QWorldDatas() { return (BSCombinedTriShape*)(this + 0x1c0); }
 }   // namespace ns_BSCombinedTriShape_QWorldDatas
 
 // @f4 0x141cd2d90

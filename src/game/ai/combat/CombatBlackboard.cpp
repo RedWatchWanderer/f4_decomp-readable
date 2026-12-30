@@ -339,6 +339,7 @@ struct CombatBlackboardManager
 {
     uint8_t pad0[0x8];
     uint64_t m8;
+    void AddMember(CombatBlackboardMemberBase* apArg2);
 };
 
 struct Object3
@@ -356,12 +357,12 @@ unsigned char BSTScatterTableKernel_SetAt_BSFixedString_CombatBlackboardMemberBa
 void BSTScatterTableBase_Rehash_BSFixedString_CombatBlackboardMemberBase(Object4*);
 void BSCRC32_GenerateCRC_uint64(void*, uint64_t, int);
 
-void CombatBlackboardManager_AddMember(CombatBlackboardManager* apArg1, CombatBlackboardMemberBase* apArg2)
+void CombatBlackboardManager::AddMember(CombatBlackboardMemberBase* apArg2)
 {
     int tmp;
     char tmp2;
     Object3* sub = (Object3*)&apArg2->Name;
-    Object4* sub2 = (Object4*)&apArg1->m8;
+    Object4* sub2 = (Object4*)&m8;
     BSCRC32_GenerateCRC_uint64(&tmp, sub->m0, 0);
     int value3 = tmp;
     if ((BSTScatterTableKernel_SetAt_BSFixedString_CombatBlackboardMemberBase_NoOpPreviousValueFunctor(sub2, sub2->m20, tmp, sub, &apArg2, &tmp2)) == 0)

@@ -1517,14 +1517,15 @@ struct BSTransformSet
     unsigned char m_pad000[0x198];  // 0x000
     int m_field198;                 // 0x198
     int m_field19c;                 // 0x19c
+    bool QClothSupportsLOD();
 };
 
 extern "C" unsigned char BSClothUtils_bAnimClothLOD_uValue_str;
 
 // True while both tracked handles are set and the feature is enabled.
-bool BSClothUtils_BSTransformSet_QClothSupportsLOD(BSTransformSet* self)
+bool BSTransformSet::QClothSupportsLOD()
 {
-    return self->m_field19c != -1 && self->m_field198 != -1 && BSClothUtils_bAnimClothLOD_uValue_str != 0;
+    return m_field19c != -1 && m_field198 != -1 && BSClothUtils_bAnimClothLOD_uValue_str != 0;
 }
 }   // namespace ns_BSClothUtils_BSTransformSet_QClothSupportsLOD
 

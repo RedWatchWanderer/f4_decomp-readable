@@ -1337,10 +1337,11 @@ struct TESTopicInfo {
     uint64_t pDataInfo;
     uint64_t objConditions;
     uint16_t iInfoIndex;
+    void SetInfoIndex(uint16_t value);
 };
 
-void TESTopicInfo_SetInfoIndex(TESTopicInfo* self, uint16_t value) {
-    self->iInfoIndex = value;
+void TESTopicInfo::SetInfoIndex(uint16_t value) {
+    iInfoIndex = value;
 }
 }   // namespace ns_TESTopicInfo_SetInfoIndex
 
@@ -4353,6 +4354,7 @@ struct TESTopicInfo {
     TESTopicInfo* pDataInfo;        // 30
     char unk38[0x0C];       // 38
     uint16_t m_Data_usFlags;         // 44 (bit 13: has an entry)
+    void* GetSoundOutputModel();
 };
 
 extern uint32_t AllSoundOutput_uiSize;    // the map's capacity
@@ -4390,16 +4392,16 @@ __forceinline G2BF0Entry* G2BF0Find(TESTopicInfo* const& key)
 
 // src: reasoned name (a form's filed value; the real name is not known yet).
 // The value filed for the form when it has one, else the one filed for its base form, else NULL.
-void* TESTopicInfo_GetSoundOutputModel(TESTopicInfo* form)
+void* TESTopicInfo::GetSoundOutputModel()
 {
     void* value = NULL;
-    if (G2BF0Bit(form->m_Data_usFlags, 13)) {
-        G2BF0Entry* entry = G2BF0Find(form);
+    if (G2BF0Bit(m_Data_usFlags, 13)) {
+        G2BF0Entry* entry = G2BF0Find(this);
         if (entry) {
             value = entry->value;
         }
-    } else if (form->pDataInfo && G2BF0Bit(form->pDataInfo->m_Data_usFlags, 13)) {
-        G2BF0Entry* entry = G2BF0Find(form->pDataInfo);
+    } else if (pDataInfo && G2BF0Bit(pDataInfo->m_Data_usFlags, 13)) {
+        G2BF0Entry* entry = G2BF0Find(pDataInfo);
         if (entry) {
             value = entry->value;
         }
@@ -4944,12 +4946,14 @@ public:
 	virtual void V14(unsigned int);
 	char pad08[0x3b];
 	unsigned char bSaidOnce;
+public:
+    void ResetSaidOnceFlags();
 };
 
-void TESTopicInfo_ResetSaidOnceFlags(TESTopicInfo* apThis)
+void TESTopicInfo::ResetSaidOnceFlags()
 {
-	apThis->bSaidOnce = 0;
-	apThis->V14(0x80000000);
+	bSaidOnce = 0;
+	V14(0x80000000);
 }
 }   // namespace ns_TESTopicInfo_ResetSaidOnceFlags
 
@@ -11694,10 +11698,11 @@ struct TESTopicInfo {
     uint64_t pResetGlobal;
     uint64_t pDataInfo;
     uint8_t unk38;
+    void* GetInfoConditions();
 };
 
-void* TESTopicInfo_GetInfoConditions(TESTopicInfo* self) {
-    return &self->unk38;
+void* TESTopicInfo::GetInfoConditions() {
+    return &unk38;
 }
 }   // namespace ns_TESTopicInfo_GetInfoConditions
 

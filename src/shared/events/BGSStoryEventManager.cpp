@@ -99,11 +99,12 @@ struct BGSRegisteredStoryEvent
 {
     uint8_t unknown000[0x8];
     EntryArray* pMemberArray;
+    BGSStoryEventMember* GetMemberByID(uint32_t value);
 };
 
-BGSStoryEventMember* BGSRegisteredStoryEvent_GetMemberByID(BGSRegisteredStoryEvent* object, uint32_t value)
+BGSStoryEventMember* BGSRegisteredStoryEvent::GetMemberByID(uint32_t value)
 {
-    EntryArray* array = object->pMemberArray;
+    EntryArray* array = pMemberArray;
     if (array)
     {
         uint32_t count = array->count;
@@ -329,12 +330,13 @@ struct BGSRegisteredStoryEvent {
 
 struct BGSStoryEventManager {
     BGSRegisteredStoryEvent* RegisteredEventArray_pBuffer;
+    BGSRegisteredStoryEvent* GetEventData(uint32_t index);
 };
 
 // BGSStoryEventManager_GetEventData: returns the address of the record at an index.  src: reasoned name (placeholder kept)
-BGSRegisteredStoryEvent* BGSStoryEventManager_GetEventData(BGSStoryEventManager* array, uint32_t index)
+BGSRegisteredStoryEvent* BGSStoryEventManager::GetEventData(uint32_t index)
 {
-    return &array->RegisteredEventArray_pBuffer[index];
+    return &RegisteredEventArray_pBuffer[index];
 }
 }   // namespace ns_BGSStoryEventManager_GetEventData
 
@@ -733,6 +735,7 @@ struct BGSStoryEventManager {
     void* field38;
     void* RegisteredEventIDMap_pTable;
     BGSStoryEventArray EventArray;
+    void LoadGame(void* stream);
 };
 
 void BGSLoadGameBuffer_LoadDataEndian(void* stream, const char* tag, uint32_t a, uint32_t b);
@@ -740,16 +743,16 @@ uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* stream);
 void BGSStoryEvent_LoadGame(BGSStoryEvent* entry, void* stream);
 
 // BGSStoryEventManager_LoadGame: reads the event count and then each event entry from the stream.
-void BGSStoryEventManager_LoadGame(BGSStoryEventManager* self, void* stream)
+void BGSStoryEventManager::LoadGame(void* stream)
 {
     BGSLoadGameBuffer_LoadDataEndian(stream, BGSStoryEvent_uiNextID, 4, 4);
     uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
-    self->EventArray.SetSize(count);
+    EventArray.SetSize(count);
     if (count) {
         size_t n = count;
         size_t offset = 0;
         do {
-            BGSStoryEvent_LoadGame((BGSStoryEvent*)((uint8_t*)self->EventArray.data + offset), stream);
+            BGSStoryEvent_LoadGame((BGSStoryEvent*)((uint8_t*)EventArray.data + offset), stream);
             offset += sizeof(BGSStoryEvent);
             --n;
         } while (n);

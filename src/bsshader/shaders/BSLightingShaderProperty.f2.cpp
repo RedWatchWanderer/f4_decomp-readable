@@ -94,6 +94,7 @@ struct BSLightingShaderProperty {
   uint64_t flags;
   char renderData[0x20];
   LightingMaterial *material;
+    void MakeValidForRendering(BSGeometry *geometry);
 };
 extern void BSShaderProperty_SetFlag(BSLightingShaderProperty *, unsigned, bool);
 
@@ -102,8 +103,8 @@ struct TextureManager;
 extern TextureManager BSGraphics_gRenderer;
 extern bool BSGraphics_Renderer_IsTextureCubeMap(TextureManager *, Texture *);
 
-void BSLightingShaderProperty_MakeValidForRendering(BSLightingShaderProperty *property, BSGeometry *geometry) {
-  BSShaderProperty_SetFlag(property, 37, geometry->attributeOffset(5) != 0);
+void BSLightingShaderProperty::MakeValidForRendering(BSGeometry *geometry) {
+  BSShaderProperty_SetFlag(this, 37, geometry->attributeOffset(5) != 0);
   for (SceneObject *node = geometry; node->parent; node = node->parent) {
     if (node->isFadeBoundary() && node->methods->asFadeNode(node))
       break;
@@ -111,32 +112,32 @@ void BSLightingShaderProperty_MakeValidForRendering(BSLightingShaderProperty *pr
   if (!(BSGeometry_GetVertexDesc(geometry) & 0x80200000000000ull))
     geometry->methods->setCulled(geometry, true);
   if (!(BSGeometry_GetVertexDesc(geometry) & 0x401000000000000ull) &&
-      !((property->flags & (1ull << 12)) > 0))
+      !((flags & (1ull << 12)) > 0))
     geometry->methods->setCulled(geometry, true);
-  LightingMaterial *material = property->material;
-  if ((property->flags & (1ull << 20)) > 0) {
+  LightingMaterial *material = this->material;
+  if ((flags & (1ull << 20)) > 0) {
     material->normal = BSGraphics_gState_pDefaultTextureBlack_m_pObject;
     material->normalMode = 3;
   }
-  if ((property->flags & 1) > 0 && property->material->emissiveScale < 0.f)
+  if ((flags & 1) > 0 && this->material->emissiveScale < 0.f)
     material->emissiveScale = 1.f;
-  if ((property->flags & (1ull << 61)) > 0 &&
-      !((property->flags & (1ull << 37)) > 0))
-    BSShaderProperty_SetFlag(property, 61, false);
-  if ((property->flags & (1ull << 17)) > 0 && !geometry->spSkinInstance)
-    BSShaderProperty_SetFlag(property, 17, false);
-  if ((property->flags & 1) > 0 &&
-      property->material->specular * property->material->intensity ==
+  if ((flags & (1ull << 61)) > 0 &&
+      !((flags & (1ull << 37)) > 0))
+    BSShaderProperty_SetFlag(this, 61, false);
+  if ((flags & (1ull << 17)) > 0 && !geometry->spSkinInstance)
+    BSShaderProperty_SetFlag(this, 17, false);
+  if ((flags & 1) > 0 &&
+      this->material->specular * this->material->intensity ==
           NiColor_BLACK)
-    BSShaderProperty_SetFlag(property, 0, false);
-  if ((property->flags & (1ull << 38)) > 0 && (property->flags & 128) > 0)
-    BSShaderProperty_SetFlag(property, 38, false);
-  if ((property->flags & 128) > 0) {
-    LightingMaterial *active = property->material;
+    BSShaderProperty_SetFlag(this, 0, false);
+  if ((flags & (1ull << 38)) > 0 && (flags & 128) > 0)
+    BSShaderProperty_SetFlag(this, 38, false);
+  if ((flags & 128) > 0) {
+    LightingMaterial *active = this->material;
     if (!BSGraphics_Renderer_IsTextureCubeMap(&BSGraphics_gRenderer, active->environment.value))
       active->environment = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
   }
-  BSShaderProperty_SetFlag(property, 40, false);
+  BSShaderProperty_SetFlag(this, 40, false);
 }
 }   // namespace ns_BSLightingShaderProperty_MakeValidForRendering
 

@@ -3757,17 +3757,18 @@ struct MeshCacheItemUseNode
     ListNode* head;
     ListNode* tail;
     uint64_t count;
+    void ClearMeshItem();
 };
 
-void Scaleform_Render_MeshCacheItemUseNode_ClearMeshItem(MeshCacheItemUseNode* list)
+void MeshCacheItemUseNode::ClearMeshItem()
 {
-    if (list->count != 0)
+    if (count != 0)
     {
-        list->head->next = list->tail;
-        list->tail->prev = list->head;
-        list->head = (ListNode*)-1;
-        list->tail = (ListNode*)-1;
-        list->count = 0;
+        head->next = tail;
+        tail->prev = head;
+        head = (ListNode*)-1;
+        tail = (ListNode*)-1;
+        count = 0;
     }
 }
 }   // namespace ns_Scaleform_Render_MeshCacheItemUseNode_ClearMeshItem
@@ -4882,9 +4883,10 @@ struct CacheablePrimitive
 {
     uint8_t unknown000[0x20];
     uint64_t unknown020[1];
+    void GetCacheResults(uint64_t* dest, uint32_t count) const;
 };
 
-void Scaleform_Render_CacheablePrimitive_GetCacheResults(const CacheablePrimitive* source, uint64_t* dest, uint32_t count)
+void CacheablePrimitive::GetCacheResults(uint64_t* dest, uint32_t count) const
 {
     uint32_t index = 0;
     if (count == 0)
@@ -4893,7 +4895,7 @@ void Scaleform_Render_CacheablePrimitive_GetCacheResults(const CacheablePrimitiv
     do
     {
         if (index < count)
-            dest[index] = source->unknown020[index];
+            dest[index] = unknown020[index];
         else
             dest[index] = 0;
         ++index;
@@ -5027,11 +5029,12 @@ struct VertexFormat
 {
     uint8_t unknown000[8];
     VertexElement* entries;
+    VertexElement* GetElement(uint32_t value, uint32_t mask);
 };
 
-VertexElement* Scaleform_Render_VertexFormat_GetElement(VertexFormat* object, uint32_t value, uint32_t mask)
+VertexElement* VertexFormat::GetElement(uint32_t value, uint32_t mask)
 {
-    VertexElement* node = object->entries;
+    VertexElement* node = entries;
     uint32_t flags = node->unknown004;
     while (flags != 0)
     {
@@ -5101,10 +5104,11 @@ struct GradientImage {
     void* pInverseMatrix;
     void* pManager;
     void* pData;
+    void* GetGradientData();
 };
 
-void* Scaleform_Render_GradientImage_GetGradientData(GradientImage* self) {
-    return self->pData;
+void* GradientImage::GetGradientData() {
+    return pData;
 }
 }   // namespace ns_Scaleform_Render_GradientImage_GetGradientData
 
@@ -5214,9 +5218,10 @@ namespace ns_Scaleform_Render_MeshBase_GetMeshGenFlags {
 struct MeshBase {
     char m_pad[0x98];
     int m_value;
+    int GetMeshGenFlags();
 };
 
-int Scaleform_Render_MeshBase_GetMeshGenFlags(MeshBase* self) { return self->m_value; }
+int MeshBase::GetMeshGenFlags() { return m_value; }
 }   // namespace ns_Scaleform_Render_MeshBase_GetMeshGenFlags
 
 // @f4 0x14232d120
@@ -5224,9 +5229,10 @@ namespace ns_Scaleform_Render_GradientImage_GetMorphRatio {
 struct GradientImage {
     char m_pad[0x40];
     float MorphRatio;
+    float GetMorphRatio();
 };
 
-float Scaleform_Render_GradientImage_GetMorphRatio(GradientImage* self) { return self->MorphRatio; }
+float GradientImage::GetMorphRatio() { return MorphRatio; }
 }   // namespace ns_Scaleform_Render_GradientImage_GetMorphRatio
 
 // @f4 0x14232d130
@@ -5256,12 +5262,13 @@ namespace ns_Scaleform_Render_PrimitiveBatch_GetPrev {
 struct PrimitiveBatch
 {
     uint64_t value; // 0x00
+    uint64_t GetPrev() const;
 };
 
 // Returns the 64-bit field at offset 0x0.
-uint64_t Scaleform_Render_PrimitiveBatch_GetPrev(const PrimitiveBatch* object)
+uint64_t PrimitiveBatch::GetPrev() const
 {
-    return object->value;
+    return value;
 }
 }   // namespace ns_Scaleform_Render_PrimitiveBatch_GetPrev
 
@@ -5273,10 +5280,11 @@ struct ProjectionMatrix3DPrimitive {
     void* f10;
     void* f18;
     char value20;
+    void* GetProjectionMatrix3D();
 };
 
-void* Scaleform_Render_ProjectionMatrix3DPrimitive_GetProjectionMatrix3D(ProjectionMatrix3DPrimitive* self) {
-    return &self->value20;
+void* ProjectionMatrix3DPrimitive::GetProjectionMatrix3D() {
+    return &value20;
 }
 }   // namespace ns_Scaleform_Render_ProjectionMatrix3DPrimitive_GetProjectionMatrix3D
 
@@ -5295,10 +5303,11 @@ struct MeshBase {
     void* f48;
     void* f50;
     void* value58;
+    void* GetProvider();
 };
 
-void* Scaleform_Render_MeshBase_GetProvider(MeshBase* self) {
-    return self->value58;
+void* MeshBase::GetProvider() {
+    return value58;
 }
 }   // namespace ns_Scaleform_Render_MeshBase_GetProvider
 
@@ -5438,10 +5447,11 @@ struct ViewMatrix3DPrimitive {
     void* f40;
     void* f48;
     unsigned char bHasViewMatrix;
+    unsigned char HasViewMatrix3D();
 };
 
-unsigned char Scaleform_Render_ViewMatrix3DPrimitive_HasViewMatrix3D(ViewMatrix3DPrimitive* self) {
-    return self->bHasViewMatrix;
+unsigned char ViewMatrix3DPrimitive::HasViewMatrix3D() {
+    return bHasViewMatrix;
 }
 }   // namespace ns_Scaleform_Render_ViewMatrix3DPrimitive_HasViewMatrix3D
 
@@ -5461,17 +5471,18 @@ struct PrimitiveBatch
 	unsigned __int64 u40;
 	unsigned int u48;
 	unsigned int u4c;
+    void Init(unsigned __int64 auiArg1, unsigned int auiArg2, unsigned int auiArg3, unsigned int auiArg4);
 };
 
-void Scaleform_Render_PrimitiveBatch_Init(PrimitiveBatch* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned int auiArg3, unsigned int auiArg4)
+void PrimitiveBatch::Init(unsigned __int64 auiArg1, unsigned int auiArg2, unsigned int auiArg3, unsigned int auiArg4)
 {
-	apThis->u28 = (unsigned int)auiArg2;
-	apThis->u40 = auiArg1;
-	apThis->u20 = 0;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
-	apThis->u4c = (unsigned int)auiArg3;
-	apThis->u48 = (unsigned int)auiArg4;
+	u28 = (unsigned int)auiArg2;
+	u40 = auiArg1;
+	u20 = 0;
+	u30 = 0;
+	u38 = 0;
+	u4c = (unsigned int)auiArg3;
+	u48 = (unsigned int)auiArg4;
 }
 }   // namespace ns_Scaleform_Render_PrimitiveBatch_Init
 
@@ -5483,13 +5494,14 @@ struct CacheablePrimitive
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
+    void Insert();
 };
 
 void Scaleform_ArrayBase_InsertAt_MatrixPoolImpl(void*);
 
-void Scaleform_Render_CacheablePrimitive_Insert(CacheablePrimitive* apArg1)
+void CacheablePrimitive::Insert()
 {
-    Scaleform_ArrayBase_InsertAt_MatrixPoolImpl(&apArg1->m30);
+    Scaleform_ArrayBase_InsertAt_MatrixPoolImpl(&m30);
 }
 }   // namespace ns_Scaleform_Render_CacheablePrimitive_Insert
 
@@ -5501,13 +5513,14 @@ struct MaskPrimitive
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void Insert();
 };
 
 void Scaleform_ArrayBase_InsertAt_MatrixPoolImpl(void*);
 
-void Scaleform_Render_MaskPrimitive_Insert(MaskPrimitive* apArg1)
+void MaskPrimitive::Insert()
 {
-    Scaleform_ArrayBase_InsertAt_MatrixPoolImpl(&apArg1->m18);
+    Scaleform_ArrayBase_InsertAt_MatrixPoolImpl(&m18);
 }
 }   // namespace ns_Scaleform_Render_MaskPrimitive_Insert
 
@@ -6330,13 +6343,14 @@ struct MaskPrimitive
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void Remove();
 };
 
 void Scaleform_ArrayBase_RemoveMultipleAt_MatrixPoolImpl(void*);
 
-void Scaleform_Render_MaskPrimitive_Remove(MaskPrimitive* apArg1)
+void MaskPrimitive::Remove()
 {
-    Scaleform_ArrayBase_RemoveMultipleAt_MatrixPoolImpl(&apArg1->m18);
+    Scaleform_ArrayBase_RemoveMultipleAt_MatrixPoolImpl(&m18);
 }
 }   // namespace ns_Scaleform_Render_MaskPrimitive_Remove
 
@@ -6467,6 +6481,7 @@ struct PrimitiveBatch
     ListNode* headB;
     ListNode* tailB;
     uint64_t countB;
+    void RemoveAndFree();
 };
 
 struct GlobalObject
@@ -6496,17 +6511,17 @@ static inline void unlinkList(ListNode** head, ListNode** tail)
     *tail = (ListNode*)-1;
 }
 
-void Scaleform_Render_PrimitiveBatch_RemoveAndFree(PrimitiveBatch* object)
+void PrimitiveBatch::RemoveAndFree()
 {
-    unlinkList(&object->headA, &object->tailA);
+    unlinkList(&headA, &tailA);
 
-    if (object->countB != 0)
+    if (countB != 0)
     {
-        unlinkList(&object->headB, &object->tailB);
-        object->countB = 0;
+        unlinkList(&headB, &tailB);
+        countB = 0;
     }
 
-    (*reinterpret_cast<GlobalObject**>(&Scaleform_Memory_pGlobalHeap))->unk60(object);
+    (*reinterpret_cast<GlobalObject**>(&Scaleform_Memory_pGlobalHeap))->unk60(this);
 }
 }   // namespace ns_Scaleform_Render_PrimitiveBatch_RemoveAndFree
 
@@ -8222,12 +8237,13 @@ struct Member {
 struct PrimitiveFillManager {
     uint8_t pad00[0x18];
     Member FillSet;   // 0x18
+    void removeFill(void* item);
 };
 void Scaleform_HashSetBase_RemoveAlt_PrimitiveFill(Member* member, void* const* item);
 
-void Scaleform_Render_PrimitiveFillManager_removeFill(PrimitiveFillManager* owner, void* item)
+void PrimitiveFillManager::removeFill(void* item)
 {
-    Scaleform_HashSetBase_RemoveAlt_PrimitiveFill(&owner->FillSet, &item);
+    Scaleform_HashSetBase_RemoveAlt_PrimitiveFill(&FillSet, &item);
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFillManager_removeFill
 
@@ -8239,12 +8255,13 @@ struct Member {
 struct PrimitiveFillManager {
     uint8_t pad00[0x20];
     Member Gradients;   // 0x20
+    void removeGradient(void* item);
 };
 void Scaleform_HashSetBase_RemoveAlt_GradientImage(Member* member, void* const* item);
 
-void Scaleform_Render_PrimitiveFillManager_removeGradient(PrimitiveFillManager* owner, void* item)
+void PrimitiveFillManager::removeGradient(void* item)
 {
-    Scaleform_HashSetBase_RemoveAlt_GradientImage(&owner->Gradients, &item);
+    Scaleform_HashSetBase_RemoveAlt_GradientImage(&Gradients, &item);
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFillManager_removeGradient
 

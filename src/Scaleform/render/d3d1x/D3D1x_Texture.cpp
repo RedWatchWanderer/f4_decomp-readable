@@ -2021,6 +2021,7 @@ struct Texture
 {
     uint8_t pad0[0x20];
     TextureManagerLocks* m20; // +0x20
+    void* GetManager();
 };
 
 struct TextureManagerLocks
@@ -2030,9 +2031,9 @@ struct TextureManagerLocks
 };
 
 
-void* Scaleform_Render_D3D1x_Texture_GetManager(Texture* apArg1)
+void* Texture::GetManager()
 {
-    return apArg1->m20->m10;
+    return m20->m10;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_Texture_GetManager
 

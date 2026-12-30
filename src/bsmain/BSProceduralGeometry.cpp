@@ -1195,11 +1195,12 @@ struct Geometry {
     long long unk38;
     unsigned char bFreeResources;
     unsigned char bTangentSpace;
+    unsigned char QTangentSpace();
 };
 
-unsigned char BSProceduralGeometry_Geometry_QTangentSpace(Geometry* self)
+unsigned char Geometry::QTangentSpace()
 {
-    return self->bTangentSpace;
+    return bTangentSpace;
 }
 }   // namespace ns_BSProceduralGeometry_Geometry_QTangentSpace
 

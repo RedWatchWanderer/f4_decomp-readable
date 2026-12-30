@@ -49,19 +49,20 @@ struct hkXmlLexAnalyzer
     uint64_t m_buffer_m_reader;
     uint64_t unk48;
     uint8_t flags;
+    void advance();
 };
 
 void hkParserBuffer_lexemeCommit(void* sub);
 void hkXmlLexAnalyzer_matchInBrackets(hkXmlLexAnalyzer* self);
 void hkXmlLexAnalyzer_matchOutsideBrackets(hkXmlLexAnalyzer* self);
 
-void hkXmlLexAnalyzer_advance(hkXmlLexAnalyzer* self)
+void hkXmlLexAnalyzer::advance()
 {
-    hkParserBuffer_lexemeCommit(&self->unk10);
-    if (self->flags & 1)
-        hkXmlLexAnalyzer_matchInBrackets(self);
+    hkParserBuffer_lexemeCommit(&unk10);
+    if (flags & 1)
+        hkXmlLexAnalyzer_matchInBrackets(this);
     else
-        hkXmlLexAnalyzer_matchOutsideBrackets(self);
+        hkXmlLexAnalyzer_matchOutsideBrackets(this);
 }
 }   // namespace ns_hkXmlLexAnalyzer_advance
 
@@ -854,21 +855,22 @@ struct hkParserBuffer {
     const uint8_t* m_pos;
     uint8_t* m_buffer_m_data;
     int32_t m_buffer_m_size;
+    uint8_t nextChar();
 };
 
 void hkParserBuffer_read(hkParserBuffer* reader, int32_t count);
 
-uint8_t hkParserBuffer_nextChar(hkParserBuffer* reader)
+uint8_t hkParserBuffer::nextChar()
 {
-    if (reader->m_pos >= reader->m_buffer_m_data + reader->m_buffer_m_size)
+    if (m_pos >= m_buffer_m_data + m_buffer_m_size)
     {
-        hkParserBuffer_read(reader, 0x100);
-        if (reader->m_pos >= reader->m_buffer_m_data + reader->m_buffer_m_size)
+        hkParserBuffer_read(this, 0x100);
+        if (m_pos >= m_buffer_m_data + m_buffer_m_size)
             return 0;
     }
 
-    uint8_t value = *reader->m_pos;
-    reader->m_pos++;
+    uint8_t value = *m_pos;
+    m_pos++;
     return value;
 }
 }   // namespace ns_hkParserBuffer_nextChar

@@ -76,33 +76,34 @@ struct PlayerCharacter
     BSTArrayBase modifierCount;
     BSTArrayHeapAllocator instanceStorage;
     BSTArrayBase instanceCount;
+    void UpdateISM(unsigned short aIndex, float afValue);
 };
 
 // PlayerCharacter::UpdateISM
-void PlayerCharacter_UpdateISM(PlayerCharacter* pThis, unsigned short aIndex, float afValue)
+void PlayerCharacter::UpdateISM(unsigned short aIndex, float afValue)
 {
-    if (aIndex >= pThis->modifierCount.size)
+    if (aIndex >= modifierCount.size)
         return;
 
-    if (((TESImageSpaceModifier**)pThis->modifierStorage.data)[aIndex] == 0 && afValue != 0.0f) {
+    if (((TESImageSpaceModifier**)modifierStorage.data)[aIndex] == 0 && afValue != 0.0f) {
         char buffer[0x20];
         BSsprintf_char_uint64(buffer, 0x20, "Animation_%02u", aIndex);
-        TESImageSpaceModifier** slot = (TESImageSpaceModifier**)pThis->modifierStorage.data;
+        TESImageSpaceModifier** slot = (TESImageSpaceModifier**)modifierStorage.data;
         slot[aIndex] = TESForm_GetFormByEditorID_char(buffer);
     }
 
-    LocalImageSpaceModifierInstanceForm** instances = (LocalImageSpaceModifierInstanceForm**)pThis->instanceStorage.data;
+    LocalImageSpaceModifierInstanceForm** instances = (LocalImageSpaceModifierInstanceForm**)instanceStorage.data;
     LocalImageSpaceModifierInstanceForm* instance = instances[aIndex];
     if (instance == 0) {
-        TESImageSpaceModifier** modifiers = (TESImageSpaceModifier**)pThis->modifierStorage.data;
-        if (((void**)pThis->modifierStorage.data)[aIndex] == instance || afValue == 0.0f)
+        TESImageSpaceModifier** modifiers = (TESImageSpaceModifier**)modifierStorage.data;
+        if (((void**)modifierStorage.data)[aIndex] == instance || afValue == 0.0f)
             return;
         instances[aIndex] = ImageSpaceModifierInstanceForm_Trigger(modifiers[aIndex], afValue, 0);
     } else {
         instance->strength = afValue;
         if (afValue == 0.0f) {
-            ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(((TESImageSpaceModifier**)pThis->modifierStorage.data)[aIndex]);
-            ((LocalImageSpaceModifierInstanceForm**)pThis->instanceStorage.data)[aIndex] = 0;
+            ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(((TESImageSpaceModifier**)modifierStorage.data)[aIndex]);
+            ((LocalImageSpaceModifierInstanceForm**)instanceStorage.data)[aIndex] = 0;
         }
     }
 }

@@ -1674,10 +1674,11 @@ struct TextLayout {
     uint64_t unk50;
     uint64_t unk58;
     uint8_t unk60;
+    void* GetClipBox();
 };
 
-void* Scaleform_Render_TextLayout_GetClipBox(TextLayout* self) {
-    return &self->unk60;
+void* TextLayout::GetClipBox() {
+    return &unk60;
 }
 }   // namespace ns_Scaleform_Render_TextLayout_GetClipBox
 
@@ -2225,10 +2226,11 @@ struct GlyphCache {
     uint64_t unk48;
     uint64_t unk50;
     void* unk58;
+    void* GetHeap();
 };
 
-void* Scaleform_Render_GlyphCache_GetHeap(GlyphCache* self) {
-    return self->unk58;
+void* GlyphCache::GetHeap() {
+    return unk58;
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_GetHeap
 
@@ -2301,9 +2303,10 @@ namespace ns_Scaleform_Render_GlyphCache_GetMaxGlyphHeight {
 struct GlyphCache {
     char m_pad_0x0[0x10ac];
     int m_value;
+    int GetMaxGlyphHeight();
 };
 
-int Scaleform_Render_GlyphCache_GetMaxGlyphHeight(GlyphCache* self) { return self->m_value; }
+int GlyphCache::GetMaxGlyphHeight() { return m_value; }
 }   // namespace ns_Scaleform_Render_GlyphCache_GetMaxGlyphHeight
 
 // @f4 0x14246c750
@@ -2311,9 +2314,10 @@ namespace ns_Scaleform_Render_GlyphCache_GetMaxRasterScale {
 struct GlyphCache {
     char m_pad[0x3c];
     float m_value;
+    float GetMaxRasterScale();
 };
 
-float Scaleform_Render_GlyphCache_GetMaxRasterScale(GlyphCache* self) { return self->m_value; }
+float GlyphCache::GetMaxRasterScale() { return m_value; }
 }   // namespace ns_Scaleform_Render_GlyphCache_GetMaxRasterScale
 
 // @f4 0x14246c760
@@ -2337,10 +2341,11 @@ struct GlyphQueue
     int unk0c;
     int unk10;
     int unk14;
+    int GetMaxSlotHeight() const;
 };
-int Scaleform_Render_GlyphQueue_GetMaxSlotHeight(const GlyphQueue* record)
+int GlyphQueue::GetMaxSlotHeight() const
 {
-    return record->unk14;
+    return unk14;
 }
 }   // namespace ns_Scaleform_Render_GlyphQueue_GetMaxSlotHeight
 
@@ -2386,19 +2391,20 @@ struct TextMeshProvider {
     uint64_t unk78;
     uint64_t unk80;
     uint64_t flag;
+    int GetMeshUseStatus();
 };
 
 int Scaleform_Render_Mesh_GetUseStatus(void* object);
 
-int Scaleform_Render_TextMeshProvider_GetMeshUseStatus(TextMeshProvider* container)
+int TextMeshProvider::GetMeshUseStatus()
 {
     int result = 0;
-    if (container->flag != 0)
+    if (flag != 0)
         return 5;
 
-    for (uint64_t i = 0; i < container->count(); ++i)
+    for (uint64_t i = 0; i < count(); ++i)
     {
-        TextMeshLayer* element = &container->elements[(uint32_t)i];
+        TextMeshLayer* element = &elements[(uint32_t)i];
         if (element->kind > 4)
             break;
         if (element->kind >= 2 && element->object != 0)
@@ -2614,14 +2620,15 @@ struct TextMeshProvider {
     uint8_t unk00[0x28];
     TextNotifier** items;
     uint64_t count;
+    void PinSlots();
 };
 
 void Scaleform_Render_GlyphQueue_PinSlot(void* target);
 
-void Scaleform_Render_TextMeshProvider_PinSlots(TextMeshProvider* container)
+void TextMeshProvider::PinSlots()
 {
-    for (uint64_t i = 0; i < container->count; ++i) {
-        Scaleform_Render_GlyphQueue_PinSlot(container->items[i]->pSlot);
+    for (uint64_t i = 0; i < count; ++i) {
+        Scaleform_Render_GlyphQueue_PinSlot(items[i]->pSlot);
     }
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_PinSlots

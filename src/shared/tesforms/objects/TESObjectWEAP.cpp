@@ -3023,28 +3023,29 @@ struct TESObjectWEAP
 {
     uint8_t unk00[0x2d0];
     BGSModelMaterialSwap* p1stPersonModel;
+    void Set1stPersonModel(void* arg);
 };
 
-void TESObjectWEAP_Set1stPersonModel(TESObjectWEAP* owner, void* arg)
+void TESObjectWEAP::Set1stPersonModel(void* arg)
 {
     if (arg != 0 && BSFixedString_QLength((uint8_t*)arg + 8) != 0)
     {
-        if (owner->p1stPersonModel == 0)
+        if (p1stPersonModel == 0)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
-            owner->p1stPersonModel = memory ? (BGSModelMaterialSwap*)BGSModelMaterialSwap_ctor(memory) : 0;
+            p1stPersonModel = memory ? (BGSModelMaterialSwap*)BGSModelMaterialSwap_ctor(memory) : 0;
         }
-        owner->p1stPersonModel->unk30(arg);
+        p1stPersonModel->unk30(arg);
     }
     else
     {
-        BGSModelMaterialSwap* handler = owner->p1stPersonModel;
+        BGSModelMaterialSwap* handler = p1stPersonModel;
         if (handler != 0)
         {
             handler->unk00(1);
-            owner->p1stPersonModel = 0;
+            p1stPersonModel = 0;
         }
     }
 }
@@ -3183,6 +3184,7 @@ struct TESObjectWEAP {
     uint64_t WeaponData_pImpactDataSet;
     uint64_t WeaponData_pNPCAddAmmoList;
     RefCounted* WeaponData_pAmmo;
+    int GetDamagePerSecond(InstanceData* arg);
 };
 
 // Context filled in by the resolver; the counted pointer lives at +8.
@@ -3194,10 +3196,10 @@ struct ResolveContext {
 void BGSObjectInstance_ctor_TESForm(ResolveContext* out, void* owner, void* arg);
 float CombatFormulas_CalcWeaponDamagePerSecond(int a, int b, ResolveContext* ctx, void* object);
 
-int TESObjectWEAP_GetDamagePerSecond(TESObjectWEAP* owner, InstanceData* arg) {
-    RefCounted* object = arg ? arg->obj : owner->WeaponData_pAmmo;
+int TESObjectWEAP::GetDamagePerSecond(InstanceData* arg) {
+    RefCounted* object = arg ? arg->obj : WeaponData_pAmmo;
     ResolveContext ctx;
-    BGSObjectInstance_ctor_TESForm(&ctx, owner, arg);
+    BGSObjectInstance_ctor_TESForm(&ctx, this, arg);
     int result = (int)CombatFormulas_CalcWeaponDamagePerSecond(0, 0, &ctx, object);
     RefCounted* held = ctx.second;
     if (held && _InterlockedDecrement(&held->refCount) == 0)
@@ -3508,6 +3510,7 @@ extern "C" char WEAPON_PROJECTILE_NODE_BACKUP[];
 struct TESObjectWEAP {
     uint8_t m_pad000[0x2cf];  // +0x000
     uint8_t WeaponData_eType;          // +0x2cf
+    NiAVObject* GetFireNode(NiAVObject* pObject, NiAVObject* pNode, bool bFlag);
 };
 
 // The name of an object, hashed by the node lookups.  src: reasoned name
@@ -3545,10 +3548,10 @@ extern "C" NiAVObject* BSFlattenedBoneTree_GetOrCreateBoneNode_int(NiAVObject* p
 
 // Returns the projectile node for the object.
 // src: reasoned name
-NiAVObject* TESObjectWEAP_GetFireNode(TESObjectWEAP* self, NiAVObject* pObject, NiAVObject* pNode, bool bFlag)
+NiAVObject* TESObjectWEAP::GetFireNode(NiAVObject* pObject, NiAVObject* pNode, bool bFlag)
 {
     NiAVObject* pChosen = pNode != NULL ? pNode : pObject;
-    if ((self->WeaponData_eType == 0x0a || self->WeaponData_eType == 0x0b) && bFlag)
+    if ((WeaponData_eType == 0x0a || WeaponData_eType == 0x0b) && bFlag)
         return pChosen;
 
     bool bCreate = true;
@@ -3749,16 +3752,17 @@ struct TESObjectWEAP
     uint64_t unk188;
     uint64_t pInstanceNamingRules;
     InstanceData WeaponData;
+    float GetShotsPerSecond(const InstanceData* instance) const;
 };
 
-float TESObjectWEAP_GetShotsPerSecond(const TESObjectWEAP* weapon, const InstanceData* instance)
+float TESObjectWEAP::GetShotsPerSecond(const InstanceData* instance) const
 {
     float result = 0.0f;
     float rate;
-    const bool useChargeTiming = instance ? instance->flags.useChargeTiming : weapon->WeaponData.flags.useChargeTiming;
+    const bool useChargeTiming = instance ? instance->flags.useChargeTiming : WeaponData.flags.useChargeTiming;
     if (useChargeTiming)
     {
-        const float chargeTime = instance ? instance->chargeTime : weapon->WeaponData.chargeTime;
+        const float chargeTime = instance ? instance->chargeTime : WeaponData.chargeTime;
         float timing;
         if (instance && instance->timing)
         {
@@ -3766,18 +3770,18 @@ float TESObjectWEAP_GetShotsPerSecond(const TESObjectWEAP* weapon, const Instanc
         }
         else
         {
-            const RangedData* attackTiming = weapon->WeaponData.timing;
+            const RangedData* attackTiming = WeaponData.timing;
             timing = attackTiming ? attackTiming->firstPersonRate : 0.0f;
         }
-        const float speed = instance ? instance->repeatSpeed : weapon->WeaponData.repeatSpeed;
+        const float speed = instance ? instance->repeatSpeed : WeaponData.repeatSpeed;
         rate = timing / speed + chargeTime;
     }
     else
     {
         bool useAnimationTiming = true;
-        if ((instance ? instance->attackMode : weapon->WeaponData.attackMode) != 1)
+        if ((instance ? instance->attackMode : WeaponData.attackMode) != 1)
         {
-            useAnimationTiming = instance ? instance->flags.useAnimationTiming : weapon->WeaponData.flags.useAnimationTiming;
+            useAnimationTiming = instance ? instance->flags.useAnimationTiming : WeaponData.flags.useAnimationTiming;
         }
         if (useAnimationTiming)
         {
@@ -3785,32 +3789,32 @@ float TESObjectWEAP_GetShotsPerSecond(const TESObjectWEAP* weapon, const Instanc
             const RangedData* attackTiming = instance ? instance->timing : 0;
             if (!attackTiming)
             {
-                attackTiming = weapon->WeaponData.timing;
+                attackTiming = WeaponData.timing;
             }
             if (attackTiming)
             {
                 timing = attackTiming->extraDelay;
             }
-            const float speed = instance ? instance->attackSpeed : weapon->WeaponData.attackSpeed;
+            const float speed = instance ? instance->attackSpeed : WeaponData.attackSpeed;
             rate = timing / speed;
         }
         else
         {
-            const bool useBurstTiming = instance ? instance->flags.useBurstTiming : weapon->WeaponData.flags.useBurstTiming;
+            const bool useBurstTiming = instance ? instance->flags.useBurstTiming : WeaponData.flags.useBurstTiming;
             if (useBurstTiming)
             {
-                const float chargeTime = instance ? instance->chargeTime : weapon->WeaponData.chargeTime;
-                const float speed = instance ? instance->repeatSpeed : weapon->WeaponData.repeatSpeed;
+                const float chargeTime = instance ? instance->chargeTime : WeaponData.chargeTime;
+                const float speed = instance ? instance->repeatSpeed : WeaponData.repeatSpeed;
                 rate = chargeTime / speed;
                 if (rate > 0.0f)
                 {
-                    const int animationType = weapon->WeaponData.animationType;
+                    const int animationType = WeaponData.animationType;
                     result = static_cast<uint32_t>(animationType + 1) <= 7 ? 5.0f / rate : 20.0f / rate;
                 }
                 return result;
             }
-            const float interval = instance ? instance->attackInterval : weapon->WeaponData.attackInterval;
-            const float speed = instance ? instance->repeatSpeed : weapon->WeaponData.repeatSpeed;
+            const float interval = instance ? instance->attackInterval : WeaponData.attackInterval;
+            const float speed = instance ? instance->repeatSpeed : WeaponData.repeatSpeed;
             rate = interval / speed;
         }
     }
@@ -15624,12 +15628,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int TESObjectWEAP_lambda_17f8f1b3_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_17f8f1b3(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && TESObjectWEAP_lambda_17f8f1b3_operator_call(context, item) == 0) {
             break;
@@ -15678,12 +15683,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int TESObjectWEAP_lambda_8cecbd2a_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_8cecbd2a(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && TESObjectWEAP_lambda_8cecbd2a_operator_call(context, item) == 0) {
             break;

@@ -35,6 +35,7 @@ struct CombatCoverEdge
     uint8_t pad4c[0x4];
     unsigned short usCoverEdgeIndexArray0;
     unsigned short usCoverEdgeIndexArray1;
+    unsigned char GetCoverHeight(float afOffset);
 };
 
 struct Object2
@@ -61,23 +62,23 @@ Object2* BSNavmesh_QCoverEdge(void*, unsigned short);
 float BSNavmeshCoverUtilities_GetVertexPosition(Object2*, unsigned int);
 unsigned char BSNavmeshInfo_GetNavMesh_BSTSmartPointer(void*, void*);
 
-unsigned char CombatCoverEdge_GetCoverHeight(CombatCoverEdge* apArg1, float afOffset)
+unsigned char CombatCoverEdge::GetCoverHeight(float afOffset)
 {
     Object4 spnavmesh;
     spnavmesh.m0 = 0;
     unsigned char result = 0;
-    void* navmeshInfo = apArg1->hEdge_pNavMeshInfo;
+    void* navmeshInfo = hEdge_pNavMeshInfo;
     if (navmeshInfo != 0)
     {
         if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer(navmeshInfo, &spnavmesh) != 0)
         {
-            if (afOffset >= 0.0f && afOffset <= apArg1->fLength)
+            if (afOffset >= 0.0f && afOffset <= fLength)
             {
-                unsigned short endIndex = apArg1->usCoverEdgeIndexArray1;
+                unsigned short endIndex = usCoverEdgeIndexArray1;
                 unsigned short count = BSNavmesh_QCoverEdgeCount(spnavmesh.m0);
                 if (endIndex < count)
                 {
-                    unsigned short index = apArg1->usCoverEdgeIndexArray0;
+                    unsigned short index = usCoverEdgeIndexArray0;
                     if (index == endIndex)
                     {
                         Object2* edge = BSNavmesh_QCoverEdge(spnavmesh.m0, index);
@@ -85,7 +86,7 @@ unsigned char CombatCoverEdge_GetCoverHeight(CombatCoverEdge* apArg1, float afOf
                     }
                     else
                     {
-                        float ratio = afOffset / apArg1->fLength;
+                        float ratio = afOffset / fLength;
                         if (index <= endIndex && result == 0)
                         {
                             do
@@ -105,7 +106,7 @@ unsigned char CombatCoverEdge_GetCoverHeight(CombatCoverEdge* apArg1, float afOf
                                     }
                                 }
                                 index++;
-                            } while (index <= apArg1->usCoverEdgeIndexArray1);
+                            } while (index <= usCoverEdgeIndexArray1);
                         }
                     }
                 }
@@ -365,6 +366,7 @@ struct CombatCoverSearchData
 {
     int32_t hActor;
     uint32_t Flags;
+    float GetAttackOffset(void* object, int kind, int* index);
 };
 
 struct ActorStance
@@ -404,7 +406,7 @@ extern "C" float Actor_GetFireLocationHorizontalOffset(void* object, int index, 
 extern "C" float Actor_GetFireLocationVerticalOffset(void* object, int index, ScanKey* key);
 extern "C" bool Actor_GetStanceLocationOffset(void* object, int index, ActorStance* key, NiPoint3* out);
 
-float CombatCoverSearchData_GetAttackOffset(CombatCoverSearchData* self, void* object, int kind, int* index)
+float CombatCoverSearchData::GetAttackOffset(void* object, int kind, int* index)
 {
     ActorStance key;
     float value;
@@ -422,7 +424,7 @@ float CombatCoverSearchData_GetAttackOffset(CombatCoverSearchData* self, void* o
     NiPoint3 found = { NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z };
     if (value <= 0.0f)
     {
-        const uint8_t shifted = (uint8_t)(self->Flags >> 2);
+        const uint8_t shifted = (uint8_t)(Flags >> 2);
         if (shifted & 1)
         {
             key.Reset((uint8_t)kind);

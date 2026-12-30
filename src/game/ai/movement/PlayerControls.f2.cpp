@@ -84,6 +84,7 @@ struct PlayerControls {
   NiPoint2 previousMotion;
   char handlers[0x184];
   LookHandler *lookHandler;
+    void ProcessLookInput(NiPoint2 &look, NiPoint2 *raw);
 };
 struct InputDeviceManager;
 struct CameraState;
@@ -104,7 +105,7 @@ extern NiPoint2 NiPoint2_ZERO;
 static inline float clamp(float v, float low, float high) {
   return v > high ? high : v < low ? low : v;
 }
-void PlayerControls_ProcessLookInput(PlayerControls *controls, NiPoint2 &look, NiPoint2 *raw) {
+void PlayerControls::ProcessLookInput(NiPoint2 &look, NiPoint2 *raw) {
   if (bInvertYValues_G_uValue_str)
     look.y *= -1.0f;
   if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
@@ -130,20 +131,20 @@ void PlayerControls_ProcessLookInput(PlayerControls *controls, NiPoint2 &look, N
     look.scale(response);
     if (length > 0)
       look.scale(powf(length, fGamepadLookMultExponent_uValue_str));
-    if (controls->lookHandler &&
-        controls->lookHandler->thumbstickMaxedSec > 0.0f) {
+    if (lookHandler &&
+        lookHandler->thumbstickMaxedSec > 0.0f) {
       float ratio = fGamepadHeadingSensitivityDefault_uValue_str / fGamepadHeadingSensitivity_G_uValue_str;
       float duration = fGamepadLookAccelSec_uValue_str * ratio;
 
       {
-        float held = controls->lookHandler->thumbstickMaxedSec;
+        float held = lookHandler->thumbstickMaxedSec;
         float elapsed = duration < held ? duration : held;
         float maximum = fGamepadLookAccelYawMult_uValue_str * ratio;
         float factor = maximum >= 1.0f ? maximum : 1.0f;
         look.x *= 1.0f + ((1.0f / duration) * elapsed) * (factor - 1.0f);
       }
       {
-        float held = controls->lookHandler->thumbstickMaxedSec;
+        float held = lookHandler->thumbstickMaxedSec;
         float elapsed = duration < held ? duration : held;
         float maximum = fGamepadLookAccelPitchMult_uValue_str * ratio;
         float factor = maximum >= 1.0f ? maximum : 1.0f;
@@ -168,8 +169,8 @@ void PlayerControls_ProcessLookInput(PlayerControls *controls, NiPoint2 &look, N
       look.y *= fMouseHeadingYScale_uValue_str * fMouseHeadingSensitivity_G_uValue_str / appTimer_fRealTimeDelta;
     }
     if (Actor_IsOnMount(pPlayer_2) &&
-        (controls->previousMotion.x != NiPoint2_ZERO.x ||
-         controls->previousMotion.y != NiPoint2_ZERO.y))
+        (previousMotion.x != NiPoint2_ZERO.x ||
+         previousMotion.y != NiPoint2_ZERO.y))
       look.scale(fHorseHeadingMovementMult_G_uValue_str);
   }
 }
@@ -2981,6 +2982,7 @@ struct ActivateHandler
 	BSInputEnableLayer* spInputLayer;
 	char pad30[0x4];
 	unsigned char bProcessingLoopingActivate;
+    void HandleLoopingActivate(ButtonEvent* apArg1);
 };
 
 struct Type
@@ -3016,7 +3018,7 @@ void BSInputEnableManager_AllocateNewLayer(unsigned __int64, void*, void*);
 void BSInputEnableManager_EnableUserEvent(unsigned __int64, unsigned int, unsigned int, unsigned int, unsigned int);
 void ActivateHandler_ReenableInput(ActivateHandler*);
 
-void ActivateHandler_HandleLoopingActivate(ActivateHandler* apThis, ButtonEvent* apArg1)
+void ActivateHandler::HandleLoopingActivate(ButtonEvent* apArg1)
 {
 	Local10 kLocal10;
 	if (0.0f != apArg1->fValue)
@@ -3024,15 +3026,15 @@ void ActivateHandler_HandleLoopingActivate(ActivateHandler* apThis, ButtonEvent*
 	if (0.0f == apArg1->fHeldDownSecs)
 	{
 	PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x176, 2);
-	apThis->bProcessingLoopingActivate = 1;
+	bProcessingLoopingActivate = 1;
 	Type* v0 = pPlayer_2;
 	Result1* activatePickRef = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster, &kLocal10);
 	v0->ua5c = activatePickRef->u0;
 	apArg1->eHandled = 2;
-	if (!apThis->spInputLayer)
+	if (!spInputLayer)
 	{
-	BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &apThis->spInputLayer, str_Activation_Handler_Disable);
-	BSInputEnableLayer* p282 = apThis->spInputLayer;
+	BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &spInputLayer, str_Activation_Handler_Disable);
+	BSInputEnableLayer* p282 = spInputLayer;
 	if (p282)
 	{
 	BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, p282->uiLayerID, 0x100, 0, 2);
@@ -3045,10 +3047,10 @@ void ActivateHandler_HandleLoopingActivate(ActivateHandler* apThis, ButtonEvent*
 	if (0.0f <= apArg1->fHeldDownSecs)
 	{
 	PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x177, 2);
-	apThis->bProcessingLoopingActivate = 0;
+	bProcessingLoopingActivate = 0;
 	pPlayer_2->ua5c = BSUntypedPointerHandle_21_5_hNull;
 	apArg1->eHandled = 2;
-	ActivateHandler_ReenableInput(apThis);
+	ActivateHandler_ReenableInput(this);
 	}
 	}
 }

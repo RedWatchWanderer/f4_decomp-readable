@@ -2766,6 +2766,7 @@ struct Reader
 {
     uint8_t pad0[0x8];
     unsigned char m8;
+    bool Read(File* apArg2);
 };
 
 struct File
@@ -2798,25 +2799,25 @@ extern "C" unsigned char Scaleform_GFx_AS3_Abc_Reader_Read_MethodBodyTable(void*
 extern "C" unsigned char Scaleform_GFx_AS3_Abc_Reader_Read_ScriptTable(void*, void*, void*);
 extern "C" unsigned char Scaleform_GFx_AS3_Abc_Reader_Read_MetadataTable(void*, void*, void*);
 
-bool Scaleform_GFx_AS3_Abc_Reader_Read_File(Reader* apArg1, File* apArg2)
+bool Reader::Read(File* apArg2)
 {
     Scaleform_GFx_AS3_Abc_File_Clear(apArg2, apArg2);
-    (&apArg2->MinorVersion)[0] = Scaleform_GFx_AS3_Abc_Read16_unsigned_char(&apArg1->m8);
-    unsigned short minor = Scaleform_GFx_AS3_Abc_Read16_unsigned_char(&apArg1->m8);
+    (&apArg2->MinorVersion)[0] = Scaleform_GFx_AS3_Abc_Read16_unsigned_char(&m8);
+    unsigned short minor = Scaleform_GFx_AS3_Abc_Read16_unsigned_char(&m8);
     (&apArg2->MajorVersion)[0] = minor;
     if (minor == 0x2e && apArg2->MinorVersion == 0x10)
     {
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool(apArg1, &apArg2->m28))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool(this, &apArg2->m28))
             goto fail;
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MethodTable(apArg1, &apArg2->me0))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MethodTable(this, &apArg2->me0))
             goto fail;
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MetadataTable(apArg1, &apArg2->m28, &apArg2->mf8))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MetadataTable(this, &apArg2->m28, &apArg2->mf8))
             goto fail;
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ClassTable(apArg1, &apArg2->m110, &apArg2->m128))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ClassTable(this, &apArg2->m110, &apArg2->m128))
             goto fail;
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ScriptTable(apArg1, &apArg2->m110, &apArg2->m140))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ScriptTable(this, &apArg2->m110, &apArg2->m140))
             goto fail;
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MethodBodyTable(apArg1, &apArg2->m110, &apArg2->me0, &apArg2->m158))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MethodBodyTable(this, &apArg2->m110, &apArg2->me0, &apArg2->m158))
             goto fail;
         return true;
     }
@@ -3181,6 +3182,7 @@ struct Reader
 {
     uint8_t pad0[0x8];
     void* m8; // +0x8
+    unsigned char Read(void* apArg2, MethodBodyInfo* apArg3);
 };
 
 struct MethodBodyInfo
@@ -3200,17 +3202,17 @@ int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(void*);
 unsigned char Scaleform_GFx_AS3_Abc_Reader_Read_Exception(void*, void*);
 unsigned char Scaleform_GFx_AS3_Abc_Reader_ReadTraits(void*, void*, void*);
 
-unsigned char Scaleform_GFx_AS3_Abc_Reader_Read_TraitTable_MethodBodyInfo(Reader* apArg1, void* apArg2, MethodBodyInfo* apArg3)
+unsigned char Reader::Read(void* apArg2, MethodBodyInfo* apArg3)
 {
-    apArg3->method_info_ind = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&apArg1->m8);
-    apArg3->max_stack = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&apArg1->m8);
-    apArg3->local_reg_count = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&apArg1->m8);
-    apArg3->init_scope_depth = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&apArg1->m8);
-    apArg3->max_scope_depth = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&apArg1->m8);
-    apArg3->code_code = apArg1->m8;
-    (*(__int64*)&apArg1->m8) += (__int64)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&apArg1->m8);
+    apArg3->method_info_ind = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
+    apArg3->max_stack = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
+    apArg3->local_reg_count = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
+    apArg3->init_scope_depth = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
+    apArg3->max_scope_depth = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
+    apArg3->code_code = m8;
+    (*(__int64*)&m8) += (__int64)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
     unsigned char value2;
-    if (((Scaleform_GFx_AS3_Abc_Reader_Read_Exception(apArg1, &apArg3->m40)) != 0 && (Scaleform_GFx_AS3_Abc_Reader_ReadTraits(apArg1, apArg2, apArg3)) != 0) && apArg3->method_info_ind >= 0)
+    if (((Scaleform_GFx_AS3_Abc_Reader_Read_Exception(this, &apArg3->m40)) != 0 && (Scaleform_GFx_AS3_Abc_Reader_ReadTraits(this, apArg2, apArg3)) != 0) && apArg3->method_info_ind >= 0)
     {
         value2 = 1;
     }

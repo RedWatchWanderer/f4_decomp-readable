@@ -90,14 +90,15 @@ struct hknpMotion
     hkVector4f angular;
     uint8_t unknown020[0x30];
     hkVector4f angular2;
+    void getAngularVelocity(hkVector4f& result) const;
 };
 
 extern "C" const __m128 g_vectorfConstants_18_m128_f32_0;
 
-void hknpMotion_getAngularVelocity(const hknpMotion* object, hkVector4f& result)
+void hknpMotion::getAngularVelocity(hkVector4f& result) const
 {
-    __m128 angular = object->angular.value;
-    __m128 inertia = object->angular2.value;
+    __m128 angular = this->angular.value;
+    __m128 inertia = angular2.value;
 
     __m128 inertiaCross = inertia;
     __m128 angularCross = angular;

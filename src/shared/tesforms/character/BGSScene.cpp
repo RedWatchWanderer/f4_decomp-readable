@@ -2007,16 +2007,17 @@ struct BGSScene {
     void* fieldA0;
     void* pParentQuest;
     BGSScene* pTemplateScene;
+    uint32_t GetActorCount();
 };
 Result* BGSScene_GetActors(BGSScene*);
-uint32_t BGSScene_GetActorCount(BGSScene* node)
+uint32_t BGSScene::GetActorCount()
 {
-    BGSScene* parent = node->pTemplateScene;
+    BGSScene* parent = pTemplateScene;
     if (parent) {
         Result* result = parent->pTemplateScene ? BGSScene_GetActors(parent->pTemplateScene) : &parent->ActorsA;
         return result->value;
     }
-    return node->ActorsA.value;
+    return ActorsA.value;
 }
 }   // namespace ns_BGSScene_GetActorCount
 
@@ -2630,18 +2631,19 @@ struct BGSScene
     uint32_t uiFlags;
     uint8_t unkBC[0xC];
     uint32_t iSpeakerID;
+    void SetLastSpeakerID(uint32_t value);
 };
 
-void BGSScene_SetLastSpeakerID(BGSScene* self, uint32_t value)
+void BGSScene::SetLastSpeakerID(uint32_t value)
 {
-    void* owner = self->pTemplateScene;
+    void* owner = pTemplateScene;
     bool flag;
     if (owner != 0)
         flag = BGSScene_QPlayerDialogueScene(owner);
     else
-        flag = ((self->uiFlags >> 5) & 1) != 0;
+        flag = ((uiFlags >> 5) & 1) != 0;
 
-    uint32_t bits = self->uiFlags;
+    uint32_t bits = uiFlags;
     uint32_t result;
     if (flag)
         result = (uint32_t)(uint8_t)(~(uint8_t)(bits >> 11)) & 1;
@@ -2650,7 +2652,7 @@ void BGSScene_SetLastSpeakerID(BGSScene* self, uint32_t value)
 
     if ((uint8_t)result != 0)
     {
-        self->iSpeakerID = value;
+        iSpeakerID = value;
         return;
     }
 
@@ -2661,7 +2663,7 @@ void BGSScene_SetLastSpeakerID(BGSScene* self, uint32_t value)
         flag2 = ((bits >> 5) & 1) != 0;
 
     if (flag2)
-        self->iSpeakerID = value;
+        iSpeakerID = value;
 }
 }   // namespace ns_BGSScene_SetLastSpeakerID
 
@@ -2927,17 +2929,18 @@ struct BGSScene {
     Entry** PhasesA_pBuffer;   // 0x30
     uint64_t u38;               // 0x38
     uint32_t PhasesA_iSize;             // 0x40
+    void StartWalkAway();
 };
 
-void BGSScene_StartWalkAway(BGSScene* self)
+void BGSScene::StartWalkAway()
 {
-    uint32_t* cursor = (uint32_t*)((char*)self + 0xcc);
-    uint32_t limit = self->PhasesA_iSize;
+    uint32_t* cursor = (uint32_t*)((char*)this + 0xcc);
+    uint32_t limit = PhasesA_iSize;
 
     if (*cursor >= limit)
         return;
 
-    Entry** entries = self->PhasesA_pBuffer;
+    Entry** entries = PhasesA_pBuffer;
     do {
         if (entries[*cursor]->flags & 1)
             return;
@@ -9437,10 +9440,11 @@ struct BGSScenePhase {
     uint16_t iPhaseFlags;
     uint8_t bActive;
     uint8_t bScriptEndRun;
+    unsigned int HasScriptRun();
 };
 
-unsigned int BGSScenePhase_HasScriptRun(BGSScenePhase* self) {
-    return self->bScriptEndRun;
+unsigned int BGSScenePhase::HasScriptRun() {
+    return bScriptEndRun;
 }
 }   // namespace ns_BGSScenePhase_HasScriptRun
 
@@ -9614,8 +9618,10 @@ void BSTScatterTableKernel_NoOpFunctor_BGSScene_SCENE_QUESTSTAGEDATA()
 
 // @f4 0x140595c00
 namespace ns_BGSScene_QActions {
-struct BGSScene { char m_pad[1]; };
-BGSScene* BGSScene_QActions(BGSScene* self) { return (BGSScene*)(self + 0x90); }
+    struct BGSScene { char m_pad[1];
+    BGSScene* QActions();
+};
+BGSScene* BGSScene::QActions() { return (BGSScene*)(this + 0x90); }
 }   // namespace ns_BGSScene_QActions
 
 // @f4 0x140595c10
@@ -9625,17 +9631,20 @@ struct BGSScenePhase {
     uint64_t CompletionConditions;
     uint16_t iPhaseFlags;
     uint8_t bActive;
+    unsigned int QActive();
 };
 
-unsigned int BGSScenePhase_QActive(BGSScenePhase* self) {
-    return self->bActive;
+unsigned int BGSScenePhase::QActive() {
+    return bActive;
 }
 }   // namespace ns_BGSScenePhase_QActive
 
 // @f4 0x140595c20
 namespace ns_Actor_QAddingToOrRemovingFromScene {
-struct Actor { char m_pad[1]; };
-Actor* Actor_QAddingToOrRemovingFromScene(Actor* self) { return (Actor*)(self + 0x430); }
+    struct Actor { char m_pad[1];
+    Actor* QAddingToOrRemovingFromScene();
+};
+Actor* Actor::QAddingToOrRemovingFromScene() { return (Actor*)(this + 0x430); }
 }   // namespace ns_Actor_QAddingToOrRemovingFromScene
 
 // @f4 0x140595c30
@@ -9666,10 +9675,11 @@ struct BGSScene
     unsigned __int64 pParentQuest;
     unsigned __int64 pTemplateScene;
     unsigned int uiFlags;
+    unsigned char QBroadCastScene() const;
 };
-unsigned char BGSScene_QBroadCastScene(const BGSScene* record)
+unsigned char BGSScene::QBroadCastScene() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->uiFlags >> 8);
+    unsigned char bits = static_cast<unsigned char>(uiFlags >> 8);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BGSScene_QBroadCastScene
@@ -9697,9 +9707,10 @@ namespace ns_BGSSceneActionConversationBase_QCurrentTopic {
 struct BGSSceneActionConversationBase {
     char m_pad_0x0[0x88];
     void* pCurrentTopic;
+    void* QCurrentTopic();
 };
 
-void* BGSSceneActionConversationBase_QCurrentTopic(BGSSceneActionConversationBase* self) { return self->pCurrentTopic; }
+void* BGSSceneActionConversationBase::QCurrentTopic() { return pCurrentTopic; }
 }   // namespace ns_BGSSceneActionConversationBase_QCurrentTopic
 
 // @f4 0x140595c60
@@ -9861,10 +9872,11 @@ struct Actor
     unsigned __int64 unk430;
     unsigned __int64 unk438;
     unsigned int uiMoreFlags;
+    unsigned char QDisableQueued() const;
 };
-unsigned char Actor_QDisableQueued(const Actor* record)
+unsigned char Actor::QDisableQueued() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->uiMoreFlags >> 10);
+    unsigned char bits = static_cast<unsigned char>(uiMoreFlags >> 10);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_Actor_QDisableQueued
@@ -9876,10 +9888,11 @@ struct BGSSceneAction {
     uint32_t iActorID;
     uint16_t iStartPhase;
     uint16_t iEndPhase;
+    unsigned int QEndPhase();
 };
 
-unsigned int BGSSceneAction_QEndPhase(BGSSceneAction* self) {
-    return self->iEndPhase;
+unsigned int BGSSceneAction::QEndPhase() {
+    return iEndPhase;
 }
 }   // namespace ns_BGSSceneAction_QEndPhase
 
@@ -9969,10 +9982,11 @@ struct MenuTopicManager {
     uint64_t unk48;
     uint16_t unk50;
     uint8_t bLeaveMenuOpen;
+    unsigned int QLeaveOpen();
 };
 
-unsigned int MenuTopicManager_QLeaveOpen(MenuTopicManager* self) {
-    return self->bLeaveMenuOpen;
+unsigned int MenuTopicManager::QLeaveOpen() {
+    return bLeaveMenuOpen;
 }
 }   // namespace ns_MenuTopicManager_QLeaveOpen
 
@@ -10004,10 +10018,11 @@ struct BGSScene
     unsigned __int64 pParentQuest;
     unsigned __int64 pTemplateScene;
     unsigned int uiFlags;
+    unsigned char QLookAhead() const;
 };
-unsigned char BGSScene_QLookAhead(const BGSScene* record)
+unsigned char BGSScene::QLookAhead() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->uiFlags >> 10);
+    unsigned char bits = static_cast<unsigned char>(uiFlags >> 10);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BGSScene_QLookAhead
@@ -10112,10 +10127,11 @@ struct BGSScene {
     uint64_t unk20;
     uint64_t unk28;
     uint8_t unk30;
+    void* QPhases();
 };
 
-void* BGSScene_QPhases(BGSScene* self) {
-    return &self->unk30;
+void* BGSScene::QPhases() {
+    return &unk30;
 }
 }   // namespace ns_BGSScene_QPhases
 
@@ -10144,10 +10160,11 @@ struct BGSSceneActionStartScene
     unsigned __int64 unk00;
     unsigned __int64 unk08;
     unsigned int iFlags;
+    unsigned char QRunEndEarly() const;
 };
-unsigned char BGSSceneActionStartScene_QRunEndEarly(const BGSSceneActionStartScene* record)
+unsigned char BGSSceneActionStartScene::QRunEndEarly() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->iFlags >> 12);
+    unsigned char bits = static_cast<unsigned char>(iFlags >> 12);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BGSSceneActionStartScene_QRunEndEarly
@@ -10701,6 +10718,7 @@ struct SceneResultsCallBack
 {
     uint8_t pad0[0x10];
     int uiSceneFormID; // +0x10
+    bool Save(BSStorage* apArg2);
 };
 
 struct BSStorage
@@ -10723,11 +10741,11 @@ struct StackObj30
 unsigned char REFREventCallbacks_IEventCallback_Save(void*, void*);
 void* BGSNumericIDIndex_SetNumericID(void*, int);
 
-bool SceneResultsCallBack_Save(SceneResultsCallBack* apArg1, BSStorage* apArg2)
+bool SceneResultsCallBack::Save(BSStorage* apArg2)
 {
     StackObj30 tmp;
-    unsigned char result = REFREventCallbacks_IEventCallback_Save(apArg1, apArg2);
-    int value2 = apArg1->uiSceneFormID;
+    unsigned char result = REFREventCallbacks_IEventCallback_Save(this, apArg2);
+    int value2 = uiSceneFormID;
     tmp.m0 = 0x0; tmp.m0_hi = 0x0;
     tmp.m2 = 0;
     BGSNumericIDIndex_SetNumericID(&tmp, value2);
@@ -10907,6 +10925,7 @@ struct BSTScatterTableBase
     ScatterTableEntry* pTerminator;
     uint8_t pad18[8];
     ScatterTableEntry* pTable;
+    bool SetAtImpl(const BGSScene** aKey, const SCENE_QUESTSTAGEDATA* aValue);
 };
 
 // BSTScatterTableKernel<...>::SetAt  // src: PDB 1.10.155
@@ -10919,18 +10938,18 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* pcrc, uint64_t uiKey, uint32_t uiHash)
 
 // BSTScatterTableBase<...>::SetAtImpl  // src: PDB 1.10.155
 // Inserts the key/value pair; while the insertion fails the table is rehashed and the insert retried.
-bool BSTScatterTableBase_SetAtImpl_BGSScene_SCENE_QUESTSTAGEDATA_BSTScatterTableHeapAllocator(BSTScatterTableBase* self, const BGSScene** aKey, const SCENE_QUESTSTAGEDATA* aValue)
+bool BSTScatterTableBase::SetAtImpl(const BGSScene** aKey, const SCENE_QUESTSTAGEDATA* aValue)
 {
     uint32_t aiCRC;
     BSCRC32_GenerateCRC_uint64(&aiCRC, (uint64_t)*aKey, 0);
     uint32_t uiHash = aiCRC;
 
     NoOpPreviousValueFunctor previousValue;
-    bool result = BSTScatterTableKernel_SetAt_BGSScene_SCENE_QUESTSTAGEDATA_NoOpPreviousValueFunctor(self, self->pTable, uiHash, aKey, aValue, previousValue);
+    bool result = BSTScatterTableKernel_SetAt_BGSScene_SCENE_QUESTSTAGEDATA_NoOpPreviousValueFunctor(this, pTable, uiHash, aKey, aValue, previousValue);
     while (!result)
     {
-        BSTScatterTableBase_Rehash_BGSScene_SCENE_QUESTSTAGEDATA(self);
-        result = BSTScatterTableKernel_SetAt_BGSScene_SCENE_QUESTSTAGEDATA_NoOpPreviousValueFunctor(self, self->pTable, uiHash, aKey, aValue, previousValue);
+        BSTScatterTableBase_Rehash_BGSScene_SCENE_QUESTSTAGEDATA(this);
+        result = BSTScatterTableKernel_SetAt_BGSScene_SCENE_QUESTSTAGEDATA_NoOpPreviousValueFunctor(this, pTable, uiHash, aKey, aValue, previousValue);
     }
     return result;
 }

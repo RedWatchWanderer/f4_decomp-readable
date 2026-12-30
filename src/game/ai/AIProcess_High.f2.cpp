@@ -90,13 +90,14 @@ union FloatBits {
 struct AIProcess {
     char pad0[0x10];
     HighProcessData* pHigh;
+    void RespondToSmallBump(void* a, void* b);
 };
 
 void Actor_InitiateBumpReactionPackage(void* a, void* b, uint64_t c, uint64_t d);
 
-void AIProcess_RespondToSmallBump(AIProcess* self, void* a, void* b)
+void AIProcess::RespondToSmallBump(void* a, void* b)
 {
-    HighProcessData* inner = self->pHigh;
+    HighProcessData* inner = pHigh;
     if (inner) {
         if (inner->eBumped != -1) {
             float last = inner->lastTime;
@@ -122,6 +123,7 @@ namespace ns_AIProcess_FadeOut {
 struct AIProcess {
     char pad00[0x10];
     void* pHigh;  // +0x10
+    void FadeOut(void* unused, void* target, bool alternate);
 };
 
 // The part of the actor this routine touches.  src: reasoned name
@@ -134,22 +136,22 @@ struct ActorState {
 
 // Updates the actor's mode and its target, clamping the value.
 // src: reasoned name
-void AIProcess_FadeOut(AIProcess* self, void* unused, void* target, bool alternate)
+void AIProcess::FadeOut(void* unused, void* target, bool alternate)
 {
-    if (self->pHigh == NULL)
+    if (pHigh == NULL)
         return;
 
-    uint32_t mode = static_cast<ActorState*>(self->pHigh)->mode;
+    uint32_t mode = static_cast<ActorState*>(pHigh)->mode;
     if (mode - 5 <= 1)
         return;
 
-    static_cast<ActorState*>(self->pHigh)->mode = alternate ? 4 : 2;
+    static_cast<ActorState*>(pHigh)->mode = alternate ? 4 : 2;
 
     if (target != NULL)
-        static_cast<ActorState*>(self->pHigh)->target = target;
+        static_cast<ActorState*>(pHigh)->target = target;
 
-    if (!(0.0F < static_cast<ActorState*>(self->pHigh)->value))
-        static_cast<ActorState*>(self->pHigh)->value = 1.0F;
+    if (!(0.0F < static_cast<ActorState*>(pHigh)->value))
+        static_cast<ActorState*>(pHigh)->value = 1.0F;
 }
 }   // namespace ns_AIProcess_FadeOut
 

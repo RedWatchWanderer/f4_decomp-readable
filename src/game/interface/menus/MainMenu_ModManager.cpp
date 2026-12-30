@@ -10171,11 +10171,12 @@ struct DownloadedTextureData {
     int32_t unk10;  // +0x10
     int32_t unk14;  // +0x14
     int32_t _Usage;  // +0x18
+    int32_t GetUsage();
 };
 
-int32_t ModManager_DownloadedTextureData_GetUsage(DownloadedTextureData *object)
+int32_t DownloadedTextureData::GetUsage()
 {
-    return object->_Usage;
+    return _Usage;
 }
 }   // namespace ns_ModManager_DownloadedTextureData_GetUsage
 

@@ -820,18 +820,19 @@ struct NiTransformInterpolator {
     uint32_t m_kTransformValue_m_kRotate_m_fZ;      // 0x30
     uint32_t m_kTransformValue_m_fScale;  // 0x34
     void* m_spData;    // 0x38
+    void SetPoseRotate(const uint32_t* words);
 };
 
 // Copies the four words and refreshes the target when one is set.  src: reasoned name
-void NiTransformInterpolator_SetPoseRotate(NiTransformInterpolator* self, const uint32_t* words)
+void NiTransformInterpolator::SetPoseRotate(const uint32_t* words)
 {
-    self->m_kTransformValue_m_kRotate_m_fW = words[0];
-    self->m_kTransformValue_m_kRotate_m_fX = words[1];
-    self->m_kTransformValue_m_kRotate_m_fY = words[2];
-    self->m_kTransformValue_m_kRotate_m_fZ = words[3];
+    m_kTransformValue_m_kRotate_m_fW = words[0];
+    m_kTransformValue_m_kRotate_m_fX = words[1];
+    m_kTransformValue_m_kRotate_m_fY = words[2];
+    m_kTransformValue_m_kRotate_m_fZ = words[3];
 
-    if (self->m_spData != NULL)
-        NiTransformData_ReplaceRotAnim(self->m_spData, NULL, 0, 0);
+    if (m_spData != NULL)
+        NiTransformData_ReplaceRotAnim(m_spData, NULL, 0, 0);
 }
 }   // namespace ns_NiTransformInterpolator_SetPoseRotate
 

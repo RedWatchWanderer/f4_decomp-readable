@@ -194,6 +194,7 @@ struct AllocBitSet2 {
     size_t minAlignShift; // +0x00
     uint64_t unk08;       // +0x08
     FreeBin bin;         // +0x10
+    uint8_t* Alloc(size_t size, HeapSegment** outSeg);
 };
 
 extern "C" {
@@ -202,10 +203,10 @@ extern "C" {
     void Scaleform_Heap_BitSet2_MarkBusy(uint32_t* bitset, ptrdiff_t idx, size_t blocks, int val);
 }
 
-uint8_t* Scaleform_HeapPT_AllocBitSet2_Alloc(AllocBitSet2* self, size_t size, HeapSegment** outSeg) {
-    TreeNode* node = Scaleform_HeapPT_FreeBin_PullBest_2(&self->bin, size >> self->minAlignShift);
+uint8_t* AllocBitSet2::Alloc(size_t size, HeapSegment** outSeg) {
+    TreeNode* node = Scaleform_HeapPT_FreeBin_PullBest_2(&bin, size >> minAlignShift);
     if (node) {
-        size_t shift = self->minAlignShift;
+        size_t shift = minAlignShift;
         HeapSegment* seg = node->seg;
         uint8_t* pData = seg->pData;
         size_t blocks = size >> shift;
@@ -229,7 +230,7 @@ uint8_t* Scaleform_HeapPT_AllocBitSet2_Alloc(AllocBitSet2* self, size_t size, He
                 remNode->longSize = remBlocks;
             }
             remNode->seg = seg;
-            Scaleform_HeapPT_FreeBin_Push(&self->bin, remNode);
+            Scaleform_HeapPT_FreeBin_Push(&bin, remNode);
             ptrdiff_t idx = ((uint8_t*)node - pData + (ptrdiff_t)size) >> shift;
             bitset[(size_t)idx >> 4] &= ~(3U << ((idx * 2) & 0x1e));
             size_t endIdx = (size_t)idx - 1 + remBlocks;

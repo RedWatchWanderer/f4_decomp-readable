@@ -56,14 +56,15 @@ struct BSBlendTreadTransfInterpolator
 {
     uint8_t unknown000[0x48];
     uint32_t fCurrLerp;
+    void CopyMembers(BSBlendTreadTransfInterpolator* source);
 };
 
 void NiBlendInterpolator_CopyMembers(BSBlendTreadTransfInterpolator* object, BSBlendTreadTransfInterpolator* source);
 
-void BSBlendTreadTransfInterpolator_CopyMembers(BSBlendTreadTransfInterpolator* object, BSBlendTreadTransfInterpolator* source)
+void BSBlendTreadTransfInterpolator::CopyMembers(BSBlendTreadTransfInterpolator* source)
 {
-    NiBlendInterpolator_CopyMembers(object, source);
-    source->fCurrLerp = object->fCurrLerp;
+    NiBlendInterpolator_CopyMembers(this, source);
+    source->fCurrLerp = fCurrLerp;
 }
 }   // namespace ns_BSBlendTreadTransfInterpolator_CopyMembers
 

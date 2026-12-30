@@ -352,30 +352,31 @@ struct BSFaceGenAnimationData {
     morphs[index] = !(0.0f <= weight) ? 0.0f : weight;
   }
   void BlinkEyes(float fraction);
+    void UpdateBlinking(float delta);
 };
 // src: settings fBlinkDownTime, fBlinkUpTime, bAllowBlinksDuringSpeech
-void BSFaceGenAnimationData_UpdateBlinking(BSFaceGenAnimationData *face, float delta) {
+void BSFaceGenAnimationData::UpdateBlinking(float delta) {
   if (delta > 0.0f && BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->enabled && bConstantsAllowForBlinking) {
-    float timer = face->blinkTimer;
-    switch (face->blinkState) {
+    float timer = blinkTimer;
+    switch (blinkState) {
     case BSFaceGenAnimationData::Waiting:
-      if (face->dialogue) {
-        unsigned state = face->dialogue->flags & 0x70000000;
+      if (dialogue) {
+        unsigned state = dialogue->flags & 0x70000000;
         if ((state == 0x30000000 || state == 0x40000000) && !bAllowBlinksDuringSpeech_uValue_str)
           break;
       }
       if (timer > delta)
         timer -= delta;
       else {
-        face->blinkState = BSFaceGenAnimationData::Closing;
+        blinkState = BSFaceGenAnimationData::Closing;
         timer = fBlinkDownTime_uValue_str;
       }
       {
         float maxValue = fFGBlinkClosedValue_uValue_str;
-        float value = interpolate(face->openValue, maxValue, 0.0f);
+        float value = interpolate(openValue, maxValue, 0.0f);
         float weight = clampedBlinkWeight(value, maxValue);
-        face->setMorph(uFGBlinkLeftEyeMorphIndex_uValue_str, weight);
-        face->setMorph(uFGBlinkRightEyeMorphIndex_uValue_str, weight);
+        setMorph(uFGBlinkLeftEyeMorphIndex_uValue_str, weight);
+        setMorph(uFGBlinkRightEyeMorphIndex_uValue_str, weight);
       }
       break;
     case BSFaceGenAnimationData::Closing: {
@@ -385,14 +386,14 @@ void BSFaceGenAnimationData_UpdateBlinking(BSFaceGenAnimationData *face, float d
         amount -= fBlinkDownTimeRecip * timer;
       } else {
         timer = fBlinkUpTime_uValue_str;
-        face->blinkState = BSFaceGenAnimationData::Opening;
+        blinkState = BSFaceGenAnimationData::Opening;
       }
       {
         float maxValue = fFGBlinkClosedValue_uValue_str;
-        float value = interpolate(face->openValue, maxValue, amount);
+        float value = interpolate(openValue, maxValue, amount);
         float weight = clampedBlinkWeight(value, maxValue);
-        face->setMorph(uFGBlinkLeftEyeMorphIndex_uValue_str, weight);
-        face->setMorph(uFGBlinkRightEyeMorphIndex_uValue_str, weight);
+        setMorph(uFGBlinkLeftEyeMorphIndex_uValue_str, weight);
+        setMorph(uFGBlinkRightEyeMorphIndex_uValue_str, weight);
       }
       break;
     }
@@ -403,30 +404,30 @@ void BSFaceGenAnimationData_UpdateBlinking(BSFaceGenAnimationData *face, float d
         amount = fBlinkUpTimeRecip * timer;
       } else {
         timer = BSRandom_Float(fBlinkDelayMin_uValue_str, fBlinkDelayMax_uValue_str);
-        face->blinkState = BSFaceGenAnimationData::Waiting;
+        blinkState = BSFaceGenAnimationData::Waiting;
       }
-      face->BlinkEyes(amount);
+      BlinkEyes(amount);
       break;
     }
     case BSFaceGenAnimationData::Reset:
       timer = BSRandom_Float(fBlinkDelayMin_uValue_str, fBlinkDelayMax_uValue_str);
-      face->blinkState = BSFaceGenAnimationData::Waiting;
+      blinkState = BSFaceGenAnimationData::Waiting;
       break;
     case BSFaceGenAnimationData::Forced:
-      if (face->forceClosed) {
+      if (forceClosed) {
         float amount = 1.0f;
         if (timer > delta) {
           timer -= delta;
           amount -= fBlinkDownTimeRecip * timer;
         }
-        face->BlinkEyes(amount);
+        BlinkEyes(amount);
       } else {
         timer = fBlinkUpTime_uValue_str;
-        face->blinkState = BSFaceGenAnimationData::Opening;
+        blinkState = BSFaceGenAnimationData::Opening;
       }
       break;
     }
-    face->blinkTimer = timer;
+    blinkTimer = timer;
   }
 }
 }   // namespace ns_BSFaceGenAnimationData_UpdateBlinking
@@ -550,16 +551,17 @@ struct BSFaceGenAnimationData
 	char pad00[0x2a8];
 	unsigned int eBlinkState;
 	float fBlinkTime;
+    void ResetCurrentMorphsForDeath(float afArg1);
 };
 
 unsigned __int64 BSFaceGenAnimationData_ResetCurrentMorphs();
 
-void BSFaceGenAnimationData_ResetCurrentMorphsForDeath(BSFaceGenAnimationData* apThis, float afArg1)
+void BSFaceGenAnimationData::ResetCurrentMorphsForDeath(float afArg1)
 {
 	unsigned __int64 resetCurrentMorphs = BSFaceGenAnimationData_ResetCurrentMorphs();
 	unsigned __int64 v0 = resetCurrentMorphs;
-	apThis->eBlinkState = 5;
-	apThis->fBlinkTime = afArg1;
+	eBlinkState = 5;
+	fBlinkTime = afArg1;
 }
 }   // namespace ns_BSFaceGenAnimationData_ResetCurrentMorphsForDeath
 
@@ -578,20 +580,21 @@ struct BSFaceGenAnimationData
     uint8_t field2a4;
     uint8_t unk2a5[0x2d0 - 0x2a5];
     uint8_t target2d0;
+    bool TransitionToExpression(void* arg);
 };
 
-bool BSFaceGenAnimationData_TransitionToExpression(BSFaceGenAnimationData* owner, void* arg)
+bool BSFaceGenAnimationData::TransitionToExpression(void* arg)
 {
     void* global = BSTSingletonSDMBase_pinstanceS_VATS;
     float tolerance = fDefaultEmotionTransitionTime_uValue_str;
     if (*(int*)((uint8_t*)global + 0x40) != 0)
         tolerance = fVATSEmotionTransitionTime_uValue_str;
 
-    int result = FaceEmotionalIdles_TransitionToState(arg, &owner->field2a4, tolerance);
+    int result = FaceEmotionalIdles_TransitionToState(arg, &field2a4, tolerance);
     if (result == -1)
         return true;
     if (result == 0)
-        BSFixedString_operator_assign(&owner->target2d0, arg);
+        BSFixedString_operator_assign(&target2d0, arg);
     else
         return false;
     return true;
@@ -606,13 +609,14 @@ struct BSFaceGenAnimationData
 {
     uint8_t pad0[0x2a4];
     unsigned char m8; // +0x8
+    void GetEmotionalExpression();
 };
 
 void FaceEmotionalIdles_GetCurrentExpression(void*);
 
-void BSFaceGenAnimationData_GetEmotionalExpression(BSFaceGenAnimationData* apArg1)
+void BSFaceGenAnimationData::GetEmotionalExpression()
 {
-    FaceEmotionalIdles_GetCurrentExpression(&apArg1->m8);
+    FaceEmotionalIdles_GetCurrentExpression(&m8);
 }
 }   // namespace ns_BSFaceGenAnimationData_GetEmotionalExpression
 

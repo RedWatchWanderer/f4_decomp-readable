@@ -2332,10 +2332,11 @@ struct Array {
 struct BGSProcedureFleeExecState {
     uint8_t m_o0[0x40];
     Array AvoidRefsA;
+    void AddAvoidedRef(const uint32_t* pVal);
 };
 
-void BGSProcedureFleeExecState_AddAvoidedRef(BGSProcedureFleeExecState* pThis, const uint32_t* pVal) {
-    Array* pArr = &pThis->AvoidRefsA;
+void BGSProcedureFleeExecState::AddAvoidedRef(const uint32_t* pVal) {
+    Array* pArr = &AvoidRefsA;
     uint32_t found = static_cast<uint32_t>(-1);
     uint32_t size = pArr->m_o10;
     for (uint32_t i = 0; i < size && found == static_cast<uint32_t>(-1); ++i) {
@@ -2671,6 +2672,7 @@ struct BGSProcedureFleeExecState
     float fDialogueTimer;                // 0x38
     char pad1[0x63 - 0x3c];
     uint8_t bQuiet;           // 0x63
+    void StartFleeDialogue(Owner*** ref);
 };
 
 extern Settings* pPlayer_2;
@@ -2681,16 +2683,16 @@ bool PlayerCharacter_IsImportantConversationRunning(Settings* s);
 float CombatFormulas_GetRandomBetween(float a, float b);
 void AIProcess_ProcessGreet_DIALOGUE_TYPE(void* target, void* owner, int a, int b, Settings* s, void* p, uint8_t c, uint8_t d, uint8_t e, uint8_t f);
 
-void BGSProcedureFleeExecState_StartFleeDialogue(BGSProcedureFleeExecState* self, Owner*** ref)
+void BGSProcedureFleeExecState::StartFleeDialogue(Owner*** ref)
 {
     Owner* owner = **ref;
     void* target = owner->target;
-    if (target && self->fDialogueTimer <= 0.0f)
+    if (target && fDialogueTimer <= 0.0f)
     {
         if (!PlayerCharacter_IsImportantConversationRunning(pPlayer_2) && !(pPlayer_2->flags & 0x10))
         {
-            self->fDialogueTimer = CombatFormulas_GetRandomBetween(fCombatDialogueFleeMinElapsedTime_uValue_str, fCombatDialogueFleeMaxElapsedTime_uValue_str);
-            if (!self->bQuiet)
+            fDialogueTimer = CombatFormulas_GetRandomBetween(fCombatDialogueFleeMinElapsedTime_uValue_str, fCombatDialogueFleeMaxElapsedTime_uValue_str);
+            if (!bQuiet)
                 AIProcess_ProcessGreet_DIALOGUE_TYPE(target, owner, 3, 0x1d, pPlayer_2, 0, 0, 0, 0, 0);
         }
     }
@@ -4062,10 +4064,11 @@ struct BSPathingRequest
     unsigned __int64 Goal_Location_spCell;
     unsigned short Goal_Location_usTriangle;
     unsigned char Goal_Location_uiFlags;
+    void SetNoDestination();
 };
-void BSPathingRequest_SetNoDestination(BSPathingRequest* record)
+void BSPathingRequest::SetNoDestination()
 {
-    record->Goal_Location_uiFlags |= 0x2u;
+    Goal_Location_uiFlags |= 0x2u;
 }
 }   // namespace ns_BSPathingRequest_SetNoDestination
 

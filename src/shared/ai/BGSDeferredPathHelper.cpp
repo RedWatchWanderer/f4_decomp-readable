@@ -140,6 +140,7 @@ struct BGSDeferredPathHelper {
     void* spMessageQueue;
     BSPathingRequest* spRequest;
     uint8_t bWaitingForPathResult;
+    bool CheckAndSetDeferredPath(void* target);
 };
 
 void BSActorPathingMessage_ctor_BSPathManager(Res* result);
@@ -152,29 +153,29 @@ static inline void ReleaseRef(BSPathingRequest* ref)
         ref->unk00(1);
 }
 
-bool BGSDeferredPathHelper_CheckAndSetDeferredPath(BGSDeferredPathHelper* owner, void* target)
+bool BGSDeferredPathHelper::CheckAndSetDeferredPath(void* target)
 {
     bool changed = false;
 
-    if (owner->bWaitingForPathResult)
+    if (bWaitingForPathResult)
     {
         Res res;
         BSActorPathingMessage_ctor_BSPathManager(&res);
 
-        if (BSActorPathingMessageQueue_TryPop(owner->spMessageQueue, &res))
+        if (BSActorPathingMessageQueue_TryPop(spMessageQueue, &res))
         {
-            if (res.unk00 == 0 && res.unk08 == owner->spRequest)
+            if (res.unk00 == 0 && res.unk08 == spRequest)
             {
-                Actor_SetPathfindingRequestAndPath(target, &owner->spRequest, &res.request, true);
+                Actor_SetPathfindingRequestAndPath(target, &spRequest, &res.request, true);
 
-                BSPathingRequest* old = owner->spRequest;
+                BSPathingRequest* old = spRequest;
                 if (old != nullptr)
                 {
-                    owner->spRequest = nullptr;
+                    spRequest = nullptr;
                     if (_InterlockedDecrement(reinterpret_cast<long*>(&old->uiRefCount)) == 0)
                         old->unk00(1);
                 }
-                owner->bWaitingForPathResult = 0;
+                bWaitingForPathResult = 0;
                 changed = true;
             }
         }
@@ -234,30 +235,31 @@ struct BGSDeferredPathHelper {
     void* spMessageQueue;
     BSPathingRequest* spRequest;
     uint8_t bWaitingForPathResult;
+    bool CheckAndReturnDeferredPath(void* argument);
 };
 void BSActorPathingMessage_ctor_BSPathManager(Res*);
 bool BSActorPathingMessageQueue_TryPop(void*,Res*);
 void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void* argument, Request** request);
 
-bool BGSDeferredPathHelper_CheckAndReturnDeferredPath(BGSDeferredPathHelper* holder, void* argument)
+bool BGSDeferredPathHelper::CheckAndReturnDeferredPath(void* argument)
 {
-    bool changed = holder->bWaitingForPathResult == 0;
-    if (holder->bWaitingForPathResult)
+    bool changed = bWaitingForPathResult == 0;
+    if (bWaitingForPathResult)
     {
         Result result;
         BSActorPathingMessage_ctor_BSPathManager((Res*)&result);
-        if (BSActorPathingMessageQueue_TryPop(holder->spMessageQueue, (Res*)&result) && result.unk00 == 0 && result.unk08 == holder->spRequest)
+        if (BSActorPathingMessageQueue_TryPop(spMessageQueue, (Res*)&result) && result.unk00 == 0 && result.unk08 == spRequest)
         {
             BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(argument, &result.unk10);
 
-            BSPathingRequest* shared = holder->spRequest;
+            BSPathingRequest* shared = spRequest;
             if (shared)
             {
-                holder->spRequest = 0;
+                spRequest = 0;
                 if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->uiRefCount)) == 0)
                     shared->Unk00(1);
             }
-            holder->bWaitingForPathResult = 0;
+            bWaitingForPathResult = 0;
             changed = true;
         }
 
@@ -2533,13 +2535,15 @@ void Streamer::BSResource_Streamer_ScheduleRequest_NiNode(StreamRequest* apReq)
 
 // @f4 0x14000f140
 namespace ns_BSPathingStart_SetLocation {
-struct BSPathingStart { uint8_t pad[0x2b]; uint8_t flag; };
+    struct BSPathingStart { uint8_t pad[0x2b]; uint8_t flag;
+    void SetLocation();
+};
 void BSPathingLocation_operator_assign(void*);
-void BSPathingStart_SetLocation(BSPathingStart* self)
+void BSPathingStart::SetLocation()
 {
-    uint8_t saved = self->flag;
-    BSPathingLocation_operator_assign(self);
-    self->flag = saved;
+    uint8_t saved = flag;
+    BSPathingLocation_operator_assign(this);
+    flag = saved;
 }
 }   // namespace ns_BSPathingStart_SetLocation
 

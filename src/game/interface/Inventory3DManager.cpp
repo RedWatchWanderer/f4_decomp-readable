@@ -1374,15 +1374,16 @@ struct Inventory3DManager
 	unsigned __int64 spLoadTask;
 	char padb0[0x88];
 	unsigned char bQueueShowItem;
+    unsigned char GetModelAvailable();
 };
 
-unsigned char Inventory3DManager_GetModelAvailable(Inventory3DManager* apThis)
+unsigned char Inventory3DManager::GetModelAvailable()
 {
-	if (!apThis->spLoadTask)
+	if (!spLoadTask)
 	{
-	if (apThis->LoadedModelsA_iSize)
+	if (LoadedModelsA_iSize)
 	{
-	if (!apThis->bQueueShowItem)
+	if (!bQueueShowItem)
 	{
 	return 1;
 	}
@@ -1612,16 +1613,17 @@ struct Inventory3DManager
     signed char bModelPositionInScreenCoords : 1;
     signed char bCenterOnBoundCenter : 1;
     NiPoint3 ModelPosition;
+    void SetModelScreenPosition(const NiPoint3* arPosition, bool abScreenCoords);
 };
 
 // Inventory3DManager::SetModelScreenPosition  // src: PDB 1.10.155
-void Inventory3DManager_SetModelScreenPosition(Inventory3DManager* self, const NiPoint3* arPosition, bool abScreenCoords)
+void Inventory3DManager::SetModelScreenPosition(const NiPoint3* arPosition, bool abScreenCoords)
 {
-    NiPoint3* pos = &self->ModelPosition;
+    NiPoint3* pos = &ModelPosition;
     pos->x = arPosition->x;
     pos->y = arPosition->y;
     pos->z = arPosition->z;
-    self->bModelPositionInScreenCoords = abScreenCoords;
+    bModelPositionInScreenCoords = abScreenCoords;
 }
 }   // namespace ns_Inventory3DManager_SetModelScreenPosition
 
@@ -1661,6 +1663,8 @@ public:
     BSFixedString rendererName;
     uint8_t padC8[0x30];
     ScatterTable scatter;
+public:
+    void EnableRendering(const BSFixedString& aUserID);
 };
 
 extern unsigned char Inventory3DManager_AllRenderingDisabled;
@@ -1669,13 +1673,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 void BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSTSetKeyValuePolicy(void*, void*, uint32_t, const BSFixedString*, void*);
 Interface3D::Renderer* Interface3D_Renderer_GetByName(const BSFixedString*);
 
-void Inventory3DManager_EnableRendering(Inventory3DManager* pThis, const BSFixedString& aUserID) {
+void Inventory3DManager::EnableRendering(const BSFixedString& aUserID) {
     uint8_t result;
     __declspec(align(16)) uint32_t uiHash;
-    ScatterTable& users = pThis->scatter;
+    ScatterTable& users = scatter;
     BSCRC32_GenerateCRC_uint64(&uiHash, (uint64_t)aUserID.pData, 0);
     BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSTSetKeyValuePolicy(&users, users.table, uiHash, &aUserID, &result);
-    Interface3D::Renderer* pRenderer = Interface3D_Renderer_GetByName(&pThis->rendererName);
+    Interface3D::Renderer* pRenderer = Interface3D_Renderer_GetByName(&rendererName);
     if (pRenderer != 0) {
         unsigned char enabled;
         if (Inventory3DManager_AllRenderingDisabled != 0 || (users.size - users.capacity) != 0) {
@@ -1768,17 +1772,18 @@ struct Inventory3DManager
 	char sub[0x3c];             // 0xc0
 	uint32_t DisableRendererUsers_uiSize;                 // 0xfc
 	uint32_t DisableRendererUsers_uiFree;                 // 0x100
+    void UpdateRenderingEnable();
 };
 
 extern uint8_t Inventory3DManager_AllRenderingDisabled;
 
 Target* Interface3D_Renderer_GetByName(void* sub);
 
-void Inventory3DManager_UpdateRenderingEnable(Inventory3DManager* self)
+void Inventory3DManager::UpdateRenderingEnable()
 {
-	Target* t = Interface3D_Renderer_GetByName(self->sub);
+	Target* t = Interface3D_Renderer_GetByName(sub);
 	if (t) {
-		bool v = !Inventory3DManager_AllRenderingDisabled && self->DisableRendererUsers_uiSize - self->DisableRendererUsers_uiFree == 0;
+		bool v = !Inventory3DManager_AllRenderingDisabled && DisableRendererUsers_uiSize - DisableRendererUsers_uiFree == 0;
 		t->flag = v;
 	}
 }
@@ -1813,11 +1818,12 @@ struct Inventory3DManager
 {
     unsigned char unknown[0x139];
     unsigned char bMouseRotation;
+    void StartMouseRotation();
 };
 
-void Inventory3DManager_StartMouseRotation(Inventory3DManager* self)
+void Inventory3DManager::StartMouseRotation()
 {
-    self->bMouseRotation = 1;
+    bMouseRotation = 1;
 }
 }   // namespace ns_Inventory3DManager_StartMouseRotation
 
@@ -8580,9 +8586,10 @@ namespace ns_Inventory3DManager_QActive {
 struct Inventory3DManager {
     char m_pad_0x0[0xb0];
     void* pTempRef;
+    bool QActive();
 };
 
-bool Inventory3DManager_QActive(Inventory3DManager* self) { return self->pTempRef != 0; }
+bool Inventory3DManager::QActive() { return pTempRef != 0; }
 }   // namespace ns_Inventory3DManager_QActive
 
 // @f4 0x1412957d0
@@ -8590,11 +8597,12 @@ namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_QBound {
 struct NewInventoryMenuItemLoadTask {
     uint8_t pad0[0xd8];
     void* pBound;
+    void* QBound();
 };
 
-void* nsInventory3DManager_NewInventoryMenuItemLoadTask_QBound(NewInventoryMenuItemLoadTask* obj)
+void* NewInventoryMenuItemLoadTask::QBound()
 {
-    return obj->pBound;
+    return pBound;
 }
 }   // namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_QBound
 
@@ -8606,10 +8614,11 @@ struct BGSTransform {
     uint64_t unk10;
     uint64_t unk18;
     uint8_t unk20;
+    void* QData();
 };
 
-void* BGSTransform_QData(BGSTransform* self) {
-    return &self->unk20;
+void* BGSTransform::QData() {
+    return &unk20;
 }
 }   // namespace ns_BGSTransform_QData
 
@@ -8669,8 +8678,10 @@ void* BSTSetKeyValuePolicy_Inventory3DManager_Inventory3DManager_QKey(void* obje
 
 // @f4 0x141295850
 namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_QModelHandles {
-struct NewInventoryMenuItemLoadTask { char m_pad[1]; };
-NewInventoryMenuItemLoadTask* nsInventory3DManager_NewInventoryMenuItemLoadTask_QModelHandles(NewInventoryMenuItemLoadTask* self) { return (NewInventoryMenuItemLoadTask*)((char*)self + 0x88); }
+    struct NewInventoryMenuItemLoadTask { char m_pad[1];
+    NewInventoryMenuItemLoadTask* QModelHandles();
+};
+NewInventoryMenuItemLoadTask* NewInventoryMenuItemLoadTask::QModelHandles() { return (NewInventoryMenuItemLoadTask*)((char*)this + 0x88); }
 }   // namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_QModelHandles
 
 // @f4 0x141295860

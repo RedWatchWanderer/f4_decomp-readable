@@ -2669,8 +2669,10 @@ const NiRTTI* ShaderReferenceEffect::GetRTTI() const
 
 // @f4 0x140c82bb0
 namespace ns_TESEffectShader_GetTextureShaderTexture {
-struct TESEffectShader { char m_pad[1]; };
-TESEffectShader* TESEffectShader_GetTextureShaderTexture(TESEffectShader* self) { return (TESEffectShader*)((char*)self + 0xf8); }
+    struct TESEffectShader { char m_pad[1];
+    TESEffectShader* GetTextureShaderTexture();
+};
+TESEffectShader* TESEffectShader::GetTextureShaderTexture() { return (TESEffectShader*)((char*)this + 0xf8); }
 }   // namespace ns_TESEffectShader_GetTextureShaderTexture
 
 // @f4 0x140c82bc0

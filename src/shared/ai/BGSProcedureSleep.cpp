@@ -1023,6 +1023,7 @@ struct BGSProcedureSitSleepExecState
     BSPathingRequest* m18; // +0x18
     uint8_t m20;
     uint8_t m20_hi; // +0x20
+    void InitSit(void* apArg2);
 };
 
 struct BGSProcedureActivateExecState
@@ -1052,13 +1053,13 @@ struct BSPathingRequest
 Object3* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void*, void*);
 void* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 
-void BGSProcedureSitSleepExecState_InitSit(BGSProcedureSitSleepExecState* apArg1, void* apArg2)
+void BGSProcedureSitSleepExecState::InitSit(void* apArg2)
 {
-    void* value6 = apArg1->m10;
-    if (apArg1->m10 != 0)
+    void* value6 = m10;
+    if (m10 != 0)
     {
-        void* value = apArg1->m10;
-        void* result = apArg1->m10->vf5(apArg2);
+        void* value = m10;
+        void* result = m10->vf5(apArg2);
         void* result2 = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
         Object3* result3 = (Object3*)(BSTFactoryManager_GetFactory_IProcedureTreeExecState(result2, result));
         if (result3 != 0)
@@ -1067,20 +1068,20 @@ void BGSProcedureSitSleepExecState_InitSit(BGSProcedureSitSleepExecState* apArg1
         }
         value6 = value;
     }
-    apArg1->m8 = apArg2;
-    (&apArg1->m10)[0] = 0;
-    if (apArg1->m18 != 0)
+    m8 = apArg2;
+    (&m10)[0] = 0;
+    if (m18 != 0)
     {
-        BSPathingRequest* value7 = apArg1->m18;
-        apArg1->m18 = 0;
+        BSPathingRequest* value7 = m18;
+        m18 = 0;
         if (_InterlockedDecrement((long*)&value7->uiRefCount) == 0)
         {
             value7->vf0(1);
-            apArg1->m20 = 0x0; apArg1->m20_hi = 0x0;
+            m20 = 0x0; m20_hi = 0x0;
             return;
         }
     }
-    apArg1->m20 = 0x0; apArg1->m20_hi = 0x0;
+    m20 = 0x0; m20_hi = 0x0;
 }
 }   // namespace ns_BGSProcedureSitSleepExecState_InitSit
 

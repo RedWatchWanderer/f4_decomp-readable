@@ -237,6 +237,7 @@ struct MenuCursor
 	unsigned int fRightConstraintPct;
 	unsigned int fTopConstraintPct;
 	unsigned int fBottomConstraintPct;
+    Arg4* GetCursorConstraints(Arg1* apArg1, Arg2* apArg2, Arg3* apArg3, Arg4* apArg4);
 };
 
 struct Arg1
@@ -259,12 +260,12 @@ struct Arg4
 	unsigned int u0;
 };
 
-Arg4* MenuCursor_GetCursorConstraints(MenuCursor* apThis, Arg1* apArg1, Arg2* apArg2, Arg3* apArg3, Arg4* apArg4)
+Arg4* MenuCursor::GetCursorConstraints(Arg1* apArg1, Arg2* apArg2, Arg3* apArg3, Arg4* apArg4)
 {
-	apArg1->u0 = apThis->fLeftConstraintPct;
-	apArg2->u0 = apThis->fRightConstraintPct;
-	apArg3->u0 = apThis->fTopConstraintPct;
-	apArg4->u0 = apThis->fBottomConstraintPct;
+	apArg1->u0 = fLeftConstraintPct;
+	apArg2->u0 = fRightConstraintPct;
+	apArg3->u0 = fTopConstraintPct;
+	apArg4->u0 = fBottomConstraintPct;
 	return apArg4;
 }
 }   // namespace ns_MenuCursor_GetCursorConstraints
@@ -310,13 +311,14 @@ struct MenuCursor
 	char pad00[0x3c];
 	unsigned __int64 u3c;
 	unsigned __int64 u44;
+    void ClearConstraints();
 };
 #pragma pack(pop)
 
-void MenuCursor_ClearConstraints(MenuCursor* apThis)
+void MenuCursor::ClearConstraints()
 {
-	apThis->u3c = 0;
-	apThis->u44 = 0;
+	u3c = 0;
+	u44 = 0;
 }
 }   // namespace ns_MenuCursor_ClearConstraints
 
@@ -533,14 +535,15 @@ struct MenuCursor
 {
 	char pad00[0x4c];
 	float fGamepadCursorSpeed;
+    void RestoreDefaultGamepadCursorSpeed();
 };
 
 extern float fDefaultGamepadCursorSpeed_G_uValue_str;
 
-void MenuCursor_RestoreDefaultGamepadCursorSpeed(MenuCursor* apThis)
+void MenuCursor::RestoreDefaultGamepadCursorSpeed()
 {
 	float v0 = fDefaultGamepadCursorSpeed_G_uValue_str;
-	apThis->fGamepadCursorSpeed = v0;
+	fGamepadCursorSpeed = v0;
 }
 }   // namespace ns_MenuCursor_RestoreDefaultGamepadCursorSpeed
 

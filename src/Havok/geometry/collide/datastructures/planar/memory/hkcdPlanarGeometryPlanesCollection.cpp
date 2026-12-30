@@ -81,6 +81,8 @@ public:
     hkArray<hkcdPlanarGeometryPrimitives::hkcdPlanarGeometryPrimitives_Plane,hkContainerHeapAllocator> m_planes;
     hkcdPlanarGeometryPredicates::OrientationCacheBase<12>* m_cache;
     hkCriticalSection* m_criticalAccess;
+public:
+    void append(const hkcdPlanarGeometryPlanesCollection& src, hkArray<hkHandle<unsigned int,268435455,hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>,hkContainerHeapAllocator>* appendedPlaneIdsOut);
 };
 namespace hkcdPlanarGeometryPrimitives {
 struct hkcdPlanarGeometryPrimitives_Plane
@@ -91,7 +93,7 @@ struct hkcdPlanarGeometryPrimitives_Plane
 }
 // src: Havok 2013.2 hkcdPlanarGeometryPlanesCollection.cpp, hkcdPlanarGeometryPlanesCollection::append
 enum { NUM_BOUNDS = 6 };   // src: Havok 2013.2 hkcdPlanarGeometryPlanesCollection.h (the six boundary planes come first)
-void hkcdPlanarGeometryPlanesCollection_append(hkcdPlanarGeometryPlanesCollection* self, const hkcdPlanarGeometryPlanesCollection& src, hkArray<hkHandle<unsigned int,268435455,hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>,hkContainerHeapAllocator>* appendedPlaneIdsOut)
+void hkcdPlanarGeometryPlanesCollection::append(const hkcdPlanarGeometryPlanesCollection& src, hkArray<hkHandle<unsigned int,268435455,hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>,hkContainerHeapAllocator>* appendedPlaneIdsOut)
 {
     typedef hkHandle<unsigned int,268435455,hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> PlaneId;
     typedef hkcdPlanarGeometryPrimitives::hkcdPlanarGeometryPrimitives_Plane Plane;
@@ -99,9 +101,9 @@ void hkcdPlanarGeometryPlanesCollection_append(hkcdPlanarGeometryPlanesCollectio
     const int numSrcPlanes = srcPlanes.getSize();
 
     // Do not append the boundary planes!
-    const int numOldplanes = self->m_planes.getSize();
+    const int numOldplanes = m_planes.getSize();
     const int numNewPlanes = numSrcPlanes - NUM_BOUNDS;
-    Plane* newPlanes = self->m_planes.expandBy(numNewPlanes);
+    Plane* newPlanes = m_planes.expandBy(numNewPlanes);
 
     PlaneId* idsOut = 0;   // HK_NULL in the SDK
     if (appendedPlaneIdsOut)
@@ -137,6 +139,7 @@ struct hkcdPlanarGeometryPlanesCollection
     unsigned char m20;
     uint8_t pad21[0xf];
     Object2* m_cache;
+    void weldPlanes(void* apArg2);
 };
 
 struct Object2
@@ -188,7 +191,7 @@ void* hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_swap(v
 void* hkcdPlanarGeometryWeldUtil_weldPlanes(void*, void*, void*);
 extern "C" __declspec(dllimport) Object4* __stdcall TlsGetValue(int);
 
-void hkcdPlanarGeometryPlanesCollection_weldPlanes(hkcdPlanarGeometryPlanesCollection* apArg1, void* apArg2)
+void hkcdPlanarGeometryPlanesCollection::weldPlanes(void* apArg2)
 {
     StackObj20 tmp;
     StackObj30 tmp2;
@@ -198,9 +201,9 @@ void hkcdPlanarGeometryPlanesCollection_weldPlanes(hkcdPlanarGeometryPlanesColle
     tmp.m0 = 0;
     tmp.m8 = 0;
     tmp.mc = 0x80000000;
-    hkcdPlanarGeometryWeldUtil_weldPlanes(&apArg1->m20, &tmp2, (apArg2 != 0 ? (void*)(apArg2) : (void*)(&tmp)));
-    hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_swap(&apArg1->m20, &tmp2);
-    Object2* value8 = apArg1->m_cache;
+    hkcdPlanarGeometryWeldUtil_weldPlanes(&m20, &tmp2, (apArg2 != 0 ? (void*)(apArg2) : (void*)(&tmp)));
+    hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_swap(&m20, &tmp2);
+    Object2* value8 = m_cache;
     if (value8 != 0)
     {
         int value4 = value8->mc;
@@ -216,7 +219,7 @@ void hkcdPlanarGeometryPlanesCollection_weldPlanes(hkcdPlanarGeometryPlanesColle
         (&value8->mc)[0] = 0x80000000;
         Object4* result4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result4->m58->vf2(value8, 0x30);
-        (&apArg1->m_cache)[0] = 0;
+        (&m_cache)[0] = 0;
     }
     int remapCount = tmp.mc;
     (&tmp.m8)[0] = 0;
@@ -1352,6 +1355,7 @@ struct hkcdPlanarGeometryPlanesCollection
 {
     uint8_t pad0[0x30];
     Object2* m_cache; // +0x30
+    void clearCaches();
 };
 
 struct Object2
@@ -1387,14 +1391,14 @@ extern int hkMemoryRouter_s_memoryRouter;
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 extern "C" __declspec(dllimport) Object4* __stdcall TlsGetValue(int);
 
-void hkcdPlanarGeometryPlanesCollection_clearCaches(hkcdPlanarGeometryPlanesCollection* apArg1)
+void hkcdPlanarGeometryPlanesCollection::clearCaches()
 {
-    void* value3 = apArg1->m_cache;
-    if (apArg1->m_cache != 0)
+    void* value3 = m_cache;
+    if (m_cache != 0)
     {
-        Object2* value = apArg1->m_cache;
-        int value2 = apArg1->m_cache->mc;
-        apArg1->m_cache->m8 = 0;
+        Object2* value = m_cache;
+        int value2 = m_cache->mc;
+        m_cache->m8 = 0;
         if (value2 >= 0)
         {
             ((Object3*)hkContainerHeapAllocator_s_alloc)->vf4(value->m0, (value2 & 0x3fffffff) * 0x10);
@@ -1402,7 +1406,7 @@ void hkcdPlanarGeometryPlanesCollection_clearCaches(hkcdPlanarGeometryPlanesColl
         value->m0 = 0;
         value->mc = 0x80000000;
         TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(value, 0x30);
-        apArg1->m_cache = 0;
+        m_cache = 0;
         value3 = value;
     }
 }

@@ -17,6 +17,7 @@ struct NiBSplineCompFloatInterpolator
 	char pad00[0x38];
 	unsigned int u38;
 	unsigned int u3c;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -28,11 +29,11 @@ struct Arg1
 
 void NiBSplineFloatInterpolator_CopyMembers();
 
-void NiBSplineCompFloatInterpolator_CopyMembers(NiBSplineCompFloatInterpolator* apThis, Arg1* apArg1)
+void NiBSplineCompFloatInterpolator::CopyMembers(Arg1* apArg1)
 {
 	NiBSplineFloatInterpolator_CopyMembers();
-	apArg1->u38 = apThis->u38;
-	unsigned int u3c2 = apThis->u3c;
+	apArg1->u38 = u38;
+	unsigned int u3c2 = u3c;
 	apArg1->u3c = u3c2;
 }
 }   // namespace ns_NiBSplineCompFloatInterpolator_CopyMembers

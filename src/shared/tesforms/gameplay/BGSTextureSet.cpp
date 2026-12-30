@@ -564,16 +564,17 @@ struct SlotEntry {
 struct BGSTextureSet {
     uint8_t unk00[0x88];
     SlotEntry entries[8];
+    SlotEntry* GetBGSTextureFilename(int index);
 };
 
 void* BSFixedString_QString(void* entry);
 
-SlotEntry* BGSTextureSet_GetBGSTextureFilename(BGSTextureSet* owner, int index)
+SlotEntry* BGSTextureSet::GetBGSTextureFilename(int index)
 {
     SlotEntry* result = 0;
     if (index < 8)
     {
-        SlotEntry* entry = &owner->entries[index];
+        SlotEntry* entry = &entries[index];
         result = (SlotEntry*)BSFixedString_QString(entry);
         if (result != 0 && result->flag == 0)
             result = 0;

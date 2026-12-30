@@ -960,14 +960,15 @@ struct CombatMagicItemSkillChecker
 	char pad00[0x18];
 	unsigned __int64 pMagic;
 	unsigned char bValid;
+    unsigned int CheckValid();
 };
 
 void MagicItem_Traverse(unsigned __int64, CombatMagicItemSkillChecker*);
 
-unsigned int CombatMagicItemSkillChecker_CheckValid(CombatMagicItemSkillChecker* apThis)
+unsigned int CombatMagicItemSkillChecker::CheckValid()
 {
-	MagicItem_Traverse(apThis->pMagic, apThis);
-	return apThis->bValid;
+	MagicItem_Traverse(pMagic, this);
+	return bValid;
 }
 }   // namespace ns_CombatMagicItemSkillChecker_CheckValid
 

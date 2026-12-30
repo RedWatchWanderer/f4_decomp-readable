@@ -378,19 +378,20 @@ struct bhkCharProxyManager
     uint32_t mProxyControllerIndex_uiLastFree;
     uint8_t unknown040[0x10];
     Item* mProxyControllerIndex_pTable;
+    void UnregisterAllCharProxyControllers();
 };
 
 void BSTScatterTableKernel_NoOpFunctor_bhkCharProxyController(Item* item, void** data);
 
-void bhkCharProxyManager_UnregisterAllCharProxyControllers(bhkCharProxyManager* object)
+void bhkCharProxyManager::UnregisterAllCharProxyControllers()
 {
-    if (object->ProxyControllersA_pBuffer != 0)
-        object->ProxyControllersA_iSize = 0;
+    if (ProxyControllersA_pBuffer != 0)
+        ProxyControllersA_iSize = 0;
 
-    Item* items = object->mProxyControllerIndex_pTable;
+    Item* items = mProxyControllerIndex_pTable;
     if (items != NULL)
     {
-        uint32_t remaining = object->mProxyControllerIndex_uiSize;
+        uint32_t remaining = mProxyControllerIndex_uiSize;
         while (remaining--)
         {
             if (items->unknown010 != 0)
@@ -403,12 +404,12 @@ void bhkCharProxyManager_UnregisterAllCharProxyControllers(bhkCharProxyManager* 
     }
     else
     {
-        object->mProxyControllerIndex_uiSize = 0;
+        mProxyControllerIndex_uiSize = 0;
     }
 
-    uint32_t finalCount = object->mProxyControllerIndex_uiSize;
-    object->mProxyControllerIndex_uiFree = finalCount;
-    object->mProxyControllerIndex_uiLastFree = finalCount;
+    uint32_t finalCount = mProxyControllerIndex_uiSize;
+    mProxyControllerIndex_uiFree = finalCount;
+    mProxyControllerIndex_uiLastFree = finalCount;
 }
 }   // namespace ns_bhkCharProxyManager_UnregisterAllCharProxyControllers
 
@@ -1760,9 +1761,10 @@ struct CharProxyBeforeWholePhysicsUpdateTask {
     bhkCharProxyController* pCharProxyController;
     PhysicsRecord** pDeferredCommandsA;
     ProxyRecord** pDeferredReleaseColObjs;
+    void process();
 };
 
-void CharProxyBeforeWholePhysicsUpdateTask_process(CharProxyBeforeWholePhysicsUpdateTask* self)
+void CharProxyBeforeWholePhysicsUpdateTask::process()
 {
     ProfileLog* log = (ProfileLog*)TlsGetValue(hkMonitorStream_m_instance);
     if (log->current < log->end) {
@@ -1775,9 +1777,9 @@ void CharProxyBeforeWholePhysicsUpdateTask_process(CharProxyBeforeWholePhysicsUp
     bhkAutoWorldMark_UseEmptyMarks[0] = 1;
 
     unsigned long index = hknpSimulationContext_getCurrentThreadNumber();
-    self->pCharProxyController->pDeferredCommands = &(*self->pDeferredCommandsA)[index];
-    bhkCharProxyController_BeforeWholePhysicsUpdate(self->pCharProxyController, &(*self->pDeferredReleaseColObjs)[index]);
-    self->pCharProxyController->pDeferredCommands = 0;
+    pCharProxyController->pDeferredCommands = &(*pDeferredCommandsA)[index];
+    bhkCharProxyController_BeforeWholePhysicsUpdate(pCharProxyController, &(*pDeferredReleaseColObjs)[index]);
+    pCharProxyController->pDeferredCommands = 0;
 
     bhkAutoWorldMark_UseEmptyMarks[0] = 0;
 

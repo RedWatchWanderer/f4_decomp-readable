@@ -275,18 +275,19 @@ struct InitActionI {
 struct ExtraInitActions {
     uint8_t m_pad000[0x18];
     InitActionI* upHead;   // +0x18
+    void Prepend(InitActionI** aAction);
 };
 
 // Moves the pointer in and releases the replaced one.  src: reasoned name
-void ExtraInitActions_Prepend(ExtraInitActions* self, InitActionI** aAction)
+void ExtraInitActions::Prepend(InitActionI** aAction)
 {
     InitActionI* v = *aAction;
     *aAction = 0;
 
     {
-        InitActionI* old = self->upHead;
-        self->upHead = v;
-        InitActionI_Append(&self->upHead, &old);
+        InitActionI* old = upHead;
+        upHead = v;
+        InitActionI_Append(&upHead, &old);
     }
 
     if (*aAction)
@@ -938,11 +939,12 @@ struct InitActionI
 	virtual void Notify(void* a_data);
 
 	InitActionI* upNext;  // 08
+    void ForEach(EventPayload** a_event);
 };
 
-void InitActionI_ForEach_lambda_6acc13bd(InitActionI* a_first, EventPayload** a_event)
+void InitActionI::ForEach(EventPayload** a_event)
 {
-	for (InitActionI* listener = a_first; listener; listener = listener->upNext)
+	for (InitActionI* listener = this; listener; listener = listener->upNext)
 		listener->Notify((*a_event)->data);
 }
 }   // namespace ns_InitActionI_ForEach_lambda_6acc13bd

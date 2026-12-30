@@ -525,6 +525,7 @@ struct SingleDirectionalHitIndicator
 {
 	char pad00[0xb0];
 	BSGFxDisplayObject Arc_mc;
+    void OnDirectionalHitIndicatorActive(float afArg1, unsigned char auiArg2);
 };
 
 void BSGFxDisplayObjectScopedUpdate_ctor(void*, SingleDirectionalHitIndicator*);
@@ -533,15 +534,15 @@ void BSGFxDisplayObjectScopedUpdate_SetRotation(void*, float);
 void BSGFxDisplayObject_GotoAndPlayI(void*, unsigned int);
 void BSGFxDisplayObjectScopedUpdate_dtor(void*);
 
-void FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_OnDirectionalHitIndicatorActive(SingleDirectionalHitIndicator* apThis, float afArg1, unsigned char auiArg2)
+void SingleDirectionalHitIndicator::OnDirectionalHitIndicatorActive(float afArg1, unsigned char auiArg2)
 {
 	Localm1e8 kLocalm1e8;
-	BSGFxDisplayObjectScopedUpdate_ctor(&kLocalm1e8, apThis);
+	BSGFxDisplayObjectScopedUpdate_ctor(&kLocalm1e8, this);
 	BSGFxDisplayObjectScopedUpdate_SetVisible(&kLocalm1e8, 1);
 	BSGFxDisplayObjectScopedUpdate_SetRotation(&kLocalm1e8, afArg1);
 	if ((unsigned char)((unsigned char)auiArg2))
 	{
-	BSGFxDisplayObject_GotoAndPlayI(&apThis->Arc_mc, 0);
+	BSGFxDisplayObject_GotoAndPlayI(&Arc_mc, 0);
 	}
 	BSGFxDisplayObjectScopedUpdate_dtor(&kLocalm1e8);
 }

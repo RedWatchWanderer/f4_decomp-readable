@@ -147,10 +147,11 @@ namespace ns_hknpRayCastQueryResult_getShapeCollisionFilterInfo {
 struct hknpRayCastQueryResult {
     uint8_t unknown0[76];
     int m_hitBodyInfo_m_shapeCollisionFilterInfo;
+    int getShapeCollisionFilterInfo();
 };
 
 // Reads the value through argument 1.
-int hknpRayCastQueryResult_getShapeCollisionFilterInfo(hknpRayCastQueryResult* p) { return p->m_hitBodyInfo_m_shapeCollisionFilterInfo; }
+int hknpRayCastQueryResult::getShapeCollisionFilterInfo() { return m_hitBodyInfo_m_shapeCollisionFilterInfo; }
 }   // namespace ns_hknpRayCastQueryResult_getShapeCollisionFilterInfo
 
 // @f4 0x1403df2a0

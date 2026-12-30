@@ -3174,6 +3174,7 @@ struct ChildInfo {
     uint32_t value;
     uint8_t unk04[4];
     void* object;
+    void SaveGame(BGSSaveFormBuffer* buffer, void* arg);
 };
 
 struct Object {
@@ -3190,9 +3191,9 @@ void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t capacity
 void BGSSaveGameBuffer_SaveString(BGSSaveFormBuffer* buffer, const void* data, uint32_t size);
 void* BSFixedString_QString(void* something);
 
-void BGSProcedureTreeSimultaneousExecState_ChildInfo_SaveGame(ChildInfo* source, BGSSaveFormBuffer* buffer, void* arg)
+void ChildInfo::SaveGame(BGSSaveFormBuffer* buffer, void* arg)
 {
-    uint32_t value = source->value;
+    uint32_t value = this->value;
     uint32_t newSize = buffer->iBufferPosition + 4;
 
     if (newSize > buffer->iBufferSize)
@@ -3201,13 +3202,13 @@ void BGSProcedureTreeSimultaneousExecState_ChildInfo_SaveGame(ChildInfo* source,
     *(uint32_t*)(buffer->Buffer + buffer->iBufferPosition) = value;
     buffer->iBufferPosition = newSize;
 
-    Object* object = (Object*)source->object;
+    Object* object = (Object*)this->object;
     if (object)
     {
         void* something = object->unk28();
         void* result = BSFixedString_QString(something);
         BGSSaveGameBuffer_SaveString(buffer, result, 0);
-        object = (Object*)source->object;
+        object = (Object*)this->object;
         object->unk30(buffer, arg);
     }
     else

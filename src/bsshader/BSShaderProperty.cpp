@@ -433,14 +433,15 @@ void BSShaderProperty_RenderPassArray_ClearAfter(void* owner, BSRenderPass* pass
 namespace ns_BSShaderProperty_RenderPassArray_AddHead {
 struct RenderPassArray {
     void* head;
+    void AddHead(void* node);
 };
 void BSRenderPass_SetNext(void* node, void* head);
 
 // Links the node in front of the head and makes it the head.
-void BSShaderProperty_RenderPassArray_AddHead(RenderPassArray* list, void* node)
+void RenderPassArray::AddHead(void* node)
 {
-    BSRenderPass_SetNext(node, list->head);
-    list->head = node;
+    BSRenderPass_SetNext(node, head);
+    head = node;
 }
 }   // namespace ns_BSShaderProperty_RenderPassArray_AddHead
 
@@ -1554,11 +1555,13 @@ public:
     int32_t uiLightListFence;
     int32_t uiShadowAccumFlags;
     int32_t uiLightListChanged;
+public:
+    int32_t QLightListChanged();
 };
 
-int32_t BSShaderPropertyLightData_QLightListChanged(BSShaderPropertyLightData *self)
+int32_t BSShaderPropertyLightData::QLightListChanged()
 {
-    return self->uiLightListChanged;
+    return uiLightListChanged;
 }
 }   // namespace ns_BSShaderPropertyLightData_QLightListChanged
 
@@ -1585,10 +1588,11 @@ struct BSLightingShaderMaterialBase {
     uint64_t spDiffuseTexture;
     uint64_t spNormalTexture;
     void* spRimSoftLightingTexture;
+    void* QRimLightingTexture();
 };
 
-void* BSLightingShaderMaterialBase_QRimLightingTexture(BSLightingShaderMaterialBase* self) {
-    return self->spRimSoftLightingTexture;
+void* BSLightingShaderMaterialBase::QRimLightingTexture() {
+    return spRimSoftLightingTexture;
 }
 }   // namespace ns_BSLightingShaderMaterialBase_QRimLightingTexture
 
@@ -1617,10 +1621,11 @@ struct BSLightingShaderMaterialBase {
     uint64_t spDiffuseTexture;
     uint64_t spNormalTexture;
     void* spRimSoftLightingTexture;
+    void* QSoftLightingTexture();
 };
 
-void* BSLightingShaderMaterialBase_QSoftLightingTexture(BSLightingShaderMaterialBase* self) {
-    return self->spRimSoftLightingTexture;
+void* BSLightingShaderMaterialBase::QSoftLightingTexture() {
+    return spRimSoftLightingTexture;
 }
 }   // namespace ns_BSLightingShaderMaterialBase_QSoftLightingTexture
 

@@ -9614,6 +9614,7 @@ struct Rectangle {
     uint8_t pad030[0x20];
     double x;            // 0x50
     double y;            // 0x58
+    void topLeftGet(void* argument);
 };
 
 // A script value: the type tag, a pointer word and the numeric payload.
@@ -9657,13 +9658,13 @@ extern "C" void Scaleform_GFx_AS3_VM_constructBuiltinObject(void* object, void* 
 
 // Looks the point up on the script object and leaves the result in the caller's
 // out value.  src: reasoned name
-void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftGet_SPtr(Rectangle* self, void* argument)
+void Rectangle::topLeftGet(void* argument)
 {
     GFxValue values[2];
-    values[0].SetNumber(self->x);
-    values[1].SetNumber(self->y);
+    values[0].SetNumber(x);
+    values[1].SetNumber(y);
 
     void* out;
-    Scaleform_GFx_AS3_VM_constructBuiltinObject(self->pTraits->pVM, &out, argument, str_flash_geom_Point, 2, values);
+    Scaleform_GFx_AS3_VM_constructBuiltinObject(pTraits->pVM, &out, argument, str_flash_geom_Point, 2, values);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftGet_SPtr

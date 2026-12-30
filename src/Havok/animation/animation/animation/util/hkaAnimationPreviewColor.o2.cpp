@@ -19,15 +19,16 @@ struct hkaAnimationPreviewColorContainer {
     uint32_t unk14;
     uint32_t m_previewColor_m_size;
     uint32_t m_previewColor_m_capacityAndFlags;
+    void newPreviewColor(int32_t value);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, IntArray* array, uint32_t allocatorTag);
 
-void hkaAnimationPreviewColorContainer_newPreviewColor(hkaAnimationPreviewColorContainer* owner, int32_t value)
+void hkaAnimationPreviewColorContainer::newPreviewColor(int32_t value)
 {
-    IntArray* array = (IntArray*)&owner->unk10;
+    IntArray* array = (IntArray*)&unk10;
 
     if (array->unk08 == (array->unk0c & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);

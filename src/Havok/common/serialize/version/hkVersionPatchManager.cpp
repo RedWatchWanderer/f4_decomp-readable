@@ -229,13 +229,14 @@ struct hkVersionPatchManager
 {
     uint8_t pad0[0x10];
     void* m_uidFromClassVersion; // +0x10
+    void getClassName();
 };
 
 void hkVersionPatchManager_UidFromClassVersion_getName(void*);
 
-void hkVersionPatchManager_getClassName(hkVersionPatchManager* apArg1)
+void hkVersionPatchManager::getClassName()
 {
-    hkVersionPatchManager_UidFromClassVersion_getName(apArg1->m_uidFromClassVersion);
+    hkVersionPatchManager_UidFromClassVersion_getName(m_uidFromClassVersion);
 }
 }   // namespace ns_hkVersionPatchManager_getClassName
 
@@ -247,13 +248,14 @@ struct hkVersionPatchManager
 {
     uint8_t pad0[0x10];
     void* m_uidFromClassVersion; // +0x10
+    void getClassVersion();
 };
 
 void hkVersionPatchManager_UidFromClassVersion_getVersion(void*);
 
-void hkVersionPatchManager_getClassVersion(hkVersionPatchManager* apArg1)
+void hkVersionPatchManager::getClassVersion()
 {
-    hkVersionPatchManager_UidFromClassVersion_getVersion(apArg1->m_uidFromClassVersion);
+    hkVersionPatchManager_UidFromClassVersion_getVersion(m_uidFromClassVersion);
 }
 }   // namespace ns_hkVersionPatchManager_getClassVersion
 
@@ -443,22 +445,23 @@ struct UidFromClassVersion
 {
     uint8_t pad0[0x28];
     unsigned char m28; // +0x28
+    void* cache(void* apArg2);
 };
 
 void* hkString_strDup(void*);
 void* hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, int);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*, void*, void*);
 
-void* hkVersionPatchManager_UidFromClassVersion_cache(UidFromClassVersion* apArg1, void* apArg2)
+void* UidFromClassVersion::cache(void* apArg2)
 {
     if (apArg2 != 0)
     {
-        void* result = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apArg1->m28, apArg2, 0);
+        void* result = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&m28, apArg2, 0);
         void* value4 = result;
         if (result == 0)
         {
             void* result2 = hkString_strDup(apArg2);
-            hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&apArg1->m28, result2, result2);
+            hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&m28, result2, result2);
             value4 = result2;
         }
         return value4;

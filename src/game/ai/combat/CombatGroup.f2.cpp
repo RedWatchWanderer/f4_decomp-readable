@@ -1330,6 +1330,7 @@ struct CombatGroup
     uint8_t padcc[0x4];
     void* SearchCenter_pSpace;
     float fSearchRadius;
+    bool UpdateSearchArea();
 };
 
 struct StackObj20
@@ -1349,25 +1350,25 @@ void CombatGroup_ComputeSearchArea(CombatGroup*);
 float BGSWorldLocation_GetDistanceSquared(StackObj20*, CombatGroup*, float);
 void CombatGroup_BuildSearchTeleportDoorArray(CombatGroup*);
 
-bool CombatGroup_UpdateSearchArea(CombatGroup* apArg1)
+bool CombatGroup::UpdateSearchArea()
 {
     StackObj20 oldCenter;
-    CombatGroup_UpdateSearchLocations(apArg1);
-    float value2 = apArg1->SearchCenter_Point_x;
-    void* value3 = apArg1->SearchCenter_pSpace;
-    float value4 = apArg1->SearchCenter_Point_z;
+    CombatGroup_UpdateSearchLocations(this);
+    float value2 = SearchCenter_Point_x;
+    void* value3 = SearchCenter_pSpace;
+    float value4 = SearchCenter_Point_z;
     oldCenter.m10 = value3;
-    float value5 = apArg1->fSearchRadius;
+    float value5 = fSearchRadius;
     oldCenter.m0 = value2;
-    float value6 = apArg1->SearchCenter_Point_y;
+    float value6 = SearchCenter_Point_y;
     oldCenter.m4 = value6;
     oldCenter.m8 = value4;
-    CombatGroup_ComputeSearchArea(apArg1);
-    if (value5 > apArg1->fSearchRadius + real_43000000 ||
-        value5 < apArg1->fSearchRadius - real_43000000 ||
-        BGSWorldLocation_GetDistanceSquared(&oldCenter, (CombatGroup*)(&apArg1->SearchCenter_Point_x), real_43000000) > real_45800000)
+    CombatGroup_ComputeSearchArea(this);
+    if (value5 > fSearchRadius + real_43000000 ||
+        value5 < fSearchRadius - real_43000000 ||
+        BGSWorldLocation_GetDistanceSquared(&oldCenter, (CombatGroup*)(&SearchCenter_Point_x), real_43000000) > real_45800000)
     {
-        CombatGroup_BuildSearchTeleportDoorArray(apArg1);
+        CombatGroup_BuildSearchTeleportDoorArray(this);
         return true;
     }
     return false;

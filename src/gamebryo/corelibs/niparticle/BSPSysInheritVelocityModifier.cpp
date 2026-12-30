@@ -21,6 +21,7 @@ struct BSPSysInheritVelocityModifier
 	unsigned int u54;
 	unsigned int u58;
 	unsigned int fVelocityVariation;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -33,12 +34,12 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void BSPSysInheritVelocityModifier_CopyMembers(BSPSysInheritVelocityModifier* apThis, Arg1* apArg1)
+void BSPSysInheritVelocityModifier::CopyMembers(Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
-	apArg1->u54 = apThis->u54;
-	apArg1->u58 = apThis->u58;
-	unsigned int u5c2 = apThis->fVelocityVariation;
+	apArg1->u54 = u54;
+	apArg1->u58 = u58;
+	unsigned int u5c2 = fVelocityVariation;
 	apArg1->u5c = u5c2;
 }
 }   // namespace ns_BSPSysInheritVelocityModifier_CopyMembers

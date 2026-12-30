@@ -910,10 +910,11 @@ struct BGSEntryPointFunctionData {
     uint64_t unk00;
     uint64_t pParent;
     uint16_t unk10;
+    unsigned int GetID();
 };
 
-unsigned int BGSEntryPointFunctionData_GetID(BGSEntryPointFunctionData* self) {
-    return self->unk10;
+unsigned int BGSEntryPointFunctionData::GetID() {
+    return unk10;
 }
 }   // namespace ns_BGSEntryPointFunctionData_GetID
 
@@ -922,10 +923,11 @@ namespace ns_BGSEntryPointFunctionData_SetParentPerk {
 struct BGSEntryPointFunctionData {
     uint64_t unk00;
     void* pParent;
+    void SetParentPerk(void* value);
 };
 
-void BGSEntryPointFunctionData_SetParentPerk(BGSEntryPointFunctionData* self, void* value) {
-    self->pParent = value;
+void BGSEntryPointFunctionData::SetParentPerk(void* value) {
+    pParent = value;
 }
 }   // namespace ns_BGSEntryPointFunctionData_SetParentPerk
 
@@ -934,10 +936,11 @@ namespace ns_BGSEntryPointFunctionData_GetParentPerk {
 struct BGSEntryPointFunctionData {
     uint64_t unk00;
     void* unk08;
+    void* GetParentPerk();
 };
 
-void* BGSEntryPointFunctionData_GetParentPerk(BGSEntryPointFunctionData* self) {
-    return self->unk08;
+void* BGSEntryPointFunctionData::GetParentPerk() {
+    return unk08;
 }
 }   // namespace ns_BGSEntryPointFunctionData_GetParentPerk
 
@@ -2550,10 +2553,11 @@ struct BGSEntryPointPerkEntry {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t Data_cEntryPoint;
+    unsigned int GetEntryPoint();
 };
 
-unsigned int BGSEntryPointPerkEntry_GetEntryPoint(BGSEntryPointPerkEntry* self) {
-    return self->Data_cEntryPoint;
+unsigned int BGSEntryPointPerkEntry::GetEntryPoint() {
+    return Data_cEntryPoint;
 }
 }   // namespace ns_BGSEntryPointPerkEntry_GetEntryPoint
 
@@ -2564,10 +2568,11 @@ struct BGSEntryPointFunctionDataLeveledList {
     uint64_t unk08;
     uint64_t unk10;
     void* unk18;
+    void* GetLeveledList();
 };
 
-void* BGSEntryPointFunctionDataLeveledList_GetLeveledList(BGSEntryPointFunctionDataLeveledList* self) {
-    return self->unk18;
+void* BGSEntryPointFunctionDataLeveledList::GetLeveledList() {
+    return unk18;
 }
 }   // namespace ns_BGSEntryPointFunctionDataLeveledList_GetLeveledList
 
@@ -2579,12 +2584,13 @@ struct BGSEntryPointFunctionDataActivateChoice
 {
 	char pad00[0x28];
 	unsigned short u28;
+    unsigned int GetReplaceDefault();
 };
 
-unsigned int BGSEntryPointFunctionDataActivateChoice_GetReplaceDefault(BGSEntryPointFunctionDataActivateChoice* apThis)
+unsigned int BGSEntryPointFunctionDataActivateChoice::GetReplaceDefault()
 {
 
-	return (apThis->u28 >> 1) & 1;
+	return (u28 >> 1) & 1;
 }
 }   // namespace ns_BGSEntryPointFunctionDataActivateChoice_GetReplaceDefault
 
@@ -2598,10 +2604,11 @@ struct BGSEntryPointFunctionDataActivateChoice
     unsigned __int64 unk18;
     unsigned __int64 unk20;
     unsigned short flags;
+    unsigned int GetRunImmediately() const;
 };
-unsigned int BGSEntryPointFunctionDataActivateChoice_GetRunImmediately(const BGSEntryPointFunctionDataActivateChoice* record)
+unsigned int BGSEntryPointFunctionDataActivateChoice::GetRunImmediately() const
 {
-    return record->flags & 0x1u;
+    return flags & 0x1u;
 }
 }   // namespace ns_BGSEntryPointFunctionDataActivateChoice_GetRunImmediately
 
@@ -2758,13 +2765,14 @@ struct BGSEntryPointFunctionDataOneValue
     int unk10;
     int unk14;
     float fValue;
+    float GetValue();
 };
 
 static_assert(offsetof(BGSEntryPointFunctionDataOneValue, fValue) == 0x18, "");
 
-float BGSEntryPointFunctionDataOneValue_GetValue(BGSEntryPointFunctionDataOneValue* a)
+float BGSEntryPointFunctionDataOneValue::GetValue()
 {
-    return a->fValue;
+    return fValue;
 }
 }   // namespace ns_BGSEntryPointFunctionDataOneValue_GetValue
 
@@ -2789,10 +2797,11 @@ struct BGSEntryPointFunctionDataAVAndValue {
     uint64_t pParent;
     uint64_t unk10;
     void* pActorValue;
+    void* QActorValue();
 };
 
-void* BGSEntryPointFunctionDataAVAndValue_QActorValue(BGSEntryPointFunctionDataAVAndValue* self) {
-    return self->pActorValue;
+void* BGSEntryPointFunctionDataAVAndValue::QActorValue() {
+    return pActorValue;
 }
 }   // namespace ns_BGSEntryPointFunctionDataAVAndValue_QActorValue
 
@@ -2804,10 +2813,11 @@ struct BGSEntryPointFunctionDataActivateChoice {
     uint64_t unk10;
     uint64_t ActivateChoiceLabel;
     void* pSpell;
+    void* QSpell();
 };
 
-void* BGSEntryPointFunctionDataActivateChoice_QSpell(BGSEntryPointFunctionDataActivateChoice* self) {
-    return self->pSpell;
+void* BGSEntryPointFunctionDataActivateChoice::QSpell() {
+    return pSpell;
 }
 }   // namespace ns_BGSEntryPointFunctionDataActivateChoice_QSpell
 
@@ -2818,10 +2828,11 @@ struct BGSEntryPointFunctionDataSpellItem {
     uint64_t pParent;
     uint64_t unk10;
     void* pSpell;
+    void* QSpell();
 };
 
-void* BGSEntryPointFunctionDataSpellItem_QSpell(BGSEntryPointFunctionDataSpellItem* self) {
-    return self->pSpell;
+void* BGSEntryPointFunctionDataSpellItem::QSpell() {
+    return pSpell;
 }
 }   // namespace ns_BGSEntryPointFunctionDataSpellItem_QSpell
 
@@ -2833,13 +2844,14 @@ struct BGSEntryPointFunctionDataText
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void QText();
 };
 
 void BGSLocalizedString_QString(void*);
 
-void BGSEntryPointFunctionDataText_QText(BGSEntryPointFunctionDataText* apArg1)
+void BGSEntryPointFunctionDataText::QText()
 {
-    BGSLocalizedString_QString(&apArg1->m18);
+    BGSLocalizedString_QString(&m18);
 }
 }   // namespace ns_BGSEntryPointFunctionDataText_QText
 
@@ -2870,10 +2882,11 @@ struct BGSEntryPointFunctionDataBooleanGraphVariable {
     uint64_t pParent;
     uint64_t unk10;
     uint8_t unk18;
+    void* QVariable();
 };
 
-void* BGSEntryPointFunctionDataBooleanGraphVariable_QVariable(BGSEntryPointFunctionDataBooleanGraphVariable* self) {
-    return &self->unk18;
+void* BGSEntryPointFunctionDataBooleanGraphVariable::QVariable() {
+    return &unk18;
 }
 }   // namespace ns_BGSEntryPointFunctionDataBooleanGraphVariable_QVariable
 
@@ -2884,10 +2897,11 @@ struct BGSEntryPointFunctionDataAVAndValue {
     uint64_t pParent;
     uint64_t unk10;
     void* pActorValue;
+    void SetActorValue(void* value);
 };
 
-void BGSEntryPointFunctionDataAVAndValue_SetActorValue(BGSEntryPointFunctionDataAVAndValue* self, void* value) {
-    self->pActorValue = value;
+void BGSEntryPointFunctionDataAVAndValue::SetActorValue(void* value) {
+    pActorValue = value;
 }
 }   // namespace ns_BGSEntryPointFunctionDataAVAndValue_SetActorValue
 
@@ -2900,14 +2914,15 @@ struct BGSEntryPointFunctionDataAVAndValue {
     void* unk10;
     void* pActorValue;
     float fValue;
+    void SetValue(float value);
 };
 
 static_assert(offsetof(BGSEntryPointFunctionDataAVAndValue, fValue) == 0x20, "field offset");
 
 // Stores the float argument into the object's field at offset 0x20.
-void BGSEntryPointFunctionDataAVAndValue_SetValue(BGSEntryPointFunctionDataAVAndValue* obj, float value)
+void BGSEntryPointFunctionDataAVAndValue::SetValue(float value)
 {
-    obj->fValue = value;
+    fValue = value;
 }
 }   // namespace ns_BGSEntryPointFunctionDataAVAndValue_SetValue
 

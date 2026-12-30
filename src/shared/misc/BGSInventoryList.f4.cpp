@@ -1119,6 +1119,7 @@ struct BGSInventoryList {
     uint32_t DataA_iSize;
     uint8_t unk6c[0xc];
     uint64_t RWLock;
+    void PoisonObject(void* key, void* arg, uint32_t flags);
 };
 
 void BSReadWriteLock_LockForRead(void* lock);
@@ -1131,15 +1132,15 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-void BGSInventoryList_PoisonObject(BGSInventoryList* table, void* key, void* arg, uint32_t flags)
+void BGSInventoryList::PoisonObject(void* key, void* arg, uint32_t flags)
 {
-    ReadGuard guard(&table->RWLock);
+    ReadGuard guard(&RWLock);
 
     Object* end = 0;
     Object* begin = 0;
-    uint32_t count = table->DataA_iSize;
+    uint32_t count = DataA_iSize;
     if (count != 0) {
-        begin = table->DataA_pBuffer;
+        begin = DataA_pBuffer;
         end = begin + count;
     }
 
@@ -1587,16 +1588,18 @@ public:
     uint32_t pad70;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ownerHandle;
     BSReadWriteLock lock;
+public:
+    void RemoveItem(uint32_t index);
 };
 
-void BGSInventoryList_RemoveItem(BGSInventoryList* self, uint32_t index) {
-    BSAutoWriteLock guard(&self->lock);
-    if (index < self->items.size) {
-        void* obj = static_cast<BGSInventoryItem*>(self->items.data)[index].object;
-        BGSInventoryListEvent::Event ev(3, self->ownerHandle, obj, 0, index);
-        self->Notify(ev);
-        self->items.RemoveFast(index, 1);
-        BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->HandleItemRemoval(self->ownerHandle, index, self->items.size);
+void BGSInventoryList::RemoveItem(uint32_t index) {
+    BSAutoWriteLock guard(&lock);
+    if (index < items.size) {
+        void* obj = static_cast<BGSInventoryItem*>(items.data)[index].object;
+        BGSInventoryListEvent::Event ev(3, ownerHandle, obj, 0, index);
+        Notify(ev);
+        items.RemoveFast(index, 1);
+        BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->HandleItemRemoval(ownerHandle, index, items.size);
     }
 }
 }   // namespace ns_BGSInventoryList_RemoveItem

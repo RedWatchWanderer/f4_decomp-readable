@@ -2012,6 +2012,7 @@ struct MovementPathManagerArbiter
 {
 	char pad00[0x40];
 	IMovementControllerRegisterInterface* pRegisterInterface;
+    void SetStaticPathState(unsigned char auiArg1);
 };
 
 class IMovementControllerRegisterInterface
@@ -2060,10 +2061,10 @@ extern char IMovementMessageInterface_TypeString[];
 void MemoryManager_UpdateInitState(void*, void*);
 Result3* MovementMessageSetStaticPath_ctor_bool(unsigned __int64, unsigned int);
 
-void MovementPathManagerArbiter_SetStaticPathState(MovementPathManagerArbiter* apThis, unsigned char auiArg1)
+void MovementPathManagerArbiter::SetStaticPathState(unsigned char auiArg1)
 {
 	Local8 kLocal8;
-	IMovementControllerRegisterInterface* p402 = (IMovementControllerRegisterInterface*)apThis->pRegisterInterface;
+	IMovementControllerRegisterInterface* p402 = (IMovementControllerRegisterInterface*)pRegisterInterface;
 	if (p402)
 	{
 	Result0* r0 = p402->V3(IMovementMessageInterface_TypeString);
@@ -2278,13 +2279,14 @@ struct BSPathingStreamRead {
     virtual void Slot2();
     virtual void Slot3();
     virtual void* GetValue(uint32_t* value);
+    void* ReadEnum(uint32_t* value);
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementPathManagerArbiter(BSPathingStreamRead* source, uint32_t* value)
+void* BSPathingStreamRead::ReadEnum(uint32_t* value)
 {
     uint32_t result;
-    void* status = source->GetValue(&result);
+    void* status = GetValue(&result);
     *value = result;
     return status;
 }

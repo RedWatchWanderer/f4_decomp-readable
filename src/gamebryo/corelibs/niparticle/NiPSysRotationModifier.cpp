@@ -28,6 +28,7 @@ struct NiPSysRotationModifier
 	unsigned int m_kInitialAxis_z;
 	unsigned char u4c;
 	unsigned char u4d;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -46,18 +47,18 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void NiPSysRotationModifier_CopyMembers(NiPSysRotationModifier* apThis, Arg1* apArg1)
+void NiPSysRotationModifier::CopyMembers(Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
-	apArg1->u30 = apThis->u30;
-	apArg1->u34 = apThis->u34;
-	apArg1->u4d = (unsigned char)apThis->u4d;
-	apArg1->u38 = apThis->u38;
-	apArg1->u3c = apThis->u3c;
-	apArg1->u4c = (unsigned char)apThis->u4c;
-	apArg1->u40 = apThis->u40;
-	apArg1->u44 = apThis->u44;
-	unsigned int u482 = apThis->m_kInitialAxis_z;
+	apArg1->u30 = u30;
+	apArg1->u34 = u34;
+	apArg1->u4d = (unsigned char)u4d;
+	apArg1->u38 = u38;
+	apArg1->u3c = u3c;
+	apArg1->u4c = (unsigned char)u4c;
+	apArg1->u40 = u40;
+	apArg1->u44 = u44;
+	unsigned int u482 = m_kInitialAxis_z;
 	apArg1->u48 = u482;
 }
 }   // namespace ns_NiPSysRotationModifier_CopyMembers

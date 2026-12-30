@@ -235,10 +235,11 @@ namespace ns_ExtraEssentialProtected_SetEssential {
 struct ExtraEssentialProtected {
     uint8_t unknown0[24];
     bool Essential;
+    void SetEssential(bool value);
 };
 
 // Stores the incoming value into the object's field.
-void ExtraEssentialProtected_SetEssential(ExtraEssentialProtected* self, bool value) { self->Essential = value; }
+void ExtraEssentialProtected::SetEssential(bool value) { Essential = value; }
 }   // namespace ns_ExtraEssentialProtected_SetEssential
 
 // @f4 0x1400b5e20
@@ -247,10 +248,11 @@ namespace ns_BSExtraData_SetExtraType {
 struct BSExtraData {
     uint8_t unknown0[18];
     bool cEtype;
+    void SetExtraType(bool value);
 };
 
 // Stores the incoming value into the object's field.
-void BSExtraData_SetExtraType(BSExtraData* self, bool value) { self->cEtype = value; }
+void BSExtraData::SetExtraType(bool value) { cEtype = value; }
 }   // namespace ns_BSExtraData_SetExtraType
 
 // @f4 0x1400b5e30
@@ -272,10 +274,11 @@ namespace ns_MapMarkerData_SetFlags {
 struct MapMarkerData {
     uint8_t unknown0[16];
     bool cFlags;
+    void SetFlags(bool value);
 };
 
 // Stores the incoming value into the object's field.
-void MapMarkerData_SetFlags(MapMarkerData* self, bool value) { self->cFlags = value; }
+void MapMarkerData::SetFlags(bool value) { cFlags = value; }
 }   // namespace ns_MapMarkerData_SetFlags
 
 // @f4 0x1400b5e70
@@ -287,10 +290,11 @@ struct BGSSaveFormBuffer {
     uint64_t unk18;
     uint64_t unk20;
     void* pForm;
+    void SetForm(void* value);
 };
 
-void BGSSaveFormBuffer_SetForm(BGSSaveFormBuffer* self, void* value) {
-    self->pForm = value;
+void BGSSaveFormBuffer::SetForm(void* value) {
+    pForm = value;
 }
 }   // namespace ns_BGSSaveFormBuffer_SetForm
 
@@ -385,14 +389,15 @@ namespace ns_BGSLoadFormData_SetLoadingPackageFromExtraData {
 struct BGSLoadFormData {
     unsigned char unk00[0x20];
     unsigned short usFlags;   // 0x20
+    void SetLoadingPackageFromExtraData(bool set);
 };
 
-void BGSLoadFormData_SetLoadingPackageFromExtraData(BGSLoadFormData* self, bool set)
+void BGSLoadFormData::SetLoadingPackageFromExtraData(bool set)
 {
     if (set)
-        self->usFlags |= 0x20;
+        usFlags |= 0x20;
     else
-        self->usFlags &= (unsigned short)0xffdf;
+        usFlags &= (unsigned short)0xffdf;
 }
 }   // namespace ns_BGSLoadFormData_SetLoadingPackageFromExtraData
 
@@ -401,9 +406,10 @@ namespace ns_BSPortal_SetMultiBoundRoomLeft {
 struct BSPortal {
     char m_pad_0x0[0x130];
     void* m_value;
+    void SetMultiBoundRoomLeft(void* v);
 };
 
-void BSPortal_SetMultiBoundRoomLeft(BSPortal* self, void* v) { self->m_value = v; }
+void BSPortal::SetMultiBoundRoomLeft(void* v) { m_value = v; }
 }   // namespace ns_BSPortal_SetMultiBoundRoomLeft
 
 // @f4 0x1400b5f40
@@ -411,9 +417,10 @@ namespace ns_BSPortal_SetMultiBoundRoomRight {
 struct BSPortal {
     char m_pad_0x0[0x138];
     void* m_value;
+    void SetMultiBoundRoomRight(void* v);
 };
 
-void BSPortal_SetMultiBoundRoomRight(BSPortal* self, void* v) { self->m_value = v; }
+void BSPortal::SetMultiBoundRoomRight(void* v) { m_value = v; }
 }   // namespace ns_BSPortal_SetMultiBoundRoomRight
 
 // @f4 0x1400b5f50
@@ -423,10 +430,11 @@ struct ExtraOcclusionPlaneRefData {
     uint64_t pNext;
     uint64_t unk10;
     void* pData;
+    void SetOcclusionPlaneLinkedRefData(void* value);
 };
 
-void ExtraOcclusionPlaneRefData_SetOcclusionPlaneLinkedRefData(ExtraOcclusionPlaneRefData* self, void* value) {
-    self->pData = value;
+void ExtraOcclusionPlaneRefData::SetOcclusionPlaneLinkedRefData(void* value) {
+    pData = value;
 }
 }   // namespace ns_ExtraOcclusionPlaneRefData_SetOcclusionPlaneLinkedRefData
 
@@ -436,10 +444,11 @@ namespace ns_BGSLoadFormData_SetOldChangeFlags {
 struct BGSLoadFormData {
     uint8_t unknown0[28];
     int iOldChangeFlags;
+    void SetOldChangeFlags(int value);
 };
 
 // Stores the incoming value into the object's field.
-void BGSLoadFormData_SetOldChangeFlags(BGSLoadFormData* self, int value) { self->iOldChangeFlags = value; }
+void BGSLoadFormData::SetOldChangeFlags(int value) { iOldChangeFlags = value; }
 }   // namespace ns_BGSLoadFormData_SetOldChangeFlags
 
 // @f4 0x1400b5f70
@@ -449,8 +458,9 @@ namespace ns_ExtraReferenceHandles_SetOrigReference {
 struct ExtraReferenceHandles {
     void* f00; void* f08; void* f10;
     int hOriginalRef;
+    void SetOrigReference(int* src);
 };
-void ExtraReferenceHandles_SetOrigReference(ExtraReferenceHandles* self, int* src) { self->hOriginalRef = *src; }
+void ExtraReferenceHandles::SetOrigReference(int* src) { hOriginalRef = *src; }
 }   // namespace ns_ExtraReferenceHandles_SetOrigReference
 
 // @f4 0x1400b5f80
@@ -460,10 +470,11 @@ struct ExtraPatrolRefData {
     uint64_t pNext;
     uint64_t unk10;
     void* pPatrolData;
+    void SetPatrolRefData(void* value);
 };
 
-void ExtraPatrolRefData_SetPatrolRefData(ExtraPatrolRefData* self, void* value) {
-    self->pPatrolData = value;
+void ExtraPatrolRefData::SetPatrolRefData(void* value) {
+    pPatrolData = value;
 }
 }   // namespace ns_ExtraPatrolRefData_SetPatrolRefData
 
@@ -510,10 +521,11 @@ struct ExtraPortalRefData {
     uint64_t pNext;
     uint64_t unk10;
     void* pData;
+    void SetPortalLinkedRefData(void* value);
 };
 
-void ExtraPortalRefData_SetPortalLinkedRefData(ExtraPortalRefData* self, void* value) {
-    self->pData = value;
+void ExtraPortalRefData::SetPortalLinkedRefData(void* value) {
+    pData = value;
 }
 }   // namespace ns_ExtraPortalRefData_SetPortalLinkedRefData
 
@@ -523,10 +535,11 @@ namespace ns_ExtraEssentialProtected_SetProtected {
 struct ExtraEssentialProtected {
     uint8_t unknown0[25];
     bool Protected;
+    void SetProtected(bool value);
 };
 
 // Stores the incoming value into the object's field.
-void ExtraEssentialProtected_SetProtected(ExtraEssentialProtected* self, bool value) { self->Protected = value; }
+void ExtraEssentialProtected::SetProtected(bool value) { Protected = value; }
 }   // namespace ns_ExtraEssentialProtected_SetProtected
 
 // @f4 0x1400b5fd0
@@ -534,14 +547,15 @@ namespace ns_BGSLoadFormData_SetReconstructedForm {
 struct BGSLoadFormData {
     unsigned char unk00[0x20];
     unsigned short usFlags;   // 0x20
+    void SetReconstructedForm(bool set);
 };
 
-void BGSLoadFormData_SetReconstructedForm(BGSLoadFormData* self, bool set)
+void BGSLoadFormData::SetReconstructedForm(bool set)
 {
     if (set)
-        self->usFlags |= 8;
+        usFlags |= 8;
     else
-        self->usFlags &= (unsigned short)0xfff7;
+        usFlags &= (unsigned short)0xfff7;
 }
 }   // namespace ns_BGSLoadFormData_SetReconstructedForm
 
@@ -552,8 +566,9 @@ namespace ns_ExtraOriginalReference_SetReference {
 struct ExtraOriginalReference {
     void* f00; void* f08; void* f10;
     int hReference;
+    void SetReference(int* src);
 };
-void ExtraOriginalReference_SetReference(ExtraOriginalReference* self, int* src) { self->hReference = *src; }
+void ExtraOriginalReference::SetReference(int* src) { hReference = *src; }
 }   // namespace ns_ExtraOriginalReference_SetReference
 
 // @f4 0x1400b6000
@@ -569,10 +584,11 @@ struct ExtraRoomRefData {
     uint64_t pNext;
     uint64_t unk10;
     void* pData;
+    void SetRoomLinkedRefData(void* value);
 };
 
-void ExtraRoomRefData_SetRoomLinkedRefData(ExtraRoomRefData* self, void* value) {
-    self->pData = value;
+void ExtraRoomRefData::SetRoomLinkedRefData(void* value) {
+    pData = value;
 }
 }   // namespace ns_ExtraRoomRefData_SetRoomLinkedRefData
 
@@ -1219,10 +1235,11 @@ namespace ns_ExtraSayToTopicInfo_SetSoundID {
 struct ExtraSayToTopicInfo {
     uint8_t unknown0[84];
     int SoundID;
+    void SetSoundID(int value);
 };
 
 // Stores the incoming value into the object's field.
-void ExtraSayToTopicInfo_SetSoundID(ExtraSayToTopicInfo* self, int value) { self->SoundID = value; }
+void ExtraSayToTopicInfo::SetSoundID(int value) { SoundID = value; }
 }   // namespace ns_ExtraSayToTopicInfo_SetSoundID
 
 // @f4 0x1400b6820
@@ -1247,8 +1264,9 @@ namespace ns_ExtraHeadingTarget_SetTarget {
 struct ExtraHeadingTarget {
     void* f00; void* f08; void* f10;
     int hTarget;
+    void SetTarget(int* src);
 };
-void ExtraHeadingTarget_SetTarget(ExtraHeadingTarget* self, int* src) { self->hTarget = *src; }
+void ExtraHeadingTarget::SetTarget(int* src) { hTarget = *src; }
 }   // namespace ns_ExtraHeadingTarget_SetTarget
 
 // @f4 0x1400b68f0

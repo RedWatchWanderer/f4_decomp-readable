@@ -117,11 +117,12 @@ struct TESWorldSpace
     uint8_t unk000[0x1d8];
     float MinimumCoords_x;
     float MinimumCoords_y;
+    void GetMinimumCellCoord(int32_t* outX, int32_t* outY) const;
 };
 
-void TESWorldSpace_GetMinimumCellCoord(const TESWorldSpace* source, int32_t* outX, int32_t* outY)
+void TESWorldSpace::GetMinimumCellCoord(int32_t* outX, int32_t* outY) const
 {
-    float value = source->MinimumCoords_x;
+    float value = MinimumCoords_x;
     float one = real_3f800000;
     float zero = 0.0f;
     float whole = (float)(int32_t)value;
@@ -130,7 +131,7 @@ void TESWorldSpace_GetMinimumCellCoord(const TESWorldSpace* source, int32_t* out
         whole -= one;
     *outX = (int32_t)whole >> 12;
 
-    value = source->MinimumCoords_y;
+    value = MinimumCoords_y;
     whole = (float)(int32_t)value;
     fraction = value - whole;
     if (fraction < zero)
@@ -148,11 +149,12 @@ struct TESWorldSpace
     uint8_t unk000[0x1e0];
     float MaximumCoords_x;
     float MaximumCoords_y;
+    void GetMaximumCellCoord(int32_t* outX, int32_t* outY);
 };
 
-void TESWorldSpace_GetMaximumCellCoord(TESWorldSpace* source, int32_t* outX, int32_t* outY)
+void TESWorldSpace::GetMaximumCellCoord(int32_t* outX, int32_t* outY)
 {
-    float value = source->MaximumCoords_x;
+    float value = MaximumCoords_x;
     float one = real_3f800000;
     int32_t truncated = (int32_t)value;
     float fraction = value - (float)truncated;
@@ -161,7 +163,7 @@ void TESWorldSpace_GetMaximumCellCoord(TESWorldSpace* source, int32_t* outX, int
         whole = whole - one;
     *outX = (int32_t)whole >> 12;
 
-    value = source->MaximumCoords_y;
+    value = MaximumCoords_y;
     truncated = (int32_t)value;
     fraction = value - (float)truncated;
     whole = (float)truncated;

@@ -509,6 +509,7 @@ struct TESConditionItem
 struct TESCondition
 {
     TESConditionItem* pHead;
+    void Load(RecordReader* reader);
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -520,7 +521,7 @@ uint32_t TESFile_GetTESChunk(RecordReader* reader);
 TESConditionItem* TESConditionItem_ctor(void* storage);
 void TESConditionItem_Load(TESConditionItem* condition, RecordReader* reader);
 
-void TESCondition_Load(TESCondition* list, RecordReader* reader)
+void TESCondition::Load(RecordReader* reader)
 {
     const uint32_t conditionDataTag = 'ADTC';
     if (reader && TESFile_GetTESChunk(reader) == conditionDataTag)
@@ -531,7 +532,7 @@ void TESCondition_Load(TESCondition* list, RecordReader* reader)
         TESConditionItem* condition = storage ? TESConditionItem_ctor(storage) : 0;
         TESConditionItem_Load(condition, reader);
 
-        TESConditionItem** link = &list->pHead;
+        TESConditionItem** link = &pHead;
         while (*link)
             link = &(*link)->pNext;
         *link = condition;
@@ -1049,11 +1050,12 @@ struct TESConditionItem
 struct TESCondition
 {
     TESConditionItem* pHead;
+    void GetConditionItem(uint32_t count);
 };
 
-void TESCondition_GetConditionItem(TESCondition* list, uint32_t count)
+void TESCondition::GetConditionItem(uint32_t count)
 {
-    TESConditionItem* node = list->pHead;
+    TESConditionItem* node = pHead;
     if (!node)
         return;
     do

@@ -636,20 +636,21 @@ struct CameraZoomHandler {
     float fDisablePipboyOnZoomTimer;
     uint8_t pad14[0x4];
     BSInputEnableLayer* spInputLayer;
+    void UpdateTimer();
 };
 
-void CameraZoomHandler_UpdateTimer(CameraZoomHandler* thisPtr)
+void CameraZoomHandler::UpdateTimer()
 {
-    void* inputLayer = thisPtr->spInputLayer;
-    if (thisPtr->spInputLayer != 0)
+    void* inputLayer = spInputLayer;
+    if (spInputLayer != 0)
     {
-        void* layer2 = thisPtr->spInputLayer;
-        float timer = appTimer_fDelta + thisPtr->fDisablePipboyOnZoomTimer;
-        thisPtr->fDisablePipboyOnZoomTimer = timer;
+        void* layer2 = spInputLayer;
+        float timer = appTimer_fDelta + fDisablePipboyOnZoomTimer;
+        fDisablePipboyOnZoomTimer = timer;
         if (!(timer < fPermitPipboyInvocationTimer_uValue_str))
         {
-            thisPtr->fDisablePipboyOnZoomTimer = 0.0f;
-            thisPtr->spInputLayer = 0;
+            fDisablePipboyOnZoomTimer = 0.0f;
+            spInputLayer = 0;
             if (layer2 != 0)
             {
                 if (BSInputEnableLayer_DecRef(layer2) == 0)

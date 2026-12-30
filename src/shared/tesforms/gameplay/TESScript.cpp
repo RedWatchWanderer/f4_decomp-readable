@@ -203,11 +203,12 @@ struct ScriptLocals
 {
     uint8_t unknown000[0x10];
     Entry* m_pActionList;
+    void ClearActionFlags();
 };
 
-void ScriptLocals_ClearActionFlags(ScriptLocals* owner)
+void ScriptLocals::ClearActionFlags()
 {
-    Entry* entry = owner->m_pActionList;
+    Entry* entry = m_pActionList;
     if (entry)
     {
         uint32_t zero = 0;
@@ -356,11 +357,13 @@ extern "C" void ScriptLocals_AddActionObject(void* self, void* a2, unsigned int 
 
 struct Node { void* m_p0; void* m_p8; };
 struct Entry { void* m_p0; unsigned int m_u8; };
-struct ScriptLocals { char pad000[0x10]; Node* m_p10; };
+    struct ScriptLocals { char pad000[0x10]; Node* m_p10;
+    bool CheckActionFlag(void* apActionForm, unsigned int aiFlag);
+};
 
-bool ScriptLocals_CheckActionFlag(ScriptLocals* self, void* apActionForm, unsigned int aiFlag)
+bool ScriptLocals::CheckActionFlag(void* apActionForm, unsigned int aiFlag)
 {
-    for (Node* n = self->m_p10; n != NULL; n = (Node*)n->m_p8)
+    for (Node* n = m_p10; n != NULL; n = (Node*)n->m_p8)
     {
         Entry* e = (Entry*)n->m_p0;
         if (e == NULL)
@@ -372,7 +375,7 @@ bool ScriptLocals_CheckActionFlag(ScriptLocals* self, void* apActionForm, unsign
             goto fail;
         }
     }
-    ScriptLocals_AddActionObject(self, apActionForm, aiFlag);
+    ScriptLocals_AddActionObject(this, apActionForm, aiFlag);
 fail:
     return false;
 }
@@ -553,17 +556,18 @@ struct ScriptLocals {
     void* m_pMasterScript;   // +0x00
     uint8_t m_pad008[0x10];
     void* m_pLocalList;   // +0x18
+    void InitializeData(void* pArg);
 };
 
 // Initialises the object and stores the resolved argument.  src: reasoned name
-void ScriptLocals_InitializeData(ScriptLocals* self, void* pArg)
+void ScriptLocals::InitializeData(void* pArg)
 {
-    ScriptLocals_ClearActionList(self);
-    ScriptLocals_ClearVariableList(self);
+    ScriptLocals_ClearActionList(this);
+    ScriptLocals_ClearVariableList(this);
 
-    self->m_pMasterScript = pArg;
+    m_pMasterScript = pArg;
     if (pArg)
-        self->m_pLocalList = Script_CreateLocalList(pArg);
+        m_pLocalList = Script_CreateLocalList(pArg);
 }
 }   // namespace ns_ScriptLocals_InitializeData
 
@@ -587,6 +591,7 @@ struct ScriptLocals
     uint64_t unknown08;
     uint64_t m_pActionList;
     ValueLink* m_pLocalList;
+    void SetVariable(uint32_t id, float value);
 };
 
 struct ValueCacheEntry
@@ -617,9 +622,9 @@ inline void InvalidateValueCache(ScriptLocals* store, uint32_t id)
     }
 }
 
-void ScriptLocals_SetVariable(ScriptLocals* store, uint32_t id, float value)
+void ScriptLocals::SetVariable(uint32_t id, float value)
 {
-    ValueLink* link = store->m_pLocalList;
+    ValueLink* link = m_pLocalList;
     while (link)
     {
         SCRIPT_LOCAL* entry = link->entry;
@@ -631,7 +636,7 @@ void ScriptLocals_SetVariable(ScriptLocals* store, uint32_t id, float value)
         if (entry->uiID == id)
         {
             entry->fValue = value;
-            InvalidateValueCache(store, id);
+            InvalidateValueCache(this, id);
             return;
         }
     }
@@ -718,11 +723,12 @@ struct Script
 struct ScriptLocals
 {
     Script* m_pMasterScript;
+    bool IsReferenceVariable(uint32_t value);
 };
 
-bool ScriptLocals_IsReferenceVariable(ScriptLocals* object, uint32_t value)
+bool ScriptLocals::IsReferenceVariable(uint32_t value)
 {
-    Script* node = object->m_pMasterScript;
+    Script* node = m_pMasterScript;
     if (node == nullptr)
         return false;
     ListNode* current = &node->listRefObjects;
@@ -3986,16 +3992,17 @@ struct ListNode {
 struct Script {
     char field_00[0x60];
     ListNode listRefObjects;
+    void ClearLocalVariableRefObjects();
 };
 
 extern __declspec(thread) Script* Script_pLastRefSearchScript;
 
-void Script_ClearLocalVariableRefObjects(Script* owner)
+void Script::ClearLocalVariableRefObjects()
 {
-    if (Script_pLastRefSearchScript == owner) {
+    if (Script_pLastRefSearchScript == this) {
         Script_pLastRefSearchScript = 0;
     }
-    ListNode* node = &owner->listRefObjects;
+    ListNode* node = &listRefObjects;
     while (node) {
         if (!node->next && !node->entry) {
             break;
@@ -5340,10 +5347,11 @@ struct ScriptLocals {
     uint64_t unk08;
     uint64_t m_pActionList;
     void* m_pLocalList;
+    void* GetLocalList();
 };
 
-void* ScriptLocals_GetLocalList_TESScript(ScriptLocals* self) {
-    return self->m_pLocalList;
+void* ScriptLocals::GetLocalList() {
+    return m_pLocalList;
 }
 }   // namespace ns_ScriptLocals_GetLocalList_TESScript
 
@@ -5354,10 +5362,11 @@ struct ScriptLocals {
     uint64_t unk08;
     uint64_t m_pActionList;
     void* m_pLocalList;
+    void* GetLocalList();
 };
 
-void* ScriptLocals_GetLocalList_TESScript_2(ScriptLocals* self) {
-    return self->m_pLocalList;
+void* ScriptLocals::GetLocalList() {
+    return m_pLocalList;
 }
 }   // namespace ns_ScriptLocals_GetLocalList_TESScript_2
 
@@ -5468,10 +5477,11 @@ struct Script {
     uint64_t unk50;
     uint64_t pParentQuest;
     uint8_t unk60;
+    void* GetReferencedObjectList();
 };
 
-void* Script_GetReferencedObjectList(Script* self) {
-    return &self->unk60;
+void* Script::GetReferencedObjectList() {
+    return &unk60;
 }
 }   // namespace ns_Script_GetReferencedObjectList
 
@@ -5491,10 +5501,11 @@ struct ScriptCompileData {
     uint64_t listVariables_m_item;
     uint64_t listVariables_m_pkNext;
     uint8_t unk60;
+    void* GetReferencedObjectList();
 };
 
-void* ScriptCompileData_GetReferencedObjectList(ScriptCompileData* self) {
-    return &self->unk60;
+void* ScriptCompileData::GetReferencedObjectList() {
+    return &unk60;
 }
 }   // namespace ns_ScriptCompileData_GetReferencedObjectList
 
@@ -5555,10 +5566,11 @@ struct Script {
     uint64_t unk28;
     uint64_t unk30;
     void* m_text;
+    void* GetText();
 };
 
-void* Script_GetText(Script* self) {
-    return self->m_text;
+void* Script::GetText() {
+    return m_text;
 }
 }   // namespace ns_Script_GetText
 
@@ -5580,10 +5592,11 @@ struct Script {
     uint64_t listRefObjects_m_item;
     uint64_t listRefObjects_m_pkNext;
     uint8_t unk70;
+    void* GetVariableList();
 };
 
-void* Script_GetVariableList_TESScript(Script* self) {
-    return &self->unk70;
+void* Script::GetVariableList() {
+    return &unk70;
 }
 }   // namespace ns_Script_GetVariableList_TESScript
 
@@ -5605,10 +5618,11 @@ struct Script {
     uint64_t listRefObjects_m_item;
     uint64_t listRefObjects_m_pkNext;
     uint8_t unk70;
+    void* GetVariableList();
 };
 
-void* Script_GetVariableList_TESScript_2(Script* self) {
-    return &self->unk70;
+void* Script::GetVariableList() {
+    return &unk70;
 }
 }   // namespace ns_Script_GetVariableList_TESScript_2
 
@@ -5626,10 +5640,11 @@ struct ScriptCompileData {
     uint64_t unk40;
     uint64_t unk48;
     uint8_t unk50;
+    void* GetVariableList();
 };
 
-void* ScriptCompileData_GetVariableList(ScriptCompileData* self) {
-    return &self->unk50;
+void* ScriptCompileData::GetVariableList() {
+    return &unk50;
 }
 }   // namespace ns_ScriptCompileData_GetVariableList
 
@@ -5760,10 +5775,11 @@ struct Script {
     uint64_t unk48;
     uint64_t unk50;
     void* pParentQuest;
+    void* QParentQuest();
 };
 
-void* Script_QParentQuest(Script* self) {
-    return self->pParentQuest;
+void* Script::QParentQuest() {
+    return pParentQuest;
 }
 }   // namespace ns_Script_QParentQuest
 

@@ -3119,12 +3119,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int UIUtils_lambda_bf8b45bd_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_bf8b45bd(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && UIUtils_lambda_bf8b45bd_operator_call(context, item) == 0) {
             break;
@@ -3144,12 +3145,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int UIUtils_lambda_e4d29559_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_e4d29559(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && UIUtils_lambda_e4d29559_operator_call(context, item) == 0) {
             break;
@@ -3190,6 +3192,7 @@ struct TESObjectREFR
 {
     std::aligned_storage<0xf8, 8>::type ownerState;
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(ComponentVisitor* visitor, bool attachedOnly);
 };
 
 struct DeferredVisitor
@@ -3224,9 +3227,9 @@ struct ComponentReadAccess
     }
 };
 
-void TESObjectREFR_ForEachInventoryItem_lambda_e897b703(TESObjectREFR* owner, ComponentVisitor* visitor, bool attachedOnly)
+void TESObjectREFR::ForEachInventoryItem(ComponentVisitor* visitor, bool attachedOnly)
 {
-    BGSInventoryList* attached = owner->pInventoryList;
+    BGSInventoryList* attached = pInventoryList;
     if (attached)
     {
         ComponentReadAccess access;
@@ -3237,7 +3240,7 @@ void TESObjectREFR_ForEachInventoryItem_lambda_e897b703(TESObjectREFR* owner, Co
 
     if (!attachedOnly)
     {
-        Component* component = TESObjectREFR_HasContainer(owner);
+        Component* component = TESObjectREFR_HasContainer(this);
         if (component)
         {
             DeferredVisitor deferred = { BGSInventoryItem_GetScratchItem(), visitor };

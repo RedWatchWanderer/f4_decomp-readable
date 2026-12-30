@@ -88,10 +88,11 @@ void* BSThreadStages_ctor(void* object, uint32_t arg);
 struct BSThreadStagesManager {
     uint32_t count;
     void** pElements;
+    void InitStages(uint32_t index, uint32_t arg);
 };
 
-void BSThreadStagesManager_InitStages(BSThreadStagesManager* array, uint32_t index, uint32_t arg) {
-    void** slot = &array->pElements[index];
+void BSThreadStagesManager::InitStages(uint32_t index, uint32_t arg) {
+    void** slot = &pElements[index];
     uint32_t savedArg = arg;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -344,12 +345,13 @@ struct BSThreadStages {
 struct BSThreadStagesManager {
     void* unk00;               // 00
     BSThreadStages** pElements;  // 08
+    int Signal(unsigned int group, unsigned int index) const;
 };
 
 // src: Windows import (SetEvent); signals event j of group i. Name unknown.
-int BSThreadStagesManager_Signal(const BSThreadStagesManager* pool, unsigned int group, unsigned int index)
+int BSThreadStagesManager::Signal(unsigned int group, unsigned int index) const
 {
-    return SetEvent(pool->pElements[group]->pElements[index]);
+    return SetEvent(pElements[group]->pElements[index]);
 }
 }   // namespace ns_BSThreadStagesManager_Signal
 
@@ -922,12 +924,13 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(voi
 
 struct BSThreadStages {
     void** pElements;  // 00
+    bool Test(unsigned int i) const;
 };
 
 // src: Windows import (WaitForSingleObject with a zero timeout); true when event i is signalled. Name unknown.
-bool BSThreadStages_Test(const BSThreadStages* events, unsigned int i)
+bool BSThreadStages::Test(unsigned int i) const
 {
-    void* const& handle = events->pElements[i];
+    void* const& handle = pElements[i];
     return WaitForSingleObject(handle, 0) == 0;
 }
 }   // namespace ns_BSThreadStages_Test

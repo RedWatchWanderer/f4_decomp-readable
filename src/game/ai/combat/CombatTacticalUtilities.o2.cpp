@@ -2105,18 +2105,19 @@ struct CombatEventSource {
         }
         return found;
     }
+    bool IsRegistered(void* arg);
 };
 
 bool IsInArray_CombatDelegateBase(void* handler, void* arg) throw();
 
 // Looks up the handler registered for the current key under the table's lock and passes it the argument.
-bool CombatEventSource_IsRegistered_CombatSuppressiveFireRequest_CombatTacticalUtilities(CombatEventSource* table, void* arg)
+bool CombatEventSource::IsRegistered(void* arg)
 {
-    BSAutoLock guard(&table->lock);
+    BSAutoLock guard(&lock);
     bool handled = false;
     uint32_t key = CombatEventT_CombatSuppressiveFireRequest_uiEventID;
     void* handler;
-    if (table->Get(key, handler)) {
+    if (Get(key, handler)) {
         handled = IsInArray_CombatDelegateBase(handler, arg);
     }
     return handled;
@@ -3719,9 +3720,10 @@ namespace ns_Actor_GetSearchingInCombat {
 struct Actor {
     char m_pad_0x0[0x2d0];
     unsigned m_uFlags;
+    unsigned GetSearchingInCombat();
 };
 
-unsigned Actor_GetSearchingInCombat(Actor* self) { return (self->m_uFlags >> 14) & 1; }
+unsigned Actor::GetSearchingInCombat() { return (m_uFlags >> 14) & 1; }
 }   // namespace ns_Actor_GetSearchingInCombat
 
 // @f4 0x1409b90d0

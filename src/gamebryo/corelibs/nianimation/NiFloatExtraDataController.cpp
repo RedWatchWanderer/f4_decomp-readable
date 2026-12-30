@@ -543,12 +543,13 @@ namespace ns_NiFloatExtraData_GetValue {
 struct NiFloatExtraData {
     void* f000; void* f008; void* f010;
     float m_fValue;
+    float GetValue();
 };
 
 // src: reasoned - float accessor at offset 0x18
-float NiFloatExtraData_GetValue(NiFloatExtraData* self)
+float NiFloatExtraData::GetValue()
 {
-    return self->m_fValue;
+    return m_fValue;
 }
 }   // namespace ns_NiFloatExtraData_GetValue
 
@@ -557,12 +558,13 @@ namespace ns_NiFloatExtraData_SetValue {
 struct NiFloatExtraData {
     void* f000; void* f008; void* f010;
     float m_fValue;
+    void SetValue(float value);
 };
 
 // src: reasoned - float accessor at offset 0x18
-void NiFloatExtraData_SetValue(NiFloatExtraData* self, float value)
+void NiFloatExtraData::SetValue(float value)
 {
-    self->m_fValue = value;
+    m_fValue = value;
 }
 }   // namespace ns_NiFloatExtraData_SetValue
 

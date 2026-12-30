@@ -1185,15 +1185,16 @@ struct hkInt128Vector4
     unsigned char m10; // +0x10
     uint8_t pad11[0xf];
     unsigned char m20; // +0x20
+    void setMul(void* apArg2, hkInt64Vector4* apArg3);
 };
 
 void hkSimdInt_128_setMul(void*, void*, void*);
 
-void hkInt128Vector4_setMul_3(hkInt128Vector4* apArg1, void* apArg2, hkInt64Vector4* apArg3)
+void hkInt128Vector4::setMul(void* apArg2, hkInt64Vector4* apArg3)
 {
-    hkSimdInt_128_setMul(apArg1, apArg2, apArg3->m0);
-    hkSimdInt_128_setMul(&apArg1->m10, apArg2, apArg3->m8);
-    hkSimdInt_128_setMul(&apArg1->m20, apArg2, apArg3->m10);
+    hkSimdInt_128_setMul(this, apArg2, apArg3->m0);
+    hkSimdInt_128_setMul(&m10, apArg2, apArg3->m8);
+    hkSimdInt_128_setMul(&m20, apArg2, apArg3->m10);
 }
 }   // namespace ns_hkInt128Vector4_setMul_3_hkSimdInt
 
@@ -3552,13 +3553,15 @@ public:
 
     char m_pad[0x20];          // hkReferencedObject (0x10) and m_offsetAndScale (0x10), untouched by getPlane
     hkArray<Plane> m_planes;   // +0x20
+public:
+    void getPlane(hkcdPlanarGeometryPlanesCollection::PlaneId planeId, Plane& planeOut) const;
 };
 
-void hkcdPlanarGeometryPlanesCollection_getPlane(const hkcdPlanarGeometryPlanesCollection* self, hkcdPlanarGeometryPlanesCollection::PlaneId planeId,
-                   Plane& planeOut)
+void hkcdPlanarGeometryPlanesCollection::getPlane(hkcdPlanarGeometryPlanesCollection::PlaneId planeId,
+                   Plane& planeOut) const
 {
     const int idx = planeId.value() & (~hkcdPlanarGeometryPrimitives::FLIPPED_PLANE_FLAG);
-    const Plane& p = self->m_planes[idx];
+    const Plane& p = m_planes[idx];
 
     if (planeId.value() & hkcdPlanarGeometryPrimitives::FLIPPED_PLANE_FLAG)
     {

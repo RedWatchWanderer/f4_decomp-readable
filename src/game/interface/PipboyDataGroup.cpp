@@ -112,13 +112,14 @@ struct PipboyDataGroup
 {
     uint8_t pad0[0x60];
     unsigned char m60; // +0x60
+    void LockDataGroup();
 };
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 
-void PipboyDataGroup_LockDataGroup(PipboyDataGroup* apArg1)
+void PipboyDataGroup::LockDataGroup()
 {
-    EnterCriticalSection(&apArg1->m60);
+    EnterCriticalSection(&m60);
 }
 }   // namespace ns_PipboyDataGroup_LockDataGroup
 
@@ -130,13 +131,14 @@ struct PipboyDataGroup
 {
     uint8_t pad0[0x60];
     unsigned char m60; // +0x60
+    void UnlockDataGroup();
 };
 
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 
-void PipboyDataGroup_UnlockDataGroup(PipboyDataGroup* apArg1)
+void PipboyDataGroup::UnlockDataGroup()
 {
-    LeaveCriticalSection(&apArg1->m60);
+    LeaveCriticalSection(&m60);
 }
 }   // namespace ns_PipboyDataGroup_UnlockDataGroup
 

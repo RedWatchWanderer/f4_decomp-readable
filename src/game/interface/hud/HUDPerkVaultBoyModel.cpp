@@ -190,38 +190,39 @@ struct HUDPerkVaultBoyModel {
   BoolSlot general, first, third;
   CountdownTimer CooldownTimer;
   BSSpinLock lock;
+    void UpdateHUDModel();
 };
 extern void BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_ClearValue(MessageSlot *);
 extern void BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_SetValue(MessageSlot *, Message *);
 extern unsigned long long appTimer_uiLastTime;
 extern unsigned uPerkVaultBoyCooldownTimeMS_uValue_str;
-void HUDPerkVaultBoyModel_UpdateHUDModel(HUDPerkVaultBoyModel *model) {
-  bool first = model->CurrentPerkVB.hasValue() &&
-               (model->CurrentPerkVB.value.first || model->CurrentPerkVB.value.second);
-  bool third = model->CurrentPerkVB.hasValue() && model->CurrentPerkVB.value.third;
-  bool general = model->CurrentPerkVB.hasValue() && !first && !third;
-  bool showFirst = model->first.isSet();
-  bool showThird = model->third.isSet();
-  bool showGeneral = model->general.isSet();
+void HUDPerkVaultBoyModel::UpdateHUDModel() {
+  bool first = CurrentPerkVB.hasValue() &&
+               (CurrentPerkVB.value.first || CurrentPerkVB.value.second);
+  bool third = CurrentPerkVB.hasValue() && CurrentPerkVB.value.third;
+  bool general = CurrentPerkVB.hasValue() && !first && !third;
+  bool showFirst = this->first.isSet();
+  bool showThird = this->third.isSet();
+  bool showGeneral = this->general.isSet();
   if ((first && !showFirst) || (third && !showThird) ||
       (general && !showGeneral)) {
-    BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_ClearValue(&model->CurrentPerkVB);
+    BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_ClearValue(&CurrentPerkVB);
     unsigned duration = uPerkVaultBoyCooldownTimeMS_uValue_str;
-    model->CooldownTimer.start = appTimer_uiLastTime;
-    model->CooldownTimer.end = appTimer_uiLastTime + duration;
-    model->CooldownTimer.IsActive = true;
+    CooldownTimer.start = appTimer_uiLastTime;
+    CooldownTimer.end = appTimer_uiLastTime + duration;
+    CooldownTimer.IsActive = true;
   }
-  if (model->CooldownTimer.IsActive) {
-    if (appTimer_uiLastTime >= model->CooldownTimer.end)
-      model->CooldownTimer.IsActive = false;
-    if (model->CooldownTimer.IsActive)
+  if (CooldownTimer.IsActive) {
+    if (appTimer_uiLastTime >= CooldownTimer.end)
+      CooldownTimer.IsActive = false;
+    if (CooldownTimer.IsActive)
       return;
   }
-  if (!model->CurrentPerkVB.hasValue()) {
-    QueueLock guard(model->lock);
-    if (model->DisplayDataA.count) {
-      BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_SetValue(&model->CurrentPerkVB, model->DisplayDataA.read);
-      MessageQueue &queue = model->DisplayDataA;
+  if (!CurrentPerkVB.hasValue()) {
+    QueueLock guard(lock);
+    if (DisplayDataA.count) {
+      BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_SetValue(&CurrentPerkVB, DisplayDataA.read);
+      MessageQueue &queue = DisplayDataA;
       BSFixedString_dtor(&queue.read->text);
       if (++queue.read >= queue.head->messages + 32) {
         MessageQueue::Page *next = queue.head->next;

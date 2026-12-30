@@ -24,6 +24,7 @@ struct NiPSysPlanarCollider
 	unsigned int u5c;
 	unsigned int u60;
 	unsigned int m_kYAxis_z;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -41,17 +42,17 @@ struct Arg1
 
 void NiPSysCollider_CopyMembers();
 
-void NiPSysPlanarCollider_CopyMembers(NiPSysPlanarCollider* apThis, Arg1* apArg1)
+void NiPSysPlanarCollider::CopyMembers(Arg1* apArg1)
 {
 	NiPSysCollider_CopyMembers();
-	apArg1->u48 = apThis->u48;
-	apArg1->u4c = apThis->u4c;
-	apArg1->u50 = apThis->u50;
-	apArg1->u54 = apThis->u54;
-	apArg1->u58 = apThis->u58;
-	apArg1->u5c = apThis->u5c;
-	apArg1->u60 = apThis->u60;
-	unsigned int u642 = apThis->m_kYAxis_z;
+	apArg1->u48 = u48;
+	apArg1->u4c = u4c;
+	apArg1->u50 = u50;
+	apArg1->u54 = u54;
+	apArg1->u58 = u58;
+	apArg1->u5c = u5c;
+	apArg1->u60 = u60;
+	unsigned int u642 = m_kYAxis_z;
 	apArg1->u64 = u642;
 }
 }   // namespace ns_NiPSysPlanarCollider_CopyMembers

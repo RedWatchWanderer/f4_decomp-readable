@@ -70,6 +70,7 @@ struct BSParentVelocityModifier
 {
 	char pad00[0x38];
 	unsigned int fDamping;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -80,10 +81,10 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void BSParentVelocityModifier_CopyMembers(BSParentVelocityModifier* apThis, Arg1* apArg1)
+void BSParentVelocityModifier::CopyMembers(Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
-	unsigned int u382 = apThis->fDamping;
+	unsigned int u382 = fDamping;
 	apArg1->u38 = u382;
 }
 }   // namespace ns_BSParentVelocityModifier_CopyMembers

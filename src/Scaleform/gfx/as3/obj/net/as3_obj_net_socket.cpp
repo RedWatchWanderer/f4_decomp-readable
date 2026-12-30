@@ -17255,6 +17255,7 @@ struct Socket
 {
     uint8_t pad0[0x28];
     Object2* m28;
+    void ExecuteCloseEvent();
 };
 
 struct Object2
@@ -17314,23 +17315,23 @@ static inline void ReleaseName(RefNode* node)
         Scaleform_GFx_ASStringNode_ReleaseNode(node);
 }
 
-void Scaleform_GFx_AS3_Instances_fl_net_Socket_ExecuteCloseEvent(Socket* apArg1)
+void Socket::ExecuteCloseEvent()
 {
     Object2* base;
-    base = apArg1->m28;
+    base = m28;
     int flags;
     flags = 0;
     auto t2 = base->m80->m10->m208;
     RefNode* evtName = (RefNode*)Scaleform_GFx_ASStringManager_CreateConstStringNode(t2, "close", 5, flags);
     ++evtName->refCount;
 
-    if (Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_HasEventHandler(apArg1, &evtName, 0) != 0)
+    if (Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_HasEventHandler(this, &evtName, 0) != 0)
     {
         Event* efe;
-        Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateEventObject(apArg1, &efe, &evtName, 0, 0);
+        Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateEventObject(this, &efe, &evtName, 0, 0);
         auto t1 = (uint8_t*)efe;
-        Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(t1 + 0x50, apArg1);
-        Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DispatchSingleEvent(apArg1, efe, 0);
+        Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(t1 + 0x50, this);
+        Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DispatchSingleEvent(this, efe, 0);
         if (efe != 0)
             ReleaseEventIfNeeded(efe);
     }
@@ -18440,13 +18441,14 @@ struct ASStringNode { const char* pData; };
 struct URLLoader {
     char pad[0x80];
     ASStringNode* pNode;
+    bool IsLoadingBinary();
 };
 
 extern "C" int strcmp(const char*, const char*);
 
-bool Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingBinary(URLLoader* self)
+bool URLLoader::IsLoadingBinary()
 {
-    return strcmp(self->pNode->pData, "binary") == 0;
+    return strcmp(pNode->pData, "binary") == 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingBinary
 
@@ -18497,6 +18499,7 @@ struct URLLoader
 {
     uint8_t pad0[0x80];
     Object2* m80; // +0x80
+    bool IsLoadingVariables();
 };
 
 struct Object2
@@ -18506,9 +18509,9 @@ struct Object2
 
 int strcmp_2(void*, const char*);
 
-bool Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingVariables(URLLoader* apArg1)
+bool URLLoader::IsLoadingVariables()
 {
-    return ((strcmp_2(apArg1->m80->m0, "variables")) == 0);
+    return ((strcmp_2(m80->m0, "variables")) == 0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingVariables
 
@@ -19830,6 +19833,7 @@ struct URLLoader {
     Traits* unk28;
     uint8_t unk30[0x30];
     void* unk60;
+    void SetTextString(void* tag);
 };
 
 struct Value {
@@ -19858,9 +19862,9 @@ inline void Value::Release()
     }
 }
 
-void Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetTextString(URLLoader* self, void* tag)
+void URLLoader::SetTextString(void* tag)
 {
-    void* chainValue = self->unk28->unk80->StringManagerRef->unk208;
+    void* chainValue = unk28->unk80->StringManagerRef->unk208;
     RefObject* object = Scaleform_GFx_ASStringManager_CreateStringNode_char(chainValue, tag);
 
     RefObject* objectSlot = object;
@@ -19868,7 +19872,7 @@ void Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetTextString(URLLoader* self,
 
     Value variant;
     void* value = Scaleform_GFx_AS3_Value_ctor_ASString(&variant, &objectSlot);
-    Scaleform_GFx_AS3_Value_Assign_AS3_All(&self->unk60, value);
+    Scaleform_GFx_AS3_Value_Assign_AS3_All(&unk60, value);
     variant.Release();
 
     RefObject* finalObject = objectSlot;
@@ -21163,13 +21167,14 @@ struct URLRequest
     uint64_t unk60;
     uint64_t unk68;
     ASStringNode* Url;
+    void contentTypeGet(ASStringNode** slot);
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
 
-void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_contentTypeGet(URLRequest* owner, ASStringNode** slot)
+void URLRequest::contentTypeGet(ASStringNode** slot)
 {
-    ASStringNode* incoming = owner->Url;
+    ASStringNode* incoming = Url;
     ++incoming->RefCount;
 
     ASStringNode* previous = *slot;
@@ -21251,17 +21256,18 @@ struct SharedObject
     uint64_t unk48;
     uint64_t unk50;
     Object* ptr;
+    void dataGet(Object** target);
 };
 
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Object* object);
 
-void Scaleform_GFx_AS3_Instances_fl_net_SharedObject_dataGet(SharedObject* holder, Object** target)
+void SharedObject::dataGet(Object** target)
 {
-    Object* const* slot = &holder->ptr;
+    Object* const* slot = &ptr;
     if (slot == target)
         return;
 
-    Object* old = holder->ptr;
+    Object* old = ptr;
     if (old != 0)
         old->flags = (old->flags + 1) & 0x8fbfffff;
 
@@ -21279,7 +21285,7 @@ void Scaleform_GFx_AS3_Instances_fl_net_SharedObject_dataGet(SharedObject* holde
         }
     }
 
-    *target = holder->ptr;
+    *target = ptr;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_SharedObject_dataGet
 
@@ -21636,6 +21642,7 @@ struct Socket {
     Traits* subObject;
     uint8_t unk30[0x28];
     uint32_t flags;
+    void endianSet(void* unused, const char*** nameHolder);
 };
 
 struct ASStringNode {
@@ -21652,17 +21659,17 @@ void* Scaleform_GFx_AS3_VM_Error_ctor(Error* local, uint32_t id, void* worker);
 void Scaleform_GFx_AS3_VM_ThrowArgumentError(void* worker, void* result);
 void Scaleform_GFx_ASStringNode_ReleaseNode(LocalRefCounted*);
 
-void Scaleform_GFx_AS3_Instances_fl_net_Socket_endianSet(Socket* context, void* unused, const char*** nameHolder)
+void Socket::endianSet(void* unused, const char*** nameHolder)
 {
     const char* name = **nameHolder;
 
     if (strcmp(name, "bigEndian") == 0) {
-        context->flags &= ~0x18u;
+        flags &= ~0x18u;
     } else if (strcmp(name, "littleEndian") == 0) {
-        context->flags &= ~0x10u;
-        context->flags |= 8u;
+        flags &= ~0x10u;
+        flags |= 8u;
     } else {
-        void* worker = context->subObject->worker;
+        void* worker = subObject->worker;
         Error local;
         void* result = Scaleform_GFx_AS3_VM_Error_ctor(&local, 0x5e4, worker);
         Scaleform_GFx_AS3_VM_ThrowArgumentError(worker, result);
@@ -21689,6 +21696,7 @@ struct URLRequest
 {
     uint8_t pad0[0x28];
     Traits* m28; // +0x28
+    void followRedirectsGet();
 };
 
 struct Traits
@@ -21710,9 +21718,9 @@ struct Object4
 };
 
 
-void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_followRedirectsGet(URLRequest* apArg1)
+void URLRequest::followRedirectsGet()
 {
-    apArg1->m28->m80->m20->vf1(2, "The method URLRequest::followRedirectsGet() is not implemented\012");
+    m28->m80->m20->vf1(2, "The method URLRequest::followRedirectsGet() is not implemented\012");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_followRedirectsGet
 
@@ -21727,6 +21735,7 @@ struct URLRequest
 {
     uint8_t pad0[0x28];
     Object2* m28; // +0x28
+    void followRedirectsSet();
 };
 
 struct Object2
@@ -21748,9 +21757,9 @@ struct Object4
 };
 
 
-void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_followRedirectsSet(URLRequest* apArg1)
+void URLRequest::followRedirectsSet()
 {
-    apArg1->m28->m80->m20->vf1(2, "The method URLRequest::followRedirectsSet() is not implemented\012");
+    m28->m80->m20->vf1(2, "The method URLRequest::followRedirectsSet() is not implemented\012");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_followRedirectsSet
 
@@ -21765,6 +21774,7 @@ struct SharedObject
 {
     uint8_t pad0[0x28];
     Object2* m28; // +0x28
+    void fpsSet();
 };
 
 struct Object2
@@ -21786,9 +21796,9 @@ struct Object4
 };
 
 
-void Scaleform_GFx_AS3_Instances_fl_net_SharedObject_fpsSet(SharedObject* apArg1)
+void SharedObject::fpsSet()
 {
-    apArg1->m28->m80->m20->vf1(2, "The method instance::SharedObject::fpsSet() is not implemented\012");
+    m28->m80->m20->vf1(2, "The method instance::SharedObject::fpsSet() is not implemented\012");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_SharedObject_fpsSet
 
@@ -22070,13 +22080,14 @@ struct URLRequest
     uint64_t unk58;
     uint64_t unk60;
     ASStringNode* target;
+    void methodGet(ASStringNode** slot);
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
 
-void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_methodGet(URLRequest* owner, ASStringNode** slot)
+void URLRequest::methodGet(ASStringNode** slot)
 {
-    ASStringNode* incoming = owner->target;
+    ASStringNode* incoming = target;
     ++incoming->RefCount;
 
     ASStringNode* previous = *slot;
@@ -22262,11 +22273,13 @@ void SharedObject::objectEncodingGet(UInt32&)
 
 // @f4 0x1421caa50
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_objectEncodingGet {
-struct Socket { unsigned char unknown[0x58]; int value : 3; };
+    struct Socket { unsigned char unknown[0x58]; int value : 3;
+    void objectEncodingGet(int* result) const;
+};
 
-void Scaleform_GFx_AS3_Instances_fl_net_Socket_objectEncodingGet(const Socket* self, int* result)
+void Socket::objectEncodingGet(int* result) const
 {
-    *result = self->value;
+    *result = value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_objectEncodingGet
 
@@ -23446,13 +23459,14 @@ struct URLRequest
     uint64_t unk30;
     uint64_t unk38;
     ASStringNode* target;
+    void urlGet(ASStringNode** slot);
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
 
-void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_urlGet_ASString(URLRequest* owner, ASStringNode** slot)
+void URLRequest::urlGet(ASStringNode** slot)
 {
-    ASStringNode* incoming = owner->target;
+    ASStringNode* incoming = target;
     ++incoming->refCount;
 
     ASStringNode* previous = *slot;

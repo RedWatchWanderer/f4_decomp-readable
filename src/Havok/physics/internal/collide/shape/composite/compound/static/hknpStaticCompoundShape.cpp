@@ -53753,25 +53753,26 @@ struct hkArray {
     char* data;                  // 0x00
     int32_t size;                // 0x08
     uint32_t capacityAndFlags;   // 0x0c
+    char* expandBy(int count);
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(uint32_t* result, void* info, hkArray* self, int newCapacity, int elemSize);
 
-char* hkArray_expandBy_hkcdStaticTree(hkArray* self, int count)
+char* hkArray::expandBy(int count)
 {
-    int oldSize = self->size;
+    int oldSize = size;
     int needed = oldSize + count;
-    int capacity = self->capacityAndFlags & 0x3fffffff;
+    int capacity = capacityAndFlags & 0x3fffffff;
     if (capacity < needed)
     {
         int grown = capacity * 2;
         int newCapacity = needed < grown ? grown : needed;
         uint32_t result;
-        hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, self, newCapacity, 0x40);
+        hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, this, newCapacity, 0x40);
     }
-    self->size += count;
-    return self->data + (int64_t)oldSize * 0x40;
+    size += count;
+    return data + (int64_t)oldSize * 0x40;
 }
 }   // namespace ns_hkArray_expandBy_hkcdStaticTree
 
@@ -55157,12 +55158,13 @@ struct Codec3Axis6
 {
     uint8_t pad0[0x3];
     unsigned char m3; // +0x3
+    int isInternal();
 };
 
 
-int hkcdStaticTree_Codec3Axis6_isInternal(Codec3Axis6* apArg1)
+int Codec3Axis6::isInternal()
 {
-    return apArg1->m3 & 0x80;
+    return m3 & 0x80;
 }
 }   // namespace ns_hkcdStaticTree_Codec3Axis6_isInternal
 
@@ -56927,6 +56929,7 @@ struct Codec3Axis6
     uint8_t head[3];
     unsigned char m_hiData;
     uint16_t m_loData;
+    void setData(int packed);
 };
 
 // hkcdStaticTree_Codec3Axis6_setData  // src: unknown
@@ -56935,10 +56938,10 @@ struct Codec3Axis6
 // field, which leaves its own top bit clear, and the low sixteen bits go to the word field. The
 // upper part is taken with a signed shift, so a negative value reaches the byte field as its own
 // bits rather than as a wrapped-around magnitude.
-void hkcdStaticTree_Codec3Axis6_setData(Codec3Axis6* fields, int packed)
+void Codec3Axis6::setData(int packed)
 {
-    fields->m_hiData = (unsigned char)((packed >> 16) & 0x7f);
-    fields->m_loData = (unsigned short)packed;
+    m_hiData = (unsigned char)((packed >> 16) & 0x7f);
+    m_loData = (unsigned short)packed;
 }
 }   // namespace ns_hkcdStaticTree_Codec3Axis6_setData
 
@@ -56951,6 +56954,7 @@ struct Codec3Axis6
     uint8_t head[3];
     unsigned char m_hiData;
     uint16_t m_loData;
+    void setDelta(int packed);
 };
 
 // hkcdStaticTree_Codec3Axis6_setDelta  // src: unknown
@@ -56961,11 +56965,11 @@ struct Codec3Axis6
 // it does not shift, and writes that top bit as zero. The upper part here is taken with a signed
 // shift, so a negative value reaches the byte field as its own bits rather than as a wrapped-around
 // magnitude.
-void hkcdStaticTree_Codec3Axis6_setDelta(Codec3Axis6* fields, int packed)
+void Codec3Axis6::setDelta(int packed)
 {
     int shifted = packed >> 1;
-    fields->m_hiData = (unsigned char)((shifted >> 16) | 0x80);
-    fields->m_loData = (unsigned short)shifted;
+    m_hiData = (unsigned char)((shifted >> 16) | 0x80);
+    m_loData = (unsigned short)shifted;
 }
 }   // namespace ns_hkcdStaticTree_Codec3Axis6_setDelta
 

@@ -220,6 +220,7 @@ struct hknpWorld
     unsigned char m180; // +0x180
     uint8_t pad181[0x50f];
     unsigned char m690; // +0x690
+    void castShape(void* apArg2, void* apArg3, void* apArg4, void* apArg5);
 };
 
 struct hknpBroadPhase
@@ -246,7 +247,7 @@ void* hknpThreadSafetyCheck_acquireReadAccess(void*);
 void* hknpThreadSafetyCheck_releaseReadAccess(void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void hknpWorld_castShape(hknpWorld* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5)
+void hknpWorld::castShape(void* apArg2, void* apArg3, void* apArg4, void* apArg5)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -256,9 +257,9 @@ void hknpWorld_castShape(hknpWorld* apArg1, void* apArg2, void* apArg3, void* ap
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
-    hknpThreadSafetyCheck_acquireReadAccess(&apArg1->m690);
-    apArg1->m_broadPhase->vf13(apArg2, apArg3, apArg1->m_bodyManager_m_bodies_m_data, apArg1, &apArg1->m180, apArg4, apArg5);
-    hknpThreadSafetyCheck_releaseReadAccess(&apArg1->m690);
+    hknpThreadSafetyCheck_acquireReadAccess(&m690);
+    m_broadPhase->vf13(apArg2, apArg3, m_bodyManager_m_bodies_m_data, this, &m180, apArg4, apArg5);
+    hknpThreadSafetyCheck_releaseReadAccess(&m690);
     if (result->m8 < result->m18)
     {
         Object2* value6 = result->m8;
@@ -301,6 +302,7 @@ struct hknpWorld
     unsigned char m180; // +0x180
     uint8_t pad181[0x50f];
     unsigned char m690; // +0x690
+    void queryPoint(void* apArg2, void* apArg3);
 };
 
 struct hknpBroadPhase
@@ -328,7 +330,7 @@ void* hknpThreadSafetyCheck_acquireReadAccess(void*);
 void* hknpThreadSafetyCheck_releaseReadAccess(void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void hknpWorld_queryPoint(hknpWorld* apArg1, void* apArg2, void* apArg3)
+void hknpWorld::queryPoint(void* apArg2, void* apArg3)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -338,9 +340,9 @@ void hknpWorld_queryPoint(hknpWorld* apArg1, void* apArg2, void* apArg3)
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
-    hknpThreadSafetyCheck_acquireReadAccess(&apArg1->m690);
-    apArg1->m_broadPhase->vf14(apArg2, apArg1->m_bodyManager_m_bodies_m_data, apArg1, &apArg1->m180, apArg3);
-    hknpThreadSafetyCheck_releaseReadAccess(&apArg1->m690);
+    hknpThreadSafetyCheck_acquireReadAccess(&m690);
+    m_broadPhase->vf14(apArg2, m_bodyManager_m_bodies_m_data, this, &m180, apArg3);
+    hknpThreadSafetyCheck_releaseReadAccess(&m690);
     if (result->m8 < result->m18)
     {
         Object2* value6 = result->m8;
@@ -383,6 +385,7 @@ struct hknpWorld
     unsigned char m180; // +0x180
     uint8_t pad181[0x50f];
     unsigned char m690; // +0x690
+    void getClosestPoints(void* apArg2, void* apArg3, void* apArg4);
 };
 
 struct hknpBroadPhase
@@ -411,7 +414,7 @@ void* hknpThreadSafetyCheck_acquireReadAccess(void*);
 void* hknpThreadSafetyCheck_releaseReadAccess(void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void hknpWorld_getClosestPoints(hknpWorld* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void hknpWorld::getClosestPoints(void* apArg2, void* apArg3, void* apArg4)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -421,9 +424,9 @@ void hknpWorld_getClosestPoints(hknpWorld* apArg1, void* apArg2, void* apArg3, v
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
-    hknpThreadSafetyCheck_acquireReadAccess(&apArg1->m690);
-    apArg1->m_broadPhase->vf15(apArg2, apArg3, apArg1->m_bodyManager_m_bodies_m_data, apArg1, &apArg1->m180, apArg4);
-    hknpThreadSafetyCheck_releaseReadAccess(&apArg1->m690);
+    hknpThreadSafetyCheck_acquireReadAccess(&m690);
+    m_broadPhase->vf15(apArg2, apArg3, m_bodyManager_m_bodies_m_data, this, &m180, apArg4);
+    hknpThreadSafetyCheck_releaseReadAccess(&m690);
     if (result->m8 < result->m18)
     {
         Object2* value6 = result->m8;

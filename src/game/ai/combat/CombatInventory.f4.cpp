@@ -3578,6 +3578,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -3600,8 +3601,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_a09df840(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a09df840(&owner->DataA, value);
@@ -3690,6 +3691,7 @@ struct ExtraDataList {
     void* ExtraData_pHead;
     uint8_t unk10[0x10];
     uint8_t lock[8];
+    bool HasDismembermentExtra();
 };
 
 struct ReadGuard {
@@ -3698,9 +3700,9 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-bool ExtraDataList_HasDismembermentExtra(ExtraDataList* owner)
+bool ExtraDataList::HasDismembermentExtra()
 {
-    ReadGuard guard(owner->lock);
-    return BaseExtraList_HasExtra(&owner->ExtraData_pHead, 0x5c);
+    ReadGuard guard(lock);
+    return BaseExtraList_HasExtra(&ExtraData_pHead, 0x5c);
 }
 }   // namespace ns_ExtraDataList_HasDismembermentExtra

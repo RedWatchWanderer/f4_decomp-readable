@@ -3340,6 +3340,7 @@ struct hknpWorld
     void* m_motionPropertiesLibrary;   // +0x5d0
     uint8_t m_pad5d8[0xb8];
     hknpThreadSafetyCheck m_threadSafetyCheck;        // +0x690
+    void* accessMotionPropertiesLibrary();
 };
 
 // A handle to the sub-object; the struct wrapper pins the register colouring.
@@ -3350,16 +3351,16 @@ struct SubHandle
 };
 
 // Resets the four sub-systems and returns the saved field.  src: reasoned name
-void* hknpWorld_accessMotionPropertiesLibrary(hknpWorld* self)
+void* hknpWorld::accessMotionPropertiesLibrary()
 {
     SubHandle handle;
-    handle.m_pSub = &self->m_threadSafetyCheck;
+    handle.m_pSub = &m_threadSafetyCheck;
 
     hknpThreadSafetyCheck_acquireWriteAccess(handle.m_pSub);
     hknpThreadSafetyCheck_acquireReadAccess(handle.m_pSub);
     hknpThreadSafetyCheck_releaseReadAccess(handle.m_pSub);
 
-    void* r = self->m_motionPropertiesLibrary;
+    void* r = m_motionPropertiesLibrary;
 
     hknpThreadSafetyCheck_releaseWriteAccess(handle.m_pSub);
     return r;

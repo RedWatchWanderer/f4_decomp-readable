@@ -213,6 +213,7 @@ struct hkbClosestLocalFrameCollector
     void* m_defaultHandle_m_rigidBody; // +0x60
     void* m_defaultHandle_m_character; // +0x68
     int16_t m_defaultHandle_m_animationBoneIndex; // +0x70
+    void setRigidBody(void* __restrict apArg2);
 };
 
 
@@ -251,25 +252,25 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbClosestLocalFrameCollector_setRigidBody(hkbClosestLocalFrameCollector* apArg1, void* __restrict apArg2)
+void hkbClosestLocalFrameCollector::setRigidBody(void* __restrict apArg2)
 {
-    apArg1->m_defaultHandle_m_frame = 0;
-    if ((&apArg1->m_defaultHandle_m_rigidBody)[0])
+    m_defaultHandle_m_frame = 0;
+    if ((&m_defaultHandle_m_rigidBody)[0])
     {
-        HkRemoveReference((apArg1->m_defaultHandle_m_rigidBody));
+        HkRemoveReference((m_defaultHandle_m_rigidBody));
     }
-    apArg1->m_defaultHandle_m_rigidBody = 0;
-    apArg1->m_defaultHandle_m_character = 0;
-    apArg1->m_defaultHandle_m_animationBoneIndex = 0xffffu;
+    m_defaultHandle_m_rigidBody = 0;
+    m_defaultHandle_m_character = 0;
+    m_defaultHandle_m_animationBoneIndex = 0xffffu;
     if (apArg2 != nullptr)
     {
         HkAddReference(apArg2);
     }
-    if ((&apArg1->m_defaultHandle_m_rigidBody)[0] != 0)
+    if ((&m_defaultHandle_m_rigidBody)[0] != 0)
     {
-        HkRemoveReference(((&apArg1->m_defaultHandle_m_rigidBody)[0]));
+        HkRemoveReference(((&m_defaultHandle_m_rigidBody)[0]));
     }
-    apArg1->m_defaultHandle_m_rigidBody = apArg2;
+    m_defaultHandle_m_rigidBody = apArg2;
 }
 }   // namespace ns_hkbClosestLocalFrameCollector_setRigidBody
 
@@ -284,6 +285,7 @@ struct hkbClosestLocalFrameCollector
     void* m_defaultHandle_m_rigidBody; // +0x60
     void* m_defaultHandle_m_character; // +0x68
     uint16_t m_defaultHandle_m_animationBoneIndex; // +0x70
+    void setCharacterAndBone(void* apArg2, unsigned short apArg3);
 };
 
 
@@ -308,17 +310,17 @@ static inline void HkRemoveReference(void* __restrict p)
     }
 }
 
-void hkbClosestLocalFrameCollector_setCharacterAndBone(hkbClosestLocalFrameCollector* apArg1, void* apArg2, unsigned short apArg3)
+void hkbClosestLocalFrameCollector::setCharacterAndBone(void* apArg2, unsigned short apArg3)
 {
-    apArg1->m_defaultHandle_m_frame = 0;
-    if ((&apArg1->m_defaultHandle_m_rigidBody)[0] != 0)
+    m_defaultHandle_m_frame = 0;
+    if ((&m_defaultHandle_m_rigidBody)[0] != 0)
     {
-        HkRemoveReference((((&apArg1->m_defaultHandle_m_rigidBody)[0])));
+        HkRemoveReference((((&m_defaultHandle_m_rigidBody)[0])));
     }
-    (&apArg1->m_defaultHandle_m_rigidBody)[0] = 0;
-    (&apArg1->m_defaultHandle_m_character)[0] = 0;
-    apArg1->m_defaultHandle_m_animationBoneIndex = apArg3;
-    apArg1->m_defaultHandle_m_character = apArg2;
+    (&m_defaultHandle_m_rigidBody)[0] = 0;
+    (&m_defaultHandle_m_character)[0] = 0;
+    m_defaultHandle_m_animationBoneIndex = apArg3;
+    m_defaultHandle_m_character = apArg2;
 }
 }   // namespace ns_hkbClosestLocalFrameCollector_setCharacterAndBone
 
@@ -329,13 +331,14 @@ struct hkbClosestLocalFrameCollector
 {
     char reserved[120];
     float m_minDistance;
+    void setMinimumDistance(float minDistance);
 };
 
 // src: PC_PDB_2019 0x1419f7690
 // hkbClosestLocalFrameCollector::setMinimumDistance(float)
-void hkbClosestLocalFrameCollector_setMinimumDistance(hkbClosestLocalFrameCollector* self, float minDistance)
+void hkbClosestLocalFrameCollector::setMinimumDistance(float minDistance)
 {
-    self->m_minDistance = minDistance;
+    m_minDistance = minDistance;
 }
 }   // namespace ns_hkbClosestLocalFrameCollector_setMinimumDistance
 
@@ -347,12 +350,13 @@ struct hkbClosestLocalFrameCollector
 {
     uint8_t pad0[0x88];
     void* m_group; // +0x88
+    void setGroup(void* apArg2);
 };
 
 
-void hkbClosestLocalFrameCollector_setGroup(hkbClosestLocalFrameCollector* apArg1, void* apArg2)
+void hkbClosestLocalFrameCollector::setGroup(void* apArg2)
 {
-    apArg1->m_group = apArg2;
+    m_group = apArg2;
 }
 }   // namespace ns_hkbClosestLocalFrameCollector_setGroup
 

@@ -138,10 +138,11 @@ namespace ns_Atmosphere_UpdateFogDistance {
 struct Atmosphere {
     uint8_t unknown0[48];
     bool bUpdateFogDistance;
+    void UpdateFogDistance(bool value);
 };
 
 // Stores the incoming value into the object's field.
-void Atmosphere_UpdateFogDistance(Atmosphere* p, bool value) { p->bUpdateFogDistance = value; }
+void Atmosphere::UpdateFogDistance(bool value) { bUpdateFogDistance = value; }
 }   // namespace ns_Atmosphere_UpdateFogDistance
 
 // @f4 0x1405517b0

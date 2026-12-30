@@ -611,12 +611,13 @@ struct BSEffectShaderPropertyColorController {
     char* m_pkTarget;     // 38
     char pad40[0x10];
     uint32_t uiType;  // 50
+    char* QTarget();
 };
 
 // base (+0x38) plus the offset the table at 0x1467332d8 gives for the kind (+0x50).
-char* BSEffectShaderPropertyColorController_QTarget(BSEffectShaderPropertyColorController* object)
+char* BSEffectShaderPropertyColorController::QTarget()
 {
-    return object->m_pkTarget + BSEffectShaderPropertyColorController_uiOffsetTableA[object->uiType];
+    return m_pkTarget + BSEffectShaderPropertyColorController_uiOffsetTableA[uiType];
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_QTarget
 
@@ -634,10 +635,11 @@ struct BSEffectShaderPropertyColorController {
     uint64_t m_spNext;
     uint64_t m_spInterpolator;
     int uiType;
+    int QType();
 };
 
-int BSEffectShaderPropertyColorController_QType(BSEffectShaderPropertyColorController* self) {
-    return self->uiType;
+int BSEffectShaderPropertyColorController::QType() {
+    return uiType;
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_QType
 
@@ -655,10 +657,11 @@ struct BSEffectShaderPropertyColorController {
     uint64_t m_spNext;
     uint64_t m_spInterpolator;
     int uiType;
+    void SetType(int value);
 };
 
-void BSEffectShaderPropertyColorController_SetType(BSEffectShaderPropertyColorController* self, int value) {
-    self->uiType = value;
+void BSEffectShaderPropertyColorController::SetType(int value) {
+    uiType = value;
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_SetType
 

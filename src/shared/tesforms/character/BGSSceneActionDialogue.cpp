@@ -1396,10 +1396,11 @@ struct BGSSceneActionDialogue {
     uint64_t unk40;
     uint64_t unk48;
     void* pAnimFaceArchType;
+    void* QDialogueAnimFaceArchType();
 };
 
-void* BGSSceneActionDialogue_QDialogueAnimFaceArchType(BGSSceneActionDialogue* self) {
-    return self->pAnimFaceArchType;
+void* BGSSceneActionDialogue::QDialogueAnimFaceArchType() {
+    return pAnimFaceArchType;
 }
 }   // namespace ns_BGSSceneActionDialogue_QDialogueAnimFaceArchType
 
@@ -1423,10 +1424,11 @@ struct BGSSceneActionDialogue
     unsigned __int64 unk00;
     unsigned __int64 unk08;
     unsigned int iFlags;
+    unsigned char QHeadtrackPlayer() const;
 };
-unsigned char BGSSceneActionDialogue_QHeadtrackPlayer(const BGSSceneActionDialogue* record)
+unsigned char BGSSceneActionDialogue::QHeadtrackPlayer() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->iFlags >> 17);
+    unsigned char bits = static_cast<unsigned char>(iFlags >> 17);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BGSSceneActionDialogue_QHeadtrackPlayer
@@ -1438,10 +1440,11 @@ struct BGSSceneActionDialogue
     unsigned __int64 unk00;
     unsigned __int64 unk08;
     unsigned int iFlags;
+    unsigned char QKeepHeadtrackTarget() const;
 };
-unsigned char BGSSceneActionDialogue_QKeepHeadtrackTarget(const BGSSceneActionDialogue* record)
+unsigned char BGSSceneActionDialogue::QKeepHeadtrackTarget() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->iFlags >> 12);
+    unsigned char bits = static_cast<unsigned char>(iFlags >> 12);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BGSSceneActionDialogue_QKeepHeadtrackTarget
@@ -1453,10 +1456,11 @@ struct BGSSceneActionDialogue
     unsigned __int64 unk00;
     unsigned __int64 unk08;
     unsigned int iFlags;
+    unsigned char QLockPlayerControls() const;
 };
-unsigned char BGSSceneActionDialogue_QLockPlayerControls(const BGSSceneActionDialogue* record)
+unsigned char BGSSceneActionDialogue::QLockPlayerControls() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->iFlags >> 20);
+    unsigned char bits = static_cast<unsigned char>(iFlags >> 20);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BGSSceneActionDialogue_QLockPlayerControls
@@ -1492,11 +1496,12 @@ struct BGSSceneActionDialogue
     uint64_t pTopic;    // 20
     uint32_t fMaxLoopTime;    // 28
     float fMinLoopTime;       // 2C
+    float QMinLoopTime();
 };
 
-float BGSSceneActionDialogue_QMinLoopTime(BGSSceneActionDialogue* self)
+float BGSSceneActionDialogue::QMinLoopTime()
 {
-    return self->fMinLoopTime;
+    return fMinLoopTime;
 }
 }   // namespace ns_BGSSceneActionDialogue_QMinLoopTime
 
@@ -1516,10 +1521,11 @@ struct BGSSceneActionDialogue {
     uint64_t pAnimFaceArchType;
     uint64_t pSubtypeKeyword;
     void* pOutputModel;
+    void* QSoundOutputModel();
 };
 
-void* BGSSceneActionDialogue_QSoundOutputModel(BGSSceneActionDialogue* self) {
-    return self->pOutputModel;
+void* BGSSceneActionDialogue::QSoundOutputModel() {
+    return pOutputModel;
 }
 }   // namespace ns_BGSSceneActionDialogue_QSoundOutputModel
 
@@ -1530,10 +1536,11 @@ struct BGSSceneActionDialogue
     unsigned __int64 unk00;
     unsigned __int64 unk08;
     unsigned int iFlags;
+    unsigned char QStartedTalking() const;
 };
-unsigned char BGSSceneActionDialogue_QStartedTalking(const BGSSceneActionDialogue* record)
+unsigned char BGSSceneActionDialogue::QStartedTalking() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->iFlags >> 14);
+    unsigned char bits = static_cast<unsigned char>(iFlags >> 14);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BGSSceneActionDialogue_QStartedTalking
@@ -1553,10 +1560,11 @@ struct BGSSceneActionDialogue {
     uint64_t unk48;
     uint64_t pAnimFaceArchType;
     void* pSubtypeKeyword;
+    void* QSubtypeKeyword();
 };
 
-void* BGSSceneActionDialogue_QSubtypeKeyword(BGSSceneActionDialogue* self) {
-    return self->pSubtypeKeyword;
+void* BGSSceneActionDialogue::QSubtypeKeyword() {
+    return pSubtypeKeyword;
 }
 }   // namespace ns_BGSSceneActionDialogue_QSubtypeKeyword
 

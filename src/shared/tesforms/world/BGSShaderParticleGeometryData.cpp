@@ -1638,23 +1638,28 @@ struct BSEffectShaderProperty {
     uint64_t unk60;
     uint64_t unk68;
     void* pEnvCubeEmitter;
+    void* QEnvCubeEmitter();
 };
 
-void* BSEffectShaderProperty_QEnvCubeEmitter(BSEffectShaderProperty* self) {
-    return self->pEnvCubeEmitter;
+void* BSEffectShaderProperty::QEnvCubeEmitter() {
+    return pEnvCubeEmitter;
 }
 }   // namespace ns_BSEffectShaderProperty_QEnvCubeEmitter
 
 // @f4 0x1403909b0
 namespace ns_BSParticleShaderCubeEmitter_QGravityVelocity {
-struct BSParticleShaderCubeEmitter { char m_pad[1]; };
-BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter_QGravityVelocity(BSParticleShaderCubeEmitter* self) { return (BSParticleShaderCubeEmitter*)((char*)self + 0xf4c); }
+    struct BSParticleShaderCubeEmitter { char m_pad[1];
+    BSParticleShaderCubeEmitter* QGravityVelocity();
+};
+BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::QGravityVelocity() { return (BSParticleShaderCubeEmitter*)((char*)this + 0xf4c); }
 }   // namespace ns_BSParticleShaderCubeEmitter_QGravityVelocity
 
 // @f4 0x1403909c0
 namespace ns_BSParticleShaderCubeEmitter_QOffsetVector {
-struct BSParticleShaderCubeEmitter { char m_pad[1]; };
-BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter_QOffsetVector(BSParticleShaderCubeEmitter* self) { return (BSParticleShaderCubeEmitter*)((char*)self + 0xf1c); }
+    struct BSParticleShaderCubeEmitter { char m_pad[1];
+    BSParticleShaderCubeEmitter* QOffsetVector();
+};
+BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::QOffsetVector() { return (BSParticleShaderCubeEmitter*)((char*)this + 0xf1c); }
 }   // namespace ns_BSParticleShaderCubeEmitter_QOffsetVector
 
 // @f4 0x1403909d0
@@ -1673,8 +1678,10 @@ float BSParticleShaderCubeEmitter_QRotationVelocity(const void* self)
 
 // @f4 0x1403909f0
 namespace ns_BSParticleShaderCubeEmitter_QWindVelocity {
-struct BSParticleShaderCubeEmitter { char m_pad[1]; };
-BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter_QWindVelocity(BSParticleShaderCubeEmitter* self) { return (BSParticleShaderCubeEmitter*)((char*)self + 0xf40); }
+    struct BSParticleShaderCubeEmitter { char m_pad[1];
+    BSParticleShaderCubeEmitter* QWindVelocity();
+};
+BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::QWindVelocity() { return (BSParticleShaderCubeEmitter*)((char*)this + 0xf40); }
 }   // namespace ns_BSParticleShaderCubeEmitter_QWindVelocity
 
 // @f4 0x140390a00
@@ -1746,10 +1753,11 @@ struct BSEffectShaderProperty {
     uint64_t unk60;
     uint64_t unk68;
     void* pEnvCubeEmitter;
+    void SetEnvCubeEmitter(void* value);
 };
 
-void BSEffectShaderProperty_SetEnvCubeEmitter(BSEffectShaderProperty* self, void* value) {
-    self->pEnvCubeEmitter = value;
+void BSEffectShaderProperty::SetEnvCubeEmitter(void* value) {
+    pEnvCubeEmitter = value;
 }
 }   // namespace ns_BSEffectShaderProperty_SetEnvCubeEmitter
 

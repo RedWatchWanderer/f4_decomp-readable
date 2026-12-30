@@ -4272,16 +4272,17 @@ struct Sky
     TESWeather* pLastWeather;   // 0x50
     uint8_t unk058[0x308];
     float fCurrentWeatherPct;           // 0x360
+    bool IsSnowing();
 };
 
 // Returns whether the distance is beyond the near source's scaled value or within the far source's.
-bool Sky_IsSnowing(Sky* checker)
+bool Sky::IsSnowing()
 {
-    TESWeather* nearSource = checker->pCurrentWeather;
+    TESWeather* nearSource = pCurrentWeather;
     return (nearSource && (nearSource->flags & 8) &&
-            nearSource->nearValue * real_3b808081 * real_3f7fbe77 < checker->fCurrentWeatherPct) ||
-           (checker->pLastWeather && (checker->pLastWeather->flags & 8) &&
-            checker->pLastWeather->farValue * real_3b808081 * real_3f7fbe77 + real_3a83126f > checker->fCurrentWeatherPct);
+            nearSource->nearValue * real_3b808081 * real_3f7fbe77 < fCurrentWeatherPct) ||
+           (pLastWeather && (pLastWeather->flags & 8) &&
+            pLastWeather->farValue * real_3b808081 * real_3f7fbe77 + real_3a83126f > fCurrentWeatherPct);
 }
 }   // namespace ns_Sky_IsSnowing
 

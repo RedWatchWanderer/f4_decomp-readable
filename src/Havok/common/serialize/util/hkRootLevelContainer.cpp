@@ -400,15 +400,16 @@ struct NamedVariant {
     uint64_t m_name;
     uint64_t m_className;
     uint64_t m_variant;
+    void* getTypeName();
 };
 
-void* hkRootLevelContainer_NamedVariant_getTypeName(NamedVariant* state)
+void* NamedVariant::getTypeName()
 {
-    if (hkRefVariant_getClass(&state->m_variant) != 0) {
-        void* result = hkRefVariant_getClass(&state->m_variant);
+    if (hkRefVariant_getClass(&m_variant) != 0) {
+        void* result = hkRefVariant_getClass(&m_variant);
         return hkClass_getName(result);
     }
-    return (void*)(state->m_className & 0xfffffffffffffffeULL);
+    return (void*)(m_className & 0xfffffffffffffffeULL);
 }
 }   // namespace ns_hkRootLevelContainer_NamedVariant_getTypeName
 
@@ -423,17 +424,18 @@ struct NamedVariant {
     void* m_name;
     void* m_className;
     char unk10[0x10];
+    void set(void* a, void* b, void* c);
 };
 
-void hkRootLevelContainer_NamedVariant_set(NamedVariant* self, void* a, void* b, void* c)
+void NamedVariant::set(void* a, void* b, void* c)
 {
-    hkStringPtr_operator_assign_char(self, a);
-    hkRefVariant_set(&self->unk10, b, c);
-    void* result = hkRefVariant_getClass(&self->unk10);
+    hkStringPtr_operator_assign_char(this, a);
+    hkRefVariant_set(&unk10, b, c);
+    void* result = hkRefVariant_getClass(&unk10);
     if (result != 0) {
-        result = hkClass_getName(hkRefVariant_getClass(&self->unk10));
+        result = hkClass_getName(hkRefVariant_getClass(&unk10));
     }
-    hkStringPtr_operator_assign_char(&self->m_className, result);
+    hkStringPtr_operator_assign_char(&m_className, result);
 }
 }   // namespace ns_hkRootLevelContainer_NamedVariant_set_hkClass
 

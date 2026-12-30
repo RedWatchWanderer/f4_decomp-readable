@@ -15797,6 +15797,7 @@ struct Vector_String
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
+    void AS3every(Object2* apArg2, void* apArg3, void* apArg4);
 };
 
 struct Object2
@@ -15806,9 +15807,9 @@ struct Object2
 
 unsigned char Scaleform_GFx_AS3_ArrayBase_Every(void*, void*, void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3every(Vector_String* apArg1, Object2* apArg2, void* apArg3, void* apArg4)
+void Vector_String::AS3every(Object2* apArg2, void* apArg3, void* apArg4)
 {
-    apArg2->m0 = Scaleform_GFx_AS3_ArrayBase_Every(&apArg1->m40, apArg3, apArg4, apArg1);
+    apArg2->m0 = Scaleform_GFx_AS3_ArrayBase_Every(&m40, apArg3, apArg4, this);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3every
 
@@ -15821,6 +15822,7 @@ struct Vector_double
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
+    void AS3every(Object2* apArg2, void* apArg3, void* apArg4);
 };
 
 struct Object2
@@ -15830,9 +15832,9 @@ struct Object2
 
 unsigned char Scaleform_GFx_AS3_ArrayBase_Every(void*, void*, void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3every(Vector_double* apArg1, Object2* apArg2, void* apArg3, void* apArg4)
+void Vector_double::AS3every(Object2* apArg2, void* apArg3, void* apArg4)
 {
-    apArg2->m0 = Scaleform_GFx_AS3_ArrayBase_Every(&apArg1->m40, apArg3, apArg4, apArg1);
+    apArg2->m0 = Scaleform_GFx_AS3_ArrayBase_Every(&m40, apArg3, apArg4, this);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3every
 
@@ -15845,6 +15847,7 @@ struct Vector_int
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
+    void AS3every(Object2* apArg2, void* apArg3, void* apArg4);
 };
 
 struct Object2
@@ -15854,9 +15857,9 @@ struct Object2
 
 unsigned char Scaleform_GFx_AS3_ArrayBase_Every(void*, void*, void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3every(Vector_int* apArg1, Object2* apArg2, void* apArg3, void* apArg4)
+void Vector_int::AS3every(Object2* apArg2, void* apArg3, void* apArg4)
 {
-    apArg2->m0 = Scaleform_GFx_AS3_ArrayBase_Every(&apArg1->m40, apArg3, apArg4, apArg1);
+    apArg2->m0 = Scaleform_GFx_AS3_ArrayBase_Every(&m40, apArg3, apArg4, this);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3every
 
@@ -15869,6 +15872,7 @@ struct Vector_object
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
+    void AS3every(Object2* apArg2, void* apArg3, void* apArg4);
 };
 
 struct Object2
@@ -15878,9 +15882,9 @@ struct Object2
 
 unsigned char Scaleform_GFx_AS3_ArrayBase_Every(void*, void*, void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3every(Vector_object* apArg1, Object2* apArg2, void* apArg3, void* apArg4)
+void Vector_object::AS3every(Object2* apArg2, void* apArg3, void* apArg4)
 {
-    apArg2->m0 = Scaleform_GFx_AS3_ArrayBase_Every(&apArg1->m40, apArg3, apArg4, apArg1);
+    apArg2->m0 = Scaleform_GFx_AS3_ArrayBase_Every(&m40, apArg3, apArg4, this);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3every
 
@@ -15893,6 +15897,7 @@ struct Vector_uint
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
+    void AS3every(Object2* apArg2, void* apArg3, void* apArg4);
 };
 
 struct Object2
@@ -15902,9 +15907,9 @@ struct Object2
 
 unsigned char Scaleform_GFx_AS3_ArrayBase_Every(void*, void*, void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_AS3every(Vector_uint* apArg1, Object2* apArg2, void* apArg3, void* apArg4)
+void Vector_uint::AS3every(Object2* apArg2, void* apArg3, void* apArg4)
 {
-    apArg2->m0 = Scaleform_GFx_AS3_ArrayBase_Every(&apArg1->m40, apArg3, apArg4, apArg1);
+    apArg2->m0 = Scaleform_GFx_AS3_ArrayBase_Every(&m40, apArg3, apArg4, this);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_AS3every
 
@@ -16376,13 +16381,14 @@ struct Vector_object
 {
     uint8_t pad0[0x40];
     unsigned char m40;
+    void AS3indexOf();
 };
 
 void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_IndexOf(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3indexOf(Vector_object* apArg1)
+void Vector_object::AS3indexOf()
 {
-    Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_IndexOf(&apArg1->m40);
+    Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_IndexOf(&m40);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3indexOf
 
@@ -16847,13 +16853,14 @@ struct Vector_object
 {
     uint8_t pad0[0x40];
     unsigned char m40;
+    void AS3lastIndexOf();
 };
 
 void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_LastIndexOf(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3lastIndexOf(Vector_object* apArg1)
+void Vector_object::AS3lastIndexOf()
 {
-    Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_LastIndexOf(&apArg1->m40);
+    Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_LastIndexOf(&m40);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3lastIndexOf
 
@@ -17163,13 +17170,14 @@ struct Vector_String
 {
     uint8_t pad0[0x40];
     unsigned char m40;
+    void AS3pop();
 };
 
 void Scaleform_GFx_AS3_VectorBase_Pop_Ptr(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3pop(Vector_String* apArg1)
+void Vector_String::AS3pop()
 {
-    Scaleform_GFx_AS3_VectorBase_Pop_Ptr(&apArg1->m40);
+    Scaleform_GFx_AS3_VectorBase_Pop_Ptr(&m40);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3pop
 
@@ -17183,13 +17191,14 @@ struct Vector_double
 {
     uint8_t pad0[0x40];
     unsigned char m40;
+    void AS3pop();
 };
 
 void Scaleform_GFx_AS3_VectorBase_double_Pop_double(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3pop(Vector_double* apArg1)
+void Vector_double::AS3pop()
 {
-    Scaleform_GFx_AS3_VectorBase_double_Pop_double(&apArg1->m40);
+    Scaleform_GFx_AS3_VectorBase_double_Pop_double(&m40);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3pop
 
@@ -17203,13 +17212,14 @@ struct Vector_int
 {
     uint8_t pad0[0x40];
     unsigned char m40;
+    void AS3pop();
 };
 
 void Scaleform_GFx_AS3_VectorBase_long_Pop_long(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3pop(Vector_int* apArg1)
+void Vector_int::AS3pop()
 {
-    Scaleform_GFx_AS3_VectorBase_long_Pop_long(&apArg1->m40);
+    Scaleform_GFx_AS3_VectorBase_long_Pop_long(&m40);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3pop
 
@@ -17223,13 +17233,14 @@ struct Vector_object
 {
     uint8_t pad0[0x40];
     unsigned char m40;
+    void AS3pop();
 };
 
 void Scaleform_GFx_AS3_VectorBase_Pop_Value(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3pop(Vector_object* apArg1)
+void Vector_object::AS3pop()
 {
-    Scaleform_GFx_AS3_VectorBase_Pop_Value(&apArg1->m40);
+    Scaleform_GFx_AS3_VectorBase_Pop_Value(&m40);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3pop
 
@@ -17243,13 +17254,14 @@ struct Vector_uint
 {
     uint8_t pad0[0x40];
     unsigned char m40;
+    void AS3pop();
 };
 
 void Scaleform_GFx_AS3_VectorBase_unsigned_long_Pop_unsigned_long(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_AS3pop(Vector_uint* apArg1)
+void Vector_uint::AS3pop()
 {
-    Scaleform_GFx_AS3_VectorBase_unsigned_long_Pop_unsigned_long(&apArg1->m40);
+    Scaleform_GFx_AS3_VectorBase_unsigned_long_Pop_unsigned_long(&m40);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_AS3pop
 
@@ -17367,15 +17379,16 @@ struct Vector_String
 {
     uint8_t pad0[0x58];
     unsigned char m58; // +0x58
+    void AS3reverse(void* apArg2);
 };
 
 void Scaleform_Alg_ReverseArray_Ptr(void*, void*);
 void Scaleform_GFx_AS3_SPtr_SetPtr_Vector_String(void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3reverse(Vector_String* apArg1, void* apArg2)
+void Vector_String::AS3reverse(void* apArg2)
 {
-    Scaleform_Alg_ReverseArray_Ptr(&apArg1->m58, apArg2);
-    Scaleform_GFx_AS3_SPtr_SetPtr_Vector_String(apArg2, apArg1);
+    Scaleform_Alg_ReverseArray_Ptr(&m58, apArg2);
+    Scaleform_GFx_AS3_SPtr_SetPtr_Vector_String(apArg2, this);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3reverse
 
@@ -17501,15 +17514,16 @@ struct Vector_object
 {
     uint8_t pad0[0x58];
     unsigned char m58; // +0x58
+    void AS3reverse(void* apArg2);
 };
 
 void Scaleform_Alg_ReverseArray_AS3(void*, void*);
 void Scaleform_GFx_AS3_SPtr_SetPtr_Vector_object(void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3reverse(Vector_object* apArg1, void* apArg2)
+void Vector_object::AS3reverse(void* apArg2)
 {
-    Scaleform_Alg_ReverseArray_AS3(&apArg1->m58, apArg2);
-    Scaleform_GFx_AS3_SPtr_SetPtr_Vector_object(apArg2, apArg1);
+    Scaleform_Alg_ReverseArray_AS3(&m58, apArg2);
+    Scaleform_GFx_AS3_SPtr_SetPtr_Vector_object(apArg2, this);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3reverse
 
@@ -17580,13 +17594,14 @@ struct Vector_String
 {
     uint8_t pad0[0x40];
     unsigned char m40;
+    void AS3shift();
 };
 
 void Scaleform_GFx_AS3_VectorBase_Shift_Ptr(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3shift(Vector_String* apArg1)
+void Vector_String::AS3shift()
 {
-    Scaleform_GFx_AS3_VectorBase_Shift_Ptr(&apArg1->m40);
+    Scaleform_GFx_AS3_VectorBase_Shift_Ptr(&m40);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3shift
 
@@ -17600,13 +17615,14 @@ struct Vector_double
 {
     uint8_t pad0[0x40];
     unsigned char m40;
+    void AS3shift();
 };
 
 void Scaleform_GFx_AS3_VectorBase_double_Shift_double(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3shift(Vector_double* apArg1)
+void Vector_double::AS3shift()
 {
-    Scaleform_GFx_AS3_VectorBase_double_Shift_double(&apArg1->m40);
+    Scaleform_GFx_AS3_VectorBase_double_Shift_double(&m40);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3shift
 
@@ -17620,13 +17636,14 @@ struct Vector_int
 {
     uint8_t pad0[0x40];
     unsigned char m40;
+    void AS3shift();
 };
 
 void Scaleform_GFx_AS3_VectorBase_long_Shift_long(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3shift(Vector_int* apArg1)
+void Vector_int::AS3shift()
 {
-    Scaleform_GFx_AS3_VectorBase_long_Shift_long(&apArg1->m40);
+    Scaleform_GFx_AS3_VectorBase_long_Shift_long(&m40);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3shift
 
@@ -17640,13 +17657,14 @@ struct Vector_object
 {
     uint8_t pad0[0x40];
     unsigned char m40;
+    void AS3shift();
 };
 
 void Scaleform_GFx_AS3_VectorBase_Shift_Value(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3shift(Vector_object* apArg1)
+void Vector_object::AS3shift()
 {
-    Scaleform_GFx_AS3_VectorBase_Shift_Value(&apArg1->m40);
+    Scaleform_GFx_AS3_VectorBase_Shift_Value(&m40);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3shift
 
@@ -17660,13 +17678,14 @@ struct Vector_uint
 {
     uint8_t pad0[0x40];
     unsigned char m40;
+    void AS3shift();
 };
 
 void Scaleform_GFx_AS3_VectorBase_unsigned_long_Shift_unsigned_long(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_AS3shift(Vector_uint* apArg1)
+void Vector_uint::AS3shift()
 {
-    Scaleform_GFx_AS3_VectorBase_unsigned_long_Shift_unsigned_long(&apArg1->m40);
+    Scaleform_GFx_AS3_VectorBase_unsigned_long_Shift_unsigned_long(&m40);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_AS3shift
 
@@ -17842,6 +17861,7 @@ struct Vector_String
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
+    void AS3some(Object2* apArg2, void* apArg3, void* apArg4);
 };
 
 struct Object2
@@ -17851,9 +17871,9 @@ struct Object2
 
 unsigned char Scaleform_GFx_AS3_ArrayBase_Some(void*, void*, void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3some(Vector_String* apArg1, Object2* apArg2, void* apArg3, void* apArg4)
+void Vector_String::AS3some(Object2* apArg2, void* apArg3, void* apArg4)
 {
-    apArg2->m0 = Scaleform_GFx_AS3_ArrayBase_Some(&apArg1->m40, apArg3, apArg4, apArg1);
+    apArg2->m0 = Scaleform_GFx_AS3_ArrayBase_Some(&m40, apArg3, apArg4, this);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3some
 
@@ -17866,6 +17886,7 @@ struct Vector_double
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
+    void AS3some(Object2* apArg2, void* apArg3, void* apArg4);
 };
 
 struct Object2
@@ -17875,9 +17896,9 @@ struct Object2
 
 unsigned char Scaleform_GFx_AS3_ArrayBase_Some(void*, void*, void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3some(Vector_double* apArg1, Object2* apArg2, void* apArg3, void* apArg4)
+void Vector_double::AS3some(Object2* apArg2, void* apArg3, void* apArg4)
 {
-    apArg2->m0 = Scaleform_GFx_AS3_ArrayBase_Some(&apArg1->m40, apArg3, apArg4, apArg1);
+    apArg2->m0 = Scaleform_GFx_AS3_ArrayBase_Some(&m40, apArg3, apArg4, this);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3some
 
@@ -17890,6 +17911,7 @@ struct Vector_int
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
+    void AS3some(Object2* apArg2, void* apArg3, void* apArg4);
 };
 
 struct Object2
@@ -17899,9 +17921,9 @@ struct Object2
 
 unsigned char Scaleform_GFx_AS3_ArrayBase_Some(void*, void*, void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3some(Vector_int* apArg1, Object2* apArg2, void* apArg3, void* apArg4)
+void Vector_int::AS3some(Object2* apArg2, void* apArg3, void* apArg4)
 {
-    apArg2->m0 = Scaleform_GFx_AS3_ArrayBase_Some(&apArg1->m40, apArg3, apArg4, apArg1);
+    apArg2->m0 = Scaleform_GFx_AS3_ArrayBase_Some(&m40, apArg3, apArg4, this);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3some
 
@@ -17914,6 +17936,7 @@ struct Vector_object
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
+    void AS3some(Object2* apArg2, void* apArg3, void* apArg4);
 };
 
 struct Object2
@@ -17923,9 +17946,9 @@ struct Object2
 
 unsigned char Scaleform_GFx_AS3_ArrayBase_Some(void*, void*, void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3some(Vector_object* apArg1, Object2* apArg2, void* apArg3, void* apArg4)
+void Vector_object::AS3some(Object2* apArg2, void* apArg3, void* apArg4)
 {
-    apArg2->m0 = Scaleform_GFx_AS3_ArrayBase_Some(&apArg1->m40, apArg3, apArg4, apArg1);
+    apArg2->m0 = Scaleform_GFx_AS3_ArrayBase_Some(&m40, apArg3, apArg4, this);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3some
 
@@ -17938,6 +17961,7 @@ struct Vector_uint
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
+    void AS3some(Object2* apArg2, void* apArg3, void* apArg4);
 };
 
 struct Object2
@@ -17947,9 +17971,9 @@ struct Object2
 
 unsigned char Scaleform_GFx_AS3_ArrayBase_Some(void*, void*, void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_AS3some(Vector_uint* apArg1, Object2* apArg2, void* apArg3, void* apArg4)
+void Vector_uint::AS3some(Object2* apArg2, void* apArg3, void* apArg4)
 {
-    apArg2->m0 = Scaleform_GFx_AS3_ArrayBase_Some(&apArg1->m40, apArg3, apArg4, apArg1);
+    apArg2->m0 = Scaleform_GFx_AS3_ArrayBase_Some(&m40, apArg3, apArg4, this);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_AS3some
 
@@ -18380,11 +18404,12 @@ ASString* Scaleform_GFx_AS3_ArrayBase_ToString(const ArrayBase_x* ab, ASString* 
 struct ArrayBase_x { char b; };
 struct Vector_String {
     char pad[0x28]; Vm_x* vm28; char pad2[0x40 - 0x30]; ArrayBase_x V;
+    void AS3toString(ASString* result);
 };
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3toString(Vector_String* self, ASString* result)
+void Vector_String::AS3toString(ASString* result)
 {
     ASString tmp;
-    ASString* r = Scaleform_GFx_AS3_ArrayBase_ToString(&self->V, &tmp, (const ASString*)(self->vm28->h->h + 0x70));
+    ASString* r = Scaleform_GFx_AS3_ArrayBase_ToString(&V, &tmp, (const ASString*)(vm28->h->h + 0x70));
     ASStringNode* n = r->pNode;
     n->RefCount++;
     ASStringNode* old = result->pNode;
@@ -18407,11 +18432,12 @@ ASString* Scaleform_GFx_AS3_ArrayBase_ToString(const ArrayBase_x* ab, ASString* 
 struct ArrayBase_x { char b; };
 struct Vector_int {
     char pad[0x28]; Vm_x* vm28; char pad2[0x40 - 0x30]; ArrayBase_x V;
+    void AS3toString(ASString* result);
 };
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3toString(Vector_int* self, ASString* result)
+void Vector_int::AS3toString(ASString* result)
 {
     ASString tmp;
-    ASString* r = Scaleform_GFx_AS3_ArrayBase_ToString(&self->V, &tmp, (const ASString*)(self->vm28->h->h + 0x70));
+    ASString* r = Scaleform_GFx_AS3_ArrayBase_ToString(&V, &tmp, (const ASString*)(vm28->h->h + 0x70));
     ASStringNode* n = r->pNode;
     n->RefCount++;
     ASStringNode* old = result->pNode;
@@ -19773,6 +19799,7 @@ struct Vector_object
     void* m28; // +0x28
     uint8_t pad30[0x10];
     unsigned char m40; // +0x40
+    void AppendCoerce(void* apArg2);
 };
 
 struct Object2
@@ -19790,9 +19817,9 @@ struct Object3
 Object2* Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All_2(void*, void*);
 void Scaleform_GFx_AS3_ArrayBase_AppendCoerce_Value(void*, void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AppendCoerce(Vector_object* apArg1, void* apArg2)
+void Vector_object::AppendCoerce(void* apArg2)
 {
-    Scaleform_GFx_AS3_ArrayBase_AppendCoerce_Value(&apArg1->m40, apArg2, ((Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All_2(apArg1->m28, apArg2))->m28)->md0);
+    Scaleform_GFx_AS3_ArrayBase_AppendCoerce_Value(&m40, apArg2, ((Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All_2(m28, apArg2))->m28)->md0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AppendCoerce
 

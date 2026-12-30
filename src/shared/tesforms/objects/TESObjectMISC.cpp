@@ -1159,21 +1159,22 @@ struct TESObjectMISC {
     uint32_t iFormID;      // +0x14
     char pad018[2];
     uint8_t cFormType;     // +0x1a
+    void SetDefaultMod(void* arg);
 };
 
 // Feeds the object's id into the table until the table accepts it.  src: reasoned name
-void TESObjectMISC_SetDefaultMod(TESObjectMISC* self, void* arg)
+void TESObjectMISC::SetDefaultMod(void* arg)
 {
-    if (self->cFormType != 0x23)
+    if (cFormType != 0x23)
         return;
-    bool enabled = ((self->iFormFlags >> 7) & 1) != 0;
+    bool enabled = ((iFormFlags >> 7) & 1) != 0;
     if (!enabled)
         return;
     if (!arg)
         return;
 
     uint32_t outB;
-    uint32_t id = self->iFormID;
+    uint32_t id = iFormID;
     LookupField value;
     LookupField key;
     value.value = id;

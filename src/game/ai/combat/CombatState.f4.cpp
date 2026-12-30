@@ -2643,15 +2643,16 @@ struct CombatEventSource {
         }
         return found;
     }
+    bool IsRegistered(void* argument);
 };
 
-bool CombatEventSource_IsRegistered_CombatNewThreatEvent(CombatEventSource* table, void* argument)
+bool CombatEventSource::IsRegistered(void* argument)
 {
-    ScopedSpinLock guard(&table->lock);
+    ScopedSpinLock guard(&lock);
     uint32_t key = CombatEventT_CombatNewThreatEvent_uiEventID;
     bool result = false;
     void* value;
-    if (table->GetAt(key, value)) {
+    if (GetAt(key, value)) {
         result = IsInArray_CombatDelegateBase(value, argument);
     }
     return result;
@@ -2727,15 +2728,16 @@ struct CombatEventSource {
         }
         return found;
     }
+    bool IsRegistered(void* argument);
 };
 
-bool CombatEventSource_IsRegistered_CombatUnreachableTargetAddedEvent(CombatEventSource* table, void* argument)
+bool CombatEventSource::IsRegistered(void* argument)
 {
-    ScopedSpinLock guard(&table->lock);
+    ScopedSpinLock guard(&lock);
     uint32_t key = CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
     bool result = false;
     void* value;
-    if (table->GetAt(key, value)) {
+    if (GetAt(key, value)) {
         result = IsInArray_CombatDelegateBase(value, argument);
     }
     return result;

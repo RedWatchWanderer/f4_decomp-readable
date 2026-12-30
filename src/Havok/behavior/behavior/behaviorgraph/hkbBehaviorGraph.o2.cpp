@@ -497,12 +497,13 @@ struct hkbBehaviorGraph {
     int m_mirroredExternalIdCount; // +0xb0
     unsigned char padB4[0x1c];    // +0xb4 .. +0xcf
     hkbBehaviorGraph* m_template; // +0xd0
+    int getMirroredExternalEventId(int externalEventId) const;
 };
 
 // src: PC_PDB_2019 0x14173cf60
-int hkbBehaviorGraph_getMirroredExternalEventId(const hkbBehaviorGraph* self, int externalEventId)
+int hkbBehaviorGraph::getMirroredExternalEventId(int externalEventId) const
 {
-    const hkbBehaviorGraph* graph = self->m_template != 0 ? self->m_template : self;
+    const hkbBehaviorGraph* graph = m_template != 0 ? m_template : this;
     if (graph->m_mirroredExternalIdCount != 0) {
         return graph->m_mirroredExternalIdMap[externalEventId];
     }
@@ -913,6 +914,7 @@ struct hkbBehaviorGraph
 {
     uint8_t pad0[0xe8];
     void* m_globalTransitionData; // +0xe8
+    void setGlobalTransitionData(void* apArg2);
 };
 
 struct HkReferencedObject
@@ -958,17 +960,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbBehaviorGraph_setGlobalTransitionData(hkbBehaviorGraph* apArg1, void* apArg2)
+void hkbBehaviorGraph::setGlobalTransitionData(void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->m_globalTransitionData != 0)
+    if (m_globalTransitionData != 0)
     {
-        HkRemoveReference(apArg1->m_globalTransitionData);
+        HkRemoveReference(m_globalTransitionData);
     }
-    apArg1->m_globalTransitionData = apArg2;
+    m_globalTransitionData = apArg2;
 }
 }   // namespace ns_hkbBehaviorGraph_setGlobalTransitionData
 
@@ -980,12 +982,13 @@ struct hkbBehaviorGraph
 {
     uint8_t pad0[0xe8];
     void* m_globalTransitionData; // +0xe8
+    void* getGlobalTransitionData();
 };
 
 
-void* hkbBehaviorGraph_getGlobalTransitionData(hkbBehaviorGraph* apArg1)
+void* hkbBehaviorGraph::getGlobalTransitionData()
 {
-    return apArg1->m_globalTransitionData;
+    return m_globalTransitionData;
 }
 }   // namespace ns_hkbBehaviorGraph_getGlobalTransitionData
 
@@ -1049,18 +1052,19 @@ struct hkbBehaviorGraph {
     Object count;
     uint8_t unk9c[0x10c];
     uint16_t m_nextUniqueId;
+    uint16_t getUniqueIdForTransitionEffect();
 };
 
-uint16_t hkbBehaviorGraph_getUniqueIdForTransitionEffect(hkbBehaviorGraph* stack)
+uint16_t hkbBehaviorGraph::getUniqueIdForTransitionEffect()
 {
-    if (stack->count.fast == 0) {
-        return stack->m_nextUniqueId++;
+    if (count.fast == 0) {
+        return m_nextUniqueId++;
     }
 
-    int index = stack->count.shared;
-    uint16_t* list = stack->m_uniqueIdPool_m_data;
+    int index = count.shared;
+    uint16_t* list = m_uniqueIdPool_m_data;
     uint16_t result = list[index - 1];
-    stack->count.shared = index - 1;
+    count.shared = index - 1;
     return result;
 }
 }   // namespace ns_hkbBehaviorGraph_getUniqueIdForTransitionEffect

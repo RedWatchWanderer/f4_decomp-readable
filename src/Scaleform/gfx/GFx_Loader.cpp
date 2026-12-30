@@ -763,12 +763,13 @@ struct Loader
             return Scaleform_GFx_LoaderImpl_GetMovieInfo(target, name, a, b, flags | extra);
         return 0;
     }
+    uint8_t GetMovieInfo(const char* name, void* a, void* b, uint32_t extra);
 };
 
-uint8_t Scaleform_GFx_Loader_GetMovieInfo(Loader* self, const char* name, void* a, void* b, uint32_t extra)
+uint8_t Loader::GetMovieInfo(const char* name, void* a, void* b, uint32_t extra)
 {
     if (name && *name && a)
-        return self->Send(name, a, b, extra);
+        return Send(name, a, b, extra);
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_Loader_GetMovieInfo
@@ -792,12 +793,13 @@ struct DataDesc;
 struct DataDesc
 {
 	unsigned __int64 u0;
+    unsigned __int64 GetSize();
 };
 
-unsigned __int64 Scaleform_String_DataDesc_GetSize(DataDesc* apThis)
+unsigned __int64 DataDesc::GetSize()
 {
 
-	return apThis->u0 & 0x7fffffffffffffff;
+	return u0 & 0x7fffffffffffffff;
 }
 }   // namespace ns_Scaleform_String_DataDesc_GetSize
 

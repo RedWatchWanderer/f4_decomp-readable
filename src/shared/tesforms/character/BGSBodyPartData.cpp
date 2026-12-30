@@ -641,6 +641,7 @@ struct BGSBodyPartData
 {
     uint8_t registryState[0x58];
     BGSBodyPart* categories[26];
+    void AddBodyPart(BGSBodyPart* data);
 };
 
 struct MemoryManager;
@@ -651,14 +652,14 @@ void BGSBodyPart_dtor(BGSBodyPart* data);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-void BGSBodyPartData_AddBodyPart(BGSBodyPartData* registry, BGSBodyPart* data)
+void BGSBodyPartData::AddBodyPart(BGSBodyPart* data)
 {
     if (data)
     {
         const uint32_t category = data->Data_cType;
         if (category <= 25)
         {
-            BGSBodyPart* previous = registry->categories[category];
+            BGSBodyPart* previous = categories[category];
             if (previous)
             {
                 BGSBodyPart_dtor(previous);
@@ -668,7 +669,7 @@ void BGSBodyPartData_AddBodyPart(BGSBodyPartData* registry, BGSBodyPart* data)
                 }
                 MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, false);
             }
-            registry->categories[category] = data;
+            categories[category] = data;
         }
     }
 }
@@ -1263,11 +1264,12 @@ struct BGSBodyPart
 	char pad00[0x114];
 	unsigned char ucLow : 2;
 	unsigned char ucField : 1;
+    bool IsHitReactionDefault() const;
 };
 
-bool BGSBodyPart_IsHitReactionDefault(const BGSBodyPart* apThis)
+bool BGSBodyPart::IsHitReactionDefault() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_BGSBodyPart_IsHitReactionDefault
 
@@ -1278,11 +1280,12 @@ struct BGSBodyPart
 	char pad00[0x114];
 	unsigned char ucLow : 1;
 	unsigned char ucField : 1;
+    bool IsHitReactionEnabled() const;
 };
 
-bool BGSBodyPart_IsHitReactionEnabled(const BGSBodyPart* apThis)
+bool BGSBodyPart::IsHitReactionEnabled() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_BGSBodyPart_IsHitReactionEnabled
 
@@ -1293,10 +1296,11 @@ struct BGSBodyPart {
     uint64_t TargetName;
     uint64_t HitReactionVariablePrefix;
     uint8_t unk18;
+    void* QHitReactionData();
 };
 
-void* BGSBodyPart_QHitReactionData(BGSBodyPart* self) {
-    return &self->unk18;
+void* BGSBodyPart::QHitReactionData() {
+    return &unk18;
 }
 }   // namespace ns_BGSBodyPart_QHitReactionData
 

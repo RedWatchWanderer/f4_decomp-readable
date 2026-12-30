@@ -100,14 +100,15 @@ struct hkaPose
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
+    void* getSyncedPoseLocalSpace();
 };
 
 void hkaPose_syncLocalSpace(void*);
 
-void* hkaPose_getSyncedPoseLocalSpace(hkaPose* apArg1)
+void* hkaPose::getSyncedPoseLocalSpace()
 {
-    hkaPose_syncLocalSpace(apArg1);
-    return &apArg1->m8;
+    hkaPose_syncLocalSpace(this);
+    return &m8;
 }
 }   // namespace ns_hkaPose_getSyncedPoseLocalSpace
 
@@ -119,14 +120,15 @@ struct hkaPose
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void* getSyncedPoseModelSpace();
 };
 
 void hkaPose_syncModelSpace(void*);
 
-void* hkaPose_getSyncedPoseModelSpace(hkaPose* apArg1)
+void* hkaPose::getSyncedPoseModelSpace()
 {
-    hkaPose_syncModelSpace(apArg1);
-    return &apArg1->m18;
+    hkaPose_syncModelSpace(this);
+    return &m18;
 }
 }   // namespace ns_hkaPose_getSyncedPoseModelSpace
 

@@ -129,13 +129,14 @@ struct CombatPath
 struct CombatBehaviorPursueTarget
 {
 	CombatPath* path; // NiPointer<CombatPath> spPath, src: PDB 1.10.155
+    void Update();
 };
 
 // src: PDB 1.10.155 (CombatBehaviorPursueTarget::Update)
-void CombatBehaviorPursueTarget_Update(CombatBehaviorPursueTarget* self)
+void CombatBehaviorPursueTarget::Update()
 {
-	self->path->Update();
-	if ((unsigned int)(self->path->eState - 1) > 3)
+	path->Update();
+	if ((unsigned int)(path->eState - 1) > 3)
 	{
 		extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 		CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
@@ -154,17 +155,18 @@ struct BGSLoadFormBuffer {
 
 struct CombatBehaviorPursueTarget {
     BGSLoadFormBuffer* spPath;       // +0x00
+    void LoadGame(BGSLoadFormBuffer* p);
 };
 
 extern "C" BGSLoadFormBuffer* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadFormBuffer*);
 
-void CombatBehaviorPursueTarget_LoadGame(CombatBehaviorPursueTarget* self, BGSLoadFormBuffer* p)
+void CombatBehaviorPursueTarget::LoadGame(BGSLoadFormBuffer* p)
 {
     BGSLoadFormBuffer* np = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(p);
-    BGSLoadFormBuffer* old = self->spPath;
+    BGSLoadFormBuffer* old = spPath;
     if (old == np) return;
     if (np) _InterlockedIncrement(&np->ref);
-    self->spPath = np;
+    spPath = np;
     if (old) {
         if (_InterlockedDecrement(&old->ref) == 0)
             old->slot1();
@@ -1039,14 +1041,15 @@ struct CombatBehaviorStack {
     uint8_t* pBuffer;       // 00
     uint32_t uiBufferSize;   // 08
     uint32_t uiSize;       // 0C
+    void Deallocate();
 };
 
 // src: the function's name is not known. Pops the stack's last 8-byte element: releases its pointer and shrinks the
 // size.
-void CombatBehaviorStack_Deallocate_CombatBehaviorPursueTarget(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement8*>(stack->pBuffer + static_cast<uint32_t>(stack->uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
-    stack->uiSize -= sizeof(PopStackElement8);
+    reinterpret_cast<PopStackElement8*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
+    uiSize -= sizeof(PopStackElement8);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorPursueTarget
 

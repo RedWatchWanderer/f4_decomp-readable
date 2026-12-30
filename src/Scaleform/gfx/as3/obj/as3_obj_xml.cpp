@@ -8060,30 +8060,31 @@ struct Value
     uint8_t unk04[0x0C];
     void* firstArgument;
     void* secondArgument;
+    void Pick(void* firstArgument);
 };
 
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* state, void* argument);
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* state, void* argument);
 
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_Namespace(Value* state, void* firstArgument)
+void Value::Pick(void* firstArgument)
 {
-    uint32_t flags = state->flags;
+    uint32_t flags = this->flags;
     void* argument = firstArgument;
 
     if ((int32_t)(flags & 0x1F) > 9)
     {
         uint8_t bit = (uint8_t)(flags >> 9);
         if ((bit & 1) != 0)
-            Scaleform_GFx_AS3_Value_ReleaseWeakRef(state, argument);
+            Scaleform_GFx_AS3_Value_ReleaseWeakRef(this, argument);
         else
-            Scaleform_GFx_AS3_Value_ReleaseInternal(state, argument);
+            Scaleform_GFx_AS3_Value_ReleaseInternal(this, argument);
     }
 
     struct { void* first; void* second; } pair;
     pair.first = argument;
-    state->flags &= 0xFFFFFFEB;
-    state->flags |= 0xB;
-    *(decltype(pair)*)&state->firstArgument = pair;
+    this->flags &= 0xFFFFFFEB;
+    this->flags |= 0xB;
+    *(decltype(pair)*)&this->firstArgument = pair;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_Namespace
 
@@ -8201,21 +8202,22 @@ struct Value
     unsigned int Flags;
     ValueExtra Bonus;
     VU value;
+    void Pick(void* pObject);
 };
 
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* pValue);   // ReleaseInternal
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* pValue);   // ReleaseWeakRef
 
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_ThunkFunction(Value* thisPtr, void* pObject)
+void Value::Pick(void* pObject)
 {
-    unsigned int flags = thisPtr->Flags;
+    unsigned int flags = Flags;
     if (static_cast<int>(flags & 0x1F) > 9)
     {
         unsigned char weakRef = static_cast<unsigned char>(flags >> 9);
         if ((weakRef & 1) != 0)
-            Scaleform_GFx_AS3_Value_ReleaseWeakRef(thisPtr);
+            Scaleform_GFx_AS3_Value_ReleaseWeakRef(this);
         else
-            Scaleform_GFx_AS3_Value_ReleaseInternal(thisPtr);
+            Scaleform_GFx_AS3_Value_ReleaseInternal(this);
     }
 
     VU scratch;
@@ -8223,9 +8225,9 @@ void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_ThunkFunction(Valu
     ValueStruct payload;
     payload._1.VPtr = pObject;
     payload._2 = pScratch->VS._2;
-    thisPtr->Flags &= ~0x10u;
-    thisPtr->Flags |= 0xFu;
-    thisPtr->value.VS = payload;
+    Flags &= ~0x10u;
+    Flags |= 0xFu;
+    value.VS = payload;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_ThunkFunction
 

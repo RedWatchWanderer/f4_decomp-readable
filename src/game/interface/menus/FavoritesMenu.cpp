@@ -4057,15 +4057,16 @@ namespace ns_BGSLoadGameBuffer_LoadFormID_BGSConstructibleObject {
 struct BGSLoadGameBuffer
 {
     bool BGSLoadGameBuffer_LoadFormID(uint32_t* formID); // reads a form ID
+    bool LoadFormID(BGSConstructibleObject** object);
 };
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID); // looks a form up by ID
 
 // Reads a form ID and resolves it to a constructible object; returns whether the read succeeded.
-bool BGSLoadGameBuffer_LoadFormID_BGSConstructibleObject(BGSLoadGameBuffer* reader, BGSConstructibleObject** object)
+bool BGSLoadGameBuffer::LoadFormID(BGSConstructibleObject** object)
 {
     uint32_t formID = 0;
-    bool result = reader->BGSLoadGameBuffer_LoadFormID(&formID);
+    bool result = BGSLoadGameBuffer_LoadFormID(&formID);
     *object = dynamic_cast<BGSConstructibleObject*>(TESForm_GetFormByNumericID(formID));
     return result;
 }

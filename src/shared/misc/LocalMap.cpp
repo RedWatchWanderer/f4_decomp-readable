@@ -183,12 +183,13 @@ struct LocalMapCamera
 {
     char pad00[0x50];
     DefaultState* spDefaultState;
+    void SetInitialPosition(const Point3* source);
 };
 
 // Copies a position onto the holder's point, lifting z by the stored offset.
-void LocalMapCamera_SetInitialPosition(LocalMapCamera* holder, const Point3* source)
+void LocalMapCamera::SetInitialPosition(const Point3* source)
 {
-    DefaultState* point = holder->spDefaultState;
+    DefaultState* point = spDefaultState;
     __m128 x = _mm_load_ss(&source->x);
     float z = fMapLocalHeight_G_uValue_str + source->z;
     float y = source->y;
@@ -211,11 +212,12 @@ struct LocalMapCamera
 {
     uint8_t unknown000[0x50];
     DefaultState* spDefaultState;
+    void FocusOnPosition(const Vector3* source);
 };
 
-void LocalMapCamera_FocusOnPosition(LocalMapCamera* object, const Vector3* source)
+void LocalMapCamera::FocusOnPosition(const Vector3* source)
 {
-    DefaultState* offset010 = object->spDefaultState;
+    DefaultState* offset010 = spDefaultState;
     float dz = source->z - offset010->position.z;
     float dx = source->x - offset010->position.x;
     float dy = source->y - offset010->position.y;
@@ -414,6 +416,7 @@ struct LocalMapCamera
 {
 	char pad00[0x50];
 	DefaultState* spDefaultState;
+    void SetMinFrustum(float afArg1, float afArg2);
 };
 
 struct DefaultState
@@ -423,10 +426,10 @@ struct DefaultState
 	float fMinFrustumHalfHeight;
 };
 
-void LocalMapCamera_SetMinFrustum(LocalMapCamera* apThis, float afArg1, float afArg2)
+void LocalMapCamera::SetMinFrustum(float afArg1, float afArg2)
 {
-	DefaultState* p502 = apThis->spDefaultState;
-	apThis->spDefaultState->fMinFrustumHalfWidth = afArg1 * 0.5f;
+	DefaultState* p502 = spDefaultState;
+	spDefaultState->fMinFrustumHalfWidth = afArg1 * 0.5f;
 	p502->fMinFrustumHalfHeight = afArg2 * 0.5f;
 }
 }   // namespace ns_LocalMapCamera_SetMinFrustum
@@ -527,6 +530,7 @@ struct LocalMapRenderer
     NiPoint3 CameraMinExtent;    // +0x1e4
     uint8_t pad1f0[0xb8];
     NiNode* spFogOfWarOverlay;   // +0x2a8
+    void SetupFogOfWar();
 };
 
 extern void* tes_2;
@@ -536,19 +540,19 @@ __declspec(noalias) int BuildOverlayFunctor_operator_call(BuildOverlayFunctor*, 
 NiNode* NiNode_ctor(void*, int);
 void* NiAVObject_Update(void*, void*);
 
-void LocalMapRenderer_SetupFogOfWar(LocalMapRenderer* apThis)
+void LocalMapRenderer::SetupFogOfWar()
 {
-    if (apThis->spFogOfWarOverlay != 0)
+    if (spFogOfWarOverlay != 0)
         return;
 
     void* mem = MemoryManager::Instance().Allocate(0x140, 0x10, true);
     NiNode* node = mem != 0 ? NiNode_ctor(mem, 0) : 0;
-    NiNode* old = apThis->spFogOfWarOverlay;
+    NiNode* old = spFogOfWarOverlay;
     if (old != node)
     {
         if (node != 0)
             _InterlockedIncrement(&node->refCount);
-        apThis->spFogOfWarOverlay = node;
+        spFogOfWarOverlay = node;
         if (old != 0)
         {
             unsigned int count = (unsigned int)_InterlockedDecrement(&old->refCount);
@@ -557,7 +561,7 @@ void LocalMapRenderer_SetupFogOfWar(LocalMapRenderer* apThis)
         }
     }
 
-    NiNode* overlay = apThis->spFogOfWarOverlay;
+    NiNode* overlay = spFogOfWarOverlay;
     overlay->m_uiFlags |= 0x800;
     overlay->m_fBoundRadius = 1.0f;
 
@@ -565,12 +569,12 @@ void LocalMapRenderer_SetupFogOfWar(LocalMapRenderer* apThis)
     TESObjectCELL* cell = tes->currentCell;
     bool hasCell = cell != 0;
     BuildOverlayFunctor builder;
-    builder.pparent = apThis->spFogOfWarOverlay;
+    builder.pparent = spFogOfWarOverlay;
     builder.ussampleDensity = hasCell ? 0x20 : 0x10;
     if (hasCell)
     {
-        builder.minExtent = apThis->CameraMinExtent;
-        builder.maxExtent = apThis->CameraMaxExtent;
+        builder.minExtent = CameraMinExtent;
+        builder.maxExtent = CameraMaxExtent;
     }
     if (cell != 0)
     {
@@ -601,12 +605,12 @@ void LocalMapRenderer_SetupFogOfWar(LocalMapRenderer* apThis)
         }
     }
 
-    NiPoint3 translate = apThis->spFogOfWarOverlay->m_kLocal.m_Translate;
-    translate.z = (apThis->CameraMinExtent.z + apThis->CameraMaxExtent.z) * 0.5f;
-    apThis->spFogOfWarOverlay->m_kLocal.m_Translate = translate;
+    NiPoint3 translate = spFogOfWarOverlay->m_kLocal.m_Translate;
+    translate.z = (CameraMinExtent.z + CameraMaxExtent.z) * 0.5f;
+    spFogOfWarOverlay->m_kLocal.m_Translate = translate;
 
     NiUpdateData upd = { 0.0f, 0, 0, 0, 0 };
-    NiAVObject_Update(apThis->spFogOfWarOverlay, &upd);
+    NiAVObject_Update(spFogOfWarOverlay, &upd);
 }
 }   // namespace ns_LocalMapRenderer_SetupFogOfWar
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -2385,11 +2389,12 @@ struct BSDistantObjectInstanceRenderer
     uint64_t unk60;
     uint64_t unk68;
     uint8_t bEnabled;
+    void Enable(uint8_t value);
 };
 
-void BSDistantObjectInstanceRenderer_Enable(BSDistantObjectInstanceRenderer *self, uint8_t value)
+void BSDistantObjectInstanceRenderer::Enable(uint8_t value)
 {
-    self->bEnabled = value;
+    bEnabled = value;
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_Enable
 
@@ -2485,14 +2490,15 @@ struct ShadowSceneNode {
     uint32_t AverageLightPos_z;
     uint8_t cSceneGraphIndex;
     uint8_t bDisableLightUpdate;
+    uint8_t GetDisableLightUpdate() const;
 };
 
 static_assert(offsetof(ShadowSceneNode, bDisableLightUpdate) == 0x225, "byte field offset");
 
 // Returns the byte flag stored at offset 0x225 of the object.
-uint8_t ShadowSceneNode_GetDisableLightUpdate(const ShadowSceneNode* obj)
+uint8_t ShadowSceneNode::GetDisableLightUpdate() const
 {
-    return obj->bDisableLightUpdate;
+    return bDisableLightUpdate;
 }
 }   // namespace ns_ShadowSceneNode_GetDisableLightUpdate
 
@@ -3061,10 +3067,11 @@ struct NiCullingProcess {
     uint64_t unk08;
     uint64_t m_pkVisibleSet;
     void* m_pkCamera;
+    void SetCamera(void* value);
 };
 
-void NiCullingProcess_SetCamera(NiCullingProcess* self, void* value) {
-    self->m_pkCamera = value;
+void NiCullingProcess::SetCamera(void* value) {
+    m_pkCamera = value;
 }
 }   // namespace ns_NiCullingProcess_SetCamera
 
@@ -3073,9 +3080,10 @@ namespace ns_NiCullingProcess_SetCameraRelatedUpdates {
 struct NiCullingProcess {
     char m_pad[0x11c];
     unsigned char m_bCameraRelatedUpdates;
+    void SetCameraRelatedUpdates(unsigned char v);
 };
 
-void NiCullingProcess_SetCameraRelatedUpdates(NiCullingProcess* self, unsigned char v) { self->m_bCameraRelatedUpdates = v; }
+void NiCullingProcess::SetCameraRelatedUpdates(unsigned char v) { m_bCameraRelatedUpdates = v; }
 }   // namespace ns_NiCullingProcess_SetCameraRelatedUpdates
 
 // @f4 0x1401e0e60
@@ -3083,9 +3091,10 @@ namespace ns_BSCullingProcess_SetCullMode {
 struct BSCullingProcess {
     char m_pad[0x158];
     int kCullMode;
+    void SetCullMode(int v);
 };
 
-void BSCullingProcess_SetCullMode(BSCullingProcess* self, int v) { self->kCullMode = v; }
+void BSCullingProcess::SetCullMode(int v) { kCullMode = v; }
 }   // namespace ns_BSCullingProcess_SetCullMode
 
 // @f4 0x1401e0e70
@@ -3111,9 +3120,10 @@ namespace ns_ShadowSceneNode_SetDisableLightUpdate {
 struct ShadowSceneNode {
     char m_pad[0x225];
     unsigned char bDisableLightUpdate;
+    void SetDisableLightUpdate(unsigned char v);
 };
 
-void ShadowSceneNode_SetDisableLightUpdate(ShadowSceneNode* self, unsigned char v) { self->bDisableLightUpdate = v; }
+void ShadowSceneNode::SetDisableLightUpdate(unsigned char v) { bDisableLightUpdate = v; }
 }   // namespace ns_ShadowSceneNode_SetDisableLightUpdate
 
 // @f4 0x1401e0ea0
@@ -3121,9 +3131,10 @@ namespace ns_ImageSpaceEffect_SetDynamicResolution {
 struct ImageSpaceEffect {
     char m_pad[0xa8];
     unsigned char bUseDynamicResolution;
+    void SetDynamicResolution(unsigned char v);
 };
 
-void ImageSpaceEffect_SetDynamicResolution(ImageSpaceEffect* self, unsigned char v) { self->bUseDynamicResolution = v; }
+void ImageSpaceEffect::SetDynamicResolution(unsigned char v) { bUseDynamicResolution = v; }
 }   // namespace ns_ImageSpaceEffect_SetDynamicResolution
 
 // @f4 0x1401e0eb0
@@ -3148,6 +3159,7 @@ struct BuildOverlayFunctor
 	unsigned int maxExtent_x;
 	unsigned int maxExtent_y;
 	unsigned int maxExtent_z;
+    void SetExtents(NiPoint3* apArg1, Arg2* apArg2);
 };
 
 struct Arg2
@@ -3157,15 +3169,15 @@ struct Arg2
 	unsigned int u8;
 };
 
-void BuildOverlayFunctor_SetExtents(BuildOverlayFunctor* apThis, NiPoint3* apArg1, Arg2* apArg2)
+void BuildOverlayFunctor::SetExtents(NiPoint3* apArg1, Arg2* apArg2)
 {
-	apThis->minExtent_x = apArg1->x;
-	apThis->minExtent_y = apArg1->y;
-	apThis->minExtent_z = apArg1->z;
-	apThis->maxExtent_x = apArg2->u0;
-	apThis->maxExtent_y = apArg2->u4;
+	minExtent_x = apArg1->x;
+	minExtent_y = apArg1->y;
+	minExtent_z = apArg1->z;
+	maxExtent_x = apArg2->u0;
+	maxExtent_y = apArg2->u4;
 	unsigned int v0 = apArg2->u8;
-	apThis->maxExtent_z = v0;
+	maxExtent_z = v0;
 }
 }   // namespace ns_BuildOverlayFunctor_SetExtents
 
@@ -3400,12 +3412,13 @@ struct DefaultState
 	char pad00[0x44];
 	float fMinFrustumHalfWidth;
 	float fMinFrustumHalfHeight;
+    void SetMinFrustum(float afArg1, float afArg2);
 };
 
-void LocalMapCamera_DefaultState_SetMinFrustum(DefaultState* apThis, float afArg1, float afArg2)
+void DefaultState::SetMinFrustum(float afArg1, float afArg2)
 {
-	apThis->fMinFrustumHalfWidth = afArg1 * 0.5f;
-	apThis->fMinFrustumHalfHeight = afArg2 * 0.5f;
+	fMinFrustumHalfWidth = afArg1 * 0.5f;
+	fMinFrustumHalfHeight = afArg2 * 0.5f;
 }
 }   // namespace ns_LocalMapCamera_DefaultState_SetMinFrustum
 
@@ -3414,9 +3427,10 @@ namespace ns_BSShaderAccumulator_SetRenderMode {
 struct BSShaderAccumulator {
     char m_pad[0x560];
     int eRenderMode;
+    void SetRenderMode(int v);
 };
 
-void BSShaderAccumulator_SetRenderMode(BSShaderAccumulator* self, int v) { self->eRenderMode = v; }
+void BSShaderAccumulator::SetRenderMode(int v) { eRenderMode = v; }
 }   // namespace ns_BSShaderAccumulator_SetRenderMode
 
 // @f4 0x1401e0f70
@@ -3430,10 +3444,11 @@ struct NiTexture {
     uint64_t m_pkNext;
     uint64_t spStream;
     void* pRendererTexture;
+    void SetRendererTexture(void* value);
 };
 
-void NiTexture_SetRendererTexture(NiTexture* self, void* value) {
-    self->pRendererTexture = value;
+void NiTexture::SetRendererTexture(void* value) {
+    pRendererTexture = value;
 }
 }   // namespace ns_NiTexture_SetRendererTexture
 
@@ -3466,15 +3481,16 @@ struct BSShaderAccumulator
 	unsigned int kSilhouetteColor_g;
 	unsigned int kSilhouetteColor_b;
 	unsigned int kSilhouetteColor_a;
+    void SetSilhouetteColor(NiColorA* apArg1);
 };
 
-void BSShaderAccumulator_SetSilhouetteColor(BSShaderAccumulator* apThis, NiColorA* apArg1)
+void BSShaderAccumulator::SetSilhouetteColor(NiColorA* apArg1)
 {
-	apThis->kSilhouetteColor_r = apArg1->r;
-	apThis->kSilhouetteColor_g = apArg1->g;
-	apThis->kSilhouetteColor_b = apArg1->b;
+	kSilhouetteColor_r = apArg1->r;
+	kSilhouetteColor_g = apArg1->g;
+	kSilhouetteColor_b = apArg1->b;
 	unsigned int v0 = apArg1->a;
-	apThis->kSilhouetteColor_a = v0;
+	kSilhouetteColor_a = v0;
 }
 }   // namespace ns_BSShaderAccumulator_SetSilhouetteColor
 
@@ -3493,11 +3509,12 @@ struct RendererShadowState
 {
     uint8_t unknown000[0x14];
     uint32_t uiPSTextureDirty;
+    void SetTextureDirty(uint32_t bit);
 };
 
-void BSGraphics_RendererShadowState_SetTextureDirty(RendererShadowState* object, uint32_t bit)
+void RendererShadowState::SetTextureDirty(uint32_t bit)
 {
-    object->uiPSTextureDirty |= 1u << bit;
+    uiPSTextureDirty |= 1u << bit;
 }
 }   // namespace ns_BSGraphics_RendererShadowState_SetTextureDirty
 
@@ -3527,9 +3544,10 @@ namespace ns_BSShaderAccumulator_SetZPrePass {
 struct BSShaderAccumulator {
     char m_pad[0xb1];
     unsigned char bZPrePass;
+    void SetZPrePass(unsigned char v);
 };
 
-void BSShaderAccumulator_SetZPrePass(BSShaderAccumulator* self, unsigned char v) { self->bZPrePass = v; }
+void BSShaderAccumulator::SetZPrePass(unsigned char v) { bZPrePass = v; }
 }   // namespace ns_BSShaderAccumulator_SetZPrePass
 
 // @f4 0x1401e1020
@@ -3546,8 +3564,9 @@ struct DefaultState {
     void* f30;
     void* f38;
     float fZoom;
+    void SetZoom(float v);
 };
-void LocalMapCamera_DefaultState_SetZoom(DefaultState* self, float v) { self->fZoom = v; }
+void DefaultState::SetZoom(float v) { fZoom = v; }
 }   // namespace ns_LocalMapCamera_DefaultState_SetZoom
 
 // @f4 0x1401e1030

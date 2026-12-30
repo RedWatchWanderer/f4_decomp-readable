@@ -643,10 +643,11 @@ struct TESCustomPackageData {
     uint64_t spNameMap;
     uint64_t pTemplateParent;
     uint16_t iVersion;
+    unsigned int QVersion();
 };
 
-unsigned int TESCustomPackageData_QVersion(TESCustomPackageData* self) {
-    return self->iVersion;
+unsigned int TESCustomPackageData::QVersion() {
+    return iVersion;
 }
 }   // namespace ns_TESCustomPackageData_QVersion
 

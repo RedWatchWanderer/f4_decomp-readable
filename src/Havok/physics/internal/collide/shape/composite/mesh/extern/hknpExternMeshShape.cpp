@@ -95,6 +95,7 @@ struct hknpExternMeshShape
 {
     uint8_t unk00[0x68];
     void* m_boundingVolumeData;
+    void swapRebuildBuffers();
 };
 
 struct Child
@@ -106,11 +107,11 @@ struct Child
 extern "C" void hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_swap(void* first, void* second);
 void hkSignal1_unsigned_char_fire(void* state, uint8_t mode);
 
-void hknpExternMeshShape_swapRebuildBuffers(hknpExternMeshShape* manager)
+void hknpExternMeshShape::swapRebuildBuffers()
 {
-    Child* child = (Child*)manager->m_boundingVolumeData;
+    Child* child = (Child*)m_boundingVolumeData;
     hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_swap((uint8_t*)child + 0x48, (uint8_t*)child->state + 0x38);
-    Child* again = (Child*)manager->m_boundingVolumeData;
+    Child* again = (Child*)m_boundingVolumeData;
     return hkSignal1_unsigned_char_fire((uint8_t*)again->state + 0x48, 3);
 }
 }   // namespace ns_hknpExternMeshShape_swapRebuildBuffers

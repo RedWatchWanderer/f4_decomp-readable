@@ -204,12 +204,13 @@ struct QuestPerkEntryData {
     uint64_t pQuest;
     uint8_t unk08;
     uint8_t unk09;
+    void LoadFrom(ScrapStreamer* stream);
 };
 
-void QuestPerkEntryData_LoadFrom(QuestPerkEntryData* out, ScrapStreamer* stream)
+void QuestPerkEntryData::LoadFrom(ScrapStreamer* stream)
 {
     uint8_t* cursor = stream->pLoc;
-    QuestPerkEntryData* result = out;
+    QuestPerkEntryData* result = this;
 
     uint32_t packed = 0;
     uint8_t* bytes = (uint8_t*)&packed;
@@ -5171,9 +5172,10 @@ struct BGSPerk {
   void *TextureName;
   uint8_t Data_bTrait;
   uint8_t Data_cLevel;
+    int GetLevel() const;
 };
 
-int BGSPerk_GetLevel(const BGSPerk *object) { return object->Data_cLevel; }
+int BGSPerk::GetLevel() const { return Data_cLevel; }
 }   // namespace ns_BGSPerk_GetLevel
 
 // @f4 0x1405737a0
@@ -5192,10 +5194,11 @@ struct BGSPerk {
     uint64_t TextureName;
     uint16_t unk58;
     uint8_t Data_cNumRanks;
+    unsigned int GetNumRanks();
 };
 
-unsigned int BGSPerk_GetNumRanks(BGSPerk* self) {
-    return self->Data_cNumRanks;
+unsigned int BGSPerk::GetNumRanks() {
+    return Data_cNumRanks;
 }
 }   // namespace ns_BGSPerk_GetNumRanks
 
@@ -5244,10 +5247,11 @@ struct BGSPerkEntry {
     uint64_t unk00;
     uint8_t cRank;
     uint8_t cPriority;
+    unsigned int GetPriority();
 };
 
-unsigned int BGSPerkEntry_GetPriority(BGSPerkEntry* self) {
-    return self->cPriority;
+unsigned int BGSPerkEntry::GetPriority() {
+    return cPriority;
 }
 }   // namespace ns_BGSPerkEntry_GetPriority
 
@@ -5256,10 +5260,11 @@ namespace ns_BGSPerkEntry_GetRank {
 struct BGSPerkEntry {
     uint64_t unk00;
     uint8_t cRank;
+    unsigned int GetRank();
 };
 
-unsigned int BGSPerkEntry_GetRank(BGSPerkEntry* self) {
-    return self->cRank;
+unsigned int BGSPerkEntry::GetRank() {
+    return cRank;
 }
 }   // namespace ns_BGSPerkEntry_GetRank
 
@@ -5860,9 +5865,10 @@ namespace ns_BGSPerk_SetNextPerk {
 struct BGSPerk {
     char m_pad_0x0[0x80];
     void* pNextPerk;
+    void SetNextPerk(void* v);
 };
 
-void BGSPerk_SetNextPerk(BGSPerk* self, void* v) { self->pNextPerk = v; }
+void BGSPerk::SetNextPerk(void* v) { pNextPerk = v; }
 }   // namespace ns_BGSPerk_SetNextPerk
 
 // @f4 0x1405742d0

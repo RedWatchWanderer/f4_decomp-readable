@@ -547,6 +547,7 @@ struct BSPortalGraphEntry
 {
 	char pad00[0x38];
 	HashTable0 kVisibilityMap;
+    unsigned __int64 GetVisibilityFromMap(unsigned __int64 auiArg1);
 };
 #pragma pack(pop)
 
@@ -554,12 +555,12 @@ extern char VisMapLock[];
 void BSReadWriteLock_LockForRead(void*);
 void BSReadWriteLock_UnlockRead(void*);
 
-unsigned __int64 BSPortalGraphEntry_GetVisibilityFromMap(BSPortalGraphEntry* apThis, unsigned __int64 auiArg1)
+unsigned __int64 BSPortalGraphEntry::GetVisibilityFromMap(unsigned __int64 auiArg1)
 {
 	BSReadWriteLock_LockForRead(VisMapLock);
 	unsigned __int64 hv0;
 	hv0 = 0;
-	Get(apThis->kVisibilityMap, auiArg1, hv0);
+	Get(kVisibilityMap, auiArg1, hv0);
 	BSReadWriteLock_UnlockRead(VisMapLock);
 	return hv0;
 }
@@ -828,6 +829,7 @@ struct BSPortalGraph
 {
     uint8_t pad000[0x10];
     Node*   lOccluderList_m_pkHead;      // +0x10
+    void RemoveOccluder(void* key);
 };
 
 extern "C" void NiTPointerListBase_RemovePos_BSOcclusionShape(Node** head, Node** node);
@@ -848,13 +850,13 @@ inline Node* Find(Node** link, void* key)
 }
 
 // Finds the entry whose key matches and removes it.  src: reasoned name
-void BSPortalGraph_RemoveOccluder(BSPortalGraph* self, void* key)
+void BSPortalGraph::RemoveOccluder(void* key)
 {
     if (key != NULL)
     {
-        Node* found = Find(&self->lOccluderList_m_pkHead, key);
+        Node* found = Find(&lOccluderList_m_pkHead, key);
         if (found != NULL)
-            NiTPointerListBase_RemovePos_BSOcclusionShape(&self->lOccluderList_m_pkHead, &found);
+            NiTPointerListBase_RemovePos_BSOcclusionShape(&lOccluderList_m_pkHead, &found);
     }
 }
 }   // namespace ns_BSPortalGraph_RemoveOccluder
@@ -872,16 +874,17 @@ struct BSPortalGraph
 {
     uint8_t unknown000[0x40];
     Sub lMultiBoundRoomList;
+    void AddRoom(void* value);
 };
 
 void BSTArray_Add_BSMultiBoundRoom(Sub* sub, void* value);
 
-void BSPortalGraph_AddRoom(BSPortalGraph* object, void* value)
+void BSPortalGraph::AddRoom(void* value)
 {
     if (value == nullptr)
         return;
-    uint32_t count = object->lMultiBoundRoomList.count;
-    Sub* sub = &object->lMultiBoundRoomList;
+    uint32_t count = lMultiBoundRoomList.count;
+    Sub* sub = &lMultiBoundRoomList;
     int found = -1;
     uint32_t index = 0;
     if (count != 0)
@@ -916,11 +919,12 @@ void BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_RemoveFast(Listen
 struct BSPortalGraph {
     uint8_t unk00[0x40];
     ListenerArray lMultiBoundRoomList;
+    void RemoveRoom(void* listener);
 };
 
 // Removes listener from the owner's list when it is there.
-void BSPortalGraph_RemoveRoom(BSPortalGraph* owner, void* listener) {
-    ListenerArray& listeners = owner->lMultiBoundRoomList;
+void BSPortalGraph::RemoveRoom(void* listener) {
+    ListenerArray& listeners = lMultiBoundRoomList;
     uint32_t index = 0xffffffff;
     uint32_t size = listeners.base.size;
     for (uint32_t i = 0; i < size && index == 0xffffffff; ++i) {
@@ -1121,10 +1125,11 @@ struct BSPortalGraph
     char pad_0000[0x78];
     BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> kAttachAlwaysRenderQueue;  // +0x78
     BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> kDetachAlwaysRenderQueue;  // +0x90
+    void DetachAlwaysRenderChild(NiAVObject* pkChild);
 };
 
 // BSPortalGraph::DetachAlwaysRenderChild  // src: PDB 1.10.155
-void BSPortalGraph_DetachAlwaysRenderChild(BSPortalGraph* pGraph, NiAVObject* pkChild)
+void BSPortalGraph::DetachAlwaysRenderChild(NiAVObject* pkChild)
 {
     unsigned int spinCount = 0;
     while (_InterlockedCompareExchange(&kAlwaysQueueCrit, 1, 0) != 0)
@@ -1141,7 +1146,7 @@ void BSPortalGraph_DetachAlwaysRenderChild(BSPortalGraph* pGraph, NiAVObject* pk
     }
     _mm_mfence();
 
-    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>& detachQueue = pGraph->kDetachAlwaysRenderQueue;
+    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>& detachQueue = kDetachAlwaysRenderQueue;
     uint32_t allocSize = detachQueue.iAllocSize;
 
     HeapAllocatorFunctor arFunctor;
@@ -1159,7 +1164,7 @@ void BSPortalGraph_DetachAlwaysRenderChild(BSPortalGraph* pGraph, NiAVObject* pk
             new (element) NiPointer<NiAVObject>(pkChild);
     }
 
-    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>& attachQueue = pGraph->kAttachAlwaysRenderQueue;
+    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>& attachQueue = kAttachAlwaysRenderQueue;
     unsigned int foundIndex = 0xFFFFFFFFu;
     for (uint32_t i = 0; i < attachQueue.base.size && foundIndex == 0xFFFFFFFFu; ++i)
     {
@@ -1287,10 +1292,11 @@ struct BSPortalGraph
     int m_kAlwaysRenderChildren_iAllocSize;
     int unk64;
     int m_kAlwaysRenderChildren_iSize;
+    int GetAlwaysRenderArrayCount() const;
 };
-int BSPortalGraph_GetAlwaysRenderArrayCount(const BSPortalGraph* record)
+int BSPortalGraph::GetAlwaysRenderArrayCount() const
 {
-    return record->m_kAlwaysRenderChildren_iSize;
+    return m_kAlwaysRenderChildren_iSize;
 }
 }   // namespace ns_BSPortalGraph_GetAlwaysRenderArrayCount
 
@@ -1363,15 +1369,17 @@ namespace ns_BSPortalGraph_AttachQAlwaysRenderChild {
 extern "C" void BSPortalGraph_AttachSafeQAlwaysRenderChild(void* self, void* child);
 extern "C" volatile long kAlwaysQueueCrit;
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t ms);
-struct BSPortalGraph { void* vtable; };
-void BSPortalGraph_AttachQAlwaysRenderChild(BSPortalGraph* self, void* child)
+    struct BSPortalGraph { void* vtable;
+    void AttachQAlwaysRenderChild(void* child);
+};
+void BSPortalGraph::AttachQAlwaysRenderChild(void* child)
 {
     uint32_t spins = 0;
     while (_InterlockedCompareExchange(&kAlwaysQueueCrit, 1, 0) != 0) {
         if (spins < 10000) { ++spins; Sleep(0); } else { Sleep(1); }
     }
     _mm_mfence();
-    BSPortalGraph_AttachSafeQAlwaysRenderChild(self, child);
+    BSPortalGraph_AttachSafeQAlwaysRenderChild(this, child);
     _mm_mfence();
     _InterlockedExchange(&kAlwaysQueueCrit, 0);
 }
@@ -1487,6 +1495,7 @@ struct BSPortalGraph
 {
     uint8_t collectionState[0xa8];
     ResourceArray kUnboundNodes;
+    void AddUnboundNode(NiNode* resource);
 };
 
 extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -1511,11 +1520,11 @@ struct ResourcePtr
     }
 };
 
-void BSPortalGraph_AddUnboundNode(BSPortalGraph* collection, NiNode* resource)
+void BSPortalGraph::AddUnboundNode(NiNode* resource)
 {
     if (resource)
     {
-        ResourceArray& resources = collection->kUnboundNodes;
+        ResourceArray& resources = kUnboundNodes;
         ArrayAllocatorBinding allocator(&resources);
         const uint32_t index = BSTArrayBase_AddUninitialized(&resources.count, &allocator, resources.capacity, sizeof(ResourcePtr));
         if (index != uint32_t(-1))
@@ -1537,13 +1546,14 @@ struct BSPortalGraph
 {
     uint8_t unknown000[0xa8];
     EntryArray kUnboundNodes;
+    void RemoveUnboundNode(void* value);
 };
 
 void BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_RemoveFast(EntryArray* array, int index, int flag);
 
-void BSPortalGraph_RemoveUnboundNode(BSPortalGraph* object, void* value)
+void BSPortalGraph::RemoveUnboundNode(void* value)
 {
-    EntryArray* array = &object->kUnboundNodes;
+    EntryArray* array = &kUnboundNodes;
     int index = -1;
     uint32_t count = array->count;
     for (uint32_t i = 0; i < count && index == -1; ++i)
@@ -2868,9 +2878,10 @@ namespace ns_BSPortalGraphEntry_QWorldID {
 struct BSPortalGraphEntry {
     char m_pad[0x140];
     int uiWorldID;
+    int QWorldID();
 };
 
-int BSPortalGraphEntry_QWorldID(BSPortalGraphEntry* self) { return self->uiWorldID; }
+int BSPortalGraphEntry::QWorldID() { return uiWorldID; }
 }   // namespace ns_BSPortalGraphEntry_QWorldID
 
 // @f4 0x141cbe850

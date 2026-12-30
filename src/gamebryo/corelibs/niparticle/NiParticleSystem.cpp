@@ -591,12 +591,13 @@ struct NiParticleSystem
     NiParticlesData* m_spModelData;
     uint8_t unknown168[0x8];
     ListNode* m_kModifierList_m_pkHead;
+    void InitializeNewParticle(uint16_t kind, void* context);
 };
 
-void NiParticleSystem_InitializeNewParticle(NiParticleSystem* object, uint16_t kind, void* context)
+void NiParticleSystem::InitializeNewParticle(uint16_t kind, void* context)
 {
-    NiParticlesData* m_spModelData = object->m_spModelData;
-    ListNode* current = object->m_kModifierList_m_pkHead;
+    NiParticlesData* m_spModelData = this->m_spModelData;
+    ListNode* current = m_kModifierList_m_pkHead;
     while (current)
     {
         NiParticlesData** slot = &current->node;

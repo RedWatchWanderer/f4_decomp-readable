@@ -24,20 +24,21 @@ struct MemoryHeap {
 
 struct Context {
     MemoryHeap* allocator;
+    void CreateEntry(void** source);
 };
 
 void Scaleform_Render_TreeShape_NodeData_ctor_ContextImpl(void* object, void** source);
 void Scaleform_Render_ContextImpl_Context_createEntryHelper(Context* holder, void* object);
 
-void Scaleform_Render_ContextImpl_Context_CreateEntry_TreeShape_NonlocalCloneArg(Context* holder, void** source)
+void Context::CreateEntry(void** source)
 {
-    void* object = holder->allocator->unk50(0xa0, 0);
+    void* object = allocator->unk50(0xa0, 0);
     if (object)
     {
         void* value = *source;
         Scaleform_Render_TreeShape_NodeData_ctor_ContextImpl(object, &value);
     }
-    Scaleform_Render_ContextImpl_Context_createEntryHelper(holder, object);
+    Scaleform_Render_ContextImpl_Context_createEntryHelper(this, object);
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_TreeShape_NonlocalCloneArg
 
@@ -1103,11 +1104,12 @@ struct HeapSlotOwner {
 struct TreeCacheShape {
     uint8_t unk00[0x20];
     void* block;
+    float GetMorphRatio();
 };
 
-float Scaleform_Render_TreeCacheShape_GetMorphRatio(TreeCacheShape* holder)
+float TreeCacheShape::GetMorphRatio()
 {
-    uintptr_t address = (uintptr_t)holder->block;
+    uintptr_t address = (uintptr_t)block;
     HeapRegion* region = (HeapRegion*)(address & 0xfffffffffffff000ULL);
     int64_t offset = (int64_t)(address - (uintptr_t)region - 0x38);
     int64_t index = offset / 56;
@@ -1140,13 +1142,14 @@ struct TreeCacheShapeLayer {
     void* block;
     uint8_t unk28[0x8];
     TreeCacheShapeLayer* parent;
+    float GetMorphRatio();
 };
 
-float Scaleform_Render_TreeCacheShapeLayer_GetMorphRatio(TreeCacheShapeLayer* object)
+float TreeCacheShapeLayer::GetMorphRatio()
 {
-    void* block = object->block;
+    void* block = this->block;
     if (block == 0)
-        block = object->parent->block;
+        block = parent->block;
 
     uintptr_t address = (uintptr_t)block;
     HeapRegion* region = (HeapRegion*)(address & 0xfffffffffffff000ULL);
@@ -1388,12 +1391,13 @@ struct Renderer2DImpl
 {
     uint8_t pad0[0xd20];
     unsigned char md20; // +0xd20
+    void* GetPrimitiveFillManager();
 };
 
 
-void* Scaleform_Render_Renderer2DImpl_GetPrimitiveFillManager(Renderer2DImpl* apArg1)
+void* Renderer2DImpl::GetPrimitiveFillManager()
 {
-    return &apArg1->md20;
+    return &md20;
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_GetPrimitiveFillManager
 
@@ -1870,20 +1874,21 @@ struct MeshBase {
     uint64_t pRenderer2D;
     uint64_t pProvider;
     void* pScale9Grid;
+    void SetScale9Grid(void* pointer);
 };
 
 void Scaleform_RefCountImpl_AddRef(void* pointer);
 void Scaleform_RefCountImpl_Release(void* pointer);
 
-void Scaleform_Render_MeshBase_SetScale9Grid(MeshBase* holder, void* pointer) {
+void MeshBase::SetScale9Grid(void* pointer) {
     if (pointer != 0)
         Scaleform_RefCountImpl_AddRef(pointer);
 
-    void* previous = holder->pScale9Grid;
+    void* previous = pScale9Grid;
     if (previous != 0)
         Scaleform_RefCountImpl_Release(previous);
 
-    holder->pScale9Grid = pointer;
+    pScale9Grid = pointer;
 }
 }   // namespace ns_Scaleform_Render_MeshBase_SetScale9Grid
 
@@ -2225,18 +2230,19 @@ struct BundleEntry
     unsigned short IndexHint; // +0x12
     uint8_t pad14[0x14];
     void* pBundle; // +0x28
+    int clearBundlePtr();
 };
 
 void Scaleform_RefCountNTSImpl_Release(void*);
 
-int Scaleform_Render_BundleEntry_clearBundlePtr(BundleEntry* apArg1)
+int BundleEntry::clearBundlePtr()
 {
-    if (apArg1->pBundle != 0)
+    if (pBundle != 0)
     {
-        Scaleform_RefCountNTSImpl_Release(apArg1->pBundle);
+        Scaleform_RefCountNTSImpl_Release(pBundle);
     }
-    apArg1->pBundle = 0;
-    apArg1->IndexHint = 0;
+    pBundle = 0;
+    IndexHint = 0;
     return 0;
 }
 }   // namespace ns_Scaleform_Render_BundleEntry_clearBundlePtr

@@ -431,13 +431,14 @@ struct BSCombinedTriShape
 {
     char pad[0x170];
     Bucket* buckets[1];   // 0x170
+    void SetTextureFileName(uint32_t bucket, uint32_t index, const BSFixedString* source);
 };
 
 void BSFixedString_operator_assign(BSFixedString* self, const BSFixedString* source) throw();
 
-void BSCombinedTriShape_SetTextureFileName(BSCombinedTriShape* self, uint32_t bucket, uint32_t index, const BSFixedString* source)
+void BSCombinedTriShape::SetTextureFileName(uint32_t bucket, uint32_t index, const BSFixedString* source)
 {
-    BSFixedString_operator_assign(&self->buckets[bucket]->items[index], source);
+    BSFixedString_operator_assign(&buckets[bucket]->items[index], source);
 }
 }   // namespace ns_BSCombinedTriShape_SetTextureFileName
 
@@ -620,12 +621,13 @@ struct BSCombinedTriShape {
     void* pDynamicData;   // +0x1e0
     char pad1[0x10];
     int uiNumObjects;     // +0x1f8
+    void SetupCombinedData();
 };
 
 // BSCombinedTriShape_SetupCombinedData
-void BSCombinedTriShape_SetupCombinedData(BSCombinedTriShape* self) {
-    BSCombinedTriShape_UpdateCPUWorldBuffer(self);
-    BSGraphics_Renderer_WriteToStructuredBuffer(BSGraphics_gRenderer, self->pDynamicData, self->pCombinedData, 100, self->uiNumObjects);
+void BSCombinedTriShape::SetupCombinedData() {
+    BSCombinedTriShape_UpdateCPUWorldBuffer(this);
+    BSGraphics_Renderer_WriteToStructuredBuffer(BSGraphics_gRenderer, pDynamicData, pCombinedData, 100, uiNumObjects);
 }
 }   // namespace ns_BSCombinedTriShape_SetupCombinedData
 

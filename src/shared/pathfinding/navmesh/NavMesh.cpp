@@ -116,14 +116,15 @@ struct NavMesh
 {
 	char pad00[0x208];
 	Member208_Object k208;
+    void GetParentCell();
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Pathing;
 void Pathing_GetCell(unsigned __int64, void*);
 
-void NavMesh_GetParentCell(NavMesh* apThis)
+void NavMesh::GetParentCell()
 {
-	Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_Pathing, &apThis->k208);
+	Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_Pathing, &k208);
 }
 }   // namespace ns_NavMesh_GetParentCell
 
@@ -327,9 +328,10 @@ namespace ns_NavMesh_SetNavMeshInfo {
 struct NavMesh {
     char m_pad_0x0[0x210];
     void* m_value;
+    void SetNavMeshInfo(void* v);
 };
 
-void NavMesh_SetNavMeshInfo(NavMesh* self, void* v) { self->m_value = v; }
+void NavMesh::SetNavMeshInfo(void* v) { m_value = v; }
 }   // namespace ns_NavMesh_SetNavMeshInfo
 
 // @f4 0x14073e8d0
@@ -898,14 +900,15 @@ struct NavMesh
 {
 	char pad00[0x208];
 	Member208_Object spParentCell;
+    void SetParentCell(unsigned __int64 auiArg1);
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Pathing;
 void Pathing_GetPathingCell_TESObjectCELL(unsigned __int64, unsigned __int64, void*);
 
-void NavMesh_SetParentCell(NavMesh* apThis, unsigned __int64 auiArg1)
+void NavMesh::SetParentCell(unsigned __int64 auiArg1)
 {
-	Pathing_GetPathingCell_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_Pathing, auiArg1, &apThis->spParentCell);
+	Pathing_GetPathingCell_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_Pathing, auiArg1, &spParentCell);
 }
 }   // namespace ns_NavMesh_SetParentCell
 
@@ -936,6 +939,7 @@ struct NavMesh
     uint64_t unk18;
     uint64_t unk20;
     BSNavmesh handle;
+    bool GetMatchingEdge(void* ausTriangleIndex, void* aiEdgeIndex, RefObject** dest, void* arOtherTriangleIndex, void* arOtherEdgeIndex);
 };
 
 bool BSNavmesh_GetMatchingEdge_BSTSmartPointer(BSNavmesh* source, void* arg2, void* arg3, BSNavmesh** out, void* arg5, void* arg6);
@@ -945,10 +949,10 @@ static inline RefObject* objectFromHandle(BSNavmesh* handle)
     return reinterpret_cast<RefObject*>(reinterpret_cast<char*>(handle) - 0x28);
 }
 
-bool NavMesh_GetMatchingEdge(NavMesh* source, void* ausTriangleIndex, void* aiEdgeIndex, RefObject** dest, void* arOtherTriangleIndex, void* arOtherEdgeIndex)
+bool NavMesh::GetMatchingEdge(void* ausTriangleIndex, void* aiEdgeIndex, RefObject** dest, void* arOtherTriangleIndex, void* arOtherEdgeIndex)
 {
     BSNavmesh* handle = 0;
-    bool found = BSNavmesh_GetMatchingEdge_BSTSmartPointer(&source->handle, ausTriangleIndex, aiEdgeIndex, &handle, arOtherTriangleIndex, arOtherEdgeIndex);
+    bool found = BSNavmesh_GetMatchingEdge_BSTSmartPointer(&this->handle, ausTriangleIndex, aiEdgeIndex, &handle, arOtherTriangleIndex, arOtherEdgeIndex);
 
     RefObject* newObject = 0;
     if (handle)
@@ -1569,17 +1573,18 @@ struct NavMesh : CellReference {
     Cell *current = getCell();
     return current->flags & 1 ? 0 : current->world;
   }
+    bool CheckNavMeshAgainstNeighbors();
 };
-bool NavMesh_CheckNavMeshAgainstNeighbors(NavMesh *task) {
-  if (!task->getCell() || (task->getCell()->flags & 1))
+bool NavMesh::CheckNavMeshAgainstNeighbors() {
+  if (!getCell() || (getCell()->flags & 1))
     return true;
   {
-    if (task)
-      task->retain();
+    if (this)
+      retain();
     short x, y;
-    task->getCell()->TESObjectCELL_GetDataXandY(&x, &y);
+    getCell()->TESObjectCELL_GetDataXandY(&x, &y);
     {
-      WorldSpace *world = task->getWorld();
+      WorldSpace *world = getWorld();
       unsigned key = (static_cast<unsigned>(static_cast<short>(x - 1)) << 16) |
                      static_cast<unsigned short>(y);
       Cell *neighbor = world->TESWorldSpace_GetCellFromKey(key);
@@ -1589,7 +1594,7 @@ bool NavMesh_CheckNavMeshAgainstNeighbors(NavMesh *task) {
       }
     }
     {
-      WorldSpace *world = task->getWorld();
+      WorldSpace *world = getWorld();
       unsigned key = (static_cast<unsigned>(static_cast<short>(x + 1)) << 16) |
                      static_cast<unsigned short>(y);
       Cell *neighbor = world->TESWorldSpace_GetCellFromKey(key);
@@ -1599,7 +1604,7 @@ bool NavMesh_CheckNavMeshAgainstNeighbors(NavMesh *task) {
       }
     }
     {
-      WorldSpace *world = task->getWorld();
+      WorldSpace *world = getWorld();
       unsigned key = (static_cast<unsigned>(static_cast<short>(x)) << 16) |
                      static_cast<unsigned short>(y - 1);
       Cell *neighbor = world->TESWorldSpace_GetCellFromKey(key);
@@ -1609,7 +1614,7 @@ bool NavMesh_CheckNavMeshAgainstNeighbors(NavMesh *task) {
       }
     }
     {
-      WorldSpace *world = task->getWorld();
+      WorldSpace *world = getWorld();
       unsigned key = (static_cast<unsigned>(static_cast<short>(x)) << 16) |
                      static_cast<unsigned short>(y + 1);
       Cell *neighbor = world->TESWorldSpace_GetCellFromKey(key);
@@ -1618,8 +1623,8 @@ bool NavMesh_CheckNavMeshAgainstNeighbors(NavMesh *task) {
           neighbor->TESObjectCELL_GetNavMeshArray()->get(i)->release();
       }
     }
-    if (task)
-      task->release();
+    if (this)
+      release();
   }
   return true;
 }
@@ -1753,6 +1758,8 @@ public:
     uint32_t CoverMap_uiLastFree;            // DC
     char unkE0[0x10];          // E0
     E1DC0Slot* CoverMap_pTable;          // F0
+public:
+    void ClearCoverData();
 };
 
 extern uint32_t NAVMESH_COVER_HAS_COVER_MASK;  // the flag bits to clear
@@ -1760,27 +1767,27 @@ extern uint32_t NAVMESH_COVER_HAS_COVER_MASK;  // the flag bits to clear
 // src: reasoned name (clears flags and pending work; the real name is not known yet).
 // Clears the flag bits from every entry; when work is pending, frees it, empties the slots and resets the part.
 // Refreshes the owner when anything changed or was pending.
-void NavMesh_ClearCoverData(NavMesh* owner)
+void NavMesh::ClearCoverData()
 {
     bool changed = false;
     uint16_t i = 0;
-    if (i < owner->Triangles_iSize) {
+    if (i < Triangles_iSize) {
         const uint32_t mask = NAVMESH_COVER_HAS_COVER_MASK;
         do {
-            E1DC0Entry* entry = &owner->Triangles_pBuffer[i];
+            E1DC0Entry* entry = &Triangles_pBuffer[i];
             const uint32_t flags = entry->flags;
             if ((mask & flags) > 0) {
                 changed = true;
                 entry->flags = ~mask & flags;
             }
             ++i;
-        } while (i < owner->Triangles_iSize);
+        } while (i < Triangles_iSize);
     }
-    if (owner->CoverArray.size) {
-        owner->CoverArray.Clear();
-        E1DC0Slot* slot = owner->CoverMap_pTable;
+    if (CoverArray.size) {
+        CoverArray.Clear();
+        E1DC0Slot* slot = CoverMap_pTable;
         if (slot) {
-            uint32_t remaining = owner->CoverMap_uiSize;
+            uint32_t remaining = CoverMap_uiSize;
             while (remaining) {
                 --remaining;
                 if (slot->held) {
@@ -1790,15 +1797,15 @@ void NavMesh_ClearCoverData(NavMesh* owner)
                 ++slot;
             }
         } else {
-            owner->CoverMap_uiSize = 0;
+            CoverMap_uiSize = 0;
         }
-        owner->CoverMap_uiFree = owner->CoverMap_uiSize;
-        owner->CoverMap_uiLastFree = owner->CoverMap_uiSize;
-        BSNavmesh_DeleteOrphanVertices(owner->part);
+        CoverMap_uiFree = CoverMap_uiSize;
+        CoverMap_uiLastFree = CoverMap_uiSize;
+        BSNavmesh_DeleteOrphanVertices(part);
     } else if (!changed) {
         return;
     }
-    owner->Refresh(true);
+    Refresh(true);
 }
 }   // namespace ns_NavMesh_ClearCoverData
 
@@ -6735,12 +6742,13 @@ struct BSNavmeshInfo
 	unsigned short u30;
 	char pad32[0x8];
 	unsigned short usAdjacentMeshCount;
+    unsigned int QAdjacentMeshCount();
 };
 
-unsigned int BSNavmeshInfo_QAdjacentMeshCount(BSNavmeshInfo* apThis)
+unsigned int BSNavmeshInfo::QAdjacentMeshCount()
 {
 
-	return apThis->usAdjacentMeshCount + apThis->u30;
+	return usAdjacentMeshCount + u30;
 }
 }   // namespace ns_BSNavmeshInfo_QAdjacentMeshCount
 
@@ -6882,10 +6890,11 @@ struct BSNavmeshInfo {
     uint64_t unk28;
     uint64_t unk30;
     uint16_t usConnectedDoorCount;
+    unsigned int QConnectedDoorCount();
 };
 
-unsigned int BSNavmeshInfo_QConnectedDoorCount(BSNavmeshInfo* self) {
-    return self->usConnectedDoorCount;
+unsigned int BSNavmeshInfo::QConnectedDoorCount() {
+    return usConnectedDoorCount;
 }
 }   // namespace ns_BSNavmeshInfo_QConnectedDoorCount
 

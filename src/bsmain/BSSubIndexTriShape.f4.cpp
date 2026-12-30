@@ -376,6 +376,7 @@ struct NiExtraDataContainer
     uint32_t ExtraA_iSize;
     uint32_t unk14;
     BSReadWriteLock lock;
+    void* GetOrCreate(void* key, void* data);
 };
 
 int NiExtraDataContainer_FindIndex(NiExtraDataContainer* list, void* key);
@@ -383,22 +384,22 @@ void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(NiExtr
 void NiExtraDataContainer_CheckLargeSize(NiExtraDataContainer* list);
 void* BSSubIndexTriShape_lambda_015c1785_operator_call(void* data);
 
-void* NiExtraDataContainer_GetOrCreate_lambda_015c1785(NiExtraDataContainer* list, void* key, void* data)
+void* NiExtraDataContainer::GetOrCreate(void* key, void* data)
 {
-    BSAutoWriteLock guard(&list->lock);
+    BSAutoWriteLock guard(&lock);
     void* entry;
-    int index = NiExtraDataContainer_FindIndex(list, key);
+    int index = NiExtraDataContainer_FindIndex(this, key);
     if (index >= 0)
     {
-        entry = list->ExtraA_pBuffer[(uint32_t)index];
+        entry = ExtraA_pBuffer[(uint32_t)index];
     }
     else
     {
         entry = BSSubIndexTriShape_lambda_015c1785_operator_call(data);
         if (entry)
         {
-            BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(list, entry);
-            NiExtraDataContainer_CheckLargeSize(list);
+            BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(this, entry);
+            NiExtraDataContainer_CheckLargeSize(this);
         }
     }
     return entry;

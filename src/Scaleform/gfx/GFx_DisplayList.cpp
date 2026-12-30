@@ -1459,16 +1459,17 @@ struct DisplayList
 {
     Object** entries;
     uint64_t count;
+    uint64_t GetDisplayIndex(uint32_t key);
 };
 
 uint64_t Scaleform_GFx_DisplayList_FindDisplayIndex_int(DisplayList* table);
 
-uint64_t Scaleform_GFx_DisplayList_GetDisplayIndex(DisplayList* table, uint32_t key)
+uint64_t DisplayList::GetDisplayIndex(uint32_t key)
 {
-    uint64_t index = Scaleform_GFx_DisplayList_FindDisplayIndex_int(table);
-    if (index < table->count)
+    uint64_t index = Scaleform_GFx_DisplayList_FindDisplayIndex_int(this);
+    if (index < count)
     {
-        Object* entry = table->entries[index * 2];
+        Object* entry = entries[index * 2];
         if (entry->key == key)
             return index;
     }
@@ -2746,6 +2747,7 @@ struct DisplayList
     uint8_t pad10[0x10];
     void* m20;
     unsigned short m28;
+    bool RemoveDisplayObject(void* apArg2, void* apArg3);
 };
 
 struct Object2
@@ -2755,17 +2757,17 @@ struct Object2
 
 void* Scaleform_GFx_DisplayList_UnloadDisplayObjectAtIndex(DisplayList*, void*, __int64, void*);
 
-bool Scaleform_GFx_DisplayList_RemoveDisplayObject(DisplayList* apArg1, void* apArg2, void* apArg3)
+bool DisplayList::RemoveDisplayObject(void* apArg2, void* apArg3)
 {
     void* value;
     void* value2;
     __int64 cur = 0;
     Object2* cur2;
     void* result;
-    if (apArg1->m8 != 0)
+    if (m8 != 0)
     {
-        value = apArg1->m8;
-        value2 = apArg1->m0;
+        value = m8;
+        value2 = m0;
         cur2 = (Object2*)value2;
         do
         {
@@ -2780,9 +2782,9 @@ bool Scaleform_GFx_DisplayList_RemoveDisplayObject(DisplayList* apArg1, void* ap
         L_39: ;
         if (cur >= 0)
         {
-            ++apArg1->m28;
-            result = Scaleform_GFx_DisplayList_UnloadDisplayObjectAtIndex(apArg1, apArg2, cur, value);
-            apArg1->m20 = 0;
+            ++m28;
+            result = Scaleform_GFx_DisplayList_UnloadDisplayObjectAtIndex(this, apArg2, cur, value);
+            m20 = 0;
         }
     }
     return false;
@@ -2971,19 +2973,20 @@ struct DisplayList {
     uint64_t unk20;
     uint16_t unk28;
     uint8_t unk2a;
+    void ReplaceDisplayObjectAtIndex(void* arg, uint64_t index, void* object);
 };
 void Scaleform_RefCountNTSImpl_Release(CountedPtr*);
 void Scaleform_GFx_DisplayList_ReplaceRenderTreeNode(DisplayList* self, void* a, uint64_t index);
 void Scaleform_GFx_DisplayList_InsertIntoRenderTree(DisplayList* self, void* a, uint64_t index);
 
-void Scaleform_GFx_DisplayList_ReplaceDisplayObjectAtIndex(DisplayList* self, void* arg, uint64_t index, void* object)
+void DisplayList::ReplaceDisplayObjectAtIndex(void* arg, uint64_t index, void* object)
 {
-    if (index >= self->capacity)
+    if (index >= capacity)
         return;
 
-    ++self->unk28;
-    DisplayEntry* slot = &self->slots[index];
-    self->unk20 = 0;
+    ++unk28;
+    DisplayEntry* slot = &slots[index];
+    unk20 = 0;
 
     if (slot->object)
         Scaleform_RefCountNTSImpl_Release((CountedPtr*)slot->object);
@@ -2993,12 +2996,12 @@ void Scaleform_GFx_DisplayList_ReplaceDisplayObjectAtIndex(DisplayList* self, vo
         ++*(int32_t*)((uint8_t*)object + 8);
 
     if (slot->unk08 != -1)
-        Scaleform_GFx_DisplayList_ReplaceRenderTreeNode(self, arg, index);
+        Scaleform_GFx_DisplayList_ReplaceRenderTreeNode(this, arg, index);
     else
-        Scaleform_GFx_DisplayList_InsertIntoRenderTree(self, arg, index);
+        Scaleform_GFx_DisplayList_InsertIntoRenderTree(this, arg, index);
 
-    if (self->unk2a & 2)
-        self->unk2a |= 1;
+    if (unk2a & 2)
+        unk2a |= 1;
 }
 }   // namespace ns_Scaleform_GFx_DisplayList_ReplaceDisplayObjectAtIndex
 
@@ -4244,17 +4247,18 @@ struct DisplayObjectBase
 struct DisplayEntry
 {
     DisplayObjectBase* ptr;
+    void SetDisplayObject(DisplayObjectBase* value);
 };
 
 void Scaleform_RefCountNTSImpl_Release(DisplayObjectBase* ptr);
 
-void Scaleform_GFx_DisplayList_DisplayEntry_SetDisplayObject(DisplayEntry* handle, DisplayObjectBase* value)
+void DisplayEntry::SetDisplayObject(DisplayObjectBase* value)
 {
-    DisplayObjectBase* previous = handle->ptr;
+    DisplayObjectBase* previous = ptr;
     if (previous != 0)
         Scaleform_RefCountNTSImpl_Release(previous);
 
-    handle->ptr = value;
+    ptr = value;
     if (value != 0)
         ++value->refCount;
 }

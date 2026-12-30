@@ -25639,10 +25639,11 @@ struct Codec32 {
     uint64_t unk00;
     uint32_t unk08;
     uint16_t unk0C;
+    unsigned int getParent();
 };
 
-unsigned int hkcdDynamicTree_Codec32_getParent(Codec32* self) {
-    return self->unk0C;
+unsigned int Codec32::getParent() {
+    return unk0C;
 }
 }   // namespace ns_hkcdDynamicTree_Codec32_getParent
 
@@ -27870,11 +27871,12 @@ struct hknpShapeInstance
 {
 	char pad00[0x3c];
 	unsigned int u3c;
+    void setLeafIndex(unsigned int auiArg1);
 };
 
-void hknpShapeInstance_setLeafIndex(hknpShapeInstance* apThis, unsigned int auiArg1)
+void hknpShapeInstance::setLeafIndex(unsigned int auiArg1)
 {
-	apThis->u3c = (unsigned int)auiArg1 | 0x3f000000;
+	u3c = (unsigned int)auiArg1 | 0x3f000000;
 }
 }   // namespace ns_hknpShapeInstance_setLeafIndex
 

@@ -2090,8 +2090,10 @@ void* ScreenSplatter_GetCamera()
 
 // @f4 0x140d4d190
 namespace ns_BSPathingRequest_GetCenter {
-struct BSPathingRequest { char m_pad[1]; };
-BSPathingRequest* BSPathingRequest_GetCenter(BSPathingRequest* self) { return (BSPathingRequest*)(self + 0xa0); }
+    struct BSPathingRequest { char m_pad[1];
+    BSPathingRequest* GetCenter();
+};
+BSPathingRequest* BSPathingRequest::GetCenter() { return (BSPathingRequest*)(this + 0xa0); }
 }   // namespace ns_BSPathingRequest_GetCenter
 
 // @f4 0x140d4d1a0
@@ -2106,10 +2108,11 @@ struct Sun {
     uint64_t spSunGlare;
     uint64_t spLight;
     uint8_t unk40;
+    void* GetCloudSunLight();
 };
 
-void* Sun_GetCloudSunLight(Sun* self) {
-    return &self->unk40;
+void* Sun::GetCloudSunLight() {
+    return &unk40;
 }
 }   // namespace ns_Sun_GetCloudSunLight
 
@@ -2118,9 +2121,10 @@ namespace ns_BSSceneGraph_GetCullingProcess {
 struct BSSceneGraph {
     char m_pad_0x0[0x150];
     void* pCuller;
+    void* GetCullingProcess();
 };
 
-void* BSSceneGraph_GetCullingProcess(BSSceneGraph* self) { return self->pCuller; }
+void* BSSceneGraph::GetCullingProcess() { return pCuller; }
 }   // namespace ns_BSSceneGraph_GetCullingProcess
 
 // @f4 0x140d4d1c0
@@ -2144,10 +2148,11 @@ struct Main {
     uint16_t unk28;
     uint8_t bFreezeTime;
     uint8_t bFreezeNextFrame;
+    unsigned int GetFreezeNextFrame();
 };
 
-unsigned int Main_GetFreezeNextFrame(Main* self) {
-    return self->bFreezeNextFrame;
+unsigned int Main::GetFreezeNextFrame() {
+    return bFreezeNextFrame;
 }
 }   // namespace ns_Main_GetFreezeNextFrame
 
@@ -2175,12 +2180,13 @@ struct IAnimationGraphManagerHolder
     virtual void vf15();
     virtual void vf16();
     virtual void vf17();
+    void GetGraphVariable();
 };
 
 
-void IAnimationGraphManagerHolder_GetGraphVariable_uint(IAnimationGraphManagerHolder* apArg1)
+void IAnimationGraphManagerHolder::GetGraphVariable()
 {
-    apArg1->vf17();
+    vf17();
 }
 }   // namespace ns_IAnimationGraphManagerHolder_GetGraphVariable_uint
 
@@ -2226,10 +2232,11 @@ struct Sun {
     uint64_t spSunGlareNode;
     uint64_t spSunBase;
     uint8_t unk28;
+    void* GetSunQueryGeo();
 };
 
-void* Sun_GetSunQueryGeo(Sun* self) {
-    return &self->unk28;
+void* Sun::GetSunQueryGeo() {
+    return &unk28;
 }
 }   // namespace ns_Sun_GetSunQueryGeo
 

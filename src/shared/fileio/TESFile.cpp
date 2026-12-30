@@ -369,11 +369,12 @@ struct TESFile
 {
     uint8_t unknown000[0x50];
     uint64_t m_pFile;
+    bool IsOpen();
 };
 
-bool TESFile_IsOpen(TESFile* object)
+bool TESFile::IsOpen()
 {
-    return object->m_pFile != 0;
+    return m_pFile != 0;
 }
 }   // namespace ns_TESFile_IsOpen
 
@@ -596,12 +597,13 @@ struct TESFile
 {
     uint8_t unknown000[0x318];
     FILETIME fileTime;
+    void GetCreateTime(SYSTEMTIME* systemTime);
 };
 
-void TESFile_GetCreateTime(TESFile* object, SYSTEMTIME* systemTime)
+void TESFile::GetCreateTime(SYSTEMTIME* systemTime)
 {
     FILETIME localTime;
-    FileTimeToLocalFileTime(&object->fileTime, &localTime);
+    FileTimeToLocalFileTime(&fileTime, &localTime);
     FileTimeToSystemTime(&localTime, systemTime);
 }
 }   // namespace ns_TESFile_GetCreateTime
@@ -612,12 +614,13 @@ struct TESFile
 {
     uint8_t unknown000[0x310];
     FILETIME fileTime;
+    void GetLastWriteTime(SYSTEMTIME* systemTime);
 };
 
-void TESFile_GetLastWriteTime(TESFile* object, SYSTEMTIME* systemTime)
+void TESFile::GetLastWriteTime(SYSTEMTIME* systemTime)
 {
     FILETIME localTime;
-    FileTimeToLocalFileTime(&object->fileTime, &localTime);
+    FileTimeToLocalFileTime(&fileTime, &localTime);
     FileTimeToSystemTime(&localTime, systemTime);
 }
 }   // namespace ns_TESFile_GetLastWriteTime
@@ -662,16 +665,17 @@ struct TESFile {
     uint32_t iMasterCount;
     uint32_t unk35C;
     TESFile** m_pMasterPtrs;
+    TESFile* GetIndexFile(uint32_t index);
 };
 
 // Index 0 is the node itself, 1..childCount its children; anything else gives nothing.
-TESFile* TESFile_GetIndexFile(TESFile* node, uint32_t index)
+TESFile* TESFile::GetIndexFile(uint32_t index)
 {
-    if (index > node->iMasterCount)
+    if (index > iMasterCount)
         return nullptr;
     if (index == 0)
-        return node;
-    TESFile** children = node->m_pMasterPtrs;
+        return this;
+    TESFile** children = m_pMasterPtrs;
     if (!children)
         return nullptr;
     return children[index - 1];
@@ -1644,17 +1648,18 @@ struct TESFile
 	char pad00[0x29c];
 	unsigned int m_currentform_form;
 	unsigned int m_currentform_length;
+    unsigned char NextGroup();
 };
 
 extern unsigned int formEnumString_2_iFormString;
 unsigned char TESFile_GetNextForm();
 
-unsigned char TESFile_NextGroup(TESFile* apThis)
+unsigned char TESFile::NextGroup()
 {
-	if (apThis->m_currentform_form == formEnumString_2_iFormString)
+	if (m_currentform_form == formEnumString_2_iFormString)
 	{
-	apThis->m_currentform_length = apThis->m_currentform_length + 0xffffffe8;
-	apThis->m_currentform_form = 0;
+	m_currentform_length = m_currentform_length + 0xffffffe8;
+	m_currentform_form = 0;
 	return TESFile_GetNextForm();
 
 	}
@@ -1670,23 +1675,24 @@ struct TESFile
 {
     uint8_t pad0[0x2f0];
     void* m_grouplist_m_item; // +0x2f0
+    void CloseAllOpenGroups();
 };
 
 extern __declspec(thread) unsigned char TESDataHandler_bSaveLoad;
 void TESFile_EndGroup(TESFile*);
 void TESFile_CloseGroup(TESFile*);
 
-void TESFile_CloseAllOpenGroups(TESFile* apArg1)
+void TESFile::CloseAllOpenGroups()
 {
-    while (apArg1->m_grouplist_m_item != 0)
+    while (m_grouplist_m_item != 0)
     {
         if (TESDataHandler_bSaveLoad != 0)
         {
-            TESFile_EndGroup(apArg1);
+            TESFile_EndGroup(this);
         }
         else
         {
-            TESFile_CloseGroup(apArg1);
+            TESFile_CloseGroup(this);
         }
     }
 }
@@ -3431,11 +3437,12 @@ struct TESFile
 	char pad00[0x334];
 	unsigned char ucLow : 4;
 	unsigned char ucField : 1;
+    bool GetOptimizedFile() const;
 };
 
-bool TESFile_GetOptimizedFile(const TESFile* apThis)
+bool TESFile::GetOptimizedFile() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_TESFile_GetOptimizedFile
 
@@ -3487,11 +3494,12 @@ struct TESFile
 	char pad00[0x334];
 	unsigned char ucLow : 1;
 	unsigned char ucField : 1;
+    bool GetAltered() const;
 };
 
-bool TESFile_GetAltered(const TESFile* apThis)
+bool TESFile::GetAltered() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_TESFile_GetAltered
 
@@ -3512,11 +3520,12 @@ struct TESFile
 	char pad00[0x334];
 	unsigned char ucLow : 3;
 	unsigned char ucField : 1;
+    bool GetActive() const;
 };
 
-bool TESFile_GetActive(const TESFile* apThis)
+bool TESFile::GetActive() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_TESFile_GetActive
 
@@ -3663,6 +3672,7 @@ struct TESFile
 	BSFile* m_pFile;
 	char pad58[0x264];
 	unsigned int m_filesize;
+    float GetPercentage();
 };
 
 struct BSFile
@@ -3673,9 +3683,9 @@ struct BSFile
 	unsigned int u180;
 };
 
-float TESFile_GetPercentage(TESFile* apThis)
+float TESFile::GetPercentage()
 {
-	BSFile* p502 = apThis->m_pFile;
+	BSFile* p502 = m_pFile;
 	if (!p502)
 	{
 	return 0.0f;
@@ -3686,7 +3696,7 @@ float TESFile_GetPercentage(TESFile* apThis)
 	{
 	v1 = p502->u180;
 	}
-	return (float)((__int64)((unsigned __int64)v1)) / (float)((__int64)((unsigned __int64)apThis->m_filesize));
+	return (float)((__int64)((unsigned __int64)v1)) / (float)((__int64)((unsigned __int64)m_filesize));
 }
 }   // namespace ns_TESFile_GetPercentage
 
@@ -3830,12 +3840,13 @@ struct Node {
 struct TESFile {
     void* unk00;
     Node* pThreadSafeParent;
+    Node* GetThreadSafeParent();
 };
 
 // The last node of the list, or nothing when it is empty.
-Node* TESFile_GetThreadSafeParent(TESFile* list)
+Node* TESFile::GetThreadSafeParent()
 {
-    Node* node = list->pThreadSafeParent;
+    Node* node = pThreadSafeParent;
     while (node && node->next)
         node = node->next;
     return node;
@@ -4003,20 +4014,21 @@ struct TESFile
     uint32_t m_actualChunkSize;
     uint32_t m_filesize;
     uint32_t m_fileoffset;
+    void SetFile(BSFile* input);
 };
 
 // src: reasoned; records an input value and caches its status.
-void TESFile_SetFile(TESFile* state, BSFile* input)
+void TESFile::SetFile(BSFile* input)
 {
-    state->m_pFile = input;
+    m_pFile = input;
     if (input != 0)
     {
         int32_t inputType = input->iAuxTrueFilePos;
         int64_t typeValue = inputType;
         if (inputType == -1)
             typeValue = reinterpret_cast<intptr_t>(input->uiTrueFilePos);
-        state->m_fileoffset = static_cast<uint32_t>(typeValue);
-        state->m_filesize = reinterpret_cast<uint32_t (*)(BSFile*)>(input->vtable[11])(input);
+        m_fileoffset = static_cast<uint32_t>(typeValue);
+        m_filesize = reinterpret_cast<uint32_t (*)(BSFile*)>(input->vtable[11])(input);
     }
 }
 }   // namespace ns_TESFile_SetFile
@@ -4518,11 +4530,12 @@ struct TESFile
 	char pad00[0x334];
 	unsigned char ucLow : 5;
 	unsigned char ucField : 1;
+    bool GetTempIDOwner() const;
 };
 
-bool TESFile_GetTempIDOwner(const TESFile* apThis)
+bool TESFile::GetTempIDOwner() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_TESFile_GetTempIDOwner
 
@@ -7216,9 +7229,10 @@ namespace ns_BSFile_QTrueFilePos {
 struct BSFile {
     char m_pad_0x0[0x180];
     void* uiTrueFilePos;
+    void* QTrueFilePos();
 };
 
-void* BSFile_QTrueFilePos(BSFile* self) { return self->uiTrueFilePos; }
+void* BSFile::QTrueFilePos() { return uiTrueFilePos; }
 }   // namespace ns_BSFile_QTrueFilePos
 
 // @f4 0x140135e70

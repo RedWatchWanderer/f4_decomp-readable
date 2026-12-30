@@ -873,6 +873,7 @@ struct hkbRagdollDriver
 	char pad00[0x58];
 	Member58_Object k58;
 	unsigned __int64 u70;
+    void removeAttachedRigidBody(unsigned __int64 auiArg1);
 };
 
 struct Local8
@@ -882,12 +883,12 @@ struct Local8
 
 void hkMapBase_remove_uint64_hkMapOperations(void*, void*, unsigned __int64);
 
-void hkbRagdollDriver_removeAttachedRigidBody(hkbRagdollDriver* apThis, unsigned __int64 auiArg1)
+void hkbRagdollDriver::removeAttachedRigidBody(unsigned __int64 auiArg1)
 {
 	Local8 kLocal8;
-	if (apThis->u70)
+	if (u70)
 	{
-	hkMapBase_remove_uint64_hkMapOperations(&apThis->k58, &kLocal8, auiArg1);
+	hkMapBase_remove_uint64_hkMapOperations(&k58, &kLocal8, auiArg1);
 	}
 }
 }   // namespace ns_hkbRagdollDriver_removeAttachedRigidBody

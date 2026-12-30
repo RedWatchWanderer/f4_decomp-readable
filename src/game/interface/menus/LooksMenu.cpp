@@ -833,6 +833,7 @@ struct LooksMenu {
     uint32_t MenuObj_Type;
     char pad2c[4];
     void* MenuObj_mValue;
+    void InitializeControls();
 };
 
 extern uint32_t LooksMenu_uiSelectedCharacter;
@@ -846,19 +847,19 @@ void Scaleform_GFx_Value_ObjectInterface_Invoke(void* ctx, void* stream, void* a
 static inline bool IsWriteMode(uint32_t m) { return (m & 0x8f) == 0xa; }
 static inline bool HasBit6(uint32_t f) { return ((f >> 6) & 1) != 0; }
 
-void LooksMenu_InitializeControls(LooksMenu* self)
+void LooksMenu::InitializeControls()
 {
-    LooksMenu_InitializeBoneRegions(self);
+    LooksMenu_InitializeBoneRegions(this);
     CountHolder* h = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->holder;
     Value arg;
     uint32_t n = h ? h->count : 0;
     arg.size.small = n;
     arg.data = 0;
     arg.Type = 4;
-    Scaleform_GFx_Value_ObjectInterface_SetMember(self->MenuObj_pObjectInterface, self->MenuObj_mValue, "characterPresetCount", &arg, IsWriteMode(self->MenuObj_Type));
+    Scaleform_GFx_Value_ObjectInterface_SetMember(MenuObj_pObjectInterface, MenuObj_mValue, "characterPresetCount", &arg, IsWriteMode(MenuObj_Type));
     if (HasBit6(arg.Type))
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(arg.data, &arg, arg.size.wide);
-    Scaleform_GFx_Value_ObjectInterface_Invoke(self->MenuObj_pObjectInterface, self->MenuObj_mValue, 0, "InitList", 0, 0, IsWriteMode(self->MenuObj_Type));
+    Scaleform_GFx_Value_ObjectInterface_Invoke(MenuObj_pObjectInterface, MenuObj_mValue, 0, "InitList", 0, 0, IsWriteMode(MenuObj_Type));
 }
 }   // namespace ns_LooksMenu_InitializeControls
 

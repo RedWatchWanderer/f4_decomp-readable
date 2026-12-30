@@ -235,6 +235,7 @@ struct hkcdPlanarCsgOperand
     void* m_solid; // +0x20
     uint8_t pad28[0x10];
     hkcdConvexCellsTree3D* m_regions; // +0x38
+    void setPlanesCollection(void* apArg2, void* apArg3);
 };
 
 struct hkcdConvexCellsTree3D
@@ -246,23 +247,23 @@ struct hkcdConvexCellsTree3D
 void hkcdPlanarGeometry_setPlanesCollection(void*, void*, void*);
 void hkcdPlanarSolid_setPlanesCollection(void*, void*, void*, int);
 
-void hkcdPlanarCsgOperand_setPlanesCollection(hkcdPlanarCsgOperand* apArg1, void* apArg2, void* apArg3)
+void hkcdPlanarCsgOperand::setPlanesCollection(void* apArg2, void* apArg3)
 {
-    if (apArg1->m_geometry != 0)
+    if (m_geometry != 0)
     {
-        hkcdPlanarGeometry_setPlanesCollection(apArg1->m_geometry, apArg2, apArg3);
+        hkcdPlanarGeometry_setPlanesCollection(m_geometry, apArg2, apArg3);
     }
-    if (apArg1->m_danglingGeometry != 0)
+    if (m_danglingGeometry != 0)
     {
-        hkcdPlanarGeometry_setPlanesCollection(apArg1->m_danglingGeometry, apArg2, apArg3);
+        hkcdPlanarGeometry_setPlanesCollection(m_danglingGeometry, apArg2, apArg3);
     }
-    if (apArg1->m_solid != 0)
+    if (m_solid != 0)
     {
-        hkcdPlanarSolid_setPlanesCollection(apArg1->m_solid, apArg2, apArg3, 0);
+        hkcdPlanarSolid_setPlanesCollection(m_solid, apArg2, apArg3, 0);
     }
-    if (apArg1->m_regions != 0)
+    if (m_regions != 0)
     {
-        hkcdPlanarGeometry_setPlanesCollection(apArg1->m_regions->m_mesh, apArg2, apArg3);
+        hkcdPlanarGeometry_setPlanesCollection(m_regions->m_mesh, apArg2, apArg3);
     }
 }
 }   // namespace ns_hkcdPlanarCsgOperand_setPlanesCollection
@@ -280,6 +281,7 @@ struct hkcdPlanarCsgOperand
     void* m20; // +0x20
     uint8_t pad28[0x10];
     hkcdConvexCellsTree3D* m38; // +0x38
+    void shiftPlaneIds(int apArg2);
 };
 
 struct hkcdConvexCellsTree3D
@@ -291,23 +293,23 @@ struct hkcdConvexCellsTree3D
 void hkcdPlanarGeometry_shiftPlaneIds(void*, int);
 void hkcdPlanarSolid_shiftPlaneIds(void*, int);
 
-void hkcdPlanarCsgOperand_shiftPlaneIds(hkcdPlanarCsgOperand* apArg1, int apArg2)
+void hkcdPlanarCsgOperand::shiftPlaneIds(int apArg2)
 {
-    if (apArg1->m10 != 0)
+    if (m10 != 0)
     {
-        hkcdPlanarGeometry_shiftPlaneIds(apArg1->m10, apArg2);
+        hkcdPlanarGeometry_shiftPlaneIds(m10, apArg2);
     }
-    if (apArg1->m18 != 0)
+    if (m18 != 0)
     {
-        hkcdPlanarGeometry_shiftPlaneIds(apArg1->m18, apArg2);
+        hkcdPlanarGeometry_shiftPlaneIds(m18, apArg2);
     }
-    if (apArg1->m20 != 0)
+    if (m20 != 0)
     {
-        hkcdPlanarSolid_shiftPlaneIds(apArg1->m20, apArg2);
+        hkcdPlanarSolid_shiftPlaneIds(m20, apArg2);
     }
-    if (apArg1->m38 != 0)
+    if (m38 != 0)
     {
-        hkcdPlanarGeometry_shiftPlaneIds(apArg1->m38->m_mesh, apArg2);
+        hkcdPlanarGeometry_shiftPlaneIds(m38->m_mesh, apArg2);
     }
 }
 }   // namespace ns_hkcdPlanarCsgOperand_shiftPlaneIds
@@ -413,6 +415,7 @@ struct hkcdPlanarCsgOperand
     void* m20; // +0x20
     uint8_t pad28[0x10];
     hkcdConvexCellsTree3D* m38; // +0x38
+    void collectUsedPlaneIds(void* apArg2);
 };
 
 struct hkcdConvexCellsTree3D
@@ -424,23 +427,23 @@ struct hkcdConvexCellsTree3D
 void hkcdPlanarGeometry_collectUsedPlaneIds(void*, void*);
 void hkcdPlanarSolid_collectUsedPlaneIds(void*, void*);
 
-void hkcdPlanarCsgOperand_collectUsedPlaneIds(hkcdPlanarCsgOperand* apArg1, void* apArg2)
+void hkcdPlanarCsgOperand::collectUsedPlaneIds(void* apArg2)
 {
-    if (apArg1->m10 != 0)
+    if (m10 != 0)
     {
-        hkcdPlanarGeometry_collectUsedPlaneIds(apArg1->m10, apArg2);
+        hkcdPlanarGeometry_collectUsedPlaneIds(m10, apArg2);
     }
-    if (apArg1->m18 != 0)
+    if (m18 != 0)
     {
-        hkcdPlanarGeometry_collectUsedPlaneIds(apArg1->m18, apArg2);
+        hkcdPlanarGeometry_collectUsedPlaneIds(m18, apArg2);
     }
-    if (apArg1->m20 != 0)
+    if (m20 != 0)
     {
-        hkcdPlanarSolid_collectUsedPlaneIds(apArg1->m20, apArg2);
+        hkcdPlanarSolid_collectUsedPlaneIds(m20, apArg2);
     }
-    if (apArg1->m38 != 0)
+    if (m38 != 0)
     {
-        hkcdPlanarGeometry_collectUsedPlaneIds(apArg1->m38->m_mesh, apArg2);
+        hkcdPlanarGeometry_collectUsedPlaneIds(m38->m_mesh, apArg2);
     }
 }
 }   // namespace ns_hkcdPlanarCsgOperand_collectUsedPlaneIds
@@ -4974,6 +4977,7 @@ struct hkcdPlanarCsgOperand {
     void* data;
     uint32_t size;
     uint32_t capacity;
+    void removeGeometrySources();
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
@@ -4985,19 +4989,19 @@ static inline MemoryAllocator* Allocator()
     return reinterpret_cast<MemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
-void hkcdPlanarCsgOperand_removeGeometrySources(hkcdPlanarCsgOperand* container)
+void hkcdPlanarCsgOperand::removeGeometrySources()
 {
-    Object* entries = (Object*)container->data;
-    for (int index = (int)container->size - 1; index >= 0; --index) {
+    Object* entries = (Object*)data;
+    for (int index = (int)size - 1; index >= 0; --index) {
         Object& entry = entries[index];
         hkcdPlanarCsgOperand_GeomSource_dtor(&entry);
     }
-    uint32_t capacity = container->capacity;
-    container->size = 0;
+    uint32_t capacity = this->capacity;
+    size = 0;
     if ((int)capacity >= 0)
-        Allocator()->unk20(container->data, ((capacity & 0x3fffffff) * 3) * 8);
-    container->data = 0;
-    container->capacity = 0x80000000;
+        Allocator()->unk20(data, ((capacity & 0x3fffffff) * 3) * 8);
+    data = 0;
+    this->capacity = 0x80000000;
 }
 }   // namespace ns_hkcdPlanarCsgOperand_removeGeometrySources
 

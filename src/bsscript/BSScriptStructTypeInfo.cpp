@@ -102,16 +102,17 @@ struct StructTypeInfo {
     char pad00[0x40];
     char member[0x28];  // 40
     int32_t state;      // 68
+    bool HasVariable(void* key, bool flag);
 };
 bool BSTScatterTableBase_QContainsKeyImpl_BSFixedString_uint(void* member, void* key, bool flag);
 
 // False when not in state 3 and the flag is set; otherwise asks BSTScatterTableBase_QContainsKeyImpl_BSFixedString_uint for the member at +0x40.
-bool BSScript_StructTypeInfo_HasVariable(StructTypeInfo* object, void* key, bool flag)
+bool StructTypeInfo::HasVariable(void* key, bool flag)
 {
-    if (object->state != 3 && flag) {
+    if (state != 3 && flag) {
         return false;
     }
-    return BSTScatterTableBase_QContainsKeyImpl_BSFixedString_uint(object->member, key, flag);
+    return BSTScatterTableBase_QContainsKeyImpl_BSFixedString_uint(member, key, flag);
 }
 }   // namespace ns_BSScript_StructTypeInfo_HasVariable
 
@@ -732,16 +733,17 @@ struct StructTypeInfo {
     uint32_t count;            // 30
     char pad34[0x34];
     int32_t state;             // 68
+    bool GetVariableIsConst(uint32_t index, bool any);
 };
 
 // The flag of entry index; false when out of range, or when "any" is set outside state 3.
-bool BSScript_StructTypeInfo_GetVariableIsConst(StructTypeInfo* object, uint32_t index, bool any)
+bool StructTypeInfo::GetVariableIsConst(uint32_t index, bool any)
 {
-    if (object->state != 3 && any) {
+    if (state != 3 && any) {
         return false;
     }
-    if (index < object->count) {
-        return object->entries[index].flag;
+    if (index < count) {
+        return entries[index].flag;
     }
     return false;
 }
@@ -1344,13 +1346,14 @@ void BSTScatterTableBase_ForEachImpl_lambda_a6bb97b0(void* entries, ValueFinder*
 struct StructTypeInfo {
     uint8_t unk00[0x40];
     uint8_t entries[8];
+    bool GetNameForVariable(const void* key, uint32_t value);
 };
 
 // True when the owner's entries hold value under key.
-bool BSScript_StructTypeInfo_GetNameForVariable(StructTypeInfo* owner, const void* key, uint32_t value) {
+bool StructTypeInfo::GetNameForVariable(const void* key, uint32_t value) {
     bool found = false;
     ValueFinder finder = { &found, &value, key };
-    BSTScatterTableBase_ForEachImpl_lambda_a6bb97b0(owner->entries, &finder);
+    BSTScatterTableBase_ForEachImpl_lambda_a6bb97b0(entries, &finder);
     return found;
 }
 }   // namespace ns_BSScript_StructTypeInfo_GetNameForVariable
@@ -1363,13 +1366,14 @@ struct StructTypeInfo
 {
     uint8_t pad0[0x38];
     unsigned char m38; // +0x38
+    void GetVariableHash();
 };
 
 void BSTHashMapBase_CopyTo_BSFixedString_BSTDefaultScrapScatterTable(void*);
 
-void BSScript_StructTypeInfo_GetVariableHash(StructTypeInfo* apArg1)
+void StructTypeInfo::GetVariableHash()
 {
-    BSTHashMapBase_CopyTo_BSFixedString_BSTDefaultScrapScatterTable(&apArg1->m38);
+    BSTHashMapBase_CopyTo_BSFixedString_BSTDefaultScrapScatterTable(&m38);
 }
 }   // namespace ns_BSScript_StructTypeInfo_GetVariableHash
 

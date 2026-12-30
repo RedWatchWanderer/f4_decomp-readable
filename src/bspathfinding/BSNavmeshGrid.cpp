@@ -115,12 +115,14 @@ public:
     float fRowSectionLen;              // 08
     char pad_0C[0x1C];                 // 0C
     BSTArray_unsigned_short* GridData; // 28
+public:
+    bool IsTriangleInGridCell(unsigned short aiTriangle, unsigned int aiIndex);
 };
 
 // BSNavmeshGrid::IsTriangleInGridCell  // src: PDB 1.10.155
-bool BSNavmeshGrid_IsTriangleInGridCell_2(BSNavmeshGrid* self, unsigned short aiTriangle, unsigned int aiIndex)
+bool BSNavmeshGrid::IsTriangleInGridCell(unsigned short aiTriangle, unsigned int aiIndex)
 {
-    BSTArray_unsigned_short* pArray = &self->GridData[aiIndex];
+    BSTArray_unsigned_short* pArray = &GridData[aiIndex];
     int iFound = -1;
     uint32_t iSize = pArray->size;
     uint32_t i = 0;
@@ -587,12 +589,13 @@ struct BSPathingStreamWrite
     virtual void* vf4(int);
     virtual void vf5();
     virtual void* vf6(int);
+    bool Write(Object* apArg2);
 };
 
-bool BSPathingStreamWrite_Write_BSTArray_unsigned_short_BSTArrayHeapAllocator(BSPathingStreamWrite* apArg1, Object* apArg2)
+bool BSPathingStreamWrite::Write(Object* apArg2)
 {
     int value = apArg2->m10;
-    apArg1->vf4(value);
+    vf4(value);
     unsigned __int64 value6 = value;
     if (value != 0)
     {
@@ -600,7 +603,7 @@ bool BSPathingStreamWrite_Write_BSTArray_unsigned_short_BSTArrayHeapAllocator(BS
         unsigned __int64 cur2 = (unsigned int)value;
         do
         {
-            apArg1->vf6((*(unsigned short*)((uint8_t*)apArg2->m0 + cur)));
+            vf6((*(unsigned short*)((uint8_t*)apArg2->m0 + cur)));
             cur = cur + 2;
             cur2 = cur2 - 1;
         } while ((cur2) != 0);

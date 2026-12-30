@@ -42,13 +42,14 @@ struct NiExtraData
 {
     uint8_t unknown000[0x10];   // 0x00
     BSFixedString m_kName;         // 0x10
+    void* CopyMembers(NiExtraData* dest, void* container);
 };
 
 // Copies this entry's pointer into another entry.  src: reasoned name
-void* NiExtraData_CopyMembers(NiExtraData* self, NiExtraData* dest, void* container)
+void* NiExtraData::CopyMembers(NiExtraData* dest, void* container)
 {
-    NiObject_CopyMembers(self, dest, container);
-    return BSFixedString_operator_assign(&dest->m_kName, &self->m_kName);
+    NiObject_CopyMembers(this, dest, container);
+    return BSFixedString_operator_assign(&dest->m_kName, &m_kName);
 }
 }   // namespace ns_NiExtraData_CopyMembers
 
@@ -420,13 +421,14 @@ struct NiExtraData
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void SetName();
 };
 
 void BSFixedString_operator_assign(void*);
 
-void NiExtraData_SetName(NiExtraData* apArg1)
+void NiExtraData::SetName()
 {
-    BSFixedString_operator_assign(&apArg1->m10);
+    BSFixedString_operator_assign(&m10);
 }
 }   // namespace ns_NiExtraData_SetName
 

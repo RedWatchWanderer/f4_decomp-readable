@@ -1403,9 +1403,10 @@ namespace ns_BSShaderProperty_GetFadeAlpha {
 struct BSShaderProperty {
     char m_pad_0x0[0x48];
     char* pFadeNode;
+    float GetFadeAlpha();
 };
 
-float BSShaderProperty_GetFadeAlpha(BSShaderProperty* self) { return *(float*)(self->pFadeNode + 0x1a0); }
+float BSShaderProperty::GetFadeAlpha() { return *(float*)(pFadeNode + 0x1a0); }
 }   // namespace ns_BSShaderProperty_GetFadeAlpha
 
 // @f4 0x1427cc000
@@ -1414,12 +1415,13 @@ extern float real_3b808081;
 struct BSEffectShaderMaterial {
     char pad00[0xb5];
     uint8_t ucLightingInfluence;  // B5
+    float GetLightingInfluence();
 };
 
 // The byte at +0xb5 as a float, scaled by the constant at 0x142c5b73c.
-float BSEffectShaderMaterial_GetLightingInfluence(BSEffectShaderMaterial* object)
+float BSEffectShaderMaterial::GetLightingInfluence()
 {
-    return static_cast<float>(object->ucLightingInfluence) * real_3b808081;
+    return static_cast<float>(ucLightingInfluence) * real_3b808081;
 }
 }   // namespace ns_BSEffectShaderMaterial_GetLightingInfluence
 
@@ -1453,9 +1455,10 @@ namespace ns_BSShaderAccumulator_GetShadowSceneNode {
 struct BSShaderAccumulator {
     char m_pad_0x0[0x558];
     void* pActiveShadowSceneNode;
+    void* GetShadowSceneNode();
 };
 
-void* BSShaderAccumulator_GetShadowSceneNode(BSShaderAccumulator* self) { return self->pActiveShadowSceneNode; }
+void* BSShaderAccumulator::GetShadowSceneNode() { return pActiveShadowSceneNode; }
 }   // namespace ns_BSShaderAccumulator_GetShadowSceneNode
 
 // @f4 0x1427cc050
@@ -1467,12 +1470,13 @@ struct NiParticlesData {
 struct NiParticles {
     char pad00[0x160];
     NiParticlesData* m_spModelData;  // 160
+    uint32_t GetSubTextureOffsetCount();
 };
 
 // Returns the value at +0x78 of the object at +0x160.
-uint32_t NiParticles_GetSubTextureOffsetCount(NiParticles* object)
+uint32_t NiParticles::GetSubTextureOffsetCount()
 {
-    return object->m_spModelData->m_uiSubTextureOffsetCount;
+    return m_spModelData->m_uiSubTextureOffsetCount;
 }
 }   // namespace ns_NiParticles_GetSubTextureOffsetCount
 
@@ -1488,12 +1492,13 @@ namespace ns_NiStream_IsFlagSet {
 struct NiStream {
     char pad00[0x3d6];
     uint16_t StreamFlags;  // 3D6
+    bool IsFlagSet(uint32_t mask);
 };
 
 // True when any of the given bits are set in the flags at +0x3d6.
-bool NiStream_IsFlagSet(NiStream* object, uint32_t mask)
+bool NiStream::IsFlagSet(uint32_t mask)
 {
-    return (mask & object->StreamFlags) != 0;
+    return (mask & StreamFlags) != 0;
 }
 }   // namespace ns_NiStream_IsFlagSet
 
@@ -1523,9 +1528,10 @@ namespace ns_BSEffectShaderProperty_QBaseColorScale {
 struct BSEffectShaderProperty {
     char m_pad_0x0[0x58];
     char* pMaterial;
+    float QBaseColorScale();
 };
 
-float BSEffectShaderProperty_QBaseColorScale(BSEffectShaderProperty* self) { return *(float*)(self->pMaterial + 0x84); }
+float BSEffectShaderProperty::QBaseColorScale() { return *(float*)(pMaterial + 0x84); }
 }   // namespace ns_BSEffectShaderProperty_QBaseColorScale
 
 // @f4 0x1427cc0b0
@@ -1630,10 +1636,11 @@ struct BSRenderPass {
     uint64_t pInstanceGroupPass;
     uint64_t pDebrisInstanceGroupPass;
     void* ppSceneLights;
+    void* QLights();
 };
 
-void* BSRenderPass_QLights(BSRenderPass* self) {
-    return self->ppSceneLights;
+void* BSRenderPass::QLights() {
+    return ppSceneLights;
 }
 }   // namespace ns_BSRenderPass_QLights
 
@@ -1703,12 +1710,13 @@ struct BSEffectShaderProperty {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48;
     long long unk50;
     Inner* pMaterial; // 0x58
+    float QSoftFalloffDepth();
 };
 
 // src: reasoned â€” reads a float at +0x80 of the object stored at +0x58.
-float BSEffectShaderProperty_QSoftFalloffDepth(BSEffectShaderProperty* self)
+float BSEffectShaderProperty::QSoftFalloffDepth()
 {
-    return self->pMaterial->value;
+    return pMaterial->value;
 }
 }   // namespace ns_BSEffectShaderProperty_QSoftFalloffDepth
 
@@ -1719,10 +1727,11 @@ struct BSParticleShaderEmitter {
     uint64_t unk08;
     uint64_t pProperty;
     uint16_t uiEmitterType;
+    unsigned int QType();
 };
 
-unsigned int BSParticleShaderEmitter_QType(BSParticleShaderEmitter* self) {
-    return self->uiEmitterType;
+unsigned int BSParticleShaderEmitter::QType() {
+    return uiEmitterType;
 }
 }   // namespace ns_BSParticleShaderEmitter_QType
 

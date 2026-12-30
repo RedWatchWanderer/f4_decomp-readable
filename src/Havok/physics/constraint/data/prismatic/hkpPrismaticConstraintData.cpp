@@ -347,6 +347,7 @@ struct hkpPrismaticConstraintData
 {
     uint8_t pad0[0xc0];
     void* m_atoms_m_motor_m_motor; // +0xc0
+    void setMotor(void* apArg2);
 };
 
 static inline void HkAddReference(void* p)
@@ -383,17 +384,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkpPrismaticConstraintData_setMotor(hkpPrismaticConstraintData* apArg1, void* apArg2)
+void hkpPrismaticConstraintData::setMotor(void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->m_atoms_m_motor_m_motor != 0)
+    if (m_atoms_m_motor_m_motor != 0)
     {
-        HkRemoveReference(apArg1->m_atoms_m_motor_m_motor);
+        HkRemoveReference(m_atoms_m_motor_m_motor);
     }
-    apArg1->m_atoms_m_motor_m_motor = apArg2;
+    m_atoms_m_motor_m_motor = apArg2;
 }
 }   // namespace ns_hkpPrismaticConstraintData_setMotor
 

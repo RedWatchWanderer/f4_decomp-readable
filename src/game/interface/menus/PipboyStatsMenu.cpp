@@ -588,13 +588,14 @@ struct PipboyStatsMenu
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void StopPerkSound();
 };
 
 void BSSoundHandle_Stop(void*);
 
-void PipboyStatsMenu_StopPerkSound(PipboyStatsMenu* apArg1)
+void PipboyStatsMenu::StopPerkSound()
 {
-    BSSoundHandle_Stop(&apArg1->m18);
+    BSSoundHandle_Stop(&m18);
 }
 }   // namespace ns_PipboyStatsMenu_StopPerkSound
 

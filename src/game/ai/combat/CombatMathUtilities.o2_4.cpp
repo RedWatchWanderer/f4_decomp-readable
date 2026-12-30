@@ -11448,17 +11448,18 @@ struct ShapeCollection {
         char inlineItems[0x140]; // 008
     };
     uint32_t ShapeArray_iSize;            // 148
+    void Clear();
 };
 
 void BSTSmallArrayHeapAllocatorCore_Deallocate(ShapeCollection* array);  // frees the items
 
 // src: reasoned name (one instance of a clear template). Frees the items, when there are any, and empties the array.
-void CombatMathUtilities_ShapeCollection_Clear(ShapeCollection* array)
+void ShapeCollection::Clear()
 {
-    void* items = (array->capacityAndFlag & 0x80000000) ? array->inlineItems : array->ShapeArray_ExtendedBuffer_Core_Buffer;
+    void* items = (capacityAndFlag & 0x80000000) ? inlineItems : ShapeArray_ExtendedBuffer_Core_Buffer;
     if (items) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(array);
-        array->ShapeArray_iSize = 0;
+        BSTSmallArrayHeapAllocatorCore_Deallocate(this);
+        ShapeArray_iSize = 0;
     }
 }
 }   // namespace ns_CombatMathUtilities_ShapeCollection_Clear

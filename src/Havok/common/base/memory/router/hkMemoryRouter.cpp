@@ -66,6 +66,7 @@ struct hkMemoryRouter
 	Type2_58* m_heap;
 	hkMemoryAllocator* m_debug;
 	Type3_68* m_solver;
+    void resetPeakMemoryStatistics();
 };
 
 class hkMemoryAllocator
@@ -136,12 +137,12 @@ public:
 	virtual void V10();
 };
 
-void hkMemoryRouter_resetPeakMemoryStatistics(hkMemoryRouter* apThis)
+void hkMemoryRouter::resetPeakMemoryStatistics()
 {
-	apThis->m_debug->V10();
-	apThis->m_heap->V10();
-	apThis->m_solver->V10();
-	apThis->m_temp->V10();
+	m_debug->V10();
+	m_heap->V10();
+	m_solver->V10();
+	m_temp->V10();
 }
 }   // namespace ns_hkMemoryRouter_resetPeakMemoryStatistics
 

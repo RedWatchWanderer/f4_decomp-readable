@@ -700,10 +700,11 @@ namespace ns_BSScript_ScriptIsDeletedFunctor_QDeleted {
 struct ScriptIsDeletedFunctor {
     uint64_t sScriptName;
     uint8_t bDeleted;
+    unsigned int QDeleted();
 };
 
-unsigned int BSScript_ScriptIsDeletedFunctor_QDeleted(ScriptIsDeletedFunctor* self) {
-    return self->bDeleted;
+unsigned int ScriptIsDeletedFunctor::QDeleted() {
+    return bDeleted;
 }
 }   // namespace ns_BSScript_ScriptIsDeletedFunctor_QDeleted
 
@@ -712,12 +713,13 @@ namespace ns_BSScript_BoundScript_QDiffType {
 struct BoundScript {
     char pad00[0x10];
     int32_t mode : 3;  // 10
+    int32_t QDiffType();
 };
 
 // Returns the signed 3-bit field at +0x10.
-int32_t BSScript_BoundScript_QDiffType(BoundScript* object)
+int32_t BoundScript::QDiffType()
 {
-    return object->mode;
+    return mode;
 }
 }   // namespace ns_BSScript_BoundScript_QDiffType
 
@@ -741,10 +743,11 @@ namespace ns_BSScript_ObjBindPolicyInternal_FindBoundObjectOnChildFunctor_QFound
 struct FindBoundObjectOnChildFunctor {
     uint64_t kFunctor;
     uint8_t bFound;
+    unsigned int QFound();
 };
 
-unsigned int BSScript_ObjBindPolicyInternal_FindBoundObjectOnChildFunctor_QFound(FindBoundObjectOnChildFunctor* self) {
-    return self->bFound;
+unsigned int FindBoundObjectOnChildFunctor::QFound() {
+    return bFound;
 }
 }   // namespace ns_BSScript_ObjBindPolicyInternal_FindBoundObjectOnChildFunctor_QFound
 
@@ -754,10 +757,11 @@ struct FindBoundObjectOnParentFunctor {
     uint64_t rChildScripts;
     uint64_t kFunctor;
     uint8_t bFound;
+    unsigned int QFound();
 };
 
-unsigned int BSScript_ObjBindPolicyInternal_FindBoundObjectOnParentFunctor_QFound(FindBoundObjectOnParentFunctor* self) {
-    return self->bFound;
+unsigned int FindBoundObjectOnParentFunctor::QFound() {
+    return bFound;
 }
 }   // namespace ns_BSScript_ObjBindPolicyInternal_FindBoundObjectOnParentFunctor_QFound
 
@@ -860,10 +864,11 @@ namespace ns_BSScript_ObjBindPolicyInternal_CalculateAttachmentSizeFunctor_QSize
 // Stand-in for the owner class until include/ defines it.
 struct CalculateAttachmentSizeFunctor {
     int uiSize;
+    int QSize();
 };
 
 // Returns the object's value field.
-int BSScript_ObjBindPolicyInternal_CalculateAttachmentSizeFunctor_QSize(CalculateAttachmentSizeFunctor* self) { return self->uiSize; }
+int CalculateAttachmentSizeFunctor::QSize() { return uiSize; }
 }   // namespace ns_BSScript_ObjBindPolicyInternal_CalculateAttachmentSizeFunctor_QSize
 
 // @f4 0x1426eab80
@@ -871,10 +876,11 @@ namespace ns_BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_QSize {
 // Stand-in for the owner class until include/ defines it.
 struct CalculatePropertySizeFunctor {
     int uiSize;
+    int QSize();
 };
 
 // Returns the object's value field.
-int BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_QSize(CalculatePropertySizeFunctor* self) { return self->uiSize; }
+int CalculatePropertySizeFunctor::QSize() { return uiSize; }
 }   // namespace ns_BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_QSize
 
 // @f4 0x1426eab90
@@ -917,10 +923,11 @@ struct WritePropertyFunctor {
     uint64_t rStorage;
     uint64_t HandleReaderWriter;
     uint8_t bSuccess;
+    unsigned int QSuccess();
 };
 
-unsigned int BSScript_ObjBindPolicyInternal_WritePropertyFunctor_QSuccess(WritePropertyFunctor* self) {
-    return self->bSuccess;
+unsigned int WritePropertyFunctor::QSuccess() {
+    return bSuccess;
 }
 }   // namespace ns_BSScript_ObjBindPolicyInternal_WritePropertyFunctor_QSuccess
 

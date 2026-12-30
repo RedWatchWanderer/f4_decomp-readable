@@ -477,6 +477,7 @@ struct BGSDistantTreeBlock
 	char pad00[0x78];
 	BGSTerrainNode* pNode;
 	unsigned char bDoneLoading;
+    void OnLoadFinished();
 };
 
 struct BGSTerrainNode
@@ -490,15 +491,15 @@ struct BGSTerrainNode
 extern __declspec(thread) unsigned int etMemContextS;
 void BGSTerrainManager_SetNeedsImmediateUpdate(unsigned __int64, void*, void*);
 
-void BGSDistantTreeBlock_OnLoadFinished(BGSDistantTreeBlock* apThis)
+void BGSDistantTreeBlock::OnLoadFinished()
 {
 	Local8 kLocal8;
 	Local10 kLocal10;
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x53;
-	apThis->bDoneLoading = 1;
-	BGSTerrainNode* p782 = apThis->pNode;
-	kLocal8.u0 = apThis->pNode->sBaseCellY;
+	bDoneLoading = 1;
+	BGSTerrainNode* p782 = pNode;
+	kLocal8.u0 = pNode->sBaseCellY;
 	kLocal10.u0 = p782->sBaseCellX;
 	BGSTerrainManager_SetNeedsImmediateUpdate(p782->pManager, &kLocal10, &kLocal8);
 	etMemContextS = v0;
@@ -888,6 +889,7 @@ struct BGSDistantTreeBlock {
     uint32_t TreeGroups_iSize;       // 10
     char unk14[0x6E];     // 14
     uint8_t bAllVisible;        // 82
+    void UpdateTreeVisibility();
 };
 
 // The data handler: the number of loaded files at +0xFD0.
@@ -910,10 +912,10 @@ inline bool B09C0Bit(uint32_t value, int bit)
 // For every slot of every group: finds the slot's base object (trying the form id under each loaded file index), then
 // sets the slot's flag when the base is of kind 8 without its part's bit 0, or has form flag 11 or 5. A changed flag
 // marks the group dirty; any set flag marks the owner dirty.
-void BGSDistantTreeBlock_UpdateTreeVisibility(BGSDistantTreeBlock* owner)
+void BGSDistantTreeBlock::UpdateTreeVisibility()
 {
-    for (uint32_t i = 0; i < owner->TreeGroups_iSize; ++i) {
-        B09C0Group* group = owner->TreeGroups_pBuffer[i];
+    for (uint32_t i = 0; i < TreeGroups_iSize; ++i) {
+        B09C0Group* group = TreeGroups_pBuffer[i];
         for (uint32_t j = 0; j < group->count; ++j) {
             B09C0Slot* slot = &group->slots[j];
             B09C0Base* base = NULL;
@@ -938,7 +940,7 @@ void BGSDistantTreeBlock_UpdateTreeVisibility(BGSDistantTreeBlock* owner)
                 group->clean = 0;
             }
             if (flag) {
-                owner->bAllVisible = 0;
+                bAllVisible = 0;
             }
         }
     }

@@ -9,19 +9,20 @@ struct BGSSoundCategory
 {
     uint8_t unknown000[0x5c];
     float fMinFrequencyMult;
+    void SetMinFrequencyMult(float value);
 };
 
-void BGSSoundCategory_SetMinFrequencyMult(BGSSoundCategory* object, float value)
+void BGSSoundCategory::SetMinFrequencyMult(float value)
 {
     if (value > real_3f800000)
     {
-        object->fMinFrequencyMult = real_3f800000;
+        fMinFrequencyMult = real_3f800000;
         return;
     }
     if (value < real_3dcccccd)
     {
-        object->fMinFrequencyMult = real_3dcccccd;
+        fMinFrequencyMult = real_3dcccccd;
         return;
     }
-    object->fMinFrequencyMult = value;
+    fMinFrequencyMult = value;
 }

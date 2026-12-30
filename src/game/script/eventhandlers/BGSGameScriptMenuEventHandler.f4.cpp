@@ -1197,21 +1197,23 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     Entry* entries;
+public:
+    void HandleEvent(Unknown_Vm* vm, Unknown_Arg* argument, Unknown_Value* value);
 };
 
-void GameScript_Internal_EventRegistrationObjectList_HandleEvent(EventRegistrationObjectList* table, Unknown_Vm* vm, Unknown_Arg* argument, Unknown_Value* value)
+void EventRegistrationObjectList::HandleEvent(Unknown_Vm* vm, Unknown_Arg* argument, Unknown_Value* value)
 {
     ContextScope context(18);
     Visitor visitor = { vm, argument, &value };
-    Iterator it = table->begin();
-    Entry* last = table->end();
+    Iterator it = begin();
+    Entry* last = end();
     int result = 1;
     for (; it.current != last && result == 1; ++it) {
         result = BGSGameScriptMenuEventHandler_lambda_74e9058b_operator_call(&visitor, it.current);
     }
-    Entry* entry = table->entries;
+    Entry* entry = entries;
     if (entry) {
-        uint32_t i = table->capacity;
+        uint32_t i = capacity;
         while (i) {
             --i;
             if (entry->next) {
@@ -1229,10 +1231,10 @@ void GameScript_Internal_EventRegistrationObjectList_HandleEvent(EventRegistrati
             ++entry;
         }
     } else {
-        table->capacity = 0;
+        capacity = 0;
     }
-    table->free = table->capacity;
-    table->lastFree = table->capacity;
+    free = capacity;
+    lastFree = capacity;
 }
 }   // namespace ns_GameScript_Internal_EventRegistrationObjectList_HandleEvent_BGSMessage
 

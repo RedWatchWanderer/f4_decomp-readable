@@ -447,15 +447,16 @@ extern __declspec(thread) uint32_t etMemContextS;
 struct ImageSpaceManager {
     char pad00[0x18];
     void** pEffectList_m_pBase;  // 18
+    void RenderEffect(uint32_t index, void* a, void* b, void* c);
 };
 void ImageSpaceManager_RenderEffect_ImageSpaceEffect(ImageSpaceManager* object, void* entry, void* a, void* b, void* c);
 
 // Runs ImageSpaceManager_RenderEffect_ImageSpaceEffect on entry index in allocation context 0x1f.
-void ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager* object, uint32_t index, void* a, void* b, void* c)
+void ImageSpaceManager::RenderEffect(uint32_t index, void* a, void* b, void* c)
 {
     const uint32_t savedContext = etMemContextS;
     etMemContextS = 0x1F;
-    ImageSpaceManager_RenderEffect_ImageSpaceEffect(object, object->pEffectList_m_pBase[index], a, b, c);
+    ImageSpaceManager_RenderEffect_ImageSpaceEffect(this, pEffectList_m_pBase[index], a, b, c);
     etMemContextS = savedContext;
 }
 }   // namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum
@@ -562,15 +563,16 @@ extern __declspec(thread) uint32_t etMemContextS;
 struct ImageSpaceManager {
     char pad00[0x18];
     void** pEffectList_m_pBase;  // 18
+    void RenderEffect(uint32_t index, void* a, void* b, void* c);
 };
 void ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture(ImageSpaceManager* object, void* entry, void* a, void* b, void* c);
 
 // Runs ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture on entry index in allocation context 0x1f.
-void ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_NiTexture(ImageSpaceManager* object, uint32_t index, void* a, void* b, void* c)
+void ImageSpaceManager::RenderEffect(uint32_t index, void* a, void* b, void* c)
 {
     const uint32_t savedContext = etMemContextS;
     etMemContextS = 0x1F;
-    ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture(object, object->pEffectList_m_pBase[index], a, b, c);
+    ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture(this, pEffectList_m_pBase[index], a, b, c);
     etMemContextS = savedContext;
 }
 }   // namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_NiTexture
@@ -666,10 +668,11 @@ struct ImageSpaceManager {
     uint64_t unk58;
     uint64_t pBaseData;
     void* pOverRideBaseData;
+    void SetOverrideBaseData(void* value);
 };
 
-void ImageSpaceManager_SetOverrideBaseData(ImageSpaceManager* self, void* value) {
-    self->pOverRideBaseData = value;
+void ImageSpaceManager::SetOverrideBaseData(void* value) {
+    pOverRideBaseData = value;
 }
 }   // namespace ns_ImageSpaceManager_SetOverrideBaseData
 
@@ -691,10 +694,11 @@ struct ImageSpaceManager {
     uint64_t pBaseData;
     uint64_t pOverRideBaseData;
     void* pUnderwaterBaseData;
+    void SetUnderwaterBaseData(void* value);
 };
 
-void ImageSpaceManager_SetUnderwaterBaseData(ImageSpaceManager* self, void* value) {
-    self->pUnderwaterBaseData = value;
+void ImageSpaceManager::SetUnderwaterBaseData(void* value) {
+    pUnderwaterBaseData = value;
 }
 }   // namespace ns_ImageSpaceManager_SetUnderwaterBaseData
 
@@ -734,12 +738,13 @@ extern char PushedData[];
 struct ImageSpaceManager {
     char pad00[0x80];
     char block[0xb0];  // 80
+    void PushEOFData();
 };
 
 // Copies the 0xb0-byte block at +0x80 into the global at 0x146722150.
-void ImageSpaceManager_PushEOFData(ImageSpaceManager* object)
+void ImageSpaceManager::PushEOFData()
 {
-    memcpy_s(PushedData, 0xB0, object->block, 0xB0);
+    memcpy_s(PushedData, 0xB0, block, 0xB0);
 }
 }   // namespace ns_ImageSpaceManager_PushEOFData
 
@@ -751,13 +756,14 @@ struct ImageSpaceManager
 {
     uint8_t pad0[0x80];
     unsigned char m80; // +0x80
+    void ApplyModData();
 };
 
 void ImageSpaceData_ApplyModifierData(void*);
 
-void ImageSpaceManager_ApplyModData(ImageSpaceManager* apArg1)
+void ImageSpaceManager::ApplyModData()
 {
-    ImageSpaceData_ApplyModifierData(&apArg1->m80);
+    ImageSpaceData_ApplyModifierData(&m80);
 }
 }   // namespace ns_ImageSpaceManager_ApplyModData
 
@@ -769,13 +775,14 @@ struct ImageSpaceManager
 {
     uint8_t pad0[0x80];
     unsigned char m80; // +0x80
+    void ApplyModDataLimited();
 };
 
 void ImageSpaceData_ApplyModifierDataLimited(void*);
 
-void ImageSpaceManager_ApplyModDataLimited(ImageSpaceManager* apArg1)
+void ImageSpaceManager::ApplyModDataLimited()
 {
-    ImageSpaceData_ApplyModifierDataLimited(&apArg1->m80);
+    ImageSpaceData_ApplyModifierDataLimited(&m80);
 }
 }   // namespace ns_ImageSpaceManager_ApplyModDataLimited
 
@@ -787,13 +794,14 @@ struct ImageSpaceManager
 {
     uint8_t pad0[0x80];
     unsigned char m80; // +0x80
+    void FinishApplyModifiers();
 };
 
 void ImageSpaceData_NormalizeColors(void*);
 
-void ImageSpaceManager_FinishApplyModifiers(ImageSpaceManager* apArg1)
+void ImageSpaceManager::FinishApplyModifiers()
 {
-    ImageSpaceData_NormalizeColors(&apArg1->m80);
+    ImageSpaceData_NormalizeColors(&m80);
 }
 }   // namespace ns_ImageSpaceManager_FinishApplyModifiers
 
@@ -802,14 +810,15 @@ namespace ns_ImageSpaceManager_SetLUTData {
 struct ImageSpaceManager {
     char pad00[0x130];
     char member[1];  // 130
+    void SetLUTData(void* argument);
 };
 void ImageSpaceManager_UpdateLUTData(void* member, void* argument);
 
 // Calls ImageSpaceManager_UpdateLUTData on the member at +0x130 when an argument is given.
-void ImageSpaceManager_SetLUTData(ImageSpaceManager* object, void* argument)
+void ImageSpaceManager::SetLUTData(void* argument)
 {
     if (argument) {
-        ImageSpaceManager_UpdateLUTData(object->member, argument);
+        ImageSpaceManager_UpdateLUTData(member, argument);
     }
 }
 }   // namespace ns_ImageSpaceManager_SetLUTData
@@ -909,34 +918,35 @@ struct ImageSpaceManager
     uint64_t unk190;
     uint64_t unk198;
     ImageSpaceLUTData* pOverrideLUTData;
+    void SetOverrideLUTData(const ImageSpaceLUTData* a_src);
 };
 
 void ImageSpaceManager_UpdateLUTData(ImageSpaceLUTData* a_dst, const ImageSpaceLUTData* a_src);
 
-void ImageSpaceManager_SetOverrideLUTData(ImageSpaceManager* a_owner, const ImageSpaceLUTData* a_src)
+void ImageSpaceManager::SetOverrideLUTData(const ImageSpaceLUTData* a_src)
 {
     if (a_src) {
-        if (!a_owner->pOverrideLUTData) {
+        if (!pOverrideLUTData) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             ImageSpaceLUTData* mem = (ImageSpaceLUTData*)MemoryManager_Instance_cbuffer.Allocate(sizeof(ImageSpaceLUTData), 0, false);
-            a_owner->pOverrideLUTData = mem ? ImageSpaceLUTData_ctor(mem) : 0;
+            pOverrideLUTData = mem ? ImageSpaceLUTData_ctor(mem) : 0;
             for (uint32_t i = 0; i < 4; ++i) {
-                a_owner->pOverrideLUTData->flags[i] = a_src->flags[i];
-                BSFixedString_operator_assign(&a_owner->pOverrideLUTData->handles[i], &a_src->handles[i]);
+                pOverrideLUTData->flags[i] = a_src->flags[i];
+                BSFixedString_operator_assign(&pOverrideLUTData->handles[i], &a_src->handles[i]);
                 if (BSFixedString_QLength(&a_src->handles[i])) {
-                    ImageSpaceManager_GetOrCreateLUTDataTexture(&a_owner->pOverrideLUTData->resolved[i], &a_src->handles[i]);
-                    a_owner->pOverrideLUTData->values[i] = a_owner->pOverrideLUTData->resolved[i]->value;
+                    ImageSpaceManager_GetOrCreateLUTDataTexture(&pOverrideLUTData->resolved[i], &a_src->handles[i]);
+                    pOverrideLUTData->values[i] = pOverrideLUTData->resolved[i]->value;
                 } else {
-                    a_owner->pOverrideLUTData->values[i] = BSGraphics_gState_pDefaultImagespaceLUT;
+                    pOverrideLUTData->values[i] = BSGraphics_gState_pDefaultImagespaceLUT;
                 }
             }
         } else {
-            ImageSpaceManager_UpdateLUTData(a_owner->pOverrideLUTData, a_src);
+            ImageSpaceManager_UpdateLUTData(pOverrideLUTData, a_src);
         }
     } else {
-        ImageSpaceLUTData* old = a_owner->pOverrideLUTData;
+        ImageSpaceLUTData* old = pOverrideLUTData;
         if (old) {
             ImageSpaceLUTData_dtor(old);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -944,7 +954,7 @@ void ImageSpaceManager_SetOverrideLUTData(ImageSpaceManager* a_owner, const Imag
             }
             MemoryManager_Instance_cbuffer.Deallocate(old, false);
         }
-        a_owner->pOverrideLUTData = 0;
+        pOverrideLUTData = 0;
     }
 }
 }   // namespace ns_ImageSpaceManager_SetOverrideLUTData
@@ -1021,6 +1031,7 @@ struct ImageSpaceManager {
     void *managerState[2];
     EffectArray<ImageSpaceEffect *> effects;
     void Set(unsigned index, ImageSpaceEffect *effect) { effects.SetAt(index, effect); }
+    void InitEffects();
 };
 void ImageSpaceEffectScalableAmbientObscuranceCS_Init();
 void ImageSpaceManager_AddEffect(ImageSpaceManager *, unsigned, ImageSpaceEffect *);
@@ -1433,64 +1444,64 @@ BSImagespaceShaderBrightPassBlurY13_270CS *BSImagespaceShaderBrightPassBlurY13_2
 struct BSImagespaceShaderBrightPassBlurY15_270CS : ScreenShader<0x240> {};
 BSImagespaceShaderBrightPassBlurY15_270CS *BSImagespaceShaderBrightPassBlurY15_270CS_ctor(void *);
 
-void ImageSpaceManager_InitEffects(ImageSpaceManager *manager) {
+void ImageSpaceManager::InitEffects() {
     AllocationContext context(31);
-    manager->Set(5, Create(ImageSpaceEffectRefraction_ctor));
-    manager->Set(11, Create(ImageSpaceEffectGetHit_ctor));
-    manager->Set(15, Create(BSImagespaceShaderGammaCorrectLUT_ctor));
-    manager->Set(17, Create(BSImagespaceShaderFXAA_ctor));
-    manager->Set(3, Create(ImageSpaceEffectHDR_ctor));
-    manager->Set(4, Create(ImageSpaceEffectHDRCS_ctor));
-    manager->Set(6, Create(ImageSpaceEffectDepthOfField_ctor));
-    manager->Set(7, Create(ImageSpaceEffectDepthOfFieldSplitScreen_ctor));
-    manager->Set(20, Create(ImageSpaceEffectBokehDepthOfField_ctor));
-    manager->Set(9, Create(ImageSpaceEffectFullScreenBlur_ctor));
-    manager->Set(8, Create(ImageSpaceEffectRadialBlur_ctor));
-    manager->Set(22, Create(ImageSpaceEffectMap_ctor));
-    manager->Set(61, Create(ImageSpaceEffectWaterDisplacement_ctor));
-    manager->Set(62, Create(ImageSpaceEffectNoise_ctor));
-    manager->Set(66, Create(ImageSpaceEffectPipboyScreen_ctor));
-    manager->Set(67, Create(ImageSpaceEffectHUDGlass_ctor));
-    manager->Set(12, Create(ImageSpaceEffectVatsTarget_ctor));
-    manager->Set(68, Create(ImageSpaceEffectModMenu_ctor));
-    manager->Set(69, Create(ImageSpaceEffectAmbientOcclusion_ctor));
-    manager->Set(70, Create(ImageSpaceEffectScalableAmbientObscurance_ctor));
-    manager->Set(71, Create(ImageSpaceEffectScalableAmbientObscuranceCS_ctor));
+    Set(5, Create(ImageSpaceEffectRefraction_ctor));
+    Set(11, Create(ImageSpaceEffectGetHit_ctor));
+    Set(15, Create(BSImagespaceShaderGammaCorrectLUT_ctor));
+    Set(17, Create(BSImagespaceShaderFXAA_ctor));
+    Set(3, Create(ImageSpaceEffectHDR_ctor));
+    Set(4, Create(ImageSpaceEffectHDRCS_ctor));
+    Set(6, Create(ImageSpaceEffectDepthOfField_ctor));
+    Set(7, Create(ImageSpaceEffectDepthOfFieldSplitScreen_ctor));
+    Set(20, Create(ImageSpaceEffectBokehDepthOfField_ctor));
+    Set(9, Create(ImageSpaceEffectFullScreenBlur_ctor));
+    Set(8, Create(ImageSpaceEffectRadialBlur_ctor));
+    Set(22, Create(ImageSpaceEffectMap_ctor));
+    Set(61, Create(ImageSpaceEffectWaterDisplacement_ctor));
+    Set(62, Create(ImageSpaceEffectNoise_ctor));
+    Set(66, Create(ImageSpaceEffectPipboyScreen_ctor));
+    Set(67, Create(ImageSpaceEffectHUDGlass_ctor));
+    Set(12, Create(ImageSpaceEffectVatsTarget_ctor));
+    Set(68, Create(ImageSpaceEffectModMenu_ctor));
+    Set(69, Create(ImageSpaceEffectAmbientOcclusion_ctor));
+    Set(70, Create(ImageSpaceEffectScalableAmbientObscurance_ctor));
+    Set(71, Create(ImageSpaceEffectScalableAmbientObscuranceCS_ctor));
     ImageSpaceEffectScalableAmbientObscuranceCS_Init();
-    manager->Set(10, Create(ImageSpaceEffectMotionBlur_ctor));
-    manager->Set(2, Create(ImageSpaceEffectSunbeams_ctor));
-    manager->Set(13, Create(ImageSpaceEffectFullScreenColor_ctor));
-    manager->Set(18, Create(ImageSpaceEffectTemporalAA_ctor));
-    manager->Set(21, Create(ImageSpaceEffectUpsampleDynamicResolution_ctor));
-    manager->Set(63, Create(ImageSpaceEffectRainSplash_ctor));
-    manager->Set(64, Create(ImageSpaceEffectVLSLight_ctor));
-    manager->Set(65, Create(ImageSpaceEffectVLS_ctor));
+    Set(10, Create(ImageSpaceEffectMotionBlur_ctor));
+    Set(2, Create(ImageSpaceEffectSunbeams_ctor));
+    Set(13, Create(ImageSpaceEffectFullScreenColor_ctor));
+    Set(18, Create(ImageSpaceEffectTemporalAA_ctor));
+    Set(21, Create(ImageSpaceEffectUpsampleDynamicResolution_ctor));
+    Set(63, Create(ImageSpaceEffectRainSplash_ctor));
+    Set(64, Create(ImageSpaceEffectVLSLight_ctor));
+    Set(65, Create(ImageSpaceEffectVLS_ctor));
     for (int i = 0; i < 7; ++i) {
         ImageSpaceEffectBlur *blur = Create(ImageSpaceEffectBlur_ctor);
         blur->SetRadius(i + 1);
         blur->SetHorizontal(false);
-        manager->Set(23 + i, blur);
+        Set(23 + i, blur);
         blur = Create(ImageSpaceEffectBlur_ctor);
         blur->SetRadius(i + 1);
         blur->SetHorizontal(true);
-        manager->Set(37 + i, blur);
+        Set(37 + i, blur);
         blur = Create(ImageSpaceEffectBlur_ctor);
         blur->SetRadius(i + 1);
         blur->SetHorizontal(false);
         blur->SetScaleMode(false);
-        manager->Set(30 + i, blur);
+        Set(30 + i, blur);
     }
     for (int i = 0; i < 7; ++i) {
         ImageSpaceEffectBlur *blur = Create(ImageSpaceEffectBlur_ctor);
         blur->SetRadius(i + 1);
         blur->SetHorizontal(false);
         blur->SetComputeMode(true);
-        manager->Set(47 + i, blur);
+        Set(47 + i, blur);
         blur = Create(ImageSpaceEffectBlur_ctor);
         blur->SetRadius(i + 1);
         blur->SetHorizontal(true);
         blur->SetComputeMode(true);
-        manager->Set(54 + i, blur);
+        Set(54 + i, blur);
     }
     {
         ImageSpaceEffectBlurCS *blur = Create(ImageSpaceEffectBlurCS_ctor);
@@ -1498,7 +1509,7 @@ void ImageSpaceManager_InitEffects(ImageSpaceManager *manager) {
         blur->SetHorizontal(true);
         blur->SetWidth(320);
         blur->SetHeight(180);
-        manager->Set(44, blur);
+        Set(44, blur);
     }
     {
         ImageSpaceEffectBlurCS *blur = Create(ImageSpaceEffectBlurCS_ctor);
@@ -1506,7 +1517,7 @@ void ImageSpaceManager_InitEffects(ImageSpaceManager *manager) {
         blur->SetHorizontal(true);
         blur->SetWidth(480);
         blur->SetHeight(270);
-        manager->Set(45, blur);
+        Set(45, blur);
     }
     {
         ImageSpaceEffectBlurCS *blur = Create(ImageSpaceEffectBlurCS_ctor);
@@ -1514,165 +1525,165 @@ void ImageSpaceManager_InitEffects(ImageSpaceManager *manager) {
         blur->SetHorizontal(true);
         blur->SetWidth(1024);
         blur->SetHeight(1024);
-        manager->Set(46, blur);
+        Set(46, blur);
     }
-    manager->Set(72, Create(BSImagespaceShaderCopy_ctor));
-    manager->Set(73, Create(BSImagespaceShaderCopyScaleBias_ctor));
-    manager->Set(74, Create(BSImagespaceShaderCopyVisAlpha_ctor));
-    manager->Set(80, Create(BSImagespaceShaderRefraction_ctor));
-    manager->Set(81, Create(BSImagespaceShaderDoubleVision_ctor));
-    manager->Set(82, Create(BSImagespaceShaderTextureMask_ctor));
-    manager->Set(86, Create(BSImagespaceShaderDepthOfField_ctor));
-    manager->Set(89, Create(BSImagespaceShaderBokehDepthOfFieldPass1_ctor));
-    manager->Set(90, Create(BSImagespaceShaderBokehDepthOfFieldPass2_ctor));
-    manager->Set(91, Create(BSImagespaceShaderBokehDepthOfFieldPass3_ctor));
-    manager->Set(92, Create(BSImagespaceShaderBokehDepthOfFieldPass4_ctor));
-    manager->Set(93, Create(BSImagespaceShaderBokehDepthOfFieldPass4Fogged_ctor));
-    manager->Set(94, Create(BSImagespaceShaderDistantBlur_ctor));
-    manager->Set(205, Create(BSImagespaceShaderFullScreenColor_ctor));
-    manager->Set(83, Create(BSImagespaceShaderMap_ctor));
-    manager->Set(96, Create(BSImagespaceShaderRadialBlur_ctor));
-    manager->Set(97, Create(BSImagespaceShaderRadialBlurMedium_ctor));
-    manager->Set(98, Create(BSImagespaceShaderRadialBlurHigh_ctor));
-    manager->Set(75, Create(BSImagespaceShaderGreyScale_ctor));
-    manager->Set(76, Create(BSImagespaceShaderDownsampleDepth_ctor));
-    manager->Set(77, Create(BSImagespaceShaderCopyStencil_ctor));
-    manager->Set(78, Create(BSImagespaceShaderCopyWaterMask_ctor));
-    manager->Set(79, Create(BSImagespaceShaderCopyShadowMapToArray_ctor));
-    manager->Set(99, Create(BSImagespaceShaderHDRTonemapBlendCinematic_ctor));
-    manager->Set(100, Create(BSImagespaceShaderHDRTonemapBlendCinematicFade_ctor));
-    manager->Set(101, Create(BSImagespaceShaderHDRDownSample16_ctor));
-    manager->Set(102, Create(BSImagespaceShaderHDRDownSample4_ctor));
-    manager->Set(103, Create(BSImagespaceShaderHDRDownSample16Lum_ctor));
-    manager->Set(104, Create(BSImagespaceShaderHDRDownSample4RGB2Lum_ctor));
-    manager->Set(106, Create(BSImagespaceShaderHDRDownSample4LightAdapt_ctor));
-    manager->Set(105, Create(BSImagespaceShaderHDRDownSample4LumClamp_ctor));
-    manager->Set(108, Create(BSImagespaceShaderHDRDownSample16LightAdapt_ctor));
-    manager->Set(107, Create(BSImagespaceShaderHDRDownSample16LumClamp_ctor));
-    manager->Set(109, Create(BSImagespaceShaderHDRDownSample4CS_ctor));
-    manager->Set(110, Create(BSImagespaceShaderHDRDownSample64RGB2LumCS_ctor));
-    manager->Set(111, Create(BSImagespaceShaderHDRDownSample4LumCS_ctor));
-    manager->Set(112, Create(BSImagespaceShaderHDRDownSample16LumCS_ctor));
-    manager->Set(113, Create(BSImagespaceShaderHDRDownSample2LightAdaptCS_ctor));
-    manager->Set(114, Create(BSImagespaceShaderBlur3_ctor));
-    manager->Set(115, Create(BSImagespaceShaderBlur5_ctor));
-    manager->Set(116, Create(BSImagespaceShaderBlur7_ctor));
-    manager->Set(117, Create(BSImagespaceShaderBlur9_ctor));
-    manager->Set(118, Create(BSImagespaceShaderBlur11_ctor));
-    manager->Set(119, Create(BSImagespaceShaderBlur13_ctor));
-    manager->Set(120, Create(BSImagespaceShaderBlur15_ctor));
-    ImageSpaceManager_AddEffect(manager, 121, Create(BSImagespaceShaderHDRBlurX15_320CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 122, Create(BSImagespaceShaderHDRBlurX15_480CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 123, Create(BSImagespaceShaderHDRBlurX15_1024CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 124, Create(BSImagespaceShaderNonHDRBlur3_ctor));
-    ImageSpaceManager_AddEffect(manager, 125, Create(BSImagespaceShaderNonHDRBlur5_ctor));
-    ImageSpaceManager_AddEffect(manager, 126, Create(BSImagespaceShaderNonHDRBlur7_ctor));
-    ImageSpaceManager_AddEffect(manager, 127, Create(BSImagespaceShaderNonHDRBlur9_ctor));
-    ImageSpaceManager_AddEffect(manager, 128, Create(BSImagespaceShaderNonHDRBlur11_ctor));
-    ImageSpaceManager_AddEffect(manager, 129, Create(BSImagespaceShaderNonHDRBlur13_ctor));
-    ImageSpaceManager_AddEffect(manager, 130, Create(BSImagespaceShaderNonHDRBlur15_ctor));
-    ImageSpaceManager_AddEffect(manager, 131, Create(BSImagespaceShaderBrightPassBlur3_ctor));
-    ImageSpaceManager_AddEffect(manager, 132, Create(BSImagespaceShaderBrightPassBlur5_ctor));
-    ImageSpaceManager_AddEffect(manager, 133, Create(BSImagespaceShaderBrightPassBlur7_ctor));
-    ImageSpaceManager_AddEffect(manager, 134, Create(BSImagespaceShaderBrightPassBlur9_ctor));
-    ImageSpaceManager_AddEffect(manager, 135, Create(BSImagespaceShaderBrightPassBlur11_ctor));
-    ImageSpaceManager_AddEffect(manager, 136, Create(BSImagespaceShaderBrightPassBlur13_ctor));
-    ImageSpaceManager_AddEffect(manager, 137, Create(BSImagespaceShaderBrightPassBlur15_ctor));
-    ImageSpaceManager_AddEffect(manager, 138, Create(BSImagespaceShaderBrightPassHDRBlurY15_180CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 139, Create(BSImagespaceShaderBrightPassHDRBlurY15_270CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 140, Create(BSImagespaceShaderBrightPassHDRBlurY15_1024CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 141, Create(BSImagespaceShaderWaterDisplacementClearSimulation_ctor));
-    ImageSpaceManager_AddEffect(manager, 142, Create(BSImagespaceShaderWaterDisplacementTexOffset_ctor));
-    ImageSpaceManager_AddEffect(manager, 143, Create(BSImagespaceShaderWaterDisplacementWadingRipple_ctor));
-    ImageSpaceManager_AddEffect(manager, 144, Create(BSImagespaceShaderWaterDisplacementRainRipple_ctor));
-    ImageSpaceManager_AddEffect(manager, 145, Create(BSImagespaceShaderWaterWadingHeightmap_ctor));
-    ImageSpaceManager_AddEffect(manager, 146, Create(BSImagespaceShaderWaterRainHeightmap_ctor));
-    ImageSpaceManager_AddEffect(manager, 147, Create(BSImagespaceShaderWaterBlendHeightmaps_ctor));
-    ImageSpaceManager_AddEffect(manager, 148, Create(BSImagespaceShaderWaterSmoothHeightmap_ctor));
-    ImageSpaceManager_AddEffect(manager, 149, Create(BSImagespaceShaderWaterDisplacementNormals_ctor));
-    ImageSpaceManager_AddEffect(manager, 150, Create(BSImagespaceShaderNoiseScrollAndBlend_ctor));
-    ImageSpaceManager_AddEffect(manager, 151, Create(BSImagespaceShaderNoiseNormalmap_ctor));
-    ImageSpaceManager_AddEffect(manager, 152, Create(BSImagespaceShaderLocalMap_ctor));
-    ImageSpaceManager_AddEffect(manager, 153, Create(BSImagespaceShaderLocalMapCompanion_ctor));
-    ImageSpaceManager_AddEffect(manager, 154, Create(BSImagespaceShaderAlphaBlend_ctor));
-    ImageSpaceManager_AddEffect(manager, 155, Create(BSImagespaceShaderPipboyScreen_ctor));
-    ImageSpaceManager_AddEffect(manager, 156, Create(BSImagespaceShaderHUDGlass_ctor));
-    ImageSpaceManager_AddEffect(manager, 157, Create(BSImagespaceShaderHUDGlassDropShadow_ctor));
-    ImageSpaceManager_AddEffect(manager, 158, Create(BSImagespaceShaderHUDGlassBlurY_ctor));
-    ImageSpaceManager_AddEffect(manager, 159, Create(BSImagespaceShaderHUDGlassBlurX_ctor));
-    ImageSpaceManager_AddEffect(manager, 160, Create(BSImagespaceShaderHUDGlassMarkers_ctor));
-    ImageSpaceManager_AddEffect(manager, 206, Create(BSImagespaceShaderHUDGlassClear_ctor));
-    ImageSpaceManager_AddEffect(manager, 207, Create(BSImagespaceShaderHUDGlassCopy_ctor));
-    ImageSpaceManager_AddEffect(manager, 161, Create(BSImagespaceShaderVatsTargetDebug_ctor));
-    ImageSpaceManager_AddEffect(manager, 162, Create(BSImagespaceShaderVatsTarget_ctor));
-    ImageSpaceManager_AddEffect(manager, 163, Create(BSImagespaceShaderModMenuEffect_ctor));
-    ImageSpaceManager_AddEffect(manager, 164, Create(BSImagespaceShaderModMenuGlowComposite_ctor));
-    ImageSpaceManager_AddEffect(manager, 165, Create(BSImagespaceShaderAmbientOcclusion_ctor));
-    ImageSpaceManager_AddEffect(manager, 166, Create(BSImagespaceShaderAmbientOcclusionBlur_ctor));
-    ImageSpaceManager_AddEffect(manager, 167, Create(BSImagespaceShaderVLSSpotLight_ctor));
-    ImageSpaceManager_AddEffect(manager, 168, Create(BSImagespaceShaderVLSApplication_ctor));
-    ImageSpaceManager_AddEffect(manager, 169, Create(BSImagespaceShaderVLSComposite_ctor));
-    ImageSpaceManager_AddEffect(manager, 170, Create(BSImagespaceShaderVLSSliceCoord_ctor));
-    ImageSpaceManager_AddEffect(manager, 171, Create(BSImagespaceShaderVLSSliceInterp_ctor));
-    ImageSpaceManager_AddEffect(manager, 172, Create(BSImagespaceShaderVLSSliceStencil_ctor));
-    ImageSpaceManager_AddEffect(manager, 173, Create(BSImagespaceShaderVLSSliceScatterRay_ctor));
-    ImageSpaceManager_AddEffect(manager, 174, Create(BSImagespaceShaderVLSSliceScatterInterp_ctor));
-    ImageSpaceManager_AddEffect(manager, 175, Create(BSImagespaceShaderVLSScatterAccum_ctor));
-    ImageSpaceManager_AddEffect(manager, 176, Create(BSImagespaceShaderSAOCameraZ_ctor));
-    ImageSpaceManager_AddEffect(manager, 177, Create(BSImagespaceShaderSAOMinify_ctor));
-    ImageSpaceManager_AddEffect(manager, 178, Create(BSImagespaceShaderSAORawAO_ctor));
-    ImageSpaceManager_AddEffect(manager, 179, Create(BSImagespaceShaderSAOBlurH_ctor));
-    ImageSpaceManager_AddEffect(manager, 180, Create(BSImagespaceShaderSAOBlurV_ctor));
-    ImageSpaceManager_AddEffect(manager, 181, Create(BSImagespaceShaderSAORawAOEditor_ctor));
-    ImageSpaceManager_AddEffect(manager, 182, Create(BSImagespaceShaderSAOCameraZCS_ctor));
-    ImageSpaceManager_AddEffect(manager, 183, Create(BSImagespaceShaderSAOMinifyCS_ctor));
-    ImageSpaceManager_AddEffect(manager, 184, Create(BSImagespaceShaderSAOCameraAndMipsZCS_ctor));
-    ImageSpaceManager_AddEffect(manager, 185, Create(BSImagespaceShaderSAOMipsZCS_ctor));
-    ImageSpaceManager_AddEffect(manager, 186, Create(BSImagespaceShaderSAORawAOCS_ctor));
-    ImageSpaceManager_AddEffect(manager, 187, Create(BSImagespaceShaderSAOBlurHCS_ctor));
-    ImageSpaceManager_AddEffect(manager, 188, Create(BSImagespaceShaderSAOBlurVCS_ctor));
-    ImageSpaceManager_AddEffect(manager, 189, Create(BSImagespaceShaderMotionBlur_ctor));
-    ImageSpaceManager_AddEffect(manager, 190, Create(BSImagespaceShaderTemporalAA_ctor));
-    ImageSpaceManager_AddEffect(manager, 191, Create(BSImagespaceShaderTemporalAAPipboy_ctor));
-    ImageSpaceManager_AddEffect(manager, 192, Create(BSImagespaceShaderTemporalAAPowerArmorPipboy_ctor));
-    ImageSpaceManager_AddEffect(manager, 14, Create(BSImagespaceShaderGammaCorrect_ctor));
-    ImageSpaceManager_AddEffect(manager, 193, Create(BSImagespaceShaderGammaLinearize_ctor));
-    ImageSpaceManager_AddEffect(manager, 16, Create(BSImagespaceShaderGammaCorrectResize_ctor));
-    ImageSpaceManager_AddEffect(manager, 194, Create(BSImagespaceShaderSunbeams_ctor));
-    ImageSpaceManager_AddEffect(manager, 196, Create(BSImagespaceShaderSSLRRaytracing_ctor));
-    ImageSpaceManager_AddEffect(manager, 197, Create(BSImagespaceShaderSSLRBlurH_ctor));
-    ImageSpaceManager_AddEffect(manager, 198, Create(BSImagespaceShaderSSLRBlurV_ctor));
-    ImageSpaceManager_AddEffect(manager, 195, Create(BSImagespaceShaderSSLRPrepass_ctor));
-    ImageSpaceManager_AddEffect(manager, 87, Create(BSImagespaceShaderDepthOfFieldFogged_ctor));
-    ImageSpaceManager_AddEffect(manager, 88, Create(BSImagespaceShaderDepthOfFieldSplitScreen_ctor));
-    ImageSpaceManager_AddEffect(manager, 95, Create(BSImagespaceShaderDistantBlurFogged_ctor));
-    ImageSpaceManager_AddEffect(manager, 199, Create(BSImagespaceShaderLensFlare_ctor));
-    ImageSpaceManager_AddEffect(manager, 200, Create(BSImagespaceShaderRainSplash_ctor));
-    ImageSpaceManager_AddEffect(manager, 201, Create(BSImagespaceShaderRainSplashUpdate_ctor));
-    ImageSpaceManager_AddEffect(manager, 202, Create(BSImagespaceShaderRainSplashDraw_ctor));
-    ImageSpaceManager_AddEffect(manager, 203, Create(BSImagespaceShaderLensFlareVisibility_ctor));
-    ImageSpaceManager_AddEffect(manager, 204, Create(BSImagespaceShaderUpsampleDynamicResolution_ctor));
-    ImageSpaceManager_AddEffect(manager, 208, Create(BSImagespaceShaderBlurY3_270CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 209, Create(BSImagespaceShaderBlurY5_270CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 210, Create(BSImagespaceShaderBlurY7_270CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 211, Create(BSImagespaceShaderBlurY9_270CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 212, Create(BSImagespaceShaderBlurY11_270CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 213, Create(BSImagespaceShaderBlurY13_270CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 214, Create(BSImagespaceShaderBlurY15_270CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 216, Create(BSImagespaceShaderBlurX3_480CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 217, Create(BSImagespaceShaderBlurX5_480CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 218, Create(BSImagespaceShaderBlurX7_480CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 219, Create(BSImagespaceShaderBlurX9_480CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 220, Create(BSImagespaceShaderBlurX11_480CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 221, Create(BSImagespaceShaderBlurX13_480CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 222, Create(BSImagespaceShaderBlurX15_480CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 224, Create(BSImagespaceShaderBrightPassBlurY3_270CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 225, Create(BSImagespaceShaderBrightPassBlurY5_270CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 226, Create(BSImagespaceShaderBrightPassBlurY7_270CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 227, Create(BSImagespaceShaderBrightPassBlurY9_270CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 228, Create(BSImagespaceShaderBrightPassBlurY11_270CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 229, Create(BSImagespaceShaderBrightPassBlurY13_270CS_ctor));
-    ImageSpaceManager_AddEffect(manager, 230, Create(BSImagespaceShaderBrightPassBlurY15_270CS_ctor));
+    Set(72, Create(BSImagespaceShaderCopy_ctor));
+    Set(73, Create(BSImagespaceShaderCopyScaleBias_ctor));
+    Set(74, Create(BSImagespaceShaderCopyVisAlpha_ctor));
+    Set(80, Create(BSImagespaceShaderRefraction_ctor));
+    Set(81, Create(BSImagespaceShaderDoubleVision_ctor));
+    Set(82, Create(BSImagespaceShaderTextureMask_ctor));
+    Set(86, Create(BSImagespaceShaderDepthOfField_ctor));
+    Set(89, Create(BSImagespaceShaderBokehDepthOfFieldPass1_ctor));
+    Set(90, Create(BSImagespaceShaderBokehDepthOfFieldPass2_ctor));
+    Set(91, Create(BSImagespaceShaderBokehDepthOfFieldPass3_ctor));
+    Set(92, Create(BSImagespaceShaderBokehDepthOfFieldPass4_ctor));
+    Set(93, Create(BSImagespaceShaderBokehDepthOfFieldPass4Fogged_ctor));
+    Set(94, Create(BSImagespaceShaderDistantBlur_ctor));
+    Set(205, Create(BSImagespaceShaderFullScreenColor_ctor));
+    Set(83, Create(BSImagespaceShaderMap_ctor));
+    Set(96, Create(BSImagespaceShaderRadialBlur_ctor));
+    Set(97, Create(BSImagespaceShaderRadialBlurMedium_ctor));
+    Set(98, Create(BSImagespaceShaderRadialBlurHigh_ctor));
+    Set(75, Create(BSImagespaceShaderGreyScale_ctor));
+    Set(76, Create(BSImagespaceShaderDownsampleDepth_ctor));
+    Set(77, Create(BSImagespaceShaderCopyStencil_ctor));
+    Set(78, Create(BSImagespaceShaderCopyWaterMask_ctor));
+    Set(79, Create(BSImagespaceShaderCopyShadowMapToArray_ctor));
+    Set(99, Create(BSImagespaceShaderHDRTonemapBlendCinematic_ctor));
+    Set(100, Create(BSImagespaceShaderHDRTonemapBlendCinematicFade_ctor));
+    Set(101, Create(BSImagespaceShaderHDRDownSample16_ctor));
+    Set(102, Create(BSImagespaceShaderHDRDownSample4_ctor));
+    Set(103, Create(BSImagespaceShaderHDRDownSample16Lum_ctor));
+    Set(104, Create(BSImagespaceShaderHDRDownSample4RGB2Lum_ctor));
+    Set(106, Create(BSImagespaceShaderHDRDownSample4LightAdapt_ctor));
+    Set(105, Create(BSImagespaceShaderHDRDownSample4LumClamp_ctor));
+    Set(108, Create(BSImagespaceShaderHDRDownSample16LightAdapt_ctor));
+    Set(107, Create(BSImagespaceShaderHDRDownSample16LumClamp_ctor));
+    Set(109, Create(BSImagespaceShaderHDRDownSample4CS_ctor));
+    Set(110, Create(BSImagespaceShaderHDRDownSample64RGB2LumCS_ctor));
+    Set(111, Create(BSImagespaceShaderHDRDownSample4LumCS_ctor));
+    Set(112, Create(BSImagespaceShaderHDRDownSample16LumCS_ctor));
+    Set(113, Create(BSImagespaceShaderHDRDownSample2LightAdaptCS_ctor));
+    Set(114, Create(BSImagespaceShaderBlur3_ctor));
+    Set(115, Create(BSImagespaceShaderBlur5_ctor));
+    Set(116, Create(BSImagespaceShaderBlur7_ctor));
+    Set(117, Create(BSImagespaceShaderBlur9_ctor));
+    Set(118, Create(BSImagespaceShaderBlur11_ctor));
+    Set(119, Create(BSImagespaceShaderBlur13_ctor));
+    Set(120, Create(BSImagespaceShaderBlur15_ctor));
+    ImageSpaceManager_AddEffect(this, 121, Create(BSImagespaceShaderHDRBlurX15_320CS_ctor));
+    ImageSpaceManager_AddEffect(this, 122, Create(BSImagespaceShaderHDRBlurX15_480CS_ctor));
+    ImageSpaceManager_AddEffect(this, 123, Create(BSImagespaceShaderHDRBlurX15_1024CS_ctor));
+    ImageSpaceManager_AddEffect(this, 124, Create(BSImagespaceShaderNonHDRBlur3_ctor));
+    ImageSpaceManager_AddEffect(this, 125, Create(BSImagespaceShaderNonHDRBlur5_ctor));
+    ImageSpaceManager_AddEffect(this, 126, Create(BSImagespaceShaderNonHDRBlur7_ctor));
+    ImageSpaceManager_AddEffect(this, 127, Create(BSImagespaceShaderNonHDRBlur9_ctor));
+    ImageSpaceManager_AddEffect(this, 128, Create(BSImagespaceShaderNonHDRBlur11_ctor));
+    ImageSpaceManager_AddEffect(this, 129, Create(BSImagespaceShaderNonHDRBlur13_ctor));
+    ImageSpaceManager_AddEffect(this, 130, Create(BSImagespaceShaderNonHDRBlur15_ctor));
+    ImageSpaceManager_AddEffect(this, 131, Create(BSImagespaceShaderBrightPassBlur3_ctor));
+    ImageSpaceManager_AddEffect(this, 132, Create(BSImagespaceShaderBrightPassBlur5_ctor));
+    ImageSpaceManager_AddEffect(this, 133, Create(BSImagespaceShaderBrightPassBlur7_ctor));
+    ImageSpaceManager_AddEffect(this, 134, Create(BSImagespaceShaderBrightPassBlur9_ctor));
+    ImageSpaceManager_AddEffect(this, 135, Create(BSImagespaceShaderBrightPassBlur11_ctor));
+    ImageSpaceManager_AddEffect(this, 136, Create(BSImagespaceShaderBrightPassBlur13_ctor));
+    ImageSpaceManager_AddEffect(this, 137, Create(BSImagespaceShaderBrightPassBlur15_ctor));
+    ImageSpaceManager_AddEffect(this, 138, Create(BSImagespaceShaderBrightPassHDRBlurY15_180CS_ctor));
+    ImageSpaceManager_AddEffect(this, 139, Create(BSImagespaceShaderBrightPassHDRBlurY15_270CS_ctor));
+    ImageSpaceManager_AddEffect(this, 140, Create(BSImagespaceShaderBrightPassHDRBlurY15_1024CS_ctor));
+    ImageSpaceManager_AddEffect(this, 141, Create(BSImagespaceShaderWaterDisplacementClearSimulation_ctor));
+    ImageSpaceManager_AddEffect(this, 142, Create(BSImagespaceShaderWaterDisplacementTexOffset_ctor));
+    ImageSpaceManager_AddEffect(this, 143, Create(BSImagespaceShaderWaterDisplacementWadingRipple_ctor));
+    ImageSpaceManager_AddEffect(this, 144, Create(BSImagespaceShaderWaterDisplacementRainRipple_ctor));
+    ImageSpaceManager_AddEffect(this, 145, Create(BSImagespaceShaderWaterWadingHeightmap_ctor));
+    ImageSpaceManager_AddEffect(this, 146, Create(BSImagespaceShaderWaterRainHeightmap_ctor));
+    ImageSpaceManager_AddEffect(this, 147, Create(BSImagespaceShaderWaterBlendHeightmaps_ctor));
+    ImageSpaceManager_AddEffect(this, 148, Create(BSImagespaceShaderWaterSmoothHeightmap_ctor));
+    ImageSpaceManager_AddEffect(this, 149, Create(BSImagespaceShaderWaterDisplacementNormals_ctor));
+    ImageSpaceManager_AddEffect(this, 150, Create(BSImagespaceShaderNoiseScrollAndBlend_ctor));
+    ImageSpaceManager_AddEffect(this, 151, Create(BSImagespaceShaderNoiseNormalmap_ctor));
+    ImageSpaceManager_AddEffect(this, 152, Create(BSImagespaceShaderLocalMap_ctor));
+    ImageSpaceManager_AddEffect(this, 153, Create(BSImagespaceShaderLocalMapCompanion_ctor));
+    ImageSpaceManager_AddEffect(this, 154, Create(BSImagespaceShaderAlphaBlend_ctor));
+    ImageSpaceManager_AddEffect(this, 155, Create(BSImagespaceShaderPipboyScreen_ctor));
+    ImageSpaceManager_AddEffect(this, 156, Create(BSImagespaceShaderHUDGlass_ctor));
+    ImageSpaceManager_AddEffect(this, 157, Create(BSImagespaceShaderHUDGlassDropShadow_ctor));
+    ImageSpaceManager_AddEffect(this, 158, Create(BSImagespaceShaderHUDGlassBlurY_ctor));
+    ImageSpaceManager_AddEffect(this, 159, Create(BSImagespaceShaderHUDGlassBlurX_ctor));
+    ImageSpaceManager_AddEffect(this, 160, Create(BSImagespaceShaderHUDGlassMarkers_ctor));
+    ImageSpaceManager_AddEffect(this, 206, Create(BSImagespaceShaderHUDGlassClear_ctor));
+    ImageSpaceManager_AddEffect(this, 207, Create(BSImagespaceShaderHUDGlassCopy_ctor));
+    ImageSpaceManager_AddEffect(this, 161, Create(BSImagespaceShaderVatsTargetDebug_ctor));
+    ImageSpaceManager_AddEffect(this, 162, Create(BSImagespaceShaderVatsTarget_ctor));
+    ImageSpaceManager_AddEffect(this, 163, Create(BSImagespaceShaderModMenuEffect_ctor));
+    ImageSpaceManager_AddEffect(this, 164, Create(BSImagespaceShaderModMenuGlowComposite_ctor));
+    ImageSpaceManager_AddEffect(this, 165, Create(BSImagespaceShaderAmbientOcclusion_ctor));
+    ImageSpaceManager_AddEffect(this, 166, Create(BSImagespaceShaderAmbientOcclusionBlur_ctor));
+    ImageSpaceManager_AddEffect(this, 167, Create(BSImagespaceShaderVLSSpotLight_ctor));
+    ImageSpaceManager_AddEffect(this, 168, Create(BSImagespaceShaderVLSApplication_ctor));
+    ImageSpaceManager_AddEffect(this, 169, Create(BSImagespaceShaderVLSComposite_ctor));
+    ImageSpaceManager_AddEffect(this, 170, Create(BSImagespaceShaderVLSSliceCoord_ctor));
+    ImageSpaceManager_AddEffect(this, 171, Create(BSImagespaceShaderVLSSliceInterp_ctor));
+    ImageSpaceManager_AddEffect(this, 172, Create(BSImagespaceShaderVLSSliceStencil_ctor));
+    ImageSpaceManager_AddEffect(this, 173, Create(BSImagespaceShaderVLSSliceScatterRay_ctor));
+    ImageSpaceManager_AddEffect(this, 174, Create(BSImagespaceShaderVLSSliceScatterInterp_ctor));
+    ImageSpaceManager_AddEffect(this, 175, Create(BSImagespaceShaderVLSScatterAccum_ctor));
+    ImageSpaceManager_AddEffect(this, 176, Create(BSImagespaceShaderSAOCameraZ_ctor));
+    ImageSpaceManager_AddEffect(this, 177, Create(BSImagespaceShaderSAOMinify_ctor));
+    ImageSpaceManager_AddEffect(this, 178, Create(BSImagespaceShaderSAORawAO_ctor));
+    ImageSpaceManager_AddEffect(this, 179, Create(BSImagespaceShaderSAOBlurH_ctor));
+    ImageSpaceManager_AddEffect(this, 180, Create(BSImagespaceShaderSAOBlurV_ctor));
+    ImageSpaceManager_AddEffect(this, 181, Create(BSImagespaceShaderSAORawAOEditor_ctor));
+    ImageSpaceManager_AddEffect(this, 182, Create(BSImagespaceShaderSAOCameraZCS_ctor));
+    ImageSpaceManager_AddEffect(this, 183, Create(BSImagespaceShaderSAOMinifyCS_ctor));
+    ImageSpaceManager_AddEffect(this, 184, Create(BSImagespaceShaderSAOCameraAndMipsZCS_ctor));
+    ImageSpaceManager_AddEffect(this, 185, Create(BSImagespaceShaderSAOMipsZCS_ctor));
+    ImageSpaceManager_AddEffect(this, 186, Create(BSImagespaceShaderSAORawAOCS_ctor));
+    ImageSpaceManager_AddEffect(this, 187, Create(BSImagespaceShaderSAOBlurHCS_ctor));
+    ImageSpaceManager_AddEffect(this, 188, Create(BSImagespaceShaderSAOBlurVCS_ctor));
+    ImageSpaceManager_AddEffect(this, 189, Create(BSImagespaceShaderMotionBlur_ctor));
+    ImageSpaceManager_AddEffect(this, 190, Create(BSImagespaceShaderTemporalAA_ctor));
+    ImageSpaceManager_AddEffect(this, 191, Create(BSImagespaceShaderTemporalAAPipboy_ctor));
+    ImageSpaceManager_AddEffect(this, 192, Create(BSImagespaceShaderTemporalAAPowerArmorPipboy_ctor));
+    ImageSpaceManager_AddEffect(this, 14, Create(BSImagespaceShaderGammaCorrect_ctor));
+    ImageSpaceManager_AddEffect(this, 193, Create(BSImagespaceShaderGammaLinearize_ctor));
+    ImageSpaceManager_AddEffect(this, 16, Create(BSImagespaceShaderGammaCorrectResize_ctor));
+    ImageSpaceManager_AddEffect(this, 194, Create(BSImagespaceShaderSunbeams_ctor));
+    ImageSpaceManager_AddEffect(this, 196, Create(BSImagespaceShaderSSLRRaytracing_ctor));
+    ImageSpaceManager_AddEffect(this, 197, Create(BSImagespaceShaderSSLRBlurH_ctor));
+    ImageSpaceManager_AddEffect(this, 198, Create(BSImagespaceShaderSSLRBlurV_ctor));
+    ImageSpaceManager_AddEffect(this, 195, Create(BSImagespaceShaderSSLRPrepass_ctor));
+    ImageSpaceManager_AddEffect(this, 87, Create(BSImagespaceShaderDepthOfFieldFogged_ctor));
+    ImageSpaceManager_AddEffect(this, 88, Create(BSImagespaceShaderDepthOfFieldSplitScreen_ctor));
+    ImageSpaceManager_AddEffect(this, 95, Create(BSImagespaceShaderDistantBlurFogged_ctor));
+    ImageSpaceManager_AddEffect(this, 199, Create(BSImagespaceShaderLensFlare_ctor));
+    ImageSpaceManager_AddEffect(this, 200, Create(BSImagespaceShaderRainSplash_ctor));
+    ImageSpaceManager_AddEffect(this, 201, Create(BSImagespaceShaderRainSplashUpdate_ctor));
+    ImageSpaceManager_AddEffect(this, 202, Create(BSImagespaceShaderRainSplashDraw_ctor));
+    ImageSpaceManager_AddEffect(this, 203, Create(BSImagespaceShaderLensFlareVisibility_ctor));
+    ImageSpaceManager_AddEffect(this, 204, Create(BSImagespaceShaderUpsampleDynamicResolution_ctor));
+    ImageSpaceManager_AddEffect(this, 208, Create(BSImagespaceShaderBlurY3_270CS_ctor));
+    ImageSpaceManager_AddEffect(this, 209, Create(BSImagespaceShaderBlurY5_270CS_ctor));
+    ImageSpaceManager_AddEffect(this, 210, Create(BSImagespaceShaderBlurY7_270CS_ctor));
+    ImageSpaceManager_AddEffect(this, 211, Create(BSImagespaceShaderBlurY9_270CS_ctor));
+    ImageSpaceManager_AddEffect(this, 212, Create(BSImagespaceShaderBlurY11_270CS_ctor));
+    ImageSpaceManager_AddEffect(this, 213, Create(BSImagespaceShaderBlurY13_270CS_ctor));
+    ImageSpaceManager_AddEffect(this, 214, Create(BSImagespaceShaderBlurY15_270CS_ctor));
+    ImageSpaceManager_AddEffect(this, 216, Create(BSImagespaceShaderBlurX3_480CS_ctor));
+    ImageSpaceManager_AddEffect(this, 217, Create(BSImagespaceShaderBlurX5_480CS_ctor));
+    ImageSpaceManager_AddEffect(this, 218, Create(BSImagespaceShaderBlurX7_480CS_ctor));
+    ImageSpaceManager_AddEffect(this, 219, Create(BSImagespaceShaderBlurX9_480CS_ctor));
+    ImageSpaceManager_AddEffect(this, 220, Create(BSImagespaceShaderBlurX11_480CS_ctor));
+    ImageSpaceManager_AddEffect(this, 221, Create(BSImagespaceShaderBlurX13_480CS_ctor));
+    ImageSpaceManager_AddEffect(this, 222, Create(BSImagespaceShaderBlurX15_480CS_ctor));
+    ImageSpaceManager_AddEffect(this, 224, Create(BSImagespaceShaderBrightPassBlurY3_270CS_ctor));
+    ImageSpaceManager_AddEffect(this, 225, Create(BSImagespaceShaderBrightPassBlurY5_270CS_ctor));
+    ImageSpaceManager_AddEffect(this, 226, Create(BSImagespaceShaderBrightPassBlurY7_270CS_ctor));
+    ImageSpaceManager_AddEffect(this, 227, Create(BSImagespaceShaderBrightPassBlurY9_270CS_ctor));
+    ImageSpaceManager_AddEffect(this, 228, Create(BSImagespaceShaderBrightPassBlurY11_270CS_ctor));
+    ImageSpaceManager_AddEffect(this, 229, Create(BSImagespaceShaderBrightPassBlurY13_270CS_ctor));
+    ImageSpaceManager_AddEffect(this, 230, Create(BSImagespaceShaderBrightPassBlurY15_270CS_ctor));
     context.Leave();
 }
 }   // namespace ns_ImageSpaceManager_InitEffects
@@ -2069,9 +2080,10 @@ struct ImageSpaceManager
 {
     uint8_t unknown000[0x18];
     ImageSpaceEffect** pEffectList_m_pBase;
+    void PrepareEffectRange(int32_t first, int32_t last);
 };
 
-void ImageSpaceManager_PrepareEffectRange(ImageSpaceManager* collection, int32_t first, int32_t last)
+void ImageSpaceManager::PrepareEffectRange(int32_t first, int32_t last)
 {
     ImageSpaceManager_iLastEffect = -1;
     ImageSpaceManager_iActiveEffectsCount = 0;
@@ -2080,7 +2092,7 @@ void ImageSpaceManager_PrepareEffectRange(ImageSpaceManager* collection, int32_t
         int32_t index = first;
         do
         {
-            ImageSpaceEffect* entry = collection->pEffectList_m_pBase[(uint32_t)index];
+            ImageSpaceEffect* entry = pEffectList_m_pBase[(uint32_t)index];
             if (entry != NULL && entry->unknown040())
             {
                 ++ImageSpaceManager_iActiveEffectsCount;

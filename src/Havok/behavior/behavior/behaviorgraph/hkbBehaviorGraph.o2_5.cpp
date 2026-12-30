@@ -220,6 +220,7 @@ struct hkbBehaviorGraph
 {
     uint8_t pad0[0xe0];
     Object2* m_activeNodes; // +0xe0
+    void deleteOnDeactivate();
 };
 
 struct Object2
@@ -256,15 +257,15 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkbBehaviorGraph_cleanupOrphanedNodes(void*);
 extern "C" __declspec(dllimport) Object4* __stdcall TlsGetValue(int);
 
-void hkbBehaviorGraph_deleteOnDeactivate(hkbBehaviorGraph* apArg1)
+void hkbBehaviorGraph::deleteOnDeactivate()
 {
-    hkbBehaviorGraph_cleanupOrphanedNodes(apArg1);
-    void* value7 = apArg1->m_activeNodes;
-    if (apArg1->m_activeNodes != 0)
+    hkbBehaviorGraph_cleanupOrphanedNodes(this);
+    void* value7 = m_activeNodes;
+    if (m_activeNodes != 0)
     {
-        Object2* value2 = apArg1->m_activeNodes;
-        int value3 = apArg1->m_activeNodes->mc;
-        apArg1->m_activeNodes->m8 = 0;
+        Object2* value2 = m_activeNodes;
+        int value3 = m_activeNodes->mc;
+        m_activeNodes->m8 = 0;
         if (value3 >= 0)
         {
             ((Object3*)hkContainerHeapAllocator_s_alloc)->vf4(value2->m0, (value3 & 0x3fffffff) * 8);
@@ -275,7 +276,7 @@ void hkbBehaviorGraph_deleteOnDeactivate(hkbBehaviorGraph* apArg1)
         result3->m58->vf2(value2, 0x10);
         value7 = value2;
     }
-    apArg1->m_activeNodes = 0;
+    m_activeNodes = 0;
 }
 }   // namespace ns_hkbBehaviorGraph_deleteOnDeactivate
 

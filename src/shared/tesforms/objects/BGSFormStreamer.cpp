@@ -91,6 +91,7 @@ struct BGSFormStreamer
         for (int i = 0; i < 4; ++i)
             WriteByte(bytes[i]);
     }
+    void WriteHeader();
 };
 
 // Writes one plugin entry to the save buffer.
@@ -155,16 +156,16 @@ void BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_401be432(PointerArray
 void BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_c2f858c9(PointerArray* files, const SaveFileEntryWriter& writer);
 
 // Writes the version and the names of the loaded plugins, full ones first, then light ones.
-void BSStreamer_BGSFormStreamer_WriteHeader(BGSFormStreamer* buffer)
+void BGSFormStreamer::WriteHeader()
 {
-    buffer->WriteUInt32(2);
+    WriteUInt32(2);
     TESDataHandler* dataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-    buffer->WriteUInt32(dataHandler->compiledFileCollection.files.base.size);
-    BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_401be432(&dataHandler->compiledFileCollection.files, SaveFileEntryWriter(buffer));
+    WriteUInt32(dataHandler->compiledFileCollection.files.base.size);
+    BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_401be432(&dataHandler->compiledFileCollection.files, SaveFileEntryWriter(this));
 
-    buffer->WriteUInt32(dataHandler->compiledFileCollection.smallFiles.base.size);
-    BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_c2f858c9(&dataHandler->compiledFileCollection.smallFiles, SaveFileEntryWriter(buffer));
+    WriteUInt32(dataHandler->compiledFileCollection.smallFiles.base.size);
+    BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_c2f858c9(&dataHandler->compiledFileCollection.smallFiles, SaveFileEntryWriter(this));
 }
 }   // namespace ns_BSStreamer_BGSFormStreamer_WriteHeader
 

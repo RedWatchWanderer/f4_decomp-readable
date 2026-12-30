@@ -341,13 +341,14 @@ uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* base, BSTArrayAllocatorFunc
 struct BSUserContent {
     uint8_t pad[0xE0];
     PlatformArray_ap Platforms;
+    void AddPlatform(BNetPlatform_ap aPlatform);
 };
 
 // src: PC_PDB_2019 0x14256d250
-void BSPlatform_BSUserContent_AddPlatform(BSUserContent* self, BNetPlatform_ap aPlatform)
+void BSUserContent::AddPlatform(BNetPlatform_ap aPlatform)
 {
     try {
-        PlatformArray_ap* platforms = &self->Platforms;
+        PlatformArray_ap* platforms = &Platforms;
 
         Iterator_ap it;
         Iterator_ap result;
@@ -394,6 +395,7 @@ struct BSUserContent
 {
     uint8_t pad0[0xe0];
     unsigned char me0; // +0xe0
+    void RemovePlatform(int apArg2);
 };
 
 struct Object2
@@ -410,16 +412,16 @@ void BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_RemoveAt(void*, void
 void BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_BSUserContent(void*, void*);
 Object2* BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(void*, void*);
 
-void BSPlatform_BSUserContent_RemovePlatform(BSUserContent* apArg1, int apArg2)
+void BSUserContent::RemovePlatform(int apArg2)
 {
     void* tmp;
     __int64 tmp2;
     void* value3;
     void* value;
     Object3* cur;
-    BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_BSUserContent(&apArg1->me0, &tmp);
+    BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_BSUserContent(&me0, &tmp);
     value3 = tmp;
-    if ((void*)tmp != (void*)((BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&apArg1->me0, &tmp2))->m0))
+    if ((void*)tmp != (void*)((BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&me0, &tmp2))->m0))
     {
         value = tmp;
         cur = (Object3*)value;
@@ -430,11 +432,11 @@ void BSPlatform_BSUserContent_RemovePlatform(BSUserContent* apArg1, int apArg2)
                 goto L_6a;
             }
             cur = (Object3*)((uint8_t*)cur + 0x4);
-        } while (((void*)(cur)) != (void*)((BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&apArg1->me0, &tmp2))->m0));
+        } while (((void*)(cur)) != (void*)((BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&me0, &tmp2))->m0));
         return;
         L_6a: ;
         tmp = cur;
-        BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_RemoveAt(&apArg1->me0, &tmp2, &tmp);
+        BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_RemoveAt(&me0, &tmp2, &tmp);
         value3 = cur;
     }
 }
@@ -448,13 +450,14 @@ struct BSUserContent
 {
     uint8_t pad0[0xe0];
     unsigned char me0; // +0xe0
+    void GetPlatforms();
 };
 
 void BSTArray_CopyTo_BNetPlatform(void*);
 
-void BSPlatform_BSUserContent_GetPlatforms(BSUserContent* apArg1)
+void BSUserContent::GetPlatforms()
 {
-    BSTArray_CopyTo_BNetPlatform(&apArg1->me0);
+    BSTArray_CopyTo_BNetPlatform(&me0);
 }
 }   // namespace ns_BSPlatform_BSUserContent_GetPlatforms
 
@@ -642,13 +645,14 @@ struct BSUserContent
 {
     uint8_t pad0[0xf8];
     unsigned char mf8; // +0xf8
+    void GetCategories();
 };
 
 void BSTArray_CopyTo_BSStringT(void*);
 
-void BSPlatform_BSUserContent_GetCategories(BSUserContent* apArg1)
+void BSUserContent::GetCategories()
 {
-    BSTArray_CopyTo_BSStringT(&apArg1->mf8);
+    BSTArray_CopyTo_BSStringT(&mf8);
 }
 }   // namespace ns_BSPlatform_BSUserContent_GetCategories
 
@@ -741,17 +745,18 @@ struct BSUserContent
 {
     uint8_t m_auGap00[0x110];
     NameTable m_kTable;  // 0x110
+    void AddRequiredMod(const char* name);
 };
 
 extern "C" void BSTArray_Add_BSUserContent(NameTable* table, const char* name);
 
 // src: reasoned name — registers a name unless the table already holds it.
-void BSPlatform_BSUserContent_AddRequiredMod(BSUserContent* self, const char* name)
+void BSUserContent::AddRequiredMod(const char* name)
 {
     if (!name || !*name)
         return;
 
-    NameTable* table = &self->m_kTable;
+    NameTable* table = &m_kTable;
     NameIterator temp;
     table->BSTArray_begin_MainMenu_ModManager(&temp);
 
@@ -789,17 +794,18 @@ struct NameList {
 struct BSUserContent {
     uint8_t pad[0x110];
     NameList names;         // +0x110
+    void RemoveRequiredMod(const char* name);
 };
 
 void BSTArray_begin_MainMenu_ModManager(NameList* list, NameIter* out);
 NameIter* BSTArray_end_MainMenu_ModManager(NameList* list, NameIter* out);
 void BSTArray_RemoveAt_BSStringT(NameList* list, NameIter* out, NameIter* position);
 
-void BSPlatform_BSUserContent_RemoveRequiredMod(BSUserContent* self, const char* name)
+void BSUserContent::RemoveRequiredMod(const char* name)
 {
     if (!name || !*name)
         return;
-    NameList* list = &self->names;
+    NameList* list = &names;
     NameIter pos;
     NameIter endTemp;
     BSTArray_begin_MainMenu_ModManager(list, &pos);
@@ -829,13 +835,14 @@ struct BSUserContent
 {
     uint8_t pad0[0x110];
     unsigned char m110; // +0x110
+    void GetRequiredMods();
 };
 
 void BSTArray_CopyTo_BSStringT(void*);
 
-void BSPlatform_BSUserContent_GetRequiredMods(BSUserContent* apArg1)
+void BSUserContent::GetRequiredMods()
 {
-    BSTArray_CopyTo_BSStringT(&apArg1->m110);
+    BSTArray_CopyTo_BSStringT(&m110);
 }
 }   // namespace ns_BSPlatform_BSUserContent_GetRequiredMods
 
@@ -1031,13 +1038,14 @@ struct BSUserContent
 {
     uint8_t pad0[0x128];
     unsigned char m128; // +0x128
+    void GetRequiredDLC();
 };
 
 void BSTArray_CopyTo_DLC(void*);
 
-void BSPlatform_BSUserContent_GetRequiredDLC(BSUserContent* apArg1)
+void BSUserContent::GetRequiredDLC()
 {
-    BSTArray_CopyTo_DLC(&apArg1->m128);
+    BSTArray_CopyTo_DLC(&m128);
 }
 }   // namespace ns_BSPlatform_BSUserContent_GetRequiredDLC
 
@@ -1955,6 +1963,7 @@ struct BSCreation {
     uint64_t unk70;
     uint64_t unk78;
     CategoriesArray categories;
+    void RemoveCategory(const char* category);
 };
 
 void BSTArray_begin_MainMenu_ModManager(CategoriesArray* array, CategoryString** beginOut);
@@ -1962,12 +1971,12 @@ CategoryString** BSTArray_end_MainMenu_ModManager(CategoriesArray* array, Catego
 void BSTArray_RemoveAt_BSStringT(CategoriesArray* array, CategoryString** end, CategoryString** iter);
 
 // src: PC_PDB_2019 0x14256ed00
-void BSPlatform_BSCreation_RemoveCategory(BSCreation* creation, const char* category)
+void BSCreation::RemoveCategory(const char* category)
 {
     if (!category || !*category)
         return;
 
-    CategoriesArray* categories = &creation->categories;
+    CategoriesArray* categories = &this->categories;
     CategoryString* iterator;
     CategoryString* end;
     BSTArray_begin_MainMenu_ModManager(categories, &iterator);
@@ -1995,13 +2004,14 @@ struct BSCreation
 {
     uint8_t pad0[0x80];
     unsigned char m80; // +0x80
+    void GetCategories();
 };
 
 void BSTArray_CopyTo_BSStringT(void*);
 
-void BSPlatform_BSCreation_GetCategories(BSCreation* apArg1)
+void BSCreation::GetCategories()
 {
-    BSTArray_CopyTo_BSStringT(&apArg1->m80);
+    BSTArray_CopyTo_BSStringT(&m80);
 }
 }   // namespace ns_BSPlatform_BSCreation_GetCategories
 
@@ -2619,13 +2629,14 @@ struct BSSearchParams
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
+    void GetCategories();
 };
 
 void BSTArray_CopyTo_BSStringT(void*);
 
-void BSPlatform_BSSearchParams_GetCategories(BSSearchParams* apArg1)
+void BSSearchParams::GetCategories()
 {
-    BSTArray_CopyTo_BSStringT(&apArg1->m30);
+    BSTArray_CopyTo_BSStringT(&m30);
 }
 }   // namespace ns_BSPlatform_BSSearchParams_GetCategories
 
@@ -3670,16 +3681,17 @@ struct BNetImage
 {
 	char pad00[0x10];
 	unsigned __int64 u10;
+    void Clear();
 };
 
 extern char str_empty[];
 unsigned __int64 BSStringT_char_1_DynamicMemoryManagementPol_Set(BNetImage*, void*, unsigned int);
 
-void BSPlatform_BNetImage_Clear(BNetImage* apThis)
+void BNetImage::Clear()
 {
-	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(apThis, str_empty, 0);
+	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(this, str_empty, 0);
 	unsigned __int64 v0 = set;
-	apThis->u10 = 0;
+	u10 = 0;
 }
 }   // namespace ns_BSPlatform_BNetImage_Clear
 
@@ -3825,8 +3837,10 @@ uint32_t UgcContent::bnet_UgcContent_GetBranchId() const
 
 // @f4 0x1425707f0
 namespace ns_bnet_UgcContent_GetCategories {
-struct UgcContent { char m_pad[1]; };
-UgcContent* bnet_UgcContent_GetCategories(UgcContent* self) { return (UgcContent*)((char*)self + 0x420); }
+    struct UgcContent { char m_pad[1];
+    UgcContent* GetCategories();
+};
+UgcContent* UgcContent::GetCategories() { return (UgcContent*)((char*)this + 0x420); }
 }   // namespace ns_bnet_UgcContent_GetCategories
 
 // @f4 0x142570800
@@ -3837,15 +3851,16 @@ struct UgcContent {
     void* field10;
     uint8_t pad18[0x8];
     void* field20;
+    void* GetContentId();
 };
 
-void* bnet_UgcContent_GetContentId(UgcContent* obj)
+void* UgcContent::GetContentId()
 {
-    void* rax = obj->field0;
-    if (obj->field10 != rax) {
+    void* rax = field0;
+    if (field10 != rax) {
         return rax;
     }
-    return &obj->field20;
+    return &field20;
 }
 }   // namespace ns_bnet_UgcContent_GetContentId
 
@@ -3854,9 +3869,10 @@ namespace ns_bnet_UgcContent_GetCreationClubCatalogItemId {
 struct UgcContent {
     char m_pad_0x0[0x8734];
     int m_value;
+    int GetCreationClubCatalogItemId();
 };
 
-int bnet_UgcContent_GetCreationClubCatalogItemId(UgcContent* self) { return self->m_value; }
+int UgcContent::GetCreationClubCatalogItemId() { return m_value; }
 }   // namespace ns_bnet_UgcContent_GetCreationClubCatalogItemId
 
 // @f4 0x142570820

@@ -1308,6 +1308,7 @@ struct NiPSysEmitterCtlr
 {
     uint8_t m_auGap000[0x60];
     NiInterpolator* m_spEmitterActiveInterpolator;  // 0x60
+    void* GetEmitterActiveInterpolator();
 };
 
 unsigned char NiBlendInterpolator_GetHighestWeightedIndex(void* table);
@@ -1329,13 +1330,13 @@ static Table* AsTable(NiInterpolator* object)
 }
 
 // src: reasoned name
-void* NiPSysEmitterCtlr_GetEmitterActiveInterpolator(NiPSysEmitterCtlr* self)
+void* NiPSysEmitterCtlr::GetEmitterActiveInterpolator()
 {
-    void* result = self->m_spEmitterActiveInterpolator->Lookup();
+    void* result = m_spEmitterActiveInterpolator->Lookup();
     if (result)
         return result;
 
-    NiInterpolator* target = self->m_spEmitterActiveInterpolator;
+    NiInterpolator* target = m_spEmitterActiveInterpolator;
     if (target)
     {
         Table* table = AsTable(target);
@@ -1635,6 +1636,7 @@ struct NiBoolInterpolator
     uint8_t pad0[0x20];
     NiBoolData* m_spBoolData; // +0x20
     int m_uiLastIdx; // +0x28
+    void ReplaceKeys(void* apArg2, int apArg3, int apArg4);
 };
 
 struct Object2
@@ -1665,11 +1667,11 @@ void* MemoryManager_UpdateInitState(void*, void*, int, int);
 void* NiObject_ctor(Object2*);
 void* NiBoolData_ReplaceAnim(void*, void*, int, int);
 
-void NiBoolInterpolator_ReplaceKeys(NiBoolInterpolator* apArg1, void* apArg2, int apArg3, int apArg4)
+void NiBoolInterpolator::ReplaceKeys(void* apArg2, int apArg3, int apArg4)
 {
     if (apArg4 != 0)
     {
-        if (apArg1->m_spBoolData == 0)
+        if (m_spBoolData == 0)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
             {
@@ -1691,16 +1693,16 @@ void NiBoolInterpolator_ReplaceKeys(NiBoolInterpolator* apArg1, void* apArg2, in
             {
                 value5 = 0;
             }
-            if ((void*)apArg1->m_spBoolData != (void*)value5)
+            if ((void*)m_spBoolData != (void*)value5)
             {
-                NiBoolData* value7 = apArg1->m_spBoolData;
+                NiBoolData* value7 = m_spBoolData;
                 if (value5 != 0)
                 {
-                    void* value6 = apArg1->m_spBoolData;
+                    void* value6 = m_spBoolData;
                     _InterlockedIncrement((long*)&value5->m8);
                     value7 = (NiBoolData*)value6;
                 }
-                apArg1->m_spBoolData = (NiBoolData*)value5;
+                m_spBoolData = (NiBoolData*)value5;
                 if (value7 != 0)
                 {
                     if (_InterlockedDecrement((long*)&value7->m_uiRefCount) == 0)
@@ -1710,13 +1712,13 @@ void NiBoolInterpolator_ReplaceKeys(NiBoolInterpolator* apArg1, void* apArg2, in
                 }
             }
         }
-        NiBoolData_ReplaceAnim(apArg1->m_spBoolData, apArg2, apArg4, apArg3);
-        apArg1->m_uiLastIdx = 0;
+        NiBoolData_ReplaceAnim(m_spBoolData, apArg2, apArg4, apArg3);
+        m_uiLastIdx = 0;
         return;
     }
-    if (apArg1->m_spBoolData != 0)
+    if (m_spBoolData != 0)
     {
-        NiBoolData_ReplaceAnim(apArg1->m_spBoolData, 0, 0, 0);
+        NiBoolData_ReplaceAnim(m_spBoolData, 0, 0, 0);
     }
 }
 }   // namespace ns_NiBoolInterpolator_ReplaceKeys
@@ -1732,6 +1734,7 @@ struct NiFloatInterpolator
     uint8_t pad0[0x20];
     NiFloatData* m_spFloatData; // +0x20
     int m_uiLastIdx; // +0x28
+    void ReplaceKeys(void* apArg2, int apArg3, int apArg4);
 };
 
 struct Object2
@@ -1762,11 +1765,11 @@ void* MemoryManager_UpdateInitState(void*, void*, int, int);
 void* NiObject_ctor(Object2*);
 void* NiFloatData_ReplaceAnim(void*, void*, int, int);
 
-void NiFloatInterpolator_ReplaceKeys(NiFloatInterpolator* apArg1, void* apArg2, int apArg3, int apArg4)
+void NiFloatInterpolator::ReplaceKeys(void* apArg2, int apArg3, int apArg4)
 {
     if (apArg3 != 0)
     {
-        if (apArg1->m_spFloatData == 0)
+        if (m_spFloatData == 0)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
             {
@@ -1788,16 +1791,16 @@ void NiFloatInterpolator_ReplaceKeys(NiFloatInterpolator* apArg1, void* apArg2, 
             {
                 value5 = 0;
             }
-            if ((void*)apArg1->m_spFloatData != (void*)value5)
+            if ((void*)m_spFloatData != (void*)value5)
             {
-                NiFloatData* value7 = apArg1->m_spFloatData;
+                NiFloatData* value7 = m_spFloatData;
                 if (value5 != 0)
                 {
-                    void* value6 = apArg1->m_spFloatData;
+                    void* value6 = m_spFloatData;
                     _InterlockedIncrement((long*)&value5->m8);
                     value7 = (NiFloatData*)value6;
                 }
-                apArg1->m_spFloatData = (NiFloatData*)value5;
+                m_spFloatData = (NiFloatData*)value5;
                 if (value7 != 0)
                 {
                     long count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
@@ -1808,13 +1811,13 @@ void NiFloatInterpolator_ReplaceKeys(NiFloatInterpolator* apArg1, void* apArg2, 
                 }
             }
         }
-        NiFloatData_ReplaceAnim(apArg1->m_spFloatData, apArg2, apArg3, apArg4);
-        apArg1->m_uiLastIdx = 0;
+        NiFloatData_ReplaceAnim(m_spFloatData, apArg2, apArg3, apArg4);
+        m_uiLastIdx = 0;
         return;
     }
-    if (apArg1->m_spFloatData != 0)
+    if (m_spFloatData != 0)
     {
-        NiFloatData_ReplaceAnim(apArg1->m_spFloatData, 0, 0, 0);
+        NiFloatData_ReplaceAnim(m_spFloatData, 0, 0, 0);
     }
 }
 }   // namespace ns_NiFloatInterpolator_ReplaceKeys

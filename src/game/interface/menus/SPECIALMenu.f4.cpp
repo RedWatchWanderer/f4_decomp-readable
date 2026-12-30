@@ -712,23 +712,24 @@ struct SPECIALMenu {
     void* pUIMovie;
     uint8_t pad48[0xA0];
     uint8_t intro[8];
+    void InitMenu(Value* list);
 };
 
 // src: STRING "$SpecialIntroText"
-void SPECIALMenu_InitMenu(SPECIALMenu* menu, Value* list) {
+void SPECIALMenu::InitMenu(Value* list) {
     if (list->IsArray()) {
         Value entry;
         Value text;
         BSString description;
 
-        Scaleform_GFx_Value_operator_assign(menu->intro);
+        Scaleform_GFx_Value_operator_assign(intro);
 
-        Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &entry, 0, 0, 0);
+        Scaleform_GFx_Movie_CreateObject(pUIMovie, &entry, 0, 0, 0);
         text = "$SpecialIntroText";
         entry.SetMember("description", text);
         list->PushBack(entry);
 
-        Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &entry, 0, 0, 0);
+        Scaleform_GFx_Movie_CreateObject(pUIMovie, &entry, 0, 0, 0);
         text = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x49]);
         entry.SetMember("text", text);
         TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x49] + 0x30, &description, 0);
@@ -736,7 +737,7 @@ void SPECIALMenu_InitMenu(SPECIALMenu* menu, Value* list) {
         entry.SetMember("description", text);
         list->PushBack(entry);
 
-        Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &entry, 0, 0, 0);
+        Scaleform_GFx_Movie_CreateObject(pUIMovie, &entry, 0, 0, 0);
         text = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x2E]);
         entry.SetMember("text", text);
         TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x2E] + 0x30, &description, 0);
@@ -744,7 +745,7 @@ void SPECIALMenu_InitMenu(SPECIALMenu* menu, Value* list) {
         entry.SetMember("description", text);
         list->PushBack(entry);
 
-        Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &entry, 0, 0, 0);
+        Scaleform_GFx_Movie_CreateObject(pUIMovie, &entry, 0, 0, 0);
         text = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x18]);
         entry.SetMember("text", text);
         TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x18] + 0x30, &description, 0);
@@ -752,7 +753,7 @@ void SPECIALMenu_InitMenu(SPECIALMenu* menu, Value* list) {
         entry.SetMember("description", text);
         list->PushBack(entry);
 
-        Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &entry, 0, 0, 0);
+        Scaleform_GFx_Movie_CreateObject(pUIMovie, &entry, 0, 0, 0);
         text = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x11]);
         entry.SetMember("text", text);
         TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x11] + 0x30, &description, 0);
@@ -760,7 +761,7 @@ void SPECIALMenu_InitMenu(SPECIALMenu* menu, Value* list) {
         entry.SetMember("description", text);
         list->PushBack(entry);
 
-        Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &entry, 0, 0, 0);
+        Scaleform_GFx_Movie_CreateObject(pUIMovie, &entry, 0, 0, 0);
         text = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x20]);
         entry.SetMember("text", text);
         TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x20] + 0x30, &description, 0);
@@ -768,7 +769,7 @@ void SPECIALMenu_InitMenu(SPECIALMenu* menu, Value* list) {
         entry.SetMember("description", text);
         list->PushBack(entry);
 
-        Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &entry, 0, 0, 0);
+        Scaleform_GFx_Movie_CreateObject(pUIMovie, &entry, 0, 0, 0);
         text = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x03]);
         entry.SetMember("text", text);
         TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x03] + 0x30, &description, 0);
@@ -776,7 +777,7 @@ void SPECIALMenu_InitMenu(SPECIALMenu* menu, Value* list) {
         entry.SetMember("description", text);
         list->PushBack(entry);
 
-        Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &entry, 0, 0, 0);
+        Scaleform_GFx_Movie_CreateObject(pUIMovie, &entry, 0, 0, 0);
         text = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x28]);
         entry.SetMember("text", text);
         TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x28] + 0x30, &description, 0);

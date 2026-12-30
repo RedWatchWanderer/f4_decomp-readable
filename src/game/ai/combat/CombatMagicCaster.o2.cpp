@@ -2909,6 +2909,7 @@ struct Actor
 {
     uint8_t pad0[0x3c8];
     unsigned char m3c8; // +0x3c8
+    void ForEachMagicCaster(CheckForHostileCasterFunctor* apArg2);
 };
 
 struct Object2
@@ -3053,7 +3054,7 @@ struct Object6
 Object6* MagicItem_GetAVEffect(void*);
 float CombatUtilities_GetProjectileMaximumRange(void*, float);
 
-void Actor_ForEachMagicCaster_CheckForHostileCasterFunctor(Actor* apArg1, CheckForHostileCasterFunctor* apArg2)
+void Actor::ForEachMagicCaster(CheckForHostileCasterFunctor* apArg2)
 {
     unsigned char cur;
     int cur2;
@@ -3066,7 +3067,7 @@ void Actor_ForEachMagicCaster_CheckForHostileCasterFunctor(Actor* apArg1, CheckF
     float result3;
     cur = 1;
     cur2 = 0;
-    cur3 = (Object2*)&apArg1->m3c8;
+    cur3 = (Object2*)&m3c8;
     do
     {
         if (cur == 0)

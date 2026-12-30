@@ -77,6 +77,7 @@ struct CellInitialData
     int32_t a;
     int32_t b;
     int32_t iDetachTime;
+    void Initialize(const ExteriorCellInitialDataChar* src);
 };
 
 struct Mgr { char pad[0x30]; char table[1]; };
@@ -84,12 +85,12 @@ extern Mgr* pSaveLoadGame;
 
 int BGSSaveLoadFormIDMap_GetFormID(void* table, uint32_t id);
 
-void CellInitialData_Initialize_ExteriorCellInitialDataChar(CellInitialData* dst, const ExteriorCellInitialDataChar* src)
+void CellInitialData::Initialize(const ExteriorCellInitialDataChar* src)
 {
-    dst->a = src->a;
-    dst->b = src->b;
-    dst->iDetachTime = src->iDetachTime;
-    dst->iWorldSpaceID = BGSSaveLoadFormIDMap_GetFormID(pSaveLoadGame->table, src->sWorldSpaceIDIndex);
+    a = src->a;
+    b = src->b;
+    iDetachTime = src->iDetachTime;
+    iWorldSpaceID = BGSSaveLoadFormIDMap_GetFormID(pSaveLoadGame->table, src->sWorldSpaceIDIndex);
 }
 }   // namespace ns_CellInitialData_Initialize_ExteriorCellInitialDataChar
 

@@ -11167,13 +11167,14 @@ struct Actor
     uint64_t pEditorLocForm;
     uint64_t pEditorLocation;
     void* pCurrentProcess;
+    int ForEachAttackState(void* value);
 };
 
 int AIProcess_ForEachEquippedItem_lambda_75e11f0a(void* parser, uint8_t op, ParseContext* context);
 void BGSObjectInstance_ctor_TESForm(uint64_t* subobject, int first, int second);
 
 inline int NotRange(uint32_t k) { switch (k) { case 15: case 16: case 17: return 0; } return 1; }
-int Actor_ForEachAttackState_lambda_7a2acddf(Actor* object, void* value)
+int Actor::ForEachAttackState(void* value)
 {
     bool flag = false;
     ParseResult result;
@@ -11182,13 +11183,13 @@ int Actor_ForEachAttackState_lambda_7a2acddf(Actor* object, void* value)
     ParseContext context;
     context.result = &result;
 
-    int status = AIProcess_ForEachEquippedItem_lambda_75e11f0a(object->pCurrentProcess, 0x2b, &context);
-    if (status != 1 || flag || (object->flags & 0xe000000) == 0)
+    int status = AIProcess_ForEachEquippedItem_lambda_75e11f0a(pCurrentProcess, 0x2b, &context);
+    if (status != 1 || flag || (flags & 0xe000000) == 0)
         return status;
 
     BGSObjectInstance_ctor_TESForm(&result.unk10, 0, 0);
 
-    uint32_t kind = (object->flags >> 25) & 7;
+    uint32_t kind = (flags >> 25) & 7;
     int special = NotRange(kind);
 
     RefHandle* handle = result.handle;
@@ -11330,6 +11331,8 @@ class AIProcess {
 public:
     uint32_t f00;       // +0x00
     long refc;          // +0x04
+public:
+    int ForEachEquippedWeapon(void* arFunctor);
 };
 
 extern void* AIProcess_GetEquippedItemArrayLock(void*);
@@ -11337,16 +11340,16 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1dd05823(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_4ba64de5(AIProcess* self, void* arFunctor)
+int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 {
     void* q = arFunctor;
     char c = '+';
-    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(self);
+    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(this);
     if (obj) {
         BSSpinLock_Lock(obj, 0);
     }
     int res;
-    void* t = AIProcess_GetEquippedItemArray(self);
+    void* t = AIProcess_GetEquippedItemArray(this);
     if (t) {
         void* pr[2] = { &c, &q };
         res = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1dd05823(t, pr);

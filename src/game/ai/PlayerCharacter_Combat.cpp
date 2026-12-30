@@ -1115,9 +1115,10 @@ namespace ns_PlayerCharacter_GetNumberActorsInCombat {
 struct PlayerCharacter {
     char m_pad_0x0[0xc78];
     char* pCombatGroup;
+    int GetNumberActorsInCombat();
 };
 
-int PlayerCharacter_GetNumberActorsInCombat(PlayerCharacter* self) { return self->pCombatGroup ? *(int*)(self->pCombatGroup + 0x18) : 0; }
+int PlayerCharacter::GetNumberActorsInCombat() { return pCombatGroup ? *(int*)(pCombatGroup + 0x18) : 0; }
 }   // namespace ns_PlayerCharacter_GetNumberActorsInCombat
 
 // @f4 0x140efe5b0
@@ -1434,15 +1435,16 @@ struct PlayerCharacter
     float BulletAutoAim_x;
     float BulletAutoAim_y;
     float BulletAutoAim_z;
+    float GetAutoAimDistance();
 };
 
-float PlayerCharacter_GetAutoAimDistance(PlayerCharacter* object)
+float PlayerCharacter::GetAutoAimDistance()
 {
     __m128 values;
-    float dx = object->BulletAutoAim_x - object->data_Location_x;
-    float dy = object->BulletAutoAim_y - object->data_Location_y;
+    float dx = BulletAutoAim_x - data_Location_x;
+    float dy = BulletAutoAim_y - data_Location_y;
     values.m128_f32[0] = dx;
-    float dz = object->BulletAutoAim_z - object->data_Location_z;
+    float dz = BulletAutoAim_z - data_Location_z;
     values.m128_f32[1] = dy;
     values.m128_f32[2] = dz;
 
@@ -1718,6 +1720,7 @@ struct PlayerCharacter
 {
     uint8_t pad0[0xc98];
     unsigned char mc98; // +0xc98
+    void ClearLastOneHandItems();
 };
 
 struct Object2
@@ -1756,9 +1759,9 @@ struct Object6
 
 void BSTArrayHeapAllocator_Deallocate(Object2*);
 
-void PlayerCharacter_ClearLastOneHandItems(PlayerCharacter* apArg1)
+void PlayerCharacter::ClearLastOneHandItems()
 {
-    Object2* sub = (Object2*)&apArg1->mc98;
+    Object2* sub = (Object2*)&mc98;
     Object4* value12 = (Object4*)sub->m0;
     if (sub->m0 != 0)
     {
@@ -3048,15 +3051,16 @@ struct ProcessLists
     uint32_t* HighActorHandleArray_pBuffer;
     uint8_t unknown048[0x8];
     uint32_t HighActorHandleArray_iSize;
+    void ForHighProcessArray(void* destination);
 };
 
 bool PlayerMagnetismUtil_ActorTargetFinder_operator_call(void* destination, uint32_t* element, uint32_t* items);
 
-void ProcessLists_ForHighProcessArray_PlayerMagnetismUtil_ActorTargetFinder(ProcessLists* object, void* destination)
+void ProcessLists::ForHighProcessArray(void* destination)
 {
     bool keepGoing = true;
-    for (uint32_t index = 0; index < object->HighActorHandleArray_iSize && keepGoing; ++index)
-        keepGoing = PlayerMagnetismUtil_ActorTargetFinder_operator_call(destination, &object->HighActorHandleArray_pBuffer[index], object->HighActorHandleArray_pBuffer);
+    for (uint32_t index = 0; index < HighActorHandleArray_iSize && keepGoing; ++index)
+        keepGoing = PlayerMagnetismUtil_ActorTargetFinder_operator_call(destination, &HighActorHandleArray_pBuffer[index], HighActorHandleArray_pBuffer);
 }
 }   // namespace ns_ProcessLists_ForHighProcessArray_PlayerMagnetismUtil_ActorTargetFinder
 

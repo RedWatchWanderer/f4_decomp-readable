@@ -84,6 +84,7 @@ struct BSWindModifier
 {
 	char pad00[0x30];
 	unsigned int fStrength;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -94,10 +95,10 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void BSWindModifier_CopyMembers(BSWindModifier* apThis, Arg1* apArg1)
+void BSWindModifier::CopyMembers(Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
-	unsigned int u302 = apThis->fStrength;
+	unsigned int u302 = fStrength;
 	apArg1->u30 = u302;
 }
 }   // namespace ns_BSWindModifier_CopyMembers
@@ -428,12 +429,13 @@ namespace ns_BSWindModifier_QStrength {
 struct BSWindModifier {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028;
     float fStrength;
+    float QStrength();
 };
 
 // src: reasoned - float accessor at offset 0x30
-float BSWindModifier_QStrength(BSWindModifier* self)
+float BSWindModifier::QStrength()
 {
-    return self->fStrength;
+    return fStrength;
 }
 }   // namespace ns_BSWindModifier_QStrength
 
@@ -442,12 +444,13 @@ namespace ns_BSWindModifier_SetStrength {
 struct BSWindModifier {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028;
     float fStrength;
+    void SetStrength(float value);
 };
 
 // src: reasoned - float accessor at offset 0x30
-void BSWindModifier_SetStrength(BSWindModifier* self, float value)
+void BSWindModifier::SetStrength(float value)
 {
-    self->fStrength = value;
+    fStrength = value;
 }
 }   // namespace ns_BSWindModifier_SetStrength
 

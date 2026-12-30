@@ -472,6 +472,7 @@ inline void operator delete(void*, void*) {}
 struct ExtraRunOncePacks {
     char pad_00[0x18];
     ListNode* pPackageList;
+    void AddRunOncePack(void* key, bool flag);
 };
 
 struct AllocationTagScope {
@@ -491,12 +492,12 @@ static void* AllocateNode()
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 16, 0, false);
 }
 
-void ExtraRunOncePacks_AddRunOncePack(ExtraRunOncePacks* owner, void* key, bool flag)
+void ExtraRunOncePacks::AddRunOncePack(void* key, bool flag)
 {
     AllocationTagScope scope(0x5e);
 
     RunOncePackage* entry = 0;
-    for (ListNode* node = owner->pPackageList; node; node = node->next) {
+    for (ListNode* node = pPackageList; node; node = node->next) {
         entry = node->item;
         if (!entry)
             break;
@@ -505,7 +506,7 @@ void ExtraRunOncePacks_AddRunOncePack(ExtraRunOncePacks* owner, void* key, bool 
     }
 
     entry = static_cast<RunOncePackage*>(AllocateNode());
-    ListNode* head = owner->pPackageList;
+    ListNode* head = pPackageList;
     if (entry) {
         if (head->item) {
             void* memory = AllocateNode();
@@ -3753,6 +3754,7 @@ struct ExtraKeywords
     uint64_t unk10;
     OverrideArray Overrides;
     BSReadWriteLock KeywordLock;
+    bool ApplyOverrides(void* arKeyword, bool aAlreadyFound);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -3777,11 +3779,11 @@ struct ReadLockGuard
 
 
 // src: PC_PDB_2019 0x1400c5350
-bool ExtraKeywords_ApplyOverrides(ExtraKeywords* self, void* arKeyword, bool aAlreadyFound)
+bool ExtraKeywords::ApplyOverrides(void* arKeyword, bool aAlreadyFound)
 {
-    ReadLockGuard guard(self->KeywordLock);
+    ReadLockGuard guard(KeywordLock);
 
-    uint32_t size = self->Overrides.size;
+    uint32_t size = Overrides.size;
     int index = -1;
     bool found = false;
     int low = 0;
@@ -3793,7 +3795,7 @@ bool ExtraKeywords_ApplyOverrides(ExtraKeywords* self, void* arKeyword, bool aAl
             while (low <= high && index == -1)
             {
                 int mid = low + ((high - low) >> 1);
-                int compare = KeywordComparator(arKeyword, &self->Overrides.data[(uint32_t)mid]);
+                int compare = KeywordComparator(arKeyword, &Overrides.data[(uint32_t)mid]);
                 if (compare > 0)
                     low = mid + 1;
                 else if (compare < 0)
@@ -3815,7 +3817,7 @@ bool ExtraKeywords_ApplyOverrides(ExtraKeywords* self, void* arKeyword, bool aAl
         if (aAlreadyFound)
             return true;
     }
-    else if (!(&self->Overrides.data[match].applied)[0])
+    else if (!(&Overrides.data[match].applied)[0])
     {
         return true;
     }

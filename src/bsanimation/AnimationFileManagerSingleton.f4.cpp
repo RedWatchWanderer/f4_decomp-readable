@@ -1911,6 +1911,7 @@ struct BSAnimationGraphManager {
     BSSpinLock lock;
     uint64_t slDependentManagerLock;
     uint32_t uiActiveGraph;
+    void VisitActiveGraph(void* target);
 };
 
 struct ContextScope {
@@ -1938,13 +1939,13 @@ struct Locker {
     BSSpinLock* lock;
 };
 
-void BSAnimationGraphManager_VisitActiveGraph_lambda_577a9ac9(BSAnimationGraphManager* self, void* target)
+void BSAnimationGraphManager::VisitActiveGraph(void* target)
 {
     ContextScope context(0x73);
-    Locker locker(&self->lock);
-    uint32_t index = self->uiActiveGraph;
-    if (index < self->spGraphA_iSize) {
-        uint64_t* entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->spGraphA_ExtendedBuffer_Core_Buffer;
+    Locker locker(&lock);
+    uint32_t index = uiActiveGraph;
+    if (index < spGraphA_iSize) {
+        uint64_t* entries = (capacityAndFlags & 0x80000000) ? localEntries : spGraphA_ExtendedBuffer_Core_Buffer;
         AnimationFileManagerSingleton_lambda_577a9ac9_operator_call(target, &entries[index]);
     }
 }

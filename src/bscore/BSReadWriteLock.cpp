@@ -170,17 +170,18 @@ struct BSReadWriteLock {
 
     unsigned int uiWriterThread;     // 00
     volatile unsigned int uiLock;    // 04
+    void StartWriteLock();
 };
 
 // src: PDB 1.10.155
 // BSReadWriteLock::StartWriteLock
-void BSReadWriteLock_StartWriteLock(BSReadWriteLock* lock)
+void BSReadWriteLock::StartWriteLock()
 {
     unsigned long currentThreadId = GetCurrentThreadId();
 
-    if (lock->uiWriterThread != currentThreadId) {
+    if (uiWriterThread != currentThreadId) {
         unsigned int spinCount = 0;
-        while (_InterlockedCompareExchange((long*)&lock->uiLock, BSReadWriteLock::kLockWrite | 1, 1) != 1) {
+        while (_InterlockedCompareExchange((long*)&uiLock, BSReadWriteLock::kLockWrite | 1, 1) != 1) {
             unsigned long sleepMs;
             if (spinCount < BSReadWriteLock::kFastSpinThreshold) {
                 ++spinCount;
@@ -190,7 +191,7 @@ void BSReadWriteLock_StartWriteLock(BSReadWriteLock* lock)
             }
             Sleep(sleepMs);
         }
-        lock->uiWriterThread = (unsigned int)currentThreadId;
+        uiWriterThread = (unsigned int)currentThreadId;
         _mm_mfence();
     }
 }
@@ -289,12 +290,13 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 // src: reasoned; a lock whose first 32 bits are the owning thread id
 struct BSReadWriteLock {
     unsigned long uiWriterThread;  // 00
+    bool IsWritingThread() const;
 };
 
 // src: Windows import (GetCurrentThreadId); true when the calling thread owns the lock. Name unknown.
-bool BSReadWriteLock_IsWritingThread(const BSReadWriteLock* lock)
+bool BSReadWriteLock::IsWritingThread() const
 {
-    return GetCurrentThreadId() == lock->uiWriterThread;
+    return GetCurrentThreadId() == uiWriterThread;
 }
 }   // namespace ns_BSReadWriteLock_IsWritingThread
 

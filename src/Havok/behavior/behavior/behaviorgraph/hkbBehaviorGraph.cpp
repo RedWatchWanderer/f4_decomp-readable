@@ -3431,15 +3431,16 @@ struct hkbBehaviorGraph {
     uint64_t unk80;
     uint64_t unk88;
     UShortArray m_uniqueIdPool;
+    void relinquishUniqueIdForTransitionEffect(uint16_t value);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, UShortArray* array, uint32_t allocatorTag);
 
-void hkbBehaviorGraph_relinquishUniqueIdForTransitionEffect(hkbBehaviorGraph* owner, uint16_t value)
+void hkbBehaviorGraph::relinquishUniqueIdForTransitionEffect(uint16_t value)
 {
-    UShortArray* array = &owner->m_uniqueIdPool;
+    UShortArray* array = &m_uniqueIdPool;
 
     if (array->count == (array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 2);

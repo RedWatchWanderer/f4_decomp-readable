@@ -1937,10 +1937,11 @@ struct BGSProcessParams
 struct BGSProcessContext
 {
     BGSProcessParams* rParams;
+    void SetContinueProcessing(unsigned char value);
 };
-void BGSProcessContext_SetContinueProcessing(BGSProcessContext* record, unsigned char value)
+void BGSProcessContext::SetContinueProcessing(unsigned char value)
 {
-    record->rParams->bContinueProcessing = value;
+    rParams->bContinueProcessing = value;
 }
 }   // namespace ns_BGSProcessContext_SetContinueProcessing
 

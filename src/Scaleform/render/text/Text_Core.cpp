@@ -1339,17 +1339,18 @@ struct ParagraphFormat {
     uint64_t unk00;
     uint64_t unk08;
     uint32_t* data;
+    void AllocTabStops(uint32_t value);
 };
 
 extern void* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Render_Text_ParagraphFormat_AllocTabStops(ParagraphFormat* target, uint32_t value)
+void ParagraphFormat::AllocTabStops(uint32_t value)
 {
-    (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->unk60(target->data);
-    target->data = 0;
+    (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->unk60(this->data);
+    this->data = 0;
 
     uint32_t* data = (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->unk50((size_t)(value + 1) * 4, 0);
-    target->data = data;
+    this->data = data;
     *data = value;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_AllocTabStops
@@ -1691,16 +1692,17 @@ struct TextFormat
     void* unk38;
     char unk40[0x0a];
     uint16_t flags;
+    void ClearFontHandle();
 };
 
 void Scaleform_RefCountImpl_Release(void* ptr);
 
-void Scaleform_Render_Text_TextFormat_ClearFontHandle(TextFormat* object)
+void TextFormat::ClearFontHandle()
 {
-    if (object->unk38 != 0)
-        Scaleform_RefCountImpl_Release(object->unk38);
-    object->unk38 = 0;
-    object->flags &= 0xf7ff;
+    if (unk38 != 0)
+        Scaleform_RefCountImpl_Release(unk38);
+    unk38 = 0;
+    flags &= 0xf7ff;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_ClearFontHandle
 
@@ -1734,14 +1736,15 @@ struct ParagraphFormat {
     uint16_t LeftMargin;
     uint16_t RightMargin;
     uint16_t PresentMask;
+    void ClearTabStops();
 };
 
-void Scaleform_Render_Text_ParagraphFormat_ClearTabStops(ParagraphFormat* target)
+void ParagraphFormat::ClearTabStops()
 {
     Manager* manager = (Manager*)Scaleform_Memory_pGlobalHeap;
-    manager->unk60(target->pointer);
-    target->pointer = 0;
-    target->PresentMask &= 0xffbf;
+    manager->unk60(pointer);
+    pointer = 0;
+    PresentMask &= 0xffbf;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_ClearTabStops
 
@@ -1836,14 +1839,15 @@ struct Allocator
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
+    bool FlushParagraphFormatCache(bool noAllocationsAllowed);
 };
 
 void Scaleform_HashSetBase_setRawCapacity_ParagraphFormat(ParagraphStorage** storage, ParagraphStorage** other, uint64_t hint);
 
 // src: PC_PDB_2019 0x14226f730
-bool Scaleform_Render_Text_Allocator_FlushParagraphFormatCache(Allocator* allocator, bool noAllocationsAllowed)
+bool Allocator::FlushParagraphFormatCache(bool noAllocationsAllowed)
 {
-    ParagraphStorage* storage = allocator->paragraphStorage;
+    ParagraphStorage* storage = paragraphStorage;
     uint64_t oldCount = 0;
     if (storage)
         oldCount = storage->count;
@@ -1857,26 +1861,26 @@ bool Scaleform_Render_Text_Allocator_FlushParagraphFormatCache(Allocator* alloca
         StorageView* secondPtr = (StorageView*)storage;
         uint64_t second = !secondPtr ? 0 : secondPtr->count;
         if (threshold > second)
-            Scaleform_HashSetBase_setRawCapacity_ParagraphFormat(&allocator->paragraphStorage, &allocator->paragraphStorage, threshold);
+            Scaleform_HashSetBase_setRawCapacity_ParagraphFormat(&paragraphStorage, &paragraphStorage, threshold);
     }
 
-    ParagraphStorage* currentStorage = (&allocator->paragraphStorage)[0];
+    ParagraphStorage* currentStorage = (&paragraphStorage)[0];
     uint64_t current = 0;
     if (currentStorage)
         current = currentStorage->count;
-    if (current >= allocator->paragraphStorageCap)
+    if (current >= paragraphStorageCap)
     {
         uint64_t adjusted = 0;
         if (currentStorage)
             adjusted = currentStorage->count;
-        (&allocator->paragraphStorageCap)[0] = (uint32_t)adjusted + 10;
+        (&paragraphStorageCap)[0] = (uint32_t)adjusted + 10;
     }
     else if ((currentStorage ? currentStorage->count : 0) <= 100)
     {
-        (&allocator->paragraphStorageCap)[0] = 100;
+        (&paragraphStorageCap)[0] = 100;
     }
 
-    StorageView* finalStorage = ((AllocatorView*)allocator)->paragraphStorage;
+    StorageView* finalStorage = ((AllocatorView*)this)->paragraphStorage;
     uint64_t newCount = !finalStorage ? 0 : finalStorage->count;
     return oldCount != newCount;
 }
@@ -1962,14 +1966,15 @@ struct ParagraphFormat
 {
     uint8_t pad0[0x10];
     void* m10; // +0x10
+    void FreeTabStops();
 };
 
 extern Object* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Render_Text_ParagraphFormat_FreeTabStops(ParagraphFormat* apArg1)
+void ParagraphFormat::FreeTabStops()
 {
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m10);
-    apArg1->m10 = 0;
+    Scaleform_Memory_pGlobalHeap->vf12(m10);
+    m10 = 0;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_FreeTabStops
 
@@ -2550,13 +2555,14 @@ struct TextFormat
     uint8_t unk00[0x20];
     uint8_t sub[0x2a];
     uint16_t flags;
+    bool IsUrlCleared();
 };
 
-bool Scaleform_Render_Text_TextFormat_IsUrlCleared(TextFormat* object)
+bool TextFormat::IsUrlCleared()
 {
-    if ((object->flags & 0x100) != 0)
+    if ((flags & 0x100) != 0)
     {
-        if (Scaleform_String_GetLength(&object->sub) == 0)
+        if (Scaleform_String_GetLength(&sub) == 0)
             return true;
     }
     return false;
@@ -2593,27 +2599,28 @@ struct TextFormat
     uint8_t flags48;
     uint8_t unk49;
     uint16_t flags4a;
+    void SetBold(uint8_t enable);
 };
 
 void Scaleform_RefCountImpl_Release(void* object);
 
-void Scaleform_Render_Text_TextFormat_SetBold(TextFormat* self, uint8_t enable)
+void TextFormat::SetBold(uint8_t enable)
 {
-    uint16_t flags = self->flags4a;
-    if (((uint8_t)(flags >> 11) & 1) != 0 && (self->flags48 & 1) != enable)
+    uint16_t flags = flags4a;
+    if (((uint8_t)(flags >> 11) & 1) != 0 && (flags48 & 1) != enable)
     {
-        void* object = self->unk38;
+        void* object = unk38;
         if (object != 0)
             Scaleform_RefCountImpl_Release(object);
-        self->unk38 = 0;
-        self->flags4a &= 0xF7FF;
+        unk38 = 0;
+        flags4a &= 0xF7FF;
     }
 
     if (enable != 0)
-        self->flags48 |= 1;
+        flags48 |= 1;
     else
-        self->flags48 &= 0xFE;
-    self->flags4a |= 0x10;
+        flags48 &= 0xFE;
+    flags4a |= 0x10;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetBold
 
@@ -2627,23 +2634,24 @@ struct TextFormat
     void* m38;
     uint8_t pad40[0xa];
     unsigned short m4a;
+    void SetFontHandle(void* apArg2);
 };
 
 void Scaleform_RefCountImpl_AddRef(void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void Scaleform_Render_Text_TextFormat_SetFontHandle(TextFormat* apArg1, void* apArg2)
+void TextFormat::SetFontHandle(void* apArg2)
 {
     if (apArg2 != 0)
     {
         Scaleform_RefCountImpl_AddRef(apArg2);
     }
-    if (apArg1->m38 != 0)
+    if (m38 != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m38);
+        Scaleform_RefCountImpl_Release(m38);
     }
-    (&apArg1->m38)[0] = apArg2;
-    apArg1->m4a |= 0x800;
+    (&m38)[0] = apArg2;
+    m4a |= 0x800;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetFontHandle
 
@@ -2801,20 +2809,21 @@ struct TextFormat
     uint16_t field46;
     uint8_t unk48[0x4a - 0x48];
     uint16_t flags4a;
+    void SetFontSize(float amount);
 };
 
-void Scaleform_Render_Text_TextFormat_SetFontSize(TextFormat* value, float amount)
+void TextFormat::SetFontSize(float amount)
 {
     if (real_454ccccd > amount)
     {
         amount = amount * real_41a00000;
-        value->flags4a |= 8;
-        value->field46 = (uint16_t)(int64_t)amount;
+        flags4a |= 8;
+        field46 = (uint16_t)(int64_t)amount;
     }
     else
     {
-        value->flags4a |= 8;
-        value->field46 = 0xffff;
+        flags4a |= 8;
+        field46 = 0xffff;
     }
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetFontSize
@@ -2839,18 +2848,19 @@ struct TextFormat
     RefCounted* ref;
     uint8_t unk38[0x12];
     uint16_t flags;
+    void SetImageDesc(RefCounted* ref);
 };
 
-void Scaleform_Render_Text_TextFormat_SetImageDesc(TextFormat* self, RefCounted* ref)
+void TextFormat::SetImageDesc(RefCounted* ref)
 {
     if (ref != nullptr)
         ++ref->refCount;
 
-    if (self->ref != nullptr)
-        Scaleform_RefCountNTSImpl_Release(self->ref);
+    if (this->ref != nullptr)
+        Scaleform_RefCountNTSImpl_Release(this->ref);
 
-    uint16_t* flags = &self->flags;
-    self->ref = ref;
+    uint16_t* flags = &this->flags;
+    this->ref = ref;
     *flags |= 0x200;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetImageDesc
@@ -2949,16 +2959,17 @@ struct TextFormat
     uint8_t flags48;
     uint8_t unk49;
     uint16_t flags4a;
+    void SetKerning(bool enabled);
 };
 
-void Scaleform_Render_Text_TextFormat_SetKerning(TextFormat* object, bool enabled)
+void TextFormat::SetKerning(bool enabled)
 {
     if (enabled)
-        object->flags48 |= 8;
+        flags48 |= 8;
     else
-        object->flags48 &= 0xf7;
+        flags48 &= 0xf7;
 
-    object->flags4a |= 0x80;
+    flags4a |= 0x80;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetKerning
 
@@ -2975,12 +2986,13 @@ struct ParagraphFormat
     uint16_t unk1e;
     uint16_t unk20;
     uint16_t PresentMask;
+    void SetLeading(uint16_t value);
 };
 
-void Scaleform_Render_Text_ParagraphFormat_SetLeading(ParagraphFormat* object, uint16_t value)
+void ParagraphFormat::SetLeading(uint16_t value)
 {
-    object->PresentMask |= 8;
-    object->RightMargin = value;
+    PresentMask |= 8;
+    RightMargin = value;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_SetLeading
 
@@ -3028,12 +3040,13 @@ struct TextFormat
     uint16_t value;
     uint8_t unk46[0x04];
     uint16_t flags;
+    void SetLetterSpacingInFixp(uint16_t value);
 };
 
-void Scaleform_Render_Text_TextFormat_SetLetterSpacingInFixp(TextFormat* object, uint16_t value)
+void TextFormat::SetLetterSpacingInFixp(uint16_t value)
 {
-    object->flags |= 2;
-    object->value = value;
+    flags |= 2;
+    this->value = value;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetLetterSpacingInFixp
 
@@ -3044,12 +3057,13 @@ struct ParagraphFormat
     uint8_t unk00[0x20];
     uint16_t value;
     uint16_t flags;
+    void SetRightMargin(uint16_t value);
 };
 
-void Scaleform_Render_Text_ParagraphFormat_SetRightMargin(ParagraphFormat* object, uint16_t value)
+void ParagraphFormat::SetRightMargin(uint16_t value)
 {
-    object->flags |= 0x20;
-    object->value = value;
+    flags |= 0x20;
+    this->value = value;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_SetRightMargin
 
@@ -3169,6 +3183,7 @@ struct ParagraphFormat
     uint64_t unk18;
     uint16_t RightMargin;
     uint16_t PresentMask;
+    void SetTabStops(uint32_t* count);
 };
 
 class HandleManager
@@ -3193,18 +3208,18 @@ extern MemoryManager* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_Text_ParagraphFormat_CopyTabStops(ParagraphFormat* object, void* arg);
 
-void Scaleform_Render_Text_ParagraphFormat_SetTabStops(ParagraphFormat* object, uint32_t* count)
+void ParagraphFormat::SetTabStops(uint32_t* count)
 {
     if (count != 0 && *count > 0)
     {
-        Scaleform_Render_Text_ParagraphFormat_CopyTabStops(object, count);
-        object->PresentMask |= 0x40;
+        Scaleform_Render_Text_ParagraphFormat_CopyTabStops(this, count);
+        PresentMask |= 0x40;
         return;
     }
 
-    (*reinterpret_cast<HandleManager**>(&Scaleform_Memory_pGlobalHeap))->unk60(object->pTabStops);
-    object->pTabStops = 0;
-    object->PresentMask &= 0xffbf;
+    (*reinterpret_cast<HandleManager**>(&Scaleform_Memory_pGlobalHeap))->unk60(pTabStops);
+    pTabStops = 0;
+    PresentMask &= 0xffbf;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_SetTabStops_Text_Core_2
 
@@ -3229,19 +3244,20 @@ struct TextFormat
     uint8_t unknown000[0x48];
     uint8_t flags;
     uint16_t unknown04a;
+    void SetUnderline(bool underline);
 };
 
-void Scaleform_Render_Text_TextFormat_SetUnderline(TextFormat* object, bool underline)
+void TextFormat::SetUnderline(bool underline)
 {
     if (underline)
     {
-        object->flags |= 4;
-        object->unknown04a |= 0x40;
+        flags |= 4;
+        unknown04a |= 0x40;
     }
     else
     {
-        object->flags &= 0xfb;
-        object->unknown04a |= 0x40;
+        flags &= 0xfb;
+        unknown04a |= 0x40;
     }
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetUnderline

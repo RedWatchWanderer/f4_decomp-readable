@@ -9465,15 +9465,16 @@ struct ObjectBindPolicy {  // BSScript::ObjectBindPolicy  // src: PDB 1.10.155
     virtual void PostBindObject(unsigned __int64 auiCObjHandle);
     unsigned __int64 uiUnused08;              // +0x08
     IVMObjectBindInterface* pBindInterface;   // +0x10
+    void BindObject(const void* apObj, unsigned __int64 auiCObjHandle);
 };
 
-void BSScript_ObjectBindPolicy_BindObject(ObjectBindPolicy* pPolicy, const void* apObj, unsigned __int64 auiCObjHandle)
+void ObjectBindPolicy::BindObject(const void* apObj, unsigned __int64 auiCObjHandle)
 {
     MarkerScope scope(22);
 
-    if (pPolicy->pBindInterface != nullptr) {
-        pPolicy->pBindInterface->BindObject(apObj, auiCObjHandle, false);
-        pPolicy->PostBindObject(auiCObjHandle);
+    if (pBindInterface != nullptr) {
+        pBindInterface->BindObject(apObj, auiCObjHandle, false);
+        PostBindObject(auiCObjHandle);
     }
 
     etMemContextS = scope.saved;
@@ -9503,16 +9504,17 @@ struct ObjectBindPolicy
     void* unk00;
     void* unk08;
     IVMObjectBindInterface* handler;   // 0x10
+    void UnbindObject(void** item);
 };
 
 // Forwards a non-null item to the owner's handler with the thread-local state temporarily set to 0x16.
-void BSScript_ObjectBindPolicy_UnbindObject(ObjectBindPolicy* owner, void** item)
+void ObjectBindPolicy::UnbindObject(void** item)
 {
-    if (*item && owner->handler)
+    if (*item && handler)
     {
         int saved = etMemContextS;
         etMemContextS = 0x16;
-        owner->handler->Unk08(item);
+        handler->Unk08(item);
         etMemContextS = saved;
     }
 }
@@ -11361,6 +11363,7 @@ struct ErrorReporterDispatch
 struct IVirtualMachine
 {
     const ErrorReporterDispatch* dispatch;
+    void PostErrorToLogger(const char* text, uint32_t severity);
 };
 
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
@@ -11370,14 +11373,14 @@ void BSScript_ICachedErrorMessage_dtor(CachedMessage* message);
 void BSFixedString_ctor(BSFixedString* string);
 void BSFixedString_dtor(BSFixedString* string);
 
-void BSScript_IVirtualMachine_PostErrorToLogger_char_56_BSScriptObjectBindPolicy(IVirtualMachine* reporter, const char* text, uint32_t severity)
+void IVirtualMachine::PostErrorToLogger(const char* text, uint32_t severity)
 {
     CachedMessage message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.text = text;
     message.dispatch = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(&message.cachedText);
-    reporter->dispatch->Log(reporter, &message, severity);
+    dispatch->Log(this, &message, severity);
     BSFixedString_dtor(&message.cachedText);
     BSScript_ICachedErrorMessage_dtor(&message);
 }

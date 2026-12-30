@@ -2956,7 +2956,9 @@ struct KeyInterface { virtual uint64_t unk00()=0; virtual uint64_t unk08()=0; vi
 struct ResourceKey { KeyInterface* object; void* value; };
 struct BindHandle { uint32_t code; uint32_t unk04; void* object; };
 struct Allocator { virtual void unk00()=0; virtual void unk08()=0; virtual void unk10()=0; virtual void unk18()=0; virtual void unk20()=0; virtual void unk28()=0; virtual void unk30()=0; virtual void unk38()=0; virtual void unk40()=0; virtual void unk48()=0; virtual void* allocate(uint32_t size, uint32_t flags)=0; };
-struct ResourceWeakLib { uint64_t unk00; uint64_t unk08; uint64_t unk10; CRITICAL_SECTION section; Table* table; };
+    struct ResourceWeakLib { uint64_t unk00; uint64_t unk08; uint64_t unk10; CRITICAL_SECTION section; Table* table;
+    int BindResourceKey(BindHandle* out, ResourceKey* key);
+};
 struct WorkItem { void* unk00; };
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
@@ -2967,11 +2969,11 @@ void* Scaleform_GFx_ResourceWeakLib_ResourceNode_HashOp_operator_call(WorkItem* 
 void Scaleform_HashSetBase_add_ResourceWeakLib(Table** table, Table** tableAgain, Pending* pending, void* item);
 void Scaleform_RefCountImpl_AddRef(SharedObject* object);
 
-int Scaleform_GFx_ResourceWeakLib_BindResourceKey(ResourceWeakLib* cache, BindHandle* out, ResourceKey* key)
+int ResourceWeakLib::BindResourceKey(BindHandle* out, ResourceKey* key)
 {
-    WL _sec = { &cache->section };
+    WL _sec = { &section };
     EnterCriticalSection(_sec.p);
-    Table** _res = &cache->table;
+    Table** _res = &table;
     int status;
     if (*_res != 0)
     {
@@ -3016,7 +3018,7 @@ int Scaleform_GFx_ResourceWeakLib_BindResourceKey(ResourceWeakLib* cache, BindHa
     void* memory = Scaleform_Memory_pGlobalHeap->allocate(0x98, 0);
     if (memory != 0)
     {
-        SharedObject* created = Scaleform_GFx_ResourceLib_ResourceSlot_ctor(memory, cache, key);
+        SharedObject* created = Scaleform_GFx_ResourceLib_ResourceSlot_ctor(memory, this, key);
         if (created != 0)
         {
             Pending pending;
@@ -3602,19 +3604,20 @@ struct Resource
     long refCount;
     uint32_t unk0c;
     Resource* linked;
+    void Release();
 };
 
-void Scaleform_GFx_Resource_Release(Resource* object)
+void Resource::Release()
 {
-    if (_InterlockedDecrement(&object->refCount) == 0)
+    if (_InterlockedDecrement(&refCount) == 0)
     {
-        Resource* linked = object->linked;
+        Resource* linked = this->linked;
         if (linked)
         {
-            linked->unk08(object);
-            object->linked = 0;
+            linked->unk08(this);
+            this->linked = 0;
         }
-        object->unk00(1);
+        unk00(1);
     }
 }
 }   // namespace ns_Scaleform_GFx_Resource_Release

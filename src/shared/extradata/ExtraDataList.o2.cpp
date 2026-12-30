@@ -674,6 +674,8 @@ class ExtraDataList
 {
 public:
     BSExtraData* GetByType(uint8_t type) throw();
+public:
+    void SetDirectAtTarget(uint32_t* id);
 };
 
 class ExtraDirectAtTarget : public BSExtraData
@@ -693,25 +695,25 @@ struct ExtraTarget_14009add0 : public BSExtraData
     uint32_t value;                   // 0x18
 };
 
-void ExtraDataList_SetDirectAtTarget(ExtraDataList* list, uint32_t* id)
+void ExtraDataList::SetDirectAtTarget(uint32_t* id)
 {
     ScopedMemoryContext_14009add0 scope(0x5e);
     if (*id != BSUntypedPointerHandle_21_5_hNull)
     {
-        BSExtraData* extra = list->GetByType(0xc3);
+        BSExtraData* extra = GetByType(0xc3);
         if (!extra)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x20, 0, false);
             extra = memory ? new (memory) ExtraDirectAtTarget() : 0;
-            ExtraDataList_AddExtra(list, extra);
+            ExtraDataList_AddExtra(this, extra);
         }
         ((ExtraTarget_14009add0*)extra)->value = *id;
     }
     else
     {
-        ExtraDataList_RemoveExtra_uchar(list, 0xc3);
+        ExtraDataList_RemoveExtra_uchar(this, 0xc3);
     }
 }
 }   // namespace ns_ExtraDataList_SetDirectAtTarget
@@ -1623,6 +1625,7 @@ struct ExtraDataList
     uint32_t presenceFlags;
     uint32_t recordCount;
     uint64_t lockState;
+    void SetOverrideVoiceType(VoiceType* voiceType);
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1668,24 +1671,24 @@ struct ExtraDataWriteLock
 };
 
 // Sets the voice type stored in the list, creating the record when missing; a null voice type removes it.
-void ExtraDataList_SetOverrideVoiceType(ExtraDataList* list, VoiceType* voiceType)
+void ExtraDataList::SetOverrideVoiceType(VoiceType* voiceType)
 {
-    ExtraVoiceType* extra = ExtraDataList_GetExtraData(list, 0xd5);
+    ExtraVoiceType* extra = ExtraDataList_GetExtraData(this, 0xd5);
     if (voiceType)
     {
         if (!extra)
         {
             void* memory = AllocateExtra(sizeof(ExtraVoiceType));
             extra = memory ? ConstructVoiceType(memory) : 0;
-            ExtraDataList_AddExtra(list, extra);
+            ExtraDataList_AddExtra(this, extra);
         }
         extra->voiceType = voiceType;
     }
     else if (extra)
     {
         ExtraDataWriteLock lock;
-        lock.Enter(&list->lockState);
-        delete BaseExtraList_UnlinkExtra(&list->head, extra->type);
+        lock.Enter(&lockState);
+        delete BaseExtraList_UnlinkExtra(&head, extra->type);
         lock.Leave();
     }
 }
@@ -1749,23 +1752,25 @@ public:
 class ExtraDataList {
 public:
     BSExtraData* GetByType(uint8_t type);
+public:
+    void SetBoneScaleMap(BoneScaleMap* boneScaleMap);
 };
 
 void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra);
 void ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type);
 void BSTScatterTableBase_dtor_BSFixedString_NiPoint3(void* table);
 
-void ExtraDataList_SetBoneScaleMap(ExtraDataList* list, BoneScaleMap* boneScaleMap)
+void ExtraDataList::SetBoneScaleMap(BoneScaleMap* boneScaleMap)
 {
     if (boneScaleMap) {
-        ExtraBoneScaleMap* extra = static_cast<ExtraBoneScaleMap*>(list->GetByType(0xcb));
+        ExtraBoneScaleMap* extra = static_cast<ExtraBoneScaleMap*>(GetByType(0xcb));
         if (!extra) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(ExtraBoneScaleMap), 0, false);
             extra = memory ? new (memory) ExtraBoneScaleMap : 0;
-            ExtraDataList_AddExtra(list, extra);
+            ExtraDataList_AddExtra(this, extra);
         } else {
             BoneScaleMap* old = extra->boneScaleMap;
             if (old != boneScaleMap && old) {
@@ -1778,7 +1783,7 @@ void ExtraDataList_SetBoneScaleMap(ExtraDataList* list, BoneScaleMap* boneScaleM
         }
         extra->boneScaleMap = boneScaleMap;
     } else {
-        ExtraDataList_RemoveExtra_uchar(list, 0xcb);
+        ExtraDataList_RemoveExtra_uchar(this, 0xcb);
     }
 }
 }   // namespace ns_ExtraDataList_SetBoneScaleMap
@@ -7174,16 +7179,17 @@ struct BGSSaveGameBuffer {
     char* Buffer;
     uint32_t iBufferSize;
     uint32_t iBufferPosition;
+    void SaveSimpleData(unsigned char value);
 };
 
 // src: reasoned name (appends one byte to a growing byte buffer)
-void BGSSaveGameBuffer_SaveSimpleData_char(BGSSaveGameBuffer* holder, unsigned char value)
+void BGSSaveGameBuffer::SaveSimpleData(unsigned char value)
 {
-    uint32_t nextCount = holder->iBufferPosition + 1;
-    if (nextCount > holder->iBufferSize)
-        BGSSaveGameBuffer_ExpandBuffer(holder, nextCount);
-    holder->Buffer[holder->iBufferPosition] = value;
-    holder->iBufferPosition = nextCount;
+    uint32_t nextCount = iBufferPosition + 1;
+    if (nextCount > iBufferSize)
+        BGSSaveGameBuffer_ExpandBuffer(this, nextCount);
+    Buffer[iBufferPosition] = value;
+    iBufferPosition = nextCount;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_char
 

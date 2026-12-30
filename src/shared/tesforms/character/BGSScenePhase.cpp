@@ -756,15 +756,16 @@ struct BGSScenePhase
 	Member12_Object k12;
 	Member13_Object k13;
 	Member14_Object k14;
+    void LoadGame(unsigned __int64 auiArg1);
 };
 
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void BGSScenePhase_LoadGame(BGSScenePhase* apThis, unsigned __int64 auiArg1)
+void BGSScenePhase::LoadGame(unsigned __int64 auiArg1)
 {
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k14, 1, 1);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k13, 1, 1);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k12, 1, 1);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k14, 1, 1);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k13, 1, 1);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k12, 1, 1);
 }
 }   // namespace ns_BGSScenePhase_LoadGame
 
@@ -1751,6 +1752,7 @@ struct ScenePhaseResultsCallBack
     char pad0[0x10];
     unsigned int uiSceneFormID;
     unsigned int uiPhaseID;
+    char Load(BSStorage* apStorage);
 };
 
 extern "C" {
@@ -1759,9 +1761,9 @@ extern "C" {
 }
 
 // `anonymous namespace'::ScenePhaseResultsCallBack::Load  // src: PDB 1.10.155
-char ScenePhaseResultsCallBack_Load(ScenePhaseResultsCallBack* apThis, BSStorage* apStorage)
+char ScenePhaseResultsCallBack::Load(BSStorage* apStorage)
 {
-    char loaded = REFREventCallbacks_IEventCallback_Load(apThis, apStorage);
+    char loaded = REFREventCallbacks_IEventCallback_Load(this, apStorage);
 
     BGSNumericIDIndex formIDIndex;
     formIDIndex.cData1 = 0;
@@ -1769,11 +1771,11 @@ char ScenePhaseResultsCallBack_Load(ScenePhaseResultsCallBack* apThis, BSStorage
     formIDIndex.cData3 = 0;
 
     bool ok = loaded != 0 && apStorage->Read(3, (unsigned char*)&formIDIndex) == 0;
-    apThis->uiSceneFormID = BGSNumericIDIndex_GetNumericID(&formIDIndex);
+    uiSceneFormID = BGSNumericIDIndex_GetNumericID(&formIDIndex);
     unsigned int phaseID;
     if (!ok || apStorage->Read(4, (unsigned char*)&phaseID) != 0)
         return 0;
-    apThis->uiPhaseID = phaseID;
+    uiPhaseID = phaseID;
 
     return 1;
 }
@@ -1792,10 +1794,11 @@ namespace ns_BGSScenePhase_QCompletionConditions {
 struct BGSScenePhase {
     uint64_t StartConditions;
     uint8_t unk08;
+    void* QCompletionConditions();
 };
 
-void* BGSScenePhase_QCompletionConditions(BGSScenePhase* self) {
-    return &self->unk08;
+void* BGSScenePhase::QCompletionConditions() {
+    return &unk08;
 }
 }   // namespace ns_BGSScenePhase_QCompletionConditions
 

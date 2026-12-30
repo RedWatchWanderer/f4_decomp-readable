@@ -185,12 +185,13 @@ struct BSDistantTreeShaderProperty {
     uint64_t unk68;
     uint64_t unk70;
     NiPointer<NiRefObject> shared;
+    void CopyMembers(const BSDistantTreeShaderProperty* source);
 };
 
 // Copies the base part, then shares other's counted object.
-void BSDistantTreeShaderProperty_CopyMembers(BSDistantTreeShaderProperty* target, const BSDistantTreeShaderProperty* source) {
-    BSShaderProperty_CopyMembers(reinterpret_cast<CopyBase*>(target), reinterpret_cast<const CopyBase*>(source));
-    target->shared = source->shared;
+void BSDistantTreeShaderProperty::CopyMembers(const BSDistantTreeShaderProperty* source) {
+    BSShaderProperty_CopyMembers(reinterpret_cast<CopyBase*>(this), reinterpret_cast<const CopyBase*>(source));
+    shared = source->shared;
 }
 }   // namespace ns_BSDistantTreeShaderProperty_CopyMembers
 

@@ -282,6 +282,7 @@ struct HelpMessageManager {
     uint32_t value38;
     uint32_t value3C;
     BSSpinLock lock;
+    void SaveGame(BGSSaveGameBuffer* buffer);
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* owner) throw();
@@ -309,17 +310,17 @@ void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buffer, uint32_
 void HelpMessageManager_Data_SaveGame(Entry141276e30* entry, BGSSaveGameBuffer* buffer) throw();
 
 // Writes the entry count, each entry and the two trailing values to the buffer, under the list's lock.
-void HelpMessageManager_SaveGame(HelpMessageManager* list, BGSSaveGameBuffer* buffer)
+void HelpMessageManager::SaveGame(BGSSaveGameBuffer* buffer)
 {
-    SpinLockGuard141276e30 guard(&list->lock);
-    EntryArray141276e30* entries = &list->entries;
-    uint32_t count = entries ? list->entries.size : 0;
+    SpinLockGuard141276e30 guard(&lock);
+    EntryArray141276e30* entries = &this->entries;
+    uint32_t count = entries ? this->entries.size : 0;
     BGSSaveGameBuffer_SaveVariableSizedValue(buffer, count);
     for (uint32_t i = 0; i < count; ++i)
         HelpMessageManager_Data_SaveGame(&((Entry141276e30*)entries->data)[i], buffer);
 
-    buffer->WriteUInt32(list->value38);
-    buffer->WriteUInt32(list->value3C);
+    buffer->WriteUInt32(value38);
+    buffer->WriteUInt32(value3C);
 }
 }   // namespace ns_HelpMessageManager_SaveGame
 

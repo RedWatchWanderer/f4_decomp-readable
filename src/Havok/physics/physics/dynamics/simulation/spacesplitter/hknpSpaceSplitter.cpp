@@ -176,15 +176,16 @@ struct hknpGridSpaceSplitter
     hkVector4f invScale;
     uint32_t stride;
     uint32_t mask;
+    void getCellIdxImpl(const hkVector4f& point, int* result) const;
 };
 
-void hknpGridSpaceSplitter_getCellIdxImpl(const hknpGridSpaceSplitter* object, const hkVector4f& point, int* result)
+void hknpGridSpaceSplitter::getCellIdxImpl(const hkVector4f& point, int* result) const
 {
-    __m128 scaledZ = object->invScale.value;
-    __m128 scaledY = object->scale.value;
+    __m128 scaledZ = invScale.value;
+    __m128 scaledY = scale.value;
     scaledZ = _mm_mul_ps(scaledZ, point.value);
     scaledY = _mm_mul_ps(scaledY, point.value);
-    uint32_t mask = object->mask;
+    uint32_t mask = this->mask;
 
     __m128 z0 = scaledZ;
     __m128 z1 = scaledZ;
@@ -193,7 +194,7 @@ void hknpGridSpaceSplitter_getCellIdxImpl(const hknpGridSpaceSplitter* object, c
     scaledZ = _mm_shuffle_ps(scaledZ, scaledZ, _MM_SHUFFLE(2, 2, 2, 2));
     z0 = _mm_add_ps(z0, z1);
     z0 = _mm_add_ps(z0, scaledZ);
-    z0 = _mm_add_ps(z0, object->unknown050.value);
+    z0 = _mm_add_ps(z0, unknown050.value);
     __m128i zInt = _mm_cvttps_epi32(z0);
 
     __m128 y0 = scaledY;
@@ -203,10 +204,10 @@ void hknpGridSpaceSplitter_getCellIdxImpl(const hknpGridSpaceSplitter* object, c
     y1 = _mm_shuffle_ps(y1, scaledY, 0);
     scaledY = _mm_shuffle_ps(scaledY, scaledY, _MM_SHUFFLE(2, 2, 2, 2));
     zi &= mask;
-    zi *= object->stride;
+    zi *= stride;
     y0 = _mm_add_ps(y0, y1);
     y0 = _mm_add_ps(y0, scaledY);
-    y0 = _mm_add_ps(y0, object->offset.value);
+    y0 = _mm_add_ps(y0, offset.value);
     __m128i yInt = _mm_cvttps_epi32(y0);
     uint32_t yi = _mm_cvtsi128_si32(yInt);
     yi &= mask;

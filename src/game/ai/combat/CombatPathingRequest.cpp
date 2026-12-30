@@ -518,11 +518,12 @@ struct CombatPathingRequest {
     uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
     uint64_t unk80, unk88, unk90;
     BSPathingAvoidNodeArray* Restrictions_spAvoidNodeArray;    // +0x98
+    void* AddAvoidNode(void* item);
 };
 
-void* CombatPathingRequest_AddAvoidNode(CombatPathingRequest* owner, void* item)
+void* CombatPathingRequest::AddAvoidNode(void* item)
 {
-    BSPathingAvoidNodeArray* array = owner->Restrictions_spAvoidNodeArray;
+    BSPathingAvoidNodeArray* array = Restrictions_spAvoidNodeArray;
     if (!array) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -540,11 +541,11 @@ void* CombatPathingRequest_AddAvoidNode(CombatPathingRequest* owner, void* item)
         }
         array = fresh;
 
-        BSPathingAvoidNodeArray* previous = owner->Restrictions_spAvoidNodeArray;
+        BSPathingAvoidNodeArray* previous = Restrictions_spAvoidNodeArray;
         if (previous != array) {
             if (array)
                 _InterlockedIncrement(&array->m_uiRefCount);
-            owner->Restrictions_spAvoidNodeArray = array;
+            Restrictions_spAvoidNodeArray = array;
             if (previous)
                 BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(previous);
         }
@@ -650,13 +651,14 @@ struct CombatPathingRequest
 {
     uint8_t pad0[0x160];
     unsigned char m160; // +0x160
+    void SetUpdatingPath();
 };
 
 void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void*);
 
-void CombatPathingRequest_SetUpdatingPath(CombatPathingRequest* apArg1)
+void CombatPathingRequest::SetUpdatingPath()
 {
-    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&apArg1->m160);
+    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&m160);
 }
 }   // namespace ns_CombatPathingRequest_SetUpdatingPath
 
@@ -876,32 +878,33 @@ struct CombatPathingRequest {
     void* unk148;
     void* unk150;
     CombatPathingSearchArea* spSearchArea;     // 158
+    void AddSearchArea(void* key, uint16_t type, bool reset);
 };
 
 CombatPathingSearchArea* CombatPathingSearchArea_ctor(void* memory) throw();
 void CombatMathUtilities_ShapeCollection_RemoveShapes(ItemArray* array, uint16_t type) throw();
 uint32_t BSTArray_Add_CombatMathUtilities_GenericShape(ItemArray* array, void* key) throw();
 
-void CombatPathingRequest_AddSearchArea(CombatPathingRequest* self, void* key, uint16_t type, bool reset)
+void CombatPathingRequest::AddSearchArea(void* key, uint16_t type, bool reset)
 {
-    if (!self->spSearchArea) {
+    if (!spSearchArea) {
         CombatPathingSearchArea* created = (CombatPathingSearchArea*)HeapAllocate(0x160);
         if (created)
             created = CombatPathingSearchArea_ctor(created);
-        CombatPathingSearchArea* old = self->spSearchArea;
+        CombatPathingSearchArea* old = spSearchArea;
         if (old != created) {
             if (created)
                 _InterlockedIncrement((long*)&created->m_uiRefCount);
-            self->spSearchArea = created;
+            spSearchArea = created;
             if (old) {
                 if (_InterlockedDecrement((long*)&old->m_uiRefCount) == 0)
                     old->Destroy();
             }
         }
     } else if (reset) {
-        CombatMathUtilities_ShapeCollection_RemoveShapes(&self->spSearchArea->ShapeArray, type);
+        CombatMathUtilities_ShapeCollection_RemoveShapes(&spSearchArea->ShapeArray, type);
     }
-    CombatPathingSearchArea* h = self->spSearchArea;
+    CombatPathingSearchArea* h = spSearchArea;
     uint32_t index = BSTArray_Add_CombatMathUtilities_GenericShape(&h->ShapeArray, key);
     Item* items = h->ShapeArray.Data();
     items[index].type = type;
@@ -2249,13 +2252,14 @@ struct SmallArray
 struct ShapeCollection
 {
     SmallArray ShapeArray;
+    void AddShape(const GenericShape& arShape, uint16_t ausID, CombatFlags aFlags);
 };
 
-void CombatMathUtilities_ShapeCollection_AddShape_CombatFlagsT(ShapeCollection* self, const GenericShape& arShape, uint16_t ausID, CombatFlags aFlags)
+void ShapeCollection::AddShape(const GenericShape& arShape, uint16_t ausID, CombatFlags aFlags)
 {
-    uint32_t index = BSTArray_Add_CombatMathUtilities_GenericShape((ItemArray*)self, (void*)(uintptr_t)&arShape);
-    self->ShapeArray[index].usID = ausID;
-    self->ShapeArray[index].flags |= aFlags.value;
+    uint32_t index = BSTArray_Add_CombatMathUtilities_GenericShape((ItemArray*)this, (void*)(uintptr_t)&arShape);
+    ShapeArray[index].usID = ausID;
+    ShapeArray[index].flags |= aFlags.value;
 }
 }   // namespace ns_CombatMathUtilities_ShapeCollection_AddShape_CombatFlagsT
 

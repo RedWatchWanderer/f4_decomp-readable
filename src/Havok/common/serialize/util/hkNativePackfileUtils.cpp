@@ -1863,10 +1863,11 @@ struct hkPackfileSectionHeader
     unsigned int m_virtualFixupsOffset;
     unsigned int m_exportsOffset;
     unsigned int m_importsOffset;
+    unsigned int getExportsSize() const;
 };
-unsigned int hkPackfileSectionHeader_getExportsSize(const hkPackfileSectionHeader* record)
+unsigned int hkPackfileSectionHeader::getExportsSize() const
 {
-    return record->m_importsOffset - record->m_exportsOffset;
+    return m_importsOffset - m_exportsOffset;
 }
 }   // namespace ns_hkPackfileSectionHeader_getExportsSize
 
@@ -1884,10 +1885,11 @@ struct hkPackfileSectionHeader
     unsigned int m_globalFixupsOffset;
     unsigned int m_virtualFixupsOffset;
     unsigned int m_exportsOffset;
+    unsigned int getFinishSize() const;
 };
-unsigned int hkPackfileSectionHeader_getFinishSize(const hkPackfileSectionHeader* record)
+unsigned int hkPackfileSectionHeader::getFinishSize() const
 {
-    return record->m_exportsOffset - record->m_virtualFixupsOffset;
+    return m_exportsOffset - m_virtualFixupsOffset;
 }
 }   // namespace ns_hkPackfileSectionHeader_getFinishSize
 
@@ -1904,10 +1906,11 @@ struct hkPackfileSectionHeader
     unsigned int m_localFixupsOffset;
     unsigned int m_globalFixupsOffset;
     unsigned int m_virtualFixupsOffset;
+    unsigned int getGlobalSize() const;
 };
-unsigned int hkPackfileSectionHeader_getGlobalSize(const hkPackfileSectionHeader* record)
+unsigned int hkPackfileSectionHeader::getGlobalSize() const
 {
-    return record->m_virtualFixupsOffset - record->m_globalFixupsOffset;
+    return m_virtualFixupsOffset - m_globalFixupsOffset;
 }
 }   // namespace ns_hkPackfileSectionHeader_getGlobalSize
 
@@ -1945,10 +1948,11 @@ struct hkPackfileSectionHeader
     unsigned int m_exportsOffset;
     unsigned int m_importsOffset;
     unsigned int m_endOffset;
+    unsigned int getImportsSize() const;
 };
-unsigned int hkPackfileSectionHeader_getImportsSize(const hkPackfileSectionHeader* record)
+unsigned int hkPackfileSectionHeader::getImportsSize() const
 {
-    return record->m_endOffset - record->m_importsOffset;
+    return m_endOffset - m_importsOffset;
 }
 }   // namespace ns_hkPackfileSectionHeader_getImportsSize
 

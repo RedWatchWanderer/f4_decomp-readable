@@ -15,6 +15,7 @@ struct NiBlendPoint3Interpolator
 	unsigned int u4c;
 	unsigned int u50;
 	unsigned char m_bValidValue;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -28,13 +29,13 @@ struct Arg1
 
 void NiBlendInterpolator_CopyMembers();
 
-void NiBlendPoint3Interpolator_CopyMembers(NiBlendPoint3Interpolator* apThis, Arg1* apArg1)
+void NiBlendPoint3Interpolator::CopyMembers(Arg1* apArg1)
 {
 	NiBlendInterpolator_CopyMembers();
-	apArg1->u48 = apThis->u48;
-	apArg1->u4c = apThis->u4c;
-	apArg1->u50 = apThis->u50;
-	unsigned char u542 = apThis->m_bValidValue;
+	apArg1->u48 = u48;
+	apArg1->u4c = u4c;
+	apArg1->u50 = u50;
+	unsigned char u542 = m_bValidValue;
 	apArg1->u54 = (unsigned char)u542;
 }
 }   // namespace ns_NiBlendPoint3Interpolator_CopyMembers

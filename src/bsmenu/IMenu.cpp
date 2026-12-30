@@ -206,12 +206,13 @@ struct IMenu
     Movie* pUIMovie;
     uint8_t unknown048[0x14];
     uint32_t AdvanceWithoutRenderCount;
+    void DoAdvanceMovie(uint32_t context);
 };
 
-void IMenu_DoAdvanceMovie(IMenu* object, uint32_t context)
+void IMenu::DoAdvanceMovie(uint32_t context)
 {
-    _InterlockedIncrement((long*)&object->AdvanceWithoutRenderCount);
-    object->pUIMovie->unknown0c0(context, 2, true);
+    _InterlockedIncrement((long*)&AdvanceWithoutRenderCount);
+    pUIMovie->unknown0c0(context, 2, true);
 }
 }   // namespace ns_IMenu_DoAdvanceMovie
 
@@ -272,6 +273,7 @@ struct IMenu
     char pad0[0x20];
     Value MenuObj;       // +0x20
     void* pUIMovieObject;   // +0x40
+    void OnSetSafeRect();
 };
 
 extern "C" bool Scaleform_GFx_Value_ObjectInterface_HasMember(void* pObjectInterface, void* pStringManaged, const char* name, bool isString);
@@ -279,29 +281,29 @@ extern "C" void Scaleform_GFx_Value_ObjectInterface_Invoke(void* pObjectInterfac
 extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* pObjectInterface, Value* value, void* pObject);
 
 // IMenu::OnSetSafeRect (src: PDB 1.10.155)
-void IMenu_OnSetSafeRect(IMenu* self)
+void IMenu::OnSetSafeRect()
 {
     SafeRect safeRect;
 
-    GFxMovie* movie = (GFxMovie*)self->pUIMovieObject;
+    GFxMovie* movie = (GFxMovie*)pUIMovieObject;
     if (movie == nullptr)
         return;
 
     movie->vtable->GetSafeRect(movie, &safeRect);
 
-    unsigned int menuType = self->MenuObj.Type & 0x8f;
+    unsigned int menuType = MenuObj.Type & 0x8f;
     if ((unsigned int)(menuType - 8) > 3)
         return;
 
-    if (!Scaleform_GFx_Value_ObjectInterface_HasMember(self->MenuObj.pObjectInterface, self->MenuObj.mValue.pObject, str_SetSafeRect, menuType == 10))
+    if (!Scaleform_GFx_Value_ObjectInterface_HasMember(MenuObj.pObjectInterface, MenuObj.mValue.pObject, str_SetSafeRect, menuType == 10))
         return;
 
     Value paramsA[2];
     paramsA[0].SetNumber(safeRect.x1);
-    menuType = self->MenuObj.Type & 0x8f;
+    menuType = MenuObj.Type & 0x8f;
     paramsA[1].SetNumber(safeRect.y1);
 
-    Scaleform_GFx_Value_ObjectInterface_Invoke(self->MenuObj.pObjectInterface, self->MenuObj.mValue.pObject, nullptr, str_SetSafeRect, paramsA, 2, menuType == 10);
+    Scaleform_GFx_Value_ObjectInterface_Invoke(MenuObj.pObjectInterface, MenuObj.mValue.pObject, nullptr, str_SetSafeRect, paramsA, 2, menuType == 10);
 
     Value* cursor = paramsA + 2;
     for (int i = 1; i >= 0; --i)
@@ -326,15 +328,16 @@ struct IMenu
 {
 	char pad00[0x20];
 	Member20_Object k20;
+    void SetMenuCodeObject(unsigned __int64 auiArg1);
 };
 
 void Scaleform_GFx_Movie_GetVariable(unsigned __int64, void*);
 void SWFToCodeFunctionHandler_RegisterCodeObject(IMenu*, unsigned __int64, void*);
 
-void IMenu_SetMenuCodeObject(IMenu* apThis, unsigned __int64 auiArg1)
+void IMenu::SetMenuCodeObject(unsigned __int64 auiArg1)
 {
-	Scaleform_GFx_Movie_GetVariable(auiArg1, &apThis->k20);
-	SWFToCodeFunctionHandler_RegisterCodeObject(apThis, auiArg1, &apThis->k20);
+	Scaleform_GFx_Movie_GetVariable(auiArg1, &k20);
+	SWFToCodeFunctionHandler_RegisterCodeObject(this, auiArg1, &k20);
 }
 }   // namespace ns_IMenu_SetMenuCodeObject
 
@@ -355,12 +358,13 @@ struct IMenu
 {
     char pad00[0x20];
     Value MenuObj;
+    void ReleaseMenuCodeObject();
 };
 
-void IMenu_ReleaseMenuCodeObject(IMenu* self)
+void IMenu::ReleaseMenuCodeObject()
 {
-    Value* handle = &self->MenuObj;
-    SWFToCodeFunctionHandler_UnregisterCodeObject(self, handle);
+    Value* handle = &MenuObj;
+    SWFToCodeFunctionHandler_UnregisterCodeObject(this, handle);
     if ((uint8_t)(handle->Type >> 6) & 1)
     {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(handle->pObjectInterface, handle, handle->mValue);

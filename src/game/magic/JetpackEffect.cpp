@@ -456,6 +456,7 @@ struct JetpackEffect
 	char pad60[0x68];
 	Memberc8_Object kc8;
 	unsigned char bJetpackThrustActive;
+    void UnregisterHandlers();
 };
 
 struct Member70_Type
@@ -475,21 +476,21 @@ unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
 void JetpackEffect_JetpackStop(JetpackEffect*);
 void BSTEventSource_MenuModeChangeEvent_UnregisterSink(void*, void*);
 
-void JetpackEffect_UnregisterHandlers(JetpackEffect* apThis)
+void JetpackEffect::UnregisterHandlers()
 {
-	unsigned __int64 u582 = apThis->pTarget;
+	unsigned __int64 u582 = pTarget;
 	if (u582)
 	{
 	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(u582);
 	if (targetAsActor)
 	{
-	if (apThis->bJetpackThrustActive)
+	if (bJetpackThrustActive)
 	{
-	JetpackEffect_JetpackStop(apThis);
+	JetpackEffect_JetpackStop(this);
 	}
 	if (targetAsActor == TESObjectREFR_pPlayerRefr)
 	{
-	BSTEventSource_MenuModeChangeEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->k70, &apThis->kc8);
+	BSTEventSource_MenuModeChangeEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->k70, &kc8);
 	}
 	}
 	}

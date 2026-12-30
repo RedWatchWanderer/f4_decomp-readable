@@ -1689,6 +1689,7 @@ struct BGSSaveLoadReferencesMap {
     HashTable table;
     char field_30[0x60];
     BSSpinLock lock;
+    void AddMovedReference(uint32_t id);
 };
 
 struct LockGuard {
@@ -1701,13 +1702,13 @@ void BSCRC32_GenerateCRC_2(Key* result, uint32_t id, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(HashTable* table, void* first, uint32_t hash, uint32_t* key, uint32_t* value, void* extra);
 void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(HashTable* table);
 
-void BGSSaveLoadReferencesMap_AddMovedReference(BGSSaveLoadReferencesMap* map, uint32_t id)
+void BGSSaveLoadReferencesMap::AddMovedReference(uint32_t id)
 {
     uint8_t previous;
     Key key;
     uint32_t entry = id;
-    LockGuard guard(&map->lock);
-    HashTable* table = &map->table;
+    LockGuard guard(&lock);
+    HashTable* table = &this->table;
     BSCRC32_GenerateCRC_2(&key, entry, 0);
     uint32_t hash = key.value;
     while (!BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(table, table->field_20, hash, &id, &id, &previous))
@@ -1792,17 +1793,18 @@ struct BGSSaveLoadReferencesMap {
     Entry* MovedReferencesMap_pTable;
     uint8_t unk30[0x90 - 0x30];
     BSSpinLock lock;
+    bool GetMovedReference(uint32_t key);
 };
 
 extern void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
 
-bool BGSSaveLoadReferencesMap_GetMovedReference(BGSSaveLoadReferencesMap* self, uint32_t key) {
-    LockGuard guard(&self->lock);
+bool BGSSaveLoadReferencesMap::GetMovedReference(uint32_t key) {
+    LockGuard guard(&lock);
     uint32_t h;
     BSCRC32_GenerateCRC_2(&h, key, 0);
     Entry* found = 0;
-    if (self->MovedReferencesMap_pTable) {
-        Entry* e = &self->MovedReferencesMap_pTable[h & (self->MovedReferencesMap_uiSize - 1)];
+    if (MovedReferencesMap_pTable) {
+        Entry* e = &MovedReferencesMap_pTable[h & (MovedReferencesMap_uiSize - 1)];
         if (e && e->next) {
             do {
                 if (e->key == key) {
@@ -1810,7 +1812,7 @@ bool BGSSaveLoadReferencesMap_GetMovedReference(BGSSaveLoadReferencesMap* self, 
                     break;
                 }
                 e = e->next;
-            } while (e && e != self->MovedReferencesMap_pTerminator);
+            } while (e && e != MovedReferencesMap_pTerminator);
         }
     }
     return found != 0;

@@ -149,12 +149,13 @@ struct hkDisplayPlane
 {
     uint8_t pad0[0x80];
     unsigned char m80; // +0x80
+    void* getCenter();
 };
 
 
-void* hkDisplayPlane_getCenter(hkDisplayPlane* apArg1)
+void* hkDisplayPlane::getCenter()
 {
-    return &apArg1->m80;
+    return &m80;
 }
 }   // namespace ns_hkDisplayPlane_getCenter
 
@@ -166,12 +167,13 @@ struct hkDisplayPlane
 {
     uint8_t pad0[0x90];
     unsigned char m90; // +0x90
+    void* getPerpToNormal();
 };
 
 
-void* hkDisplayPlane_getPerpToNormal(hkDisplayPlane* apArg1)
+void* hkDisplayPlane::getPerpToNormal()
 {
-    return &apArg1->m90;
+    return &m90;
 }
 }   // namespace ns_hkDisplayPlane_getPerpToNormal
 
@@ -183,12 +185,13 @@ struct hkDisplayPlane
 {
     uint8_t pad0[0xa0];
     unsigned char ma0; // +0xa0
+    void* getExtents();
 };
 
 
-void* hkDisplayPlane_getExtents(hkDisplayPlane* apArg1)
+void* hkDisplayPlane::getExtents()
 {
-    return &apArg1->ma0;
+    return &ma0;
 }
 }   // namespace ns_hkDisplayPlane_getExtents
 

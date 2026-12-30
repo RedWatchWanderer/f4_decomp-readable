@@ -301,16 +301,17 @@ struct GameUIModel {
     char unk85[0xb];
     uint64_t SaveLoadMessageDisplayTimer_EndTime;     // 90
     bool SaveLoadMessageDisplayTimer_IsActive;     // 98
+    void UpdateSaveLoadMessage();
 };
 
 void BSTValueEventSource_SaveLoadMessageStringEvent_ClearValue(void* part);  // runs the step on the part
 
 // src: reasoned name. Runs the pending step once it is due and not blocked.
-void GameUIModel_UpdateSaveLoadMessage(GameUIModel* step)
+void GameUIModel::UpdateSaveLoadMessage()
 {
-    if (step->SaveLoadMessageDisplayTimer_IsActive && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->now >= step->SaveLoadMessageDisplayTimer_EndTime && !step->eSaveLoadMessageType_hasValue) {
-        step->SaveLoadMessageDisplayTimer_IsActive = false;
-        BSTValueEventSource_SaveLoadMessageStringEvent_ClearValue(step->part);
+    if (SaveLoadMessageDisplayTimer_IsActive && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->now >= SaveLoadMessageDisplayTimer_EndTime && !eSaveLoadMessageType_hasValue) {
+        SaveLoadMessageDisplayTimer_IsActive = false;
+        BSTValueEventSource_SaveLoadMessageStringEvent_ClearValue(part);
     }
 }
 }   // namespace ns_GameUIModel_UpdateSaveLoadMessage
@@ -336,6 +337,7 @@ struct GameUIModel {
 	uint8_t SaveLoadMessageDisplayTimer_IsActive;     // 98
 	uint8_t unk99[7];
 	int32_t SurvivalBumpDownMessageDelayCount;   // a0
+    void UpdateDataModels();
 };
 
 extern Clock* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -350,16 +352,16 @@ void BSTValueEventSource_SaveLoadMessageStringEvent_ClearValue(void* sub);
 void HUDDataModel_UpdateHUDModels(void* target);
 void MessageMenuManager_CreateOKMessage(void* sink, const char* title, const char* text, uint32_t unk, int32_t length, bool flag);
 
-void GameUIModel_UpdateDataModels(GameUIModel* self)
+void GameUIModel::UpdateDataModels()
 {
-	if (self->SaveLoadMessageDisplayTimer_IsActive && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->now >= self->SaveLoadMessageDisplayTimer_EndTime && !self->eSaveLoadMessageType_hasValue) {
-		self->SaveLoadMessageDisplayTimer_IsActive = 0;
-		BSTValueEventSource_SaveLoadMessageStringEvent_ClearValue(self->sub30);
+	if (SaveLoadMessageDisplayTimer_IsActive && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->now >= SaveLoadMessageDisplayTimer_EndTime && !eSaveLoadMessageType_hasValue) {
+		SaveLoadMessageDisplayTimer_IsActive = 0;
+		BSTValueEventSource_SaveLoadMessageStringEvent_ClearValue(sub30);
 	}
 	if (Main_bGameDataLoaded && appMain->active && BSTSingletonSDMBase_pinstanceS_HUDDataModel) {
-		int32_t counter = self->SurvivalBumpDownMessageDelayCount;
+		int32_t counter = SurvivalBumpDownMessageDelayCount;
 		if (counter > 0 && !TES_bLoadingMenuOpen) {
-			self->SurvivalBumpDownMessageDelayCount = --counter;
+			SurvivalBumpDownMessageDelayCount = --counter;
 			if (counter == 0)
 				MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$SurvivalBumpDownMessage", 0, 20, false);
 		}
@@ -1981,16 +1983,17 @@ struct PlayerCharacter {
     BSSpinLock lock;  // 630
     char unk638[0x1c0];
     char part[8];  // 7F8
+    void ForEachQuestTarget(void* argument);
 };
 
 void BSTScatterTableBase_ForEachImpl_CalculateCompassMarkersFunctor(void* part, void* argument) throw();  // the work done under the lock
 
 // src: reasoned name (one instance of a template). Runs 0x140a530c0 on the part at +0x7f8 with the argument while
 // holding the object's lock.
-void PlayerCharacter_ForEachQuestTarget_CalculateCompassMarkersFunctor(PlayerCharacter* owner, void* argument)
+void PlayerCharacter::ForEachQuestTarget(void* argument)
 {
-    BSAutoSpinLock locker(&owner->lock);
-    BSTScatterTableBase_ForEachImpl_CalculateCompassMarkersFunctor(owner->part, argument);
+    BSAutoSpinLock locker(&lock);
+    BSTScatterTableBase_ForEachImpl_CalculateCompassMarkersFunctor(part, argument);
 }
 }   // namespace ns_PlayerCharacter_ForEachQuestTarget_CalculateCompassMarkersFunctor
 

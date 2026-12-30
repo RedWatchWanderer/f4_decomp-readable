@@ -330,24 +330,25 @@ struct hknpCollisionCacheManager
     unsigned char ma00; // +0xa00
     uint8_t pada01[0xff];
     unsigned char mb00; // +0xb00
+    void clear(void* apArg2);
 };
 
 void hkBlockStreamBase_Stream_clear(void*, void*);
 
-void hknpCollisionCacheManager_clear(hknpCollisionCacheManager* apArg1, void* apArg2)
+void hknpCollisionCacheManager::clear(void* apArg2)
 {
-    hkBlockStreamBase_Stream_clear(apArg1, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->m400, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->m200, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->m800, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->m600, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->ma00, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->m100, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->m500, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->m300, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->m900, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->m700, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->mb00, apArg2);
+    hkBlockStreamBase_Stream_clear(this, apArg2);
+    hkBlockStreamBase_Stream_clear(&m400, apArg2);
+    hkBlockStreamBase_Stream_clear(&m200, apArg2);
+    hkBlockStreamBase_Stream_clear(&m800, apArg2);
+    hkBlockStreamBase_Stream_clear(&m600, apArg2);
+    hkBlockStreamBase_Stream_clear(&ma00, apArg2);
+    hkBlockStreamBase_Stream_clear(&m100, apArg2);
+    hkBlockStreamBase_Stream_clear(&m500, apArg2);
+    hkBlockStreamBase_Stream_clear(&m300, apArg2);
+    hkBlockStreamBase_Stream_clear(&m900, apArg2);
+    hkBlockStreamBase_Stream_clear(&m700, apArg2);
+    hkBlockStreamBase_Stream_clear(&mb00, apArg2);
 }
 }   // namespace ns_hknpCollisionCacheManager_clear
 

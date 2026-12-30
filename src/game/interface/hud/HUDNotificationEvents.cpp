@@ -94,12 +94,13 @@ struct ExperienceModelData {
     float CurrentLevelThreshhold;  // 14
     char unk18[0x4];
     float PointsInThisLevel;  // 1c
+    float ConvertProgressToExperience(float value) const;
 };
 
 // src: reasoned name. Maps the value through the record's scale and offsets.
-float ExperienceModelData_ConvertProgressToExperience(const ExperienceModelData* record, float value)
+float ExperienceModelData::ConvertProgressToExperience(float value) const
 {
-    return value * record->PointsInThisLevel + record->CurrentLevelThreshhold - record->ChangeData_InitialExperiencePoints;
+    return value * PointsInThisLevel + CurrentLevelThreshhold - ChangeData_InitialExperiencePoints;
 }
 }   // namespace ns_ExperienceModelData_ConvertProgressToExperience
 

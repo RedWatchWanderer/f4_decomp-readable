@@ -1698,18 +1698,19 @@ struct CombatBehaviorStack {
     void* pBuffer;
     uint32_t uiBufferSize;
     uint32_t uiSize;
+    void Deallocate();
 };
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorDynamicConditionalNode(CombatBehaviorStack* self) {
-    uint32_t val = self->uiSize;
+void CombatBehaviorStack::Deallocate() {
+    uint32_t val = uiSize;
     val -= 0x10;
 
-    void* base = self->pBuffer;
+    void* base = pBuffer;
     void* param = (uint8_t*)base + val;
 
     CombatBehaviorDynamicConditionalNode_dtor(param);
 
-    self->uiSize -= 0x10;
+    uiSize -= 0x10;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorDynamicConditionalNode
 
@@ -1733,18 +1734,19 @@ struct CombatBehaviorStack
     uint8_t* pBuffer;
     uint32_t uiBufferSize;
     uint32_t uiSize;
+    void Deallocate();
 };
 
 Header* BSTSingletonImplicit_QInstance_CombatBehaviorEquipContext(CombatBehaviorStack* arena);
 void CombatBehaviorEquipContext_dtor(uint8_t* address);
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorEquipContext(CombatBehaviorStack* arena)
+void CombatBehaviorStack::Deallocate()
 {
-    Header* header = BSTSingletonImplicit_QInstance_CombatBehaviorEquipContext(arena);
+    Header* header = BSTSingletonImplicit_QInstance_CombatBehaviorEquipContext(this);
     uint32_t aligned = (header->size + 3) & 0xfffffffc;
     uint32_t block = aligned + 0x18;
-    CombatBehaviorEquipContext_dtor(arena->pBuffer + (arena->uiSize - block));
-    arena->uiSize -= (block + 3) & 0xfffffffc;
+    CombatBehaviorEquipContext_dtor(pBuffer + (uiSize - block));
+    uiSize -= (block + 3) & 0xfffffffc;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorEquipContext
 

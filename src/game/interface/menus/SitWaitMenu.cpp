@@ -356,16 +356,17 @@ struct SitWaitMenu {
     uint8_t bMenuCanBeVisible;
     uint8_t pad[6];
     uint32_t eInputContext;
+    void UpdateSitWaitVisibilityAndInputContext();
 };
 
 // SitWaitMenu_UpdateSitWaitVisibilityAndInputContext - src: reasoned name (flag-change state update at 0x61/0x68)
-void SitWaitMenu_UpdateSitWaitVisibilityAndInputContext(SitWaitMenu* p) {
-    uint8_t oldFlag = p->bMenuCanBeVisible;
-    SitWaitMenu_UpdateSitWaitVisibility(p);
-    uint8_t curFlag = p->bMenuCanBeVisible;
+void SitWaitMenu::UpdateSitWaitVisibilityAndInputContext() {
+    uint8_t oldFlag = bMenuCanBeVisible;
+    SitWaitMenu_UpdateSitWaitVisibility(this);
+    uint8_t curFlag = bMenuCanBeVisible;
     if (oldFlag != curFlag) {
         ControlMap_SetInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x12, curFlag);
-        p->eInputContext = p->bMenuCanBeVisible ? 0x12 : 0x22;
+        eInputContext = bMenuCanBeVisible ? 0x12 : 0x22;
     }
 }
 }   // namespace ns_SitWaitMenu_UpdateSitWaitVisibilityAndInputContext

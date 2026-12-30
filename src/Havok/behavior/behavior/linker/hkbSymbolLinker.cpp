@@ -426,6 +426,7 @@ struct hkbSymbolLinker
 	int m_idToNameMap_m_size;
 	unsigned int m_idToNameMap_m_capacityAndFlags;
 	Member10_Object k10;
+    unsigned int addSymbol();
 };
 
 struct Local8
@@ -445,23 +446,23 @@ void hkStringPtr_ctor_2(hkStringPtr*, void*);
 void hkStringPtr_dtor(void*);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*, unsigned __int64, unsigned __int64);
 
-unsigned int hkbSymbolLinker_addSymbol(hkbSymbolLinker* apThis)
+unsigned int hkbSymbolLinker::addSymbol()
 {
 	Local8 kLocal8;
-	int v0 = apThis->m_idToNameMap_m_size;
+	int v0 = m_idToNameMap_m_size;
 	hkStringPtr_ctor_char(&kLocal8);
-	if (apThis->m_idToNameMap_m_size == (apThis->m_idToNameMap_m_capacityAndFlags & 0x3fffffff))
+	if (m_idToNameMap_m_size == (m_idToNameMap_m_capacityAndFlags & 0x3fffffff))
 	{
-	hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, apThis, 8);
+	hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, this, 8);
 	}
-	hkStringPtr* v1 = &apThis->m_idToNameMap_m_data[apThis->m_idToNameMap_m_size];
+	hkStringPtr* v1 = &m_idToNameMap_m_data[m_idToNameMap_m_size];
 	if (v1)
 	{
 	hkStringPtr_ctor_2(v1, &kLocal8);
 	}
-	++apThis->m_idToNameMap_m_size;
+	++m_idToNameMap_m_size;
 	hkStringPtr_dtor(&kLocal8);
-	hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&apThis->k10, apThis->m_idToNameMap_m_data->a0[v0] & 0xfffffffffffffffe, v0);
+	hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&k10, m_idToNameMap_m_data->a0[v0] & 0xfffffffffffffffe, v0);
 	return (unsigned int)v0;
 }
 }   // namespace ns_hkbSymbolLinker_addSymbol

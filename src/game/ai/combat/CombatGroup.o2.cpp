@@ -292,12 +292,13 @@ namespace ns_BSPathingLOSGridMap_GetSeenPercent {
 struct BSPathingLOSGridMap {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030;
     float fPercentSeen;
+    float GetSeenPercent();
 };
 
 // src: reasoned - float accessor at offset 0x38
-float BSPathingLOSGridMap_GetSeenPercent(BSPathingLOSGridMap* self)
+float BSPathingLOSGridMap::GetSeenPercent()
 {
-    return self->fPercentSeen;
+    return fPercentSeen;
 }
 }   // namespace ns_BSPathingLOSGridMap_GetSeenPercent
 
@@ -1070,16 +1071,17 @@ struct CombatMember
     uint8_t pad0[0xc];
     uint32_t flags; // +0xc
     CombatCluster* spCluster; // +0x10
+    unsigned char SetCluster(CombatCluster* apCluster, unsigned char abActiveCluster);
 };
 
-unsigned char CombatMember_SetCluster(CombatMember* apMember, CombatCluster* apCluster, unsigned char abActiveCluster)
+unsigned char CombatMember::SetCluster(CombatCluster* apCluster, unsigned char abActiveCluster)
 {
-    CombatCluster* oldCluster = apMember->spCluster;
+    CombatCluster* oldCluster = spCluster;
     if (oldCluster != apCluster)
     {
         if (apCluster != nullptr)
             _InterlockedIncrement((long*)&apCluster->m_uiRefCount);
-        apMember->spCluster = apCluster;
+        spCluster = apCluster;
         if (oldCluster != nullptr)
         {
             uint32_t newRefCount = _InterlockedDecrement((long*)&oldCluster->m_uiRefCount);
@@ -1087,12 +1089,12 @@ unsigned char CombatMember_SetCluster(CombatMember* apMember, CombatCluster* apC
                 oldCluster->DeleteThis();
         }
     }
-    bool bActive = apMember->spCluster != nullptr && abActiveCluster != 0;
+    bool bActive = spCluster != nullptr && abActiveCluster != 0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     if (bActive)
-        apMember->flags |= 0x10000;
+        flags |= 0x10000;
     else
-        apMember->flags &= ~0x10000u;
+        flags &= ~0x10000u;
     return bActive;
 }
 }   // namespace ns_CombatMember_SetCluster

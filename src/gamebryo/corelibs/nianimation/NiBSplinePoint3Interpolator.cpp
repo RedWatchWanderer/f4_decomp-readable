@@ -25,6 +25,7 @@ struct NiBSplinePoint3Interpolator
 	unsigned int u34;
 	unsigned int u38;
 	unsigned int u3c;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -38,13 +39,13 @@ struct Arg1
 
 void NiBSplineInterpolator_CopyMembers();
 
-void NiBSplinePoint3Interpolator_CopyMembers(NiBSplinePoint3Interpolator* apThis, Arg1* apArg1)
+void NiBSplinePoint3Interpolator::CopyMembers(Arg1* apArg1)
 {
 	NiBSplineInterpolator_CopyMembers();
-	apArg1->u30 = apThis->u30;
-	apArg1->u34 = apThis->u34;
-	apArg1->u38 = apThis->u38;
-	unsigned int u3c2 = apThis->u3c;
+	apArg1->u30 = u30;
+	apArg1->u34 = u34;
+	apArg1->u38 = u38;
+	unsigned int u3c2 = u3c;
 	apArg1->u3c = u3c2;
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_CopyMembers

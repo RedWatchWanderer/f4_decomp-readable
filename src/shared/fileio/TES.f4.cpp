@@ -3359,6 +3359,7 @@ struct TESObjectCELL {
     ItemArray ReferencesA;
     char field_88[0x38];
     BSSpinLock lock;
+    int ForEachReference(void* context);
 };
 
 struct SpinLockGuard {
@@ -3377,12 +3378,12 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_FindClosestReference(TESObjectCELL* container, void* context)
+int TESObjectCELL::ForEachReference(void* context)
 {
-    SpinLockGuard guard(&container->lock);
+    SpinLockGuard guard(&lock);
     int result = 1;
-    for (int64_t index = static_cast<int>(container->ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
-        void* item = static_cast<void**>(container->ReferencesA.allocator.data)[index];
+    for (int64_t index = static_cast<int>(ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
+        void* item = static_cast<void**>(ReferencesA.allocator.data)[index];
         result = TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_FindClosestReference(context, item);
     }
     return result;
@@ -3404,6 +3405,7 @@ struct TESObjectCELL {
     ItemArray ReferencesA;
     char field_88[0x38];
     BSSpinLock lock;
+    int ForEachReference(void* context);
 };
 
 struct SpinLockGuard {
@@ -3422,12 +3424,12 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference(TESObjectCELL* container, void* context)
+int TESObjectCELL::ForEachReference(void* context)
 {
-    SpinLockGuard guard(&container->lock);
+    SpinLockGuard guard(&lock);
     int result = 1;
-    for (int64_t index = static_cast<int>(container->ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
-        void* item = static_cast<void**>(container->ReferencesA.allocator.data)[index];
+    for (int64_t index = static_cast<int>(ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
+        void* item = static_cast<void**>(ReferencesA.allocator.data)[index];
         result = TES_FilterRefsByRadius_operator_call_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference(context, item);
     }
     return result;
@@ -3449,6 +3451,7 @@ struct TESObjectCELL {
     ItemArray ReferencesA;
     char field_88[0x38];
     BSSpinLock lock;
+    int ForEachReference(void* context);
 };
 
 struct SpinLockGuard {
@@ -3467,12 +3470,12 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_CollectReferences(TESObjectCELL* container, void* context)
+int TESObjectCELL::ForEachReference(void* context)
 {
-    SpinLockGuard guard(&container->lock);
+    SpinLockGuard guard(&lock);
     int result = 1;
-    for (int64_t index = static_cast<int>(container->ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
-        void* item = static_cast<void**>(container->ReferencesA.allocator.data)[index];
+    for (int64_t index = static_cast<int>(ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
+        void* item = static_cast<void**>(ReferencesA.allocator.data)[index];
         result = TES_FilterRefsByRadius_operator_call_FilterReferencesOfBaseObject_CollectReferences(context, item);
     }
     return result;
@@ -3841,16 +3844,17 @@ struct TESObjectCELL {
     uint32_t ReferencesA_iSize;                   // +0x80
     uint8_t unk84[0xc0 - 0x84];
     BSSpinLock lock;                  // +0xc0
+    uint32_t ForEachReference();
 };
 
 // TESObjectCELL::ForEachReference<lambda> in the 2019 build's symbols (a lambda instantiation has no name to give it
 // here). Sends the init-script event to every reference in the cell, last first, under the cell's lock.
-uint32_t TESObjectCELL_ForEachReference_lambda_563a471e(TESObjectCELL* a_cell)
+uint32_t TESObjectCELL::ForEachReference()
 {
-    BSAutoLock<BSSpinLock> guard(a_cell->lock);
-    for (int64_t i = static_cast<int32_t>(a_cell->ReferencesA_iSize - 1); i >= 0; --i) {
-        if (a_cell->ReferencesA_pBuffer[i].object) {
-            TESObjectREFR_Events::SendInitScript(a_cell->ReferencesA_pBuffer[i]);
+    BSAutoLock<BSSpinLock> guard(lock);
+    for (int64_t i = static_cast<int32_t>(ReferencesA_iSize - 1); i >= 0; --i) {
+        if (ReferencesA_pBuffer[i].object) {
+            TESObjectREFR_Events::SendInitScript(ReferencesA_pBuffer[i]);
         }
     }
     return 1;

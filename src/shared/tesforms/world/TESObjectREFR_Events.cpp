@@ -407,24 +407,25 @@ struct TESHitEvent
     unsigned int uiSourceFormID;
     unsigned int uiProjectileFormID;
     bool bUsesHitData;
+    TESObjectREFR* GetCause();
 };
 
 // Resolves a pointer handle into a smart pointer. // src: PDB 1.10.155
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle* handle, TESObjectREFR** result);
 
 // TESHitEvent::GetCause // src: PDB 1.10.155
-TESObjectREFR* TESHitEvent_GetCause(TESHitEvent* thisPtr)
+TESObjectREFR* TESHitEvent::GetCause()
 {
-    if (thisPtr->bUsesHitData)
+    if (bUsesHitData)
     {
-        if (thisPtr->spCause == nullptr)
+        if (spCause == nullptr)
         {
             BSPointerHandle handle;
-            handle.Bits = thisPtr->HitAggressor.Bits;
-            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &thisPtr->spCause);
+            handle.Bits = HitAggressor.Bits;
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &spCause);
         }
     }
-    return thisPtr->spCause;
+    return spCause;
 }
 }   // namespace ns_TESHitEvent_GetCause
 
@@ -441,6 +442,7 @@ struct TESHitEvent
     void* Material; // +0xf0
     uint8_t padf8[0x8];
     unsigned char bUsesHitData; // +0x100
+    void* GetMaterial();
 };
 
 struct BGSMaterialType
@@ -458,9 +460,9 @@ void* BSFixedString_operator_assign(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void* TESHitEvent_GetMaterial(TESHitEvent* apArg1)
+void* TESHitEvent::GetMaterial()
 {
-    if (apArg1->bUsesHitData != 0)
+    if (bUsesHitData != 0)
     {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
@@ -468,16 +470,16 @@ void* TESHitEvent_GetMaterial(TESHitEvent* apArg1)
             BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
-        if (apArg1->Material == (void*)BSFixedString_QEmptyString_empty)
+        if (Material == (void*)BSFixedString_QEmptyString_empty)
         {
-            BGSMaterialType* result3 = (BGSMaterialType*)BGSMaterialType_GetMaterialFromID(apArg1->HitData_uiMaterial);
+            BGSMaterialType* result3 = (BGSMaterialType*)BGSMaterialType_GetMaterialFromID(HitData_uiMaterial);
             if (result3 != 0)
             {
-                BSFixedString_operator_assign(&apArg1->Material, &result3->m60);
+                BSFixedString_operator_assign(&Material, &result3->m60);
             }
         }
     }
-    return &apArg1->Material;
+    return &Material;
 }
 }   // namespace ns_TESHitEvent_GetMaterial
 

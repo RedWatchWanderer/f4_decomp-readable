@@ -141,10 +141,11 @@ struct TreeCacheText {
     uint64_t unk10;
     uint64_t unk18;
     void* unk20;
+    void* GetNode();
 };
 
-void* Scaleform_Render_TreeCacheText_GetNode(TreeCacheText* self) {
-    return self->unk20;
+void* TreeCacheText::GetNode() {
+    return unk20;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheText_GetNode
 
@@ -164,10 +165,11 @@ struct TextLayout {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
+    void* GetParam();
 };
 
-void* Scaleform_Render_TextLayout_GetParam(TextLayout* self) {
-    return &self->unk10;
+void* TextLayout::GetParam() {
+    return &unk10;
 }
 }   // namespace ns_Scaleform_Render_TextLayout_GetParam
 
@@ -236,6 +238,7 @@ struct TreeCacheText
 	unsigned __int64 u18;
 	char pad20[0x28];
 	unsigned short u48;
+    void UpdateCache(TreeCacheContainer* apArg1, unsigned short auiArg2);
 };
 
 struct TreeCacheContainer
@@ -244,11 +247,11 @@ struct TreeCacheContainer
 	unsigned __int64 pRoot;
 };
 
-void Scaleform_Render_TreeCacheText_UpdateCache(TreeCacheText* apThis, TreeCacheContainer* apArg1, unsigned short auiArg2)
+void TreeCacheText::UpdateCache(TreeCacheContainer* apArg1, unsigned short auiArg2)
 {
-	apThis->u48 = (unsigned short)auiArg2;
+	u48 = (unsigned short)auiArg2;
 	unsigned __int64 u182 = apArg1->pRoot;
-	apThis->u18 = u182;
+	u18 = u182;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheText_UpdateCache
 

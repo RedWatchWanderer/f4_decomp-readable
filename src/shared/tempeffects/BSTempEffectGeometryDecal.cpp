@@ -197,14 +197,15 @@ struct BSTempEffectGeometryDecal
 	unsigned int fAge;
 	char pad24[0xa6];
 	unsigned char bFading;
+    void StartFading();
 };
 
 
-void BSTempEffectGeometryDecal_StartFading(BSTempEffectGeometryDecal* apThis)
+void BSTempEffectGeometryDecal::StartFading()
 {
-	apThis->fAge = 0;
-	apThis->fLifetime = 0x3f800000;
-	apThis->bFading = 1;
+	fAge = 0;
+	fLifetime = 0x3f800000;
+	bFading = 1;
 }
 }   // namespace ns_BSTempEffectGeometryDecal_StartFading
 

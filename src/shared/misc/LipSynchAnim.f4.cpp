@@ -46,14 +46,15 @@ struct Header {
 
 struct LipSynchAnim {
     uint32_t iNumFrames;
+    bool SaveToFile(BSOStream* stream, bool compress, uint32_t extra, bool adjust) const;
 };
 
 bool LipSynchAnim_Gather(const LipSynchAnim* anim, char* buffer, uint32_t size, bool compress);
 bool LipSynchAnim_Compress(const LipSynchAnim* anim, char* buffer, uint32_t& compressedSize);
 uint32_t BSIOStreamTraits_Write(BSIOStreamTraits* stream, const void* data, uint32_t size);
 
-bool LipSynchAnim_SaveToFile_BSOStream(const LipSynchAnim* anim, BSOStream* stream, bool compress,
-                   uint32_t extra, bool adjust)
+bool LipSynchAnim::SaveToFile(BSOStream* stream, bool compress,
+                   uint32_t extra, bool adjust) const
 {
     bool result = false;
     if (stream != 0)
@@ -61,7 +62,7 @@ bool LipSynchAnim_SaveToFile_BSOStream(const LipSynchAnim* anim, BSOStream* stre
         uint32_t scale = extra;
         if (adjust)
             scale += 0x11;
-        uint32_t factor = anim->iNumFrames;
+        uint32_t factor = iNumFrames;
         uint32_t total = 0;
         Header header;
         (&header.magic)[0] = 1;
@@ -79,11 +80,11 @@ bool LipSynchAnim_SaveToFile_BSOStream(const LipSynchAnim* anim, BSOStream* stre
         char* buffer = scratch.buffer.pPtr;
         memset(buffer, 0, bufferSize);
 
-        if (LipSynchAnim_Gather(anim, buffer, bufferSize, compress))
+        if (LipSynchAnim_Gather(this, buffer, bufferSize, compress))
         {
             if (compress)
             {
-                if (!LipSynchAnim_Compress(anim, buffer, compressedSize))
+                if (!LipSynchAnim_Compress(this, buffer, compressedSize))
                 {
                     header.flags &= ~1u;
                     writtenSize = header.dataSize;

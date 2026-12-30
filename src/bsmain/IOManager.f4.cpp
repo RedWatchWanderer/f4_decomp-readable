@@ -1178,6 +1178,7 @@ struct IOManager
     CRITICAL_SECTION criticalSection;
     uint8_t unk13c0[0x20];
     IOSystemTask* pSystemTasks;
+    void OnProcessSystemTasks();
 };
 
 struct CriticalSectionGuard
@@ -1187,11 +1188,11 @@ struct CriticalSectionGuard
     CRITICAL_SECTION* section;
 };
 
-void IOManager_OnProcessSystemTasks(IOManager* owner)
+void IOManager::OnProcessSystemTasks()
 {
-    CriticalSectionGuard guard(&owner->criticalSection);
+    CriticalSectionGuard guard(&criticalSection);
 
-    IOSystemTask* current = owner->pSystemTasks;
+    IOSystemTask* current = pSystemTasks;
     IOSystemTask* sentinel = current;
 
     while (current != 0)
@@ -1203,7 +1204,7 @@ void IOManager_OnProcessSystemTasks(IOManager* owner)
             if (next == current)
             {
                 current = 0;
-                owner->pSystemTasks = 0;
+                pSystemTasks = 0;
             }
             else
             {
@@ -1222,7 +1223,7 @@ void IOManager_OnProcessSystemTasks(IOManager* owner)
         {
             if (next == sentinel)
             {
-                owner->pSystemTasks = sentinel;
+                pSystemTasks = sentinel;
                 break;
             }
             current = next;

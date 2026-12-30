@@ -872,22 +872,23 @@ struct BSShaderProperty
     int iLastRenderPassState;
     uint8_t unknown030[0x28];
     BSShaderMaterial* pMaterial;
+    void SetTexCoordOffset(const NiPoint2& value);
 };
 
 extern float NiPoint2_ZERO;
 extern float NiPoint2_ZERO_y;
 
-void BSShaderProperty_SetTexCoordOffset(BSShaderProperty* object, const NiPoint2& value)
+void BSShaderProperty::SetTexCoordOffset(const NiPoint2& value)
 {
-    if (NiPoint2_ZERO == object->pMaterial->field00c.x &&
-        NiPoint2_ZERO_y == object->pMaterial->field00c.y &&
-        NiPoint2_ZERO == object->pMaterial->field014.x &&
-        NiPoint2_ZERO_y == object->pMaterial->field014.y &&
+    if (NiPoint2_ZERO == pMaterial->field00c.x &&
+        NiPoint2_ZERO_y == pMaterial->field00c.y &&
+        NiPoint2_ZERO == pMaterial->field014.x &&
+        NiPoint2_ZERO_y == pMaterial->field014.y &&
         !(NiPoint2_ZERO == value.x && NiPoint2_ZERO_y == value.y))
     {
-        object->iLastRenderPassState = 0x7fffffff;
+        iLastRenderPassState = 0x7fffffff;
     }
-    object->pMaterial->field00c = value;
-    object->pMaterial->field014 = value;
+    pMaterial->field00c = value;
+    pMaterial->field014 = value;
 }
 }   // namespace ns_BSShaderProperty_SetTexCoordOffset

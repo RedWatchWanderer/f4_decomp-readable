@@ -308,6 +308,7 @@ struct Impl {
 struct CacheDrive {
     char    pad00[0x10];
     Impl* thread;     // +0x10
+    void Exit();
 };
 void BSResource_CacheDrive_Impl_Resume(Impl*);
 void BSThread_Close(Impl*);
@@ -323,16 +324,16 @@ static __forceinline void ReleaseThread(Impl* t, CacheDrive* h)
 }
 // Releases the thread held by the owner, shutting it down when it is
 // still running.  src: reasoned name
-void BSResource_CacheDrive_Exit(CacheDrive* self)
+void CacheDrive::Exit()
 {
-    if (!self->thread)
+    if (!thread)
         return;
-    if (self->thread->state == 4) {
-        ReleaseThread(self->thread, self);
+    if (thread->state == 4) {
+        ReleaseThread(thread, this);
         return;
     }
     // Live thread: signal it, wait for it and shut it down.
-    Impl* t = self->thread;
+    Impl* t = thread;
     BSResource_CacheDrive_Impl_Resume(t);
     if (t->waiter)
         t->waiter->flag = 1;
@@ -830,14 +831,16 @@ public:
     virtual void Slot07();
     char unk08[0x31];
     bool started;  // 39
+public:
+    void InitialCachingComplete();
 };
 
 // src: reasoned; runs vtable slot 7 once and marks the object started. Name unknown.
-void BSResource_CacheDrive_Task_InitialCachingComplete(Task* object)
+void Task::InitialCachingComplete()
 {
-    if (!object->started) {
-        object->Slot07();
-        object->started = true;
+    if (!started) {
+        Slot07();
+        started = true;
     }
 }
 }   // namespace ns_BSResource_CacheDrive_Task_InitialCachingComplete
@@ -1315,18 +1318,19 @@ struct Task {
     uint64_t unk00;
     uint64_t unk08;
     SubContainer items;
+    void SortOps();
 };
 
 uint32_t ArrayPartitionRecursive_BSResource(SubContainer* items, bool* changed, uint32_t start, uint32_t count);
 void ArrayQuickSortRecursive_BSResource(SubContainer* items, bool* changed, uint32_t index, uint32_t count);
 
-void BSResource_CacheDrive_Task_SortOps(Task* list)
+void Task::SortOps()
 {
-    uint32_t count = list->items.count;
+    uint32_t count = this->items.count;
     struct Flag { bool v; };
     Flag flag = Flag();
     bool& changed = flag.v;
-    SubContainer* items = &list->items;
+    SubContainer* items = &this->items;
     if (count <= 1)
         return;
     uint32_t last = count - 1;
@@ -1694,11 +1698,12 @@ struct CacheDrive {
     char field_00[0x20];
     LooseFileLocation* entries;
     unsigned int count;
+    int CreateStreamInternal(void* key, void* context, LooseFileLocation** found);
 };
 
-int BSResource_CacheDrive_CreateStreamInternal(CacheDrive* list, void* key, void* context, LooseFileLocation** found) {
-    LooseFileLocation* entry = list->entries;
-    unsigned int remaining = list->count;
+int CacheDrive::CreateStreamInternal(void* key, void* context, LooseFileLocation** found) {
+    LooseFileLocation* entry = entries;
+    unsigned int remaining = count;
     int result = 1;
     if (remaining != 0) {
         do {

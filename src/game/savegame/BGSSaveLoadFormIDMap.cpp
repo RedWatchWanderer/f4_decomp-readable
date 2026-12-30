@@ -447,12 +447,13 @@ struct BGSSaveLoadFormIDMap
 {
 	char pad00[0x30];
 	HashTable0 IndexToFormIDMap;
+    unsigned int GetFormID(unsigned int auiArg1);
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 unsigned char TESDataHandler_IsFormIDCreated(unsigned __int64);
 
-unsigned int BGSSaveLoadFormIDMap_GetFormID(BGSSaveLoadFormIDMap* apThis, unsigned int auiArg1)
+unsigned int BGSSaveLoadFormIDMap::GetFormID(unsigned int auiArg1)
 {
 	unsigned char formIDCreated = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
 	if ((unsigned char)formIDCreated)
@@ -460,7 +461,7 @@ unsigned int BGSSaveLoadFormIDMap_GetFormID(BGSSaveLoadFormIDMap* apThis, unsign
 	return (unsigned int)auiArg1;
 	}
 	unsigned int hv0;
-	bool r1 = Get(apThis->IndexToFormIDMap, (unsigned int)auiArg1, hv0);
+	bool r1 = Get(IndexToFormIDMap, (unsigned int)auiArg1, hv0);
 	if (r1)
 	{
 	return hv0;
@@ -590,6 +591,7 @@ struct BGSSaveLoadFormIDMap
     char pad30[8];
     Table indexToId;
     uint32_t iCurrentIndex;
+    void Load(Stream* stream);
 };
 
 extern void* pSaveLoadGame;
@@ -604,9 +606,9 @@ inline uint32_t ResolveID(uint32_t formID)
     return formID;
 }
 
-void BGSSaveLoadFormIDMap_Load(BGSSaveLoadFormIDMap* self, Stream* stream)
+void BGSSaveLoadFormIDMap::Load(Stream* stream)
 {
-    BGSSaveLoadFormIDMap_Clear(self);
+    BGSSaveLoadFormIDMap_Clear(this);
     uint32_t count = 0;
     LoadGameDataFromFileFunction(stream, &count, 4);
     for (uint32_t i = 0; i < count; ++i)
@@ -616,9 +618,9 @@ void BGSSaveLoadFormIDMap_Load(BGSSaveLoadFormIDMap* self, Stream* stream)
         uint32_t id = ResolveID(formID);
         bool inserted;
         if (id)
-            self->idToIndex.Insert(id, self->iCurrentIndex, inserted);
-        self->indexToId.Insert(self->iCurrentIndex, id, inserted);
-        ++self->iCurrentIndex;
+            idToIndex.Insert(id, iCurrentIndex, inserted);
+        indexToId.Insert(iCurrentIndex, id, inserted);
+        ++iCurrentIndex;
     }
 }
 }   // namespace ns_BGSSaveLoadFormIDMap_Load

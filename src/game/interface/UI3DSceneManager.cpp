@@ -246,17 +246,18 @@ struct UI3DSceneManager {
     BSSpinLock lock;              // 0x20
     uint64_t pShadowNode;
     NiNode* objects[8];     // 0x30
+    void DetachChild(BSGeometry* geometry, int index);
 };
 
-void UI3DSceneManager_DetachChild(UI3DSceneManager* self, BSGeometry* geometry, int index)
+void UI3DSceneManager::DetachChild(BSGeometry* geometry, int index)
 {
-    BSSpinLock* lock = &self->lock;
+    BSSpinLock* lock = &this->lock;
     BSSpinLock_Lock(lock, 0);
 
     geometry->UpdateShaderProperty();
 
     if (index >= 1 && index <= 7) {
-        NiNode* object = self->objects[index];
+        NiNode* object = objects[index];
         object->ApplyGeometry(geometry);
     }
 
@@ -440,6 +441,7 @@ struct UI3DSceneManager
 {
 	char pad00[0x18];
 	NiCamera* spUICamera;
+    void SetCameraPosition(NiPoint3* apArg1);
 };
 
 struct NiPoint3
@@ -468,10 +470,10 @@ struct Localm28
 
 void NiAVObject_Update(NiCamera*, void*);
 
-void UI3DSceneManager_SetCameraPosition(UI3DSceneManager* apThis, NiPoint3* apArg1)
+void UI3DSceneManager::SetCameraPosition(NiPoint3* apArg1)
 {
 	Localm28 kLocalm28;
-	NiCamera* p182 = apThis->spUICamera;
+	NiCamera* p182 = spUICamera;
 	if (p182)
 	{
 	p182->m_kLocal_m_Translate_x = apArg1->x;
@@ -799,6 +801,7 @@ struct UI3DSceneManager
     void* p3dInterfaceCullingProcess;
     void* sp3dInterfaceAccum;
     SceneCamera* spUICamera;
+    bool GetRayFromScreenPoint(WorldPosition* origin, WorldDirection* direction, const NiPoint2& point);
 };
 
 extern uint32_t BSGraphics_gState_uiBackBufferWidth;
@@ -807,9 +810,9 @@ extern uint32_t BSGraphics_gState_uiBackBufferHeight;
 bool NiCamera_WindowPointToRay(SceneCamera* camera, int32_t x, int32_t y, WorldDirection* direction,
                    WorldPosition* origin, float viewportWidth, float viewportHeight);
 
-bool UI3DSceneManager_GetRayFromScreenPoint(UI3DSceneManager* view, WorldPosition* origin, WorldDirection* direction, const NiPoint2& point)
+bool UI3DSceneManager::GetRayFromScreenPoint(WorldPosition* origin, WorldDirection* direction, const NiPoint2& point)
 {
-    return NiCamera_WindowPointToRay(view->spUICamera, static_cast<int32_t>(point.x), static_cast<int32_t>(point.y),
+    return NiCamera_WindowPointToRay(spUICamera, static_cast<int32_t>(point.x), static_cast<int32_t>(point.y),
                          direction, origin, static_cast<float>(BSGraphics_gState_uiBackBufferWidth), static_cast<float>(BSGraphics_gState_uiBackBufferHeight));
 }
 }   // namespace ns_UI3DSceneManager_GetRayFromScreenPoint
@@ -834,12 +837,13 @@ struct NiPoint3 {
 struct UI3DSceneManager {
     uint8_t m_pad00[0x18];
     void* spUICamera;   // +0x18
+    void GetScreenPointFromWorldPoint(NiPoint3* pRecord, void* pSource);
 };
 
 // Forwards the record to the interpolation routine.  src: reasoned name
-void UI3DSceneManager_GetScreenPointFromWorldPoint(UI3DSceneManager* self, NiPoint3* pRecord, void* pSource)
+void UI3DSceneManager::GetScreenPointFromWorldPoint(NiPoint3* pRecord, void* pSource)
 {
-    NiCamera_WorldPtToScreenPt3(self->spUICamera, pSource, pRecord,
+    NiCamera_WorldPtToScreenPt3(spUICamera, pSource, pRecord,
                   (char*)pRecord + 4, (char*)pRecord + 8, real_3727c5ac);
 }
 }   // namespace ns_UI3DSceneManager_GetScreenPointFromWorldPoint
@@ -872,16 +876,17 @@ struct UI3DSceneManager
 {
     char pad000[0xa8];
     PointerArray ImageSpaceMods;   // 0xA8
+    void AddImageSpaceMod(void** item);
 };
 
 void BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_Add(PointerArray* array, void** item);
 
 // Appends the item to the owner's list unless it is null or already present.
-void UI3DSceneManager_AddImageSpaceMod(UI3DSceneManager* owner, void** item)
+void UI3DSceneManager::AddImageSpaceMod(void** item)
 {
     if (*item)
     {
-        PointerArray* items = &owner->ImageSpaceMods;
+        PointerArray* items = &ImageSpaceMods;
         if (items->Find(*item) == -1)
             BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_Add(items, item);
     }
@@ -907,21 +912,22 @@ struct UI3DSceneManager
     void** LightingSchemes_pBuffer;         // 0x70
     char pad078[0x10];
     unsigned int eLightScheme;   // 0x88
+    void RefreshSchemeLights();
 };
 
 // Updates the active sub-object and runs the shared update.
 // src: reasoned name
-void UI3DSceneManager_RefreshSchemeLights(UI3DSceneManager* self)
+void UI3DSceneManager::RefreshSchemeLights()
 {
-    unsigned int n = self->eLightScheme;
+    unsigned int n = eLightScheme;
     if (n != 0)
     {
-        void* sub = self->LightingSchemes_pBuffer[n];
+        void* sub = LightingSchemes_pBuffer[n];
         if (sub != NULL)
             MenuLight_ClearLights(sub);
     }
 
-    ShadowSceneNode_ProcessQueuedLights(self->pShadowNode, self->p3dInterfaceCullingProcess);
+    ShadowSceneNode_ProcessQueuedLights(pShadowNode, p3dInterfaceCullingProcess);
 }
 }   // namespace ns_UI3DSceneManager_RefreshSchemeLights
 

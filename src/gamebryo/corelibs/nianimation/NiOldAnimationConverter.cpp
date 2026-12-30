@@ -205,6 +205,7 @@ struct NiFloatInterpolator
     uint8_t pad0[0x20];
     NiFloatData* m_spFloatData; // +0x20
     int m_uiLastIdx; // +0x28
+    void SetKeys(void* apArg2, int apArg3, int apArg4);
 };
 
 struct Object2
@@ -235,11 +236,11 @@ void* MemoryManager_UpdateInitState(void*, void*, int, int);
 void* NiObject_ctor(Object2*);
 void* NiFloatData_SetAnim(void*, void*, int, int);
 
-void NiFloatInterpolator_SetKeys(NiFloatInterpolator* apArg1, void* apArg2, int apArg3, int apArg4)
+void NiFloatInterpolator::SetKeys(void* apArg2, int apArg3, int apArg4)
 {
     if (apArg3 != 0)
     {
-        if (apArg1->m_spFloatData == 0)
+        if (m_spFloatData == 0)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
             {
@@ -261,16 +262,16 @@ void NiFloatInterpolator_SetKeys(NiFloatInterpolator* apArg1, void* apArg2, int 
             {
                 value5 = 0;
             }
-            if ((void*)apArg1->m_spFloatData != (void*)value5)
+            if ((void*)m_spFloatData != (void*)value5)
             {
-                NiFloatData* value7 = apArg1->m_spFloatData;
+                NiFloatData* value7 = m_spFloatData;
                 if (value5 != 0)
                 {
-                    void* value6 = apArg1->m_spFloatData;
+                    void* value6 = m_spFloatData;
                     _InterlockedIncrement((long*)&value5->m8);
                     value7 = (NiFloatData*)value6;
                 }
-                apArg1->m_spFloatData = (NiFloatData*)value5;
+                m_spFloatData = (NiFloatData*)value5;
                 if (value7 != 0)
                 {
                     long count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
@@ -281,13 +282,13 @@ void NiFloatInterpolator_SetKeys(NiFloatInterpolator* apArg1, void* apArg2, int 
                 }
             }
         }
-        NiFloatData_SetAnim(apArg1->m_spFloatData, apArg2, apArg3, apArg4);
-        apArg1->m_uiLastIdx = 0;
+        NiFloatData_SetAnim(m_spFloatData, apArg2, apArg3, apArg4);
+        m_uiLastIdx = 0;
         return;
     }
-    if (apArg1->m_spFloatData != 0)
+    if (m_spFloatData != 0)
     {
-        NiFloatData_SetAnim(apArg1->m_spFloatData, 0, 0, 0);
+        NiFloatData_SetAnim(m_spFloatData, 0, 0, 0);
     }
 }
 }   // namespace ns_NiFloatInterpolator_SetKeys
@@ -303,6 +304,7 @@ struct NiPoint3Interpolator
     uint8_t pad0[0x28];
     NiPosData* m_spPoint3Data; // +0x28
     int m_uiLastIdx; // +0x30
+    void SetKeys(void* apArg2, int apArg3, int apArg4);
 };
 
 struct Object2
@@ -333,11 +335,11 @@ void* MemoryManager_UpdateInitState(void*, void*, int, int);
 void* NiObject_ctor(Object2*);
 void* NiPosData_SetAnim(void*, void*, int, int);
 
-void NiPoint3Interpolator_SetKeys(NiPoint3Interpolator* apArg1, void* apArg2, int apArg3, int apArg4)
+void NiPoint3Interpolator::SetKeys(void* apArg2, int apArg3, int apArg4)
 {
     if (apArg3 != 0)
     {
-        if (apArg1->m_spPoint3Data == 0)
+        if (m_spPoint3Data == 0)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
             {
@@ -359,16 +361,16 @@ void NiPoint3Interpolator_SetKeys(NiPoint3Interpolator* apArg1, void* apArg2, in
             {
                 value5 = 0;
             }
-            if ((void*)apArg1->m_spPoint3Data != (void*)value5)
+            if ((void*)m_spPoint3Data != (void*)value5)
             {
-                NiPosData* value7 = apArg1->m_spPoint3Data;
+                NiPosData* value7 = m_spPoint3Data;
                 if (value5 != 0)
                 {
-                    void* value6 = apArg1->m_spPoint3Data;
+                    void* value6 = m_spPoint3Data;
                     _InterlockedIncrement((long*)&value5->m8);
                     value7 = (NiPosData*)value6;
                 }
-                apArg1->m_spPoint3Data = (NiPosData*)value5;
+                m_spPoint3Data = (NiPosData*)value5;
                 if (value7 != 0)
                 {
                     long count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
@@ -379,13 +381,13 @@ void NiPoint3Interpolator_SetKeys(NiPoint3Interpolator* apArg1, void* apArg2, in
                 }
             }
         }
-        NiPosData_SetAnim(apArg1->m_spPoint3Data, apArg2, apArg3, apArg4);
-        apArg1->m_uiLastIdx = 0;
+        NiPosData_SetAnim(m_spPoint3Data, apArg2, apArg3, apArg4);
+        m_uiLastIdx = 0;
         return;
     }
-    if (apArg1->m_spPoint3Data != 0)
+    if (m_spPoint3Data != 0)
     {
-        NiPosData_SetAnim(apArg1->m_spPoint3Data, 0, 0, 0);
+        NiPosData_SetAnim(m_spPoint3Data, 0, 0, 0);
     }
 }
 }   // namespace ns_NiPoint3Interpolator_SetKeys

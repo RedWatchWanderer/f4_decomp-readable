@@ -582,6 +582,7 @@ struct hkIstream
 {
     uint8_t pad0[0x10];
     hkStreamReader* m_streamReader; // +0x10
+    void read();
 };
 
 struct hkStreamReader
@@ -595,9 +596,9 @@ struct hkStreamReader
 };
 
 
-void hkIstream_read(hkIstream* apArg1)
+void hkIstream::read()
 {
-    apArg1->m_streamReader->vf5();
+    m_streamReader->vf5();
 }
 }   // namespace ns_hkIstream_read
 

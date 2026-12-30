@@ -5295,6 +5295,7 @@ struct BSTBTreePolicy {
     unsigned int uiAllocatedSize;
     Node* pRoot;
     Node* pAvailNodes;
+    bool SetAtImpl(TESObjectREFR* const& arKey, TESObjectREFR* const& arValue);
 };
 
 extern "C" bool BSTBTreePolicy_InsertEntry_TESObjectREFR_PreviousValueInvokedDetect(BSTBTreePolicy*, Node*, unsigned int*, EntryAccum*,
@@ -5303,27 +5304,27 @@ extern "C" bool BSTBTreePolicy_InsertEntry_TESObjectREFR_PreviousValueInvokedDet
 extern "C" Node* BSTObjectArenaScrapAlloc_Allocate(BSTBTreePolicy*, unsigned int);
 
 // src: PC_PDB_2019 0x1400674e0
-bool BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(BSTBTreePolicy* thisPtr, TESObjectREFR* const& arKey,
+bool BSTBTreePolicy::SetAtImpl(TESObjectREFR* const& arKey,
                    TESObjectREFR* const& arValue)
 {
     Node* pAvailNodes;
-    if (thisPtr->pRoot == nullptr)
+    if (this->pRoot == nullptr)
     {
-        pAvailNodes = thisPtr->pAvailNodes;
+        pAvailNodes = this->pAvailNodes;
         if (pAvailNodes != nullptr)
         {
-            thisPtr->pAvailNodes = pAvailNodes->pNodes[0];
+            this->pAvailNodes = pAvailNodes->pNodes[0];
         }
         else
         {
-            pAvailNodes = BSTObjectArenaScrapAlloc_Allocate(thisPtr, 0x80);
-            thisPtr->uiAllocatedSize += 6;
+            pAvailNodes = BSTObjectArenaScrapAlloc_Allocate(this, 0x80);
+            uiAllocatedSize += 6;
         }
         pAvailNodes->uiUsedEntries = 0;
-        thisPtr->pRoot = pAvailNodes;
+        this->pRoot = pAvailNodes;
         pAvailNodes->pNodes[0] = nullptr;
     }
-    Node* pRoot = thisPtr->pRoot;
+    Node* pRoot = this->pRoot;
 
     EntryAccum arAccum;
     PreviousValueInvokedDetect arPreviousValue;
@@ -5335,27 +5336,27 @@ bool BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(BSTBTreePolicy* thisPtr,
     aruiHeightModified = 0;
     arPreviousValue.uiUniqueKey = 1;
 
-    bool inserted = BSTBTreePolicy_InsertEntry_TESObjectREFR_PreviousValueInvokedDetect(thisPtr, pRoot, &aruiHeightModified, &arAccum,
+    bool inserted = BSTBTreePolicy_InsertEntry_TESObjectREFR_PreviousValueInvokedDetect(this, pRoot, &aruiHeightModified, &arAccum,
                                   arKey, arValue, &arPreviousValue, false);
     if (aruiHeightModified != 0)
     {
-        Node* v10 = thisPtr->pAvailNodes;
+        Node* v10 = this->pAvailNodes;
         if (v10 != nullptr)
         {
-            thisPtr->pAvailNodes = v10->pNodes[0];
+            this->pAvailNodes = v10->pNodes[0];
         }
         else
         {
-            v10 = BSTObjectArenaScrapAlloc_Allocate(thisPtr, 0x80);
-            thisPtr->uiAllocatedSize += 6;
+            v10 = BSTObjectArenaScrapAlloc_Allocate(this, 0x80);
+            uiAllocatedSize += 6;
         }
         v10->uiUsedEntries = 1;
         v10->pNodes[0] = pRoot;
         v10->Entries[0] = arAccum.EntryElem;
         v10->pNodes[1] = arAccum.pNode;
-        thisPtr->pRoot = v10;
+        this->pRoot = v10;
     }
-    thisPtr->uiActiveEntry += arPreviousValue.uiUniqueKey;
+    uiActiveEntry += arPreviousValue.uiUniqueKey;
     return inserted;
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet
@@ -6246,12 +6247,13 @@ struct hkVector4f
 {
     uint8_t pad0[0xc];
     int mc; // +0xc
+    int getInt24W();
 };
 
 
-int hkVector4f_getInt24W(hkVector4f* apArg1)
+int hkVector4f::getInt24W()
 {
-    return apArg1->mc & 0xc0ffffff;
+    return mc & 0xc0ffffff;
 }
 }   // namespace ns_hkVector4f_getInt24W
 

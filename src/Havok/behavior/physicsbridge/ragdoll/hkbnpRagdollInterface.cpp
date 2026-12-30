@@ -372,6 +372,7 @@ struct hkbnpRagdollInterface
 {
     uint8_t pad0[0x18];
     hknpRagdoll* m18; // +0x18
+    void* getRagdollData();
 };
 
 struct hknpRagdoll
@@ -381,9 +382,9 @@ struct hknpRagdoll
 };
 
 
-void* hkbnpRagdollInterface_getRagdollData(hkbnpRagdollInterface* apArg1)
+void* hkbnpRagdollInterface::getRagdollData()
 {
-    return apArg1->m18->m_data;
+    return m18->m_data;
 }
 }   // namespace ns_hkbnpRagdollInterface_getRagdollData
 

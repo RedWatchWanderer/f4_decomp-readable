@@ -138,15 +138,16 @@ struct IMovementState {
   virtual float DoGetCurrentSpeed() const = 0;
   virtual void DoGetRotationSpeed(NiPoint3 &) const = 0;
   virtual void DoGetMovementRotation(NiPoint3 &) const = 0;
+    void GetDirectionAngles(NiPoint3 &angles, bool yawOnly) const;
 };
-void IMovementState_GetDirectionAngles(const IMovementState *state, NiPoint3 &angles,
-                   bool yawOnly) {
+void IMovementState::GetDirectionAngles(NiPoint3 &angles,
+                   bool yawOnly) const {
   angles = NiPoint3_ZERO;
   NiPoint3 orientation = NiPoint3_ZERO;
-  state->DoGetEulerAngles(orientation);
+  DoGetEulerAngles(orientation);
   NiPoint3 movement = NiPoint3_ZERO;
-  if (!yawOnly || state->DoGetMovementSpeed() >= 5.0f)
-    state->DoGetMovementRotation(movement);
+  if (!yawOnly || DoGetMovementSpeed() >= 5.0f)
+    DoGetMovementRotation(movement);
   if (yawOnly) {
     angles.z = orientation.z + movement.z;
   } else {
@@ -182,18 +183,19 @@ struct IMovementState {
     virtual void v7();
     virtual void v8();
     virtual void v9(Vec3*);
+    float GetMovementHeading();
 };
 
-float IMovementState_GetMovementHeading(IMovementState* pThis) {
+float IMovementState::GetMovementHeading() {
     Vec3 a;
     a.x = NiPoint3_ZERO;
     a.y = NiPoint3_ZERO_y;
     a.z = NiPoint3_ZERO_z;
-    if (pThis->v5() >= 5.0f) {
-        pThis->v9(&a);
+    if (v5() >= 5.0f) {
+        v9(&a);
     }
     Vec3 b;
-    pThis->v4(&b);
+    v4(&b);
     return b.z + a.z;
 }
 }   // namespace ns_IMovementState_GetMovementHeading
@@ -212,15 +214,16 @@ struct IMovementState {
     virtual void Unused2();
     virtual void Unused3();
     virtual void GetPoint(Point* point);
+    void GetRotation(void* target);
 };
 
 void MovementUtils_ComputeRotationFromEulerAngles(float z, float x, float y, void* target);
 
 // Reads the object's point (its fifth virtual function) and hands z, x and y with the target to MovementUtils_ComputeRotationFromEulerAngles.
-void IMovementState_GetRotation(IMovementState* object, void* target)
+void IMovementState::GetRotation(void* target)
 {
     Point point;
-    object->GetPoint(&point);
+    GetPoint(&point);
     MovementUtils_ComputeRotationFromEulerAngles(point.z, point.x, point.y, target);
 }
 }   // namespace ns_IMovementState_GetRotation
@@ -321,16 +324,17 @@ struct IMovementState {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Fill(void* target);
+    void GetCCTransform(char* record);
 };
 
 void IMovementState_GetCCRotation(IMovementState* object, void* record);
 
 // Lets the object fill the record's part at +0x30, completes the record with IMovementState_GetCCRotation and sets its float at
 // +0x3C to 1.
-void IMovementState_GetCCTransform(IMovementState* object, char* record)
+void IMovementState::GetCCTransform(char* record)
 {
-    object->Fill(record + 0x30);
-    IMovementState_GetCCRotation(object, record);
+    Fill(record + 0x30);
+    IMovementState_GetCCRotation(this, record);
     *reinterpret_cast<float*>(record + 0x3C) = 1.0f;
 }
 }   // namespace ns_IMovementState_GetCCTransform
@@ -516,12 +520,13 @@ struct IMovementState {
     virtual void Unused3();
     virtual void Unused4();
     virtual float GetValue();
+    bool RequestedMoving();
 };
 
 // Answers whether the value the object reports (its virtual function at +0x28) reaches the threshold real_40a00000.
-bool IMovementState_RequestedMoving(IMovementState* object)
+bool IMovementState::RequestedMoving()
 {
-    return object->GetValue() >= real_40a00000;
+    return GetValue() >= real_40a00000;
 }
 }   // namespace ns_IMovementState_RequestedMoving
 
@@ -538,12 +543,13 @@ struct IMovementState {
     virtual void Unused5();
     virtual void Unused6();
     virtual float GetValue();
+    bool CurrentlyMoving();
 };
 
 // Answers whether the value the object reports (its virtual function at +0x38) reaches the threshold real_40a00000.
-bool IMovementState_CurrentlyMoving(IMovementState* object)
+bool IMovementState::CurrentlyMoving()
 {
-    return object->GetValue() >= real_40a00000;
+    return GetValue() >= real_40a00000;
 }
 }   // namespace ns_IMovementState_CurrentlyMoving
 
@@ -617,12 +623,13 @@ struct IMovementState {
     virtual void Unused19();
     virtual void Unused20();
     virtual uint32_t GetState();
+    bool IsCharacterStateGroundBased();
 };
 
 // Answers whether the state the object reports (its virtual function at +0xA8) is at most 2.
-bool IMovementState_IsCharacterStateGroundBased(IMovementState* object)
+bool IMovementState::IsCharacterStateGroundBased()
 {
-    return object->GetState() <= 2;
+    return GetState() <= 2;
 }
 }   // namespace ns_IMovementState_IsCharacterStateGroundBased
 
@@ -651,12 +658,13 @@ struct IMovementState {
     virtual void Unused19();
     virtual void Unused20();
     virtual int32_t GetState();
+    bool CanMoveVertical();
 };
 
 // Answers whether the state the object reports (its virtual function at +0xA8) is between 3 and 6.
-bool IMovementState_CanMoveVertical(IMovementState* object)
+bool IMovementState::CanMoveVertical()
 {
-    int32_t state = object->GetState();
+    int32_t state = GetState();
     return state >= 3 && state <= 6;
 }
 }   // namespace ns_IMovementState_CanMoveVertical
@@ -679,17 +687,18 @@ struct IMovementState {
     virtual void unk40();
     virtual void unk48();
     virtual bool unk50(MaxSpeeds* result);
+    float NormalizeSpeed(float value);
 };
 
 float MovementUtils_NormalizeSpeed(float value, MaxSpeeds* result);
 
-float IMovementState_NormalizeSpeed(IMovementState* source, float value)
+float IMovementState::NormalizeSpeed(float value)
 {
     MaxSpeeds result;
     for (uint32_t i = 0; i < 0x1c; ++i)
         result.unk00[i] = 0;
 
-    if (source->unk50(&result))
+    if (unk50(&result))
         return MovementUtils_NormalizeSpeed(value, &result);
     return 0.0f;
 }
@@ -815,17 +824,18 @@ struct IMovementState {
     virtual void unk40();
     virtual void unk48();
     virtual bool unk50(MaxSpeeds* result);
+    float DenormalizeAcceleration(float value);
 };
 
 float MovementUtils_DenormalizeAcceleration(float value, MaxSpeeds* result);
 
-float IMovementState_DenormalizeAcceleration(IMovementState* source, float value)
+float IMovementState::DenormalizeAcceleration(float value)
 {
     MaxSpeeds result;
     for (uint32_t i = 0; i < 0x1c; ++i)
         result.unk00[i] = 0;
 
-    if (source->unk50(&result))
+    if (unk50(&result))
         return MovementUtils_DenormalizeAcceleration(value, &result);
     return 0.0f;
 }

@@ -18,15 +18,16 @@ struct MagicItem {
     WeightedEntry **listOfEffects_pBuffer;
     uint8_t unkA0[0x8];
     uint32_t listOfEffects_iSize;
+    float GetRawCost();
 };
 
 // Sums the weights of the entries whose owner does not have bit 0 set,
 // then returns the floored whole part of the sum, never below 0.
-float MagicItem_GetRawCost(MagicItem *list)
+float MagicItem::GetRawCost()
 {
     float total = 0.0f;
-    for (uint32_t i = 0; i < list->listOfEffects_iSize; ++i) {
-        WeightedEntry *entry = list->listOfEffects_pBuffer[i];
+    for (uint32_t i = 0; i < listOfEffects_iSize; ++i) {
+        WeightedEntry *entry = listOfEffects_pBuffer[i];
         if ((entry->owner->flags & 1) == 0)
             total += entry->value;
     }

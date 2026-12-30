@@ -221,6 +221,7 @@ struct NiMatrix3
 	float m00, m01, m02, pad03;
 	float m10, m11, m12, pad13;
 	float m20, m21, m22, pad23;
+    bool ToEulerAnglesYZX(float* a, float* b, float* c) const;
 };
 
 extern float NI_HALF_PI_NiMatrix3;		// half pi
@@ -240,25 +241,25 @@ static inline float ClampedASin(float value, float halfPi)
 	return -halfPi;
 }
 
-bool NiMatrix3_ToEulerAnglesYZX(const NiMatrix3* m, float* a, float* b, float* c)
+bool NiMatrix3::ToEulerAnglesYZX(float* a, float* b, float* c) const
 {
 	float halfPi = NI_HALF_PI_NiMatrix3;
-	float y = -ClampedASin(m->m01, halfPi);
+	float y = -ClampedASin(m01, halfPi);
 	*b = y;
 	if (!(y >= halfPi))
 	{
 		if (y > -halfPi)
 		{
-			*a = -NiFastATan2_float(-m->m02, m->m00);
-			*c = -NiFastATan2_float(-m->m21, m->m11);
+			*a = -NiFastATan2_float(-m02, m00);
+			*c = -NiFastATan2_float(-m21, m11);
 			return true;
 		}
-		float r = NiFastATan2_float(m->m12, m->m22);
+		float r = NiFastATan2_float(m12, m22);
 		*c = 0;
 		*a = r;
 		return false;
 	}
-	float r = -NiFastATan2_float(m->m12, m->m22);
+	float r = -NiFastATan2_float(m12, m22);
 	*c = 0;
 	*a = r;
 	return false;

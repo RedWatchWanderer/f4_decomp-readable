@@ -225,15 +225,16 @@ namespace ns_hknpModifierManager_setSolver {
 struct hknpModifierManager {
     char unk000[0x568];
     void* slots[8];  // 568
+    void setSolver(int i, void* value);
 };
 
 // src: reasoned; stores slot i, breaking into the debugger when i is out of range. Name unknown.
-void hknpModifierManager_setSolver(hknpModifierManager* owner, int i, void* value)
+void hknpModifierManager::setSolver(int i, void* value)
 {
     if (i >= 8) {
         __debugbreak();
     }
-    owner->slots[i] = value;
+    slots[i] = value;
 }
 }   // namespace ns_hknpModifierManager_setSolver
 
@@ -243,15 +244,16 @@ namespace ns_hknpModifierManager_setCollisionDetector {
 struct hknpModifierManager {
     char unk000[0x5a8];
     void* slots[8];  // 5a8
+    void setCollisionDetector(int i, void* value);
 };
 
 // src: reasoned; stores slot i, breaking into the debugger when i is out of range. Name unknown.
-void hknpModifierManager_setCollisionDetector(hknpModifierManager* owner, int i, void* value)
+void hknpModifierManager::setCollisionDetector(int i, void* value)
 {
     if (i >= 8) {
         __debugbreak();
     }
-    owner->slots[i] = value;
+    slots[i] = value;
 }
 }   // namespace ns_hknpModifierManager_setCollisionDetector
 

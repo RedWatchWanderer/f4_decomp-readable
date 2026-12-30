@@ -165,13 +165,14 @@ struct AllocBitSet2
 	unsigned __int64 MinAlignShift;
 	char pad08[0x8];
 	Member10_Object k10;
+    void CheckIntegrity();
 };
 
 void Scaleform_HeapPT_FreeBin_CheckIntegrity(void*, unsigned __int64);
 
-void Scaleform_HeapPT_AllocBitSet2_CheckIntegrity(AllocBitSet2* apThis)
+void AllocBitSet2::CheckIntegrity()
 {
-	Scaleform_HeapPT_FreeBin_CheckIntegrity(&apThis->k10, apThis->MinAlignShift);
+	Scaleform_HeapPT_FreeBin_CheckIntegrity(&k10, MinAlignShift);
 }
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet2_CheckIntegrity
 

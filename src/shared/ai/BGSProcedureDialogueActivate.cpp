@@ -1663,10 +1663,11 @@ struct TESPackage
     unsigned __int64 unk10;
     unsigned __int64 unk18;
     unsigned int PackData_iPackFlags;
+    unsigned char GetDialogueWait() const;
 };
-unsigned char TESPackage_GetDialogueWait(const TESPackage* record)
+unsigned char TESPackage::GetDialogueWait() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->PackData_iPackFlags >> 5);
+    unsigned char bits = static_cast<unsigned char>(PackData_iPackFlags >> 5);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESPackage_GetDialogueWait

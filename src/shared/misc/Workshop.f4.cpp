@@ -9274,6 +9274,7 @@ struct TESObjectREFR
 {
     uint8_t unknown000[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* item, bool deferred);
 };
 
 struct Request
@@ -9287,9 +9288,9 @@ void* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
 void TESContainer_ForEachContainerObject_lambda_8b423114(void* manager, Request* request);
 
-void TESObjectREFR_ForEachInventoryItem_lambda_b936e10c(TESObjectREFR* owner, void* item, bool deferred)
+void TESObjectREFR::ForEachInventoryItem(void* item, bool deferred)
 {
-    BGSInventoryList* entries = owner->pInventoryList;
+    BGSInventoryList* entries = pInventoryList;
     if (entries)
     {
         BSAutoReadLock guard(&entries->lock);
@@ -9362,6 +9363,7 @@ struct ExtraDataList
     uint8_t field_00[8];
     uint8_t field_08[0x18];
     BSSpinLock lock;
+    void ForEachLinkedRefChild(void* target, uint64_t key);
 };
 
 extern void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -9377,12 +9379,12 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_IsLocationValidPrimitiveVisitor(ExtraDataList* container, void* target, uint64_t key)
+void ExtraDataList::ForEachLinkedRefChild(void* target, uint64_t key)
 {
     Record* record;
     {
-        LockScope scope(&container->lock);
-        record = BaseExtraList_GetExtraData(&container->field_08, 0x51);
+        LockScope scope(&lock);
+        record = BaseExtraList_GetExtraData(&field_08, 0x51);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -9452,6 +9454,7 @@ struct ExtraDataList
     uint8_t field_00[8];
     uint8_t field_08[0x18];
     BSSpinLock lock;
+    void ForEachLinkedRefChild(void* target, uint64_t key);
 };
 
 extern void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -9467,12 +9470,12 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_lambda_1e128cbe(ExtraDataList* container, void* target, uint64_t key)
+void ExtraDataList::ForEachLinkedRefChild(void* target, uint64_t key)
 {
     Record* record;
     {
-        LockScope scope(&container->lock);
-        record = BaseExtraList_GetExtraData(&container->field_08, 0x51);
+        LockScope scope(&lock);
+        record = BaseExtraList_GetExtraData(&field_08, 0x51);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -9542,6 +9545,7 @@ struct ExtraDataList
     uint8_t field_00[8];
     uint8_t field_08[0x18];
     BSSpinLock lock;
+    void ForEachLinkedRefChild(void* target, uint64_t key);
 };
 
 extern void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -9557,12 +9561,12 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_lambda_2babbac5(ExtraDataList* container, void* target, uint64_t key)
+void ExtraDataList::ForEachLinkedRefChild(void* target, uint64_t key)
 {
     Record* record;
     {
-        LockScope scope(&container->lock);
-        record = BaseExtraList_GetExtraData(&container->field_08, 0x51);
+        LockScope scope(&lock);
+        record = BaseExtraList_GetExtraData(&field_08, 0x51);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -9632,6 +9636,7 @@ struct ExtraDataList
     uint8_t field_00[8];
     uint8_t field_08[0x18];
     BSSpinLock lock;
+    void ForEachLinkedRefChild(void* target, uint64_t key);
 };
 
 extern void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -9647,12 +9652,12 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_lambda_3425b214(ExtraDataList* container, void* target, uint64_t key)
+void ExtraDataList::ForEachLinkedRefChild(void* target, uint64_t key)
 {
     Record* record;
     {
-        LockScope scope(&container->lock);
-        record = BaseExtraList_GetExtraData(&container->field_08, 0x51);
+        LockScope scope(&lock);
+        record = BaseExtraList_GetExtraData(&field_08, 0x51);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -9719,6 +9724,7 @@ struct ExtraDataList
     uint64_t unk00;
     uint8_t unk08[0x18];
     uint8_t lock[8];
+    void ForEachLinkedRefChild(void* context, uint64_t key);
 };
 
 void BSReadWriteLock_LockForRead(void* lock);
@@ -9733,12 +9739,12 @@ struct Guard
     ~Guard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-void ExtraDataList_ForEachLinkedRefChild_lambda_62556a53(ExtraDataList* owner, void* context, uint64_t key)
+void ExtraDataList::ForEachLinkedRefChild(void* context, uint64_t key)
 {
     FoundObject* found;
     {
-        Guard guard(&owner->lock);
-        found = BaseExtraList_GetExtraData(owner->unk08, 0x51);
+        Guard guard(&lock);
+        found = BaseExtraList_GetExtraData(unk08, 0x51);
     }
 
     if (!found)
@@ -9899,6 +9905,7 @@ struct ExtraDataList
     uint8_t field_00[8];
     uint8_t field_08[0x18];
     BSSpinLock lock;
+    void ForEachLinkedRefChild(void* target, uint64_t key);
 };
 
 extern void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -9914,12 +9921,12 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_lambda_7de2ebf9(ExtraDataList* container, void* target, uint64_t key)
+void ExtraDataList::ForEachLinkedRefChild(void* target, uint64_t key)
 {
     Record* record;
     {
-        LockScope scope(&container->lock);
-        record = BaseExtraList_GetExtraData(&container->field_08, 0x51);
+        LockScope scope(&lock);
+        record = BaseExtraList_GetExtraData(&field_08, 0x51);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -9989,6 +9996,7 @@ struct ExtraDataList
     uint8_t field_00[8];
     uint8_t field_08[0x18];
     BSSpinLock lock;
+    void ForEachLinkedRefChild(void* target, uint64_t key);
 };
 
 extern void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -10004,12 +10012,12 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_lambda_9b3c5070(ExtraDataList* container, void* target, uint64_t key)
+void ExtraDataList::ForEachLinkedRefChild(void* target, uint64_t key)
 {
     Record* record;
     {
-        LockScope scope(&container->lock);
-        record = BaseExtraList_GetExtraData(&container->field_08, 0x51);
+        LockScope scope(&lock);
+        record = BaseExtraList_GetExtraData(&field_08, 0x51);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -10079,6 +10087,7 @@ struct ExtraDataList
     uint8_t field_00[8];
     uint8_t field_08[0x18];
     BSSpinLock lock;
+    void ForEachLinkedRefChild(void* target, uint64_t key);
 };
 
 extern void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -10094,12 +10103,12 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_lambda_c37305b3(ExtraDataList* container, void* target, uint64_t key)
+void ExtraDataList::ForEachLinkedRefChild(void* target, uint64_t key)
 {
     Record* record;
     {
-        LockScope scope(&container->lock);
-        record = BaseExtraList_GetExtraData(&container->field_08, 0x51);
+        LockScope scope(&lock);
+        record = BaseExtraList_GetExtraData(&field_08, 0x51);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -10169,6 +10178,7 @@ struct ExtraDataList
     uint8_t field_00[8];
     uint8_t field_08[0x18];
     BSSpinLock lock;
+    void ForEachLinkedRefChild(void* target, uint64_t key);
 };
 
 extern void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -10184,12 +10194,12 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_lambda_cd295c8a(ExtraDataList* container, void* target, uint64_t key)
+void ExtraDataList::ForEachLinkedRefChild(void* target, uint64_t key)
 {
     Record* record;
     {
-        LockScope scope(&container->lock);
-        record = BaseExtraList_GetExtraData(&container->field_08, 0x51);
+        LockScope scope(&lock);
+        record = BaseExtraList_GetExtraData(&field_08, 0x51);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -10259,6 +10269,7 @@ struct ExtraDataList
     uint8_t field_00[8];
     uint8_t field_08[0x18];
     BSSpinLock lock;
+    void ForEachLinkedRefChild(void* target, uint64_t key);
 };
 
 extern void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -10274,12 +10285,12 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_lambda_e4fa9703(ExtraDataList* container, void* target, uint64_t key)
+void ExtraDataList::ForEachLinkedRefChild(void* target, uint64_t key)
 {
     Record* record;
     {
-        LockScope scope(&container->lock);
-        record = BaseExtraList_GetExtraData(&container->field_08, 0x51);
+        LockScope scope(&lock);
+        record = BaseExtraList_GetExtraData(&field_08, 0x51);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -10349,6 +10360,7 @@ struct ExtraDataList
     uint8_t field_00[8];
     uint8_t field_08[0x18];
     BSSpinLock lock;
+    void ForEachLinkedRefChild(void* target, uint64_t key);
 };
 
 extern void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -10364,12 +10376,12 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_lambda_f54552cd(ExtraDataList* container, void* target, uint64_t key)
+void ExtraDataList::ForEachLinkedRefChild(void* target, uint64_t key)
 {
     Record* record;
     {
-        LockScope scope(&container->lock);
-        record = BaseExtraList_GetExtraData(&container->field_08, 0x51);
+        LockScope scope(&lock);
+        record = BaseExtraList_GetExtraData(&field_08, 0x51);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -10439,6 +10451,7 @@ struct ExtraDataList
     uint8_t field_00[8];
     uint8_t field_08[0x18];
     BSSpinLock lock;
+    void ForEachLinkedRefChild(void* target, uint64_t key);
 };
 
 extern void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -10454,12 +10467,12 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_lambda_f7600202(ExtraDataList* container, void* target, uint64_t key)
+void ExtraDataList::ForEachLinkedRefChild(void* target, uint64_t key)
 {
     Record* record;
     {
-        LockScope scope(&container->lock);
-        record = BaseExtraList_GetExtraData(&container->field_08, 0x51);
+        LockScope scope(&lock);
+        record = BaseExtraList_GetExtraData(&field_08, 0x51);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -10529,6 +10542,7 @@ struct ExtraDataList
     uint8_t field_00[8];
     uint8_t field_08[0x18];
     BSSpinLock lock;
+    void ForEachLinkedRefChild(void* target, uint64_t key);
 };
 
 extern void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -10544,12 +10558,12 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_RecalculateResourcesLinkedRefChildVisitor(ExtraDataList* container, void* target, uint64_t key)
+void ExtraDataList::ForEachLinkedRefChild(void* target, uint64_t key)
 {
     Record* record;
     {
-        LockScope scope(&container->lock);
-        record = BaseExtraList_GetExtraData(&container->field_08, 0x51);
+        LockScope scope(&lock);
+        record = BaseExtraList_GetExtraData(&field_08, 0x51);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -11180,6 +11194,7 @@ struct ExtraDataList
     uint8_t unknown000[0x8];
     BaseExtraList ExtraData;
     BSReadWriteLock lock;
+    void ForEachPowerLink(Visitor* visitor);
 };
 
 extern Handle BSUntypedPointerHandle_21_5_hNull;   // the null handle
@@ -11188,12 +11203,12 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);               // the form 
 Handle* TESObjectREFR_GetHandle(TESForm* form, Handle* handle);  // the form's handle
 uint32_t Workshop_lambda_37f697e8_operator_call(Visitor* visitor, Handle* handle, uint32_t value);
 
-void ExtraDataList_ForEachPowerLink_lambda_37f697e8(ExtraDataList* owner, Visitor* visitor)
+void ExtraDataList::ForEachPowerLink(Visitor* visitor)
 {
     Item* item;
     {
-        ReadLock guard(&owner->lock);
-        item = BaseExtraList_GetExtraData(&owner->ExtraData, 0xD0);
+        ReadLock guard(&lock);
+        item = BaseExtraList_GetExtraData(&ExtraData, 0xD0);
     }
     if (item)
     {
@@ -11345,6 +11360,7 @@ struct TESObjectCELL {
     ItemArray ReferencesA;
     char field_88[0x38];
     BSSpinLock lock;
+    int ForEachReference(void* context);
 };
 
 struct SpinLockGuard {
@@ -11363,12 +11379,12 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_lambda_3f2169cc(TESObjectCELL* container, void* context)
+int TESObjectCELL::ForEachReference(void* context)
 {
-    SpinLockGuard guard(&container->lock);
+    SpinLockGuard guard(&lock);
     int result = 1;
-    for (int64_t index = static_cast<int>(container->ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
-        void* item = static_cast<void**>(container->ReferencesA.allocator.data)[index];
+    for (int64_t index = static_cast<int>(ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
+        void* item = static_cast<void**>(ReferencesA.allocator.data)[index];
         result = Workshop_lambda_3f2169cc_operator_call(context, item);
     }
     return result;
@@ -11390,6 +11406,7 @@ struct TESObjectCELL {
     ItemArray ReferencesA;
     char field_88[0x38];
     BSSpinLock lock;
+    int ForEachReference(void* context);
 };
 
 struct SpinLockGuard {
@@ -11408,12 +11425,12 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_lambda_e6d372fb(TESObjectCELL* container, void* context)
+int TESObjectCELL::ForEachReference(void* context)
 {
-    SpinLockGuard guard(&container->lock);
+    SpinLockGuard guard(&lock);
     int result = 1;
-    for (int64_t index = static_cast<int>(container->ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
-        void* item = static_cast<void**>(container->ReferencesA.allocator.data)[index];
+    for (int64_t index = static_cast<int>(ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
+        void* item = static_cast<void**>(ReferencesA.allocator.data)[index];
         result = Workshop_lambda_e6d372fb_operator_call(context, item);
     }
     return result;

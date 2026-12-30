@@ -412,12 +412,13 @@ typedef int (*Evaluation)(TESObjectREFR*);
 struct PipboyWorkshopData {
     unsigned char header[0xe0];
     PropertyIndex<Evaluation> evaluators;
+    void UpdateWorkshopRatings(PipboyObject* root, TESObjectREFR* record);
 };
 extern unsigned PipboyArray_GetSize(PipboyArray* array);
 extern BSFixedString PipboyWorkshopData_WorkshopDataListKeySC, PipboyWorkshopData_TextKeySC, PipboyWorkshopData_RatingKeySC, PipboyWorkshopData_RaiderKeySC;
 extern void* MapMarkerRaider_DO_pForm;
 
-void PipboyWorkshopData_UpdateWorkshopRatings(PipboyWorkshopData* updater, PipboyObject* root, TESObjectREFR* record) {
+void PipboyWorkshopData::UpdateWorkshopRatings(PipboyObject* root, TESObjectREFR* record) {
     PipboyArray* list = root->get<PipboyArray>(PipboyWorkshopData_WorkshopDataListKeySC);
     unsigned count = PipboyArray_GetSize(list);
     int status = 0;
@@ -427,7 +428,7 @@ void PipboyWorkshopData_UpdateWorkshopRatings(PipboyWorkshopData* updater, Pipbo
         BSFixedString key;
         BSFixedStringCS_ctor_2(&key, &label->value);
         Evaluation evaluate;
-        bool found = updater->evaluators.find(key, evaluate);
+        bool found = evaluators.find(key, evaluate);
         BSFixedStringCS_dtor(&key);
         if (found) {
             int result = evaluate(record);

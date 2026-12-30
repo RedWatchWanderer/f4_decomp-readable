@@ -13759,21 +13759,22 @@ struct NiQuaternion
     float m_fX;
     float m_fY;
     float m_fZ;
+    void FromAngleAxisZ(float amount);
 };
 
 float cosf_2(float);
 float sinf_2(float);
 
-void NiQuaternion_FromAngleAxisZ(NiQuaternion* object, float amount)
+void NiQuaternion::FromAngleAxisZ(float amount)
 {
     float scale;
 
     scale = sinf_2(amount * 0.5f);
-    object->m_fZ = scale;
+    m_fZ = scale;
     scale = cosf_2(amount * 0.5f);
-    object->m_fX = 0.0f;
-    object->m_fY = 0.0f;
-    object->m_fW = scale;
+    m_fX = 0.0f;
+    m_fY = 0.0f;
+    m_fW = scale;
 }
 }   // namespace ns_NiQuaternion_FromAngleAxisZ
 
@@ -13971,10 +13972,11 @@ namespace ns_DialogueResponse_GetAnimArchTypeKeyword {
 struct DialogueResponse {
     uint64_t cText;
     void* pAnimFaceArchType;
+    void* GetAnimArchTypeKeyword();
 };
 
-void* DialogueResponse_GetAnimArchTypeKeyword(DialogueResponse* self) {
-    return self->pAnimFaceArchType;
+void* DialogueResponse::GetAnimArchTypeKeyword() {
+    return pAnimFaceArchType;
 }
 }   // namespace ns_DialogueResponse_GetAnimArchTypeKeyword
 

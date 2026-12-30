@@ -505,6 +505,7 @@ namespace ns_PipboyManager_PlayPipboyOpenTerminalAnim {
 // Stand-in for the object that owns the stored slot at offset 0x188.
 struct PipboyManager {
     void* unused;
+    void* PlayPipboyOpenTerminalAnim(void* arg);
 };
 
 // Helpers bound by address in the shared symbol map.
@@ -512,10 +513,10 @@ void* InterfaceStrings_QTerminalMenu(PipboyManager* owner, void* arg);
 void* PipboyManager_PlayPipboyOpenAnim(PipboyManager* owner, void* value);
 
 // Store the argument in the owner's slot, then chain through the two helpers.
-void* PipboyManager_PlayPipboyOpenTerminalAnim(PipboyManager* owner, void* arg) {
-    *(void* *)&((fields::PipboyManager *)owner)->pTerminalToLoad = arg;
-    void* value = InterfaceStrings_QTerminalMenu(owner, arg);
-    return PipboyManager_PlayPipboyOpenAnim(owner, value);
+void* PipboyManager::PlayPipboyOpenTerminalAnim(void* arg) {
+    *(void* *)&((fields::PipboyManager *)this)->pTerminalToLoad = arg;
+    void* value = InterfaceStrings_QTerminalMenu(this, arg);
+    return PipboyManager_PlayPipboyOpenAnim(this, value);
 }
 }   // namespace ns_PipboyManager_PlayPipboyOpenTerminalAnim
 
@@ -671,6 +672,7 @@ struct PipboyManager
     uint8_t unk198[0x08];
     uint8_t unk1A0[0x26];
     uint8_t bPipboyOpening;
+    void PlayPipboyGenericOpenAnim(void* value, void* arg, bool force);
 };
 
 struct Object2
@@ -714,13 +716,13 @@ void PipboyManager_OnPipboyOpenAnim(PipboyManager* object);
 
 }
 
-void PipboyManager_PlayPipboyGenericOpenAnim(PipboyManager* object, void* value, void* arg, bool force)
+void PipboyManager::PlayPipboyGenericOpenAnim(void* value, void* arg, bool force)
 {
     bool enabled = force || PowerArmor_QActorInPowerArmor(pPlayer_2) != 0;
-    if (object->bPipboyOpening == 0)
+    if (bPipboyOpening == 0)
     {
-        object->bPipboyOpening = !enabled;
-        BSFixedString_operator_assign(&object->unk190, value);
+        bPipboyOpening = !enabled;
+        BSFixedString_operator_assign(&unk190, value);
 
         uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
         if ((flags & 1) == 0)
@@ -730,14 +732,14 @@ void PipboyManager_PlayPipboyGenericOpenAnim(PipboyManager* object, void* value,
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
         }
 
-        BSFixedString_operator_assign(&object->unk198, &BSFixedString_QEmptyString_empty);
+        BSFixedString_operator_assign(&unk198, &BSFixedString_QEmptyString_empty);
         PlayerCamera_StartPipboyMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0);
-        PipboyManager_StartAnimationGraphListening(object);
+        PipboyManager_StartAnimationGraphListening(this);
 
         if (!enabled)
             pPlayer_2->unk48.unk08(arg);
 
-        PipboyManager_OnPipboyOpenAnim(object);
+        PipboyManager_OnPipboyOpenAnim(this);
     }
 }
 }   // namespace ns_PipboyManager_PlayPipboyGenericOpenAnim
@@ -1261,6 +1263,7 @@ struct PipboyManager
     uint8_t pad1ac[0x10];
     unsigned int hInspectRequestItem;
     unsigned int InspectRequestStack;
+    void LowerPipboy(int aeReason);
 };
 
 struct Object2
@@ -1289,20 +1292,20 @@ extern "C" void* InterfaceStrings_QExamineMenu();
 extern "C" void BSUIMessageData_SendUIPtrMessage(void*, int, Object2*);
 extern "C" void MenuCursor_ClearConstraints(void*);
 
-void PipboyManager_LowerPipboy(PipboyManager* apThis, int aeReason)
+void PipboyManager::LowerPipboy(int aeReason)
 {
-    if (apThis->eLoweringReason == 0)
+    if (eLoweringReason == 0)
     {
-        apThis->eLoweringReason = aeReason;
+        eLoweringReason = aeReason;
         MenuCursor_ClearConstraints(BSTSingletonSDMBase_pinstanceS_MenuCursor);
         bool bResult = true;
-        if (apThis->eLoweringReason != 2 && !PowerArmor_QActorInPowerArmor(pPlayer_2))
+        if (eLoweringReason != 2 && !PowerArmor_QActorInPowerArmor(pPlayer_2))
         {
             bResult = PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x88, 2);
         }
         else
         {
-            PipboyManager_ProcessLoweringReason(apThis);
+            PipboyManager_ProcessLoweringReason(this);
         }
         if (aeReason == 3)
         {
@@ -1322,16 +1325,16 @@ void PipboyManager_LowerPipboy(PipboyManager* apThis, int aeReason)
                 {
                     pParams = 0;
                 }
-                InventoryInterface_Handle_operator_assign(&pParams->m8, &apThis->hInspectRequestItem);
-                unsigned int inspectRequestStack = apThis->InspectRequestStack;
+                InventoryInterface_Handle_operator_assign(&pParams->m8, &hInspectRequestItem);
+                unsigned int inspectRequestStack = InspectRequestStack;
                 pParams->m1c = 1;
                 pParams->m18 = inspectRequestStack;
                 BSUIMessageData_SendUIPtrMessage(InterfaceStrings_QExamineMenu(), 1, pParams);
             }
             else
             {
-                apThis->eLoweringReason = 0;
-                PipboyManager_UpdateCursorConstraint(apThis, true);
+                eLoweringReason = 0;
+                PipboyManager_UpdateCursorConstraint(this, true);
             }
         }
     }
@@ -1606,6 +1609,7 @@ struct PipboyManager
     uint8_t pad1a1[0x25];
     uint8_t bPipboyOpening;
     uint8_t bPipboyClosing; // +0x1c6
+    void OnPipboyCloseAnimFailed();
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -1616,32 +1620,32 @@ void* BSFixedString_operator_assign(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void PipboyManager_OnPipboyCloseAnimFailed(PipboyManager* apArg1)
+void PipboyManager::OnPipboyCloseAnimFailed()
 {
-    apArg1->pHolotapeToLoad = 0;
-    apArg1->pTerminalToLoad = 0;
+    pHolotapeToLoad = 0;
+    pTerminalToLoad = 0;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(&apArg1->m190, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&m190, BSFixedString_QEmptyString_empty);
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(&apArg1->m198, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&m198, BSFixedString_QEmptyString_empty);
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(&apArg1->m1a0, BSFixedString_QEmptyString_empty);
-    apArg1->bPipboyOpening = 0x0; apArg1->bPipboyClosing = 0x0;
+    BSFixedString_operator_assign(&m1a0, BSFixedString_QEmptyString_empty);
+    bPipboyOpening = 0x0; bPipboyClosing = 0x0;
 }
 }   // namespace ns_PipboyManager_OnPipboyCloseAnimFailed
 
@@ -2681,14 +2685,15 @@ struct PipboyManager
 {
 	char pad00[0x1a8];
 	unsigned int eLoweringReason;
+    unsigned char ShouldAnimateLowering();
 };
 
 extern unsigned __int64 pPlayer_2;
 unsigned char PowerArmor_QActorInPowerArmor(unsigned __int64);
 
-unsigned char PipboyManager_ShouldAnimateLowering(PipboyManager* apThis)
+unsigned char PipboyManager::ShouldAnimateLowering()
 {
-	if (apThis->eLoweringReason != 2)
+	if (eLoweringReason != 2)
 	{
 	unsigned char actorInPowerArmor = PowerArmor_QActorInPowerArmor(pPlayer_2);
 	unsigned __int64 v0 = actorInPowerArmor;

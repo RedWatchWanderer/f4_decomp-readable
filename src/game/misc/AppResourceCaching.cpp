@@ -1672,6 +1672,7 @@ struct Manager
 	Member8_Object k8;
 	Member10_Object k10;
 	unsigned char u12d;
+    void Enable(unsigned char auiArg1);
 };
 
 extern unsigned __int64 BSTSingletonExplicit_pInstanceS_TESDataHandlerPostBuildFileListSource;
@@ -1682,23 +1683,23 @@ void BSResource_UnregisterNameFoundEventSink();
 unsigned __int64 BSResource_UnregisterArchiveRegisteredEventSink(void*);
 void BSTEventSource_TESDataHandlerPostBuildFileListEvent_UnregisterSink(unsigned __int64, void*);
 
-void AppResourceCaching_Manager_Enable(Manager* apThis, unsigned char auiArg1)
+void Manager::Enable(unsigned char auiArg1)
 {
-	if ((unsigned char)auiArg1 != apThis->u12d)
+	if ((unsigned char)auiArg1 != u12d)
 	{
-	apThis->u12d = (unsigned char)auiArg1;
+	u12d = (unsigned char)auiArg1;
 	if ((unsigned char)auiArg1)
 	{
 	BSResource_RegisterNameFoundEventSink();
-	BSResource_RegisterArchiveRegisteredEventSink(&apThis->k8);
+	BSResource_RegisterArchiveRegisteredEventSink(&k8);
 	unsigned __int64 v0 = BSTSingletonExplicit_pInstanceS_TESDataHandlerPostBuildFileListSource;
-	BSTEventSource_TESDataHandlerPostBuildFileListEvent_RegisterSink(v0, &apThis->k10);
+	BSTEventSource_TESDataHandlerPostBuildFileListEvent_RegisterSink(v0, &k10);
 	return;
 	}
 	BSResource_UnregisterNameFoundEventSink();
-	unsigned __int64 r4 = BSResource_UnregisterArchiveRegisteredEventSink(&apThis->k8);
+	unsigned __int64 r4 = BSResource_UnregisterArchiveRegisteredEventSink(&k8);
 	unsigned __int64 v1 = r4;
-	BSTEventSource_TESDataHandlerPostBuildFileListEvent_UnregisterSink(BSTSingletonExplicit_pInstanceS_TESDataHandlerPostBuildFileListSource, &apThis->k10);
+	BSTEventSource_TESDataHandlerPostBuildFileListEvent_UnregisterSink(BSTSingletonExplicit_pInstanceS_TESDataHandlerPostBuildFileListSource, &k10);
 	return;
 	}
 }

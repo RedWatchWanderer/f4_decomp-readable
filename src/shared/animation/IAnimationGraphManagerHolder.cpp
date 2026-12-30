@@ -93,13 +93,15 @@ public:
     virtual void Unk02();
     virtual void Unk03();
     virtual bool Get(HandedBackObject** result);  // 04 (reasoned name)
+public:
+    bool HasAnimationGraphManager();
 };
 
 // src: reasoned name. Whether virtual slot 4 hands an object back; the object itself is released at once.
-bool IAnimationGraphManagerHolder_HasAnimationGraphManager(IAnimationGraphManagerHolder* object)
+bool IAnimationGraphManagerHolder::HasAnimationGraphManager()
 {
     HandedBackObject* result = 0;
-    bool found = object->Get(&result);
+    bool found = Get(&result);
     HandedBackObject* held = result;
     if (held) {
         held->DecRef();
@@ -1019,6 +1021,8 @@ public:
     virtual void Slot2();                       // 0x10
     virtual void Slot3();                       // 0x18
     virtual bool GetResult(void** ppResult);    // 0x20
+public:
+    bool SetAnimationGraphTargets(void* pArg, bool bFlag);
 };
 
 // Processes the produced result.  src: reasoned name
@@ -1032,14 +1036,14 @@ inline void ReleaseResult(RefObject* pResult)
 }
 
 // Collects the result and runs the handler under the thread flag.  src: reasoned name
-bool IAnimationGraphManagerHolder_SetAnimationGraphTargets_BSScrapArray(IAnimationGraphManagerHolder* pThis, void* pArg, bool bFlag)
+bool IAnimationGraphManagerHolder::SetAnimationGraphTargets(void* pArg, bool bFlag)
 {
     bool bHandled = false;
     FlagSave kSave;
     kSave.m_uiSaved = etMemContextS;
     etMemContextS = 0x73;
     void* pResult = NULL;
-    if (pThis->GetResult(&pResult))
+    if (GetResult(&pResult))
         bHandled = BSAnimationGraphManager_SetTargets(pResult, pArg, bFlag);
 
     ReleaseResult((RefObject*)pResult);
@@ -1810,12 +1814,14 @@ public:
     virtual void Unk14();
     virtual void Unk15();
     virtual void* Get();  // 16 (reasoned name)
+public:
+    void SetDefaultTargets();
 };
 
 // src: reasoned name. Passes what virtual slot 22 gives to 0x14081daa0 with true.
-void IAnimationGraphManagerLoadingTask_SetDefaultTargets(IAnimationGraphManagerLoadingTask* source)
+void IAnimationGraphManagerLoadingTask::SetDefaultTargets()
 {
-    IAnimationGraphManagerHolder_SetAnimationGraphTargets(source->Get(), true);
+    IAnimationGraphManagerHolder_SetAnimationGraphTargets(Get(), true);
 }
 }   // namespace ns_IAnimationGraphManagerLoadingTask_SetDefaultTargets
 
@@ -2067,6 +2073,7 @@ struct BSAnimationGraphManager {       // src: PDB 1.10.155
     GraphArray spGraphA;               // 0x40
     uint8_t pad1[0x70];                // 0x58 .. 0xc8
     BSSpinLock slUpdateLock;           // 0xc8
+    void ForEachAnimationGraph(SetGraphVariableFunctor* functor);
 };
 
 // Saves the thread-local allocation tag on entry.
@@ -2082,17 +2089,17 @@ struct LockHolder {
 };
 
 // BSAnimationGraphManager::ForEachAnimationGraph<AnimationSystemUtils::SetGraphVariableFunctor<NiQuaternion> >  // src: PDB 1.10.155
-void BSAnimationGraphManager_ForEachAnimationGraph_NiQuaternion(BSAnimationGraphManager* self, SetGraphVariableFunctor* functor)
+void BSAnimationGraphManager::ForEachAnimationGraph(SetGraphVariableFunctor* functor)
 {
     TagGuard guard;
-    LockHolder holder(self);
+    LockHolder holder(this);
     BSSpinLock_Lock(holder.lock, nullptr);
 
-    for (unsigned int i = 0; i < self->spGraphA.size; ++i)
+    for (unsigned int i = 0; i < spGraphA.size; ++i)
     {
-        void** buffer = &self->spGraphA.buffer.internal[0];
-        if (!(self->spGraphA.flags & 0x80000000u))
-            buffer = self->spGraphA.buffer.pExternal;
+        void** buffer = &spGraphA.buffer.internal[0];
+        if (!(spGraphA.flags & 0x80000000u))
+            buffer = spGraphA.buffer.pExternal;
 
         void* graph = buffer[i];
         if (graph != nullptr)

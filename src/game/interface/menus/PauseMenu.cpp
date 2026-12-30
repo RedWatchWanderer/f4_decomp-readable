@@ -863,14 +863,15 @@ struct Value {
 struct PauseMenu {
     uint8_t pad00[0x40];
     void* pUIMovie;
+    void PopulateHelpTopics(Value* arg);
 };
 
-void PauseMenu_PopulateHelpTopics(PauseMenu* self, Value* arg) {
+void PauseMenu::PopulateHelpTopics(Value* arg) {
     int32_t objIdx = BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) ? 0xE5 : 0xE4;
     FormList* list = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().objects[objIdx];
     if (list && (arg->flags08 & 0x8F) == 9) {
         nsPauseMenu::PopulateHelpFunctor fn;
-        fn.unk00 = self->pUIMovie;
+        fn.unk00 = pUIMovie;
         fn.unk08 = arg;
         fn.unk10 = 0;
         TESForm** it = list->forms.begin();

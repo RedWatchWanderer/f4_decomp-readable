@@ -311,16 +311,17 @@ struct HeapRoot
 {
     uint8_t pad0[0x230];
     unsigned char m230; // +0x230
+    void DestroyHeap(MemoryHeapPT* apArg2);
 };
 
 void Scaleform_HeapPT_AllocEngine_FreeAll(void*, MemoryHeapPT*);
 void Scaleform_HeapPT_Bookkeeper_Free(void*, MemoryHeapPT*, void*);
 
-void Scaleform_HeapPT_HeapRoot_DestroyHeap(HeapRoot* apArg1, MemoryHeapPT* apArg2)
+void HeapRoot::DestroyHeap(MemoryHeapPT* apArg2)
 {
     Scaleform_HeapPT_AllocEngine_FreeAll(apArg2->pEngine, apArg2);
     apArg2->vf0(0);
-    Scaleform_HeapPT_Bookkeeper_Free(&apArg1->m230, apArg2, apArg2->SelfSize);
+    Scaleform_HeapPT_Bookkeeper_Free(&m230, apArg2, apArg2->SelfSize);
 }
 }   // namespace ns_Scaleform_HeapPT_HeapRoot_DestroyHeap
 
@@ -498,6 +499,7 @@ struct SysAllocPaged;
 struct Granulator
 {
     SysAllocPaged* pSysAlloc; // +0x0
+    void GetBase();
 };
 
 struct SysAllocPaged
@@ -515,9 +517,9 @@ struct SysAllocPaged
 };
 
 
-void Scaleform_HeapPT_Granulator_GetBase(Granulator* apArg1)
+void Granulator::GetBase()
 {
-    apArg1->pSysAlloc->vf9();
+    pSysAlloc->vf9();
 }
 }   // namespace ns_Scaleform_HeapPT_Granulator_GetBase
 
@@ -567,12 +569,13 @@ struct Bookkeeper
 {
     uint8_t pad0[0x650];
     void* Footprint; // +0x650
+    void* GetFootprint();
 };
 
 
-void* Scaleform_HeapPT_Bookkeeper_GetFootprint(Bookkeeper* apArg1)
+void* Bookkeeper::GetFootprint()
 {
-    return apArg1->Footprint;
+    return Footprint;
 }
 }   // namespace ns_Scaleform_HeapPT_Bookkeeper_GetFootprint
 
@@ -584,12 +587,13 @@ struct Granulator
 {
     uint8_t pad0[0x90];
     void* Footprint; // +0x90
+    void* GetFootprint();
 };
 
 
-void* Scaleform_HeapPT_Granulator_GetFootprint(Granulator* apArg1)
+void* Granulator::GetFootprint()
 {
-    return apArg1->Footprint;
+    return Footprint;
 }
 }   // namespace ns_Scaleform_HeapPT_Granulator_GetFootprint
 
@@ -601,12 +605,13 @@ struct Starter
 {
     uint8_t pad0[0x90];
     void* Allocator_Footprint; // +0x90
+    void* GetFootprint();
 };
 
 
-void* Scaleform_HeapPT_Starter_GetFootprint(Starter* apArg1)
+void* Starter::GetFootprint()
 {
-    return apArg1->Allocator_Footprint;
+    return Allocator_Footprint;
 }
 }   // namespace ns_Scaleform_HeapPT_Starter_GetFootprint
 
@@ -753,6 +758,7 @@ struct SysAllocPaged;
 struct Granulator
 {
     SysAllocPaged* pSysAlloc; // +0x0
+    void GetSize();
 };
 
 struct SysAllocPaged
@@ -771,9 +777,9 @@ struct SysAllocPaged
 };
 
 
-void Scaleform_HeapPT_Granulator_GetSize(Granulator* apArg1)
+void Granulator::GetSize()
 {
-    apArg1->pSysAlloc->vf10();
+    pSysAlloc->vf10();
 }
 }   // namespace ns_Scaleform_HeapPT_Granulator_GetSize
 

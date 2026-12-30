@@ -3544,6 +3544,7 @@ namespace ns_BSTScatterTableBase_SetAtImpl_uint64_bool_BSTScatterTableKernel {
 struct BSTScatterTableBase {
     char reserved[0x20];
     void* pTable; // src: PDB 1.10.155
+    bool SetAtImpl(unsigned __int64* aKey, bool* aValue, void* arPreviousValue);
 };
 
 extern "C" {
@@ -3553,16 +3554,16 @@ void BSTScatterTableBase_Rehash_uint64_bool(void* table);
 }
 
 // BSTScatterTableBase::SetAtImpl // src: PDB 1.10.155
-bool BSTScatterTableBase_SetAtImpl_uint64_bool_BSTScatterTableKernel(BSTScatterTableBase* table, unsigned __int64* aKey, bool* aValue, void* arPreviousValue)
+bool BSTScatterTableBase::SetAtImpl(unsigned __int64* aKey, bool* aValue, void* arPreviousValue)
 {
     unsigned int crc;
     BSCRC32_GenerateCRC_uint64(&crc, *aKey, 0);
     unsigned int hash = crc;
 
-    bool result = BSTScatterTableKernel_SetAt_uint64_bool_NoOpPreviousValueFunctor(table, table->pTable, hash, aKey, aValue, arPreviousValue);
+    bool result = BSTScatterTableKernel_SetAt_uint64_bool_NoOpPreviousValueFunctor(this, pTable, hash, aKey, aValue, arPreviousValue);
     while (!result) {
-        BSTScatterTableBase_Rehash_uint64_bool(table);
-        result = BSTScatterTableKernel_SetAt_uint64_bool_NoOpPreviousValueFunctor(table, table->pTable, hash, aKey, aValue, arPreviousValue);
+        BSTScatterTableBase_Rehash_uint64_bool(this);
+        result = BSTScatterTableKernel_SetAt_uint64_bool_NoOpPreviousValueFunctor(this, pTable, hash, aKey, aValue, arPreviousValue);
     }
     return result;
 }
@@ -4565,10 +4566,11 @@ namespace ns_GameScript_FindActiveEffectFunctor_QEffect {
 struct FindActiveEffectFunctor {
     uint64_t unk00;
     void* spEffect;
+    void* QEffect();
 };
 
-void* GameScript_FindActiveEffectFunctor_QEffect(FindActiveEffectFunctor* self) {
-    return self->spEffect;
+void* FindActiveEffectFunctor::QEffect() {
+    return spEffect;
 }
 }   // namespace ns_GameScript_FindActiveEffectFunctor_QEffect
 
@@ -4578,10 +4580,11 @@ struct FindUniqueIDVisitor {
     uint64_t pRefr;
     uint32_t eResult;
     uint16_t usUniqueID;
+    unsigned int QFoundID();
 };
 
-unsigned int GameScript_FindUniqueIDVisitor_QFoundID(FindUniqueIDVisitor* self) {
-    return self->usUniqueID;
+unsigned int FindUniqueIDVisitor::QFoundID() {
+    return usUniqueID;
 }
 }   // namespace ns_GameScript_FindUniqueIDVisitor_QFoundID
 
@@ -4663,10 +4666,11 @@ struct AddUniqueIDVisitor {
     uint32_t uiNewBaseID;
     uint16_t usNewUniqueID;
     uint8_t bSuccess;
+    unsigned int QSuccess();
 };
 
-unsigned int GameScript_AddUniqueIDVisitor_QSuccess(AddUniqueIDVisitor* self) {
-    return self->bSuccess;
+unsigned int AddUniqueIDVisitor::QSuccess() {
+    return bSuccess;
 }
 }   // namespace ns_GameScript_AddUniqueIDVisitor_QSuccess
 

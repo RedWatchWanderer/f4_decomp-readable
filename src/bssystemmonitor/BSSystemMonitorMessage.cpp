@@ -404,6 +404,7 @@ struct BSSystemMonitorMessageMemoryCaptureContainer
     uint8_t unk51;
     uint8_t unk52;
     uint8_t unk53;
+    void DoEndianConvert();
 };
 
 static inline void SwapBytes(uint8_t& a, uint8_t& b)
@@ -413,18 +414,18 @@ static inline void SwapBytes(uint8_t& a, uint8_t& b)
     b = temp;
 }
 
-void BSSystemMonitorMessageMemoryCaptureContainer_DoEndianConvert(BSSystemMonitorMessageMemoryCaptureContainer* target)
+void BSSystemMonitorMessageMemoryCaptureContainer::DoEndianConvert()
 {
-    SwapBytes(target->unk00, target->unk03);
-    SwapBytes(target->unk01, target->unk02);
-    SwapBytes(target->unk04, target->unk07);
-    SwapBytes(target->unk05, target->unk06);
-    SwapBytes(target->unk08, target->unk0B);
-    SwapBytes(target->unk09, target->unk0A);
-    SwapBytes(target->unk4C, target->unk4F);
-    SwapBytes(target->unk4D, target->unk4E);
-    SwapBytes(target->unk50, target->unk53);
-    SwapBytes(target->unk51, target->unk52);
+    SwapBytes(unk00, unk03);
+    SwapBytes(unk01, unk02);
+    SwapBytes(unk04, unk07);
+    SwapBytes(unk05, unk06);
+    SwapBytes(unk08, unk0B);
+    SwapBytes(unk09, unk0A);
+    SwapBytes(unk4C, unk4F);
+    SwapBytes(unk4D, unk4E);
+    SwapBytes(unk50, unk53);
+    SwapBytes(unk51, unk52);
 }
 }   // namespace ns_BSSystemMonitorMessageMemoryCaptureContainer_DoEndianConvert
 
@@ -595,6 +596,7 @@ struct BSSystemMonitorMessageMemoryCaptureReserve {
     uint8_t unk19;
     uint8_t unk1a;
     uint8_t unk1b;
+    void DoEndianConvert();
 };
 
 template <class T>
@@ -605,20 +607,20 @@ static inline void Swap(T& a, T& b)
     b = temp;
 }
 
-void BSSystemMonitorMessageMemoryCaptureReserve_DoEndianConvert(BSSystemMonitorMessageMemoryCaptureReserve* block)
+void BSSystemMonitorMessageMemoryCaptureReserve::DoEndianConvert()
 {
-    Swap(block->unk00, block->unk03);
-    Swap(block->unk01, block->unk02);
-    Swap(block->unk04, block->unk07);
-    Swap(block->unk05, block->unk06);
-    Swap(block->unk08, block->unk0b);
-    Swap(block->unk09, block->unk0a);
-    Swap(block->unk10, block->unk17);
-    Swap(block->unk11, block->unk16);
-    Swap(block->unk12, block->unk15);
-    Swap(block->unk13, block->unk14);
-    Swap(block->unk18, block->unk1b);
-    Swap(block->unk19, block->unk1a);
+    Swap(unk00, unk03);
+    Swap(unk01, unk02);
+    Swap(unk04, unk07);
+    Swap(unk05, unk06);
+    Swap(unk08, unk0b);
+    Swap(unk09, unk0a);
+    Swap(unk10, unk17);
+    Swap(unk11, unk16);
+    Swap(unk12, unk15);
+    Swap(unk13, unk14);
+    Swap(unk18, unk1b);
+    Swap(unk19, unk1a);
 }
 }   // namespace ns_BSSystemMonitorMessageMemoryCaptureReserve_DoEndianConvert
 
@@ -626,6 +628,7 @@ void BSSystemMonitorMessageMemoryCaptureReserve_DoEndianConvert(BSSystemMonitorM
 namespace ns_BSSystemMonitorMessageMemoryCapturePool_DoEndianConvert {
 struct BSSystemMonitorMessageMemoryCapturePool {
     uint8_t data[0xa4];
+    void DoEndianConvert();
 };
 
 static inline void SwapBytes(uint8_t* a, uint8_t* b)
@@ -641,9 +644,9 @@ static inline void Reverse4(uint8_t* p)
     SwapBytes(p + 1, p + 2);
 }
 
-void BSSystemMonitorMessageMemoryCapturePool_DoEndianConvert(BSSystemMonitorMessageMemoryCapturePool* self)
+void BSSystemMonitorMessageMemoryCapturePool::DoEndianConvert()
 {
-    uint8_t* p = self->data;
+    uint8_t* p = data;
     Reverse4(p + 0x00);
     Reverse4(p + 0x04);
     Reverse4(p + 0x08);
@@ -715,6 +718,7 @@ struct Block
     uint8_t unk11;
     uint8_t unk12;
     uint8_t unk13;
+    void EndianConvert();
 };
 
 static inline void SwapBytes(uint8_t& a, uint8_t& b)
@@ -724,14 +728,14 @@ static inline void SwapBytes(uint8_t& a, uint8_t& b)
     b = temp;
 }
 
-void BSSystemMonitorMessageMemoryCaptureOverlayBlocks_Block_EndianConvert(Block* target)
+void Block::EndianConvert()
 {
-    SwapBytes(target->unk00, target->unk03);
-    SwapBytes(target->unk01, target->unk02);
-    SwapBytes(target->unk08, target->unk0B);
-    SwapBytes(target->unk09, target->unk0A);
-    SwapBytes(target->unk10, target->unk13);
-    SwapBytes(target->unk11, target->unk12);
+    SwapBytes(unk00, unk03);
+    SwapBytes(unk01, unk02);
+    SwapBytes(unk08, unk0B);
+    SwapBytes(unk09, unk0A);
+    SwapBytes(unk10, unk13);
+    SwapBytes(unk11, unk12);
 }
 }   // namespace ns_BSSystemMonitorMessageMemoryCaptureOverlayBlocks_Block_EndianConvert
 

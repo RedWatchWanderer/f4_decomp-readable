@@ -3334,13 +3334,14 @@ struct Streamer
     void** entries;
     char pad40[0x10];
     void* lock;
+    void* GetFileVersion(uint32_t index);
 };
 
-void* BSSystemFileStreamer_Streamer_GetFileVersion(Streamer* self, uint32_t index)
+void* Streamer::GetFileVersion(uint32_t index)
 {
-    ScopedReadLock guard(&self->lock);
+    ScopedReadLock guard(&lock);
 
-    return self->entries[index];
+    return entries[index];
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_GetFileVersion
 
@@ -3418,12 +3419,13 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 struct Streamer {
     char unk000[0x26c];
     unsigned long tlsIndex;  // 26c
+    void* GetThreadEventFlag() const;
 };
 
 // src: Windows import (TlsGetValue); this thread value for the context TLS slot. Name unknown.
-void* BSSystemFileStreamer_Streamer_GetThreadEventFlag(const Streamer* context)
+void* Streamer::GetThreadEventFlag() const
 {
-    return TlsGetValue(context->tlsIndex);
+    return TlsGetValue(tlsIndex);
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_GetThreadEventFlag
 
@@ -3794,28 +3796,29 @@ struct Streamer
 	Entry* pOldestHot;
 	char gap230[0x40];
 	int HotEntryCount;
+    void MakeHot(Entry* apEntry);
 };
 
 // src: PDB 1.10.155 BSSystemFileStreamer::Streamer::MakeHot
-void BSSystemFileStreamer_Streamer_MakeHot(Streamer* self, Entry* apEntry)
+void Streamer::MakeHot(Entry* apEntry)
 {
-	Entry* pOldestHot = self->pOldestHot;
-	++self->HotEntryCount;
+	Entry* pOldestHot = this->pOldestHot;
+	++HotEntryCount;
 	if (pOldestHot != nullptr)
 	{
 		apEntry->pRight = pOldestHot;
-		apEntry->pLeft = self->pOldestHot->pLeft;
-		self->pOldestHot->pLeft->pRight = apEntry;
-		self->pOldestHot->pLeft = apEntry;
+		apEntry->pLeft = this->pOldestHot->pLeft;
+		this->pOldestHot->pLeft->pRight = apEntry;
+		this->pOldestHot->pLeft = apEntry;
 		if (apEntry->uiTotalBytes == 0)
-			self->pOldestHot = apEntry;
+			this->pOldestHot = apEntry;
 		apEntry->IsHot = 1;
 	}
 	else
 	{
 		apEntry->pRight = apEntry;
 		apEntry->pLeft = apEntry;
-		self->pOldestHot = apEntry;
+		this->pOldestHot = apEntry;
 		apEntry->IsHot = 1;
 	}
 }
@@ -4046,16 +4049,17 @@ struct BSSystemFile;
 struct BSSystemFile
 {
 	unsigned int uiFlags;
+    void ReadAt(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4);
 };
 
 unsigned __int64 BSSystemFile_DoReadAt(BSSystemFile*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-void BSSystemFile_ReadAt(BSSystemFile* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+void BSSystemFile::ReadAt(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
-	unsigned __int64 doReadAt = BSSystemFile_DoReadAt(apThis, auiArg1, auiArg2, auiArg3, auiArg4);
+	unsigned __int64 doReadAt = BSSystemFile_DoReadAt(this, auiArg1, auiArg2, auiArg3, auiArg4);
 	unsigned __int64 v0 = doReadAt;
-	apThis->uiFlags = apThis->uiFlags & 0x80000000;
-	apThis->uiFlags = apThis->uiFlags | (unsigned int)v0;
+	uiFlags = uiFlags & 0x80000000;
+	uiFlags = uiFlags | (unsigned int)v0;
 }
 }   // namespace ns_BSSystemFile_ReadAt
 
@@ -6014,6 +6018,7 @@ struct Streamer
 {
     char pad00[0x260];
     ControlRequest* pFileTree;     // 0x260
+    unsigned int ServiceRequestsFromCache(Entry* apEntry);
 };
 
 struct FileKey
@@ -6027,7 +6032,7 @@ void BSSystemFileStreamer_Streamer_Schedule(Streamer* streamer, ControlRequest* 
 ControlRequest* BSTIntrusiveRBTree_Search_BSSystemFileStreamer(ControlRequest* fileTree, const FileKey* key);
 ControlRequest* BSSystemFileStreamer_Streamer_Unschedule(Streamer* streamer, ControlRequest* request);
 
-unsigned int BSSystemFileStreamer_Streamer_ServiceRequestsFromCache(Streamer* self, Entry* apEntry)
+unsigned int Streamer::ServiceRequestsFromCache(Entry* apEntry)
 {
     unsigned int count = 0;
     ControlRequest* pWaiting = apEntry->pWaiting;
@@ -6037,8 +6042,8 @@ unsigned int BSSystemFileStreamer_Streamer_ServiceRequestsFromCache(Streamer* se
     for (; pWaiting != nullptr; preq = pWaiting)
     {
         pWaiting = pWaiting->nextWaiting;
-        if (!BSSystemFileStreamer_Streamer_ServiceRequestFromCache(self, &preq, apEntry))
-            BSSystemFileStreamer_Streamer_Schedule(self, preq);
+        if (!BSSystemFileStreamer_Streamer_ServiceRequestFromCache(this, &preq, apEntry))
+            BSSystemFileStreamer_Streamer_Schedule(this, preq);
         ++count;
     }
 
@@ -6049,7 +6054,7 @@ unsigned int BSSystemFileStreamer_Streamer_ServiceRequestsFromCache(Streamer* se
     FileKey key;
     key.offset = pageKey;
     key.fileID = fileID;
-    found = BSTIntrusiveRBTree_Search_BSSystemFileStreamer(self->pFileTree, &key);
+    found = BSTIntrusiveRBTree_Search_BSSystemFileStreamer(pFileTree, &key);
     preq = found;
 
     while (found != nullptr)
@@ -6086,9 +6091,9 @@ unsigned int BSSystemFileStreamer_Streamer_ServiceRequestsFromCache(Streamer* se
 
         do
         {
-            found = BSSystemFileStreamer_Streamer_Unschedule(self, found);
-            if (!BSSystemFileStreamer_Streamer_ServiceRequestFromCache(self, &preq, apEntry))
-                BSSystemFileStreamer_Streamer_Schedule(self, preq);
+            found = BSSystemFileStreamer_Streamer_Unschedule(this, found);
+            if (!BSSystemFileStreamer_Streamer_ServiceRequestFromCache(this, &preq, apEntry))
+                BSSystemFileStreamer_Streamer_Schedule(this, preq);
             ++count;
             preq = found;
         } while (found != nullptr);

@@ -4799,6 +4799,7 @@ struct CombatPathingRequestGeneric  // src: PDB 1.10.155
     uint8_t pad0[0x170];
     CombatPathingGoal GoalData;
     uint8_t SearchData[8];
+    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 };
 
 extern "C" {
@@ -4807,12 +4808,12 @@ void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* data, uin
 void CombatPathingSearchPolicyStandard_LoadGame(void* self, BGSLoadGameBuffer* buffer);
 }
 
-void CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFindValidLocation(CombatPathingRequestGeneric* this_, BGSLoadGameBuffer* apLoadGameBuffer)
+void CombatPathingRequestGeneric::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    CombatPathingRequest_LoadGame(this_, apLoadGameBuffer);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this_->GoalData.fLocation, 0xC, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this_->GoalData.ucTraversalFlags, 1, 1);
-    CombatPathingSearchPolicyStandard_LoadGame(&this_->SearchData, apLoadGameBuffer);
+    CombatPathingRequest_LoadGame(this, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &GoalData.fLocation, 0xC, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &GoalData.ucTraversalFlags, 1, 1);
+    CombatPathingSearchPolicyStandard_LoadGame(&SearchData, apLoadGameBuffer);
 }
 }   // namespace ns_CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFindValidLocation
 
@@ -5158,12 +5159,13 @@ struct CombatUnreachableTarget {
 // src: reasoned layout from this function: an array (its data first)
 struct CombatState {
     CombatUnreachableTarget* UnreachableTargetArray_pBuffer;   // 00
+    CombatUnreachableTarget* QUnreachableTarget(uint32_t index);
 };
 
 // src: the function's name is not known. Returns the address of the element at the index.
-CombatUnreachableTarget* CombatState_QUnreachableTarget(CombatState* array, uint32_t index)
+CombatUnreachableTarget* CombatState::QUnreachableTarget(uint32_t index)
 {
-    return &array->UnreachableTargetArray_pBuffer[index];
+    return &UnreachableTargetArray_pBuffer[index];
 }
 }   // namespace ns_CombatState_QUnreachableTarget
 
@@ -6369,6 +6371,8 @@ public:
     CombatPath base;                            // +0x00, CombatPath base class
     CombatPathRequest request;                  // +0x40
     CombatPathDestinationLocation destination;  // +0xA0
+public:
+    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
 };
 
 // Save stream over a BGSSaveGameBuffer; 0x10 bytes, PathingStream vtable pointer first.  src: PDB 1.10.155
@@ -6407,20 +6411,20 @@ void MemoryManager_UpdateInitState(unsigned char* apMemoryManager, unsigned int*
 void MemoryManager_Deallocate(unsigned char* apMemoryManager, void* apMemory, bool abFree);                  // MemoryManager::Deallocate
 
 // Saves the path and, when it is still seeking its destination, also writes the live solution.
-void CombatPathT_SaveGame_CombatPathingGoalPolicyReturnToCombatArea(CombatPathT* self, BGSSaveGameBuffer* apSaveGameBuffer)
+void CombatPathT::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    CombatPath_SaveGame(&self->base, apSaveGameBuffer);
-    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyReturnToCombatArea(&self->request, apSaveGameBuffer);
-    CombatPathDestinationLocation_SaveGame(&self->destination, apSaveGameBuffer);
+    CombatPath_SaveGame(&base, apSaveGameBuffer);
+    CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyReturnToCombatArea(&request, apSaveGameBuffer);
+    CombatPathDestinationLocation_SaveGame(&destination, apSaveGameBuffer);
 
-    if (self->base.eState == 8)
+    if (base.eState == 8)
     {
         PathingStreamSaveGame stream;
         PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
 
         BSPathingSolutionPtr spSolution;
         spSolution.pPtr = nullptr;
-        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, self, &spSolution);
+        CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &spSolution);
 
         ((PathingStreamVTable*)stream.pVtbl)->DoWritePathingSolution(&stream, &spSolution.pPtr);
 

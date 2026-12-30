@@ -344,6 +344,7 @@ struct bhkCharacterPointCollector
 {
     uint8_t pad0[0x408];
     unsigned char m408; // +0x408
+    void ClearCollisionData();
 };
 
 struct Object2
@@ -374,9 +375,9 @@ struct Object5
 
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(Object2*);
 
-void bhkCharacterPointCollector_ClearCollisionData(bhkCharacterPointCollector* apArg1)
+void bhkCharacterPointCollector::ClearCollisionData()
 {
-    Object2* sub = (Object2*)&apArg1->m408;
+    Object2* sub = (Object2*)&m408;
     Object4* value8 = (Object4*)sub->m0;
     if (sub->m0 != 0)
     {

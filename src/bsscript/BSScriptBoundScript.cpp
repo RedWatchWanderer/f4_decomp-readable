@@ -110,14 +110,15 @@ void* BSScript_BoundScript_SimpleValue_operator_assign(void* apArg1, void* apArg
 namespace ns_BSScript_BoundScript_SimpleValue_FromNone {
 struct SimpleValue {
     uint16_t kind;  // 00
+    void FromNone();
 };
 void BSScript_BoundScript_SimpleValue_DestructValue(SimpleValue* object);
 
 // Releases the contents (BSScript_BoundScript_SimpleValue_DestructValue) and resets the kind to 0.
-void BSScript_BoundScript_SimpleValue_FromNone(SimpleValue* object)
+void SimpleValue::FromNone()
 {
-    BSScript_BoundScript_SimpleValue_DestructValue(object);
-    object->kind = 0;
+    BSScript_BoundScript_SimpleValue_DestructValue(this);
+    kind = 0;
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_FromNone
 
@@ -131,11 +132,12 @@ struct SimpleValue {
     uint16_t flags;
     uint8_t unk02[6];
     void* volatile unk08;
+    void FromObjectHandle(void* arg_rdx);
 };
 
-void BSScript_BoundScript_SimpleValue_FromObjectHandle(SimpleValue* self, void* arg_rdx) {
+void SimpleValue::FromObjectHandle(void* arg_rdx) {
     void* rdi = arg_rdx;
-    SimpleValue* rbx = self;
+    SimpleValue* rbx = this;
 
     BSScript_BoundScript_SimpleValue_DestructValue(rbx, rdi);
 
@@ -187,15 +189,16 @@ struct SimpleValue
 	unsigned short u0;
 	char pad02[0x6];
 	float f8;
+    void FromFloat(float afArg1);
 };
 
 void BSScript_BoundScript_SimpleValue_DestructValue();
 
-void BSScript_BoundScript_SimpleValue_FromFloat(SimpleValue* apThis, float afArg1)
+void SimpleValue::FromFloat(float afArg1)
 {
 	BSScript_BoundScript_SimpleValue_DestructValue();
-	apThis->f8 = afArg1;
-	apThis->u0 = 4;
+	f8 = afArg1;
+	u0 = 4;
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_FromFloat
 
@@ -249,15 +252,16 @@ struct SimpleValue
     unsigned short tag;
     char reserved[6];
     unsigned char flagByte;
+    void FromBool(unsigned char flag);
 };
 
 void BSScript_BoundScript_SimpleValue_DestructValue(SimpleValue* object);
 
-void BSScript_BoundScript_SimpleValue_FromBool(SimpleValue* object, unsigned char flag)
+void SimpleValue::FromBool(unsigned char flag)
 {
-    BSScript_BoundScript_SimpleValue_DestructValue(object);
-    object->tag = 5;
-    object->flagByte = flag;
+    BSScript_BoundScript_SimpleValue_DestructValue(this);
+    tag = 5;
+    flagByte = flag;
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_FromBool
 
@@ -267,13 +271,14 @@ struct SimpleValue {
     uint16_t type;  // 00
     char pad02[6];
     void* value;    // 08
+    void AsObjectHandle(void** result) const;
 };
 
 // The pointer when the variant holds type 1, otherwise null.
-void BSScript_BoundScript_SimpleValue_AsObjectHandle(const SimpleValue* variant, void** result)
+void SimpleValue::AsObjectHandle(void** result) const
 {
-    if (variant->type == 1) {
-        *result = variant->value;
+    if (type == 1) {
+        *result = value;
         return;
     }
     *result = 0;
@@ -286,13 +291,14 @@ struct SimpleValue {
     uint16_t type;   // 00
     char pad02[6];
     uint32_t value;  // 08
+    void AsInt(uint32_t* result) const;
 };
 
 // The value when the variant holds type 3, otherwise 0.
-void BSScript_BoundScript_SimpleValue_AsInt(const SimpleValue* variant, uint32_t* result)
+void SimpleValue::AsInt(uint32_t* result) const
 {
-    if (variant->type == 3) {
-        *result = variant->value;
+    if (type == 3) {
+        *result = value;
         return;
     }
     *result = 0;
@@ -359,12 +365,13 @@ struct SimpleValue {
     uint16_t type;  // 00
     char pad02[6];
     bool value;     // 08
+    void AsBool(bool* result) const;
 };
 
 // True when the variant holds type 5 with a set flag.
-void BSScript_BoundScript_SimpleValue_AsBool(const SimpleValue* variant, bool* result)
+void SimpleValue::AsBool(bool* result) const
 {
-    if (variant->type == 5 && variant->value) {
+    if (type == 5 && value) {
         *result = true;
         return;
     }
@@ -792,6 +799,7 @@ struct BoundScript
 {
     uint8_t pad0[0x10];
     int m10;
+    unsigned char ReplaceProperty(int auiPropToReplaceIndex, void* asNewPropName, Object3* aNewPropValue);
 };
 
 struct Object2
@@ -818,12 +826,12 @@ struct Object3
 void BSFixedString_operator_assign(void*, void*, void*, void*);
 void BSScript_BoundScript_SimpleValue_DestructValue(void*);
 
-unsigned char BSScript_BoundScript_ReplaceProperty(BoundScript* apThis, int auiPropToReplaceIndex, void* asNewPropName, Object3* aNewPropValue)
+unsigned char BoundScript::ReplaceProperty(int auiPropToReplaceIndex, void* asNewPropName, Object3* aNewPropValue)
 {
-    bool value10 = ((unsigned int)auiPropToReplaceIndex < ((unsigned int)((unsigned int)apThis->m10 >> 3)));
+    bool value10 = ((unsigned int)auiPropToReplaceIndex < ((unsigned int)((unsigned int)m10 >> 3)));
     if (value10 != 0)
     {
-        Object2* sub = (Object2*)((uint8_t*)apThis + (((unsigned __int64)(unsigned int)auiPropToReplaceIndex) << 5));
+        Object2* sub = (Object2*)((uint8_t*)this + (((unsigned __int64)(unsigned int)auiPropToReplaceIndex) << 5));
         BSFixedString_operator_assign(&sub->m18, asNewPropName, asNewPropName, aNewPropValue);
         int value3 = sub->m20;
         sub->m20 = aNewPropValue->m0;
@@ -1114,17 +1122,18 @@ struct MergedBoundScript
 {
     BoundScript* pkChildScript;
     BoundScript* pkParentScript;
+    int32_t GetDiffType();
 };
 
-int32_t BSScript_MergedBoundScript_GetDiffType(MergedBoundScript* object)
+int32_t MergedBoundScript::GetDiffType()
 {
-    BoundScript* first = object->pkChildScript;
+    BoundScript* first = pkChildScript;
     int32_t result = 3;
-    if (first != NULL && object->pkParentScript != NULL)
+    if (first != NULL && pkParentScript != NULL)
     {
         return (int32_t)(first->flags << 29) >> 29;
     }
-    BoundScript* second = object->pkParentScript;
+    BoundScript* second = pkParentScript;
     if (second != NULL)
     {
         if ((second->flags & 7) != result)
@@ -1144,13 +1153,14 @@ namespace ns_BSScript_MergedBoundScript_GetProperties {
 struct MergedBoundScript {
     void* pkChildScript;   // 00
     void* pkParentScript;  // 08
+    void GetProperties(void* argument);
 };
 void BSScript_MergeScripts(void* first, void* second, void* argument);
 
 // Calls BSScript_MergeScripts with the object's two pointers and the argument.
-void BSScript_MergedBoundScript_GetProperties(MergedBoundScript* object, void* argument)
+void MergedBoundScript::GetProperties(void* argument)
 {
-    BSScript_MergeScripts(object->pkChildScript, object->pkParentScript, argument);
+    BSScript_MergeScripts(pkChildScript, pkParentScript, argument);
 }
 }   // namespace ns_BSScript_MergedBoundScript_GetProperties
 

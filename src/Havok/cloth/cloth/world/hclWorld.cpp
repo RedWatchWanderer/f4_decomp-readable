@@ -582,24 +582,25 @@ struct hclWorld
     uint8_t unk00[0x40];
     hclWorldListener** jobs;
     int32_t jobCount;
+    void addValidClothJobs(void* queue, int32_t count, float value, void* context);
 };
 
 extern "C" void hclWorld_allocateBuffers(hclWorld* world, void* context, int32_t count);
 extern "C" void hclWorld_fullClothInitStep(hclWorld* world, void* queue, float value, bool flag, void* context, void* array);
 
-void hclWorld_addValidClothJobs(hclWorld* world, void* queue, int32_t count, float value, void* context)
+void hclWorld::addValidClothJobs(void* queue, int32_t count, float value, void* context)
 {
     AddTrace(str_TtAdd_Cloth_Jobs);
-    hclWorld_allocateBuffers(world, context, count);
+    hclWorld_allocateBuffers(this, context, count);
     AddTrace(str_TtPre_Simulation_Callbacks);
 
-    for (int32_t i = 0; i < world->jobCount; ++i)
-        world->jobs[i]->unk28(world, value);
+    for (int32_t i = 0; i < jobCount; ++i)
+        jobs[i]->unk28(this, value);
 
     const char* repeatedName = str_Et;
     AddTraceMid(repeatedName);
     AddTrace(str_TtInitialize_Step);
-    hclWorld_fullClothInitStep(world, queue, value, true, context, 0);
+    hclWorld_fullClothInitStep(this, queue, value, true, context, 0);
     AddTrace(repeatedName);
     AddTrace(repeatedName);
 }
@@ -837,13 +838,14 @@ struct hclWorld {
     uint64_t unk30;
     uint64_t unk38;
     PushArray arr;
+    void addWorldListener(void* value);
 };
 
 extern "C" void hkArrayUtil_reserveMore(void* a, void* b, uint32_t c);
 extern "C" char hkContainerHeapAllocator_s_alloc;
 
-void hclWorld_addWorldListener(hclWorld* self, void* value) {
-    PushArray* arr = &self->arr;
+void hclWorld::addWorldListener(void* value) {
+    PushArray* arr = &this->arr;
     if (arr->count == (int32_t)(arr->capacity & 0x3fffffff)) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 8);
     }
@@ -878,6 +880,7 @@ struct hclWorld
 {
     char pad0[0x30];
     EntryArray m_array;  // +0x30
+    void addAction(hclAction* aEntry);
 };
 
 // Raises the low 16-bit count without touching the flag half.
@@ -895,12 +898,12 @@ static __forceinline void AddRef16(volatile long* aValue)
 
 // Keeps the entry alive and appends it to the owner's array.
 // src: reasoned name
-void hclWorld_addAction(hclWorld* self, hclAction* aEntry)
+void hclWorld::addAction(hclAction* aEntry)
 {
     if (*(unsigned short*)((char*)aEntry + 0x0A) != 0)
         AddRef16(&aEntry->m_uiRefAndFlags);
 
-    EntryArray* array = &self->m_array;
+    EntryArray* array = &m_array;
     if (array->m_iCount == (int)(array->m_uiCapacity & 0x3FFFFFFF))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, 8);
     array->m_pData[array->m_iCount] = aEntry;

@@ -4928,12 +4928,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int ExtraDataObjects_lambda_41d616da_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_41d616da(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && ExtraDataObjects_lambda_41d616da_operator_call(context, item) == 0) {
             break;
@@ -5717,12 +5718,13 @@ struct BGSLoadGameBuffer
 	bool BGSLoadGameBuffer_LoadFormID(uint32_t* a_formID);
 
 	uint64_t unk00;  // 00
+    bool LoadFormID(BGSProjectile** a_projectile);
 };
 
-bool BGSLoadGameBuffer_LoadFormID_BGSProjectile(BGSLoadGameBuffer* a_source, BGSProjectile** a_projectile)
+bool BGSLoadGameBuffer::LoadFormID(BGSProjectile** a_projectile)
 {
 	uint32_t formID = 0;
-	bool ok = a_source->BGSLoadGameBuffer_LoadFormID(&formID);
+	bool ok = BGSLoadGameBuffer_LoadFormID(&formID);
 	*a_projectile = dynamic_cast<BGSProjectile*>(TESForm_GetFormByNumericID(formID));
 	return ok;
 }
@@ -6277,18 +6279,19 @@ struct BGSSaveGameBuffer
 	uint8_t* Buffer;
 	uint32_t iBufferSize;
 	uint32_t iBufferPosition;
+    void SaveSimpleData(uint64_t value);
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t requiredSize);
 
 // Appends an 8-byte value, growing the buffer first when it would not fit.
-void BGSSaveGameBuffer_SaveSimpleData_int64(BGSSaveGameBuffer* buffer, uint64_t value)
+void BGSSaveGameBuffer::SaveSimpleData(uint64_t value)
 {
-	uint32_t end = buffer->iBufferPosition + sizeof(uint64_t);
-	if (end > buffer->iBufferSize)
-		BGSSaveGameBuffer_ExpandBuffer(buffer, end);
-	*reinterpret_cast<uint64_t*>(buffer->Buffer + buffer->iBufferPosition) = value;
-	buffer->iBufferPosition = end;
+	uint32_t end = iBufferPosition + sizeof(uint64_t);
+	if (end > iBufferSize)
+		BGSSaveGameBuffer_ExpandBuffer(this, end);
+	*reinterpret_cast<uint64_t*>(Buffer + iBufferPosition) = value;
+	iBufferPosition = end;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_int64
 
@@ -6300,18 +6303,19 @@ struct BGSSaveGameBuffer
 	uint8_t* Buffer;
 	uint32_t iBufferSize;
 	uint32_t iBufferPosition;
+    void SaveSimpleData(uint64_t value);
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t requiredSize);
 
 // Appends an 8-byte value, growing the buffer first when it would not fit.
-void BGSSaveGameBuffer_SaveSimpleData_unsigned_int64(BGSSaveGameBuffer* buffer, uint64_t value)
+void BGSSaveGameBuffer::SaveSimpleData(uint64_t value)
 {
-	uint32_t end = buffer->iBufferPosition + sizeof(uint64_t);
-	if (end > buffer->iBufferSize)
-		BGSSaveGameBuffer_ExpandBuffer(buffer, end);
-	*reinterpret_cast<uint64_t*>(buffer->Buffer + buffer->iBufferPosition) = value;
-	buffer->iBufferPosition = end;
+	uint32_t end = iBufferPosition + sizeof(uint64_t);
+	if (end > iBufferSize)
+		BGSSaveGameBuffer_ExpandBuffer(this, end);
+	*reinterpret_cast<uint64_t*>(Buffer + iBufferPosition) = value;
+	iBufferPosition = end;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_unsigned_int64
 

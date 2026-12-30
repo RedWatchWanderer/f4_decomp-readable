@@ -484,10 +484,11 @@ struct BGSFootstep {
     uint64_t unk18;
     uint64_t TagString;
     void* pImpactSet;
+    void SetImpactSet(void* value);
 };
 
-void BGSFootstep_SetImpactSet(BGSFootstep* self, void* value) {
-    self->pImpactSet = value;
+void BGSFootstep::SetImpactSet(void* value) {
+    pImpactSet = value;
 }
 }   // namespace ns_BGSFootstep_SetImpactSet
 
@@ -499,13 +500,14 @@ struct BGSFootstep
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
+    void SetTag();
 };
 
 void BSFixedString_operator_assign(void*);
 
-void BGSFootstep_SetTag(BGSFootstep* apArg1)
+void BGSFootstep::SetTag()
 {
-    BSFixedString_operator_assign(&apArg1->m20);
+    BSFixedString_operator_assign(&m20);
 }
 }   // namespace ns_BGSFootstep_SetTag
 

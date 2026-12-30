@@ -1800,17 +1800,18 @@ struct CompressionParams
     uint8_t unk08[0x10 - 0x08];
     int32_t* m_trackIndexToPaletteIndex_m_data;
     int32_t m_trackIndexToPaletteIndex_m_size;
+    float getStaticRotationTolerance(int32_t index);
 };
 
-float hkaPredictiveCompressedAnimation_CompressionParams_getStaticRotationTolerance(CompressionParams* container, int32_t index)
+float CompressionParams::getStaticRotationTolerance(int32_t index)
 {
     int32_t elementIndex;
-    if (container->m_trackIndexToPaletteIndex_m_size > index)
-        elementIndex = container->m_trackIndexToPaletteIndex_m_data[index];
+    if (m_trackIndexToPaletteIndex_m_size > index)
+        elementIndex = m_trackIndexToPaletteIndex_m_data[index];
     else
         elementIndex = 0;
 
-    return container->m_parameterPalette_m_data[elementIndex].value04;
+    return m_parameterPalette_m_data[elementIndex].value04;
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_getStaticRotationTolerance
 
@@ -1829,16 +1830,17 @@ struct CompressionParams
     uint8_t unk08[0x10 - 0x08];
     int32_t* indices;
     int32_t count;
+    float getStaticScaleTolerance(int32_t index);
 };
 
-float hkaPredictiveCompressedAnimation_CompressionParams_getStaticScaleTolerance(CompressionParams* container, int32_t index)
+float CompressionParams::getStaticScaleTolerance(int32_t index)
 {
     int32_t elementIndex;
-    if (container->count > index)
-        elementIndex = container->indices[index];
+    if (count > index)
+        elementIndex = indices[index];
     else
         elementIndex = 0;
-    return container->elements[elementIndex].value;
+    return elements[elementIndex].value;
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_getStaticScaleTolerance
 
@@ -2274,24 +2276,25 @@ struct BitmapWriteIterator {
     hkArrayUShort& m_data;       // +0
     unsigned short m_cache;      // +8
     int m_bitsCached;            // +12
+    void write(unsigned short v);
 };
 
-void hkaPredictiveCompressedAnimationUtil_BitmapWriteIterator_write(BitmapWriteIterator* self, unsigned short v)
+void BitmapWriteIterator::write(unsigned short v)
 {
-    int bits = self->m_bitsCached;
-    self->m_cache = (unsigned short)(self->m_cache | ((v & 1) << bits));
-    self->m_bitsCached = bits + 1;
-    if (self->m_bitsCached == 16) {
-        hkArrayUShort& data = self->m_data;
+    int bits = m_bitsCached;
+    m_cache = (unsigned short)(m_cache | ((v & 1) << bits));
+    m_bitsCached = bits + 1;
+    if (m_bitsCached == 16) {
+        hkArrayUShort& data = m_data;
         if (data.m_size == (data.m_capacityAndFlags & 0x3fffffff)) {
             hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, &data, 2);
         }
         unsigned short* dst = data.m_data + data.m_size;
         __assume(dst != 0);
-        *dst = self->m_cache;
+        *dst = m_cache;
         ++data.m_size;
-        self->m_cache = 0;
-        self->m_bitsCached = 0;
+        m_cache = 0;
+        m_bitsCached = 0;
     }
 }
 }   // namespace ns_hkaPredictiveCompressedAnimationUtil_BitmapWriteIterator_write

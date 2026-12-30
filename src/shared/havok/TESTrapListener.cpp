@@ -3214,13 +3214,14 @@ extern "C" int64_t BSPrecisionTimer_GetTimer() throw();
 struct BSPrecisionTimeStamp
 {
     int64_t iTimeStamp;                     // 0x00
+    float ElapsedTime();
 };
 
-float BSPrecisionTimeStamp_ElapsedTime(BSPrecisionTimeStamp* self)
+float BSPrecisionTimeStamp::ElapsedTime()
 {
     float scale = BSPrecisionTimer_fFrequencyMSRecip;
     int64_t now = BSPrecisionTimer_GetTimer();
-    return (float)(now - self->iTimeStamp) * scale;
+    return (float)(now - iTimeStamp) * scale;
 }
 }   // namespace ns_BSPrecisionTimeStamp_ElapsedTime
 
@@ -3626,14 +3627,15 @@ struct hknpQueryFilterData
 	char pad02[0x2];
 	unsigned int m_collisionFilterInfo;
 	unsigned __int64 m_userData;
+    void setFromBody(hknpBody* apArg1);
 };
 
-void hknpQueryFilterData_setFromBody(hknpQueryFilterData* apThis, hknpBody* apArg1)
+void hknpQueryFilterData::setFromBody(hknpBody* apArg1)
 {
-	apThis->m_materialId = (unsigned short)apArg1->m_materialId;
-	apThis->m_collisionFilterInfo = apArg1->m_collisionFilterInfo;
+	m_materialId = (unsigned short)apArg1->m_materialId;
+	m_collisionFilterInfo = apArg1->m_collisionFilterInfo;
 	unsigned __int64 u882 = apArg1->m_userData;
-	apThis->m_userData = u882;
+	m_userData = u882;
 }
 }   // namespace ns_hknpQueryFilterData_setFromBody
 

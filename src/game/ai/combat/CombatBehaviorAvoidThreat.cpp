@@ -409,6 +409,7 @@ struct CombatThreat;
 struct CombatBehaviorContextAvoidThreat
 {
 	CombatThreat* spThreat;
+    void SaveGame(unsigned __int64 auiArg1);
 };
 
 struct CombatThreat
@@ -420,10 +421,10 @@ struct CombatThreat
 void CombatStaticBlackboard_SaveGame_CombatBehaviorContextAvoidThreat();
 void BGSSaveGameBuffer_SaveFormID(unsigned __int64, unsigned int, unsigned int);
 
-void CombatBehaviorContextAvoidThreat_SaveGame(CombatBehaviorContextAvoidThreat* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorContextAvoidThreat::SaveGame(unsigned __int64 auiArg1)
 {
 	CombatStaticBlackboard_SaveGame_CombatBehaviorContextAvoidThreat();
-	CombatThreat* v0 = apThis->spThreat;
+	CombatThreat* v0 = spThreat;
 	unsigned int u102;
 	if (v0)
 	{
@@ -1592,14 +1593,15 @@ struct CombatPathingGoalPolicyAvoidThreat
 	char pad00[0x8];
 	Member8_Object k8;
 	Memberc_Object kc;
+    void LoadGame(unsigned __int64 auiArg1);
 };
 
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void CombatPathingGoalPolicyAvoidThreat_LoadGame(CombatPathingGoalPolicyAvoidThreat* apThis, unsigned __int64 auiArg1)
+void CombatPathingGoalPolicyAvoidThreat::LoadGame(unsigned __int64 auiArg1)
 {
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k8, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->kc, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k8, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &kc, 4, 4);
 }
 }   // namespace ns_CombatPathingGoalPolicyAvoidThreat_LoadGame
 
@@ -3729,12 +3731,13 @@ struct CombatBehaviorStack {
     char* pBuffer;
     uint32_t uiBufferSize;
     uint32_t uiSize;
+    void Deallocate();
 };
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorAvoidThreatCover(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    uint32_t offset = stack->uiSize - sizeof(Entry);
-    Entry* entry = (Entry*)(stack->pBuffer + offset);
+    uint32_t offset = uiSize - sizeof(Entry);
+    Entry* entry = (Entry*)(pBuffer + offset);
     Handle* handle = entry->handle;
     if (handle) {
         uint32_t newRefCount = _InterlockedDecrement(&handle->refCount);
@@ -3747,7 +3750,7 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorAvoidThreatCover(CombatBehavio
         if (newRefCount == 0)
             node->Destroy();
     }
-    stack->uiSize -= sizeof(Entry);
+    uiSize -= sizeof(Entry);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAvoidThreatCover
 
@@ -3758,6 +3761,7 @@ struct CombatBehaviorStack
     uint8_t* pBuffer;
     uint8_t unknown008[4];
     uint32_t uiSize;
+    void Deallocate();
 };
 
 struct AllocState
@@ -3770,14 +3774,14 @@ AllocState* BSTSingletonImplicit_QInstance_CombatBehaviorContextAvoidThreat();
 
 void CombatBehaviorContextAvoidThreat_dtor(uint8_t* destination);
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorContextAvoidThreat(CombatBehaviorStack* buffer)
+void CombatBehaviorStack::Deallocate()
 {
     AllocState* state = BSTSingletonImplicit_QInstance_CombatBehaviorContextAvoidThreat();
-    uint32_t size = buffer->uiSize;
+    uint32_t size = uiSize;
     uint32_t blockSize = ((state->alignment + 3) & 0xfffffffc) + 8;
-    uint8_t* destination = buffer->pBuffer + (size - blockSize);
+    uint8_t* destination = pBuffer + (size - blockSize);
     CombatBehaviorContextAvoidThreat_dtor(destination);
-    buffer->uiSize -= (blockSize + 3) & 0xfffffffc;
+    uiSize -= (blockSize + 3) & 0xfffffffc;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextAvoidThreat
 
@@ -3949,14 +3953,15 @@ struct CombatBehaviorStack {
     uint8_t* pBuffer;       // 00
     uint32_t uiBufferSize;   // 08
     uint32_t uiSize;       // 0C
+    void Deallocate();
 };
 
 // src: the function's name is not known. Pops the stack's last 8-byte element: releases its pointer and shrinks the
 // size.
-void CombatBehaviorStack_Deallocate_CombatBehaviorResetResource(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement8*>(stack->pBuffer + static_cast<uint32_t>(stack->uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
-    stack->uiSize -= sizeof(PopStackElement8);
+    reinterpret_cast<PopStackElement8*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
+    uiSize -= sizeof(PopStackElement8);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorResetResource
 
@@ -11067,18 +11072,19 @@ struct CombatPathingRequestGeneric {
     uint64_t field178;
     uint64_t field180;
     uint64_t field188;
+    void CopyTo(CombatPathingRequestGeneric* out);
 };
 
 // CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyAvoidThreat: virtual function slot 2 of the generic combat pathing request with the
 // avoid-threat goal policy and the standard search policy (src: RTTI).
-void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyAvoidThreat(CombatPathingRequestGeneric* self, CombatPathingRequestGeneric* out)
+void CombatPathingRequestGeneric::CopyTo(CombatPathingRequestGeneric* out)
 {
-    CombatPathingRequest_CopyTo(self, out);
-    out->field168 = self->field168;
-    out->field170 = self->field170;
-    out->field178 = self->field178;
-    out->field180 = self->field180;
-    out->field188 = self->field188;
+    CombatPathingRequest_CopyTo(this, out);
+    out->field168 = field168;
+    out->field170 = field170;
+    out->field178 = field178;
+    out->field180 = field180;
+    out->field188 = field188;
 }
 }   // namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyAvoidThreat
 
@@ -14235,23 +14241,24 @@ struct CombatNavmeshSearchT
     const AStarNode* pAlternateGoalNode; // +0x1c0
     uint64_t reserved2[8 / 8];           // +0x1c8
     CombatPathingGoalPolicyAvoidThreat goalPolicy; // +0x1d0
+    bool IsGoalNode(const AStarNode* apNode);
 };
 
 void CombatNavmeshSearch_AddWaypoint(CombatNavmeshSearchT* search, const AStarNode* node);
 void AStarSearch_BuildPathStart_CombatNavmeshSearchNode(CombatNavmeshSearchT* search);
 
 // CombatNavmeshSearchT<...>::IsGoalNode  // src: PDB 1.10.155
-bool CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel(CombatNavmeshSearchT* search, const AStarNode* apNode)
+bool CombatNavmeshSearchT::IsGoalNode(const AStarNode* apNode)
 {
-    int isGoal = search->goalPolicy.CombatPathingGoalPolicyAvoidThreat_IsGoal(&apNode->nodeData);
+    int isGoal = goalPolicy.CombatPathingGoalPolicyAvoidThreat_IsGoal(&apNode->nodeData);
     if (isGoal == 5)
     {
-        CombatNavmeshSearch_AddWaypoint(search, apNode);
-        AStarSearch_BuildPathStart_CombatNavmeshSearchNode(search);
+        CombatNavmeshSearch_AddWaypoint(this, apNode);
+        AStarSearch_BuildPathStart_CombatNavmeshSearchNode(this);
     }
     else if (isGoal == 2)
     {
-        search->pAlternateGoalNode = apNode;
+        pAlternateGoalNode = apNode;
     }
     return isGoal == 1;
 }

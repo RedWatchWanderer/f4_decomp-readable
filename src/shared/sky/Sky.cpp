@@ -509,6 +509,7 @@ struct Sky
     uint8_t pad48[0x48];
     Moon* pMasser; // +0x90
     Object4* pSecunda; // +0x98
+    void InitMoons();
 };
 
 struct TESClimate
@@ -546,7 +547,7 @@ void* Moon_Init(void*, void*);
 void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void Sky_InitMoons(Sky* apThis)
+void Sky::InitMoons()
 {
     void* result;
     void* result2;
@@ -560,11 +561,11 @@ void Sky_InitMoons(Sky* apThis)
     void* result8;
     void* value12;
     void* result9;
-    if (apThis->pCurrentClimate != 0)
+    if (pCurrentClimate != 0)
     {
-        if ((apThis->pCurrentClimate->m85 & 0x80) != 0)
+        if ((pCurrentClimate->m85 & 0x80) != 0)
         {
-            if (apThis->pMasser != 0)
+            if (pMasser != 0)
             {
                 goto L_f9;
             }
@@ -583,22 +584,22 @@ void Sky_InitMoons(Sky* apThis)
             {
                 value4 = 0;
             }
-            value5 = apThis->spMoonsRoot_m_pObject;
-            apThis->pMasser = (Moon*)value4;
+            value5 = spMoonsRoot_m_pObject;
+            pMasser = (Moon*)value4;
             result4 = Moon_Init(value4, value5);
         }
         else
         {
-            if (apThis->pMasser != 0)
+            if (pMasser != 0)
             {
-                result5 = apThis->pMasser->vf0(1);
+                result5 = pMasser->vf0(1);
             }
-            apThis->pMasser = 0;
+            pMasser = 0;
         }
         L_f9: ;
-        if ((apThis->pCurrentClimate->m85 & 0x40) != 0)
+        if ((pCurrentClimate->m85 & 0x40) != 0)
         {
-            if (apThis->pSecunda != 0)
+            if (pSecunda != 0)
             {
                 return;
             }
@@ -613,16 +614,16 @@ void Sky_InitMoons(Sky* apThis)
                 result8 = Moon_ctor(result7, "Secunda", fSecundaAngleFadeStart_uValue_str, fSecundaAngleFadeEnd_uValue_str, fSecundaAngleShadowEarlyFade_uValue_str, fSecundaSpeed_uValue_str, fSecundaZOffset_uValue_str, iSecundaSize_uValue_str);
                 value11 = result8;
             }
-            value12 = apThis->spMoonsRoot_m_pObject;
-            apThis->pSecunda = (Object4*)value11;
+            value12 = spMoonsRoot_m_pObject;
+            pSecunda = (Object4*)value11;
             Moon_Init(value11, value12);
             return;
         }
-        if (apThis->pSecunda != 0)
+        if (pSecunda != 0)
         {
-            result9 = apThis->pSecunda->vf0(1);
+            result9 = pSecunda->vf0(1);
         }
-        apThis->pSecunda = 0;
+        pSecunda = 0;
     }
 }
 }   // namespace ns_Sky_InitMoons
@@ -649,46 +650,47 @@ struct Sky {
     uint8_t  pad364[0x2c];
     uint32_t fAccelBeginPct;  // +0x390
     uint32_t uiFlags;  // +0x394
+    void SetWeatherExternal(void* apWeather, bool abOverride, bool abAccelerate);
 };
 
 extern "C" GlobalObject* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 extern "C" void Sky_ForceWeather(Sky* self, void* a2, bool a3, bool a4);
 
 // Attaches or clears the attachment flags.  src: reasoned name
-void Sky_SetWeatherExternal(Sky* self, void* apWeather, bool abOverride, bool abAccelerate)
+void Sky::SetWeatherExternal(void* apWeather, bool abOverride, bool abAccelerate)
 {
-    if (self->pCurrentWeather != NULL)
+    if (pCurrentWeather != NULL)
     {
         if (abOverride)
         {
-            self->pOverrideWeather = apWeather;
+            pOverrideWeather = apWeather;
         }
         else
         {
-            self->pDefaultWeather = apWeather;
+            pDefaultWeather = apWeather;
             BSTSingletonSDMBase_pinstanceS_PlayerRegionState->field48 = NULL;
-            self->pCurrentRegion = NULL;
+            pCurrentRegion = NULL;
         }
 
         if (!abAccelerate)
             return;
 
-        if (self->pLastWeather != NULL && (self->uiFlags & 8) == 0)
+        if (pLastWeather != NULL && (uiFlags & 8) == 0)
         {
-            self->uiFlags |= 8;
-            self->fAccelBeginPct = self->fCurrentWeatherPct;
+            uiFlags |= 8;
+            fAccelBeginPct = fCurrentWeatherPct;
             return;
         }
 
-        if (self->pLastWeather != NULL)
+        if (pLastWeather != NULL)
             return;
 
-        self->uiFlags &= ~8;
-        self->fAccelBeginPct = 0;
+        uiFlags &= ~8;
+        fAccelBeginPct = 0;
         return;
     }
 
-    Sky_ForceWeather(self, apWeather, abOverride, abAccelerate);
+    Sky_ForceWeather(this, apWeather, abOverride, abAccelerate);
 }
 }   // namespace ns_Sky_SetWeatherExternal
 
@@ -932,6 +934,7 @@ struct Sky
     unsigned int uiFlags;         // 0x394
 
     bool UsesFixedSource() const { return ((uiFlags >> 23) & 1) != 0; }
+    void UpdateFogFromTemplate();
 };
 
 void* Sky_GetCurrentRoomLightingTemplate(Sky* owner);
@@ -939,9 +942,9 @@ void* Sky_GetPreviousRoomLightingTemplate(Sky* owner);
 void Sky_GetFogValuesFromTemplate(Sky* owner, void* source, float* v0, float* v1, float* v2, float* v3,
                    float* v4, float* v5, float* v6, float* v7, float* v8);
 
-void Sky_UpdateFogFromTemplate(Sky* owner)
+void Sky::UpdateFogFromTemplate()
 {
-    if (!(owner->fLightingTransition <= 0.0f))
+    if (!(fLightingTransition <= 0.0f))
     {
         float from0 = 0.0f, to0 = 0.0f;
         float from1 = 0.0f, to1 = 0.0f;
@@ -953,40 +956,40 @@ void Sky_UpdateFogFromTemplate(Sky* owner)
         float from7 = 0.0f, to7 = 0.0f;
         float from8 = 0.0f, to8 = 0.0f;
 
-        Sky_GetFogValuesFromTemplate(owner, Sky_GetCurrentRoomLightingTemplate(owner), &to0, &to1, &to2, &to3, &to4, &to5, &to6, &to7, &to8);
+        Sky_GetFogValuesFromTemplate(this, Sky_GetCurrentRoomLightingTemplate(this), &to0, &to1, &to2, &to3, &to4, &to5, &to6, &to7, &to8);
 
-        if (owner->UsesFixedSource())
+        if (UsesFixedSource())
         {
-            from0 = owner->fixed0;
-            from1 = owner->fixed1;
-            from2 = owner->fixed2;
-            from3 = owner->fixed3;
-            from4 = owner->fixed4;
-            from5 = owner->fixed5;
-            from6 = owner->fPrevFogPower;
-            from7 = owner->fPrevFogClamp;
-            from8 = owner->fPrevFogHighDensityScale;
+            from0 = fixed0;
+            from1 = fixed1;
+            from2 = fixed2;
+            from3 = fixed3;
+            from4 = fixed4;
+            from5 = fixed5;
+            from6 = fPrevFogPower;
+            from7 = fPrevFogClamp;
+            from8 = fPrevFogHighDensityScale;
         }
         else
         {
-            Sky_GetFogValuesFromTemplate(owner, Sky_GetPreviousRoomLightingTemplate(owner), &from0, &from1, &from2, &from3, &from4, &from5, &from6,
+            Sky_GetFogValuesFromTemplate(this, Sky_GetPreviousRoomLightingTemplate(this), &from0, &from1, &from2, &from3, &from4, &from5, &from6,
                           &from7, &from8);
         }
 
-        owner->outPair[0] = (to0 - from0) * owner->fLightingTransition + from0;
-        owner->outPair[1] = (to1 - from1) * owner->fLightingTransition + from1;
-        owner->outQuad[0] = (to2 - from2) * owner->fLightingTransition + from2;
-        owner->outQuad[1] = (to3 - from3) * owner->fLightingTransition + from3;
-        owner->outQuad[2] = (to4 - from4) * owner->fLightingTransition + from4;
-        owner->outQuad[3] = (to5 - from5) * owner->fLightingTransition + from5;
-        owner->fFogPower = (to6 - from6) * owner->fLightingTransition + from6;
-        owner->fFogClamp = (to7 - from7) * owner->fLightingTransition + from7;
-        owner->fFogHighDensityScale = (to8 - from8) * owner->fLightingTransition + from8;
+        outPair[0] = (to0 - from0) * fLightingTransition + from0;
+        outPair[1] = (to1 - from1) * fLightingTransition + from1;
+        outQuad[0] = (to2 - from2) * fLightingTransition + from2;
+        outQuad[1] = (to3 - from3) * fLightingTransition + from3;
+        outQuad[2] = (to4 - from4) * fLightingTransition + from4;
+        outQuad[3] = (to5 - from5) * fLightingTransition + from5;
+        fFogPower = (to6 - from6) * fLightingTransition + from6;
+        fFogClamp = (to7 - from7) * fLightingTransition + from7;
+        fFogHighDensityScale = (to8 - from8) * fLightingTransition + from8;
     }
     else
     {
-        Sky_GetFogValuesFromTemplate(owner, Sky_GetCurrentRoomLightingTemplate(owner), &owner->outPair[0], &owner->outPair[1], &owner->outQuad[0], &owner->outQuad[1],
-                      &owner->outQuad[2], &owner->outQuad[3], &owner->fFogPower, &owner->fFogClamp, &owner->fFogHighDensityScale);
+        Sky_GetFogValuesFromTemplate(this, Sky_GetCurrentRoomLightingTemplate(this), &outPair[0], &outPair[1], &outQuad[0], &outQuad[1],
+                      &outQuad[2], &outQuad[3], &fFogPower, &fFogClamp, &fFogHighDensityScale);
     }
 }
 }   // namespace ns_Sky_UpdateFogFromTemplate
@@ -1360,6 +1363,7 @@ struct Sky {
     uint64_t unk30;
     uint64_t unk38;
     TESClimate* pCurrentClimate;
+    int32_t FindWeatherOfType(uint32_t value);
 };
 
 struct Player {
@@ -1396,7 +1400,7 @@ void* TESObjectCELL_GetSkyRegion(void* source);
 int32_t TESRegion_GetWeatherOfType(void* target, uint32_t value);
 int32_t TESWeatherList_GetWeatherOfType(TESWeatherList* target, uint32_t value);
 
-int32_t Sky_FindWeatherOfType(Sky* self, uint32_t value)
+int32_t Sky::FindWeatherOfType(uint32_t value)
 {
     void* found = 0;
     void* source = tes_2->source;
@@ -1406,7 +1410,7 @@ int32_t Sky_FindWeatherOfType(Sky* self, uint32_t value)
         found = BSTSingletonSDMBase_pinstanceS_PlayerRegionState->fallback;
     if (found)
         return TESRegion_GetWeatherOfType(found, value);
-    TESClimate* component = self->pCurrentClimate;
+    TESClimate* component = pCurrentClimate;
     if (component)
         return TESWeatherList_GetWeatherOfType(&component->weatherList, value);
     return 0;
@@ -2043,13 +2047,14 @@ struct Sky
 {
     char pad000[0x370];
     Node* pSkySoundList;  // 0x370
+    void StopPlayingAllWeatherSounds();
 };
 
 // Applies every record in the list, stopping at the first empty node.
 // src: reasoned name
-void Sky_StopPlayingAllWeatherSounds(Sky* self)
+void Sky::StopPlayingAllWeatherSounds()
 {
-    Node* node = self->pSkySoundList;
+    Node* node = pSkySoundList;
     while (node != NULL)
     {
         if (node->m_pFirst == NULL)
@@ -2416,6 +2421,7 @@ struct Sky
     uint8_t pad398[0x88];
     ReferenceEffect* spCurrentReferenceEffect;
     Object3* spLastReferenceEffect;
+    void FinishLoadGame(void* apArg2);
 };
 
 struct ReferenceEffect
@@ -2539,32 +2545,32 @@ void* Clouds_SetBaseTexturesFromWeather(void*, void*);
 void Sky_Update(void*, float);
 void* ProcessLists_AddTempEffect(void*, void*);
 
-void Sky_FinishLoadGame(Sky* apArg1, void* apArg2)
+void Sky::FinishLoadGame(void* apArg2)
 {
-    if (apArg1->spCurrentReferenceEffect != 0)
+    if (spCurrentReferenceEffect != 0)
     {
-        apArg1->spCurrentReferenceEffect->vf50(apArg2);
-        ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apArg1->spCurrentReferenceEffect);
+        spCurrentReferenceEffect->vf50(apArg2);
+        ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, spCurrentReferenceEffect);
     }
-    if (apArg1->spLastReferenceEffect != 0)
+    if (spLastReferenceEffect != 0)
     {
-        apArg1->spLastReferenceEffect->vf50(apArg2);
-        ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apArg1->spLastReferenceEffect);
+        spLastReferenceEffect->vf50(apArg2);
+        ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, spLastReferenceEffect);
     }
-    if (apArg1->pClouds != 0)
+    if (pClouds != 0)
     {
-        if (((unsigned int)(apArg1->eMode - 2)) <= 1)
+        if (((unsigned int)(eMode - 2)) <= 1)
         {
-            apArg1->pClouds->bForceUpdate = 1;
-            void* weather = apArg1->pLastWeather;
-            if (weather != 0 || (weather = apArg1->pCurrentWeather) != 0)
+            pClouds->bForceUpdate = 1;
+            void* weather = pLastWeather;
+            if (weather != 0 || (weather = pCurrentWeather) != 0)
             {
-                Clouds_SetBaseTexturesFromWeather(apArg1->pClouds, weather);
+                Clouds_SetBaseTexturesFromWeather(pClouds, weather);
             }
         }
     }
-    apArg1->uiFlags &= -0x400001;
-    Sky_Update(apArg1, 0.0f);
+    uiFlags &= -0x400001;
+    Sky_Update(this, 0.0f);
 }
 }   // namespace ns_Sky_FinishLoadGame
 
@@ -5265,9 +5271,10 @@ namespace ns_Sky_GetClouds {
 struct Sky {
     char m_pad_0x0[0x88];
     void* pClouds;
+    void* GetClouds();
 };
 
-void* Sky_GetClouds(Sky* self) { return self->pClouds; }
+void* Sky::GetClouds() { return pClouds; }
 }   // namespace ns_Sky_GetClouds
 
 // @f4 0x140658150
@@ -5516,13 +5523,14 @@ struct TESClimate
 {
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
+    void GetWeatherOfType();
 };
 
 void TESWeatherList_GetWeatherOfType(void*);
 
-void TESClimate_GetWeatherOfType(TESClimate* apArg1)
+void TESClimate::GetWeatherOfType()
 {
-    TESWeatherList_GetWeatherOfType(&apArg1->m50);
+    TESWeatherList_GetWeatherOfType(&m50);
 }
 }   // namespace ns_TESClimate_GetWeatherOfType
 

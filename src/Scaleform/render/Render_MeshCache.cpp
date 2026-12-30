@@ -2646,10 +2646,11 @@ struct MeshCacheItem
     int unk10;
     int unk14;
     int unk18;
+    int GetListType() const;
 };
-int Scaleform_Render_MeshCacheItem_GetListType(const MeshCacheItem* record)
+int MeshCacheItem::GetListType() const
 {
-    return record->unk18;
+    return unk18;
 }
 }   // namespace ns_Scaleform_Render_MeshCacheItem_GetListType
 
@@ -2677,10 +2678,11 @@ struct ComplexMeshVertexOutput
     int unk28;
     int unk2c;
     int AllocState;
+    int GetResult() const;
 };
-int Scaleform_Render_ComplexMeshVertexOutput_GetResult(const ComplexMeshVertexOutput* record)
+int ComplexMeshVertexOutput::GetResult() const
 {
-    return record->AllocState;
+    return AllocState;
 }
 }   // namespace ns_Scaleform_Render_ComplexMeshVertexOutput_GetResult
 
@@ -2716,6 +2718,7 @@ struct MeshCacheItem
 {
 	char pad00[0x10];
 	MeshCacheListSet* p10;
+    void GetUseStatus();
 };
 
 struct MeshCacheListSet
@@ -2737,9 +2740,9 @@ public:
 	virtual void V7(MeshCacheItem*);
 };
 
-void Scaleform_Render_MeshCacheItem_GetUseStatus(MeshCacheItem* apThis)
+void MeshCacheItem::GetUseStatus()
 {
-	apThis->p10->pCache->V7(apThis);
+	p10->pCache->V7(this);
 }
 }   // namespace ns_Scaleform_Render_MeshCacheItem_GetUseStatus
 
@@ -2767,21 +2770,22 @@ struct MeshStagingBuffer
     unsigned __int64 BufferSize;       // 0x08
     unsigned __int64 TotalPinnedSize;  // 0x10
     unsigned __int64 PinSizeLimit;     // 0x18
+    bool Initialize(MemoryHeap* pheap, unsigned __int64 size);
 };
 
-bool Scaleform_Render_MeshStagingBuffer_Initialize(MeshStagingBuffer* self, MemoryHeap* pheap, unsigned __int64 size)
+bool MeshStagingBuffer::Initialize(MemoryHeap* pheap, unsigned __int64 size)
 {
-    if (self->pBuffer != nullptr && size != self->BufferSize)
-        Scaleform_Render_MeshStagingBuffer_Reset(self);
+    if (pBuffer != nullptr && size != BufferSize)
+        Scaleform_Render_MeshStagingBuffer_Reset(this);
 
     unsigned char* buffer = pheap->vtable->Alloc_2(pheap, size, 0);
-    self->pBuffer = buffer;
+    pBuffer = buffer;
     if (buffer == nullptr)
         return false;
 
-    self->BufferSize = size;
-    self->PinSizeLimit = size >> 1;
-    self->TotalPinnedSize = 0;
+    BufferSize = size;
+    PinSizeLimit = size >> 1;
+    TotalPinnedSize = 0;
     return true;
 }
 }   // namespace ns_Scaleform_Render_MeshStagingBuffer_Initialize
@@ -2803,6 +2807,7 @@ struct MeshCacheItem
 {
 	char pad00[0x10];
 	MeshCacheListSet* p10;
+    void NotifyMeshRelease(unsigned __int64 auiArg1);
 };
 
 struct MeshCacheListSet
@@ -2825,9 +2830,9 @@ public:
 	virtual void V8(MeshCacheItem*, unsigned int, unsigned __int64);
 };
 
-void Scaleform_Render_MeshCacheItem_NotifyMeshRelease(MeshCacheItem* apThis, unsigned __int64 auiArg1)
+void MeshCacheItem::NotifyMeshRelease(unsigned __int64 auiArg1)
 {
-	apThis->p10->p0->V8(apThis, 0, auiArg1);
+	p10->p0->V8(this, 0, auiArg1);
 }
 }   // namespace ns_Scaleform_Render_MeshCacheItem_NotifyMeshRelease
 

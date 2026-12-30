@@ -87,12 +87,14 @@ public:
 	virtual void V5();
 	char pad08[0x50];
 	unsigned int ActionData_uiFlags;
+public:
+    void Check();
 };
 
-void CombatAnimation_Check(CombatAnimation* apThis)
+void CombatAnimation::Check()
 {
-	apThis->ActionData_uiFlags = 1;
-	apThis->V5();
+	ActionData_uiFlags = 1;
+	V5();
 }
 }   // namespace ns_CombatAnimation_Check
 
@@ -133,6 +135,8 @@ public:
 	TESObjectREFR* ActionData_spRef;
 	char pad10[0x38];
 	unsigned __int64 ActionData_pAnimObjIdle;
+public:
+    unsigned char ExecuteTween(unsigned __int64 auiArg1);
 };
 
 class TESObjectREFR
@@ -351,22 +355,22 @@ struct Localm18
 unsigned char Actor_SetupTweenerForNextIdleTargetLocAndOrient(TESObjectREFR*, unsigned __int64, unsigned __int64, void*);
 void Actor_ClearTweenerData(TESObjectREFR*);
 
-unsigned char CombatAnimation_ExecuteTween_NiPoint3(CombatAnimation* apThis, unsigned __int64 auiArg1)
+unsigned char CombatAnimation::ExecuteTween(unsigned __int64 auiArg1)
 {
 	Localm18 kLocalm18;
-	float r0 = apThis->ActionData_spRef->V199();
-	unsigned __int64 u482 = apThis->ActionData_pAnimObjIdle;
-	TESObjectREFR* v1 = apThis->ActionData_spRef;
+	float r0 = ActionData_spRef->V199();
+	unsigned __int64 u482 = ActionData_pAnimObjIdle;
+	TESObjectREFR* v1 = ActionData_spRef;
 	kLocalm18.f8 = r0;
 	kLocalm18.u0 = 0;
 	unsigned char setupTweenerForNextIdleTargetLocAndOrient = Actor_SetupTweenerForNextIdleTargetLocAndOrient(v1, u482, auiArg1, &kLocalm18);
 	if ((unsigned char)setupTweenerForNextIdleTargetLocAndOrient)
 	{
-	unsigned char r2 = apThis->V5();
+	unsigned char r2 = V5();
 	unsigned int v2 = (unsigned char)r2;
 	if (!(unsigned char)r2)
 	{
-	Actor_ClearTweenerData(apThis->ActionData_spRef);
+	Actor_ClearTweenerData(ActionData_spRef);
 	}
 	return (unsigned char)(unsigned char)v2;
 	}
@@ -384,14 +388,15 @@ struct CombatAnimation
 	unsigned __int64 ActionData_spRef;
 	char pad10[0x8];
 	unsigned __int64 ActionData_pAction;
+    void CanExecute();
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESIdleManager;
 void TESIdleManager_HasAction(unsigned __int64, unsigned __int64, unsigned __int64);
 
-void CombatAnimation_CanExecute(CombatAnimation* apThis)
+void CombatAnimation::CanExecute()
 {
-	TESIdleManager_HasAction(BSTSingletonSDMBase_pinstanceS_TESIdleManager, apThis->ActionData_spRef, apThis->ActionData_pAction);
+	TESIdleManager_HasAction(BSTSingletonSDMBase_pinstanceS_TESIdleManager, ActionData_spRef, ActionData_pAction);
 }
 }   // namespace ns_CombatAnimation_CanExecute
 
@@ -513,17 +518,18 @@ struct CombatAnimation
     Owner* ActionData_spRef;     // 0x08
     char pad010[0x60 - 0x10];
     Sub ClipData;          // 0x60
+    bool GetTranslation(Vector3* v);
 };
 
 bool CombatAnimation_LoadClipData(CombatAnimation* self);
 bool AnimationSystemUtils_GetAnimationTranslation(Sub* sub, Vector3* v);
 float TESObjectREFR_GetScale(Owner* owner);
 
-bool CombatAnimation_GetTranslation(CombatAnimation* self, Vector3* v)
+bool CombatAnimation::GetTranslation(Vector3* v)
 {
-    if (CombatAnimation_LoadClipData(self) && AnimationSystemUtils_GetAnimationTranslation(&self->ClipData, v))
+    if (CombatAnimation_LoadClipData(this) && AnimationSystemUtils_GetAnimationTranslation(&ClipData, v))
     {
-        float scale = TESObjectREFR_GetScale(self->ActionData_spRef);
+        float scale = TESObjectREFR_GetScale(ActionData_spRef);
         v->x *= scale;
         v->y *= scale;
         v->z *= scale;
@@ -1227,13 +1233,14 @@ struct CombatMovementAnimation
 {
 	char pad00[0xa0];
 	float fMovementDirection;
+    void Execute();
 };
 
 void CombatAnimation_ExecuteTween_float(CombatMovementAnimation*, float);
 
-void CombatMovementAnimation_Execute(CombatMovementAnimation* apThis)
+void CombatMovementAnimation::Execute()
 {
-	CombatAnimation_ExecuteTween_float(apThis, apThis->fMovementDirection);
+	CombatAnimation_ExecuteTween_float(this, fMovementDirection);
 }
 }   // namespace ns_CombatMovementAnimation_Execute
 
@@ -1728,15 +1735,16 @@ struct CombatAnimation {
 	uint32_t ClipData_iSize;		// 0x78
 	uint32_t unk7C;
 	uint32_t eState;	// 0x80
+    void SetEvent();
 };
 
-void CombatAnimation_SetEvent(CombatAnimation* self)
+void CombatAnimation::SetEvent()
 {
-	BSFixedString_operator_assign(&self->lock);
+	BSFixedString_operator_assign(&lock);
 
-	uint8_t* element = self->ClipData_pBuffer;
+	uint8_t* element = ClipData_pBuffer;
 	if (element != NULL) {
-		uint32_t count = self->ClipData_iSize;
+		uint32_t count = ClipData_iSize;
 		if (count != 0) {
 			uintptr_t remaining = count;
 			do {
@@ -1745,10 +1753,10 @@ void CombatAnimation_SetEvent(CombatAnimation* self)
 				--remaining;
 			} while (remaining != 0);
 		}
-		self->ClipData_iSize = 0;
-		self->eState = 0;
+		ClipData_iSize = 0;
+		eState = 0;
 	} else {
-		self->eState = 0;
+		eState = 0;
 	}
 }
 }   // namespace ns_CombatAnimation_SetEvent

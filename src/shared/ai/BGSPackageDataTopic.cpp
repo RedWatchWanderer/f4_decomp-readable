@@ -166,13 +166,14 @@ struct BGSPackageDataTopic
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void GetTopicInfo();
 };
 
 void BGSTopicSubtypeUnion_GetTopicInfo(void*);
 
-void BGSPackageDataTopic_GetTopicInfo(BGSPackageDataTopic* apArg1)
+void BGSPackageDataTopic::GetTopicInfo()
 {
-    BGSTopicSubtypeUnion_GetTopicInfo(&apArg1->m10);
+    BGSTopicSubtypeUnion_GetTopicInfo(&m10);
 }
 }   // namespace ns_BGSPackageDataTopic_GetTopicInfo
 

@@ -412,30 +412,32 @@ public:
 	unsigned int uiStreamerPriority;
 	char pad1a8[0x1];
 	unsigned char bReadThroughStreamer;
+public:
+    void EnableReadThroughStreamer(unsigned char auiArg1, unsigned int auiArg2);
 };
 
 extern unsigned int NiFile_ms_iSeekSet;
 unsigned char BSSystemFileStreamer_QEnabled();
 void BSSystemFileStreamer_GetIDForPath_char(void*, void*);
 
-void BSFile_EnableReadThroughStreamer(BSFile* apThis, unsigned char auiArg1, unsigned int auiArg2)
+void BSFile::EnableReadThroughStreamer(unsigned char auiArg1, unsigned int auiArg2)
 {
-	apThis->uiStreamerPriority = (unsigned int)auiArg2;
-	if ((unsigned char)auiArg1 != apThis->bReadThroughStreamer)
+	uiStreamerPriority = (unsigned int)auiArg2;
+	if ((unsigned char)auiArg1 != bReadThroughStreamer)
 	{
 	if (!(unsigned char)auiArg1)
 	{
-	apThis->V7(apThis->m_uiCurrentFilePos, NiFile_ms_iSeekSet);
-	apThis->bReadThroughStreamer = (unsigned char)((unsigned char)auiArg1);
+	V7(m_uiCurrentFilePos, NiFile_ms_iSeekSet);
+	bReadThroughStreamer = (unsigned char)((unsigned char)auiArg1);
 	return;
 	}
-	if (!apThis->m_eMode)
+	if (!m_eMode)
 	{
 	unsigned char enabled = BSSystemFileStreamer_QEnabled();
 	if ((unsigned char)enabled)
 	{
-	BSSystemFileStreamer_GetIDForPath_char(&apThis->PathID, &apThis->k6c);
-	apThis->bReadThroughStreamer = (unsigned char)((unsigned char)auiArg1);
+	BSSystemFileStreamer_GetIDForPath_char(&PathID, &k6c);
+	bReadThroughStreamer = (unsigned char)((unsigned char)auiArg1);
 	}
 	}
 	}
@@ -1312,6 +1314,7 @@ struct BSFile
 	ID PathID;
 	unsigned char BasePageOffset;
 	unsigned char bReadThroughStreamer;
+    unsigned char Prefetch(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3);
 };
 
 unsigned char BSSystemFileStreamer_QEnabled();
@@ -1319,20 +1322,20 @@ void BSFile_PageCache_PrefetchAt(unsigned __int64, void*, unsigned int, void*, u
 unsigned char BSSystemFileStreamer_RequestAt(void*, void*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 void BSSystemFileStreamer_Signal();
 
-unsigned char BSFile_Prefetch(BSFile* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
+unsigned char BSFile::Prefetch(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
 {
 	unsigned char enabled = BSSystemFileStreamer_QEnabled();
 	if ((unsigned char)enabled)
 	{
-	if (apThis->bReadThroughStreamer)
+	if (bReadThroughStreamer)
 	{
-	unsigned __int64 u1982 = apThis->spPageCache;
+	unsigned __int64 u1982 = spPageCache;
 	if (u1982)
 	{
-	BSFile_PageCache_PrefetchAt(u1982, &apThis->m_kSystemFile, apThis->BasePageOffset, &apThis->PathID, auiArg2, auiArg1, (unsigned int)auiArg3);
+	BSFile_PageCache_PrefetchAt(u1982, &m_kSystemFile, BasePageOffset, &PathID, auiArg2, auiArg1, (unsigned int)auiArg3);
 	return 1;
 	}
-	unsigned char requestAt = BSSystemFileStreamer_RequestAt(&apThis->m_kSystemFile, &apThis->PathID, auiArg2, auiArg1, (unsigned int)auiArg3, 0);
+	unsigned char requestAt = BSSystemFileStreamer_RequestAt(&m_kSystemFile, &PathID, auiArg2, auiArg1, (unsigned int)auiArg3, 0);
 	unsigned int v1 = (unsigned char)requestAt;
 	if ((unsigned char)requestAt)
 	{
@@ -1537,15 +1540,16 @@ struct BSFile
 	unsigned __int64 m_uiBufferAllocSize;
 	char pad18[0x18];
 	unsigned __int64 m_pBuffer;
+    void AllocateBuffer(unsigned __int64 auiArg1);
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSFile_AllocateBuffer(BSFile* apThis, unsigned __int64 auiArg1)
+void BSFile::AllocateBuffer(unsigned __int64 auiArg1)
 {
-	unsigned __int64 u302 = apThis->m_pBuffer;
+	unsigned __int64 u302 = m_pBuffer;
 	if (u302)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -1553,9 +1557,9 @@ void BSFile_AllocateBuffer(BSFile* apThis, unsigned __int64 auiArg1)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u302, false);
-	apThis->m_pBuffer = 0;
+	m_pBuffer = 0;
 	}
-	apThis->m_uiBufferAllocSize = auiArg1;
+	m_uiBufferAllocSize = auiArg1;
 	if (auiArg1)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -1563,7 +1567,7 @@ void BSFile_AllocateBuffer(BSFile* apThis, unsigned __int64 auiArg1)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned __int64 r3 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(auiArg1, 0, false);
-	apThis->m_pBuffer = r3;
+	m_pBuffer = r3;
 	}
 }
 }   // namespace ns_BSFile_AllocateBuffer

@@ -211,34 +211,35 @@ struct MovieImpl
 	unsigned __int64 u18;
 	char pad20[0x2fb8];
 	unsigned __int64 u2fd8;
+    void SetASMovieRoot(unsigned __int64 auiArg1);
 };
 
 void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 
-void Scaleform_GFx_MovieImpl_SetASMovieRoot(MovieImpl* apThis, unsigned __int64 auiArg1)
+void MovieImpl::SetASMovieRoot(unsigned __int64 auiArg1)
 {
 	if (auiArg1)
 	{
 	Scaleform_RefCountImpl_AddRef(auiArg1);
 	}
-	unsigned __int64 u2fd82 = apThis->u2fd8;
+	unsigned __int64 u2fd82 = u2fd8;
 	if (u2fd82)
 	{
 	Scaleform_RefCountImpl_Release(u2fd82);
 	}
-	apThis->u2fd8 = auiArg1;
+	u2fd8 = auiArg1;
 	if (auiArg1)
 	{
 	Scaleform_RefCountImpl_AddRef(auiArg1);
 	}
-	unsigned __int64 u182 = apThis->u18;
+	unsigned __int64 u182 = u18;
 	if (u182)
 	{
 	Scaleform_RefCountImpl_Release(u182);
 	}
-	unsigned __int64 u2fd83 = apThis->u2fd8;
-	apThis->u18 = u2fd83;
+	unsigned __int64 u2fd83 = u2fd8;
+	u18 = u2fd83;
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetASMovieRoot
 
@@ -258,12 +259,13 @@ struct Color
 {
     uint8_t unk00[0x3];
     uint8_t value; // 0x03
+    void SetAlpha(uint8_t value);
 };
 
 // Sets the 8-bit field at offset 0x3.
-void Scaleform_Render_Color_SetAlpha(Color* object, uint8_t value)
+void Color::SetAlpha(uint8_t value)
 {
-    object->value = value;
+    this->value = value;
 }
 }   // namespace ns_Scaleform_Render_Color_SetAlpha
 
@@ -425,14 +427,15 @@ struct Color
 	unsigned char u1;
 	unsigned char u2;
 	unsigned char u3;
+    void SetColor(unsigned char auiArg1, unsigned char auiArg2, unsigned char auiArg3, unsigned char auiArg4);
 };
 
-void Scaleform_Render_Color_SetColor_uchar(Color* apThis, unsigned char auiArg1, unsigned char auiArg2, unsigned char auiArg3, unsigned char auiArg4)
+void Color::SetColor(unsigned char auiArg1, unsigned char auiArg2, unsigned char auiArg3, unsigned char auiArg4)
 {
-	apThis->u2 = (unsigned char)auiArg1;
-	apThis->u1 = (unsigned char)auiArg2;
-	apThis->u3 = (unsigned char)((unsigned char)auiArg4);
-	apThis->u0 = (unsigned char)auiArg3;
+	u2 = (unsigned char)auiArg1;
+	u1 = (unsigned char)auiArg2;
+	u3 = (unsigned char)((unsigned char)auiArg4);
+	u0 = (unsigned char)auiArg3;
 }
 }   // namespace ns_Scaleform_Render_Color_SetColor_uchar
 
@@ -679,9 +682,10 @@ struct ASMovieRootBase {
 struct Movie {
     char m_pad[0x18];
     ASMovieRootBase* pASMovieRoot;
+    void SetExternalInterfaceRetVal();
 };
 
-void Scaleform_GFx_Movie_SetExternalInterfaceRetVal(Movie* self) { self->pASMovieRoot->target(); }
+void Movie::SetExternalInterfaceRetVal() { pASMovieRoot->target(); }
 }   // namespace ns_Scaleform_GFx_Movie_SetExternalInterfaceRetVal
 
 // @f4 0x142109420
@@ -765,13 +769,14 @@ struct MovieImpl
 {
     uint8_t pad0[0x2230];
     unsigned char m2230; // +0x2230
+    void SetKeyboardListener();
 };
 
 void Scaleform_GFx_KeyboardState_SetListener(void*);
 
-void Scaleform_GFx_MovieImpl_SetKeyboardListener(MovieImpl* apArg1)
+void MovieImpl::SetKeyboardListener()
 {
-    Scaleform_GFx_KeyboardState_SetListener(&apArg1->m2230);
+    Scaleform_GFx_KeyboardState_SetListener(&m2230);
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetKeyboardListener
 
@@ -850,6 +855,7 @@ struct MovieImpl
     Slot slots[15];  // 2958
     uint8_t unk2ef8[0x5c];
     uint8_t slotIndex[16];     // 2f54
+    void SetModalClip(Sprite* source, uint32_t index);
 };
 
 void Scaleform_GFx_CharacterHandle_dtor(void* block);
@@ -868,9 +874,9 @@ static inline void Release(CharacterHandle* block)
     }
 }
 
-void Scaleform_GFx_MovieImpl_SetModalClip(MovieImpl* owner, Sprite* source, uint32_t index)
+void MovieImpl::SetModalClip(Sprite* source, uint32_t index)
 {
-    Slot* slot = &owner->slots[owner->slotIndex[index]];
+    Slot* slot = &slots[slotIndex[index]];
     if (source == 0)
     {
         Release(slot->block);
@@ -1591,9 +1597,10 @@ struct ASMovieRootBase {
 struct Movie {
     char m_pad[0x18];
     ASMovieRootBase* pASMovieRoot;
+    void SetVariable();
 };
 
-void Scaleform_GFx_Movie_SetVariable(Movie* self) { self->pASMovieRoot->target(); }
+void Movie::SetVariable() { pASMovieRoot->target(); }
 }   // namespace ns_Scaleform_GFx_Movie_SetVariable
 
 // @f4 0x14210a1f0
@@ -1727,9 +1734,10 @@ struct ASMovieRootBase {
 struct Movie {
     char m_pad[0x18];
     ASMovieRootBase* pASMovieRoot;
+    void SetVariableArraySize();
 };
 
-void Scaleform_GFx_Movie_SetVariableArraySize(Movie* self) { self->pASMovieRoot->target(); }
+void Movie::SetVariableArraySize() { pASMovieRoot->target(); }
 }   // namespace ns_Scaleform_GFx_Movie_SetVariableArraySize
 
 // @f4 0x14210a210
@@ -2269,16 +2277,17 @@ struct MovieImpl
     uint8_t unknown000[0x2928];
     Element** elements;
     uint64_t IntervalTimers_Data_Size;
+    void ShutdownTimers();
 };
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_ASIntervalTimerIntf(Element*** array, Element*** begin, uint32_t flags);
 
-void Scaleform_GFx_MovieImpl_ShutdownTimers(MovieImpl* object)
+void MovieImpl::ShutdownTimers()
 {
-    uint64_t count = object->IntervalTimers_Data_Size;
+    uint64_t count = IntervalTimers_Data_Size;
     for (uint64_t index = 0; index < count; ++index)
-        object->elements[index]->unknown020();
-    Scaleform_ArrayDataBase_ResizeNoConstruct_ASIntervalTimerIntf(&object->elements, &object->elements, 0);
+        elements[index]->unknown020();
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ASIntervalTimerIntf(&elements, &elements, 0);
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_ShutdownTimers
 
@@ -2404,6 +2413,7 @@ struct Value {
     uint32_t Type;
     uint32_t pad0c;
     void* mValue;
+    String_14210ab00* ToStringW(String_14210ab00* result, void* context);
 };
 
 StringRef_14210ab00* Scaleform_GFx_Value_ToString(Value* value, StringRef_14210ab00* out, void* context);
@@ -2411,16 +2421,16 @@ void Scaleform_UTF8Util_DecodeString(String_14210ab00* out, const char* text, in
 void Scaleform_SFwcscpy(String_14210ab00* out, void* context, void* object);
 
 // src: reasoned
-String_14210ab00* Scaleform_GFx_Value_ToStringW(Value* self, String_14210ab00* result, void* context) {
-    if ((self->Type & 0x8f) != 7) {
+String_14210ab00* Value::ToStringW(String_14210ab00* result, void* context) {
+    if ((Type & 0x8f) != 7) {
         StringRef_14210ab00 temp;
-        Scaleform_UTF8Util_DecodeString(result, Scaleform_GFx_Value_ToString(self, &temp, context)->Node()->text, -1);
+        Scaleform_UTF8Util_DecodeString(result, Scaleform_GFx_Value_ToString(this, &temp, context)->Node()->text, -1);
         StringNode_14210ab00* node = temp.Node();
         long previous = _InterlockedExchangeAdd(&node->refCount, -1);
         uint32_t newCount = (uint32_t)(previous - 1);
         if (newCount == 0) Scaleform_Memory_pGlobalHeap->Free(node);
     } else {
-        Scaleform_SFwcscpy(result, context, self->mValue);
+        Scaleform_SFwcscpy(result, context, mValue);
     }
     return result;
 }
@@ -2459,6 +2469,7 @@ struct MovieImpl {
     uint32_t flags;            // +0x2f84
     char pad2f88[0x2f98 - 0x2f88];
     EntryTable table;          // +0x2f98
+    void UnregisterFonts(void* key);
 };
 
 extern "C" void Scaleform_ArrayBase_RemoveAt_FontDesc(EntryTable* table, uint64_t index);
@@ -2472,21 +2483,21 @@ static __forceinline Node* NodeFromLink(void* link)
 
 // Removes every table entry with the key, then notifies the list.
 // src: reasoned name
-void Scaleform_GFx_MovieImpl_UnregisterFonts(MovieImpl* self, void* key)
+void MovieImpl::UnregisterFonts(void* key)
 {
     uint64_t index = 0;
-    while (index < self->table.count) {
-        if (self->table.data[index].pMovieDef == key) {
-            Scaleform_ArrayBase_RemoveAt_FontDesc(&self->table, index);
+    while (index < table.count) {
+        if (table.data[index].pMovieDef == key) {
+            Scaleform_ArrayBase_RemoveAt_FontDesc(&table, index);
             continue;
         }
         ++index;
     }
 
-    for (Node* node = self->head.next; node != NodeFromLink(&self->head.link); node = node->next)
+    for (Node* node = head.next; node != NodeFromLink(&head.link); node = node->next)
         Scaleform_GFx_FontManager_CleanCacheFor(node->payload, key);
 
-    self->flags |= 2;
+    flags |= 2;
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_UnregisterFonts
 
@@ -2632,18 +2643,19 @@ struct MovieImpl {
     uint8_t unk0000[0x3128];
     IndirectTransPair* MovieLevels_Data_Data;
     uint64_t MovieLevels_Data_Size;
+    void UpdateTransformParent(void* key, void* source);
 };
 
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(void* source);
 void Scaleform_Render_ContextImpl_Entry_destroyHelper(void* object);
 
-void Scaleform_GFx_MovieImpl_UpdateTransformParent(MovieImpl* owner, void* key, void* source)
+void MovieImpl::UpdateTransformParent(void* key, void* source)
 {
-    uint64_t count = owner->MovieLevels_Data_Size;
+    uint64_t count = MovieLevels_Data_Size;
     void* newObject = 0;
     uint64_t index = 0;
     if (count != 0) {
-        IndirectTransPair* entries = owner->MovieLevels_Data_Data;
+        IndirectTransPair* entries = MovieLevels_Data_Data;
         do {
             if (entries[index].Obj == key) {
                 IndirectTransPair* entry = &entries[index];

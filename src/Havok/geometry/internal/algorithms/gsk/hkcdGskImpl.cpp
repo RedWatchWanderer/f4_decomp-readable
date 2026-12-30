@@ -1644,10 +1644,11 @@ struct hkcdCvxCvxDistByHeuristicSamplingSample
     hkcdVertex m_vertexAinA;
     hkcdVertex m_vertexBinB;
     hkVector4f m_separatingNormalA;
+    void performSample(const ShapeInterface* shapeInterface, const void* shapeA, const void* shapeB, const Transform& aTb, const hkVector4f& direction);
 };
 
 // src: PC_PDB_2019 0x141801c80
-void hkcdCvxCvxDistByHeuristicSamplingSample_performSample(hkcdCvxCvxDistByHeuristicSamplingSample* self, const ShapeInterface* shapeInterface, const void* shapeA,
+void hkcdCvxCvxDistByHeuristicSamplingSample::performSample(const ShapeInterface* shapeInterface, const void* shapeA,
                    const void* shapeB, const Transform& aTb, const hkVector4f& direction)
 {
     hkVector4f negDir;
@@ -1661,12 +1662,12 @@ void hkcdCvxCvxDistByHeuristicSamplingSample_performSample(hkcdCvxCvxDistByHeuri
     __m128 xySum = _mm_add_ps(_mm_shuffle_ps(x2, x2, _MM_SHUFFLE(1, 1, 1, 1)), _mm_shuffle_ps(x2, x2, _MM_SHUFFLE(0, 0, 0, 0)));
     __m128 z = _mm_shuffle_ps(x2, x2, _MM_SHUFFLE(2, 2, 2, 2));
     __m128 dist = _mm_add_ps(z, xySum);
-    __m128 w = _mm_shuffle_ps(self->m_separatingNormalA.m_quad, self->m_separatingNormalA.m_quad, _MM_SHUFFLE(3, 3, 3, 3));
+    __m128 w = _mm_shuffle_ps(m_separatingNormalA.m_quad, m_separatingNormalA.m_quad, _MM_SHUFFLE(3, 3, 3, 3));
     if (_mm_ucomigt_ss(dist, w))
     {
-        self->m_separatingNormalA.m_quad = _mm_shuffle_ps(direction.m_quad, _mm_unpackhi_ps(direction.m_quad, dist), _MM_SHUFFLE(3, 0, 1, 0));
-        self->m_vertexAinA = vertexAinA;
-        self->m_vertexBinB = vertexBinB;
+        m_separatingNormalA.m_quad = _mm_shuffle_ps(direction.m_quad, _mm_unpackhi_ps(direction.m_quad, dist), _MM_SHUFFLE(3, 0, 1, 0));
+        m_vertexAinA = vertexAinA;
+        m_vertexBinB = vertexBinB;
     }
 }
 }   // namespace ns_hkcdCvxCvxDistByHeuristicSamplingSample_performSample

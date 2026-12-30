@@ -10,13 +10,14 @@ struct InteractiveObject
     unsigned char m6a; // +0x6a
     uint8_t pad6b[0x4d];
     unsigned int mFlags; // +0xb8
+    void ModifyOptimizedPlayListLocal();
 };
 
 int Scaleform_GFx_InteractiveObject_AddToOptimizedPlayList(void*);
 
-void Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Button(InteractiveObject* apArg1)
+void InteractiveObject::ModifyOptimizedPlayListLocal()
 {
-    unsigned int flags = apArg1->mFlags;
+    unsigned int flags = mFlags;
     unsigned char isOptimized;
     if (((uint8_t)(flags >> 21) & 1) != 0)
     {
@@ -33,7 +34,7 @@ void Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Button(Interac
     }
     if ((flags & 0xc) == 0)
     {
-        uint8_t stateBits = apArg1->m6a;
+        uint8_t stateBits = m6a;
         stateBits >>= 6;
         stateBits = (uint8_t)~stateBits;
         if ((stateBits & 1) != 0)
@@ -41,10 +42,10 @@ void Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Button(Interac
             switch ((int)(isOptimized == 0))
             {
             case 1:
-                Scaleform_GFx_InteractiveObject_AddToOptimizedPlayList(apArg1);
+                Scaleform_GFx_InteractiveObject_AddToOptimizedPlayList(this);
                 break;
             case -1:
-                apArg1->mFlags = apArg1->mFlags | 0x400000u;
+                mFlags = mFlags | 0x400000u;
                 break;
             }
             return;
@@ -52,7 +53,7 @@ void Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Button(Interac
     }
     if (isOptimized != 0)
     {
-        apArg1->mFlags = apArg1->mFlags | 0x400000u;
+        mFlags = mFlags | 0x400000u;
     }
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Button
@@ -1165,13 +1166,14 @@ struct Button
     uint8_t unknown000[16][4];
     uint8_t unknown040[0x2d];
     uint8_t unknown06d;
+    void CreateCharacters();
 };
 
-void Scaleform_GFx_Button_CreateCharacters(Button* object)
+void Button::CreateCharacters()
 {
-    if (object->unknown06d)
+    if (unknown06d)
     {
-        CharacterObject* character = (CharacterObject*)&object->unknown000[object->unknown06d];
+        CharacterObject* character = (CharacterObject*)&unknown000[unknown06d];
         CharacterState* state = character->unknown018();
         state->unknown0b0();
     }
@@ -3901,17 +3903,18 @@ struct Button
     uint8_t index;
     uint8_t unk6e[0x168 - 0x6e];
     uint32_t value;
+    void SwitchState();
 };
 
-void Scaleform_GFx_Button_SwitchState(Button *holder)
+void Button::SwitchState()
 {
-    uint8_t index = holder->index;
+    uint8_t index = this->index;
     if (index)
     {
         uint64_t slotIndex = index;
-        Object *object = (Object *)((uint8_t *)holder + slotIndex * 4);
+        Object *object = (Object *)((uint8_t *)this + slotIndex * 4);
         Result *result = object->unk18();
-        result->unkc8(holder->value);
+        result->unkc8(value);
     }
 }
 }   // namespace ns_Scaleform_GFx_Button_SwitchState

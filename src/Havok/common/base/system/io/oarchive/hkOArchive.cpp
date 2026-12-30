@@ -139,11 +139,13 @@ class hkOArchive
 {
 public:
     void writeArrayGeneric(void const *, int, int);
+public:
+    void write16(uint16_t value);
 };
 
-void hkOArchive_write16(hkOArchive* archive, uint16_t value)
+void hkOArchive::write16(uint16_t value)
 {
-    archive->writeArrayGeneric(&value, 2, 1);
+    writeArrayGeneric(&value, 2, 1);
 }
 }   // namespace ns_hkOArchive_write16
 
@@ -155,11 +157,13 @@ class hkOArchive
 {
 public:
     void writeArrayGeneric(void const *, int, int);
+public:
+    void write16u(uint16_t value);
 };
 
-void hkOArchive_write16u(hkOArchive* archive, uint16_t value)
+void hkOArchive::write16u(uint16_t value)
 {
-    archive->writeArrayGeneric(&value, 2, 1);
+    writeArrayGeneric(&value, 2, 1);
 }
 }   // namespace ns_hkOArchive_write16u
 
@@ -171,11 +175,13 @@ class hkOArchive
 {
 public:
     void writeArrayGeneric(void const * data, int count, int size);
+public:
+    void write32(int value);
 };
 
-void hkOArchive_write32(hkOArchive * object, int value)
+void hkOArchive::write32(int value)
 {
-    object->writeArrayGeneric(&value, 4, 1);
+    writeArrayGeneric(&value, 4, 1);
 }
 }   // namespace ns_hkOArchive_write32
 
@@ -187,11 +193,13 @@ class hkOArchive
 {
 public:
     void writeArrayGeneric(void const * data, int count, int size);
+public:
+    void write32u(int value);
 };
 
-void hkOArchive_write32u(hkOArchive * object, int value)
+void hkOArchive::write32u(int value)
 {
-    object->writeArrayGeneric(&value, 4, 1);
+    writeArrayGeneric(&value, 4, 1);
 }
 }   // namespace ns_hkOArchive_write32u
 
@@ -406,6 +414,7 @@ struct hkOArchive
 {
     uint8_t pad0[0x10];
     hkStreamWriter* m10; // +0x10
+    void writeRaw();
 };
 
 struct hkStreamWriter
@@ -419,9 +428,9 @@ struct hkStreamWriter
 };
 
 
-void hkOArchive_writeRaw(hkOArchive* apArg1)
+void hkOArchive::writeRaw()
 {
-    apArg1->m10->vf5();
+    m10->vf5();
 }
 }   // namespace ns_hkOArchive_writeRaw
 

@@ -155,6 +155,7 @@ struct hkObjectResource
 {
     uint8_t pad0[0x20];
     void* m_classRegistry; // +0x20
+    void setClassNameRegistry(void* apArg2);
 };
 
 struct HkReferencedObject
@@ -203,18 +204,18 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkObjectResource_setClassNameRegistry(hkObjectResource* apArg1, void* apArg2)
+void hkObjectResource::setClassNameRegistry(void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->m_classRegistry)
+    if (m_classRegistry)
     {
-        auto t1 = apArg1->m_classRegistry;
+        auto t1 = m_classRegistry;
         HkRemoveReference(t1);
     }
-    apArg1->m_classRegistry = apArg2;
+    m_classRegistry = apArg2;
 }
 }   // namespace ns_hkObjectResource_setClassNameRegistry
 
@@ -226,6 +227,7 @@ struct hkObjectResource
 {
     uint8_t pad0[0x28];
     void* m_typeRegistry;
+    void setTypeInfoRegistry(void* apArg2);
 };
 
 struct HkReferencedObject
@@ -272,17 +274,17 @@ static inline void HkRemoveReference(void* __restrict p)
     }
 }
 
-void hkObjectResource_setTypeInfoRegistry(hkObjectResource* apArg1, void* apArg2)
+void hkObjectResource::setTypeInfoRegistry(void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->m_typeRegistry)
+    if (m_typeRegistry)
     {
-        HkRemoveReference(apArg1->m_typeRegistry);
+        HkRemoveReference(m_typeRegistry);
     }
-    apArg1->m_typeRegistry = apArg2;
+    m_typeRegistry = apArg2;
 }
 }   // namespace ns_hkObjectResource_setTypeInfoRegistry
 

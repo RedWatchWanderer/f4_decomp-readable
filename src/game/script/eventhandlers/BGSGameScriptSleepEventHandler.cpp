@@ -118,15 +118,16 @@ struct SleepEventHandler
 {
     uint8_t unknown000[8];
     uint8_t unknown008;
+    void RegisterForAllGameEvents();
 };
 
 void TESObjectREFR_Events_RegisterForSleepStartEvent(SleepEventHandler* object);
 void TESObjectREFR_Events_RegisterForSleepStopEvent(uint8_t* field);
 
-void GameScript_SleepEventHandler_RegisterForAllGameEvents(SleepEventHandler* object)
+void SleepEventHandler::RegisterForAllGameEvents()
 {
-    TESObjectREFR_Events_RegisterForSleepStartEvent(object);
-    TESObjectREFR_Events_RegisterForSleepStopEvent(object ? &object->unknown008 : nullptr);
+    TESObjectREFR_Events_RegisterForSleepStartEvent(this);
+    TESObjectREFR_Events_RegisterForSleepStopEvent(this ? &unknown008 : nullptr);
 }
 }   // namespace ns_GameScript_SleepEventHandler_RegisterForAllGameEvents
 
@@ -136,15 +137,16 @@ struct SleepEventHandler
 {
     uint8_t unknown000[8];
     uint8_t unknown008;
+    void UnregisterForAllGameEvents();
 };
 
 void TESObjectREFR_Events_UnregisterForSleepStartEvent(SleepEventHandler* object);
 void TESObjectREFR_Events_UnregisterForSleepStopEvent(uint8_t* field);
 
-void GameScript_SleepEventHandler_UnregisterForAllGameEvents(SleepEventHandler* object)
+void SleepEventHandler::UnregisterForAllGameEvents()
 {
-    TESObjectREFR_Events_UnregisterForSleepStartEvent(object);
-    TESObjectREFR_Events_UnregisterForSleepStopEvent(object ? &object->unknown008 : nullptr);
+    TESObjectREFR_Events_UnregisterForSleepStartEvent(this);
+    TESObjectREFR_Events_UnregisterForSleepStopEvent(this ? &unknown008 : nullptr);
 }
 }   // namespace ns_GameScript_SleepEventHandler_UnregisterForAllGameEvents
 
@@ -156,13 +158,14 @@ struct SleepEventHandler
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
+    void DropAllRunningData();
 };
 
 void GameScript_Internal_BroadcastEventManager_DropAllRunningData(void*);
 
-void GameScript_SleepEventHandler_DropAllRunningData(SleepEventHandler* apArg1)
+void SleepEventHandler::DropAllRunningData()
 {
-    GameScript_Internal_BroadcastEventManager_DropAllRunningData(&apArg1->m20);
+    GameScript_Internal_BroadcastEventManager_DropAllRunningData(&m20);
 }
 }   // namespace ns_GameScript_SleepEventHandler_DropAllRunningData
 
@@ -174,13 +177,14 @@ struct SleepEventHandler
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
+    void SaveGame();
 };
 
 void GameScript_Internal_BroadcastEventManager_SaveGame(void*);
 
-void GameScript_SleepEventHandler_SaveGame(SleepEventHandler* apArg1)
+void SleepEventHandler::SaveGame()
 {
-    GameScript_Internal_BroadcastEventManager_SaveGame(&apArg1->m20);
+    GameScript_Internal_BroadcastEventManager_SaveGame(&m20);
 }
 }   // namespace ns_GameScript_SleepEventHandler_SaveGame
 
@@ -193,14 +197,15 @@ struct SleepEventHandler
 	char pad00[0x18];
 	unsigned __int64 spVM;
 	Member20_Object k20;
+    void LoadGame(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3);
 };
 
 extern char str_sleep[];
 void GameScript_Internal_BroadcastEventManager_LoadGame(void*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
 
-void GameScript_SleepEventHandler_LoadGame(SleepEventHandler* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+void SleepEventHandler::LoadGame(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
-	GameScript_Internal_BroadcastEventManager_LoadGame(&apThis->k20, auiArg1, auiArg2, auiArg3, str_sleep, apThis->spVM);
+	GameScript_Internal_BroadcastEventManager_LoadGame(&k20, auiArg1, auiArg2, auiArg3, str_sleep, spVM);
 }
 }   // namespace ns_GameScript_SleepEventHandler_LoadGame
 
@@ -212,13 +217,14 @@ struct SleepEventHandler
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
+    void RegisterObjForEvents();
 };
 
 void GameScript_Internal_BroadcastEventManager_Register(void*);
 
-void GameScript_SleepEventHandler_RegisterObjForEvents(SleepEventHandler* apArg1)
+void SleepEventHandler::RegisterObjForEvents()
 {
-    GameScript_Internal_BroadcastEventManager_Register(&apArg1->m20);
+    GameScript_Internal_BroadcastEventManager_Register(&m20);
 }
 }   // namespace ns_GameScript_SleepEventHandler_RegisterObjForEvents
 
@@ -230,13 +236,14 @@ struct SleepEventHandler
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
+    void UnregisterObjForEvents();
 };
 
 void GameScript_Internal_BroadcastEventManager_Unregister(void*);
 
-void GameScript_SleepEventHandler_UnregisterObjForEvents(SleepEventHandler* apArg1)
+void SleepEventHandler::UnregisterObjForEvents()
 {
-    GameScript_Internal_BroadcastEventManager_Unregister(&apArg1->m20);
+    GameScript_Internal_BroadcastEventManager_Unregister(&m20);
 }
 }   // namespace ns_GameScript_SleepEventHandler_UnregisterObjForEvents
 
@@ -292,6 +299,7 @@ struct SleepEventHandler
     uint64_t unk10;
     uint64_t spVM;
     BroadcastEventManager EventManager;
+    void DumpEventInformationToLog(void* context, uint64_t aObject, uint64_t aScriptName, void* arLogger);
 };
 
 extern "C" void BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(Local* local, const char* source, void* context, uint64_t arg4);
@@ -301,7 +309,7 @@ extern "C" void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void* a
 extern "C" void BSScript_ICachedErrorMessage_dtor(CachedError* cached);
 extern "C" void GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog(BroadcastEventManager* part, const char* message, const char* name, uint64_t arg3, uint64_t arg4, void* arg5);
 
-void GameScript_SleepEventHandler_DumpEventInformationToLog(SleepEventHandler* object, void* context, uint64_t aObject, uint64_t aScriptName, void* arLogger)
+void SleepEventHandler::DumpEventInformationToLog(void* context, uint64_t aObject, uint64_t aScriptName, void* arLogger)
 {
     Local local;
     local.message = 0;
@@ -322,7 +330,7 @@ void GameScript_SleepEventHandler_DumpEventInformationToLog(SleepEventHandler* o
     BSScript_ICachedErrorMessage_dtor(&cached);
 
     const char* message = local.message != 0 ? local.message : str_empty;
-    GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog(&object->EventManager, message, str_sleep, aObject, aScriptName, arLogger);
+    GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog(&EventManager, message, str_sleep, aObject, aScriptName, arLogger);
 }
 }   // namespace ns_GameScript_SleepEventHandler_DumpEventInformationToLog
 

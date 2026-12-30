@@ -33,6 +33,7 @@ struct NiLight
     int m154;
     int m158;
     float ModelBound_m_fRadius;
+    void CopyMembers(Object2* apArg2);
 };
 
 struct Object2
@@ -57,23 +58,23 @@ struct Object2
 
 void NiAVObject_CopyMembers(void*, void*);
 
-void NiLight_CopyMembers(NiLight* apArg1, Object2* apArg2)
+void NiLight::CopyMembers(Object2* apArg2)
 {
-    NiAVObject_CopyMembers(apArg1, apArg2);
-    apArg2->m144 = apArg1->m144;
-    apArg2->m120 = apArg1->m120;
-    apArg2->m124 = apArg1->m124;
-    apArg2->m128 = apArg1->m128;
-    apArg2->m12c = apArg1->m12c;
-    apArg2->m130 = apArg1->m130;
-    apArg2->m134 = apArg1->m134;
-    apArg2->m138 = apArg1->m138;
-    apArg2->m13c = apArg1->m13c;
-    apArg2->m140 = apArg1->m140;
-    float value = apArg1->ModelBound_m_fRadius;
-    apArg2->m150 = apArg1->m150;
-    apArg2->m154 = apArg1->m154;
-    apArg2->m158 = apArg1->m158;
+    NiAVObject_CopyMembers(this, apArg2);
+    apArg2->m144 = m144;
+    apArg2->m120 = m120;
+    apArg2->m124 = m124;
+    apArg2->m128 = m128;
+    apArg2->m12c = m12c;
+    apArg2->m130 = m130;
+    apArg2->m134 = m134;
+    apArg2->m138 = m138;
+    apArg2->m13c = m13c;
+    apArg2->m140 = m140;
+    float value = ModelBound_m_fRadius;
+    apArg2->m150 = m150;
+    apArg2->m154 = m154;
+    apArg2->m158 = m158;
     (&apArg2->m15c)[0] = value;
 }
 }   // namespace ns_NiLight_CopyMembers

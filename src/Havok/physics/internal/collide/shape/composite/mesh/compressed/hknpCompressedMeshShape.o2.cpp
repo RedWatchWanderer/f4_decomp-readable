@@ -2900,11 +2900,12 @@ struct BaseBinaryQuery {
     uint64_t unk110;
     uint64_t unk118;
     uint32_t shift;
+    bool filterPrimitiveKeyInA(hknpShapeKeyMask* checker, uint32_t value) const;
 };
 
-bool hknpCompressedMeshShapeInternals_BaseBinaryQuery_filterPrimitiveKeyInA(const BaseBinaryQuery* config, hknpShapeKeyMask* checker, uint32_t value)
+bool BaseBinaryQuery::filterPrimitiveKeyInA(hknpShapeKeyMask* checker, uint32_t value) const
 {
-    if (checker == 0 || checker->unk20(value << config->shift))
+    if (checker == 0 || checker->unk20(value << shift))
         return true;
     return false;
 }
@@ -3170,14 +3171,15 @@ struct BuildGeometryProvider
     GeometryProvider* provider;
     VMap vMap;
     uint8_t unknown020[0x18];
+    void getIndices(int ti, int* indices) const;
 };
 
-void hkcdStaticMeshTree_BuildGeometryProvider_getIndices(const BuildGeometryProvider* object, int ti, int* indices)
+void BuildGeometryProvider::getIndices(int ti, int* indices) const
 {
-    object->provider->provider->unknown020(ti, indices);
-    indices[0] = object->vMap.data[indices[0]];
-    indices[1] = object->vMap.data[indices[1]];
-    indices[2] = object->vMap.data[indices[2]];
+    provider->provider->unknown020(ti, indices);
+    indices[0] = vMap.data[indices[0]];
+    indices[1] = vMap.data[indices[1]];
+    indices[2] = vMap.data[indices[2]];
 }
 }   // namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getIndices
 
@@ -3386,6 +3388,7 @@ struct hknpCompressedMeshShapeCinfo;
 struct GeometryProvider
 {
     hknpCompressedMeshShapeCinfo* m_cInfo; // +0x0
+    void getNumVertices();
 };
 
 struct hknpCompressedMeshShapeCinfo
@@ -3395,9 +3398,9 @@ struct hknpCompressedMeshShapeCinfo
 };
 
 
-void hknpCompressedMeshShapeInternals_GeometryProvider_getNumVertices(GeometryProvider* apArg1)
+void GeometryProvider::getNumVertices()
 {
-    apArg1->m_cInfo->vf1();
+    m_cInfo->vf1();
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_getNumVertices
 
@@ -4585,12 +4588,13 @@ struct Edge;
 struct Edge
 {
     int m0; // +0x0
+    bool isValid();
 };
 
 
-bool hkcdStaticMeshTreeBase_Edge_isValid(Edge* apArg1)
+bool Edge::isValid()
 {
-    return ((apArg1->m0 & 0xc0000000) != 0xc0000000);
+    return ((m0 & 0xc0000000) != 0xc0000000);
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_Edge_isValid
 
@@ -4703,15 +4707,16 @@ struct CodecParameters
 {
     __m128 unknown000;
     __m128 unknown010;
+    void load(const float* const source);
 };
 
-void hkcdStaticMeshTreeBase_CodecParameters_load(CodecParameters* object, const float* const source)
+void CodecParameters::load(const float* const source)
 {
-    object->unknown000 = _mm_loadu_ps(source);
+    unknown000 = _mm_loadu_ps(source);
     __m128 lo = _mm_castpd_ps(_mm_load_sd((const double*)(source + 3)));
     __m128 hi = _mm_load_ss(source + 5);
-    object->unknown010 = _mm_movelh_ps(lo, hi);
-    _mm_store_si128((__m128i*)&object->unknown010, _mm_srli_si128(_mm_slli_si128(_mm_castps_si128(object->unknown010), 4), 4));
+    unknown010 = _mm_movelh_ps(lo, hi);
+    _mm_store_si128((__m128i*)&unknown010, _mm_srli_si128(_mm_slli_si128(_mm_castps_si128(unknown010), 4), 4));
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_CodecParameters_load
 

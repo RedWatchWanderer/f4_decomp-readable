@@ -1057,13 +1057,14 @@ struct LooseFileAsyncChild
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void DoWait();
 };
 
 void BSResource_LooseFileAsyncBase_WaitOperation(void*);
 
-void BSResource_LooseFileAsyncChild_DoWait(LooseFileAsyncChild* apArg1)
+void LooseFileAsyncChild::DoWait()
 {
-    BSResource_LooseFileAsyncBase_WaitOperation(&apArg1->m18);
+    BSResource_LooseFileAsyncBase_WaitOperation(&m18);
 }
 }   // namespace ns_BSResource_LooseFileAsyncChild_DoWait
 
@@ -1079,9 +1080,10 @@ struct LooseFileAsyncStream {
 struct LooseFileAsyncChild {
     char m_pad[0x88];
     LooseFileAsyncStream* m_obj;
+    void DoGetInfo();
 };
 
-void BSResource_LooseFileAsyncChild_DoGetInfo(LooseFileAsyncChild* self) { self->m_obj->target(); }
+void LooseFileAsyncChild::DoGetInfo() { m_obj->target(); }
 }   // namespace ns_BSResource_LooseFileAsyncChild_DoGetInfo
 
 // @f4 0x141b84d70
@@ -2202,17 +2204,18 @@ struct LooseFileStreamBase
 {
 	char pad00[0x18];
 	Member18_Object k18;
+    void CloseFile();
 };
 
 unsigned __int64 BSSystemFile_ctor_BSSystemFile_Win32(void*);
 void BSSystemFile_operator_assign_BSSystemFile_Win32_2(void*, unsigned __int64);
 void BSSystemFile_dtor(void*);
 
-void BSResource_LooseFileStreamBase_CloseFile(LooseFileStreamBase* apThis)
+void LooseFileStreamBase::CloseFile()
 {
 	Localm18 kLocalm18;
 	unsigned __int64 win = BSSystemFile_ctor_BSSystemFile_Win32(&kLocalm18);
-	BSSystemFile_operator_assign_BSSystemFile_Win32_2(&apThis->k18, win);
+	BSSystemFile_operator_assign_BSSystemFile_Win32_2(&k18, win);
 	BSSystemFile_dtor(&kLocalm18);
 }
 }   // namespace ns_BSResource_LooseFileStreamBase_CloseFile
@@ -2457,13 +2460,14 @@ struct LooseFileAsyncStream
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
+    void DoGetInfo();
 };
 
 void BSResource_LooseFileStreamBase_GetFileInfo(void*);
 
-void BSResource_LooseFileAsyncStream_DoGetInfo(LooseFileAsyncStream* apArg1)
+void LooseFileAsyncStream::DoGetInfo()
 {
-    BSResource_LooseFileStreamBase_GetFileInfo(&apArg1->m18);
+    BSResource_LooseFileStreamBase_GetFileInfo(&m18);
 }
 }   // namespace ns_BSResource_LooseFileAsyncStream_DoGetInfo
 
@@ -2475,13 +2479,14 @@ struct LooseFileStream
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void DoGetInfo();
 };
 
 void BSResource_LooseFileStreamBase_GetFileInfo(void*);
 
-void BSResource_LooseFileStream_DoGetInfo(LooseFileStream* apArg1)
+void LooseFileStream::DoGetInfo()
 {
-    BSResource_LooseFileStreamBase_GetFileInfo(&apArg1->m10);
+    BSResource_LooseFileStreamBase_GetFileInfo(&m10);
 }
 }   // namespace ns_BSResource_LooseFileStream_DoGetInfo
 
@@ -2530,20 +2535,21 @@ struct LooseFileStream {
     uint8_t unk00[0x18];
     BSFixedString first;
     BSFixedString second;
+    bool DoGetName(BSFixedString* result);
 };
 void* BSFixedString_QString(OwnerState*);
 extern "C" int (*imp_strcpy_s)(char* dest, size_t size, const char* src);
 extern "C" int (*imp_strcat_s)(char* dest, size_t size, const char* src);
 
-bool BSResource_LooseFileStream_DoGetName(LooseFileStream* source, BSFixedString* result)
+bool LooseFileStream::DoGetName(BSFixedString* result)
 {
-    if ((BSFixedString_QString(reinterpret_cast<OwnerState*>(&source->first))) == 0 ||
-        (BSFixedString_QString(reinterpret_cast<OwnerState*>(&source->second))) == 0)
+    if ((BSFixedString_QString(reinterpret_cast<OwnerState*>(&first))) == 0 ||
+        (BSFixedString_QString(reinterpret_cast<OwnerState*>(&second))) == 0)
         return false;
 
     char buffer[0x104];
-    imp_strcpy_s(buffer, sizeof(buffer), reinterpret_cast<const char*>(BSFixedString_QString(reinterpret_cast<OwnerState*>(&source->first))));
-    imp_strcat_s(buffer, sizeof(buffer), reinterpret_cast<const char*>(BSFixedString_QString(reinterpret_cast<OwnerState*>(&source->second))));
+    imp_strcpy_s(buffer, sizeof(buffer), reinterpret_cast<const char*>(BSFixedString_QString(reinterpret_cast<OwnerState*>(&first))));
+    imp_strcat_s(buffer, sizeof(buffer), reinterpret_cast<const char*>(BSFixedString_QString(reinterpret_cast<OwnerState*>(&second))));
     result->BSFixedString_operator_shl(buffer);
     return true;
 }
@@ -2582,6 +2588,7 @@ struct LooseFileStream {
     FILETIME modifiedTime;
     uint8_t unk048[0x08];
     void* handle;
+    uint32_t DoOpen();
 };
 
 uint32_t BSResource_LooseFileStreamBase_OpenFile(LooseFileStreamBase* target, bool readOnly, uint32_t mode);
@@ -2593,31 +2600,31 @@ void BSResource_LooseFileStream_CreateBuffer(LooseFileStream* stream);
 extern LONG (*imp_CompareFileTime)(const FILETIME*, const FILETIME*);
 
 // src: PC_PDB_2019 0x141b86150
-uint32_t BSResource_LooseFileStream_DoOpen(LooseFileStream* stream)
+uint32_t LooseFileStream::DoOpen()
 {
-    uint32_t flagBits = stream->flags;
-    uint32_t error = BSResource_LooseFileStreamBase_OpenFile(&stream->target, (flagBits & 1) != 0, 0);
-    stream->handle = 0;
+    uint32_t flagBits = flags;
+    uint32_t error = BSResource_LooseFileStreamBase_OpenFile(&target, (flagBits & 1) != 0, 0);
+    handle = 0;
 
     if (error == 0) {
         Info info;
-        error = BSSystemFile_DoGetInfo(&stream->File, &info);
-        stream->File.uiFlags = (stream->File.uiFlags & 0x80000000) | error;
+        error = BSSystemFile_DoGetInfo(&File, &info);
+        File.uiFlags = (File.uiFlags & 0x80000000) | error;
         if (error == 0) {
-            stream->infoVersion = info.version;
-            uint32_t idVersion = stream->PathID.version;
+            infoVersion = info.version;
+            uint32_t idVersion = PathID.version;
 
             StreamId tempId;
             tempId.version = 0xffffffff;
             BSSystemFileStreamer_ID_dtor(&tempId);
 
             if (idVersion != 0xffffffff) {
-                if (imp_CompareFileTime(&stream->modifiedTime, &info.modifiedTime) != 0) {
-                    stream->modifiedTime = info.modifiedTime;
-                    BSSystemFileStreamer_UpdateFileVersion(&stream->PathID);
+                if (imp_CompareFileTime(&modifiedTime, &info.modifiedTime) != 0) {
+                    modifiedTime = info.modifiedTime;
+                    BSSystemFileStreamer_UpdateFileVersion(&PathID);
                 }
-            } else if (stream->flags & 2) {
-                BSResource_LooseFileStream_CreateBuffer(stream);
+            } else if (flags & 2) {
+                BSResource_LooseFileStream_CreateBuffer(this);
             }
         }
     }
@@ -2702,12 +2709,13 @@ void BSSystemFileStreamer_ID_dtor(int* value);
 struct LooseFileStream {
     char unk00[0x38];
     int handle;  // 38
+    bool DoQTaggedPrioritizedReadSupported() const;
 };
 
 // src: reasoned; true when the object has a handle (BSSystemFileStreamer_ID_dtor runs on a scratch -1 first). Name unknown.
-bool BSResource_LooseFileStream_DoQTaggedPrioritizedReadSupported(const LooseFileStream* object)
+bool LooseFileStream::DoQTaggedPrioritizedReadSupported() const
 {
-    int handle = object->handle;
+    int handle = this->handle;
     int scratch = -1;
     BSSystemFileStreamer_ID_dtor(&scratch);
     return handle != -1;
@@ -3181,15 +3189,16 @@ struct LooseFileAsyncStream
     void* FileName;
     ReadCompletion File;
     FunctorType Functor;
+    uint32_t DoStartPacketAlignedBufferedRead(ReadRequest* request, uint32_t length, uint64_t offset);
 };
 
 uint32_t BSResource_LooseFileAsyncBase_StartPacketAlignedBufferedRead(FunctorType* reader, ReadRequest* request, uint32_t length,
                        uint64_t offset, ReadCompletion* completion, uint32_t alignment);
 
-uint32_t BSResource_LooseFileAsyncStream_DoStartPacketAlignedBufferedRead(LooseFileAsyncStream* reader, ReadRequest* request, uint32_t length, uint64_t offset)
+uint32_t LooseFileAsyncStream::DoStartPacketAlignedBufferedRead(ReadRequest* request, uint32_t length, uint64_t offset)
 {
-    return BSResource_LooseFileAsyncBase_StartPacketAlignedBufferedRead(&reader->Functor, request, length, offset,
-                         &reader->File, reader->uiMinPacketSize);
+    return BSResource_LooseFileAsyncBase_StartPacketAlignedBufferedRead(&Functor, request, length, offset,
+                         &File, uiMinPacketSize);
 }
 }   // namespace ns_BSResource_LooseFileAsyncStream_DoStartPacketAlignedBufferedRead
 
@@ -3265,14 +3274,15 @@ struct LooseFileAsyncStream
     uint32_t File_uiFlags;
     char unk34[0x14];
     Inner Functor;
+    uint32_t DoStartWrite(void* apBuffer, void* auiBytes, void* auiOffset);
 };
 
 uint32_t BSSystemFile_DoWriteAsync(uint32_t* status, void* arg2, void* arg3, void* arg4, Inner* inner);
 
-uint32_t BSResource_LooseFileAsyncStream_DoStartWrite(LooseFileAsyncStream* state, void* apBuffer, void* auiBytes, void* auiOffset)
+uint32_t LooseFileAsyncStream::DoStartWrite(void* apBuffer, void* auiBytes, void* auiOffset)
 {
-    Inner* inner = &state->Functor;
-    uint32_t* status = &state->File_uiFlags;
+    Inner* inner = &Functor;
+    uint32_t* status = &File_uiFlags;
     inner->flag = false;
     uint32_t result = BSSystemFile_DoWriteAsync(status, apBuffer, auiBytes, auiOffset, inner);
     *status &= 0x80000000;
@@ -3304,6 +3314,7 @@ struct BSSystemFile {
 struct LooseFileAsyncStream {
     char pad00[0x30];
     BSSystemFile File;  // +0x30
+    uint32_t DoTruncate();
 };
 
 // Re-evaluates the state and returns its new flag word.  src: reasoned name
@@ -3311,10 +3322,10 @@ extern "C" uint32_t BSSystemFile_DoTruncate(BSSystemFile* state);
 
 // Updates the state's flag word and maps the value to its result code.
 // src: reasoned name
-uint32_t BSResource_LooseFileAsyncStream_DoTruncate(LooseFileAsyncStream* self)
+uint32_t LooseFileAsyncStream::DoTruncate()
 {
-    uint32_t value = BSSystemFile_DoTruncate(&self->File);
-    self->File.uiFlags = (self->File.uiFlags & 0x80000000) | value;
+    uint32_t value = BSSystemFile_DoTruncate(&File);
+    File.uiFlags = (File.uiFlags & 0x80000000) | value;
 
     switch (value)
     {
@@ -3340,13 +3351,14 @@ struct LooseFileAsyncStream
 {
     uint8_t pad0[0x48];
     unsigned char m48; // +0x48
+    void DoWait();
 };
 
 void BSResource_LooseFileAsyncBase_WaitOperation(void*);
 
-void BSResource_LooseFileAsyncStream_DoWait(LooseFileAsyncStream* apArg1)
+void LooseFileAsyncStream::DoWait()
 {
-    BSResource_LooseFileAsyncBase_WaitOperation(&apArg1->m48);
+    BSResource_LooseFileAsyncBase_WaitOperation(&m48);
 }
 }   // namespace ns_BSResource_LooseFileAsyncStream_DoWait
 
@@ -3374,24 +3386,25 @@ struct LooseFileStream
     uint8_t pad2c[0x24];
     uint64_t uiFilePos;
     void* pBuffer;
+    uint32_t DoWrite(const void* apBuffer, uint64_t auiBytes, uint64_t* auiWrite);
 };
 
 extern "C" uint32_t __cdecl BSSystemFile_DoWrite(uint32_t* status);
 extern "C" uint32_t __cdecl BSResource_StreamBuffer_BSResource_LooseFileSBTraits_WriteAt(void* writer, const void* buffer, uint64_t bytes, uint64_t count, uint64_t* written);
 
-uint32_t BSResource_LooseFileStream_DoWrite(LooseFileStream* self, const void* apBuffer, uint64_t auiBytes, uint64_t* auiWrite)
+uint32_t LooseFileStream::DoWrite(const void* apBuffer, uint64_t auiBytes, uint64_t* auiWrite)
 {
     uint32_t result;
-    if (self->pBuffer != 0)
+    if (pBuffer != 0)
     {
-        result = BSResource_StreamBuffer_BSResource_LooseFileSBTraits_WriteAt(self->pBuffer, apBuffer, self->uiFilePos, auiBytes, auiWrite);
+        result = BSResource_StreamBuffer_BSResource_LooseFileSBTraits_WriteAt(pBuffer, apBuffer, uiFilePos, auiBytes, auiWrite);
     }
     else
     {
-        uint32_t error = BSSystemFile_DoWrite(&self->File_uiFlags);
-        (&self->File_uiFlags)[0] &= 0x80000000u;
-        (&self->File_uiFlags)[0] |= error;
-        int32_t iState = (int32_t)(self->File_uiFlags & 0x3FFFFFFFu);
+        uint32_t error = BSSystemFile_DoWrite(&File_uiFlags);
+        (&File_uiFlags)[0] &= 0x80000000u;
+        (&File_uiFlags)[0] |= error;
+        int32_t iState = (int32_t)(File_uiFlags & 0x3FFFFFFFu);
         switch (iState)
         {
         case 0:
@@ -3411,12 +3424,12 @@ uint32_t BSResource_LooseFileStream_DoWrite(LooseFileStream* self, const void* a
             break;
         }
     }
-    self->uiFilePos += *auiWrite;
-    uint64_t currentOffset = self->uiFilePos;
-    uint32_t limit = self->uiTotalSize;
+    uiFilePos += *auiWrite;
+    uint64_t currentOffset = uiFilePos;
+    uint32_t limit = uiTotalSize;
     if (currentOffset <= limit)
         return result;
-    (&self->uiTotalSize)[0] = (uint32_t)currentOffset;
+    (&uiTotalSize)[0] = (uint32_t)currentOffset;
     return result;
 }
 }   // namespace ns_BSResource_LooseFileStream_DoWrite
@@ -3952,13 +3965,14 @@ struct LooseFileStream
 {
 	char pad[0x38];
 	int32_t PathID;     // 0x38
+    bool QUsingFileStreamer();
 };
 
 void BSSystemFileStreamer_ID_dtor(int32_t* value);
 
-bool BSResource_LooseFileStream_QUsingFileStreamer(LooseFileStream* self)
+bool LooseFileStream::QUsingFileStreamer()
 {
-	int32_t id = self->PathID;
+	int32_t id = PathID;
 	int32_t scratch = -1;
 	BSSystemFileStreamer_ID_dtor(&scratch);
 	return id != -1;

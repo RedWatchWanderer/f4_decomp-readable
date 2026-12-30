@@ -170,19 +170,20 @@ struct ReceiverData
     float currFreq; // +0x4c
     uint8_t pad50[0x8];
     float freqRatio; // +0x58
+    void SetCurrFreq(float afFreq);
 };
 
 float BGSAudio_QRadioFuzzyRange();
 
-void ReceiverData_SetCurrFreq(ReceiverData* self, float afFreq)
+void ReceiverData::SetCurrFreq(float afFreq)
 {
-    self->currFreq = afFreq;
-    if (self->prevFreq == 0.0f)
+    currFreq = afFreq;
+    if (prevFreq == 0.0f)
     {
-        self->freqRatio = real_3f800000;
+        freqRatio = real_3f800000;
         return;
     }
-    float delta = fabsf(afFreq - self->prevFreq);
+    float delta = fabsf(afFreq - prevFreq);
     float speed = BGSAudio_QRadioFuzzyRange();
     float ratio = real_3f800000;
     if (delta < speed)
@@ -191,7 +192,7 @@ void ReceiverData_SetCurrFreq(ReceiverData* self, float afFreq)
         if (speed > zero)
             ratio = delta / speed;
     }
-    self->freqRatio = ratio;
+    freqRatio = ratio;
 }
 }   // namespace ns_ReceiverData_SetCurrFreq
 
@@ -1608,14 +1609,15 @@ struct ReceiverData
     uint8_t unknown000[0x48];
     float fTunedFreq;
     float fCurrFreq;
+    float GetTunedFreqDist();
 };
 
-float ReceiverData_GetTunedFreqDist(ReceiverData* object)
+float ReceiverData::GetTunedFreqDist()
 {
-    float value = object->fTunedFreq;
+    float value = fTunedFreq;
     if (value == 0.0f)
         return real_7f7fffff;
-    return fabsf(object->fCurrFreq - value);
+    return fabsf(fCurrFreq - value);
 }
 }   // namespace ns_ReceiverData_GetTunedFreqDist
 

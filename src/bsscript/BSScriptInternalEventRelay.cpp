@@ -124,12 +124,13 @@ struct IVMSaveLoadInterface {
 
 struct EventRelay {
     Table events;
+    void PreSave(IVMSaveLoadInterface* arSaveLoadInterface) const;
 };
 
-void BSScript_Internal_EventRelay_PreSave(const EventRelay* relay, IVMSaveLoadInterface* arSaveLoadInterface)
+void EventRelay::PreSave(IVMSaveLoadInterface* arSaveLoadInterface) const
 {
-    TableIterator it = relay->events.begin();
-    TableIterator last = relay->events.end();
+    TableIterator it = events.begin();
+    TableIterator last = events.end();
     while (it != last) {
         SaveLoadInterfaceVtbl* vtbl = arSaveLoadInterface->vtbl;
         void* scriptObject = vtbl->getScriptObject(arSaveLoadInterface);
@@ -354,9 +355,10 @@ struct EventRelay {
         Entry* last = entries + capacity;
         return TableIterator(last, last);
     }
+    int DumpEventsSentToObj(uint64_t a, uint64_t b, uint64_t c, uint64_t d, uint64_t e);
 };
 
-int BSScript_Internal_EventRelay_DumpEventsSentToObj(EventRelay* table, uint64_t a, uint64_t b, uint64_t c, uint64_t d, uint64_t e)
+int EventRelay::DumpEventsSentToObj(uint64_t a, uint64_t b, uint64_t c, uint64_t d, uint64_t e)
 {
     Params p;
     p.a = a;
@@ -365,8 +367,8 @@ int BSScript_Internal_EventRelay_DumpEventsSentToObj(EventRelay* table, uint64_t
     p.d = d;
     p.e = e;
 
-    TableIterator it = table->begin();
-    TableIterator last = table->end();
+    TableIterator it = begin();
+    TableIterator last = end();
     int result = 1;
     while (it != last && result == 1) {
         result = BSScriptInternalEventRelay_lambda_035a5b9a_operator_call(&p, &it.cur->key, &it.cur->value);

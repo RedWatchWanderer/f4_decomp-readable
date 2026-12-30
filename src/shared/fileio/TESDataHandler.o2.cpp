@@ -401,8 +401,10 @@ uint16_t NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_GetEffectiveSiz
 
 // @f4 0x140128ba0
 namespace ns_TESFile_GetFileData {
-struct TESFile { char m_pad[1]; };
-TESFile* TESFile_GetFileData(TESFile* self) { return (TESFile*)(self + 0x308); }
+    struct TESFile { char m_pad[1];
+    TESFile* GetFileData();
+};
+TESFile* TESFile::GetFileData() { return (TESFile*)(this + 0x308); }
 }   // namespace ns_TESFile_GetFileData
 
 // @f4 0x140128bb0
@@ -434,8 +436,10 @@ extern "C" void* TESFileCollection_GetFileForID(TESFileCollection* self, uint32_
 
 // @f4 0x140128bf0
 namespace ns_TESDataHandler_GetFileList {
-struct TESDataHandler { char m_pad[1]; };
-TESDataHandler* TESDataHandler_GetFileList(TESDataHandler* self) { return (TESDataHandler*)((char*)self + 0xfb0); }
+    struct TESDataHandler { char m_pad[1];
+    TESDataHandler* GetFileList();
+};
+TESDataHandler* TESDataHandler::GetFileList() { return (TESDataHandler*)((char*)this + 0xfb0); }
 }   // namespace ns_TESDataHandler_GetFileList
 
 // @f4 0x140128c00
@@ -533,11 +537,12 @@ struct TESFile {
     unsigned char pad2ba;
     unsigned char pad2bb;
     unsigned int m_filesize;
+    unsigned int GetFileSize();
 };
 
-unsigned int TESFile_GetFileSize(TESFile* self)
+unsigned int TESFile::GetFileSize()
 {
-    return self->m_filesize;
+    return m_filesize;
 }
 }   // namespace ns_TESFile_GetFileSize
 
@@ -661,18 +666,21 @@ struct TESFile {
     unsigned char pad32a;
     unsigned char pad32b;
     unsigned int fileHeaderInfo_iFormCount;
+    unsigned int GetFormCount();
 };
 
-unsigned int TESFile_GetFormCount(TESFile* self)
+unsigned int TESFile::GetFormCount()
 {
-    return self->fileHeaderInfo_iFormCount;
+    return fileHeaderInfo_iFormCount;
 }
 }   // namespace ns_TESFile_GetFormCount
 
 // @f4 0x140128c30
 namespace ns_TESFile_GetFormData {
-struct TESFile { char m_pad[1]; };
-TESFile* TESFile_GetFormData(TESFile* self) { return (TESFile*)((char*)self + 0x29c); }
+    struct TESFile { char m_pad[1];
+    TESFile* GetFormData();
+};
+TESFile* TESFile::GetFormData() { return (TESFile*)((char*)this + 0x29c); }
 }   // namespace ns_TESFile_GetFormData
 
 // @f4 0x140128c40
@@ -775,11 +783,12 @@ struct TESFile {
     long long unk298;
     long long unk2a0;
     unsigned int m_currentform_iFormID;
+    unsigned int GetID();
 };
 
-unsigned int TESFile_GetID(TESFile* self)
+unsigned int TESFile::GetID()
 {
-    return self->m_currentform_iFormID;
+    return m_currentform_iFormID;
 }
 }   // namespace ns_TESFile_GetID
 
@@ -788,9 +797,10 @@ namespace ns_BGSAddonNode_GetIndex {
 struct BGSAddonNode {
     char m_pad[0xa8];
     int iIndex;
+    int GetIndex();
 };
 
-int BGSAddonNode_GetIndex(BGSAddonNode* self) { return self->iIndex; }
+int BGSAddonNode::GetIndex() { return iIndex; }
 }   // namespace ns_BGSAddonNode_GetIndex
 
 // @f4 0x140128c70
@@ -1132,9 +1142,10 @@ namespace ns_TESObjectREFR_HasInventoryChanges {
 struct TESObjectREFR {
     char m_pad_0x0[0xf8];
     void* pInventoryList;
+    bool HasInventoryChanges();
 };
 
-bool TESObjectREFR_HasInventoryChanges(TESObjectREFR* self) { return self->pInventoryList != 0; }
+bool TESObjectREFR::HasInventoryChanges() { return pInventoryList != 0; }
 }   // namespace ns_TESObjectREFR_HasInventoryChanges
 
 // @f4 0x140129230
@@ -1331,11 +1342,12 @@ struct StreamBase
 {
     uint8_t unknown000[0xc];
     long uiFlags;
+    long IncRef();
 };
 
-long BSResource_StreamBase_IncRef(StreamBase* object)
+long StreamBase::IncRef()
 {
-    long value = object->uiFlags;
+    long value = uiFlags;
     long comparand;
     long newRef;
     long result;
@@ -1343,7 +1355,7 @@ long BSResource_StreamBase_IncRef(StreamBase* object)
     {
         comparand = value;
         newRef = comparand + 0x1000;
-        result = _InterlockedCompareExchange(&object->uiFlags, newRef, comparand);
+        result = _InterlockedCompareExchange(&uiFlags, newRef, comparand);
         value = result;
     } while (result != comparand);
     return newRef & 0xfffff000;
@@ -1486,12 +1498,13 @@ bool NiTListBase_DFALL_NiTListItem_TESForm_TESForm_IsEmpty(Self* self)
 namespace ns_BaseExtraList_IsExtraListEmpty {
 struct BaseExtraList {
     long long value;
+    bool IsExtraListEmpty();
 };
 
 // src: reasoned — bool test of a qword field at offset 0
-bool BaseExtraList_IsExtraListEmpty(BaseExtraList* self)
+bool BaseExtraList::IsExtraListEmpty()
 {
-    return self->value == 0;
+    return value == 0;
 }
 }   // namespace ns_BaseExtraList_IsExtraListEmpty
 
@@ -1522,11 +1535,12 @@ struct TESFileArray {
     uint8_t unk00[8];
     int32_t uiNumElements;
     uint8_t unk1c[3];
+    bool IsInArray();
 };
 
-bool TESFileArray_IsInArray(TESFileArray* param) {
-    int32_t target = param->uiNumElements;
-    int32_t result = TESFileArray_IndexInArray(param);
+bool TESFileArray::IsInArray() {
+    int32_t target = uiNumElements;
+    int32_t result = TESFileArray_IndexInArray(this);
     return (result != target);
 }
 }   // namespace ns_TESFileArray_IsInArray
@@ -2951,10 +2965,11 @@ namespace ns_TESFileCollection_QSmallFileCount {
 struct TESFileCollection {
     uint8_t unknown0[40];
     int SmallFileA_iSize;
+    int QSmallFileCount();
 };
 
 // Reads the value through argument 1.
-int TESFileCollection_QSmallFileCount(TESFileCollection* p) { return p->SmallFileA_iSize; }
+int TESFileCollection::QSmallFileCount() { return SmallFileA_iSize; }
 }   // namespace ns_TESFileCollection_QSmallFileCount
 
 // @f4 0x14012b140
@@ -3003,10 +3018,11 @@ namespace ns_BSResource_StreamBase_QTotalSize {
 struct StreamBase {
     uint8_t unknown0[8];
     int uiTotalSize;
+    int QTotalSize();
 };
 
 // Reads the value through argument 1.
-int BSResource_StreamBase_QTotalSize(StreamBase* p) { return p->uiTotalSize; }
+int StreamBase::QTotalSize() { return uiTotalSize; }
 }   // namespace ns_BSResource_StreamBase_QTotalSize
 
 // @f4 0x14012b190
@@ -3173,9 +3189,10 @@ namespace ns_Actor_QVendorFaction {
 struct Actor {
     char m_pad_0x0[0x330];
     void* pVendorFaction;
+    void* QVendorFaction();
 };
 
-void* Actor_QVendorFaction(Actor* self) { return self->pVendorFaction; }
+void* Actor::QVendorFaction() { return pVendorFaction; }
 }   // namespace ns_Actor_QVendorFaction
 
 // @f4 0x14012b2a0
@@ -3183,9 +3200,10 @@ namespace ns_TESQuest_QWaitingOnPromote {
 struct TESQuest {
     char m_pad_0x0[0x2d0];
     void* spPromoteTask;
+    bool QWaitingOnPromote();
 };
 
-bool TESQuest_QWaitingOnPromote(TESQuest* self) { return self->spPromoteTask != 0; }
+bool TESQuest::QWaitingOnPromote() { return spPromoteTask != 0; }
 }   // namespace ns_TESQuest_QWaitingOnPromote
 
 // @f4 0x14012b2b0
@@ -3213,10 +3231,11 @@ struct StreamBase
     unsigned int unk04;
     unsigned int uiTotalSize;
     unsigned int uiFlags;
+    unsigned int QWritable() const;
 };
-unsigned int BSResource_StreamBase_QWritable(const StreamBase* record)
+unsigned int StreamBase::QWritable() const
 {
-    return record->uiFlags & 0x1u;
+    return uiFlags & 0x1u;
 }
 }   // namespace ns_BSResource_StreamBase_QWritable
 
@@ -4390,6 +4409,7 @@ struct AllFormsByEditorID
 {
     uint8_t pad0[0x8];
     unsigned char m8;
+    uint8_t SetAt(const char* apStr, void* apValue);
 };
 
 struct Object3
@@ -4408,13 +4428,13 @@ void BSCRC32_GenerateCRC_uint64(void*, void*, int);
 Object* BSFixedString_ctor_char(void*, const char*);
 void BSFixedString_dtor(void*);
 
-uint8_t TESForm_AllFormsByEditorID_SetAt(AllFormsByEditorID* apThis, const char* apStr, void* apValue)
+uint8_t AllFormsByEditorID::SetAt(const char* apStr, void* apValue)
 {
     unsigned char tmp[16];
     int tmp2;
     StackObj60 tmp3;
     Object* result = BSFixedString_ctor_char(tmp, apStr);
-    Object3* sub = (Object3*)&apThis->m8;
+    Object3* sub = (Object3*)&m8;
     BSCRC32_GenerateCRC_uint64(&tmp2, result->m0, 0);
     int value4 = tmp2;
     unsigned char result3 = BSTScatterTableKernel_SetAt_BSFixedString_TESForm_NoOpPreviousValueFunctor(sub, sub->m20, tmp2, result, &apValue, &tmp3);

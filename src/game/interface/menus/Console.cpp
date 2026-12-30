@@ -2327,6 +2327,7 @@ struct ForEachReferenceFunc {
 struct TES {
     char pad[0x18];
     void* pGridCellA;
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
 extern "C" void* tes_2;
@@ -2334,15 +2335,15 @@ extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_059ee313(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_059ee313(TES* self, ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
     int iResult;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
     if (pInterior) {
         iResult = TESObjectCELL_ForEachReference_lambda_059ee313(pInterior, arFunc);
     } else {
-        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(self->pGridCellA, arFunc);
+        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(pGridCellA, arFunc);
         if (iResult == 1) {
-            TESObjectCELL* pSky = TES_GetSkyCell(self);
+            TESObjectCELL* pSky = TES_GetSkyCell(this);
             if (pSky && pSky->cCellState == 8)
                 iResult = TESObjectCELL_ForEachReference_lambda_059ee313(pSky, arFunc);
         }
@@ -3786,10 +3787,11 @@ struct NiPick {
     uint64_t unk08;
     uint64_t unk10;
     void* m_spRoot;
+    void* GetTarget();
 };
 
-void* NiPick_GetTarget(NiPick* self) {
-    return self->m_spRoot;
+void* NiPick::GetTarget() {
+    return m_spRoot;
 }
 }   // namespace ns_NiPick_GetTarget
 

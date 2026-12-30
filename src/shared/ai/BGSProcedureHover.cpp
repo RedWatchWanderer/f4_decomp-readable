@@ -1715,12 +1715,13 @@ struct IMovementState
     virtual void vf30();
     virtual void vf31();
     virtual void vf32();
+    void IsHovering();
 };
 
 
-void IMovementState_IsHovering(IMovementState* apArg1)
+void IMovementState::IsHovering()
 {
-    apArg1->vf32();
+    vf32();
 }
 }   // namespace ns_IMovementState_IsHovering
 
@@ -1856,13 +1857,14 @@ struct BSPathingRequest
 {
     uint8_t pad0[0x48];
     unsigned char m48; // +0x48
+    void SetFaceTarget();
 };
 
 void BSPathingGoal_SetFaceTarget(void*);
 
-void BSPathingRequest_SetFaceTarget(BSPathingRequest* apArg1)
+void BSPathingRequest::SetFaceTarget()
 {
-    BSPathingGoal_SetFaceTarget(&apArg1->m48);
+    BSPathingGoal_SetFaceTarget(&m48);
 }
 }   // namespace ns_BSPathingRequest_SetFaceTarget
 

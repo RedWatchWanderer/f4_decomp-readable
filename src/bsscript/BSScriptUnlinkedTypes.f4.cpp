@@ -1620,9 +1620,10 @@ struct Function
     unsigned metadata, userFlags;
     StringArray paramNames, paramTypes, localNames, localTypes;
     InstructionStream code;
+    bool ReadFromStorage(StringTable *table, Store *store, unsigned char major, unsigned char minor, bool loadDoc, const BSFixedString *script, Logger *logger);
 };
 
-bool BSScript_UnlinkedTypes_Function_ReadFromStorage(Function *fn, StringTable *table, Store *store, unsigned char major,
+bool Function::ReadFromStorage(StringTable *table, Store *store, unsigned char major,
                    unsigned char minor, bool loadDoc, const BSFixedString *script, Logger *logger)
 {
     typedef BSScript::Internal::CachedErrorMessageImpl<const char *> ErrorMessage;
@@ -1635,7 +1636,7 @@ bool BSScript_UnlinkedTypes_Function_ReadFromStorage(Function *fn, StringTable *
     }
     else
     {
-        fn->returnType = ret;
+        returnType = ret;
     }
     BSFixedString doc;
     if (ok)
@@ -1644,12 +1645,12 @@ bool BSScript_UnlinkedTypes_Function_ReadFromStorage(Function *fn, StringTable *
         if (!ok)
             BSScript_ErrorLogger_PostCachedError_char(logger, ErrorMessage("Error reading function docstring from store."), script, 3);
         else
-            fn->docString = doc;
+            docString = doc;
     }
 
     unsigned userFlags = 0;
     if (!ok || store->ReadValue(userFlags))
-        fn->userFlags = userFlags;
+        this->userFlags = userFlags;
     else
     {
         BSScript_ErrorLogger_PostCachedError_char(logger, ErrorMessage("Error reading function user-flags from store."), script, 3);
@@ -1664,8 +1665,8 @@ bool BSScript_UnlinkedTypes_Function_ReadFromStorage(Function *fn, StringTable *
             ok = false;
         }
     }
-    fn->isNative = (flags & 2) != 0;
-    fn->isGlobal = (flags & 1) != 0;
+    isNative = (flags & 2) != 0;
+    isGlobal = (flags & 1) != 0;
 
     unsigned short numParams = 0;
     if (ok)
@@ -1679,8 +1680,8 @@ bool BSScript_UnlinkedTypes_Function_ReadFromStorage(Function *fn, StringTable *
     unsigned paramCount = numParams;
     {
         ScriptMemoryScope scope;
-        BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&fn->paramNames, paramCount);
-        BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&fn->paramTypes, paramCount);
+        BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&paramNames, paramCount);
+        BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&paramTypes, paramCount);
     }
     for (unsigned i = 0; ok && i < paramCount; ++i)
     {
@@ -1700,8 +1701,8 @@ bool BSScript_UnlinkedTypes_Function_ReadFromStorage(Function *fn, StringTable *
         if (ok)
         {
             ScriptMemoryScope scope;
-            fn->paramNames.data[i] = name;
-            fn->paramTypes.data[i] = type;
+            paramNames.data[i] = name;
+            paramTypes.data[i] = type;
         }
     }
 
@@ -1716,8 +1717,8 @@ bool BSScript_UnlinkedTypes_Function_ReadFromStorage(Function *fn, StringTable *
         unsigned localCount = numLocals;
         {
             ScriptMemoryScope scope;
-            BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&fn->localNames, localCount);
-            BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&fn->localTypes, localCount);
+            BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&localNames, localCount);
+            BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&localTypes, localCount);
         }
         for (unsigned i = 0; ok && i < localCount; ++i)
         {
@@ -1737,8 +1738,8 @@ bool BSScript_UnlinkedTypes_Function_ReadFromStorage(Function *fn, StringTable *
             if (ok)
             {
                 ScriptMemoryScope scope;
-                fn->localNames.data[i] = name;
-                fn->localTypes.data[i] = type;
+                localNames.data[i] = name;
+                localTypes.data[i] = type;
             }
         }
 
@@ -1753,7 +1754,7 @@ bool BSScript_UnlinkedTypes_Function_ReadFromStorage(Function *fn, StringTable *
             InstructionStream instructions(instructionCount);
             ok = BSScript_UnlinkedTypes_InstructionStream_ReadFromStorage(&instructions, table, store, major, minor, script, logger);
             if (ok)
-                instructions.Swap(fn->code);
+                instructions.Swap(code);
         }
     }
     return ok;

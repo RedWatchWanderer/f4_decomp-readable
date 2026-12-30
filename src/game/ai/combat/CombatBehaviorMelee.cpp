@@ -2088,14 +2088,15 @@ struct CombatBehaviorStack
     uint8_t* pBuffer;
     uint8_t unknown008[0x4];
     uint32_t uiSize;
+    void Deallocate();
 };
 
 void CombatBehaviorAttack_scalar_deleting_dtor(uint8_t* data, uint8_t flag);
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorAttack(CombatBehaviorStack* object)
+void CombatBehaviorStack::Deallocate()
 {
-    CombatBehaviorAttack_scalar_deleting_dtor(object->pBuffer + (object->uiSize - 0x18), 0);
-    object->uiSize += -0x18;
+    CombatBehaviorAttack_scalar_deleting_dtor(pBuffer + (uiSize - 0x18), 0);
+    uiSize += -0x18;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAttack
 
@@ -2458,6 +2459,7 @@ struct CombatGroup {
     uint32_t TargetArray_iAllocSize;             // +0x10
     uint32_t unk14;             // +0x14
     uint32_t TargetArray_iSize;              // +0x18
+    uint32_t ForEachTargetT(void* context, void* skip);
 };
 
 // Scratch result of one lookup: the raw out-pointer and the typed object.
@@ -2469,15 +2471,15 @@ struct LookupResult {
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint32_t* key, void** out);
 extern "C" uint32_t CombatBehaviorMelee_lambda_6c9e92a3_operator_call(void* context, FoundObject* found);
 
-uint32_t CombatGroup_ForEachTargetT_lambda_6c9e92a3(CombatGroup* owner, void* context, void* skip)
+uint32_t CombatGroup::ForEachTargetT(void* context, void* skip)
 {
     uint32_t result = 1;
-    for (uint32_t i = 0; i < owner->TargetArray_iSize; ++i)
+    for (uint32_t i = 0; i < TargetArray_iSize; ++i)
     {
         if (result != 1)
             break;
 
-        uint32_t key = owner->TargetArray_pBuffer[i].key;
+        uint32_t key = TargetArray_pBuffer[i].key;
         LookupResult r;
         r.ptr = nullptr;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&key, &r.ptr);

@@ -1329,6 +1329,7 @@ struct TESObjectCELL
     uint32_t kSpinLock_uiLockCount;
     uint64_t pWorldSpace;
     LOADED_CELL_DATA* pLoadedData;
+    void AddSkyActorRef(ObjectReference* reference);
 };
 
 extern __declspec(thread) int32_t etMemContextS;
@@ -1352,17 +1353,17 @@ struct AllocationContext
     void Leave() { etMemContextS = previous; }
 };
 
-void TESObjectCELL_AddSkyActorRef(TESObjectCELL* tracker, ObjectReference* reference)
+void TESObjectCELL::AddSkyActorRef(ObjectReference* reference)
 {
     AllocationContext scope;
     scope.Enter(0x67);
-    if (tracker->pLoadedData && reference)
+    if (pLoadedData && reference)
     {
-        TESObjectCELL_CellRefLockEnter(tracker);
+        TESObjectCELL_CellRefLockEnter(this);
         ObjectHandle handle;
         ObjectHandle* newHandle = TESObjectREFR_GetHandle(reference, &handle);
-        AddUnique_BSPointerHandle_TESObjectREFR(&tracker->pLoadedData->SkyActorsA, newHandle);
-        TESObjectCELL_CellRefLockLeave(tracker);
+        AddUnique_BSPointerHandle_TESObjectREFR(&pLoadedData->SkyActorsA, newHandle);
+        TESObjectCELL_CellRefLockLeave(this);
     }
     scope.Leave();
 }
@@ -2310,18 +2311,19 @@ struct TESObjectCELL
     uint32_t ReferencesA_iAllocSize;
     uint32_t allocationState;
     int32_t ReferencesA_iSize;
+    TESObjectREFR* GetFirstRefrType(uint8_t type, bool skipDeleted);
 };
 
 void TESObjectCELL_CellRefLockEnter(TESObjectCELL* collection);
 void TESObjectCELL_CellRefLockLeave(TESObjectCELL* collection);
 
-TESObjectREFR* TESObjectCELL_GetFirstRefrType(TESObjectCELL* collection, uint8_t type, bool skipDeleted)
+TESObjectREFR* TESObjectCELL::GetFirstRefrType(uint8_t type, bool skipDeleted)
 {
-    TESObjectCELL_CellRefLockEnter(collection);
+    TESObjectCELL_CellRefLockEnter(this);
     ObjectReferencePtr result = {nullptr};
-    for (ptrdiff_t index = collection->ReferencesA_iSize - 1; index >= 0 && !result.reference; --index)
+    for (ptrdiff_t index = ReferencesA_iSize - 1; index >= 0 && !result.reference; --index)
     {
-        ObjectReferencePtr entry = collection->ReferencesA_pBuffer[index];
+        ObjectReferencePtr entry = ReferencesA_pBuffer[index];
         TESObjectREFR* reference = entry.reference;
         if (reference)
         {
@@ -2332,7 +2334,7 @@ TESObjectREFR* TESObjectCELL_GetFirstRefrType(TESObjectCELL* collection, uint8_t
             entry.Release();
         }
     }
-    TESObjectCELL_CellRefLockLeave(collection);
+    TESObjectCELL_CellRefLockLeave(this);
     TESObjectREFR* reference = result.reference;
     result.Release();
     return reference;
@@ -7654,11 +7656,12 @@ struct TESObjectLIGH
 {
 	char pad00[0x154];
 	unsigned int data_flags;
+    unsigned char GetNoFlicker();
 };
 
-unsigned char TESObjectLIGH_GetNoFlicker(TESObjectLIGH* apThis)
+unsigned char TESObjectLIGH::GetNoFlicker()
 {
-	unsigned int u1542 = apThis->data_flags;
+	unsigned int u1542 = data_flags;
 	if (!((unsigned char)(u1542 >> 3) & 1))
 	{
 	if (!((unsigned char)(u1542 >> 6) & 1))
@@ -7683,18 +7686,21 @@ struct TESForm
     unsigned __int64 unk00;
     unsigned __int64 SourceFiles;
     unsigned int iFormFlags;
+    unsigned char GetReflectedByAutoWater() const;
 };
-unsigned char TESForm_GetReflectedByAutoWater(const TESForm* record)
+unsigned char TESForm::GetReflectedByAutoWater() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->iFormFlags >> 28);
+    unsigned char bits = static_cast<unsigned char>(iFormFlags >> 28);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESForm_GetReflectedByAutoWater
 
 // @f4 0x1403e8eb0
 namespace ns_Sky_GetSkyStaticColor {
-struct Sky { char m_pad[1]; };
-Sky* Sky_GetSkyStaticColor(Sky* self) { return (Sky*)(self + 0x144); }
+    struct Sky { char m_pad[1];
+    Sky* GetSkyStaticColor();
+};
+Sky* Sky::GetSkyStaticColor() { return (Sky*)(this + 0x144); }
 }   // namespace ns_Sky_GetSkyStaticColor
 
 // @f4 0x1403e8ec0

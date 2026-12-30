@@ -548,13 +548,14 @@ struct BSLightingShaderPropertyUShortController {
     Inner* m_pkTarget;  // 38
     char pad40[0x10];
     uint32_t uiType;           // 50
+    uint16_t* QTarget();
 };
 
 // The inner object's 16-bit element the table at 0x146733270 gives for the kind.
-uint16_t* BSLightingShaderPropertyUShortController_QTarget(BSLightingShaderPropertyUShortController* object)
+uint16_t* BSLightingShaderPropertyUShortController::QTarget()
 {
-    uint32_t index = BSLightingShaderPropertyUShortController_uiUShortOffsetTableA[object->uiType];
-    return &object->m_pkTarget->base[index];
+    uint32_t index = BSLightingShaderPropertyUShortController_uiUShortOffsetTableA[uiType];
+    return &m_pkTarget->base[index];
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_QTarget
 
@@ -572,10 +573,11 @@ struct BSLightingShaderPropertyUShortController {
     uint64_t m_spNext;
     uint64_t m_spInterpolator;
     int uiType;
+    int QType();
 };
 
-int BSLightingShaderPropertyUShortController_QType(BSLightingShaderPropertyUShortController* self) {
-    return self->uiType;
+int BSLightingShaderPropertyUShortController::QType() {
+    return uiType;
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_QType
 
@@ -593,10 +595,11 @@ struct BSLightingShaderPropertyUShortController {
     uint64_t m_spNext;
     uint64_t m_spInterpolator;
     int uiType;
+    void SetType(int value);
 };
 
-void BSLightingShaderPropertyUShortController_SetType(BSLightingShaderPropertyUShortController* self, int value) {
-    self->uiType = value;
+void BSLightingShaderPropertyUShortController::SetType(int value) {
+    uiType = value;
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_SetType
 

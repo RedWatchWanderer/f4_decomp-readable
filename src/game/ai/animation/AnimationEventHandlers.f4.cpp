@@ -3786,6 +3786,7 @@ struct BSAnimationGraphManager {
     ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
+    void ForEachAnimationGraph(void* context);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -3812,14 +3813,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor(BSAnimationGraphManager* container, void* context)
+void BSAnimationGraphManager::ForEachAnimationGraph(void* context)
 {
     TagScope tag(0x73);
     {
-        AutoLock guard(&container->lock);
+        AutoLock guard(&lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_operator_call(context, &container->spGraphA.begin()[index]);
+        for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_operator_call(context, &spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor
@@ -4123,21 +4124,22 @@ struct CombatEventSource {
         result.found = result.entry != NULL;
         return result;
     }
+    bool NotifyInternal(void* argument);
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatMotionStateChangeEvent(CombatEventSource* table, void* argument)
+bool CombatEventSource::NotifyInternal(void* argument)
 {
     bool called = false;
-    if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatMotionStateChangeEvent_uiEventID)) > 0) {
-        ScopedLock guard(&table->lock);
+    if ((uiRegisteredEvents & (1 << CombatEventT_CombatMotionStateChangeEvent_uiEventID)) > 0) {
+        ScopedLock guard(&lock);
 
         uint32_t key = CombatEventT_CombatMotionStateChangeEvent_uiEventID;
-        uint32_t stamp = table->uiModifiedCount;
+        uint32_t stamp = uiModifiedCount;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
 
-        TableLookup found = table->find(key, hash);
+        TableLookup found = find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
             CallbackArray callbacks;
@@ -4145,7 +4147,7 @@ bool CombatEventSource_NotifyInternal_CombatMotionStateChangeEvent(CombatEventSo
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
-                if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatMotionStateChangeEvent(table, callback)) {
+                if (uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatMotionStateChangeEvent(this, callback)) {
                     callback->function(callback, argument);
                     called = true;
                 }

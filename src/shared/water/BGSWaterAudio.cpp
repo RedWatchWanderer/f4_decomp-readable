@@ -1867,9 +1867,10 @@ namespace ns_TESWaterForm_QWaterSound {
 struct TESWaterForm {
     char m_pad_0x0[0xa8];
     void* pWaterSound;
+    void* QWaterSound();
 };
 
-void* TESWaterForm_QWaterSound(TESWaterForm* self) { return self->pWaterSound; }
+void* TESWaterForm::QWaterSound() { return pWaterSound; }
 }   // namespace ns_TESWaterForm_QWaterSound
 
 // @f4 0x1407d5eb0

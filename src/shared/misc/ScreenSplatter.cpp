@@ -416,10 +416,11 @@ struct BSSplatterExtraData {
     uint64_t unk08;
     uint64_t m_kName;
     uint8_t unk18;
+    void* GetValue();
 };
 
-void* BSSplatterExtraData_GetValue(BSSplatterExtraData* self) {
-    return &self->unk18;
+void* BSSplatterExtraData::GetValue() {
+    return &unk18;
 }
 }   // namespace ns_BSSplatterExtraData_GetValue
 

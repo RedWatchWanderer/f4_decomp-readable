@@ -876,13 +876,14 @@ struct BGSStoryManager
 {
 	char pad00[0x18];
 	HashTable0 EventBranchMap;
+    unsigned __int64 GetNodeForEvent(unsigned __int64 auiArg1);
 };
 #pragma pack(pop)
 
-unsigned __int64 BGSStoryManager_GetNodeForEvent(BGSStoryManager* apThis, unsigned __int64 auiArg1)
+unsigned __int64 BGSStoryManager::GetNodeForEvent(unsigned __int64 auiArg1)
 {
 	unsigned __int64 hv0;
-	bool r0 = Get(apThis->EventBranchMap, auiArg1, hv0);
+	bool r0 = Get(EventBranchMap, auiArg1, hv0);
 	if (r0)
 	{
 	return hv0;
@@ -908,16 +909,17 @@ struct BGSStoryManager {
     uint32_t EventBranchMap_uiLastFree;
     uint8_t unk30[0x10];
     SetEntry* EventBranchMap_pTable;
+    void ClearData();
 };
 
 void BSTScatterTableKernel_NoOpFunctor_BGSRegisteredStoryEvent(SetEntry* entry, void** value);
 
-void BGSStoryManager_ClearData(BGSStoryManager* container)
+void BGSStoryManager::ClearData()
 {
-    SetEntry* entry = container->EventBranchMap_pTable;
+    SetEntry* entry = EventBranchMap_pTable;
     void* zero = 0;
     if (entry != 0) {
-        uint32_t remaining = container->EventBranchMap_uiSize;
+        uint32_t remaining = EventBranchMap_uiSize;
         if (remaining != 0) {
             do {
                 --remaining;
@@ -929,11 +931,11 @@ void BGSStoryManager_ClearData(BGSStoryManager* container)
             } while (remaining != 0);
         }
     } else {
-        container->EventBranchMap_uiSize = 0;
+        EventBranchMap_uiSize = 0;
     }
-    container->EventBranchMap_uiFree = container->EventBranchMap_uiSize;
-    (&container->EventBranchMap_uiLastFree)[0] = container->EventBranchMap_uiSize;
-    container->pRoot = zero;
+    EventBranchMap_uiFree = EventBranchMap_uiSize;
+    (&EventBranchMap_uiLastFree)[0] = EventBranchMap_uiSize;
+    pRoot = zero;
 }
 }   // namespace ns_BGSStoryManager_ClearData
 
@@ -2448,11 +2450,12 @@ struct BGSStoryManagerNodeBase
     uint64_t unk18; // 018
     uint64_t unk20; // 020
     uint64_t pParent; // 028
+    uint64_t QParent();
 };
 
-uint64_t BGSStoryManagerNodeBase_QParent(BGSStoryManagerNodeBase* object)
+uint64_t BGSStoryManagerNodeBase::QParent()
 {
-    return object->pParent;
+    return pParent;
 }
 }   // namespace ns_BGSStoryManagerNodeBase_QParent
 

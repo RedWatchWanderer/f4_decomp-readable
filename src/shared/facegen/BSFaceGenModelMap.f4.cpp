@@ -851,12 +851,13 @@ struct BSFaceGenModelMap {
     uint8_t unk00[0x8];
     uint8_t table[0x28];
     uint8_t lock[0x8];
+    bool SetAt(void* key, void* value);
 };
 
-bool BSFaceGenModelMap_SetAt(BSFaceGenModelMap* owner, void* key, void* value)
+bool BSFaceGenModelMap::SetAt(void* key, void* value)
 {
-    ScopedWriteLock scope(owner->lock);
-    return BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap_2(owner->table, key, value);
+    ScopedWriteLock scope(lock);
+    return BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap_2(table, key, value);
 }
 }   // namespace ns_BSFaceGenModelMap_SetAt_BSFixedString
 

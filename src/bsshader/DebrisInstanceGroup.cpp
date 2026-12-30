@@ -168,10 +168,11 @@ struct Array {
 struct DebrisInstanceGroup {
     uint8_t m_o0[0x190];
     Array m_o190;
+    void Add(DebrisInstanceNode* instance);
 };
 
-void NVFlex_DebrisInstanceGroup_Add(DebrisInstanceGroup* self, DebrisInstanceNode* instance) {
-    Array* arr = &self->m_o190;
+void DebrisInstanceGroup::Add(DebrisInstanceNode* instance) {
+    Array* arr = &m_o190;
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o8 = arr;
@@ -505,6 +506,7 @@ struct DebrisInstanceGroupPass
 {
 	char pad00[0x10];
 	BSRenderPass* m_renderPass;
+    void Render(unsigned __int64 auiArg1, unsigned int auiArg2);
 };
 
 struct BSRenderPass
@@ -524,15 +526,15 @@ struct Localm28
 extern void* std_Func_impl_vftable_lambda_2e935399[];
 void NVFlex_DebrisInstanceGroupPass_Render_function(DebrisInstanceGroupPass*, void*);
 
-void NVFlex_DebrisInstanceGroupPass_Render_BSShaderAccumulator(DebrisInstanceGroupPass* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
+void DebrisInstanceGroupPass::Render(unsigned __int64 auiArg1, unsigned int auiArg2)
 {
 	Localm28 kLocalm28;
-	if (apThis->m_renderPass->eAccumulationHint == (unsigned int)auiArg2)
+	if (m_renderPass->eAccumulationHint == (unsigned int)auiArg2)
 	{
 	kLocalm28.pVtable = std_Func_impl_vftable_lambda_2e935399;
 	kLocalm28.p8 = &auiArg1;
 	kLocalm28.p18 = &kLocalm28;
-	NVFlex_DebrisInstanceGroupPass_Render_function(apThis, &kLocalm28);
+	NVFlex_DebrisInstanceGroupPass_Render_function(this, &kLocalm28);
 	}
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroupPass_Render_BSShaderAccumulator

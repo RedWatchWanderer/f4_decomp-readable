@@ -3977,6 +3977,8 @@ public:
     virtual void Slot3B();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
+public:
+    void PostErrorToLogger(char* text, uint32_t flags);
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
@@ -3986,14 +3988,14 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_1024_BGSGameScriptAnimCallbackMgr(IVirtualMachine* target, char* text, uint32_t flags)
+void IVirtualMachine::PostErrorToLogger(char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
     message.text = text;
     BSFixedString_ctor(&message.name);
-    target->Report(&message, flags);
+    Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -7779,10 +7781,11 @@ namespace ns_GameScript_Internal_CallbackList_QEventName {
 struct CallbackList {
     uint64_t unk00;
     uint8_t unk08;
+    void* QEventName();
 };
 
-void* GameScript_Internal_CallbackList_QEventName(CallbackList* self) {
-    return &self->unk08;
+void* CallbackList::QEventName() {
+    return &unk08;
 }
 }   // namespace ns_GameScript_Internal_CallbackList_QEventName
 
@@ -7793,11 +7796,12 @@ struct AnimationCallbacks
 {
     uint8_t unknown00[0x0C];
     uint32_t uiFormID;
+    uint32_t QFormID();
 };
 
-uint32_t GameScript_Internal_AnimationCallbacks_QFormID(AnimationCallbacks* object)
+uint32_t AnimationCallbacks::QFormID()
 {
-    return object->uiFormID;
+    return uiFormID;
 }
 }   // namespace ns_GameScript_Internal_AnimationCallbacks_QFormID
 

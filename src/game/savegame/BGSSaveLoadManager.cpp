@@ -410,6 +410,7 @@ struct BGSSaveLoadManager
 {
 	char pad00[0x3c];
 	unsigned char u3c;
+    unsigned int GetSaveFileSize(unsigned __int64 auiArg1);
 };
 
 struct Localm128
@@ -439,16 +440,16 @@ void BGSSaveLoadGame_SaveGame(Type*, void*, unsigned int);
 void BGSSaveLoadHistory_Rewind(void*, unsigned int);
 void BGSSaveLoadFile_dtor(void*);
 
-unsigned int BGSSaveLoadManager_GetSaveFileSize(BGSSaveLoadManager* apThis, unsigned __int64 auiArg1)
+unsigned int BGSSaveLoadManager::GetSaveFileSize(unsigned __int64 auiArg1)
 {
 	Localm128 kLocalm128;
-	apThis->u3c = 1;
+	u3c = 1;
 	BGSSaveLoadFile_ctor(&kLocalm128, auiArg1, 1, 0);
 	BGSSaveLoadFile_SetSaveFileName(&kLocalm128, auiArg1);
 	unsigned int u3302 = pSaveLoadGame->u330;
-	BGSSaveLoadManager_SaveGameHeader(apThis, &kLocalm128);
+	BGSSaveLoadManager_SaveGameHeader(this, &kLocalm128);
 	BGSSaveLoadGame_SaveGame(pSaveLoadGame, &kLocalm128, 0);
-	apThis->u3c = 0;
+	u3c = 0;
 	BGSSaveLoadHistory_Rewind(&pSaveLoadGame->k320, u3302);
 	unsigned int u1102 = kLocalm128.u110;
 	BGSSaveLoadFile_dtor(&kLocalm128);
@@ -667,6 +668,7 @@ struct BGSSaveLoadManager
     unsigned char me0;
     uint8_t pade1[0x37];
     unsigned char m118;
+    void Quicksave();
 };
 
 struct Object2
@@ -694,20 +696,20 @@ void* BSFixedString_dtor(void*);
 void* BSFixedString_operator_assign(void*, void*);
 void* BSFixedString_operator_assign_2(void*, void*);
 
-void BGSSaveLoadManager_Quicksave(BGSSaveLoadManager* apArg1)
+void BGSSaveLoadManager::Quicksave()
 {
     unsigned char tmp[272];
     StackObj158 tmp2;
-    unsigned char result = BGSSaveLoadManager_IsSavingAllowed(apArg1);
+    unsigned char result = BGSSaveLoadManager_IsSavingAllowed(this);
     if (result != 0)
     {
-        BGSSaveLoadManager_GenerateSaveFileName(apArg1, tmp, 0, 2);
-        BSFixedString_operator_assign(&apArg1->me0, &apArg1->m118);
-        unsigned char result4 = BGSSaveLoadManager_SaveGame(apArg1, tmp, -1, 0, 0);
+        BGSSaveLoadManager_GenerateSaveFileName(this, tmp, 0, 2);
+        BSFixedString_operator_assign(&me0, &m118);
+        unsigned char result4 = BGSSaveLoadManager_SaveGame(this, tmp, -1, 0, 0);
         if (result4 != 0)
         {
             void* result5 = BSFixedString_ctor_char(&tmp2, tmp);
-            BSFixedString_operator_assign_2(&apArg1->m118, result5);
+            BSFixedString_operator_assign_2(&m118, result5);
             BSFixedString_dtor(&tmp2);
         }
         return;
@@ -1322,6 +1324,7 @@ struct BGSSaveLoadManager
     bool bIsSaveListBuilt;         // src: PDB 1.10.155
     char Reserved21[0xF];
     uint64_t SaveGameListBuildID;  // src: PDB 1.10.155
+    bool UpdatePlayerIDUsed(uint64_t aPlayerID);
 };
 
 // BGSSaveLoadManager::BuildSaveGameList  // src: PDB 1.10.155
@@ -1331,19 +1334,19 @@ extern void BGSSaveLoadManager_BuildSaveGameList(BGSSaveLoadManager* aThis, uint
 extern void BGSSaveLoadManager_RemovePlayerID(BGSSaveLoadManager* aThis, uint64_t aPlayerID);
 
 // BGSSaveLoadManager::UpdatePlayerIDUsed  // src: PDB 1.10.155
-bool BGSSaveLoadManager_UpdatePlayerIDUsed(BGSSaveLoadManager* aThis, uint64_t aPlayerID)
+bool BGSSaveLoadManager::UpdatePlayerIDUsed(uint64_t aPlayerID)
 {
-    uint64_t buildID = aThis->SaveGameListBuildID;
+    uint64_t buildID = SaveGameListBuildID;
     bool result = false;
-    if (!aThis->bIsSaveListBuilt || buildID != aPlayerID)
-        BGSSaveLoadManager_BuildSaveGameList(aThis, aPlayerID);
-    if (aThis->iSize == 0)
+    if (!bIsSaveListBuilt || buildID != aPlayerID)
+        BGSSaveLoadManager_BuildSaveGameList(this, aPlayerID);
+    if (iSize == 0)
     {
-        BGSSaveLoadManager_RemovePlayerID(aThis, aPlayerID);
+        BGSSaveLoadManager_RemovePlayerID(this, aPlayerID);
         result = true;
     }
     if (aPlayerID != buildID)
-        BGSSaveLoadManager_BuildSaveGameList(aThis, buildID);
+        BGSSaveLoadManager_BuildSaveGameList(this, buildID);
     return result;
 }
 }   // namespace ns_BGSSaveLoadManager_UpdatePlayerIDUsed
@@ -1854,6 +1857,7 @@ struct BGSSaveLoadManager {
     char flags[0x2f]; ImageInfo secondary,primary;
     char background[0xc0]; void* event;
     char scheduling[0x20]; SaveQueue queue;
+    bool ExecuteSystemUtilitySave(int type,unsigned char background);
 };
 struct SaveService {
     virtual ~SaveService();
@@ -1894,34 +1898,34 @@ extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
 // src: save prefixes for player, auto, quick and exit saves.
-bool BGSSaveLoadManager_ExecuteSystemUtilitySave(BGSSaveLoadManager* manager,int type,unsigned char background) {
+bool BGSSaveLoadManager::ExecuteSystemUtilitySave(int type,unsigned char background) {
     if(Service()->busy) return false;
     if(type==1) background=true;
     else if(!background) BSSystemUtility_SetLostFocus(BSSystemUtility_QInstance(),true);
     char buffer[260];
-    BGSSaveLoadManager_GenerateSaveFileName(manager,buffer,0,type);
-    BGSSaveLoadManager_StartSaveGame(manager);
+    BGSSaveLoadManager_GenerateSaveFileName(this,buffer,0,type);
+    BGSSaveLoadManager_StartSaveGame(this);
     BGSSaveLoadGame_CleanupExpiredData(pSaveLoadGame);
     void* memory=MemoryManager_Allocate(Heap(),0x118,0,false);
     SaveJob* job=memory?BGSSaveLoadFile_ctor(memory,buffer,true,0x2800):0;
     BGSSaveLoadFile_SetSaveFileName(job,buffer);
     SaveFile* file=job->file;
-    manager->active=job;
-    manager->done=false;
+    active=job;
+    done=false;
     bool success=false;
-    if(BGSSaveLoadManager_SaveGameOnMemory(manager,job,-1,false,true)==1) {
+    if(BGSSaveLoadManager_SaveGameOnMemory(this,job,-1,false,true)==1) {
         file->ops->Seek(file,file->ops->Length(file));
         Details details;
         BGSSaveLoadFileEntry_ctor(&details,str_empty,0);
         BGSSaveLoadHeader_LoadHeaderData(job,&details);
         details.resolved=true;
         char id[16];
-        FormatTextBuffer(id,sizeof(id),str_08X,manager->player);
-        if((manager->player>>32)&SurvivalSaveFlag) strcat_s(id,sizeof(id),str_S);
-        if((manager->player>>32)&ModdedSaveFlag) strcat_s(id,sizeof(id),str_M_2);
+        FormatTextBuffer(id,sizeof(id),str_08X,this->player);
+        if((this->player>>32)&SurvivalSaveFlag) strcat_s(id,sizeof(id),str_S);
+        if((this->player>>32)&ModdedSaveFlag) strcat_s(id,sizeof(id),str_M_2);
         switch(type) {
         case 1:
-            FormatTextBuffer(buffer,sizeof(buffer),str_s_u_s,str_SAVE_AUTO,manager->autoSlot,id);
+            FormatTextBuffer(buffer,sizeof(buffer),str_s_u_s,str_SAVE_AUTO,autoSlot,id);
             strcpy_s(file->filename,sizeof(file->filename),buffer);
             file->replace=true;
             break;
@@ -1963,38 +1967,38 @@ bool BGSSaveLoadManager_ExecuteSystemUtilitySave(BGSSaveLoadManager* manager,int
         unsigned level=BGSSaveLoadFileEntry_GetPlayerLevel(&details);
         FormatTextBuffer(buffer,sizeof(buffer),str_s_s_u_s_s,player,label,level,sPlayTime_uValue_str,time);
         strcpy_s(file->description,sizeof(file->description),buffer);
-        file->primary.width=manager->primary.width;
-        file->primary.height=manager->primary.height;
-        file->primary.format=manager->primary.format;
-        file->primary.pixels=manager->primary.pixels;
-        file->secondary.width=manager->secondary.width;
-        file->secondary.height=manager->secondary.height;
-        file->secondary.format=manager->secondary.format;
-        file->secondary.pixels=manager->secondary.pixels;
+        file->primary.width=primary.width;
+        file->primary.height=primary.height;
+        file->primary.format=primary.format;
+        file->primary.pixels=primary.pixels;
+        file->secondary.width=secondary.width;
+        file->secondary.height=secondary.height;
+        file->secondary.format=secondary.format;
+        file->secondary.pixels=secondary.pixels;
         file->callback=BGSSaveLoadManager_SysUtilSaveCompleteCallback;
         if(background==1) {
             SaveRequest request;
             request.kind=0; request.job=0; request.flags=0;
             BSFixedString_ctor(&request.name);
-            request.kind=2; request.job=manager->active;
-            while(!manager->queue.Push(&request)) {}
-            SetEvent(manager->event);
+            request.kind=2; request.job=active;
+            while(!queue.Push(&request)) {}
+            SetEvent(event);
             if(TES_bLoadingMenuOpen || type==3) while(Service()->busy) Sleep(100);
             BSFixedString_dtor(&request.name);
         } else {
             Service()->Save(file);
-            if(Service()->failed) --manager->pending;
+            if(Service()->failed) --pending;
         }
         success=true;
         BGSSaveLoadFileEntry_dtor(&details);
     } else {
         BSprintf(str_BGSSaveLoadManager_ExecuteSystemUtilityS);
-        manager->active=0;
+        active=0;
         BGSSaveLoadFile_dtor(job);
         MemoryManager_Deallocate(Heap(),job,false);
     }
     MemoryManager_CleanCompactingStore(Heap(),false);
-    BGSSaveLoadManager_EndSaveGame(manager);
+    BGSSaveLoadManager_EndSaveGame(this);
     return success;
 }
 }   // namespace ns_BGSSaveLoadManager_ExecuteSystemUtilitySave
@@ -2063,15 +2067,16 @@ struct BGSSaveLoadManager
     uint8_t  m_auGap00[0x7c];
     uint32_t PlayerIDNameMap_uiSize;   // 0x7c
     uint32_t PlayerIDNameMap_uiFree;   // 0x80
+    bool ExecuteSystemUtilityDelete();
 };
 
 extern "C" void* BSSystemUtility_QInstance();
 extern "C" void BSSystemUtility_SetLostFocus(void* p, bool b);
 extern "C" Obj* BSSaveDataSystemUtility_QInstance();
 
-bool BGSSaveLoadManager_ExecuteSystemUtilityDelete(BGSSaveLoadManager* self)
+bool BGSSaveLoadManager::ExecuteSystemUtilityDelete()
 {
-    int n = self->PlayerIDNameMap_uiSize - self->PlayerIDNameMap_uiFree;
+    int n = PlayerIDNameMap_uiSize - PlayerIDNameMap_uiFree;
     if (n)
     {
         BSSystemUtility_SetLostFocus(BSSystemUtility_QInstance(), 1);
@@ -2202,6 +2207,7 @@ struct BGSSaveLoadManager {
     void* SaveLoadTasksThread_HaveTask;
     uint8_t pad2[0x280 - 0x260];
     Queue SaveLoadTasksThread_AsyncSaveLoadOperationQueue;
+    void QueueBuildSaveGameList(void* arg);
 };
 
 extern int (__stdcall *imp_SetEvent)(void* h);
@@ -2209,9 +2215,9 @@ extern int (__stdcall *imp_SetEvent)(void* h);
 void BSFixedString_ctor(void*);
 void BSFixedString_dtor(void*);
 
-void BGSSaveLoadManager_QueueBuildSaveGameList(BGSSaveLoadManager* worker, void* arg)
+void BGSSaveLoadManager::QueueBuildSaveGameList(void* arg)
 {
-    worker->uiQueuedTasks |= 0x1000;
+    uiQueuedTasks |= 0x1000;
     Message msg;
     msg.type = 0;
     msg.a = 0;
@@ -2220,10 +2226,10 @@ void BGSSaveLoadManager_QueueBuildSaveGameList(BGSSaveLoadManager* worker, void*
     msg.a = 0;
     msg.type = 4;
     msg.b = (uint64_t)arg;
-    while (!worker->SaveLoadTasksThread_AsyncSaveLoadOperationQueue.Push(&msg))
+    while (!SaveLoadTasksThread_AsyncSaveLoadOperationQueue.Push(&msg))
     {
     }
-    imp_SetEvent(worker->SaveLoadTasksThread_HaveTask);
+    imp_SetEvent(SaveLoadTasksThread_HaveTask);
     BSFixedString_dtor(&msg.str);
 }
 }   // namespace ns_BGSSaveLoadManager_QueueBuildSaveGameList
@@ -2249,6 +2255,7 @@ struct BGSSaveLoadManager {
     void* SaveLoadTasksThread_HaveTask;
     uint8_t pad2[0x280 - 0x260];
     Queue SaveLoadTasksThread_AsyncSaveLoadOperationQueue;
+    void QueueCheckAvailableDiskSpace();
 };
 
 extern "C" __declspec(dllimport) unsigned long __stdcall SetEvent(void* h);
@@ -2256,7 +2263,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall SetEvent(void* h);
 void BSFixedString_ctor(void*);
 void BSFixedString_dtor(void*);
 
-void BGSSaveLoadManager_QueueCheckAvailableDiskSpace(BGSSaveLoadManager* worker)
+void BGSSaveLoadManager::QueueCheckAvailableDiskSpace()
 {
     Message request;
     request.type = 0;
@@ -2266,10 +2273,10 @@ void BGSSaveLoadManager_QueueCheckAvailableDiskSpace(BGSSaveLoadManager* worker)
     request.a = 0;
     request.type = 8;
     request.b = 0;
-    while (!worker->SaveLoadTasksThread_AsyncSaveLoadOperationQueue.Push(&request))
+    while (!SaveLoadTasksThread_AsyncSaveLoadOperationQueue.Push(&request))
     {
     }
-    SetEvent(worker->SaveLoadTasksThread_HaveTask);
+    SetEvent(SaveLoadTasksThread_HaveTask);
     BSFixedString_dtor(&request.str);
 }
 }   // namespace ns_BGSSaveLoadManager_QueueCheckAvailableDiskSpace
@@ -2439,14 +2446,15 @@ struct Member {
 struct BGSSaveLoadManager {
     uint8_t pad00[0x78];
     Member member;   // 78
+    void GetDisplayPlayerName(void* item);
 };
 void BSTScatterTableBase_GetAtImpl_uint64_BSFixedString(Member* member, void* const* item);
 
-void BGSSaveLoadManager_GetDisplayPlayerName(BGSSaveLoadManager* owner, void* item)
+void BGSSaveLoadManager::GetDisplayPlayerName(void* item)
 {
     if (item != NULL)
     {
-        BSTScatterTableBase_GetAtImpl_uint64_BSFixedString(&owner->member, &item);
+        BSTScatterTableBase_GetAtImpl_uint64_BSFixedString(&member, &item);
     }
 }
 }   // namespace ns_BGSSaveLoadManager_GetDisplayPlayerName
@@ -2524,29 +2532,30 @@ struct BGSSaveLoadManager
     uint8_t padA0[0xd0u - 0xa0u];
     uint64_t CurrentPlayerID;
     uint64_t DisplayPlayerID;
+    void CreateNewPlayerID();
 };
 
-void BGSSaveLoadManager_CreateNewPlayerID(BGSSaveLoadManager* self)
+void BGSSaveLoadManager::CreateNewPlayerID()
 {
     uint64_t id = BSRandom_UnsignedInt();
-    while (self->PlayerIDNameMap.find(id))
+    while (PlayerIDNameMap.find(id))
         id = BSRandom_UnsignedInt();
 
-    if (self->CurrentPlayerID != id) {
-        self->CurrentPlayerID = id;
-        if (self->SaveGameListBuildID != id) {
-            self->iCurrentSaveGameNumber = 0;
-            self->uiCurrentAutoSaveNumber = 0;
+    if (CurrentPlayerID != id) {
+        CurrentPlayerID = id;
+        if (SaveGameListBuildID != id) {
+            iCurrentSaveGameNumber = 0;
+            uiCurrentAutoSaveNumber = 0;
         }
     }
 
-    if (id != self->DisplayPlayerID) {
-        self->DisplayPlayerID = id;
+    if (id != DisplayPlayerID) {
+        DisplayPlayerID = id;
         *(uint64_t*)((uint8_t*)BSSaveDataSystemUtility_QInstance() + 0x18) = id;
     }
 
-    self->BGSSaveLoadManager_UpdateCurrentPlayerID(false);
-    self->DisplayPlayerID = 0;
+    BGSSaveLoadManager_UpdateCurrentPlayerID(false);
+    DisplayPlayerID = 0;
 }
 }   // namespace ns_BGSSaveLoadManager_CreateNewPlayerID
 
@@ -2853,6 +2862,7 @@ struct BGSSaveLoadManager
 {
     uint8_t pad0[0x40];
     int uiQueuedTasks; // +0x40
+    void StartLoadGame();
 };
 
 struct Object2
@@ -2943,7 +2953,7 @@ void* MovementAvoidBoxManager_RemoveAllPendingOperations(void*, int);
 void* atexit_atonexit(void (*)());
 void atexit_BSPathManager_QInstance_instance();
 
-void BGSSaveLoadManager_StartLoadGame(BGSSaveLoadManager* apArg1)
+void BGSSaveLoadManager::StartLoadGame()
 {
     void* result;
     void* result2;
@@ -2983,7 +2993,7 @@ void BGSSaveLoadManager_StartLoadGame(BGSSaveLoadManager* apArg1)
     BSFadeNode_bFadeEnabled = 0;
     BSFadeNode_bDrawFadingEnabled = 0;
     BSFadeNode_iFadeEnableCounter = 0;
-    result = SendHUDMessage_CloseHUD(apArg1);
+    result = SendHUDMessage_CloseHUD(this);
     result2 = PipboyDataManager_Clear(BSTSingletonSDMBase_pinstanceS_PipboyDataManager);
     result3 = TaskQueueInterface_ForceFlushQueues(TaskQueueInterface_pInstance);
     TaskQueueInterface_bActive = 0;
@@ -2999,7 +3009,7 @@ void BGSSaveLoadManager_StartLoadGame(BGSSaveLoadManager* apArg1)
     result10 = BSAudioManager_KillAll(result9, 0, 0x3e8);
     result11 = TESWaterSystem_ResetWaterDisplacementSimulation(BSTSingletonSDMBase_pinstanceS_TESWaterSystem);
     result12 = TESTrapListener_Revert();
-    int flags = apArg1->uiQueuedTasks;
+    int flags = uiQueuedTasks;
     if ((((((signed char)flags) >= 0 && (flags & 0x40) == 0) && (flags & 4) == 0) && (flags & 0x100) == 0) && (flags & 0x8000) == 0)
     {
         result13 = UI_CloseAllMenus(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
@@ -4948,6 +4958,7 @@ struct ForEachReferenceFunc {
 struct TES {
     char pad[0x18];
     void* pGridCellA;
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
 extern "C" void* tes_2;
@@ -4955,15 +4966,15 @@ extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_50a
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_50a8b7ee(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_50a8b7ee(TES* self, ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
     int iResult;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
     if (pInterior) {
         iResult = TESObjectCELL_ForEachReference_lambda_50a8b7ee(pInterior, arFunc);
     } else {
-        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_50a8b7ee(self->pGridCellA, arFunc);
+        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_50a8b7ee(pGridCellA, arFunc);
         if (iResult == 1) {
-            TESObjectCELL* pSky = TES_GetSkyCell(self);
+            TESObjectCELL* pSky = TES_GetSkyCell(this);
             if (pSky && pSky->cCellState == 8)
                 iResult = TESObjectCELL_ForEachReference_lambda_50a8b7ee(pSky, arFunc);
         }
@@ -8567,20 +8578,21 @@ struct SavefileMetadata
 {
     unsigned char unk00[0x120];
     char* PlayerID;
+    void* GetPlayerID();
 };
 
 void* TranslateFileIDToPlayerID_char(uint64_t length);
 
-void* SavefileMetadata_GetPlayerID(SavefileMetadata* holder)
+void* SavefileMetadata::GetPlayerID()
 {
-    char* cached = holder->PlayerID;
+    char* cached = PlayerID;
     if (cached != 0)
         return cached;
 
     void* result = 0;
-    if (holder->unk00[0] != 0)
+    if (unk00[0] != 0)
     {
-        char* separator = strpbrk((char*)holder->unk00, str_empty_36);
+        char* separator = strpbrk((char*)unk00, str_empty_36);
         if (separator != 0)
             result = TranslateFileIDToPlayerID_char((uint64_t)(separator + 1));
     }
@@ -8640,16 +8652,17 @@ struct BGSSaveLoadFileEntry {
     uint32_t unk2c;
     uint32_t iVersion;
     int uiSaveGameNumber;
+    int GetSaveGameNumber();
 };
 
 void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry* self);
 
 // BGSSaveLoadFileEntry_GetSaveGameNumber: returns the index, computing it on first use (-1 means not computed).  src: reasoned name (placeholder kept)
-int BGSSaveLoadFileEntry_GetSaveGameNumber(BGSSaveLoadFileEntry* self)
+int BGSSaveLoadFileEntry::GetSaveGameNumber()
 {
-    if (self->uiSaveGameNumber == -1)
-        BGSSaveLoadFileEntry_LoadData(self);
-    return self->uiSaveGameNumber;
+    if (uiSaveGameNumber == -1)
+        BGSSaveLoadFileEntry_LoadData(this);
+    return uiSaveGameNumber;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_GetSaveGameNumber
 
@@ -8829,12 +8842,13 @@ struct Data {
     uint8_t _CheckForMods;
     uint8_t bIgnoreMissingContent;
     uint8_t bResult;
+    uint8_t LoadGame();
 };
 
-uint8_t LoadGameJob_Data_LoadGame(Data* object)
+uint8_t Data::LoadGame()
 {
-    uint8_t result = BGSSaveLoadManager_DoLoadGame(object->rManager, object->pFileName, object->DeviceID, object->OutputStats, object->_CheckForMods, object->bIgnoreMissingContent);
-    object->bResult = result;
+    uint8_t result = BGSSaveLoadManager_DoLoadGame(rManager, pFileName, DeviceID, OutputStats, _CheckForMods, bIgnoreMissingContent);
+    bResult = result;
     return result;
 }
 }   // namespace ns_LoadGameJob_Data_LoadGame
@@ -9256,10 +9270,11 @@ struct BSSaveDataSystemUtility {
     uint64_t unk00;
     uint64_t pSaveDataEventCallback;
     uint8_t unk10;
+    unsigned int QActive();
 };
 
-unsigned int BSSaveDataSystemUtility_QActive(BSSaveDataSystemUtility* self) {
-    return self->unk10;
+unsigned int BSSaveDataSystemUtility::QActive() {
+    return unk10;
 }
 }   // namespace ns_BSSaveDataSystemUtility_QActive
 
@@ -9294,10 +9309,11 @@ struct BGSSaveLoadThread {
     uint64_t unk48;
     uint8_t IsRunnning;
     uint8_t IsBusy;
+    unsigned int QBusy();
 };
 
-unsigned int BGSSaveLoadThread_QBusy(BGSSaveLoadThread* self) {
-    return self->IsBusy;
+unsigned int BGSSaveLoadThread::QBusy() {
+    return IsBusy;
 }
 }   // namespace ns_BGSSaveLoadThread_QBusy
 

@@ -5549,6 +5549,7 @@ struct hkbRagdollInterface
     virtual void vf8();
     virtual void vf9();
     virtual Object2* vf10();
+    int getNumBones();
 };
 
 struct Object2
@@ -5558,9 +5559,9 @@ struct Object2
 };
 
 
-int hkbRagdollInterface_getNumBones(hkbRagdollInterface* apArg1)
+int hkbRagdollInterface::getNumBones()
 {
-    return apArg1->vf10()->m30;
+    return vf10()->m30;
 }
 }   // namespace ns_hkbRagdollInterface_getNumBones
 

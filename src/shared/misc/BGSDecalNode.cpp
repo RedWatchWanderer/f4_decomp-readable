@@ -66,12 +66,13 @@ struct BGSDecalNode
     uint64_t DecalCreationFrameA_pBuffer;
     uint8_t unknown160[0x10];
     uint8_t bSkinnedNode;
+    void RemoveTempDecals(uint64_t value);
 };
 
-void BGSDecalNode_RemoveTempDecals(BGSDecalNode* object, uint64_t value)
+void BGSDecalNode::RemoveTempDecals(uint64_t value)
 {
     uint64_t output = value;
-    RemoveFromDecalsListsWithFunctor_RemoveTempDecalFunctor(&object->DecalA_pBuffer, &object->DecalCreationFrameA_pBuffer, &output, object->bSkinnedNode);
+    RemoveFromDecalsListsWithFunctor_RemoveTempDecalFunctor(&DecalA_pBuffer, &DecalCreationFrameA_pBuffer, &output, bSkinnedNode);
 }
 }   // namespace ns_BGSDecalNode_RemoveTempDecals
 
@@ -87,12 +88,13 @@ struct BGSDecalNode
     uint64_t DecalCreationFrameA_pBuffer;
     uint8_t unknown160[0x10];
     uint8_t bSkinnedNode;
+    void RemoveFromDecalList(uint64_t value);
 };
 
-void BGSDecalNode_RemoveFromDecalList(BGSDecalNode* object, uint64_t value)
+void BGSDecalNode::RemoveFromDecalList(uint64_t value)
 {
     uint64_t output = value;
-    RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&object->DecalA_pBuffer, &object->DecalCreationFrameA_pBuffer, &output, object->bSkinnedNode);
+    RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&DecalA_pBuffer, &DecalCreationFrameA_pBuffer, &output, bSkinnedNode);
 }
 }   // namespace ns_BGSDecalNode_RemoveFromDecalList
 
@@ -120,6 +122,7 @@ struct BGSDecalNode
     unsigned char m158;
     uint8_t pad159[0x17];
     unsigned char bSkinnedNode;
+    void DetachChildEffect(BSTempEffect* apDecal);
 };
 
 struct BSTempEffect
@@ -182,22 +185,22 @@ void RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(void*, void*, void*, in
 void NiNode_DetachChild_NiPointer(void*, void*, void*);
 Object* BSFadeNode_FindParentFadeNode(void*, void*);
 
-void BGSDecalNode_DetachChildEffect(BGSDecalNode* apThis, BSTempEffect* apDecal)
+void BGSDecalNode::DetachChildEffect(BSTempEffect* apDecal)
 {
     Object4* spobject;
     void* tmp2;
     spobject = 0;
-    Object* result = BSFadeNode_FindParentFadeNode(apThis, apDecal);
+    Object* result = BSFadeNode_FindParentFadeNode(this, apDecal);
     if (result != 0)
     {
         _InterlockedIncrement((long*)&result->m8);
         result->m108 &= -0x40000001;
     }
-    int value2 = apThis->bSkinnedNode;
+    int value2 = bSkinnedNode;
     tmp2 = apDecal;
-    RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&apThis->m140, &apThis->m158, &tmp2, value2);
+    RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&m140, &m158, &tmp2, value2);
     void* result3 = apDecal->Get3D();
-    NiNode_DetachChild_NiPointer(apThis, result3, &spobject);
+    NiNode_DetachChild_NiPointer(this, result3, &spobject);
     if (result != 0)
     {
         long count0 = _InterlockedDecrement((long*)&result->m8);
@@ -291,6 +294,7 @@ struct BGSDecalNode
 	Member140_Object DecalA;
 	Member158_Object DecalCreationFrameA;
 	unsigned char bSkinnedNode;
+    void DetachChildEffect(BSTempEffect* apArg1, unsigned __int64 auiArg2);
 };
 
 class Result0
@@ -313,7 +317,7 @@ Result0* BSFadeNode_FindParentFadeNode();
 void RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(void*, void*, void*, unsigned int);
 unsigned __int64 NiNode_DetachChild_NiPointer(BGSDecalNode*, unsigned __int64, unsigned __int64);
 
-void BGSDecalNode_DetachChildEffect_NiPointer(BGSDecalNode* apThis, BSTempEffect* apArg1, unsigned __int64 auiArg2)
+void BGSDecalNode::DetachChildEffect(BSTempEffect* apArg1, unsigned __int64 auiArg2)
 {
 	Local8 kLocal8;
 	Result0* parentFadeNode = BSFadeNode_FindParentFadeNode();
@@ -322,11 +326,11 @@ void BGSDecalNode_DetachChildEffect_NiPointer(BGSDecalNode* apThis, BSTempEffect
 	_InterlockedIncrement(&parentFadeNode->u8);
 	parentFadeNode->u108 = parentFadeNode->u108 & 0xffffffffbfffffff;
 	}
-	unsigned char u1702 = apThis->bSkinnedNode;
+	unsigned char u1702 = bSkinnedNode;
 	kLocal8.p0 = apArg1;
-	RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&apThis->DecalA, &apThis->DecalCreationFrameA, &kLocal8, u1702);
+	RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&DecalA, &DecalCreationFrameA, &kLocal8, u1702);
 	unsigned __int64 r2 = apArg1->V44();
-	unsigned __int64 niPointer = NiNode_DetachChild_NiPointer(apThis, r2, auiArg2);
+	unsigned __int64 niPointer = NiNode_DetachChild_NiPointer(this, r2, auiArg2);
 	unsigned __int64 v2;
 	v2 = niPointer;
 	if (parentFadeNode)
@@ -428,6 +432,7 @@ struct BGSDecalNode {
     PointerArray DecalA;
     ValueArray DecalCreationFrameA;
     bool bSkinnedNode;
+    void AddDecal(BSTempEffect* object);
 };
 
 extern char BSTempEffectGeometryDecal_ms_RTTI;
@@ -436,16 +441,16 @@ extern uint32_t BGSDecalManager_iMaxSkinDecals_uValue_str;
 extern uint32_t BSShaderManager_St_uiFrameCount;
 void BGSDecalManager_FadeOldestSkinnedDecal();
 
-void BGSDecalNode_AddDecal(BGSDecalNode* list, BSTempEffect* object)
+void BGSDecalNode::AddDecal(BSTempEffect* object)
 {
-    if (list->bSkinnedNode && object && object->GetRTTI() == &BSTempEffectGeometryDecal_ms_RTTI) {
+    if (bSkinnedNode && object && object->GetRTTI() == &BSTempEffectGeometryDecal_ms_RTTI) {
         if (BSTSingletonSDMBase_pinstanceS_BGSDecalManager->count >= BGSDecalManager_iMaxSkinDecals_uValue_str) {
             BGSDecalManager_FadeOldestSkinnedDecal();
         }
         ++BSTSingletonSDMBase_pinstanceS_BGSDecalManager->count;
     }
 
-    PointerArray* objects = &list->DecalA;
+    PointerArray* objects = &DecalA;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> objectFunctor(objects);
     uint32_t index = objects->AddUninitialized(objectFunctor, objects->capacity, 8);
     if (index != (uint32_t)-1) {
@@ -459,7 +464,7 @@ void BGSDecalNode_AddDecal(BGSDecalNode* list, BSTempEffect* object)
     }
 
     uint32_t stamp = BSShaderManager_St_uiFrameCount;
-    ValueArray* stamps = &list->DecalCreationFrameA;
+    ValueArray* stamps = &DecalCreationFrameA;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> stampFunctor(stamps);
     uint32_t stampIndex = stamps->AddUninitialized(stampFunctor, stamps->capacity, 4);
     uint32_t* stampSlot = (uint32_t*)stamps->data + stampIndex;

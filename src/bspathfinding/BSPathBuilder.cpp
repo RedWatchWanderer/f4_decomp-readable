@@ -508,6 +508,7 @@ struct BSPathBuilder
 {
     uint8_t pad0[0x40];
     BSPathingSolution* spSolution;
+    int UpdatePathMoveToHigh(int apArg2);
 };
 
 struct BSPathingSolution
@@ -525,17 +526,17 @@ void BSVirtualPathingNode_UpdateNode(void*);
 unsigned char BSPathBuilder_FindLoadedNodeIndices(void*, int, void*, void*);
 unsigned char BSPathBuilder_BuildDetailedPath(void*, int);
 
-int BSPathBuilder_UpdatePathMoveToHigh(BSPathBuilder* apArg1, int apArg2)
+int BSPathBuilder::UpdatePathMoveToHigh(int apArg2)
 {
     int tmp;
     int tmp2;
     tmp2 = -1;
     tmp = -1;
-    if ((BSPathBuilder_FindLoadedNodeIndices(apArg1, apArg2, &tmp2, &tmp)) == 0)
+    if ((BSPathBuilder_FindLoadedNodeIndices(this, apArg2, &tmp2, &tmp)) == 0)
     {
         return 0;
     }
-    BSPathingSolution* value = apArg1->spSolution;
+    BSPathingSolution* value = spSolution;
     int value5 = 0;
     int cur2 = 0;
     if (value->VirtualPathingNodes_iSize > (unsigned int)cur2)
@@ -552,7 +553,7 @@ int BSPathBuilder_UpdatePathMoveToHigh(BSPathBuilder* apArg1, int apArg2)
                 value4 = value->VirtualPathingNodes_ExtendedBuffer_Core_Buffer;
             }
             BSPathingLocation_ClearTriangleData((uint8_t*)value4 + (((unsigned __int64)(unsigned int)cur2) * 0x38));
-            value = apArg1->spSolution;
+            value = spSolution;
             cur2 = cur2 + 1;
         } while ((unsigned int)cur2 < value->VirtualPathingNodes_iSize);
     }
@@ -566,13 +567,13 @@ int BSPathBuilder_UpdatePathMoveToHigh(BSPathBuilder* apArg1, int apArg2)
         do
         {
             void* value9;
-            if ((apArg1->spSolution->m8 & 0x80000000) != 0)
+            if ((spSolution->m8 & 0x80000000) != 0)
             {
-                value9 = &apArg1->spSolution->VirtualPathingNodes_ExtendedBuffer_Core_Buffer;
+                value9 = &spSolution->VirtualPathingNodes_ExtendedBuffer_Core_Buffer;
             }
             else
             {
-                value9 = apArg1->spSolution->VirtualPathingNodes_ExtendedBuffer_Core_Buffer;
+                value9 = spSolution->VirtualPathingNodes_ExtendedBuffer_Core_Buffer;
             }
             BSVirtualPathingNode_UpdateNode((uint8_t*)value9 + (((unsigned __int64)(unsigned int)cur3) * 0x38));
             cur3 = cur3 + 1;
@@ -580,7 +581,7 @@ int BSPathBuilder_UpdatePathMoveToHigh(BSPathBuilder* apArg1, int apArg2)
         value10 = cur3;
         value11 = value7;
     }
-    return ((BSPathBuilder_BuildDetailedPath(apArg1, apArg2)) == 0 ? -1 : 2);
+    return ((BSPathBuilder_BuildDetailedPath(this, apArg2)) == 0 ? -1 : 2);
 }
 }   // namespace ns_BSPathBuilder_UpdatePathMoveToHigh
 
@@ -723,6 +724,7 @@ struct BSPathBuilder
 {
     uint8_t unk00[0x40];
     BSPathingSolution* spSolution;
+    bool BuildStraightPathForVirtualNodes(uint32_t start, uint32_t end);
 };
 
 static inline BSVirtualPathingNode* GetLocations(BSPathingSolution* path)
@@ -740,17 +742,17 @@ uint32_t BSTArray_Add_BSPathingNode(BSTArrayHeapAllocator* nodes,const BSPathing
 bool BSVirtualPathingNode_IsVirtualTeleportDoorNode(const BSVirtualPathingNode* node);
 void BSPathingNode_SetActionAtNode(BSPathingNode* node, const ActionReference* action);
 
-bool BSPathBuilder_BuildStraightPathForVirtualNodes(BSPathBuilder* builder, uint32_t start, uint32_t end)
+bool BSPathBuilder::BuildStraightPathForVirtualNodes(uint32_t start, uint32_t end)
 {
     BSPathingLocation location;
     BSPathingLocation nodeLocation;
 
     for (uint32_t index = start; index <= end; ++index)
     {
-        BSVirtualPathingNode* locations = GetLocations(builder->spSolution);
+        BSVirtualPathingNode* locations = GetLocations(spSolution);
         BSPathingLocation_ctor_2(&location, &locations[index]);
 
-        locations = GetLocations(builder->spSolution);
+        locations = GetLocations(spSolution);
         if ((locations[index].flags & 2) == 0)
         {
             NavMeshInfo* info = BSPathingLocation_GetBestNavMeshInfo(&location);
@@ -762,16 +764,16 @@ bool BSPathBuilder_BuildStraightPathForVirtualNodes(BSPathBuilder* builder, uint
         offset.y = NiPoint3_ZERO_y;
         offset.z = NiPoint3_ZERO_z;
 
-        BSPathingSolution* path = builder->spSolution;
+        BSPathingSolution* path = spSolution;
         BSPathingLocation* added = BSPathingLocation_ctor_2(&nodeLocation, &location);
         BSTArray_Add_BSPathingNode(&path->allocator, added, &offset);
         BSPathingLocation_dtor(&location);
     }
 
-    BSVirtualPathingNode* endNode = &GetLocations(builder->spSolution)[end];
+    BSVirtualPathingNode* endNode = &GetLocations(spSolution)[end];
     if (BSVirtualPathingNode_IsVirtualTeleportDoorNode(endNode))
     {
-        BSPathingSolution* path = builder->spSolution;
+        BSPathingSolution* path = spSolution;
         BSVirtualPathingNode* locations = GetLocations(path);
         BSPathingNode* lastNode;
         if (path->base.size == 0)
@@ -3235,15 +3237,16 @@ struct CheckLineOfSightTriangleFlagFiltersAdapter
 {
     uint8_t unknown000[8];
     BSNavmeshFlagFilters* rFlagFilters;
+    bool CanCrossEdge(BSFastNavmeshEdgeHandle* source, BSFastNavmeshEdgeHandle* target);
 };
 
-bool CheckLineOfSightTriangleFlagFiltersAdapter_CanCrossEdge(CheckLineOfSightTriangleFlagFiltersAdapter* object, BSFastNavmeshEdgeHandle* source, BSFastNavmeshEdgeHandle* target)
+bool CheckLineOfSightTriangleFlagFiltersAdapter::CanCrossEdge(BSFastNavmeshEdgeHandle* source, BSFastNavmeshEdgeHandle* target)
 {
     Element* targetElement = &target->pNavMesh->Triangles_pBuffer[target->usTriangle];
     Element* sourceElement = &source->pNavMesh->Triangles_pBuffer[source->usTriangle];
     if (sourceElement != NULL && targetElement != NULL)
     {
-        BSNavmeshFlagFilters* filter = object->rFlagFilters;
+        BSNavmeshFlagFilters* filter = rFlagFilters;
         uint8_t flags = targetElement->flags;
         if ((filter->uiCantHaveFlags & flags) == 0)
         {

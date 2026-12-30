@@ -1725,10 +1725,11 @@ struct MemoryFileBuffer {
     uint64_t unk00;
     uint64_t iSize;
     uint8_t unk10;
+    void* QName();
 };
 
-void* BSResource_MemoryFileBuffer_QName(MemoryFileBuffer* self) {
-    return &self->unk10;
+void* MemoryFileBuffer::QName() {
+    return &unk10;
 }
 }   // namespace ns_BSResource_MemoryFileBuffer_QName
 
@@ -1737,10 +1738,11 @@ namespace ns_BSResource_MemoryFileBuffer_QSize {
 struct MemoryFileBuffer {
     uint64_t unk00;
     void* iSize;
+    void* QSize();
 };
 
-void* BSResource_MemoryFileBuffer_QSize(MemoryFileBuffer* self) {
-    return self->iSize;
+void* MemoryFileBuffer::QSize() {
+    return iSize;
 }
 }   // namespace ns_BSResource_MemoryFileBuffer_QSize
 

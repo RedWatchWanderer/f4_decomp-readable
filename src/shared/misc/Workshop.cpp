@@ -6654,18 +6654,19 @@ struct GridCellArray
 {
     uint8_t pad00[0x10];
     uint32_t size; // +0x10
+    int ForEachAttachedCell(void** context, TESObjectCELL* skip);
 };
 
 extern TESObjectCELL** GridCellArray_Get(GridCellArray* cells, uint32_t row, uint32_t column);
 extern void TESObjectCELL_ForEachReference_lambda_d1f6400f(TESObjectCELL* cell, void* context);
 
-int GridCellArray_ForEachAttachedCell_lambda_67ebf12b(GridCellArray* cells, void** context, TESObjectCELL* skip)
+int GridCellArray::ForEachAttachedCell(void** context, TESObjectCELL* skip)
 {
-    for (uint32_t i = 0; i < cells->size; ++i)
+    for (uint32_t i = 0; i < size; ++i)
     {
-        for (uint32_t j = 0; j < cells->size; ++j)
+        for (uint32_t j = 0; j < size; ++j)
         {
-            TESObjectCELL* cell = *GridCellArray_Get(cells, i, j);
+            TESObjectCELL* cell = *GridCellArray_Get(this, i, j);
             if (!cell)
                 continue;
             if (cell->cCellState != 8)
@@ -7801,12 +7802,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int Workshop_lambda_a75a944e_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_a75a944e(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && Workshop_lambda_a75a944e_operator_call(context, item) == 0) {
             break;
@@ -9278,6 +9280,7 @@ struct ForEachReferenceFunc {
 struct TES {
     char pad[0x18];
     void* pGridCellA;
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
 extern "C" void* tes_2;
@@ -9285,15 +9288,15 @@ extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d8
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_0d86108d(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_0d86108d(TES* self, ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
     int iResult;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
     if (pInterior) {
         iResult = TESObjectCELL_ForEachReference_lambda_0d86108d(pInterior, arFunc);
     } else {
-        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(self->pGridCellA, arFunc);
+        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(pGridCellA, arFunc);
         if (iResult == 1) {
-            TESObjectCELL* pSky = TES_GetSkyCell(self);
+            TESObjectCELL* pSky = TES_GetSkyCell(this);
             if (pSky && pSky->cCellState == 8)
                 iResult = TESObjectCELL_ForEachReference_lambda_0d86108d(pSky, arFunc);
         }
@@ -9315,6 +9318,7 @@ struct ForEachReferenceFunc {
 struct TES {
     char pad[0x18];
     void* pGridCellA;
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
 extern "C" void* tes_2;
@@ -9322,15 +9326,15 @@ extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_e6d372fb(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_e6d372fb(TES* self, ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
     int iResult;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
     if (pInterior) {
         iResult = TESObjectCELL_ForEachReference_lambda_e6d372fb(pInterior, arFunc);
     } else {
-        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(self->pGridCellA, arFunc);
+        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(pGridCellA, arFunc);
         if (iResult == 1) {
-            TESObjectCELL* pSky = TES_GetSkyCell(self);
+            TESObjectCELL* pSky = TES_GetSkyCell(this);
             if (pSky && pSky->cCellState == 8)
                 iResult = TESObjectCELL_ForEachReference_lambda_e6d372fb(pSky, arFunc);
         }
@@ -10473,6 +10477,7 @@ struct ExtraDataList {
     uint64_t unk00;
     BaseExtraList ExtraData;      // 0x08
     BSSpinLock lock;  // 0x20
+    void ForEachPowerLink(void* out);
 };
 
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -10493,12 +10498,12 @@ int* TESObjectREFR_GetHandle(void* form, int* out);
 int SplineUtils_GatherDirectlyConnectedSplines_operator_call(void* out, int* value, int count);
 
 // Adds the form id of every entry in the owner's mod list to the output.
-void ExtraDataList_ForEachPowerLink(ExtraDataList* owner, void* out)
+void ExtraDataList::ForEachPowerLink(void* out)
 {
     ModEntryList* list;
     {
-        SpinLockHolder holder(&owner->lock);
-        list = (ModEntryList*)BaseExtraList_GetExtraData(&owner->ExtraData, 0xd0);
+        SpinLockHolder holder(&lock);
+        list = (ModEntryList*)BaseExtraList_GetExtraData(&ExtraData, 0xd0);
         holder.Unlock();
     }
     if (!list)
@@ -10589,6 +10594,7 @@ struct ExtraDataList
         uint64_t mutationState;
     } extra;
     BSReadWriteLock ExtraRWLock;
+    void ForEachPowerLink(ChangeVisitor* visitor);
 };
 
 extern const ReferenceHandle BSUntypedPointerHandle_21_5_hNull;
@@ -10598,10 +10604,10 @@ ObjectReference* TESForm_GetFormByNumericID(uint32_t formId);
 ReferenceHandle* TESObjectREFR_GetHandle(ObjectReference* object, ReferenceHandle* handle);
 int Workshop_UpdateAllSplinesFunc_operator_call(ChangeVisitor* visitor, ReferenceHandle* handle, uint32_t flags);
 
-void ExtraDataList_ForEachPowerLink_Workshop_UpdateAllSplinesFunc(ExtraDataList* owner, ChangeVisitor* visitor)
+void ExtraDataList::ForEachPowerLink(ChangeVisitor* visitor)
 {
-    ReadAccess access(owner->ExtraRWLock);
-    ChangeList* list = BaseExtraList_GetExtraData(&owner->extra, 0xd0);
+    ReadAccess access(ExtraRWLock);
+    ChangeList* list = BaseExtraList_GetExtraData(&extra, 0xd0);
     access.Release();
 
     if (list)

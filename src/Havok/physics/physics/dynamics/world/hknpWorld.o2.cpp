@@ -170,15 +170,16 @@ struct ArrayStorage {
 struct hknpDeactivationManager {
     char pad0[8];
     ArrayStorage m_deactivationStates;
+    void reserveNumMotions(int count);
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(int* result, void* table, ArrayStorage* array, int newCapacity, int elemSize);
 
-void hknpDeactivationManager_reserveNumMotions(hknpDeactivationManager* self, int count) {
-    if (count > (int)self->m_deactivationStates.size) {
-        int capacity = self->m_deactivationStates.capacity & 0x3fffffff;
-        ArrayStorage* array = &self->m_deactivationStates;
+void hknpDeactivationManager::reserveNumMotions(int count) {
+    if (count > (int)m_deactivationStates.size) {
+        int capacity = m_deactivationStates.capacity & 0x3fffffff;
+        ArrayStorage* array = &m_deactivationStates;
         if (capacity < count) {
             int doubled = capacity * 2;
             int newCapacity = count < doubled ? doubled : count;

@@ -585,19 +585,21 @@ public:
     const char* m_current;       // 0x08
     uint8_t     m_pad010[0x04];  // 0x10
     int         m_counter;       // 0x14
+public:
+    const void* advanceAndAccessNext(const unsigned char* pData);
 };
 
 const void* hkBlockStreamBase_Reader_advanceToNewBlock(void* pThis);
 
-const void* hkBlockStream_Reader_advanceAndAccessNext(Reader* pThis, const unsigned char* pData)
+const void* Reader::advanceAndAccessNext(const unsigned char* pData)
 {
-    if (--pThis->m_counter > 0)
+    if (--m_counter > 0)
     {
-        const char* pNew = pThis->m_current + (pData[9] << 4);
-        pThis->m_current = pNew;
+        const char* pNew = m_current + (pData[9] << 4);
+        m_current = pNew;
         return pNew;
     }
-    return hkBlockStreamBase_Reader_advanceToNewBlock(pThis);
+    return hkBlockStreamBase_Reader_advanceToNewBlock(this);
 }
 }   // namespace ns_hkBlockStream_Reader_advanceAndAccessNext_hknpCollisionCache
 

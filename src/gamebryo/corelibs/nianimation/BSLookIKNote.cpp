@@ -246,6 +246,7 @@ struct BSLookIKNote
 	char pad00[0x18];
 	unsigned int u18;
 	unsigned int eState;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -257,11 +258,11 @@ struct Arg1
 
 void BSAnimNote_CopyMembers();
 
-void BSLookIKNote_CopyMembers(BSLookIKNote* apThis, Arg1* apArg1)
+void BSLookIKNote::CopyMembers(Arg1* apArg1)
 {
 	BSAnimNote_CopyMembers();
-	apArg1->u18 = apThis->u18;
-	unsigned int u1c2 = apThis->eState;
+	apArg1->u18 = u18;
+	unsigned int u1c2 = eState;
 	apArg1->u1c = u1c2;
 }
 }   // namespace ns_BSLookIKNote_CopyMembers

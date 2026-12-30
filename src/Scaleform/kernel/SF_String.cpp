@@ -4221,24 +4221,25 @@ struct StringBuffer
     uint64_t length;
     uint8_t unknown020[0x8];
     Allocator* allocator;
+    void Reserve(uint64_t count);
 };
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_StringBuffer_Reserve(StringBuffer* object, uint64_t count)
+void StringBuffer::Reserve(uint64_t count)
 {
-    if (count < object->capacity)
+    if (count < capacity)
         return;
-    uint64_t oldLength = object->length;
-    void* oldData = object->data;
+    uint64_t oldLength = length;
+    void* oldData = data;
     uint64_t newCapacity = (count + oldLength) & ~(oldLength - 1);
-    object->capacity = newCapacity;
+    capacity = newCapacity;
     if (oldData == NULL)
     {
-        object->data = object->allocator->unknown050(newCapacity, 0);
+        data = allocator->unknown050(newCapacity, 0);
         return;
     }
-    object->data = Scaleform_Memory_pGlobalHeap->unknown058(oldData, newCapacity);
+    data = Scaleform_Memory_pGlobalHeap->unknown058(oldData, newCapacity);
 }
 }   // namespace ns_Scaleform_StringBuffer_Reserve
 
@@ -4316,15 +4317,16 @@ struct StringBuffer {
     uint64_t Size;
     uint64_t BufferSize;
     uint64_t GrowSize;
+    void SetGrowSize(uint64_t requested);
 };
 
 uint8_t Scaleform_Alg_UpperBit(uint32_t value);
 
-void Scaleform_StringBuffer_SetGrowSize(StringBuffer* self, uint64_t requested)
+void StringBuffer::SetGrowSize(uint64_t requested)
 {
     if (requested <= 0x10)
     {
-        self->GrowSize = 0x10;
+        GrowSize = 0x10;
         return;
     }
 
@@ -4332,7 +4334,7 @@ void Scaleform_StringBuffer_SetGrowSize(StringBuffer* self, uint64_t requested)
     int64_t rounded = (int64_t)(1 << shift);
     if (rounded == (int64_t)requested)
         rounded = (int64_t)requested;
-    self->GrowSize = (uint64_t)rounded;
+    GrowSize = (uint64_t)rounded;
 }
 }   // namespace ns_Scaleform_StringBuffer_SetGrowSize
 

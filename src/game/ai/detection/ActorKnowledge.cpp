@@ -109,6 +109,7 @@ struct ActorKnowledge
     RefArray ListenerArray;     // 0x30
     uint8_t m_auUnk048[0x08];
     BSSpinLock m_kLock;    // 0x50
+    void RemoveDetectionListener(DetectionListener* pObject);
 };
 
 extern "C" void BSSpinLock_Lock(BSSpinLock* pLock, uint32_t uiFlags);
@@ -135,12 +136,12 @@ struct LockRef
     BSSpinLock* m_pLock;
 };
 
-void ActorKnowledge_RemoveDetectionListener(ActorKnowledge* pOwner, DetectionListener* pObject)
+void ActorKnowledge::RemoveDetectionListener(DetectionListener* pObject)
 {
     {
-        LockRef kLock = { &pOwner->m_kLock };
+        LockRef kLock = { &m_kLock };
         BSSpinLock_Lock(kLock.m_pLock, 0);
-        RefArray* pArray = &pOwner->ListenerArray;
+        RefArray* pArray = &ListenerArray;
         uint32_t uiIndex = 0xFFFFFFFF;
         for (uint32_t i = 0; i < pArray->m_uiSize && uiIndex == 0xFFFFFFFF; ++i)
         {
@@ -149,7 +150,7 @@ void ActorKnowledge_RemoveDetectionListener(ActorKnowledge* pOwner, DetectionLis
         }
         if (uiIndex != 0xFFFFFFFF)
         {
-            pObject->OnRemoved(pOwner);
+            pObject->OnRemoved(this);
             BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_uint(pArray, uiIndex, 1);
         }
         if (kLock.m_pLock != NULL)
@@ -250,28 +251,29 @@ struct ActorKnowledge {
     char pad30[0x40 - 0x28 - sizeof(DetectionState*)];
     int ListenerArray_iSize;
     char pad44[0x48 - 0x40 - sizeof(int)];
+    void SetDetectionState(DetectionState* newValue);
 };
 
 void ActorKnowledge_QueueDetectionListenerUpdate(ActorKnowledge* owner);
 
 // Replaces the owned reference, disposing the old object when its last
 // reference goes away, and refreshes the owner when requested.
-void ActorKnowledge_SetDetectionState(ActorKnowledge* owner, DetectionState* newValue)
+void ActorKnowledge::SetDetectionState(DetectionState* newValue)
 {
-    DetectionState* oldValue = owner->spDetectionState;
+    DetectionState* oldValue = spDetectionState;
     if (oldValue != newValue) {
         if (newValue) {
             _InterlockedIncrement(&newValue->refCount);
         }
-        owner->spDetectionState = newValue;
+        spDetectionState = newValue;
         if (oldValue) {
             if (_InterlockedDecrement(&oldValue->refCount) == 0) {
                 oldValue->Dispose();
             }
         }
     }
-    if (owner->ListenerArray_iSize) {
-        ActorKnowledge_QueueDetectionListenerUpdate(owner);
+    if (ListenerArray_iSize) {
+        ActorKnowledge_QueueDetectionListenerUpdate(this);
     }
 }
 }   // namespace ns_ActorKnowledge_SetDetectionState

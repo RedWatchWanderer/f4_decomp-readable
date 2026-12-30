@@ -2648,9 +2648,10 @@ struct BundleEntryRange {
 struct CacheEffect {
     uint8_t unknown000[0x10];
     uint32_t unknown010;
+    void ChainNextDefault(BundleEntryRange* source, BundleEntry* dest, BundleEntry* value);
 };
 
-void Scaleform_Render_CacheEffect_ChainNextDefault(CacheEffect* out, BundleEntryRange* source, BundleEntry* dest, BundleEntry* value)
+void CacheEffect::ChainNextDefault(BundleEntryRange* source, BundleEntry* dest, BundleEntry* value)
 {
     dest->unknown000 = source->unknown000;
     dest->unknown008 = 0;
@@ -2661,7 +2662,7 @@ void Scaleform_Render_CacheEffect_ChainNextDefault(CacheEffect* out, BundleEntry
     uint32_t count = source->unknown010;
     count &= 0x7FFFFFFFu;
     count += 2;
-    out->unknown010 = count;
+    unknown010 = count;
     source->unknown000 = dest;
     source->unknown008 = value;
     source->unknown010 = count;
@@ -2673,10 +2674,11 @@ namespace ns_Scaleform_Render_SortKey_GetData {
 struct SortKey {
     uint64_t unk00;
     void* unk08;
+    void* GetData();
 };
 
-void* Scaleform_Render_SortKey_GetData(SortKey* self) {
-    return self->unk08;
+void* SortKey::GetData() {
+    return unk08;
 }
 }   // namespace ns_Scaleform_Render_SortKey_GetData
 
@@ -3185,12 +3187,13 @@ namespace ns_Scaleform_Render_BundleEntry_SetNextPattern {
 struct BundleEntry
 {
     uint64_t pNextPattern; // 0x00
+    void SetNextPattern(uint64_t value);
 };
 
 // Sets the 64-bit field at offset 0x0.
-void Scaleform_Render_BundleEntry_SetNextPattern(BundleEntry* object, uint64_t value)
+void BundleEntry::SetNextPattern(uint64_t value)
 {
-    object->pNextPattern = value;
+    pNextPattern = value;
 }
 }   // namespace ns_Scaleform_Render_BundleEntry_SetNextPattern
 
@@ -3211,13 +3214,14 @@ struct BlendModeEffect
 {
     uint8_t pad0[0x98];
     unsigned char m98; // +0x98
+    void UpdateCxform();
 };
 
 void Scaleform_Render_MatrixPoolImpl_HMatrix_SetCxform(void*);
 
-void Scaleform_Render_BlendModeEffect_UpdateCxform(BlendModeEffect* apArg1)
+void BlendModeEffect::UpdateCxform()
 {
-    Scaleform_Render_MatrixPoolImpl_HMatrix_SetCxform(&apArg1->m98);
+    Scaleform_Render_MatrixPoolImpl_HMatrix_SetCxform(&m98);
 }
 }   // namespace ns_Scaleform_Render_BlendModeEffect_UpdateCxform
 
@@ -3229,13 +3233,14 @@ struct FilterEffect
 {
     uint8_t pad0[0xa0];
     unsigned char ma0; // +0xa0
+    void UpdateCxform();
 };
 
 void Scaleform_Render_MatrixPoolImpl_HMatrix_SetCxform(void*);
 
-void Scaleform_Render_FilterEffect_UpdateCxform(FilterEffect* apArg1)
+void FilterEffect::UpdateCxform()
 {
-    Scaleform_Render_MatrixPoolImpl_HMatrix_SetCxform(&apArg1->ma0);
+    Scaleform_Render_MatrixPoolImpl_HMatrix_SetCxform(&ma0);
 }
 }   // namespace ns_Scaleform_Render_FilterEffect_UpdateCxform
 
@@ -3503,14 +3508,15 @@ struct MaskEffect {
     int MES;
     char pad2[4];
     HMatrix BoundsMatrix;
+    bool UpdateMatrix(int expected, void* arg);
 };
 
 void Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix2D(HMatrix* sub, void* arg);
 
-bool Scaleform_Render_MaskEffect_UpdateMatrix(MaskEffect* self, int expected, void* arg)
+bool MaskEffect::UpdateMatrix(int expected, void* arg)
 {
-    Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix2D(&self->BoundsMatrix, arg);
-    return expected != self->MES;
+    Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix2D(&BoundsMatrix, arg);
+    return expected != MES;
 }
 }   // namespace ns_Scaleform_Render_MaskEffect_UpdateMatrix
 
@@ -3544,11 +3550,12 @@ struct UserDataEffect
     uint64_t StartEntry_pChain;
     uint64_t unk28;
     Pair StartEntry_Key;
+    void rebuildBundles(UserDataState* source);
 };
 
 Pair* Scaleform_Render_SortKey_ctor_UserDataState(void* buffer, uint32_t code, void* value);
 
-void Scaleform_Render_UserDataEffect_rebuildBundles(UserDataEffect* owner, UserDataState* source)
+void UserDataEffect::rebuildBundles(UserDataState* source)
 {
     void* buffer[2];
     Pair* pair = Scaleform_Render_SortKey_ctor_UserDataState(buffer, 14, source->pData);
@@ -3557,11 +3564,11 @@ void Scaleform_Render_UserDataEffect_rebuildBundles(UserDataEffect* owner, UserD
     void* sourceArg = pair->second;
     sourceVtable->unk08(pair->first, sourceArg);
 
-    VTable* ownerVtable = *(VTable**)owner->StartEntry_Key.first;
-    ownerVtable->unk10(owner->StartEntry_Key.first, owner->StartEntry_Key.second);
+    VTable* ownerVtable = *(VTable**)StartEntry_Key.first;
+    ownerVtable->unk10(StartEntry_Key.first, StartEntry_Key.second);
 
-    owner->StartEntry_Key.first = pair->first;
-    owner->StartEntry_Key.second = pair->second;
+    StartEntry_Key.first = pair->first;
+    StartEntry_Key.second = pair->second;
 
     VTable* finalVtable = *(VTable**)buffer[0];
     finalVtable->unk10(buffer[0], buffer[1]);

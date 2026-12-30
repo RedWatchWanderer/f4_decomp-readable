@@ -349,14 +349,15 @@ struct IntArray {
 struct hkbStateDependentModifier {
     uint8_t unk00[0x60];
     IntArray m_stateIds;
+    void addStateId(int32_t value);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,LocalIntArray*,uint32_t);
 
-void hkbStateDependentModifier_addStateId(hkbStateDependentModifier* owner, int32_t value)
+void hkbStateDependentModifier::addStateId(int32_t value)
 {
-    IntArray* array = &owner->m_stateIds;
+    IntArray* array = &m_stateIds;
 
     if (array->unk08 == (array->unk0c & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (LocalIntArray*)array, 4);

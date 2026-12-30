@@ -1614,12 +1614,13 @@ struct BSScaleformExternalTexture
 {
     uint8_t unk00[0x8];
     uint32_t uiRenderTarget; // 0x08
+    uint32_t QRenderTarget() const;
 };
 
 // Returns the 32-bit field at offset 0x8.
-uint32_t BSScaleformExternalTexture_QRenderTarget(const BSScaleformExternalTexture* object)
+uint32_t BSScaleformExternalTexture::QRenderTarget() const
 {
-    return object->uiRenderTarget;
+    return uiRenderTarget;
 }
 }   // namespace ns_BSScaleformExternalTexture_QRenderTarget
 

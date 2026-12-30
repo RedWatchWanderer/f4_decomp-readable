@@ -15,6 +15,7 @@ struct NiBlendBoolInterpolator
 {
 	char pad00[0x48];
 	unsigned char m_bBoolValue;
+    void CopyMembers(Arg1* apArg1);
 };
 
 struct Arg1
@@ -25,10 +26,10 @@ struct Arg1
 
 void NiBlendInterpolator_CopyMembers();
 
-void NiBlendBoolInterpolator_CopyMembers(NiBlendBoolInterpolator* apThis, Arg1* apArg1)
+void NiBlendBoolInterpolator::CopyMembers(Arg1* apArg1)
 {
 	NiBlendInterpolator_CopyMembers();
-	unsigned char u482 = apThis->m_bBoolValue;
+	unsigned char u482 = m_bBoolValue;
 	apArg1->u48 = (unsigned char)u482;
 }
 }   // namespace ns_NiBlendBoolInterpolator_CopyMembers

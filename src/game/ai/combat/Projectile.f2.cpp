@@ -1035,22 +1035,23 @@ struct Projectile {
     char impactData[0xd4];
     unsigned __int64 flags;
     bool adjustsElevation() const { return ((flags >> 6) & 1) != 0; }
+    void Sync3DWithReference(bool rotate, bool elevate, NiAVObject* node);
 };
 extern const float NI_HALF_PI_Projectile;
-void Projectile_Sync3DWithReference(Projectile* projectile, bool rotate, bool elevate, NiAVObject* node) {
-    if (!node) node = projectile->methods->getNode(projectile);
+void Projectile::Sync3DWithReference(bool rotate, bool elevate, NiAVObject* node) {
+    if (!node) node = methods->getNode(this);
     if (node) {
-        node->m_kLocal_m_Translate = projectile->position;
+        node->m_kLocal_m_Translate = position;
         if (rotate) {
             NiTransform rotation;
-            rotation.NiMatrix3_FromEulerAnglesZXY(projectile->angles.z, projectile->angles.x, projectile->angles.y);
+            rotation.NiMatrix3_FromEulerAnglesZXY(angles.z, angles.x, angles.y);
             node->m_kLocal = rotation;
         }
-        if (elevate && projectile->adjustsElevation()) {
+        if (elevate && adjustsElevation()) {
             NiTransform rotation = node->m_kLocal;
             float yaw, pitch, roll;
             rotation.NiMatrix3_ToEulerAnglesZXY(yaw, pitch, roll);
-            float sine = projectile->movementDirection.z;
+            float sine = movementDirection.z;
             pitch = -(sine > -1.0f ? (sine < 1.0f ? asinf(sine) : NI_HALF_PI_Projectile) : -NI_HALF_PI_Projectile);
             rotation.NiMatrix3_FromEulerAnglesZXY(yaw, pitch, roll);
             node->m_kLocal = rotation;

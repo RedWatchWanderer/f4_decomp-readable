@@ -536,12 +536,13 @@ struct hkbProceduralBlenderGenerator
 {
     uint8_t pad0[0x88];
     void* m_blender; // +0x88
+    void* getBlender();
 };
 
 
-void* hkbProceduralBlenderGenerator_getBlender(hkbProceduralBlenderGenerator* apArg1)
+void* hkbProceduralBlenderGenerator::getBlender()
 {
-    return apArg1->m_blender;
+    return m_blender;
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_getBlender
 
@@ -553,6 +554,7 @@ struct hkbProceduralBlenderGenerator
 {
     uint8_t pad0[136];
     void* m_blender; // +0x88
+    void setBlender(void* apArg2);
 };
 
 struct HkReferencedObject
@@ -598,17 +600,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbProceduralBlenderGenerator_setBlender(hkbProceduralBlenderGenerator* apArg1, void* apArg2)
+void hkbProceduralBlenderGenerator::setBlender(void* apArg2)
 {
     if (0 != apArg2)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->m_blender != 0)
+    if (m_blender != 0)
     {
-        HkRemoveReference(apArg1->m_blender);
+        HkRemoveReference(m_blender);
     }
-    apArg1->m_blender = apArg2;
+    m_blender = apArg2;
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_setBlender
 

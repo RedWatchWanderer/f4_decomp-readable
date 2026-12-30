@@ -3201,6 +3201,7 @@ struct KeywordStringSearchTree {
     BSTArrayBase base;                // 10
     char unk14[0xc];
     void* cursor;                     // 20
+    void ClearAllData();
 };
 
 // src: reasoned name. What the item destructor is told (an empty functor).
@@ -3212,15 +3213,15 @@ void BSTArray_ForEach_KeywordStringSearchNode(KeywordStringSearchTree* array, De
 
 // src: reasoned name (one instance of a template). Destroys the items, frees the block (emptying the array) and clears
 // the cursor.
-void KeywordStringSearchTree_ClearAllData(KeywordStringSearchTree* array)
+void KeywordStringSearchTree::ClearAllData()
 {
     DestroyItemsTag tag;
-    BSTArray_ForEach_KeywordStringSearchNode(array, &tag);
-    if (array->allocator.data) {
-        array->allocator.Deallocate();
-        array->base.size = 0;
+    BSTArray_ForEach_KeywordStringSearchNode(this, &tag);
+    if (allocator.data) {
+        allocator.Deallocate();
+        base.size = 0;
     }
-    array->cursor = 0;
+    cursor = 0;
 }
 }   // namespace ns_KeywordStringSearchTree_ClearAllData
 

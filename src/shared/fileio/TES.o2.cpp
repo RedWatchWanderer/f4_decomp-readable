@@ -1039,13 +1039,14 @@ struct BSSystemUtility
 {
 	char pad00[0xe4];
 	unsigned char UserEngaged;
+    unsigned char QUserDisengaged();
 };
 
 unsigned char BSSystemUtility_GetUserSignedIn();
 
-unsigned char BSSystemUtility_QUserDisengaged(BSSystemUtility* apThis)
+unsigned char BSSystemUtility::QUserDisengaged()
 {
-	if (apThis->UserEngaged)
+	if (UserEngaged)
 	{
 	unsigned char userSignedIn = BSSystemUtility_GetUserSignedIn();
 	unsigned __int64 v0 = userSignedIn;
@@ -2524,11 +2525,12 @@ struct ParticleObjectCache {
     void* spModel;   // 0x00
     void* pspClones;   // 0x08
     void* pNext;   // 0x10
+    void SetNext(void* value);
 };
 
-void TES_ParticleObjectCache_SetNext(ParticleObjectCache* self, void* value)
+void ParticleObjectCache::SetNext(void* value)
 {
-    self->pNext = value;
+    pNext = value;
 }
 }   // namespace ns_TES_ParticleObjectCache_SetNext
 
@@ -2916,10 +2918,11 @@ namespace ns_Setting_UIntR {
 struct Setting {
     uint64_t unk00;
     uint8_t uValue_b;
+    void* UIntR();
 };
 
-void* Setting_UIntR(Setting* self) {
-    return &self->uValue_b;
+void* Setting::UIntR() {
+    return &uValue_b;
 }
 }   // namespace ns_Setting_UIntR
 

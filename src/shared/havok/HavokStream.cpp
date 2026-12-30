@@ -933,12 +933,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int HavokSystem_ApplyEditorDataFunctor_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_HavokSystem_ApplyEditorDataFunctor(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && HavokSystem_ApplyEditorDataFunctor_operator_call(context, item) == 0) {
             break;

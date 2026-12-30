@@ -2853,12 +2853,13 @@ struct VM
 {
     uint8_t pad0[0x1b8];
     void* m1b8; // +0x1b8
+    void* GetVectorNamespace();
 };
 
 
-void* Scaleform_GFx_AS3_VM_GetVectorNamespace(VM* apArg1)
+void* VM::GetVectorNamespace()
 {
-    return apArg1->m1b8;
+    return m1b8;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_GetVectorNamespace
 
@@ -4049,23 +4050,24 @@ struct ArrayBase
 {
     int* m_data;
     size_t m_size;
+    void InsertMultipleAt(size_t index, size_t count, const int& value);
 };
 
 // src: PC_PDB_2019 0x1422ca490
-void Scaleform_ArrayBase_InsertMultipleAt_long(ArrayBase* self, size_t index, size_t count, const int& value)
+void ArrayBase::InsertMultipleAt(size_t index, size_t count, const int& value)
 {
-    Scaleform_ArrayDataDH_Resize_long(self, self->m_size + count);
-    size_t size = self->m_size;
+    Scaleform_ArrayDataDH_Resize_long(this, m_size + count);
+    size_t size = m_size;
     if (index < size - count)
     {
-        memmove_2(self->m_data + index + count, self->m_data + index, (size - index - count) * 4);
+        memmove_2(m_data + index + count, m_data + index, (size - index - count) * 4);
     }
     if (count)
     {
         size_t offset = index * 4;
         do
         {
-            int* slot = (int*)((char*)self->m_data + offset);
+            int* slot = (int*)((char*)m_data + offset);
             if (slot)
                 *slot = value;
             offset += 4;
@@ -7074,20 +7076,21 @@ struct Vector_String {
     uint8_t unk49[7];
     void* unk50;
     Queue queue;
+    void PushBack(ASStringNode* item);
 };
 void* Scaleform_GFx_AS3_VM_Error_ctor(Local*,int,void*);
 void Scaleform_GFx_AS3_VM_ThrowRangeError(void* a, void* b);
 void Scaleform_GFx_ASStringNode_ReleaseNode(LocalRefCounted*);
 void Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(void*,void*,uint64_t);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_PushBack(Vector_String* owner, ASStringNode* item)
+void Vector_String::PushBack(ASStringNode* item)
 {
     if (item != 0)
         ++item->refCount;
 
-    if (owner->flag48)
+    if (flag48)
     {
-        void* ctx = owner->unk50;
+        void* ctx = unk50;
         uint8_t local[16];
         void* result = Scaleform_GFx_AS3_VM_Error_ctor((Local*)local, 0x466, ctx);
         Scaleform_GFx_AS3_VM_ThrowRangeError(ctx, result);
@@ -7096,9 +7099,9 @@ void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_PushBack(Vector_String* ow
             Scaleform_GFx_ASStringNode_ReleaseNode((LocalRefCounted*)tmp);
     }
 
-    if (!owner->flag48)
+    if (!flag48)
     {
-        Queue* queue = &owner->queue;
+        Queue* queue = &this->queue;
         Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH((void*)queue, (void*)queue->unk18, queue->size + 1);
         uint64_t index = queue->size - 1;
         ASStringNode** slot = reinterpret_cast<ASStringNode**>(queue->data) + index;

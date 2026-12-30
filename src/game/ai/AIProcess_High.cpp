@@ -260,38 +260,39 @@ struct AIProcess {
     CachedValues* pCachedValues;         // 0x58
     uint8_t unk60[0x7f];
     uint8_t ucProcessLevel;                  // 0xdf
+    void MoveToHigh();
 };
 
 MiddleHighProcessData* MiddleHighProcessData_ctor(void* memory);
 HighProcessData* HighProcessData_ctor(void* memory);
 CachedValues* CachedValues_ctor(void* memory);
 
-void AIProcess_MoveToHigh(AIProcess* holder)
+void AIProcess::MoveToHigh()
 {
-    holder->ucProcessLevel = 0;
-    if (holder->pMiddleLow == 0) {
+    ucProcessLevel = 0;
+    if (pMiddleLow == 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 4, 0, false);
-        holder->pMiddleLow = memory ? new (memory) MiddleLowProcessData : 0;
+        pMiddleLow = memory ? new (memory) MiddleLowProcessData : 0;
     }
-    if (holder->pMiddleHigh == 0) {
+    if (pMiddleHigh == 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x4c0, 0, false);
-        holder->pMiddleHigh = memory ? MiddleHighProcessData_ctor(memory) : 0;
+        pMiddleHigh = memory ? MiddleHighProcessData_ctor(memory) : 0;
     }
-    if (holder->pHigh == 0) {
+    if (pHigh == 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x5a0, 0, false);
-        holder->pHigh = memory ? HighProcessData_ctor(memory) : 0;
+        pHigh = memory ? HighProcessData_ctor(memory) : 0;
     }
-    if (holder->pCachedValues == 0) {
+    if (pCachedValues == 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x60, 0, false);
-        holder->pCachedValues = memory ? CachedValues_ctor(memory) : 0;
+        pCachedValues = memory ? CachedValues_ctor(memory) : 0;
     }
 }
 }   // namespace ns_AIProcess_MoveToHigh
@@ -331,6 +332,7 @@ struct AIProcess {
     CachedValues* pCachedValues;         // 0x58
     uint8_t unk60[0x7f];
     uint8_t ucProcessLevel;                  // 0xdf
+    void MoveToMiddleLow();
 };
 
 void HighProcessData_dtor(HighProcessData* part);
@@ -338,38 +340,38 @@ void MiddleHighProcessData_dtor(MiddleHighProcessData* part);
 void CachedValues_dtor(CachedValues* part);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void AIProcess_MoveToMiddleLow(AIProcess* holder)
+void AIProcess::MoveToMiddleLow()
 {
-    HighProcessData* part2 = holder->pHigh;
-    holder->ucProcessLevel = 2;
+    HighProcessData* part2 = pHigh;
+    ucProcessLevel = 2;
     if (part2) {
         HighProcessData_dtor(part2);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, part2, false);
-        holder->pHigh = 0;
+        pHigh = 0;
     }
-    MiddleHighProcessData* part1 = holder->pMiddleHigh;
+    MiddleHighProcessData* part1 = pMiddleHigh;
     if (part1) {
         MiddleHighProcessData_dtor(part1);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, part1, false);
-        CachedValues* part3 = holder->pCachedValues;
-        holder->pMiddleHigh = 0;
+        CachedValues* part3 = pCachedValues;
+        pMiddleHigh = 0;
         if (part3) {
             CachedValues_dtor(part3);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, part3, false);
         }
-        holder->pCachedValues = 0;
+        pCachedValues = 0;
     }
-    if (holder->pMiddleLow == 0) {
+    if (pMiddleLow == 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 4, 0, false);
-        holder->pMiddleLow = memory ? new (memory) MiddleLowProcessData : 0;
+        pMiddleLow = memory ? new (memory) MiddleLowProcessData : 0;
     }
 }
 }   // namespace ns_AIProcess_MoveToMiddleLow
@@ -397,6 +399,7 @@ struct AIProcess // src: PDB 1.10.155
     CachedValues *pCachedValues;
     char pad_0x60[0xDF - 0x60];
     unsigned char ucProcessLevel;
+    void MoveToLow();
 };
 
 // Callees
@@ -411,10 +414,10 @@ extern unsigned char MemoryManager_Instance_cbuffer[]; // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence; // MemoryManager uiinitFence
 
 // AIProcess::MoveToLow  // src: PDB 1.10.155
-void AIProcess_MoveToLow(AIProcess *process)
+void AIProcess::MoveToLow()
 {
-    HighProcessData *pHigh = process->pHigh;
-    process->ucProcessLevel = 3;
+    HighProcessData *pHigh = this->pHigh;
+    ucProcessLevel = 3;
     if (pHigh != nullptr)
     {
         HighProcessData_dtor(pHigh);
@@ -423,9 +426,9 @@ void AIProcess_MoveToLow(AIProcess *process)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pHigh, 0);
-        process->pHigh = nullptr;
+        this->pHigh = nullptr;
     }
-    MiddleHighProcessData *pMiddleHigh = process->pMiddleHigh;
+    MiddleHighProcessData *pMiddleHigh = this->pMiddleHigh;
     if (pMiddleHigh != nullptr)
     {
         MiddleHighProcessData_dtor(pMiddleHigh);
@@ -434,8 +437,8 @@ void AIProcess_MoveToLow(AIProcess *process)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pMiddleHigh, 0);
-        CachedValues *pCachedValues = process->pCachedValues;
-        process->pMiddleHigh = nullptr;
+        CachedValues *pCachedValues = this->pCachedValues;
+        this->pMiddleHigh = nullptr;
         if (pCachedValues != nullptr)
         {
             CachedValues_dtor(pCachedValues);
@@ -445,17 +448,17 @@ void AIProcess_MoveToLow(AIProcess *process)
             }
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pCachedValues, 0);
         }
-        process->pCachedValues = nullptr;
+        this->pCachedValues = nullptr;
     }
-    MiddleLowProcessData *pMiddleLow = process->pMiddleLow;
-    if (process->pMiddleLow != nullptr)
+    MiddleLowProcessData *pMiddleLow = this->pMiddleLow;
+    if (this->pMiddleLow != nullptr)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pMiddleLow, 0);
-        process->pMiddleLow = nullptr;
+        this->pMiddleLow = nullptr;
     }
 }
 }   // namespace ns_AIProcess_MoveToLow
@@ -465,9 +468,10 @@ namespace ns_AIProcess_SetActivateReady {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetActivateReady(unsigned char v);
 };
 
-void AIProcess_SetActivateReady(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x57c] = v; }
+void AIProcess::SetActivateReady(unsigned char v) { if (pHigh) pHigh[0x57c] = v; }
 }   // namespace ns_AIProcess_SetActivateReady
 
 // @f4 0x140e35290
@@ -638,9 +642,10 @@ namespace ns_AIProcess_QueueDialogueInterrupt {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void QueueDialogueInterrupt(unsigned char v);
 };
 
-void AIProcess_QueueDialogueInterrupt(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x59d] = v; }
+void AIProcess::QueueDialogueInterrupt(unsigned char v) { if (pHigh) pHigh[0x59d] = v; }
 }   // namespace ns_AIProcess_QueueDialogueInterrupt
 
 // @f4 0x140e35e30
@@ -648,9 +653,10 @@ namespace ns_AIProcess_SetSkipVoiceEndIdleStop {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetSkipVoiceEndIdleStop(unsigned char v);
 };
 
-void AIProcess_SetSkipVoiceEndIdleStop(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x572] = v; }
+void AIProcess::SetSkipVoiceEndIdleStop(unsigned char v) { if (pHigh) pHigh[0x572] = v; }
 }   // namespace ns_AIProcess_SetSkipVoiceEndIdleStop
 
 // @f4 0x140e35e50
@@ -943,24 +949,25 @@ struct HighProcessData {
 struct AIProcess {
     uint8_t unk00[0x10];
     HighProcessData* pHigh;
+    void UpdateHoldFaceTimer(void* target);
 };
 
 extern float appTimer_fDelta;
 
 void Actor_SetFaceToArchetypeExpression(void* target);
 
-void AIProcess_UpdateHoldFaceTimer(AIProcess* owner, void* target)
+void AIProcess::UpdateHoldFaceTimer(void* target)
 {
     if (target == 0)
         return;
 
-    if (owner->pHigh != 0 && owner->pHigh->fHoldFaceTimer > 0.0f)
+    if (pHigh != 0 && pHigh->fHoldFaceTimer > 0.0f)
     {
-        owner->pHigh->fHoldFaceTimer -= appTimer_fDelta;
-        if (0.0f >= owner->pHigh->fHoldFaceTimer)
+        pHigh->fHoldFaceTimer -= appTimer_fDelta;
+        if (0.0f >= pHigh->fHoldFaceTimer)
         {
             Actor_SetFaceToArchetypeExpression(target);
-            owner->pHigh->fHoldFaceTimer = 0.0f;
+            pHigh->fHoldFaceTimer = 0.0f;
         }
     }
 }
@@ -1266,9 +1273,10 @@ namespace ns_AIProcess_SetDoingSayTo {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetDoingSayTo(unsigned char v);
 };
 
-void AIProcess_SetDoingSayTo(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x584] = v; }
+void AIProcess::SetDoingSayTo(unsigned char v) { if (pHigh) pHigh[0x584] = v; }
 }   // namespace ns_AIProcess_SetDoingSayTo
 
 // @f4 0x140e374c0
@@ -1282,6 +1290,7 @@ struct AIProcess
 {
     uint8_t pad0[0xbc];
     unsigned char mbc; // +0xbc
+    void CallVampireFeedAttack(void* apArg2);
 };
 
 struct Object2
@@ -1309,11 +1318,11 @@ void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitiv
 void* Actor_Kill(void*, void*, float, unsigned char, unsigned char);
 void* SandmanKill_NotifyOfSandmanKill();
 
-void AIProcess_CallVampireFeedAttack(AIProcess* apArg1, void* apArg2)
+void AIProcess::CallVampireFeedAttack(void* apArg2)
 {
     Object2* tmp;
     tmp = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&apArg1->mbc, &tmp);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&mbc, &tmp);
     void* value11 = 0;
     void* value12 = tmp;
     if (tmp != 0)
@@ -1791,9 +1800,10 @@ namespace ns_AIProcess_SetDetectAlert {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetDetectAlert(unsigned char v);
 };
 
-void AIProcess_SetDetectAlert(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x573] = v; }
+void AIProcess::SetDetectAlert(unsigned char v) { if (pHigh) pHigh[0x573] = v; }
 }   // namespace ns_AIProcess_SetDetectAlert
 
 // @f4 0x140e37910
@@ -1801,9 +1811,10 @@ namespace ns_AIProcess_SetFistsDrawn {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetFistsDrawn(unsigned char v);
 };
 
-void AIProcess_SetFistsDrawn(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x58b] = v; }
+void AIProcess::SetFistsDrawn(unsigned char v) { if (pHigh) pHigh[0x58b] = v; }
 }   // namespace ns_AIProcess_SetFistsDrawn
 
 // @f4 0x140e37e80
@@ -1843,12 +1854,13 @@ struct AIProcess
     void* pMiddleLow;
     void* pMiddleHigh;
     HighProcessData* pHigh;  // 0x10
+    void* GetActorsDetectionEvent() const;
 };
 
 // Returns the target of the holder's data, or null when there is no data.
-void* AIProcess_GetActorsDetectionEvent(const AIProcess* holder)
+void* AIProcess::GetActorsDetectionEvent() const
 {
-    HighProcessData* data = holder->pHigh;
+    HighProcessData* data = pHigh;
     return data ? data->pActorsGeneratedDetectionEvent : 0;
 }
 }   // namespace ns_AIProcess_GetActorsDetectionEvent
@@ -1898,6 +1910,7 @@ struct AIProcess
 {
     char pad00[0x10];
     void* pHigh;
+    void CheckForExpiredDetectionEvent();
 };
 
 // src: RTTI
@@ -1909,9 +1922,9 @@ struct Actor
 
 void AIProcess_RemoveDetectionEvent(AIProcess* owner);
 
-void AIProcess_CheckForExpiredDetectionEvent(AIProcess* owner)
+void AIProcess::CheckForExpiredDetectionEvent()
 {
-    Actor* actor = (Actor*)owner->pHigh;
+    Actor* actor = (Actor*)pHigh;
     if (actor == NULL)
         return;
     FadeNode* fadeNode = actor->fadeNode;
@@ -1919,7 +1932,7 @@ void AIProcess_CheckForExpiredDetectionEvent(AIProcess* owner)
         return;
     float diff = AITimer_fTimer - fadeNode->fadeValue;
     if (diff > fDetectionEventExpireTime_uValue_str)
-        AIProcess_RemoveDetectionEvent(owner);
+        AIProcess_RemoveDetectionEvent(this);
 }
 }   // namespace ns_AIProcess_CheckForExpiredDetectionEvent
 
@@ -2098,6 +2111,7 @@ struct AIProcess
 {
 	char pad00[0x8];
 	unsigned __int64 pMiddleHigh;
+    unsigned char LoadInitialSubGraphs(Actor* apArg1, unsigned __int64 auiArg2);
 };
 
 struct Actor
@@ -2116,13 +2130,13 @@ extern unsigned __int64 tes_2;
 unsigned int TES_GetCellPriority(unsigned __int64, unsigned __int64, unsigned int);
 unsigned char LoadInitialSubgraphsHelper(Actor*, unsigned __int64, void*, unsigned __int64);
 
-unsigned char AIProcess_LoadInitialSubGraphs(AIProcess* apThis, Actor* apArg1, unsigned __int64 auiArg2)
+unsigned char AIProcess::LoadInitialSubGraphs(Actor* apArg1, unsigned __int64 auiArg2)
 {
 	Local8 kLocal8;
-	if (apThis->pMiddleHigh)
+	if (pMiddleHigh)
 	{
 	unsigned int cellPriority = TES_GetCellPriority(tes_2, apArg1->pParentCell, 0);
-	unsigned __int64 v0 = apThis->pMiddleHigh;
+	unsigned __int64 v0 = pMiddleHigh;
 	kLocal8.u0 = (unsigned int)cellPriority;
 	unsigned char r1 = LoadInitialSubgraphsHelper(apArg1, auiArg2, &kLocal8, v0);
 	return (unsigned char)r1;
@@ -2141,6 +2155,7 @@ struct AIProcess
 {
     uint8_t pad0[0x8];
     MiddleHighProcessData* pMiddleHigh; // +0x8
+    bool AreInitialSubGraphsLoaded(void* apArg2, int apArg3);
 };
 
 struct MiddleHighProcessData
@@ -2159,16 +2174,16 @@ struct Object3
 
 unsigned char BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(void*, void*, void*);
 
-bool AIProcess_AreInitialSubGraphsLoaded(AIProcess* apArg1, void* apArg2, int apArg3)
+bool AIProcess::AreInitialSubGraphsLoaded(void* apArg2, int apArg3)
 {
-    if (apArg1->pMiddleHigh != 0)
+    if (pMiddleHigh != 0)
     {
-        Object3* hoist0 = apArg1->pMiddleHigh->SubGraphHandleA_pBuffer;
+        Object3* hoist0 = pMiddleHigh->SubGraphHandleA_pBuffer;
         if ((BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(apArg2, hoist0, &apArg3)) != 0)
         {
-            if ((BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(apArg2, &apArg1->pMiddleHigh->SubGraphHandleA_pBuffer->m40, &apArg3)) != 0)
+            if ((BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(apArg2, &pMiddleHigh->SubGraphHandleA_pBuffer->m40, &apArg3)) != 0)
             {
-                if ((BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(apArg2, &apArg1->pMiddleHigh->SubGraphHandleA_pBuffer->ma0, &apArg3)) != 0)
+                if ((BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(apArg2, &pMiddleHigh->SubGraphHandleA_pBuffer->ma0, &apArg3)) != 0)
                 {
                     return true;
                 }
@@ -2432,6 +2447,7 @@ struct AIProcess
 {
     uint8_t pad0[0x8];
     MiddleHighProcessData* m8;
+    char RequestLoadAnimationsForDefaultChange(Actor* __restrict apArg2);
 };
 
 struct MiddleHighProcessData
@@ -2474,17 +2490,17 @@ extern "C" bool RequestDefaultSubGraph_AIProcess_High(void*, void*, void*, void*
 extern "C" unsigned char IsDefaultAnimationChangeNecessary(void*, void*);
 extern "C" void BGSAnimationSystemUtils_ReleaseSubGraph(void*, void*, unsigned char);
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void*) throw();
-char AIProcess_RequestLoadAnimationsForDefaultChange(AIProcess* apArg1, Actor* __restrict apArg2)
+char AIProcess::RequestLoadAnimationsForDefaultChange(Actor* __restrict apArg2)
 {
     bool ret_p2;
 
-    if ((&apArg1->m8)[0] != 0)
+    if ((&m8)[0] != 0)
     {
 
-        Object3* value = (&apArg1->m8->m2b8)[0];
+        Object3* value = (&m8->m2b8)[0];
         unsigned char result;
-        Object4* value2 = (Object4*)&apArg1->m8->m2f0;
-        result = IsDefaultAnimationChangeNecessary(apArg2, &apArg1->m8->m2d0);
+        Object4* value2 = (Object4*)&m8->m2f0;
+        result = IsDefaultAnimationChangeNecessary(apArg2, &m8->m2d0);
         if (0 != result)
         {
             int tmp;
@@ -2562,6 +2578,7 @@ struct AIProcess
 {
 	char pad00[0x8];
 	MiddleHighProcessData* pMiddleHigh;
+    unsigned char HasDefaultAnimationSet();
 };
 
 struct MiddleHighProcessData
@@ -2578,9 +2595,9 @@ struct Type2_2b8
 	unsigned int u38;
 };
 
-unsigned char AIProcess_HasDefaultAnimationSet(AIProcess* apThis)
+unsigned char AIProcess::HasDefaultAnimationSet()
 {
-	MiddleHighProcessData* v0 = apThis->pMiddleHigh;
+	MiddleHighProcessData* v0 = pMiddleHigh;
 	if (v0)
 	{
 	Type2_2b8* p2b82 = v0->SubGraphHandleA_pBuffer;
@@ -2924,9 +2941,10 @@ namespace ns_AIProcess_SetProcessingForceEquip {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetProcessingForceEquip(unsigned char v);
 };
 
-void AIProcess_SetProcessingForceEquip(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x599] = v; }
+void AIProcess::SetProcessingForceEquip(unsigned char v) { if (pHigh) pHigh[0x599] = v; }
 }   // namespace ns_AIProcess_SetProcessingForceEquip
 
 // @f4 0x140e39050
@@ -2954,9 +2972,10 @@ namespace ns_AIProcess_SetDoingCommand {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetDoingCommand(unsigned char v);
 };
 
-void AIProcess_SetDoingCommand(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x595] = v; }
+void AIProcess::SetDoingCommand(unsigned char v) { if (pHigh) pHigh[0x595] = v; }
 }   // namespace ns_AIProcess_SetDoingCommand
 
 // @f4 0x140e390b0
@@ -2992,9 +3011,10 @@ namespace ns_AIProcess_SetPCapLineFired {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetPCapLineFired(unsigned char v);
 };
 
-void AIProcess_SetPCapLineFired(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x596] = v; }
+void AIProcess::SetPCapLineFired(unsigned char v) { if (pHigh) pHigh[0x596] = v; }
 }   // namespace ns_AIProcess_SetPCapLineFired
 
 // @f4 0x140e390f0
@@ -3030,9 +3050,10 @@ namespace ns_AIProcess_SetPlayingPCap {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetPlayingPCap(unsigned char v);
 };
 
-void AIProcess_SetPlayingPCap(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x59a] = v; }
+void AIProcess::SetPlayingPCap(unsigned char v) { if (pHigh) pHigh[0x59a] = v; }
 }   // namespace ns_AIProcess_SetPlayingPCap
 
 // @f4 0x140e39130
@@ -3068,9 +3089,10 @@ namespace ns_AIProcess_SetPCapLineFailed {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetPCapLineFailed(unsigned char v);
 };
 
-void AIProcess_SetPCapLineFailed(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x59e] = v; }
+void AIProcess::SetPCapLineFailed(unsigned char v) { if (pHigh) pHigh[0x59e] = v; }
 }   // namespace ns_AIProcess_SetPCapLineFailed
 
 // @f4 0x140e39170
@@ -3177,6 +3199,7 @@ struct AIProcess
 {
     char pad0[8];
     MiddleHighProcessData* pMiddleHigh;  // +0x08
+    void ReleaseFurnitureSubGraphs(void* aObject, bool aFirst, bool aSecond);
 };
 
 // Applies one attachment point to the object.  src: reasoned name
@@ -3184,9 +3207,9 @@ extern "C" void BGSAnimationSystemUtils_ReleaseSubGraph(void* aObject, void* aPo
 
 // Applies the two requested attachment points.
 // src: reasoned name
-void AIProcess_ReleaseFurnitureSubGraphs(AIProcess* self, void* aObject, bool aFirst, bool aSecond)
+void AIProcess::ReleaseFurnitureSubGraphs(void* aObject, bool aFirst, bool aSecond)
 {
-    MiddleHighProcessData* target = self->pMiddleHigh;
+    MiddleHighProcessData* target = pMiddleHigh;
     if (!target)
         return;
 
@@ -3195,7 +3218,7 @@ void AIProcess_ReleaseFurnitureSubGraphs(AIProcess* self, void* aObject, bool aF
 
     if (aSecond)
     {
-        MiddleHighProcessData* again = self->pMiddleHigh;
+        MiddleHighProcessData* again = pMiddleHigh;
         BGSAnimationSystemUtils_ReleaseSubGraph(aObject, (char*)again->SubGraphHandleA_pBuffer + 0xA0, true);
     }
 }
@@ -3779,6 +3802,7 @@ struct AIProcess
 {
     uint8_t pad0[0x10];
     void* pHigh;
+    bool ComputeCanInitiateDialogueWithNPC(Actor* apArg2, Object3* apArg3, unsigned char apArg4);
 };
 
 struct Actor
@@ -4000,10 +4024,10 @@ unsigned char Actor_IsInActiveCombat(void*);
 unsigned char AIProcess_ComputeCanRespondToDialogueFromNPC(void*, void*, void*);
 unsigned char PlayerCharacter_IsImportantConversationRunning(void*);
 
-bool AIProcess_ComputeCanInitiateDialogueWithNPC(AIProcess* apArg1, Actor* apArg2, Object3* apArg3, unsigned char apArg4)
+bool AIProcess::ComputeCanInitiateDialogueWithNPC(Actor* apArg2, Object3* apArg3, unsigned char apArg4)
 {
     bool result = 0;
-    if (apArg1->pHigh != 0 && apArg3 != (Object3*)apArg2 && apArg3 != (Object3*)pPlayer_2)
+    if (pHigh != 0 && apArg3 != (Object3*)apArg2 && apArg3 != (Object3*)pPlayer_2)
     {
         if (((uint8_t)(apArg2->uiFlags >> 0xd) & 1) != 0)
         {
@@ -4229,15 +4253,16 @@ struct HighProcessData {
 struct AIProcess {
     char pad[0x10];
     HighProcessData* pHigh;
+    void ClearSpokenList();
 };
 
 // BSTArrayHeapAllocator::Deallocate  // src: PDB 1.10.155
 extern "C" void BSTArrayHeapAllocator_Deallocate(LastSpokenArray* array);
 
 // AIProcess::ClearSpokenList  // src: PDB 1.10.155
-void AIProcess_ClearSpokenList(AIProcess* process)
+void AIProcess::ClearSpokenList()
 {
-    HighProcessData* pHigh = process->pHigh;
+    HighProcessData* pHigh = this->pHigh;
     if (pHigh == nullptr)
         return;
     LastSpokenArray& array = pHigh->LastSpokenToArray;
@@ -4258,6 +4283,7 @@ struct AIProcess
 {
 	char pad00[0x10];
 	HighProcessData* pHigh;
+    unsigned char IsActorInSpokenList(unsigned __int64 auiArg1);
 };
 
 struct Local8
@@ -4279,15 +4305,15 @@ struct HighProcessData
 unsigned __int64 TESObjectREFR_GetHandle(unsigned __int64, void*);
 unsigned char IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_TESObjectREFR(void*, unsigned __int64);
 
-unsigned char AIProcess_IsActorInSpokenList(AIProcess* apThis, unsigned __int64 auiArg1)
+unsigned char AIProcess::IsActorInSpokenList(unsigned __int64 auiArg1)
 {
 	Local8 kLocal8;
-	if (apThis->pHigh)
+	if (pHigh)
 	{
 	if (auiArg1)
 	{
 	unsigned __int64 handle = TESObjectREFR_GetHandle(auiArg1, &kLocal8);
-	unsigned char tESObjectREFR = IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_TESObjectREFR(&apThis->pHigh->LastSpokenToArray, handle);
+	unsigned char tESObjectREFR = IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_TESObjectREFR(&pHigh->LastSpokenToArray, handle);
 	if ((unsigned char)tESObjectREFR)
 	{
 	return 1;
@@ -5290,6 +5316,7 @@ struct AIProcess
 {
     uint8_t pad0[0x10];
     HighProcessData* pHigh;
+    void PlayQueuedGreeting(Actor* apArg2);
 };
 
 struct Actor
@@ -5407,31 +5434,31 @@ void* AIProcess_ProcessGreet_TESTopic(AIProcess*, void*, void*, void*, unsigned 
 void* AIProcess_ProcessGreet_DIALOGUE_TYPE(AIProcess*, void*, int, int, void*, __int64, unsigned char, unsigned char, unsigned char, unsigned char);
 void* BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_Remove(Object4*, int, int);
 
-void AIProcess_PlayQueuedGreeting(AIProcess* apArg1, Actor* apArg2)
+void AIProcess::PlayQueuedGreeting(Actor* apArg2)
 {
-    if (apArg1->pHigh != 0)
+    if (pHigh != 0)
     {
         unsigned char result = apArg2->vf78();
-        if (result == 0 && apArg1->pHigh->m318 > 0)
+        if (result == 0 && pHigh->m318 > 0)
         {
-            Object4* sub = (Object4*)&apArg1->pHigh->m308;
+            Object4* sub = (Object4*)&pHigh->m308;
             Object6* value3 = sub->m0->m0;
             BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_Remove(sub, 0, 0 + 1);
             if (value3 != 0)
             {
                 if (value3->m8 != 0)
                 {
-                    AIProcess_ProcessGreet_TESTopic(apArg1, apArg2, value3->m8, value3->m10, 0, 0, 0, 0);
+                    AIProcess_ProcessGreet_TESTopic(this, apArg2, value3->m8, value3->m10, 0, 0, 0, 0);
                 }
                 else
                 {
-                    AIProcess_ProcessGreet_DIALOGUE_TYPE(apArg1, apArg2, value3->m0, value3->m4, pPlayer_2, 0, 0, 0, 0, 0);
+                    AIProcess_ProcessGreet_DIALOGUE_TYPE(this, apArg2, value3->m0, value3->m4, pPlayer_2, 0, 0, 0, 0, 0);
                 }
             }
             operator_delete_BGSAIWorldLocation(value3);
             return;
         }
-        AIProcess_ProcessGreet_TESTopic(apArg1, apArg2, 0, 0, 0, 0, 0, 0);
+        AIProcess_ProcessGreet_TESTopic(this, apArg2, 0, 0, 0, 0, 0, 0);
     }
 }
 }   // namespace ns_AIProcess_PlayQueuedGreeting
@@ -5491,12 +5518,13 @@ struct AIProcess
 {
     uint8_t m_auGap00[0x10];
     HighProcessData*   pHigh;   // 0x10
+    DialogueItem* GetGreetingInfo();
 };
 
 // src: reasoned name
-DialogueItem* AIProcess_GetGreetingInfo(AIProcess* self)
+DialogueItem* AIProcess::GetGreetingInfo()
 {
-    HighProcessData* node = self->pHigh;
+    HighProcessData* node = pHigh;
     if (!node)
         return NULL;
 
@@ -5504,7 +5532,7 @@ DialogueItem* AIProcess_GetGreetingInfo(AIProcess* self)
     if (!object || object->pTopic)
         return object;
 
-    AIProcess_CleanUpGreetingInfo(self);
+    AIProcess_CleanUpGreetingInfo(this);
     return NULL;
 }
 }   // namespace ns_AIProcess_GetGreetingInfo
@@ -5808,37 +5836,38 @@ struct HighProcessData {
 struct AIProcess {
     uint64_t unk0[2];
     HighProcessData* pHigh;
+    void SetCommandState(uint8_t dl, uint8_t r8b, void* r9);
 };
 
 void Actor_EvaluatePackage(void* r9, bool a2, uint32_t a3);
 
-void AIProcess_SetCommandState(AIProcess* self, uint8_t dl, uint8_t r8b, void* r9) {
-    if (!self->pHigh) {
+void AIProcess::SetCommandState(uint8_t dl, uint8_t r8b, void* r9) {
+    if (!pHigh) {
         return;
     }
-    self->pHigh->bInCommandState = dl;
+    pHigh->bInCommandState = dl;
     if (!dl) {
         r8b = 0;
-        if (self->pHigh->bInWorkShopCommandState != 0) {
-            if (self->pHigh) {
-                self->pHigh->pCommandPackage = 0;
-                if (self->pHigh) {
-                    self->pHigh->bDoingCommand = 0;
+        if (pHigh->bInWorkShopCommandState != 0) {
+            if (pHigh) {
+                pHigh->pCommandPackage = 0;
+                if (pHigh) {
+                    pHigh->bDoingCommand = 0;
                 }
             }
-            if (self->pHigh) {
-                self->pHigh->eCommandType = 0;
+            if (pHigh) {
+                pHigh->eCommandType = 0;
             }
-            if (self->pHigh) {
-                self->pHigh->pCommandPackage = 0;
-                if (self->pHigh) {
-                    self->pHigh->bDoingCommand = 0;
+            if (pHigh) {
+                pHigh->pCommandPackage = 0;
+                if (pHigh) {
+                    pHigh->bDoingCommand = 0;
                 }
             }
             Actor_EvaluatePackage(r9, true, 0);
         }
     }
-    self->pHigh->bInWorkShopCommandState = r8b;
+    pHigh->bInWorkShopCommandState = r8b;
 }
 }   // namespace ns_AIProcess_SetCommandState
 
@@ -6011,12 +6040,13 @@ struct AIProcess
     uint64_t pMiddleLow;                 // +0x00
     uint64_t pMiddleHigh;                 // +0x08
     HighProcessData* pHigh;                  // +0x10
+    void* GetCommandPackage();
 };
 
 // Returns the state slot of the target, or null when no target is set.
-void* AIProcess_GetCommandPackage(AIProcess* self)
+void* AIProcess::GetCommandPackage()
 {
-    HighProcessData* target = self->pHigh;
+    HighProcessData* target = pHigh;
     return target ? target->pCommandPackage : nullptr;
 }
 }   // namespace ns_AIProcess_GetCommandPackage
@@ -6028,6 +6058,7 @@ struct AIProcess
     uint64_t pMiddleLow;
     uint64_t pMiddleHigh;
     void* pHigh;
+    void SetCommandPackage(void* value);
 };
 
 struct ActorProcess
@@ -6038,15 +6069,15 @@ struct ActorProcess
     bool unk595;
 };
 
-void AIProcess_SetCommandPackage(AIProcess* owner, void* value)
+void AIProcess::SetCommandPackage(void* value)
 {
-    ActorProcess* process = (ActorProcess*)owner->pHigh;
+    ActorProcess* process = (ActorProcess*)pHigh;
     if (process == NULL)
         return;
 
     process->unk430 = value;
 
-    process = (ActorProcess*)owner->pHigh;
+    process = (ActorProcess*)pHigh;
     if (value == NULL)
     {
         if (process != NULL)
@@ -6065,9 +6096,10 @@ namespace ns_AIProcess_QCommandType {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    int QCommandType();
 };
 
-int AIProcess_QCommandType(AIProcess* self) { return self->pHigh ? *(int*)(self->pHigh + 0x55c) : 0; }
+int AIProcess::QCommandType() { return pHigh ? *(int*)(pHigh + 0x55c) : 0; }
 }   // namespace ns_AIProcess_QCommandType
 
 // @f4 0x140e3b0d0
@@ -6401,9 +6433,10 @@ namespace ns_AIProcess_SetTalkingtoPC {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetTalkingtoPC(unsigned char v);
 };
 
-void AIProcess_SetTalkingtoPC(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x574] = v; }
+void AIProcess::SetTalkingtoPC(unsigned char v) { if (pHigh) pHigh[0x574] = v; }
 }   // namespace ns_AIProcess_SetTalkingtoPC
 
 // @f4 0x140e3b2b0
@@ -6599,9 +6632,10 @@ namespace ns_AIProcess_SetGreetingFlag {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetGreetingFlag(unsigned char v);
 };
 
-void AIProcess_SetGreetingFlag(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x570] = v; }
+void AIProcess::SetGreetingFlag(unsigned char v) { if (pHigh) pHigh[0x570] = v; }
 }   // namespace ns_AIProcess_SetGreetingFlag
 
 // @f4 0x140e3b340
@@ -8219,9 +8253,10 @@ namespace ns_AIProcess_SetPlantedExplosive {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetPlantedExplosive(unsigned char v);
 };
 
-void AIProcess_SetPlantedExplosive(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x57e] = v; }
+void AIProcess::SetPlantedExplosive(unsigned char v) { if (pHigh) pHigh[0x57e] = v; }
 }   // namespace ns_AIProcess_SetPlantedExplosive
 
 // @f4 0x140e3c420
@@ -8267,9 +8302,10 @@ namespace ns_AIProcess_SetAggroRadiusStarted {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetAggroRadiusStarted(unsigned char v);
 };
 
-void AIProcess_SetAggroRadiusStarted(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x592] = v; }
+void AIProcess::SetAggroRadiusStarted(unsigned char v) { if (pHigh) pHigh[0x592] = v; }
 }   // namespace ns_AIProcess_SetAggroRadiusStarted
 
 // @f4 0x140e3c480
@@ -8334,9 +8370,10 @@ namespace ns_AIProcess_SetDualCasting {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetDualCasting(unsigned char v);
 };
 
-void AIProcess_SetDualCasting(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x57d] = v; }
+void AIProcess::SetDualCasting(unsigned char v) { if (pHigh) pHigh[0x57d] = v; }
 }   // namespace ns_AIProcess_SetDualCasting
 
 // @f4 0x140e3c500
@@ -8575,9 +8612,10 @@ namespace ns_AIProcess_SetAutomaticFireAtLeastOnce {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetAutomaticFireAtLeastOnce(unsigned char v);
 };
 
-void AIProcess_SetAutomaticFireAtLeastOnce(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x56f] = v; }
+void AIProcess::SetAutomaticFireAtLeastOnce(unsigned char v) { if (pHigh) pHigh[0x56f] = v; }
 }   // namespace ns_AIProcess_SetAutomaticFireAtLeastOnce
 
 // @f4 0x140e3c770
@@ -8818,9 +8856,10 @@ namespace ns_AIProcess_SetTracerCounter {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetTracerCounter(unsigned char v);
 };
 
-void AIProcess_SetTracerCounter(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x55a] = v; }
+void AIProcess::SetTracerCounter(unsigned char v) { if (pHigh) pHigh[0x55a] = v; }
 }   // namespace ns_AIProcess_SetTracerCounter
 
 // @f4 0x140e3c930
@@ -8980,6 +9019,7 @@ struct AIProcess
 {
     uint8_t pad0[0x10];
     HighProcessData* pHigh; // +0x10
+    void StopSoundHandle(int apArg2);
 };
 
 struct HighProcessData
@@ -8994,18 +9034,18 @@ unsigned char BSSoundHandle_IsPlaying(void*);
 unsigned char BSSoundHandle_IsValid(void*, int);
 void BSSoundHandle_Release(void*, unsigned char);
 
-void AIProcess_StopSoundHandle(AIProcess* apArg1, int apArg2)
+void AIProcess::StopSoundHandle(int apArg2)
 {
-    if (apArg1->pHigh != 0)
+    if (pHigh != 0)
     {
-        if ((BSSoundHandle_IsValid((uint8_t*)&apArg1->pHigh->m3cc + ((__int64)apArg2 * 8), apArg2)) != 0)
+        if ((BSSoundHandle_IsValid((uint8_t*)&pHigh->m3cc + ((__int64)apArg2 * 8), apArg2)) != 0)
         {
-            if ((BSSoundHandle_IsPlaying((uint8_t*)&apArg1->pHigh->m3cc + ((__int64)apArg2 * 8))) != 0)
+            if ((BSSoundHandle_IsPlaying((uint8_t*)&pHigh->m3cc + ((__int64)apArg2 * 8))) != 0)
             {
-                BSSoundHandle_Stop((uint8_t*)&apArg1->pHigh->m3cc + ((__int64)apArg2 * 8));
+                BSSoundHandle_Stop((uint8_t*)&pHigh->m3cc + ((__int64)apArg2 * 8));
             }
-            BSSoundHandle_Release((uint8_t*)&apArg1->pHigh->m3cc + ((__int64)apArg2 * 8), 1);
-            (*(void**)((uint8_t*)apArg1->pHigh + ((__int64)apArg2 * 8) + 0x3cc)) = BSSoundHandle_NullHandle;
+            BSSoundHandle_Release((uint8_t*)&pHigh->m3cc + ((__int64)apArg2 * 8), 1);
+            (*(void**)((uint8_t*)pHigh + ((__int64)apArg2 * 8) + 0x3cc)) = BSSoundHandle_NullHandle;
         }
     }
 }
@@ -9744,9 +9784,10 @@ namespace ns_AIProcess_SetContinuingPackage {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetContinuingPackage(unsigned char v);
 };
 
-void AIProcess_SetContinuingPackage(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x577] = v; }
+void AIProcess::SetContinuingPackage(unsigned char v) { if (pHigh) pHigh[0x577] = v; }
 }   // namespace ns_AIProcess_SetContinuingPackage
 
 // @f4 0x140e3d0e0
@@ -9995,9 +10036,10 @@ namespace ns_AIProcess_SetStartedConversation {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetStartedConversation(unsigned char v);
 };
 
-void AIProcess_SetStartedConversation(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x591] = v; }
+void AIProcess::SetStartedConversation(unsigned char v) { if (pHigh) pHigh[0x591] = v; }
 }   // namespace ns_AIProcess_SetStartedConversation
 
 // @f4 0x140e3d1c0
@@ -10531,6 +10573,7 @@ struct AIProcess {
     bool updateEditorDeadModel;
     bool editorDeadActive;
     bool initializingPosition;
+    void SaveGame(BGSSaveFormBuffer* writer);
 };
 
 static_assert(sizeof(AIProcess) == 0xe8, "Process record layout");
@@ -10546,82 +10589,82 @@ static inline OwnedReference* ResolveActor(const uint32_t& arHandle)
     return reference;
 }
 
-void AIProcess_SaveGame(AIProcess* process, BGSSaveFormBuffer* writer)
+void AIProcess::SaveGame(BGSSaveFormBuffer* writer)
 {
-    writer->Write(process->hourLastProcessed);
-    writer->Write(process->dateLastProcessed);
-    bool bcachedValuesExist = process->cachedValues != 0;
+    writer->Write(hourLastProcessed);
+    writer->Write(dateLastProcessed);
+    bool bcachedValuesExist = cachedValues != 0;
     writer->SaveData(bcachedValuesExist);
-    if (process->cachedValues)
-        CachedValues_SaveGame(process->cachedValues, writer);
-    ActorPackage_SaveGame(&process->currentPackage, writer);
-    writer->Write(process->lowProcessFlags);
-    writer->Write(process->essentialDownTimer);
-    BGSSaveGameBuffer_SaveFormID_TESForm(writer, process->itemBeingUsed, false);
-    writer->Write(process->numberItemsActivate);
-    writer->Write(process->deathTime);
-    writer->Write(process->trackedDamage);
-    writer->Write(process->skippedTimeStampForPathing);
-    writer->Write(process->formListNumb);
-    AITimer_SaveGame(&process->combatDelayTimer, writer);
-    BGSSaveGameBuffer_SaveFormID_TESForm(writer, process->targetFormList, false);
+    if (cachedValues)
+        CachedValues_SaveGame(cachedValues, writer);
+    ActorPackage_SaveGame(&currentPackage, writer);
+    writer->Write(lowProcessFlags);
+    writer->Write(essentialDownTimer);
+    BGSSaveGameBuffer_SaveFormID_TESForm(writer, itemBeingUsed, false);
+    writer->Write(numberItemsActivate);
+    writer->Write(deathTime);
+    writer->Write(trackedDamage);
+    writer->Write(skippedTimeStampForPathing);
+    writer->Write(formListNumb);
+    AITimer_SaveGame(&combatDelayTimer, writer);
+    BGSSaveGameBuffer_SaveFormID_TESForm(writer, targetFormList, false);
     uint32_t locationCount = 0;
     const uint32_t locationOffset = BGSSaveGameBuffer_StartVariableSizedValue(writer);
-    for (ReferenceList* item = &process->genericLocationsList; item; item = item->next) {
+    for (ReferenceList* item = &genericLocationsList; item; item = item->next) {
         if (item->value) {
             BGSSaveGameBuffer_SaveFormID_TESForm(writer, item->value, false);
             ++locationCount;
         }
     }
     BGSSaveGameBuffer_SaveVariableSizedValue_2(writer, locationCount, locationOffset);
-    writer->Write(process->ignoringCombat);
-    BGSSaveGameBuffer_SaveFormID(writer, process->currentSpeakingTopicID, false);
-    writer->Write(process->initializingPosition);
-    if (!process->middleLow)
+    writer->Write(ignoringCombat);
+    BGSSaveGameBuffer_SaveFormID(writer, currentSpeakingTopicID, false);
+    writer->Write(initializingPosition);
+    if (!middleLow)
         return;
-    writer->Write(process->middleLow->hourPackageEvaluated);
-    if (!process->middleHigh)
+    writer->Write(middleLow->hourPackageEvaluated);
+    if (!middleHigh)
         return;
 
-    writer->Write(process->middleHigh->alphaMult);
-    writer->Write(process->middleHigh->scriptRefractPower);
-    BGSSaveGameBuffer_SaveDataEndian(writer, &process->middleHigh->useItem, 4, 4, false);
-    writer->Write(process->middleHigh->beenAttacked);
-    writer->Write(process->middleHigh->lastSeenPosition);
-    writer->Write(process->middleHigh->equippedWeight);
-    writer->Write(process->middleHigh->currentFurnitureMarkerID);
-    writer->Write(process->middleHigh->doneOnce);
-    writer->Write(process->middleHigh->pickPocketed);
-    writer->Write(process->middleHigh->doneClothesChange);
-    writer->Write(process->middleHigh->pursueTimer);
-    writer->Write(process->middleHigh->summonedCreature);
-    writer->Write(process->middleHigh->animActionSuccess);
-    writer->Write(process->middleHigh->reservationSlot);
-    writer->Write(process->middleHigh->aimingTarget);
-    writer->Write(process->middleHigh->packageIdleNumber);
-    writer->Write(process->middleHigh->packageIdleTimer);
-    writer->Write(process->middleHigh->playedBeginIdles);
-    writer->Write(process->middleHigh->playedEndIdles);
-    writer->Write(process->middleHigh->pickPackIdle);
-    BGSSaveGameBuffer_SaveFormID_TESForm(writer, process->middleHigh->lastIdlePlayed, false);
-    BGSSaveGameBuffer_SaveFormID_TESForm(writer, process->middleHigh->currentIdle, false);
-    const uint32_t commandingActorHandle = process->middleHigh->commandingActor;
+    writer->Write(middleHigh->alphaMult);
+    writer->Write(middleHigh->scriptRefractPower);
+    BGSSaveGameBuffer_SaveDataEndian(writer, &middleHigh->useItem, 4, 4, false);
+    writer->Write(middleHigh->beenAttacked);
+    writer->Write(middleHigh->lastSeenPosition);
+    writer->Write(middleHigh->equippedWeight);
+    writer->Write(middleHigh->currentFurnitureMarkerID);
+    writer->Write(middleHigh->doneOnce);
+    writer->Write(middleHigh->pickPocketed);
+    writer->Write(middleHigh->doneClothesChange);
+    writer->Write(middleHigh->pursueTimer);
+    writer->Write(middleHigh->summonedCreature);
+    writer->Write(middleHigh->animActionSuccess);
+    writer->Write(middleHigh->reservationSlot);
+    writer->Write(middleHigh->aimingTarget);
+    writer->Write(middleHigh->packageIdleNumber);
+    writer->Write(middleHigh->packageIdleTimer);
+    writer->Write(middleHigh->playedBeginIdles);
+    writer->Write(middleHigh->playedEndIdles);
+    writer->Write(middleHigh->pickPackIdle);
+    BGSSaveGameBuffer_SaveFormID_TESForm(writer, middleHigh->lastIdlePlayed, false);
+    BGSSaveGameBuffer_SaveFormID_TESForm(writer, middleHigh->currentIdle, false);
+    const uint32_t commandingActorHandle = middleHigh->commandingActor;
     BGSSaveGameBuffer_SaveFormID_Actor_BSUntypedPointerHandle_21_5(writer, &commandingActorHandle, false);
-    const uint32_t currentFurnitureHandle = process->middleHigh->currentFurniture;
+    const uint32_t currentFurnitureHandle = middleHigh->currentFurniture;
     BGSSaveGameBuffer_SaveFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(writer, &currentFurnitureHandle, false);
-    BGSSaveGameBuffer_SaveFormID_TESForm(writer, process->middleHigh->furnitureIdle, false);
-    writer->Write(process->middleHigh->actorMountPosition);
-    writer->Write(process->middleHigh->furniturePathPoint);
-    writer->Write(process->middleHigh->furnitureAngle);
-    writer->Write(process->middleHigh->furnitureEntryFootstepDeltaTarget);
-    writer->Write(process->middleHigh->furnitureEntryLeftFootFirst);
-    writer->Write(process->middleHigh->queuedInstantInteractionAnimation);
-    writer->Write(process->middleHigh->quickPlacement);
-    writer->Write(process->middleHigh->animGraphEventTimeout);
-    const uint32_t deadCount = (&process->middleHigh->deadDetectList) ? process->middleHigh->deadDetectList.size : 0;
+    BGSSaveGameBuffer_SaveFormID_TESForm(writer, middleHigh->furnitureIdle, false);
+    writer->Write(middleHigh->actorMountPosition);
+    writer->Write(middleHigh->furniturePathPoint);
+    writer->Write(middleHigh->furnitureAngle);
+    writer->Write(middleHigh->furnitureEntryFootstepDeltaTarget);
+    writer->Write(middleHigh->furnitureEntryLeftFootFirst);
+    writer->Write(middleHigh->queuedInstantInteractionAnimation);
+    writer->Write(middleHigh->quickPlacement);
+    writer->Write(middleHigh->animGraphEventTimeout);
+    const uint32_t deadCount = (&middleHigh->deadDetectList) ? middleHigh->deadDetectList.size : 0;
     BGSSaveGameBuffer_SaveVariableSizedValue(writer, deadCount);
     for (uint32_t i = 0; i < deadCount; ++i) {
-        OwnedReference* resolved = ResolveActor(process->middleHigh->deadDetectList.Items()[i]);
+        OwnedReference* resolved = ResolveActor(middleHigh->deadDetectList.Items()[i]);
         BGSSaveGameBuffer_SaveFormID_TESForm(writer, resolved, false);
         if (resolved) {
             OwnedReference::HandleReference& handleRef = resolved->handle;
@@ -10629,17 +10672,17 @@ void AIProcess_SaveGame(AIProcess* process, BGSSaveFormBuffer* writer)
                 handleRef.DeleteThis();
         }
     }
-    ActorPackage_SaveGame(&process->middleHigh->runOncePackage, writer);
-    ActiveEffectList_Save(&process->middleHigh->activeEffects, writer);
-    BGSSaveGameBuffer_SaveFormID_TESForm(writer, process->middleHigh->currentPackageSpell, false);
+    ActorPackage_SaveGame(&middleHigh->runOncePackage, writer);
+    ActiveEffectList_Save(&middleHigh->activeEffects, writer);
+    BGSSaveGameBuffer_SaveFormID_TESForm(writer, middleHigh->currentPackageSpell, false);
     const uint32_t queueOffset = BGSSaveGameBuffer_StartVariableSizedValue(writer);
-    const uint32_t queued = MiddleHighUtil_SaveQueuedItems(process->middleHigh->listItemstoEquipUnequip, writer);
+    const uint32_t queued = MiddleHighUtil_SaveQueuedItems(middleHigh->listItemstoEquipUnequip, writer);
     BGSSaveGameBuffer_SaveVariableSizedValue_2(writer, queued, queueOffset);
-    writer->Write(process->middleHigh->bleedoutRate);
-    writer->Write(process->middleHigh->bleedoutTimer);
-    writer->Write(process->middleHigh->bleedoutMaxHealth);
+    writer->Write(middleHigh->bleedoutRate);
+    writer->Write(middleHigh->bleedoutTimer);
+    writer->Write(middleHigh->bleedoutMaxHealth);
     {
-        OwnedReference* resolved = ResolveActor(process->middleHigh->bleedoutAttacker);
+        OwnedReference* resolved = ResolveActor(middleHigh->bleedoutAttacker);
         BGSSaveGameBuffer_SaveFormID_TESForm(writer, resolved, false);
         if (resolved) {
             OwnedReference::HandleReference& handleRef = resolved->handle;
@@ -10647,20 +10690,20 @@ void AIProcess_SaveGame(AIProcess* process, BGSSaveFormBuffer* writer)
                 handleRef.DeleteThis();
         }
     }
-    BGSSaveGameBuffer_SaveDataEndian(writer, &process->middleHigh->wardState, 4, 4, false);
-    writer->Write(process->middleHigh->maxWardPower);
-    writer->Write(process->middleHigh->soulTrapped);
-    writer->Write(process->middleHigh->deferredKill);
-    writer->Write(process->middleHigh->doNoDamage);
-    writer->Write(process->middleHigh->preventCombat);
-    writer->Write(process->middleHigh->dyingFromBleedout);
-    writer->Write(process->middleHigh->eating);
-    writer->Write(process->middleHigh->fleeing);
-    writer->Write(process->middleHigh->hostileGuard);
-    writer->Write(process->middleHigh->furnitureAnimationPlayed);
-    writer->Write(process->middleHigh->occupiedFurnitureMarkerID);
+    BGSSaveGameBuffer_SaveDataEndian(writer, &middleHigh->wardState, 4, 4, false);
+    writer->Write(middleHigh->maxWardPower);
+    writer->Write(middleHigh->soulTrapped);
+    writer->Write(middleHigh->deferredKill);
+    writer->Write(middleHigh->doNoDamage);
+    writer->Write(middleHigh->preventCombat);
+    writer->Write(middleHigh->dyingFromBleedout);
+    writer->Write(middleHigh->eating);
+    writer->Write(middleHigh->fleeing);
+    writer->Write(middleHigh->hostileGuard);
+    writer->Write(middleHigh->furnitureAnimationPlayed);
+    writer->Write(middleHigh->occupiedFurnitureMarkerID);
     {
-        const uint32_t handle = process->middleHigh->occupiedFurniture;
+        const uint32_t handle = middleHigh->occupiedFurniture;
         OwnedReference* reference = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&handle, &reference);
         OwnedReference* resolved = reference;
@@ -10671,147 +10714,147 @@ void AIProcess_SaveGame(AIProcess* process, BGSSaveFormBuffer* writer)
                 handleRef.DeleteThis();
         }
     }
-    writer->Write(process->middleHigh->weaponCullCounter);
-    writer->Write(process->middleHigh->animWeaponCull);
-    int8_t archetypeChangeType = process->middleHigh->archetypeChangeType;
+    writer->Write(middleHigh->weaponCullCounter);
+    writer->Write(middleHigh->animWeaponCull);
+    int8_t archetypeChangeType = middleHigh->archetypeChangeType;
     writer->SaveData(archetypeChangeType);
-    writer->Write(process->middleHigh->avoidPlayer);
-    const uint32_t equipped = (&process->middleHigh->equippedItems) ? process->middleHigh->equippedItems.size : 0;
+    writer->Write(middleHigh->avoidPlayer);
+    const uint32_t equipped = (&middleHigh->equippedItems) ? middleHigh->equippedItems.size : 0;
     BGSSaveGameBuffer_SaveVariableSizedValue(writer, equipped);
     for (uint32_t i = 0; i < equipped; ++i)
-        EquippedItem_SaveGame(&process->middleHigh->equippedItems.Items()[i], writer);
-    writer->Write(process->middleHigh->rotation);
-    writer->Write(process->middleHigh->rotationSpeed);
-    writer->Write(process->middleHigh->desiredSpeed);
-    writer->Write(process->middleHigh->animationSpeed);
-    writer->Write(process->middleHigh->usingPathingFaceTargetWhileTrackingOutOfRange);
-    AITimeStamp_SaveGame(&process->middleHigh->rangeWaypointIdleTimer, writer);
-    if (process->high) {
-        writer->Write(process->high->greetingFlag);
-        writer->Write(process->high->continuingPackageforPC);
-        writer->Write(process->high->activateAnim);
-        writer->Write(process->high->lastDetection);
-        writer->Write(process->high->packageEvalTimer);
-        writer->Write(process->high->soundDelay);
-        writer->Write(process->high->greetingTimer);
-        writer->Write(process->high->idleTimer);
-        writer->Write(process->high->detectGreetTimer);
-        writer->Write(process->high->awarePlayerTimer);
-        writer->Write(process->high->detectListTimer);
-        writer->Write(process->high->useItemTimer);
-        writer->Write(process->high->idleChatterTimer);
-        writer->Write(process->high->weaponAlertDrawn);
-        writer->Write(process->high->rightWeaponLastPos);
-        writer->Write(process->high->leftWeaponLastPos);
-        BGSSaveGameBuffer_SaveDataEndian(writer, &process->high->fadeState, 4, 4, false);
-        writer->Write(process->high->fadeAlpha);
-        writer->Write(process->high->breathTimer);
-        writer->Write(process->high->talkTimer);
-        writer->Write(process->high->scriptPackageEndTime);
-        writer->Write(process->high->stop);
-        writer->Write(process->high->numberGuardsPursuing);
-        writer->Write(process->high->unequippedArmorToSwim);
-        writer->Write(process->high->reEquipArmorTimer);
-        writer->Write(process->high->forceRotate);
-        writer->Write(process->high->detectionModifier);
-        writer->Write(process->high->detectionModifierTimer);
-        writer->Write(process->high->checkDeadTalk);
-        writer->Write(process->high->lipTime);
-        writer->Write(process->high->delayTimer);
-        writer->Write(process->high->distanceMoved);
-        writer->Write(process->high->turnTime);
-        writer->Write(process->high->lastTurn);
-        writer->Write(process->high->lastTurnDir);
-        writer->Write(process->high->evaluateAcquireTimer);
-        writer->Write(process->high->voiceTimer);
-        writer->Write(process->high->lastTurnDir);
-        writer->Write(process->high->lastTurnDir);
-        writer->Write(process->high->detectionCounter);
-        writer->Write(process->high->takeBackTimer);
-        writer->Write(process->high->processGreetSayTo);
-        writer->Write(process->high->maxAlpha);
-        writer->Write(process->high->checkToTalkTimer);
-        writer->Write(process->high->headTrackTargetTimer);
-        writer->Write(process->high->prevTailPitchChange);
-        writer->Write(process->high->plantedExplosive);
-        writer->Write(process->high->approachingAutoTeleportDoor);
-        writer->Write(process->high->arrested);
-        writer->Write(process->high->avoidWaitTimer);
-        writer->Write(process->high->hiding);
-        writer->Write(process->high->isDoingSayTo);
-        writer->Write(process->high->clearTalkToListTimer);
+        EquippedItem_SaveGame(&middleHigh->equippedItems.Items()[i], writer);
+    writer->Write(middleHigh->rotation);
+    writer->Write(middleHigh->rotationSpeed);
+    writer->Write(middleHigh->desiredSpeed);
+    writer->Write(middleHigh->animationSpeed);
+    writer->Write(middleHigh->usingPathingFaceTargetWhileTrackingOutOfRange);
+    AITimeStamp_SaveGame(&middleHigh->rangeWaypointIdleTimer, writer);
+    if (high) {
+        writer->Write(high->greetingFlag);
+        writer->Write(high->continuingPackageforPC);
+        writer->Write(high->activateAnim);
+        writer->Write(high->lastDetection);
+        writer->Write(high->packageEvalTimer);
+        writer->Write(high->soundDelay);
+        writer->Write(high->greetingTimer);
+        writer->Write(high->idleTimer);
+        writer->Write(high->detectGreetTimer);
+        writer->Write(high->awarePlayerTimer);
+        writer->Write(high->detectListTimer);
+        writer->Write(high->useItemTimer);
+        writer->Write(high->idleChatterTimer);
+        writer->Write(high->weaponAlertDrawn);
+        writer->Write(high->rightWeaponLastPos);
+        writer->Write(high->leftWeaponLastPos);
+        BGSSaveGameBuffer_SaveDataEndian(writer, &high->fadeState, 4, 4, false);
+        writer->Write(high->fadeAlpha);
+        writer->Write(high->breathTimer);
+        writer->Write(high->talkTimer);
+        writer->Write(high->scriptPackageEndTime);
+        writer->Write(high->stop);
+        writer->Write(high->numberGuardsPursuing);
+        writer->Write(high->unequippedArmorToSwim);
+        writer->Write(high->reEquipArmorTimer);
+        writer->Write(high->forceRotate);
+        writer->Write(high->detectionModifier);
+        writer->Write(high->detectionModifierTimer);
+        writer->Write(high->checkDeadTalk);
+        writer->Write(high->lipTime);
+        writer->Write(high->delayTimer);
+        writer->Write(high->distanceMoved);
+        writer->Write(high->turnTime);
+        writer->Write(high->lastTurn);
+        writer->Write(high->lastTurnDir);
+        writer->Write(high->evaluateAcquireTimer);
+        writer->Write(high->voiceTimer);
+        writer->Write(high->lastTurnDir);
+        writer->Write(high->lastTurnDir);
+        writer->Write(high->detectionCounter);
+        writer->Write(high->takeBackTimer);
+        writer->Write(high->processGreetSayTo);
+        writer->Write(high->maxAlpha);
+        writer->Write(high->checkToTalkTimer);
+        writer->Write(high->headTrackTargetTimer);
+        writer->Write(high->prevTailPitchChange);
+        writer->Write(high->plantedExplosive);
+        writer->Write(high->approachingAutoTeleportDoor);
+        writer->Write(high->arrested);
+        writer->Write(high->avoidWaitTimer);
+        writer->Write(high->hiding);
+        writer->Write(high->isDoingSayTo);
+        writer->Write(high->clearTalkToListTimer);
         bool blipqueued = false;
         writer->SaveData(blipqueued);
-        bool bhasLipSyncAnim = process->high->lipSynchAnim != 0;
+        bool bhasLipSyncAnim = high->lipSynchAnim != 0;
         writer->SaveData(bhasLipSyncAnim);
-        const uint32_t greetActorHandle = process->high->greetActor;
+        const uint32_t greetActorHandle = high->greetActor;
         BGSSaveGameBuffer_SaveFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(writer, &greetActorHandle, false);
-        BGSSaveGameBuffer_SaveFormID_TESForm(writer, process->high->teleportFadeRef, false);
-        const uint32_t lastTargetHandle = process->high->lastTarget;
+        BGSSaveGameBuffer_SaveFormID_TESForm(writer, high->teleportFadeRef, false);
+        const uint32_t lastTargetHandle = high->lastTarget;
         BGSSaveGameBuffer_SaveFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(writer, &lastTargetHandle, false);
-        const uint32_t dialogTargetHandle = process->high->dialogTarget;
+        const uint32_t dialogTargetHandle = high->dialogTarget;
         BGSSaveGameBuffer_SaveFormID_Actor_BSUntypedPointerHandle_21_5(writer, &dialogTargetHandle, false);
-        BGSSaveGameBuffer_SaveFormID_TESForm(writer, process->high->idleToPlay, false);
-        const uint32_t idleTargetHandle = process->high->idleTarget;
+        BGSSaveGameBuffer_SaveFormID_TESForm(writer, high->idleToPlay, false);
+        const uint32_t idleTargetHandle = high->idleTarget;
         BGSSaveGameBuffer_SaveFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(writer, &idleTargetHandle, false);
-        const uint32_t pathLookAtTargetHandle = process->high->pathLookAtTarget;
+        const uint32_t pathLookAtTargetHandle = high->pathLookAtTarget;
         BGSSaveGameBuffer_SaveFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(writer, &pathLookAtTargetHandle, false);
         for (unsigned i = 0; i < 6; ++i) {
-            const uint32_t handle = process->high->headTrackingTargets[i];
+            const uint32_t handle = high->headTrackingTargets[i];
             BGSSaveGameBuffer_SaveFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(writer, &handle, false);
-            writer->Write(process->high->headTrackingTargetFlags[i]);
+            writer->Write(high->headTrackingTargetFlags[i]);
         }
-        bool hasGreeting = process->high->greetTopic != 0;
+        bool hasGreeting = high->greetTopic != 0;
         writer->SaveData(hasGreeting);
         if (hasGreeting)
-            DialogueItem_SaveGame(process->high->greetTopic, writer);
+            DialogueItem_SaveGame(high->greetTopic, writer);
         const uint32_t areaOffset = BGSSaveGameBuffer_StartVariableSizedValue(writer);
-        for (AvoidAreaStruct* area = process->high->avoidAreas; area; area = area->next)
+        for (AvoidAreaStruct* area = high->avoidAreas; area; area = area->next)
             SaveGame_AvoidArea(area, writer);
         BGSSaveGameBuffer_SaveVariableSizedValue_2(writer, 0, areaOffset);
-        bool hasDetectionEvent = process->high->actorsGeneratedDetectionEvent != 0;
+        bool hasDetectionEvent = high->actorsGeneratedDetectionEvent != 0;
         writer->SaveData(hasDetectionEvent);
         if (hasDetectionEvent)
-            SaveGame_DetectionEvent(process->high->actorsGeneratedDetectionEvent, writer);
+            SaveGame_DetectionEvent(high->actorsGeneratedDetectionEvent, writer);
         uint8_t ucversion = writer->Header_cVersion;
         writer->SaveData(ucversion);
         const uint32_t dataOffset = BGSSaveGameBuffer_StartVariableSizedValue(writer);
         const uint32_t dataStart = writer->iBufferPosition;
-        AIProcess_SaveCharController(process, writer);
+        AIProcess_SaveCharController(this, writer);
         BGSSaveGameBuffer_SaveVariableSizedValue_2(writer, writer->iBufferPosition - dataStart, dataOffset);
-        writer->Write(process->high->dualCasting);
-        const uint32_t greetings = (&process->high->queueofGreetingsArray) ? process->high->queueofGreetingsArray.size : 0;
+        writer->Write(high->dualCasting);
+        const uint32_t greetings = (&high->queueofGreetingsArray) ? high->queueofGreetingsArray.size : 0;
         BGSSaveGameBuffer_SaveVariableSizedValue(writer, greetings);
         for (uint32_t i = 0; i < greetings; ++i)
-            SaveGame_QueuedDialogType(process->high->queueofGreetingsArray.Items()[i], writer);
-        const uint32_t known = (&process->high->knowledgeArray) ? process->high->knowledgeArray.size : 0;
+            SaveGame_QueuedDialogType(high->queueofGreetingsArray.Items()[i], writer);
+        const uint32_t known = (&high->knowledgeArray) ? high->knowledgeArray.size : 0;
         BGSSaveGameBuffer_SaveVariableSizedValue(writer, known);
         for (uint32_t i = 0; i < known; ++i) {
-            const KnowledgeEntry& entry = process->high->knowledgeArray.Items()[i];
+            const KnowledgeEntry& entry = high->knowledgeArray.Items()[i];
             BGSSaveGameBuffer_SaveFormID(writer, entry.formID, false);
             ActorKnowledge_SaveGame(entry.knowledge, writer);
         }
-        BGSSaveGameBuffer_SaveDataEndian(writer, &process->high->voiceState, 4, 4, false);
-        BGSSaveGameBuffer_SaveFormID_TESForm(writer, process->high->currentShout, false);
-        BGSSaveGameBuffer_SaveDataEndian(writer, &process->high->currentShoutVariation, 4, 4, false);
-        writer->Write(process->high->voiceTimeElapsed);
-        writer->Write(process->high->voiceRecoveryTime);
-        writer->Write(process->high->healthRegenDelay);
-        writer->Write(process->high->conditionRegenDelay);
-        writer->Write(process->high->staminaRegenDelay);
-        writer->Write(process->high->apRegenDelay);
-        writer->Write(process->high->radsRegenDelay);
-        writer->Write(process->high->stopShoutAudioManually);
-        writer->Write(process->high->exclusiveTimer);
-        BGSSaveGameBuffer_SaveDataEndian(writer, &process->high->bumped, 4, 4, false);
-        AITimeStamp_SaveGame(&process->high->bumpTimer, writer);
-        AITimeStamp_SaveGame(&process->high->bumpReactionTimer, writer);
-        BGSSaveGameBuffer_SaveFormID_TESForm(writer, process->high->commandPackage, false);
-        const uint32_t lastExtDoorActivatedHandle = process->high->lastExtDoorActivated;
+        BGSSaveGameBuffer_SaveDataEndian(writer, &high->voiceState, 4, 4, false);
+        BGSSaveGameBuffer_SaveFormID_TESForm(writer, high->currentShout, false);
+        BGSSaveGameBuffer_SaveDataEndian(writer, &high->currentShoutVariation, 4, 4, false);
+        writer->Write(high->voiceTimeElapsed);
+        writer->Write(high->voiceRecoveryTime);
+        writer->Write(high->healthRegenDelay);
+        writer->Write(high->conditionRegenDelay);
+        writer->Write(high->staminaRegenDelay);
+        writer->Write(high->apRegenDelay);
+        writer->Write(high->radsRegenDelay);
+        writer->Write(high->stopShoutAudioManually);
+        writer->Write(high->exclusiveTimer);
+        BGSSaveGameBuffer_SaveDataEndian(writer, &high->bumped, 4, 4, false);
+        AITimeStamp_SaveGame(&high->bumpTimer, writer);
+        AITimeStamp_SaveGame(&high->bumpReactionTimer, writer);
+        BGSSaveGameBuffer_SaveFormID_TESForm(writer, high->commandPackage, false);
+        const uint32_t lastExtDoorActivatedHandle = high->lastExtDoorActivated;
         BGSSaveGameBuffer_SaveFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(writer, &lastExtDoorActivatedHandle, false);
         FixedString* attackEvent;
-        if (process->high->attackData) {
-            attackEvent = &process->high->attackData->event;
+        if (high->attackData) {
+            attackEvent = &high->attackData->event;
         } else {
             if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
                 BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -10824,64 +10867,64 @@ void AIProcess_SaveGame(AIProcess* process, BGSSaveFormBuffer* writer)
         void* actor = writer->GetActor();
         if (actor && Actor_ShouldSaveAnimationData(actor)) {
             writer->Write(true);
-            writer->Write(process->high->pickNewIdle);
+            writer->Write(high->pickNewIdle);
             BGSAnimationSystemUtils_SaveActiveDynamicIdlesForActor(actor, writer);
             BGSAnimationSystemUtils_SaveUnrecoverableSubgraphsForActor(actor, writer);
         } else {
             writer->Write(false);
         }
-        writer->Write(process->high->speakingDeathLine);
-        writer->Write(process->high->fistsDrawn);
-        writer->Write(process->high->freezeGraphLocomotionChannels);
-        writer->Write(process->high->freezeGraphLocomotionEvents);
-        writer->Write(process->high->lastGraphAllowRotation);
-        writer->Write(process->high->lastGraphDriven);
-        writer->Write(process->high->dyingTimer);
-        writer->Write(process->high->activateDoor);
-        writer->Write(process->high->inCommandState);
-        writer->Write(process->high->randomEventID);
-        SaveGame_ReanimateData(&process->high->myReanimateData, writer);
-        AITimer_SaveGame(&process->high->updateDetectionTimer, writer);
-        writer->Write(process->high->startedDialogue);
-        writer->Write(process->middleHigh->stopIdleFailed);
-        BGSSaveGameBuffer_SaveFormID(writer, process->high->activateTopicID, false);
-        writer->Write(process->high->forceGreeting);
-        writer->Write(process->high->queuedActivation);
-        writer->Write(process->high->lightLevel);
-        AITimeStamp_SaveGame(&process->high->lightLevelTimeStamp, writer);
-        writer->Write(process->high->startingAggroRadius);
-        writer->Write(process->high->procedureDoesEquip);
-        AITimer_SaveGame(&process->high->gunState.updateTimer, writer);
-        AITimeStamp_SaveGame(&process->high->gunState.changedTime, writer);
-        writer->Write(process->high->tracerCounter);
-        writer->Write(process->high->movementOutput.HandlerData_fMovementSpeed);
-        BGSSaveGameBuffer_SaveData_NiPoint3A(writer, &process->high->movementOutput.movementRotation, 16, false);
-        BGSSaveGameBuffer_SaveData_NiPoint3A(writer, &process->high->movementOutput.rotationSpeed, 16, false);
-        writer->Write(process->high->movementOutput.velocity);
-        writer->Write(process->high->movementOutput.angularVelocity);
-        BGSSaveGameBuffer_SaveFormID_TESForm(writer, process->high->lastCrippleValue, false);
-        BGSSaveGameBuffer_SaveFormID_TESForm(writer, process->high->outputModel, false);
-        writer->Write(process->high->doingCommand);
-        BGSSaveGameBuffer_SaveFormID_TESForm(writer, process->high->retrieveTarget, false);
-        BGSSaveGameBuffer_SaveDataEndian(writer, &process->high->commandType, 4, 4, false);
-        writer->Write(process->high->pCapLineFired);
-        writer->Write(process->high->pCapVoiceFailsafeTimer);
-        writer->Write(process->high->inWorkShopCommandState);
-        writer->Write(process->high->tryTalkIdleTimer);
-        writer->Write(process->high->tryTalk);
-        writer->Write(process->high->processingForceEquip);
-        writer->Write(process->high->pCapLinePlaying);
-        const uint32_t queuedDialogueTargetHandle = process->high->queuedDialogueTarget;
+        writer->Write(high->speakingDeathLine);
+        writer->Write(high->fistsDrawn);
+        writer->Write(high->freezeGraphLocomotionChannels);
+        writer->Write(high->freezeGraphLocomotionEvents);
+        writer->Write(high->lastGraphAllowRotation);
+        writer->Write(high->lastGraphDriven);
+        writer->Write(high->dyingTimer);
+        writer->Write(high->activateDoor);
+        writer->Write(high->inCommandState);
+        writer->Write(high->randomEventID);
+        SaveGame_ReanimateData(&high->myReanimateData, writer);
+        AITimer_SaveGame(&high->updateDetectionTimer, writer);
+        writer->Write(high->startedDialogue);
+        writer->Write(middleHigh->stopIdleFailed);
+        BGSSaveGameBuffer_SaveFormID(writer, high->activateTopicID, false);
+        writer->Write(high->forceGreeting);
+        writer->Write(high->queuedActivation);
+        writer->Write(high->lightLevel);
+        AITimeStamp_SaveGame(&high->lightLevelTimeStamp, writer);
+        writer->Write(high->startingAggroRadius);
+        writer->Write(high->procedureDoesEquip);
+        AITimer_SaveGame(&high->gunState.updateTimer, writer);
+        AITimeStamp_SaveGame(&high->gunState.changedTime, writer);
+        writer->Write(high->tracerCounter);
+        writer->Write(high->movementOutput.HandlerData_fMovementSpeed);
+        BGSSaveGameBuffer_SaveData_NiPoint3A(writer, &high->movementOutput.movementRotation, 16, false);
+        BGSSaveGameBuffer_SaveData_NiPoint3A(writer, &high->movementOutput.rotationSpeed, 16, false);
+        writer->Write(high->movementOutput.velocity);
+        writer->Write(high->movementOutput.angularVelocity);
+        BGSSaveGameBuffer_SaveFormID_TESForm(writer, high->lastCrippleValue, false);
+        BGSSaveGameBuffer_SaveFormID_TESForm(writer, high->outputModel, false);
+        writer->Write(high->doingCommand);
+        BGSSaveGameBuffer_SaveFormID_TESForm(writer, high->retrieveTarget, false);
+        BGSSaveGameBuffer_SaveDataEndian(writer, &high->commandType, 4, 4, false);
+        writer->Write(high->pCapLineFired);
+        writer->Write(high->pCapVoiceFailsafeTimer);
+        writer->Write(high->inWorkShopCommandState);
+        writer->Write(high->tryTalkIdleTimer);
+        writer->Write(high->tryTalk);
+        writer->Write(high->processingForceEquip);
+        writer->Write(high->pCapLinePlaying);
+        const uint32_t queuedDialogueTargetHandle = high->queuedDialogueTarget;
         BGSSaveGameBuffer_SaveFormID_Actor_BSUntypedPointerHandle_21_5(writer, &queuedDialogueTargetHandle, false);
-        writer->Write(process->high->donotInterruptAnimation);
-        writer->Write(process->high->dialogueInterruptQueued);
-        writer->Write(process->high->pCapLineFailed);
-        writer->Write(process->high->itemEquipQueued);
+        writer->Write(high->donotInterruptAnimation);
+        writer->Write(high->dialogueInterruptQueued);
+        writer->Write(high->pCapLineFailed);
+        writer->Write(high->itemEquipQueued);
     }
 
-    writer->Write(process->middleHigh->scriptDeferredKill);
-    writer->Write(process->middleHigh->lookAt);
-    writer->Write(process->middleHigh->lookAtLocation);
+    writer->Write(middleHigh->scriptDeferredKill);
+    writer->Write(middleHigh->lookAt);
+    writer->Write(middleHigh->lookAtLocation);
 }
 }   // namespace ns_AIProcess_SaveGame
 
@@ -12473,9 +12516,10 @@ namespace ns_AIProcess_GetNumberGuardsArresting {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    int GetNumberGuardsArresting();
 };
 
-int AIProcess_GetNumberGuardsArresting(AIProcess* self) { return self->pHigh ? *(int*)(self->pHigh + 0x478) : 0; }
+int AIProcess::GetNumberGuardsArresting() { return pHigh ? *(int*)(pHigh + 0x478) : 0; }
 }   // namespace ns_AIProcess_GetNumberGuardsArresting
 
 // @f4 0x140e43f50
@@ -12529,9 +12573,10 @@ namespace ns_AIProcess_SetArrested {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetArrested(unsigned char v);
 };
 
-void AIProcess_SetArrested(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x581] = v; }
+void AIProcess::SetArrested(unsigned char v) { if (pHigh) pHigh[0x581] = v; }
 }   // namespace ns_AIProcess_SetArrested
 
 // @f4 0x140e447f0
@@ -12651,9 +12696,10 @@ namespace ns_AIProcess_GetFadeState {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    int GetFadeState();
 };
 
-int AIProcess_GetFadeState(AIProcess* self) { return self->pHigh ? *(int*)(self->pHigh + 0x220) : 0; }
+int AIProcess::GetFadeState() { return pHigh ? *(int*)(pHigh + 0x220) : 0; }
 }   // namespace ns_AIProcess_GetFadeState
 
 // @f4 0x140e44af0
@@ -13439,6 +13485,7 @@ struct AIProcess { // src: PDB 1.10.155
     char pad[8];
     MiddleHighProcessData *pMiddleHigh; // src: PDB 1.10.155
     HighProcessData *pHigh; // src: PDB 1.10.155
+    void ClearDialogHeadTrackTarget(Actor *apForActor, bool abHoldDefault);
 };
 
 // src: PDB 1.10.155
@@ -13448,13 +13495,13 @@ extern BSFaceGenAnimationData *AIProcess_GetFaceAnimationData(AIProcess *thisptr
 extern void ClearHeadTrackTarget_OptionalDefaultHold(HighProcessData *pHigh, MiddleHighProcessData *pMiddleHigh, Actor *apForActor, unsigned int type, bool abHoldDefault, BSFaceGenAnimationData *apFaceAnimData); // src: PDB 1.10.155
 extern float fAIHoldDefaultHeadTrackTimer_uValue_str;
 
-void AIProcess_ClearDialogHeadTrackTarget(AIProcess *thisptr, Actor *apForActor, bool abHoldDefault) // AIProcess::ClearDialogHeadTrackTarget // src: PDB 1.10.155
+void AIProcess::ClearDialogHeadTrackTarget(Actor *apForActor, bool abHoldDefault) // AIProcess::ClearDialogHeadTrackTarget // src: PDB 1.10.155
 {
-    if (thisptr->pHigh != nullptr) {
-        BSFaceGenAnimationData *apFaceAnimData = AIProcess_GetFaceAnimationData(thisptr, apForActor);
-        ClearHeadTrackTarget_OptionalDefaultHold(thisptr->pHigh, thisptr->pMiddleHigh, apForActor, 3, abHoldDefault, apFaceAnimData);
+    if (this->pHigh != nullptr) {
+        BSFaceGenAnimationData *apFaceAnimData = AIProcess_GetFaceAnimationData(this, apForActor);
+        ClearHeadTrackTarget_OptionalDefaultHold(this->pHigh, pMiddleHigh, apForActor, 3, abHoldDefault, apFaceAnimData);
         if (abHoldDefault) {
-            HighProcessData *pHigh = thisptr->pHigh;
+            HighProcessData *pHigh = this->pHigh;
             if (pHigh != nullptr) {
                 pHigh->fHeadTrackTargetTimer = fAIHoldDefaultHeadTrackTimer_uValue_str;
             }
@@ -14322,9 +14369,10 @@ namespace ns_AIProcess_SetAllowDeathForce {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetAllowDeathForce(unsigned char v);
 };
 
-void AIProcess_SetAllowDeathForce(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x580] = v; }
+void AIProcess::SetAllowDeathForce(unsigned char v) { if (pHigh) pHigh[0x580] = v; }
 }   // namespace ns_AIProcess_SetAllowDeathForce
 
 // @f4 0x140e46030
@@ -15000,32 +15048,33 @@ struct HighProcessData {
 struct AIProcess {
     uint8_t unk00[0x10];
     HighProcessData* pHigh;       // 0x10
+    void FinishCurrentShout(bool reset);
 };
 
 void BSSoundHandle_Stop(BSSoundHandle* timer);
 void ClearArray_QueuedDialogueType_BSTArrayHeapAllocator(Effect* effect, bool flag);
 
-void AIProcess_FinishCurrentShout(AIProcess* owner, bool reset)
+void AIProcess::FinishCurrentShout(bool reset)
 {
-    HighProcessData* state = owner->pHigh;
+    HighProcessData* state = pHigh;
     if (!state)
         return;
     if (reset) {
         state->pCurrentShout = 0;
-        owner->pHigh->eCurrentShoutVariation = -1;
-        owner->pHigh->fVoiceTimeElapsed = 0;
-        owner->pHigh->eVoiceState = 0;
-        if (!owner->pHigh->bStopShoutAudioManually)
+        pHigh->eCurrentShoutVariation = -1;
+        pHigh->fVoiceTimeElapsed = 0;
+        pHigh->eVoiceState = 0;
+        if (!pHigh->bStopShoutAudioManually)
             return;
-        BSSoundHandle_Stop(&owner->pHigh->timer3cc);
-        if (owner->pHigh)
-            ClearArray_QueuedDialogueType_BSTArrayHeapAllocator(&owner->pHigh->QueueofGreetingsArray, true);
-        owner->pHigh->bStopShoutAudioManually = 0;
+        BSSoundHandle_Stop(&pHigh->timer3cc);
+        if (pHigh)
+            ClearArray_QueuedDialogueType_BSTArrayHeapAllocator(&pHigh->QueueofGreetingsArray, true);
+        pHigh->bStopShoutAudioManually = 0;
     } else {
         state->eVoiceState = state->pCurrentShout ? 6 : 0;
-        BSSoundHandle_Stop(&owner->pHigh->timer3cc);
-        if (owner->pHigh)
-            ClearArray_QueuedDialogueType_BSTArrayHeapAllocator(&owner->pHigh->QueueofGreetingsArray, true);
+        BSSoundHandle_Stop(&pHigh->timer3cc);
+        if (pHigh)
+            ClearArray_QueuedDialogueType_BSTArrayHeapAllocator(&pHigh->QueueofGreetingsArray, true);
     }
 }
 }   // namespace ns_AIProcess_FinishCurrentShout
@@ -15035,9 +15084,10 @@ namespace ns_AIProcess_GetCurrentVoiceState {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    int GetCurrentVoiceState();
 };
 
-int AIProcess_GetCurrentVoiceState(AIProcess* self) { return self->pHigh ? *(int*)(self->pHigh + 0x40) : 0; }
+int AIProcess::GetCurrentVoiceState() { return pHigh ? *(int*)(pHigh + 0x40) : 0; }
 }   // namespace ns_AIProcess_GetCurrentVoiceState
 
 // @f4 0x140e46e80
@@ -15069,9 +15119,10 @@ namespace ns_AIProcess_GetCurrentShout {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void* GetCurrentShout();
 };
 
-void* AIProcess_GetCurrentShout(AIProcess* self) { return self->pHigh ? *(void**)(self->pHigh + 0x48) : 0; }
+void* AIProcess::GetCurrentShout() { return pHigh ? *(void**)(pHigh + 0x48) : 0; }
 }   // namespace ns_AIProcess_GetCurrentShout
 
 // @f4 0x140e46ec0
@@ -15418,11 +15469,12 @@ struct AIProcess
 {
     char pad00[0x10];
     HighProcessData* pHigh;       // 0x10
+    void ClearAttackData();
 };
 
-void AIProcess_ClearAttackData(AIProcess* owner)
+void AIProcess::ClearAttackData()
 {
-    HighProcessData* target = owner->pHigh;
+    HighProcessData* target = pHigh;
     if (target)
     {
         BGSAttackData* object = target->spAttackData;
@@ -15451,9 +15503,10 @@ namespace ns_AIProcess_SetAllowForceReadyWeapon {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetAllowForceReadyWeapon(unsigned char v);
 };
 
-void AIProcess_SetAllowForceReadyWeapon(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x57b] = v; }
+void AIProcess::SetAllowForceReadyWeapon(unsigned char v) { if (pHigh) pHigh[0x57b] = v; }
 }   // namespace ns_AIProcess_SetAllowForceReadyWeapon
 
 // @f4 0x140e47470
@@ -15471,9 +15524,10 @@ namespace ns_AIProcess_SetProcedureDoesEquip {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetProcedureDoesEquip(unsigned char v);
 };
 
-void AIProcess_SetProcedureDoesEquip(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x588] = v; }
+void AIProcess::SetProcedureDoesEquip(unsigned char v) { if (pHigh) pHigh[0x588] = v; }
 }   // namespace ns_AIProcess_SetProcedureDoesEquip
 
 // @f4 0x140e474b0
@@ -15527,9 +15581,10 @@ namespace ns_AIProcess_GetPlayerActionReactionType {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    int GetPlayerActionReactionType();
 };
 
-int AIProcess_GetPlayerActionReactionType(AIProcess* self) { return self->pHigh ? *(int*)(self->pHigh + 0x2dc) : 0; }
+int AIProcess::GetPlayerActionReactionType() { return pHigh ? *(int*)(pHigh + 0x2dc) : 0; }
 }   // namespace ns_AIProcess_GetPlayerActionReactionType
 
 // @f4 0x140e47550
@@ -15642,9 +15697,10 @@ namespace ns_AIProcess_QueueUpdateMovmentTypeCache {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void QueueUpdateMovmentTypeCache(unsigned char v);
 };
 
-void AIProcess_QueueUpdateMovmentTypeCache(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x597] = v; }
+void AIProcess::QueueUpdateMovmentTypeCache(unsigned char v) { if (pHigh) pHigh[0x597] = v; }
 }   // namespace ns_AIProcess_QueueUpdateMovmentTypeCache
 
 // @f4 0x140e47960
@@ -15849,9 +15905,10 @@ namespace ns_AIProcess_FreezeGraphLocomotionChannel {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void FreezeGraphLocomotionChannel(unsigned char v);
 };
 
-void AIProcess_FreezeGraphLocomotionChannel(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x58c] = v; }
+void AIProcess::FreezeGraphLocomotionChannel(unsigned char v) { if (pHigh) pHigh[0x58c] = v; }
 }   // namespace ns_AIProcess_FreezeGraphLocomotionChannel
 
 // @f4 0x140e47af0
@@ -15869,9 +15926,10 @@ namespace ns_AIProcess_FreezeGraphLocomotionEvents {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void FreezeGraphLocomotionEvents(unsigned char v);
 };
 
-void AIProcess_FreezeGraphLocomotionEvents(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x58d] = v; }
+void AIProcess::FreezeGraphLocomotionEvents(unsigned char v) { if (pHigh) pHigh[0x58d] = v; }
 }   // namespace ns_AIProcess_FreezeGraphLocomotionEvents
 
 // @f4 0x140e47b30
@@ -16118,9 +16176,10 @@ namespace ns_AIProcess_QEventID {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    int QEventID();
 };
 
-int AIProcess_QEventID(AIProcess* self) { return self->pHigh ? *(int*)(self->pHigh + 0x388) : -1; }
+int AIProcess::QEventID() { return pHigh ? *(int*)(pHigh + 0x388) : -1; }
 }   // namespace ns_AIProcess_QEventID
 
 // @f4 0x140e47c30
@@ -16139,11 +16198,12 @@ struct AIProcess
     MiddleLowProcessData* pMiddleLow;        // src: PDB 1.10.155
     MiddleHighProcessData* pMiddleHigh;       // src: PDB 1.10.155
     HighProcessData* pHigh;  // src: PDB 1.10.155
+    void SetEventID(unsigned int aiID);
 };
 
-void AIProcess_SetEventID(AIProcess* aThis, unsigned int aiID)
+void AIProcess::SetEventID(unsigned int aiID)
 {
-    HighProcessData* pHigh = aThis->pHigh;
+    HighProcessData* pHigh = this->pHigh;
     if (pHigh != nullptr)
         pHigh->uiRandomEventID = aiID;
 }
@@ -16239,14 +16299,15 @@ struct AIProcess
 {
 	char pad00[0x10];
 	HighProcessData* pHigh;   // 0x10
+    Actor* GetReanimateCaster();
 };
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void* table, Actor** result) throw();
 
-Actor* AIProcess_GetReanimateCaster(AIProcess* self)
+Actor* AIProcess::GetReanimateCaster()
 {
 	Actor* result = 0;
-	HighProcessData* registry = self->pHigh;
+	HighProcessData* registry = pHigh;
 	if (registry)
 	{
 		Actor* object = 0;
@@ -16298,6 +16359,7 @@ struct HighProcessData {
 struct AIProcess {
     uint8_t unk00[0x10];
     HighProcessData* pHigh;
+    void SetReanimateData(uint32_t* keyValue, void* ptr);
 };
 
 struct SettingsKey {
@@ -16306,13 +16368,13 @@ struct SettingsKey {
 
 SettingsKey* BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(SettingsKey** out, void* source);
 
-void AIProcess_SetReanimateData(AIProcess* owner, uint32_t* keyValue, void* ptr)
+void AIProcess::SetReanimateData(uint32_t* keyValue, void* ptr)
 {
-    if (owner->pHigh != 0) {
+    if (pHigh != 0) {
         SettingsKey* key;
         SettingsKey* result = BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&key, keyValue);
-        owner->pHigh->MyReanimateData_hCaster = result->value;
-        owner->pHigh->MyReanimateData_pReanimateSpell = ptr;
+        pHigh->MyReanimateData_hCaster = result->value;
+        pHigh->MyReanimateData_pReanimateSpell = ptr;
     }
 }
 }   // namespace ns_AIProcess_SetReanimateData
@@ -16322,9 +16384,10 @@ namespace ns_AIProcess_SetFarGeometry {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetFarGeometry(unsigned char v);
 };
 
-void AIProcess_SetFarGeometry(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x587] = v; }
+void AIProcess::SetFarGeometry(unsigned char v) { if (pHigh) pHigh[0x587] = v; }
 }   // namespace ns_AIProcess_SetFarGeometry
 
 // @f4 0x140e48330
@@ -16493,19 +16556,20 @@ struct AIProcess
 {
     uint8_t unknown000[0x10];
     HighProcessData* pHigh;
+    bool GetAnimationGraphDelta(uint32_t* valuesOut, uint32_t* extraOut);
 };
 
-bool AIProcess_GetAnimationGraphDelta(AIProcess* source, uint32_t* valuesOut, uint32_t* extraOut)
+bool AIProcess::GetAnimationGraphDelta(uint32_t* valuesOut, uint32_t* extraOut)
 {
-    if (source->pHigh != nullptr)
+    if (pHigh != nullptr)
     {
-        HighProcessData* target = source->pHigh;
+        HighProcessData* target = pHigh;
         valuesOut[0] = target->nipAnimationDelta_x;
         valuesOut[1] = target->nipAnimationDelta_y;
         valuesOut[2] = target->nipAnimationDelta_z;
-        *extraOut = source->pHigh->fAnimationUpdateDeltaTime;
+        *extraOut = pHigh->fAnimationUpdateDeltaTime;
     }
-    return source->pHigh != nullptr;
+    return pHigh != nullptr;
 }
 }   // namespace ns_AIProcess_GetAnimationGraphDelta
 
@@ -16523,15 +16587,16 @@ struct AIProcess
 {
     char pad00[0x10];
     HighProcessData* pHigh;
+    void SetAnimationGraphDelta(const Point3* point, float value);
 };
 
-void AIProcess_SetAnimationGraphDelta(AIProcess* owner, const Point3* point, float value)
+void AIProcess::SetAnimationGraphDelta(const Point3* point, float value)
 {
-    HighProcessData* target = owner->pHigh;
+    HighProcessData* target = pHigh;
     if (target != 0)
     {
         target->position = *point;
-        owner->pHigh->fAnimationUpdateDeltaTime = value;
+        pHigh->fAnimationUpdateDeltaTime = value;
     }
 }
 }   // namespace ns_AIProcess_SetAnimationGraphDelta
@@ -17393,6 +17458,7 @@ struct AIProcess
 {
     uint8_t m_auGap00[0x10];
     void* pHigh;  // 0x10
+    void ResetBumpTimer();
 };
 
 // The target whose 0x2c0 word receives the bit pattern.  src: reasoned name
@@ -17403,9 +17469,9 @@ struct ValueTarget
 };
 
 // src: reasoned name — copies the global float's bit pattern into the target word.
-void AIProcess_ResetBumpTimer(AIProcess* self)
+void AIProcess::ResetBumpTimer()
 {
-    ValueTarget* target = (ValueTarget*)self->pHigh;
+    ValueTarget* target = (ValueTarget*)pHigh;
     if (target != NULL)
     {
         union
@@ -17812,9 +17878,10 @@ namespace ns_AIProcess_SetSkippedLastUpdate {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetSkippedLastUpdate(unsigned char v);
 };
 
-void AIProcess_SetSkippedLastUpdate(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x56e] = v; }
+void AIProcess::SetSkippedLastUpdate(unsigned char v) { if (pHigh) pHigh[0x56e] = v; }
 }   // namespace ns_AIProcess_SetSkippedLastUpdate
 
 // @f4 0x140e48680
@@ -17913,12 +17980,13 @@ struct AIProcess
     MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
     HighProcessData* pHigh;
+    void SetMaxAlpha(float afAlpha);
 };
 
 // AIProcess::SetMaxAlpha  // src: PDB 1.10.155
-void AIProcess_SetMaxAlpha(AIProcess* process, float afAlpha)
+void AIProcess::SetMaxAlpha(float afAlpha)
 {
-    HighProcessData* pHigh = process->pHigh;
+    HighProcessData* pHigh = this->pHigh;
     if (pHigh != nullptr)
         pHigh->fMaxAlpha = afAlpha;
 }
@@ -18419,27 +18487,28 @@ struct AIProcess
     uint64_t pMiddleLow;
     uint64_t pMiddleHigh;
     HighProcessData* target;
+    void SetDesiredPathingData(IdleSelectionMovementData* source);
 };
 
 void MovementLargeDelta_GenerateIdleSelectionEnums(IdleSelectionMovementData*, void*);
 void MovementLargeDelta_IdleSelectionData_Clear(void*);
 
-void AIProcess_SetDesiredPathingData(AIProcess* owner, IdleSelectionMovementData* source)
+void AIProcess::SetDesiredPathingData(IdleSelectionMovementData* source)
 {
-    HighProcessData* target = owner->target;
+    HighProcessData* target = this->target;
     if (target != nullptr)
     {
-        owner->target->p0 = source->p0;
-        owner->target->p1 = source->p1;
-        owner->target->p2 = source->p2;
-        owner->target->p3 = source->p3;
-        owner->target->p4 = source->p4;
-        owner->target->p5 = source->p5;
-        owner->target->bPathingRequestQuickTurn = source->bRequestQuickTurn;
+        this->target->p0 = source->p0;
+        this->target->p1 = source->p1;
+        this->target->p2 = source->p2;
+        this->target->p3 = source->p3;
+        this->target->p4 = source->p4;
+        this->target->p5 = source->p5;
+        this->target->bPathingRequestQuickTurn = source->bRequestQuickTurn;
         if (source->eType != -1)
-            MovementLargeDelta_GenerateIdleSelectionEnums(source, (uint8_t*)owner->target + 0x110);
+            MovementLargeDelta_GenerateIdleSelectionEnums(source, (uint8_t*)this->target + 0x110);
         else
-            MovementLargeDelta_IdleSelectionData_Clear((uint8_t*)owner->target + 0x110);
+            MovementLargeDelta_IdleSelectionData_Clear((uint8_t*)this->target + 0x110);
     }
 }
 }   // namespace ns_AIProcess_SetDesiredPathingData
@@ -18629,13 +18698,14 @@ struct AIProcess
     MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
     HighProcessData* pHigh;
+    const NiPoint3* QPathingCurrentMovementSpeed();
 };
 
 extern unsigned char NiPoint3_ZERO[];
 
-const NiPoint3* AIProcess_QPathingCurrentMovementSpeed(AIProcess* apThis)
+const NiPoint3* AIProcess::QPathingCurrentMovementSpeed()
 {
-    HighProcessData* pHigh = apThis->pHigh;
+    HighProcessData* pHigh = this->pHigh;
     if (pHigh != nullptr)
         return &pHigh->PathingCurrentMovementSpeed;
     return (const NiPoint3*)NiPoint3_ZERO;
@@ -18890,9 +18960,10 @@ namespace ns_AIProcess_SetApproachingAutoTeleportDoor {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetApproachingAutoTeleportDoor(unsigned char v);
 };
 
-void AIProcess_SetApproachingAutoTeleportDoor(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x57f] = v; }
+void AIProcess::SetApproachingAutoTeleportDoor(unsigned char v) { if (pHigh) pHigh[0x57f] = v; }
 }   // namespace ns_AIProcess_SetApproachingAutoTeleportDoor
 
 // @f4 0x140e49310
@@ -19419,9 +19490,10 @@ namespace ns_AIProcess_SetAnimationActiveFlag {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
+    void SetAnimationActiveFlag(unsigned char v);
 };
 
-void AIProcess_SetAnimationActiveFlag(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x578] = v; }
+void AIProcess::SetAnimationActiveFlag(unsigned char v) { if (pHigh) pHigh[0x578] = v; }
 }   // namespace ns_AIProcess_SetAnimationActiveFlag
 
 // @f4 0x140e4b2b0

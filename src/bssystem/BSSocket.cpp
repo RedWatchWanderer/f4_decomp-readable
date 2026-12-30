@@ -50,14 +50,16 @@ public:
     virtual void Slot01();
     virtual void Slot02();
     unsigned long long socket;  // 08
+public:
+    void Disconnect();
 };
 
 // src: Windows import (shutdown with SD_BOTH, WSAGetLastError); shuts the socket down, then vtable slot 2. Name unknown.
-void BSSocket_Disconnect(BSSocket* s)
+void BSSocket::Disconnect()
 {
-    shutdown(s->socket, 2);
+    shutdown(socket, 2);
     WSAGetLastError();
-    s->Slot02();
+    Slot02();
 }
 }   // namespace ns_BSSocket_Disconnect
 
@@ -72,14 +74,16 @@ public:
     virtual void Slot02();
     virtual void Slot03();
     unsigned long long socket;  // 08
+public:
+    void Close();
 };
 
 // src: Windows import (closesocket); closes the socket, marks it invalid and runs vtable slot 3. Name unknown.
-void BSSocket_Close(BSSocket* s)
+void BSSocket::Close()
 {
-    closesocket(s->socket);
-    s->socket = (unsigned long long)-1;
-    s->Slot03();
+    closesocket(socket);
+    socket = (unsigned long long)-1;
+    Slot03();
 }
 }   // namespace ns_BSSocket_Close
 

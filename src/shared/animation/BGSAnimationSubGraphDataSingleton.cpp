@@ -202,16 +202,17 @@ struct BGSAnimationSubGraphDataSingleton
     uint32_t RaceSubGraphDataA_iAllocSize;
     uint32_t unk44;
     uint32_t RaceSubGraphDataA_iSize;
+    void InitializeSubGraphData();
 };
 
-void BGSAnimationSubGraphDataSingleton_InitializeSubGraphData(BGSAnimationSubGraphDataSingleton* container)
+void BGSAnimationSubGraphDataSingleton::InitializeSubGraphData()
 {
     uint8_t* end = 0;
     uint8_t* begin = end;
-    if (container->RaceSubGraphDataA_iSize != 0)
+    if (RaceSubGraphDataA_iSize != 0)
     {
-        begin = container->RaceSubGraphDataA_pBuffer;
-        end = begin + ((uint64_t)container->RaceSubGraphDataA_iSize << 9);
+        begin = RaceSubGraphDataA_pBuffer;
+        end = begin + ((uint64_t)RaceSubGraphDataA_iSize << 9);
     }
     for (uint8_t* block = begin; block != end; block += 0x200)
         RaceSubGraphData_InitializeData(block);
@@ -452,10 +453,12 @@ bool BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData(BGSAnimationSubGraph
 namespace ns_BGSAnimationSubGraphDataSingleton_RemoveRaceSubGraphDataUse {
 extern void RaceSubGraphData_RemoveDataForRace(void*, uint32_t);
 extern void RaceSubGraphData_DecrementUseCount(void*);
-struct BGSAnimationSubGraphDataSingleton { char pad[0x38]; char* arr; char pad2[8]; uint32_t count; };
-void BGSAnimationSubGraphDataSingleton_RemoveRaceSubGraphDataUse(BGSAnimationSubGraphDataSingleton* self, uint32_t idx, uint32_t arg)
+    struct BGSAnimationSubGraphDataSingleton { char pad[0x38]; char* arr; char pad2[8]; uint32_t count;
+    void RemoveRaceSubGraphDataUse(uint32_t idx, uint32_t arg);
+};
+void BGSAnimationSubGraphDataSingleton::RemoveRaceSubGraphDataUse(uint32_t idx, uint32_t arg)
 {
-    char* base = (char*)self;
+    char* base = (char*)this;
     if (idx >= *(uint32_t*)(base + 0x48)) return;
     char* p = *(char**)(base + 0x38) + ((uint64_t)idx << 9);
     RaceSubGraphData_RemoveDataForRace(p, arg);
@@ -4582,12 +4585,13 @@ struct RaceSubGraphData {
     uint8_t unk0b;
     uint8_t unk0c;
     uint8_t unk0d;
+    RaceSubGraphData* GetSubGraphDataArray(uint32_t index, uint8_t flag);
 };
 
-RaceSubGraphData* RaceSubGraphData_GetSubGraphDataArray_BGSAnimationSubGraphDataSingleton(RaceSubGraphData* base, uint32_t index, uint8_t flag)
+RaceSubGraphData* RaceSubGraphData::GetSubGraphDataArray(uint32_t index, uint8_t flag)
 {
     uint32_t combined = (index << 1) | flag;
-    return (RaceSubGraphData*)((uint8_t*)base + ((uint64_t)combined * 48));
+    return (RaceSubGraphData*)((uint8_t*)this + ((uint64_t)combined * 48));
 }
 }   // namespace ns_RaceSubGraphData_GetSubGraphDataArray_BGSAnimationSubGraphDataSingleton
 
@@ -4608,12 +4612,13 @@ struct RaceSubGraphData {
     uint8_t unk0b;
     uint8_t unk0c;
     uint8_t unk0d;
+    RaceSubGraphData* GetSubGraphDataArray(uint32_t index, uint8_t flag);
 };
 
-RaceSubGraphData* RaceSubGraphData_GetSubGraphDataArray_BGSAnimationSubGraphDataSingleton_2(RaceSubGraphData* base, uint32_t index, uint8_t flag)
+RaceSubGraphData* RaceSubGraphData::GetSubGraphDataArray(uint32_t index, uint8_t flag)
 {
     uint32_t combined = (index << 1) | flag;
-    return (RaceSubGraphData*)((uint8_t*)base + ((uint64_t)combined * 48));
+    return (RaceSubGraphData*)((uint8_t*)this + ((uint64_t)combined * 48));
 }
 }   // namespace ns_RaceSubGraphData_GetSubGraphDataArray_BGSAnimationSubGraphDataSingleton_2
 
@@ -4750,12 +4755,13 @@ struct BSScrapArrayAllocator
 {
     uint8_t unk00[0x8];
     uint64_t pBuffer; // 0x08
+    uint64_t QBuffer() const;
 };
 
 // Returns the 64-bit field at offset 0x8.
-uint64_t BSScrapArrayAllocator_QBuffer(const BSScrapArrayAllocator* object)
+uint64_t BSScrapArrayAllocator::QBuffer() const
 {
-    return object->pBuffer;
+    return pBuffer;
 }
 }   // namespace ns_BSScrapArrayAllocator_QBuffer
 

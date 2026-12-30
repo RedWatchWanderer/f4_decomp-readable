@@ -225,19 +225,20 @@ struct Tester {
     uint32_t m_uPos;
     uint8_t m_pad00c[4];
     Context* m_pContext;
+    uint32_t PopProperty();
 };
 
-uint32_t BGSMod_Filter_Tester_PopProperty(Tester* self)
+uint32_t Tester::PopProperty()
 {
     int16_t len = 0;
-    if (self->m_uPos < self->m_pBuffer->m_uSize) {
-        const char* pLen = self->m_pBuffer->m_data + self->m_uPos;
-        self->m_uPos += 2;
+    if (m_uPos < m_pBuffer->m_uSize) {
+        const char* pLen = m_pBuffer->m_data + m_uPos;
+        m_uPos += 2;
         len = *(const int16_t*)pLen;
     }
-    const char* pName = self->m_pBuffer->m_data + self->m_uPos;
-    self->m_uPos += len;
-    return self->m_pContext->m_pBridge->GetPropertyIndex(pName);
+    const char* pName = m_pBuffer->m_data + m_uPos;
+    m_uPos += len;
+    return m_pContext->m_pBridge->GetPropertyIndex(pName);
 }
 }   // namespace ns_BGSMod_Filter_Tester_PopProperty
 

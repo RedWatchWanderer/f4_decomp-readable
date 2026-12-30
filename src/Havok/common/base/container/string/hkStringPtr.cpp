@@ -114,12 +114,13 @@ void* hkString_strLen(void* object);
 // src: reasoned layout: a tagged pointer (bit 0 is a flag)
 struct hkStringPtr {
     unsigned long long bits;  // 00
+    void* getLength() const;
 };
 
 // src: reasoned; hkString_strLen on the untagged pointer, or null. Name unknown.
-void* hkStringPtr_getLength(const hkStringPtr* tagged)
+void* hkStringPtr::getLength() const
 {
-    void* p = (void*)(tagged->bits & ~1ull);
+    void* p = (void*)(bits & ~1ull);
     if (p) {
         return hkString_strLen(p);
     }
@@ -141,18 +142,19 @@ namespace ns_hkStringPtr_setPointerAligned {
 // Reference-counted pointer slot: bit 0 of the stored word marks a threaded reference.
 struct hkStringPtr {
     uintptr_t value;
+    void setPointerAligned(uintptr_t value);
 };
 
 // Releases the slot's current reference (delta -1) before the slot is overwritten.
 void assign_hkStringPtr(hkStringPtr* slot, void* value, int delta);
 
 // Assigns a new reference to the slot, dropping the previous one.
-void hkStringPtr_setPointerAligned(hkStringPtr* slot, uintptr_t value)
+void hkStringPtr::setPointerAligned(uintptr_t value)
 {
-    if ((slot->value & ~(uintptr_t)1) == value)
+    if ((this->value & ~(uintptr_t)1) == value)
         return;
-    assign_hkStringPtr(slot, 0, -1);
-    slot->value = value;
+    assign_hkStringPtr(this, 0, -1);
+    this->value = value;
 }
 }   // namespace ns_hkStringPtr_setPointerAligned
 

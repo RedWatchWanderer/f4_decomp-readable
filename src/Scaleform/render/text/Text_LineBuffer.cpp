@@ -1658,9 +1658,10 @@ namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_GetUnderlineStyle {
 struct GlyphIterator {
     char m_pad[0x90];
     int m_value;
+    int GetUnderlineStyle();
 };
 
-int Scaleform_Render_Text_LineBuffer_GlyphIterator_GetUnderlineStyle(GlyphIterator* self) { return self->m_value; }
+int GlyphIterator::GetUnderlineStyle() { return m_value; }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_GetUnderlineStyle
 
 // @f4 0x1423eadc0
@@ -1822,9 +1823,10 @@ namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_HasImage {
 struct GlyphIterator {
     char m_pad_0x0[0x88];
     void* m_value;
+    bool HasImage();
 };
 
-bool Scaleform_Render_Text_LineBuffer_GlyphIterator_HasImage(GlyphIterator* self) { return self->m_value != 0; }
+bool GlyphIterator::HasImage() { return m_value != 0; }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_HasImage
 
 // @f4 0x1423eae70
@@ -3332,24 +3334,25 @@ struct GlyphInserter
     unsigned int GlyphIndex;
     unsigned int GlyphsCount;
     unsigned int FormatDataIndex;
+    void ResetTo(const GlyphInserter* other);
 };
 
 void Scaleform_Render_Text_LineBuffer_ReleasePartOfLine(GlyphEntry*, unsigned int, FormatDataEntry*);
 
 // Scaleform::Render::Text::LineBuffer::GlyphInserter::ResetTo  // src: PDB 1.10.155
-void Scaleform_Render_Text_LineBuffer_GlyphInserter_ResetTo(GlyphInserter* self, const GlyphInserter* other)
+void GlyphInserter::ResetTo(const GlyphInserter* other)
 {
-    if (other->GlyphIndex < self->GlyphIndex && self->GlyphsCount > 0)
+    if (other->GlyphIndex < GlyphIndex && GlyphsCount > 0)
     {
         Scaleform_Render_Text_LineBuffer_ReleasePartOfLine(&other->pGlyphs[other->GlyphIndex],
-                      self->GlyphIndex - other->GlyphIndex,
+                      GlyphIndex - other->GlyphIndex,
                       other->pNextFormatData + other->FormatDataIndex);
     }
-    self->pGlyphs = other->pGlyphs;
-    self->pNextFormatData = other->pNextFormatData;
-    self->GlyphIndex = other->GlyphIndex;
-    self->GlyphsCount = other->GlyphsCount;
-    self->FormatDataIndex = other->FormatDataIndex;
+    pGlyphs = other->pGlyphs;
+    pNextFormatData = other->pNextFormatData;
+    GlyphIndex = other->GlyphIndex;
+    GlyphsCount = other->GlyphsCount;
+    FormatDataIndex = other->FormatDataIndex;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphInserter_ResetTo
 

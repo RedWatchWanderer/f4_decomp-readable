@@ -1647,11 +1647,12 @@ struct BSModsManager
     uint8_t* info;                  // 0x00
     char pad[0x18];
     StringList strings;   // 0x20
+    int GetCategoriesListCached(StringList* list);
 };
 
 void BSTArray_CopyTo_BSStringT(const StringList* source, StringList* destination);
 
-int BSPlatform_BSModsManager_GetCategoriesListCached(BSModsManager* self, StringList* list)
+int BSModsManager::GetCategoriesListCached(StringList* list)
 {
     int result = 0;
     CreationString* items = (CreationString*)list->data;
@@ -1670,8 +1671,8 @@ int BSPlatform_BSModsManager_GetCategoriesListCached(BSModsManager* self, String
         list->Deallocate();
         list->elements.size = 0;
     }
-    if (self->info && self->info[0xa])
-        BSTArray_CopyTo_BSStringT(&self->strings, list);
+    if (info && info[0xa])
+        BSTArray_CopyTo_BSStringT(&strings, list);
     else
         result = 6;
     return result;

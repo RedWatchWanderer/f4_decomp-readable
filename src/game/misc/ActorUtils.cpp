@@ -3363,10 +3363,11 @@ namespace ns_TESObjectARMO_InstanceData_ForEachDamageType_ResistanceCollection {
 struct InstanceData {
     char m_pad_0[0x30];
     void* pDamageTypesA;
+    void ForEachDamageType(unsigned __int64 a);
 };
 
 extern "C" void BGSTypedFormValuePair_ForEachPair_ResistanceCollection(unsigned __int64, void*);
-void TESObjectARMO_InstanceData_ForEachDamageType_ResistanceCollection(InstanceData* self, unsigned __int64 a) { BGSTypedFormValuePair_ForEachPair_ResistanceCollection(a, self->pDamageTypesA); }
+void InstanceData::ForEachDamageType(unsigned __int64 a) { BGSTypedFormValuePair_ForEachPair_ResistanceCollection(a, pDamageTypesA); }
 }   // namespace ns_TESObjectARMO_InstanceData_ForEachDamageType_ResistanceCollection
 
 // @f4 0x140ca89c0
@@ -3558,12 +3559,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int ActorUtils_lambda_3150f22a_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_3150f22a(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && ActorUtils_lambda_3150f22a_operator_call(context, item) == 0) {
             break;
@@ -4938,12 +4940,13 @@ struct bhkCharacterController
     virtual void unknown188() {}
     virtual void unknown190() {}
     virtual void unknown198(__m128* values, uint8_t flag) {}
+    void GetPosition(__m128* result);
 };
 
-void bhkCharacterController_GetPosition_NiPoint3A(bhkCharacterController* object, __m128* result)
+void bhkCharacterController::GetPosition(__m128* result)
 {
     __m128 values;
-    object->unknown198(&values, 1);
+    unknown198(&values, 1);
     *result = _mm_mul_ps(vHk2BSScaleSC_ActorUtils, values);
 }
 }   // namespace ns_bhkCharacterController_GetPosition_NiPoint3A

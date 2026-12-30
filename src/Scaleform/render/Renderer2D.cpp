@@ -207,14 +207,15 @@ struct Renderer2D
 {
     uint8_t pad0[0x10];
     void* pImpl; // +0x10
+    void BeginDisplay(Object* apArg2);
 };
 
 void Scaleform_Render_Renderer2DImpl_BeginDisplay(void*, void*);
 
-void Scaleform_Render_Renderer2D_BeginDisplay(Renderer2D* apArg1, Object* apArg2)
+void Renderer2D::BeginDisplay(Object* apArg2)
 {
     int tmp;
-    void* value = apArg1->pImpl;
+    void* value = pImpl;
     tmp = apArg2->m0;
     Scaleform_Render_Renderer2DImpl_BeginDisplay(value, &tmp);
 }
@@ -228,13 +229,14 @@ struct Renderer2D
 {
     uint8_t pad0[0x10];
     void* pImpl; // +0x10
+    void Display();
 };
 
 void Scaleform_Render_Renderer2DImpl_Draw(void*);
 
-void Scaleform_Render_Renderer2D_Display(Renderer2D* apArg1)
+void Renderer2D::Display()
 {
-    Scaleform_Render_Renderer2DImpl_Draw(apArg1->pImpl);
+    Scaleform_Render_Renderer2DImpl_Draw(pImpl);
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_Display
 
@@ -246,13 +248,14 @@ struct Renderer2D
 {
     uint8_t pad0[0x10];
     void* pImpl; // +0x10
+    void EndDisplay();
 };
 
 void Scaleform_Render_Renderer2DImpl_EndDisplay(void*);
 
-void Scaleform_Render_Renderer2D_EndDisplay(Renderer2D* apArg1)
+void Renderer2D::EndDisplay()
 {
-    Scaleform_Render_Renderer2DImpl_EndDisplay(apArg1->pImpl);
+    Scaleform_Render_Renderer2DImpl_EndDisplay(pImpl);
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_EndDisplay
 
@@ -264,13 +267,14 @@ struct Renderer2D
 {
     uint8_t pad0[0x10];
     void* pImpl; // +0x10
+    void EndFrame();
 };
 
 void Scaleform_Render_Renderer2DImpl_EndFrame(void*);
 
-void Scaleform_Render_Renderer2D_EndFrame(Renderer2D* apArg1)
+void Renderer2D::EndFrame()
 {
-    Scaleform_Render_Renderer2DImpl_EndFrame(apArg1->pImpl);
+    Scaleform_Render_Renderer2DImpl_EndFrame(pImpl);
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_EndFrame
 
@@ -284,6 +288,7 @@ struct Renderer2D
 {
     uint8_t pad0[0x10];
     Renderer2DImpl* pImpl; // +0x10
+    void EndScene();
 };
 
 struct Renderer2DImpl
@@ -308,9 +313,9 @@ struct HAL
 };
 
 
-void Scaleform_Render_Renderer2D_EndScene(Renderer2D* apArg1)
+void Renderer2D::EndScene()
 {
-    apArg1->pImpl->m50->vf10();
+    pImpl->m50->vf10();
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_EndScene
 
@@ -323,6 +328,7 @@ struct Renderer2DImpl
 {
     uint8_t pad0[0x50];
     HAL* m50; // +0x50
+    void EndScene();
 };
 
 struct HAL
@@ -341,9 +347,9 @@ struct HAL
 };
 
 
-void Scaleform_Render_Renderer2DImpl_EndScene(Renderer2DImpl* apArg1)
+void Renderer2DImpl::EndScene()
 {
-    apArg1->m50->vf10();
+    m50->vf10();
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_EndScene
 
@@ -355,13 +361,14 @@ struct Renderer2D
 {
     uint8_t pad0[0x10];
     void* m10; // +0x10
+    void FinishFrame();
 };
 
 void Scaleform_Render_Renderer2DImpl_FinishFrame(void*);
 
-void Scaleform_Render_Renderer2D_FinishFrame(Renderer2D* apArg1)
+void Renderer2D::FinishFrame()
 {
-    Scaleform_Render_Renderer2DImpl_FinishFrame(apArg1->m10);
+    Scaleform_Render_Renderer2DImpl_FinishFrame(m10);
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_FinishFrame
 
@@ -379,12 +386,13 @@ struct Renderer2DImpl
 {
     uint8_t pad0[0xdd8];
     void* mdd8; // +0xdd8
+    void* GetGlyphCache();
 };
 
 
-void* Scaleform_Render_Renderer2DImpl_GetGlyphCache(Renderer2DImpl* apArg1)
+void* Renderer2DImpl::GetGlyphCache()
 {
-    return apArg1->mdd8;
+    return mdd8;
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_GetGlyphCache
 
@@ -440,6 +448,7 @@ struct Renderer2D
 {
     uint8_t pad0[0x10];
     Renderer2DImpl* pImpl; // +0x10
+    void* GetHAL();
 };
 
 struct Renderer2DImpl
@@ -449,9 +458,9 @@ struct Renderer2DImpl
 };
 
 
-void* Scaleform_Render_Renderer2D_GetHAL(Renderer2D* apArg1)
+void* Renderer2D::GetHAL()
 {
-    return apArg1->pImpl->m50;
+    return pImpl->m50;
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_GetHAL
 
@@ -484,13 +493,14 @@ struct Renderer2D
 {
     uint8_t pad0[0x10];
     void* pImpl; // +0x10
+    void GetMeshCacheConfig();
 };
 
 void Scaleform_Render_Renderer2DImpl_GetMeshCacheConfig(void*);
 
-void Scaleform_Render_Renderer2D_GetMeshCacheConfig(Renderer2D* apArg1)
+void Renderer2D::GetMeshCacheConfig()
 {
-    Scaleform_Render_Renderer2DImpl_GetMeshCacheConfig(apArg1->pImpl);
+    Scaleform_Render_Renderer2DImpl_GetMeshCacheConfig(pImpl);
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_GetMeshCacheConfig
 
@@ -503,6 +513,7 @@ struct Renderer2D
 {
     uint8_t pad0[0x10];
     Renderer2DImpl* pImpl; // +0x10
+    void* GetToleranceParams();
 };
 
 struct Renderer2DImpl
@@ -512,9 +523,9 @@ struct Renderer2DImpl
 };
 
 
-void* Scaleform_Render_Renderer2D_GetToleranceParams(Renderer2D* apArg1)
+void* Renderer2D::GetToleranceParams()
 {
-    return &apArg1->pImpl->mcd8;
+    return &pImpl->mcd8;
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_GetToleranceParams
 
@@ -526,12 +537,13 @@ struct Renderer2DImpl
 {
     uint8_t pad0[0xcd8];
     unsigned char mcd8; // +0xcd8
+    void* GetToleranceParams();
 };
 
 
-void* Scaleform_Render_Renderer2DImpl_GetToleranceParams(Renderer2DImpl* apArg1)
+void* Renderer2DImpl::GetToleranceParams()
 {
-    return &apArg1->mcd8;
+    return &mcd8;
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_GetToleranceParams
 

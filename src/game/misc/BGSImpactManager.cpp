@@ -244,6 +244,7 @@ struct ImpactDebugDataManager {
     BSSpinLock lock;
     uint64_t field_20;
     bool initialized;
+    void Enable(uint32_t arg);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -251,15 +252,15 @@ extern __declspec(thread) uint32_t etMemContextS;
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 void BSTArray_BGSImpactManagerDebugDatum_BSTArrayHeapAllocator_SetSize(ImpactDebugDataManager* worker, uint32_t arg);
 
-void BGSImpactManager_ImpactDebugDataManager_Enable(ImpactDebugDataManager* worker, uint32_t arg)
+void ImpactDebugDataManager::Enable(uint32_t arg)
 {
-    BSSpinLock* lock = &worker->lock;
+    BSSpinLock* lock = &this->lock;
     BSSpinLock_Lock(lock, 0);
-    if (!worker->initialized) {
+    if (!initialized) {
         uint32_t saved = etMemContextS;
         etMemContextS = 8;
-        BSTArray_BGSImpactManagerDebugDatum_BSTArrayHeapAllocator_SetSize(worker, arg);
-        worker->initialized = true;
+        BSTArray_BGSImpactManagerDebugDatum_BSTArrayHeapAllocator_SetSize(this, arg);
+        initialized = true;
         etMemContextS = saved;
     }
     lock->Unlock();
@@ -322,6 +323,7 @@ struct ImpactDebugDataManager
     BSSpinLock m_lock;  // +0x18
     unsigned int m_uiField20;  // +0x20
     int m_iField24;            // +0x24
+    int GetDebugLogLevel();
 };
 
 // Releases the lock, taking the owning-thread field with the last count.
@@ -340,11 +342,11 @@ static __forceinline void Unlock(BSSpinLock* lock)
 }
 
 // Reads the value under the lock.  src: reasoned name
-int BGSImpactManager_ImpactDebugDataManager_GetDebugLogLevel(ImpactDebugDataManager* self)
+int ImpactDebugDataManager::GetDebugLogLevel()
 {
-    BSSpinLock_Lock(&self->m_lock, 0);
-    int value = self->m_iField24;
-    Unlock(&self->m_lock);
+    BSSpinLock_Lock(&m_lock, 0);
+    int value = m_iField24;
+    Unlock(&m_lock);
     return value;
 }
 }   // namespace ns_BGSImpactManager_ImpactDebugDataManager_GetDebugLogLevel
@@ -2165,10 +2167,11 @@ struct BGSImpactData {
     uint64_t pDecalTextureSet;
     uint64_t pDecalTextureSet2;
     void* pSound1;
+    void* GetSound1();
 };
 
-void* BGSImpactData_GetSound1(BGSImpactData* self) {
-    return self->pSound1;
+void* BGSImpactData::GetSound1() {
+    return pSound1;
 }
 }   // namespace ns_BGSImpactData_GetSound1
 
@@ -2177,11 +2180,12 @@ namespace ns_BGSImpactData_GetSound2 {
 struct BGSImpactData {
     uint8_t pad0[0x80];
     void* pSound2;
+    void* GetSound2();
 };
 
-void* BGSImpactData_GetSound2(BGSImpactData* obj)
+void* BGSImpactData::GetSound2()
 {
-    return obj->pSound2;
+    return pSound2;
 }
 }   // namespace ns_BGSImpactData_GetSound2
 

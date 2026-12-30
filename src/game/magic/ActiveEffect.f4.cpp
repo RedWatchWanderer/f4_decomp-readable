@@ -489,6 +489,7 @@ struct ActiveEffect
 {
     uint8_t pad0[0x50];
     EffectItem* pEffect;
+    void GetDescription(void* arBuffer, char* apBeginTagFormat, uint8_t* apEndTagFormat);
 };
 
 struct EffectItem
@@ -529,7 +530,7 @@ struct ContextGuard {
     ~ContextGuard() { etMemContextS = saved; }
 };
 
-void ActiveEffect_GetDescription(ActiveEffect* apThis, void* arBuffer, char* apBeginTagFormat, uint8_t* apEndTagFormat)
+void ActiveEffect::GetDescription(void* arBuffer, char* apBeginTagFormat, uint8_t* apEndTagFormat)
 {
     ReplaceTagsFunc func;
     ContextGuard guard(0x5c);
@@ -537,12 +538,12 @@ void ActiveEffect_GetDescription(ActiveEffect* apThis, void* arBuffer, char* apB
 
     func.m0 = 0;
     func.m8 = 0;
-    func.m10 = apThis;
+    func.m10 = this;
     func.m18 = apBeginTagFormat;
     func.m20 = apEndTagFormat;
     {
 
-    char* text = BGSLocalizedString_QString(&apThis->pEffect->m10->m198);
+    char* text = BGSLocalizedString_QString(&pEffect->m10->m198);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(arBuffer, text, 0);
     }
     ReplaceTagsWithText_ActiveEffectReplaceTagsFunc(arBuffer, &func);

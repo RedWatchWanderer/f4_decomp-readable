@@ -280,15 +280,17 @@ public:
 	virtual void V153();
 	virtual void V154();
 	virtual void V155(BSAnimationUpdateData*);
+public:
+    BSAnimationUpdateData* SetupAnimationUpdateDataForReference(BSAnimationUpdateData* apArg1);
 };
 
 unsigned char TESObjectREFR_GetHasMandatoryAnimUpdate();
 
-BSAnimationUpdateData* TESObjectREFR_SetupAnimationUpdateDataForReference(TESObjectREFR* apThis, BSAnimationUpdateData* apArg1)
+BSAnimationUpdateData* TESObjectREFR::SetupAnimationUpdateDataForReference(BSAnimationUpdateData* apArg1)
 {
 	unsigned char hasMandatoryAnimUpdate = TESObjectREFR_GetHasMandatoryAnimUpdate();
 	apArg1->bForceUpdate = (unsigned char)hasMandatoryAnimUpdate;
-	apThis->V155(apArg1);
+	V155(apArg1);
 	return apArg1;
 }
 }   // namespace ns_TESObjectREFR_SetupAnimationUpdateDataForReference
@@ -857,6 +859,7 @@ struct BSFixedString
 struct TESObjectREFR
 {
     uint64_t unk00;
+    void ReleaseAllAnimSounds();
 };
 
 struct Node
@@ -892,7 +895,7 @@ BSFixedString* BGSAnimSoundStateManager_QReleaseAllTag();
 void BSFixedString_ctor(BSFixedString* out);
 void BGSAnimSoundStateManager_ProcessEvent(BGSAnimSoundEvent* payload);
 
-void TESObjectREFR_ReleaseAllAnimSounds(TESObjectREFR* context)
+void TESObjectREFR::ReleaseAllAnimSounds()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -902,7 +905,7 @@ void TESObjectREFR_ReleaseAllAnimSounds(TESObjectREFR* context)
     }
 
     Out out;
-    Node* node = TESObjectREFR_GetHandle(context, &out);
+    Node* node = TESObjectREFR_GetHandle(this, &out);
     BSFixedString* source = BGSAnimSoundStateManager_QReleaseAllTag();
 
     BGSAnimSoundEvent payload;
@@ -2456,11 +2459,12 @@ struct BIPOBJECT {
 struct BipedAnim {
     char pad[0x10];
     BIPOBJECT items[0x2c];
+    bool ForEachBipedObject(void* dest);
 };
 
 bool UpdateAnimationBIPObjectVisitor_operator_call(void* dest, uint32_t* index, BIPOBJECT* item);
 
-bool BipedAnim_ForEachBipedObject_UpdateAnimationBIPObjectVisitor(BipedAnim* self, void* dest)
+bool BipedAnim::ForEachBipedObject(void* dest)
 {
     bool ok = true;
     uint32_t i = 0;
@@ -2468,7 +2472,7 @@ bool BipedAnim_ForEachBipedObject_UpdateAnimationBIPObjectVisitor(BipedAnim* sel
         if (!ok)
             break;
         uint32_t index = i;
-        ok = UpdateAnimationBIPObjectVisitor_operator_call(dest, &index, &self->items[i]);
+        ok = UpdateAnimationBIPObjectVisitor_operator_call(dest, &index, &items[i]);
         ++i;
     } while (i < 0x2c);
     return ok;

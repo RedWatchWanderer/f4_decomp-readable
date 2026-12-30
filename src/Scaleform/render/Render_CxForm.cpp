@@ -169,6 +169,7 @@ struct Cxform
     int m14; // +0x14
     int m18; // +0x18
     int m1c; // +0x1c
+    int GetAsFloat2x4(Object2* __restrict apArg2);
 };
 
 struct Object2
@@ -184,17 +185,17 @@ struct Object2
 };
 
 
-int Scaleform_Render_Cxform_GetAsFloat2x4(Cxform* __restrict apArg1, Object2* __restrict apArg2)
+int Cxform::GetAsFloat2x4(Object2* __restrict apArg2)
 {
-    apArg2->m0 = apArg1->m0;
-    apArg2->m4 = apArg1->m4;
-    apArg2->m8 = apArg1->m8;
-    apArg2->mc = apArg1->mc;
-    apArg2->m10 = apArg1->m10;
-    apArg2->m14 = apArg1->m14;
-    apArg2->m18 = apArg1->m18;
-    apArg2->m1c = apArg1->m1c;
-    return (apArg1->m1c);
+    apArg2->m0 = m0;
+    apArg2->m4 = m4;
+    apArg2->m8 = m8;
+    apArg2->mc = mc;
+    apArg2->m10 = m10;
+    apArg2->m14 = m14;
+    apArg2->m18 = m18;
+    apArg2->m1c = m1c;
+    return (m1c);
 }
 }   // namespace ns_Scaleform_Render_Cxform_GetAsFloat2x4
 
@@ -239,6 +240,7 @@ struct Cxform
     int m14; // +0x14
     int m18; // +0x18
     int m1c; // +0x1c
+    int GetAsFloat2x4Aligned_NonOpt(Object2* __restrict apArg2);
 };
 
 struct Object2
@@ -254,17 +256,17 @@ struct Object2
 };
 
 
-int Scaleform_Render_Cxform_GetAsFloat2x4Aligned_NonOpt(Cxform* __restrict apArg1, Object2* __restrict apArg2)
+int Cxform::GetAsFloat2x4Aligned_NonOpt(Object2* __restrict apArg2)
 {
-    apArg2->m0 = apArg1->m0;
-    apArg2->m4 = apArg1->m4;
-    apArg2->m8 = apArg1->m8;
-    apArg2->mc = apArg1->mc;
-    apArg2->m10 = apArg1->m10;
-    apArg2->m14 = apArg1->m14;
-    apArg2->m18 = apArg1->m18;
-    apArg2->m1c = apArg1->m1c;
-    return (apArg1->m1c);
+    apArg2->m0 = m0;
+    apArg2->m4 = m4;
+    apArg2->m8 = m8;
+    apArg2->mc = mc;
+    apArg2->m10 = m10;
+    apArg2->m14 = m14;
+    apArg2->m18 = m18;
+    apArg2->m1c = m1c;
+    return (m1c);
 }
 }   // namespace ns_Scaleform_Render_Cxform_GetAsFloat2x4Aligned_NonOpt
 
@@ -357,21 +359,22 @@ static inline Vector4f MultiplyAdd(Vector4f r0, Vector4f r1, Vector4f r2)
 struct Cxform
 {
     __declspec(align(16)) float M[2][4];
+    void Prepend(const Cxform* other);
 };
 
-void Scaleform_Render_Cxform_Prepend(Cxform* thisForm, const Cxform* other)
+void Cxform::Prepend(const Cxform* other)
 {
     using namespace SIMD;
     Vector4f c0 = LoadAligned(other->M[0]);
-    Vector4f m0 = LoadAligned(thisForm->M[0]);
+    Vector4f m0 = LoadAligned(M[0]);
     Vector4f c1 = LoadAligned(other->M[1]);
-    Vector4f m1 = LoadAligned(thisForm->M[1]);
+    Vector4f m1 = LoadAligned(M[1]);
 
     Vector4f m0result = Multiply(m0, c0);
     Vector4f m1result = MultiplyAdd(m0, c1, m1);
 
-    StoreAligned(thisForm->M[0], m0result);
-    StoreAligned(thisForm->M[1], m1result);
+    StoreAligned(M[0], m0result);
+    StoreAligned(M[1], m1result);
 }
 }   // namespace ns_Scaleform_Render_Cxform_Prepend
 

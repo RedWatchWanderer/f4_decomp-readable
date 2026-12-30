@@ -2106,12 +2106,13 @@ struct NavMeshObstacleManager
     ObstacleTaskData** tasks;
     uint8_t unknown290[0x8];
     uint32_t count;
+    bool SwapNavmeshes();
 };
 
-bool NavMeshObstacleManager_SwapNavmeshes(NavMeshObstacleManager* manager)
+bool NavMeshObstacleManager::SwapNavmeshes()
 {
     bool found = false;
-    uint32_t count = manager->count;
+    uint32_t count = this->count;
     if (count != 0)
     {
         uint64_t index = 0;
@@ -2119,7 +2120,7 @@ bool NavMeshObstacleManager_SwapNavmeshes(NavMeshObstacleManager* manager)
         uint32_t next = (uint32_t)index + 1;
         do
         {
-            ObstacleTaskData* task = manager->tasks[index];
+            ObstacleTaskData* task = tasks[index];
             if (task->ReplaceNavMesh())
                 found = next != 0;
             ++index;
@@ -3070,11 +3071,12 @@ struct NavMeshObstacleManager {
     uint64_t unk00;
     uint64_t unk08;
     ScatterTable table;
+    void CheckTasks();
 };
 
-void NavMeshObstacleManager_CheckTasks(NavMeshObstacleManager* manager)
+void NavMeshObstacleManager::CheckTasks()
 {
-    BSTScatterTableBase_ForEachImpl_BSNavmeshReferenceObstacleArray_ForEachResult(&manager->table, &ValidateTask);
+    BSTScatterTableBase_ForEachImpl_BSNavmeshReferenceObstacleArray_ForEachResult(&table, &ValidateTask);
 
     int16_t xValue;
     int16_t yValue;

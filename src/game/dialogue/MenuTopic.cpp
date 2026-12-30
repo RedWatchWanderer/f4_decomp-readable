@@ -898,14 +898,15 @@ struct MenuTopicManager
 {
 	char pad00[0x2c];
 	float fNotInMenuTimer;
+    void UpdateOutofDialogueMenuTimer();
 };
 
 extern float appTimer_fDelta;
 
-void MenuTopicManager_UpdateOutofDialogueMenuTimer(MenuTopicManager* apThis)
+void MenuTopicManager::UpdateOutofDialogueMenuTimer()
 {
-	float v0 = apThis->fNotInMenuTimer - appTimer_fDelta;
-	apThis->fNotInMenuTimer = v0;
+	float v0 = fNotInMenuTimer - appTimer_fDelta;
+	fNotInMenuTimer = v0;
 }
 }   // namespace ns_MenuTopicManager_UpdateOutofDialogueMenuTimer
 

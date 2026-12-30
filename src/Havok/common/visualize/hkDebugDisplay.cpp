@@ -376,6 +376,7 @@ struct hkDebugDisplay
     int m_debugDisplayHandlers_m_size;
     uint8_t pad1c[0x4];
     void* m_arrayLock;
+    void addGeometryInstance(void* apArg2, void* apArg3, void* apArg4, int apArg5, void* apArg6);
 };
 
 struct Object2
@@ -393,23 +394,23 @@ struct StackObj70
 extern "C" void* imp_LeaveCriticalSection;
 extern "C" void* imp_EnterCriticalSection;
 
-void hkDebugDisplay_addGeometryInstance(hkDebugDisplay* apArg1, void* apArg2, void* apArg3, void* apArg4, int apArg5, void* apArg6)
+void hkDebugDisplay::addGeometryInstance(void* apArg2, void* apArg3, void* apArg4, int apArg5, void* apArg6)
 {
-    ((void (__stdcall *)(void*))imp_EnterCriticalSection)(apArg1->m_arrayLock);
+    ((void (__stdcall *)(void*))imp_EnterCriticalSection)(m_arrayLock);
     int i = 0;
-    if (apArg1->m_debugDisplayHandlers_m_size > i)
+    if (m_debugDisplayHandlers_m_size > i)
     {
         StackObj70 tmp;
         intptr_t offset = 0;
         do
         {
-            Object2* sub = (Object2*)(*(void**)((uint8_t*)apArg1->m_debugDisplayHandlers_m_data + offset));
+            Object2* sub = (Object2*)(*(void**)((uint8_t*)m_debugDisplayHandlers_m_data + offset));
             sub->vf3(&tmp, apArg2, apArg3, apArg4, apArg5, apArg6);
             ++i;
             offset += 8;
-        } while (i < apArg1->m_debugDisplayHandlers_m_size);
+        } while (i < m_debugDisplayHandlers_m_size);
     }
-    ((void (__stdcall *)(void*))imp_LeaveCriticalSection)(apArg1->m_arrayLock);
+    ((void (__stdcall *)(void*))imp_LeaveCriticalSection)(m_arrayLock);
 }
 }   // namespace ns_hkDebugDisplay_addGeometryInstance
 

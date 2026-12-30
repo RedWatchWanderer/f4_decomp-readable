@@ -72,16 +72,17 @@ struct ShadowSceneNode
 {
 	char pad00[0x224];
 	unsigned char cSceneGraphIndex;
+    void PreOnVisible(BSCullingProcess* apArg1);
 };
 
 extern unsigned char BSShaderManager_St_cSceneGraph;
 extern unsigned __int64 BSShaderManager_spCamera;
 void BSCullingProcess_ClearSharedMap(BSCullingProcess*);
 
-void ShadowSceneNode_PreOnVisible(ShadowSceneNode* apThis, BSCullingProcess* apArg1)
+void ShadowSceneNode::PreOnVisible(BSCullingProcess* apArg1)
 {
 	BSCullingProcess_ClearSharedMap(apArg1);
-	unsigned char u2242 = apThis->cSceneGraphIndex;
+	unsigned char u2242 = cSceneGraphIndex;
 	unsigned __int64 u182 = apArg1->m_pkCamera;
 	BSShaderManager_St_cSceneGraph = (unsigned char)u2242;
 	BSShaderManager_spCamera = u182;
@@ -337,6 +338,7 @@ struct ShadowSceneNode
     uint8_t unk00[0x1d8];
     DecalArray DecalList;
     BSNonReentrantSpinLock DecalListLock;
+    void RemoveDecal(BSDFDecal* decal);
 };
 
 void BSTArray_Remove_BSDeferredDecal(BSTArrayHeapAllocator* array, uint32_t index, uint32_t count);
@@ -356,9 +358,9 @@ static inline uint32_t Find(const DecalArray* decals, BSDFDecal* decal)
 }
 
 // src: PC_PDB_2019 0x14280fb60
-void ShadowSceneNode_RemoveDecal(ShadowSceneNode* node, BSDFDecal* decal)
+void ShadowSceneNode::RemoveDecal(BSDFDecal* decal)
 {
-    BSNonReentrantSpinLock* lock = &node->DecalListLock;
+    BSNonReentrantSpinLock* lock = &DecalListLock;
     uint32_t spinCount = 0;
     while (_InterlockedCompareExchange((long*)&lock->uiLock, 1, 0) != 0)
     {
@@ -374,9 +376,9 @@ void ShadowSceneNode_RemoveDecal(ShadowSceneNode* node, BSDFDecal* decal)
     }
     _mm_mfence();
 
-    DecalArray* array = &node->DecalList;
+    DecalArray* array = &DecalList;
     uint32_t found = Find(array, decal);
-    if (found < node->DecalList.size)
+    if (found < DecalList.size)
         BSTArray_Remove_BSDeferredDecal(array, found, 1);
 
     if (lock != 0)
@@ -1823,13 +1825,14 @@ struct NiLight {
 struct ShadowSceneNode {
     uint8_t pad_000[0x158];
     LightArray lights;
+    uint16_t GetActiveLightCount();
 };
 
-uint16_t ShadowSceneNode_GetActiveLightCount(ShadowSceneNode* self)
+uint16_t ShadowSceneNode::GetActiveLightCount()
 {
     uint16_t count = 0;
-    NiLight** it = self->lights.begin();
-    NiLight** end = self->lights.end();
+    NiLight** it = lights.begin();
+    NiLight** end = lights.end();
     while (it != end) {
         NiLight* light = *it;
         if (!light || light->lightType == 0xff || light->disabled != 0) {
@@ -1852,17 +1855,18 @@ struct BSShadowLight {
 struct ShadowSceneNode {
     char pad00[0x240];
     BSShadowLight** lShadowLightAccum_pBuffer;  // 240
+    void SetShadowAccumFlag(BSShadowLight* item, uint32_t first, uint32_t count);
 };
 
 // Sets count slots from first to the item, marking the items they held (other than it) unassigned (0xff).
-void ShadowSceneNode_SetShadowAccumFlag(ShadowSceneNode* object, BSShadowLight* item, uint32_t first, uint32_t count)
+void ShadowSceneNode::SetShadowAccumFlag(BSShadowLight* item, uint32_t first, uint32_t count)
 {
     for (uint32_t i = first; i < first + count; ++i) {
-        BSShadowLight* old = object->lShadowLightAccum_pBuffer[i];
+        BSShadowLight* old = lShadowLightAccum_pBuffer[i];
         if (old && old != item) {
             old->uiMaskIndex = 0xFF;
         }
-        object->lShadowLightAccum_pBuffer[i] = item;
+        lShadowLightAccum_pBuffer[i] = item;
     }
 }
 }   // namespace ns_ShadowSceneNode_SetShadowAccumFlag
@@ -4772,14 +4776,18 @@ const NiRTTI* ShadowSceneNode::GetRTTI() const
 
 // @f4 0x142817810
 namespace ns_NiDirectionalLight_GetWorldDirection {
-struct NiDirectionalLight { char m_pad[1]; };
-NiDirectionalLight* NiDirectionalLight_GetWorldDirection(NiDirectionalLight* self) { return (NiDirectionalLight*)((char*)self + 0x170); }
+    struct NiDirectionalLight { char m_pad[1];
+    NiDirectionalLight* GetWorldDirection();
+};
+NiDirectionalLight* NiDirectionalLight::GetWorldDirection() { return (NiDirectionalLight*)((char*)this + 0x170); }
 }   // namespace ns_NiDirectionalLight_GetWorldDirection
 
 // @f4 0x142817820
 namespace ns_NiPointLight_GetWorldLocation {
-struct NiPointLight { char m_pad[1]; };
-NiPointLight* NiPointLight_GetWorldLocation(NiPointLight* self) { return (NiPointLight*)((char*)self + 0xa0); }
+    struct NiPointLight { char m_pad[1];
+    NiPointLight* GetWorldLocation();
+};
+NiPointLight* NiPointLight::GetWorldLocation() { return (NiPointLight*)((char*)this + 0xa0); }
 }   // namespace ns_NiPointLight_GetWorldLocation
 
 // @f4 0x142817830
@@ -4807,12 +4815,14 @@ namespace ns_NiCullingProcess_IsExactKindOf_ShadowSceneNode {
 class NiCullingProcess {
 public:
     virtual void* Get();  // slot 0
+public:
+    bool IsExactKindOf(void* expected);
 };
 
 // True when slot 0 returns the given pointer.
-bool NiCullingProcess_IsExactKindOf_ShadowSceneNode(NiCullingProcess* object, void* expected)
+bool NiCullingProcess::IsExactKindOf(void* expected)
 {
-    return object->Get() == expected;
+    return Get() == expected;
 }
 }   // namespace ns_NiCullingProcess_IsExactKindOf_ShadowSceneNode
 

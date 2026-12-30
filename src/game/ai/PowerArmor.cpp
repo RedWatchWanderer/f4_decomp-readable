@@ -3321,6 +3321,7 @@ struct EventHandler {
     uint8_t sub10[8];
     BSSpinLock lock;
     int32_t uiUseCount;
+    void AddListener();
 };
 
 extern "C" {
@@ -3329,14 +3330,14 @@ void TESObjectREFR_Events_RegisterForTriggerEnter(void* p);
 void TESObjectREFR_Events_RegisterForTriggerLeave(void* p);
 }
 
-void PowerArmor_EventHandler_AddListener(EventHandler* self) {
-    LockGuard guard(&self->lock);
-    if (self->uiUseCount == 0) {
-        TESObjectREFR_Events_RegisterForHit(self->sub00);
-        TESObjectREFR_Events_RegisterForTriggerEnter(self->sub08);
-        TESObjectREFR_Events_RegisterForTriggerLeave(self->sub10);
+void EventHandler::AddListener() {
+    LockGuard guard(&lock);
+    if (uiUseCount == 0) {
+        TESObjectREFR_Events_RegisterForHit(sub00);
+        TESObjectREFR_Events_RegisterForTriggerEnter(sub08);
+        TESObjectREFR_Events_RegisterForTriggerLeave(sub10);
     }
-    ++self->uiUseCount;
+    ++uiUseCount;
 }
 }   // namespace ns_PowerArmor_EventHandler_AddListener
 
@@ -7648,14 +7649,15 @@ struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock RWLock;  // 78
+    void ForEach(LockedVisitor& visitor);
 };
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_037cda40(BGSInventoryList* owner, LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& visitor)
 {
-    BSAutoReadLock locker(&owner->RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_037cda40(reinterpret_cast<LockedContainer*>(owner->container), visitor);
+    BSAutoReadLock locker(&RWLock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_037cda40(reinterpret_cast<LockedContainer*>(container), visitor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_037cda40
 
@@ -7721,14 +7723,15 @@ struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock lock;  // 78
+    void ForEach(LockedVisitor& visitor);
 };
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_053df561(BGSInventoryList* owner, LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& visitor)
 {
-    BSAutoReadLock locker(&owner->lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_053df561(reinterpret_cast<LockedContainer*>(owner->container), visitor);
+    BSAutoReadLock locker(&lock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_053df561(reinterpret_cast<LockedContainer*>(container), visitor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_053df561
 
@@ -8247,14 +8250,15 @@ struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock RWLock;  // 78
+    void ForEach(LockedVisitor& visitor);
 };
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_d6afe4bd(BGSInventoryList* owner, LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& visitor)
 {
-    BSAutoReadLock locker(&owner->RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6afe4bd(reinterpret_cast<LockedContainer*>(owner->container), visitor);
+    BSAutoReadLock locker(&RWLock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6afe4bd(reinterpret_cast<LockedContainer*>(container), visitor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_d6afe4bd
 
@@ -8448,14 +8452,15 @@ struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock lock;  // 78
+    void ForEach(LockedVisitor& visitor);
 };
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_6471e187(BGSInventoryList* owner, LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& visitor)
 {
-    BSAutoReadLock locker(&owner->lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6471e187(reinterpret_cast<LockedContainer*>(owner->container), visitor);
+    BSAutoReadLock locker(&lock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6471e187(reinterpret_cast<LockedContainer*>(container), visitor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_6471e187
 
@@ -8628,14 +8633,15 @@ struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock RWLock;  // 78
+    void ForEach(LockedVisitor& visitor);
 };
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_41933b2e(BGSInventoryList* owner, LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& visitor)
 {
-    BSAutoReadLock locker(&owner->RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_41933b2e(reinterpret_cast<LockedContainer*>(owner->container), visitor);
+    BSAutoReadLock locker(&RWLock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_41933b2e(reinterpret_cast<LockedContainer*>(container), visitor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_41933b2e
 
@@ -8716,14 +8722,15 @@ struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock RWLock;  // 78
+    void ForEach(LockedVisitor& visitor);
 };
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_9b45627d(BGSInventoryList* owner, LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& visitor)
 {
-    BSAutoReadLock locker(&owner->RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9b45627d(reinterpret_cast<LockedContainer*>(owner->container), visitor);
+    BSAutoReadLock locker(&RWLock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9b45627d(reinterpret_cast<LockedContainer*>(container), visitor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_9b45627d
 
@@ -8906,14 +8913,15 @@ struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock RWLock;  // 78
+    void ForEach(LockedVisitor& visitor);
 };
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_9fb7a8de(BGSInventoryList* owner, LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& visitor)
 {
-    BSAutoReadLock locker(&owner->RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9fb7a8de(reinterpret_cast<LockedContainer*>(owner->container), visitor);
+    BSAutoReadLock locker(&RWLock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9fb7a8de(reinterpret_cast<LockedContainer*>(container), visitor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_9fb7a8de
 
@@ -9099,14 +9107,15 @@ struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock RWLock;  // 78
+    void ForEach(LockedVisitor& visitor);
 };
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_cbfb5b95(BGSInventoryList* owner, LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& visitor)
 {
-    BSAutoReadLock locker(&owner->RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cbfb5b95(reinterpret_cast<LockedContainer*>(owner->container), visitor);
+    BSAutoReadLock locker(&RWLock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cbfb5b95(reinterpret_cast<LockedContainer*>(container), visitor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_cbfb5b95
 
@@ -9269,14 +9278,15 @@ struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock RWLock;  // 78
+    void ForEach(LockedVisitor& visitor);
 };
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_58ed5df1(BGSInventoryList* owner, LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& visitor)
 {
-    BSAutoReadLock locker(&owner->RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_58ed5df1(reinterpret_cast<LockedContainer*>(owner->container), visitor);
+    BSAutoReadLock locker(&RWLock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_58ed5df1(reinterpret_cast<LockedContainer*>(container), visitor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_58ed5df1
 
@@ -9502,14 +9512,15 @@ struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock RWLock;  // 78
+    void ForEach(LockedVisitor& visitor);
 };
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_0d312ab5(BGSInventoryList* owner, LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& visitor)
 {
-    BSAutoReadLock locker(&owner->RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0d312ab5(reinterpret_cast<LockedContainer*>(owner->container), visitor);
+    BSAutoReadLock locker(&RWLock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0d312ab5(reinterpret_cast<LockedContainer*>(container), visitor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_0d312ab5
 
@@ -9584,14 +9595,15 @@ struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock RWLock;  // 78
+    void ForEach(LockedVisitor& visitor);
 };
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_eaddc55d(BGSInventoryList* owner, LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& visitor)
 {
-    BSAutoReadLock locker(&owner->RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_eaddc55d(reinterpret_cast<LockedContainer*>(owner->container), visitor);
+    BSAutoReadLock locker(&RWLock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_eaddc55d(reinterpret_cast<LockedContainer*>(container), visitor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_eaddc55d
 
@@ -9666,14 +9678,15 @@ struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock RWLock;  // 78
+    void ForEach(LockedVisitor& visitor);
 };
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_f59a42b8(BGSInventoryList* owner, LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& visitor)
 {
-    BSAutoReadLock locker(&owner->RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f59a42b8(reinterpret_cast<LockedContainer*>(owner->container), visitor);
+    BSAutoReadLock locker(&RWLock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f59a42b8(reinterpret_cast<LockedContainer*>(container), visitor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_f59a42b8
 
@@ -9763,14 +9776,15 @@ struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock RWLock;  // 78
+    void ForEach(LockedVisitor& visitor);
 };
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_fdcdf72a(BGSInventoryList* owner, LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& visitor)
 {
-    BSAutoReadLock locker(&owner->RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a(reinterpret_cast<LockedContainer*>(owner->container), visitor);
+    BSAutoReadLock locker(&RWLock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a(reinterpret_cast<LockedContainer*>(container), visitor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_fdcdf72a
 
@@ -9845,14 +9859,15 @@ struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock RWLock;  // 78
+    void ForEach(LockedVisitor& visitor);
 };
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_fde4714d(BGSInventoryList* owner, LockedVisitor& visitor)
+void BGSInventoryList::ForEach(LockedVisitor& visitor)
 {
-    BSAutoReadLock locker(&owner->RWLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fde4714d(reinterpret_cast<LockedContainer*>(owner->container), visitor);
+    BSAutoReadLock locker(&RWLock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fde4714d(reinterpret_cast<LockedContainer*>(container), visitor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_fde4714d
 
@@ -10968,16 +10983,17 @@ struct TESContainer
     void* allocator;
     ContainerObject** pContainerObjectsA;
     uint32_t uiNumContainerObjects;
+    VisitStatus ForEachContainerObject(EntryVisitor* visitor);
 };
 
-VisitStatus TESContainer_ForEachContainerObject_lambda_4ddb5175(TESContainer* inventory, EntryVisitor* visitor)
+VisitStatus TESContainer::ForEachContainerObject(EntryVisitor* visitor)
 {
     VisitStatus status = Continue;
-    for (uint32_t index = 0; index < inventory->uiNumContainerObjects; ++index)
+    for (uint32_t index = 0; index < uiNumContainerObjects; ++index)
     {
-        status = EntryVisitor::Visit(inventory->pContainerObjectsA[index], visitor);
+        status = EntryVisitor::Visit(pContainerObjectsA[index], visitor);
         if (status != Continue)
-            index = inventory->uiNumContainerObjects;
+            index = uiNumContainerObjects;
     }
     return status;
 }
@@ -12109,12 +12125,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int PowerArmor_lambda_5211d430_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_5211d430(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && PowerArmor_lambda_5211d430_operator_call(context, item) == 0) {
             break;
@@ -12143,11 +12160,12 @@ struct TESDataHandler
 {
     char pad000[0x68];
     ItemList lists[1];    // 0x68, stride 0x18
+    void ForEachFormOfType(int listIndex, void* visitor);
 };
 
-void TESDataHandler_ForEachFormOfType_lambda_2bab55ca(TESDataHandler* owner, int listIndex, void* visitor)
+void TESDataHandler::ForEachFormOfType(int listIndex, void* visitor)
 {
-    ItemList& list = owner->lists[listIndex];
+    ItemList& list = lists[listIndex];
     Item** it = list.begin();
     Item** last = list.end();
     for (; it != last; ++it)
@@ -12468,12 +12486,13 @@ struct Entry {
 struct TESDataHandler {
     char pad000[0x68];
     Entry entries[1];
+    void ForEachFormOfType(int index, Context* context);
 };
 
 // src: PC_PDB_2019 0x1409da510
-void TESDataHandler_ForEachFormOfType_lambda_8d7b9fb9(TESDataHandler* collection, int index, Context* context)
+void TESDataHandler::ForEachFormOfType(int index, Context* context)
 {
-    const Entry& rArray = collection->entries[index];
+    const Entry& rArray = entries[index];
     Element** begin = rArray.begin();
     Element** end = rArray.end();
 
@@ -12585,6 +12604,7 @@ struct BGSInventoryList {
 struct TESObjectREFR {
     char padF8[0xF8];
     BGSInventoryList* pInventoryList;  // +0xF8
+    void ForEachInventoryItem(const SwitchToPowerArmorItemFunctor* arFunctor, bool abSkipIfOriginalContainer);
 };
 
 // The lambda installed over a plain container: the scratch item plus the caller's functor.
@@ -12604,10 +12624,10 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* apLock);  // BSReadWriteLock::Unlock
 
 // Visits every inventory item of a reference: the real inventory list under a read lock, or the scratch
 // item of the plain container as one entry.  // src: PDB 1.10.155
-void TESObjectREFR_ForEachInventoryItem_lambda_9fb7a8de(TESObjectREFR* apRefr, const SwitchToPowerArmorItemFunctor* arFunctor,
+void TESObjectREFR::ForEachInventoryItem(const SwitchToPowerArmorItemFunctor* arFunctor,
                    bool abSkipIfOriginalContainer)
 {
-    BGSInventoryList* pInventoryList = apRefr->pInventoryList;
+    BGSInventoryList* pInventoryList = this->pInventoryList;
     if (pInventoryList != nullptr) {
         BSSpinLock* pRWLock = &pInventoryList->RWLock;
         BSReadWriteLock_LockForRead(pRWLock);
@@ -12616,7 +12636,7 @@ void TESObjectREFR_ForEachInventoryItem_lambda_9fb7a8de(TESObjectREFR* apRefr, c
             BSReadWriteLock_UnlockRead(pRWLock);
         }
     } else if (!abSkipIfOriginalContainer) {
-        TESContainer* pContainer = TESObjectREFR_HasContainer(apRefr);
+        TESContainer* pContainer = TESObjectREFR_HasContainer(this);
         if (pContainer != nullptr) {
             ContainerItemFunctor arFunc;
             arFunc.ritem = BGSInventoryItem_GetScratchItem();
@@ -13370,13 +13390,14 @@ struct Stack {
 struct BGSInventoryItem {
     uint64_t pObject;
     Stack* spStackData; // +0x08
+    int ForEachStack(int** counter);
 };
 
 // Walks a chain of nodes, counting those whose low flag bits are clear
 // until a node with one of those bits set is reached or the chain ends.
-int BGSInventoryItem_ForEachStack_lambda_7d25e776(BGSInventoryItem* owner, int** counter) {
+int BGSInventoryItem::ForEachStack(int** counter) {
     int result = 1;
-    Stack* node = owner->spStackData;
+    Stack* node = spStackData;
     do {
         if (!node) break;
         bool b = (node->flags & 7) != 0;

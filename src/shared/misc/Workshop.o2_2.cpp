@@ -13607,11 +13607,12 @@ struct hknpLodShape
 {
     uint8_t unk00[0xa8];
     void* entries[1];
+    void* getLodSubShape(int index);
 };
 
-void* hknpLodShape_getLodSubShape(hknpLodShape* table, int index)
+void* hknpLodShape::getLodSubShape(int index)
 {
-    return table->entries[index];
+    return entries[index];
 }
 }   // namespace ns_hknpLodShape_getLodSubShape
 

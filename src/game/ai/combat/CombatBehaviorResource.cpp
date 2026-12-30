@@ -1315,6 +1315,7 @@ struct CombatBehaviorAcquireResource
 {
     char padding[0x10];
     CombatBehaviorThread* pChildThread;     // +0x10
+    void Abort();
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -1322,9 +1323,9 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 void CombatBehaviorThread_Abort(CombatBehaviorThread* data);
 void CombatBehaviorThread_Ascend(CombatBehaviorThread* data);
 
-void CombatBehaviorAcquireResource_Abort(CombatBehaviorAcquireResource* owner)
+void CombatBehaviorAcquireResource::Abort()
 {
-    CombatBehaviorThread* data = owner->pChildThread;
+    CombatBehaviorThread* data = pChildThread;
     if (data != nullptr && data->pCurrentNode != nullptr)
     {
         CombatBehaviorThread_Abort(data);
@@ -1440,14 +1441,15 @@ struct CombatBehaviorResetResource;
 struct CombatBehaviorResetResource
 {
 	unsigned __int64 spResource;
+    void SaveGame(unsigned __int64 auiArg1);
 };
 
 unsigned __int64 BSFixedString_QString(unsigned __int64);
 void BGSSaveGameBuffer_SaveString(unsigned __int64, unsigned __int64, unsigned int);
 
-void CombatBehaviorResetResource_SaveGame(CombatBehaviorResetResource* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorResetResource::SaveGame(unsigned __int64 auiArg1)
 {
-	unsigned __int64 string = BSFixedString_QString(apThis->spResource + 0x18);
+	unsigned __int64 string = BSFixedString_QString(spResource + 0x18);
 	BGSSaveGameBuffer_SaveString(auiArg1, string, 0);
 }
 }   // namespace ns_CombatBehaviorResetResource_SaveGame

@@ -1729,15 +1729,17 @@ public:
     uint32_t chunkCount;      // +0x1D0
     uint8_t unk1D4[0x14];
     BSDirectoryEntry* chunks;     // +0x1E8
+public:
+    char* GetFileNameForFileEntry(uint64_t entry);
 };
 
-char* Archive_GetFileNameForFileEntry(Archive* __restrict archive, uint64_t entry)
+char* Archive::GetFileNameForFileEntry(uint64_t entry)
 {
-    uint32_t count = archive->chunkCount;
+    uint32_t count = chunkCount;
     uint64_t index;
     index = 0xFFFFFFFF;
     for (uint64_t i = 0; i < count; ++i) {
-        BSDirectoryEntry& chunk = archive->chunks[i];
+        BSDirectoryEntry& chunk = chunks[i];
         uint64_t b = chunk.pFiles;
         if (entry >= b && entry < b + (uint64_t)chunk.uiFiles * 16) {
             index = i;
@@ -1745,8 +1747,8 @@ char* Archive_GetFileNameForFileEntry(Archive* __restrict archive, uint64_t entr
         }
     }
     if (index != 0xFFFFFFFF) {
-        BSDirectoryEntry& chunk = archive->chunks[index];
-        return archive->GetFileString(index, (uint32_t)((entry - chunk.pFiles) >> 4));
+        BSDirectoryEntry& chunk = chunks[index];
+        return GetFileString(index, (uint32_t)((entry - chunk.pFiles) >> 4));
     }
     return 0;
 }

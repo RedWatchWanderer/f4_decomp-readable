@@ -1905,10 +1905,11 @@ struct BGSProcessContext {
     uint64_t rParams;
     uint64_t rExecState;
     uint8_t bNodeDone;
+    unsigned int QIsNodeDone();
 };
 
-unsigned int BGSProcessContext_QIsNodeDone(BGSProcessContext* self) {
-    return self->bNodeDone;
+unsigned int BGSProcessContext::QIsNodeDone() {
+    return bNodeDone;
 }
 }   // namespace ns_BGSProcessContext_QIsNodeDone
 
@@ -1919,10 +1920,11 @@ struct BGSProcessContext {
     uint64_t rExecState;
     uint8_t bNodeDone;
     uint8_t bNodeSucceeded;
+    unsigned int QNodeSucceeded();
 };
 
-unsigned int BGSProcessContext_QNodeSucceeded(BGSProcessContext* self) {
-    return self->bNodeSucceeded;
+unsigned int BGSProcessContext::QNodeSucceeded() {
+    return bNodeSucceeded;
 }
 }   // namespace ns_BGSProcessContext_QNodeSucceeded
 

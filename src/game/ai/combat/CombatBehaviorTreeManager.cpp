@@ -1063,14 +1063,15 @@ struct CombatBehaviorStack
     uint8_t* pBuffer;
     uint8_t unknown008[0x4];
     uint32_t uiSize;
+    void Deallocate();
 };
 
 void CombatBehaviorParallel_dtor(uint8_t* data);
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorParallel(CombatBehaviorStack* object)
+void CombatBehaviorStack::Deallocate()
 {
-    CombatBehaviorParallel_dtor(object->pBuffer + (object->uiSize - 0x20));
-    object->uiSize += -0x20;
+    CombatBehaviorParallel_dtor(pBuffer + (uiSize - 0x20));
+    uiSize += -0x20;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorParallel
 

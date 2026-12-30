@@ -103,6 +103,7 @@ struct Stage
     Traits* m28; // +0x28
     uint8_t pad30[0x30];
     Object6* pDispObj; // +0x60
+    void addEventListener(void* apArg2, ASString* apArg3, void* apArg4, unsigned char apArg5, int apArg6, unsigned char apArg7);
 };
 
 struct Traits
@@ -136,12 +137,12 @@ struct Object6
 
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_addEventListener(void*, void*, void*, void*, unsigned char, int, unsigned char);
 
-void Scaleform_GFx_AS3_Instances_fl_display_Stage_addEventListener(Stage* apArg1, void* apArg2, ASString* apArg3, void* apArg4, unsigned char apArg5, int apArg6, unsigned char apArg7)
+void Stage::addEventListener(void* apArg2, ASString* apArg3, void* apArg4, unsigned char apArg5, int apArg6, unsigned char apArg7)
 {
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_addEventListener(apArg1, apArg2, apArg3, apArg4, apArg5, apArg6, apArg7);
-    if (apArg3->m0 == apArg1->m28->m80->m2d0->m2d0)
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_addEventListener(this, apArg2, apArg3, apArg4, apArg5, apArg6, apArg7);
+    if (apArg3->m0 == m28->m80->m2d0->m2d0)
     {
-        ++apArg1->pDispObj->m128;
+        ++pDispObj->m128;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_addEventListener
@@ -835,25 +836,26 @@ struct Bitmap {
     void* unk60;
     uint64_t pReleaseProxy;
     void* unk70;
+    void bitmapDataSet(void* unused, void* arg);
 };
 
 void Scaleform_GFx_AS3_SPtr_SetPtr_BitmapData(void* target, void* arg);
 void Scaleform_GFx_AS3_AvmBitmap_SetResourceMovieDef(void* a, void* b);
 void Scaleform_GFx_AS3_AvmBitmap_RecreateRenderNode(void* p);
 
-void Scaleform_GFx_AS3_Instances_fl_display_Bitmap_bitmapDataSet(Bitmap* obj, void* unused, void* arg)
+void Bitmap::bitmapDataSet(void* unused, void* arg)
 {
-    Scaleform_GFx_AS3_SPtr_SetPtr_BitmapData((char*)obj + 0x70, arg);
+    Scaleform_GFx_AS3_SPtr_SetPtr_BitmapData((char*)this + 0x70, arg);
 
-    void* p60 = obj->unk60;
+    void* p60 = unk60;
     if (p60) {
-        void* p70 = obj->unk70;
+        void* p70 = unk70;
         if (p70)
             p70 = *(void**)((char*)p70 + 0x50);
         Scaleform_GFx_AS3_AvmBitmap_SetResourceMovieDef(p60, p70);
     }
 
-    void* p60b = obj->unk60;
+    void* p60b = unk60;
     if (p60b)
         Scaleform_GFx_AS3_AvmBitmap_RecreateRenderNode(p60b);
 }
@@ -1240,6 +1242,7 @@ struct Sprite
 {
     uint8_t pad0[0x60];
     Object2* m60; // +0x60
+    void* buttonModeSet(void* apArg2, unsigned char apArg3);
 };
 
 struct Object2
@@ -1255,16 +1258,16 @@ struct Object3
 };
 
 
-void* Scaleform_GFx_AS3_Instances_fl_display_Sprite_buttonModeSet(Sprite* apArg1, void* apArg2, unsigned char apArg3)
+void* Sprite::buttonModeSet(void* apArg2, unsigned char apArg3)
 {
     Object3* value;
-    if (apArg1->m60 == 0)
+    if (m60 == 0)
     {
         value = 0;
     }
     else
     {
-        value = (Object3*)((uint8_t*)apArg1->m60 + ((unsigned __int64)(unsigned int)apArg1->m60->m6d) * 4);
+        value = (Object3*)((uint8_t*)m60 + ((unsigned __int64)(unsigned int)m60->m6d) * 4);
     }
     if (apArg3 != 0)
     {
@@ -3503,11 +3506,12 @@ struct Graphics {
     uint8_t unk00[0x40];
     void* field40;
     void* field48;
+    void curveTo(double x, double y, double z, double w);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_Graphics_curveTo_AS3_Obj_Display_All(Graphics* self, double x, double y, double z, double w)
+void Graphics::curveTo(double x, double y, double z, double w)
 {
-    Scaleform_GFx_AS3_Value_GetUndefined(self);
+    Scaleform_GFx_AS3_Value_GetUndefined(this);
 
     float scale = real_41a00000;
     float fx = (float)x * scale;
@@ -3515,8 +3519,8 @@ void Scaleform_GFx_AS3_Instances_fl_display_Graphics_curveTo_AS3_Obj_Display_All
     float fz = (float)z * scale;
     float fw = (float)w * scale;
 
-    Scaleform_GFx_DrawingContext_CurveTo(self->field40, fx, fy, fz, fw);
-    Scaleform_GFx_DisplayObjectBase_InvalidateHitResult(self->field48);
+    Scaleform_GFx_DrawingContext_CurveTo(field40, fx, fy, fz, fw);
+    Scaleform_GFx_DisplayObjectBase_InvalidateHitResult(field48);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Graphics_curveTo_AS3_Obj_Display_All
 
@@ -4215,13 +4219,14 @@ struct Graphics {
   char pad[64];
   void* pDrawing; // src: PDB 1.10.155
   void* pDispObj; // src: PDB 1.10.155
+    void drawEllipse(const void* result, double x, double y, double width, double height);
 };
 
 void Scaleform_GFx_DrawingContext_MoveTo(void* pDrawing, float x1, float y1);
 void Scaleform_GFx_DrawingContext_CurveTo(void* pDrawing, float x1, float y1, float x2, float y2);
 void Scaleform_GFx_DisplayObjectBase_InvalidateHitResult(void* pDispObj);
 
-void Scaleform_GFx_AS3_Instances_fl_display_Graphics_drawEllipse(Graphics* thisPtr, const void* result, double x, double y, double width, double height)
+void Graphics::drawEllipse(const void* result, double x, double y, double width, double height)
 {
   const float tanPIover8 = 0.41421356f, sinPIover4 = 0.70710678f;
   const float twips = 20.0f;
@@ -4232,49 +4237,49 @@ void Scaleform_GFx_AS3_Instances_fl_display_Graphics_drawEllipse(Graphics* thisP
 
   fx = fx + fxradius;
   fy = fy + fyradius;
-  Scaleform_GFx_DrawingContext_MoveTo(thisPtr->pDrawing, fxradius * twips + fx * twips, fy * twips);
-  Scaleform_GFx_DrawingContext_CurveTo(thisPtr->pDrawing,
+  Scaleform_GFx_DrawingContext_MoveTo(pDrawing, fxradius * twips + fx * twips, fy * twips);
+  Scaleform_GFx_DrawingContext_CurveTo(pDrawing,
     fxradius * twips + fx * twips,
     tanPIover8 * fyradius * twips + fy * twips,
     sinPIover4 * fxradius * twips + fx * twips,
     sinPIover4 * fyradius * twips + fy * twips);
-  Scaleform_GFx_DrawingContext_CurveTo(thisPtr->pDrawing,
+  Scaleform_GFx_DrawingContext_CurveTo(pDrawing,
     tanPIover8 * fxradius * twips + fx * twips,
     fyradius * twips + fy * twips,
     fx * twips,
     fyradius * twips + fy * twips);
-  Scaleform_GFx_DrawingContext_CurveTo(thisPtr->pDrawing,
+  Scaleform_GFx_DrawingContext_CurveTo(pDrawing,
     fx * twips - tanPIover8 * fxradius * twips,
     fyradius * twips + fy * twips,
     fx * twips - sinPIover4 * fxradius * twips,
     sinPIover4 * fyradius * twips + fy * twips);
-  Scaleform_GFx_DrawingContext_CurveTo(thisPtr->pDrawing,
+  Scaleform_GFx_DrawingContext_CurveTo(pDrawing,
     (fx - fxradius) * twips,
     tanPIover8 * fyradius * twips + fy * twips,
     (fx - fxradius) * twips,
     fy * twips);
-  Scaleform_GFx_DrawingContext_CurveTo(thisPtr->pDrawing,
+  Scaleform_GFx_DrawingContext_CurveTo(pDrawing,
     (fx - fxradius) * twips,
     fy * twips - tanPIover8 * fyradius * twips,
     fx * twips - sinPIover4 * fxradius * twips,
     fy * twips - sinPIover4 * fyradius * twips);
-  Scaleform_GFx_DrawingContext_CurveTo(thisPtr->pDrawing,
+  Scaleform_GFx_DrawingContext_CurveTo(pDrawing,
     fx * twips - tanPIover8 * fxradius * twips,
     (fy - fyradius) * twips,
     fx * twips,
     (fy - fyradius) * twips);
-  Scaleform_GFx_DrawingContext_CurveTo(thisPtr->pDrawing,
+  Scaleform_GFx_DrawingContext_CurveTo(pDrawing,
     tanPIover8 * fxradius * twips + fx * twips,
     (fy - fyradius) * twips,
     sinPIover4 * fxradius * twips + fx * twips,
     fy * twips - sinPIover4 * fyradius * twips);
-  Scaleform_GFx_DrawingContext_CurveTo(thisPtr->pDrawing,
+  Scaleform_GFx_DrawingContext_CurveTo(pDrawing,
     fx * twips + fxradius * twips,
     fy * twips - tanPIover8 * fyradius * twips,
     fx * twips + fxradius * twips,
     fy * twips);
 
-  Scaleform_GFx_DisplayObjectBase_InvalidateHitResult(thisPtr->pDispObj);
+  Scaleform_GFx_DisplayObjectBase_InvalidateHitResult(pDispObj);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Graphics_drawEllipse
 
@@ -4645,6 +4650,7 @@ struct BitmapData
 {
     uint8_t pad0[0x28];
     Object2* m28;
+    void floodFill(void* apArg2, int apArg3, int apArg4, int apArg5);
 };
 
 struct Object2
@@ -4672,14 +4678,14 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 void* Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getDrawableImageFromBitmapData(void*, void*);
 void Scaleform_Render_DrawableImage_FloodFill(void*, void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_floodFill(BitmapData* apArg1, void* apArg2, int apArg3, int apArg4, int apArg5)
+void BitmapData::floodFill(void* apArg2, int apArg3, int apArg4, int apArg5)
 {
     StackObj28 tmp;
     unsigned int tmp2;
-    void* result = Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getDrawableImageFromBitmapData(apArg1, apArg1);
+    void* result = Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getDrawableImageFromBitmapData(this, this);
     if (result == 0)
     {
-        void* value2 = (&apArg1->m28->m80)[0];
+        void* value2 = (&m28->m80)[0];
         void* result2 = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, 0x7df, value2);
         Scaleform_GFx_AS3_VM_ThrowArgumentError(value2, result2);
         Object3* node = tmp.m8;
@@ -4869,15 +4875,16 @@ struct InteractiveObject
 {
     uint8_t unk00[0x60];
     Target* target;
+    void focusRectSet(void* unused, uint8_t* source);
 };
 
 bool Scaleform_GFx_AS3_Value_Convert2Boolean(void* source);
 
-void Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_focusRectSet(InteractiveObject* owner, void* unused, uint8_t* source)
+void InteractiveObject::focusRectSet(void* unused, uint8_t* source)
 {
     if ((*source & 0x1f) != 0)
     {
-        Target* target = owner->target;
+        Target* target = this->target;
         if (Scaleform_GFx_AS3_Value_Convert2Boolean(source))
         {
             target->flags |= 0x180;
@@ -4890,7 +4897,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_focusRectSet(Inter
     }
     else
     {
-        owner->target->flags &= 0xffffff9f;
+        this->target->flags &= 0xffffff9f;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_focusRectSet
@@ -6085,6 +6092,7 @@ struct BitmapData
 {
     uint8_t pad0[0x28];
     Object2* pTraits;
+    void getPixel32(Object5* apArg2, int apArg3, int apArg4);
 };
 
 struct Object2
@@ -6121,14 +6129,14 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 void* Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getDrawableImageFromBitmapData(void*, void*);
 Object4* Scaleform_Render_DrawableImage_GetPixel32(void*, void*, int, int);
 
-void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getPixel32(BitmapData* apArg1, Object5* apArg2, int apArg3, int apArg4)
+void BitmapData::getPixel32(Object5* apArg2, int apArg3, int apArg4)
 {
     StackObj28 tmp;
     unsigned char tmp2[8];
-    void* result = Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getDrawableImageFromBitmapData(apArg1, apArg1);
+    void* result = Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getDrawableImageFromBitmapData(this, this);
     if (result == 0)
     {
-        void* value2 = (&apArg1->pTraits->m80)[0];
+        void* value2 = (&pTraits->m80)[0];
         void* result2 = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, 0x7df, value2);
         Scaleform_GFx_AS3_VM_ThrowArgumentError(value2, result2);
         Object3* node = tmp.m8;
@@ -7338,21 +7346,22 @@ struct Sprite {
 
     uint8_t field08[0x58];
     void* field60;
+    void hitAreaSet(void* unused, Sprite* other);
 };
 
 void Scaleform_GFx_Sprite_SetHitArea(void* a, void* b);
 
-void Scaleform_GFx_AS3_Instances_fl_display_Sprite_hitAreaSet(Sprite* self, void* unused, Sprite* other)
+void Sprite::hitAreaSet(void* unused, Sprite* other)
 {
     if (other != 0)
     {
         if (other->field60 == 0)
             other->unka0();
-        Scaleform_GFx_Sprite_SetHitArea(self->field60, other->field60);
+        Scaleform_GFx_Sprite_SetHitArea(field60, other->field60);
     }
     else
     {
-        Scaleform_GFx_Sprite_SetHitArea(self->field60, 0);
+        Scaleform_GFx_Sprite_SetHitArea(field60, 0);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Sprite_hitAreaSet
@@ -7535,6 +7544,7 @@ struct Stage
 {
     uint8_t pad0[0x28];
     Object2* m28; // +0x28
+    void* invalidate();
 };
 
 struct Object2
@@ -7556,10 +7566,10 @@ struct Object4
 };
 
 
-void* Scaleform_GFx_AS3_Instances_fl_display_Stage_invalidate(Stage* apArg1)
+void* Stage::invalidate()
 {
-    void* value = apArg1->m28->m80->m2d0;
-    apArg1->m28->m80->m2d0->m460 = 1;
+    void* value = m28->m80->m2d0;
+    m28->m80->m2d0->m460 = 1;
     return value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_invalidate
@@ -8328,6 +8338,7 @@ struct DisplayObjectContainer
 {
     uint8_t pad0[0x60];
     Object2* m60; // +0x60
+    void* mouseChildrenSet(void* apArg2, unsigned char apArg3);
 };
 
 struct Object2
@@ -8337,16 +8348,16 @@ struct Object2
 };
 
 
-void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_mouseChildrenSet(DisplayObjectContainer* apArg1, void* apArg2, unsigned char apArg3)
+void* DisplayObjectContainer::mouseChildrenSet(void* apArg2, unsigned char apArg3)
 {
     if (apArg3 == 0)
     {
-        void* value = apArg1->m60;
-        apArg1->m60->mb8 |= 0x2000;
+        void* value = m60;
+        m60->mb8 |= 0x2000;
         return value;
     }
-    void* value2 = apArg1->m60;
-    apArg1->m60->mb8 &= -0x2001;
+    void* value2 = m60;
+    m60->mb8 &= -0x2001;
     return value2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_mouseChildrenSet
@@ -8362,6 +8373,7 @@ struct Stage
 {
     uint8_t pad0[0x60];
     Object2* m60; // +0x60
+    void* mouseChildrenSet(void* apArg2, unsigned char apArg3);
 };
 
 struct Object2
@@ -8371,16 +8383,16 @@ struct Object2
 };
 
 
-void* Scaleform_GFx_AS3_Instances_fl_display_Stage_mouseChildrenSet(Stage* apArg1, void* apArg2, unsigned char apArg3)
+void* Stage::mouseChildrenSet(void* apArg2, unsigned char apArg3)
 {
     if (apArg3 == 0)
     {
-        void* value = apArg1->m60;
-        apArg1->m60->mb8 |= 0x2000;
+        void* value = m60;
+        m60->mb8 |= 0x2000;
         return value;
     }
-    void* value2 = apArg1->m60;
-    apArg1->m60->mb8 &= -0x2001;
+    void* value2 = m60;
+    m60->mb8 &= -0x2001;
     return value2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_mouseChildrenSet
@@ -9317,11 +9329,13 @@ void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_numChildrenGe
 // @f4 0x142260e00
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_numChildrenGet {
 struct Data { unsigned char unknown[0xe0]; unsigned value; };
-struct Stage { unsigned char unknown[0x60]; Data* data; };
+    struct Stage { unsigned char unknown[0x60]; Data* data;
+    void numChildrenGet(unsigned* result) const;
+};
 
-void Scaleform_GFx_AS3_Instances_fl_display_Stage_numChildrenGet(const Stage* self, unsigned* result)
+void Stage::numChildrenGet(unsigned* result) const
 {
-    *result = self->data->value;
+    *result = data->value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_numChildrenGet
 
@@ -9547,6 +9561,7 @@ struct Stage
     uint64_t unk50;
     uint64_t unk58;
     void* unk60;
+    void orientationGet(RefCounted** slot);
 };
 
 struct Context
@@ -9592,9 +9607,9 @@ struct Context
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted* object);
 
-void Scaleform_GFx_AS3_Instances_fl_display_Stage_orientationGet(Stage* owner, RefCounted** slot)
+void Stage::orientationGet(RefCounted** slot)
 {
-    Context* context = (Context*)owner->unk60;
+    Context* context = (Context*)unk60;
     RefCounted* incoming = context->unk120;
     ++incoming->refCount;
 
@@ -11147,6 +11162,7 @@ struct DisplayObjectContainer {
     uint64_t unk50;
     uint64_t pLoaderInfo;
     Table* table;
+    void removeChildren(void* unused, int start, int end);
 };
 
 struct AllocatedItem {
@@ -11181,9 +11197,9 @@ void Scaleform_GFx_AS3_VM_ThrowRangeError(VM* child, void* error);
 void Scaleform_GFx_ASStringNode_ReleaseNode(ErrorRef* ref);
 }
 
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_removeChildren(DisplayObjectContainer* self, void* unused, int start, int end)
+void DisplayObjectContainer::removeChildren(void* unused, int start, int end)
 {
-    Table* table = self->table;
+    Table* table = this->table;
     int count = table->count;
 
     if (start >= 0 && start < count && end >= 0) {
@@ -11195,9 +11211,9 @@ void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_removeChildre
         for (int i = start; i < end && i < count; ++i)
             Scaleform_GFx_AS3_AvmDisplayObjContainer_RemoveChildAt(handler, start);
 
-        self->manager->child->worker->unk08(2, &str_The_method_instance_DisplayObjectContain);
+        manager->child->worker->unk08(2, &str_The_method_instance_DisplayObjectContain);
     } else {
-        VM* child = self->manager->child;
+        VM* child = manager->child;
         ErrorHolder holder;
         void* error = Scaleform_GFx_AS3_VM_Error_ctor(&holder, 0x7d6, child);
         Scaleform_GFx_AS3_VM_ThrowRangeError(child, error);
@@ -11235,16 +11251,17 @@ struct Stage {
     Traits* holder;
     uint8_t unk30[0x30];
     CounterOwner* counterOwner;
+    void removeEventListener(void* data, uint64_t* observed, void* userData, bool flag);
 };
 
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_removeEventListener(Stage* context, void* data, uint64_t* observed, void* userData, bool flag);
 
-void Scaleform_GFx_AS3_Instances_fl_display_Stage_removeEventListener(Stage* context, void* data, uint64_t* observed, void* userData, bool flag)
+void Stage::removeEventListener(void* data, uint64_t* observed, void* userData, bool flag)
 {
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_removeEventListener(context, data, observed, userData, flag);
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_removeEventListener(this, data, observed, userData, flag);
 
-    if (*observed == context->holder->link->watched->value)
-        --context->counterOwner->counter;
+    if (*observed == holder->link->watched->value)
+        --counterOwner->counter;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_removeEventListener
 
@@ -12013,6 +12030,7 @@ struct Stage {
     uint64_t unk18;
     uint64_t unk20;
     Traits* container;
+    void scaleModeGet(void* target);
 };
 
 CreatedObject* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* factory, const char* name, size_t length, int flags);
@@ -12025,9 +12043,9 @@ static inline void ReleaseIfUnused(CreatedObject* object)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefCounted*)object);
 }
 
-void Scaleform_GFx_AS3_Instances_fl_display_Stage_scaleModeGet(Stage* obj, void* target)
+void Stage::scaleModeGet(void* target)
 {
-    int mode = obj->container->resource->linked->interface->unk78();
+    int mode = container->resource->linked->interface->unk78();
     const char* name;
     switch (mode) {
     case 0:
@@ -12044,7 +12062,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_Stage_scaleModeGet(Stage* obj, void*
         break;
     }
 
-    void* factory = obj->container->resource->loader->factory;
+    void* factory = container->resource->loader->factory;
     size_t length = strlen(name);
     CreatedObject* created = Scaleform_GFx_ASStringManager_CreateConstStringNode(factory, name, length, 0);
     created->refCount++;
@@ -12079,6 +12097,7 @@ struct Stage
 {
     uint8_t pad0[0x28];
     Traits* m28; // +0x28
+    void scaleModeSet(void* apArg2, Object* apArg3);
 };
 
 struct Traits
@@ -12121,11 +12140,11 @@ struct Object7
 int Scaleform_String_CompareNoCase_SF_String(void*, const char*);
 void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_display_Stage_scaleModeSet(Stage* apArg1, void* apArg2, Object* apArg3)
+void Stage::scaleModeSet(void* apArg2, Object* apArg3)
 {
     Object2* value = apArg3->m0;
     ++apArg3->m0->m18;
-    Object7* value2 = apArg1->m28->m80->m2d0->m10;
+    Object7* value2 = m28->m80->m2d0->m10;
     int result = Scaleform_String_CompareNoCase_SF_String(value->m0, "noScale");
     int value9;
     if (result == 0)
@@ -12704,6 +12723,7 @@ struct Traits {
 struct BitmapData {
     uint8_t unk00[0x28];
     Traits* pTraits;
+    void setPixel32(void* context, uint32_t first, uint32_t second, uint32_t value);
 };
 
 struct DrawableImage {
@@ -12717,11 +12737,11 @@ extern void Scaleform_GFx_AS3_VM_ThrowArgumentError(void* creator, void* result)
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted* object);
 
 // src: PC_PDB_2019 0x1422630c0
-void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_setPixel32(BitmapData* container, void* context, uint32_t first, uint32_t second, uint32_t value)
+void BitmapData::setPixel32(void* context, uint32_t first, uint32_t second, uint32_t value)
 {
-    DrawableImage* found = Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getDrawableImageFromBitmapData(container, container);
+    DrawableImage* found = Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getDrawableImageFromBitmapData(this, this);
     if (found == 0) {
-        void* creator = container->pTraits->creator;
+        void* creator = pTraits->creator;
         Temp temp;
         void* result = Scaleform_GFx_AS3_VM_Error_ctor(&temp, 0x7df, creator);
         Scaleform_GFx_AS3_VM_ThrowArgumentError(creator, result);
@@ -13400,6 +13420,7 @@ struct Stage
 {
     uint8_t pad0[0x60];
     Object2* m60; // +0x60
+    void stageFocusRectGet(Object3* apArg2);
 };
 
 struct Object2
@@ -13501,9 +13522,9 @@ struct Object3
 };
 
 
-void Scaleform_GFx_AS3_Instances_fl_display_Stage_stageFocusRectGet(Stage* apArg1, Object3* apArg2)
+void Stage::stageFocusRectGet(Object3* apArg2)
 {
-    apArg2->m0 = apArg1->m60->vf88(apArg2);
+    apArg2->m0 = m60->vf88(apArg2);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_stageFocusRectGet
 
@@ -13518,6 +13539,7 @@ struct Stage
 {
     uint8_t pad0[0x60];
     Object2* m60; // +0x60
+    void* stageFocusRectSet(void* apArg2, unsigned char apArg3);
 };
 
 struct Object2
@@ -13527,16 +13549,16 @@ struct Object2
 };
 
 
-void* Scaleform_GFx_AS3_Instances_fl_display_Stage_stageFocusRectSet(Stage* apArg1, void* apArg2, unsigned char apArg3)
+void* Stage::stageFocusRectSet(void* apArg2, unsigned char apArg3)
 {
     if (apArg3 != 0)
     {
-        void* value = apArg1->m60;
-        apArg1->m60->mb8 |= 0x180;
+        void* value = m60;
+        m60->mb8 |= 0x180;
         return value;
     }
-    Object2* value2 = apArg1->m60;
-    apArg1->m60->mb8 &= -0x81;
+    Object2* value2 = m60;
+    m60->mb8 &= -0x81;
     value2->mb8 |= 0x100;
     return value2;
 }
@@ -14583,6 +14605,7 @@ struct DisplayObjectContainer
     uint64_t unk50;
     uint64_t unk58;
     Thing* thing;
+    void swapChildren(uint32_t result, DisplayObject* child1, DisplayObject* child2);
 };
 
 extern Error* Scaleform_GFx_AS3_VM_Error_ctor(Error* error, uint32_t id, void* vm);
@@ -14603,19 +14626,19 @@ static inline void throwUninitialized(DisplayObjectContainer* container)
 }
 
 // src: PC_PDB_2019 0x142263bc0
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_swapChildren(DisplayObjectContainer* container, uint32_t result, DisplayObject* child1, DisplayObject* child2)
+void DisplayObjectContainer::swapChildren(uint32_t result, DisplayObject* child1, DisplayObject* child2)
 {
-    Thing* thing = container->thing;
+    Thing* thing = this->thing;
 
     if (child1 == 0)
     {
-        throwUninitialized(container);
+        throwUninitialized(this);
         return;
     }
 
     if (child2 == 0)
     {
-        throwUninitialized(container);
+        throwUninitialized(this);
         return;
     }
 
@@ -15409,6 +15432,7 @@ struct MovieClip
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
+    void* trackAsMenuSet(void* apArg2, unsigned char apArg3);
 };
 
 struct Object2
@@ -15418,16 +15442,16 @@ struct Object2
 };
 
 
-void* Scaleform_GFx_AS3_Instances_fl_display_MovieClip_trackAsMenuSet(MovieClip* apArg1, void* apArg2, unsigned char apArg3)
+void* MovieClip::trackAsMenuSet(void* apArg2, unsigned char apArg3)
 {
     if (apArg3 != 0)
     {
-        void* value = apArg1->pDispObj;
-        apArg1->pDispObj->mb8 |= 0x4000;
+        void* value = pDispObj;
+        pDispObj->mb8 |= 0x4000;
         return value;
     }
-    void* value2 = apArg1->pDispObj;
-    apArg1->pDispObj->mb8 &= -0x4001;
+    void* value2 = pDispObj;
+    pDispObj->mb8 &= -0x4001;
     return value2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_MovieClip_trackAsMenuSet
@@ -15443,6 +15467,7 @@ struct SimpleButton
 {
     uint8_t pad0[0x60];
     Object2* m60; // +0x60
+    void* trackAsMenuSet(void* apArg2, unsigned char apArg3);
 };
 
 struct Object2
@@ -15452,16 +15477,16 @@ struct Object2
 };
 
 
-void* Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_trackAsMenuSet(SimpleButton* apArg1, void* apArg2, unsigned char apArg3)
+void* SimpleButton::trackAsMenuSet(void* apArg2, unsigned char apArg3)
 {
     if (apArg3 != 0)
     {
-        void* value = apArg1->m60;
-        apArg1->m60->mb8 |= 0x4000;
+        void* value = m60;
+        m60->mb8 |= 0x4000;
         return value;
     }
-    void* value2 = apArg1->m60;
-    apArg1->m60->mb8 &= -0x4001;
+    void* value2 = m60;
+    m60->mb8 &= -0x4001;
     return value2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_trackAsMenuSet
@@ -15895,6 +15920,7 @@ struct SimpleButton
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
+    void* useHandCursorSet(void* apArg2, unsigned char apArg3);
 };
 
 struct Object2
@@ -15904,16 +15930,16 @@ struct Object2
 };
 
 
-void* Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_useHandCursorSet(SimpleButton* apArg1, void* apArg2, unsigned char apArg3)
+void* SimpleButton::useHandCursorSet(void* apArg2, unsigned char apArg3)
 {
     if (apArg3 != 0)
     {
-        void* value = apArg1->pDispObj;
-        apArg1->pDispObj->mb8 |= 0x600;
+        void* value = pDispObj;
+        pDispObj->mb8 |= 0x600;
         return value;
     }
-    Object2* value2 = apArg1->pDispObj;
-    apArg1->pDispObj->mb8 &= -0x201;
+    Object2* value2 = pDispObj;
+    pDispObj->mb8 &= -0x201;
     value2->mb8 |= 0x400;
     return value2;
 }
@@ -15930,6 +15956,7 @@ struct Sprite
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
+    void* useHandCursorSet(void* apArg2, unsigned char apArg3);
 };
 
 struct Object2
@@ -15939,16 +15966,16 @@ struct Object2
 };
 
 
-void* Scaleform_GFx_AS3_Instances_fl_display_Sprite_useHandCursorSet(Sprite* apArg1, void* apArg2, unsigned char apArg3)
+void* Sprite::useHandCursorSet(void* apArg2, unsigned char apArg3)
 {
     if (apArg3 != 0)
     {
-        void* value = apArg1->pDispObj;
-        apArg1->pDispObj->mb8 |= 0x600;
+        void* value = pDispObj;
+        pDispObj->mb8 |= 0x600;
         return value;
     }
-    Object2* value2 = apArg1->pDispObj;
-    apArg1->pDispObj->mb8 &= -0x201;
+    Object2* value2 = pDispObj;
+    pDispObj->mb8 &= -0x201;
     value2->mb8 |= 0x400;
     return value2;
 }
@@ -16105,16 +16132,17 @@ struct GraphicsPath {
     uint8_t unk00[0x40];
     void* commands;
     void* data;
+    void wideLineTo(float a, float b, float c);
 };
 
 void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_PushBack(void* obj, int mode);
 void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_PushBack(void* obj, float value);
 
-void Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_wideLineTo(GraphicsPath* self, float a, float b, float c)
+void GraphicsPath::wideLineTo(float a, float b, float c)
 {
-    Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_PushBack(self->commands, 5);
-    Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_PushBack(self->data, b);
-    Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_PushBack(self->data, c);
+    Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_PushBack(commands, 5);
+    Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_PushBack(data, b);
+    Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_PushBack(data, c);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_wideLineTo
 
@@ -16124,16 +16152,17 @@ struct GraphicsPath {
     uint8_t unk00[0x40];
     void* commands;
     void* data;
+    void wideMoveTo(float a, float b, float c);
 };
 
 void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_PushBack(void* target, int mode);
 void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_PushBack(void* target, float value);
 
-void Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_wideMoveTo(GraphicsPath* self, float a, float b, float c)
+void GraphicsPath::wideMoveTo(float a, float b, float c)
 {
-    Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_PushBack(self->commands, 4);
-    Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_PushBack(self->data, b);
-    Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_PushBack(self->data, c);
+    Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_PushBack(commands, 4);
+    Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_PushBack(data, b);
+    Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_PushBack(data, c);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_wideMoveTo
 
@@ -16435,6 +16464,7 @@ struct GraphicsPath
     uint64_t commands;
     uint64_t data;
     ASStringNode* Winding;
+    void windingSet(void* unused, ASStringNode** objectOut);
 };
 
 struct LookupResult
@@ -16448,7 +16478,7 @@ struct ManagerChild;
 void* Scaleform_GFx_AS3_VM_Error_ctor(ErrorHolder*, int, ManagerChild*);
 void Scaleform_GFx_AS3_VM_ThrowArgumentError(void* arg, void* value);
 
-void Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_windingSet(GraphicsPath* manager, void* unused, ASStringNode** objectOut)
+void GraphicsPath::windingSet(void* unused, ASStringNode** objectOut)
 {
     ASStringNode* object = *objectOut;
     const char* name = object->pData;
@@ -16456,15 +16486,15 @@ void Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_windingSet(GraphicsPath
     if (strcmp(name, "evenOdd") == 0 || strcmp(name, "nonZero") == 0)
     {
         ++object->RefCount;
-        ASStringNode* previous = manager->Winding;
+        ASStringNode* previous = Winding;
         if (--previous->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode((LocalRefCounted*)previous);
-        manager->Winding = object;
+        Winding = object;
         return;
     }
 
     LookupResult result;
-    void* arg = manager->pTraits->pVM;
+    void* arg = pTraits->pVM;
     void* value = Scaleform_GFx_AS3_VM_Error_ctor(reinterpret_cast<ErrorHolder*>(&result), 0x7df, reinterpret_cast<ManagerChild*>(arg));
     Scaleform_GFx_AS3_VM_ThrowArgumentError(arg, value);
     ASStringNode* released = result.result;

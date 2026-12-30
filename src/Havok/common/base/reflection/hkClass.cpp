@@ -86,10 +86,11 @@ namespace ns_hkClass_getParent_2 {
 struct hkClass {
     uint64_t m_name;
     void* m_parent;
+    void* getParent();
 };
 
-void* hkClass_getParent_2(hkClass* self) {
-    return self->m_parent;
+void* hkClass::getParent() {
+    return m_parent;
 }
 }   // namespace ns_hkClass_getParent_2
 
@@ -144,13 +145,14 @@ struct hkClass {
     hkClass* m_parent;   // 08
     int m_objectSize;              // 10
     int m_numImplementedInterfaces;              // 14
+    int getNumInterfaces() const;
 };
 
 // src: reasoned; sums the +0x14 counts of the node and every node after it. Name unknown.
-int hkClass_getNumInterfaces(const hkClass* node)
+int hkClass::getNumInterfaces() const
 {
-    const hkClass* n = node->m_parent;
-    int total = node->m_numImplementedInterfaces;
+    const hkClass* n = m_parent;
+    int total = m_numImplementedInterfaces;
     for (; n; n = n->m_parent) {
         total += n->m_numImplementedInterfaces;
     }
@@ -175,10 +177,11 @@ struct hkClass
     int unk0c;
     int m_objectSize;
     int m_numImplementedInterfaces;
+    int getNumDeclaredInterfaces() const;
 };
-int hkClass_getNumDeclaredInterfaces(const hkClass* record)
+int hkClass::getNumDeclaredInterfaces() const
 {
-    return record->m_numImplementedInterfaces;
+    return m_numImplementedInterfaces;
 }
 }   // namespace ns_hkClass_getNumDeclaredInterfaces
 
@@ -550,10 +553,11 @@ struct hkClass
     int unk08;
     int unk0c;
     int m_objectSize;
+    int getObjectSize() const;
 };
-int hkClass_getObjectSize(const hkClass* record)
+int hkClass::getObjectSize() const
 {
-    return record->m_objectSize;
+    return m_objectSize;
 }
 }   // namespace ns_hkClass_getObjectSize
 
@@ -563,12 +567,13 @@ struct hkClass
 {
     uint8_t unk00[0x10];
     uint32_t m_objectSize; // 0x10
+    void setObjectSize(uint32_t value);
 };
 
 // Sets the 32-bit field at offset 0x10.
-void hkClass_setObjectSize(hkClass* object, uint32_t value)
+void hkClass::setObjectSize(uint32_t value)
 {
-    object->m_objectSize = value;
+    m_objectSize = value;
 }
 }   // namespace ns_hkClass_setObjectSize
 
@@ -830,17 +835,18 @@ struct hkClass {
     uint64_t m_declaredMembers;
     uint64_t unk30;
     int32_t* m_defaults;
+    void* getDeclaredDefault(int index);
 };
 
 extern uint8_t s_defaultClassBuffer;
 
-void* hkClass_getDeclaredDefault(hkClass* table, int index) {
-    if (table->m_defaults != 0) {
-        int value = table->m_defaults[index];
+void* hkClass::getDeclaredDefault(int index) {
+    if (m_defaults != 0) {
+        int value = m_defaults[index];
         if (value >= 0 || value == -2) {
             if (value == -2)
                 return &s_defaultClassBuffer;
-            return reinterpret_cast<char*>(table->m_defaults) + value;
+            return reinterpret_cast<char*>(m_defaults) + value;
         }
     }
     return 0;
@@ -1040,10 +1046,11 @@ struct hkClass
     int unk44;
     int m_flags;
     int m_describedVersion;
+    int getDescribedVersion() const;
 };
-int hkClass_getDescribedVersion(const hkClass* record)
+int hkClass::getDescribedVersion() const
 {
-    return record->m_describedVersion;
+    return m_describedVersion;
 }
 }   // namespace ns_hkClass_getDescribedVersion
 
@@ -1099,10 +1106,11 @@ struct hkClass {
     uint64_t m_defaults;
     uint64_t m_attributes;
     uint8_t unk48;
+    void* getFlags();
 };
 
-void* hkClass_getFlags(hkClass* self) {
-    return &self->unk48;
+void* hkClass::getFlags() {
+    return &unk48;
 }
 }   // namespace ns_hkClass_getFlags
 
@@ -1119,10 +1127,11 @@ struct hkClass {
     uint64_t m_defaults;
     uint64_t m_attributes;
     uint8_t unk48;
+    void* getFlags();
 };
 
-void* hkClass_getFlags_2(hkClass* self) {
-    return &self->unk48;
+void* hkClass::getFlags() {
+    return &unk48;
 }
 }   // namespace ns_hkClass_getFlags_2
 
@@ -1304,14 +1313,15 @@ struct hkTypedUnion {
     int m_elem_m_int32;           // 10
     unsigned int unk14;  // 14
     void* m_elem_m_variant_m_class;         // 18
+    void setEnum(int value, void* extra);
 };
 
 // src: reasoned; sets kind 0x18 with a 32-bit value and the extra pointer. Name unknown.
-void hkTypedUnion_setEnum(hkTypedUnion* tagged, int value, void* extra)
+void hkTypedUnion::setEnum(int value, void* extra)
 {
-    tagged->m_type = 0x18;
-    tagged->m_elem_m_int32 = value;
-    tagged->m_elem_m_variant_m_class = extra;
+    m_type = 0x18;
+    m_elem_m_int32 = value;
+    m_elem_m_variant_m_class = extra;
 }
 }   // namespace ns_hkTypedUnion_setEnum
 
@@ -1324,14 +1334,15 @@ struct hkTypedUnion {
     void* unk08;         // 08
     void* m_elem_m_int64;         // 10
     void* m_elem_m_variant_m_class;         // 18
+    void setObject(void* value, void* extra);
 };
 
 // src: reasoned; sets kind 0x14 with a pointer-sized value and the extra pointer. Name unknown.
-void hkTypedUnion_setObject(hkTypedUnion* tagged, void* value, void* extra)
+void hkTypedUnion::setObject(void* value, void* extra)
 {
-    tagged->m_type = 0x14;
-    tagged->m_elem_m_int64 = value;
-    tagged->m_elem_m_variant_m_class = extra;
+    m_type = 0x14;
+    m_elem_m_int64 = value;
+    m_elem_m_variant_m_class = extra;
 }
 }   // namespace ns_hkTypedUnion_setObject
 

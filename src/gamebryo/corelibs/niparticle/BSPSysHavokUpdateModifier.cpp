@@ -1253,11 +1253,12 @@ namespace ns_NiPSysData_GetRotationSpeeds {
 struct NiPSysData {
     uint8_t pad0[0x98];
     void* m_pfRotationSpeeds;
+    void* GetRotationSpeeds();
 };
 
-void* NiPSysData_GetRotationSpeeds(NiPSysData* obj)
+void* NiPSysData::GetRotationSpeeds()
 {
-    return obj->m_pfRotationSpeeds;
+    return m_pfRotationSpeeds;
 }
 }   // namespace ns_NiPSysData_GetRotationSpeeds
 
@@ -1266,12 +1267,13 @@ namespace ns_NiParticleInfo_QAge {
 struct NiParticleInfo {
     void* f000; int f008;
     float m_fAge;
+    float QAge();
 };
 
 // src: reasoned - float accessor at offset 0xc
-float NiParticleInfo_QAge(NiParticleInfo* self)
+float NiParticleInfo::QAge()
 {
-    return self->m_fAge;
+    return m_fAge;
 }
 }   // namespace ns_NiParticleInfo_QAge
 
@@ -1313,12 +1315,13 @@ namespace ns_NiParticleInfo_SetLastUpdate {
 struct NiParticleInfo {
     void* f000; void* f008; int f010;
     float m_fLastUpdate;
+    void SetLastUpdate(float value);
 };
 
 // src: reasoned - float accessor at offset 0x14
-void NiParticleInfo_SetLastUpdate(NiParticleInfo* self, float value)
+void NiParticleInfo::SetLastUpdate(float value)
 {
-    self->m_fLastUpdate = value;
+    m_fLastUpdate = value;
 }
 }   // namespace ns_NiParticleInfo_SetLastUpdate
 

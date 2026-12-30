@@ -1273,6 +1273,7 @@ struct BGSLocation
     BSTArray<uint32_t> NewUnloadedRefsA;
     uint8_t padd0[0x38];
     volatile int iLoadedCount;
+    void AddNewUnloadedRef(TESObjectREFR* apRef);
 };
 
 struct Object5
@@ -1299,7 +1300,7 @@ void* BGSDynamicPersistenceManager_DemoteReference(void*, void*, void*, bool);
 void* RemoveFirstEqual_unsigned_int_BSTArrayHeapAllocator_unsigned_int(void*, void*);
 uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
 
-void BGSLocation_AddNewUnloadedRef(BGSLocation* apThis, TESObjectREFR* apRef)
+void BGSLocation::AddNewUnloadedRef(TESObjectREFR* apRef)
 {
     StackObj20 tmp;
     uint32_t tmp2;
@@ -1309,7 +1310,7 @@ void BGSLocation_AddNewUnloadedRef(BGSLocation* apThis, TESObjectREFR* apRef)
         {
             Object5* result = (Object5*)ExtraDataList_GetLocation(*(void* *)&((fields::TESObjectREFR *)apRef)->spExtraList_pPtr);
             uint32_t value = ((fields::TESObjectREFR *)apRef)->iFormID;
-            BSTArray<uint32_t>* arr = &apThis->NewUnloadedRefsA;
+            BSTArray<uint32_t>* arr = &NewUnloadedRefsA;
             tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             tmp.m8 = arr;
             auto t2 = arr->capacity;
@@ -1317,12 +1318,12 @@ void BGSLocation_AddNewUnloadedRef(BGSLocation* apThis, TESObjectREFR* apRef)
             uint32_t* dst = arr->data + index;
             if (dst != 0)
                 *dst = value;
-            ExtraDataList_SetLocation(*(void* *)&((fields::TESObjectREFR *)apRef)->spExtraList_pPtr, apThis);
+            ExtraDataList_SetLocation(*(void* *)&((fields::TESObjectREFR *)apRef)->spExtraList_pPtr, this);
             ((void (__fastcall *)(TESObjectREFR*, int))apRef->vtable->vf13)(apRef, 0x40000000);
-            auto t1 = apThis->vtable->vf13;
-            ((void (__fastcall *)(BGSLocation*, int))t1)(apThis, 0x20000000);
-            if ((apThis->iLoadedCount) != 0)
-                BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, apRef, apThis);
+            auto t1 = vtable->vf13;
+            ((void (__fastcall *)(BGSLocation*, int))t1)(this, 0x20000000);
+            if ((iLoadedCount) != 0)
+                BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, apRef, this);
             if (result != 0)
             {
                 tmp2 = ((fields::TESObjectREFR *)apRef)->iFormID;
@@ -5779,14 +5780,15 @@ struct TESDataHandler
 {
     uint8_t unk00[0x68];
     FormArray formArrays[1];
+    void ForEachFormOfType(ENUM_FORM_ID aeType, Lambda const& arFunc);
 };
 
 void TESQuest_SetWantDormant(TESQuest* quest, bool value);
 
 // src: PC_PDB_2019 0x140384fe0
-void TESDataHandler_ForEachFormOfType_lambda_9923557d(TESDataHandler* handler, ENUM_FORM_ID aeType, Lambda const& arFunc)
+void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, Lambda const& arFunc)
 {
-    FormArray& array = handler->formArrays[static_cast<int32_t>(aeType)];
+    FormArray& array = formArrays[static_cast<int32_t>(aeType)];
     TESQuest** current = array.base.size == 0 ? nullptr : static_cast<TESQuest**>(array.allocator.data);
     TESQuest** end = array.base.size == 0 ? nullptr : static_cast<TESQuest**>(array.allocator.data) + array.base.size;
     for (; current != end; ++current) {
@@ -10757,10 +10759,11 @@ struct QueuedPromoteReferencesTask {
     uint64_t unk48;
     uint64_t unk50;
     uint8_t unk58;
+    void* GetPromotedRefsArray();
 };
 
-void* QueuedPromoteReferencesTask_GetPromotedRefsArray(QueuedPromoteReferencesTask* self) {
-    return &self->unk58;
+void* QueuedPromoteReferencesTask::GetPromotedRefsArray() {
+    return &unk58;
 }
 }   // namespace ns_QueuedPromoteReferencesTask_GetPromotedRefsArray
 

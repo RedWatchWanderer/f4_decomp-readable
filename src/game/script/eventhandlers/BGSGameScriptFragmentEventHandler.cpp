@@ -291,6 +291,7 @@ struct FragmentEventHandler {
     char m28[8];
     char m30[8];
     char m38[8];
+    void* RegisterForAllGameEvents();
 };
 
 void TESObjectREFR_Events_RegisterForPackage(void* p) throw();
@@ -302,15 +303,15 @@ void TESObjectREFR_Events_RegisterForScenePhase(void* p) throw();
 void TESObjectREFR_Events_RegisterForTerminalMenuItemRun(void* p) throw();
 void* TESObjectREFR_Events_RegisterForTopicInfo(void* p) throw();
 
-void* GameScript_FragmentEventHandler_RegisterForAllGameEvents(FragmentEventHandler* self) {
-    TESObjectREFR_Events_RegisterForPackage(self ? self->m8 : 0);
-    TESObjectREFR_Events_RegisterForPerkEntryRun(self ? self->m10 : 0);
-    TESObjectREFR_Events_RegisterForQuestStage(self ? self->m18 : 0);
-    TESObjectREFR_Events_RegisterForScene(self ? self->m28 : 0);
-    TESObjectREFR_Events_RegisterForSceneAction(self ? self->m20 : 0);
-    TESObjectREFR_Events_RegisterForScenePhase(self ? self->m30 : 0);
-    TESObjectREFR_Events_RegisterForTerminalMenuItemRun(self);
-    return TESObjectREFR_Events_RegisterForTopicInfo(self ? self->m38 : 0);
+void* FragmentEventHandler::RegisterForAllGameEvents() {
+    TESObjectREFR_Events_RegisterForPackage(this ? m8 : 0);
+    TESObjectREFR_Events_RegisterForPerkEntryRun(this ? m10 : 0);
+    TESObjectREFR_Events_RegisterForQuestStage(this ? m18 : 0);
+    TESObjectREFR_Events_RegisterForScene(this ? m28 : 0);
+    TESObjectREFR_Events_RegisterForSceneAction(this ? m20 : 0);
+    TESObjectREFR_Events_RegisterForScenePhase(this ? m30 : 0);
+    TESObjectREFR_Events_RegisterForTerminalMenuItemRun(this);
+    return TESObjectREFR_Events_RegisterForTopicInfo(this ? m38 : 0);
 }
 }   // namespace ns_GameScript_FragmentEventHandler_RegisterForAllGameEvents
 

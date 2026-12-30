@@ -600,6 +600,7 @@ struct AreaRect {
 struct BoundBuilder {
     BSTArrayHeapAllocator allocator;   // 00
     BSTArrayBase base;                 // 10
+    void AddPoint(const float* point);
 };
 
 extern float fInclusiveSpanC;  // the margin around a point
@@ -609,10 +610,10 @@ void BoundBuilder_Coalesce(BoundBuilder* list, AreaRect** grown);  // merges the
 // src: reasoned name (adds a point to a set of areas; the real name is not known yet).
 // When a rectangle contains the point, grows it to keep the margin around the point and, if it grew and there are
 // others, merges the ones it now overlaps. Otherwise adds a new rectangle of the margin around the point.
-void BoundBuilder_AddPoint(BoundBuilder* list, const float* point)
+void BoundBuilder::AddPoint(const float* point)
 {
-    AreaRect* rect = !list->base.size ? NULL : static_cast<AreaRect*>(list->allocator.data);
-    for (; rect != (!list->base.size ? NULL : static_cast<AreaRect*>(list->allocator.data) + list->base.size); ++rect) {
+    AreaRect* rect = !base.size ? NULL : static_cast<AreaRect*>(allocator.data);
+    for (; rect != (!base.size ? NULL : static_cast<AreaRect*>(allocator.data) + base.size); ++rect) {
         if (point[0] > rect->maxX || !(point[0] >= rect->minX) || point[1] > rect->maxY || !(point[1] >= rect->minY)) {
             continue;
         }
@@ -639,16 +640,16 @@ void BoundBuilder_AddPoint(BoundBuilder* list, const float* point)
             found->minY = minY;
             grown = true;
         }
-        if (grown && list->base.size > 1) {
-            BoundBuilder_Coalesce(list, &rect);
+        if (grown && base.size > 1) {
+            BoundBuilder_Coalesce(this, &rect);
         }
         return;
     }
     const AreaRect around(point[0] - fInclusiveSpanC, point[1] - fInclusiveSpanC, point[0] + fInclusiveSpanC,
                           point[1] + fInclusiveSpanC);
-    const uint32_t index = list->base.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&list->allocator),
-                                                       list->allocator.capacity, sizeof(AreaRect));
-    new (&static_cast<AreaRect*>(list->allocator.data)[index]) AreaRect(around);
+    const uint32_t index = base.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&allocator),
+                                                       allocator.capacity, sizeof(AreaRect));
+    new (&static_cast<AreaRect*>(allocator.data)[index]) AreaRect(around);
 }
 }   // namespace ns_BoundBuilder_AddPoint
 

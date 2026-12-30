@@ -492,10 +492,11 @@ struct BGSStoryManagerEventNode {
     uint64_t unk50;
     uint64_t unk58;
     void* pEvent;
+    void* QEvent();
 };
 
-void* BGSStoryManagerEventNode_QEvent(BGSStoryManagerEventNode* self) {
-    return self->pEvent;
+void* BGSStoryManagerEventNode::QEvent() {
+    return pEvent;
 }
 }   // namespace ns_BGSStoryManagerEventNode_QEvent
 

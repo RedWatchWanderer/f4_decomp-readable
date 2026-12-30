@@ -993,6 +993,7 @@ struct NiTransformData
 	unsigned char m_ucScaleSize;
 	char pad27[0x11];
 	unsigned __int64 m_pkScaleKeys;
+    unsigned __int64 GetScaleAnim(Arg1* apArg1, Arg2* apArg2, Arg3* apArg3);
 };
 
 struct Arg1
@@ -1010,12 +1011,12 @@ struct Arg3
 	unsigned char u0;
 };
 
-unsigned __int64 NiTransformData_GetScaleAnim(NiTransformData* apThis, Arg1* apArg1, Arg2* apArg2, Arg3* apArg3)
+unsigned __int64 NiTransformData::GetScaleAnim(Arg1* apArg1, Arg2* apArg2, Arg3* apArg3)
 {
-	apArg1->u0 = apThis->m_usNumScaleKeys;
-	apArg2->u0 = apThis->m_eScaleType;
-	apArg3->u0 = (unsigned char)apThis->m_ucScaleSize;
-	return apThis->m_pkScaleKeys;
+	apArg1->u0 = m_usNumScaleKeys;
+	apArg2->u0 = m_eScaleType;
+	apArg3->u0 = (unsigned char)m_ucScaleSize;
+	return m_pkScaleKeys;
 }
 }   // namespace ns_NiTransformData_GetScaleAnim
 

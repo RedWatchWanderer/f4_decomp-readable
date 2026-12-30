@@ -98,11 +98,12 @@ struct hkbMessageLog
 {
     Array* m_messages;
     int m_maxMessages;
+    void clearMessages();
 };
 
-void hkbMessageLog_clearMessages(hkbMessageLog* self)
+void hkbMessageLog::clearMessages()
 {
-    Array* a = self->m_messages;
+    Array* a = m_messages;
     int i = a->m_size;
     void* base = a->m_data;
     while (--i >= 0)

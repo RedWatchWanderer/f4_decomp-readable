@@ -129,12 +129,13 @@ struct MemoryManager
 {
     void* unk00;
     void* unk08;
+    void freeExternal(void* ptr, void* size);
 };
 
-void hkbInternal_hks_MemoryManager_freeExternal(MemoryManager* object, void* ptr, void* size)
+void MemoryManager::freeExternal(void* ptr, void* size)
 {
-    void (*fn)(void*, void*, void*, int) = (void (*)(void*, void*, void*, int))object->unk00;
-    fn(object->unk08, ptr, size, 0);
+    void (*fn)(void*, void*, void*, int) = (void (*)(void*, void*, void*, int))unk00;
+    fn(unk08, ptr, size, 0);
 }
 }   // namespace ns_hkbInternal_hks_MemoryManager_freeExternal
 
@@ -766,12 +767,13 @@ struct Breakpoint
 {
     uint8_t pad0[0x410];
     void* m410; // +0x410
+    void* getCoroutine();
 };
 
 
-void* hkbInternal_hks_Breakpoint_getCoroutine(Breakpoint* apArg1)
+void* Breakpoint::getCoroutine()
 {
-    return apArg1->m410;
+    return m410;
 }
 }   // namespace ns_hkbInternal_hks_Breakpoint_getCoroutine
 
@@ -877,6 +879,7 @@ struct CallStack
 {
     uint8_t pad0[0x10];
     ActivationRecord* m10; // +0x10
+    int getCurrentNumVarArgs();
 };
 
 struct ActivationRecord
@@ -886,9 +889,9 @@ struct ActivationRecord
 };
 
 
-int hkbInternal_hks_CallStack_getCurrentNumVarArgs(CallStack* apArg1)
+int CallStack::getCurrentNumVarArgs()
 {
-    return apArg1->m10->m_numVarargs;
+    return m10->m_numVarargs;
 }
 }   // namespace ns_hkbInternal_hks_CallStack_getCurrentNumVarArgs
 
@@ -952,10 +955,11 @@ struct InternString {
     int unk0C;
     int unk10;
     int unk14;
+    int* getData();
 };
 
-int* hkbInternal_hks_InternString_getData(InternString* holder) {
-    return &holder->unk14;
+int* InternString::getData() {
+    return &unk14;
 }
 }   // namespace ns_hkbInternal_hks_InternString_getData
 
@@ -10837,14 +10841,15 @@ struct StringTable
     uint8_t unknown008[4];
     uint32_t mask;
     uint8_t unknown010[8];
+    void insert(InternString* datum, const uint32_t hash);
 };
 
-void hkbInternal_hks_StringTable_insert(StringTable* object, InternString* datum, const uint32_t hash)
+void StringTable::insert(InternString* datum, const uint32_t hash)
 {
     uint32_t index = hash;
-    while (object->data[index & object->mask] != 0)
+    while (data[index & mask] != 0)
         ++index;
-    object->data[index & object->mask] = datum;
+    data[index & mask] = datum;
 }
 }   // namespace ns_hkbInternal_hks_StringTable_insert
 

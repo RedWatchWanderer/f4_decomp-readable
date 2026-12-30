@@ -841,13 +841,14 @@ struct BGSMessageIcon
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
+    void GetMessageIconTextureNameLength();
 };
 
 int BSFixedString_QLength(void*);
 
-void BGSMessageIcon_GetMessageIconTextureNameLength(BGSMessageIcon* apArg1)
+void BGSMessageIcon::GetMessageIconTextureNameLength()
 {
-    BSFixedString_QLength(&apArg1->m10);
+    BSFixedString_QLength(&m10);
 }
 }   // namespace ns_BGSMessageIcon_GetMessageIconTextureNameLength
 
@@ -859,13 +860,14 @@ struct TESTexture
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
+    void GetTextureNameLength();
 };
 
 int BSFixedString_QLength(void*);
 
-void TESTexture_GetTextureNameLength_TESBipedModelForm(TESTexture* apArg1)
+void TESTexture::GetTextureNameLength()
 {
-    BSFixedString_QLength(&apArg1->m8);
+    BSFixedString_QLength(&m8);
 }
 }   // namespace ns_TESTexture_GetTextureNameLength_TESBipedModelForm
 

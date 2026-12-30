@@ -11715,10 +11715,11 @@ struct BlurFilter {
     uint64_t unk30;
     uint64_t unk38;
     void* unk40;
+    void* GetBlurFilterData();
 };
 
-void* Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_GetBlurFilterData(BlurFilter* self) {
-    return self->unk40;
+void* BlurFilter::GetBlurFilterData() {
+    return unk40;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_GetBlurFilterData
 
@@ -11734,10 +11735,11 @@ struct ColorMatrixFilter {
     uint64_t unk30;
     uint64_t unk38;
     void* unk40;
+    void* GetColorMatrixFilterData();
 };
 
-void* Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_GetColorMatrixFilterData(ColorMatrixFilter* self) {
-    return self->unk40;
+void* ColorMatrixFilter::GetColorMatrixFilterData() {
+    return unk40;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_GetColorMatrixFilterData
 
@@ -11776,10 +11778,11 @@ struct DisplacementMapFilter {
     uint64_t DynAttrs;
     uint64_t pUserDataHolder;
     void* unk40;
+    void* GetDisplacementMapFilterData();
 };
 
-void* Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_GetDisplacementMapFilterData(DisplacementMapFilter* self) {
-    return self->unk40;
+void* DisplacementMapFilter::GetDisplacementMapFilterData() {
+    return unk40;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_GetDisplacementMapFilterData
 
@@ -11788,9 +11791,10 @@ namespace ns_Scaleform_Render_BlurFilterImpl_GetDistance {
 struct BlurFilterImpl {
     char m_pad[0x3c];
     float Distance;
+    float GetDistance();
 };
 
-float Scaleform_Render_BlurFilterImpl_GetDistance(BlurFilterImpl* self) { return self->Distance; }
+float BlurFilterImpl::GetDistance() { return Distance; }
 }   // namespace ns_Scaleform_Render_BlurFilterImpl_GetDistance
 
 // @f4 0x1423de4a0
@@ -11805,10 +11809,11 @@ struct GlowFilter {
     uint64_t DynAttrs;
     uint64_t pUserDataHolder;
     void* unk40;
+    void* GetGlowFilterData();
 };
 
-void* Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_GetGlowFilterData(GlowFilter* self) {
-    return self->unk40;
+void* GlowFilter::GetGlowFilterData() {
+    return unk40;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_GetGlowFilterData
 
@@ -11882,10 +11887,11 @@ struct DropShadowFilter {
     uint64_t DynAttrs;
     uint64_t pUserDataHolder;
     void* unk40;
+    void* GetShadowFilterData();
 };
 
-void* Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_GetShadowFilterData(DropShadowFilter* self) {
-    return self->unk40;
+void* DropShadowFilter::GetShadowFilterData() {
+    return unk40;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_GetShadowFilterData
 

@@ -24,6 +24,7 @@ struct Object
 struct hkResource
 {
     Object3* m0; // +0x0
+    void getContents();
 };
 
 struct Object3
@@ -36,13 +37,13 @@ extern Object* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 void* hkClass_getName(void*);
 void* hkReferencedObject_staticClass();
 
-void hkResource_getContents_hkReferencedObject(hkResource* apArg1)
+void hkResource::getContents()
 {
     void* result = hkSingleton_hkBuiltinTypeRegistry_s_instance->vf4();
-    Object3* value2 = apArg1->m0;
+    Object3* value2 = m0;
     void* result2 = hkReferencedObject_staticClass();
     void* result3 = hkClass_getName(result2);
-    ((void (*)(void*, void*, void*))value2->m38)(apArg1, result3, result);
+    ((void (*)(void*, void*, void*))value2->m38)(this, result3, result);
 }
 }   // namespace ns_hkResource_getContents_hkReferencedObject
 

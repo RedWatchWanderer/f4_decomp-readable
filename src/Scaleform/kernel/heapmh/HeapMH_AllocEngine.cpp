@@ -556,6 +556,7 @@ struct AllocEngineMH
 {
     uint8_t unknown000[0x18];
     uint8_t unknown018[0x8];
+    void* ReallocGeneral(void* object, void* node, uint64_t value, PageInfoMH* object2, bool flag);
 };
 
 void* Scaleform_HeapMH_AllocEngineMH_Alloc_2(AllocEngineMH*, uint64_t, PageInfoMH*, bool);  // Scaleform::HeapMH::AllocEngineMH::Alloc (src: PDB 1.10.155)
@@ -563,23 +564,23 @@ void Scaleform_HeapMH_AllocEngineMH_Free_PageMH(AllocEngineMH*, void*, void*, bo
 uint64_t Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(uint8_t*, void*, void*);  // Scaleform::HeapMH::AllocBitSet2MH::GetUsableSize (src: PDB 1.10.155)
 void memcpy_2(void*, void*, uint64_t);
 
-void* Scaleform_HeapMH_AllocEngineMH_ReallocGeneral(AllocEngineMH* entry, void* object, void* node, uint64_t value, PageInfoMH* object2, bool flag)
+void* AllocEngineMH::ReallocGeneral(void* object, void* node, uint64_t value, PageInfoMH* object2, bool flag)
 {
     void* item;
     uint64_t count;
     uint64_t index;
 
-    item = Scaleform_HeapMH_AllocEngineMH_Alloc_2(entry, value, object2, flag);
+    item = Scaleform_HeapMH_AllocEngineMH_Alloc_2(this, value, object2, flag);
     if (item != NULL)
     {
-        count = Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(entry->unknown018, object, node);
+        count = Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(unknown018, object, node);
         index = object2->unknown010;
         if (count < object2->unknown010)
         {
             index = count;
         }
         memcpy_2(item, node, index);
-        Scaleform_HeapMH_AllocEngineMH_Free_PageMH(entry, object, node, flag);
+        Scaleform_HeapMH_AllocEngineMH_Free_PageMH(this, object, node, flag);
     }
     return item;
 }

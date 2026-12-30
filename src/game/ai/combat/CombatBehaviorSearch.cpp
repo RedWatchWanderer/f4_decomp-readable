@@ -491,19 +491,20 @@ struct CombatObject
 struct CombatBehaviorSearchWander
 {
     CombatObject* spPath;
+    void LoadGame(ObjectReader* reader);
 };
 
 CombatObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(ObjectReader* reader);
 
-void CombatBehaviorSearchWander_LoadGame(CombatBehaviorSearchWander* reference, ObjectReader* reader)
+void CombatBehaviorSearchWander::LoadGame(ObjectReader* reader)
 {
     CombatObject* replacement = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(reader);
-    CombatObject* previous = reference->spPath;
+    CombatObject* previous = spPath;
     if (previous != replacement)
     {
         if (replacement)
             _InterlockedIncrement(&replacement->references);
-        reference->spPath = replacement;
+        spPath = replacement;
         if (previous && !_InterlockedDecrement(&previous->references))
             return previous->DeleteThis();
     }
@@ -535,6 +536,7 @@ struct CombatBehaviorSearchLocation
 	Member28_Object k28;
 	CombatSearchLocation SearchLocation;
 	BSPathingLocation SearchPathingLocation;
+    void SaveGame(unsigned __int64 auiArg1);
 };
 
 struct Localm18
@@ -549,18 +551,18 @@ void PathingStreamSaveGame_ctor(void*, unsigned __int64);
 void BSPathingLocation_Write(void*, void*);
 void PathingStreamSaveGame_dtor(void*);
 
-void CombatBehaviorSearchLocation_SaveGame(CombatBehaviorSearchLocation* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorSearchLocation::SaveGame(unsigned __int64 auiArg1)
 {
 	Localm18 kLocalm18;
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spPath);
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spCoverSearch);
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spCoverSearchResult);
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spCoverLocation);
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spAimController);
-	CombatSearchLocation_SaveGame(&apThis->SearchLocation, auiArg1);
-	AITimer_SaveGame(&apThis->k28, auiArg1);
+	CombatObjectT_Save_CombatObject(auiArg1, spPath);
+	CombatObjectT_Save_CombatObject(auiArg1, spCoverSearch);
+	CombatObjectT_Save_CombatObject(auiArg1, spCoverSearchResult);
+	CombatObjectT_Save_CombatObject(auiArg1, spCoverLocation);
+	CombatObjectT_Save_CombatObject(auiArg1, spAimController);
+	CombatSearchLocation_SaveGame(&SearchLocation, auiArg1);
+	AITimer_SaveGame(&k28, auiArg1);
 	PathingStreamSaveGame_ctor(&kLocalm18, auiArg1);
-	BSPathingLocation_Write(&apThis->SearchPathingLocation, &kLocalm18);
+	BSPathingLocation_Write(&SearchPathingLocation, &kLocalm18);
 	PathingStreamSaveGame_dtor(&kLocalm18);
 }
 }   // namespace ns_CombatBehaviorSearchLocation_SaveGame
@@ -627,19 +629,20 @@ struct CombatPath
 struct CombatBehaviorSearchCenter
 {
     CombatPath* spPath;
+    void LoadGame(void* source);
 };
 
 CombatPath* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* source);
 
-void CombatBehaviorSearchCenter_LoadGame(CombatBehaviorSearchCenter* holder, void* source)
+void CombatBehaviorSearchCenter::LoadGame(void* source)
 {
     CombatPath* newObject = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(source);
-    CombatPath* oldObject = holder->spPath;
+    CombatPath* oldObject = spPath;
     if (oldObject == newObject)
         return;
     if (newObject != NULL)
         _InterlockedIncrement(&newObject->m_uiRefCount);
-    holder->spPath = newObject;
+    spPath = newObject;
     if (oldObject != NULL)
     {
         if (_InterlockedDecrement(&oldObject->m_uiRefCount) == 0)
@@ -1138,19 +1141,20 @@ struct CombatBehaviorSearchTakeCover
 	unsigned __int64 spCoverLocation;
 	unsigned __int64 spAimController;
 	Member28_Object k28;
+    void SaveGame(unsigned __int64 auiArg1);
 };
 
 void CombatObjectT_Save_CombatObject(unsigned __int64, unsigned __int64);
 void AITimer_SaveGame(void*, unsigned __int64);
 
-void CombatBehaviorSearchTakeCover_SaveGame(CombatBehaviorSearchTakeCover* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorSearchTakeCover::SaveGame(unsigned __int64 auiArg1)
 {
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spPath);
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spCoverSearch);
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spCoverSearchResult);
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spCoverLocation);
-	CombatObjectT_Save_CombatObject(auiArg1, apThis->spAimController);
-	AITimer_SaveGame(&apThis->k28, auiArg1);
+	CombatObjectT_Save_CombatObject(auiArg1, spPath);
+	CombatObjectT_Save_CombatObject(auiArg1, spCoverSearch);
+	CombatObjectT_Save_CombatObject(auiArg1, spCoverSearchResult);
+	CombatObjectT_Save_CombatObject(auiArg1, spCoverLocation);
+	CombatObjectT_Save_CombatObject(auiArg1, spAimController);
+	AITimer_SaveGame(&k28, auiArg1);
 }
 }   // namespace ns_CombatBehaviorSearchTakeCover_SaveGame
 
@@ -2279,15 +2283,16 @@ struct CombatPathingGoalPolicyInvestigateLocation
 {
 	char pad00[0x38];
 	Member38_Object k38;
+    void LoadGame(unsigned __int64 auiArg1);
 };
 
 void CombatPathingGoalPolicyFindCover_LoadGame();
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void CombatPathingGoalPolicyInvestigateLocation_LoadGame(CombatPathingGoalPolicyInvestigateLocation* apThis, unsigned __int64 auiArg1)
+void CombatPathingGoalPolicyInvestigateLocation::LoadGame(unsigned __int64 auiArg1)
 {
 	CombatPathingGoalPolicyFindCover_LoadGame();
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k38, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k38, 4, 4);
 }
 }   // namespace ns_CombatPathingGoalPolicyInvestigateLocation_LoadGame
 
@@ -5371,6 +5376,7 @@ struct CombatBehaviorStack {
     char* pBuffer;      // 00
     uint32_t uiBufferSize;  // 08
     uint32_t uiSize;    // 0C  byte offset past the top entry
+    void Deallocate();
 };
 
 // src: reasoned name. A stack entry whose first field holds a reference to an object; destroying it releases that
@@ -5389,10 +5395,10 @@ struct ObjectStackEntry {
 
 // src: reasoned name (one instance of a template). Destroys the top 0x18-byte entry, which releases the object it
 // holds, then pops it.
-void CombatBehaviorStack_Deallocate_CombatBehaviorSearchInvestigateDoor(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<ObjectStackEntry*>(stack->pBuffer + (stack->uiSize - 0x18))->~ObjectStackEntry();
-    stack->uiSize -= 0x18;
+    reinterpret_cast<ObjectStackEntry*>(pBuffer + (uiSize - 0x18))->~ObjectStackEntry();
+    uiSize -= 0x18;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorSearchInvestigateDoor
 
@@ -5446,14 +5452,15 @@ struct CombatBehaviorStack
     uint8_t* pBuffer;
     uint8_t unknown008[0x4];
     uint32_t uiSize;
+    void Deallocate();
 };
 
 void CombatBehaviorSearchTakeCover_dtor(uint8_t* data);
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorSearchTakeCover(CombatBehaviorStack* object)
+void CombatBehaviorStack::Deallocate()
 {
-    CombatBehaviorSearchTakeCover_dtor(object->pBuffer + (object->uiSize - 0x30));
-    object->uiSize += -0x30;
+    CombatBehaviorSearchTakeCover_dtor(pBuffer + (uiSize - 0x30));
+    uiSize += -0x30;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorSearchTakeCover
 
@@ -5477,14 +5484,15 @@ struct CombatBehaviorStack {
     uint8_t* pBuffer;       // 00
     uint32_t uiBufferSize;   // 08
     uint32_t uiSize;       // 0C
+    void Deallocate();
 };
 
 // src: the function's name is not known. Pops the stack's last 8-byte element: releases its pointer and shrinks the
 // size.
-void CombatBehaviorStack_Deallocate_CombatBehaviorSearchWander(CombatBehaviorStack* stack)
+void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement8*>(stack->pBuffer + static_cast<uint32_t>(stack->uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
-    stack->uiSize -= sizeof(PopStackElement8);
+    reinterpret_cast<PopStackElement8*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
+    uiSize -= sizeof(PopStackElement8);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorSearchWander
 

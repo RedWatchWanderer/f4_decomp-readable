@@ -957,6 +957,7 @@ struct HitData {
     uint8_t unk4c[0x44];
     float fHealthDamage;
     float fTotalDamage;
+    void InitializeHitData(void* sourceA, void* sourceB, float value);
 };
 
 uint32_t* Actor_GetActorHandle(void* source, void* out);
@@ -964,23 +965,23 @@ uint32_t* TESObjectREFR_GetHandle(void* source, void* out);
 void HitData_ReduceDamage(HitData* target, int flag);
 void HitData_DetermineOutcome(HitData* target);
 
-void HitData_InitializeHitData_float(HitData* target, void* sourceA, void* sourceB, float value)
+void HitData::InitializeHitData(void* sourceA, void* sourceB, float value)
 {
     if (sourceA != 0) {
         uint32_t scratch;
-        target->hAggressor = *Actor_GetActorHandle(sourceA, &scratch);
-        target->hSourceRef = *TESObjectREFR_GetHandle(sourceA, &scratch);
+        hAggressor = *Actor_GetActorHandle(sourceA, &scratch);
+        hSourceRef = *TESObjectREFR_GetHandle(sourceA, &scratch);
     }
 
     if (sourceB != 0) {
         uint32_t scratch;
-        target->hTarget = *Actor_GetActorHandle(sourceB, &scratch);
+        hTarget = *Actor_GetActorHandle(sourceB, &scratch);
     }
 
-    target->fHealthDamage = value;
-    target->fTotalDamage = value;
-    HitData_ReduceDamage(target, 0);
-    HitData_DetermineOutcome(target);
+    fHealthDamage = value;
+    fTotalDamage = value;
+    HitData_ReduceDamage(this, 0);
+    HitData_DetermineOutcome(this);
 }
 }   // namespace ns_HitData_InitializeHitData_float
 
@@ -1173,16 +1174,17 @@ struct HitData
 	unsigned int eStagger;
 	char padb0[0x14];
 	unsigned int uiFlags;
+    void SetAllDamageToZero();
 };
 #pragma pack(pop)
 
-void HitData_SetAllDamageToZero(HitData* apThis)
+void HitData::SetAllDamageToZero()
 {
-	apThis->uiFlags = apThis->uiFlags & 0xfffffe07;
-	apThis->u90 = 0;
-	apThis->fTargetedLimbDamage = 0;
-	apThis->ua4 = 0;
-	apThis->eStagger = 0;
+	uiFlags = uiFlags & 0xfffffe07;
+	u90 = 0;
+	fTargetedLimbDamage = 0;
+	ua4 = 0;
+	eStagger = 0;
 }
 }   // namespace ns_HitData_SetAllDamageToZero
 

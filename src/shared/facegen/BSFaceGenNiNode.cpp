@@ -924,6 +924,7 @@ struct BSFaceGenNiNode {
     Object_140685f80** m_kChildren_m_pBase;
     uint8_t unk130[0x2];
     uint16_t m_kChildren_m_usSize;
+    void ResetFaceBaseMorphData();
 };
 
 extern uint8_t BSFaceGenBaseMorphExtraData_sTag;
@@ -932,12 +933,12 @@ void* BSFaceGenUtils_GetFaceGenMorphDataHead(void* object);
 void* NiObjectNET_GetExtraData(void* object, void* type);
 void BSFaceGenBaseMorphExtraData_ResetAllBaseVertices(void* target, void* source);
 
-void BSFaceGenNiNode_ResetFaceBaseMorphData(BSFaceGenNiNode* table)
+void BSFaceGenNiNode::ResetFaceBaseMorphData()
 {
-    uint16_t count = table->m_kChildren_m_usSize;
+    uint16_t count = m_kChildren_m_usSize;
     for (uint32_t i = 0; i < count; ++i)
     {
-        Object_140685f80* entry = table->m_kChildren_m_pBase[i];
+        Object_140685f80* entry = m_kChildren_m_pBase[i];
         if (entry == 0)
             continue;
 

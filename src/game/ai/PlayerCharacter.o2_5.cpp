@@ -11048,14 +11048,15 @@ struct MagicTarget {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual Node* Get() = 0;  // vtable +0x38
+    void ForEachActiveEffect(Arg* arg);
 };
 
 void BSTArray_ForEach_lambda_247a5d98(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_247a5d98(MagicTarget* source, Arg* arg)
+void MagicTarget::ForEachActiveEffect(Arg* arg)
 {
-    if (Node* node = source->Get()) {
+    if (Node* node = Get()) {
         ++node->busy;
         BSTArray_ForEach_lambda_247a5d98(node, arg);
         --node->busy;
@@ -11416,11 +11417,12 @@ struct TESContainer {
     void* vtbl;
     ContainerObject** pContainerObjectsA;
     uint32_t uiNumContainerObjects;
+    uint32_t ForEachContainerObject(ContainerFunc& arFunc);
 };
 
-uint32_t TESContainer_ForEachContainerObject_lambda_1a84d0e7(TESContainer* self, ContainerFunc& arFunc) {
-    for (uint32_t i = 0; i < self->uiNumContainerObjects; ++i) {
-        ContainerObject* pObject = self->pContainerObjectsA[i];
+uint32_t TESContainer::ForEachContainerObject(ContainerFunc& arFunc) {
+    for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
+        ContainerObject* pObject = pContainerObjectsA[i];
         if (pObject) {
             uint32_t uiCount = pObject->iCount;
             BGSInventoryItem* pItem = arFunc.pItem;
@@ -11990,6 +11992,8 @@ class AIProcess {
 public:
     uint32_t f00;       // +0x00
     long refc;          // +0x04
+public:
+    int ForEachEquippedWeapon(void* arFunctor);
 };
 
 extern void* AIProcess_GetEquippedItemArrayLock(void*);
@@ -11997,16 +12001,16 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ffecb75a(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_4c0ecf2a(AIProcess* self, void* arFunctor)
+int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 {
     void* q = arFunctor;
     char c = '+';
-    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(self);
+    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(this);
     if (obj) {
         BSSpinLock_Lock(obj, 0);
     }
     int res;
-    void* t = AIProcess_GetEquippedItemArray(self);
+    void* t = AIProcess_GetEquippedItemArray(this);
     if (t) {
         void* pr[2] = { &c, &q };
         res = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ffecb75a(t, pr);

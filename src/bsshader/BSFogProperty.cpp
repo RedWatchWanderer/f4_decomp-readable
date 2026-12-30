@@ -91,12 +91,13 @@ struct BSFogProperty
 	char pad00[0x48];
 	float fStartDistance;
 	unsigned int fEndDistance;
+    void SetDepth(float afArg1);
 };
 
-void BSFogProperty_SetDepth(BSFogProperty* apThis, float afArg1)
+void BSFogProperty::SetDepth(float afArg1)
 {
-	apThis->fEndDistance = 0x48200000;
-	apThis->fStartDistance = (1.0f - (afArg1 * 0.83f)) * 163840.0f;
+	fEndDistance = 0x48200000;
+	fStartDistance = (1.0f - (afArg1 * 0.83f)) * 163840.0f;
 }
 }   // namespace ns_BSFogProperty_SetDepth
 

@@ -3018,6 +3018,7 @@ struct BufferedQuery
     uint8_t pad401[0x3ff];
     PairCollector* m_collector; // +0x800
     int m_size; // +0x808
+    void flush();
 };
 
 struct PairCollector
@@ -3027,12 +3028,12 @@ struct PairCollector
 };
 
 
-void hkcdSimdTreeUtils_BufferedQuery_flush(BufferedQuery* apArg1)
+void BufferedQuery::flush()
 {
-    if (apArg1->m_size > 0)
+    if (m_size > 0)
     {
-        apArg1->m_collector->vf1(apArg1, &apArg1->m400, apArg1->m_size);
-        apArg1->m_size = 0;
+        m_collector->vf1(this, &m400, m_size);
+        m_size = 0;
     }
 }
 }   // namespace ns_hkcdSimdTreeUtils_BufferedQuery_flush

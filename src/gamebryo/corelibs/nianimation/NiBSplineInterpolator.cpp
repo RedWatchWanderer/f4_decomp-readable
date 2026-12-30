@@ -32,6 +32,7 @@ struct NiBSplineInterpolator
     int m1c; // +0x1c
     NiBSplineData* m20; // +0x20
     void* m_spBasisData; // +0x28
+    void CopyMembers(Object2* apArg2, void* apArg3);
 };
 
 struct Object2
@@ -73,20 +74,20 @@ struct NiBSplineBasisData
 Object5* NiObject_CreateSharedClone(void*, void*);
 void* NiInterpolator_CopyMembers(void*, void*, void*);
 
-void NiBSplineInterpolator_CopyMembers(NiBSplineInterpolator* apArg1, Object2* apArg2, void* apArg3)
+void NiBSplineInterpolator::CopyMembers(Object2* apArg2, void* apArg3)
 {
-    NiInterpolator_CopyMembers(apArg1, apArg2, apArg3);
-    apArg2->m1c = apArg1->m1c;
-    (&apArg2->m18)[0] = apArg1->m18;
-    if ((void*)apArg2->m20 != (void*)apArg1->m20)
+    NiInterpolator_CopyMembers(this, apArg2, apArg3);
+    apArg2->m1c = m1c;
+    (&apArg2->m18)[0] = m18;
+    if ((void*)apArg2->m20 != (void*)m20)
     {
-        void* value4 = apArg1->m20;
+        void* value4 = m20;
         Object4* value5 = apArg2->m20;
-        if (apArg1->m20 != 0)
+        if (m20 != 0)
         {
-            void* value2 = apArg1->m20;
+            void* value2 = m20;
             void* value3 = apArg2->m20;
-            _InterlockedIncrement((long*)&apArg1->m20->m8);
+            _InterlockedIncrement((long*)&m20->m8);
             value4 = value2;
             value5 = (Object4*)value3;
         }
@@ -100,9 +101,9 @@ void NiBSplineInterpolator_CopyMembers(NiBSplineInterpolator* apArg1, Object2* a
             }
         }
     }
-    if (apArg1->m_spBasisData != 0)
+    if (m_spBasisData != 0)
     {
-        Object5* result3 = (Object5*)(NiObject_CreateSharedClone(apArg1->m_spBasisData, apArg3));
+        Object5* result3 = (Object5*)(NiObject_CreateSharedClone(m_spBasisData, apArg3));
         if ((void*)apArg2->m28 != (void*)result3)
         {
             NiBSplineBasisData* value9 = apArg2->m28;

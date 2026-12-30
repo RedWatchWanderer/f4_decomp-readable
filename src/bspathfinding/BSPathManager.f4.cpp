@@ -2523,6 +2523,7 @@ struct PathManagerImpl {
     uint64_t TaskCountLock;
     uint64_t m_oa8;
     BSSpinLock m_ob0;
+    void CompleteAllBackgroundPaths();
 };
 
 void PathManagerServer_WaitForCompletion(PathManagerImpl*, uint8_t);
@@ -2540,16 +2541,16 @@ struct LockGuard {
     }
 };
 
-void PathManagerImpl_CompleteAllBackgroundPaths(PathManagerImpl* pThis) {
-    LockGuard guard(&pThis->m_ob0);
-    if (pThis->eState == 0) {
-        pThis->Server_bOpen = 0;
-        SetEvent(pThis->Server_HaveWork);
-        PathManagerServer_WaitForCompletion(pThis, 1);
-        PathManagerImpl_ProcessTaskletMessages(pThis);
-        if (pThis->Server_bOpen == 0) {
-            ResetEvent(pThis->Server_WorkComplete);
-            pThis->Server_bOpen = 1;
+void PathManagerImpl::CompleteAllBackgroundPaths() {
+    LockGuard guard(&m_ob0);
+    if (eState == 0) {
+        Server_bOpen = 0;
+        SetEvent(Server_HaveWork);
+        PathManagerServer_WaitForCompletion(this, 1);
+        PathManagerImpl_ProcessTaskletMessages(this);
+        if (Server_bOpen == 0) {
+            ResetEvent(Server_WorkComplete);
+            Server_bOpen = 1;
         }
     }
 }

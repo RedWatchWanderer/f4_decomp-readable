@@ -867,6 +867,7 @@ struct hknpCharacterProxyInternals
     int m_userPlanes;
     uint8_t padf0[0x30];
     float m_maxSlopeCosine;
+    void createConstraintsFromManifold(float apArg2, Object2* apArg3);
 };
 
 struct Object2
@@ -885,10 +886,10 @@ void hkArrayUtil_reserve(void*, void*, void*, int, int);
 void hknpCharacterProxyInternals_createSurfaceConstraint(hknpCharacterProxyInternals*, void*, float, void*);
 void hknpCharacterProxyInternals_addMaxSlopePlane(void*, float, void*, int, Object2*);
 
-void hknpCharacterProxyInternals_createConstraintsFromManifold(hknpCharacterProxyInternals* apArg1, float apArg2, Object2* apArg3)
+void hknpCharacterProxyInternals::createConstraintsFromManifold(float apArg2, Object2* apArg3)
 {
     StackObj60 tmp;
-    int value = apArg1->m_manifold_m_size;
+    int value = m_manifold_m_size;
     int count = 0;
     __int64 offset = 0;
     (&apArg3->m8)[0] = value;
@@ -898,16 +899,16 @@ void hknpCharacterProxyInternals_createConstraintsFromManifold(hknpCharacterProx
         __int64 r14v = 0;
         do
         {
-            hknpCharacterProxyInternals_createSurfaceConstraint(apArg1, (uint8_t*)apArg1->m_manifold_m_data + r14v, apArg2, (uint8_t*)apArg3->m0 + r14v);
-            hknpCharacterProxyInternals_addMaxSlopePlane(&tmp, apArg1->m_maxSlopeCosine, &apArg1->md0, count, apArg3);
+            hknpCharacterProxyInternals_createSurfaceConstraint(this, (uint8_t*)m_manifold_m_data + r14v, apArg2, (uint8_t*)apArg3->m0 + r14v);
+            hknpCharacterProxyInternals_addMaxSlopePlane(&tmp, m_maxSlopeCosine, &md0, count, apArg3);
             count = count + 1;
             r14v = r14v + 0x40;
         } while (count < value);
         offset = r14v;
     }
-    if (((int)((apArg3->mc & 0x3fffffff) - apArg3->m8)) < apArg1->m_userPlanes && ((int)(apArg3->mc & 0x3fffffff)) < ((int)(apArg1->m_userPlanes + apArg3->m8)))
+    if (((int)((apArg3->mc & 0x3fffffff) - apArg3->m8)) < m_userPlanes && ((int)(apArg3->mc & 0x3fffffff)) < ((int)(m_userPlanes + apArg3->m8)))
     {
-        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, apArg3, (((int)(apArg1->m_userPlanes + apArg3->m8)) < ((int)((apArg3->mc & 0x3fffffff) + (apArg3->mc & 0x3fffffff))) ? (apArg3->mc & 0x3fffffff) + (apArg3->mc & 0x3fffffff) : apArg1->m_userPlanes + apArg3->m8), 0x40);
+        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, apArg3, (((int)(m_userPlanes + apArg3->m8)) < ((int)((apArg3->mc & 0x3fffffff) + (apArg3->mc & 0x3fffffff))) ? (apArg3->mc & 0x3fffffff) + (apArg3->mc & 0x3fffffff) : m_userPlanes + apArg3->m8), 0x40);
     }
 }
 }   // namespace ns_hknpCharacterProxyInternals_createConstraintsFromManifold

@@ -78,15 +78,16 @@ struct NiPSysGravityFieldModifier
 {
 	char pad00[0x50];
 	NiPoint3 m_kDirection;
+    void CopyMembers(unsigned __int64 auiArg1);
 };
 
 void NiPSysFieldModifier_CopyMembers();
 void NiPSysGravityFieldModifier_SetDirection(unsigned __int64, void*);
 
-void NiPSysGravityFieldModifier_CopyMembers(NiPSysGravityFieldModifier* apThis, unsigned __int64 auiArg1)
+void NiPSysGravityFieldModifier::CopyMembers(unsigned __int64 auiArg1)
 {
 	NiPSysFieldModifier_CopyMembers();
-	NiPSysGravityFieldModifier_SetDirection(auiArg1, &apThis->m_kDirection);
+	NiPSysGravityFieldModifier_SetDirection(auiArg1, &m_kDirection);
 }
 }   // namespace ns_NiPSysGravityFieldModifier_CopyMembers
 

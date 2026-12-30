@@ -453,6 +453,7 @@ struct Renderer
     unsigned char m59; // +0x59
     uint8_t pad5a[0x26];
     Object3* m80; // +0x80
+    void MainScreen_SetScreenAttached3D(NiAVObject* apArg2);
 };
 
 struct NiAVObject
@@ -476,20 +477,20 @@ struct Flag
 
 void BSVisit_TraverseScenegraphNodes_lambda_e1396b87(void*, void*);
 
-void Interface3D_Renderer_MainScreen_SetScreenAttached3D(Renderer* apArg1, NiAVObject* apArg2)
+void Renderer::MainScreen_SetScreenAttached3D(NiAVObject* apArg2)
 {
-    Object3* value2 = apArg1->m80;
+    Object3* value2 = m80;
     if ((void*)value2 != (void*)apArg2)
     {
         if (apArg2 != 0)
             _InterlockedIncrement((long*)&apArg2->m_uiRefCount);
-        apArg1->m80 = (Object3*)apArg2;
+        m80 = (Object3*)apArg2;
         if (value2 != 0 && _InterlockedDecrement((long*)&value2->m8) == 0)
             value2->unk8();
     }
     Flag tmp = Flag();
     BSVisit_TraverseScenegraphNodes_lambda_e1396b87(apArg2, &tmp);
-    apArg1->m59 = 1;
+    m59 = 1;
 }
 }   // namespace ns_Interface3D_Renderer_MainScreen_SetScreenAttached3D
 
@@ -901,15 +902,16 @@ namespace ns_Interface3D_Renderer_Offscreen_GetRenderTargetWidth {
 struct Renderer {
     char unk00[0x68];
     uint32_t selector;  // 68
+    uint32_t Offscreen_GetRenderTargetWidth() const;
 };
 
 extern uint32_t BSGraphics_gState_uiScreenWidth;  // the value used when the selector is set
 extern uint32_t uPipboyTargetWidth_uValue_str;  // the value used when it is clear
 
 // src: reasoned name (one instance of a template). Picks one of two global values by the selector.
-uint32_t Interface3D_Renderer_Offscreen_GetRenderTargetWidth(const Renderer* object)
+uint32_t Renderer::Offscreen_GetRenderTargetWidth() const
 {
-    return object->selector == 0 ? uPipboyTargetWidth_uValue_str : BSGraphics_gState_uiScreenWidth;
+    return selector == 0 ? uPipboyTargetWidth_uValue_str : BSGraphics_gState_uiScreenWidth;
 }
 }   // namespace ns_Interface3D_Renderer_Offscreen_GetRenderTargetWidth
 
@@ -919,15 +921,16 @@ namespace ns_Interface3D_Renderer_Offscreen_GetRenderTargetHeight {
 struct Renderer {
     char unk00[0x68];
     uint32_t selector;  // 68
+    uint32_t Offscreen_GetRenderTargetHeight() const;
 };
 
 extern uint32_t BSGraphics_gState_uiScreenHeight;  // the value used when the selector is set
 extern uint32_t uPipboyTargetHeight_uValue_str;  // the value used when it is clear
 
 // src: reasoned name (one instance of a template). Picks one of two global values by the selector.
-uint32_t Interface3D_Renderer_Offscreen_GetRenderTargetHeight(const Renderer* object)
+uint32_t Renderer::Offscreen_GetRenderTargetHeight() const
 {
-    return object->selector == 0 ? uPipboyTargetHeight_uValue_str : BSGraphics_gState_uiScreenHeight;
+    return selector == 0 ? uPipboyTargetHeight_uValue_str : BSGraphics_gState_uiScreenHeight;
 }
 }   // namespace ns_Interface3D_Renderer_Offscreen_GetRenderTargetHeight
 
@@ -940,16 +943,17 @@ struct Renderer {
     char unk070[0x1a0];
     void* first;       // 210
     void* second;      // 218
+    void Offscreen_SetDisplayMode(uint32_t id, const void* first, const void* second);
 };
 
 void BSFixedString_operator_shl(void* string, const void* text);  // assigns the string
 
 // src: reasoned name. Stores the id and assigns both strings.
-void Interface3D_Renderer_Offscreen_SetDisplayMode(Renderer* object, uint32_t id, const void* first, const void* second)
+void Renderer::Offscreen_SetDisplayMode(uint32_t id, const void* first, const void* second)
 {
-    object->id = id;
-    BSFixedString_operator_shl(&object->first, first);
-    BSFixedString_operator_shl(&object->second, second);
+    this->id = id;
+    BSFixedString_operator_shl(&this->first, first);
+    BSFixedString_operator_shl(&this->second, second);
 }
 }   // namespace ns_Interface3D_Renderer_Offscreen_SetDisplayMode
 
@@ -986,6 +990,7 @@ struct Renderer {
     uint8_t offscreen3DDirty;
     uint8_t pad5b[0x2d];
     NiAVObject* offscreen3D;
+    void Offscreen_Set3D(NiAVObject* ap3D);
 };
 
 // one byte option block, value initialized by the caller
@@ -997,17 +1002,17 @@ struct UpdateOptions {
 void VatsEffectControl_ClearTargets();
 void BSVisit_TraverseScenegraphNodes_lambda_e1396b87(NiAVObject* object, UpdateOptions* options);
 
-void Interface3D_Renderer_Offscreen_Set3D(Renderer* renderer, NiAVObject* ap3D)
+void Renderer::Offscreen_Set3D(NiAVObject* ap3D)
 {
     VatsEffectControl_ClearTargets();
 
-    NiAVObject* previous = renderer->offscreen3D;
+    NiAVObject* previous = offscreen3D;
     if (previous != ap3D)
     {
         if (ap3D != 0)
             _InterlockedIncrement(&ap3D->m_uiRefCount);
 
-        renderer->offscreen3D = ap3D;
+        offscreen3D = ap3D;
 
         if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
             previous->DeleteThis();
@@ -1016,7 +1021,7 @@ void Interface3D_Renderer_Offscreen_Set3D(Renderer* renderer, NiAVObject* ap3D)
     UpdateOptions options = UpdateOptions();
     BSVisit_TraverseScenegraphNodes_lambda_e1396b87(ap3D, &options);
 
-    renderer->offscreen3DDirty = 1;
+    offscreen3DDirty = 1;
 }
 }   // namespace ns_Interface3D_Renderer_Offscreen_Set3D
 
@@ -1172,6 +1177,7 @@ struct Renderer
     uint8_t pad68[0x48];
     void* pHighlightedElement;
     bool bHighlightOffscreen;
+    void Highlight_SetElement(void* ap3D, bool abOffscreen);
 };
 
 struct VatsEffectTarget
@@ -1201,12 +1207,12 @@ static __forceinline void Help_1(VatsEffectTarget*& old)
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, old, 0);
         }
     }
-void Interface3D_Renderer_Highlight_SetElement(Renderer* apThis, void* ap3D, bool abOffscreen)
+void Renderer::Highlight_SetElement(void* ap3D, bool abOffscreen)
 {
     void* highlightedElement = ap3D;
-    (&apThis->pHighlightedElement)[0] = ap3D;
-    (&apThis->bHighlightOffscreen)[0] = abOffscreen;
-    if ((&apThis->highlightfx)[0] != 1 || !abOffscreen)
+    (&pHighlightedElement)[0] = ap3D;
+    (&bHighlightOffscreen)[0] = abOffscreen;
+    if ((&highlightfx)[0] != 1 || !abOffscreen)
         return;
 
     VatsEffectControl_ClearTargets();
@@ -3241,16 +3247,17 @@ struct Renderer
     uint32_t otherCount;
     uint32_t unk2c;
     void* unk30;
+    void ClearFXInfoArrays();
 };
 
-void Interface3D_Renderer_ClearFXInfoArrays(Renderer* self)
+void Renderer::ClearFXInfoArrays()
 {
-    ScopedLock lock((void*)&self->unk30);
+    ScopedLock lock((void*)&unk30);
 
-    if (self->data != 0)
-        self->count = 0;
-    if (self->other != 0)
-        self->otherCount = 0;
+    if (data != 0)
+        count = 0;
+    if (other != 0)
+        otherCount = 0;
 }
 }   // namespace ns_Interface3D_Renderer_ClearFXInfoArrays
 

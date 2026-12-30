@@ -42,15 +42,16 @@ struct BGSDirectionalAmbientLightingColors
     void* second;       // 0x08
     void* third;        // 0x10
     uint32_t value;     // 0x18
+    void Copy(const BGSDirectionalAmbientLightingColors* source);
 };
 
 // Copies the record.
-void BGSDirectionalAmbientLightingColors_Copy(BGSDirectionalAmbientLightingColors* destination, const BGSDirectionalAmbientLightingColors* source)
+void BGSDirectionalAmbientLightingColors::Copy(const BGSDirectionalAmbientLightingColors* source)
 {
-    destination->first = source->first;
-    destination->second = source->second;
-    destination->third = source->third;
-    destination->value = source->value;
+    first = source->first;
+    second = source->second;
+    third = source->third;
+    value = source->value;
 }
 
 // @f4 0x14018b540

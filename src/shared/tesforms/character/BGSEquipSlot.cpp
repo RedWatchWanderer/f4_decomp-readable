@@ -1315,6 +1315,7 @@ struct BGSEquipSlot
     SlotArray ParentSlotA;
     uint32_t uiFlags;
     void* pConditionActorValue;
+    ForEachResult ForEachBaseSlot(void const* apFunctor) const;
 };
 
 struct Functor
@@ -1324,12 +1325,12 @@ struct Functor
 
 ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_f27a9df2_lambda_c9b743fe(BGSEquipSlot* apSlot, Functor* apFunctor1, void const* apFunctor2);
 
-ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_c9b743fe(BGSEquipSlot const* apThis, void const* apFunctor)
+ForEachResult BGSEquipSlot::ForEachBaseSlot(void const* apFunctor) const
 {
     Functor kFunctor = {};
-    if (apThis->ParentSlotA.uiSize != 0)
+    if (ParentSlotA.uiSize != 0)
     {
-        const SlotArray* pArray = &apThis->ParentSlotA;
+        const SlotArray* pArray = &ParentSlotA;
         ForEachResult eResult = kContinue;
         BGSEquipSlot* const* pBegin = 0;
         if (pArray->uiSize)
@@ -1347,7 +1348,7 @@ ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_c9b743fe(BGSEquipSlot const* a
         }
         return eResult;
     }
-    bool bFlag = (apThis->uiFlags >> 2) & 1;
+    bool bFlag = (uiFlags >> 2) & 1;
     return (ForEachResult)!bFlag;
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_c9b743fe
@@ -1377,6 +1378,7 @@ struct BGSEquipSlot
     SlotArray ParentSlotA;
     uint32_t uiFlags;
     void* pConditionActorValue;
+    ForEachResult ForEachBaseSlot(void const* apFunctor) const;
 };
 
 struct Functor
@@ -1386,12 +1388,12 @@ struct Functor
 
 ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6(BGSEquipSlot* apSlot, Functor* apFunctor, void const* apOuter);
 
-ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_ca0843d6(BGSEquipSlot const* apThis, void const* apFunctor)
+ForEachResult BGSEquipSlot::ForEachBaseSlot(void const* apFunctor) const
 {
     Functor kFunctor = {};
-    if (apThis->ParentSlotA.uiSize != 0)
+    if (ParentSlotA.uiSize != 0)
     {
-        const SlotArray* pArray = &apThis->ParentSlotA;
+        const SlotArray* pArray = &ParentSlotA;
         ForEachResult eResult = kContinue;
         BGSEquipSlot* const* pBegin = 0;
         if (pArray->uiSize)

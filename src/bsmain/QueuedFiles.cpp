@@ -16,9 +16,10 @@ namespace ns_QueuedFile_GetChildCount {
 struct QueuedFile {
     char m_pad_0x0[0x50];
     char* m_value;
+    int GetChildCount();
 };
 
-int QueuedFile_GetChildCount(QueuedFile* self) { return self->m_value ? *(int*)(self->m_value + 0x38) : 0; }
+int QueuedFile::GetChildCount() { return m_value ? *(int*)(m_value + 0x38) : 0; }
 }   // namespace ns_QueuedFile_GetChildCount
 
 // @f4 0x141ca7d20
@@ -57,14 +58,15 @@ namespace ns_QueuedFile_QQueueing {
 struct QueuedFile {
     uint8_t unknown00[0x58];   // +0x00  the rest of the object, untouched here
     volatile uint32_t state;   // +0x58  the state itself, changed while readers are looking
+    bool QQueueing();
 };
 
 // Whether the object is currently in the one state this question is about. The state takes more
 // than one value; anything else, including a change that lands between the read and the answer,
 // counts as no.
-bool QueuedFile_QQueueing(QueuedFile* self)
+bool QueuedFile::QQueueing()
 {
-    return self->state == 1;
+    return state == 1;
 }
 }   // namespace ns_QueuedFile_QQueueing
 
@@ -492,15 +494,16 @@ struct QueuedChildren {
 struct QueuedFile {
     char unk00[0x50];
     QueuedChildren* pChildren;  // 50
+    void NotifyChildFinished();
 };
 
 void QueuedFile_CheckFinished(QueuedFile* object);
 
 // src: reasoned; counts one more job, then QueuedFile_CheckFinished. Name unknown.
-void QueuedFile_NotifyChildFinished(QueuedFile* object)
+void QueuedFile::NotifyChildFinished()
 {
-    _InterlockedIncrement(&object->pChildren->count);
-    QueuedFile_CheckFinished(object);
+    _InterlockedIncrement(&pChildren->count);
+    QueuedFile_CheckFinished(this);
 }
 }   // namespace ns_QueuedFile_NotifyChildFinished
 
@@ -513,12 +516,13 @@ struct QueuedChildren {
 struct QueuedFile {
     char unk00[0x50];
     QueuedChildren* pChildren;  // 50
+    unsigned int GetChildCountFinished() const;
 };
 
 // src: reasoned; the counter value, or 0 without a counter. Name unknown.
-unsigned int QueuedFile_GetChildCountFinished(const QueuedFile* object)
+unsigned int QueuedFile::GetChildCountFinished() const
 {
-    QueuedChildren* counter = object->pChildren;
+    QueuedChildren* counter = pChildren;
     if (counter) {
         return counter->iNumChildrenFinished;
     }

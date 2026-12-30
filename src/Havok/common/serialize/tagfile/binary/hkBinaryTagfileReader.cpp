@@ -1463,6 +1463,7 @@ struct hkDataArrayImpl;
 struct hkDataArray
 {
     hkDataArrayImpl* m_impl; // +0x0
+    void* asStridedBasicArray(void* apArg2);
 };
 
 struct hkDataArrayImpl
@@ -1479,9 +1480,9 @@ struct hkDataArrayImpl
 };
 
 
-void* hkDataArray_asStridedBasicArray(hkDataArray* apArg1, void* apArg2)
+void* hkDataArray::asStridedBasicArray(void* apArg2)
 {
-    apArg1->m_impl->vf8(apArg2);
+    m_impl->vf8(apArg2);
     return apArg2;
 }
 }   // namespace ns_hkDataArray_asStridedBasicArray
@@ -1537,18 +1538,19 @@ struct ForwardReferences {
     hkDataObject_Value* m_objectRefs_m_data;
     uint32_t m_objectRefs_m_size;
     uint32_t m_objectRefs_m_capacityAndFlags;
+    void assign(void** arg);
 };
 
-void Reader_ForwardReferences_assign(ForwardReferences* container, void** arg)
+void ForwardReferences::assign(void** arg)
 {
-    for (int i = 0; i < (int)container->m_arrayRefs_m_size; ++i) {
-        hkDataArray_Value* entry = &container->m_arrayRefs_m_data[i];
+    for (int i = 0; i < (int)m_arrayRefs_m_size; ++i) {
+        hkDataArray_Value* entry = &m_arrayRefs_m_data[i];
         Object* object = (Object*)entry->m_impl;
         object->vtable->unkb0(object, entry->m_index, *arg);
     }
 
-    for (int i = 0; i < (int)container->m_objectRefs_m_size; ++i) {
-        hkDataObject_Value* entry = &container->m_objectRefs_m_data[i];
+    for (int i = 0; i < (int)m_objectRefs_m_size; ++i) {
+        hkDataObject_Value* entry = &m_objectRefs_m_data[i];
         Object* object = (Object*)entry->m_impl;
         object->vtable->unkb8(object, entry->m_handle, *arg);
     }
@@ -2071,12 +2073,14 @@ public:
     uint8_t m_byteSwap;
 
     void readArrayGeneric(void* data, int count, int elementSize);
+public:
+    int read32();
 };
 
-int hkIArchive_read32(hkIArchive* archive)
+int hkIArchive::read32()
 {
     int t;
-    archive->readArrayGeneric(&t, 4, 1);
+    readArrayGeneric(&t, 4, 1);
     return t;
 }
 }   // namespace ns_hkIArchive_read32
@@ -2384,23 +2388,24 @@ struct ForwardReferences
     hkDataArray_Value* m_arrayRefs_m_data;
     int32_t m_arrayRefs_m_size;
     int32_t m_arrayRefs_m_capacityAndFlags;
+    void remember(const hkDataArray_Value* source);
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
 void hkArrayUtil_reserveMore(unsigned char* allocator, ForwardReferences* array, int entrySize);
 
-void Reader_ForwardReferences_remember_hkDataArray_Value(ForwardReferences* array, const hkDataArray_Value* source)
+void ForwardReferences::remember(const hkDataArray_Value* source)
 {
-    if (array->m_arrayRefs_m_size == (array->m_arrayRefs_m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(hkDataArray_Value));
-    hkDataArray_Value* entry = array->m_arrayRefs_m_data + array->m_arrayRefs_m_size;
+    if (m_arrayRefs_m_size == (m_arrayRefs_m_capacityAndFlags & 0x3fffffff))
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkDataArray_Value));
+    hkDataArray_Value* entry = m_arrayRefs_m_data + m_arrayRefs_m_size;
     if (entry != nullptr)
     {
         entry->m_impl = source->m_impl;
         entry->unknown008 = source->unknown008;
     }
-    array->m_arrayRefs_m_size++;
+    m_arrayRefs_m_size++;
 }
 }   // namespace ns_Reader_ForwardReferences_remember_hkDataArray_Value
 
@@ -2426,14 +2431,15 @@ struct ForwardReferences
     uint64_t m_arrayRefs_m_data;
     uint64_t unk08;
     PairArray m_objectRefs;
+    void remember(const hkDataObject_Value* entry);
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-void Reader_ForwardReferences_remember_hkDataObject_Value(ForwardReferences* owner, const hkDataObject_Value* entry)
+void ForwardReferences::remember(const hkDataObject_Value* entry)
 {
-    PairArray* array = &owner->m_objectRefs;
+    PairArray* array = &m_objectRefs;
 
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 0x10);

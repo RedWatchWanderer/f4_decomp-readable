@@ -48,17 +48,18 @@ struct hkbFootIkDriverInfo : public hkReferencedObject
     };
 
     hkArray<Leg, hkContainerHeapAllocator> m_legs; // 0x10
+    bool isValid(const hkaSkeleton* skeleton, hkStringPtr& errorString) const;
 };
 
 // Checks that every configured leg is complete, unique, has a normalized knee axis, sane ankle height
 // limits and a bone chain that runs ankle -> knee -> hip inside the skeleton.
 // src: PC_PDB_2019 0x1418cb0f0
-bool hkbFootIkDriverInfo_isValid(const hkbFootIkDriverInfo* self, const hkaSkeleton* skeleton, hkStringPtr& errorString)
+bool hkbFootIkDriverInfo::isValid(const hkaSkeleton* skeleton, hkStringPtr& errorString) const
 {
-    const __int64 numLegs = self->m_legs.getSize();
+    const __int64 numLegs = m_legs.getSize();
     for (__int64 legIndex = 0; legIndex < numLegs; ++legIndex)
     {
-        const hkbFootIkDriverInfo::Leg& leg = self->m_legs.begin()[legIndex];
+        const hkbFootIkDriverInfo::Leg& leg = m_legs.begin()[legIndex];
         if (leg.m_ankleIndex < 0 || leg.m_kneeIndex < 0 || leg.m_hipIndex < 0)
         {
             errorString = "You must specify the three bones for each leg.";

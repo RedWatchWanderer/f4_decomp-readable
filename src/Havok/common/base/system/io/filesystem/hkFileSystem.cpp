@@ -645,6 +645,7 @@ struct DirectoryListing
     void* m0; // +0x0
     int m_entries_m_size; // +0x8
     int m_entries_m_capacityAndFlags; // +0xc
+    void addEntry(Entry* apArg2);
 };
 
 struct Entry
@@ -671,16 +672,16 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkStringPtr_ctor_2(void*, void*);
 void hkArrayUtil_reserveMore(void*, DirectoryListing*, int);
 
-void hkFileSystem_DirectoryListing_addEntry(DirectoryListing* apArg1, Entry* apArg2)
+void DirectoryListing::addEntry(Entry* apArg2)
 {
-    if (apArg1->m_entries_m_size == (apArg1->m_entries_m_capacityAndFlags & 0x3fffffff))
+    if (m_entries_m_size == (m_entries_m_capacityAndFlags & 0x3fffffff))
     {
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, apArg1, 0x28);
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, this, 0x28);
     }
-    Object3* value4 = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m_entries_m_size * 40);
-    if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m_entries_m_size * 40) != 0)
+    Object3* value4 = (Object3*)((uint8_t*)m0 + (__int64)m_entries_m_size * 40);
+    if (((uint8_t*)m0 + (__int64)m_entries_m_size * 40) != 0)
     {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m_entries_m_size * 40);
+        Object3* sub = (Object3*)((uint8_t*)m0 + (__int64)m_entries_m_size * 40);
         sub->m0 = apArg2->m0;
         hkStringPtr_ctor_2(&sub->m8, &apArg2->m8);
         sub->m10 = apArg2->m10;
@@ -688,7 +689,7 @@ void hkFileSystem_DirectoryListing_addEntry(DirectoryListing* apArg1, Entry* apA
         sub->m20 = apArg2->m20;
         value4 = sub;
     }
-    ++apArg1->m_entries_m_size;
+    ++m_entries_m_size;
 }
 }   // namespace ns_hkFileSystem_DirectoryListing_addEntry
 

@@ -261,6 +261,7 @@ struct LoadTaskData
 {
     uint8_t pad0[0xf8];
     LoadUpdateSync* mf8; // +0xf8
+    void NotifyFrameUpdated();
 };
 
 struct LoadUpdateSync
@@ -275,14 +276,14 @@ void Scaleform_Mutex_DoLock(void*);
 void Scaleform_WaitCondition_NotifyAll(void*);
 void Scaleform_Mutex_Unlock(void*);
 
-void Scaleform_GFx_MovieDataDef_LoadTaskData_NotifyFrameUpdated(LoadTaskData* apArg1)
+void LoadTaskData::NotifyFrameUpdated()
 {
-    void* value2 = apArg1->mf8;
-    if (apArg1->mf8 != 0)
+    void* value2 = mf8;
+    if (mf8 != 0)
     {
-        LoadUpdateSync* value = apArg1->mf8;
-        Scaleform_Mutex_DoLock(&apArg1->mf8->m10);
-        Scaleform_WaitCondition_NotifyAll(&apArg1->mf8->m38);
+        LoadUpdateSync* value = mf8;
+        Scaleform_Mutex_DoLock(&mf8->m10);
+        Scaleform_WaitCondition_NotifyAll(&mf8->m38);
         Scaleform_Mutex_Unlock(&value->m10);
         value2 = value;
     }
@@ -368,22 +369,23 @@ struct BindTaskData {
     int32_t flagsE0;
     uint8_t unkE4[0x14];
     uint8_t flagF8;
+    void OnMovieDefRelease();
 };
 
-void Scaleform_GFx_MovieDefImpl_BindTaskData_OnMovieDefRelease(BindTaskData* object)
+void BindTaskData::OnMovieDefRelease()
 {
-    imp_EnterCriticalSection(&object->cs48);
-    object->unk78 = 0;
-    imp_LeaveCriticalSection(&object->cs48);
+    imp_EnterCriticalSection(&cs48);
+    unk78 = 0;
+    imp_LeaveCriticalSection(&cs48);
 
-    imp_EnterCriticalSection(&object->cs98);
-    object->unk20 = 0;
-    imp_LeaveCriticalSection(&object->cs98);
+    imp_EnterCriticalSection(&cs98);
+    unk20 = 0;
+    imp_LeaveCriticalSection(&cs98);
 
-    if ((object->flagsE0 & 0xf) <= 1)
-        object->flagF8 = 1;
+    if ((flagsE0 & 0xf) <= 1)
+        flagF8 = 1;
 
-    MovieDataDef* inner = object->unk18;
+    MovieDataDef* inner = unk18;
     void* target = inner->unk40;
     void* block = *(void**)((uint8_t*)target + 0xf8);
     if (block) {
@@ -3529,13 +3531,14 @@ struct BindTaskData
     uint8_t pad0[0xf0];
     int BindingFrame; // +0xf0
     int BytesLoaded; // +0xf4
+    void UpdateBindingFrame(int apArg2, int apArg3);
 };
 
 
-void Scaleform_GFx_MovieDefImpl_BindTaskData_UpdateBindingFrame(BindTaskData* apArg1, int apArg2, int apArg3)
+void BindTaskData::UpdateBindingFrame(int apArg2, int apArg3)
 {
-    apArg1->BytesLoaded = apArg3;
-    apArg1->BindingFrame = apArg2;
+    BytesLoaded = apArg3;
+    BindingFrame = apArg2;
 }
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_BindTaskData_UpdateBindingFrame
 

@@ -562,10 +562,11 @@ struct ClothInstanceArray {
 struct BSClothExtraData {
     uint8_t pad00[0x60];
     ClothInstanceArray instances;
+    void SetTargetLODLevel(uint32_t targetLODLevel);
 };
 
-void BSClothExtraData_SetTargetLODLevel(BSClothExtraData* extraData, uint32_t targetLODLevel) {
-    for (ClothInstance* instance : extraData->instances) {
+void BSClothExtraData::SetTargetLODLevel(uint32_t targetLODLevel) {
+    for (ClothInstance* instance : instances) {
         if (instance->simClothCount > 0) {
             instance->simCloths[0]->targetLODLevel = targetLODLevel;
         }

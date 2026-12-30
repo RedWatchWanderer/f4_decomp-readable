@@ -125,6 +125,7 @@ struct hkBlockStreamCommandWriter
 {
     uint8_t pad0[0x10];
     unsigned char m10;
+    void append(hkCommand* command);
 };
 
 struct Object3
@@ -143,9 +144,9 @@ struct Object4
 
 void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Object3*, hkCommand*);
 
-void hkBlockStreamCommandWriter_append(hkBlockStreamCommandWriter* apThis, hkCommand* command)
+void hkBlockStreamCommandWriter::append(hkCommand* command)
 {
-    Object3* sub = (Object3*)&apThis->m10;
+    Object3* sub = (Object3*)&m10;
     void* value5;
     int value6;
     if (((int)(sub->m10 + (&command->m_sizePaddedTo16)[0])) <= 0xfe0)
@@ -221,12 +222,13 @@ public:
 
 struct hkPrimaryCommandDispatcher {
     Handler* handlers[1];
+    void* exec(const Message* message) const;
 };
 
 // src: reasoned; passes the message to slot 4 of the handler its kind selects. Name unknown.
-void* hkPrimaryCommandDispatcher_exec(const hkPrimaryCommandDispatcher* dispatcher, const Message* message)
+void* hkPrimaryCommandDispatcher::exec(const Message* message) const
 {
-    return dispatcher->handlers[message->kind]->Slot04(message);
+    return handlers[message->kind]->Slot04(message);
 }
 }   // namespace ns_hkPrimaryCommandDispatcher_exec
 
@@ -250,12 +252,13 @@ public:
 
 struct hkPrimaryCommandDispatcher {
     Handler* handlers[1];
+    void* print(const Message* message) const;
 };
 
 // src: reasoned; passes the message to slot 5 of the handler its kind selects. Name unknown.
-void* hkPrimaryCommandDispatcher_print(const hkPrimaryCommandDispatcher* dispatcher, const Message* message)
+void* hkPrimaryCommandDispatcher::print(const Message* message) const
 {
-    return dispatcher->handlers[message->kind]->Slot05(message);
+    return handlers[message->kind]->Slot05(message);
 }
 }   // namespace ns_hkPrimaryCommandDispatcher_print
 

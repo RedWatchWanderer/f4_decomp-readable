@@ -31,6 +31,7 @@ struct SkySound {
     char unk00[0x10];             // 00
     BF20SoundObject* pSoundForm;      // 10
     uint32_t eSoundType;               // 18
+    void Play(float volume);
 };
 
 // The settings that can silence sounds: a count at +0x1E0.
@@ -55,24 +56,24 @@ void BSSoundHandle_SetVolume(SkySound* handle, float volume);       // sets the 
 // src: reasoned name (plays a sound at a volume; the real name is not known yet).
 // Unless sounds are muted or off: makes sure the handle's sound is started and playing, then sets its volume when it
 // differs by more than 0.01.
-void SkySound_Play(SkySound* handle, float volume)
+void SkySound::Play(float volume)
 {
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->muteCount > 0 || TES_bLoadingMenuOpen) {
         return;
     }
-    const bool notReady = handle->eSoundType != 3;
-    if (handle->pSoundForm && !BSSoundHandle_IsValid(handle)) {
-        void* source = handle->pSoundForm ? reinterpret_cast<char*>(handle->pSoundForm) + 0x20 : NULL;
+    const bool notReady = eSoundType != 3;
+    if (pSoundForm && !BSSoundHandle_IsValid(this)) {
+        void* source = pSoundForm ? reinterpret_cast<char*>(pSoundForm) + 0x20 : NULL;
         const uint32_t flags = notReady ? 0x800 : 0;
-        BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), handle, source, 0.0f, flags, NULL);
+        BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), this, source, 0.0f, flags, NULL);
     }
-    if (!notReady || SkySound_HandleCheckTime(handle, 1000)) {
-        if (!BSSoundHandle_IsPlaying(handle)) {
-            BSSoundHandle_Play(handle);
+    if (!notReady || SkySound_HandleCheckTime(this, 1000)) {
+        if (!BSSoundHandle_IsPlaying(this)) {
+            BSSoundHandle_Play(this);
         }
     }
-    if (fabsf(BSSoundHandle_GetVolume(handle) - volume) > 0.01f) {
-        BSSoundHandle_SetVolume(handle, volume);
+    if (fabsf(BSSoundHandle_GetVolume(this) - volume) > 0.01f) {
+        BSSoundHandle_SetVolume(this, volume);
     }
 }
 }   // namespace ns_SkySound_Play

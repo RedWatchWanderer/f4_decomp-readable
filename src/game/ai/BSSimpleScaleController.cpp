@@ -261,13 +261,14 @@ namespace ns_NiTimeController_SetField {
 struct NiTimeController {
     char unk00[0x10];
     unsigned short m_uFlags;  // 10
+    NiTimeController* SetField(unsigned short value, unsigned short mask, unsigned char shift);
 };
 
 // src: reasoned; replaces the masked bits of the +0x10 flags with value << shift, returning the object. Name unknown.
-NiTimeController* NiTimeController_SetField(NiTimeController* object, unsigned short value, unsigned short mask, unsigned char shift)
+NiTimeController* NiTimeController::SetField(unsigned short value, unsigned short mask, unsigned char shift)
 {
-    object->m_uFlags = (value << shift) | (object->m_uFlags & ~mask);
-    return object;
+    m_uFlags = (value << shift) | (m_uFlags & ~mask);
+    return this;
 }
 }   // namespace ns_NiTimeController_SetField
 

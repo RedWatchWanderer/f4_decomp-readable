@@ -150,9 +150,11 @@ extern "C" float real_3f800000;
 extern "C" TESObjectCELL* TES_GetGridCellCell(void* self, int x, int y);
 extern "C" TESObjectLAND* TESObjectCELL_GetLand(TESObjectCELL* self);
 extern "C" BSGeometry* TESObjectLAND_GetGeometry_NiPoint3(TESObjectLAND* self, const NiPoint3& coord);
-struct TES { uint8_t pad[312]; };
+    struct TES { uint8_t pad[312];
+    BSGeometry* GetLandGeometry(const NiPoint3& coord);
+};
 
-BSGeometry* TES_GetLandGeometry(TES* self, const NiPoint3& coord)
+BSGeometry* TES::GetLandGeometry(const NiPoint3& coord)
 {
     float fx = coord.x;
     float tx = (float)(int)fx;
@@ -166,7 +168,7 @@ BSGeometry* TES_GetLandGeometry(TES* self, const NiPoint3& coord)
     int iy;
     if (fracy >= 0.0f) iy = (int)ty; else iy = (int)(ty - real_3f800000);
     int cy = iy >> 12;
-    TESObjectCELL* cell = TES_GetGridCellCell(self, cx, cy);
+    TESObjectCELL* cell = TES_GetGridCellCell(this, cx, cy);
     if (!cell) goto done;
     uint32_t k = cell->kind;
     if (k < 3 || k > 8) goto done;

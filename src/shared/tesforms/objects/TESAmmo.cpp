@@ -2750,9 +2750,10 @@ namespace ns_TESAmmo_GetProjectile {
 struct TESAmmo {
     char m_pad_0x0[0x160];
     void* data_pProjectile;
+    void* GetProjectile();
 };
 
-void* TESAmmo_GetProjectile(TESAmmo* self) { return self->data_pProjectile; }
+void* TESAmmo::GetProjectile() { return data_pProjectile; }
 }   // namespace ns_TESAmmo_GetProjectile
 
 // @f4 0x14030e830
@@ -2760,10 +2761,11 @@ namespace ns_TESAmmo_HasCountBased3D {
 struct TESAmmo {
     char pad[0x16c];
     uint8_t a:2; uint8_t b:1; uint8_t c:5;
+    uint8_t HasCountBased3D();
 };
-uint8_t TESAmmo_HasCountBased3D(TESAmmo* self)
+uint8_t TESAmmo::HasCountBased3D()
 {
-    return self->b;
+    return b;
 }
 }   // namespace ns_TESAmmo_HasCountBased3D
 
@@ -2804,9 +2806,10 @@ namespace ns_TESAmmo_SetProjectile {
 struct TESAmmo {
     char m_pad_0x0[0x160];
     void* data_pProjectile;
+    void SetProjectile(void* v);
 };
 
-void TESAmmo_SetProjectile(TESAmmo* self, void* v) { self->data_pProjectile = v; }
+void TESAmmo::SetProjectile(void* v) { data_pProjectile = v; }
 }   // namespace ns_TESAmmo_SetProjectile
 
 // @f4 0x14030e8d0

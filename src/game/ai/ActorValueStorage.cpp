@@ -634,6 +634,7 @@ struct ActorValueStorage
     uint64_t ModifiersA_pBuffer;       // 0x18
     uint8_t m_auGap20[0x10];
     BSReadWriteLock m_kLock;   // 0x30
+    void LoadGame(void* context);
 };
 
 // Saves and restores the thread heap flag.  src: reasoned name
@@ -665,13 +666,13 @@ struct WriteLockGuard
 };
 
 // src: reasoned name — rebuilds a cache under the write lock.
-void ActorValueStorage_LoadGame(ActorValueStorage* self, void* context)
+void ActorValueStorage::LoadGame(void* context)
 {
     ThreadFlagGuard flag(0x65);
-    WriteLockGuard lock(&self->m_kLock);
+    WriteLockGuard lock(&m_kLock);
 
-    LoadActorValueData_float(context, self);
-    LoadActorValueData_Modifiers(context, &self->ModifiersA_pBuffer);
+    LoadActorValueData_float(context, this);
+    LoadActorValueData_Modifiers(context, &ModifiersA_pBuffer);
 }
 }   // namespace ns_ActorValueStorage_LoadGame
 

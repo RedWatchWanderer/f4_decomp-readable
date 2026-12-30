@@ -290,17 +290,18 @@ struct Thread
 {
 	char pad00[0x50];
 	unsigned __int64 pData;
+    void Start(unsigned __int64 auiArg1);
 };
 
 extern char str_UnpackTrishapeThread[];
 void BSThread_Initialize(Thread*, unsigned int, void*);
 void BSThread_SetThreadPriority(Thread*, unsigned int);
 
-void BGSCombinedCellGeometryDB_Unpacker_Thread_Start(Thread* apThis, unsigned __int64 auiArg1)
+void Thread::Start(unsigned __int64 auiArg1)
 {
-	apThis->pData = auiArg1;
-	BSThread_Initialize(apThis, 0x10000, str_UnpackTrishapeThread);
-	BSThread_SetThreadPriority(apThis, 0);
+	pData = auiArg1;
+	BSThread_Initialize(this, 0x10000, str_UnpackTrishapeThread);
+	BSThread_SetThreadPriority(this, 0);
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_Unpacker_Thread_Start
 

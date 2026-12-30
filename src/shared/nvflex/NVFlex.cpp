@@ -1474,9 +1474,10 @@ namespace ns_BGSExplosion_GetForce {
 struct BGSExplosion {
     char m_pad_0x0[0x11c];
     float Data_fForce;
+    float GetForce();
 };
 
-float BGSExplosion_GetForce(BGSExplosion* self) { return self->Data_fForce; }
+float BGSExplosion::GetForce() { return Data_fForce; }
 }   // namespace ns_BGSExplosion_GetForce
 
 // @f4 0x14026a930
@@ -1484,9 +1485,10 @@ namespace ns_BGSProjectile_GetSpeed {
 struct BGSProjectile {
     char m_pad_0x0[0xc8];
     float Data_fSpeed;
+    float GetSpeed();
 };
 
-float BGSProjectile_GetSpeed(BGSProjectile* self) { return self->Data_fSpeed; }
+float BGSProjectile::GetSpeed() { return Data_fSpeed; }
 }   // namespace ns_BGSProjectile_GetSpeed
 
 // @f4 0x14026a940

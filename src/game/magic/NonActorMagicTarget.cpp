@@ -32,10 +32,11 @@ struct NonActorMagicTarget {
     uint64_t pPostUpdateDispelList;
     uint64_t unk28;
     void* pTargetObject;
+    void SetTargetStatsObject(void* value);
 };
 
-void NonActorMagicTarget_SetTargetStatsObject(NonActorMagicTarget* self, void* value) {
-    self->pTargetObject = value;
+void NonActorMagicTarget::SetTargetStatsObject(void* value) {
+    pTargetObject = value;
 }
 }   // namespace ns_NonActorMagicTarget_SetTargetStatsObject
 

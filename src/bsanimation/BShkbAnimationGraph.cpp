@@ -525,6 +525,7 @@ struct BShkbAnimationGraph
 	char pad00[0x1c8];
 	hkbCharacter CharacterInstance;
 	unsigned __int64 sphkbBehaviorGraph;
+    void VisitGraph(BShkbVisitor* apArg1);
 };
 
 class BShkbVisitor
@@ -537,10 +538,10 @@ public:
 
 void BSAnimGraphVisit_BShkbVisitor_SetCharacter(BShkbVisitor*, void*);
 
-void BShkbAnimationGraph_VisitGraph(BShkbAnimationGraph* apThis, BShkbVisitor* apArg1)
+void BShkbAnimationGraph::VisitGraph(BShkbVisitor* apArg1)
 {
-	BSAnimGraphVisit_BShkbVisitor_SetCharacter(apArg1, &apThis->CharacterInstance);
-	apArg1->V1(apThis->sphkbBehaviorGraph);
+	BSAnimGraphVisit_BShkbVisitor_SetCharacter(apArg1, &CharacterInstance);
+	apArg1->V1(sphkbBehaviorGraph);
 }
 }   // namespace ns_BShkbAnimationGraph_VisitGraph
 
@@ -594,6 +595,7 @@ struct BShkbAnimationGraph {
     PushedStateArray iStateQueueA;
     uint8_t unk328[0x9b];
     uint8_t bIsInLoad;
+    void PushiState(int stateId, int key, const hkbStateMachine* machine);
 };
 
 extern Object2 StateIDVariableNameSC;
@@ -602,16 +604,16 @@ bool BSTArray_Insert_BShkbAnimationGraph(PushedStateArray* array, uint32_t index
 bool BShkbAnimationGraph_SetWordVariableImplHelper_int(BShkbAnimationGraph* graph, const Object2& name, int value);
 void BSTEventSource_BSMovementDataChangedEvent_Notify(BSSpinLock* source, const MovementEvent& event);
 
-void BShkbAnimationGraph_PushiState(BShkbAnimationGraph* self, int stateId, int key, const hkbStateMachine* machine)
+void BShkbAnimationGraph::PushiState(int stateId, int key, const hkbStateMachine* machine)
 {
     int low = 0;
     int previousStateId;
-    if (self->iStateQueueA.count > 0)
-        previousStateId = stateData(&self->iStateQueueA)[0].stateId;
+    if (iStateQueueA.count > 0)
+        previousStateId = stateData(&iStateQueueA)[0].stateId;
     else
         previousStateId = 0;
 
-    PushedStateArray* states = &self->iStateQueueA;
+    PushedStateArray* states = &iStateQueueA;
 
     PushedState entry;
     entry.machine = machine;
@@ -644,12 +646,12 @@ void BShkbAnimationGraph_PushiState(BShkbAnimationGraph* self, int stateId, int 
     if (insertionIndex != -1)
         BSTArray_Insert_BShkbAnimationGraph(states, (uint32_t)insertionIndex, entry);
 
-    if (self->iStateQueueA.count == 1 || previousStateId != stateData(states)[0].stateId) {
+    if (iStateQueueA.count == 1 || previousStateId != stateData(states)[0].stateId) {
         int newStateId = stateData(states)[0].stateId;
-        BShkbAnimationGraph_SetWordVariableImplHelper_int(self, StateIDVariableNameSC, newStateId);
-        if (!self->bIsInLoad) {
+        BShkbAnimationGraph_SetWordVariableImplHelper_int(this, StateIDVariableNameSC, newStateId);
+        if (!bIsInLoad) {
             MovementEvent event;
-            BSTEventSource_BSMovementDataChangedEvent_Notify(&self->mLock, event);
+            BSTEventSource_BSMovementDataChangedEvent_Notify(&mLock, event);
         }
     }
 }
@@ -761,6 +763,7 @@ struct BShkbAnimationGraph
     int SpeedContourQueueA_iSize; // +0x348
     uint8_t pad34c[0x77];
     unsigned char bIsInLoad; // +0x3c3
+    void PopSpeedContour(void* apArg2, void* apArg3);
 };
 
 struct StackObj28
@@ -776,7 +779,7 @@ void BSTEventSource_BSMovementDataChangedEvent_Notify(void*, void*);
 void BSFixedString_ctor(void*);
 void BSFixedString_dtor(void*);
 
-void BShkbAnimationGraph_PopSpeedContour(BShkbAnimationGraph* apArg1, void* apArg2, void* apArg3)
+void BShkbAnimationGraph::PopSpeedContour(void* apArg2, void* apArg3)
 {
     // The queue functions access the identifier, name and flag as one record.
     struct ContourInfo {
@@ -791,18 +794,18 @@ void BShkbAnimationGraph_PopSpeedContour(BShkbAnimationGraph* apArg1, void* apAr
     SubgraphIdentifier_ctor_BSSubGraphDataTypes(tmp, apArg2, apArg3);
     BSFixedString_ctor(&nameAndFlag2);
     nameAndFlag2.m8 = 1;
-    if ((BShkbAnimationGraph_RemoveStateMachineFromContourQueue(apArg1, apArg2, apArg3, tmp)) != 0)
+    if ((BShkbAnimationGraph_RemoveStateMachineFromContourQueue(this, apArg2, apArg3, tmp)) != 0)
     {
-        if (apArg1->SpeedContourQueueA_iSize == 0)
+        if (SpeedContourQueueA_iSize == 0)
         {
             nameAndFlag2.m8 = 0;
-            BSTArray_Add_PushedSpeedContourInfo(&apArg1->m328, tmp);
+            BSTArray_Add_PushedSpeedContourInfo(&m328, tmp);
         }
         else
         {
-            if (apArg1->bIsInLoad == 0)
+            if (bIsInLoad == 0)
             {
-                BSTEventSource_BSMovementDataChangedEvent_Notify(&apArg1->mc0, &tmp3);
+                BSTEventSource_BSMovementDataChangedEvent_Notify(&mc0, &tmp3);
             }
         }
     }
@@ -823,14 +826,15 @@ struct BShkbAnimationGraph
     void* second;
     uint8_t unknown340[0x8];
     uint32_t SpeedContourQueueA_iSize;
+    bool GetCurrentSpeedContourData(void* out, void* destination);
 };
 
-bool BShkbAnimationGraph_GetCurrentSpeedContourData(BShkbAnimationGraph* object, void* out, void* destination)
+bool BShkbAnimationGraph::GetCurrentSpeedContourData(void* out, void* destination)
 {
-    bool active = object->SpeedContourQueueA_iSize != 0;
+    bool active = SpeedContourQueueA_iSize != 0;
     if (active)
     {
-        void* source = (object->flags & 0x80000000) != 0 ? &object->SpeedContourQueueA_ExtendedBuffer_Core_Buffer : object->SpeedContourQueueA_ExtendedBuffer_Core_Buffer;
+        void* source = (flags & 0x80000000) != 0 ? &SpeedContourQueueA_ExtendedBuffer_Core_Buffer : SpeedContourQueueA_ExtendedBuffer_Core_Buffer;
         *static_cast<void**>(out) = *static_cast<void**>(source);
         void* next = static_cast<uint8_t*>(source) + 8;
         BSFixedString_operator_assign(destination, next);
@@ -902,6 +906,7 @@ struct BShkbAnimationGraph {
     float fCurrentOutputWeight;
     uint8_t unk3b0[8];
     bhkWorld* pPhysicsWorld;
+    void BeforeWholePhysicsUpdate(void* workingMemory);
 };
 
 struct ThreadStorage {
@@ -922,13 +927,13 @@ void hkbContext_dtor(hkbContext* context);
 
 
 // src: PC_PDB_2019 0x14161c520
-void BShkbAnimationGraph_BeforeWholePhysicsUpdate(BShkbAnimationGraph* graph, void* workingMemory)
+void BShkbAnimationGraph::BeforeWholePhysicsUpdate(void* workingMemory)
 {
-    bhkWorld* physicsWorld = graph->pPhysicsWorld;
+    bhkWorld* physicsWorld = pPhysicsWorld;
     if (!physicsWorld)
         return;
 
-    hkbGeneratorOutput* output = graph->pOutput;
+    hkbGeneratorOutput* output = pOutput;
     if (!output || !IsOutputValid(output))
         return;
 
@@ -936,21 +941,21 @@ void BShkbAnimationGraph_BeforeWholePhysicsUpdate(BShkbAnimationGraph* graph, vo
     BShkbAutoScrapTracks scratch;
     hkbContext context;
 
-    hkbContext_ctor_hkbCharacter(&context, &graph->CharacterInstance, physicsWorld->spBehaviorInterface, 0);
-    BShkbAutoScrapTracks_ctor(&scratch, &graph->CharacterInstance, graph->sphkbBehaviorGraph, workingMemory);
+    hkbContext_ctor_hkbCharacter(&context, &CharacterInstance, physicsWorld->spBehaviorInterface, 0);
+    BShkbAutoScrapTracks_ctor(&scratch, &CharacterInstance, sphkbBehaviorGraph, workingMemory);
 
-    hkbGeneratorOutput* lastOutput = graph->pLastOutput;
+    hkbGeneratorOutput* lastOutput = pLastOutput;
     void* scratchPtr = scratch.pScrapTracks;
     blendedOutput.m_tracks = (Object *)(scratchPtr);
     blendedOutput.m_deleteTracks = 0;
 
     hkbGeneratorOutput* selected = output;
-    if (lastOutput && graph->pOutput && IsOutputValid(lastOutput) && IsOutputValid(graph->pOutput)) {
-        BShkbAnimationGraph_BlendPoses(graph, graph->fCurrentOutputWeight, blendedOutput, 0xffff);
+    if (lastOutput && pOutput && IsOutputValid(lastOutput) && IsOutputValid(pOutput)) {
+        BShkbAnimationGraph_BlendPoses(this, fCurrentOutputWeight, blendedOutput, 0xffff);
         selected = &blendedOutput;
     }
 
-    hkbRagdollDriver_driveToPose(graph->CharacterInstance_m_ragdollDriver, bhkWorld_fPhysicsUpdateTimeS, context, *selected);
+    hkbRagdollDriver_driveToPose(CharacterInstance_m_ragdollDriver, bhkWorld_fPhysicsUpdateTimeS, context, *selected);
 
     if (blendedOutput.m_deleteTracks) {
         void* held = blendedOutput.m_tracks;
@@ -978,6 +983,7 @@ struct BShkbAnimationGraph
 {
 	char pad00[0x208];
 	hkbRagdollDriver* CharacterInstance_m_ragdollDriver;
+    void PerformDeferredMove();
 };
 
 struct hkbRagdollDriver
@@ -988,11 +994,11 @@ struct hkbRagdollDriver
 
 void BShkbAnimationGraph_MoveCharacter();
 
-void BShkbAnimationGraph_PerformDeferredMove(BShkbAnimationGraph* apThis)
+void BShkbAnimationGraph::PerformDeferredMove()
 {
 	BShkbAnimationGraph_MoveCharacter();
-	hkbRagdollDriver* p2082 = apThis->CharacterInstance_m_ragdollDriver;
-	apThis->CharacterInstance_m_ragdollDriver->m_wroteTransformToCharacter = 0;
+	hkbRagdollDriver* p2082 = CharacterInstance_m_ragdollDriver;
+	CharacterInstance_m_ragdollDriver->m_wroteTransformToCharacter = 0;
 }
 }   // namespace ns_BShkbAnimationGraph_PerformDeferredMove
 
@@ -1388,8 +1394,10 @@ void BShkbAnimationGraph::BShkbAnimationGraph_ResetGeneratingInternals()
 
 // @f4 0x141620eb0
 namespace ns_BShkbAnimationGraph_GetProjectNameImpl {
-struct BShkbAnimationGraph { char m_pad[1]; };
-BShkbAnimationGraph* BShkbAnimationGraph_GetProjectNameImpl(BShkbAnimationGraph* self) { return (BShkbAnimationGraph*)(self + 0x360); }
+    struct BShkbAnimationGraph { char m_pad[1];
+    BShkbAnimationGraph* GetProjectNameImpl();
+};
+BShkbAnimationGraph* BShkbAnimationGraph::GetProjectNameImpl() { return (BShkbAnimationGraph*)(this + 0x360); }
 }   // namespace ns_BShkbAnimationGraph_GetProjectNameImpl
 
 // @f4 0x141621380
@@ -2414,9 +2422,10 @@ namespace ns_BShkbAnimationGraph_GetTargetImpl {
 struct BShkbAnimationGraph {
     char m_pad_0x0[0x388];
     void* spSkeletonRoot;
+    void* GetTargetImpl();
 };
 
-void* BShkbAnimationGraph_GetTargetImpl(BShkbAnimationGraph* self) { return self->spSkeletonRoot; }
+void* BShkbAnimationGraph::GetTargetImpl() { return spSkeletonRoot; }
 }   // namespace ns_BShkbAnimationGraph_GetTargetImpl
 
 // @f4 0x141622190
@@ -2693,12 +2702,13 @@ struct hkbGeneratorOutput {
 struct BShkbAnimationGraph {
     char unk000[0x1f8];
     hkbGeneratorOutput* CharacterInstance_m_generatorOutput;  // 1f8
+    bool GetRootTransformImpl(void* target) const;
 };
 
 // src: reasoned; HK2NINS_NiTransform on the target with the block data at its +0x14 offset; returns true. Name unknown.
-bool BShkbAnimationGraph_GetRootTransformImpl(const BShkbAnimationGraph* object, void* target)
+bool BShkbAnimationGraph::GetRootTransformImpl(void* target) const
 {
-    Tracks* block = object->CharacterInstance_m_generatorOutput->m_tracks;
+    Tracks* block = CharacterInstance_m_generatorOutput->m_tracks;
     HK2NINS_NiTransform(target, (char*)block + block->offset);
     return true;
 }

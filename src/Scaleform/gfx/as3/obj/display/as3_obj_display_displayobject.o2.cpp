@@ -13038,6 +13038,7 @@ struct Vector_uint
 {
     uint8_t pad0[0x28];
     Object2* m28; // +0x28
+    void* GetEnclosedClassTraits();
 };
 
 struct Object2
@@ -13053,9 +13054,9 @@ struct Object3
 };
 
 
-void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_GetEnclosedClassTraits(Vector_uint* apArg1)
+void* Vector_uint::GetEnclosedClassTraits()
 {
-    return apArg1->m28->m80->m208;
+    return m28->m80->m208;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_GetEnclosedClassTraits
 
@@ -13071,10 +13072,11 @@ struct ArrayBase
 {
     unsigned __int64 unk00;
     unsigned char value;
+    unsigned char GetFixed() const;
 };
-unsigned char Scaleform_GFx_AS3_ArrayBase_GetFixed(const ArrayBase* record)
+unsigned char ArrayBase::GetFixed() const
 {
-    return record->value;
+    return value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ArrayBase_GetFixed
 
@@ -13087,6 +13089,7 @@ struct Sprite
 {
     uint8_t pad0[0x110];
     Object2* m110; // +0x110
+    void GetFrameCount();
 };
 
 struct Object2
@@ -13105,9 +13108,9 @@ struct Object2
 };
 
 
-void Scaleform_GFx_Sprite_GetFrameCount(Sprite* apArg1)
+void Sprite::GetFrameCount()
 {
-    apArg1->m110->vf10();
+    m110->vf10();
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetFrameCount
 
@@ -13572,12 +13575,13 @@ struct DisplayObject
 {
     uint8_t pad0[0x58];
     void* m58; // +0x58
+    bool HasLoaderInfo();
 };
 
 
-bool Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_HasLoaderInfo(DisplayObject* apArg1)
+bool DisplayObject::HasLoaderInfo()
 {
-    return (apArg1->m58 != 0);
+    return (m58 != 0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_HasLoaderInfo
 
@@ -13720,10 +13724,11 @@ struct DrawableImage
     unsigned __int64 unk38;
     unsigned __int64 unk40;
     unsigned char Transparent;
+    unsigned char IsTransparent() const;
 };
-unsigned char Scaleform_Render_DrawableImage_IsTransparent(const DrawableImage* record)
+unsigned char DrawableImage::IsTransparent() const
 {
-    return record->Transparent;
+    return Transparent;
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_IsTransparent
 
@@ -13735,12 +13740,13 @@ struct InteractiveObject
 {
     uint8_t pad0[0xb8];
     int mb8; // +0xb8
+    bool IsUseHandCursorFlagTrue();
 };
 
 
-bool Scaleform_GFx_InteractiveObject_IsUseHandCursorFlagTrue(InteractiveObject* apArg1)
+bool InteractiveObject::IsUseHandCursorFlagTrue()
 {
-    return ((apArg1->mb8 & 0x600) == 0x600);
+    return ((mb8 & 0x600) == 0x600);
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_IsUseHandCursorFlagTrue
 
@@ -16088,14 +16094,15 @@ struct Container {
 struct Vector_double {
     uint8_t unk00[0x40];
     Container V;
+    void PushBack(double value);
 };
 uint8_t* Scaleform_GFx_AS3_ArrayBase_CheckFixed(LocalObject*, uint32_t*);
 void Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Display_All(Object2* array, uint64_t alloc, uint64_t newCapacity);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_PushBack(Vector_double* object, double value)
+void Vector_double::PushBack(double value)
 {
     uint32_t scratch;
-    Container* container = &object->V;
+    Container* container = &V;
 
     if (!*reinterpret_cast<bool*>(Scaleform_GFx_AS3_ArrayBase_CheckFixed(reinterpret_cast<LocalObject*>(container), &scratch)))
         return;
@@ -16135,14 +16142,15 @@ struct Object {
 struct Vector_int {
     uint8_t unk00[0x40];
     Object V;
+    void PushBack(uint32_t value);
 };
 
 uint8_t* Scaleform_GFx_AS3_ArrayBase_CheckFixed(Object* vector, uint32_t* scratch);
 void Scaleform_ArrayDataBase_Reserve_long_AS3_Obj_Display_All(uint32_t** data, void* allocator, uint64_t newCapacity);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_PushBack(Vector_int* owner, uint32_t value)
+void Vector_int::PushBack(uint32_t value)
 {
-    Object* vector = &owner->V;
+    Object* vector = &V;
     uint32_t scratch;
     if (!*Scaleform_GFx_AS3_ArrayBase_CheckFixed(vector, &scratch))
         return;
@@ -17670,19 +17678,20 @@ struct FrameLabel
     uint32_t value;
     uint32_t unk44;
     ASStringNode* current;
+    void Set(uint32_t value, ASStringNode** source);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_FrameLabel_Set_ASString(FrameLabel* self, uint32_t value, ASStringNode** source)
+void FrameLabel::Set(uint32_t value, ASStringNode** source)
 {
-    self->value = value;
+    this->value = value;
     ASStringNode* rdi = *source;
     ++rdi->RefCount;
-    ASStringNode* rcx = self->current;
+    ASStringNode* rcx = current;
     if (--rcx->RefCount == 0)
     {
         Scaleform_GFx_ASStringNode_ReleaseNode(rcx);
     }
-    self->current = rdi;
+    current = rdi;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_FrameLabel_Set_ASString
 
@@ -17774,20 +17783,21 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Scene_Set {
 struct Scene {
     char unk00[0x48];
     RefCounted* SpriteObj;
+    void Set(RefCounted* item);
 };
 
 void Scaleform_RefCountNTSImpl_Release(RefCounted* item);
 
-void Scaleform_GFx_AS3_Instances_fl_display_Scene_Set(Scene* holder, RefCounted* item)
+void Scene::Set(RefCounted* item)
 {
     if (item != 0)
         ++item->refCount;
 
-    RefCounted* old = holder->SpriteObj;
+    RefCounted* old = SpriteObj;
     if (old != 0)
         Scaleform_RefCountNTSImpl_Release(old);
 
-    holder->SpriteObj = item;
+    SpriteObj = item;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Scene_Set
 
@@ -17914,20 +17924,22 @@ public:
     EntryValue Function;
     void (*CFunction)(ActionEntry const&);
     LoadInitPtr pNLoadInitCL;
+public:
+    void SetAction(DisplayObject* pcharacter, void* pas3, void (*func)(ActionEntry const&));
 };
 
-void Scaleform_GFx_AS3_MovieRoot_ActionEntry_SetAction_Instances(ActionEntry* self, DisplayObject* pcharacter, void* pas3,
+void ActionEntry::SetAction(DisplayObject* pcharacter, void* pas3,
     void (*func)(ActionEntry const&)) {
-    self->Type = 3;
+    Type = 3;
     if (pcharacter)
         pcharacter->m_refCount++;
-    if (self->pCharacter)
-        Scaleform_RefCountNTSImpl_Release(self->pCharacter);
-    self->pCharacter = pcharacter;
-    Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(&self->pAS3Obj, pas3);
-    self->CFunction = func;
-    self->Function.SetUndefined();
-    self->pNLoadInitCL.SetNull();
+    if (pCharacter)
+        Scaleform_RefCountNTSImpl_Release(pCharacter);
+    pCharacter = pcharacter;
+    Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(&pAS3Obj, pas3);
+    CFunction = func;
+    Function.SetUndefined();
+    pNLoadInitCL.SetNull();
 }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_ActionEntry_SetAction_Instances
 
@@ -18079,13 +18091,14 @@ struct DisplayObject
 {
     uint8_t pad0[0x58];
     unsigned char m58; // +0x58
+    void SetLoaderInfo(Loader* apArg2);
 };
 
 void Scaleform_GFx_AS3_SPtr_SetPtr_LoaderInfo(void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_SetLoaderInfo_Loader(DisplayObject* apArg1, Loader* apArg2)
+void DisplayObject::SetLoaderInfo(Loader* apArg2)
 {
-    Scaleform_GFx_AS3_SPtr_SetPtr_LoaderInfo(&apArg1->m58, apArg2->pContentLoaderInfo);
+    Scaleform_GFx_AS3_SPtr_SetPtr_LoaderInfo(&m58, apArg2->pContentLoaderInfo);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_SetLoaderInfo_Loader
 
@@ -18461,12 +18474,13 @@ struct Bitmap {
     uint64_t pPrev;
     uint64_t unk20;
     Traits* pTraits;
+    int String2PixelSnapping(const char* value);
 };
 void* Scaleform_GFx_AS3_VM_Error_ctor(Local*,int,void*);
 void Scaleform_GFx_AS3_VM_ThrowArgumentError(void* table, void* value);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 
-int Scaleform_GFx_AS3_Instances_fl_display_Bitmap_String2PixelSnapping(Bitmap* owner, const char* value)
+int Bitmap::String2PixelSnapping(const char* value)
 {
     if (strcmp(value, "never") == 0)
         return 0;
@@ -18476,7 +18490,7 @@ int Scaleform_GFx_AS3_Instances_fl_display_Bitmap_String2PixelSnapping(Bitmap* o
         return 2;
 
     LookupResult result;
-    Traits* node = owner->pTraits;
+    Traits* node = pTraits;
     void* table = node->unk80;
     void* found = Scaleform_GFx_AS3_VM_Error_ctor((Local*)&result, 0x7d8, table);
     Scaleform_GFx_AS3_VM_ThrowArgumentError(table, found);

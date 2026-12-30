@@ -25,23 +25,24 @@ struct ScaleResult {
     int point_Point_x;
     int point_Point_y;
     float fdist;
+    bool Matches(void* other, float value);
 };
 
-bool TESRegionPointList_ScaleResult_Matches(ScaleResult* self, void* other, float value)
+bool ScaleResult::Matches(void* other, float value)
 {
     if (other == 0) {
         return false;
     }
     bool inRange;
-    if (value > self->fdist) {
-        float diff = value - self->fdist;
+    if (value > fdist) {
+        float diff = value - fdist;
         inRange = !(diff >= real_3a83126f);
     } else {
-        float diff = self->fdist - value;
+        float diff = fdist - value;
         inRange = !(diff >= real_3a83126f);
     }
     if (inRange) {
-        if (TESRegionPoint_operator_eq(other, self)) {
+        if (TESRegionPoint_operator_eq(other, this)) {
             return true;
         }
     }
@@ -128,10 +129,11 @@ namespace ns_TESRegionPointList_GetDistanceInsideAtMax {
 struct TESRegionPointList {
     uint8_t unknown0[44];
     int iDistanceInsideAtMax;
+    int GetDistanceInsideAtMax();
 };
 
 // Reads the value through argument 1.
-int TESRegionPointList_GetDistanceInsideAtMax(TESRegionPointList* p) { return p->iDistanceInsideAtMax; }
+int TESRegionPointList::GetDistanceInsideAtMax() { return iDistanceInsideAtMax; }
 }   // namespace ns_TESRegionPointList_GetDistanceInsideAtMax
 
 // @f4 0x1402972d0
@@ -140,10 +142,11 @@ namespace ns_TESRegionPointList_SetDistanceInsideAtMax {
 struct TESRegionPointList {
     uint8_t unknown0[44];
     int value;
+    void SetDistanceInsideAtMax(int value);
 };
 
 // Stores the incoming value into the object's field.
-void TESRegionPointList_SetDistanceInsideAtMax(TESRegionPointList* p, int value) { p->value = value; }
+void TESRegionPointList::SetDistanceInsideAtMax(int value) { this->value = value; }
 }   // namespace ns_TESRegionPointList_SetDistanceInsideAtMax
 
 // @f4 0x140297670
@@ -224,14 +227,15 @@ struct TESRegionPointList {
     uint32_t f20;
     uint32_t f24;
     uint32_t f28;
+    void RecalculateExtents();
 };
 
-void TESRegionPointList_RecalculateExtents(TESRegionPointList* self)
+void TESRegionPointList::RecalculateExtents()
 {
-    self->f20 = 0x7f7fffff;
-    self->f1c = 0x7f7fffff;
-    self->f28 = 0xff7fffff;
-    self->f24 = 0xff7fffff;
+    f20 = 0x7f7fffff;
+    f1c = 0x7f7fffff;
+    f28 = 0xff7fffff;
+    f24 = 0xff7fffff;
 }
 }   // namespace ns_TESRegionPointList_RecalculateExtents
 
@@ -249,15 +253,16 @@ struct TESRegionPointList {
     TESRegionPointList* m_pkNext;
     char pad0c[0xc];
     float Minimums_y;
+    float GetMinX();
 };
 
-float TESRegionPointList_GetMinX(TESRegionPointList* self)
+float TESRegionPointList::GetMinX()
 {
     float m = real_7f7fffff;
-    float b = self->Minimums_y;
+    float b = Minimums_y;
     if (!(b >= m))
         return b;
-    TESRegionPointList* it = self;
+    TESRegionPointList* it = this;
     while (it) {
         TESRegionPoint* n = it->m_item;
         if (!n)
@@ -307,15 +312,16 @@ struct TESRegionPointList {
     TESRegionPointList* next;
     char pad10[0x10];
     float bound;
+    float GetMinY();
 };
 
-float TESRegionPointList_GetMinY(TESRegionPointList* self)
+float TESRegionPointList::GetMinY()
 {
     float m = real_7f7fffff;
-    float b = self->bound;
+    float b = bound;
     if (!(b >= m))
         return b;
-    TESRegionPointList* it = self;
+    TESRegionPointList* it = this;
     while (it) {
         TESRegionPoint* n = it->data;
         if (!n)
@@ -345,15 +351,16 @@ struct TESRegionPointList
     TESRegionPointList* unknown008;
     uint8_t unknown010[0x18];
     float unknown028;
+    float GetMaxY();
 };
 
-float TESRegionPointList_GetMaxY(TESRegionPointList* object)
+float TESRegionPointList::GetMaxY()
 {
     float best = real_ff7fffff;
-    float value = object->unknown028;
+    float value = unknown028;
     if (value > best)
         return value;
-    TESRegionPointList* current = object;
+    TESRegionPointList* current = this;
     do
     {
         TESRegionPoint* node = current->unknown000;
@@ -388,6 +395,7 @@ struct TESRegionPointList
     NiPoint2 Maximums;
     unsigned int iDistanceInsideAtMax;
     unsigned int iCount;
+    TESRegionPointList* Copy(TESRegionPointList* apCopyInto);
 };
 
 TESRegionPoint* TESRegionPoint_Copy(TESRegionPoint* apPoint, void* apUnused);
@@ -396,7 +404,7 @@ void* MemoryManager_Allocate(void* apBuffer, int aSize, int aAlign, bool aZero);
 void MemoryManager_Deallocate(void* apBuffer, void* apPtr, bool aZero);
 void MemoryManager_UpdateInitState(void* apBuffer, void* apFence);
 
-TESRegionPointList* TESRegionPointList_Copy(TESRegionPointList* apSource, TESRegionPointList* apCopyInto)
+TESRegionPointList* TESRegionPointList::Copy(TESRegionPointList* apCopyInto)
 {
     TESRegionPointList* destination = apCopyInto;
     if (apCopyInto == nullptr)
@@ -407,7 +415,7 @@ TESRegionPointList* TESRegionPointList_Copy(TESRegionPointList* apSource, TESReg
         if (allocated != nullptr)
         {
             destination = allocated;
-            bool ownsMemory = apSource->bOwnsPointMemory;
+            bool ownsMemory = bOwnsPointMemory;
             destination->m_item = nullptr;
             destination->m_pkNext = nullptr;
             destination->iDistanceInsideAtMax = 0x400;
@@ -424,7 +432,7 @@ TESRegionPointList* TESRegionPointList_Copy(TESRegionPointList* apSource, TESReg
             destination = nullptr;
         }
     }
-    for (TESRegionPointList* current = apSource; current != nullptr; current = current->m_pkNext)
+    for (TESRegionPointList* current = this; current != nullptr; current = current->m_pkNext)
     {
         if (destination->bOwnsPointMemory)
         {

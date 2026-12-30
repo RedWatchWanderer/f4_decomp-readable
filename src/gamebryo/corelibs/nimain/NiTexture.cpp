@@ -299,12 +299,13 @@ void* BSGraphics_Renderer_GetTextureDataSize(void* table, void* key);
 struct NiTexture {
     char unk00[0x38];
     void* pRendererTexture;  // 38
+    void* GetMemorySize() const;
 };
 
 // src: reasoned; BSGraphics_Renderer_GetTextureDataSize in the global table for the object key, or null without a key. Name unknown.
-void* NiTexture_GetMemorySize(const NiTexture* object)
+void* NiTexture::GetMemorySize() const
 {
-    void* key = object->pRendererTexture;
+    void* key = pRendererTexture;
     if (key) {
         return BSGraphics_Renderer_GetTextureDataSize(&BSGraphics_gRenderer, key);
     }
@@ -321,12 +322,13 @@ void* BSGraphics_Renderer_GetTextureTotalSize(void* table, void* key);
 struct NiTexture {
     char unk00[0x38];
     void* pRendererTexture;  // 38
+    void* GetTotalSize() const;
 };
 
 // src: reasoned; BSGraphics_Renderer_GetTextureTotalSize in the global table for the object key, or null without a key. Name unknown.
-void* NiTexture_GetTotalSize(const NiTexture* object)
+void* NiTexture::GetTotalSize() const
 {
-    void* key = object->pRendererTexture;
+    void* key = pRendererTexture;
     if (key) {
         return BSGraphics_Renderer_GetTextureTotalSize(&BSGraphics_gRenderer, key);
     }
@@ -441,6 +443,7 @@ struct NiTexture
 {
     uint8_t textureState[0x38];
     RenderResource* pRendererTexture;
+    void GetDimensions(uint32_t* width, uint32_t* height, uint32_t* depth, uint32_t* mipLevels) const;
 };
 
 extern RenderDevice BSGraphics_gRenderer;
@@ -448,10 +451,10 @@ extern RenderDevice BSGraphics_gRenderer;
 void BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_3(RenderDevice* device, RenderResource* resource,
                    uint32_t* width, uint32_t* height, uint32_t* depth, uint32_t* mipLevels);
 
-void NiTexture_GetDimensions_2(const NiTexture* texture, uint32_t* width, uint32_t* height,
-                   uint32_t* depth, uint32_t* mipLevels)
+void NiTexture::GetDimensions(uint32_t* width, uint32_t* height,
+                   uint32_t* depth, uint32_t* mipLevels) const
 {
-    RenderResource* resource = texture->pRendererTexture;
+    RenderResource* resource = pRendererTexture;
     if (resource)
         BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_3(&BSGraphics_gRenderer, resource, width, height, depth, mipLevels);
     else

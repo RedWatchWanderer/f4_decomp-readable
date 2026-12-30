@@ -1473,18 +1473,19 @@ struct ShaderConstantRange
     uint8_t unknown000[0x18];
     void* unknown018;
     HAL* unknown020;
+    void Finish(bool release);
 };
 
-void Scaleform_Render_D3D1x_ShaderConstantRange_Finish(ShaderConstantRange* object, bool release)
+void ShaderConstantRange::Finish(bool release)
 {
-    void* entry = object->unknown018;
+    void* entry = unknown018;
     if (entry != NULL)
     {
-        object->unknown020->unknown38690->unknown078(entry, 0);
+        unknown020->unknown38690->unknown078(entry, 0);
         if (release)
-            object->unknown020->unknown38690->unknown080(0, 1, &object->unknown018);
+            unknown020->unknown38690->unknown080(0, 1, &unknown018);
         else
-            object->unknown020->unknown38690->unknown038(0, 1, &object->unknown018);
+            unknown020->unknown38690->unknown038(0, 1, &unknown018);
     }
 }
 }   // namespace ns_Scaleform_Render_D3D1x_ShaderConstantRange_Finish
@@ -2126,6 +2127,7 @@ struct ShaderManager
     VertexShader vertexShaders[0x1fb];
     ID3D11Device* device;
     uint32_t level;
+    bool Initialize(HAL* hal);
 };
 
 extern "C" ShaderDesc* Scaleform_Render_D3D1x_VertexShaderDesc_Descs[0x1fb];
@@ -2135,41 +2137,41 @@ bool Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(uint32_t level);
 bool Scaleform_Render_D3D1x_VertexShader_Init(VertexShader* shader, ID3D11Device* device, const ShaderDesc* desc);
 bool Scaleform_Render_D3D1x_FragShader_Init(FragShader* shader, ID3D11Device* device, const ShaderDesc* desc);
 
-bool Scaleform_Render_D3D1x_ShaderManager_Initialize(ShaderManager* manager, HAL* hal)
+bool ShaderManager::Initialize(HAL* hal)
 {
     ID3D11Device* device = hal->device;
     if (device)
         device->unk08();
 
-    ID3D11Device* oldDevice = manager->device;
+    ID3D11Device* oldDevice = this->device;
     if (oldDevice)
         oldDevice->unk10();
 
-    manager->device = device;
-    manager->level = 3;
+    this->device = device;
+    level = 3;
 
     switch (device->unk128())
     {
     case 0x9100:
     case 0x9200:
-        manager->level = 0;
+        level = 0;
         break;
     case 0x9300:
-        manager->level = 1;
+        level = 1;
         break;
     case 0xa000:
     case 0xa100:
-        manager->level = 2;
+        level = 2;
         break;
     }
 
-    if (manager->level == 3 && !Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(3))
-        manager->level = 2;
-    if (manager->level == 2 && !Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(2))
-        manager->level = 1;
-    if (manager->level == 1 && !Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(1))
-        manager->level = 0;
-    if (manager->level == 0 && !Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(0))
+    if (level == 3 && !Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(3))
+        level = 2;
+    if (level == 2 && !Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(2))
+        level = 1;
+    if (level == 1 && !Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(1))
+        level = 0;
+    if (level == 0 && !Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(0))
         return false;
 
     for (uint32_t vertexIndex = 0; vertexIndex < 0x1fb; ++vertexIndex)
@@ -2177,11 +2179,11 @@ bool Scaleform_Render_D3D1x_ShaderManager_Initialize(ShaderManager* manager, HAL
         ShaderDesc* desc = Scaleform_Render_D3D1x_VertexShaderDesc_Descs[vertexIndex];
         if (!desc)
             continue;
-        if (desc->level != manager->level)
+        if (desc->level != level)
             continue;
         if (!desc->code)
             continue;
-        if (!Scaleform_Render_D3D1x_VertexShader_Init(&manager->vertexShaders[vertexIndex], manager->device, desc))
+        if (!Scaleform_Render_D3D1x_VertexShader_Init(&vertexShaders[vertexIndex], this->device, desc))
             return false;
     }
 
@@ -2190,11 +2192,11 @@ bool Scaleform_Render_D3D1x_ShaderManager_Initialize(ShaderManager* manager, HAL
         ShaderDesc* desc = Scaleform_Render_D3D1x_FragShaderDesc_Descs[fragIndex];
         if (!desc)
             continue;
-        if (desc->level != manager->level)
+        if (desc->level != level)
             continue;
         if (!desc->code)
             continue;
-        if (!Scaleform_Render_D3D1x_FragShader_Init(&manager->fragShaders[fragIndex], manager->device, desc))
+        if (!Scaleform_Render_D3D1x_FragShader_Init(&fragShaders[fragIndex], this->device, desc))
             return false;
     }
 
@@ -2479,6 +2481,7 @@ struct ShaderInterface
     FragShader* CurShaders_pFS;
     void* CurShaders_pFDesc;
     VertexFormat* CurShaders_pVFormat;
+    bool SetStaticShader(uint32_t index, VertexFormat* thing);
 };
 
 struct Allocator
@@ -2503,20 +2506,20 @@ extern "C" int Scaleform_Render_D3D1x_FragShaderDesc_GetShaderIndex(uint32_t ind
 extern "C" void* Scaleform_Render_D3D1x_SysVertexFormat_ctor(void* allocator, void* source, VertexFormat* thing, void* value);
 extern "C" void Scaleform_RefCountImpl_Release(void* ptr);
 
-bool Scaleform_Render_D3D1x_ShaderInterface_SetStaticShader(ShaderInterface* self, uint32_t index, VertexFormat* thing)
+bool ShaderInterface::SetStaticShader(uint32_t index, VertexFormat* thing)
 {
-    HAL* state = self->pHal;
-    self->CurShaders_pVFormat = thing;
+    HAL* state = pHal;
+    CurShaders_pVFormat = thing;
 
     int first = Scaleform_Render_D3D1x_VertexShaderDesc_GetShaderIndex(index, state->SManager_ShaderModel);
     VertexShader* elem1 = &state->arr28710[first];
-    self->CurShaders_pVS = elem1;
-    self->CurShaders_pVDesc = elem1->pDesc;
+    CurShaders_pVS = elem1;
+    CurShaders_pVDesc = elem1->pDesc;
 
     int second = Scaleform_Render_D3D1x_FragShaderDesc_GetShaderIndex(index, state->SManager_ShaderModel);
-    FragShader* elem2 = &self->pHal->arr390[second];
-    self->CurShaders_pFS = elem2;
-    self->CurShaders_pFDesc = elem2->pDesc;
+    FragShader* elem2 = &pHal->arr390[second];
+    CurShaders_pFS = elem2;
+    CurShaders_pFDesc = elem2->pDesc;
 
     if (thing != 0 && thing->pSysFormat == 0)
     {
@@ -2525,9 +2528,9 @@ bool Scaleform_Render_D3D1x_ShaderInterface_SetStaticShader(ShaderInterface* sel
         void* newValue;
         if (block != 0)
         {
-            HAL* currentState = self->pHal;
+            HAL* currentState = pHal;
             void* src = currentState->pDevice;
-            newValue = Scaleform_Render_D3D1x_SysVertexFormat_ctor(block, src, thing, self->CurShaders_pVS->pDesc);
+            newValue = Scaleform_Render_D3D1x_SysVertexFormat_ctor(block, src, thing, CurShaders_pVS->pDesc);
         }
         else
         {
@@ -2539,8 +2542,8 @@ bool Scaleform_Render_D3D1x_ShaderInterface_SetStaticShader(ShaderInterface* sel
         thing->pSysFormat = newValue;
     }
 
-    struct E1R { VertexShader* p; } e1 = { self->CurShaders_pVS };
-    if ((bool)e1.p && (bool)self->CurShaders_pFS && (bool)e1.p->pProg && (bool)self->CurShaders_pFS->pProg && (bool)self->CurShaders_pVFormat) {
+    struct E1R { VertexShader* p; } e1 = { CurShaders_pVS };
+    if ((bool)e1.p && (bool)CurShaders_pFS && (bool)e1.p->pProg && (bool)CurShaders_pFS->pProg && (bool)CurShaders_pVFormat) {
         return true;
     } else {
         return false;
@@ -2608,13 +2611,14 @@ struct ID3D11PixelShader {
 struct FragShader {
     uint32_t size;
     ID3D11PixelShader* pProg;
+    void Shutdown();
 };
 
-void Scaleform_Render_D3D1x_FragShader_Shutdown(FragShader* array)
+void FragShader::Shutdown()
 {
-    if (array->pProg != 0)
-        array->pProg->unk10();
-    array->pProg = 0;
+    if (pProg != 0)
+        pProg->unk10();
+    pProg = 0;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_FragShader_Shutdown
 

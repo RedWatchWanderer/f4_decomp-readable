@@ -438,15 +438,16 @@ struct BSAnimationGraphManager
     uint64_t VariableCache_rLock;
     uint64_t VariableCache_spGraphToCacheFor;
     BSSpinLock graphsLock;                          // C8
+    void ForEachAnimationGraph(PipboyListeningFunctor* request);
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_PipboyListeningFunctor(BSAnimationGraphManager* manager, PipboyListeningFunctor* request)
+void BSAnimationGraphManager::ForEachAnimationGraph(PipboyListeningFunctor* request)
 {
     ScopedMemoryContext context(0x73);
-    BSAutoLock<BSSpinLock> guard(manager->graphsLock);
+    BSAutoLock<BSSpinLock> guard(graphsLock);
 
-    for (uint32_t i = 0; i < manager->graphs.size; ++i) {
-        AnimationGraph* graph = static_cast<AnimationGraph**>(manager->graphsAllocator.QBuffer())[i];
+    for (uint32_t i = 0; i < graphs.size; ++i) {
+        AnimationGraph* graph = static_cast<AnimationGraph**>(graphsAllocator.QBuffer())[i];
         if (graph && !request->bThird) {
             if (request->bListen) {
                 graph->animationGraphEventSource.RegisterSink(request->rPipboySink);

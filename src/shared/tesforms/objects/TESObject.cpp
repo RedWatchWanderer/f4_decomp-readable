@@ -2421,15 +2421,16 @@ struct IFormFactory {
 struct TESBoundObject {
     uint8_t m_pad00[0x1a];
     uint8_t cFormType;   // +0x1a
+    void GetPropertyBridge();
 };
 
 // Looks the form up by type.  src: traced callee
 extern "C" IFormFactory* IFormFactory_GetFormFactory(uint8_t ucType);
 
 // Runs the form's handler.  src: reasoned name
-void TESBoundObject_GetPropertyBridge_TESObject(TESBoundObject* self)
+void TESBoundObject::GetPropertyBridge()
 {
-    IFormFactory* pForm = IFormFactory_GetFormFactory(self->cFormType);
+    IFormFactory* pForm = IFormFactory_GetFormFactory(cFormType);
     if (pForm != NULL)
         pForm->m_pVtable->handle(pForm);
 }

@@ -13468,6 +13468,7 @@ struct BSAnimationGraphManager {
     ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
+    void ForEachAnimationGraph(void* context);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -13494,14 +13495,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(BSAnimationGraphManager* container, void* context)
+void BSAnimationGraphManager::ForEachAnimationGraph(void* context)
 {
     TagScope tag(0x73);
     {
-        AutoLock guard(&container->lock);
+        AutoLock guard(&lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor_operator_call(context, &container->spGraphA.begin()[index]);
+        for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor_operator_call(context, &spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor

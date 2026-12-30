@@ -325,6 +325,7 @@ struct NiBoolData
     uint8_t pad14[0x4];
     void* m18;
     int m20;
+    void GetSequenceData(float apArg2, float apArg3, Object3* apArg4);
 };
 
 struct Object3
@@ -350,27 +351,27 @@ extern "C" void* NiObject_CreateDeepCopy(void*, void*, float, void*);
 extern "C" void* NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*, void*);
 extern "C" void* NiBoolData_ReplaceAnim(void*, void*, int, int);
 
-void NiBoolData_GetSequenceData(NiBoolData* apArg1, float apArg2, float apArg3, Object3* apArg4)
+void NiBoolData::GetSequenceData(float apArg2, float apArg3, Object3* apArg4)
 {
     Object* tmp;
     int tmp2;
     void* tmp3;
     (&tmp)[0] = 0;
-    NiObject_CreateDeepCopy(apArg1, &tmp, apArg3, apArg4);
+    NiObject_CreateDeepCopy(this, &tmp, apArg3, apArg4);
     Object4* value8 = (Object4*)tmp;
     if (tmp != 0)
     {
         _InterlockedIncrement((long*)&value8->m8);
     }
-    if (apArg1->m10 != 0)
+    if (m10 != 0)
     {
-        int value2 = apArg1->m10;
-        void* value3 = apArg1->m18;
-        int value4 = apArg1->m20;
+        int value2 = m10;
+        void* value3 = m18;
+        int value4 = m20;
         (&tmp3)[0] = 0;
         (&tmp2)[0] = 0;
         NiAnimationKey_CopySequence(5, value4, value3, value2, apArg2, apArg3, &tmp3, &tmp2);
-        NiBoolData_ReplaceAnim(value8, tmp3, tmp2, apArg1->m20);
+        NiBoolData_ReplaceAnim(value8, tmp3, tmp2, m20);
     }
     if ((void*)apArg4->m0 != (void*)value8)
     {

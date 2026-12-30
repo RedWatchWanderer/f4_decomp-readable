@@ -770,19 +770,21 @@ extern "C" void BGSInventoryInterface_SetQuickkeyIndex(BGSInventoryInterface* se
 
 // @f4 0x1401a3ec0
 namespace ns_BGSInventoryInterface_ToggleFavorite {
-struct BGSInventoryInterface { uint8_t unknown0[0x60]; void* f60; };
+    struct BGSInventoryInterface { uint8_t unknown0[0x60]; void* f60;
+    void ToggleFavorite(void* b, int c);
+};
 void* BGSInventoryInterface_RequestInventoryItem(BGSInventoryInterface* a);
 void BGSInventoryItem_ToggleFavorite(void* p, int c);
 void BSTEventSource_InventoryInterface_FavoriteChangedEvent_Notify(void* slot, void** value);
 
 // Resolves a child, configures it, and links it into the object's slot.
-void BGSInventoryInterface_ToggleFavorite(BGSInventoryInterface* a, void* b, int c)
+void BGSInventoryInterface::ToggleFavorite(void* b, int c)
 {
-    void* p = BGSInventoryInterface_RequestInventoryItem(a);
+    void* p = BGSInventoryInterface_RequestInventoryItem(this);
     if (p) {
         BGSInventoryItem_ToggleFavorite(p, c);
         void* slot = p;
-        BSTEventSource_InventoryInterface_FavoriteChangedEvent_Notify(&a->f60, &slot);
+        BSTEventSource_InventoryInterface_FavoriteChangedEvent_Notify(&f60, &slot);
     }
 }
 }   // namespace ns_BGSInventoryInterface_ToggleFavorite

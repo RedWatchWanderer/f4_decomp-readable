@@ -28,22 +28,23 @@ struct NiBinaryExtraData
 	char pad00[0x18];
 	unsigned __int64 m_pcBinaryData;
 	unsigned int m_uiSize;
+    void CopyMembers(Arg1* apArg1);
 };
 
 void NiExtraData_CopyMembers();
 unsigned __int64 NiMalloc_uint64(unsigned __int64);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 
-void NiBinaryExtraData_CopyMembers(NiBinaryExtraData* apThis, Arg1* apArg1)
+void NiBinaryExtraData::CopyMembers(Arg1* apArg1)
 {
 	NiExtraData_CopyMembers();
-	unsigned int u202 = apThis->m_uiSize;
+	unsigned int u202 = m_uiSize;
 	if (u202)
 	{
 	unsigned __int64 uint = NiMalloc_uint64(u202);
 	apArg1->u18 = uint;
-	memcpy_s((void*)uint, apThis->m_uiSize, (const void*)apThis->m_pcBinaryData, apThis->m_uiSize);
-	unsigned int u203 = apThis->m_uiSize;
+	memcpy_s((void*)uint, m_uiSize, (const void*)m_pcBinaryData, m_uiSize);
+	unsigned int u203 = m_uiSize;
 	apArg1->u20 = u203;
 	return;
 	}

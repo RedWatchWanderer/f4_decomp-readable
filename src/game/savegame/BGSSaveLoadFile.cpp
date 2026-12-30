@@ -199,6 +199,7 @@ struct BGSSaveLoadFile
 	BSFile* pFile;
 	char pad110[0x4];
 	unsigned int iSimulatedFilePosition;
+    void SeekSet(unsigned int auiArg1);
 };
 
 class BSFile
@@ -218,15 +219,15 @@ public:
 extern Type* pSaveLoadManager;
 extern unsigned int NiFile_ms_iSeekSet;
 
-void BGSSaveLoadFile_SeekSet(BGSSaveLoadFile* apThis, unsigned int auiArg1)
+void BGSSaveLoadFile::SeekSet(unsigned int auiArg1)
 {
 	Type* v0 = pSaveLoadManager;
 	if (pSaveLoadManager->u3c)
 	{
-	apThis->iSimulatedFilePosition = (unsigned int)auiArg1;
+	iSimulatedFilePosition = (unsigned int)auiArg1;
 	return;
 	}
-	apThis->pFile->V7((int)((unsigned int)auiArg1), NiFile_ms_iSeekSet);
+	pFile->V7((int)((unsigned int)auiArg1), NiFile_ms_iSeekSet);
 }
 }   // namespace ns_BGSSaveLoadFile_SeekSet
 
@@ -248,6 +249,7 @@ struct BGSSaveLoadFile
 	BSFile* pFile;
 	char pad110[0x4];
 	unsigned int iSimulatedFilePosition;
+    void SeekCurrent(unsigned int auiArg1);
 };
 
 class BSFile
@@ -267,15 +269,15 @@ public:
 extern Type* pSaveLoadManager;
 extern unsigned int NiFile_ms_iSeekCur;
 
-void BGSSaveLoadFile_SeekCurrent(BGSSaveLoadFile* apThis, unsigned int auiArg1)
+void BGSSaveLoadFile::SeekCurrent(unsigned int auiArg1)
 {
 	Type* v0 = pSaveLoadManager;
 	if (pSaveLoadManager->u3c)
 	{
-	apThis->iSimulatedFilePosition = apThis->iSimulatedFilePosition + (unsigned int)auiArg1;
+	iSimulatedFilePosition = iSimulatedFilePosition + (unsigned int)auiArg1;
 	return;
 	}
-	apThis->pFile->V7((int)((unsigned int)auiArg1), NiFile_ms_iSeekCur);
+	pFile->V7((int)((unsigned int)auiArg1), NiFile_ms_iSeekCur);
 }
 }   // namespace ns_BGSSaveLoadFile_SeekCurrent
 
@@ -555,16 +557,17 @@ struct BGSSaveLoadFileEntry {
     uint32_t iVersion;
     uint32_t uiSaveGameNumber;
     int iPlayerLevel;
+    int GetPlayerLevel();
 };
 
 void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry* self);
 
 // BGSSaveLoadFileEntry_GetPlayerLevel: returns the index, computing it on first use (-1 means not computed).  src: reasoned name (placeholder kept)
-int BGSSaveLoadFileEntry_GetPlayerLevel(BGSSaveLoadFileEntry* self)
+int BGSSaveLoadFileEntry::GetPlayerLevel()
 {
-    if (self->iPlayerLevel == -1)
-        BGSSaveLoadFileEntry_LoadData(self);
-    return self->iPlayerLevel;
+    if (iPlayerLevel == -1)
+        BGSSaveLoadFileEntry_LoadData(this);
+    return iPlayerLevel;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_GetPlayerLevel
 
@@ -627,6 +630,7 @@ struct BGSSaveLoadFileEntry {
 	uint8_t unk50[0x10];
 	uint32_t iDeviceID;
 	uint8_t bLoaded;
+    void GetScreenshot(uint32_t mode, Target* target, uint32_t last);
 };
 
 extern Manager* pSaveLoadManager;
@@ -636,20 +640,20 @@ void BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(BGSSaveLoadFileEntry* request
 void BGSSaveLoadHeader_LoadScreenshot(Target* target, Entry* entry, uint32_t a, uint32_t b, uint32_t c, uint32_t mode, uint32_t d);
 void BGSSaveLoadManager_CloseSaveFile(Manager* manager, Entry* entry, uint32_t flags);
 
-void BGSSaveLoadFileEntry_GetScreenshot(BGSSaveLoadFileEntry* request, uint32_t mode, Target* target, uint32_t last)
+void BGSSaveLoadFileEntry::GetScreenshot(uint32_t mode, Target* target, uint32_t last)
 {
 	uint32_t a, b, c;
 	if (mode == 0) {
-		a = request->iScreenshotOffset;
-		b = request->iScreenshotWidth;
-		c = request->iScreenshotHeight;
+		a = iScreenshotOffset;
+		b = iScreenshotWidth;
+		c = iScreenshotHeight;
 	} else {
 		c = b = a = 0;
 	}
-	Entry* entry = BGSSaveLoadManager_OpenSaveFile(pSaveLoadManager, request->pFileName, 0, 0, request->iDeviceID);
+	Entry* entry = BGSSaveLoadManager_OpenSaveFile(pSaveLoadManager, pFileName, 0, 0, iDeviceID);
 	if (entry) {
-		if (!request->bLoaded)
-			BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(request, entry);
+		if (!bLoaded)
+			BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(this, entry);
 		BGSSaveLoadHeader_LoadScreenshot(target, entry, a, b, c, mode, last);
 		BGSSaveLoadManager_CloseSaveFile(pSaveLoadManager, entry, 0);
 	}
@@ -664,16 +668,17 @@ struct BGSSaveLoadFileEntry
 {
 	char pad00[0x48];
 	unsigned int iScreenshotHeight;
+    unsigned int GetScreenshotHeight(unsigned int auiArg1);
 };
 
 void BGSSaveLoadFileEntry_LoadData();
 
-unsigned int BGSSaveLoadFileEntry_GetScreenshotHeight_UI_SCREENSHOT_TYPE(BGSSaveLoadFileEntry* apThis, unsigned int auiArg1)
+unsigned int BGSSaveLoadFileEntry::GetScreenshotHeight(unsigned int auiArg1)
 {
 	BGSSaveLoadFileEntry_LoadData();
 	if (!(unsigned int)auiArg1)
 	{
-	return apThis->iScreenshotHeight;
+	return iScreenshotHeight;
 	}
 	return 0;
 }
@@ -716,6 +721,7 @@ struct BGSSaveLoadFileEntry {
     void* pFileName;
     uint8_t unk08[0x48];
     _FILETIME FileTime;
+    void CalculateFileTime();
 };
 
 struct WorkBuffer {
@@ -740,16 +746,16 @@ void BSSystemFile_ctor_char(BSSystemFile* result, WorkBuffer* work, uint32_t a, 
 uint32_t BSSystemFile_DoGetInfo(BSSystemFile* result, Info* out);
 void BSSystemFile_dtor(BSSystemFile* result);
 
-void BGSSaveLoadFileEntry_CalculateFileTime(BGSSaveLoadFileEntry* object)
+void BGSSaveLoadFileEntry::CalculateFileTime()
 {
-    if (object->FileTime.halves.high != 0 || object->FileTime.halves.low != 0)
+    if (FileTime.halves.high != 0 || FileTime.halves.low != 0)
         return;
 
     BSSystemFile result;
     Info extracted;
     WorkBuffer work;
 
-    BGSSaveLoadManager_GetFullPath((*reinterpret_cast<void**>(&pSaveLoadManager)), object->pFileName, &work, 0);
+    BGSSaveLoadManager_GetFullPath((*reinterpret_cast<void**>(&pSaveLoadManager)), pFileName, &work, 0);
     BSSystemFile_ctor_char(&result, &work, 0, 0, 0, 0, 0);
 
     if ((result.uiFlags & 0x3fffffff) == 0)
@@ -757,7 +763,7 @@ void BGSSaveLoadFileEntry_CalculateFileTime(BGSSaveLoadFileEntry* object)
         uint32_t code = BSSystemFile_DoGetInfo(&result, &extracted);
         result.uiFlags = (result.uiFlags & 0x80000000u) | code;
         if (code == 0)
-            object->FileTime.full = extracted.ModifyTime;
+            FileTime.full = extracted.ModifyTime;
     }
 
     BSSystemFile_dtor(&result);
@@ -850,17 +856,18 @@ struct BGSSaveLoadFileEntry
     {
         return *reinterpret_cast<const bool*>(reinterpret_cast<const char*>(this) + 0x65);
     }
+    bool IsCorrupt();
 };
 
 void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry* load);
 
-bool BGSSaveLoadFileEntry_IsCorrupt(BGSSaveLoadFileEntry* load)
+bool BGSSaveLoadFileEntry::IsCorrupt()
 {
-    if (load->Failed())
+    if (Failed())
         return true;
 
-    BGSSaveLoadFileEntry_LoadData(load);
-    return load->Failed();
+    BGSSaveLoadFileEntry_LoadData(this);
+    return Failed();
 }
 }   // namespace ns_BGSSaveLoadFileEntry_IsCorrupt
 

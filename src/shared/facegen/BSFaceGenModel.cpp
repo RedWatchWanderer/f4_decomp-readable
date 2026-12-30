@@ -1138,6 +1138,7 @@ struct BSFaceGenModelMeshData
 {
 	char pad00[0x18];
 	Type1_18* hTri;
+    unsigned __int64 QTriData();
 };
 
 struct Type1_18
@@ -1146,10 +1147,10 @@ struct Type1_18
 	unsigned __int64 u20;
 };
 
-unsigned __int64 BSFaceGenModelMeshData_QTriData(BSFaceGenModelMeshData* apThis)
+unsigned __int64 BSFaceGenModelMeshData::QTriData()
 {
 
-	return apThis->hTri->u20 + 0x10;
+	return hTri->u20 + 0x10;
 }
 }   // namespace ns_BSFaceGenModelMeshData_QTriData
 

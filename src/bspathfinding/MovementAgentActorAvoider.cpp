@@ -936,13 +936,14 @@ struct BSPathingStreamRead {
     virtual void Slot2();
     virtual void Slot3();
     virtual void* GetValue(uint32_t* value);
+    void* ReadEnum(uint32_t* value);
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementAgentActorAvoider_STATE(BSPathingStreamRead* source, uint32_t* value)
+void* BSPathingStreamRead::ReadEnum(uint32_t* value)
 {
     uint32_t result;
-    void* status = source->GetValue(&result);
+    void* status = GetValue(&result);
     *value = result;
     return status;
 }
@@ -971,16 +972,18 @@ public:
     virtual void v2();
     virtual void v3();
     virtual void Reserve(uint32_t count);
+public:
+    bool Write(Array* array);
 };
 
 void AvoidActorInfo_Write(Elem* element, BSPathingStreamWrite* stream);
 
-bool BSPathingStreamWrite_Write_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator(BSPathingStreamWrite* stream, Array* array)
+bool BSPathingStreamWrite::Write(Array* array)
 {
     uint32_t count = array->size;
-    stream->Reserve(count);
+    Reserve(count);
     for (uint32_t i = 0; i < count; ++i)
-        AvoidActorInfo_Write(&array->data[i], stream);
+        AvoidActorInfo_Write(&array->data[i], this);
     return true;
 }
 }   // namespace ns_BSPathingStreamWrite_Write_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator

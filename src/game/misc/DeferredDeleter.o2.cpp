@@ -1608,6 +1608,7 @@ struct QueueWithOverflow  // src: PDB 1.10.155
     LocklessItemQueue ItemQueue;  // 0x000
     BSSpinLock OverflowLock;      // 0xe00
     char OverflowA[8];            // 0xe08
+    void Push(const BipedAnimSmartPointer* apItem);
 };
 
 extern "C" BipedAnimSmartPointer* BSTLocklessQueue_PtrMultiProdCons_Next_BipedAnim(void* apFree);
@@ -1616,20 +1617,20 @@ extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BipedAnim(void* apQueued, 
 extern "C" void BSSpinLock_Lock(BSSpinLock* apLock, const char* apId);  // BSSpinLock::Lock  // src: PDB 1.10.155
 extern "C" BipedAnimSmartPointer* BSTObjectArena_Reserve_BipedAnim(void* apArena);
 
-void QueueWithOverflow_Push_BipedAnim(QueueWithOverflow* apQueue, const BipedAnimSmartPointer* apItem)
+void QueueWithOverflow::Push(const BipedAnimSmartPointer* apItem)
 {
-    BipedAnimSmartPointer* slot = BSTLocklessQueue_PtrMultiProdCons_Next_BipedAnim(&apQueue->ItemQueue.Free);
+    BipedAnimSmartPointer* slot = BSTLocklessQueue_PtrMultiProdCons_Next_BipedAnim(&ItemQueue.Free);
     if (slot != nullptr)
     {
         BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(slot, apItem);
-        BSTLocklessQueue_PtrMultiProdCons_Add_BipedAnim(&apQueue->ItemQueue.Queued, slot);
+        BSTLocklessQueue_PtrMultiProdCons_Add_BipedAnim(&ItemQueue.Queued, slot);
         return;
     }
 
-    BSSpinLock* lock = &apQueue->OverflowLock;
+    BSSpinLock* lock = &OverflowLock;
     BSSpinLock_Lock(lock, nullptr);
 
-    BipedAnimSmartPointer* overflow = BSTObjectArena_Reserve_BipedAnim(&apQueue->OverflowA);
+    BipedAnimSmartPointer* overflow = BSTObjectArena_Reserve_BipedAnim(&OverflowA);
     if (overflow != nullptr)
     {
         overflow->pPtr = apItem->pPtr;

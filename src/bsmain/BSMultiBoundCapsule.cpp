@@ -88,15 +88,16 @@ struct BSMultiBoundCapsule  // src: PDB 1.10.155
     NiPoint3 PointA;
     NiPoint3 PointB;
     float Radius;
+    void CopyMembers(BSMultiBoundCapsule* pDest, NiCloningProcess* arCloneData);
 };
 
 // BSMultiBoundCapsule::CopyMembers (src: PDB 1.10.155)
-void BSMultiBoundCapsule_CopyMembers(BSMultiBoundCapsule* thisPtr, BSMultiBoundCapsule* pDest, NiCloningProcess* arCloneData)
+void BSMultiBoundCapsule::CopyMembers(BSMultiBoundCapsule* pDest, NiCloningProcess* arCloneData)
 {
-    BSMultiBoundShape_CopyMembers(thisPtr, pDest, arCloneData);
-    pDest->PointA = thisPtr->PointA;
-    pDest->PointB = thisPtr->PointB;
-    pDest->Radius = thisPtr->Radius;
+    BSMultiBoundShape_CopyMembers(this, pDest, arCloneData);
+    pDest->PointA = PointA;
+    pDest->PointB = PointB;
+    pDest->Radius = Radius;
 }
 }   // namespace ns_BSMultiBoundCapsule_CopyMembers
 

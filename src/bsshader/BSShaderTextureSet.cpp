@@ -696,12 +696,13 @@ void BSFixedString_operator_assign(void** dst, void** src);
 struct BSShaderTextureSet {
     uint64_t m_header[2];
     void* m_slots[10];
+    void CopyTextureFileNames(BSShaderTextureSet* other);
 };
 
-void BSShaderTextureSet_CopyTextureFileNames(BSShaderTextureSet* self, BSShaderTextureSet* other)
+void BSShaderTextureSet::CopyTextureFileNames(BSShaderTextureSet* other)
 {
     for (int i = 0; i < 10; ++i) {
-        BSFixedString_operator_assign(&self->m_slots[i], &other->m_slots[i]);
+        BSFixedString_operator_assign(&m_slots[i], &other->m_slots[i]);
     }
 }
 }   // namespace ns_BSShaderTextureSet_CopyTextureFileNames

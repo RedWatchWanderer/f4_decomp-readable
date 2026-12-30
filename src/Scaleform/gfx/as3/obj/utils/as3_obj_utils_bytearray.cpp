@@ -7736,18 +7736,19 @@ struct ByteArray
     uint32_t count;
     uint32_t unk4c;
     uint8_t* data;
+    uint8_t Get(uint32_t index);
 };
 void* Scaleform_GFx_AS3_VM_Error_ctor(FindResult*,uint32_t,void*);
 void Scaleform_GFx_AS3_VM_ThrowArgumentError(void* obj, void* value);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefObject*);
 
-uint8_t Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Get_ulong(ByteArray* container, uint32_t index)
+uint8_t ByteArray::Get(uint32_t index)
 {
-    if (index < container->count)
-        return container->data[index];
+    if (index < count)
+        return data[index];
 
     StackObject stack;
-    Traits* outer = container->outer;
+    Traits* outer = this->outer;
     void* obj = outer->unk80;
     void* value = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&stack, 0x5e4, obj);
     Scaleform_GFx_AS3_VM_ThrowArgumentError(obj, value);
@@ -8002,14 +8003,15 @@ namespace ns_Scaleform_HashNode_NodeRef_GetHash_Value_HashFunctor {
 struct NodeRef
 {
     void* m_p;
+    unsigned __int64 GetHash() const;
 };
 
 unsigned __int64 Scaleform_GFx_AS3_Value_HashFunctor_operator_call(void* pThis, const void* pData);
 
-unsigned __int64 Scaleform_HashNode_NodeRef_GetHash_Value_HashFunctor(const NodeRef* pThis)
+unsigned __int64 NodeRef::GetHash() const
 {
     char temp[1] = {};
-    return Scaleform_GFx_AS3_Value_HashFunctor_operator_call(&temp, pThis->m_p);
+    return Scaleform_GFx_AS3_Value_HashFunctor_operator_call(&temp, m_p);
 }
 }   // namespace ns_Scaleform_HashNode_NodeRef_GetHash_Value_HashFunctor
 
@@ -9261,16 +9263,17 @@ struct ByteArray {
     uint32_t capacity;
     uint32_t pad4c;
     uint8_t* data;
+    void Set(uint32_t index, uint8_t value);
 };
 
 void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Resize(ByteArray* array, uint32_t newCount);
 
-void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Set_ulong(ByteArray* array, uint32_t index, uint8_t value)
+void ByteArray::Set(uint32_t index, uint8_t value)
 {
-    if (index >= array->capacity)
-        Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Resize(array, index + 1);
+    if (index >= capacity)
+        Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Resize(this, index + 1);
 
-    array->data[index] = value;
+    data[index] = value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Set_ulong
 
@@ -9282,15 +9285,16 @@ struct ByteArray
 {
     uint8_t pad0[0x44];
     int m44; // +0x44
+    void Set();
 };
 
 void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Write(ByteArray*);
 
-void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Set_uint64(ByteArray* apArg1)
+void ByteArray::Set()
 {
-    apArg1->m44 = 0;
-    Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Write(apArg1);
-    apArg1->m44 = 0;
+    m44 = 0;
+    Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Write(this);
+    m44 = 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Set_uint64
 

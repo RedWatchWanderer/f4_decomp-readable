@@ -2714,6 +2714,7 @@ struct CombatObjectSaveLoadManager
 {
     uint8_t pad0[0x8];
     unsigned char m8;
+    void SetObject(void* apArg2, CombatObjectBase* apArg3);
 };
 
 struct Object3
@@ -2726,7 +2727,7 @@ unsigned char BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_NoOp
 void BSTScatterTableBase_Rehash_uint64_CombatObjectBase(Object3*);
 void BSCRC32_GenerateCRC_uint64(void*, void*, int);
 
-void CombatObjectSaveLoadManager_SetObject(CombatObjectSaveLoadManager* apArg1, void* apArg2, CombatObjectBase* apArg3)
+void CombatObjectSaveLoadManager::SetObject(void* apArg2, CombatObjectBase* apArg3)
 {
     void* tmp;
     int tmp2;
@@ -2736,7 +2737,7 @@ void CombatObjectSaveLoadManager_SetObject(CombatObjectSaveLoadManager* apArg1, 
     {
         _InterlockedIncrement((long*)&apArg3->m_uiRefCount);
     }
-    Object3* sub = (Object3*)&apArg1->m8;
+    Object3* sub = (Object3*)&m8;
     BSCRC32_GenerateCRC_uint64(&tmp2, apArg2, 0);
     int value2 = tmp2;
     if ((BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_NoOpPreviousValueFunctor(sub, (&sub->m20)[0], tmp2, &apArg2, &tmp, &tmp3)) == 0)

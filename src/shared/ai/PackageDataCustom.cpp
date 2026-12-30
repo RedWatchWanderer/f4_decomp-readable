@@ -549,16 +549,17 @@ struct TESCustomPackageData
     char pad000[0x08];
     char m_sub08[0x20];  // 0x08
     void* spNameMap;         // 0x28
+    void SetName(void* apPackData, void* acName);
 };
 
 // Looks up and applies the value.
 // src: reasoned name
-void TESCustomPackageData_SetName(TESCustomPackageData* self, void* apPackData, void* acName)
+void TESCustomPackageData::SetName(void* apPackData, void* acName)
 {
-    unsigned char value = BGSPackageDataList_GetUIDForData((char*)self + 8, apPackData, acName);
+    unsigned char value = BGSPackageDataList_GetUIDForData((char*)this + 8, apPackData, acName);
     if (value != 0xff)
     {
-        void* target = self->spNameMap;
+        void* target = spNameMap;
         if (target != NULL)
             BGSPackageDataNameMap_SetName(target, value, acName);
     }
@@ -2241,6 +2242,7 @@ struct TESCustomPackageData {
     char unk28[0x08];               // 28
     void* pTemplateParent;                    // 30
     uint16_t iVersion;                 // 38
+    void BuildFleeProcedureTree();
 };
 
 extern F18E0Name BGSTypedItem_TypeName_BGSProcedureTreeProcedure;  // the flee procedure's registered name
@@ -2302,16 +2304,16 @@ __forceinline F18E0Procedure* F18E0MakeProcedure(const F18E0Name& name)
 // src: reasoned name (sets up the flee procedure; the real name is not known yet).
 // Makes a "Flee" package and the flee procedure, ties them together and maps the package's data entries 0, 3, 4, 5,
 // 8 and 10 to slots 0 to 5.
-void TESCustomPackageData_BuildFleeProcedureTree(TESCustomPackageData* holder)
+void TESCustomPackageData::BuildFleeProcedureTree()
 {
     BSFixedString name;
     F18E0Package* package = F18E0MakePackage(*BSFixedString_ctor_char(&name, "Flee"));
     BSFixedString_dtor(&name);
     F18E0Procedure* procedure = F18E0MakeProcedure(BGSTypedItem_TypeName_BGSProcedureTreeProcedure);
-    holder->pTemplateParent = NULL;
-    holder->iVersion = 0;
+    pTemplateParent = NULL;
+    iVersion = 0;
     BGSProcedureTreeProcedure_SetProcedure(procedure, package);
-    holder->pProcedureTree = procedure;
+    pProcedureTree = procedure;
     package->Initialize(true);
     BGSProcedureBase_ParameterArray_PresizeAndNull(package->data, package->GetTypeValue());
     BGSProcedureBase_ParameterArray_SetParamByUID(package->data, 0, 0);
@@ -2924,10 +2926,11 @@ namespace ns_TESCustomPackageData_GetNameMap {
 struct TESCustomPackageData {
     char m_pad_0[0x28];
     char m_arr[1];
+    void GetNameMap(unsigned __int64 a);
 };
 
 extern "C" void BSTSmartPointer_operator_assign_PackageDataCustom(unsigned __int64, void*);
-void TESCustomPackageData_GetNameMap(TESCustomPackageData* self, unsigned __int64 a) { BSTSmartPointer_operator_assign_PackageDataCustom(a, self->m_arr); }
+void TESCustomPackageData::GetNameMap(unsigned __int64 a) { BSTSmartPointer_operator_assign_PackageDataCustom(a, m_arr); }
 }   // namespace ns_TESCustomPackageData_GetNameMap
 
 // @f4 0x140722650
@@ -2957,10 +2960,11 @@ namespace ns_TESCustomPackageData_QData {
 struct TESCustomPackageData {
     uint64_t unk00;
     uint8_t unk08;
+    void* QData();
 };
 
-void* TESCustomPackageData_QData(TESCustomPackageData* self) {
-    return &self->unk08;
+void* TESCustomPackageData::QData() {
+    return &unk08;
 }
 }   // namespace ns_TESCustomPackageData_QData
 
@@ -2969,10 +2973,11 @@ namespace ns_BGSProcedureBase_QParameters {
 struct BGSProcedureBase {
     uint64_t unk00;
     uint8_t unk08;
+    void* QParameters();
 };
 
-void* BGSProcedureBase_QParameters(BGSProcedureBase* self) {
-    return &self->unk08;
+void* BGSProcedureBase::QParameters() {
+    return &unk08;
 }
 }   // namespace ns_BGSProcedureBase_QParameters
 
@@ -2981,10 +2986,11 @@ namespace ns_CustomUtils_HasForceGreetVisitor_QResult {
 struct HasForceGreetVisitor {
     uint64_t unk00;
     uint8_t bHasForceGreet;
+    unsigned int QResult();
 };
 
-unsigned int CustomUtils_HasForceGreetVisitor_QResult(HasForceGreetVisitor* self) {
-    return self->bHasForceGreet;
+unsigned int HasForceGreetVisitor::QResult() {
+    return bHasForceGreet;
 }
 }   // namespace ns_CustomUtils_HasForceGreetVisitor_QResult
 

@@ -1954,10 +1954,11 @@ struct BSGameSound {
     uint64_t unk20;
     uint64_t unk28;
     uint8_t unk30;
+    void* GetBeamEnd();
 };
 
-void* BSGameSound_GetBeamEnd(BSGameSound* self) {
-    return &self->unk30;
+void* BSGameSound::GetBeamEnd() {
+    return &unk30;
 }
 }   // namespace ns_BSGameSound_GetBeamEnd
 
@@ -2002,6 +2003,7 @@ struct AudioLoadTask
     uint64_t pChildren;
     uint64_t unk58;
     uint64_t pSound;
+    bool GetDescription(char* buffer, uint32_t size);
 };
 
 struct Object2
@@ -2021,10 +2023,10 @@ void atexit_atonexit(void* arg);
 const char* BSFixedString_QString(void* str);
 int FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
 
-bool AudioLoadTask_GetDescription(AudioLoadTask* task, char* buffer, uint32_t size)
+bool AudioLoadTask::GetDescription(char* buffer, uint32_t size)
 {
     const char* name;
-    if (task->pSound != 0)
+    if (pSound != 0)
     {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
@@ -2571,12 +2573,13 @@ public:
 struct BSGameSound {
     char unk00[0x68];
     BSAudioDataSrcBase* voice;  // 68
+    void* GetSize() const;
 };
 
 // src: reasoned; slot 1 of the voice when it has one of the 0x3000000 flags, else null. Name unknown.
-void* BSGameSound_GetSize(const BSGameSound* owner)
+void* BSGameSound::GetSize() const
 {
-    BSAudioDataSrcBase* voice = owner->voice;
+    BSAudioDataSrcBase* voice = this->voice;
     if (voice && (voice->uiFlags & 0x3000000)) {
         return voice->Slot01();
     }
@@ -2590,12 +2593,13 @@ struct BSAudioManagerThread
 {
     uint8_t unk00[0x64];
     uint32_t iSleepTime; // 0x64
+    uint32_t GetSleepTime() const;
 };
 
 // Returns the 32-bit field at offset 0x64.
-uint32_t BSAudioManagerThread_GetSleepTime(const BSAudioManagerThread* object)
+uint32_t BSAudioManagerThread::GetSleepTime() const
 {
-    return object->iSleepTime;
+    return iSleepTime;
 }
 }   // namespace ns_BSAudioManagerThread_GetSleepTime
 
@@ -2607,12 +2611,13 @@ struct BSGameSound {
     unsigned int low;   // 48
     unsigned int unk4c; // 4c
     unsigned int high;  // 50
+    unsigned long long GetSoundHash() const;
 };
 
 // src: reasoned; the 64-bit id (high half at +0x50, low half at +0x48). Name unknown.
-unsigned long long BSGameSound_GetSoundHash(const BSGameSound* object)
+unsigned long long BSGameSound::GetSoundHash() const
 {
-    return ((unsigned long long)object->high << 32) | object->low;
+    return ((unsigned long long)high << 32) | low;
 }
 }   // namespace ns_BSGameSound_GetSoundHash
 
@@ -2621,9 +2626,10 @@ namespace ns_BSGameSound_GetSoundType {
 struct BSGameSound {
     char m_pad[0x94];
     int m_value;
+    int GetSoundType();
 };
 
-int BSGameSound_GetSoundType(BSGameSound* self) { return self->m_value; }
+int BSGameSound::GetSoundType() { return m_value; }
 }   // namespace ns_BSGameSound_GetSoundType
 
 // @f4 0x141ae4b70
@@ -2690,10 +2696,11 @@ struct BSAudioListener {
     uint64_t unk10;
     uint64_t unk18;
     uint8_t unk20;
+    void* GetTopOrientation();
 };
 
-void* BSAudioListener_GetTopOrientation(BSAudioListener* self) {
-    return &self->unk20;
+void* BSAudioListener::GetTopOrientation() {
+    return &unk20;
 }
 }   // namespace ns_BSAudioListener_GetTopOrientation
 
@@ -3019,12 +3026,13 @@ namespace ns_SoundMessageList_IsEmpty {
 struct SoundMessageList {
     void* pHead;   // 00
     void* pTail;  // 08
+    bool IsEmpty() const;
 };
 
 // src: reasoned; true when both pointers are null. Name unknown.
-bool SoundMessageList_IsEmpty(const SoundMessageList* pair)
+bool SoundMessageList::IsEmpty() const
 {
-    return pair->pHead == 0 && pair->pTail == 0;
+    return pHead == 0 && pTail == 0;
 }
 }   // namespace ns_SoundMessageList_IsEmpty
 
@@ -3037,13 +3045,14 @@ struct BSGameSound
 	char pad00[0x94];
 	unsigned int uiSoundTypeFlags;
 	unsigned int uiStateFlags;
+    unsigned char IsFinishedOneShot();
 };
 
-unsigned char BSGameSound_IsFinishedOneShot(BSGameSound* apThis)
+unsigned char BSGameSound::IsFinishedOneShot()
 {
-	if (((unsigned char)(apThis->uiSoundTypeFlags >> 4) & 1))
+	if (((unsigned char)(uiSoundTypeFlags >> 4) & 1))
 	{
-	unsigned int u982 = apThis->uiStateFlags;
+	unsigned int u982 = uiStateFlags;
 	if (((unsigned char)(u982 >> 8) & 1))
 	{
 	if (!((unsigned char)(u982 >> 7) & 1))
@@ -3067,9 +3076,10 @@ namespace ns_BSGameSound_IsInaudible {
 struct BSGameSound {
     char m_pad_0x0[0x98];
     unsigned uiStateFlags;
+    unsigned IsInaudible();
 };
 
-unsigned BSGameSound_IsInaudible(BSGameSound* self) { return (self->uiStateFlags >> 13) & 1; }
+unsigned BSGameSound::IsInaudible() { return (uiStateFlags >> 13) & 1; }
 }   // namespace ns_BSGameSound_IsInaudible
 
 // @f4 0x141ae54f0
@@ -3129,10 +3139,11 @@ struct BSSoundInfo {
     uint32_t uiPlaybackPositionMS;
     uint8_t bIsPlaying;
     uint8_t bIsPaused;
+    unsigned int IsPaused();
 };
 
-unsigned int BSSoundInfo_IsPaused(BSSoundInfo* self) {
-    return self->bIsPaused;
+unsigned int BSSoundInfo::IsPaused() {
+    return bIsPaused;
 }
 }   // namespace ns_BSSoundInfo_IsPaused
 
@@ -3179,10 +3190,11 @@ struct BSSoundInfo {
     uint64_t unk18;
     uint32_t uiPlaybackPositionMS;
     uint8_t bIsPlaying;
+    unsigned int IsPlaying();
 };
 
-unsigned int BSSoundInfo_IsPlaying(BSSoundInfo* self) {
-    return self->bIsPlaying;
+unsigned int BSSoundInfo::IsPlaying() {
+    return bIsPlaying;
 }
 }   // namespace ns_BSSoundInfo_IsPlaying
 
@@ -3191,9 +3203,10 @@ namespace ns_BSGameSound_IsSoundFinished {
 struct BSGameSound {
     char m_pad_0x0[0x98];
     unsigned uiStateFlags;
+    unsigned IsSoundFinished();
 };
 
-unsigned BSGameSound_IsSoundFinished(BSGameSound* self) { return (self->uiStateFlags >> 10) & 1; }
+unsigned BSGameSound::IsSoundFinished() { return (uiStateFlags >> 10) & 1; }
 }   // namespace ns_BSGameSound_IsSoundFinished
 
 // @f4 0x141ae5580
@@ -3213,10 +3226,11 @@ struct BSAudioManagerThread {
     uint64_t SuspendedSema;
     uint8_t bExit;
     uint8_t bSuspended;
+    unsigned int IsSuspended();
 };
 
-unsigned int BSAudioManagerThread_IsSuspended(BSAudioManagerThread* self) {
-    return self->bSuspended;
+unsigned int BSAudioManagerThread::IsSuspended() {
+    return bSuspended;
 }
 }   // namespace ns_BSAudioManagerThread_IsSuspended
 
@@ -6260,13 +6274,14 @@ struct BSAudioManagerThread {
     void* SuspendSema;   // 50
     char unk58[9];
     bool bSuspended;      // 61
+    void Resume() const;
 };
 
 // src: Windows import (ReleaseSemaphore); releases the semaphore once when the flag is set. Name unknown.
-void BSAudioManagerThread_Resume(const BSAudioManagerThread* object)
+void BSAudioManagerThread::Resume() const
 {
-    if (object->bSuspended) {
-        ReleaseSemaphore(object->SuspendSema, 1, 0);
+    if (bSuspended) {
+        ReleaseSemaphore(SuspendSema, 1, 0);
     }
 }
 }   // namespace ns_BSAudioManagerThread_Resume
@@ -8016,15 +8031,16 @@ struct BSAudioManagerThread {
     void* SuspendedSema;        // 58
     char bExit;        // 60
     bool bSuspended;      // 61
+    void Suspend();
 };
 
 // src: Windows import (ReleaseSemaphore, WaitForSingleObject); wakes the worker and waits until it signals done. Name unknown.
-void BSAudioManagerThread_Suspend(BSAudioManagerThread* worker)
+void BSAudioManagerThread::Suspend()
 {
-    worker->bSuspended = true;
-    ReleaseSemaphore(worker->SuspendedSema, 1, 0);
-    WaitForSingleObject(worker->SuspendSema, 0xffffffff);
-    worker->bSuspended = false;
+    bSuspended = true;
+    ReleaseSemaphore(SuspendedSema, 1, 0);
+    WaitForSingleObject(SuspendSema, 0xffffffff);
+    bSuspended = false;
 }
 }   // namespace ns_BSAudioManagerThread_Suspend
 

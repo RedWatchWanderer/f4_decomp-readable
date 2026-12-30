@@ -70,6 +70,7 @@ struct SubtitleManager {
     uint32_t hCurrentSpeaker;        // +0x20
     char pad24[4];
     void* field28;      // +0x28
+    void UpdateSubtitles();
 };
 
 // A stored copy of the registry id token.  src: reasoned name
@@ -89,21 +90,21 @@ extern "C" void BSTValueEventSource_HUDSubtitleDisplayEvent_ClearValueIfHasValue
 
 // Drops stale entries from the registry, then refreshes its current id.
 // src: reasoned name
-void SubtitleManager_UpdateSubtitles(SubtitleManager* self)
+void SubtitleManager::UpdateSubtitles()
 {
     BSReadWriteLock_LockForWrite(nsSubtitleMgr_SubtitleLock);
 
-    if (self->SubtitlePriorityArray.count != 0) {
+    if (SubtitlePriorityArray.count != 0) {
         IdSnapshot saved;
-        saved.value = self->hCurrentSpeaker;
+        saved.value = hCurrentSpeaker;
 
-        SubtitleManager_ApplyDistanceCheck(self);
-        QuickSort_SubtitleInfo_SubtitleManager_BSTArrayHeapAllocator(&self->SubtitlePriorityArray, self);
+        SubtitleManager_ApplyDistanceCheck(this);
+        QuickSort_SubtitleInfo_SubtitleManager_BSTArrayHeapAllocator(&SubtitlePriorityArray, this);
 
-        if (!SubtitleManager_DisplayNextSubtitle(self)) {
+        if (!SubtitleManager_DisplayNextSubtitle(this)) {
             uint32_t current = BSUntypedPointerHandle_21_5_hNull;
-            if (saved.value != current || self->hCurrentSpeaker != current)
-                BSTValueEventSource_HUDSubtitleDisplayEvent_ClearValueIfHasValue(&self->field28);
+            if (saved.value != current || hCurrentSpeaker != current)
+                BSTValueEventSource_HUDSubtitleDisplayEvent_ClearValueIfHasValue(&field28);
         }
     }
 

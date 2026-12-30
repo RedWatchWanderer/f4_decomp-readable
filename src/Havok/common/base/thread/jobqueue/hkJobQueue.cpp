@@ -1793,25 +1793,26 @@ struct hkJobQueue
     int32_t m_numQueueSemaphores;
     QueueOrder unkcc[5];
     int8_t unk13a[12];
+    int findNextJob(void* jobOut, DynamicData* data);
 };
 
 void hkQueue_hkJobQueue_JobQueueEntry_enqueueInFront(JobQueueStorage* queue, const JobQueueEntry& job);
 void hkJobQueue_checkQueueAndReleaseOneWaitingThread(hkJobQueue* queue, int32_t queueIndex, DynamicData* data);
 
 // src: PC_PDB_2019 0x1418f1f00
-int hkJobQueue_findNextJob(hkJobQueue* queue, void* jobOut, DynamicData* data)
+int hkJobQueue::findNextJob(void* jobOut, DynamicData* data)
 {
     int32_t tlsThread = (int32_t)(uintptr_t)TlsGetValue(hkThreadNumber);
     int32_t threadIndex;
     if (tlsThread == 0)
-        threadIndex = queue->m_masterThreadQueue;
+        threadIndex = m_masterThreadQueue;
     else
     {
         int32_t tlsIndex = (int32_t)(uintptr_t)TlsGetValue(hkThreadNumber);
-        threadIndex = queue->unk13a[tlsIndex];
+        threadIndex = unk13a[tlsIndex];
     }
 
-    const QueueOrder* orders = queue->unkcc;
+    const QueueOrder* orders = unkcc;
     const int8_t* cursor = orders[threadIndex].unk00;
     int32_t queueIndex = cursor[0];
 
@@ -1833,11 +1834,11 @@ int hkJobQueue_findNextJob(hkJobQueue* queue, void* jobOut, DynamicData* data)
             --slot->pendingCount;
             slot->unk0c = next;
 
-            int32_t result = queue->unk30(queue, data, &job, jobOut);
+            int32_t result = unk30(this, data, &job, jobOut);
             if (result == 1)
             {
                 hkQueue_hkJobQueue_JobQueueEntry_enqueueInFront(&slot->unk00, job);
-                hkJobQueue_checkQueueAndReleaseOneWaitingThread(queue, queueIndex, data);
+                hkJobQueue_checkQueueAndReleaseOneWaitingThread(this, queueIndex, data);
             }
 
             uint32_t counter = job.unk01;
@@ -1885,6 +1886,7 @@ struct hkJobQueue {
     uint8_t unk000[0x330];
     Object2 m_customJobSetup;
     int32_t unk33c;
+    void registerJobWithCpuThread(int32_t a, uint8_t b, int32_t c);
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
@@ -1892,18 +1894,18 @@ extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void* allocator, Object2* array, uint32_t itemSize);
 void hkJobQueue_updateJobQueryRules(hkJobQueue* owner);
 
-void hkJobQueue_registerJobWithCpuThread(hkJobQueue* owner, int32_t a, uint8_t b, int32_t c)
+void hkJobQueue::registerJobWithCpuThread(int32_t a, uint8_t b, int32_t c)
 {
-    int32_t count = owner->m_customJobSetup.size;
+    int32_t count = m_customJobSetup.size;
     if (count >= 1) {
         for (int64_t i = 0; i < count; ++i) {
-            CustomJobTypeSetup* entry = &owner->m_customJobSetup.data[i];
+            CustomJobTypeSetup* entry = &m_customJobSetup.data[i];
             if (entry->m_jobType == a && entry->m_jobSubType == b && entry->m_threadId == c)
                 return;
         }
     }
 
-    Object2* array = &owner->m_customJobSetup;
+    Object2* array = &m_customJobSetup;
     if (array->size == (int32_t)(array->capacityFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0xc);
 
@@ -1913,7 +1915,7 @@ void hkJobQueue_registerJobWithCpuThread(hkJobQueue* owner, int32_t a, uint8_t b
     slot->m_jobType = a;
     slot->m_jobSubType = b;
     slot->m_threadId = c;
-    hkJobQueue_updateJobQueryRules(owner);
+    hkJobQueue_updateJobQueryRules(this);
 }
 }   // namespace ns_hkJobQueue_registerJobWithCpuThread
 
@@ -2014,6 +2016,7 @@ struct hkJobQueue
 {
     uint8_t pad0[0x28];
     DynamicData* m_data; // +0x28
+    void setWaitPolicy(int apArg2);
 };
 
 struct DynamicData
@@ -2026,21 +2029,21 @@ void* hkJobQueue_releaseWaitingThreads(void*, void*, void*) throw();
 void* hkJobQueue_lockQueue(void*, void*);
 void hkJobQueue_unlockQueue(void*, void*);
 
-void hkJobQueue_setWaitPolicy(hkJobQueue* __restrict apArg1, int apArg2)
+void hkJobQueue::setWaitPolicy(int apArg2)
 {
     void* __restrict result;
     {
         unsigned char tmp[544];
-        result = hkJobQueue_lockQueue(apArg1, tmp);
+        result = hkJobQueue_lockQueue(this, tmp);
     }
     void* __restrict value2;
-    value2 = apArg1->m_data;
-    apArg1->m_data->m_waitPolicy = apArg2;
+    value2 = m_data;
+    m_data->m_waitPolicy = apArg2;
     if (0 == apArg2)
     {
-        hkJobQueue_releaseWaitingThreads(apArg1, result, value2);
+        hkJobQueue_releaseWaitingThreads(this, result, value2);
     }
-    hkJobQueue_unlockQueue(apArg1, result);
+    hkJobQueue_unlockQueue(this, result);
 }
 }   // namespace ns_hkJobQueue_setWaitPolicy
 

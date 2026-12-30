@@ -4224,12 +4224,13 @@ struct DoubleFormatter {
     uint64_t Value;
     uint64_t Len;
     uint8_t unk48;
+    void AppendSignCharLeft(uint8_t plus, uint8_t minus);
 };
 char* Scaleform_AppendCharLeft(char*,char*,uint32_t);
 
-void Scaleform_DoubleFormatter_AppendSignCharLeft(DoubleFormatter* self, uint8_t plus, uint8_t minus)
+void DoubleFormatter::AppendSignCharLeft(uint8_t plus, uint8_t minus)
 {
-    Source* source = self->pParentFmt;
+    Source* source = pParentFmt;
     if (source != 0)
     {
         Inner* inner = (Inner*)source->unk20;
@@ -4238,12 +4239,12 @@ void Scaleform_DoubleFormatter_AppendSignCharLeft(DoubleFormatter* self, uint8_t
             uint8_t* info = (uint8_t*)inner->unk10();
             if (plus)
             {
-                self->ValueStr = Scaleform_AppendCharLeft((char*)&self->unk48, self->ValueStr, *(uint32_t*)(info + 0x24));
+                ValueStr = Scaleform_AppendCharLeft((char*)&unk48, ValueStr, *(uint32_t*)(info + 0x24));
                 return;
             }
             if (minus)
             {
-                self->ValueStr = Scaleform_AppendCharLeft((char*)&self->unk48, self->ValueStr, *(uint32_t*)(info + 0x20));
+                ValueStr = Scaleform_AppendCharLeft((char*)&unk48, ValueStr, *(uint32_t*)(info + 0x20));
                 return;
             }
             return;
@@ -4252,13 +4253,13 @@ void Scaleform_DoubleFormatter_AppendSignCharLeft(DoubleFormatter* self, uint8_t
 
     if (plus)
     {
-        char* cursor = --self->ValueStr;
+        char* cursor = --ValueStr;
         *cursor = '-';
         return;
     }
     if (minus)
     {
-        char* cursor = --self->ValueStr;
+        char* cursor = --ValueStr;
         *cursor = '+';
     }
 }
@@ -4299,12 +4300,13 @@ struct LongFormatter {
     char* cursor;
     uint8_t unk30[0x10];
     uint8_t buffer;
+    void AppendSignCharLeft(uint8_t forceSign);
 };
 char* Scaleform_AppendCharLeft(char*, char*, uint32_t);
 
-void Scaleform_LongFormatter_AppendSignCharLeft(LongFormatter* formatter, uint8_t forceSign)
+void LongFormatter::AppendSignCharLeft(uint8_t forceSign)
 {
-    Inner* inner = formatter->inner;
+    Inner* inner = this->inner;
     if (inner != 0)
     {
         Source* source = inner->source;
@@ -4313,12 +4315,12 @@ void Scaleform_LongFormatter_AppendSignCharLeft(LongFormatter* formatter, uint8_
             Value* value = (Value*)source->unk10();
             if (forceSign)
             {
-                formatter->cursor = Scaleform_AppendCharLeft(reinterpret_cast<char*>(&formatter->buffer), formatter->cursor, value->unk24);
+                cursor = Scaleform_AppendCharLeft(reinterpret_cast<char*>(&buffer), cursor, value->unk24);
                 return;
             }
-            if (formatter->flags & 0x80)
+            if (flags & 0x80)
             {
-                formatter->cursor = Scaleform_AppendCharLeft(reinterpret_cast<char*>(&formatter->buffer), formatter->cursor, value->unk20);
+                cursor = Scaleform_AppendCharLeft(reinterpret_cast<char*>(&buffer), cursor, value->unk20);
                 return;
             }
             return;
@@ -4327,14 +4329,14 @@ void Scaleform_LongFormatter_AppendSignCharLeft(LongFormatter* formatter, uint8_
 
     if (forceSign)
     {
-        --formatter->cursor;
-        *formatter->cursor = '-';
+        --cursor;
+        *cursor = '-';
         return;
     }
-    if (formatter->flags & 0x80)
+    if (flags & 0x80)
     {
-        --formatter->cursor;
-        *formatter->cursor = '+';
+        --cursor;
+        *cursor = '+';
     }
 }
 }   // namespace ns_Scaleform_LongFormatter_AppendSignCharLeft
@@ -5357,21 +5359,22 @@ struct MsgFormat
     char pad00[9];
     uint8_t unk09;
     uint16_t unk0a;
+    void FinishFormatD();
 };
 
 void Scaleform_MsgFormat_BindNonPos(MsgFormat* self);
 void Scaleform_MsgFormat_MakeString(MsgFormat* self);
 
-void Scaleform_MsgFormat_FinishFormatD(MsgFormat* self)
+void MsgFormat::FinishFormatD()
 {
-    if (self->unk0a != 0)
+    if (unk0a != 0)
     {
-        self->unk09 = 0xff;
-        Scaleform_MsgFormat_BindNonPos(self);
+        unk09 = 0xff;
+        Scaleform_MsgFormat_BindNonPos(this);
     }
     else
     {
-        Scaleform_MsgFormat_MakeString(self);
+        Scaleform_MsgFormat_MakeString(this);
     }
 }
 }   // namespace ns_Scaleform_MsgFormat_FinishFormatD
@@ -5870,12 +5873,13 @@ struct fmt_record
 {
     uint64_t unk00; // 000
     uint64_t unk08; // 008
+    uint64_t* GetValue();
 };
 
 // Returns the address of the object's field at 0x08.
-uint64_t* Scaleform_MsgFormat_fmt_record_GetValue(fmt_record* object)
+uint64_t* fmt_record::GetValue()
 {
-    return &object->unk08;
+    return &unk08;
 }
 }   // namespace ns_Scaleform_MsgFormat_fmt_record_GetValue
 
@@ -5887,12 +5891,13 @@ struct Formatter
 {
     uint8_t pad0[0x8];
     void* m8; // +0x8
+    bool HasParent();
 };
 
 
-bool Scaleform_Formatter_HasParent(Formatter* apArg1)
+bool Formatter::HasParent()
 {
-    return (apArg1->m8 != 0);
+    return (m8 != 0);
 }
 }   // namespace ns_Scaleform_Formatter_HasParent
 
@@ -8036,12 +8041,13 @@ struct NumericBase
 {
     uint32_t unk00;
     uint8_t flags;
+    void SetPrefixChar(uint8_t value);
 };
 
-void Scaleform_NumericBase_SetPrefixChar(NumericBase* object, uint8_t value)
+void NumericBase::SetPrefixChar(uint8_t value)
 {
-    object->flags &= 0x80;
-    object->flags |= value & 0x7f;
+    flags &= 0x80;
+    flags |= value & 0x7f;
 }
 }   // namespace ns_Scaleform_NumericBase_SetPrefixChar
 
@@ -8056,13 +8062,14 @@ struct DoubleFormatter
 {
     uint8_t unk00[0x25];
     uint8_t flags;
+    DoubleFormatter* SetSeparatorChar(uint8_t value);
 };
 
-DoubleFormatter* Scaleform_DoubleFormatter_SetSeparatorChar(DoubleFormatter* object, uint8_t value)
+DoubleFormatter* DoubleFormatter::SetSeparatorChar(uint8_t value)
 {
-    object->flags &= 0x80;
-    object->flags |= value & 0x7f;
-    return object;
+    flags &= 0x80;
+    flags |= value & 0x7f;
+    return this;
 }
 }   // namespace ns_Scaleform_DoubleFormatter_SetSeparatorChar
 
@@ -8072,13 +8079,14 @@ struct LongFormatter
 {
     uint8_t unk00[0x25];
     uint8_t flags;
+    LongFormatter* SetSeparatorChar(uint8_t value);
 };
 
-LongFormatter* Scaleform_LongFormatter_SetSeparatorChar(LongFormatter* object, uint8_t value)
+LongFormatter* LongFormatter::SetSeparatorChar(uint8_t value)
 {
-    object->flags &= 0x80;
-    object->flags |= value & 0x7f;
-    return object;
+    flags &= 0x80;
+    flags |= value & 0x7f;
+    return this;
 }
 }   // namespace ns_Scaleform_LongFormatter_SetSeparatorChar
 
@@ -8092,12 +8100,13 @@ struct NumericBase
     uint8_t unk03;
     uint8_t unk04;
     uint8_t flags;
+    void SetSeparatorChar(uint8_t value);
 };
 
-void Scaleform_NumericBase_SetSeparatorChar(NumericBase* object, uint8_t value)
+void NumericBase::SetSeparatorChar(uint8_t value)
 {
-    object->flags &= 0x80;
-    object->flags |= value & 0x7f;
+    flags &= 0x80;
+    flags |= value & 0x7f;
 }
 }   // namespace ns_Scaleform_NumericBase_SetSeparatorChar
 
@@ -8112,12 +8121,13 @@ struct NumericBase
     uint8_t unk04;
     uint8_t unk05;
     uint8_t flags06;
+    void SetSharpSign(uint8_t value);
 };
 
-void Scaleform_NumericBase_SetSharpSign(NumericBase* object, uint8_t value)
+void NumericBase::SetSharpSign(uint8_t value)
 {
-    object->flags06 &= 0xf7;
-    object->flags06 |= (uint8_t)((value & 1) << 3);
+    flags06 &= 0xf7;
+    flags06 |= (uint8_t)((value & 1) << 3);
 }
 }   // namespace ns_Scaleform_NumericBase_SetSharpSign
 
@@ -8131,12 +8141,13 @@ struct NumericBase
     uint8_t unk03;
     uint8_t unk04;
     uint8_t flags;
+    void SetShowSign(uint8_t value);
 };
 
-void Scaleform_NumericBase_SetShowSign(NumericBase* object, uint8_t value)
+void NumericBase::SetShowSign(uint8_t value)
 {
-    object->flags &= 0x7f;
-    object->flags |= (uint8_t)(value << 7);
+    flags &= 0x7f;
+    flags |= (uint8_t)(value << 7);
 }
 }   // namespace ns_Scaleform_NumericBase_SetShowSign
 

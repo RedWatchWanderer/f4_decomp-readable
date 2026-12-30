@@ -233,19 +233,20 @@ struct BGSStoryTeller {
     uint64_t unk30;
     uint32_t StoryEventQueueA_iSize;
     uint32_t unk3c;
+    void FindQuestsForAllEventsInQueue();
 };
 
 // BGSStoryTeller_FindQuestsForAllEventsInQueue: 79 bytes. Runs the deferred reset when the owner is marked.
-void BGSStoryTeller_FindQuestsForAllEventsInQueue(BGSStoryTeller* self)
+void BGSStoryTeller::FindQuestsForAllEventsInQueue()
 {
-    if (self->ImmediateEventsA_iSize != 0 || self->StoryEventQueueA_iSize != 0)
+    if (ImmediateEventsA_iSize != 0 || StoryEventQueueA_iSize != 0)
     {
         BGSStoryManager_Revert(BSTSingletonSDMBase_pinstanceS_BGSStoryManager);
         TESQuest_ClearPartialQuestData();
         void* value = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
         BGSStoryEventManager_ProcessEvents(value);
         bUseTimedFind = false;
-        BGSStoryTeller_FindQuestsForEvents(self);
+        BGSStoryTeller_FindQuestsForEvents(this);
         bUseTimedFind = true;
     }
 }
@@ -350,6 +351,7 @@ struct BGSStoryTeller {
   unsigned capacity, freeCount;
   char allocator[0x100 - 0xec];
   Entry *QuestStageWaitMap_pTable;
+    void SaveGame(BGSSaveFormBuffer *output);
 };
 inline Iterator::Iterator(const BGSStoryTeller &t, Position position)
     : entry(0), limit(0) {
@@ -365,37 +367,37 @@ inline Iterator::Iterator(const BGSStoryTeller &t, Position position)
   }
 }
 
-void BGSStoryTeller_SaveGame(BGSStoryTeller *records, BGSSaveFormBuffer *output) {
-  unsigned count = records->records.count;
+void BGSStoryTeller::SaveGame(BGSSaveFormBuffer *output) {
+  unsigned count = this->records.count;
   output->SaveData(&count, sizeof(count));
   for (unsigned i = 0; i < count; ++i)
-    BGSStoryEvent_SaveGame(&records->records.data[i], output);
-  count = records->previousRecords.count;
+    BGSStoryEvent_SaveGame(&this->records.data[i], output);
+  count = previousRecords.count;
   output->SaveData(&count, sizeof(count));
   for (unsigned i = 0; i < count; ++i)
-    BGSStoryEvent_SaveGame(&records->previousRecords.data[i], output);
-  count = records->forms.count;
+    BGSStoryEvent_SaveGame(&previousRecords.data[i], output);
+  count = forms.count;
   output->SaveData(&count, sizeof(count));
   for (unsigned i = 0; i < count; ++i)
-    BGSSaveGameBuffer_SaveFormID_TESForm(output, records->forms.data[i], false);
-  count = records->added.count;
+    BGSSaveGameBuffer_SaveFormID_TESForm(output, forms.data[i], false);
+  count = added.count;
   output->SaveData(&count, sizeof(count));
   for (unsigned i = 0; i < count; ++i)
-    BGSSaveGameBuffer_SaveFormID_TESForm(output, records->added.data[i], false);
-  count = records->removed.count;
+    BGSSaveGameBuffer_SaveFormID_TESForm(output, added.data[i], false);
+  count = removed.count;
   output->SaveData(&count, sizeof(count));
   for (unsigned i = 0; i < count; ++i)
-    BGSSaveGameBuffer_SaveFormID_TESForm(output, records->removed.data[i], false);
-  BGSSaveGameBuffer_SaveVariableSizedValue(output, records->capacity - records->freeCount);
+    BGSSaveGameBuffer_SaveFormID_TESForm(output, removed.data[i], false);
+  BGSSaveGameBuffer_SaveVariableSizedValue(output, capacity - freeCount);
   SaveVisitor visitor = {&output};
-  Iterator it(*records, Iterator::First);
-  Iterator last(*records, Iterator::End);
+  Iterator it(*this, Iterator::First);
+  Iterator last(*this, Iterator::End);
   int action = 1;
   while (it != last && action == 1) {
     action = visitor.BGSStoryTeller_lambda_c8d321f0_operator_call(it->key, it->value);
     ++it;
   }
-  output->SaveData(&records->bStartUpQuestsInitted, sizeof(records->bStartUpQuestsInitted));
+  output->SaveData(&bStartUpQuestsInitted, sizeof(bStartUpQuestsInitted));
 }
 }   // namespace ns_BGSStoryTeller_SaveGame
 
@@ -470,26 +472,27 @@ struct BGSStoryTeller
     uint32_t QuestStageWaitMap_uiLastFree;
     uint8_t unkF0[0x10];
     Object2* QuestStageWaitMap_pTable;
+    void Revert(void* buffer);
 };
 
-void BGSStoryTeller_Revert(BGSStoryTeller* storyTeller, void* buffer)
+void BGSStoryTeller::Revert(void* buffer)
 {
     AllocationContextScope scope;
     scope.Enter(0x6c);
 
-    ClearArray(&storyTeller->ImmediateEventsA);
-    ClearArray(&storyTeller->StoryEventQueueA);
-    ClearArray(&storyTeller->QueuedStartQuestsA);
-    ClearArray(&storyTeller->RunningQuestsA);
-    ClearArray(&storyTeller->QueuedStopQuestsA);
-    ClearArray(&storyTeller->InfoClearQuestsA);
+    ClearArray(&ImmediateEventsA);
+    ClearArray(&StoryEventQueueA);
+    ClearArray(&QueuedStartQuestsA);
+    ClearArray(&RunningQuestsA);
+    ClearArray(&QueuedStopQuestsA);
+    ClearArray(&InfoClearQuestsA);
 
-    if (storyTeller->QuestStageWaitMap_pTable != 0)
+    if (QuestStageWaitMap_pTable != 0)
     {
-        uint32_t remaining = storyTeller->QuestStageWaitMap_uiSize;
+        uint32_t remaining = QuestStageWaitMap_uiSize;
         if (remaining != 0)
         {
-            Object2* entry = storyTeller->QuestStageWaitMap_pTable;
+            Object2* entry = QuestStageWaitMap_pTable;
             while (remaining--)
             {
                 if (entry->unk10 != 0)
@@ -512,16 +515,16 @@ void BGSStoryTeller_Revert(BGSStoryTeller* storyTeller, void* buffer)
     }
     else
     {
-        storyTeller->QuestStageWaitMap_uiSize = 0;
+        QuestStageWaitMap_uiSize = 0;
     }
 
-    uint32_t finalCount = storyTeller->QuestStageWaitMap_uiSize;
-    storyTeller->QuestStageWaitMap_uiFree = finalCount;
-    storyTeller->QuestStageWaitMap_uiLastFree = finalCount;
-    storyTeller->bStartUpQuestsInitted = 0;
+    uint32_t finalCount = QuestStageWaitMap_uiSize;
+    QuestStageWaitMap_uiFree = finalCount;
+    QuestStageWaitMap_uiLastFree = finalCount;
+    bStartUpQuestsInitted = 0;
 
-    ClearArray(&storyTeller->HelloTopicQuestsA);
-    ClearArray(&storyTeller->GreetingTopicQuestsA);
+    ClearArray(&HelloTopicQuestsA);
+    ClearArray(&GreetingTopicQuestsA);
 
     BGSStoryManager_Revert((*&BSTSingletonSDMBase_pinstanceS_BGSStoryManager));
     scope.Leave();
@@ -537,6 +540,7 @@ struct BGSStoryTeller
 {
 	char pad00[0xd0];
 	unsigned char bStartUpQuestsInitted;
+    void MakeSureStartUpQuestsRunning();
 };
 
 struct Local8
@@ -547,12 +551,12 @@ struct Local8
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 void TESDataHandler_ForEachFormOfType_StartUpStartUpQuestsFunctor(unsigned __int64, unsigned int, void*);
 
-void BGSStoryTeller_MakeSureStartUpQuestsRunning(BGSStoryTeller* apThis)
+void BGSStoryTeller::MakeSureStartUpQuestsRunning()
 {
 	Local8 kLocal8;
-	apThis->bStartUpQuestsInitted = 0;
+	bStartUpQuestsInitted = 0;
 	TESDataHandler_ForEachFormOfType_StartUpStartUpQuestsFunctor(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x50, &kLocal8);
-	apThis->bStartUpQuestsInitted = 1;
+	bStartUpQuestsInitted = 1;
 }
 }   // namespace ns_BGSStoryTeller_MakeSureStartUpQuestsRunning
 

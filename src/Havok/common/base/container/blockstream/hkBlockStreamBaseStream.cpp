@@ -30,18 +30,19 @@ struct Stream
     uint8_t padc[0xc];
     unsigned char m18;
     unsigned char m19;
+    void initBlockStream(hkThreadLocalBlockStreamAllocator* apArg2, unsigned char apArg3);
 };
 
 void hkBlockStreamBase_Stream_blockAlloc(Stream*, hkThreadLocalBlockStreamAllocator*, unsigned char);
 
-void hkBlockStreamBase_Stream_initBlockStream(Stream* apArg1, hkThreadLocalBlockStreamAllocator* apArg2, unsigned char apArg3)
+void Stream::initBlockStream(hkThreadLocalBlockStreamAllocator* apArg2, unsigned char apArg3)
 {
     void* value = apArg2->m_blockStreamAllocator;
-    apArg1->m8 = 0;
-    apArg1->m0 = value;
-    (&apArg1->m18)[0] = 0;
-    apArg1->m19 = apArg3;
-    hkBlockStreamBase_Stream_blockAlloc(apArg1, apArg2, apArg3);
+    m8 = 0;
+    m0 = value;
+    (&m18)[0] = 0;
+    m19 = apArg3;
+    hkBlockStreamBase_Stream_blockAlloc(this, apArg2, apArg3);
 }
 }   // namespace ns_hkBlockStreamBase_Stream_initBlockStream
 

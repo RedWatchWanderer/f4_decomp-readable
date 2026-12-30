@@ -606,6 +606,7 @@ struct DrawingContext
     PackedShape* child;
     uint8_t unk40[0x8c];
     uint8_t flags;
+    bool AcquirePath(bool flag);
 };
 
 struct Temp
@@ -616,29 +617,29 @@ struct Temp
 void Scaleform_GFx_DrawingContext_FinishPath(Object*);
 void Scaleform_Render_PathDataEncoder_WriteEndPath_ArrayDH(Temp* temp);
 
-bool Scaleform_GFx_DrawingContext_AcquirePath(DrawingContext* object, bool flag)
+bool DrawingContext::AcquirePath(bool flag)
 {
-    PackedShape* child = object->child;
+    PackedShape* child = this->child;
     if (child == 0 || child->unk08())
         return false;
 
-    object->flags |= 0x80;
+    flags |= 0x80;
 
-    if (flag && (object->flags & 0x10) != 0)
-        Scaleform_GFx_DrawingContext_FinishPath(reinterpret_cast<Object*>(object));
+    if (flag && (flags & 0x10) != 0)
+        Scaleform_GFx_DrawingContext_FinishPath(reinterpret_cast<Object*>(this));
 
-    if ((object->flags & 8) != 0)
+    if ((flags & 8) != 0)
     {
-        PackedShape* __restrict current = object->child;
+        PackedShape* __restrict current = this->child;
         Temp temp = { current->unk10, current->unk2c };
         Scaleform_Render_PathDataEncoder_WriteEndPath_ArrayDH(&temp);
-        object->flags &= 0xf7;
+        flags &= 0xf7;
     }
 
     if (flag)
-        object->flags |= 1;
+        flags |= 1;
     else
-        object->flags &= 0xfe;
+        flags &= 0xfe;
 
     return true;
 }
@@ -666,15 +667,16 @@ struct DrawingContext
 {
     char unk00[0xcc];
     uint8_t flags;
+    void BeginFill();
 };
 
 void Scaleform_GFx_DrawingContext_EndFill(DrawingContext* actor);
 
-void Scaleform_GFx_DrawingContext_BeginFill(DrawingContext* actor)
+void DrawingContext::BeginFill()
 {
-    if ((actor->flags & 0x10) != 0)
-        Scaleform_GFx_DrawingContext_EndFill(actor);
-    actor->flags |= 0x14;
+    if ((flags & 0x10) != 0)
+        Scaleform_GFx_DrawingContext_EndFill(this);
+    flags |= 0x14;
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_BeginFill
 
@@ -805,6 +807,7 @@ struct DrawingContext
     int32_t m78;
     uint8_t pad7c[0x50];
     unsigned char mcc;
+    void ChangeLineStyle(float apArg2, int apArg3, unsigned char apArg4, int apArg5, int apArg6, int apArg7, float apArg8);
 };
 
 struct PackedShape
@@ -831,7 +834,7 @@ extern "C" bool Scaleform_GFx_DrawingContext_SameLineStyle(float, float, int, un
 extern "C" void Scaleform_GFx_DrawingContext_SetLineStyle(void*, float, int, unsigned char, int, int, int, float);
 extern "C" unsigned int Scaleform_Render_PathDataEncoder_WriteEndPath_ArrayDH(void*);
 
-void Scaleform_GFx_DrawingContext_ChangeLineStyle(DrawingContext* apArg1, float apArg2, int apArg3, unsigned char apArg4, int apArg5, int apArg6, int apArg7, float apArg8)
+void DrawingContext::ChangeLineStyle(float apArg2, int apArg3, unsigned char apArg4, int apArg5, int apArg6, int apArg7, float apArg8)
 {
     StackObj40 tmp;
     unsigned char hinting8 = apArg4;
@@ -846,46 +849,46 @@ void Scaleform_GFx_DrawingContext_ChangeLineStyle(DrawingContext* apArg1, float 
         }
         if (!Scaleform_GFx_DrawingContext_SameLineStyle(0.0f, lineWidth, rgba, hinting8, apArg5, apArg6, apArg7, apArg8))
         {
-            if (apArg1->m38 != 0)
+            if (m38 != 0)
             {
-                if (!apArg1->m38->vf1())
+                if (!m38->vf1())
                 {
-                    apArg1->mcc |= -0x80;
-                    if ((apArg1->mcc & 8) != 0)
+                    mcc |= -0x80;
+                    if ((mcc & 8) != 0)
                     {
-                        PackedShape* __restrict shapes = apArg1->m38;
+                        PackedShape* __restrict shapes = m38;
                         tmp.m0 = shapes->m10;
                         (&tmp.m8)[0] = shapes->m2c;
                         Scaleform_Render_PathDataEncoder_WriteEndPath_ArrayDH(&tmp);
-                        (&apArg1->mcc)[0] &= -9;
+                        (&mcc)[0] &= -9;
                     }
-                    apArg1->mcc &= -2;
+                    mcc &= -2;
                 }
             }
-            Scaleform_GFx_DrawingContext_SetLineStyle(apArg1, lineWidth, rgba, hinting8, apArg5, apArg6, apArg7, apArg8);
+            Scaleform_GFx_DrawingContext_SetLineStyle(this, lineWidth, rgba, hinting8, apArg5, apArg6, apArg7, apArg8);
         }
         return;
     }
-    if (apArg1->m38->vf3() != 0 && apArg1->m78)
+    if (m38->vf3() != 0 && m78)
     {
-        if (0 != (&apArg1->m38)[0])
+        if (0 != (&m38)[0])
         {
-            if (!apArg1->m38->vf1())
+            if (!m38->vf1())
             {
-                (&apArg1->mcc)[0] |= -0x80;
-                if ((apArg1->mcc & 8) != 0)
+                (&mcc)[0] |= -0x80;
+                if ((mcc & 8) != 0)
                 {
-                    PackedShape* __restrict shapes = (&apArg1->m38)[0];
+                    PackedShape* __restrict shapes = (&m38)[0];
                     tmp.m0 = shapes->m10;
                     tmp.m8 = shapes->m2c;
                     Scaleform_Render_PathDataEncoder_WriteEndPath_ArrayDH(&tmp);
-                    (&apArg1->mcc)[0] &= -9;
+                    (&mcc)[0] &= -9;
                 }
-                (&apArg1->mcc)[0] &= -2;
+                (&mcc)[0] &= -2;
             }
         }
-        apArg1->mcc &= -3;
-        apArg1->m78 = 0;
+        mcc &= -3;
+        m78 = 0;
     }
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_ChangeLineStyle
@@ -1608,22 +1611,23 @@ struct DrawingContext
     float mc0; // +0xc0
     uint8_t padc4[0x8];
     unsigned char mcc; // +0xcc
+    void CurveTo(float apArg2, float apArg3, float apArg4, float apArg5);
 };
 
 void Scaleform_GFx_DrawingContext_NewPath(DrawingContext*, float, float);
 void Scaleform_Render_ShapeDataPacked_QuadTo_ArrayDH(void*, void*, float, float, float, float);
 
-void Scaleform_GFx_DrawingContext_CurveTo(DrawingContext* apArg1, float apArg2, float apArg3, float apArg4, float apArg5)
+void DrawingContext::CurveTo(float apArg2, float apArg3, float apArg4, float apArg5)
 {
-    if ((apArg1->mcc & 8) == 0)
+    if ((mcc & 8) == 0)
     {
-        Scaleform_GFx_DrawingContext_NewPath(apArg1, apArg1->mbc, apArg1->mc0);
+        Scaleform_GFx_DrawingContext_NewPath(this, mbc, mc0);
     }
-    Scaleform_Render_ShapeDataPacked_QuadTo_ArrayDH(apArg1->m38, &apArg1->m84, apArg2, apArg3, apArg4, apArg5);
-    apArg1->mcc &= -3;
-    apArg1->mbc = apArg4;
-    apArg1->mc0 = apArg5;
-    apArg1->mcc |= -0x80;
+    Scaleform_Render_ShapeDataPacked_QuadTo_ArrayDH(m38, &m84, apArg2, apArg3, apArg4, apArg5);
+    mcc &= -3;
+    mbc = apArg4;
+    mc0 = apArg5;
+    mcc |= -0x80;
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_CurveTo
 
@@ -1923,11 +1927,12 @@ struct FillStyleType {
 struct ShapeDataPacked {
     unsigned char pad[0x30];
     FillStyleType* fillStyles;
+    void GetFillStyle(unsigned int idx, FillStyleType* out) const;
 };
 
-void Scaleform_Render_ShapeDataPacked_GetFillStyle_ArrayDH(const ShapeDataPacked* self, unsigned int idx, FillStyleType* out)
+void ShapeDataPacked::GetFillStyle(unsigned int idx, FillStyleType* out) const
 {
-    FillStyleType* src = self->fillStyles + (idx - 1);
+    FillStyleType* src = fillStyles + (idx - 1);
     out->type = src->type;
     if (src->ptr != nullptr) {
         Scaleform_RefCountImpl_AddRef(src->ptr);
@@ -1967,6 +1972,7 @@ struct DrawingContext
 {
     uint8_t pad0[0x28];
     Context* m28; // +0x28
+    void* GetHeap();
 };
 
 struct Context
@@ -1975,9 +1981,9 @@ struct Context
 };
 
 
-void* Scaleform_GFx_DrawingContext_GetHeap(DrawingContext* apArg1)
+void* DrawingContext::GetHeap()
 {
-    return apArg1->m28->pHeap;
+    return m28->pHeap;
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_GetHeap
 
@@ -2059,10 +2065,11 @@ struct ShapeMeshProvider
     unsigned __int64 FillToStyleTable_Data_Size;
     unsigned __int64 FillToStyleTable_Data_Policy;
     unsigned __int64 pShapeData;
+    unsigned __int64 GetShapeData() const;
 };
-unsigned __int64 Scaleform_Render_ShapeMeshProvider_GetShapeData(const ShapeMeshProvider* record)
+unsigned __int64 ShapeMeshProvider::GetShapeData() const
 {
-    return record->pShapeData;
+    return pShapeData;
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetShapeData
 
@@ -2267,11 +2274,12 @@ struct DrawingContext
 {
     uint8_t unknown000[0x38];
     PackedShape* unknown038;
+    bool IsEmpty() const;
 };
 
-bool Scaleform_GFx_DrawingContext_IsEmpty(const DrawingContext* object)
+bool DrawingContext::IsEmpty() const
 {
-    PackedShape* iface = object->unknown038;
+    PackedShape* iface = unknown038;
     if (iface != NULL)
     {
         if (!iface->unknown008())

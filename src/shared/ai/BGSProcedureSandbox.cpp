@@ -182,18 +182,19 @@ struct SandBoxTarget
 	Member8_Object k8;
 	Memberc_Object kc;
 	Member10_Object k10;
+    void LoadGame(unsigned __int64 auiArg1);
 };
 
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsigned __int64, SandBoxTarget*);
 
-void SandBoxTarget_LoadGame(SandBoxTarget* apThis, unsigned __int64 auiArg1)
+void SandBoxTarget::LoadGame(unsigned __int64 auiArg1)
 {
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k4, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k8, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k10, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->kc, 4, 4);
-	BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(auiArg1, apThis);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k4, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k8, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &k10, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &kc, 4, 4);
+	BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(auiArg1, this);
 }
 }   // namespace ns_SandBoxTarget_LoadGame
 
@@ -3530,10 +3531,11 @@ namespace ns_SandboxFurnitureInfo_GetPathRequest {
 struct SandboxFurnitureInfo {
     uint64_t unk00;
     uint8_t unk08;
+    void* GetPathRequest();
 };
 
-void* SandboxFurnitureInfo_GetPathRequest(SandboxFurnitureInfo* self) {
-    return &self->unk08;
+void* SandboxFurnitureInfo::GetPathRequest() {
+    return &unk08;
 }
 }   // namespace ns_SandboxFurnitureInfo_GetPathRequest
 
@@ -3557,6 +3559,7 @@ struct SandboxFurnitureInfo
 	unsigned int CurrentPathToEntry_fRightFootAnimTime;
 	char pad3c[0x4];
 	unsigned int uiCurrentPathToMarkerID;
+    void GetPathToData(EntryPoint* apArg1, Arg2* apArg2);
 };
 
 struct EntryPoint
@@ -3577,17 +3580,17 @@ struct Arg2
 	unsigned int u0;
 };
 
-void SandboxFurnitureInfo_GetPathToData(SandboxFurnitureInfo* apThis, EntryPoint* apArg1, Arg2* apArg2)
+void SandboxFurnitureInfo::GetPathToData(EntryPoint* apArg1, Arg2* apArg2)
 {
-	apArg1->Position_x = apThis->CurrentPathToEntry_Position_x;
-	apArg1->Position_y = apThis->CurrentPathToEntry_Position_y;
-	apArg1->Position_z = apThis->CurrentPathToEntry_Position_z;
-	apArg1->pIdle = apThis->CurrentPathToEntry_pIdle;
-	apArg1->SubGraphID = apThis->CurrentPathToEntry_SubGraphID;
-	apArg1->fRotation = apThis->CurrentPathToEntry_fRotation;
-	apArg1->fLeftFootAnimTime = apThis->CurrentPathToEntry_fLeftFootAnimTime;
-	apArg1->fRightFootAnimTime = apThis->CurrentPathToEntry_fRightFootAnimTime;
-	unsigned int u402 = apThis->uiCurrentPathToMarkerID;
+	apArg1->Position_x = CurrentPathToEntry_Position_x;
+	apArg1->Position_y = CurrentPathToEntry_Position_y;
+	apArg1->Position_z = CurrentPathToEntry_Position_z;
+	apArg1->pIdle = CurrentPathToEntry_pIdle;
+	apArg1->SubGraphID = CurrentPathToEntry_SubGraphID;
+	apArg1->fRotation = CurrentPathToEntry_fRotation;
+	apArg1->fLeftFootAnimTime = CurrentPathToEntry_fLeftFootAnimTime;
+	apArg1->fRightFootAnimTime = CurrentPathToEntry_fRightFootAnimTime;
+	unsigned int u402 = uiCurrentPathToMarkerID;
 	apArg2->u0 = u402;
 }
 }   // namespace ns_SandboxFurnitureInfo_GetPathToData
@@ -3597,10 +3600,11 @@ namespace ns_SandBoxRefEvalFilter_GetQuest {
 struct SandBoxRefEvalFilter {
     uint64_t rActor;
     void* pQuest;
+    void* GetQuest();
 };
 
-void* SandBoxRefEvalFilter_GetQuest(SandBoxRefEvalFilter* self) {
-    return self->pQuest;
+void* SandBoxRefEvalFilter::GetQuest() {
+    return pQuest;
 }
 }   // namespace ns_SandBoxRefEvalFilter_GetQuest
 
@@ -3609,12 +3613,13 @@ namespace ns_SandBoxRefEvalFilter_GetRadius {
 struct SandBoxRefEvalFilter {
     void* rActor; void* f008; void* f010; void* f018;
     float fRadius;
+    float GetRadius();
 };
 
 // src: reasoned - field accessor at offset 0x20
-float SandBoxRefEvalFilter_GetRadius(SandBoxRefEvalFilter* self)
+float SandBoxRefEvalFilter::GetRadius()
 {
-    return self->fRadius;
+    return fRadius;
 }
 }   // namespace ns_SandBoxRefEvalFilter_GetRadius
 
@@ -3624,10 +3629,11 @@ struct SandBoxRefEvalFilter {
     uint64_t rActor;
     uint64_t pQuest;
     void* pPackData;
+    void* GetSandBoxActorPackageData();
 };
 
-void* SandBoxRefEvalFilter_GetSandBoxActorPackageData(SandBoxRefEvalFilter* self) {
-    return self->pPackData;
+void* SandBoxRefEvalFilter::GetSandBoxActorPackageData() {
+    return pPackData;
 }
 }   // namespace ns_SandBoxRefEvalFilter_GetSandBoxActorPackageData
 
@@ -3647,12 +3653,13 @@ struct BGSProcedureSandboxExecState
 {
     uint8_t unk00[0x68];
     uint32_t eProcedure; // 0x68
+    uint32_t GetSandboxProcedure() const;
 };
 
 // Returns the 32-bit field at offset 0x68.
-uint32_t BGSProcedureSandboxExecState_GetSandboxProcedure(const BGSProcedureSandboxExecState* object)
+uint32_t BGSProcedureSandboxExecState::GetSandboxProcedure() const
 {
-    return object->eProcedure;
+    return eProcedure;
 }
 }   // namespace ns_BGSProcedureSandboxExecState_GetSandboxProcedure
 
@@ -3684,10 +3691,11 @@ struct SandboxFurnitureInfo {
     uint64_t unk38;
     uint64_t unk40;
     uint8_t bHasWalkingEnter;
+    unsigned int HasWalkingEnter();
 };
 
-unsigned int SandboxFurnitureInfo_HasWalkingEnter(SandboxFurnitureInfo* self) {
-    return self->bHasWalkingEnter;
+unsigned int SandboxFurnitureInfo::HasWalkingEnter() {
+    return bHasWalkingEnter;
 }
 }   // namespace ns_SandboxFurnitureInfo_HasWalkingEnter
 
@@ -4215,11 +4223,12 @@ struct BSPathingStart {
     uint8_t b29;
     uint8_t Location_uiFlags;
     uint8_t Location_uiClientData;
+    uint32_t QTangentType() const;
 };
 
-uint32_t BSPathingStart_QTangentType(const BSPathingStart* self)
+uint32_t BSPathingStart::QTangentType() const
 {
-    return self->Location_uiClientData & 3;
+    return Location_uiClientData & 3;
 }
 }   // namespace ns_BSPathingStart_QTangentType
 

@@ -203,12 +203,13 @@ struct ScreenshotHandler {
 struct MenuControls {
     char unk00[0x58];
     ScreenshotHandler* pScreenshotHandler; // +0x58
+    bool QueueScreenshot();
 };
 
 // Atomically-style one-shot flag test and set: returns true only when it changes the flag.
-bool MenuControls_QueueScreenshot(MenuControls* self)
+bool MenuControls::QueueScreenshot()
 {
-    ScreenshotHandler* holder = self->pScreenshotHandler;
+    ScreenshotHandler* holder = pScreenshotHandler;
     if (holder != nullptr && holder->bScreenshotQueued == 0)
     {
         holder->bScreenshotQueued = 1;
@@ -431,9 +432,10 @@ struct MenuControls
 {
 	uint8_t m_o0[0x18];
 	Array HandlersA;
+    void RegisterHandler(BSInputEventUser* pElem);
 };
 
-void MenuControls_RegisterHandler(MenuControls* pThis, BSInputEventUser* pElem)
+void MenuControls::RegisterHandler(BSInputEventUser* pElem)
 {
 	if (!pElem)
 	{
@@ -441,7 +443,7 @@ void MenuControls_RegisterHandler(MenuControls* pThis, BSInputEventUser* pElem)
 	}
 
 	pElem->InputEventHandlingEnabled = 1;
-	Array* pArr = &pThis->HandlersA;
+	Array* pArr = &HandlersA;
 	Functor functor;
 	functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 	functor.m_o8 = pArr;
@@ -511,6 +513,7 @@ struct MenuControls
     ScreenshotHandler* pScreenshotHandler; // +0x58
     CameraZoomHandler* pCameraZoomHandler; // +0x60
     PipboyHandler* pPipboyHandler; // +0x68
+    void UnregisterHandlers();
 };
 
 struct GFxConvertHandler
@@ -555,56 +558,56 @@ struct PipboyHandler
 
 void* MenuControls_UnregisterHandler(MenuControls*, void*);
 
-void MenuControls_UnregisterHandlers(MenuControls* apArg1)
+void MenuControls::UnregisterHandlers()
 {
-    MenuControls_UnregisterHandler(apArg1, apArg1->pConvertHandler);
-    MenuControls_UnregisterHandler(apArg1, apArg1->pDisconnectHandler);
-    MenuControls_UnregisterHandler(apArg1, apArg1->pClickHandler);
-    MenuControls_UnregisterHandler(apArg1, apArg1->pQuickSaveLoadHandler);
-    MenuControls_UnregisterHandler(apArg1, apArg1->pMenuOpenHandler);
-    MenuControls_UnregisterHandler(apArg1, apArg1->pScreenshotHandler);
-    MenuControls_UnregisterHandler(apArg1, apArg1->pCameraZoomHandler);
-    MenuControls_UnregisterHandler(apArg1, apArg1->pPipboyHandler);
-    if (apArg1->pConvertHandler != 0)
+    MenuControls_UnregisterHandler(this, pConvertHandler);
+    MenuControls_UnregisterHandler(this, pDisconnectHandler);
+    MenuControls_UnregisterHandler(this, pClickHandler);
+    MenuControls_UnregisterHandler(this, pQuickSaveLoadHandler);
+    MenuControls_UnregisterHandler(this, pMenuOpenHandler);
+    MenuControls_UnregisterHandler(this, pScreenshotHandler);
+    MenuControls_UnregisterHandler(this, pCameraZoomHandler);
+    MenuControls_UnregisterHandler(this, pPipboyHandler);
+    if (pConvertHandler != 0)
     {
-        apArg1->pConvertHandler->vf0(1);
+        pConvertHandler->vf0(1);
     }
-    (&apArg1->pConvertHandler)[0] = 0;
-    if (apArg1->pDisconnectHandler != 0)
+    (&pConvertHandler)[0] = 0;
+    if (pDisconnectHandler != 0)
     {
-        apArg1->pDisconnectHandler->vf0(0 + 1);
+        pDisconnectHandler->vf0(0 + 1);
     }
-    (&apArg1->pDisconnectHandler)[0] = 0;
-    if (apArg1->pClickHandler != 0)
+    (&pDisconnectHandler)[0] = 0;
+    if (pClickHandler != 0)
     {
-        apArg1->pClickHandler->vf0(1);
+        pClickHandler->vf0(1);
     }
-    (&apArg1->pClickHandler)[0] = 0;
-    if (apArg1->pQuickSaveLoadHandler != 0)
+    (&pClickHandler)[0] = 0;
+    if (pQuickSaveLoadHandler != 0)
     {
-        apArg1->pQuickSaveLoadHandler->vf0(1);
+        pQuickSaveLoadHandler->vf0(1);
     }
-    (&apArg1->pQuickSaveLoadHandler)[0] = 0;
-    if (apArg1->pMenuOpenHandler != 0)
+    (&pQuickSaveLoadHandler)[0] = 0;
+    if (pMenuOpenHandler != 0)
     {
-        apArg1->pMenuOpenHandler->vf0(1);
+        pMenuOpenHandler->vf0(1);
     }
-    (&apArg1->pMenuOpenHandler)[0] = 0;
-    if (apArg1->pScreenshotHandler != 0)
+    (&pMenuOpenHandler)[0] = 0;
+    if (pScreenshotHandler != 0)
     {
-        apArg1->pScreenshotHandler->vf0(1);
+        pScreenshotHandler->vf0(1);
     }
-    (&apArg1->pScreenshotHandler)[0] = 0;
-    if (apArg1->pCameraZoomHandler != 0)
+    (&pScreenshotHandler)[0] = 0;
+    if (pCameraZoomHandler != 0)
     {
-        apArg1->pCameraZoomHandler->vf0(1);
+        pCameraZoomHandler->vf0(1);
     }
-    (&apArg1->pCameraZoomHandler)[0] = 0;
-    if (apArg1->pPipboyHandler != 0)
+    (&pCameraZoomHandler)[0] = 0;
+    if (pPipboyHandler != 0)
     {
-        apArg1->pPipboyHandler->vf0(1);
+        pPipboyHandler->vf0(1);
     }
-    apArg1->pPipboyHandler = 0;
+    pPipboyHandler = 0;
 }
 }   // namespace ns_MenuControls_UnregisterHandlers
 

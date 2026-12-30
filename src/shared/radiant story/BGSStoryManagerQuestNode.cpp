@@ -46,14 +46,15 @@ struct BGSStoryManagerQuestNode
 {
     uint8_t unk00[0x48];                  // +0x00
     QuestChildArray Children;   // +0x48
+    void RemoveChild(LocalTESQuest* apChild);
 };
 
-void BGSStoryManagerQuestNode_RemoveChild(BGSStoryManagerQuestNode* self, LocalTESQuest* apChild)
+void BGSStoryManagerQuestNode::RemoveChild(LocalTESQuest* apChild)
 {
     int32_t iIndex = -1;
-    for (int32_t i = 0; (uint32_t)i < self->Children.base.size && iIndex == -1; ++i)
+    for (int32_t i = 0; (uint32_t)i < Children.base.size && iIndex == -1; ++i)
     {
-        if (self->Children.data[i] == apChild)
+        if (Children.data[i] == apChild)
             iIndex = i;
     }
     uint32_t uiIndex = iIndex;
@@ -61,15 +62,15 @@ void BGSStoryManagerQuestNode_RemoveChild(BGSStoryManagerQuestNode* self, LocalT
     if (uiIndex == (uint32_t)-1)
         return;
 
-    if (self->Children.base.size == 1)
+    if (Children.base.size == 1)
     {
-        if (self->Children.data)
-            self->Children.base.size = 0;
+        if (Children.data)
+            Children.base.size = 0;
         return;
     }
 
-    self->Children.base.MoveItems(self->Children.data, uiIndex, uiIndex + 1, self->Children.base.size - uiIndex - 1, sizeof(LocalTESQuest*));
-    --self->Children.base.size;
+    Children.base.MoveItems(Children.data, uiIndex, uiIndex + 1, Children.base.size - uiIndex - 1, sizeof(LocalTESQuest*));
+    --Children.base.size;
 }
 }   // namespace ns_BGSStoryManagerQuestNode_RemoveChild
 

@@ -55,18 +55,19 @@ struct InventoryEventHandler {
     uint32_t freeIndex;
     char pad_60[0x10];
     FilterEntry* entries;
+    void DropAllRunningData();
 };
 
 void BSTScatterTableKernel_NoOpFunctor_InventoryFilter(FilterEntry* entry, void** value);
 void BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(FilterEntry* entry);
 
-void GameScript_InventoryEventHandler_DropAllRunningData(InventoryEventHandler* handler)
+void InventoryEventHandler::DropAllRunningData()
 {
     AllocationTagScope tag(0x12);
-    AutoLock guard(&handler->filterLock);
-    FilterEntry* entry = handler->entries;
+    AutoLock guard(&filterLock);
+    FilterEntry* entry = entries;
     if (entry) {
-        uint32_t remaining = handler->count;
+        uint32_t remaining = count;
         if (remaining) {
             do {
                 remaining--;
@@ -79,10 +80,10 @@ void GameScript_InventoryEventHandler_DropAllRunningData(InventoryEventHandler* 
             } while (remaining);
         }
     } else {
-        handler->count = 0;
+        count = 0;
     }
-    handler->freeCount = handler->count;
-    handler->freeIndex = handler->count;
+    freeCount = count;
+    freeIndex = count;
 }
 }   // namespace ns_GameScript_InventoryEventHandler_DropAllRunningData
 

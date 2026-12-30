@@ -781,6 +781,7 @@ struct BGSAnimationSubGraphDataSingleton {
     uint32_t RaceSubGraphDataA_iSize;
     uint32_t unk4c;
     uint64_t DataLock;
+    bool GetMatchedSubGraphData(uint32_t key, void* areRole, void* arRefr, void* arTargetA, uint8_t flag, uint64_t value1, uint64_t value2, uint64_t value3);
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
@@ -820,14 +821,14 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-bool BGSAnimationSubGraphDataSingleton_GetMatchedSubGraphData(BGSAnimationSubGraphDataSingleton* table, uint32_t key, void* areRole, void* arRefr, void* arTargetA, uint8_t flag, uint64_t value1, uint64_t value2, uint64_t value3)
+bool BGSAnimationSubGraphDataSingleton::GetMatchedSubGraphData(uint32_t key, void* areRole, void* arRefr, void* arTargetA, uint8_t flag, uint64_t value1, uint64_t value2, uint64_t value3)
 {
     bool result = false;
-    ReadGuard guard(&table->DataLock);
+    ReadGuard guard(&DataLock);
     uint32_t index;
-    if (Find(table, key, &index)) {
-        if (index < table->RaceSubGraphDataA_iSize) {
-            RaceSubGraphData* element = &table->RaceSubGraphDataA_pBuffer[index];
+    if (Find(this, key, &index)) {
+        if (index < RaceSubGraphDataA_iSize) {
+            RaceSubGraphData* element = &RaceSubGraphDataA_pBuffer[index];
             result = RaceSubGraphData_GetBestMatch(element, areRole, arRefr, arTargetA, flag, value1, value2, value3);
         }
     }
@@ -866,6 +867,7 @@ struct BGSAnimationSubGraphDataSingleton {
     uint32_t RaceSubGraphDataA_iSize;
     uint8_t unk4c[4];
     uint64_t DataLock;
+    bool HasSubgraphData(uint32_t key, uint32_t* valuePtr, bool flag);
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
@@ -905,16 +907,16 @@ static inline bool Find(BGSAnimationSubGraphDataSingleton* table, uint32_t key, 
     return any;
 }
 
-bool BGSAnimationSubGraphDataSingleton_HasSubgraphData(BGSAnimationSubGraphDataSingleton* table, uint32_t key, uint32_t* valuePtr, bool flag)
+bool BGSAnimationSubGraphDataSingleton::HasSubgraphData(uint32_t key, uint32_t* valuePtr, bool flag)
 {
     bool result = false;
-    ReadGuard guard(&table->DataLock);
+    ReadGuard guard(&DataLock);
     uint32_t index;
-    if (Find(table, key, &index)) {
-        if (index < table->RaceSubGraphDataA_iSize) {
+    if (Find(this, key, &index)) {
+        if (index < RaceSubGraphDataA_iSize) {
             uint32_t value = *valuePtr;
             uint64_t combined = (uint64_t)(value * 2) | (uint64_t)flag;
-            result = table->RaceSubGraphDataA_pBuffer[index].entries[combined].count > 0;
+            result = RaceSubGraphDataA_pBuffer[index].entries[combined].count > 0;
         }
     }
     return result;
@@ -1241,6 +1243,7 @@ struct BGSAnimationSubGraphDataSingleton {
     uint32_t RaceSubGraphDataA_iSize;
     uint8_t unk4c[4];
     uint8_t lock[8];
+    void ForEachDataOfRace(uint32_t key, uint32_t* values, bool flag, void* extra);
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
@@ -1281,15 +1284,15 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-void BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_Role(BGSAnimationSubGraphDataSingleton* table, uint32_t key, uint32_t* values, bool flag, void* extra)
+void BGSAnimationSubGraphDataSingleton::ForEachDataOfRace(uint32_t key, uint32_t* values, bool flag, void* extra)
 {
-    ReadGuard guard(table->lock);
+    ReadGuard guard(lock);
     uint32_t index;
-    if (Find(table, key, &index)) {
-        if (index < table->RaceSubGraphDataA_iSize) {
+    if (Find(this, key, &index)) {
+        if (index < RaceSubGraphDataA_iSize) {
             uint32_t v = *values;
             uint64_t selector = (uint64_t)(v + v) | (uint64_t)flag;
-            uint8_t* ptr = table->RaceSubGraphDataA_pBuffer + (selector * 48 + (uint64_t)index * 512);
+            uint8_t* ptr = RaceSubGraphDataA_pBuffer + (selector * 48 + (uint64_t)index * 512);
             BSTArray_ForEach_SubGraphData(ptr, extra);
         }
     }
@@ -1981,6 +1984,7 @@ struct SubGraphDataArray {
 
 struct RaceSubGraphData {
     SubGraphDataArray buckets[1];
+    bool HasSubGraphData(const uint32_t* apIndex, IKeywordFormBase* apProvider, const MatchCollection* apMatchColl, bool aFlag) const;
 };
 
 template <typename T>
@@ -2046,12 +2050,12 @@ public:
     }
 };
 
-bool RaceSubGraphData_HasSubGraphData(
-    const RaceSubGraphData* apTable,
+bool RaceSubGraphData::HasSubGraphData(
+
     const uint32_t* apIndex,
     IKeywordFormBase* apProvider,
     const MatchCollection* apMatchColl,
-    bool aFlag)
+    bool aFlag) const
 {
     bool found = false;
     ScrapArray<FilterItem*> items(32);
@@ -2067,7 +2071,7 @@ bool RaceSubGraphData_HasSubGraphData(
     }
 
     uint32_t bucketIdx = ((*apIndex) << 1) | static_cast<uint32_t>(aFlag);
-    const SubGraphDataArray& bucket = apTable->buckets[bucketIdx];
+    const SubGraphDataArray& bucket = buckets[bucketIdx];
 
     uint32_t startIdx = (items.size < bucket.ActorKeywordCountStartIndexA_iSize) ? bucket.ActorKeywordCountStartIndexA_pBuffer[items.size] : 0;
     for (uint32_t i = startIdx; i < bucket.iSize && !found; ++i) {

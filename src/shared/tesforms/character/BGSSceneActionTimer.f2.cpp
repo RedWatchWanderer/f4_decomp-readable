@@ -56,6 +56,7 @@ struct BGSSceneActionTimer {
     float   fMinSeconds;    // +0x24
     uint8_t pad28[8];
     float   fCurrentSeconds;    // +0x30
+    void ComputeSeconds();
 };
 
 // src: reasoned name
@@ -63,12 +64,12 @@ extern "C" float CombatFormulas_GetRandomBetween(float target, float current);
 
 // Seeds the output from the current value and recomputes it when the target
 // differs.  src: reasoned name
-void BGSSceneActionTimer_ComputeSeconds(BGSSceneActionTimer* self)
+void BGSSceneActionTimer::ComputeSeconds()
 {
-    float current = self->fSeconds;
-    float target = self->fMinSeconds;
-    self->fCurrentSeconds = current;
+    float current = fSeconds;
+    float target = fMinSeconds;
+    fCurrentSeconds = current;
     if (current != target)
-        self->fCurrentSeconds = CombatFormulas_GetRandomBetween(target, current);
+        fCurrentSeconds = CombatFormulas_GetRandomBetween(target, current);
 }
 }   // namespace ns_BGSSceneActionTimer_ComputeSeconds

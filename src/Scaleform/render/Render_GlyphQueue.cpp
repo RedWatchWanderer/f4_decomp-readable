@@ -1791,14 +1791,15 @@ struct GlyphQueue
     uint64_t unk40;
     GlyphSlot* head;
     GlyphSlot* first;
+    uint32_t ComputeUsedArea();
 };
 
 void Scaleform_Render_GlyphQueue_computeGlyphArea(GlyphQueue* owner, void* resource, uint32_t* size);
 
-uint32_t Scaleform_Render_GlyphQueue_ComputeUsedArea(GlyphQueue* owner)
+uint32_t GlyphQueue::ComputeUsedArea()
 {
-    GlyphSlot* sentinel = (GlyphSlot*)&owner->head;
-    GlyphSlot* entry = owner->first;
+    GlyphSlot* sentinel = (GlyphSlot*)&head;
+    GlyphSlot* entry = first;
     uint32_t total = 0;
 
     while (entry != sentinel)
@@ -1810,8 +1811,8 @@ uint32_t Scaleform_Render_GlyphQueue_ComputeUsedArea(GlyphQueue* owner)
             if (texture->unk00 != 0)
                 size = (uint32_t)texture->unk36 * texture->unk34;
 
-            Scaleform_Render_GlyphQueue_computeGlyphArea(owner, texture->unk20, &size);
-            Scaleform_Render_GlyphQueue_computeGlyphArea(owner, texture->unk28, &size);
+            Scaleform_Render_GlyphQueue_computeGlyphArea(this, texture->unk20, &size);
+            Scaleform_Render_GlyphQueue_computeGlyphArea(this, texture->unk28, &size);
             size = size;
         }
         entry = entry->next;
@@ -2761,16 +2762,17 @@ struct GlyphQueue
 {
     uint8_t unk00[0x130];
     TextNotifier* head;
+    void RemoveNotifier(TextNotifier* node);
 };
 
-void Scaleform_Render_GlyphQueue_RemoveNotifier(GlyphQueue* owner, TextNotifier* node)
+void GlyphQueue::RemoveNotifier(TextNotifier* node)
 {
     node->prev->next = node->next;
     node->next->prev = node->prev;
     node->prev = (TextNotifier*)-1;
     node->next = (TextNotifier*)-1;
-    node->prev = owner->head;
-    owner->head = node;
+    node->prev = head;
+    head = node;
 }
 }   // namespace ns_Scaleform_Render_GlyphQueue_RemoveNotifier
 

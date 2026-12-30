@@ -257,15 +257,17 @@ class TESValueForm : public TESForm
 {
 public:
     virtual void UnkOwn();
+public:
+    void SetFormValue(int32_t value);
 };
 
 void* RTDynamicCast(void* object, int32_t vfDelta, const void* sourceType, const void* targetType, int32_t isReference);
 
 // Records the value and, when the object really is a form, asks it to refresh in mode 2.
-void TESValueForm_SetFormValue(TESValueForm* self, int32_t value)
+void TESValueForm::SetFormValue(int32_t value)
 {
-    self->unk08 = value;
-    TESForm* form = (TESForm*)RTDynamicCast(self, 0, &typeid(TESValueForm), &typeid(TESForm), 0);
+    unk08 = value;
+    TESForm* form = (TESForm*)RTDynamicCast(this, 0, &typeid(TESValueForm), &typeid(TESForm), 0);
     if (form)
         form->AddChange(2);
 }

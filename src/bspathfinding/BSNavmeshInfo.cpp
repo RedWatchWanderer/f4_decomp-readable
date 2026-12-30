@@ -204,29 +204,30 @@ struct BSNavmeshInfo
     uint16_t usAdjacentMeshCount;
     uint8_t unk3e[0x12];
     BSPathingNumericIDVisitor* spCell;
+    void FixupNumericIDs(BSPathingNumericIDVisitor* visitor);
 };
 
-void BSNavmeshInfo_FixupNumericIDs(BSNavmeshInfo* owner, BSPathingNumericIDVisitor* visitor)
+void BSNavmeshInfo::FixupNumericIDs(BSPathingNumericIDVisitor* visitor)
 {
-    visitor->unk08(owner);
+    visitor->unk08(this);
 
-    uint32_t valueCount = owner->usAdjacentMeshCount;
-    uint32_t* value = owner->pAdjacentMeshesA;
+    uint32_t valueCount = usAdjacentMeshCount;
+    uint32_t* value = pAdjacentMeshesA;
     for (uint32_t i = 0; i < valueCount; ++i)
     {
         visitor->unk08(value);
         ++value;
     }
 
-    uint32_t itemCount = owner->usConnectedDoorCount;
-    Item** item = owner->pConnectedDoorsA;
+    uint32_t itemCount = usConnectedDoorCount;
+    Item** item = pConnectedDoorsA;
     for (uint32_t i = 0; i < itemCount; ++i)
     {
         (*item)->unk28(visitor);
         ++item;
     }
 
-    owner->spCell->unk20(visitor);
+    spCell->unk20(visitor);
 }
 }   // namespace ns_BSNavmeshInfo_FixupNumericIDs
 
@@ -562,21 +563,22 @@ struct BSPathingStreamRead
     virtual void slot10();
     virtual void slot18();
     virtual void getCount(uint32_t* count);
+    bool Read(Destination* dest);
 };
 
 extern "C" void BSTArray_SetSize_BSPathingDoor(Destination* dest, uint32_t count);
 extern "C" void BSTPathingFactoryManager_Read_BSPathingDoor(BSPathingStreamRead* self, void** item);
 
 // Copies every entry of the source into the destination list.  src: reasoned name
-bool BSPathingStreamRead_Read_BSPathingDoor(BSPathingStreamRead* self, Destination* dest)
+bool BSPathingStreamRead::Read(Destination* dest)
 {
     uint32_t count;
-    self->getCount(&count);
+    getCount(&count);
 
     BSTArray_SetSize_BSPathingDoor(dest, count);
 
     for (uint32_t i = 0; i < count; ++i)
-        BSTPathingFactoryManager_Read_BSPathingDoor(self, &dest->items[i]);
+        BSTPathingFactoryManager_Read_BSPathingDoor(this, &dest->items[i]);
 
     return true;
 }

@@ -168,12 +168,13 @@ namespace ns_BSResource_IEntryDB_PostFlushNotify_TryAbort {
 struct PostFlushNotify {
     void* vtable;           // 00
     volatile long state;    // 08
+    bool TryAbort();
 };
 
 // src: reasoned; claims the state (0 to 1) atomically; true when this call claimed it. Name unknown.
-bool BSResource_IEntryDB_PostFlushNotify_TryAbort(PostFlushNotify* notify)
+bool PostFlushNotify::TryAbort()
 {
-    return _InterlockedCompareExchange(&notify->state, 1, 0) == 0;
+    return _InterlockedCompareExchange(&state, 1, 0) == 0;
 }
 }   // namespace ns_BSResource_IEntryDB_PostFlushNotify_TryAbort
 
@@ -183,13 +184,14 @@ namespace ns_BSResource_IEntryDB_PostFlushNotify_Aborted {
 struct PostFlushNotify {
     void* vtable;           // 00
     volatile long state;    // 08
+    void Aborted();
 };
 
 // src: reasoned; marks the state done (2) after a full fence. Name unknown.
-void BSResource_IEntryDB_PostFlushNotify_Aborted(PostFlushNotify* notify)
+void PostFlushNotify::Aborted()
 {
     _mm_mfence();
-    notify->state = 2;
+    state = 2;
 }
 }   // namespace ns_BSResource_IEntryDB_PostFlushNotify_Aborted
 
@@ -316,14 +318,16 @@ public:
 	virtual void V3();
 	virtual void V4();
 	Member8_Object k8;
+public:
+    void MergePrioritiesFromTo(unsigned int auiArg1, unsigned int auiArg2);
 };
 
 void BSResource_EntryBucketQueue_MergeBucketsFromToAbsolute(void*, unsigned int, unsigned int);
 
-void BSResource_IEntryDB_MergePrioritiesFromTo(IEntryDB* apThis, unsigned int auiArg1, unsigned int auiArg2)
+void IEntryDB::MergePrioritiesFromTo(unsigned int auiArg1, unsigned int auiArg2)
 {
-	apThis->V4();
-	BSResource_EntryBucketQueue_MergeBucketsFromToAbsolute(&apThis->k8, (unsigned int)auiArg1, (unsigned int)auiArg2);
+	V4();
+	BSResource_EntryBucketQueue_MergeBucketsFromToAbsolute(&k8, (unsigned int)auiArg1, (unsigned int)auiArg2);
 }
 }   // namespace ns_BSResource_IEntryDB_MergePrioritiesFromTo
 

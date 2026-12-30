@@ -67,21 +67,22 @@ struct SoundMessageList
 {
     BSSoundMessage* pHead;
     BSSoundMessage* pTail;
+    void AddHead(BSSoundMessage* node);
 };
 
-void SoundMessageList_AddHead(SoundMessageList* list, BSSoundMessage* node)
+void SoundMessageList::AddHead(BSSoundMessage* node)
 {
-    BSSoundMessage* tail = list->pHead;
-    if (tail == 0 && list->pTail == tail)
+    BSSoundMessage* tail = pHead;
+    if (tail == 0 && pTail == tail)
     {
-        list->pTail = node;
-        list->pHead = node;
+        pTail = node;
+        pHead = node;
         return;
     }
     node->pNext = tail;
     node->pPrev = 0;
-    list->pHead->pPrev = node;
-    list->pHead = node;
+    pHead->pPrev = node;
+    pHead = node;
 }
 }   // namespace ns_SoundMessageList_AddHead
 
@@ -220,14 +221,15 @@ struct SoundMessageStack {
     unsigned __int64 uiTimeLastAllocated;
     uint32_t uiCount;
     bool bBottomless;
+    void Push(BSSoundMessage** slot);
 };
 
-void SoundMessageStack_Push(SoundMessageStack* queue, BSSoundMessage** slot)
+void SoundMessageStack::Push(BSSoundMessage** slot)
 {
     if (!*slot)
         return;
-    if (queue->bBottomless && queue->uiCount > 0x200 &&
-        GetTickCount64() - queue->uiTimeLastAllocated > 1000) {
+    if (bBottomless && uiCount > 0x200 &&
+        GetTickCount64() - uiTimeLastAllocated > 1000) {
         BSSoundMessage* node = *slot;
         if (node) {
             BSSoundMessage_dtor(node);
@@ -238,9 +240,9 @@ void SoundMessageStack_Push(SoundMessageStack* queue, BSSoundMessage** slot)
         *slot = 0;
         return;
     }
-    (*slot)->pNext = queue->pTop;
-    queue->pTop = *slot;
-    ++queue->uiCount;
+    (*slot)->pNext = pTop;
+    pTop = *slot;
+    ++uiCount;
     *slot = 0;
 }
 }   // namespace ns_SoundMessageStack_Push

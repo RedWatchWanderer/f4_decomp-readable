@@ -133,10 +133,11 @@ namespace ns_hclPointContactPlanesShape_getClosestPoint4 {
 struct hclPointContactPlanesShape {
     uint8_t unk00[0x18];
     const __m128* m_contactPlanes;
+    void getClosestPoint4(const __m128* inMat, const __m128* offset, const uint16_t* idx, __m128* outMat, __m128* tmpMat, __m128* outVec);
 };
 
-void hclPointContactPlanesShape_getClosestPoint4(
-    hclPointContactPlanesShape* obj,
+void hclPointContactPlanesShape::getClosestPoint4(
+
     const __m128* inMat,
     const __m128* offset,
     const uint16_t* idx,
@@ -144,10 +145,10 @@ void hclPointContactPlanesShape_getClosestPoint4(
     __m128* tmpMat,
     __m128* outVec)
 {
-    tmpMat[0] = obj->m_contactPlanes[idx[0]];
-    tmpMat[1] = obj->m_contactPlanes[idx[1]];
-    tmpMat[2] = obj->m_contactPlanes[idx[2]];
-    tmpMat[3] = obj->m_contactPlanes[idx[3]];
+    tmpMat[0] = m_contactPlanes[idx[0]];
+    tmpMat[1] = m_contactPlanes[idx[1]];
+    tmpMat[2] = m_contactPlanes[idx[2]];
+    tmpMat[3] = m_contactPlanes[idx[3]];
 
     __m128 m0 = _mm_mul_ps(inMat[0], tmpMat[0]);
     __m128 m1 = _mm_mul_ps(inMat[1], tmpMat[1]);

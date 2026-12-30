@@ -790,6 +790,7 @@ struct hknpCharacterRigidBody
     int m_bodyId; // +0x10
     uint8_t pad14[0xc];
     hknpWorld* m20; // +0x20
+    void* getPosition();
 };
 
 struct hknpWorld
@@ -809,11 +810,11 @@ struct Object3
 void hknpThreadSafetyCheck_acquireReadAccess(void*);
 void hknpThreadSafetyCheck_releaseReadAccess(void*);
 
-void* hknpCharacterRigidBody_getPosition(hknpCharacterRigidBody* apArg1)
+void* hknpCharacterRigidBody::getPosition()
 {
-    hknpWorld* value = apArg1->m20;
-    __int64 value2 = (__int64)apArg1->m_bodyId;
-    hknpThreadSafetyCheck_acquireReadAccess(&apArg1->m20->m690);
+    hknpWorld* value = m20;
+    __int64 value2 = (__int64)m_bodyId;
+    hknpThreadSafetyCheck_acquireReadAccess(&m20->m690);
     Object3* value3 = (Object3*)((uint8_t*)value->m20 + (value2 * 144));
     hknpThreadSafetyCheck_releaseReadAccess(&value->m690);
     return &value3->m30;

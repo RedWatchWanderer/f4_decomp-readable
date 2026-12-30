@@ -337,23 +337,24 @@ struct BGSListForm {
     uint8_t header[0x20];
     SimpleArray<TESForm*> forms;
     SimpleArray<uint32_t>* pScriptAddedTempFormA;
+    TESForm* GetItemAtIndex(uint32_t index);
 };
 
-TESForm* BGSListForm_GetItemAtIndex(BGSListForm* list, uint32_t index)
+TESForm* BGSListForm::GetItemAtIndex(uint32_t index)
 {
     TESForm* form = 0;
     uint32_t count = 0;
-    if (list->pScriptAddedTempFormA) {
-        count = list->pScriptAddedTempFormA->size();
+    if (pScriptAddedTempFormA) {
+        count = pScriptAddedTempFormA->size();
         if (index < count) {
-            form = TESForm_GetFormByNumericID((*list->pScriptAddedTempFormA)[index]);
+            form = TESForm_GetFormByNumericID((*pScriptAddedTempFormA)[index]);
             if (form)
                 return form;
         }
     }
     index -= count;
-    if (index < list->forms.size())
-        form = list->forms[index];
+    if (index < forms.size())
+        form = forms[index];
     return form;
 }
 }   // namespace ns_BGSListForm_GetItemAtIndex
@@ -379,23 +380,24 @@ struct BGSListForm {
     uint8_t header[0x20];
     SimpleArray<TESForm*> forms;
     SimpleArray<uint32_t>* addedIDs;
+    TESForm* GetItemAtIndex(uint32_t index);
 };
 
-TESForm* BGSListForm_GetItemAtIndex_2(BGSListForm* list, uint32_t index)
+TESForm* BGSListForm::GetItemAtIndex(uint32_t index)
 {
     TESForm* form = 0;
     uint32_t count = 0;
-    if (list->addedIDs) {
-        count = list->addedIDs->size();
+    if (addedIDs) {
+        count = addedIDs->size();
         if (index < count) {
-            form = TESForm_GetFormByNumericID((*list->addedIDs)[index]);
+            form = TESForm_GetFormByNumericID((*addedIDs)[index]);
             if (form)
                 return form;
         }
     }
     index -= count;
-    if (index < list->forms.size())
-        form = list->forms[index];
+    if (index < forms.size())
+        form = forms[index];
     return form;
 }
 }   // namespace ns_BGSListForm_GetItemAtIndex_2
@@ -854,23 +856,24 @@ struct BGSListForm {
     uint8_t header[0x20];
     SimpleArray<TESForm*> forms;
     SimpleArray<uint32_t>* pScriptAddedTempFormA;
+    TESForm* FindItemAtIndex(uint32_t index);
 };
 
-TESForm* BGSListForm_FindItemAtIndex(BGSListForm* list, uint32_t index)
+TESForm* BGSListForm::FindItemAtIndex(uint32_t index)
 {
     TESForm* form = 0;
     uint32_t count = 0;
-    if (list->pScriptAddedTempFormA) {
-        count = list->pScriptAddedTempFormA->size();
+    if (pScriptAddedTempFormA) {
+        count = pScriptAddedTempFormA->size();
         if (index < count) {
-            form = TESForm_GetFormByNumericID((*list->pScriptAddedTempFormA)[index]);
+            form = TESForm_GetFormByNumericID((*pScriptAddedTempFormA)[index]);
             if (form)
                 return form;
         }
     }
     index -= count;
-    if (index < list->forms.size())
-        form = list->forms[index];
+    if (index < forms.size())
+        form = forms[index];
     return form;
 }
 }   // namespace ns_BGSListForm_FindItemAtIndex

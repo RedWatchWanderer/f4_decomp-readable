@@ -434,6 +434,7 @@ struct Moon {
     uint8_t pad20[0x8];
     BSTriShape* spMoonMesh;
     BSTriShape* spShadowMesh;
+    void RemoveTextures();
 };
 
 static __forceinline bool IsMatchingType(Holder* holder)
@@ -473,10 +474,10 @@ static __forceinline void ProcessHolder(Holder* holder)
 }
 
 // src: PC_PDB_2019 0x1406483a0
-void Moon_RemoveTextures(Moon* object)
+void Moon::RemoveTextures()
 {
-    ProcessHolder(object->spMoonMesh->target);
-    ProcessHolder(object->spShadowMesh->target);
+    ProcessHolder(spMoonMesh->target);
+    ProcessHolder(spShadowMesh->target);
 }
 }   // namespace ns_Moon_RemoveTextures
 
@@ -1004,12 +1005,13 @@ struct NiBillboardNode
 {
 	char pad00[0x140];
 	unsigned short m_uFlags;
+    void SetMode(unsigned short auiArg1);
 };
 
-void NiBillboardNode_SetMode(NiBillboardNode* apThis, unsigned short auiArg1)
+void NiBillboardNode::SetMode(unsigned short auiArg1)
 {
-	apThis->m_uFlags = apThis->m_uFlags & 0xfff8;
-	apThis->m_uFlags = apThis->m_uFlags | (unsigned short)auiArg1;
+	m_uFlags = m_uFlags & 0xfff8;
+	m_uFlags = m_uFlags | (unsigned short)auiArg1;
 }
 }   // namespace ns_NiBillboardNode_SetMode
 

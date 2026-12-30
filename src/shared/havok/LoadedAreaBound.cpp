@@ -307,6 +307,7 @@ struct LoadedAreaBound {
     char payload[0x20];
     void* sourceKey;
     void* target;
+    void CheckForDynamicBodiesOutsideBound();
 };
 
 bhkWorld* TESObjectCELL_GetbhkWorld(void* key);
@@ -314,14 +315,14 @@ void LoadedAreaBound_WarpBodiesNotOverlappingBound(LoadedAreaBound* link, void* 
 
 // Resolves the target on first use and applies the payload to it
 // src: reasoned name
-void LoadedAreaBound_CheckForDynamicBodiesOutsideBound(LoadedAreaBound* link)
+void LoadedAreaBound::CheckForDynamicBodiesOutsideBound()
 {
-    if (!link->target) {
-        bhkWorld* source = TESObjectCELL_GetbhkWorld(link->sourceKey);
-        link->target = source ? source->target : 0;
+    if (!target) {
+        bhkWorld* source = TESObjectCELL_GetbhkWorld(sourceKey);
+        target = source ? source->target : 0;
     }
-    if (link->target) {
-        LoadedAreaBound_WarpBodiesNotOverlappingBound(link, link->payload);
+    if (target) {
+        LoadedAreaBound_WarpBodiesNotOverlappingBound(this, payload);
     }
 }
 }   // namespace ns_LoadedAreaBound_CheckForDynamicBodiesOutsideBound

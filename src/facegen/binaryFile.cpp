@@ -93,18 +93,19 @@ struct FutBinaryFileC {
     char pad[0x28];
     Str fileId;         // +0x28
     void* fptr;   // +0x48
+    void changeFileId(Str* other);
 };
 
 void fr2Assert(const char*, int);
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(Str*, const Str*, uint64_t, uint64_t);
 
-void FutBinaryFileC_changeFileId(FutBinaryFileC* self, Str* other)
+void FutBinaryFileC::changeFileId(Str* other)
 {
     if (other->size != 8)
         fr2Assert("binaryFile.cpp", 0x2d);
-    if (self->fptr != 0)
+    if (fptr != 0)
         fr2Assert("binaryFile.cpp", 0x2e);
-    Str* s = &self->fileId;
+    Str* s = &fileId;
     if (s != other)
         std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(s, other, 0, (uint64_t)-1);
     if (s->cap >= 0x10)

@@ -977,25 +977,26 @@ struct LoadingMenu
 	char pad00[0x238];
 	BSSoundHandle hRotationSoundLoop;
 	Member240_Object hZoomSoundLoop;
+    void ReleaseSounds();
 };
 
 unsigned char BSSoundHandle_IsValid(void*);
 void BSSoundHandle_Stop(void*);
 void BSSoundHandle_Release(void*, unsigned char);
 
-void LoadingMenu_ReleaseSounds(LoadingMenu* apThis)
+void LoadingMenu::ReleaseSounds()
 {
-	unsigned char k2382 = BSSoundHandle_IsValid(&apThis->hRotationSoundLoop);
+	unsigned char k2382 = BSSoundHandle_IsValid(&hRotationSoundLoop);
 	if ((unsigned char)k2382)
 	{
-	BSSoundHandle_Stop(&apThis->hRotationSoundLoop);
-	BSSoundHandle_Release(&apThis->hRotationSoundLoop, 1);
+	BSSoundHandle_Stop(&hRotationSoundLoop);
+	BSSoundHandle_Release(&hRotationSoundLoop, 1);
 	}
-	unsigned char k2402 = BSSoundHandle_IsValid(&apThis->hZoomSoundLoop);
+	unsigned char k2402 = BSSoundHandle_IsValid(&hZoomSoundLoop);
 	if ((unsigned char)k2402)
 	{
-	BSSoundHandle_Stop(&apThis->hZoomSoundLoop);
-	BSSoundHandle_Release(&apThis->hZoomSoundLoop, 1);
+	BSSoundHandle_Stop(&hZoomSoundLoop);
+	BSSoundHandle_Release(&hZoomSoundLoop, 1);
 	}
 }
 }   // namespace ns_LoadingMenu_ReleaseSounds
@@ -1589,12 +1590,13 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
+    void ForEachFormOfType(int index, void* context);
 };
 
 int CollectGoodLoadingScreensFunctor_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_CollectGoodLoadingScreensFunctor(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler::ForEachFormOfType(int index, void* context)
+{    PointerArray& list = lists[index];
     for (void* item : list) {
         if (item != nullptr && CollectGoodLoadingScreensFunctor_operator_call(context, item) == 0) {
             break;

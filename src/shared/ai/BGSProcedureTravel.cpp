@@ -1375,6 +1375,7 @@ public:
 struct BGSProcedureTravelExecState {
     void* unk00;                        // 00
     IAIWorldLocation* pDestination;     // 08
+    void UpdateActorSpeed(Actor*** item, float radius);
 };
 
 // The process's current package data, as read here.
@@ -1406,7 +1407,7 @@ inline bool ProcessLevelFromPackage(const ActorPackage* package)
 // Updates an actor's process level (the player excepted): from its distance against the fixed limit when the process
 // uses it, from the package when the package sets it, or from its distance against the given radius (and four times
 // that) otherwise.
-void BGSProcedureTravelExecState_UpdateActorSpeed(BGSProcedureTravelExecState* capture, Actor*** item, float radius)
+void BGSProcedureTravelExecState::UpdateActorSpeed(Actor*** item, float radius)
 {
     Actor* actor = **item;
     if (reinterpret_cast<TESObjectREFR*>(actor) == TESObjectREFR_pPlayerRefr) {
@@ -1416,13 +1417,13 @@ void BGSProcedureTravelExecState_UpdateActorSpeed(BGSProcedureTravelExecState* c
     ActorPackage* package = AIProcess_GetActorPackageThatIsRunning(process);
     uint32_t level;
     if (AIProcess_QCommandType(process)) {
-        const float distance = capture->pDestination->GetDistance(actor);
+        const float distance = pDestination->GetDistance(actor);
         const float limit = fCommandRunDistance_uValue_str * fCommandRunDistance_uValue_str;
         level = AIProcess_CalculateMoveMode(process, actor, distance, limit, limit, false, false);
     } else if (package && ProcessLevelFromPackage(package)) {
         level = ActorState_GetMoveModeForMaxSpeed(reinterpret_cast<char*>(actor) + 0x128, package->ucPreferredSpeed);
     } else {
-        const float distance = capture->pDestination->GetDistance(actor);
+        const float distance = pDestination->GetDistance(actor);
         const float nearLimit = radius * radius;
         level = AIProcess_CalculateMoveMode(process, actor, distance, nearLimit, nearLimit * 4.0f, false, true);
     }
@@ -1460,12 +1461,13 @@ struct BGSProcedureTravelExecState {
     uint32_t unk20;
     bool bForceSoftRadius;
     bool bForceHardRadius;
+    bool GetUseSoftRadius();
 };
 
 // Whether the context can be used: never when disabled; otherwise when forced, unbound, or bound to a ready object.
-bool BGSProcedureTravelExecState_GetUseSoftRadius(BGSProcedureTravelExecState* context)
+bool BGSProcedureTravelExecState::GetUseSoftRadius()
 {
-    return context->bForceHardRadius ? false : (context->bForceSoftRadius || !context->pDestination || context->pDestination->IsReady());
+    return bForceHardRadius ? false : (bForceSoftRadius || !pDestination || pDestination->IsReady());
 }
 }   // namespace ns_BGSProcedureTravelExecState_GetUseSoftRadius
 
@@ -2542,9 +2544,10 @@ namespace ns_PathingRequestFly_SetUseHeightOffset {
 struct PathingRequestFly {
     char m_pad[0x15c];
     unsigned char bUseHeightOffset;
+    void SetUseHeightOffset(unsigned char v);
 };
 
-void PathingRequestFly_SetUseHeightOffset(PathingRequestFly* self, unsigned char v) { self->bUseHeightOffset = v; }
+void PathingRequestFly::SetUseHeightOffset(unsigned char v) { bUseHeightOffset = v; }
 }   // namespace ns_PathingRequestFly_SetUseHeightOffset
 
 // @f4 0x142a5fe50

@@ -527,12 +527,13 @@ namespace ns_BSSkyShaderProperty_GetVCOnly {
 struct BSSkyShaderProperty {
     char pad00[0xa8];
     uint32_t SkyObjectType;  // A8
+    bool GetVCOnly();
 };
 
 // True when the state at +0xa8 is 2 or 4.
-bool BSSkyShaderProperty_GetVCOnly(BSSkyShaderProperty* object)
+bool BSSkyShaderProperty::GetVCOnly()
 {
-    return ((object->SkyObjectType - 2) & ~2u) == 0;
+    return ((SkyObjectType - 2) & ~2u) == 0;
 }
 }   // namespace ns_BSSkyShaderProperty_GetVCOnly
 

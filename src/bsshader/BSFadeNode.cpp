@@ -272,12 +272,13 @@ extern "C" int BSFadeNode_iFadeCounter;
 struct BSFadeNode {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkC8, unkD0, unkD8, unkE0, unkE8, unkF0, unkF8, unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1A0, unk1A8;
     int iFrameCounter; // 0x1B0
+    void OnVisibleFrameOnly();
 };
 
 // src: reasoned - copies the global int into the member at +0x1B0.
-void BSFadeNode_OnVisibleFrameOnly(BSFadeNode* self)
+void BSFadeNode::OnVisibleFrameOnly()
 {
-    self->iFrameCounter = BSFadeNode_iFadeCounter;
+    iFrameCounter = BSFadeNode_iFadeCounter;
 }
 }   // namespace ns_BSFadeNode_OnVisibleFrameOnly
 
@@ -293,17 +294,18 @@ struct BSFadeNode {
     char pad1a8[8];
     int32_t value;   // 1B0
     float c;         // 1B4
+    void OnVisibleFadeInOnly();
 };
 
 // Unless flag bit 37 is set, when the value is 20 below the limit at 0x1438c4e6c: resets the three weights and sets the flag.
-void BSFadeNode_OnVisibleFadeInOnly(BSFadeNode* object)
+void BSFadeNode::OnVisibleFadeInOnly()
 {
-    uint64_t flags = object->m_uFlags;
-    if (!(static_cast<uint8_t>(flags >> 37) & 1) && object->value < BSFadeNode_iFadeCounter - 20) {
-        object->c = 1.0f;
-        object->b = 1.0f;
-        object->a = 1.0f;
-        object->m_uFlags = flags | 0x2000000000;
+    uint64_t flags = m_uFlags;
+    if (!(static_cast<uint8_t>(flags >> 37) & 1) && value < BSFadeNode_iFadeCounter - 20) {
+        c = 1.0f;
+        b = 1.0f;
+        a = 1.0f;
+        m_uFlags = flags | 0x2000000000;
     }
 }
 }   // namespace ns_BSFadeNode_OnVisibleFadeInOnly
@@ -540,9 +542,10 @@ namespace ns_BSFadeNode_SetLODMultType {
 struct BSFadeNode {
     char m_pad_0x0[0x11c];
     unsigned char m_value;
+    void SetLODMultType(unsigned char v);
 };
 
-void BSFadeNode_SetLODMultType(BSFadeNode* self, unsigned char v) { self->m_value = v; }
+void BSFadeNode::SetLODMultType(unsigned char v) { m_value = v; }
 }   // namespace ns_BSFadeNode_SetLODMultType
 
 // @f4 0x1427d1f40
@@ -860,23 +863,24 @@ struct BSFadeNode
     Entry* entries;
     uint64_t capacity;
     uint32_t count;
+    bool UpdateGeomArray(uint32_t count);
 };
 
 void BSFadeNode_ComputeGeomArray(BSFadeNode* owner, uint32_t count);
 void BSFadeNode_ClearGeomArray(BSFadeNode* owner);
 void BSFadeNode_MergeWorldBounds(BSFadeNode* owner);
 
-bool BSFadeNode_UpdateGeomArray(BSFadeNode* owner, uint32_t count)
+bool BSFadeNode::UpdateGeomArray(uint32_t count)
 {
-    if (count == owner->count && !(static_cast<uint8_t>(owner->flags >> 29) & 1))
+    if (count == this->count && !(static_cast<uint8_t>(flags >> 29) & 1))
         return false;
 
     if (count)
-        BSFadeNode_ComputeGeomArray(owner, count);
+        BSFadeNode_ComputeGeomArray(this, count);
     else
     {
-        BSFadeNode_ClearGeomArray(owner);
-        BSFadeNode_MergeWorldBounds(owner);
+        BSFadeNode_ClearGeomArray(this);
+        BSFadeNode_MergeWorldBounds(this);
     }
     return true;
 }
@@ -1722,10 +1726,11 @@ struct NiUpdateData {
     uint64_t pCamera;
     uint64_t unk10;
     int FadeNodeDepth;
+    int QFadeNodeDepth();
 };
 
-int NiUpdateData_QFadeNodeDepth(NiUpdateData* self) {
-    return self->FadeNodeDepth;
+int NiUpdateData::QFadeNodeDepth() {
+    return FadeNodeDepth;
 }
 }   // namespace ns_NiUpdateData_QFadeNodeDepth
 
@@ -1745,12 +1750,13 @@ namespace ns_BSFadeNode_QForceNoLightingUpdate {
 struct BSFadeNode {
     char pad00[0x108];
     uint64_t m_uFlags;  // 108
+    uint32_t QForceNoLightingUpdate();
 };
 
 // Bit 51 of the flags at +0x108.
-uint32_t BSFadeNode_QForceNoLightingUpdate(BSFadeNode* object)
+uint32_t BSFadeNode::QForceNoLightingUpdate()
 {
-    return (object->m_uFlags >> 51) & 1;
+    return (m_uFlags >> 51) & 1;
 }
 }   // namespace ns_BSFadeNode_QForceNoLightingUpdate
 
@@ -1759,12 +1765,13 @@ namespace ns_BSFadeNode_QMeshLODUseBoundScale {
 struct BSFadeNode {
     char pad00[0x108];
     uint64_t m_uFlags;  // 108
+    uint32_t QMeshLODUseBoundScale();
 };
 
 // Bit 32 of the flags at +0x108.
-uint32_t BSFadeNode_QMeshLODUseBoundScale(BSFadeNode* object)
+uint32_t BSFadeNode::QMeshLODUseBoundScale()
 {
-    return (object->m_uFlags >> 32) & 1;
+    return (m_uFlags >> 32) & 1;
 }
 }   // namespace ns_BSFadeNode_QMeshLODUseBoundScale
 
@@ -1783,12 +1790,13 @@ namespace ns_BSFadeNode_QNeedsLightingUpdate {
 struct BSFadeNode {
     char pad00[0x108];
     uint64_t m_uFlags;  // 108
+    uint32_t QNeedsLightingUpdate();
 };
 
 // Bit 33 of the flags at +0x108.
-uint32_t BSFadeNode_QNeedsLightingUpdate(BSFadeNode* object)
+uint32_t BSFadeNode::QNeedsLightingUpdate()
 {
-    return (object->m_uFlags >> 33) & 1;
+    return (m_uFlags >> 33) & 1;
 }
 }   // namespace ns_BSFadeNode_QNeedsLightingUpdate
 
@@ -1799,10 +1807,11 @@ struct NiUpdateData {
     uint64_t pCamera;
     uint32_t Flags;
     int RenderObjects;
+    int QRenderObjects();
 };
 
-int NiUpdateData_QRenderObjects(NiUpdateData* self) {
-    return self->RenderObjects;
+int NiUpdateData::QRenderObjects() {
+    return RenderObjects;
 }
 }   // namespace ns_NiUpdateData_QRenderObjects
 

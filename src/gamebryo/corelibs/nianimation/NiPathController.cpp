@@ -1416,17 +1416,18 @@ struct NiPathController
     unsigned short m_uFlags;  // 0x48
     char pad04A[0x26];
     float m_fTotalLength;                // 0x70
+    void SetConstantVelocityData();
 };
 
 // Refreshes the value when the object is dirty.
 // src: reasoned name
-void NiPathController_SetConstantVelocityData(NiPathController* self)
+void NiPathController::SetConstantVelocityData()
 {
-    if (self->m_uFlags & 1)
+    if (m_uFlags & 1)
     {
-        float* pValue = &self->m_fTotalLength;
-        *pValue = NiPathController_GetTotalPathLength(self);
-        self->m_uFlags &= 0xFFFE;
+        float* pValue = &m_fTotalLength;
+        *pValue = NiPathController_GetTotalPathLength(this);
+        m_uFlags &= 0xFFFE;
     }
 }
 }   // namespace ns_NiPathController_SetConstantVelocityData
@@ -1738,9 +1739,10 @@ namespace ns_NiPathController_SetBankDir {
 struct NiPathController {
     char m_pad[0x84];
     int m_eBankDir;
+    void SetBankDir(int v);
 };
 
-void NiPathController_SetBankDir(NiPathController* self, int v) { self->m_eBankDir = v; }
+void NiPathController::SetBankDir(int v) { m_eBankDir = v; }
 }   // namespace ns_NiPathController_SetBankDir
 
 // @f4 0x141c426e0
@@ -1802,22 +1804,23 @@ struct NiPathController {
     uint16_t m_uFlags;            // 0x48
     uint8_t  pad4A[0x70 - 0x4A];
     float    m_fTotalLength;  // 0x70
+    void SetConstVelocity(bool enable);
 };
 
 // 0x141c41100: returns the controller's total path length.
 float NiPathController_GetTotalPathLength(const NiPathController* controller);
 
-void NiPathController_SetConstVelocity(NiPathController* controller, bool enable) {
+void NiPathController::SetConstVelocity(bool enable) {
     if (enable) {
-        controller->m_uFlags |= 0x10;
-        if (controller->m_uFlags & 1) {
-            float* length = &controller->m_fTotalLength;
-            uint16_t* flags = &controller->m_uFlags;
-            *length = NiPathController_GetTotalPathLength(controller);
+        m_uFlags |= 0x10;
+        if (m_uFlags & 1) {
+            float* length = &m_fTotalLength;
+            uint16_t* flags = &m_uFlags;
+            *length = NiPathController_GetTotalPathLength(this);
             *flags &= 0xfffe;
         }
     } else {
-        controller->m_uFlags &= 0xffef;
+        m_uFlags &= 0xffef;
     }
 }
 }   // namespace ns_NiPathController_SetConstVelocity

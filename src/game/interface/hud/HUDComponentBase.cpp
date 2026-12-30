@@ -151,13 +151,14 @@ struct HUDComponentBase {
     bool FadeOutTimer_IsActive;  // c0
     char unkc1[0x30];
     bool bWidgetDisplayEnabled;   // f1
+    void EnableWidgetDisplay();
 };
 
 // src: reasoned name (one instance of a template). Sets the flag at +0xf1 to 1 and clears the one at +0xc0.
-void HUDComponentBase_EnableWidgetDisplay(HUDComponentBase* object)
+void HUDComponentBase::EnableWidgetDisplay()
 {
-    object->bWidgetDisplayEnabled = true;
-    object->FadeOutTimer_IsActive = false;
+    bWidgetDisplayEnabled = true;
+    FadeOutTimer_IsActive = false;
 }
 }   // namespace ns_HUDComponentBase_EnableWidgetDisplay
 
@@ -169,13 +170,14 @@ struct HUDComponentBase {
     bool FadeOutTimer_IsActive;  // c0
     char unkc1[0x30];
     bool bWidgetDisplayEnabled;   // f1
+    void DisableWidgetDisplay();
 };
 
 // src: reasoned name (one instance of a template). Sets the flag at +0xf1 to 0 and clears the one at +0xc0.
-void HUDComponentBase_DisableWidgetDisplay(HUDComponentBase* object)
+void HUDComponentBase::DisableWidgetDisplay()
 {
-    object->bWidgetDisplayEnabled = false;
-    object->FadeOutTimer_IsActive = false;
+    bWidgetDisplayEnabled = false;
+    FadeOutTimer_IsActive = false;
 }
 }   // namespace ns_HUDComponentBase_DisableWidgetDisplay
 
@@ -191,15 +193,16 @@ struct HUDComponentBase {
     bool FadeOutTimer_IsActive;     // C0
     char unkC1[0x30];
     bool bWidgetDisplayEnabled;        // F1
+    void EnableWidgetDisplayMS(uint32_t duration);
 };
 
 // src: reasoned name. Starts the timer for the duration from now.
-void HUDComponentBase_EnableWidgetDisplayMS(HUDComponentBase* timer, uint32_t duration)
+void HUDComponentBase::EnableWidgetDisplayMS(uint32_t duration)
 {
-    timer->bWidgetDisplayEnabled = false;
-    timer->FadeOutTimer_StartTime = appTimer_uiLastTime;
-    timer->FadeOutTimer_EndTime = appTimer_uiLastTime + duration;
-    timer->FadeOutTimer_IsActive = true;
+    bWidgetDisplayEnabled = false;
+    FadeOutTimer_StartTime = appTimer_uiLastTime;
+    FadeOutTimer_EndTime = appTimer_uiLastTime + duration;
+    FadeOutTimer_IsActive = true;
 }
 }   // namespace ns_HUDComponentBase_EnableWidgetDisplayMS
 

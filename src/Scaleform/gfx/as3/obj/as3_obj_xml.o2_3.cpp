@@ -114,15 +114,16 @@ struct Value {
 struct VM {
     uint8_t unk00[0x40];
     Value* writePos;
+    void PushResult(Value* record);
 };
 
 void Scaleform_GFx_AS3_Value_AddRefWeakRef(Value* record);
 void Scaleform_GFx_AS3_Value_AddRefInternal(Value* record);
 
-void Scaleform_GFx_AS3_VM_PushResult(VM* recorder, Value* record)
+void VM::PushResult(Value* record)
 {
-    ++recorder->writePos;
-    Value* dest = recorder->writePos;
+    ++writePos;
+    Value* dest = writePos;
     if (dest == 0)
         return;
 
@@ -6453,20 +6454,21 @@ struct XMLAttr {
     uint64_t unk48;
     uint64_t unk50;
     ASStringNode* target;
+    void SetData(ASString* source);
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* target);
 
-void Scaleform_GFx_AS3_Instances_fl_XMLAttr_SetData(XMLAttr* self, ASString* source)
+void XMLAttr::SetData(ASString* source)
 {
     ASStringNode* incoming = source->ptr;
     ++incoming->refCount;
 
-    ASStringNode* previous = self->target;
+    ASStringNode* previous = target;
     if (--previous->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(previous);
 
-    self->target = incoming;
+    target = incoming;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLAttr_SetData
 
@@ -6691,17 +6693,18 @@ struct ASStringManager
 struct ASString
 {
     ASStringNode* object;
+    void SetNull();
 };
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefTarget*);
 
-void Scaleform_GFx_ASString_SetNull(ASString* handle)
+void ASString::SetNull()
 {
-    ASStringNode* newObject = &handle->object->owner->embedded;
+    ASStringNode* newObject = &object->owner->embedded;
     ++newObject->refCount;
-    ASStringNode* oldObject = handle->object;
+    ASStringNode* oldObject = object;
     if (--oldObject->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefTarget*)oldObject);
-    handle->object = newObject;
+    object = newObject;
 }
 }   // namespace ns_Scaleform_GFx_ASString_SetNull
 
@@ -7185,6 +7188,7 @@ struct ClassClass
     Traits* pTraits; // +0x28
     uint8_t pad30[0x18];
     Object4* pPrototype; // +0x48
+    void SetupPrototype();
 };
 
 struct Traits
@@ -7214,35 +7218,35 @@ void* Scaleform_GFx_AS3_Class_GetPrototype(ClassClass*);
 Object3* Scaleform_GFx_AS3_VM_MakeObject(void*, void*);
 void* Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-void Scaleform_GFx_AS3_Classes_ClassClass_SetupPrototype(ClassClass* apArg1)
+void ClassClass::SetupPrototype()
 {
     Object3* result;
     {
         __int64 tmp;
-        auto t1 = apArg1->pTraits->m80;
+        auto t1 = pTraits->m80;
         result = (Object3*)(Scaleform_GFx_AS3_VM_MakeObject(t1, &tmp));
     }
     void* value10 = result->m0;
-    if ((void*)result->m0 != (void*)apArg1->pPrototype)
+    if ((void*)result->m0 != (void*)pPrototype)
     {
         void* value9 = result->m0;
-        if (apArg1->pPrototype != 0)
+        if (pPrototype != 0)
         {
             void* value8;
-            if ((((unsigned __int64)apArg1->pPrototype) & 1) != 0)
+            if ((((unsigned __int64)pPrototype) & 1) != 0)
             {
                 void* value3 = result->m0;
-                apArg1->pPrototype = (Object4*)((uint8_t*)apArg1->pPrototype - 1);
+                pPrototype = (Object4*)((uint8_t*)pPrototype - 1);
                 value8 = value3;
             }
             else
             {
                 void* value7 = result->m0;
-                if ((apArg1->pPrototype->m20 & 0x3fffff) != 0)
+                if ((pPrototype->m20 & 0x3fffff) != 0)
                 {
-                    void* value4 = apArg1->pPrototype;
+                    void* value4 = pPrototype;
                     void* value5 = result->m0;
-                    apArg1->pPrototype->m20 = apArg1->pPrototype->m20 - 1;
+                    pPrototype->m20 = pPrototype->m20 - 1;
                     value7 = value5;
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value4);
                 }
@@ -7250,12 +7254,12 @@ void Scaleform_GFx_AS3_Classes_ClassClass_SetupPrototype(ClassClass* apArg1)
             }
             value9 = value8;
         }
-        apArg1->pPrototype = (Object4*)value9;
+        pPrototype = (Object4*)value9;
         value10 = value9;
     }
-    Object5* value11 = apArg1->m0;
-    void* result3 = Scaleform_GFx_AS3_Class_GetPrototype(apArg1);
-    ((void (*)(ClassClass*, void*))value11->mb8)(apArg1, result3);
+    Object5* value11 = m0;
+    void* result3 = Scaleform_GFx_AS3_Class_GetPrototype(this);
+    ((void (*)(ClassClass*, void*))value11->mb8)(this, result3);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_ClassClass_SetupPrototype
 
@@ -8614,11 +8618,12 @@ struct Array
 {
     char unk00[0x40];
     SparseArray SA;
+    void ShiftLeft();
 };
 
-void Scaleform_GFx_AS3_Instances_fl_Array_ShiftLeft(Array* object)
+void Array::ShiftLeft()
 {
-    SparseArray* inner = &object->SA;
+    SparseArray* inner = &SA;
 
     if (inner->Length == 0)
         return;
@@ -8639,21 +8644,22 @@ struct SparseArray {
     uint8_t unk08[0x30];
     void* unk38;
     uint64_t count40;
+    void ShiftLeft();
 };
 
 void Scaleform_ArrayBase_RemoveAt_Value(void* obj, uint32_t index);
 void Scaleform_GFx_AS3_Impl_SparseArray_CutHash(SparseArray* owner, uint32_t index, uint32_t value, uint32_t extra);
 void Scaleform_GFx_AS3_Impl_SparseArray_Optimize(SparseArray* owner);
 
-void Scaleform_GFx_AS3_Impl_SparseArray_ShiftLeft(SparseArray* owner)
+void SparseArray::ShiftLeft()
 {
-    if (owner->refCount != 0) {
-        if (owner->count40 > 0)
-            Scaleform_ArrayBase_RemoveAt_Value(&owner->unk38, 0);
+    if (refCount != 0) {
+        if (count40 > 0)
+            Scaleform_ArrayBase_RemoveAt_Value(&unk38, 0);
 
-        Scaleform_GFx_AS3_Impl_SparseArray_CutHash(owner, 0, 1, 0);
-        Scaleform_GFx_AS3_Impl_SparseArray_Optimize(owner);
-        owner->refCount--;
+        Scaleform_GFx_AS3_Impl_SparseArray_CutHash(this, 0, 1, 0);
+        Scaleform_GFx_AS3_Impl_SparseArray_Optimize(this);
+        refCount--;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_SparseArray_ShiftLeft
@@ -9311,6 +9317,7 @@ struct Array
     uint64_t denseCount;
     uint64_t unk88[2];
     HashTable hash;
+    ASString* ToStringInternal(ASString* result, const ASString* separator);
 };
 
 void Scaleform_StringBuffer_ctor_SF_String_2(StringBuffer* buffer, void* heap);
@@ -9324,14 +9331,14 @@ ASStringNode* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(void*
 struct FunIdx { uint64_t v; };
 union SlotU { uint64_t u; int64_t s; };
 
-ASString* Scaleform_GFx_AS3_Instances_fl_Array_ToStringInternal(Array* array, ASString* result,
+ASString* Array::ToStringInternal(ASString* result,
                                   const ASString* separator)
 {
     StringBuffer buffer;
-    Scaleform_StringBuffer_ctor_SF_String_2(&buffer, array->vm->global->heap);
+    Scaleform_StringBuffer_ctor_SF_String_2(&buffer, vm->global->heap);
 
     FunIdx index = {0};
-    for (; index.v < array->length; ++index.v)
+    for (; index.v < length; ++index.v)
     {
         CheckResult status;
 
@@ -9341,24 +9348,24 @@ ASString* Scaleform_GFx_AS3_Instances_fl_Array_ToStringInternal(Array* array, AS
         uint64_t key = index.v;
 
         const Value* value;
-        if (index.v < array->denseCount)
+        if (index.v < denseCount)
         {
-            value = &array->denseData[index.v];
+            value = &denseData[index.v];
         }
-        else if (index.v >= array->sparseMin && index.v <= array->sparseMax)
+        else if (index.v >= sparseMin && index.v <= sparseMax)
         {
-            SlotU slotU; slotU.s = Scaleform_HashSetBase_findIndexAlt_uint64(&array->hash, &key);
+            SlotU slotU; slotU.s = Scaleform_HashSetBase_findIndexAlt_uint64(&hash, &key);
             uint64_t slot = slotU.u;
             if (slotU.s < 0)
             {
-                value = &array->defaultValue;
+                value = &defaultValue;
             }
             else
             {
-                uint8_t* node = array->hash.nodes + 0x20 + slot * 0x38;
+                uint8_t* node = hash.nodes + 0x20 + slot * 0x38;
                 if (!node)
                 {
-                    value = &array->defaultValue;
+                    value = &defaultValue;
                 }
                 else
                 {
@@ -9366,13 +9373,13 @@ ASString* Scaleform_GFx_AS3_Instances_fl_Array_ToStringInternal(Array* array, AS
                     if (candidate)
                         value = candidate;
                     else
-                        value = &array->defaultValue;
+                        value = &defaultValue;
                 }
             }
         }
         else
         {
-            value = &array->defaultValue;
+            value = &defaultValue;
         }
 
         uint32_t type = value->flags & 0x1f;
@@ -9387,7 +9394,7 @@ ASString* Scaleform_GFx_AS3_Instances_fl_Array_ToStringInternal(Array* array, AS
     }
 
     const char* text = buffer.data ? buffer.data : &str_empty;
-    StringManagerHolder* holder = array->vm->global->stringManager;
+    StringManagerHolder* holder = vm->global->stringManager;
     void* mgr = holder->manager;
     ASStringNode* node = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(mgr, text, buffer.length);
     ++node->refCount;

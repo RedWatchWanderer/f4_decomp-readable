@@ -1139,15 +1139,16 @@ struct HUDQuickContainerDataModel
 	char pad[0x270];
 	int TopItemIndex;
 	int SelectedItemIndex;
+    void NavigateUp();
 };
 
-void HUDQuickContainerDataModel_NavigateUp(HUDQuickContainerDataModel* self)
+void HUDQuickContainerDataModel::NavigateUp()
 {
-	if (self->SelectedItemIndex > 0) {
-		int c = self->SelectedItemIndex - 1;
-		self->SelectedItemIndex = c;
-		if (c < self->TopItemIndex)
-			self->TopItemIndex = c;
+	if (SelectedItemIndex > 0) {
+		int c = SelectedItemIndex - 1;
+		SelectedItemIndex = c;
+		if (c < TopItemIndex)
+			TopItemIndex = c;
 		UpdateEvent ev;
 		ev.a = true;
 		ev.b = true;
@@ -1196,20 +1197,21 @@ struct HUDQuickContainerDataModel
 	int TopItemIndex;          // 0x270
 	int SelectedItemIndex;       // 0x274
 	int TotalItemCount;          // 0x278
+    void NavigateDown();
 };
 
-void HUDQuickContainerDataModel_NavigateDown(HUDQuickContainerDataModel* self)
+void HUDQuickContainerDataModel::NavigateDown()
 {
-	int last = self->TotalItemCount - 1;
-	if (self->SelectedItemIndex < last) {
-		int selected = self->SelectedItemIndex + 1;
-		self->SelectedItemIndex = selected;
-		int visible = (self->TopItemIndex + 4 >= last) + 4;
-		if (self->TotalItemCount < visible)
-			visible = self->TotalItemCount;
+	int last = TotalItemCount - 1;
+	if (SelectedItemIndex < last) {
+		int selected = SelectedItemIndex + 1;
+		SelectedItemIndex = selected;
+		int visible = (TopItemIndex + 4 >= last) + 4;
+		if (TotalItemCount < visible)
+			visible = TotalItemCount;
 		int top = selected - visible + 1;
-		if (self->TopItemIndex < top)
-			self->TopItemIndex = top;
+		if (TopItemIndex < top)
+			TopItemIndex = top;
 		UpdateEvent ev;
 		ev.a = true;
 		ev.b = true;
@@ -2023,6 +2025,7 @@ struct UIMessageQueue {
     char field_000[8];
     SmallArray MessagesA;
     BSSpinLock lock;
+    void AddMessage(void* source, int count, UIMessage** objectSlot);
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, int spin);
@@ -2040,13 +2043,13 @@ struct SpinLockGuard {
 };
 
 // Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue_AddMessage_OpenContainerMenuMessage(UIMessageQueue* self, void* source, int count, UIMessage** objectSlot)
+void UIMessageQueue::AddMessage(void* source, int count, UIMessage** objectSlot)
 {
-    SpinLockGuard guard(&self->lock);
+    SpinLockGuard guard(&lock);
     UIMessage_SetMenuAndType(*objectSlot, source, count);
     UIMessage* object = *objectSlot;
     *objectSlot = 0;
-    SmallArray* array = &self->MessagesA;
+    SmallArray* array = &MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
     UIMessage** data = (array->allocator.capacity & 0x80000000) ? reinterpret_cast<UIMessage**>(&array->allocator.localData) : static_cast<UIMessage**>(array->allocator.heapData);
@@ -2081,6 +2084,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -2103,8 +2107,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_6e1e0665(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6e1e0665(&owner->DataA, value);
@@ -2143,6 +2147,7 @@ struct Pair {
 struct TESObjectREFR {
     char pad_00[0xf8];
     BGSInventoryList* pInventoryList;
+    void ForEachInventoryItem(void* value, bool skip);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -2165,8 +2170,8 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_HealthiestBatteryCollector(TESObjectREFR* holder, void* value, bool skip) {
-    BGSInventoryList* owner = holder->pInventoryList;
+void TESObjectREFR::ForEachInventoryItem(void* value, bool skip) {
+    BGSInventoryList* owner = pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_HealthiestBatteryCollector(&owner->DataA, value);

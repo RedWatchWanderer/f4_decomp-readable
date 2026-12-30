@@ -65,16 +65,17 @@ struct ActionInput
 {
     uint8_t unknown000[0x8];
     TESObjectREFR* spRef;
+    void SetRef(TESObjectREFR* object);
 };
 
-void ActionInput_SetRef(ActionInput* holder, TESObjectREFR* object)
+void ActionInput::SetRef(TESObjectREFR* object)
 {
-    TESObjectREFR* previous = holder->spRef;
+    TESObjectREFR* previous = spRef;
     if (previous != object)
     {
         if (object != NULL)
             _InterlockedIncrement(&object->counted.refCount);
-        holder->spRef = object;
+        spRef = object;
         if (previous != NULL)
         {
             Counted* oldCounted = &previous->counted;
@@ -105,16 +106,17 @@ struct ActionInput
 {
     uint8_t unknown000[0x10];
     TESObjectREFR* spTargetRef;
+    void SetTargetRef(TESObjectREFR* object);
 };
 
-void ActionInput_SetTargetRef(ActionInput* reference, TESObjectREFR* object)
+void ActionInput::SetTargetRef(TESObjectREFR* object)
 {
-    TESObjectREFR* oldObject = reference->spTargetRef;
+    TESObjectREFR* oldObject = spTargetRef;
     if (oldObject != object)
     {
         if (object != NULL)
             _InterlockedIncrement(&object->counted.refCount);
-        reference->spTargetRef = object;
+        spTargetRef = object;
         if (oldObject != NULL)
         {
             Counted* counted = &oldObject->counted;

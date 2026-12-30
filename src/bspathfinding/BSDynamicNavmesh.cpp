@@ -315,6 +315,7 @@ struct BuildThread
 {
     uint64_t unk00[21];
     RefCountedBlock* block;
+    void ClearTask();
 };
 
 void DynamicNavmesh_BuildTask_dtor(RefCountedBlock* object);
@@ -323,13 +324,13 @@ void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Detaches the held block; the last owner runs its finaliser and hands the
 // block to the default allocator.
-void DynamicNavmesh_BuildThread_ClearTask(BuildThread* owner)
+void BuildThread::ClearTask()
 {
-    RefCountedBlock* object = owner->block;
+    RefCountedBlock* object = block;
     if (object == nullptr)
         return;
 
-    owner->block = nullptr;
+    block = nullptr;
     if (_InterlockedDecrement(&object->refCount) != 0)
         return;
 
@@ -3562,10 +3563,11 @@ struct BSNavmesh {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
+    void* GetVertexArray();
 };
 
-void* BSNavmesh_GetVertexArray(BSNavmesh* self) {
-    return &self->unk10;
+void* BSNavmesh::GetVertexArray() {
+    return &unk10;
 }
 }   // namespace ns_BSNavmesh_GetVertexArray
 
@@ -3679,10 +3681,11 @@ struct DynamicNavmesh {
     uint64_t unk28;
     uint64_t unk30;
     uint8_t unk38;
+    void* QActivePrecuts();
 };
 
-void* DynamicNavmesh_QActivePrecuts(DynamicNavmesh* self) {
-    return &self->unk38;
+void* DynamicNavmesh::QActivePrecuts() {
+    return &unk38;
 }
 }   // namespace ns_DynamicNavmesh_QActivePrecuts
 

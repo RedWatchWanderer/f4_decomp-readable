@@ -1357,17 +1357,18 @@ struct BGSPackageDataObjectList
     Object* Array_pBuffer;
     void* field28;
     uint32_t Array_iSize;
+    void Randomize();
 };
 
-void BGSPackageDataObjectList_Randomize(BGSPackageDataObjectList* list)
+void BGSPackageDataObjectList::Randomize()
 {
-    if (list->Array_iSize <= 1)
+    if (Array_iSize <= 1)
         return;
 
     uint32_t first = 0;
-    while (first < list->Array_iSize)
+    while (first < Array_iSize)
     {
-        if (list->Array_pBuffer[first].unk30() != 0)
+        if (Array_pBuffer[first].unk30() != 0)
             break;
         ++first;
     }
@@ -1379,14 +1380,14 @@ void BGSPackageDataObjectList_Randomize(BGSPackageDataObjectList* list)
     temp.unk24 = 0xffffffff;
     temp.unk2c = fAIDistanceRadiusMinLocation_uValue_str;
 
-    for (uint32_t i = list->Array_iSize - 1; i > first; --i)
+    for (uint32_t i = Array_iSize - 1; i > first; --i)
     {
         uint32_t j = (uint32_t)BSRandom_Int_2((int)first, (int)i);
         if (i != j)
         {
-            temp = list->Array_pBuffer[i];
-            list->Array_pBuffer[i].CopyFrom(list->Array_pBuffer[j]);
-            list->Array_pBuffer[j].StoreFrom(temp);
+            temp = Array_pBuffer[i];
+            Array_pBuffer[i].CopyFrom(Array_pBuffer[j]);
+            Array_pBuffer[j].StoreFrom(temp);
         }
     }
 }
@@ -2816,11 +2817,12 @@ namespace ns_AIWorldLocationContext_QUser {
 struct AIWorldLocationContext
 {
     void* rUser;   // 00
+    void* QUser();
 };
 
-void* AIWorldLocationContext_QUser(AIWorldLocationContext* holder)
+void* AIWorldLocationContext::QUser()
 {
-    return holder->rUser;
+    return rUser;
 }
 }   // namespace ns_AIWorldLocationContext_QUser
 

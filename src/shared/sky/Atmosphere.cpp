@@ -314,10 +314,11 @@ struct Atmosphere {
     uint64_t spRoot;
     uint64_t spAtmosphere;
     void* spFog;
+    void* GetFog();
 };
 
-void* Atmosphere_GetFog(Atmosphere* self) {
-    return self->spFog;
+void* Atmosphere::GetFog() {
+    return spFog;
 }
 }   // namespace ns_Atmosphere_GetFog
 
@@ -327,10 +328,11 @@ struct Atmosphere {
     uint64_t unk00;
     uint64_t spRoot;
     void* spAtmosphere;
+    void* GetAthmosphereGeo();
 };
 
-void* Atmosphere_GetAthmosphereGeo(Atmosphere* self) {
-    return self->spAtmosphere;
+void* Atmosphere::GetAthmosphereGeo() {
+    return spAtmosphere;
 }
 }   // namespace ns_Atmosphere_GetAthmosphereGeo
 
@@ -343,10 +345,11 @@ struct Atmosphere {
     uint64_t spFog;
     uint64_t spSkyQuadNode;
     void* spSkyQuad;
+    void* GetSkyQuadGeo();
 };
 
-void* Atmosphere_GetSkyQuadGeo(Atmosphere* self) {
-    return self->spSkyQuad;
+void* Atmosphere::GetSkyQuadGeo() {
+    return spSkyQuad;
 }
 }   // namespace ns_Atmosphere_GetSkyQuadGeo
 

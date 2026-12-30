@@ -2596,18 +2596,19 @@ struct ReferenceInfo {
     uint32_t m_arrayRefs_m_capacityAndFlags;
     Entry2* m_objectRefs_m_data;
     int32_t m_objectRefs_m_size;
+    void assign();
 };
 
-void ReferenceInfo_assign(ReferenceInfo* owner)
+void ReferenceInfo::assign()
 {
     int i = 0;
-    for (; i < owner->m_arrayRefs_m_size; i++) {
-        hkDataObjectImpl* shared = owner->m_object;
+    for (; i < m_arrayRefs_m_size; i++) {
+        hkDataObjectImpl* shared = m_object;
         if (shared) {
             ++shared->refCount16;
             ++shared->m_count;
         }
-        hkDataArray_Value* entry = &owner->m_arrayRefs_m_data[i];
+        hkDataArray_Value* entry = &m_arrayRefs_m_data[i];
         void* m_impl = entry->m_impl;
         void** vtable = *(void***)m_impl;
         ((void(__fastcall*)(void*, uint32_t, hkDataObjectImpl*))vtable[0xb0 / 8])(m_impl, entry->m_index, shared);
@@ -2618,11 +2619,11 @@ void ReferenceInfo_assign(ReferenceInfo* owner)
         }
     }
 
-    for (int j = 0; j < owner->m_objectRefs_m_size; j++) {
-        Entry2* entry = &owner->m_objectRefs_m_data[j];
+    for (int j = 0; j < m_objectRefs_m_size; j++) {
+        Entry2* entry = &m_objectRefs_m_data[j];
         void* obj = entry->obj;
         void** vtable = *(void***)obj;
-        ((void(__fastcall*)(void*, uint64_t, hkDataObjectImpl*))vtable[0xb8 / 8])(obj, entry->unk08, owner->m_object);
+        ((void(__fastcall*)(void*, uint64_t, hkDataObjectImpl*))vtable[0xb8 / 8])(obj, entry->unk08, m_object);
     }
 }
 }   // namespace ns_ReferenceInfo_assign
@@ -3016,14 +3017,15 @@ struct ReferenceInfo
     uint32_t unk00;
     uint32_t unk04;
     PairArray m_arrayRefs;
+    void remember(const hkDataArray_Value* entry);
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-void ReferenceInfo_remember_hkDataArray_Value(ReferenceInfo* owner, const hkDataArray_Value* entry)
+void ReferenceInfo::remember(const hkDataArray_Value* entry)
 {
-    PairArray* array = &owner->m_arrayRefs;
+    PairArray* array = &m_arrayRefs;
 
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 0x10);
@@ -3059,14 +3061,15 @@ struct ReferenceInfo
     uint64_t m_arrayRefs_m_data;
     uint64_t unk10;
     PairArray m_objectRefs;
+    void remember(const hkDataObject_Value* entry);
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-void ReferenceInfo_remember_hkDataObject_Value(ReferenceInfo* owner, const hkDataObject_Value* entry)
+void ReferenceInfo::remember(const hkDataObject_Value* entry)
 {
-    PairArray* array = &owner->m_objectRefs;
+    PairArray* array = &m_objectRefs;
 
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 0x10);

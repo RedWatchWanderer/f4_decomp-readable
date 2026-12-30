@@ -493,15 +493,16 @@ struct CompiledScriptLoader
     Logger *logger;
     Store *store;
     StringTable stringTable;
+    bool ReadUserFlagInfo(Object *object);
 };
-bool BSScript_CompiledScriptLoader_ReadUserFlagInfo(CompiledScriptLoader *reader, Object *object)
+bool CompiledScriptLoader::ReadUserFlagInfo(Object *object)
 {
     bool ok = true;
     unsigned short count = 0;
-    if (!reader->store->ReadValue(count))
+    if (!store->ReadValue(count))
     {
-        const char *source = BSFixedString_QString(&reader->store->GetName());
-        Logger *logger = reader->logger;
+        const char *source = BSFixedString_QString(&store->GetName());
+        Logger *logger = this->logger;
         BSScript_ErrorLogger_PostCachedError_char(logger,
                       BSScript::Internal::CachedErrorMessageImpl<const char *>(
                           "Error reading user flag info count from store."),
@@ -511,10 +512,10 @@ bool BSScript_CompiledScriptLoader_ReadUserFlagInfo(CompiledScriptLoader *reader
     for (unsigned i = 0; ok && i < count; ++i)
     {
         BSFixedString name;
-        if (!BSScript_Internal_ReadableStringTable_ReadString(&reader->stringTable, reader->store, &name))
+        if (!BSScript_Internal_ReadableStringTable_ReadString(&stringTable, store, &name))
         {
-            const char *source = BSFixedString_QString(&reader->store->GetName());
-            Logger *logger = reader->logger;
+            const char *source = BSFixedString_QString(&store->GetName());
+            Logger *logger = this->logger;
             BSScript_ErrorLogger_PostCachedError_char(logger,
                           BSScript::Internal::CachedErrorMessageImpl<const char *>(
                               "Error reading user flag name from store."),
@@ -524,10 +525,10 @@ bool BSScript_CompiledScriptLoader_ReadUserFlagInfo(CompiledScriptLoader *reader
         if (ok)
         {
             unsigned char index;
-            if (!reader->store->ReadValue(index))
+            if (!store->ReadValue(index))
             {
-                const char *source = BSFixedString_QString(&reader->store->GetName());
-                Logger *logger = reader->logger;
+                const char *source = BSFixedString_QString(&store->GetName());
+                Logger *logger = this->logger;
                 BSScript_ErrorLogger_PostCachedError_char(logger,
                               BSScript::Internal::CachedErrorMessageImpl<const char *>(
                                   "Error reading user flag index from store."),

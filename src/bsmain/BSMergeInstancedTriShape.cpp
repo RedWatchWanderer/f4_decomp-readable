@@ -353,16 +353,17 @@ struct BSMergeInstancedTriShape
 {
 	char pad00[0x178];
 	unsigned __int64 pLookupTableBuffer;
+    void SetupShapeIdLookupTable(unsigned __int64 auiArg1, unsigned int auiArg2);
 };
 
 extern char BSGraphics_gRenderer[];
 unsigned __int64 BSGraphics_Renderer_CreateByteBuffer(void*, unsigned int, unsigned __int64);
 
-void BSMergeInstancedTriShape_SetupShapeIdLookupTable(BSMergeInstancedTriShape* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
+void BSMergeInstancedTriShape::SetupShapeIdLookupTable(unsigned __int64 auiArg1, unsigned int auiArg2)
 {
 	unsigned __int64 createByteBuffer = BSGraphics_Renderer_CreateByteBuffer(BSGraphics_gRenderer, (unsigned int)auiArg2, auiArg1);
 	unsigned __int64 v0 = createByteBuffer;
-	apThis->pLookupTableBuffer = v0;
+	pLookupTableBuffer = v0;
 }
 }   // namespace ns_BSMergeInstancedTriShape_SetupShapeIdLookupTable
 

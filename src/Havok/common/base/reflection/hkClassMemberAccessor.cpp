@@ -119,11 +119,12 @@ void* hkClassMemberAccessor_getAddress::getPtr() const
 namespace ns_hkClassMemberAccessor_asPointer {
 struct hkClassMemberAccessor {
     void** m_address;
+    void** asPointer(int index) const;
 };
 
-void** hkClassMemberAccessor_asPointer(const hkClassMemberAccessor* array, int index)
+void** hkClassMemberAccessor::asPointer(int index) const
 {
-    return array->m_address + index;
+    return m_address + index;
 }
 }   // namespace ns_hkClassMemberAccessor_asPointer
 
@@ -131,11 +132,12 @@ void** hkClassMemberAccessor_asPointer(const hkClassMemberAccessor* array, int i
 namespace ns_hkClassMemberAccessor_asCstring {
 struct hkClassMemberAccessor {
     void** m_address;
+    void** asCstring(int index) const;
 };
 
-void** hkClassMemberAccessor_asCstring(const hkClassMemberAccessor* array, int index)
+void** hkClassMemberAccessor::asCstring(int index) const
 {
-    return array->m_address + index;
+    return m_address + index;
 }
 }   // namespace ns_hkClassMemberAccessor_asCstring
 
@@ -143,11 +145,12 @@ void** hkClassMemberAccessor_asCstring(const hkClassMemberAccessor* array, int i
 namespace ns_hkClassMemberAccessor_asStringPtr {
 struct hkClassMemberAccessor {
     void** m_address;
+    void** asStringPtr(int index) const;
 };
 
-void** hkClassMemberAccessor_asStringPtr(const hkClassMemberAccessor* array, int index)
+void** hkClassMemberAccessor::asStringPtr(int index) const
 {
-    return array->m_address + index;
+    return m_address + index;
 }
 }   // namespace ns_hkClassMemberAccessor_asStringPtr
 
@@ -227,11 +230,12 @@ unsigned int& hkClassMemberAccessor::asUint32(int index) const
 namespace ns_hkClassMemberAccessor_asInt64 {
 struct hkClassMemberAccessor {
     void** m_address;
+    void** asInt64(int index) const;
 };
 
-void** hkClassMemberAccessor_asInt64(const hkClassMemberAccessor* array, int index)
+void** hkClassMemberAccessor::asInt64(int index) const
 {
-    return array->m_address + index;
+    return m_address + index;
 }
 }   // namespace ns_hkClassMemberAccessor_asInt64
 
@@ -239,11 +243,12 @@ void** hkClassMemberAccessor_asInt64(const hkClassMemberAccessor* array, int ind
 namespace ns_hkClassMemberAccessor_asUint64 {
 struct hkClassMemberAccessor {
     void** m_address;
+    void** asUint64(int index) const;
 };
 
-void** hkClassMemberAccessor_asUint64(const hkClassMemberAccessor* array, int index)
+void** hkClassMemberAccessor::asUint64(int index) const
 {
-    return array->m_address + index;
+    return m_address + index;
 }
 }   // namespace ns_hkClassMemberAccessor_asUint64
 
@@ -251,11 +256,12 @@ void** hkClassMemberAccessor_asUint64(const hkClassMemberAccessor* array, int in
 namespace ns_hkClassMemberAccessor_asUlong {
 struct hkClassMemberAccessor {
     void** m_address;
+    void** asUlong(int index) const;
 };
 
-void** hkClassMemberAccessor_asUlong(const hkClassMemberAccessor* array, int index)
+void** hkClassMemberAccessor::asUlong(int index) const
 {
-    return array->m_address + index;
+    return m_address + index;
 }
 }   // namespace ns_hkClassMemberAccessor_asUlong
 
@@ -301,11 +307,12 @@ namespace ns_hkClassMemberAccessor_asSimpleArray {
 struct hkClassMemberAccessor
 {
     void* m_address;
+    void* asSimpleArray(int32_t index);
 };
 
-void* hkClassMemberAccessor_asSimpleArray(hkClassMemberAccessor* table, int32_t index)
+void* hkClassMemberAccessor::asSimpleArray(int32_t index)
 {
-    return (uint8_t*)table->m_address + (int64_t)index * 16;
+    return (uint8_t*)m_address + (int64_t)index * 16;
 }
 }   // namespace ns_hkClassMemberAccessor_asSimpleArray
 
@@ -324,11 +331,12 @@ namespace ns_hkClassMemberAccessor_asVariant {
 struct hkClassMemberAccessor
 {
     void* m_address;
+    void* asVariant(int32_t index);
 };
 
-void* hkClassMemberAccessor_asVariant(hkClassMemberAccessor* table, int32_t index)
+void* hkClassMemberAccessor::asVariant(int32_t index)
 {
-    return (uint8_t*)table->m_address + (int64_t)index * 16;
+    return (uint8_t*)m_address + (int64_t)index * 16;
 }
 }   // namespace ns_hkClassMemberAccessor_asVariant
 
@@ -337,11 +345,12 @@ namespace ns_hkClassMemberAccessor_asVector4 {
 struct hkClassMemberAccessor
 {
     void* m_address;
+    void* asVector4(int32_t index);
 };
 
-void* hkClassMemberAccessor_asVector4(hkClassMemberAccessor* table, int32_t index)
+void* hkClassMemberAccessor::asVector4(int32_t index)
 {
-    return (uint8_t*)table->m_address + (int64_t)index * 16;
+    return (uint8_t*)m_address + (int64_t)index * 16;
 }
 }   // namespace ns_hkClassMemberAccessor_asVector4
 
@@ -358,11 +367,12 @@ struct hkClassMemberAccessor
 {
     void* m_address;
     uint8_t unknown008[0x8];
+    Matrix3& asMatrix3(int index) const;
 };
 
-Matrix3& hkClassMemberAccessor_asMatrix3(const hkClassMemberAccessor* object, int index)
+Matrix3& hkClassMemberAccessor::asMatrix3(int index) const
 {
-    return ((Matrix3*)object->m_address)[index];
+    return ((Matrix3*)m_address)[index];
 }
 }   // namespace ns_hkClassMemberAccessor_asMatrix3
 
@@ -439,17 +449,18 @@ namespace ns_hkClassMemberAccessor_member {
 struct hkClassMemberAccessor {
     void* m_address;
     const void* m_member;
+    hkClassMemberAccessor* member(hkClassMemberAccessor* out, const char* name) const;
 };
 
 const void* hkClassMember_getStructClass(const void* member);
 void hkClassMemberAccessor_ctor_hkClass(hkClassMemberAccessor* out, void* address, const void* structClass, const char* name);
 
-hkClassMemberAccessor* hkClassMemberAccessor_member(
-    const hkClassMemberAccessor* self,
+hkClassMemberAccessor* hkClassMemberAccessor::member(
+
     hkClassMemberAccessor* out,
-    const char* name)
+    const char* name) const
 {
-    hkClassMemberAccessor_ctor_hkClass(out, self->m_address, hkClassMember_getStructClass(self->m_member), name);
+    hkClassMemberAccessor_ctor_hkClass(out, m_address, hkClassMember_getStructClass(m_member), name);
     return out;
 }
 }   // namespace ns_hkClassMemberAccessor_member

@@ -279,6 +279,7 @@ struct BGSNote
     unsigned char mf0; // +0xf0
     uint8_t padf1[0xf];
     unsigned char cType; // +0x100
+    void* GetNoteProgram();
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -288,11 +289,11 @@ void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void* BGSNote_GetNoteProgram(BGSNote* apArg1)
+void* BGSNote::GetNoteProgram()
 {
-    if (apArg1->cType == 2)
+    if (cType == 2)
     {
-        return &apArg1->mf0;
+        return &mf0;
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {

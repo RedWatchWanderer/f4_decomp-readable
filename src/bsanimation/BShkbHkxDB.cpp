@@ -218,12 +218,13 @@ struct hkxDBData
     virtual void* vf10();
     uint8_t pad8[0x20];
     void* m28; // +0x28
+    void Load();
 };
 
 
-void BShkbHkxDB_hkxDBData_Load(hkxDBData* apArg1)
+void hkxDBData::Load()
 {
-    apArg1->m28 = apArg1->vf10();
+    m28 = vf10();
 }
 }   // namespace ns_BShkbHkxDB_hkxDBData_Load_hkStreamReader
 
@@ -1433,12 +1434,13 @@ struct QueuedHandles
 	char pad00[0xd0];
 	unsigned __int64 pArg;
 	unsigned __int64 pCallback;
+    void SetCallback(unsigned __int64 auiArg1, unsigned __int64 auiArg2);
 };
 
-void BShkbHkxDB_QueuedHandles_SetCallback(QueuedHandles* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void QueuedHandles::SetCallback(unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	apThis->pArg = auiArg1;
-	apThis->pCallback = auiArg2;
+	pArg = auiArg1;
+	pCallback = auiArg2;
 }
 }   // namespace ns_BShkbHkxDB_QueuedHandles_SetCallback
 

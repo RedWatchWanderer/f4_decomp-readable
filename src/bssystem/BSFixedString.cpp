@@ -2666,23 +2666,24 @@ void BSStringPool_Entry_Create(void* first, void* second, uint16_t kind, uint32_
 struct AlignedLock
 {
     long uiVal;
+    bool WithTryPromoteToWrite(uint32_t& spinCount, const TaskArguments& arguments);
 };
 
 // Takes the lock exclusively when it is held once (1 -> 0x80000000), runs the task and releases the lock;
 // otherwise drops the hold and backs off.
-bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_8d622647(AlignedLock* lock, uint32_t& spinCount, const TaskArguments& arguments)
+bool AlignedLock::WithTryPromoteToWrite(uint32_t& spinCount, const TaskArguments& arguments)
 {
-    bool acquired = _InterlockedCompareExchange(&lock->uiVal, 0x80000000, 1) == 1;
+    bool acquired = _InterlockedCompareExchange(&uiVal, 0x80000000, 1) == 1;
     if (acquired)
     {
         _mm_mfence();
         BSStringPool_Entry_Create(arguments.first, arguments.second, arguments.kind, arguments.value14, arguments.value18, arguments.flag);
         _mm_mfence();
-        _InterlockedExchange(&lock->uiVal, 0);
+        _InterlockedExchange(&uiVal, 0);
     }
     else
     {
-        _InterlockedDecrement(&lock->uiVal);
+        _InterlockedDecrement(&uiVal);
         if (spinCount < 10000)
         {
             ++spinCount;
@@ -2763,23 +2764,24 @@ void BSStringPool_Entry_Create(void* first, void* second, uint16_t kind, uint32_
 struct AlignedLock
 {
     long uiVal;
+    bool WithTryPromoteToWrite(uint32_t& spinCount, const TaskArguments& arguments);
 };
 
 // Takes the lock exclusively when it is held once (1 -> 0x80000000), runs the task and releases the lock;
 // otherwise drops the hold and backs off.
-bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_bef22a03(AlignedLock* lock, uint32_t& spinCount, const TaskArguments& arguments)
+bool AlignedLock::WithTryPromoteToWrite(uint32_t& spinCount, const TaskArguments& arguments)
 {
-    bool acquired = _InterlockedCompareExchange(&lock->uiVal, 0x80000000, 1) == 1;
+    bool acquired = _InterlockedCompareExchange(&uiVal, 0x80000000, 1) == 1;
     if (acquired)
     {
         _mm_mfence();
         BSStringPool_Entry_Create(arguments.first, arguments.second, arguments.kind, arguments.value14, arguments.value18, arguments.flag);
         _mm_mfence();
-        _InterlockedExchange(&lock->uiVal, 0);
+        _InterlockedExchange(&uiVal, 0);
     }
     else
     {
-        _InterlockedDecrement(&lock->uiVal);
+        _InterlockedDecrement(&uiVal);
         if (spinCount < 10000)
         {
             ++spinCount;
@@ -3064,12 +3066,13 @@ namespace ns_BucketTable_GetLock {
 // src: reasoned; a 16-byte entry
 struct BucketTable {
     void* unk[2];
+    BucketTable* GetLock(unsigned short index);
 };
 
 // src: reasoned; address of entry 0x8000 + the low seven bits of the index. Name unknown.
-BucketTable* BucketTable_GetLock(BucketTable* table, unsigned short index)
+BucketTable* BucketTable::GetLock(unsigned short index)
 {
-    return &table[(unsigned long long)(index & 0x7f) + 0x8000];
+    return &this[(unsigned long long)(index & 0x7f) + 0x8000];
 }
 }   // namespace ns_BucketTable_GetLock
 
@@ -3082,22 +3085,23 @@ struct Entry
     uint32_t uiFlags;    // +0x08
     uint8_t  pad0c[4];
     uint64_t uiLengthOrPtr;   // +0x10
+    uint64_t GetSizeInBytes();
 };
 
 // Resolves the value slot.  src: reasoned name
 extern "C" uint32_t BSStringPool_Entry_GetLength(void* p);
 
 // Computes the shifted value.  src: reasoned name
-uint64_t BSStringPool_Entry_GetSizeInBytes(Entry* self)
+uint64_t Entry::GetSizeInBytes()
 {
     uint32_t value;
-    bool flag = ((self->uiFlags >> 14) & 1) != 0;
+    bool flag = ((uiFlags >> 14) & 1) != 0;
     if (flag)
-        value = BSStringPool_Entry_GetLength((void*)self->uiLengthOrPtr);
+        value = BSStringPool_Entry_GetLength((void*)uiLengthOrPtr);
     else
-        value = (uint32_t)self->uiLengthOrPtr;
+        value = (uint32_t)uiLengthOrPtr;
 
-    uint8_t shift = (uint8_t)((self->uiFlags >> 15) & 1);
+    uint8_t shift = (uint8_t)((uiFlags >> 15) & 1);
     return (uint64_t)(value + 1) << shift;
 }
 }   // namespace ns_BSStringPool_Entry_GetSizeInBytes
@@ -3215,12 +3219,13 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 
 struct AlignedLock {
     volatile long raw;
+    void LockForRead();
 };
 
-void BucketTable_AlignedLock_LockForRead(AlignedLock* self) {
+void AlignedLock::LockForRead() {
     uint32_t spins = 0;
-    long expected = (long)((uint32_t)self->raw & 0x7FFFFFFFu);
-    long prev = _InterlockedCompareExchange(&self->raw, expected + 1, expected);
+    long expected = (long)((uint32_t)raw & 0x7FFFFFFFu);
+    long prev = _InterlockedCompareExchange(&raw, expected + 1, expected);
     while (prev != expected) {
         if (prev < 0) {
             if (spins < 10000) {
@@ -3229,10 +3234,10 @@ void BucketTable_AlignedLock_LockForRead(AlignedLock* self) {
             } else {
                 Sleep(1);
             }
-            prev = self->raw;
+            prev = raw;
         }
         expected = (long)((uint32_t)prev & 0x7FFFFFFFu);
-        prev = _InterlockedCompareExchange(&self->raw, expected + 1, expected);
+        prev = _InterlockedCompareExchange(&raw, expected + 1, expected);
     }
 }
 }   // namespace ns_BucketTable_AlignedLock_LockForRead

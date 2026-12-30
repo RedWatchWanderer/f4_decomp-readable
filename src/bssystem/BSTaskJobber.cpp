@@ -52,12 +52,13 @@ struct Task {
     void* unk00;   // 00
     void* unk08;   // 08
     void* owner;   // 10
+    void* TaskYield();
 };
 
 // src: reasoned; BSTaskJobber_YieldTask on the task owner with the task. Name unknown.
-void* BSTaskJobber_Task_TaskYield(Task* task)
+void* Task::TaskYield()
 {
-    return BSTaskJobber_YieldTask(task->owner, task);
+    return BSTaskJobber_YieldTask(owner, this);
 }
 }   // namespace ns_BSTaskJobber_Task_TaskYield
 
@@ -208,24 +209,25 @@ struct BSTaskJobber {
     Task* m_pField30;    // +0x30
     uint8_t m_pad038[0x10];
     volatile long m_lLock48; // +0x48
+    bool AttachTask(Task* node);
 };
 
 // Pushes the node under the spin lock.  src: reasoned name
-bool BSTaskJobber_AttachTask(BSTaskJobber* self, Task* node)
+bool BSTaskJobber::AttachTask(Task* node)
 {
-    bool acquired = _InterlockedCompareExchange(&self->m_lLock48, 1, 0) == 0;
+    bool acquired = _InterlockedCompareExchange(&m_lLock48, 1, 0) == 0;
     if (acquired) {
         _mm_mfence();
 
-        node->m_pField10 = self;
+        node->m_pField10 = this;
         node->m_pField8 = 0;
 
-        Task* pOld = self->m_pField30;
+        Task* pOld = m_pField30;
         pOld->m_pField0 = node;
-        self->m_pField30 = (Task*)((char*)node + 8);
+        m_pField30 = (Task*)((char*)node + 8);
 
         _mm_mfence();
-        _InterlockedExchange(&self->m_lLock48, 0);
+        _InterlockedExchange(&m_lLock48, 0);
     }
 
     return acquired;

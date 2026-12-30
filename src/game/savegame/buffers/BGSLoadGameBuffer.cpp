@@ -324,9 +324,10 @@ struct BGSLoadGameBuffer
     char* Buffer;
     char pad10[0x14];
     unsigned int iBufferPosition;
+    void LoadData(NiMatrix3* out, unsigned int auiSize);
 };
 
-void BGSLoadGameBuffer_LoadData_NiMatrix3(BGSLoadGameBuffer* self, NiMatrix3* out, unsigned int auiSize)
+void BGSLoadGameBuffer::LoadData(NiMatrix3* out, unsigned int auiSize)
 {
     unsigned int n = (unsigned int)(auiSize / 0x30ULL);
     if (n)
@@ -334,10 +335,10 @@ void BGSLoadGameBuffer_LoadData_NiMatrix3(BGSLoadGameBuffer* self, NiMatrix3* ou
         unsigned long long i = n;
         do
         {
-            unsigned int pos = self->iBufferPosition;
-            char* p = self->Buffer + pos;
+            unsigned int pos = iBufferPosition;
+            char* p = Buffer + pos;
             NiQuaternion quat = *(NiQuaternion*)p;
-            self->iBufferPosition = pos + 0x10;
+            iBufferPosition = pos + 0x10;
             NiQuaternion_ToRotation(&quat, out);
             ++out;
         } while (--i);
@@ -354,18 +355,19 @@ struct BGSLoadGameBuffer
     uint8_t* Buffer_pBuffer;
     uint8_t pad2[0x14];
     uint32_t iBufferPosition;
+    void LoadData(NiPoint3A* apData, unsigned int auiSize);
 };
 
-void BGSLoadGameBuffer_LoadData(BGSLoadGameBuffer* self, NiPoint3A* apData, unsigned int auiSize)
+void BGSLoadGameBuffer::LoadData(NiPoint3A* apData, unsigned int auiSize)
 {
     unsigned int n = auiSize >> 4;
     for (unsigned int i = 0; i < n; ++i)
     {
-        uint8_t* src = self->Buffer_pBuffer + self->iBufferPosition;
+        uint8_t* src = Buffer_pBuffer + iBufferPosition;
         uint8_t* dst = (uint8_t*)apData + i * 0x10;
         *(uint64_t*)dst = *(uint64_t*)src;
         *(uint32_t*)(dst + 8) = *(uint32_t*)(src + 8);
-        self->iBufferPosition += 0xc;
+        iBufferPosition += 0xc;
     }
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadData_NiPoint3A

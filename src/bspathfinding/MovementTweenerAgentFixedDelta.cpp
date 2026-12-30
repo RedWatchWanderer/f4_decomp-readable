@@ -957,9 +957,10 @@ void BSTDerivedCreator_MovementTweenerAgentFixedDelta_MovementAgent_Destroy(void
 namespace ns_MovementTweenerAgentFixedDelta_StateData_Init {
 struct StateData {
     int fCurrentTime;
+    void Init();
 };
 
-void MovementTweenerAgentFixedDelta_StateData_Init(StateData* self) { self->fCurrentTime = 0; }
+void StateData::Init() { fCurrentTime = 0; }
 }   // namespace ns_MovementTweenerAgentFixedDelta_StateData_Init
 
 // @f4 0x142b3a2e0

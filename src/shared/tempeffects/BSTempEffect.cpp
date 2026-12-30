@@ -443,12 +443,14 @@ public:
 	virtual void V57();
 	char pad08[0x10];
 	unsigned __int64 pCell;
+public:
+    void HandleDeferredDelete();
 };
 
-void BSTempEffect_HandleDeferredDelete(BSTempEffect* apThis)
+void BSTempEffect::HandleDeferredDelete()
 {
-	apThis->pCell = 0;
-	apThis->V57();
+	pCell = 0;
+	V57();
 }
 }   // namespace ns_BSTempEffect_HandleDeferredDelete
 

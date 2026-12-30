@@ -551,13 +551,14 @@ struct TESShout {
 
     char pad00[0x68];
     Variation pVariationsA[3];
+    unsigned int GetHighestKnownVariation();
 };
 
 // TESShout::GetHighestKnownVariation  // src: PDB 1.10.155
-unsigned int TESShout_GetHighestKnownVariation(TESShout* pShout)
+unsigned int TESShout::GetHighestKnownVariation()
 {
     int highestKnown = 0;
-    TESShout::Variation* pVariationsA = pShout->pVariationsA;
+    TESShout::Variation* pVariationsA = this->pVariationsA;
     for (__int64 i = 0; i < 3; ++i) {
         if (pVariationsA->pWord != nullptr && !pVariationsA->pWord->GetKnown())
             break;
@@ -581,13 +582,14 @@ struct TESShout
 {
     uint8_t unknown000[0x68];
     Variation entries[3];
+    int GetHighestVariation();
 };
 
-int TESShout_GetHighestVariation(TESShout* object)
+int TESShout::GetHighestVariation()
 {
     for (int index = 2; index >= 0; --index)
     {
-        Variation* entry = &object->entries[index];
+        Variation* entry = &entries[index];
         if (entry->unknown000 && entry->unknown008)
         {
             return index;
@@ -610,14 +612,15 @@ struct TESShout
 {
     uint8_t m_auGap00[0x68];
     Variation   m_kEntries[3];
+    int GetLowestVariation();
 };
 
-int TESShout_GetLowestVariation(TESShout* self)
+int TESShout::GetLowestVariation()
 {
     int count = 0;
     for (int i = 0; i < 3; ++i)
     {
-        Variation* p = &self->m_kEntries[i];
+        Variation* p = &m_kEntries[i];
         if (p->m_pField0 && p->m_pField8)
             break;
         ++count;
@@ -1534,13 +1537,14 @@ struct TESWordOfPower
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
+    void GetTranslation();
 };
 
 void BGSLocalizedString_QString(void*);
 
-void TESWordOfPower_GetTranslation(TESWordOfPower* apArg1)
+void TESWordOfPower::GetTranslation()
 {
-    BGSLocalizedString_QString(&apArg1->m30);
+    BGSLocalizedString_QString(&m30);
 }
 }   // namespace ns_TESWordOfPower_GetTranslation
 
@@ -1552,13 +1556,14 @@ struct TESWordOfPower
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
+    void GetTranslationLength();
 };
 
 extern "C" uint32_t BGSLocalizedString_QLength(void*);
 
-void TESWordOfPower_GetTranslationLength(TESWordOfPower* apArg1)
+void TESWordOfPower::GetTranslationLength()
 {
-    BGSLocalizedString_QLength(&apArg1->m30);
+    BGSLocalizedString_QLength(&m30);
 }
 }   // namespace ns_TESWordOfPower_GetTranslationLength
 
@@ -1585,10 +1590,11 @@ struct TESForm
     unsigned char unk10;
     unsigned char unk11;
     bool flag : 1;
+    bool GetUnlocked() const;
 };
-bool TESForm_GetUnlocked(const TESForm* record)
+bool TESForm::GetUnlocked() const
 {
-    return record->flag;
+    return flag;
 }
 }   // namespace ns_TESForm_GetUnlocked
 

@@ -578,11 +578,12 @@ struct ZoneEntry {
 struct BGSZoneTargetListener {
     void* unk00;
     ZoneEntry* pZones;  // +0x08
+    ZoneEntry* RemoveTargetFromZone(int key, int* value);
 };
 
 void BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry(BGSZoneTargetListener* self, ZoneEntry* node, int* value);
-ZoneEntry* BGSZoneTargetListener_RemoveTargetFromZone_hknpBodyId(BGSZoneTargetListener* self, int key, int* value) {
-    ZoneEntry* node = self->pZones;
+ZoneEntry* BGSZoneTargetListener::RemoveTargetFromZone(int key, int* value) {
+    ZoneEntry* node = pZones;
     while (node) {
         if (node->BodyId == key) {
             break;
@@ -593,7 +594,7 @@ ZoneEntry* BGSZoneTargetListener_RemoveTargetFromZone_hknpBodyId(BGSZoneTargetLi
     if (!node)
         return 0;
     int copy = *value;
-    BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry(self, found, &copy);
+    BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry(this, found, &copy);
     return found;
 }
 }   // namespace ns_BGSZoneTargetListener_RemoveTargetFromZone_hknpBodyId
@@ -1357,12 +1358,13 @@ struct TargetEntry
     TargetEntry* next;
     uint32_t BodyId_m_value;
     uint32_t handle;
+    TargetEntry* GetTargetEntry(TargetHandle* ahTarget);
 };
 
-TargetEntry* TargetEntry_GetTargetEntry(TargetEntry* entry, TargetHandle* ahTarget)
+TargetEntry* TargetEntry::GetTargetEntry(TargetHandle* ahTarget)
 {
     TargetHandle target = *ahTarget;
-    TargetEntry* result = entry;
+    TargetEntry* result = this;
     while (result != 0 && result->handle != target.handle)
         result = result->next;
     return result;
@@ -1448,10 +1450,11 @@ struct TargetEntry {
     uint64_t unk00;
     uint64_t unk08;
     void* pNext;
+    void* QNextEntry();
 };
 
-void* TargetEntry_QNextEntry(TargetEntry* self) {
-    return self->pNext;
+void* TargetEntry::QNextEntry() {
+    return pNext;
 }
 }   // namespace ns_TargetEntry_QNextEntry
 
@@ -1461,10 +1464,11 @@ struct ZoneEntry {
     uint64_t unk00;
     uint64_t unk08;
     void* pNext;
+    void* QNextEntry();
 };
 
-void* ZoneEntry_QNextEntry(ZoneEntry* self) {
-    return self->pNext;
+void* ZoneEntry::QNextEntry() {
+    return pNext;
 }
 }   // namespace ns_ZoneEntry_QNextEntry
 
@@ -1476,10 +1480,11 @@ struct ZoneEntry {
     uint64_t pNext;
     uint64_t unk18;
     void* pTargets;
+    void* QTargetEntryList();
 };
 
-void* ZoneEntry_QTargetEntryList(ZoneEntry* self) {
-    return self->pTargets;
+void* ZoneEntry::QTargetEntryList() {
+    return pTargets;
 }
 }   // namespace ns_ZoneEntry_QTargetEntryList
 
@@ -1488,10 +1493,11 @@ namespace ns_BGSZoneTargetListener_QZoneEntryList {
 struct BGSZoneTargetListener {
     uint64_t unk00;
     void* pZones;
+    void* QZoneEntryList();
 };
 
-void* BGSZoneTargetListener_QZoneEntryList(BGSZoneTargetListener* self) {
-    return self->pZones;
+void* BGSZoneTargetListener::QZoneEntryList() {
+    return pZones;
 }
 }   // namespace ns_BGSZoneTargetListener_QZoneEntryList
 
@@ -1591,15 +1597,16 @@ struct BSPrecisionTimeStamp;
 struct BSPrecisionTimeStamp
 {
 	unsigned __int64 iTimeStamp;
+    void Reset();
 };
 
 unsigned __int64 BSPrecisionTimer_GetTimer();
 
-void BSPrecisionTimeStamp_Reset(BSPrecisionTimeStamp* apThis)
+void BSPrecisionTimeStamp::Reset()
 {
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
 	unsigned __int64 v0 = timer;
-	apThis->iTimeStamp = v0;
+	iTimeStamp = v0;
 }
 }   // namespace ns_BSPrecisionTimeStamp_Reset
 
@@ -1684,10 +1691,11 @@ struct TargetEntry
     unsigned __int64 pNext;
     unsigned __int64 unk18;
     __m128 value;
+    void SetPositionAtHit(const __m128* source);
 };
-void TargetEntry_SetPositionAtHit(TargetEntry* destination, const __m128* source)
+void TargetEntry::SetPositionAtHit(const __m128* source)
 {
-    destination->value = *source;
+    value = *source;
 }
 }   // namespace ns_TargetEntry_SetPositionAtHit
 
@@ -1702,10 +1710,11 @@ struct TargetEntry
     unsigned __int64 unk20;
     unsigned __int64 unk28;
     __m128 value;
+    void SetVelocityAtHit(const __m128* source);
 };
-void TargetEntry_SetVelocityAtHit(TargetEntry* destination, const __m128* source)
+void TargetEntry::SetVelocityAtHit(const __m128* source)
 {
-    destination->value = *source;
+    value = *source;
 }
 }   // namespace ns_TargetEntry_SetVelocityAtHit
 
@@ -1721,10 +1730,11 @@ struct hknpMotion {
     uint64_t unk30;
     uint64_t unk38;
     uint8_t unk40;
+    void* getLinearVelocity();
 };
 
-void* hknpMotion_getLinearVelocity(hknpMotion* self) {
-    return &self->unk40;
+void* hknpMotion::getLinearVelocity() {
+    return &unk40;
 }
 }   // namespace ns_hknpMotion_getLinearVelocity
 

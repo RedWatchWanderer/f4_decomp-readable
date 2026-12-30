@@ -1692,13 +1692,14 @@ struct MovieDataDef
 {
     uint8_t pad0[0x40];
     void* pData; // +0x40
+    void GetInitActionListSize();
 };
 
 void Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(void*);
 
-void Scaleform_GFx_MovieDataDef_GetInitActionListSize(MovieDataDef* apArg1)
+void MovieDataDef::GetInitActionListSize()
 {
-    Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(apArg1->pData);
+    Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(pData);
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_GetInitActionListSize
 
@@ -1874,6 +1875,7 @@ struct Sprite
 {
     uint8_t pad0[0x20];
     ASMovieRootBase* m20; // +0x20
+    void* GetMovieHeap();
 };
 
 struct ASMovieRootBase
@@ -1889,9 +1891,9 @@ struct MovieImpl
 };
 
 
-void* Scaleform_GFx_Sprite_GetMovieHeap(Sprite* apArg1)
+void* Sprite::GetMovieHeap()
 {
-    return apArg1->m20->m10->m40;
+    return m20->m10->m40;
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetMovieHeap
 
@@ -3224,6 +3226,7 @@ struct Sprite
     unsigned char m18; // +0x18
     uint8_t pad19[0xf7];
     TimelineDef* m110; // +0x110
+    bool GotoLabeledFrame(void* apArg2, int apArg3);
 };
 
 struct TimelineDef
@@ -3246,17 +3249,17 @@ struct TimelineDef
 
 void Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_LogWarning(void*, const char*, void*);
 
-bool Scaleform_GFx_Sprite_GotoLabeledFrame(Sprite* apArg1, void* apArg2, int apArg3)
+bool Sprite::GotoLabeledFrame(void* apArg2, int apArg3)
 {
     unsigned int tmp;
-    TimelineDef* value = apArg1->m110;
+    TimelineDef* value = m110;
     tmp = 0xffffffff;
     if ((value->vf13(apArg2, &tmp, 0)) != 0)
     {
-        apArg1->vf110(tmp + apArg3);
+        vf110(tmp + apArg3);
         return true;
     }
-    Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_LogWarning(&apArg1->m18, "MovieImpl::GotoLabeledFrame('%s') unknown label", apArg2);
+    Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_LogWarning(&m18, "MovieImpl::GotoLabeledFrame('%s') unknown label", apArg2);
     return false;
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GotoLabeledFrame
@@ -3791,6 +3794,7 @@ struct Sprite
 {
     uint8_t unk00[0x6d];
     uint8_t index;
+    bool MustBeInPlaylist();
 };
 
 struct Base
@@ -3836,12 +3840,12 @@ struct Result
     virtual bool unkf8();
 };
 
-bool Scaleform_GFx_Sprite_MustBeInPlaylist(Sprite* object)
+bool Sprite::MustBeInPlaylist()
 {
-    uint8_t index = object->index;
+    uint8_t index = this->index;
     if (index != 0)
     {
-        Base* base = (Base*)((uint32_t*)object + (uint32_t)index);
+        Base* base = (Base*)((uint32_t*)this + (uint32_t)index);
         Result* result = (Result*)base->unk10();
         return result->unkf8();
     }
@@ -5888,21 +5892,22 @@ struct Sprite
 {
     uint8_t unk00[0x138];
     uint8_t flags;
+    void SetLoadedSeparately(uint8_t enable);
 };
 
 void Scaleform_GFx_DisplayObjContainer_AssignRootNode(Sprite* object, uint8_t value);
 
-void Scaleform_GFx_Sprite_SetLoadedSeparately(Sprite* object, uint8_t enable)
+void Sprite::SetLoadedSeparately(uint8_t enable)
 {
-    uint32_t flags = object->flags;
+    uint32_t flags = this->flags;
     if (enable)
         flags |= 0x10;
     else
         flags &= 0xffffffef;
-    object->flags = (uint8_t)flags;
+    this->flags = (uint8_t)flags;
 
     if (enable)
-        Scaleform_GFx_DisplayObjContainer_AssignRootNode(object, 0);
+        Scaleform_GFx_DisplayObjContainer_AssignRootNode(this, 0);
 }
 }   // namespace ns_Scaleform_GFx_Sprite_SetLoadedSeparately
 

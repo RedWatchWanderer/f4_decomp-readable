@@ -1113,6 +1113,7 @@ struct BSPathingRequest {
     uint32_t OptionalStartArray_iAllocSize;      // +0x128
     uint32_t pad12c;        // +0x12c
     uint32_t OptionalStartArray_iSize;          // +0x130
+    void AddOptionalStart(const void* source, bool active, float value, bool flagged);
 };
 
 // The most recently appended element.  src: reasoned name
@@ -1122,19 +1123,19 @@ static inline Elem& Last(BSPathingRequest* self)
 }
 
 // Appends a copy of a value and marks the new element.  src: reasoned name
-void BSPathingRequest_AddOptionalStart(BSPathingRequest* self, const void* source, bool active, float value, bool flagged)
+void BSPathingRequest::AddOptionalStart(const void* source, bool active, float value, bool flagged)
 {
-    BSTArray_BSPathingStart_BSTArrayHeapAllocator_Add_BSPathingRequest_2(&self->OptionalStartArray_pBuffer);
+    BSTArray_BSPathingStart_BSTArrayHeapAllocator_Add_BSPathingRequest_2(&OptionalStartArray_pBuffer);
 
-    Elem& entry = Last(self);
+    Elem& entry = Last(this);
     uint8_t saved = entry.flags;
     BSPathingLocation_operator_assign(&entry, source);
     entry.flags = saved;
 
     if (active) {
-        Last(self).value30 = value;
-        Last(self).MarkUsed();
-        Last(self).MarkFlagged(flagged);
+        Last(this).value30 = value;
+        Last(this).MarkUsed();
+        Last(this).MarkFlagged(flagged);
     }
 }
 }   // namespace ns_BSPathingRequest_AddOptionalStart

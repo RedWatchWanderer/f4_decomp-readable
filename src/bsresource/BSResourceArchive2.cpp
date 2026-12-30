@@ -232,12 +232,13 @@ void* BSResource_Archive2_DataReader_DataLoader_GetData(void* owner, void* objec
 struct DataReader {
     void* spStream;   // 00
     void* owner;   // 08
+    void* GetData(void* a, void* b);
 };
 
 // src: reasoned; BSResource_Archive2_DataReader_DataLoader_GetData on the owner with this object and the two values. Name unknown.
-void* BSResource_Archive2_DataReader_GetData(DataReader* object, void* a, void* b)
+void* DataReader::GetData(void* a, void* b)
 {
-    return BSResource_Archive2_DataReader_DataLoader_GetData(object->owner, object, a, b);
+    return BSResource_Archive2_DataReader_DataLoader_GetData(owner, this, a, b);
 }
 }   // namespace ns_BSResource_Archive2_DataReader_GetData
 
@@ -249,14 +250,15 @@ struct DataReader {
     void* unk00;      // 00
     void* unk08;      // 08
     void* resource;   // 10
+    int NextString();
 };
 
 // src: reasoned; BSResource_Archive2_DataReader_StringLoader_NextString on the resource with this object, or 8 without a resource. Name unknown.
-int BSResource_Archive2_DataReader_NextString(DataReader* object)
+int DataReader::NextString()
 {
-    void* resource = object->resource;
+    void* resource = this->resource;
     if (resource) {
-        return BSResource_Archive2_DataReader_StringLoader_NextString(resource, object);
+        return BSResource_Archive2_DataReader_StringLoader_NextString(resource, this);
     }
     return 8;
 }
@@ -302,12 +304,13 @@ struct DataReader {
     void* unk00;                   // 00
     void* unk08;                   // 08
     StringLoader* resource;  // 10
+    unsigned int QCurrentStringLength() const;
 };
 
 // src: reasoned; the resource 16-bit value, or 0 without a resource. Name unknown.
-unsigned int BSResource_Archive2_DataReader_QCurrentStringLength(const DataReader* object)
+unsigned int DataReader::QCurrentStringLength() const
 {
-    StringLoader* resource = object->resource;
+    StringLoader* resource = this->resource;
     return resource ? resource->value : 0;
 }
 }   // namespace ns_BSResource_Archive2_DataReader_QCurrentStringLength

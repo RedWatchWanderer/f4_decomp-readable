@@ -1291,6 +1291,8 @@ class AIProcess {
 public:
     uint32_t f00;       // +0x00
     long refc;          // +0x04
+public:
+    int ForEachEquippedWeapon(void* arFunctor);
 };
 
 extern void* AIProcess_GetEquippedItemArrayLock(void*);
@@ -1298,16 +1300,16 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b85d3c7a(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_4e813d3c(AIProcess* self, void* arFunctor)
+int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 {
     void* q = arFunctor;
     char c = '+';
-    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(self);
+    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(this);
     if (obj) {
         BSSpinLock_Lock(obj, 0);
     }
     int res;
-    void* t = AIProcess_GetEquippedItemArray(self);
+    void* t = AIProcess_GetEquippedItemArray(this);
     if (t) {
         void* pr[2] = { &c, &q };
         res = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b85d3c7a(t, pr);
@@ -1396,14 +1398,15 @@ struct BGSListForm {
 
     Elem** begin() { return ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer; }
     Elem** end() { return ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize; }
+    void ForEachInList(CheckIfItemIsEquippedFunctor* ctx);
 };
 
 bool TESObjectREFR_WearingObject(void* target, Elem* e, int flag);
 
-void BGSListForm_ForEachInList_CheckIfItemIsEquippedFunctor(BGSListForm* self, CheckIfItemIsEquippedFunctor* ctx)
+void BGSListForm::ForEachInList(CheckIfItemIsEquippedFunctor* ctx)
 {
-    Elem** it = self->begin();
-    Elem** last = self->end();
+    Elem** it = begin();
+    Elem** last = end();
     for (; it != last; ++it) {
         Elem* e = *it;
         if (e->Test() && TESObjectREFR_WearingObject(ctx->rRef, e, 0)) {
@@ -2684,15 +2687,16 @@ namespace ns_BSScript_Variable_AsBool {
 struct Variable {
     void* unk00;
     uint64_t target;
+    bool AsBool();
 };
 
 int BSScript_TypeInfo_GetRawType(Variable* object);
 
-bool BSScript_Variable_AsBool(Variable* object)
+bool Variable::AsBool()
 {
     bool result = false;
-    if (BSScript_TypeInfo_GetRawType(object) == 5)
-        result = object->target != 0;
+    if (BSScript_TypeInfo_GetRawType(this) == 5)
+        result = target != 0;
     return result;
 }
 }   // namespace ns_BSScript_Variable_AsBool
@@ -2706,11 +2710,12 @@ extern "C" {
 struct Variable {
     uint64_t VarType;
     float unk_field_8;
+    float AsFloat();
 };
 
-float BSScript_Variable_AsFloat(Variable* self) {
-    if (BSScript_TypeInfo_GetRawType(self) == 4) {
-        return self->unk_field_8;
+float Variable::AsFloat() {
+    if (BSScript_TypeInfo_GetRawType(this) == 4) {
+        return unk_field_8;
     }
     return 0.0f;
 }
@@ -2997,11 +3002,12 @@ struct ActorState
 {
     unsigned char unknown[8];
     unsigned value;
+    unsigned GetFlyState() const;
 };
 
-unsigned ActorState_GetFlyState(const ActorState* self)
+unsigned ActorState::GetFlyState() const
 {
-    return (self->value >> 0xe) & 7;
+    return (value >> 0xe) & 7;
 }
 }   // namespace ns_ActorState_GetFlyState
 
@@ -3214,6 +3220,7 @@ struct Actor {
     void* spExtraList;        // +0x100
     char pad108[0x2c];
     uint32_t flags;     // +0x134
+    bool IsSeatedOnMount();
 };
 
 void BSReadWriteLock_LockForRead(void* lock);
@@ -3237,10 +3244,10 @@ struct LockGuard {
 };
 
 // Checks the flag and runs the guarded lookup.  src: reasoned name
-bool Actor_IsSeatedOnMount(Actor* self)
+bool Actor::IsSeatedOnMount()
 {
-    if ((self->flags & 0xc0000) == 0x80000) {
-        char* block = (char*)self->spExtraList;
+    if ((flags & 0xc0000) == 0x80000) {
+        char* block = (char*)spExtraList;
         LockGuard guard(block + 0x20);
 
         bool found = BaseExtraList_HasExtra(block + 8, 0xa9);
@@ -3326,10 +3333,11 @@ struct ActionInput {
     uint64_t pAction;
     uint32_t ePriority;
     uint8_t unk24;
+    void* QActionData();
 };
 
-void* ActionInput_QActionData(ActionInput* self) {
-    return &self->unk24;
+void* ActionInput::QActionData() {
+    return &unk24;
 }
 }   // namespace ns_ActionInput_QActionData
 
@@ -3343,10 +3351,11 @@ struct BGSRelationship {
     uint64_t pNPC1;
     uint64_t pNPC2;
     void* pAssocType;
+    void* QAssociationType();
 };
 
-void* BGSRelationship_QAssociationType(BGSRelationship* self) {
-    return self->pAssocType;
+void* BGSRelationship::QAssociationType() {
+    return pAssocType;
 }
 }   // namespace ns_BGSRelationship_QAssociationType
 
@@ -3361,10 +3370,11 @@ struct BGSAttackData {
     uint64_t unk28;
     uint64_t unk30;
     void* Data_pAttackType;
+    void* QAttackType();
 };
 
-void* BGSAttackData_QAttackType(BGSAttackData* self) {
-    return self->Data_pAttackType;
+void* BGSAttackData::QAttackType() {
+    return Data_pAttackType;
 }
 }   // namespace ns_BGSAttackData_QAttackType
 
@@ -3540,10 +3550,11 @@ struct Actor
     unsigned __int64 unk430;
     unsigned int PerkArrayLock_uiLock;
     unsigned int uiFlags;
+    unsigned char QCheckAddEffectDualCast() const;
 };
-unsigned char Actor_QCheckAddEffectDualCast(const Actor* record)
+unsigned char Actor::QCheckAddEffectDualCast() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->uiFlags >> 30);
+    unsigned char bits = static_cast<unsigned char>(uiFlags >> 30);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_Actor_QCheckAddEffectDualCast
@@ -3840,10 +3851,11 @@ namespace ns_GetItemCountFunctor_QCount {
 struct GetItemCountFunctor {
     uint8_t unknown0[32];
     int uiCount;
+    int QCount();
 };
 
 // Reads the value through argument 1.
-int GetItemCountFunctor_QCount(GetItemCountFunctor* p) { return p->uiCount; }
+int GetItemCountFunctor::QCount() { return uiCount; }
 }   // namespace ns_GetItemCountFunctor_QCount
 
 // @f4 0x1404de840
@@ -3864,9 +3876,10 @@ namespace ns_PlayerCharacter_QCurrentAlchemyEffect {
 struct PlayerCharacter {
     char m_pad_0x0[0xd18];
     void* pCurrentAlchemyEffect;
+    void* QCurrentAlchemyEffect();
 };
 
-void* PlayerCharacter_QCurrentAlchemyEffect(PlayerCharacter* self) { return self->pCurrentAlchemyEffect; }
+void* PlayerCharacter::QCurrentAlchemyEffect() { return pCurrentAlchemyEffect; }
 }   // namespace ns_PlayerCharacter_QCurrentAlchemyEffect
 
 // @f4 0x1404de870
@@ -3876,11 +3889,12 @@ struct PlayerCharacter
 	char pad00[0xdff];
 	unsigned char ucLow : 3;
 	unsigned char ucField : 1;
+    bool QCurrentAlchemyIsPoison() const;
 };
 
-bool PlayerCharacter_QCurrentAlchemyIsPoison(const PlayerCharacter* apThis)
+bool PlayerCharacter::QCurrentAlchemyIsPoison() const
 {
-	return apThis->ucField;
+	return ucField;
 }
 }   // namespace ns_PlayerCharacter_QCurrentAlchemyIsPoison
 
@@ -3889,9 +3903,10 @@ namespace ns_HitData_QDamageLimb {
 struct HitData {
     char m_pad[0xd0];
     int eDamageLimb;
+    int QDamageLimb();
 };
 
-int HitData_QDamageLimb(HitData* self) { return self->eDamageLimb; }
+int HitData::QDamageLimb() { return eDamageLimb; }
 }   // namespace ns_HitData_QDamageLimb
 
 // @f4 0x1404de890
@@ -3965,10 +3980,11 @@ namespace ns_TESCameraState_QID {
 struct TESCameraState {
     uint8_t unknown0[32];
     int uiID;
+    int QID();
 };
 
 // Reads the value through argument 1.
-int TESCameraState_QID(TESCameraState* p) { return p->uiID; }
+int TESCameraState::QID() { return uiID; }
 }   // namespace ns_TESCameraState_QID
 
 // @f4 0x1404de8f0
@@ -4070,10 +4086,11 @@ struct Item {
     uint64_t pNameKeywordA;
     uint32_t unk30;
     uint8_t cKeywords;
+    unsigned int QKeywordCount();
 };
 
-unsigned int BGSMod_Template_Item_QKeywordCount(Item* self) {
-    return self->cKeywords;
+unsigned int Item::QKeywordCount() {
+    return cKeywords;
 }
 }   // namespace ns_BGSMod_Template_Item_QKeywordCount
 
@@ -4098,10 +4115,11 @@ struct ObjectTypeInfo {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
+    void* QName();
 };
 
-void* BSScript_ObjectTypeInfo_QName(ObjectTypeInfo* self) {
-    return &self->unk10;
+void* ObjectTypeInfo::QName() {
+    return &unk10;
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_QName
 
@@ -4246,10 +4264,11 @@ struct Actor
     unsigned __int64 unk430;
     unsigned int PerkArrayLock_uiLock;
     unsigned int uiFlags;
+    unsigned char QNoBleedoutRecovery() const;
 };
-unsigned char Actor_QNoBleedoutRecovery(const Actor* record)
+unsigned char Actor::QNoBleedoutRecovery() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->uiFlags >> 5);
+    unsigned char bits = static_cast<unsigned char>(uiFlags >> 5);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_Actor_QNoBleedoutRecovery
@@ -4326,9 +4345,10 @@ namespace ns_VATS_QPlaybackTimer {
 struct VATS {
     char m_pad_0x0[0xc0];
     float fVATSPlaybackTimer;
+    float QPlaybackTimer();
 };
 
-float VATS_QPlaybackTimer(VATS* self) { return self->fVATSPlaybackTimer; }
+float VATS::QPlaybackTimer() { return fVATSPlaybackTimer; }
 }   // namespace ns_VATS_QPlaybackTimer
 
 // @f4 0x1404dea40
@@ -4472,28 +4492,32 @@ struct Actor
     unsigned __int64 unk430;
     unsigned int PerkArrayLock_uiLock;
     unsigned int uiFlags;
+    unsigned char QProtected() const;
 };
-unsigned char Actor_QProtected(const Actor* record)
+unsigned char Actor::QProtected() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->uiFlags >> 19);
+    unsigned char bits = static_cast<unsigned char>(uiFlags >> 19);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_Actor_QProtected
 
 // @f4 0x1404dea50
 namespace ns_PipboyManager_QRadioController {
-struct PipboyManager { char m_pad[1]; };
-PipboyManager* PipboyManager_QRadioController(PipboyManager* self) { return (PipboyManager*)((char*)self + 0x1ac); }
+    struct PipboyManager { char m_pad[1];
+    PipboyManager* QRadioController();
+};
+PipboyManager* PipboyManager::QRadioController() { return (PipboyManager*)((char*)this + 0x1ac); }
 }   // namespace ns_PipboyManager_QRadioController
 
 // @f4 0x1404dea60
 namespace ns_PipboyRadioController_QRadioTargetFreq {
 struct PipboyRadioController {
     float fChaseStation;
+    float QRadioTargetFreq();
 };
 
-float PipboyRadioController_QRadioTargetFreq(PipboyRadioController* self) {
-    return self->fChaseStation;
+float PipboyRadioController::QRadioTargetFreq() {
+    return fChaseStation;
 }
 }   // namespace ns_PipboyRadioController_QRadioTargetFreq
 
@@ -4503,10 +4527,11 @@ struct BGSVisitProceduresCheckGuardWarnTarget {
     uint64_t unk00;
     uint64_t rFormList;
     uint8_t bResult;
+    unsigned int QResult();
 };
 
-unsigned int BGSVisitProceduresCheckGuardWarnTarget_QResult(BGSVisitProceduresCheckGuardWarnTarget* self) {
-    return self->bResult;
+unsigned int BGSVisitProceduresCheckGuardWarnTarget::QResult() {
+    return bResult;
 }
 }   // namespace ns_BGSVisitProceduresCheckGuardWarnTarget_QResult
 
@@ -4515,10 +4540,11 @@ namespace ns_MiscStatManager_FindStatByCRC_QResult {
 struct FindStatByCRC {
     uint64_t unk00;
     uint8_t unk08;
+    void* QResult();
 };
 
-void* MiscStatManager_FindStatByCRC_QResult(FindStatByCRC* self) {
-    return &self->unk08;
+void* FindStatByCRC::QResult() {
+    return &unk08;
 }
 }   // namespace ns_MiscStatManager_FindStatByCRC_QResult
 
@@ -4544,10 +4570,11 @@ namespace ns_DetectionLevels_QSoundDetectionLevel {
 struct DetectionLevels {
     uint16_t sVisualLevel;
     int16_t sSoundLevel;
+    int QSoundDetectionLevel();
 };
 
-int DetectionLevels_QSoundDetectionLevel(DetectionLevels* self) {
-    return self->sSoundLevel;
+int DetectionLevels::QSoundDetectionLevel() {
+    return sSoundLevel;
 }
 }   // namespace ns_DetectionLevels_QSoundDetectionLevel
 
@@ -4566,10 +4593,11 @@ struct DetectionState {
     uint32_t fDetectionRunTimeStamp;
     uint16_t DetectionLevel_sVisualLevel;
     int16_t DetectionLevel_sSoundLevel;
+    int QSoundDetectionLevel();
 };
 
-int DetectionState_QSoundDetectionLevel(DetectionState* self) {
-    return self->DetectionLevel_sSoundLevel;
+int DetectionState::QSoundDetectionLevel() {
+    return DetectionLevel_sSoundLevel;
 }
 }   // namespace ns_DetectionState_QSoundDetectionLevel
 
@@ -4583,10 +4611,11 @@ struct TESCustomPackageData {
     uint64_t pProcedureTree;
     uint64_t spNameMap;
     void* pTemplateParent;
+    void* QTemplateParent();
 };
 
-void* TESCustomPackageData_QTemplateParent(TESCustomPackageData* self) {
-    return self->pTemplateParent;
+void* TESCustomPackageData::QTemplateParent() {
+    return pTemplateParent;
 }
 }   // namespace ns_TESCustomPackageData_QTemplateParent
 
@@ -4735,10 +4764,11 @@ struct Actor
     unsigned __int64 unk430;
     unsigned int PerkArrayLock_uiLock;
     unsigned int uiFlags;
+    unsigned char QUnderWater() const;
 };
-unsigned char Actor_QUnderWater(const Actor* record)
+unsigned char Actor::QUnderWater() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->uiFlags >> 31);
+    unsigned char bits = static_cast<unsigned char>(uiFlags >> 31);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_Actor_QUnderWater
@@ -4749,10 +4779,11 @@ struct TESActorBaseData
 {
     unsigned __int64 unk00;
     unsigned int actorData_iActorBaseFlags;
+    unsigned char QUnique() const;
 };
-unsigned char TESActorBaseData_QUnique(const TESActorBaseData* record)
+unsigned char TESActorBaseData::QUnique() const
 {
-    unsigned char bits = static_cast<unsigned char>(record->actorData_iActorBaseFlags >> 5);
+    unsigned char bits = static_cast<unsigned char>(actorData_iActorBaseFlags >> 5);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESActorBaseData_QUnique
@@ -4762,12 +4793,13 @@ namespace ns_DetectionLevels_QVisualDetectionLevel {
 // Stand-in for the owner class until include/ defines it.
 struct DetectionLevels {
     int16_t sVisualLevel;
+    int QVisualDetectionLevel();
 };
 
 // Reads the object's signed 16-bit field.
-int DetectionLevels_QVisualDetectionLevel(DetectionLevels* p)
+int DetectionLevels::QVisualDetectionLevel()
 {
-    return p->sVisualLevel;
+    return sVisualLevel;
 }
 }   // namespace ns_DetectionLevels_QVisualDetectionLevel
 
@@ -4785,10 +4817,11 @@ struct DetectionState {
     uint64_t unk40;
     uint32_t fDetectionRunTimeStamp;
     int16_t DetectionLevel_sVisualLevel;
+    int QVisualDetectionLevel();
 };
 
-int DetectionState_QVisualDetectionLevel(DetectionState* self) {
-    return self->DetectionLevel_sVisualLevel;
+int DetectionState::QVisualDetectionLevel() {
+    return DetectionLevel_sVisualLevel;
 }
 }   // namespace ns_DetectionState_QVisualDetectionLevel
 

@@ -927,14 +927,15 @@ namespace ns_Projectile_Manager_AddWobbleControl {
 struct Manager {
     char pad00[0x58];
     char member[1];  // 58
+    void AddWobbleControl(void* argument);
 };
 void BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Add_Projectile(void* member, void* argument);
 
 // Calls BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Add_Projectile on the member at +0x58 when an argument is given.
-void Projectile_Manager_AddWobbleControl(Manager* object, void* argument)
+void Manager::AddWobbleControl(void* argument)
 {
     if (argument) {
-        BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Add_Projectile(object->member, argument);
+        BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Add_Projectile(member, argument);
     }
 }
 }   // namespace ns_Projectile_Manager_AddWobbleControl
@@ -947,13 +948,14 @@ struct Manager
 {
     uint8_t pad0[0x70];
     unsigned char m70; // +0x70
+    void RegisterForProjectileCreated();
 };
 
 void BSTEventSource_ProjectileBeginUpdateEvent_RegisterSink(void*);
 
-void Projectile_Manager_RegisterForProjectileCreated(Manager* apArg1)
+void Manager::RegisterForProjectileCreated()
 {
-    BSTEventSource_ProjectileBeginUpdateEvent_RegisterSink(&apArg1->m70);
+    BSTEventSource_ProjectileBeginUpdateEvent_RegisterSink(&m70);
 }
 }   // namespace ns_Projectile_Manager_RegisterForProjectileCreated
 
@@ -965,13 +967,14 @@ struct Manager
 {
     uint8_t pad0[0x70];
     unsigned char m70; // +0x70
+    void UnregisterForProjectileCreated();
 };
 
 void BSTEventSource_ProjectileBeginUpdateEvent_UnregisterSink(void*);
 
-void Projectile_Manager_UnregisterForProjectileCreated(Manager* apArg1)
+void Manager::UnregisterForProjectileCreated()
 {
-    BSTEventSource_ProjectileBeginUpdateEvent_UnregisterSink(&apArg1->m70);
+    BSTEventSource_ProjectileBeginUpdateEvent_UnregisterSink(&m70);
 }
 }   // namespace ns_Projectile_Manager_UnregisterForProjectileCreated
 
@@ -2088,11 +2091,12 @@ struct Projectile {
     Vtable* vtable;
     uint8_t pad1[0x258];
     uint8_t flag;
+    void UpdateInstant();
 };
 
-void Projectile_UpdateInstant(Projectile* self) {
-    if (self->flag & 1)
-        self->vtable->unk6d8(self);
+void Projectile::UpdateInstant() {
+    if (flag & 1)
+        vtable->unk6d8(this);
 }
 }   // namespace ns_Projectile_UpdateInstant
 
@@ -2225,12 +2229,14 @@ void Projectile::Update3D(CELLJobs::AnimatedRefJobData& arData)
 
 // @f4 0x140fcd540
 namespace ns_Projectile_Reset {
-struct Projectile { uint8_t unknown0[0x230]; uint32_t f230; uint8_t unknown234[0x2c]; uint64_t f260; };
+    struct Projectile { uint8_t unknown0[0x230]; uint32_t f230; uint8_t unknown234[0x2c]; uint64_t f260;
+    void Reset();
+};
 // Clears the flag bits and resets the limit field.
-void Projectile_Reset(Projectile* self)
+void Projectile::Reset()
 {
-    self->f260 &= 0xfffffffffdfffdffULL;
-    self->f230 = 0x7f7fffff;
+    f260 &= 0xfffffffffdfffdffULL;
+    f230 = 0x7f7fffff;
 }
 }   // namespace ns_Projectile_Reset
 
@@ -3540,6 +3546,7 @@ struct Projectile
     virtual void unk450();
     virtual void unk458();
     virtual NiNode* unk460();
+    void TurnOffParticles(bool flag);
 };
 
 struct NiNode
@@ -3555,9 +3562,9 @@ bool TESObjectREFR_HasAddonFlags(NiNode* object);
 void TESObjectREFR_DetachAddonNodes(NiNode* object);
 void TESObjectREFR_RemoveMasterParticleAddonNodes(NiNode* object);
 
-void Projectile_TurnOffParticles(Projectile* owner, bool flag)
+void Projectile::TurnOffParticles(bool flag)
 {
-    NiNode* outer = owner->unk460();
+    NiNode* outer = unk460();
     if (outer)
     {
         NiNode* inner = outer->unk20();
@@ -4879,6 +4886,7 @@ struct Projectile
     uint32_t EquipIndex;
     uint32_t eventArguments[3];
     uint64_t flags : 32;
+    void CombatHit(Event* event);
 };
 
 struct ReferencePointer
@@ -4895,18 +4903,18 @@ struct ReferencePointer
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t& handle, Reference*& result);
 void Actor_CombatHit(Actor* actor, Event* event, uint32_t eventId, Projectile* action);
 
-void Projectile_CombatHit(Projectile* action, Event* event)
+void Projectile::CombatHit(Event* event)
 {
-    uint32_t target = action->hShooter;
+    uint32_t target = hShooter;
     ReferencePointer resolved = {0};
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(target, resolved.object);
     ReferencePointer reference = resolved;
     if (reference.object) {
         Actor* actor = reference.object->type == 0x41 ? static_cast<Actor*>(reference.object) : 0;
         if (actor && actor->dispatch->acceptsEvent(actor, event) &&
-            (!(static_cast<uint8_t>(action->flags >> 19) & 1) ||
+            (!(static_cast<uint8_t>(flags >> 19) & 1) ||
              actor->dispatch->canPerformAction(actor))) {
-            Actor_CombatHit(actor, event, action->EquipIndex, action);
+            Actor_CombatHit(actor, event, EquipIndex, this);
         }
     }
     reference.Release();
@@ -5920,40 +5928,41 @@ struct Projectile {
     void* pParticles;          // +0x1f8
     uint8_t m_pad200[0x60];
     uint64_t uiFlags;       // +0x260
+    bool Check3DLoaded();
 };
 
 // Tells whether the object's sound should start now.  src: reasoned name
-bool Projectile_Check3DLoaded(Projectile* self)
+bool Projectile::Check3DLoaded()
 {
-    uint8_t bit8 = (uint8_t)(self->uiFlags >> 8) & 1;
+    uint8_t bit8 = (uint8_t)(uiFlags >> 8) & 1;
     if (bit8 != 0)
         return true;
 
-    uint8_t bit0b = (uint8_t)(self->iFormFlags >> 0xb) & 1;
+    uint8_t bit0b = (uint8_t)(iFormFlags >> 0xb) & 1;
     if (bit0b != 0)
         return false;
 
-    if (self->data_pObjectReference == NULL)
+    if (data_pObjectReference == NULL)
         return false;
 
-    if (!Projectile_GetProjectileArtReady(self))
+    if (!Projectile_GetProjectileArtReady(this))
         return false;
 
-    if (!Projectile_GetMuzzleFlashReady(self))
+    if (!Projectile_GetMuzzleFlashReady(this))
         return false;
 
-    if (self->pParticles != NULL && !BSMagicShaderParticles_QReady(self->pParticles))
+    if (pParticles != NULL && !BSMagicShaderParticles_QReady(pParticles))
         return false;
 
-    if (!TES_IsCellLoaded(tes_2, self->pParentCell, true))
+    if (!TES_IsCellLoaded(tes_2, pParentCell, true))
         return false;
 
-    uint8_t bit2a = (uint8_t)(self->uiFlags >> 0x2a) & 1;
+    uint8_t bit2a = (uint8_t)(uiFlags >> 0x2a) & 1;
     if (bit2a != 0)
         return false;
 
-    TaskQueueInterface_QueueProjectile3DLoaded(TaskQueueInterface_pInstance, self);
-    self->uiFlags |= 0x40000000000;
+    TaskQueueInterface_QueueProjectile3DLoaded(TaskQueueInterface_pInstance, this);
+    uiFlags |= 0x40000000000;
 
     return false;
 }
