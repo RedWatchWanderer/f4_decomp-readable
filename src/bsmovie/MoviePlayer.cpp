@@ -95,7 +95,6 @@ void __fastcall png_do_write_transformations(png_struct_def* png_ptr, png_row_in
 }
 
 // @f4 0x142483730
-namespace ns_Movie_PlaybackSettings_Create {
 struct Object;
 
 struct Object
@@ -115,7 +114,6 @@ Object* Movie_PlaybackSettings_Create(Object* apThis, unsigned __int64 auiArg1, 
 	apThis->u18 = (unsigned char)auiArg2;
 	return apThis;
 }
-}   // namespace ns_Movie_PlaybackSettings_Create
 
 // @f4 0x142483750
 namespace ns_Movie_ctor {

@@ -2074,7 +2074,6 @@ uint32_t DialogueCameraState_lambda_c6182fc8_operator_call(VisitedItem* const& i
 }   // namespace ns_DialogueCameraState_lambda_c6182fc8_operator_call
 
 // @f4 0x14083cec0
-namespace ns_DialogueCameraState_lambda_d4b35411_operator_call {
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
 class SlotSixObject {
 public:
@@ -2100,10 +2099,8 @@ uint32_t SlotSixVisitor::DialogueCameraState_lambda_d4b35411_operator_call(SlotS
     }
     return 1;
 }
-}   // namespace ns_DialogueCameraState_lambda_d4b35411_operator_call
 
 // @f4 0x14083cef0
-namespace ns_DialogueCameraState_lambda_d4b35411_helper_func_cdecl {
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
@@ -2114,7 +2111,6 @@ uint32_t DialogueCameraState_lambda_d4b35411_helper_func_cdecl(BGSBaseAlias* obj
     }
     return 1;
 }
-}   // namespace ns_DialogueCameraState_lambda_d4b35411_helper_func_cdecl
 
 // @f4 0x14083cf30
 namespace ns_DialogueCameraState_lambda_254be112_operator_call {

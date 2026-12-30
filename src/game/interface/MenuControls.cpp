@@ -155,7 +155,6 @@ MenuControls::MenuControls() throw()
 }   // namespace ns_MenuControls_ctor
 
 // @f4 0x1412a7bf0
-namespace ns_MenuControls_IsScreenshotQueued {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool MenuControls_IsScreenshotQueued(char* self)
 {
@@ -170,10 +169,8 @@ bool MenuControls_IsScreenshotQueued(char* self)
     }
     return false;
 }
-}   // namespace ns_MenuControls_IsScreenshotQueued
 
 // @f4 0x1412a7c10
-namespace ns_MenuControls_IsMultiScreenshotQueued {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool MenuControls_IsMultiScreenshotQueued(char* self)
 {
@@ -188,7 +185,6 @@ bool MenuControls_IsMultiScreenshotQueued(char* self)
     }
     return false;
 }
-}   // namespace ns_MenuControls_IsMultiScreenshotQueued
 
 // @f4 0x1412a7c30
 
@@ -620,7 +616,6 @@ int MenuControls_lambda_3cde0ce5_operator_call(void* self, Closable21e* target)
 }
 
 // @f4 0x1412a87a0
-namespace ns_MenuControls_lambda_3cde0ce5_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct BGSBaseAlias {
     virtual void open();
@@ -640,7 +635,6 @@ int MenuControls_lambda_3cde0ce5_helper_func_cdecl(BGSBaseAlias* self)
     }
     return 1;
 }
-}   // namespace ns_MenuControls_lambda_3cde0ce5_helper_func_cdecl
 
 // @f4 0x1412a87e0
 namespace ns_MenuControls_lambda_ab67ec2a_operator_call {
@@ -669,7 +663,6 @@ int MenuControls_lambda_76a223c7_operator_call(Target** slot)
 }   // namespace ns_MenuControls_lambda_76a223c7_operator_call
 
 // @f4 0x1412a88e0
-namespace ns_MenuControls_lambda_33fbded8_operator_call {
 // src: PC_PDB_2019 0x1412a88e0
 
 struct PipboyBlockState {
@@ -707,7 +700,6 @@ bool BlockPipboyEventLambda::MenuControls_lambda_33fbded8_operator_call() const
         return true;
     return false;
 }
-}   // namespace ns_MenuControls_lambda_33fbded8_operator_call
 
 // @f4 0x1412a8970
 namespace ns_MenuControls_lambda_ea821aea_operator_call {
@@ -925,7 +917,6 @@ bool MenuControls_lambda_85a8e658_operator_call(void*, void** handle)
 }   // namespace ns_MenuControls_lambda_85a8e658_operator_call
 
 // @f4 0x1412a8e40
-namespace ns_MenuControls_lambda_85a8e658_helper_func_cdecl {
 // Global object pointer and the forwarding call target (src: executable data/callee at the referenced addresses).
 extern "C" {
     extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -938,7 +929,6 @@ bool MenuControls_lambda_85a8e658_helper_func_cdecl(void* value)
     BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, value);
     return true;
 }
-}   // namespace ns_MenuControls_lambda_85a8e658_helper_func_cdecl
 
 // @f4 0x1412a8eb0
 namespace ns_MenuControls_lambda_dd506b95_operator_call {
@@ -1208,7 +1198,6 @@ int32_t Find_BSTEventSink_BGSAppPausedEvent(PointerArray* array, void* const& it
 }   // namespace ns_Find_BSTEventSink_BGSAppPausedEvent
 
 // @f4 0x1412a91f0
-namespace ns_Find_BSInputEventUser {
 struct Resource;
 struct ResourceArray
 {
@@ -1230,7 +1219,6 @@ int32_t ResourceArray::Find_BSInputEventUser(Resource* const& resource, uint32_t
     }
     return found;
 }
-}   // namespace ns_Find_BSInputEventUser
 
 // @f4 0x1412a9240
 namespace ns_Find_BSInputEventUser_BSTArrayHeapAllocator_BSInputEventUser {
@@ -3399,7 +3387,6 @@ void BSTEventSource_BlockPipboyOpeningEvent_RegisterSink(RegistrationLists* list
 }   // namespace ns_BSTEventSource_BlockPipboyOpeningEvent_RegisterSink
 
 // @f4 0x1412ac780
-namespace ns_BSTArray_BSTEventSink_BGSAppPausedEvent_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_BGSAppPausedEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3413,7 +3400,6 @@ void BSTArray_BSTEventSink_BGSAppPausedEvent_BSTArrayHeapAllocator_RemoveFast(vo
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_BSTEventSink_BGSAppPausedEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x1412ac7e0
 void BSTArray_BSInputEventUser_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
@@ -4007,7 +3993,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuCo
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuControls
 
 // @f4 0x142ace440
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MenuControls {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -4015,10 +4000,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MenuControls
 
 // @f4 0x142ace450
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_MenuControls {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -4031,7 +4014,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_MenuControls
 
 // @f4 0x142ace4a0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MenuControls {
@@ -4127,7 +4109,6 @@ void init_DEG_1_MenuControls()
 }   // namespace ns_init_DEG_1_MenuControls
 
 // @f4 0x142ace540
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MenuControls {
 extern unsigned char EmptyIdentifierSC_MenuControls[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4135,7 +4116,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MenuControls()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MenuControls, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MenuControls
 
 // @f4 0x142ace550
 extern float fHk2BSScaleSC_MenuControls;

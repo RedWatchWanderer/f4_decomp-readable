@@ -309,7 +309,6 @@ void hkbFootIkDriver::getAlignWithGroundRotation(hkQuaternionf& alignWithGroundR
 }   // namespace ns_hkbFootIkDriver_getAlignWithGroundRotation
 
 // @f4 0x1417262c0
-namespace ns_hkbFootIkDriver_getHitSomething {
 struct Element
 {
     uint64_t unk00;
@@ -349,7 +348,6 @@ bool* hkbFootIkDriver_getHitSomething(Container* container, bool* result)
     }
     return result;
 }
-}   // namespace ns_hkbFootIkDriver_getHitSomething
 
 // @f4 0x141726310
 namespace ns_hkbFootIkDriver_getWorldFromModelFeedback {

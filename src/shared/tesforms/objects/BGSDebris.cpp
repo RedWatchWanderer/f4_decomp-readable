@@ -1536,7 +1536,6 @@ ENUM_FORM_ID GetBGSDebrisFactoryFormID(const IFormFactory*)
 }   // namespace ns_ConcreteFormFactory_BGSDebris_91_GetFormID
 
 // @f4 0x1402ec520
-namespace ns_ConcreteFormFactory_BGSDebris_91_GetFormName {
 struct Object
 {
     uint8_t unk00[0x8];
@@ -1548,7 +1547,6 @@ uint64_t ConcreteFormFactory_BGSDebris_91_GetFormName(const Object* object)
 {
     return object->value;
 }
-}   // namespace ns_ConcreteFormFactory_BGSDebris_91_GetFormName
 
 // @f4 0x1402ec530
 struct Record

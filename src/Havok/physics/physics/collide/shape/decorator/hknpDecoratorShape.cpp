@@ -119,7 +119,6 @@ void hknpDecoratorShape_getMutationSignals(hknpDecoratorShape* apArg1)
 }   // namespace ns_hknpDecoratorShape_getMutationSignals
 
 // @f4 0x141897780
-namespace ns_hknpDecoratorShape_getNumberOfSupportVertices {
 
 
 
@@ -128,7 +127,6 @@ void hknpDecoratorShape_getNumberOfSupportVertices(const hknpDecoratorShape* apA
 {
     apArg1->m_coreShape->getNumberOfSupportVertices();
 }
-}   // namespace ns_hknpDecoratorShape_getNumberOfSupportVertices
 
 // @f4 0x1418977a0
 namespace ns_hknpDecoratorShape_getSupportVertices {
@@ -230,7 +228,6 @@ void hknpDecoratorShape_convertVertexIdsToVertices(hknpDecoratorShape* apArg1)
 }   // namespace ns_hknpDecoratorShape_convertVertexIdsToVertices
 
 // @f4 0x141897800
-namespace ns_hknpDecoratorShape_getNumberOfFaces {
 
 
 
@@ -239,7 +236,6 @@ void hknpDecoratorShape_getNumberOfFaces(const hknpDecoratorShape* apArg1)
 {
     apArg1->m_coreShape->getNumberOfFaces();
 }
-}   // namespace ns_hknpDecoratorShape_getNumberOfFaces
 
 // @f4 0x141897820
 namespace ns_hknpDecoratorShape_getFaceInfo {
@@ -987,7 +983,6 @@ void hknpDecoratorShape_buildMassProperties(hknpDecoratorShape* apArg1)
 }   // namespace ns_hknpDecoratorShape_buildMassProperties
 
 // @f4 0x141897a00
-namespace ns_hknpDecoratorShape_buildSurfaceGeometry {
 struct Object;
 struct Object2;
 
@@ -1036,7 +1031,6 @@ void* hknpDecoratorShape_buildSurfaceGeometry(Object* apArg1, void* apArg2)
     apArg1->m30->vf28(apArg2);
     return apArg2;
 }
-}   // namespace ns_hknpDecoratorShape_buildSurfaceGeometry
 
 // @f4 0x141897a20
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

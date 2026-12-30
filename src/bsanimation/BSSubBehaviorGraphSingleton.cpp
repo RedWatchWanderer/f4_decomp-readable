@@ -4243,7 +4243,6 @@ void** BSTHashMapBase_End_BSFixedString(char* apThis, void** apOut)
 }
 
 // @f4 0x141715900
-namespace ns_BSTScatterTableBase_EndImpl_hkbAnimationBindingWithTriggers {
 struct TargetObject {
     uint32_t unk_field_1;
     uint32_t field_0x04;
@@ -4271,7 +4270,6 @@ extern "C" void* BSTScatterTableBase_EndImpl_hkbAnimationBindingWithTriggers(Tar
     out_ptr_pair[1] = nullptr;
     return out_ptr_pair;
 }
-}   // namespace ns_BSTScatterTableBase_EndImpl_hkbAnimationBindingWithTriggers
 
 // @f4 0x141715930
 namespace ns_BSSubBehaviorGraphSingletonData_Finish {
@@ -4925,13 +4923,11 @@ void QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Push(Pointer
 }   // namespace ns_QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Push
 
 // @f4 0x141716b90
-namespace ns_CleanupQueue_QueueSize_BSSubBehaviorGraphSingletonDataQueuePolicy {
 // Returns the fixed value 0x40; what the value means is not known yet.
 int CleanupQueue_QueueSize_BSSubBehaviorGraphSingletonDataQueuePolicy()
 {
     return 0x40;
 }
-}   // namespace ns_CleanupQueue_QueueSize_BSSubBehaviorGraphSingletonDataQueuePolicy
 
 // @f4 0x141716ba0
 // src: reasoned; a stub that reports no value.

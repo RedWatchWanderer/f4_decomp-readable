@@ -97,7 +97,6 @@ Position PagedBuffer::BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrap
 }   // namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end
 
 // @f4 0x1403df220
-namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_64_end {
 // src: REASONED builds the current iterator state, following the next chunk when needed.
 uintptr_t* GetCurrentChunkIteratorAtBoundary200(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
@@ -110,7 +109,6 @@ uintptr_t* GetCurrentChunkIteratorAtBoundary200(const uintptr_t* fields, uintptr
     result[1] = 0;
     return result;
 }
-}   // namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_64_end
 
 // @f4 0x1403df260
 namespace ns_hkPtrAndInt_hkSlot_unsigned_int_3_getInt {
@@ -126,7 +124,6 @@ unsigned int hkPtrAndInt_hkSlot_unsigned_int_3_getInt(Self* self)
 }   // namespace ns_hkPtrAndInt_hkSlot_unsigned_int_3_getInt
 
 // @f4 0x1403df270
-namespace ns_NiPointer_BSLeafAnimNode_getPtr {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint64_t value;
@@ -134,7 +131,6 @@ struct Owner {
 
 // Reads the value through argument 1.
 uint64_t NiPointer_BSLeafAnimNode_getPtr(Owner* p) { return p->value; }
-}   // namespace ns_NiPointer_BSLeafAnimNode_getPtr
 
 // @f4 0x1403df280
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
@@ -156,7 +152,6 @@ int hknpRayCastQueryResult::getShapeCollisionFilterInfo() { return m_hitBodyInfo
 }   // namespace ns_hknpRayCastQueryResult_getShapeCollisionFilterInfo
 
 // @f4 0x1403df2a0
-namespace ns_hkSignal2_MemberSlot_matchMethod_FOCollisionListener {
 struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2 {
     uint64_t unk00;
     uint32_t unk08;
@@ -186,7 +181,6 @@ extern "C" int hkSignal2_MemberSlot_matchMethod_FOCollisionListener(hkSignal2_Me
     }
     return 0;
 }
-}   // namespace ns_hkSignal2_MemberSlot_matchMethod_FOCollisionListener
 
 // @f4 0x1403df2e0
 namespace ns_hknpShapeQueryInterface_queryPoint_hkTransformf {
@@ -428,7 +422,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL
 
 // @f4 0x1429cbf60
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectCELL {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -436,7 +429,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectCELL
 
 // @f4 0x1429cbf70
 // Padded rows of the global orientation matrix, four floats per row.
@@ -1042,7 +1034,6 @@ void atexit_TESObjectCELL_AutoWaterReflectList() { BSSimpleList_dtor(&TESObjectC
 }   // namespace ns_atexit_TESObjectCELL_AutoWaterReflectList
 
 // @f4 0x142b68fc0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1057,7 +1048,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL
 
 // @f4 0x142b69020
 // Same code as 0x140043a30 (matched). Original name unknown.

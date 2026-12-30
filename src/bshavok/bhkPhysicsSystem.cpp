@@ -632,7 +632,6 @@ uint8_t* Outer::bhkPhysicsSystem_GetBodyCinfo(int32_t index)
 }
 
 // @f4 0x141d83fd0
-namespace ns_bhkPhysicsSystem_GetMotionCinfo {
 struct hknpMotionCinfo {
     char bytes[0x70];
 };
@@ -643,7 +642,6 @@ hknpMotionCinfo* bhkPhysicsSystem_GetMotionCinfo(const char* object, int index)
     const char* owner = *reinterpret_cast<const char* const*>(object + 0x10);
     return *reinterpret_cast<hknpMotionCinfo* const*>(owner + 0x30) + index;
 }
-}   // namespace ns_bhkPhysicsSystem_GetMotionCinfo
 
 // @f4 0x141d83ff0
 namespace ns_bhkPhysicsSystem_GetMaterialCinfo {
@@ -669,7 +667,6 @@ hknpMaterial* bhkPhysicsSystem::bhkPhysicsSystem_GetMaterialCinfo(int index)
 }   // namespace ns_bhkPhysicsSystem_GetMaterialCinfo
 
 // @f4 0x141d84010
-namespace ns_bhkPhysicsSystem_GetConstraintCinfo {
 
 // Returns the address of 0x18-byte item `index` of the table at +0x50 of the object's owner (+0x10).
 hknpConstraintCinfo* bhkPhysicsSystem_GetConstraintCinfo(const char* object, int index)
@@ -677,7 +674,6 @@ hknpConstraintCinfo* bhkPhysicsSystem_GetConstraintCinfo(const char* object, int
     const char* owner = *reinterpret_cast<const char* const*>(object + 0x10);
     return *reinterpret_cast<hknpConstraintCinfo* const*>(owner + 0x50) + index;
 }
-}   // namespace ns_bhkPhysicsSystem_GetConstraintCinfo
 
 // @f4 0x141d84030
 namespace ns_bhkPhysicsSystem_GetNumBodies {

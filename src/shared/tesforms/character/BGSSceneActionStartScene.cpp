@@ -191,7 +191,6 @@ unsigned int BGSSceneActionStartScene_GetActionType(const BGSSceneActionStartSce
 }   // namespace ns_BGSSceneActionStartScene_GetActionType
 
 // @f4 0x1402c8d10
-namespace ns_BGSSceneActionStartScene_EndAction {
 void BGSSceneAction_EndAction(BGSSceneActionStartScene* apThis);
 
 void BGSSceneActionStartScene_EndAction(BGSSceneActionStartScene* apThis)
@@ -200,7 +199,6 @@ void BGSSceneActionStartScene_EndAction(BGSSceneActionStartScene* apThis)
 	apThis->usSceneStartPhase = 0;
 	BGSSceneAction_EndAction(apThis);
 }
-}   // namespace ns_BGSSceneActionStartScene_EndAction
 
 // @f4 0x1402c8d30
 void BGSSceneAction_ResetActionData();
@@ -295,7 +293,6 @@ void BGSSceneActionStartScene_SaveGame(Source_1402c8df0* source, ByteBufferWrite
 }
 
 // @f4 0x1402c8e90
-namespace ns_BGSSceneActionStartScene_Revert {
 void BGSSceneAction_Revert(BGSSceneActionStartScene* apThis);
 
 void BGSSceneActionStartScene_Revert(BGSSceneActionStartScene* apThis)
@@ -304,7 +301,6 @@ void BGSSceneActionStartScene_Revert(BGSSceneActionStartScene* apThis)
 	apThis->usSceneStartPhase = 0;
 	BGSSceneAction_Revert(apThis);
 }
-}   // namespace ns_BGSSceneActionStartScene_Revert
 
 // @f4 0x1402c8eb0
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).

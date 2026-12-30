@@ -14304,7 +14304,6 @@ const hknpShape* hknpLodShape::resolveLod(int levelOfDetail, hknpShapeQueryInfo*
 }   // namespace ns_hknpLodShape_resolveLod
 
 // @f4 0x1402548b0
-namespace ns_hkRefPtr_hknpPhysicsSystemData_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hknpPhysicsSystemData
@@ -14343,7 +14342,6 @@ void hkRefPtr_hknpPhysicsSystemData_setAndDontIncrementRefCount(hknpPhysicsSyste
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hknpPhysicsSystemData_setAndDontIncrementRefCount
 
 // @f4 0x140254920
 namespace ns_hkRefPtr_hknpTriangleShape_setAndDontIncrementRefCount {

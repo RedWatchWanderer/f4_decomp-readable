@@ -2807,7 +2807,6 @@ uint32_t BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Add(PointerBl
 }
 
 // @f4 0x141affe00
-namespace ns_BSCXAPOWrapper_ApplyParams {
 struct BSCXAPOWrapper {
     void** vtable;
 };
@@ -2824,7 +2823,6 @@ extern "C" void BSCXAPOWrapper_ApplyParams(BSCXAPOWrapper* self, void* arg)
         reinterpret_cast<void(*)(void*, void*)>(selfVtable2[0x90 / 8])(self, arg);
     }
 }
-}   // namespace ns_BSCXAPOWrapper_ApplyParams
 
 // @f4 0x141affe50
 namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Begin {
@@ -3341,7 +3339,6 @@ uint32_t BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_QEmpty(const 
 }
 
 // @f4 0x141b00400
-namespace ns_RiffFile_RiffMetaData_QIsxWMA {
 // src: reasoned; a record whose first 16 bits are its type
 struct XAudio2CompatibleFormat {
     unsigned short WavFmt_Format_wFormatTag;  // 00
@@ -3357,7 +3354,6 @@ bool RiffMetaData::QIsxWMA() const
 {
     return 0x161 == rFormatData->WavFmt_Format_wFormatTag;
 }
-}   // namespace ns_RiffFile_RiffMetaData_QIsxWMA
 
 // @f4 0x141b00410
 namespace ns_BSXAudio2DataSrc_StreamPacket_QLastPacket {
@@ -3550,7 +3546,6 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_fl
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_float_BSTScatterTableScrapAllocator
 
 // @f4 0x141b004d0
-namespace ns_BSXAudio2Audio_QX3DAudioHandle {
 struct BSXAudio2Audio {
     uint64_t unk00;
     uint64_t pListener;
@@ -3562,7 +3557,6 @@ struct BSXAudio2Audio {
 void* BSXAudio2Audio::QX3DAudioHandle() {
     return &unk18;
 }
-}   // namespace ns_BSXAudio2Audio_QX3DAudioHandle
 
 // @f4 0x141b004e0
 // An object with a 32-bit counter at offset 0x10; the class holding it is not

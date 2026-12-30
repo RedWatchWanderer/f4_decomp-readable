@@ -6785,7 +6785,6 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorFall
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorFallbackSelector_RandomChanceChildSelector
 
 // @f4 0x1411c7000
-namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorAttackFromCover {
 // src: RTTI vtable ??_7?$CombatBehaviorTreeNodeObject@VCombatBehaviorAttackFromCover@@@@6B@
 // The node is allocated from the combat behavior tree node memory manager, then constructed
 // in place with the attack-from-cover vtable.
@@ -6820,7 +6819,6 @@ AttackFromCoverNode* CreateAttackFromCoverNode()  // src: RTTI vtable of CombatB
     }
     return 0;
 }
-}   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorAttackFromCover
 
 // @f4 0x1411c7070
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorBlindFireFromCover {

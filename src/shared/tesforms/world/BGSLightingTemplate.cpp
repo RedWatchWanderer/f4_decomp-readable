@@ -41,12 +41,10 @@ extern "C" BGSLightingTemplate* BGSLightingTemplate_ctor(BGSLightingTemplate* se
 }   // namespace ns_BGSLightingTemplate_ctor
 
 // @f4 0x140378c20
-namespace ns_BGSLightingTemplate_InitializeData {
 void BGSLightingTemplate_InitializeData(void* self)
 {
     *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0xb0) = 0;
 }
-}   // namespace ns_BGSLightingTemplate_InitializeData
 
 // @f4 0x140378c40
 namespace ns_BGSLightingTemplate_GetDataAmbient {
@@ -484,12 +482,10 @@ float BGSLightingTemplate_GetDataFogNearColorScale(const void *object) {
 }
 
 // @f4 0x140378fd0
-namespace ns_BGSLightingTemplate_GetDataFogFarColorScale {
 float BGSLightingTemplate_GetDataFogFarColorScale(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x94);
 }
-}   // namespace ns_BGSLightingTemplate_GetDataFogFarColorScale
 
 // @f4 0x140378fe0
 float BGSLightingTemplate_GetDataFogHighNearColorScale(const void* self)
@@ -511,12 +507,10 @@ void BGSLightingTemplate_SetDataFogNearColorScale(void* self, float value)
 }
 
 // @f4 0x140379010
-namespace ns_BGSLightingTemplate_SetDataFogFarColorScale {
 void BGSLightingTemplate_SetDataFogFarColorScale(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x94) = value;
 }
-}   // namespace ns_BGSLightingTemplate_SetDataFogFarColorScale
 
 // @f4 0x140379020
 void BGSLightingTemplate_SetDataFogHighNearColorScale(void* self, float value)
@@ -682,12 +676,10 @@ float BGSLightingTemplate_GetDataFogFarHeightMid(const void* self)
 }
 
 // @f4 0x1403790d0
-namespace ns_BGSLightingTemplate_SetDataFogFarHeightMid {
 void BGSLightingTemplate_SetDataFogFarHeightMid(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xa0) = value;
 }
-}   // namespace ns_BGSLightingTemplate_SetDataFogFarHeightMid
 
 // @f4 0x1403790e0
 float BGSLightingTemplate_GetDataFogFarHeightRange(const void* self)
@@ -782,12 +774,10 @@ float BGSLightingTemplate_GetDataFogHighDensityScale(const void* lightingTemplat
 }
 
 // @f4 0x140379150
-namespace ns_BGSLightingTemplate_SetDataFogHighDensityScale {
 void BGSLightingTemplate_SetDataFogHighDensityScale(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x8c) = value;
 }
-}   // namespace ns_BGSLightingTemplate_SetDataFogHighDensityScale
 
 // @f4 0x140379160
 namespace ns_BGSLightingTemplate_GetDataClipDist {
@@ -1281,13 +1271,11 @@ unsigned int LightingTemplateFormFactory::ConcreteObjectFormFactory_BGSLightingT
 }
 
 // @f4 0x140379920
-namespace ns_BGSDirectionalAmbientLightingColors_QColor {
 // Indexed read of a 32-bit element from a contiguous array; the index is signed.
 int BGSDirectionalAmbientLightingColors_QColor(const int* elements, int index)
 {
     return elements[index];
 }
-}   // namespace ns_BGSDirectionalAmbientLightingColors_QColor
 
 // @f4 0x140379930
 namespace ns_BGSDirectionalAmbientLightingColors_QFresnel {

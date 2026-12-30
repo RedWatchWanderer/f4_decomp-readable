@@ -2289,7 +2289,6 @@ uint32_t CollectFormsVisitor::AddToRemoveAFunctor_operator_call(TESForm* form)
 }   // namespace ns_AddToRemoveAFunctor_operator_call
 
 // @f4 0x140515f40
-namespace ns_DefaultMessageBoxCallback_operator_call {
 // src: RTTI .?AVDefaultMessageBoxCallback@@; slot 1 of its vtable is the message box's answer handler. Its real name is
 // not known yet.
 class DefaultMessageBoxCallback {
@@ -2307,7 +2306,6 @@ void DefaultMessageBoxCallback::DefaultMessageBoxCallback_operator_call(uint8_t 
         callback(button);
     }
 }
-}   // namespace ns_DefaultMessageBoxCallback_operator_call
 
 // @f4 0x140516360
 namespace ns_DisplayInventoryFunctor_operator_call_ExtraDataList {

@@ -1806,7 +1806,6 @@ bool NiControllerManager::StopMorph(const BSFixedString& kSourceSequenceName,
 }   // namespace ns_NiControllerManager_StopMorph_BSFixedString
 
 // @f4 0x141c0e690
-namespace ns_NiControllerManager_StopMorph_NiControllerSequence {
 struct Cls {
     void* vtable;
 };
@@ -1822,7 +1821,6 @@ extern "C" bool NiControllerManager_StopMorph_NiControllerSequence(Cls* self, Cl
     fnB(b, f, true);
     return true;
 }
-}   // namespace ns_NiControllerManager_StopMorph_NiControllerSequence
 
 // @f4 0x141c0e6e0
 namespace ns_NiControllerManager_ClearCumulativeAnimations {

@@ -105,7 +105,6 @@ void hkStackTracer::CallTree::operator=(CallTree const& rhs)
 }   // namespace ns_hkStackTracer_CallTree_operator_assign
 
 // @f4 0x1418e44f0
-namespace ns_hkStackTracer_CallTree_dtor {
 void hkStackTracer_CallTree_quit();
 
 void hkStackTracer_CallTree_dtor(void)
@@ -113,7 +112,6 @@ void hkStackTracer_CallTree_dtor(void)
     hkStackTracer_CallTree_quit();
     return;
 }
-}   // namespace ns_hkStackTracer_CallTree_dtor
 
 // @f4 0x1418e4500
 namespace ns_hkStackTracer_CallTree_quit {

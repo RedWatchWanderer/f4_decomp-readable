@@ -91,14 +91,12 @@ bool CombatPathBuilder_lambda_3763db3e_operator_call(void*** self, void** other)
 }
 
 // @f4 0x1411e28d0
-namespace ns_CombatPathBuilder_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CombatPathBuilder_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_CombatPathBuilder_lambda_3917b636_ctor
 
 // @f4 0x1411e28e0
 namespace ns_CombatPathBuilder_lambda_3917b636_operator_call {
@@ -6188,7 +6186,6 @@ void** BSTArray_BSPathingNode_BSScrapArrayAllocator_ctor_CombatPathBuilder(void*
 }   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_ctor_CombatPathBuilder
 
 // @f4 0x1411ea5c0
-namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -6201,7 +6198,6 @@ void* BSTArray_BSPathingNode_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1411ea5e0
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_ctor_uint {
@@ -8108,7 +8104,6 @@ Entry18* BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_GetAt(Entry18** 
 }
 
 // @f4 0x1411ebaf0
-namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_GetAt {
 
 // src: reasoned layout from this function: an array (its data first)
 struct IndexedEntry36Array {
@@ -8120,7 +8115,6 @@ BSPathingAvoidNode* BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_GetAt(Inde
 {
     return &array->data[index];
 }
-}   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_GetAt
 
 // @f4 0x1411ebb00
 // src: reasoned layout from this function: a 72-byte array element
@@ -8175,7 +8169,6 @@ unsigned __int64 BSTArray_GetIndex_BSNavmesh(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BSTArray_GetIndex_BSNavmesh
 
 // @f4 0x1411ebb30
-namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_GetLast {
 
 // src: reasoned layout from this function: an array (data at +8, count at +0x18)
 struct LastEntry24Array {
@@ -8190,7 +8183,6 @@ BSFastNavmeshEdgeHandle* BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_
 {
     return &array->data[array->count - 1];
 }
-}   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_GetLast
 
 // @f4 0x1411ebb50
 // src: reasoned layout from this function: a 32-byte array element
@@ -8235,12 +8227,10 @@ void* BSVirtualPathingNode_GetLocation_CombatPathBuilder(void* value)
 }
 
 // @f4 0x1411ebb90
-namespace ns_BSPathingAvoidNode_GetPoint1 {
 void* BSPathingAvoidNode_GetPoint1(void* value)
 {
     return value;
 }
-}   // namespace ns_BSPathingAvoidNode_GetPoint1
 
 // @f4 0x1411ebba0
 __int64 GetPtr_CombatNavmeshSearch(const __int64* value)
@@ -8350,7 +8340,6 @@ void BSTArray_MoveItems_BSNavmesh(ScrapArrayParts* array, uint32_t destIndex, ui
 }
 
 // @f4 0x1411ebc50
-namespace ns_CombatPathMovementMessageEvent_CombatPathTeleportEvent_ProcessMessage {
 uint64_t CombatEventSource_NotifyInternal_CombatPathTeleportEvent(uint64_t, uint64_t);
 
 void CombatPathMovementMessageEvent_CombatPathTeleportEvent_ProcessMessage(uint64_t self, uint64_t apActor)
@@ -8364,7 +8353,6 @@ void CombatPathMovementMessageEvent_CombatPathTeleportEvent_ProcessMessage(uint6
     CombatEventSource_NotifyInternal_CombatPathTeleportEvent(value1, reinterpret_cast<uintptr_t>(&outputValue1));
     return;
 }
-}   // namespace ns_CombatPathMovementMessageEvent_CombatPathTeleportEvent_ProcessMessage
 
 // @f4 0x1411ebd10
 namespace ns_BSPathManager_QUpdateTimeRemaining {

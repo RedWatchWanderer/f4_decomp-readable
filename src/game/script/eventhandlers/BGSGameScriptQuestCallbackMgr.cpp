@@ -21,7 +21,6 @@
 #include "BSTArray_inst.h"
 
 // @f4 0x1413496c0
-namespace ns_BGSGameScriptQuestCallbackMgr_lambda_41aabd0f_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -41,7 +40,6 @@ int BGSGameScriptQuestCallbackMgr_lambda_41aabd0f_operator_call(void* self, Clos
     }
     return 1;
 }
-}   // namespace ns_BGSGameScriptQuestCallbackMgr_lambda_41aabd0f_operator_call
 
 // @f4 0x1413496f0
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -5778,13 +5776,11 @@ void BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStartScripts()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStartScripts
 
 // @f4 0x141352580
-namespace ns_GameScript_WaitingOnQuestStageItemScripts_QEmpty {
 // src: reasoned - negated dword field test at 0x18
 bool GameScript_WaitingOnQuestStageItemScripts_QEmpty(void* self)
 {
     return !(*(int*)((char*)self + 0x18));
 }
-}   // namespace ns_GameScript_WaitingOnQuestStageItemScripts_QEmpty
 
 // @f4 0x141352590
 // An object with two signed 32-bit values at +0x14 and +0x18.
@@ -5846,12 +5842,10 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_QuestCa
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_QuestCallbackMgr
 
 // @f4 0x1413525d0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_WaitingOnProcessEventScripts {
 void* BSTScatterTableDefaultKVStorage_QKey_WaitingOnProcessEventScripts(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_WaitingOnProcessEventScripts
 
 // @f4 0x1413525e0
 void* BSTScatterTableDefaultKVStorage_QKey_WaitingOnQuestStageItemScripts(void* value)
@@ -5860,12 +5854,10 @@ void* BSTScatterTableDefaultKVStorage_QKey_WaitingOnQuestStageItemScripts(void* 
 }
 
 // @f4 0x1413525f0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_WaitingOnQuestStageScripts {
 void* BSTScatterTableDefaultKVStorage_QKey_WaitingOnQuestStageScripts(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_WaitingOnQuestStageScripts
 
 // @f4 0x141352600
 void* BSTScatterTableDefaultKVStorage_QKey_WaitingOnQuestStartScripts(void* value)
@@ -5874,12 +5866,10 @@ void* BSTScatterTableDefaultKVStorage_QKey_WaitingOnQuestStartScripts(void* valu
 }
 
 // @f4 0x141352610
-namespace ns_BSTScatterTableEntry_QKey_WaitingOnProcessEventScripts {
 void* BSTScatterTableEntry_QKey_WaitingOnProcessEventScripts(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_WaitingOnProcessEventScripts
 
 // @f4 0x141352620
 void* BSTScatterTableEntry_QKey_WaitingOnQuestStageItemScripts(void* value)
@@ -5888,12 +5878,10 @@ void* BSTScatterTableEntry_QKey_WaitingOnQuestStageItemScripts(void* value)
 }
 
 // @f4 0x141352630
-namespace ns_BSTScatterTableEntry_QKey_WaitingOnQuestStageScripts {
 void* BSTScatterTableEntry_QKey_WaitingOnQuestStageScripts(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_WaitingOnQuestStageScripts
 
 // @f4 0x141352640
 void* BSTScatterTableEntry_QKey_WaitingOnQuestStartScripts(void* value)
@@ -6022,12 +6010,10 @@ unsigned int BSTScatterTableBase_QSizeImpl_uint_bool(const Record* record)
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_uint_bool
 
 // @f4 0x1413526f0
-namespace ns_GameScript_WriteIntMapFunctor_QSuccess_WaitingOnProcessEventScripts {
 unsigned char GameScript_WriteIntMapFunctor_QSuccess_WaitingOnProcessEventScripts(const unsigned char* value)
 {
     return *value;
 }
-}   // namespace ns_GameScript_WriteIntMapFunctor_QSuccess_WaitingOnProcessEventScripts
 
 // @f4 0x141352700
 unsigned char GameScript_WriteIntMapFunctor_QSuccess_WaitingOnQuestStageItemScripts(const unsigned char* value)
@@ -6036,12 +6022,10 @@ unsigned char GameScript_WriteIntMapFunctor_QSuccess_WaitingOnQuestStageItemScri
 }
 
 // @f4 0x141352710
-namespace ns_GameScript_WriteIntMapFunctor_QSuccess_WaitingOnQuestStageScripts {
 unsigned char GameScript_WriteIntMapFunctor_QSuccess_WaitingOnQuestStageScripts(const unsigned char* value)
 {
     return *value;
 }
-}   // namespace ns_GameScript_WriteIntMapFunctor_QSuccess_WaitingOnQuestStageScripts
 
 // @f4 0x141352720
 unsigned char GameScript_WriteIntMapFunctor_QSuccess_WaitingOnQuestStartScripts(const unsigned char* value)
@@ -6050,12 +6034,10 @@ unsigned char GameScript_WriteIntMapFunctor_QSuccess_WaitingOnQuestStartScripts(
 }
 
 // @f4 0x141352730
-namespace ns_GameScript_SaveItemsDoneFunctor_QSuccess {
 unsigned char GameScript_SaveItemsDoneFunctor_QSuccess(const unsigned char* value)
 {
     return *value;
 }
-}   // namespace ns_GameScript_SaveItemsDoneFunctor_QSuccess
 
 // @f4 0x141352740
 unsigned char GameScript_WriteScriptsWithStageFunctor_QSuccess(const unsigned char* value)
@@ -7270,7 +7252,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_8
 
 // @f4 0x142ad41c0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptQuestCallbackMgr {
 extern unsigned char EmptyIdentifierSC_BGSGameScriptQuestCallbackMgr[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -7278,7 +7259,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptQuestCallbackMgr()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGameScriptQuestCallbackMgr, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptQuestCallbackMgr
 
 // @f4 0x142ad41d0
 namespace ns_init_GameScript_OnAliasShutdownEventC {
@@ -7456,12 +7436,10 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScri
 }
 
 // @f4 0x142bf7910
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptQuestCallbackMgr {
 // Does nothing (an empty override or callback).
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptQuestCallbackMgr()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptQuestCallbackMgr
 
 // @f4 0x142bf7920
 namespace ns_atexit_GameScript_OnAliasShutdownEventC {

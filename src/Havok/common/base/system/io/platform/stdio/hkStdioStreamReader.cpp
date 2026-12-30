@@ -78,7 +78,6 @@ int hkStdioStreamReader::read(void* buf, int nbytes)
 }
 
 // @f4 0x141896d30
-namespace ns_hkStdioStreamReader_isOk {
 struct Object;
 struct Object2;
 
@@ -99,7 +98,6 @@ Object2* hkStdioStreamReader_isOk(Object* apArg1, Object2* apArg2)
     apArg2->m0 = apArg1->m18;
     return apArg2;
 }
-}   // namespace ns_hkStdioStreamReader_isOk
 
 // @f4 0x141896d40
 struct Stream

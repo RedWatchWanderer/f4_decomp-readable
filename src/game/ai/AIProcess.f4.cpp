@@ -3144,7 +3144,6 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* apActor, GuardActorPack
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140e330d0
-namespace ns_TESObjectREFR_ForEachInteraction_lambda_643ddb6f {
 // TESObjectREFR_ForEachInteraction_lambda_643ddb6f: finds the holder for a key (TESObjectREFR_GetInteractionExtra) and, when there is one, hands the value to its table
 // (BSTArray_ForEach_lambda_643ddb6f) under the global spin lock in ExtraInteraction_Lock. The shared BSSpinLock (scoped lock and unlock after
 // CommonLibF4's BSAutoLock); the holder and its table are private stand-ins in own words.
@@ -3208,7 +3207,6 @@ void TESObjectREFR_ForEachInteraction_lambda_643ddb6f(void* key, void* value)
         holder->InteractionsA.BSTArray_ForEach_lambda_643ddb6f(value);
     }
 }
-}   // namespace ns_TESObjectREFR_ForEachInteraction_lambda_643ddb6f
 
 // @f4 0x140e33140
 namespace ns_TESObjectREFR_ForEachInventoryItem_AIProcessPriv_AddIfHelper {

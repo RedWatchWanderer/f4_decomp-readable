@@ -579,7 +579,6 @@ void BSPathingLocation_dtor(char* object)
 }   // namespace ns_BSPathingLocation_dtor
 
 // @f4 0x1424891f0
-namespace ns_BSPathingLocation_operator_assign {
 struct Object {
     virtual void unk00(int flags) = 0;
 
@@ -623,7 +622,6 @@ CopyableRecord* BSPathingLocation_operator_assign(CopyableRecord* dest, const Co
     dest->unk2b = src->unk2b;
     return dest;
 }
-}   // namespace ns_BSPathingLocation_operator_assign
 
 // @f4 0x142489280
 namespace ns_BSPathingLocation_SetNavMeshInfo {

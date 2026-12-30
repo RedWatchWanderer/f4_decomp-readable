@@ -408,7 +408,6 @@ void NpJacobianBuilder_buildJacobianFromLinSoftAtom(const hkpLinSoftConstraintAt
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_NpJacobianBuilder_setupStabilizationFromAtom {
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
@@ -497,7 +496,6 @@ void hkpSetupStabilizationAtom::setupStabilizationFromAtom(const NpSetupStabiliz
     maxAngularImpulse.setMin(maxOmega / maxInvInertiaAB, hkSimdReal::fromFloat(atom.m_maxAngularImpulse));
     maxLinearImpulse.setMin(maxOmega / maxInvArmTimesInertia, hkSimdReal::fromFloat(atom.m_maxLinearImpulse));
 }
-}   // namespace ns_NpJacobianBuilder_setupStabilizationFromAtom
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

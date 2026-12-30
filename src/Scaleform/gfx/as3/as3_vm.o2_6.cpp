@@ -3139,7 +3139,6 @@ bool Scaleform_GFx_DisplayObjectBase_PointTestLocal()
 }
 
 // @f4 0x1420be500
-namespace ns_Scaleform_GFx_AS3_ShapeObject_PointTestLocal {
 struct ShapeBaseCharacterDef
 {
     virtual void unk00();
@@ -3170,7 +3169,6 @@ bool Scaleform_GFx_AS3_ShapeObject_PointTestLocal(ShapeObject* self, void* arg, 
     }
     return self->pDef->unk30(arg, flag & 1, self);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ShapeObject_PointTestLocal
 
 // @f4 0x1420be670
 namespace ns_Scaleform_ArrayBase_Pop_uint64 {

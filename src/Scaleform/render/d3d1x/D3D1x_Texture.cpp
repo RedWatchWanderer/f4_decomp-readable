@@ -2038,14 +2038,12 @@ void* Texture::GetManager()
 }   // namespace ns_Scaleform_Render_D3D1x_Texture_GetManager
 
 // @f4 0x142143b60
-namespace ns_Scaleform_ArrayConstPolicy_8_8_0_GetMinCapacity {
 // Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
 // a constant accessor returning 8.
 int Scaleform_ArrayConstPolicy_8_8_0_GetMinCapacity()
 {
     return 8;
 }
-}   // namespace ns_Scaleform_ArrayConstPolicy_8_8_0_GetMinCapacity
 
 // @f4 0x142143b70
 namespace ns_Scaleform_Render_Texture_GetPlaneCount {
@@ -3696,13 +3694,11 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_D3D1x_Texture_Update
 
 // @f4 0x142145500
-namespace ns_Scaleform_Render_Texture_UpdateRenderTargetData {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_Texture_UpdateRenderTargetData()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Render_Texture_UpdateRenderTargetData
 
 // @f4 0x142145510
 namespace ns_Scaleform_Render_Texture_UpdateStagingData {

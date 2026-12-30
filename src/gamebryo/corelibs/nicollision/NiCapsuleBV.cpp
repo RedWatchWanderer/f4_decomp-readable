@@ -331,7 +331,6 @@ bool NiCapsuleBV::NiCapsuleBV_operator_eq(const NiBoundingVolume& volume) const
 }   // namespace ns_NiCapsuleBV_operator_eq
 
 // @f4 0x141becf70
-namespace ns_NiCapsuleBV_operator_ne {
 class Object {
 public:
     virtual void Slot00();
@@ -351,7 +350,6 @@ bool NiCapsuleBV_operator_ne(Object* object)
 {
     return !object->Slot09();
 }
-}   // namespace ns_NiCapsuleBV_operator_ne
 
 // @f4 0x141bedfa0
 namespace ns_NiCapsuleBV_ctor {

@@ -60,7 +60,6 @@ bool HolderStub::PatrolPackage_lambda_3763db3e_operator_call(void **item)
 }
 
 // @f4 0x140f573e0
-namespace ns_PatrolPackage_lambda_3917b636_ctor {
 // PatrolPackage_lambda_3917b636_ctor: copy dword from arg2 to arg1, return arg1.
 // src: reasoned â€” load/store/return-this shape (L42).
 struct Self { int value; };
@@ -68,7 +67,6 @@ Self* PatrolPackage_lambda_3917b636_ctor(Self* self, Self* other) {
     self->value = other->value;
     return self;
 }
-}   // namespace ns_PatrolPackage_lambda_3917b636_ctor
 
 // @f4 0x140f573f0
 namespace ns_PatrolPackage_lambda_3917b636_operator_call {

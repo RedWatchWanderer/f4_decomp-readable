@@ -570,7 +570,6 @@ uint64_t QueuedNamedFile_dtor(uint64_t self)
 }
 
 // @f4 0x141ca8220
-namespace ns_QueuedNamedFile_GetDescription {
 // QueuedNamedFile, virtual function slot 1.  src: RTTI
 class QueuedNamedFile {
 public:
@@ -590,7 +589,6 @@ bool QueuedNamedFile::GetName(char* aDest, uint32_t aBufferSize)
     strncpy_s(aDest, (size_t)aBufferSize + 1, name, aBufferSize);
     return named;
 }
-}   // namespace ns_QueuedNamedFile_GetDescription
 
 // @f4 0x141ca82d0
 namespace ns_BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_ctor {
@@ -996,7 +994,6 @@ template void BSTArray<NiPointer<QueuedFile>, BSTSmallArrayHeapAllocator<40> >::
 }   // namespace ns_BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Clear
 
 // @f4 0x141ca86f0
-namespace ns_BSTArray_DestructItems_QueuedFile {
 struct RefCountedObject
 {
     virtual void unk00(int flags) = 0;
@@ -1027,7 +1024,6 @@ void BSTArray_DestructItems_QueuedFile(RefHandleArray* array, uint32_t startInde
             object->unk00(1);
     }
 }
-}   // namespace ns_BSTArray_DestructItems_QueuedFile
 
 // @f4 0x141ca87c0
 namespace ns_QueuedFile_SetParent {

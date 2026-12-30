@@ -5223,7 +5223,6 @@ void Scaleform_Render_ContextImpl_Context_ShutdownRendering(int64_t self)
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_ShutdownRendering
 
 // @f4 0x142141140
-namespace ns_Scaleform_Render_ContextImpl_Entry_addToPropagateImpl {
 // src: PC_PDB_2019 0x142141140
 struct PropNode
 {
@@ -5256,7 +5255,6 @@ void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(void* self)
     (*slot)->next = node;
     *slot = node;
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_Entry_addToPropagateImpl
 
 // @f4 0x142141170
 unsigned int Scaleform_Render_ContextImpl_Entry_badRenderData() { return 0xbad; }

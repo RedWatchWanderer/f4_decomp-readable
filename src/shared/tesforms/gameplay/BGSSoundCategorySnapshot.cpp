@@ -1621,12 +1621,10 @@ void BSTScatterTableKernel_NoOpFunctor_BGSSoundCategory_float()
 }
 
 // @f4 0x1402da8a0
-namespace ns_BGSSoundCategorySnapshot_CategoryMapTESFileHelper_QCategoryAsForm {
 // Reads the 32-bit value the argument points to.
 int BGSSoundCategorySnapshot_CategoryMapTESFileHelper_QCategoryAsForm(int* value) {
     return *value;
 }
-}   // namespace ns_BGSSoundCategorySnapshot_CategoryMapTESFileHelper_QCategoryAsForm
 
 // @f4 0x1402da8b0
 // Returns the object itself.

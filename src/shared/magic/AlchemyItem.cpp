@@ -1297,22 +1297,18 @@ int TESBoundObject_CreateInstanceData()
 }
 
 // @f4 0x14006ac40
-namespace ns_TESObject_DecRef {
 // Reports failure: the call always yields zero.
 int TESObject_DecRef()
 {
     return 0;
 }
-}   // namespace ns_TESObject_DecRef
 
 // @f4 0x14006ac50
-namespace ns_TESBoundObject_GetBaseInstanceData {
 // Returns zero.
 int TESBoundObject_GetBaseInstanceData()
 {
     return 0;
 }
-}   // namespace ns_TESBoundObject_GetBaseInstanceData
 
 // @f4 0x14006ac60
 class AlchemyItem;
@@ -1323,13 +1319,11 @@ unsigned int AlchemyItem_GetCastingType(const AlchemyItem*)
 }
 
 // @f4 0x14006ac70
-namespace ns_MagicItem_GetChargeTime {
 // Returns a zero-valued option or vector component.
 float MagicItem_GetChargeTime()
 {
     return 0.0f;
 }
-}   // namespace ns_MagicItem_GetChargeTime
 
 // @f4 0x14006ac80
 namespace ns_AlchemyItem_GetChunkID {
@@ -1600,22 +1594,18 @@ bool TESForm::GetKnown() const
 }   // namespace ns_TESForm_GetKnown
 
 // @f4 0x14006adc0
-namespace ns_TESTexture_GetMaxAllowedSize {
 // Returns zero.
 int TESTexture_GetMaxAllowedSize()
 {
     return 0;
 }
-}   // namespace ns_TESTexture_GetMaxAllowedSize
 
 // @f4 0x14006add0
-namespace ns_MagicItem_GetMaxEffectCount {
 // Returns zero.
 int MagicItem_GetMaxEffectCount()
 {
     return 0;
 }
-}   // namespace ns_MagicItem_GetMaxEffectCount
 
 // @f4 0x14006ade0
 namespace ns_TESForm_GetMustUpdate {
@@ -1824,13 +1814,11 @@ bool TESForm_GetRandomAnim(const TESForm* self)
 }   // namespace ns_TESForm_GetRandomAnim
 
 // @f4 0x14006aea0
-namespace ns_TESObject_GetRefCount {
 // Returns zero.
 int TESObject_GetRefCount()
 {
     return 0;
 }
-}   // namespace ns_TESObject_GetRefCount
 
 // @f4 0x14006aeb0
 namespace ns_TESForm_GetSavedFormType {
@@ -1856,21 +1844,17 @@ unsigned int AlchemyItem_GetSpellType(const AlchemyItem*)
 }
 
 // @f4 0x14006aed0
-namespace ns_TESObject_GetWaterType {
 // Returns zero.
 int TESObject_GetWaterType()
 {
     return 0;
 }
-}   // namespace ns_TESObject_GetWaterType
 
 // @f4 0x14006aee0
-namespace ns_TESBoundObject_HandleRemoveItemFromContainer {
 // Does nothing (an empty override or callback).
 void TESBoundObject_HandleRemoveItemFromContainer()
 {
 }
-}   // namespace ns_TESBoundObject_HandleRemoveItemFromContainer
 
 // @f4 0x14006aef0
 // Returns zero.
@@ -1880,7 +1864,6 @@ int TESObject_IncRef()
 }
 
 // @f4 0x14006af00
-namespace ns_AlchemyItem_Data_Initialize {
 struct HandleSlot {
     int32_t index;
     uint32_t count;
@@ -1900,7 +1883,6 @@ void HandleSlot::Reset()
     flags = 0;
     next = 0;
 }
-}   // namespace ns_AlchemyItem_Data_Initialize
 
 // @f4 0x14006af20
 namespace ns_MagicItem_Data_Initialize {
@@ -1941,22 +1923,18 @@ bool MagicItem_IsAutoCalc(uint8_t* self)
 }   // namespace ns_MagicItem_IsAutoCalc
 
 // @f4 0x14006af50
-namespace ns_TESObject_IsBoundAnimObject {
 // Always false (a trivial override).
 bool TESObject_IsBoundAnimObject()
 {
     return false;
 }
-}   // namespace ns_TESObject_IsBoundAnimObject
 
 // @f4 0x14006af60
-namespace ns_TESBoundObject_IsBoundObject {
 // Always true (a trivial override).
 bool TESBoundObject_IsBoundObject()
 {
     return true;
 }
-}   // namespace ns_TESBoundObject_IsBoundObject
 
 // @f4 0x14006af70
 struct S {
@@ -1976,7 +1954,6 @@ fail:
 }
 
 // @f4 0x14006af90
-namespace ns_MagicItem_IsFlagSet {
 // src: reasoned bounds-checked lookup of one of 32 virtual property flags.
 bool HasIndexedVirtualFlag(void *object, uint32_t index) {
   typedef const uint8_t *(*Query)(void *);
@@ -1987,7 +1964,6 @@ bool HasIndexedVirtualFlag(void *object, uint32_t index) {
     return true;
   return false;
 }
-}   // namespace ns_MagicItem_IsFlagSet
 
 // @f4 0x14006afc0
 namespace ns_AlchemyItem_IsFood {
@@ -2007,13 +1983,11 @@ fail:
 }   // namespace ns_AlchemyItem_IsFood
 
 // @f4 0x14006b000
-namespace ns_TESForm_IsFormTypeChild {
 // Always false (a trivial override).
 bool TESForm_IsFormTypeChild()
 {
     return false;
 }
-}   // namespace ns_TESForm_IsFormTypeChild
 
 // @f4 0x14006b010
 // Always false (a trivial override).
@@ -2030,13 +2004,11 @@ bool TESForm_IsHeadtrackMarker()
 }
 
 // @f4 0x14006b030
-namespace ns_MagicItem_IsMagicItem {
 // Always true (a trivial override).
 bool MagicItem_IsMagicItem()
 {
     return true;
 }
-}   // namespace ns_MagicItem_IsMagicItem
 
 // @f4 0x14006b040
 namespace ns_AlchemyItem_IsMedicine {
@@ -2062,13 +2034,11 @@ uint32_t AlchemyItem_IsMedicine(AlchemyItem* self)
 }   // namespace ns_AlchemyItem_IsMedicine
 
 // @f4 0x14006b060
-namespace ns_TESObject_IsObject {
 // Always true (a trivial override).
 bool TESObject_IsObject()
 {
     return true;
 }
-}   // namespace ns_TESObject_IsObject
 
 // @f4 0x14006b070
 namespace ns_AlchemyItem_IsPoison {
@@ -2220,22 +2190,18 @@ int TESForm_IsReference_AlchemyItem()
 }
 
 // @f4 0x14006b0a0
-namespace ns_TESForm_IsReference_AlchemyItem_2 {
 // Returns zero.
 int TESForm_IsReference_AlchemyItem_2()
 {
     return 0;
 }
-}   // namespace ns_TESForm_IsReference_AlchemyItem_2
 
 // @f4 0x14006b0b0
-namespace ns_TESForm_IsWater {
 // Always false (a trivial override).
 bool TESForm_IsWater()
 {
     return false;
 }
-}   // namespace ns_TESForm_IsWater
 
 // @f4 0x14006b0c0
 namespace ns_AlchemyItem_Data_LoadAddictionName {
@@ -2257,7 +2223,6 @@ void Data::LoadAddictionName()
 }   // namespace ns_AlchemyItem_Data_LoadAddictionName
 
 // @f4 0x14006b0d0
-namespace ns_TESForm_LoadEdit {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -2278,7 +2243,6 @@ void TESForm_LoadEdit(__int64 self)
     ((vc0*)((__int64)(self)))->s9();
     return;
 }
-}   // namespace ns_TESForm_LoadEdit
 
 // @f4 0x14006b0e0
 // Always true (a trivial override).
@@ -2306,12 +2270,10 @@ void* TESForm_LoopingActivate(AlchemyItem* self, TESObjectREFR* a, TESObjectREFR
 }   // namespace ns_TESForm_LoopingActivate
 
 // @f4 0x14006b120
-namespace ns_TESBoundObject_OnCheckModels {
 // Does nothing (an empty override or callback).
 void TESBoundObject_OnCheckModels()
 {
 }
-}   // namespace ns_TESBoundObject_OnCheckModels
 
 // @f4 0x14006b130
 // Does nothing (an empty override or callback).
@@ -2320,20 +2282,16 @@ void TESBoundObject_OnCopyReference()
 }
 
 // @f4 0x14006b140
-namespace ns_TESBoundObject_OnFinishScale {
 // Does nothing (an empty override or callback).
 void TESBoundObject_OnFinishScale()
 {
 }
-}   // namespace ns_TESBoundObject_OnFinishScale
 
 // @f4 0x14006b150
-namespace ns_TESBoundObject_OnRemove3D {
 // Does nothing (an empty override or callback).
 void TESBoundObject_OnRemove3D()
 {
 }
-}   // namespace ns_TESBoundObject_OnRemove3D
 
 // @f4 0x14006b160
 namespace ns_ActorValue_QALCHEMY {
@@ -2529,29 +2487,23 @@ bool TESForm_QIsLODLandObject()
 }
 
 // @f4 0x14006b360
-namespace ns_TESBoundObject_QSupportsCountPerInstance {
 // Always false (a trivial override).
 bool TESBoundObject_QSupportsCountPerInstance()
 {
     return false;
 }
-}   // namespace ns_TESBoundObject_QSupportsCountPerInstance
 
 // @f4 0x14006b370
-namespace ns_TESForm_SaveObjectBound {
 // Does nothing (an empty override or callback).
 void TESForm_SaveObjectBound()
 {
 }
-}   // namespace ns_TESForm_SaveObjectBound
 
 // @f4 0x14006b380
-namespace ns_TESForm_SavePreviewTransform {
 // Does nothing (an empty override or callback).
 void TESForm_SavePreviewTransform()
 {
 }
-}   // namespace ns_TESForm_SavePreviewTransform
 
 // @f4 0x14006b390
 namespace ns_AlchemyItem_SetAddictionItem {
@@ -2623,31 +2575,25 @@ void Data::SetConsumptionSound(BGSSoundDescriptorForm* value) {
 }   // namespace ns_AlchemyItem_Data_SetConsumptionSound
 
 // @f4 0x14006b3f0
-namespace ns_MagicItem_Data_SetCostOverride {
 // Writes a 32-bit value through the given pointer.
 void MagicItem_Data_SetCostOverride(int* target, int value)
 {
     *target = value;
 }
-}   // namespace ns_MagicItem_Data_SetCostOverride
 
 // @f4 0x14006b400
-namespace ns_BGSEquipType_SetEquipSlot {
 
 void BGSEquipType_SetEquipSlot(BGSEquipType* self, BGSEquipSlot* value)
 {
     self->pEquipSlot = value;
 }
-}   // namespace ns_BGSEquipType_SetEquipSlot
 
 // @f4 0x14006b410
-namespace ns_MagicItem_Data_SetFlags {
 // Stores a 32-bit value in the field after the first one in the object.
 void MagicItem_Data_SetFlags(int* object, unsigned int value)
 {
     object[1] = value;
 }
-}   // namespace ns_MagicItem_Data_SetFlags
 
 // @f4 0x14006b420
 // Always true (a trivial override).
@@ -2670,12 +2616,10 @@ void BGSModelMaterialSwap::SetMaterialSwapForm(BGSMaterialSwap* value) {
 }
 
 // @f4 0x14006b450
-namespace ns_TESBoundObject_SetObjectVoiceType {
 // Does nothing (an empty override or callback).
 void TESBoundObject_SetObjectVoiceType()
 {
 }
-}   // namespace ns_TESBoundObject_SetObjectVoiceType
 
 // @f4 0x14006b460
 

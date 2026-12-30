@@ -384,7 +384,6 @@ uint32_t NiBSplineFloatInterpolator_GetDegree(void* self, uint16_t channel)
 }
 
 // @f4 0x141c38a70
-namespace ns_NiBSplineFloatInterpolator_GetChannelPosed {
 
 bool NiBSplineFloatInterpolator_GetChannelPosed(NiBSplineFloatInterpolator* object, uint16_t index)
 {
@@ -393,7 +392,6 @@ bool NiBSplineFloatInterpolator_GetChannelPosed(NiBSplineFloatInterpolator* obje
         return object->GetControlPointCount(expectedIndex) == expectedIndex;
     return false;
 }
-}   // namespace ns_NiBSplineFloatInterpolator_GetChannelPosed
 
 // @f4 0x141c38ab0
 namespace ns_NiBSplineFloatInterpolator_GetControlHandle {

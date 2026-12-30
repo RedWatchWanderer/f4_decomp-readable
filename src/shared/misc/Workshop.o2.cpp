@@ -492,13 +492,11 @@ S* Workshop_IsLocationValidPrimitiveVisitor_ctor(S* self, S* src)
 }   // namespace ns_Workshop_IsLocationValidPrimitiveVisitor_ctor
 
 // @f4 0x140236050
-namespace ns_Workshop_ItemScrappedEvent_ctor {
 // Returns the object it is given, unchanged.
 void* Workshop_ItemScrappedEvent_ctor(void* object)
 {
     return object;
 }
-}   // namespace ns_Workshop_ItemScrappedEvent_ctor
 
 // @f4 0x140236060
 namespace ns_BSTObjectArena_Iterator_ctor_TESObjectREFR_Page {
@@ -4435,7 +4433,6 @@ void std_Func_class_dtor_GridConnection(OwnerBlock239D* self)
 }   // namespace ns_std_Func_class_dtor_GridConnection
 
 // @f4 0x140239e50
-namespace ns_std_function_dtor_GridAdjacencyMapNode {
 struct ObjectStub
 {
     void *unk00;
@@ -4461,7 +4458,6 @@ void ObjectStub::std_function_dtor_GridAdjacencyMapNode()
         this->ref = 0;
     }
 }
-}   // namespace ns_std_function_dtor_GridAdjacencyMapNode
 
 // @f4 0x140239ea0
 namespace ns_std_function_dtor_GridConnection {
@@ -6250,7 +6246,6 @@ void** BSTSmartPointer_operator_assign_Workshop_2(void** self, long* rhs) {
 }   // namespace ns_BSTSmartPointer_operator_assign_Workshop_2
 
 // @f4 0x14023b540
-namespace ns_hkRefPtr_hknpPhysicsSystemData_operator_assign_Workshop {
 void hkRefPtr_hknpPhysicsSystemData_operator_assign_Workshop(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -6274,7 +6269,6 @@ void hkRefPtr_hknpPhysicsSystemData_operator_assign_Workshop(SharedObject** slot
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hknpPhysicsSystemData_operator_assign_Workshop
 
 // @f4 0x14023b5d0
 namespace ns_Workshop_GroundInfo_operator_assign {
@@ -6724,7 +6718,6 @@ uint32_t CollectFunctor::BSTSetBase_SetForEachConstShimFunctor_lambda_b5d9fab4_o
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_b5d9fab4_operator_call
 
 // @f4 0x14023c800
-namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_e509066e_operator_call {
 // BSTScrapSet_SetForEachConstShimFunctor_lambda_e509066e_operator_call: form visitor: records the form id of every form the owner accepts. Always
 // continues.
 
@@ -6764,7 +6757,6 @@ unsigned int FormIDCollector::BSTScrapSet_SetForEachConstShimFunctor_lambda_e509
     }
     return 1;
 }
-}   // namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_e509066e_operator_call
 
 // @f4 0x14023c880
 namespace ns_std_Func_class_operator_call_GridAdjacencyMapNode {
@@ -9656,7 +9648,6 @@ uint32_t BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_Workshop_2
 }   // namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_Workshop_2
 
 // @f4 0x14023eff0
-namespace ns_BSTObjectArena_Add_PowerUtils {
 uint64_t BSTObjectArena_Reserve_PowerUtils();
 
 uint32_t BSTObjectArena_Add_PowerUtils(uint64_t self, uint64_t arElem)
@@ -9675,7 +9666,6 @@ uint32_t BSTObjectArena_Add_PowerUtils(uint64_t self, uint64_t arElem)
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x38);
     return (value2 - 1);
 }
-}   // namespace ns_BSTObjectArena_Add_PowerUtils
 
 // @f4 0x14023f030
 namespace ns_BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Add_Workshop {
@@ -12405,12 +12395,10 @@ void BSTArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140241c40
-namespace ns_BSTArray_bhkNPCollisionObject_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_bhkNPCollisionObject_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_bhkNPCollisionObject_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140241c50
 // Does nothing (an empty override or callback).
@@ -12449,12 +12437,10 @@ void BSTArray_DestructItems_TESForm()
 }
 
 // @f4 0x140241ca0
-namespace ns_BSTArray_PowerUtils_GridConnection_BSScrapArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_PowerUtils_GridConnection_BSScrapArrayAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_PowerUtils_GridConnection_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x140241cb0
 // Does nothing (an empty override or callback).
@@ -13420,7 +13406,6 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_PowerUtils_GridConnection(HashTable
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_PowerUtils_GridConnection
 
 // @f4 0x1402439c0
-namespace ns_bhkCollisionFilter_GetNewSystemGroup {
 struct Counter
 {
     unsigned __int64 field00, field08, field10;
@@ -13437,7 +13422,6 @@ unsigned __int64 AdvanceIdentifier(Counter* counter)
     counter->next = next;
     return next;
 }
-}   // namespace ns_bhkCollisionFilter_GetNewSystemGroup
 
 // @f4 0x1402439e0
 namespace ns_PowerUtils_GridAdjacencyMapNode_GetObjectReference {

@@ -142,7 +142,6 @@ float hknpVehicleDefaultTransmission_calcMainTransmittedTorque(hknpVehicleDefaul
 }   // namespace ns_hknpVehicleDefaultTransmission_calcMainTransmittedTorque
 
 // @f4 0x141f96e20
-namespace ns_hknpVehicleDefaultTransmission_calcIsReversing {
 struct FlagHolder {
     uint8_t unk00[0xf4];
     uint8_t flag;
@@ -168,7 +167,6 @@ uint8_t* hknpVehicleDefaultTransmission_calcIsReversing(uint8_t* unused, uint8_t
     *out = 1;
     return out;
 }
-}   // namespace ns_hknpVehicleDefaultTransmission_calcIsReversing
 
 // @f4 0x141f96e50
 namespace ns_hknpVehicleDefaultTransmission_updateCurrentGear {

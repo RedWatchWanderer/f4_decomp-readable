@@ -1838,13 +1838,11 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSFixedString_char(void* r
 }
 
 // @f4 0x141bc2170
-namespace ns_BSTScatterTableKernel_HashToIndex_BSFixedString_NiAVObject {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BSFixedString_NiAVObject(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BSFixedString_NiAVObject
 
 // @f4 0x141bc2180
 namespace ns_BSTScatterTableKernel_HashToIndex_BSFixedString_char {
@@ -2531,12 +2529,10 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_char_BSTScatterTableHeapAllocat
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_char_BSTScatterTableHeapAllocator
 
 // @f4 0x141bc2a90
-namespace ns_NiDefaultAVObjectPalette_SetScene {
 
 void NiDefaultAVObjectPalette_SetScene(NiDefaultAVObjectPalette* self, NiAVObject* value) {
     self->m_pkScene = value;
 }
-}   // namespace ns_NiDefaultAVObjectPalette_SetScene
 
 // @f4 0x141bc2aa0
 namespace ns_BSTScatterTableKernel_SetTableCounters_NiAVObject {

@@ -4411,7 +4411,6 @@ AddPackagesToListFunc* AddPackagesToListFunc_ctor(AddPackagesToListFunc* self, v
 }   // namespace ns_AddPackagesToListFunc_ctor
 
 // @f4 0x140de1be0
-namespace ns_AliasAddPackagesToListFunc_ctor {
 extern char AliasAddPackagesToListFunc_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -4423,7 +4422,6 @@ char* AliasAddPackagesToListFunc_ctor(char* self, char* arListA, char* arCurrent
     *reinterpret_cast<uint8_t*>((self + 0x18)) = 0x0;
     return self;
 }
-}   // namespace ns_AliasAddPackagesToListFunc_ctor
 
 // @f4 0x140de1c00
 struct PointerAtStart {
@@ -4996,7 +4994,6 @@ IdleMovementData::IdleMovementData()
 }   // namespace ns_IdleMovementData_ctor_Actor
 
 // @f4 0x140de2730
-namespace ns_IdleResultMovementData_ctor_Actor {
 void IdleMovementData_ctor_Actor(char*);
 void BSFixedString_ctor(char*);
 
@@ -5008,7 +5005,6 @@ char* IdleResultMovementData_ctor_Actor(char* self)
     *reinterpret_cast<uint32_t*>((self + 0xD8)) = 0x0;
     return self;
 }
-}   // namespace ns_IdleResultMovementData_ctor_Actor
 
 // @f4 0x140de27c0
 namespace ns_MovementHandlerOutputDataLargeDelta_ctor {
@@ -7432,7 +7428,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_Actor(
 }   // namespace ns_BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_Actor
 
 // @f4 0x140de5070
-namespace ns_NiPointer_BSShaderTextureSet_operator_assign_Actor {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -7466,7 +7461,6 @@ RefCell42a* NiPointer_BSShaderTextureSet_operator_assign_Actor(RefCell42a* self,
 
     return self;
 }
-}   // namespace ns_NiPointer_BSShaderTextureSet_operator_assign_Actor
 
 // @f4 0x140de5890
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_CombatPathMovementMessage {
@@ -8164,7 +8158,6 @@ __int64 __fastcall EquipActorOutfitItemsFunctor_operator_call_BSTTuple(
 }   // namespace ns_EquipActorOutfitItemsFunctor_operator_call_BSTTuple
 
 // @f4 0x140de5f50
-namespace ns_EquipActorOutfitItemsFunctor_operator_call_BGSInventoryItem {
 void TESObjectREFR_HandleOutfitItemsFunctor_operator_call();
 
 void EquipActorOutfitItemsFunctor_operator_call_BGSInventoryItem(void)
@@ -8172,7 +8165,6 @@ void EquipActorOutfitItemsFunctor_operator_call_BGSInventoryItem(void)
     TESObjectREFR_HandleOutfitItemsFunctor_operator_call();
     return;
 }
-}   // namespace ns_EquipActorOutfitItemsFunctor_operator_call_BGSInventoryItem
 
 // @f4 0x140de5f60
 namespace ns_FindActorsToRespondToCrimeinHighListVisitor_operator_call {
@@ -9255,7 +9247,6 @@ extern "C" uint8_t SaveGameMagicCasterVisitor_operator_call(Cls* self, int bit)
 }   // namespace ns_SaveGameMagicCasterVisitor_operator_call
 
 // @f4 0x140de6b70
-namespace ns_SetSubGraphFloatVariableFunctor_operator_call {
 void BSAnimationGraphManager_ForEachAnimationGraph_float(void*, void*);
 
 int SetSubGraphFloatVariableFunctor_operator_call(void* apArg1, void* apArg2)
@@ -9263,7 +9254,6 @@ int SetSubGraphFloatVariableFunctor_operator_call(void* apArg1, void* apArg2)
     BSAnimationGraphManager_ForEachAnimationGraph_float(apArg2, apArg1);
     return 1;
 }
-}   // namespace ns_SetSubGraphFloatVariableFunctor_operator_call
 
 // @f4 0x140de6b90
 namespace ns_UnequipObjectFunctor_operator_call {
@@ -12035,12 +12025,10 @@ void BSTValueEventSource_PlayerCommandTypeEvent_BroadcastEvent(StateBlock* self)
 }   // namespace ns_BSTValueEventSource_PlayerCommandTypeEvent_BroadcastEvent
 
 // @f4 0x140de9220
-namespace ns_Actor_CheckTempModifiers {
 // Does nothing (an empty override or callback).
 void Actor_CheckTempModifiers()
 {
 }
-}   // namespace ns_Actor_CheckTempModifiers
 
 // @f4 0x140de9230
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_24_Clear {
@@ -13432,12 +13420,10 @@ void BSTArray_DestructItems_AttachReference()
 }   // namespace ns_BSTArray_DestructItems_AttachReference
 
 // @f4 0x140dea420
-namespace ns_BSTArray_DestructItems_DisarmedEvent {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_DisarmedEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_DisarmedEvent
 
 // @f4 0x140dea430
 // Does nothing (an empty override or callback).
@@ -13476,12 +13462,10 @@ void BSTArray_DestructItems_bhkCharacterStateChangeEvent()
 }
 
 // @f4 0x140dea480
-namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_DestructItems
 
 // @f4 0x140dea490
 namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_DestructItems {

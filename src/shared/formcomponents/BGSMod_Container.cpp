@@ -3387,7 +3387,6 @@ BGSMod::Attachment::Mod* TESForm_DefaultFormIDResolver_BGSMod_Attachment_Mod_ope
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSMod_Attachment_Mod_operator_call
 
 // @f4 0x14004e010
-namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Add_BGSMod_Container {
 struct Outer { char pad[8]; void* data; uint32_t count; uint32_t f14; BSTArrayBase array; };
 uint32_t BSTArray_unsigned_int_BSScrapArrayAllocator_Add(Outer* self, uint32_t* value)
 {
@@ -3400,7 +3399,6 @@ uint32_t BSTArray_unsigned_int_BSScrapArrayAllocator_Add(Outer* self, uint32_t* 
     }
     return idx;
 }
-}   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Add_BGSMod_Container
 
 // @f4 0x14004e070
 namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_Add_BGSMod_Container {

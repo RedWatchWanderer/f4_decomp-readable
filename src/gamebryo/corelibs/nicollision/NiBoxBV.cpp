@@ -643,7 +643,6 @@ void NiSphereBV_dtor(void** apObject)
 }
 
 // @f4 0x141bec640
-namespace ns_NiBox_operator_assign {
 struct Arg1;
 struct Object;
 
@@ -704,7 +703,6 @@ Object* NiBox_operator_assign(Object* apThis, Arg1* apArg1)
 	apThis->u38 = apArg1->u38;
 	return apThis;
 }
-}   // namespace ns_NiBox_operator_assign
 
 // @f4 0x141bec6a0
 namespace ns_NiBoundingVolume_scalar_deleting_dtor {

@@ -2781,7 +2781,6 @@ void SampleBuffer::FlexExtSmoothTimeStepper_Push(float value)
 }
 
 // @f4 0x140270410
-namespace ns_CFilter_QNoCollision {
 struct CFilter
 {
     uint32_t CFilter_QNoCollision() const;
@@ -2795,7 +2794,6 @@ uint32_t CFilter::CFilter_QNoCollision() const
 {
     return flag;
 }
-}   // namespace ns_CFilter_QNoCollision
 
 // @f4 0x140270420
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_CachedShape {

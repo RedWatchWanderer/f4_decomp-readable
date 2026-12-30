@@ -227,13 +227,11 @@ unsigned char MovementPostUpdateArbiter_GetArbiterSaveType()
 }
 
 // @f4 0x142539480
-namespace ns_MovementPostUpdateArbiter_QClassArbiterSaveType {
 // Returns a small constant stage index.
 unsigned char MovementPostUpdateArbiter_QClassArbiterSaveType()
 {
     return 3;
 }
-}   // namespace ns_MovementPostUpdateArbiter_QClassArbiterSaveType
 
 // @f4 0x142539490
 namespace ns_MovementPostUpdateArbiter_RegisterWithController {
@@ -946,7 +944,6 @@ void AutoRegisterFactory_dtor(void* self)
 }
 
 // @f4 0x142539eb0
-namespace ns_AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -957,7 +954,6 @@ void AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_dtor(void* sel
 {
     *(void**)self = IBSTCreator_MovementArbiter_vftable;
 }
-}   // namespace ns_AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_dtor
 
 // @f4 0x142539ec0
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)

@@ -10772,7 +10772,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSShaderData_BSMaterialDB_8192_Righ
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSShaderData_BSMaterialDB_8192_RightLeft
 
 // @f4 0x140104dd0
-namespace ns_BSTIntrusiveRBTree_Rotate_BSShaderData_BSMaterialDB_8192_LeftRight {
 struct TaggedTreeNode {
     uintptr_t unknown00;
     uintptr_t unknown08;
@@ -10810,7 +10809,6 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
     pivot->parentAndColor &= colorMask;
     pivot->parentAndColor |= reinterpret_cast<uintptr_t>(parent);
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_BSShaderData_BSMaterialDB_8192_LeftRight
 
 // @f4 0x140104e40
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.

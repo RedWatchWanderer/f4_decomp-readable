@@ -2366,12 +2366,10 @@ void BSTScatterTableKernel_NoOpFunctor_NiGeometry()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiGeometry
 
 // @f4 0x141bc9630
-namespace ns_NiGeometry_QAlphaProperty {
 void *NiGeometry_QAlphaProperty(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<void *const *>(bytes + 0x120);
 }
-}   // namespace ns_NiGeometry_QAlphaProperty
 
 // @f4 0x141bc9640
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_NiGeometry_VertexDist_QKey {

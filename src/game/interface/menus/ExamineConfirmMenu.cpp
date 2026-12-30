@@ -1677,7 +1677,6 @@ void ExamineConfirmMenu_InitDataRepairFailure_dtor(char* self)
 }   // namespace ns_ExamineConfirmMenu_InitDataRepairFailure_dtor
 
 // @f4 0x140b16f38
-namespace ns_ExamineConfirmMenu_vector_deleting_dtor {
 struct ExamineConfirmMenuPrimaryBase {
     virtual ~ExamineConfirmMenuPrimaryBase();
     char pad[0x8];
@@ -1696,7 +1695,6 @@ void InstantiateVtable() {
 }
 
 template void InstantiateVtable<ExamineConfirmMenu>();
-}   // namespace ns_ExamineConfirmMenu_vector_deleting_dtor
 
 // @f4 0x140b16f50
 extern int MemoryManager_Instance_uiinitFence;

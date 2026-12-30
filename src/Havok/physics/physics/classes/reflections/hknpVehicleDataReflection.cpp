@@ -295,7 +295,6 @@ template class hkArrayBase<FlagByte>;
 }   // namespace ns_hkArrayBase_signed_char_clearAndDeallocate
 
 // @f4 0x141e07b80
-namespace ns_hkArrayBase_hknpVehicleData_WheelComponentParams_clearAndDeallocate {
 
 struct Buffer {
     void* data;
@@ -317,7 +316,6 @@ void hkArrayBase_hknpVehicleData_WheelComponentParams_clearAndDeallocate(Buffer*
     *countSlot = static_cast<int32_t>(0x80000000u);
     *dataSlot = 0;
 }
-}   // namespace ns_hkArrayBase_hknpVehicleData_WheelComponentParams_clearAndDeallocate
 
 // @f4 0x141e07bf0
 namespace ns_hkArray_signed_char_hkContainerHeapAllocator_clearAndDeallocate {

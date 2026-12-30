@@ -279,7 +279,6 @@ int MasterFilePathingStreamWriteToBuffer_GetType()
 }
 
 // @f4 0x14077c380
-namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_bool {
 
 bool MasterFilePathingStreamWriteToBuffer_DoWrite_bool(MasterFilePathingStreamWriteToBuffer* object, bool value)
 {
@@ -287,10 +286,8 @@ bool MasterFilePathingStreamWriteToBuffer_DoWrite_bool(MasterFilePathingStreamWr
     ++object->pPointer;
     return true;
 }
-}   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_bool
 
 // @f4 0x14077c3c0
-namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_char {
 
 bool MasterFilePathingStreamWriteToBuffer_DoWrite_char(MasterFilePathingStreamWriteToBuffer* object, char value)
 {
@@ -298,10 +295,8 @@ bool MasterFilePathingStreamWriteToBuffer_DoWrite_char(MasterFilePathingStreamWr
     ++object->pPointer;
     return true;
 }
-}   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_char
 
 // @f4 0x14077c400
-namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_uchar {
 
 bool MasterFilePathingStreamWriteToBuffer_DoWrite_uchar(MasterFilePathingStreamWriteToBuffer* object, uint8_t value)
 {
@@ -309,7 +304,6 @@ bool MasterFilePathingStreamWriteToBuffer_DoWrite_uchar(MasterFilePathingStreamW
     ++object->pPointer;
     return true;
 }
-}   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_uchar
 
 // @f4 0x14077c440
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_short {

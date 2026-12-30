@@ -865,7 +865,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbRadialSelectorGenerator_scalar_deleting_dtor
 
 // @f4 0x141f544a0
-namespace ns_hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_clearAndDeallocate {
 
 struct Buffer {
     void* data;
@@ -887,7 +886,6 @@ void hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_clearAndDeallocate(Buf
     *countSlot = static_cast<int32_t>(0x80000000u);
     *dataSlot = 0;
 }
-}   // namespace ns_hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_clearAndDeallocate
 
 // @f4 0x141f544f0
 namespace ns_hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_reserve {

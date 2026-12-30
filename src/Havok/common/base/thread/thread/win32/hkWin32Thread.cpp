@@ -33,7 +33,6 @@ void hkThread_dtor(void)
 }   // namespace ns_hkThread_dtor
 
 // @f4 0x14174e1d0
-namespace ns_hkThread_startThread {
 struct ThreadState
 {
     void* handle;
@@ -60,7 +59,6 @@ ThreadStatus* hkThread_startThread(ThreadState* state, ThreadStatus* status, LPT
     }
     return status;
 }
-}   // namespace ns_hkThread_startThread
 
 // @f4 0x14174e240
 namespace ns_hkThread_joinThread {

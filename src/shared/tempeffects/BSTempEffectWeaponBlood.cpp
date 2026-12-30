@@ -49,7 +49,6 @@ int BSTempEffectWeaponBlood_lambda_b4f61d57_operator_call(FlagHolder14b5* self, 
 }   // namespace ns_BSTempEffectWeaponBlood_lambda_b4f61d57_operator_call
 
 // @f4 0x140738e00
-namespace ns_BSTempEffectWeaponBlood_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -74,7 +73,6 @@ int BSTempEffectWeaponBlood_lambda_8070c6ed_operator_call(CheckAll* state, Unuse
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_BSTempEffectWeaponBlood_lambda_8070c6ed_operator_call
 
 // @f4 0x140738e40
 namespace ns_BSTempEffectWeaponBlood_ctor {
@@ -1055,7 +1053,6 @@ OwnedRef** NiPointer_BSTempEffectWeaponBlood_operator_assign(OwnedRef** destinat
 }
 
 // @f4 0x140739eb0
-namespace ns_NiPointer_BSTempEffectWeaponBlood_operator_assign_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1089,7 +1086,6 @@ RefCell42a* NiPointer_BSTempEffectWeaponBlood_operator_assign_2(RefCell42a* self
 
     return self;
 }
-}   // namespace ns_NiPointer_BSTempEffectWeaponBlood_operator_assign_2
 
 // @f4 0x140739f50
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTempEffectWeaponBlood {
@@ -1259,7 +1255,6 @@ ScatterEntry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_Ni
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_NiPointer_BSTempEffectWeaponBlood_2
 
 // @f4 0x14073a270
-namespace ns_BSTScatterTableBase_GetAtImpl_BSTempEffectWeaponBlood {
 struct S {
     uint64_t unk00;
     uint64_t unk08;
@@ -1279,7 +1274,6 @@ void BSTScatterTableBase_GetAtImpl_BSTempEffectWeaponBlood(S* self, uint64_t* aK
     BSCRC32_GenerateCRC_uint64(&local, *aKey, 0);
     BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_NiPointer_BSTempEffectWeaponBlood(self, self->field_0x20, local, aKey, aValue);
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSTempEffectWeaponBlood
 
 // @f4 0x14073a2d0
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSTempEffectWeaponBlood {

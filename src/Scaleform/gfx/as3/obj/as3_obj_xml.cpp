@@ -15982,7 +15982,6 @@ Date::Parser::Parser(const char *str)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_Parser_ctor
 
 // @f4 0x1421674e0
-namespace ns_Scaleform_GFx_AS3_PropRef_ctor_Object {
 void Scaleform_GFx_AS3_Value_ctor_Object(void* self, void* arg);
 
 struct PropRef
@@ -15997,7 +15996,6 @@ PropRef* Scaleform_GFx_AS3_PropRef_ctor_Object(PropRef* self, void* arg, uint64_
     Scaleform_GFx_AS3_Value_ctor_Object((char*)self + 0x10, arg);
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_PropRef_ctor_Object
 
 // @f4 0x142167510
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_QName_ctor {
@@ -16917,7 +16915,6 @@ Scaleform::GFx::AS3::Value::Value(unsigned __int64 v)
 }   // namespace ns_Scaleform_GFx_AS3_Value_ctor_uint64
 
 // @f4 0x142167f90
-namespace ns_Scaleform_GFx_AS3_Impl_ValuePtrCollector_ctor {
 struct ValuePtrCollector;
 
 struct ValuePtrCollector
@@ -16934,7 +16931,6 @@ ValuePtrCollector* Scaleform_GFx_AS3_Impl_ValuePtrCollector_ctor(ValuePtrCollect
     apArg1->m0 = Scaleform_GFx_AS3_Impl_ValuePtrCollector_vftable;
     return apArg1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Impl_ValuePtrCollector_ctor
 
 // @f4 0x142167fb0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_VerifyError_ctor {

@@ -1104,14 +1104,12 @@ void bhkLifoAllocator_getMemoryStatistics()
 }
 
 // @f4 0x141dd6e10
-namespace ns_hkMemoryRouter_getUserData {
 // mov rax, qword ptr [rcx + 0x70]. // src: reasoned name
 
 void* hkMemoryRouter_getUserData(void* self, void* a2)
 {
     return *(void* *)&((fields::hkMemoryRouter *)self)->m_userData;
 }
-}   // namespace ns_hkMemoryRouter_getUserData
 
 // @f4 0x141dd6e20
 // mov qword ptr [rcx + 0x60], rdx. // src: reasoned name
@@ -1130,14 +1128,12 @@ void hkMemoryRouter_setHeap(void* self, void* a, void* a3, void* a4)
 }
 
 // @f4 0x141dd6e40
-namespace ns_hkMemoryRouter_setSolver {
 // mov qword ptr [rcx + 0x68], rdx. // src: reasoned name
 
 void hkMemoryRouter_setSolver(void* self, void* a, void* a3, void* a4)
 {
     *(void* *)&((fields::hkMemoryRouter *)self)->m_solver = a;
 }
-}   // namespace ns_hkMemoryRouter_setSolver
 
 // @f4 0x141dd6e50
 struct C {

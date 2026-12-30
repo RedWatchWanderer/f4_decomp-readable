@@ -6198,7 +6198,6 @@ void ProcessQueuePolicyBase_TempEffectQueuePolicy_dtor(EffectQueue* queue)
 }   // namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_dtor
 
 // @f4 0x140d2ab60
-namespace ns_QueueWithOverflow_dtor_BSAnimationGraphManager {
 // src: PDB 1.10.155
 void BSTObjectArena_dtor_BSAnimationGraphManager(void* object);
 
@@ -6220,7 +6219,6 @@ void QueueWithOverflow_dtor_BSAnimationGraphManager(void* self) {
         }
     }
 }
-}   // namespace ns_QueueWithOverflow_dtor_BSAnimationGraphManager
 
 // @f4 0x140d2abc0
 namespace ns_QueueWithOverflow_dtor_BipedAnim {
@@ -7492,7 +7490,6 @@ uint32_t BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Add(cha
 }   // namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Add
 
 // @f4 0x140d2b900
-namespace ns_BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Add {
 char* BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Reserve();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -7512,7 +7509,6 @@ uint32_t BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Add(cha
     uint32_t value6 = value5 - 1;
     return value6;
 }
-}   // namespace ns_BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Add
 
 // @f4 0x140d2b940
 namespace ns_CleanupQueue_Add_Actor3DQueuePolicy {
@@ -11496,7 +11492,6 @@ void* CleanupQueue_GetName_CloneReserverQueuePolicy()
 }   // namespace ns_CleanupQueue_GetName_CloneReserverQueuePolicy
 
 // @f4 0x140d2eef0
-namespace ns_CleanupQueue_GetName_MovieResourceQueuePolicy {
 // src: reasoned name
 
 extern unsigned char str_DeferredDeleter_MovieResource[];
@@ -11505,7 +11500,6 @@ void* CleanupQueue_GetName_MovieResourceQueuePolicy()
 {
     return str_DeferredDeleter_MovieResource;
 }
-}   // namespace ns_CleanupQueue_GetName_MovieResourceQueuePolicy
 
 // @f4 0x140d2ef00
 namespace ns_CleanupQueue_GetName_MuzzleFlashQueuePolicy {
@@ -11745,7 +11739,6 @@ int MeasureRingDistance64At300And400(const int* fields) {
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_MuzzleFlash
 
 // @f4 0x140d2f120
-namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_MovieResource {
 // src: REASONED returns the forward distance between two masked ring indices.
 int MeasureRingDistance8At100And200(const int* fields) {
     const int to = fields[128];
@@ -11755,7 +11748,6 @@ int MeasureRingDistance8At100And200(const int* fields) {
     }
     return (to & 7) - (from & 7) + 8;
 }
-}   // namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_MovieResource
 
 // @f4 0x140d2f140
 namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096 {
@@ -12309,13 +12301,11 @@ bool DoNothingProcessPolicy_BaseObjectQueuePolicy_HasItems()
 }   // namespace ns_DoNothingProcessPolicy_BaseObjectQueuePolicy_HasItems
 
 // @f4 0x140d2f5b0
-namespace ns_DoNothingProcessPolicy_BipedAnimQueuePolicy_HasItems {
 // Always false (a trivial override).
 bool DoNothingProcessPolicy_BipedAnimQueuePolicy_HasItems()
 {
     return false;
 }
-}   // namespace ns_DoNothingProcessPolicy_BipedAnimQueuePolicy_HasItems
 
 // @f4 0x140d2f5c0
 namespace ns_DoNothingProcessPolicy_CloneReserverQueuePolicy_HasItems {
@@ -12425,7 +12415,6 @@ bool HasRingEntries8WithPendingAt5B8(const int* fields) {
 }   // namespace ns_QueueWithOverflow_MovieResource_4_HasItems
 
 // @f4 0x140d2f740
-namespace ns_QueueWithOverflow_HasItems_BSPointerHandle_TESObjectREFR {
 // src: REASONED reports whether either the ring or deferred storage has pending entries.
 bool HasRingEntries128WithPendingAtD38(const int* fields) {
     const int to = fields[384];
@@ -12437,7 +12426,6 @@ bool HasRingEntries128WithPendingAtD38(const int* fields) {
     }
     return present;
 }
-}   // namespace ns_QueueWithOverflow_HasItems_BSPointerHandle_TESObjectREFR
 
 // @f4 0x140d2f780
 namespace ns_QueueWithOverflow_HasItems_BSPointerHandle_2048 {
@@ -13404,10 +13392,8 @@ int DoNothingProcessPolicy_BaseObjectQueuePolicy_ItemCount() { return 0; }
 }   // namespace ns_DoNothingProcessPolicy_BaseObjectQueuePolicy_ItemCount
 
 // @f4 0x140d30060
-namespace ns_DoNothingProcessPolicy_BipedAnimQueuePolicy_ItemCount {
 // Returns zero.
 int DoNothingProcessPolicy_BipedAnimQueuePolicy_ItemCount() { return 0; }
-}   // namespace ns_DoNothingProcessPolicy_BipedAnimQueuePolicy_ItemCount
 
 // @f4 0x140d30070
 // Returns zero.

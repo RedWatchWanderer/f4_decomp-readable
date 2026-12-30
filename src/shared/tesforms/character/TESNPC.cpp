@@ -5240,7 +5240,6 @@ void TESNPC::UpdateAttachPointsFromRace(TESRace* source)
 }   // namespace ns_TESNPC_UpdateAttachPointsFromRace
 
 // @f4 0x1405b8d20
-namespace ns_TESNPC_UnClone3D {
 void TESObject_UnClone3D();
 
 void TESNPC_UnClone3D(void)
@@ -5248,7 +5247,6 @@ void TESNPC_UnClone3D(void)
     TESObject_UnClone3D();
     return;
 }
-}   // namespace ns_TESNPC_UnClone3D
 
 // @f4 0x1405b8d30
 namespace ns_TESNPC_InitValues {
@@ -9724,7 +9722,6 @@ void ModEnchantments_TESNPC(void)
 }
 
 // @f4 0x1405c14c0
-namespace ns_ModMaterialSwaps_TESNPC {
 void BGSMaterialSwap_ModMaterialSwaps();
 
 void ModMaterialSwaps_TESNPC(void)
@@ -9732,7 +9729,6 @@ void ModMaterialSwaps_TESNPC(void)
     BGSMaterialSwap_ModMaterialSwaps();
     return;
 }
-}   // namespace ns_ModMaterialSwaps_TESNPC
 
 // @f4 0x1405c14d0
 namespace ns_ModsXPOffset {
@@ -13525,7 +13521,6 @@ int32_t Find_BSTEventSink_MenuOpenCloseEvent(PointerArray* array, void* const& i
 }   // namespace ns_Find_BSTEventSink_MenuOpenCloseEvent
 
 // @f4 0x1405c5600
-namespace ns_Find_BGSHeadPart_BSScrapArrayAllocator {
 int32_t Find_BGSHeadPart_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -13539,7 +13534,6 @@ int32_t Find_BGSHeadPart_BSScrapArrayAllocator(const void* self, const uint64_t*
     }
     return idx;
 }
-}   // namespace ns_Find_BGSHeadPart_BSScrapArrayAllocator
 
 // @f4 0x1405c5650
 namespace ns_Find_BGSHeadPart_ArrayEqualFunctor {

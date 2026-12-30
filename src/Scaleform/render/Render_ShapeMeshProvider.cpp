@@ -3665,7 +3665,6 @@ void* LinearHeap::Scaleform_Render_LinearHeap_GetMemoryHeap()
 }   // namespace ns_Scaleform_Render_LinearHeap_GetMemoryHeap
 
 // @f4 0x1421d7c00
-namespace ns_Scaleform_Render_Renderer2DImpl_GetMeshGen {
 struct Renderer2DImpl
 {
     char pad[88];
@@ -3677,7 +3676,6 @@ void* Renderer2DImpl::GetMeshGen()
 {
     return &f;
 }
-}   // namespace ns_Scaleform_Render_Renderer2DImpl_GetMeshGen
 
 // @f4 0x1421d7c10
 namespace ns_Scaleform_Render_MeshBase_GetMorphRatio {
@@ -4121,7 +4119,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayStaticBuffPOD_Get
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_GetSize_ShapeMeshProvider
 
 // @f4 0x1421d7df0
-namespace ns_Scaleform_Render_Tessellator_GetSrcVertexCount {
 struct Tessellator
 {
     char pad[120];
@@ -4133,7 +4130,6 @@ int Tessellator::GetSrcVertexCount()
 {
     return f;
 }
-}   // namespace ns_Scaleform_Render_Tessellator_GetSrcVertexCount
 
 // @f4 0x1421d7e00
 namespace ns_Scaleform_Render_ShapeDataFloatTempl_GetStartingPos_ArrayLH_POD {

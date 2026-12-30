@@ -929,7 +929,6 @@ void BGSStoryManager::ClearData()
 }
 
 // @f4 0x1407ef380
-namespace ns_BGSStoryManager_lambda_91f50bad_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -946,7 +945,6 @@ int BGSStoryManager_lambda_91f50bad_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_BGSStoryManager_lambda_91f50bad_operator_call
 
 // @f4 0x1407ef3b0
 namespace ns_BGSStoryManager_lambda_91f50bad_helper_func_cdecl {
@@ -1089,7 +1087,6 @@ uint32_t BSCRC32_CRC_BGSRegisteredStoryEvent_BSIntToType(uint64_t* source, uint3
 }   // namespace ns_BSCRC32_CRC_BGSRegisteredStoryEvent_BSIntToType
 
 // @f4 0x1407ef660
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSRegisteredStoryEvent {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -1138,7 +1135,6 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSRegisteredStoryEvent
 
 // @f4 0x1407ef730
 namespace ns_BSTScatterTableKernel_GetAt_BGSStoryManager {
@@ -2371,13 +2367,11 @@ void BSTScatterTableKernel_NoOpFunctor_BGSRegisteredStoryEvent()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSRegisteredStoryEvent
 
 // @f4 0x1407f0c60
-namespace ns_BGSStoryEvent_QEventID {
 // Reads the 32-bit value the pointer refers to.
 int32_t BGSStoryEvent_QEventID(const int32_t* value)
 {
     return *value;
 }
-}   // namespace ns_BGSStoryEvent_QEventID
 
 // @f4 0x1407f0c70
 // Returns the object pointer it is given.
@@ -2403,14 +2397,12 @@ void* BSTScatterTableEntry_QKey_BGSStoryManagerQuestNode(void* object)
 }   // namespace ns_BSTScatterTableEntry_QKey_BGSStoryManagerQuestNode
 
 // @f4 0x1407f0ca0
-namespace ns_BSTScatterTableEntry_TESQuest_TESQuest_BSTSetKeyValuePolicy_QKey {
 // Hands back the object pointer it was given.
 // src: reasoned name from the returned pointer
 void* BSTScatterTableEntry_TESQuest_TESQuest_BSTSetKeyValuePolicy_QKey(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_TESQuest_TESQuest_BSTSetKeyValuePolicy_QKey
 
 // @f4 0x1407f0cb0
 namespace ns_BSTScatterTableEntry_QKey_BGSRegisteredStoryEvent {
@@ -2519,13 +2511,11 @@ void* BSTScatterTableEntry_QValue_BGSStoryManagerQuestNode(UnkObject* self) {
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSStoryManagerQuestNode
 
 // @f4 0x1407f0d40
-namespace ns_BSTScatterTableEntry_TESQuest_TESQuest_BSTSetKeyValuePolicy_QValue {
 // Returns the object it is given unchanged.
 void* BSTScatterTableEntry_TESQuest_TESQuest_BSTSetKeyValuePolicy_QValue(void* self)
 {
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_TESQuest_TESQuest_BSTSetKeyValuePolicy_QValue
 
 // @f4 0x1407f0d50
 namespace ns_BSTScatterTableEntry_QValue_BGSRegisteredStoryEvent {

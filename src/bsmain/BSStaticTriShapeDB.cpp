@@ -431,7 +431,6 @@ void BSStaticTriShapeDB_ShapeIDToResourceID(ID& outID, const ShapeID& shapeID) {
 }   // namespace ns_BSStaticTriShapeDB_ShapeIDToResourceID
 
 // @f4 0x141c82450
-namespace ns_BSStaticTriShapeDB_RegisterPSGRegisteredEvent {
 extern "C" {
     extern uint64_t BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager;
     extern void BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_RegisterSink(void* rcx, void* rdx);
@@ -443,7 +442,6 @@ void BSStaticTriShapeDB_RegisterPSGRegisteredEvent(void* rcx, void* rdx) {
 
     BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_RegisterSink(target_rcx, target_rdx);
 }
-}   // namespace ns_BSStaticTriShapeDB_RegisterPSGRegisteredEvent
 
 // @f4 0x141c82470
 extern "C" {
@@ -4028,7 +4026,6 @@ EntryDBBase::EntryDBBase()
 }   // namespace ns_BSResource_EntryDBBase_ctor_BSStaticTriShapeDB
 
 // @f4 0x141c86780
-namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSStaticTriShapeDB {
 void BSTLocklessQueue_ObjQueueBase_ctor_BSStaticTriShapeDB(void* apThis);
 
 void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSStaticTriShapeDB(void* apThis)
@@ -4036,7 +4033,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSStaticTriShapeDB(void* apThis)
 	BSTLocklessQueue_ObjQueueBase_ctor_BSStaticTriShapeDB(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSStaticTriShapeDB
 
 // @f4 0x141c867a0
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSStaticTriShapeDB {
@@ -4463,9 +4459,7 @@ uint8_t* InitializeFields0And8And10And18And20And28(uint8_t* fields) {
 }
 
 // @f4 0x141c86f70
-namespace ns_BSTBTreePolicy_ExtractValueFunctor_ctor {
 void* BSTBTreePolicy_ExtractValueFunctor_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BSTBTreePolicy_ExtractValueFunctor_ctor
 
 // @f4 0x141c86f80
 namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSStaticTriShapeDB_2 {
@@ -6857,7 +6851,6 @@ void BSTObjectArena_Clear_BSStaticTriShapeDB(ObjectArena* arena, bool release)
 }   // namespace ns_BSTObjectArena_Clear_CpuBuffer
 
 // @f4 0x141c89580
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSStaticTriShapeDB {
 // Large fixed-size storage cleared on construction: a 0x40000-byte block of bytes
 // followed by four dword members spaced 0x80 bytes apart.
 struct BSTLocklessQueue_PtrMultiProdCons_Clear_BSStaticTriShapeDB_Storage {
@@ -6879,7 +6872,6 @@ void BSTLocklessQueue_PtrMultiProdCons_Clear_BSStaticTriShapeDB(BSTLocklessQueue
     self->unk40080 = 0;
     self->unk40180 = 0;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSStaticTriShapeDB
 
 // @f4 0x141c895c0
 namespace ns_BSResource_REntryCache_Clear_BSStaticTriShapeDB {
@@ -7933,12 +7925,10 @@ void BSStaticTriShapeDB_CsgStream_DoClone()
 }
 
 // @f4 0x141c8a220
-namespace ns_BSStaticTriShapeDB_CsgStream_DoClose {
 // Does nothing (an empty override or callback).
 void BSStaticTriShapeDB_CsgStream_DoClose()
 {
 }
-}   // namespace ns_BSStaticTriShapeDB_CsgStream_DoClose
 
 // @f4 0x141c8a230
 namespace ns_BSQueuedResourceCollection_DoForceLoad_BSStaticTriShapeDB {
@@ -8195,7 +8185,6 @@ BSResource::ErrorCode CsgStream::DoPrefetchAt(unsigned __int64 aBytes, unsigned 
 }   // namespace ns_BSStaticTriShapeDB_CsgStream_DoPrefetchAt
 
 // @f4 0x141c8a3c0
-namespace ns_BSStaticTriShapeDB_CsgStream_DoRead {
 uint64_t BSStaticTriShapeDB_CsgStream_DoReadAt(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t BSStaticTriShapeDB_CsgStream_DoRead(uint64_t self, uint64_t apBuffer, uint64_t aBytes, uint64_t arRead)
@@ -8206,7 +8195,6 @@ uint64_t BSStaticTriShapeDB_CsgStream_DoRead(uint64_t self, uint64_t apBuffer, u
     *reinterpret_cast<uint64_t*>(self + 0x98) = (*reinterpret_cast<const uint64_t*>(self + 0x98) + value3);
     return callResult1;
 }
-}   // namespace ns_BSStaticTriShapeDB_CsgStream_DoRead
 
 // @f4 0x141c8a400
 namespace ns_BSStaticTriShapeDB_CsgStream_DoReadAt {
@@ -8807,7 +8795,6 @@ void BSTSingletonSDM_KillSDM_BSStaticTriShapeDB()
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSStaticTriShapeDB
 
 // @f4 0x141c8ae30
-namespace ns_BSTSingletonSDMBase_KillSDM_BSStaticTriShapeDB {
 // BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>: the singleton object (destroyed through its virtual destructor).
 class BSResource_EntryDBBSStaticTriShapeDB_DBTraits {
 public:
@@ -8830,7 +8817,6 @@ void BSResource_EntryDBBSStaticTriShapeDB_DBTraitsSDMBase::KillSDM()
         BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSStaticTriShapeDB
 
 // @f4 0x141c8aeb0
 namespace ns_BSTArray_MoveItems_BSStaticTriShapeDB {
@@ -9239,12 +9225,10 @@ void* BSTObjectArena_PageEnd_CpuBuffer(void* rcx)
 }
 
 // @f4 0x141c8b520
-namespace ns_BSTObjectArena_PageEndT_BSStaticTriShapeDB {
 void* BSTObjectArena_PageEndT_BSStaticTriShapeDB(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x400);
 }
-}   // namespace ns_BSTObjectArena_PageEndT_BSStaticTriShapeDB
 
 // @f4 0x141c8b530
 namespace ns_BSResource_EntryQueue_Pop_BSStaticTriShapeDB {
@@ -11060,13 +11044,11 @@ void BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_UnregisterSink(EventSi
 }   // namespace ns_BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_UnregisterSink
 
 // @f4 0x141c8d5a0
-namespace ns_BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_UserFlush {
 // Reports that no special handling is requested.
 int BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_UserFlush()
 {
     return 0;
 }
-}   // namespace ns_BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_UserFlush
 
 // @f4 0x141c8d5b0
 namespace ns_BSTArray_begin_BSStaticTriShapeDB {

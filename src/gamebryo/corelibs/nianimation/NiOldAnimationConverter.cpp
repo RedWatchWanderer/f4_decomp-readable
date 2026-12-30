@@ -15,7 +15,6 @@ void NiOldAnimationConverter_Convert()
 }
 
 // @f4 0x141c301a0
-namespace ns_NiOldAnimationConverter_RecurseScene {
 struct Type { const char* name; Type* parent; };
 extern Type NiAVObject_ms_RTTI, NiRollController_ms_RTTI, NiLookAtController_ms_RTTI, NiPathController_ms_RTTI;
 struct Object;
@@ -37,7 +36,6 @@ void NiStream::NiOldAnimationConverter_RecurseScene(Object* object) {
   if(object->GetNode())for(unsigned i=0;i<object->end;++i)NiOldAnimationConverter_RecurseScene(object->children[i]);
  }
 }
-}   // namespace ns_NiOldAnimationConverter_RecurseScene
 
 // @f4 0x141c30b60
 class Ctl424

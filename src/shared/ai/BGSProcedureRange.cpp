@@ -227,7 +227,6 @@ uint32_t AllCheck::BGSProcedureRange_lambda_b4f61d57_operator_call(uint32_t inde
 }   // namespace ns_BGSProcedureRange_lambda_b4f61d57_operator_call
 
 // @f4 0x140014bb0
-namespace ns_BGSProcedureRange_lambda_8070c6ed_operator_call {
 struct Validator
 {
     virtual void* unknown000();
@@ -253,7 +252,6 @@ int BGSProcedureRange_lambda_8070c6ed_operator_call(ValidationContext* context, 
     *accepted &= valid;
     return 1;
 }
-}   // namespace ns_BGSProcedureRange_lambda_8070c6ed_operator_call
 
 // @f4 0x140014bf0
 namespace ns_BGSProcedureRange_ctor {
@@ -977,12 +975,10 @@ BGSProcedureRangeExecState::~BGSProcedureRangeExecState() throw() {
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140018010
-namespace ns_BGSProcedureRangeExecState_CleanUp {
 // Does nothing (an empty override or callback).
 void BGSProcedureRangeExecState_CleanUp()
 {
 }
-}   // namespace ns_BGSProcedureRangeExecState_CleanUp
 
 // @f4 0x140018020
 namespace ns_BGSProcedureRangeExecState_RecycleChildren {
@@ -3245,7 +3241,6 @@ void BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>
 }   // namespace ns_BSTArray_ConstructItems_BGSProcedureRangeExecState
 
 // @f4 0x14001ccf0
-namespace ns_BSTArray_ConstructItems_BGSProcedureRange {
 // A 0x48-byte element with an out-of-line copy constructor.
 struct BSPathingNode {
     uint64_t unk00;
@@ -3275,7 +3270,6 @@ void BSTArray_ConstructItems_BGSProcedureRange(ElementArray* array, uint32_t ind
         }
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_BGSProcedureRange
 
 // @f4 0x14001cef0
 namespace ns_Find_MovementMessageUpdateRequestImmediate_ArrayEqualFunctor {
@@ -3601,7 +3595,6 @@ bool IsInArray_BSTEventSink_MovementMessageUpdateRequestImmediate(BSTEventSinkMo
 }   // namespace ns_IsInArray_BSTEventSink_MovementMessageUpdateRequestImmediate
 
 // @f4 0x14001d9d0
-namespace ns_IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BGSProcedureRange {
 struct SearchArray
 {
     uint32_t* entries;
@@ -3625,7 +3618,6 @@ bool IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunct
     }
     return found != -1;
 }
-}   // namespace ns_IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BGSProcedureRange
 
 // @f4 0x14001da30
 namespace ns_IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_BGSProcedureRange {
@@ -4898,13 +4890,11 @@ void* BSTObjectArenaScrapAlloc_ctor(BSTObjectArenaScrapAlloc* first)
 }   // namespace ns_BSTObjectArenaScrapAlloc_ctor
 
 // @f4 0x14001f3a0
-namespace ns_hknpCollisionResult_BodyInfo_ctor {
 // Hands the object pointer straight back.
 void* hknpCollisionResult_BodyInfo_ctor(void* object)
 {
     return object;
 }
-}   // namespace ns_hknpCollisionResult_BodyInfo_ctor
 
 // @f4 0x14001f3b0
 // CFilter_ctor: set dword field to value, return self (fluent setter).
@@ -5166,14 +5156,12 @@ void* hkBool_ctor(hkBool* object)
 }   // namespace ns_hkBool_ctor
 
 // @f4 0x14001f840
-namespace ns_hkSimdFloat32_ctor {
 class hkSimdFloat32;
 // Hands the object pointer straight back.
 void* hkSimdFloat32_ctor(hkSimdFloat32* object)
 {
     return object;
 }
-}   // namespace ns_hkSimdFloat32_ctor
 
 // @f4 0x14001f850
 namespace ns_hkVector4f_ctor_BGSProcedureRange {
@@ -5232,14 +5220,12 @@ Value& Value::hknpBodyId_ctor_hkHandle(const Value& other)
 }   // namespace ns_hknpBodyId_ctor_hkHandle
 
 // @f4 0x14001f890
-namespace ns_hknpBodyId_ctor_BGSProcedureRange {
 struct hknpBodyId;
 // Hands the object pointer straight back.
 void* hknpBodyId_ctor_BGSProcedureRange(hknpBodyId* object)
 {
     return object;
 }
-}   // namespace ns_hknpBodyId_ctor_BGSProcedureRange
 
 // @f4 0x14001f8a0
 namespace ns_hknpClosestHitCollector_ctor {
@@ -5361,7 +5347,6 @@ hknpCollisionQueryCollector::hknpCollisionQueryCollector()
 }
 
 // @f4 0x14001f9b0
-namespace ns_hknpCollisionResult_ctor {
 struct hknpCollisionResult
 {
     __m128 unk00;
@@ -5401,7 +5386,6 @@ hknpCollisionResult* hknpCollisionResult_ctor(hknpCollisionResult* state)
     state->m_hitBodyInfo_m_shapeUserData = 0;
     return state;
 }
-}   // namespace ns_hknpCollisionResult_ctor
 
 // @f4 0x14001fa10
 namespace ns_hknpMaterialId_ctor_hkHandle {
@@ -5414,14 +5398,12 @@ unsigned short* CopyWordValue(unsigned short* destination, const unsigned short*
 }   // namespace ns_hknpMaterialId_ctor_hkHandle
 
 // @f4 0x14001fa20
-namespace ns_hknpMaterialId_ctor_BGSProcedureRange {
 struct hknpMaterialId;
 // Hands the object pointer straight back.
 void* hknpMaterialId_ctor(hknpMaterialId* object)
 {
     return object;
 }
-}   // namespace ns_hknpMaterialId_ctor_BGSProcedureRange
 
 // @f4 0x14001fa30
 namespace ns_hknpQueryFilterData_ctor {
@@ -5473,7 +5455,6 @@ Entry::Entry()
 }   // namespace ns_hknpRayCastQuery_ctor_BGSProcedureRange
 
 // @f4 0x14001fa70
-namespace ns_hknpRayCastQueryResult_ctor {
 struct hknpRayCastQueryResult
 {
     __m128 unk00;
@@ -5513,7 +5494,6 @@ hknpRayCastQueryResult* hknpRayCastQueryResult_ctor(hknpRayCastQueryResult* stat
     state->m_hitBodyInfo_m_shapeUserData = 0;
     return state;
 }
-}   // namespace ns_hknpRayCastQueryResult_ctor
 
 // @f4 0x14001fad0
 namespace ns_HandleDetail_AsKeyStorage_dtor_RangeFollowerInfo {
@@ -5524,12 +5504,10 @@ void HandleDetail_AsKeyStorage_dtor_RangeFollowerInfo()
 }   // namespace ns_HandleDetail_AsKeyStorage_dtor_RangeFollowerInfo
 
 // @f4 0x14001fae0
-namespace ns_HandleDetail_AsKeyStorage_dtor_RangeLeaderInfo {
 // Does nothing (an empty override or callback).
 void HandleDetail_AsKeyStorage_dtor_RangeLeaderInfo()
 {
 }
-}   // namespace ns_HandleDetail_AsKeyStorage_dtor_RangeLeaderInfo
 
 // @f4 0x14001faf0
 namespace ns_AutoRegisterCreator_dtor_BGSProcedureRange {
@@ -5643,12 +5621,10 @@ void ReleaseSpinLockIfPresent(BSSpinLock* const* lockSlot)
 }   // namespace ns_BSAutoLock_BSSpinLock_BSAutoLockDefaultPolicy_dtor
 
 // @f4 0x14001fb80
-namespace ns_BSAutoLockDefaultPolicy_BSSpinLock_dtor {
 // Does nothing (an empty override or callback).
 void BSAutoLockDefaultPolicy_BSSpinLock_dtor()
 {
 }
-}   // namespace ns_BSAutoLockDefaultPolicy_BSSpinLock_dtor
 
 // @f4 0x14001fb90
 namespace ns_BSAutoLockReadLockPolicy_BSReadWriteLock_dtor {
@@ -5785,12 +5761,10 @@ void ConstructBSTArrayBase_IAllocatorFunctor(BSTArrayBase_IAllocatorFunctor* obj
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_dtor
 
 // @f4 0x14001fd00
-namespace ns_BSTArrayConstIterator_BSNavmeshWaypoint_dtor {
 // Does nothing (an empty override or callback).
 void BSTArrayConstIterator_BSNavmeshWaypoint_dtor()
 {
 }
-}   // namespace ns_BSTArrayConstIterator_BSNavmeshWaypoint_dtor
 
 // @f4 0x14001fd10
 namespace ns_BSTArrayConstIterator_BGSProcedureRangeExecState_WaypointRecord_dtor {
@@ -5807,12 +5781,10 @@ void BSTArrayConstIterator_dtor()
 }
 
 // @f4 0x14001fd30
-namespace ns_BSTArrayIterator_BSNavmeshWaypoint_dtor {
 // Does nothing (an empty override or callback).
 void BSTArrayIterator_BSNavmeshWaypoint_dtor()
 {
 }
-}   // namespace ns_BSTArrayIterator_BSNavmeshWaypoint_dtor
 
 // @f4 0x14001fd40
 namespace ns_BSTArrayIterator_BGSProcedureRangeExecState_WaypointRecord_dtor {
@@ -5823,12 +5795,10 @@ void BSTArrayIterator_BGSProcedureRangeExecState_WaypointRecord_dtor()
 }   // namespace ns_BSTArrayIterator_BGSProcedureRangeExecState_WaypointRecord_dtor
 
 // @f4 0x14001fd50
-namespace ns_BSTArrayIterator_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_dtor {
 // Does nothing (an empty override or callback).
 void BSTArrayIterator_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_dtor()
 {
 }
-}   // namespace ns_BSTArrayIterator_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_dtor
 
 // @f4 0x14001fd60
 namespace ns_BSTBTree_dtor_BSFixedString {
@@ -6162,12 +6132,10 @@ void BSTObjectArenaScrapAlloc_dtor()
 }   // namespace ns_BSTObjectArenaScrapAlloc_dtor
 
 // @f4 0x1400202e0
-namespace ns_BSTScatterTableBase_ConstIterator_dtor_RangeFollowerInfo {
 // Does nothing (an empty override or callback).
 void BSTScatterTableBase_ConstIterator_dtor_RangeFollowerInfo()
 {
 }
-}   // namespace ns_BSTScatterTableBase_ConstIterator_dtor_RangeFollowerInfo
 
 // @f4 0x1400202f0
 namespace ns_BSTScatterTableBase_ConstIterator_dtor_RangeLeaderInfo {
@@ -6190,7 +6158,6 @@ extern "C" void BSFixedString_dtor(void* self);
 void BSTBTreePolicy_EntryAccum_dtor_BSFixedString(void* self) { BSFixedString_dtor(self); }
 
 // @f4 0x140020320
-namespace ns_FindTriangleForLocationTraversableFilter_dtor {
 // vtable of FindTriangleForLocationFilter (src: RTTI .?AUFindTriangleForLocationFilter@@)
 extern const void* const FindTriangleForLocationFilter_vftable[];
 
@@ -6199,7 +6166,6 @@ void ConstructFindTriangleForLocationFilter(FindTriangleForLocationFilter* objec
 {
     object->vtable = FindTriangleForLocationFilter_vftable;
 }
-}   // namespace ns_FindTriangleForLocationTraversableFilter_dtor
 
 // @f4 0x140020330
 namespace ns_GameSettingCollection_dtor {
@@ -7720,7 +7686,6 @@ void BSPointerHandleActorBSUntypedPointerHandle215Array::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_Clear_BGSProcedureRange
 
 // @f4 0x140022640
-namespace ns_BSTObjectArena_Clear_BSNavmesh {
 
 struct DequeEntry {
     RefObject* object;
@@ -7811,7 +7776,6 @@ void BlockDeque::BSTObjectArena_Clear_BSNavmesh(bool release) {
         }
     }
 }
-}   // namespace ns_BSTObjectArena_Clear_BSNavmesh
 
 // @f4 0x1400227d0
 namespace ns_BSTObjectArena_ClearFront_BSNavmesh {
@@ -7891,12 +7855,10 @@ extern "C" bool SettingCollection_Setting_Close(SettingCollection<Setting>*)
 }   // namespace ns_SettingCollection_Setting_Close
 
 // @f4 0x1400228a0
-namespace ns_BSTArray_ConstructDefaultItems_BGSProcedureRangeExecState {
 // Does nothing (an empty override or callback).
 void BSTArray_ConstructDefaultItems_BGSProcedureRangeExecState()
 {
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_BGSProcedureRangeExecState
 
 // @f4 0x1400228b0
 namespace ns_BSTArray_ConstructDefaultItems_Actor {
@@ -7916,7 +7878,6 @@ void InitializeArrayItems(BSTArrayHeapAllocator* allocator, uint32_t index, uint
 }   // namespace ns_BSTArray_ConstructDefaultItems_Actor
 
 // @f4 0x1400228e0
-namespace ns_BSTScatterTableKernel_ConstructEntry_RangeFollowerInfo {
 void BSTScatterTableKernel_ConstructEntry_RangeFollowerInfo(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     if (apArg1 != nullptr)
@@ -7929,7 +7890,6 @@ void BSTScatterTableKernel_ConstructEntry_RangeFollowerInfo(void* apArg1, void* 
         *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_RangeFollowerInfo
 
 // @f4 0x140022900
 void BSTScatterTableKernel_ConstructEntry_RangeLeaderInfo(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
@@ -8154,12 +8114,10 @@ void BGSProcedureRangeCreator::BSTDerivedCreator_BGSProcedureRange_IProcedure_De
 }   // namespace ns_BSTDerivedCreator_BGSProcedureRange_IProcedure_Destroy
 
 // @f4 0x140022cd0
-namespace ns_BSTScatterTableKernel_DestructEntry_RangeFollowerInfo {
 void BSTScatterTableKernel_DestructEntry_RangeFollowerInfo(void* rcx)
 {
     *(void**)((char*)rcx + 0x10) = nullptr;
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_RangeFollowerInfo
 
 // @f4 0x140022ce0
 namespace ns_BSTScatterTableKernel_DestructEntry_RangeLeaderInfo {
@@ -8170,12 +8128,10 @@ void BSTScatterTableKernel_DestructEntry_RangeLeaderInfo(void* rcx)
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_RangeLeaderInfo
 
 // @f4 0x140022cf0
-namespace ns_BSTArray_DestructItems_MovementMessageUpdateRequestImmediate {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_MovementMessageUpdateRequestImmediate()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_MovementMessageUpdateRequestImmediate
 
 // @f4 0x140022d00
 namespace ns_BSTArray_DestructItems_BGSProcedureRangeExecState {
@@ -8186,12 +8142,10 @@ void BSTArray_DestructItems_BGSProcedureRangeExecState()
 }   // namespace ns_BSTArray_DestructItems_BGSProcedureRangeExecState
 
 // @f4 0x140022d10
-namespace ns_BSTArray_DestructItems_BGSProcedureRange {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BGSProcedureRange()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BGSProcedureRange
 
 // @f4 0x140022d20
 namespace ns_NiPoint3_Dot {
@@ -8286,7 +8240,6 @@ void** BSTHashMapBase_End_BSPointerHandle_Actor_BSUntypedPointerHandle_BGSProced
 }   // namespace ns_BSTHashMapBase_End_BSPointerHandle_Actor_BSUntypedPointerHandle_BGSProcedureRange
 
 // @f4 0x140022dd0
-namespace ns_BSTHashMapBase_End_BSPointerHandle_Actor_BSUntypedPointerHandle_BGSProcedureRange_2 {
 void** BSTHashMapBase_End_BSPointerHandle_Actor_BSUntypedPointerHandle_BGSProcedureRange_2(char* apThis, void** apOut)
 {
 	char* pBase = *reinterpret_cast<char**>(apThis + 0x28);
@@ -8301,7 +8254,6 @@ void** BSTHashMapBase_End_BSPointerHandle_Actor_BSUntypedPointerHandle_BGSProced
 	apOut[1] = 0;
 	return apOut;
 }
-}   // namespace ns_BSTHashMapBase_End_BSPointerHandle_Actor_BSUntypedPointerHandle_BGSProcedureRange_2
 
 // @f4 0x140022e00
 namespace ns_BSTObjectArena_End_BSNavmesh {
@@ -8403,7 +8355,6 @@ BSTScatterTableIterator_ActorHandle_RangeLeaderInfo* BSTScatterTableBase_EndImpl
 }   // namespace ns_BSTScatterTableBase_EndImpl_BSPointerHandle_Actor_BSUntypedPointerHandle_BGSProcedureRange
 
 // @f4 0x140022ea0
-namespace ns_BSTScatterTableBase_EndImpl_BSPointerHandle_Actor_BSUntypedPointerHandle_BGSProcedureRange_2 {
 void** FUN_00000000(const uint8_t* self, void** result)
 {
     typedef uint64_t Item[3];
@@ -8419,7 +8370,6 @@ void** FUN_00000000(const uint8_t* self, void** result)
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_EndImpl_BSPointerHandle_Actor_BSUntypedPointerHandle_BGSProcedureRange_2
 
 // @f4 0x140022ed0
 namespace ns_BSNavmeshRaycast_FindExitEdge {
@@ -8971,7 +8921,6 @@ void* BSPathingSolution::GetFirstNode()
 }   // namespace ns_BSPathingSolution_GetFirstNode_BGSProcedureRange
 
 // @f4 0x1400234b0
-namespace ns_Actor_GetFlag {
 // The object holding the bit field tested here.  src: reasoned name
 struct FlagHolder {
     char pad000[0x43c];
@@ -8986,7 +8935,6 @@ bool IsBitSet(FlagHolder* self, uint32_t bit)
 
     return false;
 }
-}   // namespace ns_Actor_GetFlag
 
 // @f4 0x1400234c0
 namespace ns_TESForm_GetFormID {
@@ -9200,7 +9148,6 @@ void IMovementState_GetPathingLocation(__int64 self)
 }   // namespace ns_IMovementState_GetPathingLocation
 
 // @f4 0x1400236f0
-namespace ns_BSTSmartPointer_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_GetPtr {
 // Object read by this accessor: the pointer it holds sits at 0.
 struct Source00
 {
@@ -9211,7 +9158,6 @@ void* BSTSmartPointer_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_GetPtr(S
 {
     return self->unk00;
 }
-}   // namespace ns_BSTSmartPointer_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_GetPtr
 
 // @f4 0x140023700
 namespace ns_BSTSmartPointer_GetPtr_BSPathingSolution {
@@ -9513,12 +9459,10 @@ void* LocalBGSPackageDataTypeCheck::BGSPackageDataTypeCheck_BGSPackageDataInt_BG
 }   // namespace ns_BGSPackageDataTypeCheck_BGSPackageDataInt_BGSPackageDataInt_GetTypeName
 
 // @f4 0x140023a80
-namespace ns_BSNavmeshTriangle_GetVert {
 unsigned short BSNavmeshTriangle_GetVert(const unsigned short* values, unsigned int index)
 {
     return values[index];
 }
-}   // namespace ns_BSNavmeshTriangle_GetVert
 
 // @f4 0x140023a90
 namespace ns_BSNavmesh_GetVertex {
@@ -10082,7 +10026,6 @@ uint32_t BSTArrayHeapAllocator::QAllocSize()
 }   // namespace ns_BSTArrayHeapAllocator_QAllocSize
 
 // @f4 0x1400248e0
-namespace ns_TESRace_QAngleTolerance {
 struct TESRace {
     char m_pad_0x0[0x1d4];
     float Data_fAngleTolerance;
@@ -10090,7 +10033,6 @@ struct TESRace {
 };
 
 float TESRace::QAngleTolerance() { return Data_fAngleTolerance; }
-}   // namespace ns_TESRace_QAngleTolerance
 
 // @f4 0x1400248f0
 namespace ns_BSTArrayHeapAllocator_QBuffer_BGSProcedureRange {
@@ -10472,13 +10414,11 @@ uint64_t SettingCollectionMap_Entry_QValue(const Object* object)
 }   // namespace ns_SettingCollectionMap_Entry_QValue
 
 // @f4 0x140024d70
-namespace ns_BSNavmesh_QWaypoints {
 // Returns the address of the member that starts 0x1F0 bytes into the object.
 void* BSNavmesh_QWaypoints(uint8_t* object)
 {
     return object + 0x1F0;
 }
-}   // namespace ns_BSNavmesh_QWaypoints
 
 // @f4 0x140024d80
 namespace ns_BSTSingletonExplicit_BSPathing_QinstancePtr {
@@ -10619,13 +10559,11 @@ bool Collection::SettingCollectionMap_Setting_ReadSettings()
 }   // namespace ns_SettingCollectionMap_Setting_ReadSettings
 
 // @f4 0x140025020
-namespace ns_SettingCollection_Setting_ReadSettingsFromProfile {
 // Always false (a trivial override).
 bool SettingCollection_Setting_ReadSettingsFromProfile()
 {
     return false;
 }
-}   // namespace ns_SettingCollection_Setting_ReadSettingsFromProfile
 
 // @f4 0x140025030
 namespace ns_BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_Reallocate {
@@ -11943,7 +11881,6 @@ void SlotTable::BSTBTreePolicy_ShiftLeft_Setting(uint32_t index, uint32_t last) 
 }   // namespace ns_BSTBTreePolicy_ShiftLeft_Setting
 
 // @f4 0x1400268e0
-namespace ns_BSTBTreePolicy_ShiftRight_Setting {
 // src: Fallout 4 executable; shifts two overlapping ranges one element forward.
 void ShiftInsertRanges(uint8_t* base, uint32_t index, uint32_t endIndex)
 {
@@ -11959,7 +11896,6 @@ void ShiftInsertRanges(uint8_t* base, uint32_t index, uint32_t endIndex)
         memmove_s(base + (start + 10) * 8, secondBytes, second, secondBytes);
     }
 }
-}   // namespace ns_BSTBTreePolicy_ShiftRight_Setting
 
 // @f4 0x140026a20
 namespace ns_NiPoint3A_Unitize {
@@ -12010,7 +11946,6 @@ void BSAutoLockReadLockPolicy_BSReadWriteLock_Unlock(void* self) { BSReadWriteLo
 }   // namespace ns_BSAutoLockReadLockPolicy_BSReadWriteLock_Unlock
 
 // @f4 0x140026aa0
-namespace ns_BSSpinLock_Unlock {
 void BSSpinLock_Unlock(BSSpinLock* lock)
 {
     uint32_t c = lock->lockCount;
@@ -12023,7 +11958,6 @@ void BSSpinLock_Unlock(BSSpinLock* lock)
         _InterlockedDecrement((long*)&lock->lockCount);
     }
 }
-}   // namespace ns_BSSpinLock_Unlock
 
 // @f4 0x140026c80
 bool BSPathingLocation_Write(void*, void*);
@@ -12154,14 +12088,12 @@ bool hkAtomic_CasImpl_32_apply(long* target, long* expected, long* desired)
 }   // namespace ns_hkAtomic_CasImpl_32_apply
 
 // @f4 0x140026f40
-namespace ns_hkVector4_AdvancedInterface_unrollf_setReciprocal_1_0_apply {
 void hkVector4_AdvancedInterface_unrollf_setReciprocal_1_0_apply(__m128* result, const __m128* values)
 {
     const __m128 estimate = _mm_rcp_ps(*values);
     const __m128 product = _mm_mul_ps(*values, estimate);
     *result = _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkVector4_AdvancedInterface_unrollf_setReciprocal_1_0_apply
 
 // @f4 0x140026f60
 namespace ns_BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_begin {

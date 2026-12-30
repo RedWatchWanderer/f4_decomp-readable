@@ -7,7 +7,6 @@
 #include "shared/RefCountedBlock.h"
 
 // @f4 0x14241fad0
-namespace ns_Scaleform_Render_FileHeaderReader_18_ctor {
 struct Object;
 
 struct Object
@@ -23,7 +22,6 @@ Object* Scaleform_Render_FileHeaderReader_18_ctor(Object* apThis, unsigned __int
 	Scaleform_Render_FileHeaderReaderImpl_ctor(apThis, auiArg1, auiArg2, auiArg3, &apThis->k8, 0x12);
 	return apThis;
 }
-}   // namespace ns_Scaleform_Render_FileHeaderReader_18_ctor
 
 // @f4 0x14241fb40
 namespace ns_Scaleform_Render_TGA_TGAFileImageSource_ctor {

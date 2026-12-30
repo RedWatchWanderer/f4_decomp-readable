@@ -161,7 +161,6 @@ extern "C" UtilsClipData* AnimationSystemUtils_UtilsClipData_ctor(UtilsClipData*
 }   // namespace ns_AnimationSystemUtils_UtilsClipData_ctor_2
 
 // @f4 0x1407ff880
-namespace ns_AnimationSystemUtils_UtilsClipData_operator_assign {
 struct DataBlock
 {
     uint64_t field00;
@@ -181,7 +180,6 @@ extern "C" DataBlock* AnimationSystemUtils_UtilsClipData_operator_assign(DataBlo
 
     return dest;
 }
-}   // namespace ns_AnimationSystemUtils_UtilsClipData_operator_assign
 
 // @f4 0x1407ff8b0
 namespace ns_AnimationSystemUtils_UtilsClipData_dtor {

@@ -348,7 +348,6 @@ uint32_t ReanimateEffect_lambda_3384d8be_operator_call(Functor* self, Form** for
 }   // namespace ns_ReanimateEffect_lambda_3384d8be_operator_call
 
 // @f4 0x140c7b080
-namespace ns_ReanimateEffect_ctor {
 struct Object;
 
 struct Object
@@ -370,7 +369,6 @@ Object* ReanimateEffect_ctor(Object* apThis, void*, void*, void*, bool auiArg4)
 	apThis->ua1 = (unsigned char)((unsigned char)auiArg4);
 	return apThis;
 }
-}   // namespace ns_ReanimateEffect_ctor
 
 // @f4 0x140c7b0d0
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once

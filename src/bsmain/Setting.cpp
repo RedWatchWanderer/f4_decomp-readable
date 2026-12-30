@@ -535,7 +535,6 @@ bool BSTHashMapBase_ConditionalRemoveAt_Setting(TableOwner* owner, void* const& 
 }   // namespace ns_BSTHashMapBase_ConditionalRemoveAt_Setting
 
 // @f4 0x141c923f0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_SettingHandlerMap {
 struct RmEntry {
     uint64_t key;
     uint64_t val;
@@ -593,7 +592,6 @@ bool RmTable::ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const uint64_
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_SettingHandlerMap
 
 // @f4 0x141c924d0
 namespace ns_BSTScatterTableBase_ConditionalRemoveAtImpl_Setting {

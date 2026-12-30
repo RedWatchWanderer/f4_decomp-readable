@@ -328,7 +328,6 @@ int Obj::hkpHingeLimitsData_getType()
 }
 
 // @f4 0x14192cfc0
-namespace ns_hkpHingeLimitsData_isValid {
 struct Object;
 struct Object2;
 
@@ -360,7 +359,6 @@ void* hkpHingeLimitsData_isValid(Object* apArg1, Object2* apArg2)
     apArg2->m0 = 0;
     return apArg2;
 }
-}   // namespace ns_hkpHingeLimitsData_isValid
 
 // @f4 0x14192d030
 namespace ns_hkpHingeLimitsData_getConstraintInfo {

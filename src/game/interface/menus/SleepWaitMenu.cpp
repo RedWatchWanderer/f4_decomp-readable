@@ -791,7 +791,6 @@ void BSTEventSource_HoursPassed_Event_dtor(Object* object) {
 }   // namespace ns_BSTEventSource_HoursPassed_Event_dtor
 
 // @f4 0x1412b21c8
-namespace ns_SleepWaitMenu_vector_deleting_dtor {
 struct SleepWaitMenuPrimaryBase {
     virtual ~SleepWaitMenuPrimaryBase();
     char pad[0xd8];
@@ -810,7 +809,6 @@ void InstantiateVtable() {
 }
 
 template void InstantiateVtable<SleepWaitMenu>();
-}   // namespace ns_SleepWaitMenu_vector_deleting_dtor
 
 // @f4 0x1412b21e0
 namespace ns_BSTEventSink_BGSAppPausedEvent_scalar_deleting_dtor {

@@ -45,7 +45,6 @@ void std_Fac_node_dtor(Holder* apHolder, Tag)
 }
 
 // @f4 0x142936864
-namespace ns_std_Fac_node_scalar_deleting_dtor {
 class Object {
 public:
     virtual ~Object();
@@ -74,10 +73,8 @@ _Fac_node* std_Fac_node_scalar_deleting_dtor(_Fac_node* node, uint32_t flags)
     }
     return node;
 }
-}   // namespace ns_std_Fac_node_scalar_deleting_dtor
 
 // @f4 0x1429368ac
-namespace ns_std_Facet_Register {
 struct Node {
     Node* next;  // 00
     void* value;           // 08
@@ -95,7 +92,6 @@ void std_Facet_Register(void* value)
     }
     Fac_head = node;
 }
-}   // namespace ns_std_Facet_Register
 
 // @f4 0x142b511bc
 void atexit_std_Fac_tidy_reg();

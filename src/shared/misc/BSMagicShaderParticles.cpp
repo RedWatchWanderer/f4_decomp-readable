@@ -2057,7 +2057,6 @@ void ScrapArr::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Clear(bool f
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1401cdf80
-namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_DestructItems {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -2075,7 +2074,6 @@ void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_DestructItems(RefCount
 			pObject->DeleteThis();
 	}
 }
-}   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1401ce0a0
 extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];

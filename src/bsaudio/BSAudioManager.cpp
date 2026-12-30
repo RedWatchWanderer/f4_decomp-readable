@@ -14711,12 +14711,10 @@ void BSTScatterTableKernel_dtor_NiAVObject_BSISoundOutputModel()
 }   // namespace ns_BSTScatterTableKernel_dtor_NiAVObject_BSISoundOutputModel
 
 // @f4 0x141adecb0
-namespace ns_BSTScatterTableKernel_dtor_NiPoint3 {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_dtor_NiPoint3()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_dtor_NiPoint3
 
 // @f4 0x141adecc0
 // Does nothing (an empty override or callback).

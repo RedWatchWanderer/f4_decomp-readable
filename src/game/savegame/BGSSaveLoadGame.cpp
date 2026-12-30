@@ -5625,7 +5625,6 @@ int BSTHashMapBase_QSize_BGSFormChanges(Obj* self) { return self->m_a - self->m_
 }   // namespace ns_BSTHashMapBase_QSize_BGSFormChanges
 
 // @f4 0x140ce38e0
-namespace ns_BSTScatterTableBase_QSizeImpl_BGSFormChanges {
 struct Record
 {
     unsigned int unk00;
@@ -5636,7 +5635,6 @@ unsigned int BSTScatterTableBase_QSizeImpl_BGSFormChanges(const Record* record)
 {
     return record->unk04 - record->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_BGSFormChanges
 
 // @f4 0x140ce38f0
 extern char BSTScatterTableKernel_deadbeef_BSTScatterTableTraits_uint_BSPointerHandle_Actor;

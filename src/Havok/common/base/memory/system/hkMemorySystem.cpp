@@ -148,7 +148,6 @@ void* hkMemorySystem_getInstancePtr()
 }
 
 // @f4 0x141a7eb00
-namespace ns_hkMemorySystem_operator_delete {
 struct Obj
 {
     void hkMemorySystem_operator_delete();
@@ -157,7 +156,6 @@ struct Obj
 void Obj::hkMemorySystem_operator_delete()
 {
 }
-}   // namespace ns_hkMemorySystem_operator_delete
 
 // @f4 0x141a7eb10
 void hkMemorySystem_dtor(void*);
@@ -198,7 +196,6 @@ int hkMemorySystem_getDebugInterface()
 }
 
 // @f4 0x141a7eb60
-namespace ns_hkMemorySystem_getMemorySnapshot {
 struct hkMemorySnapshot;
 
 struct hkMemorySnapshot
@@ -212,7 +209,6 @@ hkMemorySnapshot* hkMemorySystem_getMemorySnapshot(void* apArg1, hkMemorySnapsho
     apArg2->m0 = 1;
     return apArg2;
 }
-}   // namespace ns_hkMemorySystem_getMemorySnapshot
 
 // @f4 0x141a7eb70
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.

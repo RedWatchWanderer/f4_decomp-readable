@@ -2554,7 +2554,6 @@ Value Key::CombatPositionMap_Key_QActor() const
 }   // namespace ns_CombatPositionMap_Key_QActor
 
 // @f4 0x1408c3dd0
-namespace ns_PlayerCharacter_QBulletAutoAim {
 // src: reasoned name. An owner with an embedded member at +0x720.
 struct PlayerCharacter {
     char unk00[0x720];
@@ -2567,7 +2566,6 @@ void* PlayerCharacter::QBulletAutoAim()
 {
     return member;
 }
-}   // namespace ns_PlayerCharacter_QBulletAutoAim
 
 // @f4 0x1408c3de0
 namespace ns_BSTHashMapBase_QContainsKey_CombatPositionMap {

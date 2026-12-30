@@ -977,7 +977,6 @@ extern "C" Vec3* ComputeRandomPoint(Vec3* self, const Vec3* other, float a, floa
 }
 
 // @f4 0x140e626f0
-namespace ns_CalcRandomIdleChatterTime {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" float TESRace_GetChatterMinValue(void* self);
 extern "C" float TESRace_GetChatterMaxValue(void* self);
@@ -1025,7 +1024,6 @@ extern "C" void CalcRandomIdleChatterTime(Cls* self)
 
     BSRandom_Float(xmm7, xmm6);
 }
-}   // namespace ns_CalcRandomIdleChatterTime
 
 // @f4 0x140e64460
 namespace ns_CheckShouldHelp {

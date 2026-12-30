@@ -12380,7 +12380,6 @@ extern "C" void Scaleform_GFx_AS3_SocketBuffer_Write_File(Cls* self, void* obj)
 }
 
 // @f4 0x1420db8e0
-namespace ns_Scaleform_GFx_AS3_SocketBuffer_Write_uchar {
 // src: reasoned name
 struct SocketBuffer
 {
@@ -12396,7 +12395,6 @@ int Scaleform_GFx_AS3_SocketBuffer_Write_uchar(SocketBuffer* self, void* src, in
     memcpy(dest, src, size);
     return size;
 }
-}   // namespace ns_Scaleform_GFx_AS3_SocketBuffer_Write_uchar
 
 // @f4 0x1420db910
 namespace ns_Scaleform_Render_PathDataEncoder_WriteChar_Array {

@@ -542,7 +542,6 @@ void hkpLimitedHingeConstraintData::setSolvingMethod(hkpConstraintAtom::SolvingM
 }   // namespace ns_hkpLimitedHingeConstraintData_setSolvingMethod
 
 // @f4 0x14192aec0
-namespace ns_hkpLimitedHingeConstraintData_getInertiaStabilizationFactor {
 struct Object;
 struct Object2;
 struct Object3;
@@ -571,7 +570,6 @@ Object2* hkpLimitedHingeConstraintData_getInertiaStabilizationFactor(Object* apA
     apArg3->m0 = value;
     return apArg2;
 }
-}   // namespace ns_hkpLimitedHingeConstraintData_getInertiaStabilizationFactor
 
 // @f4 0x14192aee0
 namespace ns_hkpLimitedHingeConstraintData_setInertiaStabilizationFactor {
@@ -641,10 +639,8 @@ hkEnum_hkpConstraintAtom_AtomType_unsigned_short_ctor_hkpLimitedHingeConstraintD
 }
 
 // @f4 0x14192af60
-namespace ns_hkEnum_hkpConstraintAtom_SolvingMethod_unsigned_char_ctor_hkpLimitedHingeConstraintData {
 struct Obj { unsigned char f; Obj(int e); };
 Obj::Obj(int e) { f = (unsigned char)e; }
-}   // namespace ns_hkEnum_hkpConstraintAtom_SolvingMethod_unsigned_char_ctor_hkpLimitedHingeConstraintData
 
 // @f4 0x14192af70
 // src: PC_PDB_2019 0x14192af70  hkEnum<hkpConstraintAtom::SolvingMethod,unsigned char>::hkEnum<hkpConstraintAtom::SolvingMethod,unsigned char>()

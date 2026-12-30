@@ -430,7 +430,6 @@ template FixedString<char, 10, 1, 1, StdAllocator<char>>::FixedString(const char
 }   // namespace ns_bnet_impl_detail_FixedString_ctor_char_10_1
 
 // @f4 0x1425e5c50
-namespace ns_bnet_impl_detail_FixedString_format_32_1 {
 void bnet_impl_detail_FixedString_vFormat_32_1(void* apThis, const char* apFormat, va_list aArgs);
 
 void* bnet_impl_detail_FixedString_format_32_1(void* apThis, const char* apFormat, ...)
@@ -440,7 +439,6 @@ void* bnet_impl_detail_FixedString_format_32_1(void* apThis, const char* apForma
 	bnet_impl_detail_FixedString_vFormat_32_1(apThis, apFormat, kArgs);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_format_32_1
 
 // @f4 0x1425e5c80
 namespace ns_bnet_impl_detail_FixedString_reserve_char_32 {
@@ -2443,13 +2441,11 @@ bool bnet_impl_detail_FixedString_IsOverflowEnabled_41_0()
 }
 
 // @f4 0x14260ea80
-namespace ns_bnet_impl_detail_FixedString_IsOverflowEnabled_wchar_t_2000 {
 // Always true (a trivial override).
 bool bnet_impl_detail_FixedString_IsOverflowEnabled_wchar_t_2000()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_IsOverflowEnabled_wchar_t_2000
 
 // @f4 0x14260ea90
 namespace ns_bnet_impl_detail_FixedString_IsOverflowEnabled_wchar_t_150 {
@@ -3049,7 +3045,6 @@ void* bnet_impl_detail_FixedString_data_char_65(StandInStruct* obj)
 }   // namespace ns_bnet_impl_detail_FixedString_data_char_65
 
 // @f4 0x142618a90
-namespace ns_bnet_impl_detail_FixedString_format_65_1 {
 void bnet_impl_detail_FixedString_vFormat_65_1(void* apThis, const char* apFormat, va_list aArgs);
 
 void* bnet_impl_detail_FixedString_format_65_1(void* apThis, const char* apFormat, ...)
@@ -3059,7 +3054,6 @@ void* bnet_impl_detail_FixedString_format_65_1(void* apThis, const char* apForma
 	bnet_impl_detail_FixedString_vFormat_65_1(apThis, apFormat, kArgs);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_format_65_1
 
 // @f4 0x142618ac0
 namespace ns_bnet_impl_detail_FixedString_reserve_char_65 {
@@ -3715,7 +3709,6 @@ size_t LastByteIndexOrFCF(const unsigned char* const* fields) {
 }
 
 // @f4 0x142628bb0
-namespace ns_bnet_impl_detail_FixedString_data_wchar_t_4048 {
 struct SmallBuffer
 {
     uint16_t* begin;
@@ -3733,7 +3726,6 @@ uint16_t* bnet_impl_detail_FixedString_data_wchar_t_4048(SmallBuffer* container)
         return begin;
     return container->inlineData;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_data_wchar_t_4048
 
 // @f4 0x142628be0
 namespace ns_bnet_impl_detail_FixedString_length_4048 {
@@ -4596,7 +4588,6 @@ void FixedString::bnet_impl_detail_FixedString_Append_33_uint64(const char* src,
 }   // namespace ns_bnet_impl_detail_FixedString_Append_33_uint64
 
 // @f4 0x14263f4f0
-namespace ns_bnet_impl_detail_FixedString_capacity_33_1 {
 // src: REASONED returns the last byte index, or the observed default for an empty range.
 size_t LastByteIndexOr20(const unsigned char* const* fields) {
     const size_t size = fields[2] - fields[0];
@@ -4605,7 +4596,6 @@ size_t LastByteIndexOr20(const unsigned char* const* fields) {
     }
     return 0x20;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_capacity_33_1
 
 // @f4 0x14263f520
 namespace ns_bnet_impl_detail_FixedString_length_33 {
@@ -5507,7 +5497,6 @@ bnet_impl_detail_FixedString_ctor_char_512::bnet_impl_detail_FixedString_ctor_ch
 }   // namespace ns_bnet_impl_detail_FixedString_ctor_char_512_0_2
 
 // @f4 0x14265d440
-namespace ns_bnet_impl_detail_FixedString_operator_add_assign_char_64 {
 extern void bnet_impl_detail_FixedString_Append_char_64(void* string, const char* suffix);
 // src: reasoned name; callee diagnostic identifies FixedString append operation.
 void* AppendFixedStringAndReturn(void* string, const char* suffix)
@@ -5515,7 +5504,6 @@ void* AppendFixedStringAndReturn(void* string, const char* suffix)
     bnet_impl_detail_FixedString_Append_char_64(string, suffix);
     return string;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_operator_add_assign_char_64
 
 // @f4 0x142664da0
 namespace ns_bnet_impl_detail_FixedString_ctor_64_0 {
@@ -6331,7 +6319,6 @@ void* bnet_impl_detail_FixedString_append_4000_uint64(void* apThis)
 }
 
 // @f4 0x142676720
-namespace ns_bnet_impl_detail_FixedString_format_1800_0 {
 void bnet_impl_detail_FixedString_vFormat_1800_0(void* apThis, const char* apFormat, va_list aArgs);
 
 void* bnet_impl_detail_FixedString_format_1800_0(void* apThis, const char* apFormat, ...)
@@ -6341,7 +6328,6 @@ void* bnet_impl_detail_FixedString_format_1800_0(void* apThis, const char* apFor
 	bnet_impl_detail_FixedString_vFormat_1800_0(apThis, apFormat, kArgs);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_format_1800_0
 
 // @f4 0x142676900
 namespace ns_bnet_impl_detail_FixedString_reserve_1800_0 {
@@ -7838,7 +7824,6 @@ void* bnet_impl_detail_FixedString_append_50_uint64(void* apThis)
 }   // namespace ns_bnet_impl_detail_FixedString_append_50_uint64
 
 // @f4 0x142696df0
-namespace ns_bnet_impl_detail_FixedString_format_16_1 {
 void bnet_impl_detail_FixedString_vFormat_16_1(void* apThis, const char* apFormat, va_list aArgs);
 
 void* bnet_impl_detail_FixedString_format_16_1(void* apThis, const char* apFormat, ...)
@@ -7848,7 +7833,6 @@ void* bnet_impl_detail_FixedString_format_16_1(void* apThis, const char* apForma
 	bnet_impl_detail_FixedString_vFormat_16_1(apThis, apFormat, kArgs);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_format_16_1
 
 // @f4 0x142697000
 namespace ns_bnet_impl_detail_FixedString_reserve_char_16 {
@@ -9267,7 +9251,6 @@ size_t LastByteIndexOrD(const unsigned char* const* fields) {
 }
 
 // @f4 0x1426b33f0
-namespace ns_bnet_impl_detail_FixedString_format_10_1 {
 void bnet_impl_detail_FixedString_vFormat_10_1(void* apThis, const char* apFormat, va_list aArgs);
 
 void* bnet_impl_detail_FixedString_format_10_1(void* apThis, const char* apFormat, ...)
@@ -9277,7 +9260,6 @@ void* bnet_impl_detail_FixedString_format_10_1(void* apThis, const char* apForma
 	bnet_impl_detail_FixedString_vFormat_10_1(apThis, apFormat, kArgs);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_format_10_1
 
 // @f4 0x1426b42d0
 namespace ns_bnet_impl_detail_FixedString_reserve_char_10 {
@@ -9576,7 +9558,6 @@ int DynFixedString_1426b9600::FormatV(const char* fmt, va_list args) {
 }   // namespace ns_bnet_impl_detail_FixedString_vFormat_160_1
 
 // @f4 0x1426b9880
-namespace ns_bnet_impl_detail_FixedString_format_40_1 {
 void bnet_impl_detail_FixedString_vFormat_40_1(void* apThis, const char* apFormat, va_list aArgs);
 
 void* bnet_impl_detail_FixedString_format_40_1(void* apThis, const char* apFormat, ...)
@@ -9586,7 +9567,6 @@ void* bnet_impl_detail_FixedString_format_40_1(void* apThis, const char* apForma
 	bnet_impl_detail_FixedString_vFormat_40_1(apThis, apFormat, kArgs);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_format_40_1
 
 // @f4 0x1426b98b0
 namespace ns_bnet_impl_detail_FixedString_reserve_char_40 {
@@ -10228,7 +10208,6 @@ void bnet_impl_detail_FixedString_Append_4096_0(String* str, const char* source,
 }   // namespace ns_bnet_impl_detail_FixedString_Append_4096_0
 
 // @f4 0x1426d9870
-namespace ns_bnet_impl_detail_FixedString_format_2000_1 {
 void bnet_impl_detail_FixedString_vFormat_2000_1(void* apThis, const char* apFormat, va_list aArgs);
 
 void* bnet_impl_detail_FixedString_format_2000_1(void* apThis, const char* apFormat, ...)
@@ -10238,7 +10217,6 @@ void* bnet_impl_detail_FixedString_format_2000_1(void* apThis, const char* apFor
 	bnet_impl_detail_FixedString_vFormat_2000_1(apThis, apFormat, kArgs);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_format_2000_1
 
 // @f4 0x1426d98a0
 namespace ns_bnet_impl_detail_FixedString_format_2000_0 {

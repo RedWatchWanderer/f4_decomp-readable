@@ -4645,7 +4645,6 @@ Position PagedBuffer::BSTObjectArena_Begin_CullingJob() const
 }   // namespace ns_BSTObjectArena_Begin_CullingJob
 
 // @f4 0x141cd1550
-namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Begin {
 // A position in a block chain: the current pointer and the block it is in.
 struct ChainPosition
 {
@@ -4689,7 +4688,6 @@ ChainPosition ChainReader::BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAll
 {
     return end == start ? ChainPosition(ResolvedStart(), 0) : ChainPosition(block ? end : 0, block);
 }
-}   // namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Begin
 
 // @f4 0x141cd15c0
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Begin {
@@ -5756,14 +5754,12 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CullingJob
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_CullingJob_SubGroupScrapHeap_QBuffer
 
 // @f4 0x141cd2bb0
-namespace ns_BSCullingGroup_QCallFadeNodeOnVisible {
 // movzx eax, byte ptr [rcx + 0x169]. // src: reasoned name
 
 unsigned char BSCullingGroup_QCallFadeNodeOnVisible(void* self, void* a2)
 {
     return *(unsigned char *)&((fields::BSCullingGroup *)self)->bCallFadeNodeOnVisible;
 }
-}   // namespace ns_BSCullingGroup_QCallFadeNodeOnVisible
 
 // @f4 0x141cd2bc0
 struct BSCullingGroup {

@@ -1710,7 +1710,6 @@ uint64_t BSPreCulledObjects_lambda_21e58582_helper_func_cdecl(uint64_t parameter
 }
 
 // @f4 0x14280ac60
-namespace ns_BSPreCulledObjects_lambda_f17fd087_operator_call {
 extern "C" {
     typedef void (__fastcall *FUN_VTABLE_ENTRY)(void* self, uint8_t param);
 }
@@ -1725,7 +1724,6 @@ int32_t BSPreCulledObjects_lambda_f17fd087_operator_call(void* self, void* param
 
     return 1;
 }
-}   // namespace ns_BSPreCulledObjects_lambda_f17fd087_operator_call
 
 // @f4 0x14280ac80
 typedef void (*Callback2V)(uint64_t, uint8_t);
@@ -3531,13 +3529,11 @@ unsigned int BSTScatterTableKernel_HashToIndex_BSTTuple_bool_BSTScatterTableHeap
 }
 
 // @f4 0x14280cfd0
-namespace ns_BSTScatterTableKernel_HashToIndex_NiAVObject_BSTTuple_bool {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_NiAVObject_BSTTuple_bool(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_NiAVObject_BSTTuple_bool
 
 // @f4 0x14280cfe0
 namespace ns_BSTScatterTableKernel_InitializeTable_BSTTuple_bool {

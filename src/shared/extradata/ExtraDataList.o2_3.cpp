@@ -274,7 +274,6 @@ void BSExtraData_SetFlags(int64_t self,uint16_t ausFlags,char abTF)
 }
 
 // @f4 0x1400b5e60
-namespace ns_MapMarkerData_SetFlags {
 // Stand-in for the owner class until include/ defines it.
 struct MapMarkerData {
     uint8_t unknown0[16];
@@ -284,7 +283,6 @@ struct MapMarkerData {
 
 // Stores the incoming value into the object's field.
 void MapMarkerData::SetFlags(bool value) { cFlags = value; }
-}   // namespace ns_MapMarkerData_SetFlags
 
 // @f4 0x1400b5e70
 struct BGSSaveFormBuffer {
@@ -302,7 +300,6 @@ void BGSSaveFormBuffer::SetForm(TESForm* value) {
 }
 
 // @f4 0x1400b5e80
-namespace ns_BSTBTreePolicy_Node_SetFromAccum_BSPointerHandle {
 struct Src {
     unsigned int a;          // 0
     unsigned int unk04;      // 4
@@ -321,7 +318,6 @@ void BSTBTreePolicy_Node_SetFromAccum_BSPointerHandle(Self* self, unsigned int i
         *p = src->a;
     self->arrB[index + 1] = src->b;
 }
-}   // namespace ns_BSTBTreePolicy_Node_SetFromAccum_BSPointerHandle
 
 // @f4 0x1400b5ea0
 void TESForm_SetInGameFormFlags(unsigned __int64, unsigned int, unsigned int);
@@ -455,7 +451,6 @@ void BGSLoadFormData::SetOldChangeFlags(int value) { iOldChangeFlags = value; }
 }   // namespace ns_BGSLoadFormData_SetOldChangeFlags
 
 // @f4 0x1400b5f70
-namespace ns_ExtraReferenceHandles_SetOrigReference {
 // ExtraReferenceHandles_SetOrigReference: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
 struct ExtraReferenceHandles {
@@ -464,7 +459,6 @@ struct ExtraReferenceHandles {
     void SetOrigReference(int* src);
 };
 void ExtraReferenceHandles::SetOrigReference(int* src) { hOriginalRef = *src; }
-}   // namespace ns_ExtraReferenceHandles_SetOrigReference
 
 // @f4 0x1400b5f80
 struct ExtraPatrolRefData {
@@ -555,7 +549,6 @@ void BGSLoadFormData::SetReconstructedForm(bool set)
 }
 
 // @f4 0x1400b5ff0
-namespace ns_ExtraOriginalReference_SetReference {
 // ExtraOriginalReference_SetReference: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
 struct ExtraOriginalReference {
@@ -564,7 +557,6 @@ struct ExtraOriginalReference {
     void SetReference(int* src);
 };
 void ExtraOriginalReference::SetReference(int* src) { hReference = *src; }
-}   // namespace ns_ExtraOriginalReference_SetReference
 
 // @f4 0x1400b6000
 void BSTBTreePolicy_Node_SetRightEntryNode_BSPointerHandle(unsigned __int64* values, unsigned int index, unsigned __int64 value)
@@ -1249,7 +1241,6 @@ void BSTScatterTableKernel_SetTableCounters_BSTSetKeyValuePolicy_BSTScatterTable
 }
 
 // @f4 0x1400b6830
-namespace ns_ExtraHeadingTarget_SetTarget {
 // ExtraHeadingTarget_SetTarget: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
 struct ExtraHeadingTarget {
@@ -1258,7 +1249,6 @@ struct ExtraHeadingTarget {
     void SetTarget(int* src);
 };
 void ExtraHeadingTarget::SetTarget(int* src) { hTarget = *src; }
-}   // namespace ns_ExtraHeadingTarget_SetTarget
 
 // @f4 0x1400b68f0
 namespace ns_BSTBTreePolicy_ShiftRight_BSPointerHandle {

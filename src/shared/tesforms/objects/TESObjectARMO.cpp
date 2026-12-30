@@ -796,7 +796,6 @@ extern "C" void TESObjectARMO_InstanceData_CreateBlockBashData(InstanceData* sel
 }   // namespace ns_TESObjectARMO_InstanceData_CreateBlockBashData
 
 // @f4 0x140331360
-namespace ns_TESObjectARMO_InstanceData_DeleteBlockBashData {
 class ArmorInstanceExtra {
 public:
   virtual ~ArmorInstanceExtra();
@@ -809,7 +808,6 @@ void ClearArmorInstanceExtra(void *instance) {
     delete *extra;
   *extra = 0;
 }
-}   // namespace ns_TESObjectARMO_InstanceData_DeleteBlockBashData
 
 // @f4 0x140331390
 namespace ns_TESObjectARMO_InstanceData_GetEnchantmentArray {
@@ -2589,7 +2587,6 @@ extern "C" void ModDamageTypes(Cls* self, void* a, void* b, uint8_t c)
 }   // namespace ns_ModDamageTypes
 
 // @f4 0x140333020
-namespace ns_GetDamageTypes {
 struct GetDamageTypes_Result
 {
     uint32_t kind;  // 0x00
@@ -2613,7 +2610,6 @@ bool GetDamageTypes_Object::GetDamageTypes(GetDamageTypes_Result* result) const
     result->value = v;
     return true;
 }
-}   // namespace ns_GetDamageTypes
 
 // @f4 0x140333040
 namespace ns_ModActorValues {
@@ -2782,7 +2778,6 @@ void ModMaterialSwaps_TESObjectARMO(void)
 }
 
 // @f4 0x1403330e0
-namespace ns_ModBlockBashImpactData {
 void BGSBlockBashData_ModBlockBashImpactData();
 
 void ModBlockBashImpactData(void)
@@ -2790,7 +2785,6 @@ void ModBlockBashImpactData(void)
     BGSBlockBashData_ModBlockBashImpactData();
     return;
 }
-}   // namespace ns_ModBlockBashImpactData
 
 // @f4 0x1403330f0
 void BGSBlockBashData_ModBlockBashMaterial();
@@ -5449,13 +5443,11 @@ void* ConcreteBoundObjectFormFactory_TESObjectARMO_29_1_1_GetPropertyBridge(UnkO
 }   // namespace ns_ConcreteBoundObjectFormFactory_TESObjectARMO_29_1_1_GetPropertyBridge
 
 // @f4 0x140335630
-namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyCount {
 // Returns the element type of this object.
 int BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyCount(void* self)
 {
     return 0xe;
 }
-}   // namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyCount
 
 // @f4 0x140335640
 namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyDisplayName {
@@ -5707,12 +5699,10 @@ BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result*
 }
 
 // @f4 0x1403357e0
-namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_MoveItems {
 // src: REASONED moves the requested elements in the array’s allocated storage.
 void MoveHeapArrayItemsOfSize10(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
     reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, dest, source, count, 0x10);
 }
-}   // namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140335920
 namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_RemoveFast {

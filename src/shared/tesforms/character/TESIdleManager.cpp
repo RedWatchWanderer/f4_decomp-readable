@@ -132,7 +132,6 @@ bool TESIdleManager_lambda_4b841932_operator_call(void* unused, Record** recordS
 }   // namespace ns_TESIdleManager_lambda_4b841932_operator_call
 
 // @f4 0x1405aa0f0
-namespace ns_EVENT_COLLECT_FILTER_ctor_TESIdleManager {
 
 
 EVENT_COLLECT_FILTER* EVENT_COLLECT_FILTER_ctor_TESIdleManager(EVENT_COLLECT_FILTER* apThis)
@@ -141,7 +140,6 @@ EVENT_COLLECT_FILTER* EVENT_COLLECT_FILTER_ctor_TESIdleManager(EVENT_COLLECT_FIL
 	apThis->bDefaultCheckConditions = 0;
 	return apThis;
 }
-}   // namespace ns_EVENT_COLLECT_FILTER_ctor_TESIdleManager
 
 // @f4 0x1405aa110
 // A 32-bit value at +0x0 with a flag at +0x4 saying it is set.

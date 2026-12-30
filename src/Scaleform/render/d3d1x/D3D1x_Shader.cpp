@@ -578,7 +578,6 @@ Object* Scaleform_HashsetCachedNodeEntry_ctor_Render_SourceFormatHash_ResultForm
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_Render_SourceFormatHash_ResultFormat_FixedSizeHash_int64
 
 // @f4 0x14233a770
-namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_Render_SourceFormatHash_ResultFormat_NodeRef {
 struct Src {
     uint64_t unk00;
     uint64_t unk08;
@@ -612,7 +611,6 @@ extern "C" Src* Scaleform_HashsetCachedNodeEntry_ctor_Render_SourceFormatHash_Re
     self->unk30 = second->unk10;
     return self;
 }
-}   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_Render_SourceFormatHash_ResultFormat_NodeRef
 
 // @f4 0x14233a7b0
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_D3D1x_Shader {

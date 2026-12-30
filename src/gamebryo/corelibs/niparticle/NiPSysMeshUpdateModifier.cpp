@@ -723,7 +723,6 @@ const NiRTTI* NiPSysMeshUpdateModifier::GetRTTI() const
 }   // namespace ns_NiPSysMeshUpdateModifier_GetRTTI
 
 // @f4 0x141c65f90
-namespace ns_NiParticlesData_GetRotationAngles {
 struct NiParticlesData {
     long long unk00;
     long long unk08;
@@ -744,7 +743,6 @@ void* NiParticlesData::GetRotationAngles()
 {
     return m_pfRotationAngles;
 }
-}   // namespace ns_NiParticlesData_GetRotationAngles
 
 // @f4 0x141c65fa0
 struct C {
@@ -761,7 +759,6 @@ unsigned short NiTArray_GetSize_NiTObjectArray(C* self)
 }
 
 // @f4 0x141c65fb0
-namespace ns_NiTArray_RemoveEnd_NiTNewInterface {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
 class Object
@@ -814,7 +811,6 @@ Ptr* NiTArray_RemoveEnd_NiTNewInterface(Stack* self, Ptr* out, void* unused1, vo
         top->Destroy();
     return out;
 }
-}   // namespace ns_NiTArray_RemoveEnd_NiTNewInterface
 
 // @f4 0x142af2c00
 struct TypeRegistration;

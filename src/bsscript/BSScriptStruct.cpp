@@ -839,7 +839,6 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_7f4e4e03_Move(const ScriptArrayCal
 }   // namespace ns_std_Func_impl_Move_lambda_7f4e4e03
 
 // @f4 0x14271d190
-namespace ns_std_Func_impl_Target_type_lambda_7f4e4e03 {
 // src: reasoned name
 
 extern unsigned char lambda_7f4e4e03_RTTI_Type_Descriptor[];
@@ -848,7 +847,6 @@ void* std_Func_impl_Target_type_lambda_7f4e4e03()
 {
     return lambda_7f4e4e03_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_7f4e4e03
 
 // @f4 0x14271d1a0
 class MemoryManager;

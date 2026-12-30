@@ -1016,7 +1016,6 @@ void NiBillboardNode::SetMode(unsigned short auiArg1)
 }   // namespace ns_NiBillboardNode_SetMode
 
 // @f4 0x140648ca0
-namespace ns_NiAlphaProperty_SetNoSorter {
 // NiAlphaProperty_SetNoSorter: sets or clears flag 0x2000 of the 16-bit flags at +0x28.
 // src: reasoned (name unknown)
 struct NiAlphaProperty {
@@ -1038,7 +1037,6 @@ void NiAlphaProperty::NiAlphaProperty_SetNoSorter(bool a_set)
         m_uFlags &= ~0x2000;
     }
 }
-}   // namespace ns_NiAlphaProperty_SetNoSorter
 
 // @f4 0x140648cc0
 struct Obj {

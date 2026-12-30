@@ -401,12 +401,10 @@ const StructArrayStorage* ArrayOfTuplesImplementation::ArrayOfTuplesImplementati
 }   // namespace ns_ArrayOfTuplesImplementation_getWorld
 
 // @f4 0x1417d4e10
-namespace ns_RealArrayView_getWorld {
 
 void* RealArrayView_getWorld(const RealArrayView* self) {
     return self->m_world;
 }
-}   // namespace ns_RealArrayView_getWorld
 
 // @f4 0x1417d4e20
 namespace ns_StructArrayImplementation_getWorld {
@@ -5206,7 +5204,6 @@ L_35: ;
 }   // namespace ns_hkDataClassDict_setMemberDefault
 
 // @f4 0x1417d7840
-namespace ns_PointerArrayImplementation_setObject {
 
 struct PointerArrayImplementation {
     uint8_t unk00[0x10];
@@ -5223,7 +5220,6 @@ void PointerArrayImplementation_setObject(PointerArrayImplementation* array, int
         delete old;
     array->m_data_m_data[index] = object;
 }
-}   // namespace ns_PointerArrayImplementation_setObject
 
 // @f4 0x1417d78a0
 namespace ns_StructArrayImplementation_setObject {

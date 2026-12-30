@@ -9779,7 +9779,6 @@ uint32_t Find_MagicItem(uint8_t* arr, const uint64_t* key, uint32_t start)
 }
 
 // @f4 0x140ecd6b0
-namespace ns_Find_MagicItem_BSTSmallArrayHeapAllocator_32_MagicItem {
 typedef uint64_t Elem;
 struct SmallArr {
     uint32_t capFlags;
@@ -9808,7 +9807,6 @@ struct SmallArr {
 int32_t FindKey(SmallArr* arr, const uint64_t* key) {
     return arr->Find(key);
 }
-}   // namespace ns_Find_MagicItem_BSTSmallArrayHeapAllocator_32_MagicItem
 
 // @f4 0x140ecd710
 int32_t Find_TESQuest_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {

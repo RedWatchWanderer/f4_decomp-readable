@@ -6057,7 +6057,6 @@ void BSScript_Struct_operator_delete(void* object)
 }   // namespace ns_BSScript_Struct_operator_delete
 
 // @f4 0x141324010
-namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptObjectBindPolicy {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
     virtual void DeleteThis(uint32_t flags);
@@ -6090,7 +6089,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BGSGameScriptObjectB
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptObjectBindPolicy
 
 // @f4 0x141324050
 namespace ns_BSScript_MergedBoundScript_operator_assign {

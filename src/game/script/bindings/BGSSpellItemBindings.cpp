@@ -425,7 +425,6 @@ bool GameScript_latentMem_Spell_RemoteCast(Shared* source, uint32_t id, void* ap
 }   // namespace ns_GameScript_latentMem_Spell_RemoteCast
 
 // @f4 0x1413e7a70
-namespace ns_GameScript_BindSpellItemTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -435,7 +434,6 @@ void GameScript_BindSpellItemTypeToScript(Holder* holder)
 {
     holder->sink->Report(25, "Spell");
 }
-}   // namespace ns_GameScript_BindSpellItemTypeToScript
 
 // @f4 0x1413e7a90
 namespace ns_GameScript_BindSpellItemToScript {

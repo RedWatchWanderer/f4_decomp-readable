@@ -2484,11 +2484,9 @@ void* BSTScatterTableEntry_QKey_BSStaticTriShapeDB(void* self) {
 }
 
 // @f4 0x142841160
-namespace ns_BSTScatterTableEntry_QKey_TriShape {
 void* BSTScatterTableEntry_QKey_TriShape(void* self) {
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_TriShape
 
 // @f4 0x142841170
 void* BSTScrapSet_Entry_QKey_BSTriShape(void* self) {

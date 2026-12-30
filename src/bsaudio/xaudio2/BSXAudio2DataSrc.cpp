@@ -1679,7 +1679,6 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSXAudio2DataSrc
 
 // @f4 0x141af7c70
-namespace ns_Find_BSXAudio2StreamEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1694,7 +1693,6 @@ int32_t Find_BSXAudio2StreamEvent_ArrayEqualFunctor(BSTPointerArray* array, void
     }
     return index;
 }
-}   // namespace ns_Find_BSXAudio2StreamEvent_ArrayEqualFunctor
 
 // @f4 0x141af7cc0
 namespace ns_Find_BSTEventSink_BSXAudio2StreamEvent {
@@ -3414,7 +3412,6 @@ void SmallArray::BSTArray_Clear_BSXAudio2DataSrc(bool a_freeMemory)
 }   // namespace ns_BSTArray_Clear_BSXAudio2DataSrc
 
 // @f4 0x141af9730
-namespace ns_BSTArray_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
     uint8_t pad0[0x8];
@@ -3437,7 +3434,6 @@ void NiCamera::BSTArray_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_Clea
         *((uint32_t*)this + 6) = 0;
     }
 }
-}   // namespace ns_BSTArray_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_Clear
 
 // @f4 0x141af9760
 namespace ns_BSTArray_BSTEventSink_BSXAudio2StreamEvent_BSTArrayHeapAllocator_Clear {
@@ -4434,7 +4430,6 @@ int init_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA()
 }   // namespace ns_init_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA
 
 // @f4 0x142aec0c0
-namespace ns_init_BSXAudio2DataSrc_WavExt {
 extern "C" {
 extern const char str_wav[];           // ".wav"
 extern const unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable[];  // allocator functor vftable
@@ -4485,7 +4480,6 @@ void init_BSXAudio2DataSrc_WavExt()
         }
     }
 }
-}   // namespace ns_init_BSXAudio2DataSrc_WavExt
 
 // @f4 0x142aec170
 namespace ns_init_PacketLock {

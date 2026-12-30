@@ -81,7 +81,6 @@ void* LoadProcess::AllocTag()
 }   // namespace ns_Scaleform_GFx_LoadProcess_AllocTag_Scaleform_GFx_AS3_DoAbc
 
 // @f4 0x1422ed9f0
-namespace ns_Scaleform_GFx_AS3_AvmMovieClip_ctor {
 struct AvmMovieClip;
 
 struct AvmMovieClip
@@ -109,7 +108,6 @@ void* Scaleform_GFx_AS3_AvmMovieClip_ctor(AvmMovieClip* apArg1)
     apArg1->m50 = Scaleform_GFx_AS3_AvmMovieClip_vftable_AvmSpriteBase;
     return apArg1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmMovieClip_ctor
 
 // @f4 0x1422edba0
 namespace ns_Scaleform_GFx_AS3_AbcDataBuffer_dtor {

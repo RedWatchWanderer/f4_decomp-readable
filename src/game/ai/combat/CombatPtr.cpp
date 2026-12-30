@@ -59,7 +59,6 @@ bool CombatPtr_lambda_4b841932_operator_call(void* self, FlagsObject** objectHan
 }
 
 // @f4 0x1409b3be0
-namespace ns_CombatPtr_ctor {
 
 // src: reasoned name. Takes the pointer with no index (-1) and returns the record (a constructor, written out).
 CombatPtr* CombatPtr_ctor(CombatPtr* record, void* pointer)
@@ -68,10 +67,8 @@ CombatPtr* CombatPtr_ctor(CombatPtr* record, void* pointer)
     record->uiOffset = 0xFFFFFFFF;
     return record;
 }
-}   // namespace ns_CombatPtr_ctor
 
 // @f4 0x1409b3c00
-namespace ns_CombatPtr_ctor_CombatBehaviorThread {
 
 // src: reasoned name. Keeps the base and the value relative to it; returns the record (a constructor, written out).
 CombatPtr* CombatPtr_ctor_CombatBehaviorThread(CombatPtr* record, const uint32_t* base, uint32_t value)
@@ -80,7 +77,6 @@ CombatPtr* CombatPtr_ctor_CombatBehaviorThread(CombatPtr* record, const uint32_t
     record->uiOffset = value - *base;
     return record;
 }
-}   // namespace ns_CombatPtr_ctor_CombatBehaviorThread
 
 // @f4 0x1409b3c20
 // src: reasoned name. A position: a pointer to a base and an offset from it (-1 when the base itself is meant).

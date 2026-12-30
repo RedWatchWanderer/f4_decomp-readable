@@ -3363,7 +3363,6 @@ void bhkCharacterController_GetCharController(void* apArg1, void* apArg2)
 }   // namespace ns_bhkCharacterController_GetCharController
 
 // @f4 0x141d9c6b0
-namespace ns_bhkCharacterController_HoldCollisionObjectResources {
 uint64_t BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(uint64_t, uint64_t);
 
 void bhkCharacterController_HoldCollisionObjectResources(uint64_t self, uint64_t apDeferredReleaseColObjs)
@@ -3383,7 +3382,6 @@ void bhkCharacterController_HoldCollisionObjectResources(uint64_t self, uint64_t
         }
     }
 }
-}   // namespace ns_bhkCharacterController_HoldCollisionObjectResources
 
 // @f4 0x141d9c720
 namespace ns_bhkCharacterController_Init {
@@ -5187,7 +5185,6 @@ uint32_t BSTArray_Add_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator(Objec
 }   // namespace ns_BSTArray_Add_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator
 
 // @f4 0x141da06c0
-namespace ns_BSCRC32_CRC_bhkNPCollisionObject_bhkCharacterController {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -5199,7 +5196,6 @@ uint32_t BSCRC32_CRC_bhkNPCollisionObject_bhkCharacterController(uint64_t* value
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_bhkNPCollisionObject_bhkCharacterController
 
 // @f4 0x141da06e0
 namespace ns_BSCRC32_CRC_bhkNPCollisionObject_BSIntToType_bhkCharacterController {
@@ -6687,7 +6683,6 @@ void BSTScatterTableBase_dtor_DamageImpactData(Collection* object)
 }   // namespace ns_BSTScatterTableBase_dtor_DamageImpactData
 
 // @f4 0x141da1eb0
-namespace ns_hkRefPtr_bhkCharacterState_dtor {
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_bhkCharacterState_dtor(SharedObject** slot)
@@ -6705,7 +6700,6 @@ void hkRefPtr_bhkCharacterState_dtor(SharedObject** slot)
     }
     *slot = nullptr;
 }
-}   // namespace ns_hkRefPtr_bhkCharacterState_dtor
 
 // @f4 0x141da1f10
 struct hkRefPtr_hknpCapsuleShape_dtor_Object {
@@ -7298,7 +7292,6 @@ void hkRefPtr_hknpCharacterStateManager_operator_assign(SharedObject** slot, Sha
 }
 
 // @f4 0x141da2540
-namespace ns_hkRefPtr_hknpConvexShape_operator_assign_bhkCharacterController {
 void hkRefPtr_hknpConvexShape_operator_assign_bhkCharacterController(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -7322,7 +7315,6 @@ void hkRefPtr_hknpConvexShape_operator_assign_bhkCharacterController(SharedObjec
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hknpConvexShape_operator_assign_bhkCharacterController
 
 // @f4 0x141da25d0
 namespace ns_hkRefPtr_hknpShape_operator_assign_bhkCharacterController {
@@ -9140,7 +9132,6 @@ bool BSTScatterTableKernelUnsignedFloat::QContainsKey(BSTScatterTableEntryUnsign
 }   // namespace ns_BSTScatterTableKernel_QContainsKey_float_BSTScatterTableHeapAllocator
 
 // @f4 0x141da4bd0
-namespace ns_BSTScatterTableBase_QContainsKeyImpl_uint_float {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 struct BSTScatterTableEntry_uint_float_8 {
@@ -9180,7 +9171,6 @@ bool BSTScatterTableBase_uint_float_8::QContainsKeyImpl(const uint32_t& aKey) co
     }
     return result ? true : false;
 }
-}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_uint_float
 
 // @f4 0x141da4e10
 namespace ns_bhkCharacterController_QUseZ {

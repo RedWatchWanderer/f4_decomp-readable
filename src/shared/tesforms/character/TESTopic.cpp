@@ -504,7 +504,6 @@ void TESTopic::CreateGroupData(FORM* header, FORM_GROUP* group)
 }   // namespace ns_TESTopic_CreateGroupData
 
 // @f4 0x1406195b0
-namespace ns_TESTopic_GetDialogueSubtypeFrom4CC {
 extern char pTopicSubtypeData_0_uiUniqueID[];
 struct Rec { int key; char rest[0x24]; };
 int TESTopic_GetDialogueSubtypeFrom4CC(unsigned int key)
@@ -520,7 +519,6 @@ loop:
 done:
     return found;
 }
-}   // namespace ns_TESTopic_GetDialogueSubtypeFrom4CC
 
 // @f4 0x1406195e0
 namespace ns_TESTopic_SetTopicPriority {
@@ -1574,7 +1572,6 @@ void TESTopic_InitInfoTree(int64_t self)
 }   // namespace ns_TESTopic_InitInfoTree
 
 // @f4 0x14061c4b0
-namespace ns_TESTopic_lambda_8de6e4b6_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -1594,7 +1591,6 @@ int TESTopic_lambda_8de6e4b6_operator_call(void* self, Closable21e* target)
     }
     return 1;
 }
-}   // namespace ns_TESTopic_lambda_8de6e4b6_operator_call
 
 // @f4 0x14061c4e0
 namespace ns_TESTopic_lambda_8de6e4b6_helper_func_cdecl {
@@ -1897,7 +1893,6 @@ uint32_t BSCRC32_CRC_TESTopic_BSIntToType(Key** key, int flags, Context* context
 }   // namespace ns_BSCRC32_CRC_TESTopic_BSIntToType
 
 // @f4 0x14061c950
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_AlwaysMatchFunctor {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -1946,7 +1941,6 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_AlwaysMatchFunctor
 
 // @f4 0x14061ca80
 namespace ns_BSTScatterTableKernel_GetAt_TESTopic {
@@ -2717,7 +2711,6 @@ void* TESTopic_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESTopic_scalar_deleting_dtor
 
 // @f4 0x14061dad0
-namespace ns_BSTArray_TESTopicInfo_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2737,7 +2730,6 @@ uint32_t BSTArray_TESTopicInfo_BSTArrayHeapAllocator_Add(PointerArray* array, vo
     }
     return index;
 }
-}   // namespace ns_BSTArray_TESTopicInfo_BSTArrayHeapAllocator_Add
 
 // @f4 0x14061db30
 namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Add {
@@ -3225,10 +3217,8 @@ unsigned int TESTopicInfo::GetInfoIndex() {
 }   // namespace ns_TESTopicInfo_GetInfoIndex
 
 // @f4 0x14061e200
-namespace ns_BSSimpleList_DialogueItem_GetItem {
 // Returns the object itself.
 void* BSSimpleList_DialogueItem_GetItem(void* self) { return self; }
-}   // namespace ns_BSSimpleList_DialogueItem_GetItem
 
 // @f4 0x14061e210
 namespace ns_BSSimpleList_TESTopic_GetItem {
@@ -3490,7 +3480,6 @@ bool TESTopicInfo::TESTopicInfo_QDoAllBeforeRepeating() const
 }   // namespace ns_TESTopicInfo_QDoAllBeforeRepeating
 
 // @f4 0x14061e530
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_QEmpty {
 class NiAVObject {
 public:
     bool BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_QEmpty();
@@ -3504,7 +3493,6 @@ bool NiAVObject::BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_QEmpty(
 {
     return flags == 0;
 }
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_QEmpty
 
 // @f4 0x14061e540
 namespace ns_TESTopic_InfoTree_QFirstChild {
@@ -3600,10 +3588,8 @@ void* BSTScatterTableDefaultKVStorage_TESTopic_unsigned_int_QKey(void* self) { r
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESTopic_unsigned_int_QKey
 
 // @f4 0x14061e5b0
-namespace ns_BSTScatterTableEntry_QKey_TESTopic {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_TESTopic(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_TESTopic
 
 // @f4 0x14061e5c0
 namespace ns_TESTopic_InfoTree_Node_QLeft {
@@ -3732,7 +3718,6 @@ void* BSTScatterTableEntry_QValue_TESTopic_uint(UnkObject* self) {
 }   // namespace ns_BSTScatterTableEntry_QValue_TESTopic_uint
 
 // @f4 0x14061e660
-namespace ns_RandomUnsignedInt_TESTopic {
 void BSRandom_UnsignedInt_uint_2();
 
 void RandomUnsignedInt(void)
@@ -3740,7 +3725,6 @@ void RandomUnsignedInt(void)
     BSRandom_UnsignedInt_uint_2();
     return;
 }
-}   // namespace ns_RandomUnsignedInt_TESTopic
 
 // @f4 0x14061e670
 namespace ns_BSTScatterTableBase_Rehash_TESTopic_uint {
@@ -4289,7 +4273,6 @@ void init_DEG_1_TESTopic()
 }   // namespace ns_init_DEG_1_TESTopic
 
 // @f4 0x1429d84d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESTopic {
 extern unsigned char EmptyIdentifierSC_TESTopic[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4297,7 +4280,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESTopic()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESTopic, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESTopic
 
 // @f4 0x1429d84e0
 extern uint8_t atexit_OldFileFormIDMap;

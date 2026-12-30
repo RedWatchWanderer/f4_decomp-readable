@@ -435,7 +435,6 @@ void BSFile::EnableReadThroughStreamer(bool auiArg1, unsigned int auiArg2)
 }   // namespace ns_BSFile_EnableReadThroughStreamer
 
 // @f4 0x141b54eb0
-namespace ns_BSFile_GetLastSaveTime {
 extern "C" __declspec(dllimport) void* __stdcall FindFirstFileA(const char* name, void* data);
 extern "C" __declspec(dllimport) int __stdcall FileTimeToSystemTime(const void* fileTime, void* systemTime);
 extern "C" __declspec(dllimport) int __stdcall SystemTimeToTzSpecificLocalTime(const void* tz, const void* utc, void* local);
@@ -472,7 +471,6 @@ extern "C" Out* BSFile_GetLastSaveTime(Cls* self, Out* out)
     FindClose(handle);
     return out;
 }
-}   // namespace ns_BSFile_GetLastSaveTime
 
 // @f4 0x141b54f60
 namespace ns_BSFile_Close {

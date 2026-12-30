@@ -1792,7 +1792,6 @@ void CombatInventory::CombatInventory_CalculateCurrentMaximumRanges(int32_t trac
 }   // namespace ns_CombatInventory_CalculateCurrentMaximumRanges
 
 // @f4 0x14103f730
-namespace ns_CombatInventory_GetMaximumScore {
 // src: reasoned layout from this function: the found object (a float at +0x20)
 struct FoundFloatObject {
     uint8_t unk00[0x20];
@@ -1808,7 +1807,6 @@ float CombatInventory_GetMaximumScore(FoundFloatKey* key)
     FoundFloatObject* object = CombatInventory_FindCurrentMaximumScoreItem(key);
     return object ? object->value : 0.0f;
 }
-}   // namespace ns_CombatInventory_GetMaximumScore
 
 // @f4 0x14103f8d0
 namespace ns_CombatInventory_ForceEquipmentUpdate {
@@ -4888,7 +4886,6 @@ void BSTArray<Entry, BSScrapArrayAllocator>::ConstructItems<const Entry&>(
 }   // namespace ns_BSTArray_ConstructItems_float_CombatInventoryItem
 
 // @f4 0x141047510
-namespace ns_Find_TESForm_BGSObjectInstance {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -4903,7 +4900,6 @@ int32_t Find_TESForm_BGSObjectInstance(BSTPointerArray* array, void* const* key,
     }
     return index;
 }
-}   // namespace ns_Find_TESForm_BGSObjectInstance
 
 // @f4 0x141047560
 namespace ns_Find_CombatInventoryResourceManager {
@@ -6677,7 +6673,6 @@ bool IsInArray_FindEquippedItemFunctor2(void* self, void* arValue, void* arFunct
 }   // namespace ns_IsInArray_FindEquippedItemFunctor2
 
 // @f4 0x141048d60
-namespace ns_IsInArray_FindEquippedItemFunctor {
 bool IsInArray_FindEquippedItemFunctor(const void* arr, const uint64_t* key)
 {
     const uint8_t* base = static_cast<const uint8_t*>(arr);
@@ -6691,7 +6686,6 @@ bool IsInArray_FindEquippedItemFunctor(const void* arr, const uint64_t* key)
     }
     return idx != static_cast<uint32_t>(-1);
 }
-}   // namespace ns_IsInArray_FindEquippedItemFunctor
 
 // @f4 0x141048dc0
 namespace ns_BSTScatterTableBase_KillTable_BGSObjectInstance_BSTSetKeyValuePolicy {
@@ -8495,7 +8489,6 @@ void CombatSortedInventoryItemArray::CombatSortedInventoryItemArray_dtor()
 }   // namespace ns_CombatSortedInventoryItemArray_dtor
 
 // @f4 0x14104a790
-namespace ns_NiPointer_CombatInventoryItem_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -8529,7 +8522,6 @@ RefCell42a* NiPointer_CombatInventoryItem_operator_assign(RefCell42a* self, RefC
 
     return self;
 }
-}   // namespace ns_NiPointer_CombatInventoryItem_operator_assign
 
 // @f4 0x14104a980
 namespace ns_BSTHashMapBase_CopyKV_operator_call_BGSObjectInstance {
@@ -9567,7 +9559,6 @@ void BSTArray_DestructItems_CombatInventoryItem(RefCounted*** apThis, unsigned i
 }   // namespace ns_BSTArray_DestructItems_CombatInventoryItem
 
 // @f4 0x14104b6f0
-namespace ns_BSTArray_CombatEquippedItem_BSTArrayHeapAllocator_DestructItems {
 // BSTArray_CombatEquippedItem_BSTArrayHeapAllocator_DestructItems: destroys a run of entries of an array (from the given position, the given count): each entry's object
 // pointer lets go of its reference. NiRefObject and NiPointer are private stand-ins with CommonLibF4's names
 // (NiRefObject.h, NiSmartPointer.h); the array and its entries are in own words.
@@ -9592,7 +9583,6 @@ void ObjectEntryArray::BSTArray_CombatEquippedItem_BSTArrayHeapAllocator_Destruc
     for (uint32_t i = 0; i < count; ++i)
         first[i].~ObjectEntry();
 }
-}   // namespace ns_BSTArray_CombatEquippedItem_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x14104b7f0
 namespace ns_BSTScatterTableKernel_GetAt_CombatInventory_2 {
@@ -10430,12 +10420,10 @@ __int64 CombatInventoryItemResource_QActorValue(const __int64* value)
 }   // namespace ns_CombatInventoryItemResource_QActorValue
 
 // @f4 0x14104c340
-namespace ns_BSTSmallArrayHeapAllocator_2048_QAllocSize {
 unsigned int BSTSmallArrayHeapAllocator_2048_QAllocSize(const unsigned int* value)
 {
     return *value & 0x7fffffff;
 }
-}   // namespace ns_BSTSmallArrayHeapAllocator_2048_QAllocSize
 
 // @f4 0x14104c350
 namespace ns_BSTSmallArrayHeapAllocator_2048_QBuffer_CombatInventory {
@@ -10574,12 +10562,10 @@ float CombatEquipment::QEquipmentScore()
 }   // namespace ns_CombatEquipment_QEquipmentScore
 
 // @f4 0x14104c400
-namespace ns_CombatInventory_QFlag {
 // src: REASONED tests whether any selected bits of the field are set.
 bool WordAt1E8HasMaskBits(const uint16_t* fields, uint16_t mask) {
     return (fields[244] & mask) != 0;
 }
-}   // namespace ns_CombatInventory_QFlag
 
 // @f4 0x14104c410
 namespace ns_CombatInventoryItem_QID {
@@ -11656,7 +11642,6 @@ void init_DEG_1_CombatInventory()
 }   // namespace ns_init_DEG_1_CombatInventory
 
 // @f4 0x142ab90d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatInventory {
 extern unsigned char EmptyIdentifierSC_CombatInventory[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -11664,7 +11649,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatInventory()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatInventory, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatInventory
 
 // @f4 0x142ab90e0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatInventory {

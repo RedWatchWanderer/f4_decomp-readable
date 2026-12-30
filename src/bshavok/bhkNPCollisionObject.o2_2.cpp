@@ -822,7 +822,6 @@ void BSTScatterTableBase_dtor_bhkNPCollisionObjectUnlinked(Object* apArg1)
 }   // namespace ns_BSTScatterTableBase_dtor_bhkNPCollisionObjectUnlinked
 
 // @f4 0x141d82bf0
-namespace ns_bhkNPCollisionProxyObject_dtor {
 extern "C" {
     void NiCollisionObject_dtor(void* param);
 }
@@ -851,7 +850,6 @@ void bhkNPCollisionProxyObject_dtor(bhkNPCollisionProxyObject* self) {
     }
     NiCollisionObject_dtor(self);
 }
-}   // namespace ns_bhkNPCollisionProxyObject_dtor
 
 // @f4 0x141d82c20
 // Private stand-ins (Q5 debt): reference-counted objects with the count at

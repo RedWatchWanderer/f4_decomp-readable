@@ -4974,7 +4974,6 @@ int32_t Find_InventoryUserUIInterface(BSTPointerArray* array, void* const* key, 
 }
 
 // @f4 0x140af5130
-namespace ns_Find_TESBoundObject_BSTArrayHeapAllocator_TESBoundObject {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
@@ -4991,7 +4990,6 @@ int32_t Find_TESBoundObject_BSTArrayHeapAllocator_TESBoundObject(PointerArray* a
     }
     return index;
 }
-}   // namespace ns_Find_TESBoundObject_BSTArrayHeapAllocator_TESBoundObject
 
 // @f4 0x140af5180
 namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_ForEach_lambda_32713eb1 {
@@ -8054,7 +8052,6 @@ template BSTArrayIterator<InventoryUserUIInterfaceEntry> BSTArray<InventoryUserU
 }   // namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x140af82c0
-namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_RemoveFast_uint {
 extern void BSTArray_DestructItems_InventoryUserUIInterfaceEntry(void* self, uint32_t index, uint32_t count);
 
 void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_RemoveFast(void* self, uint32_t index, uint32_t count)
@@ -8067,7 +8064,6 @@ void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_RemoveFast(voi
     base->MoveItems(*reinterpret_cast<void**>(raw), index, base->size - moveCount, moveCount, 0x20);
     base->size -= count;
 }
-}   // namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_RemoveFast_uint
 
 // @f4 0x140af8340
 namespace ns_Scaleform_GFx_Value_SetInt {

@@ -3321,7 +3321,6 @@ void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
 }
 
 // @f4 0x141c18a30
-namespace ns_NiStreamLoadEnum_NiTimeController_CycleType {
 struct Stream
 {
 	virtual void F0();
@@ -3339,7 +3338,6 @@ void NiStreamLoadEnum_NiTimeController_CycleType(char* apThis, void* apValue)
 	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
 	pStream->iPos += pStream->Read(apValue, 4);
 }
-}   // namespace ns_NiStreamLoadEnum_NiTimeController_CycleType
 
 // @f4 0x141c18a60
 struct Virtual7

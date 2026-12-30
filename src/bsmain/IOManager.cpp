@@ -2740,13 +2740,11 @@ void IOTask_Run(BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask*)
 }
 
 // @f4 0x141ca4c90
-namespace ns_IOTask_Cancel {
 class AttachDistant3DTask;
 
 void IOTask_Cancel(AttachDistant3DTask*)
 {
 }
-}   // namespace ns_IOTask_Cancel
 
 // @f4 0x141ca4ca0
 class AddCellGrassTask;
@@ -2757,13 +2755,11 @@ bool IOTask_Process(const AddCellGrassTask*)
 }
 
 // @f4 0x141ca4cb0
-namespace ns_IOTask_PostProcess {
 class AudioLoadForPlaybackTask;
 
 void IOTask_PostProcess(AudioLoadForPlaybackTask*)
 {
 }
-}   // namespace ns_IOTask_PostProcess
 
 // @f4 0x141ca4cc0
 namespace ns_IOTask_Requeue {
@@ -2846,7 +2842,6 @@ IOSystemTask::~IOSystemTask()
 void* IOManager_lambda_05ba3c6c_ctor(void** self, void* value) { *self = value; return self; }
 
 // @f4 0x141ca4db0
-namespace ns_IOManager_lambda_05ba3c6c_operator_call {
 struct Ctx;
 
 struct Inner
@@ -2875,10 +2870,8 @@ void* IOManager_lambda_05ba3c6c_operator_call(Outer* self, int64_t* key, void* a
 	} while (IOManager_OnProcessResources(self->inner->ctx, result));
 	return result;
 }
-}   // namespace ns_IOManager_lambda_05ba3c6c_operator_call
 
 // @f4 0x141ca4e50
-namespace ns_IOManager_lambda_ebe25101_operator_call {
 struct JobWorker {
     uint8_t unk00[0x40];
     DWORD threadId;
@@ -2930,7 +2923,6 @@ bool JobQueue::IOManager_lambda_ebe25101_operator_call(Job* job) {
     }
     return false;
 }
-}   // namespace ns_IOManager_lambda_ebe25101_operator_call
 
 // @f4 0x141ca4f30
 namespace ns_IOManager_lambda_15ebfcc2_operator_call {
@@ -3713,7 +3705,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAcce
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_RightLeft
 
 // @f4 0x141ca5860
-namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAccess_LeftRight {
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAccess_LeftRight(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -3782,7 +3773,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAcce
     l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
     return true;
 }
-}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAccess_LeftRight
 
 // @f4 0x141ca59b0
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAccess_RightLeft(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
@@ -3951,7 +3941,6 @@ RecordArray* BSTArray_ctor_BSTaskManagerTaskCycleComleteEvent(RecordArray* self)
 }   // namespace ns_BSTArray_ctor_BSTaskManagerTaskCycleComleteEvent
 
 // @f4 0x141ca5c10
-namespace ns_BSTArray_BSTEventSink_BSTaskManagerWaitAction_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3964,7 +3953,6 @@ void* BSTArray_BSTEventSink_BSTaskManagerWaitAction_BSTArrayHeapAllocator_ctor(v
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSTEventSink_BSTaskManagerWaitAction_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141ca5c30
 extern "C" {
@@ -4067,7 +4055,6 @@ LockedLists141CA5D20::LockedLists141CA5D20() : flag(false)
 }   // namespace ns_BSTEventSource_BSTaskManagerWaitAction_ctor
 
 // @f4 0x141ca5dd0
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_ctor {
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x1000];
@@ -4092,7 +4079,6 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_ctor()
     count1180 = 0;
     return this;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_ctor
 
 // @f4 0x141ca5e10
 namespace ns_BSTaskManagerTaskCycleComleteEvent_ctor {
@@ -4346,7 +4332,6 @@ void IOManagerThread_dtor(BSTaskThread* object)
 }   // namespace ns_IOManagerThread_dtor
 
 // @f4 0x141ca6140
-namespace ns_NiPointer_IOTask_operator_assign {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -4367,7 +4352,6 @@ RefCounted** NiPointer_IOTask_operator_assign(RefCounted** apThis, RefCounted* a
 	}
 	return apThis;
 }
-}   // namespace ns_NiPointer_IOTask_operator_assign
 
 // @f4 0x141ca6280
 namespace ns_BSTaskThread_scalar_deleting_dtor {
@@ -4849,7 +4833,6 @@ int PointerArray::BSTArray_MoveItems_BSTaskManagerWaitAction(uint32_t destinatio
 }
 
 // @f4 0x141ca6970
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Next {
 struct Queue
 {
     void* slots[512];      // 0x0000
@@ -4887,7 +4870,6 @@ void* Queue::BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Next()
     }
     return 0;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Next
 
 // @f4 0x141ca6a30
 namespace ns_BSTEventSource_BSTaskManagerTaskCycleComleteEvent_Notify {
@@ -5419,7 +5401,6 @@ bool BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_TryAdd(IOTaskQueue* self, IO
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_TryAdd
 
 // @f4 0x141ca7a90
-namespace ns_IOManagerThread_WaitExit {
 struct WorkerCompletionFlag {
   volatile bool ready;
 };
@@ -5437,7 +5418,6 @@ void WaitForWorkerCompletion(const void *worker) {
     }
   }
 }
-}   // namespace ns_IOManagerThread_WaitExit
 
 // @f4 0x142af43e0
 void atexit_BSResource_StreamerTraits_MaxKeyValue_IOManager();

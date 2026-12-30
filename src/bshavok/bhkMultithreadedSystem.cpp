@@ -41,7 +41,6 @@ uint64_t bhkMultithreadedSystem_dtor(uint64_t self)
 }
 
 // @f4 0x141db9050
-namespace ns_bhkMultithreadedSystem_AcquireMTResources {
 struct bhkMultithreadedSystem;
 struct Local8;
 
@@ -71,13 +70,11 @@ void bhkMultithreadedSystem::AcquireMTResources(bool auiArg1)
 	bhkMultithreadedSystem_InitMTSystem(this, &kLocal8, (unsigned char)((unsigned char)auiArg1));
 	}
 }
-}   // namespace ns_bhkMultithreadedSystem_AcquireMTResources
 
 // @f4 0x141db90a0
 int bhkMultithreadedSystem_QMaxNumHavokJobThreads(void* self) { return 6; }
 
 // @f4 0x141db9460
-namespace ns_hkJobQueueCinfo_ctor {
 struct hkJobQueueCinfo
 {
 	char pad00[0x20];
@@ -91,7 +88,6 @@ hkJobQueueCinfo* hkJobQueueCinfo_ctor(hkJobQueueCinfo* apThis)
 	apThis->m_maxNumJobTypes = 0xf;
 	return apThis;
 }
-}   // namespace ns_hkJobQueueCinfo_ctor
 
 // @f4 0x141db9500
 namespace ns_hkJobQueue_operator_new {

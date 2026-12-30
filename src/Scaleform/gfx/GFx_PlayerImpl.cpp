@@ -12805,7 +12805,6 @@ unsigned Scaleform_GFx_MovieImpl_IsMovieFocused(MovieImpl* self) { return (self-
 }   // namespace ns_Scaleform_GFx_MovieImpl_IsMovieFocused
 
 // @f4 0x142103850
-namespace ns_Scaleform_Render_Rect_float_IsNormal {
 struct TargetStruct
 {
     float field_00;
@@ -12826,7 +12825,6 @@ extern "C" bool Scaleform_Render_Rect_float_IsNormal(const TargetStruct* self)
 
     return false;
 }
-}   // namespace ns_Scaleform_Render_Rect_float_IsNormal
 
 // @f4 0x142103870
 namespace ns_Scaleform_List_IsNull_DrawingContext {

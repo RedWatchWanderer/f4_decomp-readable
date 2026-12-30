@@ -1264,7 +1264,6 @@ void* CombatAnimation_lambda_0dd91ace_operator_cast_bool_cdecl_CombatAnimation(v
 }   // namespace ns_CombatAnimation_lambda_0dd91ace_operator_cast_bool_cdecl_CombatAnimation
 
 // @f4 0x140ffaaa0
-namespace ns_CombatAnimation_lambda_a537aee3_ctor {
 struct Object;
 
 struct Object
@@ -1283,7 +1282,6 @@ Object* CombatAnimation_lambda_a537aee3_ctor(Object* apThis, unsigned __int64 au
 	apThis->u10 = auiArg3;
 	return apThis;
 }
-}   // namespace ns_CombatAnimation_lambda_a537aee3_ctor
 
 // @f4 0x140ffaac0
 extern "C" void CombatAnimation_CheckAnimation(void* self, float a, float b, float c, float d);

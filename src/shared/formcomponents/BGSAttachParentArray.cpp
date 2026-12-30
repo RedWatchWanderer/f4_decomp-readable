@@ -1958,7 +1958,6 @@ int BSTHashMapBase_QSize_BGSAttachParentArray(const int* bounds)
 }
 
 // @f4 0x1400493f0
-namespace ns_BSTScatterTableBase_QSizeImpl_BGSAttachParentArray {
 struct F4Struct
 {
     uint8_t unknown000[4];
@@ -1970,7 +1969,6 @@ uint32_t BSTScatterTableBase_QSizeImpl_BGSAttachParentArray(const F4Struct* obje
 {
     return object->unknown004 - object->unknown008;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_BGSAttachParentArray
 
 // @f4 0x140049400
 // src: reasoned name

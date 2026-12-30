@@ -2789,7 +2789,6 @@ void BufferStub::hkArray_hkbCharacter_hkContainerHeapAllocator_clearAndDeallocat
 }   // namespace ns_hkArray_hkbCharacter_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x141880ff0
-namespace ns_hkbPhysicsInterface_getRigidBodyProperty {
 class Object {
 public:
     virtual void Slot00();
@@ -2827,7 +2826,6 @@ void* hkbPhysicsInterface_getRigidBodyProperty(Object* object, void* result)
     object->Slot26(result);
     return result;
 }
-}   // namespace ns_hkbPhysicsInterface_getRigidBodyProperty
 
 // @f4 0x141881040
 namespace ns_hkArray_hkaBoneAttachment_hkContainerHeapAllocator_pushBack {

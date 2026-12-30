@@ -39,7 +39,6 @@ void finishLoadedObjecthknpBodyCinfo(void* object)
 }
 
 // @f4 0x141a6a5e0
-namespace ns_cleanupLoadedObjecthknpBodyCinfo {
 struct Object;
 
 struct Object
@@ -80,7 +79,6 @@ void cleanupLoadedObjecthknpBodyCinfo(Object* apArg1)
     apArg1->m58 = 0;
     hkStringPtr_dtor(&apArg1->m20);
 }
-}   // namespace ns_cleanupLoadedObjecthknpBodyCinfo
 
 // @f4 0x141a6a640
 namespace ns_hknpBodyCinfo_ctor_hkFinishLoadedObjectFlag {

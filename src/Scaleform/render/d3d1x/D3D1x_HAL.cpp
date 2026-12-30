@@ -6167,7 +6167,6 @@ int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetData(int64_t self,int inde
 }
 
 // @f4 0x14214c880
-namespace ns_Scaleform_Render_MatrixPoolImpl_DataHeader_GetDataStart {
 struct Obj
 {
     char pad[16];
@@ -6179,7 +6178,6 @@ void* Obj::Scaleform_Render_MatrixPoolImpl_DataHeader_GetDataStart()
 {
     return &f;
 }
-}   // namespace ns_Scaleform_Render_MatrixPoolImpl_DataHeader_GetDataStart
 
 // @f4 0x14214c890
 namespace ns_Scaleform_Render_HAL_GetDisplayPass {
@@ -7304,7 +7302,6 @@ void* Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_GetPtr(const void* pTh
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_GetPtr
 
 // @f4 0x14214cfd0
-namespace ns_Scaleform_Render_RenderQueueProcessor_GetQueueCachesRef {
 // An object whose second word is handed out by address.
 struct RenderQueueProcessor
 {
@@ -7318,7 +7315,6 @@ uint64_t* RenderQueueProcessor::GetQueueCachesRef()
 {
     return &unk08;
 }
-}   // namespace ns_Scaleform_Render_RenderQueueProcessor_GetQueueCachesRef
 
 // @f4 0x14214cfe0
 namespace ns_Scaleform_Render_Color_GetRGBAFloat_D3D1x_HAL {
@@ -12576,7 +12572,6 @@ void FenceWrapper::WaitFence()
 }   // namespace ns_Scaleform_Render_D3D1x_FenceWrapper_WaitFence
 
 // @f4 0x1421527f0
-namespace ns_Scaleform_Render_D3D1x_RenderSync_WaitFence {
 typedef void (*Callback0V)(void);
 typedef void (*Callback1V)(uint64_t);
 extern void Scaleform_Render_D3D1x_FenceWrapper_WaitFence(uint64_t);
@@ -12592,7 +12587,6 @@ void Scaleform_Render_D3D1x_RenderSync_WaitFence(int64_t *self,uint64_t waitType
   }
   return;
 }
-}   // namespace ns_Scaleform_Render_D3D1x_RenderSync_WaitFence
 
 // @f4 0x142152850
 namespace ns_Scaleform_Render_D3D1x_FenceWrapperList_allocateWrapper {

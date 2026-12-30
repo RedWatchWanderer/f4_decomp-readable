@@ -3389,7 +3389,6 @@ void ResourceEntryHandle::Destroy() {
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_2
 
 // @f4 0x14007a4b0
-namespace ns_BSTSmartPointer_operator_assign_QueuedFile {
 // Counted object whose reference count is at 0x30; deleted through its virtual destructor on the last release.
 class CountedObject
 {
@@ -3422,7 +3421,6 @@ CountedPointer* CountedPointer::BSTSmartPointer_operator_assign_QueuedFile(Count
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_QueuedFile
 
 // @f4 0x14007a4f0
 struct RefObject
@@ -4486,7 +4484,6 @@ int LargestAreaFunctor_QArea(const ValueHolder* object)
 }
 
 // @f4 0x14007b4d0
-namespace ns_BSTSmallArrayHeapAllocator_48_QBuffer {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
 public:
@@ -4504,7 +4501,6 @@ void* Cls::BSTSmallArrayHeapAllocator_48_QBuffer()
     }
     return f08;
 }
-}   // namespace ns_BSTSmallArrayHeapAllocator_48_QBuffer
 
 // @f4 0x14007b4f0
 namespace ns_EffectSetting_QCastingArt {

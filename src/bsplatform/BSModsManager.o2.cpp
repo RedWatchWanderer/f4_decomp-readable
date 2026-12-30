@@ -4023,7 +4023,6 @@ void* bnet_Callback_GetOperationId_UgcPagedContentListResult(Unk* obj) {
 }   // namespace ns_bnet_Callback_GetOperationId_UgcPagedContentListResult
 
 // @f4 0x142596560
-namespace ns_bnet_AsyncOperationProxy_GetOperationId {
 // src: reasoned name: accessor returning the pointer stored at offset 0x18.
 
 struct AsyncOperationProxy {
@@ -4037,7 +4036,6 @@ struct AsyncOperationProxy {
 void* AsyncOperationProxy::GetOperationId() {
     return m_operationId;
 }
-}   // namespace ns_bnet_AsyncOperationProxy_GetOperationId
 
 // @f4 0x142596570
 namespace ns_bnet_UgcContent_GetProduct {

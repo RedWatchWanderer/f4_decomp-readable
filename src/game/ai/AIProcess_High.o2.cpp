@@ -7990,7 +7990,6 @@ extern "C" BSFixedString* AnimationSpeedInformationTypes_AnimationStateAdjustmen
 }   // namespace ns_AnimationSpeedInformationTypes_AnimationStateAdjustment_ctor_AIProcess_High
 
 // @f4 0x140e69030
-namespace ns_FindActorsToRespondCrimeAlarmVisitor_ctor {
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void* a, void* b);
 
 struct FindActorsToRespondCrimeAlarmVisitor {
@@ -8012,7 +8011,6 @@ extern "C" FindActorsToRespondCrimeAlarmVisitor* FindActorsToRespondCrimeAlarmVi
     self->bReported = 0;
     return self;
 }
-}   // namespace ns_FindActorsToRespondCrimeAlarmVisitor_ctor
 
 // @f4 0x140e69090
 namespace ns_HandlePlayerPerspectiveSwitchForEyeTracking_ctor {

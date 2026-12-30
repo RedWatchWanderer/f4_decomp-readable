@@ -54,7 +54,6 @@ void UIMessage::UIMessage_dtor()
 }   // namespace ns_UIMessage_dtor
 
 // @f4 0x142050280
-namespace ns_UIMessage_SetMenuAndType {
 struct Object;
 
 struct Object
@@ -72,7 +71,6 @@ void UIMessage_SetMenuAndType(Object* apThis, void*, unsigned int auiArg2)
 	unsigned __int64 v0 = r0;
 	apThis->u10 = (unsigned int)auiArg2;
 }
-}   // namespace ns_UIMessage_SetMenuAndType
 
 // @f4 0x1420502b0
 namespace ns_UIMessage_ctor {

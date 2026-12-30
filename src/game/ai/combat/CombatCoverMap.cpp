@@ -175,7 +175,6 @@ int ShapeFilter::CombatCoverMap_lambda_e34e79dd_operator_call(ShapeKey* other)
 }   // namespace ns_CombatCoverMap_lambda_e34e79dd_operator_call
 
 // @f4 0x141003c00
-namespace ns_CombatCoverSegment_CheckOverlap {
 
 extern "C" bool CombatCoverSegment_CheckOverlap(const CombatCoverSegment* self, const CombatCoverSegment& other)
 {
@@ -189,7 +188,6 @@ extern "C" bool CombatCoverSegment_CheckOverlap(const CombatCoverSegment* self, 
 
     return false;
 }
-}   // namespace ns_CombatCoverSegment_CheckOverlap
 
 // @f4 0x141003c30
 struct FloatRange
@@ -942,7 +940,6 @@ __int64 __fastcall CombatCoverMap_lambda_df021635_operator_call(CombatCoverSegme
 }   // namespace ns_CombatCoverMap_lambda_df021635_operator_call
 
 // @f4 0x141005b10
-namespace ns_CombatCoverMap_lambda_37417139_operator_call {
 struct TargetStruct
 {
     uint8_t unk00[0xac];
@@ -960,7 +957,6 @@ extern "C" int32_t CombatCoverMap_lambda_37417139_operator_call(void* rcx, Targe
 
     return 1;
 }
-}   // namespace ns_CombatCoverMap_lambda_37417139_operator_call
 
 // @f4 0x141005b30
 namespace ns_CombatCoverMap_lambda_37417139_helper_func_cdecl {

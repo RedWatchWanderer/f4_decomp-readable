@@ -1341,13 +1341,11 @@ int IsZeroAlloc(void* block)
 }   // namespace ns_IsZeroAlloc
 
 // @f4 0x141b0f5b0
-namespace ns_BSAtomicCompareExchange_MemoryManager_ThreadScrapHeap {
 // Atomically replaces the value when it equals the expected one; returns the previous value.
 int64_t BSAtomicCompareExchange_MemoryManager_ThreadScrapHeap(volatile int64_t* value, int64_t expected, int64_t replacement)
 {
     return _InterlockedCompareExchange64(value, replacement, expected);
 }
-}   // namespace ns_BSAtomicCompareExchange_MemoryManager_ThreadScrapHeap
 
 // @f4 0x141b0f5c0
 // Atomically replaces the value when it equals the expected one; returns the previous value.

@@ -1105,7 +1105,6 @@ void Pointer271::NiPointer_NiDirectionalLight_dtor()
 }
 
 // @f4 0x140106740
-namespace ns_NiPointer_NiTexture_dtor {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -1119,7 +1118,6 @@ void NiPointer_NiTexture_dtor(RefCounted** apObject)
 	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
 		pObject->DeleteThis();
 }
-}   // namespace ns_NiPointer_NiTexture_dtor
 
 // @f4 0x140106760
 namespace ns_SettingT_INIPrefSettingCollection_dtor {

@@ -1305,7 +1305,6 @@ void Array::hkArrayBase_hknpGunProjectile_pushBack(Allocator& allocator, const E
 }   // namespace ns_hkArrayBase_hknpGunProjectile_pushBack
 
 // @f4 0x141f8d5b0
-namespace ns_hkSignal2_MemberSlot_call_hknpProjectileGun {
 struct Object
 {
     void hkSignal2_MemberSlot_call_hknpProjectileGun();
@@ -1320,7 +1319,6 @@ void Object::hkSignal2_MemberSlot_call_hknpProjectileGun()
 {
     callback(context);
 }
-}   // namespace ns_hkSignal2_MemberSlot_call_hknpProjectileGun
 
 // @f4 0x141f8d5c0
 // src: REASONED sets the field to the observed constant.

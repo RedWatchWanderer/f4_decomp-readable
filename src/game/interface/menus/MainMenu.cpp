@@ -3255,7 +3255,6 @@ void std_Func_class_dtor_MainMenu(OwnerBlock239D* self)
 }   // namespace ns_std_Func_class_dtor_MainMenu
 
 // @f4 0x1412a6710
-namespace ns_std_function_dtor_BSExternalServerStatusInfo {
 struct ObjectStub
 {
     void *unk00;
@@ -3281,7 +3280,6 @@ void ObjectStub::std_function_dtor_BSExternalServerStatusInfo()
         this->ref = 0;
     }
 }
-}   // namespace ns_std_function_dtor_BSExternalServerStatusInfo
 
 // @f4 0x1412a6800
 struct nsMainMenu_DLCChanged_ConfirmResetCallback_operator_call_Settings

@@ -35,7 +35,6 @@ void BSPSysSubTexModifier_CopyMembers(CopyableRecord* source, CopyableRecord* de
 }
 
 // @f4 0x141cfdb70
-namespace ns_BSPSysSubTexModifier_LoadBinary {
 extern "C" void NiPSysModifier_LoadBinary(void* self);
 
 
@@ -79,7 +78,6 @@ extern "C" void BSPSysSubTexModifier_LoadBinary(BSPSysSubTexModifier* self, NiSt
     r = obj->vtable->fn28(obj, &self->fFrameCountFudge, 4);
     obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
 }
-}   // namespace ns_BSPSysSubTexModifier_LoadBinary
 
 // @f4 0x141cfdc80
 void NiPSysModifier_LinkObject();

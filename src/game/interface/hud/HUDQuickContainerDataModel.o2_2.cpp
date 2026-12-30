@@ -304,7 +304,6 @@ uint32_t HUDQuickContainerDataModel_ProcessEvent_HUDModeEvent(Record* record, vo
 }
 
 // @f4 0x140a918f0
-namespace ns_HUDQuickContainerDataModel_ProcessEvent_MenuModeChangeEvent {
 struct Source;
 
 // src: reasoned name
@@ -347,7 +346,6 @@ int HUDQuickContainerDataModel_ProcessEvent_MenuModeChangeEvent(Source* source, 
     }
     return 0;
 }
-}   // namespace ns_HUDQuickContainerDataModel_ProcessEvent_MenuModeChangeEvent
 
 // @f4 0x140a91a40
 namespace ns_HUDQuickContainerDataModel_ShouldOpenQuickContainer {

@@ -220,7 +220,6 @@ int Parser::bnet_ElementNode_GetInteger_caller()
 }   // namespace ns_bnet_ElementNode_GetInteger_caller
 
 // @f4 0x1426b0dc0
-namespace ns_std_vector_Assign_rv_FixedString_10 {
 extern "C" void std_vector_Assign_rv_FixedString_10(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
@@ -231,7 +230,6 @@ extern "C" void std_vector_Assign_rv_FixedString_10(TargetStruct* dest, TargetSt
     src->unk08 = 0;
     src->unk10 = 0;
 }
-}   // namespace ns_std_vector_Assign_rv_FixedString_10
 
 // @f4 0x1426b0df0
 namespace ns_std_vector_Assign_rv_FixedString_64 {
@@ -248,7 +246,6 @@ extern "C" void std_vector_Assign_rv_FixedString_64(TargetStruct* dest, TargetSt
 }   // namespace ns_std_vector_Assign_rv_FixedString_64
 
 // @f4 0x1426b0e20
-namespace ns_std_vector_Assign_rv_FixedString_128 {
 extern "C" void std_vector_Assign_rv_FixedString_128(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
@@ -259,7 +256,6 @@ extern "C" void std_vector_Assign_rv_FixedString_128(TargetStruct* dest, TargetS
     src->unk08 = 0;
     src->unk10 = 0;
 }
-}   // namespace ns_std_vector_Assign_rv_FixedString_128
 
 // @f4 0x1426b0e50
 namespace ns_std_vector_Assign_rv_MediaImage {
@@ -276,7 +272,6 @@ extern "C" void std_vector_Assign_rv_MediaImage(TargetStruct* dest, TargetStruct
 }   // namespace ns_std_vector_Assign_rv_MediaImage
 
 // @f4 0x1426b0e80
-namespace ns_std_vector_Assign_rv_MediaImageFile {
 extern "C" void std_vector_Assign_rv_MediaImageFile(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
@@ -287,7 +282,6 @@ extern "C" void std_vector_Assign_rv_MediaImageFile(TargetStruct* dest, TargetSt
     src->unk08 = 0;
     src->unk10 = 0;
 }
-}   // namespace ns_std_vector_Assign_rv_MediaImageFile
 
 // @f4 0x1426b0eb0
 namespace ns_std_vector_Assign_rv_MediaLink {
@@ -316,7 +310,6 @@ extern "C" void std_vector_Assign_rv_VCCS(TargetStruct* dest, TargetStruct* src)
 }
 
 // @f4 0x1426b0f10
-namespace ns_std_vector_Assign_rv_UgcReleaseNote {
 extern "C" void std_vector_Assign_rv_UgcReleaseNote(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
@@ -327,7 +320,6 @@ extern "C" void std_vector_Assign_rv_UgcReleaseNote(TargetStruct* dest, TargetSt
     src->unk08 = 0;
     src->unk10 = 0;
 }
-}   // namespace ns_std_vector_Assign_rv_UgcReleaseNote
 
 // @f4 0x1426b0f40
 namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Assign_rv {
@@ -344,7 +336,6 @@ extern "C" void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_As
 }   // namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Assign_rv
 
 // @f4 0x1426b0f70
-namespace ns_std_vector_Buy_MediaImageFile {
 // The allocator function the vector storage is obtained from.  src: reasoned name
 extern "C" void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
@@ -381,7 +372,6 @@ bool std_vector_Buy_MediaImageFile(BigVector* self, size_t capacity)
     }
     return true;
 }
-}   // namespace ns_std_vector_Buy_MediaImageFile
 
 // @f4 0x1426b10b0
 namespace ns_std_vector_Destroy_UgcComment {
@@ -783,12 +773,10 @@ void std_vector_Orphan_range_MediaImage()
 }   // namespace ns_std_vector_Orphan_range_MediaImage
 
 // @f4 0x1426b1570
-namespace ns_std_vector_Orphan_range_MediaImageFile {
 // Does nothing (an empty override or callback).
 void std_vector_Orphan_range_MediaImageFile()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_MediaImageFile
 
 // @f4 0x1426b1580
 namespace ns_std_vector_Orphan_range_MediaLink {
@@ -799,12 +787,10 @@ void std_vector_Orphan_range_MediaLink()
 }   // namespace ns_std_vector_Orphan_range_MediaLink
 
 // @f4 0x1426b1590
-namespace ns_std_vector_Orphan_range_Price {
 // Does nothing (an empty override or callback).
 void std_vector_Orphan_range_Price()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_Price
 
 // @f4 0x1426b15a0
 // Does nothing (an empty override or callback).
@@ -821,12 +807,10 @@ void std_vector_Orphan_range_UgcComment()
 }   // namespace ns_std_vector_Orphan_range_UgcComment
 
 // @f4 0x1426b15c0
-namespace ns_std_vector_Orphan_range_UgcContent {
 // Does nothing (an empty override or callback).
 void std_vector_Orphan_range_UgcContent()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_UgcContent
 
 // @f4 0x1426b15d0
 namespace ns_std_vector_Orphan_range_UgcNotification {
@@ -837,12 +821,10 @@ void std_vector_Orphan_range_UgcNotification()
 }   // namespace ns_std_vector_Orphan_range_UgcNotification
 
 // @f4 0x1426b15e0
-namespace ns_std_vector_Orphan_range_UgcReleaseNote {
 // Does nothing (an empty override or callback).
 void std_vector_Orphan_range_UgcReleaseNote()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_UgcReleaseNote
 
 // @f4 0x1426b15f0
 namespace ns_std_vector_Reallocate_Price {
@@ -1424,7 +1406,6 @@ void std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_Xlen()
 }   // namespace ns_std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_Xlen
 
 // @f4 0x1426b20e0
-namespace ns_std_vector_Xlen_MediaImageFile {
 // std_vector_Xlen_MediaImageFile: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -1432,7 +1413,6 @@ void std_vector_Xlen_MediaImageFile()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_MediaImageFile
 
 // @f4 0x1426b2100
 namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Xlen {
@@ -1455,7 +1435,6 @@ void std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Xlen()
 }
 
 // @f4 0x1426b2140
-namespace ns_std_vector_bnet_UgcComment_bnet_impl_StdAllocator_bnet_UgcComment_Xlen {
 // std_vector_bnet_UgcComment_bnet_impl_StdAllocator_bnet_UgcComment_Xlen: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -1463,7 +1442,6 @@ void std_vector_bnet_UgcComment_bnet_impl_StdAllocator_bnet_UgcComment_Xlen()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_bnet_UgcComment_bnet_impl_StdAllocator_bnet_UgcComment_Xlen
 
 // @f4 0x1426b2160
 namespace ns_std_vector_bnet_UgcContent_bnet_impl_StdAllocator_bnet_UgcContent_Xlen {
@@ -1486,7 +1464,6 @@ void std_vector_Xlen_UgcNotification()
 }
 
 // @f4 0x1426b21a0
-namespace ns_std_vector_Xlen_UgcReleaseNote {
 // std_vector_Xlen_UgcReleaseNote: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -1494,7 +1471,6 @@ void std_vector_Xlen_UgcReleaseNote()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_UgcReleaseNote
 
 // @f4 0x1426b2540
 namespace ns_std_move_iterator_base_FixedString_10 {
@@ -1506,7 +1482,6 @@ void* std_move_iterator_base_FixedString_10(void* src, void* dst)
 }   // namespace ns_std_move_iterator_base_FixedString_10
 
 // @f4 0x1426b2550
-namespace ns_std_move_iterator_base_FixedString_64 {
 struct std_move_iterator_base_FixedString_64_Value {
     uint64_t data;
 };
@@ -1517,7 +1492,6 @@ std_move_iterator_base_FixedString_64_Value* std_move_iterator_base_FixedString_
     output->data = source->data;
     return output;
 }
-}   // namespace ns_std_move_iterator_base_FixedString_64
 
 // @f4 0x1426b2560
 namespace ns_std_move_iterator_base_FixedString_128 {
@@ -1529,13 +1503,11 @@ void* std_move_iterator_base_FixedString_128(void* src, void* dst)
 }   // namespace ns_std_move_iterator_base_FixedString_128
 
 // @f4 0x1426b2570
-namespace ns_std_move_iterator_base_MediaImage {
 void* std_move_iterator_base_MediaImage(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_move_iterator_base_MediaImage
 
 // @f4 0x1426b2580
 void* std_move_iterator_base_MediaImageFile(void* src, void* dst)
@@ -1554,13 +1526,11 @@ void* std_move_iterator_base_MediaLink(void* src, void* dst)
 }   // namespace ns_std_move_iterator_base_MediaLink
 
 // @f4 0x1426b25a0
-namespace ns_std_move_iterator_base_VCCS {
 void* std_move_iterator_base_VCCS(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_move_iterator_base_VCCS
 
 // @f4 0x1426b25b0
 namespace ns_std_move_iterator_base_UgcReleaseNote {
@@ -1572,13 +1542,11 @@ void* std_move_iterator_base_UgcReleaseNote(void* src, void* dst)
 }   // namespace ns_std_move_iterator_base_UgcReleaseNote
 
 // @f4 0x1426b25c0
-namespace ns_std_move_iterator_base_Platform {
 void* std_move_iterator_base_Platform(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_move_iterator_base_Platform
 
 // @f4 0x1426b25f0
 namespace ns_std_vector_begin_FixedString {
@@ -1590,13 +1558,11 @@ void* std_vector_begin_FixedString(void* src, void* dst)
 }   // namespace ns_std_vector_begin_FixedString
 
 // @f4 0x1426b2600
-namespace ns_std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_begin {
 void* std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_begin(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_begin
 
 // @f4 0x1426b2610
 namespace ns_std_vector_begin_MediaImageFile {
@@ -1615,13 +1581,11 @@ void* std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_begin(void
 }
 
 // @f4 0x1426b2630
-namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_begin {
 void* std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_begin(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_begin
 
 // @f4 0x1426b2640
 namespace ns_std_vector_begin_UgcReleaseNote {
@@ -2672,7 +2636,6 @@ void crypt_argchk(const char* file, const char* text, int line)
 }   // namespace ns_crypt_argchk
 
 // @f4 0x1426b5ff0
-namespace ns_std_Search_wchar_t_wchar_t_int64_int64 {
 // Finds the first occurrence of [first2, last2) in [first1, last1).
 const uint16_t* std_Search_wchar_t_wchar_t_int64_int64(const uint16_t* first1, const uint16_t* last1, const uint16_t* first2, const uint16_t* last2) {
     ptrdiff_t count1 = last1 - first1;
@@ -2690,7 +2653,6 @@ const uint16_t* std_Search_wchar_t_wchar_t_int64_int64(const uint16_t* first1, c
     }
     return last1;
 }
-}   // namespace ns_std_Search_wchar_t_wchar_t_int64_int64
 
 // @f4 0x1426b6100
 namespace ns_std_search_char_wchar_t {
@@ -2715,7 +2677,6 @@ const char* std_search_char_wchar_t(const char* first1, const char* last1, const
 }   // namespace ns_std_search_char_wchar_t
 
 // @f4 0x1426b6180
-namespace ns_std_search_wchar_t_wchar_t {
 // Finds the first occurrence of the wide sequence [sfirst, slast) inside [first, last).
 // Returns a pointer to the match, or last when the sequence does not occur.
 wchar_t* std_search_wchar_t_wchar_t(wchar_t* first, wchar_t* last, const wchar_t* sfirst, const wchar_t* slast)
@@ -2740,7 +2701,6 @@ wchar_t* std_search_wchar_t_wchar_t(wchar_t* first, wchar_t* last, const wchar_t
     }
     return last;
 }
-}   // namespace ns_std_search_wchar_t_wchar_t
 
 // @f4 0x1426b6560
 namespace ns_std_atomic_fetch_add_atomic_uint {
@@ -2751,7 +2711,6 @@ long AtomicAddReturningOldValue(volatile long* value, long delta) {
 }   // namespace ns_std_atomic_fetch_add_atomic_uint
 
 // @f4 0x1426b6570
-namespace ns_std_atomic_fetch_add_explicit_atomic_uint {
 extern uint8_t lambda_1472f570_operator_call_helper[];
 
 uint32_t std_atomic_fetch_add_explicit_atomic_uint(long* value, uint32_t delta, uint32_t mode)
@@ -2782,7 +2741,6 @@ uint32_t std_atomic_fetch_add_explicit_atomic_uint(long* value, uint32_t delta, 
     }
     return result;
 }
-}   // namespace ns_std_atomic_fetch_add_explicit_atomic_uint
 
 // @f4 0x1426b65c0
 // Reads the value atomically.
@@ -2852,13 +2810,11 @@ tail:
 }   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_push_back_2
 
 // @f4 0x1426c85b0
-namespace ns_IsSpaceOrBracket {
 // True for white space or a square bracket.
 bool IsSpaceOrBracket(char c)
 {
     return isspace(c) || c == '[' || c == ']';
 }
-}   // namespace ns_IsSpaceOrBracket
 
 // @f4 0x1426c85e0
 namespace ns_IsSpaceOrQuote {
@@ -2870,13 +2826,11 @@ bool IsSpaceOrQuote(char c)
 }   // namespace ns_IsSpaceOrQuote
 
 // @f4 0x1426c8610
-namespace ns_IsSpaceOrComma {
 // True for white space or a comma.
 bool IsSpaceOrComma(char c)
 {
     return isspace(c) || c == ',';
 }
-}   // namespace ns_IsSpaceOrComma
 
 // @f4 0x1426c8640
 namespace ns_IsSpaceOrEscapedQuote {
@@ -2930,13 +2884,11 @@ const char* std_find_if_char_lambda_6e86f4d7(const char* first, const char* last
 }   // namespace ns_std_find_if_char_lambda_6e86f4d7
 
 // @f4 0x1426cadc0
-namespace ns_IsSpaceOrBracketPredicate {
 // True for white space or a square bracket.
 bool IsSpaceOrBracketPredicate(void* unused, char c)
 {
     return isspace(c) || c == '[' || c == ']';
 }
-}   // namespace ns_IsSpaceOrBracketPredicate
 
 // @f4 0x1426cadf0
 namespace ns_FindTokenEnd {
@@ -2984,13 +2936,11 @@ bool IsSpaceOrCommaPredicate(void* unused, char c)
 }
 
 // @f4 0x1426caeb0
-namespace ns_IsSpaceOrEscapedQuotePredicate {
 // True for white space, a backslash or a double quote.
 bool IsSpaceOrEscapedQuotePredicate(void* unused, char c)
 {
     return isspace(c) || c == '\\' || c == '"';
 }
-}   // namespace ns_IsSpaceOrEscapedQuotePredicate
 
 // @f4 0x1426caee0
 namespace ns_bnet_Entitlements_Converter_ConvertItem_helper {
@@ -3108,7 +3058,6 @@ uint32_t* WordRange::std_vector_int_bnet_impl_StdAllocator_int_back() const
 }   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_back
 
 // @f4 0x1426cc3e0
-namespace ns_std_Wrap_alloc_bnet_impl_StdAllocator_int_construct {
 // Clears the output value when one is given.
 void std_Wrap_alloc_bnet_impl_StdAllocator_int_construct(void* object, uint32_t* result)
 {
@@ -3116,7 +3065,6 @@ void std_Wrap_alloc_bnet_impl_StdAllocator_int_construct(void* object, uint32_t*
         *result = 0;
     }
 }
-}   // namespace ns_std_Wrap_alloc_bnet_impl_StdAllocator_int_construct
 
 // @f4 0x1426cc3f0
 namespace ns_std_vector_int_bnet_impl_StdAllocator_int_data {
@@ -3151,7 +3099,6 @@ void std_vector_int_bnet_impl_StdAllocator_int_emplace_back(Vector* vector)
 }   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_emplace_back
 
 // @f4 0x1426cd230
-namespace ns_base64_decode_bhvr {
 // The value of one base64 digit. Both alphabets are accepted: '+' and '/' of the standard one and '-' and '_' of the
 // URL-safe one. A character outside them clears *valid and comes back unchanged.
 static inline unsigned char DecodeDigit(unsigned char digit, int* valid)
@@ -3226,7 +3173,6 @@ extern "C" size_t base64_decode_bhvr(const char* text, unsigned char* out, size_
     }
     return written;
 }
-}   // namespace ns_base64_decode_bhvr
 
 // @f4 0x1426cd6e0
 namespace ns_base64_encode_bhvr {
@@ -3876,12 +3822,10 @@ bool std_vector_Inside_Mapping(Obj* self, unsigned __int64 v) { bool a = v < sel
 }   // namespace ns_std_vector_Inside_Mapping
 
 // @f4 0x1426cfd30
-namespace ns_std_vector_Orphan_range_Mapping {
 // Does nothing (an empty override or callback).
 void std_vector_Orphan_range_Mapping()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_Mapping
 
 // @f4 0x1426cfd40
 namespace ns_std_vector_Reallocate_Mapping {
@@ -4220,7 +4164,6 @@ void std_Alloc_construct_Fn_bnet_VCCS_Catalog_2(std::_Wrap_int, ElementAllocator
 }   // namespace ns_std_Alloc_construct_Fn_bnet_VCCS_Catalog_2
 
 // @f4 0x1426d1340
-namespace ns_std_Alloc_construct_Fn_bnet_VCCS_Fulfillment_2 {
 // std_Alloc_construct_Fn_bnet_VCCS_Fulfillment_2: placement copy-constructs an object into storage the caller
 // provides. The copy constructor is out of line at 0x14268f020.
 struct _bnet_VCCS_Fulfillment_Item_ctor
@@ -4234,7 +4177,6 @@ void std_Alloc_construct_Fn_bnet_VCCS_Fulfillment_2(void* unused, void* unused2,
 {
     new (dest) _bnet_VCCS_Fulfillment_Item_ctor(*src);
 }
-}   // namespace ns_std_Alloc_construct_Fn_bnet_VCCS_Fulfillment_2
 
 // @f4 0x1426d13e0
 namespace ns_std_vector_Umove_AssociatedMedia {
@@ -4649,12 +4591,10 @@ bool std_vector_Inside_Fulfillment(Obj* self, unsigned __int64 v) { bool a = v <
 }   // namespace ns_std_vector_Inside_Fulfillment
 
 // @f4 0x1426d26f0
-namespace ns_std_vector_Orphan_range_AssociatedMedia {
 // Does nothing (an empty override or callback).
 void std_vector_Orphan_range_AssociatedMedia()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_AssociatedMedia
 
 // @f4 0x1426d2700
 namespace ns_std_vector_Orphan_range_LocalizationData {
@@ -4665,12 +4605,10 @@ void std_vector_Orphan_range_LocalizationData()
 }   // namespace ns_std_vector_Orphan_range_LocalizationData
 
 // @f4 0x1426d2710
-namespace ns_std_vector_Orphan_range_Fulfillment {
 // Does nothing (an empty override or callback).
 void std_vector_Orphan_range_Fulfillment()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_Fulfillment
 
 // @f4 0x1426d2720
 namespace ns_std_vector_Reallocate_AssociatedMedia {
@@ -6518,13 +6456,11 @@ void RecordVector::std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLi
 }   // namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Reserve
 
 // @f4 0x1426d7400
-namespace ns_std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_data {
 // Returns the record's leading word.
 void* std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_data(void** record)
 {
     return *record;
 }
-}   // namespace ns_std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_data
 
 // @f4 0x1426d7410
 namespace ns_std_vector_data_MediaImageFile {
@@ -6535,12 +6471,10 @@ void* std_vector_data_MediaImageFile(void** slot)
 }   // namespace ns_std_vector_data_MediaImageFile
 
 // @f4 0x1426d7420
-namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_data {
 void* std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_data(void** slot)
 {
     return *slot;
 }
-}   // namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_data
 
 // @f4 0x1426d7680
 namespace ns_std_vector_push_back_MediaImage {
@@ -6939,12 +6873,10 @@ bool std_vector_Inside_LegalDocument(Obj* self, unsigned __int64 v) { bool a = v
 }   // namespace ns_std_vector_Inside_LegalDocument
 
 // @f4 0x1426db7b0
-namespace ns_std_vector_Orphan_range_LegalDocument {
 // Does nothing (an empty override or callback).
 void std_vector_Orphan_range_LegalDocument()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_LegalDocument
 
 // @f4 0x1426db7c0
 namespace ns_std_vector_Reallocate_LegalDocument {
@@ -7170,7 +7102,6 @@ void _Do_enable(void* ptr, WeakPtr* es, RefCount* refptr) {
 }   // namespace ns_std_Do_enable_bnet_InternalUser_bnet_InternalUser
 
 // @f4 0x1426dce20
-namespace ns_std_shared_ptr_bnet_InternalUser_Resetp0_bnet_InternalUser {
 void std_Ptr_base_bnet_InternalUser_Reset0(void*, void*, void*);
 void std_Do_enable_bnet_InternalUser_bnet_InternalUser(void*, void*, void*);
 
@@ -7182,7 +7113,6 @@ void std_shared_ptr_bnet_InternalUser_Resetp0_bnet_InternalUser(void* apArg1, vo
         std_Do_enable_bnet_InternalUser_bnet_InternalUser(apArg2, apArg2, apArg3);
     }
 }
-}   // namespace ns_std_shared_ptr_bnet_InternalUser_Resetp0_bnet_InternalUser
 
 // @f4 0x1426dce60
 namespace ns_std_allocate_shared_bnet_InternalUser_bnet_impl_StdAllocator_void {
@@ -7623,7 +7553,6 @@ void std_Median_bnet_ElementNode_lessThanKey(Entry* first, Entry* middle, Entry*
 }   // namespace ns_std_Median_bnet_ElementNode_lessThanKey
 
 // @f4 0x1426df310
-namespace ns_std_Move_backward_bnet_ElementNode_bnet_ElementNode {
 struct std_Move_backward_bnet_ElementNode_bnet_ElementNode_Entry
 {
     uint32_t field00;
@@ -7673,7 +7602,6 @@ std_Move_backward_bnet_ElementNode_bnet_ElementNode_Entry* std_Move_backward_bne
     }
     return out;
 }
-}   // namespace ns_std_Move_backward_bnet_ElementNode_bnet_ElementNode
 
 // @f4 0x1426df3b0
 namespace ns_std_Pop_heap_bnet_ElementNode_lessThanKey {
@@ -9095,13 +9023,11 @@ extern "C" void zeromem(volatile char* out, size_t outlen)
 }   // namespace ns_zeromem
 
 // @f4 0x1426e19c0
-namespace ns_std_forward_bnet_VCCS_Fulfillment_DetailsType {
 // Returns the object it is handed unchanged.
 void* std_forward_bnet_VCCS_Fulfillment_DetailsType(void* object)
 {
     return object;
 }
-}   // namespace ns_std_forward_bnet_VCCS_Fulfillment_DetailsType
 
 // @f4 0x1426e19d0
 namespace ns_std_move_bnet_VCCS_Fulfillment_DetailsType {
@@ -9113,13 +9039,11 @@ void* std_move_bnet_VCCS_Fulfillment_DetailsType(void* object)
 }   // namespace ns_std_move_bnet_VCCS_Fulfillment_DetailsType
 
 // @f4 0x1426e19e0
-namespace ns_std_move_bnet_detail_Optional_bnet_VCCS_Fulfillment_DetailsType {
 // Returns the object it is handed unchanged.
 void* std_move_bnet_detail_Optional_bnet_VCCS_Fulfillment_DetailsType(void* object)
 {
     return object;
 }
-}   // namespace ns_std_move_bnet_detail_Optional_bnet_VCCS_Fulfillment_DetailsType
 
 // @f4 0x1426e2110
 namespace ns_cipher_is_valid {
@@ -9166,7 +9090,6 @@ void BSScript_IVMObjectBindInterface_dtor(void* self)
 }
 
 // @f4 0x1426e2180
-namespace ns_BSScript_ObjectBindPolicy_dtor {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
     ~LockGuard() { if (target) target->Unlock(); }
@@ -9195,7 +9118,6 @@ void __fastcall LocalTarget(Obj_26e2180* self) {
     }
     BSTScatterTableBase_KillTable_BSTSmallSharedArray_BoundScript(self->sub, &BSTScatterTableKernel_NoOpFunctor_BSTSmallSharedArray_BoundScript, 1);
 }
-}   // namespace ns_BSScript_ObjectBindPolicy_dtor
 
 // @f4 0x1426e29d0
 namespace ns_BSScript_ObjectBindPolicy_HasBoundInfo {
@@ -12940,7 +12862,6 @@ int BSScript_ObjBindPolicyInternal_ClearBoundInfoFunctor_operator_call(Object* a
 }   // namespace ns_BSScript_ObjBindPolicyInternal_ClearBoundInfoFunctor_operator_call
 
 // @f4 0x1426e9840
-namespace ns_BSScript_ClearDiskLoadedBoundInfoFunctor_operator_call {
 // Callback: runs BSScript_ObjectBindPolicy_ClearDiskLoadedBoundInfo on the captured object; returns 1 (continue).
 
 struct CallbackTarget
@@ -12960,7 +12881,6 @@ uint32_t CallbackContext::BSScript_ClearDiskLoadedBoundInfoFunctor_operator_call
 	target->BSScript_ObjectBindPolicy_ClearDiskLoadedBoundInfo();
 	return 1;
 }
-}   // namespace ns_BSScript_ClearDiskLoadedBoundInfoFunctor_operator_call
 
 // @f4 0x1426e98e0
 namespace ns_BSScript_ObjBindPolicyInternal_CopyHandlesFunctor_operator_call {

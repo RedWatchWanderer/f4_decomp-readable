@@ -437,7 +437,6 @@ CombatCoveredPath::~CombatCoveredPath()
 }   // namespace ns_CombatCoveredPath_dtor
 
 // @f4 0x1408ab590
-namespace ns_CombatCoveredPath_Update {
 void CombatCoveredPath_UpdateCover(__int64);
 void CombatCoveredPath_UpdateCoveredPath(__int64);
 void CombatCoveredPath_UpdateQueuedPath(__int64);
@@ -469,7 +468,6 @@ void CombatCoveredPath_Update(__int64 obj)
     return;
     return;
 }
-}   // namespace ns_CombatCoveredPath_Update
 
 // @f4 0x1408ab620
 namespace ns_CombatCoveredPath_Queue {
@@ -2268,7 +2266,6 @@ bool CombatPathingRequestCovered::CombatPathingRequestCovered_SetupSearch(Packag
 }   // namespace ns_CombatPathingRequestCovered_SetupSearch
 
 // @f4 0x1408adaf0
-namespace ns_CombatPathingRequestCovered_FinishedSearch {
 void CombatPathingRequest_FinishedSearch();
 
 void CombatPathingRequestCovered_FinishedSearch(void)
@@ -2276,7 +2273,6 @@ void CombatPathingRequestCovered_FinishedSearch(void)
     CombatPathingRequest_FinishedSearch();
     return;
 }
-}   // namespace ns_CombatPathingRequestCovered_FinishedSearch
 
 // @f4 0x1408adb00
 void CombatPathingRequest_FinishedBuilding();
@@ -2473,14 +2469,12 @@ VtableObject* CombatPathBuilderCovered_ctor(VtableObject* object)
 }
 
 // @f4 0x1408aef80
-namespace ns_CombatPathBuilderCovered_CreateNavmeshSearch {
 class CombatPathBuilderCovered;
 
 int CombatPathBuilderCovered_CreateNavmeshSearch(const CombatPathBuilderCovered*)
 {
     return 0;
 }
-}   // namespace ns_CombatPathBuilderCovered_CreateNavmeshSearch
 
 // @f4 0x1408af1e0
 namespace ns_CombatCoveredPathDebugData_GetObjectType {
@@ -6196,7 +6190,6 @@ VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyStandard(Vta
 }   // namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyStandard
 
 // @f4 0x1408b2ab0
-namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyCovered {
 extern char CombatPathBuilderT_vftable_CombatPathingGoalPolicyCovered;
 
 void CombatPathBuilderOpen_ctor(VtableObject* object);
@@ -6208,7 +6201,6 @@ VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyCovered(VtableObjec
     object->vtable = &CombatPathBuilderT_vftable_CombatPathingGoalPolicyCovered;
     return object;
 }
-}   // namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyCovered
 
 // @f4 0x1408b2ae0
 extern char CombatPathBuilderT_vftable_CombatPathingGoalPolicyStandard;
@@ -7818,7 +7810,6 @@ NiPointer* NiPointer_CombatPathingSearchArea_operator_assign(NiPointer* self, Ni
 }   // namespace ns_NiPointer_CombatPathingSearchArea_operator_assign
 
 // @f4 0x1408b3db0
-namespace ns_NiPointer_CombatSuppressiveFireBehavior_operator_assign_CombatCoveredPath {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatSuppressiveFireBehavior_operator_assign_CombatCoveredPath(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -7834,7 +7825,6 @@ OwnedRef** NiPointer_CombatSuppressiveFireBehavior_operator_assign_CombatCovered
     }
     return destination;
 }
-}   // namespace ns_NiPointer_CombatSuppressiveFireBehavior_operator_assign_CombatCoveredPath
 
 // @f4 0x1408b3df0
 namespace ns_NiPointer_CombatSuppressiveFireBehavior_operator_assign_CombatCoveredPath_2 {
@@ -10283,7 +10273,6 @@ void SmallArray::BSTArray_Clear_GenericShape(bool a_freeMemory)
 }
 
 // @f4 0x1408b6fe0
-namespace ns_BSPathingSolution_ClearCurrentPathingNodes {
 void BSPathingNode_dtor(uint64_t);
 
 void BSPathingSolution_ClearCurrentPathingNodes(int64_t self)
@@ -10321,7 +10310,6 @@ void BSPathingSolution_ClearCurrentPathingNodes(int64_t self)
   return;
 
 }
-}   // namespace ns_BSPathingSolution_ClearCurrentPathingNodes
 
 // @f4 0x1408b7040
 struct ArrayState
@@ -10647,7 +10635,6 @@ void CombatPathT_CloneRequest_CombatPath_CombatPathRequestCovered_CombatPathDest
 }   // namespace ns_CombatPathT_CloneRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone
 
 // @f4 0x1408b7340
-namespace ns_BSTArray_ConstructDefaultItems_NiPointer_CombatCoverSearchDebugData {
 // src: reasoned name. One 0x10-byte item: its constructor clears the word at +0x8.
 struct ClearedItem10 {
     ClearedItem10() : cleared(0) {}
@@ -10673,7 +10660,6 @@ void BSTArray_ConstructDefaultItems_NiPointer_CombatCoverSearchDebugData(Cleared
         } while (--left);
     }
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_NiPointer_CombatCoverSearchDebugData
 
 // @f4 0x1408b7370
 void BSTArray_ConstructDefaultItems_CombatNavmeshSearchNode(uint8_t *self,uint32_t aiStartIndex,uint32_t aiCount)
@@ -11669,7 +11655,6 @@ uint32_t CombatPathingSearchPolicyStandard_GetClassType()
 }   // namespace ns_CombatPathingSearchPolicyStandard_GetClassType
 
 // @f4 0x1408b93b0
-namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyTunnel {
 extern "C" {
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* out, const void* s, uint32_t a, uint32_t b);
 extern const uint8_t str_CombatPathingGoalPolicyCovered[];
@@ -11694,7 +11679,6 @@ void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyCovered_CombatPa
     }
     return nullptr;
 }
-}   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyTunnel
 
 // @f4 0x1408b9430
 extern "C" {
@@ -11723,7 +11707,6 @@ void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingSearchPolicyCovered(uint8_
 }
 
 // @f4 0x1408b94b0
-namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyStandard {
 extern "C" {
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* out, const void* s, uint32_t a, uint32_t b);
 extern const uint8_t str_CombatPathingGoalPolicyCovered[];
@@ -11748,7 +11731,6 @@ void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyCovered_CombatPa
     }
     return nullptr;
 }
-}   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyStandard
 
 // @f4 0x1408b9530
 namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel {
@@ -11863,7 +11845,6 @@ void CombatPathT_GetObjectType_CombatPath_CombatPathRequestCovered_CombatPathDes
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone
 
 // @f4 0x1408bb8d0
-namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationNone[];
@@ -11886,7 +11867,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPathRequestCovered_
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered
 
 // @f4 0x1408bb940
 extern "C" {
@@ -12069,7 +12049,6 @@ CoveredPathPart* CoveredCombatPath::CombatPathT_GetPathRequest_CombatCoveredPath
 }   // namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestCovered_CombatPathDestinationNone
 
 // @f4 0x1408bbbe0
-namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CoveredPath[];
@@ -12092,7 +12071,6 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestCovered_CombatPathD
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone
 
 // @f4 0x1408bbc50
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered {
@@ -12494,7 +12472,6 @@ void* CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyStandard_Comba
 }   // namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel
 
 // @f4 0x1408bc090
-namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyStandard {
 extern "C" {
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* out, const void* s, uint32_t a, uint32_t b);
 extern const uint8_t str_CombatPathingSearchPolicyStandard[];
@@ -12519,7 +12496,6 @@ void* CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyStandard(uint8
     }
     return nullptr;
 }
-}   // namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyStandard
 
 // @f4 0x1408bc120
 namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_InitialReserve {
@@ -13135,7 +13111,6 @@ extern "C" void* CombatNavmeshSearchT_QSearchPolicy_CombatPathingSearchPolicyCov
 }
 
 // @f4 0x1408bcdd0
-namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyStandard {
 extern "C" void* CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyStandard(void* self)
 {
     if (self != nullptr)
@@ -13144,7 +13119,6 @@ extern "C" void* CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyCover
     }
     return nullptr;
 }
-}   // namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyStandard
 
 // @f4 0x1408bcde0
 namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel {
@@ -13438,7 +13412,6 @@ uint8_t CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestCovered_Comb
 }
 
 // @f4 0x1408bd020
-namespace ns_CombatPathT_QueueRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone {
 extern "C" {
 uint8_t CombatPathManager_QueuePath(void* mgr, void* self, void** out);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
@@ -13458,7 +13431,6 @@ uint8_t CombatPathT_QueueRequest_CombatPath_CombatPathRequestCovered(uint8_t* se
     }
     return res;
 }
-}   // namespace ns_CombatPathT_QueueRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone
 
 // @f4 0x1408bd080
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320_Reallocate {
@@ -15986,7 +15958,6 @@ extern "C" uint64_t* BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_begi
 }
 
 // @f4 0x1408bf310
-namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_begin {
 
 extern "C" uint64_t* BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
 {
@@ -16005,7 +15976,6 @@ extern "C" uint64_t* BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_begi
     }
     return dest;
 }
-}   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_begin
 
 // @f4 0x1408bf330
 // src: reasoned name. A 0x18-byte item.
@@ -16086,7 +16056,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoveredPath
 
 // @f4 0x142a72360
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatCoveredPath {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -16094,7 +16063,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatCoveredPath
 
 // @f4 0x142a72370
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCoveredPath {
@@ -16349,7 +16317,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatCoveredPath()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatCoveredPath
 
 // @f4 0x142bc59d0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoveredPath {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -16364,7 +16331,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoveredPath
 
 // @f4 0x142bc5a30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCoveredPath {

@@ -244,7 +244,6 @@ void ObjectList::Save(SaveContext* context)
 }
 
 // @f4 0x141bd4e60
-namespace ns_NiStringsExtraData_IsEqual {
 struct Data { unsigned long long unk00,unk08,unk10;unsigned m_uiSize;unsigned unk1c;char** m_ppcValue;bool NiStringsExtraData_IsEqual(Data*);};
 bool Data::NiStringsExtraData_IsEqual(Data* pkObject)
 
@@ -291,7 +290,6 @@ bool Data::NiStringsExtraData_IsEqual(Data* pkObject)
     return true;
 
 }
-}   // namespace ns_NiStringsExtraData_IsEqual
 
 // @f4 0x141bd4f40
 namespace ns_NiStringsExtraData_CreateObject {

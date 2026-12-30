@@ -50,7 +50,6 @@
 #include "types/AIPerkData.h"
 
 // @f4 0x140e8af70
-namespace ns_IsInObjectArena_SubgraphIdentifier {
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
 // src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
@@ -111,7 +110,6 @@ bool SegmentedPointerArray_Contains(SegmentedPointerArray* array, void* const* v
     }
     return false;
 }
-}   // namespace ns_IsInObjectArena_SubgraphIdentifier
 
 // @f4 0x140e8b050
 // src: RTTI
@@ -132,7 +130,6 @@ bool BGSLoadGameBuffer_LoadFormID_TESAmmo(Reader* reader, TESAmmo** out)
 }
 
 // @f4 0x140e8b0b0
-namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712 {
 struct TraversalVisitor;
 
 int AIProcess_MiddleHigh_lambda_6edc2712_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -159,7 +156,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712(TraversalNode* node, Tra
     }
     return result;
 }
-}   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712
 
 // @f4 0x140e8b180
 
@@ -241,7 +237,6 @@ namespace BSVisit
 }
 
 // @f4 0x140e8b240
-namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7 {
 struct Node;
 struct Context;
 
@@ -289,7 +284,6 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7(Node* node, Context* c
     }
     return result;
 }
-}   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7
 
 // @f4 0x140e8b320
 namespace ns_hkArrayUtil_construct_hknpMotionCinfo {
@@ -1323,7 +1317,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_AIProcess_MiddleHigh
 }   // namespace ns_BSTSmartPointer_operator_assign_AIProcess_MiddleHigh
 
 // @f4 0x140e8c220
-namespace ns_BSTSmartPointer_operator_assign_AIProcess_MiddleHigh_2 {
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -1344,7 +1337,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_AIProcess_MiddleHigh_2(RefObject
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_AIProcess_MiddleHigh_2
 
 // @f4 0x140e8c260
 namespace ns_BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_AIProcess_MiddleHigh {
@@ -1511,7 +1503,6 @@ RefCell42a* NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHig
 }   // namespace ns_NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHigh_2
 
 // @f4 0x140e8c3a0
-namespace ns_HitData_operator_assign {
 void HitData_Copy(void* apThis);
 
 void* HitData_operator_assign(void* apThis)
@@ -1519,7 +1510,6 @@ void* HitData_operator_assign(void* apThis)
 	HitData_Copy(apThis);
 	return apThis;
 }
-}   // namespace ns_HitData_operator_assign
 
 // @f4 0x140e8c610
 namespace ns_BSAutoQueuedResourceCollection_operator_mul_AnimationSystemUtils {
@@ -2148,7 +2138,6 @@ uint32_t BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Add(Point
 }   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Add
 
 // @f4 0x140e8cf80
-namespace ns_BSTArray_AddUninitialized_ActorInventoryEvent {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -2165,7 +2154,6 @@ uint32_t BSTArray_AddUninitialized_ActorInventoryEvent(BhkNPCollisionObjectPtrAr
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_ActorInventoryEvent
 
 // @f4 0x140e8cfc0
 namespace ns_BSTArray_BSClothExtraData_BSTArrayHeapAllocator_AddUninitialized {
@@ -3137,7 +3125,6 @@ void BSTArray_RemoveFast_ActorInventoryEvent(void* storage, uint32_t first, uint
 }   // namespace ns_BSTArray_RemoveFast_ActorInventoryEvent
 
 // @f4 0x140e8e440
-namespace ns_BSTArray_CommandedActorData_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_CommandedActorData_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3151,7 +3138,6 @@ void BSTArray_CommandedActorData_BSTArrayHeapAllocator_RemoveFast(void* storage,
                               moved, 16);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_CommandedActorData_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140e8e4a0
 namespace ns_BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
@@ -3933,14 +3919,12 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_AIProcess_Middl
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_AIProcess_MiddleHigh
 
 // @f4 0x142aa8b60
-namespace ns_init_CommandedActorDataSpinLock {
 extern int CommandedActorDataSpinLock_uiLockCount;
 
 void init_CommandedActorDataSpinLock()
 {
     CommandedActorDataSpinLock_uiLockCount = 0;
 }
-}   // namespace ns_init_CommandedActorDataSpinLock
 
 // @f4 0x142aa8b70
 namespace ns_init_DEG_15_AIProcess_MiddleHigh {
@@ -3987,14 +3971,12 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AIProcess_MiddleHigh()
 }
 
 // @f4 0x142aa8be0
-namespace ns_init_MountNodeCreateLock {
 extern int MountNodeCreateLock_uiLockCount;
 
 void init_MountNodeCreateLock()
 {
     MountNodeCreateLock_uiLockCount = 0;
 }
-}   // namespace ns_init_MountNodeCreateLock
 
 // @f4 0x142aa8bf0
 namespace ns_init_WeaponCullBooleanMask {

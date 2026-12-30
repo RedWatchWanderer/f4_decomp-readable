@@ -84,7 +84,6 @@ void BSPCVirtualKeyboardDevice_UserCancelled(BSPCVirtualKeyboardDevice*)
 }
 
 // @f4 0x141b31a70
-namespace ns_BSVirtualKeyboardDevice_dtor {
 struct Member
 {
     void BSTScatterTableBase_dtor_BSFixedStringCS_uint(); // destructor of the member at 0x48
@@ -117,7 +116,6 @@ void BSInputDevice::BSVirtualKeyboardDevice_dtor()
     second.BSTScatterTableBase_dtor_BSFixedStringCS_uint();
     first.BSTScatterTableBase_dtor_BSInputDevice();
 }
-}   // namespace ns_BSVirtualKeyboardDevice_dtor
 
 // @f4 0x141b31aa0
 namespace ns_BSPCVirtualKeyboardDevice_scalar_deleting_dtor {

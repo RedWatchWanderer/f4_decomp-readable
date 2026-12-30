@@ -220,7 +220,6 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestLOS(void* self, Path
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestLOS
 
 // @f4 0x1407a5a70
-namespace ns_BSPathingSolution_GetVirtualNode {
 struct BSPathingSolution {
     uint8_t unk00[8];
     uint32_t flags;
@@ -238,7 +237,6 @@ extern "C" void* BSPathingSolution_GetVirtualNode(BSPathingSolution* self, uint3
     }
     return reinterpret_cast<uint8_t*>(base) + static_cast<uint64_t>(index) * 0x38;
 }
-}   // namespace ns_BSPathingSolution_GetVirtualNode
 
 // @f4 0x1407a5aa0
 struct C {

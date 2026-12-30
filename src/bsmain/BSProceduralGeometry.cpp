@@ -231,7 +231,6 @@ uint64_t BSProceduralGeometry_Lightning_GenerationParams_LoadBinary(uint64_t sel
 }   // namespace ns_BSProceduralGeometry_Lightning_GenerationParams_LoadBinary
 
 // @f4 0x141cdabb0
-namespace ns_BSProceduralGeometry_Lightning_operator_eq_GenerationParams {
 struct Arg1;
 struct Object;
 
@@ -264,7 +263,6 @@ unsigned char BSProceduralGeometry_Lightning_operator_eq_GenerationParams(Object
 	}
 	return 0;
 }
-}   // namespace ns_BSProceduralGeometry_Lightning_operator_eq_GenerationParams
 
 // @f4 0x141cdabe0
 namespace ns_BSProceduralGeometry_Lightning_ProcessParams_SaveBinary {
@@ -1102,7 +1100,6 @@ void BSTArray_DestructItems_BSProceduralGeometry()
 }
 
 // @f4 0x141cdd0c0
-namespace ns_BSTArray_QAllocSize_BSProceduralGeometry {
 struct UnknownRecord
 {
     int unk00;
@@ -1113,7 +1110,6 @@ int BSTArray_QAllocSize_BSProceduralGeometry(const UnknownRecord* record)
 {
     return record->unk08;
 }
-}   // namespace ns_BSTArray_QAllocSize_BSProceduralGeometry
 
 // @f4 0x141cdd0d0
 // lea rax, [rcx + 0x30]. // src: reasoned name
@@ -1132,13 +1128,11 @@ void* BSProceduralGeometry_Lightning_Instance_QBranches(void* self)
 }
 
 // @f4 0x141cdd0f0
-namespace ns_BSProceduralGeometry_Lightning_Instance_QGeometry {
 // Returns its argument unchanged.
 void* BSProceduralGeometry_Lightning_Instance_QGeometry(void* object)
 {
     return object;
 }
-}   // namespace ns_BSProceduralGeometry_Lightning_Instance_QGeometry
 
 // @f4 0x141cdd100
 namespace ns_BSProceduralGeometry_Geometry_QNormals {
@@ -1222,14 +1216,12 @@ void* BSProceduralGeometry_Geometry_QTriIndices(void* self, void* a2)
 }
 
 // @f4 0x141cdd160
-namespace ns_BSProceduralGeometry_Geometry_QVertColors {
 // lea rax, [rcx + 0x20]. // src: reasoned name
 
 void* BSProceduralGeometry_Geometry_QVertColors(void* self)
 {
     return (char*)self + 0x20;
 }
-}   // namespace ns_BSProceduralGeometry_Geometry_QVertColors
 
 // @f4 0x141cdd170
 // lea rax, [rcx + 8]. // src: reasoned name

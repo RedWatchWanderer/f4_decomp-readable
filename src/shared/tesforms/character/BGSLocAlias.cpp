@@ -1548,10 +1548,8 @@ TESQuest* BGSLocAlias_QExternalQuest(const BGSLocAlias* self) {
 }   // namespace ns_BGSLocAlias_QExternalQuest
 
 // @f4 0x14056c070
-namespace ns_BSTScatterTableDefaultKVStorage_BGSBaseAlias_unsigned_int_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_BGSBaseAlias_unsigned_int_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSBaseAlias_unsigned_int_QKey
 
 // @f4 0x14056c080
 // Returns the object itself.

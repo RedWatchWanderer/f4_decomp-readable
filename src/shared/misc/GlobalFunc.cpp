@@ -2659,7 +2659,6 @@ uint64_t BSEffectShaderData_ctor(uint8_t* self)
 }   // namespace ns_BSEffectShaderData_ctor
 
 // @f4 0x1401d1140
-namespace ns_CullChildMarkersFunctor_ctor {
 struct CullChildMarkersFunctor;
 
 struct CullChildMarkersFunctor
@@ -2675,7 +2674,6 @@ CullChildMarkersFunctor* CullChildMarkersFunctor_ctor(CullChildMarkersFunctor* a
 	apThis->pFadeNode = 0;
 	return apThis;
 }
-}   // namespace ns_CullChildMarkersFunctor_ctor
 
 // @f4 0x1401d1150
 namespace ns_EditorMarkerRemover_ctor {
@@ -3644,7 +3642,6 @@ void* NiTextKey::GetText() {
 }   // namespace ns_NiTextKey_GetText
 
 // @f4 0x1401d1c20
-namespace ns_NiControllerSequence_GetTextKeys {
 struct NiControllerSequence {
     uint64_t unk00;
     uint64_t unk08;
@@ -3660,7 +3657,6 @@ struct NiControllerSequence {
 NiTextKeyExtraData* NiControllerSequence::GetTextKeys() {
     return m_spTextKeys;
 }
-}   // namespace ns_NiControllerSequence_GetTextKeys
 
 // @f4 0x1401d1c30
 namespace ns_NiTextKey_GetTime {
@@ -3702,7 +3698,6 @@ NiTexture* BSEffectShaderData::QBaseTexture() {
 }   // namespace ns_BSEffectShaderData_QBaseTexture
 
 // @f4 0x1401d1c60
-namespace ns_BSXFlags_QEditorMarker {
 struct BSXFlags
 {
     uint32_t BSXFlags_QEditorMarker() const;
@@ -3717,7 +3712,6 @@ uint32_t BSXFlags::BSXFlags_QEditorMarker() const
 {
     return flag;
 }
-}   // namespace ns_BSXFlags_QEditorMarker
 
 // @f4 0x1401d1c70
 namespace ns_BSShaderProperty_QEffectShaderData {

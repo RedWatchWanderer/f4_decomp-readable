@@ -165,7 +165,6 @@ void NiPSysEmitter_RegisterStreamables(void)
 }
 
 // @f4 0x141c62eb0
-namespace ns_NiPSysEmitter_SaveBinary {
 uint64_t NiPSysModifier_SaveBinary();
 class DispatchInterface_31 {
 public:
@@ -305,10 +304,8 @@ uint64_t NiPSysEmitter_SaveBinary(uint64_t self, uint64_t kStream)
     *reinterpret_cast<uint64_t*>(value39 + 0x8) = (*reinterpret_cast<const uint64_t*>(value39 + 0x8) + callResult12);
     return callResult12;
 }
-}   // namespace ns_NiPSysEmitter_SaveBinary
 
 // @f4 0x141c630e0
-namespace ns_NiPSysEmitter_Update {
 class NiPSysData
 {
 public:
@@ -360,7 +357,6 @@ bool NiPSysEmitter_Update(void* source, void* target, NiPSysData* object)
 {
     return object->GetActiveVertexCount() != 0;
 }
-}   // namespace ns_NiPSysEmitter_Update
 
 // @f4 0x141c63540
 namespace ns_NiPSysEmitter_ctor_char {
@@ -641,7 +637,6 @@ void* NiParticlesData::GetTextureIndices()
 }   // namespace ns_NiParticlesData_GetTextureIndices
 
 // @f4 0x141c63780
-namespace ns_NiParticleSystem_QLODSizeScale {
 // NiParticleSystem_QLODSizeScale: returns the float at +0x190.
 // src: reasoned (name unknown)
 struct NiParticleSystem {
@@ -704,7 +699,6 @@ float NiParticleSystem::NiParticleSystem_QLODSizeScale()
 {
     return fLODSizeScale;
 }
-}   // namespace ns_NiParticleSystem_QLODSizeScale
 
 // @f4 0x141c63790
 class NiParticlesData;

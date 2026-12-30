@@ -2836,7 +2836,6 @@ int TESObjectDOOR_lambda_fe9cd563_operator_call(void* context, Object* object)
 }   // namespace ns_TESObjectDOOR_lambda_fe9cd563_operator_call
 
 // @f4 0x140340300
-namespace ns_TESObjectDOOR_lambda_fe9cd563_helper_func_cdecl {
 
 int TESObjectDOOR_lambda_fe9cd563_helper_func_cdecl(BSGeometry* object)
 {
@@ -2844,7 +2843,6 @@ int TESObjectDOOR_lambda_fe9cd563_helper_func_cdecl(BSGeometry* object)
         object->UpdateWorldData(0);
     return 0;
 }
-}   // namespace ns_TESObjectDOOR_lambda_fe9cd563_helper_func_cdecl
 
 // @f4 0x140340340
 namespace ns_TESObjectDOOR_lambda_701ccec3_operator_call {
@@ -2916,7 +2914,6 @@ int TESObjectDOOR_lambda_701ccec3_operator_call(void* context, Object* object)
 }   // namespace ns_TESObjectDOOR_lambda_701ccec3_operator_call
 
 // @f4 0x140340370
-namespace ns_TESObjectDOOR_lambda_701ccec3_helper_func_cdecl {
 
 int TESObjectDOOR_lambda_701ccec3_helper_func_cdecl(BSGeometry* object)
 {
@@ -2924,7 +2921,6 @@ int TESObjectDOOR_lambda_701ccec3_helper_func_cdecl(BSGeometry* object)
         object->UpdateWorldData(0);
     return 0;
 }
-}   // namespace ns_TESObjectDOOR_lambda_701ccec3_helper_func_cdecl
 
 // @f4 0x1403403d0
 namespace ns_TESObjectDOOR_lambda_789b5c97_operator_call {

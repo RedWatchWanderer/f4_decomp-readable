@@ -240,7 +240,6 @@ bool hkbGeneratorSyncInfo::computeActiveIntervalFromOther(const hkbGeneratorSync
 }   // namespace ns_hkbGeneratorSyncInfo_computeActiveIntervalFromOther
 
 // @f4 0x1418bc550
-namespace ns_hkbReferencedGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag {
 struct hkbReferencedGeneratorSyncInfo;
 
 struct hkbReferencedGeneratorSyncInfo
@@ -255,7 +254,6 @@ hkbReferencedGeneratorSyncInfo* hkbReferencedGeneratorSyncInfo_ctor_hkFinishLoad
     apArg1->m0 = hkbReferencedGeneratorSyncInfo_vftable;
     return apArg1;
 }
-}   // namespace ns_hkbReferencedGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1418bc560
 // src: PC_PDB_2019 0x1418bc560  hkbGeneratorSyncInfo::SyncPoint::SyncPoint()

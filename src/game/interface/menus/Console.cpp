@@ -2811,7 +2811,6 @@ void* BSTArray_ConsoleCommand_BSTArrayHeapAllocator_ctor(void* array)
 }
 
 // @f4 0x141261230
-namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -2824,7 +2823,6 @@ void* BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141261250
 extern "C" {
@@ -3526,7 +3524,6 @@ uint32_t ConsoleMacroArray::Add()
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Add
 
 // @f4 0x141262000
-namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_AddUninitialized {
 uint32_t BSTArrayBase_AddUninitialized(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
@@ -3544,7 +3541,6 @@ uint32_t BSTArray_ConsoleCommand_BSTArrayHeapAllocator_AddUninitialized(char* se
     uint32_t result2 = BSTArrayBase_AddUninitialized((self + 0x10), &out1, value1, 0x100);
     return result2;
 }
-}   // namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x141262040
 namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_AddUninitialized {
@@ -3763,7 +3759,6 @@ uint32_t ButtonEvent_GetBSButtonCode(char* self)
 }
 
 // @f4 0x141262560
-namespace ns_BSTArray_GetFirst_BSStringT {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -3772,7 +3767,6 @@ struct UnkObject {
 void* BSTArray_GetFirst_BSStringT(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_BSTArray_GetFirst_BSStringT
 
 // @f4 0x141262570
 

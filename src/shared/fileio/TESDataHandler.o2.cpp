@@ -1067,7 +1067,6 @@ uint8_t * BarterFindFunctor_GetOriginalReference(uint8_t *self, uint8_t *a1, uin
 }
 
 // @f4 0x140129120
-namespace ns_BSSystemFile_GetSize {
 extern "C" {
 
     int32_t BSSystemFile_DoGetSize();
@@ -1082,7 +1081,6 @@ void BSSystemFile_GetSize(int32_t* out_val) {
 
     out_val[0] |= result;
 }
-}   // namespace ns_BSSystemFile_GetSize
 
 // @f4 0x140129140
 namespace ns_BSSystemFile_GetSizeOfFile {
@@ -1295,13 +1293,11 @@ HashBucket* BSTScatterTableKernel_HashToEntry_TESDataHandler_8(HashTableHeader* 
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_TESDataHandler_8
 
 // @f4 0x140129350
-namespace ns_BSTScatterTableKernel_HashToIndex_TESForm_BSTScatterTableHeapAllocator {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_TESForm_BSTScatterTableHeapAllocator(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_TESForm_BSTScatterTableHeapAllocator
 
 // @f4 0x140129360
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
@@ -1470,7 +1466,6 @@ void Array::BSTArray_TESForm_BSTArrayHeapAllocator_InsertUninitialized(uint32_t 
 }   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_InsertUninitialized
 
 // @f4 0x1401297b0
-namespace ns_BSSimpleList_TESFile_IsEmpty {
 struct Pair {
     void* first;
     void* second;
@@ -1481,7 +1476,6 @@ bool BSSimpleList_TESFile_IsEmpty(Pair* pair)
 {
     return pair->second == nullptr && pair->first == nullptr;
 }
-}   // namespace ns_BSSimpleList_TESFile_IsEmpty
 
 // @f4 0x1401297d0
 namespace ns_NiTListBase_DFALL_NiTListItem_TESForm_TESForm_IsEmpty {
@@ -1530,7 +1524,6 @@ bool ExtraDataList::ExtraDataList_IsExtraListEmpty() const
 }   // namespace ns_ExtraDataList_IsExtraListEmpty
 
 // @f4 0x140129800
-namespace ns_TESFileArray_IsInArray {
 extern "C" {
     int32_t TESFileArray_IndexInArray(void* param);
 }
@@ -1547,7 +1540,6 @@ bool TESFileArray::IsInArray() {
     int32_t result = TESFileArray_IndexInArray(this);
     return (result != target);
 }
-}   // namespace ns_TESFileArray_IsInArray
 
 // @f4 0x140129820
 namespace ns_TESFileContainer_IsInArray {
@@ -1826,12 +1818,10 @@ void BSTScatterTableKernel_NoOpFunctor_Stream()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_Stream
 
 // @f4 0x140129c20
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSRelationship {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BGSRelationship()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSRelationship
 
 // @f4 0x140129c30
 namespace ns_BSTEventSource_AnimationDataCleanupEvent_Notify {
@@ -2993,7 +2983,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_uint_bool()
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint_bool
 
 // @f4 0x14012b160
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSPointerHandle_char {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_BSPointerHandle_char[];
@@ -3002,7 +2991,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_BSPointerHandle_char()
 {
     return BSTScatterTableKernel_deadbeef_BSPointerHandle_char;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSPointerHandle_char
 
 // @f4 0x14012b170
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_Stream {
@@ -3079,12 +3067,10 @@ void** BSTScatterTableDefaultKVStorage_unsigned_int_TESForm_QValue(void** self)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_TESForm_QValue
 
 // @f4 0x14012b1f0
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_bool_QValue {
 int32_t* BSTScatterTableDefaultKVStorage_unsigned_int_bool_QValue(int32_t* value)
 {
     return value + 1;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_bool_QValue
 
 // @f4 0x14012b200
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_TESForm_QValue {
@@ -3623,7 +3609,6 @@ void BSTArray_TESFile_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first
 }   // namespace ns_BSTArray_TESFile_BSTArrayHeapAllocator_Remove
 
 // @f4 0x14012b900
-namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_Remove {
 void BSTArray_TESForm_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3641,7 +3626,6 @@ void BSTArray_TESForm_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_Remove
 
 // @f4 0x14012b960
 namespace ns_BSSimpleList_TESFile_RemoveAll {
@@ -5030,7 +5014,6 @@ void init_DEG_1_TESDataHandler()
 }
 
 // @f4 0x1429a9a50
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESDataHandler {
 extern unsigned char EmptyIdentifierSC_TESDataHandler[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5038,7 +5021,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESDataHandler()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESDataHandler, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESDataHandler
 
 // @f4 0x1429a9a60
 namespace ns_init_ExamineMenuCraftingLoopSound_DO {

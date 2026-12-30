@@ -551,7 +551,6 @@ TESRegionObject::REGION_OBJECT_VALID TESRegionObject::ValidObject(TESForm* apFor
 }   // namespace ns_TESRegionObject_ValidObject
 
 // @f4 0x140295690
-namespace ns_TESRegionObject_GetTextForWaterState {
 
 template <class CharT, int MaxSize, class Alloc>
 class BSStringT {
@@ -583,7 +582,6 @@ bool TESRegionObject_GetTextForWaterState(int mode, BSStringT<char, -1, DynamicM
         return out.Set(str_empty, 0);
     }
 }
-}   // namespace ns_TESRegionObject_GetTextForWaterState
 
 // @f4 0x140295780
 // Copies the tracked counter into this cell and returns the cell.
@@ -758,7 +756,6 @@ float TESRegionObject_GetMinimumZ(FloatValueAt1C* object)
 }
 
 // @f4 0x1402959a0
-namespace ns_BSSimpleList_TESRegionObject_GetNext {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -767,7 +764,6 @@ struct UnkObject {
 void* BSSimpleList_TESRegionObject_GetNext(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_BSSimpleList_TESRegionObject_GetNext
 
 // @f4 0x1402959b0
 namespace ns_TESRegionObject_GetObjectA {

@@ -28,7 +28,6 @@
 #include "types/hkMonitorStreamAnalyzer.h"
 
 // @f4 0x141a9e400
-namespace ns_hkMonitorStreamStringMap_ctor_hkMonitorStreamAnalyzer {
 struct hkMonitorStreamStringMap;
 
 struct hkMonitorStreamStringMap
@@ -46,7 +45,6 @@ hkMonitorStreamStringMap* hkMonitorStreamStringMap_ctor_hkMonitorStreamAnalyzer(
     apArg1->m_map_m_size = 0;
     return apArg1;
 }
-}   // namespace ns_hkMonitorStreamStringMap_ctor_hkMonitorStreamAnalyzer
 
 // @f4 0x141a9e420
 // src: PC_PDB_2019 0x141a9e420  hkMonitorStreamStringMap::hkMonitorStreamStringMap(hkFinishLoadedObjectFlag f)

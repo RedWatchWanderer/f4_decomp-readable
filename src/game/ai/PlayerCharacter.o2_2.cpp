@@ -3143,7 +3143,6 @@ Out* BSTScatterTableBase_EndImpl_VatsEffectTarget_BSTScatterTableScrapAllocator(
 }
 
 // @f4 0x140ee29f0
-namespace ns_Sky_ForceNextRoom {
 struct Sky
 {
     void Sky_ForceNextRoom();
@@ -3157,7 +3156,6 @@ void Sky::Sky_ForceNextRoom()
 {
     uiFlags |= 0x100;
 }
-}   // namespace ns_Sky_ForceNextRoom
 
 // @f4 0x140ee2a00
 #pragma pack(push, 4)
@@ -12641,7 +12639,6 @@ int32_t OtherEventEnabledEvent_QOtherEventFlag(const int32_t* value)
 }
 
 // @f4 0x140eeda20
-namespace ns_ProcessLists_QPlayerActionsCommentTimer {
 struct ProcessLists {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; void* f1b8; void* f1c0; void* f1c8; void* f1d0; void* f1d8; void* f1e0; void* f1e8; void* f1f0; void* f1f8;
     float fPlayerActionCommentTimer;
@@ -12653,7 +12650,6 @@ float ProcessLists::QPlayerActionsCommentTimer()
 {
     return fPlayerActionCommentTimer;
 }
-}   // namespace ns_ProcessLists_QPlayerActionsCommentTimer
 
 // @f4 0x140eeda30
 namespace ns_FixedStrings_QPlayerResponse {
@@ -12715,7 +12711,6 @@ int FindReplacementSlotFunctor_QReplacementIndex(const int* value)
 }
 
 // @f4 0x140eeda80
-namespace ns_BSBezierCurve_QSamples {
 struct BSBezierCurve {
     uint64_t PointsA_pBuffer;
     uint64_t unk08;
@@ -12727,7 +12722,6 @@ struct BSBezierCurve {
 void* BSBezierCurve::QSamples() {
     return &unk18;
 }
-}   // namespace ns_BSBezierCurve_QSamples
 
 // @f4 0x140eeda90
 namespace ns_BSTHashMapBase_QSize_SayOnceTimeStampStruct {
@@ -12935,7 +12929,6 @@ const void* BGSProcedureRangeExecState::FixedStrings_QSnapToDirectAtTarget() con
 }   // namespace ns_FixedStrings_QSnapToDirectAtTarget
 
 // @f4 0x140eedb90
-namespace ns_HitData_QSneakAttackBonus {
 struct HitData {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8;
     float fSneakAttackBonus;
@@ -12947,7 +12940,6 @@ float HitData::QSneakAttackBonus()
 {
     return fSneakAttackBonus;
 }
-}   // namespace ns_HitData_QSneakAttackBonus
 
 // @f4 0x140eedba0
 namespace ns_PlayerCharacter_QSprinting {

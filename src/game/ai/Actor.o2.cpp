@@ -246,7 +246,6 @@ void Actor::Actor_ResetCachedValuesForPerk()
 }   // namespace ns_Actor_ResetCachedValuesForPerk
 
 // @f4 0x140da67e0
-namespace ns_Actor_ApplyPerksFromBase {
 void AIProcess_ApplyPerksFromBase(char*, char*);
 void Perks_ApplyPerksFromBase(char*, char*);
 
@@ -262,7 +261,6 @@ void Actor_ApplyPerksFromBase(char* self)
         Perks_ApplyPerksFromBase(value3, self);
     }
 }
-}   // namespace ns_Actor_ApplyPerksFromBase
 
 // @f4 0x140da6850
 namespace ns_Actor_DoRemovePerk {
@@ -975,7 +973,6 @@ void SetDwordBitAt43CMask80000(uint32_t* fields, bool enabled) {
 }
 
 // @f4 0x140da7430
-namespace ns_Actor_SetSceneRotationHeadTrack {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt43CMask400000(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -984,7 +981,6 @@ void SetDwordBitAt43CMask400000(uint32_t* fields, bool enabled) {
         fields[271] &= ~0x400000;
     }
 }
-}   // namespace ns_Actor_SetSceneRotationHeadTrack
 
 // @f4 0x140da7450
 // src: REASONED sets or clears one field bit according to the requested state.
@@ -1211,7 +1207,6 @@ uint8_t Actor::Actor_CanChildUseObject(TESObjectREFR* object)
 }   // namespace ns_Actor_CanChildUseObject
 
 // @f4 0x140da76c0
-namespace ns_Actor_IsInvulnerable {
 // src: PDB 1.10.155 (Actor::IsInvulnerable), src: RTTI (Actor, vtable slot 4)
 extern "C" char Actor_GetGhost(void* actor);
 
@@ -1243,7 +1238,6 @@ extern "C" char Actor_IsInvulnerable(char* thisptr)
 ret1:
 	return 1;
 }
-}   // namespace ns_Actor_IsInvulnerable
 
 // @f4 0x140da87d0
 namespace ns_Actor_SetLastSeenTime {
@@ -3984,7 +3978,6 @@ void Actor::StartFlightAction() throw()
 }   // namespace ns_Actor_StartFlightAction
 
 // @f4 0x140dad120
-namespace ns_Actor_RequestStopHover {
 void Actor_RequestFlight();
 
 void Actor_RequestStopHover(void)
@@ -3992,7 +3985,6 @@ void Actor_RequestStopHover(void)
     Actor_RequestFlight();
     return;
 }
-}   // namespace ns_Actor_RequestStopHover
 
 // @f4 0x140dad130
 void Actor_HasRequestedFlight();
@@ -5770,7 +5762,6 @@ void Actor::MakeMovementParametersRun(BSTSmartPointer<IMovementParameters, BSTSm
 }   // namespace ns_Actor_MakeMovementParametersRun
 
 // @f4 0x140daf770
-namespace ns_Actor_GetCachedPathingLocation {
 
 extern "C" void AIProcess_GetCachedPathingLocation(void* rcx, Actor* rdx, void* r8);
 
@@ -5783,7 +5774,6 @@ extern "C" void Actor_GetCachedPathingLocation(Actor* rcx, void* rdx)
         AIProcess_GetCachedPathingLocation(target, rcx, rdx);
     }
 }
-}   // namespace ns_Actor_GetCachedPathingLocation
 
 // @f4 0x140daf7a0
 namespace ns_Actor_IsPathValid {
@@ -11969,7 +11959,6 @@ bool Actor::SetWantCasting(unsigned int aeHand, bool abTF) throw()
 }   // namespace ns_Actor_SetWantCasting
 
 // @f4 0x140db86a0
-namespace ns_Actor_GetBlocking {
 // src: reasoned name (asks the object embedded at offset 0x48, through its virtual slot 17, for item 0xC and
 // returns the bool it writes back, false if it writes nothing).
 bool Actor_GetBlocking(void* object)
@@ -11980,7 +11969,6 @@ bool Actor_GetBlocking(void* object)
     (*reinterpret_cast<Fn**>(member))[17](member, 0xC, &result);
     return result;
 }
-}   // namespace ns_Actor_GetBlocking
 
 // @f4 0x140db86e0
 namespace ns_Actor_GetMoving {
@@ -13576,7 +13564,6 @@ extern "C" bool Actor_HasKeywordHelper(Actor* self, void* a, void* b)
 }   // namespace ns_Actor_HasKeywordHelper
 
 // @f4 0x140dba950
-namespace ns_Actor_DeletePerks {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -13602,7 +13589,6 @@ void Actor_DeletePerks(void** self) {
     }
     self[132] = nullptr;
 }
-}   // namespace ns_Actor_DeletePerks
 
 // @f4 0x140dbb370
 struct Cls_140dbb370 {
@@ -15487,7 +15473,6 @@ bool Actor_ComputeMotionFeedbackSpeedAndDirection(Actor* object)
 }   // namespace ns_Actor_ComputeMotionFeedbackSpeedAndDirection
 
 // @f4 0x140dbd290
-namespace ns_Actor_UpdateFeedbackGraphSpeedAndDirection {
 void AIProcess_SetDesiredSpeed(char*, float);
 void AIProcess_SetDirection(char*, float);
 
@@ -15505,7 +15490,6 @@ uint32_t Actor_UpdateFeedbackGraphSpeedAndDirection(char* self, char* arData)
     }
     return value2;
 }
-}   // namespace ns_Actor_UpdateFeedbackGraphSpeedAndDirection
 
 // @f4 0x140dbd490
 namespace ns_Actor_ProcessEvent_BSActiveGraphIfInactiveEvent {
@@ -16262,7 +16246,6 @@ void Actor_CreateActorMover(Actor* apThis)
 }   // namespace ns_Actor_CreateActorMover
 
 // @f4 0x140dc2570
-namespace ns_Actor_DestroyActorMover {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void Actor_DestroyActorMover(char* self)
 {
@@ -16273,7 +16256,6 @@ void Actor_DestroyActorMover(char* self)
         *reinterpret_cast<char**>((self + 0x308)) = 0;
     }
 }
-}   // namespace ns_Actor_DestroyActorMover
 
 // @f4 0x140dc2850
 namespace ns_Actor_ShouldRespondToActorCollision {
@@ -17663,7 +17645,6 @@ void Actor_DoGetMaxAngles(const Actor* a, float* out)
 }   // namespace ns_Actor_DoGetMaxAngles
 
 // @f4 0x140dc3cb0
-namespace ns_Actor_DoIsHovering {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool Actor_DoIsHovering(char* self)
 {
@@ -17672,7 +17653,6 @@ bool Actor_DoIsHovering(char* self)
     bool value3 = value2 == 0xC000;
     return value3;
 }
-}   // namespace ns_Actor_DoIsHovering
 
 // @f4 0x140dc3e90
 namespace ns_Actor_IntegrateFactionArrays {
@@ -18070,7 +18050,6 @@ void Actor::Actor_PostLoadAnimationGraphManager(EventObject** object)
 }   // namespace ns_Actor_PostLoadAnimationGraphManager
 
 // @f4 0x140dc44f0
-namespace ns_Actor_DoPostAnimationChannelUpdate {
 void AIProcess_RunQueuedAnimationActionAndAdjustments(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -18081,7 +18060,6 @@ void Actor_DoPostAnimationChannelUpdate(char* self)
         AIProcess_RunQueuedAnimationActionAndAdjustments(value1, (self - 0x168));
     }
 }
-}   // namespace ns_Actor_DoPostAnimationChannelUpdate
 
 // @f4 0x140dc47e0
 namespace ns_Actor_ShouldSaveAnimationOnUnloading {
@@ -19322,7 +19300,6 @@ LocalBSTEventSource* GetEventSource()
 }   // namespace ns_ActorKill_QEventSource
 
 // @f4 0x140dc60b0
-namespace ns_ActorKill_NotifyOfKill {
 char* ActorKill_QEventSource();
 void BSTEventSource_ActorKill_Event_Notify(char*, void*);
 
@@ -19339,7 +19316,6 @@ void ActorKill_NotifyOfKill(char* apKiller, char* apVictim)
     char* result1 = ActorKill_QEventSource();
     BSTEventSource_ActorKill_Event_Notify(result1, &out1);
 }
-}   // namespace ns_ActorKill_NotifyOfKill
 
 // @f4 0x140dc60e0
 namespace ns_DisarmedEvent_QEventSource {
@@ -21215,7 +21191,6 @@ int Actor_lambda_71c87d0d_helper_func_cdecl(void* apArg1)
 }   // namespace ns_Actor_lambda_71c87d0d_helper_func_cdecl
 
 // @f4 0x140dc7bd0
-namespace ns_Actor_lambda_af75cfe1_operator_call {
 void BGSBodyPart_RemoveOnCrippleArtObject(void* target, void* value);
 
 bool Actor_lambda_af75cfe1_operator_call(void** source, void* target)
@@ -21223,7 +21198,6 @@ bool Actor_lambda_af75cfe1_operator_call(void** source, void* target)
     BGSBodyPart_RemoveOnCrippleArtObject(target, *source);
     return true;
 }
-}   // namespace ns_Actor_lambda_af75cfe1_operator_call
 
 // @f4 0x140dc7e70
 namespace ns_Actor_lambda_419dc0a2_operator_call {

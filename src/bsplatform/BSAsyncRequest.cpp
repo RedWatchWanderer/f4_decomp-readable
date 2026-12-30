@@ -41,7 +41,6 @@ uint64_t std_vector_char_bnet_impl_StdAllocator_char_reserve(uint64_t arg1, uint
 }   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_reserve
 
 // @f4 0x1425e5f50
-namespace ns_BSPlatform_BSUploadRequest_ctor_BSAsyncRequest {
 struct BSUploadRequest;
 struct Arg1;
 
@@ -95,7 +94,6 @@ BSUploadRequest* BSPlatform_BSUploadRequest_ctor_BSAsyncRequest(BSUploadRequest*
 	apArg1->u90 = 0;
 	return apThis;
 }
-}   // namespace ns_BSPlatform_BSUploadRequest_ctor_BSAsyncRequest
 
 // @f4 0x1425e79f0
 namespace ns_std_Adjust_heap_ConfigurationEntry {

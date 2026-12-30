@@ -1152,12 +1152,10 @@ bool IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_SetAnimationGrap
 }   // namespace ns_IAnimationGraphManagerHolder_SetAnimationGraphManager
 
 // @f4 0x14081e050
-namespace ns_IAnimationGraphManagerHolder_EventSuccessfullyProcessed {
 // Does nothing (an empty override or callback).
 void IAnimationGraphManagerHolder_EventSuccessfullyProcessed()
 {
 }
-}   // namespace ns_IAnimationGraphManagerHolder_EventSuccessfullyProcessed
 
 // @f4 0x14081e060
 // Does nothing (an empty override or callback).
@@ -1292,12 +1290,10 @@ bool IAnimationGraphManagerHolder_SetupAnimationChannels(const IAnimationGraphMa
 }   // namespace ns_IAnimationGraphManagerHolder_SetupAnimationChannels
 
 // @f4 0x14081e160
-namespace ns_IAnimationGraphManagerHolder_PostCreateAnimationGraphManager {
 // Does nothing (an empty override or callback).
 void IAnimationGraphManagerHolder_PostCreateAnimationGraphManager()
 {
 }
-}   // namespace ns_IAnimationGraphManagerHolder_PostCreateAnimationGraphManager
 
 // @f4 0x14081e170
 // Does nothing (an empty override or callback).
@@ -1316,14 +1312,12 @@ bool IAnimationGraphManagerHolder_ShouldUpdateAnimation(const ExtraAnimGraphPrel
 }   // namespace ns_IAnimationGraphManagerHolder_ShouldUpdateAnimation
 
 // @f4 0x14081e190
-namespace ns_IAnimationGraphManagerHolder_GetGraphVariableCacheSize {
 class TESObjectREFR;
 
 int IAnimationGraphManagerHolder_GetGraphVariableCacheSize(const TESObjectREFR*)
 {
     return 0;
 }
-}   // namespace ns_IAnimationGraphManagerHolder_GetGraphVariableCacheSize
 
 // @f4 0x14081e1a0
 namespace ns_IAnimationGraphManagerHolder_GetGraphVariableImpl_BSFixedString_bool {
@@ -1393,12 +1387,10 @@ void IAnimationGraphManagerHolder_PreUpdateAnimationGraphManager()
 }
 
 // @f4 0x14081e210
-namespace ns_IAnimationGraphManagerHolder_PostUpdateAnimationGraphManager {
 // Does nothing (an empty override or callback).
 void IAnimationGraphManagerHolder_PostUpdateAnimationGraphManager()
 {
 }
-}   // namespace ns_IAnimationGraphManagerHolder_PostUpdateAnimationGraphManager
 
 // @f4 0x14081e220
 // Does nothing (an empty override or callback).
@@ -1407,12 +1399,10 @@ void IAnimationGraphManagerHolder_PreLoadAnimationGraphManager()
 }
 
 // @f4 0x14081e230
-namespace ns_IAnimationGraphManagerHolder_PostLoadAnimationGraphManager {
 // Does nothing (an empty override or callback).
 void IAnimationGraphManagerHolder_PostLoadAnimationGraphManager()
 {
 }
-}   // namespace ns_IAnimationGraphManagerHolder_PostLoadAnimationGraphManager
 
 // @f4 0x14081e240
 namespace ns_IAnimationGraphManagerHolder_RevertAnimationGraphManager_BSTSmartPointer {
@@ -1850,12 +1840,10 @@ void IAnimationGraphManagerLoadingTask_DoOnCollectionFinished(LockedObject* obje
 }
 
 // @f4 0x14081eb10
-namespace ns_IAnimationGraphManagerLoadingTask_ReportTaskFinished {
 // Does nothing (an empty override or callback).
 void IAnimationGraphManagerLoadingTask_ReportTaskFinished()
 {
 }
-}   // namespace ns_IAnimationGraphManagerLoadingTask_ReportTaskFinished
 
 // @f4 0x14081eb20
 void* IAnimationGraphManagerHolder_lambda_181c3e48_ctor(void** self, void* value) { *self = value; return self; }
@@ -3438,7 +3426,6 @@ void GetGraphVariableFunctor_bool_operator_call(TestWithArgsFunctor* functor, Te
 }   // namespace ns_GetGraphVariableFunctor_bool_operator_call
 
 // @f4 0x140820790
-namespace ns_AnimationSystemUtils_SetGraphVariableFunctor_int_operator_call {
 struct Source;
 struct Check;
 
@@ -3462,7 +3449,6 @@ uint32_t Check::AnimationSystemUtils_SetGraphVariableFunctor_int_operator_call(S
     }
     return 1;
 }
-}   // namespace ns_AnimationSystemUtils_SetGraphVariableFunctor_int_operator_call
 
 // @f4 0x1408207e0
 namespace ns_AnimationSystemUtils_SetGraphVariableFunctor_float_operator_call {
@@ -3559,7 +3545,6 @@ uint32_t AnimationEventVisitor::AnimationSystemUtils_SetGraphVariableFunctor_boo
 }   // namespace ns_AnimationSystemUtils_SetGraphVariableFunctor_bool_operator_call
 
 // @f4 0x140820920
-namespace ns_ResetVariableFunctor_operator_call {
 // src: reasoned name. An object asked a yes/no question (vtable slot 8).
 class AskedObject {
 public:
@@ -3587,7 +3572,6 @@ uint32_t ResetVariableFunctor_operator_call(AllAnswersVisitor* visitor)
     visitor->all = visitor->object->Ask() && visitor->all;
     return 1;
 }
-}   // namespace ns_ResetVariableFunctor_operator_call
 
 // @f4 0x140820970
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_BSAnimationGraphChannel {

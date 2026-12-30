@@ -1323,7 +1323,6 @@ void Main_OnInitAllFormsStart()
 }   // namespace ns_Main_OnInitAllFormsStart
 
 // @f4 0x140d3b7d0
-namespace ns_Main_CheckForExit {
 extern "C" {
     void* BSSystemUtility_QInstance();
 }
@@ -1344,7 +1343,6 @@ extern "C" uint8_t Main_CheckForExit() {
 
     return result;
 }
-}   // namespace ns_Main_CheckForExit
 
 // @f4 0x140d3bef0
 namespace ns_Main_HandlePlayerWaitSleep {
@@ -2981,7 +2979,6 @@ int Main_lambda_5101354c_helper_func_cdecl_Holder::Main_lambda_5101354c_helper_f
 }   // namespace ns_Main_lambda_5101354c_helper_func_cdecl
 
 // @f4 0x140d40d40
-namespace ns_UpdateSaveLoadQueue {
 extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 extern void* pSaveLoadManager;
 void BGSDynamicPersistenceManager_DemoteQueuedActors(void*);
@@ -2992,7 +2989,6 @@ void UpdateSaveLoadQueue()
     BGSDynamicPersistenceManager_DemoteQueuedActors(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager);
     BGSSaveLoadManager_UpdateQueuedTasks(pSaveLoadManager);
 }
-}   // namespace ns_UpdateSaveLoadQueue
 
 // @f4 0x140d40d70
 namespace ns_PositionPlayerJob_JobFn {
@@ -9203,7 +9199,6 @@ void NonActorMagicCaster_Manager_dtor(Manager* registry)
 }   // namespace ns_NonActorMagicCaster_Manager_dtor
 
 // @f4 0x140d484c0
-namespace ns_MovementControllerActiveSetDescription_dtor {
 // MovementControllerActiveSetDescription_dtor: runs BSTArray_dtor_MovementControllerActiveSetDescription_1024 on its part at +0x110, then BSTArray_dtor_MovementControllerActiveSetDescription_Description on itself.
 // src: reasoned (name unknown)
 struct Inner {
@@ -9258,7 +9253,6 @@ void MovementControllerActiveSetDescription::MovementControllerActiveSetDescript
     part.BSTArray_dtor_MovementControllerActiveSetDescription_1024();
     BSTArray_dtor_MovementControllerActiveSetDescription_Description();
 }
-}   // namespace ns_MovementControllerActiveSetDescription_dtor
 
 // @f4 0x140d484f0
 extern "C" {

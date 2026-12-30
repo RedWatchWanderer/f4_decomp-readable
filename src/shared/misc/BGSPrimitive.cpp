@@ -1119,7 +1119,6 @@ float Unknown::BSMultiBoundSphere_QMultiBoundRadius() const
 }
 
 // @f4 0x1401bd460
-namespace ns_NiPointer_BSPortalSharedNode_Release {
 // NiPointer_BSPortalSharedNode_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
@@ -1143,7 +1142,6 @@ void Object::NiPointer_BSPortalSharedNode_Release(BSPortalSharedNode* a_object)
         a_object->DeleteThis();
     }
 }
-}   // namespace ns_NiPointer_BSPortalSharedNode_Release
 
 // @f4 0x1429af450
 namespace ns_init_BGSPrimitive_Color {

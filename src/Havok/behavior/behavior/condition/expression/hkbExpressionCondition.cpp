@@ -312,7 +312,6 @@ void* hkbExpressionCondition_scalar_deleting_dtor(hkReferencedObject* self, unsi
 }   // namespace ns_hkbExpressionCondition_scalar_deleting_dtor
 
 // @f4 0x1419b0b90
-namespace ns_hkbCondition_requiresLua {
 struct hkbCondition
 {
     bool hkbCondition_requiresLua();
@@ -322,7 +321,6 @@ bool hkbCondition::hkbCondition_requiresLua()
 {
     return false;
 }
-}   // namespace ns_hkbCondition_requiresLua
 
 // @f4 0x1419b0ba0
 namespace ns_hkRefPtr_hkbCompiledExpressionSet_setAndDontIncrementRefCount {

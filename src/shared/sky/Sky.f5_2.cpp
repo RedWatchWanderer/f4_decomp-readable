@@ -12,7 +12,6 @@
 #include "TESForm.h"
 
 // @f4 0x140651d00
-namespace ns_Sky_UpdateHDRValues {
 // src: PC_PDB_2019 0x140651d00 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and parameter names and the layouts of the stand-in
 // types; untouched ranges are gaps named by their offset)
@@ -381,4 +380,3 @@ void Sky::UpdateHDRValues()
 
     ImageSpaceManager_kBaseDataLock.UnlockWrite();
 }
-}   // namespace ns_Sky_UpdateHDRValues

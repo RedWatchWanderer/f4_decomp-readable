@@ -5594,7 +5594,6 @@ void BSTArray_RemoveFast_HUDPerkVaultBoyData(void* storage, uint32_t first, uint
 }   // namespace ns_BSTArray_RemoveFast_HUDPerkVaultBoyData
 
 // @f4 0x140a809c0
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
 void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5608,7 +5607,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a80a20
 void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingVATSCritAnim(void* storage, uint32_t first, uint32_t count)
@@ -6375,7 +6373,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDPerkVaultBo
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDPerkVaultBoyModel
 
 // @f4 0x142a80570
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDPerkVaultBoyModel {
 extern unsigned char EmptyIdentifierSC_HUDPerkVaultBoyModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6383,7 +6380,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDPerkVaultBoyModel()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDPerkVaultBoyModel, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDPerkVaultBoyModel
 
 // @f4 0x142bca800
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];

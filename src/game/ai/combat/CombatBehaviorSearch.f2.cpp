@@ -318,7 +318,6 @@ void CombatBehaviorSearch::Update() throw() {
 }   // namespace ns_CombatBehaviorSearch_Update
 
 // @f4 0x141198580
-namespace ns_CombatBehaviorSearchLocation_CheckSearchLocationSeen {
 struct CombatSearchLocation
 {
     uint8_t unk00[0x20];
@@ -358,7 +357,6 @@ bool CombatBehaviorSearchLocation::CheckSearchLocationSeen(Actor* source)
     }
     return changed;
 }
-}   // namespace ns_CombatBehaviorSearchLocation_CheckSearchLocationSeen
 
 // @f4 0x141198f90
 namespace ns_CombatBehaviorSearchInvestigateDoor_Exit {

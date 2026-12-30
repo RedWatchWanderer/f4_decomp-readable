@@ -551,7 +551,6 @@ uint32_t BSPlatform_GetBNetResult(uint64_t serviceCode) {
 }   // namespace ns_BSPlatform_GetBNetResult
 
 // @f4 0x14259f520
-namespace ns_BSPlatform_GetBNetExtServerStatus {
 // Returns 0 for 0, 1 for 1, and 2 for anything else.  src: reasoned name
 // What the values stand for is not known yet.
 int ClampToThreeStates(int value)
@@ -565,7 +564,6 @@ int ClampToThreeStates(int value)
         return 2;
     }
 }
-}   // namespace ns_BSPlatform_GetBNetExtServerStatus
 
 // @f4 0x14259f540
 extern void* pProductNameC;
@@ -4342,13 +4340,11 @@ LargeBlock* BSTScatterTableBase_ctor_BSPlatform_324(LargeBlock* block)
 }   // namespace ns_BSTScatterTableBase_ctor_BSPlatform_324
 
 // @f4 0x1425a6170
-namespace ns_BSTScatterTableDefaultHashPolicy_bnet_BNetError_ctor {
 // Returns its argument unchanged.
 void* BSTScatterTableDefaultHashPolicy_bnet_BNetError_ctor(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_bnet_BNetError_ctor
 
 // @f4 0x1425a6180
 void* BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_ctor(void* value)
@@ -5191,7 +5187,6 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSPlatform_324
 
 // @f4 0x1425a6ab0
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_bnet {
 // A block whose second pointer slot sits at offset 0x08.
 struct OwnedBlockC {
     void* unk00;
@@ -5203,7 +5198,6 @@ void** BSTScatterTableDefaultKVStorage_QValue_bnet(OwnedBlockC* self)
 {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_bnet
 
 // @f4 0x1425a6ac0
 // src: reasoned name: accessor returning the address of the member at offset 0x08.

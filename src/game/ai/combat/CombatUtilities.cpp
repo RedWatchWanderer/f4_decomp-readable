@@ -5310,7 +5310,6 @@ int CombatUtilities_GetCombatDirection(float angle)
 }   // namespace ns_CombatUtilities_GetCombatDirection
 
 // @f4 0x1410b8aa0
-namespace ns_CombatUtilities_GetAimAnglesFromVector_2 {
 
 struct Space;
 
@@ -5327,7 +5326,6 @@ void* CombatUtilities_GetAimAnglesFromVector_2(const NiPoint3& point, Space* spa
     ActorUtils_ApplyActorRotationInverse(space, &local);
     return CombatUtilities_GetAimAnglesFromVector(&local, first, second);
 }
-}   // namespace ns_CombatUtilities_GetAimAnglesFromVector_2
 
 // @f4 0x1410b8c70
 namespace ns_CombatUtilities_lambda_8ed33b06_operator_call {

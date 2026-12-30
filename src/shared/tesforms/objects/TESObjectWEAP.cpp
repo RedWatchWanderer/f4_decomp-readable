@@ -3206,7 +3206,6 @@ int TESObjectWEAP::GetDamagePerSecond(InstanceData* arg) {
 }   // namespace ns_TESObjectWEAP_GetDamagePerSecond
 
 // @f4 0x14034cdd0
-namespace ns_TESObjectWEAP_GetSoundLevelValue {
 extern int AiFormulas_GetSoundLevelValue(uint32_t mode, float value);
 // src: reasoned — evaluates mode and scalar parameters from instance or base
 // data.
@@ -3220,7 +3219,6 @@ int EvaluateInstanceOrBaseScalar(const void *owner, const void *instance) {
   return AiFormulas_GetSoundLevelValue(*reinterpret_cast<const uint32_t *>(data + 0x2AC),
                        *reinterpret_cast<const float *>(data + 0x288));
 }
-}   // namespace ns_TESObjectWEAP_GetSoundLevelValue
 
 // @f4 0x14034ce10
 namespace ns_TESObjectWEAP_GetCombatWeaponType {
@@ -6333,7 +6331,6 @@ void WeaponProperties_ModBlockBashImpactData(void)
 }
 
 // @f4 0x14034f060
-namespace ns_WeaponProperties_ModBlockBashMaterial {
 void BGSBlockBashData_ModBlockBashMaterial();
 
 void WeaponProperties_ModBlockBashMaterial(void)
@@ -6341,7 +6338,6 @@ void WeaponProperties_ModBlockBashMaterial(void)
     BGSBlockBashData_ModBlockBashMaterial();
     return;
 }
-}   // namespace ns_WeaponProperties_ModBlockBashMaterial
 
 // @f4 0x14034f070
 namespace ns_WeaponProperties_GetOrCreateAimModel {
@@ -16863,7 +16859,6 @@ void BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_NoOpFunctor(void* f
 }   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_NoOpFunctor
 
 // @f4 0x1403570c0
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableKernel {
 extern "C" {
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t value, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor(void* map, void* table, uint32_t hash, uint32_t* key, uint64_t a3, uint64_t a4);
@@ -16888,7 +16883,6 @@ void BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableKernel
         BSTScatterTableBase_Rehash_MELEE_ATTACK_SPEED(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableKernel
 
 // @f4 0x140357260
 namespace ns_SetRangedData_lambda_37800fb6_unsigned_int {

@@ -1157,7 +1157,6 @@ bool VM::IsFixedNumType(void* key)
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsFixedNumType_InstanceTraits
 
 // @f4 0x1420b3b10
-namespace ns_Scaleform_GFx_Value_DisplayInfo_IsFlagSet {
 struct DisplayInfo;
 
 struct DisplayInfo
@@ -1172,7 +1171,6 @@ bool DisplayInfo::IsFlagSet(unsigned int apArg2)
 {
     return ((apArg2 & VarsSet) != 0);
 }
-}   // namespace ns_Scaleform_GFx_Value_DisplayInfo_IsFlagSet
 
 // @f4 0x1420b3b20
 // Constant affirmative answer for the interior-cell world location query.
@@ -1645,7 +1643,6 @@ int Scaleform_GFx_AS3_RefCountBaseGC_328_IsInList(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_RefCountBaseGC_328_IsInList
 
 // @f4 0x1420b3cc0
-namespace ns_Scaleform_GFx_AS3_RefCountBaseGC_328_IsInRootList {
 struct Holder {
     int unk00;
     int unk04;
@@ -1659,7 +1656,6 @@ struct Holder {
 };
 
 unsigned int Scaleform_GFx_AS3_RefCountBaseGC_328_IsInRootList(Holder* p) { return (unsigned int)p->unk20 >> 31; }
-}   // namespace ns_Scaleform_GFx_AS3_RefCountBaseGC_328_IsInRootList
 
 // @f4 0x1420b3cd0
 bool Scaleform_GFx_AS3_RefCountBaseGC_328_IsInState(int64_t self,uint32_t c)
@@ -4576,7 +4572,6 @@ bool Traits::IsParentTypeOf(Traits* node)
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_Traits_IsParentTypeOf
 
 // @f4 0x1420b4f50
-namespace ns_Scaleform_GFx_AS3_LoadQueueEntryMT_LoadMovie_IsPreloadingFinished {
 struct LoadQueueEntryMT_LoadMovie;
 
 struct LoadQueueEntryMT_LoadMovie
@@ -4591,7 +4586,6 @@ void Scaleform_GFx_AS3_LoadQueueEntryMT_LoadMovie_IsPreloadingFinished(LoadQueue
 {
     Scaleform_GFx_MoviePreloadTask_IsDone(apArg1->pPreloadTask);
 }
-}   // namespace ns_Scaleform_GFx_AS3_LoadQueueEntryMT_LoadMovie_IsPreloadingFinished
 
 // @f4 0x1420b4f60
 namespace ns_Scaleform_GFx_AS3_Value_IsPrimitive_AS3_All {
@@ -4731,7 +4725,6 @@ uint8_t Scaleform_GFx_AS3_VM_IsPrimitiveType_InstanceTraits(int64_t self, uint64
 }
 
 // @f4 0x1420b5150
-namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_IsPublic {
 struct NamespaceInfo;
 
 struct NamespaceInfo
@@ -4745,7 +4738,6 @@ bool NamespaceInfo::IsPublic()
 {
     return ((Kind & 0xfffffffb) == 0);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_IsPublic
 
 // @f4 0x1420b5160
 namespace ns_Scaleform_GFx_AS3_Multiname_IsQName {
@@ -7331,7 +7323,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsWeakRef
 
 // @f4 0x1420b5f00
-namespace ns_Scaleform_Render_Text_DocView_IsWordWrap {
 struct DocView {
     uint8_t unk00[0x148];
     uint8_t Flags;
@@ -7342,7 +7333,6 @@ uint32_t DocView::IsWordWrap() const
 {
     return (Flags >> 3) & 1;
 }
-}   // namespace ns_Scaleform_Render_Text_DocView_IsWordWrap
 
 // @f4 0x1420b5f10
 uint8_t Scaleform_GFx_TextField_IsWordWrap(int64_t self)
@@ -11161,7 +11151,6 @@ void Scaleform_GFx_AS3_AvmTextField_NotifyChanged(int64_t self)
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_NotifyChanged
 
 // @f4 0x1420b9800
-namespace ns_Scaleform_GFx_AS3_Object_UserDataHolder_NotifyDestroy {
 struct UserDataHolder;
 struct ASUserData;
 
@@ -11189,7 +11178,6 @@ void UserDataHolder::NotifyDestroy(void* apArg2)
         pUserData = 0;
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Object_UserDataHolder_NotifyDestroy
 
 // @f4 0x1420b9850
 // Empty stub: returns immediately without touching any state.

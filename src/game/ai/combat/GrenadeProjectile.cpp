@@ -2359,7 +2359,6 @@ void* ScalarDeletingDestructor(GrenadeProjectile* object, unsigned int flags)
 }   // namespace ns_GrenadeProjectile_scalar_deleting_dtor
 
 // @f4 0x140fba890
-namespace ns_bhkCharacterController_GetBodyId {
 class Object;
 
 class Object
@@ -2439,7 +2438,6 @@ unsigned __int64 bhkCharacterController_GetBodyId(Object* apThis, unsigned __int
 	apThis->V65();
 	return auiArg1;
 }
-}   // namespace ns_bhkCharacterController_GetBodyId
 
 // @f4 0x140fba8f0
 namespace ns_Projectile_IsRune {

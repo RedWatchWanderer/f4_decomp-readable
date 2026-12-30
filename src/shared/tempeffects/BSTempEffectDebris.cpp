@@ -925,7 +925,6 @@ uint32_t BSListBase_BSTempEffectDebris_GetSize(const Object* object)
 }   // namespace ns_BSListBase_BSTempEffectDebris_GetSize
 
 // @f4 0x1407302e0
-namespace ns_BSListBase_BSTempEffectDebris_GetTailPos {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -935,7 +934,6 @@ struct UnkObject {
 void* BSListBase_BSTempEffectDebris_GetTailPos(UnkObject* self) {
     return self->unk10;
 }
-}   // namespace ns_BSListBase_BSTempEffectDebris_GetTailPos
 
 // @f4 0x1407302f0
 namespace ns_BSTempEffectDebris_GetType {

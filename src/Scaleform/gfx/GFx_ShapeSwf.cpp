@@ -1606,7 +1606,6 @@ long long Scaleform_GFx_SwfShapeCharacterDef_GetShape(SwfShapeCharacterDef* self
 }   // namespace ns_Scaleform_GFx_SwfShapeCharacterDef_GetShape
 
 // @f4 0x14231a980
-namespace ns_Scaleform_ArrayBase_GetSize_FillStyleType {
 // Scaleform_ArrayBase_GetSize_FillStyleType: getter at offset 0x8 (src: reasoned from mov rax,[rcx+0x8]; ret).
 struct Self {
     long long unk00;
@@ -1617,7 +1616,6 @@ long long Scaleform_ArrayBase_GetSize_FillStyleType(Self* self)
 {
     return self->value;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_FillStyleType
 
 // @f4 0x14231a990
 // Stand-in for the class this getter belongs to; only the field it reads is known.

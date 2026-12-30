@@ -1737,7 +1737,6 @@ unsigned int BSTArray_Add_BSMultiBoundRoom(RefArray* array, BSMultiBoundRoom* it
 }   // namespace ns_BSTArray_Add_NiPointer_BSMultiBoundRoom
 
 // @f4 0x141cbd540
-namespace ns_BSCRC32_CRC_void_BSPortalGraph {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -1749,7 +1748,6 @@ uint32_t BSCRC32_CRC_void_BSPortalGraph(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_void_BSPortalGraph
 
 // @f4 0x141cbd560
 namespace ns_BSCRC32_CRC_void_BSIntToType_BSPortalGraph {
@@ -2269,7 +2267,6 @@ void BSTScatterTableBase_SetAtImpl_BSCompoundFrustum_BSTScatterTableKernel(Scatt
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSCompoundFrustum_BSTScatterTableKernel
 
 // @f4 0x141cbddc0
-namespace ns_BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -2282,7 +2279,6 @@ void* BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_ctor(void* array
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141cbdf20
 namespace ns_BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_dtor {
@@ -2615,7 +2611,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BSCompoundFrustum(void*, void* bloc
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSCompoundFrustum
 
 // @f4 0x141cbe520
-namespace ns_BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_DestructItems {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -2633,7 +2628,6 @@ void BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_DestructItems(Ref
 			pObject->DeleteThis();
 	}
 }
-}   // namespace ns_BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x141cbe580
 namespace ns_BSTScatterTableKernel_GetAt_BSPortalGraph_2 {
@@ -2815,12 +2809,10 @@ void BSTScatterTableKernel_NoOpFunctor_BSCompoundFrustum()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSCompoundFrustum
 
 // @f4 0x141cbe7e0
-namespace ns_BSTScatterTableDefaultKVStorage_void_BSCompoundFrustum_QKey {
 void* BSTScatterTableDefaultKVStorage_void_BSCompoundFrustum_QKey(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_void_BSCompoundFrustum_QKey
 
 // @f4 0x141cbe7f0
 namespace ns_BSTScatterTableEntry_QKey_BSCompoundFrustum {
@@ -2843,7 +2835,6 @@ void* BSPortalGraphEntry_QRoomAccumList(BSPortalGraphEntry* self)
 }   // namespace ns_BSPortalGraphEntry_QRoomAccumList
 
 // @f4 0x141cbe810
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSCompoundFrustum {
 extern char BSTScatterTableKernel_deadbeef_BSCompoundFrustum;
 
 class BGSProcedureRangeExecState
@@ -2856,7 +2847,6 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 {
     return &BSTScatterTableKernel_deadbeef_BSCompoundFrustum;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSCompoundFrustum
 
 // @f4 0x141cbe820
 // lea rax, [rcx + 8]. // src: reasoned name

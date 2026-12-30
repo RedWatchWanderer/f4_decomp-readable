@@ -83,7 +83,6 @@ void BSNiAlphaPropertyTestRefController_RegisterStreamables(void)
 }
 
 // @f4 0x1428c6820
-namespace ns_BSNiAlphaPropertyTestRefController_SaveBinary {
 void NiFloatInterpController_SaveBinary();
 
 void BSNiAlphaPropertyTestRefController_SaveBinary(void)
@@ -91,7 +90,6 @@ void BSNiAlphaPropertyTestRefController_SaveBinary(void)
     NiFloatInterpController_SaveBinary();
     return;
 }
-}   // namespace ns_BSNiAlphaPropertyTestRefController_SaveBinary
 
 // @f4 0x1428c6830
 void NiFloatInterpController_IsEqual();

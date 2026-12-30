@@ -482,7 +482,6 @@ unlock:
 }   // namespace ns_ActorKnowledge_QueueDetectionListenerUpdate
 
 // @f4 0x140f5e140
-namespace ns_ActorKnowledge_lambda_9a28fc3d_operator_call {
 struct Cls {
     void* unk00;
     uint8_t* unk08;
@@ -511,7 +510,6 @@ extern "C" int ActorKnowledge_lambda_9a28fc3d_operator_call(Cls* self, void** sp
     }
     return 1;
 }
-}   // namespace ns_ActorKnowledge_lambda_9a28fc3d_operator_call
 
 // @f4 0x140f5e1c0
 namespace ns_ActorKnowledge_lambda_d59aa836_operator_call {

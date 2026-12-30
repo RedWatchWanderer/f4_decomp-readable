@@ -2562,7 +2562,6 @@ float TESObjectLAND::GetMinBlockHeight(int iblock)
 }   // namespace ns_TESObjectLAND_GetMinBlockHeight
 
 // @f4 0x1403a3ce0
-namespace ns_TESObjectLAND_GetLandColor_COORD_DATA {
 struct Target;
 struct Arg;
 
@@ -2575,7 +2574,6 @@ bool TESObjectLAND_GetLandColor_COORD_DATA(Target* target, const COORD_DATA& sou
     TESObjectLAND_GetColorA(target, source.iBlock, source.iVertidx, arg);
     return true;
 }
-}   // namespace ns_TESObjectLAND_GetLandColor_COORD_DATA
 
 // @f4 0x1403a3d00
 namespace ns_TESObjectLAND_GetLandColor_NiPoint3 {
@@ -5032,7 +5030,6 @@ ENUM_FORM_ID GetTESObjectLANDFactoryFormID(const IFormFactory*)
 }   // namespace ns_ConcreteFormFactory_TESObjectLAND_75_GetFormID
 
 // @f4 0x1403aa770
-namespace ns_ConcreteFormFactory_TESObjectLAND_75_GetFormName {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -5041,7 +5038,6 @@ struct UnkObject {
 void* ConcreteFormFactory_TESObjectLAND_75_GetFormName(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_ConcreteFormFactory_TESObjectLAND_75_GetFormName
 
 // @f4 0x1403aa780
 // Returns the object itself.
@@ -5273,7 +5269,6 @@ void ReleaseSharedObjectReference(void *context,
 }
 
 // @f4 0x1403aa8e0
-namespace ns_NiPointer_NiAlphaProperty_Release {
 // NiPointer_NiAlphaProperty_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
@@ -5297,7 +5292,6 @@ void Object::NiPointer_NiAlphaProperty_Release(NiAlphaProperty* a_object)
         a_object->DeleteThis();
     }
 }
-}   // namespace ns_NiPointer_NiAlphaProperty_Release
 
 // @f4 0x1403aa900
 namespace ns_NiBound_SetCenterAndRadius {

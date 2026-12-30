@@ -584,7 +584,6 @@ OBJECT_CATEGORY_TYPE GetBGSAttractionRuleFactoryObjectCategory(const IFormFactor
 }   // namespace ns_ConcreteObjectFormFactory_BGSAttractionRule_151_120_4_GetObjectCategory
 
 // @f4 0x1402a2bd0
-namespace ns_ConcreteObjectFormFactory_BGSAttractionRule_151_120_4_GetObjectName {
 struct Object
 {
     uint8_t unk00[0x8];
@@ -596,7 +595,6 @@ uint64_t ConcreteObjectFormFactory_BGSAttractionRule_151_120_4_GetObjectName(con
 {
     return object->value;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSAttractionRule_151_120_4_GetObjectName
 
 // @f4 0x1402a2be0
 namespace ns_ConcreteObjectFormFactory_BGSAttractionRule_151_120_4_GetObjectType {

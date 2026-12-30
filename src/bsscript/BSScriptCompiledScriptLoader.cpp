@@ -9685,7 +9685,6 @@ unsigned int BSTScatterTableKernel_HashToIndex_ByteCode(unsigned int* ring, unsi
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_ByteCode
 
 // @f4 0x14272ddb0
-namespace ns_BSTScatterTableKernel_InitializeTable_uchar {
 struct ArrayObject
 {
     int32_t unk0;
@@ -9707,7 +9706,6 @@ void BSTScatterTableKernel_InitializeTable_uchar(ArrayObject* obj, void** data)
         p = (void**)((uint8_t*)p + 0x18);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_uchar
 
 // @f4 0x14272ddd0
 namespace ns_BSTScatterTableKernel_InitializeTable_ObjStruct {

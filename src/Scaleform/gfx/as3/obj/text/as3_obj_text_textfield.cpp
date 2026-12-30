@@ -17934,7 +17934,6 @@ void TextField::borderSet(const Value&, bool value)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_borderSet
 
 // @f4 0x1423b3790
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_bottomScrollVGet {
 extern "C" {
     uint32_t Scaleform_Render_Text_DocView_GetBottomVScroll(void* param1);
 }
@@ -17966,7 +17965,6 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_bottomScrollVGet(TargetObject
 
     out_param[0] = result + 1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_bottomScrollVGet
 
 // @f4 0x1423b37c0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_bulletGet {

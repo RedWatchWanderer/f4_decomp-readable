@@ -7655,7 +7655,6 @@ BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerBSMultiBoundNodeEn
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiPointer_BSMultiBoundNode
 
 // @f4 0x1403e8e70
-namespace ns_TESObjectLIGH_GetNoFlicker {
 struct TESObjectLIGH;
 
 struct TESObjectLIGH
@@ -7683,7 +7682,6 @@ unsigned char TESObjectLIGH::GetNoFlicker()
 	}
 	return 0;
 }
-}   // namespace ns_TESObjectLIGH_GetNoFlicker
 
 // @f4 0x1403e8ea0
 namespace ns_TESForm_GetReflectedByAutoWater {
@@ -7702,12 +7700,10 @@ unsigned char TESForm::GetReflectedByAutoWater() const
 }   // namespace ns_TESForm_GetReflectedByAutoWater
 
 // @f4 0x1403e8eb0
-namespace ns_Sky_GetSkyStaticColor {
     struct Sky { char m_pad[1];
     Sky* GetSkyStaticColor();
 };
 Sky* Sky::GetSkyStaticColor() { return (Sky*)(this + 0x144); }
-}   // namespace ns_Sky_GetSkyStaticColor
 
 // @f4 0x1403e8ec0
 namespace ns_BSTScatterTableDefaultHashPolicy_BSMultiBoundNode_Hash {
@@ -9095,7 +9091,6 @@ void BSOcclusionShape::BSOcclusionShape_SetRotation(const NiMatrix3& value)
 }   // namespace ns_BSOcclusionShape_SetRotation
 
 // @f4 0x1403eac50
-namespace ns_BSPortal_SetSharedGeometryNode {
 // A reference-counted object that frees itself.  src: reasoned name
 struct BSPortalSharedNode {
     virtual void Unknown00();
@@ -9123,7 +9118,6 @@ void BSPortal::BSPortal_SetSharedGeometryNode(BSPortalSharedNode* other)
             old->DeleteThis();
     }
 }
-}   // namespace ns_BSPortal_SetSharedGeometryNode
 
 // @f4 0x1403eac90
 namespace ns_BSTScatterTableKernel_SetTableCounters_BSMultiBoundNode_BSPointerHandle {

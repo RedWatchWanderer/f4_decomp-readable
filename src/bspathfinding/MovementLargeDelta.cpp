@@ -107,7 +107,6 @@ extern "C" void MovementLargeDelta_DesiredState_LoadGame(uint32_t* out, BSPathin
 }   // namespace ns_MovementLargeDelta_DesiredState_LoadGame
 
 // @f4 0x1424f3390
-namespace ns_MovementLargeDelta_IdleSelectionData_Clear {
 struct IdleSelectionData
 {
     void MovementLargeDelta_IdleSelectionData_Clear();
@@ -122,7 +121,6 @@ void IdleSelectionData::MovementLargeDelta_IdleSelectionData_Clear()
     FromState = NULL;
     ToState = NULL;
 }
-}   // namespace ns_MovementLargeDelta_IdleSelectionData_Clear
 
 // @f4 0x1424f33a0
 struct Stream {

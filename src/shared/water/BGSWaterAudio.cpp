@@ -1397,7 +1397,6 @@ uint32_t AppendInlineEntryOfSizeC(uint8_t* fields) {
 }
 
 // @f4 0x1407d58a0
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_Allocate {
 struct Obj {
     char m_pad_0x0[0x8];
     void* m_value;
@@ -1405,7 +1404,6 @@ struct Obj {
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
 void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_Allocate(Obj* self, int b, int c) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, b, c, 108); }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_Allocate
 
 // @f4 0x1407d58b0
 namespace ns_BSTScatterTableHeapAllocator_Allocate_NiNode_BSSoundHandle {

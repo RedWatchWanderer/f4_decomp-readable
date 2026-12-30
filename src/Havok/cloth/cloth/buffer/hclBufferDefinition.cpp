@@ -10,7 +10,6 @@
 #include "shared/Member28_Object.h"
 
 // @f4 0x141f80440
-namespace ns_hclBufferDefinition_ctor {
 struct hclBufferDefinition;
 
 struct hclBufferDefinition
@@ -41,7 +40,6 @@ hclBufferDefinition* hclBufferDefinition_ctor(hclBufferDefinition* apThis)
 	hclBufferLayout_ctor(&apThis->k28);
 	return apThis;
 }
-}   // namespace ns_hclBufferDefinition_ctor
 
 // @f4 0x141f804a0
 namespace ns_hclBufferDefinition_checkBufferValidity {

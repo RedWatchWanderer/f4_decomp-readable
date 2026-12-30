@@ -283,7 +283,6 @@ template struct PageBasics<BGSCombinedCellGeometryDB::CDXInfoKey, 4096>;
 }   // namespace ns_BSBTreeFile_PageBasics_ShiftRight
 
 // @f4 0x140371070
-namespace ns_BGSCombinedCellGeometryDB_Unpacker_Thread_Start {
 struct Thread;
 
 struct Thread
@@ -303,7 +302,6 @@ void Thread::Start(unsigned __int64 auiArg1)
 	BSThread_Initialize(this, 0x10000, str_UnpackTrishapeThread);
 	BSThread_SetThreadPriority(this, 0);
 }
-}   // namespace ns_BGSCombinedCellGeometryDB_Unpacker_Thread_Start
 
 // @f4 0x1403710a0
 namespace ns_BGSCombinedCellGeometryDB_LoadTask_StoreClone {

@@ -2148,7 +2148,6 @@ void hkRefPtr_hclClothInstance_dtor(SharedObject** slot)
 }
 
 // @f4 0x141da9520
-namespace ns_BSClothUtils_BSInstantiationUtil_dtor {
 struct Member28
 {
 	char data[0x8];
@@ -2168,7 +2167,6 @@ void BSClothUtils_BSInstantiationUtil_dtor(BSInstantiationUtil* apThis)
 	BSTObjectArena_dtor_BSClothUtils(&apThis->MeshA);
 	apThis->pVtable = hkBaseObject_vftable;
 }
-}   // namespace ns_BSClothUtils_BSInstantiationUtil_dtor
 
 // @f4 0x141da9560
 extern "C" {
@@ -2665,7 +2663,6 @@ void BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear(RefCountedArray*
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear
 
 // @f4 0x141da9dd0
-namespace ns_BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear {
 // A reference-counted element: slot 3 destroys it, and the low word of the
 // state field is the count with the flag word above it.  src: reasoned name
 struct Element {
@@ -2721,7 +2718,6 @@ void ReleaseAll(ElementArray* self, bool deallocate)
         self->base.size = 0;
     }
 }
-}   // namespace ns_BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear
 
 // @f4 0x141da9e80
 namespace ns_BSTObjectArena_Clear_BSClothUtils {

@@ -4506,13 +4506,11 @@ void TESFile::ChangeBufferSize(int aiNewSize)
 }   // namespace ns_TESFile_ChangeBufferSize
 
 // @f4 0x140132f40
-namespace ns_TESFile_AddAuxBuffer {
 // Always true (a trivial override).
 bool TESFile_AddAuxBuffer()
 {
     return true;
 }
-}   // namespace ns_TESFile_AddAuxBuffer
 
 // @f4 0x140132f50
 // src: REASONED sets or clears one field bit according to the requested state.
@@ -7190,7 +7188,6 @@ int BSTHashMapBase_QSize_TESFile(const int* bounds)
 }   // namespace ns_BSTHashMapBase_QSize_TESFile
 
 // @f4 0x140135e30
-namespace ns_BSTScatterTableBase_QSizeImpl_TESFile {
 struct Record
 {
     unsigned int unk00;
@@ -7201,7 +7198,6 @@ unsigned int BSTScatterTableBase_QSizeImpl_TESFile(const Record* record)
 {
     return record->unk04 - record->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_TESFile
 
 // @f4 0x140135e40
 // src: reasoned name

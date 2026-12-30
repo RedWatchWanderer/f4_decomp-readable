@@ -8572,7 +8572,6 @@ void* Scaleform_HashsetCachedNodeEntry_GetCachedHash_FontData(Unk* self) {
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_GetCachedHash_FontData
 
 // @f4 0x14230a460
-namespace ns_Scaleform_HashsetCachedNodeEntry_GetCachedHash_ResourcePtr {
 // Stand-in for the owning class; only the field this getter reads is known.
 class Unk14230A460 {
 public:
@@ -8587,7 +8586,6 @@ void* Unk14230A460::Scaleform_HashsetCachedNodeEntry_GetCachedHash_ResourcePtr()
 {
     return unk08;
 }
-}   // namespace ns_Scaleform_HashsetCachedNodeEntry_GetCachedHash_ResourcePtr
 
 // @f4 0x14230a470
 namespace ns_Scaleform_HashsetNodeEntry_GetCachedHash_ushort {
@@ -10785,7 +10783,6 @@ __int64 Scaleform_Ptr_Scaleform_GFx_TextureGlyphData_GetPtr(const __int64* value
 int Scaleform_GFx_FontResource_GetResourceTypeCode(void* self) { return 512; }
 
 // @f4 0x14230be60
-namespace ns_Scaleform_ArrayBase_GetSize_FontData {
 struct C {
     long long unk00;
     void* unk08;
@@ -10795,7 +10792,6 @@ void* Scaleform_ArrayBase_GetSize_FontData(C* self)
 {
     return self->unk08;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_FontData
 
 // @f4 0x14230be70
 namespace ns_Scaleform_ArrayBase_GetSize_Range {
@@ -10825,7 +10821,6 @@ long long Scaleform_ArrayBase_GetSize_TextureGlyph(Self* self)
 }   // namespace ns_Scaleform_ArrayBase_GetSize_TextureGlyph
 
 // @f4 0x14230be90
-namespace ns_Scaleform_ArrayBase_GetSize_ShapeDataBase {
 // Stand-in for a class whose member at offset 8 is a pointer.
 class Class {
 public:
@@ -10839,7 +10834,6 @@ public:
 void *Class::Scaleform_ArrayBase_GetSize_ShapeDataBase() {
     return unk08;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_ShapeDataBase
 
 // @f4 0x14230bea0
 namespace ns_Scaleform_ArrayPagedBase_GetSize_uchar {
@@ -11586,7 +11580,6 @@ char Scaleform_HashsetCachedNodeEntry_IsEmpty_FontData(__int64 *pValue)
 }
 
 // @f4 0x14230c190
-namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_ushort {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
 public:
@@ -11599,7 +11592,6 @@ bool Cls::Scaleform_HashsetNodeEntry_IsEmpty_ushort()
 {
     return f00 == -2;
 }
-}   // namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_ushort
 
 // @f4 0x14230c1a0
 namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_ushort {
@@ -14071,7 +14063,6 @@ void Renderer::Scaleform_Render_ShapeDataPackedEncoder_StartPath(ShapePosInfo* r
 }   // namespace ns_Scaleform_Render_ShapeDataPackedEncoder_StartPath_ArrayLH_POD
 
 // @f4 0x1423112c0
-namespace ns_Scaleform_GFx_TextureGlyphData_VisitTextureGlyphs {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_GFx_TextureGlyphData_VisitTextureGlyphs(int64_t self,int64_t *pvisitor)
@@ -14092,7 +14083,6 @@ void Scaleform_GFx_TextureGlyphData_VisitTextureGlyphs(int64_t self,int64_t *pvi
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_TextureGlyphData_VisitTextureGlyphs
 
 // @f4 0x142311330
 namespace ns_Scaleform_GFx_TextureGlyphData_VisitTextures {

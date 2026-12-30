@@ -949,7 +949,6 @@ void init_DEG_1_SoulTrapEffect()
 }
 
 // @f4 0x142a987b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SoulTrapEffect {
 extern unsigned char EmptyIdentifierSC_SoulTrapEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -957,7 +956,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SoulTrapEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SoulTrapEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SoulTrapEffect
 
 // @f4 0x142a987c0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_SoulTrapEffect {

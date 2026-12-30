@@ -1170,7 +1170,6 @@ int32_t Find_BSNavmeshInfo_ArrayEqualFunctor_BSScrapArrayAllocator_NavMeshInfoMa
 }
 
 // @f4 0x140751970
-namespace ns_Find_BSNavmeshInfo_ArrayEqualFunctor_BSTArray_NavMeshInfoMap {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1185,7 +1184,6 @@ int32_t Find_BSNavmeshInfo_ArrayEqualFunctor_BSTArray_NavMeshInfoMap(BSTPointerA
     }
     return index;
 }
-}   // namespace ns_Find_BSNavmeshInfo_ArrayEqualFunctor_BSTArray_NavMeshInfoMap
 
 // @f4 0x1407519c0
 namespace ns_Find_BSNavmeshInfo_BSScrapArrayAllocator_BSNavmeshInfo_NavMeshInfoMap {
@@ -1675,7 +1673,6 @@ void BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTable
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableKernel
 
 // @f4 0x140752160
-namespace ns_BSScrapArray_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_ctor {
 void BSTArray_ctor_BSNavmeshInfo_uint(void*);
 
 void* BSScrapArray_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_ctor(void* apArg1)
@@ -1683,7 +1680,6 @@ void* BSScrapArray_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_ctor(void* apArg
     BSTArray_ctor_BSNavmeshInfo_uint(apArg1);
     return apArg1;
 }
-}   // namespace ns_BSScrapArray_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140752180
 namespace ns_BSScrapArray_BSNavmeshInfo_ctor_NavMeshInfoMap {
@@ -3046,7 +3042,6 @@ bool BSTScatterTableBase_GetAtImpl_BSTArray_BSNavmeshInfo(HashTable *table, cons
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSTArray_BSNavmeshInfo
 
 // @f4 0x140753ba0
-namespace ns_GetKeyForNavMeshInfo {
 uint64_t PathingCell_GetInteriorCell(uint64_t);
 
 uint32_t GetKeyForNavMeshInfo(uint64_t apNavMeshInfo)
@@ -3061,7 +3056,6 @@ uint32_t GetKeyForNavMeshInfo(uint64_t apNavMeshInfo)
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + 0x14);
     return value4;
 }
-}   // namespace ns_GetKeyForNavMeshInfo
 
 // @f4 0x140753bd0
 namespace ns_BSTScatterTableKernel_GetNewEntry_NavMeshInfo {
@@ -3432,13 +3426,11 @@ uint32_t BSNavmeshInfo::BSNavmeshInfo_QHasPrecomputedPaths() const
 }   // namespace ns_BSNavmeshInfo_QHasPrecomputedPaths
 
 // @f4 0x140754100
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_NavMeshInfo_QKey {
 // Returns the object it was given.
 void* BSTScatterTableDefaultKVStorage_unsigned_int_NavMeshInfo_QKey(void* self)
 {
     return self;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_NavMeshInfo_QKey
 
 // @f4 0x140754110
 // Returns the object it was given.
@@ -3464,13 +3456,11 @@ void* BSTScatterTableEntry_QKey_BSTArray_BSNavmeshInfo(void* self)
 }
 
 // @f4 0x140754140
-namespace ns_BSTHashMapBase_QSize_NavMeshInfo {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_NavMeshInfo(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_NavMeshInfo
 
 // @f4 0x140754150
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
@@ -4333,7 +4323,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMes
 }
 
 // @f4 0x142a64bc0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NavMeshInfoMap {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -4341,7 +4330,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_N
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NavMeshInfoMap
 
 // @f4 0x142a64bd0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshInfoMap {

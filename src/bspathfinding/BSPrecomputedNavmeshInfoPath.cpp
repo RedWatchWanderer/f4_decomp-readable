@@ -1713,7 +1713,6 @@ void BSTScatterTableKernel_NoOpFunctor_BSNavmeshInfo_uint()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSNavmeshInfo_uint
 
 // @f4 0x142517880
-namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_QAllocSize {
 struct Object
 {
     uint8_t unk00[0x8];
@@ -1725,7 +1724,6 @@ uint32_t BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_QAllocSize(const Object* o
 {
     return object->value;
 }
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_QAllocSize
 
 // @f4 0x142517890
 void* BSTScatterTableDefaultKVStorage_BSNavmeshInfo_unsigned_int_QKey(void* value)

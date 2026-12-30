@@ -437,7 +437,6 @@ void* NiParticleMeshes_OnVisible(const NiParticleMeshes* object, void* a, void* 
 }   // namespace ns_NiParticleMeshes_OnVisible
 
 // @f4 0x141bd4490
-namespace ns_NiParticleMeshes_SetSelectiveUpdateFlags {
 struct Object;
 struct Type1_160;
 class Type2_90;
@@ -527,7 +526,6 @@ void NiParticleMeshes_SetSelectiveUpdateFlags(Object* apThis, unsigned __int64 a
 	apArg3->u0 = 0;
 	p902->u108 = p902->u108 & 0xffffffffffffffef;
 }
-}   // namespace ns_NiParticleMeshes_SetSelectiveUpdateFlags
 
 // @f4 0x141bd4500
 namespace ns_NiParticleMeshes_ctor {

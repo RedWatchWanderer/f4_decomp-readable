@@ -18,7 +18,6 @@
 #include "types/BGSBaseAlias.h"
 
 // @f4 0x140a64330
-namespace ns_ExperienceMeterDisplayData_ctor {
 
 // src: reasoned name. Stores the four values and returns the record (a constructor, written out).
 ExperienceMeterDisplayData* ExperienceMeterDisplayData_ctor(ExperienceMeterDisplayData* record, uint32_t id, float weight, bool first, bool second)
@@ -29,7 +28,6 @@ ExperienceMeterDisplayData* ExperienceMeterDisplayData_ctor(ExperienceMeterDispl
     record->ShowLevelUp = first;
     return record;
 }
-}   // namespace ns_ExperienceMeterDisplayData_ctor
 
 // @f4 0x140a64380
 namespace ns_ExperienceModelData_ctor {
@@ -430,7 +428,6 @@ HUDNotificationEvent::HUDNotificationEvent(const MapMarkerData& arMarkerData, co
 }   // namespace ns_HUDNotificationEvent_ctor_MapMarkerData
 
 // @f4 0x140a64970
-namespace ns_HUDNotificationEvents_lambda_9382cc72_operator_call {
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
 class SlotSixObject {
 public:
@@ -456,10 +453,8 @@ uint32_t SlotSixVisitor::HUDNotificationEvents_lambda_9382cc72_operator_call(Slo
     }
     return 1;
 }
-}   // namespace ns_HUDNotificationEvents_lambda_9382cc72_operator_call
 
 // @f4 0x140a649a0
-namespace ns_HUDNotificationEvents_lambda_9382cc72_helper_func_cdecl {
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
@@ -470,7 +465,6 @@ uint32_t HUDNotificationEvents_lambda_9382cc72_helper_func_cdecl(BGSBaseAlias* o
     }
     return 1;
 }
-}   // namespace ns_HUDNotificationEvents_lambda_9382cc72_helper_func_cdecl
 
 // @f4 0x140a649e0
 namespace ns_HUDNotificationEvents_lambda_9bccf1dd_operator_call {

@@ -31,7 +31,6 @@ InitRecord* BSPathingSearchParameters_ctor(InitRecord* record) {
 }
 
 // @f4 0x142562460
-namespace ns_BSPathingSearchParameters_Write {
 
 extern "C" void BSPathingSearchParameters_Write(const BSPathingSearchParameters* self, void* obj)
 {
@@ -46,7 +45,6 @@ extern "C" void BSPathingSearchParameters_Write(const BSPathingSearchParameters*
     vtable = *reinterpret_cast<void***>(obj);
     reinterpret_cast<Fn30>(vtable[6])(obj, self->uiFlags);
 }
-}   // namespace ns_BSPathingSearchParameters_Write
 
 // @f4 0x1425624c0
 namespace ns_BSPathingSearchParameters_Read {

@@ -3833,7 +3833,6 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_VertexShader(HashTable* table, Hash
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_VertexShader
 
 // @f4 0x142894a90
-namespace ns_BSGraphics_Renderer_GetShaderID_ComputeShader {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     int value;
@@ -3844,7 +3843,6 @@ int BSGraphics_Renderer_GetShaderID_ComputeShader(void*, Owner* p)
 {
     return p->value;
 }
-}   // namespace ns_BSGraphics_Renderer_GetShaderID_ComputeShader
 
 // @f4 0x142894aa0
 int BSGraphics_Renderer_GetShaderID_DomainShader(void* self, int* value)

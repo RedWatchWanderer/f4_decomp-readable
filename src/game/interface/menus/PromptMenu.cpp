@@ -100,7 +100,6 @@ void PromptMenu_MapCodeObjectFunctions(void* apArg1)
 }
 
 // @f4 0x140ba9300
-namespace ns_PromptMenu_ShouldHandleEvent {
 struct PromptMenu;
 class Arg1;
 struct Type2_f0;
@@ -148,7 +147,6 @@ unsigned char PromptMenu_ShouldHandleEvent(PromptMenu* apThis, Arg1* apArg1)
 	}
 	return 0;
 }
-}   // namespace ns_PromptMenu_ShouldHandleEvent
 
 // @f4 0x140ba9500
 extern "C" void* InterfaceStrings_QPromptMenu(void* self);

@@ -457,7 +457,6 @@ void TESObjectLIGH_HandleOpenStart(void* unused, void* object)
 }
 
 // @f4 0x140320a20
-namespace ns_TESObjectLIGH_HandleCloseStart {
 extern "C" void TESObjectREFR_AddLight(void* object);
 
 
@@ -473,7 +472,6 @@ void TESObjectLIGH_HandleCloseStart(void* self, TESObjectREFR* object)
     if (((VFunc*)*(void***)object)[140](object))
         TESObjectREFR_AddLight(object);
 }
-}   // namespace ns_TESObjectLIGH_HandleCloseStart
 
 // @f4 0x140321510
 namespace ns_TESObjectLIGH_GetLightAttachNode {

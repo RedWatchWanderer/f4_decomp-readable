@@ -17,7 +17,6 @@
 #include "TESObjectREFR.h"
 
 // @f4 0x1401a3380
-namespace ns_BGSInventoryInterface_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -31,10 +30,8 @@ PairB220* BGSInventoryInterface_lambda_3763db3e_ctor(PairB220* self, void* first
     self->second = second;
     return self;
 }
-}   // namespace ns_BGSInventoryInterface_lambda_3763db3e_ctor
 
 // @f4 0x1401a33a0
-namespace ns_BGSInventoryInterface_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -57,7 +54,6 @@ bool HolderStub::BGSInventoryInterface_lambda_3763db3e_operator_call(void **item
 
     return *this->slot == 0;
 }
-}   // namespace ns_BGSInventoryInterface_lambda_3763db3e_operator_call
 
 // @f4 0x1401a3480
 namespace ns_InventoryInterface_Handle_ctor_BGSInventoryInterface {
@@ -141,12 +137,10 @@ void TableId_Lookup(TableId* self)
 }   // namespace ns_InventoryInterface_Handle_dtor
 
 // @f4 0x1401a3730
-namespace ns_BGSInventoryInterface_IsValidHandle {
 bool BGSInventoryInterface_IsValidHandle(const int* value)
 {
     return *value != -1;
 }
-}   // namespace ns_BGSInventoryInterface_IsValidHandle
 
 // @f4 0x1401a3740
 namespace ns_BGSInventoryInterface_GetObjectA {
@@ -1894,16 +1888,13 @@ void BSTEventSinkInventoryInterface_FavoriteChangedEventPtrArray::BSTArray_Remov
 }   // namespace ns_BSTArray_RemoveFast_FavoriteChangedEvent
 
 // @f4 0x1401a5410
-namespace ns_BGSInventoryItem_StackDataCompareFunctor_UseDefaultStackIfNoMatch {
 // Always false (a trivial override).
 bool BGSInventoryItem_StackDataCompareFunctor_UseDefaultStackIfNoMatch()
 {
     return false;
 }
-}   // namespace ns_BGSInventoryItem_StackDataCompareFunctor_UseDefaultStackIfNoMatch
 
 // @f4 0x1401a5420
-namespace ns_RemoveExtraFunctor_WriteDataImpl {
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -1943,7 +1934,6 @@ void RemoveExtraFunctor_WriteDataImpl(Obj_1401a5420* self, void*, Arg3_1401a5420
     AutoWriteLock guard(&t->lock20);
     BaseExtraList_RemoveExtra_uchar(t->data08, flag);
 }
-}   // namespace ns_RemoveExtraFunctor_WriteDataImpl
 
 // @f4 0x1401a5470
 namespace ns_SetPlayerHasTakenStackFunctor_WriteDataImpl {
@@ -1999,7 +1989,6 @@ void* BSTArray_begin_InventoryInterface(Owner_1401a5490* self, void** dst)
 }
 
 // @f4 0x1401a54b0
-namespace ns_BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_begin {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner_1401a54b0 {
     void* unk00;       // +0x00
@@ -2016,10 +2005,8 @@ void* BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_begin(Owner_140
     *dst = self->unk00;
     return dst;
 }
-}   // namespace ns_BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_begin
 
 // @f4 0x1401a54d0
-namespace ns_BSTArray_end_FavoriteChangedEvent {
 extern "C" uint64_t* BSTArray_end_FavoriteChangedEvent(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -2033,10 +2020,8 @@ extern "C" uint64_t* BSTArray_end_FavoriteChangedEvent(SourceStruct* self, uint6
 
     return dest;
 }
-}   // namespace ns_BSTArray_end_FavoriteChangedEvent
 
 // @f4 0x1401a5500
-namespace ns_BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_end {
 struct Object;
 struct Arg1;
 
@@ -2062,7 +2047,6 @@ Arg1* BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_end(Object* apT
 	apArg1->u0 = apThis->u0 + (((unsigned __int64)apThis->u10 * 3) * 4);
 	return apArg1;
 }
-}   // namespace ns_BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_end
 
 // @f4 0x1429aee50
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
@@ -2083,14 +2067,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSInv
 }
 
 // @f4 0x1429aee80
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSInventoryInterface {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSInventoryInterface(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSInventoryInterface
 
 // @f4 0x1429aee90
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventoryInterface {
@@ -2123,7 +2105,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSInventoryInterf
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSInventoryInterface
 
 // @f4 0x1429aeec0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSInventoryInterface {
 extern unsigned char EmptyIdentifierSC_BGSInventoryInterface[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2131,7 +2112,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSInventoryInterface()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSInventoryInterface, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSInventoryInterface
 
 // @f4 0x1429aeed0
 namespace ns_init_AgentLock_cs {

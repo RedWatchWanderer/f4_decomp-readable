@@ -658,7 +658,6 @@ void DisplayList::AddDisplayObject(DisplayObjectBase* powner, const CharPosInfo&
 }   // namespace ns_Scaleform_GFx_DisplayList_AddDisplayObject_CharPosInfo
 
 // @f4 0x1422053e0
-namespace ns_Scaleform_GFx_DisplayList_AddDisplayObject_uint64 {
 typedef void (*Callback1V)(uint64_t);
 extern void Scaleform_GFx_DisplayList_AddEntryAtIndex(void);
 
@@ -670,7 +669,6 @@ void Scaleform_GFx_DisplayList_AddDisplayObject(int64_t self,uint64_t owner,uint
                      ((Callback1V)(*(uint64_t *)(*ch + 0x248)))((uint64_t)(ch));
   return;
 }
-}   // namespace ns_Scaleform_GFx_DisplayList_AddDisplayObject_uint64
 
 // @f4 0x142205410
 namespace ns_Scaleform_GFx_DisplayList_AddEntryAtIndex {

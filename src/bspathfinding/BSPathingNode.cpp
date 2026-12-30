@@ -402,7 +402,6 @@ void BSPathingNode_SetActionAtNode(char* object, Counted* const* source)
 }
 
 // @f4 0x1424cb060
-namespace ns_BSPathingNode_IsTeleportDoorNode {
 struct Source {
     virtual void Unused0();
     virtual void Unused1();
@@ -423,7 +422,6 @@ bool BSPathingNode_IsTeleportDoorNode(char* object)
     }
     return false;
 }
-}   // namespace ns_BSPathingNode_IsTeleportDoorNode
 
 // @f4 0x1424cb0a0
 namespace ns_BSPathingNode_SetTeleportDoor {

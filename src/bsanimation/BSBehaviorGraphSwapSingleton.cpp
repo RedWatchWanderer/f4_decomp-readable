@@ -923,7 +923,6 @@ bool NiObject::BehaviorGraphSwapDataIdentifierComparisonFunctor(const NiObject* 
 }   // namespace ns_BehaviorGraphSwapDataIdentifierComparisonFunctor
 
 // @f4 0x1416f5430
-namespace ns_BehaviorGraphSwapDataRootGraphComparisonFunctor {
 // The object being compared.  src: reasoned name
 struct Member {
     uint8_t m_auGap[0xc0];
@@ -943,7 +942,6 @@ bool IsTarget(const Holder* self, const void* target)
     Member* member = self->m_pMember;
     return member != NULL && member->m_pTarget == target;
 }
-}   // namespace ns_BehaviorGraphSwapDataRootGraphComparisonFunctor
 
 // @f4 0x1416f5450
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -1227,7 +1225,6 @@ void* BSBehaviorGraphSwapSingleton_lambda_9f609f42_ctor(void** self, void* value
 }   // namespace ns_BSBehaviorGraphSwapSingleton_lambda_9f609f42_ctor
 
 // @f4 0x1416f61a0
-namespace ns_BSBehaviorGraphSwapSingleton_lambda_9f609f42_operator_call {
 extern "C" {
 void* BShkbAnimationGraph_GetGraphTypeImpl(void* aObject);
 void* BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Reserve(void* aOwner);
@@ -1249,7 +1246,6 @@ int BSBehaviorGraphSwapSingleton_lambda_9f609f42_operator_call(void** aOwner, vo
     }
     return 1;
 }
-}   // namespace ns_BSBehaviorGraphSwapSingleton_lambda_9f609f42_operator_call
 
 // @f4 0x1416f6200
 namespace ns_CalculateStateIndexLookup {
@@ -2466,7 +2462,6 @@ GlobalTransitionDataObjectQueue::GlobalTransitionDataObjectQueue() {
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_hkRefPtr
 
 // @f4 0x1416f7c50
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_hkRefPtr {
 // BSTLocklessQueue::PtrMultiProdCons<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>,128,0>
 // src: PDB 1.10.155
 struct GlobalTransitionDataQueue
@@ -2495,7 +2490,6 @@ GlobalTransitionDataQueue* BSTLocklessQueue_PtrMultiProdCons_ctor_hkRefPtr(Globa
     queue->uiQueueAlloced = 0;
     return queue;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_hkRefPtr
 
 // @f4 0x1416f7c90
 namespace ns_QueueWithOverflow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_64_ctor {
@@ -5210,7 +5204,6 @@ void BSTArray_Clear_hkbBehaviorGraph(ReferenceArray* array, bool releaseStorage)
 }   // namespace ns_BSTArray_Clear_hkbBehaviorGraph
 
 // @f4 0x1416fa400
-namespace ns_BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_Clear {
 // BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_Clear: empties a heap array: when it has a buffer, destroys its elements (BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_DestructItems over the whole
 // range), gives the buffer back when asked, and sets the size to 0. The array uses include/ BSTArray.h; the owning
 // struct is a private stand-in in own words.
@@ -5234,7 +5227,6 @@ void ElementArray::BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_Clear(bo
         base.size = 0;
     }
 }
-}   // namespace ns_BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1416fa440
 namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Clear {
@@ -5980,7 +5972,6 @@ const void* BGSProcedureRangeExecState::CleanupQueue_GetName_GlobalTransitionDat
 }   // namespace ns_CleanupQueue_GetName_GlobalTransitionDataQueuePolicy
 
 // @f4 0x1416faf40
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_GetNumElements_hkRefPtr {
 uint32_t BSTLocklessQueue_PtrMultiProdCons_GetNumElements_hkRefPtr(uint64_t self)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x500);
@@ -5990,7 +5981,6 @@ uint32_t BSTLocklessQueue_PtrMultiProdCons_GetNumElements_hkRefPtr(uint64_t self
     }
     return (((value1 & 0x7f) - (value2 & 0x7f)) - 0xffffff80u);
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_GetNumElements_hkRefPtr
 
 // @f4 0x1416faf60
 namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_hkRefPtr {
@@ -6120,13 +6110,11 @@ bool Owner::CleanupQueue_HasItems_GlobalTransitionDataQueuePolicy() const
 }   // namespace ns_CleanupQueue_HasItems_GlobalTransitionDataQueuePolicy
 
 // @f4 0x1416fb050
-namespace ns_DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_HasItems {
 // Always false (a trivial override).
 bool DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_HasItems()
 {
     return false;
 }
-}   // namespace ns_DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_HasItems
 
 // @f4 0x1416fb060
 namespace ns_QueueWithOverflow_HasItems_hkRefPtr {
@@ -6160,7 +6148,6 @@ bool Queue::QueueWithOverflow_HasItems() const
 }   // namespace ns_QueueWithOverflow_HasItems_hkRefPtr
 
 // @f4 0x1416fb0a0
-namespace ns_BSTScatterTableKernel_HashToEntry_hkbAnimationBindingWithTriggers {
 struct Entry18
 {
 	void* pA;
@@ -6172,7 +6159,6 @@ Entry18* BSTScatterTableKernel_HashToEntry_hkbAnimationBindingWithTriggers(char*
 {
 	return &apBase[auiIndex & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_hkbAnimationBindingWithTriggers
 
 // @f4 0x1416fb0c0
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
@@ -6608,13 +6594,11 @@ void CleanupQueue_GlobalTransitionData_TouchMemoryContext() { etMemContextS = et
 }   // namespace ns_CleanupQueue_PostCleanup_GlobalTransitionDataQueuePolicy
 
 // @f4 0x1416fb930
-namespace ns_CleanupQueue_ProcessNextItem_GlobalTransitionDataQueuePolicy {
 // Always false (a trivial override).
 bool CleanupQueue_ProcessNextItem_GlobalTransitionDataQueuePolicy()
 {
     return false;
 }
-}   // namespace ns_CleanupQueue_ProcessNextItem_GlobalTransitionDataQueuePolicy
 
 // @f4 0x1416fb940
 namespace ns_DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_ProcessNow {
@@ -6659,7 +6643,6 @@ int DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_QueueSize()
 }   // namespace ns_DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_QueueSize
 
 // @f4 0x1416fbd20
-namespace ns_BSTSmartPointerHavokRefCount_hkbAnimationBindingWithTriggers_Release {
 
 // src: reasoned name (drops one reference of a Havok object, if any)
 void RemoveHavokReference(hkReferencedObject* object)
@@ -6667,7 +6650,6 @@ void RemoveHavokReference(hkReferencedObject* object)
     if (object)
         object->removeReference();
 }
-}   // namespace ns_BSTSmartPointerHavokRefCount_hkbAnimationBindingWithTriggers_Release
 
 // @f4 0x1416fbd60
 namespace ns_BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_RemoveFast {
@@ -7341,14 +7323,12 @@ int64_t hkPointerMap_int_short_hkContainerHeapAllocator_getIterator(Container* o
 }   // namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getIterator
 
 // @f4 0x1416fc6d0
-namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getKey {
 uint32_t hkPointerMap_int_short_hkContainerHeapAllocator_getKey(uint64_t self, uint64_t i)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(i)))) + static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(i))))) * 8));
     return value2;
 }
-}   // namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getKey
 
 // @f4 0x1416fc6e0
 namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getNext {
@@ -7516,12 +7496,10 @@ const hkbStateMachine__StateInfo *hkbStateMachine::getStateInfoByIndex(int state
 }   // namespace ns_hkbStateMachine_getStateInfoByIndex
 
 // @f4 0x1416fc790
-namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getValue {
 // Reads the 16-bit value at offset 8 of entry `index` in the table the object points to.
 uint16_t hkPointerMap_int_short_hkContainerHeapAllocator_getValue(uint8_t** owner, int index) {
     return *(uint16_t*)(*owner + (int64_t)index * 16 + 8);
 }
-}   // namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getValue
 
 // @f4 0x1416fc7a0
 namespace ns_hkbBehaviorGraph_getVariableIdMap {
@@ -7926,7 +7904,6 @@ void ReferencePointer::hkRefPtr_SubGraphVariableSymbolMap_setAndDontIncrementRef
 }   // namespace ns_hkRefPtr_SubGraphVariableSymbolMap_setAndDontIncrementRefCount
 
 // @f4 0x142ae0fc0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSBehaviorGraphSwapSingleton {
 extern unsigned char EmptyIdentifierSC_BSBehaviorGraphSwapSingleton[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -7934,4 +7911,3 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSBehaviorGraphSwapSingleton()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSBehaviorGraphSwapSingleton, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSBehaviorGraphSwapSingleton

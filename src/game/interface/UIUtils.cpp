@@ -4640,7 +4640,6 @@ void init_DEG_1_UIUtils()
 }
 
 // @f4 0x142ad17f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_UIUtils {
 extern unsigned char EmptyIdentifierSC_UIUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4648,7 +4647,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_UIUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_UIUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_UIUtils
 
 // @f4 0x142ad1800
 namespace ns_init_StatusHandler_UIUtils {

@@ -292,7 +292,6 @@ uint8_t CompanionWarpUtil_IsInAirCheck(uint64_t self,int64_t aWarpSubject,int64_
 }
 
 // @f4 0x140837c00
-namespace ns_CompanionWarpUtil_CheckTargetCellForFollowerWarping {
 extern "C" bool Actor_IsInPlayerFollowerWarpRestrictedArea(void* self);
 extern "C" void* TESObjectREFR_GetWorldSpace(void* self);
 extern "C" bool TESWorldSpace_PlayerFollowersCantWarpHere(void* self);
@@ -327,7 +326,6 @@ extern "C" bool CompanionWarpUtil_CheckTargetCellForFollowerWarping(CompanionWar
     }
     return true;
 }
-}   // namespace ns_CompanionWarpUtil_CheckTargetCellForFollowerWarping
 
 // @f4 0x140838980
 // src: reasoned name. The object measured, with its part at +0xd0.
@@ -596,7 +594,6 @@ bool BGSProcedureCompanionUtils_lambda_7c8174b0_helper_func_cdecl(ManagedObject*
 }   // namespace ns_BGSProcedureCompanionUtils_lambda_7c8174b0_helper_func_cdecl
 
 // @f4 0x140838e50
-namespace ns_ProcessLists_ForHighProcessArray_Pathing_AddAvoidNodesForActorFunctor {
 extern "C" bool Pathing_AddAvoidNodesForActorFunctor_operator_call(void* self, uint32_t* value);
 
 struct ProcessLists {
@@ -621,7 +618,6 @@ extern "C" void ProcessLists_ForHighProcessArray_Pathing_AddAvoidNodesForActorFu
         } while (i < self->HighActorHandleArray_iSize);
     }
 }
-}   // namespace ns_ProcessLists_ForHighProcessArray_Pathing_AddAvoidNodesForActorFunctor
 
 // @f4 0x142a6e690
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureCompanionUtils {

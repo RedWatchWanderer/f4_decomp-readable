@@ -5159,7 +5159,6 @@ uint32_t Find_PlayerCamera(uint8_t* arr, const uint64_t* key, uint32_t start)
 }
 
 // @f4 0x14124f070
-namespace ns_Find_PlayerCamera_2 {
 uint32_t Find_PlayerCamera_2(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 112);
@@ -5174,7 +5173,6 @@ uint32_t Find_PlayerCamera_2(uint8_t* arr, const uint64_t* key, uint32_t start)
     }
     return idx;
 }
-}   // namespace ns_Find_PlayerCamera_2
 
 // @f4 0x14124f0d0
 namespace ns_Find_TESCameraState_104_BleedoutCameraState {
@@ -6233,7 +6231,6 @@ void BSTArray_Remove_TESCameraState(Arr* arr, uint32_t index, uint32_t count) {
 }   // namespace ns_BSTArray_Remove_TESCameraState
 
 // @f4 0x1412501e0
-namespace ns_BSTArray_RemoveLast_TESCameraState {
 struct StackValue
 {
     virtual void Destroy(uint32_t deleteFlags);
@@ -6270,7 +6267,6 @@ void ValueStack::BSTArray_RemoveLast_TESCameraState()
         value->Destroy(1);
     --count;
 }
-}   // namespace ns_BSTArray_RemoveLast_TESCameraState
 
 // @f4 0x142ac4500
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCamera {

@@ -738,7 +738,6 @@ TESFormUIData** UIMessageDataFactory_CreateT_TESFormUIData(TESFormUIData** out)
 }   // namespace ns_UIMessageDataFactory_CreateT_TESFormUIData
 
 // @f4 0x1412bb230
-namespace ns_BSTGlobalEvent_Notify_InventoryUpdateEvent {
 struct Registry {
     void BSTEventSource_InventoryUpdateEvent_Notify(void* item);
 };
@@ -776,7 +775,6 @@ void BSTGlobalEvent_Notify_InventoryUpdateEvent(void* item)
 {
     GetHolder()->registry.BSTEventSource_InventoryUpdateEvent_Notify(item);
 }
-}   // namespace ns_BSTGlobalEvent_Notify_InventoryUpdateEvent
 
 // @f4 0x1412bb4e0
 namespace ns_FaderData_ctor {

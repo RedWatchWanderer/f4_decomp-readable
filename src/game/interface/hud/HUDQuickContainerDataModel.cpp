@@ -11750,7 +11750,6 @@ uint64_t BSTCachedCalculation_lambda_0aa34b34_operator_call(uint64_t self, uint6
 }   // namespace ns_BSTCachedCalculation_lambda_0aa34b34_operator_call
 
 // @f4 0x140a9e3a0
-namespace ns_BSTCachedCalculation_lambda_0bc2ddee_operator_call {
 // _lambda_0bc2ddeec78ea1263cd251be689ab170_: computes the value (its type has no name in C++).
 struct Calculation0bc2ddeec78ea1263cd251be689ab170 {
     void* owner;  // the captured object
@@ -11780,7 +11779,6 @@ bool& CachedCalculation0bc2ddeec78ea1263cd251be689ab170::BSTCachedCalculation_la
     }
     return value;
 }
-}   // namespace ns_BSTCachedCalculation_lambda_0bc2ddee_operator_call
 
 // @f4 0x140a9e410
 namespace ns_BSTCachedCalculation_lambda_0caff04b_operator_call {

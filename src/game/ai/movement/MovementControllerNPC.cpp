@@ -4643,7 +4643,6 @@ int BSTArray_ForEach_ActiveArbiterSmartPtr(SmallArray* self, SaveArbiter* contex
 }   // namespace ns_BSTArray_ForEach_ActiveArbiterSmartPtr
 
 // @f4 0x140f2bff0
-namespace ns_BSTArray_ForEach_lambda_72653824 {
 class Handler
 {
 public:
@@ -4679,7 +4678,6 @@ int HandlerList::BSTArray_ForEach_lambda_72653824()
     }
     return true;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_72653824
 
 // @f4 0x140f2c410
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementControllerNPC {
@@ -4830,7 +4828,6 @@ extern "C" void MovementControllerAI_GetInterface_IMovementSetSprinting_Movement
 }   // namespace ns_MovementControllerAI_GetInterface_IMovementSetSprinting_MovementControllerNPC
 
 // @f4 0x140f2c630
-namespace ns_BSTScatterTableBase_KillTable_MovementMessage {
 typedef void (*VisitFn)(void* key, void* val);
 
 void BSTScatterTableBase_KillTable_MovementMessage(void* self, VisitFn fn, bool resetCount)
@@ -4858,7 +4855,6 @@ void BSTScatterTableBase_KillTable_MovementMessage(void* self, VisitFn fn, bool 
     *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_MovementMessage
 
 // @f4 0x140f2c6c0
 namespace ns_BSTScatterTableBase_KillTable_MovementArbiter {
@@ -6647,7 +6643,6 @@ uint32_t EntryPointerScrapArray::BSTArray_Add_BSTSmartPointer_MovementMessage_BS
 }   // namespace ns_BSTArray_Add_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator
 
 // @f4 0x140f2e650
-namespace ns_BSTArray_Add_BSTSmartPointer_MovementMessage {
 struct Counted {
     uint64_t field_00;
     uint32_t refCount;
@@ -6672,7 +6667,6 @@ uint32_t BSTArray_Add_BSTSmartPointer_MovementMessage(CountedArray* array, Count
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTSmartPointer_MovementMessage
 
 // @f4 0x140f2e6c0
 namespace ns_BSTObjectArena_Add_IdleResultMovementData {
@@ -7841,13 +7835,11 @@ void BSTScatterTableKernel_NoOpFunctor_MovementArbiter()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_MovementArbiter
 
 // @f4 0x140f2f5e0
-namespace ns_BSTObjectArena_PageEnd_IdleResultMovementData {
 // src: reasoned - address of subobject at 0x1c00
 void* BSTObjectArena_PageEnd_IdleResultMovementData(void* self)
 {
     return (char*)self + 0x1c00;
 }
-}   // namespace ns_BSTObjectArena_PageEnd_IdleResultMovementData
 
 // @f4 0x140f2f5f0
 namespace ns_MovementControllerAI_QAgentCount {
@@ -9401,7 +9393,6 @@ bool BSPathingStream_Trait_Write_BSTArray(BSPathingStreamWrite* stream, ItemArra
 }   // namespace ns_BSPathingStream_Trait_Write_BSTArray
 
 // @f4 0x140f30980
-namespace ns_BSPathingStream_Trait_Write_BSTSmartPointer {
 
 extern "C" bool BSPathingStream_Trait_Write_BSTSmartPointer(BSPathingStreamWrite* self, BSPathingStreamWrite** other)
 {
@@ -9424,7 +9415,6 @@ extern "C" bool BSPathingStream_Trait_Write_BSTSmartPointer(BSPathingStreamWrite
     reinterpret_cast<Fn20>(svt[4])(self, 0);
     return true;
 }
-}   // namespace ns_BSPathingStream_Trait_Write_BSTSmartPointer
 
 // @f4 0x140f309e0
 // What values are written to, one after the other.
@@ -9600,7 +9590,6 @@ void init_DEG_1_MovementControllerNPC()
 }   // namespace ns_init_DEG_1_MovementControllerNPC
 
 // @f4 0x142aae8f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementControllerNPC {
 extern unsigned char EmptyIdentifierSC_MovementControllerNPC[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -9608,7 +9597,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MovementControllerNPC()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MovementControllerNPC, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementControllerNPC
 
 // @f4 0x142aae900
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementControllerNPC {

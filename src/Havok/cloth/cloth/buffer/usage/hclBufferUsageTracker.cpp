@@ -346,7 +346,6 @@ void hclBufferUsageTracker::flagVertexWritten(int buffer, unsigned int vertex, h
 }   // namespace ns_hclBufferUsageTracker_flagVertexWritten
 
 // @f4 0x141fb0710
-namespace ns_hclBufferUsageTracker_flagTrianglesRead {
 struct Item {
     char unused0[0x120];
     bool dirty;
@@ -358,7 +357,6 @@ void hclBufferUsageTracker_flagTrianglesRead(const char* object, int index)
 {
     (*reinterpret_cast<Item* const*>(object + 8))[index].dirty = true;
 }
-}   // namespace ns_hclBufferUsageTracker_flagTrianglesRead
 
 // @f4 0x141fb0730
 namespace ns_hclBufferUsageTracker_getClothData {

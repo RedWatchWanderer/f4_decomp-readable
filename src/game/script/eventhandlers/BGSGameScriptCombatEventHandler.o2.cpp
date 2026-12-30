@@ -1750,7 +1750,6 @@ void BSTSetBase_RemoveElement_BSScript(UnkOwner* owner, uint64_t* key)
 }   // namespace ns_BSTSetBase_RemoveElement_BSScript
 
 // @f4 0x141304a70
-namespace ns_BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 // BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator: removes the 0x28-byte record an iterator points at from an array without keeping the order: the
 // last record (if any follows) moves into its place, the size drops by one, and the iterator to the same place is
 // returned (an empty iterator when the array became empty). The array uses include/BSTArray.h; the record and the
@@ -1791,7 +1790,6 @@ RecordIterator RecordArray::BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_
         return RecordIterator(0);
     return RecordIterator(data() + index);
 }
-}   // namespace ns_BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x141304b20
 void BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)

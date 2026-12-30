@@ -73,12 +73,10 @@ void TESEyes_dtor(TESEyes* apThis)
 }   // namespace ns_TESEyes_dtor
 
 // @f4 0x1405a3cd0
-namespace ns_TESEyes_InitializeData {
 
 void TESEyes_InitializeData(TESEyes* self) {
     self->cFlags = 0;
 }
-}   // namespace ns_TESEyes_InitializeData
 
 // @f4 0x1405a3ce0
 namespace ns_TESEyes_Load {

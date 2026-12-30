@@ -114,7 +114,6 @@ CombatInventoryItem* CombatInventoryItem::DispelEffect_ctor()
 }   // namespace ns_DispelEffect_ctor
 
 // @f4 0x140c5c0c0
-namespace ns_DispelEffect_Instantiate {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -151,7 +150,6 @@ void* CreateEffect(void* a, void* b, void* c) {
     }
     return obj;
 }
-}   // namespace ns_DispelEffect_Instantiate
 
 // @f4 0x140c5c320
 char* RTDynamicCast(char*, uint32_t, char*, char*, uint32_t);

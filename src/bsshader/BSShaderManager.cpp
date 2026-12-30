@@ -1080,7 +1080,6 @@ void BSShaderManager_UnregisterShaderLoader()
 }
 
 // @f4 0x1427d6ef0
-namespace ns_BSShaderManager_SetLoadedRange {
 // BSShaderManager::SetLoadedRange  // src: PDB 1.10.155
 // Stores the loaded rectangle's centre and half-extents into the global range.
 
@@ -1106,7 +1105,6 @@ void BSShaderManager_SetLoadedRange(tagRECT* apLoadedRect)
     BSShaderManager_St_LoadedRange_b = (float)halfWidth;
     BSShaderManager_St_LoadedRange_a = (float)halfHeight;
 }
-}   // namespace ns_BSShaderManager_SetLoadedRange
 
 // @f4 0x1427d6f60
 namespace ns_BSShaderManager_ClearAllRenderPasses {
@@ -3311,7 +3309,6 @@ bool BSTScatterTableBase_GetAtImpl_BSTArray_BSGeometry(HashMap* map, const uint6
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSTArray_BSGeometry
 
 // @f4 0x1427d93e0
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSTArray_BSGeometry {
 // BSTScatterTableEntry<unsigned___int64, BSTArray<BSGeometry*,BSTArrayHeapAllocator>*>: one slot of the hash table.
 struct UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry {
     uint64_t key;
@@ -3346,7 +3343,6 @@ UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* UInt64BSTArrayBSGeometryBSTA
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTArray_BSGeometry
 
 // @f4 0x1427d94c0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSReloadShaderI {

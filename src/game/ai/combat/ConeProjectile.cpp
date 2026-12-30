@@ -677,7 +677,6 @@ hknpShape* ConeProjectile::GetCollisionShape() throw()
 }   // namespace ns_ConeProjectile_GetCollisionShape
 
 // @f4 0x140fa8070
-namespace ns_ConeProjectile_AddImpact {
 struct Object;
 struct FlagsA
 {
@@ -725,7 +724,6 @@ unsigned int ConeProjectile_AddImpact(__int64 self, __int64 arCData)
 LocalL:
     return v1028;
 }
-}   // namespace ns_ConeProjectile_AddImpact
 
 // @f4 0x140fa89a0
 namespace ns_ConeProjectile_Handle3DLoaded {

@@ -1914,7 +1914,6 @@ int BSVisit_TraverseScenegraphGeometries_lambda_d922b752(NiAVObject* object, voi
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_d922b752
 
 // @f4 0x140b13b40
-namespace ns_BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
@@ -1925,7 +1924,6 @@ Obj* BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_ctor(Obj* self)
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140b13c30
 namespace ns_TMenuFactory_CookingMenu_g_pCookingMenuNameA_ctor {

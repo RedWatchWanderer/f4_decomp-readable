@@ -316,7 +316,6 @@ void* hkObjectCopier_scalar_deleting_dtor(hkReferencedObject* self, unsigned int
 }   // namespace ns_hkObjectCopier_scalar_deleting_dtor
 
 // @f4 0x1419cb8e0
-namespace ns_hkArrayBase_RelArrayFixup_clearAndDeallocate {
 
 struct Buffer {
     void* data;
@@ -338,7 +337,6 @@ void hkArrayBase_RelArrayFixup_clearAndDeallocate(Buffer* buffer, hkMemoryAlloca
     *countSlot = static_cast<int32_t>(0x80000000u);
     *dataSlot = 0;
 }
-}   // namespace ns_hkArrayBase_RelArrayFixup_clearAndDeallocate
 
 // @f4 0x1419cb930
 namespace ns_hkArrayBase_hkRelocationInfo_Finish_pushBack {

@@ -1026,7 +1026,6 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH(Contain
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH
 
 // @f4 0x142b245f0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_MorphCharacter {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -1042,4 +1041,3 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_MorphCharacter()
     Scaleform_Render_Matrix3x4_float_Identity.entry[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_MorphCharacter

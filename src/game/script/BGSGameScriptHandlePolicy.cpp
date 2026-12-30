@@ -999,7 +999,6 @@ done:
 }   // namespace ns_GameScript_HandlePolicy_ConvertHandleToString
 
 // @f4 0x1412e3720
-namespace ns_GameScript_HandlePolicy_GetHandleForFormID {
 extern "C" uint64_t GameScript_HandlePolicy_GetHandleForFormID(uint32_t ecx)
 {
     uint64_t result = static_cast<uint64_t>(ecx);
@@ -1007,7 +1006,6 @@ extern "C" uint64_t GameScript_HandlePolicy_GetHandleForFormID(uint32_t ecx)
 
     return result | mask;
 }
-}   // namespace ns_GameScript_HandlePolicy_GetHandleForFormID
 
 // @f4 0x1412e3740
 namespace ns_GameScript_HandlePolicy_GetHandleForAliasID {
@@ -1219,13 +1217,11 @@ void HandlePolicy::GameScript_HandlePolicy_DropSaveLoadRemapData()
 }   // namespace ns_GameScript_HandlePolicy_DropSaveLoadRemapData
 
 // @f4 0x1412e4490
-namespace ns_GameScript_BaseHandleReaderWriter_GetHandleVersion {
 // Returns the fixed value 0x2; what the value means is not known yet.
 int GameScript_BaseHandleReaderWriter_GetHandleVersion()
 {
     return 0x2;
 }
-}   // namespace ns_GameScript_BaseHandleReaderWriter_GetHandleVersion
 
 // @f4 0x1412e44a0
 struct WriteBuffer
@@ -1655,13 +1651,11 @@ bool HasZeroUpperWord(unsigned __int64 value)
 }
 
 // @f4 0x1412e49d0
-namespace ns_GameScript_HandleIsInventoryID {
 // A 64-bit value whose top 16 bits carry a kind tag: whether the tag is 1.
 bool GameScript_HandleIsInventoryID(unsigned __int64 a_value)
 {
 	return (unsigned int)(a_value >> 48) == 1;
 }
-}   // namespace ns_GameScript_HandleIsInventoryID
 
 // @f4 0x1412e49f0
 // A 64-bit value whose top 16 bits carry a kind tag: whether the tag is 2.
@@ -1711,13 +1705,11 @@ uint16_t GameScript_GetUniqueInventoryID(uint64_t handle)
 }   // namespace ns_GameScript_GetUniqueInventoryID
 
 // @f4 0x1412e4aa0
-namespace ns_GameScript_GetContainerID {
 // Reasoned: the low 32 bits of a 64-bit handle whose top 16 bits are 1, else 0.
 uint32_t GameScript_GetContainerID(uint64_t handle)
 {
     return (uint32_t)(handle >> 48) == 1 ? (uint32_t)handle : 0;
 }
-}   // namespace ns_GameScript_GetContainerID
 
 // @f4 0x1412e4ac0
 namespace ns_GameScript_GetActiveEffectID {
@@ -2255,7 +2247,6 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_uint64_bool
 
 // @f4 0x1412e5940
-namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_bool {
 extern "C" {
 void __fastcall BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 bool __fastcall GameScript_PersistObject(uint64_t key);
@@ -2344,7 +2335,6 @@ void IterScatterTable::PurgeMatchingEntries() {
         }
     }
 }
-}   // namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_bool
 
 // @f4 0x1412e5ad0
 namespace ns_Find_BSInputEnableLayer {
@@ -4547,12 +4537,10 @@ void BSTArray_MoveItems_BSInputEnableLayer(CharPtrArray* array, uint32_t destInd
 }   // namespace ns_BSTArray_MoveItems_BSInputEnableLayer
 
 // @f4 0x1412e7d20
-namespace ns_BSTScatterTableKernel_NoOpFunctor_uint64_uint {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_uint64_uint()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint64_uint
 
 // @f4 0x1412e7d30
 namespace ns_BSTScatterTableKernel_NoOpFunctor_uint64_bool {
@@ -4619,12 +4607,10 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int64_bool_QKey(void* value)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_bool_QKey
 
 // @f4 0x1412e7da0
-namespace ns_BSTScatterTableEntry_QKey_uint64_uint {
 void* BSTScatterTableEntry_QKey_uint64_uint(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_uint64_uint
 
 // @f4 0x1412e7db0
 namespace ns_BSTScatterTableEntry_QKey_uint64_bool {
@@ -5287,7 +5273,6 @@ void BSTScatterTableBase_SetAtImpl_uint64_bool_BSTScatterTableHeapAllocator(Hash
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_bool_BSTScatterTableHeapAllocator
 
 // @f4 0x1412e8910
-namespace ns_GameScript_AddUniqueIDVisitor_WriteDataImpl {
 void ExtraDataList_SetUniqueID(char*, uint16_t, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -5299,7 +5284,6 @@ void GameScript_AddUniqueIDVisitor_WriteDataImpl(char* self, void* p1, char* arS
     ExtraDataList_SetUniqueID(v3, v1, v2);
     *reinterpret_cast<uint8_t*>((self + 0x1E)) = 0x1;
 }
-}   // namespace ns_GameScript_AddUniqueIDVisitor_WriteDataImpl
 
 // @f4 0x142ad2730
 namespace ns_init_DEG_15_BGSGameScriptHandlePolicy {

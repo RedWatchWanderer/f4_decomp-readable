@@ -1682,7 +1682,6 @@ uint32_t FindFirstGreaterEqualSorted_lambda_77cf2765(const SmallArrayU32& arArra
 }
 
 // @f4 0x141268120
-namespace ns_BSTArray_ForEach_lambda_22f1914c {
 // Visits every 32-byte entry of the array at +0x08 in order; stops and returns the visitor's result as soon as it is
 // not 1 (continue), otherwise returns 1.
 
@@ -1724,7 +1723,6 @@ uint32_t EntryOwner::BSTArray_ForEach_lambda_22f1914c(EntryVisitor* a_visitor)
 	}
 	return result;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_22f1914c
 
 // @f4 0x141268190
 namespace ns_BSTArray_ForEach_lambda_3954a104 {

@@ -937,12 +937,10 @@ bool OwnedCameraEffectController_EffectAttachesToCamera(const OwnedCameraEffectC
 }   // namespace ns_OwnedCameraEffectController_EffectAttachesToCamera
 
 // @f4 0x140c7d670
-namespace ns_OwnedCameraEffectController_EffectRotatesWithCamera {
 
 unsigned int OwnedCameraEffectController_EffectRotatesWithCamera(const OwnedCameraEffectController* self) {
     return self->bInheritRotation;
 }
-}   // namespace ns_OwnedCameraEffectController_EffectRotatesWithCamera
 
 // @f4 0x140c7d680
 namespace ns_OwnedCameraEffectController_GetClearWhenCellIsUnloaded {

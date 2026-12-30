@@ -1254,7 +1254,6 @@ uint32_t NiMatrix3Array::AddUninitialized()
 }   // namespace ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x140698420
-namespace ns_NiCullingProcess_AppendVirtual {
 extern void (*imp_DebugBreak)(void);
 
 void NiCullingProcess_AppendVirtual(void)
@@ -1262,7 +1261,6 @@ void NiCullingProcess_AppendVirtual(void)
     imp_DebugBreak();
     return;
 }
-}   // namespace ns_NiCullingProcess_AppendVirtual
 
 // @f4 0x140698430
 namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_Clear {

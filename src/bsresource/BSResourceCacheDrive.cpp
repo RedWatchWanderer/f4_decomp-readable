@@ -50,12 +50,10 @@ const void* BGSProcedureRangeExecState::BSResource_QCacheEventSource() const
 }   // namespace ns_BSResource_QCacheEventSource
 
 // @f4 0x141b886b0
-namespace ns_BSResource_CacheDrive_Message {
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_Message()
 {
 }
-}   // namespace ns_BSResource_CacheDrive_Message
 
 // @f4 0x141b886c0
 void BSResource_CacheDrive_VMessage(const char* apFormat, ...)
@@ -852,12 +850,10 @@ void BSResource_CacheDrive_Task_OnAccumulateTotalsComplete()
 }
 
 // @f4 0x141b89b80
-namespace ns_BSResource_CacheDrive_Task_OnValidateFilesComplete {
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_Task_OnValidateFilesComplete()
 {
 }
-}   // namespace ns_BSResource_CacheDrive_Task_OnValidateFilesComplete
 
 // @f4 0x141b89b90
 // Does nothing (an empty override or callback).
@@ -878,12 +874,10 @@ void BSResource_CacheDrive_Task_OnBeginCaching()
 }
 
 // @f4 0x141b89bc0
-namespace ns_BSResource_CacheDrive_Task_OnInitialCachingComplete {
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_Task_OnInitialCachingComplete()
 {
 }
-}   // namespace ns_BSResource_CacheDrive_Task_OnInitialCachingComplete
 
 // @f4 0x141b89bd0
 namespace ns_BSResource_CacheDrive_Task_OnValid {
@@ -3644,7 +3638,6 @@ void BSTArray_Clear_CacheDrive(RefCountedArray* array, bool freeMemory)
 }
 
 // @f4 0x141b8c170
-namespace ns_BSTArray_DestructItems_CacheDrive {
 class NiRefObject
 {
 public:
@@ -3675,7 +3668,6 @@ void BSTArray_DestructItems_CacheDrive(RefObjectPtrArray* a_array, uint32_t a_st
         }
     }
 }
-}   // namespace ns_BSTArray_DestructItems_CacheDrive
 
 // @f4 0x141b8c1c0
 namespace ns_BSResource_CacheDrive_Impl_Exit {

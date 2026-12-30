@@ -108,7 +108,6 @@ uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_StructTypeInfo(uint64_t* out, u
 }
 
 // @f4 0x1426fcc00
-namespace ns_BSScript_TypeInfo_ctor_StructTypeInfo {
 uint64_t BSScript_TypeInfo_ctor_StructTypeInfo(uint64_t self, uint64_t apStructTypeInfo, uint64_t abIsArray)
 {
     if (!(apStructTypeInfo == 0)) {
@@ -122,7 +121,6 @@ uint64_t BSScript_TypeInfo_ctor_StructTypeInfo(uint64_t self, uint64_t apStructT
     *reinterpret_cast<uint32_t*>(self) = (static_cast<uint8_t>(abIsArray) != 0) ? 0x11 : 7;
     return self;
 }
-}   // namespace ns_BSScript_TypeInfo_ctor_StructTypeInfo
 
 // @f4 0x1426fcc40
 namespace ns_BSScript_TypeInfo_GetObjectTypeInfo {
@@ -324,7 +322,6 @@ void BSScript_IComplexType_dtor(void* self)
 }
 
 // @f4 0x1426fcdd0
-namespace ns_BSSwap_BSScript_IComplexType {
 // src: REASONED exchanges the selected fields after reading both values.
 void ExchangeQwordFieldsAt0And0(uint64_t* a, uint64_t* b) {
     const uint64_t first = a[0];
@@ -332,7 +329,6 @@ void ExchangeQwordFieldsAt0And0(uint64_t* a, uint64_t* b) {
     b[0] = first;
     a[0] = second;
 }
-}   // namespace ns_BSSwap_BSScript_IComplexType
 
 // @f4 0x1426fcde0
 // Returns the object it is handed unchanged.

@@ -2670,7 +2670,6 @@ Object2* Scaleform_GFx_MouseState_GetLastPosition(Object* apArg1, Object2* apArg
 }   // namespace ns_Scaleform_GFx_MouseState_GetLastPosition
 
 // @f4 0x1420a7d20
-namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetLength {
 struct ByteArray
 {
     char pad[72];
@@ -2682,7 +2681,6 @@ int ByteArray::GetLength()
 {
     return Length;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetLength
 
 // @f4 0x1420a7d30
 namespace ns_Scaleform_GFx_AvmSpriteBase_GetLevel {
@@ -3282,7 +3280,6 @@ struct TargetObj {
 uint64_t Scaleform_GFx_AS3_VM_GetMemoryHeap(TargetObj* p) { return p->unk30; }
 
 // @f4 0x1420a8580
-namespace ns_Scaleform_MsgFormat_GetMemoryPool {
 struct MsgFormat;
 
 struct MsgFormat
@@ -3297,7 +3294,6 @@ void* MsgFormat::GetMemoryPool()
 {
     return &m1e0;
 }
-}   // namespace ns_Scaleform_MsgFormat_GetMemoryPool
 
 // @f4 0x1420a8590
 namespace ns_Scaleform_GFx_AS3_VM_Error_GetMessageA {
@@ -4176,7 +4172,6 @@ uint64_t Scaleform_GFx_AS3_Tracer_GetNamespaceType(int64_t self)
 }
 
 // @f4 0x1420a8f40
-namespace ns_Scaleform_GFx_AS3_NamespaceSet_GetNamespaces {
 struct NamespaceSet
 {
     char pad[40];
@@ -4188,7 +4183,6 @@ void* NamespaceSet::Scaleform_GFx_AS3_NamespaceSet_GetNamespaces()
 {
     return &f;
 }
-}   // namespace ns_Scaleform_GFx_AS3_NamespaceSet_GetNamespaces
 
 // @f4 0x1420a8f50
 namespace ns_Scaleform_GFx_AS3_Traits_GetNewBT {
@@ -14357,7 +14351,6 @@ bool Scaleform_GFx_AS3_Multiname_IsAttr(FlagsObject* obj)
 }
 
 // @f4 0x1420b2ee0
-namespace ns_Scaleform_GFx_TextField_IsAutoSize {
 struct TextField;
 
 struct TextField
@@ -14372,7 +14365,6 @@ int TextField::IsAutoSize()
 {
     return Flags & 1;
 }
-}   // namespace ns_Scaleform_GFx_TextField_IsAutoSize
 
 // @f4 0x1420b2fb0
 namespace ns_Scaleform_GFx_AS3_Tracer_IsBooleanType {

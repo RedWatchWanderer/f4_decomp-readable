@@ -567,7 +567,6 @@ void* BSEffectShaderPropertyFloatController_scalar_deleting_dtor(void** self, ui
 }
 
 // @f4 0x1428c60e0
-namespace ns_BSEffectShaderPropertyFloatController_GetCtlrID {
 extern void* BSEffectShaderPropertyFloatController_GetCtlrID_pID2Str[];
 
 // Looks up the object's kind (+0x50) in the table at 0x1438cb230.
@@ -575,7 +574,6 @@ void* BSEffectShaderPropertyFloatController_GetCtlrID(BSEffectShaderPropertyFloa
 {
     return BSEffectShaderPropertyFloatController_GetCtlrID_pID2Str[object->uiType];
 }
-}   // namespace ns_BSEffectShaderPropertyFloatController_GetCtlrID
 
 // @f4 0x1428c60f0
 namespace ns_BSEffectShaderPropertyFloatController_GetRTTI {

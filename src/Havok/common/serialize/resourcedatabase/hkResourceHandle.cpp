@@ -668,7 +668,6 @@ template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkMemoryResourceHandle<
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkMemoryResourceHandle
 
 // @f4 0x141ef9850
-namespace ns_hkStringMap_hkResourceHandle_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x141ef9850
 
 
@@ -687,7 +686,6 @@ hkStringMap<T, Alloc>::hkStringMap()
 }
 
 template class hkStringMap<hkResourceHandle *, hkContainerHeapAllocator>;
-}   // namespace ns_hkStringMap_hkResourceHandle_hkContainerHeapAllocator_ctor
 
 // @f4 0x141ef9870
 namespace ns_hkMemoryResourceHandle_ExternalLink_ctor_hkResourceHandle {

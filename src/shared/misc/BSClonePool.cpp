@@ -873,7 +873,6 @@ void BSCloneReserver::BSCloneReserver_dtor()
 }   // namespace ns_BSCloneReserver_dtor
 
 // @f4 0x1401cac60
-namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject {
 
 struct RefPointer {
     RefPointer(NiAVObject* source) : object(source)
@@ -900,7 +899,6 @@ unsigned int BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject(
     }
     return index;
 }
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject
 
 // @f4 0x1401cacd0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSClonePools {

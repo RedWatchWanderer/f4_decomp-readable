@@ -355,7 +355,6 @@ void* bhkUtilFunctions_GetAVObjectFromBodyID(void* map, uint32_t key)
 }
 
 // @f4 0x141d8c7a0
-namespace ns_bhkUtilFunctions_GenerateCombinedShape_hkLocalArray {
 void TGenerateCombinedShape_hkLocalArray_hknpBodyCinfo();
 
 void bhkUtilFunctions_GenerateCombinedShape_hkLocalArray(void)
@@ -363,7 +362,6 @@ void bhkUtilFunctions_GenerateCombinedShape_hkLocalArray(void)
     TGenerateCombinedShape_hkLocalArray_hknpBodyCinfo();
     return;
 }
-}   // namespace ns_bhkUtilFunctions_GenerateCombinedShape_hkLocalArray
 
 // @f4 0x141d8c7b0
 void TGenerateCombinedShape();
@@ -2041,7 +2039,6 @@ void bhkUtilFunctions_SetCallbackIsStairs(void* rcx)
 }
 
 // @f4 0x141d8f650
-namespace ns_bhkUtilFunctions_GetMaterialIsStairs {
 extern "C" {
     extern void* pfGetMaterialStairCallback;
 }
@@ -2056,7 +2053,6 @@ extern "C" void bhkUtilFunctions_GetMaterialIsStairs()
         target_func();
     }
 }
-}   // namespace ns_bhkUtilFunctions_GetMaterialIsStairs
 
 // @f4 0x141d8f670
 namespace ns_FindCollisionObjectBFSRec {
@@ -6727,7 +6723,6 @@ void BSTScatterTableKernel_NoOpFunctor_MaterialData() {
 }
 
 // @f4 0x141d95060
-namespace ns_BSTScatterTableDefaultKVStorage_MaterialData_unsigned_short_QKey {
 // src: PC_PDB_2019 0x141d95060
 struct BSTScatterTableDefaultKVStorage_MaterialData_unsigned_short_QKey
 {
@@ -6737,7 +6732,6 @@ struct BSTScatterTableDefaultKVStorage_MaterialData_unsigned_short_QKey
 BSTScatterTableDefaultKVStorage_MaterialData_unsigned_short_QKey::BSTScatterTableDefaultKVStorage_MaterialData_unsigned_short_QKey()
 {
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_MaterialData_unsigned_short_QKey
 
 // @f4 0x141d95070
 // src: PC_PDB_2019 0x141d95070  `anonymous namespace'::MaterialData const& BSTScatterTableEntry<`anonymous namespace'::MaterialData,unsigned short,BSTScatterTableDefaultKVStorage>::QKey() const
@@ -6831,7 +6825,6 @@ int hkArrayBase::BSTBTreePolicy_QSizeImpl() const
 }   // namespace ns_BSTBTreePolicy_QSizeImpl
 
 // @f4 0x141d950d0
-namespace ns_BSTScatterTableBase_QSizeImpl_MaterialData {
 struct Unk {
     int unk00;
     int unk04;
@@ -6841,7 +6834,6 @@ struct Unk {
 int BSTScatterTableBase_QSizeImpl_MaterialData(Unk* self) {
     return self->unk04 - self->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_MaterialData
 
 // @f4 0x141d950e0
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_MaterialData {

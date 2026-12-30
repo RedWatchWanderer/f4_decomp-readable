@@ -79,7 +79,6 @@ void NiColorExtraDataController_LinkObject(void)
 }
 
 // @f4 0x141c39e70
-namespace ns_NiColorExtraDataController_RegisterStreamables {
 void NiExtraDataController_RegisterStreamables();
 
 void NiColorExtraDataController_RegisterStreamables(void)
@@ -87,7 +86,6 @@ void NiColorExtraDataController_RegisterStreamables(void)
     NiExtraDataController_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiColorExtraDataController_RegisterStreamables
 
 // @f4 0x141c39e80
 void NiExtraDataController_SaveBinary();

@@ -1578,7 +1578,6 @@ uint32_t BGSProcedureWander_lambda_55b30771_operator_call(Functor* self, Form** 
 }   // namespace ns_BGSProcedureWander_lambda_55b30771_operator_call
 
 // @f4 0x140716590
-namespace ns_BSTSmartPointer_operator_assign_PathingRequest_PathingRequestClosePoint {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -1596,7 +1595,6 @@ RefCounted** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestCloseP
 		pOld->Dtor(1);
 	return apThis;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_PathingRequest_PathingRequestClosePoint
 
 // @f4 0x1407165d0
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureWander {

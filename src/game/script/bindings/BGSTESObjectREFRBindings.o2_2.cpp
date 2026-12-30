@@ -4366,7 +4366,6 @@ void* BSScript_TypeTraits_BGSLocationRefType_CreateVarFromValue(void* apThis)
 }
 
 // @f4 0x14143afd0
-namespace ns_BSScript_TypeTraits_BGSScene_CreateVarFromValue {
 void BSScript_Internal_CreateVarFromValue_BGSScene(void* apThis);
 
 void* BSScript_TypeTraits_BGSScene_CreateVarFromValue(void* apThis)
@@ -4374,7 +4373,6 @@ void* BSScript_TypeTraits_BGSScene_CreateVarFromValue(void* apThis)
 	BSScript_Internal_CreateVarFromValue_BGSScene(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScript_TypeTraits_BGSScene_CreateVarFromValue
 
 // @f4 0x14143aff0
 void BSScript_Internal_CreateVarFromValue_BGSVoiceType(void* apThis);
@@ -5746,14 +5744,12 @@ ptrdiff_t Count8ByteEntriesFrom8To0(const Entry* const* start, const Entry* cons
 }   // namespace ns_BSTArray_TESForm_BSScrapArrayAllocator_GetIndex
 
 // @f4 0x14143bec0
-namespace ns_BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_GetIndex {
 int64_t BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
 {
     int64_t a = *reinterpret_cast<int64_t*>(rdx);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
-}   // namespace ns_BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_GetIndex
 
 // @f4 0x14143bed0
 namespace ns_GameScript_AddItemFunctor_GetType {
@@ -8138,13 +8134,11 @@ bool GameScript_DropObjectFunctor_IsLatent()
 }
 
 // @f4 0x14143c8d0
-namespace ns_GameScript_DropRefFunctor_IsLatent {
 // Always true (a trivial override).
 bool GameScript_DropRefFunctor_IsLatent()
 {
     return true;
 }
-}   // namespace ns_GameScript_DropRefFunctor_IsLatent
 
 // @f4 0x14143c8e0
 namespace ns_GameScript_EnableFunctor_IsLatent {
@@ -8227,13 +8221,11 @@ bool GameScript_SetScaleFunctor_IsLatent()
 }
 
 // @f4 0x14143c970
-namespace ns_GameScript_WaitFor3DFunctor_IsLatent {
 // Always true (a trivial override).
 bool GameScript_WaitFor3DFunctor_IsLatent()
 {
     return true;
 }
-}   // namespace ns_GameScript_WaitFor3DFunctor_IsLatent
 
 // @f4 0x14143c980
 // Always true (a trivial override).

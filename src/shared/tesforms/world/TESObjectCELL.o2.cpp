@@ -7210,7 +7210,6 @@ unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_27a055d1_operator_call
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_27a055d1_operator_call
 
 // @f4 0x1403d6870
-namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_2f03e60b_operator_call {
 uint64_t TESObjectCELL_AddReference_TESObjectCELL_Reference(uint64_t, uint64_t, uint32_t);
 
 uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_2f03e60b_operator_call(uint64_t self, uint64_t akKey)
@@ -7226,7 +7225,6 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_2f03e60b_operator_call(uin
     TESObjectCELL_AddReference_TESObjectCELL_Reference(value2, value1, 0);
     return 1;
 }
-}   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_2f03e60b_operator_call
 
 // @f4 0x1403d68a0
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_b592087f_operator_call {
@@ -9263,7 +9261,6 @@ Cursor* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_Begin(Co
 }   // namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_Begin
 
 // @f4 0x1403d86b0
-namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Begin {
 struct QueueRecord
 {
     void* payload;
@@ -9317,7 +9314,6 @@ QueueIterator PagedQueue::BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaS
         : QueueIterator(position, firstPage);
     return iterator;
 }
-}   // namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Begin
 
 // @f4 0x1403d8720
 namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_64_Begin {
@@ -11829,7 +11825,6 @@ float NiCamera_GetLODAdjust(const void* self)
 }   // namespace ns_NiCamera_GetLODAdjust
 
 // @f4 0x1403dafd0
-namespace ns_TESWaterSystem_GetLastWaterCell {
 struct TESWaterSystem {
     char m_pad_0x0[0x110];
     TESObjectCELL* pLastWaterCell;
@@ -11837,7 +11832,6 @@ struct TESWaterSystem {
 };
 
 TESObjectCELL* TESWaterSystem::GetLastWaterCell() { return pLastWaterCell; }
-}   // namespace ns_TESWaterSystem_GetLastWaterCell
 
 // @f4 0x1403dafe0
 namespace ns_TESObjectCELL_GetLoadedData {
@@ -12671,12 +12665,10 @@ void* BSTObjectArena_PageEnd_NiPointer_TESObjectREFR(void* rcx)
 }
 
 // @f4 0x1403dba30
-namespace ns_BSTObjectArena_PageEnd_TESObjectREFR_64 {
 void* BSTObjectArena_PageEnd_TESObjectREFR_64(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x200);
 }
-}   // namespace ns_BSTObjectArena_PageEnd_TESObjectREFR_64
 
 // @f4 0x1403dba40
 namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_PageEndT {
@@ -13026,7 +13018,6 @@ void BSTArray_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator_Remove(vo
 }   // namespace ns_BSTArray_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1403dc620
-namespace ns_BSTArray_Remove_TESObjectCELL {
 void BSTArray_Remove_TESObjectCELL(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
@@ -13040,7 +13031,6 @@ void BSTArray_Remove_TESObjectCELL(void* self, uint32_t index, uint32_t count)
         base->size -= count;
     }
 }
-}   // namespace ns_BSTArray_Remove_TESObjectCELL
 
 // @f4 0x1403dc690
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Remove {

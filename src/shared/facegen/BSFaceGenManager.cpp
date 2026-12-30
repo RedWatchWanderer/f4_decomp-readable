@@ -4191,7 +4191,6 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>,
 }   // namespace ns_BSQueuedResourceCollection_GenerateKey_BSFaceGenDB
 
 // @f4 0x14067e0a0
-namespace ns_NiGeometryDataIteratorNiPoint3_Get_BSFaceGenManager {
 // src: reasoned name
 struct NiGeometryDataIteratorNiPoint3 {
     const NiPoint3* m_pvCurrentPosition;
@@ -4204,7 +4203,6 @@ void NiGeometryDataIteratorNiPoint3::NiGeometryDataIteratorNiPoint3_Get_BSFaceGe
 {
     *out = *m_pvCurrentPosition;
 }
-}   // namespace ns_NiGeometryDataIteratorNiPoint3_Get_BSFaceGenManager
 
 // @f4 0x14067e0c0
 struct TargetData
@@ -4233,7 +4231,6 @@ extern "C" void NiGeometryDataIteratorNiPoint3_Get_int64(Context* self, uint64_t
 }
 
 // @f4 0x14067e0f0
-namespace ns_BSFaceGenModel_GetModelMeshData {
 struct BSFaceGenModel {
     uint64_t unk00;
     uint64_t unk08;
@@ -4244,7 +4241,6 @@ struct BSFaceGenModel {
 void* BSFaceGenModel::GetModelMeshData() {
     return &unk10;
 }
-}   // namespace ns_BSFaceGenModel_GetModelMeshData
 
 // @f4 0x14067e100
 // Reasoned: a 256-entry ring; the number of entries between the read (0x800) and write (0x900) positions.
@@ -4530,7 +4526,6 @@ void* TESNPC::QFaceDetails() { return pHeadRelatedData ? *(void**)(pHeadRelatedD
 }   // namespace ns_TESNPC_QFaceDetails
 
 // @f4 0x14067e3a0
-namespace ns_BSTObjectArena_QFront {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -4543,10 +4538,8 @@ struct UnkObject {
 void* BSTObjectArena_QFront(UnkObject* self) {
     return self->unk28;
 }
-}   // namespace ns_BSTObjectArena_QFront
 
 // @f4 0x14067e3b0
-namespace ns_BSTObjectArena_QSize_BSFaceGenManager {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[48];
@@ -4555,7 +4548,6 @@ struct Owner {
 
 // Reads the value through argument 1.
 int BSTObjectArena_QSize_BSFaceGenManager(Owner* p) { return p->value; }
-}   // namespace ns_BSTObjectArena_QSize_BSFaceGenManager
 
 // @f4 0x14067e3c0
 // Reasoned: bit 5 of the signed flag byte at 0x70.

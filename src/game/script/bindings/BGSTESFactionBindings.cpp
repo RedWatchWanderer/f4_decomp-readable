@@ -77,7 +77,6 @@ int BGSTESFactionBindings_lambda_a9e6a75a_operator_call(Target** slot)
 }   // namespace ns_BGSTESFactionBindings_lambda_a9e6a75a_operator_call
 
 // @f4 0x1413e9ef0
-namespace ns_GameScript_SendPlayerToJailFunctor_operator_call {
 
 struct Dispatcher;
 
@@ -207,7 +206,6 @@ Out* GameScript_SendPlayerToJailFunctor_operator_call(Request* request, Out* out
     BSScript_Variable_Assign(out, state);
     return out;
 }
-}   // namespace ns_GameScript_SendPlayerToJailFunctor_operator_call
 
 // @f4 0x1413ea030
 namespace ns_GameScript_SendPlayerToJailFunctor_SaveImpl {
@@ -1108,7 +1106,6 @@ void GameScript_mem_Faction_SetEnemy(GameScript_mem_Faction_SetEnemy_VM* vm, uin
 }   // namespace ns_GameScript_mem_Faction_SetEnemy
 
 // @f4 0x1413ea790
-namespace ns_GameScript_BindTESFactionTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -1118,7 +1115,6 @@ void GameScript_BindTESFactionTypeToScript(Holder* holder)
 {
     holder->sink->Report(14, "Faction");
 }
-}   // namespace ns_GameScript_BindTESFactionTypeToScript
 
 // @f4 0x1413ea7b0
 namespace ns_GameScript_BindTESFactionToScript {

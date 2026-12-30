@@ -203,14 +203,12 @@ bool BGSAIWorldLocationInteriorCell::GetWorldLocation(BGSWorldLocation& arWorldL
 }   // namespace ns_BGSAIWorldLocationInteriorCell_GetWorldLocation
 
 // @f4 0x140007400
-namespace ns_BGSAIWorldLocationInteriorCell_IsSpherical {
 // BGSAIWorldLocationInteriorCell virtual slot 17: returns false. // src: RTTI (owner in pack.json)
 
 bool AlwaysFalse()
 {
     return false;
 }
-}   // namespace ns_BGSAIWorldLocationInteriorCell_IsSpherical
 
 // @f4 0x140007410
 // Constant affirmative answer for the interior-cell world location query.
@@ -609,7 +607,6 @@ A04_79c0_S* BGSWorldLocation_operator_assign(A04_79c0_S* dst, A04_79c0_S* src)
 }
 
 // @f4 0x1400079e0
-namespace ns_NiPoint3_operator_assign {
 struct A04_79e0_S {
     uint32_t a;
     uint32_t b;
@@ -623,7 +620,6 @@ A04_79e0_S* NiPoint3_operator_assign(A04_79e0_S* dst, A04_79e0_S* src)
     dst->c = src->c;
     return dst;
 }
-}   // namespace ns_NiPoint3_operator_assign
 
 // @f4 0x140007a00
 namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSAIWorldLocationInteriorCell {
@@ -755,12 +751,10 @@ float BGSAIWorldLocationInteriorCell_GetRadius()
 }
 
 // @f4 0x140007bb0
-namespace ns_BGSAIWorldLocationInteriorCell_GetWorldSpace {
 int BGSAIWorldLocationInteriorCell_GetWorldSpace()
 {
     return 0;
 }
-}   // namespace ns_BGSAIWorldLocationInteriorCell_GetWorldSpace
 
 // @f4 0x140007bc0
 namespace ns_BGSAIWorldLocationInteriorCell_IsMobile {

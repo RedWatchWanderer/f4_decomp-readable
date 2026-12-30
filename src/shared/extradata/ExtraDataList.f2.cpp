@@ -1201,7 +1201,6 @@ void ExtraDataList::SetProjectedDecalHeightScale(float afScale)
 }   // namespace ns_ExtraDataList_SetProjectedDecalHeightScale
 
 // @f4 0x1400ad0e0
-namespace ns_NiPoint3_operator_eq {
 struct Vec3 {
     float x;
     float y;
@@ -1212,7 +1211,6 @@ bool NiPoint3_operator_eq(const Vec3* a, const Vec3* b)
 {
     return a->x == b->x && a->y == b->y && a->z == b->z;
 }
-}   // namespace ns_NiPoint3_operator_eq
 
 // @f4 0x1400ad200
 struct Vec3Cmp {

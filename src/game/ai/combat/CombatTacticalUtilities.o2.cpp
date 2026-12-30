@@ -440,7 +440,6 @@ extern "C" bool CombatTacticalUtilities_CheckAlternateTarget()
 }   // namespace ns_CombatTacticalUtilities_CheckAlternateTarget
 
 // @f4 0x1409b6460
-namespace ns_CombatTacticalUtilities_CheckPartner {
 
 
 
@@ -476,7 +475,6 @@ bool CombatTacticalUtilities_CheckPartner(Checker* self, Actor& object, Options 
     }
     return false;
 }
-}   // namespace ns_CombatTacticalUtilities_CheckPartner
 
 // @f4 0x1409b6650
 namespace ns_CombatTacticalUtilities_FindSuppressor {

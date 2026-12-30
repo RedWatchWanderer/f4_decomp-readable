@@ -539,7 +539,6 @@ bool NiUnionBV::UnionUnionFindIntersect(float fTime, const NiBoundingVolume& kAB
 }   // namespace ns_NiUnionBV_UnionUnionFindIntersect
 
 // @f4 0x141bf2af0
-namespace ns_NiUnionBV_UnionTriFindIntersect {
 struct SearchNode;
 
 struct ChildArray
@@ -578,7 +577,6 @@ bool NiUnionBV_UnionTriFindIntersect(float value, SearchNode* node, void* kV0, v
     }
     return false;
 }
-}   // namespace ns_NiUnionBV_UnionTriFindIntersect
 
 // @f4 0x141bf2bf0
 namespace ns_NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_ctor {

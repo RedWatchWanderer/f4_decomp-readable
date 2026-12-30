@@ -3101,7 +3101,6 @@ void BSCullingProcess::SetCullMode(int v) { kCullMode = v; }
 }   // namespace ns_BSCullingProcess_SetCullMode
 
 // @f4 0x1401e0e70
-namespace ns_BSShaderManager_SetCurrentSceneGraph {
 extern "C" char BSShaderManager_St_cSceneGraph;
 
 // src: reasoned - stores a byte into a global
@@ -3109,7 +3108,6 @@ void BSShaderManager_SetCurrentSceneGraph(unsigned char value)
 {
     BSShaderManager_St_cSceneGraph = value;
 }
-}   // namespace ns_BSShaderManager_SetCurrentSceneGraph
 
 // @f4 0x1401e0e80
 // src: reasoned - sets the indexed bit in a 32-bit flag word.

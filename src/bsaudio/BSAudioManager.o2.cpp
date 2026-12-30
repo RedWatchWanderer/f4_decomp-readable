@@ -2690,7 +2690,6 @@ uint16_t BSGameSound::BSGameSound_GetSystemAttenuation() const
 }   // namespace ns_BSGameSound_GetSystemAttenuation
 
 // @f4 0x141ae4b90
-namespace ns_BSAudioListener_GetTopOrientation {
 struct BSAudioListener {
     uint64_t unk00;
     uint64_t unk08;
@@ -2703,7 +2702,6 @@ struct BSAudioListener {
 void* BSAudioListener::GetTopOrientation() {
     return &unk20;
 }
-}   // namespace ns_BSAudioListener_GetTopOrientation
 
 // @f4 0x141ae4ba0
 struct UnknownRecord

@@ -607,12 +607,10 @@ void BSTSingletonSDMBase_dtor_HavokThreadMemorySink()
 }   // namespace ns_BSTSingletonSDMBase_dtor_HavokThreadMemorySink
 
 // @f4 0x141dbb9b0
-namespace ns_BSTSingletonSDMOpStaticBuffer_HavokThreadMemorySink_dtor {
 // Does nothing (an empty override or callback).
 void BSTSingletonSDMOpStaticBuffer_HavokThreadMemorySink_dtor()
 {
 }
-}   // namespace ns_BSTSingletonSDMOpStaticBuffer_HavokThreadMemorySink_dtor
 
 // @f4 0x141dbb9c0
 namespace ns_BSTSmartPointer_dtor_bhkThreadMemoryRouter {

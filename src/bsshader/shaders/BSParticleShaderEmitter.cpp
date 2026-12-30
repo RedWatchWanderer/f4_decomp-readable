@@ -1594,7 +1594,6 @@ NiPoint3 const& BSFlattenedBoneSmartRef::GetWorldTranslate() const
 }   // namespace ns_BSFlattenedBoneSmartRef_GetWorldTranslate
 
 // @f4 0x14284c230
-namespace ns_BSFlattenedBoneSmartRef_IncRef {
 struct Counted {
     char pad00[8];
     volatile long refCount;  // 08
@@ -1608,7 +1607,6 @@ void BSFlattenedBoneSmartRef_IncRef(Counted** holder)
         _InterlockedIncrement(&object->refCount);
     }
 }
-}   // namespace ns_BSFlattenedBoneSmartRef_IncRef
 
 // @f4 0x14284c3d0
 namespace ns_BSTArray_SetAllocSize_BSParticleShaderGeometryEmitter {

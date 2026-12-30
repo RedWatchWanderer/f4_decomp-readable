@@ -2196,7 +2196,6 @@ BGSProcedureEscort::BGSProcedureEscort()
 }   // namespace ns_BGSProcedureEscort_ctor
 
 // @f4 0x1406d1360
-namespace ns_BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
     virtual void DeleteThis(uint32_t flags);
@@ -2229,7 +2228,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequest_BSTSm
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort
 
 // @f4 0x1406d13a0
 // A counted pointer.  src: modding community (BSTSmartPointer)

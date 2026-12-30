@@ -15550,7 +15550,6 @@ void* BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_begin(Owner* self, v
 }   // namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_begin
 
 // @f4 0x1409dd0d0
-namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_end {
 // Private stand-in type for BSTArray_TESObjectARMO_BSScrapArrayAllocator_end (Q5 debt until shared headers land).
 struct Container {
     char pad0000[8];
@@ -15571,7 +15570,6 @@ void** BSTArray_TESObjectARMO_BSScrapArrayAllocator_end(Container* self, void** 
     *out = self->items + self->count;
     return out;
 }
-}   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_end
 
 // @f4 0x1409dd100
 // 16-byte array element.

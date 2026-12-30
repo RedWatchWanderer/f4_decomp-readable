@@ -2252,7 +2252,6 @@ void CombatState::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
 }   // namespace ns_CombatState_LoadGame
 
 // @f4 0x14108f6f0
-namespace ns_CombatState_lambda_2306ea0c_operator_call {
 struct Interface
 {
     virtual void unknown000();
@@ -2264,7 +2263,6 @@ bool CombatState_lambda_2306ea0c_operator_call(void* context, Interface* object,
 {
     return object->unknown010() == expected;
 }
-}   // namespace ns_CombatState_lambda_2306ea0c_operator_call
 
 // @f4 0x14108f720
 namespace ns_CombatState_lambda_2306ea0c_helper_func_cdecl {

@@ -10,7 +10,6 @@
 #include "shared/RefCounted.h"
 
 // @f4 0x142421020
-namespace ns_Scaleform_Render_FileHeaderReader_8_ctor {
 struct Object;
 
 struct Object
@@ -26,7 +25,6 @@ Object* Scaleform_Render_FileHeaderReader_8_ctor(Object* apThis, unsigned __int6
 	Scaleform_Render_FileHeaderReaderImpl_ctor(apThis, auiArg1, auiArg2, auiArg3, &apThis->k8, 8);
 	return apThis;
 }
-}   // namespace ns_Scaleform_Render_FileHeaderReader_8_ctor
 
 // @f4 0x142421190
 extern const unsigned char Scaleform_Render_PNG_MemoryBufferImage_vftable[]; // Scaleform::Render::PNG::MemoryBufferImage vftable // src: PDB 1.10.155
@@ -50,7 +48,6 @@ void* Scaleform_Render_PNG_MemoryBufferImage_ctor(void* pThis, int format, const
 }
 
 // @f4 0x1424211e0
-namespace ns_Scaleform_MemoryFile_ctor_String {
 struct MemoryFile;
 struct String;
 struct Object3;
@@ -94,7 +91,6 @@ void* Scaleform_MemoryFile_ctor_String(MemoryFile* apArg1, String* apArg2, void*
     apArg1->m28 = (((((Object3*)(0xfffffffffffffffc & ((unsigned __int64)(apArg2->pData))))->m0 & 0x7fffffffffffffff) != 0 && apArg3) && 0 < apArg4 ? 1 : 0);
     return apArg1;
 }
-}   // namespace ns_Scaleform_MemoryFile_ctor_String
 
 // @f4 0x142421280
 namespace ns_Scaleform_Render_PNG_PNGFileImageSource_ctor {
@@ -655,7 +651,6 @@ int Scaleform_Render_PNG_PNGFileImageSource_GetMipmapCount()
 }
 
 // @f4 0x1424220b0
-namespace ns_Scaleform_Render_FileHeaderReaderImpl_GetPtr {
 struct FileHeaderReaderImpl
 {
     uint64_t pHeader; // 0x00
@@ -667,7 +662,6 @@ uint64_t FileHeaderReaderImpl::GetPtr() const
 {
     return pHeader;
 }
-}   // namespace ns_Scaleform_Render_FileHeaderReaderImpl_GetPtr
 
 // @f4 0x1424220c0
 // src: REASONED copies the observed fields in order.

@@ -510,7 +510,6 @@ void DataReader::NiStreamLoadEnum_NiPSysBombModifier_DecayType(uint32_t* value)
 }
 
 // @f4 0x141c6b440
-namespace ns_NiStreamLoadEnum_NiPSysBombModifier_SymmType {
 // A data stream that reads through a virtual function and tracks its position.
 struct Stream {
     virtual void Unknown00();
@@ -536,7 +535,6 @@ void Reader::NiStreamLoadEnum_NiPSysBombModifier_SymmType(void* value)
     Stream* source = stream;
     source->position += source->Read(value, 4);
 }
-}   // namespace ns_NiStreamLoadEnum_NiPSysBombModifier_SymmType
 
 // @f4 0x141c6b470
 namespace ns_NiStreamSaveEnum_NiPSysBombModifier_DecayType {

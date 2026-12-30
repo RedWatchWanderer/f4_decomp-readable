@@ -1109,14 +1109,12 @@ void SmallArrayArray::DestroyItems(uint32_t index, uint32_t count)
 }   // namespace ns_BSTArray_DestructItems_SubgraphHandle
 
 // @f4 0x1400d97d0
-namespace ns_MagicCaster_FinishCastImpl {
 class MagicCaster;
 
 // src: RTTI slot 8. FinishCastImpl is inferred from the corresponding casting hooks.
 extern "C" void MagicCaster_FinishCastImpl(MagicCaster*)
 {
 }
-}   // namespace ns_MagicCaster_FinishCastImpl
 
 // @f4 0x1400d97e0
 namespace ns_BSFadeNode_ForceFadeOut {
@@ -2664,12 +2662,10 @@ void AITimeStampArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t
 }   // namespace ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1400dab80
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSMagicShaderParticles {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSMagicShaderParticles()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSMagicShaderParticles
 
 // @f4 0x1400dab90
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSActionData {
@@ -2916,7 +2912,6 @@ void DispatchIndexedEmbeddedTask(void* owner, int32_t index)
 }   // namespace ns_TESRace_QBehaviorGraph
 
 // @f4 0x1400dad40
-namespace ns_BSTSmallArrayHeapAllocator_40_QBuffer {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
 public:
@@ -2934,7 +2929,6 @@ void* Cls::BSTSmallArrayHeapAllocator_40_QBuffer()
     }
     return f08;
 }
-}   // namespace ns_BSTSmallArrayHeapAllocator_40_QBuffer
 
 // @f4 0x1400dad60
 namespace ns_BSTHashMapBase_QContainsKey_BGSMaterialType {

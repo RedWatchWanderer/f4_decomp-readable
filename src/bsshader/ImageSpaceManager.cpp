@@ -18554,7 +18554,6 @@ BSGraphics::ConstantGroup& BSGraphics::GetConstantGroup(
 }   // namespace ns_BSGraphics_GetConstantGroup
 
 // @f4 0x142801f10
-namespace ns_BSLight_GetDynamicPosition {
 struct Object {
     char pad00[0x90];
     __m128 value;  // 90
@@ -18566,7 +18565,6 @@ __m128* BSLight_GetDynamicPosition(Object* object, __m128* result)
     *result = object->value;
     return result;
 }
-}   // namespace ns_BSLight_GetDynamicPosition
 
 // @f4 0x142801f20
 namespace ns_BSImagespaceShaderAlphaBlend_GetImagespaceFXMacros {
@@ -19894,9 +19892,7 @@ void* BSImagespaceShaderFXAA_GetImagespaceFXMacros(BSImagespaceShaderFXAA* self,
 }   // namespace ns_BSImagespaceShaderFXAA_GetImagespaceFXMacros
 
 // @f4 0x142802c40
-namespace ns_BSImagespaceShaderFullScreenColor_GetImagespaceFXMacros {
 void* BSImagespaceShaderFullScreenColor_GetImagespaceFXMacros(BSImagespaceShaderFullScreenColor* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSImagespaceShaderFullScreenColor_GetImagespaceFXMacros
 
 // @f4 0x142802c50
 namespace ns_BSImagespaceShaderGammaCorrect_GetImagespaceFXMacros {

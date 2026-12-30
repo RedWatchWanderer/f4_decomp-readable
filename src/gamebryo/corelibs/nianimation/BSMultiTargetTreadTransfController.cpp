@@ -250,7 +250,6 @@ void BSMultiTargetTreadTransfController_dtor(BSMultiTargetTreadTransfController*
 }   // namespace ns_BSMultiTargetTreadTransfController_dtor
 
 // @f4 0x141c1aac0
-namespace ns_BSMultiTargetTreadTransfController_GetBlendInterpolator {
 
 
 BSBlendTreadTransfInterpolator* BSMultiTargetTreadTransfController_GetBlendInterpolator(BSMultiTargetTreadTransfController* table, uint16_t index)
@@ -258,7 +257,6 @@ BSBlendTreadTransfInterpolator* BSMultiTargetTreadTransfController_GetBlendInter
     uint64_t scaled = (uint64_t)index * 5;
     return (BSBlendTreadTransfInterpolator*)((uint8_t*)table->BlendInterpsA + scaled * 16);
 }
-}   // namespace ns_BSMultiTargetTreadTransfController_GetBlendInterpolator
 
 // @f4 0x141c1aae0
 uint64_t BSMultiTargetTreadTransfController_GetInterpolatorTarget(uint64_t self, uint64_t ausIndex)
@@ -603,7 +601,6 @@ uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_
 }   // namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorIndexFx
 
 // @f4 0x141c1b080
-namespace ns_BSMultiTargetTreadTransfController_GetInterpolator {
 
 
 NiInterpolator* BSMultiTargetTreadTransfController_GetInterpolator(const BSMultiTargetTreadTransfController* table, uint16_t index)
@@ -611,7 +608,6 @@ NiInterpolator* BSMultiTargetTreadTransfController_GetInterpolator(const BSMulti
     uint64_t scaled = (uint64_t)index * 5;
     return (NiInterpolator*)((uint8_t*)table->BlendInterpsA + scaled * 16);
 }
-}   // namespace ns_BSMultiTargetTreadTransfController_GetInterpolator
 
 // @f4 0x141c1b0a0
 // Does nothing (an empty override or callback).
@@ -719,7 +715,6 @@ void UpdateInterpolators(BSMultiTargetTreadTransfController* controller, float t
 }   // namespace ns_BSMultiTargetTreadTransfController_GuaranteeTimeRange
 
 // @f4 0x141c1b130
-namespace ns_BSMultiTargetTreadTransfController_CreateBlendInterpolator {
 
 
 NiBlendInterpolator* BSMultiTargetTreadTransfController_CreateBlendInterpolator(const BSMultiTargetTreadTransfController* table, uint16_t index)
@@ -727,7 +722,6 @@ NiBlendInterpolator* BSMultiTargetTreadTransfController_CreateBlendInterpolator(
     uint64_t scaled = (uint64_t)index * 5;
     return (NiBlendInterpolator*)((uint8_t*)table->BlendInterpsA + scaled * 16);
 }
-}   // namespace ns_BSMultiTargetTreadTransfController_CreateBlendInterpolator
 
 // @f4 0x141c1b150
 // Does nothing (an empty override or callback).

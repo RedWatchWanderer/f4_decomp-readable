@@ -9519,7 +9519,6 @@ DispatchObject* BSScript_ISavePatcherInterface_ctor(DispatchObject* self)
 }   // namespace ns_BSScript_ISavePatcherInterface_ctor
 
 // @f4 0x14137da20
-namespace ns_BSScript_IStackCallbackFunctor_ctor {
 extern void* BSScript_IStackCallbackFunctor_vftable[];
 
 void** BSScript_IStackCallbackFunctor_ctor(void** apThis)
@@ -9528,7 +9527,6 @@ void** BSScript_IStackCallbackFunctor_ctor(void** apThis)
 	*apThis = BSScript_IStackCallbackFunctor_vftable;
 	return apThis;
 }
-}   // namespace ns_BSScript_IStackCallbackFunctor_ctor
 
 // @f4 0x14137da40
 namespace ns_BSScript_IStackCallbackSaveInterface_ctor {
@@ -15081,13 +15079,11 @@ bool EventCallbackAdapter::EventCallbackAdapter_HasCallback()
 }   // namespace ns_EventCallbackAdapter_HasCallback
 
 // @f4 0x1413822c0
-namespace ns_LatentCallback_HasCallback {
 // Always true (a trivial override).
 bool LatentCallback_HasCallback()
 {
     return true;
 }
-}   // namespace ns_LatentCallback_HasCallback
 
 // @f4 0x1413822d0
 namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSScript_BGSGameVM {

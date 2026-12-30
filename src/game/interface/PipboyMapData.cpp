@@ -1199,7 +1199,6 @@ BSEventNotifyControl PipboyMapData::PipboyMapData_ProcessEvent_LocationMarkerArr
 }   // namespace ns_PipboyMapData_ProcessEvent_LocationMarkerArrayUpdate
 
 // @f4 0x140c24930
-namespace ns_PipboyMapData_ProcessEvent_LocalMapCameraUpdate {
 void PipboyMapData_UpdateLocalMapExtents(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -1208,7 +1207,6 @@ uint32_t PipboyMapData_ProcessEvent_LocalMapCameraUpdate(char* self)
     PipboyMapData_UpdateLocalMapExtents((self - 0xD0));
     return 0;
 }
-}   // namespace ns_PipboyMapData_ProcessEvent_LocalMapCameraUpdate
 
 // @f4 0x140c24950
 namespace ns_PipboyMapData_ProcessEvent_TESLocationClearedEvent {

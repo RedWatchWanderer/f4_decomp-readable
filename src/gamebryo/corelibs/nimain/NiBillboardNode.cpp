@@ -449,7 +449,6 @@ void NiBillboardNode::UpdateWorldData(NiUpdateData* apData)
 }   // namespace ns_NiBillboardNode_UpdateWorldData
 
 // @f4 0x141bb8e20
-namespace ns_NiBillboardNode_OnVisible {
 struct NiCullingProcess;
 
 struct NiCullingProcess
@@ -471,7 +470,6 @@ void NiBillboardNode_OnVisible(unsigned __int64 auiArg0, NiCullingProcess& apArg
 	}
 	NiNode_OnVisible(auiArg0, &apArg1);
 }
-}   // namespace ns_NiBillboardNode_OnVisible
 
 // @f4 0x141bb8e70
 struct Stream

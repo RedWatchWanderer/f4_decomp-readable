@@ -921,7 +921,6 @@ int BSTArray_ForEach_lambda_03967178(ObjList* list, Bounds** accum)
 }   // namespace ns_BSTArray_ForEach_lambda_03967178
 
 // @f4 0x14005d240
-namespace ns_BSTArray_ForEach_lambda_c751aa84 {
 class BSTArray_ForEach_lambda_c751aa84Target;
 
 class Element
@@ -998,7 +997,6 @@ uint32_t BSTArray_ForEach_lambda_c751aa84(ObjectArray* object)
     }
     return 1;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_c751aa84
 
 // @f4 0x14005d2a0
 namespace ns_BSTArray_ForEach_lambda_d499f39c {
@@ -2477,7 +2475,6 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 }   // namespace ns_hknpConstraintCinfo_dtor
 
 // @f4 0x14005e9b0
-namespace ns_hknpHeightFieldShape_dtor {
 extern "C" {
     void hknpMinMaxQuadTree_dtor(void* a);
     void hknpSparseCompactMap_unsigned_short_dtor(void* a);
@@ -2489,7 +2486,6 @@ void* hknpHeightFieldShape_dtor(char* self)
     hknpSparseCompactMap_unsigned_short_dtor(self + 0x30);
     return hknpShape_dtor(self);
 }
-}   // namespace ns_hknpHeightFieldShape_dtor
 
 // @f4 0x14005e9e0
 namespace ns_hknpMinMaxQuadTree_dtor {
@@ -3267,7 +3263,6 @@ void NiQuaternion::FromAngleAxisX(float angle)
 }   // namespace ns_NiQuaternion_FromAngleAxisX
 
 // @f4 0x14005f580
-namespace ns_NiSinCos {
 // src: PC_PDB_2019 0x14005f580 (function name)
 // src: PDB 1.10.155 (parameter names)
 void NiSinCos(float fRadians, float& fSin, float& fCos)
@@ -3275,7 +3270,6 @@ void NiSinCos(float fRadians, float& fSin, float& fCos)
     fSin = sinf(fRadians);
     fCos = cosf(fRadians);
 }
-}   // namespace ns_NiSinCos
 
 // @f4 0x14005f600
 struct RefTarget

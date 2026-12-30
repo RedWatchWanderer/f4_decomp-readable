@@ -73,7 +73,6 @@ void NiFloatExtraDataController_LinkObject(void)
 }
 
 // @f4 0x141c258b0
-namespace ns_NiFloatExtraDataController_RegisterStreamables {
 void NiExtraDataController_RegisterStreamables();
 
 void NiFloatExtraDataController_RegisterStreamables(void)
@@ -81,7 +80,6 @@ void NiFloatExtraDataController_RegisterStreamables(void)
     NiExtraDataController_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiFloatExtraDataController_RegisterStreamables
 
 // @f4 0x141c258c0
 void NiExtraDataController_SaveBinary();

@@ -172,7 +172,6 @@ uint64_t NiPoint3_SaveBinary(uint64_t self, uint64_t stream)
 }
 
 // @f4 0x141b8fd30
-namespace ns_NiBinaryStreamSave_float {
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -219,7 +218,6 @@ void NiBinaryStreamSave<float>(NiBinaryStream& stream, float* values, uint32_t c
     uint32_t elementSize = sizeof(float);
     stream.Write(values, count * elementSize);
 }
-}   // namespace ns_NiBinaryStreamSave_float
 
 // @f4 0x141b8fd60
 struct SubObject

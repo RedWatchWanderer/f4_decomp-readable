@@ -147,7 +147,6 @@ void BSNiLinesConstructor_dtor(BSNiLinesConstructor* apArg1)
 }   // namespace ns_BSNiLinesConstructor_dtor
 
 // @f4 0x141d03700
-namespace ns_BSNiLinesConstructor_AddLine {
 
 
 void BSNiLinesConstructor_Flush(BSNiLinesConstructor* aThis);  // src: PDB 1.10.155 (BSNiLinesConstructor::Flush)
@@ -181,7 +180,6 @@ void BSNiLinesConstructor_AddLine(BSNiLinesConstructor* aThis, const NiPoint3* a
 
     aThis->uiVertexCount += 2;
 }
-}   // namespace ns_BSNiLinesConstructor_AddLine
 
 // @f4 0x141d03800
 

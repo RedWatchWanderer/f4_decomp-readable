@@ -17233,7 +17233,6 @@ bool NiObject::CompareSubGraphIdleRootDataByID(const NiObject* other)
 }   // namespace ns_CompareSubGraphIdleRootDataByID
 
 // @f4 0x140e86170
-namespace ns_AIProcess_MiddleHigh_lambda_b16b6260_operator_call {
 struct TargetStruct
 {
     uint8_t unk00[0x10];
@@ -17250,7 +17249,6 @@ extern "C" bool AIProcess_MiddleHigh_lambda_b16b6260_operator_call(void* rcx, Ta
 
     return false;
 }
-}   // namespace ns_AIProcess_MiddleHigh_lambda_b16b6260_operator_call
 
 // @f4 0x140e86190
 namespace ns_AIProcess_MiddleHigh_lambda_b16b6260_helper_func_cdecl {
@@ -17560,7 +17558,6 @@ void DoKnockAction(void* arg)
 }   // namespace ns_DoKnockAction
 
 // @f4 0x140e86740
-namespace ns_SetupKnockOutCharController {
 extern "C" void* Actor_GetCharController();
 extern "C" void bhkCharacterController_UpdateState(void* self);
 extern "C" uint32_t hknpCharacterContext_getState(void* self);
@@ -17607,7 +17604,6 @@ extern "C" void SetupKnockOutCharController()
     void** vtbl2 = *reinterpret_cast<void***>(res);
     reinterpret_cast<void(*)(void*, void*)>(vtbl2[9])(res, self);
 }
-}   // namespace ns_SetupKnockOutCharController
 
 // @f4 0x140e86f60
 namespace ns_AIProcess_MiddleHigh_lambda_2811bfb7_operator_call {

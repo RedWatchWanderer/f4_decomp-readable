@@ -6517,7 +6517,6 @@ int BSTHashMapBase_QSize_BGSMod(const int* bounds)
 }
 
 // @f4 0x1402f6fc0
-namespace ns_BSTScatterTableBase_QSizeImpl_BGSMod {
 struct Record
 {
     unsigned int unk00;
@@ -6528,7 +6527,6 @@ unsigned int BSTScatterTableBase_QSizeImpl_BGSMod(const Record* record)
 {
     return record->unk04 - record->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_BGSMod
 
 // @f4 0x1402f6fd0
 // src: reasoned name

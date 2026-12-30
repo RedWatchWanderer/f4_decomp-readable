@@ -1564,7 +1564,6 @@ CombatBehaviorStack::Handle CombatBehaviorStack::Allocate<CombatBehaviorAcquireR
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAcquireResource
 
 // @f4 0x140883a50
-namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAcquireResource_CombatBehaviorMovementRequest {
 // Appends a 0x18-byte record to the byte buffer: makes room (CombatBehaviorStack_CheckBuffer), returns a reference (buffer, offset) to
 // the new record and constructs it in place from `source` and `value` (CombatBehaviorAcquireResource_ctor_BSFixedString with a trailing 0, skipped for
 // a null address like a placement new). Real names unknown.
@@ -1609,7 +1608,6 @@ RecordRef ByteBuffer::Append(Source* source, const uint32_t& value)
         record->CombatBehaviorAcquireResource_ctor_BSFixedString(source, value, 0);
     return ref;
 }
-}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAcquireResource_CombatBehaviorMovementRequest
 
 // @f4 0x140883ad0
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextMovementRequest {
@@ -4154,7 +4152,6 @@ CombatObjectBase* BSTDerivedCreator<CombatMovementRequestFollowActor, CombatObje
 }   // namespace ns_BSTDerivedCreator_Create_CombatMovementRequestFollowActor
 
 // @f4 0x140885960
-namespace ns_BSTDerivedCreator_Destroy_CombatMovementRequestFollowActor {
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_Destroy_CombatMovementRequestFollowActor(DeletableObject* object) const;
@@ -4164,7 +4161,6 @@ void ObjectDeleter::BSTDerivedCreator_Destroy_CombatMovementRequestFollowActor(D
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatMovementRequestFollowActor
 
 // @f4 0x140885980
 namespace ns_CombatBehaviorContext_CombatBehaviorContextMovementRequest_Enter {
@@ -5731,14 +5727,12 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Validate(voi
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Validate
 
 // @f4 0x140886e00
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Validate {
 extern void CombatBehaviorAction_Validate(void* value);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Validate(void*, void* value)
 {
     CombatBehaviorAction_Validate(value);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Validate
 
 // @f4 0x140886e10
 extern void CombatBehaviorBranch_Validate(void* value);

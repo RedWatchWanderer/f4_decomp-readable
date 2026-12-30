@@ -12433,7 +12433,6 @@ void Object::MovementControllerAIAdapter_operator_call()
 }   // namespace ns_MovementControllerAIAdapter_operator_call
 
 // @f4 0x140f193f0
-namespace ns_PopMatchingEffectsFunctor_operator_call {
 struct Cls {
     void* vtable;
 };
@@ -12452,7 +12451,6 @@ extern "C" int PopMatchingEffectsFunctor_operator_call(Cls* self, Cls* other)
     }
     return 1;
 }
-}   // namespace ns_PopMatchingEffectsFunctor_operator_call
 
 // @f4 0x140f19540
 namespace ns_PushMatchingEffectsFunctor_operator_call {

@@ -3748,7 +3748,6 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_bhkPhysicsSystem(Output* output, S
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_bhkPhysicsSystem
 
 // @f4 0x140f9f740
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760_Allocate {
 struct Obj {
     char m_pad_0x0[0x8];
     void* m_value;
@@ -3756,7 +3755,6 @@ struct Obj {
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
 void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760_Allocate(Obj* self, int b, int c) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, b, c, 1760); }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760_Allocate
 
 // @f4 0x140f9f750
 namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkPhysicsSystem {

@@ -289,7 +289,6 @@ void BGSSceneAction::ClearData() {
 }   // namespace ns_BGSSceneAction_ClearData
 
 // @f4 0x140597760
-namespace ns_BGSSceneAction_Copy {
 struct Arg1;
 
 struct Arg1
@@ -310,7 +309,6 @@ void BGSSceneAction_Copy(BGSSceneAction* apThis, Arg1* apArg1)
 	unsigned int u102 = apArg1->u10;
 	apThis->iFlags = u102;
 }
-}   // namespace ns_BGSSceneAction_Copy
 
 // @f4 0x140597790
 namespace ns_BGSSceneAction_QIsLooping {

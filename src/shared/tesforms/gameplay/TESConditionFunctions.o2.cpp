@@ -1275,7 +1275,6 @@ int32_t AIProcess_ForEachEquippedItem_lambda_b1f4adc9(EntryOwner* owner, uint8_t
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_b1f4adc9
 
 // @f4 0x1404dc850
-namespace ns_AIProcess_ForEachEquippedWeapon_lambda_092a8db5 {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_1d513bb3(void* process, uint8_t listId, const void** callbackSlot);
 
@@ -1285,7 +1284,6 @@ int AIProcess_ForEachEquippedWeapon_lambda_092a8db5(void* process, const void* c
     const void* slot = callback;
     return AIProcess_ForEachEquippedItem_lambda_1d513bb3(process, 0x2b, &slot);
 }
-}   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_092a8db5
 
 // @f4 0x1404dc870
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_4e813d3c {
@@ -3331,7 +3329,6 @@ void BSScript_TypeInfo_MakeNone(uint64_t* p)
 }   // namespace ns_BSScript_TypeInfo_MakeNone
 
 // @f4 0x1404de780
-namespace ns_ActionInput_QActionData {
 struct ActionInput {
     uint64_t unk00;
     uint64_t spRef;
@@ -3345,7 +3342,6 @@ struct ActionInput {
 void* ActionInput::QActionData() {
     return &unk24;
 }
-}   // namespace ns_ActionInput_QActionData
 
 // @f4 0x1404de790
 namespace ns_BGSRelationship_QAssociationType {
@@ -3982,7 +3978,6 @@ bool TESObjectWEAP::TESObjectWEAP_QHoldInputToPower(const InstanceData* other) c
 }   // namespace ns_TESObjectWEAP_QHoldInputToPower
 
 // @f4 0x1404de8e0
-namespace ns_TESCameraState_QID {
 // Stand-in for the pointed-to type until include/ defines it.
 struct TESCameraState {
     uint8_t unknown0[32];
@@ -3992,7 +3987,6 @@ struct TESCameraState {
 
 // Reads the value through argument 1.
 int TESCameraState::QID() { return uiID; }
-}   // namespace ns_TESCameraState_QID
 
 // @f4 0x1404de8f0
 namespace ns_BSTSingletonSDM_CombatManager_BSTSingletonSDMOpStaticBuffer_QInstance {
@@ -4509,12 +4503,10 @@ unsigned char Actor::QProtected() const
 }   // namespace ns_Actor_QProtected
 
 // @f4 0x1404dea50
-namespace ns_PipboyManager_QRadioController {
     struct PipboyManager { char m_pad[1];
     PipboyManager* QRadioController();
 };
 PipboyManager* PipboyManager::QRadioController() { return (PipboyManager*)((char*)this + 0x1ac); }
-}   // namespace ns_PipboyManager_QRadioController
 
 // @f4 0x1404dea60
 
@@ -5146,10 +5138,8 @@ void std_Func_impl_Do_call_lambda_f95be250(void* rcx, void* rdx)
 void* std_Callable_base_lambda_f95be250_0_Get_TESConditionFunctions(void* self) { return self; }
 
 // @f4 0x1404ded90
-namespace ns_std_Callable_base_lambda_f95be250_0_Get_TESConditionFunctions_2 {
 // Returns the object itself.
 void* std_Callable_base_lambda_f95be250_0_Get_TESConditionFunctions_2(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_f95be250_0_Get_TESConditionFunctions_2
 
 // @f4 0x1404deda0
 namespace ns_std_Func_impl_Get_lambda_f95be250 {

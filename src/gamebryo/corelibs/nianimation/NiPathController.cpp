@@ -1575,7 +1575,6 @@ void NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathController(NiStream* objec
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathController
 
 // @f4 0x141c424d0
-namespace ns_NiStreamLoadEnum_NiPathController_BankDir {
 struct Stream
 {
 	virtual void F0();
@@ -1593,7 +1592,6 @@ void NiStreamLoadEnum_NiPathController_BankDir(char* apThis, void* apValue)
 	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
 	pStream->iPos += pStream->Read(apValue, 4);
 }
-}   // namespace ns_NiStreamLoadEnum_NiPathController_BankDir
 
 // @f4 0x141c42500
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathController {

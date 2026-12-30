@@ -444,7 +444,6 @@ void hkDisplaySerializeOStream::writeDisplayGeometry(hkDisplayGeometry* dg) {
 }   // namespace ns_hkDisplaySerializeOStream_writeDisplayGeometry
 
 // @f4 0x141a913d0
-namespace ns_hkDisplaySerializeOStream_writeHash {
 struct Object;
 
 struct Object
@@ -458,7 +457,6 @@ void hkDisplaySerializeOStream_writeHash(hkDisplaySerializeOStream* apArg1, Obje
 {
     hkOArchive_write64u(apArg1, apArg2->m0);
 }
-}   // namespace ns_hkDisplaySerializeOStream_writeHash
 
 // @f4 0x141a913e0
 namespace ns_hkDisplaySerializeOStream_writeAabb {

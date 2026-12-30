@@ -32,7 +32,6 @@ PairB220* SpellItem_lambda_3763db3e_ctor(PairB220* self, void* first, void* seco
 }   // namespace ns_SpellItem_lambda_3763db3e_ctor
 
 // @f4 0x14007d220
-namespace ns_SpellItem_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -55,7 +54,6 @@ bool HolderStub::SpellItem_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_SpellItem_lambda_3763db3e_operator_call
 
 // @f4 0x14007d260
 namespace ns_SpellItem_lambda_3917b636_ctor {
@@ -1024,7 +1022,6 @@ void SpellItem_SetDelivery(SpellItem* self, uint32_t value)
 }   // namespace ns_SpellItem_SetDelivery
 
 // @f4 0x14007d7b0
-namespace ns_SpellItem_GetAssociatedSkill {
 extern uint8_t *MagicItem_GetCostliestEffect(const void *spell, uint32_t effectKind,
                               uint32_t flags);
 
@@ -1049,7 +1046,6 @@ void *GetSpellEffectAssociation(const void *spell) {
   }
   return association;
 }
-}   // namespace ns_SpellItem_GetAssociatedSkill
 
 // @f4 0x14007d830
 namespace ns_SpellItem_AdjustCost {
@@ -1472,7 +1468,6 @@ struct Obj {
 float SpellItem_GetRange(Obj* self) { return self->m_value; }
 
 // @f4 0x14007daf0
-namespace ns_SpellItem_IsTwoHanded {
 struct VT { char pad[0x38]; void* (*fn)(void*, uint32_t); };
 bool SpellItem_IsTwoHanded(char* self)
 {
@@ -1481,7 +1476,6 @@ bool SpellItem_IsTwoHanded(char* self)
     void* r = vt->fn(o, 0);
     return r && (*(uint8_t*)((char*)r + 0x38) & 1);
 }
-}   // namespace ns_SpellItem_IsTwoHanded
 
 // @f4 0x14007db30
 namespace ns_SpellItem_InitFromChunk {
@@ -1694,14 +1688,12 @@ void ReadWidenedRecord(packed_record::Record* output, packed_record::Reader* rea
 }   // namespace ns_SpellItem_Data_LoadFrom
 
 // @f4 0x14007df00
-namespace ns_SpellItem_lambda_f66419c3_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* SpellItem_lambda_f66419c3_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_SpellItem_lambda_f66419c3_ctor
 
 // @f4 0x14007df10
 namespace ns_SpellItem_lambda_f66419c3_operator_call {
@@ -2510,7 +2502,6 @@ void init_DEG_1_SpellItem()
 }   // namespace ns_init_DEG_1_SpellItem
 
 // @f4 0x1429a5c90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SpellItem {
 extern unsigned char EmptyIdentifierSC_SpellItem[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2518,7 +2509,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SpellItem()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SpellItem, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SpellItem
 
 // @f4 0x1429a5ca0
 namespace ns_init_NukaColaSpell_DO {

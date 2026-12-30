@@ -3559,7 +3559,6 @@ Arg1* BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_end(Object* 
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_end
 
 // @f4 0x1406446b0
-namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_end {
 struct Cls {
     uint32_t flags;
     uint8_t unk04[4];
@@ -3583,7 +3582,6 @@ extern "C" void** BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_end(Cls* self
     *result = static_cast<uint8_t*>(target) + (static_cast<uint64_t>(count) << 2);
     return result;
 }
-}   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_end
 
 // @f4 0x1406446f0
 struct PagedBuffer

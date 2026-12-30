@@ -153,7 +153,6 @@ CombatSuppressiveFireBehavior::CombatSuppressiveFireBehavior(Actor* apSuppressor
 }   // namespace ns_CombatSuppressiveFireBehavior_ctor
 
 // @f4 0x1409b4ef0
-namespace ns_CombatSuppressiveFireBehavior_dtor {
 extern void* CombatSuppressiveFireBehavior_vftable[];
 void CombatSuppressiveFireBehavior_ClearSuppressor(void* apThis);
 void CombatObjectBase_dtor(void* apThis);
@@ -164,7 +163,6 @@ void CombatSuppressiveFireBehavior_dtor(void** apThis)
 	CombatSuppressiveFireBehavior_ClearSuppressor(apThis);
 	CombatObjectBase_dtor(apThis);
 }
-}   // namespace ns_CombatSuppressiveFireBehavior_dtor
 
 // @f4 0x1409b4f20
 namespace ns_CombatSuppressiveFireBehavior_ClearSuppressor {

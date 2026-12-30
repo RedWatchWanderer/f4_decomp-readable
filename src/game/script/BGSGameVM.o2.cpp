@@ -820,7 +820,6 @@ ScriptArrayCallbackImpl1* ThreadScrapFunction_f3f42e8e_Move(const ScriptArrayCal
 }   // namespace ns_std_Func_impl_Move_lambda_f3f42e8e
 
 // @f4 0x1413843d0
-namespace ns_std_Func_impl_Target_type_lambda_6d02d13e {
 // src: reasoned name
 
 extern unsigned char lambda_6d02d13e_RTTI_Type_Descriptor[];
@@ -829,7 +828,6 @@ void* std_Func_impl_Target_type_lambda_6d02d13e()
 {
     return lambda_6d02d13e_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_6d02d13e
 
 // @f4 0x1413843e0
 namespace ns_std_Func_impl_Target_type_lambda_f3f42e8e {
@@ -1020,7 +1018,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSGameVM
 
 // @f4 0x142ad5380
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSGameVM {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1033,7 +1030,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSGameVM
 
 // @f4 0x142ad53d0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameVM {

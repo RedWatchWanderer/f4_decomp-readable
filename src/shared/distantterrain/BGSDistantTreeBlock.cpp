@@ -507,7 +507,6 @@ void BGSDistantTreeBlock::OnLoadFinished()
 }   // namespace ns_BGSDistantTreeBlock_OnLoadFinished
 
 // @f4 0x1407b03a0
-namespace ns_BGSDistantTreeBlock_Detach {
 void BGSDistantTreeBlock_ClearTrees();
 
 void BGSDistantTreeBlock_Detach(void)
@@ -515,7 +514,6 @@ void BGSDistantTreeBlock_Detach(void)
     BGSDistantTreeBlock_ClearTrees();
     return;
 }
-}   // namespace ns_BGSDistantTreeBlock_Detach
 
 // @f4 0x1407b03b0
 namespace ns_BGSDistantTreeBlock_CompressInstance {
@@ -1706,7 +1704,6 @@ CacheWrapper::TEntry* CacheWrapper::AcquireImpl(
 }   // namespace ns_BSResource_REntryCache_Acquire_lambda_18b081fd
 
 // @f4 0x1407b1ff0
-namespace ns_BSTScatterTableKernel_GetAt_BGSDistantTreeBlock {
 struct TableEntry
 {
 	uint32_t key;
@@ -1747,7 +1744,6 @@ bool BSTScatterTableKernel_GetAt_BGSDistantTreeBlock(TableHeader* table, TableEn
 		*value = found->value;
 	return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSDistantTreeBlock
 
 // @f4 0x1407b2060
 namespace ns_BSTIntrusiveRBTree_Iterate_BGSDistantTreeBlock {
@@ -1881,7 +1877,6 @@ void NiBinaryStreamLoad_unsigned_int(NiBinaryStream* object, uint64_t value, uin
 }   // namespace ns_NiBinaryStreamLoad_unsigned_int
 
 // @f4 0x1407b2270
-namespace ns_NiBinaryStreamLoad_float {
 struct OutputStream
 {
     virtual void Reserved0();
@@ -1900,7 +1895,6 @@ void OutputStream::NiBinaryStreamLoad_float(const uint32_t* values, uint32_t cou
 {
     bytesWritten += WriteBytes(values, static_cast<size_t>(count) * sizeof(*values));
 }
-}   // namespace ns_NiBinaryStreamLoad_float
 
 // @f4 0x1407b2290
 namespace ns_NiBinaryStreamLoad_NiPointer_BSTriShape {
@@ -2207,7 +2201,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BGSDistantTreeBlock_BGSBttDB_1024_R
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BGSDistantTreeBlock_BGSBttDB_1024_RightLeft
 
 // @f4 0x1407b2680
-namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BGSDistantTreeBlock_BGSBttDB_1024_LeftRight {
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSDistantTreeBlock_BGSBttDB_1024_LeftRight(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -2276,7 +2269,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSDistantTreeBlock_BGSBttDB_1024_L
     l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
     return true;
 }
-}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BGSDistantTreeBlock_BGSBttDB_1024_LeftRight
 
 // @f4 0x1407b27d0
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BGSDistantTreeBlock_BGSBttDB_1024_RightLeft {
@@ -2351,7 +2343,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSDistantTreeBlock_BGSBttDB_1024_R
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BGSDistantTreeBlock_BGSBttDB_1024_RightLeft
 
 // @f4 0x1407b2920
-namespace ns_BSTIntrusiveRBTree_Rotate_BGSDistantTreeBlock_BGSBttDB_1024_LeftRight {
 struct TaggedTreeNode {
     uintptr_t unknown00;
     uintptr_t unknown08;
@@ -2389,7 +2380,6 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
     pivot->parentAndColor &= colorMask;
     pivot->parentAndColor |= reinterpret_cast<uintptr_t>(parent);
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_BGSDistantTreeBlock_BGSBttDB_1024_LeftRight
 
 // @f4 0x1407b2990
 namespace ns_BSTIntrusiveRBTree_Rotate_BGSDistantTreeBlock_BGSBttDB_1024_RightLeft {
@@ -2855,7 +2845,6 @@ EntryDBBase::EntryDBBase()
 }   // namespace ns_BSResource_EntryDBBase_ctor_BGSBttDB
 
 // @f4 0x1407b3300
-namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BGSDistantTreeBlock {
 void BSTLocklessQueue_ObjQueueBase_ctor_BGSDistantTreeBlock(void* apThis);
 
 void* BSTLocklessQueue_ObjMultiProdCons_ctor_BGSDistantTreeBlock(void* apThis)
@@ -2863,7 +2852,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_BGSDistantTreeBlock(void* apThis)
 	BSTLocklessQueue_ObjQueueBase_ctor_BGSDistantTreeBlock(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BGSDistantTreeBlock
 
 // @f4 0x1407b3320
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BGSDistantTreeBlock {
@@ -3639,7 +3627,6 @@ void TreeGroup::BGSDistantTreeBlock_TreeGroup_dtor() throw()
 }   // namespace ns_BGSDistantTreeBlock_TreeGroup_dtor
 
 // @f4 0x1407b3fe0
-namespace ns_NiPointer_BSMultiStreamInstanceTriShape_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -3673,7 +3660,6 @@ RefCell42a* NiPointer_BSMultiStreamInstanceTriShape_operator_assign(RefCell42a* 
 
     return self;
 }
-}   // namespace ns_NiPointer_BSMultiStreamInstanceTriShape_operator_assign
 
 // @f4 0x1407b4020
 namespace ns_BSResource_RHandleType_operator_assign_BGSDistantTreeBlock {
@@ -4109,7 +4095,6 @@ PoolNode* NodePool::Take(PoolNode* node, PoolInfo& out)
 }   // namespace ns_BSResource_Streamer_AcquireEntry_BGSDistantTreeBlock
 
 // @f4 0x1407b4640
-namespace ns_BSResource_REntryCache_AcquireIfExist_BGSDistantTreeBlock {
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
@@ -4154,7 +4139,6 @@ void Lock::WithReadLock(void* arg) {
     BSResource_REntryCache_AcquireIfExistImpl_BGSDistantTreeBlock(this, arg);
     _InterlockedDecrement(&lock.v);
 }
-}   // namespace ns_BSResource_REntryCache_AcquireIfExist_BGSDistantTreeBlock
 
 // @f4 0x1407b46f0
 namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BGSDistantTreeBlock {
@@ -4584,7 +4568,6 @@ void* BSTScatterTableHeapAllocator_Allocate_TreeGroup(ArrayAllocator*, uint32_t 
 }
 
 // @f4 0x1407b4cc0
-namespace ns_BSTObjectArena_Begin_BGSDistantTreeBlock {
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -4612,7 +4595,6 @@ Cursor* BSTObjectArena_Begin_BGSDistantTreeBlock(Container* container, Cursor* r
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_Begin_BGSDistantTreeBlock
 
 // @f4 0x1407b4d30
 namespace ns_BSResource_EntryDBBase_CallFactoryCreate_BGSBttDB {
@@ -5644,7 +5626,6 @@ void BSResource_EntryDBBGSBttDB_DBTraitsSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSBttDB
 
 // @f4 0x1407b5f30
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantTreeBlock {
 struct RingQueueCursor {
     __declspec(align(128)) volatile long sequence;
 };
@@ -5688,7 +5669,6 @@ void* PopPointerRingQueue(PointerRingQueue* queue)
 
     return nullptr;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantTreeBlock
 
 // @f4 0x1407b5ff0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_InstanceData {
@@ -5723,12 +5703,10 @@ void* BSTObjectArena_PageEnd_BGSDistantTreeBlock(void* rcx)
 }   // namespace ns_BSTObjectArena_PageEnd_BGSDistantTreeBlock
 
 // @f4 0x1407b6030
-namespace ns_BSTObjectArena_PageEndT_BGSDistantTreeBlock {
 void* BSTObjectArena_PageEndT_BGSDistantTreeBlock(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x400);
 }
-}   // namespace ns_BSTObjectArena_PageEndT_BGSDistantTreeBlock
 
 // @f4 0x1407b6040
 namespace ns_BSResource_EntryQueue_Pop_BGSDistantTreeBlock {
@@ -7653,7 +7631,6 @@ void init_BGSBttDB_BttID()
 }   // namespace ns_init_BGSBttDB_BttID
 
 // @f4 0x142a67210
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSDistantTreeBlock {
 extern unsigned char EmptyIdentifierSC_BGSDistantTreeBlock[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -7661,7 +7638,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSDistantTreeBlock()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSDistantTreeBlock, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSDistantTreeBlock
 
 // @f4 0x142bbe890
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDistantTreeBlock {

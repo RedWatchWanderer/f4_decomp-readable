@@ -2151,7 +2151,6 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_AnimationS
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_AnimationStanceDataHelperSingleton_QBuffer
 
 // @f4 0x1416ad510
-namespace ns_BSTHashMapBase_QContainsKey_IAnimationStanceData {
 struct Object;
 
 struct Object
@@ -2166,7 +2165,6 @@ void BSTHashMapBase_QContainsKey_IAnimationStanceData(Object* apArg1)
 {
     BSTScatterTableBase_QContainsKeyImpl_IAnimationStanceData(&apArg1->m8);
 }
-}   // namespace ns_BSTHashMapBase_QContainsKey_IAnimationStanceData
 
 // @f4 0x1416ad520
 namespace ns_BSTScatterTableKernel_QContainsKey_IAnimationStanceData {

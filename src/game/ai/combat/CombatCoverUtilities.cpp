@@ -19443,7 +19443,6 @@ void BSTDerivedCreator_CombatCoverLocation_CombatObjectBase_Destroy(void*, Comba
 
 // @f4 0x14101dd10
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatCoverSearch_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -19454,7 +19453,6 @@ void BSTDerivedCreator_CombatCoverSearch_CombatObjectBase_Destroy(void*, CombatO
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatCoverSearch_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14101dd30

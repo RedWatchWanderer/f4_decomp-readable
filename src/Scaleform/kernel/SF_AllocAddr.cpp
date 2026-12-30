@@ -8,7 +8,6 @@
 #include "shared/Pointer.h"
 
 // @f4 0x14243e420
-namespace ns_Scaleform_List_Scaleform_AllocAddrNode_Scaleform_AllocAddrNode_ctor {
 struct Object
 {
     Object* Scaleform_List_Scaleform_AllocAddrNode_Scaleform_AllocAddrNode_ctor();
@@ -24,7 +23,6 @@ Object* Object::Scaleform_List_Scaleform_AllocAddrNode_Scaleform_AllocAddrNode_c
     prev = this;
     return this;
 }
-}   // namespace ns_Scaleform_List_Scaleform_AllocAddrNode_Scaleform_AllocAddrNode_ctor
 
 // @f4 0x14243e430
 Pointer* Scaleform_RadixTree_ctor_AllocAddrNode_AllocAddr_AddrAccessor(Pointer* ptr)

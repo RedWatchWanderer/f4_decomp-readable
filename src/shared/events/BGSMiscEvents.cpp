@@ -867,7 +867,6 @@ Entry::Entry(Reference* reference, uint32_t k, void* d, void* e)
 }   // namespace ns_BGSJailEvent_ctor
 
 // @f4 0x1407e7b40
-namespace ns_BGSServedTime_ctor {
 struct BGSServedTime;
 
 struct BGSServedTime
@@ -886,7 +885,6 @@ BGSServedTime* BGSServedTime_ctor(BGSServedTime* apThis, unsigned int auiArg1, u
 	apThis->pLocation = auiArg3;
 	return apThis;
 }
-}   // namespace ns_BGSServedTime_ctor
 
 // @f4 0x1407e7b60
 // Private stand-in (Q5 debt): a two-pointer record.

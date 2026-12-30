@@ -141,7 +141,6 @@ void TextSnapshot::findText(int* result, long beginIndex, const ASString* textTo
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_findText
 
 // @f4 0x1423b4170
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_fontGet {
 // Stores the object held by the AS3 value at +0xe0 into the counted pointer `result`; when the value is an object
 // kind (10, or 12..15) without an object, the fallback object embedded at +0x68 of the current result's owner (+8) is
 // used instead. The new object is referenced before the old one is released (Scaleform_GFx_ASStringNode_ReleaseNode on the last release).
@@ -202,7 +201,6 @@ void Holder::GetObject(ObjectRef& result)
     else
         result = valueObject;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_fontGet
 
 // @f4 0x1423b41d0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_Font_fontNameGet {

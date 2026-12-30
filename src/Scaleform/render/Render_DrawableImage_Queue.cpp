@@ -1744,7 +1744,6 @@ void Scaleform_Render_DICommandQueue_OnNextCapture(void* apArg1, void* apArg2)
 }
 
 // @f4 0x1423f5dd0
-namespace ns_Scaleform_Render_ExecuteCommandsRTSceneManagement_OpenScene {
 struct ExecuteCommandsRTSceneManagement {
     void* hal;
     uint8_t SceneHandled;
@@ -1771,7 +1770,6 @@ extern "C" void Scaleform_Render_ExecuteCommandsRTSceneManagement_OpenScene(Exec
     }
     self->SceneHandled = 1;
 }
-}   // namespace ns_Scaleform_Render_ExecuteCommandsRTSceneManagement_OpenScene
 
 // @f4 0x1423f5e90
 namespace ns_Scaleform_Render_DICommandQueue_ExecuteCommand_WaitDoneAndReset {

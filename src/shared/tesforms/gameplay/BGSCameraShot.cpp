@@ -1241,7 +1241,6 @@ int BGSCameraShot_lambda_4fa4cba8_operator_call(TypeMatcher* matcher, Form** slo
 }   // namespace ns_BGSCameraShot_lambda_4fa4cba8_operator_call
 
 // @f4 0x1404a5aa0
-namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_GetRagdollPoseAABBFunctor {
 // IAnimationGraphManagerHolder_ForEachAnimationGraph_GetRagdollPoseAABBFunctor: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
 // gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPoseAABBFunctor, then drops the reference (deleting the result at zero).
 // src: reasoned (the shape of a smart pointer local; name unknown)
@@ -1277,7 +1276,6 @@ void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimation
         delete held;
     }
 }
-}   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_GetRagdollPoseAABBFunctor
 
 // @f4 0x1404a5af0
 namespace ns_ConcreteFormFactory_BGSCameraShot_99_ctor {

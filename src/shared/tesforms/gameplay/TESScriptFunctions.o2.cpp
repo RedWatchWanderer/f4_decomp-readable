@@ -675,13 +675,11 @@ uintptr_t Script_GetRealHoursPassedFunction(void*, void*, const void* input, voi
 }   // namespace ns_Script_GetRealHoursPassedFunction
 
 // @f4 0x1405038f0
-namespace ns_Script_AddAchievement {
 // Always true (a trivial override).
 bool Script_AddAchievement()
 {
     return true;
 }
-}   // namespace ns_Script_AddAchievement
 
 // @f4 0x140503900
 namespace ns_Script_SetRigidBodyMass {
@@ -801,13 +799,11 @@ bool Script_EssentailDeathReloadFunction(const SCRIPT_PARAMETER* parameters, con
 }   // namespace ns_Script_EssentailDeathReloadFunction
 
 // @f4 0x140503b10
-namespace ns_Script_BeginTrace {
 // Always true (a trivial override).
 bool Script_BeginTrace()
 {
     return true;
 }
-}   // namespace ns_Script_BeginTrace
 
 // @f4 0x140503b20
 namespace ns_Script_SetShowQuestItemsFunction {
@@ -912,7 +908,6 @@ bool Cmd_DuplicateNPCStats_Execute(const SCRIPT_PARAMETER* parameters, const cha
 }   // namespace ns_Script_DuplicateNPCStatsFunction
 
 // @f4 0x140503cd0
-namespace ns_Script_ResetHealthFunction {
 void Actor_RestoreFullHealthAndConditions(StringData* string);
 
 bool Script_ResetHealthFunction(void* apParameters, void* apCompiledParams, StringData* string)
@@ -925,7 +920,6 @@ bool Script_ResetHealthFunction(void* apParameters, void* apCompiledParams, Stri
     }
     return true;
 }
-}   // namespace ns_Script_ResetHealthFunction
 
 // @f4 0x140503da0
 namespace ns_Script_SetIgnoreFriendlyHitsFunction {
@@ -1248,22 +1242,18 @@ bool Script_SetSceneIsComplex(void* params,void* data,void* object,void* contain
 }   // namespace ns_Script_SetSceneIsComplex
 
 // @f4 0x140504640
-namespace ns_Script_StartMasterFileSeekData {
 // Always true (a trivial override).
 bool Script_StartMasterFileSeekData()
 {
     return true;
 }
-}   // namespace ns_Script_StartMasterFileSeekData
 
 // @f4 0x140504650
-namespace ns_Script_DumpMasterFileSeekData {
 // Always true (a trivial override).
 bool Script_DumpMasterFileSeekData()
 {
     return true;
 }
-}   // namespace ns_Script_DumpMasterFileSeekData
 
 // @f4 0x140504660
 namespace ns_Script_IsEssentialFunction {
@@ -2412,13 +2402,11 @@ unsigned char Script_SetImageSpace(unsigned __int64 auiArg0, unsigned __int64 au
 }   // namespace ns_Script_SetImageSpace
 
 // @f4 0x1405059c0
-namespace ns_Script_ShowCharGenMenu {
 // Always true (a trivial override).
 bool Script_ShowCharGenMenu()
 {
     return true;
 }
-}   // namespace ns_Script_ShowCharGenMenu
 
 // @f4 0x1405059d0
 namespace ns_Script_ShowLockpickMenu {
@@ -3167,13 +3155,11 @@ unsigned char Script_EvaluateSpellConditionsFunction(void*, void*, Arg2* apArg2)
 }   // namespace ns_Script_EvaluateSpellConditionsFunction
 
 // @f4 0x140506010
-namespace ns_Script_SendSherlockDebugPage {
 // Always true (a trivial override).
 bool Script_SendSherlockDebugPage()
 {
     return true;
 }
-}   // namespace ns_Script_SendSherlockDebugPage
 
 // @f4 0x140506020
 namespace ns_Script_PlaceLocationMarkerFunction {
@@ -3882,13 +3868,11 @@ bool Cmd_SetAudioMultithreading_Execute(const SCRIPT_PARAMETER* parameters, cons
 }   // namespace ns_Script_SetAudioMultiThreading
 
 // @f4 0x140506c70
-namespace ns_Script_ShowWarningFunction {
 // Always true (a trivial override).
 bool Script_ShowWarningFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ShowWarningFunction
 
 // @f4 0x140506c80
 namespace ns_Script_TriggerEnterFunction {
@@ -4118,13 +4102,11 @@ bool Cmd_SetBroadcastState_Execute(const SCRIPT_PARAMETER* parameters, const cha
 }   // namespace ns_Script_SetBroadcastState
 
 // @f4 0x140507010
-namespace ns_Script_GetBroadcastState {
 // Always true (a trivial override).
 bool Script_GetBroadcastState()
 {
     return true;
 }
-}   // namespace ns_Script_GetBroadcastState
 
 // @f4 0x140507020
 namespace ns_Script_StartRadioConversation {
@@ -4155,16 +4137,13 @@ bool Cmd_StartRadioConversation_Execute(const SCRIPT_PARAMETER* parameters, cons
 }   // namespace ns_Script_StartRadioConversation
 
 // @f4 0x140507080
-namespace ns_Script_ForceRadioStationUpdateFunction {
 // Always true (a trivial override).
 bool Script_ForceRadioStationUpdateFunction()
 {
     return true;
 }
-}   // namespace ns_Script_ForceRadioStationUpdateFunction
 
 // @f4 0x140507090
-namespace ns_Script_ExitGame {
 struct Script_ExitGame_State
 {
     uint8_t unk00[0x30];
@@ -4179,7 +4158,6 @@ bool Script_ExitGame()
     pPlayCredits->scale = 1.0f;
     return true;
 }
-}   // namespace ns_Script_ExitGame
 
 // @f4 0x1405070b0
 namespace ns_Script_GetInZoneFunction {
@@ -4421,7 +4399,6 @@ bool Cmd_ClearFactionPlayerEnemyFlag_Execute(const SCRIPT_PARAMETER* parameters,
 }   // namespace ns_Script_ClearFactionPlayerEnemyFunction
 
 // @f4 0x140507560
-namespace ns_Script_ClearActorsFactionsPlayerEnemyFunction {
 void Actor_RemoveEnemyFlagFromAllFactions(StringData* string);
 
 bool Script_ClearActorsFactionsPlayerEnemyFunction(void* apParameters, void* apCompiledParams, StringData* string)
@@ -4434,7 +4411,6 @@ bool Script_ClearActorsFactionsPlayerEnemyFunction(void* apParameters, void* apC
     }
     return true;
 }
-}   // namespace ns_Script_ClearActorsFactionsPlayerEnemyFunction
 
 // @f4 0x140507590
 namespace ns_Script_GetActorCrimePlayerEnemyFunction {
@@ -4601,7 +4577,6 @@ uintptr_t Script_GetDestructionStageFunction(void*, void*, const void* input, vo
 }   // namespace ns_Script_GetDestructionStageFunction
 
 // @f4 0x140507c80
-namespace ns_Script_ClearDestructionFunction {
 extern "C" {
     void BGSDestructibleObjectForm_ClearDestruction(void* param1);
 }
@@ -4610,7 +4585,6 @@ bool Script_ClearDestructionFunction(void* apParameters, void* apCompiledParams,
     BGSDestructibleObjectForm_ClearDestruction(apRefObject);
     return true;
 }
-}   // namespace ns_Script_ClearDestructionFunction
 
 // @f4 0x140507ca0
 namespace ns_Script_GetAggroRadiusViolatedFunction {
@@ -4860,13 +4834,11 @@ bool Cmd_GetIsUsedItemEquipType_Execute(const SCRIPT_PARAMETER* parameters, cons
 }   // namespace ns_Script_GetIsUsedItemEquipTypeFunction
 
 // @f4 0x140508090
-namespace ns_Script_GetPlayerName {
 // Always true (a trivial override).
 bool Script_GetPlayerName()
 {
     return true;
 }
-}   // namespace ns_Script_GetPlayerName
 
 // @f4 0x1405080a0
 namespace ns_Script_FireWeaponFunction {
@@ -7048,22 +7020,18 @@ bool Script::ShowQuestStagesFunction(const SCRIPT_PARAMETER* apParameters, const
 }   // namespace ns_Script_ShowQuestStagesFunction
 
 // @f4 0x140509f50
-namespace ns_Script_EvalActorTextures {
 // Always true (a trivial override).
 bool Script_EvalActorTextures()
 {
     return true;
 }
-}   // namespace ns_Script_EvalActorTextures
 
 // @f4 0x140509f60
-namespace ns_Script_DisableAllMinesFunction {
 // Always true (a trivial override).
 bool Script_DisableAllMinesFunction()
 {
     return true;
 }
-}   // namespace ns_Script_DisableAllMinesFunction
 
 // @f4 0x14050a180
 namespace ns_Script_ReceiveAnimEvent {
@@ -12060,22 +12028,18 @@ bool __fastcall Script_TanFunction(const SCRIPT_PARAMETER *apParameters, const c
 }   // namespace ns_Script_TanFunction
 
 // @f4 0x14050fe40
-namespace ns_Script_AutoDisplayObjectives {
 // Always true (a trivial override).
 bool Script_AutoDisplayObjectives()
 {
     return true;
 }
-}   // namespace ns_Script_AutoDisplayObjectives
 
 // @f4 0x14050fe50
-namespace ns_Script_KillQuestUpdates {
 // Always true (a trivial override).
 bool Script_KillQuestUpdates()
 {
     return true;
 }
-}   // namespace ns_Script_KillQuestUpdates
 
 // @f4 0x14050ffa0
 namespace ns_Script_HasKeywordFunction {
@@ -14044,7 +14008,6 @@ int TESScriptFunctions_lambda_3dd84184_operator_call(Target** slot)
 }   // namespace ns_TESScriptFunctions_lambda_3dd84184_operator_call
 
 // @f4 0x140512f10
-namespace ns_TESScriptFunctions_lambda_0d7cd8ed_operator_call {
 bool ActorUtils_ShouldRedressForObject(void*, void*);
 
 int TESScriptFunctions_lambda_0d7cd8ed_operator_call(void** apArg1, void** apArg2)
@@ -14052,7 +14015,6 @@ int TESScriptFunctions_lambda_0d7cd8ed_operator_call(void** apArg1, void** apArg
     bool equal = ActorUtils_ShouldRedressForObject(*(void**)*apArg1, *apArg2);
     return !equal;
 }
-}   // namespace ns_TESScriptFunctions_lambda_0d7cd8ed_operator_call
 
 // @f4 0x140512fc0
 namespace ns_SetRBMass {
@@ -14078,7 +14040,6 @@ extern "C" void SetRBMass(bhkNPCollisionObject* self, void* arg)
 }   // namespace ns_SetRBMass
 
 // @f4 0x140513040
-namespace ns_TESScriptFunctions_lambda_1262c53e_operator_call {
 extern "C" void BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_37e87303(void* a, void* b);
 
 struct Arg {
@@ -14106,7 +14067,6 @@ extern "C" int TESScriptFunctions_lambda_1262c53e_operator_call(void* self, Arg*
     BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_37e87303(&flags, &local);
     return 1;
 }
-}   // namespace ns_TESScriptFunctions_lambda_1262c53e_operator_call
 
 // @f4 0x1405130b0
 namespace ns_TESScriptFunctions_lambda_37e87303_operator_call {

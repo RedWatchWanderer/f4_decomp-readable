@@ -856,7 +856,6 @@ void* Scaleform_Render_RBGenericImpl_CacheData_GetDepthStencilBuffer(LinkedNodeE
 }
 
 // @f4 0x14233d7a0
-namespace ns_Scaleform_List_GetFirst_RBGenericImpl {
 struct Getter {
     void* f00;
     void* value08;
@@ -865,7 +864,6 @@ struct Getter {
 void* Scaleform_List_GetFirst_RBGenericImpl(Getter* self) {
     return self->value08;
 }
-}   // namespace ns_Scaleform_List_GetFirst_RBGenericImpl
 
 // @f4 0x14233d7b0
 namespace ns_Scaleform_List_GetLast_RBGenericImpl {

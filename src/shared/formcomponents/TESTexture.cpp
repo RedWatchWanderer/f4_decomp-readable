@@ -211,7 +211,6 @@ const char* TESTexture_GetAsNormalFile_2(StringHolder* holder, const char* path)
 }   // namespace ns_TESTexture_GetAsNormalFile_BSStringT_1_DynamicMemoryManagementPol_2
 
 // @f4 0x1401693d0
-namespace ns_TESTexture_GetAsNormalFile {
 // src: replaces the final extension with the texture suffix "_n.dds".
 void BuildNormalMapPath(const char* sourcePath, char* texturePath)
 {
@@ -221,7 +220,6 @@ void BuildNormalMapPath(const char* sourcePath, char* texturePath)
     if (extension)
         strcpy_s(extension, pathCapacity - (extension - texturePath), "_n.dds");
 }
-}   // namespace ns_TESTexture_GetAsNormalFile
 
 // @f4 0x140169430
 namespace ns_TESTexture_NormalFileToRegularFile {

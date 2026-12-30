@@ -128,7 +128,6 @@ int BGSTerminal_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused
 }
 
 // @f4 0x140306e80
-namespace ns_BGSTerminal_lambda_8070c6ed_operator_call {
 // Vtable of the allocator callback used by the owner below.  src: RTTI (vtable slot order)
 struct AllocatorCallback {
     virtual bool allocate(unsigned int count, unsigned int itemSize) = 0;
@@ -150,7 +149,6 @@ int BGSTerminal_lambda_8070c6ed_operator_call(Owner* self, void* unused, void* a
     }
     return 1;
 }
-}   // namespace ns_BGSTerminal_lambda_8070c6ed_operator_call
 
 // @f4 0x140306ec0
 namespace ns_BGSTerminal_BodyTextItem_ctor {

@@ -824,7 +824,6 @@ bool RobotModMenu::AddLooseModToModChoiceArray(BGSMod::Attachment::Mod* pmod, un
 }   // namespace ns_RobotModMenu_AddLooseModToModChoiceArray
 
 // @f4 0x140bacd40
-namespace ns_RobotModMenu_HandleEvent {
 class MouseMoveEvent;
 void BuildABot_InputHandler_HandleEvent(char*);
 extern char BuildABot_inputHandler_at_10[];
@@ -836,7 +835,6 @@ void RobotModMenu_HandleEvent(char* self, void* apEvent)
     char* value2 = *reinterpret_cast<char**>((self + 0x100));
     (*reinterpret_cast<void (***)(char*, void*)>((self + 0x100)))[6]((self + 0x100), apEvent);
 }
-}   // namespace ns_RobotModMenu_HandleEvent
 
 // @f4 0x140badac0
 namespace ns_RobotModMenu_PreDisplay {
@@ -3618,7 +3616,6 @@ int32_t Find_BSTEventSink_ActorCPMEvent(PointerArray* array, void* const& item)
 }   // namespace ns_Find_BSTEventSink_ActorCPMEvent
 
 // @f4 0x140bb1f60
-namespace ns_Find_BuildABot {
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
 // src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
@@ -3681,7 +3678,6 @@ int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* val
     }
     return -1;
 }
-}   // namespace ns_Find_BuildABot
 
 // @f4 0x140bb20d0
 namespace ns_Find_lambda_e510a0a6 {
@@ -6702,7 +6698,6 @@ Registration* TMenuFactory_RobotModMenu_g_pRobotModMenuNameA_ctor(Registration* 
 }
 
 // @f4 0x140bb4960
-namespace ns_FavoriteMissingComponentsConfirmCallback_ctor {
 void BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_ctor_RobotModMenu(char*, void*);
 extern char FavoriteMissingComponentsConfirmCallback_vftable[];
 
@@ -6714,7 +6709,6 @@ char* FavoriteMissingComponentsConfirmCallback_ctor(char* self, char* apThisMenu
     BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_ctor_RobotModMenu((self + 0x10), aRequiredItems);
     return self;
 }
-}   // namespace ns_FavoriteMissingComponentsConfirmCallback_ctor
 
 // @f4 0x140bb49e0
 namespace ns_BSTArray_BSTTuple_TESObjectWEAP_unsigned_int_BSTArrayHeapAllocator_dtor {
@@ -7265,7 +7259,6 @@ uint32_t BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Add(Po
 }   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Add
 
 // @f4 0x140bb5330
-namespace ns_BSTArray_AddUninitialized_ActorCPMEvent {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -7282,7 +7275,6 @@ uint32_t BSTArray_AddUninitialized_ActorCPMEvent(BhkNPCollisionObjectPtrArray* a
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_ActorCPMEvent
 
 // @f4 0x140bb5370
 namespace ns_BSTArray_AddUninitialized_BSTTuple_uint_float_BSScrapArrayAllocator {
@@ -7708,7 +7700,6 @@ bool BSTScatterTableBase_GetAtImpl_BuildABot(HashTable *table, const void **key,
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BuildABot
 
 // @f4 0x140bb5a80
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSKeyword_uint {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -7738,7 +7729,6 @@ bool BSTScatterTableBase_GetAtImpl_BGSKeyword_uint(uint8_t* self, const uint64_t
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSKeyword_uint
 
 // @f4 0x140bb5b20
 namespace ns_RobotModMenu_GetCurrent3DLoaded {
@@ -7774,7 +7764,6 @@ bool IsDwordAt30Positive(const uint32_t* fields) {
 }
 
 // @f4 0x140bb5b50
-namespace ns_BSTScatterTableKernel_GetNewEntry_BuildABot {
 // BSTScatterTableEntry<NiAVObject*, BuildABot::ModTreeNode*>: one slot of the hash table.
 struct NiAVObjectBuildABot_ModTreeNodeEntry {
     void* key;
@@ -7809,7 +7798,6 @@ NiAVObjectBuildABot_ModTreeNodeEntry* NiAVObjectBuildABot_ModTreeNodeEntryKernel
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BuildABot
 
 // @f4 0x140bb5bb0
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSKeyword_uint {
@@ -7884,7 +7872,6 @@ HashEntry* BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_Bu
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu
 
 // @f4 0x140bb5c40
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -7895,7 +7882,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAV
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu_2
 
 // @f4 0x140bb5c60
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_RobotModMenu(void* rcx, uint64_t rdx, uint32_t r8) {
@@ -7924,13 +7910,11 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_RobotModMenu_2(void* rcx, 
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_RobotModMenu_2
 
 // @f4 0x140bb5ca0
-namespace ns_BSTScatterTableKernel_HashToIndex_BuildABot {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BuildABot(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BuildABot
 
 // @f4 0x140bb5cb0
 namespace ns_BSTScatterTableKernel_HashToIndex_BGSKeyword_BSTScatterTableHeapAllocator {
@@ -8229,7 +8213,6 @@ bool RobotModMenu_QIgnoreRank(const RobotModMenu*)
 }   // namespace ns_RobotModMenu_QIgnoreRank
 
 // @f4 0x140bb5f90
-namespace ns_BSTScatterTableDefaultKVStorage_NiAVObject_BuildABot_ModTreeNode_QKey {
 class StartMenuBase;
 
 // Returns the menu object it was handed unchanged.
@@ -8237,7 +8220,6 @@ StartMenuBase* BSTScatterTableDefaultKVStorage_NiAVObject_BuildABot_ModTreeNode_
 {
     return self;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_NiAVObject_BuildABot_ModTreeNode_QKey
 
 // @f4 0x140bb5fa0
 namespace ns_BSTScatterTableDefaultKVStorage_BGSKeyword_unsigned_int_QKey {
@@ -9075,7 +9057,6 @@ void init_DEG_1_RobotModMenu()
 }   // namespace ns_init_DEG_1_RobotModMenu
 
 // @f4 0x142a8a3d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_RobotModMenu {
 extern unsigned char EmptyIdentifierSC_RobotModMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -9083,7 +9064,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_RobotModMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_RobotModMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_RobotModMenu
 
 // @f4 0x142a8a3e0
 namespace ns_init_KeywordAndIndexIntoDefaultObj {

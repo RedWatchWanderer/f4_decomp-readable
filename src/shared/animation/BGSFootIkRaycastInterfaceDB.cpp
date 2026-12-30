@@ -3244,7 +3244,6 @@ void BSTScatterTableHeapAllocator_Deallocate_hkbCharacter(void* apArg1, void* ap
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_hkbCharacter
 
 // @f4 0x14080a3d0
-namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_DestructItems {
 struct Element
 {
     virtual void unk00(int flags) = 0;
@@ -3269,7 +3268,6 @@ void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_DestructItems(Owner* owner
         ++element;
     }
 }
-}   // namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x14080a410
 namespace ns_BSTHashMapBase_GetAt_hkbCharacter {

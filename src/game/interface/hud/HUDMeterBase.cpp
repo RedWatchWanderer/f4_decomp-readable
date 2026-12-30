@@ -199,7 +199,6 @@ void HUDMeterBase_SetMeterFlashing(Record* record, bool enable)
 }
 
 // @f4 0x140a4e630
-namespace ns_HUDMeter_ctor {
 struct HUDMeter;
 
 struct HUDMeter
@@ -230,7 +229,6 @@ HUDMeter* HUDMeter_ctor(HUDMeter* apThis)
 	apThis->uiDisplayTime = v0;
 	return apThis;
 }
-}   // namespace ns_HUDMeter_ctor
 
 // @f4 0x140a4e6f0
 extern float real_42c80000;  // a float setting or constant

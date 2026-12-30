@@ -748,14 +748,12 @@ void bhkCharProxyController_contactRemovedCallback(bhkCharProxyController* objec
 }   // namespace ns_bhkCharProxyController_contactRemovedCallback
 
 // @f4 0x141dc4040
-namespace ns_bhkCharProxyController_objectInteractionCallback {
 void bhkCharacterController_HandleBumpedObject(unsigned __int64, unsigned __int64, unsigned __int64);
 
 void bhkCharProxyController_objectInteractionCallback(unsigned __int64 auiArg0, void*, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
 	bhkCharacterController_HandleBumpedObject(auiArg0 + 0x10, auiArg2, auiArg3);
 }
-}   // namespace ns_bhkCharProxyController_objectInteractionCallback
 
 // @f4 0x141dc4060
 namespace ns_bhkCharProxyController_characterInteractionCallback {
@@ -2693,7 +2691,6 @@ void BSTArray_ConstructItems_DeferredHkObjectInteractionsCmd(ElementArray* array
 }   // namespace ns_BSTArray_ConstructItems_DeferredHkObjectInteractionsCmd
 
 // @f4 0x141dc6720
-namespace ns_Find_bhkNonSupportContactEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -2708,7 +2705,6 @@ int32_t Find_bhkNonSupportContactEvent(BSTPointerArray* array, void* const* key,
     }
     return index;
 }
-}   // namespace ns_Find_bhkNonSupportContactEvent_ArrayEqualFunctor
 
 // @f4 0x141dc6770
 namespace ns_Find_BSTEventSink_bhkNonSupportContactEvent {
@@ -4936,11 +4932,9 @@ void hknpCharacterProxyListener_contactAddedCallback() {
 }
 
 // @f4 0x141dc8d80
-namespace ns_hknpCharacterProxyListener_contactRemovedCallback {
 // Empty stub: returns immediately without touching any state.
 void hknpCharacterProxyListener_contactRemovedCallback() {
 }
-}   // namespace ns_hknpCharacterProxyListener_contactRemovedCallback
 
 // @f4 0x141dc8d90
 namespace ns_hknpBSCharacterProxy_createConstraintsFromManifold {
@@ -5625,11 +5619,9 @@ void hknpBSCharacterProxy_syncBodyTransform(int64_t self)
 }
 
 // @f4 0x141dc9270
-namespace ns_hknpCharacterProxyListener_triggerVolumeInteractionCallback {
 // Empty stub: returns immediately without touching any state.
 void hknpCharacterProxyListener_triggerVolumeInteractionCallback() {
 }
-}   // namespace ns_hknpCharacterProxyListener_triggerVolumeInteractionCallback
 
 // @f4 0x141dc9280
 namespace ns_hknpBSCharacterProxy_validateManifold {

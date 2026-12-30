@@ -936,7 +936,6 @@ uint32_t BSTArray_ForEach_DynamicIdleDataSingletonHelper(const RecordArray* sour
 }   // namespace ns_BSTArray_ForEach_DynamicIdleDataSingletonHelper
 
 // @f4 0x1400385d0
-namespace ns_BSTScatterTableKernel_GetAt_DynamicIdleDataSingleton {
 struct TableEntry
 {
 	uint32_t key;
@@ -977,7 +976,6 @@ bool BSTScatterTableKernel_GetAt_DynamicIdleDataSingleton(TableHeader* table, Ta
 		*value = found->value;
 	return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_DynamicIdleDataSingleton
 
 // @f4 0x140038640
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
@@ -3397,7 +3395,6 @@ int init_DefaultFlavorArchetypeNameSC()
 }   // namespace ns_init_DefaultFlavorArchetypeNameSC
 
 // @f4 0x1429a2490
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DynamicIdleDataSingleton {
 extern unsigned char EmptyIdentifierSC_DynamicIdleDataSingleton[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3405,7 +3402,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DynamicIdleDataSingleton()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DynamicIdleDataSingleton, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DynamicIdleDataSingleton
 
 // @f4 0x1429a24a0
 namespace ns_init_FlavorArchetypeSymbolSC {

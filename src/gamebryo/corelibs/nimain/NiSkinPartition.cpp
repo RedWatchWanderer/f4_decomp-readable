@@ -1014,7 +1014,6 @@ void NiSkinPartition_VertexInteractions_Unitize(WeightList* list)
 }
 
 // @f4 0x141bcc3b0
-namespace ns_NiSkinPartition_TriangleSet_AddTriangles {
 struct TriangleSet
 {
     uint16_t* m_pBase;
@@ -1041,7 +1040,6 @@ void TriangleSet::AddTriangles(uint32_t value, const uint32_t* values, uint32_t 
         }
     }
 }
-}   // namespace ns_NiSkinPartition_TriangleSet_AddTriangles
 
 // @f4 0x141bcc450
 namespace ns_NiStreamLoadBinary_unsigned_char_uint {
@@ -1233,7 +1231,6 @@ Object* NiSkinPartition_scalar_deleting_dtor(Object* object, uint32_t flags)
 }
 
 // @f4 0x141bcc610
-namespace ns_NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Add {
 struct U16Array
 {
     uint16_t* data;
@@ -1254,7 +1251,6 @@ void NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Add(U16Array* self,
     self->data[self->size] = *value;
     ++self->size;
 }
-}   // namespace ns_NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Add
 
 // @f4 0x141bcc6f0
 namespace ns_NiSkinPartition_GetRTTI {

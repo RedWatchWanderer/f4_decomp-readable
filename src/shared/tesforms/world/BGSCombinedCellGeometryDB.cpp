@@ -1191,7 +1191,6 @@ void BGSCombinedCellGeometryDB_SetThreadAffinityEnabled()
 }
 
 // @f4 0x14035de10
-namespace ns_BGSCombinedCellGeometryDB_PostBuildTriShape {
 struct Localm28;
 
 struct Localm28
@@ -1220,7 +1219,6 @@ void BGSCombinedCellGeometryDB_PostBuildTriShape(BSTriShape* apThis, unsigned __
 	apThis->UpdateWorldData(0);
 	NiObjectNET_RemoveExtraData(auiArg1, BSPackedCombinedGeomDataExtra_TagS);
 }
-}   // namespace ns_BGSCombinedCellGeometryDB_PostBuildTriShape
 
 // @f4 0x14035e010
 namespace ns_BGSCombinedCellGeometryDB_CDX_QueueVisibility {

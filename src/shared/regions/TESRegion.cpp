@@ -1831,7 +1831,6 @@ void* BSSimpleList_TESRegionData_GetNext(PointerField* self)
 }
 
 // @f4 0x14028c1a0
-namespace ns_BSSimpleList_TESRegionPointList_GetNext {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -1840,7 +1839,6 @@ struct UnkObject {
 void* BSSimpleList_TESRegionPointList_GetNext(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_BSSimpleList_TESRegionPointList_GetNext
 
 // @f4 0x14028c1b0
 namespace ns_TESRegionDataWeather_GetRandomWeather {

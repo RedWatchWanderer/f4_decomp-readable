@@ -7289,7 +7289,6 @@ extern "C" void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_DeleteActiveS
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_DeleteActiveStoreBlock
 
 // @f4 0x141d4e5d0
-namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_FindBestBlock {
 // src: PC_PDB_2019 0x141d4e5d0
 
 struct Node {
@@ -7410,7 +7409,6 @@ Node* LocalFn(Heap* self, unsigned int alignMask, unsigned int alignAdd, unsigne
     }
     return best;
 }
-}   // namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_FindBestBlock
 
 // @f4 0x141d4e830
 namespace ns_BSGraphics_ResourceCache_BSGraphics_ImmutableConstantBuffer_Get {

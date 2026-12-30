@@ -756,7 +756,6 @@ void* FutBinaryFileC_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 
 // @f4 0x14066acf0
-namespace ns_BSFaceGenUtils_Read {
 struct ObjectInterface
 {
     virtual void unknown000();
@@ -790,7 +789,6 @@ bool BSFaceGenUtils_Read(NiBinaryStream& object, void* source, uint32_t size, ui
     object.m_uiAbsoluteCurrentPos += added;
     return expected == (uint32_t)compared;
 }
-}   // namespace ns_BSFaceGenUtils_Read
 
 // @f4 0x14066ad50
 namespace ns_std_vector_char_std_allocator_char_Buy {

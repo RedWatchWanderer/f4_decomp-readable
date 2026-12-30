@@ -79,7 +79,6 @@ __m128 hkMath_quadReciprocal_PlayerCharacter_Combat(const __m128* values)
 }
 
 // @f4 0x140efb070
-namespace ns_PlayerCharacter_Combat_lambda_3917b636_ctor {
 struct Pair { int value; };
 
 Pair* PlayerCharacter_Combat_lambda_3917b636_ctor(Pair* self, Pair* other)
@@ -87,7 +86,6 @@ Pair* PlayerCharacter_Combat_lambda_3917b636_ctor(Pair* self, Pair* other)
     self->value = other->value;
     return self;
 }
-}   // namespace ns_PlayerCharacter_Combat_lambda_3917b636_ctor
 
 // @f4 0x140efb080
 namespace ns_PlayerCharacter_Combat_lambda_3917b636_operator_call {
@@ -3047,7 +3045,6 @@ void CombatManager_ForEachCombatGroupMember_PlayerEvaluateCombatFunctor(__int64 
 }   // namespace ns_CombatManager_ForEachCombatGroupMember_PlayerEvaluateCombatFunctor
 
 // @f4 0x140f008b0
-namespace ns_ProcessLists_ForHighProcessArray_PlayerMagnetismUtil_ActorTargetFinder {
 struct ProcessLists
 {
     uint8_t unknown000[0x40];
@@ -3065,7 +3062,6 @@ void ProcessLists::ForHighProcessArray(void* destination)
     for (uint32_t index = 0; index < HighActorHandleArray_iSize && keepGoing; ++index)
         keepGoing = PlayerMagnetismUtil_ActorTargetFinder_operator_call(destination, &HighActorHandleArray_pBuffer[index], HighActorHandleArray_pBuffer);
 }
-}   // namespace ns_ProcessLists_ForHighProcessArray_PlayerMagnetismUtil_ActorTargetFinder
 
 // @f4 0x140f00b10
 namespace ns_PlayerMagnetismUtil_ActorTargetFinder_dtor {

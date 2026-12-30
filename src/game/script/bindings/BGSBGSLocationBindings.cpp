@@ -2896,7 +2896,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSL
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings
 
 // @f4 0x1413ae190
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -2907,7 +2906,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSL
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings_2
 
 // @f4 0x1413ae1b0
 namespace ns_BSTScatterTableKernel_HashToIndex_BGSLocation_bool {
@@ -3756,12 +3754,10 @@ void* BSTScatterTableDefaultKVStorage_BGSLocation_bool_QKey(void* self)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BGSLocation_bool_QKey
 
 // @f4 0x1413ae950
-namespace ns_BSTScatterTableEntry_QKey_BGSLocation_bool {
 void* BSTScatterTableEntry_QKey_BGSLocation_bool(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSLocation_bool
 
 // @f4 0x1413ae960
 // movzx eax, byte ptr [rcx + 0x135]. // src: reasoned name

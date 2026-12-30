@@ -163,7 +163,6 @@ void init_hkpCallbackConstraintMotorClass()
 }
 
 // @f4 0x142b07d90
-namespace ns_init_hkpCallbackConstraintMotorClass_Members {
 extern uint64_t hkpCallbackConstraintMotorCallbackTypeEnum;
 extern uint64_t hkpCallbackConstraintMotorClass_Members_1_m_enum;
 
@@ -171,7 +170,6 @@ extern uint64_t hkpCallbackConstraintMotorClass_Members_1_m_enum;
 void init_hkpCallbackConstraintMotorClass_Members() {
     hkpCallbackConstraintMotorClass_Members_1_m_enum = hkpCallbackConstraintMotorCallbackTypeEnum;
 }
-}   // namespace ns_init_hkpCallbackConstraintMotorClass_Members
 
 // @f4 0x142b07da0
 extern const void* hkpCallbackConstraintMotorTypeInfo;

@@ -123,14 +123,12 @@ void ToggleGlobalSetting()
 }
 
 // @f4 0x140551780
-namespace ns_ShadowSceneNode_ToggleWireframe {
 void ShadowSceneNode_ToggleWireframe(uint64_t self)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x226);
     *reinterpret_cast<uint8_t*>(self + 0x227) = 0;
     *reinterpret_cast<uint8_t*>(self + 0x226) = static_cast<uint8_t>(value1 == 0);
 }
-}   // namespace ns_ShadowSceneNode_ToggleWireframe
 
 // @f4 0x1405517a0
 // Stand-in for the owner class until include/ defines it.
@@ -2983,7 +2981,6 @@ void std_Func_impl_Do_call_lambda_d628282d(void* rcx, void* rdx)
 }   // namespace ns_std_Func_impl_Do_call_lambda_d628282d
 
 // @f4 0x1405531c0
-namespace ns_std_Func_impl_Do_call_lambda_de5fa4cf {
 void TESScriptFunctions_Console_lambda_de5fa4cf_operator_call(void*, void*);
 
 void std_Func_impl_Do_call_lambda_de5fa4cf(void* rcx, void* rdx)
@@ -2992,7 +2989,6 @@ void std_Func_impl_Do_call_lambda_de5fa4cf(void* rcx, void* rdx)
     rcx = (void*)((uintptr_t)rcx + 8);
     TESScriptFunctions_Console_lambda_de5fa4cf_operator_call(rcx, rdx);
 }
-}   // namespace ns_std_Func_impl_Do_call_lambda_de5fa4cf
 
 // @f4 0x1405531d0
 void TESScriptFunctions_Console_lambda_e6a7dd07_operator_call(void*, void*);
@@ -3066,10 +3062,8 @@ void* std_Callable_base_lambda_13e98d26_0_Get_TESScriptFunctions_Console(void* s
 void* std_Callable_base_lambda_13e98d26_0_Get_TESScriptFunctions_Console_2(void* self) { return self; }
 
 // @f4 0x140553270
-namespace ns_std_Callable_base_lambda_37beb9fc_0_Get_TESScriptFunctions_Console {
 // Returns the object itself.
 void* std_Callable_base_lambda_37beb9fc_0_Get_TESScriptFunctions_Console(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_37beb9fc_0_Get_TESScriptFunctions_Console
 
 // @f4 0x140553280
 namespace ns_std_Callable_base_lambda_37beb9fc_0_Get_TESScriptFunctions_Console_2 {
@@ -3094,10 +3088,8 @@ void* std_Callable_base_lambda_de5fa4cf_0_Get_TESScriptFunctions_Console(void* s
 }   // namespace ns_std_Callable_base_lambda_de5fa4cf_0_Get_TESScriptFunctions_Console
 
 // @f4 0x1405532c0
-namespace ns_std_Callable_base_lambda_de5fa4cf_0_Get_TESScriptFunctions_Console_2 {
 // Returns the object itself.
 void* std_Callable_base_lambda_de5fa4cf_0_Get_TESScriptFunctions_Console_2(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_de5fa4cf_0_Get_TESScriptFunctions_Console_2
 
 // @f4 0x1405532d0
 // Returns the object itself.
@@ -3126,10 +3118,8 @@ void* std_Callable_base_lambda_541a261e_0_Get_TESScriptFunctions_Console(void* s
 }   // namespace ns_std_Callable_base_lambda_541a261e_0_Get_TESScriptFunctions_Console
 
 // @f4 0x140553320
-namespace ns_std_Callable_base_lambda_541a261e_0_Get_TESScriptFunctions_Console_2 {
 // Returns the object itself.
 void* std_Callable_base_lambda_541a261e_0_Get_TESScriptFunctions_Console_2(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_541a261e_0_Get_TESScriptFunctions_Console_2
 
 // @f4 0x140553330
 // Returns the object itself.
@@ -3162,10 +3152,8 @@ void* std_Callable_base_lambda_a268fc89_0_Get_TESScriptFunctions_Console(void* s
 void* std_Callable_base_lambda_a268fc89_0_Get_TESScriptFunctions_Console_2(void* self) { return self; }
 
 // @f4 0x140553390
-namespace ns_std_Callable_base_lambda_4ebcbf81_0_Get_TESScriptFunctions_Console {
 // Returns the object itself.
 void* std_Callable_base_lambda_4ebcbf81_0_Get_TESScriptFunctions_Console(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_4ebcbf81_0_Get_TESScriptFunctions_Console
 
 // @f4 0x1405533a0
 namespace ns_std_Callable_base_lambda_4ebcbf81_0_Get_TESScriptFunctions_Console_2 {
@@ -3194,10 +3182,8 @@ void* std_Callable_base_lambda_8698aa50_0_Get_TESScriptFunctions_Console_2(void*
 }   // namespace ns_std_Callable_base_lambda_8698aa50_0_Get_TESScriptFunctions_Console_2
 
 // @f4 0x1405533f0
-namespace ns_std_Callable_base_lambda_9ef11ac1_0_Get_TESScriptFunctions_Console {
 // Returns the object itself.
 void* std_Callable_base_lambda_9ef11ac1_0_Get_TESScriptFunctions_Console(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_9ef11ac1_0_Get_TESScriptFunctions_Console
 
 // @f4 0x140553400
 namespace ns_std_Callable_base_lambda_9ef11ac1_0_Get_TESScriptFunctions_Console_2 {
@@ -3222,10 +3208,8 @@ void* std_Callable_base_lambda_bddc1f6b_0_Get_TESScriptFunctions_Console(void* s
 }   // namespace ns_std_Callable_base_lambda_bddc1f6b_0_Get_TESScriptFunctions_Console
 
 // @f4 0x140553440
-namespace ns_std_Callable_base_lambda_bddc1f6b_0_Get_TESScriptFunctions_Console_2 {
 // Returns the object itself.
 void* std_Callable_base_lambda_bddc1f6b_0_Get_TESScriptFunctions_Console_2(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_bddc1f6b_0_Get_TESScriptFunctions_Console_2
 
 // @f4 0x140553450
 // Returns the object itself.
@@ -3254,10 +3238,8 @@ void* std_Callable_base_lambda_beab7441_0_Get_TESScriptFunctions_Console_2(void*
 void* std_Callable_base_lambda_3265f8f8_0_Get_TESScriptFunctions_Console(void* self) { return self; }
 
 // @f4 0x1405534a0
-namespace ns_std_Callable_base_lambda_3265f8f8_0_Get_TESScriptFunctions_Console_2 {
 // Returns the object itself.
 void* std_Callable_base_lambda_3265f8f8_0_Get_TESScriptFunctions_Console_2(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_3265f8f8_0_Get_TESScriptFunctions_Console_2
 
 // @f4 0x1405534b0
 namespace ns_std_Callable_base_lambda_eea0087e_0_Get_TESScriptFunctions_Console {
@@ -3546,7 +3528,6 @@ void* std_Func_impl_Get_SetPapyrusVarFunctor(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_SetPapyrusVarFunctor
 
 // @f4 0x140553650
-namespace ns_std_basic_stringbuf_Getstate {
 uint32_t std_basic_stringbuf_Getstate(uint64_t self,uint8_t _Mode)
 
 {
@@ -3582,7 +3563,6 @@ uint32_t std_basic_stringbuf_Getstate(uint64_t self,uint8_t _Mode)
   return value1;
 
 }
-}   // namespace ns_std_basic_stringbuf_Getstate
 
 // @f4 0x140553680
 namespace ns_std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_Init {
@@ -4895,7 +4875,6 @@ void* std_Func_impl_Target_type_lambda_13e98d26()
 }   // namespace ns_std_Func_impl_Target_type_lambda_13e98d26
 
 // @f4 0x1405543d0
-namespace ns_std_Func_impl_Target_type_lambda_2d6b8ee0 {
 extern void* lambda_2d6b8ee0_RTTI_Type_Descriptor;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1436f1420.
@@ -4903,7 +4882,6 @@ void* std_Func_impl_Target_type_lambda_2d6b8ee0()
 {
     return &lambda_2d6b8ee0_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_2d6b8ee0
 
 // @f4 0x1405543e0
 extern void* lambda_3265f8f8_RTTI_Type_Descriptor;
@@ -4966,7 +4944,6 @@ void* std_Func_impl_Target_type_lambda_8011a55e()
 }
 
 // @f4 0x140554440
-namespace ns_std_Func_impl_Target_type_lambda_80b87164 {
 extern void* lambda_80b87164_RTTI_Type_Descriptor;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1436f16a0.
@@ -4974,7 +4951,6 @@ void* std_Func_impl_Target_type_lambda_80b87164()
 {
     return &lambda_80b87164_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_80b87164
 
 // @f4 0x140554450
 namespace ns_std_Func_impl_Target_type_lambda_8698aa50 {
@@ -5028,7 +5004,6 @@ void* std_Func_impl_Target_type_lambda_ba9be308()
 }   // namespace ns_std_Func_impl_Target_type_lambda_ba9be308
 
 // @f4 0x1405544a0
-namespace ns_std_Func_impl_Target_type_lambda_bddc1f6b {
 extern void* lambda_bddc1f6b_RTTI_Type_Descriptor;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1436f12d0.
@@ -5036,7 +5011,6 @@ void* std_Func_impl_Target_type_lambda_bddc1f6b()
 {
     return &lambda_bddc1f6b_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_bddc1f6b
 
 // @f4 0x1405544b0
 namespace ns_std_Func_impl_Target_type_lambda_beab7441 {
@@ -5081,7 +5055,6 @@ void* std_Func_impl_Target_type_lambda_e6a7dd07()
 }   // namespace ns_std_Func_impl_Target_type_lambda_e6a7dd07
 
 // @f4 0x1405544f0
-namespace ns_std_Func_impl_Target_type_lambda_eea0087e {
 extern void* lambda_eea0087e_RTTI_Type_Descriptor;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1436f1660.
@@ -5089,7 +5062,6 @@ void* std_Func_impl_Target_type_lambda_eea0087e()
 {
     return &lambda_eea0087e_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_eea0087e
 
 // @f4 0x140554500
 extern void* SetPapyrusVarFunctor_RTTI_Type_Descriptor;

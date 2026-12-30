@@ -1490,7 +1490,6 @@ void BGSGameScriptLOSEventHandler_lambda_072ca50f_operator_call(const char** a_p
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_072ca50f_operator_call
 
 // @f4 0x141332a40
-namespace ns_BGSGameScriptLOSEventHandler_lambda_c89ef14c_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSGameScriptLOSEventHandler_lambda_c89ef14c_operator_call(char* self, char* apCurEvent, char* arbRemove)
 {
@@ -1527,7 +1526,6 @@ uint32_t BGSGameScriptLOSEventHandler_lambda_c89ef14c_operator_call(char* self, 
     }
     return 1;
 }
-}   // namespace ns_BGSGameScriptLOSEventHandler_lambda_c89ef14c_operator_call
 
 // @f4 0x141332b30
 namespace ns_BGSGameScriptLOSEventHandler_lambda_2dc86873_operator_call {
@@ -3743,7 +3741,6 @@ void* GameScript_LOSEventHandler_scalar_deleting_dtor(LOSEventHandler* apArg1, i
 }   // namespace ns_GameScript_LOSEventHandler_scalar_deleting_dtor
 
 // @f4 0x141335560
-namespace ns_BSTArray_Add_LOSEventData {
 struct Counted {
     uint64_t field_00;
     uint32_t refCount;
@@ -3768,7 +3765,6 @@ uint32_t BSTArray_Add_LOSEventData(CountedArray* array, Counted** value) {
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_LOSEventData
 
 // @f4 0x1413355d0
 namespace ns_BSTArray_AddUninitialized_LOSEventData {
@@ -3848,7 +3844,6 @@ void BSTArray_Clear_LOSEventData(RefCountedArray* array, bool freeMemory)
 }   // namespace ns_BSTArray_Clear_LOSEventData
 
 // @f4 0x1413356d0
-namespace ns_BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptLOSEventHandler {
 void BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptLOSEventHandler(void* apThis);
 
 void* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptLOSEventHandler(void* apThis)
@@ -3856,7 +3851,6 @@ void* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptLOSEvent
 	BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptLOSEventHandler(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptLOSEventHandler
 
 // @f4 0x1413356f0
 namespace ns_BSTArray_DestructItems_LOSEventData {
@@ -4210,13 +4204,11 @@ int GameScript::Internal::LOSDetectionEventData::LOSType()
 }   // namespace ns_GameScript_Internal_LOSDetectionEventData_LOSType
 
 // @f4 0x141335b90
-namespace ns_GameScript_Internal_LOSDirectEventData_LOSType {
 // src: reasoned - constant getter
 int GameScript_Internal_LOSDirectEventData_LOSType()
 {
     return 1;
 }
-}   // namespace ns_GameScript_Internal_LOSDirectEventData_LOSType
 
 // @f4 0x141335ba0
 namespace ns_GameScript_Internal_LOSEventData_Matches_BGSGameScriptLOSEventHandler {
@@ -4445,7 +4437,6 @@ Iterator Array::BSTArray_RemoveFast_GameScript_Internal_LOSEventData_BSTArrayIte
 }   // namespace ns_BSTArray_RemoveFast_BSTSmartPointer_GameScript_Internal_LOSEventData_BSTSmartPointerIntrusiveRefCount_BSTArrayIterator
 
 // @f4 0x141335e50
-namespace ns_BSTArray_RemoveFast_BSTSmartPointer_GameScript_Internal_LOSEventData_BSTSmartPointerIntrusiveRefCount_uint {
 struct Ref {
     void* vtbl;
     volatile long refCount;
@@ -4493,7 +4484,6 @@ void __fastcall Arr::RemoveRange(uint32_t idx, uint32_t count) {
     ((BSTArrayBase*)&size)->MoveItems(data, idx, size - moveCnt, moveCnt, 8);
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTSmartPointer_GameScript_Internal_LOSEventData_BSTSmartPointerIntrusiveRefCount_uint
 
 // @f4 0x141335f30
 namespace ns_std_Func_impl_Copy_lambda_5016f41b {
@@ -4728,12 +4718,10 @@ void std_Func_impl_Do_call_lambda_ec6ecb62(void* apObj, void* apArg2, uint8_t* a
 }   // namespace ns_std_Func_impl_Do_call_lambda_ec6ecb62
 
 // @f4 0x141336130
-namespace ns_std_Callable_base_lambda_5016f41b_0_Get_BGSGameScriptLOSEventHandler {
 void* std_Callable_base_lambda_5016f41b_0_Get_BGSGameScriptLOSEventHandler(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_5016f41b_0_Get_BGSGameScriptLOSEventHandler
 
 // @f4 0x141336140
 namespace ns_std_Callable_base_lambda_5016f41b_0_Get_BGSGameScriptLOSEventHandler_2 {
@@ -4744,12 +4732,10 @@ void* std_Callable_base_lambda_5016f41b_0_Get_BGSGameScriptLOSEventHandler_2(voi
 }   // namespace ns_std_Callable_base_lambda_5016f41b_0_Get_BGSGameScriptLOSEventHandler_2
 
 // @f4 0x141336150
-namespace ns_std_Callable_base_lambda_ec6ecb62_0_Get_BGSGameScriptLOSEventHandler {
 void* std_Callable_base_lambda_ec6ecb62_0_Get_BGSGameScriptLOSEventHandler(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_ec6ecb62_0_Get_BGSGameScriptLOSEventHandler
 
 // @f4 0x141336160
 void* std_Callable_base_lambda_ec6ecb62_0_Get_BGSGameScriptLOSEventHandler_2(void* value)
@@ -4903,7 +4889,6 @@ ScriptArrayCallbackImpl1* ThreadScrapFunction_ec6ecb62_Move(const ScriptArrayCal
 }   // namespace ns_std_Func_impl_Move_lambda_ec6ecb62
 
 // @f4 0x1413362c0
-namespace ns_std_Func_impl_Target_type_lambda_5016f41b {
 // src: reasoned name
 
 extern unsigned char lambda_5016f41b_RTTI_Type_Descriptor[];
@@ -4912,7 +4897,6 @@ void* std_Func_impl_Target_type_lambda_5016f41b()
 {
     return lambda_5016f41b_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_5016f41b
 
 // @f4 0x1413362d0
 namespace ns_std_Func_impl_Target_type_lambda_ec6ecb62 {
@@ -5140,7 +5124,6 @@ void init_DEG_1_BGSGameScriptLOSEventHandler()
 }   // namespace ns_init_DEG_1_BGSGameScriptLOSEventHandler
 
 // @f4 0x142ad3a00
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptLOSEventHandler {
 extern unsigned char EmptyIdentifierSC_BGSGameScriptLOSEventHandler[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5148,7 +5131,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptLOSEventHandler()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGameScriptLOSEventHandler, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptLOSEventHandler
 
 // @f4 0x142ad3a10
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptLOSEventHandler {

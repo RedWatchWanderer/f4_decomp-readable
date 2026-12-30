@@ -68,7 +68,6 @@ hknpVehicleDefaultTransmission* hknpVehicleDefaultTransmission_ctor(hknpVehicleD
 }   // namespace ns_hknpVehicleDefaultTransmission_ctor
 
 // @f4 0x141e09450
-namespace ns_hknpVehicleTransmission_ctor_hkFinishLoadedObjectFlag {
 struct hknpVehicleTransmission;
 
 struct hknpVehicleTransmission
@@ -83,7 +82,6 @@ hknpVehicleTransmission* hknpVehicleTransmission_ctor_hkFinishLoadedObjectFlag(h
     apArg1->m0 = hknpVehicleTransmission_vftable;
     return apArg1;
 }
-}   // namespace ns_hknpVehicleTransmission_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e09460
 namespace ns_hknpVehicleDefaultTransmission_dtor {

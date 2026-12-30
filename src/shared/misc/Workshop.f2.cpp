@@ -3514,7 +3514,6 @@ bool FindCurrentPowerGenerator::IsValid(TESObjectREFR &arRefr) const {
 }   // namespace ns_Workshop_FindCurrentPowerGenerator_IsValid
 
 // @f4 0x140251230
-namespace ns_Workshop_CheckBuildRadiusCollector_addHit {
 extern "C" void* TESHavokUtilities_FindBodyIdRef(void* self, uint32_t id);
 extern "C" float Workshop_GetRestrictedBuildRadius(void* self);
 extern "C" void hknpAnyHitCollector_addHit(void* self, void* arg);
@@ -3539,7 +3538,6 @@ extern "C" void Workshop_CheckBuildRadiusCollector_addHit(CheckBuildRadiusCollec
         }
     }
 }
-}   // namespace ns_Workshop_CheckBuildRadiusCollector_addHit
 
 // @f4 0x140253f00
 namespace ns_Workshop_hknpClosestConnectPointCollector_getClosestSnapPointTransf {

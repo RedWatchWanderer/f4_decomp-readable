@@ -4416,7 +4416,6 @@ void bhkCharacterRigidBody::bhkCharacterRigidBody_SetPosition(const hkTransform&
 }   // namespace ns_bhkCharacterRigidBody_SetPosition
 
 // @f4 0x141dcd9a0
-namespace ns_hkSignal2_MemberSlot_call_bhkCharRigidBodyController {
 struct Obj {
     char m_pad_0[0x10];
     unsigned __int64 m_q;
@@ -4425,7 +4424,6 @@ struct Obj {
 };
 
 void hkSignal2_MemberSlot_call_bhkCharRigidBodyController(Obj* self) { self->m_fn(self->m_off + self->m_q); }
-}   // namespace ns_hkSignal2_MemberSlot_call_bhkCharRigidBodyController
 
 // @f4 0x141dcd9b0
 struct Item {

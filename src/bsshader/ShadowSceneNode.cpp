@@ -2194,7 +2194,6 @@ BSCompoundFrustum* ShadowSceneNode::BuildSharedCompoundFrustum(BSCullingProcess*
 }   // namespace ns_ShadowSceneNode_BuildSharedCompoundFrustum
 
 // @f4 0x142812a10
-namespace ns_ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode {
 extern float BSShaderManager_St_fTimerValues_4;
 void ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape(void* context, void* value);
 
@@ -2204,7 +2203,6 @@ void ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode(void* context, 
     ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape(context, object->spMultiBound->spShape);
     object->fLastAccumTime = BSShaderManager_St_fTimerValues_4;
 }
-}   // namespace ns_ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode
 
 // @f4 0x142812a50
 namespace ns_ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape {

@@ -459,7 +459,6 @@ void TransferStreamWord_141c1d840(PositionTrackingStream141c1d840* stream, void*
 }
 
 // @f4 0x141c1d860
-namespace ns_NiStreamLoadEnum_NiAnimationKey_KeyType {
 struct Stream
 {
 	virtual void F0();
@@ -477,7 +476,6 @@ void NiStreamLoadEnum_NiAnimationKey_KeyType(char* apThis, void* apValue)
 	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
 	pStream->iPos += pStream->Read(apValue, 4);
 }
-}   // namespace ns_NiStreamLoadEnum_NiAnimationKey_KeyType
 
 // @f4 0x141c1d890
 namespace ns_NiStreamSaveEnum_NiAnimationKey_KeyType {

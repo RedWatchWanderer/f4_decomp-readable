@@ -822,7 +822,6 @@ void* ImageScanlineBufferImpl::GetReadSize() {
 }   // namespace ns_Scaleform_Render_ImageScanlineBufferImpl_GetReadSize
 
 // @f4 0x142302760
-namespace ns_Scaleform_ArrayBase_GetSize_uchar_AllocatorLH {
 // Scaleform_ArrayBase_GetSize_uchar_AllocatorLH: returns the pointer field at offset 0x8.
 // src: reasoned name from the field access shape.
 struct Unk {
@@ -833,7 +832,6 @@ struct Unk {
 void* Scaleform_ArrayBase_GetSize_uchar_AllocatorLH(Unk* self) {
     return self->value08;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_uchar_AllocatorLH
 
 // @f4 0x142302770
 struct Value

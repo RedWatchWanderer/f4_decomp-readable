@@ -432,7 +432,6 @@ ExceptionInfo* Scaleform_GFx_AS3_Abc_MethodBodyInfo_ExceptionInfo_ctor(Exception
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyInfo_ExceptionInfo_ctor
 
 // @f4 0x1421a8a10
-namespace ns_Scaleform_GFx_AS3_Abc_HasTraits_ctor {
 struct HasTraits;
 
 struct HasTraits
@@ -450,7 +449,6 @@ HasTraits* Scaleform_GFx_AS3_Abc_HasTraits_ctor(HasTraits* apArg1)
     apArg1->obj_traits_Data_Policy = 0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_HasTraits_ctor
 
 // @f4 0x1421a8a30
 namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyInfo_ctor {

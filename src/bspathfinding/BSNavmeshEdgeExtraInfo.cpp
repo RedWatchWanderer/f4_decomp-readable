@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x14255b060
-namespace ns_BSNavmeshEdgeExtraInfo_Write {
 struct BSPathingStreamWrite {
     virtual void Unused0();
     virtual void Unused1();
@@ -22,10 +21,8 @@ void BSNavmeshEdgeExtraInfo_Write(uint32_t* object, BSPathingStreamWrite& stream
     stream.Write(object[0]);
     BSNavmeshTriangleEdgePortal_Write(object + 1, &stream);
 }
-}   // namespace ns_BSNavmeshEdgeExtraInfo_Write
 
 // @f4 0x14255b0a0
-namespace ns_BSNavmeshEdgeExtraInfo_Read {
 struct BSPathingStreamRead {
     virtual void Unused0();
     virtual void Unused1();
@@ -45,7 +42,6 @@ void BSNavmeshEdgeExtraInfo_Read(uint32_t* object, BSPathingStreamRead& stream)
     object[0] = value;
     BSNavmeshTriangleEdgePortal_Read(object + 1, &stream);
 }
-}   // namespace ns_BSNavmeshEdgeExtraInfo_Read
 
 // @f4 0x14255b0f0
 struct Object;

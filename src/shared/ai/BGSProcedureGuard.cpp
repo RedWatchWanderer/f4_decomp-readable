@@ -2957,7 +2957,6 @@ void* BGSProcedureGuardArea::BGSProcedureGuardArea_scalar_deleting_dtor(unsigned
 }   // namespace ns_BGSProcedureGuardArea_scalar_deleting_dtor
 
 // @f4 0x1406e3a30
-namespace ns_BGSProcedureGuardExecState_scalar_deleting_dtor {
 // ExtraOcclusionPlaneRefData constructor. // src: RTTI (owner in pack.json)
 
 extern "C" {
@@ -2987,7 +2986,6 @@ BGSProcedureGuardExecState_scalar_deleting_dtor::BGSProcedureGuardExecState_scal
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
     }
 }
-}   // namespace ns_BGSProcedureGuardExecState_scalar_deleting_dtor
 
 // @f4 0x1406e3be0
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
@@ -3651,7 +3649,6 @@ void init_DEG_1_BGSProcedureGuard()
 }   // namespace ns_init_DEG_1_BGSProcedureGuard
 
 // @f4 0x142a5c300
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureGuard {
 extern unsigned char EmptyIdentifierSC_BGSProcedureGuard[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3659,7 +3656,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureGuard()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureGuard, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureGuard
 
 // @f4 0x142a5c310
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureGuard {

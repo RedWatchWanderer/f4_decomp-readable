@@ -13844,7 +13844,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedNodeEntry
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_GetCachedHash_ResourceHandle
 
 // @f4 0x1421f9580
-namespace ns_Scaleform_HashsetNodeEntry_GetCachedHash_GFx {
 struct UnkObject {
     uint32_t unk00;
     uint32_t unk04;
@@ -13856,7 +13855,6 @@ uint64_t Scaleform_HashsetNodeEntry_GetCachedHash_GFx(UnkObject* obj, uint64_t m
     uint32_t value = obj->value;
     return ((uint64_t)value >> 8 ^ value) & mask;
 }
-}   // namespace ns_Scaleform_HashsetNodeEntry_GetCachedHash_GFx
 
 // @f4 0x1421f95a0
 uint64_t Scaleform_ArrayDataBase_GetCapacity_FontResource(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
@@ -17701,7 +17699,6 @@ bool MovieDataDef::HasInitActions()
 }   // namespace ns_Scaleform_GFx_MovieDataDef_HasInitActions
 
 // @f4 0x1421fb9f0
-namespace ns_Scaleform_GFx_MovieImpl_Init {
 struct MovieImpl;
 struct ASMovieRootBase;
 
@@ -17739,7 +17736,6 @@ void MovieImpl::Init()
 {
     pASMovieRoot->vf17();
 }
-}   // namespace ns_Scaleform_GFx_MovieImpl_Init
 
 // @f4 0x1421fba00
 // Empty stub: returns immediately without touching any state.

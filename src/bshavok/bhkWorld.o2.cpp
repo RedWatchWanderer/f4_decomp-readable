@@ -95,7 +95,6 @@ void hkRefPtr<TYPE>::setAndDontIncrementRefCount(TYPE* e) {
 template void hkRefPtr<hkReferencedObject>::setAndDontIncrementRefCount(hkReferencedObject* e);
 
 // @f4 0x141d7df90
-namespace ns_hkRefPtr_hclBSWorld_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hclBSWorld
@@ -134,10 +133,8 @@ void hkRefPtr_hclBSWorld_setAndDontIncrementRefCount(hclBSWorld** slot, hclBSWor
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hclBSWorld_setAndDontIncrementRefCount
 
 // @f4 0x141d7e000
-namespace ns_hkRefPtr_hkTaskQueue_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hkTaskQueue
@@ -176,10 +173,8 @@ void hkRefPtr_hkTaskQueue_setAndDontIncrementRefCount(hkTaskQueue** slot, hkTask
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkTaskQueue_setAndDontIncrementRefCount
 
 // @f4 0x141d7e070
-namespace ns_hkRefPtr_hkbnpPhysicsInterface_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hkbnpPhysicsInterface
@@ -218,10 +213,8 @@ void hkRefPtr_hkbnpPhysicsInterface_setAndDontIncrementRefCount(hkbnpPhysicsInte
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkbnpPhysicsInterface_setAndDontIncrementRefCount
 
 // @f4 0x141d7e0e0
-namespace ns_hkRefPtr_hknpBSWorld_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hknpBSWorld
@@ -260,7 +253,6 @@ void hkRefPtr_hknpBSWorld_setAndDontIncrementRefCount(hknpBSWorld** slot, hknpBS
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hknpBSWorld_setAndDontIncrementRefCount
 
 // @f4 0x141d7e150
 struct hkRefPtr_hknpBroadPhaseConfig_setAndDontIncrementRefCount_Object {

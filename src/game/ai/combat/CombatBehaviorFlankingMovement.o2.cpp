@@ -3008,7 +3008,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_Exit(void* owner, Comb
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_Exit
 
 // @f4 0x14112e760
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlankDistant_Exit {
 // src: RTTI (?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFlankDistant)
 // Virtual function slot 3: release the two refcounted pointers of the last
 // sixteen-byte element of a byte buffer and drop that element.
@@ -3040,7 +3039,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlankDistant_Exit(void*, Obj
         first->DecRef();
     list->byteSize -= 16;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlankDistant_Exit
 
 // @f4 0x14112e7c0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_Exit {

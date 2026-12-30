@@ -540,7 +540,6 @@ void NiMeshPSysData::SaveBinary(NiStream& stream)
 }   // namespace ns_NiMeshPSysData_SaveBinary
 
 // @f4 0x141c666b0
-namespace ns_NiMeshPSysData_IsEqual {
 class ParticleGeometry {
 public:
     virtual void Slot0();
@@ -591,7 +590,6 @@ bool NiMeshPSysData_IsEqual(const MeshParticleData* data, const MeshParticleData
 
     return data->geometry->IsEqual(other->geometry) != false;
 }
-}   // namespace ns_NiMeshPSysData_IsEqual
 
 // @f4 0x141c66cd0
 namespace ns_NiMeshPSysData_ResolveAddedParticles {

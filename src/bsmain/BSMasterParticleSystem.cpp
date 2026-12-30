@@ -1519,7 +1519,6 @@ uint32_t Flags::BSValueNode_GetUsePlayerAdjust() const
 }
 
 // @f4 0x141cfb390
-namespace ns_BSPSysMultiTargetEmitterCtlr_QMaxEmitters {
 // BSPSysMultiTargetEmitterCtlr_QMaxEmitters: returns the 16-bit value at +0x88.
 // src: reasoned (name unknown)
 struct BSPSysMultiTargetEmitterCtlr {
@@ -1549,7 +1548,6 @@ uint16_t BSPSysMultiTargetEmitterCtlr::BSPSysMultiTargetEmitterCtlr_QMaxEmitters
 {
     return usMaxFullEmitters;
 }
-}   // namespace ns_BSPSysMultiTargetEmitterCtlr_QMaxEmitters
 
 // @f4 0x141cfb3a0
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Remove {

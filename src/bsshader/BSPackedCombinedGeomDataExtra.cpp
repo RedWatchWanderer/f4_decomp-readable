@@ -758,7 +758,6 @@ uint32_t BSPackedCombinedGeomDataExtra_lambda_ac2aa2e0_operator_call(Object** ho
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_ac2aa2e0_operator_call
 
 // @f4 0x142846660
-namespace ns_UpdatePropertyMaterialForColor {
 struct Data {
     char pad00[0x30];
     int32_t state;   // 30
@@ -837,7 +836,6 @@ void UpdatePropertyMaterialForColor(BSShaderProperty* object)
         object->pMaterial->weight = 1.0f;
     }
 }
-}   // namespace ns_UpdatePropertyMaterialForColor
 
 // @f4 0x142846710
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_5b59a855_operator_call {

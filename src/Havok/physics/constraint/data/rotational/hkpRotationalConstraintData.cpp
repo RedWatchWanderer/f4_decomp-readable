@@ -25,7 +25,6 @@ int hkpRotationalConstraintData_getType()
 }
 
 // @f4 0x141f776c0
-namespace ns_hkpRotationalConstraintData_isValid {
 struct Object;
 struct Object2;
 
@@ -57,7 +56,6 @@ void* hkpRotationalConstraintData_isValid(Object* apArg1, Object2* apArg2)
     apArg2->m0 = 0;
     return apArg2;
 }
-}   // namespace ns_hkpRotationalConstraintData_isValid
 
 // @f4 0x141f77730
 namespace ns_hkpRotationalConstraintData_getConstraintInfo {
@@ -110,7 +108,6 @@ void hkpRotationalConstraintData::getRuntimeInfo(hkBool wantRuntime, hkpConstrai
 }
 
 // @f4 0x141f77770
-namespace ns_hkpRotationalConstraintData_Atoms_ctor {
 struct Atoms;
 
 struct Atoms
@@ -127,7 +124,6 @@ Atoms* hkpRotationalConstraintData_Atoms_ctor(Atoms* apArg1)
     apArg1->m_ang_m_type = 0xd;
     return apArg1;
 }
-}   // namespace ns_hkpRotationalConstraintData_Atoms_ctor
 
 // @f4 0x141f77790
 struct Obj

@@ -12070,7 +12070,6 @@ void* REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_TopicResultCallBac
 }   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_TopicResultCallBack
 
 // @f4 0x14062b840
-namespace ns_BSTScatterTableKernel_GetOccupied_TESTopicInfo {
 // addr: 0x140cd2190
 // src: reasoned name
 
@@ -12088,7 +12087,6 @@ Node* BSTScatterTableKernel_GetOccupied_TESTopicInfo(Node* cur, Node* end)
         cur = (Node*)((char*)cur + 0x18);
     return cur;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_TESTopicInfo
 
 // @f4 0x14062b860
 namespace ns_TopicResultCallBack_GetType {

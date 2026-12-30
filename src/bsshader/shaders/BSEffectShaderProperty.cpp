@@ -1431,7 +1431,6 @@ const NiRTTI* BSEffectShaderProperty::GetRTTI() const
 }   // namespace ns_BSEffectShaderProperty_GetRTTI
 
 // @f4 0x1427cc040
-namespace ns_BSShaderAccumulator_GetShadowSceneNode {
 class ShadowSceneNode;
 struct BSShaderAccumulator {
     char m_pad_0x0[0x558];
@@ -1440,10 +1439,8 @@ struct BSShaderAccumulator {
 };
 
 ShadowSceneNode* BSShaderAccumulator::GetShadowSceneNode() { return pActiveShadowSceneNode; }
-}   // namespace ns_BSShaderAccumulator_GetShadowSceneNode
 
 // @f4 0x1427cc050
-namespace ns_NiParticles_GetSubTextureOffsetCount {
 struct NiParticlesData {
     char pad00[0x78];
     uint32_t m_uiSubTextureOffsetCount;  // 78
@@ -1459,7 +1456,6 @@ uint32_t NiParticles::GetSubTextureOffsetCount()
 {
     return m_spModelData->m_uiSubTextureOffsetCount;
 }
-}   // namespace ns_NiParticles_GetSubTextureOffsetCount
 
 // @f4 0x1427cc060
 // True for the values 13 to 17.

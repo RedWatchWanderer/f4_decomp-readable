@@ -665,9 +665,7 @@ Handle BGSAIWorldLocationRefRadius::BGSAIWorldLocationRefRadius_GetAsRef()
 }   // namespace ns_BGSAIWorldLocationRefRadius_GetAsRef
 
 // @f4 0x14000bad0
-namespace ns_BGSAIWorldLocationRefRadius_GetPathingOrientAtEndTolerance {
 float BGSAIWorldLocationRefRadius_GetPathingOrientAtEndTolerance(const BGSAIWorldLocationRefRadius* self) { return self->fAngleTolerance; }
-}   // namespace ns_BGSAIWorldLocationRefRadius_GetPathingOrientAtEndTolerance
 
 // @f4 0x14000bae0
 namespace ns_BGSAIWorldLocationRefRadius_GetWorldLocation {
@@ -883,9 +881,7 @@ extern "C" bool BGSAIWorldLocationRefRadius_IsAirborne(BGSAIWorldLocationRefRadi
 }   // namespace ns_BGSAIWorldLocationRefRadius_IsAirborne
 
 // @f4 0x14000bcc0
-namespace ns_BGSAIWorldLocationRefRadius_SetRadius {
 void BGSAIWorldLocationRefRadius_SetRadius(BGSAIWorldLocationRefRadius* self, float v) { self->fRadius = v; }
-}   // namespace ns_BGSAIWorldLocationRefRadius_SetRadius
 
 // @f4 0x14000bdf0
 namespace ns_BGSAIWorldLocationRefRadius_LoadGame {
@@ -1381,9 +1377,7 @@ void* BGSAIWorldLocationRefRadius_scalar_deleting_dtor(void* object, uint32_t fl
 }
 
 // @f4 0x14000c470
-namespace ns_BGSAIWorldLocationRefRadius_GetRadius {
 float BGSAIWorldLocationRefRadius_GetRadius(const BGSAIWorldLocationRefRadius* self) { return self->fRadius; }
-}   // namespace ns_BGSAIWorldLocationRefRadius_GetRadius
 
 // @f4 0x14000c480
 namespace ns_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_QType {

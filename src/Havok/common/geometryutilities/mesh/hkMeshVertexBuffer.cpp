@@ -330,7 +330,6 @@ extern "C" int32_t hkVertexFormat_calculateSharingType(uint8_t* self)
 }
 
 // @f4 0x141ac7d30
-namespace ns_hkMeshVertexBuffer_LockedVertices_findBufferIndex {
 struct LockedVertices {
     uint8_t unk00[0x300];
     int32_t m_numBuffers;
@@ -354,7 +353,6 @@ extern "C" int32_t hkMeshVertexBuffer_LockedVertices_findBufferIndex(LockedVerti
     }
     return -1;
 }
-}   // namespace ns_hkMeshVertexBuffer_LockedVertices_findBufferIndex
 
 // @f4 0x141ac7d70
 namespace ns_hkVertexFormat_orderComponents {

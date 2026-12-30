@@ -6348,7 +6348,6 @@ uint32_t BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Add(uint64_t 
 }   // namespace ns_BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Add
 
 // @f4 0x14170d280
-namespace ns_BSTObjectArena_Add_StateMachineActivated {
 // A 0x20-byte record of four pointer-sized fields.
 struct StateMachineActivated
 {
@@ -6373,7 +6372,6 @@ int RecordPool::BSTObjectArena_Add_StateMachineActivated(const StateMachineActiv
         new (slot) StateMachineActivated(*record);
     return count - 1;
 }
-}   // namespace ns_BSTObjectArena_Add_StateMachineActivated
 
 // @f4 0x14170d2d0
 namespace ns_BSTObjectArena_Add_AnimationGraphData {
@@ -7628,7 +7626,6 @@ unsigned int BSResourceAssetLoader::QFoundLastFile() {
 }   // namespace ns_BSResourceAssetLoader_QFoundLastFile
 
 // @f4 0x14170e450
-namespace ns_BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_QFront {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -7642,7 +7639,6 @@ struct UnkObject {
 void* BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_QFront(UnkObject* self) {
     return self->unk30;
 }
-}   // namespace ns_BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_QFront
 
 // @f4 0x14170e460
 namespace ns_BShkbUtils_CreateStateArrayFunctor_QMaxID {
@@ -7767,14 +7763,12 @@ void* BSTBTreePolicy_Node_QRightEntryNode_hkbNode(void* self, unsigned int index
 }
 
 // @f4 0x14170e4d0
-namespace ns_BSTHashMapBase_QSize_BSFixedString_int {
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
     int m_b;
 };
 int BSTHashMapBase_QSize_BSFixedString_int(Obj* self) { return self->m_a - self->m_b; }
-}   // namespace ns_BSTHashMapBase_QSize_BSFixedString_int
 
 // @f4 0x14170e4e0
 namespace ns_BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_QSize {
@@ -7923,7 +7917,6 @@ int CreateStateArrayFunctor::QSize() const
 }   // namespace ns_BShkbUtils_CreateStateArrayFunctor_QSize
 
 // @f4 0x14170e540
-namespace ns_BSTScatterTableBase_QSizeImpl_BSFixedString_int {
 struct Record
 {
     unsigned int unk00;
@@ -7934,7 +7927,6 @@ unsigned int BSTScatterTableBase_QSizeImpl_BSFixedString_int(const Record* recor
 {
     return record->unk04 - record->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_BSFixedString_int
 
 // @f4 0x14170e550
 namespace ns_BSBoneLODExtraData_QTag {
@@ -9562,7 +9554,6 @@ extern "C" void hkArray_pushBack_Trigger(Cls* self, void* src)
 }   // namespace ns_hkArray_pushBack_Trigger
 
 // @f4 0x1417101a0
-namespace ns_hkRefPtr_hkbStringEventPayload_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hkbStringEventPayload
@@ -9601,7 +9592,6 @@ void hkRefPtr_hkbStringEventPayload_setAndDontIncrementRefCount(hkbStringEventPa
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkbStringEventPayload_setAndDontIncrementRefCount
 
 // @f4 0x141710250
 namespace ns_hkbCharacter_setSetup {

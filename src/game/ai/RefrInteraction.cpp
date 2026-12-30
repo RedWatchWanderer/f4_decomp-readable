@@ -172,7 +172,6 @@ void SyncQueueObj::RefrInteraction_dtor()
 }   // namespace ns_RefrInteraction_dtor
 
 // @f4 0x140f1c6e0
-namespace ns_RefrInteraction_operator_eq {
 struct Object
 {
     virtual void unknown000() = 0;
@@ -192,7 +191,6 @@ bool RefrInteraction_operator_eq(Object* object, Object* const& source)
         && object->unknown014 == other->unknown014
         && object->unknown018() == other->unknown018();
 }
-}   // namespace ns_RefrInteraction_operator_eq
 
 // @f4 0x140f1c7d0
 namespace ns_RefrInteraction_IsInteractionTarget_BSPointerHandle {

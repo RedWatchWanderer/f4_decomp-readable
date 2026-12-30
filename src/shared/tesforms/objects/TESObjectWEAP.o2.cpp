@@ -318,7 +318,6 @@ float Weapon::TESObjectWEAP_GetBoltChargeTime(const LocalInstanceData* apData) c
 }
 
 // @f4 0x1403597b0
-namespace ns_BGSAimModel_GetData {
 struct BGSAimModel {
     char m_pad_0[0x20];
     char m_arr[1];
@@ -327,7 +326,6 @@ struct BGSAimModel {
 
 extern "C" void BGSAimModel_Data_operator_assign(unsigned __int64, void*);
 void BGSAimModel::GetData(unsigned __int64 a) { BGSAimModel_Data_operator_assign(a, m_arr); }
-}   // namespace ns_BGSAimModel_GetData
 
 // @f4 0x1403597c0
 namespace ns_TESObjectWEAP_GetDescriptionOwnerFile {

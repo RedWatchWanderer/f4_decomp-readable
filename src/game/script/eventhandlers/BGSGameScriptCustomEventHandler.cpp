@@ -2235,7 +2235,6 @@ void Registration::BGSGameScriptCustomEventHandler_lambda_e2db3016_operator_call
 }   // namespace ns_BGSGameScriptCustomEventHandler_lambda_e2db3016_operator_call
 
 // @f4 0x141315aa0
-namespace ns_BGSGameScriptCustomEventHandler_lambda_72a093e9_operator_call {
 void GameScript_Internal_CustomEventRelay_PreSave(void *first, void *second);
 
 int BGSGameScriptCustomEventHandler_lambda_72a093e9_operator_call(void *object, void *, void *const *source) {
@@ -2244,7 +2243,6 @@ int BGSGameScriptCustomEventHandler_lambda_72a093e9_operator_call(void *object, 
   GameScript_Internal_CustomEventRelay_PreSave(second, first);
   return 1;
 }
-}   // namespace ns_BGSGameScriptCustomEventHandler_lambda_72a093e9_operator_call
 
 // @f4 0x141315ae0
 namespace ns_BGSGameScriptCustomEventHandler_lambda_a4d89a26_operator_call {

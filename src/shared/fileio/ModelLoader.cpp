@@ -1200,7 +1200,6 @@ void QueuedReference::DoOnCollectionFinished() {
 }   // namespace ns_QueuedReference_DoOnCollectionFinished
 
 // @f4 0x1400e29e0
-namespace ns_QueuedReference_NeedsToBeQueued {
 // src: reasoned name
 bool HasNonemptyStringWhenEnabled(const void* object)
 {
@@ -1219,7 +1218,6 @@ bool HasNonemptyStringWhenEnabled(const void* object)
     }
     return false;
 }
-}   // namespace ns_QueuedReference_NeedsToBeQueued
 
 // @f4 0x1400e3270
 namespace ns_QueuedAnimationObject_ctor {
@@ -1709,7 +1707,6 @@ void ProcessFirstItem(void* self, void* source)
 }
 
 // @f4 0x1400e4680
-namespace ns_ModelLoader_IsReferenceQueued {
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20, field28, field30, field38, field40, field48, field50, field58, field60, field68, field70, field78, field80, field88, field90, field98, fielda0, fielda8, fieldb0, fieldb8, fieldc0, fieldc8, fieldd0, fieldd8, fielde0, fielde8, fieldf0, fieldf8, field100;
@@ -1722,7 +1719,6 @@ bool IsStateByteOne(const void*, const Record* record)
 {
     return record->state == 1;
 }
-}   // namespace ns_ModelLoader_IsReferenceQueued
 
 // @f4 0x1400e46a0
 namespace ns_ModelLoader_UpdateQueuedReferencePriorities {
@@ -2281,7 +2277,6 @@ bool ModelLoader::IsFileQueuedForCell(TESObjectCELL* cell, bool criticalOnly) {
 }   // namespace ns_ModelLoader_IsFileQueuedForCell
 
 // @f4 0x1400e5630
-namespace ns_ModelLoader_LoadAddonNodes {
 uint64_t BSXFlags_Find(uint64_t);
 uint64_t ModelLoader_LoadAddons(uint64_t, uint64_t);
 
@@ -2302,7 +2297,6 @@ void ModelLoader_LoadAddonNodes(uint64_t self, uint64_t apRef, uint64_t apNode)
         }
     }
 }
-}   // namespace ns_ModelLoader_LoadAddonNodes
 
 // @f4 0x1400e57f0
 // Does nothing (an empty override or callback).
@@ -3235,7 +3229,6 @@ unsigned int GetExternalCountCallback()
 }   // namespace ns_GetExternalCountCallback
 
 // @f4 0x1400e6910
-namespace ns_PauseCallback {
 extern "C" {
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 void BSTaskThread_SignalTask(void* worker);
@@ -3254,7 +3247,6 @@ void WaitForWorkerThread()
         WaitForSingleObjectEx(*reinterpret_cast<void**>(worker + 0x1380), 0xffffffffUL, 0);
     }
 }
-}   // namespace ns_PauseCallback
 
 // @f4 0x1400e6970
 extern "C" {
@@ -4797,7 +4789,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
 }
 
 // @f4 0x1400e8450
-namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_ModelLoader_2 {
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_ModelLoader_2(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -4866,7 +4857,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
     l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
     return true;
 }
-}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_ModelLoader_2
 
 // @f4 0x1400e85a0
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_ModelLoader_3(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
@@ -5081,7 +5071,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
 }
 
 // @f4 0x1400e8990
-namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_ModelLoader_6 {
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_ModelLoader_6(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_left;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -5150,7 +5139,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
     l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
     return true;
 }
-}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_ModelLoader_6
 
 // @f4 0x1400e8ae0
 namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader {
@@ -7668,7 +7656,6 @@ void BSTaskThread_operator_delete(void* block)
 }   // namespace ns_BSTaskThread_operator_delete
 
 // @f4 0x1400eaeb0
-namespace ns_BSStaticStringT_260_operator_assign_ModelLoader {
 uint64_t BSStringT_char_260_FixedLengthMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
 extern unsigned char str_empty[];
@@ -7679,7 +7666,6 @@ uint64_t BSStaticStringT_260_operator_assign_ModelLoader(uint64_t self, uint64_t
     BSStringT_char_260_FixedLengthMemoryManagementPol_Set(self, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(str_empty), 0);
     return self;
 }
-}   // namespace ns_BSStaticStringT_260_operator_assign_ModelLoader
 
 // @f4 0x1400eaee0
 namespace ns_BSTScatterTableEntry_operator_assign_QueuedReference {
@@ -9839,7 +9825,6 @@ void* BSFaceGenDB_TRI_TriData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSFaceGenDB_TRI_TriData_scalar_deleting_dtor
 
 // @f4 0x1400ecd90
-namespace ns_vector_copy_constructor_iterator {
 void vector_copy_constructor_iterator(void* object, void* source, uint64_t stride, int count, void* (*allocator)(void*, void*))
 {
     if (--count < 0)
@@ -9853,7 +9838,6 @@ void vector_copy_constructor_iterator(void* object, void* source, uint64_t strid
         current += stride;
     } while (--count >= 0);
 }
-}   // namespace ns_vector_copy_constructor_iterator
 
 // @f4 0x1400ece70
 namespace ns_BSResource_Streamer_AcquireEntry_ModelDB {
@@ -11173,12 +11157,10 @@ void CompleteOperation(void* self)
 }
 
 // @f4 0x1400ee4c0
-namespace ns_QueuedHead_DoOnTaskFinished {
 // Does nothing (an empty override or callback).
 void QueuedHead_DoOnTaskFinished()
 {
 }
-}   // namespace ns_QueuedHead_DoOnTaskFinished
 
 // @f4 0x1400ee4d0
 namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BSTextureDB_2 {
@@ -11220,7 +11202,6 @@ void** BSTHashMapBase_End_TESObjectREFR(char* apThis, void** apOut)
 }   // namespace ns_BSTHashMapBase_End_TESObjectREFR
 
 // @f4 0x1400ee520
-namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_End {
 uint64_t BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_End(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
@@ -11240,7 +11221,6 @@ uint64_t BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_End(uint64_t 
     *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
     return arg2;
 }
-}   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_End
 
 // @f4 0x1400ee560
 namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_End {
@@ -11289,13 +11269,11 @@ unsigned int BSResource_Streamer_EntryToTableIndex_BGSCombinedCellGeometryDB(uns
 }
 
 // @f4 0x1400ee600
-namespace ns_BSResource_Streamer_EntryToTableIndex_BSTSmartPointer {
 unsigned int BSResource_Streamer_EntryToTableIndex_BSTSmartPointer(unsigned __int64 auiArg0)
 {
 
 	return (unsigned int)(auiArg0 >> 4) & 0x3ff;
 }
-}   // namespace ns_BSResource_Streamer_EntryToTableIndex_BSTSmartPointer
 
 // @f4 0x1400ee610
 unsigned int BSResource_Streamer_EntryToTableIndex_NiPointer(unsigned __int64 auiArg0)
@@ -11606,12 +11584,10 @@ BGSModelMaterialSwap* TESObjectWEAP::Get1stPersonModel() { return p1stPersonMode
 }   // namespace ns_TESObjectWEAP_Get1stPersonModel
 
 // @f4 0x1400eeab0
-namespace ns_BSFaceGenNiNode_GetAnimationData {
     struct BSFaceGenNiNode { char m_pad[1];
     BSFaceGenNiNode* GetAnimationData();
 };
 BSFaceGenNiNode* BSFaceGenNiNode::GetAnimationData() { return (BSFaceGenNiNode*)(this + 0x170); }
-}   // namespace ns_BSFaceGenNiNode_GetAnimationData
 
 // @f4 0x1400eeac0
 namespace ns_BSTHashMapBase_GetAt_TESObjectREFR_QueuedReference_BSTScatterTableHeapAllocator {
@@ -12455,7 +12431,6 @@ QueueEntry* EntryQueue::BSTLocklessQueue_PtrMultiProdCons_Next_TRI()
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_TRI
 
 // @f4 0x1400efe40
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_NiTexture {
 struct RingQueueCursor {
     __declspec(align(128)) volatile long sequence;
 };
@@ -12499,7 +12474,6 @@ void* PopPointerRingQueue(PointerRingQueue* queue)
 
     return nullptr;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_NiTexture
 
 // @f4 0x1400eff00
 namespace ns_BSTScatterTableKernel_NoOpFunctor_QueuedReference {
@@ -15050,7 +15024,6 @@ void* BSTScatterTableKernel_Remove_QueuedReference(void* a, void* b, void* c, vo
 }   // namespace ns_BSTScatterTableKernel_Remove_QueuedReference
 
 // @f4 0x1400f2800
-namespace ns_BSTHashMapBase_RemoveAt_ModelLoader {
 void BSTScatterTableBase_RemoveAtImpl_ModelLoader(void*, void*);
 
 void* BSTHashMapBase_RemoveAt_ModelLoader(void* apArg1, void* apArg2)
@@ -15058,7 +15031,6 @@ void* BSTHashMapBase_RemoveAt_ModelLoader(void* apArg1, void* apArg2)
     BSTScatterTableBase_RemoveAtImpl_ModelLoader(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 8), apArg2);
     return apArg2;
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_ModelLoader
 
 // @f4 0x1400f2820
 namespace ns_BSTHashMapBase_RemoveAt_ModelLoader_2 {
@@ -16519,7 +16491,6 @@ void BSResource_Streamer_UnscheduleRequest_ModelLoader(TreeOwner* self, void* no
 }   // namespace ns_BSResource_Streamer_UnscheduleRequest_ModelLoader
 
 // @f4 0x1400f3f60
-namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_begin {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundaryC00(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -16545,7 +16516,6 @@ uint64_t* BuildChunkIteratorAtBoundaryC00(const uintptr_t* fields, uint64_t* res
     result[1] = selected[1];
     return result;
 }
-}   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_begin
 
 // @f4 0x1400f3fd0
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
@@ -16854,7 +16824,6 @@ void init_DEG_1_ModelLoader()
 }   // namespace ns_init_DEG_1_ModelLoader
 
 // @f4 0x1429a79f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ModelLoader {
 extern unsigned char EmptyIdentifierSC_ModelLoader[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -16862,7 +16831,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ModelLoader()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ModelLoader, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ModelLoader
 
 // @f4 0x1429a7a00
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ModelLoader {

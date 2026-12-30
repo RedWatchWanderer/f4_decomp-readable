@@ -1045,12 +1045,10 @@ void BSTDerivedCreator_PathingLockData_BSPathingLockData_Destroy(void*, BSPathin
 #pragma pop_macro("BSPathingLockData_DESTRUCTOR_DECLARED")
 
 // @f4 0x14077aee0
-namespace ns_BSTScatterTableKernel_DestructEntry_BSPathingLockData {
 void BSTScatterTableKernel_DestructEntry_BSPathingLockData(void* rcx)
 {
     *(void**)((char*)rcx + 0x10) = nullptr;
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_BSPathingLockData
 
 // @f4 0x14077aef0
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingLockData {

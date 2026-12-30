@@ -340,7 +340,6 @@ void MiscStatManager::VisitStats(IMiscStatVisitor& arVisitor)
 }   // namespace ns_MiscStatManager_VisitStats
 
 // @f4 0x1401e1590
-namespace ns_MiscStatManager_FindStatByCRC_Visit {
 struct Local8;
 struct FindStatByCRC;
 
@@ -374,7 +373,6 @@ unsigned int MiscStatManager_FindStatByCRC_Visit(FindStatByCRC* apThis, unsigned
 	}
 	return 1;
 }
-}   // namespace ns_MiscStatManager_FindStatByCRC_Visit
 
 // @f4 0x1401e1600
 namespace ns_MiscStatManager_GetValue {

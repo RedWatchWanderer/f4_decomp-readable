@@ -17,7 +17,6 @@ void Scaleform_Alg_LowerBound_LineBuffer_Line(void** apThis, void* apA, void* ap
 }
 
 // @f4 0x1423e8f70
-namespace ns_Scaleform_Alg_LowerBound_float {
 class Obj
 {
 public:
@@ -32,7 +31,6 @@ uint64_t Obj::Scaleform_Alg_LowerBound_float(void* a, void* b)
 {
     return Scaleform_Alg_LowerBoundSliced_float(0, field, a, b);
 }
-}   // namespace ns_Scaleform_Alg_LowerBound_float
 
 // @f4 0x1423e8f90
 namespace ns_Scaleform_Alg_LowerBoundSliced_LineBuffer_Line {

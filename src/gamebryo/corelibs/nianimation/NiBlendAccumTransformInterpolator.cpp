@@ -355,7 +355,6 @@ uint64_t * NiBlendAccumTransformInterpolator_ctor(uint64_t *self)
 }
 
 // @f4 0x141c29720
-namespace ns_NiBlendAccumTransformInterpolator_AccumArrayItem_operator_assign {
 struct Object;
 struct Entry;
 
@@ -473,7 +472,6 @@ Object* NiBlendAccumTransformInterpolator_AccumArrayItem_operator_assign(Object*
     object->unknown07c = factor;
     return object;
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_AccumArrayItem_operator_assign
 
 // @f4 0x141c29800
 struct Vector4 {

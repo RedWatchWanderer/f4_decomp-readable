@@ -2569,14 +2569,12 @@ void* BSTScatterTableEntry_QKey_BSPathingLOSGrid(void* value)
 }
 
 // @f4 0x14251eb80
-namespace ns_BSTHashMapBase_QSize_BSPathingLOSGrid {
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
     int m_b;
 };
 int BSTHashMapBase_QSize_BSPathingLOSGrid(Obj* self) { return self->m_a - self->m_b; }
-}   // namespace ns_BSTHashMapBase_QSize_BSPathingLOSGrid
 
 // @f4 0x14251eb90
 // src: REASONED combines the two unsigned fields with the observed arithmetic operation.

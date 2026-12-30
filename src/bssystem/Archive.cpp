@@ -2943,7 +2943,6 @@ void StandardizeDataPath(char const* apFileName, char* apStandardizedFileName, u
 }   // namespace ns_StandardizeDataPath
 
 // @f4 0x141b5f6a0
-namespace ns_QuickSortHashArray {
 // src: PC_PDB_2019 0x141b5f6a0
 // src: fnv_decomp (src/bssystem/archive.cpp, QuickSortSortKeys; names and structure only)
 
@@ -2994,7 +2993,6 @@ void QuickSortHashArray(BSHash** apHashArray, int aiLeft, int aiRight)
     if (aiRight > iPivot)
         QuickSortHashArray(apHashArray, iPivot + 1, aiRight);
 }
-}   // namespace ns_QuickSortHashArray
 
 // @f4 0x141b5f790
 namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Add_Archive {
@@ -4058,7 +4056,6 @@ int BSHash::BSHash_WildCardCompare(const BSHash* other) const
 }   // namespace ns_BSHash_WildCardCompare
 
 // @f4 0x141b60ac0
-namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
 struct Source {
@@ -4076,7 +4073,6 @@ void* BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_begin(Source* self, void*
         *(void**)out = self->value;
     return out;
 }
-}   // namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_begin
 
 // @f4 0x141b60ae0
 extern "C" uint64_t* BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {

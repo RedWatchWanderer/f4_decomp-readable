@@ -67,10 +67,8 @@ void BGSDefaultObject::BGSDefaultObject_InitItemImpl() {
 }   // namespace ns_BGSDefaultObject_InitItemImpl
 
 // @f4 0x1402d2020
-namespace ns_BGSDefaultObject_ClearDataComponent {
 
 void BGSDefaultObject_ClearDataComponent(BGSDefaultObject* self) { self->pForm = 0; }
-}   // namespace ns_BGSDefaultObject_ClearDataComponent
 
 // @f4 0x1402d2030
 // Fills count consecutive pointer slots of an array's heap block, starting at index, with a copy of *value.
@@ -181,7 +179,6 @@ bool RemoveFirstEqual_BGSDefaultObject_BSTArrayHeapAllocator_BGSDefaultObject(Po
 }   // namespace ns_RemoveFirstEqual_BGSDefaultObject_BSTArrayHeapAllocator_BGSDefaultObject
 
 // @f4 0x1402d21f0
-namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
@@ -192,7 +189,6 @@ Obj* BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_ctor(Obj* self)
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1402d2210
 namespace ns_DefaultObjectFormFactory_ctor {
@@ -416,7 +412,6 @@ void BGSDefaultObjectPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, 
 }   // namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1402d24f0
-namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Remove {
 void BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -434,7 +429,6 @@ void BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Remove(void* storage, uint3
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1402d2550
 extern "C" void* BSFixedString_ctor_char(void* string, const char* str);

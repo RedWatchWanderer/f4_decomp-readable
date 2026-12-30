@@ -5109,7 +5109,6 @@ uint32_t BSTSmartPointerRefrInteractionBSTSmartPointerIntrusiveRefCountArray::Ad
 }   // namespace ns_BSTArray_AddUninitialized_RefrInteraction
 
 // @f4 0x1400b1670
-namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSPointerHandle {
 // A record filled from one entry of a table.
 struct ResultRecord {
     uint32_t value;  // offset 0
@@ -5128,7 +5127,6 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSPointerHandle(ResultRecord* out,
     memcpy_s(out, sizeof(out->value), &table->codes[index], sizeof(out->value));
     out->link = table->links[index + 1];
 }
-}   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSPointerHandle
 
 // @f4 0x1400b16c0
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_Allocate {
@@ -6681,12 +6679,10 @@ void BSTArray_CellGrassData_BSTArrayHeapAllocator_DestructItems()
 }
 
 // @f4 0x1400b28e0
-namespace ns_BSTArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1400b28f0
 namespace ns_BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_DestructItems {
@@ -7160,10 +7156,8 @@ void* BSSimpleList_Crime_GetItem(void* self) { return self; }
 }   // namespace ns_BSSimpleList_Crime_GetItem
 
 // @f4 0x1400b3050
-namespace ns_BSSimpleList_SayOnceTopicInfos_GetItem {
 // Returns the object itself.
 void* BSSimpleList_SayOnceTopicInfos_GetItem(void* self) { return self; }
-}   // namespace ns_BSSimpleList_SayOnceTopicInfos_GetItem
 
 // @f4 0x1400b3060
 namespace ns_BSSimpleList_GetItem {
@@ -8082,7 +8076,6 @@ int ExtraInvestedGold::QAmount() { return Amount; }
 }   // namespace ns_ExtraInvestedGold_QAmount
 
 // @f4 0x1400b3880
-namespace ns_BSCurrent_Velocities_QAngular {
 struct Velocities {
     uint64_t unk00;
     uint64_t unk08;
@@ -8093,7 +8086,6 @@ struct Velocities {
 void* Velocities::QAngular() {
     return &unk10;
 }
-}   // namespace ns_BSCurrent_Velocities_QAngular
 
 // @f4 0x1400b3890
 namespace ns_ExtraFlags_QAnyFlagsSet {

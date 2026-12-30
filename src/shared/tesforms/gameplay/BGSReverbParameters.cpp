@@ -375,7 +375,6 @@ void BGSReverbParameters_InitItemImpl(BGSReverbParameters* object)
 }   // namespace ns_BGSReverbParameters_InitItemImpl
 
 // @f4 0x1404bcae0
-namespace ns_BGSReverbParameters_ReverbParams_operator_eq {
 struct Arg1;
 struct Object;
 
@@ -449,7 +448,6 @@ unsigned char BGSReverbParameters_ReverbParams_operator_eq(Object* apThis, Arg1*
 	}
 	return 0;
 }
-}   // namespace ns_BGSReverbParameters_ReverbParams_operator_eq
 
 // @f4 0x1404bcb60
 // mov eax, dword ptr [rip -> uiReverbClassCount_uValue_str]. // src: reasoned name

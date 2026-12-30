@@ -1635,7 +1635,6 @@ void ImageSpaceTexture::ClearFromDevice(unsigned int auiStage)
 }
 
 // @f4 0x1428cded0
-namespace ns_ImageSpaceTexture_operator_assign {
 struct Arg1;
 struct Object;
 
@@ -1674,7 +1673,6 @@ Object* ImageSpaceTexture_operator_assign(Object* apThis, Arg1* apArg1)
 	apThis->u20 = apArg1->u20;
 	return apThis;
 }
-}   // namespace ns_ImageSpaceTexture_operator_assign
 
 // @f4 0x1428cdf00
 namespace ns_ImageSpaceTexture_QIsDepthBuffer {

@@ -20,7 +20,6 @@ void NiPSysModifierBoolCtlr_CopyMembers(void)
 }
 
 // @f4 0x141c80820
-namespace ns_NiPSysModifierBoolCtlr_LoadBinary {
 
 void NiPSysModifierCtlr_LoadBinary(void* record, NiStream* stream);
 void NiStream_ReadLinkID(NiStream* stream);
@@ -31,7 +30,6 @@ void NiPSysModifierBoolCtlr_LoadBinary(NiPSysModifierBoolCtlr* record, NiStream&
     if (stream.m_uiNifFileVersion < 0x0a010068)
         return NiStream_ReadLinkID(&stream);
 }
-}   // namespace ns_NiPSysModifierBoolCtlr_LoadBinary
 
 // @f4 0x141c80860
 namespace ns_NiPSysModifierBoolCtlr_LinkObject {

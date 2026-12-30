@@ -1097,7 +1097,6 @@ void* BSResource_UnregisterArchive2RegisteredEvent(void* value)
 }   // namespace ns_BSResource_UnregisterArchive2RegisteredEvent
 
 // @f4 0x141b71500
-namespace ns_BSResource_RegisterArchiveStreamOpenedEventSink {
 extern "C" {
     extern uint64_t BSTSingletonSDMBase_pinstanceS_Archive2;
     extern void BSTEventSource_BSResource_Archive2_StreamOpenedEvent_RegisterSink(uint64_t rcx, uint64_t rdx);
@@ -1109,7 +1108,6 @@ void BSResource_RegisterArchiveStreamOpenedEventSink(uint64_t rcx, uint64_t rdx)
 
     BSTEventSource_BSResource_Archive2_StreamOpenedEvent_RegisterSink(targetAddress, rcx);
 }
-}   // namespace ns_BSResource_RegisterArchiveStreamOpenedEventSink
 
 // @f4 0x141b71520
 namespace ns_BSResource_UnregisterArchiveStreamOpenedEventSink {
@@ -1184,7 +1182,6 @@ void UnitTestBSResourceArchive()
 }   // namespace ns_UnitTestBSResourceArchive
 
 // @f4 0x141b715c0
-namespace ns_BSResource_SDirectory2_HandlePolicy_Acquire {
 // src: reasoned; takes the held pointer out, leaving null (a release). Name unknown.
 void* BSResource_SDirectory2_HandlePolicy_Acquire(void** slot)
 {
@@ -1192,7 +1189,6 @@ void* BSResource_SDirectory2_HandlePolicy_Acquire(void** slot)
     *slot = 0;
     return value;
 }
-}   // namespace ns_BSResource_SDirectory2_HandlePolicy_Acquire
 
 // @f4 0x141b715e0
 namespace ns_BSResource_SDirectory2_HandlePolicy_ReleaseReader {
@@ -6815,7 +6811,6 @@ uint64_t BSResource_Location_CreateAsyncStream(uint64_t self, uint64_t apPath, u
 }   // namespace ns_BSResource_Location_CreateAsyncStream
 
 // @f4 0x141b77930
-namespace ns_BSBTreeFile_BPTree_CursorBalancedInsert_Archive2 {
 bool BSBTreeFile_BPTree_CursorTrySiblingOverflow_Archive2(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags);
 void BSBTreeFile_BPTree_CursorInsertSplitNonRoot_Archive2(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags);
 
@@ -6824,7 +6819,6 @@ void BSBTreeFile_BPTree_CursorBalancedInsert_Archive2(uint64_t object, uint64_t 
     if (!BSBTreeFile_BPTree_CursorTrySiblingOverflow_Archive2(object, source, value, context, count, flags))
         BSBTreeFile_BPTree_CursorInsertSplitNonRoot_Archive2(object, source, value, context, count, flags);
 }
-}   // namespace ns_BSBTreeFile_BPTree_CursorBalancedInsert_Archive2
 
 // @f4 0x141b779c0
 namespace ns_BSBTreeFile_BPTree_CursorGetAt_Archive2 {

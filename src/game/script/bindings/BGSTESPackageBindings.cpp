@@ -127,7 +127,6 @@ int BGSTESPackageBindings_lambda_6446c955_helper_func_cdecl(Closable221* self)
 }
 
 // @f4 0x141447d20
-namespace ns_GameScript_mem_Package_GetTemplate {
 // src: reasoned layout: the looked-up record keeps a pointer at +0x30
 
 TESCustomPackageData* TESPackage_GetCustomPackageData(void* key);
@@ -138,7 +137,6 @@ void* GameScript_mem_Package_GetTemplate(void* unused0, void* unused1, void* key
     TESCustomPackageData* record = TESPackage_GetCustomPackageData(key);
     return record ? record->pTemplateParent : 0;
 }
-}   // namespace ns_GameScript_mem_Package_GetTemplate
 
 // @f4 0x141447d50
 struct Holder {
@@ -152,7 +150,6 @@ void GameScript_BindTESPackageTypeToScript(Holder* holder)
 }
 
 // @f4 0x141447f40
-namespace ns_GameScript_BindTESPackageToScript_mem_Package_GetOwningQuest_Package_GetOwningQuest {
 struct Record
 {
     unsigned char unknown[0x70];
@@ -163,7 +160,6 @@ unsigned __int64 GameScript_BindTESPackageToScript_mem_Package_GetOwningQuest_Pa
 {
     return self->value;
 }
-}   // namespace ns_GameScript_BindTESPackageToScript_mem_Package_GetOwningQuest_Package_GetOwningQuest
 
 // @f4 0x1414483f0
 namespace ns_BGSTESPackageBindings_lambda_e533509d_operator_call {

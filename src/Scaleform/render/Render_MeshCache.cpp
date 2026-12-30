@@ -781,7 +781,6 @@ void* Scaleform_Render_MeshCacheItem_MeshBaseContent_operator_index_Array::Scale
 }
 
 // @f4 0x14243c440
-namespace ns_Scaleform_Render_MeshCacheItem_HashFunctor_operator_call {
 struct Record
 {
     int unk00;
@@ -802,7 +801,6 @@ int Scaleform_Render_MeshCacheItem_HashFunctor_operator_call(const void* context
 {
     return record->unk30;
 }
-}   // namespace ns_Scaleform_Render_MeshCacheItem_HashFunctor_operator_call
 
 // @f4 0x14243c450
 namespace ns_Scaleform_Render_ComplexMeshVertexOutput_scalar_deleting_dtor {
@@ -2837,13 +2835,11 @@ void MeshCacheItem::NotifyMeshRelease(unsigned __int64 auiArg1)
 }   // namespace ns_Scaleform_Render_MeshCacheItem_NotifyMeshRelease
 
 // @f4 0x14243d970
-namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_NullWithoutRelease {
 struct Obj {
     void* m_value;
 };
 
 void Scaleform_Ptr_Scaleform_Render_Fence_NullWithoutRelease(Obj* self) { self->m_value = 0; }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_NullWithoutRelease
 
 // @f4 0x14243d980
 struct Scaleform_Render_MeshStagingBuffer_PinMesh_Item

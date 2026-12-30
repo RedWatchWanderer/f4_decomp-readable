@@ -326,7 +326,6 @@ void FlashingWidget::ButtonHintData_SetButtonFlashing(bool a_flashing)
 }
 
 // @f4 0x140b05390
-namespace ns_ButtonHintDataWithClone_onAnnounceDataChange {
 void ButtonHintData_ReadValues(char*);
 void ButtonHintData_ImportValues(char*, char*);
 
@@ -336,7 +335,6 @@ void ButtonHintDataWithClone_onAnnounceDataChange(char* self)
     ButtonHintData_ReadValues(self);
     ButtonHintData_ImportValues((self + 0x98), self);
 }
-}   // namespace ns_ButtonHintDataWithClone_onAnnounceDataChange
 
 // @f4 0x140b053c0
 namespace ns_ButtonHintDataWithClone_onTextClick {

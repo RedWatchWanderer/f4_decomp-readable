@@ -1928,7 +1928,6 @@ void BSTSingletonSDM_KillSDM_RagdollFurnitureModifier()
 }   // namespace ns_BSTSingletonSDM_KillSDM_RagdollFurnitureModifier
 
 // @f4 0x140635130
-namespace ns_BSTSingletonSDMBase_KillSDM_RagdollFurnitureModifier {
 
 extern RagdollFurnitureModifier* BSTSingletonSDMBase_pinstanceS_RagdollFurnitureModifier_global;  // the singleton, constructed in a static buffer
 
@@ -1946,7 +1945,6 @@ void RagdollFurnitureModifierSingleton::KillSDM()
         BSTSingletonSDMBase_pinstanceS_RagdollFurnitureModifier_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_RagdollFurnitureModifier
 
 // @f4 0x1406352c0
 struct SixteenByteElementBuffer

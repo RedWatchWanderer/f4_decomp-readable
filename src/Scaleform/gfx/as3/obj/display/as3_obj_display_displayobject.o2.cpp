@@ -13704,7 +13704,6 @@ bool Scaleform_GFx_AS3_IsSprite(uint32_t value)
 }
 
 // @f4 0x142252b60
-namespace ns_Scaleform_Render_DrawableImage_IsTransparent {
 struct DrawableImage
 {
     unsigned __int64 unk00;
@@ -13723,7 +13722,6 @@ unsigned char DrawableImage::IsTransparent() const
 {
     return Transparent;
 }
-}   // namespace ns_Scaleform_Render_DrawableImage_IsTransparent
 
 // @f4 0x142252b70
 namespace ns_Scaleform_GFx_InteractiveObject_IsUseHandCursorFlagTrue {

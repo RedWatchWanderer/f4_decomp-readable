@@ -146,12 +146,10 @@ bool BSDismember_lambda_4b841932_operator_call(const void* visitor, Asset* const
 }   // namespace ns_BSDismember_lambda_4b841932_operator_call
 
 // @f4 0x1402acca0
-namespace ns_BSDismember_VertexData_dtor {
 // Does nothing (an empty override or callback).
 void BSDismember_VertexData_dtor()
 {
 }
-}   // namespace ns_BSDismember_VertexData_dtor
 
 // @f4 0x1402ad390
 namespace ns_BSDismember_DismemberCSData_ClearBuffers {
@@ -3011,7 +3009,6 @@ bool RemoveCollisionFromChildren(const bhkWorld* apWorld, NiNode& arParent, BGSB
 }   // namespace ns_RemoveCollisionFromChildren_BSDismember
 
 // @f4 0x1402b26d0
-namespace ns_BSDismember_lambda_ccbfbb41_operator_call {
 extern "C" {
     void bhkUtilFunctions_RemovePhysicsSubSystemFromWorld(void* param);
 }
@@ -3036,7 +3033,6 @@ int32_t BSDismember_lambda_ccbfbb41_operator_call(FlaggedObject* self, TargetObj
     }
     return 1;
 }
-}   // namespace ns_BSDismember_lambda_ccbfbb41_operator_call
 
 // @f4 0x1402b2710
 namespace ns_BSDismember_lambda_96b1420a_operator_call {
@@ -3416,7 +3412,6 @@ int Lambda::operator()(DetachObj& aDetachObj) const
 }   // namespace ns_BSDismember_lambda_e8687ea8_operator_call
 
 // @f4 0x1402b2fc0
-namespace ns_BSDismember_lambda_ba99fd58_operator_call {
 class Arg1;
 
 class Arg1
@@ -3476,10 +3471,8 @@ unsigned int BSDismember_lambda_ba99fd58_operator_call(void*, Arg1* apArg1)
 	apArg1->V45(0);
 	return 1;
 }
-}   // namespace ns_BSDismember_lambda_ba99fd58_operator_call
 
 // @f4 0x1402b2ff0
-namespace ns_BSDismember_lambda_ba99fd58_helper_func_cdecl {
 
 
 unsigned int BSDismember_lambda_ba99fd58_helper_func_cdecl(NiAVObject* apThis)
@@ -3487,7 +3480,6 @@ unsigned int BSDismember_lambda_ba99fd58_helper_func_cdecl(NiAVObject* apThis)
 	apThis->SetAppCulled(0);
 	return 1;
 }
-}   // namespace ns_BSDismember_lambda_ba99fd58_helper_func_cdecl
 
 // @f4 0x1402b3020
 namespace ns_BSDismember_lambda_a2c6cc6d_operator_call {
@@ -5033,7 +5025,6 @@ int BSDismember_lambda_5a24c1c7_operator_call(Context* context, Ref* ref)
 }   // namespace ns_BSDismember_lambda_5a24c1c7_operator_call
 
 // @f4 0x1402b7500
-namespace ns_BSDismember_lambda_9a7bc4a3_operator_call {
 struct Vector3f // src: reasoned
 {
     float x;
@@ -5121,7 +5112,6 @@ uint32_t CopySourceData( TargetHolder* holder, SourceData* dst ) // src: reasone
     }
     return 0;
 }
-}   // namespace ns_BSDismember_lambda_9a7bc4a3_operator_call
 
 // @f4 0x1402b75d0
 namespace ns_BSDismember_lambda_ff083842_operator_call {
@@ -7407,7 +7397,6 @@ BSContainer::ForEachResult NiNode::ForEachChild<lambda_ec2ceb6391c7248898396184d
 }   // namespace ns_NiNode_ForEachChild_lambda_ec2ceb63
 
 // @f4 0x1402b9180
-namespace ns_ProcessLists_ForEachGlobalEffect_lambda_5a24c1c7 {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t arg);
 void BSTArray_ForEach_lambda_5a24c1c7(void* sub, void* arg);
@@ -7445,7 +7434,6 @@ void LockedUpdater::UpdateMember(void* arg) {
     AutoLock guard(&lock);
     BSTArray_ForEach_lambda_5a24c1c7(sub, arg);
 }
-}   // namespace ns_ProcessLists_ForEachGlobalEffect_lambda_5a24c1c7
 
 // @f4 0x1402b9200
 namespace ns_BSTScatterTableKernel_GetAt_BSDismember {
@@ -9697,15 +9685,12 @@ BlockTree* BSTHashMapBase_ctor_BSDismember(BlockTree* tree)
 }   // namespace ns_BSTHashMapBase_ctor_BSDismember
 
 // @f4 0x1402bbbf0
-namespace ns_BSTPoint3_float_BSTPointDefaultOps_float_ctor {
 uint64_t BSTPoint3_float_BSTPointDefaultOps_float_ctor(uint64_t value)
 {
     return value;
 }
-}   // namespace ns_BSTPoint3_float_BSTPointDefaultOps_float_ctor
 
 // @f4 0x1402bbc00
-namespace ns_BSTPoint3Base_float_ctor_BSDismember {
 struct S { float a; float b; float c; };
 S* BSTPoint3Base_float_ctor_BSDismember(S* self, float x, float y, float z)
 {
@@ -9714,13 +9699,10 @@ S* BSTPoint3Base_float_ctor_BSDismember(S* self, float x, float y, float z)
     self->c = z;
     return self;
 }
-}   // namespace ns_BSTPoint3Base_float_ctor_BSDismember
 
 // @f4 0x1402bbc20
-namespace ns_BSTPoint3Base_float_ctor_BSDismember_2 {
 // Returns the object itself.
 void* BSTPoint3Base_float_ctor_BSDismember_2(void* self) { return self; }
-}   // namespace ns_BSTPoint3Base_float_ctor_BSDismember_2
 
 // @f4 0x1402bbc30
 namespace ns_BSTScatterTable_ctor_FinalizeDismembermentData {
@@ -9769,14 +9751,12 @@ void *InitializeDefaultStringBuffer(void *buffer) {
 }   // namespace ns_BSTScatterTableBase_ctor_FinalizeDismembermentData
 
 // @f4 0x1402bbc70
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSPointerHandle {
 // src: REASONED initializes two fields from separate caller-provided inputs.
 uint8_t* CopyInputsToDwordAt0AndQwordAt8(uint8_t* fields, const uint32_t* first, const uint64_t* second) {
     *reinterpret_cast<uint32_t*>(fields + 0) = first[0];
     *reinterpret_cast<uint64_t*>(fields + 8) = second[0];
     return fields;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSPointerHandle
 
 // @f4 0x1402bbc80
 // src: REASONED initializes one value field and the fields supplied through both input pointers.
@@ -9789,10 +9769,8 @@ uint8_t* InitializeThreeInputsAt0And10And8(uint8_t* fields, uintptr_t value, con
 }
 
 // @f4 0x1402bbca0
-namespace ns_BSTScatterTableHeapAllocator_ctor {
 // Returns the object itself.
 void* BSTScatterTableHeapAllocator_ctor(void* self) { return self; }
-}   // namespace ns_BSTScatterTableHeapAllocator_ctor
 
 // @f4 0x1402bbcb0
 namespace ns_BSTScatterTableKernel_ctor_BSPointerHandle {
@@ -9838,7 +9816,6 @@ BlockTree* BSTScrapSet_NiPointer_bhkNPCollisionObject_ctor(BlockTree* tree)
 }   // namespace ns_BSTScrapSet_NiPointer_bhkNPCollisionObject_ctor
 
 // @f4 0x1402bbe30
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BGSDismembermentManager {
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x800];
@@ -9863,7 +9840,6 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BGSDismembermentManager
     count980 = 0;
     return this;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BGSDismembermentManager
 
 // @f4 0x1402bbe70
 namespace ns_BSTAlignedHeapArrayAllocator_Allocator_ctor {
@@ -10619,11 +10595,9 @@ void ScatterTable::BSTScatterTableBase_dtor_FinalizeDismembermentData()
 }   // namespace ns_BSTScatterTableBase_dtor_FinalizeDismembermentData
 
 // @f4 0x1402bcc70
-namespace ns_BSTAlignedHeapArrayAllocator_Allocator_dtor {
 extern "C" void BSTAlignedHeapArrayAllocatorBase_dtor(void* self);
 // src: PC_PDB_2019 0x1402bcc70
 void BSTAlignedHeapArrayAllocator_Allocator_dtor(void* self) { BSTAlignedHeapArrayAllocatorBase_dtor(self); }
-}   // namespace ns_BSTAlignedHeapArrayAllocator_Allocator_dtor
 
 // @f4 0x1402bcc80
 namespace ns_BSTAlignedHeapArrayAllocator_AllocatorFunctor_dtor {
@@ -10794,7 +10768,6 @@ extern "C" TargetStruct* BSTPoint3Base_float_operator_assign(TargetStruct* dest,
 }   // namespace ns_BSTPoint3Base_float_operator_assign
 
 // @f4 0x1402bd150
-namespace ns_NiPointer_BSShaderTextureSet_operator_assign_BSDismember {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSShaderTextureSet_operator_assign_BSDismember(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -10810,7 +10783,6 @@ OwnedRef** NiPointer_BSShaderTextureSet_operator_assign_BSDismember(OwnedRef** d
     }
     return destination;
 }
-}   // namespace ns_NiPointer_BSShaderTextureSet_operator_assign_BSDismember
 
 // @f4 0x1402bd190
 namespace ns_NiPointer_BSSubIndexTriShape_operator_assign_BSDismember {
@@ -10843,7 +10815,6 @@ ObjectPtr& ObjectPtr::NiPointer_BSSubIndexTriShape_operator_assign_BSDismember(c
 }   // namespace ns_NiPointer_BSSubIndexTriShape_operator_assign_BSDismember
 
 // @f4 0x1402bd1d0
-namespace ns_NiPointer_BSSubIndexTriShape_operator_assign_BSDismember_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -10877,7 +10848,6 @@ RefCell42a* NiPointer_BSSubIndexTriShape_operator_assign_BSDismember_2(RefCell42
 
     return self;
 }
-}   // namespace ns_NiPointer_BSSubIndexTriShape_operator_assign_BSDismember_2
 
 // @f4 0x1402bd210
 // src: REASONED; Retains the new reference before releasing the old one.
@@ -10908,7 +10878,6 @@ void* BSDismember_BoneMapEntry_operator_assign(void* apThis)
 }   // namespace ns_BSDismember_BoneMapEntry_operator_assign
 
 // @f4 0x1402bd290
-namespace ns_BSTScrapSet_Entry_operator_assign_NiPointer {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** BSTScrapSet_Entry_operator_assign_NiPointer(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -10924,7 +10893,6 @@ OwnedRef** BSTScrapSet_Entry_operator_assign_NiPointer(OwnedRef** destination, O
     }
     return destination;
 }
-}   // namespace ns_BSTScrapSet_Entry_operator_assign_NiPointer
 
 // @f4 0x1402bd2d0
 namespace ns_BSTBTreePolicy_EntryAccum_operator_assign_NiPointer {
@@ -11001,12 +10969,10 @@ void* BSTBTreePolicy_EntryAccum_operator_assign_uint(void* apArg1, void* apArg2)
 }   // namespace ns_BSTBTreePolicy_EntryAccum_operator_assign_uint
 
 // @f4 0x1402bd440
-namespace ns_NiPointer_BSGeometrySegmentData_operator_cast_BSGeometrySegmentData {
 uint64_t NiPointer_BSGeometrySegmentData_operator_cast_BSGeometrySegmentData(const unsigned char* object)
 {
     return *reinterpret_cast<const uint64_t*>(object);
 }
-}   // namespace ns_NiPointer_BSGeometrySegmentData_operator_cast_BSGeometrySegmentData
 
 // @f4 0x1402bd450
 namespace ns_NiPointer_BSShaderTextureSet_operator_cast_BSShaderTextureSet {
@@ -11177,7 +11143,6 @@ uintptr_t BSTArrayIterator_NiPointer_BSSubIndexTriShape_operator_inc(Object* obj
 }   // namespace ns_BSTArrayIterator_NiPointer_BSSubIndexTriShape_operator_inc
 
 // @f4 0x1402bd530
-namespace ns_BSTObjectArena_Iterator_operator_inc_HavokBodySaveLoad_BSTObjectArenaHeapAlloc {
 // One block of a block chain; the next block follows the fixed-size payload.
 // src: reasoned name (0x380-byte payload and a next link, as in BlockChain)
 struct ChainBlock
@@ -11208,7 +11173,6 @@ ChainCursor* Advance(ChainCursor* cursor)
     }
     return cursor;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_inc_HavokBodySaveLoad_BSTObjectArenaHeapAlloc
 
 // @f4 0x1402bd560
 // src: REASONED advances the iterator and follows the next chunk when the current one ends.
@@ -11226,7 +11190,6 @@ uintptr_t* AdvanceChunkIteratorBy38ToBoundary700(uintptr_t* fields) {
 }
 
 // @f4 0x1402bd590
-namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_FinalizeDismembermentData {
 // Reasoned: a writer that stores a value through the pointer it holds (a visitor callback; always continues).
 struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_FinalizeDismembermentData_Writer
 {
@@ -11239,31 +11202,24 @@ bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_Finalize
     *target = *value;
     return true;
 }
-}   // namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_FinalizeDismembermentData
 
 // @f4 0x1402bd5a0
-namespace ns_BSTBTreePolicy_NoOpFunctor_operator_call_NiPointer {
 // Always reports the same state value.
 int BSTBTreePolicy_NoOpFunctor_operator_call_NiPointer()
 {
     return 1;
 }
-}   // namespace ns_BSTBTreePolicy_NoOpFunctor_operator_call_NiPointer
 
 // @f4 0x1402bd5b0
-namespace ns_BSTBTreePolicy_NoOpFunctor_operator_call_BSFixedString_uint_BSDismember_BSDismember {
 // BSTBTreePolicy_NoOpFunctor_operator_call_BSFixedString_uint_BSDismember_BSDismember: returns the constant 1.
 // src: reasoned â€” immediate-return shape.
 int BSTBTreePolicy_NoOpFunctor_operator_call_BSFixedString_uint_BSDismember_BSDismember(void* self) { return 1; }
-}   // namespace ns_BSTBTreePolicy_NoOpFunctor_operator_call_BSFixedString_uint_BSDismember_BSDismember
 
 // @f4 0x1402bd5c0
-namespace ns_BSTBTreePolicy_NoOpFunctor_operator_call_BSFixedString_uint_BSDismember_BSDismember_2 {
 // Does nothing (an empty override or callback).
 void BSTBTreePolicy_NoOpFunctor_operator_call_BSFixedString_uint_BSDismember_BSDismember_2()
 {
 }
-}   // namespace ns_BSTBTreePolicy_NoOpFunctor_operator_call_BSFixedString_uint_BSDismember_BSDismember_2
 
 // @f4 0x1402bd5d0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_FinalizeDismembermentData {
@@ -11963,7 +11919,6 @@ void BSDismembermentExtraData::AddObjectForBodyPart(int32_t limb, NiAVObject* ob
 }   // namespace ns_BSDismembermentExtraData_AddObjectForBodyPart
 
 // @f4 0x1402bde80
-namespace ns_BSTArray_AddUninitialized_DismemberCSData {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -11980,7 +11935,6 @@ uint32_t BSTArray_AddUninitialized_BSDismember(BhkNPCollisionObjectPtrArray* arr
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_DismemberCSData
 
 // @f4 0x1402bdec0
 namespace ns_BSTArray_NiNode_BSScrapArrayAllocator_AddUninitialized {
@@ -12134,7 +12088,6 @@ void* BSPointerHandleTESObjectREFRBSUntypedPointerHandle215FinalizeDismemberment
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_FinalizeDismembermentData
 
 // @f4 0x1402be080
-namespace ns_BSTAlignedHeapArrayAllocator_AllocatorFunctor_Allocate {
 uint64_t BSTAlignedHeapArrayAllocatorBase_Allocate(uint64_t, uint8_t, uint32_t, uint32_t);
 
 uint64_t BSTAlignedHeapArrayAllocator_AllocatorFunctor_Allocate(uint64_t self, uint64_t auiSize, uint64_t auiElemSize)
@@ -12142,10 +12095,8 @@ uint64_t BSTAlignedHeapArrayAllocator_AllocatorFunctor_Allocate(uint64_t self, u
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     return BSTAlignedHeapArrayAllocatorBase_Allocate(value1, 16, static_cast<uint32_t>(auiSize), static_cast<uint32_t>(auiElemSize));
 }
-}   // namespace ns_BSTAlignedHeapArrayAllocator_AllocatorFunctor_Allocate
 
 // @f4 0x1402be1a0
-namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Begin {
 struct BlockIterator {
     char* current;
     void* block;
@@ -12183,10 +12134,8 @@ BlockIterator BlockChain::GetPosition() const
     return current == start ? BlockIterator(GetStart(), 0)
                             : BlockIterator(firstBlock ? current : 0, firstBlock);
 }
-}   // namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Begin
 
 // @f4 0x1402be210
-namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_Begin {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary700(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -12212,7 +12161,6 @@ uint64_t* BuildChunkIteratorAtBoundary700(const uintptr_t* fields, uint64_t* res
     result[1] = selected[1];
     return result;
 }
-}   // namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_Begin
 
 // @f4 0x1402be290
 namespace ns_BSTArray_BSDismember_DismemberCSData_BSTArrayHeapAllocator_Clear {
@@ -13377,7 +13325,6 @@ void NiMatrix3::GetRow(uint32_t column, NiPoint3* out) const
 }   // namespace ns_NiMatrix3_GetRow_NiPoint3
 
 // @f4 0x1402bf270
-namespace ns_BGSCameraShot_GetTargetObject {
 // Stand-in for the pointed-to type until include/ defines it.
 struct BGSCameraShot {
     uint8_t unknown0[104];
@@ -13387,7 +13334,6 @@ struct BGSCameraShot {
 
 // Reads the value through argument 1.
 int BGSCameraShot::GetTargetObject() { return Data_eTarget; }
-}   // namespace ns_BGSCameraShot_GetTargetObject
 
 // @f4 0x1402bf280
 namespace ns_BSDismembermentLimbExtraData_GetValue {
@@ -13403,7 +13349,6 @@ int BSDismembermentLimbExtraData::GetValue() { return iValue; }
 }   // namespace ns_BSDismembermentLimbExtraData_GetValue
 
 // @f4 0x1402bf290
-namespace ns_BSTScatterTableKernel_HashToEntry_BSDismember {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSDismember(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -13414,7 +13359,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSDismember(void* rcx, uin
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSDismember
 
 // @f4 0x1402bf2b0
 namespace ns_BSTScatterTableKernel_HashToEntry_BSDismember_2 {
@@ -13597,7 +13541,6 @@ void NiMatrix3::MakeYRotation(float fAngle)
 }   // namespace ns_NiMatrix3_MakeYRotation
 
 // @f4 0x1402bf4e0
-namespace ns_BSTBTreePolicy_MoveToNode_NiPointer {
 // BSTBTreePolicy_MoveToNode_NiPointer: copies count items from one block to another, from and to the given indices, in both of the block's
 // parallel arrays of seven 8-byte items. The block is a private stand-in; the item type is known only by its width.
 
@@ -13617,10 +13560,8 @@ void BSTBTreePolicy_MoveToNode_NiPointer(ItemBlock* target, uint32_t targetIndex
         memcpy_s(&target->second[targetIndex], size, &source->second[sourceIndex], size);
     }
 }
-}   // namespace ns_BSTBTreePolicy_MoveToNode_NiPointer
 
 // @f4 0x1402bf560
-namespace ns_BSTBTreePolicy_MoveToNode_BSDismember {
 // Copies a run of elements to the destination, then the matching run seven elements further on.
 void BSTBTreePolicy_MoveToNode_BSDismember(uint64_t* destination, uint32_t destinationIndex, const uint64_t* source, uint32_t sourceIndex, uint32_t count)
 {
@@ -13632,7 +13573,6 @@ void BSTBTreePolicy_MoveToNode_BSDismember(uint64_t* destination, uint32_t desti
         memcpy_s(&destination[to + 7], bytes, &source[from + 7], bytes);
     }
 }
-}   // namespace ns_BSTBTreePolicy_MoveToNode_BSDismember
 
 // @f4 0x1402bf5e0
 namespace ns_BSTBTreePolicy_NewNode_NiPointer {
@@ -13717,12 +13657,10 @@ void BSTScatterTableKernel_NoOpFunctor_FinalizeDismembermentData()
 }
 
 // @f4 0x1402bf740
-namespace ns_BSTObjectArena_PageEnd_NiAVObject {
 void* BSTObjectArena_PageEnd_NiAVObject(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
-}   // namespace ns_BSTObjectArena_PageEnd_NiAVObject
 
 // @f4 0x1402bf750
 namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_PageEnd {
@@ -13749,12 +13687,10 @@ Obj* BSTObjectArena_PageEnd_BGSBodyPartDefs(Obj* self) { return (Obj*)(self + 0x
 }   // namespace ns_BSTObjectArena_PageEnd_BGSBodyPartDefs
 
 // @f4 0x1402bf790
-namespace ns_BSTObjectArena_PageEndT_NiAVObject {
 void* BSTObjectArena_PageEndT_NiAVObject(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
-}   // namespace ns_BSTObjectArena_PageEndT_NiAVObject
 
 // @f4 0x1402bf7a0
 namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_PageEndT {
@@ -14911,7 +14847,6 @@ void* BSShaderMaterialExtraData_Tag()
 }   // namespace ns_BSShaderMaterialExtraData_Tag
 
 // @f4 0x1402c09b0
-namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_begin {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary700_1402c09b0(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -14937,7 +14872,6 @@ uint64_t* BuildChunkIteratorAtBoundary700_1402c09b0(const uintptr_t* fields, uin
     result[1] = selected[1];
     return result;
 }
-}   // namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_begin
 
 // @f4 0x1429bfad0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismember {
@@ -14960,14 +14894,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDism
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismember
 
 // @f4 0x1429bfb00
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSDismember {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSDismember(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSDismember
 
 // @f4 0x1429bfb10
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember {
@@ -15090,7 +15022,6 @@ void init_BSDismembermentExtraData_ms_RTTI()
 }   // namespace ns_init_BSDismembermentExtraData_ms_RTTI
 
 // @f4 0x1429bfc50
-namespace ns_init_BSDismembermentLimbExtraData_ms_RTTI {
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t BSDismembermentLimbExtraData_ms_RTTI;
@@ -15102,7 +15033,6 @@ void RegisterType_BSDismembermentLimbExtraData()
 {
     NiRTTI_ctor(&BSDismembermentLimbExtraData_ms_RTTI, "BSDismembermentLimbExtraData", &NiIntegerExtraData_ms_RTTI);
 }
-}   // namespace ns_init_BSDismembermentLimbExtraData_ms_RTTI
 
 // @f4 0x1429bfc70
 namespace ns_init_BSDismembermentExtraData_sTag {
@@ -15166,7 +15096,6 @@ void init_DEG_90_BSDismember()
 }   // namespace ns_init_DEG_90_BSDismember
 
 // @f4 0x1429bfd30
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSDismember {
 extern unsigned char EmptyIdentifierSC_BSDismember[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -15174,7 +15103,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSDismember()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSDismember, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSDismember
 
 // @f4 0x1429bfd40
 namespace ns_init_BSDismember_bDebugDismemberments {
@@ -15289,7 +15217,6 @@ void init_bhkConvert_vHk2BSScaleSC_BSDismember()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BSDismember
 
 // @f4 0x142b61f40
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismember {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -15304,7 +15231,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismember
 
 // @f4 0x142b61fa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember {

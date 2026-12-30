@@ -223,7 +223,6 @@ void BGSAttachTechniques_InitSDM()
 }   // namespace ns_BGSAttachTechniques_InitSDM
 
 // @f4 0x140171450
-namespace ns_BGSAttachTechniques_KillSDM {
 // src: reasoned name
 
 void BGSMultiTechniqueAttach_Shutdown();
@@ -234,7 +233,6 @@ void* BGSAttachTechniques_KillSDM()
     BGSMultiTechniqueAttach_Shutdown();
     return BSAttachTechniques_KillAll();
 }
-}   // namespace ns_BGSAttachTechniques_KillSDM
 
 // @f4 0x140171550
 namespace ns_BGSAttachTechniques_DetachItem {
@@ -1600,7 +1598,6 @@ Obj* BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_ctor_BGSAttachTechnique
 }   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_ctor_BGSAttachTechniques
 
 // @f4 0x140173760
-namespace ns_BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_ctor {
 void BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_SetName(void* apThis);
 
 void* BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_ctor(void* apThis)
@@ -1608,7 +1605,6 @@ void* BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_ctor(void* apThis)
 	BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_SetName(apThis);
 	return apThis;
 }
-}   // namespace ns_BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_ctor
 
 // @f4 0x140173810
 namespace ns_BGSParticleArrayAttach_CollectEmitterPolicy_ctor {
@@ -3135,7 +3131,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BSAttachTechniques(void*, void* blo
 }
 
 // @f4 0x140174e10
-namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_DestructItems {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -3153,7 +3148,6 @@ void BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_DestructItems(RefCounte
 			pObject->DeleteThis();
 	}
 }
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140174e80
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BGSAttachTechniques_2 {

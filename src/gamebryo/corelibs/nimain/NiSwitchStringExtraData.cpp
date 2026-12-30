@@ -205,7 +205,6 @@ struct Writer{virtual void v0();virtual void v1();virtual void v2();virtual void
 }   // namespace ns_NiSwitchStringExtraData_SaveBinary
 
 // @f4 0x141bd5720
-namespace ns_NiSwitchStringExtraData_IsEqual {
 // Reference: FNV niswitchstringextradata.cpp; reference type identity unconfirmed.
 struct StringData {void* field00;void* field08;void* field10;unsigned int m_uiSize;char** m_ppcStrings;int m_iType;bool NiSwitchStringExtraData_IsEqual(StringData*);};
 bool StringData::NiSwitchStringExtraData_IsEqual(StringData* pkOther)
@@ -251,7 +250,6 @@ bool StringData::NiSwitchStringExtraData_IsEqual(StringData* pkOther)
     return true;
 
 }
-}   // namespace ns_NiSwitchStringExtraData_IsEqual
 
 // @f4 0x141bd5810
 namespace ns_NiSwitchStringExtraData_CreateObject {

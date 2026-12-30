@@ -1103,7 +1103,6 @@ void BSFadeNode::MergeWorldBounds()
 }   // namespace ns_BSFadeNode_MergeWorldBounds
 
 // @f4 0x1427d2a50
-namespace ns_RegisterBSFadeNode {
 void NiNode_CreateObject();
 void NiStream_RegisterLoader(const char*, void (*)());
 
@@ -1111,7 +1110,6 @@ void RegisterBSFadeNode()
 {
     NiStream_RegisterLoader("BSFadeNode", NiNode_CreateObject);
 }
-}   // namespace ns_RegisterBSFadeNode
 
 // @f4 0x1427d2a70
 namespace ns_UnregisterBSFadeNode {
@@ -1124,9 +1122,7 @@ void UnregisterBSFadeNode()
 }   // namespace ns_UnregisterBSFadeNode
 
 // @f4 0x1427d2a90
-namespace ns_CheckFlag {
 bool CheckFlag(unsigned int a, unsigned int b) { return (a & b) != 0; }
-}   // namespace ns_CheckFlag
 
 // @f4 0x1427d2aa0
 // Sets or clears the mask bits in flags.
@@ -1732,7 +1728,6 @@ int NiUpdateData::QFadeNodeDepth() {
 }   // namespace ns_NiUpdateData_QFadeNodeDepth
 
 // @f4 0x1427d32c0
-namespace ns_BSFadeNode_QFadeOutMultiplier {
 extern "C" float BSFadeNode_pfFadeOutMultiplierA[];
 
 float BSFadeNode_QFadeOutMultiplier(int32_t index)
@@ -1740,7 +1735,6 @@ float BSFadeNode_QFadeOutMultiplier(int32_t index)
     float val = BSFadeNode_pfFadeOutMultiplierA[index];
     return val;
 }
-}   // namespace ns_BSFadeNode_QFadeOutMultiplier
 
 // @f4 0x1427d32f0
 namespace ns_BSFadeNode_QForceNoLightingUpdate {

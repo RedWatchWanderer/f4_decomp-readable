@@ -917,7 +917,6 @@ void BSProceduralLightningController_GuaranteeTimeRange(BSProceduralLightningCon
 }   // namespace ns_BSProceduralLightningController_GuaranteeTimeRange
 
 // @f4 0x141cf6010
-namespace ns_BSProceduralLightningController_ProcessClone {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -1117,7 +1116,6 @@ void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arClonin
     LCopy:;
     return;
 }
-}   // namespace ns_BSProceduralLightningController_ProcessClone
 
 // @f4 0x141cf6180
 namespace ns_BSProceduralLightningController_PostLinkObject {
@@ -1583,7 +1581,6 @@ void BSProceduralLightningController::SetTasklet(BSTasklet* apTasklet)
 }   // namespace ns_BSProceduralLightningController_SetTasklet
 
 // @f4 0x141cf6660
-namespace ns_CreateNS_BSProceduralLightningController_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSProceduralLightningController_CreateObject();
 
@@ -1592,7 +1589,6 @@ void CreateNS_BSProceduralLightningController_Create(void)
     BSProceduralLightningController_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSProceduralLightningController_Create
 
 // @f4 0x141cf6680
 namespace ns_BSProceduralLightningController_lambda_97a38d9a_operator_call {
@@ -1982,7 +1978,6 @@ void Instance::BSProceduralGeometry_Lightning_Instance_dtor()
 }   // namespace ns_BSProceduralGeometry_Lightning_Instance_dtor
 
 // @f4 0x141cf6d20
-namespace ns_NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1998,7 +1993,6 @@ OwnedRef** NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningCont
     }
     return destination;
 }
-}   // namespace ns_NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController
 
 // @f4 0x141cf6d60
 namespace ns_NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController_2 {
@@ -2038,7 +2032,6 @@ RefCell42a* NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningCon
 }   // namespace ns_NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController_2
 
 // @f4 0x141cf6da0
-namespace ns_NiPointer_NiShadeProperty_operator_assign_BSProceduralLightningController {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiShadeProperty_operator_assign_BSProceduralLightningController(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -2054,7 +2047,6 @@ OwnedRef** NiPointer_NiShadeProperty_operator_assign_BSProceduralLightningContro
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiShadeProperty_operator_assign_BSProceduralLightningController
 
 // @f4 0x141cf6e60
 namespace ns_BSProceduralLightningController_scalar_deleting_dtor {

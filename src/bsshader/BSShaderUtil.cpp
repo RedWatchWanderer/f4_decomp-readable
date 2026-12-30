@@ -5390,7 +5390,6 @@ void* BSShaderUtil_SetTexturesCanDegrade_functor_scalar_deleting_dtor(functor* s
 }   // namespace ns_BSShaderUtil_SetTexturesCanDegrade_functor_scalar_deleting_dtor
 
 // @f4 0x1428247a0
-namespace ns_BSTObjectArena_Allocate_BSShaderUtil {
 struct Bucket {
     char data[0x1000];
     void* next;  // 1000
@@ -5411,7 +5410,6 @@ Bucket* BSTObjectArena_Allocate_BSShaderUtil()
     Bucket* block = BSTObjectArena_Reserve_BSShaderUtil();
     return block ? InitBlock(block) : 0;
 }
-}   // namespace ns_BSTObjectArena_Allocate_BSShaderUtil
 
 // @f4 0x1428247e0
 // src: reasoned name. A block of a chunked queue: 0x20100 bytes of items, then the link to the next block.
@@ -5692,7 +5690,6 @@ unsigned int BSShaderManager_GetDebugMode()
 }
 
 // @f4 0x142824b20
-namespace ns_BSLightingShaderProperty_GetEmitColor {
 struct NiColor
 {
     float x, y, z;
@@ -5718,7 +5715,6 @@ NiColor* BSLightingShaderProperty::BSLightingShaderProperty_GetEmitColor(NiColor
     out->z *= s;
     return out;
 }
-}   // namespace ns_BSLightingShaderProperty_GetEmitColor
 
 // @f4 0x142824b70
 // Stand-in for the object this getter reads; only the flag word at 0x28 is known.
@@ -5889,7 +5885,6 @@ NiTexture* BSLightingShaderMaterialBase::QLookupTexture() {
 }
 
 // @f4 0x142824d00
-namespace ns_BSSceneGraph_QMenuSceneGraph {
 // BSSceneGraph_QMenuSceneGraph: returns the byte at +0x158.
 // src: reasoned (name unknown)
 struct BSSceneGraph {
@@ -5945,7 +5940,6 @@ uint8_t BSSceneGraph::BSSceneGraph_QMenuSceneGraph()
 {
     return bMenuSceneGraph;
 }
-}   // namespace ns_BSSceneGraph_QMenuSceneGraph
 
 // @f4 0x142824d10
 extern unsigned int BSDFLightShader_uiNonOrthoFilter;
@@ -6044,7 +6038,6 @@ struct BSDFCompositeShader {
 BSTriShape* BSDFCompositeShader::QScreenTriShape() { return spScreenTriShape; }
 
 // @f4 0x142824d50
-namespace ns_BSShadowLight_QShadowMap {
 // One element stored in the indexed table; the field read by this accessor sits at 0x50.
 struct Record {
     __int64 unk00;
@@ -6160,7 +6153,6 @@ struct BSShadowLight {
 int BSShadowLight::QShadowMap(uint32_t index) {
     return lShadowMapData_pBuffer[index].value;
 }
-}   // namespace ns_BSShadowLight_QShadowMap
 
 // @f4 0x142824d70
 struct BSDFLightShader {

@@ -290,7 +290,6 @@ BSScript::IMemoryPagePolicy* BSScript_IMemoryPagePolicy_scalar_deleting_dtor(BSS
 }   // namespace ns_BSScript_IMemoryPagePolicy_scalar_deleting_dtor
 
 // @f4 0x14271d820
-namespace ns_BSScript_SimpleAllocMemoryPagePolicy_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -313,7 +312,6 @@ void* BSScript_SimpleAllocMemoryPagePolicy_scalar_deleting_dtor(void** self, uin
     }
     return self;
 }
-}   // namespace ns_BSScript_SimpleAllocMemoryPagePolicy_scalar_deleting_dtor
 
 // @f4 0x14271d880
 namespace ns_BSScript_IMemoryPagePolicy_CreatePage {

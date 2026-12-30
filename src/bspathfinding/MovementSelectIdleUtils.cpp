@@ -477,7 +477,6 @@ bool PickAndPlayLargeDeltaWithoutPathIdle(
 }   // namespace ns_MovementSelectIdleUtils_PickAndPlayLargeDeltaWithoutPathIdle
 
 // @f4 0x1424f4530
-namespace ns_IdleResultMovementData_Write {
 struct BSPathingStreamWrite {
     virtual void Write(void* value);
     virtual void Unused1();
@@ -492,10 +491,8 @@ void IdleResultMovementData_Write(char* object, BSPathingStreamWrite& stream)
     stream.Write(object + 0xD0);
     stream.WriteValue(*reinterpret_cast<uint32_t*>(object + 0xD8));
 }
-}   // namespace ns_IdleResultMovementData_Write
 
 // @f4 0x1424f4570
-namespace ns_IdleResultMovementData_Read {
 struct BSPathingStreamRead {
     virtual void Read(void* value);
     virtual void Unused1();
@@ -510,7 +507,6 @@ void IdleResultMovementData_Read(char* object, BSPathingStreamRead& stream)
     stream.Read(object + 0xD0);
     stream.ReadValue(object + 0xD8);
 }
-}   // namespace ns_IdleResultMovementData_Read
 
 // @f4 0x1424f4610
 struct Source {

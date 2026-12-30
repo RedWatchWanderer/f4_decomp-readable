@@ -7891,7 +7891,6 @@ void SaveLoadMessageStringEvent_dtor(char* apThis)
 }   // namespace ns_SaveLoadMessageStringEvent_dtor
 
 // @f4 0x140a59ee0
-namespace ns_SaveLoadMessageStringData_operator_assign {
 // src: reasoned name. Two strings side by side (copied by 0x141b42850 and 0x141b41ed0).
 struct StringPair {
     void* first;   // 00
@@ -7909,7 +7908,6 @@ StringPair* SaveLoadMessageStringData_operator_assign(StringPair* pair, const St
     BSFixedString_operator_assign(&pair->second, &other->second);
     return pair;
 }
-}   // namespace ns_SaveLoadMessageStringData_operator_assign
 
 // @f4 0x140a5a320
 namespace ns_BSTEventSink_ColorUpdateEvent_scalar_deleting_dtor {

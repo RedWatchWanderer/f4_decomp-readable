@@ -9105,7 +9105,6 @@ extern "C" void std_Pmf_wrap_operator_call_BSLegalDocument(void* self, void* _Pf
 }
 
 // @f4 0x1425bea80
-namespace ns_std_Pmf_wrap_operator_call_BSBNetAccountManager {
 struct Dispatcher
 {
     void (*invoke)(void* context, uint32_t value, void* data, void* extra);
@@ -9115,7 +9114,6 @@ void std_Pmf_wrap_operator_call_BSBNetAccountManager(Dispatcher* object, void* c
 {
     object->invoke(context, value, data, extra);
 }
-}   // namespace ns_std_Pmf_wrap_operator_call_BSBNetAccountManager
 
 // @f4 0x1425beab0
 namespace ns_bnet_impl_detail_FixedString_operator_add_assign_char_1024 {
@@ -13719,13 +13717,11 @@ void* std_tuple_Get_rest_Ph_1_2_BSBNetAccountManager(void* value)
 }   // namespace ns_std_tuple_Get_rest_Ph_1_2_BSBNetAccountManager
 
 // @f4 0x1425c1d30
-namespace ns_std_tuple_Get_rest_Ph_1_2_BSBNetAccountManager_2 {
 // Returns its argument unchanged.
 void* std_tuple_Get_rest_Ph_1_2_BSBNetAccountManager_2(void* object)
 {
     return object;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_1_2_BSBNetAccountManager_2
 
 // @f4 0x1425c1d40
 namespace ns_std_tuple_Get_rest_Ph_1_2_BSBNetAccountManager_3 {

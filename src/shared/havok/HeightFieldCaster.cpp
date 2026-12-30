@@ -3223,7 +3223,6 @@ int64_t BSTScrapSet_TESObjectREFR_ctor_HeightFieldCaster(int64_t self)
 }
 
 // @f4 0x140064d40
-namespace ns_bhkAutoWorldMark_ctor_bhkWorld {
 struct bhkAutoWorldMark;
 struct bhkWorld;
 
@@ -3275,7 +3274,6 @@ bhkAutoWorldMark* bhkAutoWorldMark_ctor_bhkWorld(bhkAutoWorldMark* apArg1, bhkWo
     apArg1->pWorld = 0;
     return apArg1;
 }
-}   // namespace ns_bhkAutoWorldMark_ctor_bhkWorld
 
 // @f4 0x140065000
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -4779,7 +4777,6 @@ void TESObjectCELL::BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_BSTSetKeyVal
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_BSTSetKeyValuePolicy
 
 // @f4 0x140066dd0
-namespace ns_HeightFieldCaster_QCastLen {
 struct HeightFieldCaster
 {
     char pad[64];
@@ -4791,7 +4788,6 @@ float HeightFieldCaster::HeightFieldCaster_QCastLen()
 {
     return fCastLen;
 }
-}   // namespace ns_HeightFieldCaster_QCastLen
 
 // @f4 0x140066de0
 namespace ns_BSTHashMapBase_QContainsKey_TESObjectREFR_BSTScrapSet_Entry {

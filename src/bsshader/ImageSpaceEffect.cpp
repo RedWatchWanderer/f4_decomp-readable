@@ -212,13 +212,11 @@ void ImageSpaceEffect::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* apP
 }   // namespace ns_ImageSpaceEffect_Render
 
 // @f4 0x1428ce4d0
-namespace ns_ImageSpaceEffect_Dispatch {
 class ImageSpaceEffectVatsTarget;
 
 void ImageSpaceEffect_Dispatch(ImageSpaceEffectVatsTarget*)
 {
 }
-}   // namespace ns_ImageSpaceEffect_Dispatch
 
 // @f4 0x1428ce4e0
 namespace ns_ImageSpaceEffect_AcquireRenderTargets {

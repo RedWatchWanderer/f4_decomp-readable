@@ -985,7 +985,6 @@ void StatusWindowSetCurrentLanguage(void* first, void* second)
 }
 
 // @f4 0x14241a930
-namespace ns_Scaleform_GFx_IMEManagerBase_CheckCandListExists {
 struct IMEManagerBase {
     uint64_t unk00;
     uint64_t unk08;
@@ -1005,7 +1004,6 @@ struct IMEManagerBase {
 unsigned int IMEManagerBase::CheckCandListExists() {
     return bCheckIMEExists;
 }
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_CheckCandListExists
 
 // @f4 0x14241abb0
 // Does nothing (an empty override or callback).
@@ -1385,7 +1383,6 @@ extern "C" void Scaleform_String_operator_assign_char(void* self, const char* te
 void Scaleform_GFx_AS3_IMEManager_SetIMEMoviePath(void* self, const char* text) { Scaleform_String_operator_assign_char((char*)self + 0x10, text); }
 
 // @f4 0x14241bea0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_IMEEventEx_SetMessage {
 struct IMEEventEx;
 
 struct IMEEventEx
@@ -1401,7 +1398,6 @@ void IMEEventEx::SetMessage()
 {
     Scaleform_GFx_ASString_operator_assign_char(&m60);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_IMEEventEx_SetMessage
 
 // @f4 0x14241beb0
 namespace ns_Scaleform_GFx_AS3_LoadQueueEntry_SetNotifyLoadInitCInterface {

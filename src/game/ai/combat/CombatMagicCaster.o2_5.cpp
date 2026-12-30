@@ -232,7 +232,6 @@ EffectItem* CombatInventoryItemMagic::QEffect() {
 }   // namespace ns_CombatInventoryItemMagic_QEffect
 
 // @f4 0x141083660
-namespace ns_CheckForHostileCasterFunctor_QHostileCaster {
 struct CheckForHostileCasterFunctor {
     uint32_t fDistanceSquared;
     uint8_t bCheckCharge;
@@ -243,7 +242,6 @@ struct CheckForHostileCasterFunctor {
 unsigned int CheckForHostileCasterFunctor::QHostileCaster() {
     return bHostileCaster;
 }
-}   // namespace ns_CheckForHostileCasterFunctor_QHostileCaster
 
 // @f4 0x141083670
 namespace ns_BSTSingletonSDM_QInstance_CombatMagicEffectDataManager {
@@ -369,7 +367,6 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Co
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatMagicEffectData
 
 // @f4 0x141083710
-namespace ns_CombatThreat_QThreatRef {
 struct Self {
     void* f00;
     void* f08;
@@ -383,7 +380,6 @@ int* CombatThreat_QThreatRef(Self* self, int* out)
     *out = self->value;
     return out;
 }
-}   // namespace ns_CombatThreat_QThreatRef
 
 // @f4 0x141083720
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_CombatMagicEffectData {

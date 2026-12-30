@@ -2543,7 +2543,6 @@ uint32_t StaticTextDef::Scaleform_GFx_StaticTextDef_HasInstances() const
 }   // namespace ns_Scaleform_GFx_StaticTextDef_HasInstances
 
 // @f4 0x1422ffd80
-namespace ns_Scaleform_Render_Font_HasLayout {
 struct Font
 {
     uint32_t Scaleform_Render_Font_HasLayout() const;
@@ -2558,7 +2557,6 @@ uint32_t Font::Scaleform_Render_Font_HasLayout() const
 {
     return flag;
 }
-}   // namespace ns_Scaleform_Render_Font_HasLayout
 
 // @f4 0x142300380
 class DispatchInterface_14 {

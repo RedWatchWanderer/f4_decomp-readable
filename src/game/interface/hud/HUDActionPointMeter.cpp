@@ -311,7 +311,6 @@ void HUDActionPointMeter::OnBeginFlashingMeter()
 }   // namespace ns_HUDActionPointMeter_OnBeginFlashingMeter
 
 // @f4 0x140a03a20
-namespace ns_HUDActionPointMeter_SetPercent {
 struct ActionPointMeter;
 struct ActionPointSource {
     void* owner;
@@ -328,7 +327,6 @@ void HUDActionPointMeter_SetPercent(ActionPointMeter* meter, bool forceVisible)
     bool visible = forceVisible || !(HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(BSTSingletonImplicit_ActorValue_QInstance(meter)->values) >= real_42c80000);
     HUDMeter_SetPercent(meter, visible);
 }
-}   // namespace ns_HUDActionPointMeter_SetPercent
 
 // @f4 0x140a03a70
 // src: reasoned name. The fields this function touches.

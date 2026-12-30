@@ -36,7 +36,6 @@ void NiAnimationKey_LoadBinary(uint64_t value, void* owner)
 }
 
 // @f4 0x141c2bfd0
-namespace ns_NiAnimationKey_SaveBinary {
 struct NiStream
 {
     uint8_t unknown000[0x3a0];
@@ -49,7 +48,6 @@ void NiAnimationKey_SaveBinary(NiStream& object, NiAnimationKey* context)
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }
-}   // namespace ns_NiAnimationKey_SaveBinary
 
 // @f4 0x141c2c060
 // Does nothing (an empty override or callback).

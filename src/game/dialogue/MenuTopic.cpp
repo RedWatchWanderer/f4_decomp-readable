@@ -1803,7 +1803,6 @@ void ForEachWithDebugName(void* a, void* b, void* name) { DebugNameFunctor f; f.
 }   // namespace ns_BSInputEnableManager_AllocateNewLayer_lambda_0183a108
 
 // @f4 0x140ca5050
-namespace ns_BSInputEnableManager_DebugNameFunctor_lambda_0183a108_operator_call {
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
 extern "C" void* BSFixedString_operator_shl(void* self, const char* str);
 extern "C" char str_s_08X_now_dialogue_speaker;
@@ -1833,7 +1832,6 @@ extern "C" void BSInputEnableManager_DebugNameFunctor_lambda_0183a108_operator_c
     BSsprintf_char_uint64(buffer, 0x100, &str_s_08X_now_dialogue_speaker, text, ebx);
     BSFixedString_operator_shl(out, buffer);
 }
-}   // namespace ns_BSInputEnableManager_DebugNameFunctor_lambda_0183a108_operator_call
 
 // @f4 0x140ca50c0
 extern "C" {

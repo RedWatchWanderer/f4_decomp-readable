@@ -24,12 +24,10 @@ BGSPreviewTransform::BGSPreviewTransform()
 }
 
 // @f4 0x140054a00
-namespace ns_BGSPreviewTransform_InitializeDataComponent {
 void BGSPreviewTransform_InitializeDataComponent(BGSPreviewTransform* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
-}   // namespace ns_BGSPreviewTransform_InitializeDataComponent
 
 // @f4 0x140054a10
 // Does nothing (an empty override or callback).

@@ -575,12 +575,10 @@ const BGSPackageFlagOverrides* BGSProcedureTreeSimultaneous_GetFlagOverrides(con
 }   // namespace ns_BGSProcedureTreeSimultaneous_GetFlagOverrides
 
 // @f4 0x1406beb90
-namespace ns_BGSProcedureHoldPositionExecState_GetHoldPositionLocation {
 
 const IAIWorldLocation* BGSProcedureHoldPositionExecState_GetHoldPositionLocation(const BGSProcedureHoldPositionExecState* self) {
     return self->pHoldLocation;
 }
-}   // namespace ns_BGSProcedureHoldPositionExecState_GetHoldPositionLocation
 
 // @f4 0x1406beba0
 namespace ns_BGSProcedureTreeOneChildExecState_GetHoldPositionLocation {

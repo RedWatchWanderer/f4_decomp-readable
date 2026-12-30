@@ -9,7 +9,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x14250ff60
-namespace ns_BSNavmeshTriangleEdgePortal_Write {
 struct BSPathingStreamWrite {
     virtual void Unused0();
     virtual void Unused1();
@@ -32,7 +31,6 @@ void BSNavmeshTriangleEdgePortal_Write(const char* record, BSPathingStreamWrite&
     stream.WriteUInt16(*reinterpret_cast<const uint16_t*>(record + 4));
     stream.WriteUInt8(*reinterpret_cast<const uint8_t*>(record + 6));
 }
-}   // namespace ns_BSNavmeshTriangleEdgePortal_Write
 
 // @f4 0x14250ffb0
 class DispatchInterface_19 {
@@ -180,7 +178,6 @@ extern "C" void BSNavmeshTriangleDoorPortal_Write(Cls* self, Vtbl** obj)
 }
 
 // @f4 0x1425100e0
-namespace ns_BSNavmeshTriangleDoorPortal_Read {
 struct BSPathingStreamRead {
     virtual void Unused0();
     virtual void Unused1();
@@ -199,7 +196,6 @@ void BSNavmeshTriangleDoorPortal_Read(char* object, BSPathingStreamRead& stream)
     stream.Write(object + 8);
     BSTPathingFactoryManager_Read_BSPathingDoor(&stream, object);
 }
-}   // namespace ns_BSNavmeshTriangleDoorPortal_Read
 
 // @f4 0x142510120
 namespace ns_BSNavmeshTriangleDoorPortal_FixupNumericID {

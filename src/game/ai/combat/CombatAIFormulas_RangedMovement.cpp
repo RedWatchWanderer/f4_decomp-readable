@@ -249,7 +249,6 @@ float CombatAIFormulas_CalcOptimalMaxRange(void* a, void* b)
 }
 
 // @f4 0x141241860
-namespace ns_CombatAIFormulas_CalcFindAttackLocationSearchDistance {
 extern "C" float CombatAIFormulas_CalcOffensiveMultOffset();
 extern "C" void CombatAIFormulas_Interpolate_3(float, float, float, float);
 
@@ -261,7 +260,6 @@ void CombatAIFormulas_CalcFindAttackLocationSearchDistance()
 {
     CombatAIFormulas_Interpolate_3(CombatAIFormulas_CalcOffensiveMultOffset(), fCombatFindAttackLocationSearchDistanceMin_uValue_str, fCombatFindAttackLocationSearchDistanceMid_uValue_str, fCombatFindAttackLocationSearchDistanceMax_uValue_str);
 }
-}   // namespace ns_CombatAIFormulas_CalcFindAttackLocationSearchDistance
 
 // @f4 0x1412418a0
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;

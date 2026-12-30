@@ -377,7 +377,6 @@ hkBaseObject* hkBaseObject_ctor_hkFinishLoadedObjectFlag(hkBaseObject* apArg1)
 }   // namespace ns_hkBaseObject_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1414ba3c0
-namespace ns_hkFinishLoadedObjectFlag_ctor {
 
 
 
@@ -386,10 +385,8 @@ hkFinishLoadedObjectFlag* hkFinishLoadedObjectFlag_ctor(hkFinishLoadedObjectFlag
     apArg1->m_finishing = 0;
     return apArg1;
 }
-}   // namespace ns_hkFinishLoadedObjectFlag_ctor
 
 // @f4 0x1414ba3d0
-namespace ns_hkMultiThreadCheck_ctor {
 
 
 
@@ -399,7 +396,6 @@ hkMultiThreadCheck* hkMultiThreadCheck_ctor(hkMultiThreadCheck* apArg1)
     apArg1->m_markCount = 0x8000;
     return apArg1;
 }
-}   // namespace ns_hkMultiThreadCheck_ctor
 
 // @f4 0x1414ba3f0
 namespace ns_hkReferencedObjectLock_ctor {

@@ -897,7 +897,6 @@ void init_DEG_1_TESBipedModelForm()
 }
 
 // @f4 0x1429abb00
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESBipedModelForm {
 extern unsigned char EmptyIdentifierSC_TESBipedModelForm[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -905,7 +904,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESBipedModelForm()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESBipedModelForm, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESBipedModelForm
 
 // @f4 0x1429abb10
 extern float fHk2BSScaleSC_TESBipedModelForm;

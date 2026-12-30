@@ -1616,7 +1616,6 @@ extern "C" void BShkbAutoScrapTracks_dtor(BShkbAutoScrapTracks* self)
 }   // namespace ns_BShkbAutoScrapTracks_dtor
 
 // @f4 0x141638450
-namespace ns_BShkbUtils_DataToSave_dtor {
 struct DataToSave;
 
 struct Member40_Object
@@ -1763,7 +1762,6 @@ void BShkbUtils_DataToSave_dtor(DataToSave* apThis)
 	BSTObjectArena_dtor_ClipGeneratorSaveData(&apThis->ClipData);
 	BSTObjectArena_dtor_SavedStateMachineData(apThis);
 }
-}   // namespace ns_BShkbUtils_DataToSave_dtor
 
 // @f4 0x1416385e0
 extern "C" {
@@ -12335,7 +12333,6 @@ void Unknown::BSTEventSource_BSTransformDeltaEvent_Notify(const UnknownEvent* ev
 }   // namespace ns_BSTEventSource_BSTransformDeltaEvent_Notify
 
 // @f4 0x1416432a0
-namespace ns_BShkbAnimationGraph_PushedSpeedContourInfo_QIsValid {
 struct PushedSpeedContourInfo;
 
 struct PushedSpeedContourInfo
@@ -12360,7 +12357,6 @@ unsigned char PushedSpeedContourInfo::QIsValid()
 	}
 	return 0;
 }
-}   // namespace ns_BShkbAnimationGraph_PushedSpeedContourInfo_QIsValid
 
 // @f4 0x141643850
 void BSTScatterTableBase_SetAtImpl_BShkbAnimationGraph_2(uint64_t* next, uint64_t value, uint64_t* count);

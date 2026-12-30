@@ -19,7 +19,6 @@
 
 // @f4 0x141acdbd0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSAudioManager_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 struct AudioAllocation {
@@ -174,5 +173,4 @@ BSAudioManager::~BSAudioManager() throw() {
     delete group;
   groups.Clear();
 }
-}   // namespace ns_BSAudioManager_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

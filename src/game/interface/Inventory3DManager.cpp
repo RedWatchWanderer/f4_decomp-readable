@@ -8586,7 +8586,6 @@ void* NewInventoryMenuItemLoadTask::QBound()
 }   // namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_QBound
 
 // @f4 0x1412957e0
-namespace ns_BGSTransform_QData {
 struct BGSTransform {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -8599,7 +8598,6 @@ struct BGSTransform {
 void* BGSTransform::QData() {
     return &unk20;
 }
-}   // namespace ns_BGSTransform_QData
 
 // @f4 0x1412957f0
 namespace ns_BSTInterpolator_QFinished {

@@ -924,7 +924,6 @@ void BSResource_EntryQueue_Push_BGSTerrainChunk(LinkQueue* queue, LinkNode* node
 }   // namespace ns_BSResource_EntryQueue_Push_BGSTerrainChunk
 
 // @f4 0x14010b680
-namespace ns_SettingT_INIPrefSettingCollection_QCollection {
 extern void* SettingT_INIPrefSettingCollection_pCollection;
 void SettingT_INIPrefSettingCollection_InitCollection();
 
@@ -933,7 +932,6 @@ void* SettingT_INIPrefSettingCollection_QCollection()
     SettingT_INIPrefSettingCollection_InitCollection();
     return SettingT_INIPrefSettingCollection_pCollection;
 }
-}   // namespace ns_SettingT_INIPrefSettingCollection_QCollection
 
 // @f4 0x14010b740
 namespace ns_BSTSingletonImplicit_QInstance_CellAttachDetachEventSource {
@@ -1757,7 +1755,6 @@ void BSTArray_Remove_TESActorBase(void* storage, uint32_t first, uint32_t count)
 }
 
 // @f4 0x14010c950
-namespace ns_BSTIntrusiveRBTree_Remove_BSShaderData {
 struct TaggedRBNode {
     uint64_t entryField0;
     uint64_t entryField1;
@@ -1897,7 +1894,6 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
         }
     }
 }
-}   // namespace ns_BSTIntrusiveRBTree_Remove_BSShaderData
 
 // @f4 0x14010caf0
 namespace ns_BSSimpleList_NiPointer_ImageSpaceModifierInstance_RemoveAll {
@@ -2501,14 +2497,12 @@ void bhkCharacterController_SetMoveLimitMass(float value)
 }
 
 // @f4 0x14010d5b0
-namespace ns_bhkCharacterController_SetMultipleStepSpeed {
 extern float bhkCharacterController_fMultipleStepSpeedSquared;
 
 void bhkCharacterController_SetMultipleStepSpeed(float value)
 {
     bhkCharacterController_fMultipleStepSpeedSquared = value;
 }
-}   // namespace ns_bhkCharacterController_SetMultipleStepSpeed
 
 // @f4 0x14010d5c0
 extern "C" char MainMenu_bNewGameSelected;
@@ -2576,7 +2570,6 @@ void BSTIntrusiveRBTree_RightLeft_SetOtherSide_BSShaderData(UnkObject* self, voi
 }   // namespace ns_BSTIntrusiveRBTree_RightLeft_SetOtherSide_BSShaderData
 
 // @f4 0x14010d620
-namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetParent_BSShaderData {
 // An object with a 64-bit word at +0x28 whose lowest bit is kept apart from the rest.
 struct TaggedWord
 {
@@ -2596,7 +2589,6 @@ void TaggedWord::BSResource_StreamerTraits_RBTNodeAccess_SetParent_BSShaderData(
 	m_word &= 1;
 	m_word |= a_value;
 }
-}   // namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetParent_BSShaderData
 
 // @f4 0x14010d630
 extern "C" void BSResource_StreamerTraits_StreamRequest_SetPriority_BSShaderData(uint64_t* rcx, uint32_t edx)
@@ -2659,7 +2651,6 @@ void BSResource_StreamerTraits_RBTNodeAccess_SetRightChild_BSShaderData(UnkObjec
 }   // namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetRightChild_BSShaderData
 
 // @f4 0x14010d6a0
-namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetRootPtr_BSShaderData {
 struct SlotTarget {
     void* unk00;   // 0x00
     void* unk08;   // 0x08
@@ -2672,7 +2663,6 @@ void BSResource_StreamerTraits_RBTNodeAccess_SetRootPtr_BSShaderData(SlotTarget*
 {
     self->value = value;
 }
-}   // namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetRootPtr_BSShaderData
 
 // @f4 0x14010d6b0
 namespace ns_BSTArray_SetSize_TESActorBase {
@@ -2782,12 +2772,10 @@ void BSPerformanceTimer_Start()
 }
 
 // @f4 0x14010d820
-namespace ns_BSPerformanceTimer_Stop {
 // Does nothing (an empty override or callback).
 void BSPerformanceTimer_Stop()
 {
 }
-}   // namespace ns_BSPerformanceTimer_Stop
 
 // @f4 0x14010d830
 // Does nothing (an empty override or callback).

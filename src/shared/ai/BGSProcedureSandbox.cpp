@@ -4154,7 +4154,6 @@ bool BGSProcessContext_QNodeFailed_Object::BGSProcessContext_QNodeFailed() const
 }
 
 // @f4 0x1406fd790
-namespace ns_BSTPriorityQueue_QSize {
 // Stand-in for the object whose field at 0x10 is read.
 struct UnkObject {
     uint64_t unk00;
@@ -4165,7 +4164,6 @@ struct UnkObject {
 int32_t BSTPriorityQueue_QSize(UnkObject* self) {
     return self->unk10;
 }
-}   // namespace ns_BSTPriorityQueue_QSize
 
 // @f4 0x1406fd7a0
 // Reads the word at offset 0x10 of the object.

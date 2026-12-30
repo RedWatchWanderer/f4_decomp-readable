@@ -80,7 +80,6 @@ void BSModelDB_NameContext_dtor()
 }
 
 // @f4 0x141c8dbf0
-namespace ns_BSModelDB_DBTraits_Destroy {
 class Counted {
 public:
     virtual void Slot00();
@@ -99,7 +98,6 @@ void BSModelDB_DBTraits_Destroy(Counted** pointer)
         }
     }
 }
-}   // namespace ns_BSModelDB_DBTraits_Destroy
 
 // @f4 0x141c8dc20
 namespace ns_BSModelDB_DBTraits_IsReleasable {
@@ -993,13 +991,11 @@ bool BSModelDB_QueuedHandles_TryCompleteTask(ModelAnimationHandles* handles)
 }
 
 // @f4 0x141c8eb60
-namespace ns_BSModelDB_RegisterErrorStream {
 // Always false (a trivial override).
 bool BSModelDB_RegisterErrorStream()
 {
     return false;
 }
-}   // namespace ns_BSModelDB_RegisterErrorStream
 
 // @f4 0x141c8eb70
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2216,7 +2212,6 @@ template class EntryDBBase<EntryDBTraits<BSModelDB::DBTraits, EntryDB<BSModelDB:
 }   // namespace ns_BSResource_EntryDBBase_ctor_BSModelDB
 
 // @f4 0x141c8fe20
-namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_NiNode {
 void BSTLocklessQueue_ObjQueueBase_ctor_NiNode(void* apThis);
 
 void* BSTLocklessQueue_ObjMultiProdCons_ctor_NiNode(void* apThis)
@@ -2224,7 +2219,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_NiNode(void* apThis)
 	BSTLocklessQueue_ObjQueueBase_ctor_NiNode(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_NiNode
 
 // @f4 0x141c8fe40
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_NiNode {

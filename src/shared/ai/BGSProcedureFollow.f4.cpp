@@ -880,11 +880,9 @@ SettingT<INISettingCollection> fDistanceToStopMultiplierToBuildNewPathS("fDistan
 SettingT<INISettingCollection> fFollowingCompanionFailsAtDistanceRatio("fFollowingCompanionFailsAtDistanceRatio", 2.0f);
 
 // @f4 0x142bba440
-namespace ns_atexit_fFollowingCompanionPreferredWarpDistance {
 // src: PC_PDB_2019 0x142a5b3a0: fFollowingCompanionPreferredWarpDistance. One definition, two functions: its dynamic initializer 0x142a5b3a0 and its atexit
 // destructor 0x142bba440.
 SettingT<INISettingCollection> fFollowingCompanionPreferredWarpDistance("fFollowingCompanionPreferredWarpDistance", 400.0f);
-}   // namespace ns_atexit_fFollowingCompanionPreferredWarpDistance
 
 // @f4 0x142bba480
 // src: PC_PDB_2019 0x142a5b450: fMaxSpeedPercentageReachedToMakeNewPathS. One definition, two functions: its dynamic initializer 0x142a5b450 and its atexit
@@ -902,11 +900,9 @@ SettingT<INISettingCollection> fMaxTimeToStartMovingS("fMaxTimeToStartMoving:Pat
 SettingT<INISettingCollection> fMinTimeToStartMovingS("fMinTimeToStartMoving:Pathfinding", 0.25f);
 
 // @f4 0x142bba540
-namespace ns_atexit_fPathDistanceOnNewPathToCheckSpeedS {
 // src: PC_PDB_2019 0x142a5b5a0: fPathDistanceOnNewPathToCheckSpeedS. One definition, two functions: its dynamic initializer 0x142a5b5a0 and its atexit
 // destructor 0x142bba540.
 SettingT<INISettingCollection> fPathDistanceOnNewPathToCheckSpeedS("fDistanceToCheck:Pathfinding", 100.0f);
-}   // namespace ns_atexit_fPathDistanceOnNewPathToCheckSpeedS
 
 // @f4 0x142bba580
 // src: PC_PDB_2019 0x142a5b610: fPercentageOfRadiusToStartPathingIntoRequestS. One definition, two functions: its dynamic initializer 0x142a5b610 and its atexit

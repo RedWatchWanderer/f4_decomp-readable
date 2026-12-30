@@ -69,7 +69,6 @@ hknpVehicleDefaultSteering* hknpVehicleDefaultSteering_ctor(hknpVehicleDefaultSt
 }   // namespace ns_hknpVehicleDefaultSteering_ctor
 
 // @f4 0x141e08950
-namespace ns_hknpVehicleSteering_ctor {
 struct hknpVehicleSteering;
 
 struct hknpVehicleSteering
@@ -84,7 +83,6 @@ hknpVehicleSteering* hknpVehicleSteering_ctor(hknpVehicleSteering* apArg1)
     apArg1->m0 = hknpVehicleSteering_vftable;
     return apArg1;
 }
-}   // namespace ns_hknpVehicleSteering_ctor
 
 // @f4 0x141e08960
 namespace ns_hknpVehicleDefaultSteering_dtor {

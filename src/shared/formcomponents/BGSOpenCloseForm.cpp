@@ -2653,7 +2653,6 @@ void* FixedStrings_QOpenString()
 }   // namespace ns_FixedStrings_QOpenString
 
 // @f4 0x140145300
-namespace ns_TESObjectDOOR_QSlidingDoor {
 // An object with packed flags at +0x130.  src: reasoned name
 struct TESObjectDOOR {
     char unknown000[0x130];
@@ -2667,7 +2666,6 @@ uint32_t TESObjectDOOR::TESObjectDOOR_QSlidingDoor() const
 {
     return (cFlags >> 4) & 1;
 }
-}   // namespace ns_TESObjectDOOR_QSlidingDoor
 
 // @f4 0x140145310
 // src: reasoned name

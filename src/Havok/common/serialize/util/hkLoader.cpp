@@ -243,7 +243,6 @@ void* hkLoader_load_char_hkClass_hkTypeInfoRegistry(hkLoader* apArg1, void* apAr
 }   // namespace ns_hkLoader_load_char_hkClass_hkTypeInfoRegistry
 
 // @f4 0x141748ad0
-namespace ns_hkSerializeUtil_ErrorDetails_ctor {
 struct ErrorDetails;
 
 struct ErrorDetails
@@ -261,7 +260,6 @@ void* hkSerializeUtil_ErrorDetails_ctor(ErrorDetails* apArg1)
     hkStringPtr_ctor(&apArg1->m8);
     return apArg1;
 }
-}   // namespace ns_hkSerializeUtil_ErrorDetails_ctor
 
 // @f4 0x141748b20
 struct HashTable

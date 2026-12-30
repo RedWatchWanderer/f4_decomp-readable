@@ -416,7 +416,6 @@ extern "C" void ConditionCheckParams_AddExtraForm(ConditionCheckParams_AddExtraF
 }
 
 // @f4 0x14072a980
-namespace ns_ConditionCheckParams_operator_assign {
 struct Arg1;
 struct Object;
 
@@ -474,7 +473,6 @@ Object* ConditionCheckParams_operator_assign(Object* apThis, Arg1* apArg1)
 	apThis->u60 = apArg1->u60;
 	return apThis;
 }
-}   // namespace ns_ConditionCheckParams_operator_assign
 
 // @f4 0x14072aa00
 void* TESCondition_ctor(void** self) { *self = NULL; return self; }
@@ -657,7 +655,6 @@ void TESCondition_Copy(void** out, Node** source, TESForm* arg)
 }   // namespace ns_TESCondition_Copy
 
 // @f4 0x14072acd0
-namespace ns_TESCondition_Compare {
 
 extern bool TESConditionItem_Compare(TESConditionItem* object, TESConditionItem* target);
 
@@ -675,7 +672,6 @@ bool TESCondition_Compare(TESConditionItem* const& first, TESConditionItem* cons
     }
     return different || firstNode != nullptr;
 }
-}   // namespace ns_TESCondition_Compare
 
 // @f4 0x14072ad90
 namespace ns_TESCondition_RemoveConditionItem_TESConditionItem {

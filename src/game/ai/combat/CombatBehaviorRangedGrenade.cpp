@@ -1931,7 +1931,6 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate()
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGrenadeThrowAtGroup
 
 // @f4 0x140889a20
-namespace ns_BSCRC32_CRC_CombatBlackboardMemberBase_CombatBehaviorRangedGrenade {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -1943,7 +1942,6 @@ uint32_t BSCRC32_CRC_CombatBlackboardMemberBase_CombatBehaviorRangedGrenade(uint
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_CombatBlackboardMemberBase_CombatBehaviorRangedGrenade
 
 // @f4 0x140889a40
 namespace ns_BSCRC32_CRC_CombatBlackboardMemberBase_BSIntToType {
@@ -4946,14 +4944,12 @@ template class BSTArray<BSTTuple<NiPointer<Actor>, NiPoint3>, BSScrapArrayAlloca
 }   // namespace ns_BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator_Clear
 
 // @f4 0x14088c510
-namespace ns_CombatBlackboardMember_CreateObject_CombatBlackboardMemberBase_AITimeStamp_CombatBehaviorRangedGrenade {
 // src: reasoned name (one instance of a container template; the first parameter is the unused owner). Copies the
 // 32-bit value into the slot when there is one (placement new).
 void CombatBlackboardMember_CreateObject_CombatBlackboardMemberBase_AITimeStamp_CombatBehaviorRangedGrenade(void* owner, uint32_t* slot, const uint32_t* value)
 {
     new (slot) uint32_t(*value);
 }
-}   // namespace ns_CombatBlackboardMember_CreateObject_CombatBlackboardMemberBase_AITimeStamp_CombatBehaviorRangedGrenade
 
 // @f4 0x14088c520
 namespace ns_CombatBlackboardMember_CreateObject_CombatBlackboardMemberBase_AITimeStamp_CombatBehaviorRangedGrenade_2 {
@@ -5054,7 +5050,6 @@ void TESObjectREFR::BSTScatterTableKernel_DestructEntry_CombatBlackboardMemberBa
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_CombatBlackboardMemberBase
 
 // @f4 0x14088c630
-namespace ns_BSTArray_DestructItems_Actor_NiPoint3 {
 class HandleReference
 {
 public:
@@ -5118,7 +5113,6 @@ void BSTArray_DestructItems_Actor_NiPoint3(ReferenceArray* array, uint32_t first
         } while (--remaining != 0);
     }
 }
-}   // namespace ns_BSTArray_DestructItems_Actor_NiPoint3
 
 // @f4 0x14088c6a0
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextGrenade {
@@ -7164,7 +7158,6 @@ template class BSTSingletonImplicit<CombatBlackboardManager>;
 }   // namespace ns_BSTSingletonImplicit_CombatBlackboardManager_QInstance
 
 // @f4 0x14088db00
-namespace ns_CombatInventoryItem_QItem {
 extern "C" {
     void BGSObjectInstance_ctor(void* param1, void* param2);
 }
@@ -7173,7 +7166,6 @@ void* CombatInventoryItem_QItem(void* param1, void* param2) {
     BGSObjectInstance_ctor(param2, (uint8_t*)param1 + 0x10);
     return param2;
 }
-}   // namespace ns_CombatInventoryItem_QItem
 
 // @f4 0x14088dca0
 namespace ns_BSTScatterTableBase_Rehash_CombatBlackboardMemberBase_uint {
@@ -7506,12 +7498,10 @@ void CombatAimController::Start()
 }   // namespace ns_CombatAimController_Start
 
 // @f4 0x14088e1c0
-namespace ns_CombatBehaviorContext_CombatBehaviorContextGrenade_Update {
 // Does nothing (an empty override or callback).
 void CombatBehaviorContext_CombatBehaviorContextGrenade_Update()
 {
 }
-}   // namespace ns_CombatBehaviorContext_CombatBehaviorContextGrenade_Update
 
 // @f4 0x14088e1d0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeFlushTarget_Update {
@@ -7952,7 +7942,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedGrenade()
 }
 
 // @f4 0x142bc5240
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedGrenade {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -7967,7 +7956,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedGrenade
 
 // @f4 0x142bc52a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedGrenade {

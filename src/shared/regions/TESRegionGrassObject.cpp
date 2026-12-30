@@ -261,29 +261,23 @@ unsigned int TESRegionGrassObject_GetID(const TESRegionGrassObject*)
 }   // namespace ns_TESRegionGrassObject_GetID
 
 // @f4 0x140291500
-namespace ns_TESRegionGrassObject_GetObjectA {
 class TESGrass;
 
 void* TESRegionGrassObject_GetObjectA(const TESRegionGrassObject* self) {
     return self->pObject;
 }
-}   // namespace ns_TESRegionGrassObject_GetObjectA
 
 // @f4 0x140291510
-namespace ns_TESRegionGrassObject_GetParentTexture {
 
 TESLandTexture* TESRegionGrassObject_GetParentTexture(const TESRegionGrassObject* self) {
     return self->pParent;
 }
-}   // namespace ns_TESRegionGrassObject_GetParentTexture
 
 // @f4 0x140291520
-namespace ns_TESRegionGrassObject_SetParentTexture {
 
 void TESRegionGrassObject_SetParentTexture(TESRegionGrassObject* self, TESLandTexture* value) {
     self->pParent = value;
 }
-}   // namespace ns_TESRegionGrassObject_SetParentTexture
 
 // @f4 0x140291530
 void TESRegionPoint_SetX(float* value, float source)

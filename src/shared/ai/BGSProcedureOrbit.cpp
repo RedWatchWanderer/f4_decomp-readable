@@ -1542,7 +1542,6 @@ int BGSProcedureOrbit_lambda_627ec0b8_operator_call(TypeMatcher* matcher, Form**
 }   // namespace ns_BGSProcedureOrbit_lambda_627ec0b8_operator_call
 
 // @f4 0x1406eb800
-namespace ns_BSTSmartPointer_operator_assign_PathingRequestFlyOrbit {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -1560,7 +1559,6 @@ RefCounted** BSTSmartPointer_operator_assign_PathingRequestFlyOrbit(RefCounted**
 		pOld->Dtor(1);
 	return apThis;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_PathingRequestFlyOrbit
 
 // @f4 0x1406eb840
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureOrbit {
@@ -2124,7 +2122,6 @@ const char* BGSProcedureTyped_BGSProcedureBase_kProcedureOrbitParamTypes_QTypeS(
 }   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureOrbitParamTypes_QTypeS
 
 // @f4 0x1406ebe70
-namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestFlyOrbit_Release {
 struct PathingRequestFlyOrbit
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -2137,7 +2134,6 @@ void BSTSmartPointerIntrusiveRefCount_PathingRequestFlyOrbit_Release(PathingRequ
 	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
 		apObject->Dtor(1);
 }
-}   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestFlyOrbit_Release
 
 // @f4 0x142a5d8e0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureOrbit {

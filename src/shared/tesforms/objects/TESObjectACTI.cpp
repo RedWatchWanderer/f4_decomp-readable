@@ -1642,7 +1642,6 @@ bool TESObjectACTI::GetActivateText(TESObjectREFR* apItemActivated, BSString& ar
 }   // namespace ns_TESObjectACTI_GetActivateText
 
 // @f4 0x1403291d0
-namespace ns_TESObjectACTI_CalculateDoFavor {
 struct Arg1;
 
 struct Arg1
@@ -1675,7 +1674,6 @@ unsigned int TESObjectACTI_CalculateDoFavor(void*, Arg1* apArg1, bool auiArg2, u
 	}
 	return 0;
 }
-}   // namespace ns_TESObjectACTI_CalculateDoFavor
 
 // @f4 0x1403292b0
 #pragma pack(push, 1)

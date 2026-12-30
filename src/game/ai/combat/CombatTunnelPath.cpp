@@ -2082,7 +2082,6 @@ void CombatPathController_Init()
 }
 
 // @f4 0x1409bbbb0
-namespace ns_BSPathingNode_IsWaypointNode {
 struct BSPathingNode
 {
     uint32_t BSPathingNode_IsWaypointNode() const;
@@ -2097,7 +2096,6 @@ uint32_t BSPathingNode::BSPathingNode_IsWaypointNode() const
 {
     return flag;
 }
-}   // namespace ns_BSPathingNode_IsWaypointNode
 
 // @f4 0x1409bbbc0
 void AITimer_LoadGame(void*, void*, void*);
@@ -2123,7 +2121,6 @@ void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_MergeObjects(void
 }
 
 // @f4 0x1409bbc00
-namespace ns_BGSMaterialType_QCanTunnel {
 struct BGSMaterialType
 {
     uint32_t BGSMaterialType_QCanTunnel() const;
@@ -2138,7 +2135,6 @@ uint32_t BGSMaterialType::BGSMaterialType_QCanTunnel() const
 {
     return flag;
 }
-}   // namespace ns_BGSMaterialType_QCanTunnel
 
 // @f4 0x1409bbc10
 namespace ns_CombatEventT_CombatPathTeleportEvent_QEventID {

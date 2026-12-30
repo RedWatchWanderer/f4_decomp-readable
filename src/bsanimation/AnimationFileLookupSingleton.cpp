@@ -2152,12 +2152,10 @@ void* BSTScatterTableDefaultKVStorage_QKey_SubgraphIdentifier(void* value)
 }
 
 // @f4 0x1416eadb0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSFixedString_BSTArray {
 void* BSTScatterTableDefaultKVStorage_QKey_BSFixedString_BSTArray(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSFixedString_BSTArray
 
 // @f4 0x1416eadc0
 namespace ns_BSTScatterTableEntry_QKey_SubgraphIdentifier {

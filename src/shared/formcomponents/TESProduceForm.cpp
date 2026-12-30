@@ -699,7 +699,6 @@ uint32_t EnableQueriedObject(void *, void *object) {
 }
 
 // @f4 0x140162a80
-namespace ns_TESProduceForm_lambda_1649b116_helper_func_cdecl {
 
 int TESProduceForm_lambda_1649b116_helper_func_cdecl(NiAVObject* object)
 {
@@ -707,7 +706,6 @@ int TESProduceForm_lambda_1649b116_helper_func_cdecl(NiAVObject* object)
         object->SetAppCulled(1);
     return 0;
 }
-}   // namespace ns_TESProduceForm_lambda_1649b116_helper_func_cdecl
 
 // @f4 0x140162ad0
 // src: reasoned callback disabling an object with a nonempty virtual query.

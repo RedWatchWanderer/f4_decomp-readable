@@ -10288,7 +10288,6 @@ void UpdateWorldPosition(TESObjectCELL* self, NiPoint3* position, NiPoint3* rota
 }   // namespace ns_TESObjectCELL_GetCOCPlacementInfo
 
 // @f4 0x1403bb610
-namespace ns_TESObjectCELL_AddDecal {
 struct DECAL_CREATION_DATA;
 
 struct DECAL_CREATION_DATA
@@ -10308,7 +10307,6 @@ void TESObjectCELL_AddDecal(unsigned __int64 auiArg0, DECAL_CREATION_DATA& apArg
 	}
 	BGSDecalManager_AddDecal(BSTSingletonSDMBase_pinstanceS_BGSDecalManager, &apArg1, auiArg2, 0);
 }
-}   // namespace ns_TESObjectCELL_AddDecal
 
 // @f4 0x1403bb640
 // Reasoned: sets the object at 0xc8 unless flag 1 (at 0x40) is set.
@@ -10583,7 +10581,6 @@ uint32_t TESObjectCELL_GetHoursToRespawnCellCleared()
 }   // namespace ns_TESObjectCELL_GetHoursToRespawnCellCleared
 
 // @f4 0x1403bc4b0
-namespace ns_TESObjectCELL_GetLocationCleared {
 struct UnkStruct {
     uint8_t unk00[0x134];
     uint8_t unk134;
@@ -10602,7 +10599,6 @@ extern "C" uint8_t TESObjectCELL_GetLocationCleared()
 
     return 0;
 }
-}   // namespace ns_TESObjectCELL_GetLocationCleared
 
 // @f4 0x1403bc4e0
 namespace ns_TESObjectCELL_CheckShouldReset {
@@ -18442,7 +18438,6 @@ int TESObjectCELL_lambda_d93f6496_helper_func_cdecl(void* apArg1)
 }   // namespace ns_TESObjectCELL_lambda_d93f6496_helper_func_cdecl
 
 // @f4 0x1403c92a0
-namespace ns_TESObjectCELL_lambda_a53cbaf1_operator_call {
 // src: reasoned name (unknown) - element activation dispatch
 
 struct Obj;
@@ -18497,7 +18492,6 @@ void TESObjectCELL_lambda_a53cbaf1_operator_call(int32_t* self, Obj* arRef)
     Actor_RecalcLeveledActor(target, -1);
     target->vtbl->fn588(target, TESObjectREFR_GetRefRespawns(target) == 0);
 }
-}   // namespace ns_TESObjectCELL_lambda_a53cbaf1_operator_call
 
 // @f4 0x1403c93b0
 namespace ns_RefUnloadHelper {

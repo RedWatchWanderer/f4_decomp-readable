@@ -60,7 +60,6 @@ Registration* TMenuFactory_SafeZoneMenu_g_pSafeZoneMenuNameA_ctor(Registration* 
 }   // namespace ns_TMenuFactory_SafeZoneMenu_g_pSafeZoneMenuNameA_ctor
 
 // @f4 0x1412afb0c
-namespace ns_SafeZoneMenu_vector_deleting_dtor {
 struct SafeZoneMenuPrimaryBase {
     virtual ~SafeZoneMenuPrimaryBase();
     char pad[0x8];
@@ -79,7 +78,6 @@ void InstantiateVtable() {
 }
 
 template void InstantiateVtable<SafeZoneMenu>();
-}   // namespace ns_SafeZoneMenu_vector_deleting_dtor
 
 // @f4 0x1412afb20
 namespace ns_SafeZoneMenu_scalar_deleting_dtor {

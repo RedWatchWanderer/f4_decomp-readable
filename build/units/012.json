@@ -12322,7 +12322,7 @@
 },
 {
 "address":"0x141690080",
-"symbol":"?hkArrayBase_unsigned_int_popBack@ns_hkArrayBase_unsigned_int_popBack@@YAXPEAUUnknownRecord@1@H@Z",
+"symbol":"?hkArrayBase_unsigned_int_popBack@@YAXPEAUUnknownRecord@@H@Z",
 "size":4
 },
 {
@@ -14597,7 +14597,7 @@
 },
 {
 "address":"0x1419d8150",
-"symbol":"?setupStabilizationFromAtom@hkpSetupStabilizationAtom@ns_NpJacobianBuilder_setupStabilizationFromAtom@@SAXAEBUNpSetupStabilizationAtom@2@AEBUNpStabilizationInput@2@AEBVhkTransformf@@2AEAVhkVector4f@@3AEAVhkSimdFloat32@@4PEAX@Z",
+"symbol":"?setupStabilizationFromAtom@hkpSetupStabilizationAtom@@SAXAEBUNpSetupStabilizationAtom@@AEBUNpStabilizationInput@@AEBVhkTransformf@@2AEAVhkVector4f@@3AEAVhkSimdFloat32@@4PEAX@Z",
 "size":592
 },
 {
@@ -22090,7 +22090,7 @@
 },
 {
 "address":"0x141a6a5e0",
-"symbol":"?cleanupLoadedObjecthknpBodyCinfo@ns_cleanupLoadedObjecthknpBodyCinfo@@YAXPEAUObject@1@@Z",
+"symbol":"?cleanupLoadedObjecthknpBodyCinfo@@YAXPEAUObject@@@Z",
 "size":89
 },
 {
@@ -22213,6 +22213,7 @@
 "?hkStringPtr_ctor_hkFinishLoadedObjectFlag@ns_finishLoadedObjecthknpBodyCinfo@@YAXPEAX@Z":"0x1414b01b0",
 "?hkStringPtr_ctor_hkFinishLoadedObjectFlag@ns_hkaBone_ctor_hkFinishLoadedObjectFlag@@YAXPEAX@Z":"0x1414b01b0",
 "?hkStringPtr_ctor_hkFinishLoadedObjectFlag@ns_hknpBodyCinfo_ctor_hkFinishLoadedObjectFlag@@YAXPEAX@Z":"0x1414b01b0",
+"?hkStringPtr_dtor@@YAXPEAX@Z":"0x1414b01c0",
 "?hkStringPtr_dtor@ns_cleanupLoadedObjecthkaBone@@YAXXZ":"0x1414b01c0",
 "?hkStringPtr_dtor@ns_cleanupLoadedObjecthknpBodyCinfo@@YAXPEAX@Z":"0x1414b01c0",
 "?hkUFloat8Class_2@ns_init_hkUFloat8Class@@3PAEA":"0x145b0b290",
@@ -34233,7 +34234,7 @@
 "functions":[
 {
 "address":"0x141a5e480",
-"symbol":"?finishLoadedObjecthknpMaterial@ns_finishLoadedObjecthknpMaterial@@YAXPEAX@Z",
+"symbol":"?finishLoadedObjecthknpMaterial@@YAXPEAX@Z",
 "size":11
 },
 {
@@ -34476,6 +34477,7 @@
 "?hknpMaterial_Members_8_m_enum@ns_init_hknpMaterial_Members@@3PEAXEA":"0x14383d8d0",
 "?hknpMaterial_Members_9_m_enum@@3PEAXEA":"0x14383d8f8",
 "?hknpMaterial_Members_9_m_enum@ns_init_hknpMaterial_Members@@3PEAXEA":"0x14383d8f8",
+"?hknpMaterial_ctor_hkFinishLoadedObjectFlag@@YAXPEAX@Z":"0x1414b0950",
 "?hknpMaterial_ctor_hkFinishLoadedObjectFlag@ns_finishLoadedObjecthknpMaterial@@YAXPEAX@Z":"0x1414b0950",
 "?hknpMotionPropertiesClass@ns_init_hknpMotionPropertiesClass@@3PAEA":"0x145b0a630",
 "?hknpMotionPropertiesClass_Members@ns_init_hknpMotionPropertiesClass@@3PAEA":"0x14383db70",
@@ -42971,7 +42973,7 @@
 },
 {
 "address":"0x141e07b80",
-"symbol":"?hkArrayBase_hknpVehicleData_WheelComponentParams_clearAndDeallocate@ns_hkArrayBase_hknpVehicleData_WheelComponentParams_clearAndDeallocate@@YAXPEAUBuffer@1@PEAVhkMemoryAllocator@@@Z",
+"symbol":"?hkArrayBase_hknpVehicleData_WheelComponentParams_clearAndDeallocate@@YAXPEAUBuffer@@PEAVhkMemoryAllocator@@@Z",
 "size":72
 },
 {
@@ -44577,7 +44579,7 @@
 },
 {
 "address":"0x141e08370",
-"symbol":"?hknpVehicleBrake_ctor@ns_hknpVehicleBrake_ctor@@YAPEAUhknpVehicleBrake@1@PEAU21@@Z",
+"symbol":"?hknpVehicleBrake_ctor@@YAPEAUhknpVehicleBrake@@PEAU1@@Z",
 "size":14
 },
 {
@@ -44789,6 +44791,7 @@
 "?hknpBodyQualityEnums@ns_init_hknpBodyQualityClass@@3PAEA":"0x142e95c50",
 "?hknpUnaryActionClass@ns_init_hknpVehicleInstanceClass@@3PAEA":"0x146572830",
 "?hknpVehicleBrakeClass@ns_init_hknpVehicleDefaultBrakeClass@@3PAEA":"0x146573160",
+"?hknpVehicleBrake_vftable@@3PAEA":"0x142e93470",
 "?hknpVehicleBrake_vftable@ns_hknpVehicleBrake_ctor@@3PAEA":"0x142e93470",
 "?hknpVehicleDefaultBrakeClass@ns_init_hknpVehicleDefaultBrakeClass@@3PAEA":"0x1465758b0",
 "?hknpVehicleDefaultBrakeClass_Members@ns_init_hknpVehicleDefaultBrakeClass@@3PAEA":"0x142e933a0",
@@ -45355,7 +45358,7 @@
 },
 {
 "address":"0x141e08950",
-"symbol":"?hknpVehicleSteering_ctor@ns_hknpVehicleSteering_ctor@@YAPEAUhknpVehicleSteering@1@PEAU21@@Z",
+"symbol":"?hknpVehicleSteering_ctor@@YAPEAUhknpVehicleSteering@@PEAU1@@Z",
 "size":14
 },
 {
@@ -45639,6 +45642,7 @@
 "?hknpVehicleRayCastWheelCollideTypeInfo_m_vtable@ns_init_hknpVehicleRayCastWheelCollideTypeInfo@@3PEAXEA":"0x146576220",
 "?hknpVehicleSteeringClass@@3PAEA":"0x1465733f0",
 "?hknpVehicleSteeringClass@ns_init_hknpVehicleDefaultSteeringClass@@3PAEA":"0x1465733f0",
+"?hknpVehicleSteering_vftable@@3PAEA":"0x142e93938",
 "?hknpVehicleSteering_vftable@ns_hknpVehicleSteering_ctor@@3PAEA":"0x142e93938",
 "?hknpVehicleSuspensionClass@ns_init_hknpVehicleDefaultSuspensionClass@@3PAEA":"0x146573490",
 "?hknpVehicleSuspension_vftable@ns_hknpVehicleSuspension_ctor@@3PAEA":"0x142e94610",
@@ -46247,7 +46251,7 @@
 },
 {
 "address":"0x141e09450",
-"symbol":"?hknpVehicleTransmission_ctor_hkFinishLoadedObjectFlag@ns_hknpVehicleTransmission_ctor_hkFinishLoadedObjectFlag@@YAPEAUhknpVehicleTransmission@1@PEAU21@@Z",
+"symbol":"?hknpVehicleTransmission_ctor_hkFinishLoadedObjectFlag@@YAPEAUhknpVehicleTransmission@@PEAU1@@Z",
 "size":14
 },
 {
@@ -46539,6 +46543,7 @@
 "?hknpVehicleSuspensionClass@ns_init_hknpVehicleDefaultSuspensionClass@@3PAEA":"0x146573490",
 "?hknpVehicleTransmissionClass@@3PAEA":"0x1465735b0",
 "?hknpVehicleTransmissionClass@ns_init_hknpVehicleDefaultTransmissionClass@@3PAEA":"0x1465735b0",
+"?hknpVehicleTransmission_vftable@@3PAEA":"0x142e948e0",
 "?hknpVehicleTransmission_vftable@ns_hknpVehicleTransmission_ctor_hkFinishLoadedObjectFlag@@3PAEA":"0x142e948e0",
 "?hknpVehicleVelocityDamperClass@ns_init_hknpVehicleDefaultVelocityDamperClass@@3PAEA":"0x146573600",
 "?hknpVehicleVelocityDamper_vftable@ns_hknpVehicleVelocityDamper_ctor_hkFinishLoadedObjectFlag@@3PAEA":"0x142e94a78",
@@ -47522,12 +47527,12 @@
 },
 {
 "address":"0x141e09920",
-"symbol":"?hknpAction_ctor@ns_hknpAction_ctor@@YAPEAUhknpAction@1@PEAU21@@Z",
+"symbol":"?hknpAction_ctor@@YAPEAUhknpAction@@PEAU1@@Z",
 "size":14
 },
 {
 "address":"0x141e09930",
-"symbol":"?hknpUnaryAction_ctor@ns_hknpUnaryAction_ctor@@YAPEAUhknpUnaryAction@1@PEAU21@@Z",
+"symbol":"?hknpUnaryAction_ctor@@YAPEAUhknpUnaryAction@@PEAU1@@Z",
 "size":14
 },
 {
@@ -47721,12 +47726,14 @@
 "?hkMemoryRouter_s_memoryRouter@ns_hknpVehicleVelocityDamper_operator_delete@@3KA":"0x145b02960",
 "?hkMemoryRouter_s_memoryRouter@ns_hknpVehicleWheelCollide_operator_delete@@3KA":"0x145b02960",
 "?hkReferencedObjectClass_2@ns_init_hknpWorldSnapshotClass@@3PAEA":"0x145b06e30",
+"?hknpAction_vftable@@3PAEA":"0x142c4c938",
 "?hknpAction_vftable@ns_hknpAction_ctor@@3PAEA":"0x142c4c938",
 "?hknpBodyQualityClass@ns_init_hknpBodyQualityClass@@3PAEA":"0x1465762b0",
 "?hknpBodyQualityClass_Members@ns_init_hknpBodyQualityClass@@3PAEA":"0x143862910",
 "?hknpBodyQualityEnums@ns_init_hknpBodyQualityClass@@3PAEA":"0x142e95c50",
 "?hknpUnaryActionClass@@3PAEA":"0x146572830",
 "?hknpUnaryActionClass@ns_init_hknpVehicleInstanceClass@@3PAEA":"0x146572830",
+"?hknpUnaryAction_vftable@@3PAEA":"0x142c4c998",
 "?hknpUnaryAction_vftable@ns_hknpUnaryAction_ctor@@3PAEA":"0x142c4c998",
 "?hknpVehicleBrakeClass@ns_init_hknpVehicleDefaultBrakeClass@@3PAEA":"0x146573160",
 "?hknpVehicleDefaultBrakeClass@ns_init_hknpVehicleDefaultBrakeClass@@3PAEA":"0x1465758b0",
@@ -52935,7 +52942,7 @@
 },
 {
 "address":"0x1418eaac0",
-"symbol":"?hknpConvexCompositeCollisionCache_init@ns_hknpConvexCompositeCollisionCache_init@@YAXPEAUhknpConvexCompositeCollisionCache@1@@Z",
+"symbol":"?hknpConvexCompositeCollisionCache_init@@YAXPEAUhknpConvexCompositeCollisionCache@@@Z",
 "size":57
 },
 {
@@ -52949,6 +52956,7 @@
 "??_EhkDebugDisplayProcess@ns_hkDebugDisplayProcess_vector_deleting_dtor@@UEAAPEAXI@Z":"0x1418ea7d0",
 "??_EhkDebugDisplayProcess@ns_hkDebugDisplayProcess_vector_deleting_dtor_2@@UEAAPEAXI@Z":"0x1418ea7d0",
 "?acquireReadAccess@hknpThreadSafetyCheck@ns_hknpCompositeCompositeCollisionCache_construct@@QEAAXXZ":"0x1414b2500",
+"?clearNmp@hknpQueryAabbNmpUtil@@KAXPEAVhkAabb@@@Z":"0x1417c4670",
 "?clearNmp@hknpQueryAabbNmpUtil@ns_hknpConvexCompositeCollisionCache_init@@KAXPEAVhkAabb@2@@Z":"0x1417c4670",
 "?g_vectorfConstants_2_m128_f32_0@ns_hknpCompositeCompositeCollisionCache_construct@@3T__m128@@B":"0x143828470",
 "?g_vectorfConstants_2_m128_f32_0@ns_hknpConvexCompositeCollisionCache_construct@@3T__m128@@A":"0x143828470",
@@ -54536,7 +54544,7 @@
 },
 {
 "address":"0x14165d000",
-"symbol":"?hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_invalid@ns_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_invalid@@YAPEAUObject@1@PEAU21@@Z",
+"symbol":"?hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_invalid@@YAPEAUObject@@PEAU1@@Z",
 "size":12
 },
 {
@@ -54685,7 +54693,7 @@
 },
 {
 "address":"0x14165a300",
-"symbol":"?hknpCompoundShape_postFinish@ns_hknpCompoundShape_postFinish@@YAXPEAUObject@1@@Z",
+"symbol":"?hknpCompoundShape_postFinish@@YAXPEAUObject@@@Z",
 "size":10
 },
 {
@@ -58109,7 +58117,7 @@
 },
 {
 "address":"0x141897780",
-"symbol":"?hknpDecoratorShape_getNumberOfSupportVertices@ns_hknpDecoratorShape_getNumberOfSupportVertices@@YAXPEBVhknpDecoratorShape@@@Z",
+"symbol":"?hknpDecoratorShape_getNumberOfSupportVertices@@YAXPEBVhknpDecoratorShape@@@Z",
 "size":11
 },
 {
@@ -58129,7 +58137,7 @@
 },
 {
 "address":"0x141897800",
-"symbol":"?hknpDecoratorShape_getNumberOfFaces@ns_hknpDecoratorShape_getNumberOfFaces@@YAXPEBVhknpDecoratorShape@@@Z",
+"symbol":"?hknpDecoratorShape_getNumberOfFaces@@YAXPEBVhknpDecoratorShape@@@Z",
 "size":11
 },
 {
@@ -58209,7 +58217,7 @@
 },
 {
 "address":"0x141897a00",
-"symbol":"?hknpDecoratorShape_buildSurfaceGeometry@ns_hknpDecoratorShape_buildSurfaceGeometry@@YAPEAXPEAUObject@1@PEAX@Z",
+"symbol":"?hknpDecoratorShape_buildSurfaceGeometry@@YAPEAXPEAUObject@@PEAX@Z",
 "size":31
 },
 {
@@ -60196,7 +60204,7 @@
 },
 {
 "address":"0x1414db330",
-"symbol":"?hkRefPtr_hkLocalFrame_operator_assign_hknpBody@ns_hkRefPtr_hkLocalFrame_operator_assign_hknpBody@@YAXPEAUObject@1@PEAX@Z",
+"symbol":"?hkRefPtr_hkLocalFrame_operator_assign_hknpBody@@YAXPEAUObject@@PEAX@Z",
 "size":132
 },
 {
@@ -61434,7 +61442,7 @@
 },
 {
 "address":"0x141f93580",
-"symbol":"?hknpMalleableConstraintData_isValid@ns_hknpMalleableConstraintData_isValid@@YAPEAXPEAUObject@1@PEAX@Z",
+"symbol":"?hknpMalleableConstraintData_isValid@@YAPEAXPEAUObject@@PEAX@Z",
 "size":28
 },
 {
@@ -63172,7 +63180,7 @@
 },
 {
 "address":"0x1417235c0",
-"symbol":"?getOrBuildMassProperties@ns_getOrBuildMassProperties@@YAXPEAUObject@1@PEAX@Z",
+"symbol":"?getOrBuildMassProperties@@YAXPEAUObject@@PEAX@Z",
 "size":150
 },
 {
@@ -73847,12 +73855,12 @@
 },
 {
 "address":"0x1414d49d0",
-"symbol":"?hkRefPtr_hknpMaterialLibrary_setAndDontIncrementRefCount@ns_hkRefPtr_hknpMaterialLibrary_setAndDontIncrementRefCount@@YAXPEAPEAVhknpMaterialLibrary@1@PEAV21@@Z",
+"symbol":"?hkRefPtr_hknpMaterialLibrary_setAndDontIncrementRefCount@@YAXPEAPEAVhknpMaterialLibrary@@PEAV1@@Z",
 "size":112
 },
 {
 "address":"0x1414d4a40",
-"symbol":"?hkRefPtr_hknpMotionPropertiesLibrary_setAndDontIncrementRefCount@ns_hkRefPtr_hknpMotionPropertiesLibrary_setAndDontIncrementRefCount@@YAXPEAPEAVhknpMotionPropertiesLibrary@1@PEAV21@@Z",
+"symbol":"?hkRefPtr_hknpMotionPropertiesLibrary_setAndDontIncrementRefCount@@YAXPEAPEAVhknpMotionPropertiesLibrary@@PEAV1@@Z",
 "size":112
 },
 {
@@ -77393,7 +77401,7 @@
 },
 {
 "address":"0x141f8d5b0",
-"symbol":"?hkSignal2_MemberSlot_call_hknpProjectileGun@Object@ns_hkSignal2_MemberSlot_call_hknpProjectileGun@@QEAAXXZ",
+"symbol":"?hkSignal2_MemberSlot_call_hknpProjectileGun@Object@@QEAAXXZ",
 "size":11
 },
 {
@@ -81603,7 +81611,7 @@
 },
 {
 "address":"0x141f96e20",
-"symbol":"?hknpVehicleDefaultTransmission_calcIsReversing@ns_hknpVehicleDefaultTransmission_calcIsReversing@@YAPEAEPEAE0PEAUFlagHolder@1@PEAUSignedHolder@1@@Z",
+"symbol":"?hknpVehicleDefaultTransmission_calcIsReversing@@YAPEAEPEAE0PEAUFlagHolder@@PEAUSignedHolder@@@Z",
 "size":31
 },
 {

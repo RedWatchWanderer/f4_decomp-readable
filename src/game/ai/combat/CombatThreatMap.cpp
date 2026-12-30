@@ -6112,7 +6112,6 @@ ValuePointerValueac5d0& ValuePointerValueac5d0::BSTScatterTableEntry_operator_as
 }   // namespace ns_BSTScatterTableEntry_operator_assign_CombatThreat
 
 // @f4 0x1410ac6d0
-namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_CombatThreat {
 struct RefCountedObject {
     virtual void unk00();
     virtual void unk08();
@@ -6143,7 +6142,6 @@ bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_CombatTh
     }
     return true;
 }
-}   // namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_CombatThreat
 
 // @f4 0x1410ac730
 namespace ns_AutoRegisterCombatObject_CombatThreatExplosion_scalar_deleting_dtor {

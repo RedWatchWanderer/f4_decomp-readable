@@ -124,9 +124,7 @@ Descriptor* BSImagespaceShaderHUDGlassMarkers_GetImagespaceFXMacros(Describer* d
 }   // namespace ns_BSImagespaceShaderHUDGlassMarkers_GetImagespaceFXMacros
 
 // @f4 0x142803310
-namespace ns_BSImagespaceShaderLocalMap_GetImagespaceFXMacros {
 void* BSImagespaceShaderLocalMap_GetImagespaceFXMacros(BSImagespaceShaderLocalMap* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSImagespaceShaderLocalMap_GetImagespaceFXMacros
 
 // @f4 0x142803320
 namespace ns_BSImagespaceShaderLocalMapCompanion_GetImagespaceFXMacros {
@@ -155,24 +153,16 @@ Descriptor* BSImagespaceShaderLocalMapCompanion_GetImagespaceFXMacros(Describer*
 }   // namespace ns_BSImagespaceShaderLocalMapCompanion_GetImagespaceFXMacros
 
 // @f4 0x142803350
-namespace ns_BSImagespaceShaderMap_GetImagespaceFXMacros {
 void* BSImagespaceShaderMap_GetImagespaceFXMacros(BSImagespaceShaderMap* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSImagespaceShaderMap_GetImagespaceFXMacros
 
 // @f4 0x142803360
-namespace ns_BSImagespaceShaderModMenuEffect_GetImagespaceFXMacros {
 void* BSImagespaceShaderModMenuEffect_GetImagespaceFXMacros(BSImagespaceShaderModMenuEffect* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSImagespaceShaderModMenuEffect_GetImagespaceFXMacros
 
 // @f4 0x142803370
-namespace ns_BSImagespaceShaderModMenuGlowComposite_GetImagespaceFXMacros {
 void* BSImagespaceShaderModMenuGlowComposite_GetImagespaceFXMacros(BSImagespaceShaderModMenuGlowComposite* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSImagespaceShaderModMenuGlowComposite_GetImagespaceFXMacros
 
 // @f4 0x142803380
-namespace ns_BSImagespaceShaderMotionBlur_GetImagespaceFXMacros {
 void* BSImagespaceShaderMotionBlur_GetImagespaceFXMacros(BSImagespaceShaderMotionBlur* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSImagespaceShaderMotionBlur_GetImagespaceFXMacros
 
 // @f4 0x142803390
 namespace ns_BSImagespaceShaderNoiseNormalmap_GetImagespaceFXMacros {
@@ -409,9 +399,7 @@ Descriptor* BSImagespaceShaderNonHDRBlur9_GetImagespaceFXMacros(Describer* descr
 }   // namespace ns_BSImagespaceShaderNonHDRBlur9_GetImagespaceFXMacros
 
 // @f4 0x142803540
-namespace ns_BSImagespaceShaderPipboyScreen_GetImagespaceFXMacros {
 void* BSImagespaceShaderPipboyScreen_GetImagespaceFXMacros(BSImagespaceShaderPipboyScreen* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSImagespaceShaderPipboyScreen_GetImagespaceFXMacros
 
 // @f4 0x142803550
 namespace ns_BSImagespaceShaderRadialBlur_GetImagespaceFXMacros {
@@ -492,24 +480,16 @@ Descriptor* BSImagespaceShaderRadialBlurMedium_GetImagespaceFXMacros(Describer* 
 }   // namespace ns_BSImagespaceShaderRadialBlurMedium_GetImagespaceFXMacros
 
 // @f4 0x1428035e0
-namespace ns_BSImagespaceShaderRainSplash_GetImagespaceFXMacros {
 void* BSImagespaceShaderRainSplash_GetImagespaceFXMacros(BSImagespaceShaderRainSplash* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSImagespaceShaderRainSplash_GetImagespaceFXMacros
 
 // @f4 0x1428035f0
-namespace ns_BSImagespaceShaderRainSplashDraw_GetImagespaceFXMacros {
 void* BSImagespaceShaderRainSplashDraw_GetImagespaceFXMacros(BSImagespaceShaderRainSplashDraw* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSImagespaceShaderRainSplashDraw_GetImagespaceFXMacros
 
 // @f4 0x142803600
-namespace ns_BSImagespaceShaderRainSplashUpdate_GetImagespaceFXMacros {
 void* BSImagespaceShaderRainSplashUpdate_GetImagespaceFXMacros(BSImagespaceShaderRainSplashUpdate* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSImagespaceShaderRainSplashUpdate_GetImagespaceFXMacros
 
 // @f4 0x142803610
-namespace ns_BSImagespaceShaderRefraction_GetImagespaceFXMacros {
 void* BSImagespaceShaderRefraction_GetImagespaceFXMacros(BSImagespaceShaderRefraction* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSImagespaceShaderRefraction_GetImagespaceFXMacros
 
 // @f4 0x142803620
 namespace ns_BSImagespaceShaderSAOBlurH_GetImagespaceFXMacros {
@@ -600,34 +580,22 @@ const char** BuildStringDescriptor(const void*, const char** fields) {
 }
 
 // @f4 0x142803700
-namespace ns_BSImagespaceShaderSAOCameraAndMipsZCS_GetImagespaceFXMacros {
 void* BSImagespaceShaderSAOCameraAndMipsZCS_GetImagespaceFXMacros(BSImagespaceShaderSAOCameraAndMipsZCS* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSImagespaceShaderSAOCameraAndMipsZCS_GetImagespaceFXMacros
 
 // @f4 0x142803710
-namespace ns_BSImagespaceShaderSAOCameraZ_GetImagespaceFXMacros {
 void* BSImagespaceShaderSAOCameraZ_GetImagespaceFXMacros(BSImagespaceShaderSAOCameraZ* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSImagespaceShaderSAOCameraZ_GetImagespaceFXMacros
 
 // @f4 0x142803720
-namespace ns_BSImagespaceShaderSAOCameraZCS_GetImagespaceFXMacros {
 void* BSImagespaceShaderSAOCameraZCS_GetImagespaceFXMacros(BSImagespaceShaderSAOCameraZCS* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSImagespaceShaderSAOCameraZCS_GetImagespaceFXMacros
 
 // @f4 0x142803730
-namespace ns_BSImagespaceShaderSAOMinify_GetImagespaceFXMacros {
 void* BSImagespaceShaderSAOMinify_GetImagespaceFXMacros(BSImagespaceShaderSAOMinify* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSImagespaceShaderSAOMinify_GetImagespaceFXMacros
 
 // @f4 0x142803740
-namespace ns_BSImagespaceShaderSAOMinifyCS_GetImagespaceFXMacros {
 void* BSImagespaceShaderSAOMinifyCS_GetImagespaceFXMacros(BSImagespaceShaderSAOMinifyCS* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSImagespaceShaderSAOMinifyCS_GetImagespaceFXMacros
 
 // @f4 0x142803750
-namespace ns_BSImagespaceShaderSAOMipsZCS_GetImagespaceFXMacros {
 void* BSImagespaceShaderSAOMipsZCS_GetImagespaceFXMacros(BSImagespaceShaderSAOMipsZCS* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSImagespaceShaderSAOMipsZCS_GetImagespaceFXMacros
 
 // @f4 0x142803760
 namespace ns_BSImagespaceShaderSAORawAO_GetImagespaceFXMacros {
@@ -759,9 +727,7 @@ Descriptor* BSImagespaceShaderSSLRBlurV_GetImagespaceFXMacros(Describer* describ
 }   // namespace ns_BSImagespaceShaderSSLRBlurV_GetImagespaceFXMacros
 
 // @f4 0x142803860
-namespace ns_BSImagespaceShaderSunbeams_GetImagespaceFXMacros {
 void* BSImagespaceShaderSunbeams_GetImagespaceFXMacros(BSImagespaceShaderSunbeams* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSImagespaceShaderSunbeams_GetImagespaceFXMacros
 
 // @f4 0x142803870
 namespace ns_BSImagespaceShaderTemporalAAPowerArmorPipboy_GetImagespaceFXMacros {
@@ -816,9 +782,7 @@ Descriptor* BSImagespaceShaderTextureMask_GetImagespaceFXMacros(Describer* descr
 }   // namespace ns_BSImagespaceShaderTextureMask_GetImagespaceFXMacros
 
 // @f4 0x1428038d0
-namespace ns_BSImagespaceShaderUpsampleDynamicResolution_GetImagespaceFXMacros {
 void* BSImagespaceShaderUpsampleDynamicResolution_GetImagespaceFXMacros(BSImagespaceShaderUpsampleDynamicResolution* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSImagespaceShaderUpsampleDynamicResolution_GetImagespaceFXMacros
 
 // @f4 0x1428038e0
 namespace ns_BSImagespaceShaderVLSApplication_GetImagespaceFXMacros {
@@ -1030,9 +994,7 @@ Descriptor* BSImagespaceShaderVLSSpotLight_GetImagespaceFXMacros(Describer* desc
 }   // namespace ns_BSImagespaceShaderVLSSpotLight_GetImagespaceFXMacros
 
 // @f4 0x142803a70
-namespace ns_BSImagespaceShaderVatsTarget_GetImagespaceFXMacros {
 void* BSImagespaceShaderVatsTarget_GetImagespaceFXMacros(BSImagespaceShaderVatsTarget* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace ns_BSImagespaceShaderVatsTarget_GetImagespaceFXMacros
 
 // @f4 0x142803a80
 namespace ns_BSImagespaceShaderVatsTargetDebug_GetImagespaceFXMacros {

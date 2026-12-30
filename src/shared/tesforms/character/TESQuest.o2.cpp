@@ -1646,7 +1646,6 @@ int32_t TESQuest_ForEachTopicFunctor_operator_call_GetAllMatchingInfosFunctor(Ta
 }   // namespace ns_TESQuest_ForEachTopicFunctor_operator_call_GetAllMatchingInfosFunctor
 
 // @f4 0x1405eff40
-namespace ns_ForEachWorldSpaceFunctor_CheckRefAgainstConditionsFunc_operator_call {
 struct StepState {
     int32_t current;
     int32_t next;
@@ -1678,7 +1677,6 @@ int32_t ForEachWorldSpaceFunctor_CheckRefAgainstConditionsFunc_operator_call(Ste
     }
     return self->result;
 }
-}   // namespace ns_ForEachWorldSpaceFunctor_CheckRefAgainstConditionsFunc_operator_call
 
 // @f4 0x1405effc0
 namespace ns_TargetsUpdater_TESQuestTarget_BSScrapArrayAllocator_operator_call {
@@ -2640,7 +2638,6 @@ VisitResult ContainerVisitor::LocationUnloadedUniqueActorFunctor_operator_call(c
 }   // namespace ns_LocationUnloadedUniqueActorFunctor_operator_call
 
 // @f4 0x1405f0b80
-namespace ns_SetForcedIntoFunc_operator_call {
 extern "C" void BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_FindForceIntoFunc(void* self, void* out);
 
 struct Cls {
@@ -2666,7 +2663,6 @@ extern "C" uint32_t SetForcedIntoFunc_operator_call(void** self, Cls* obj)
     }
     return 1;
 }
-}   // namespace ns_SetForcedIntoFunc_operator_call
 
 // @f4 0x1405f0bd0
 namespace ns_TextDataClearFunc_operator_call {
@@ -4256,7 +4252,6 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_TESQuest(Entry* entry, EntryTable*
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_TESQuest
 
 // @f4 0x1405f2210
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_Allocate {
 struct Obj {
     char m_pad_0x0[0x8];
     void* m_value;
@@ -4264,7 +4259,6 @@ struct Obj {
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
 void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_Allocate(Obj* self, int b, int c) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, b, c, 4); }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_Allocate
 
 // @f4 0x1405f2220
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSDialogueBranch {
@@ -5932,12 +5926,10 @@ void BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_DestructItems()
 }
 
 // @f4 0x1405f36c0
-namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BGSScene_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1405f36d0
 // Does nothing (an empty override or callback).
@@ -5960,12 +5952,10 @@ void BSTArray_TESQuestStage_BSTArrayHeapAllocator_DestructItems()
 }
 
 // @f4 0x1405f3700
-namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_TESTopic_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1405f3710
 // Does nothing (an empty override or callback).
@@ -6304,7 +6294,6 @@ bool BSTScatterTableBase_GetAtImpl_BGSDialogueBranch(HashTable *table, const voi
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSDialogueBranch
 
 // @f4 0x1405f3cb0
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSBaseAlias_uint {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -6334,7 +6323,6 @@ bool BSTScatterTableBase_GetAtImpl_BGSBaseAlias_uint(uint8_t* self, const uint64
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSBaseAlias_uint
 
 // @f4 0x1405f3dd0
 namespace ns_QueuedPromoteQuestTask_GetDescription {
@@ -6681,12 +6669,10 @@ Node* BSTScatterTableKernel_GetOccupied_BGSDialogueBranch(Node* cur, Node* end)
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_BGSDialogueBranch
 
 // @f4 0x1405f4100
-namespace ns_PlayerCharacter_GetQuestLog {
     struct PlayerCharacter { char m_pad[1];
     PlayerCharacter* GetQuestLog();
 };
 PlayerCharacter* PlayerCharacter::GetQuestLog() { return (PlayerCharacter*)((char*)this + 0x7c8); }
-}   // namespace ns_PlayerCharacter_GetQuestLog
 
 // @f4 0x1405f4110
 namespace ns_TESQuest_GetRefAliasAt {
@@ -7974,12 +7960,10 @@ struct Owner_1405f5680 {
 int BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_QAllocSize(Owner_1405f5680* p) { return p->value; }
 
 // @f4 0x1405f5690
-namespace ns_BSTArray_QAllocSize_BSTSmallArrayHeapAllocator {
 unsigned int BSTArray_QAllocSize_BSTSmallArrayHeapAllocator(const unsigned int* value)
 {
     return *value & 0x7fffffff;
 }
-}   // namespace ns_BSTArray_QAllocSize_BSTSmallArrayHeapAllocator
 
 // @f4 0x1405f56a0
 unsigned int BSTSmallArrayHeapAllocator_4_QAllocSize(const unsigned int* value)
@@ -8953,7 +8937,6 @@ void BSTScatterTableBase_Rehash_TESQuest_TESFile(ScatterMap* self)
 }   // namespace ns_BSTScatterTableBase_Rehash_TESQuest_TESFile
 
 // @f4 0x1405f6530
-namespace ns_BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_Remove {
 void BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -8971,7 +8954,6 @@ void BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_Remove(void* storage, u
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1405f6590
 void BSTArray_BGSScene_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
@@ -9505,7 +9487,6 @@ void BSTArray_RemoveFast_TESQuestEvent(void* storage, uint32_t first, uint32_t c
 }   // namespace ns_BSTArray_RemoveFast_TESQuestEvent
 
 // @f4 0x1405f6c30
-namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -9519,7 +9500,6 @@ void BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_RemoveFast(void* storage, uint3
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x1405f6c90
 void BSTArray_BGSLocation_BSScrapArrayAllocator_RemoveFast(void* self, uint32_t index, uint32_t count)
@@ -9615,7 +9595,6 @@ void EraseInlineRangeByMovingTailOfItemSize4(uint8_t* fields, uint32_t first, ui
 }
 
 // @f4 0x1405f6ea0
-namespace ns_BSTArray_RemoveFast_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator {
 void BSTArray_RemoveFast_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
@@ -9625,7 +9604,6 @@ void BSTArray_RemoveFast_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21
     base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, base->size - moveCount, moveCount, 0x4);
     base->size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator
 
 // @f4 0x1405f6f00
 namespace ns_BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_RemoveHeadPage {
@@ -10326,14 +10304,12 @@ void Unk_Array::BSTBTreePolicy_Node_SetLeftEntryNode_TESQuest(uint32_t index, ui
 }
 
 // @f4 0x1405f7ce0
-namespace ns_TESObjectREFR_SetLocationOnReferenceSimple_NiPoint3 {
 // src: REASONED copies the observed fields in order.
 void CopyDword0ToD0And4ToD4And8ToD8(uint32_t* dest, const uint32_t* src) {
     dest[52] = src[0];
     dest[53] = src[1];
     dest[54] = src[2];
 }
-}   // namespace ns_TESObjectREFR_SetLocationOnReferenceSimple_NiPoint3
 
 // @f4 0x1405f7d00
 class bhkCharRigidBodyControllerCinfo;
@@ -11054,7 +11030,6 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESQuest
 
 // @f4 0x1429d7070
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESQuest {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -11067,7 +11042,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESQuest
 
 // @f4 0x1429d70c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuest {

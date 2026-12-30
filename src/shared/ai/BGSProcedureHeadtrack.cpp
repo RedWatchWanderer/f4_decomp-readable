@@ -216,7 +216,6 @@ void BGSProcedureHeadtrackExecState_RecycleChildren()
 }   // namespace ns_BGSProcedureHeadtrackExecState_RecycleChildren
 
 // @f4 0x14000f9f0
-namespace ns_BGSProcedureHeadtrackExecState_CleanUp {
 extern "C" void AIProcess_ClearProcedureHeadTrackTarget(void*, void*, uint32_t);
 struct T_f9f0 {
     char pad[0x2d0];
@@ -232,7 +231,6 @@ void BGSProcedureHeadtrackExecState_CleanUp(int self, T_f9f0** arCleanUpContext)
         t->flags &= 0xffbfffffu;
     }
 }
-}   // namespace ns_BGSProcedureHeadtrackExecState_CleanUp
 
 // @f4 0x14000fa30
 extern "C" void AITimeStamp_SaveGame(void*);
@@ -275,9 +273,7 @@ void BGSProcedureHeadtrackExecState_InitLoadGame()
 }   // namespace ns_BGSProcedureHeadtrackExecState_InitLoadGame
 
 // @f4 0x14000fae0
-namespace ns_BGSProcedureHeadtrack_lambda_f0ccfaf5_ctor {
 void* BGSProcedureHeadtrack_lambda_f0ccfaf5_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BGSProcedureHeadtrack_lambda_f0ccfaf5_ctor
 
 // @f4 0x14000faf0
 namespace ns_BGSProcedureHeadtrack_lambda_f0ccfaf5_operator_call {
@@ -2152,7 +2148,6 @@ void* StaticAllocator_Allocate(void* object)
 }   // namespace ns_StaticAllocator_Allocate
 
 // @f4 0x140011700
-namespace ns_BSGetCurrentThreadID {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 // src: PC_PDB_2019 0x140011700
@@ -2160,7 +2155,6 @@ unsigned int BSGetCurrentThreadID()
 {
     return GetCurrentThreadId();
 }
-}   // namespace ns_BSGetCurrentThreadID
 
 // @f4 0x140011710
 namespace ns_BSmemcpy {
@@ -2197,12 +2191,10 @@ bool BGSProcedureBase::CheckGuardWarnTargets()
 }   // namespace ns_BGSProcedureBase_CheckGuardWarnTargets
 
 // @f4 0x140011740
-namespace ns_IProcedureTreeExecState_CleanUp {
 // Does nothing (an empty override or callback).
 void IProcedureTreeExecState_CleanUp()
 {
 }
-}   // namespace ns_IProcedureTreeExecState_CleanUp
 
 // @f4 0x140011750
 namespace ns_BSTArray_Clear_BGSProcedureBase {
@@ -2371,12 +2363,10 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSScrapArrayAllocator
 }   // namespace ns_BSTArrayAllocatorFunctor_BSScrapArrayAllocator_Deallocate
 
 // @f4 0x1400118e0
-namespace ns_StaticAllocator_Deallocate_IBSTCreator {
 // Empty function: does nothing and returns.
 void StaticAllocator_Deallocate_IBSTCreator()
 {
 }
-}   // namespace ns_StaticAllocator_Deallocate_IBSTCreator
 
 // @f4 0x1400118f0
 struct RefObj {
@@ -2584,13 +2574,11 @@ bool BGSProcedureBase_GetCombatProcedure()
 }   // namespace ns_BGSProcedureBase_GetCombatProcedure
 
 // @f4 0x140011b50
-namespace ns_BGSProcedureBase_GetContinueWhenDone {
 // BGSProcedureBase vtable slot 23 (RTTI): always answers false.
 bool BGSProcedureBase_GetContinueWhenDone()
 {
     return false;
 }
-}   // namespace ns_BGSProcedureBase_GetContinueWhenDone
 
 // @f4 0x140011b60
 namespace ns_Actor_GetCurrentAIProcess {
@@ -2662,13 +2650,11 @@ void* BGSPackageDataTypeCheckTargetRef::BGSPackageDataTypeCheck_IAITarget_BGSPac
 }   // namespace ns_BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_GetDefaultTypeName
 
 // @f4 0x140011ba0
-namespace ns_IProcedureTreeExecState_GetDialogueTopicSelection {
 // IProcedureTreeExecState vtable slot 3 (RTTI): returns no object.
 void* IProcedureTreeExecState_GetDialogueTopicSelection()
 {
     return 0;
 }
-}   // namespace ns_IProcedureTreeExecState_GetDialogueTopicSelection
 
 // @f4 0x140011bb0
 namespace ns_BGSProcedureBase_GetEscortTargets {
@@ -2862,13 +2848,11 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureHeadtrackParamTypes(uint32_
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureHeadtrackParamTypes
 
 // @f4 0x140011d20
-namespace ns_BGSProcedureBase_GetSandbox {
 // Always false (a trivial override).
 bool BGSProcedureBase_GetSandbox()
 {
     return false;
 }
-}   // namespace ns_BGSProcedureBase_GetSandbox
 
 // @f4 0x140011d30
 namespace ns_BGSProcedureBase_GetSuccessCompletesPackage {
@@ -3050,12 +3034,10 @@ void BGSProcedureBase::InitExecState()
 }   // namespace ns_BGSProcedureBase_InitExecState
 
 // @f4 0x140011e50
-namespace ns_IProcedure_InitExecState {
 // Does nothing (an empty override or callback).
 void IProcedure_InitExecState()
 {
 }
-}   // namespace ns_IProcedure_InitExecState
 
 // @f4 0x140011e60
 // Does nothing (an empty override or callback).
@@ -3103,12 +3085,10 @@ bool BGSProcedureBase_IsForceGreet()
 }
 
 // @f4 0x140011ea0
-namespace ns_IProcedure_Load {
 // Does nothing (an empty override or callback).
 void IProcedure_Load()
 {
 }
-}   // namespace ns_IProcedure_Load
 
 // @f4 0x140011eb0
 namespace ns_IProcedureTreeExecState_LoadGame {
@@ -3169,13 +3149,11 @@ void BSResource_EntryQueue_Push_LipSynchAnim(LinkQueue* queue, LinkNode* node)
 }   // namespace ns_BSResource_EntryQueue_Push_LipSynchAnim
 
 // @f4 0x140011fe0
-namespace ns_BSTArrayHeapAllocator_QBuffer_BGSProcedureHeadtrack {
 // Reads the primary link of the block.
 void* BSTArrayHeapAllocator_QBuffer_BGSProcedureHeadtrack(void** block)
 {
     return *block;
 }
-}   // namespace ns_BSTArrayHeapAllocator_QBuffer_BGSProcedureHeadtrack
 
 // @f4 0x140011ff0
 namespace ns_BGSPackageDataBasicTemplate_QData_IPackageData {
@@ -3383,7 +3361,6 @@ void* BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_QInstanceS()
 }   // namespace ns_BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_QInstanceS
 
 // @f4 0x1400121a0
-namespace ns_BGSPackageDataTypeCheck_QInstanceS_BGSPackageDataFloat {
 extern "C" {
     extern int BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat;
     extern void* BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
@@ -3403,7 +3380,6 @@ void* BGSPackageDataTypeCheck_QInstanceS_BGSPackageDataFloat()
     }
     return &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
 }
-}   // namespace ns_BGSPackageDataTypeCheck_QInstanceS_BGSPackageDataFloat
 
 // @f4 0x1400121e0
 namespace ns_BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS {
@@ -3584,7 +3560,6 @@ bool BSTFactoryManager_RegisterFactory_IProcedure(uint64_t* object, uint64_t sou
 }   // namespace ns_BSTFactoryManager_RegisterFactory_IProcedure
 
 // @f4 0x140012400
-namespace ns_BSTScatterTableBase_Rehash_IProcedure {
 // src: PC_PDB_2019 0x140012400
 
 
@@ -3700,7 +3675,6 @@ void BSTScatterTableBase<Traits>::Rehash()
 }
 
 template void BSTScatterTableBase<ProcedureTraits>::Rehash();
-}   // namespace ns_BSTScatterTableBase_Rehash_IProcedure
 
 // @f4 0x1400124f0
 namespace ns_BSResource_EntryDBBase_ReleaseEntry_LipSynchAnimDB {
@@ -3808,12 +3782,10 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiSlot) {
 }   // namespace ns_BSResource_EntryDBBase_ReleaseEntry_LipSynchAnimDB
 
 // @f4 0x1400126a0
-namespace ns_IProcedure_Save {
 // Does nothing (an empty override or callback).
 void IProcedure_Save()
 {
 }
-}   // namespace ns_IProcedure_Save
 
 // @f4 0x1400126b0
 // Does nothing (an empty override or callback).
@@ -3923,7 +3895,6 @@ void Table::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IB
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2
 
 // @f4 0x140012920
-namespace ns_BGSProcedureBase_SetSuccessCompletesPackage {
 void BGSProcedureBase_SetSuccessCompletesPackage(void* procedure, bool enabled)
 {
     char* record = static_cast<char*>(procedure);
@@ -3933,7 +3904,6 @@ void BGSProcedureBase_SetSuccessCompletesPackage(void* procedure, bool enabled)
     else
         flags &= ~1u;
 }
-}   // namespace ns_BGSProcedureBase_SetSuccessCompletesPackage
 
 // @f4 0x140012930
 namespace ns_BSTScatterTableKernel_SetTableCounters_IProcedure {
@@ -3960,13 +3930,11 @@ void BSTScatterTableDefaultKVStorage_SetValue_IProcedure(uint64_t* object, const
 }
 
 // @f4 0x140012950
-namespace ns_BSTScatterTableEntry_SetValue_IProcedure {
 // Copies the given 64-bit value into the second 8-byte slot of the object.
 void BSTScatterTableEntry_SetValue_IProcedure(uint64_t* object, const uint64_t* newValue)
 {
     object[1] = *newValue;
 }
-}   // namespace ns_BSTScatterTableEntry_SetValue_IProcedure
 
 // @f4 0x140012960
 namespace ns_DirectX_XMVectorSubtract {
@@ -3997,14 +3965,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureHeadtrack
 
 // @f4 0x1429a01e0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureHeadtrack {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureHeadtrack(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureHeadtrack
 
 // @f4 0x1429a01f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureHeadtrack {

@@ -532,7 +532,6 @@ extern "C" void bnet_impl_StdAllocator_bnet_ExternalIdAccountInfo_destroy(std_Wr
 }   // namespace ns_bnet_impl_StdAllocator_bnet_ExternalIdAccountInfo_destroy
 
 // @f4 0x142672350
-namespace ns_bnet_impl_StdAllocator_bnet_Entitlements_Item_construct {
 void bnet_Entitlements_Item_ctor(void* dest, void* src);
 
 struct EntitlementItem {
@@ -542,7 +541,6 @@ struct EntitlementItem {
 void bnet_impl_StdAllocator_bnet_Entitlements_Item_construct(void*, void* dest, void* src) {
     ::new (dest) EntitlementItem(src);
 }
-}   // namespace ns_bnet_impl_StdAllocator_bnet_Entitlements_Item_construct
 
 // @f4 0x14268a250
 namespace ns_bnet_impl_StdAllocator_construct_32_0 {
@@ -1187,7 +1185,6 @@ void bnet_impl_StdAllocator_bnet_VCCS_Fulfillment_Item_construct_2(void *allocat
 }   // namespace ns_bnet_impl_StdAllocator_bnet_VCCS_Fulfillment_Item_construct_2
 
 // @f4 0x1426dba50
-namespace ns_bnet_impl_StdAllocator_bnet_LegalDocument_construct {
 void bnet_LegalDocument_ctor(void* self, void* arg);
 
 class T
@@ -1205,7 +1202,6 @@ void bnet_impl_StdAllocator_bnet_LegalDocument_construct(void* self, T* dst, voi
 {
     new (dst) T(arg, dst);
 }
-}   // namespace ns_bnet_impl_StdAllocator_bnet_LegalDocument_construct
 
 // @f4 0x1426dd460
 struct Record {

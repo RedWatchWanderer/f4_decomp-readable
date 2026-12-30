@@ -11249,7 +11249,6 @@ void MenuTopicManager::SetDialogueMenuSlow(bool value) { bMenuSlow = value; }
 }   // namespace ns_MenuTopicManager_SetDialogueMenuSlow
 
 // @f4 0x14042edf0
-namespace ns_Actor_SetDisableQueued {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt440Mask400(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -11258,7 +11257,6 @@ void SetDwordBitAt440Mask400(uint32_t* fields, bool enabled) {
         fields[272] &= ~0x400;
     }
 }
-}   // namespace ns_Actor_SetDisableQueued
 
 // @f4 0x14042ee10
 namespace ns_TESObjectREFR_SetDisplayGeometry {

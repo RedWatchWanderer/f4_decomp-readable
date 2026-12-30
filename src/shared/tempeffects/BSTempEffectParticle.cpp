@@ -2659,7 +2659,6 @@ const NiRTTI* BSTempEffectParticle::GetRTTI() const
 }
 
 // @f4 0x140736d20
-namespace ns_NiTListBase_GetSize {
 struct Object
 {
     uint8_t unk00[0x10];
@@ -2671,7 +2670,6 @@ uint32_t NiTListBase_GetSize(const Object* object)
 {
     return object->value;
 }
-}   // namespace ns_NiTListBase_GetSize
 
 // @f4 0x140736d30
 namespace ns_BSTempEffectParticle_GetType {

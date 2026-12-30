@@ -1524,7 +1524,6 @@ void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1,
 }   // namespace ns_Scaleform_Render_DICommand_GetPixels_ExecuteSW
 
 // @f4 0x1423fd420
-namespace ns_Scaleform_Render_DICommand_Histogram_ExecuteSW {
 // src: PC_PDB_2019 0x1423fd420
 
 struct Dims {
@@ -1641,7 +1640,6 @@ void Histogram::compute(RenderTarget* rt, ImageInfo* info) {
         }
     }
 }
-}   // namespace ns_Scaleform_Render_DICommand_Histogram_ExecuteSW
 
 // @f4 0x1423fd570
 namespace ns_Scaleform_Render_DICommand_HitTest_ExecuteSW {
@@ -3132,7 +3130,6 @@ void Scaleform_Render_DICommand_SetPixels_ExecuteSW(DICommand_SetPixels* fill, D
 }   // namespace ns_Scaleform_Render_DICommand_SetPixels_ExecuteSW
 
 // @f4 0x1423ff160
-namespace ns_Scaleform_Render_ImageSwizzlerContext_GetPixelInScanline {
 struct Object;
 class Type1_0;
 
@@ -3158,7 +3155,6 @@ unsigned __int64 Scaleform_Render_ImageSwizzlerContext_GetPixelInScanline(Object
 	apThis->p0->V5(auiArg1, apThis, (unsigned int)auiArg2);
 	return auiArg1;
 }
-}   // namespace ns_Scaleform_Render_ImageSwizzlerContext_GetPixelInScanline
 
 // @f4 0x1423ff1b0
 namespace ns_Scaleform_Render_PerlinGenerator_InterpolatedNoise {

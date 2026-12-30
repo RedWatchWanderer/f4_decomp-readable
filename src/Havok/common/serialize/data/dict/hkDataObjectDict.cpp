@@ -11770,7 +11770,6 @@ void* BasicArrayImplementation_unsigned_char_getAllocator(void* self)
 }
 
 // @f4 0x1417d3d90
-namespace ns_BasicArrayImplementation_float_getAllocator {
 
 struct Self {
     uint8_t unk00[0x20];
@@ -11781,7 +11780,6 @@ void *BasicArrayImplementation_float_getAllocator(Self *self)
 {
     return self->inner->m_allocator;
 }
-}   // namespace ns_BasicArrayImplementation_float_getAllocator
 
 // @f4 0x1417d3da0
 namespace ns_BasicArrayImplementation_char_getAllocator {
@@ -14445,12 +14443,10 @@ void* RealArrayView_getType(const RealArrayView* view)
 }   // namespace ns_RealArrayView_getType
 
 // @f4 0x1417d4c40
-namespace ns_StructArrayImplementation_getType {
 
 void* StructArrayImplementation_getType(const StructArrayImplementation* self) {
     return self->m_type;
 }
-}   // namespace ns_StructArrayImplementation_getType
 
 // @f4 0x1417d4c50
 namespace ns_VariableIntArrayImplementation_getType {

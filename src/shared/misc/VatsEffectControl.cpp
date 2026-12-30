@@ -5022,7 +5022,6 @@ void BSTScatterTableKernel_NoOpFunctor_uint_BSFixedString()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BSFixedString
 
 // @f4 0x1401ed3f0
-namespace ns_BSTArray_QAllocSize_VatsEffectTarget {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[8];
@@ -5031,7 +5030,6 @@ struct Owner {
 
 // Reads the value through argument 1.
 int BSTArray_QAllocSize_VatsEffectTarget(Owner* p) { return p->value; }
-}   // namespace ns_BSTArray_QAllocSize_VatsEffectTarget
 
 // @f4 0x1401ed400
 unsigned int BSTSmallArrayHeapAllocator_32_QAllocSize(const unsigned int* value)

@@ -756,12 +756,10 @@ void BSImagespaceShaderLensFlareVisibility::RestoreGeometry(BSRenderPass* curren
 }
 
 // @f4 0x14281a4b0
-namespace ns_BSImagespaceShaderLensFlare_lambda_35017239_ctor {
 uint32_t *BSImagespaceShaderLensFlare_lambda_35017239_ctor(uint32_t *destination, const uint32_t *source) {
   *destination = *source;
   return destination;
 }
-}   // namespace ns_BSImagespaceShaderLensFlare_lambda_35017239_ctor
 
 // @f4 0x14281a4c0
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSTextureDB;

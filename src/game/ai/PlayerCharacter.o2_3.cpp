@@ -4730,7 +4730,6 @@ MagicItemIterator MagicItemArray::RemoveFast(MagicItemIterator aWhere)
 }   // namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_RemoveFast_BSTArrayIterator
 
 // @f4 0x140ef3eb0
-namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_RemoveFast_uint {
 struct SmallArray
 {
     uint32_t flags;             // 0x00: bit 31 = elements live inline at 0x08
@@ -4758,7 +4757,6 @@ void SmallArray::BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_RemoveFast(uin
     base.MoveItems(Data(), index, src, count, 8);
     base.size -= total;
 }
-}   // namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_RemoveFast_uint
 
 // @f4 0x140ef3f10
 namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_RemoveFast_BSTArrayIterator {
@@ -5980,7 +5978,6 @@ void PlayerCharacter_SetCannibal(PlayerCharacter* object)
 }   // namespace ns_PlayerCharacter_SetCannibal
 
 // @f4 0x140ef5490
-namespace ns_TESObjectLIGH_SetColor {
 // The object this function writes. Only the one field it touches is declared; everything
 // before it is unnamed space. Modelling: nothing in the executable names this type, the pack
 // carries no class, and nothing anywhere in the image refers to the function that writes it.
@@ -6002,7 +5999,6 @@ void TESObjectLIGH::SetColor(unsigned char low, unsigned char middle, unsigned c
 {
     data_color = (middle * 0x100) | (high * 0x10000) | low;
 }
-}   // namespace ns_TESObjectLIGH_SetColor
 
 // @f4 0x140ef54b0
 // src: reasoned - set qword at 0xc78
@@ -6062,7 +6058,6 @@ void TESPackage::TESPackage_SetFlyProceduralFastTravelLand(bool a_set)
 }   // namespace ns_TESPackage_SetFlyProceduralFastTravelLand
 
 // @f4 0x140ef5510
-namespace ns_PlayerCamera_SetFreeCameraRotation {
 struct PlayerCamera {
     char m_pad[0x1a6];
     unsigned char bFreeRotationReady;
@@ -6070,7 +6065,6 @@ struct PlayerCamera {
 };
 
 void PlayerCamera::SetFreeCameraRotation(bool v) { bFreeRotationReady = v; }
-}   // namespace ns_PlayerCamera_SetFreeCameraRotation
 
 // @f4 0x140ef5520
 namespace ns_PlayerCharacter_SetIdleChatter {
@@ -6401,7 +6395,6 @@ bool BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::SetSize(unsign
 }   // namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x140ef5b40
-namespace ns_NiTMapBase_SetValue_uchar {
 // A node of a hash-map bucket chain: the link to the next item, the key, and
 // the value stored under it.
 struct MapItem
@@ -6417,7 +6410,6 @@ void NiTMapBase_SetValue_uchar(MapItem* unusedThis, MapItem* item, unsigned int 
     item->key = key;
     item->val = val;
 }
-}   // namespace ns_NiTMapBase_SetValue_uchar
 
 // @f4 0x140ef5b50
 namespace ns_BSTOptional_SetValueIfDifferent {
@@ -6643,7 +6635,6 @@ bool PlayerCharacter_ShouldRespondToActorCollision(const PlayerCharacter*)
 }   // namespace ns_PlayerCharacter_ShouldRespondToActorCollision
 
 // @f4 0x140ef5c80
-namespace ns_Sky_SkipWeatherTransition {
 struct Sky
 {
     void Sky_SkipWeatherTransition();
@@ -6657,7 +6648,6 @@ void Sky::Sky_SkipWeatherTransition()
 {
     uiFlags |= 0x1000000;
 }
-}   // namespace ns_Sky_SkipWeatherTransition
 
 // @f4 0x140ef5c90
 namespace ns_BSTInterpolator_StartInterpolation_PlayerCharacter {
@@ -6758,7 +6748,6 @@ int __fastcall LocalFn(Obj0ef5* a, Obj0ef5* b, bool caseInsensitive) {
 }
 
 // @f4 0x140ef5da0
-namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_StrCmp_PlayerCharacter_2 {
 class NamedObject
 {
 public:
@@ -6779,7 +6768,6 @@ int NamedObject::BSStringT_char_260_FixedLengthMemoryManagementPol_StrCmp(const 
     }
     return name != 0;
 }
-}   // namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_StrCmp_PlayerCharacter_2
 
 // @f4 0x140ef5e00
 namespace ns_BSTEventSource_BobbleheadCollected_Event_UnregisterSink {
@@ -11484,7 +11472,6 @@ void* BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_begin(Sou
 }   // namespace ns_BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_begin
 
 // @f4 0x140efa2f0
-namespace ns_BSTArray_begin_PlayerCharacterQuestEvent {
 struct Obj { void* p0; uint8_t unknown8[8]; uint32_t f10; };
 // Writes the held pointer to out when the count is nonzero, else null.
 void** BSTArray_begin_PlayerCharacterQuestEvent(Obj* a, void** out)
@@ -11496,7 +11483,6 @@ void** BSTArray_begin_PlayerCharacterQuestEvent(Obj* a, void** out)
     *out = a->p0;
     return out;
 }
-}   // namespace ns_BSTArray_begin_PlayerCharacterQuestEvent
 
 // @f4 0x140efa310
 namespace ns_BSTArray_begin_PlayerDifficultySettingChanged {
@@ -12005,7 +11991,6 @@ Iterator Array::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_end() const
 }   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_end
 
 // @f4 0x140efa620
-namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12019,7 +12004,6 @@ extern "C" uint64_t* BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocat
 
     return dest;
 }
-}   // namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_end
 
 // @f4 0x140efa650
 extern "C" uint64_t* BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
@@ -12069,7 +12053,6 @@ extern "C" uint64_t* BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_en
 }
 
 // @f4 0x140efa6e0
-namespace ns_BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12083,7 +12066,6 @@ extern "C" uint64_t* BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocat
 
     return dest;
 }
-}   // namespace ns_BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_end
 
 // @f4 0x140efa710
 extern "C" uint64_t* BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
@@ -12133,7 +12115,6 @@ extern "C" uint64_t* BSTArray_BSTEventSink_CustomMarkerUpdate_Event_BSTArrayHeap
 }
 
 // @f4 0x140efa7a0
-namespace ns_BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12147,7 +12128,6 @@ extern "C" uint64_t* BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocato
 
     return dest;
 }
-}   // namespace ns_BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_end
 
 // @f4 0x140efa7d0
 extern "C" uint64_t* BSTArray_BSTEventSink_FatmanDeaths_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
@@ -12197,7 +12177,6 @@ extern "C" uint64_t* BSTArray_end_FirstThirdPersonSwitch(SourceStruct* self, uin
 }
 
 // @f4 0x140efa860
-namespace ns_BSTArray_BSTEventSink_FusionCoreConsumed_Event_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BSTEventSink_FusionCoreConsumed_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12211,7 +12190,6 @@ extern "C" uint64_t* BSTArray_BSTEventSink_FusionCoreConsumed_Event_BSTArrayHeap
 
     return dest;
 }
-}   // namespace ns_BSTArray_BSTEventSink_FusionCoreConsumed_Event_BSTArrayHeapAllocator_end
 
 // @f4 0x140efa890
 extern "C" uint64_t* BSTArray_BSTEventSink_FusionCoreEjected_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
@@ -12276,7 +12254,6 @@ extern "C" uint64_t* BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocat
 }
 
 // @f4 0x140efa950
-namespace ns_BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12290,7 +12267,6 @@ extern "C" uint64_t* BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAl
 
     return dest;
 }
-}   // namespace ns_BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_end
 
 // @f4 0x140efa980
 extern "C" uint64_t* BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
@@ -12340,7 +12316,6 @@ extern "C" uint64_t* BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_e
 }
 
 // @f4 0x140efaa10
-namespace ns_BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12354,7 +12329,6 @@ extern "C" uint64_t* BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAlloc
 
     return dest;
 }
-}   // namespace ns_BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_end
 
 // @f4 0x140efaa40
 extern "C" uint64_t* BSTArray_BSTEventSink_LevelIncrease_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
@@ -12404,7 +12378,6 @@ extern "C" uint64_t* BSTArray_BSTEventSink_MineDisarmed_Event_BSTArrayHeapAlloca
 }
 
 // @f4 0x140efaad0
-namespace ns_BSTArray_end_MysteriousStrangerVisits {
 extern "C" uint64_t* BSTArray_end_MysteriousStrangerVisits(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12418,7 +12391,6 @@ extern "C" uint64_t* BSTArray_end_MysteriousStrangerVisits(SourceStruct* self, u
 
     return dest;
 }
-}   // namespace ns_BSTArray_end_MysteriousStrangerVisits
 
 // @f4 0x140efab00
 extern "C" uint64_t* BSTArray_end_PlayerActiveEffectChanged(SourceStruct* self, uint64_t* dest) {
@@ -12468,7 +12440,6 @@ extern "C" uint64_t* BSTArray_end_PlayerCharacterQuestEvent(SourceStruct* self, 
 }
 
 // @f4 0x140efab90
-namespace ns_BSTArray_end_PlayerDifficultySettingChanged {
 extern "C" uint64_t* BSTArray_end_PlayerDifficultySettingChanged(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12482,7 +12453,6 @@ extern "C" uint64_t* BSTArray_end_PlayerDifficultySettingChanged(SourceStruct* s
 
     return dest;
 }
-}   // namespace ns_BSTArray_end_PlayerDifficultySettingChanged
 
 // @f4 0x140efabc0
 extern "C" uint64_t* BSTArray_end_PlayerInDialogueChanged(SourceStruct* self, uint64_t* dest) {
@@ -12532,7 +12502,6 @@ extern "C" uint64_t* BSTArray_BSTEventSink_PoisonedWeapon_Event_BSTArrayHeapAllo
 }
 
 // @f4 0x140efac50
-namespace ns_BSTArray_BSTEventSink_RelationshipChange_Event_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BSTEventSink_RelationshipChange_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12546,7 +12515,6 @@ extern "C" uint64_t* BSTArray_BSTEventSink_RelationshipChange_Event_BSTArrayHeap
 
     return dest;
 }
-}   // namespace ns_BSTArray_BSTEventSink_RelationshipChange_Event_BSTArrayHeapAllocator_end
 
 // @f4 0x140efac80
 extern "C" uint64_t* BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
@@ -12596,7 +12564,6 @@ extern "C" uint64_t* BSTArray_end_SpeechChallengeSucceeded(SourceStruct* self, u
 }
 
 // @f4 0x140efad10
-namespace ns_BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12610,7 +12577,6 @@ extern "C" uint64_t* BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllo
 
     return dest;
 }
-}   // namespace ns_BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_end
 
 // @f4 0x140efad40
 extern "C" uint64_t* BSTArray_end_TravelMarkerStateChange(SourceStruct* self, uint64_t* dest) {
@@ -12660,7 +12626,6 @@ extern "C" uint64_t* BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAl
 }
 
 // @f4 0x140efadd0
-namespace ns_BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12674,7 +12639,6 @@ extern "C" uint64_t* BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAlloc
 
     return dest;
 }
-}   // namespace ns_BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_end
 
 // @f4 0x140efae00
 extern "C" uint64_t* BSTArray_end_QueueSurvivalBumpDownMessage(SourceStruct* self, uint64_t* dest) {
@@ -12724,7 +12688,6 @@ extern "C" uint64_t* BSTArray_BSTEventSink_HUDExperienceUpdateEvent_BSTArrayHeap
 }
 
 // @f4 0x140efae90
-namespace ns_BSTArray_BSTEventSink_PlayerAutoAimActorEvent_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BSTEventSink_PlayerAutoAimActorEvent_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12738,7 +12701,6 @@ extern "C" uint64_t* BSTArray_BSTEventSink_PlayerAutoAimActorEvent_BSTArrayHeapA
 
     return dest;
 }
-}   // namespace ns_BSTArray_BSTEventSink_PlayerAutoAimActorEvent_BSTArrayHeapAllocator_end
 
 // @f4 0x140efaec0
 namespace ns_BSTArray_Actor_BSScrapArrayAllocator_end {
@@ -12826,7 +12788,6 @@ extern "C" uint64_t* BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAlloca
 }
 
 // @f4 0x140efaf80
-namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12839,7 +12800,6 @@ extern "C" uint64_t* BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_e
 
     return dest;
 }
-}   // namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_end
 
 // @f4 0x140efafa0
 struct UnkObject {
@@ -12925,7 +12885,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PlayerCharacter
 
 // @f4 0x142aa9b80
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PlayerCharacter {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -12938,7 +12897,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PlayerCharacter
 
 // @f4 0x142aa9bd0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerCharacter {
@@ -13210,14 +13168,12 @@ void init_PerkUtilities_HighlightedObjectMap()
 }
 
 // @f4 0x142aa9dd0
-namespace ns_init_MapMarkerLock {
 extern int MapMarkerLock_uiLockCount;
 
 void init_MapMarkerLock()
 {
     MapMarkerLock_uiLockCount = 0;
 }
-}   // namespace ns_init_MapMarkerLock
 
 // @f4 0x142aa9de0
 namespace ns_init_NeckBoneNameG {

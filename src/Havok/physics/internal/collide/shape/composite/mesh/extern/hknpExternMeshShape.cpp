@@ -19973,7 +19973,6 @@ Mask4 hkcdSimdTreeUtils_overlaps_aabb_1v4(const Boxes4& a, const Boxes4& b) {
 }
 
 // @f4 0x141690080
-namespace ns_hkArrayBase_unsigned_int_popBack {
 struct UnknownRecord
 {
     int unk00;
@@ -19984,7 +19983,6 @@ void hkArrayBase_unsigned_int_popBack(UnknownRecord* record, int value)
 {
     record->unk08 -= value;
 }
-}   // namespace ns_hkArrayBase_unsigned_int_popBack
 
 // @f4 0x141690090
 namespace ns_hkArrayBase_popBack_DynamicStorage32 {

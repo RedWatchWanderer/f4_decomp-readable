@@ -818,7 +818,6 @@ void BoundBuilder::Coalesce(BSTArrayIterator<SubBound>& arItChanged)
 }   // namespace ns_BoundBuilder_Coalesce
 
 // @f4 0x1407d2c30
-namespace ns_BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_DestructItems {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -836,7 +835,6 @@ void BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_DestructItems(Ref
 			pObject->DeleteThis();
 	}
 }
-}   // namespace ns_BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1407d2c90
 namespace ns_BoundBuilder_GetMultiBounds {

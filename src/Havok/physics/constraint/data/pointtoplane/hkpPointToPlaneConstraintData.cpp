@@ -167,7 +167,6 @@ int hkpPointToPlaneConstraintData::getType() const
 }   // namespace ns_hkpPointToPlaneConstraintData_getType
 
 // @f4 0x141930c20
-namespace ns_hkpPointToPlaneConstraintData_isValid {
 struct Object;
 struct Object2;
 
@@ -199,7 +198,6 @@ void* hkpPointToPlaneConstraintData_isValid(Object* apArg1, Object2* apArg2)
     apArg2->m0 = 0;
     return apArg2;
 }
-}   // namespace ns_hkpPointToPlaneConstraintData_isValid
 
 // @f4 0x141930c90
 namespace ns_hkpPointToPlaneConstraintData_getConstraintInfo {

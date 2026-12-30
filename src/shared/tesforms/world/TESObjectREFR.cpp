@@ -223,7 +223,6 @@ int TESObjectREFR_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unus
 }   // namespace ns_TESObjectREFR_lambda_b4f61d57_operator_call
 
 // @f4 0x1403eb1e0
-namespace ns_TESObjectREFR_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -248,7 +247,6 @@ int TESObjectREFR_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused,
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_TESObjectREFR_lambda_8070c6ed_operator_call
 
 // @f4 0x1403eb220
 #pragma push_macro("F4_V")
@@ -2219,12 +2217,10 @@ extern "C" void TESObjectREFR_SayToCallBack(void* self, bool flag)
 }   // namespace ns_TESObjectREFR_SayToCallBack
 
 // @f4 0x1403eef00
-namespace ns_TESObjectREFR_AdvanceDialogueMenu {
 // Does nothing (an empty override or callback).
 void TESObjectREFR_AdvanceDialogueMenu()
 {
 }
-}   // namespace ns_TESObjectREFR_AdvanceDialogueMenu
 
 // @f4 0x1403eef10
 namespace ns_TESObjectREFR_SayForceGoodbyeGreetingToPlayer {
@@ -3772,7 +3768,6 @@ bool TESObjectREFR::TESObjectREFR_GetVolumetric() const
 }   // namespace ns_TESObjectREFR_GetVolumetric
 
 // @f4 0x1403f3a60
-namespace ns_TESObjectREFR_SetVolumetric {
 uint64_t TESObjectREFR_SetVolumetric(uint64_t self, uint64_t abVal)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
@@ -3787,7 +3782,6 @@ uint64_t TESObjectREFR_SetVolumetric(uint64_t self, uint64_t abVal)
     }
     return value1;
 }
-}   // namespace ns_TESObjectREFR_SetVolumetric
 
 // @f4 0x1403f3a90
 namespace ns_TESObjectREFR_GetMotionBlur {
@@ -5418,7 +5412,6 @@ unsigned char TESObjectREFR::GetVisibleDistant()
 }   // namespace ns_TESObjectREFR_GetVisibleDistant
 
 // @f4 0x1403f4cc0
-namespace ns_TESObjectREFR_SetVisibleDistant {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt10Mask8000(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -5427,7 +5420,6 @@ void SetDwordBitAt10Mask8000(uint32_t* fields, bool enabled) {
         fields[4] &= ~0x8000;
     }
 }
-}   // namespace ns_TESObjectREFR_SetVisibleDistant
 
 // @f4 0x1403f4ce0
 namespace ns_TESObjectREFR_GetMinUseDoor {
@@ -7811,7 +7803,6 @@ uint32_t TESObjectREFR_GetShieldObject(uint64_t self)
 }
 
 // @f4 0x1403f5f30
-namespace ns_TESObjectREFR_GetPipboyObject {
 uint32_t TESObjectREFR_GetPipboyObject(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
@@ -7829,7 +7820,6 @@ uint32_t TESObjectREFR_GetPipboyObject(uint64_t self)
     }
     return (static_cast<uint32_t>(value1) | 0xffffffffu);
 }
-}   // namespace ns_TESObjectREFR_GetPipboyObject
 
 // @f4 0x1403f5f60
 namespace ns_TESObjectREFR_GetBodyObject {
@@ -12726,12 +12716,10 @@ bool TESObjectREFR::TESObjectREFR_AddWornItem(BoundObject* item, ExtraDataPointe
 }   // namespace ns_TESObjectREFR_AddWornItem
 
 // @f4 0x1403fb0e0
-namespace ns_TESObjectREFR_DoTrap_TrapEntry {
 // Does nothing (an empty override or callback).
 void TESObjectREFR_DoTrap_TrapEntry()
 {
 }
-}   // namespace ns_TESObjectREFR_DoTrap_TrapEntry
 
 // @f4 0x1403fb0f0
 // Does nothing (an empty override or callback).
@@ -14423,7 +14411,6 @@ void TESObjectREFR::InitFromContainerExtra() throw() {
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1403fded0
-namespace ns_TESObjectREFR_SetItemOwnership {
 extern void BGSInventoryList_SetItemOwnership(void*, void* key, uint32_t index, void* payload);
 
 // src: REASONED forwards the consumed call arguments only when the child reference is present.
@@ -14432,7 +14419,6 @@ void DispatchToOptionalChild_1403fded0(void* const* fields, void* key, uint32_t 
         BGSInventoryList_SetItemOwnership(child, key, index, payload);
     }
 }
-}   // namespace ns_TESObjectREFR_SetItemOwnership
 
 // @f4 0x1403fdef0
 uint64_t BGSInventoryList_SetItemOriginalReference(uint64_t, uint64_t);
@@ -15404,7 +15390,6 @@ void DispatchToOptionalChild(void* const* fields, float value) {
 }   // namespace ns_TESObjectREFR_SetTorchTimer
 
 // @f4 0x140400050
-namespace ns_TESObjectREFR_WornHasKeyword {
 uint64_t TESObjectREFR_GetKeywordItemCount(uint64_t, uint64_t, uint32_t, uint8_t, uint64_t);
 
 bool TESObjectREFR_WornHasKeyword(uint64_t self, uint64_t apKeyword)
@@ -15412,7 +15397,6 @@ bool TESObjectREFR_WornHasKeyword(uint64_t self, uint64_t apKeyword)
     const uint64_t callResult1 = TESObjectREFR_GetKeywordItemCount(self, apKeyword, 0, 1, static_cast<uint64_t>(0));
     return static_cast<uint32_t>(callResult1) != 0;
 }
-}   // namespace ns_TESObjectREFR_WornHasKeyword
 
 // @f4 0x1404002c0
 namespace ns_TESObjectREFR_GetComponentItems {
@@ -15590,7 +15574,6 @@ float TESObjectREFR_GetActorValue(const TESObjectREFR* owner, const void* avInfo
 }   // namespace ns_TESObjectREFR_GetActorValue
 
 // @f4 0x1404007a0
-namespace ns_TESObjectREFR_SetBaseActorValue {
 uint64_t CreateActorValueStorage(uint64_t);
 uint64_t ActorValueStorage_SetBaseActorValue(uint64_t, uint64_t, float);
 uint64_t TESObjectREFR_CheckActorValueStorage(uint64_t, uint64_t);
@@ -15629,7 +15612,6 @@ uint64_t TESObjectREFR_SetBaseActorValue(uint64_t self, uint64_t arInfo, float a
     const uint64_t callResult5 = BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(self + 0x8, reinterpret_cast<uintptr_t>(&localState1));
     return callResult5;
 }
-}   // namespace ns_TESObjectREFR_SetBaseActorValue
 
 // @f4 0x1404009d0
 namespace ns_TESObjectREFR_RestoreActorValue {
@@ -15991,7 +15973,6 @@ void HandleOutfitItemsFunctor::HandleCollectedItems()
 }   // namespace ns_TESObjectREFR_HandleOutfitItemsFunctor_HandleCollectedItems
 
 // @f4 0x140401070
-namespace ns_TESObjectREFR_IsObjectStackEquippedFunctor_operator_call_Stack {
 struct RepeatSource
 {
     void* unk00;
@@ -16026,7 +16007,6 @@ int RepeatCounter::TESObjectREFR_IsObjectStackEquippedFunctor_operator_call_Stac
     }
     return result;
 }
-}   // namespace ns_TESObjectREFR_IsObjectStackEquippedFunctor_operator_call_Stack
 
 // @f4 0x1404010b0
 namespace ns_TESObjectREFR_IsObjectStackEquippedFunctor_operator_call {
@@ -16182,7 +16162,6 @@ extern "C" void* TESObjectREFR_HasContainer(const TESObjectREFR* self)
 }   // namespace ns_TESObjectREFR_HasContainer
 
 // @f4 0x140401210
-namespace ns_TESObjectREFR_AddAliasContainerToInventory {
 struct EntryRecord {
     uint32_t type;
     void* key;
@@ -16214,7 +16193,6 @@ void EntryRecordList_VisitAll(void* owner, EntryRecordList* list, void* userData
         }
     }
 }
-}   // namespace ns_TESObjectREFR_AddAliasContainerToInventory
 
 // @f4 0x1404012a0
 namespace ns_TESObjectREFR_RemoveNonAliasInventoryItems {
@@ -17152,12 +17130,10 @@ bool TESObjectREFR::TESObjectREFR_Is3DHighPriority()
 }   // namespace ns_TESObjectREFR_Is3DHighPriority
 
 // @f4 0x140403460
-namespace ns_TESObjectREFR_AdjustQueuePriority {
 // Does nothing (an empty override or callback).
 void TESObjectREFR_AdjustQueuePriority()
 {
 }
-}   // namespace ns_TESObjectREFR_AdjustQueuePriority
 
 // @f4 0x140404320
 namespace ns_TESObjectREFR_QueueEmbeddedWeapons {
@@ -19220,7 +19196,6 @@ TESModel* TESObjectREFR::GetTESModel() const
 }   // namespace ns_TESObjectREFR_GetTESModel
 
 // @f4 0x140408550
-namespace ns_TESObjectREFR_GetVisualsRace {
 uint64_t TESObjectREFR_GetVisualsRace(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
@@ -19234,7 +19209,6 @@ uint64_t TESObjectREFR_GetVisualsRace(uint64_t self)
     }
     return static_cast<uint64_t>(0);
 }
-}   // namespace ns_TESObjectREFR_GetVisualsRace
 
 // @f4 0x140408580
 namespace ns_TESObjectREFR_FindReferenceFor3D {
@@ -20863,13 +20837,11 @@ bool IsLocationInsidePrimitive(const TESObjectREFR *self, const NiPoint3 &arLoca
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140409470
-namespace ns_TESObjectREFR_IsEditorMarker {
 // Always false (a trivial override).
 bool TESObjectREFR_IsEditorMarker()
 {
     return false;
 }
-}   // namespace ns_TESObjectREFR_IsEditorMarker
 
 // @f4 0x140409480
 namespace ns_TESObjectREFR_TalkingSequenceStart {
@@ -21766,12 +21738,10 @@ void TESObjectREFR::AttachWeapon(const WeaponInstance& weapon, BGSEquipIndex ind
 }   // namespace ns_TESObjectREFR_AttachWeapon
 
 // @f4 0x140409ce0
-namespace ns_TESObjectREFR_RemoveWeapon {
 // Does nothing (an empty override or callback).
 void TESObjectREFR_RemoveWeapon()
 {
 }
-}   // namespace ns_TESObjectREFR_RemoveWeapon
 
 // @f4 0x14040a370
 namespace ns_TESObjectREFR_CreateInventoryList {
@@ -27311,7 +27281,6 @@ int TESObjectREFR_lambda_12ff0d54_helper_func_cdecl(BGSBaseAlias* self)
 }   // namespace ns_TESObjectREFR_lambda_12ff0d54_helper_func_cdecl
 
 // @f4 0x140413280
-namespace ns_TESObjectREFR_lambda_0f865b12_operator_call {
 class TESObjectREFR_lambda_0f865b12_operator_call_Visitor
 {
 public:
@@ -27330,7 +27299,6 @@ bool TESObjectREFR_lambda_0f865b12_operator_call_Ref::TESObjectREFR_lambda_0f865
     visitor->Visit(object);
     return true;
 }
-}   // namespace ns_TESObjectREFR_lambda_0f865b12_operator_call
 
 // @f4 0x1404132b0
 namespace ns_TESObjectREFR_lambda_4ddae766_operator_call {
@@ -27355,7 +27323,6 @@ bool TESObjectREFR_lambda_4ddae766_operator_call(ObjectHolder* holder, Visitor* 
 }   // namespace ns_TESObjectREFR_lambda_4ddae766_operator_call
 
 // @f4 0x1404132e0
-namespace ns_TESObjectREFR_lambda_3d87b4a0_operator_call {
 class TESObjectREFR_lambda_3d87b4a0_operator_call_Visitor
 {
 public:
@@ -27378,7 +27345,6 @@ bool TESObjectREFR_lambda_3d87b4a0_operator_call_Ref::TESObjectREFR_lambda_3d87b
     visitor->Visit(object);
     return true;
 }
-}   // namespace ns_TESObjectREFR_lambda_3d87b4a0_operator_call
 
 // @f4 0x140413340
 namespace ns_hknpClosestPointFuncs_convexVsConvex_TESObjectREFR {

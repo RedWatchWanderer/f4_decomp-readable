@@ -2032,7 +2032,6 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<TESIdleForm, kIDLE>*)
 }   // namespace ns_ConcreteFormFactory_TESIdleForm_81_GetFormID
 
 // @f4 0x1405a9e10
-namespace ns_ConcreteFormFactory_TESIdleForm_81_GetFormName {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -2041,7 +2040,6 @@ struct UnkObject {
 void* ConcreteFormFactory_TESIdleForm_81_GetFormName(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_ConcreteFormFactory_TESIdleForm_81_GetFormName
 
 // @f4 0x1405a9e20
 namespace ns_TESIdleForm_GetLooseIdle {
@@ -2211,7 +2209,6 @@ const char** BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_begin(BSTS
 }
 
 // @f4 0x1405a9ed0
-namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_end {
 struct Cls {
     uint32_t flags;
     uint8_t unk04[4];
@@ -2236,7 +2233,6 @@ extern "C" void** BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_end(C
     *result = static_cast<uint8_t*>(base) + (static_cast<uint64_t>(count) << 4);
     return result;
 }
-}   // namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_end
 
 // @f4 0x1429d5bf0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm {

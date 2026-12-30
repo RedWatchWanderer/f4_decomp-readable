@@ -1209,7 +1209,6 @@ void IndexList::BSTArray_unsigned_short_BSScrapArrayAllocator_Swap(uint32_t firs
 }
 
 // @f4 0x14074b4d0
-namespace ns_BSTArrayInternal_SwapItems_unsigned_short_2_Swap {
 struct Arg1;
 struct Object;
 
@@ -1230,7 +1229,6 @@ void BSTArrayInternal_SwapItems_unsigned_short_2_Swap(Object* apThis, Arg1* apAr
 	apThis->u0 = (unsigned short)v1;
 	apArg1->u0 = (unsigned short)v0;
 }
-}   // namespace ns_BSTArrayInternal_SwapItems_unsigned_short_2_Swap
 
 // @f4 0x142a648f0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh_LoadSave {

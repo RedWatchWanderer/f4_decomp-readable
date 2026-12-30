@@ -37,7 +37,6 @@
 #include "types/MemoryManager.h"
 
 // @f4 0x1424d6bb0
-namespace ns_DynamicNavmesh_Shutdown {
 // rewrite: vol (insights L0646)
 
 // src: PC_PDB_2019 0x1424d6bb0 (declaration types; members are read and written at byte offsets)
@@ -64,7 +63,6 @@ void DynamicNavmesh_Shutdown(uint8_t* self)
         *(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread = (uint64_t)0;
     }
 }
-}   // namespace ns_DynamicNavmesh_Shutdown
 
 // @f4 0x1424d7c40
 extern __declspec(thread) uint32_t etMemContextS;

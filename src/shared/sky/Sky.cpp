@@ -5167,7 +5167,6 @@ void BGSSaveLoadScrapBuffer::BGSSaveLoadScrapBuffer_CopyBuffer(const void* sourc
 }   // namespace ns_BGSSaveLoadScrapBuffer_CopyBuffer
 
 // @f4 0x140657ec0
-namespace ns_BSTArray_NiPointer_NiTexture_BSTArrayHeapAllocator_DestructItems {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -5185,7 +5184,6 @@ void BSTArray_NiPointer_NiTexture_BSTArrayHeapAllocator_DestructItems(RefCounted
 			pObject->DeleteThis();
 	}
 }
-}   // namespace ns_BSTArray_NiPointer_NiTexture_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140657f90
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.

@@ -1287,7 +1287,6 @@ bool BGSRelationship_lambda_bc5d60b4_helper_func_cdecl(ManagedObject* const& obj
 }   // namespace ns_BGSRelationship_lambda_bc5d60b4_helper_func_cdecl
 
 // @f4 0x1405894d0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSRelationship {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -1336,7 +1335,6 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSRelationship
 
 // @f4 0x1405895a0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship {
@@ -1981,7 +1979,6 @@ unsigned int BSTScatterTableKernel_HashToIndex_BGSRelationship(unsigned int* rin
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSRelationship
 
 // @f4 0x14058a000
-namespace ns_BSTScatterTableKernel_InitializeTable_BGSRelationship {
 struct ArrayObject
 {
     int32_t unk0;
@@ -2003,7 +2000,6 @@ void BSTScatterTableKernel_InitializeTable_BGSRelationship(ArrayObject* obj, voi
         p = (void**)((uint8_t*)p + 0x18);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSRelationship
 
 // @f4 0x14058a020
 namespace ns_BGSAssociationType_QFamilyAssociation {
@@ -2454,7 +2450,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSRelationship()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSRelationship
 
 // @f4 0x142b6dbf0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRelationship {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2469,7 +2464,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRelationship
 
 // @f4 0x142b6dc50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship {

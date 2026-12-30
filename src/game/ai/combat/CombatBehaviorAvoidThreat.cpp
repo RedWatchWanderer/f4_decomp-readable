@@ -11586,12 +11586,10 @@ void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPoli
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x1410ec6d0
-namespace ns_CombatBehaviorContext_CombatBehaviorContextAvoidThreat_Enter {
 // Does nothing (an empty override or callback).
 void CombatBehaviorContext_CombatBehaviorContextAvoidThreat_Enter()
 {
 }
-}   // namespace ns_CombatBehaviorContext_CombatBehaviorContextAvoidThreat_Enter
 
 // @f4 0x1410ec6e0
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextAvoidThreat {
@@ -15888,7 +15886,6 @@ uint8_t CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_Comb
 }
 
 // @f4 0x1410f0250
-namespace ns_CombatPathT_QueueRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
 extern "C" {
 uint8_t CombatPathManager_QueuePath(void* mgr, void* self, void** out);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
@@ -15908,7 +15905,6 @@ uint8_t CombatPathT_QueueRequest_CombatPath_CombatPathRequestGeneric_CombatPathi
     }
     return res;
 }
-}   // namespace ns_CombatPathT_QueueRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410f0300
 namespace ns_CombatBehaviorImmediateFallbackSelector_NextChildSelector_SaveGame {

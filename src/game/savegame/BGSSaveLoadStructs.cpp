@@ -955,7 +955,6 @@ void BGSSaveLoadStatsMap::AddMiscSaveStat(const char* name, unsigned first, unsi
 }   // namespace ns_BGSSaveLoadStatsMap_AddMiscSaveStat
 
 // @f4 0x140d02170
-namespace ns_BGSSaveLoadStructs_lambda_9072a7e4_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -972,7 +971,6 @@ int BGSSaveLoadStructs_lambda_9072a7e4_operator_call(void* self, Owner6* obj)
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_BGSSaveLoadStructs_lambda_9072a7e4_operator_call
 
 // @f4 0x140d021a0
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -2998,7 +2996,6 @@ void BSTScatterTableKernel_ConstructEntry_BGSFormChanges(uint32_t *apEntry,uint6
 }
 
 // @f4 0x140d04ab0
-namespace ns_BSTScatterTableKernel_ConstructEntry_BGSSaveLoadBaseObjectStats {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTScatterTableKernel_ConstructEntry_BGSSaveLoadBaseObjectStats(char* apEntry, char* apNext, char* aKey, char* aValue)
 {
@@ -3014,7 +3011,6 @@ void BSTScatterTableKernel_ConstructEntry_BGSSaveLoadBaseObjectStats(char* apEnt
         *reinterpret_cast<char**>((apEntry + 0x18)) = value4;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSSaveLoadBaseObjectStats
 
 // @f4 0x140d04ae0
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSaveLoadBaseObjectStats {
@@ -3657,14 +3653,12 @@ void* BSTScatterTableEntry_QKey_BGSSaveLoadBaseObjectStats(void* value)
 }
 
 // @f4 0x140d05840
-namespace ns_BSTHashMapBase_QSize_TESForm {
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
     int m_b;
 };
 int BSTHashMapBase_QSize_TESForm(Obj* self) { return self->m_a - self->m_b; }
-}   // namespace ns_BSTHashMapBase_QSize_TESForm
 
 // @f4 0x140d05850
 struct Record
@@ -4446,7 +4440,6 @@ void init_DEG_1_BGSSaveLoadStructs()
 }   // namespace ns_init_DEG_1_BGSSaveLoadStructs
 
 // @f4 0x142a9d990
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadStructs {
 extern unsigned char EmptyIdentifierSC_BGSSaveLoadStructs[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4454,7 +4447,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadStructs()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSaveLoadStructs, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadStructs
 
 // @f4 0x142a9d9a0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadStructs {

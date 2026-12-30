@@ -12,7 +12,6 @@
 #include "types/TESRegionData.h"
 
 // @f4 0x14028d4e0
-namespace ns_TESRegionDataList_ctor {
 // Initializes an object by storing a byte then zeroing two pointers. // src: reasoned name
 
 struct Holder {
@@ -28,7 +27,6 @@ Holder* InitHolder(Holder* self, char marker)
     self->second = 0;
     return self;
 }
-}   // namespace ns_TESRegionDataList_ctor
 
 // @f4 0x14028d500
 namespace ns_TESRegionDataList_dtor {

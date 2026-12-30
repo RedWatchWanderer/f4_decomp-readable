@@ -945,7 +945,6 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureSayParamTypes(const void*, 
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureSayParamTypes
 
 // @f4 0x1406feb60
-namespace ns_TESObjectREFR_GetSayToTopic {
 // TESObjectREFR_GetSayToTopic: passes the call on to the object held at +0x100.
 // src: reasoned (name unknown)
 struct ExtraDataList {
@@ -996,7 +995,6 @@ void TESObjectREFR::TESObjectREFR_GetSayToTopic()
 {
     inner->ExtraDataList_GetExtraSayToTopic();
 }
-}   // namespace ns_TESObjectREFR_GetSayToTopic
 
 // @f4 0x1406feb70
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureSayParamTypes {

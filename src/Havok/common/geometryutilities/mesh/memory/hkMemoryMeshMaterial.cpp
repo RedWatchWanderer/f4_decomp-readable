@@ -119,7 +119,6 @@ hkMemoryMeshMaterial& hkMemoryMeshMaterial::operator=(const hkMemoryMeshMaterial
 }   // namespace ns_hkMemoryMeshMaterial_operator_assign
 
 // @f4 0x141f59c70
-namespace ns_hkMemoryMeshMaterial_createCompatibleVertexFormat {
 struct Object;
 
 struct Object
@@ -135,7 +134,6 @@ void* hkMemoryMeshMaterial_createCompatibleVertexFormat(void* apArg1, Object* ap
     apArg2->m0 = 0;
     return apArg2;
 }
-}   // namespace ns_hkMemoryMeshMaterial_createCompatibleVertexFormat
 
 // @f4 0x141f59ca0
 namespace ns_hkMemoryMeshMaterial_createCompatibleVertexBuffer {

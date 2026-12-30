@@ -2044,13 +2044,11 @@ int TagMapTESFileHelper::QDescriptorAsForm() { return uiDescriptorFormID; }
 }   // namespace ns_BGSSoundTagSet_TagMapTESFileHelper_QDescriptorAsForm
 
 // @f4 0x1402e04d0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSSoundDescriptorForm {
 // Returns the pointer it is given, unchanged.
 void* BSTScatterTableDefaultKVStorage_QKey_BGSSoundDescriptorForm(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSSoundDescriptorForm
 
 // @f4 0x1402e04e0
 // Returns the pointer it is given, unchanged.

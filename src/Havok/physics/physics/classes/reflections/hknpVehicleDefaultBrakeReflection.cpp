@@ -81,7 +81,6 @@ void* Obj::hkArrayBase_hknpVehicleDefaultBrake_WheelBrakingProperties_ctor()
 }   // namespace ns_hkArrayBase_hknpVehicleDefaultBrake_WheelBrakingProperties_ctor
 
 // @f4 0x141e08370
-namespace ns_hknpVehicleBrake_ctor {
 struct hknpVehicleBrake;
 
 struct hknpVehicleBrake
@@ -96,7 +95,6 @@ hknpVehicleBrake* hknpVehicleBrake_ctor(hknpVehicleBrake* apArg1)
     apArg1->m0 = hknpVehicleBrake_vftable;
     return apArg1;
 }
-}   // namespace ns_hknpVehicleBrake_ctor
 
 // @f4 0x141e08380
 namespace ns_hknpVehicleDefaultBrake_ctor {

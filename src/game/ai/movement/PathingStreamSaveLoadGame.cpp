@@ -1434,7 +1434,6 @@ void* CreateByName(const BSFixedString& name)
 }   // namespace ns_BSTCreateFactoryManager_unsigned_int_BSPathingSolution_64_Create
 
 // @f4 0x140f40fd0
-namespace ns_BSTPathingSmartPointerMap_GetAt_BSPathingRequest {
 struct Cls {
     uint8_t unk00[8];
     void** data;
@@ -1482,7 +1481,6 @@ extern "C" bool BSTPathingSmartPointerMap_GetAt_BSPathingRequest(Cls* self, void
     }
     return found;
 }
-}   // namespace ns_BSTPathingSmartPointerMap_GetAt_BSPathingRequest
 
 // @f4 0x140f41070
 namespace ns_BSTPathingSmartPointerMap_GetAt_BSPathingSolution {

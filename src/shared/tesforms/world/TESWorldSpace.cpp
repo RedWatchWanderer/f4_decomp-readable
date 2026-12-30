@@ -112,7 +112,6 @@ bool TESWorldSpace_lambda_4b841932_operator_call(void* unused, Record** recordSl
 }   // namespace ns_TESWorldSpace_lambda_4b841932_operator_call
 
 // @f4 0x140490220
-namespace ns_TESWorldSpace_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -136,7 +135,6 @@ int TESWorldSpace_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unus
     }
     return true;
 }
-}   // namespace ns_TESWorldSpace_lambda_b4f61d57_operator_call
 
 // @f4 0x140490280
 namespace ns_TESWorldSpace_lambda_8070c6ed_operator_call {
@@ -1126,7 +1124,6 @@ bool TESWorldSpace::CantTravelFrom() const
 }   // namespace ns_TESWorldSpace_CantTravelFrom
 
 // @f4 0x140493180
-namespace ns_TESWorldSpace_SetCantTravelFrom {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt88Mask2(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -1135,7 +1132,6 @@ void SetByteBitAt88Mask2(uint8_t* fields, bool enabled) {
         fields[136] &= ~0x2;
     }
 }
-}   // namespace ns_TESWorldSpace_SetCantTravelFrom
 
 // @f4 0x1404931a0
 namespace ns_TESWorldSpace_GetCantWaitHere {
@@ -1188,7 +1184,6 @@ bool TESWorldSpace::TESWorldSpace_PlayerFollowersCantWarpHere() const
 }   // namespace ns_TESWorldSpace_PlayerFollowersCantWarpHere
 
 // @f4 0x1404931e0
-namespace ns_TESWorldSpace_SetPlayerFollowersCantWarpHere {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt8CMask1(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -1197,7 +1192,6 @@ void SetByteBitAt8CMask1(uint8_t* fields, bool enabled) {
         fields[140] &= ~0x1;
     }
 }
-}   // namespace ns_TESWorldSpace_SetPlayerFollowersCantWarpHere
 
 // @f4 0x140493200
 namespace ns_TESWorldSpace_GetHasBorderRegion {
@@ -1216,7 +1210,6 @@ bool TESWorldSpace::GetHasBorderRegion() const
 }   // namespace ns_TESWorldSpace_GetHasBorderRegion
 
 // @f4 0x140493220
-namespace ns_TESWorldSpace_SetHasBorderRegion {
 void TESWorldSpace_SetHasBorderRegion(void* worldSpace, bool enabled)
 {
     char* record = static_cast<char*>(worldSpace);
@@ -1226,7 +1219,6 @@ void TESWorldSpace_SetHasBorderRegion(void* worldSpace, bool enabled)
     else
         flags &= ~4;
 }
-}   // namespace ns_TESWorldSpace_SetHasBorderRegion
 
 // @f4 0x140493240
 namespace ns_TESWorldSpace_GetBorderRegion {
@@ -1358,7 +1350,6 @@ bool TESWorldSpace::GetNoLODWater() const
 }   // namespace ns_TESWorldSpace_GetNoLODWater
 
 // @f4 0x1404932d0
-namespace ns_TESWorldSpace_SetNoLODWater {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt88Mask8(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -1367,7 +1358,6 @@ void SetByteBitAt88Mask8(uint8_t* fields, bool enabled) {
         fields[136] &= ~0x8;
     }
 }
-}   // namespace ns_TESWorldSpace_SetNoLODWater
 
 // @f4 0x1404932f0
 namespace ns_TESWorldSpace_GetNoLand {
@@ -1414,7 +1404,6 @@ uint32_t TESWorldSpace::TESWorldSpace_GetNoSky() const
 }   // namespace ns_TESWorldSpace_GetNoSky
 
 // @f4 0x140493350
-namespace ns_TESWorldSpace_SetNoSky {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt88Mask20(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -1423,18 +1412,14 @@ void SetByteBitAt88Mask20(uint8_t* fields, bool enabled) {
         fields[136] &= ~0x20;
     }
 }
-}   // namespace ns_TESWorldSpace_SetNoSky
 
 // @f4 0x140493370
-namespace ns_TESWorldSpace_GetNoGrass {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t ShiftRightByteAt88By7(const uint8_t* fields) {
     return static_cast<uint32_t>(fields[136]) >> 0x7;
 }
-}   // namespace ns_TESWorldSpace_GetNoGrass
 
 // @f4 0x140493390
-namespace ns_TESWorldSpace_SetNoGrass {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt88Mask80(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -1443,7 +1428,6 @@ void SetByteBitAt88Mask80(uint8_t* fields, bool enabled) {
         fields[136] &= ~0x80;
     }
 }
-}   // namespace ns_TESWorldSpace_SetNoGrass
 
 // @f4 0x1404933b0
 namespace ns_TESWorldSpace_GetDefaultLandHeight {
@@ -1562,12 +1546,10 @@ float TESWorldSpace::GetDefaultWaterHeight()
 }   // namespace ns_TESWorldSpace_GetDefaultWaterHeight
 
 // @f4 0x140493440
-namespace ns_TESWorldSpace_SetDefaultWaterHeight {
 void TESWorldSpace_SetDefaultWaterHeight(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x21c) = value;
 }
-}   // namespace ns_TESWorldSpace_SetDefaultWaterHeight
 
 // @f4 0x140493450
 namespace ns_TESWorldSpace_GetEncounterZone {
@@ -1978,7 +1960,6 @@ void TESWorldSpace::SetMusicType(BGSMusicType* v) { pMusicType = v; }
 }   // namespace ns_TESWorldSpace_SetMusicType
 
 // @f4 0x140493d80
-namespace ns_TESWorldSpace_GetKeyForWorldCoord {
 
 inline float Floor(float value)
 {
@@ -1993,7 +1974,6 @@ uint32_t TESWorldSpace_GetKeyForWorldCoord(const NiPoint3& point)
     int cellY = static_cast<int>(Floor(point.y)) >> 12;
     return (cellX << 16) | static_cast<uint16_t>(cellY);
 }
-}   // namespace ns_TESWorldSpace_GetKeyForWorldCoord
 
 // @f4 0x140493df0
 namespace ns_TESWorldSpace_GetCellFromWorldCoord {
@@ -4348,7 +4328,6 @@ bool TESWorldSpace_IsFormTypeChild(TESWorldSpace* unused, unsigned char characte
 }   // namespace ns_TESWorldSpace_IsFormTypeChild
 
 // @f4 0x140497fc0
-namespace ns_TESWorldSpace_IsFormTypeWorldChild {
 bool IsCellChildFormType(unsigned char a_formType);
 
 // True for form types 0x3F and 0x4D, else whatever IsCellChildFormType says.
@@ -4360,7 +4339,6 @@ bool TESWorldSpace_IsFormTypeWorldChild(unsigned char a_formType)
 		return true;
 	return IsCellChildFormType(a_formType);
 }
-}   // namespace ns_TESWorldSpace_IsFormTypeWorldChild
 
 // @f4 0x140497fe0
 namespace ns_TESWorldSpace_IsPointInBorderRegion {
@@ -5917,7 +5895,6 @@ int TESObjectCELL::ForEachReference(const LargeRefDataUpdateFunc* apFunc)
 }   // namespace ns_TESObjectCELL_ForEachReference_LargeRefDataUpdateFunc
 
 // @f4 0x140499740
-namespace ns_TESWorldSpace_ForEachReference_LargeRefDataUpdateFunc {
 extern "C" {
     void TESWorldSpace_ForEachCell_ForEachReferenceFunc_LargeRefDataUpdateFunc(void* param_rcx, void* param_rdx, uint32_t param_r8);
 }
@@ -5929,7 +5906,6 @@ void TESWorldSpace_ForEachReference_LargeRefDataUpdateFunc(void* self, void* arF
 
     TESWorldSpace_ForEachCell_ForEachReferenceFunc_LargeRefDataUpdateFunc(self, &param_rdx_ptr, param_r8_zero);
 }
-}   // namespace ns_TESWorldSpace_ForEachReference_LargeRefDataUpdateFunc
 
 // @f4 0x140499760
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSSimpleList_TESObjectREFR_TESWorldSpace {
@@ -7723,7 +7699,6 @@ template class CallFunctorForEachPerchInRefPtrArray<FindClosestPerchFunctor>;
 }   // namespace ns_CallFunctorForEachPerchInRefPtrArray_operator_call
 
 // @f4 0x14049b900
-namespace ns_BSContainer_HashMapDeleter_int_TESObjectCELL_operator_call {
 class BSContainer_HashMapDeleter_int_TESObjectCELL_operator_call_Object
 {
 public:
@@ -7737,7 +7712,6 @@ int32_t BSContainer_HashMapDeleter_int_TESObjectCELL_operator_call(void* unused1
         delete object;
     return 1;
 }
-}   // namespace ns_BSContainer_HashMapDeleter_int_TESObjectCELL_operator_call
 
 // @f4 0x14049b930
 namespace ns_BSContainer_HashMapDeleter_operator_call_NiPointer {
@@ -8081,7 +8055,6 @@ bool FindClosestLandingZoneFunctor::operator()(TESObjectREFR* apLandingMarker)
 }   // namespace ns_FindClosestLandingZoneFunctor_operator_call
 
 // @f4 0x14049bd50
-namespace ns_LargeRefDataUpdateFunc_operator_call {
 extern "C" {
     void BGSLargeRefData_AddOverlapDataForRef(void* param_rcx);
 }
@@ -8096,7 +8069,6 @@ int32_t LargeRefDataUpdateFunc_operator_call(void* param_rcx, void* param_rdx)
 
     return 1;
 }
-}   // namespace ns_LargeRefDataUpdateFunc_operator_call
 
 // @f4 0x14049bd70
 namespace ns_PutWorldFullLODRefsInSkyFunc_operator_call {
@@ -8899,7 +8871,6 @@ void BSTArray_ConstructDefaultItems_WorldSkyCellSaveData(Arr* arr, uint32_t inde
 }   // namespace ns_BSTArray_ConstructDefaultItems_WorldSkyCellSaveData
 
 // @f4 0x14049c760
-namespace ns_BSTScatterTableKernel_ConstructEntry_TESObjectCELL {
 void BSTScatterTableKernel_ConstructEntry_TESObjectCELL(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     if (apArg1 != nullptr)
@@ -8912,10 +8883,8 @@ void BSTScatterTableKernel_ConstructEntry_TESObjectCELL(void* apArg1, void* apAr
         *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_TESObjectCELL
 
 // @f4 0x14049c780
-namespace ns_BSTScatterTableKernel_ConstructEntry_BSSimpleList {
 void BSTScatterTableKernel_ConstructEntry_BSSimpleList(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     if (apArg1 != nullptr)
@@ -8928,10 +8897,8 @@ void BSTScatterTableKernel_ConstructEntry_BSSimpleList(void* apArg1, void* apArg
         *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSSimpleList
 
 // @f4 0x14049c7a0
-namespace ns_BSTScatterTableKernel_ConstructEntry_BSTArray_NiPointer {
 void BSTScatterTableKernel_ConstructEntry_BSTArray_NiPointer(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     if (apArg1 != nullptr)
@@ -8944,7 +8911,6 @@ void BSTScatterTableKernel_ConstructEntry_BSTArray_NiPointer(void* apArg1, void*
         *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSTArray_NiPointer
 
 // @f4 0x14049c7c0
 void BSTScatterTableKernel_ConstructEntry_uint_BGSLocation(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
@@ -9162,7 +9128,6 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSSimpleL
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSSimpleList_TESObjectREFR_TESWorldSpace_2
 
 // @f4 0x14049cbc0
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTArray_NiPointer_TESWorldSpace_2 {
 
 struct FormEntry
 {
@@ -9203,7 +9168,6 @@ FormEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTArray_NiPointer_
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTArray_NiPointer_TESWorldSpace_2
 
 // @f4 0x14049cc20
 namespace ns_BSTScatterTableKernel_GetAt_TESWorldSpace_2 {
@@ -9739,20 +9703,16 @@ bool BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_InitialSetup(BSTArray* 
 }   // namespace ns_BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_InitialSetup
 
 // @f4 0x14049d490
-namespace ns_NiTMapBase_IsKeysEqual_TESWorldSpace {
 bool NiTMapBase_IsKeysEqual_TESWorldSpace(const void* context, const void* left, const void* right)
 {
     return left == right;
 }
-}   // namespace ns_NiTMapBase_IsKeysEqual_TESWorldSpace
 
 // @f4 0x14049d5e0
-namespace ns_NiTMapBase_KeyToHashIndex_TESWorldSpace {
 unsigned int NiTMapBase_KeyToHashIndex_TESWorldSpace(char* apThis, unsigned __int64 auiKey)
 {
 	return static_cast<unsigned int>(auiKey % *reinterpret_cast<unsigned int*>(apThis + 8));
 }
-}   // namespace ns_NiTMapBase_KeyToHashIndex_TESWorldSpace
 
 // @f4 0x14049d5f0
 namespace ns_NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_NewItem {
@@ -9899,43 +9859,31 @@ bool TESObjectREFR::QDragonCrashMarkerUsed() const
 }   // namespace ns_TESObjectREFR_QDragonCrashMarkerUsed
 
 // @f4 0x14049d6d0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSSimpleList_TESObjectREFR {
 // Returns the pointer it is given, unchanged.
 void* BSTScatterTableDefaultKVStorage_QKey_BSSimpleList_TESObjectREFR(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSSimpleList_TESObjectREFR
 
 // @f4 0x14049d6e0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_NiPointer_TESObjectREFR {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_QKey_NiPointer_TESObjectREFR(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_NiPointer_TESObjectREFR
 
 // @f4 0x14049d6f0
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSLocation_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_unsigned_int_BGSLocation_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSLocation_QKey
 
 // @f4 0x14049d700
-namespace ns_BSTScatterTableEntry_QKey_BSSimpleList_TESObjectREFR {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BSSimpleList_TESObjectREFR(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSSimpleList_TESObjectREFR
 
 // @f4 0x14049d710
-namespace ns_BSTScatterTableEntry_QKey_NiPointer_TESObjectREFR {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_NiPointer_TESObjectREFR(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_NiPointer_TESObjectREFR
 
 // @f4 0x14049d720
-namespace ns_BSTScatterTableEntry_QKey_uint_BGSLocation {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_uint_BGSLocation(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_uint_BGSLocation
 
 // @f4 0x14049d730
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
@@ -9945,13 +9893,11 @@ int BSTHashMapBase_QSize_TESObjectCELL(const int* bounds)
 }
 
 // @f4 0x14049d740
-namespace ns_BSTHashMapBase_QSize_BSSimpleList_TESObjectREFR {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_BSSimpleList_TESObjectREFR(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_BSSimpleList_TESObjectREFR
 
 // @f4 0x14049d750
 namespace ns_BSTScatterTableBase_QSizeImpl_TESObjectCELL {
@@ -9994,7 +9940,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_int_TESObjectCELL()
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_int_TESObjectCELL
 
 // @f4 0x14049d780
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSSimpleList_TESObjectREFR {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_BSSimpleList_TESObjectREFR[];
@@ -10003,10 +9948,8 @@ void* BSTScatterTableKernel_QTerminatorAddr_BSSimpleList_TESObjectREFR()
 {
     return BSTScatterTableKernel_deadbeef_BSSimpleList_TESObjectREFR;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSSimpleList_TESObjectREFR
 
 // @f4 0x14049d790
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiPointer_TESObjectREFR {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_BSTArray_NiPointer[];
@@ -10015,7 +9958,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_NiPointer_TESObjectREFR()
 {
     return BSTScatterTableKernel_deadbeef_BSTArray_NiPointer;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiPointer_TESObjectREFR
 
 // @f4 0x14049d7a0
 // src: reasoned name
@@ -11333,7 +11275,6 @@ CellMap::table_type::ConstIterator CellMap::begin() const
 }   // namespace ns_BSTHashMapBase_begin_TESWorldSpace_2
 
 // @f4 0x14049e910
-namespace ns_BSTHashMapBase_end_TESWorldSpace {
 void** BSTHashMapBase_end_TESWorldSpace(char* apThis, void** apOut)
 {
 	char* pBase = *reinterpret_cast<char**>(apThis + 0x28);
@@ -11348,10 +11289,8 @@ void** BSTHashMapBase_end_TESWorldSpace(char* apThis, void** apOut)
 	apOut[1] = 0;
 	return apOut;
 }
-}   // namespace ns_BSTHashMapBase_end_TESWorldSpace
 
 // @f4 0x14049e940
-namespace ns_BSTHashMapBase_end_TESWorldSpace_2 {
 void** BSTHashMapBase_end_TESWorldSpace_2(char* apThis, void** apOut)
 {
 	char* pBase = *reinterpret_cast<char**>(apThis + 0x28);
@@ -11366,17 +11305,14 @@ void** BSTHashMapBase_end_TESWorldSpace_2(char* apThis, void** apOut)
 	apOut[1] = 0;
 	return apOut;
 }
-}   // namespace ns_BSTHashMapBase_end_TESWorldSpace_2
 
 // @f4 0x1429cead0
-namespace ns_init_TESWorldSpace_PersistentDataLock {
 extern int TESWorldSpace_PersistentDataLock_uiLockCount;
 
 void init_TESWorldSpace_PersistentDataLock()
 {
     TESWorldSpace_PersistentDataLock_uiLockCount = 0;
 }
-}   // namespace ns_init_TESWorldSpace_PersistentDataLock
 
 // @f4 0x1429ceae0
 namespace ns_init_CellMapLock {
@@ -12119,7 +12055,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESWorldSpace()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESWorldSpace
 
 // @f4 0x142b6adb0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWorldSpace {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -12134,7 +12069,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWorldSpace
 
 // @f4 0x142b6ae80
 namespace ns_atexit_WorldSpaceDLC03_DO {
@@ -12291,14 +12225,12 @@ void DestroyINISetting_bExternalLODDataFiles_General()
 }   // namespace ns_atexit_bExternalLODDataFiles
 
 // @f4 0x142b6afd0
-namespace ns_atexit_TESWorldSpace_GetMapNameForLocation_lastMapName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char lastMapName;
 void BSFixedStringCS_dtor(void *object);
 
 void atexit_TESWorldSpace_GetMapNameForLocation_lastMapName() { BSFixedStringCS_dtor(&lastMapName); }
-}   // namespace ns_atexit_TESWorldSpace_GetMapNameForLocation_lastMapName
 
 // @f4 0x142b6afe0
 namespace ns_atexit_pLowDrawName {

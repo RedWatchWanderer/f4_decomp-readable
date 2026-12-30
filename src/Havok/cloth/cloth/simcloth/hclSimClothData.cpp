@@ -222,7 +222,6 @@ ParticleData* hclSimClothData_ParticleData_ctor(ParticleData* apThis)
 }   // namespace ns_hclSimClothData_ParticleData_ctor
 
 // @f4 0x141ec2ba0
-namespace ns_hclSimClothData_CollidableTransformMap_ctor {
 struct CollidableTransformMap
 {
 	volatile unsigned int u0;
@@ -247,7 +246,6 @@ CollidableTransformMap* hclSimClothData_CollidableTransformMap_ctor(CollidableTr
 	apThis->u24 = 0x80000000;
 	return apThis;
 }
-}   // namespace ns_hclSimClothData_CollidableTransformMap_ctor
 
 // @f4 0x141ec2bd0
 // Fills the record with its defaults (two scales of 1, everything else cleared) and returns it.

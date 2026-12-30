@@ -634,7 +634,6 @@ bool HolotapeMenu::OnButtonEventRelease(const BSFixedString& arEventName) throw(
 }   // namespace ns_HolotapeMenu_OnButtonEventRelease
 
 // @f4 0x140b82720
-namespace ns_HolotapeMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(char*, const char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -658,7 +657,6 @@ void HolotapeMenu_MapCodeObjectFunctions(char* self)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "playLeftAnim", 0xF);
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "playRightAnim", 0x10);
 }
-}   // namespace ns_HolotapeMenu_MapCodeObjectFunctions
 
 // @f4 0x140b831d0
 namespace ns_HolotapeMenu_ShowHolotapeInPipboy {
@@ -1576,7 +1574,6 @@ Registration* TMenuFactory_TerminalHolotapeMenu_g_pTerminalHolotapeMenuNameA_cto
 }   // namespace ns_TMenuFactory_TerminalHolotapeMenu_g_pTerminalHolotapeMenuNameA_ctor
 
 // @f4 0x140b84250
-namespace ns_HolotapeSaveData_ctor_HolotapeMenu {
 void BSFixedString_ctor_2(NiObject* object1, NiObject* object2);
 
 NiObject* HolotapeSaveData_ctor_HolotapeMenu(NiObject* object1, NiObject* object2)
@@ -1586,7 +1583,6 @@ NiObject* HolotapeSaveData_ctor_HolotapeMenu(NiObject* object1, NiObject* object
                    reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object2) + 8));
     return object1;
 }
-}   // namespace ns_HolotapeSaveData_ctor_HolotapeMenu
 
 // @f4 0x140b84280
 namespace ns_HolotapeSaveData_ctor_HolotapeMenu_2 {
@@ -2317,7 +2313,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Holota
 }
 
 // @f4 0x142a86c40
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HolotapeMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2325,7 +2320,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HolotapeMenu
 
 // @f4 0x142a86c50
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
@@ -2463,7 +2457,6 @@ void init_DEG_1_HolotapeMenu()
 }   // namespace ns_init_DEG_1_HolotapeMenu
 
 // @f4 0x142a86d90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HolotapeMenu {
 extern unsigned char EmptyIdentifierSC_HolotapeMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2471,7 +2464,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HolotapeMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HolotapeMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HolotapeMenu
 
 // @f4 0x142a86da0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HolotapeMenu {

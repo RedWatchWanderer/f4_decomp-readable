@@ -2195,7 +2195,6 @@ unsigned char IOManager_GetPaused(void* self, void* a2)
 }   // namespace ns_IOManager_GetPaused
 
 // @f4 0x140d4d200
-namespace ns_MenuCursor_GetShouldForceOSCursor {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t MenuCursor_GetShouldForceOSCursor(char* self)
 {
@@ -2203,7 +2202,6 @@ uint32_t MenuCursor_GetShouldForceOSCursor(char* self)
     *((self + 0x54)) = 0x0;
     return value1;
 }
-}   // namespace ns_MenuCursor_GetShouldForceOSCursor
 
 // @f4 0x140d4d210
 // TESObjectCELL_GetSkyLightShadows: tests two status bits packed into the 16-bit word at offset 0x40.

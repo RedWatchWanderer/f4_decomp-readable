@@ -424,7 +424,6 @@ void hkMatrix3f_invertSymmetric_3(void)
 }
 
 // @f4 0x14169dd70
-namespace ns_constructSchurMatrixUnchecked_hkMatrix3f {
 extern float real_3f800000;
 extern __m128 hkMath_hkSse_floatOne;
 
@@ -465,7 +464,6 @@ void constructSchurMatrixUnchecked_hkMatrix3f(const hkMatrix3f& M, int p, int q,
     *(float*)((uint8_t*)&S + 0x00) = scale;
     *(float*)((uint8_t*)&S + 0x04) = scale * tangent;
 }
-}   // namespace ns_constructSchurMatrixUnchecked_hkMatrix3f
 
 // @f4 0x14169de20
 uint64_t frobeniusNormSqr_hkMatrix3f(uint64_t arg1, uint64_t arg2)
@@ -785,7 +783,6 @@ void AccumulateScaledPackedVector3(PackedVector3* sum, const __m128* scale, cons
 }   // namespace ns_hkMatrix3f_addMul_2
 
 // @f4 0x14169e100
-namespace ns_hkMatrix3UtilImpl_float_computeTransposeMul {
 // hkMatrix3UtilImpl<float>::_computeTransposeMul(const hkMatrix3f&, const hkMatrix3f&, hkMatrix3f&)
 // src: PC_PDB_2019 0x14169e100 (function name)
 // src: Havok 2013.2.0 SDK, Common/Base/Math/Matrix/hkMatrix3Util.h, hkMatrix3Util.inl (hkMatrix3UtilImpl, _computeTransposeMul)
@@ -809,7 +806,6 @@ void hkMatrix3UtilImpl<hkFloat32>::_computeTransposeMul(const hkRealTypes<hkFloa
 
     aTb.setCols(c0, c1, c2);
 }
-}   // namespace ns_hkMatrix3UtilImpl_float_computeTransposeMul
 
 // @f4 0x14169e280
 #pragma push_macro("g_vectorfConstants")

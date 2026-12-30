@@ -1141,7 +1141,6 @@ bool BGSCameraPath::GetZoomShotList() const
 }   // namespace ns_BGSCameraPath_GetZoomShotList
 
 // @f4 0x1404a0410
-namespace ns_BGSCameraPath_SetZoomShotList {
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20, field28, field30;
@@ -1154,7 +1153,6 @@ void SetSecondAndClearFirstFlag(Record* record)
     record->flags &= 0xfe;
     record->flags |= 2;
 }
-}   // namespace ns_BGSCameraPath_SetZoomShotList
 
 // @f4 0x1404a06e0
 namespace ns_BGSCameraPath_GetChildByIndex {
@@ -2323,7 +2321,6 @@ const char* BGSCameraPathFactory::ConcreteFormFactory_BGSCameraPath_100_GetFormN
 void* BSSimpleList_BGSCameraShot_GetItem(void* self) { return self; }
 
 // @f4 0x1404a18f0
-namespace ns_BSSimpleList_BGSCameraShot_GetNext {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -2332,7 +2329,6 @@ struct UnkObject {
 void* BSSimpleList_BGSCameraShot_GetNext(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_BSSimpleList_BGSCameraShot_GetNext
 
 // @f4 0x1404a1900
 namespace ns_BGSCameraPath_GetParentPath {

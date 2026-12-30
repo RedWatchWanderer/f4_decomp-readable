@@ -2321,7 +2321,6 @@ TESObjectARMO* TESNPC::GetFarSkin() { return pFarSkin; }
 }   // namespace ns_TESNPC_GetFarSkin
 
 // @f4 0x1405cfe00
-namespace ns_ActorPackage_GetForceUnequipWeapon {
 struct ActorPackage
 {
     unsigned __int64 PackageLock;
@@ -2337,7 +2336,6 @@ unsigned char ActorPackage::GetForceUnequipWeapon() const
     unsigned char bits = static_cast<unsigned char>(iModifiedPackageFlag >> 21);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
-}   // namespace ns_ActorPackage_GetForceUnequipWeapon
 
 // @f4 0x1405cfe10
 namespace ns_ConcreteFormFactory_TESNPC_45_GetFormID {
@@ -2407,7 +2405,6 @@ ptrdiff_t Count8ByteEntriesFrom8To0(const Entry* const* start, const Entry* cons
 }   // namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_GetIndex
 
 // @f4 0x1405cfe70
-namespace ns_TESActorBaseData_GetIsBleedoutOverridden {
 struct TESActorBaseData
 {
     unsigned __int64 unk00;
@@ -2419,7 +2416,6 @@ unsigned char TESActorBaseData::GetIsBleedoutOverridden() const
     unsigned char bits = static_cast<unsigned char>(actorData_iActorBaseFlags >> 18);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
-}   // namespace ns_TESActorBaseData_GetIsBleedoutOverridden
 
 // @f4 0x1405cfe80
 void BSTBTreePolicy_QContainsKeyImpl_BGSCharacterMorph();

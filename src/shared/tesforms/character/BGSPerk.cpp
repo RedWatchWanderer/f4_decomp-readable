@@ -76,14 +76,12 @@ bool HolderStub::BGSPerk_lambda_3763db3e_operator_call(void **item)
 }
 
 // @f4 0x14056f220
-namespace ns_BGSPerk_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSPerk_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSPerk_lambda_3917b636_ctor
 
 // @f4 0x14056f230
 namespace ns_BGSPerk_lambda_3917b636_operator_call {
@@ -2558,7 +2556,6 @@ void BGSPerk::GetSPECIALForPerk(ActorValueInfo*& arSPECIALInfo, unsigned int& aS
 }   // namespace ns_BGSPerk_GetSPECIALForPerk
 
 // @f4 0x140571740
-namespace ns_BGSPerk_FindPerkInRanksVisitor_operator_call {
 uint32_t BGSPerk_FindPerkInRanksVisitor_operator_call(uint64_t arg1, uint64_t arg2)
 {
     if (!(arg2 == 0)) {
@@ -2572,7 +2569,6 @@ uint32_t BGSPerk_FindPerkInRanksVisitor_operator_call(uint64_t arg1, uint64_t ar
     }
     return 1;
 }
-}   // namespace ns_BGSPerk_FindPerkInRanksVisitor_operator_call
 
 // @f4 0x140571770
 namespace ns_BGSPerk_AddPerkVisitor_operator_call {
@@ -4334,7 +4330,6 @@ int BSContainer_ArrayElementDeleter_BGSPerkEntry_operator_call(void* context, In
 }
 
 // @f4 0x140572e90
-namespace ns_ApplyPerkEntryPointsVisitor_operator_call {
 class Node
 {
 public:
@@ -4369,7 +4364,6 @@ uint32_t AttachVisitor::ApplyPerkEntryPointsVisitor_operator_call(Node* node)
         node->Attach(value);
     return 1;
 }
-}   // namespace ns_ApplyPerkEntryPointsVisitor_operator_call
 
 // @f4 0x140572ee0
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
@@ -5038,12 +5032,10 @@ void BSTArray_DestructItems_PerkAdded()
 }   // namespace ns_BSTArray_DestructItems_PerkAdded
 
 // @f4 0x140573690
-namespace ns_BSTArray_DestructItems_PerkValueEvents {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_PerkValueEvents()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_PerkValueEvents
 
 // @f4 0x1405736a0
 // Does nothing (an empty override or callback).
@@ -5836,7 +5828,6 @@ void BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_RemoveFast(void
 }   // namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140574250
-namespace ns_BSTArray_RemoveFast_PerkEntryUpdatedEvent {
 void BSTArray_RemoveFast_PerkEntryUpdatedEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5850,7 +5841,6 @@ void BSTArray_RemoveFast_PerkEntryUpdatedEvent(void* storage, uint32_t first, ui
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_PerkEntryUpdatedEvent
 
 // @f4 0x1405742b0
 // Does nothing (an empty override or callback).
@@ -6265,7 +6255,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSPerk()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSPerk
 
 // @f4 0x142b6d590
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPerk {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -6280,7 +6269,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPerk
 
 // @f4 0x142b6d5f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPerk {

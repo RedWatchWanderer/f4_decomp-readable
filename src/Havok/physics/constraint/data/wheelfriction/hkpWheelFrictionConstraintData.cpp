@@ -7,7 +7,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141f77f60
-namespace ns_hkpWheelFrictionConstraintData_isValid {
 struct Object {
     uint8_t unk00[0xd8];
     void* unkD8;
@@ -18,7 +17,6 @@ bool* hkpWheelFrictionConstraintData_isValid(Object* object, bool* out)
     *out = object->unkD8 != 0;
     return out;
 }
-}   // namespace ns_hkpWheelFrictionConstraintData_isValid
 
 // @f4 0x141f77f80
 namespace ns_hkpWheelFrictionConstraintData_getType {

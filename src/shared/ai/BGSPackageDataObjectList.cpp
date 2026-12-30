@@ -383,11 +383,9 @@ TESForm* ObjectListItem::GetTargetBaseObject(void* a_context)
 }   // namespace ns_ObjectListItem_GetObjectA
 
 // @f4 0x1406ae860
-namespace ns_ObjectListItem_GetAcquireType {
 
 // Reads the value through argument 1.
 int ObjectListItem_GetAcquireType(const ObjectListItem* p) { return p->uiAcquireType; }
-}   // namespace ns_ObjectListItem_GetAcquireType
 
 // @f4 0x1406ae870
 class DispatchInterface_10 {
@@ -421,14 +419,12 @@ void ObjectListItem_AdvanceToNextTarget()
 }
 
 // @f4 0x1406ae8c0
-namespace ns_ObjectListItem_GetCount {
 
 // Returns the 32-bit field at offset 0x20.
 uint32_t ObjectListItem_GetCount(const ObjectListItem* object)
 {
     return object->iAmount;
 }
-}   // namespace ns_ObjectListItem_GetCount
 
 // @f4 0x1406ae8d0
 namespace ns_ObjectListItem_Validate {

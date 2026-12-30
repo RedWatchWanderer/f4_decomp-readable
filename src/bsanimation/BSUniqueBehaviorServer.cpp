@@ -3334,7 +3334,6 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_UniqueBehaviorServerHelper
 
 // @f4 0x14171a940
-namespace ns_CleanupQueue_HasItems_BehaviorGraphQueuePolicy {
 // CleanupQueue<BehaviorGraphQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::HasItems
 // src: PDB 1.10.155
 struct BehaviorGraphCleanupQueue {
@@ -3366,7 +3365,6 @@ bool BehaviorGraphCleanupQueue::HasItems() {
     }
     return true;
 }
-}   // namespace ns_CleanupQueue_HasItems_BehaviorGraphQueuePolicy
 
 // @f4 0x14171a980
 // Always false (a trivial override).

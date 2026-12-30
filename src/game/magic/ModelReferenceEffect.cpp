@@ -978,12 +978,10 @@ extern "C" int32_t ModelReferenceEffect_ProcessEvent(ModelReferenceEffect* self,
 }   // namespace ns_ModelReferenceEffect_ProcessEvent
 
 // @f4 0x140c75ad0
-namespace ns_ModelReferenceEffect_GetAttached {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskDwordAtD0By1(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[52]) & 0x1;
 }
-}   // namespace ns_ModelReferenceEffect_GetAttached
 
 // @f4 0x140c75ae0
 namespace ns_ModelReferenceEffect_DetachImpl {
@@ -2332,12 +2330,10 @@ unsigned int ModelReferenceEffect_GetType(const ModelReferenceEffect*)
 }   // namespace ns_ModelReferenceEffect_GetType
 
 // @f4 0x140c76d10
-namespace ns_ModelReferenceEffect_IsFlagSet {
 // src: REASONED tests whether any selected bits of the field are set.
 bool DwordAtD0HasMaskBits(const uint32_t* fields, uint32_t mask) {
     return (fields[52] & mask) != 0;
 }
-}   // namespace ns_ModelReferenceEffect_IsFlagSet
 
 // @f4 0x140c76d20
 namespace ns_FixedStrings_QEndAnim {
@@ -2576,7 +2572,6 @@ void init_DEG_1_ModelReferenceEffect()
 }   // namespace ns_init_DEG_1_ModelReferenceEffect
 
 // @f4 0x142a97210
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ModelReferenceEffect {
 extern unsigned char EmptyIdentifierSC_ModelReferenceEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2584,7 +2579,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ModelReferenceEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ModelReferenceEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ModelReferenceEffect
 
 // @f4 0x142a97220
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ModelReferenceEffect {

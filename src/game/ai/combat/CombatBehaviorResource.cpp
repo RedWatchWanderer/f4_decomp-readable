@@ -1724,7 +1724,6 @@ bool CombatBehaviorResource_lambda_7ab95d23_helper_func_cdecl(ManagedObject* con
 }   // namespace ns_CombatBehaviorResource_lambda_7ab95d23_helper_func_cdecl
 
 // @f4 0x1410c6ea0
-namespace ns_BSTArray_Add_CombatBehaviorThread {
 struct Object;
 struct Elem1_0;
 
@@ -1757,7 +1756,6 @@ unsigned int BSTArray_Add_CombatBehaviorThread(Object* apThis, unsigned int auiA
 	}
 	return r0;
 }
-}   // namespace ns_BSTArray_Add_CombatBehaviorThread
 
 // @f4 0x1410c6fb0
 namespace ns_FindFirstGreaterEqualSorted_CombatBehaviorResource {

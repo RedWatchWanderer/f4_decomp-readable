@@ -9645,12 +9645,10 @@ void BSTScatterTableKernel_dtor_BSPointerHandle_VatsEffectTarget()
 }
 
 // @f4 0x140edc460
-namespace ns_BSTScatterTableKernel_dtor_BSTScatterTableScrapAllocator {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_dtor_BSTScatterTableScrapAllocator()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_dtor_BSTScatterTableScrapAllocator
 
 // @f4 0x140edc470
 namespace ns_BSTScatterTableScrapAllocator_dtor_BSTSmartPointer {
@@ -10725,7 +10723,6 @@ int ResetGraphJigglerModifiersFunctor::ResetGraphJigglerModifiersFunctor_operato
 }   // namespace ns_ResetGraphJigglerModifiersFunctor_operator_call
 
 // @f4 0x140ede200
-namespace ns_ResetJigglerWSModifiersFunctor_operator_call {
 // `anonymous namespace'::ResetJigglerWSModifiersFunctor, virtual slot 2.
 // Clears a pending modifier flag when the workspace is in the expected state.
 struct JigglerWSModifiers {
@@ -10743,7 +10740,6 @@ bool ResetJigglerWSModifiersFunctor_Invoke(void* a1, void* a2, JigglerWSModifier
         ws->unk94 = true;
     return true;
 }
-}   // namespace ns_ResetJigglerWSModifiersFunctor_operator_call
 
 // @f4 0x140ede220
 namespace ns_SetIsFirstPersonActiveVarFunctor_operator_call {

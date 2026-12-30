@@ -3729,7 +3729,6 @@ void BSTArray_RemoveFast_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent(void* stora
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent
 
 // @f4 0x140a7a6c0
-namespace ns_BSTArray_RemoveFast_BSTEventSink_ShowingPerkVaultBoyState {
 void BSTArray_RemoveFast_BSTEventSink_ShowingPerkVaultBoyState(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3743,7 +3742,6 @@ void BSTArray_RemoveFast_BSTEventSink_ShowingPerkVaultBoyState(void* storage, ui
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_ShowingPerkVaultBoyState
 
 // @f4 0x140a7a720
 namespace ns_BSTOptional_HUDPerkVaultBoyData_SetValue {

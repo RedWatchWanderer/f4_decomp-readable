@@ -1192,7 +1192,6 @@ bool BGSMod_Template_lambda_4b841932_operator_call(void* context, ManagedObject*
 }
 
 // @f4 0x140051cb0
-namespace ns_BGSMod_Template_lambda_d914c5b5_operator_call {
 class VisitedOwnedObject {
 public:
     virtual ~VisitedOwnedObject();
@@ -1205,7 +1204,6 @@ int DeleteOwnedObjectVisitor(void* context, VisitedOwnedObject* object)
     delete object;
     return 1;
 }
-}   // namespace ns_BGSMod_Template_lambda_d914c5b5_operator_call
 
 // @f4 0x140051ce0
 namespace ns_BGSMod_Template_lambda_d914c5b5_helper_func_cdecl {

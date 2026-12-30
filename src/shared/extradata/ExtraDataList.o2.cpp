@@ -2369,7 +2369,6 @@ void ExtraPrimitive::ExtraPrimitive_dtor()
 }   // namespace ns_ExtraPrimitive_dtor
 
 // @f4 0x1400a2160
-namespace ns_ExtraDataList_lambda_5b49e429_operator_call {
 struct I { virtual void f0() = 0; virtual void f1(void*) = 0; };
 
 bool ExtraDataList_lambda_5b49e429_operator_call(void** a, I* b)
@@ -2377,7 +2376,6 @@ bool ExtraDataList_lambda_5b49e429_operator_call(void** a, I* b)
     b->f1(*a);
     return true;
 }
-}   // namespace ns_ExtraDataList_lambda_5b49e429_operator_call
 
 // @f4 0x1400a2190
 namespace ns_ExtraDataList_lambda_98f8f6a6_operator_call {
@@ -2533,7 +2531,6 @@ bool ShouldCompareForContainer(const BSExtraData* extra)
 }   // namespace ns_ComparisonQualifiers_ContainerQualifier
 
 // @f4 0x1400a2330
-namespace ns_ComparisonQualifiers_UIQualifier {
 // src: reasoned name (the filter ExtraDataList::CompareListForUI hands to CompareList)
 // Tells whether this kind of extra data counts when two items are compared for the menus.
 bool ShouldCompareForUI(const BSExtraData* extra)
@@ -2606,7 +2603,6 @@ bool ShouldCompareForUI(const BSExtraData* extra)
     }
     return false;
 }
-}   // namespace ns_ComparisonQualifiers_UIQualifier
 
 // @f4 0x1400a2500
 namespace ns_CheckOKtoStoreHandle {
@@ -4087,7 +4083,6 @@ void BSTSmallArray<HandleListEntry>::BSTArray_ConditionalRemove_ExtraLinkedRefCh
 }   // namespace ns_BSTArray_ConditionalRemove_ExtraLinkedRefChildren
 
 // @f4 0x1400a48b0
-namespace ns_BSTArray_ConstructItems_BGSLocationRefType {
 
 void BSTArray_ConstructItems_BGSLocationRefType(BSTArrayHeapAllocator* allocator, uint32_t start, uint32_t count, const PointerEntry* value)
 {
@@ -4100,7 +4095,6 @@ void BSTArray_ConstructItems_BGSLocationRefType(BSTArrayHeapAllocator* allocator
         } while (--remaining);
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_BGSLocationRefType
 
 // @f4 0x1400a48e0
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ConstructItems_NiAVObject {
@@ -5184,7 +5178,6 @@ BSContainer::ForEachResult BSTArray<ExtraLinkedRef::LinkedRef, BSTSmallArrayHeap
 }   // namespace ns_BSTArray_ForEach_lambda_348cf5da
 
 // @f4 0x1400a5990
-namespace ns_InitActionI_ForEach_lambda_6300ceb8 {
 // Stand-in for a list node: the call goes through the sixth virtual slot and the forward
 // link sits right after the table pointer.
 class InitActionI
@@ -5209,7 +5202,6 @@ void InitActionI_ForEach_lambda_6300ceb8(InitActionI* node, void** value)
         node = node->upNext;
     }
 }
-}   // namespace ns_InitActionI_ForEach_lambda_6300ceb8
 
 // @f4 0x1400a59e0
 namespace ns_BSTArray_ForEach_lambda_64c9473d {
@@ -8005,7 +7997,6 @@ DismemberedLimb* DismemberedLimb_ctor(DismemberedLimb* apThis)
 }   // namespace ns_DismemberedLimb_ctor
 
 // @f4 0x1400a8c70
-namespace ns_ExtraActorValueStorage_ctor {
 // src: RTTI (class key ??_R0?AVExtraActorValueStorage@@@8 and vtable ??_7ExtraActorValueStorage@@6B@)
 
 extern "C" void ActorValueStorage_ctor(void* object);
@@ -8033,7 +8024,6 @@ private:
 ExtraActorValueStorage::ExtraActorValueStorage() {
     ActorValueStorage_ctor(&m_values);
 }
-}   // namespace ns_ExtraActorValueStorage_ctor
 
 // @f4 0x1400a8e10
 namespace ns_ExtraAttachedArrows3D_ctor_uint {
@@ -8527,14 +8517,12 @@ void* FILE_POS_ROT_ctor(FILE_POS_ROT* object)
 }   // namespace ns_FILE_POS_ROT_ctor
 
 // @f4 0x1400aa400
-namespace ns_ExtraFollower_FollowerInfo_ctor_ExtraDataList {
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* src) {
     dest[0] = src[0];
     dest[1] = src[1];
     return dest;
 }
-}   // namespace ns_ExtraFollower_FollowerInfo_ctor_ExtraDataList
 
 // @f4 0x1400aa410
 namespace ns_ExtraFollower_FollowerInfo_ctor_ExtraDataList_2 {
@@ -8601,7 +8589,6 @@ PairB220* BSTObjectArena_Iterator_ctor_NiAVObject_Page(PairB220* self, void* fir
 }   // namespace ns_BSTObjectArena_Iterator_ctor_NiAVObject_Page
 
 // @f4 0x1400aa460
-namespace ns_BSTObjectArena_Iterator_ctor_NiAVObject_32 {
 struct Pair16 {
     uint64_t a;
     uint64_t b;
@@ -8613,7 +8600,6 @@ Pair16* BSTObjectArena_Iterator_ctor_NiAVObject_32(Pair16* self, const Pair16* s
     self->b = src->b;
     return self;
 }
-}   // namespace ns_BSTObjectArena_Iterator_ctor_NiAVObject_32
 
 // @f4 0x1400aa480
 namespace ns_ExtraLinkedRefChildren_LinkedRefChild_ctor_ExtraDataList {
@@ -8687,7 +8673,6 @@ uint8_t* InitializeFields0And8(uint8_t* fields) {
 }   // namespace ns_NAVMESH_PORTAL_ctor_ExtraDataList
 
 // @f4 0x1400aa4f0
-namespace ns_NiColorA_ctor {
 struct NiColorA {
     float r;
     float g;
@@ -8703,7 +8688,6 @@ NiColorA* NiColorA_ctor(NiColorA* self, float a, float b, float c, float d)
     self->d = d;
     return self;
 }
-}   // namespace ns_NiColorA_ctor
 
 // @f4 0x1400aa510
 extern void ExtraMagicCaster_ctor(void*);
@@ -11421,12 +11405,10 @@ void BSTBTreePolicy_NoOpFunctor_operator_assign()
 }   // namespace ns_BSTBTreePolicy_NoOpFunctor_operator_assign
 
 // @f4 0x1400acf90
-namespace ns_BSTScatterTableKernel_NoOpPreviousValueFunctor_operator_assign_uint_BSTSetKeyValuePolicy {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpPreviousValueFunctor_operator_assign_uint_BSTSetKeyValuePolicy()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpPreviousValueFunctor_operator_assign_uint_BSTSetKeyValuePolicy
 
 // @f4 0x1400acfa0
 namespace ns_REFR_LIGHT_operator_assign {
@@ -11642,12 +11624,10 @@ unsigned int BSUntypedPointerHandle_21_5_operator_ne_int(const unsigned int* val
 }
 
 // @f4 0x1400ad1e0
-namespace ns_BSSoundHandle_operator_ne {
 bool BSSoundHandle_operator_ne(const unsigned int* left, const unsigned int* right)
 {
     return *right != *left;
 }
-}   // namespace ns_BSSoundHandle_operator_ne
 
 // @f4 0x1400ad1f0
 namespace ns_BSTObjectArena_Iterator_operator_ne_NiAVObject {
@@ -11949,7 +11929,6 @@ void* BSTArray_operator_index_ExtraDataList_2(SmallArray16b* self, uint32_t inde
 }   // namespace ns_BSTArray_operator_index_ExtraDataList_2
 
 // @f4 0x1400ad390
-namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_operator_index {
 struct SmallArray8b {
     uint32_t flags;
     uint32_t unk04;
@@ -11961,7 +11940,6 @@ void* BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_operator_index(Small
     void* base = (self->flags & 0x80000000u) ? (void*)((char*)self + 8) : self->data;
     return (char*)base + (uint64_t)index * 8;
 }
-}   // namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_operator_index
 
 // @f4 0x1400ad3b0
 namespace ns_BSTArray_operator_index_RefrInteraction {
@@ -12095,12 +12073,10 @@ void* NiPointer_BSMultiBound_operator_cast_BSMultiBound(FirstWordHolderB* object
 }   // namespace ns_NiPointer_BSMultiBound_operator_cast_BSMultiBound
 
 // @f4 0x1400ad470
-namespace ns_NiPointer_BSMultiBoundRoom_operator_cast_BSMultiBoundRoom {
 void* NiPointer_BSMultiBoundRoom_operator_cast_BSMultiBoundRoom(void** slot)
 {
     return *slot;
 }
-}   // namespace ns_NiPointer_BSMultiBoundRoom_operator_cast_BSMultiBoundRoom
 
 // @f4 0x1400ad480
 namespace ns_NiPointer_BSOcclusionShape_operator_cast_BSOcclusionShape {
@@ -12152,7 +12128,6 @@ uint64_t NiPointer_NiNode_operator_cast_NiNode(Owner* p) { return p->value; }
 }   // namespace ns_NiPointer_NiNode_operator_cast_NiNode
 
 // @f4 0x1400ad4c0
-namespace ns_NiPointer_bhkWorld_operator_cast_bhkWorld {
 // An object whose first member is a pointer.
 struct FirstPointerHolderC
 {
@@ -12164,7 +12139,6 @@ void* NiPointer_bhkWorld_operator_cast_bhkWorld(const FirstPointerHolderC* holde
 {
     return holder->pointer;
 }
-}   // namespace ns_NiPointer_bhkWorld_operator_cast_bhkWorld
 
 // @f4 0x1400ad4d0
 namespace ns_BGSLoadGameSubBuffer_operator_cast_bool {

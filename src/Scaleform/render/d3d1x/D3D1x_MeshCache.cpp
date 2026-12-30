@@ -2323,7 +2323,6 @@ void* Scaleform_ArrayDataBase_GetCapacity_D3D1x(LinkedNodeB* node)
 }
 
 // @f4 0x142338680
-namespace ns_Scaleform_List_GetFirst_MeshBuffer {
 // A node of a linked structure; only the leading links are modelled here.
 struct LinkedNodeD
 {
@@ -2336,7 +2335,6 @@ void* Scaleform_List_GetFirst_MeshBuffer(LinkedNodeD* node)
 {
     return node->unk08;
 }
-}   // namespace ns_Scaleform_List_GetFirst_MeshBuffer
 
 // @f4 0x142338690
 struct DataPair {
@@ -2467,7 +2465,6 @@ void* Scaleform_Ptr_ID3D11Buffer_GetRawRef(void* value)
 }
 
 // @f4 0x142338730
-namespace ns_Scaleform_ArrayBase_GetSize_D3D1x {
 struct Getter {
     void* f00;
     void* value08;
@@ -2476,7 +2473,6 @@ struct Getter {
 void* Scaleform_ArrayBase_GetSize_D3D1x(Getter* self) {
     return self->value08;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_D3D1x
 
 // @f4 0x142338740
 // Object layout used by this accessor; only the field it reads is known.

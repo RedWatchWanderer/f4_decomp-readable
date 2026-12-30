@@ -2175,7 +2175,6 @@ template void BGSTypedFormValuePair::ForEachPair<QueueDestructibleDamageFunctor>
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_591cfa57
 
 // @f4 0x140fc2c00
-namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_86cde355 {
 extern "C" int HitData_lambda_86cde355_operator_call(void* self, void* a, uint32_t b);
 struct Pair {
     void* first;
@@ -2200,7 +2199,6 @@ void BGSTypedFormValuePair_ForEachPair_lambda_86cde355(void* self, Arr* arr) {
         if (!HitData_lambda_86cde355_operator_call(self, it->first, it->second)) break;
     }
 }
-}   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_86cde355
 
 // @f4 0x140fc2d60
 namespace ns_HitData_MultLimbDamage {
@@ -2384,7 +2382,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HitDat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HitData
 
 // @f4 0x142ab55e0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HitData {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2392,7 +2389,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HitData
 
 // @f4 0x142ab55f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HitData {
@@ -2460,7 +2456,6 @@ void init_DEG_1_HitData()
 }   // namespace ns_init_DEG_1_HitData
 
 // @f4 0x142ab5670
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HitData {
 extern unsigned char EmptyIdentifierSC_HitData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2468,7 +2463,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HitData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HitData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HitData
 
 // @f4 0x142ab5680
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HitData {
@@ -2557,7 +2551,6 @@ void init_bhkConvert_vHk2BSScaleSC_HitData()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HitData
 
 // @f4 0x142be8990
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HitData {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2572,7 +2565,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HitData
 
 // @f4 0x142be89f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HitData {

@@ -246,7 +246,6 @@ int hkpPointToPathConstraintData_getType()
 }
 
 // @f4 0x141931500
-namespace ns_hkpPointToPathConstraintData_isValid {
 struct Object;
 struct Object2;
 
@@ -277,7 +276,6 @@ Object2* hkpPointToPathConstraintData_isValid(Object* apArg1, Object2* apArg2)
     apArg2->m0 = 0;
     return apArg2;
 }
-}   // namespace ns_hkpPointToPathConstraintData_isValid
 
 // @f4 0x141931530
 namespace ns_hkpPointToPathConstraintData_getConstraintInfo {

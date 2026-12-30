@@ -5,7 +5,6 @@
 #include "types/ToggleQuestActiveStatusCommand.h"
 
 // @f4 0x1409fb690
-namespace ns_ToggleQuestActiveStatusCommand_lambda_81e2778a_operator_call {
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
 class SlotSixObject {
 public:
@@ -31,10 +30,8 @@ uint32_t SlotSixVisitor::ToggleQuestActiveStatusCommand_lambda_81e2778a_operator
     }
     return 1;
 }
-}   // namespace ns_ToggleQuestActiveStatusCommand_lambda_81e2778a_operator_call
 
 // @f4 0x1409fb6c0
-namespace ns_ToggleQuestActiveStatusCommand_lambda_81e2778a_helper_func_cdecl {
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
@@ -45,7 +42,6 @@ uint32_t ToggleQuestActiveStatusCommand_lambda_81e2778a_helper_func_cdecl(BGSBas
     }
     return 1;
 }
-}   // namespace ns_ToggleQuestActiveStatusCommand_lambda_81e2778a_helper_func_cdecl
 
 // @f4 0x1409fb6f0
 namespace ns_ToggleQuestActiveStatusCommand_ctor {
@@ -70,7 +66,6 @@ ToggleQuestActiveStatusCommand* ToggleQuestActiveStatusCommand_ctor(ToggleQuestA
 }   // namespace ns_ToggleQuestActiveStatusCommand_ctor
 
 // @f4 0x1409fb720
-namespace ns_ToggleQuestActiveStatusCommand_Init {
 
 
 unsigned __int64 Json_Value_operator_index_uint_jsoncpp(unsigned __int64, unsigned int);
@@ -94,7 +89,6 @@ void ToggleQuestActiveStatusCommand_Init(ToggleQuestActiveStatusCommand* apThis,
 	unsigned __int64 v5 = asUInt3;
 	apThis->eQuestType = (unsigned int)v5;
 }
-}   // namespace ns_ToggleQuestActiveStatusCommand_Init
 
 // @f4 0x1409fb790
 namespace ns_ToggleQuestActiveStatusCommand_DoValidate {

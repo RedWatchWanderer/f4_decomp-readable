@@ -1805,7 +1805,6 @@ void BSHandleRefObject_SetHandleEntryIndex(Holder130a* self, uint32_t value)
 }
 
 // @f4 0x14000b150
-namespace ns_BSPointerHandleManager_Entry_SetInUse {
 struct Self {
 
     unsigned int value;
@@ -1816,7 +1815,6 @@ void BSPointerHandleManager_Entry_SetInUse(Self* self)
 {
     self->value |= 0x4000000;
 }
-}   // namespace ns_BSPointerHandleManager_Entry_SetInUse
 
 // @f4 0x14000b160
 struct VectorHolder

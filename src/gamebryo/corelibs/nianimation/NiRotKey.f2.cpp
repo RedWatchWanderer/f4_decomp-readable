@@ -47,7 +47,6 @@ bool NiRotKey::Equal(NiAnimationKey const& key0, NiAnimationKey const& key1)
 }
 
 // @f4 0x141c2de90
-namespace ns_NiRotKey_FillDerivedVals {
 struct KeyQuaternion {
   float w, x, y, z;
 
@@ -91,7 +90,6 @@ void NiRotKey_FillDerivedVals(RotationKey *keys, unsigned count, unsigned char s
       key->rotation.w = 1.0f;
   }
 }
-}   // namespace ns_NiRotKey_FillDerivedVals
 
 // @f4 0x141c2e0c0
 namespace ns_NiRotKey_GenInterp {

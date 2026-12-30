@@ -1309,7 +1309,6 @@ void Pair::BSMTAManager_RegisterBatchRendererPassTask_Execute()
 }
 
 // @f4 0x142861ac0
-namespace ns_BSMTAManager_RegisterGeometryGroupPassTask_Execute {
 struct RegisterGeometryGroupPassTask;
 
 struct RegisterGeometryGroupPassTask
@@ -1329,7 +1328,6 @@ void RegisterGeometryGroupPassTask::Execute()
 	unsigned char u1c2 = AddToFront;
 	BSBatchRenderer_RegisterGeometryGroupPass(pBatchRenderer, pRenderPass, Group, pGeometryGroup, (unsigned char)u1c2);
 }
-}   // namespace ns_BSMTAManager_RegisterGeometryGroupPassTask_Execute
 
 // @f4 0x142861af0
 namespace ns_BSMTAManager_RegisterObjectTask_Execute {

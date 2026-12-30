@@ -10501,7 +10501,6 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatNavmeshSearchNode(void*, void
 
 // @f4 0x141111d40
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorFindAttackLocation {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -10512,7 +10511,6 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorFindAttackLocation
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141111d60
@@ -10578,7 +10576,6 @@ void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPoli
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x141111de0
-namespace ns_BSTScatterTableKernel_DestructEntry_CombatNavmeshSearchNode {
 struct Self {
     void* f0;
     void* f1;
@@ -10593,7 +10590,6 @@ void BSTScatterTableKernel_DestructEntry_CombatNavmeshSearchNode(Self* self)
 {
     self->value = nullptr;
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_CombatNavmeshSearchNode
 
 // @f4 0x141111df0
 namespace ns_BSTArray_DestructItems_BSTTuple_BGSWorldLocation_float_BSScrapArrayAllocator {
@@ -11258,13 +11254,11 @@ HashEntry1124b0_1411124b0* BSTScatterTableKernel_GetAt_CombatNavmeshSearchNode(H
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatNavmeshSearchNode
 
 // @f4 0x141112500
-namespace ns_CombatBehaviorStaticBlackboardBase_GetBuffer_CombatBehaviorContextFindAttackLocation {
 // Returns the object it was given (src: reasoned name).
 void* CombatBehaviorStaticBlackboardBase_GetBuffer_CombatBehaviorContextFindAttackLocation(void* object)
 {
     return object;
 }
-}   // namespace ns_CombatBehaviorStaticBlackboardBase_GetBuffer_CombatBehaviorContextFindAttackLocation
 
 // @f4 0x141112510
 void CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyFindAttackLocation();
@@ -11888,7 +11882,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatBehavior
 }
 
 // @f4 0x141113a80
-namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationLocation[];
@@ -11911,7 +11904,6 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x141113af0
 namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation {
@@ -12477,7 +12469,6 @@ void CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFindAttackLocati
 }   // namespace ns_CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x1411140d0
-namespace ns_BSTScatterTableKernel_HashToEntry_CombatBehaviorFindAttackLocation {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_CombatBehaviorFindAttackLocation(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 0x4);
@@ -12488,7 +12479,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_CombatBehaviorFindAttackLo
 
     return masked_idx + rdx;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_CombatBehaviorFindAttackLocation
 
 // @f4 0x1411140f0
 namespace ns_BSTScatterTableKernel_HashToEntry_CombatBehaviorFindAttackLocation_2 {
@@ -13737,7 +13727,6 @@ uint8_t CombatPathT_QueueRequest_CombatBehaviorFindAttackLocation(uint8_t* self)
 }   // namespace ns_CombatPathT_QueueRequest_CombatBehaviorFindAttackLocation
 
 // @f4 0x141115780
-namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation {
 extern "C" {
 uint8_t CombatPathManager_QueuePath(void* mgr, void* self, void** out);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
@@ -13757,7 +13746,6 @@ uint8_t CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestG
     }
     return res;
 }
-}   // namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x1411157e0
 extern "C" {
@@ -14455,7 +14443,6 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathi
 }
 
 // @f4 0x141115ef0
-namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation {
 extern "C" {
 void CombatPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindAttackLocation(void* p, void* arg);
@@ -14494,7 +14481,6 @@ void CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalP
         PathingStreamSaveGame_dtor(tmp);
     }
 }
-}   // namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x141115fc0
 namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFindAttackLocation {
@@ -15363,12 +15349,10 @@ void CombatPathT_SetupRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatP
 }   // namespace ns_CombatPathT_SetupRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x141116c50
-namespace ns_CombatPathT_SetupRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation {
 // Does nothing (an empty override or callback).
 void CombatPathT_SetupRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation()
 {
 }
-}   // namespace ns_CombatPathT_SetupRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x141116c60
 namespace ns_CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFindAttackLocation {

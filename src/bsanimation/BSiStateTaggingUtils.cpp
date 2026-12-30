@@ -242,7 +242,6 @@ void* ScalarDeletingDestructor(iStateTaggingFunctor* object, unsigned int flags)
 }   // namespace ns_iStateTaggingFunctor_scalar_deleting_dtor
 
 // @f4 0x1418b1490
-namespace ns_hkRefPtr_BSiStateTaggingStateListener_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class BSiStateTaggingStateListener
@@ -281,7 +280,6 @@ void hkRefPtr_BSiStateTaggingStateListener_setAndDontIncrementRefCount(BSiStateT
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_BSiStateTaggingStateListener_setAndDontIncrementRefCount
 
 // @f4 0x142ae2240
 extern unsigned char EmptyIdentifierSC_BSiStateTaggingUtils[];

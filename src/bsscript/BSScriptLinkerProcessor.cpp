@@ -13434,7 +13434,6 @@ extern "C" void BSTBTreePolicy_MoveLeft_BSFixedString(void* base, uint32_t dstIn
 }   // namespace ns_BSTBTreePolicy_MoveLeft_BSFixedString_BSTScrapSet
 
 // @f4 0x1427aa5d0
-namespace ns_BSTBTreePolicy_MoveRight_BSFixedString_BSTScrapSet {
 // BSTBTreePolicy_MoveRight_BSFixedString: moves a_count entries from a_from to a_to in both parallel arrays of a tree
 // node (keys and values).
 
@@ -13454,7 +13453,6 @@ void TreeNodeArrays::BSTBTreePolicy_MoveRight_BSFixedString(unsigned int a_from,
         memmove_s(&values[a_to], bytes, &values[a_from], bytes);
     }
 }
-}   // namespace ns_BSTBTreePolicy_MoveRight_BSFixedString_BSTScrapSet
 
 // @f4 0x1427aa650
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTScrapHashMap_IFunction {

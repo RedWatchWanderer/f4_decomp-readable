@@ -1842,7 +1842,6 @@ bool CombatBehaviorFlowControl_lambda_502f50f1_helper_func_cdecl(ManagedObject* 
 }   // namespace ns_CombatBehaviorFlowControl_lambda_502f50f1_helper_func_cdecl
 
 // @f4 0x1410c5360
-namespace ns_BSTArray_Add_BSTTuple_uint_float {
 struct Object;
 struct Elem1_8;
 
@@ -1874,7 +1873,6 @@ unsigned int BSTArray_Add_BSTTuple_uint_float(Object* apThis, unsigned int auiAr
 	}
 	return r0;
 }
-}   // namespace ns_BSTArray_Add_BSTTuple_uint_float
 
 // @f4 0x1410c5400
 namespace ns_BSScrapArray_BSTTuple_unsigned_int_float_ctor_CombatBehaviorFlowControl {

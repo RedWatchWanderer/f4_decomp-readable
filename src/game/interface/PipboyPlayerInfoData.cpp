@@ -2488,7 +2488,6 @@ void TESDataHandler_ForEachFormOfType_lambda_29995e81(TESDataHandler* owner, int
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_29995e81
 
 // @f4 0x140c3e360
-namespace ns_PipboyObject_GetMember_PipboyPrimitiveValue_char {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
@@ -2533,7 +2532,6 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& key)
         value = e->value;
     return value;
 }
-}   // namespace ns_PipboyObject_GetMember_PipboyPrimitiveValue_char
 
 // @f4 0x140c3e3f0
 namespace ns_BSTSingletonSDM_InitSDM_PerkPointIncreaseEvent {

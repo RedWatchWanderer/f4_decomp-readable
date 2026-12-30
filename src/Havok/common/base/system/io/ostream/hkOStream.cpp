@@ -378,7 +378,6 @@ hkOstream& hkOstream::operator<<(hkBool b)
 }   // namespace ns_hkOstream_operator_shl_hkBool
 
 // @f4 0x14174d000
-namespace ns_hkOstream_operator_shl_char {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 int64_t hkOstream_operator_shl_char(int64_t self,uint8_t c)
@@ -387,7 +386,6 @@ int64_t hkOstream_operator_shl_char(int64_t self,uint8_t c)
   ((Callback3V)(*(uint64_t *)(**(int64_t * *)&((fields::hkOstream *)self)->m_writer_m_pntr + 0x28)))((uint64_t)(*(int64_t * *)&((fields::hkOstream *)self)->m_writer_m_pntr), (uint64_t)(&c), (uint64_t)(1));
   return self;
 }
-}   // namespace ns_hkOstream_operator_shl_char
 
 // @f4 0x14174d030
 namespace ns_hkOstream_operator_shl_char_2 {
@@ -800,7 +798,6 @@ Context* hkOstream_operator_shl_uint64(Context* context, void* arg)
 }   // namespace ns_hkOstream_operator_shl_uint64
 
 // @f4 0x14174d6a0
-namespace ns_hkOstream_operator_shl_hkStringBuf {
 struct PrintTarget
 {
     uint64_t unk00;
@@ -852,7 +849,6 @@ Wrapper* hkOstream_operator_shl_hkStringBuf(Wrapper* wrapper, PrintArgs* args)
 
     return wrapper;
 }
-}   // namespace ns_hkOstream_operator_shl_hkStringBuf
 
 // @f4 0x14174d6f0
 namespace ns_hkOstream_write {
@@ -1593,7 +1589,6 @@ double hkSimdDouble64::getReal()
 }   // namespace ns_hkSimdDouble64_getReal
 
 // @f4 0x14174e030
-namespace ns_hkTransformd_getRotation {
 // src: PC_PDB_2019 0x14174e030  hkRotationd const& hkTransformd::getRotation() const
 struct hkTransformd_getRotation
 {
@@ -1603,7 +1598,6 @@ struct hkTransformd_getRotation
 hkTransformd_getRotation::hkTransformd_getRotation()
 {
 }
-}   // namespace ns_hkTransformd_getRotation
 
 // @f4 0x14174e040
 namespace ns_hkArrayBase_unsigned_char_getSize {
@@ -1770,7 +1764,6 @@ void* hkRefNew_hkStreamWriter_stealOwnership(Object* apArg1)
 }   // namespace ns_hkRefNew_hkStreamWriter_stealOwnership
 
 // @f4 0x14174e130
-namespace ns_hkArrayStreamWriter_tell {
 // src: PC_PDB_2019 0x14174e130
 struct hkArrayStreamWriter_tell
 {
@@ -1783,7 +1776,6 @@ int hkArrayStreamWriter_tell::get() const
 {
     return value;
 }
-}   // namespace ns_hkArrayStreamWriter_tell
 
 // @f4 0x14174e140
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)

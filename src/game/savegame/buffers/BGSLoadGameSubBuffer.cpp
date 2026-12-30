@@ -1629,12 +1629,10 @@ void* BSTScatterTableDefaultKVStorage_TESForm_BGSLoadGameSubBuffer_QKey(void* va
 }
 
 // @f4 0x140d08e20
-namespace ns_BSTScatterTableEntry_QKey_BGSLoadGameSubBuffer {
 void* BSTScatterTableEntry_QKey_BGSLoadGameSubBuffer(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSLoadGameSubBuffer
 
 // @f4 0x140d08e30
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSLoadGameSubBuffer {

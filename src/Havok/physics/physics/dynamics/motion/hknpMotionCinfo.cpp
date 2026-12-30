@@ -142,7 +142,6 @@ void hknpMotionCinfo::setOrientationAndInertiaLocal(const hkQuaternionf& bodyOri
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x1417235c0
-namespace ns_getOrBuildMassProperties {
 struct Object2 {
     uint8_t unk00[0x40];
 };
@@ -226,7 +225,6 @@ useDefault:
         hkDiagonalizedMassProperties_unpack(&result, arg);
     }
 }
-}   // namespace ns_getOrBuildMassProperties
 
 // @f4 0x141723910
 struct HashTable

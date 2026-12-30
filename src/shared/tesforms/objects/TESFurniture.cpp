@@ -79,14 +79,12 @@ bool HolderStub::TESFurniture_lambda_3763db3e_operator_call(void **item)
 }
 
 // @f4 0x1403141a0
-namespace ns_TESFurniture_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESFurniture_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESFurniture_lambda_3917b636_ctor
 
 // @f4 0x1403141b0
 namespace ns_TESFurniture_lambda_3917b636_operator_call {
@@ -852,12 +850,10 @@ extern "C" uintptr_t TESFurniture_GetMarker(TargetStruct* self, uint32_t index)
 }
 
 // @f4 0x1403153d0
-namespace ns_TESFurniture_VerifyMarkers {
 // Does nothing (an empty override or callback).
 void TESFurniture_VerifyMarkers()
 {
 }
-}   // namespace ns_TESFurniture_VerifyMarkers
 
 // @f4 0x1403153e0
 void TESBoundObject_Clone3D_TESObject();
@@ -1424,7 +1420,6 @@ void TESFurniture::ClearContainer()
 }   // namespace ns_TESFurniture_ClearContainer
 
 // @f4 0x140316cc0
-namespace ns_TESFurniture_SetCanSitOn {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt17CMask40000000(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -1433,7 +1428,6 @@ void SetDwordBitAt17CMask40000000(uint32_t* fields, bool enabled) {
         fields[95] &= ~0x40000000;
     }
 }
-}   // namespace ns_TESFurniture_SetCanSitOn
 
 // @f4 0x140316ce0
 // src: REASONED sets or clears one field bit according to the requested state.
@@ -1701,7 +1695,6 @@ bool TESFurniture_lambda_21a38b9e_operator_call(const uint32_t& key, void* const
 }   // namespace ns_TESFurniture_lambda_21a38b9e_operator_call
 
 // @f4 0x1403170e0
-namespace ns_TESFurniture_lambda_dbb91358_operator_call {
 // Table of callbacks indexed by the dispatch code stored in the event argument.
 extern "C" {
 extern void* BGSMod_Property_Bridge_TESFurniture_InstanceData_PropertyA[];
@@ -1749,7 +1742,6 @@ extern "C" int TESFurniture_lambda_dbb91358_operator_call(CallbackTargets* targe
     }
     return 1;
 }
-}   // namespace ns_TESFurniture_lambda_dbb91358_operator_call
 
 // @f4 0x140317190
 namespace ns_TESFurniture_lambda_52a3d4e4_operator_call {
@@ -3447,7 +3439,6 @@ RefPtr& NiPointer_Actor_operator_assign_TESFurniture(RefPtr* self, RefPtr* sourc
 }   // namespace ns_NiPointer_Actor_operator_assign_TESFurniture
 
 // @f4 0x140319020
-namespace ns_BGSMod_Property_Bridge_Entry_operator_eq_TESFurniture {
 // addr: 0x140319020
 // src: reasoned name — compares a stored name with an optional name, ignoring case.
 
@@ -3456,7 +3447,6 @@ bool BGSMod_Property_Bridge_Entry_operator_eq_TESFurniture(const void *object, c
       static_cast<const uint8_t *>(object) + 0x10);
   return (stored && name) ? (_stricmp(stored, name) == 0) : false;
 }
-}   // namespace ns_BGSMod_Property_Bridge_Entry_operator_eq_TESFurniture
 
 // @f4 0x140319100
 extern "C" void BGSMod_Property_Bridge_Entry_operator_call_TESFurniture(void* self, void* arData, void* arMod, void* apObj, uint8_t acRank)
@@ -4166,7 +4156,6 @@ void BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator>::ConstructDefaultItems(u
 }   // namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x140319930
-namespace ns_BSTScatterTableKernel_ConstructEntry_TESFurniture {
 void BSTScatterTableKernel_ConstructEntry_TESFurniture(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     if (apArg1 != nullptr)
@@ -4179,7 +4168,6 @@ void BSTScatterTableKernel_ConstructEntry_TESFurniture(void* apArg1, void* apArg
         *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_TESFurniture
 
 // @f4 0x140319950
 namespace ns_ConcreteFormFactory_TESFurniture_42_Create {
@@ -4659,7 +4647,6 @@ bool Bridge<TESObjectARMO::InstanceData>::GetPropertyValue(
 }   // namespace ns_BGSMod_Property_Bridge_TESFurniture_InstanceData_GetPropertyValue
 
 // @f4 0x140319dc0
-namespace ns_BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName {
 struct BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result
 {
     uint8_t unknown000;
@@ -4681,7 +4668,6 @@ BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result*
         return result + 2;
     return result + 1;
 }
-}   // namespace ns_BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName
 
 // @f4 0x140319df0
 namespace ns_BSTScatterTableDefaultHashPolicy_TESFurniture_Hash {
@@ -5371,13 +5357,11 @@ unsigned int BGSMod_Property_Bridge_Entry_QHigherIsBad(UnkObject* self) {
 }   // namespace ns_BGSMod_Property_Bridge_Entry_QHigherIsBad
 
 // @f4 0x14031a190
-namespace ns_BSTScatterTableDefaultKVStorage_TESFurniture_TESContainer_QKey {
 // Returns the pointer it is given, unchanged.
 void* BSTScatterTableDefaultKVStorage_TESFurniture_TESContainer_QKey(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_TESFurniture_TESContainer_QKey
 
 // @f4 0x14031a1a0
 // Returns the object itself.
@@ -5413,14 +5397,12 @@ unsigned char BGSMod_Attachment_Mod_QPriority(void* self, void* a2)
 }
 
 // @f4 0x14031a1e0
-namespace ns_BGSMod_Attachment_Mod_QTarget {
 // movzx eax, byte ptr [rcx + 0xc2]. // src: reasoned name
 
 unsigned char BGSMod_Attachment_Mod_QTarget(void* self, void* a2)
 {
     return *(unsigned char*)((char*)self + 0xc2);
 }
-}   // namespace ns_BGSMod_Attachment_Mod_QTarget
 
 // @f4 0x14031a1f0
 // src: reasoned name
@@ -5781,14 +5763,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESFur
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESFurniture
 
 // @f4 0x1429c3680
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESFurniture {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESFurniture(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESFurniture
 
 // @f4 0x1429c3690
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];

@@ -2991,7 +2991,6 @@ void BSShaderAccumulator::RenderAlphaGeometry()
 }   // namespace ns_BSShaderAccumulator_RenderAlphaGeometry
 
 // @f4 0x14282f550
-namespace ns_GetGeometryHasSegmentData {
 class Obj
 {
 public:
@@ -3061,7 +3060,6 @@ bool GetGeometryHasSegmentData(Obj* p)
 {
     return p ? p->V59() != 0 : false;
 }
-}   // namespace ns_GetGeometryHasSegmentData
 
 // @f4 0x14282f580
 namespace ns_RenderDebugGeo_Recursive {

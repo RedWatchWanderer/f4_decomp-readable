@@ -198,7 +198,6 @@ unsigned char MovementHandlerAgentStandard_GetAgentSaveType() { return 22; }
 unsigned char MovementHandlerAgentStandard_QClassAgentSaveType() { return 22; }
 
 // @f4 0x1425514f0
-namespace ns_MovementHandlerAgentStandard_GetHandlerAgentType {
 // The primary base: the first 0x18 bytes.
 struct Primary
 {
@@ -224,7 +223,6 @@ void Owner::Forward()
 {
     Run();
 }
-}   // namespace ns_MovementHandlerAgentStandard_GetHandlerAgentType
 
 // @f4 0x142551510
 namespace ns_MovementHandlerAgentStandard_GetTweenerAgentType {

@@ -696,7 +696,6 @@ void* BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_PageEndT(void* r
 }
 
 // @f4 0x1426eaa70
-namespace ns_BSScript_ScriptIsDeletedFunctor_QDeleted {
 struct ScriptIsDeletedFunctor {
     uint64_t sScriptName;
     uint8_t bDeleted;
@@ -706,10 +705,8 @@ struct ScriptIsDeletedFunctor {
 unsigned int ScriptIsDeletedFunctor::QDeleted() {
     return bDeleted;
 }
-}   // namespace ns_BSScript_ScriptIsDeletedFunctor_QDeleted
 
 // @f4 0x1426eaa80
-namespace ns_BSScript_BoundScript_QDiffType {
 struct BoundScript {
     char pad00[0x10];
     int32_t mode : 3;  // 10
@@ -721,7 +718,6 @@ int32_t BoundScript::QDiffType()
 {
     return mode;
 }
-}   // namespace ns_BSScript_BoundScript_QDiffType
 
 // @f4 0x1426eaa90
 class NiAVObject {
@@ -849,7 +845,6 @@ uint32_t BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_QSize(DwordOw
 }
 
 // @f4 0x1426eab60
-namespace ns_BSTSmallSharedArray_QSize {
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
     int value;
@@ -857,7 +852,6 @@ struct Owner {
 
 // Returns the object's value field.
 int BSTSmallSharedArray_QSize(Owner* self) { return self->value; }
-}   // namespace ns_BSTSmallSharedArray_QSize
 
 // @f4 0x1426eab70
 namespace ns_BSScript_ObjBindPolicyInternal_CalculateAttachmentSizeFunctor_QSize {
@@ -892,7 +886,6 @@ uint32_t SubtractDwordFieldsAt4And8(const uint32_t* fields) {
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_BoundScript_BSTScatterTableScrapAllocator
 
 // @f4 0x1426eaba0
-namespace ns_BSTScatterTableBase_QSizeImpl_MergedBoundScript {
 struct Object
 {
     uint32_t BSTScatterTableBase_QSizeImpl_MergedBoundScript() const;
@@ -907,7 +900,6 @@ uint32_t Object::BSTScatterTableBase_QSizeImpl_MergedBoundScript() const
 {
     return total - used;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_MergedBoundScript
 
 // @f4 0x1426eabb0
 namespace ns_BSTScatterTableBase_QSizeImpl_SimpleValue {
@@ -918,7 +910,6 @@ uint32_t SubtractDwordFieldsAt4And8(const uint32_t* fields) {
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_SimpleValue
 
 // @f4 0x1426eabc0
-namespace ns_BSScript_ObjBindPolicyInternal_WritePropertyFunctor_QSuccess {
 struct WritePropertyFunctor {
     uint64_t rStorage;
     uint64_t HandleReaderWriter;
@@ -929,7 +920,6 @@ struct WritePropertyFunctor {
 unsigned int WritePropertyFunctor::QSuccess() {
     return bSuccess;
 }
-}   // namespace ns_BSScript_ObjBindPolicyInternal_WritePropertyFunctor_QSuccess
 
 // @f4 0x1426eabd0
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSScript_BoundScript {

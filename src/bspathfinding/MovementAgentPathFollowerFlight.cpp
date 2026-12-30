@@ -954,7 +954,6 @@ void WriteBezierCurve(BSPathingStreamWrite& arStream, const BSBezierCurve& arCur
 }   // namespace ns_WriteBezierCurve
 
 // @f4 0x142542140
-namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerFlight {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct BSPathingStreamRead {
     virtual void Slot0();
@@ -973,7 +972,6 @@ void* BSPathingStreamRead::ReadEnum(uint32_t* value)
     *value = result;
     return status;
 }
-}   // namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerFlight
 
 // @f4 0x142542170
 namespace ns_AutoRegisterCreator_ctor_MovementAgentPathFollowerFlight {

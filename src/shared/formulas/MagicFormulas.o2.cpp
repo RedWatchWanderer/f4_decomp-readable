@@ -229,7 +229,6 @@ float MagicFormulas_CheckExplosionStrength(int a, int b, float c, int d)
 }
 
 // @f4 0x140665e70
-namespace ns_MagicFormulas_CalcMagickaReturn {
 extern volatile float real_3c23d70a;
 extern float fMagickaReturnMult_uValue_str;
 extern float fMagickaReturnBase_uValue_str;
@@ -241,7 +240,6 @@ float MagicFormulas_CalcMagickaReturn(int aiWillpower, int aiStuntedMagicka, flo
     return (static_cast<float>(aiWillpower) * fMagickaReturnMult_uValue_str + fMagickaReturnBase_uValue_str) * scaled;
 
 }
-}   // namespace ns_MagicFormulas_CalcMagickaReturn
 
 // @f4 0x140665eb0
 namespace ns_MagicFormulas_GetWortcraftChance {
@@ -351,7 +349,6 @@ float MagicFormulas_CalcActiveEffectMagnitude(float a_value, float a_distance, f
 }
 
 // @f4 0x140666100
-namespace ns_MagicFormulas_CalcDualCastingTime {
 extern float fMagicDualCastingTimeMult_uValue_str;
 extern float fMagicDualCastingTimeBase_uValue_str;
 
@@ -359,7 +356,6 @@ float MagicFormulas_CalcDualCastingTime(float input, float value)
 {
     return fMagicDualCastingTimeMult_uValue_str * value + fMagicDualCastingTimeBase_uValue_str;
 }
-}   // namespace ns_MagicFormulas_CalcDualCastingTime
 
 // @f4 0x140666120
 namespace ns_MagicFormulas_CalcDualCastingEffectivenessMult {
@@ -662,14 +658,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicF
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicFormulas
 
 // @f4 0x142a37c50
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MagicFormulas {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MagicFormulas(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MagicFormulas
 
 // @f4 0x142a37c60
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicFormulas {

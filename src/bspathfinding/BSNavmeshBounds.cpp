@@ -2460,7 +2460,6 @@ void BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_RemoveFast(void*
 }
 
 // @f4 0x142513df0
-namespace ns_BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_RemoveFast {
 // BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_RemoveFast: removes a_count pointers at a_index without preserving order: fills the gap
 // with elements taken from the end of the array.
 
@@ -2481,7 +2480,6 @@ void UnorderedPointerList::BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAlloca
     base.MoveItems(allocator.data, a_index, size - moveCount, moveCount, 8);
     base.size -= a_count;
 }
-}   // namespace ns_BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_RemoveFast
 
 // @f4 0x142513e50
 namespace ns_BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_SetAllocSize {

@@ -209,7 +209,6 @@ void* DeletehclBendLinkConstraintSetMx(void* object, uint32_t flags) {
 }   // namespace ns_hclBendLinkConstraintSetMx_scalar_deleting_dtor
 
 // @f4 0x141df4b20
-namespace ns_hkArrayBase_hclBendLinkConstraintSetMx_Batch_clearAndDeallocate {
 
 // 0x1C0-byte array element.
 struct Batch
@@ -236,7 +235,6 @@ void LargeElementArray::hkArrayBase_hclBendLinkConstraintSetMx_Batch_clearAndDea
     data = 0;
     capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_hclBendLinkConstraintSetMx_Batch_clearAndDeallocate
 
 // @f4 0x141df4b80
 namespace ns_hkArrayBase_hclBendLinkConstraintSetMx_Single_clearAndDeallocate {

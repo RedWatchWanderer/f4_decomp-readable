@@ -2749,12 +2749,10 @@ void TESObjectBOOK_GetText(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 }   // namespace ns_TESObjectBOOK_GetText
 
 // @f4 0x140338160
-namespace ns_OBJ_BOOK_IsFlagSet {
 bool OBJ_BOOK_IsFlagSet(uint8_t* flags, uint32_t bit)
 {
     return (*flags & (1 << bit)) != 0;
 }
-}   // namespace ns_OBJ_BOOK_IsFlagSet
 
 // @f4 0x140338180
 namespace ns_OLD_DATA_IsFlagSet {

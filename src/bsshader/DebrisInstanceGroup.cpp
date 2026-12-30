@@ -2471,7 +2471,6 @@ void ScrapArr::BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocato
 }   // namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_Clear
 
 // @f4 0x142838d10
-namespace ns_BSTArray_DestructItems_DebrisInstanceNode {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -2489,7 +2488,6 @@ void BSTArray_DestructItems_DebrisInstanceNode(RefCounted*** apThis, unsigned in
 			pObject->DeleteThis();
 	}
 }
-}   // namespace ns_BSTArray_DestructItems_DebrisInstanceNode
 
 // @f4 0x142838d60
 namespace ns_NVFlex_DebrisInstanceGroup_GetRTTI {

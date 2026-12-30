@@ -180,7 +180,6 @@ void hknpCompoundShape::setInstanceShapeTag(hkHandle<short, 32767, hknpShapeInst
 }   // namespace ns_hknpCompoundShape_setInstanceShapeTag
 
 // @f4 0x14165a300
-namespace ns_hknpCompoundShape_postFinish {
 struct Object;
 
 struct Object
@@ -223,7 +222,6 @@ void hknpCompoundShape_postFinish(Object* apArg1)
 {
     apArg1->vf30();
 }
-}   // namespace ns_hknpCompoundShape_postFinish
 
 // @f4 0x14165a310
 namespace ns_hknpCompoundShape_calcAabb {

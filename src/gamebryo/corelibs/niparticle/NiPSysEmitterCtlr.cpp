@@ -956,7 +956,6 @@ struct RefCountedPtr { RefObj* p; RefCountedPtr(RefObj* o); };
 RefCountedPtr::RefCountedPtr(RefObj* o) : p(o) { if (p) _InterlockedIncrement(&p->refCount); }
 
 // @f4 0x141c5e7e0
-namespace ns_NiPointer_NiPSysEmitterCtlrData_dtor {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -970,7 +969,6 @@ void NiPointer_NiPSysEmitterCtlrData_dtor(RefCounted** apObject)
 	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
 		pObject->DeleteThis();
 }
-}   // namespace ns_NiPointer_NiPSysEmitterCtlrData_dtor
 
 // @f4 0x141c5e800
 namespace ns_NiPSysEmitterCtlr_dtor {
@@ -1541,7 +1539,6 @@ unsigned short NiPSysEmitterCtlr_QLimitParticles()
 }
 
 // @f4 0x141c5ebd0
-namespace ns_NiPointer_NiPSysEmitterCtlrData_Release {
 // NiPointer_NiPSysEmitterCtlrData_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
@@ -1565,7 +1562,6 @@ void Object::NiPointer_NiPSysEmitterCtlrData_Release(NiPSysEmitterCtlrData* a_ob
         a_object->DeleteThis();
     }
 }
-}   // namespace ns_NiPointer_NiPSysEmitterCtlrData_Release
 
 // @f4 0x141c5ebf0
 namespace ns_NiBoolInterpolator_ReplaceKeys {

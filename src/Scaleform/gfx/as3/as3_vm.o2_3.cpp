@@ -19296,7 +19296,6 @@ Scaleform::GFx::AS3::Abc::Code::OpCode Scaleform::GFx::AS3::Tracer::GetCurrOrigO
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_GetCurrOrigOpCode
 
 // @f4 0x1420a3d10
-namespace ns_Scaleform_GFx_AS3_VSBase_GetCurrent {
 struct VSBase
 {
     void* pCurrent;
@@ -19307,7 +19306,6 @@ void* VSBase::Scaleform_GFx_AS3_VSBase_GetCurrent()
 {
     return pCurrent;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VSBase_GetCurrent
 
 // @f4 0x1420a3d20
 namespace ns_Scaleform_GFx_AS3_VM_GetCurrentAppDomain {

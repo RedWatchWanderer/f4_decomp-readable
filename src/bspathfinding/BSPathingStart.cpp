@@ -7,7 +7,6 @@
 #include <new>
 
 // @f4 0x1425620a0
-namespace ns_BSPathingStart_Write {
 void BSPathingLocation_Write(void* object, void* target);
 
 struct BSPathingStreamWrite {
@@ -22,10 +21,8 @@ void BSPathingStart_Write(char* object, BSPathingStreamWrite& target)
     BSPathingLocation_Write(object, &target);
     target.Apply(*reinterpret_cast<float*>(object + 0x30));
 }
-}   // namespace ns_BSPathingStart_Write
 
 // @f4 0x1425620e0
-namespace ns_BSPathingStart_Read {
 void BSPathingLocation_Read(void* object, void* target);
 
 struct BSPathingStreamRead {
@@ -40,4 +37,3 @@ void BSPathingStart_Read(char* object, BSPathingStreamRead& target)
     BSPathingLocation_Read(object, &target);
     target.Apply(object + 0x30);
 }
-}   // namespace ns_BSPathingStart_Read

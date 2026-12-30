@@ -26,7 +26,6 @@
 #include "types/BSMultiStreamInstanceTriShape.h"
 
 // @f4 0x141cc2f80
-namespace ns_BSMultiStreamInstanceTriShape_CopyMembers {
 extern "C" void BSTriShape_CopyMembers(void* self, void* other);
 
 
@@ -37,7 +36,6 @@ extern "C" void BSMultiStreamInstanceTriShape_CopyMembers(BSMultiStreamInstanceT
     other->uiMaxInstancesPerGroup = self->uiMaxInstancesPerGroup;
     other->fMaxFar = self->fMaxFar;
 }
-}   // namespace ns_BSMultiStreamInstanceTriShape_CopyMembers
 
 // @f4 0x141cc2fd0
 namespace ns_BSMultiStreamInstanceTriShape_ctor {

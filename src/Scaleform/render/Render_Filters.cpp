@@ -1506,7 +1506,6 @@ bool FilterSet::Scaleform_Render_FilterSet_GetCacheAsBitmap()
 }   // namespace ns_Scaleform_Render_FilterSet_GetCacheAsBitmap
 
 // @f4 0x142328b50
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_Filter {
 // Owner of an 8-byte pointer at 0x10; the class is not identified yet.
 class Unknown {
 public:
@@ -1522,7 +1521,6 @@ void* Unknown::Scaleform_ArrayDataBase_GetCapacity_Filter()
 {
     return unk10;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_Filter
 
 // @f4 0x142328b60
 namespace ns_Scaleform_Render_FilterSet_GetFilter {
@@ -1670,7 +1668,6 @@ bool Scaleform_Render_BevelFilter_IsContributing(RefState* state)
 }
 
 // @f4 0x142328d30
-namespace ns_Scaleform_Render_BlurFilter_IsContributing {
 struct BlurFilter;
 
 struct BlurFilter
@@ -1693,7 +1690,6 @@ unsigned char Scaleform_Render_BlurFilter_IsContributing(BlurFilter* apThis)
 	}
 	return 0;
 }
-}   // namespace ns_Scaleform_Render_BlurFilter_IsContributing
 
 // @f4 0x142328d60
 // Always true (a trivial override).
@@ -1755,7 +1751,6 @@ bool Scaleform_Render_FilterSet_IsContributing(Container* object)
 }
 
 // @f4 0x142328e20
-namespace ns_Scaleform_Render_GlowFilter_IsContributing {
 struct GlowFilter;
 
 struct GlowFilter
@@ -1777,7 +1772,6 @@ unsigned char Scaleform_Render_GlowFilter_IsContributing(GlowFilter* apThis)
 	}
 	return 0;
 }
-}   // namespace ns_Scaleform_Render_GlowFilter_IsContributing
 
 // @f4 0x142328e40
 // Reasoned: whether both the byte at 0x37 and the count at 0x1c are nonzero.

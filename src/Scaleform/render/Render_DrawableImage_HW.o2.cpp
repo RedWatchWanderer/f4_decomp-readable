@@ -521,7 +521,6 @@ void* Scaleform_Render_Renderer2D_GetImpl(UnkObject* self) {
 }
 
 // @f4 0x1423fb3e0
-namespace ns_Scaleform_Render_Rect_long_GetSize {
 struct Object;
 struct Arg1;
 
@@ -545,7 +544,6 @@ Arg1* Scaleform_Render_Rect_long_GetSize(Object* apThis, Arg1* apArg1)
 	apArg1->u4 = apThis->uc - apThis->u4;
 	return apArg1;
 }
-}   // namespace ns_Scaleform_Render_Rect_long_GetSize
 
 // @f4 0x1423fb400
 // movss dword ptr [rcx + 4], xmm1. // src: reasoned name

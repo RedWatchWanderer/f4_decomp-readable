@@ -67,7 +67,6 @@
 #include "types/CombatBehaviorPerchAttack.h"
 
 // @f4 0x14114e930
-namespace ns_CombatBehaviorFlight_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -81,10 +80,8 @@ PairB220* CombatBehaviorFlight_lambda_3763db3e_ctor(PairB220* self, void* first,
     self->second = second;
     return self;
 }
-}   // namespace ns_CombatBehaviorFlight_lambda_3763db3e_ctor
 
 // @f4 0x14114e950
-namespace ns_CombatBehaviorFlight_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -107,17 +104,14 @@ bool HolderStub::CombatBehaviorFlight_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_CombatBehaviorFlight_lambda_3763db3e_operator_call
 
 // @f4 0x14114e990
-namespace ns_CombatBehaviorFlight_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CombatBehaviorFlight_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_CombatBehaviorFlight_lambda_3917b636_ctor
 
 // @f4 0x14114e9a0
 namespace ns_CombatBehaviorFlight_lambda_3917b636_operator_call {
@@ -2577,7 +2571,6 @@ CombatBehaviorTree_AddCondition_Builder* CombatBehaviorTree_AddCondition_Builder
 }   // namespace ns_CombatBehaviorTree_AddCondition
 
 // @f4 0x1411551a0
-namespace ns_CombatBehaviorTree_AddValueNode_FLY_STATE_OpEquals {
 void CombatBehaviorTree_AddValueNodeT_FLY_STATE_OpEquals(void* apThis);
 
 void* CombatBehaviorTree_AddValueNode_FLY_STATE_OpEquals(void* apThis)
@@ -2585,10 +2578,8 @@ void* CombatBehaviorTree_AddValueNode_FLY_STATE_OpEquals(void* apThis)
 	CombatBehaviorTree_AddValueNodeT_FLY_STATE_OpEquals(apThis);
 	return apThis;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNode_FLY_STATE_OpEquals
 
 // @f4 0x1411551c0
-namespace ns_CombatBehaviorTree_AddValueNode_Actor_bool {
 void CombatBehaviorTree_AddValueNodeT_Actor_bool(void* apThis);
 
 void* CombatBehaviorTree_AddValueNode_Actor_bool(void* apThis)
@@ -2596,7 +2587,6 @@ void* CombatBehaviorTree_AddValueNode_Actor_bool(void* apThis)
 	CombatBehaviorTree_AddValueNodeT_Actor_bool(apThis);
 	return apThis;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNode_Actor_bool
 
 // @f4 0x1411551e0
 namespace ns_CombatBehaviorTree_AddValueNode_Actor_ActorState {
@@ -3505,7 +3495,6 @@ bool Object::OpEquals_Apply(const int32_t* key)
 }   // namespace ns_OpEquals_Apply_bool_Actor
 
 // @f4 0x141155b50
-namespace ns_CombatUtilities_CheckXYDistance_CombatHandlePtr_Actor_NiPoint3 {
 // src: reasoned layout from this function: the returned value (a float and a cleared dword)
 struct FloatResult {
     float value;      // 00
@@ -3527,7 +3516,6 @@ FloatResult CombatUtilities_CheckXYDistance_CombatHandlePtr_Actor_NiPoint3(Float
 {
     return FloatResult(CombatUtilities_CalculateDistanceSquared_NiPoint3(subject->object, key));
 }
-}   // namespace ns_CombatUtilities_CheckXYDistance_CombatHandlePtr_Actor_NiPoint3
 
 // @f4 0x141155b80
 namespace ns_BSTArray_ConstructItems_BSPathingGoal_BSScrapArrayAllocator {
@@ -3675,7 +3663,6 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTree_CreateConditionalNode_Comb
 }   // namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorUnaryExpression_CombatBehaviorFunc2
 
 // @f4 0x141155e00
-namespace ns_CombatBehaviorTree_CreateExpression_bool_CombatBehaviorTarget {
 struct Pair {
     void* first;
     uint64_t second;
@@ -3689,7 +3676,6 @@ Pair* CombatBehaviorTree_CreateExpression_bool_CombatBehaviorTarget(Pair* result
     *result = local;
     return result;
 }
-}   // namespace ns_CombatBehaviorTree_CreateExpression_bool_CombatBehaviorTarget
 
 // @f4 0x141155e40
 namespace ns_CombatBehaviorTree_CreateObject_WeightedRandomChildSelector {
@@ -5529,7 +5515,6 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorPerchAttack_ctor
 
 // @f4 0x141157350
-namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorTakeoff_ctor {
 extern "C" {
 void CombatBehaviorTreeNode_ctor(void* self);
 extern const unsigned char CombatBehaviorTreeNodeObject_CombatBehaviorTakeoff_vftable[];
@@ -5549,7 +5534,6 @@ CombatBehaviorTakeoffNode* CombatBehaviorTakeoffNode::CombatBehaviorTreeNodeObje
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorTakeoff_vftable;
     return this;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorTakeoff_ctor
 
 // @f4 0x141157380
 namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_WeightedRandomChildSelector {
@@ -6327,7 +6311,6 @@ extern "C" void FindLandingAvoidActorsFunctor_dtor(FindLandingAvoidActorsFunctor
 }   // namespace ns_FindLandingAvoidActorsFunctor_dtor
 
 // @f4 0x141157fd0
-namespace ns_NiPointer_CombatTargetSelectorFixed_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -6361,7 +6344,6 @@ RefCell42a* NiPointer_CombatTargetSelectorFixed_operator_assign(RefCell42a* self
 
     return self;
 }
-}   // namespace ns_NiPointer_CombatTargetSelectorFixed_operator_assign
 
 // @f4 0x141158110
 namespace ns_FindPerchFunctor_operator_call {
@@ -8612,12 +8594,10 @@ void BSTDerivedCreator_DiveBombPathController_CombatObjectBase_Destroy(void*, Co
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141159820
-namespace ns_BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_DestructItems
 
 // @f4 0x141159830
 namespace ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_DestructItems {
@@ -9569,14 +9549,12 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorDiveBomb_Exit(void* owner, C
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDiveBomb_Exit
 
 // @f4 0x141159fb0
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlyingAttack_Exit {
 extern void CombatBehaviorStack_Deallocate_CombatBehaviorFlyingAttack(void* value);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlyingAttack_Exit(void*, void* value)
 {
     CombatBehaviorStack_Deallocate_CombatBehaviorFlyingAttack(value);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlyingAttack_Exit
 
 // @f4 0x141159fc0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGroundAttack_Exit {
@@ -11526,15 +11504,12 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorPerchAttack>::SaveGame(Comba
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPerchAttack_SaveGame
 
 // @f4 0x14115b720
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorTakeoff_SaveGame {
 // Does nothing (an empty override or callback).
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorTakeoff_SaveGame()
 {
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorTakeoff_SaveGame
 
 // @f4 0x14115b730
-namespace ns_BSTArray_Swap_BSPointerHandleSmartPointer {
 struct PointerArray {
     void* unk00;
     void** data;
@@ -11553,10 +11528,8 @@ void BSTArray_Swap_BSPointerHandleSmartPointer(PointerArray* array, uint32_t fir
     *firstSlot = secondValue;
     *secondSlot = firstValue;
 }
-}   // namespace ns_BSTArray_Swap_BSPointerHandleSmartPointer
 
 // @f4 0x14115b750
-namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Swap {
 extern "C" void BSTArrayInternal_SwapElements(void* dest, void* src, void* tmp, uint32_t size);
 
 extern "C" void BSTArray_NiPoint3_BSScrapArrayAllocator_Swap(void* self, uint32_t destIndex, uint32_t srcIndex)
@@ -11567,7 +11540,6 @@ extern "C" void BSTArray_NiPoint3_BSScrapArrayAllocator_Swap(void* self, uint32_
     uint8_t* dest = base + static_cast<uint64_t>(destIndex) * 12;
     BSTArrayInternal_SwapElements(dest, src, tmp, 12);
 }
-}   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Swap
 
 // @f4 0x14115b7a0
 namespace ns_CombatBehaviorFallbackSelector_WeightedRandomChildSelector_Update {
@@ -12331,7 +12303,6 @@ void init_DEG_1_CombatBehaviorFlight()
 }   // namespace ns_init_DEG_1_CombatBehaviorFlight
 
 // @f4 0x142abdef0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorFlight {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorFlight[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -12339,7 +12310,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorFlight()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorFlight, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorFlight
 
 // @f4 0x142abdf00
 namespace ns_init_FlightTree {

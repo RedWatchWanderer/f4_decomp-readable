@@ -5858,7 +5858,6 @@ void NiQuaternion::ToRotation(NiMatrix3& rot) const
 }   // namespace ns_NiQuaternion_ToRotation
 
 // @f4 0x1401a2b70
-namespace ns_hknpConvexShape_convertVertexIdsToVertices {
 
 extern uint8_t hknpConvexShape_convertVertexIdsToVertices_mask[];
 
@@ -5870,7 +5869,6 @@ void hknpConvexShape_convertVertexIdsToVertices(const hknpConvexShape* src, cons
     _mm_store_ps((float*)&out[1], table[hknpConvexShape_convertVertexIdsToVertices_mask[index + 1] & indices[1]]);
     _mm_store_ps((float*)&out[2], table[hknpConvexShape_convertVertexIdsToVertices_mask[index] & indices[2]]);
 }
-}   // namespace ns_hknpConvexShape_convertVertexIdsToVertices
 
 // @f4 0x1401a2bd0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

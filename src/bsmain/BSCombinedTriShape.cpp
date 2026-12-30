@@ -1119,7 +1119,6 @@ Array* Array::BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_ctor_u
 }   // namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_ctor_uint
 
 // @f4 0x141d014f0
-namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1132,7 +1131,6 @@ void* BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_ctor(void* arr
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141d017b0
 namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_dtor {
@@ -1488,13 +1486,11 @@ unsigned int* GetIndirectDwordElement(unsigned int* const* values, unsigned int 
 }
 
 // @f4 0x141d01d60
-namespace ns_BSTArray_operator_index_BSCombinedTriShape {
 uint64_t BSTArray_operator_index_BSCombinedTriShape(uint64_t self, uint64_t aiIndex)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     return ((static_cast<uint64_t>(static_cast<uint32_t>(aiIndex)) * 0xf0) + value1);
 }
-}   // namespace ns_BSTArray_operator_index_BSCombinedTriShape
 
 // @f4 0x141d01d70
 namespace ns_BSTSmartPointer_operator_arrow_BSCombinedTriShape {

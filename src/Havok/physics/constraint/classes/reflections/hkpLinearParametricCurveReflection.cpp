@@ -72,7 +72,6 @@ hkpLinearParametricCurve* hkpLinearParametricCurve_ctor(hkpLinearParametricCurve
 }   // namespace ns_hkpLinearParametricCurve_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141df2770
-namespace ns_hkpParametricCurve_ctor {
 struct hkpParametricCurve;
 
 struct hkpParametricCurve
@@ -87,7 +86,6 @@ hkpParametricCurve* hkpParametricCurve_ctor(hkpParametricCurve* apArg1)
     apArg1->m0 = hkpParametricCurve_vftable;
     return apArg1;
 }
-}   // namespace ns_hkpParametricCurve_ctor
 
 // @f4 0x141df2780
 namespace ns_hkpLinearParametricCurve_dtor {

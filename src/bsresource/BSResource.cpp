@@ -4869,7 +4869,6 @@ bool ExtensionToDB::GetDB(unsigned int key, void** out)
 }   // namespace ns_BSResource_ExtensionToDB_GetDB
 
 // @f4 0x141b822d0
-namespace ns_BSTScatterTableKernel_GetNewEntry_IEntryDB {
 // BSTScatterTableEntry<uint, BSResource::IEntryDB*>: one slot of the hash table.
 struct UintBSResource_IEntryDBEntry {
     uint32_t key;
@@ -4904,7 +4903,6 @@ UintBSResource_IEntryDBEntry* UintBSResource_IEntryDBEntryKernel::GetNewEntry(Ui
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_IEntryDB
 
 // @f4 0x141b82390
 namespace ns_BSTSingletonSDM_BSResource_DevNull_BSTSingletonSDMOpStaticBuffer_InitSDM {

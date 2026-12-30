@@ -218,7 +218,6 @@ bool NiBoundingVolume::FindTriIntersect(float time, const NiBoundingVolume& volu
 }   // namespace ns_NiBoundingVolume_FindTriIntersect
 
 // @f4 0x141bf38d0
-namespace ns_NiBoundingVolume_ConvertToSphereBV_Fast {
 
 extern void (*NiBoundingVolume_ms_pfnConvertToSphereBV_Fast)(float value, NiBound* event);
 
@@ -230,10 +229,8 @@ void NiBoundingVolume_ConvertToSphereBV_Fast(NiBound* event)
         hook(event->m_fRadius, event);
     }
 }
-}   // namespace ns_NiBoundingVolume_ConvertToSphereBV_Fast
 
 // @f4 0x141bf38f0
-namespace ns_NiBoundingVolume_ConvertToSphereBV_Safe {
 
 extern void (*NiBoundingVolume_ms_pfnConvertToSphereBV_Safe)(float value, NiBound* event);
 
@@ -245,7 +242,6 @@ void NiBoundingVolume_ConvertToSphereBV_Safe(NiBound* event)
         hook(event->m_fRadius, event);
     }
 }
-}   // namespace ns_NiBoundingVolume_ConvertToSphereBV_Safe
 
 // @f4 0x141bf3910
 extern "C" {
@@ -284,7 +280,6 @@ void NiBinaryStreamLoadEnum_int(NiBinaryStream* apThis, void* apValue)
 }   // namespace ns_NiBinaryStreamLoadEnum_int
 
 // @f4 0x141bf3950
-namespace ns_NiStreamLoadEnum_int {
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -310,4 +305,3 @@ void Reader::NiStreamLoadEnum_int(void* buffer)
     Stream* s = stream;
     s->position += s->Read(buffer, 4);
 }
-}   // namespace ns_NiStreamLoadEnum_int

@@ -523,7 +523,6 @@ template class SettingT<INISettingCollection>;
 }   // namespace ns_SettingT_INISettingCollection_ctor_uint
 
 // @f4 0x140105c60
-namespace ns_GridCellArray_AutoDisableQueuedCellAttachDetach_ctor {
 struct AutoDisableQueuedCellAttachDetach;
 
 struct AutoDisableQueuedCellAttachDetach
@@ -539,7 +538,6 @@ AutoDisableQueuedCellAttachDetach* GridCellArray_AutoDisableQueuedCellAttachDeta
 	GridCellArray_EnableQueuedCellAttachDetach(auiArg1, 0);
 	return apThis;
 }
-}   // namespace ns_GridCellArray_AutoDisableQueuedCellAttachDetach_ctor
 
 // @f4 0x140105ca0
 extern "C" {

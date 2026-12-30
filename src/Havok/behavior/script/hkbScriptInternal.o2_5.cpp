@@ -381,7 +381,6 @@ void hkbInternal_hks_Debugger_Release(void)
 }
 
 // @f4 0x141a12b00
-namespace ns_hkbInternal_hks_Debugger_OnLoadNamedString {
 class IForwarder
 {
 public:
@@ -397,7 +396,6 @@ void hkbInternal_hks_Debugger_OnLoadNamedString(void* pThis, void* instance, voi
 {
     ((IForwarder*)pThis)->Forward(instance, buff, sz, chunkName, nameBuff, nameBuffSz, a6, a7);
 }
-}   // namespace ns_hkbInternal_hks_Debugger_OnLoadNamedString
 
 // @f4 0x141a12b10
 struct vc0 {
@@ -12523,11 +12521,9 @@ void CodeGenerator::hkbInternal_hks_CodeGenerator_onRepeatBodyStart()
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onRepeatBodyStart
 
 // @f4 0x141a232b0
-namespace ns_hkbInternal_hks_CodeGenerator_onRepeatBodyEnd {
 // src: PC_PDB_2019 0x141a232b0
 class hkBaseObject { public: virtual void hkbInternal_hks_CodeGenerator_onRepeatBodyEnd(); };
 void hkBaseObject::hkbInternal_hks_CodeGenerator_onRepeatBodyEnd() {}
-}   // namespace ns_hkbInternal_hks_CodeGenerator_onRepeatBodyEnd
 
 // @f4 0x141a232c0
 namespace ns_hkbInternal_hks_CodeGenerator_onRepeatConditionalStart {

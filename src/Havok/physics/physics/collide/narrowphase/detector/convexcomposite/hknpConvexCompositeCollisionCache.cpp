@@ -124,7 +124,6 @@ void hknpConvexCompositeCollisionCache_construct(hknpWorld* owner, const hknpBod
 }   // namespace ns_hknpConvexCompositeCollisionCache_construct
 
 // @f4 0x1418eaac0
-namespace ns_hknpConvexCompositeCollisionCache_init {
 class hkAabb;
 struct hknpConvexCompositeCollisionCache;
 
@@ -157,7 +156,6 @@ void hknpConvexCompositeCollisionCache_init(hknpConvexCompositeCollisionCache* o
     object->m_nmpTimeToLive = (uint8_t)zero;
     object->m_numHits = (uint32_t)zero;
 }
-}   // namespace ns_hknpConvexCompositeCollisionCache_init
 
 // @f4 0x1418eab00
 struct hknpCompositeCollisionCache;

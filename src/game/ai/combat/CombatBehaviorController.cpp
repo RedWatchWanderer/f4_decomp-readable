@@ -3778,12 +3778,10 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int_CombatBehaviorThread_QKey(voi
 }
 
 // @f4 0x1410c2c50
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_CombatBehaviorResource {
 void* BSTScatterTableDefaultKVStorage_QKey_CombatBehaviorResource(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_CombatBehaviorResource
 
 // @f4 0x1410c2c60
 void* BSTScatterTableEntry_QKey_CombatBehaviorThread(void* value)

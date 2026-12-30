@@ -1045,7 +1045,6 @@ char* BSConvertStringData(char* string)
 }
 
 // @f4 0x1418b55d0
-namespace ns_reactivateClip {
 extern "C" void hkStringPtr_ctor(void* self);
 extern "C" void hkStringPtr_dtor(void* self);
 
@@ -1103,7 +1102,6 @@ extern "C" void reactivateClip(Arg* self, Cls* obj)
 
     hkStringPtr_dtor(local);
 }
-}   // namespace ns_reactivateClip
 
 // @f4 0x1418b5760
 namespace ns_hkbVariableValueSet_addWord_int {

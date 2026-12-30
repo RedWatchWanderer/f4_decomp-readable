@@ -82,7 +82,6 @@ unsigned int GameScript_FormOrInventoryObj_GetUniqueID(UnkObject* self) {
 }
 
 // @f4 0x1412c6570
-namespace ns_GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj {
 struct RefrOrInventoryObj
 {
 	unsigned __int64 pRef;
@@ -98,7 +97,6 @@ RefrOrInventoryObj* GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj
 	apThis->usUniqueID = 0;
 	return apThis;
 }
-}   // namespace ns_GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj
 
 // @f4 0x1412c6590
 namespace ns_GameScript_RefrOrInventoryObj_ctor_uint64 {

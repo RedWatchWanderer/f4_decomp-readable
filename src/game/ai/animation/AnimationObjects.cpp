@@ -1133,7 +1133,6 @@ uint32_t AnimationObjects_lambda_9220d0f5_operator_call(void* unused, TESObjectR
 }   // namespace ns_AnimationObjects_lambda_9220d0f5_operator_call
 
 // @f4 0x140f8e9f0
-namespace ns_AnimationObjects_lambda_9220d0f5_helper_func_cdecl {
 
 int AnimationObjects_lambda_9220d0f5_helper_func_cdecl(NiAVObject* object)
 {
@@ -1144,7 +1143,6 @@ int AnimationObjects_lambda_9220d0f5_helper_func_cdecl(NiAVObject* object)
     }
     return 0;
 }
-}   // namespace ns_AnimationObjects_lambda_9220d0f5_helper_func_cdecl
 
 // @f4 0x140f8ea60
 namespace ns_AnimationObjects_lambda_19b3bd4f_operator_call {

@@ -1929,7 +1929,6 @@ bool IsInArray(BSTEventSinkCurrentRadiationSourceCountPtrArray& array, BSTEventS
 }   // namespace ns_IsInArray_CurrentRadiationSourceCount_ArrayEqualFunctor
 
 // @f4 0x140aac910
-namespace ns_IsInArray_BSTEventSink_CurrentRadiationSourceCount {
 // IsInArray<BSTEventSink<CurrentRadiationSourceCount>*>  // src: PDB 1.10.155
 struct LocalA {
     void** data;
@@ -1948,7 +1947,6 @@ bool IsInArray_CurrentRadiationSourceCount(LocalA* arArray, void** arValue)
     }
     return idx != -1;
 }
-}   // namespace ns_IsInArray_BSTEventSink_CurrentRadiationSourceCount
 
 // @f4 0x140aac970
 namespace ns_IsInArray_BSTValueRequestEvent_CurrentRadiationSourceCount_ArrayEqualFunctor {
@@ -3270,7 +3268,6 @@ LazyValue_f32_4_ptr8* BSTCachedCalculation_lambda_67d953aa_operator_call(LazyVal
 }   // namespace ns_BSTCachedCalculation_lambda_67d953aa_operator_call
 
 // @f4 0x140aae0c0
-namespace ns_BSTCachedCalculation_lambda_96e7210c_operator_call {
 // _lambda_96e7210c7f41e1c5837e7c8a343bafaa_: computes the value (its type has no name in C++).
 struct Calculation96e7210c7f41e1c5837e7c8a343bafaa {
     void* owner;  // the captured object
@@ -3300,7 +3297,6 @@ bool& CachedCalculation96e7210c7f41e1c5837e7c8a343bafaa::BSTCachedCalculation_la
     }
     return value;
 }
-}   // namespace ns_BSTCachedCalculation_lambda_96e7210c_operator_call
 
 // @f4 0x140aae120
 namespace ns_BSTCachedCalculation_lambda_a6bc90c3_operator_call {
@@ -4417,12 +4413,10 @@ void Object::BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_CurrentR
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_CurrentRadiationSourceCount
 
 // @f4 0x140aaee90
-namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_104_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_float_BSTSmallArrayHeapAllocator_104_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_104_DestructItems
 
 // @f4 0x140aaeea0
 namespace ns_BSTArray_DestructItems_BSTEventSink_CurrentRadiationSourceCount {
@@ -4439,7 +4433,6 @@ void BSTArray_DestructItems_BSTValueRequestEvent_CurrentRadiationSourceCount()
 }
 
 // @f4 0x140aaeec0
-namespace ns_BSTArray_DestructItems_PlayerRadiationDamageData {
 
 
 struct InlineArr {
@@ -4462,7 +4455,6 @@ void BSTArray_DestructItems_PlayerRadiationDamageData(InlineArr* self, uint32_t 
         } while (--n);
     }
 }
-}   // namespace ns_BSTArray_DestructItems_PlayerRadiationDamageData
 
 // @f4 0x140aaefb0
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_CurrentRadiationSourceCount {

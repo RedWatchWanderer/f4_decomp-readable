@@ -3699,7 +3699,6 @@ EventSource::~EventSource()
 }   // namespace ns_BSTValueEventSource_IsPipboyActiveEvent_dtor
 
 // @f4 0x140c22690
-namespace ns_PipboyListeningFunctor_operator_call {
 void BSTEventSource_BSAnimationGraphEvent_RegisterSink(void* c, void* v);
 void BSTEventSource_BSAnimationGraphEvent_UnregisterSink(void* c, void* v);
 struct SubCollection { char entries[0x18]; };
@@ -3716,7 +3715,6 @@ int PipboyListeningFunctor_operator_call(Owner* self, Update* update)
     self->pending = false;
     return 1;
 }
-}   // namespace ns_PipboyListeningFunctor_operator_call
 
 // @f4 0x140c22730
 namespace ns_BSTEventSink_scalar_deleting_dtor_IsPipboyActiveEvent {

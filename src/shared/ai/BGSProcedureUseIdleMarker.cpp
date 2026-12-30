@@ -2278,7 +2278,6 @@ void BSTArray_TESIdleForm_BSScrapArrayAllocator_DestructItems()
 }
 
 // @f4 0x14070b6b0
-namespace ns_BGSIdleCollection_GetDoOnce {
 struct BGSIdleCollection
 {
     uint32_t BGSIdleCollection_GetDoOnce() const;
@@ -2293,7 +2292,6 @@ uint32_t BGSIdleCollection::BGSIdleCollection_GetDoOnce() const
 {
     return flag;
 }
-}   // namespace ns_BGSIdleCollection_GetDoOnce
 
 // @f4 0x14070b6c0
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureUseIdleMarkerParamTypes {

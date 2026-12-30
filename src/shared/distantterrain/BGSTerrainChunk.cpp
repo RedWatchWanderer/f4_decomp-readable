@@ -1983,7 +1983,6 @@ unsigned int BGSTerrainChunk::GetManagerChunkCount(BGSTerrainManager* apManager)
 }   // namespace ns_BGSTerrainChunk_GetManagerChunkCount
 
 // @f4 0x1407b9c30
-namespace ns_BGSTerrainChunk_Hide {
 
 extern "C" void BGSTerrainChunk_Hide(BGSTerrainChunk* self)
 {
@@ -2000,7 +1999,6 @@ extern "C" void BGSTerrainChunk_Hide(BGSTerrainChunk* self)
         reinterpret_cast<Fn>(vt[0x168 / 8])(q, true);
     }
 }
-}   // namespace ns_BGSTerrainChunk_Hide
 
 // @f4 0x1407b9c80
 namespace ns_BGSTerrainChunk_Show {

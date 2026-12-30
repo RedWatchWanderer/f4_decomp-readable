@@ -9806,7 +9806,6 @@ void BSTScatterTableKernel_ConstructEntry_SpecialRefMetaData(Target* object, uin
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_SpecialRefMetaData
 
 // @f4 0x1403899b0
-namespace ns_BSTScatterTableKernel_ConstructEntry_BSPointerHandle_TESObjectREFR {
 struct PairEntry
 {
     uint32_t first;
@@ -9822,7 +9821,6 @@ void BSTScatterTableKernel_ConstructEntry_BSPointerHandle_TESObjectREFR(PairEntr
     dest->second = *srcSecond;
     dest->data = data;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSPointerHandle_TESObjectREFR
 
 // @f4 0x1403899d0
 namespace ns_ConcreteFormFactory_BGSLocation_107_Create {
@@ -10654,7 +10652,6 @@ OBJECT_CATEGORY_TYPE GetBGSLocationFactoryObjectCategory(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSLocation_107_71_7_GetObjectCategory
 
 // @f4 0x14038a360
-namespace ns_ConcreteObjectFormFactory_BGSLocation_107_71_7_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -10663,7 +10660,6 @@ struct UnkObject {
 void* ConcreteObjectFormFactory_BGSLocation_107_71_7_GetObjectName(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSLocation_107_71_7_GetObjectName
 
 // @f4 0x14038a370
 namespace ns_ConcreteObjectFormFactory_BGSLocation_107_71_7_GetObjectType {

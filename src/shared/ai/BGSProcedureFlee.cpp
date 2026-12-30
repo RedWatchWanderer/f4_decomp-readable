@@ -3901,7 +3901,6 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureFleeParamTypes_QTypeS()
 }   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureFleeParamTypes_QTypeS
 
 // @f4 0x1406d8690
-namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestFlee_Release {
 struct PathingRequestFlee
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -3914,7 +3913,6 @@ void BSTSmartPointerIntrusiveRefCount_PathingRequestFlee_Release(PathingRequestF
 	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
 		apObject->Dtor(1);
 }
-}   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestFlee_Release
 
 // @f4 0x1406d86b0
 namespace ns_NiPointer_BSPathingAvoidNodeArray_Release {

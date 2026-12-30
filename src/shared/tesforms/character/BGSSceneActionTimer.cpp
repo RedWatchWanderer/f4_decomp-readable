@@ -950,7 +950,6 @@ void BGSSceneActionTimer_ScriptCallback(void* key, uint32_t typeId)
 }   // namespace ns_BGSSceneActionTimer_ScriptCallback
 
 // @f4 0x14059d620
-namespace ns_BGSSceneActionTimer_lambda_ca60abbb_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -970,7 +969,6 @@ int BGSSceneActionTimer_lambda_ca60abbb_operator_call(void* self, Closable21e* t
     }
     return 1;
 }
-}   // namespace ns_BGSSceneActionTimer_lambda_ca60abbb_operator_call
 
 // @f4 0x14059d650
 namespace ns_BGSSceneActionTimer_lambda_ca60abbb_helper_func_cdecl {
@@ -1134,7 +1132,6 @@ uint32_t BSCRC32_CRC_BGSSceneActionTimer_BSIntToType(Key** key, int flags, Conte
 }   // namespace ns_BSCRC32_CRC_BGSSceneActionTimer_BSIntToType
 
 // @f4 0x14059d920
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionTimer {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -1183,7 +1180,6 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionTimer
 
 // @f4 0x14059d9f0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSSceneActionTimer_ushort_BGSSceneActionTimer {
@@ -1817,7 +1813,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSSceneActionTimer(void*, void* bl
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSceneActionTimer
 
 // @f4 0x14059e3d0
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSSceneActionTimer_ushort_BGSSceneActionTimer_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -1858,7 +1853,6 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSSceneAction
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSSceneActionTimer_ushort_BGSSceneActionTimer_2
 
 // @f4 0x14059e430
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSSceneActionTimer {
@@ -2135,7 +2129,6 @@ float BGSSceneActionTimer::QSeconds()
 }   // namespace ns_BGSSceneActionTimer_QSeconds
 
 // @f4 0x14059e6d0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSSceneActionTimer {
 extern void* BSTScatterTableKernel_deadbeef_BGSSceneActionTimer;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x143714ad0.
@@ -2143,7 +2136,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSSceneActionTimer()
 {
     return &BSTScatterTableKernel_deadbeef_BGSSceneActionTimer;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSSceneActionTimer
 
 // @f4 0x14059e6e0
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSSceneActionTimer {

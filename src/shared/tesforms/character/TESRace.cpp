@@ -5369,7 +5369,6 @@ int TESRace_lambda_3c743d7c_operator_call(void* self, Closable21e* target)
 }   // namespace ns_TESRace_lambda_3c743d7c_operator_call
 
 // @f4 0x140607ef0
-namespace ns_TESRace_lambda_3c743d7c_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct BGSBaseAlias {
     virtual void open();
@@ -5389,7 +5388,6 @@ int TESRace_lambda_3c743d7c_helper_func_cdecl(BGSBaseAlias* self)
     }
     return 1;
 }
-}   // namespace ns_TESRace_lambda_3c743d7c_helper_func_cdecl
 
 // @f4 0x140607fb0
 namespace ns_TESRace_lambda_883289dd_operator_call {
@@ -6375,7 +6373,6 @@ void Array::ForEachRemovable(Ctx* ctx, bool fastRemove) {
 }   // namespace ns_BSTArray_ConditionalRemove_BGSCharacterMorph
 
 // @f4 0x140609630
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESRace {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -6424,7 +6421,6 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESRace
 
 // @f4 0x140609870
 namespace ns_BSTArray_ConstructItems_BGSCharacterMorph {
@@ -12133,7 +12129,6 @@ void BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_Clear(int64_t *self
 }   // namespace ns_BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_Clear
 
 // @f4 0x14060ec60
-namespace ns_LoadedSubGraphData_Clear {
 extern "C" {
 void __fastcall BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 void __fastcall BSScrapArrayAllocator_Deallocate(void* alloc);
@@ -12217,7 +12212,6 @@ void ArenaOwner::ResetOwner() {
     BSFixedString_operator_shl(&label, str_empty);
     arena.ClearAll();
 }
-}   // namespace ns_LoadedSubGraphData_Clear
 
 // @f4 0x14060edf0
 namespace ns_BSTScatterTableKernel_ConstructEntry_BONE_MODIFIER_MIN_MAX {
@@ -13060,13 +13054,11 @@ uint8_t BGSBodyPart_GetOnCrippleGenericDebrisCount(void* object)
 }   // namespace ns_BGSBodyPart_GetOnCrippleGenericDebrisCount
 
 // @f4 0x14060f800
-namespace ns_BGSBodyPart_GetOnCrippleGenericDebrisScale {
 // src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0xC8.
 float BGSBodyPart_GetOnCrippleGenericDebrisScale(void* object)
 {
     return *reinterpret_cast<float*>(static_cast<char*>(object) + 0xC8);
 }
-}   // namespace ns_BGSBodyPart_GetOnCrippleGenericDebrisScale
 
 // @f4 0x14060f810
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
@@ -13453,10 +13445,8 @@ int Slider::QID() { return uiUniqueID; }
 }   // namespace ns_BGSCharacterMorph_Slider_QID
 
 // @f4 0x14060fcc0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_Slider {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_QKey_Slider(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_Slider
 
 // @f4 0x14060fcd0
 namespace ns_BSTScatterTableDefaultKVStorage_TESRace_IDLE_CHATTER_VALUE_QKey {
@@ -13477,10 +13467,8 @@ void* BSTScatterTableEntry_QKey_Slider(void* self) { return self; }
 }   // namespace ns_BSTScatterTableEntry_QKey_Slider
 
 // @f4 0x14060fd00
-namespace ns_BSTScatterTableEntry_QKey_TESRace {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_TESRace(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_TESRace
 
 // @f4 0x14060fd10
 namespace ns_BSTScatterTableEntry_QKey_BONE_MODIFIER_MIN_MAX {
@@ -14243,7 +14231,6 @@ void BSTArray_BGSTextureSet_BSTArrayHeapAllocator_Remove(void* storage, uint32_t
 }   // namespace ns_BSTArray_BGSTextureSet_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1406104e0
-namespace ns_BSTArray_BGSCharacterMorph_FacialBoneRegion_BSTArrayHeapAllocator_Remove {
 void BSTArray_BGSCharacterMorph_FacialBoneRegion_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -14261,7 +14248,6 @@ void BSTArray_BGSCharacterMorph_FacialBoneRegion_BSTArrayHeapAllocator_Remove(vo
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BGSCharacterMorph_FacialBoneRegion_BSTArrayHeapAllocator_Remove
 
 // @f4 0x140610540
 namespace ns_BSTArray_TESNPC_BSTArrayHeapAllocator_Remove {
@@ -14955,14 +14941,12 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESRa
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESRace
 
 // @f4 0x1429d7990
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESRace {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESRace(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESRace
 
 // @f4 0x1429d79a0
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRace;

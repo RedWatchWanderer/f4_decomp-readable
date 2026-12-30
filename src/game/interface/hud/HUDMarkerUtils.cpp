@@ -369,7 +369,6 @@ void CalculateCompassMarkersFunctor::ClearParamList()
 }
 
 // @f4 0x140a3c9d0
-namespace ns_HUDMarkerUtils_lambda_ac010ba8_operator_call {
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
 class SlotSixObject {
 public:
@@ -395,10 +394,8 @@ uint32_t SlotSixVisitor::HUDMarkerUtils_lambda_ac010ba8_operator_call(SlotSixObj
     }
     return 1;
 }
-}   // namespace ns_HUDMarkerUtils_lambda_ac010ba8_operator_call
 
 // @f4 0x140a3ca00
-namespace ns_HUDMarkerUtils_lambda_ac010ba8_helper_func_cdecl {
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
@@ -409,7 +406,6 @@ uint32_t HUDMarkerUtils_lambda_ac010ba8_helper_func_cdecl(BGSBaseAlias* object)
     }
     return 1;
 }
-}   // namespace ns_HUDMarkerUtils_lambda_ac010ba8_helper_func_cdecl
 
 // @f4 0x140a3cd00
 namespace ns_HUDMarkerUtils_lambda_67e68ebd_operator_call {

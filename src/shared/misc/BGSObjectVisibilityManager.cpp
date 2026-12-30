@@ -2413,7 +2413,6 @@ void* Box::QCenter() {
 }   // namespace ns_CombatMathUtilities_Box_QCenter
 
 // @f4 0x1401bb250
-namespace ns_CombatMathUtilities_Shape_QID {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Shape {
     uint16_t usID;
@@ -2422,7 +2421,6 @@ struct Shape {
 
 // Reads the value through argument 1.
 uint16_t Shape::QID() { return usID; }
-}   // namespace ns_CombatMathUtilities_Shape_QID
 
 // @f4 0x1401bb260
 // src: REASONED copies one 32-bit value and returns the destination.

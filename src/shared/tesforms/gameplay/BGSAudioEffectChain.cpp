@@ -1399,7 +1399,6 @@ void BSTScatterTableKernel_NoOpFunctor_BSIAudioEffectParameters()
 }
 
 // @f4 0x1402cb110
-namespace ns_BSMemStorage_QBuffer {
 struct BSMemStorage
 {
     uint8_t unk00[0x30];
@@ -1412,7 +1411,6 @@ uint64_t BSMemStorage::QBuffer() const
 {
     return pBuffer;
 }
-}   // namespace ns_BSMemStorage_QBuffer
 
 // @f4 0x1402cb120
 namespace ns_BSTSingletonImplicit_QInstance_BSIAudioEffectParameters {

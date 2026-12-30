@@ -525,7 +525,6 @@ void BSThreadStages_lambda_d32747a9_helper_func_cdecl(const Owner* owner)
 }   // namespace ns_BSThreadStages_lambda_d32747a9_helper_func_cdecl
 
 // @f4 0x141b636a0
-namespace ns_BSThreadStages_ForEach_void_cdecl_void {
 struct Container {
     void** data;
     uint32_t size;
@@ -541,7 +540,6 @@ extern "C" void BSThreadStages_ForEach_void_cdecl_void(Container* self, void (*f
         } while (i < self->size);
     }
 }
-}   // namespace ns_BSThreadStages_ForEach_void_cdecl_void
 
 // @f4 0x141b636e0
 namespace ns_BSThreadStagesManager_ForEach_lambda_89f1a5d9 {

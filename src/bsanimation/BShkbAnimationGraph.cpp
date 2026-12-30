@@ -10665,7 +10665,6 @@ void hkDeallocateStack<hkbGeneratorOutputUtils::TrackInfo>(hkbGeneratorOutputUti
 }   // namespace ns_hkDeallocateStack_hkbGeneratorOutputUtils_TrackInfo
 
 // @f4 0x14162f790
-namespace ns_AutoRegisterFactory_ctor_BShkbAnimationGraphLoadScrapper {
 // The factory vtable this constructor installs; src: RTTI vtable symbol
 // ??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@V?$CombatInventoryItemMagicT@VCombatInventoryItemStaff@@VCombatMagicCasterCloak@@@@VCombatObjectBase@@@@V?$BSTCreateFactoryManager@IVCombatObjectBase@@$0CAA@@@@@6B@
 extern void *AutoRegisterFactory_vftable_BShkbAnimationGraphLoadScrapper;
@@ -10693,7 +10692,6 @@ void *AutoRegisterFactory_ctor_BShkbAnimationGraphLoadScrapper(RegisterObject *s
 
     return self;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_BShkbAnimationGraphLoadScrapper
 
 // @f4 0x14162f7e0
 namespace ns_BSScrapArray_BShkbUtils_SavedActiveTransitionInfo_ctor {
@@ -15183,9 +15181,7 @@ hkRefPtrWithValue::hkRefPtrWithValue(const hkRefPtrWithValue& other) : object(ot
 }   // namespace ns_hkaSkeleton_LocalFrameOnBone_ctor
 
 // @f4 0x1416339d0
-namespace ns_NonTransControllerSyncFunctor_ctor {
 void* NonTransControllerSyncFunctor_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_NonTransControllerSyncFunctor_ctor
 
 // @f4 0x1416339e0
 namespace ns_NonTransControllerTargetFinder_ctor {

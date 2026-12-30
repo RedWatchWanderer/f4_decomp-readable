@@ -10213,12 +10213,10 @@ void** BSTList_Begin(const Holder* holder, void** result)
 }   // namespace ns_BSTList_Begin
 
 // @f4 0x141d34870
-namespace ns_BSTAtomicValue_int_CAS {
 // src: REASONED conditionally replaces the shared 32-bit value and returns its previous value.
 long CompareExchangeAgainstValue(volatile long* target, long expected, long replacement) {
     return _InterlockedCompareExchange(target, replacement, expected);
 }
-}   // namespace ns_BSTAtomicValue_int_CAS
 
 // @f4 0x141d34880
 namespace ns_BSTArray_Clear_CubeMapRenderTargetProperties {

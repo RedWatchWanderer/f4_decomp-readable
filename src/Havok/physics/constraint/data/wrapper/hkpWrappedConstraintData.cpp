@@ -126,7 +126,6 @@ void hkpWrappedConstraintData_getConstraintInfo(hkpWrappedConstraintData* apArg1
 }   // namespace ns_hkpWrappedConstraintData_getConstraintInfo
 
 // @f4 0x1419c8b20
-namespace ns_hkpWrappedConstraintData_isValid {
 struct Object;
 struct Object2;
 
@@ -153,7 +152,6 @@ void* hkpWrappedConstraintData_isValid(Object* apArg1, void* apArg2)
     apArg1->m18->vf6(apArg2);
     return apArg2;
 }
-}   // namespace ns_hkpWrappedConstraintData_isValid
 
 // @f4 0x1419c8b50
 namespace ns_hkpWrappedConstraintData_getRuntimeInfo {

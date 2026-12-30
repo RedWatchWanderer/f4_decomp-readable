@@ -268,7 +268,6 @@ void* MovementAgentActorAvoider_GetPathManagerAgentType()
 }   // namespace ns_MovementAgentActorAvoider_GetPathManagerAgentType
 
 // @f4 0x142543fb0
-namespace ns_MovementAgentActorAvoider_UpdateSmallDelta {
 struct Owner {
     virtual void Unused0();
     virtual void Unused1();
@@ -310,7 +309,6 @@ void MovementAgentActorAvoider_UpdateSmallDelta(char* base, void* unused, char* 
         reinterpret_cast<Avoider*>(base + 0x10)->Update(*reinterpret_cast<void**>(context + 0x50));
     }
 }
-}   // namespace ns_MovementAgentActorAvoider_UpdateSmallDelta
 
 // @f4 0x142544000
 class MovementAgentActorAvoider;

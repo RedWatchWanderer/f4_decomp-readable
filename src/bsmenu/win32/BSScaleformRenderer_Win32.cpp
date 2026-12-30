@@ -827,7 +827,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_TextureManager_ctor(Object*
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextureManager_ctor
 
 // @f4 0x14204e030
-namespace ns_BSScaleformTextureManager_ctor {
 struct BSScaleformTextureManager;
 
 struct BSScaleformTextureManager
@@ -848,7 +847,6 @@ BSScaleformTextureManager* BSScaleformTextureManager_ctor(BSScaleformTextureMana
 	apThis->pVtable10 = BSScaleformTextureManager_vftable_ImageUpdateSync;
 	return apThis;
 }
-}   // namespace ns_BSScaleformTextureManager_ctor
 
 // @f4 0x14204e110
 namespace ns_Scaleform_Render_D3D1x_MappedTexture_ctor {
@@ -1004,7 +1002,6 @@ MappedTextureBase::MappedTextureBase()
 }   // namespace ns_Scaleform_Render_MappedTextureBase_ctor
 
 // @f4 0x14204e250
-namespace ns_Scaleform_Render_MeshCacheParams_ctor {
 struct MeshCacheParams
 {
 	unsigned __int64 MemReserve;
@@ -1036,7 +1033,6 @@ MeshCacheParams* Scaleform_Render_MeshCacheParams_ctor(MeshCacheParams* apThis)
 	apThis->MaxIndicesInBatch = 0x1800;
 	return apThis;
 }
-}   // namespace ns_Scaleform_Render_MeshCacheParams_ctor
 
 // @f4 0x14204e2b0
 namespace ns_Scaleform_Render_D3D1x_RenderTargetData_ctor {

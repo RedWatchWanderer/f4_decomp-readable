@@ -238,7 +238,6 @@ int64_t FILEFile::Scaleform_FILEFile_BytesAvailable()
 }   // namespace ns_Scaleform_FILEFile_BytesAvailable
 
 // @f4 0x14241c290
-namespace ns_Scaleform_FILEFile_ChangeSize {
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20;
@@ -252,7 +251,6 @@ bool SetRecordState1003(Record* record)
     record->state = 0x1003;
     return false;
 }
-}   // namespace ns_Scaleform_FILEFile_ChangeSize
 
 // @f4 0x14241c2a0
 namespace ns_Scaleform_FILEFile_Close {

@@ -1310,7 +1310,6 @@ int BGSMotorAction_Action_Attach(__int64 obj, __int64 value)
 
 // @f4 0x14005ab30
 #pragma push_macro("InitActionI_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSMotorAction_FanMotor_InitActionI_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef InitActionI_DESTRUCTOR_DECLARED
@@ -1321,7 +1320,6 @@ void BSTDerivedCreator_BGSMotorAction_FanMotor_InitActionI_Destroy(void*, InitAc
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSMotorAction_FanMotor_InitActionI_Destroy
 #pragma pop_macro("InitActionI_DESTRUCTOR_DECLARED")
 
 // @f4 0x14005ab50
@@ -2033,13 +2031,11 @@ void SimdVector::SetSelect(const SimdVector& mask, const SimdVector& trueValue, 
 }
 
 // @f4 0x14005b700
-namespace ns_hkRefPtr_BGSMotorAction_Action_val {
 // Returns the pointer held at the start of the object.
 void* hkRefPtr_BGSMotorAction_Action_val(void** object)
 {
     return *object;
 }
-}   // namespace ns_hkRefPtr_BGSMotorAction_Action_val
 
 // @f4 0x14005b710
 // Reads the 32-bit value stored at the address passed in.

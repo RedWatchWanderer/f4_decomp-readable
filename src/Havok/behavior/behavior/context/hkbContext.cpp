@@ -931,7 +931,6 @@ extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEvent(void* self, uint32_
 }   // namespace ns_hkbEventQueue_enqueueWithInternalId_hkbEvent
 
 // @f4 0x141720df0
-namespace ns_hkPointerMap_hkbNode_int_hkContainerHeapAllocator_hasKey {
 int hkMapBase_findKey_uint64(void* object, long long key);
 
 struct Object {
@@ -945,7 +944,6 @@ bool* hkPointerMap_hkbNode_int_hkContainerHeapAllocator_hasKey(Object* object, b
     *result = hkMapBase_findKey_uint64(object, key) <= object->limit;
     return result;
 }
-}   // namespace ns_hkPointerMap_hkbNode_int_hkContainerHeapAllocator_hasKey
 
 // @f4 0x141720e60
 namespace ns_hkArray_hkbSharedEventQueue_QueueEntry_hkContainerHeapAllocator_pushBack {

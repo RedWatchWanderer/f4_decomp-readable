@@ -1169,7 +1169,6 @@ int ExtraDataObjects_lambda_62d0652d_operator_call(void* self, Closable21e* targ
 }   // namespace ns_ExtraDataObjects_lambda_62d0652d_operator_call
 
 // @f4 0x1400c94f0
-namespace ns_ExtraDataObjects_lambda_62d0652d_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct BGSBaseAlias {
     virtual void open();
@@ -1189,7 +1188,6 @@ int ExtraDataObjects_lambda_62d0652d_helper_func_cdecl(BGSBaseAlias* self)
     }
     return 1;
 }
-}   // namespace ns_ExtraDataObjects_lambda_62d0652d_helper_func_cdecl
 
 // @f4 0x1400c9530
 namespace ns_ExtraDataObjects_lambda_2cd2a253_operator_call {
@@ -1756,13 +1754,11 @@ int ExtraDataObjects_lambda_d2bf2f59_operator_call(void* a, void* p) {
 }   // namespace ns_ExtraDataObjects_lambda_d2bf2f59_operator_call
 
 // @f4 0x1400c9fc0
-namespace ns_ExtraDataObjects_lambda_d2bf2f59_helper_func_cdecl {
 int ExtraDataObjects_lambda_d2bf2f59_helper_func_cdecl(void* p) {
     void** vt = *(void***)p;
     ((void(*)(void*, int))vt[52])(p, 0);
     return 0;
 }
-}   // namespace ns_ExtraDataObjects_lambda_d2bf2f59_helper_func_cdecl
 
 // @f4 0x1400ca4e0
 namespace ns_ExtraDataObjects_lambda_3072b2c4_operator_call {
@@ -3320,7 +3316,6 @@ bool AreUInt32ArraysEqual(const BSTArrayHeapAllocator* left,
 }
 
 // @f4 0x1400cc000
-namespace ns_CompareArrays_ExtraDataObjects {
 // src: reasoned name
 bool EqualUInt32Arrays(const BSTArrayHeapAllocator* left, const BSTArrayHeapAllocator* right)
 {
@@ -3337,7 +3332,6 @@ bool EqualUInt32Arrays(const BSTArrayHeapAllocator* left, const BSTArrayHeapAllo
 
     return equal;
 }
-}   // namespace ns_CompareArrays_ExtraDataObjects
 
 // @f4 0x1400cc060
 namespace ns_CompareArrays_BGSObjectInstance_ArrayEqualFunctor {
@@ -5409,7 +5403,6 @@ bool BSTScatterTableKernel_GetAt_ExtraDataObjects_2(HashMapCtl* map, BucketNode*
 }   // namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_2
 
 // @f4 0x1400ceae0
-namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_3 {
 
 struct HashTableHeader
 {
@@ -5439,7 +5432,6 @@ bool BSTScatterTableKernel_GetAt_ExtraDataObjects_3(HashTableHeader* table, Hash
     }
     return found ? true : false;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_3
 
 // @f4 0x1400ceb50
 namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_4 {
@@ -10099,7 +10091,6 @@ void ExtraOcclusionShape_dtor(char* self)
 }   // namespace ns_ExtraOcclusionShape_dtor
 
 // @f4 0x1400d3f10
-namespace ns_ExtraPortal_dtor {
 struct R { void* vt; long refs; };
 void ExtraPortal_dtor(char* self)
 {
@@ -10112,7 +10103,6 @@ void ExtraPortal_dtor(char* self)
     }
     ((BSExtraData*)self)->BSExtraData::BSExtraData();
 }
-}   // namespace ns_ExtraPortal_dtor
 
 // @f4 0x1400d3f50
 namespace ns_ExtraPromotedRef_dtor {
@@ -10686,10 +10676,8 @@ const char* BaseNameString::GetBaseName(const char* key) const
 }   // namespace ns_BaseNameParserFunc_operator_call
 
 // @f4 0x1400d51d0
-namespace ns_DataItemTraversalFunctor_operator_call {
 extern "C" void ExtraAttachedArrows3D_DataItem_FinishLoadGame(void* a, void* b);
 int DataItemTraversalFunctor_operator_call(void** self, void* p) { ExtraAttachedArrows3D_DataItem_FinishLoadGame(p, *self); return 1; }
-}   // namespace ns_DataItemTraversalFunctor_operator_call
 
 // @f4 0x1400d5370
 namespace ns_BSSimpleList_SayOnceTopicInfos_scalar_deleting_dtor {

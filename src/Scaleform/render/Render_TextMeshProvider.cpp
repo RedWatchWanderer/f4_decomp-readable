@@ -1660,7 +1660,6 @@ void* Scaleform_ArrayDataBase_GetCapacity_TextMeshLayer(UnkObject* self) {
 }   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_TextMeshLayer
 
 // @f4 0x14246b770
-namespace ns_Scaleform_Render_TextLayout_GetClipBox {
 struct TextLayout {
     uint64_t unk00;
     uint64_t unk08;
@@ -1681,7 +1680,6 @@ struct TextLayout {
 void* TextLayout::GetClipBox() {
     return &unk60;
 }
-}   // namespace ns_Scaleform_Render_TextLayout_GetClipBox
 
 // @f4 0x14246b780
 

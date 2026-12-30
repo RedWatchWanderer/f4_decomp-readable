@@ -1556,13 +1556,11 @@ void BGSShaderParticleGeometryData_InitItemImpl(void* context)
 }
 
 // @f4 0x140390930
-namespace ns_BGSShaderParticleGeometryData_IsFloatData {
 // True for kinds 0 to 6 and for kind 11.
 bool BGSShaderParticleGeometryData_IsFloatData(uint32_t kind)
 {
     return kind <= 6 || kind == 11;
 }
-}   // namespace ns_BGSShaderParticleGeometryData_IsFloatData
 
 // @f4 0x140390940
 // Reasoned: whether a value is in 7..10.
@@ -1666,12 +1664,10 @@ float BSParticleShaderCubeEmitter_QRotation(const void* self)
 }
 
 // @f4 0x1403909e0
-namespace ns_BSParticleShaderCubeEmitter_QRotationVelocity {
 float BSParticleShaderCubeEmitter_QRotationVelocity(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xf5c);
 }
-}   // namespace ns_BSParticleShaderCubeEmitter_QRotationVelocity
 
 // @f4 0x1403909f0
 namespace ns_BSParticleShaderCubeEmitter_QWindVelocity {
@@ -1802,12 +1798,10 @@ void BSParticleShaderCubeEmitter_SetRotation(void* self, float value)
 }
 
 // @f4 0x140390b40
-namespace ns_BSParticleShaderCubeEmitter_SetRotationVelocity {
 void BSParticleShaderCubeEmitter_SetRotationVelocity(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xf5c) = value;
 }
-}   // namespace ns_BSParticleShaderCubeEmitter_SetRotationVelocity
 
 // @f4 0x140390b50
 namespace ns_BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_SetSize {

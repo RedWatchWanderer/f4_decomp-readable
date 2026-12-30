@@ -11462,7 +11462,6 @@ int VisitedArray3f000::BSTArray_BSFixedString_BSScrapArrayAllocator_ForEach_lamb
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_ForEach_lambda_636aa026
 
 // @f4 0x14053f070
-namespace ns_BSTArray_ForEach_lambda_f10b8861 {
 int TESScriptFunctions_Console_lambda_f10b8861_operator_call(void* visitor, void* item);
 
 struct ItemList
@@ -11490,7 +11489,6 @@ int BSTArray_ForEach_lambda_f10b8861(ItemList* list, void* visitor)
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_f10b8861
 
 // @f4 0x14053f0e0
 namespace ns_BSTArray_ForEach_PrintPapyrusObjectsOnMagicEffectToConsole {

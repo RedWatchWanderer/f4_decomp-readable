@@ -2556,7 +2556,6 @@ int BGSEntryPointFunctionData_CheckConvert(const BGSEntryPointFunctionData*)
 }   // namespace ns_BGSEntryPointFunctionData_CheckConvert
 
 // @f4 0x140563820
-namespace ns_BGSEntryPointPerkEntry_GetEntryPoint {
 struct BGSEntryPointPerkEntry {
     uint64_t unk00;
     uint64_t unk08;
@@ -2567,7 +2566,6 @@ struct BGSEntryPointPerkEntry {
 unsigned int BGSEntryPointPerkEntry::GetEntryPoint() {
     return Data_cEntryPoint;
 }
-}   // namespace ns_BGSEntryPointPerkEntry_GetEntryPoint
 
 // @f4 0x140563830
 namespace ns_BGSEntryPointFunctionDataLeveledList_GetLeveledList {

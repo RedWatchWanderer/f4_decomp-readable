@@ -211,7 +211,6 @@ void AddCellGrassTask_Run(AddCellGrassTask* apThis)
 }   // namespace ns_AddCellGrassTask_Run
 
 // @f4 0x1400f46d0
-namespace ns_LoadingStatusChanged_UnregisterForEvent {
 struct Object;
 struct Owner;
 Owner* LoadingStatusChanged_QEventSource(Object* object);
@@ -222,7 +221,6 @@ void LoadingStatusChanged_UnregisterForEvent(Object* object)
 {
     BSTEventSource_LoadingStatusChanged_Event_UnregisterSink(LoadingStatusChanged_QEventSource(object), object);
 }
-}   // namespace ns_LoadingStatusChanged_UnregisterForEvent
 
 // @f4 0x1401082e0
 struct Target;

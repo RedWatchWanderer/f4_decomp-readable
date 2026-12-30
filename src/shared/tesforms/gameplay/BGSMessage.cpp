@@ -63,7 +63,6 @@ int BGSMessage_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused,
 }
 
 // @f4 0x1404b4db0
-namespace ns_BGSMessage_lambda_8070c6ed_operator_call {
 // BGSMessage_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -93,7 +92,6 @@ uint32_t Callback::BGSMessage_lambda_8070c6ed_operator_call(void* a_key, Item* a
     }
     return 1;
 }
-}   // namespace ns_BGSMessage_lambda_8070c6ed_operator_call
 
 // @f4 0x1404b4df0
 namespace ns_BGSMessage_ctor {
@@ -1292,10 +1290,8 @@ void* ConcreteFormFactory_BGSMessage_108_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_BGSMessage_108_GetFormName
 
 // @f4 0x1404b6590
-namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_GetItem {
 // Returns the object itself.
 void* BSSimpleList_MESSAGEBOX_BUTTON_GetItem(void* self) { return self; }
-}   // namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_GetItem
 
 // @f4 0x1404b65a0
 namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_GetNext {

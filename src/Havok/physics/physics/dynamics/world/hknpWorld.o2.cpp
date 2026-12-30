@@ -239,7 +239,6 @@ void RefCountedHandle::hkRefPtr_hknpBodyQualityLibrary_setAndDontIncrementRefCou
 }   // namespace ns_hkRefPtr_hknpBodyQualityLibrary_setAndDontIncrementRefCount
 
 // @f4 0x1414d49d0
-namespace ns_hkRefPtr_hknpMaterialLibrary_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hknpMaterialLibrary
@@ -278,10 +277,8 @@ void hkRefPtr_hknpMaterialLibrary_setAndDontIncrementRefCount(hknpMaterialLibrar
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hknpMaterialLibrary_setAndDontIncrementRefCount
 
 // @f4 0x1414d4a40
-namespace ns_hkRefPtr_hknpMotionPropertiesLibrary_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hknpMotionPropertiesLibrary
@@ -320,7 +317,6 @@ void hkRefPtr_hknpMotionPropertiesLibrary_setAndDontIncrementRefCount(hknpMotion
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hknpMotionPropertiesLibrary_setAndDontIncrementRefCount
 
 // @f4 0x1414d4ae0
 namespace ns_hkArray_hknpDeactivationState_hkContainerHeapAllocator_setSize {

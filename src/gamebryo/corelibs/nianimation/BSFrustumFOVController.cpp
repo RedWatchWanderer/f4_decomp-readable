@@ -15,7 +15,6 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x141c4a720
-namespace ns_BSFrustumFOVController_CreateClone {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -58,7 +57,6 @@ void* CreateGuardedProperty(void* self, void* arg) {
     NiFloatInterpController_CopyMembers(self, obj, arg);
     return obj;
 }
-}   // namespace ns_BSFrustumFOVController_CreateClone
 
 // @f4 0x141c4a800
 // src: PC_PDB_2019 0x141c4a800

@@ -2834,10 +2834,8 @@ void BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_uint_BSPointerHandl
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_uint_BSPointerHandle_TESObjectREFR
 
 // @f4 0x14037ce60
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSPointerHandle_BSUntypedPointerHandle {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_QKey_BSPointerHandle_BSUntypedPointerHandle(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSPointerHandle_BSUntypedPointerHandle
 
 // @f4 0x14037ce70
 // Returns the object itself.

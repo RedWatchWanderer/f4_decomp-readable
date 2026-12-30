@@ -208,7 +208,6 @@ void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyReturnT
 }   // namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyReturnToCombatArea
 
 // @f4 0x14117c4d0
-namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_GetAt {
 
 // src: reasoned layout from this function: an array (its data first)
 struct IndexedEntryArray {
@@ -220,7 +219,6 @@ CombatUnreachableTarget* BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_
 {
     return &array->data[index];
 }
-}   // namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_GetAt
 
 // @f4 0x14117c4e0
 namespace ns_BSTHashMapBase_GetAt_Actor_AITimeStamp {

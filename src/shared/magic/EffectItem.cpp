@@ -705,7 +705,6 @@ const void* Effect::GetBaseEffectNameStorage() const
 }   // namespace ns_EffectItem_GetEffectName
 
 // @f4 0x14006d350
-namespace ns_EffectItem_GetScript {
 extern "C" uint32_t EffectArchetypes_GetAssociatedFormType(uint32_t type);
 
 // src: reasoned name
@@ -728,7 +727,6 @@ void* GetLightBaseForm(const void* reference)
 
     return 0;
 }
-}   // namespace ns_EffectItem_GetScript
 
 // @f4 0x14006d3b0
 extern "C" {
@@ -1401,7 +1399,6 @@ LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
 }
 
 // @f4 0x14006e420
-namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_QLength {
 // A string with its length cached in 16 bits; 0xFFFF means it must be measured.
 struct CachedString {
     const char* text;
@@ -1415,7 +1412,6 @@ size_t BSStringT_char_1_DynamicMemoryManagementPol_QLength(CachedString* string)
         return (uint32_t)strlen(string->text);
     return string->length;
 }
-}   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_QLength
 
 // @f4 0x14006e450
 namespace ns_EffectSetting_QMagicItemDescription {

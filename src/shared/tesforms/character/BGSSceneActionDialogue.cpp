@@ -700,7 +700,6 @@ void BGSSceneActionDialogue::Reset(void* scene)
 }   // namespace ns_BGSSceneActionDialogue_Revert
 
 // @f4 0x14059a580
-namespace ns_BGSSceneActionDialogue_lambda_48cb9cd1_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -720,7 +719,6 @@ int BGSSceneActionDialogue_lambda_48cb9cd1_operator_call(void* self, Closable21e
     }
     return 1;
 }
-}   // namespace ns_BGSSceneActionDialogue_lambda_48cb9cd1_operator_call
 
 // @f4 0x14059a5b0
 namespace ns_BGSSceneActionDialogue_lambda_48cb9cd1_helper_func_cdecl {
@@ -1578,12 +1576,10 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSSceneActionDialogue()
 }
 
 // @f4 0x14059b250
-namespace ns_BGSSceneActionDialogue_QUseSubtype {
 uint8_t BGSSceneActionDialogue_QUseSubtype(const BGSMovableStatic* object)
 {
     return (static_cast<uint8_t>(object->formFlags >> 10) & 1) != 0;
 }
-}   // namespace ns_BGSSceneActionDialogue_QUseSubtype
 
 // @f4 0x14059b260
 namespace ns_BSTScatterTableBase_Rehash_BGSSceneActionDialogue {

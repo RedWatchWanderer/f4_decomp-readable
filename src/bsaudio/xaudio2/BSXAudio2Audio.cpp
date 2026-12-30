@@ -383,7 +383,6 @@ void BSXAudio2Audio_GetDeviceInfo()
 }   // namespace ns_BSXAudio2Audio_GetDeviceInfo
 
 // @f4 0x141af1f90
-namespace ns_BSXAudio2Audio_KillSDM {
 class Object {
 public:
     virtual void DeletingDestructor(unsigned int flags);
@@ -402,7 +401,6 @@ void BSXAudio2Audio_KillSDM()
     }
     registerBSXAudio2Audio = 0;
 }
-}   // namespace ns_BSXAudio2Audio_KillSDM
 
 // @f4 0x141af1fe0
 namespace ns_CreateGraphs {

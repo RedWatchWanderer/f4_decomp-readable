@@ -36,7 +36,6 @@
 #include "types/CombatBehaviorContextMagic.h"
 
 // @f4 0x14115e6c0
-namespace ns_CombatBehaviorMagic_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -50,10 +49,8 @@ PairB220* CombatBehaviorMagic_lambda_3763db3e_ctor(PairB220* self, void* first, 
     self->second = second;
     return self;
 }
-}   // namespace ns_CombatBehaviorMagic_lambda_3763db3e_ctor
 
 // @f4 0x14115e6e0
-namespace ns_CombatBehaviorMagic_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -76,17 +73,14 @@ bool HolderStub::CombatBehaviorMagic_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_CombatBehaviorMagic_lambda_3763db3e_operator_call
 
 // @f4 0x14115e720
-namespace ns_CombatBehaviorMagic_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CombatBehaviorMagic_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_CombatBehaviorMagic_lambda_3917b636_ctor
 
 // @f4 0x14115e730
 namespace ns_CombatBehaviorMagic_lambda_3917b636_operator_call {
@@ -3095,7 +3089,6 @@ extern "C" uint32_t CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorCon
 }   // namespace ns_CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextMagic
 
 // @f4 0x141162610
-namespace ns_CombatObjectT_Load_CombatMagicCaster {
 struct CombatFormObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -3118,7 +3111,6 @@ void CombatObjectT_Load_CombatMagicCaster(void* apThis, CombatFormObject** apOut
 			pOld->DeleteThis();
 	}
 }
-}   // namespace ns_CombatObjectT_Load_CombatMagicCaster
 
 // @f4 0x141162660
 namespace ns_CombatBehaviorContext_CombatBehaviorContextMagic_ctor {
@@ -3648,7 +3640,6 @@ void CombatStaticBlackboardMemberArray_dtor_CombatBehaviorContextMagic(Arr* self
 }   // namespace ns_CombatStaticBlackboardMemberArray_dtor_CombatBehaviorContextMagic
 
 // @f4 0x141162da0
-namespace ns_NiPointer_CombatMagicCaster_operator_assign {
 struct RefCountedObject
 {
     virtual ~RefCountedObject();
@@ -3676,7 +3667,6 @@ ObjectPointer& ObjectPointer::NiPointer_CombatMagicCaster_operator_assign(RefCou
     }
     return *this;
 }
-}   // namespace ns_NiPointer_CombatMagicCaster_operator_assign
 
 // @f4 0x141162e00
 namespace ns_CombatBehaviorTreeConditionalNode_scalar_deleting_dtor_CombatBehaviorContextMagic {
@@ -4217,7 +4207,6 @@ CombatMagicCaster* NiPointer_CombatMagicCaster_Acquire(void* context, CombatMagi
 }   // namespace ns_NiPointer_CombatMagicCaster_Acquire
 
 // @f4 0x141163460
-namespace ns_CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextMagic {
 struct Obj {
     char m_pad_0[0x20];
     char m_arr[1];
@@ -4225,7 +4214,6 @@ struct Obj {
 
 extern "C" void memset_2(void*, int, int);
 void CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextMagic(Obj* self, int a) { memset_2(self->m_arr, 0, a); }
-}   // namespace ns_CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextMagic
 
 // @f4 0x141163470
 // Does nothing (an empty override or callback).
@@ -4234,12 +4222,10 @@ void CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextMa
 }
 
 // @f4 0x141163480
-namespace ns_CombatBehaviorContext_CombatBehaviorContextMagic_Enter {
 // Does nothing (an empty override or callback).
 void CombatBehaviorContext_CombatBehaviorContextMagic_Enter()
 {
 }
-}   // namespace ns_CombatBehaviorContext_CombatBehaviorContextMagic_Enter
 
 // @f4 0x141163490
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextMagic {
@@ -5340,7 +5326,6 @@ unsigned int CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression
 }   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorContextMagic
 
 // @f4 0x141164010
-namespace ns_CombatBehaviorTreeValueNodeT_GetValue_MagicSystem_CastingType {
 struct UnknownRecord
 {
     int unk00;
@@ -5361,7 +5346,6 @@ int CombatBehaviorTreeValueNodeT_GetValue_MagicSystem(const UnknownRecord* recor
 {
     return record->unk30;
 }
-}   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_MagicSystem_CastingType
 
 // @f4 0x141164020
 namespace ns_CombatBehaviorContext_CombatBehaviorContextMagic_LoadGame {
@@ -5992,7 +5976,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMagic
 
 // @f4 0x142abe270
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorMagic {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -6000,7 +5983,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorMagic
 
 // @f4 0x142abe280
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorMagic {
@@ -6068,7 +6050,6 @@ void init_DEG_1_CombatBehaviorMagic()
 }   // namespace ns_init_DEG_1_CombatBehaviorMagic
 
 // @f4 0x142abe300
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorMagic {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorMagic[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6076,7 +6057,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorMagic()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorMagic, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorMagic
 
 // @f4 0x142abe310
 namespace ns_init_MagicTree {

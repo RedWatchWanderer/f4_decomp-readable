@@ -52,7 +52,6 @@ void* BSScript_NF_util_NativeFunctionBase_GetStateName(NativeFunctionBase* self)
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetStateName
 
 // @f4 0x14270d360
-namespace ns_BSScript_NF_util_NativeFunctionBase_GetReturnType {
 struct Object {
     char pad00[0x28];
     void* value;  // 28
@@ -64,7 +63,6 @@ void** BSScript_NF_util_NativeFunctionBase_GetReturnType(Object* object, void** 
     *result = object->value;
     return result;
 }
-}   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetReturnType
 
 // @f4 0x14270d380
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetParamCount {
@@ -201,7 +199,6 @@ IFunction::FunctionType GetFunctionType(const NativeFunctionBase*)
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetFunctionType
 
 // @f4 0x14270d3f0
-namespace ns_BSScript_NF_util_NativeFunctionBase_GetUserFlags {
 // Reads the 32-bit field at offset 0x44.
 // src: reasoned name (field getter)
 
@@ -209,7 +206,6 @@ uint32_t BSScript_NF_util_NativeFunctionBase_GetUserFlags(void* self)
 {
     return *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x44);
 }
-}   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetUserFlags
 
 // @f4 0x14270d400
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetDocString {
@@ -267,14 +263,12 @@ BSFixedString* NativeFunctionBase::GetSourceFile()
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetSourceFilename
 
 // @f4 0x14270d430
-namespace ns_BSScript_NF_util_NativeFunctionBase_TranslateIPToLineNumber {
 // Clears the output count and answers false.
 bool BSScript_NF_util_NativeFunctionBase_TranslateIPToLineNumber(void* object, void* argument, uint32_t* count)
 {
     *count = 0;
     return false;
 }
-}   // namespace ns_BSScript_NF_util_NativeFunctionBase_TranslateIPToLineNumber
 
 // @f4 0x14270d530
 namespace ns_BSScript_NF_util_NativeFunctionBase_CanBeCalledFromTasklets {
@@ -303,7 +297,6 @@ bool NativeFunctionBase::BSScript_NF_util_NativeFunctionBase_CanBeCalledFromTask
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_CanBeCalledFromTasklets
 
 // @f4 0x14270d540
-namespace ns_BSScript_NF_util_NativeFunctionBase_SetCallableFromTasklets {
 // Writes the byte field at offset 0x41.
 // src: reasoned name (field setter)
 
@@ -311,7 +304,6 @@ void BSScript_NF_util_NativeFunctionBase_SetCallableFromTasklets(void* self, boo
 {
     *(static_cast<char*>(self) + 0x41) = value;
 }
-}   // namespace ns_BSScript_NF_util_NativeFunctionBase_SetCallableFromTasklets
 
 // @f4 0x14270d970
 namespace ns_BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction {
@@ -586,7 +578,6 @@ NativeFunctionBase::~NativeFunctionBase()
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_dtor
 
 // @f4 0x14270dd00
-namespace ns_BSScript_IFunction_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -609,7 +600,6 @@ void* BSScript_IFunction_scalar_deleting_dtor(void** self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_BSScript_IFunction_scalar_deleting_dtor
 
 // @f4 0x14270dd50
 namespace ns_BSScript_NF_util_NativeFunctionBase_scalar_deleting_dtor {

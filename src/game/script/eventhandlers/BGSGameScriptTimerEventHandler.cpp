@@ -7629,7 +7629,6 @@ bool BSTPriorityQueue_Peek_BSTSmartPointer(PtrArray* array, CountedPtr* out)
 }   // namespace ns_BSTPriorityQueue_Peek_BSTSmartPointer
 
 // @f4 0x141474230
-namespace ns_BSTBinaryHeap_PeekImpl_WaitingTimer {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -7669,7 +7668,6 @@ uint8_t BSTBinaryHeap_PeekImpl_WaitingTimer(uint64_t self, uint64_t arElement)
         return 1;
     }
 }
-}   // namespace ns_BSTBinaryHeap_PeekImpl_WaitingTimer
 
 // @f4 0x141474290
 namespace ns_BSTBinaryHeap_PeekImpl_BSTSmartPointer {

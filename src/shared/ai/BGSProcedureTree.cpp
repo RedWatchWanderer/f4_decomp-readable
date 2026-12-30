@@ -953,7 +953,6 @@ bool BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_GetAllowPreferredSpeed
 }   // namespace ns_BGSProcedureTreeProcedure_GetAllowPreferredSpeed
 
 // @f4 0x140705db0
-namespace ns_BGSProcedureTreeProcedure_ReceiveVisitor {
 struct VTable {
     void (*fn00)(void*, void*);
     void (*fn08)(void*, void*);
@@ -976,7 +975,6 @@ extern "C" void BGSProcedureTreeProcedure_ReceiveVisitor(Obj* self, Obj* other)
     VTable* vt3 = other->vtable;
     vt3->fn08(other, self);
 }
-}   // namespace ns_BGSProcedureTreeProcedure_ReceiveVisitor
 
 // @f4 0x140705e00
 namespace ns_BGSProcedureTreeProcedure_GetFlagOverrides {

@@ -2891,7 +2891,6 @@ Member* hkArray_hkTrackerTypeLayout_Member_hkContainerHeapAllocator_expandOne(Lo
 }   // namespace ns_hkArray_hkTrackerTypeLayout_Member_hkContainerHeapAllocator_expandOne
 
 // @f4 0x141ac0c40
-namespace ns_hkPointerMap_hkTrackerTypeTreeNode_int_hkContainerHeapAllocator_hasKey {
 struct Object;
 struct Object2;
 
@@ -2913,7 +2912,6 @@ void* hkPointerMap_hkTrackerTypeTreeNode_int_hkContainerHeapAllocator_hasKey(Obj
     apArg2->m0 = (hkMapBase_findKey_uint64(apArg1, apArg3, apArg3) <= apArg1->mc);
     return apArg2;
 }
-}   // namespace ns_hkPointerMap_hkTrackerTypeTreeNode_int_hkContainerHeapAllocator_hasKey
 
 // @f4 0x141ac0cb0
 namespace ns_hkStorageStringMap_insert_hkTrackerLayoutHandler {

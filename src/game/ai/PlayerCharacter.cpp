@@ -233,7 +233,6 @@ int PlayerCharacter_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* un
 }
 
 // @f4 0x140e95a90
-namespace ns_PlayerCharacter_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -258,7 +257,6 @@ int PlayerCharacter_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unuse
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_PlayerCharacter_lambda_8070c6ed_operator_call
 
 // @f4 0x140e95ad0
 struct Object;

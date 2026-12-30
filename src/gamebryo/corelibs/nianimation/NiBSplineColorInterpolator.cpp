@@ -472,7 +472,6 @@ void NiBSplineColorInterpolator_dtor(void)
 }
 
 // @f4 0x141c36950
-namespace ns_NiPointer_NiBSplineData_operator_assign_NiBSplineColorInterpolator {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -506,7 +505,6 @@ RefCell42a* NiPointer_NiBSplineData_operator_assign_NiBSplineColorInterpolator(R
 
     return self;
 }
-}   // namespace ns_NiPointer_NiBSplineData_operator_assign_NiBSplineColorInterpolator
 
 // @f4 0x141c369c0
 extern int MemoryManager_Instance_uiinitFence;
@@ -547,7 +545,6 @@ const NiRTTI* NiBSplineColorInterpolator::GetRTTI() const
 }   // namespace ns_NiBSplineColorInterpolator_GetRTTI
 
 // @f4 0x141c36a40
-namespace ns_NiPointer_NiBSplineData_Release {
 // NiPointer_NiBSplineData_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
@@ -571,7 +568,6 @@ void Object::NiPointer_NiBSplineData_Release(NiBSplineData* a_object)
         a_object->DeleteThis();
     }
 }
-}   // namespace ns_NiPointer_NiBSplineData_Release
 
 // @f4 0x141c36a60
 void NiInterpolator_Update();

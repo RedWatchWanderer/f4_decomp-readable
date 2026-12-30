@@ -877,7 +877,6 @@ float BGSAudio_QPipboyRadioMinFrequency()
 }
 
 // @f4 0x14082faa0
-namespace ns_BGSAudio_QPipboyRadioMaxFrequency {
 extern float fPipboyRadioMaxFrequency_uValue_str;  // a float setting or constant
 
 // src: reasoned name (one instance of a value getter). Returns the float.
@@ -885,7 +884,6 @@ float BGSAudio_QPipboyRadioMaxFrequency()
 {
     return fPipboyRadioMaxFrequency_uValue_str;
 }
-}   // namespace ns_BGSAudio_QPipboyRadioMaxFrequency
 
 // @f4 0x14082fab0
 namespace ns_BGSAudio_QRadioStaticSound {

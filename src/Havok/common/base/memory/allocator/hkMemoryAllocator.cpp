@@ -25,7 +25,6 @@ void* hkMemoryAllocator_dtor(hkMemoryAllocator* apArg1)
 }   // namespace ns_hkMemoryAllocator_dtor
 
 // @f4 0x14174c9a0
-namespace ns_hkMemoryAllocator_bufAlloc {
 struct Object2;
 
 
@@ -39,7 +38,6 @@ void hkMemoryAllocator_bufAlloc(hkMemoryAllocator* apArg1, Object2* apArg2)
 {
     apArg1->blockAlloc(apArg2->m0);
 }
-}   // namespace ns_hkMemoryAllocator_bufAlloc
 
 // @f4 0x14174c9c0
 namespace hkMemUtil

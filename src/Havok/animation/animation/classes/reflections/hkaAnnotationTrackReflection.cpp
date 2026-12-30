@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 // @f4 0x141a68d70
-namespace ns_cleanupLoadedObjecthkaAnnotationTrackAnnotation {
 struct Object;
 
 struct Object
@@ -21,7 +20,6 @@ void cleanupLoadedObjecthkaAnnotationTrackAnnotation(Object* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m8);
 }
-}   // namespace ns_cleanupLoadedObjecthkaAnnotationTrackAnnotation
 
 // @f4 0x141a68da0
 void hkaAnnotationTrack_dtor();

@@ -241,7 +241,6 @@ TESForm* ConcreteFormFactory<BGSLocationRefType, 5>::Create()
 }   // namespace ns_ConcreteFormFactory_BGSLocationRefType_5_Create
 
 // @f4 0x14038d620
-namespace ns_BGSKeyword_GetFormEditorID {
 struct BGSKeyword;
 
 struct BGSKeyword
@@ -256,7 +255,6 @@ void BGSKeyword_GetFormEditorID(BGSKeyword* apArg1)
 {
     BSFixedString_QString(&apArg1->m20);
 }
-}   // namespace ns_BGSKeyword_GetFormEditorID
 
 // @f4 0x14038d630
 namespace ns_ConcreteFormFactory_BGSLocationRefType_5_GetFormID {

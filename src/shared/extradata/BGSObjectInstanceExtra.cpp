@@ -7619,7 +7619,6 @@ void* NiAVObject_operator_new(uint64_t size)
 }   // namespace ns_NiAVObject_operator_new
 
 // @f4 0x140042a50
-namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_assign_BGSObjectInstanceExtra {
 struct InstanceSelection;
 extern InstanceSelection* BSStringT_char_1_DynamicMemoryManagementPol_Set(InstanceSelection* output, const void* source, uint64_t flags);
 
@@ -7629,7 +7628,6 @@ InstanceSelection* InitializeDefaultInstanceSelection(InstanceSelection* output,
     BSStringT_char_1_DynamicMemoryManagementPol_Set(output, source, 0);
     return output;
 }
-}   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_assign_BGSObjectInstanceExtra
 
 // @f4 0x140042a70
 namespace ns_NiPointer_NiAVObject_operator_assign_BGSObjectInstanceExtra {
@@ -8979,7 +8977,6 @@ uint32_t BGSMod_Template_Items_QCount(uint32_t const* self)
 }   // namespace ns_BGSMod_Template_Items_QCount
 
 // @f4 0x140043b30
-namespace ns_BSTDataBuffer_1_BSDataBufferHeapAllocator_QEnd {
 struct S {
     void* ptr;
     uint32_t off;
@@ -8992,7 +8989,6 @@ void* BSTDataBuffer_1_BSDataBufferHeapAllocator_QEnd(S* self)
     }
     return nullptr;
 }
-}   // namespace ns_BSTDataBuffer_1_BSDataBufferHeapAllocator_QEnd
 
 // @f4 0x140043b50
 namespace ns_BSTDataBuffer_2_BSDataBufferHeapAllocator_QEnd {

@@ -1933,7 +1933,6 @@ void BSEffectShaderData::SetBaseTextureProjectedUVs(bool v) { bBaseTextureProjec
 }   // namespace ns_BSEffectShaderData_SetBaseTextureProjectedUVs
 
 // @f4 0x140313390
-namespace ns_BSEffectShaderData_SetBlockOutTexture {
 struct RefObject
 {
     void* vtable;
@@ -1974,7 +1973,6 @@ extern "C" void BSEffectShaderData_SetBlockOutTexture(RefObject* rcx, RefObject*
         }
     }
 }
-}   // namespace ns_BSEffectShaderData_SetBlockOutTexture
 
 // @f4 0x1403133c0
 namespace ns_BSEffectShaderData_SetBoundDiameter {

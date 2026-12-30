@@ -1331,7 +1331,6 @@ void hkPointerMap_void_char_hkContainerHeapAllocator_getWithDefault(void)
 }   // namespace ns_hkPointerMap_void_char_hkContainerHeapAllocator_getWithDefault
 
 // @f4 0x1419409f0
-namespace ns_hkPointerMap_void_char_hkContainerHeapAllocator_isValid {
 struct Object;
 struct Object2;
 
@@ -1352,4 +1351,3 @@ Object2* hkPointerMap_void_char_hkContainerHeapAllocator_isValid(Object* apArg1,
     apArg2->m0 = (apArg3 <= apArg1->mc);
     return apArg2;
 }
-}   // namespace ns_hkPointerMap_void_char_hkContainerHeapAllocator_isValid

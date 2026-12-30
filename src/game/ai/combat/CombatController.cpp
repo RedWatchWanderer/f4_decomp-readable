@@ -1144,7 +1144,6 @@ bool CombatController_IsFighting(StateOwner230* owner)
 }
 
 // @f4 0x14089e260
-namespace ns_CombatController_IsFleeing {
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x6d];
@@ -1156,7 +1155,6 @@ bool CombatController_IsFleeing(void* const* holder)
 {
     return reinterpret_cast<const Record*>(holder[9])->flag;
 }
-}   // namespace ns_CombatController_IsFleeing
 
 // @f4 0x14089e270
 struct Counter {
@@ -9784,7 +9782,6 @@ void BSTArray_BSPathingStart_BSScrapArrayAllocator_DestructItems(ElementOwner* o
 }   // namespace ns_BSTArray_BSPathingStart_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x1408a8fb0
-namespace ns_BSTScatterTableKernel_GetAt_CombatController_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -9811,7 +9808,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatController_2(TableEntry
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_CombatController_2
 
 // @f4 0x1408a9010
 namespace ns_BSTScatterTableBase_GetAtImpl_CombatController {

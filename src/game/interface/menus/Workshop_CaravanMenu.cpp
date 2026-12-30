@@ -1253,7 +1253,6 @@ Object* UIMessageDataFactory_CreateT_nsWS_Caravan_MessageData(Object* apThis)
 }   // namespace ns_UIMessageDataFactory_CreateT_nsWS_Caravan_MessageData
 
 // @f4 0x140c03430
-namespace ns_BSTArray_ForEach_lambda_48aeedab {
 // Predicate applied to one array element; returns 1 on success.
 extern int Workshop_CaravanMenu_lambda_48aeedab_operator_call(void* context, int32_t* item);
 
@@ -1277,7 +1276,6 @@ int BSTArray_ForEach_lambda_48aeedab(ItemArray* items, void* context)
         ++it;
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_48aeedab
 
 // @f4 0x140c034a0
 namespace ns_BSTArray_ForEach_lambda_b3fdab52 {

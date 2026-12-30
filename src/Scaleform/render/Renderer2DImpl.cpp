@@ -1523,7 +1523,6 @@ void Renderer2DImpl::EntryFlush(ContextImpl::Entry* p)
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_EntryFlush
 
 // @f4 0x142324ed0
-namespace ns_Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_Execute {
 // Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_Execute: calls virtual function 3 of the object held at +0x10.
 // src: reasoned (name unknown)
 class RenderNotify {
@@ -1546,7 +1545,6 @@ void ServiceCommand::Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_Ex
 {
     inner->Unk03();
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_Execute
 
 // @f4 0x142324ee0
 namespace ns_Scaleform_Render_Renderer2DImpl_FinishFrame {
@@ -1765,7 +1763,6 @@ float Scaleform_Render_VertexPath_GetLastY_Deque::Scaleform_Render_VertexPath_Ge
 }
 
 // @f4 0x142325090
-namespace ns_Scaleform_Render_ComplexMesh_UpdateNode_GetMesh {
 struct UpdateNode
 {
     uint8_t unk00;
@@ -1782,7 +1779,6 @@ ComplexMesh* Scaleform_Render_ComplexMesh_UpdateNode_GetMesh(UpdateNode* member)
 {
     return reinterpret_cast<ComplexMesh*>(reinterpret_cast<uint8_t*>(member) - 0xA0);
 }
-}   // namespace ns_Scaleform_Render_ComplexMesh_UpdateNode_GetMesh
 
 // @f4 0x1423250a0
 // Does nothing (an empty override or callback).
@@ -2053,7 +2049,6 @@ bool Scaleform_HashsetCachedEntry_IsEmpty_PrimitiveFill(const uint64_t* self)
 }
 
 // @f4 0x142325240
-namespace ns_Scaleform_Render_TreeCacheNode_IsMaskNode {
 // An object with packed flags at +0x4a.  src: reasoned name
 struct TreeCacheNode {
     char unknown000[0x4a];
@@ -2067,7 +2062,6 @@ uint32_t TreeCacheNode::Scaleform_Render_TreeCacheNode_IsMaskNode() const
 {
     return (Flags >> 5) & 1;
 }
-}   // namespace ns_Scaleform_Render_TreeCacheNode_IsMaskNode
 
 // @f4 0x142325250
 // Whether the two pointers are equal.

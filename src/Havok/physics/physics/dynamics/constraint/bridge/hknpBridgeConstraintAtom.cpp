@@ -243,7 +243,6 @@ void* hknpMalleableConstraintData_getConstraintInfo(hknpMalleableConstraintData*
 }   // namespace ns_hknpMalleableConstraintData_getConstraintInfo
 
 // @f4 0x141f93580
-namespace ns_hknpMalleableConstraintData_isValid {
 struct Object;
 struct Object2;
 
@@ -270,7 +269,6 @@ void* hknpMalleableConstraintData_isValid(Object* apArg1, void* apArg2)
     apArg1->m18->vf6(apArg2);
     return apArg2;
 }
-}   // namespace ns_hknpMalleableConstraintData_isValid
 
 // @f4 0x141f935b0
 namespace ns_hknpMalleableConstraintData_getRuntimeInfo {

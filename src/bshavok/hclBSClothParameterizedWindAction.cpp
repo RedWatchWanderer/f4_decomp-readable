@@ -154,7 +154,6 @@ void* DeletehclBSClothParameterizedWindAction(void* object, uint32_t flags) {
 }   // namespace ns_hclBSClothParameterizedWindAction_scalar_deleting_dtor
 
 // @f4 0x141dd7120
-namespace ns_hclBSClothParameterizedWindAction_isActive {
 struct Object;
 struct Arg1;
 
@@ -174,4 +173,3 @@ Arg1* hclBSClothParameterizedWindAction_isActive(Object* apThis, Arg1* apArg1)
 	apArg1->u0 = (unsigned char)apThis->u58;
 	return apArg1;
 }
-}   // namespace ns_hclBSClothParameterizedWindAction_isActive

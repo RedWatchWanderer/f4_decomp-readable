@@ -625,7 +625,6 @@ void BSTArrayIterator_ControlMap_UserEventMapping_dtor()
 }
 
 // @f4 0x140bc0340
-namespace ns_ControlsRemappedEvent_dtor {
 // An object with a flag at +0x1.  src: reasoned name
 struct ControlsRemappedEvent {
     char unknown000[0x1];
@@ -640,7 +639,6 @@ void ControlsRemappedEvent::ControlsRemappedEvent_dtor()
     if (OptionalValue_hasValue)
         OptionalValue_hasValue = false;
 }
-}   // namespace ns_ControlsRemappedEvent_dtor
 
 // @f4 0x140bc03d0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_StartMenu_InputMapping {

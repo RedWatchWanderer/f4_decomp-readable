@@ -4096,7 +4096,6 @@ void MovementAgentPathFollowerStandard::MovementAgentPathFollowerStandard_SetNex
 }   // namespace ns_MovementAgentPathFollowerStandard_SetNextActionParameter
 
 // @f4 0x14250ad80
-namespace ns_MovementAgentPathFollowerStandard_GetNextNodeWithAction {
 struct Node {
     char unused0[0x30];
     void* marker;
@@ -4116,7 +4115,6 @@ int MovementAgentPathFollowerStandard_GetNextNodeWithAction(const char* follower
     }
     return found;
 }
-}   // namespace ns_MovementAgentPathFollowerStandard_GetNextNodeWithAction
 
 // @f4 0x14250add0
 namespace ns_MovementAgentPathFollowerStandard_FlushStoredIdle {
@@ -5859,7 +5857,6 @@ void atexit_IMovementSetPathFollowing_TypeString() { BSFixedString_dtor(&IMoveme
 }   // namespace ns_atexit_IMovementSetPathFollowing_TypeString
 
 // @f4 0x142c02840
-namespace ns_atexit_autoRegisterMovementAgentPathFollowerStandard {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementAgent_vftable;
@@ -5869,7 +5866,6 @@ void atexit_autoRegisterMovementAgentPathFollowerStandard()
 {
     autoRegisterMovementAgentPathFollowerStandard = &IBSTCreator_MovementAgent_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementAgentPathFollowerStandard
 
 // @f4 0x142c02850
 

@@ -9617,7 +9617,6 @@ uint32_t BSTArray_ModManager_DownloadImageRequest_BSTArrayHeapAllocator_Add(Poin
 }   // namespace ns_BSTArray_ModManager_DownloadImageRequest_BSTArrayHeapAllocator_Add
 
 // @f4 0x140b79200
-namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_Add_MainMenu_ModManager {
 extern void BSTArray_ConstructItems_BSPlatform_BSUserContent(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
@@ -9631,7 +9630,6 @@ uint32_t InsertHeapArrayValueOfSize158(uint8_t* fields, const void* value) {
     }
     return index;
 }
-}   // namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_Add_MainMenu_ModManager
 
 // @f4 0x140b79270
 namespace ns_BSTArray_BSPlatform_BSUserContent_ReleaseNote_BSTArrayHeapAllocator_Add {

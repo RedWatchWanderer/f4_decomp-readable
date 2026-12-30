@@ -160,7 +160,6 @@ uintptr_t ReadPageEntryHandleAt20(const uintptr_t* fields) {
 }
 
 // @f4 0x1424578a0
-namespace ns_Scaleform_Render_TextLayout_GetParam {
 struct TextLayout {
     uint64_t unk00;
     uint64_t unk08;
@@ -171,7 +170,6 @@ struct TextLayout {
 void* TextLayout::GetParam() {
     return &unk10;
 }
-}   // namespace ns_Scaleform_Render_TextLayout_GetParam
 
 // @f4 0x1424578b0
 struct VObject {

@@ -459,7 +459,6 @@ bool BGSPackageDataRef::Validate(BGSPackageDataValidationContext& arContext) con
 }   // namespace ns_BGSPackageDataRef_Validate
 
 // @f4 0x1406b1570
-namespace ns_BGSPackageDataRef_RemapInterruptData {
 struct Object;
 struct Arg3;
 struct Local8;
@@ -502,7 +501,6 @@ void BGSPackageDataRef_RemapInterruptData(Object* apThis, unsigned int auiArg1, 
 	}
 	}
 }
-}   // namespace ns_BGSPackageDataRef_RemapInterruptData
 
 // @f4 0x1406b1720
 namespace ns_BGSPackageDataRef_GetDescription {

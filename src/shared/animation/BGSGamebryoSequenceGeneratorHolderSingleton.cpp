@@ -538,7 +538,6 @@ void* IGamebryoSequenceGeneratorHolderSingleton_scalar_deleting_dtor(Polymorphic
 }   // namespace ns_IGamebryoSequenceGeneratorHolderSingleton_scalar_deleting_dtor
 
 // @f4 0x14080bb00
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGamebryoSequenceGeneratorHolderSingle_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -565,7 +564,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixed
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGamebryoSequenceGeneratorHolderSingle_2
 
 // @f4 0x14080bb60
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);  // the CRC32 of an eight-byte key

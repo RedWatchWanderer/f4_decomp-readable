@@ -64,7 +64,6 @@ PairB220* TESContainer_lambda_3763db3e_ctor(PairB220* self, void* first, void* s
 }   // namespace ns_TESContainer_lambda_3763db3e_ctor
 
 // @f4 0x14014e1c0
-namespace ns_TESContainer_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -87,7 +86,6 @@ bool HolderStub::TESContainer_lambda_3763db3e_operator_call(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_TESContainer_lambda_3763db3e_operator_call
 
 // @f4 0x14014e200
 namespace ns_TESContainer_lambda_3917b636_ctor {
@@ -333,12 +331,10 @@ TESContainer::~TESContainer()
 }   // namespace ns_TESContainer_dtor
 
 // @f4 0x14014e570
-namespace ns_TESContainer_InitializeDataComponent {
 // Does nothing (an empty override or callback).
 void TESContainer_InitializeDataComponent()
 {
 }
-}   // namespace ns_TESContainer_InitializeDataComponent
 
 // @f4 0x14014e580
 namespace ns_TESContainer_ClearDataComponent {
@@ -878,14 +874,12 @@ bool TESContainer::ContainerCanHoldForm(const TESForm* form)
 }   // namespace ns_TESContainer_ContainerCanHoldForm
 
 // @f4 0x14014f320
-namespace ns_TESContainer_IsGold {
 
 // True for an object of kind 15.
 bool TESContainer_IsGold(const TESObject* object)
 {
     return object && object->iFormID == 15;
 }
-}   // namespace ns_TESContainer_IsGold
 
 // @f4 0x14014f340
 namespace ns_TESContainer_GetFilteredObjects {
@@ -1146,7 +1140,6 @@ TESContainer_scalar_deleting_dtor::TESContainer_scalar_deleting_dtor(int flag)
 }   // namespace ns_TESContainer_scalar_deleting_dtor
 
 // @f4 0x14014f920
-namespace ns_BSTArray_ContainerObject_BSScrapArrayAllocator_Add {
 struct ScrapArray {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
@@ -1165,7 +1158,6 @@ uint32_t BSTArray_ContainerObject_BSScrapArrayAllocator_Add(ScrapArray* array, v
     }
     return index;
 }
-}   // namespace ns_BSTArray_ContainerObject_BSScrapArrayAllocator_Add
 
 // @f4 0x14014f980
 namespace ns_BSTArray_ContainerObject_BSScrapArrayAllocator_AddUninitialized {
@@ -1224,14 +1216,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCon
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESContainer
 
 // @f4 0x1429abc20
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESContainer {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESContainer(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESContainer
 
 // @f4 0x1429abc30
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESContainer {

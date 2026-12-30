@@ -233,7 +233,6 @@ extern "C" void HighActorCuller_Run(HighActorCuller* self, uint8_t* arg)
 }   // namespace ns_HighActorCuller_Run
 
 // @f4 0x140e931a0
-namespace ns_HighActorCuller_lambda_524687b9_operator_call {
 extern "C" bool TESObjectREFR_GetEditorDead(void* self);
 
 struct Cls {
@@ -253,7 +252,6 @@ extern "C" int HighActorCuller_lambda_524687b9_operator_call(Cls* self, void* ob
     }
     return 1;
 }
-}   // namespace ns_HighActorCuller_lambda_524687b9_operator_call
 
 // @f4 0x140e93200
 namespace ns_HighActorCuller_lambda_0cd467fd_operator_call {

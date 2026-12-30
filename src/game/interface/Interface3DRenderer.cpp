@@ -5508,7 +5508,6 @@ void Renderer::SetTexture(uint32_t slot, Texture* texture)
 }   // namespace ns_BSGraphics_Renderer_SetTexture_Interface3DRenderer
 
 // @f4 0x140aec530
-namespace ns_BSGraphics_RendererShadowState_SetTextureStateDirty {
 struct RendererShadowState
 {
     void BSGraphics_RendererShadowState_SetTextureStateDirty(int bit);
@@ -5522,7 +5521,6 @@ void RendererShadowState::BSGraphics_RendererShadowState_SetTextureStateDirty(in
 {
     uiPSTextureStateDirty |= 1 << bit;
 }
-}   // namespace ns_BSGraphics_RendererShadowState_SetTextureStateDirty
 
 // @f4 0x140aec550
 // src: reasoned name. An object with a void* field at +0x108.

@@ -1160,7 +1160,6 @@ void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_DestructItems(Sl
 }   // namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1404b2d60
-namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_DestructItems {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -1178,7 +1177,6 @@ void BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_DestructItems(RefCounte
 			pObject->DeleteThis();
 	}
 }
-}   // namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1404b2dc0
 namespace ns_ConcreteFormFactory_BGSMaterialObject_130_GetFormID {
@@ -1205,7 +1203,6 @@ void* ConcreteFormFactory_BGSMaterialObject_130_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_BGSMaterialObject_130_GetFormName
 
 // @f4 0x1404b2de0
-namespace ns_NiStream_GetObjectAt {
 class NiObject;
 // NiStream_GetObjectAt: returns entry a_index of the pointer array whose data is at +0x360.
 // src: reasoned (name unknown)
@@ -1327,7 +1324,6 @@ void* NiStream::NiStream_GetObjectAt(uint32_t a_index)
 {
     return m_kTopObjects_m_pBase[a_index];
 }
-}   // namespace ns_NiStream_GetObjectAt
 
 // @f4 0x1404b2df0
 namespace ns_ConcreteObjectFormFactory_BGSMaterialObject_130_85_4_GetObjectCategory {

@@ -26,7 +26,6 @@
 #include "types/TESTexture.h"
 
 // @f4 0x14069af40
-namespace ns_ActorValue_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -40,7 +39,6 @@ PairB220* ActorValue_lambda_3763db3e_ctor(PairB220* self, void* first, void* sec
     self->second = second;
     return self;
 }
-}   // namespace ns_ActorValue_lambda_3763db3e_ctor
 
 // @f4 0x14069af60
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
@@ -67,14 +65,12 @@ bool HolderStub::ActorValue_lambda_3763db3e_operator_call(void **item)
 }
 
 // @f4 0x14069afa0
-namespace ns_ActorValue_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* ActorValue_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_ActorValue_lambda_3917b636_ctor
 
 // @f4 0x14069afb0
 namespace ns_ActorValue_lambda_3917b636_operator_call {
@@ -1799,7 +1795,6 @@ bool ActorValueInfo_HasImplicitBaseValue(ActorFlags* actor, float* out)
 }
 
 // @f4 0x14069f790
-namespace ns_ActorValueInfo_GetDerivedActorValue {
 class CallbackQueryArgument;
 class CallbackQueryContext;
 
@@ -1819,7 +1814,6 @@ bool EvaluateOptionalQueryCallback(CallbackQueryContext* context, CallbackQueryA
     }
     return evaluated;
 }
-}   // namespace ns_ActorValueInfo_GetDerivedActorValue
 
 // @f4 0x14069f7f0
 namespace ns_ActorValueInfo_QAbbreviation {
@@ -2366,10 +2360,8 @@ Object* std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_3(Object
 void* std_allocator_ctor_ActorValueOwner(void* self) { return self; }
 
 // @f4 0x1406a0510
-namespace ns_std_allocator_ctor_Actor {
 // Returns the object itself.
 void* std_allocator_ctor_Actor(void* self) { return self; }
-}   // namespace ns_std_allocator_ctor_Actor
 
 // @f4 0x1406a0520
 namespace ns_AddUnique_ActorValueInfo_BSTArrayHeapAllocator {
@@ -3167,7 +3159,6 @@ void ObjectStub::std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_
 }   // namespace ns_std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor
 
 // @f4 0x1406a12b0
-namespace ns_std_function_float_cdecl_ActorValueOwner_ActorValueInfo_operator_assign {
 class FuncImpl
 {
 public:
@@ -3206,7 +3197,6 @@ Function* Function::std_function_float_cdecl_ActorValueOwner_ActorValueInfo_oper
     }
     return this;
 }
-}   // namespace ns_std_function_float_cdecl_ActorValueOwner_ActorValueInfo_operator_assign
 
 // @f4 0x1406a1320
 namespace ns_std_function_operator_assign_Actor {
@@ -4014,7 +4004,6 @@ void ActorValueCallbackImpl::_Delete_this(bool deallocate)
 }   // namespace ns_std_Func_impl_Delete_this_Actor
 
 // @f4 0x1406a1af0
-namespace ns_std_Func_impl_Do_call_ActorValueOwner {
 // Reasoned: a stored callback (function pointer at 0x08).
 struct std_Func_impl_Do_call_ActorValueOwner_Callback
 {
@@ -4028,7 +4017,6 @@ void* std_Func_impl_Do_call_ActorValueOwner_Callback::std_Func_impl_Do_call_Acto
 {
     return function(*object, argument);
 }
-}   // namespace ns_std_Func_impl_Do_call_ActorValueOwner
 
 // @f4 0x1406a1b00
 namespace ns_std_Func_impl_Do_call_Actor {
@@ -4221,7 +4209,6 @@ void* std_Func_impl_Target_type_ActorValueOwner()
 }
 
 // @f4 0x1406a1d90
-namespace ns_std_Func_impl_Target_type_Actor {
 extern void* void_cdecl_Actor_ptr64_ActorValueInfo_const_ptr64_float_float_Actor_ptr64_RTTI_Type_Descriptor;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437348d8.
@@ -4229,7 +4216,6 @@ void* std_Func_impl_Target_type_Actor()
 {
     return &void_cdecl_Actor_ptr64_ActorValueInfo_const_ptr64_float_float_Actor_ptr64_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_Actor
 
 // @f4 0x1406a1da0
 namespace ns_std_Func_class_Tidy_ActorValueOwner {
@@ -4482,7 +4468,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_ActorValue()
 }
 
 // @f4 0x142a559d0
-namespace ns_init_sActorValueFormFactory {
 extern void* sActorValueFormFactory;
 extern void* ConcreteObjectFormFactory_ActorValueInfo_98_119_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -4495,7 +4480,6 @@ void init_sActorValueFormFactory()
 	sActorValueFormFactory = ConcreteObjectFormFactory_ActorValueInfo_98_119_4_vftable;
 	atexit_atonexit(atexit_sActorValueFormFactory);
 }
-}   // namespace ns_init_sActorValueFormFactory
 
 // @f4 0x142a55a00
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ActorValue {

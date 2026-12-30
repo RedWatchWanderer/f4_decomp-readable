@@ -166,7 +166,6 @@ int TESFaction_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused,
 }
 
 // @f4 0x1405a4470
-namespace ns_TESFaction_lambda_8070c6ed_operator_call {
 struct Arg;
 
 // Receives the argument and reports whether it was accepted.
@@ -191,10 +190,8 @@ int TESFaction_lambda_8070c6ed_operator_call(Owner* self, void* unused, Arg* arg
     }
     return 1;
 }
-}   // namespace ns_TESFaction_lambda_8070c6ed_operator_call
 
 // @f4 0x1405a44b0
-namespace ns_FACTION_RANK_LoadFrom {
 struct ScrapStreamer
 {
     char pad00[0x10];
@@ -219,7 +216,6 @@ void FACTION_RANK::LoadFrom(ScrapStreamer* stream)
     cRank = *stream->pLoc++;
     pFaction = u.whole;
 }
-}   // namespace ns_FACTION_RANK_LoadFrom
 
 // @f4 0x1405a45b0
 namespace ns_TESFaction_dtor {

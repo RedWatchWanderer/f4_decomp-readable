@@ -588,7 +588,6 @@ void ObjectStub::BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variabl
 }   // namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_dtor
 
 // @f4 0x14054a6f0
-namespace ns_BSResource_Entry_dtor_NiTexture {
 extern "C" {
     void BSResource_EntryBase_dtor(void* param);
 }
@@ -617,7 +616,6 @@ void BSResource_Entry_dtor_NiTexture(TargetObject* self) {
     }
     BSResource_EntryBase_dtor(self);
 }
-}   // namespace ns_BSResource_Entry_dtor_NiTexture
 
 // @f4 0x14054a7a0
 namespace ns_std_Callable_base_SetPapyrusVarFunctor_0_dtor {
@@ -2010,7 +2008,6 @@ int TupleUtils_FirstObjectSortingFunctor_operator_call(void* object, const float
 }
 
 // @f4 0x14054ba00
-namespace ns_TupleUtils_SecondObjectComparisonFunctor_operator_call {
 struct Record
 {
     unsigned int field00;
@@ -2022,7 +2019,6 @@ bool RecordValueEquals(const void*, const Record* record, const unsigned int* va
 {
     return *value == record->value;
 }
-}   // namespace ns_TupleUtils_SecondObjectComparisonFunctor_operator_call
 
 // @f4 0x14054ba10
 namespace ns_std_Func_class_operator_call_TESScriptFunctions_Console {
@@ -5899,7 +5895,6 @@ uint8_t BSShaderManager_GetLiteBrite()
 }
 
 // @f4 0x14054f080
-namespace ns_IMovementState_GetLookingHeight {
 struct IMovementState;
 
 struct IMovementState
@@ -5929,7 +5924,6 @@ void IMovementState::GetLookingHeight()
 {
     DoGetLookingHeight();
 }
-}   // namespace ns_IMovementState_GetLookingHeight
 
 // @f4 0x14054f090
 // Stand-in for the pointed-to type until include/ defines it.
@@ -6160,12 +6154,10 @@ uint8_t TESTopic_GetShowConversationStats()
 }
 
 // @f4 0x14054f200
-namespace ns_NiLight_GetSpecularColor {
     struct NiLight { char m_pad[1];
     NiLight* GetSpecularColor();
 };
 NiLight* NiLight::GetSpecularColor() { return (NiLight*)(this + 0x138); }
-}   // namespace ns_NiLight_GetSpecularColor
 
 // @f4 0x14054f210
 namespace ns_Console_GetTargetREFR {
@@ -6449,7 +6441,6 @@ void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x14054f740
-namespace ns_BGSActionData_OnlyRun {
 struct BGSActionData
 {
     void BGSActionData_OnlyRun();
@@ -6463,7 +6454,6 @@ void BGSActionData::BGSActionData_OnlyRun()
 {
     uiFlags = 2;
 }
-}   // namespace ns_BGSActionData_OnlyRun
 
 // @f4 0x14054f750
 namespace ns_SettingCollection_Setting_Open_char {
@@ -6654,7 +6644,6 @@ unsigned int TESCamera::QEnabled() {
 }   // namespace ns_TESCamera_QEnabled
 
 // @f4 0x14054f9f0
-namespace ns_BGSStoryEventManager_QEventCount {
 // Stand-in for the pointed-to type until include/ defines it.
 struct BGSStoryEventManager {
     uint8_t unknown0[16];
@@ -6664,7 +6653,6 @@ struct BGSStoryEventManager {
 
 // Reads the value through argument 1.
 int BGSStoryEventManager::QEventCount() { return RegisteredEventArray_iSize; }
-}   // namespace ns_BGSStoryEventManager_QEventCount
 
 // @f4 0x14054fa00
 namespace ns_ShadowSceneNode_QEyePosition {
@@ -6728,7 +6716,6 @@ void* ForceReloadLoadingTask::QHeldActor() { return rActor; }
 }   // namespace ns_ForceReloadLoadingTask_QHeldActor
 
 // @f4 0x14054fa70
-namespace ns_BGSCharacterMorph_FacialBoneRegion_QID {
 struct FacialBoneRegion {
     char m_pad[0x88];
     int uiID;
@@ -6736,7 +6723,6 @@ struct FacialBoneRegion {
 };
 
 int FacialBoneRegion::QID() { return uiID; }
-}   // namespace ns_BGSCharacterMorph_FacialBoneRegion_QID
 
 // @f4 0x14054fa80
 // src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0xF98.
@@ -7154,7 +7140,6 @@ uint64_t BSStreamObjectRefMap_KVSPol_char_NiObjectNET_QKey(Owner* p) { return p-
 }   // namespace ns_BSStreamObjectRefMap_KVSPol_char_NiObjectNET_QKey
 
 // @f4 0x14054fd70
-namespace ns_BSResourceNiBinaryStream_QLastError {
 // Stand-in for the pointed-to type until include/ defines it.
 struct BSResourceNiBinaryStream {
     uint8_t unknown0[40];
@@ -7164,7 +7149,6 @@ struct BSResourceNiBinaryStream {
 
 // Reads the value through argument 1.
 int BSResourceNiBinaryStream::QLastError() { return eLastError; }
-}   // namespace ns_BSResourceNiBinaryStream_QLastError
 
 // @f4 0x14054fd80
 // src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0x100.
@@ -7488,7 +7472,6 @@ uint64_t BSStringT_char_1024_FixedLengthMemoryManagementPol_QString(uint64_t sel
 }   // namespace ns_BSStringT_char_1024_FixedLengthMemoryManagementPol_QString
 
 // @f4 0x1405500a0
-namespace ns_ActionOutput_QTargetAnimEvent {
 struct ActionOutput {
     uint64_t AnimEvent;
     uint8_t unk08;
@@ -7498,7 +7481,6 @@ struct ActionOutput {
 void* ActionOutput::QTargetAnimEvent() {
     return &unk08;
 }
-}   // namespace ns_ActionOutput_QTargetAnimEvent
 
 // @f4 0x1405500b0
 extern void* BSTScatterTableKernel_deadbeef_BSFixedString_BSTSetKeyValuePolicy;
@@ -7615,7 +7597,6 @@ uint64_t BSScript_TypeTraits_bool_QTypeInfo(uint64_t arg1)
 }
 
 // @f4 0x1405501a0
-namespace ns_ActiveEffect_QUniqueID {
 struct ActiveEffect
 {
     unsigned __int64 unk00;
@@ -7643,7 +7624,6 @@ unsigned short ActiveEffect::QUniqueID() const
 {
     return usUniqueID;
 }
-}   // namespace ns_ActiveEffect_QUniqueID
 
 // @f4 0x1405501b0
 namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_QUseAsync {
@@ -7937,7 +7917,6 @@ unsigned char ShadowSceneNode::QWireframe() const
 }
 
 // @f4 0x140550340
-namespace ns_Main_QuitGame {
 struct Main {
     uint64_t unk00;
     uint64_t sortedVisibleHighActorsA_pBuffer;
@@ -7951,7 +7930,6 @@ struct Main {
 void Main::QuitGame() {
     bQuitGame = 1;
 }
-}   // namespace ns_Main_QuitGame
 
 // @f4 0x140550350
 struct BitReader

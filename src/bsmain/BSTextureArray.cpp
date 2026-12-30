@@ -1643,7 +1643,6 @@ void* BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_ctor(void* arr
 }
 
 // @f4 0x141ce7a60
-namespace ns_BSTArray_ctor_BSTextureArray_MasterTexture {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1656,7 +1655,6 @@ void* BSTArray_ctor_BSTextureArray_MasterTexture(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_BSTextureArray_MasterTexture
 
 // @f4 0x141ce7f60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -3064,7 +3062,6 @@ void ScrapArr::BSTArray_Clear_BSTextureArray(bool freeMem) {
 }   // namespace ns_BSTArray_Clear_BSTextureArray_MasterTexture
 
 // @f4 0x141cea0b0
-namespace ns_BSBTreeFile_BPTree_CursorBalancedInsert_MasterTextureDB {
 bool BSBTreeFile_BPTree_CursorTrySiblingOverflow_MasterTextureDB(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags);
 void BSBTreeFile_BPTree_CursorInsertSplitNonRoot_MasterTextureDB(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags);
 
@@ -3073,7 +3070,6 @@ void BSBTreeFile_BPTree_CursorBalancedInsert_MasterTextureDB(uint64_t object, ui
     if (!BSBTreeFile_BPTree_CursorTrySiblingOverflow_MasterTextureDB(object, source, value, context, count, flags))
         BSBTreeFile_BPTree_CursorInsertSplitNonRoot_MasterTextureDB(object, source, value, context, count, flags);
 }
-}   // namespace ns_BSBTreeFile_BPTree_CursorBalancedInsert_MasterTextureDB
 
 // @f4 0x141cea130
 bool BSBTreeFile_BPTree_CursorTrySiblingOverflow_MasterTexture(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags);
@@ -8669,7 +8665,6 @@ extern "C" bool BSBTreeFile_PGFSEDL_TryInsertAt_BSTextureArray(Cls* self, const 
 }   // namespace ns_BSBTreeFile_PGFSEDL_TryInsertAt_MasterTexture
 
 // @f4 0x141cee7e0
-namespace ns_BSBTreeFile_PageBasics_BSResource_ID_2048_TryInsertAt {
 struct PathPoints {
     bool BSBTreeFile_PageBasics_BSResource_ID_2048_TryInsertAt(const NiPoint3& point, void* object, uint32_t index);
     void BSBTreeFile_PageBasics_BSResource_ID_2048_ShiftRight(uint32_t index, uint32_t count);
@@ -8692,7 +8687,6 @@ bool PathPoints::BSBTreeFile_PageBasics_BSResource_ID_2048_TryInsertAt(const NiP
     }
     return hasRoom;
 }
-}   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_2048_TryInsertAt
 
 // @f4 0x141cee880
 namespace ns_BSBTreeFile_PageBasics_BSTextureArray_Info_2048_TryInsertAt {

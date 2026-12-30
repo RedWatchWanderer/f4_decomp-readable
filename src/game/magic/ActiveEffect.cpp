@@ -2826,7 +2826,6 @@ void ActiveEffectReplaceTagsFunc_dtor(void* apArg1)
 }   // namespace ns_ActiveEffectReplaceTagsFunc_dtor
 
 // @f4 0x140c51a00
-namespace ns_CollectUsedUniqueIDsFunctor_dtor {
 void BSScrapArrayAllocator_Deallocate(void* array);
 void BSTArrayBase_dtor(void* base);
 
@@ -2839,7 +2838,6 @@ void CollectUsedUniqueIDsFunctor_dtor(void* array) {
     }
     BSTArrayBase_dtor(bytes + 0x18);
 }
-}   // namespace ns_CollectUsedUniqueIDsFunctor_dtor
 
 // @f4 0x140c51a50
 namespace ns_ActiveEffectReplaceTagsFunc_operator_call {

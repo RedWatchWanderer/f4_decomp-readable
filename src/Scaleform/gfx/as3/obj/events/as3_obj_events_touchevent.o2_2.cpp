@@ -51,7 +51,6 @@ void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDSet(Record* se
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDSet
 
 // @f4 0x14222d0b0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_typeGet {
 
 struct Event
 {
@@ -80,7 +79,6 @@ void Event::typeGet(ASStringNode** slot)
 
     *slot = incoming;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_typeGet
 
 // @f4 0x14222d0f0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_updateAfterEvent {

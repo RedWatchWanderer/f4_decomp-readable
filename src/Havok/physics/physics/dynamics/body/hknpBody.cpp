@@ -342,7 +342,6 @@ void hknpBody::updateComCenteredBoundingRadius(hknpMotion const & motion)
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x1414db330
-namespace ns_hkRefPtr_hkLocalFrame_operator_assign_hknpBody {
 struct Object;
 
 struct Object
@@ -396,7 +395,6 @@ void hkRefPtr_hkLocalFrame_operator_assign_hknpBody(Object* apArg1, void* apArg2
     }
     apArg1->m0 = apArg2;
 }
-}   // namespace ns_hkRefPtr_hkLocalFrame_operator_assign_hknpBody
 
 // @f4 0x1414db3c0
 namespace ns_hkQTransformf_setInverse_hknpBody {

@@ -5227,7 +5227,6 @@ extern "C" int BGSScene_lambda_d9ad01da_operator_call(Cls* self, Sub* obj)
 }   // namespace ns_BGSScene_lambda_d9ad01da_operator_call
 
 // @f4 0x1405918a0
-namespace ns_BGSScene_lambda_639945cf_operator_call {
 // Applies the change to the object.  src: reasoned name
 extern "C" void BGSScene_RemovePhase(void* aObject, void* aValue);
 
@@ -5254,7 +5253,6 @@ int BGSScene_lambda_639945cf_operator_call(Self* self, Object* obj)
 
     return 1;
 }
-}   // namespace ns_BGSScene_lambda_639945cf_operator_call
 
 // @f4 0x1405918e0
 namespace ns_CompareActionID {
@@ -9967,7 +9965,6 @@ void* BSTScatterTableEntry_QKey_BGSKeywordForm(void* self) { return self; }
 void* BSTScatterTableEntry_QKey_BGSScene_SCENE_QUESTSTAGEDATA(void* self) { return self; }
 
 // @f4 0x140595d40
-namespace ns_MenuTopicManager_QLeaveOpen {
 struct MenuTopicManager {
     uint64_t unk00;
     uint64_t unk08;
@@ -9987,7 +9984,6 @@ struct MenuTopicManager {
 unsigned int MenuTopicManager::QLeaveOpen() {
     return bLeaveMenuOpen;
 }
-}   // namespace ns_MenuTopicManager_QLeaveOpen
 
 // @f4 0x140595d50
 namespace ns_BGSScene_QLookAhead {

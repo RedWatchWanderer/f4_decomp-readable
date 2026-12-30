@@ -6,7 +6,6 @@
 #include <intrin.h>
 
 // @f4 0x14253a220
-namespace ns_MovementAvoidancePriority_Write {
 class BSPathingStreamWrite
 {
 public:
@@ -30,10 +29,8 @@ void MovementAvoidancePriority::MovementAvoidancePriority_Write(BSPathingStreamW
     stream.WriteUInt32(iPriority);
     stream.WriteUInt32(iTieBreaker);
 }
-}   // namespace ns_MovementAvoidancePriority_Write
 
 // @f4 0x14253a260
-namespace ns_MovementAvoidancePriority_Read {
 struct BSPathingStreamRead {
     virtual void Unused0();
     virtual void Unused1();
@@ -48,7 +45,6 @@ void MovementAvoidancePriority_Read(uint32_t* object, BSPathingStreamRead& strea
     stream.Write(object);
     stream.Write(object + 1);
 }
-}   // namespace ns_MovementAvoidancePriority_Read
 
 // @f4 0x142b3cae0
 void atexit_MovementAvoidancePriority_MaxPrioritySC();

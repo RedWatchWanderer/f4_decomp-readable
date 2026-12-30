@@ -29,7 +29,6 @@ bool BSGameStreamUtility_IsChunkInstalled(const BSGameStreamUtility*)
 }
 
 // @f4 0x14292d760
-namespace ns_BSGameStreamUtility_doInitialize {
 struct Object;
 
 struct Object
@@ -51,7 +50,6 @@ void BSGameStreamUtility_doInitialize(Object* apThis, bool auiArg1, void*, void*
 	apThis->ua = (unsigned char)((unsigned char)auiArg6);
 	apThis->u8 = (unsigned char)((unsigned char)auiArg7);
 }
-}   // namespace ns_BSGameStreamUtility_doInitialize
 
 // @f4 0x14292d790
 class BSGameStreamUtility;

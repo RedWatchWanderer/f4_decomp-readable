@@ -1513,7 +1513,6 @@ DispatchObject* TurnUndeadEffect_ctor(DispatchObject* self)
 }   // namespace ns_TurnUndeadEffect_ctor
 
 // @f4 0x140c88c90
-namespace ns_FinishFrenzyFunctor_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
@@ -1565,7 +1564,6 @@ bool FinishFrenzyFunctor_operator_call(Object* apArg1, void* apArg2)
     }
     return true;
 }
-}   // namespace ns_FinishFrenzyFunctor_operator_call
 
 // @f4 0x140c88d00
 namespace ns_BanishEffect_scalar_deleting_dtor {

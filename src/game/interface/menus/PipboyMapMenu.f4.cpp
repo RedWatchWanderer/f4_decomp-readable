@@ -2866,11 +2866,9 @@ SettingT<INISettingCollection> fLocalCompanionMapLoadedAreaRadius_Interior("fLoc
 SettingT<INISettingCollection> fLocalCompanionMapMinFrustumWidth_G("fLocalCompanionMapMinFrustumWidth:MapMenu", 4096.0f);
 
 // @f4 0x142bceaf0
-namespace ns_atexit_fLocalCompanionMapMinFrustumWidth_Interior_G {
 // src: PC_PDB_2019 0x142a873b0: fLocalCompanionMapMinFrustumWidth_Interior_G. One definition, two functions: its dynamic initializer 0x142a873b0 and its atexit
 // destructor 0x142bceaf0.
 SettingT<INISettingCollection> fLocalCompanionMapMinFrustumWidth_Interior_G("fLocalCompanionMapMinFrustumWidth_Interior:MapMenu", 4096.0f);
-}   // namespace ns_atexit_fLocalCompanionMapMinFrustumWidth_Interior_G
 
 // @f4 0x142bceb30
 // src: PC_PDB_2019 0x142a87420: fLocalCompanionMapRatio. One definition, two functions: its dynamic initializer 0x142a87420 and its atexit

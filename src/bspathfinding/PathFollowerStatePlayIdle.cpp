@@ -182,7 +182,6 @@ void PathFollowerStatePlayIdle_OnPlayIdleResult(char* object)
 }   // namespace ns_PathFollowerStatePlayIdle_OnPlayIdleResult
 
 // @f4 0x142567e30
-namespace ns_PathFollowerStatePlayIdle_Update {
 
 // src: reasoned layout: the interface the idle player is asked for; slot 6 reports whether the idle still plays
 class PlayIdleInterface {
@@ -240,7 +239,6 @@ int PathFollowerStatePlayIdle_Update(PathFollowerStatePlayIdle* follower, PathFo
     }
     return 0;
 }
-}   // namespace ns_PathFollowerStatePlayIdle_Update
 
 // @f4 0x142567eb0
 typedef void (*StoredCallback1)(uint64_t, uint64_t);

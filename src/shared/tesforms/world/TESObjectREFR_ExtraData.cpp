@@ -8917,7 +8917,6 @@ void BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_BSTScatterTableScrapAl
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_BSTScatterTableScrapAllocator
 
 // @f4 0x1404869d0
-namespace ns_CheckFurnitureInteractingStateFunctor_QAllActorsReadyAndMarkersFull {
 struct CheckFurnitureInteractingStateFunctor {
     uint64_t rFurRef;
     uint8_t AllActorsReadyAndMarkersFull;
@@ -8927,7 +8926,6 @@ struct CheckFurnitureInteractingStateFunctor {
 unsigned int CheckFurnitureInteractingStateFunctor::QAllActorsReadyAndMarkersFull() {
     return AllActorsReadyAndMarkersFull;
 }
-}   // namespace ns_CheckFurnitureInteractingStateFunctor_QAllActorsReadyAndMarkersFull
 
 // @f4 0x1404869e0
 struct BGSForcedLocRefType {
@@ -8941,7 +8939,6 @@ BGSLocationRefType* BGSForcedLocRefType::QForcedType() {
 }
 
 // @f4 0x1404869f0
-namespace ns_CalculateFirstFreeMarkerFunctor_QFoundMarker {
 // Stand-in for the pointed-to type until include/ defines it.
 struct CalculateFirstFreeMarkerFunctor {
     uint8_t unknown0[16];
@@ -8951,7 +8948,6 @@ struct CalculateFirstFreeMarkerFunctor {
 
 // Reads the value through argument 1.
 int CalculateFirstFreeMarkerFunctor::QFoundMarker() { return uiMarkerid; }
-}   // namespace ns_CalculateFirstFreeMarkerFunctor_QFoundMarker
 
 // @f4 0x140486a00
 namespace ns_TESWorldSpace_QHasDefaultLeveledData {

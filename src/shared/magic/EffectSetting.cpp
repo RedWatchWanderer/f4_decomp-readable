@@ -1849,7 +1849,6 @@ uint32_t EffectSetting_IsAssociatedItemQueued(EffectSetting* setting)
 }   // namespace ns_EffectSetting_IsAssociatedItemQueued
 
 // @f4 0x1400700f0
-namespace ns_EffectSetting_IncAssociatedItemLoadedCount {
 struct S1A4 { char pad[0x1a4]; int v; };
 
 int FUN_1400700F0(S1A4* self)
@@ -1858,7 +1857,6 @@ int FUN_1400700F0(S1A4* self)
     if (v < 0) { v--; self->v = v; return v; }
     v++; self->v = v; return v;
 }
-}   // namespace ns_EffectSetting_IncAssociatedItemLoadedCount
 
 // @f4 0x140070120
 namespace ns_EffectSetting_DecAssociatedItemLoadedCount {
@@ -1921,7 +1919,6 @@ uint32_t EffectSetting_IsEffectQueued(EffectSetting* setting)
 }   // namespace ns_EffectSetting_IsEffectQueued
 
 // @f4 0x1400701d0
-namespace ns_EffectSetting_IncEffectLoadedCount {
 struct S1A0 { char pad[0x1a0]; int v; };
 
 int FUN_1400701D0(S1A0* self)
@@ -1930,7 +1927,6 @@ int FUN_1400701D0(S1A0* self)
     if (v < 0) { v--; self->v = v; return v; }
     v++; self->v = v; return v;
 }
-}   // namespace ns_EffectSetting_IncEffectLoadedCount
 
 // @f4 0x140070200
 namespace ns_EffectSetting_DecEffectLoadedCount {
@@ -3412,7 +3408,6 @@ ENUM_FORM_ID GetEffectSettingFactoryFormID(const IFormFactory*)
 }   // namespace ns_ConcreteFormFactory_EffectSetting_21_GetFormID
 
 // @f4 0x140071a50
-namespace ns_ConcreteFormFactory_EffectSetting_21_GetFormName {
 // Virtual slot 2 of the factory: hands back the pointer held at offset 8.
 struct Holder
 {
@@ -3424,7 +3419,6 @@ void *ConcreteFormFactory_EffectSetting_21_GetFormName(Holder *self)
 {
     return self->unk08;
 }
-}   // namespace ns_ConcreteFormFactory_EffectSetting_21_GetFormName
 
 // @f4 0x140071a60
 namespace ns_BGSExplosion_GetHandlesMagicFindTargets {

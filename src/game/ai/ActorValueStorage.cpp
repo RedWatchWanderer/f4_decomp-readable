@@ -31,7 +31,6 @@ uint32_t *Modifiers_ctor_ActorValueStorage_2(uint32_t *destination, const uint32
 }
 
 // @f4 0x140e25820
-namespace ns_Modifiers_operator_assign {
 struct TargetStruct
 {
     uint32_t unk00;
@@ -47,7 +46,6 @@ extern "C" TargetStruct* Modifiers_operator_assign(TargetStruct* dest, TargetStr
 
     return dest;
 }
-}   // namespace ns_Modifiers_operator_assign
 
 // @f4 0x140e25880
 // src: reasoned - sums the first three scalar float components in order.

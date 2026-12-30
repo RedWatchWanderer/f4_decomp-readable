@@ -2226,7 +2226,6 @@ void MovieImpl::Scaleform_GFx_MovieImpl_SetVisible(Arg* arg)
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetVisible
 
 // @f4 0x14210a6d0
-namespace ns_Scaleform_Render_Rect_float_SetWidth {
 struct Object;
 
 struct Object
@@ -2240,7 +2239,6 @@ void Scaleform_Render_Rect_float_SetWidth(Object* apThis, float afArg1)
 {
 	apThis->f8 = afArg1 + apThis->f0;
 }
-}   // namespace ns_Scaleform_Render_Rect_float_SetWidth
 
 // @f4 0x14210a6e0
 namespace ns_Scaleform_GFx_MovieImpl_ShutdownRendering {

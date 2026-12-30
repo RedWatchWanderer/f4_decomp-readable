@@ -156,7 +156,6 @@ int ExtraDataObjects_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* u
 }   // namespace ns_ExtraDataObjects_lambda_b4f61d57_operator_call
 
 // @f4 0x1400b7160
-namespace ns_ExtraDataObjects_lambda_8070c6ed_operator_call {
 struct S { uint8_t* flag; void* obj; };
 int ExtraDataObjects_lambda_8070c6ed_operator_call(S* self, void* a, void* b) {
     if (b) {
@@ -168,7 +167,6 @@ int ExtraDataObjects_lambda_8070c6ed_operator_call(S* self, void* a, void* b) {
     }
     return 1;
 }
-}   // namespace ns_ExtraDataObjects_lambda_8070c6ed_operator_call
 
 // @f4 0x1400b71a0
 namespace ns_ExtraAnimGraphManager_ctor {
@@ -756,7 +754,6 @@ void ReadArrayEntries(void* owner, void* reader)
 }
 
 // @f4 0x1400b7b10
-namespace ns_ExtraBiped_ctor {
 struct InterlockedWord4At0 {
     volatile long value;
 };
@@ -778,7 +775,6 @@ uint64_t ExtraBiped_ctor(uint64_t self, uint64_t aspBiped)
     _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value7)->value);
     return self;
 }
-}   // namespace ns_ExtraBiped_ctor
 
 // @f4 0x1400b7b50
 namespace ns_ExtraBiped_dtor {
@@ -1602,12 +1598,10 @@ bool ExtraStartingPosition_CompareImpl(const StartingPosition& self, const Start
 }   // namespace ns_ExtraStartingPosition_CompareImpl
 
 // @f4 0x1400b84c0
-namespace ns_ExtraOriginalReference_CompareImpl {
 bool ExtraOriginalReference_CompareImpl(char* apA, char* apB)
 {
 	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
-}   // namespace ns_ExtraOriginalReference_CompareImpl
 
 // @f4 0x1400b84d0
 extern "C" void TESFile_GetChunkData_uint(void* reader, void* buffer, uint32_t size);
@@ -1716,7 +1710,6 @@ bool ExtraOwnership_CompareImpl(const ExtraCmp85A0* a, const ExtraCmp85A0* b)
 }   // namespace ns_ExtraOwnership_CompareImpl
 
 // @f4 0x1400b85d0
-namespace ns_ExtraLockList_ctor {
 class ExtraLockList  // src: RTTI ??_7ExtraLockList@@6B@
 {
 public:
@@ -1738,7 +1731,6 @@ ExtraLockList* ExtraLockList_ctor(ExtraLockList* self, uint64_t a)
     self->ExtraLockList::ExtraLockList();
     return self;
 }
-}   // namespace ns_ExtraLockList_ctor
 
 // @f4 0x1400b8600
 namespace ns_ExtraLockList_CompareImpl {
@@ -1804,7 +1796,6 @@ bool ExtraCellGodRays::ExtraGlobal_CompareImpl(const BSExtraData& other) const
 }   // namespace ns_ExtraGlobal_CompareImpl
 
 // @f4 0x1400b8670
-namespace ns_ExtraRank_ctor {
 class ExtraRank  // src: RTTI ??_7ExtraRank@@6B@
 {
 public:
@@ -1828,7 +1819,6 @@ ExtraRank* ExtraRank_ctor(ExtraRank* self, int a)
     self->ExtraRank::ExtraRank();
     return self;
 }
-}   // namespace ns_ExtraRank_ctor
 
 // @f4 0x1400b86a0
 namespace ns_ExtraRank_CompareImpl {
@@ -1945,7 +1935,6 @@ ExtraGhost* ExtraGhost_ctor_bool(ExtraGhost* self, bool a)
 }   // namespace ns_ExtraGhost_ctor_bool
 
 // @f4 0x1400b8760
-namespace ns_ExtraShouldWear_ctor {
 class ExtraShouldWear  // src: RTTI ??_7ExtraShouldWear@@6B@
 {
 public:
@@ -1965,7 +1954,6 @@ ExtraShouldWear* ExtraShouldWear_ctor(ExtraShouldWear* self)
     self->ExtraShouldWear::ExtraShouldWear();
     return self;
 }
-}   // namespace ns_ExtraShouldWear_ctor
 
 // @f4 0x1400b8790
 namespace ns_ExtraShouldWear_dtor {
@@ -2034,7 +2022,6 @@ ExtraHealth* ExtraHealth::Init(float value) {
 }
 
 // @f4 0x1400b8830
-namespace ns_ExtraTimeLeft_ctor {
 class ExtraTimeLeft  // src: RTTI ??_7ExtraTimeLeft@@6B@
 {
 public:
@@ -2058,7 +2045,6 @@ ExtraTimeLeft* ExtraTimeLeft_ctor(ExtraTimeLeft* self, float a)
     self->ExtraTimeLeft::ExtraTimeLeft();
     return self;
 }
-}   // namespace ns_ExtraTimeLeft_ctor
 
 // @f4 0x1400b8880
 namespace ns_ExtraCharge_ctor {
@@ -2143,7 +2129,6 @@ bool RecordBytesDiffer(const Record* left, const Record* right)
 }   // namespace ns_ExtraFavorite_CompareImpl
 
 // @f4 0x1400b8960
-namespace ns_ExtraSeed_ctor {
 struct ExtraSeed {
     virtual void vf();
     uint64_t unk08;
@@ -2163,7 +2148,6 @@ ExtraSeed* ExtraSeed_ctor(ExtraSeed* self, uint8_t v) {
     self->ExtraSeed::ExtraSeed();
     return self;
 }
-}   // namespace ns_ExtraSeed_ctor
 
 // @f4 0x1400b8990
 namespace ns_ExtraSeed_CompareImpl {
@@ -2343,7 +2327,6 @@ bool ExtraLocation::CompareImpl(const BSExtraData& other) const
 }   // namespace ns_ExtraLocation_CompareImpl
 
 // @f4 0x1400b8b00
-namespace ns_ExtraMasterLocation_ctor {
 struct ExtraMasterLocation {
     virtual void vf();
     uint64_t unk08;
@@ -2363,7 +2346,6 @@ ExtraMasterLocation* ExtraMasterLocation_ctor(ExtraMasterLocation* self, uint64_
     self->ExtraMasterLocation::ExtraMasterLocation();
     return self;
 }
-}   // namespace ns_ExtraMasterLocation_ctor
 
 // @f4 0x1400b8b30
 namespace ns_ExtraPackage_ctor_ExtraDataObjects {
@@ -4730,7 +4712,6 @@ void ExtraReflectedRefs::AddReference(TESObjectREFR* b)
 }   // namespace ns_ExtraReflectedRefs_AddReference
 
 // @f4 0x1400bb2c0
-namespace ns_ExtraReflectedRefs_CompareImpl {
 // src: reasoned name
 bool HaveArrayContentsChanged(const void* left, const void* right)
 {
@@ -4759,7 +4740,6 @@ bool HaveArrayContentsChanged(const void* left, const void* right)
 
     return false;
 }
-}   // namespace ns_ExtraReflectedRefs_CompareImpl
 
 // @f4 0x1400bb5c0
 namespace ns_ExtraReflectorRefs_ClearReferenceData {
@@ -5638,7 +5618,6 @@ void ExtraPoison::SetPoison(unsigned __int64 auiArg1)
 }   // namespace ns_ExtraPoison_SetPoison
 
 // @f4 0x1400bc510
-namespace ns_ExtraPoison_CompareImpl {
 // src: layout of the ExtraData comparison pair (offsets from the game)
 struct Pair510 {
     unsigned char  pad00[0x18]; // 0x00..0x17
@@ -5651,7 +5630,6 @@ struct Pair510 {
 bool ExtraPoison_CompareImpl(Pair510* a, Pair510* b) {
     return b->f20 != a->f20 || b->f18 != a->f18;
 }
-}   // namespace ns_ExtraPoison_CompareImpl
 
 // @f4 0x1400bc530
 // src: layout of the ExtraData comparison pair (offsets from the game)
@@ -5800,12 +5778,10 @@ void ConstructBSExtraData(BSExtraData* object)
 }   // namespace ns_ExtraSpawnContainer_dtor
 
 // @f4 0x1400bc660
-namespace ns_ExtraSpawnContainer_CompareImpl {
 bool ExtraSpawnContainer_CompareImpl(char* apA, char* apB)
 {
 	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
-}   // namespace ns_ExtraSpawnContainer_CompareImpl
 
 // @f4 0x1400bc670
 namespace ns_ExtraAcousticParent_ctor {
@@ -6658,7 +6634,6 @@ void ConstructBSExtraData(BSExtraData* object)
 }   // namespace ns_ExtraSound_dtor
 
 // @f4 0x1400bd190
-namespace ns_ExtraCreatureAwakeSound_SaveGame {
 struct SaveBuffer;
 
 extern "C" {
@@ -6684,7 +6659,6 @@ void SaveFloatAndField(const void* object, SaveBuffer* buffer)
     offset = end;
     BGSSaveGameBuffer_SaveDataEndian(buffer, fields + 0x28, 4, 4, 0);
 }
-}   // namespace ns_ExtraCreatureAwakeSound_SaveGame
 
 // @f4 0x1400bd210
 namespace ns_ExtraCreatureAwakeSound_LoadGame {
@@ -7286,7 +7260,6 @@ bool ExtraAmmo_CompareImpl(char* apA, char* apB)
 }   // namespace ns_ExtraAmmo_CompareImpl
 
 // @f4 0x1400bda30
-namespace ns_RADIO_DATA_Copy {
 struct RADIO_DATA
 {
     uint32_t fRadioStation;
@@ -7306,7 +7279,6 @@ void RADIO_DATA::Copy(RADIO_DATA* src)
         bIgnoreDistanceCheck = src->bIgnoreDistanceCheck;
     }
 }
-}   // namespace ns_RADIO_DATA_Copy
 
 // @f4 0x1400bda60
 namespace ns_ExtraRadioData_CompareImpl {
@@ -7861,7 +7833,6 @@ bool ExtraPatrolRefInUseData_CompareImpl(char* apA, char* apB)
 }
 
 // @f4 0x1400bdeb0
-namespace ns_ExtraOcclusionPlaneRefData_CompareImpl {
 struct ExtraOcclusionPlaneRefData {
     uint8_t unknown_00[0x18];
     const uint32_t* values;
@@ -7882,7 +7853,6 @@ bool ExtraOcclusionPlaneRefData_CompareImpl(const ExtraOcclusionPlaneRefData* se
     }
     return false;
 }
-}   // namespace ns_ExtraOcclusionPlaneRefData_CompareImpl
 
 // @f4 0x1400bdf00
 
@@ -8244,12 +8214,10 @@ void GuardInfo::SaveGame(BGSSaveFormBuffer* buffer) const
 }   // namespace ns_ExtraGuardedRefData_GuardInfo_SaveGame
 
 // @f4 0x1400be580
-namespace ns_ExtraGuardedRefData_FindGuardByFormIDFunc {
 bool ExtraGuardedRefData_FindGuardByFormIDFunc(const unsigned int* left, const unsigned int& right)
 {
     return *left == right;
 }
-}   // namespace ns_ExtraGuardedRefData_FindGuardByFormIDFunc
 
 // @f4 0x1400be590
 namespace ns_ExtraGuardedRefData_CompareImpl {
@@ -10031,12 +9999,10 @@ bool ExtraCellGodRays::ExtraSceneData_CompareImpl(const BSExtraData& other) cons
 }   // namespace ns_ExtraSceneData_CompareImpl
 
 // @f4 0x1400c0910
-namespace ns_ExtraModRank_CompareImpl {
 bool ExtraModRank_CompareImpl(char* apA, char* apB)
 {
 	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
-}   // namespace ns_ExtraModRank_CompareImpl
 
 // @f4 0x1400c0920
 namespace ns_ExtraTextDisplayData_ParseDisplayName {
@@ -11840,12 +11806,10 @@ bool ExtraHorse_CompareImpl(char* apA, char* apB)
 }
 
 // @f4 0x1400c2600
-namespace ns_ExtraForcedTarget_CompareImpl {
 bool ExtraForcedTarget_CompareImpl(char* apA, char* apB)
 {
 	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
-}   // namespace ns_ExtraForcedTarget_CompareImpl
 
 // @f4 0x1400c2610
 bool ExtraForcedLandingMarker_CompareImpl(char* apA, char* apB)
@@ -12836,12 +12800,10 @@ void ExtraGroupConstraint_FinishLoadGame()
 }
 
 // @f4 0x1400c43d0
-namespace ns_ExtraGroupConstraint_Revert {
 // Does nothing (an empty override or callback).
 void ExtraGroupConstraint_Revert()
 {
 }
-}   // namespace ns_ExtraGroupConstraint_Revert
 
 // @f4 0x1400c43e0
 // Does nothing (an empty override or callback).
@@ -14540,7 +14502,6 @@ void ExtraInputEnableLayer::LoadGame(BGSLoadFormBuffer* source)
 }   // namespace ns_ExtraInputEnableLayer_LoadGame
 
 // @f4 0x1400c6060
-namespace ns_ExtraInputEnableLayer_CompareImpl {
 // name: vtable ExtraInputEnableLayer slot 1 (BSExtraData compare)
 
 struct TESFormComponent {
@@ -14563,7 +14524,6 @@ bool ExtraInputEnableLayer_IsNotEqual(TESFormComponent* lhs, TESFormComponent* r
     }
     return true;
 }
-}   // namespace ns_ExtraInputEnableLayer_CompareImpl
 
 // @f4 0x1400c6090
 namespace ns_ExtraDirectAtTarget_ctor {
@@ -16505,7 +16465,6 @@ bool ExtraObjectBreakable::CompareImpl(const BSExtraData& arCompare) const {
 }   // namespace ns_ExtraObjectBreakable_CompareImpl
 
 // @f4 0x1400c7970
-namespace ns_ExtraObjectBreakable_Initialize {
 extern "C" {
 extern uint8_t DestructionNodeNameSC;
 void BSVisit_TraverseScenegraphNPCollision_lambda_75d33986(void* source, void** context);
@@ -16532,7 +16491,6 @@ bool ValidateAndProcessEntries(void* self, void* owner)
 
     return false;
 }
-}   // namespace ns_ExtraObjectBreakable_Initialize
 
 // @f4 0x1400c80a0
 namespace ns_ExtraObjectSavedDynamicIdles_StoreSavedIdles {
@@ -16855,7 +16813,6 @@ void* BSFixedStringBSTSmartPointerExtraAnimSounds_SoundDataBSTSmartPointerIntrus
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ExtraAnimSounds
 
 // @f4 0x1400d8a00
-namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Begin {
 // Two-pointer value handed back by the cursor walk below.
 struct PointerPair {
     void* first;
@@ -16921,4 +16878,3 @@ PointerPair* BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Begin(UnkCu
     *out = (cursor->unk30 == cursor->unk28) ? AtEnd(cursor) : AtElement(cursor);
     return out;
 }
-}   // namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Begin

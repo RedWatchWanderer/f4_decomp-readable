@@ -8,7 +8,6 @@
 #include <stdint.h>
 
 // @f4 0x14256bbc0
-namespace ns_MovementAvoidBoxQuery_Write {
 void BSPathingLocation_Write(void* object, void* target);
 
 struct BSPathingStreamWrite {
@@ -24,10 +23,8 @@ void MovementAvoidBoxQuery_Write(char* object, BSPathingStreamWrite& stream)
     stream.WriteFloat(*reinterpret_cast<float*>(object + 0x34));
     stream.WriteFloat(*reinterpret_cast<float*>(object + 0x38));
 }
-}   // namespace ns_MovementAvoidBoxQuery_Write
 
 // @f4 0x14256bc10
-namespace ns_MovementAvoidBoxQuery_Read {
 void BSPathingLocation_Read(void* object, void* target);
 
 struct BSPathingStreamRead {
@@ -44,4 +41,3 @@ void MovementAvoidBoxQuery_Read(char* object, BSPathingStreamRead& stream)
     stream.Transfer(object + 0x34);
     stream.Transfer(object + 0x38);
 }
-}   // namespace ns_MovementAvoidBoxQuery_Read

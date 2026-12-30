@@ -23333,7 +23333,6 @@ hkbInternal::HksObject hkbInternal::MakeString(hks::InternString* str)
 }   // namespace ns_hkbInternal_MakeString
 
 // @f4 0x141a4bdf0
-namespace ns_hkbInternal_hks_Breakpoint_Matches {
 struct Breakpoint;
 
 struct Breakpoint
@@ -23353,7 +23352,6 @@ bool Breakpoint::Matches(void* apArg2, int apArg3)
     }
     return ((hkbInternal_hks_Breakpoint_SameFileAs(this, apArg2, apArg3)) != 0);
 }
-}   // namespace ns_hkbInternal_hks_Breakpoint_Matches
 
 // @f4 0x141a4c220
 namespace ns_hkbInternal_hks_StringReader_Read {

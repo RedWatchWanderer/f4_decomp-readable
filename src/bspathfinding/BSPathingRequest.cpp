@@ -1687,7 +1687,6 @@ extern "C" Cls* BSPathingRestrictions_operator_assign(Cls* self, Cls* other)
 }   // namespace ns_BSPathingRestrictions_operator_assign
 
 // @f4 0x1424c3590
-namespace ns_BSPathingStart_operator_assign {
 extern "C" {
     void BSPathingLocation_operator_assign(void* param1);
 }
@@ -1708,7 +1707,6 @@ TargetObject* BSPathingStart_operator_assign(TargetObject* self, TargetObject* s
     self->unk_field_0x30 = val;
     return self;
 }
-}   // namespace ns_BSPathingStart_operator_assign
 
 // @f4 0x1424c3620
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BSPathingRequest_BSTSmartPointerPathingFactoryManager {

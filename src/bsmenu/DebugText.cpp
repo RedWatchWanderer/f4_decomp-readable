@@ -432,14 +432,12 @@ uint32_t DebugText::DebugText_GetCurrentLine(int32_t index) const
 }   // namespace ns_DebugText_GetCurrentLine
 
 // @f4 0x14211af70
-namespace ns_DebugText_GetLineHeight {
 
 // Returns the 32-bit field at offset 0x40.
 uint32_t DebugText_GetLineHeight(const DebugText* object)
 {
     return object->iFontHeight;
 }
-}   // namespace ns_DebugText_GetLineHeight
 
 // @f4 0x14211af80
 namespace ns_DebugText_GetText {

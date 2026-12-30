@@ -652,7 +652,6 @@ void BGSProcedureAcquireExecState_dtor(BGSProcedureAcquireExecState* apThis)
 }   // namespace ns_BGSProcedureAcquireExecState_dtor
 
 // @f4 0x1406c25a0
-namespace ns_BGSProcedureAcquireExecState_CleanUp {
 struct Arg1;
 struct Type1_0;
 
@@ -672,7 +671,6 @@ void BGSProcedureAcquireExecState_CleanUp(void*, Arg1* apArg1)
 	Type1_0* v0 = apArg1->p0;
 	apArg1->p0->u130 = apArg1->p0->u130 & 0xbfffffff;
 }
-}   // namespace ns_BGSProcedureAcquireExecState_CleanUp
 
 // @f4 0x1406c25c0
 namespace ns_BGSProcedureAcquireExecState_RecycleChildren {
@@ -1796,7 +1794,6 @@ void* BGSProcedureAcquireExecState_scalar_deleting_dtor(void** self, uint32_t fl
 
 // @f4 0x1406c3760
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSProcedureAcquire_IProcedure_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
@@ -1807,7 +1804,6 @@ void BSTDerivedCreator_BGSProcedureAcquire_IProcedure_Destroy(void*, IProcedure*
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureAcquire_IProcedure_Destroy
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406c3780
@@ -1992,13 +1988,11 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureAcquireParamTypes_QTypeS()
 }   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureAcquireParamTypes_QTypeS
 
 // @f4 0x1406c3890
-namespace ns_AITargetContext_QUser {
 // Reads the pointer the object keeps at offset 0; no other part of the type is visible here.
 void* AITargetContext_QUser(void** object)
 {
     return *object;
 }
-}   // namespace ns_AITargetContext_QUser
 
 // @f4 0x142a57d10
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureAcquire {
@@ -2489,7 +2483,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureAcquire()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedureAcquire
 
 // @f4 0x142bb91e0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureAcquire {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2504,7 +2497,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureAcquire
 
 // @f4 0x142bb9240
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureAcquire {

@@ -97,7 +97,6 @@ int bnet_impl_implCompare_char_uint64(const void* first, const void* second, uin
 }   // namespace ns_bnet_impl_implCompare_char_uint64
 
 // @f4 0x14259b5f0
-namespace ns_bnet_impl_implCompare_wchar_t {
 int bnet_impl_implCompare_wchar_t(const wchar_t* a, const wchar_t* b)
 {
     typedef std::char_traits<wchar_t> Traits;
@@ -105,7 +104,6 @@ int bnet_impl_implCompare_wchar_t(const wchar_t* a, const wchar_t* b)
     size_t lenB = Traits::length(b) + 1;
     return Traits::compare(a, b, (std::min)(lenA, lenB));
 }
-}   // namespace ns_bnet_impl_implCompare_wchar_t
 
 // @f4 0x14259b690
 namespace ns_bnet_impl_implCompare_wchar_t_uint64 {
@@ -674,7 +672,6 @@ void* bnet_GetBDKName()
 }   // namespace ns_bnet_GetBDKName
 
 // @f4 0x1425b0290
-namespace ns_bnet_GetBDKVersion {
 // Global pointer-sized value read by the getter.
 extern void* bnet_Version_String;
 
@@ -683,7 +680,6 @@ void* bnet_GetBDKVersion()
 {
     return bnet_Version_String;
 }
-}   // namespace ns_bnet_GetBDKVersion
 
 // @f4 0x1425ddff0
 namespace ns_bnet_GetCompilePlatform {
@@ -1434,7 +1430,6 @@ void* bnet_Thread_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_Thread_scalar_deleting_dtor
 
 // @f4 0x1425f8e50
-namespace ns_bnet_MakeCallback_lambda_ede56f28 {
 extern char bnet_CallbackWrapper_vftable_lambda_ede56f28[];
 
 typedef volatile int32_t vint32;
@@ -1468,7 +1463,6 @@ WrapperLayout* bnet_MakeCallback_lambda_ede56f28(WrapperLayout* self) {
     self->vptr = bnet_CallbackWrapper_vftable_lambda_ede56f28;
     return self;
 }
-}   // namespace ns_bnet_MakeCallback_lambda_ede56f28
 
 // @f4 0x1425f9f90
 namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_ede56f28 {
@@ -9288,12 +9282,10 @@ unsigned __int64 ClassifyHttpResult(int status, int transportResult) {
 }   // namespace ns_bnet_CodeToHttpErrorCategory
 
 // @f4 0x142677800
-namespace ns_bnet_IsFriendCodeError {
 bool bnet_IsFriendCodeError(uint64_t arg1)
 {
     return (0xfff7000000000000ULL + arg1) <= 0xffffffffffffULL;
 }
-}   // namespace ns_bnet_IsFriendCodeError
 
 // @f4 0x142677820
 namespace ns_bnet_IsFriendCodeSuccess {
@@ -10183,7 +10175,6 @@ extern "C" uint64_t bnet_StatusCodeToVCCSError(uint32_t a, uint32_t b)
 }   // namespace ns_bnet_StatusCodeToVCCSError
 
 // @f4 0x142679dc0
-namespace ns_bnet_ToString_BNetError {
 const char* bnet_ToString_BNetError(uint64_t resultCode)
 {
     switch (resultCode) {
@@ -11062,7 +11053,6 @@ const char* bnet_ToString_BNetError(uint64_t resultCode)
     default: return "Missing enum name";
     }
 }
-}   // namespace ns_bnet_ToString_BNetError
 
 // @f4 0x14267f1e0
 namespace ns_bnet_CheckRandom {

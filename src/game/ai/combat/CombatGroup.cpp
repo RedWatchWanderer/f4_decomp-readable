@@ -8253,7 +8253,6 @@ ScrapFloatArray* __fastcall BSTArrayScrapFloatCtor(ScrapFloatArray* self, uint32
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_ctor_uint_CombatGroup
 
 // @f4 0x141032d60
-namespace ns_BSTObjectArena_Add_BSTTuple3 {
 extern "C" void* BSTObjectArena_Reserve_BSTTuple3(void* self);
 
 struct Cls {
@@ -8271,7 +8270,6 @@ extern "C" uint32_t BSTObjectArena_Add_BSTTuple3(Cls* self, uint32_t a, uint32_t
     }
     return self->count - 1;
 }
-}   // namespace ns_BSTObjectArena_Add_BSTTuple3
 
 // @f4 0x141032db0
 namespace ns_BSTArray_Add_BSTTuple_float_BGSWorldLocation {
@@ -14103,7 +14101,6 @@ ConstructedObject* CombatBlackboardMember_ctor_Actor(ConstructedObject* object)
 }
 
 // @f4 0x141038670
-namespace ns_BSPrecisionTimer_ctor {
 
 
 extern float BSPrecisionTimer_fFrequencyMS;
@@ -14118,7 +14115,6 @@ BSPrecisionTimer* BSPrecisionTimer_ctor(BSPrecisionTimer* apThis, float afArg1)
 	apThis->iTargetTime = (__int64)(v1);
 	return apThis;
 }
-}   // namespace ns_BSPrecisionTimer_ctor
 
 // @f4 0x141038910
 namespace ns_CombatMember_ctor {
@@ -14410,7 +14406,6 @@ PairB220* BSTObjectArena_Iterator_ctor_BSTTuple3_uint_float_128_Page(PairB220* s
 }   // namespace ns_BSTObjectArena_Iterator_ctor_BSTTuple3_uint_float_128_Page
 
 // @f4 0x141038dc0
-namespace ns_BSTObjectArena_Iterator_ctor_CombatGroup {
 
 extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_CombatGroup(TargetStruct* self, TargetStruct* source)
 {
@@ -14419,7 +14414,6 @@ extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_CombatGroup(TargetStruct* 
 
     return self;
 }
-}   // namespace ns_BSTObjectArena_Iterator_ctor_CombatGroup
 
 // @f4 0x141038de0
 namespace ns_BSTObjectArena_Iterator_ctor_BSTTuple_Actor_CombatMember_Page {
@@ -14439,7 +14433,6 @@ PairB220* BSTObjectArena_Iterator_ctor_BSTTuple_Actor_CombatMember_Page(PairB220
 }   // namespace ns_BSTObjectArena_Iterator_ctor_BSTTuple_Actor_CombatMember_Page
 
 // @f4 0x141038df0
-namespace ns_BSTObjectArena_Iterator_ctor_BSTTuple_Actor_CombatMember_32 {
 
 extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_BSTTuple_Actor_CombatMember_32(TargetStruct* self, TargetStruct* source)
 {
@@ -14448,7 +14441,6 @@ extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_BSTTuple_Actor_CombatMembe
 
     return self;
 }
-}   // namespace ns_BSTObjectArena_Iterator_ctor_BSTTuple_Actor_CombatMember_32
 
 // @f4 0x141038e10
 uint64_t BSTObjectArena_Page_ctor_BSTTuple3(uint64_t self, uint64_t appTail)
@@ -15060,7 +15052,6 @@ void CombatCluster_dtor(uint64_t self)
 }   // namespace ns_CombatCluster_dtor
 
 // @f4 0x141039670
-namespace ns_BSTSmartPointer_operator_assign_CombatGroup {
 // A reference-counted object with a virtual destructor; the count lives at +0x80.  src: modding community (BSIntrusiveRefCounted)
 struct RefObject {
     virtual ~RefObject();
@@ -15088,7 +15079,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_CombatGroup(RefObject* other)
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_CombatGroup
 
 // @f4 0x1410396c0
 // src: REASONED; Retains the new reference before releasing the old one.

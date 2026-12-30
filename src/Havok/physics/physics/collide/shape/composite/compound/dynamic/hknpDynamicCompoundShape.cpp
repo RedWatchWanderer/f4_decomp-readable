@@ -850,7 +850,6 @@ int hknpDynamicCompoundShape_getType()
 }
 
 // @f4 0x14165d000
-namespace ns_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_invalid {
 struct Object;
 
 struct Object
@@ -864,7 +863,6 @@ Object* hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_invalid(Object* apA
     apArg1->m0 = 0x7fff;
     return apArg1;
 }
-}   // namespace ns_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_invalid
 
 // @f4 0x14165d010
 namespace ns_hkFreeListArray_isFull {

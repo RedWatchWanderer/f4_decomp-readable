@@ -451,7 +451,6 @@ extern "C" Data* BGSZoomData_Data_ctor_2(Data* dest, Data* src)
 }   // namespace ns_BGSZoomData_Data_ctor_2
 
 // @f4 0x140309e90
-namespace ns_BGSZoomData_Data_operator_assign {
 struct DataBlock
 {
     uint32_t field00;
@@ -473,7 +472,6 @@ extern "C" DataBlock* BGSZoomData_Data_operator_assign(DataBlock* dest, DataBloc
 
     return dest;
 }
-}   // namespace ns_BGSZoomData_Data_operator_assign
 
 // @f4 0x140309ec0
 // Does nothing (an empty override or callback).

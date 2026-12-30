@@ -20,7 +20,6 @@ void finishLoadedObjecthkbVariableValueSet(void* p)
 }   // namespace ns_finishLoadedObjecthkbVariableValueSet
 
 // @f4 0x1419b4420
-namespace ns_cleanupLoadedObjecthkbVariableValueSet {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
 struct Object;
@@ -34,7 +33,6 @@ void cleanupLoadedObjecthkbVariableValueSet(Object* apArg1)
 {
     apArg1->vf0(0);
 }
-}   // namespace ns_cleanupLoadedObjecthkbVariableValueSet
 
 // @f4 0x1419b4430
 extern unsigned char hkbVariableValueSet_vftable[];

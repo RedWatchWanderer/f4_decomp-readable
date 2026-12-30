@@ -85,7 +85,6 @@ int hkMemoryStreamReader_skip(Buffer* b, int n)
 }
 
 // @f4 0x141935990
-namespace ns_hkMemoryStreamReader_isOk {
 struct Object;
 struct Object2;
 
@@ -106,7 +105,6 @@ Object2* hkMemoryStreamReader_isOk(Object* apArg1, Object2* apArg2)
     apArg2->m0 = (apArg1->m24 == 0);
     return apArg2;
 }
-}   // namespace ns_hkMemoryStreamReader_isOk
 
 // @f4 0x1419359b0
 struct Stream

@@ -2125,7 +2125,6 @@ InitializedOwner* BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_WaveSettings
 }   // namespace ns_BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_WaveSettings_ctor
 
 // @f4 0x142528550
-namespace ns_BSScrapArray_bool_ctor_BSPathBuilder {
 void BSTArray_bool_BSScrapArrayAllocator_ctor_BSPathBuilder(void* apThis);
 
 void* BSScrapArray_bool_ctor_BSPathBuilder(void* apThis)
@@ -2133,7 +2132,6 @@ void* BSScrapArray_bool_ctor_BSPathBuilder(void* apThis)
 	BSTArray_bool_BSScrapArrayAllocator_ctor_BSPathBuilder(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScrapArray_bool_ctor_BSPathBuilder
 
 // @f4 0x142528570
 namespace ns_BSTArray_int_BSScrapArrayAllocator_ctor_BSPathBuilder {

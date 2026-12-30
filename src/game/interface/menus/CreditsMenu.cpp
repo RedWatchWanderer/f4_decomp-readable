@@ -390,7 +390,6 @@ bool CreditsMenu_lambda_9ca78ead_helper_func_cdecl(void* item)
 }   // namespace ns_CreditsMenu_lambda_9ca78ead_helper_func_cdecl
 
 // @f4 0x14126a910
-namespace ns_BSGFxObject_make_unique_ptr_char_17 {
 struct Object {
     virtual void* Destroy(unsigned int flags);
 };
@@ -426,7 +425,6 @@ void BSGFxObject_make_unique_ptr_char_17(Object** slot, char* source, void* argu
         created->Destroy(1);
     }
 }
-}   // namespace ns_BSGFxObject_make_unique_ptr_char_17
 
 // @f4 0x14126a9e0
 extern "C" {

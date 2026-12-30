@@ -389,13 +389,11 @@ unsigned int std_Rng_from_urng_Get_bits(RngFromUrng* self)
 }
 
 // @f4 0x141b136e0
-namespace ns_std_mersenne_twister_engine_max {
 // Always returns -1.
 int32_t std_mersenne_twister_engine_max()
 {
     return -1;
 }
-}   // namespace ns_std_mersenne_twister_engine_max
 
 // @f4 0x141b136f0
 int std_mersenne_twister_engine_min()

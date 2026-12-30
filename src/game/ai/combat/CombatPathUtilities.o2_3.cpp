@@ -4482,7 +4482,6 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestFlight_CombatPathDest
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141221500
-namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone {
 struct CleanupContext;
 struct ManagedObject
 {
@@ -4496,7 +4495,6 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestFlyingAttack_CombatPa
         object->Delete(1);
     }
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone
 
 // @f4 0x141221520
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")

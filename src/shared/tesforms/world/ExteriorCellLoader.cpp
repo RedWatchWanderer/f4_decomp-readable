@@ -3103,7 +3103,6 @@ RefCounted** NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader_2(RefCo
 }   // namespace ns_NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader_2
 
 // @f4 0x140394de0
-namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_CellLoaderTask {
 // Reference-counted object: vtable pointer, payload, then the count.
 struct RefObject
 {
@@ -3133,7 +3132,6 @@ bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_CellLoad
 
     return true;
 }
-}   // namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_CellLoaderTask
 
 // @f4 0x140394e30
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CellLoaderTask {

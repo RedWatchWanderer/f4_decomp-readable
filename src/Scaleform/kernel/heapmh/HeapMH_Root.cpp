@@ -10,7 +10,6 @@
 #include "shared/Pointer.h"
 
 // @f4 0x14211e370
-namespace ns_Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_ctor {
 struct Object
 {
     Object* Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_ctor();
@@ -26,7 +25,6 @@ Object* Object::Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_c
     prev = this;
     return this;
 }
-}   // namespace ns_Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_ctor
 
 // @f4 0x14211e380
 Pointer* Scaleform_RadixTree_ctor_HeapMH(Pointer* ptr)

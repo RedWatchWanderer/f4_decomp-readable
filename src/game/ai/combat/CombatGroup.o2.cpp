@@ -31,7 +31,6 @@ void CombatBlackboardMember_DestroyObject_Actor(void* self, void* object)
 }
 
 // @f4 0x14103b540
-namespace ns_BSTScatterTableKernel_DestructEntry_BSPointerHandle_BSTSetKeyValuePolicy {
 struct Self {
     void* f000;
     void* value;
@@ -42,7 +41,6 @@ void BSTScatterTableKernel_DestructEntry_BSPointerHandle_BSTSetKeyValuePolicy(Se
 {
     self->value = nullptr;
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_BSPointerHandle_BSTSetKeyValuePolicy
 
 // @f4 0x14103b550
 // Does nothing (an empty override or callback).

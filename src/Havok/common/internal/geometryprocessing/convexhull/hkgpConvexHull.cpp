@@ -126,7 +126,6 @@ hkgpConvexHull::BuildConfig::BuildConfig()
 }   // namespace ns_hkgpConvexHull_BuildConfig_ctor
 
 // @f4 0x141811880
-namespace ns_hkgpConvexHull_SimplifyConfig_ctor {
 struct SimplifyConfig;
 
 struct SimplifyConfig
@@ -147,7 +146,6 @@ SimplifyConfig* hkgpConvexHull_SimplifyConfig_ctor(SimplifyConfig* apArg1)
     apArg1->m10 = 0;
     return apArg1;
 }
-}   // namespace ns_hkgpConvexHull_SimplifyConfig_ctor
 
 // @f4 0x1418118a0
 namespace ns_hkgpConvexHull_AbsoluteScaleConfig_ctor {

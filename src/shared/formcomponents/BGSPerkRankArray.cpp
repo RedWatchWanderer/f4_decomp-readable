@@ -288,7 +288,6 @@ bool BGSPerkRankArray_lambda_6666acb5_helper_func_cdecl(void* const& item)
 }
 
 // @f4 0x140146bc0
-namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Add_int {
 struct Object;
 struct Elem1_8;
 
@@ -318,7 +317,6 @@ unsigned int BSTArray_unsigned_int_BSScrapArrayAllocator_Add_int(Object* apThis,
 	}
 	return r0;
 }
-}   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Add_int
 
 // @f4 0x140146d10
 uint64_t TESForm_GetFile(uint64_t, uint32_t);

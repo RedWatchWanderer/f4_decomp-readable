@@ -2229,7 +2229,6 @@ bool CompareArraysIgnoreOrder_BGSKeyword_ArrayEqualFunctor_BSScrapArrayAllocator
 }
 
 // @f4 0x140033750
-namespace ns_CompareArraysIgnoreOrder_BGSKeyword_BSScrapArrayAllocator_8 {
 struct Record;
 
 struct RecordSet
@@ -2273,7 +2272,6 @@ bool CompareArraysIgnoreOrder_BGSKeyword_BSScrapArrayAllocator_8(const RecordSet
     }
     return false;
 }
-}   // namespace ns_CompareArraysIgnoreOrder_BGSKeyword_BSScrapArrayAllocator_8
 
 // @f4 0x1400337f0
 namespace ns_BSTArray_ConditionalRemove_SubGraphData {
@@ -3639,12 +3637,10 @@ uint64_t* BSTArray_BGSKeyword_BSScrapArrayAllocator_operator_index(ArrayContaine
 }
 
 // @f4 0x1400353a0
-namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_operator_index {
 void** BSTArray_IKeywordFormBase_BSScrapArrayAllocator_operator_index(void** apThis, unsigned int auiIndex)
 {
 	return reinterpret_cast<void**>(apThis[1]) + auiIndex;
 }
-}   // namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_operator_index
 
 // @f4 0x1400353b0
 namespace ns_BSTArray_SubGraphData_BSTArrayHeapAllocator_operator_index_BGSAnimationSubGraphDataSingleton {
@@ -3733,13 +3729,11 @@ void* BSTArrayIterator_BGSKeyword_operator_mul(SlotObject* self)
 }
 
 // @f4 0x140035420
-namespace ns_BSTArrayIterator_SubGraphData_operator_mul {
 // src: reasoned; reads the pointer the object starts with.
 void* BSTArrayIterator_SubGraphData_operator_mul(void* const* self)
 {
     return self[0];
 }
-}   // namespace ns_BSTArrayIterator_SubGraphData_operator_mul
 
 // @f4 0x140035430
 // Holds one pointer as its first member.
@@ -3783,14 +3777,12 @@ EntryIterator& EntryIterator::BSTArrayConstIterator_BGSKeyword_operator_inc()
 }
 
 // @f4 0x140035460
-namespace ns_BSTArrayConstIterator_SubGraphData_operator_inc {
 // Advances the stride counter by a full record and returns the owning block.
 unsigned long long* BSTArrayConstIterator_SubGraphData_operator_inc(unsigned long long* self)
 {
     *self += 0x70;
     return self;
 }
-}   // namespace ns_BSTArrayConstIterator_SubGraphData_operator_inc
 
 // @f4 0x140035470
 // Steps a cursor over 8-byte entries to the next entry and hands the cursor back.
@@ -3856,12 +3848,10 @@ bool ArrayEqualFunctor_unsigned_int_unsigned_int_operator_call(void* self, Self*
 }
 
 // @f4 0x1400354e0
-namespace ns_ArrayEqualFunctor_BGSKeyword_BGSKeyword_operator_call_BGSAnimationSubGraphDataSingleton {
 bool ArrayEqualFunctor_BGSKeyword_BGSKeyword_operator_call_BGSAnimationSubGraphDataSingleton(void* apThis, void** appLeft, void** appRight)
 {
 	return *appLeft == *appRight;
 }
-}   // namespace ns_ArrayEqualFunctor_BGSKeyword_BGSKeyword_operator_call_BGSAnimationSubGraphDataSingleton
 
 // @f4 0x1400354f0
 // BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_uint_BSTScatterTableHeapAllocator: stores a 32-bit value through the pointer held by the first argument and reports success.  src: reasoned name (placeholder kept)
@@ -4413,10 +4403,8 @@ void BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_DestructItems()
 }
 
 // @f4 0x140035cd0
-namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_DestructItems {
 // Empty stub: performs no work and returns to the caller.
 void __stdcall BSTArray_BGSKeyword_BSScrapArrayAllocator_DestructItems() {}
-}   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x140035e00
 namespace ns_BSTArray_RaceSubGraphData_BSTArrayHeapAllocator_DestructItems {
@@ -4691,13 +4679,11 @@ void __stdcall BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSinglet
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton
 
 // @f4 0x1400362c0
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_PageEnd {
 // Addresses the table area sitting behind the block header.
 void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_PageEnd(char* block)
 {
     return block + 0x100;
 }
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_PageEnd
 
 // @f4 0x1400362d0
 namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_PageEndT {
@@ -4781,12 +4767,10 @@ void* BSTSingletonSDMBase_QInstancePtr_BGSAnimationSubGraphDataSingleton()
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_BGSAnimationSubGraphDataSingleton
 
 // @f4 0x140036340
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_unsigned_int_QKey {
 void* BSTScatterTableDefaultKVStorage_unsigned_int_unsigned_int_QKey(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_unsigned_int_QKey
 
 // @f4 0x140036350
 void* BSTScatterTableEntry_QKey_uint_BSTScatterTableDefaultKVStorage(void* self)
@@ -4831,7 +4815,6 @@ uint32_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_QSize(DwordAt3
 }
 
 // @f4 0x1400363a0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSAnimationSubGraphDataSingleton {
 extern uint8_t BSTScatterTableKernel_deadbeef[];
 
 // Returns the address of a static object.
@@ -4839,7 +4822,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSAnimationSubGraphDataSingleton()
 {
     return BSTScatterTableKernel_deadbeef;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSAnimationSubGraphDataSingleton
 
 // @f4 0x1400363b0
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_unsigned_int_QValue {
@@ -5150,7 +5132,6 @@ KeywordIterator KeywordArray::RemoveFast(KeywordIterator aWhere)
 }   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x140036890
-namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_RemoveFast_uint {
 struct PointerArrayOwner {
     uint64_t prefix;
     BSTArrayHeapAllocator allocator;
@@ -5167,7 +5148,6 @@ void RemovePointerArrayItems(PointerArrayOwner* self, uint32_t index, uint32_t c
     array.MoveItems(self->allocator.data, index, size - moveCount, moveCount, 8);
     array.size -= count;
 }
-}   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_RemoveFast_uint
 
 // @f4 0x1400368f0
 namespace ns_BSTArray_SubGraphData_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {

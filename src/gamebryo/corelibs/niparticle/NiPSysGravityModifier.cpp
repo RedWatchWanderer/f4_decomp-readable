@@ -571,7 +571,6 @@ void NiBinaryStreamLoadEnum_NiPSysGravityModifier_ForceType(NiBinaryStream* apTh
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPSysGravityModifier_ForceType
 
 // @f4 0x141c60380
-namespace ns_NiBinaryStreamSaveEnum_NiPSysGravityModifier_ForceType {
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
 
@@ -585,10 +584,8 @@ void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
     const size_t transferred = stream->dispatch[6](stream, buffer, 4);
     stream->position += transferred;
 }
-}   // namespace ns_NiBinaryStreamSaveEnum_NiPSysGravityModifier_ForceType
 
 // @f4 0x141c603a0
-namespace ns_NiStreamLoadEnum_NiPSysGravityModifier_ForceType {
 struct Stream
 {
 	virtual void F0();
@@ -606,7 +603,6 @@ void NiStreamLoadEnum_NiPSysGravityModifier_ForceType(char* apThis, void* apValu
 	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
 	pStream->iPos += pStream->Read(apValue, 4);
 }
-}   // namespace ns_NiStreamLoadEnum_NiPSysGravityModifier_ForceType
 
 // @f4 0x141c603d0
 namespace ns_NiStreamSaveEnum_NiPSysGravityModifier_ForceType {

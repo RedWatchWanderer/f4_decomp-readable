@@ -154,7 +154,6 @@ void BGSModelMaterialSwap::LoadModelMaterialSwapChunk(BGSModelMaterialSwap* apMo
 }   // namespace ns_BGSModelMaterialSwap_LoadModelMaterialSwapChunk
 
 // @f4 0x140053010
-namespace ns_BGSModelMaterialSwap_HasMaterialSwap {
 extern void* TESBipedModelForm_GetWorldTESModel_TESForm(void*);
 extern char TESForm_RTTI_Type_Descriptor;
 extern char BGSModelMaterialSwap_RTTI_Type_Descriptor;
@@ -169,7 +168,6 @@ bool BGSModelMaterialSwap_HasMaterialSwap(void* self)
         found = true;
     return found;
 }
-}   // namespace ns_BGSModelMaterialSwap_HasMaterialSwap
 
 // @f4 0x140053080
 namespace ns_BGSModelMaterialSwap_SwapMaterials_BGSMaterialSwap {
@@ -848,7 +846,6 @@ void* BGSModelMaterialSwap::BGSModelMaterialSwap_scalar_deleting_dtor(unsigned i
 }   // namespace ns_BGSModelMaterialSwap_scalar_deleting_dtor
 
 // @f4 0x140053f30
-namespace ns_BSstristr_BGSModelMaterialSwap {
 // src: PC_PDB_2019 0x140053f30
 
 const char* BSstristr(const char* apString1, const char* apString2)
@@ -865,7 +862,6 @@ const char* BSstristr(const char* apString1, const char* apString2)
     }
     return nullptr;
 }
-}   // namespace ns_BSstristr_BGSModelMaterialSwap
 
 // @f4 0x140054060
 namespace ns_BGSModelMaterialSwap_GetAsModelMaterialSwap {
@@ -1303,7 +1299,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMateria
 }
 
 // @f4 0x1429a2910
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSModelMaterialSwap {
 extern unsigned char EmptyIdentifierSC_BGSModelMaterialSwap[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1311,7 +1306,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSModelMaterialSwap()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSModelMaterialSwap, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSModelMaterialSwap
 
 // @f4 0x142b52870
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMaterialSwap {

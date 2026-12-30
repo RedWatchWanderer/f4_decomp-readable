@@ -16316,7 +16316,6 @@ extern "C" Scaleform_GFx_MovieImpl_LevelInfo_ctor_AS3_All_Src* Scaleform_GFx_Mov
 }
 
 // @f4 0x1420605f0
-namespace ns_Scaleform_GFx_MovieImpl_LevelInfo_ctor_AS3_All_2 {
 struct LevelInfo
 {
 	char pad00[0x8];
@@ -16329,7 +16328,6 @@ LevelInfo* Scaleform_GFx_MovieImpl_LevelInfo_ctor_AS3_All_2(LevelInfo* apThis)
 	apThis->pSprite = 0;
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_MovieImpl_LevelInfo_ctor_AS3_All_2
 
 // @f4 0x142060600
 namespace ns_Scaleform_GFx_AS3_RefCountCollector_ListRootNode_ctor {

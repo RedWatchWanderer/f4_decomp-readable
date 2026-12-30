@@ -498,7 +498,6 @@ void PipboyCompanionService::SendCachedMapData()
 }   // namespace ns_PipboyCompanionService_SendCachedMapData
 
 // @f4 0x1409fdf80
-namespace ns_PipboyCompanionService_lambda_b27fc86c_operator_call {
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
 class SlotSixObject {
 public:
@@ -524,10 +523,8 @@ uint32_t SlotSixVisitor::PipboyCompanionService_lambda_b27fc86c_operator_call(Sl
     }
     return 1;
 }
-}   // namespace ns_PipboyCompanionService_lambda_b27fc86c_operator_call
 
 // @f4 0x1409fdfb0
-namespace ns_PipboyCompanionService_lambda_b27fc86c_helper_func_cdecl {
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
@@ -538,7 +535,6 @@ uint32_t PipboyCompanionService_lambda_b27fc86c_helper_func_cdecl(BGSBaseAlias* 
     }
     return 1;
 }
-}   // namespace ns_PipboyCompanionService_lambda_b27fc86c_helper_func_cdecl
 
 // @f4 0x1409fdff0
 namespace ns_PipboyCompanionService_lambda_1e69911c_operator_call {

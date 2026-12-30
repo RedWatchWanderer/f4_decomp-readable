@@ -89,7 +89,6 @@ bool NiCollisionObject_RegisterStreamables(NiCollisionObject* object, void* valu
 }   // namespace ns_NiCollisionObject_RegisterStreamables
 
 // @f4 0x142971cf0
-namespace ns_NiCollisionObject_SaveBinary {
 
 
 
@@ -100,7 +99,6 @@ void NiCollisionObject_SaveBinary(NiCollisionObject* apThis, NiStream& apArg1)
 	NiObject_SaveBinary();
 	apArg1.SaveLinkID(apThis->m_pkSceneObject);
 }
-}   // namespace ns_NiCollisionObject_SaveBinary
 
 // @f4 0x142971d30
 // src: PC_PDB_2019 0x142971d30

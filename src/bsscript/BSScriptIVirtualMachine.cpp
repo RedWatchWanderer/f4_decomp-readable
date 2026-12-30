@@ -112,7 +112,6 @@ void BSScript_IClientVM_dtor(void* self)
 }
 
 // @f4 0x1426fcf50
-namespace ns_BSScript_IStackCallbackSaveInterface_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -123,7 +122,6 @@ void BSScript_IStackCallbackSaveInterface_dtor(void* self)
 {
     *(void**)self = BSScript_IStackCallbackSaveInterface_vftable;
 }
-}   // namespace ns_BSScript_IStackCallbackSaveInterface_dtor
 
 // @f4 0x1426fcf70
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -164,7 +162,6 @@ void BSScript_IVMSaveLoadInterface_dtor(void* self)
 }
 
 // @f4 0x1426fcfd0
-namespace ns_BSScript_IVMDebugInterface_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -175,7 +172,6 @@ void BSScript_IVMDebugInterface_dtor(void* self)
 {
     *(void**)self = BSScript_IVMDebugInterface_vftable;
 }
-}   // namespace ns_BSScript_IVMDebugInterface_dtor
 
 // @f4 0x1426fcff0
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)

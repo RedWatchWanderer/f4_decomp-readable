@@ -998,7 +998,6 @@ void SendHUDMessage_ShowFatigueWarningOnHUD()
 }   // namespace ns_SendHUDMessage_ShowFatigueWarningOnHUD
 
 // @f4 0x140ae2d40
-namespace ns_SendHUDMessage_lambda_1ebe2d6e_operator_call {
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
 class SlotSixObject {
 public:
@@ -1024,7 +1023,6 @@ uint32_t SlotSixVisitor::SendHUDMessage_lambda_1ebe2d6e_operator_call(SlotSixObj
     }
     return 1;
 }
-}   // namespace ns_SendHUDMessage_lambda_1ebe2d6e_operator_call
 
 // @f4 0x140ae2d70
 namespace ns_SendHUDMessage_lambda_1ebe2d6e_helper_func_cdecl {
@@ -2615,7 +2613,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SendHUDMessage
 
 // @f4 0x142a81e40
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SendHUDMessage {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2628,7 +2625,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SendHUDMessage
 
 // @f4 0x142a81e90
 void atexit_atonexit(void (*)());

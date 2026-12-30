@@ -6817,12 +6817,10 @@ bool BSScript_NativeFunction2_HasStub_Object_bool_Variable(Attached12ed* self)
 }   // namespace ns_BSScript_NativeFunction2_HasStub_Object_bool_Variable
 
 // @f4 0x1413e36d0
-namespace ns_BSScript_NativeFunction2_HasStub_Object_bool {
 bool BSScript_NativeFunction2_HasStub_Object_bool(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<void *const *>(bytes + 0x50) != nullptr;
 }
-}   // namespace ns_BSScript_NativeFunction2_HasStub_Object_bool
 
 // @f4 0x1413e36e0
 namespace ns_BSScript_NativeFunction2_HasStub_Object_bool_TESObjectREFR_BSFixedString {

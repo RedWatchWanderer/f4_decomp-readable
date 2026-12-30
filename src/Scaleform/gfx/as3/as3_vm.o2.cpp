@@ -83,7 +83,6 @@ BlockRange* BlockRange::Scaleform_GFx_AS3_StackReader_ctor(char* a_block)
 }
 
 // @f4 0x1420635c0
-namespace ns_Scaleform_GFx_AS3_TR_StackReader_ctor {
 struct StackReader;
 
 struct StackReader
@@ -100,7 +99,6 @@ StackReader* Scaleform_GFx_AS3_TR_StackReader_ctor(StackReader* apThis, unsigned
 	apThis->Num = 0;
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_AS3_TR_StackReader_ctor
 
 // @f4 0x1420635e0
 namespace ns_Scaleform_GFx_AS3_Stage_ctor {

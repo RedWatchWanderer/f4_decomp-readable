@@ -43,7 +43,6 @@ void* hkClassMemberAccessor_ctor_hkClass(void* apArg1)
 }
 
 // @f4 0x141938990
-namespace ns_hkClassMemberAccessor_isOk {
 struct Object;
 struct Object2;
 
@@ -63,7 +62,6 @@ Object2* hkClassMemberAccessor_isOk(Object* apArg1, Object2* apArg2)
     apArg2->m0 = (apArg1->m0 != 0);
     return apArg2;
 }
-}   // namespace ns_hkClassMemberAccessor_isOk
 
 // @f4 0x1419389b0
 class EnchantmentItem;

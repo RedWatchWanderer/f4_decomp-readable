@@ -6683,7 +6683,6 @@ void WaitForResourceRecalcFunctor::GameScript_WaitForResourceRecalcFunctor_dtor(
 }   // namespace ns_GameScript_WaitForResourceRecalcFunctor_dtor
 
 // @f4 0x14142cc50
-namespace ns_GameScript_WriteStackWrapper_dtor {
 struct WriteStackWrapper {
     uint8_t unk00[0x10];
     uint8_t unk10[0x18];
@@ -6710,7 +6709,6 @@ extern "C" void GameScript_WriteStackWrapper_dtor(WriteStackWrapper* self)
         *reinterpret_cast<void**>(base + 0x18) = nullptr;
     }
 }
-}   // namespace ns_GameScript_WriteStackWrapper_dtor
 
 // @f4 0x14142cd30
 namespace ns_GameScript_LinkParentFunctor_lambda_10580ac7_operator_call {
@@ -6910,7 +6908,6 @@ void std_Func_class_operator_call_ExtraDataList(char* apThis)
 }   // namespace ns_std_Func_class_operator_call_ExtraDataList
 
 // @f4 0x14142cf10
-namespace ns_GameScript_GetWorkshopOwnedObjectsLinkedRefChildVisitor_operator_call {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* self, void** out);
 extern "C" bool TESObjectREFR_IsAnOwner(void* self, void* a, uint32_t b, bool c);
 extern "C" void BSTArray_Add_TESObjectREFR(void* self, void** value);
@@ -6949,7 +6946,6 @@ extern "C" int GameScript_GetWorkshopOwnedObjectsLinkedRefChildVisitor_operator_
     }
     return 1;
 }
-}   // namespace ns_GameScript_GetWorkshopOwnedObjectsLinkedRefChildVisitor_operator_call
 
 // @f4 0x14142d530
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_7e875a23 {

@@ -2655,7 +2655,6 @@ StaticMessageQueue* BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_ctor(St
 }   // namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_ctor
 
 // @f4 0x1424a9530
-namespace ns_BSTObjectArena_ctor_PathingTaskData {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
 struct Object
@@ -2683,7 +2682,6 @@ void* BSTObjectArena_ctor_PathingTaskData(void* apArg1)
     obj->field7 = 0;
     return apArg1;
 }
-}   // namespace ns_BSTObjectArena_ctor_PathingTaskData
 
 // @f4 0x1424a9670
 void BSTLocklessQueue_ObjQueueBase_ctor_NiAVObject_512(void* apThis);

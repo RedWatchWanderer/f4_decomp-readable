@@ -5708,7 +5708,6 @@ void hkRefPtr_hkaSkeleton_setAndDontIncrementRefCount(hkaSkeleton** slot, hkaSke
 }   // namespace ns_hkRefPtr_hkaSkeleton_setAndDontIncrementRefCount
 
 // @f4 0x14164a6c0
-namespace ns_hkRefPtr_hkaSkeletonMapper_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hkaSkeletonMapper
@@ -5747,10 +5746,8 @@ void hkRefPtr_hkaSkeletonMapper_setAndDontIncrementRefCount(hkaSkeletonMapper** 
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkaSkeletonMapper_setAndDontIncrementRefCount
 
 // @f4 0x14164a730
-namespace ns_hkRefPtr_hkbCharacterSetup_setAndDontIncrementRefCount_BShkbAnimationGraph {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hkbCharacterSetup
@@ -5789,10 +5786,8 @@ void hkRefPtr_hkbCharacterSetup_setAndDontIncrementRefCount(hkbCharacterSetup** 
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkbCharacterSetup_setAndDontIncrementRefCount_BShkbAnimationGraph
 
 // @f4 0x14164a7a0
-namespace ns_hkRefPtr_hkTask_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hkTask
@@ -5831,10 +5826,8 @@ void hkRefPtr_hkTask_setAndDontIncrementRefCount(hkTask** slot, hkTask* object)
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkTask_setAndDontIncrementRefCount
 
 // @f4 0x14164a810
-namespace ns_hkRefPtr_hkbAnimationBindingSet_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hkbAnimationBindingSet
@@ -5873,10 +5866,8 @@ void hkRefPtr_hkbAnimationBindingSet_setAndDontIncrementRefCount(hkbAnimationBin
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkbAnimationBindingSet_setAndDontIncrementRefCount
 
 // @f4 0x14164a880
-namespace ns_hkRefPtr_hkbBehaviorGraph_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hkbBehaviorGraph
@@ -5915,7 +5906,6 @@ void hkRefPtr_hkbBehaviorGraph_setAndDontIncrementRefCount(hkbBehaviorGraph** sl
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkbBehaviorGraph_setAndDontIncrementRefCount
 
 // @f4 0x14164a8f0
 struct ReferencedResource
@@ -5972,7 +5962,6 @@ void hkRefPtr_hkbEventPayload_setAndDontIncrementRefCount(ResourceReference* ref
 }
 
 // @f4 0x14164a960
-namespace ns_hkRefPtr_hkbSymbolIdMap_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hkbSymbolIdMap
@@ -6011,7 +6000,6 @@ void hkRefPtr_hkbSymbolIdMap_setAndDontIncrementRefCount(hkbSymbolIdMap** slot, 
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkbSymbolIdMap_setAndDontIncrementRefCount
 
 // @f4 0x14164a9d0
 namespace ns_hkQueue_hkbEvent_setCapacity {

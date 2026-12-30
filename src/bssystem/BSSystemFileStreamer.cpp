@@ -2684,7 +2684,6 @@ namespace BSSystemFileStreamer
 }   // namespace ns_BSSystemFileStreamer_Streamer_StreamerThread_scalar_deleting_dtor
 
 // @f4 0x141b4a9e0
-namespace ns_BSSystemFileStreamer_Streamer_AcquirePinnedEntry {
 struct CacheEntryConcurrentState { volatile unsigned int state; };
 extern void** BSSystemFileStreamer_Streamer_FindSlot(void* cache, unsigned int key, unsigned __int64 tag);
 // src: reasoned name; acquires a matching live cache entry and records hits or misses.
@@ -2715,7 +2714,6 @@ void* AcquireMatchingCacheEntry(void* cache, const unsigned int* key, unsigned _
     _InterlockedExchangeAdd64(reinterpret_cast<__int64*>(state + 0x1c0), result == 0 ? 1 : 0);
     return result;
 }
-}   // namespace ns_BSSystemFileStreamer_Streamer_AcquirePinnedEntry
 
 // @f4 0x141b4aab0
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer {

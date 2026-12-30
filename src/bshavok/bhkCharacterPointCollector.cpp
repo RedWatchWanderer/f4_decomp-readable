@@ -871,7 +871,6 @@ BSContainer::ForEachResult Unknown_Array::BSTArray_ForEach_lambda_3bb9f513(const
 }   // namespace ns_BSTArray_ForEach_lambda_3bb9f513
 
 // @f4 0x141e1c440
-namespace ns_BSTArray_ctor_bhkCharacterPointCollector {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
 void BSTAlignedHeapArrayAllocatorBase_ctor(BSTArrayHeapAllocator* self);
@@ -890,7 +889,6 @@ RecordArray* BSTArray_ctor_bhkCharacterPointCollector(RecordArray* self)
     BSTArrayBase_ctor(&self->count);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_bhkCharacterPointCollector
 
 // @f4 0x141e1c580
 namespace ns_BSTArray_dtor_bhkCharacterPointCollector {
@@ -1132,7 +1130,6 @@ template void BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeap
 }   // namespace ns_BSTArray_Clear_bhkCharacterPointCollector
 
 // @f4 0x141e1c8b0
-namespace ns_BSTArray_DestructItems_bhkCharacterPointCollector {
 struct RefObj {
     virtual ~RefObj();
     virtual void DeleteThis();
@@ -1167,7 +1164,6 @@ void Arr::DestructItems(uint32_t idx, uint32_t count) {
         ++p;
     }
 }
-}   // namespace ns_BSTArray_DestructItems_bhkCharacterPointCollector
 
 // @f4 0x141e1c910
 namespace ns_BSTArray_MoveItems_bhkCharacterPointCollector {

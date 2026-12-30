@@ -8,7 +8,6 @@
 #include "havok_base.h"
 
 // @f4 0x141a5e480
-namespace ns_finishLoadedObjecthknpMaterial {
 void hknpMaterial_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthknpMaterial(void* object)
@@ -16,7 +15,6 @@ void finishLoadedObjecthknpMaterial(void* object)
     if (object != 0)
         hknpMaterial_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthknpMaterial
 
 // @f4 0x141a5e4a0
 void hkStringPtr_dtor();

@@ -1001,7 +1001,6 @@ AxisBounds* MovementAvoidBoxQuery_ctor_MovementPathManagerAgentAvoidBox(AxisBoun
 }
 
 // @f4 0x14254ca60
-namespace ns_BSTSmartPointer_operator_assign_MovementPathManagerAgentAvoidBox {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -1021,7 +1020,6 @@ RefCounted** BSTSmartPointer_operator_assign_MovementPathManagerAgentAvoidBox(Re
 	}
 	return apThis;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_MovementPathManagerAgentAvoidBox
 
 // @f4 0x14254cc90
 namespace ns_IsTeleportDoorOnPath_operator_call {

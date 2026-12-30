@@ -4966,14 +4966,12 @@ bool AStarSearch_QSearchFinished(void* object)
 }
 
 // @f4 0x1424d5b40
-namespace ns_AStarSearch_QSearchStarted {
 struct Obj {
     char m_pad_0x0[0x118];
     void* m_value;
 };
 
 bool AStarSearch_QSearchStarted(Obj* self) { return self->m_value != 0; }
-}   // namespace ns_AStarSearch_QSearchStarted
 
 // @f4 0x1424d5b50
 bool BSPathSmootherPOV_QStart(const unsigned int* value)

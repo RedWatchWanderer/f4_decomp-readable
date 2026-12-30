@@ -339,12 +339,10 @@ void CustomActorPackageData_ResetPackData(uint64_t self, uint64_t apPack)
 }   // namespace ns_CustomActorPackageData_ResetPackData
 
 // @f4 0x140f52360
-namespace ns_CustomActorPackageData_GetProcedureExecState {
 
 IProcedureTreeExecState* CustomActorPackageData_GetProcedureExecState(CustomActorPackageData* self) {
     return self->pProcedureExecState;
 }
-}   // namespace ns_CustomActorPackageData_GetProcedureExecState
 
 // @f4 0x140f52370
 namespace ns_CustomActorPackageData_SetProcedureExecState {

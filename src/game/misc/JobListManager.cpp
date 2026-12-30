@@ -2442,7 +2442,6 @@ void BSTSingletonSDM_KillSDM_JobListManager() {
 }   // namespace ns_BSTSingletonSDM_KillSDM_JobListManager
 
 // @f4 0x140cc01a0
-namespace ns_BSTSingletonSDMBase_KillSDM_JobListManager {
 // JobListManager::ServingThread: the singleton object (destroyed through its virtual destructor).
 class JobListManager_ServingThread {
 public:
@@ -2465,7 +2464,6 @@ void JobListManager_ServingThreadSDMBase::KillSDM()
         BSTSingletonSDMBase_pinstanceS_JobListManager_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_JobListManager
 
 // @f4 0x140cc01d0
 namespace ns_BSResource_EntryQueue_Pop_BSShaderData {

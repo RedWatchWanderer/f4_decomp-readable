@@ -11682,7 +11682,7 @@
 },
 {
 "address":"0x1421a8a10",
-"symbol":"?Scaleform_GFx_AS3_Abc_HasTraits_ctor@ns_Scaleform_GFx_AS3_Abc_HasTraits_ctor@@YAPEAUHasTraits@1@PEAU21@@Z",
+"symbol":"?Scaleform_GFx_AS3_Abc_HasTraits_ctor@@YAPEAUHasTraits@@PEAU1@@Z",
 "size":17
 },
 {
@@ -14975,7 +14975,7 @@
 },
 {
 "address":"0x1420605f0",
-"symbol":"?Scaleform_GFx_MovieImpl_LevelInfo_ctor_AS3_All_2@ns_Scaleform_GFx_MovieImpl_LevelInfo_ctor_AS3_All_2@@YAPEAULevelInfo@1@PEAU21@@Z",
+"symbol":"?Scaleform_GFx_MovieImpl_LevelInfo_ctor_AS3_All_2@@YAPEAULevelInfo@@PEAU1@@Z",
 "size":12
 },
 {
@@ -20498,7 +20498,7 @@
 },
 {
 "address":"0x1420635c0",
-"symbol":"?Scaleform_GFx_AS3_TR_StackReader_ctor@ns_Scaleform_GFx_AS3_TR_StackReader_ctor@@YAPEAUStackReader@1@PEAU21@_K1@Z",
+"symbol":"?Scaleform_GFx_AS3_TR_StackReader_ctor@@YAPEAUStackReader@@PEAU1@_K1@Z",
 "size":18
 },
 {
@@ -27532,7 +27532,7 @@
 },
 {
 "address":"0x1420a3d10",
-"symbol":"?Scaleform_GFx_AS3_VSBase_GetCurrent@VSBase@ns_Scaleform_GFx_AS3_VSBase_GetCurrent@@QEAAPEAXXZ",
+"symbol":"?Scaleform_GFx_AS3_VSBase_GetCurrent@VSBase@@QEAAPEAXXZ",
 "size":4
 },
 {
@@ -28825,7 +28825,7 @@
 },
 {
 "address":"0x1420a7d20",
-"symbol":"?GetLength@ByteArray@ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetLength@@QEAAHXZ",
+"symbol":"?GetLength@ByteArray@@QEAAHXZ",
 "size":4
 },
 {
@@ -28940,7 +28940,7 @@
 },
 {
 "address":"0x1420a8580",
-"symbol":"?GetMemoryPool@MsgFormat@ns_Scaleform_MsgFormat_GetMemoryPool@@QEAAPEAXXZ",
+"symbol":"?GetMemoryPool@MsgFormat@@QEAAPEAXXZ",
 "size":8
 },
 {
@@ -29090,7 +29090,7 @@
 },
 {
 "address":"0x1420a8f40",
-"symbol":"?Scaleform_GFx_AS3_NamespaceSet_GetNamespaces@NamespaceSet@ns_Scaleform_GFx_AS3_NamespaceSet_GetNamespaces@@QEAAPEAXXZ",
+"symbol":"?Scaleform_GFx_AS3_NamespaceSet_GetNamespaces@NamespaceSet@@QEAAPEAXXZ",
 "size":5
 },
 {
@@ -30305,7 +30305,7 @@
 },
 {
 "address":"0x1420b2ee0",
-"symbol":"?IsAutoSize@TextField@ns_Scaleform_GFx_TextField_IsAutoSize@@QEAAHXZ",
+"symbol":"?IsAutoSize@TextField@@QEAAHXZ",
 "size":10
 },
 {
@@ -30967,7 +30967,7 @@
 },
 {
 "address":"0x1420b3b10",
-"symbol":"?IsFlagSet@DisplayInfo@ns_Scaleform_GFx_Value_DisplayInfo_IsFlagSet@@QEAA_NI@Z",
+"symbol":"?IsFlagSet@DisplayInfo@@QEAA_NI@Z",
 "size":13
 },
 {
@@ -31077,7 +31077,7 @@
 },
 {
 "address":"0x1420b3cc0",
-"symbol":"?Scaleform_GFx_AS3_RefCountBaseGC_328_IsInRootList@ns_Scaleform_GFx_AS3_RefCountBaseGC_328_IsInRootList@@YAIPEAUHolder@1@@Z",
+"symbol":"?Scaleform_GFx_AS3_RefCountBaseGC_328_IsInRootList@@YAIPEAUHolder@@@Z",
 "size":7
 },
 {
@@ -31622,7 +31622,7 @@
 },
 {
 "address":"0x1420b4f50",
-"symbol":"?Scaleform_GFx_AS3_LoadQueueEntryMT_LoadMovie_IsPreloadingFinished@ns_Scaleform_GFx_AS3_LoadQueueEntryMT_LoadMovie_IsPreloadingFinished@@YAXPEAULoadQueueEntryMT_LoadMovie@1@@Z",
+"symbol":"?Scaleform_GFx_AS3_LoadQueueEntryMT_LoadMovie_IsPreloadingFinished@@YAXPEAULoadQueueEntryMT_LoadMovie@@@Z",
 "size":9
 },
 {
@@ -31657,7 +31657,7 @@
 },
 {
 "address":"0x1420b5150",
-"symbol":"?IsPublic@NamespaceInfo@ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_IsPublic@@QEAA_NXZ",
+"symbol":"?IsPublic@NamespaceInfo@@QEAA_NXZ",
 "size":10
 },
 {
@@ -31947,7 +31947,7 @@
 },
 {
 "address":"0x1420b5f00",
-"symbol":"?IsWordWrap@DocView@ns_Scaleform_Render_Text_DocView_IsWordWrap@@QEBAIXZ",
+"symbol":"?IsWordWrap@DocView@@QEBAIXZ",
 "size":14
 },
 {
@@ -32287,7 +32287,7 @@
 },
 {
 "address":"0x1420b9800",
-"symbol":"?NotifyDestroy@UserDataHolder@ns_Scaleform_GFx_AS3_Object_UserDataHolder_NotifyDestroy@@QEAAXPEAX@Z",
+"symbol":"?NotifyDestroy@UserDataHolder@@QEAAXPEAX@Z",
 "size":73
 },
 {
@@ -32846,6 +32846,7 @@
 "?Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2@ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_StringDataPtr@@YAPEAURefCounted_1420b7370@1@PEAX00@Z":"0x1421ac390",
 "?Scaleform_GFx_ASStringNode_ReleaseNode@ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_StringDataPtr@@YAXPEAURefCounted_1420b7370@1@@Z":"0x1421aca00",
 "?Scaleform_GFx_ASStringNode_ReleaseNode@ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_char@@YAXPEAURefCounted_1420b7370@1@@Z":"0x1421aca00",
+"?Scaleform_GFx_ASUserData_SetLastObjectValue@@YAXPEAXHHH@Z":"0x1421097a0",
 "?Scaleform_GFx_ASUserData_SetLastObjectValue@ns_Scaleform_GFx_AS3_Object_UserDataHolder_NotifyDestroy@@YAXPEAXHHH@Z":"0x1421097a0",
 "?Scaleform_GFx_DisplayObjContainer_OnInsertionAsLevel@ns_Scaleform_GFx_AS3_Stage_OnInsertionAsLevel@@YAXPEAXH@Z":"0x142209df0",
 "?Scaleform_GFx_InteractiveObject_AddToOptimizedPlayList@ns_Scaleform_GFx_AS3_AvmTextField_OnEventLoad@@YAXPEAUInteractiveObject@GFx@Scaleform@1@@Z":"0x142203f40",
@@ -32855,6 +32856,7 @@
 "?Scaleform_GFx_InteractiveObject_InsertToPlayListAfter@ns_Scaleform_GFx_AS3_AvmTextField_OnEventLoad@@YAXPEAUInteractiveObject@GFx@Scaleform@1@0@Z":"0x1422046a0",
 "?Scaleform_GFx_InteractiveObject_ctor@ns_Scaleform_GFx_AS3_Stage_OnInsertionAsLevel@@YAPEAXPEAUObject3@1@PEAX1H1@Z":"0x142203d50",
 "?Scaleform_GFx_MovieImpl_TransferFocus@ns_Scaleform_GFx_AS3_MovieRoot_NotifyQueueSetFocus@@YAXPEAX@Z":"0x14210abb0",
+"?Scaleform_GFx_MoviePreloadTask_IsDone@@YAXPEAX@Z":"0x142273230",
 "?Scaleform_GFx_MoviePreloadTask_IsDone@ns_Scaleform_GFx_AS3_LoadQueueEntryMT_LoadMovie_IsPreloadingFinished@@YAXPEAX@Z":"0x142273230",
 "?Scaleform_GFx_NumberUtil_IsNEGATIVE_ZERO@ns_Scaleform_GFx_AS3_Value_IsNEGATIVE_ZERO@@YAXN@Z":"0x1421ae800",
 "?Scaleform_GFx_TextField_IsReadOnly@@YA_K_K@Z":"0x142295830",
@@ -33100,7 +33102,7 @@
 },
 {
 "address":"0x1420be500",
-"symbol":"?Scaleform_GFx_AS3_ShapeObject_PointTestLocal@ns_Scaleform_GFx_AS3_ShapeObject_PointTestLocal@@YA_NPEAUShapeObject@1@PEAXE@Z",
+"symbol":"?Scaleform_GFx_AS3_ShapeObject_PointTestLocal@@YA_NPEAUShapeObject@@PEAXE@Z",
 "size":114
 },
 {
@@ -35326,6 +35328,7 @@
 "?Scaleform_GFx_ASStringNode_ReleaseNode@ns_Scaleform_GFx_AS3_Value_ReleaseInternal@@YAXPEAUASStringNode@1@@Z":"0x1421aca00",
 "?Scaleform_GFx_ASStringNode_ReleaseNode@ns_Scaleform_GFx_ASStringNode_Release@@YAXPEAUASStringNode@1@@Z":"0x1421aca00",
 "?Scaleform_GFx_ASStringNode_ReleaseNode@ns_Scaleform_GFx_ASStringNode_Release@@YAXPEAUCounter@1@@Z":"0x1421aca00",
+"?Scaleform_GFx_DrawingContext_DefPointTestLocal@@YA_NPEAX0E0@Z":"0x1422667c0",
 "?Scaleform_GFx_DrawingContext_DefPointTestLocal@ns_Scaleform_GFx_AS3_ShapeObject_PointTestLocal@@YA_NPEAX0E0@Z":"0x1422667c0",
 "?Scaleform_GFx_InteractiveObject_DoMouseDrag@ns_Scaleform_GFx_AS3_Stage_PropagateMouseEvent@@YAXPEAUOuter@1@H@Z":"0x142204300",
 "?Scaleform_GFx_InteractiveObject_DoMouseDrag@ns_Scaleform_GFx_AS3_Stage_PropagateMouseEvent@@YAXPEAUStage@1@H@Z":"0x142204300",
@@ -36818,7 +36821,7 @@
 },
 {
 "address":"0x1420db8e0",
-"symbol":"?Scaleform_GFx_AS3_SocketBuffer_Write_uchar@ns_Scaleform_GFx_AS3_SocketBuffer_Write_uchar@@YAHPEAUSocketBuffer@1@PEAXH@Z",
+"symbol":"?Scaleform_GFx_AS3_SocketBuffer_Write_uchar@@YAHPEAUSocketBuffer@@PEAXH@Z",
 "size":39
 },
 {
@@ -42343,7 +42346,7 @@
 },
 {
 "address":"0x14241a930",
-"symbol":"?CheckCandListExists@IMEManagerBase@ns_Scaleform_GFx_IMEManagerBase_CheckCandListExists@@QEAAIXZ",
+"symbol":"?CheckCandListExists@IMEManagerBase@@QEAAIXZ",
 "size":5
 },
 {
@@ -42478,7 +42481,7 @@
 },
 {
 "address":"0x14241bea0",
-"symbol":"?SetMessage@IMEEventEx@ns_Scaleform_GFx_AS3_Instances_fl_gfx_IMEEventEx_SetMessage@@QEAAXXZ",
+"symbol":"?SetMessage@IMEEventEx@@QEAAXXZ",
 "size":9
 },
 {
@@ -42709,6 +42712,7 @@
 "?Scaleform_GFx_ASIMEManager_dtor@ns_Scaleform_GFx_AS3_IMEManager_dtor@@YAXPEAX@Z":"0x142419a30",
 "?Scaleform_GFx_ASIMEManager_dtor@ns_Scaleform_GFx_ASIMEManager_scalar_deleting_dtor@@YAXPEAX@Z":"0x142419a30",
 "?Scaleform_GFx_ASIMEManager_vftable@ns_Scaleform_GFx_ASIMEManager_dtor@@3PAEA":"0x142f1a010",
+"?Scaleform_GFx_ASString_operator_assign_char@@YAXPEAX@Z":"0x1421ab6f0",
 "?Scaleform_GFx_ASString_operator_assign_char@ns_Scaleform_GFx_AS3_Instances_fl_gfx_IMEEventEx_SetMessage@@YAXPEAX@Z":"0x1421ab6f0",
 "?Scaleform_GFx_State_vftable@ns_Scaleform_GFx_URLBuilder_scalar_deleting_dtor@@3PAPEAXA":"0x142eb8ff8",
 "?Scaleform_GFx_Value_ObjectInterface_ObjectRelease@ns_Scaleform_GFx_AS3_IMEManager_ShutDown@@YAXPEAX00@Z":"0x1420b9c80",
@@ -44900,7 +44904,7 @@
 },
 {
 "address":"0x1421674e0",
-"symbol":"?Scaleform_GFx_AS3_PropRef_ctor_Object@ns_Scaleform_GFx_AS3_PropRef_ctor_Object@@YAPEAUPropRef@1@PEAU21@PEAX_K@Z",
+"symbol":"?Scaleform_GFx_AS3_PropRef_ctor_Object@@YAPEAUPropRef@@PEAU1@PEAX_K@Z",
 "size":35
 },
 {
@@ -45050,7 +45054,7 @@
 },
 {
 "address":"0x142167f90",
-"symbol":"?Scaleform_GFx_AS3_Impl_ValuePtrCollector_ctor@ns_Scaleform_GFx_AS3_Impl_ValuePtrCollector_ctor@@YAPEAUValuePtrCollector@1@PEAU21@PEAX@Z",
+"symbol":"?Scaleform_GFx_AS3_Impl_ValuePtrCollector_ctor@@YAPEAUValuePtrCollector@@PEAU1@PEAX@Z",
 "size":18
 },
 {
@@ -45864,6 +45868,7 @@
 "?Scaleform_GFx_AS3_Classes_fl_XML_vftable@ns_Scaleform_GFx_AS3_Classes_fl_XML_ctor@@3PAEA":"0x142ec1bf0",
 "?Scaleform_GFx_AS3_Classes_fl_int_vftable@ns_Scaleform_GFx_AS3_Classes_fl_int_ctor@@3PAEA":"0x142ec0280",
 "?Scaleform_GFx_AS3_Classes_fl_uint_vftable@ns_Scaleform_GFx_AS3_Classes_fl_uint_ctor@@3PAEA":"0x142ec0430",
+"?Scaleform_GFx_AS3_Impl_ValuePtrCollector_vftable@@3PAEA":"0x142ebf8b8",
 "?Scaleform_GFx_AS3_Impl_ValuePtrCollector_vftable@ns_Scaleform_GFx_AS3_Impl_ValuePtrCollector_ctor@@3PAEA":"0x142ebf8b8",
 "?Scaleform_GFx_AS3_InstanceTraits_Activation_vftable@ns_Scaleform_GFx_AS3_InstanceTraits_Activation_ctor_AS3_Obj_All@@3QBEB":"0x142ebf4a0",
 "?Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor@@YAXXZ":"0x14205ef80",
@@ -46222,6 +46227,7 @@
 "?Scaleform_GFx_AS3_Value_ReleaseWeakRef@Value@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_dtor@@QEAAXXZ":"0x1420c6b30",
 "?Scaleform_GFx_AS3_Value_ReleaseWeakRef@ns_Scaleform_GFx_AS3_DefArgs2_dtor_Value@@YAXPEAI@Z":"0x1420c6b30",
 "?Scaleform_GFx_AS3_Value_ReleaseWeakRef@ns_Scaleform_GFx_AS3_Instances_fl_Array_dtor@@YAXPEAI@Z":"0x1420c6b30",
+"?Scaleform_GFx_AS3_Value_ctor_Object@@YAXPEAX0@Z":"0x142065d50",
 "?Scaleform_GFx_AS3_Value_ctor_Object@ns_Scaleform_GFx_AS3_PropRef_ctor_Object@@YAXPEAX0@Z":"0x142065d50",
 "?Scaleform_GFx_AS3_XMLParser_CharacterDataExpatCallback@ns_Scaleform_GFx_AS3_XMLParser_ctor@@YAXPEAXPEBD@Z":"0x142181bc0",
 "?Scaleform_GFx_AS3_XMLParser_CommentExpatCallback@ns_Scaleform_GFx_AS3_XMLParser_ctor@@YAXPEAXPEBD@Z":"0x142182590",
@@ -70091,7 +70097,7 @@
 },
 {
 "address":"0x142252b60",
-"symbol":"?IsTransparent@DrawableImage@ns_Scaleform_Render_DrawableImage_IsTransparent@@QEBAEXZ",
+"symbol":"?IsTransparent@DrawableImage@@QEBAEXZ",
 "size":5
 },
 {
@@ -84542,7 +84548,7 @@
 },
 {
 "address":"0x14222d0b0",
-"symbol":"?typeGet@Event@ns_Scaleform_GFx_AS3_Instances_fl_events_Event_typeGet@@QEAAXPEAPEAUASStringNode@@@Z",
+"symbol":"?typeGet@Event@@QEAAXPEAPEAUASStringNode@@@Z",
 "size":61
 },
 {
@@ -86167,6 +86173,7 @@
 "?Scaleform_GFx_AS3_ThunkFunc3_Method_fl_events@ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_fl_events@@3P8PmfOwner@1@EAAXXZEQ21@":"0x14657ed40",
 "?Scaleform_GFx_AS3_ThunkFunc5_Method_fl_events@ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_fl_events@@3P8PmfOwner@1@EAAXXZEQ21@":"0x14657ed10",
 "?Scaleform_GFx_AS3_fl_display_GraphicsPathCommandCI@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_ClassTraits_fl_display_GraphicsPathCommand_MakeClassTraits@@3UClassInfo@1234@B":"0x142ed5030",
+"?Scaleform_GFx_ASStringNode_ReleaseNode@@YAXPEAUASStringNode@@@Z":"0x1421aca00",
 "?Scaleform_GFx_ASStringNode_ReleaseNode@ns_Scaleform_GFx_AS3_Instances_fl_events_Event_typeGet@@YAXPEAUASStringNode@1@@Z":"0x1421aca00",
 "?Scaleform_GFx_ASStringNode_ReleaseNode@ns_Scaleform_GFx_AS3_Instances_fl_events_Event_typeGet@@YAXPEAUASStringNode@@@Z":"0x1421aca00",
 "?Scaleform_GFx_ASStringNode_ReleaseNode@ns_Scaleform_GFx_AS3_Instances_fl_events_Event_typeGet@@YAXPEAURefCounted@1@@Z":"0x1421aca00",
@@ -104651,7 +104658,7 @@
 },
 {
 "address":"0x1421caac0",
-"symbol":"?Scaleform_GFx_AS3_Instances_fl_net_Socket_objectEncodingSet@ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_objectEncodingSet@@YAXPEAURecord@1@PEAXK@Z",
+"symbol":"?Scaleform_GFx_AS3_Instances_fl_net_Socket_objectEncodingSet@@YAXPEAURecord@@PEAXK@Z",
 "size":13
 },
 {
@@ -112407,7 +112414,7 @@
 },
 {
 "address":"0x1423b3790",
-"symbol":"?Scaleform_GFx_AS3_Instances_fl_text_TextField_bottomScrollVGet@ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_bottomScrollVGet@@YAXPEAUTargetObject@1@PEAI@Z",
+"symbol":"?Scaleform_GFx_AS3_Instances_fl_text_TextField_bottomScrollVGet@@YAXPEAUTargetObject@@PEAI@Z",
 "size":35
 },
 {
@@ -114534,7 +114541,7 @@
 },
 {
 "address":"0x1423b4170",
-"symbol":"?GetObject@Holder@ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_fontGet@@QEAAXAEAUObjectRef@2@@Z",
+"symbol":"?GetObject@Holder@@QEAAXAEAUObjectRef@@@Z",
 "size":95
 },
 {
@@ -116297,6 +116304,7 @@
 "?Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2@ns_Scaleform_GFx_AS3_Instances_fl_text_StaticText_textGet@@YAPEAURefObject@1@PEAX0_K@Z":"0x1421ac390",
 "?Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2@ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getSelectedText@@YAPEAUCounted@1@PEAXPEBD_K@Z":"0x1421ac390",
 "?Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2@ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getText@@YAPEAURefObject@1@PEAX0_K@Z":"0x1421ac390",
+"?Scaleform_GFx_ASStringNode_ReleaseNode@GCObject@@QEAAXXZ":"0x1421aca00",
 "?Scaleform_GFx_ASStringNode_ReleaseNode@GCObject@ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_fontGet@@QEAAXXZ":"0x1421aca00",
 "?Scaleform_GFx_ASStringNode_ReleaseNode@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_textSet@@YAXPEAVASStringNode@123@@Z":"0x1421aca00",
 "?Scaleform_GFx_ASStringNode_ReleaseNode@ns_Scaleform_GFx_AS3_Instances_fl_text_StaticText_textGet@@YAXPEAURefObject@1@@Z":"0x1421aca00",

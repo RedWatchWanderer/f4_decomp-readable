@@ -529,7 +529,6 @@ void Object::NiPointer_BSShaderProperty_Release(BSShaderProperty* a_object)
 }   // namespace ns_NiPointer_BSShaderProperty_Release
 
 // @f4 0x1428be590
-namespace ns_BSLightingShaderProperty_SetNormalTexture {
 class NiTexture {
 public:
     virtual void Unk00();
@@ -561,7 +560,6 @@ void BSLightingShaderProperty::SetNormalTexture(NiTexture* object)
         }
     }
 }
-}   // namespace ns_BSLightingShaderProperty_SetNormalTexture
 
 // @f4 0x142b4fa40
 struct TypeRegistration;

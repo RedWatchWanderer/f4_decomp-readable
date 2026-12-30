@@ -48,7 +48,6 @@ void Movement_MaxSpeeds_Read(void* dest, Source* source)
 }
 
 // @f4 0x14255ac00
-namespace ns_Movement_TypeData_Write {
 struct TypeData {
     uint8_t unk00[8];
     float unk08[28];
@@ -78,7 +77,6 @@ extern "C" void Movement_TypeData_Write(TypeData* self, Vtbl** obj)
     Vtbl* v4 = *obj;
     v4->unk08(obj, self->fFlightAngleGain);
 }
-}   // namespace ns_Movement_TypeData_Write
 
 // @f4 0x14255acb0
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
@@ -191,7 +189,6 @@ bool BSPathingStreamRead_Read_Movement_MaxSpeeds(ElementVisitor* self, int* p) {
 }
 
 // @f4 0x14255ae70
-namespace ns_BSPathingStreamWrite_Write_Movement_MaxSpeeds {
 
 extern "C" bool BSPathingStreamWrite_Write_Movement_MaxSpeeds(BSPathingStreamWrite* self, float* values)
 {
@@ -206,10 +203,8 @@ extern "C" bool BSPathingStreamWrite_Write_Movement_MaxSpeeds(BSPathingStreamWri
     }
     return true;
 }
-}   // namespace ns_BSPathingStreamWrite_Write_Movement_MaxSpeeds
 
 // @f4 0x14255aee0
-namespace ns_BSPathingStream_Trait_Movement_MaxSpeeds_Read {
 
 extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Read(BSPathingStreamRead* self, uint32_t* data)
 {
@@ -229,10 +224,8 @@ extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Read(BSPathingStreamRea
     } while (ebp != 0);
     return true;
 }
-}   // namespace ns_BSPathingStream_Trait_Movement_MaxSpeeds_Read
 
 // @f4 0x14255af50
-namespace ns_BSPathingStream_Trait_Movement_MaxSpeeds_Write {
 
 extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Write(BSPathingStreamWrite* self, float* values)
 {
@@ -247,7 +240,6 @@ extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Write(BSPathingStreamWr
     }
     return true;
 }
-}   // namespace ns_BSPathingStream_Trait_Movement_MaxSpeeds_Write
 
 // @f4 0x142b401d0
 extern float DEG_1_MovementDefines;

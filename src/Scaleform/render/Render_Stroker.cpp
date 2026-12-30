@@ -391,7 +391,6 @@ PathSlot* Scaleform_Render_ArrayPaged_operator_index_StrokeSorter_PathType(const
 }
 
 // @f4 0x142385de0
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Render_Stroker {
 // One 12-byte entry.  src: reasoned name
 struct Entry {
     char unknown000[0xc];
@@ -410,7 +409,6 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Re
 {
     return &pages[index >> 4][index & 15];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Render_Stroker
 
 // @f4 0x142385e00
 struct Entry12

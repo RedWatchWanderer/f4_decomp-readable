@@ -26,7 +26,6 @@ BGSNativeTerminalForm::BGSNativeTerminalForm()
 }   // namespace ns_BGSNativeTerminalForm_ctor
 
 // @f4 0x1400544f0
-namespace ns_BGSNativeTerminalForm_InitializeDataComponent {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -41,7 +40,6 @@ void BGSNativeTerminalForm_InitializeDataComponent(__int64 self)
     ((vc0*)((__int64)(self)))->s3();
     return;
 }
-}   // namespace ns_BGSNativeTerminalForm_InitializeDataComponent
 
 // @f4 0x140054500
 namespace ns_BGSNativeTerminalForm_ClearDataComponent {
@@ -315,7 +313,6 @@ unsigned int BGSNativeTerminalForm_GetFormComponentType(const BGSNativeTerminalF
 }
 
 // @f4 0x1429a29f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSNativeTerminalForm {
 extern unsigned char EmptyIdentifierSC_BGSNativeTerminalForm[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -323,10 +320,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSNativeTerminalForm()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSNativeTerminalForm, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSNativeTerminalForm
 
 // @f4 0x142b528d0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSNativeTerminalForm {
 class BSHandleRefObject {
 public:
     virtual ~BSHandleRefObject();
@@ -356,4 +351,3 @@ void ReleaseObjectHandleTable()
         }
     } while (--remaining >= 0);
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSNativeTerminalForm

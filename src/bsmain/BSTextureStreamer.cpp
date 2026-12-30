@@ -98,7 +98,6 @@ void BSTextureStreamer_ChunkDesc_dtor()
 }
 
 // @f4 0x141caeb90
-namespace ns_BSTextureStreamer_ChunkDesc_operator_assign {
 struct DataBlock
 {
     uint64_t unk00;
@@ -118,7 +117,6 @@ extern "C" DataBlock* BSTextureStreamer_ChunkDesc_operator_assign(DataBlock* sel
 
     return self;
 }
-}   // namespace ns_BSTextureStreamer_ChunkDesc_operator_assign
 
 // @f4 0x141caebc0
 namespace ns_BSTextureStreamer_TextureDescHeader_ctor_ushort {

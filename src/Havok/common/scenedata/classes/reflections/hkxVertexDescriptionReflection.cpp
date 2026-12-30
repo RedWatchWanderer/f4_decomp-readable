@@ -31,7 +31,6 @@ void finishLoadedObjecthkxVertexDescriptionElementDecl(void* object)
 }
 
 // @f4 0x141ab4a40
-namespace ns_cleanupLoadedObjecthkxVertexDescriptionElementDecl {
 struct Object;
 
 struct Object
@@ -46,7 +45,6 @@ void cleanupLoadedObjecthkxVertexDescriptionElementDecl(Object* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m10);
 }
-}   // namespace ns_cleanupLoadedObjecthkxVertexDescriptionElementDecl
 
 // @f4 0x141ab4a50
 void hkxVertexDescription_ctor(void* object);

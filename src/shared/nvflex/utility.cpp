@@ -138,7 +138,6 @@ void expandPredictedAabb(NiPoint3 &lower, NiPoint3 &upper, float pad, const NiPo
 }   // namespace ns_NVFlex_expandPredictedAabb
 
 // @f4 0x140274b10
-namespace ns_NVFlex_getHavokWorld {
 extern "C" void* TESObjectCELL_GetbhkWorld(void* self);
 extern "C" void* pPlayer_2;
 
@@ -158,7 +157,6 @@ extern "C" void* NVFlex_getHavokWorld()
     }
     return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(world) + 0x60);
 }
-}   // namespace ns_NVFlex_getHavokWorld
 
 // @f4 0x140279ac0
 namespace ns_NVFlex_convertSphereShape {
@@ -291,7 +289,6 @@ int NVFlex_printInt(const hkAabb16& box)
 }   // namespace ns_NVFlex_printInt
 
 // @f4 0x14027b8e0
-namespace ns_NVFlex_shapeString {
 extern const char str_LOD[];
 
 const char* NVFlex_shapeString(int32_t index)
@@ -321,7 +318,6 @@ const char* NVFlex_shapeString(int32_t index)
     default: return "INVALID";
     }
 }
-}   // namespace ns_NVFlex_shapeString
 
 // @f4 0x14027ba00
 namespace ns_NVFlex_NiPoint3Max {
@@ -483,14 +479,12 @@ const char* GetBipedPartName(BIPED_PART part)
 }   // namespace ns_NVFlex_printBipedPart
 
 // @f4 0x14027cf40
-namespace ns_utility_lambda_1677e483_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* utility_lambda_1677e483_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_utility_lambda_1677e483_ctor
 
 // @f4 0x14027cf50
 namespace ns_utility_lambda_1677e483_operator_call {
@@ -905,7 +899,6 @@ extern "C" LocalBSTArray* BSTArray_NiPoint3_BSTArrayHeapAllocator_ctor_uint(Loca
 }   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_ctor_uint
 
 // @f4 0x14027e230
-namespace ns_hkQuaternionf_ctor_hkRotationf {
 void hkQuaternionf_set(void* apThis);
 
 void* hkQuaternionf_ctor_hkRotationf(void* apThis)
@@ -913,7 +906,6 @@ void* hkQuaternionf_ctor_hkRotationf(void* apThis)
 	hkQuaternionf_set(apThis);
 	return apThis;
 }
-}   // namespace ns_hkQuaternionf_ctor_hkRotationf
 
 // @f4 0x14027e290
 namespace ns_hknpShapeCollectorWithInplaceTriangle_ctor {
@@ -2945,7 +2937,6 @@ void init_bhkConvert_vHk2BSScaleSC_utility()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_utility
 
 // @f4 0x142b61690
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_utility {
 class BSHandleRefObject {
 public:
     virtual ~BSHandleRefObject();
@@ -2975,7 +2966,6 @@ void ReleaseObjectHandleTable()
         }
     } while (--remaining >= 0);
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_utility
 
 // @f4 0x142b61750
 namespace ns_atexit_NVFlex_convertCompressedMeshShape_vertexToIndexMap {

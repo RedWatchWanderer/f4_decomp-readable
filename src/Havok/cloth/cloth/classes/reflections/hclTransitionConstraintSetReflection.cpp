@@ -8,12 +8,10 @@
 #include "havok_base.h"
 
 // @f4 0x141e03d50
-namespace ns_cleanupLoadedObjecthclTransitionConstraintSetPerParticle {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclTransitionConstraintSetPerParticle()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclTransitionConstraintSetPerParticle
 
 // @f4 0x141e03da0
 namespace ns_cleanupLoadedObjecthclTransitionConstraintSet {

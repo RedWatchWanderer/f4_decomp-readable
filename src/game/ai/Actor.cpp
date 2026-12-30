@@ -1028,7 +1028,6 @@ void ActorSounds::RefreshWeaponIdleSound(const Actor& actor, const BGSObjectInst
 }   // namespace ns_ActorSounds_RefreshWeaponIdleSound
 
 // @f4 0x140d6e250
-namespace ns_ActorSounds_StopAllLoopingFireSounds {
 // Applies the update to the object.  src: reasoned name
 extern "C" void AIProcess_ForEachEquippedItem_lambda_bc7914cb(void* aObject, unsigned char aMode, void** aFlag);
 
@@ -1047,7 +1046,6 @@ void ActorSounds_StopAllLoopingFireSounds(const Actor& self)
     void* p = &flag;
     AIProcess_ForEachEquippedItem_lambda_bc7914cb(obj, 0x2b, &p);
 }
-}   // namespace ns_ActorSounds_StopAllLoopingFireSounds
 
 // @f4 0x140d6e580
 // rewrite: w16 (insights R1880)
@@ -5291,7 +5289,6 @@ bool ResourceOwner::Actor_CheckBreathTimer()
 }
 
 // @f4 0x140d71940
-namespace ns_Actor_ClearWaterEffects {
 extern "C" void* TESObjectCELL_GetWaterType(void* self);
 extern "C" void Actor_RemoveSpell(void* self, void* arg);
 
@@ -5322,7 +5319,6 @@ label34:
     }
     Actor_RemoveSpell(self, rdx);
 }
-}   // namespace ns_Actor_ClearWaterEffects
 
 // @f4 0x140d719a0
 namespace ns_Actor_SwimsOnly {
@@ -10213,10 +10209,8 @@ char* Actor_GetRaceFullName(char* self)
 }
 
 // @f4 0x140d75460
-namespace ns_Actor_ForceEditorLocation {
 
 void Actor_ForceEditorLocation(Actor* self, BGSLocation* v) { self->pEditorLocation = v; }
-}   // namespace ns_Actor_ForceEditorLocation
 
 // @f4 0x140d75470
 struct Actor_GetEditorLocationWorld_Context {
@@ -18278,9 +18272,7 @@ void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *apTarget,uint8_t *a
 }   // namespace ns_Actor_InitiateVampireFeedPackage
 
 // @f4 0x140d88810
-namespace ns_Actor_GetBiped {
 Actor* Actor_GetBiped(const Actor* self) { return (Actor*)((char*)self + 0x428); }
-}   // namespace ns_Actor_GetBiped
 
 // @f4 0x140d88820
 namespace ns_Actor_SetBiped {
@@ -26241,7 +26233,6 @@ uint32_t* CopyDword2D8To0And2DCTo4And2E0To8(const uint32_t* src, uint32_t* dest)
 }
 
 // @f4 0x140d98230
-namespace ns_Actor_SetActorStartingPosition {
 void Actor_SetEditorLocation();
 
 void Actor_SetActorStartingPosition(void)
@@ -26249,7 +26240,6 @@ void Actor_SetActorStartingPosition(void)
     Actor_SetEditorLocation();
     return;
 }
-}   // namespace ns_Actor_SetActorStartingPosition
 
 // @f4 0x140d98240
 namespace ns_Actor_GetLooking {
@@ -29301,7 +29291,6 @@ FIGHT_REACTION Actor::CalculateFactionFightReaction(Actor *apActor, bool abIgnor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140da36e0
-namespace ns_Actor_ClearCachedFactionFightReaction {
 extern "C" void* AIProcess_GetActorKnowledge(void* self);
 extern "C" void AIProcess_ForceDetectionUpdate(void* self);
 extern "C" float real_ff7fffff;
@@ -29322,7 +29311,6 @@ extern "C" void Actor_ClearCachedFactionFightReaction(Actor* self)
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(result) + 0x1c) = *reinterpret_cast<uint32_t*>(&value);
     AIProcess_ForceDetectionUpdate(self->pCurrentProcess);
 }
-}   // namespace ns_Actor_ClearCachedFactionFightReaction
 
 // @f4 0x140da3740
 namespace ns_Actor_UpdateCachedFactionData {

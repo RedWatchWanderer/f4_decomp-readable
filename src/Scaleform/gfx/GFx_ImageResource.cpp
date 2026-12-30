@@ -394,7 +394,6 @@ int Scaleform_GFx_ImageFileKeyInterface_GetKeyType()
 }
 
 // @f4 0x1423a1eb0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageFileInfoKeyData_GetPtr {
 struct Object
 {
     uint64_t value; // 0x00
@@ -405,7 +404,6 @@ uint64_t Scaleform_Ptr_Scaleform_GFx_ImageFileInfoKeyData_GetPtr(const Object* o
 {
     return object->value;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageFileInfoKeyData_GetPtr
 
 // @f4 0x1423a1ec0
 // src: PC_PDB_2019 0x1423a1ec0

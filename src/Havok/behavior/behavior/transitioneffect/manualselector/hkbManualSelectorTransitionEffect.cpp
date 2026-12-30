@@ -928,7 +928,6 @@ bool hkbManualSelectorTransitionEffect_canRecycleOutput()
 }
 
 // @f4 0x141eef200
-namespace ns_hkArrayBase_hkbTransitionEffect_clear {
 struct Object;
 
 struct Object
@@ -942,7 +941,6 @@ void hkArrayBase_hkbTransitionEffect_clear(Object* apArg1)
 {
     apArg1->m8 = 0;
 }
-}   // namespace ns_hkArrayBase_hkbTransitionEffect_clear
 
 // @f4 0x141eef210
 namespace ns_hkArray_hkbTransitionEffect_hkContainerHeapAllocator_clearAndDeallocate {

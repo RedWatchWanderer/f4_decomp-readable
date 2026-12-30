@@ -985,7 +985,6 @@ bool HandleOwner::HUDNotificationsModel_IsFrontXPChange() const
 }
 
 // @f4 0x140a67050
-namespace ns_HUDNotificationsModel_lambda_1a1336f5_operator_call {
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
 class SlotSixObject {
 public:
@@ -1011,10 +1010,8 @@ uint32_t SlotSixVisitor::HUDNotificationsModel_lambda_1a1336f5_operator_call(Slo
     }
     return 1;
 }
-}   // namespace ns_HUDNotificationsModel_lambda_1a1336f5_operator_call
 
 // @f4 0x140a67080
-namespace ns_HUDNotificationsModel_lambda_1a1336f5_helper_func_cdecl {
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
@@ -1025,7 +1022,6 @@ uint32_t HUDNotificationsModel_lambda_1a1336f5_helper_func_cdecl(BGSBaseAlias* o
     }
     return 1;
 }
-}   // namespace ns_HUDNotificationsModel_lambda_1a1336f5_helper_func_cdecl
 
 // @f4 0x140a67130
 namespace ns_HUDNotificationsModel_lambda_f313a7d9_operator_call {

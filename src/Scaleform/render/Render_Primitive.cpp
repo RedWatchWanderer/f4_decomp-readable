@@ -4904,7 +4904,6 @@ void CacheablePrimitive::GetCacheResults(uint64_t* dest, uint32_t count) const
 }   // namespace ns_Scaleform_Render_CacheablePrimitive_GetCacheResults
 
 // @f4 0x14232cf40
-namespace ns_Scaleform_HashsetCachedEntry_GetCachedHash_GradientImage {
 // Owner of an 8-byte pointer at 0x08; the class is not identified yet.
 class Unknown {
 public:
@@ -4919,7 +4918,6 @@ void* Unknown::Scaleform_HashsetCachedEntry_GetCachedHash_GradientImage()
 {
     return unk08;
 }
-}   // namespace ns_Scaleform_HashsetCachedEntry_GetCachedHash_GradientImage
 
 // @f4 0x14232cf50
 // Scaleform_HashsetCachedEntry_GetCachedHash_PrimitiveFill: returns the 64-bit value stored at offset 8 of its argument.
@@ -5340,7 +5338,6 @@ int Scaleform_Render_RenderQueueProcessor_GetQueueEmitFilter(const Record* recor
 }
 
 // @f4 0x14232d190
-namespace ns_Scaleform_ArrayBase_GetSize_Matrix2x4 {
 struct Getter {
     void* f00;
     void* value08;
@@ -5349,7 +5346,6 @@ struct Getter {
 void* Scaleform_ArrayBase_GetSize_Matrix2x4(Getter* self) {
     return self->value08;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_Matrix2x4
 
 // @f4 0x14232d1a0
 __int64 Scaleform_Render_ArrayReserveLH_Mov_GetSize_MeshCacheItem(const __int64* value)
@@ -5434,7 +5430,6 @@ found:
 }   // namespace ns_Scaleform_Render_VertexFormat_HasUsage
 
 // @f4 0x14232d2b0
-namespace ns_Scaleform_Render_ViewMatrix3DPrimitive_HasViewMatrix3D {
 struct ViewMatrix3DPrimitive {
     void* f00;
     void* f08;
@@ -5453,7 +5448,6 @@ struct ViewMatrix3DPrimitive {
 unsigned char ViewMatrix3DPrimitive::HasViewMatrix3D() {
     return bHasViewMatrix;
 }
-}   // namespace ns_Scaleform_Render_ViewMatrix3DPrimitive_HasViewMatrix3D
 
 // @f4 0x14232d2c0
 namespace ns_Scaleform_Render_PrimitiveBatch_Init {

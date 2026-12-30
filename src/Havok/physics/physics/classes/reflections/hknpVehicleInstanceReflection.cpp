@@ -83,7 +83,6 @@ void* Obj::hkArrayBase_hknpVehicleInstance_WheelInfo_ctor()
 }   // namespace ns_hkArrayBase_hknpVehicleInstance_WheelInfo_ctor
 
 // @f4 0x141e09920
-namespace ns_hknpAction_ctor {
 struct hknpAction;
 
 struct hknpAction
@@ -98,10 +97,8 @@ hknpAction* hknpAction_ctor(hknpAction* apArg1)
     apArg1->m0 = hknpAction_vftable;
     return apArg1;
 }
-}   // namespace ns_hknpAction_ctor
 
 // @f4 0x141e09930
-namespace ns_hknpUnaryAction_ctor {
 struct hknpUnaryAction;
 
 struct hknpUnaryAction
@@ -116,7 +113,6 @@ hknpUnaryAction* hknpUnaryAction_ctor(hknpUnaryAction* apArg1)
     apArg1->m0 = hknpUnaryAction_vftable;
     return apArg1;
 }
-}   // namespace ns_hknpUnaryAction_ctor
 
 // @f4 0x141e09940
 namespace ns_hknpVehicleInstance_ctor_hkFinishLoadedObjectFlag {

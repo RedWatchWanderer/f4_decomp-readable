@@ -78,7 +78,6 @@ void NiTransformController_LinkObject(void)
 }
 
 // @f4 0x141c26270
-namespace ns_NiTransformController_RegisterStreamables {
 void NiSingleInterpController_RegisterStreamables();
 
 void NiTransformController_RegisterStreamables(void)
@@ -86,7 +85,6 @@ void NiTransformController_RegisterStreamables(void)
     NiSingleInterpController_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiTransformController_RegisterStreamables
 
 // @f4 0x141c26280
 void NiSingleInterpController_SaveBinary();
@@ -850,7 +848,6 @@ void NiBlendAccumTransformInterpolator_Update_NiQuaternion(void)
 }
 
 // @f4 0x141c26df0
-namespace ns_NiBlendAccumTransformInterpolator_Update_bool {
 void NiInterpolator_Update_bool();
 
 void NiBlendAccumTransformInterpolator_Update_bool(void)
@@ -858,7 +855,6 @@ void NiBlendAccumTransformInterpolator_Update_bool(void)
     NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_Update_bool
 
 // @f4 0x142af0cc0
 struct TypeRegistration;

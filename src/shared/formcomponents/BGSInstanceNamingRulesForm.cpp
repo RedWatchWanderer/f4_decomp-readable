@@ -19,7 +19,6 @@ BGSInstanceNamingRulesForm* BGSInstanceNamingRulesForm_ctor(BGSInstanceNamingRul
 }   // namespace ns_BGSInstanceNamingRulesForm_ctor
 
 // @f4 0x140049ff0
-namespace ns_BGSInstanceNamingRulesForm_InitializeDataComponent {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -34,7 +33,6 @@ void BGSInstanceNamingRulesForm_InitializeDataComponent(__int64 self)
     ((vc0*)((__int64)(self)))->s3();
     return;
 }
-}   // namespace ns_BGSInstanceNamingRulesForm_InitializeDataComponent
 
 // @f4 0x14004a000
 void BGSInstanceNamingRulesForm_ClearDataComponent(void* rcx)

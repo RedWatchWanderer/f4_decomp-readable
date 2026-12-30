@@ -25630,7 +25630,6 @@ unsigned int Codec32::getParent() {
 }   // namespace ns_hkcdDynamicTree_Codec32_getParent
 
 // @f4 0x14153d0f0
-namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getRoot {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -25642,7 +25641,6 @@ struct UnkObject {
 unsigned int hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getRoot(UnkObject* self) {
     return self->unk20;
 }
-}   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getRoot
 
 // @f4 0x14153d100
 namespace ns_hkcdTreeQueriesStacks_Dynamic_64_unsigned_short_getSize {

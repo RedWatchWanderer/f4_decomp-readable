@@ -2518,7 +2518,6 @@ Scaleform::Render::StateType Scaleform::Render::ViewMatrix3DState::GetType_Stati
 }   // namespace ns_Scaleform_Render_ViewMatrix3DState_GetType_Static
 
 // @f4 0x1421ce1f0
-namespace ns_Scaleform_Render_UserDataState_GetUserData {
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -2538,7 +2537,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_Render_UserDataState_G
 {
     return form;
 }
-}   // namespace ns_Scaleform_Render_UserDataState_GetUserData
 
 // @f4 0x1421ce200
 namespace ns_Scaleform_Render_TreeNode_GetViewMatrix3D {

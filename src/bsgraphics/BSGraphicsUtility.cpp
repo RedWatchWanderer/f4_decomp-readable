@@ -4901,7 +4901,6 @@ int BSGraphicsUtility_lambda_18debf14_operator_call(uint64_t handle, Context& co
 }   // namespace ns_BSGraphicsUtility_lambda_18debf14_operator_call
 
 // @f4 0x141d2e590
-namespace ns_BSGraphicsUtility_lambda_18debf14_helper_func_cdecl {
 
 int BSGraphicsUtility_lambda_18debf14_helper_func_cdecl(BSGeometry* object)
 {
@@ -4910,7 +4909,6 @@ int BSGraphicsUtility_lambda_18debf14_helper_func_cdecl(BSGeometry* object)
         child->SetAppCulled(0);
     return 0;
 }
-}   // namespace ns_BSGraphicsUtility_lambda_18debf14_helper_func_cdecl
 
 // @f4 0x141d2e5e0
 // Opaque entry of the global handle store.

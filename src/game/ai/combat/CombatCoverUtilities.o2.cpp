@@ -2188,7 +2188,6 @@ extern "C" void* CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyFindC
 }
 
 // @f4 0x141020b50
-namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyFindCover {
 extern "C" void* CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyFindCover(void* self)
 {
     if (self != nullptr)
@@ -2197,7 +2196,6 @@ extern "C" void* CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyFindC
     }
     return nullptr;
 }
-}   // namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyFindCover
 
 // @f4 0x141020b60
 // CombatPathingRequestGeneric_QSearchPolicy_CombatPathingGoalPolicyFindCover: returns address 0x178 into self.

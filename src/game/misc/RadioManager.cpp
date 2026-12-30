@@ -9951,14 +9951,12 @@ TwoPointers* BSTScatterTableBase_Iterator_ctor_uint_SceneChannel(TwoPointers* pt
 }
 
 // @f4 0x140cce310
-namespace ns_BSTScatterTableBase_Iterator_ctor_BSPointerHandle {
 TwoPointers* BSTScatterTableBase_Iterator_ctor_BSPointerHandle(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_BSTScatterTableBase_Iterator_ctor_BSPointerHandle
 
 // @f4 0x140cce320
 extern const char LoadGameListener_vftable[];
@@ -14518,7 +14516,6 @@ Entry* BSTScatterTableKernel_GetOccupied_Handles(Entry* a_begin, Entry* a_end)
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_Handles
 
 // @f4 0x140cd2240
-namespace ns_BSTHashMapBase_GetValue_SceneChannel {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTHashMapBase_GetValue_SceneChannel(char* self, char* aWhere, char* aValue)
 {
@@ -14534,7 +14531,6 @@ void BSTHashMapBase_GetValue_SceneChannel(char* self, char* aWhere, char* aValue
         *reinterpret_cast<uint32_t*>((aValue + 0xC)) = value5;
     }
 }
-}   // namespace ns_BSTHashMapBase_GetValue_SceneChannel
 
 // @f4 0x140cd2270
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).

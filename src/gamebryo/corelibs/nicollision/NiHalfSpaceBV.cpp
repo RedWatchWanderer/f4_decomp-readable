@@ -85,13 +85,11 @@ void NiHalfSpaceBV::NiHalfSpaceBV_SaveBinary(Stream& stream){NiBoundingVolume_Sa
 }   // namespace ns_NiHalfSpaceBV_SaveBinary
 
 // @f4 0x141bee660
-namespace ns_NiHalfSpaceBV_UpdateWorldData {
 struct Point{float x,y,z;Point(){}Point(float a,float b,float c):x(a),y(b),z(c){}Point& operator=(const Point& p){x=p.x;y=p.y;z=p.z;return *this;} float Dot(const Point& p)const{return x*p.x+y*p.y+z*p.z;}};
 struct NiMatrix3{float m00,m01,m02,m03,m10,m11,m12,m13,m20,m21,m22,m23;Point operator*(const Point& p)const{return Point(p.x*m00+p.y*m10+p.z*m20,p.x*m01+p.y*m11+p.z*m21,p.x*m02+p.y*m12+p.z*m22);}};
 struct NiTransform{NiMatrix3 rotation;Point translation;float scale;};
 struct Plane{void* vtable;Point normal;float constant;void NiHalfSpaceBV_UpdateWorldData(const Plane&,const NiTransform&);};
 void Plane::NiHalfSpaceBV_UpdateWorldData(const Plane& model,const NiTransform& world){Point n=world.rotation*model.normal;float c=world.translation.Dot(n)+world.scale*model.constant;normal=n;constant=c;}
-}   // namespace ns_NiHalfSpaceBV_UpdateWorldData
 
 // @f4 0x141bee730
 namespace ns_NiHalfSpaceBV_Copy {
@@ -121,7 +119,6 @@ bool NiHalfSpaceBV::Copy(const NiHalfSpaceBV& other) const
 }   // namespace ns_NiHalfSpaceBV_Copy
 
 // @f4 0x141bee850
-namespace ns_NiHalfSpaceBV_operator_ne {
 class Object {
 public:
     virtual void Slot00();
@@ -141,7 +138,6 @@ bool NiHalfSpaceBV_operator_ne(Object* object)
 {
     return !object->Slot09();
 }
-}   // namespace ns_NiHalfSpaceBV_operator_ne
 
 // @f4 0x141beec50
 namespace ns_NiHalfSpaceBV_HalfSpaceHalfSpaceTestIntersect {

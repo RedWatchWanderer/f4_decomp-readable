@@ -106,7 +106,6 @@ void NiBSplineBasisData::NiBSplineBasisData_SaveBinary(NiStream& file)
 }   // namespace ns_NiBSplineBasisData_SaveBinary
 
 // @f4 0x141c34df0
-namespace ns_NiBSplineBasisData_IsEqual {
 // IsEqual-style compare: equal when the base data matches and both hold the
 // same 32-bit value at +0x10.
 
@@ -124,7 +123,6 @@ bool NiBSplineBasisData_IsEqual(Obj* self, Obj* other)
 		return false;
 	return other->value == self->value;
 }
-}   // namespace ns_NiBSplineBasisData_IsEqual
 
 // @f4 0x141c34e30
 namespace ns_NiBSplineBasisData_CreateObject {

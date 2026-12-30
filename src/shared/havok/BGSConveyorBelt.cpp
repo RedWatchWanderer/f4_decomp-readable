@@ -480,7 +480,6 @@ bool BGSConveyorBelt_lambda_378a527e_operator_call(void** a, void* b)
 }   // namespace ns_BGSConveyorBelt_lambda_378a527e_operator_call
 
 // @f4 0x140057500
-namespace ns_BGSConveyorBelt_lambda_583494ea_operator_call {
 struct Visitor
 {
     virtual void Unk00();
@@ -499,7 +498,6 @@ bool BGSConveyorBelt_lambda_583494ea_operator_call(ObjectHolder* holder, Visitor
     visitor->Visit(holder->object);
     return true;
 }
-}   // namespace ns_BGSConveyorBelt_lambda_583494ea_operator_call
 
 // @f4 0x140057530
 namespace ns_BGSConveyorBelt_lambda_352a25d8_operator_call {
@@ -1748,11 +1746,9 @@ UintIBSTCreatorInitActionIEntry* UintIBSTCreatorInitActionIEntryKernel::BSTScatt
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_InitActionI
 
 // @f4 0x140058cb0
-namespace ns_BGSConveyorBelt_ConveyorBelt_GetType {
 // BGSConveyorBelt_ConveyorBelt_GetType: returns the constant 2.
 // src: reasoned â€” immediate-return shape.
 int BGSConveyorBelt_ConveyorBelt_GetType(void* self) { return 2; }
-}   // namespace ns_BGSConveyorBelt_ConveyorBelt_GetType
 
 // @f4 0x140058cc0
 
@@ -1849,12 +1845,10 @@ void BGSConveyorBelt::ConveyorBelt::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_LoadGame
 
 // @f4 0x140058e20
-namespace ns_InitActionI_LoadGame {
 // Does nothing (an empty override or callback).
 void InitActionI_LoadGame()
 {
 }
-}   // namespace ns_InitActionI_LoadGame
 
 // @f4 0x140058e30
 namespace ns_bhkAutoWorldMark_MarkWorld {
@@ -2901,7 +2895,6 @@ void hknpWorld_checkNotInSimulation(char* self)
 }   // namespace ns_hknpWorld_checkNotInSimulation
 
 // @f4 0x140059840
-namespace ns_hknpWorld_getMaterialLibrary {
 struct ReadAccessGuard {
   hknpThreadSafetyCheck* check;
 
@@ -2918,7 +2911,6 @@ uint64_t hknpWorld_getMaterialLibrary(int64_t self)
   ReadAccessGuard guard((hknpThreadSafetyCheck*)(self + 0x690));
   return *(uint64_t *)&((fields::hknpWorld *)self)->m_materialLibrary_m_pntr;
 }
-}   // namespace ns_hknpWorld_getMaterialLibrary
 
 // @f4 0x140059890
 namespace ns_hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount {

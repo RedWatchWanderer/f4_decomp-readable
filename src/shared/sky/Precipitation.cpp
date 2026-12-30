@@ -1176,10 +1176,8 @@ bool Precipitation_lambda_54240f4c_helper_func_cdecl(void* const& item)
 }
 
 // @f4 0x14064ac40
-namespace ns_DirectX_XMFLOAT4A_ctor {
 // Returns the object itself.
 void* DirectX_XMFLOAT4A_ctor(void* self) { return self; }
-}   // namespace ns_DirectX_XMFLOAT4A_ctor
 
 // @f4 0x14064ac50
 namespace ns_DirectX_XMFLOAT4X4_ctor {
@@ -1599,10 +1597,8 @@ Value* NiFrustumPlanes_operator_assign(Value* destination, const Value* source)
 }   // namespace ns_NiFrustumPlanes_operator_assign
 
 // @f4 0x14064afa0
-namespace ns_NiPlane_operator_assign {
 struct Vector4 { float x,y,z,w; Vector4(const Vector4& other); };
 Vector4::Vector4(const Vector4& other):x(other.x),y(other.y),z(other.z),w(other.w) {}
-}   // namespace ns_NiPlane_operator_assign
 
 // @f4 0x14064afc0
 namespace ns_NiPointer_BSGeometry_operator_ne {
@@ -2559,7 +2555,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation(v
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation
 
 // @f4 0x1429da400
-namespace ns_init_Precipitation_kRainDirection {
 struct Vector {
     float x;
     float y;
@@ -2575,7 +2570,6 @@ void init_Precipitation_kRainDirection()
     Precipitation_kRainDirection.y = -NiPoint3_UNIT_Z.y;
     Precipitation_kRainDirection.z = -NiPoint3_UNIT_Z.z;
 }
-}   // namespace ns_init_Precipitation_kRainDirection
 
 // @f4 0x1429da450
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Precipitation {

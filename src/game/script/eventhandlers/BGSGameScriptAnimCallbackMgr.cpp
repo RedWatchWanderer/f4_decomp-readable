@@ -832,7 +832,6 @@ void __fastcall AnimCallbackMgr::DumpEventInformationToLog(void* self, uint64_t 
 }   // namespace ns_GameScript_AnimCallbackMgr_DumpEventInformationToLog
 
 // @f4 0x1412cc130
-namespace ns_GameScript_GetEventSources {
 extern "C" void BSScrapArrayAllocator_Deallocate(void* self);
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void AnimationSystemUtils_GetEventSourcePointersFromGraph_TESObjectREFR(void* self, void* arg);
@@ -859,7 +858,6 @@ extern "C" void GameScript_GetEventSources(uint32_t id, Cls* self)
         }
     }
 }
-}   // namespace ns_GameScript_GetEventSources
 
 // @f4 0x1412cc1a0
 void GameScript_Internal_AnimationEventCallback_Send(void* ptr);

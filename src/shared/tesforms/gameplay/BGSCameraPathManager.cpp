@@ -929,7 +929,6 @@ void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize(PointerArra
 }   // namespace ns_NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize
 
 // @f4 0x1429cf6a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSCameraPathManager {
 extern unsigned char EmptyIdentifierSC_BGSCameraPathManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -937,4 +936,3 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSCameraPathManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSCameraPathManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSCameraPathManager

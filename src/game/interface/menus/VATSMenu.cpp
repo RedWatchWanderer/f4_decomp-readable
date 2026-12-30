@@ -230,7 +230,6 @@ void VATSMenu_ShouldHandleEvent(char* self)
 }
 
 // @f4 0x140bd3e60
-namespace ns_VATSMenu_HandleEvent_CursorMoveEvent {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void VATSMenu_HandleEvent_CursorMoveEvent(char* self)
 {
@@ -238,7 +237,6 @@ void VATSMenu_HandleEvent_CursorMoveEvent(char* self)
     char* value2 = *reinterpret_cast<char**>((value1 + 0xB0));
     (*reinterpret_cast<void (***)(char*)>((value1 + 0xB0)))[5]((value1 + 0xB0));
 }
-}   // namespace ns_VATSMenu_HandleEvent_CursorMoveEvent
 
 // @f4 0x140bd3e80
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -6200,7 +6198,6 @@ int32_t Find_VATSMenu(BSTPointerArray* array, void* const* key, uint32_t startIn
 }
 
 // @f4 0x140be14a0
-namespace ns_Find_lambda_72e0ffac {
 struct ObjectEntry {
     void* object;
     uint8_t unk08[0x30];
@@ -6235,7 +6232,6 @@ int32_t ObjectSmallArray::Find_lambda_72e0ffac(void* const& object, uint32_t sta
     }
     return result;
 }
-}   // namespace ns_Find_lambda_72e0ffac
 
 // @f4 0x140be1500
 namespace ns_Find_BGSLocalizedString {
@@ -10866,7 +10862,6 @@ void BSTValueEventSource_ShowingVATSCritAnim_BroadcastEvent(LockedObject* object
 }   // namespace ns_BSTValueEventSource_ShowingVATSCritAnim_BroadcastEvent
 
 // @f4 0x140be5e70
-namespace ns_BSTFunction_VATSMenuPrivate_VatsMenuObj_CallFlashFunction {
 struct VirtualTable
 {
     void* unk00;
@@ -10884,7 +10879,6 @@ void BSTFunction_VATSMenuPrivate_VatsMenuObj_CallFlashFunction(void* self)
     void (*func)(void*) = static_cast<void (*)(void*)>(vtable->unk20);
     func(static_cast<char*>(vtable->unk30) + vtable->unk28);
 }
-}   // namespace ns_BSTFunction_VATSMenuPrivate_VatsMenuObj_CallFlashFunction
 
 // @f4 0x140be5e80
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_64_Clear {
@@ -12531,7 +12525,6 @@ uint32_t BSWeightedRandom_BGSBodyPartDefs_LIMB_ENUM_26_PickResult(Weights* self)
 }   // namespace ns_BSWeightedRandom_BGSBodyPartDefs_LIMB_ENUM_26_PickResult
 
 // @f4 0x140be7680
-namespace ns_VATSMenuPrivate_ThumbstickInputHandler_Process {
 extern float fDirectionalDeadzone_uValue_str;
 extern float appTimer_fRealTimeDelta;
 extern uint64_t NiPoint2_ZERO;
@@ -12572,7 +12565,6 @@ void ThumbstickInputHandler::Process(float x, float y)
         Input = initial;
     }
 }
-}   // namespace ns_VATSMenuPrivate_ThumbstickInputHandler_Process
 
 // @f4 0x140be7790
 namespace ns_VATSMenuPrivate_PartInfo_ProcessOcclusionQueries {

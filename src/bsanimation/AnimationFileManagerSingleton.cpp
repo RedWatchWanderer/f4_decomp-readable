@@ -1075,7 +1075,6 @@ BSContainer::ForEachResult LoadedIdleCollector::AnimationFileManagerSingleton_la
 }   // namespace ns_AnimationFileManagerSingleton_lambda_1cc7119b_operator_call
 
 // @f4 0x1416a7c40
-namespace ns_PrepareToSendEvents {
 struct LinkEntry {
     uint64_t unk00;
     uint64_t owner;
@@ -1114,7 +1113,6 @@ void PrepareToSendEvents(LinkEntryArray* array) {
         AddLoadedIdle(&it->owner, &it->link, it->data);
     }
 }
-}   // namespace ns_PrepareToSendEvents
 
 // @f4 0x1416a7ca0
 namespace ns_SendEventForLoadedIdles {
@@ -1765,7 +1763,6 @@ LoadedIdleAnimData::LoadedIdleAnimData(const BSFixedString& name, const IdleHand
 }   // namespace ns_LoadedIdleAnimData_ctor
 
 // @f4 0x1416a9d50
-namespace ns_LoadingHandleQueue_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1778,7 +1775,6 @@ void* LoadingHandleQueue_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_LoadingHandleQueue_ctor
 
 // @f4 0x1416a9d70
 namespace ns_LoadingIdleAnimData_ctor_AnimationFileManagerSingleton {
@@ -2245,7 +2241,6 @@ BSResource::RHandleType<BSResource::AnimEntry, BSResource::EntryDB<BShkbHkxDB::D
 }   // namespace ns_BSResource_RHandleType_operator_assign_AnimationFileManagerSingleton
 
 // @f4 0x1416aa340
-namespace ns_hkRefPtr_hkaAnimationBinding_operator_assign_AnimationFileManagerSingleton {
 void hkRefPtr_hkaAnimationBinding_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -2269,7 +2264,6 @@ void hkRefPtr_hkaAnimationBinding_operator_assign(SharedObject** slot, SharedObj
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkaAnimationBinding_operator_assign_AnimationFileManagerSingleton
 
 // @f4 0x1416aa3d0
 namespace ns_hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton {

@@ -65,7 +65,6 @@ uint32_t Callback::JetpackUtils_lambda_8070c6ed_operator_call(void* a_key, Item*
 }
 
 // @f4 0x1401d5080
-namespace ns_JetpackUtils_GetJetpackThrustSound {
 class BGSSoundDescriptorForm;
 extern void* JetpackThrustSoundDO_SC_pForm;
 
@@ -73,7 +72,6 @@ void* JetpackUtils_GetJetpackThrustSound()
 {
     return JetpackThrustSoundDO_SC_pForm;
 }
-}   // namespace ns_JetpackUtils_GetJetpackThrustSound
 
 // @f4 0x1401d5090
 struct UnknownData

@@ -5082,14 +5082,12 @@ void BSNavmesh::BSNavmesh_ClearPortalSwap(uint16_t index, int32_t value)
 }   // namespace ns_BSNavmesh_ClearPortalSwap
 
 // @f4 0x1424b89b0
-namespace ns_BSNavmesh_DisablePortal {
 void BSNavmesh_SetPortalSwap(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned int);
 
 void BSNavmesh_DisablePortal(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	BSNavmesh_SetPortalSwap(auiArg0, auiArg1, auiArg2, 0xffff, 0);
 }
-}   // namespace ns_BSNavmesh_DisablePortal
 
 // @f4 0x1424b89e0
 namespace ns_BSNavmesh_ReenablePortal {
@@ -8515,7 +8513,6 @@ RecordArray* BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_ctor(RecordA
 }   // namespace ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1424bd180
-namespace ns_BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -8528,7 +8525,6 @@ void* BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1424bd1a0
 extern "C" {
@@ -8621,7 +8617,6 @@ void* BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_ctor(void* array)
 }
 
 // @f4 0x1424bd240
-namespace ns_BSTArray_NiPointer_BSNavmeshObstacleUndoData_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -8634,7 +8629,6 @@ void* BSTArray_NiPointer_BSNavmeshObstacleUndoData_BSTArrayHeapAllocator_ctor(vo
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_NiPointer_BSNavmeshObstacleUndoData_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1424bd260
 extern "C" {
@@ -10901,13 +10895,11 @@ bool BSTScatterTableBase_GetAtImpl_BSTArray_ushort(HashTable* table, const uint3
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSTArray_ushort
 
 // @f4 0x1424bfd40
-namespace ns_BSNavmeshGrid_GetGridSize {
 // Reports the handle stored at the address the interface slot is given.
 int BSNavmeshGrid_GetGridSize(const int* value)
 {
     return *value;
 }
-}   // namespace ns_BSNavmeshGrid_GetGridSize
 
 // @f4 0x1424bfd50
 namespace ns_BSTScrapSet_unsigned_short_GetIsElement {
@@ -11256,7 +11248,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSNavmesh_3(void* rcx, uin
 }
 
 // @f4 0x1424bff90
-namespace ns_BSTScatterTableKernel_HashToEntry_BSNavmeshObstacleData {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSNavmeshObstacleData(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -11267,7 +11258,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSNavmeshObstacleData(void
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSNavmeshObstacleData
 
 // @f4 0x1424bffb0
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTArray_ushort(void* rcx, uint64_t rdx, uint32_t r8) {
@@ -11466,12 +11456,10 @@ void BSTScatterTableKernel_NoOpFunctor_ushort_BSNavmeshObstacleData()
 }
 
 // @f4 0x1424c0210
-namespace ns_BSTObjectArena_PageEnd_BSNavmeshObstacleData {
 void* BSTObjectArena_PageEnd_BSNavmeshObstacleData(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x400);
 }
-}   // namespace ns_BSTObjectArena_PageEnd_BSNavmeshObstacleData
 
 // @f4 0x1424c0220
 void* BSTObjectArena_PageEndT_BSNavmeshObstacleData(void* rcx)
@@ -13184,7 +13172,6 @@ bool BSPathingStream_Trait_BSNavmeshVertex_Write(char* rcx, char* rdx)
 }
 
 // @f4 0x1424c1b40
-namespace ns_BSPathingStream_Trait_BSNavmeshWaypoint_Write {
 class DispatchInterface_17 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -13233,7 +13220,6 @@ uint8_t BSPathingStream_Trait_BSNavmeshWaypoint_Write(uint64_t arStream, uint64_
     reinterpret_cast<DispatchInterface_4c*>(arStream)->Invoke(value14);
     return 1;
 }
-}   // namespace ns_BSPathingStream_Trait_BSNavmeshWaypoint_Write
 
 // @f4 0x1424c1ba0
 namespace ns_BSPathingStream_Trait_Write_BSNavmeshEdgeExtraInfo {

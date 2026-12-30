@@ -711,7 +711,6 @@ int Actor_lambda_770c739d_helper_func_cdecl(void* apArg1)
 }   // namespace ns_Actor_lambda_770c739d_helper_func_cdecl
 
 // @f4 0x140dca980
-namespace ns_UpdateFightReaction {
 extern int TESReactionForm_GetFactionCombatRelation(void* object, void* data);
 
 // src: reasoned name; resolves the lookup value for a selector, falling back to the selector itself.
@@ -730,7 +729,6 @@ int ResolveSelectorValue(unsigned int selector, void* object, void* data)
     }
     return selector;
 }
-}   // namespace ns_UpdateFightReaction
 
 // @f4 0x140dcac70
 namespace ns_GetVATSPickFilter {
@@ -823,7 +821,6 @@ int32_t Actor_lambda_95afeccb_operator_call(TargetStruct* self, TargetStruct* ar
 }   // namespace ns_Actor_lambda_95afeccb_operator_call
 
 // @f4 0x140dcad90
-namespace ns_Actor_lambda_5e633b69_operator_call {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_5e633b69_operator_call(char* self)
 {
@@ -832,7 +829,6 @@ uint32_t Actor_lambda_5e633b69_operator_call(char* self)
     (*reinterpret_cast<void (***)(char*)>((value1 + 0x58)))[1]((value1 + 0x58));
     return 1;
 }
-}   // namespace ns_Actor_lambda_5e633b69_operator_call
 
 // @f4 0x140dcadd0
 namespace ns_Actor_lambda_d9bb3bad_operator_call {
@@ -866,7 +862,6 @@ uint32_t Actor_lambda_df9493e8_operator_call(char* self, char* aspGraph)
 }   // namespace ns_Actor_lambda_df9493e8_operator_call
 
 // @f4 0x140dcae40
-namespace ns_Actor_lambda_df9493e8_helper_func_cdecl {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_df9493e8_helper_func_cdecl(char* aspGraph)
 {
@@ -880,7 +875,6 @@ uint32_t Actor_lambda_df9493e8_helper_func_cdecl(char* aspGraph)
     }
     return 1;
 }
-}   // namespace ns_Actor_lambda_df9493e8_helper_func_cdecl
 
 // @f4 0x140dcaea0
 namespace ns_Actor_lambda_b5b5fd7d_operator_call {
@@ -1954,7 +1948,6 @@ int Actor_lambda_1f3cc53e_operator_call(void*, EffectHolder* holder)
 }   // namespace ns_Actor_lambda_1f3cc53e_operator_call
 
 // @f4 0x140dcd1a0
-namespace ns_Actor_lambda_3c5f421d_operator_call {
 
 
 struct SubData {
@@ -1977,7 +1970,6 @@ extern "C" uint32_t Actor_lambda_3c5f421d_operator_call(FindFunctor* self, const
     *self->found = form && self->owner->GetList()->GetItemIndex(form) >= 0;
     return *self->found ? 0 : 1;
 }
-}   // namespace ns_Actor_lambda_3c5f421d_operator_call
 
 // @f4 0x140dcd220
 namespace ns_Actor_lambda_3c472706_operator_call {
@@ -3102,7 +3094,6 @@ int CountVisitor::Actor_lambda_ca9b9bcf_operator_call(TESForm* item, uint32_t co
 }   // namespace ns_Actor_lambda_ca9b9bcf_operator_call
 
 // @f4 0x140dce3e0
-namespace ns_Actor_lambda_f97533fe_operator_call {
 extern "C" {
     extern float real_3f800000;
     extern float real_bf800000;
@@ -3141,7 +3132,6 @@ extern "C" int32_t Actor_lambda_f97533fe_operator_call(ActorUtils_lambda_a2a3701
     }
     return 1;
 }
-}   // namespace ns_Actor_lambda_f97533fe_operator_call
 
 // @f4 0x140dce500
 namespace ns_Actor_lambda_c535e4f1_operator_call {
@@ -5263,7 +5253,6 @@ uint32_t BSScrapArrayOfPointers::AddUnique(void* const& item)
 }   // namespace ns_AddUnique_TESPackage_BSScrapArrayAllocator
 
 // @f4 0x140dd05d0
-namespace ns_AllocateSufficient_SpellItem_BSTSmallArrayHeapAllocator_8 {
 uint64_t BSTArrayBase_SetAllocSize(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
@@ -5285,7 +5274,6 @@ void AllocateSufficient_SpellItem_BSTSmallArrayHeapAllocator_8(uint64_t arArray,
     BSTArrayBase_SetAllocSize((arArray + 16), reinterpret_cast<uintptr_t>(&localState1), (value2 & ~(1u << 31)), (value1 + static_cast<uint32_t>(auiNumToAdd)), 8);
     return;
 }
-}   // namespace ns_AllocateSufficient_SpellItem_BSTSmallArrayHeapAllocator_8
 
 // @f4 0x140dd0810
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTFreeListElem {
@@ -8676,7 +8664,6 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_800ab743(List* li
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_800ab743
 
 // @f4 0x140dd32a0
-namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_83310ab6 {
 namespace Movement { struct MaxSpeeds; }
 class BGSMovementType
 {
@@ -8723,7 +8710,6 @@ int ArrayOfStrings::BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_
     }
     return result;
 }
-}   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_83310ab6
 
 // @f4 0x140dd3340
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_8f566b79 {
@@ -11743,7 +11729,6 @@ void Actor_ForEachCastingSource_RevertSelectedSpellFunctor(void* self, RevertSel
 }   // namespace ns_Actor_ForEachCastingSource_RevertSelectedSpellFunctor
 
 // @f4 0x140dd5c80
-namespace ns_Actor_ForEachCastingSource_SaveGameMagicCasterVisitor {
 struct SaveGameMagicCasterVisitor
 {
     virtual void V0();
@@ -11760,7 +11745,6 @@ void Actor_ForEachCastingSource_SaveGameMagicCasterVisitor(void* self, SaveGameM
         ok = obj->V1(i);
     }
 }
-}   // namespace ns_Actor_ForEachCastingSource_SaveGameMagicCasterVisitor
 
 // @f4 0x140dd5cc0
 namespace ns_NiNode_ForEachChild_lambda_16f6f5d8 {
@@ -14439,7 +14423,6 @@ int AIProcess_ForEachEquippedWeapon_lambda_18c83139(void* process, const void* c
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_18c83139
 
 // @f4 0x140dd8630
-namespace ns_AIProcess_ForEachEquippedWeapon_lambda_227351bf {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_ea6aa37b(void* process, uint8_t listId, const void** callbackSlot);
 
@@ -14449,7 +14432,6 @@ int AIProcess_ForEachEquippedWeapon_lambda_227351bf(void* process, const void* c
     const void* slot = callback;
     return AIProcess_ForEachEquippedItem_lambda_ea6aa37b(process, 0x2b, &slot);
 }
-}   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_227351bf
 
 // @f4 0x140dd8650
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_25d22f8b {
@@ -14465,7 +14447,6 @@ int AIProcess_ForEachEquippedWeapon_lambda_25d22f8b(void* process, const void* c
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_25d22f8b
 
 // @f4 0x140dd8670
-namespace ns_AIProcess_ForEachEquippedWeapon_lambda_27e767d5 {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_bc7914cb(void* process, uint8_t listId, const void** callbackSlot);
 
@@ -14475,7 +14456,6 @@ int AIProcess_ForEachEquippedWeapon_lambda_27e767d5(void* process, const void* c
     const void* slot = callback;
     return AIProcess_ForEachEquippedItem_lambda_bc7914cb(process, 0x2b, &slot);
 }
-}   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_27e767d5
 
 // @f4 0x140dd8690
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_299ca26b {
@@ -14598,7 +14578,6 @@ int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_3c1d99f4
 
 // @f4 0x140dd8810
-namespace ns_AIProcess_ForEachEquippedWeapon_lambda_41e2e89f {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_8c842921(void* process, uint8_t listId, const void** callbackSlot);
 
@@ -14608,7 +14587,6 @@ int AIProcess_ForEachEquippedWeapon_lambda_41e2e89f(void* process, const void* c
     const void* slot = callback;
     return AIProcess_ForEachEquippedItem_lambda_8c842921(process, 0x2b, &slot);
 }
-}   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_41e2e89f
 
 // @f4 0x140dd8830
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_5f10216f {
@@ -14836,7 +14814,6 @@ int AIProcess_ForEachEquippedWeapon_lambda_8f1e6343(void* process, const void* c
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_8f1e6343
 
 // @f4 0x140dd8ab0
-namespace ns_AIProcess_ForEachEquippedWeapon_lambda_95afeccb {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_0024e561(void* process, uint8_t listId, const void** callbackSlot);
 
@@ -14846,7 +14823,6 @@ int AIProcess_ForEachEquippedWeapon_lambda_95afeccb(void* process, const void* c
     const void* slot = callback;
     return AIProcess_ForEachEquippedItem_lambda_0024e561(process, 0x2b, &slot);
 }
-}   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_95afeccb
 
 // @f4 0x140dd8ad0
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_a33f43eb {
@@ -15751,7 +15727,6 @@ void BGSTypedFormValuePair_ForEachPair_lambda_f97533fe(const Lambda& arFunc, con
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_f97533fe
 
 // @f4 0x140dd9ab0
-namespace ns_BGSBodyPartData_ForEachPart_lambda_af75cfe1 {
 uint64_t BGSBodyPart_RemoveOnCrippleArtObject(uint64_t, uint64_t);
 
 void BGSBodyPartData_ForEachPart_lambda_af75cfe1(uint64_t self, uint64_t arFunctor)
@@ -15771,7 +15746,6 @@ void BGSBodyPartData_ForEachPart_lambda_af75cfe1(uint64_t self, uint64_t arFunct
         }
     }
 }
-}   // namespace ns_BGSBodyPartData_ForEachPart_lambda_af75cfe1
 
 // @f4 0x140dd9b00
 namespace ns_BGSBodyPartData_ForEachPart_lambda_bc9255b1 {
@@ -17506,7 +17480,6 @@ bool SegmentedDwordArray_Contains(SegmentedDwordArray* array, const uint32_t* va
 }   // namespace ns_IsInObjectArena_BGSBodyPartDefs
 
 // @f4 0x140ddb910
-namespace ns_BSTScatterTableBase_KillTable_BSTFreeListElem {
 struct MapEntry {
     void* key;
     void* value;
@@ -17556,7 +17529,6 @@ void BSTScatterTableBase_KillTable_BSTFreeListElem(ExtendedMap* map, EntryCallba
     map->unk08 = map->count;
     map->unk0c = map->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BSTFreeListElem
 
 // @f4 0x140ddb9e0
 struct Singleton

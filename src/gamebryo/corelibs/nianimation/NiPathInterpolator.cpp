@@ -1739,7 +1739,6 @@ void NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathInterpolator(NiStream* obj
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathInterpolator
 
 // @f4 0x141c235e0
-namespace ns_NiStreamLoadEnum_NiPathInterpolator_BankDir {
 struct Stream
 {
 	virtual void F0();
@@ -1757,7 +1756,6 @@ void NiStreamLoadEnum_NiPathInterpolator_BankDir(char* apThis, void* apValue)
 	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
 	pStream->iPos += pStream->Read(apValue, 4);
 }
-}   // namespace ns_NiStreamLoadEnum_NiPathInterpolator_BankDir
 
 // @f4 0x141c23610
 namespace ns_NiStreamSaveBinary_short_NiPathInterpolator {

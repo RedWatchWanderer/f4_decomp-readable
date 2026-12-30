@@ -42,7 +42,6 @@ hkcdStaticPvs::hkcdStaticPvs(class hkFinishLoadedObjectFlag)
 }
 
 // @f4 0x141def0e0
-namespace ns_hkArrayBase_hkcdStaticPvs_BlockHeader_ctor {
 struct Obj
 {
     void* hkArrayBase_hkcdStaticPvs_BlockHeader_ctor();
@@ -52,7 +51,6 @@ void* Obj::hkArrayBase_hkcdStaticPvs_BlockHeader_ctor()
 {
     return this;
 }
-}   // namespace ns_hkArrayBase_hkcdStaticPvs_BlockHeader_ctor
 
 // @f4 0x141def0f0
 namespace ns_hkcdStaticPvs_ctor {

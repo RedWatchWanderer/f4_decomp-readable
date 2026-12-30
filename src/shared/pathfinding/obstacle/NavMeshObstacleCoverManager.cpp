@@ -218,7 +218,6 @@ bool NavMeshObstacleCoverManager_lambda_231ed383_helper_func_cdecl(void** handle
 }   // namespace ns_NavMeshObstacleCoverManager_lambda_231ed383_helper_func_cdecl
 
 // @f4 0x140287240
-namespace ns_BSTArray_Add_BSNavmeshObstacleCoverData {
 
 struct RefPointer {
     RefPointer(BSNavmeshObstacleCoverData* source) : object(source)
@@ -245,7 +244,6 @@ unsigned int BSTArray_Add_BSNavmeshObstacleCoverData(RefArray* array, BSNavmeshO
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSNavmeshObstacleCoverData
 
 // @f4 0x1402872e0
 void NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NavMeshObstacleCoverManager(void* context, void* value);

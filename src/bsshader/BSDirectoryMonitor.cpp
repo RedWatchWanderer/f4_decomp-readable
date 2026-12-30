@@ -77,7 +77,6 @@ extern "C" bool BSDirectoryMonitor_StartMonitoring(void** self, void* a, void* b
 }   // namespace ns_BSDirectoryMonitor_StartMonitoring
 
 // @f4 0x1428e0330
-namespace ns_BSDirectoryMonitor_StopMonitoring {
 struct Object {
     char pad00[0x50];
     HANDLE done;     // 50
@@ -97,7 +96,6 @@ void BSDirectoryMonitor_StopMonitoring(Object** holder)
         object->running = false;
     }
 }
-}   // namespace ns_BSDirectoryMonitor_StopMonitoring
 
 // @f4 0x1428e0370
 namespace ns_BSDirectoryMonitorThread_ctor {

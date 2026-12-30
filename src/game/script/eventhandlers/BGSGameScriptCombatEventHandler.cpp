@@ -2347,7 +2347,6 @@ bool GameScript_HitFilterSet_SaveEmpty(BSStorage& object)
 }   // namespace ns_GameScript_HitFilterSet_SaveEmpty
 
 // @f4 0x1412ed650
-namespace ns_BGSGameScriptCombatEventHandler_lambda_d99059b8_operator_call {
 struct Item;
 
 bool GameScript_HitFilter_PassesFilter(Item* item, void* first, void* second, void* third, bool flagA, bool flagB, bool flagC,
@@ -2377,7 +2376,6 @@ int ItemTest::BGSGameScriptCombatEventHandler_lambda_d99059b8_operator_call(Item
     passed = result;
     return !result;
 }
-}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_d99059b8_operator_call
 
 // @f4 0x1412ed720
 namespace ns_BGSGameScriptCombatEventHandler_lambda_0d057ddc_operator_call {
@@ -19111,7 +19109,6 @@ bool BSTHashMapBase_GetAt_MagicEffectApplyFilterSet(TableOwner* owner, void* con
 }   // namespace ns_BSTHashMapBase_GetAt_MagicEffectApplyFilterSet
 
 // @f4 0x1413024b0
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_3 {
 // Hash table lookup: walks the chain of the bucket the hash selects and returns the entry holding the key, or null.
 
 struct KeyedEntry
@@ -19149,7 +19146,6 @@ KeyedEntry* KeyedTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSma
 	}
 	return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_3
 
 // @f4 0x141302510
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4 {

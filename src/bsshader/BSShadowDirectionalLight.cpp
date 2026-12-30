@@ -315,7 +315,6 @@ bool BSShadowDirectionalLight_GetNeedsClipPlanes(const BSShadowDirectionalLight*
 }   // namespace ns_BSShadowDirectionalLight_GetNeedsClipPlanes
 
 // @f4 0x1428cd250
-namespace ns_BSShaderAccumulator_SetDepthPassIndex {
 struct BSShaderAccumulator {
     char m_pad_0x0[0x580];
     int uiDepthPassIndex;
@@ -323,7 +322,6 @@ struct BSShaderAccumulator {
 };
 
 void BSShaderAccumulator::SetDepthPassIndex(unsigned int v) { uiDepthPassIndex = v; }
-}   // namespace ns_BSShaderAccumulator_SetDepthPassIndex
 
 // @f4 0x1428cd260
 

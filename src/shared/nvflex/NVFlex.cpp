@@ -724,7 +724,6 @@ BSSemaphore* BSSemaphore_ctor_NVFlex(BSSemaphore* semaphore)
 }   // namespace ns_BSSemaphore_ctor_NVFlex
 
 // @f4 0x140269d90
-namespace ns_BSSemaphoreBase_ctor {
 // A counting semaphore.
 struct BSSemaphoreBase {
     HANDLE handle;
@@ -735,7 +734,6 @@ BSSemaphoreBase* BSSemaphoreBase_ctor(BSSemaphoreBase* semaphore, LONG initialCo
     semaphore->handle = CreateSemaphoreA(0, initialCount, maximumCount, 0);
     return semaphore;
 }
-}   // namespace ns_BSSemaphoreBase_ctor
 
 // @f4 0x140269db0
 namespace ns_NVFlex_FlexThread_ctor {
@@ -1470,7 +1468,6 @@ void BSTArray_NVFlex_SpawnExplosionEvent_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_NVFlex_SpawnExplosionEvent_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x14026a920
-namespace ns_BGSExplosion_GetForce {
 struct BGSExplosion {
     char m_pad_0x0[0x11c];
     float Data_fForce;
@@ -1478,10 +1475,8 @@ struct BGSExplosion {
 };
 
 float BGSExplosion::GetForce() { return Data_fForce; }
-}   // namespace ns_BGSExplosion_GetForce
 
 // @f4 0x14026a930
-namespace ns_BGSProjectile_GetSpeed {
 struct BGSProjectile {
     char m_pad_0x0[0xc8];
     float Data_fSpeed;
@@ -1489,7 +1484,6 @@ struct BGSProjectile {
 };
 
 float BGSProjectile::GetSpeed() { return Data_fSpeed; }
-}   // namespace ns_BGSProjectile_GetSpeed
 
 // @f4 0x14026a940
 namespace ns_BSTSingletonSDM_InitSDM_NVFlex {

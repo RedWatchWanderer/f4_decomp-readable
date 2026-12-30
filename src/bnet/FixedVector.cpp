@@ -3679,7 +3679,6 @@ void bnet_impl_FixedVector_dtor_ElementNode_64(BufferStorage* storage)
 }
 
 // @f4 0x142625be0
-namespace ns_bnet_impl_FixedVector_dtor_Count {
 // The heap part of a small-buffer array of 0x68-byte elements.
 struct HeapPart_std_vector_Tidy_Count {
     void* pBegin;
@@ -3711,7 +3710,6 @@ SmallArray_bnet_impl_FixedVector_dtor_Count::~SmallArray_bnet_impl_FixedVector_d
         heap.std_vector_clear_Count();
     uiInlineCount = 0;
 }
-}   // namespace ns_bnet_impl_FixedVector_dtor_Count
 
 // @f4 0x142626420
 namespace ns_bnet_impl_FixedVector_ClearStaticBuffer_Count {
@@ -10323,7 +10321,6 @@ void FixedChunkVector5::bnet_impl_FixedVector_resize_CdpChunk(size_t _Newsize)
 }   // namespace ns_bnet_impl_FixedVector_resize_CdpChunk
 
 // @f4 0x14269d230
-namespace ns_bnet_impl_FixedVector_int_32_1_bnet_impl_StdAllocator_int_dtor {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* buffer);
 
 struct BufferedCollection
@@ -10350,7 +10347,6 @@ void BufferedCollection::bnet_impl_FixedVector_int_32_1_bnet_impl_StdAllocator_i
         capacityEnd = 0;
     }
 }
-}   // namespace ns_bnet_impl_FixedVector_int_32_1_bnet_impl_StdAllocator_int_dtor
 
 // @f4 0x14269db00
 namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_uchar_32 {

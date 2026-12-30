@@ -3519,7 +3519,6 @@ unsigned int BSTScatterTableKernel_HashToIndex_MagicItem(unsigned int* ring, uns
 }
 
 // @f4 0x140d18350
-namespace ns_BSTScatterTableKernel_InitializeTable_BGSCreatedObjectManager {
 struct Entry20
 {
 	void* pA;
@@ -3535,7 +3534,6 @@ void BSTScatterTableKernel_InitializeTable_BGSCreatedObjectManager(char* apThis,
 	for (int i = *reinterpret_cast<int*>(apThis + 4); i; --i, ++apEntries)
 		apEntries->pD = 0;
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSCreatedObjectManager
 
 // @f4 0x140d18370
 // One 0x10-byte slot of a BSTScatterTable: the stored value, then the chain link (null marks a free slot).
@@ -4065,7 +4063,6 @@ void BSTSetBase_RemoveElement_MagicItem(UnkOwner* owner, uint64_t* key)
 }   // namespace ns_BSTSetBase_RemoveElement_MagicItem
 
 // @f4 0x140d18950
-namespace ns_BSTArray_RemoveFast_BGSCreatedObjectManager {
 void BSTArray_RemoveFast_BGSCreatedObjectManager(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -4079,7 +4076,6 @@ void BSTArray_RemoveFast_BGSCreatedObjectManager(void* storage, uint32_t first, 
                               moved, 16);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BGSCreatedObjectManager
 
 // @f4 0x140d189b0
 namespace ns_BSTScatterTableBase_RemoveImpl_MagicItem {

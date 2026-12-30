@@ -1399,7 +1399,6 @@ int hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getLastLine(Preprocessor
 }   // namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getLastLine
 
 // @f4 0x141a4f8d0
-namespace ns_hkbInternal_hks_CompilerLexer_getLastLineNumber {
 // src: PC_PDB_2019 0x141a4f8d0  unsigned int hkbInternal::hks::CompilerLexer::getLastLineNumber() const
 struct hkbInternal_hks_CompilerLexer_getLastLineNumber
 {
@@ -1412,7 +1411,6 @@ int hkbInternal_hks_CompilerLexer_getLastLineNumber::get() const
 {
     return value;
 }
-}   // namespace ns_hkbInternal_hks_CompilerLexer_getLastLineNumber
 
 // @f4 0x141a4f8e0
 namespace ns_hkbInternal_hks_LookaheadReader_getLastReadData {
@@ -2467,7 +2465,6 @@ Result* hkbInternal_hks_HksDynamicVector_getStartIterator_UpvalueDescription(Own
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_UpvalueDescription
 
 // @f4 0x141a50260
-namespace ns_hkbInternal_hks_ChunkList_getStartPrev {
 // src: PC_PDB_2019 0x141a50260  hkbInternal::hks::ChunkHeader* hkbInternal::hks::ChunkList::getStartPrev()
 struct hkbInternal_hks_ChunkList_getStartPrev
 {
@@ -2477,7 +2474,6 @@ struct hkbInternal_hks_ChunkList_getStartPrev
 hkbInternal_hks_ChunkList_getStartPrev::hkbInternal_hks_ChunkList_getStartPrev()
 {
 }
-}   // namespace ns_hkbInternal_hks_ChunkList_getStartPrev
 
 // @f4 0x141a50270
 namespace ns_hkbInternal_hks_CompilerToken_getStr {
@@ -3837,13 +3833,11 @@ int hkbInternal_hks_obj_iscfunction(const hkbInternal::HksObject* x)
 }   // namespace ns_hkbInternal_hks_obj_iscfunction
 
 // @f4 0x141a50fc0
-namespace ns_hkbInternal_hks_obj_isfunction {
 uint32_t hkbInternal_hks_obj_isfunction(const uint32_t* object)
 {
     uint32_t value = *object & 0xf;
     return value - 9 <= 1;
 }
-}   // namespace ns_hkbInternal_hks_obj_isfunction
 
 // @f4 0x141a50fe0
 namespace ns_hkbInternal_hks_obj_isifunction {
@@ -11423,7 +11417,6 @@ void hkbInternal_lua_getmetatable(void)
 }
 
 // @f4 0x141a55fb0
-namespace ns_hkbInternal_lua_gettable {
 void hkbInternal_hksi_lua_gettable();
 
 void hkbInternal_lua_gettable(void)
@@ -11431,7 +11424,6 @@ void hkbInternal_lua_gettable(void)
     hkbInternal_hksi_lua_gettable();
     return;
 }
-}   // namespace ns_hkbInternal_lua_gettable
 
 // @f4 0x141a55fc0
 namespace ns_hkbInternal_lua_gettop {
@@ -11714,7 +11706,6 @@ void lua_pushinteger(lua_State* s, int n)
 }   // namespace ns_hkbInternal_lua_pushinteger
 
 // @f4 0x141a56110
-namespace ns_hkbInternal_lua_pushlightuserdata {
 void hkbInternal_lua_pushlightuserdata(int64_t s,uint64_t p)
 {
   uint32_t *value1;
@@ -11725,7 +11716,6 @@ void hkbInternal_lua_pushlightuserdata(int64_t s,uint64_t p)
   *(uint32_t **)(s + 0x48) = value1 + 4;
   return;
 }
-}   // namespace ns_hkbInternal_lua_pushlightuserdata
 
 // @f4 0x141a56130
 void hkbInternal_hksi_lua_pushlstring();
@@ -12251,7 +12241,6 @@ void hkbInternal_lua_setmetatable(void)
 }
 
 // @f4 0x141a56570
-namespace ns_hkbInternal_lua_settable {
 void hkbInternal_hksi_lua_settable();
 
 void hkbInternal_lua_settable(void)
@@ -12259,7 +12248,6 @@ void hkbInternal_lua_settable(void)
     hkbInternal_hksi_lua_settable();
     return;
 }
-}   // namespace ns_hkbInternal_lua_settable
 
 // @f4 0x141a56580
 namespace ns_hkbInternal_lua_settop {

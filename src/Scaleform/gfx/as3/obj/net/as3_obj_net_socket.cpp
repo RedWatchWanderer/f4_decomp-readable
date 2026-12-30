@@ -22365,14 +22365,12 @@ void SharedObject::objectEncodingSet(const Value&, UInt32)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_SharedObject_objectEncodingSet
 
 // @f4 0x1421caac0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_objectEncodingSet {
 struct Record { unsigned char unknown[0x58]; unsigned value : 3; };
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_objectEncodingSet(Record* self, void*, unsigned long value)
 {
     self->value = value;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_objectEncodingSet
 
 // @f4 0x1421caad0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_NetConnection_proxyTypeGet {

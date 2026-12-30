@@ -1820,7 +1820,6 @@ uint8_t ByteTable::BGSProcedureTyped_GetParamRequired_kProcedurePlayIdleParamTyp
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedurePlayIdleParamTypes
 
 // @f4 0x1400146f0
-namespace ns_Actor_GetShouldRotateToTrack {
 struct Actor {
     char m_pad_0x0[0x2d0];
     unsigned m_uFlags;
@@ -1828,7 +1827,6 @@ struct Actor {
 };
 
 unsigned Actor::GetShouldRotateToTrack() { return (m_uFlags >> 22) & 1; }
-}   // namespace ns_Actor_GetShouldRotateToTrack
 
 // @f4 0x140014700
 namespace ns_BGSPackageDataTypeCheck_GetTypeName_BGSPackageDataTargetSelector {

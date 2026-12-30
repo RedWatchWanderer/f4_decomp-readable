@@ -1184,7 +1184,6 @@ uint32_t ElementArray::BSTArray_ForEach_BGSImpactManagerDebugDatum(IBGSImpactHar
 }   // namespace ns_BSTArray_ForEach_BGSImpactManagerDebugDatum
 
 // @f4 0x140d1c3d0
-namespace ns_BipedAnim_ForEachBipedObject_lambda_63bfefe3 {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -1350,7 +1349,6 @@ void BipedAnim::ForEachBipedObject(const Unknown_Lambda& visitor) const
         }
     }
 }
-}   // namespace ns_BipedAnim_ForEachBipedObject_lambda_63bfefe3
 
 // @f4 0x140d1c4c0
 namespace ns_TESDataHandler_ForEachFormOfType_FindImpactEffectFunctor {

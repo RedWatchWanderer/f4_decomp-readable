@@ -8,7 +8,6 @@
 #include "types/NiFilename.h"
 
 // @f4 0x141b3eea0
-namespace ns_NiFilename_ctor {
 struct PathParts {
     char dir[0x100];
     char drive[3];
@@ -23,7 +22,6 @@ PathParts::PathParts(const char* path) {
     unk303 = 0;
     _splitpath_s(path, drive, 3, dir, 0x100, fname, 0x100, ext, 0x100);
 }
-}   // namespace ns_NiFilename_ctor
 
 // @f4 0x141b3ef10
 void NiFilename_Makepath(void* a, void* b, uint64_t value);

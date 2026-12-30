@@ -4038,7 +4038,6 @@ int BSTSetBase_SetForEachConstShimFunctor_operator_call_TESObjectREFR(Outer* obj
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_operator_call_TESObjectREFR
 
 // @f4 0x141000340
-namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_5a5097b3_operator_call {
 struct Set
 {
     void BSTScatterTableBase_SetAtImpl_PipboyMapData_4(void* key, void* value); // inserts
@@ -4063,7 +4062,6 @@ uint32_t Visitor::BSTSetBase_SetForEachConstShimFunctor_lambda_5a5097b3_operator
     (*owner)->set.BSTScatterTableBase_SetAtImpl_PipboyMapData_4(item, item);
     return 1;
 }
-}   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_5a5097b3_operator_call
 
 // @f4 0x141000360
 void CombatArea_lambda_7ac1b119_operator_call(char*, uint32_t*);

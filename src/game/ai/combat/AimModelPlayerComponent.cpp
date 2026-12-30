@@ -655,7 +655,6 @@ template unsigned int FindFirstGreaterEqualSorted<ActorTarget, ActorTargetCompar
 }   // namespace ns_FindFirstGreaterEqualSorted_AimModelPlayerComponent_ActorTarget_int_BSTSmallArrayHeapAllocator_96_bool
 
 // @f4 0x140845590
-namespace ns_ProcessLists_ForHighProcessArray_AimModelPlayerComponent {
 struct ProcessLists
 {
     uint8_t unknown000[0x40];
@@ -673,7 +672,6 @@ void ProcessLists::ForHighProcessArray(void* destination)
     for (uint32_t index = 0; index < HighActorHandleArray_iSize && keepGoing; ++index)
         keepGoing = AimModelPlayerComponent_ActorTargetCollector_operator_call(destination, &HighActorHandleArray_pBuffer[index], HighActorHandleArray_pBuffer);
 }
-}   // namespace ns_ProcessLists_ForHighProcessArray_AimModelPlayerComponent
 
 // @f4 0x1408455e0
 namespace ns_SortedInsert_AimModelPlayerComponent {

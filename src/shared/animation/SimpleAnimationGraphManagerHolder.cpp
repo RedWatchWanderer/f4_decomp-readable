@@ -592,7 +592,6 @@ extern "C" void SimpleAnimationGraphManagerLoadingTask_dtor(void* self)
 }   // namespace ns_SimpleAnimationGraphManagerLoadingTask_dtor
 
 // @f4 0x140822190
-namespace ns_NiPointer_SimpleAnimationGraphManagerLoadingTask_operator_assign {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -613,7 +612,6 @@ RefCounted** NiPointer_SimpleAnimationGraphManagerLoadingTask_operator_assign(Re
 	}
 	return apThis;
 }
-}   // namespace ns_NiPointer_SimpleAnimationGraphManagerLoadingTask_operator_assign
 
 // @f4 0x140822200
 namespace ns_SimpleAnimationGraphManagerHolder_scalar_deleting_dtor {

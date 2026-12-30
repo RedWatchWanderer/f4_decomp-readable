@@ -247,7 +247,6 @@ void CombatBehaviorTreeAction_Initialize(CombatBehaviorTreeAction *tree) {
 }   // namespace ns_CombatBehaviorTreeAction_Initialize
 
 // @f4 0x1410d99e0
-namespace ns_GetWeaponType {
 struct InstanceData {
     virtual void Destroy(int flags);
     volatile long refCount;
@@ -316,7 +315,6 @@ int GetWeaponType(char* owner)
     Release(result.spInstanceData);
     return status;
 }
-}   // namespace ns_GetWeaponType
 
 // @f4 0x1410db8a0
 namespace ns_CombatBehaviorActionTree_lambda_cec7658a_operator_call {
@@ -689,7 +687,6 @@ void* CombatBehaviorTree_AddValueNode_CombatBehaviorUnaryExpression_CombatBehavi
 }   // namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorUnaryExpression_CombatBehaviorEquipContext
 
 // @f4 0x1410dc040
-namespace ns_CombatBehaviorTree_AddValueNode_COMBAT_WEAPON_TYPE {
 void CombatBehaviorTree_AddValueNodeT_unsigned_int_COMBAT_WEAPON_TYPE(void* apThis);
 
 void* CombatBehaviorTree_AddValueNode_COMBAT_WEAPON_TYPE(void* apThis)
@@ -697,7 +694,6 @@ void* CombatBehaviorTree_AddValueNode_COMBAT_WEAPON_TYPE(void* apThis)
 	CombatBehaviorTree_AddValueNodeT_unsigned_int_COMBAT_WEAPON_TYPE(apThis);
 	return apThis;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNode_COMBAT_WEAPON_TYPE
 
 // @f4 0x1410dc060
 namespace ns_CombatBehaviorTree_AddValueNode_CombatInventoryItem_TYPE {
@@ -3685,12 +3681,10 @@ void CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorEquipContex
 }   // namespace ns_CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorEquipContext
 
 // @f4 0x1410de810
-namespace ns_CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorEquipContext {
 // Does nothing (an empty override or callback).
 void CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorEquipContext()
 {
 }
-}   // namespace ns_CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorEquipContext
 
 // @f4 0x1410de820
 namespace ns_CombatBehaviorChildSelector_ValueChildSelector_Enter {
@@ -5305,12 +5299,10 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorDynamicConditionalN
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorDynamicConditionalNode
 
 // @f4 0x1410dfc10
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipObject_SaveGame {
 // Does nothing (an empty override or callback).
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipObject_SaveGame()
 {
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipObject_SaveGame
 
 // @f4 0x1410dfc20
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorEquipRangedWeapon {
@@ -5605,11 +5597,9 @@ bool CombatBehaviorChildSelector_ValueChildSelector_Validate(void* apThis)
 }   // namespace ns_CombatBehaviorChildSelector_ValueChildSelector_Validate
 
 // @f4 0x1410dfe30
-namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorEquipContext {
 // CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorEquipContext: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
 bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorEquipContext(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
-}   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorEquipContext
 
 // @f4 0x1410dfe40
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorEquipContext_Validate {
@@ -5904,7 +5894,6 @@ void init_DEG_1_CombatBehaviorActionTree()
 }   // namespace ns_init_DEG_1_CombatBehaviorActionTree
 
 // @f4 0x142abc960
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorActionTree {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorActionTree[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5912,7 +5901,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorActionTree()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorActionTree, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorActionTree
 
 // @f4 0x142abc970
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorActionTree {

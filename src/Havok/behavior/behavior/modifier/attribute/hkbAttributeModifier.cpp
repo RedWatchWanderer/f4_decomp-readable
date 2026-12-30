@@ -60,7 +60,6 @@ bool hkbAttributeModifier_isValid(IndexList* list, void* unused, void* context)
 }
 
 // @f4 0x141ecbed0
-namespace ns_hkbAttributeModifier_modify {
 struct hkbContext;
 struct hkbBehaviorGraph;
 
@@ -82,7 +81,6 @@ void hkbAttributeModifier_modify(void* apArg1, hkbContext* apArg2)
 {
     hkbAttributeModifierUtils_modifyInternal(apArg1, apArg2->m_behavior->m_internalToRootAttributeIdMap_m_data);
 }
-}   // namespace ns_hkbAttributeModifier_modify
 
 // @f4 0x141ecbef0
 namespace ns_hkbAttributeModifier_ctor_hkFinishLoadedObjectFlag {

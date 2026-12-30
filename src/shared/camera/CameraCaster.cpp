@@ -2230,7 +2230,6 @@ bool EventSender::isCollisionEnabled_2_hknpShapeCastQuery_CameraCaster(const Eve
 }
 
 // @f4 0x140826cf0
-namespace ns_isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster {
 struct Object;
 struct Localm78;
 struct Arg1;
@@ -2339,7 +2338,6 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster(Object* a
 	}
 	return 1;
 }
-}   // namespace ns_isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster
 
 // @f4 0x140826dd0
 void hknpCompressedMeshShape_castShapeImpl(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, bool a8, void* a9, void* a10);  // the call forwarded to

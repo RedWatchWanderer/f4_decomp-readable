@@ -1597,7 +1597,6 @@ pkStream->currentPos += result;
 }   // namespace ns_NiBinaryStreamSave_unsigned_int64
 
 // @f4 0x141bb1780
-namespace ns_NiStreamLoadBinary_unsigned_int64 {
 // NiStreamLoadBinary_unsigned_int64: writes 8 bytes from the given buffer to the stream at +0x398 (its virtual function 5) and moves the
 // stream's position on by what was written.
 // src: reasoned (name unknown)
@@ -1740,7 +1739,6 @@ void Object::NiStreamLoadBinary_unsigned_int64(const void* a_data)
     Stream* s = stream;
     s->position += s->Write(a_data, 8);
 }
-}   // namespace ns_NiStreamLoadBinary_unsigned_int64
 
 // @f4 0x141bb17b0
 namespace ns_NiStreamSaveBinary_unsigned_int64 {

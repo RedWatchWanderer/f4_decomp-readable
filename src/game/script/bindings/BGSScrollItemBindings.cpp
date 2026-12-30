@@ -304,7 +304,6 @@ bool latentMem_Scroll_Cast(BSScript::IVirtualMachine* apVM, unsigned int auiStac
 }   // namespace ns_GameScript_latentMem_Scroll_Cast
 
 // @f4 0x1413e5e80
-namespace ns_GameScript_BindScrollItemTypeToScript {
 struct Holder {
     Sink* sink;
 };
@@ -314,7 +313,6 @@ void GameScript_BindScrollItemTypeToScript(Holder* holder)
 {
     holder->sink->Report(26, "Scroll");
 }
-}   // namespace ns_GameScript_BindScrollItemTypeToScript
 
 // @f4 0x1413e5fc0
 namespace ns_BGSScrollItemBindings_lambda_ccca18c6_operator_call {

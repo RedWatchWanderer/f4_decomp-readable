@@ -3784,7 +3784,6 @@ void Scaleform_Render_SKI_BlendMode_DrawBundleEntry(void* unused1, void* unused2
 }   // namespace ns_Scaleform_Render_SKI_BlendMode_DrawBundleEntry
 
 // @f4 0x14239a680
-namespace ns_Scaleform_Render_SKI_ComplexPrimitive_DrawBundleEntry {
 void Scaleform_Render_ComplexPrimitiveBundle_Draw(void* target, void* value);
 
 struct Scaleform_Render_SKI_ComplexPrimitive_DrawBundleEntry_A
@@ -3805,7 +3804,6 @@ void Scaleform_Render_SKI_ComplexPrimitive_DrawBundleEntry(void*, void*, Scalefo
     if (a->target)
         Scaleform_Render_ComplexPrimitiveBundle_Draw(a->target, b->value);
 }
-}   // namespace ns_Scaleform_Render_SKI_ComplexPrimitive_DrawBundleEntry
 
 // @f4 0x14239a6a0
 namespace ns_Scaleform_Render_SKI_Filter_DrawBundleEntry {

@@ -167,7 +167,6 @@ FloatHolder* Setting_operator_assign_float(FloatHolder* self, float value)
 }   // namespace ns_Setting_operator_assign_float
 
 // @f4 0x140254fc0
-namespace ns_SettingCollectionMap_Setting_Get {
 struct Object;
 struct Local8;
 
@@ -196,7 +195,6 @@ unsigned char SettingCollectionMap_Setting_Get(Object* apThis, unsigned __int64 
 	}
 	return 0;
 }
-}   // namespace ns_SettingCollectionMap_Setting_Get
 
 // @f4 0x1429bd150
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_XGameSetting;

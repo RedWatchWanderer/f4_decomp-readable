@@ -733,7 +733,6 @@ void NiBinaryStreamLoad_char(NiBinaryStream* apThis, void* apValue, unsigned int
 }   // namespace ns_NiBinaryStreamLoad_char
 
 // @f4 0x1416af370
-namespace ns_NiBinaryStreamLoad_AnimationBoneTransform {
 
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
@@ -780,7 +779,6 @@ void NiBinaryStreamLoad<AnimationBoneTransform>(NiBinaryStream& stream, Animatio
 {
     stream.Read(values, count * sizeof(AnimationBoneTransform));
 }
-}   // namespace ns_NiBinaryStreamLoad_AnimationBoneTransform
 
 // @f4 0x1416af390
 namespace ns_NiBinaryStreamLoad_NiPoint3 {
@@ -2525,7 +2523,6 @@ AnimationStanceData<NiPoint3>* BSTDerivedCreator<AnimationStanceData<NiPoint3>, 
 
 // @f4 0x1416b0c50
 #pragma push_macro("IAnimationStanceData_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_AnimationBoneTransform {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IAnimationStanceData_DESTRUCTOR_DECLARED
@@ -2536,12 +2533,10 @@ void BSTDerivedCreator_Destroy_AnimationBoneTransform(void*, IAnimationStanceDat
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationBoneTransform
 #pragma pop_macro("IAnimationStanceData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1416b0c70
 #pragma push_macro("IAnimationStanceData_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_NiPoint3 {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IAnimationStanceData_DESTRUCTOR_DECLARED
@@ -2552,7 +2547,6 @@ void BSTDerivedCreator_Destroy_NiPoint3(void*, IAnimationStanceData* product)
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_NiPoint3
 #pragma pop_macro("IAnimationStanceData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1416b0c90

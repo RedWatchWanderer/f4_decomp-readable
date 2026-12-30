@@ -291,7 +291,6 @@ void LoadTaskData::NotifyFrameUpdated()
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_NotifyFrameUpdated
 
 // @f4 0x1421fc330
-namespace ns_Scaleform_GFx_MovieBindProcess_OnAbandon {
 struct MovieBindProcess {
     uint8_t pad0[0x38];
     uint8_t* pBindData;
@@ -309,7 +308,6 @@ void Scaleform_GFx_MovieBindProcess_OnAbandon(MovieBindProcess* self, bool flag)
     }
     Scaleform_GFx_MovieDefImpl_BindTaskData_SetBindState(target, 3);
 }
-}   // namespace ns_Scaleform_GFx_MovieBindProcess_OnAbandon
 
 // @f4 0x1421fc360
 namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_OnMovieDataDefRelease {
@@ -3494,7 +3492,6 @@ const String* MovieDataDef::TranslateNumberToFrameString(
 }   // namespace ns_Scaleform_GFx_MovieDataDef_TranslateNumberToFrameString
 
 // @f4 0x1421fe760
-namespace ns_Scaleform_GFx_GFxPlaceObjectUnpacked_Unpack {
 struct UnpackedData;
 struct GFxPlaceObjectUnpacked;
 
@@ -3521,7 +3518,6 @@ void Scaleform_GFx_GFxPlaceObjectUnpacked_Unpack(GFxPlaceObjectUnpacked* apArg1,
     apArg2->PlaceType = 0;
     Scaleform_GFx_CharPosInfo_operator_assign(apArg2, &apArg1->m10);
 }
-}   // namespace ns_Scaleform_GFx_GFxPlaceObjectUnpacked_Unpack
 
 // @f4 0x1421fe780
 namespace ns_Scaleform_GFx_MovieDefImpl_BindTaskData_UpdateBindingFrame {

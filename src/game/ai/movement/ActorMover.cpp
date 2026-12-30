@@ -86,7 +86,6 @@ bool ActorMover_lambda_4b841932_operator_call(void* context, ManagedObject* cons
 }   // namespace ns_ActorMover_lambda_4b841932_operator_call
 
 // @f4 0x140f1ec90
-namespace ns_ActorMover_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -110,10 +109,8 @@ int ActorMover_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused,
     }
     return true;
 }
-}   // namespace ns_ActorMover_lambda_b4f61d57_operator_call
 
 // @f4 0x140f1ecf0
-namespace ns_ActorMover_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -138,7 +135,6 @@ int ActorMover_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, It
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_ActorMover_lambda_8070c6ed_operator_call
 
 // @f4 0x140f1ed30
 namespace ns_ActorMover_ctor {
@@ -1997,7 +1993,6 @@ uint32_t ActorMover_lambda_d5ae8381_operator_call(Functor* self, Form** form)
 }   // namespace ns_ActorMover_lambda_d5ae8381_operator_call
 
 // @f4 0x140f23070
-namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFly {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -2015,10 +2010,8 @@ RefCounted** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFly(
 		pOld->Dtor(1);
 	return apThis;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFly
 
 // @f4 0x140f230b0
-namespace ns_BSTScatterTableBase_KillTable_IMovementParameters {
 typedef void (*VisitFn)(void* key, void* val);
 
 void BSTScatterTableBase_KillTable_IMovementParameters(void* self, VisitFn fn, bool resetCount)
@@ -2046,7 +2039,6 @@ void BSTScatterTableBase_KillTable_IMovementParameters(void* self, VisitFn fn, b
     *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_IMovementParameters
 
 // @f4 0x140f23140
 namespace ns_BSTScatterTableKernel_SetAt_ActorMover {
@@ -2985,7 +2977,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementParametersFixed, IMovem
 }   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementParametersFixed
 
 // @f4 0x140f23c10
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IMovementParameters {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3007,7 +2998,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IMovementParameters(void** self,
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IMovementParameters
 
 // @f4 0x140f23c60
 namespace ns_IBSTCreator_IMovementParameters_scalar_deleting_dtor {
@@ -3254,7 +3244,6 @@ void BSTScatterTableKernel_DestructEntry_IMovementParameters(Self* self)
 }
 
 // @f4 0x140f23e70
-namespace ns_BSTScatterTableKernel_GetNewEntry_IMovementParameters {
 // BSTScatterTableEntry<uint, IBSTCreator<IMovementParameters>*>: one slot of the hash table.
 struct UintIBSTCreatorIMovementParametersEntry {
     uint32_t key;
@@ -3289,7 +3278,6 @@ UintIBSTCreatorIMovementParametersEntry* UintIBSTCreatorIMovementParametersEntry
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_IMovementParameters
 
 // @f4 0x140f23f30
 namespace ns_BSTScatterTableKernel_NoOpFunctor_IMovementParameters {
@@ -3543,7 +3531,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorM
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMover
 
 // @f4 0x142aae020
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorMover {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -3551,7 +3538,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorMover
 
 // @f4 0x142aae030
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMover {
@@ -3619,7 +3605,6 @@ void init_DEG_1_ActorMover()
 }
 
 // @f4 0x142aae0b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorMover {
 extern unsigned char EmptyIdentifierSC_ActorMover[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3627,7 +3612,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorMover()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActorMover, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorMover
 
 // @f4 0x142aae0c0
 namespace ns_init_autoRegisterMovementParameters {

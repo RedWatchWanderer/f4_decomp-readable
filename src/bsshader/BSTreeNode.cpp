@@ -1125,7 +1125,6 @@ BSTreeNode* BSTreeNode_IsTreeNode(BSTreeNode* self)
 }   // namespace ns_BSTreeNode_IsTreeNode
 
 // @f4 0x1427d4d40
-namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_SetAt {
 struct Object {
     void** entries;
 };
@@ -1135,7 +1134,6 @@ void BSTArray_NiAVObject_BSTArrayHeapAllocator_SetAt(Object* object, uint32_t in
 {
     object->entries[index] = *value;
 }
-}   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_SetAt
 
 // @f4 0x1427d4d50
 

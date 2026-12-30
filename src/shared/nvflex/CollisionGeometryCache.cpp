@@ -700,7 +700,6 @@ uint32_t BSCRC32_CRC_FlexTriangleMesh_BSIntToType(Key** key, int flags, Context*
 }   // namespace ns_BSCRC32_CRC_FlexTriangleMesh_BSIntToType
 
 // @f4 0x140257740
-namespace ns_BSCRC32_CRC_NVFlex_CollisionGeometryCache_ShapeRef {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -712,7 +711,6 @@ uint32_t BSCRC32_CRC_NVFlex_CollisionGeometryCache_ShapeRef(uint64_t* value, uin
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_NVFlex_CollisionGeometryCache_ShapeRef
 
 // @f4 0x140257760
 namespace ns_BSCRC32_CRC_NVFlex_CollisionGeometryCache_ShapeRef_BSIntToType {
@@ -2176,12 +2174,10 @@ void std_Wrap_alloc_destroy_List_node_pair_double_CollisionGeometryCache()
 }
 
 // @f4 0x140259810
-namespace ns_std_allocator_destroy_List_node_pair_double_CollisionGeometryCache {
 // Does nothing (an empty override or callback).
 void std_allocator_destroy_List_node_pair_double_CollisionGeometryCache()
 {
 }
-}   // namespace ns_std_allocator_destroy_List_node_pair_double_CollisionGeometryCache
 
 // @f4 0x140259820
 // Does nothing (an empty override or callback).
@@ -2204,12 +2200,10 @@ void std_allocator_destroy_Tree_node_pair_char_CollisionGeometryCache()
 }
 
 // @f4 0x140259850
-namespace ns_std_allocator_traits_destroy_Tree_node_pair_char_CollisionGeometryCache {
 // Does nothing (an empty override or callback).
 void std_allocator_traits_destroy_Tree_node_pair_char_CollisionGeometryCache()
 {
 }
-}   // namespace ns_std_allocator_traits_destroy_Tree_node_pair_char_CollisionGeometryCache
 
 // @f4 0x140259860
 // Does nothing (an empty override or callback).
@@ -2232,11 +2226,9 @@ void std_allocator_traits_destroy_Tree_node_pair_char_CollisionGeometryCache_2()
 }
 
 // @f4 0x140259890
-namespace ns_std_Wrap_alloc_destroy_List_node_pair_double_CollisionGeometryCache_2 {
 void std_Wrap_alloc_destroy_List_node_pair_double_CollisionGeometryCache_2()
 {
 }
-}   // namespace ns_std_Wrap_alloc_destroy_List_node_pair_double_CollisionGeometryCache_2
 
 // @f4 0x1402598a0
 // Does nothing (an empty override or callback).
@@ -2259,12 +2251,10 @@ void std_Wrap_alloc_destroy_Tree_node_pair_char_CollisionGeometryCache_3()
 }
 
 // @f4 0x1402598d0
-namespace ns_std_allocator_destroy_Tree_node_pair_char_CollisionGeometryCache_3 {
 // Does nothing (an empty override or callback).
 void std_allocator_destroy_Tree_node_pair_char_CollisionGeometryCache_3()
 {
 }
-}   // namespace ns_std_allocator_destroy_Tree_node_pair_char_CollisionGeometryCache_3
 
 // @f4 0x1402598e0
 // Does nothing (an empty override or callback).
@@ -2287,12 +2277,10 @@ void std_allocator_destroy_Tree_node_pair_char_CollisionGeometryCache_4()
 }
 
 // @f4 0x140259910
-namespace ns_std_allocator_traits_destroy_Tree_node_pair_char_CollisionGeometryCache_4 {
 // Does nothing (an empty override or callback).
 void std_allocator_traits_destroy_Tree_node_pair_char_CollisionGeometryCache_4()
 {
 }
-}   // namespace ns_std_allocator_traits_destroy_Tree_node_pair_char_CollisionGeometryCache_4
 
 // @f4 0x140259920
 // Does nothing (an empty override or callback).
@@ -2311,10 +2299,8 @@ void* std_forward_double_CollisionGeometryCache(void* self) { return self; }
 void* std_forward_std_List_node_std_pair_double_double_void(void* self) { return self; }
 
 // @f4 0x140259950
-namespace ns_std_forward_std_Tree_node_std_pair_char_double_void {
 // Returns the object itself.
 void* std_forward_std_Tree_node_std_pair_char_double_void(void* self) { return self; }
-}   // namespace ns_std_forward_std_Tree_node_std_pair_char_double_void
 
 // @f4 0x140259960
 // Returns the object itself.
@@ -2335,12 +2321,10 @@ void *std_forward_std_pair_char_std_pair_long_double_CollisionGeometryCache(void
 }
 
 // @f4 0x140259990
-namespace ns_std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache {
 void *std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache(void *self)
 {
     return self;
 }
-}   // namespace ns_std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache
 
 // @f4 0x1402599a0
 // Returns the object itself.
@@ -2357,10 +2341,8 @@ void* std_forward_char(void* self) { return self; }
 void* std_forward_long(void* self) { return self; }
 
 // @f4 0x1402599d0
-namespace ns_std_forward_double_CollisionGeometryCache_2 {
 // Returns the object itself.
 void* std_forward_double_CollisionGeometryCache_2(void* self) { return self; }
-}   // namespace ns_std_forward_double_CollisionGeometryCache_2
 
 // @f4 0x1402599e0
 // Returns the object itself.
@@ -2377,10 +2359,8 @@ void* std_forward_std_pair_double_double(void* self) { return self; }
 void* std_forward_std_pair_char_double_CollisionGeometryCache_2(void* self) { return self; }
 
 // @f4 0x140259a10
-namespace ns_std_forward_std_pair_char_std_pair_long_double_CollisionGeometryCache_2 {
 // Returns the object itself.
 void* std_forward_std_pair_char_std_pair_long_double_CollisionGeometryCache_2(void* self) { return self; }
-}   // namespace ns_std_forward_std_pair_char_std_pair_long_double_CollisionGeometryCache_2
 
 // @f4 0x140259a20
 // Returns the object itself.
@@ -2615,13 +2595,11 @@ Scope* NVFlex_Timer_NVFlex_timer_CPU_ctor(Scope* scope, const char* name)
 }   // namespace ns_NVFlex_Timer_NVFlex_timer_CPU_ctor
 
 // @f4 0x140259f10
-namespace ns_std_Wrap_alloc_ctor_List_node {
 // Returns the object it is given, unchanged.
 void* std_Wrap_alloc_ctor_List_node(void* object)
 {
     return object;
 }
-}   // namespace ns_std_Wrap_alloc_ctor_List_node
 
 // @f4 0x140259f20
 // Returns the object itself.
@@ -2640,10 +2618,8 @@ uint64_t std_Wrap_alloc_ctor_long(uint64_t value)
 void* std_allocator_std_List_node_std_pair_double_double_void_ctor(void* self) { return self; }
 
 // @f4 0x140259f50
-namespace ns_std_allocator_std_Tree_node_std_pair_char_double_void_ctor {
 // Returns the object itself.
 void* std_allocator_std_Tree_node_std_pair_char_double_void_ctor(void* self) { return self; }
-}   // namespace ns_std_allocator_std_Tree_node_std_pair_char_double_void_ctor
 
 // @f4 0x140259f60
 // Returns the object itself.
@@ -3317,13 +3293,11 @@ TreeIterator& TreeIterator::operator--()
 }   // namespace ns_std_Tree_unchecked_const_iterator_operator_dec_long
 
 // @f4 0x14025afa0
-namespace ns_std_less_char_operator_call {
 // Comparator: true when the first 64-bit key is below the second (unsigned). The first argument is not read.
 bool std_less_char_operator_call(void* a_unused, const unsigned __int64& a_left, const unsigned __int64& a_right)
 {
 	return a_left < a_right;
 }
-}   // namespace ns_std_less_char_operator_call
 
 // @f4 0x14025afb0
 // Always true (a trivial override).
@@ -4086,10 +4060,8 @@ uint64_t PinnedArrayAllocator::QBuffer() { return pBuffer; }
 }   // namespace ns_NVFlex_PinnedArrayAllocator_QBuffer
 
 // @f4 0x14025bce0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_CachedShape {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_QKey_CachedShape(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_CachedShape
 
 // @f4 0x14025bcf0
 // Returns the object itself.
@@ -4106,10 +4078,8 @@ void* BSTScatterTableDefaultKVStorage_hknpBodyId_unsigned_int_QKey(void* self) {
 void* BSTScatterTableEntry_QKey_CachedShape(void* self) { return self; }
 
 // @f4 0x14025bd20
-namespace ns_BSTScatterTableEntry_QKey_ShapeRef {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_ShapeRef(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_ShapeRef
 
 // @f4 0x14025bd30
 // Returns the object itself.
@@ -5453,12 +5423,10 @@ uint64_t std_Tree_unchecked_const_iterator_Mynode_long(Owner* p) { return p->val
 }   // namespace ns_std_Tree_unchecked_const_iterator_Mynode_long
 
 // @f4 0x14025d310
-namespace ns_std_List_val_std_List_simple_types_std_pair_double_double_Myval {
 char* std_List_val_std_List_simple_types_std_pair_double_double_Myval(char* block)
 {
     return block + 16;
 }
-}   // namespace ns_std_List_val_std_List_simple_types_std_pair_double_double_Myval
 
 // @f4 0x14025d320
 namespace ns_std_Tree_val_std_Tree_simple_types_std_pair_char_double_Myval {
